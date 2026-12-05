@@ -363,13 +363,13 @@ Never run yet. Do it NOW.
       nothing is applied. With `version` `abc` → "The format version of
       this backup cannot be read". Both also in onboarding via "Restore
       from existing backup".
-- [ ] TC-1010 Merge or reset (#3787): after choosing a backup file in Settings →
+- [ ] TC-1014 Merge or reset (#3787): after choosing a backup file in Settings →
       Data, "How should the backup be applied?" offers "Merge" and "Reset to
       the backup", with "Merge" chosen. Left alone, the restore button merges
       at once
       as before: nothing is deleted, a lesson started after the backup is
       still there.
-- [ ] TC-1011 Reset to the backup (#3787): export a backup; afterwards start a new
+- [ ] TC-1015 Reset to the backup (#3787): export a backup; afterwards start a new
       lesson, delete one of your own lessons and download another set.
       Import the backup, choose "Reset to the backup": the button now reads
       "Reset to the backup" and opens a dialog that says what is removed,
@@ -378,7 +378,7 @@ Never run yet. Do it NOW.
       device now matches the backup."; the new lesson's progress is gone,
       the deleted own lesson is back, the set downloaded later is gone, the
       AI key still works. Once in server mode and once in browser mode.
-- [ ] TC-1012 Reset with another profile's backup (#3787): import a backup made
+- [ ] TC-1016 Reset with another profile's backup (#3787): import a backup made
       under a different learner profile. "Reset to the backup" cannot be
       chosen, and the text below it says why (a reset would replace
       everything in the active profile with the other profile's data).
@@ -1179,7 +1179,8 @@ areas of the Data tab in the fixed #1451 order.
       area whose heading is at the top of the screen; the address does NOT
       change
 - [ ] TC-0294 Both storage modes (API + Dexie): bar and deep link behave the same;
-      in Dexie mode the "Sync" area shows the desktop-only notice
+      in Dexie mode the "Sync" area shows the notice "Sync is not available
+      yet."
 
 ### TS-0043 Learning tab: section bar + deep link (#2961)
 
@@ -1612,6 +1613,19 @@ with the same source and target language or with a knowledge domain
       no error, "Continue" stays enabled; for a language set the same
       entry still reads "Select a level…" and blocks "Continue" with
       "Choose a CEFR level (A1-C2)."
+
+### TS-0141 Share wizard - the lesson content is never in the GitHub address (#3839)
+
+Where: share wizard step 4, without a GitHub token under Settings >
+Integrations. A small lesson of your own (one card, one theory step).
+
+- [ ] TC-1010 Press "Share": GitHub opens the file editor at the right path, title and
+      description are filled in, the content field of the editor is empty; the
+      address bar holds `filename`, `message` and `description`, but no
+      `value` and no text from the lesson
+- [ ] TC-1011 The same action downloads the lesson file; the wizard shows the
+      instructions for pasting the file's content and the button "Copy
+      pull-request description"
 
 ### TS-0054 Create-Lesson wizard (`/create-lesson`, v2.3.0)
 
@@ -4052,6 +4066,18 @@ keep the developer tools open on the Network tab.
       dialog appears, neither version of the entry contains an `api_key_`
       field, and "Smart Merge (AI)" sends the AI provider no key (Network
       tab: the request to the provider)
+
+### TS-0142 The Sync area says what works today (#3858)
+
+- [ ] TC-1012 Desktop app (storage mode Server), Settings > Data > Sync: the
+      description of the area ends with "in preparation"; "Generate pairing
+      code" is disabled, above it stands the reason ("Pairing is in
+      preparation: no device can redeem a pairing code yet."), the same text
+      shows as the tooltip of the button; host and port cannot be changed; no
+      QR code appears
+- [ ] TC-1013 Browser mode (GitHub Pages / Dexie), the same area: the heading
+      "Sync" stays visible, below it reads "Sync is not available yet."; no
+      pointer to the desktop app
 
 ## Automated: Unit + Component Tests (Vitest, 7200+;
 ## current number see docs/audits/current-coverage.md)

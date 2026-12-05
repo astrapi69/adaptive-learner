@@ -682,7 +682,7 @@ settings:
   cluster_data_sources: "Sources"
   cluster_data_sources_desc: "Dépôts de contenu et votre entrée dans l'annuaire."
   cluster_data_sync: "Synchronisation"
-  cluster_data_sync_desc: "Associer des appareils et garder les données à jour."
+  cluster_data_sync_desc: "Associer des appareils et synchroniser les données : en préparation."
   cluster_data_offline: "Contenu hors ligne"
   cluster_data_offline_desc: "Le cache des leçons et la taille des leçons enregistrées."
   cluster_data_backup: "Sauvegarde et export"
@@ -896,8 +896,6 @@ settings:
   voice:
     tts_enabled: Afficher les boutons de lecture
     tts_enabled_help: Lit les réponses IA à voix haute.
-    auto_play: Lire automatiquement les réponses IA
-    auto_play_help: Lit chaque réponse automatiquement (désactivé par défaut).
     tts_voice: Voix
     tts_voice_help: 'Par défaut : meilleure correspondance avec ta langue.'
     voice_default: Défaut (auto)
@@ -1369,8 +1367,10 @@ sync:
   no_camera: "Aucune caméra disponible"
   no_camera_hint: "Cet appareil n’a pas de caméra. Utilise plutôt l’option coller-le-lien."
   no_user: "Termine l’intégration avant de générer un code d’association."
+  not_available_yet: "La synchronisation n’est pas encore disponible."
   now: "Synchroniser maintenant"
   pair_error: "Impossible d’associer l’appareil."
+  pairing_unavailable: "L’association est en préparation : aucun appareil ne peut encore utiliser un code d’association."
   paired: "Appareil associé."
   paired_at: "Associé"
   pairing: "Association…"
@@ -3027,7 +3027,6 @@ content:
     ready_to_share: "Tout est prêt. Partager ta leçon sous forme de pull request ?"
     share_button: Partager
     thanks: Merci d''avoir partagé ! Ta contribution aide d''autres apprenants.
-    submitted: "Une pull request a été ouverte sur GitHub avec ta leçon pré-remplie. Vérifie-la et clique sur « Create pull request » - la CI du dépôt de contenu la valide automatiquement."
     view_submission: "Ouvrir la pull request sur GitHub"
     view_upload: "Ouvrir la page d'envoi GitHub"
     popup_blocked: "Ton navigateur a bloqué l'onglet GitHub. Clique sur le lien ci-dessous pour l'ouvrir manuellement."

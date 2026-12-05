@@ -389,14 +389,14 @@ Noch nie durchgefuehrt. JETZT machen.
       1.x, nichts wird übernommen. Mit `version` `abc` → "Die Formatversion
       dieses Backups ist nicht lesbar". Beides auch im Onboarding über
       "Aus bestehendem Backup wiederherstellen".
-- [ ] TC-1010 Zusammenführen oder zurücksetzen (#3787): nach der Auswahl einer
+- [ ] TC-1014 Zusammenführen oder zurücksetzen (#3787): nach der Auswahl einer
       Sicherungsdatei unter Einstellungen → Daten bietet "Wie soll die
       Sicherung eingespielt werden?" die Wahl "Zusammenführen" und "Auf die
       Sicherung zurücksetzen", gewählt ist "Zusammenführen". Unverändert
       führt die Schaltfläche zum Wiederherstellen sofort zusammen wie
       bisher: nichts wird
       gelöscht, eine nach der Sicherung begonnene Lektion ist noch da.
-- [ ] TC-1011 Auf die Sicherung zurücksetzen (#3787): eine Sicherung exportieren;
+- [ ] TC-1015 Auf die Sicherung zurücksetzen (#3787): eine Sicherung exportieren;
       danach eine neue Lektion beginnen, eine eigene Lektion löschen und ein
       weiteres Set herunterladen. Die Sicherung importieren, "Auf die
       Sicherung zurücksetzen" wählen: die Schaltfläche heißt jetzt "Auf die
@@ -408,7 +408,7 @@ Noch nie durchgefuehrt. JETZT machen.
       eigene Lektion ist wieder da, das später geladene Set ist weg, der
       KI-Schlüssel funktioniert weiter. Einmal im Servermodus und einmal im
       Browsermodus.
-- [ ] TC-1012 Zurücksetzen mit der Sicherung eines anderen Profils (#3787): eine
+- [ ] TC-1016 Zurücksetzen mit der Sicherung eines anderen Profils (#3787): eine
       Sicherung importieren, die unter einem anderen Lernprofil entstand.
       "Auf die Sicherung zurücksetzen" lässt sich nicht wählen, und der Text
       darunter nennt den Grund (ein Zurücksetzen würde alles im aktiven
@@ -1262,7 +1262,8 @@ Bereichen des Daten-Tabs in der festen #1451-Reihenfolge.
       Bereich, dessen Überschrift oben im Bild steht; die Adresse ändert
       sich dabei NICHT
 - [ ] TC-0294 Beide Speichermodi (API + Dexie): Leiste und Deep-Link gleich; im
-      Dexie-Modus zeigt der Bereich "Synchronisation" den Desktop-Hinweis
+      Dexie-Modus zeigt der Bereich "Synchronisation" den Hinweis "Sync ist
+      noch nicht verfügbar."
 
 ### TS-0043 Lernen-Tab: Bereichsleiste + Deep-Link (#2961)
 
@@ -1690,6 +1691,19 @@ Wissensdomain (etwa `knowledge`, `psychology`).
       kein Fehler, "Weiter" bleibt aktiv; bei einem Sprach-Set heißt
       derselbe Eintrag weiter "Niveau wählen…" und blockiert "Weiter"
       mit "Bitte ein CEFR-Niveau wählen (A1-C2)."
+
+### TS-0141 Teilen-Assistent - der Lektionsinhalt steht nie in der GitHub-Adresse (#3839)
+
+Ort: Teilen-Assistent Schritt 4, ohne GitHub-Token unter Einstellungen >
+Integrationen. Eine kleine eigene Lektion (eine Karte, ein Theorie-Schritt).
+
+- [ ] TC-1010 "Teilen" drücken: GitHub öffnet den Datei-Editor am richtigen Pfad, Titel
+      und Beschreibung sind ausgefüllt, das Inhaltsfeld des Editors ist leer;
+      die Adresszeile enthält `filename`, `message` und `description`, aber
+      kein `value` und keinen Text aus der Lektion
+- [ ] TC-1011 Dieselbe Aktion lädt die Lektionsdatei herunter; der Assistent zeigt die
+      Anleitung zum Einfügen des Datei-Inhalts und den Knopf
+      "Pull-Request-Beschreibung kopieren"
 
 ### TS-0053 Import/Export von Lektionen/Sets (#1672 / #1681 / #1685-Haertung)
 
@@ -4340,6 +4354,19 @@ Netzwerk-Reiter offen.
       Konfliktdialog erscheint, beide Fassungen des Eintrags enthalten kein
       Feld `api_key_`, und "Intelligentes Zusammenführen (KI)" schickt dem
       KI-Anbieter keinen Schlüssel (Netzwerk-Reiter: Anfrage an den Anbieter)
+
+### TS-0142 Der Sync-Bereich sagt, was heute geht (#3858)
+
+- [ ] TC-1012 Desktop-App (Speichermodus Server), Einstellungen > Daten >
+      Synchronisation: die Beschreibung des Bereichs endet auf "in
+      Vorbereitung"; "Kopplungscode erzeugen" ist deaktiviert, darüber steht
+      der Grund ("Die Kopplung ist in Vorbereitung: Noch kann kein Gerät
+      einen Kopplungscode einlösen."), derselbe Text erscheint als Tooltip
+      des Knopfs; Host und Port lassen sich nicht ändern; es erscheint kein
+      QR-Code
+- [ ] TC-1013 Browser-Modus (GitHub Pages / Dexie), derselbe Bereich: die
+      Überschrift "Sync" bleibt sichtbar, darunter steht "Sync ist noch nicht
+      verfügbar."; kein Verweis auf die Desktop-App
 
 ## Automatisiert: Unit + Component Tests (Vitest, 7200+;
 ## aktuelle Zahl siehe docs/audits/current-coverage.md)

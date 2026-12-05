@@ -682,7 +682,7 @@ settings:
   cluster_data_sources: "Fontes"
   cluster_data_sources_desc: "Repositórios de conteúdo e sua entrada no diretório."
   cluster_data_sync: "Sincronização"
-  cluster_data_sync_desc: "Emparelhar dispositivos e manter os dados alinhados."
+  cluster_data_sync_desc: "Parear dispositivos e sincronizar dados: em preparação."
   cluster_data_offline: "Conteúdo offline"
   cluster_data_offline_desc: "A cache de lições e o tamanho das lições salvas."
   cluster_data_backup: "Cópia de segurança e exportação"
@@ -896,8 +896,6 @@ settings:
   voice:
     tts_enabled: Mostrar botões de voz
     tts_enabled_help: Lê respostas da IA em voz alta.
-    auto_play: Reproduzir respostas da IA automaticamente
-    auto_play_help: 'Fala cada resposta automaticamente (padrão: desativado).'
     tts_voice: Voz
     tts_voice_help: 'Padrão: melhor correspondência com seu idioma.'
     voice_default: Padrão (auto)
@@ -1369,8 +1367,10 @@ sync:
   no_camera: Nenhuma câmera disponível
   no_camera_hint: Este dispositivo não tem câmera disponível. Use a opção de colar o link.
   no_user: Conclua a integração antes de gerar um código de pareamento.
+  not_available_yet: "A sincronização ainda não está disponível."
   now: Sincronizar agora
   pair_error: Não foi possível parear o dispositivo.
+  pairing_unavailable: "O pareamento está em preparação: nenhum dispositivo consegue usar um código de pareamento ainda."
   paired: Dispositivo pareado.
   paired_at: Pareado
   pairing: Pareando…
@@ -3025,7 +3025,6 @@ content:
     ready_to_share: "Tudo pronto. Compartilhar sua lição como pull request?"
     share_button: Compartilhar
     thanks: Obrigado por compartilhar! A sua contribuição ajuda outros estudantes.
-    submitted: "Um pull request foi aberto no GitHub com sua lição pré-preenchida. Revise e clique em \"Create pull request\" - a CI do repositório de conteúdo o valida automaticamente."
     view_submission: "Abrir o pull request no GitHub"
     view_upload: "Abrir a página de upload do GitHub"
     popup_blocked: "O seu navegador bloqueou a aba do GitHub. Clique no link abaixo para abri-la manualmente."
