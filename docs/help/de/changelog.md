@@ -1,10 +1,45 @@
-# Was ist neu (v1.61 – v2.17)
+# Was ist neu (v1.61 – v2.18)
 
 Ein nutzerorientierter Überblick über die Releases seit v1.61.0.
 Die vollständigen, technischen Notizen pro Version stehen unter
 [GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases).
 
 ---
+
+## v2.18.0 - Auf ein Backup zurücksetzen, ruhigere Wiederholung
+
+- **Auf das Backup zurücksetzen**: Beim Wiederherstellen eines Backups gibt
+  es jetzt zwei Möglichkeiten. „Zusammenführen" bleibt die Voreinstellung und
+  löscht weiterhin nichts. „Auf das Backup zurücksetzen" bringt deinen
+  Fortschritt, deine eigenen Lektionen und deine heruntergeladenen Sets nach
+  einer Bestätigung genau auf den Stand des Backups und entfernt alles
+  Neuere. Es geschieht ganz oder gar nicht, behält deine KI-Schlüssel und
+  andere Profile und wird für ein Backup eines anderen Profils nicht
+  angeboten. Die Zahl auf dem Wiederherstellen-Knopf nennt, was die
+  Wiederherstellung wirklich hinzufügt und aktualisiert, und eine
+  Wiederherstellung bringt eine Lektion zurück, die du nach dem Backup aus
+  einem eigenen Set entfernt hast.
+- **Wiederholung zählt nur, was sie stellen kann**: Elemente, deren Übung
+  oder Lektion ein Set-Update entfernt hat, bleiben nicht mehr ewig fällig,
+  und Dashboard, Kopfzeilen-Abzeichen und Erinnerung zählen sie nicht mehr.
+  Wiederholungskarten, die vor der dauerhaften ID ihres Inhalts angelegt
+  wurden, behalten ihren Fortschritt. Die Zusammenfassung der Wiederholung
+  bietet keine weitere Runde mehr an, wenn sich keine Frage bilden lässt.
+- **Geteilte Sets**: Ein geteiltes Set bekommt einen kurzen Link, über den
+  der Empfänger es öffnen kann. Beim Teilen einer einzelnen Lektion ohne
+  GitHub-Token landet die Lektion nicht mehr in der Adresse, die GitHub
+  öffnet; du lädst die Datei herunter und fügst sie ein.
+- **Lektionen und Sets**: Beim Öffnen einer Lektion verschiebt sich der
+  erste Schritt nicht mehr, sodass ein Tipp auf der Option landet, die du
+  siehst. Ein Gerät mit zwei Versionen eines Sets liest jetzt die neuere.
+- **Ehrliche Einstellungen**: Der Schalter „KI-Antworten automatisch
+  abspielen" ist aus Einstellungen > Stimme verschwunden, weil er nie etwas
+  bewirkt hat. Der Bereich Sync sagt, dass Kopplung und Sync noch in
+  Vorbereitung sind.
+- **Backups**: Backups dieser Version haben das Format 1.10.0. Es liest jedes
+  ältere Backup. Stelle ein Backup dieser Version nur in dieser oder einer
+  neueren Version wieder her; eine ältere Version verwirft den Grund, warum
+  ein Element zurückgezogen wurde.
 
 ## v2.17.1 - Kontaktadresse im Impressum
 

@@ -1,10 +1,39 @@
-# What's new (v1.61 – v2.17)
+# What's new (v1.61 – v2.18)
 
 A user-oriented overview of the releases since v1.61.0. The full,
 technical notes per version are under
 [GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases).
 
 ---
+
+## v2.18.0 - Reset to a backup, a calmer review
+
+- **Reset to the backup**: restoring a backup now offers two choices.
+  "Merge" stays the default and still deletes nothing. "Reset to the
+  backup" brings your progress, your own lessons and your downloaded sets
+  exactly to the backup's state and removes everything newer, after a
+  confirmation. It happens completely or not at all, keeps your AI keys and
+  other profiles, and is not offered for a backup that belongs to another
+  profile. The count on the restore button says what the restore will really
+  add and update, and a restore brings back a lesson you removed from one of
+  your own sets after the backup was made.
+- **Review counts only what it can serve**: elements whose exercise or
+  lesson a set update removed no longer stay due forever, and the dashboard,
+  the header badge and the reminder stop counting them. Review cards recorded
+  before their content got a permanent id keep their progress. The review
+  summary no longer offers another round when no question can be built.
+- **Shared sets**: a shared set gets a short link where the recipient can
+  open it. Sharing a single lesson without a GitHub token no longer puts the
+  lesson into the address GitHub opens; you download the file and paste it.
+- **Lessons and sets**: opening a lesson no longer shifts its first step, so
+  a tap lands on the option you see. A device that holds two versions of a
+  set now reads the newer one.
+- **Honest settings**: the switch "Auto-play AI responses" is gone from
+  Settings > Voice because it never did anything. The Sync area says that
+  pairing and sync are still in preparation.
+- **Backups**: backups made with this version use format 1.10.0. It reads
+  every older backup. Restore a backup made with this version in this
+  version or newer; an older version drops the reason an element was retired.
 
 ## v2.17.1 - Contact address in the legal notice
 

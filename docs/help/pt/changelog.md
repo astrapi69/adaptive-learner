@@ -1,10 +1,44 @@
-# Novidades (v1.61 – v2.17)
+# Novidades (v1.61 – v2.18)
 
 Uma visão geral orientada ao utilizador dos lançamentos desde a
 v1.61.0. As notas técnicas completas por versão estão em
 [GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases).
 
 ---
+
+## v2.18.0 - Repor a partir de uma cópia de segurança, uma revisão mais calma
+
+- **Repor a partir da cópia de segurança**: ao restaurar uma cópia há agora
+  duas opções. «Combinar» continua a ser a predefinida e continua a não
+  apagar nada. «Repor a partir da cópia» deixa o teu progresso, as tuas
+  próprias lições e os teus sets descarregados exatamente como estavam na
+  cópia e remove tudo o que é mais recente, depois de uma confirmação.
+  Acontece por completo ou não acontece, mantém as tuas chaves de IA e os
+  outros perfis, e não é oferecida para uma cópia que pertence a outro
+  perfil. O número no botão de restaurar indica o que a restauração vai
+  mesmo acrescentar e atualizar, e uma restauração traz de volta uma lição
+  que removeste de um dos teus próprios sets depois de fazer a cópia.
+- **A revisão conta só o que consegue apresentar**: os elementos cujo
+  exercício ou lição foi removido por uma atualização de um set deixam de
+  ficar pendentes para sempre, e o painel, o distintivo do cabeçalho e o
+  lembrete deixam de os contar. Os cartões de revisão criados antes de o seu
+  conteúdo ter um id permanente mantêm o seu progresso. O resumo da revisão
+  já não oferece outra ronda quando não se consegue formar nenhuma pergunta.
+- **Sets partilhados**: um set partilhado recebe uma ligação curta com a qual
+  o destinatário o pode abrir. Ao partilhar uma única lição sem token do
+  GitHub, a lição já não vai no endereço que o GitHub abre; descarregas o
+  ficheiro e colas.
+- **Lições e sets**: ao abrir uma lição o primeiro passo já não se desloca,
+  por isso um toque cai na opção que vês. Um dispositivo com duas versões de
+  um set lê agora a mais recente.
+- **Definições honestas**: o interruptor «Reproduzir automaticamente as
+  respostas da IA» desapareceu de Definições > Voz porque nunca fazia nada.
+  A área de sincronização diz que o emparelhamento e a sincronização ainda
+  estão em preparação.
+- **Cópias de segurança**: as cópias feitas com esta versão usam o formato
+  1.10.0. Lê qualquer cópia anterior. Restaura uma cópia feita com esta
+  versão nesta versão ou numa posterior; uma versão anterior perde o motivo
+  pelo qual um elemento foi retirado.
 
 ## v2.17.1 - Endereço de contacto no aviso legal
 

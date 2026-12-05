@@ -1,10 +1,45 @@
-# Novedades (v1.61 – v2.17)
+# Novedades (v1.61 – v2.18)
 
 Una visión general orientada al usuario de las versiones desde
 v1.61.0. Las notas técnicas completas por versión están en
 [GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases).
 
 ---
+
+## v2.18.0 - Restablecer según una copia de seguridad, un repaso más tranquilo
+
+- **Restablecer según la copia de seguridad**: al restaurar una copia hay
+  ahora dos opciones. «Combinar» sigue siendo la predeterminada y sigue sin
+  borrar nada. «Restablecer según la copia» deja tu progreso, tus propias
+  lecciones y tus sets descargados exactamente como estaban en la copia y
+  elimina todo lo más reciente, tras una confirmación. Ocurre por completo o
+  no ocurre, conserva tus claves de IA y otros perfiles, y no se ofrece para
+  una copia que pertenece a otro perfil. El número del botón de restaurar
+  indica lo que la restauración añadirá y actualizará de verdad, y una
+  restauración recupera una lección que quitaste de uno de tus propios sets
+  después de hacer la copia.
+- **El repaso cuenta solo lo que puede ofrecer**: los elementos cuyo
+  ejercicio o lección eliminó una actualización de un set ya no quedan
+  pendientes para siempre, y el panel, la insignia de la cabecera y el
+  recordatorio dejan de contarlos. Las tarjetas de repaso creadas antes de
+  que su contenido tuviera un id permanente conservan su progreso. El
+  resumen del repaso ya no ofrece otra ronda cuando no se puede formar
+  ninguna pregunta.
+- **Sets compartidos**: un set compartido recibe un enlace corto con el que
+  el destinatario puede abrirlo. Al compartir una sola lección sin token de
+  GitHub, la lección ya no va en la dirección que abre GitHub; descargas el
+  archivo y lo pegas.
+- **Lecciones y sets**: al abrir una lección el primer paso ya no se
+  desplaza, así que un toque cae en la opción que ves. Un dispositivo con
+  dos versiones de un set lee ahora la más reciente.
+- **Ajustes honestos**: el interruptor «Reproducir automáticamente las
+  respuestas de la IA» ha desaparecido de Ajustes > Voz porque nunca hacía
+  nada. El área de sincronización dice que el emparejamiento y la
+  sincronización aún están en preparación.
+- **Copias de seguridad**: las copias hechas con esta versión usan el
+  formato 1.10.0. Lee cualquier copia anterior. Restaura una copia hecha con
+  esta versión en esta versión o en una posterior; una versión anterior
+  descarta el motivo por el que se retiró un elemento.
 
 ## v2.17.1 - Dirección de contacto en el aviso legal
 

@@ -1,4 +1,4 @@
-# Yenilikler (v1.61 – v2.17)
+# Yenilikler (v1.61 – v2.18)
 
 v1.61.0'dan bu yana çıkan sürümlere kullanıcı odaklı bir genel bakış.
 Sürüm başına eksiksiz, teknik notlar
@@ -6,6 +6,37 @@ Sürüm başına eksiksiz, teknik notlar
 altında bulunur.
 
 ---
+
+## v2.18.0 - Yedeğe sıfırlama, daha sakin tekrar
+
+- **Yedeğe sıfırla**: Bir yedeği geri yüklerken artık iki seçenek var.
+  "Birleştir" varsayılan olarak kalır ve hâlâ hiçbir şeyi silmez. "Yedeğe
+  sıfırla", bir onaydan sonra ilerlemeni, kendi derslerini ve indirdiğin
+  setleri tam olarak yedeğin durumuna getirir ve daha yeni olan her şeyi
+  kaldırır. Ya tamamen olur ya hiç olmaz, yapay zeka anahtarlarını ve diğer
+  profilleri korur ve başka bir profile ait yedek için sunulmaz. Geri yükle
+  düğmesindeki sayı, geri yüklemenin gerçekte neyi ekleyip güncelleyeceğini
+  söyler ve geri yükleme, yedekten sonra kendi setlerinden birinden
+  kaldırdığın bir dersi geri getirir.
+- **Tekrar yalnızca sunabildiğini sayar**: alıştırması veya dersi bir set
+  güncellemesiyle kaldırılan öğeler artık sonsuza dek vadesi gelmiş kalmaz;
+  panel, başlıktaki rozet ve hatırlatma bunları saymayı bırakır. İçeriği
+  kalıcı bir kimlik almadan önce kaydedilen tekrar kartları ilerlemesini
+  korur. Tekrar özeti, hiçbir soru oluşturulamadığında artık yeni bir tur
+  önermez.
+- **Paylaşılan setler**: paylaşılan bir sete, alıcının açabileceği kısa bir
+  bağlantı verilir. Tek bir dersi GitHub jetonu olmadan paylaşırken ders
+  artık GitHub'ın açtığı adrese girmez; dosyayı indirir ve yapıştırırsın.
+- **Dersler ve setler**: bir dersi açarken ilk adım artık kaymaz, böylece
+  dokunuş gördüğün seçeneğe denk gelir. Bir setin iki sürümünü tutan bir
+  cihaz artık yenisini okur.
+- **Dürüst ayarlar**: "Yapay zeka yanıtlarını otomatik oynat" anahtarı hiçbir
+  işe yaramadığı için Ayarlar > Ses bölümünden kalktı. Eşitleme alanı,
+  eşleştirme ve eşitlemenin hâlâ hazırlık aşamasında olduğunu söyler.
+- **Yedekler**: bu sürümle alınan yedekler 1.10.0 biçimini kullanır. Daha
+  eski her yedeği okur. Bu sürümle alınan bir yedeği bu sürümde veya daha
+  yenisinde geri yükle; daha eski bir sürüm, bir öğenin neden
+  kaldırıldığını bildiren bilgiyi atar.
 
 ## v2.17.1 - Künyedeki iletişim adresi
 
