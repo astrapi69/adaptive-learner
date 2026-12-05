@@ -467,6 +467,23 @@ def test_reset_is_all_or_nothing_for_a_set_it_cannot_write(db):
     assert _sets_on_disk() == sets_before
 
 
+def test_reset_is_refused_for_a_set_whose_name_is_not_one_directory(db):
+    user = _seed(db)
+    _seed_sets()
+    backup = create_backup(_repo(db), user.id)
+    _change_after_the_backup(db, user)
+    sets_before = _sets_on_disk()
+    backup["content_sets"][0]["source"] = ".."
+    backup["content_sets"][0]["set_id"] = "beside-the-cache"
+
+    with pytest.raises(ValidationError, match="not applied"):
+        restore_backup(_repo(db), backup, mode="reset")
+
+    assert _topics(db, user) == ["Added later", "Bayes, renamed"]
+    assert _sets_on_disk() == sets_before
+    assert not (_cache_root().parent / "beside-the-cache").exists()
+
+
 def test_a_merge_still_collects_what_it_cannot_write(db):
     """A merge deletes nothing, so it keeps reporting such rows as errors."""
     user = _seed(db)
