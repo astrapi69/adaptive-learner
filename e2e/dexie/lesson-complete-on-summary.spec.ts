@@ -192,6 +192,14 @@ test.describe("Reaching the summary completes the lesson (#3792)", () => {
 
         await page.goto(`/content/set/${SET_ID}`);
         await expect(page.getByTestId("set-deep-link-found")).toBeVisible({timeout: 20_000});
+        // The lesson list and its done markers arrive after the set itself:
+        // SetDeepLink reads the listing, the progress rows and one title per
+        // lesson, then renders list and status in one update. Counting as
+        // soon as the set was found read 0 for a completed lesson whenever
+        // that load was the slower one, and the retry hid it. Wait for the
+        // list, then count, so a lesson the set view really misses still
+        // reads 0.
+        await expect(page.getByTestId("set-lesson-list")).toBeVisible({timeout: 20_000});
         const doneInSetView = await page.getByTestId(`set-lesson-done-${LESSON}`).count();
 
         console.log(
