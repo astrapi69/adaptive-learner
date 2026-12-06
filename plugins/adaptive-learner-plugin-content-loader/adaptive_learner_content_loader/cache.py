@@ -32,7 +32,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from .content_engine import parse_lesson, parse_manifest
-from .exceptions import ContentNotFoundError
+from .exceptions import ContentNotFoundError, ContentSchemaError
 from .models import ContentManifest
 from .schema import Lesson
 from .version import needs_update
@@ -57,6 +57,39 @@ def unslugify_source(slug: str) -> str:
     return slug.replace("--", "/")
 
 
+_NOT_IN_A_DIRECTORY_NAME = ("/", "\\", ":", "\x00")
+
+
+def _directory_name(value: object, part: str) -> str:
+    """Return ``value`` when it names exactly one directory, else raise.
+
+    The parts of a set's cache path come from outside the process: a
+    repository index, a URL, a backup file. Each must stay one directory
+    below its parent, on every platform the backend runs on: no separator
+    of POSIX or Windows, no drive colon, no ``.`` or ``..``, not empty.
+
+    Raises:
+        ContentSchemaError: ``value`` is not one directory name.
+    """
+    if (
+        not isinstance(value, str)
+        or value in ("", ".", "..")
+        or any(char in value for char in _NOT_IN_A_DIRECTORY_NAME)
+    ):
+        raise ContentSchemaError(f"The set's {part} is not one directory name: {value!r}")
+    return value
+
+
+def _set_dir(cache_root: Path, source: str, set_id: str) -> Path:
+    """The directory that holds every cached version of one set.
+
+    Raises:
+        ContentSchemaError: ``source`` or ``set_id`` is not one directory name.
+    """
+    source_dir = _directory_name(slugify_source(source), "source")
+    return cache_root / source_dir / _directory_name(set_id, "id")
+
+
 def cache_path_for_set(
     cache_root: Path,
     source: str,
@@ -67,8 +100,17 @@ def cache_path_for_set(
 
     Does NOT create the directory. ``is_set_cached`` is the
     presence check; ``store_set`` is the writer.
+
+    Every reader and writer of the cache, the backup restore included,
+    goes through this function or ``_set_dir``, so the check of the path's
+    parts lives here once.
+
+    Raises:
+        ContentSchemaError: ``source``, ``set_id`` or ``version`` is not
+            one directory name.
     """
-    return cache_root / slugify_source(source) / set_id / f"v{version}"
+    version_dir = f"v{_directory_name(version, 'version')}"
+    return _set_dir(cache_root, source, set_id) / version_dir
 
 
 def is_set_cached(
@@ -99,7 +141,7 @@ def list_cached_versions(
     element. Skips ``v{version}.tmp`` partial-download
     directories.
     """
-    base = cache_root / slugify_source(source) / set_id
+    base = _set_dir(cache_root, source, set_id)
     if not base.is_dir():
         return []
     versions: list[str] = []
@@ -361,7 +403,7 @@ def cleanup_tmp_dirs(
     a previous run does not leave junk on disk. Returns the
     count of removed directories.
     """
-    base = cache_root / slugify_source(source) / set_id
+    base = _set_dir(cache_root, source, set_id)
     if not base.is_dir():
         return 0
     removed = 0
