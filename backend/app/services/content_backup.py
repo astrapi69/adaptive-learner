@@ -39,6 +39,7 @@ from adaptive_learner_content_loader.cache import (
     list_cached_versions,
     unslugify_source,
 )
+from adaptive_learner_content_loader.exceptions import ContentSchemaError
 from adaptive_learner_content_loader.models import (
     MANIFEST_SCHEMA_VERSION,
     ContentManifest,
@@ -111,18 +112,29 @@ def dump_content_sets() -> list[dict[str, Any]]:
         for set_dir in sorted(source_dir.iterdir()):
             if not set_dir.is_dir():
                 continue
-            set_id = set_dir.name
-            for version in list_cached_versions(root, source, set_id):
-                version_dir = cache_path_for_set(root, source, set_id, version)
-                entries.append(
-                    {
-                        "source": source,
-                        "set_id": set_id,
-                        "version": version,
-                        "files": _walk_set_files(version_dir),
-                    }
-                )
+            try:
+                entries.extend(_dump_set(root, source, set_dir.name))
+            except ContentSchemaError as exc:
+                # A directory no valid set can name; the backup goes on without it.
+                logger.warning("Skipping %s in the content cache: %s", set_dir, exc)
     return entries
+
+
+def _dump_set(root: Path, source: str, set_id: str) -> list[dict[str, Any]]:
+    """Every cached version of one set in the backup wire model.
+
+    Raises:
+        ContentSchemaError: ``source`` or ``set_id`` is not one directory name.
+    """
+    return [
+        {
+            "source": source,
+            "set_id": set_id,
+            "version": version,
+            "files": _walk_set_files(cache_path_for_set(root, source, set_id, version)),
+        }
+        for version in list_cached_versions(root, source, set_id)
+    ]
 
 
 def _synthesize_manifest_yaml(entry: dict[str, Any]) -> str | None:
