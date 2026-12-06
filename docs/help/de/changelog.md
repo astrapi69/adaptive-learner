@@ -14,9 +14,10 @@ Die vollständigen, technischen Notizen pro Version stehen unter
   Fortschritt, deine eigenen Lektionen und deine heruntergeladenen Sets nach
   einer Bestätigung auf den Stand des Backups und entfernt, was darin neuer
   ist. Einstellungen kommen aus dem Backup, soweit es sie enthält; der Rest,
-  etwa ein nach dem Backup gesetzter Set-Status, bleibt. Es geschieht ganz
-  oder gar nicht, behält deine KI-Schlüssel und andere Profile und wird für
-  ein Backup eines anderen Profils nicht angeboten. Die Zahl auf dem
+  etwa ein nach dem Backup gesetzter Set-Status, bleibt. Die Bestätigung
+  bietet zuerst ein Backup des jetzigen Stands an. Es geschieht ganz oder
+  gar nicht, behält deine KI-Schlüssel und andere Profile und wird für ein
+  Backup eines anderen Profils nicht angeboten. Die Zahl auf dem
   Wiederherstellen-Knopf nennt nach derselben Regel, die die
   Wiederherstellung anwendet, was sie hinzufügt und aktualisiert, und eine
   Wiederherstellung bringt eine Lektion zurück, die du nach dem Backup aus

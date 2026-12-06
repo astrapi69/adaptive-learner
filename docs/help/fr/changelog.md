@@ -14,13 +14,14 @@ notes techniques complètes par version se trouvent sous
   tes propres leçons et tes sets téléchargés à l'état de la sauvegarde et y
   supprime ce qui est plus récent, après une confirmation. Les réglages
   viennent de la sauvegarde quand elle les contient ; le reste, comme le
-  statut d'un set donné après la sauvegarde, reste tel quel. Cela se fait en
-  entier ou pas du tout, garde tes clés d'IA et les autres profils, et n'est
-  pas proposé pour une sauvegarde qui appartient à un autre profil. Le
-  nombre sur le bouton de restauration indique ce que la restauration
-  ajoutera et mettra à jour, selon la règle même qu'elle applique, et une
-  restauration ramène une leçon que tu as retirée d'un de tes propres sets
-  après la sauvegarde.
+  statut d'un set donné après la sauvegarde, reste tel quel. La confirmation
+  propose d'abord une sauvegarde de l'état actuel. Cela se fait en entier ou
+  pas du tout, garde tes clés d'IA et les autres profils, et n'est pas
+  proposé pour une sauvegarde qui appartient à un autre profil. Le nombre
+  sur le bouton de restauration indique ce que la restauration ajoutera et
+  mettra à jour, selon la règle même qu'elle applique, et une restauration
+  ramène une leçon que tu as retirée d'un de tes propres sets après la
+  sauvegarde.
 - **La révision ne compte que ce qu'elle peut proposer** : les éléments dont
   l'exercice ou la leçon a été retiré par une mise à jour de set ne restent
   plus dus indéfiniment, et le tableau de bord, le badge de l'en-tête et le

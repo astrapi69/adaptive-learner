@@ -14,12 +14,13 @@ altında bulunur.
   sıfırla", bir onaydan sonra ilerlemeni, kendi derslerini ve indirdiğin
   setleri yedeğin durumuna getirir ve bunlarda daha yeni olanı kaldırır.
   Ayarlar, yedekte bulunduğu ölçüde yedekten alınır; geri kalanı, örneğin
-  yedekten sonra verilen bir set durumu, olduğu gibi kalır. Ya tamamen olur
-  ya hiç olmaz, yapay zeka anahtarlarını ve diğer profilleri korur ve başka
-  bir profile ait yedek için sunulmaz. Geri yükle düğmesindeki sayı, geri
-  yüklemenin uyguladığı kuralın aynısıyla neyi ekleyip güncelleyeceğini
-  söyler ve geri yükleme, yedekten sonra kendi setlerinden birinden
-  kaldırdığın bir dersi geri getirir.
+  yedekten sonra verilen bir set durumu, olduğu gibi kalır. Onay, önce
+  şimdiki durumun bir yedeğini önerir. Ya tamamen olur ya hiç olmaz, yapay
+  zeka anahtarlarını ve diğer profilleri korur ve başka bir profile ait
+  yedek için sunulmaz. Geri yükle düğmesindeki sayı, geri yüklemenin
+  uyguladığı kuralın aynısıyla neyi ekleyip güncelleyeceğini söyler ve geri
+  yükleme, yedekten sonra kendi setlerinden birinden kaldırdığın bir dersi
+  geri getirir.
 - **Tekrar yalnızca sunabildiğini sayar**: alıştırması veya dersi bir set
   güncellemesiyle kaldırılan öğeler artık sonsuza dek vadesi gelmiş kalmaz;
   panel, başlıktaki rozet ve hatırlatma bunları saymayı bırakır. İçeriği

@@ -14,13 +14,13 @@ v1.61.0. As notas técnicas completas por versão estão em
   próprias lições e os teus sets descarregados como estavam na cópia e
   remove o que neles é mais recente, depois de uma confirmação. As
   definições vêm da cópia quando ela as contém; o resto, como o estado de um
-  set dado depois da cópia, fica como está. Acontece por completo ou não
-  acontece, mantém as tuas chaves de IA e os outros perfis, e não é
-  oferecida para uma cópia que pertence a outro perfil. O número no botão de
-  restaurar indica o que a restauração vai acrescentar e atualizar, segundo
-  a mesma regra que a restauração aplica, e uma restauração traz de volta
-  uma lição que removeste de um dos teus próprios sets depois de fazer a
-  cópia.
+  set dado depois da cópia, fica como está. A confirmação oferece antes uma
+  cópia do estado atual. Acontece por completo ou não acontece, mantém as
+  tuas chaves de IA e os outros perfis, e não é oferecida para uma cópia que
+  pertence a outro perfil. O número no botão de restaurar indica o que a
+  restauração vai acrescentar e atualizar, segundo a mesma regra que a
+  restauração aplica, e uma restauração traz de volta uma lição que
+  removeste de um dos teus próprios sets depois de fazer a cópia.
 - **A revisão conta só o que consegue apresentar**: os elementos cujo
   exercício ou lição foi removido por uma atualização de um set deixam de
   ficar pendentes para sempre, e o painel, o distintivo do cabeçalho e o
