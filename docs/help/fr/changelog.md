@@ -30,6 +30,9 @@ notes techniques complètes par version se trouvent sous
   destinataire peut l'ouvrir. En partageant une seule leçon sans jeton
   GitHub, la leçon ne se retrouve plus dans l'adresse que GitHub ouvre ; tu
   télécharges le fichier et tu le colles.
+  Si un lien court ne trouve aucun set et qu'une version plus récente de
+  l'app est disponible, la page propose d'abord la mise à jour ; ensuite le
+  même lien s'ouvre à nouveau.
 - **Leçons et sets** : à l'ouverture d'une leçon, la première étape ne se
   décale plus, si bien qu'un toucher tombe sur l'option que tu vois. Un
   appareil qui contient deux versions d'un set lit maintenant la plus

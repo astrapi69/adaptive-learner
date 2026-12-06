@@ -27,6 +27,9 @@ altında bulunur.
 - **Paylaşılan setler**: paylaşılan bir sete, alıcının açabileceği kısa bir
   bağlantı verilir. Tek bir dersi GitHub jetonu olmadan paylaşırken ders
   artık GitHub'ın açtığı adrese girmez; dosyayı indirir ve yapıştırırsın.
+  Kısa bir bağlantı hiçbir set bulamazsa ve uygulamanın daha yeni bir sürümü
+  varsa, sayfa önce güncellemeyi önerir; ardından aynı bağlantı yeniden
+  açılır.
 - **Dersler ve setler**: bir dersi açarken ilk adım artık kaymaz, böylece
   dokunuş gördüğün seçeneğe denk gelir. Bir setin iki sürümünü tutan bir
   cihaz artık yenisini okur.

@@ -28,6 +28,9 @@ v1.61.0. As notas técnicas completas por versão estão em
   o destinatário o pode abrir. Ao partilhar uma única lição sem token do
   GitHub, a lição já não vai no endereço que o GitHub abre; descarregas o
   ficheiro e colas.
+  Se um link curto não encontrar nenhum set e houver uma versão mais recente
+  do app, a página oferece primeiro a atualização; depois o mesmo link abre
+  de novo.
 - **Lições e sets**: ao abrir uma lição o primeiro passo já não se desloca,
   por isso um toque cai na opção que vês. Um dispositivo com duas versões de
   um set lê agora a mais recente.

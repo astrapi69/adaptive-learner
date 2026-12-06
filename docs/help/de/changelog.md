@@ -29,6 +29,9 @@ Die vollständigen, technischen Notizen pro Version stehen unter
   der Empfänger es öffnen kann. Beim Teilen einer einzelnen Lektion ohne
   GitHub-Token landet die Lektion nicht mehr in der Adresse, die GitHub
   öffnet; du lädst die Datei herunter und fügst sie ein.
+  Findet ein kurzer Link kein Set und gibt es eine neuere Version der App,
+  bietet die Seite zuerst das Update an; danach öffnet sich derselbe Link
+  erneut.
 - **Lektionen und Sets**: Beim Öffnen einer Lektion verschiebt sich der
   erste Schritt nicht mehr, sodass ein Tipp auf der Option landet, die du
   siehst. Ein Gerät mit zwei Versionen eines Sets liest jetzt die neuere.

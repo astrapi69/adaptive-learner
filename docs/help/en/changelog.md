@@ -25,6 +25,8 @@ technical notes per version are under
 - **Shared sets**: a shared set gets a short link where the recipient can
   open it. Sharing a single lesson without a GitHub token no longer puts the
   lesson into the address GitHub opens; you download the file and paste it.
+  If a short link finds no set and a newer version of the app is available,
+  the page offers the update first; after it the same link opens again.
 - **Lessons and sets**: opening a lesson no longer shifts its first step, so
   a tap lands on the option you see. A device that holds two versions of a
   set now reads the newer one.
