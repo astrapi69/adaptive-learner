@@ -1,10 +1,54 @@
-# Quoi de neuf (v1.61 – v2.17)
+# Quoi de neuf (v1.61 – v2.18)
 
 Un aperçu orienté utilisateur des versions depuis la v1.61.0. Les
 notes techniques complètes par version se trouvent sous
 [GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases).
 
 ---
+
+## v2.18.0 - Rétablir une sauvegarde, une révision plus calme
+
+- **Rétablir la sauvegarde** : à la restauration d'une sauvegarde, il y a
+  maintenant deux choix. « Fusionner » reste le choix par défaut et ne
+  supprime toujours rien. « Rétablir la sauvegarde » ramène ta progression,
+  tes propres leçons et tes sets téléchargés à l'état de la sauvegarde et y
+  supprime ce qui est plus récent, après une confirmation. Les réglages
+  viennent de la sauvegarde quand elle les contient ; le reste, comme le
+  statut d'un set donné après la sauvegarde, reste tel quel. La confirmation
+  propose d'abord une sauvegarde de l'état actuel. Cela se fait en entier ou
+  pas du tout, garde tes clés d'IA et les autres profils, et n'est pas
+  proposé pour une sauvegarde qui appartient à un autre profil. Le nombre
+  sur le bouton de restauration indique ce que la restauration ajoutera et
+  mettra à jour, selon la règle même qu'elle applique, et une restauration
+  ramène une leçon que tu as retirée d'un de tes propres sets après la
+  sauvegarde.
+- **La révision ne compte que ce qu'elle peut proposer** : les éléments dont
+  l'exercice ou la leçon a été retiré par une mise à jour de set ne restent
+  plus dus indéfiniment, et le tableau de bord, le badge de l'en-tête et le
+  rappel ne les comptent plus. Les cartes de révision créées avant que leur
+  contenu reçoive un identifiant permanent gardent leur progression. Le
+  résumé de la révision ne propose plus un autre tour quand aucune question
+  ne peut être formée.
+- **Sets partagés** : un set partagé reçoit un lien court par lequel le
+  destinataire peut l'ouvrir. En partageant une seule leçon sans jeton
+  GitHub, la leçon ne se retrouve plus dans l'adresse que GitHub ouvre ; tu
+  télécharges le fichier et tu le colles.
+  Si un lien court ne trouve aucun set et qu'une version plus récente de
+  l'app est disponible, la page propose d'abord la mise à jour ; ensuite le
+  même lien s'ouvre à nouveau.
+- **Leçons et sets** : à l'ouverture d'une leçon, la première étape ne se
+  décale plus, si bien qu'un toucher tombe sur l'option que tu vois. Un
+  appareil qui contient deux versions d'un set lit maintenant la plus
+  récente.
+- **Réglages honnêtes** : l'interrupteur « Lecture automatique des réponses de
+  l'IA » a disparu de Réglages > Voix parce qu'il ne faisait jamais rien. La
+  zone Synchronisation indique que l'appairage et la synchronisation sont
+  encore en préparation.
+- **Sauvegardes** : les sauvegardes faites avec cette version utilisent le
+  format 1.10.0. Elle lit toute sauvegarde plus ancienne. Restaure une
+  sauvegarde faite avec cette version dans cette version ou une plus récente ;
+  une version plus ancienne perd la raison pour laquelle un élément a été
+  retiré.
 
 ## v2.17.1 - Adresse de contact dans les mentions légales
 
