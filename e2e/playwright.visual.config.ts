@@ -22,6 +22,7 @@
 
 import {defineConfig, devices} from "@playwright/test";
 import {BASELINE_REFRESH} from "./visual/refresh-mode";
+import {vitePreviewCommand} from "./helpers/vite-preview";
 
 /** The suite that runs in the touch projects only (#3783). */
 const TOUCH_SPEC = /touch-surfaces\.spec\.ts$/;
@@ -137,7 +138,7 @@ export default defineConfig({
     },
     webServer: [
         {
-            command: `cd ../frontend && npx vite preview --port ${PREVIEW_PORT} --strictPort`,
+            command: vitePreviewCommand(PREVIEW_PORT),
             url: `http://localhost:${PREVIEW_PORT}`,
             reuseExistingServer: !process.env.CI,
             timeout: 60_000,

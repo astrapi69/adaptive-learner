@@ -15,6 +15,7 @@
  */
 
 import {defineConfig} from "@playwright/test";
+import {vitePreviewCommand} from "./helpers/vite-preview";
 
 const PREVIEW_PORT =
     Number(process.env.ADAPTIVE_LEARNER_DEXIE_PREVIEW_PORT) || 4173;
@@ -83,7 +84,7 @@ export default defineConfig({
             // ``vite preview`` serves the pre-built ``dist/``
             // exactly as the GH Pages CDN would. No backend
             // process — Dexie mode talks to IndexedDB only.
-            command: `cd ../frontend && npx vite preview --port ${PREVIEW_PORT} --strictPort`,
+            command: vitePreviewCommand(PREVIEW_PORT),
             url: `http://localhost:${PREVIEW_PORT}`,
             reuseExistingServer: !process.env.CI,
             timeout: 30_000,
