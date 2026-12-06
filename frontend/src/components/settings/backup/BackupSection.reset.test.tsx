@@ -107,6 +107,13 @@ beforeEach(() => {
     localStorage.clear();
     setUserId(USER_ID);
     _resetStorageCacheForTests();
+    // Neither the catalog nor the device snapshot of the comparison preview
+    // is part of these tests: both fail as they do without a server, so the
+    // English fallback texts render and the preview stays away (#3870).
+    vi.spyOn(getStorage().i18n, "get").mockRejectedValue(new Error("i18n offline (test)"));
+    vi.spyOn(getStorage().backup, "export").mockRejectedValue(
+        new Error("no device snapshot (test)"),
+    );
     vi.mocked(notify.success).mockClear();
     vi.mocked(notify.error).mockClear();
 });
