@@ -99,6 +99,10 @@ sauvegarde :
   supprimé et ne peut pas être récupéré. Une boîte de dialogue demande une
   confirmation avant que quoi que ce soit ne se passe.
 
+La boîte de confirmation propose d'abord de créer une sauvegarde de
+l'état actuel. Fais-la si tu pourrais vouloir récupérer quelque chose
+que la réinitialisation supprime.
+
 Une réinitialisation ne touche pas : tes clés d'IA, les autres profils
 d'apprentissage de cet appareil et les listes que tous les profils
 partagent (matières, catalogue de badges).

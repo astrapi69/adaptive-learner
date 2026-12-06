@@ -374,6 +374,9 @@ Never run yet. Do it NOW.
       Import the backup, choose "Reset to the backup": the button now reads
       "Reset to the backup" and opens a dialog that says what is removed,
       that the AI keys stay, and that the sets are shared by all profiles.
+      It offers "Create a backup first?" with "Create backup": the current
+      state is saved, the reset button waits until the file is written,
+      and the dialog stays open.
       "Cancel" changes nothing. After confirming: "Reset complete. This
       device now matches the backup."; the new lesson's progress is gone,
       the deleted own lesson is back, the set downloaded later is gone, the

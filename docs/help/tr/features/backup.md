@@ -92,6 +92,9 @@ Dosyayı seçtikten sonra uygulama yedeğin nasıl uygulanacağını sorar:
   veya değiştirilen her şey kaldırılır ve geri getirilemez. Herhangi bir
   şey olmadan önce bir iletişim kutusu onay ister.
 
+Onay penceresi önce şimdiki durumun bir yedeğini oluşturmayı önerir.
+Sıfırlamanın kaldırdığı bir şeyi geri isteyebileceksen bu yedeği al.
+
 Sıfırlama şunlara dokunmaz: yapay zeka anahtarların, bu cihazdaki diğer
 öğrenme profilleri ve tüm profillerin paylaştığı listeler (konular, rozet
 kataloğu).

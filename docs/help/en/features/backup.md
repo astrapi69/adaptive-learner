@@ -92,6 +92,9 @@ After you choose the file, the app asks how the backup is applied:
   Anything added or changed since the backup is removed and cannot be
   brought back. A dialog asks you to confirm before anything happens.
 
+The confirmation dialog first offers to create a backup of the current
+state. Take it if you might want something back that the reset removes.
+
 A reset leaves alone: your AI keys, the other learner profiles on this
 device, and the lists every profile shares (subjects, badge catalog).
 

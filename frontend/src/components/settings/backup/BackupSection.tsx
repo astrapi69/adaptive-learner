@@ -772,6 +772,7 @@ export default function BackupSection() {
                 variant="danger"
                 confirmLabel={t("backup.reset_confirm_button", "Reset to the backup")}
                 cancelLabel={t("common.cancel", "Cancel")}
+                confirmDisabled={busy === "export"}
                 onConfirm={() => void handleConfirmRestore("reset")}
                 onCancel={() => setConfirmingReset(false)}
                 testId="backup-reset-confirm"
@@ -782,6 +783,28 @@ export default function BackupSection() {
                         "The sets are shared by all profiles on this device. The reset changes them for every profile.",
                     )}
                 </p>
+                {/* The danger zone's offer before its reset, same texts: what the
+                    reset removes can only come back from a backup made now. */}
+                <div
+                    data-testid="backup-reset-backup-offer"
+                    className="mt-3 flex flex-col gap-3 rounded-md bg-bg-elevated px-3 py-2 sm:flex-row sm:items-center"
+                >
+                    <span className="text-sm">
+                        {t("settings.danger_zone_backup_offer", "Create a backup first?")}
+                    </span>
+                    <Button
+                        type="button"
+                        variant="secondary"
+                        data-testid="backup-reset-backup-btn"
+                        className="h-auto w-full whitespace-normal sm:w-auto"
+                        onClick={() => void handleExport()}
+                        disabled={busy !== null}
+                    >
+                        {busy === "export"
+                            ? t("backup.exporting", "Exporting…")
+                            : t("settings.danger_zone_backup_button", "Create backup")}
+                    </Button>
+                </div>
             </ConfirmDialog>
 
             {restoreSummary !== null && (

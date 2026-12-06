@@ -402,7 +402,10 @@ Noch nie durchgefuehrt. JETZT machen.
       Sicherung zurücksetzen" wählen: die Schaltfläche heißt jetzt "Auf die
       Sicherung zurücksetzen" und öffnet einen Dialog, der sagt, was
       entfernt wird, dass die KI-Schlüssel bleiben und dass sich alle
-      Profile die Sets teilen. "Abbrechen" ändert nichts. Nach dem
+      Profile die Sets teilen. Er bietet "Zuerst ein Backup erstellen?"
+      mit "Backup erstellen" an: der jetzige Stand wird gespeichert, die
+      Zurücksetzen-Schaltfläche wartet, bis die Datei geschrieben ist, und
+      der Dialog bleibt offen. "Abbrechen" ändert nichts. Nach dem
       Bestätigen: "Zurücksetzen abgeschlossen. Dieses Gerät entspricht jetzt
       der Sicherung."; der Stand der neuen Lektion ist weg, die gelöschte
       eigene Lektion ist wieder da, das später geladene Set ist weg, der

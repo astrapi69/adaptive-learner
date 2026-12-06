@@ -19,6 +19,18 @@ import {_resetStorageCacheForTests, getStorage} from "../../../storage";
 import {setUserId} from "../../../lib/learning/learnerState";
 import type {BackupPayload, RestoreSummary} from "../../../types/domain";
 import {notify} from "../../../utils/notify";
+import {exportPortableBackup} from "../../../lib/backup/portableBackup";
+import {saveBackupToDisk, type BackupSaveResult} from "../../../utils/backup-download";
+
+vi.mock("../../../lib/backup/portableBackup", async (importOriginal) => ({
+    ...(await importOriginal<typeof import("../../../lib/backup/portableBackup")>()),
+    exportPortableBackup: vi.fn(),
+}));
+
+vi.mock("../../../utils/backup-download", async (importOriginal) => ({
+    ...(await importOriginal<typeof import("../../../utils/backup-download")>()),
+    saveBackupToDisk: vi.fn(),
+}));
 
 vi.mock("../../../utils/notify", () => ({
     notify: {error: vi.fn(), success: vi.fn(), info: vi.fn(), warning: vi.fn()},
@@ -116,6 +128,8 @@ beforeEach(() => {
     );
     vi.mocked(notify.success).mockClear();
     vi.mocked(notify.error).mockClear();
+    vi.mocked(exportPortableBackup).mockReset();
+    vi.mocked(saveBackupToDisk).mockReset();
 });
 
 afterEach(() => {
@@ -167,6 +181,41 @@ describe("BackupSection: merge or reset (#3787)", () => {
             expect(vi.mocked(notify.success)).toHaveBeenCalledTimes(1);
         });
         expect(screen.queryByTestId("backup-reset-confirm")).not.toBeInTheDocument();
+    });
+
+    it("offers a backup of the current state in the dialog, and the reset waits for it", async () => {
+        const importSpy = vi.spyOn(getStorage().backup, "import").mockResolvedValue(SUMMARY);
+        let finishSave: (result: BackupSaveResult) => void = () => undefined;
+        vi.mocked(exportPortableBackup).mockResolvedValue(payloadOf(USER_ID));
+        vi.mocked(saveBackupToDisk).mockReturnValue(
+            new Promise((resolve) => {
+                finishSave = resolve;
+            }),
+        );
+        await loadBackup(payloadOf(USER_ID));
+
+        await click("backup-restore-mode-reset");
+        await click("backup-confirm");
+
+        expect(screen.getByTestId("backup-reset-backup-offer")).toBeInTheDocument();
+        await click("backup-reset-backup-btn");
+
+        await waitFor(() => {
+            expect(vi.mocked(exportPortableBackup)).toHaveBeenCalledWith(USER_ID);
+        });
+        // While the current state is being written, the reset cannot start.
+        expect(screen.getByTestId("backup-reset-confirm-confirm")).toBeDisabled();
+
+        await act(async () => {
+            finishSave({method: "download", filename: "current.alb"});
+        });
+
+        await waitFor(() => {
+            expect(screen.getByTestId("backup-reset-confirm-confirm")).not.toBeDisabled();
+        });
+        // The dialog stays open with the loaded backup, and nothing was reset.
+        expect(screen.getByTestId("backup-reset-confirm")).toBeInTheDocument();
+        expect(importSpy).not.toHaveBeenCalled();
     });
 
     it("sends nothing when the reset is cancelled in the dialog", async () => {

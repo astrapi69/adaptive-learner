@@ -97,6 +97,10 @@ Después de elegir el archivo, la app pregunta cómo se aplica la copia:
   Todo lo que se añadió o cambió desde la copia se elimina y no se puede
   recuperar. Un diálogo te pide confirmación antes de que ocurra nada.
 
+El diálogo de confirmación ofrece primero crear una copia del estado
+actual. Hazla si quizá quieras recuperar algo que el restablecimiento
+elimina.
+
 Un restablecimiento no toca: tus claves de IA, los demás perfiles de
 aprendizaje de este dispositivo y las listas que comparten todos los
 perfiles (materias, catálogo de insignias).

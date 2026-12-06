@@ -95,6 +95,10 @@ Depois de escolher o arquivo, o app pergunta como o backup é aplicado:
   o que foi adicionado ou alterado desde o backup é removido e não pode ser
   recuperado. Um diálogo pede confirmação antes que algo aconteça.
 
+A caixa de confirmação oferece primeiro criar uma cópia do estado
+atual. Cria-a se talvez quiseres recuperar algo que a redefinição
+remove.
+
 Uma redefinição não toca em: suas chaves de IA, os outros perfis de
 aprendizagem deste dispositivo e as listas que todos os perfis compartilham
 (matérias, catálogo de insígnias).

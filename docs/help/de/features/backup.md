@@ -96,6 +96,10 @@ Nach der Auswahl der Datei fragt die App, wie das Backup eingespielt wird:
   wurde, wird entfernt und lässt sich nicht zurückholen. Ein Dialog fragt
   vorher nach, bevor etwas geschieht.
 
+Der Bestätigungsdialog bietet zuerst an, ein Backup des jetzigen Stands
+zu erstellen. Nimm es, wenn du etwas zurückhaben könntest, das das
+Zurücksetzen entfernt.
+
 Ein Zurücksetzen lässt unberührt: deine KI-Schlüssel, die anderen
 Lernprofile auf diesem Gerät und die Listen, die sich alle Profile teilen
 (Fächer, Abzeichen-Katalog).

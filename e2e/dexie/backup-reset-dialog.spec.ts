@@ -124,9 +124,23 @@ test.describe("Backup - reset to the backup through the dialog (Dexie, #3787)", 
         await expect(page.getByTestId("backup-restore-mode-reset")).toBeChecked();
         expect(await tagNames(page), "cancel changes nothing").toEqual([IN_BACKUP, NEWER].sort());
 
-        // Confirm: the device matches the backup.
+        // The dialog offers a backup of the current state first: it downloads,
+        // the dialog stays open and nothing is reset yet.
         await page.getByTestId("backup-confirm").click();
         await expect(page.getByTestId("backup-reset-confirm")).toBeVisible();
+        await expect(page.getByTestId("backup-reset-backup-offer")).toBeVisible();
+        const [currentState] = await Promise.all([
+            page.waitForEvent("download", {timeout: 15000}),
+            page.getByTestId("backup-reset-backup-btn").click(),
+        ]);
+        expect(currentState.suggestedFilename()).toMatch(/\.alb$/);
+        await expect(page.getByTestId("backup-reset-confirm")).toBeVisible();
+        await expect(page.getByTestId("backup-reset-confirm-confirm")).toBeEnabled();
+        expect(await tagNames(page), "the offered backup changes nothing").toEqual(
+            [IN_BACKUP, NEWER].sort(),
+        );
+
+        // Confirm: the device matches the backup.
         await page.getByTestId("backup-reset-confirm-confirm").click();
         await expect(page.getByTestId("backup-summary")).toBeVisible({timeout: 15000});
         await expect(
