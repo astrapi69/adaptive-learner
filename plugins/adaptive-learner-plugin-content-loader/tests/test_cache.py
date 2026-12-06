@@ -94,6 +94,82 @@ class TestPathHelpers:
             tmp_path / "astrapi69--adaptive-learner-content" / "language-fr-a1" / "v1.0.0"
         )
 
+    @pytest.mark.parametrize(
+        ("source", "set_id", "version"),
+        [
+            ("..", SET_ID, VERSION),
+            (".", SET_ID, VERSION),
+            ("", SET_ID, VERSION),
+            ("owner\\name", SET_ID, VERSION),
+            ("c:name", SET_ID, VERSION),
+            ("owner\x00name", SET_ID, VERSION),
+            (SOURCE, "..", VERSION),
+            (SOURCE, ".", VERSION),
+            (SOURCE, "", VERSION),
+            (SOURCE, "set/inner", VERSION),
+            (SOURCE, "set\\inner", VERSION),
+            (SOURCE, "c:set", VERSION),
+            (SOURCE, "set\x00", VERSION),
+            (SOURCE, SET_ID, ""),
+            (SOURCE, SET_ID, ".."),
+            (SOURCE, SET_ID, "1/0"),
+            (SOURCE, SET_ID, "1\\0"),
+            (SOURCE, SET_ID, "1:0"),
+            (SOURCE, SET_ID, "1\x00"),
+        ],
+        ids=[
+            "source-parent",
+            "source-current",
+            "source-empty",
+            "source-backslash",
+            "source-drive-colon",
+            "source-nul",
+            "set_id-parent",
+            "set_id-current",
+            "set_id-empty",
+            "set_id-slash",
+            "set_id-backslash",
+            "set_id-drive-colon",
+            "set_id-nul",
+            "version-empty",
+            "version-parent",
+            "version-slash",
+            "version-backslash",
+            "version-colon",
+            "version-nul",
+        ],
+    )
+    def test_cache_path_refuses_a_part_that_is_not_one_directory_name(
+        self, tmp_path: Path, source: str, set_id: str, version: str
+    ) -> None:
+        with pytest.raises(ContentSchemaError):
+            cache_path_for_set(tmp_path, source, set_id, version)
+
+    def test_cache_path_keeps_a_source_slash_and_unicode_names(self, tmp_path: Path) -> None:
+        path = cache_path_for_set(tmp_path, "owner/name", "sätze-ü", "2.0.0-rc.1")
+        assert path == tmp_path / "owner--name" / "sätze-ü" / "v2.0.0-rc.1"
+
+    def test_set_level_helpers_refuse_a_set_id_that_is_not_one_directory_name(
+        self, tmp_path: Path
+    ) -> None:
+        with pytest.raises(ContentSchemaError):
+            list_cached_versions(tmp_path, SOURCE, "..")
+        with pytest.raises(ContentSchemaError):
+            cleanup_tmp_dirs(tmp_path, SOURCE, "..")
+
+    def test_store_set_writes_nothing_beside_the_cache_root(self, tmp_path: Path) -> None:
+        root = tmp_path / "cache"
+        with pytest.raises(ContentSchemaError):
+            store_set(
+                root,
+                "..",
+                "beside",
+                VERSION,
+                manifest_yaml=VALID_MANIFEST,
+                lessons={},
+            )
+        assert not (tmp_path / "beside").exists()
+
     def test_is_set_cached_false_when_empty(self, tmp_path: Path) -> None:
         assert is_set_cached(tmp_path, SOURCE, SET_ID, VERSION) is False
 
