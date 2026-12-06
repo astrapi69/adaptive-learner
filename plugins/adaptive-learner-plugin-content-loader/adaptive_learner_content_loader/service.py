@@ -339,14 +339,16 @@ class ContentLoaderService:
         for set_dir in base.iterdir():
             if not set_dir.is_dir():
                 continue
-            versions = list_cached_versions(
-                self.cache_root,
-                source_ref.source,
-                set_dir.name,
-            )
-            if not versions:
-                continue
             try:
+                # A directory whose name is not a valid set id raises
+                # ContentSchemaError here and is skipped like an unreadable set.
+                versions = list_cached_versions(
+                    self.cache_root,
+                    source_ref.source,
+                    set_dir.name,
+                )
+                if not versions:
+                    continue
                 latest = versions[-1]
                 manifest = read_manifest(
                     self.cache_root,
@@ -354,7 +356,7 @@ class ContentLoaderService:
                     set_dir.name,
                     latest,
                 )
-            except ContentLoaderError as err:  # pragma: no cover
+            except ContentLoaderError as err:
                 logger.warning(
                     "Skipping cached set %s/%s: %s",
                     source_ref.source,
