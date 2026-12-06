@@ -12,10 +12,12 @@ altında bulunur.
 - **Yedeğe sıfırla**: Bir yedeği geri yüklerken artık iki seçenek var.
   "Birleştir" varsayılan olarak kalır ve hâlâ hiçbir şeyi silmez. "Yedeğe
   sıfırla", bir onaydan sonra ilerlemeni, kendi derslerini ve indirdiğin
-  setleri tam olarak yedeğin durumuna getirir ve daha yeni olan her şeyi
-  kaldırır. Ya tamamen olur ya hiç olmaz, yapay zeka anahtarlarını ve diğer
-  profilleri korur ve başka bir profile ait yedek için sunulmaz. Geri yükle
-  düğmesindeki sayı, geri yüklemenin gerçekte neyi ekleyip güncelleyeceğini
+  setleri yedeğin durumuna getirir ve bunlarda daha yeni olanı kaldırır.
+  Ayarlar, yedekte bulunduğu ölçüde yedekten alınır; geri kalanı, örneğin
+  yedekten sonra verilen bir set durumu, olduğu gibi kalır. Ya tamamen olur
+  ya hiç olmaz, yapay zeka anahtarlarını ve diğer profilleri korur ve başka
+  bir profile ait yedek için sunulmaz. Geri yükle düğmesindeki sayı, geri
+  yüklemenin uyguladığı kuralın aynısıyla neyi ekleyip güncelleyeceğini
   söyler ve geri yükleme, yedekten sonra kendi setlerinden birinden
   kaldırdığın bir dersi geri getirir.
 - **Tekrar yalnızca sunabildiğini sayar**: alıştırması veya dersi bir set

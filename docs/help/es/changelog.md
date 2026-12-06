@@ -11,13 +11,15 @@ v1.61.0. Las notas técnicas completas por versión están en
 - **Restablecer según la copia de seguridad**: al restaurar una copia hay
   ahora dos opciones. «Combinar» sigue siendo la predeterminada y sigue sin
   borrar nada. «Restablecer según la copia» deja tu progreso, tus propias
-  lecciones y tus sets descargados exactamente como estaban en la copia y
-  elimina todo lo más reciente, tras una confirmación. Ocurre por completo o
-  no ocurre, conserva tus claves de IA y otros perfiles, y no se ofrece para
-  una copia que pertenece a otro perfil. El número del botón de restaurar
-  indica lo que la restauración añadirá y actualizará de verdad, y una
-  restauración recupera una lección que quitaste de uno de tus propios sets
-  después de hacer la copia.
+  lecciones y tus sets descargados como estaban en la copia y elimina lo que
+  en ellos es más reciente, tras una confirmación. Los ajustes se toman de
+  la copia cuando los contiene; el resto, como el estado de un set fijado
+  después de la copia, se queda. Ocurre por completo o no ocurre, conserva
+  tus claves de IA y otros perfiles, y no se ofrece para una copia que
+  pertenece a otro perfil. El número del botón de restaurar indica lo que la
+  restauración añadirá y actualizará, según la misma regla que aplica la
+  restauración, y una restauración recupera una lección que quitaste de uno
+  de tus propios sets después de hacer la copia.
 - **El repaso cuenta solo lo que puede ofrecer**: los elementos cuyo
   ejercicio o lección eliminó una actualización de un set ya no quedan
   pendientes para siempre, y el panel, la insignia de la cabecera y el

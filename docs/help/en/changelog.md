@@ -9,14 +9,16 @@ technical notes per version are under
 ## v2.18.0 - Reset to a backup, a calmer review
 
 - **Reset to the backup**: restoring a backup now offers two choices.
-  "Merge" stays the default and still deletes nothing. "Reset to the
-  backup" brings your progress, your own lessons and your downloaded sets
-  exactly to the backup's state and removes everything newer, after a
-  confirmation. It happens completely or not at all, keeps your AI keys and
-  other profiles, and is not offered for a backup that belongs to another
-  profile. The count on the restore button says what the restore will really
-  add and update, and a restore brings back a lesson you removed from one of
-  your own sets after the backup was made.
+  "Merge" stays the default and still deletes nothing. "Reset to the backup"
+  brings your progress, your own lessons and your downloaded sets to the
+  backup's state and removes what is newer in them, after a confirmation.
+  Settings come from the backup where it holds them; the rest, such as a set
+  status given after the backup, stays. It happens completely or not at all,
+  keeps your AI keys and other profiles, and is not offered for a backup
+  that belongs to another profile. The count on the restore button says what
+  the restore will add and update, by the same rule the restore applies, and
+  a restore brings back a lesson you removed from one of your own sets after
+  the backup was made.
 - **Review counts only what it can serve**: elements whose exercise or
   lesson a set update removed no longer stay due forever, and the dashboard,
   the header badge and the reminder stop counting them. Review cards recorded

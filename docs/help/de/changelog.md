@@ -9,14 +9,16 @@ Die vollständigen, technischen Notizen pro Version stehen unter
 ## v2.18.0 - Auf ein Backup zurücksetzen, ruhigere Wiederholung
 
 - **Auf das Backup zurücksetzen**: Beim Wiederherstellen eines Backups gibt
-  es jetzt zwei Möglichkeiten. „Zusammenführen" bleibt die Voreinstellung und
-  löscht weiterhin nichts. „Auf das Backup zurücksetzen" bringt deinen
+  es jetzt zwei Möglichkeiten. „Zusammenführen" bleibt die Voreinstellung
+  und löscht weiterhin nichts. „Auf das Backup zurücksetzen" bringt deinen
   Fortschritt, deine eigenen Lektionen und deine heruntergeladenen Sets nach
-  einer Bestätigung genau auf den Stand des Backups und entfernt alles
-  Neuere. Es geschieht ganz oder gar nicht, behält deine KI-Schlüssel und
-  andere Profile und wird für ein Backup eines anderen Profils nicht
-  angeboten. Die Zahl auf dem Wiederherstellen-Knopf nennt, was die
-  Wiederherstellung wirklich hinzufügt und aktualisiert, und eine
+  einer Bestätigung auf den Stand des Backups und entfernt, was darin neuer
+  ist. Einstellungen kommen aus dem Backup, soweit es sie enthält; der Rest,
+  etwa ein nach dem Backup gesetzter Set-Status, bleibt. Es geschieht ganz
+  oder gar nicht, behält deine KI-Schlüssel und andere Profile und wird für
+  ein Backup eines anderen Profils nicht angeboten. Die Zahl auf dem
+  Wiederherstellen-Knopf nennt nach derselben Regel, die die
+  Wiederherstellung anwendet, was sie hinzufügt und aktualisiert, und eine
   Wiederherstellung bringt eine Lektion zurück, die du nach dem Backup aus
   einem eigenen Set entfernt hast.
 - **Wiederholung zählt nur, was sie stellen kann**: Elemente, deren Übung
