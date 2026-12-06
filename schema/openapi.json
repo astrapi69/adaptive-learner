@@ -1250,6 +1250,17 @@
             ],
             "title": "Retired At"
           },
+          "retired_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Retired Reason"
+          },
           "run_id": {
             "default": 1,
             "title": "Run Id",
@@ -4720,6 +4731,50 @@
         "title": "ResolveResponse",
         "type": "object"
       },
+      "RetireUnservableIn": {
+        "description": "#3952: retire rows the installed set can no longer serve a question\nfor. ``reason`` says which part is gone; \"author\" is not accepted here,\nthat reason belongs to the manifest's ``retired_ids`` path.",
+        "properties": {
+          "reason": {
+            "enum": [
+              "exercise_missing",
+              "lesson_missing",
+              "element_missing",
+              "superseded"
+            ],
+            "title": "Reason",
+            "type": "string"
+          },
+          "row_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 1000,
+            "minItems": 1,
+            "title": "Row Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "row_ids",
+          "reason"
+        ],
+        "title": "RetireUnservableIn",
+        "type": "object"
+      },
+      "RetireUnservableResult": {
+        "description": "Outcome of a retire-unservable call: rows newly retired. Rows already\nretired keep their first reason and are not counted.",
+        "properties": {
+          "retired": {
+            "title": "Retired",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "retired"
+        ],
+        "title": "RetireUnservableResult",
+        "type": "object"
+      },
       "ReviewQueueItemOut": {
         "description": "One item in the SRS review queue (Phase 46C / C11 /\nP-129). All ElementError fields plus the computed\nscheduling fields ``suggested_review_at`` + ``overdue``.\nMirrors ``app.services.element_srs.ReviewQueueItem``.",
         "properties": {
@@ -7690,7 +7745,7 @@
     },
     "/api/backup/import": {
       "post": {
-        "description": "Restore a previously-exported JSON backup payload.\n\nThe body IS the backup JSON object — the frontend reads the\nuser-picked ``.json`` file client-side (FileReader.readAsText)\nand POSTs the parsed object directly. Matches the existing\nJSON-body pattern used by the other routers and avoids the\n``python-multipart`` runtime dependency that ``UploadFile``\ndrags in.\n\nMerge semantics: never deletes, only inserts new records or\nupdates mutable rows where the backup's timestamp is newer.\nAPI keys are ignored even if present in the payload.",
+        "description": "Restore a previously-exported JSON backup payload.\n\nThe body IS the backup JSON object — the frontend reads the\nuser-picked ``.json`` file client-side (FileReader.readAsText)\nand POSTs the parsed object directly. Matches the existing\nJSON-body pattern used by the other routers and avoids the\n``python-multipart`` runtime dependency that ``UploadFile``\ndrags in.\n\n``mode=merge`` (default): never deletes, only inserts new records\nor updates mutable rows where the backup's timestamp is newer.\n``mode=reset`` (#3787): the installation ends up exactly at the\nbackup's state, all or nothing. API keys are ignored even if\npresent in the payload, and are kept in both modes.",
         "operationId": "import_backup_api_backup_import_post",
         "parameters": [
           {
@@ -7699,6 +7754,22 @@
             "required": true,
             "schema": {
               "title": "User Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "merge: add and update, delete nothing. reset: end up exactly at the backup, all or nothing.",
+            "in": "query",
+            "name": "mode",
+            "required": false,
+            "schema": {
+              "default": "merge",
+              "description": "merge: add and update, delete nothing. reset: end up exactly at the backup, all or nothing.",
+              "enum": [
+                "merge",
+                "reset"
+              ],
+              "title": "Mode",
               "type": "string"
             }
           }
@@ -14770,6 +14841,59 @@
           }
         },
         "summary": "Remap Exercise Ids",
+        "tags": [
+          "Progress"
+        ]
+      }
+    },
+    "/api/users/{user_id}/element-errors/retire-unservable": {
+      "post": {
+        "description": "#3952: retire rows whose exercise or lesson the installed set no\nlonger holds, with the reason. Retired rows keep their history but leave\nreview scheduling + due counts. Idempotent; one call is one transaction.",
+        "operationId": "retire_unservable_api_users__user_id__element_errors_retire_unservable_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "title": "User Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RetireUnservableIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetireUnservableResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Retire Unservable",
         "tags": [
           "Progress"
         ]

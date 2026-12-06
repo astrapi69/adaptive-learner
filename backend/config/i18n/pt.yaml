@@ -682,7 +682,7 @@ settings:
   cluster_data_sources: "Fontes"
   cluster_data_sources_desc: "Repositórios de conteúdo e sua entrada no diretório."
   cluster_data_sync: "Sincronização"
-  cluster_data_sync_desc: "Emparelhar dispositivos e manter os dados alinhados."
+  cluster_data_sync_desc: "Parear dispositivos e sincronizar dados: em preparação."
   cluster_data_offline: "Conteúdo offline"
   cluster_data_offline_desc: "A cache de lições e o tamanho das lições salvas."
   cluster_data_backup: "Cópia de segurança e exportação"
@@ -896,8 +896,6 @@ settings:
   voice:
     tts_enabled: Mostrar botões de voz
     tts_enabled_help: Lê respostas da IA em voz alta.
-    auto_play: Reproduzir respostas da IA automaticamente
-    auto_play_help: 'Fala cada resposta automaticamente (padrão: desativado).'
     tts_voice: Voz
     tts_voice_help: 'Padrão: melhor correspondência com seu idioma.'
     voice_default: Padrão (auto)
@@ -1113,6 +1111,10 @@ backup:
   invalid_format: Este arquivo não é um backup válido do Adaptive Learner.
   not_a_backup_file: 'Este arquivo não é um arquivo de backup válido. Escolha um arquivo exportado com ''Criar backup''.'
   version_mismatch: "Esta cópia é da versão {{from}}; esta app é a {{to}}. Reveja as alterações abaixo e confirme a importação."
+  newer_version_restored: "Esta cópia foi criada por uma versão mais recente da app (formato de cópia {{version}}). Todo o seu conteúdo foi restaurado."
+  newer_version_skipped: "Esta cópia foi criada por uma versão mais recente da app (formato de cópia {{version}}). Foi restaurado tudo o que esta versão conhece; ignorado: {{segments}}."
+  newer_major_rejected: "Esta cópia usa o formato de cópia {{version}} e esta versão da app lê o formato {{supported}}. Atualize a app e importe a cópia novamente."
+  unknown_version_rejected: "Não é possível ler a versão de formato desta cópia, por isso não foi importada."
   too_large: 'Este arquivo de backup é muito grande (mais de 100 MB).'
   export_error: 'Falha no backup: {{detail}}'
   export_failed: "Falha no backup."
@@ -1189,6 +1191,18 @@ backup:
   compare_markdown_downloaded: Diferença exportada.
   compare_export_failed: "Não foi possível exportar a comparação."
   confirm_with_counts: Restaurar ({{added}} adicionados, {{updated}} atualizados)
+  restore_mode_label: "Como o backup deve ser aplicado?"
+  restore_mode_merge: "Mesclar"
+  restore_mode_merge_hint: "Adiciona o que falta neste dispositivo e não apaga nada. O que você apagou depois do backup volta."
+  restore_mode_reset: "Redefinir para o backup"
+  restore_mode_reset_hint: "Este dispositivo fica exatamente como no backup. Tudo o que for mais recente é removido."
+  reset_confirm_title: "Redefinir este dispositivo para o backup?"
+  reset_confirm_body: "Seu progresso, suas próprias lições e seus sets baixados ficarão exatamente como no backup. Tudo o que foi adicionado ou alterado desde então é removido e não pode ser recuperado. Suas chaves de IA são mantidas."
+  reset_confirm_button: "Redefinir para o backup"
+  reset_summary: "Redefinição concluída. Este dispositivo agora corresponde ao backup."
+  reset_shared_sets_note: "Todos os perfis deste dispositivo compartilham os sets. A redefinição os altera para todos os perfis."
+  reset_foreign_unavailable: "Este backup pertence a outro perfil de aprendizagem. Uma redefinição substituiria tudo no perfil ativo pelos dados do outro, por isso ele só pode ser mesclado."
+  reset_failed: "A redefinição não foi aplicada. Nada foi alterado."
   auto_compare_as_a: Comparar como A
   auto_compare_as_b: Comparar como B
   compare_auto_label: Backup automático {{date}}
@@ -1353,8 +1367,10 @@ sync:
   no_camera: Nenhuma câmera disponível
   no_camera_hint: Este dispositivo não tem câmera disponível. Use a opção de colar o link.
   no_user: Conclua a integração antes de gerar um código de pareamento.
+  not_available_yet: "A sincronização ainda não está disponível."
   now: Sincronizar agora
   pair_error: Não foi possível parear o dispositivo.
+  pairing_unavailable: "O pareamento está em preparação: nenhum dispositivo consegue usar um código de pareamento ainda."
   paired: Dispositivo pareado.
   paired_at: Pareado
   pairing: Pareando…
@@ -2509,6 +2525,7 @@ content:
     button: "Compartilhar"
     aria: "Compartilhar o conjunto '{title}'"
     title: "Compartilhar conjunto"
+    short_hint: "Este link abre o set diretamente. Ele continua válido enquanto o set mantiver o seu identificador."
   filter:
     all_sources: "Todas as fontes"
     official: "Oficial"
@@ -2535,6 +2552,10 @@ content:
     progress_done: "{done} de {total} lições concluídas"
     current_lesson: "Continuar aqui"
     lesson_completed: "Concluído"
+    from_repo: "Do repositório {repo}"
+    add_explain: "Este set vem de um repositório que você ainda não adicionou. Ao começar, esse repositório é adicionado às suas fontes de conteúdo."
+    add_start: "Adicionar e começar"
+    offline_hint: "Parece que você está offline. Tente novamente quando estiver online."
   repo_export:
     button: "Compartilhar como repositório"
     title: "Compartilhar como repositório"
@@ -3004,7 +3025,6 @@ content:
     ready_to_share: "Tudo pronto. Compartilhar sua lição como pull request?"
     share_button: Compartilhar
     thanks: Obrigado por compartilhar! A sua contribuição ajuda outros estudantes.
-    submitted: "Um pull request foi aberto no GitHub com sua lição pré-preenchida. Revise e clique em \"Create pull request\" - a CI do repositório de conteúdo o valida automaticamente."
     view_submission: "Abrir o pull request no GitHub"
     view_upload: "Abrir a página de upload do GitHub"
     popup_blocked: "O seu navegador bloqueou a aba do GitHub. Clique no link abaixo para abri-la manualmente."

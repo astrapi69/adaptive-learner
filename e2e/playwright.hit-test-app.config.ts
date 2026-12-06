@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { vitePreviewCommand } from "./helpers/vite-preview";
 
 /**
  * App-level hit-test offset harness (#1569) — real app, Dexie preview, no backend.
@@ -49,7 +50,7 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: `cd ../frontend && npx vite preview --port ${PREVIEW_PORT} --strictPort`,
+      command: vitePreviewCommand(PREVIEW_PORT),
       url: `http://localhost:${PREVIEW_PORT}`,
       reuseExistingServer: !process.env.CI,
       timeout: 30_000,

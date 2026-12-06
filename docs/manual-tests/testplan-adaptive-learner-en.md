@@ -351,6 +351,41 @@ Never run yet. Do it NOW.
       profile. Afterwards: profile A stays active, B's lesson shows its
       progress on the learning path, A's paused lesson is still under
       "Continue", no error message.
+- [ ] TC-1003 Backup from a newer version (#3827): export an `.alb`, unpack its
+      `data.json`, set `version` to `1.99.0` and add a block
+      `"future": {"x": 1}`, then import the file as `.json` via Settings →
+      Data. The import completes, and a note names backup format 1.99.0 and
+      "skipped: future". Without the extra block the note says "Everything
+      in it was restored." An unchanged backup shows no note. Once in
+      server mode and once in browser mode.
+- [ ] TC-1004 Unreadable or too new backup (#3827): import the same `data.json`
+      with `version` `2.0.0` → rejected, the message names 2.0.0 and 1.x,
+      nothing is applied. With `version` `abc` → "The format version of
+      this backup cannot be read". Both also in onboarding via "Restore
+      from existing backup".
+- [ ] TC-1014 Merge or reset (#3787): after choosing a backup file in Settings →
+      Data, "How should the backup be applied?" offers "Merge" and "Reset to
+      the backup", with "Merge" chosen. Left alone, the restore button merges
+      at once
+      as before: nothing is deleted, a lesson started after the backup is
+      still there.
+- [ ] TC-1015 Reset to the backup (#3787): export a backup; afterwards start a new
+      lesson, delete one of your own lessons and download another set.
+      Import the backup, choose "Reset to the backup": the button now reads
+      "Reset to the backup" and opens a dialog that says what is removed,
+      that the AI keys stay, and that the sets are shared by all profiles.
+      It offers "Create a backup first?" with "Create backup": the current
+      state is saved, the reset button waits until the file is written,
+      and the dialog stays open.
+      "Cancel" changes nothing. After confirming: "Reset complete. This
+      device now matches the backup."; the new lesson's progress is gone,
+      the deleted own lesson is back, the set downloaded later is gone, the
+      AI key still works. Once in server mode and once in browser mode.
+- [ ] TC-1016 Reset with another profile's backup (#3787): import a backup made
+      under a different learner profile. "Reset to the backup" cannot be
+      chosen, and the text below it says why (a reset would replace
+      everything in the active profile with the other profile's data).
+      "Merge" still works.
 
 ---
 
@@ -1147,7 +1182,8 @@ areas of the Data tab in the fixed #1451 order.
       area whose heading is at the top of the screen; the address does NOT
       change
 - [ ] TC-0294 Both storage modes (API + Dexie): bar and deep link behave the same;
-      in Dexie mode the "Sync" area shows the desktop-only notice
+      in Dexie mode the "Sync" area shows the notice "Sync is not available
+      yet."
 
 ### TS-0043 Learning tab: section bar + deep link (#2961)
 
@@ -1580,6 +1616,19 @@ with the same source and target language or with a knowledge domain
       no error, "Continue" stays enabled; for a language set the same
       entry still reads "Select a level…" and blocks "Continue" with
       "Choose a CEFR level (A1-C2)."
+
+### TS-0141 Share wizard - the lesson content is never in the GitHub address (#3839)
+
+Where: share wizard step 4, without a GitHub token under Settings >
+Integrations. A small lesson of your own (one card, one theory step).
+
+- [ ] TC-1010 Press "Share": GitHub opens the file editor at the right path, title and
+      description are filled in, the content field of the editor is empty; the
+      address bar holds `filename`, `message` and `description`, but no
+      `value` and no text from the lesson
+- [ ] TC-1011 The same action downloads the lesson file; the wizard shows the
+      instructions for pasting the file's content and the button "Copy
+      pull-request description"
 
 ### TS-0054 Create-Lesson wizard (`/create-lesson`, v2.3.0)
 
@@ -2656,6 +2705,32 @@ switch the section on in Settings first or press "Detailed evaluation"
 - [ ] TC-0573 Reference/demo sets (graded-quiz-demo) do NOT appear in
       Discover/My Content (#1702/#1706)
 - [ ] TC-0574 Per-set share link opens the set detail page directly (#1572)
+- [ ] TC-1005 Short set link for a set of a recommended repository not added yet
+      (#3819): open `/content/set/ki-einsteiger-from-de` in a fresh profile -
+      the card shows the title, level, lesson count and "From the repository
+      KI", plus the note that starting adds the repository; "Add & start"
+      connects the repository, downloads the set and opens the first lesson;
+      afterwards the repository is listed under Settings → Data
+- [ ] TC-1006 Short set link offline (#3819): with the device offline, open a set
+      link of a repository not added yet whose registry was never loaded -
+      "Set not found" appears with the note about being offline; online,
+      with an unknown id, the note does not appear
+- [ ] TC-1009 Short set link in an out-of-date app (#3819): in the installed app
+      (browser mode) on an older build while a newer one is deployed, open a
+      set link that build cannot resolve - below "Set not found", "A new
+      version is available" appears with "Update", also when the update
+      banner was closed with "Later" before; "Update" reloads the same
+      address and the set appears; with a current app or the device offline
+      the note does not appear
+- [ ] TC-1007 Sharing gives the short link where the recipient can resolve it (#3819):
+      share an official set and a set of an added recommended repository -
+      the dialog shows `…/content/set/<id>` and the note that the link stays
+      valid as long as the set keeps its id; a set of your own repository
+      outside the recommendations shows
+      `…/add-repo?repo=<owner>/<repo>&set=<id>` (without `branch=main`) and
+      the note about public repositories
+- [ ] TC-1008 A link shared before #3819 with `url=` (`/add-repo?url=<owner>%2F<repo>&branch=main`)
+      still opens the "Add repository" dialog with the right repository
 - [ ] TC-0575 Add a registered content repo (register-a-repo #1511)
 - [ ] TC-0576 Manifest fallback for own repos without a search-index.json (#2562):
       connect your own repo via Settings → Data → "Add a repository" that
@@ -3994,6 +4069,18 @@ keep the developer tools open on the Network tab.
       dialog appears, neither version of the entry contains an `api_key_`
       field, and "Smart Merge (AI)" sends the AI provider no key (Network
       tab: the request to the provider)
+
+### TS-0142 The Sync area says what works today (#3858)
+
+- [ ] TC-1012 Desktop app (storage mode Server), Settings > Data > Sync: the
+      description of the area ends with "in preparation"; "Generate pairing
+      code" is disabled, above it stands the reason ("Pairing is in
+      preparation: no device can redeem a pairing code yet."), the same text
+      shows as the tooltip of the button; host and port cannot be changed; no
+      QR code appears
+- [ ] TC-1013 Browser mode (GitHub Pages / Dexie), the same area: the heading
+      "Sync" stays visible, below it reads "Sync is not available yet."; no
+      pointer to the desktop app
 
 ## Automated: Unit + Component Tests (Vitest, 7200+;
 ## current number see docs/audits/current-coverage.md)

@@ -682,7 +682,7 @@ settings:
   cluster_data_sources: "Fuentes"
   cluster_data_sources_desc: "Repositorios de contenido y tu entrada en el directorio."
   cluster_data_sync: "Sincronización"
-  cluster_data_sync_desc: "Vincular dispositivos y mantener los datos al día."
+  cluster_data_sync_desc: "Vincular dispositivos y sincronizar datos: en preparación."
   cluster_data_offline: "Contenido sin conexión"
   cluster_data_offline_desc: "La caché de lecciones y el tamaño de las lecciones guardadas."
   cluster_data_backup: "Copia de seguridad y exportación"
@@ -896,8 +896,6 @@ settings:
   voice:
     tts_enabled: Mostrar botones de voz
     tts_enabled_help: Lee respuestas de IA en voz alta.
-    auto_play: Reproducir respuestas IA automáticamente
-    auto_play_help: 'Habla cada respuesta automáticamente (predeterminado: desactivado).'
     tts_voice: Voz
     tts_voice_help: 'Predeterminado: mejor coincidencia con tu idioma.'
     voice_default: Predeterminado (auto)
@@ -1113,6 +1111,10 @@ backup:
   invalid_format: "Este archivo no es una copia de seguridad válida de Adaptive Learner."
   not_a_backup_file: 'Este archivo no es un archivo de copia de seguridad válido. Elige un archivo exportado con ''Crear copia de seguridad''.'
   version_mismatch: "Esta copia es de la versión {{from}}; esta app es la {{to}}. Revisa los cambios abajo y confirma la importación."
+  newer_version_restored: "Esta copia la creó una versión más reciente de la app (formato de copia {{version}}). Se restauró todo su contenido."
+  newer_version_skipped: "Esta copia la creó una versión más reciente de la app (formato de copia {{version}}). Se restauró todo lo que conoce esta versión; omitido: {{segments}}."
+  newer_major_rejected: "Esta copia usa el formato de copia {{version}} y esta versión de la app lee el formato {{supported}}. Actualiza la app y vuelve a importar la copia."
+  unknown_version_rejected: "No se puede leer la versión de formato de esta copia, así que no se importó."
   too_large: 'Este archivo de copia de seguridad es demasiado grande (más de 100 MB).'
   export_error: "La copia de seguridad falló: {{detail}}"
   export_failed: "La copia de seguridad falló."
@@ -1189,6 +1191,18 @@ backup:
   compare_markdown_downloaded: "Diferencias exportadas."
   compare_export_failed: "No se pudo exportar la comparación."
   confirm_with_counts: "Restaurar ({{added}} añadidos, {{updated}} actualizados)"
+  restore_mode_label: "¿Cómo se debe aplicar la copia de seguridad?"
+  restore_mode_merge: "Combinar"
+  restore_mode_merge_hint: "Añade lo que le falta a este dispositivo y no borra nada. Lo que borraste después de la copia vuelve a aparecer."
+  restore_mode_reset: "Restablecer a la copia"
+  restore_mode_reset_hint: "Este dispositivo queda exactamente como en la copia. Todo lo más reciente se elimina."
+  reset_confirm_title: "¿Restablecer este dispositivo a la copia de seguridad?"
+  reset_confirm_body: "Tu progreso, tus propias lecciones y tus sets descargados quedarán exactamente como en la copia. Todo lo que se añadió o cambió desde entonces se elimina y no se puede recuperar. Tus claves de IA se conservan."
+  reset_confirm_button: "Restablecer a la copia"
+  reset_summary: "Restablecimiento completado. Este dispositivo coincide ahora con la copia."
+  reset_shared_sets_note: "Todos los perfiles de este dispositivo comparten los sets. El restablecimiento los cambia para todos los perfiles."
+  reset_foreign_unavailable: "Esta copia pertenece a otro perfil de aprendizaje. Un restablecimiento sustituiría todo el perfil activo por los datos del otro, por eso solo se puede combinar."
+  reset_failed: "El restablecimiento no se aplicó. No se cambió nada."
   auto_compare_as_a: "Comparar como A"
   auto_compare_as_b: "Comparar como B"
   compare_auto_label: "Copia automática {{date}}"
@@ -1353,8 +1367,10 @@ sync:
   no_camera: "No hay cámara disponible"
   no_camera_hint: "Este dispositivo no tiene cámara. Usa en su lugar la opción de pegar el enlace."
   no_user: "Completa la introducción antes de generar un código de emparejamiento."
+  not_available_yet: "La sincronización aún no está disponible."
   now: "Sincronizar ahora"
   pair_error: "No se pudo emparejar el dispositivo."
+  pairing_unavailable: "El emparejamiento está en preparación: ningún dispositivo puede usar todavía un código de emparejamiento."
   paired: "Dispositivo emparejado."
   paired_at: "Emparejado"
   pairing: "Emparejando…"
@@ -2511,6 +2527,7 @@ content:
     button: "Compartir"
     aria: "Compartir el conjunto '{title}'"
     title: "Compartir conjunto"
+    short_hint: "Este enlace abre el set directamente. Sigue siendo válido mientras el set conserve su identificador."
   filter:
     all_sources: "Todas las fuentes"
     official: "Oficial"
@@ -2537,6 +2554,10 @@ content:
     progress_done: "{done} de {total} lecciones completadas"
     current_lesson: "Continuar aquí"
     lesson_completed: "Completado"
+    from_repo: "Del repositorio {repo}"
+    add_explain: "Este set procede de un repositorio que aún no has añadido. Al empezar, ese repositorio se añade a tus fuentes de contenido."
+    add_start: "Añadir y empezar"
+    offline_hint: "Parece que no tienes conexión. Vuelve a intentarlo cuando estés en línea."
   repo_export:
     button: "Compartir como repositorio"
     title: "Compartir como repositorio"
@@ -3006,7 +3027,6 @@ content:
     ready_to_share: "Todo listo. ¿Compartir tu lección como pull request?"
     share_button: Compartir
     thanks: ¡Gracias por compartir! Tu contribución ayuda a otras personas que aprenden.
-    submitted: "Se abrió un pull request en GitHub con tu lección rellenada. Revísalo y haz clic en \"Create pull request\"; la CI del repositorio de contenido lo valida automáticamente."
     view_submission: "Abrir el pull request en GitHub"
     view_upload: "Abrir la página de subida de GitHub"
     popup_blocked: "Tu navegador bloqueó la pestaña de GitHub. Haz clic en el enlace de abajo para abrirla manualmente."

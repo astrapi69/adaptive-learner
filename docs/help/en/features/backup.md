@@ -75,6 +75,42 @@ notice** (toast) appears that does not disappear on its own - so
 you never miss an error. In Developer Mode (Settings > Diagnostics & Support)
 the message contains the technical details for a GitHub issue.
 
+If the same lesson is on this device and in the backup, the two
+are merged: a completed lesson stays completed, unless it was
+restarted after that completion. Of two lessons in progress, the
+one that got further is kept. The attempts, the best result and
+the attempt history of both sides are kept.
+
+### Merge or reset
+
+After you choose the file, the app asks how the backup is applied:
+
+- **Merge** is preselected. It adds what this device lacks and deletes
+  nothing. Something you deleted after the backup comes back.
+- **Reset to the backup** brings this device exactly to the state of the
+  backup: your progress, your own lessons and your downloaded sets.
+  Anything added or changed since the backup is removed and cannot be
+  brought back. A dialog asks you to confirm before anything happens.
+
+The confirmation dialog first offers to create a backup of the current
+state. Take it if you might want something back that the reset removes.
+
+A reset leaves alone: your AI keys, the other learner profiles on this
+device, and the lists every profile shares (subjects, badge catalog).
+
+The sets are shared by all profiles on a device, so a reset changes them
+for every profile.
+
+A reset happens completely or not at all. If the backup cannot be applied
+in full, nothing is changed, and the app tells you so.
+
+A backup that belongs to another profile can only be merged: a reset would
+replace everything in your active profile with the other profile's data.
+
+Values kept only in this browser, such as display settings, are applied as
+in a merge: what the backup holds replaces yours, what it does not hold
+stays.
+
 ---
 
 ## Cross-identity import
@@ -113,6 +149,12 @@ file** - a ZIP archive that bundles the data tables, the
 localStorage snapshot and the content sets. `.alb` files are
 accepted at every backup-import surface (Settings → Data and the
 Danger Zone). Older single-JSON backups still import cleanly.
+
+A backup from a newer version of the app is restored with
+everything this version knows, and a note afterwards names what it
+skipped. A backup this version cannot read, because its format is
+too new or its version cannot be read, is not imported, and a
+message says why.
 
 !!! note "Privacy"
     The backup stays entirely in your hands. It is only stored

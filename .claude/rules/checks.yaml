@@ -94,6 +94,13 @@ checks:
     wired_in: .github/workflows/smoke-nightly.yml; scripts/smoke_nightly_report.py; backend/tests/test_smoke_nightly_report.py
     probe: script_exists=scripts/smoke_nightly_report.py | ci_step=.github/workflows/smoke-nightly.yml::smoke::Read the night::smoke_nightly_report.py
 
+  - id: status-board
+    verifies: STATUS.md and BOARD.md cover every open issue of the repositories in status/repos.yaml and match GitHub - every open issue has a status/waits.yaml entry, no entry belongs to a closed or unknown issue, no issue moved after its entry was checked, no blocked_by names a closed or unknown issue, both files are no older than the newest issue movement and equal a fresh render, no ecosystem repository is unlisted; exits 2 when it cannot read GitHub (#3889)
+    rule: none (night-shift report; every merge and comment moves the state, so a merge gate would block unrelated PRs)
+    status: active
+    wired_in: scripts/status_board.py; make status-check; .github/workflows/status-board.yml; backend/tests/test_status_board.py
+    probe: script_exists=backend/tests/test_status_board.py | make_target=status-check | ci_step=.github/workflows/status-board.yml::status::Check the status files::status_board.py check
+
   - id: testplan-parity
     verifies: the DE and EN manual test plans stay in sync - equal checkpoint and section counts, and the same multiset of issue references; compares content, never order, because the two plans order their sections differently (#3069, after #3065 found two DE-only checkpoints by hand)
     rule: ai-workflow/testplan-policy.md#core-rules
@@ -177,6 +184,13 @@ checks:
     status: active
     wired_in: make verify-docs; .github/workflows/ci.yml; backend/tests/test_verify_docs_privacy_promises.py
     probe: script_exists=backend/tests/test_verify_docs_privacy_promises.py | ci_step=.github/workflows/ci.yml::docs-verification::Verify documentation for drift::verify_docs.py
+
+  - id: privacy-date
+    verifies: every docs/help/<lang>/legal/privacy.md that differs from the merge base carries a readable date line, and when its text changed, a date no older than the change (the newest commit's author date, today for an uncommitted change); a body change under an unchanged date fails in all eight languages, a dated change, a same-day second edit and a date-only change pass, a file outside legal/ is ignored, and an unresolvable base exits 2 (cannot check) (#3823)
+    rule: none (#3823 - a policy whose text changes while its date stays is a silent false statement)
+    status: active
+    wired_in: make check-privacy-date; make ci; .github/workflows/ci.yml; backend/tests/test_check_privacy_date.py
+    probe: script_exists=backend/tests/test_check_privacy_date.py | make_target=check-privacy-date | ci_step=.github/workflows/ci.yml::docs-verification::Changed privacy policies carry the date of their change (#3823)::check_privacy_date.py
 
   - id: i18n-one-term-per-concept
     verifies: no catalog value uses a term rejected for its concept (de Session/Streak/Strähne, fr séance, ja ストリーク, ko 스트릭); frontend/src/data/i18n-terms.json is where the term decisions live, read by this test and by help-terms (#3433)

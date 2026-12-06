@@ -77,6 +77,47 @@ Fehler-Hinweis** (Toast), der nicht von selbst verschwindet - so
 Diagnose & Support) enthält die Meldung die technischen Details für einen
 GitHub-Issue.
 
+Ist dieselbe Lektion auf diesem Gerät und im Backup, werden beide
+zusammengeführt: Eine abgeschlossene Lektion bleibt abgeschlossen,
+außer sie wurde nach diesem Abschluss neu gestartet. Von zwei
+laufenden Lektionen bleibt die, die weiter gekommen ist. Die
+Versuche, das beste Ergebnis und der Verlauf beider Seiten bleiben
+erhalten.
+
+### Zusammenführen oder zurücksetzen
+
+Nach der Auswahl der Datei fragt die App, wie das Backup eingespielt wird:
+
+- **Zusammenführen** ist vorausgewählt. Es ergänzt, was diesem Gerät fehlt,
+  und löscht nichts. Was du nach dem Backup gelöscht hast, kommt zurück.
+- **Auf die Sicherung zurücksetzen** bringt dieses Gerät genau auf den
+  Stand des Backups: deinen Lernstand, deine eigenen Lektionen und deine
+  heruntergeladenen Sets. Alles, was seit dem Backup dazukam oder geändert
+  wurde, wird entfernt und lässt sich nicht zurückholen. Ein Dialog fragt
+  vorher nach, bevor etwas geschieht.
+
+Der Bestätigungsdialog bietet zuerst an, ein Backup des jetzigen Stands
+zu erstellen. Nimm es, wenn du etwas zurückhaben könntest, das das
+Zurücksetzen entfernt.
+
+Ein Zurücksetzen lässt unberührt: deine KI-Schlüssel, die anderen
+Lernprofile auf diesem Gerät und die Listen, die sich alle Profile teilen
+(Fächer, Abzeichen-Katalog).
+
+Die Sets teilen sich alle Profile eines Geräts. Ein Zurücksetzen ändert sie
+deshalb für jedes Profil.
+
+Ein Zurücksetzen geschieht ganz oder gar nicht. Lässt sich das Backup nicht
+vollständig einspielen, wird nichts geändert, und die App sagt es dir.
+
+Ein Backup, das zu einem anderen Profil gehört, lässt sich nur
+zusammenführen: Ein Zurücksetzen würde alles in deinem aktiven Profil durch
+die Daten des anderen ersetzen.
+
+Werte, die nur in diesem Browser liegen, etwa Anzeige-Einstellungen, werden
+wie beim Zusammenführen eingespielt: Was das Backup enthält, ersetzt deinen
+Wert, was es nicht enthält, bleibt.
+
 ---
 
 ## Cross-Identity-Import
@@ -117,6 +158,12 @@ Datentabellen, den localStorage-Snapshot und die Content-Sets
 bündelt. `.alb`-Dateien werden an jeder Backup-Import-Stelle
 akzeptiert (Einstellungen → Daten und die Danger Zone). Ältere
 reine JSON-Backups lassen sich weiterhin sauber importieren.
+
+Ein Backup aus einer neueren Version der App wird mit allem
+wiederhergestellt, was diese Version kennt; ein Hinweis nennt
+danach, was übersprungen wurde. Ein Backup, das diese Version
+nicht lesen kann, weil sein Format zu neu oder seine Version
+unlesbar ist, wird nicht importiert, und eine Meldung sagt, warum.
 
 !!! note "Datenschutz"
     Das Backup bleibt vollständig in deiner Hand. Es wird nur dort

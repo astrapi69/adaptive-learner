@@ -1,6 +1,61 @@
 // Vitest setup file
 // Extends vitest matchers with jest-dom matchers (toBeDisabled, toBeVisible, etc.)
 import "@testing-library/jest-dom/vitest"
+import {afterEach, expect} from "vitest"
+
+import {isBaselinedTestFile, recordUnmockedFetch, takeUnmockedFetches} from "./network-guard"
+
+// #3973 / #3870: no unit test reaches the network.
+//
+// A fetch no test mocked used to go out for real: a relative URL against
+// happy-dom's default origin http://localhost:3000 (nothing listens there),
+// an absolute one to its host. The connection error came back seconds later
+// and was logged into whatever was running by then; when that was a
+// worker's teardown, Vitest failed the whole run ("Closing rpc while
+// onUserConsoleLog was pending") with every test green.
+//
+// So an un-mocked fetch rejects at once, naming the URL, like a network
+// failure does (a TypeError). A test that needs a response installs its own
+// mock (vi.stubGlobal, vi.spyOn, plain assignment), which replaces this one;
+// vi.unstubAllGlobals brings it back. data: and blob: URLs never leave the
+// process and keep the real fetch.
+if (typeof globalThis.fetch === "function") {
+    const realFetch = globalThis.fetch.bind(globalThis)
+    const urlOf = (input: RequestInfo | URL): string => {
+        if (typeof input === "string") return input
+        return input instanceof URL ? input.href : input.url
+    }
+    globalThis.fetch = (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+        const url = urlOf(input)
+        if (url.startsWith("data:") || url.startsWith("blob:")) return realFetch(input, init)
+        recordUnmockedFetch(url)
+        return Promise.reject(
+            new TypeError(`fetch("${url}") is not mocked: unit tests do not reach the network`),
+        )
+    }
+}
+
+// #3870: rejecting the request made it harmless, it did not make the test
+// mock it. 53 tests of the settings page ran with their purchase ledger
+// unreachable, every time, and presented themselves as tests of the normal
+// case: the code under test caught the rejection and went on. So a test in
+// which a request found no mock fails, and names the URLs. A test that
+// means the network to be unreachable says so with
+// ``expectUnmockedFetch()`` from ./network-guard.
+//
+// The measuring run found 471 such tests in 61 files, not 53. Those files
+// are listed in ./unmocked-fetch-baseline.json and are not failed yet; the
+// list only shrinks. Every other file, and every new one, is held to it.
+afterEach(() => {
+    const {urls, expected} = takeUnmockedFetches()
+    if (urls.length === 0 || expected) return
+    if (isBaselinedTestFile(expect.getState().testPath)) return
+    const unique = [...new Set(urls)]
+    throw new Error(
+        `${urls.length} request(s) in this test found no mock: ${unique.join(", ")}. ` +
+            "Mock the call, or call expectUnmockedFetch() if the test means the network to be unreachable.",
+    )
+})
 
 // Radix UI primitives (Select, etc.) rely on a few DOM APIs that
 // happy-dom does not implement. Polyfill them so portal-based

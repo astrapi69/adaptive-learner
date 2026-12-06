@@ -127,6 +127,42 @@ def test_restore_rejects_a_sibling_dir_sharing_the_tmp_prefix():
     assert not (_cache_root() / "user-generated" / "evil" / "v1.0.0.tmp-x").exists()
 
 
+def test_restore_reports_a_set_whose_name_is_not_one_directory_and_restores_the_rest():
+    """source, set_id and version each name one directory below the cache;
+    an entry that does not is an error of that set, the others still land."""
+    good = {
+        "source": "user-generated",
+        "set_id": "kept",
+        "version": "1.0.0",
+        "files": [{"filename": "manifest.yaml", "body": _MANIFEST, "encoding": "text"}],
+    }
+    refused = {
+        "source": "..",
+        "set_id": "beside-the-cache",
+        "version": "1.0.0",
+        "files": [{"filename": "manifest.yaml", "body": _MANIFEST, "encoding": "text"}],
+    }
+    summary = restore_content_sets([refused, good])
+    assert summary["restored"] == 1
+    assert len(summary["errors"]) == 1
+    assert "beside-the-cache" in summary["errors"][0]
+    assert is_set_cached(_cache_root(), "user-generated", "kept", "1.0.0")
+    assert not (_cache_root().parent / "beside-the-cache").exists()
+
+
+def test_dump_skips_a_cache_directory_no_valid_set_can_name():
+    """A directory such as ``a:b`` (legal on Linux) cannot be a set id; the
+    backup leaves it out instead of failing as a whole."""
+    _seed_cached_set("user-generated", "kept", "1.0.0")
+    stray = _cache_root() / "user-generated" / "a:b" / "v1.0.0"
+    stray.mkdir(parents=True)
+    (stray / "manifest.yaml").write_text(_MANIFEST, encoding="utf-8")
+
+    entries = dump_content_sets()
+
+    assert [(e["set_id"], e["version"]) for e in entries] == [("kept", "1.0.0")]
+
+
 def test_restore_tolerates_non_list():
     assert restore_content_sets(None) == {"restored": 0, "skipped": 0, "errors": []}
 

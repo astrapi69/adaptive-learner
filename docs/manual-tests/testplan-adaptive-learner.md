@@ -376,6 +376,47 @@ Noch nie durchgefuehrt. JETZT machen.
       vorher, dass das Backup zu einem anderen Profil gehört. Danach: Profil
       A bleibt aktiv, B's Lektion zeigt ihren Fortschritt im Lernpfad, A's
       pausierte Lektion steht weiter unter "Weitermachen", keine Fehlermeldung.
+- [ ] TC-1003 Backup aus einer neueren Version (#3827): ein `.alb` exportieren, die
+      `data.json` daraus entpacken, darin `version` auf `1.99.0` setzen und
+      einen Block `"zukunft": {"x": 1}` ergänzen, die Datei als `.json` über
+      Einstellungen → Daten importieren. Der Import läuft durch, danach nennt
+      ein Hinweis das Backup-Format 1.99.0 und "übersprungen: zukunft". Ohne
+      den Zusatzblock sagt der Hinweis "Alles darin wurde wiederhergestellt."
+      Ein unverändertes Backup zeigt keinen Hinweis. Einmal im Server- und
+      einmal im Browser-Modus.
+- [ ] TC-1004 Unlesbares oder zu neues Backup (#3827): dieselbe `data.json` mit
+      `version` `2.0.0` importieren → abgelehnt, die Meldung nennt 2.0.0 und
+      1.x, nichts wird übernommen. Mit `version` `abc` → "Die Formatversion
+      dieses Backups ist nicht lesbar". Beides auch im Onboarding über
+      "Aus bestehendem Backup wiederherstellen".
+- [ ] TC-1014 Zusammenführen oder zurücksetzen (#3787): nach der Auswahl einer
+      Sicherungsdatei unter Einstellungen → Daten bietet "Wie soll die
+      Sicherung eingespielt werden?" die Wahl "Zusammenführen" und "Auf die
+      Sicherung zurücksetzen", gewählt ist "Zusammenführen". Unverändert
+      führt die Schaltfläche zum Wiederherstellen sofort zusammen wie
+      bisher: nichts wird
+      gelöscht, eine nach der Sicherung begonnene Lektion ist noch da.
+- [ ] TC-1015 Auf die Sicherung zurücksetzen (#3787): eine Sicherung exportieren;
+      danach eine neue Lektion beginnen, eine eigene Lektion löschen und ein
+      weiteres Set herunterladen. Die Sicherung importieren, "Auf die
+      Sicherung zurücksetzen" wählen: die Schaltfläche heißt jetzt "Auf die
+      Sicherung zurücksetzen" und öffnet einen Dialog, der sagt, was
+      entfernt wird, dass die KI-Schlüssel bleiben und dass sich alle
+      Profile die Sets teilen. Er bietet "Zuerst ein Backup erstellen?"
+      mit "Backup erstellen" an: der jetzige Stand wird gespeichert, die
+      Zurücksetzen-Schaltfläche wartet, bis die Datei geschrieben ist, und
+      der Dialog bleibt offen. "Abbrechen" ändert nichts. Nach dem
+      Bestätigen: "Zurücksetzen abgeschlossen. Dieses Gerät entspricht jetzt
+      der Sicherung."; der Stand der neuen Lektion ist weg, die gelöschte
+      eigene Lektion ist wieder da, das später geladene Set ist weg, der
+      KI-Schlüssel funktioniert weiter. Einmal im Servermodus und einmal im
+      Browsermodus.
+- [ ] TC-1016 Zurücksetzen mit der Sicherung eines anderen Profils (#3787): eine
+      Sicherung importieren, die unter einem anderen Lernprofil entstand.
+      "Auf die Sicherung zurücksetzen" lässt sich nicht wählen, und der Text
+      darunter nennt den Grund (ein Zurücksetzen würde alles im aktiven
+      Profil durch die Daten des anderen ersetzen). "Zusammenführen" geht
+      weiterhin.
 
 ---
 
@@ -1224,7 +1265,8 @@ Bereichen des Daten-Tabs in der festen #1451-Reihenfolge.
       Bereich, dessen Überschrift oben im Bild steht; die Adresse ändert
       sich dabei NICHT
 - [ ] TC-0294 Beide Speichermodi (API + Dexie): Leiste und Deep-Link gleich; im
-      Dexie-Modus zeigt der Bereich "Synchronisation" den Desktop-Hinweis
+      Dexie-Modus zeigt der Bereich "Synchronisation" den Hinweis "Sync ist
+      noch nicht verfügbar."
 
 ### TS-0043 Lernen-Tab: Bereichsleiste + Deep-Link (#2961)
 
@@ -1652,6 +1694,19 @@ Wissensdomain (etwa `knowledge`, `psychology`).
       kein Fehler, "Weiter" bleibt aktiv; bei einem Sprach-Set heißt
       derselbe Eintrag weiter "Niveau wählen…" und blockiert "Weiter"
       mit "Bitte ein CEFR-Niveau wählen (A1-C2)."
+
+### TS-0141 Teilen-Assistent - der Lektionsinhalt steht nie in der GitHub-Adresse (#3839)
+
+Ort: Teilen-Assistent Schritt 4, ohne GitHub-Token unter Einstellungen >
+Integrationen. Eine kleine eigene Lektion (eine Karte, ein Theorie-Schritt).
+
+- [ ] TC-1010 "Teilen" drücken: GitHub öffnet den Datei-Editor am richtigen Pfad, Titel
+      und Beschreibung sind ausgefüllt, das Inhaltsfeld des Editors ist leer;
+      die Adresszeile enthält `filename`, `message` und `description`, aber
+      kein `value` und keinen Text aus der Lektion
+- [ ] TC-1011 Dieselbe Aktion lädt die Lektionsdatei herunter; der Assistent zeigt die
+      Anleitung zum Einfügen des Datei-Inhalts und den Knopf
+      "Pull-Request-Beschreibung kopieren"
 
 ### TS-0053 Import/Export von Lektionen/Sets (#1672 / #1681 / #1685-Haertung)
 
@@ -2857,6 +2912,35 @@ einschalten oder "Ausführliche Auswertung" drücken (#3124).
 - [ ] TC-0573 Referenz-/Demo-Sets (graded-quiz-demo) erscheinen NICHT in
       Discover/Meine Inhalte (#1702/#1706)
 - [ ] TC-0574 Per-Set Share-Link öffnet direkt die Set-Detailseite (#1572)
+- [ ] TC-1005 Kurzer Set-Link für ein Set aus einem empfohlenen Repository, das noch
+      nicht hinzugefügt ist (#3819): `/content/set/ki-einsteiger-from-de` in
+      einem frischen Profil öffnen - die Karte zeigt Titel, Niveau,
+      Lektionsanzahl und "Aus dem Repository KI" sowie den Hinweis, dass
+      Starten das Repository hinzufügt; "Hinzufügen & starten" verbindet das
+      Repository, lädt das Set und öffnet die erste Lektion; danach steht
+      das Repository unter Einstellungen → Daten
+- [ ] TC-1006 Kurzer Set-Link offline (#3819): mit dem Gerät offline einen Set-Link
+      eines nicht hinzugefügten Repositorys öffnen, dessen Register noch nie
+      geladen wurde - "Set nicht gefunden" erscheint mit dem Hinweis, offline
+      zu sein; online mit einer unbekannten Kennung erscheint der Hinweis nicht
+- [ ] TC-1009 Kurzer Set-Link in einer veralteten App (#3819): in der installierten
+      App (Browser-Modus) mit einem älteren Stand, während ein neuerer
+      ausgeliefert ist, einen Set-Link öffnen, den dieser Stand nicht auflöst -
+      unter "Set nicht gefunden" erscheint "Eine neue Version ist verfügbar"
+      mit "Aktualisieren", auch wenn das Update-Banner zuvor mit "Später"
+      geschlossen wurde; "Aktualisieren" lädt dieselbe Adresse neu und das
+      Set erscheint; ist die App aktuell oder das Gerät offline, erscheint
+      der Hinweis nicht
+- [ ] TC-1007 Teilen gibt den kurzen Link, wo der Empfänger ihn auflösen kann (#3819):
+      ein offizielles Set und ein Set eines hinzugefügten empfohlenen
+      Repositorys teilen - der Dialog zeigt `…/content/set/<id>` und den
+      Hinweis, dass der Link gültig bleibt, solange das Set seine Kennung
+      behält; ein Set eines eigenen, nicht empfohlenen Repositorys zeigt
+      `…/add-repo?repo=<owner>/<repo>&set=<id>` (ohne `branch=main`) und den
+      Hinweis zu öffentlichen Repositorys
+- [ ] TC-1008 Ein vor #3819 geteilter Link mit `url=` (`/add-repo?url=<owner>%2F<repo>&branch=main`)
+      öffnet weiterhin den Dialog "Repository hinzufügen" mit dem richtigen
+      Repository
 - [ ] TC-0575 Registrierten Content-Repo hinzufügen (register-a-repo #1511)
 - [ ] TC-0576 Manifest-Fallback für eigene Repos ohne search-index.json (#2562):
       eigenes Repo über Settings → Daten → "Repository hinzufügen" verbinden,
@@ -4273,6 +4357,19 @@ Netzwerk-Reiter offen.
       Konfliktdialog erscheint, beide Fassungen des Eintrags enthalten kein
       Feld `api_key_`, und "Intelligentes Zusammenführen (KI)" schickt dem
       KI-Anbieter keinen Schlüssel (Netzwerk-Reiter: Anfrage an den Anbieter)
+
+### TS-0142 Der Sync-Bereich sagt, was heute geht (#3858)
+
+- [ ] TC-1012 Desktop-App (Speichermodus Server), Einstellungen > Daten >
+      Synchronisation: die Beschreibung des Bereichs endet auf "in
+      Vorbereitung"; "Kopplungscode erzeugen" ist deaktiviert, darüber steht
+      der Grund ("Die Kopplung ist in Vorbereitung: Noch kann kein Gerät
+      einen Kopplungscode einlösen."), derselbe Text erscheint als Tooltip
+      des Knopfs; Host und Port lassen sich nicht ändern; es erscheint kein
+      QR-Code
+- [ ] TC-1013 Browser-Modus (GitHub Pages / Dexie), derselbe Bereich: die
+      Überschrift "Sync" bleibt sichtbar, darunter steht "Sync ist noch nicht
+      verfügbar."; kein Verweis auf die Desktop-App
 
 ## Automatisiert: Unit + Component Tests (Vitest, 7200+;
 ## aktuelle Zahl siehe docs/audits/current-coverage.md)

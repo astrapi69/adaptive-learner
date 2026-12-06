@@ -1,28 +1,24 @@
 name: Release — prepare (gate)
 
-# One-click PRE-RELEASE gate for FUTURE releases, run from the Actions tab.
-#
-# This is the SAFE half of the two-step release flow (the architect's
-# deliberate "prepare, then finalize after review" pattern, #334): it runs the
-# full pre-tag gate against an already-prepared `release/<version>` branch and
-# STOPS. It never merges to main, never tags, never publishes — that is
-# `release-finish.yml`, triggered separately after review.
+# The read-only release gate, dispatched on a ref: it runs the full pre-tag
+# gate (`make release-test`) on that ref's tree and STOPS. It never bumps,
+# pushes, merges, tags or publishes.
 #
 # It CALLS the existing Make targets (`make release-test`, `make
 # test-e2e-smoke`) rather than re-implementing any release logic, so it cannot
 # drift from the Makefile.
 #
-# IMPORTANT — what this workflow does NOT do (verified against the Makefile):
-#   `make release-prepare` only cuts the branch and prints manual instructions;
-#   it does NOT bump the version, finalize the changelog, or update the doc
-#   headers. Those are human-authored. So this workflow VERIFIES a
-#   human-prepared `release/<version>` branch — it does not generate it. Before
-#   dispatching: bump `backend/pyproject.toml`, run `make sync-versions`, write
-#   `changelog/releases/v<version>.md`, refresh the doc version headers, commit
-#   on `release/<version>`, and push. Then dispatch this workflow FROM that
-#   branch.
+# Since the owner decision of 2026-11-27 the release is cut by release.yml
+# (stage=prepare), which bumps and gates before it pushes. This workflow is
+# no longer a step of the path. It stays for the rehearsal below and can
+# still gate a `release/<version>` branch that exists; it never bumps a
+# version, writes a changelog or pushes anything.
 #
-# NOT used for v1.97.0 (finalized manually); effective from the next release.
+# REHEARSAL (#3976): the gate is read-only, so it can also be dispatched on
+# `develop` with the version develop carries, before any branch is cut. That
+# proves this container and the suites on develop's tree; the messages below
+# that speak of `release/<version>` and of 'Release - finish' do not apply to
+# such a run. See the Final checklist in .claude/rules/release-workflow.md.
 
 on:
   workflow_dispatch:
@@ -52,7 +48,11 @@ env:
 jobs:
   gate:
     name: Release gate (release-test)
-    runs-on: ubuntu-latest
+    # #3971: ubuntu-24.04, not ubuntu-latest. setup-python hands the HOST's
+    # Python build into the noble (24.04) container below; on the 26.04 host
+    # that build has no usable ssl module there and pip cannot reach PyPI.
+    # Host and container move together when the Playwright image moves.
+    runs-on: ubuntu-24.04
     # Run inside the official Playwright image so Chromium + the headless shell
     # are PRE-BAKED — no cdn.playwright.dev download (the #317 failure mode: the
     # CDN was unreachable from the runner, so `npx playwright install` hung at
@@ -73,7 +73,7 @@ jobs:
     steps:
       # Checks out the dispatched ref — i.e. the prepared `release/<version>`
       # branch. fetch-depth 0 keeps the gate's git-history-aware checks honest.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
@@ -94,20 +94,20 @@ jobs:
         # oven-sh/setup-bun below, which unpacks the Bun zip (#1829).
         run: apt-get update && apt-get install -y --no-install-recommends make unzip
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24"
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: "1.4.2"
 
       - name: Cache bun install
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.bun/install/cache
           key: bun-${{ runner.os }}-${{ hashFiles('frontend/bun.lock', 'e2e/bun.lock') }}
@@ -174,4 +174,4 @@ jobs:
         if: always()
         run: |
           echo "Release-prepare gate finished for v$VERSION."
-          echo "On green: review, then dispatch 'Release — finish (merge + tag + publish)' with the same version."
+          echo "On green: this ref passes the release gate. What comes next is in release-workflow.md."

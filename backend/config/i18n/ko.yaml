@@ -688,7 +688,7 @@ settings:
   cluster_data_sources: "소스"
   cluster_data_sources_desc: "콘텐츠 저장소와 디렉터리 등록."
   cluster_data_sync: "동기화"
-  cluster_data_sync_desc: "기기를 연결하고 데이터를 맞춥니다."
+  cluster_data_sync_desc: "기기 페어링과 데이터 동기화는 준비 중입니다."
   cluster_data_offline: "오프라인 콘텐츠"
   cluster_data_offline_desc: "레슨 캐시와 저장된 레슨의 크기."
   cluster_data_backup: "백업 및 내보내기"
@@ -902,8 +902,6 @@ settings:
   voice:
     tts_enabled: 말하기 버튼 표시
     tts_enabled_help: 스피커 아이콘을 클릭하면 AI 응답을 소리 내어 읽습니다.
-    auto_play: AI 응답 자동 재생
-    auto_play_help: 각 AI 응답을 자동으로 소리 내어 읽습니다 (기본값은 꺼짐).
     tts_voice: 음성
     tts_voice_help: 기본값은 프로젝트 언어에 가장 가까운 음성을 사용합니다.
     voice_default: 기본값 (자동 선택)
@@ -1113,6 +1111,10 @@ backup:
   invalid_format: 이 파일은 유효한 Adaptive Learner 백업이 아닙니다.
   not_a_backup_file: '이 파일은 유효한 백업 파일이 아닙니다. ''백업 만들기''로 내보낸 파일을 선택하세요.'
   version_mismatch: "이 백업은 버전 {{from}}에서 만들어졌으며, 이 앱은 {{to}}입니다. 아래 변경 사항을 검토하고 가져오기를 확인하세요."
+  newer_version_restored: "이 백업은 더 새로운 버전의 앱에서 만들어졌습니다(백업 형식 {{version}}). 모든 내용을 복원했습니다."
+  newer_version_skipped: "이 백업은 더 새로운 버전의 앱에서 만들어졌습니다(백업 형식 {{version}}). 이 버전이 아는 내용은 모두 복원했으며, 건너뛴 항목: {{segments}}."
+  newer_major_rejected: "이 백업은 백업 형식 {{version}}을(를) 사용하지만, 이 버전의 앱은 형식 {{supported}}만 읽을 수 있습니다. 앱을 업데이트한 다음 백업을 다시 가져오세요."
+  unknown_version_rejected: "이 백업의 형식 버전을 읽을 수 없어 가져오지 않았습니다."
   too_large: '이 백업 파일이 너무 큽니다 (100MB 초과).'
   export_error: '백업 실패: {{detail}}'
   export_failed: "백업에 실패했습니다."
@@ -1189,6 +1191,18 @@ backup:
   compare_markdown_downloaded: 비교 결과를 내보냈습니다.
   compare_export_failed: "비교 결과를 내보내지 못했습니다."
   confirm_with_counts: 복원 ({{added}}개 추가, {{updated}}개 업데이트)
+  restore_mode_label: "백업을 어떻게 적용할까요?"
+  restore_mode_merge: "병합"
+  restore_mode_merge_hint: "이 기기에 없는 것을 추가하고 아무것도 삭제하지 않습니다. 백업 이후에 삭제한 항목은 다시 돌아옵니다."
+  restore_mode_reset: "백업 상태로 초기화"
+  restore_mode_reset_hint: "이 기기가 백업과 정확히 같은 상태가 됩니다. 그보다 새로운 것은 모두 삭제됩니다."
+  reset_confirm_title: "이 기기를 백업 상태로 초기화할까요?"
+  reset_confirm_body: "학습 진행 상황, 직접 만든 레슨, 다운로드한 세트가 백업과 정확히 같아집니다. 그 이후에 추가하거나 변경한 것은 모두 삭제되며 되돌릴 수 없습니다. AI 키는 그대로 유지됩니다."
+  reset_confirm_button: "백업 상태로 초기화"
+  reset_summary: "초기화가 완료되었습니다. 이 기기는 이제 백업과 같습니다."
+  reset_shared_sets_note: "세트는 이 기기의 모든 프로필이 공유합니다. 초기화하면 모든 프로필에서 변경됩니다."
+  reset_foreign_unavailable: "이 백업은 다른 학습 프로필의 것입니다. 초기화하면 활성 프로필의 모든 내용이 다른 프로필의 데이터로 바뀌므로 병합만 할 수 있습니다."
+  reset_failed: "초기화가 적용되지 않았습니다. 변경된 것은 없습니다."
   auto_compare_as_a: A로 비교
   auto_compare_as_b: B로 비교
   compare_auto_label: 자동 백업 {{date}}
@@ -1353,8 +1367,10 @@ sync:
   no_camera: 사용 가능한 카메라가 없습니다
   no_camera_hint: 이 기기에는 사용 가능한 카메라가 없습니다. 대신 링크 붙여넣기 옵션을 사용하세요.
   no_user: 페어링 코드를 생성하기 전에 온보딩을 완료하세요.
+  not_available_yet: "동기화는 아직 사용할 수 없습니다."
   now: 지금 동기화
   pair_error: 기기를 페어링할 수 없었습니다.
+  pairing_unavailable: "페어링은 준비 중입니다. 아직 페어링 코드를 사용할 수 있는 기기가 없습니다."
   paired: 기기가 페어링되었습니다.
   paired_at: 페어링됨
   pairing: 페어링 중…
@@ -2520,6 +2536,7 @@ content:
     button: "공유"
     aria: "세트 '{title}' 공유"
     title: "세트 공유"
+    short_hint: "이 링크는 세트를 바로 엽니다. 세트의 ID가 바뀌지 않는 한 계속 유효합니다."
   filter:
     all_sources: "모든 소스"
     official: "공식"
@@ -2546,6 +2563,10 @@ content:
     progress_done: "{total}개 중 {done}개 레슨 완료"
     current_lesson: "여기서 계속하기"
     lesson_completed: "완료됨"
+    from_repo: "{repo} 저장소에서"
+    add_explain: "이 세트는 아직 추가하지 않은 저장소에 있습니다. 시작하면 해당 저장소가 콘텐츠 소스에 추가됩니다."
+    add_start: "추가하고 시작"
+    offline_hint: "오프라인 상태인 것 같습니다. 온라인이 되면 다시 시도하세요."
   repo_export:
     button: "저장소로 공유"
     title: "저장소로 공유"
@@ -3015,7 +3036,6 @@ content:
     ready_to_share: "모든 준비가 끝났습니다. 레슨을 풀 리퀘스트로 공유할까요?"
     share_button: 공유
     thanks: 공유해 주셔서 감사합니다! 당신의 기여가 다른 학습자에게 도움이 됩니다.
-    submitted: "당신의 레슨이 미리 채워진 풀 리퀘스트가 GitHub에 열렸습니다. 검토한 후 \"Create pull request\"를 클릭하세요 - content-repo CI가 자동으로 검증합니다."
     view_submission: "GitHub에서 풀 리퀘스트 열기"
     view_upload: "GitHub 업로드 페이지 열기"
     popup_blocked: "브라우저가 GitHub 탭을 차단했습니다. 아래 링크를 클릭하여 수동으로 여세요."

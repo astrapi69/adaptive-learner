@@ -787,6 +787,18 @@ export interface RestoreTableSummary {
     errors: string[];
 }
 
+/**
+ * How a backup is applied (#3787). ``merge`` adds what the device lacks and
+ * never deletes; ``reset`` brings the device exactly to the backup's state.
+ */
+export type RestoreMode = "merge" | "reset";
+
+/** Options of a restore. */
+export interface RestoreOptions {
+    /** Defaults to ``merge``. */
+    mode?: RestoreMode;
+}
+
 export interface RestoreSummary {
     user_id: string;
     inserted: number;
@@ -801,6 +813,12 @@ export interface RestoreSummary {
     /** Content-set cache restore counts (#130). Absent for pre-1.3.0
      *  backups / older backends. */
     content_sets?: {restored: number; skipped: number; errors: string[]};
+    /** The backup's format version when it is newer than the app's, else
+     *  null (#3827). Absent for older backends. */
+    newer_version?: string | null;
+    /** Segments with data a newer backup carries that this build skipped,
+     *  sorted (#3827). Absent for older backends. */
+    skipped_segments?: string[];
 }
 
 // --- Taxonomy: Subject + Tag (Phase 22) ---------------------------------

@@ -91,10 +91,11 @@ export default defineConfig({
         {
             // ADAPTIVE_LEARNER_PORT points vite's /api proxy at the capture
             // backend. ``preview`` inherits ``server.proxy``, so this is the
-            // one knob that makes the catalog reachable.
+            // one knob that makes the catalog reachable. --bypass-lock: see
+            // helpers/vite-preview.ts.
             command:
                 `cd ../frontend && ADAPTIVE_LEARNER_PORT=${BACKEND_PORT} ` +
-                `npx vite preview --port ${PREVIEW_PORT} --strictPort`,
+                `npx vite preview --port ${PREVIEW_PORT} --strictPort --bypass-lock`,
             url: `http://localhost:${PREVIEW_PORT}`,
             reuseExistingServer: !process.env.CI,
             timeout: 60_000,

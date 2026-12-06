@@ -27,7 +27,7 @@ In active development projects, dependency versions should be kept current from 
 ### Rules
 
 - Only stable releases, no beta/RC/alpha versions ever in production code
-- "Latest stable" means most recent version that has proven stable (minimum 2 weeks since release)
+- "Latest stable" means the most recent stable release
 - For LTS products (Node.js), prefer Active LTS over Current
 - Review dependencies at each release cycle: run `poetry show --outdated` and `bun outdated` before cutting any release
 - Major version bumps get their own commit with migration notes
@@ -58,7 +58,6 @@ Never ship with:
 
 Stability filter:
 - Latest stable only, never beta/RC/alpha
-- Minimum 2 weeks since release for new major versions
 - For LTS products (Node.js), prefer Active LTS over Current
 
 ## install.sh VERSION drift
@@ -114,7 +113,7 @@ When a release tag fails CI for a mechanical reason (chmod bit missing, formatte
 
 Current cluster preserved as-is: `v0.26.0` (release-gate failed on chmod), `v0.26.1` (launcher builds failed on PyInstaller spec `__file__`, CI failed on mypy), `v0.26.2` (CI failed on ruff-format), `v0.26.3` (all green; the shippable tag).
 
-Do delete a tag only when it was pushed in the last few minutes and the user explicitly confirms no one could have pulled. The default is keep + document.
+A pushed tag is NEVER deleted, moved or recreated, however fresh it is (family rule RL-056; this paragraph allowed it until 2026-11-27). Keep, document, and release the next version.
 
 ## Subsystem lock-step + tooling, not checklists
 

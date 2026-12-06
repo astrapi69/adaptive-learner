@@ -7,16 +7,33 @@
  *     key, a per-user singleton) finds the local row; then that row is the
  *     known row, keeps its id, and children follow it (#3694).
  *   - Known id, append-only row: skip (history is immutable).
- *   - Known id, mutable row: keep the newer side
+ *   - Known id, lesson progress: merge field by field, whichever side is
+ *     newer; a completion is never lost (``lessons/progress-merge.ts``, #3787).
+ *   - Known id, other mutable row: keep the newer side
  *     (compare ``updated_at`` / ``assessed_at``).
  *
  * Live API keys are never overwritten by a backup file, even a
  * hand-edited one.
+ *
+ * The reset mode (#3787) is the other way to apply a backup: the device ends
+ * up exactly at the backup's state. The learner's rows the backup does not
+ * hold are deleted first (``reset/reset-prune.ts``), then every backup row
+ * overwrites its local row whatever the timestamps say. It runs in one
+ * transaction and is all or nothing.
  */
 
 import {getDb, type AdaptiveLearnerDB} from "../dexie/db";
+import {PROGRESS_TABLE, mergeLessonProgress} from "../lessons/progress-merge";
+import {
+    FOREIGN_BACKUP_RESET_REFUSED,
+    SHARED_ROWS_KEEP_THE_MERGE_RULE,
+    pruneRowsNotInBackup,
+    tableDifferingFromBackup,
+} from "./reset/reset-prune";
 import type {
     BackupPayload,
+    RestoreMode,
+    RestoreOptions,
     RestoreSummary,
     RestoreTableSummary,
 } from "../../types/domain";
@@ -43,6 +60,7 @@ import {
     SECRET_TABLES,
     type BackupTableSpec,
 } from "./backup-tables";
+import {assertReadableVersion, newerBackupReport} from "./backup-version";
 
 /** Fresh all-zero per-table summary. */
 export function emptyTableSummary(): RestoreTableSummary {
@@ -52,7 +70,8 @@ export function emptyTableSummary(): RestoreTableSummary {
 /**
  * Validate the wire-shape. Throws a plain ``Error`` (the storage
  * layer is consumed by toast handlers that translate to user-
- * friendly messages).
+ * friendly messages), or a ``BackupVersionError`` for a format
+ * version this build cannot read (#3827).
  */
 export function validateBackupPayload(payload: unknown): asserts payload is BackupPayload {
     if (typeof payload !== "object" || payload === null) {
@@ -64,9 +83,7 @@ export function validateBackupPayload(payload: unknown): asserts payload is Back
             `Unrecognized backup format: ${JSON.stringify(obj.format)}. Expected ${JSON.stringify(BACKUP_FORMAT)}.`,
         );
     }
-    if (typeof obj.version !== "string" || obj.version === "") {
-        throw new Error("Backup payload missing 'version'.");
-    }
+    assertReadableVersion(obj.version);
     if (typeof obj.data !== "object" || obj.data === null) {
         throw new Error("Backup payload missing 'data' segment.");
     }
@@ -87,6 +104,31 @@ function backupIsNewer(record: RowDict, existing: RowDict, spec: BackupTableSpec
 }
 
 /**
+ * What the merge does with a backup record whose id the device holds: the
+ * one rule the restore and the pre-restore count share (#3787). An
+ * append-only row is never rewritten, learner progress merges field by field
+ * and counts only when that changes something, every other row follows the
+ * newer timestamp.
+ *
+ * @example
+ * if (mergeOutcome("tags", spec, record, existing) === "updated") updated += 1;
+ */
+export function mergeOutcome(
+    table: string,
+    spec: BackupTableSpec,
+    record: RowDict,
+    existing: RowDict,
+): "updated" | "skipped" {
+    if (spec.appendOnly) return "skipped";
+    if (table === PROGRESS_TABLE) {
+        return mergeLessonProgress(existing, writableRow(table, record)).changed
+            ? "updated"
+            : "skipped";
+    }
+    return backupIsNewer(record, existing, spec) ? "updated" : "skipped";
+}
+
+/**
  * Restore one record. A record unknown by id is looked up by the store's
  * unique index too (#3694): a catalog row or a singleton the device already
  * holds under another id is merged into that row and its id is remembered
@@ -103,6 +145,7 @@ async function restoreRecord(
     recordId: string,
     userId: string,
     idRemap: IdRemap,
+    mode: RestoreMode,
 ): Promise<RowOutcome> {
     const existing =
         ((await store.get(recordId)) as RowDict | undefined) ??
@@ -118,9 +161,30 @@ async function restoreRecord(
     if (spec.scope !== "self" && existing.user_id != null && existing.user_id !== userId) {
         return "skipped";
     }
+    if (mode === "reset" && spec.scope !== SHARED_ROWS_KEEP_THE_MERGE_RULE) {
+        // Shared rows keep the merge rule below (why: reset-prune.ts).
+        // The backup's row replaces the local one, whichever is newer. The
+        // settings row keeps the fields no backup carries (the AI keys).
+        const row = writableRow(table, record);
+        await store.put(
+            (table === "user_settings"
+                ? {...existing, ...row, id: localId}
+                : {...row, id: localId}) as never,
+        );
+        return "updated";
+    }
     if (spec.appendOnly) return "skipped";
+    if (table === PROGRESS_TABLE) {
+        // Learner progress merges field by field, whichever side is newer (#3787).
+        const {row, changed} = mergeLessonProgress(existing, writableRow(table, record));
+        if (!changed) return "skipped";
+        await store.put({...row, id: localId} as never);
+        return "updated";
+    }
     const matchedByUniqueKey = localId !== recordId;
-    if (!matchedByUniqueKey && !backupIsNewer(record, existing, spec)) return "skipped";
+    if (!matchedByUniqueKey && mergeOutcome(table, spec, record, existing) === "skipped") {
+        return "skipped";
+    }
     // Keep the local PK; the spread keeps local-only fields.
     await store.put({...existing, ...writableRow(table, record), id: localId} as never);
     return "updated";
@@ -133,6 +197,7 @@ async function restoreOneTable(
     spec: BackupTableSpec,
     userId: string,
     idRemap: IdRemap,
+    mode: RestoreMode,
 ): Promise<RestoreTableSummary> {
     const summary = emptyTableSummary();
     const store = getTable(db, spec);
@@ -145,7 +210,9 @@ async function restoreOneTable(
             continue;
         }
         try {
-            summary[await restoreRecord(store, table, spec, record, recordId, userId, idRemap)] += 1;
+            summary[
+                await restoreRecord(store, table, spec, record, recordId, userId, idRemap, mode)
+            ] += 1;
         } catch (err) {
             const message = err instanceof Error ? err.message : String(err);
             summary.errors.push(`${table}/${recordId}: ${message}`);
@@ -156,18 +223,58 @@ async function restoreOneTable(
 }
 
 /**
- * Apply a backup payload to the local IndexedDB. Merge semantics:
- * insert unknown ids, update mutable rows where the backup is
- * newer, skip duplicates for append-only rows. Never deletes.
+ * Apply a backup payload to the local IndexedDB.
+ *
+ * ``merge`` (the default): insert unknown ids, update mutable rows where the
+ * backup is newer, skip duplicates for append-only rows. Never deletes.
+ *
+ * ``reset`` (#3787): the device ends up exactly at the backup's state. One
+ * transaction over every store: if any row cannot be applied, nothing is
+ * changed and the call rejects.
+ *
+ * @example
+ * await restoreDexieBackup(userId, payload, {mode: "reset"});
  */
 export async function restoreDexieBackup(
     userId: string,
     payload: BackupPayload,
+    options: RestoreOptions = {},
 ): Promise<RestoreSummary> {
     validateBackupPayload(payload);
     const db = getDb();
     // #3785 - another learner's backup lands under the local learner.
-    const data = rehomeBackupData(payload.data, backupOwnerId(payload), userId);
+    const owner = backupOwnerId(payload);
+    const data = rehomeBackupData(payload.data, owner, userId);
+    if (options.mode !== "reset") return applyBackup(db, userId, payload, data, "merge");
+    if (owner !== null && owner !== userId) throw new Error(FOREIGN_BACKUP_RESET_REFUSED);
+    return db.transaction("rw", db.tables, async () => {
+        await pruneRowsNotInBackup(db, data, userId);
+        const summary = await applyBackup(db, userId, payload, data, "reset");
+        if (summary.errors.length > 0) {
+            // Throwing aborts the transaction: the rows deleted above are back.
+            throw new Error(
+                `The reset was not applied and the device is unchanged: ${summary.errors[0]}` +
+                    (summary.errors.length > 1 ? ` (and ${summary.errors.length - 1} more)` : ""),
+            );
+        }
+        const differing = await tableDifferingFromBackup(db, data, userId);
+        if (differing !== null) {
+            throw new Error(
+                `The reset was not applied and the device is unchanged: ${differing}`,
+            );
+        }
+        return summary;
+    });
+}
+
+/** Write a backup's rows and sets; the shared body of both modes. */
+async function applyBackup(
+    db: AdaptiveLearnerDB,
+    userId: string,
+    payload: BackupPayload,
+    data: ReturnType<typeof rehomeBackupData>,
+    mode: RestoreMode,
+): Promise<RestoreSummary> {
     const perTable: Record<string, RestoreTableSummary> = {};
     let totalInserted = 0;
     let totalUpdated = 0;
@@ -196,7 +303,7 @@ export async function restoreDexieBackup(
         // ciphertext); each one counts as skipped.
         const summary = SECRET_TABLES.has(table)
             ? {...emptyTableSummary(), skipped: records.length}
-            : await restoreOneTable(db, table, records as RowDict[], spec, userId, idRemap);
+            : await restoreOneTable(db, table, records as RowDict[], spec, userId, idRemap, mode);
         perTable[table] = summary;
         totalInserted += summary.inserted;
         totalUpdated += summary.updated;
@@ -204,7 +311,7 @@ export async function restoreDexieBackup(
         allErrors.push(...summary.errors);
     }
     // Restore downloaded content sets into the cache (#130).
-    const contentSummary = await restoreDexieContentSets(db, payload.content_sets);
+    const contentSummary = await restoreDexieContentSets(db, payload.content_sets, mode);
     allErrors.push(...contentSummary.errors);
     return {
         user_id: userId,
@@ -214,5 +321,7 @@ export async function restoreDexieBackup(
         errors: allErrors,
         tables: perTable,
         content_sets: contentSummary,
+        // #3827 - a newer backup names what this build skipped in it.
+        ...newerBackupReport(payload as unknown as Record<string, unknown>),
     };
 }

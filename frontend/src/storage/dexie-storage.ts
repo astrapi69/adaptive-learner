@@ -106,6 +106,7 @@ import {
   recordElementAttemptsDexie,
   remapElementKeysDexie,
   remapExerciseIdsDexie,
+  retireUnservableDexie,
 } from "./lessons/element-errors-dexie";
 import { listRunsDexie, startRunDexie } from "./lessons/set-runs-dexie";
 import { deleteLearningDataDexie } from "./lessons/orphan-data-dexie";
@@ -180,7 +181,7 @@ export const dexieStorage: IStorageService = {
 
   backup: {
     export: (userId) => createDexieBackup(userId, __APP_VERSION__),
-    import: (userId, payload) => restoreDexieBackup(userId, payload),
+    import: (userId, payload, options) => restoreDexieBackup(userId, payload, options),
     stats: (userId) => getDexieBackupStats(userId),
   },
 
@@ -287,6 +288,8 @@ export const dexieStorage: IStorageService = {
     remapExerciseIds: (userId, remaps) => remapExerciseIdsDexie(userId, remaps),
     archiveRetired: (userId, setId, retiredIds) =>
       archiveRetiredDexie(userId, setId, retiredIds),
+    retireUnservable: (userId, rowIds, reason) =>
+      retireUnservableDexie(userId, rowIds, reason),
   },
 
   // --- Learner-data maintenance (#1445) --------------------------------
