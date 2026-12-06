@@ -10,12 +10,30 @@ log was still readable, from 2026-09-07.
 
 - Each night mutates one of 48 interleaved shards (day of year modulo 48), 11 to 13 files of
   the scope. A nightly score describes that shard only, so two nights do not compare.
-- No full 48-shard sweep with valid results exists yet. Thirteen shards have a healthy
-  reading: 10 to 13 (September), 42 to 47 and 1 to 3 (since 2026-11-26).
+- A shard number names no fixed set of files. A file's shard is its position in the sorted
+  file list modulo 48, so every new file moves all files after it. Measured on 2026-12-06:
+  between the runs of 2026-11-26 (592 files) and develop `10aacbe87` (593 files), 372 of 592
+  files changed shard; between 2026-09-07 (509 files) and `10aacbe87`, 497 of 507 files did.
+  Shard N of one cycle therefore does not compare with shard N of the next, and the shard
+  numbers in the table below say only which slice a night mutated.
+- No full 48-shard sweep with valid results exists yet. Thirteen nights have a healthy
+  reading: shards 10 to 13 (September), 42 to 47 and 1 to 3 (since 2026-11-26).
 - "Score" is Stryker's mutation score, the value `thresholds.break` is compared with
   (`mutationScore` in `@stryker-mutator/core` 10.1.1). "Covered score" leaves out the
   mutants no test covers.
 - `thresholds.break` is `null`: the run is a report, not a gate, and turns green at any score.
+
+## What the readings can show
+
+The readings below are a collection, not a time series, and they never were one. Each night
+measured a different slice, and the slices themselves kept moving, so no trend can be read
+from them for any period.
+
+One finding survives the spread: the collapse from 74.18 to 0.75. The 13 healthy nights lie
+between 51.17 and 78.46 and the 28 broken ones between 0.50 and 15.56. The two ranges do not
+touch, so the drop cannot be shard spread. The same gap is why a floor works while trend
+reading does not: telling a run that measured nothing from a healthy one only needs a gap
+this wide, but a trend needs the same files measured twice.
 
 ## Periods
 
@@ -43,9 +61,14 @@ stayed normal. Tests ran, but they did not see the mutations. The score fell fro
 - Because `thresholds.break` is `null`, those 28 runs reported green, and nobody noticed for
   a month.
 
-Planned: after the 2.18.0 release, measure the 35 shards without a healthy reading, then add
-a floor below the measured minimum of all 48. The floor only detects a run that measured
-nothing; the run stays a report.
+Planned, after the 2.18.0 release and in this order: a committed file-to-shard assignment
+that keeps shards as even as today and puts a new file into the smallest shard, so a file
+keeps its shard; then one run of every shard; then a floor below the measured minimum of all
+48. The floor only detects a run that measured nothing; the run stays a report.
+
+Not before every shard has been run: a public score badge or dashboard. A nightly report
+covers about 12 of 593 files, so a badge built on it would be a false statement about the
+tests as a whole.
 
 ## Green runs with a readable log
 
