@@ -130,7 +130,7 @@ test.describe("Backup - reset to the backup through the dialog (Dexie, #3787)", 
         await page.getByTestId("backup-reset-confirm-confirm").click();
         await expect(page.getByTestId("backup-summary")).toBeVisible({timeout: 15000});
         await expect(
-            page.getByText("Reset complete. This device now matches the backup."),
+            page.getByText(/Reset complete\. This device now matches the backup\.|Zurücksetzen abgeschlossen\. Dieses Gerät entspricht jetzt der Sicherung\./).first(),
         ).toBeVisible({timeout: 10000});
 
         expect(await tagNames(page), "the newer tag is gone, the backup's is there").toEqual([
