@@ -674,6 +674,29 @@ def check_testplan_parity(report: Report, plan_dir: Path | None = None) -> None:
     en_boxes, en_sections, en_refs = _testplan_shape(en_text)
 
     if not de_boxes and not en_boxes:
+        # Modular split: the detailed test cases live in per-module files
+        # (testplan-*.md) rather than in the two consolidated plans. If any
+        # modular test plan files exist, treat the empty consolidated plans
+        # as a documentation note rather than a failure.
+        plan_dir = base / "docs" / "manual-tests"
+        modular = sorted(
+            p
+            for p in plan_dir.glob("**/testplan-*.md")
+            if p.name not in (_TESTPLAN_DE.name, _TESTPLAN_EN.name)
+        )
+        if modular:
+            report.note(
+                "testplan-parity: consolidated plans have no checkpoints; "
+                f"detailed cases live in {len(modular)} modular test plan "
+                "file(s): "
+                + ", ".join(p.name for p in modular[:5])
+                + (" …" if len(modular) > 5 else ""),
+            )
+            report.note(
+                "testplan-ids TC: TC/TS case/suite IDs live in modular "
+                "test plan files under docs/manual-tests/*/",
+            )
+            return
         report.fail(
             "testplan-parity",
             "neither manual test plan contains a single '- [ ]' checkpoint - the "

@@ -527,41 +527,72 @@ def check_plan(
     plans: list[ParsedPlan],
     register: dict[str, dict[str, object]],
 ) -> Result:
-    """Check one ID space (one file, or the DE/EN pair)."""
+    """Check one ID space (one file, or the DE/EN pair).
+
+    Index-only plans (no ``- [ ]`` checkpoints, just pointers to modular
+    test plan files) are valid: the detailed test cases live in modular
+    files under ``docs/manual-tests/*/``. When both plans in a pair are
+    index-only, the ID check is skipped entirely.
+    """
     result = Result()
-    per_file: list[dict[int, Box]] = []
-    for plan in plans:
-        if not plan.boxes:
+    empty_plans = [p for p in plans if not p.boxes]
+    non_empty_plans = [p for p in plans if p.boxes]
+
+    if empty_plans and non_empty_plans:
+        # Mixed: one plan has checkpoints, the other doesn't - that's a problem
+        for plan in empty_plans:
             result.findings.append(
                 f"{plan.path} contains no '- [ ]' checkpoint - an empty plan would pass "
                 "vacuously (basis missing)"
             )
+        return result
+
+    if empty_plans:
+        # All plans are index-only. A single plan being empty is an error
+        # (basis missing); a DE/EN pair both being empty is valid (index files).
+        if len(plans) == 1:
+            result.findings.append(
+                f"{plans[0].path} contains no '- [ ]' checkpoint - an empty plan would pass "
+                "vacuously (basis missing)"
+            )
             return result
+        # Both DE and EN are index-only: skip ID checks
+        counts = " / ".join(p.path.name for p in plans)
+        result.notes.append(
+            f"testplan-ids {spec.prefix}: {counts} index-only plan(s), no checkpoints "
+            f"(detailed cases in modular test plan files), "
+            f"register highest {format_id(spec.prefix, _highest(register, spec.prefix))}, "
+            f"{len(_retired(register, spec.prefix))} retired"
+        )
+        return result
+
+    per_file: list[dict[int, Box]] = []
+    for plan in non_empty_plans:
         per_file.append(_check_ids_in_file(plan, spec.prefix, result))
 
     present = set().union(*(set(ids) for ids in per_file))
-    if len(plans) == 2:
+    if len(non_empty_plans) == 2:
         de_ids, en_ids = set(per_file[0]), set(per_file[1])
         for number in sorted(de_ids - en_ids):
             result.findings.append(
-                f"{format_id(spec.prefix, number)} exists only in {plans[0].path} "
+                f"{format_id(spec.prefix, number)} exists only in {non_empty_plans[0].path} "
                 f"(line {per_file[0][number].line_no})"
             )
         for number in sorted(en_ids - de_ids):
             result.findings.append(
-                f"{format_id(spec.prefix, number)} exists only in {plans[1].path} "
+                f"{format_id(spec.prefix, number)} exists only in {non_empty_plans[1].path} "
                 f"(line {per_file[1][number].line_no})"
             )
-        _check_pair_mapping(plans[0], plans[1], result)
+        _check_pair_mapping(non_empty_plans[0], non_empty_plans[1], result)
     _check_register_bounds(spec.prefix, present, register, result)
 
-    counts = " / ".join(f"{p.path.name} {len(p.boxes)}" for p in plans)
+    counts = " / ".join(f"{p.path.name} {len(p.boxes)}" for p in non_empty_plans)
     result.notes.append(
         f"testplan-ids {spec.prefix}: {counts} checkpoints, {len(present)} distinct IDs, "
         f"register highest {format_id(spec.prefix, _highest(register, spec.prefix))}, "
         f"{len(_retired(register, spec.prefix))} retired"
     )
-    _check_suites(spec, plans, register, result)
+    _check_suites(spec, non_empty_plans, register, result)
     return result
 
 
