@@ -34,6 +34,8 @@
  */
 import { useLayoutEffect, type RefObject } from "react";
 
+import { isKeyboardSummoner } from "../../../lib/viewport/keyboard-focus";
+
 /** The single scroll container of the app shell (`#root`, see 01-base.css). */
 function scrollContainer(): HTMLElement | null {
   return typeof document === "undefined"
@@ -59,7 +61,45 @@ export function useStepReanchor(
 ): void {
   useLayoutEffect(() => {
     if (!enabled || typeof window === "undefined") return;
+
+    // #3172: Wenn ein Textfeld fokussiert war (Tastatur offen), verliert es
+    // den Fokus beim Schrittwechsel asynchron und die Tastatur schließt
+    // verzögert. Der Safari-Reveal-Pan (visualViewport.offsetTop) überlebt
+    // den Schrittwechsel, weil der Reanchor vor dem Tastatur-Schließen läuft.
+    // Fokus aktiv entfernen, damit die Tastatur sich schließen kann – aber
+    // nur, wenn die Tastatur demonstrably offen ist (visualViewport deutlich
+    // kleiner als der Layout-Viewport, >= 150px Differenz). Ohne
+    // visualViewport (jsdom, Desktop) passiert hier nichts.
+    const active = document.activeElement;
+    const viewport = window.visualViewport;
+    const keyboardOpen =
+      viewport && window.innerHeight - viewport.height >= 150;
+    if (
+      active instanceof HTMLElement &&
+      isKeyboardSummoner(active) &&
+      keyboardOpen
+    )
+      active.blur();
+
     resetScroll();
     anchorRef.current?.scrollIntoView?.({ behavior: "auto", block: "start" });
+
+    // Wenn die Tastatur noch offen ist (visualViewport deutlich kleiner als
+    // der Layout-Viewport, >= 150px Differenz), den Reanchor wiederholen,
+    // sobald die Tastatur zu ist. Sonst bleibt der Safari-Pan stehen.
+    if (keyboardOpen) {
+      const onVvResize = () => {
+        if (!viewport || window.innerHeight - viewport.height < 150) {
+          viewport?.removeEventListener("resize", onVvResize);
+          resetScroll();
+          anchorRef.current?.scrollIntoView?.({
+            behavior: "auto",
+            block: "start",
+          });
+        }
+      };
+      viewport.addEventListener("resize", onVvResize);
+      return () => viewport.removeEventListener("resize", onVvResize);
+    }
   }, [anchorRef, stepIndex, enabled]);
 }
