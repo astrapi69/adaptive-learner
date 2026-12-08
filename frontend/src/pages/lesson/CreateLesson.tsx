@@ -97,6 +97,7 @@ import {
 } from "../../lib/content/lesson/book-to-lesson";
 import type {GeneratedBookLesson} from "../../lib/ai/generation/generate-book-lessons";
 import {downloadLessonJson} from "../../lib/content/lesson/lesson-export";
+import {resolveCreateSetId} from "../../lib/content/lesson/draft-to-lesson";
 import {nextCopySetId} from "../../lib/content/lesson/fork/lesson-import";
 import {BookSteps, type BookFields} from "../../components/create-lesson/book";
 import {resolveActiveAiProvider} from "../../lib/ai/providers/resolve-provider";
@@ -562,6 +563,8 @@ export default function CreateLesson() {
                 lesson = buildLessonFromDraft({meta, cards, exercises});
                 input = buildUserSetInput({meta, cards, exercises}, lesson);
             }
+            // #4023 — never replace an existing user set on create.
+            if (!editContext) input.set_id = resolveCreateSetId(meta, { bookMode, extMode }, await listExistingUserSetIds());
             const entry = await getStorage().contentLoader.saveUserSet(input);
             if (editContext) {
                 await carryOverReviewProgress(
