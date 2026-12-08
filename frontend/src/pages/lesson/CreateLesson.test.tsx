@@ -49,6 +49,7 @@ import {PAGE_CONTAINER_CLASSES} from "../../shared/layout/PageContainer";
 import {buildLessonFromDraft} from "../../lib/content/lesson/draft-to-lesson";
 import {generateExercises} from "../../lib/exercises";
 import type {LessonMeta} from "../../lib/content/lesson/lesson-draft";
+import {USER_GENERATED_SOURCE} from "../../storage/types";
 
 function renderPage() {
     return render(
@@ -770,6 +771,77 @@ describe("CreateLesson — extension wizard (#1852)", () => {
         expect(input.lessons[0].requires_extensions).toContain(
             "ext:al-categorization@1",
         );
+    });
+});
+
+describe("CreateLesson — collision guard (#4023)", () => {
+    function addCard(front: string, back: string) {
+        fireEvent.change(screen.getByTestId("card-front-input"), {
+            target: {value: front},
+        });
+        fireEvent.change(screen.getByTestId("card-back-input"), {
+            target: {value: back},
+        });
+        fireEvent.click(screen.getByTestId("card-add-button"));
+    }
+
+    function toStep4(title: string) {
+        renderPage();
+        fireEvent.change(screen.getByTestId("create-lesson-title"), {
+            target: {value: title},
+        });
+        fireEvent.click(screen.getByTestId("create-lesson-next")); // → 2
+        addCard("Bonjour", "Hallo");
+        addCard("Merci", "Danke");
+        addCard("Oui", "Ja");
+        addCard("Non", "Nein");
+        fireEvent.click(screen.getByTestId("create-lesson-next")); // → 3
+        fireEvent.click(screen.getByTestId("exercise-generate"));
+        fireEvent.click(screen.getByTestId("create-lesson-next")); // → 4
+        expect(screen.getByTestId("create-lesson-step-4")).toBeInTheDocument();
+    }
+
+    beforeEach(() => {
+        saveUserSetMock.mockClear();
+        listSetsMock.mockClear();
+    });
+
+    it("a colliding create does not replace the existing set", async () => {
+        // An existing user set already carries the title-derived id.
+        listSetsMock.mockResolvedValue({
+            sets: [
+                {
+                    source: USER_GENERATED_SOURCE,
+                    id: "created-my-french-basics",
+                    level: "A1",
+                    title: "My French Basics",
+                },
+            ],
+        });
+        toStep4("My French Basics");
+        const saveBtn = screen.getByTestId("create-lesson-save-local");
+        expect(saveBtn).not.toBeDisabled();
+        fireEvent.click(saveBtn);
+        await waitFor(() => expect(saveUserSetMock).toHaveBeenCalled());
+        const input = saveUserSetMock.mock.calls[0][0] as unknown as {
+            set_id: string;
+            title: string;
+        };
+        // A fresh, non-colliding id is minted instead of overwriting.
+        expect(input.set_id).toBe("created-my-french-basics-copy");
+        expect(input.set_id).not.toBe("created-my-french-basics");
+    });
+
+    it("a non-colliding create keeps the title-derived id", async () => {
+        listSetsMock.mockResolvedValue({sets: []});
+        toStep4("My French Basics");
+        const saveBtn = screen.getByTestId("create-lesson-save-local");
+        fireEvent.click(saveBtn);
+        await waitFor(() => expect(saveUserSetMock).toHaveBeenCalled());
+        const input = saveUserSetMock.mock.calls[0][0] as unknown as {
+            set_id: string;
+        };
+        expect(input.set_id).toBe("created-my-french-basics");
     });
 });
 

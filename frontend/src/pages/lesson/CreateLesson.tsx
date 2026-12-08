@@ -93,11 +93,13 @@ import {useEditLessonSession} from "../../hooks/content/edit/useEditLessonSessio
 import {
     buildBookLessons,
     buildBookLessonsUserSetInput,
+    bookSetId,
     normalizeBook,
 } from "../../lib/content/lesson/book-to-lesson";
 import type {GeneratedBookLesson} from "../../lib/ai/generation/generate-book-lessons";
 import {downloadLessonJson} from "../../lib/content/lesson/lesson-export";
 import {nextCopySetId} from "../../lib/content/lesson/fork/lesson-import";
+import {extensionSetId} from "../../lib/content/lesson/user-set-input";
 import {BookSteps, type BookFields} from "../../components/create-lesson/book";
 import {resolveActiveAiProvider} from "../../lib/ai/providers/resolve-provider";
 import {readLearnerState} from "../../lib/learning/learnerState";
@@ -505,6 +507,22 @@ export default function CreateLesson() {
         }
         setSaving(true);
         try {
+            // #4023 — never silently replace an existing user set on create.
+            // Derive the title-based set id, list the user's sets, and if it
+            // collides, mint a fresh non-colliding id (as "save as copy" does)
+            // instead of overwriting. Edit mode deliberately reuses
+            // editContext.setId and overwrites in place, so it is excluded.
+            let resolvedSetId: string | undefined;
+            if (!editContext) {
+                const existing = await listExistingUserSetIds();
+                const candidate =
+                    bookMode ? bookSetId(meta) :
+                    extMode ? extensionSetId(meta) :
+                    draftSetId(meta);
+                resolvedSetId = existing.has(candidate)
+                    ? nextCopySetId(candidate, existing)
+                    : candidate;
+            }
             let lesson: ContentLesson;
             let input: Parameters<
                 ReturnType<typeof getStorage>["contentLoader"]["saveUserSet"]
@@ -562,6 +580,8 @@ export default function CreateLesson() {
                 lesson = buildLessonFromDraft({meta, cards, exercises});
                 input = buildUserSetInput({meta, cards, exercises}, lesson);
             }
+            // #4023 — apply the collision-avoiding id on create paths only.
+            if (resolvedSetId !== undefined) input.set_id = resolvedSetId;
             const entry = await getStorage().contentLoader.saveUserSet(input);
             if (editContext) {
                 await carryOverReviewProgress(

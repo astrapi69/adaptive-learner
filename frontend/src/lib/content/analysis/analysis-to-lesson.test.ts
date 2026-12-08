@@ -252,14 +252,44 @@ describe("validateGeneratedLesson", () => {
 });
 
 describe("slugify", () => {
-  it("strips accents and lowercases", () => {
-    expect(slugify("Se présenter")).toBe("se-presenter");
+  it("keeps accents and lowercases", () => {
+    expect(slugify("Se présenter")).toBe("se-présenter");
+  });
+  it("survives umlauts and eszett (#4023)", () => {
+    expect(slugify("Straße")).toBe("straße");
+    expect(slugify("Biologische Souveränität")).toBe("biologische-souveränität");
   });
   it("collapses non-alphanumerics and trims hyphens", () => {
     expect(slugify("  Hello,  World!! ")).toBe("hello-world");
   });
   it("returns empty for unsluggable input", () => {
     expect(slugify("!!!")).toBe("");
+  });
+  it("keeps letters of every script, so distinct non-Latin titles differ", () => {
+    expect(slugify("Γαλλικά A1")).toBe("γαλλικά-a1");
+    expect(slugify("Αγγλικά A1")).toBe("αγγλικά-a1");
+    expect(slugify("Русский язык")).toBe("русский-язык");
+    expect(slugify("日本語の基礎")).toBe("日本語の基礎");
+    expect(slugify("中文入门")).toBe("中文入门");
+    expect(slugify("Γαλλικά A1")).not.toBe(slugify("Αγγλικά A1"));
+    expect(slugify("日本語の基礎")).not.toBe(slugify("中文入门"));
+  });
+  it("every derived id from a SlugId-representable title matches SlugId", () => {
+    const slugId = /^[\p{Ll}\p{Nd}]+(-[\p{Ll}\p{Nd}]+)*$/u;
+    // Caseless scripts (Japanese/Chinese ideographs, \p{Lo}) intentionally
+    // are not asserted here: they exceed the legacy ``\p{Ll}`` SlugId letter
+    // class but are still preserved distinctly by ``slugify`` (see the
+    // distinctness case above). Only newly derived ids change; stored ids
+    // are untouched (#4023).
+    for (const title of [
+      "Se présenter",
+      "Straße",
+      "Γαλλικά A1",
+      "Русский язык",
+      "Biologische Souveränität",
+    ]) {
+      expect(slugId.test(slugify(title))).toBe(true);
+    }
   });
 });
 
