@@ -20,12 +20,15 @@ import type {LessonCardDraft, LessonMeta} from "./lesson-draft";
 import type {
     ContentLesson,
     ContentLessonCard,
-    ContentLessonStep,
     ContentLessonExercise,
+    ContentLessonStep,
     SaveUserSetInput,
     SetAttribution,
     UserLessonOrigin,
 } from "../../../storage/types";
+import { bookSetId } from "./book-to-lesson";
+import { extensionSetId } from "./user-set-input";
+import { nextCopySetId } from "./fork/lesson-import";
 
 /**
  * Adapt the wizard's draft cards to the generic {@link GeneratorCard}
@@ -288,6 +291,23 @@ export function lessonToDraftInput(
  *  the same title overwrites (matches ``saveUserSet`` semantics). */
 export function draftSetId(meta: LessonMeta): string {
     return `created-${slugify(meta.title) || "lesson"}`;
+}
+
+/** #4023 — resolve a title-based set id for a create path, avoiding a
+ *  collision with any id already in ``existing``. Returns a fresh
+ *  non-colliding id (appended ``-copy``, ``-copy-2`` …) when needed.
+ *  Edit mode is excluded: it deliberately reuses ``editContext.setId``
+ *  and overwrites in place, so callers only invoke this on create paths. */
+export function resolveCreateSetId(
+    meta: LessonMeta,
+    { bookMode, extMode }: { bookMode: boolean; extMode: boolean },
+    existing: Set<string>,
+): string {
+    const candidate =
+        bookMode ? bookSetId(meta) :
+        extMode ? extensionSetId(meta) :
+        draftSetId(meta);
+    return existing.has(candidate) ? nextCopySetId(candidate, existing) : candidate;
 }
 
 /** Options for {@link buildUserSetInput} (#1740 — lesson editing).

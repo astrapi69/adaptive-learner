@@ -97,7 +97,7 @@ import {
 } from "../../lib/content/lesson/book-to-lesson";
 import type {GeneratedBookLesson} from "../../lib/ai/generation/generate-book-lessons";
 import {downloadLessonJson} from "../../lib/content/lesson/lesson-export";
-import {resolveCreateSetId} from "../../lib/content/lesson/collision-guard";
+import {resolveCreateSetId} from "../../lib/content/lesson/draft-to-lesson";
 import {nextCopySetId} from "../../lib/content/lesson/fork/lesson-import";
 import {BookSteps, type BookFields} from "../../components/create-lesson/book";
 import {resolveActiveAiProvider} from "../../lib/ai/providers/resolve-provider";
