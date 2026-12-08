@@ -806,42 +806,32 @@ describe("CreateLesson — collision guard (#4023)", () => {
         listSetsMock.mockClear();
     });
 
-    it("a colliding create does not replace the existing set", async () => {
-        // An existing user set already carries the title-derived id.
+    it.each([
+        // title, existing user set ids, expected saved set_id
+        ["My French Basics", ["created-my-french-basics"], "created-my-french-basics-copy"],
+        ["My French Basics", [], "created-my-french-basics"],
+        ["Γαλλικά A1", ["created-γαλλικά-a1"], "created-γαλλικά-a1-copy"],
+        ["Γαλλικά A1", [], "created-γαλλικά-a1"],
+    ])("create with title %s yields set_id %s", async (title, existing, expected) => {
         listSetsMock.mockResolvedValue({
-            sets: [
-                {
-                    source: USER_GENERATED_SOURCE,
-                    id: "created-my-french-basics",
-                    level: "A1",
-                    title: "My French Basics",
-                },
-            ],
+            sets: existing.map((id) => ({
+                source: USER_GENERATED_SOURCE,
+                id,
+                level: "A1",
+                title,
+            })),
         });
-        toStep4("My French Basics");
+        toStep4(title);
         const saveBtn = screen.getByTestId("create-lesson-save-local");
         expect(saveBtn).not.toBeDisabled();
         fireEvent.click(saveBtn);
         await waitFor(() => expect(saveUserSetMock).toHaveBeenCalled());
         const input = saveUserSetMock.mock.calls[0][0] as unknown as {
             set_id: string;
-            title: string;
         };
-        // A fresh, non-colliding id is minted instead of overwriting.
-        expect(input.set_id).toBe("created-my-french-basics-copy");
-        expect(input.set_id).not.toBe("created-my-french-basics");
-    });
-
-    it("a non-colliding create keeps the title-derived id", async () => {
-        listSetsMock.mockResolvedValue({sets: []});
-        toStep4("My French Basics");
-        const saveBtn = screen.getByTestId("create-lesson-save-local");
-        fireEvent.click(saveBtn);
-        await waitFor(() => expect(saveUserSetMock).toHaveBeenCalled());
-        const input = saveUserSetMock.mock.calls[0][0] as unknown as {
-            set_id: string;
-        };
-        expect(input.set_id).toBe("created-my-french-basics");
+        expect(input.set_id).toBe(expected);
+        // the saved id is never one of the ids already in use
+        expect(existing).not.toContain(input.set_id);
     });
 });
 

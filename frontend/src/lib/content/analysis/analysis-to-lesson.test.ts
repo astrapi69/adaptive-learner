@@ -251,45 +251,55 @@ describe("validateGeneratedLesson", () => {
   });
 });
 
-describe("slugify", () => {
-  it("keeps accents and lowercases", () => {
-    expect(slugify("Se présenter")).toBe("se-présenter");
+describe("slugify (#4023)", () => {
+  it.each([
+    // accents survive (regression: old implementation stripped diacritics)
+    ["Se présenter", "se-présenter"],
+    // umlauts and eszett survive (regression: old implementation dropped them)
+    ["Straße", "straße"],
+    ["Biologische Souveränität", "biologische-souveränität"],
+    // runs of non-alphanumerics collapse to a single hyphen; trimmed
+    ["  Hello,  World!! ", "hello-world"],
+    ["a__b", "a-b"],
+    ["---test---", "test"],
+    // nothing survives
+    ["!!!", ""],
+    // distinct letters of every script → distinct ids
+    ["Γαλλικά A1", "γαλλικά-a1"],
+    ["Αγγλικά A1", "αγγλικά-a1"],
+    ["Русский язык", "русский-язык"],
+    // caseless scripts (Japanese/Chinese ideographs, \p{Lo}) are preserved
+    ["日本語の基礎", "日本語の基礎"],
+    ["中文入门", "中文入门"],
+  ])("slugify(%s) → %s", (input, expected) => {
+    expect(slugify(input)).toBe(expected);
   });
-  it("survives umlauts and eszett (#4023)", () => {
-    expect(slugify("Straße")).toBe("straße");
-    expect(slugify("Biologische Souveränität")).toBe("biologische-souveränität");
+
+  it("slugify stays within the 80-char cap (#4023)", () => {
+    const input =
+      "a very long title that definitely exceeds the eighty character limit that slugify applies";
+    const out = slugify(input);
+    expect(out.length).toBeLessThanOrEqual(80);
+    expect(out).not.toMatch(/-$/);
   });
-  it("collapses non-alphanumerics and trims hyphens", () => {
-    expect(slugify("  Hello,  World!! ")).toBe("hello-world");
-  });
-  it("returns empty for unsluggable input", () => {
-    expect(slugify("!!!")).toBe("");
-  });
-  it("keeps letters of every script, so distinct non-Latin titles differ", () => {
-    expect(slugify("Γαλλικά A1")).toBe("γαλλικά-a1");
-    expect(slugify("Αγγλικά A1")).toBe("αγγλικά-a1");
-    expect(slugify("Русский язык")).toBe("русский-язык");
-    expect(slugify("日本語の基礎")).toBe("日本語の基礎");
-    expect(slugify("中文入门")).toBe("中文入门");
+
+  it("distinct non-Latin titles yield distinct ids", () => {
     expect(slugify("Γαλλικά A1")).not.toBe(slugify("Αγγλικά A1"));
     expect(slugify("日本語の基礎")).not.toBe(slugify("中文入门"));
   });
-  it("every derived id from a SlugId-representable title matches SlugId", () => {
+
+  it.each([
+    "Se présenter",
+    "Straße",
+    "Γαλλικά A1",
+    "Русский язык",
+    "Biologische Souveränität",
+  ])("derived id %s matches SlugId", (title) => {
     const slugId = /^[\p{Ll}\p{Nd}]+(-[\p{Ll}\p{Nd}]+)*$/u;
     // Caseless scripts (Japanese/Chinese ideographs, \p{Lo}) intentionally
     // are not asserted here: they exceed the legacy ``\p{Ll}`` SlugId letter
-    // class but are still preserved distinctly by ``slugify`` (see the
-    // distinctness case above). Only newly derived ids change; stored ids
-    // are untouched (#4023).
-    for (const title of [
-      "Se présenter",
-      "Straße",
-      "Γαλλικά A1",
-      "Русский язык",
-      "Biologische Souveränität",
-    ]) {
-      expect(slugId.test(slugify(title))).toBe(true);
-    }
+    // class but are still preserved distinctly by ``slugify`` (#4023).
+    expect(slugId.test(slugify(title))).toBe(true);
   });
 });
 
