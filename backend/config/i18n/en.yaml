@@ -888,6 +888,10 @@ settings:
   badge_notifications_help: Toast when a new badge is earned.
   daily_session_goal: Daily session goal
   daily_session_goal_help: Sessions per day shown as a progress hint.
+  daily_goal_minutes: Daily learning goal
+  daily_goal_minutes_help: Minutes per day. The ring shows today's progress.
+  minutes: "{n} minutes"
+  daily_goal_progress: "Daily goal progress: {n} of {m} minutes"
   reset_progress: Reset progress
   reset_progress_help: Permanently delete XP, badges, and streak. Cannot be undone.
   reset_confirm_first: Click again to confirm

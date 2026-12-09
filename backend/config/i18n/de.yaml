@@ -888,6 +888,10 @@ settings:
   badge_notifications_help: Toast, wenn ein neues Abzeichen verdient wurde.
   daily_session_goal: Tägliches Sitzungsziel
   daily_session_goal_help: Sitzungen pro Tag als Fortschrittshinweis.
+  daily_goal_minutes: Tägliches Lernziel
+  daily_goal_minutes_help: Minuten pro Tag. Der Ring zeigt den heutigen Fortschritt.
+  minutes: "{{n}} Minuten"
+  daily_goal_progress: "Tagesziel-Fortschritt: {n} von {m} Minuten"
   reset_progress: Fortschritt zurücksetzen
   reset_progress_help: Löscht XP, Abzeichen und Serie unwiderruflich.
   reset_confirm_first: Erneut klicken zum Bestätigen

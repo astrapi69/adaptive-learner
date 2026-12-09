@@ -889,6 +889,10 @@ settings:
   badge_notifications_help: नया बैज मिलने पर टोस्ट।
   daily_session_goal: दैनिक सत्र लक्ष्य
   daily_session_goal_help: प्रगति संकेत के रूप में दिखाए जाने वाले प्रति दिन सत्र।
+  daily_goal_minutes: दैनिक सीखने का लक्ष्य
+  daily_goal_minutes_help: प्रति दिन मिनट। रिंग आज की प्रगति दिखाता है।
+  minutes: "{n} मिनट"
+  daily_goal_progress: "दैनिक लक्ष्य प्रगति: {n} में से {m} मिनट"
   reset_progress: प्रगति रीसेट करें
   reset_progress_help: XP, बैज, और स्ट्रीक स्थायी रूप से हटाएँ। पूर्ववत नहीं किया जा सकता।
   reset_confirm_first: पुष्टि के लिए फिर से क्लिक करें

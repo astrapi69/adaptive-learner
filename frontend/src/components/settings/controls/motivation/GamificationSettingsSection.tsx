@@ -262,10 +262,13 @@ export default function GamificationSettingsSection() {
             <div className="flex flex-col gap-2">
                 <span className="flex flex-col gap-0.5">
                     <span className="text-[0.95rem] font-semibold">
-                        Daily learning goal
+                        {t("settings.daily_goal_minutes", "Daily learning goal")}
                     </span>
                     <FormHint as="span">
-                        Minutes per day. The ring shows today's progress.
+                        {t(
+                            "settings.daily_goal_minutes_help",
+                            "Minutes per day. The ring shows today's progress.",
+                        )}
                     </FormHint>
                 </span>
                 <div className="flex items-center gap-4">
@@ -282,7 +285,10 @@ export default function GamificationSettingsSection() {
                         }
                     />
                     <span className="text-[0.875rem] text-fg-muted">
-                        {prefs.dailyGoalMinutes} minutes
+                        {t("settings.minutes", "{n} minutes").replace(
+                            "{n}",
+                            String(prefs.dailyGoalMinutes),
+                        )}
                     </span>
                     {!loadingToday && userId ? (
                         <ProgressRing
@@ -290,7 +296,17 @@ export default function GamificationSettingsSection() {
                             max={prefs.dailyGoalMinutes}
                             size={48}
                             strokeWidth={5}
-                            ariaLabel={`Daily goal progress: ${todayMinutes} of ${prefs.dailyGoalMinutes} minutes`}
+                            ariaLabel={
+                                t(
+                                    "settings.daily_goal_progress",
+                                    "Daily goal progress: {n} of {m} minutes",
+                                )
+                                    .replace("{n}", String(todayMinutes))
+                                    .replace(
+                                        "{m}",
+                                        String(prefs.dailyGoalMinutes),
+                                    )
+                            }
                             testId="daily-goal-progress-ring"
                         >
                             {Math.min(
