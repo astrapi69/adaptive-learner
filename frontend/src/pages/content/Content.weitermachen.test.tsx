@@ -58,6 +58,9 @@ vi.mock("../../hooks/settings/useApiKeyStatus", () => ({
 vi.mock("../../lib/learning/learnerState", () => ({
   readLearnerState: () => ({ userId: "u1" }),
 }));
+vi.mock("../../hooks/learning/useOtherUsersNotice", () => ({
+  useOtherUsersNotice: () => [],
+}));
 
 vi.mock("../../utils/notify", () => ({
   notify: { success: vi.fn(), error: vi.fn(), warning: vi.fn(), info: vi.fn() },

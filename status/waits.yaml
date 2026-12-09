@@ -101,12 +101,7 @@ issues:
     detail: "Second occurrence on 2026-11-01; the fix (let the assertion wait) is still the one in the issue."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3873
     checked: 2026-11-27
-  adaptive-learner#3872:
-    summary: "the auto-read switch for AI replies does nothing"
-    waits: nothing
-    detail: "Decided 2026-11-26: remove the switch and its help text in all eight languages, pinned by a test."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3872#issuecomment-7200997246
-    checked: 2026-11-27
+
   adaptive-learner#3871:
     summary: "a direct link to onboarding or assessment shows the navigation bar"
     waits: nothing
@@ -118,13 +113,8 @@ issues:
     waits: nothing
     detail: "The unit-test half landed with #3974; open are the 54 settings-page mounts that test the ledger failure state unmocked, and the Dexie smoke half."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3870#issuecomment-7192278619
-    checked: 2026-11-27
-  adaptive-learner#3858:
-    summary: "Sync UI promises pairing and sync the app cannot do"
-    waits: nothing
-    detail: "Decided 2026-11-26: all three text and button changes until LAN mode lands."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3858#issuecomment-7200997475
-    checked: 2026-11-27
+    checked: 2026-12-08
+
   adaptive-learner#3853:
     summary: "maximum lesson length rule with a justified exception, in the engine"
     waits: issue
@@ -158,12 +148,7 @@ issues:
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3849
     checked: 2026-10-29
     blocked_by: [adaptive-learner#3850, adaptive-learner#3851, adaptive-learner#3852, adaptive-learner#3853]
-  adaptive-learner#3839:
-    summary: "a small shared lesson travels to GitHub in the URL before confirmation"
-    waits: nothing
-    detail: "Decided 2026-11-26: drop the content prefill; the tests are listed in the issue."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3839#issuecomment-7200996975
-    checked: 2026-11-27
+
   adaptive-learner#3830:
     summary: "privacy-promises gate checks phrasings, not statements"
     waits: nothing
@@ -200,18 +185,13 @@ issues:
     detail: "The numeric version order landed with #3986; retired sets, what the backup carries and repository removal remain."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3788
     checked: 2026-11-27
-  adaptive-learner#3787:
-    summary: "restore has no exact mode, its preview counts by id only, deletions are not carried"
-    waits: nothing
-    detail: "Progress merge (#3931) and the reset mode (#3982, #3984, #3988) landed; the choice dialog is #3989; whether deletions are carried or documented is still open in the issue."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3787
-    checked: 2026-11-27
+
   adaptive-learner#3783:
     summary: "the visual suite has no phone"
     waits: nothing
     detail: "Decided 2026-11-26: a touch project in the visual config for the critical surfaces."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3783#issuecomment-7200996393
-    checked: 2026-11-27
+    checked: 2026-12-08
   adaptive-learner#3780:
     summary: "Bun lockfile guard reads a format table instead of asking Bun"
     waits: nothing
@@ -236,12 +216,7 @@ issues:
     detail: "The fix (concurrent fetches) is written in the issue."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3773
     checked: 2026-10-29
-  adaptive-learner#3772:
-    summary: "lesson header set line shifts step 1 after first paint"
-    waits: nothing
-    detail: "Option 1 (reserve the line's height) is chosen in the comment; the fix is open as #4005."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3772#issuecomment-6209270180
-    checked: 2026-11-28
+
   adaptive-learner#3763:
     summary: "rule change log keys a commit by the last (#N) of its subject"
     waits: nothing
@@ -280,12 +255,7 @@ issues:
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3169
     checked: 2026-10-29
     blocked_by: [adaptive-learner#3169]
-  adaptive-learner#3172:
-    summary: "iPhone page stays half shifted after Next with the keyboard open"
-    waits: nothing
-    detail: "A device bug with the suspected mechanism named in the issue."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3172
-    checked: 2026-10-29
+
   adaptive-learner#3169:
     summary: "one runner shell for all lesson and review runs"
     waits: nothing
@@ -322,13 +292,7 @@ issues:
     detail: "Needs a live streamed call with a real key and a Retry-After cap."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3148
     checked: 2026-10-29
-  adaptive-learner#1087:
-    summary: "manual test plan executed for launch readiness"
-    waits: external
-    detail: "Needs a tester on real devices; due before the next release: the manual backup round trip of #3919 (TC-1003, TC-1004, server and browser mode)."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/1087#issuecomment-6542451773
-    checked: 2026-10-31
-    needed_by: "next release (v2.18.0)"
+
   learn-content-engine#282:
     summary: "picture_choice image paths are never checked for existence"
     waits: nothing
@@ -456,3 +420,27 @@ issues:
     detail: "The fix (one total line with a pointer to the report issue before the findings) is written in the issue."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4004
     checked: 2026-11-28
+  adaptive-learner#4023:
+    summary: "a lesson title in a non-Latin script yields a set id that overwrites another set without warning"
+    waits: nothing
+    detail: "slugify keeps letters and digits of every script and the create paths check for an existing user set id before saving; fix and tests are written in the issue."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4023
+    checked: 2026-12-08
+  adaptive-learner#4024:
+    summary: "a set link misses a registry set published after the search index was cached"
+    waits: nothing
+    detail: "findSetInRegistry reloads the registry indices once with forceRefresh on a miss; fix and tests are written in the issue."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4024
+    checked: 2026-12-08
+  adaptive-learner#4034:
+    summary: "the release gate is the only run where two Playwright suites share a container"
+    waits: nothing
+    detail: "The flaky gate is fixed by #4032 (--bypass-lock); the open part is the ci-gates.md rule the issue proposes."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4034
+    checked: 2026-12-08
+  alc-books#50:
+    summary: "copies differ from their owners"
+    waits: nothing
+    detail: "Bring scripts/check_prose.py and tests/test_check_prose.py in line with .github/ownership.json; the ownership workflow closes the issue once they agree."
+    evidence: https://github.com/astrapi69/alc-books/issues/50
+    checked: 2026-12-08

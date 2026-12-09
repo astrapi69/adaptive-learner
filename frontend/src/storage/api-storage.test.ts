@@ -254,3 +254,89 @@ describe("ApiStorage delegation", () => {
         expect(calls[5].method).toBe("DELETE");
     });
 });
+
+describe("#3790/3792 lesson-completed transition", () => {
+    const progressBody: import("../storage/types/content").LessonProgressUpsertBody = {
+        source: "astrapi69/adaptive-learner-content",
+        set_id: "set-1",
+        lesson_filename: "lesson.json",
+        mark_completed: true,
+    };
+
+    const inProgressRow = {
+        id: "lp-1",
+        user_id: "u1",
+        source: progressBody.source,
+        set_id: progressBody.set_id,
+        lesson_filename: progressBody.lesson_filename,
+        status: "in_progress",
+        completed_at: null,
+    };
+
+    const completedRow = {
+        ...inProgressRow,
+        status: "completed",
+        completed_at: "2026-12-09T09:00:00Z",
+    };
+
+    function mockFetchSequence(responses: {status: number; body: unknown}[]) {
+        let i = 0;
+        global.fetch = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+            const url = typeof input === "string" ? input : (input as URL).toString();
+            let body: unknown = undefined;
+            if (typeof init?.body === "string") {
+                try {
+                    body = JSON.parse(init.body);
+                } catch {
+                    body = init.body;
+                }
+            }
+            const r = responses[i++];
+            calls.push({
+                url,
+                method: (init?.method ?? "GET").toUpperCase(),
+                body,
+            });
+            return new Response(JSON.stringify(r.body), {status: r.status});
+        }) as unknown as typeof fetch;
+    }
+
+    it("evaluates badges when a lesson flips to completed", async () => {
+        mockFetchSequence([
+            {status: 200, body: inProgressRow},        // GET before-state
+            {status: 200, body: completedRow},          // POST upsert
+            {status: 200, body: {earned: [], upgrades: []}}, // POST badge eval
+        ]);
+        const result = await apiStorage.lessonProgress.upsert("u1", progressBody);
+        expect(result.status).toBe("completed");
+        const badgeCall = calls.find(
+            (c) => c.url === "/api/plugins/gamification/badges/u1/evaluate" && c.method === "POST",
+        );
+        expect(badgeCall).toBeDefined();
+    });
+
+    it("does NOT evaluate badges when the lesson was already completed", async () => {
+        mockFetchSequence([
+            {status: 200, body: completedRow},          // GET before-state (already completed)
+            {status: 200, body: completedRow},          // POST upsert
+        ]);
+        await apiStorage.lessonProgress.upsert("u1", progressBody);
+        const badgeCall = calls.find(
+            (c) => c.url === "/api/plugins/gamification/badges/u1/evaluate" && c.method === "POST",
+        );
+        expect(badgeCall).toBeUndefined();
+    });
+
+    it("does NOT evaluate badges when the upsert does not complete the lesson", async () => {
+        const notCompletedRow = {...completedRow, status: "in_progress"};
+        mockFetchSequence([
+            {status: 200, body: inProgressRow},         // GET before-state
+            {status: 200, body: notCompletedRow},       // POST upsert (still in_progress)
+        ]);
+        await apiStorage.lessonProgress.upsert("u1", {...progressBody, mark_completed: false});
+        const badgeCall = calls.find(
+            (c) => c.url === "/api/plugins/gamification/badges/u1/evaluate" && c.method === "POST",
+        );
+        expect(badgeCall).toBeUndefined();
+    });
+});
