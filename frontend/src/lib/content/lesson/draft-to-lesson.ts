@@ -343,10 +343,11 @@ export function buildUserSetInput(
         target_language: meta.targetLanguage,
         source_language: meta.sourceLanguage,
         level: meta.level,
-        // No "manual" origin in the enum; a hand-authored lesson is
-        // closest to "imported" (authored outside an analysis/adaptive
-        // flow). The viewer + sharing treat all user sets identically.
-        origin: opts.origin ?? "imported",
+        // "manual" origin in the enum; a hand-authored lesson is "authored"
+        // (authored outside an analysis/adaptive flow). The viewer + sharing
+        // treat all user sets identically. A fork (Save as copy, Edit as copy,
+        // Import) keeps "imported".
+        origin: opts.origin ?? "authored",
         description: meta.description.trim() || null,
         attribution: opts.attribution ?? null,
         lessons: [lesson],

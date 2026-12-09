@@ -439,7 +439,7 @@ export const USER_GENERATED_SOURCE = "user-generated";
 
 /** Origin of a user-generated lesson, surfaced in My Lessons and
  *  stored in the set's ``domain`` field. */
-export type UserLessonOrigin = "analysis" | "adaptive" | "imported";
+export type UserLessonOrigin = "analysis" | "adaptive" | "imported" | "authored";
 
 export interface SaveUserSetInput {
   /** Stable slug-safe set id (e.g. the conversation id). Re-saving
