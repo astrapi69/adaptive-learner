@@ -1340,12 +1340,12 @@ async function reachView(page: Page, view: ViewName): Promise<boolean> {
             // deliberately pins the scroll to the top (#1785), so the
             // frame must FIT the content instead of scrolling to it.
             await page.setViewportSize({width: 1440, height: 1220});
-            await pinRandomness(page);
+            await pinRandomStreams(page);
             await seedLearner(page);
             return gotoReadingComprehensionChecked(page);
         case "lesson-graded-quiz-checked":
             await page.setViewportSize({width: 1440, height: 1220});
-            await pinRandomness(page);
+            await pinRandomStreams(page);
             await seedLearner(page);
             return gotoGradedQuizChecked(page);
         default:
@@ -2231,7 +2231,7 @@ async function reachSurface(
             // any change to it, however wrong, still compared green.
             // Randomness is pinned before the first navigation because
             // the generated exercises derive their ids from it.
-            await pinRandomness(page);
+            await pinRandomStreams(page);
             await seedLearner(page);
             await createOwnLesson(page, OWN_LESSON_TITLE);
             await page.getByTestId("content-tab-import").click();

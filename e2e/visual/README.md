@@ -113,9 +113,8 @@ already applied in `helpers.ts`:
 word-tiles mount salt from `FIXED_NOW_ISO` instead of the page clock, so
 no draw elsewhere on the page can move a baseline. The legacy
 `pinRandomness` (one shared `Math.random` stream on the app's own
-`mulberry32`) stays only for the three motifs captured with it:
-lesson-reading-comprehension-checked, lesson-graded-quiz-checked and
-content-my-lessons. `gotoView`, `gotoSurface`, the set runners and the
+`mulberry32`) is retired (#3881) — all visual motifs now use
+`pinRandomStreams`. `gotoView`, `gotoSurface`, the set runners and the
 FeatureShot loop fail closed when a page lacks the pin, so a forgotten
 `pinRandomStreams` fails the test instead of capturing random orders.
 
