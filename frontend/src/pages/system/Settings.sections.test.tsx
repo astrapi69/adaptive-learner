@@ -28,6 +28,7 @@ vi.mock("react-router", async () => {
 
 const apiGet = vi.fn();
 const apiUsersGet = vi.fn();
+const apiListPurchases = vi.fn(async (..._args: unknown[]) => []);
 vi.mock("../../api/client", async () => {
   const actual = await vi.importActual<typeof import("../../api/client")>("../../api/client");
   return {
@@ -44,6 +45,12 @@ vi.mock("../../api/client", async () => {
         get: (...args: unknown[]) => apiGet(...args),
         update: vi.fn(),
         getAvailableModels: vi.fn(async () => []),
+      },
+      gamification: {
+        ...actual.api.gamification,
+        // #3870 — mock the gamification ledger so settings-page mounts
+        // never reach the network for the purchase-ledger failure state.
+        listPurchases: (...args: unknown[]) => apiListPurchases(...args),
       },
     },
   };
@@ -145,6 +152,8 @@ beforeEach(() => {
   apiGet.mockResolvedValue(BASE);
   apiUsersGet.mockReset();
   apiUsersGet.mockResolvedValue({ id: "u-1", name: "Ada Lovelace", language: "de" });
+  apiListPurchases.mockReset();
+  apiListPurchases.mockResolvedValue([]);
   localStorage.setItem("adaptive-learner.user_id", "u-1");
   scrollSpy = vi.fn();
   Object.defineProperty(Element.prototype, "scrollIntoView", {
