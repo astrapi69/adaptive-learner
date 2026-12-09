@@ -888,6 +888,10 @@ settings:
   badge_notifications_help: Ειδοποίηση όταν κερδίζεις νέο σήμα.
   daily_session_goal: Ημερήσιος στόχος συνεδριών
   daily_session_goal_help: Συνεδρίες ανά ημέρα ως ένδειξη προόδου.
+  daily_goal_minutes: Ημερήσιος στόχος μάθησης
+  daily_goal_minutes_help: Λεπτά ανά ημέρα. Ο δακτύλιος εμφανίζει την σημερινή πρόοδο.
+  minutes: "{n} λεπτά"
+  daily_goal_progress: "Πρόοδο ημερήσιου στόχου: {n} από {m} λεπτά"
   reset_progress: Επαναφορά προόδου
   reset_progress_help: Διαγράφει οριστικά XP, σήματα και σερί.
   reset_confirm_first: Πάτησε ξανά για επιβεβαίωση

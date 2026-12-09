@@ -1,0 +1,105 @@
+/**
+ * Unit tests for GamificationSettingsSection (#3851).
+ *
+ * Covers the daily-goal-in-minutes control with its progress ring,
+ * the minutes input, and persistence via setDailyGoalMinutes.
+ */
+
+import {beforeEach, describe, expect, it, vi} from "vitest";
+import {render, screen, fireEvent} from "@testing-library/react";
+
+import GamificationSettingsSection from "./GamificationSettingsSection";
+
+const listLessonProgress = vi.fn();
+const getStreak = vi.fn();
+
+vi.mock("../../../../storage", () => ({
+    getStorage: () => ({
+        lessonProgress: {list: listLessonProgress},
+        gamification: {getStreak},
+    }),
+}));
+vi.mock("../../../../lib/learning/learnerState", () => ({
+    readLearnerState: () => ({userId: "u1"}),
+}));
+
+const renderSection = () => {
+    return render(<GamificationSettingsSection />);
+};
+
+beforeEach(() => {
+    localStorage.clear();
+    listLessonProgress.mockReset();
+    getStreak.mockReset();
+    getStreak.mockResolvedValue({weekend_mode: false});
+    listLessonProgress.mockResolvedValue([]);
+});
+
+describe("GamificationSettingsSection", () => {
+    it("renders the daily goal minutes input", () => {
+        renderSection();
+        expect(
+            screen.getByTestId("settings-daily-goal-minutes-input"),
+        ).toBeInTheDocument();
+    });
+
+    it("renders the daily goal progress ring", () => {
+        renderSection();
+        expect(
+            screen.getByTestId("daily-goal-progress-ring"),
+        ).toBeInTheDocument();
+    });
+
+    it("persists the daily goal minutes via setDailyGoalMinutes", () => {
+        renderSection();
+        const input = screen.getByTestId(
+            "settings-daily-goal-minutes-input",
+        );
+        fireEvent.change(input, {target: {value: "45"}});
+        expect(
+            localStorage.getItem(
+                "adaptive-learner.gamification.daily_goal_minutes",
+            ),
+        ).toBe("45");
+    });
+
+    it("clamps the daily goal minutes to [5, 600]", () => {
+        renderSection();
+        const input = screen.getByTestId(
+            "settings-daily-goal-minutes-input",
+        );
+        fireEvent.change(input, {target: {value: "0"}});
+        expect(
+            localStorage.getItem(
+                "adaptive-learner.gamification.daily_goal_minutes",
+            ),
+        ).toBe("5");
+        fireEvent.change(input, {target: {value: "1000"}});
+        expect(
+            localStorage.getItem(
+                "adaptive-learner.gamification.daily_goal_minutes",
+            ),
+        ).toBe("600");
+    });
+
+    it("shows today's progress in the ring", async () => {
+        const today = new Date().toISOString().slice(0, 10);
+        listLessonProgress.mockResolvedValue([
+            {
+                id: "lp-1",
+                user_id: "u1",
+                source: "s",
+                set_id: "set",
+                lesson_filename: "lesson.json",
+                status: "completed",
+                time_spent_seconds: 900, // 15 minutes
+                updated_at: `${today}T10:00:00Z`,
+            },
+        ]);
+        renderSection();
+        await screen.findByTestId("daily-goal-progress-ring");
+        const ring = screen.getByTestId("daily-goal-progress-ring");
+        expect(ring).toHaveAttribute("aria-valuenow", "15");
+        expect(ring).toHaveAttribute("aria-valuemax", "30");
+    });
+});

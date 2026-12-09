@@ -888,6 +888,10 @@ settings:
   badge_notifications_help: Aviso quando um novo emblema é ganho.
   daily_session_goal: Meta diária de sessões
   daily_session_goal_help: Sessões por dia como indicador de progresso.
+  daily_goal_minutes: Meta de aprendizagem diária
+  daily_goal_minutes_help: Minutos por dia. O anel mostra o progresso de hoje.
+  minutes: "{n} minutos"
+  daily_goal_progress: "Progresso da meta diária: {n} de {m} minutos"
   reset_progress: Redefinir progresso
   reset_progress_help: Apaga XP, emblemas e sequência. Não pode ser desfeito.
   reset_confirm_first: Clique de novo para confirmar

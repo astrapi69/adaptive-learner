@@ -23,11 +23,12 @@ import {SettingsSection} from "../../SettingsSection";
 import {
     readGamificationPrefs,
     setBadgeNotifications,
-    setDailySessionGoal,
+    setDailyGoalMinutes,
     setXpNotifications,
 } from "../../../../lib/gamification/gamificationPref";
 import {readLearnerState} from "../../../../lib/learning/learnerState";
 import {getStorage} from "../../../../storage";
+import ProgressRing from "../../../../shared/data-display/ProgressRing";
 import type {BadgeWithProgress} from "../../../../storage/types";
 import {notify} from "../../../../utils/notify";
 import BadgeGallery from "../../../badges/BadgeGallery";
@@ -41,6 +42,8 @@ export default function GamificationSettingsSection() {
     const [resetting, setResetting] = useState(false);
     const [galleryOpen, setGalleryOpen] = useState(false);
     const [badges, setBadges] = useState<BadgeWithProgress[] | null>(null);
+    const [todayMinutes, setTodayMinutes] = useState(0);
+    const [loadingToday, setLoadingToday] = useState(false);
     const userId = readLearnerState().userId;
 
     const handleOpenGallery = async () => {
@@ -59,6 +62,7 @@ export default function GamificationSettingsSection() {
         let cancelled = false;
         if (!userId) {
             setLoadingStreak(false);
+            setLoadingToday(false);
             return;
         }
         getStorage()
@@ -72,6 +76,24 @@ export default function GamificationSettingsSection() {
             })
             .finally(() => {
                 if (!cancelled) setLoadingStreak(false);
+            });
+
+        // Load today's lesson time for the daily goal progress ring.
+        getStorage()
+            .lessonProgress.list(userId)
+            .then((rows) => {
+                if (cancelled) return;
+                const today = new Date().toISOString().slice(0, 10);
+                const todaySeconds = rows
+                    .filter((r) => r.updated_at.startsWith(today))
+                    .reduce((sum, r) => sum + (r.time_spent_seconds ?? 0), 0);
+                setTodayMinutes(Math.round(todaySeconds / 60));
+            })
+            .catch(() => {
+                /* non-fatal; default 0 */
+            })
+            .finally(() => {
+                if (!cancelled) setLoadingToday(false);
             });
         return () => {
             cancelled = true;
@@ -87,8 +109,8 @@ export default function GamificationSettingsSection() {
         setBadgeNotifications(enabled);
     };
     const handleGoalChange = (value: number) => {
-        setPrefs((p) => ({...p, dailySessionGoal: value}));
-        setDailySessionGoal(value);
+        setPrefs((p) => ({...p, dailyGoalMinutes: value}));
+        setDailyGoalMinutes(value);
     };
     const handleWeekendToggle = async (enabled: boolean) => {
         if (!userId) return;
@@ -236,32 +258,68 @@ export default function GamificationSettingsSection() {
                 />
             </label>
 
-            <label className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2">
                 <span className="flex flex-col gap-0.5">
-                    <span className="text-[0.95rem] font-medium">
-                        {t(
-                            "settings.daily_session_goal",
-                            "Daily session goal",
-                        )}
+                    <span className="text-[0.95rem] font-semibold">
+                        {t("settings.daily_goal_minutes", "Daily learning goal")}
                     </span>
                     <FormHint as="span">
                         {t(
-                            "settings.daily_session_goal_help",
-                            "Sessions per day shown as a progress hint.",
+                            "settings.daily_goal_minutes_help",
+                            "Minutes per day. The ring shows today's progress.",
                         )}
                     </FormHint>
                 </span>
-                <input
-                    type="number"
-                    min={1}
-                    max={10}
-                    data-testid="settings-daily-goal-input"
-                    value={prefs.dailySessionGoal}
-                    onChange={(e) =>
-                        handleGoalChange(Number.parseInt(e.target.value, 10))
-                    }
-                />
-            </label>
+                <div className="flex items-center gap-4">
+                    <input
+                        type="number"
+                        min={5}
+                        max={600}
+                        data-testid="settings-daily-goal-minutes-input"
+                        value={prefs.dailyGoalMinutes}
+                        onChange={(e) =>
+                            handleGoalChange(
+                                Number.parseInt(e.target.value, 10),
+                            )
+                        }
+                    />
+                    <span className="text-[0.875rem] text-fg-muted">
+                        {t("settings.minutes", "{n} minutes").replace(
+                            "{n}",
+                            String(prefs.dailyGoalMinutes),
+                        )}
+                    </span>
+                    {!loadingToday && userId ? (
+                        <ProgressRing
+                            value={todayMinutes}
+                            max={prefs.dailyGoalMinutes}
+                            size={48}
+                            strokeWidth={5}
+                            ariaLabel={
+                                t(
+                                    "settings.daily_goal_progress",
+                                    "Daily goal progress: {n} of {m} minutes",
+                                )
+                                    .replace("{n}", String(todayMinutes))
+                                    .replace(
+                                        "{m}",
+                                        String(prefs.dailyGoalMinutes),
+                                    )
+                            }
+                            testId="daily-goal-progress-ring"
+                        >
+                            {Math.min(
+                                100,
+                                Math.round(
+                                    (todayMinutes /
+                                        prefs.dailyGoalMinutes) *
+                                        100,
+                                ),
+                            )}%
+                        </ProgressRing>
+                    ) : null}
+                </div>
+            </div>
 
             <div className="flex flex-col items-stretch gap-1">
                 <span className="flex flex-col gap-0.5">
