@@ -12,7 +12,7 @@
  * the navigation.
  */
 
-import { Layers, Pencil, Plus, Sparkles } from "lucide-react";
+import { Layers, Pencil, Plus, Sparkles, User } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { useI18n } from "../../../hooks/ui/useI18n";
@@ -163,11 +163,12 @@ export default function MyLessonsSection({
       ) : (
         <ul className="content-set-list" data-testid="content-my-lessons-list">
           {userSets.map((entry) => {
-            // #2655 — a forked set (origin "imported") carries the same
-            // "Eigene Bearbeitung" badge as a folded lesson (EXP-026
-            // UGC-03), plus a compact "basiert auf" credit line when the
-            // fork recorded an attribution to carry forward.
+            // #3933 — origin "imported" carried three meanings (real fork,
+            // self-authored, fallback). A self-authored lesson (origin
+            // "authored") shows "Your lesson"; only a real fork (origin
+            // "imported", typically with attribution) shows "Your edit".
             const isFork = entry.domain === "imported";
+            const isSelfAuthored = entry.domain === "authored";
             const creditLine = forkCreditLine(entry.attribution, t);
             return (
               <li
@@ -192,11 +193,18 @@ export default function MyLessonsSection({
                 <div className="content-set-meta max-w-full">
                   <h3>
                     {entry.title}{" "}
-                    {isFork && (
+                    {isFork ? (
                       <IconBadge
                         variant="muted"
                         icon={<Pencil size={12} aria-hidden="true" />}
                         label={t("content.tree.own_edit", "Your edit")}
+                        testId={`my-lesson-${entry.id}-badge`}
+                      />
+                    ) : isSelfAuthored && (
+                      <IconBadge
+                        variant="primary"
+                        icon={<User size={12} aria-hidden="true" />}
+                        label={t("content.tree.own_lesson", "Your lesson")}
                         testId={`my-lesson-${entry.id}-badge`}
                       />
                     )}

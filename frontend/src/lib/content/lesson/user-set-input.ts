@@ -38,7 +38,7 @@ export function buildExtensionUserSetInput(
         target_language: meta.targetLanguage,
         source_language: meta.sourceLanguage,
         level: meta.level,
-        origin: "imported",
+        origin: "authored",
         description: meta.description.trim() || null,
         lessons: [lesson],
     };

@@ -152,7 +152,7 @@ export function buildCombinedSetInput(
             target_language: e.target_language,
             source_language: e.source_language,
             level: e.level,
-            origin: "imported",
+            origin: "authored",
             description: e.description ?? null,
             lessons: combined,
         };
@@ -172,7 +172,7 @@ export function buildCombinedSetInput(
         target_language: langs.targetLanguage,
         source_language: langs.sourceLanguage,
         level: target.level?.trim() || langs.level,
-        origin: "imported",
+        origin: "authored",
         description: target.description?.trim() || null,
         lessons: dedupeLessonIds(gatherLessons(sources)),
     };

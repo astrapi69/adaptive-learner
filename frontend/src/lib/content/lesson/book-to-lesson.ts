@@ -226,7 +226,7 @@ export function buildBookLessonsUserSetInput(
         target_language: meta.targetLanguage,
         source_language: meta.sourceLanguage,
         level: meta.level,
-        origin: "imported",
+        origin: "authored",
         description: meta.description.trim() || null,
         book,
         lessons,
