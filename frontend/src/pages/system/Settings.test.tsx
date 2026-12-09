@@ -29,6 +29,7 @@ const apiBackupKey = vi.fn();
 const apiGetBackup = vi.fn();
 const apiRestoreBackup = vi.fn();
 const apiAvailableModels = vi.fn(async (..._args: unknown[]) => [] as unknown[]);
+const apiListPurchases = vi.fn(async (..._args: unknown[]) => []);
 vi.mock("../../api/client", async () => {
   const actual = await vi.importActual<typeof import("../../api/client")>("../../api/client");
   return {
@@ -59,6 +60,12 @@ vi.mock("../../api/client", async () => {
         // The installed-plugins card (#3055) reads the active set on mount in
         // API mode; an empty set keeps the unit run off the network.
         health: async () => ({}),
+      },
+      gamification: {
+        ...actual.api.gamification,
+        // #3870 — mock the gamification ledger so settings-page mounts
+        // never reach the network for the purchase-ledger failure state.
+        listPurchases: (...args: unknown[]) => apiListPurchases(...args),
       },
     },
   };
@@ -181,6 +188,7 @@ describe("Settings page", () => {
     apiBackupKey.mockReset();
     apiGetBackup.mockReset();
     apiRestoreBackup.mockReset();
+    apiListPurchases.mockReset();
     // C4 defaults: a key tests OK and a backup roundtrips. Tests that
     // exercise the failure path override apiTestKey per-test.
     apiTestKey.mockResolvedValue({ success: true, kind: "ok" });
