@@ -38,3 +38,6 @@ custom
 extra
 extra-hook
 lesson-summary-diff
+max-2xl:hidden
+md:mb-4
+my-2
