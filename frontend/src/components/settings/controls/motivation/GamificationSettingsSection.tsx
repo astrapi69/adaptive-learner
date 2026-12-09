@@ -24,7 +24,6 @@ import {
     readGamificationPrefs,
     setBadgeNotifications,
     setDailyGoalMinutes,
-    setDailySessionGoal,
     setXpNotifications,
 } from "../../../../lib/gamification/gamificationPref";
 import {readLearnerState} from "../../../../lib/learning/learnerState";
