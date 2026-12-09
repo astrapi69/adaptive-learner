@@ -27,6 +27,7 @@ import ProgressByPair from "../../shared/data-display/ProgressByPair";
 import WeakAreasList from "../../shared/gamification/WeakAreasList";
 import {useI18n} from "../../hooks/ui/useI18n";
 import {useOtherUsersNotice} from "../../hooks/learning/useOtherUsersNotice";
+import {usePersonalPath} from "../../hooks/learning/usePersonalPath";
 import OtherUsersNotice from "../../components/backup/OtherUsersNotice";
 import {languageDisplayName} from "../../lib/content/language/language-names";
 import {readLearnerState} from "../../lib/learning/learnerState";

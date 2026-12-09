@@ -179,6 +179,7 @@ describe("#3790 otherUserIdsOnDevice", () => {
                 id,
                 name: id,
                 language: "de",
+                email: `${id}@example.com`,
                 created_at: now,
                 updated_at: now,
             })),

@@ -256,12 +256,12 @@ describe("ApiStorage delegation", () => {
 });
 
 describe("#3790/3792 lesson-completed transition", () => {
-    const progressBody = {
+    const progressBody: import("../storage/types/content").LessonProgressUpsertBody = {
         source: "astrapi69/adaptive-learner-content",
         set_id: "set-1",
         lesson_filename: "lesson.json",
         mark_completed: true,
-    } as never;
+    };
 
     const inProgressRow = {
         id: "lp-1",
