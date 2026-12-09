@@ -44,7 +44,6 @@ import {
     createOwnLesson,
     freezeClock,
     OWN_LESSON_TITLE,
-    pinRandomness,
     pinRandomStreams,
     openFirstBundledLesson,
     seedLearner,
@@ -1506,7 +1505,7 @@ async function mockAnthropicReview(page: Page): Promise<void> {
  *  "Check with AI" button (AIV-07, #3060). Key-less, so the button renders
  *  disabled with its reason, exactly the #335 shape worth pinning. */
 async function gotoOwnSetAiCheckButton(page: Page): Promise<boolean> {
-    await pinRandomness(page);
+    await pinRandomStreams(page);
     await seedLearner(page);
     await createOwnLesson(page, OWN_LESSON_TITLE);
     await page.getByTestId("content-tab-import").click();
@@ -1541,7 +1540,7 @@ async function openOwnSetAiCheckConfirm(page: Page): Promise<void> {
  *  progress, and among other things IP address and key) and links the
  *  privacy policy. The run is not started. */
 async function gotoAiCheckPrivacyNote(page: Page): Promise<boolean> {
-    await pinRandomness(page);
+    await pinRandomStreams(page);
     await seedLearner(page);
     await openOwnSetAiCheckConfirm(page);
     await expect(page.getByTestId("ai-validation-privacy-link")).toBeVisible();
@@ -1549,7 +1548,7 @@ async function gotoAiCheckPrivacyNote(page: Page): Promise<boolean> {
 }
 
 async function gotoAiFixReview(page: Page): Promise<boolean> {
-    await pinRandomness(page);
+    await pinRandomStreams(page);
     await seedLearner(page);
     await mockAnthropicReview(page);
     await openOwnSetAiCheckConfirm(page);
@@ -2287,7 +2286,6 @@ for (const feature of FEATURES) {
             // settle fonts + kill animations.
             await freezeClock(page);
             await pinRandomStreams(page);
-            await pinRandomness(page);
             await setTheme(page, DEFAULT_THEME);
             const ready = await feature.setup(page);
             test.skip(!ready, `Could not reach ${feature.path} deterministically`);
