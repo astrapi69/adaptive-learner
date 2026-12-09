@@ -26,7 +26,8 @@ import ActivityHeatmap from "../../shared/gamification/ActivityHeatmap";
 import ProgressByPair from "../../shared/data-display/ProgressByPair";
 import WeakAreasList from "../../shared/gamification/WeakAreasList";
 import {useI18n} from "../../hooks/ui/useI18n";
-import {usePersonalPath} from "../../hooks/learning/usePersonalPath";
+import {useOtherUsersNotice} from "../../hooks/learning/useOtherUsersNotice";
+import OtherUsersNotice from "../../components/backup/OtherUsersNotice";
 import {languageDisplayName} from "../../lib/content/language/language-names";
 import {readLearnerState} from "../../lib/learning/learnerState";
 import {
@@ -63,6 +64,8 @@ export default function LearningStatistics() {
     const {t, lang} = useI18n();
     const navigate = useNavigate();
     const userId = readLearnerState().userId;
+
+    const otherUserIds = useOtherUsersNotice(userId ?? "");
 
     const [progress, setProgress] = useState<LessonProgress[] | null>(null);
     const [streak, setStreak] = useState<StreakStateOut | null>(null);
@@ -187,6 +190,8 @@ export default function LearningStatistics() {
             <header className="dashboard-header">
                 <h1>{t("statistics.title", "Learning statistics")}</h1>
             </header>
+
+            <OtherUsersNotice otherUserIds={otherUserIds} />
 
             <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
                 {stats.map((stat) => (

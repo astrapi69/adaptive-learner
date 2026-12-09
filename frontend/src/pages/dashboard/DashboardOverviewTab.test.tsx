@@ -37,6 +37,12 @@ vi.mock("../../components/gamification/XPWidget", () => ({
 vi.mock("../../components/gamification/StreakWidget", () => ({
     default: () => <div data-testid="streak-widget" />,
 }));
+vi.mock("../../components/backup/OtherUsersNotice", () => ({
+    default: () => null,
+}));
+vi.mock("../../hooks/learning/useOtherUsersNotice", () => ({
+    useOtherUsersNotice: () => [],
+}));
 
 const mockStatus = {
     ready: true,

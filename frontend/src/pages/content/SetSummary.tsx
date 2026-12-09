@@ -19,7 +19,9 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 
 import ReviewReport from "../../components/progress/ReviewReport";
+import OtherUsersNotice from "../../components/backup/OtherUsersNotice";
 import { useI18n } from "../../hooks/ui/useI18n";
+import {useOtherUsersNotice} from "../../hooks/learning/useOtherUsersNotice";
 import { buildSetReview, type SetReview } from "../../lib/statistics/set-review";
 import { readLearnerState } from "../../lib/learning/learnerState";
 import PageContainer from "../../shared/layout/PageContainer";
@@ -28,6 +30,8 @@ import { getStorage } from "../../storage";
 export default function SetSummary() {
   const { setId = "" } = useParams();
   const { t } = useI18n();
+  const userId = readLearnerState().userId;
+  const otherUserIds = useOtherUsersNotice(userId ?? "");
   const [review, setReview] = useState<SetReview | null>(null);
   const [setTitle, setSetTitle] = useState<string>(setId);
   const [loading, setLoading] = useState(true);
@@ -83,6 +87,7 @@ export default function SetSummary() {
   return (
     <PageContainer>
       <main data-testid="set-summary">
+        <OtherUsersNotice otherUserIds={otherUserIds} />
         <h1 className="wrap-anywhere text-xl font-semibold text-fg-primary">
           {t("set_summary.title", "Review: {set}").replace("{set}", setTitle)}
         </h1>

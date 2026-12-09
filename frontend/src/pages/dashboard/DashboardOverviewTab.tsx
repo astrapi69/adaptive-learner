@@ -13,6 +13,7 @@ import ContinueLearning from "../../components/dashboard/ContinueLearning";
 import {DashboardCard, DashboardCardTitle} from "@/shared/layout";
 import FavoritesCard from "../../components/dashboard/FavoritesCard";
 import FocusAreasCard from "../../components/dashboard/FocusAreasCard";
+import OtherUsersNotice from "../../components/backup/OtherUsersNotice";
 import PausedLessonsCard from "../../components/dashboard/PausedLessonsCard";
 import RecoveryNotice from "../../components/recovery/RecoveryNotice";
 import ReviewQueueCard from "../../components/dashboard/ReviewQueueCard";
@@ -21,6 +22,7 @@ import HelpTooltip from "../../components/help/HelpTooltip";
 import StreakWidget from "../../components/gamification/StreakWidget";
 import XPWidget from "../../components/gamification/XPWidget";
 import { useI18n } from "../../hooks/ui/useI18n";
+import {useOtherUsersNotice} from "../../hooks/learning/useOtherUsersNotice";
 import type { StreakStateOut, XPState } from "../../storage/types";
 
 export interface DashboardOverviewTabProps {
@@ -35,11 +37,14 @@ export default function DashboardOverviewTab({
   streakState,
 }: DashboardOverviewTabProps) {
   const { t } = useI18n();
+  const otherUserIds = useOtherUsersNotice(userId ?? "");
   return (
     <div data-testid="dashboard-tab-overview-panel">
       {/* #2161 — one-off ja/ko/zh review-progress recovery. Self-gating: renders
           nothing unless this learner actually holds recoverable review cards. */}
       <RecoveryNotice />
+
+      <OtherUsersNotice otherUserIds={otherUserIds} />
 
       {/* #931 — learner content first: Continue learning, then Review due,
           then quick stats, then the secondary actionable cards. */}
