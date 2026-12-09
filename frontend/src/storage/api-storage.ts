@@ -322,8 +322,19 @@ export const apiStorage: IStorageService = {
     get: (userId, source, setId, filename) =>
       api.lessonProgress.get(userId, source, setId, filename),
     upsert: async (userId, body) => {
+      // #3792 — detect the in_progress -> completed transition so the
+      // client can fire badge evaluation, mirroring Dexie mode's upsert
+      // facade (dexie-storage.ts). API mode's backend already writes the
+      // content session, awards XP and evaluates badges server-side via
+      // _record_completion_unification; this client-side call keeps the
+      // badge UI in sync.
+      const before = await api.lessonProgress
+        .get(userId, body.source, body.set_id, body.lesson_filename)
+        .catch(() => null);
+      const wasCompleted = before?.status === "completed";
+      let updated: import("../storage/types").LessonProgress;
       try {
-        return await api.lessonProgress.upsert(userId, body);
+        updated = await api.lessonProgress.upsert(userId, body);
       } catch (err) {
         // S3 — if the upsert failed because we're offline, queue the
         // POST so the progress isn't lost; it replays on reconnect.
@@ -339,6 +350,18 @@ export const apiStorage: IStorageService = {
         }
         throw err;
       }
+      const justCompleted = updated.status === "completed" && !wasCompleted;
+      if (justCompleted) {
+        try {
+          await api.gamification.evaluateBadges(userId);
+        } catch (err) {
+          console.warn(
+            "gamification (lesson-complete badge eval) failed",
+            err,
+          );
+        }
+      }
+      return updated;
     },
   },
 
