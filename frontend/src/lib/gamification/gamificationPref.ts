@@ -17,11 +17,13 @@
 const KEY_XP_NOTIF = "adaptive-learner.gamification.xp_notifications";
 const KEY_BADGE_NOTIF = "adaptive-learner.gamification.badge_notifications";
 const KEY_DAILY_GOAL = "adaptive-learner.gamification.daily_session_goal";
+const KEY_DAILY_GOAL_MINUTES = "adaptive-learner.gamification.daily_goal_minutes";
 
 export interface GamificationPrefs {
     xpNotifications: boolean;
     badgeNotifications: boolean;
     dailySessionGoal: number;
+    dailyGoalMinutes: number;
 }
 
 function readBool(key: string, fallback: boolean): boolean {
@@ -53,6 +55,7 @@ export function readGamificationPrefs(): GamificationPrefs {
         xpNotifications: readBool(KEY_XP_NOTIF, true),
         badgeNotifications: readBool(KEY_BADGE_NOTIF, true),
         dailySessionGoal: readNumber(KEY_DAILY_GOAL, 1),
+        dailyGoalMinutes: readNumber(KEY_DAILY_GOAL_MINUTES, 30),
     };
 }
 
@@ -87,8 +90,22 @@ export function setDailySessionGoal(goal: number): void {
     }
 }
 
+/**
+ * Persist the daily goal in minutes to localStorage, clamped to
+ * the 5-600 range (5 minutes minimum, 10 hours maximum).
+ */
+export function setDailyGoalMinutes(goal: number): void {
+    try {
+        const clamped = Math.max(5, Math.min(600, Math.floor(goal)));
+        localStorage.setItem(KEY_DAILY_GOAL_MINUTES, String(clamped));
+    } catch {
+        /* no-op */
+    }
+}
+
 export const GAMIFICATION_PREF_KEYS = {
     xpNotifications: KEY_XP_NOTIF,
     badgeNotifications: KEY_BADGE_NOTIF,
     dailySessionGoal: KEY_DAILY_GOAL,
+    dailyGoalMinutes: KEY_DAILY_GOAL_MINUTES,
 } as const;
