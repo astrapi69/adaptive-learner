@@ -328,7 +328,8 @@
       "overflow": "Não cabe hoje",
       "overflow_help": "Passa para amanhã. O orçamento é reiniciado diariamente.",
       "empty": "Nada planejado para hoje ainda.",
-      "minutes": "{n} min"
+      "minutes": "{n} min",
+      "start": "Começar a unidade de hoje"
     },
     "card_paused_lessons": "Continuar aprendendo",
     "review_queue": {
@@ -941,6 +942,8 @@
     "daily_session_goal_help": "Sessões por dia como indicador de progresso.",
     "daily_goal_minutes": "Meta de aprendizagem diária",
     "daily_goal_minutes_help": "Minutos por dia. O anel mostra o progresso de hoje.",
+    "daily_plan_enabled": "Plano diário no painel",
+    "daily_plan_enabled_help": "Distribui lições e revisões dentro da sua meta diária. Desligado, você escolhe livremente o que aprender.",
     "minutes": "{n} minutos",
     "daily_goal_progress": "Progresso da meta diária: {n} de {m} minutos",
     "reset_progress": "Redefinir progresso",

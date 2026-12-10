@@ -310,6 +310,7 @@ dashboard:
     overflow_help: Yarına kayar. Bütçe her gün sıfırlanır.
     empty: Bugün için henüz bir şey planlanmadı.
     minutes: "{n} dk"
+    start: "Bugünün ünitesine başla"
   card_paused_lessons: Öğrenmeye devam et
   review_queue:
     loading: "Yükleniyor…"
@@ -897,7 +898,9 @@ settings:
   daily_session_goal: Günlük oturum hedefi
   daily_session_goal_help: İlerleme göstergesi olarak gün başına oturum.
   daily_goal_minutes: Günlük öğrenme hedefi
-  daily_goal_minutes_help: Günlük dakika. Hüküm bugünün ilerlemesini gösterir.
+  daily_goal_minutes_help: Günlük dakika. Halka bugünün ilerlemesini gösterir.
+  daily_plan_enabled: "Panoda günlük plan"
+  daily_plan_enabled_help: "Dersleri ve tekrarları günlük hedefine yerleştirir. Kapalıyken neyi öğreneceğini kendin seçersin."
   minutes: "{n} dakika"
   daily_goal_progress: "Günlük hedef ilerlemesi: {n} / {m} dakika"
   reset_progress: İlerlemeyi sıfırla

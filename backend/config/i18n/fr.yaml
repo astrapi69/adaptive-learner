@@ -310,6 +310,7 @@ dashboard:
     overflow_help: Reporté à demain. Le budget se réinitialise chaque jour.
     empty: Rien de prévu pour aujourd'hui.
     minutes: "{n} min"
+    start: "Commencer l'unité du jour"
   card_paused_lessons: Continuer à apprendre
   review_queue:
     loading: "Chargement…"
@@ -898,6 +899,8 @@ settings:
   daily_session_goal_help: Sessions par jour comme indicateur de progression.
   daily_goal_minutes: Objectif d'apprentissage quotidien
   daily_goal_minutes_help: Minutes par jour. L'anneau montre la progression d'aujourd'hui.
+  daily_plan_enabled: "Plan du jour sur le tableau de bord"
+  daily_plan_enabled_help: "Répartit leçons et révisions dans ton objectif quotidien. Désactivé, tu choisis librement ce que tu apprends."
   minutes: "{n} minutes"
   daily_goal_progress: "Progression de l'objectif quotidien : {n} sur {m} minutes"
   reset_progress: Réinitialiser la progression

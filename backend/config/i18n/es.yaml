@@ -310,6 +310,7 @@ dashboard:
     overflow_help: Pasa a mañana. El presupuesto se reinicia cada día.
     empty: Todavía no hay nada planificado para hoy.
     minutes: "{n} min"
+    start: "Empezar la unidad de hoy"
   card_paused_lessons: Continuar aprendiendo
   review_queue:
     loading: "Cargando…"
@@ -898,6 +899,8 @@ settings:
   daily_session_goal_help: Sesiones por día como indicador de progreso.
   daily_goal_minutes: Meta de aprendizaje diaria
   daily_goal_minutes_help: Minutos por día. El anillo muestra el progreso de hoy.
+  daily_plan_enabled: "Plan diario en el panel"
+  daily_plan_enabled_help: "Reparte lecciones y repasos dentro de tu meta diaria. Si está desactivado, eliges libremente qué aprender."
   minutes: "{n} minutos"
   daily_goal_progress: "Progreso de la meta diaria: {n} de {m} minutos"
   reset_progress: Reiniciar progreso

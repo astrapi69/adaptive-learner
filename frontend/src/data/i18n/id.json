@@ -328,7 +328,8 @@
       "overflow": "Tidak muat hari ini",
       "overflow_help": "Dipindahkan ke besok. Anggaran diatur ulang setiap hari.",
       "empty": "Belum ada rencana untuk hari ini.",
-      "minutes": "{n} mnt"
+      "minutes": "{n} mnt",
+      "start": "Mulai unit hari ini"
     },
     "card_paused_lessons": "Lanjutkan belajar",
     "review_queue": {
@@ -949,6 +950,8 @@
     "daily_session_goal_help": "Sesi per hari ditampilkan sebagai petunjuk kemajuan.",
     "daily_goal_minutes": "Tujuan belajar harian",
     "daily_goal_minutes_help": "Menit per hari. Lingkaran menunjukkan kemajuan hari ini.",
+    "daily_plan_enabled": "Rencana harian di dasbor",
+    "daily_plan_enabled_help": "Menyusun pelajaran dan ulasan ke dalam tujuan belajar harian Anda. Jika dimatikan, Anda bebas memilih apa yang dipelajari.",
     "minutes": "{n} menit",
     "daily_goal_progress": "Progres tujuan harian: {n} dari {m} menit",
     "reset_progress": "Atur ulang kemajuan",

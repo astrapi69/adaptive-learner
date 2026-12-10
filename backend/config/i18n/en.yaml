@@ -310,6 +310,7 @@ dashboard:
     overflow_help: Moves to tomorrow. The budget resets daily.
     empty: Nothing planned for today yet.
     minutes: "{n} min"
+    start: "Start today's unit"
   card_paused_lessons: Continue learning
   review_queue:
     loading: "Loading…"
@@ -898,6 +899,8 @@ settings:
   daily_session_goal_help: Sessions per day shown as a progress hint.
   daily_goal_minutes: Daily learning goal
   daily_goal_minutes_help: Minutes per day. The ring shows today's progress.
+  daily_plan_enabled: "Daily plan on the dashboard"
+  daily_plan_enabled_help: "Packs lessons and reviews into your daily goal. When it is off, you choose freely what to learn."
   minutes: "{n} minutes"
   daily_goal_progress: "Daily goal progress: {n} of {m} minutes"
   reset_progress: Reset progress
