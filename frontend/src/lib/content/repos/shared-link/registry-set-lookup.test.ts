@@ -66,6 +66,27 @@ function deps(indices: Record<string, SearchableSet[]>, online = true) {
   };
 }
 
+/**
+ * #4024 — a fixture that separates the cached index from the live network
+ * index: a normal fetch serves ``cached``, a ``forceRefresh`` fetch serves
+ * ``network``. Models a set published after the cache was written.
+ */
+function depsWithNetwork(
+  cached: Record<string, SearchableSet[]>,
+  network: Record<string, SearchableSet[]>,
+  online = true,
+) {
+  const fetchIndex = vi.fn(
+    async (repo: SearchIndexRepo, opts?: { forceRefresh?: boolean }) =>
+      (opts?.forceRefresh ? network[repo.url] : cached[repo.url]) ?? [],
+  );
+  return {
+    collectRepos: async () => [OFFICIAL, AI, BOOKS],
+    fetchIndex,
+    isOnline: () => online,
+  };
+}
+
 describe("findSetInRegistry", () => {
   it("finds a set in a registry repo and names the repo to connect", async () => {
     const set = indexedSet("ki-einsteiger-from-de", "astrapi69/alc-ai");
@@ -92,7 +113,14 @@ describe("findSetInRegistry", () => {
     const d = deps({ [OFFICIAL.url]: [indexedSet("fr-a1", OFFICIAL.url)] });
     const result = await findSetInRegistry("fr-a1", d);
     expect(result).toEqual({ status: "absent" });
-    expect(d.fetchIndex.mock.calls.map(([repo]) => repo.url)).toEqual([AI.url, BOOKS.url]);
+    // A miss reloads the registry indices once (#4024); neither round reads
+    // the official repo.
+    expect(d.fetchIndex.mock.calls.map(([repo]) => repo.url)).toEqual([
+      AI.url,
+      BOOKS.url,
+      AI.url,
+      BOOKS.url,
+    ]);
   });
 
   it("takes the first repo in registry order when two repos carry the id", async () => {
@@ -139,5 +167,51 @@ describe("findSetInRegistry", () => {
       isOnline: () => false,
     });
     expect(result).toEqual({ status: "unreachable" });
+  });
+
+  describe("stale cached index (#4024)", () => {
+    it("finds a set published after the cached index was written", async () => {
+      const set = indexedSet("new-book", "astrapi69/alc-books");
+      const d = depsWithNetwork(
+        { [BOOKS.url]: [indexedSet("old-book", "astrapi69/alc-books")] },
+        { [BOOKS.url]: [indexedSet("old-book", "astrapi69/alc-books"), set] },
+      );
+      const result = await findSetInRegistry("new-book", d);
+      expect(result).toEqual({
+        status: "found",
+        set,
+        repo: { url: BOOKS.url, branch: "release" },
+      });
+      // The second round is the one forced reload, not a background refresh.
+      const refreshCalls = d.fetchIndex.mock.calls.filter(([, opts]) => opts?.forceRefresh);
+      expect(refreshCalls.map(([repo]) => repo.url)).toEqual([AI.url, BOOKS.url]);
+    });
+
+    it("does not force a reload when the cached index already carries the set", async () => {
+      const d = depsWithNetwork(
+        { [AI.url]: [indexedSet("ki-einsteiger-from-de", "astrapi69/alc-ai")] },
+        {},
+      );
+      const result = await findSetInRegistry("ki-einsteiger-from-de", d);
+      expect(result).toMatchObject({ status: "found" });
+      expect(d.fetchIndex).toHaveBeenCalledTimes(2);
+      expect(d.fetchIndex.mock.calls.every(([, opts]) => !opts?.forceRefresh)).toBe(true);
+    });
+
+    it("reports absent after one forced reload when no repo carries the id", async () => {
+      const d = depsWithNetwork({}, {});
+      const result = await findSetInRegistry("nope", d);
+      expect(result).toEqual({ status: "absent" });
+      // Exactly one reload: two rounds over the two registry repos.
+      expect(d.fetchIndex).toHaveBeenCalledTimes(4);
+      expect(d.fetchIndex.mock.calls.filter(([, opts]) => opts?.forceRefresh)).toHaveLength(2);
+    });
+
+    it("reports unreachable offline without attempting a forced reload", async () => {
+      const d = depsWithNetwork({}, { [AI.url]: [indexedSet("x", "astrapi69/alc-ai")] }, false);
+      const result = await findSetInRegistry("x", d);
+      expect(result).toEqual({ status: "unreachable" });
+      expect(d.fetchIndex.mock.calls.every(([, opts]) => !opts?.forceRefresh)).toBe(true);
+    });
   });
 });
