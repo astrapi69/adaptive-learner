@@ -14,7 +14,9 @@
  * "Start today’s unit" link opens a paused lesson that fits first,
  * otherwise the first planned item (nextPlanItem).
  *
- * Storage-mode-agnostic: every read routes through getStorage().
+ * The storage reads and the packing live in loadDailyPlan
+ * (lib/daily-plan/load-daily-plan), which routes every read through
+ * getStorage() and is tested against both storage modes.
  */
 
 import { useEffect, useState } from "react";
@@ -24,73 +26,11 @@ import { Button } from "@/components/ui/button";
 import { DashboardCard, DashboardCardTitle } from "@/shared/layout";
 import { useI18n } from "../../hooks/ui/useI18n";
 import { readGamificationPrefs } from "../../lib/gamification/gamificationPref";
-import {
-  nextPlanItem,
-  packDailyPlan,
-  type DailyPlan,
-  type DailyPlanCandidate,
-} from "../../lib/daily-plan/daily-plan";
-import {
-  planLessonTargets,
-  planSetKey,
-  type PlanLessonTarget,
-} from "../../lib/daily-plan/plan-lessons";
-import { loadReviewQueue } from "../../lib/review/review-queue";
-import { resolveLessonTitle, lessonRoute } from "../../lib/content/browse/continue-learning";
-import { getSetStatus } from "../../lib/content/browse/lifecycle/set-status-store";
-import { getStorage } from "../../storage";
-import type { LessonProgress } from "../../storage/types";
+import { nextPlanItem, type DailyPlan } from "../../lib/daily-plan/daily-plan";
+import { loadDailyPlan } from "../../lib/daily-plan/load-daily-plan";
 
 export interface DailyPlanProps {
   userId: string;
-}
-
-type PlanStorage = Awaited<ReturnType<typeof getStorage>>;
-
-/** Ordered lesson filenames of every set with progress, keyed by
- *  planSetKey. A set whose listing fails is left out, so it offers no new
- *  lesson. */
-async function lessonListsBySet(
-  rows: LessonProgress[],
-  storage: PlanStorage,
-): Promise<Map<string, string[]>> {
-  const sets = new Map(rows.map((r) => [planSetKey(r.source, r.set_id), r]));
-  const lists = new Map<string, string[]>();
-  for (const [key, row] of sets) {
-    const listing = await storage.contentLoader
-      ?.listLessons(row.source, row.set_id)
-      .catch(() => null);
-    if (listing) lists.set(key, listing.lessons);
-  }
-  return lists;
-}
-
-/** Build packing candidates from the planned lessons. Each lesson needs
- *  its content fetched for ``estimated_minutes`` + title; a lesson whose
- *  content cannot be loaded is left out. ``lessonFallback`` is the
- *  translated label for an opaque title. */
-async function lessonCandidates(
-  targets: PlanLessonTarget[],
-  storage: PlanStorage,
-  lessonFallback: string,
-): Promise<DailyPlanCandidate[]> {
-  const out: DailyPlanCandidate[] = [];
-
-  for (const target of targets) {
-    const lesson = await storage.contentLoader
-      ?.getLesson(target.source, target.setId, target.filename)
-      .catch(() => null);
-    if (!lesson) continue;
-    out.push({
-      id: `${target.source}#${target.setId}#${target.filename}`,
-      title: resolveLessonTitle(lesson, target.filename, lessonFallback),
-      estimatedMinutes: lesson.estimated_minutes,
-      kind: "lesson",
-      route: lessonRoute(target.source, target.setId, target.filename),
-      paused: target.paused,
-    });
-  }
-  return out;
 }
 
 export default function DailyPlan({ userId }: DailyPlanProps) {
@@ -103,17 +43,6 @@ export default function DailyPlan({ userId }: DailyPlanProps) {
   // identity (fresh per render under i18n test mocks).
   const lessonFallback = t("content.continue_learning.lesson_fallback", "Lesson");
 
-  /** Run an async read, swallowing failures (including a synchronous throw
-   *  from a missing storage namespace), so one unreachable storage surface
-   *  never breaks the whole card. */
-  async function safeRead<T>(fn: () => Promise<T>): Promise<T | null> {
-    try {
-      return await fn();
-    } catch {
-      return null;
-    }
-  }
-
   useEffect(() => {
     if (!enabled || !userId) {
       setLoading(false);
@@ -121,49 +50,14 @@ export default function DailyPlan({ userId }: DailyPlanProps) {
       return;
     }
     let cancelled = false;
-    void (async () => {
-      const prefs = readGamificationPrefs();
-      const storage = getStorage();
-      const [progress, reviewQueue] = await Promise.all([
-        safeRead(() => storage.lessonProgress?.list(userId) ?? Promise.resolve([])),
-        safeRead(() => loadReviewQueue(userId)),
-      ]);
+    void loadDailyPlan(userId, {
+      budgetMinutes: readGamificationPrefs().dailyGoalMinutes,
+      lessonFallback,
+    }).then((next) => {
       if (cancelled) return;
-
-      const rows: LessonProgress[] = progress ?? [];
-      const today = new Date().toISOString().slice(0, 10);
-      const spentSeconds = rows
-        .filter((r) => r.updated_at.startsWith(today))
-        .reduce((sum, r) => sum + (r.time_spent_seconds ?? 0), 0);
-      const spentMinutes = Math.round(spentSeconds / 60);
-
-      const lessonLists = await safeRead(() => lessonListsBySet(rows, storage));
-      if (cancelled) return;
-      const targets = planLessonTargets(
-        rows,
-        lessonLists ?? new Map(),
-        (source, setId) => getSetStatus(source, setId) ?? "active",
-      );
-      const lessonCands = await lessonCandidates(targets, storage, lessonFallback);
-      if (cancelled) return;
-
-      const queue: { element_key: string; set_id: string }[] = reviewQueue ?? [];
-      const reviewCands = queue.map((r) => ({
-        id: `review#${r.set_id}#${r.element_key}`,
-        title: r.element_key,
-        estimatedMinutes: 1,
-        kind: "review" as const,
-        route: `/review/${encodeURIComponent(r.set_id)}`,
-      }));
-
-      const next = packDailyPlan(
-        prefs.dailyGoalMinutes,
-        spentMinutes,
-        [...lessonCands, ...reviewCands],
-      );
-      if (!cancelled) setPlan(next);
+      setPlan(next);
       setLoading(false);
-    })();
+    });
     return () => {
       cancelled = true;
     };
