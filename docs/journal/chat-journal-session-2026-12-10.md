@@ -45,18 +45,62 @@
     and never described the buggy cache behaviour.
 - Commit: 28665c627
 
+## 2. Next board task: nav bar on funnel direct links (#3871) (07:26)
+
+- Original prompt: "wir den nächsten task machen vom BOARD.md" (repeated
+  while task 1 was in flight; read as "work the queue").
+- Optimized prompt: "After the #4024 PR is open, work the next doable
+  board entry by the queue rule (tier, then smallest scope)."
+- Goal: fix the next free board task end to end.
+- Result: the remaining P2 entries are all blocked (#3852 waits for the
+  #3850 audit, #3270 for #3169 slice 4), so the next free tier is P3.
+  Smallest scope: **#3871** — a direct link to `/onboarding` or
+  `/assessment` shows the navigation bar, because GitHub Pages 301s to the
+  trailing-slash form and `HIDE_ON.includes(pathname)` compared exactly.
+  - Branch `fix/3871-nav-hide-trailing-slash` off develop; PR #4046.
+  - The identical `HIDE_ON` constant and comparison existed in TWO
+    components: `Navigation.tsx` (named by the issue) and
+    `BottomTabBar.tsx` (same root cause, same symptom class — treated as
+    one defect, stated explicitly in the PR).
+  - RED first: trailing-slash tests for both components (nav hidden, bar
+    hidden, no `has-bottom-nav` scroll reservation) — 3 failures reproduced
+    the bug.
+  - GREEN: new shared `funnel-routes.ts` (`FUNNEL_ROUTES` + <!-- doc-ref-exempt: the constant lands with PR #4046 on fix/3871-nav-hide-trailing-slash -->
+    `isFunnelPath`, strips trailing slashes, root-safe) replaces both
+    `HIDE_ON` copies; exported through the nav barrel. Helper unit tests
+    pin the normalisation (trailing/doubled slashes, sub-paths stay
+    visible, prefix lookalikes stay visible).
+  - Tests: nav suites green (16 files, 128 tests), `tsc --noEmit` + ESLint
+    clean; full `make test` green — backend 2881 passed / 1 skipped,
+    plugins 1161 passed, frontend 12780 passed (1138 files, including the
+    16 new tests of this change).
+  - Test plan: exemption 4 again — TC-0488 (DE + EN) already states the
+    bar stays hidden on the funnel routes; the fix restores exactly that.
+- Commit: 1bb7bcf5e (on `fix/3871-nav-hide-trailing-slash`, PR #4046)
+
 ## Session summary
 
-- Task: next doable BOARD.md entry → #4024 (P2), fixed end to end on
-  `fix/4024-registry-link-stale-index`, PR against develop.
-- Commits: 2 (fix + this journal).
-- Files: `registry-set-lookup.ts` + `.test.ts` changed (+109/−13),
-  this journal added.
-- Tests: 4 new regression tests; full suite green in this session —
+- Tasks: the next two doable BOARD.md entries, fixed end to end —
+  #4024 (P2, PR #4045, branch `fix/4024-registry-link-stale-index`) and
+  #3871 (P3, PR #4046, branch `fix/3871-nav-hide-trailing-slash`).
+- Commits: 4 (2 fixes, 2 journal commits).
+- Files: `registry-set-lookup.ts` + `.test.ts` (+109/−13); nav change
+  7 files (+97/−5, two new: `funnel-routes.ts` + test); this journal.
+- Tests: 4 + 16 new regression tests; full suite green in this session —
   backend 2881 passed / 1 skipped, plugins 1161 passed (14 suites),
-  frontend 12768 passed (1137 files, full re-run after one load flake
-  in the unrelated `Discover.test.tsx`).
-- Questions and assumptions: none blocking. The forced reload runs only
-  while online (issue: "offline behaviour does not change"); an offline
-  miss reports `unreachable` without a network attempt, grounded in the
-  issue text and the existing offline tests.
+  frontend 12768 passed on the #4024 branch (full re-run after one load
+  flake in the unrelated `Discover.test.tsx`) and 12780 passed on the
+  #3871 branch.
+- Questions and assumptions:
+  - The forced reload (#4024) runs only while online (issue: "offline
+    behaviour does not change"); an offline miss reports `unreachable`
+    without a network attempt — grounded in the issue text and the
+    existing offline tests.
+  - #3871 scope: `BottomTabBar.tsx` carried the identical defect and was
+    fixed in the same PR as one root cause, not filed as a separate issue;
+    the interpretation is stated in PR #4046 for the owner to veto.
+  - Journal placement: one session journal, carried by PR #4045, so the
+    two fix PRs do not create an add/add conflict on the same file.
+  - Board observation: `Discover.test.tsx` "Show more" batching flaked
+    once under full-suite load (green in isolation and on re-run). No
+    issue filed; candidate for a flake issue if it recurs.
