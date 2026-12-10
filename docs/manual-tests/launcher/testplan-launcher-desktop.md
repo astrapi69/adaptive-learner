@@ -30,10 +30,10 @@
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
 |----|---------|---------------------|----|----------------------------------|
-| TC-0078 | `python3 -m adaptive_learner_launcher --debug` → EIN Fenster öffnet | Ein Fenster öffnet, nicht mehrere | | |
-| TC-0079 | Fenster beobachten | Fenster verschwindet NIE von selbst | | |
+| TC-0078 | `python3 -m adaptive_learner_launcher --debug` → EIN Fenster öffnet | | | |
+| TC-0079 | Fenster verschwindet NIE von selbst | | | |
 | TC-0080 | Docker-Check als erster Schritt | Hinweis wenn Docker nicht läuft | | |
-| TC-0081 | Live-Fortschritt bei Install im Log-Bereich | Zeile für Zeile sichtbar | | |
+| TC-0081 | Live-Fortschritt bei Install im Log-Bereich (Zeile für Zeile) | | | |
 | TC-0082 | „Image bauen..." sichtbar | Nicht stiller Hintergrund | | |
 | TC-0083 | Am Ende | „App ist bereit." in grün | | |
 
@@ -51,10 +51,10 @@
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0089 | Servermodus: Daten anlegen, Port wechseln, neu öffnen | Sets + Fortschritt weiter da (Backend-Daten überleben; auf der Landing-Seite via identity.yaml automatisch wiederhergestellt) | | |
-| TC-0090 | Browser-Speichermodus: Daten anlegen, Port wechseln, neu öffnen | Leere App mit Hinweis „Hast du Adaptive Learner schon einmal unter einem anderen Port genutzt?" (Daten NICHT gelöscht, nur an den alten Origin gebunden) | | |
-| TC-0091 | Hinweis verlinkt | Auf die Hilfeseite „Den Port ändern" | | |
-| TC-0092 | Wiederherstellung (Browser-Modus): zurück zum alten Port → Backup exportieren → neuer Port → „Aus Backup wiederherstellen" | Sets, Fortschritt, Übungen, Einstellungen wieder da | | |
+| TC-0089 | Servermodus (Default): Daten anlegen, Port wechseln, neu öffnen → Sets + Fortschritt weiter da (Backend-Daten überleben; auf der Landing-Seite via identity.yaml automatisch wiederhergestellt) | | | |
+| TC-0090 | Browser-Speichermodus (Einstellungen > Daten > Speichermodus): Daten anlegen, Port wechseln, neu öffnen → leere App mit Hinweis "Hast du Adaptive Learner schon einmal unter einem anderen Port genutzt?" auf dem Willkommensbildschirm (Daten NICHT gelöscht, nur an den alten Origin gebunden) | | | |
+| TC-0091 | Der Hinweis verlinkt auf die Hilfeseite "Den Port ändern" | | | |
+| TC-0092 | Wiederherstellung (Browser-Modus): zurück zum alten Port → Einstellungen > Daten > Backup exportieren (`.alb`) → neuer Port → "Aus Backup wiederherstellen" → Sets, Fortschritt, Übungen, Einstellungen wieder da | | | |
 | TC-0093 | Kanonische Web-Version (astrapi69.github.io, Browser-Modus, kein expliziter Port) | Der Hinweis erscheint NICHT | | |
 
 ### TS-0016 Zustände
@@ -70,7 +70,7 @@
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0098 | Verbose Output | Jeder Container/Image einzeln mit ✓/✗ | | |
+| TC-0098 | Verbose Output: jeden Container/Image einzeln mit ✓/✗ | | | |
 | TC-0099 | Image-Größen | Angezeigt | | |
 | TC-0100 | Summary | „X Artefakte entfernt, Y MB freigegeben" | | |
 | TC-0101 | Zustand | Wechselt zu „Nicht installiert" | | |
@@ -81,7 +81,7 @@
 |----|---------|---------------------|----|-----|
 | TC-0102 | Findet verwaiste Artefakte | Falls vorhanden | | |
 | TC-0103 | User kann auswählen | Lerndaten default AUS | | |
-| TC-0104 | Verbose Fortschritt | Sichtbar | | |
+| TC-0104 | Verbose Fortschritt | | | |
 
 ### TS-0019 Windows
 
@@ -110,12 +110,12 @@
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0903 | `--doctor` vor dem ersten Klick | Ein Durchgang meldet Konfiguration, Daemon, Werkzeuge, Bereitschaftsblocker, Port und Zustand. Ergebnis notieren. | | |
-| TC-0904 | `~/.docker/config.json` mit defektem Credential-Helfer | Bleibt nach Start und Installation unverändert; im Log steht keine Credential-Zeile | | |
+| TC-0903 | Vor dem ersten Klick `--doctor` ausführen: ein Durchgang meldet Konfiguration, Daemon, Werkzeuge, Bereitschaftsblocker, Port und Zustand. Ergebnis notieren. | | | |
+| TC-0904 | Eine `~/.docker/config.json` mit defektem Credential-Helfer bleibt nach dem Start und der Installation **unverändert**; im Log steht keine Credential-Zeile. | | | |
 | TC-0905 | Fortschrittsbalken | Verschwindet nach Erfolg UND nach Fehlschlag. Ein stehenbleibender Balken ist ein Befund. | | |
-| TC-0906 | Bezug abbrechen | Balken weg, Meldung nennt die behaltenen Schichten, Installation sofort erneut möglich, zweiter Versuch spürbar schneller | | |
-| TC-0907 | Aktualisierung früh abbrechen | Meldung sagt, dass die App gestoppt ist und dass Start die vorherige Version zurückbringt. Start drücken und prüfen, dass sie zurückkommt. | | |
-| TC-0908 | Stoppen und Deinstallieren | Kein Abbrechen-Bedienelement erscheint | | |
+| TC-0906 | Bezug abbrechen: Balken weg, die Meldung nennt die behaltenen Schichten, Installation sofort erneut möglich, der zweite Versuch spürbar schneller. | | | |
+| TC-0907 | Aktualisierung früh abbrechen: die Meldung sagt, dass die App gestoppt ist und dass Start die vorherige Version zurückbringt. Start drücken und prüfen, dass sie zurückkommt. | | | |
+| TC-0908 | Beim Stoppen und Deinstallieren erscheint **kein** Abbrechen-Bedienelement. | | | |
 | TC-0909 | Nebenläufigkeitsschutz | Die Notiz, dass er nicht wirken kann, erscheint beim Erststart NICHT. Erscheint sie, zeigt die Konfiguration auf ein unschreibbares Verzeichnis, und das ist ein Befund. | | |
 | TC-0910 | Nach einem Abbruch `--doctor` erneut | Die Zeile zum letzten Vorgang zeigt den Abbruch. | | |
 | TC-0911 | Deinstallieren | Container und Volume weg, keine Reste unter `~/.config` und `~/.local/share`. | | |

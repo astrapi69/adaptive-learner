@@ -24,17 +24,19 @@
 
 ### TS-0020 Content-Qualität (Native-Speaker Stichprobe)
 
+> Erfordert Domänenwissen. Nicht automatisierbar.
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
 |----|---------|---------------------|----|----------------------------------|
-| TC-0108 | Deutsch-Englisch A1/B1: Übersetzungen prüfen | Übersetzungen korrekt | | |
-| TC-0109 | KI-Einsteiger (DE): Fachbegriffe und Erklärungen prüfen | Fachbegriffe korrekt, Erklärungen verständlich | | |
-| TC-0110 | Ansible QE: Kommandos und Syntax prüfen | Kommandos korrekt, Syntax stimmt | | |
-| TC-0111 | Japanisch A1: Hiragana/Katakana und Romanisierung prüfen | Hiragana/Katakana korrekt, Romanisierung stimmt | | |
-| TC-0112 | Koreanisch A1: Hangul und Romanisierung prüfen | Hangul korrekt, Romanisierung stimmt | | |
-| TC-0113 | Chinesisch A1: Pinyin und Zeichen prüfen | Pinyin korrekt, Zeichen stimmen | | |
-| TC-0114 | Italienisch A1: Stichprobe Grammatik/Vokabeln | Stichprobe korrekt | | |
-| TC-0115 | Portugiesisch-BR A1: Stichprobe | Stichprobe korrekt | | |
-| TC-0116 | KI-generierte Fehlerkorrektur (#2355/#2364): bei einer generierten `ext:al-error-correction`-Aufgabe prüfen, ob der markierte Token wirklich der falsche ist und die akzeptierte Korrektur ihn sinnvoll ersetzt | Markierter Token ist wirklich falsch, Korrektur sinnvoll. Schemakonform ist nicht gleich sinnvoll: ein bereits richtiger markierter Token ist gültig, aber keine echte Aufgabe. Gilt sinngemäß für benotetes Quiz und Leseverständnis – lösbar, eindeutig, Bewertung wie erwartet | | |
+| TC-0108 | Deutsch-Englisch A1/B1: Übersetzungen korrekt? | | | |
+| TC-0109 | KI-Einsteiger (DE): Fachbegriffe korrekt? Erklärungen verständlich? | | | |
+| TC-0110 | Ansible QE: Kommandos korrekt? Syntax stimmt? | | | |
+| TC-0111 | Japanisch A1: Hiragana/Katakana korrekt? Romanisierung stimmt? | | | |
+| TC-0112 | Koreanisch A1: Hangul korrekt? Romanisierung stimmt? | | | |
+| TC-0113 | Chinesisch A1: Pinyin korrekt? Zeichen stimmt? | | | |
+| TC-0114 | Italienisch A1: Stichprobe Grammatik/Vokabeln | | | |
+| TC-0115 | Portugiesisch-BR A1: Stichprobe | | | |
+| TC-0116 | KI-generierte Fehlerkorrektur (#2355/#2364): bei einer generierten `ext:al-error-correction`-Aufgabe prüfen, ob der markierte Token wirklich der falsche ist und die akzeptierte Korrektur ihn sinnvoll ersetzt. Schemakonform ist nicht gleich sinnvoll: ein bereits richtiger markierter Token ist gültig, aber keine echte Aufgabe, und keine Automatik kann das erkennen (nur diese Stichprobe). Sinngemäß gilt dasselbe fürs benotete Quiz und das Leseverständnis - lösbar, eindeutig, Bewertung wie erwartet | | | |
 
 > **Hinweis:** Sinngemäß gilt dasselbe für das benotete Quiz und das Leseverständnis – lösbar, eindeutig, Bewertung wie erwartet.
 
