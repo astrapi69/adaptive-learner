@@ -398,21 +398,22 @@ class TestIndexOnlyPair:
         assign(root)
         assert check(root, ("TC",)).findings == []
 
-    def test_assign_retires_every_id_of_an_index_only_pair(self, tmp_path: Path) -> None:
+    def test_assign_leaves_an_index_only_pair_and_its_register_alone(
+        self, tmp_path: Path
+    ) -> None:
         root = self._index_tree(tmp_path)
         outcome = assign(root)
         register = json.loads(_read(root, REGISTER_REL))
-        assert register["TC"] == {"highest": 5, "retired": [1, 2, 3, 4, 5]}
-        assert register["TS"] == {"highest": 3, "retired": [1, 2, 3]}
-        assert [n for n in outcome.retired_now if n.startswith(("TC-", "TS-"))] == [
-            "TC-0001",
-            "TC-0003",
-            "TC-0004",
-            "TC-0005",
-            "TS-0001",
-            "TS-0002",
-            "TS-0003",
-        ]
+        assert register["TC"] == {"highest": 5, "retired": [2]}
+        assert register["TS"] == {"highest": 3, "retired": []}
+        assert [n for n in outcome.retired_now if n.startswith(("TC-", "TS-"))] == []
+        assert _read(root, DE_REL) == self.INDEX_DE
+        assert _read(root, EN_REL) == self.INDEX_EN
+
+    def test_assign_still_numbers_the_other_plans(self, tmp_path: Path) -> None:
+        root = self._index_tree(tmp_path)
+        assign(root)
+        assert "- [ ] RTC-0001 One" in _read(root, REFERENCE_REL)
 
 
 class TestPassesOnACleanTree:
