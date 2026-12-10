@@ -30,8 +30,18 @@ vi.mock("../../storage", () => ({
     }),
 }));
 
+/** Catalog values that differ from the English fallback, so a test can
+ *  tell a translated label from a hardcoded one. */
+const TRANSLATED: Record<string, string> = {
+    "content.continue_learning.lesson_fallback": "Lektion",
+    "dashboard.daily_plan.minutes": "{n} Min",
+};
+
 vi.mock("../../hooks/ui/useI18n", () => ({
-    useI18n: () => ({t: (_k: string, fb: string) => fb, lang: "en"}),
+    useI18n: () => ({
+        t: (k: string, fb: string) => TRANSLATED[k] ?? fb,
+        lang: "de",
+    }),
 }));
 
 function progress(over: Partial<LessonProgress> & {
@@ -191,5 +201,41 @@ describe("DailyPlan", () => {
             expect(screen.getByTestId("daily-plan-card")).toBeInTheDocument(),
         );
         expect(screen.getByText("greeting-cloze-1")).toBeInTheDocument();
+    });
+
+    it("labels a lesson with an opaque title with the hardcoded English fallback", async () => {
+        listProgressMock.mockResolvedValue([
+            progress({
+                set_id: "fr-a1",
+                lesson_filename: "3f2504e0-4f89-11d3-9a0c-0305e82c3301.json",
+                updated_at: "2026-06-03T10:00:00Z",
+            }),
+        ]);
+        getLessonMock.mockResolvedValue({title: null, estimated_minutes: 5, steps: [], cards: []});
+
+        renderPlan({});
+        await waitFor(() =>
+            expect(screen.getByTestId("daily-plan-card")).toBeInTheDocument(),
+        );
+        expect(screen.getByText("Lesson")).toBeInTheDocument();
+        expect(screen.queryByText("Lektion")).not.toBeInTheDocument();
+    });
+
+    it("shows the minutes of a planned item with a hardcoded unit", async () => {
+        listProgressMock.mockResolvedValue([
+            progress({
+                set_id: "fr-a1",
+                lesson_filename: "01.json",
+                updated_at: "2026-06-03T10:00:00Z",
+            }),
+        ]);
+        getLessonMock.mockResolvedValue({title: "Short lesson", estimated_minutes: 5, steps: [], cards: []});
+
+        renderPlan({});
+        await waitFor(() =>
+            expect(screen.getByTestId("daily-plan-card")).toBeInTheDocument(),
+        );
+        expect(screen.getByText("5 min")).toBeInTheDocument();
+        expect(screen.queryByText("5 Min")).not.toBeInTheDocument();
     });
 });
