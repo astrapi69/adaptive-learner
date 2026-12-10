@@ -39,9 +39,6 @@ export interface DailyPlan {
   overflowMinutes: number;
 }
 
-/** Default cost per review element (one exercise question). */
-const REVIEW_MINUTES = 1;
-
 /** Pack candidates into the daily budget, shortest first. Overflow goes to
  *  ``overflow``; nothing is silently dropped. */
 export function packDailyPlan(
@@ -78,11 +75,4 @@ export function packDailyPlan(
     overflow,
     overflowMinutes,
   };
-}
-
-/** Cost a candidate for packing: lessons use their ``estimated_minutes``,
- *  reviews are flat-rated. Exported so callers can build candidates from
- *  raw data without importing the internals. */
-export function candidateMinutes(c: DailyPlanCandidate): number {
-  return c.kind === "review" ? REVIEW_MINUTES : c.estimatedMinutes;
 }
