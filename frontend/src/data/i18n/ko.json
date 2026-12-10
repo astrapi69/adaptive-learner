@@ -327,7 +327,8 @@
       "today": "오늘",
       "overflow": "오늘은 들어가지 않음",
       "overflow_help": "내일로 넘어갑니다. 예산은 매일 초기화됩니다.",
-      "empty": "오늘은 아직 계획된 것이 없습니다."
+      "empty": "오늘은 아직 계획된 것이 없습니다.",
+      "minutes": "{n}분"
     },
     "card_paused_lessons": "학습 이어가기",
     "review_queue": {

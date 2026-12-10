@@ -203,7 +203,7 @@ describe("DailyPlan", () => {
         expect(screen.getByText("greeting-cloze-1")).toBeInTheDocument();
     });
 
-    it("labels a lesson with an opaque title with the hardcoded English fallback", async () => {
+    it("labels a lesson with an opaque title with the translated fallback", async () => {
         listProgressMock.mockResolvedValue([
             progress({
                 set_id: "fr-a1",
@@ -217,11 +217,11 @@ describe("DailyPlan", () => {
         await waitFor(() =>
             expect(screen.getByTestId("daily-plan-card")).toBeInTheDocument(),
         );
-        expect(screen.getByText("Lesson")).toBeInTheDocument();
-        expect(screen.queryByText("Lektion")).not.toBeInTheDocument();
+        expect(screen.getByText("Lektion")).toBeInTheDocument();
+        expect(screen.queryByText("Lesson")).not.toBeInTheDocument();
     });
 
-    it("shows the minutes of a planned item with a hardcoded unit", async () => {
+    it("shows the minutes of a planned item with the translated unit", async () => {
         listProgressMock.mockResolvedValue([
             progress({
                 set_id: "fr-a1",
@@ -235,7 +235,7 @@ describe("DailyPlan", () => {
         await waitFor(() =>
             expect(screen.getByTestId("daily-plan-card")).toBeInTheDocument(),
         );
-        expect(screen.getByText("5 min")).toBeInTheDocument();
-        expect(screen.queryByText("5 Min")).not.toBeInTheDocument();
+        expect(screen.getByText("5 Min")).toBeInTheDocument();
+        expect(screen.queryByText("5 min")).not.toBeInTheDocument();
     });
 });

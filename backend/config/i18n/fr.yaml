@@ -309,6 +309,7 @@ dashboard:
     overflow: Ne tient pas aujourd'hui
     overflow_help: Reporté à demain. Le budget se réinitialise chaque jour.
     empty: Rien de prévu pour aujourd'hui.
+    minutes: "{n} min"
   card_paused_lessons: Continuer à apprendre
   review_queue:
     loading: "Chargement…"

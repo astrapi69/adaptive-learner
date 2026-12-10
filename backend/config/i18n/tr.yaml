@@ -309,6 +309,7 @@ dashboard:
     overflow: Bugüne sığmıyor
     overflow_help: Yarına kayar. Bütçe her gün sıfırlanır.
     empty: Bugün için henüz bir şey planlanmadı.
+    minutes: "{n} dk"
   card_paused_lessons: Öğrenmeye devam et
   review_queue:
     loading: "Yükleniyor…"

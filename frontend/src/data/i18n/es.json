@@ -327,7 +327,8 @@
       "today": "Hoy",
       "overflow": "No cabe hoy",
       "overflow_help": "Pasa a mañana. El presupuesto se reinicia cada día.",
-      "empty": "Todavía no hay nada planificado para hoy."
+      "empty": "Todavía no hay nada planificado para hoy.",
+      "minutes": "{n} min"
     },
     "card_paused_lessons": "Continuar aprendiendo",
     "review_queue": {

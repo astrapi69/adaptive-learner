@@ -327,7 +327,8 @@
       "today": "Today",
       "overflow": "Does not fit today",
       "overflow_help": "Moves to tomorrow. The budget resets daily.",
-      "empty": "Nothing planned for today yet."
+      "empty": "Nothing planned for today yet.",
+      "minutes": "{n} min"
     },
     "card_paused_lessons": "Continue learning",
     "review_queue": {

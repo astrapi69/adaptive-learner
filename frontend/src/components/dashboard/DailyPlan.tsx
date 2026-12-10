@@ -27,10 +27,12 @@ export interface DailyPlanProps {
 }
 
 /** Build packing candidates from in-progress lessons. Each lesson row
- *  needs its content fetched for ``estimated_minutes`` + title. */
+ *  needs its content fetched for ``estimated_minutes`` + title;
+ *  ``lessonFallback`` is the translated label for an opaque title. */
 async function lessonCandidates(
   rows: LessonProgress[],
   storage: Awaited<ReturnType<typeof getStorage>>,
+  lessonFallback: string,
 ): Promise<{ id: string; title: string; estimatedMinutes: number; kind: "lesson"; route: string }[]> {
   const out: {
     id: string;
@@ -47,7 +49,7 @@ async function lessonCandidates(
     if (!lesson) continue;
     out.push({
       id: `${row.source}#${row.set_id}#${row.lesson_filename}`,
-      title: resolveLessonTitle(lesson, row.lesson_filename, "Lesson"),
+      title: resolveLessonTitle(lesson, row.lesson_filename, lessonFallback),
       estimatedMinutes: lesson.estimated_minutes,
       kind: "lesson",
       route: lessonRoute(row.source, row.set_id, row.lesson_filename),
@@ -102,7 +104,7 @@ export default function DailyPlan({ userId }: DailyPlanProps) {
       const inProgress = rows.filter(
         (r) => r.status === "in_progress" || r.status === "paused",
       );
-      const lessonCands = await lessonCandidates(inProgress, storage);
+      const lessonCands = await lessonCandidates(inProgress, storage, lessonFallback);
       if (cancelled) return;
 
       const queue: { element_key: string; set_id: string }[] = reviewQueue ?? [];
@@ -129,6 +131,9 @@ export default function DailyPlan({ userId }: DailyPlanProps) {
 
   if (loading) return null;
   if (!plan) return null;
+
+  const minutesLabel = (n: number) =>
+    t("dashboard.daily_plan.minutes", "{n} min").replace("{n}", String(n));
 
   const pct =
     plan.budgetMinutes > 0
@@ -166,7 +171,7 @@ export default function DailyPlan({ userId }: DailyPlanProps) {
                   {item.title}
                 </span>
                 <span className="ml-auto shrink-0 text-xs text-fg-muted">
-                  {item.estimatedMinutes} min
+                  {minutesLabel(item.estimatedMinutes)}
                 </span>
               </li>
             ))}
@@ -190,7 +195,7 @@ export default function DailyPlan({ userId }: DailyPlanProps) {
                   {item.title}
                 </span>
                 <span className="ml-auto shrink-0">
-                  {item.estimatedMinutes} min
+                  {minutesLabel(item.estimatedMinutes)}
                 </span>
               </li>
             ))}

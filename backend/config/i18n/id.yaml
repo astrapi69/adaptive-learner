@@ -309,6 +309,7 @@ dashboard:
     overflow: Tidak muat hari ini
     overflow_help: Dipindahkan ke besok. Anggaran diatur ulang setiap hari.
     empty: Belum ada rencana untuk hari ini.
+    minutes: "{n} mnt"
   card_paused_lessons: Lanjutkan belajar
   review_queue:
     loading: "Memuat…"
