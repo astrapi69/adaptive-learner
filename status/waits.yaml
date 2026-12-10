@@ -106,8 +106,8 @@ issues:
   adaptive-learner#3852:
     summary: "daily plan that packs lessons and reviews into the daily budget"
     waits: nothing
-    detail: "First slice merged: the dashboard card packs lessons and reviews into the daily budget (#4052). Open: the start button, new lessons in the plan, missions derived from the plan, the plan settings (default off), a test per storage mode, the backup round trip of the settings and a smoke spec."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4052
+    detail: "Two slices merged: the dashboard card packs lessons and reviews into the daily budget (#4052); a switch in Settings, off by default, turns the plan on, and \"Start today's unit\" opens a paused lesson first (#4066, switch pinned through the backup snapshot). Open: new lessons in the plan, missions derived from the plan, scope and ratio settings, a test per storage mode and a smoke spec."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4066
     checked: 2026-12-10
   adaptive-learner#3849:
     summary: "daily goal and today plan (umbrella)"
