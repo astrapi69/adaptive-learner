@@ -142,26 +142,23 @@ def test_fails_closed_when_nothing_is_forbidden(tree: Path) -> None:
     assert "refusing to probe nothing" in result.stderr
 
 
-def test_the_smoke_path_filter_covers_every_copy_root() -> None:
-    """#3253 part 2: docker-build-smoke runs on every input the image copies.
+def test_the_smoke_triggers_carry_no_path_filter() -> None:
+    """#3253 part 2, since #4048: docker-build-smoke builds every image input.
 
-    The trigger cannot read the Dockerfile, so this pins the two by hand:
-    each COPY root of backend/Dockerfile, the ignore file and this guard
-    itself must be in the workflow's pull_request path list.
+    The smoke runs on release branches, weekly and by dispatch, never on a
+    pull request (#4048). None of those triggers may carry a path filter:
+    a filter cannot read the Dockerfile, so it would miss a COPY root the
+    way the pull_request list of #3239 and #3253 did.
     """
     import yaml
-
-    sys.path.insert(0, str(REPO_ROOT / "scripts"))
-    from verify_docker_context import copy_roots
 
     workflow = yaml.safe_load(
         (REPO_ROOT / ".github" / "workflows" / "docker-build-smoke.yml").read_text(encoding="utf-8")
     )
-    paths = workflow[True]["pull_request"]["paths"]
-    for root in copy_roots(REPO_ROOT / "backend" / "Dockerfile"):
-        assert f"{root}/**" in paths, f"{root}/ is an image input but not a smoke trigger"
-    assert ".dockerignore" in paths
-    assert "scripts/verify_docker_context.py" in paths
+    triggers = workflow[True]
+    assert set(triggers) == {"push", "schedule", "workflow_dispatch"}, triggers
+    assert triggers["push"] == {"branches": ["release/**"]}
+    assert triggers["schedule"], "the weekly drift backstop is gone"
 
 
 def test_the_real_repo_context_is_clean(tree: Path) -> None:

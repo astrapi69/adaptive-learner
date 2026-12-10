@@ -1,11 +1,12 @@
-"""Tests for the pull-request trigger of the Dexie-mode smoke (#3748).
+"""Tests for the Dexie-smoke relevance check (#3748, #4048).
 
-The smoke used to run only nightly, on release branches and by hand, so a
-lesson-flow change reached develop without it. ``dexie_smoke_affected``
-decides per pull request whether the smoke runs: yes when a changed file is
-something the Dexie build or its specs read, no for anything else. These
-tests pin both directions, the exceptions, the fail-closed paths and that it
-reports what it looked at.
+``dexie_smoke_affected`` decides whether a branch's changes need the
+Dexie-mode smoke before the merge: yes when a changed file is something the
+Dexie build or its specs read, no for anything else. Until #4048 it gated
+the smoke on pull requests; since then the smoke runs nightly, on release
+branches and by dispatch, and the check tells which branches get a
+dispatched run. These tests pin both directions, the exceptions, the
+fail-closed paths and that it reports what it looked at.
 """
 
 from __future__ import annotations

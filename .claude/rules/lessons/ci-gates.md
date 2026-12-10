@@ -92,7 +92,7 @@ Surfaced 2026-06-17 during the v1.86.0 release-test. Five EXP-023 dexie-smoke sp
 
 ### Why it surfaced only at release
 
-The Dexie-mode E2E gate ran nightly + release-only, NOT on PRs (#552 cadence; PRs touching `frontend/` run it since #3748). So #662's PR was green (it doesn't run dexie-smoke), and the drift sat latent until `make release-test` ran the gate. This is the same class as "wired != working" and the stale-assertion rule, with an i18n-specific trigger.
+The Dexie-mode E2E gate ran nightly + release-only, NOT on PRs (#552 cadence; #3748 ran it on frontend PRs until #4048 took it off them again). So #662's PR was green (it doesn't run dexie-smoke), and the drift sat latent until `make release-test` ran the gate. This is the same class as "wired != working" and the stale-assertion rule, with an i18n-specific trigger.
 
 ### Rules
 
@@ -102,7 +102,7 @@ The Dexie-mode E2E gate ran nightly + release-only, NOT on PRs (#552 cadence; PR
 
 ## PR-CI vs nightly gates: different test surfaces (green PR -> red nightly/push)
 
-A green PR merge proves only that the surface the PR-CI looks at is green. By the #552 cadence, PR-CI runs correctness gates only; the visual-baselines, the e2e specs (manual-automation, FeatureShots; dexie-smoke until #3748) and the Dexie-mode journeys run nightly / on develop-push only. So any change to a surface only a nightly covers can merge a clean PR and turn the next nightly/push run red. This is not a one-off chain - it is a recurring risk category (#1661): "green PR -> red nightly/push, because the PR-CI never looked at the affected surface."
+A green PR merge proves only that the surface the PR-CI looks at is green. By the #552 cadence, PR-CI runs correctness gates only; the visual-baselines, the e2e specs (manual-automation, FeatureShots, dexie-smoke; on frontend PRs only from #3748 to #4048) and the Dexie-mode journeys run nightly / on develop-push only. So any change to a surface only a nightly covers can merge a clean PR and turn the next nightly/push run red. This is not a one-off chain - it is a recurring risk category (#1661): "green PR -> red nightly/push, because the PR-CI never looked at the affected surface."
 
 ### Sub-classes (same signature, different fix lever)
 
@@ -112,7 +112,7 @@ A green PR merge proves only that the surface the PR-CI looks at is green. By th
 
 3. **Stale base / semantic merge conflict** (#1729). Two PRs, each tsc-green and textually conflict-free, combine on develop to a type error. `strict: false` branch protection let a PR with 32-minute-old CI merge behind a fresh neighbor. Decided + shipped (2026-07-16): Merge Queue is an Org-only feature (422 on this user-owned repo), so the fallback `strict: true` is active on develop - PR merges now require an up-to-date branch, re-running CI on the combined state. (`enforce_admins` ON since 2026-08-06, #2182; the back-merge is a PR, #2199.)
 
-4. **No cadence at all** (#1771). The verified variant: the surface is not even nightly-covered. The bun migration (#1496) dropped `package-lock.json`; `frontend/Dockerfile` still ran `npm ci` and broke the entire self-hosted/desktop path for ~2 release cycles. No automated consumer existed - discovery was manual. Shipped (#1990): `docker-build-smoke.yml` - a build-only `docker compose -f docker-compose.prod.yml build`, path-filtered on the Docker inputs on PRs + on `release/**` + weekly, analogous to the dexie-smoke pattern (#552).
+4. **No cadence at all** (#1771). The verified variant: the surface is not even nightly-covered. The bun migration (#1496) dropped `package-lock.json`; `frontend/Dockerfile` still ran `npm ci` and broke the entire self-hosted/desktop path for ~2 release cycles. No automated consumer existed - discovery was manual. Shipped (#1990): `docker-build-smoke.yml` - a build-only `docker compose -f docker-compose.prod.yml build`, on `release/**` + weekly (path-filtered on PRs until #4048), analogous to the dexie-smoke pattern (#552).
 
 (Orthogonal, listed for contrast: #1653 `settings-data` baseline churn from live `recommended-repos.json` is the external-data class (#575), not this "spec-not-dragged-along" class.)
 
@@ -124,7 +124,7 @@ A green PR is NOT authoritative for nightly-only surfaces. When a PR touches a v
 
 - **`visual-baseline-gate.yml`** (#1641) - a PR touching visual-critical paths must carry the baseline PNGs; escape label `visual-baselines-unaffected`.
 - `testid-reference-gate.yml` (#1661) - a statically spec-referenced `data-testid` that is net-removed/renamed on a high-user-visibility surface (lesson runner, exercises, dashboard, content browser, settings core) without any e2e spec change fails a fast PR gate (`scripts/testid_reference_gate.py`, `make check-testid-refs`); escape label `testid-refs-unaffected`. Catches the rename/remove sub-class only - the #1656 wrap-into-`hidden` case (literal survives) is not literal-diffable and stays a reviewer + nightly concern.
-- **`docker-build-smoke.yml`** (#1990) - build-only `docker compose -f docker-compose.prod.yml build` (the launcher/install.sh path, which no other gate builds), path-filtered on the Docker inputs on PRs + on `release/**` + weekly + dispatch; `make docker-build-smoke` locally. The release checklist's Docker step moves from "if active" to mandatory.
+- **`docker-build-smoke.yml`** (#1990) - build-only `docker compose -f docker-compose.prod.yml build` (the launcher/install.sh path, which no other gate builds), on `release/**` + weekly + dispatch, off PRs since #4048 (a change to an image input gets a dispatched run on its branch); `make docker-build-smoke` locally. The release checklist's Docker step moves from "if active" to mandatory.
 
 ### The scope discipline (why these gates stay targeted)
 

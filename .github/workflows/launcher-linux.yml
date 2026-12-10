@@ -2,10 +2,13 @@ name: Launcher (Linux)
 
 # Builds the Linux launcher binary and publishes a SHA256 checksum next
 # to it. Runs on:
-#   - push to develop/main when launcher/ changes (smoke build, uploads
+#   - push to main when launcher/ changes (the release build: uploads
 #     an artifact to the workflow run for download + manual verification)
-#   - pull_request touching launcher/ (same smoke build)
-#   - workflow_dispatch (on-demand smoke build)
+#   - workflow_dispatch (on-demand smoke build; a change to launcher/ gets
+#     one on its branch before the merge, and the release checklist
+#     dispatches it on release/X.Y.Z)
+# Not on pull requests or develop pushes (#4048, the maintainer's decision
+# of 2026-12-10, family rule AG-093).
 # Release assets are NOT attached here: the release manager takes the
 # artifacts of the GREEN main-push build of the tag commit and attaches
 # them via `gh release upload` (release-workflow.md Step 8), never a
@@ -22,12 +25,7 @@ name: Launcher (Linux)
 
 on:
   push:
-    branches: [develop, main]
-    paths:
-      - "launcher/**"
-      - ".github/workflows/launcher-linux.yml"
-  pull_request:
-    branches: [develop, main]
+    branches: [main]
     paths:
       - "launcher/**"
       - ".github/workflows/launcher-linux.yml"
