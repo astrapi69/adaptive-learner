@@ -274,3 +274,34 @@ class TestTheNumberIsStable:
             check_testplan_parity(report)
             reports.append(report)
         assert reports[0].notes == reports[1].notes
+
+
+# --- #4056: the IDs of the modular plan files ------------------------------
+
+INDEX_DE = "# Testplan\n\n## Modulare Testplan-Dateien\n\n- [Demo](ux/testplan-demo.md)\n"
+INDEX_EN = "# Test plan\n\n## Modular test plan files\n\n- [Demo](ux/testplan-demo-en.md)\n"
+TABLE_HEAD = "| TC | Schritt | Erwartetes Ergebnis | OK | BUG |\n|----|----|----|----|----|\n"
+MODULE = (
+    "# Demo\n\n### TS-0001 A\n\n" + TABLE_HEAD + "| TC-0001 | a | | | |\n| TC-0002 | b | | | |\n"
+    "\n### TS-0002 B\n\n" + TABLE_HEAD + "| TC-{third} | c | | | |\n"
+)
+
+
+def _module_tree(root: Path, third: str = "0003") -> Path:
+    """An index-only main pair and one module pair holding TC-0001..3, TS-0001..2."""
+    _tree(root, de=INDEX_DE, en=INDEX_EN)
+    for name in ("testplan-demo.md", "testplan-demo-en.md"):
+        path = root / "docs" / "manual-tests" / "ux" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(MODULE.format(third=third), encoding="utf-8")
+    return root
+
+
+class TestModularPlanIds:
+    def test_a_clean_module_pair_passes(self, tmp_path: Path) -> None:
+        report = _run(_module_tree(tmp_path))
+        assert report.fail_count == 0, _fails(report)
+
+    def test_a_duplicate_module_row_id_passes_the_parity_check(self, tmp_path: Path) -> None:
+        report = _run(_module_tree(tmp_path, third="0002"))
+        assert report.fail_count == 0, _fails(report)
