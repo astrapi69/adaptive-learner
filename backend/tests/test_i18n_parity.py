@@ -21,7 +21,11 @@ import yaml
 I18N_DIR = Path(__file__).resolve().parent.parent / "config" / "i18n"
 REFERENCE_LANG = "en"
 TARGET_LANGS = ["de", "es", "fr", "el", "pt", "tr", "ja", "hi", "ko", "id"]
-PLACEHOLDER_RE = re.compile(r"\{[a-z_][a-z0-9_]*\}")
+# A token keeps its brace depth: ``{{n}}`` and ``{n}`` are different
+# placeholders, because the consumer replaces one exact form. Matching only
+# the inner ``{n}`` let ``settings.minutes: "{{n}} Minuten"`` pass and
+# render as "{30} Minuten".
+PLACEHOLDER_RE = re.compile(r"\{\{[a-z_][a-z0-9_]*\}\}|\{[a-z_][a-z0-9_]*\}")
 
 
 def _flatten(value: object, prefix: str = "") -> dict[str, object]:
@@ -115,6 +119,21 @@ def test_structural_parity(target_lang: str, reference_raw: dict[str, object]) -
     assert not errors, f"{target_lang}: structural divergence from {REFERENCE_LANG}:\n" + "\n".join(
         f"  - {e}" for e in errors[:20]
     )
+
+
+@pytest.mark.parametrize(
+    ("text", "tokens"),
+    [
+        ("{n} minutes", ["{n}"]),
+        ("{{n}} Minuten", ["{{n}}"]),
+        ("{{from}} -> {to}", ["{{from}}", "{to}"]),
+        ("no placeholder", []),
+    ],
+    ids=["single-brace", "double-brace", "mixed", "none"],
+)
+def test_placeholder_tokens_keep_their_brace_depth(text: str, tokens: list[str]) -> None:
+    """``{{n}}`` is not ``{n}``: the parity check compares whole tokens."""
+    assert PLACEHOLDER_RE.findall(text) == tokens
 
 
 @pytest.mark.parametrize("target_lang", TARGET_LANGS)
