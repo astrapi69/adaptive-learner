@@ -379,6 +379,42 @@ class TestDetectsTheViolation:
 # --- 2. it passes on a clean tree ------------------------------------------
 
 
+class TestIndexOnlyPair:
+    """#4053: since the split (#4037) the DE/EN main plan is an index of the
+    modular plan files. Its TC/TS IDs live in their tables, so the pair holds
+    no checkpoint, and ``check`` skips it."""
+
+    INDEX_DE = "# Testplan\n\n## Modulare Testplan-Dateien\n\n- [Lernen](ux/lernen.md)\n"
+    INDEX_EN = "# Test plan\n\n## Modular test plan files\n\n- [Learning](ux/learning-en.md)\n"
+
+    def _index_tree(self, root: Path) -> Path:
+        register = json.loads(json.dumps(EMPTY_REGISTER))
+        register["TC"] = {"highest": 5, "retired": [2]}
+        register["TS"] = {"highest": 3, "retired": []}
+        return _tree(root, de=self.INDEX_DE, en=self.INDEX_EN, register=register)
+
+    def test_check_skips_an_index_only_pair(self, tmp_path: Path) -> None:
+        root = self._index_tree(tmp_path)
+        assign(root)
+        assert check(root, ("TC",)).findings == []
+
+    def test_assign_retires_every_id_of_an_index_only_pair(self, tmp_path: Path) -> None:
+        root = self._index_tree(tmp_path)
+        outcome = assign(root)
+        register = json.loads(_read(root, REGISTER_REL))
+        assert register["TC"] == {"highest": 5, "retired": [1, 2, 3, 4, 5]}
+        assert register["TS"] == {"highest": 3, "retired": [1, 2, 3]}
+        assert [n for n in outcome.retired_now if n.startswith(("TC-", "TS-"))] == [
+            "TC-0001",
+            "TC-0003",
+            "TC-0004",
+            "TC-0005",
+            "TS-0001",
+            "TS-0002",
+            "TS-0003",
+        ]
+
+
 class TestPassesOnACleanTree:
     def test_assigned_fixture_is_clean(self, tmp_path: Path) -> None:
         assert check(_assigned(tmp_path)).findings == []
