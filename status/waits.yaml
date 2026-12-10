@@ -22,6 +22,12 @@ issues:
     detail: "The pattern list is decided by a measurement across the fleet, as the issue describes; type names in titles are a separate, differently built check."
     evidence: https://github.com/astrapi69/learn-content-engine/issues/284
     checked: 2026-11-01
+  learn-content-engine#285:
+    summary: "quality rule: a maximum lesson length of 18 minutes, lifted by a per-lesson justification"
+    waits: nothing
+    detail: "The rule, the field, the issue id and the tests are written in the issue; the 35 lessons above 18 minutes are listed for the re-pin round."
+    evidence: https://github.com/astrapi69/learn-content-engine/issues/285
+    checked: 2026-12-10
   adaptive-learner-content#258:
     summary: "step titles show a development marker and the schema term Cloze in German sets"
     waits: nothing
@@ -92,10 +98,11 @@ issues:
 
   adaptive-learner#3853:
     summary: "maximum lesson length rule with a justified exception, in the engine"
-    waits: decision
-    detail: "The audit is delivered (133 lessons above 15 min, 35 above 18, 7 above 20); the cap value is the owner's decision, then the drafted engine issue gets filed."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3850#issuecomment-7577917687
+    waits: issue
+    detail: "The owner set the cap to 18 minutes; the rule and the justification field come with the engine release (engine#285), then the re-pin here with make sync-schema."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3853#issuecomment-7588061806
     checked: 2026-12-10
+    blocked_by: [learn-content-engine#285]
   adaptive-learner#3852:
     summary: "daily plan that packs lessons and reviews into the daily budget"
     waits: nothing
