@@ -100,9 +100,9 @@
 | TC-0760 | Dropdowns: opaker Hintergrund (nicht transparent)? | | | |
 | TC-0761 | Share-Card: Theme-Tokens korrekt? | | | |
 
-### TS-0106 PRIO 7: GERAETE-SPEZIFISCH (nicht scriptbar)
+### PRIO 7: GERÄTE-SPEZIFISCH (nicht scriptbar)
 
-#### TS-0107 iPhone Safari
+#### TS-0106 iPhone Safari
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|

@@ -27,157 +27,73 @@
 
 ## 3. Test Cases
 
+### TS-0001 A1. BACKUP ACCEPTANCE TEST (launch gate, open since early sessions)
+
+> A real round-trip, not a simulation.
+
 | TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
-|----|------|-----------------|----|-----------------------------------|
+|----|----|----|----|----|
+| TC-0001 | App in standalone mode with real data: at least one imported set, learning progress in several lessons, one set set to "deferred", one set completed, an own exercise created. | | | |
+| TC-0002 | Export the backup (`.alb`), demonstrably save the file OUTSIDE the app (Files app / AirDrop). | | | |
+| TC-0003 | Hard wipe: delete the app data completely (remove Safari website data for the domain, reinstall/reopen the app - that is the real WKWebView eviction, NOT `localStorage.clear()`). | | | |
+| TC-0004 | Verify the fresh state: app empty. | | | |
+| TC-0005 | Import the backup. | | | |
+| TC-0006 | Check: learning progress present, the deferred marker present (the #2050 path!), completed set correct, own exercise present, settings plausible. | | | |
+| TC-0007 | Then continue one lesson normally - no follow-on error. | | | |
+| TC-0953 | Connected repos and invites (#3412): before the export, connect a content repository of your own, redeem an invite and switch the Learning Repository on. After wipe and import, the repository and the invite are back in Settings > Content, updates load again, and the Learning Repository is switched on. A private repo asks for its token, and the Learning Repository folder is this device's default folder | | | |
+| TC-0954 | AI check reports (#3412, browser mode): before the export, run the AI content check on a set; the set shows the "AI-checked" badge. After wipe and import it shows the badge again, without a new check and without an API call | | | |
 
-### TC-0001 — Prepare app with real data
+> Document the result (partial failures individually too). On ANY deviation: screenshot + which step, which becomes an issue with forensics.
 
-1. Open the app in standalone mode.
-2. At least one imported set present.
-3. Learning progress in multiple lessons present.
-4. Set one set to "deferred".
-5. Complete one set.
-6. Create one custom exercise.
+### TS-0127 A1b. Recovery round-trip (#2171, an owed precondition, to be caught up)
 
-**Expected**: All data is visible and usable in the app.
+> This item was stated as a precondition for merging #2171 and was skipped. It is caught up here, not dropped.
 
-### TC-0002 — Export backup
+| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
+|----|----|----|----|----|
+| TC-0899 | Check whether the recovery notice appears on its own. If it does, real affected data is present: check it here and **back up first**. | | | |
+| TC-0900 | If it does not appear, the check moves to the desktop, where the state can be produced with developer tools (guide: "Recovery: review progress after the ja/ko/zh correction"). In iOS standalone mode this is not possible, because it would need a Mac. | | | |
+| TC-0901 | Choose recover, then check: progress assigned, no orphaned rows, the numbers in the feedback plausible. | | | |
+| TC-0902 | Then import the backup made before the recovery: the old state comes back and the notice appears again. That is expected behaviour. | | | |
 
-1. Settings → Data → Create backup.
-2. Download `.alb` file.
-3. Store file outside the app (Files app / AirDrop).
+> **Consequence of a finding:** a patch in a follow-up release, no rollback. The notice is state-driven and reaches nobody who is not affected. Do not improvise, report the finding.
 
-**Expected**: `.alb` file exists and is accessible outside the app.
+> **A4. Delete a lesson (#2064)** belongs in the same pass as A1. Its cases are TS-0005 (TC-0015 to TC-0019) in the device module `docs/manual-tests/devices/testplan-ux-learning-devices-server-en.md`.
 
-### TC-0003 — Hard wipe
+### TS-0012 PRIO 1: BACKUP ACCEPTANCE TEST (launch gate!)
 
-1. Delete all app data (remove Safari website data for the domain, reinstall/reopen the app — real WKWebView eviction, not `localStorage.clear()`).
+> This test has been defined as a launch gate since Session 2. Never run yet. Do it NOW.
 
-**Expected**: App is empty, no data remains.
-
-### TC-0004 — Verify fresh state
-
-1. Open the app.
-2. Check dashboard / contents.
-
-**Expected**: App is empty, no learning progress, no sets.
-
-### TC-0005 — Import backup
-
-1. Select the stored `.alb` file.
-2. Start import.
-
-**Expected**: Import completes without HTTP 413 error.
-
-### TC-0006 — Verify restoration
-
-1. Learning progress present?
-2. Deferred marking present (the #2050 path)?
-3. Completed set correct?
-4. Custom exercise present?
-5. Settings plausible?
-
-**Expected**: All data from TC-0001 is restored.
-
-### TC-0007 — Continue a lesson afterwards
-
-1. Start and play a lesson normally.
-
-**Expected**: No follow-up error after restore.
-
-### TC-0953 — Connected repos and invitations (#3412)
-
-1. Before export, connect a custom content repository and redeem an invitation.
-2. Enable Learning Repository.
-3. After wipe and import, check: repository and invitation are back in Settings → Content.
-4. Updates load again.
-5. Learning Repository is enabled.
-6. A private repo asks for its token.
-7. Learning Repository folder is the default folder of this device.
-
-**Expected**: Repository configuration and invitation are preserved after restore.
-
-### TC-0954 — AI check reports (#3412, Browser mode)
-
-1. Before export, run the AI content check for a set.
-2. Set carries the "AI-checked" badge.
-3. After wipe and import, it carries the badge again.
-4. No new check and no API call needed.
-
-**Expected**: AI check badge is present after restore without new API call.
-
-### TC-0127 / TC-0899 to TC-0902 — Recovery round-trip (#2171)
-
-1. Check if the recovery hint appears on its own.
-2. If it appears with real affected data: back up first, then check here.
-3. If it does not appear: perform the check on Desktop where the state can be reproduced with dev tools (iOS standalone not possible, needs a Mac).
-4. Select "Restore".
-5. Check: progress assigned, no orphaned rows, numbers in feedback plausible.
-6. Import the backup created before recovery: old state returns and the hint appears again. This is expected behavior.
-
-**Expected**: Recovery works state-driven; no rollback needed on finding.
-
-### TC-0005 (A5) — Delete lesson (#2064)
-
-1. In "My Content", delete a lesson with existing learning progress.
-2. Check confirmation dialog: Does it mention the learning progress (cards learned), not just the exercise count?
-3. After deletion: lesson gone, no orphaned cards in review, favorite removed, numbering with gap as decided.
-4. Import backup from BEFORE deletion: lesson returns (backup is a point in time, as decided).
-5. Both storage modes (API + Dexie).
-
-**Expected**: Deletion and restore work in both storage modes.
-
-### TC-0060 to TC-0069 — GitHub Pages backup round-trip
-
-1. **TC-0060**: GitHub Pages: create backup.
-2. **TC-0061**: Install locally (Launcher).
-3. **TC-0062**: Import `.alb` from GH Pages → everything adopted.
-4. **TC-0063**: Create data: download at least 2 sets, start 3 lessons, change theme.
-5. **TC-0064**: Export: Settings → Data → Create backup → download `.alb` file.
-6. **TC-0065**: Check file size (should be >1MB if sets loaded).
-7. **TC-0066**: Completely clear browser data: DevTools → Application → Storage → "Clear site data" AND delete IndexedDB "adaptive-learner" AND `localStorage.clear()`.
-8. **TC-0067**: Open app → Onboarding → "Restore from backup".
-9. **TC-0068**: Select `.alb` file → import starts.
-10. **TC-0069**: No HTTP 413 error (nginx 50MB limit fixed).
-11. **TC-0070**: Sets present (My Content → all previously loaded sets).
-12. **TC-0071**: Progress preserved (started lessons, scores).
-13. **TC-0072**: Settings correct (theme, language, voice settings).
-14. **TC-0073**: Learning mode settings preserved.
-15. **TC-0074**: XP + level correct.
-16. **TC-0075**: Legacy `.json` import: old backup format → works.
-17. **TC-0076**: API keys NOT in backup (security check).
-18. **TC-0077**: After restore: Provider overview (Settings → AI) shows restored settings without reload (settings-refresh-bus, #1769).
-
-**Expected**: Complete backup round-trip over GitHub Pages works.
-
-### TC-0972 — Device switch via settings (#3785)
-
-1. On device B, play a lesson and export a backup.
-2. On device A, create your OWN profile, start a different lesson and pause it.
-3. Import B's backup via Settings → Data.
-4. The confirmation dialog says beforehand that the backup belongs to a different profile.
-5. Afterwards: Profile A remains active, B's lesson shows its progress in the learning path, A's paused lesson is still under "Continue", no error message.
-
-**Expected**: Device switch with a foreign profile backup works securely.
-
-### TC-1003 / TC-1004 — Version check (#3827)
-
-1. **TC-1003**: Export a `.alb`, unpack the `data.json` from it, set `version` to `1.99.0` and add a block `"future": {"x": 1}`. Import the file as `.json` via Settings → Data. The import runs through, then a hint names the backup format 1.99.0 and "skipped: future". Without the extra block, the hint says "Everything in it was restored." An unmodified backup shows no hint. Once in server mode and once in browser mode.
-2. **TC-1004**: The same `data.json` with `version` `2.0.0` import → rejected, the message names 2.0.0 and 1.x, nothing is adopted. With `version` `abc` → "The format version of this backup is not readable". Both also in onboarding via "Restore from existing backup".
-
-**Expected**: Version check correctly detects too new and unreadable backups.
-
-### TC-1014 / TC-1015 / TC-1016 — Merge or reset (#3787)
-
-1. **TC-1014**: After selecting a backup file under Settings → Data, "How should the backup be applied?" offers "Merge" and "Reset to backup", "Merge" is selected. By default, the restore button immediately merges as before: nothing is deleted, a lesson started after the backup is still there.
-2. **TC-1015**: Export a backup; then start a new lesson, delete a custom lesson and download another set. Import the backup, choose "Reset to backup": the button is now called "Reset to backup" and opens a dialog that says what will be removed, that the AI keys remain and that all profiles share the sets. It offers "Create a backup first?" with "Create backup": the current state is saved, the reset button waits until the file is written, and the dialog remains open. "Cancel" changes nothing. After confirming: "Reset complete. This device now corresponds to the backup."; the state of the new lesson is gone, the deleted custom lesson is back, the later loaded set is gone, the AI key continues to work. Once in server mode and once in browser mode.
-3. **TC-1016**: Reset with a backup from another profile: import a backup that was created under a different learning profile. "Reset to backup" cannot be selected, and the text below names the reason (a reset would replace everything in the active profile with the other profile's data). "Merge" still works.
-
-**Expected**: Merge and reset work with correct dialogs and profile checks.
+| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
+|----|----|----|----|----|
+| TC-0060 | GitHub Pages: create backup | | | |
+| TC-0061 | Install locally (launcher) | | | |
+| TC-0062 | Import the `.alb` from GH Pages → everything carried over | | | |
+| TC-0063 | Produce data: download at least 2 sets, start 3 lessons, switch theme | | | |
+| TC-0064 | Export: Settings → Data → Create backup → download the `.alb` file | | | |
+| TC-0065 | Check file size (should be >1MB when sets are loaded) | | | |
+| TC-0066 | Clear browser data COMPLETELY: DevTools → Application → Storage → "Clear site data" AND: delete the "adaptive-learner" IndexedDB AND: `localStorage.clear()` | | | |
+| TC-0067 | Open app → onboarding → "Restore from backup" | | | |
+| TC-0068 | Pick the `.alb` file → import starts | | | |
+| TC-0069 | NO HTTP 413 error (nginx 50MB limit fixed) | | | |
+| TC-0070 | Sets present (My Content → all previously loaded sets) | | | |
+| TC-0071 | Progress preserved (started lessons, scores) | | | |
+| TC-0072 | Settings correct (theme, language, voice settings) | | | |
+| TC-0073 | Learning-mode settings preserved | | | |
+| TC-0074 | XP + level correct | | | |
+| TC-0075 | Legacy `.json` import: old backup format → works | | | |
+| TC-0076 | API keys NOT in the backup (security check) | | | |
+| TC-0077 | After restore: the provider overview (Settings → AI) shows the restored settings WITHOUT a reload (settings-refresh-bus, #1769) | | | |
+| TC-0972 | Device switch via Settings (#3785): on device B play a lesson and export a backup; on device A create an OWN profile, start and pause a different lesson, then import B's backup via Settings → Data. The confirmation dialog says beforehand that the backup belongs to another profile. Afterwards: profile A stays active, B's lesson shows its progress on the learning path, A's paused lesson is still under "Continue", no error message. | | | |
+| TC-1003 | Backup from a newer version (#3827): export an `.alb`, unpack its `data.json`, set `version` to `1.99.0` and add a block `"future": {"x": 1}`, then import the file as `.json` via Settings → Data. The import completes, and a note names backup format 1.99.0 and "skipped: future". Without the extra block the note says "Everything in it was restored." An unchanged backup shows no note. Once in server mode and once in browser mode. | | | |
+| TC-1004 | Unreadable or too new backup (#3827): import the same `data.json` with `version` `2.0.0` → rejected, the message names 2.0.0 and 1.x, nothing is applied. With `version` `abc` → "The format version of this backup cannot be read". Both also in onboarding via "Restore from existing backup". | | | |
+| TC-1014 | Merge or reset (#3787): after choosing a backup file in Settings → Data, "How should the backup be applied?" offers "Merge" and "Reset to the backup", with "Merge" chosen. Left alone, the restore button merges at once as before: nothing is deleted, a lesson started after the backup is still there. | | | |
+| TC-1015 | Reset to the backup (#3787): export a backup; afterwards start a new lesson, delete one of your own lessons and download another set. Import the backup, choose "Reset to the backup": the button now reads "Reset to the backup" and opens a dialog that says what is removed, that the AI keys stay, and that the sets are shared by all profiles. It offers "Create a backup first?" with "Create backup": the current state is saved, the reset button waits until the file is written, and the dialog stays open. "Cancel" changes nothing. After confirming: "Reset complete. This device now matches the backup."; the new lesson's progress is gone, the deleted own lesson is back, the set downloaded later is gone, the AI key still works. Once in server mode and once in browser mode. | | | |
+| TC-1016 | Reset with another profile's backup (#3787): import a backup made under a different learner profile. "Reset to the backup" cannot be chosen, and the text below it says why (a reset would replace everything in the active profile with the other profile's data). "Merge" still works. | | | |
 
 ## 4. Recommended Order
 
-Session A (iPhone) first, in one go: A1 (TC-0001 to TC-0007), A1b (TC-0899 to TC-0902) and A4 (TC-0060 to TC-0077) share the backup round-trip. This completes the oldest launch gate together with the TC-1003/TC-1004/TC-1014/TC-1015/TC-1016 checks.
+Session A (iPhone) first, in one go: A1 (TS-0001), A1b (TS-0127) and A4 (TS-0005 in the device module) share the backup round-trip, and TS-0012 repeats it via GitHub Pages and the launcher. This completes the oldest launch gate together with the checks TC-1003, TC-1004 and TC-1014 to TC-1016.
 
 Session B (Ubuntu) only when the new binaries are available.
 
@@ -186,11 +102,6 @@ Session B (Ubuntu) only when the new binaries are available.
 - Every test case: OK / BUG (screenshot + browser/device + description).
 - For every deviation: screenshot + which step, this becomes an issue with forensics.
 - Report results as a comment in the corresponding GitHub issue (#1087, #3787, #3827, etc.).
-
-| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
-|----|----|----|----|----|
-| TC-0900 | If it does not appear, the check moves to the desktop, where the state can be produced with developer tools (guide: "Recovery: review progress after the ja/ko/zh correction"). In iOS standalone mode this is not possible, because it would need a Mac. | | | |
-| TC-0901 | Choose recover, then check: progress assigned, no orphaned rows, the numbers in the feedback plausible. | | | |
 
 ---
 *Note: This file was extracted from the consolidated test plan `docs/manual-tests/testplan-adaptive-learner-en.md` (PRIO 1).*
