@@ -45,9 +45,9 @@
  * Cadence: the guard reads files through ``fs``, so ``vitest --changed`` on
  * a PR never selects it (the #1620 class). ``ci.yml`` therefore runs it as a
  * fixed step on every frontend PR; it also runs in every full suite
- * (develop push, nightly, ``make test``), and the ``frontend/**`` path
- * filter of ``docker-build-smoke.yml`` builds the real image behind it
- * (#3239).
+ * (develop push, nightly, ``make test``), and ``docker-build-smoke.yml``
+ * builds the real image behind it on release branches, weekly and by
+ * dispatch (#3239; off pull requests since #4048).
  *
  * Gate contract (quality-checks.md, #2083): seeded negative controls prove
  * the detection, the run reports how many files and specifiers it checked

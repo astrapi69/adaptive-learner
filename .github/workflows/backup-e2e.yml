@@ -1,29 +1,22 @@
 name: Backup round trip E2E
 
-# #3693 - the browser backup specs (e2e/dexie/backup-*.spec.ts) ran only in
-# the nightly Dexie smoke and on release branches, so they never ran on the
-# PR that changed the backup and could not be the evidence before its merge.
-# This workflow runs them on every PR that touches a backup path. The
-# generic spec (backup-every-table-roundtrip) proves every BACKUP_TABLES
-# table through the real Export -> wipe -> Import UI; the others pin single
-# data shapes. BACKUP-AKZEPTANZTEST (quality-checks.md) accepts this run as
-# the round-trip evidence; the manual round trip stays for what only a real
-# device shows.
+# #3693 - the browser backup specs (e2e/dexie/backup-*.spec.ts) run every
+# night and on release branches inside the Dexie smoke (dexie-smoke.yml),
+# and in `make release-test`. This workflow runs only them, on dispatch, so a
+# change to the backup can be proven on its own branch before the merge:
+# `gh workflow run backup-e2e.yml --ref <branch>`. The generic spec
+# (backup-every-table-roundtrip) proves every BACKUP_TABLES table through the
+# real Export -> wipe -> Import UI; the others pin single data shapes.
+# BACKUP-AKZEPTANZTEST (quality-checks.md) accepts a green run of it on the
+# PR's branch as the round-trip evidence; the manual round trip stays for
+# what only a real device shows.
+#
+# Not on pull requests (#4048, the maintainer's decision of 2026-12-10,
+# family rule AG-093): a pull request runs the required checks and the
+# security scans. Until #4048 a path filter on the backup paths ran it on
+# every PR that touched one.
 
 on:
-  pull_request:
-    paths:
-      - "frontend/src/storage/backup/**"
-      - "frontend/src/lib/backup/**"
-      - "frontend/src/storage/dexie/**"
-      - "frontend/src/storage/sync/**"
-      - "frontend/src/components/settings/data/**"
-      - "backend/app/services/backup*.py"
-      - "backend/app/services/sync_tables.py"
-      - "backend/app/models/**"
-      - "e2e/dexie/backup-*.spec.ts"
-      - "e2e/playwright.dexie.config.ts"
-      - ".github/workflows/backup-e2e.yml"
   workflow_dispatch:
 
 env:

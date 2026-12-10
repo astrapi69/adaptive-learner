@@ -26,8 +26,8 @@ gates:
 
   - workflow: backup-e2e.yml
     enforces: quality-checks.md#backup-akzeptanztest-acceptance-gate-mandatory
-    body_sha: 3a7e984635fb7660
-    note: runs every e2e/dexie/backup-*.spec.ts on PRs touching backup paths; the generic every-table spec is the round-trip evidence (#3693)
+    body_sha: 8b11157b0ba1a9f1
+    note: runs every e2e/dexie/backup-*.spec.ts, dispatched on the branch of a PR touching backup paths (no PR trigger since #4048); the generic every-table spec is the round-trip evidence (#3693)
 
   - workflow: visual-baseline-gate.yml
     enforces: quality-checks.md#visual-baseline-duty-for-visually-critical-prs-1640
@@ -36,37 +36,37 @@ gates:
 
   - workflow: testid-reference-gate.yml
     enforces: lessons/ci-gates.md#pr-ci-vs-nightly-gates-different-test-surfaces-green-pr---red-nightlypush
-    body_sha: 05e8e053efe0e13c
+    body_sha: 04ebb0d01bacd217
     note: spec-referenced testids may not be removed without touching the spec (escape label testid-refs-unaffected)
 
   - workflow: docker-build-smoke.yml
     enforces: lessons/ci-gates.md#pr-ci-vs-nightly-gates-different-test-surfaces-green-pr---red-nightlypush
-    body_sha: 05e8e053efe0e13c
-    note: builds the prod compose path no other gate builds (the #1771 no-cadence class)
+    body_sha: 04ebb0d01bacd217
+    note: builds the prod compose path no other gate builds (the #1771 no-cadence class); release/**, weekly and dispatch, off PRs since #4048
 
   - workflow: complexity-check.yml
     enforces: quality-checks.md#ci-cadence-pr-gates-vs-the-night-shift-575
-    body_sha: 2a821a5172a15885
+    body_sha: 95040aad11bb7729
     note: baseline ratchet on PRs, full warn-only report on the night shift
 
   - workflow: dexie-smoke.yml
     enforces: quality-checks.md#ci-cadence-pr-gates-vs-the-night-shift-575
-    body_sha: 2a821a5172a15885
-    note: nightly + release; on PRs only when they change what the Dexie build or its specs read (#3748)
+    body_sha: 95040aad11bb7729
+    note: nightly + release + dispatch; off PRs since #4048 (#3748 had run it on the PRs that change what the Dexie build or its specs read)
 
   - workflow: coverage.yml
     enforces: quality-checks.md#ci-cadence-pr-gates-vs-the-night-shift-575
-    body_sha: 2a821a5172a15885
+    body_sha: 95040aad11bb7729
     note: a report, not a merge gate - night shift by design
 
   - workflow: security-scan.yml
     enforces: quality-checks.md#ci-cadence-pr-gates-vs-the-night-shift-575
-    body_sha: 2a821a5172a15885
+    body_sha: 95040aad11bb7729
     note: warn-only, weekly + release branches
 
   - workflow: webkit-gate.yml
     enforces: quality-checks.md#ci-cadence-pr-gates-vs-the-night-shift-575
-    body_sha: 2a821a5172a15885
+    body_sha: 95040aad11bb7729
     note: real-WebKit layout gate the Chromium gates are blind to
 
   - workflow: engine-schema-parity.yml
@@ -76,7 +76,7 @@ gates:
 
   - workflow: content-stats.yml
     enforces: quality-checks.md#ci-cadence-pr-gates-vs-the-night-shift-575
-    body_sha: 2a821a5172a15885
+    body_sha: 95040aad11bb7729
     note: driven by the separate content repo, so a PR cannot predict it - night shift
 
 # Workflows that deliberately enforce no documented rule.

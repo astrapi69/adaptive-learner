@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Decide whether a pull request runs the Dexie-mode smoke (#3748).
+"""Decide whether a change needs the Dexie-mode smoke before its merge (#3748).
 
 The smoke (``.github/workflows/dexie-smoke.yml``) builds the frontend with
-``VITE_STORAGE_MODE=dexie`` and runs ``e2e/dexie/`` against it. On a pull
-request it runs when a changed file is something that build or those specs
-read, and reports "not affected" otherwise.
+``VITE_STORAGE_MODE=dexie`` and runs ``e2e/dexie/`` against it. Since #4048
+it no longer runs on pull requests (family rule AG-093): it runs every night,
+on release branches, by dispatch and in ``make release-test``. This script
+tells whether a branch's changes touch something that build or those specs
+read; if so, the branch gets a dispatched run before the merge
+(``gh workflow run dexie-smoke.yml --ref <branch>``). It reports "not
+affected" otherwise.
 
 Why the trigger is all of ``frontend/`` and not a list of folders: measured
 on 2026-10-14 with V8 block coverage over the Dexie specs (177 tests, mapped
@@ -17,13 +21,14 @@ spec reaches one more module. So: ``frontend/**`` minus what never ships
 (unit tests, their setup, the mutation-test config), plus what the specs and
 the build read outside it.
 
-Fail closed: when the diff cannot be computed, or comes back empty, the smoke
-runs. "Could not look" is never "nothing to run".
+Fail closed: when the diff cannot be computed, or comes back empty, the
+answer is "affected". "Could not look" is never "nothing to run".
 
-Usage (CI)::
+Usage, on a work branch::
 
-    python3 scripts/dexie_smoke_affected.py --base origin/develop \\
-        --github-output "$GITHUB_OUTPUT"
+    python3 scripts/dexie_smoke_affected.py --base origin/develop
+
+``--github-output FILE`` appends ``affected=true|false`` for a workflow step.
 """
 
 from __future__ import annotations
