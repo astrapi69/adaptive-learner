@@ -65,6 +65,8 @@
 | TC-1020 | Eine längere Lektion mittendrin verlassen (sie steht dann unter „Weiterlernen"), eine kürzere angefangene Lektion offen lassen, auf dem Dashboard „Heutige Einheit starten" klicken | Die pausierte Lektion öffnet sich, nicht die kürzere | | |
 | TC-1021 | Tagesziel auf 5 Minuten, nur Lektionen über 5 Minuten angefangen | Kein Knopf „Heutige Einheit starten"; die Lektionen stehen unter „Passt heute nicht" | | |
 | TC-1022 | Schalter an, Backup exportieren, Browserdaten löschen, Backup importieren | Der Schalter steht wieder auf an, die Karte erscheint | | |
+| TC-1023 | Schalter an, Tagesziel 30 Minuten, in einem Set eine Lektion abschließen, zum Dashboard | Die nächste Lektion dieses Sets steht im Tagesplan (unter „Passt heute nicht", wenn sie länger ist als das Restbudget) | | |
+| TC-1024 | Das Set aus dem vorigen Schritt unter Inhalte „Zurückstellen", zum Dashboard | Keine Lektion dieses Sets mehr im Tagesplan; nach „Wieder aktivieren" ist sie wieder da | | |
 
 ### TS-0042 Daten-Tab: Bereichsleiste + Deep-Link (#3122)
 

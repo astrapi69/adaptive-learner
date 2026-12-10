@@ -8,6 +8,7 @@
  * - In-progress lessons + due reviews are packed into the daily budget,
  *   shortest first, with overflow for what does not fit.
  * - Already-spent time reduces the budget.
+ * - The next lesson of a started set is planned; a deferred set adds none.
  */
 
 import "@testing-library/jest-dom/vitest";
@@ -17,17 +18,19 @@ import {beforeEach, describe, expect, it, vi} from "vitest";
 
 import DailyPlan from "./DailyPlan";
 import {lessonRoute} from "../../lib/content/browse/continue-learning";
+import {storeSetStatus} from "../../lib/content/browse/lifecycle/set-status-store";
 import {GAMIFICATION_PREF_KEYS} from "../../lib/gamification/gamificationPref";
 import type {LessonProgress} from "../../storage/types";
 
 const listProgressMock = vi.fn();
 const getLessonMock = vi.fn();
+const listLessonsMock = vi.fn();
 const reviewQueueMock = vi.fn();
 
 vi.mock("../../storage", () => ({
     getStorage: () => ({
         lessonProgress: {list: listProgressMock},
-        contentLoader: {getLesson: getLessonMock},
+        contentLoader: {getLesson: getLessonMock, listLessons: listLessonsMock},
         elementErrors: {reviewQueue: reviewQueueMock},
     }),
 }));
@@ -80,6 +83,7 @@ function renderPlan(props: {userId?: string}) {
 beforeEach(() => {
     listProgressMock.mockReset();
     getLessonMock.mockReset();
+    listLessonsMock.mockReset();
     reviewQueueMock.mockReset();
     localStorage.clear();
     // The plan is off by default (#3852); every test below except the
@@ -87,6 +91,7 @@ beforeEach(() => {
     localStorage.setItem(GAMIFICATION_PREF_KEYS.dailyPlanEnabled, "true");
     listProgressMock.mockResolvedValue([]);
     getLessonMock.mockResolvedValue(null);
+    listLessonsMock.mockResolvedValue({set_id: "fr-a1", source: "owner/repo", version: null, lessons: []});
     reviewQueueMock.mockResolvedValue([]);
 });
 
@@ -296,5 +301,51 @@ describe("DailyPlan switch and start button (#3852)", () => {
         renderPlan({});
         await waitFor(() => expect(screen.getByText("Very long lesson")).toBeInTheDocument());
         expect(screen.queryByTestId("daily-plan-start")).not.toBeInTheDocument();
+    });
+});
+
+describe("DailyPlan lessons from the active sets (#3852)", () => {
+    it("plans the next lesson of a started set and starts with it", async () => {
+        listProgressMock.mockResolvedValue([
+            progress({
+                set_id: "fr-a1",
+                lesson_filename: "01.json",
+                status: "completed",
+                updated_at: "2026-06-03T10:00:00Z",
+            }),
+        ]);
+        listLessonsMock.mockResolvedValue({
+            set_id: "fr-a1",
+            source: "owner/repo",
+            version: null,
+            lessons: ["01.json", "02.json"],
+        });
+        getLessonMock.mockImplementation(async (_source: string, _setId: string, filename: string) =>
+            filename === "02.json"
+                ? {title: "Numbers", estimated_minutes: 8, steps: [], cards: []}
+                : null,
+        );
+
+        renderPlan({});
+        await waitFor(() => expect(screen.getByText("Numbers")).toBeInTheDocument());
+        expect(listLessonsMock).toHaveBeenCalledWith("owner/repo", "fr-a1");
+        expect(screen.getByTestId("daily-plan-start")).toHaveAttribute(
+            "href",
+            lessonRoute("owner/repo", "fr-a1", "02.json"),
+        );
+    });
+
+    it("leaves out the lessons of a set the learner deferred", async () => {
+        storeSetStatus("owner/repo", "fr-a1", "deferred");
+        listProgressMock.mockResolvedValue([
+            progress({set_id: "fr-a1", lesson_filename: "02.json", updated_at: "2026-06-03T10:00:00Z"}),
+        ]);
+        getLessonMock.mockResolvedValue({title: "Deferred lesson", estimated_minutes: 5, steps: [], cards: []});
+
+        renderPlan({});
+        await waitFor(() =>
+            expect(screen.getByText("Nothing planned for today yet.")).toBeInTheDocument(),
+        );
+        expect(screen.queryByText("Deferred lesson")).not.toBeInTheDocument();
     });
 });

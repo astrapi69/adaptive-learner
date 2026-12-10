@@ -2,8 +2,9 @@
  * DailyPlan: Dashboard card for #3852.
  *
  * Shows the learner's daily learning budget, how much of it is already
- * spent today, and a plan that packs in-progress lessons and due reviews
- * into the remaining budget, shortest first, with an explicit overflow
+ * spent today, and a plan that packs lessons of the active sets (in flight,
+ * plus the next lesson of each started set, planLessonTargets) and due
+ * reviews into the remaining budget, shortest first, with an explicit overflow
  * list for what does not fit (per the lesson-length audit #3850:
  * ``estimated_minutes`` is present on 100% of lessons, but a single
  * whole lesson exceeds a 10-15 minute budget in most of the corpus).
@@ -29,8 +30,14 @@ import {
   type DailyPlan,
   type DailyPlanCandidate,
 } from "../../lib/daily-plan/daily-plan";
+import {
+  planLessonTargets,
+  planSetKey,
+  type PlanLessonTarget,
+} from "../../lib/daily-plan/plan-lessons";
 import { loadReviewQueue } from "../../lib/review/review-queue";
 import { resolveLessonTitle, lessonRoute } from "../../lib/content/browse/continue-learning";
+import { getSetStatus } from "../../lib/content/browse/lifecycle/set-status-store";
 import { getStorage } from "../../storage";
 import type { LessonProgress } from "../../storage/types";
 
@@ -38,28 +45,49 @@ export interface DailyPlanProps {
   userId: string;
 }
 
-/** Build packing candidates from in-progress lessons. Each lesson row
- *  needs its content fetched for ``estimated_minutes`` + title;
- *  ``lessonFallback`` is the translated label for an opaque title. */
-async function lessonCandidates(
+type PlanStorage = Awaited<ReturnType<typeof getStorage>>;
+
+/** Ordered lesson filenames of every set with progress, keyed by
+ *  planSetKey. A set whose listing fails is left out, so it offers no new
+ *  lesson. */
+async function lessonListsBySet(
   rows: LessonProgress[],
-  storage: Awaited<ReturnType<typeof getStorage>>,
+  storage: PlanStorage,
+): Promise<Map<string, string[]>> {
+  const sets = new Map(rows.map((r) => [planSetKey(r.source, r.set_id), r]));
+  const lists = new Map<string, string[]>();
+  for (const [key, row] of sets) {
+    const listing = await storage.contentLoader
+      ?.listLessons(row.source, row.set_id)
+      .catch(() => null);
+    if (listing) lists.set(key, listing.lessons);
+  }
+  return lists;
+}
+
+/** Build packing candidates from the planned lessons. Each lesson needs
+ *  its content fetched for ``estimated_minutes`` + title; a lesson whose
+ *  content cannot be loaded is left out. ``lessonFallback`` is the
+ *  translated label for an opaque title. */
+async function lessonCandidates(
+  targets: PlanLessonTarget[],
+  storage: PlanStorage,
   lessonFallback: string,
 ): Promise<DailyPlanCandidate[]> {
   const out: DailyPlanCandidate[] = [];
 
-  for (const row of rows) {
+  for (const target of targets) {
     const lesson = await storage.contentLoader
-      ?.getLesson(row.source, row.set_id, row.lesson_filename)
+      ?.getLesson(target.source, target.setId, target.filename)
       .catch(() => null);
     if (!lesson) continue;
     out.push({
-      id: `${row.source}#${row.set_id}#${row.lesson_filename}`,
-      title: resolveLessonTitle(lesson, row.lesson_filename, lessonFallback),
+      id: `${target.source}#${target.setId}#${target.filename}`,
+      title: resolveLessonTitle(lesson, target.filename, lessonFallback),
       estimatedMinutes: lesson.estimated_minutes,
       kind: "lesson",
-      route: lessonRoute(row.source, row.set_id, row.lesson_filename),
-      paused: row.status === "paused",
+      route: lessonRoute(target.source, target.setId, target.filename),
+      paused: target.paused,
     });
   }
   return out;
@@ -109,10 +137,14 @@ export default function DailyPlan({ userId }: DailyPlanProps) {
         .reduce((sum, r) => sum + (r.time_spent_seconds ?? 0), 0);
       const spentMinutes = Math.round(spentSeconds / 60);
 
-      const inProgress = rows.filter(
-        (r) => r.status === "in_progress" || r.status === "paused",
+      const lessonLists = await safeRead(() => lessonListsBySet(rows, storage));
+      if (cancelled) return;
+      const targets = planLessonTargets(
+        rows,
+        lessonLists ?? new Map(),
+        (source, setId) => getSetStatus(source, setId) ?? "active",
       );
-      const lessonCands = await lessonCandidates(inProgress, storage, lessonFallback);
+      const lessonCands = await lessonCandidates(targets, storage, lessonFallback);
       if (cancelled) return;
 
       const queue: { element_key: string; set_id: string }[] = reviewQueue ?? [];

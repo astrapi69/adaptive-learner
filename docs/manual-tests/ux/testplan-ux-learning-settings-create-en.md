@@ -65,6 +65,8 @@
 | TC-1020 | Leave a longer lesson midway (it then shows under "Continue learning"), keep a shorter started lesson open, click "Start today's unit" on the dashboard | The paused lesson opens, not the shorter one | | |
 | TC-1021 | Daily goal at 5 minutes, only lessons longer than 5 minutes started | No "Start today's unit" button; the lessons are listed under "Does not fit today" | | |
 | TC-1022 | Switch on, export a backup, clear the browser data, import the backup | The switch is on again and the card appears | | |
+| TC-1023 | Switch on, daily goal 30 minutes, complete a lesson in a set, go to the dashboard | The next lesson of that set is in the daily plan (under "Does not fit today" when it is longer than the remaining budget) | | |
+| TC-1024 | "Defer" the set from the previous step under Content, go to the dashboard | No lesson of that set is in the daily plan any more; after "Reactivate" it is back | | |
 
 ### TS-0042 Data Tab: Area Bar + Deep Link (#3122)
 
