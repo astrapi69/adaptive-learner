@@ -320,7 +320,16 @@
     "card_recent_sessions": "Son oturumlar",
     "card_spaced": "Aralıklı pratik",
     "card_review_queue": "Tekrar için",
+    "card_daily_plan": "Günlük plan",
     "card_focus_areas": "Odak alanları",
+    "daily_plan": {
+      "budget": "{budget} dakikanın {spent} dakikası kullanıldı",
+      "today": "Bugün",
+      "overflow": "Bugüne sığmıyor",
+      "overflow_help": "Yarına kayar. Bütçe her gün sıfırlanır.",
+      "empty": "Bugün için henüz bir şey planlanmadı.",
+      "minutes": "{n} dk"
+    },
     "card_paused_lessons": "Öğrenmeye devam et",
     "review_queue": {
       "loading": "Yükleniyor…",

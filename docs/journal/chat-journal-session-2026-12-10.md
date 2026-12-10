@@ -58,7 +58,7 @@
   `/assessment` shows the navigation bar, because GitHub Pages 301s to the
   trailing-slash form and `HIDE_ON.includes(pathname)` compared exactly.
   - Branch `fix/3871-nav-hide-trailing-slash` off develop; PR #4046.
-  - The identical `HIDE_ON` constant and comparison existed in TWO
+  - The identical `HIDE_ON` constant and comparison existed in TWO <!-- doc-ref-exempt: the constant this entry removed (#4046) -->
     components: `Navigation.tsx` (named by the issue) and
     `BottomTabBar.tsx` (same root cause, same symptom class — treated as
     one defect, stated explicitly in the PR).
@@ -67,7 +67,7 @@
     the bug.
   - GREEN: new shared `funnel-routes.ts` (`FUNNEL_ROUTES` + <!-- doc-ref-exempt: the constant lands with PR #4046 on fix/3871-nav-hide-trailing-slash -->
     `isFunnelPath`, strips trailing slashes, root-safe) replaces both
-    `HIDE_ON` copies; exported through the nav barrel. Helper unit tests
+    `HIDE_ON` copies; exported through the nav barrel. Helper unit tests <!-- doc-ref-exempt: the constant this entry removed (#4046) -->
     pin the normalisation (trailing/doubled slashes, sub-paths stay
     visible, prefix lookalikes stay visible).
   - Tests: nav suites green (16 files, 128 tests), `tsc --noEmit` + ESLint
