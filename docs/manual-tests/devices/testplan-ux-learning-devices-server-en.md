@@ -1,7 +1,7 @@
 # Testplan: Learning — Devices, Themes, Server, Avatar, Runner Shell, AI — PRIO 4
 
 - **PRIO**: 4 (internally contains PRIO 5–11 for device-specific and optional sections)
-- **Issues**: #3377, #3806, #3436, #3812, #3840, #1896, #2693, #1765, #1769, #2512, #1569, #1928, #2666, #3760, #3805, #3765, #3782, #1357, #1873, #2266, #2409, #3113, #3807, #3139, #3878, #3802, #3843, #3854, #3858, #2840, #2848, #2862, #2850, #3170, #3169, #3499, #3196, #3224, #2761
+- **Issues**: #3377, #3806, #3436, #3812, #3840, #1896, #2693, #1765, #1769, #2512, #1569, #1928, #2666, #3760, #3805, #3765, #3782, #1357, #1873, #2266, #2409, #3113, #3807, #3139, #3878, #3802, #3843, #3854, #3858, #2840, #2848, #2862, #2850, #3170, #3169, #3499, #3196, #3224, #2761, #2039, #2050, #2061, #2064, #2172, #2173, #2210, #2212, #2367, #2573, #3244, #3803
 - **Status**: open
 - **Last verified**: –
 
@@ -255,6 +255,36 @@
 | TC-0988 | Text and code appear in system font of device (not Roboto); in narrow window no horizontal scrolling, navigation opens via menu. | | | |
 | TC-0999 | Search a word (e.g. "Backup") and open a hit (#3843): address bar shows page without `?h=`, no request contains search terms; hits not highlighted on page anymore. | | | |
 
+### TS-0138 Content loads nothing from other servers (#3803)
+
+> Preparation: import a lesson as `.json` through My content → "Import Lesson" whose `resources` carry an entry of type `youtube` with a `youtube.com/watch?v=` address and whose theory step contains an image `![Skizze](https://example.com/skizze.png)`. Keep the Network tab of the developer tools open.
+
+| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
+|----|----|----|----|----|
+| TC-0989 | Play the lesson to the summary: the video card under "Explore further" ("Vertiefe das Thema") shows a video icon instead of a preview image, and the network shows no request to `img.youtube.com`. A click on the card opens the video on YouTube in a new tab | | | |
+| TC-0990 | Theory step: the image shows as a link with an image icon and the text "Skizze", not as an image; the network shows no request to `example.com` until the link is clicked (new tab). The same holds for an image in an explanation after an exercise and in an AI reply in the session chat | | | |
+| TC-0991 | In the text editor (e.g. Rate this session → note) paste an image from a web page: it is not loaded, the network shows no request to the other server | | | |
+| TC-0992 | Create lesson, hotspot exercise: under "Advanced: use an asset path" enter `https://example.com/karte.png`. Instead of the image and the drawing canvas a link with an image icon and the text "Stimulus image" appears; the network shows no request to `example.com` until the link is clicked. An uploaded image shows the canvas as before | | | |
+| TC-0993 | A set with its own images (a picture-choice exercise with images from `assets/`) shows its images as before | | | |
+| TC-0994 | GitHub Pages version in normal use: the console shows no Content-Security-Policy message, content loads from the repositories, AI replies with your own key arrive, and after a reload without network the app still starts (service worker) | | | |
+
+### TS-0140 LAN sync carries no API keys (#3854)
+
+> Preparation: the desktop app on the local network with a stored Anthropic key; the browser version with a different stored Anthropic key, paired with the desktop app under Settings > Synchronisation. In the browser, keep the developer tools open on the Network tab.
+
+| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
+|----|----|----|----|----|
+| TC-1000 | Press "Sync Now": no request to `/api/sync/push` or `/api/sync/pull` and no response to one contains either key or an `api_key_` field, and no request pushes or asks for the `api_key_backups` table | | | |
+| TC-1001 | After the sync the AI in the browser still answers with the browser's key and the desktop app still with its own; Settings > AI shows each device's own key on both devices | | | |
+| TC-1002 | Change the profile picture on both devices, then sync: the conflict dialog appears, neither version of the entry contains an `api_key_` field, and "Smart Merge (AI)" sends the AI provider no key (Network tab: the request to the provider) | | | |
+
+### TS-0142 The Sync area says what works today (#3858)
+
+| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
+|----|----|----|----|----|
+| TC-1012 | Desktop app (storage mode Server), Settings > Data > Sync: the description of the area ends with "in preparation"; "Generate pairing code" is disabled, above it stands the reason ("Pairing is in preparation: no device can redeem a pairing code yet."), the same text shows as the tooltip of the button; host and port cannot be changed; no QR code appears | | | |
+| TC-1013 | Browser mode (GitHub Pages / Dexie), the same area: the heading "Sync" stays visible, below it reads "Sync is not available yet."; no pointer to the desktop app | | | |
+
 ### TS-0116 PRIO 10: Selective Data Export – Voice Recordings Category (#2840)
 
 | TC | Step | Expected Result | OK | BUG |
@@ -394,6 +424,121 @@
 | TC-0893 | Blitz round (#2888): title "Blitz round: <Set>", countdown ring directly under title runs per task; after "Check" it stops; on a reopened answered step via "Back" it does not run; "Back to lesson" and end of round lead to set overview; a normal repetition shows no ring | | | |
 | TC-0894 | NEW: open page directly (reload address without tasks): title "Repeat errors", "Nothing to repeat - ...", button "Back to dashboard" (previously "Open content browser") | | | |
 | TC-0895 | Check both in browser mode (without server) AND server mode | | | |
+
+### Session A: iPhone (iOS PWA/standalone)
+
+> Prerequisite: #2050 merged, current `develop` deployed (or a preview build).
+
+#### TS-0002 A2. Mobile scroll-to-error (#2039, visual device check before merge)
+
+| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
+|----|----|----|----|----|
+| TC-0008 | Provoke a validation error outside the viewport (long form, error at the top, submit from the bottom). | | | |
+| TC-0009 | Expected: automatic scroll to the first error field, error visible and focused. | | | |
+| TC-0010 | Once in portrait, once with the keyboard shown. | | | |
+
+#### TS-0003 A3. iOS backlog issues
+
+| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
+|----|----|----|----|----|
+| TC-0011 | Work through the open iOS verification points from the tracker in the same session (list from the respective issues, each result as an issue comment). | | | |
+
+#### TS-0004 A3b. Returning-user entry never blanks (#2573)
+
+> Content-load resilience on iOS - the entry flow must never leave a blank content area under an intact header/nav:
+
+| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
+|----|----|----|----|----|
+| TC-0012 | As a RETURNING user (data present) open the app URL fresh (e.g. scan a shared QR code of the app URL). Expected: you land on the Dashboard - never a completely empty content area between the header and the bottom nav. | | | |
+| TC-0013 | While a view loads, a visible loading indicator shows (spinner + "Loading..."), never an empty box. | | | |
+| TC-0014 | Force the failure: put the device offline / throttle so a lazy view cannot load, then open a route. Expected: after a short wait a readable "taking longer than expected" (or "this view could not be loaded") message with a Reload button - not a silent blank screen. | | | |
+
+#### TS-0005 A4. Delete a lesson (#2064, merged) - overlaps with A1
+
+> Per the test plan this feature requires both storage modes plus a backup round-trip including iOS standalone. In substance that is the same flow as A1. Do both in one pass (see also the "Delete a single lesson (#2064)" section further below):
+
+| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
+|----|----|----|----|----|
+| TC-0015 | In "My Content" delete a lesson that has learning progress. | | | |
+| TC-0016 | Check the confirm dialog: does it name the learning progress (learned cards), not just the exercise count? | | | |
+| TC-0017 | After deletion: lesson gone, no orphaned review cards, favorite removed, numbering with a gap as decided. | | | |
+| TC-0018 | Import a backup from BEFORE the deletion: the lesson comes back (a backup is a point in time, as decided). That is expected behaviour, not a bug. | | | |
+| TC-0019 | Both storage modes. | | | |
+
+#### TS-0006 A5. Wizard step reset (#2061, merged) - short, doable on desktop too
+
+| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
+|----|----|----|----|----|
+| TC-0020 | Open a book set, "Edit lesson", navigate to step 2. | | | |
+| TC-0021 | Pick a different chapter in the dropdown: step 2 stays, the new lesson's exercises appear. | | | |
+| TC-0022 | Edge cases: switch to a lesson without exercises, switch backwards. | | | |
+
+#### TS-0007 A6. Reorder lessons (#2172, merged)
+
+> Display order is its own field; moving a lesson changes the sort, never a lesson's identity. iOS-standalone is the trickier case (reordering on a phone).
+
+| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
+|----|----|----|----|----|
+| TC-0023 | In "My Content" expand a multi-lesson (book) set -> "Manage lessons". | | | |
+| TC-0024 | Each lesson shows Up/Down controls. On the first row "Up" is disabled, on the last row "Down" is disabled (no dead clicking). | | | |
+| TC-0025 | Keyboard only: Tab to the Up/Down control, trigger with Space/Enter. The screen reader announces an understandable label ("Move lesson X up") and, after the move, the new position ("X is now at position n of m"). | | | |
+| TC-0026 | The order is saved IMMEDIATELY - there is no separate Save action. Reload the page (or collapse and re-expand the set): the changed order persists. | | | |
+| TC-0027 | Drives the LEARNING sequence (#2212), not just the list: after a move, opening the set starts on the new first lesson, and "next lesson" navigation follows the chosen order - in both storage modes. | | | |
+| TC-0028 | Existing sets: without an explicit move, the current order is shown unchanged (no silent resort). | | | |
+| TC-0029 | Identity untouched: after several moves of a lesson that has learning progress, the progress stays attached, no orphaned review cards, delete still hits the correct lesson. | | | |
+| TC-0030 | Backup round-trip: Export -> wipe storage -> Import brings the chosen order back. | | | |
+| TC-0031 | Both storage modes (API + Dexie). | | | |
+| TC-0032 | iOS standalone (PWA from the home screen): moving via touch and the position feedback work, and the order survives closing and reopening. | | | |
+
+#### TS-0008 A6b. Import order follows the source (#2173, merged)
+
+> After a book/text import the lessons appear in source/chapter order, not alphabetically by title (previously an "Epilogue" landed before chapter 1). The order is written to the SAME overlay store the reorder feature (#2172) uses; filenames/identities stay untouched. The tricky part is provenance: a re-import must NOT overwrite an order the user set by hand.
+
+| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
+|----|----|----|----|----|
+| TC-0033 | Import a book whose chapter titles do NOT sort alphabetically into chapter order (e.g. an "Epilogue" or "Appendix"). After the import, "Manage lessons" shows the chapters in book order, not alphabetically. | | | |
+| TC-0034 | Drives the LEARNING sequence, not just the list: the set opens on the first source lesson and "next lesson" follows the source order - in both storage modes (API + Dexie). | | | |
+| TC-0035 | Identity untouched: learning progress / review cards stay attached (no renumbering of filenames). | | | |
+| TC-0036 | The user wins: move a lesson by hand, then re-import the same book (or update content). The user's order is preserved, NOT silently reset. | | | |
+| TC-0037 | After a re-import following a manual move, NEW lessons land at the end (visible, not interspersed); REMOVED lessons disappear while the rest of the chosen order is preserved. | | | |
+| TC-0038 | Existing sets (imported before #2173) are not auto-resorted; the user straightens them via "Manage lessons" (#2172). | | | |
+| TC-0039 | Backup round-trip: Export -> wipe storage -> Import brings the order back. | | | |
+| TC-0040 | iOS standalone (PWA from the home screen): open a freshly imported book in the installed PWA - the chapters are in book order, and a manual move survives closing and reopening. | | | |
+
+#### TS-0009 A6c. Download order follows the manifest (#2367)
+
+> Downloaded sets (registry / source browser) show their lessons in the order the set manifest declares (metadata.lessons), no longer alphabetically by filename. The tricky case is mixed two- and three-digit prefixes: alphabetically, 100- sorts between 10- and 11-. Applies at both seams: the Dexie download (overlay seed like the import, #2173) and API mode (the backend listing follows the manifest).
+
+| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
+|----|----|----|----|----|
+| TC-0041 | Download a set with mixed prefixes (e.g. alc-psychology psych-intro, 01- through 112-). "Manage lessons" shows the lessons in manifest order: 99- before 100-. | | | |
+| TC-0042 | Drives the LEARNING sequence: the set opens on the first lesson per the manifest and "next lesson" follows the manifest order - in both storage modes (API + Dexie). | | | |
+| TC-0043 | The user wins: move a lesson by hand, then re-download / update the set. The user's order is preserved. | | | |
+| TC-0044 | Sets without metadata.lessons in the manifest behave unchanged (alphabetical order, no silent resorting). | | | |
+
+#### TS-0126 A6d. ZIP import keeps the language pair (#3244)
+
+> A set ZIP whose manifest carries `target_language`/`source_language` used to arrive as en->en; an export followed by a re-import reset the source language to en.
+
+| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
+|----|----|----|----|----|
+| TC-0896 | In "My Content" export a set whose source language is German (e.g. fr-a1 from the German tree) as a ZIP ("Save as file") and import it again under "Import". The imported set shows French as the target and German as the source language, and the card speech output speaks French. | | | |
+| TC-0897 | An older set ZIP whose manifest carries only `language` still imports with that target language and English as the source. | | | |
+| TC-0898 | Both storage modes (API + Dexie). | | | |
+
+#### TS-0010 A7. Edit belongs to the lesson, not the set (#2210)
+
+> Edit belongs to the lesson, not the set. The set-level button used to guess which lesson was meant and always opened the first. Three similar per-row buttons (Play/Edit/Delete) need distinct, title-bearing labels. iOS standalone is the trickier case (three plus Up/Down per row on a phone).
+
+| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
+|----|----|----|----|----|
+| TC-0045 | In "My Content" expand a multi-lesson (book) set -> "Manage lessons". Each lesson now shows Play, Edit and Delete (in addition to Up/Down). | | | |
+| TC-0046 | A set with SEVERAL lessons no longer has a set-level Edit button (it would only guess). | | | |
+| TC-0047 | A set with ONE lesson keeps the set-level Edit button (unambiguous = that one lesson). | | | |
+| TC-0048 | Editing the SECOND or third lesson opens exactly THAT lesson in the editor (not the first). After a reorder, Edit still hits the correct lesson (identity, not position). | | | |
+| TC-0049 | Keyboard only: Tab to Play/Edit/Delete, trigger with Space/Enter. The screen reader announces a distinct label per button with the lesson title ("Edit lesson X"), not three identical-sounding buttons. | | | |
+| TC-0050 | Both storage modes (API + Dexie). | | | |
+| TC-0051 | iOS standalone (PWA from the home screen): every per-row button is reliably tappable without mis-taps; Edit opens the correct lesson. | | | |
 
 ## 4. Reporting Results
 

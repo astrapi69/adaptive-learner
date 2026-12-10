@@ -1,7 +1,7 @@
 # Testplan: Learning — Settings, Navigation, Summary, Create-Lesson — PRIO 4
 
 - **PRIO**: 4
-- **Issues**: #2956, #2959, #2962, #3122, #2961, #2479, #2757, #2496, #3125, #2125, #2654, #2655, #2656, #3356, #3839, #1672, #1681, #1685, #2755, #1745, #2510, #2522, #2992, #1946, #2036, #1927, #1949, #2353, #2355, #2356, #1740, #2519, #1919, #1967, #1970, #1971, #2061, #1989, #1860, #1741, #1721, #1730, #1716, #1929, #1724, #2384, #1674, #1756, #1852, #1887, #2817, #1895, #2508, #1911, #2095, #2817, #3002, #3012, #3007, #3006, #2904, #3001, #3081, #2985, #3092, #3339, #3355, #1888, #2992, #3387, #3389, #2511, #3072, #1763, #1764, #1644, #3075, #3364, #3361, #3365, #1921, #1635, #1649, #1727, #2037, #1808, #1824, #2782, #3060
+- **Issues**: #2956, #2959, #2962, #3122, #2961, #2479, #2757, #2496, #3125, #2125, #2654, #2655, #2656, #3356, #3839, #1672, #1681, #1685, #2755, #1745, #2510, #2522, #2992, #1946, #2036, #1927, #1949, #2353, #2355, #2356, #1740, #2519, #1919, #1967, #1970, #1971, #2061, #1989, #1860, #1741, #1721, #1730, #1716, #1929, #1724, #2384, #1674, #1756, #1852, #1887, #2817, #1895, #2508, #1911, #2095, #2817, #3002, #3012, #3007, #3006, #2904, #3001, #3081, #2985, #3092, #3339, #3355, #1888, #2992, #3387, #3389, #2511, #3072, #1763, #1764, #1644, #3075, #3364, #3361, #3365, #1921, #1635, #1649, #1727, #2037, #1808, #1824, #2782, #3060, #3425, #3426, #3431, #4023
 - **Status**: open
 - **Last verified**: –
 
@@ -221,6 +221,32 @@
 | TC-1010 | Press "Share": GitHub opens file editor at correct path, title and description prefilled, editor content field EMPTY; address bar contains `filename`, `message` and `description`, but no `value` and no lesson text | | | |
 | TC-1011 | Same action downloads lesson file; wizard shows instruction for pasting file content and button "Copy PR description" | | | |
 
+### TS-0129 Progress report as Markdown/PDF in the UI language (#3426)
+
+| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
+|----|----|----|----|----|
+| TC-0938 | UI language French (or Japanese), Settings > Data > Export, download the progress report as Markdown: title, sections and table headers are in French (e.g. "Progression", "Projets"), not English | | | |
+| TC-0939 | Same with the session detail and PDF (print dialog): roles, rating and step evaluations in the UI language | | | |
+| TC-0940 | UI language German: the step names in the report match the app's (e.g. "Eingabe" instead of "Input") | | | |
+
+### TS-0130 Translated control and screen-reader texts (#3425)
+
+| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
+|----|----|----|----|----|
+| TC-0941 | Lesson with a free-text exercise, type a wrong answer on purpose (leave out one word, swap another), screen reader on (VoiceOver / NVDA / TalkBack): the answer diff reads "Missing: <word>" and "You wrote <word>, expected <word>" in the UI language (German: "Fehlt:", "Geschrieben: ..., erwartet: ..."); visually the diff looks unchanged | | | |
+| TC-0942 | Create lesson > Cards: the empty fields show "Word or phrase" and "Meaning" instead of "Bonjour" / "Guten Tag" | | | |
+| TC-0943 | Anki page, edit a card: the type select offers "Basic" and "Cloze" (German: "Einfach", "Lückentext") | | | |
+| TC-0944 | Learning path and the dashboard "Continue" card: the screen reader reads the stars as "2 of 3 stars" instead of "2/3" | | | |
+| TC-0945 | Share wizard and "Share as repository": the screen reader names the X button "Close" in the UI language (German: "Schließen") | | | |
+
+### TS-0131 Page title in the browser tab (#3431)
+
+| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
+|----|----|----|----|----|
+| TC-0946 | Click through Dashboard, Learning Path, Content, Settings and a lesson: the tab title reads "<page name> - Adaptive Learner" each time (e.g. "Settings - Adaptive Learner", "Lesson - Adaptive Learner"); the landing page shows only "Adaptive Learner" | | | |
+| TC-0947 | Settings > General, UI language to German: the tab title switches to "Einstellungen - Adaptive Learner" without a reload | | | |
+| TC-0948 | Browser history (long-press the back button): the entries carry different page names instead of one identical title | | | |
+
 ### TS-0053 Import/Export of Lessons/Sets (#1672 / #1681 / #1685 rating)
 
 | TC | Step | Expected Result | OK | BUG |
@@ -293,7 +319,7 @@
 | TC-0439 | Suggest empty fields via AI after conversion (EXP-050 Stage 4, #2511) | After a conversion (stage 3) fill empty target field via AI. Button appears **only while field empty** (at multiple choice: while fewer than three wrong options present). - **Multiple choice → "Suggest wrong answers via AI":** correct answer untouched; AI adds missing wrong options. Already typed options and correct answer **never overwritten**. Suggestions equal to answer, too short or duplicates discarded ("rather one less"); if nothing remains, hint to add wrong answer manually. - **Cloze → "Suggest sentence via AI":** only if sentence still bare placeholder `___` → AI delivers example sentence where answer appears as `___`. Afterwards button gone. - **Reading comprehension → "Suggest reading text via AI":** only at empty passage and at least one question → AI writes reading text for questions. - **Without own AI key (BYOK):** button grayed but tappable; tap/focus shows hint with link to **AI settings** and triggers **no** AI request. - Under each button hint that they are AI drafts to check/adapt before saving. (Visual check: desktop + mobile.) | | |
 | TC-0440 | Annotate token roles (#3072) | Step 2, create a card (e.g. front "der Hund in dem Garten", back "the dog in the garden"), then on line "Edit" open. Under image field stands "Token roles (optional)". Check in sequence: (a) Type a word NOT exactly on front (e.g. "Katze") → "Add" stays gray and below appears message word does not occur like that. Same for wrong case ("der" instead of "Der", if front starts capital). (b) Type word exactly like front, choose role in dropdown, "Add" → line appears with word and role name. (c) Same word again → message it is already annotated. (d) Dropdown offers EXACTLY seven roles (Article, Noun, Verb, Adjective, Preposition, Gender marker, Tense marker) and no free text field. (e) Save, reopen card for edit → annotations still there. (f) Phone width (under 769 px, #3087): input line stacked (word field full width, dropdown full width, "Add" below), nothing sticks out of card; from tablet width stays one line and word field fills remaining space | | |
 | TC-0441 | Suggest roles (#3072) | In same line click "Suggest roles". For German front with articles/prepositions list fills (at "der Hund in dem Garten": der = Article, in = Preposition, dem = Article). Nouns and verbs NOT suggested, intentional. For front without such words (e.g. "Hund läuft") instead hint no word recognized, list remains empty. Under list hint suggestions are guessed and every line must be checked. | | |
-| TC-0442 | New lesson with colliding set ID (#4023) | My Content → "Create new lesson": choose a title whose title-derived set ID already belongs to an own set (e.g. two non-Latin titles that used to yield the same ID) → "Save locally". Expectation: a fresh, non-colliding ID is assigned (e.g. "...-copy"); the existing set is NOT replaced and stays unchanged. Applies to both storage modes (API + Dexie). | | |
+| TC-1017 | New lesson with colliding set ID (#4023) | My Content → "Create new lesson": choose a title whose title-derived set ID already belongs to an own set (e.g. two non-Latin titles that used to yield the same ID) → "Save locally". Expectation: a fresh, non-colliding ID is assigned (e.g. "...-copy"); the existing set is NOT replaced and stays unchanged. Applies to both storage modes (API + Dexie). | | |
 
 ### TS-0055 Card Image Upload (#1763 / #1764) [E2E: `card-image-upload.spec.ts`]
 

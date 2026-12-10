@@ -1,7 +1,7 @@
 # Testplan: Lernen — Geräte, Themes, Server, Avatar, Runner-Hülle, AI — PRIO 4
 
 - **PRIO**: 4 (enthält intern PRIO 5–11 für Geräte-spezifische und optionale Abschnitte)
-- **Issues**: #3377, #3806, #3436, #3812, #3840, #1896, #2693, #1765, #1769, #2512, #2320-#2324, #1569, #1928, #2666, #3760, #3805, #3765, #3782, #1357, #1873, #2266, #2409, #3113, #3807, #3139, #3878, #3802, #3843, #3854, #3858, #2840, #2848, #2862, #2850, #3170, #3169, #3499, #3196, #3224, #2761
+- **Issues**: #3377, #3806, #3436, #3812, #3840, #1896, #2693, #1765, #1769, #2512, #2320-#2324, #1569, #1928, #2666, #3760, #3805, #3765, #3782, #1357, #1873, #2266, #2409, #3113, #3807, #3139, #3878, #3802, #3843, #3854, #3858, #2840, #2848, #2862, #2850, #3170, #3169, #3499, #3196, #3224, #2761, #2039, #2050, #2061, #2064, #2172, #2173, #2210, #2212, #2367, #2573, #3244, #3803
 - **Stand**: offen
 - **Zuletzt geprüft**: –
 
@@ -267,6 +267,36 @@
 | TC-0988 | Text und Code erscheinen in der Systemschrift des Geräts (nicht Roboto); in einem schmalen Fenster kein horizontales Scrollen, die Navigation öffnet sich über das Menü. | | | |
 | TC-0999 | Ein Wort suchen (z. B. „Backup") und einen Treffer öffnen (#3843): die Adresszeile zeigt die Seite ohne `?h=`, keine Anfrage enthält die Suchbegriffe; die Treffer sind auf der Seite nicht mehr hervorgehoben. | | | |
 
+### TS-0138 Inhalte laden nichts von fremden Servern (#3803)
+
+> Vorbereitung: eine Lektion als `.json` über Meine Inhalte → "Lektion importieren" einspielen, deren `resources` einen Eintrag vom Typ `youtube` mit einer `youtube.com/watch?v=`-Adresse tragen und deren Theorie-Schritt ein Bild `![Skizze](https://example.com/skizze.png)` enthält. In den Entwicklerwerkzeugen den Netzwerk-Reiter offen lassen.
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
+|----|----|----|----|----|
+| TC-0989 | Lektion bis zur Zusammenfassung spielen: die Video-Karte unter "Vertiefe das Thema" zeigt ein Video-Symbol statt eines Vorschaubilds, und das Netzwerk zeigt keine Anfrage an `img.youtube.com`. Ein Klick auf die Karte öffnet das Video auf YouTube in einem neuen Tab | | | |
+| TC-0990 | Theorie-Schritt: das Bild erscheint als Link mit Bild-Symbol und dem Text "Skizze", nicht als Bild; das Netzwerk zeigt keine Anfrage an `example.com`, bis der Link angeklickt wird (neuer Tab). Dasselbe gilt für ein Bild in einer Erklärung nach einer Übung und in einer KI-Antwort im Sitzungs-Chat | | | |
+| TC-0991 | Im Texteditor (z. B. Sitzung bewerten → Notiz) ein Bild von einer Webseite hineinkopieren: es wird nicht geladen, das Netzwerk zeigt keine Anfrage an den fremden Server | | | |
+| TC-0992 | Lektion erstellen, Hotspot-Übung: unter "Erweitert: Asset-Pfad verwenden" die Adresse `https://example.com/karte.png` eintragen. Statt des Bildes und der Zeichenfläche erscheint ein Link mit Bild-Symbol und dem Text "Stimulus-Bild"; das Netzwerk zeigt keine Anfrage an `example.com`, bis der Link angeklickt wird. Ein hochgeladenes Bild zeigt die Zeichenfläche wie bisher | | | |
+| TC-0993 | Ein Set mit eigenen Bildern (Bildauswahl-Übung mit Bildern aus `assets/`) zeigt seine Bilder wie bisher | | | |
+| TC-0994 | GitHub-Pages-Version im normalen Gebrauch: die Konsole zeigt keine Content-Security-Policy-Meldung, Inhalte laden aus den Repositories, KI-Antworten mit eigenem Schlüssel kommen an, und nach einem Neuladen ohne Netz startet die App weiterhin (Service Worker) | | | |
+
+### TS-0140 LAN-Synchronisation trägt keine API-Schlüssel (#3854)
+
+> Vorbereitung: Desktop-App im lokalen Netz mit einem gespeicherten Anthropic-Schlüssel; Browser-Version mit einem anderen gespeicherten Anthropic-Schlüssel, über Einstellungen > Synchronisation mit der Desktop-App gekoppelt. Im Browser die Entwicklerwerkzeuge mit dem Netzwerk-Reiter offen.
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
+|----|----|----|----|----|
+| TC-1000 | "Jetzt synchronisieren" drücken: keine Anfrage an `/api/sync/push` oder `/api/sync/pull` und keine Antwort darauf enthält einen der beiden Schlüssel oder ein Feld `api_key_`, und keine Anfrage pusht die Tabelle `api_key_backups` oder fragt sie an | | | |
+| TC-1001 | Nach dem Sync antwortet die KI im Browser weiterhin mit dem Browser-Schlüssel und in der Desktop-App weiterhin mit deren Schlüssel; Einstellungen > KI zeigt auf beiden Geräten den eigenen Schlüssel | | | |
+| TC-1002 | Auf beiden Geräten das Profilbild ändern, dann synchronisieren: der Konfliktdialog erscheint, beide Fassungen des Eintrags enthalten kein Feld `api_key_`, und "Intelligentes Zusammenführen (KI)" schickt dem KI-Anbieter keinen Schlüssel (Netzwerk-Reiter: Anfrage an den Anbieter) | | | |
+
+### TS-0142 Der Sync-Bereich sagt, was heute geht (#3858)
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
+|----|----|----|----|----|
+| TC-1012 | Desktop-App (Speichermodus Server), Einstellungen > Daten > Synchronisation: die Beschreibung des Bereichs endet auf "in Vorbereitung"; "Kopplungscode erzeugen" ist deaktiviert, darüber steht der Grund ("Die Kopplung ist in Vorbereitung: Noch kann kein Gerät einen Kopplungscode einlösen."), derselbe Text erscheint als Tooltip des Knopfs; Host und Port lassen sich nicht ändern; es erscheint kein QR-Code | | | |
+| TC-1013 | Browser-Modus (GitHub Pages / Dexie), derselbe Bereich: die Überschrift "Sync" bleibt sichtbar, darunter steht "Sync ist noch nicht verfügbar."; kein Verweis auf die Desktop-App | | | |
+
 ### TS-0116 PRIO 10: Selektiver Datenexport - Sprachaufnahmen-Kategorie (#2840)
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
@@ -406,6 +436,121 @@
 | TC-0893 | Blitzrunde (#2888): Titel „Blitzrunde: <Set>", der Countdown-Ring steht direkt unter dem Titel und läuft pro Aufgabe; nach „Prüfen" hält er an; auf einem über „Zurück" wieder geöffneten, beantworteten Schritt läuft er nicht; „Zurück zur Lektion" und das Ende der Runde führen zur Set-Übersicht; eine gewöhnliche Wiederholung zeigt keinen Ring | | | |
 | TC-0894 | NEU: die Seite direkt aufrufen (Adresse neu laden, ohne Aufgaben): Titel „Fehler wiederholen", „Nichts zu wiederholen - ...", Knopf „Zurück zum Dashboard" (bisher „Inhalts-Browser öffnen") | | | |
 | TC-0895 | Beides im Browser-Modus (ohne Server) UND im Server-Modus prüfen | | | |
+
+### Session A: iPhone (iOS PWA/Standalone)
+
+> Voraussetzung: #2050 gemerged, aktueller develop-Stand deployed (bzw. Preview).
+
+#### TS-0002 A2. Mobile Scroll-to-Error (#2039, Visual-Device-Check vor Merge)
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
+|----|----|----|----|----|
+| TC-0008 | Formular mit Validierungsfehler ausserhalb des Viewports provozieren (langes Formular, Fehler oben, Abschicken von unten). | | | |
+| TC-0009 | Erwartet: automatischer Scroll zum ersten Fehlerfeld, Fehler sichtbar und fokussiert. | | | |
+| TC-0010 | Einmal Hochformat, einmal mit eingeblendeter Tastatur. | | | |
+
+#### TS-0003 A3. Rueckstands-Issues iOS
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
+|----|----|----|----|----|
+| TC-0011 | Die offenen iOS-Verifikationspunkte aus dem Tracker in derselben Session abarbeiten (Liste aus den jeweiligen Issues, jeweils Ergebnis als Issue-Kommentar). | | | |
+
+#### TS-0004 A3b. Einstieg für Wiederkehrer bleibt nie leer (#2573)
+
+> Robustheit beim Nachladen auf iOS - der Einstieg darf nie einen leeren Inhaltsbereich unter intakter Kopf-/Navigationsleiste hinterlassen:
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
+|----|----|----|----|----|
+| TC-0012 | Als WIEDERKEHRENDER Nutzer (Daten vorhanden) die App-URL frisch öffnen (z. B. einen geteilten QR-Code der App-URL scannen). Erwartet: du landest auf dem Dashboard - nie ein komplett leerer Inhaltsbereich zwischen Kopfzeile und unterer Navigationsleiste. | | | |
+| TC-0013 | Während eine Ansicht lädt, erscheint eine sichtbare Ladeanzeige (Spinner + „Lädt ..."), nie ein leerer Kasten. | | | |
+| TC-0014 | Fehlerfall erzwingen: Gerät offline / drosseln, sodass eine Lazy-Ansicht nicht laden kann, dann eine Route öffnen. Erwartet: nach kurzer Wartezeit eine lesbare Meldung („Das dauert länger als erwartet." bzw. „Diese Ansicht ließ sich nicht laden.") mit „Neu laden"-Knopf - kein stiller Leerbildschirm. | | | |
+
+#### TS-0005 A4. Lektion löschen (#2064, gemerged) - überschneidet sich mit A1
+
+> Dieses Feature verlangt laut Testplan beide Speichermodi plus Backup-Round-Trip inklusive iOS-Standalone. Das ist in der Substanz derselbe Ablauf wie A1. Beides in einem Durchgang erledigen (siehe auch den Abschnitt "Einzelne Lektion löschen (#2064)" weiter unten):
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
+|----|----|----|----|----|
+| TC-0015 | In "Meine Inhalte" eine Lektion mit vorhandenem Lernfortschritt löschen. | | | |
+| TC-0016 | Bestätigungsdialog prüfen: Nennt er den Lernfortschritt (gelernte Karten), nicht nur die Uebungszahl? | | | |
+| TC-0017 | Nach dem Löschen: Lektion weg, keine verwaisten Karten in der Wiederholung, Favorit entfernt, Nummerierung mit Luecke wie entschieden. | | | |
+| TC-0018 | Backup von VOR dem Löschen importieren: Lektion kommt zurück (Backup ist ein Zeitpunkt, so entschieden). Das ist erwartetes Verhalten, kein Fehler. | | | |
+| TC-0019 | Beide Speichermodi. | | | |
+
+#### TS-0006 A5. Wizard-Schritt-Reset (#2061, gemerged) - kurz, auch am Desktop möglich
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
+|----|----|----|----|----|
+| TC-0020 | Buch-Set öffnen, "Lektion bearbeiten", zu Schritt 2 navigieren. | | | |
+| TC-0021 | Im Dropdown ein anderes Kapitel wählen: Schritt 2 bleibt, Übungen der neuen Lektion erscheinen. | | | |
+| TC-0022 | Randfälle: Wechsel zu einer Lektion ohne Übungen, Rückwärtswechsel. | | | |
+
+#### TS-0007 A6. Lektionsreihenfolge verschieben (#2172, gemerged)
+
+> Die Anzeigereihenfolge ist ein eigenes Feld; Verschieben ändert die Sortierung, nie die Identität einer Lektion. iOS-Standalone ist der heiklere Fall (Verschieben auf dem Telefon).
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
+|----|----|----|----|----|
+| TC-0023 | In "Meine Inhalte" ein mehrlektionales (Buch-)Set aufklappen -> "Lektionen verwalten". | | | |
+| TC-0024 | Je Lektion sind Auf/Ab-Bedienelemente sichtbar. Beim ersten Eintrag ist "Auf" deaktiviert, beim letzten "Ab" deaktiviert (kein wirkungsloses Klicken). | | | |
+| TC-0025 | Nur mit der Tastatur bedienbar: mit Tab zum Auf/Ab-Element, mit Leertaste/Enter auslösen. Der Screenreader liest eine verstaendliche Bezeichnung ("Lektion X nach oben verschieben") und nach dem Verschieben die neue Position ("X ist jetzt an Position n von m"). | | | |
+| TC-0026 | Reihenfolge ist SOFORT gespeichert - keine gesonderte Speichern-Aktion. Seite neu laden (oder Set zu- und wieder aufklappen): die geänderte Reihenfolge bleibt. | | | |
+| TC-0027 | Wirkt auf die LERNFOLGE (#2212), nicht nur die Liste: nach dem Verschieben öffnet das Set mit der neuen ersten Lektion, und die Weiter-Navigation ("nächste Lektion") folgt der gewählten Reihenfolge - in beiden Speichermodi. | | | |
+| TC-0028 | Bestehende Sets: ohne eigenes Verschieben zeigt sich die bisherige Reihenfolge unverändert (kein stilles Umsortieren). | | | |
+| TC-0029 | Identität unberührt: nach mehreren Verschiebungen einer Lektion mit vorhandenem Lernfortschritt bleibt der Fortschritt zugeordnet, keine verwaisten Wiederholungskarten, Löschen trifft weiter die richtige Lektion. | | | |
+| TC-0030 | Backup-Round-Trip: Export -> Speicher leeren -> Import bringt die gewählte Reihenfolge zurück. | | | |
+| TC-0031 | Beide Speichermodi (API + Dexie). | | | |
+| TC-0032 | iOS-Standalone (PWA vom Home-Bildschirm): Verschieben per Touch und die Positions-Rückmeldung funktionieren, Reihenfolge bleibt nach dem Schliessen und Wiederoeffnen. | | | |
+
+#### TS-0008 A6b. Importreihenfolge folgt der Quelle (#2173, gemerged)
+
+> Nach einem Buch-/Text-Import stehen die Lektionen in Quell-/Kapitelreihenfolge, nicht alphabetisch nach Titel (früher: Epilog vor Kapitel 1). Die Reihenfolge wird beim Import in denselben Overlay-Speicher wie das Verschieben (#2172) geschrieben; Dateinamen/Identitäten bleiben unberührt. Der heikle Fall ist die Herkunft: eine eigene Verschiebung des Nutzers darf ein erneuter Import NICHT überschreiben.
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
+|----|----|----|----|----|
+| TC-0033 | Ein Buch mit Kapiteln importieren, deren Titel alphabetisch NICHT der Kapitelfolge entsprechen (z. B. ein "Epilog" oder "Anhang"). Nach dem Import zeigt "Lektionen verwalten" die Kapitel in Buchreihenfolge, nicht alphabetisch. | | | |
+| TC-0034 | Wirkt auf die LERNFOLGE, nicht nur die Liste: das Set öffnet mit der ersten Quell-Lektion, die Weiter-Navigation folgt der Quellreihenfolge - in beiden Speichermodi (API + Dexie). | | | |
+| TC-0035 | Identität unberührt: Lernfortschritt/Wiederholungskarten bleiben zugeordnet (keine Umnummerierung der Dateinamen). | | | |
+| TC-0036 | Nutzer gewinnt: eine Lektion von Hand verschieben, dann dasselbe Buch erneut importieren (bzw. Inhalt aktualisieren). Die eigene Reihenfolge bleibt erhalten, wird NICHT still zurückgesetzt. | | | |
+| TC-0037 | Neue Lektionen bei erneutem Import nach eigenem Verschieben landen am Ende (sichtbar, nicht eingestreut); entfernte Lektionen verschwinden, die übrige gewählte Reihenfolge bleibt. | | | |
+| TC-0038 | Bestehende (vor #2173 importierte) Sets werden nicht automatisch umsortiert; der Nutzer zieht sie über "Lektionen verwalten" (#2172) gerade. | | | |
+| TC-0039 | Backup-Round-Trip: Export -> Speicher leeren -> Import bringt die Reihenfolge zurück. | | | |
+| TC-0040 | iOS-Standalone (PWA vom Home-Bildschirm): frisch importiertes Buch in der installierten PWA öffnen - die Kapitel stehen in Buchreihenfolge, und eine eigene Verschiebung überlebt ein Schliessen und Wiederoeffnen. | | | |
+
+#### TS-0009 A6c. Downloadreihenfolge folgt dem Manifest (#2367)
+
+> Heruntergeladene Sets (Registry/Quellen-Browser) zeigen die Lektionen in der im Set-Manifest deklarierten Reihenfolge (metadata.lessons), nicht mehr alphabetisch nach Dateinamen. Der heikle Fall sind gemischte zwei- und dreistellige Präfixe: alphabetisch sortiert 100- zwischen 10- und 11-. Gilt an beiden Nähten: Dexie-Download (Overlay-Seed wie beim Import, #2173) und API-Modus (Backend-Listung folgt dem Manifest).
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
+|----|----|----|----|----|
+| TC-0041 | Ein Set mit gemischten Präfixen herunterladen (z. B. alc-psychology psych-intro, 01- bis 112-). "Lektionen verwalten" zeigt die Lektionen in Manifestreihenfolge: 99- vor 100-. | | | |
+| TC-0042 | Wirkt auf die LERNFOLGE: das Set öffnet mit der ersten Lektion laut Manifest, "nächste Lektion" folgt der Manifestfolge - in beiden Speichermodi (API + Dexie). | | | |
+| TC-0043 | Nutzer gewinnt: eine Lektion von Hand verschieben, dann das Set erneut herunterladen / aktualisieren. Die eigene Reihenfolge bleibt. | | | |
+| TC-0044 | Sets ohne metadata.lessons im Manifest verhalten sich unverändert (alphabetische Reihenfolge, kein stilles Umsortieren). | | | |
+
+#### TS-0126 A6d. ZIP-Import behält das Sprachpaar (#3244)
+
+> Ein Set-ZIP, dessen Manifest `target_language`/`source_language` trägt, kam vorher als en->en an; ein Export und erneuter Import setzte die Ausgangssprache auf en zurück.
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
+|----|----|----|----|----|
+| TC-0896 | In "Meine Inhalte" ein Set mit Ausgangssprache Deutsch (z. B. fr-a1 aus dem Deutsch-Baum) als ZIP exportieren ("Als Datei speichern") und unter "Importieren" wieder importieren. Das importierte Set zeigt Französisch als Zielsprache und Deutsch als Ausgangssprache, und die Sprachausgabe der Karten spricht Französisch. | | | |
+| TC-0897 | Ein älteres Set-ZIP, dessen Manifest nur `language` trägt, importiert weiter mit dieser Zielsprache und Englisch als Ausgangssprache. | | | |
+| TC-0898 | Beide Speichermodi (API + Dexie). | | | |
+
+#### TS-0010 A7. Bearbeiten je Lektion, nicht je Set (#2210)
+
+> Bearbeiten gehört an die Lektion, nicht an das Set. Der Set-Knopf riet früher, welche Lektion gemeint ist, und öffnete immer die erste. Drei gleichartige Zeilen-Knöpfe (Abspielen/Bearbeiten/Löschen) brauchen unterscheidbare, titelbezogene Bezeichnungen. iOS-Standalone ist der heiklere Fall (drei plus Auf/Ab je Zeile auf dem Telefon).
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
+|----|----|----|----|----|
+| TC-0045 | In "Meine Inhalte" ein mehrlektionales (Buch-)Set aufklappen -> "Lektionen verwalten". Je Lektion sind jetzt Abspielen, Bearbeiten und Löschen sichtbar (zusätzlich zu Auf/Ab). | | | |
+| TC-0046 | Bei einem Set mit MEHREREN Lektionen gibt es KEINEN Bearbeiten-Knopf mehr auf Set-Ebene (er würde nur raten). | | | |
+| TC-0047 | Bei einem Set mit EINER Lektion bleibt der Bearbeiten-Knopf auf Set-Ebene (eindeutig = diese eine Lektion). | | | |
+| TC-0048 | Bearbeiten der ZWEITEN oder dritten Lektion öffnet genau DIESE Lektion im Editor (nicht die erste). Nach dem Verschieben trifft Bearbeiten weiterhin die richtige Lektion (Identität, nicht Position). | | | |
+| TC-0049 | Nur mit der Tastatur bedienbar: mit Tab zu Abspielen/Bearbeiten/Löschen, mit Leertaste/Enter auslösen. Der Screenreader liest je Knopf eine unterscheidbare Bezeichnung mit Lektionstitel ("Lektion X bearbeiten"), keine drei gleich klingenden Knöpfe. | | | |
+| TC-0050 | Beide Speichermodi (API + Dexie). | | | |
+| TC-0051 | iOS-Standalone (PWA vom Home-Bildschirm): alle Zeilen-Knöpfe sind mit dem Finger sicher und ohne Fehlgriff bedienbar; Bearbeiten öffnet die richtige Lektion. | | | |
 
 ## 4. Ergebnisse melden
 
