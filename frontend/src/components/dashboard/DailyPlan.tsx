@@ -8,15 +8,27 @@
  * ``estimated_minutes`` is present on 100% of lessons, but a single
  * whole lesson exceeds a 10-15 minute budget in most of the corpus).
  *
+ * Off by default (#3852): the card renders only when the learner turned
+ * the daily plan on in Settings > Learning; off keeps free learning. Its
+ * "Start today’s unit" link opens a paused lesson that fits first,
+ * otherwise the first planned item (nextPlanItem).
+ *
  * Storage-mode-agnostic: every read routes through getStorage().
  */
 
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 
+import { Button } from "@/components/ui/button";
 import { DashboardCard, DashboardCardTitle } from "@/shared/layout";
 import { useI18n } from "../../hooks/ui/useI18n";
 import { readGamificationPrefs } from "../../lib/gamification/gamificationPref";
-import { packDailyPlan, type DailyPlan } from "../../lib/daily-plan/daily-plan";
+import {
+  nextPlanItem,
+  packDailyPlan,
+  type DailyPlan,
+  type DailyPlanCandidate,
+} from "../../lib/daily-plan/daily-plan";
 import { loadReviewQueue } from "../../lib/review/review-queue";
 import { resolveLessonTitle, lessonRoute } from "../../lib/content/browse/continue-learning";
 import { getStorage } from "../../storage";
@@ -33,14 +45,8 @@ async function lessonCandidates(
   rows: LessonProgress[],
   storage: Awaited<ReturnType<typeof getStorage>>,
   lessonFallback: string,
-): Promise<{ id: string; title: string; estimatedMinutes: number; kind: "lesson"; route: string }[]> {
-  const out: {
-    id: string;
-    title: string;
-    estimatedMinutes: number;
-    kind: "lesson";
-    route: string;
-  }[] = [];
+): Promise<DailyPlanCandidate[]> {
+  const out: DailyPlanCandidate[] = [];
 
   for (const row of rows) {
     const lesson = await storage.contentLoader
@@ -53,6 +59,7 @@ async function lessonCandidates(
       estimatedMinutes: lesson.estimated_minutes,
       kind: "lesson",
       route: lessonRoute(row.source, row.set_id, row.lesson_filename),
+      paused: row.status === "paused",
     });
   }
   return out;
@@ -60,6 +67,7 @@ async function lessonCandidates(
 
 export default function DailyPlan({ userId }: DailyPlanProps) {
   const { t } = useI18n();
+  const [enabled] = useState(() => readGamificationPrefs().dailyPlanEnabled);
   const [plan, setPlan] = useState<DailyPlan | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -79,7 +87,7 @@ export default function DailyPlan({ userId }: DailyPlanProps) {
   }
 
   useEffect(() => {
-    if (!userId) {
+    if (!enabled || !userId) {
       setLoading(false);
       setPlan(null);
       return;
@@ -127,7 +135,7 @@ export default function DailyPlan({ userId }: DailyPlanProps) {
     return () => {
       cancelled = true;
     };
-  }, [userId, lessonFallback]);
+  }, [enabled, userId, lessonFallback]);
 
   if (loading) return null;
   if (!plan) return null;
@@ -139,6 +147,7 @@ export default function DailyPlan({ userId }: DailyPlanProps) {
     plan.budgetMinutes > 0
       ? Math.round(((plan.spentMinutes + plan.packedMinutes) / plan.budgetMinutes) * 100)
       : 0;
+  const next = nextPlanItem(plan);
 
   return (
     <DashboardCard data-testid="daily-plan-card">
@@ -151,6 +160,14 @@ export default function DailyPlan({ userId }: DailyPlanProps) {
           .replace("{budget}", String(plan.budgetMinutes))}
         {` (${pct}%)`}
       </div>
+
+      {next && (
+        <Button asChild className="mb-3 w-full sm:w-auto">
+          <Link to={next.route} data-testid="daily-plan-start">
+            {t("dashboard.daily_plan.start", "Start today's unit")}
+          </Link>
+        </Button>
+      )}
 
       {plan.packed.length > 0 && (
         <section className="mb-3">
