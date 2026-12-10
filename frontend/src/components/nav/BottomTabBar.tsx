@@ -28,14 +28,13 @@ import { NavLink, useLocation } from "react-router";
 import { MoreHorizontal, X, type LucideIcon } from "lucide-react";
 
 import NavGroup from "./NavGroup";
+import { isFunnelPath } from "./funnel-routes";
 import { HELP_TARGET, navTarget } from "./nav-targets";
 import { useHelp } from "../../contexts/HelpContext";
 import { helpKeyForPath } from "../../lib/help/help-routes";
 import { useI18n } from "../../hooks/ui/useI18n";
 import { useIsLessonActive } from "../../hooks/lesson/session/useIsLessonActive";
 import { useNavPosition } from "../../hooks/settings/useNavPosition";
-
-const HIDE_ON: readonly string[] = ["/", "/onboarding", "/assessment"];
 
 interface TabDef {
   to: string;
@@ -61,8 +60,10 @@ export default function BottomTabBar() {
   // Interface (top is the default, matching the #1512 decision). The
   // hamburger drawer stays available in both positions.
   const navPosition = useNavPosition();
+  // #3871 — isFunnelPath normalises the Pages trailing-slash redirect, so a
+  // direct link to /onboarding/ hides the bar like the in-app path does.
   const hidden =
-    navPosition !== "bottom" || HIDE_ON.includes(pathname) || lessonActive;
+    navPosition !== "bottom" || isFunnelPath(pathname) || lessonActive;
 
   // Reserve scroll space for the fixed bar while it is shown.
   useEffect(() => {

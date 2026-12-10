@@ -10,6 +10,7 @@ import NavReviewsBadge from "./NavReviewsBadge";
 import NavContentUpdatesBadge from "./NavContentUpdatesBadge";
 import NavAvatar from "./NavAvatar";
 import { NavModeBadge, NavThemeToggle } from "./NavIndicators";
+import { isFunnelPath } from "./funnel-routes";
 import { HELP_TARGET, NAV_GROUPS, navTargetsByGroup } from "./nav-targets";
 
 import { useHelp } from "../../contexts/HelpContext";
@@ -61,7 +62,6 @@ export default function Navigation() {
   const { ready: modeReady, mode } = useAppMode();
   const { theme, toggle } = useTheme();
   const { openHelp } = useHelp();
-  const HIDE_ON: readonly string[] = ["/", "/onboarding", "/assessment"];
   const { pathname } = useLocation();
   // During an active lesson the nav collapses to a minimal
   // hamburger-only bar (the links live behind the drawer) so the
@@ -140,7 +140,9 @@ export default function Navigation() {
   const linksRef = useRef<HTMLDivElement>(null);
   useDialogFocus(linksRef, { open: menuOpen && drawerNav });
 
-  if (HIDE_ON.includes(pathname)) return null;
+  // #3871 — normalise the trailing slash: a Pages direct link lands on
+  // /onboarding/ (301 from /onboarding) and must hide the nav too.
+  if (isFunnelPath(pathname)) return null;
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `nav-link${isActive ? " is-active" : ""}`;
