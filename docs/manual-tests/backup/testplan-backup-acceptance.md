@@ -136,6 +136,11 @@
 
 **Erwartet**: Wiederherstellung funktioniert zustandsgesteuert, kein Rollback nötig bei Fund.
 
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
+|----|----|----|----|----|
+| TC-0900 | Erscheint er nicht, wandert die Prüfung auf den Desktop, wo der Zustand mit Entwicklerwerkzeugen herstellbar ist (Anleitung: "Wiederherstellung: Wiederholungsfortschritt nach ja/ko/zh-Korrektur"). Im iOS-Standalone-Modus ist das nicht möglich, weil dafür ein Mac nötig wäre. | | | |
+| TC-0901 | Wiederherstellen wählen, danach prüfen: Fortschritt zugeordnet, keine verwaisten Zeilen, Zahlen in der Rückmeldung plausibel. | | | |
+
 ---
 
 ### TC-0005 (A5) — Lektion löschen (#2064)

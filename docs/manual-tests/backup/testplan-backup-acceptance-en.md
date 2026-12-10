@@ -187,5 +187,10 @@ Session B (Ubuntu) only when the new binaries are available.
 - For every deviation: screenshot + which step, this becomes an issue with forensics.
 - Report results as a comment in the corresponding GitHub issue (#1087, #3787, #3827, etc.).
 
+| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
+|----|----|----|----|----|
+| TC-0900 | If it does not appear, the check moves to the desktop, where the state can be produced with developer tools (guide: "Recovery: review progress after the ja/ko/zh correction"). In iOS standalone mode this is not possible, because it would need a Mac. | | | |
+| TC-0901 | Choose recover, then check: progress assigned, no orphaned rows, the numbers in the feedback plausible. | | | |
+
 ---
 *Note: This file was extracted from the consolidated test plan `docs/manual-tests/testplan-adaptive-learner-en.md` (PRIO 1).*

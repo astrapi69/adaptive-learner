@@ -91,6 +91,21 @@
 | TC-0106 | Persistent window | NO dialog chain! | | |
 | TC-0107 | All functions as on Linux | | | |
 
+### TS-0011 Session B: Ubuntu (launcher binary, after the launcher session)
+
+> Prerequisite: the v2.8.2 release binaries (the launcher runs in IMAGE mode since v2.8.0, #2167; engine pin docker-app-launcher ^0.25.1). Use only these binaries; all older ones are obsolete. **Back up first.** The launcher mounts the prefixed volume with the real database, so the run works on real data: a backup export from the app, plus a copy of the volume, and only then start. Read the backup back once, do not only check that the file exists.
+
+| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
+|----|----|----|----|----|
+| TC-0052 | Daemon running + a test user WITHOUT the docker group (qatest): permission message + pkexec-fix offer, NOT "Start Docker". [since the 0.16.0 failure without real proof] | | | |
+| TC-0053 | Run the pkexec fix, real re-login: state switches to "Docker running". | | | |
+| TC-0054 | Console visible, detection lines streaming, text wrap correct, window resizable. | | | |
+| TC-0055 | Branding "Adaptive Learner", About: app 2.8.2 with a source label; note the launcher version shown (actual value from the v2.8.2 binary). | | | |
+| TC-0056 | Setup runs through to a reachable app frontend in the browser. Proof goal (image mode): an anonymous pull of ghcr.io/astrapi69/adaptive-learner:2.8.2 and a start - NO build, no buildx, no Compose; pull progress visible in the console. | | | |
+| TC-0057 | Second start while the launcher is running: focuses the existing window (#31). | | | |
+| TC-0058 | Stop, restart, uninstall: no errors, the console reports intelligibly. | | | |
+| TC-0059 | Port change: test via the three #2069 cases under "PRIO 2 -> Port change: data carry-over" (the earlier caveat has been delivered). | | | |
+
 ### Additional TC-09xx (from previous file)
 
 | TC | Step | Expected Result | OK | BUG |
