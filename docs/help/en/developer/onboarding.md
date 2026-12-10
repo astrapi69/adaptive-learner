@@ -122,7 +122,11 @@ make test-plugin-gamification
 ```
 
 For backup-touching changes there is an extra gate, the
-`BACKUP-AKZEPTANZTEST`: a real Export → Import round trip. A green `backup-e2e.yml` run dispatched on the PR's branch (`gh workflow run backup-e2e.yml --ref <branch>`) counts as that proof; it checks every backup table through the real UI. You still need the manual round
+`BACKUP-AKZEPTANZTEST`: a real Export → Import round trip. A green
+`backup-e2e.yml` run dispatched on the PR's branch
+(`gh workflow run backup-e2e.yml --ref <branch>`) counts as that
+proof; it checks every backup table through the real UI. You still
+need the manual round
 trip with real data for what only a real device shows (standalone
 mode, storage eviction). Unit tests alone never justify a backup
 merge.

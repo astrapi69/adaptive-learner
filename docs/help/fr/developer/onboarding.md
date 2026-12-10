@@ -128,7 +128,11 @@ make test-plugin-gamification
 
 Pour les changements qui touchent à la sauvegarde, il existe une porte
 supplémentaire, le `BACKUP-AKZEPTANZTEST` : un véritable aller-retour
-Export → Import. Une exécution verte de `backup-e2e.yml` déclenchée à la main sur la branche de la PR (`gh workflow run backup-e2e.yml --ref <branch>`) vaut cette preuve ; elle vérifie chaque table de sauvegarde par la vraie interface. L'aller-retour manuel avec des données réelles reste
+Export → Import. Une exécution verte de `backup-e2e.yml` déclenchée à
+la main sur la branche de la PR
+(`gh workflow run backup-e2e.yml --ref <branch>`) vaut cette preuve ;
+elle vérifie chaque table de sauvegarde par la vraie interface.
+L'aller-retour manuel avec des données réelles reste
 nécessaire pour ce que seul un vrai appareil montre (mode standalone,
 éviction du stockage). Les tests unitaires seuls ne justifient jamais
 la fusion d'un changement de sauvegarde.

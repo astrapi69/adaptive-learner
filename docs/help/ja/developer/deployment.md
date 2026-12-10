@@ -105,4 +105,4 @@ make prod-down   # docker compose down
 | `coverage.yml` | 毎日のスケジュール、ディスパッチ | カバレッジHTML + xml（バックエンド、フロントエンド、プラグインごと） |
 | `release-gate.yml` | タグpush | バージョンピンのドリフトチェック |
 | `deploy-gh-pages.yml` | mainへのpush、ディスパッチ | GH Pagesビルド + デプロイ |
-| `launcher-{linux,macos,windows}.yml` | `main`へのpush（パス`launcher/**`）、ディスパッチ | ビルド + ランチャーバイナリの添付 |
+| `launcher-{linux,macos,windows}.yml` | `main`へのpush（パス`launcher/**`）、ディスパッチ | ランチャーバイナリ + `.sha256` のビルド（ワークフローのアーティファクト。リリースへの添付はリリース担当者が手動で行う） |

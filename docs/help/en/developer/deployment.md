@@ -214,5 +214,5 @@ Each workflow runs in isolation; no shared state between them:
 | `coverage.yml` | daily schedule, dispatch | Coverage HTML + xml (backend, frontend, per plugin) |
 | `release-gate.yml` | `v*.*.*` tag push, dispatch | Version pin drift check |
 | `deploy-gh-pages.yml` | push to `main`, dispatch | GH Pages build + deploy |
-| `launcher-{linux,macos,windows}.yml` | push to `main` (paths `launcher/**`), dispatch | Build + attach launcher binary |
+| `launcher-{linux,macos,windows}.yml` | push to `main` (paths `launcher/**`), dispatch | Build launcher binary + `.sha256` (workflow artifact; the release manager attaches it to the release by hand) |
 | `dexie-smoke.yml` | daily schedule, `release/**`, dispatch (not on PRs) | Dexie-mode route smoke gate |

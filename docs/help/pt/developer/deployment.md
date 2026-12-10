@@ -174,4 +174,4 @@ Cada workflow corre em isolamento; sem estado partilhado entre eles:
 | `coverage.yml` | agendamento diário, despacho | Cobertura HTML + xml (backend, frontend, por plugin) |
 | `release-gate.yml` | push de etiqueta | Verificação de deriva de pins de versão |
 | `deploy-gh-pages.yml` | push para main, despacho | Compilação + implementação GH Pages |
-| `launcher-{linux,macos,windows}.yml` | push para `main` (caminhos `launcher/**`), dispatch | Compilar + anexar binário do launcher |
+| `launcher-{linux,macos,windows}.yml` | push para `main` (caminhos `launcher/**`), dispatch | Compilar binário do launcher + `.sha256` (artefacto do workflow; o responsável pela release anexa-o à mão) |
