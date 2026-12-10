@@ -12,6 +12,10 @@
  * resolve. The official repo is skipped, its sets are always in the app's
  * listing; the learner's own connected repos are listed too. The indices load
  * in parallel; the first repo in registry order that carries the id wins.
+ *
+ * #4024 — a cached index can predate a newly published set. On a miss the
+ * indices are reloaded once with ``forceRefresh`` before ``absent`` is
+ * reported, so a fresh link resolves on the first visit, not the second.
  */
 
 import { collectRegistryRepos } from "../discover-repos";
@@ -43,13 +47,17 @@ export type RegistrySetLookup =
 /** Injection seams for {@link findSetInRegistry}; production uses the defaults. */
 export interface RegistrySetLookupDeps {
   collectRepos: () => Promise<SearchIndexRepo[]>;
-  fetchIndex: (repo: SearchIndexRepo) => Promise<SearchableSet[]>;
+  /** Load one repo's index; ``forceRefresh`` skips the TTL cache (#4024). */
+  fetchIndex: (
+    repo: SearchIndexRepo,
+    opts?: { forceRefresh?: boolean },
+  ) => Promise<SearchableSet[]>;
   isOnline: () => boolean;
 }
 
 const DEFAULT_DEPS: RegistrySetLookupDeps = {
   collectRepos: collectRegistryRepos,
-  fetchIndex: (repo) => fetchSearchIndex(repo),
+  fetchIndex: (repo, opts) => fetchSearchIndex(repo, opts),
   isOnline: () => typeof navigator === "undefined" || navigator.onLine !== false,
 };
 
@@ -58,6 +66,10 @@ const DEFAULT_DEPS: RegistrySetLookupDeps = {
  *
  * A cached index answers while offline (``fetchSearchIndex`` serves its
  * cache), so ``unreachable`` is reported only for a miss while offline.
+ * Online, a miss triggers ONE forced reload of the indices (#4024): a set
+ * published after the cache was written is then found on the first visit.
+ * A failed forced fetch falls back to the cache inside ``fetchSearchIndex``,
+ * so the reload never blanks a result the cache already had.
  *
  * @example
  * const result = await findSetInRegistry("ki-einsteiger-from-de");
@@ -71,15 +83,25 @@ export async function findSetInRegistry(
   const repos = (await deps.collectRepos().catch(() => [] as SearchIndexRepo[])).filter(
     (repo) => repo.url !== OFFICIAL_SOURCE,
   );
-  const indices = await Promise.all(
-    repos.map((repo) => deps.fetchIndex(repo).catch(() => [] as SearchableSet[])),
-  );
-  for (const [i, sets] of indices.entries()) {
-    const set = sets.find((candidate) => candidate.id === setId);
-    if (set) {
-      const repo = repos[i];
-      return { status: "found", set, repo: { url: repo.url, branch: repo.branch || "main" } };
+  const scan = async (forceRefresh: boolean): Promise<RegistrySetLookup | null> => {
+    const indices = await Promise.all(
+      repos.map((repo) =>
+        deps
+          .fetchIndex(repo, forceRefresh ? { forceRefresh: true } : undefined)
+          .catch(() => [] as SearchableSet[]),
+      ),
+    );
+    for (const [i, sets] of indices.entries()) {
+      const set = sets.find((candidate) => candidate.id === setId);
+      if (set) {
+        const repo = repos[i];
+        return { status: "found", set, repo: { url: repo.url, branch: repo.branch || "main" } };
+      }
     }
-  }
-  return deps.isOnline() ? { status: "absent" } : { status: "unreachable" };
+    return null;
+  };
+  const cached = await scan(false);
+  if (cached) return cached;
+  if (!deps.isOnline()) return { status: "unreachable" };
+  return (await scan(true)) ?? { status: "absent" };
 }
