@@ -49,7 +49,6 @@ function progress(over: Partial<LessonProgress> & {
         score_total: 1,
         time_spent_seconds: 0,
         started_at: "2026-06-01T09:00:00Z",
-        updated_at: over.updated_at,
         completed_at: null,
         paused_at: null,
         abandoned_at: null,

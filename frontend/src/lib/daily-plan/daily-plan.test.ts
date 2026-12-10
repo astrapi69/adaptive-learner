@@ -1,13 +1,15 @@
 /**
- * daily-plan — RED tests for the daily-budget packing algorithm (#3852).
+ * daily-plan: tests for the daily-budget packing algorithm (#3852).
  *
  * Packs lessons (with ``estimated_minutes``) and reviews into the learner's
  * daily budget. Per the lesson-length audit (#3850): the field is present on
  * 100% of lessons, so no fallback is needed; but a single whole lesson
  * exceeds a 10-15 minute budget in most of the corpus, so the planner must
- * handle overflow — shortest-first greedy packing, overflow list for the
+ * handle overflow: shortest-first greedy packing, overflow list for the
  * rest.
  */
+
+import { describe, expect, it } from "vitest";
 
 import { packDailyPlan, type DailyPlanCandidate } from "./daily-plan";
 
@@ -59,7 +61,7 @@ describe("packDailyPlan", () => {
   it("respects already-spent time, shortest first", () => {
     const plan = packDailyPlan(
       30, // budget
-      20, // spent — only 10 left
+      20, // spent, only 10 left
       [
         lesson("l1", "Five", 5),
         lesson("l2", "Six", 6),
@@ -92,7 +94,7 @@ describe("packDailyPlan", () => {
   it("exactly fills the budget when a lesson matches the remainder", () => {
     const plan = packDailyPlan(
       30,
-      10, // 20 left — one 20-minute lesson fills it exactly
+      10, // 20 left, one 20-minute lesson fills it exactly
       [lesson("l1", "Exact", 20)],
     );
     expect(plan.packed.map((p) => p.id)).toEqual(["l1"]);
