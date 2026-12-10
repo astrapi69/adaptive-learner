@@ -30,11 +30,11 @@
 
 | TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
 |----|------|-----------------|----|-----------------------------------|
-| TC-0078 | `python3 -m adaptive_learner_launcher --debug` → ONE window opens | One window opens, not multiple | | |
-| TC-0079 | Observe window | Window never disappears on its own | | |
-| TC-0080 | Docker check as first step | Hint if Docker is not running | | |
-| TC-0081 | Live progress during install in log area | Line by line visible | | |
-| TC-0082 | "Building image..." visible | Not silent background | | |
+| TC-0078 | `python3 -m adaptive_learner_launcher --debug` → ONE window opens | | | |
+| TC-0079 | Window NEVER disappears on its own | | | |
+| TC-0080 | Docker check as the first step (hint when Docker isn't running) | | | |
+| TC-0081 | Live progress during install in the log area (line by line) | | | |
+| TC-0082 | "Building image..." visible (not a silent background step) | | | |
 | TC-0083 | At the end | "App is ready." in green | | |
 
 ### TS-0014 Port
@@ -44,17 +44,17 @@
 | TC-0084 | Port field visible | Default 8501 | | |
 | TC-0085 | Port editable | When stopped / not installed | | |
 | TC-0086 | Port read-only | When running | | |
-| TC-0087 | CHANGE port: 8501 → 9000 | App reachable on 9000 | | |
+| TC-0087 | CHANGE the port: 8501 → 9000 → app reachable on 9000 | | | |
 | TC-0088 | Port indicator | Green when running (not red) | | |
 
 ### TS-0015 Port migration: data retention (#2069)
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0089 | Server mode: create data, change port, reopen | Sets + progress still there (backend data survive; on landing page via identity.yaml automatically restored) | | |
-| TC-0090 | Browser storage mode: create data, change port, reopen | Empty app with hint "Have you used Adaptive Learner on a different port before?" (data NOT deleted, only bound to the old origin) | | |
-| TC-0091 | Hint links | To the help page "Change the port" | | |
-| TC-0092 | Restore (browser mode): back to old port → export backup → new port → "Restore from backup" | Sets, progress, exercises, settings back | | |
+| TC-0089 | Server mode (default): populate data, change the port, reopen → sets + progress still there (backend data survives; auto-recovered on the Landing route via identity.yaml) | | | |
+| TC-0090 | Browser storage mode (Settings > Data > storage mode): populate data, change the port, reopen → empty app with the "Used Adaptive Learner before on a different port?" hint on the welcome screen (data NOT deleted, just tied to the old origin) | | | |
+| TC-0091 | The hint links to the "Changing the port" help page | | | |
+| TC-0092 | Recovery (browser mode): back to the old port → Settings > Data > Export backup (`.alb`) → new port → "Restore from backup" → sets, progress, exercises, settings all restored | | | |
 | TC-0093 | Canonical web version (astrapi69.github.io, browser mode, no explicit port) | The hint does NOT appear | | |
 
 ### TS-0016 States
@@ -64,30 +64,30 @@
 | TC-0094 | Not installed | [Install] visible | | |
 | TC-0095 | Running | [Open in browser] [Stop] [Uninstall] | | |
 | TC-0096 | Stopped | [Start] [Uninstall] | | |
-| TC-0097 | All buttons fully visible | 620px wide, none cut off | | |
+| TC-0097 | All buttons fully visible (620px wide, no clipping) | | | |
 
 ### TS-0017 Uninstall
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0098 | Verbose output | Each container/image individually with ✓/✗ | | |
-| TC-0099 | Image sizes | Displayed | | |
-| TC-0100 | Summary | "X artefacts removed, Y MB freed" | | |
-| TC-0101 | State | Changes to "Not installed" | | |
+| TC-0099 | Image sizes shown | | | |
+| TC-0100 | Summary: "X artifacts removed, Y MB freed" | | | |
+| TC-0101 | State switches to "Not installed" | | | |
 
 ### TS-0018 Cleanup on start
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0102 | Finds stale artefacts | If present | | |
-| TC-0103 | User can choose | Learning data default OFF | | |
-| TC-0104 | Verbose progress | Visible | | |
+| TC-0102 | Finds orphaned artifacts (if any) | | | |
+| TC-0103 | User can choose (learning data OFF by default) | | | |
+| TC-0104 | Verbose progress | | | |
 
 ### TS-0019 Windows
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0105 | .exe starts | From GitHub Release | | |
+| TC-0105 | `.exe` starts (from the GitHub Release) | | | |
 | TC-0106 | Persistent window | NO dialog chain! | | |
 | TC-0107 | All functions as on Linux | | | |
 
@@ -110,15 +110,15 @@
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0903 | `--doctor` before first click | One pass reports configuration, daemon, tools, readiness blockers, port and state. Record result. | | |
-| TC-0904 | `~/.docker/config.json` with defective credential helper | Remains unchanged after start and install; no credential line in log | | |
-| TC-0905 | Progress bar | Disappears after success AND after failure. A stuck bar is a finding. | | |
-| TC-0906 | Abort pull | Bar gone, message names retained layers, installation immediately possible again, second attempt noticeably faster | | |
-| TC-0907 | Abort update early | Message says app is stopped and start brings back previous version. Press start and verify it comes back. | | |
-| TC-0908 | Stopping and uninstalling | NO cancel element appears | | |
-| TC-0909 | Concurrency protection | The notice that it cannot work does NOT appear on first start. If it appears, configuration points to a non-writable directory, and that is a finding. | | |
-| TC-0910 | After abort, run `--doctor` again | The line for the last operation shows the abort | | |
-| TC-0911 | Uninstall | Container and volume gone, no remains under `~/.config` and `~/.local/share` | | |
+| TC-0903 | Before the first click, run `--doctor`: one pass reports configuration, daemon, tools, readiness blockers, port and state. Note the result. | | | |
+| TC-0904 | A `~/.docker/config.json` with a broken credential helper stays **unchanged** after the start and the install; the log carries no credential line. | | | |
+| TC-0905 | Progress bar: disappears after success AND after failure. A bar that stays is a finding. | | | |
+| TC-0906 | Cancel a pull: the bar is gone, the message names the kept layers, the install can start again at once, the second attempt is noticeably faster. | | | |
+| TC-0907 | Cancel an update early: the message says the app is stopped and that Start brings back the previous version. Press Start and check that it comes back. | | | |
+| TC-0908 | Stopping and uninstalling show **no** cancel control. | | | |
+| TC-0909 | Concurrency guard: the note that it cannot work does **not** appear on the first start. If it does, the configuration points at an unwritable directory, and that is a finding. | | | |
+| TC-0910 | After a cancel, run `--doctor` again: the line for the last operation shows the cancel. | | | |
+| TC-0911 | Uninstall: container and volume gone, no leftovers under `~/.config` and `~/.local/share`. | | | |
 
 ## 4. Reporting Results
 
