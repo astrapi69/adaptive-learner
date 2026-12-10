@@ -78,6 +78,60 @@
     bar stays hidden on the funnel routes; the fix restores exactly that.
 - Commit: 1bb7bcf5e (on `fix/3871-nav-hide-trailing-slash`, PR #4046)
 
+## 3. Hung-session recovery, then the lesson-length audit (#3850) (07:33)
+
+- Original prompt: "deine letzte session ist hängen geblieben und ich hab
+  sie terminiert. wir den nächsten task machen vom BOARD.md"
+- Optimized prompt: "The previous session was terminated mid-task; verify
+  what it left behind (branch, commits, PRs), finish anything unfinished,
+  then work the next doable BOARD.md entry against live issue state."
+- Goal: recover the terminated session's state cleanly and deliver the
+  next board task end to end.
+- Result:
+  - The terminated session had in fact finished its queue: while this
+    session was verifying, it committed the #3871 fix (1bb7bcf5e, 07:36),
+    pushed, and opened PR #4046; its journal entry (52768232d) landed on
+    `fix/4024-registry-link-stale-index`. Verified the nav suites green
+    (3 files, 50 tests) and the working tree clean afterwards.
+  - PR #4046's only red check was "Visual-critical changes carry
+    baselines". Added the `refresh-visual-baselines` label so the
+    visual-baseline-sync workflow renders the baselines in CI; the change
+    is likely 0-diff (the visual suite never visits trailing-slash funnel
+    routes), in which case the sync's "nothing to push" comment is the
+    evidence for the `visual-baselines-unaffected` label.
+  - Tooling pitfall: `gh pr edit` and `gh issue view --comments` fail with
+    the Projects-classic GraphQL deprecation; the REST path
+    (`gh api repos/.../issues/N/labels`, `.../comments`) works.
+  - The owner's pick for the next task (#3792) was already closed; the
+    board snapshot was stale. Owner chose **#3850** (lesson-length audit)
+    instead, per the unblocking-first sub-order: it feeds #3852 (P2) and
+    #3853.
+  - Audit: fast-forwarded all 10 content repositories (14-40 commits
+    behind), wrote `scripts/audit_lesson_length.py` <!-- doc-ref-exempt: the script lands with PR #4047 on chore/3850-lesson-length-audit --> (stdlib only;
+    presence measured on the RAW JSON because the schema default 10
+    masks absent fields, per the owner's issue comment), measured 659
+    lessons over 57 sets. Findings: field present 100%; minutes min 5 /
+    median 14 / p90 17 / max 22; 89% above 10, 20% above 15; steps
+    correlate moderately (Pearson 0.56, Spearman 0.54); cap counts
+    15 min -> 133, 18 min -> 35, 20 min -> 7.
+  - Report `docs/audits/2026-12-10-lesson-length-audit.md` <!-- doc-ref-exempt: the report lands with PR #4047 on chore/3850-lesson-length-audit --> with the
+    decisions: the planner can rely on the field (no fallback needed)
+    but must handle lessons exceeding the daily budget; #3853 is needed,
+    15-minute design target recommended, the cap value stays the owner's.
+    Results commented on #3850.
+  - Pre-commit rolled back the first commit attempt twice over: the
+    end-of-file-fixer (missing trailing newline) and the umlaut ratchet
+    (repo/set identifiers like `alc-die-waehrung-des-geistes` count as
+    ASCII substitutes unless wrapped in backticks; inline code is
+    excluded from the scan). Fixed the script's table rendering to
+    backtick every identifier, regenerated, numbers unchanged.
+  - `make test` green this session: backend 2881 passed / 1 skipped,
+    plugins 1161 passed, Vitest 12768 passed (run on the fix/4024 tree).
+  - Board drift surfaced, not fixed here: `status/waits.yaml` still lists
+    the closed #3851 as a blocker of #3852; after #4047 merges, #3850
+    joins it. A `make status` board-refresh pass is the reconciliation.
+- Commit: 72d5881be (on `chore/3850-lesson-length-audit`, PR #4047)
+
 ## Session summary
 
 - Tasks: the next two doable BOARD.md entries, fixed end to end —
