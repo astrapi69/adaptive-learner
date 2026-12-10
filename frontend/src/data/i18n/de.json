@@ -944,7 +944,7 @@
     "daily_goal_minutes_help": "Minuten pro Tag. Der Ring zeigt den heutigen Fortschritt.",
     "daily_plan_enabled": "Tagesplan auf dem Dashboard",
     "daily_plan_enabled_help": "Packt Lektionen und Wiederholungen in dein Tagesziel. Ausgeschaltet wählst du frei, was du lernst.",
-    "minutes": "{{n}} Minuten",
+    "minutes": "{n} Minuten",
     "daily_goal_progress": "Tagesziel-Fortschritt: {n} von {m} Minuten",
     "reset_progress": "Fortschritt zurücksetzen",
     "reset_progress_help": "Löscht XP, Abzeichen und Serie unwiderruflich.",
