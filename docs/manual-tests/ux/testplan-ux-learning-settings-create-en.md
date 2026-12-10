@@ -56,6 +56,16 @@
 | TC-0285 | "View all badges" still opens the badge gallery; "Reset progress" still asks twice; weekend mode persists (reload) - in both storage modes | | | |
 | TC-0286 | Phone (375 px): the card and the divider wrap cleanly, nothing scrolls horizontally | | | |
 
+### TS-0143 Daily Plan: Switch and "Start today's unit" (#3852)
+
+| TC | Step | Expected Result | OK | BUG |
+|----|------|-----------------|----|-----|
+| TC-1018 | New profile (switch never used), open the dashboard; then Settings > Learning > "Motivation and routine" | No "Daily plan" card on the dashboard; the switch "Daily plan on the dashboard" is off | | |
+| TC-1019 | Turn the switch on, go to the dashboard, reload the page | The "Daily plan" card appears with the daily budget and the planned lessons and reviews, and stays after the reload - in both storage modes | | |
+| TC-1020 | Leave a longer lesson midway (it then shows under "Continue learning"), keep a shorter started lesson open, click "Start today's unit" on the dashboard | The paused lesson opens, not the shorter one | | |
+| TC-1021 | Daily goal at 5 minutes, only lessons longer than 5 minutes started | No "Start today's unit" button; the lessons are listed under "Does not fit today" | | |
+| TC-1022 | Switch on, export a backup, clear the browser data, import the backup | The switch is on again and the card appears | | |
+
 ### TS-0042 Data Tab: Area Bar + Deep Link (#3122)
 
 > Same mechanism as Learning Tab (#2961, #2966), over six Data Tab areas in fixed #1451 order.

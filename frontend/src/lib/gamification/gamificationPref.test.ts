@@ -10,6 +10,7 @@ import {
     readGamificationPrefs,
     setBadgeNotifications,
     setDailyGoalMinutes,
+    setDailyPlanEnabled,
     setDailySessionGoal,
     setXpNotifications,
 } from "./gamificationPref";
@@ -25,6 +26,19 @@ describe("readGamificationPrefs", () => {
         expect(prefs.badgeNotifications).toBe(true);
         expect(prefs.dailySessionGoal).toBe(1);
         expect(prefs.dailyGoalMinutes).toBe(30);
+    });
+
+    it("keeps the daily plan off until the learner turns it on (#3852)", () => {
+        expect(readGamificationPrefs().dailyPlanEnabled).toBe(false);
+    });
+
+    it.each([
+        ["true", true],
+        ["false", false],
+        ["yes", false],
+    ])("reads the daily plan switch stored as %j as %s (#3852)", (stored, expected) => {
+        localStorage.setItem(GAMIFICATION_PREF_KEYS.dailyPlanEnabled, stored);
+        expect(readGamificationPrefs().dailyPlanEnabled).toBe(expected);
     });
 
     it("reads persisted values", () => {
@@ -83,5 +97,16 @@ describe("setters", () => {
         expect(
             localStorage.getItem(GAMIFICATION_PREF_KEYS.dailyGoalMinutes),
         ).toBe("45");
+    });
+
+    it("setDailyPlanEnabled persists both states (#3852)", () => {
+        setDailyPlanEnabled(true);
+        expect(
+            localStorage.getItem(GAMIFICATION_PREF_KEYS.dailyPlanEnabled),
+        ).toBe("true");
+        setDailyPlanEnabled(false);
+        expect(
+            localStorage.getItem(GAMIFICATION_PREF_KEYS.dailyPlanEnabled),
+        ).toBe("false");
     });
 });

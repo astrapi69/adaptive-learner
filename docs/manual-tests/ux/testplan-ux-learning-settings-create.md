@@ -56,6 +56,16 @@
 | TC-0285 | „Alle Abzeichen anzeigen" öffnet weiterhin die Abzeichen-Galerie | „Fortschritt zurücksetzen" fragt weiterhin zweimal nach; der Wochenend-Modus speichert (Reload) - in beiden Speicher-Modi | | |
 | TC-0286 | Handy (375 px) | Die Karte und die Trennlinie brechen sauber um, nichts scrollt horizontal | | |
 
+### TS-0143 Tagesplan: Schalter und „Heutige Einheit starten" (#3852)
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
+|----|---------|---------------------|----|-----|
+| TC-1018 | Neues Profil (Schalter nie benutzt), Dashboard öffnen; dann Einstellungen > Lernen > „Motivation und Routine" | Keine Karte „Tagesplan" auf dem Dashboard; der Schalter „Tagesplan auf dem Dashboard" steht auf aus | | |
+| TC-1019 | Schalter einschalten, zum Dashboard wechseln, Seite neu laden | Die Karte „Tagesplan" erscheint mit Tagesbudget und geplanten Lektionen und Wiederholungen und bleibt nach dem Neuladen da - in beiden Speicher-Modi | | |
+| TC-1020 | Eine längere Lektion mittendrin verlassen (sie steht dann unter „Weiterlernen"), eine kürzere angefangene Lektion offen lassen, auf dem Dashboard „Heutige Einheit starten" klicken | Die pausierte Lektion öffnet sich, nicht die kürzere | | |
+| TC-1021 | Tagesziel auf 5 Minuten, nur Lektionen über 5 Minuten angefangen | Kein Knopf „Heutige Einheit starten"; die Lektionen stehen unter „Passt heute nicht" | | |
+| TC-1022 | Schalter an, Backup exportieren, Browserdaten löschen, Backup importieren | Der Schalter steht wieder auf an, die Karte erscheint | | |
+
 ### TS-0042 Daten-Tab: Bereichsleiste + Deep-Link (#3122)
 
 > Dieselbe Mechanik wie im Lernen-Tab (#2961, #2966), über den sechs Bereichen des Daten-Tabs in der festen #1451-Reihenfolge.

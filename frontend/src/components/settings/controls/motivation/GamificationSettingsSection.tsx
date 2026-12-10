@@ -1,17 +1,19 @@
 /**
  * Settings > Gamification section (Phase 29D / v1.16.0).
  *
- * Five controls:
+ * Controls:
  *   - XP notifications toggle (localStorage, presentation-only)
  *   - Badge notifications toggle (localStorage)
+ *   - "View all badges" (opens the badge gallery)
  *   - Weekend mode toggle (persisted in ``user_streaks``)
- *   - Daily session goal (1..10, localStorage)
+ *   - Daily goal in minutes (5..600, localStorage) with today's ring (#3851)
+ *   - Daily plan switch (localStorage, off by default, #3852)
  *   - Reset XP/badges/streak (destructive, double confirm)
  *
  * The weekend-mode toggle is the only control that round-trips
  * to the backend; everything else is client-local because the
- * preferences only gate which toasts render + which goal-line
- * the dashboard draws.
+ * preferences only gate which toasts render, which goal the
+ * dashboard measures against and whether it shows the daily plan.
  */
 
 import {useEffect, useState} from "react";
@@ -24,6 +26,7 @@ import {
     readGamificationPrefs,
     setBadgeNotifications,
     setDailyGoalMinutes,
+    setDailyPlanEnabled,
     setXpNotifications,
 } from "../../../../lib/gamification/gamificationPref";
 import {readLearnerState} from "../../../../lib/learning/learnerState";
@@ -111,6 +114,10 @@ export default function GamificationSettingsSection() {
     const handleGoalChange = (value: number) => {
         setPrefs((p) => ({...p, dailyGoalMinutes: value}));
         setDailyGoalMinutes(value);
+    };
+    const handleDailyPlanToggle = (enabled: boolean) => {
+        setPrefs((p) => ({...p, dailyPlanEnabled: enabled}));
+        setDailyPlanEnabled(enabled);
     };
     const handleWeekendToggle = async (enabled: boolean) => {
         if (!userId) return;
@@ -320,6 +327,27 @@ export default function GamificationSettingsSection() {
                     ) : null}
                 </div>
             </div>
+
+            <label className="flex items-center justify-between gap-2">
+                <span className="flex flex-col gap-0.5">
+                    <span className="text-[0.95rem] font-medium">
+                        {t("settings.daily_plan_enabled", "Daily plan on the dashboard")}
+                    </span>
+                    <FormHint as="span">
+                        {t(
+                            "settings.daily_plan_enabled_help",
+                            "Packs lessons and reviews into your daily goal. When it is off, you choose freely what to learn.",
+                        )}
+                    </FormHint>
+                </span>
+                <input
+                    type="checkbox"
+                    className="m-0 size-4 flex-none p-0"
+                    data-testid="settings-daily-plan-toggle"
+                    checked={prefs.dailyPlanEnabled}
+                    onChange={(e) => handleDailyPlanToggle(e.target.checked)}
+                />
+            </label>
 
             <div className="flex flex-col items-stretch gap-1">
                 <span className="flex flex-col gap-0.5">

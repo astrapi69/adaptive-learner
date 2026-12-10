@@ -13,6 +13,7 @@ import {
     withLocalStorageSnapshot,
 } from "./localStorageSnapshot";
 import {buildAlbBytes, parseAlbBytes} from "./albContainer";
+import {GAMIFICATION_PREF_KEYS, readGamificationPrefs} from "../gamification/gamificationPref";
 import type {BackupPayload} from "../../types/domain";
 
 beforeEach(() => localStorage.clear());
@@ -139,6 +140,16 @@ describe("captureLocalStorageSnapshot", () => {
         localStorage.setItem("adaptive-learner.nav_position", "bottom");
         const snap = captureLocalStorageSnapshot();
         expect(snap["adaptive-learner.nav_position"]).toBe("bottom");
+    });
+
+    it("carries the daily plan switch through export, wipe and import (#3852 pin)", () => {
+        const key = GAMIFICATION_PREF_KEYS.dailyPlanEnabled;
+        localStorage.setItem(key, "true");
+        const snap = captureLocalStorageSnapshot();
+        expect(snap[key]).toBe("true");
+        localStorage.clear();
+        applyLocalStorageSnapshot(snap);
+        expect(readGamificationPrefs().dailyPlanEnabled).toBe(true);
     });
 
     it.each([
