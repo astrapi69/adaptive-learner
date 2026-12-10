@@ -320,14 +320,14 @@
     "card_recent_sessions": "Sesi terbaru",
     "card_spaced": "Latihan berjarak",
     "card_review_queue": "Saatnya ditinjau",
-    "card_daily_plan": "Daily plan",
+    "card_daily_plan": "Rencana harian",
     "card_focus_areas": "Area fokus",
     "daily_plan": {
-      "budget": "{spent} of {budget} minutes used",
-      "today": "Today",
-      "overflow": "Does not fit today",
-      "overflow_help": "Moves up tomorrow — the budget resets daily.",
-      "empty": "Nothing planned for today yet."
+      "budget": "{spent} dari {budget} menit terpakai",
+      "today": "Hari ini",
+      "overflow": "Tidak muat hari ini",
+      "overflow_help": "Dipindahkan ke besok. Anggaran diatur ulang setiap hari.",
+      "empty": "Belum ada rencana untuk hari ini."
     },
     "card_paused_lessons": "Lanjutkan belajar",
     "review_queue": {

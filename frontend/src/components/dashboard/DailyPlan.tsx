@@ -1,9 +1,9 @@
 /**
- * DailyPlan — Dashboard card for #3852.
+ * DailyPlan: Dashboard card for #3852.
  *
  * Shows the learner's daily learning budget, how much of it is already
  * spent today, and a plan that packs in-progress lessons and due reviews
- * into the remaining budget — shortest first, with an explicit overflow
+ * into the remaining budget, shortest first, with an explicit overflow
  * list for what does not fit (per the lesson-length audit #3850:
  * ``estimated_minutes`` is present on 100% of lessons, but a single
  * whole lesson exceeds a 10-15 minute budget in most of the corpus).
@@ -65,8 +65,8 @@ export default function DailyPlan({ userId }: DailyPlanProps) {
   // identity (fresh per render under i18n test mocks).
   const lessonFallback = t("content.continue_learning.lesson_fallback", "Lesson");
 
-  /** Run an async read, swallowing failures — including a synchronous throw
-   *  from a missing storage namespace — so one unreachable storage surface
+  /** Run an async read, swallowing failures (including a synchronous throw
+   *  from a missing storage namespace), so one unreachable storage surface
    *  never breaks the whole card. */
   async function safeRead<T>(fn: () => Promise<T>): Promise<T | null> {
     try {
@@ -144,7 +144,7 @@ export default function DailyPlan({ userId }: DailyPlanProps) {
         {t("dashboard.daily_plan.budget", "{spent} of {budget} minutes used")
           .replace("{spent}", String(plan.spentMinutes))
           .replace("{budget}", String(plan.budgetMinutes))}
-        {` — ${pct}%`}
+        {` (${pct}%)`}
       </div>
 
       {plan.packed.length > 0 && (
@@ -196,7 +196,7 @@ export default function DailyPlan({ userId }: DailyPlanProps) {
             ))}
           </ul>
           <p className="mt-1 text-xs text-fg-muted">
-            {t("dashboard.daily_plan.overflow_help", "Moves up tomorrow — the budget resets daily.")}
+            {t("dashboard.daily_plan.overflow_help", "Moves to tomorrow. The budget resets daily.")}
           </p>
         </section>
       )}

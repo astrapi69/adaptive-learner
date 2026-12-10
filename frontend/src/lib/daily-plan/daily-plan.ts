@@ -1,5 +1,5 @@
 /**
- * daily-plan — daily-budget packing algorithm (#3852).
+ * daily-plan: daily-budget packing algorithm (#3852).
  *
  * Pure, storage-mode-agnostic packing: given a daily budget, the time already
  * spent today, and a list of candidates (lessons with ``estimated_minutes``
@@ -9,7 +9,7 @@
  * Grounded in the lesson-length audit (#3850): ``estimated_minutes`` is
  * present on 100% of lessons (no fallback needed), but a single whole lesson
  * exceeds a 10-15 minute daily budget in 89% / 20% of the corpus, so the
- * planner must never assume "one lesson fits one day" — overflow is explicit.
+ * planner must never assume "one lesson fits one day"; overflow is explicit.
  */
 
 export interface DailyPlanCandidate {

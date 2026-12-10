@@ -326,7 +326,7 @@
       "budget": "{spent} of {budget} minutes used",
       "today": "Today",
       "overflow": "Does not fit today",
-      "overflow_help": "Moves up tomorrow — the budget resets daily.",
+      "overflow_help": "Moves to tomorrow. The budget resets daily.",
       "empty": "Nothing planned for today yet."
     },
     "card_paused_lessons": "Continue learning",

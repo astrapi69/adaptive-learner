@@ -301,14 +301,14 @@ dashboard:
   card_recent_sessions: Son oturumlar
   card_spaced: Aralıklı pratik
   card_review_queue: Tekrar için
-  card_daily_plan: Daily plan
+  card_daily_plan: Günlük plan
   card_focus_areas: Odak alanları
   daily_plan:
-    budget: "{spent} of {budget} minutes used"
-    today: Today
-    overflow: Does not fit today
-    overflow_help: Moves up tomorrow — the budget resets daily.
-    empty: Nothing planned for today yet.
+    budget: "{budget} dakikanın {spent} dakikası kullanıldı"
+    today: Bugün
+    overflow: Bugüne sığmıyor
+    overflow_help: Yarına kayar. Bütçe her gün sıfırlanır.
+    empty: Bugün için henüz bir şey planlanmadı.
   card_paused_lessons: Öğrenmeye devam et
   review_queue:
     loading: "Yükleniyor…"

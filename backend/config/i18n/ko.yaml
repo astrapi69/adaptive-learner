@@ -301,14 +301,14 @@ dashboard:
   card_recent_sessions: 최근 세션
   card_spaced: 분산 연습
   card_review_queue: 복습 예정
-  card_daily_plan: Daily plan
+  card_daily_plan: 오늘의 계획
   card_focus_areas: 집중 영역
   daily_plan:
-    budget: "{spent} of {budget} minutes used"
-    today: Today
-    overflow: Does not fit today
-    overflow_help: Moves up tomorrow — the budget resets daily.
-    empty: Nothing planned for today yet.
+    budget: "{budget}분 중 {spent}분 사용"
+    today: 오늘
+    overflow: 오늘은 들어가지 않음
+    overflow_help: 내일로 넘어갑니다. 예산은 매일 초기화됩니다.
+    empty: 오늘은 아직 계획된 것이 없습니다.
   card_paused_lessons: 학습 이어가기
   review_queue:
     loading: "불러오는 중…"

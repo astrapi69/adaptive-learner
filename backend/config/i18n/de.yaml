@@ -306,8 +306,8 @@ dashboard:
   daily_plan:
     budget: "{spent} von {budget} Minuten genutzt"
     today: Heute
-    overflow: Passt nicht heute
-    overflow_help: Wird auf morgen verschoben — das Budget setzt sich täglich zurück.
+    overflow: Passt heute nicht
+    overflow_help: Wird auf morgen verschoben. Das Budget setzt sich täglich zurück.
     empty: Noch nichts für heute geplant.
   card_paused_lessons: Weiterlernen
   review_queue:

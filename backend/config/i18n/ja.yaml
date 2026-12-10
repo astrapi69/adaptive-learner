@@ -301,14 +301,14 @@ dashboard:
   card_recent_sessions: 最近のセッション
   card_spaced: 予定された練習
   card_review_queue: 復習する要素
-  card_daily_plan: Daily plan
+  card_daily_plan: 今日のプラン
   card_focus_areas: 重点学習エリア
   daily_plan:
-    budget: "{spent} of {budget} minutes used"
-    today: Today
-    overflow: Does not fit today
-    overflow_help: Moves up tomorrow — the budget resets daily.
-    empty: Nothing planned for today yet.
+    budget: "{budget}分中{spent}分を使用"
+    today: 今日
+    overflow: 今日は収まりません
+    overflow_help: 明日に回されます。予算は毎日リセットされます。
+    empty: 今日の予定はまだありません。
   card_paused_lessons: 学習を続ける
   review_queue:
     loading: "読み込み中…"
