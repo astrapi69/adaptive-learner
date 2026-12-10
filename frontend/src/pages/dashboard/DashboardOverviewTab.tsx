@@ -3,7 +3,7 @@
  *
  * The at-a-glance "where was I / what now" view: Continue Learning plus the
  * quick stats (XP / Level, Streak) and the actionable cards (paused, focus,
- * favorites). Existing components are reorganized here unchanged — this is a
+ * favorites). Existing components are reorganized here unchanged; this is a
  * lazy-loaded wrapper, the data is fetched once by the Dashboard and passed in.
  */
 
@@ -41,13 +41,13 @@ export default function DashboardOverviewTab({
   const otherUserIds = useOtherUsersNotice(userId ?? "");
   return (
     <div data-testid="dashboard-tab-overview-panel">
-      {/* #2161 — one-off ja/ko/zh review-progress recovery. Self-gating: renders
+      {/* #2161: one-off ja/ko/zh review-progress recovery. Self-gating: renders
           nothing unless this learner actually holds recoverable review cards. */}
       <RecoveryNotice />
 
       <OtherUsersNotice otherUserIds={otherUserIds} />
 
-      {/* #931 — learner content first: Continue learning, then Review due,
+      {/* #931: learner content first: Continue learning, then Review due,
           then quick stats, then the secondary actionable cards. */}
       {userId && (
         <div className="mb-4">
@@ -61,7 +61,7 @@ export default function DashboardOverviewTab({
         </div>
       )}
 
-      {/* #1417 — the optional BYOK invitation sits BELOW Weitermachen: for a
+      {/* #1417: the optional BYOK invitation sits BELOW Weitermachen: for a
           fresh learner "start your first lesson" is the primary message, the
           AI invite is secondary. Self-gating (no key + not dismissed). */}
       <AiInviteCard />

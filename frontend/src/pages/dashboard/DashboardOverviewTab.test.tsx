@@ -2,7 +2,7 @@
  * DashboardOverviewTab structure tests (#1417).
  *
  * Pins the architect's placement decision: the AI invitation card
- * renders BELOW the "Weitermachen" (Continue Learning) section —
+ * renders BELOW the "Weitermachen" (Continue Learning) section,
  * for a fresh learner "start your first lesson" is the primary
  * message, the AI invite is secondary. Also pins that no
  * warning-styled API-key notice renders anywhere on the tab.
@@ -14,7 +14,7 @@ import {beforeEach, describe, expect, it, vi} from "vitest";
 
 import DashboardOverviewTab from "./DashboardOverviewTab";
 
-// Sibling cards stub out their storage reads — this test is about the
+// Sibling cards stub out their storage reads; this test is about the
 // tab's ordering, each card has its own dedicated tests.
 vi.mock("../../components/dashboard/ContinueLearning", () => ({
     default: () => <div data-testid="continue-learning" />,
