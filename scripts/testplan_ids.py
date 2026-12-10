@@ -819,6 +819,11 @@ def assign(root: Path = REPO, manual: dict[int, int] | None = None) -> AssignOut
     ``manual`` maps a DE checkbox line to its EN checkbox line for the cases
     the automatic pairing refuses (a section whose checkboxes are ordered
     differently in DE and EN). Those decisions are made by a human.
+
+    A DE/EN pair whose plans both carry no checkpoint is an index of the
+    modular plan files (#4037): its IDs live in their tables, so the pair,
+    its files and its register entries are left as they are (#4053), the
+    same condition under which ``check_plan`` skips it.
     """
     register_path = root / REGISTER_REL
     register = load_register(register_path)
@@ -827,6 +832,8 @@ def assign(root: Path = REPO, manual: dict[int, int] | None = None) -> AssignOut
         plans = _read_plans(root, spec)
         if isinstance(plans, str):
             raise RegisterError(plans)
+        if len(plans) == 2 and not any(plan.boxes for plan in plans):
+            continue
         counter = [_highest(register, spec.prefix)]
         if len(plans) == 2:
             _assign_pair(spec, plans[0], plans[1], counter, out, manual or {})
