@@ -207,6 +207,9 @@
 
 ### TS-0080 Discover Stufe 1: Facetten, Marken, Leerzustand (EXP-048, #2320-#2324)
 
+> Ort: Entdecken (`/content?tab=discover`). In BEIDEN Speichermodi prüfen
+> (API + Dexie); die Facetten lesen den Suchindex und sind modusunabhängig.
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0579 | Zielsprache-Facette neben der Quellsprache sichtbar; Marken tragen ihre Trefferzahl, nur belegte Ziele der aktiven Quellsprache, nach Menge sortiert; Auswahl filtert die Liste (#2322) | | | |
@@ -221,6 +224,9 @@
 
 ### TS-0081 Discover Stufe 2: Einstiege, Quellen-Facette, Sprachnamen-Suche (EXP-048, #2329-#2331)
 
+> Ort: Entdecken (`/content?tab=discover`). In BEIDEN Speichermodi prüfen
+> (API + Dexie); die Facetten lesen den Suchindex und sind modusunabhängig.
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0588 | Einstieg-Steuerung („Ich möchte") als erste dauerhaft sichtbare Marke; drei Vorbelegungen mit Trefferzahl: Sprache lernen / Fachgebiet / Alles (#2331) | | | |
@@ -234,6 +240,10 @@
 
 ### TS-0082 Discover Stufe 3: schubweises Rendern (EXP-048, #2333)
 
+> Ort: Entdecken (`/content?tab=discover`). Um über 24 Treffer zu kommen, den
+> Einstieg auf "Alles" und die Quellsprache auf "Alle Sprachen" stellen. In
+> BEIDEN Speichermodi prüfbar; die Logik ist modusunabhängig.
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0596 | Bei mehr als 24 Treffern werden zunächst 24 gezeigt; „Weitere anzeigen" lädt den nächsten Schub; die Trefferzahl über der Liste bleibt die volle Zahl (#2333) | | | |
@@ -243,6 +253,12 @@
 | TC-0600 | **iOS-Standalone (zum Home-Bildschirm hinzugefügt, Dexie-Modus):** „Weitere anzeigen" ist tippbar (>=44px), und der Zurück-Weg (Geste / Navigation) bleibt nach dem Nachladen erhalten | | | |
 
 ### TS-0083 Discover Stufe 3: Tippfehler-Toleranz + Rangfolge in der Suche (EXP-048, #2336)
+
+> Ort: Entdecken (`/content?tab=discover`), Suchfeld. Schwelle bewusst
+> überschritten: das Merkmal war laut Exploration erst ab etwa 200 Sets
+> vorgesehen (aktuell rund 46) und wird auf ausdrückliche Nutzer-Entscheidung
+> schon jetzt gebaut. In BEIDEN Speichermodi prüfbar; die Logik ist
+> modusunabhängig.
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
@@ -254,6 +270,13 @@
 | TC-0606 | **iOS-Standalone (zum Home-Bildschirm hinzugefügt, Dexie-Modus):** die Tippfehler-Suche funktioniert ohne Netz genauso wie im Server-Modus | | | |
 
 ### TS-0084 Discover Stufe 3: Sprachpaar-Auswahl (alternativer Einstieg, aufklappbar) (EXP-048, #2337, #2359)
+
+> Ort: Entdecken (`/content?tab=discover`), Bereich "Sprachpaare" über der
+> Trefferliste. Schwelle bewusst überschritten: laut Exploration erst ab etwa 30
+> belegten Paaren vorgesehen (aktuell 14) und auf ausdrückliche
+> Nutzer-Entscheidung schon jetzt gebaut. Sichtbar im Einstieg "Sprache lernen"
+> und "Alles", sobald mehr als ein Sprachpaar belegt ist. In BEIDEN
+> Speichermodi prüfbar; die Logik ist modusunabhängig.
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
@@ -270,6 +293,11 @@
 
 ### TS-0085 Set-Status bleibt erhalten (aktiv/zurückgestellt/abgeschlossen, beide Modi)
 
+> Ort: Meine Inhalte (`/content?tab=my`) → Set-Aktionen-Menü (Drei-Punkte)
+> eines heruntergeladenen Sets. In BEIDEN Speichermodi prüfen (Desktop/
+> Server = API-Modus; GitHub-Pages-PWA = Dexie-Modus), da der Bug früher nur
+> im API-Modus auftrat.
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0617 | Set auf **Zurückgestellt** setzen → in eine andere Maske wechseln (z. B. Dashboard) → zurück zu Meine Inhalte → Status ist WEITERHIN „Zurückgestellt" (nicht wieder „Aktiv") | | | |
@@ -279,6 +307,10 @@
 | TC-0621 | iPhone-PWA: gleicher Ablauf (dort ursprünglich beobachtet) | | | |
 
 ### TS-0086 Weitermachen-Vorschlag: Rangfolge und sichtbarer Set-Abschluss (#2123, #3020)
+
+> Ort: Dashboard → Übersicht, oberster Block "Weitermachen" / "Continue
+> Learning". In BEIDEN Speichermodi prüfen (API + Dexie), die Logik ist
+> modus-unabhängig.
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
@@ -294,6 +326,10 @@
 
 ### TS-0087 Weitermachen: jede Zeile per X ausblendbar (#3023)
 
+> Ort: Dashboard → Übersicht, Block "Weitermachen". In BEIDEN Speichermodi
+> prüfen (API + Dexie), die Ablage ist modus-unabhängig (localStorage +
+> Dexie-userData-Spiegel).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0631 | Jede Zeile trägt rechts ein X - unabhängig vom Modus: Fortsetzen, Nächste Lektion, fällige Wiederholung, abgeschlossenes Set | | | |
@@ -307,6 +343,10 @@
 
 ### TS-0088 Weitermachen: Schrittzähler nennt den Wiedereinstieg (#3076)
 
+> Ort: Dashboard → Übersicht, Block "Weitermachen", Zeile "Fortsetzen". Vorher
+> zählte "Aufgabe 1/8" die bewerteten Übungen; die Wiederaufnahme landete auf
+> einem anderen Schritt.
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0639 | Eine Lektion mit acht Schritten öffnen, die erste Übung beantworten, dann zwei Theorieschritte weiter (Schritt 4), über das Menü verlassen | | | |
@@ -314,6 +354,10 @@
 | TC-0641 | Klick auf „Fortsetzen" → Resume-Dialog → „Fortsetzen" landet auf genau dem Schritt, den die Zeile nennt | | | |
 
 ### TS-0135 Lektion abschließen ohne Knopf (#3792)
+
+> Ort: Lektion, Zusammenfassung; danach Set-Ansicht und Dashboard. Vorher schloss
+> nur der Knopf "Als abgeschlossen markieren" eine Lektion ab; wer mit "Nächste
+> Lektion" weiterging, behielt sie als offen, ohne Lektions-XP.
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
@@ -325,6 +369,12 @@
 | TC-0978 | Ohne Lernprofil (z. B. über einen Teilen-Link) bis zur Zusammenfassung spielen: der Hinweis sagt, dass ohne Lernprofil nichts gespeichert wird | | | |
 
 ### TS-0089 Update-Schutz: kein stiller Fortschrittsverlust beim Set-Update (#2128)
+
+> Ort: Meine Inhalte, ein bereits GELERNTES Set (Fortschritt + Wiederholungskarten
+> vorhanden), für das ein Update verfügbar ist. In BEIDEN Speichermodi prüfen.
+> Hintergrund: ein Update, das Übungs-/Karten-Identitäten ändert (z. B. eine
+> Antwort-Korrektur), würde Wiederholungskarten verwaisen. Der Schutz hängt an
+> einem echten Alt-gegen-neu-Vergleich, nicht an einem pauschalen Abschalten.
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
@@ -349,6 +399,13 @@
 
 ### TS-0090 Ausmusterung: archivierter Fortschritt bei retired_ids (#2188)
 
+> Ort: Inhalte-Seite, Set mit Lernfortschritt, dessen Update im Set-Manifest
+> `retired_ids` deklariert (Autor hat Übungen bewusst ausgemustert). In BEIDEN
+> Speichermodi prüfen. Hintergrund: eine erklärte Ausmusterung ist kein
+> Versehen - der zugehörige Fortschritt wird ARCHIVIERT (nicht gelöscht, nicht
+> verwaist), verlässt Wiederholungsplanung und Fälligkeitszahlen, und der
+> Nutzer erfährt es einmal, mit Zahl.
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0661 | Update eines Sets mit deklarierten Ausmusterungen anwenden (manuell oder Sync): Es erscheint EIN Hinweis-Toast mit der Anzahl („N Übungen wurden vom Autor ausgemustert; der zugehörige Lernfortschritt ist archiviert."). | | | |
@@ -358,6 +415,14 @@
 | TC-0665 | Sprache prüfen: der Hinweis erscheint in der App-Sprache (de/ja/ko stichprobenartig). | | | |
 
 ### TS-0091 Wiederherstellung: Wiederholungsfortschritt nach ja/ko/zh-Korrektur (#2161)
+
+> Ort: Dashboard (Übersicht). Hintergrund: die drei A1-Sets Japanisch, Koreanisch
+> und Chinesisch wurden im Juli 2026 mit einer Umschrift-Korrektur neu
+> veröffentlicht, die die Antworttexte von 172 Wiederholungs-Elementen änderte
+> (66 ja / 58 ko / 48 zh). Wiederholungskarten hängen am Antworttext, also fielen
+> bereits angelegte Karten für die geänderten Elemente still aus der Planung.
+> In BEIDEN Speichermodi prüfen. Nur diese drei Sets sind betroffen; alle anderen
+> Sets bleiben unberührt.
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
@@ -411,6 +476,9 @@
 
 ### TS-0094 Einzelne Lektion löschen (#2064)
 
+> Ort: Meine Inhalte (`/content?tab=my`) → Meine Lektionen → ein Set mit
+> MEHREREN Lektionen (z. B. nach einem Buch-Import) → "Lektionen verwalten".
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0689 | Vorbereitung: Buch importieren/erzeugen (mehrere Lektionen in einem Set) ODER ein mehrlektioniges eigenes Set; 1-2 Lektionen spielen (Fortschritt + Wiederholungskarten erzeugen) | | | |
@@ -426,6 +494,9 @@
 | TC-0699 | Backup-Zeitpunkt: VOR dem Löschen ein Backup (.alb) erstellen → Lektion löschen → Backup importieren → die Lektion ist wieder da (korrekt: ein Backup ist eine Momentaufnahme, KEIN Bug) | | | |
 
 ### TS-0095 Mehrere Lektionen auf einmal löschen (#2065)
+
+> Ort: Meine Inhalte (`/content?tab=my`) → Meine Lektionen → ein Set mit
+> MEHREREN Lektionen → "Lektionen verwalten".
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
@@ -446,6 +517,8 @@
 
 ### TS-0096 Content-Repo trennen vs. Fortschritt löschen (#1651 / #1652)
 
+> Ort: Settings → Daten → Content-Repo-Liste → "Entfernen".
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0714 | Standard (Häkchen NICHT gesetzt): beruhigender Hinweis, dass der Lernfortschritt ERHALTEN bleibt und beim Wiederverbinden zurückkommt | | | |
@@ -455,6 +528,8 @@
 | TC-0718 | Häkchen erscheint nur wenn es Fortschritt zu löschen gibt (Dexie-Modus) | | | |
 
 ### TS-0097 Empfohlene Repositories: Buttons pro Zeile (#2558)
+
+> Ort: Settings → Daten → Empfohlene Repositories.
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|

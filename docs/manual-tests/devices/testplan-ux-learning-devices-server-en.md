@@ -29,62 +29,62 @@
 | TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
 |----|------|-----------------|----|-----------------------------------|
 | TC-0727 | Provider table: enter key → "Test" → "Connection ok" | | | |
-| TC-0728 | "Generate exercises" for theory-only: AI delivers result | | | |
-| TC-0729 | Quality of generated exercises: sensible? Type variety? | | | |
-| TC-0730 | "Continue session" after chat import: AI knows context | | | |
-| TC-0731 | Tutor chat (assistant-ui, #1126): type → send (or Enter), answer streams in; 7-step cycle progress advances; reading aloud + dictation work; resuming a regular session shows previous conversation | | | |
-| TC-0927 | Tutor chat on connection error (#3377, API mode): while an answer streams, stop backend (or go offline) → under answer stands "Answer could not be loaded." with "Retry", plus error toast; restart backend, "Retry" → answer comes, hint vanishes. Aborting a running answer itself shows NO error. Resuming a regular session with backend stopped → instead of greeting stands "Previous conversation could not be loaded. Nothing was deleted." with "Retry"; after backend start click loads conversation | | | |
-| TC-0732 | Imported session, first opening: AI starts on its own with first question (no user turn first), chat starts empty | | | |
-| TC-0984 | Imported session reload, reopen via "Continue session" and open session URL in second tab (#3806): every time stored history present (first AI question, before it no user bubble), and AI does not ask again. Dev tools (Network) show no new chat request: in browser version no POST to AI provider (e.g. api.anthropic.com/v1/messages), in desktop app no POST .../message/stream. A new tab may load model list per GET; that is no chat request | | | |
-| TC-0950 | Auto-loop in browser version (#3436): in Pages build (Dexie) run a session to step 7; under chat appears hint with monitor symbol: in desktop app a new cycle then starts automatically, browser version cannot yet. Before step 7 no hint; in desktop app at step 7 no hint, new cycle starts there | | | |
-| TC-0733 | AI content validation: report sensible? Provider+model displayed? | | | |
-| TC-0734 | No button without key leads to error toast (disabled + tooltip) | | | |
-| TC-0985 | Privacy hint before sending (#3812, #3840): the hint under cost estimate of AI content check (`ai-validation-privacy`) and in quality step when sharing (`content-ai-privacy`) name what is sent: AI content check the cards of the set (ID, front, back, notes, as full list), the check when sharing the lessons to be shared (among others cards, texts and exercises), both additionally source language, target language and level of set, but neither profile nor learning progress; and that provider additionally among others IP address and API key receives (in every UI language with "among others" or equivalent, never as complete list); the hint when sharing names provider in both sentences with its name from settings (e.g. "Anthropic Claude"), in every UI language, never with internal ID ("anthropic") and never as `{provider}`; link "Privacy policy" opens privacy policy of docs site in UI language in new tab (German without prefix, English under `.../docs/en/legal/privacy/`) | | | |
+| TC-0728 | "Generate exercises" on theory-only: AI returns a result | | | |
+| TC-0729 | Quality of the generated exercises: sensible? type variety? | | | |
+| TC-0730 | "Continue session" after chat import: AI knows the context | | | |
+| TC-0731 | Tutor chat (assistant-ui, #1126): type → send (or Enter), the reply streams in; the 7-step cycle progress advances; read-aloud + dictation work; resuming a regular session shows the prior conversation | | | |
+| TC-0927 | Tutor chat on a connection failure (#3377, API mode): stop the backend (or go offline) while a reply streams → under the reply it says "The reply could not be loaded." with "Try again", plus an error toast; start the backend again, "Try again" → the reply arrives and the notice disappears. Cancelling a running reply yourself shows NO error. Resume a regular session with the backend stopped → instead of the welcome it says "The earlier conversation could not be loaded. Nothing was deleted." with "Try again"; once the backend runs, the click loads the history | | | |
+| TC-0732 | Imported session, first open: the AI asks the first question on its own (no user turn first), the chat starts clean | | | |
+| TC-0984 | Reload an imported session, reopen it via "Continue session" and open the session URL in a second tab (#3806): each time the stored conversation is there (the AI's first question, no user bubble before it), and the AI does not ask again. The developer tools (network) show no new chat request: in the browser version no POST to the AI provider (e.g. api.anthropic.com/v1/messages), in the desktop app no POST .../message/stream. A new tab may still load the model list with a GET; that is not a chat request | | | |
+| TC-0950 | Auto-loop in the browser version (#3436): in the Pages build (Dexie) take a session to step 7; below the chat a notice with a monitor icon appears: in the desktop app a new cycle starts automatically after that, the browser version cannot do it yet. No notice before step 7; in the desktop app no notice at step 7, the new cycle starts there | | | |
+| TC-0733 | AI content validation: report sensible? provider+model shown? | | | |
+| TC-0734 | No button without a key leads to an error toast (disabled + tooltip) | | | |
+| TC-0985 | Privacy note before sending (#3812, #3840): the note below the cost estimate of the AI content check (`ai-validation-privacy`) and the one in the quality step when sharing (`content-ai-privacy`) name what is sent: the AI content check the set's cards (identifier, front, back, notes, as a complete list), the review when sharing the lessons to be shared (among other things cards, texts and exercises), both also the set's source language, target language and level, but neither profile nor learning progress; and that the provider also receives, among other things, the IP address and the API key (in every UI language with "among other things" or its equivalent, never as a complete list); the sharing note names the provider in both sentences as the settings do (e.g. "Anthropic Claude"), in every UI language, never by its internal id ("anthropic") and never as `{provider}`; the "Privacy policy" link opens the docs site's privacy policy in the UI language in a new tab (German without a prefix, English under `.../docs/en/legal/privacy/`) | | | |
 
 ### TS-0100 Batch Generation "Exercises for All Lessons" (#1896)
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0735 | My Content → My Lessons, set in which ALL lessons already have exercises: button "Generate exercises for all lessons" immediately disabled, tooltip "All lessons already have exercises." (no click needed, no info toast) | | | |
-| TC-0736 | Set with at least ONE lesson without exercises: button active, cost confirmation → progress → result toast as before | | | |
-| TC-0737 | After successful run (all lessons done): button disabled without reload | | | |
+| TC-0735 | My Content → My Lessons, a set where ALL lessons already have exercises: the "Generate for all lessons" button is disabled RIGHT AWAY with the tooltip "All lessons already have exercises." (no click needed, no info toast) | | | |
+| TC-0736 | A set with at least ONE lesson without exercises: button active, cost confirm → progress → result toast as before | | | |
+| TC-0737 | After a successful full run: the button turns disabled without a reload | | | |
 
 ### TS-0101 "Ask AI" Button in Lessons (#2693)
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0738 | Default visible: under every theory block and every exercise appears "Ask AI" button, also without AI key (then grayed with BYOK hint popover instead of hidden) | | | |
-| TC-0739 | Settings → Learning → Interaction → "Show 'Ask AI' button" off: button disappears in running lesson (theory and exercises), without reload | | | |
-| TC-0740 | Toggle on again: button appears immediately | | | |
-| TC-0741 | Toggle state survives reload (localStorage) | | | |
+| TC-0738 | Shown by default: the "Ask AI" button appears under every theory block and exercise, even without an AI key (then greyed-out with a BYOK hint popover instead of being hidden) | | | |
+| TC-0739 | Settings → Learning → Interaction → turn off "Show 'Ask AI' button": the button disappears in the running lesson (theory and exercises), no reload needed | | | |
+| TC-0740 | Turn the toggle back on: the button reappears immediately | | | |
+| TC-0741 | The toggle state survives a reload (localStorage) | | | |
 
 ### TS-0102 AI Key Vault Import (#1765 / #1769)
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0742 | Settings → AI → "Configured providers" → "Import" jumps to Settings → Data and scrolls Key Vault import block visible (#1765) | | | |
-| TC-0743 | Import via "Choose file" OR pasting raw envelope JSON into text field; passphrase always required | | | |
-| TC-0744 | Broken/incomplete JSON → inline error (aria-live), import remains disabled | | | |
-| TC-0745 | After successful import (file OR paste): switch to Settings → AI shows key IMMEDIATELY without reload (#1769) | | | |
-| TC-0746 | Passphrase masked with reveal toggle; key/passphrase never logged | | | |
+| TC-0742 | Settings → AI → "Configured providers" → "Import" jumps to Settings → Data and scrolls the KeyVault import block into view (#1765) | | | |
+| TC-0743 | Import via "Choose file" OR paste the raw envelope JSON into the textarea; passphrase always required | | | |
+| TC-0744 | Malformed/incomplete JSON → inline error (aria-live), Import stays disabled | | | |
+| TC-0745 | After a successful import (file OR paste): switching to Settings → AI shows the key IMMEDIATELY, without a reload (#1769) | | | |
+| TC-0746 | Passphrase masked with a reveal toggle; key/passphrase never logged | | | |
 
 ### TS-0103 Cross-App Vault Import (Topos → Adaptive Learner) (#2512)
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0747 | A Topos-exported .alk file (format "topos-ai-keys") imports without "foreign file" rejection; passphrase of FILE asked | | | |
-| TC-0748 | Topos key under "google" lands after import on provider "Gemini" (Settings → AI shows it there) | | | |
-| TC-0749 | Wrong passphrase → warning, no key written | | | |
-| TC-0750 | AL export unchanged: exported file still carries format "adaptive-learner-keys" | | | |
+| TC-0747 | An .alk file exported from Topos (format "topos-ai-keys") imports without a "foreign file" rejection; the FILE's passphrase is asked | | | |
+| TC-0748 | The Topos key stored under "google" lands on the "Gemini" provider after the import (Settings → AI shows it there) | | | |
+| TC-0749 | Wrong passphrase → warning, no key is written | | | |
+| TC-0750 | AL export unchanged: an exported file still carries the format "adaptive-learner-keys" | | | |
 
 ### TS-0104 Perplexity Provider (OpenAI-compatible, server mode only) (#2512)
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0751 | Settings → AI: "Perplexity" appears in provider selection (after Gemini) | | | |
-| TC-0752 | Server mode (make dev): pplx--key save, model picker shows static sonar list (sonar, sonar-pro, sonar-reasoning) | | | |
-| TC-0753 | Server mode: session message with active Perplexity delivers an answer (model sonar-pro as default) | | | |
-| TC-0754 | Browser mode (Dexie/PWA): Perplexity visible but marked "desktop only" (no dead menu item, no CORS error) | | | |
+| TC-0751 | Settings → AI: "Perplexity" appears in the provider selection (after Gemini) | | | |
+| TC-0752 | Server mode (make dev): store a pplx- key, the model picker shows the static sonar list (sonar, sonar-pro, sonar-reasoning) | | | |
+| TC-0753 | Server mode: a session message with Perplexity active returns a response (model sonar-pro as the default) | | | |
+| TC-0754 | Browser mode (Dexie/PWA): Perplexity is visible but marked "desktop only" (no dead menu item, no CORS error) | | | |
 
 ### TS-0105 PRIO 6: Themes (subjective aesthetics)
 
@@ -96,7 +96,7 @@
 | TC-0756 | Dark: readable, app icon light variant | | | |
 | TC-0757 | Ocean, Forest, Sepia, High-Contrast | | | |
 | TC-0758 | Catppuccin Mocha, Soft Pop, Amethyst Haze | | | |
-| TC-0759 | Buttons contrast-rich on ALL themes? | | | |
+| TC-0759 | Buttons high-contrast on ALL themes? | | | |
 | TC-0760 | Dropdowns: opaque background (not transparent)? | | | |
 | TC-0761 | Share card: theme tokens correct? | | | |
 
@@ -109,8 +109,8 @@
 | TC-0762 | "Add to Home Screen" → app icon correct | | | |
 | TC-0763 | PWA starts in Dexie mode | | | |
 | TC-0764 | Safe-area insets respected | | | |
-| TC-0765 | Mobile nav = hamburger drawer (bottom tab bar removed in #1512); drawer links 44px, closes after navigation | | | |
-| TC-0766 | Tap offset on iPhone (#1569, fixed with #2984 + #3004, reading 7 from 2026-09-10): in a lesson focus a free-text field, type, close keyboard, tap into field again, then tap an MC tile. Caret sits in field, every tap hits element under finger. On fallback: enable Settings → Diagnosis & Support > "Tap and viewport probe", mark mis-tap with "Off target!", copy values and protocol to reopened issue #1569 | | | |
+| TC-0765 | Mobile nav = hamburger drawer (the bottom tab bar was removed in #1512); drawer links 44px, closes after navigation | | | |
+| TC-0766 | Tap offset on the iPhone (#1569, fixed by #2984 + #3004, device reading 7 on 2026-09-10): in a lesson focus a free-text field, type, close the keyboard, tap the field again, then tap an MC tile. The caret sits in the field and every tap hits the element under the finger. On a regression: Settings > Diagnostics & Support > "Tap & viewport probe" on, mark the mis-tap with "Daneben!", "Werte kopieren", and attach the protocol to the reopened issue #1569. | | | |
 
 #### TS-0107 Theory Reading Aloud on iOS: Long Text (#1928) – MANDATORY
 
@@ -118,11 +118,11 @@
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0767 | On iPhone open a lesson with long theory text, start reading aloud | | | |
-| TC-0768 | Text read COMPLETELY and does not break after ~15 seconds | | | |
-| TC-0769 | With multi-part theory block lesson switches automatically to next step during reading (chunking does not falsify position in text) | | | |
-| TC-0770 | Between parts no audible stutter | | | |
-| TC-0771 | Known platform limit, NOT error: pause/continue does not work on iOS Safari (there stop + restart app) | | | |
+| TC-0767 | On the iPhone, open a lesson with a long theory text and start read-aloud | | | |
+| TC-0768 | The text is read **completely** and does not break off after ~15 seconds | | | |
+| TC-0769 | On a multi-step theory block the lesson auto-advances to the next step while reading (chunking must not distort the position in the text) | | | |
+| TC-0770 | No audible stutter between chunks | | | |
+| TC-0771 | Known platform limit, NOT a bug: pause/resume has no effect on iOS Safari (it stops and restarts there) | | | |
 
 #### TS-0108 Reading Aloud Continues When Screen Turns Off Automatically (#2666) – MANDATORY
 
@@ -130,53 +130,72 @@
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0772 | On iPhone (Safari) open a lesson, start reading aloud and do NOT touch device | | | |
-| TC-0773 | Wait until just before normal screen lock timeout (leave phone lying): screen stays on as long as reading aloud | | | |
-| TC-0774 | Reading aloud runs uninterrupted to end of text | | | |
-| TC-0775 | With setting "Keep screen on in lessons" off (Settings → Learning > Interaction): after "Stop" or end of reading aloud screen may again turn off automatically (wake lock released) | | | |
-| TC-0920 | Silent reading (#3358): setting on (default), read a theory step without touching device and without reading aloud: screen stays on beyond lock timeout | | | |
-| TC-0921 | In lesson summary (#3358) screen may again turn off automatically; same with setting off | | | |
-| TC-0922 | App switch during reading aloud (#3358): briefly switch to another app and return, then leave device lying: screen stays on | | | |
-| TC-0776 | Same flow on Android device (Chrome) | | | |
-| TC-0777 | Known platform limit, NOT error: manually pressing lock/power button turns screen off immediately and stops playback – no web API can prevent that | | | |
+| TC-0772 | On the iPhone (Safari), open a lesson, start read-aloud, and do NOT touch the device | | | |
+| TC-0773 | Wait past the device's normal auto-lock timeout (leave the phone alone): the screen stays on for as long as read-aloud is playing | | | |
+| TC-0774 | Read-aloud plays uninterrupted through to the end of the text | | | |
+| TC-0775 | With the setting "Keep the screen on in lessons" off (Settings > Learning > Interaction): after "Stop" or the end of read-aloud, the screen is again allowed to auto-lock normally (the wake lock is released) | | | |
+| TC-0920 | Silent reading (#3358): setting on (the default), read a theory step without touching the device and without read-aloud: the screen stays on past the auto-lock timeout | | | |
+| TC-0921 | On the lesson summary (#3358) the screen may auto-lock again; the same with the setting off | | | |
+| TC-0922 | App switch during read-aloud (#3358): switch to another app briefly, come back, then leave the device alone: the screen stays on | | | |
+| TC-0776 | Repeat the same flow on an Android device (Chrome) | | | |
+| TC-0777 | Known platform limit, NOT a bug: manually pressing the lock/power button still turns the screen off immediately and stops playback - no web API can prevent that | | | |
 
 #### TS-0132 Stop Reading Aloud for This Lesson (#3760)
 
+> The X in the read-aloud player ends read-aloud for the current lesson. The
+> saved "Auto read-aloud" setting is not touched; switching it off for good
+> is done with the toggle in the lesson options only.
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0956 | Open lesson, in lesson options switch "Auto-read" on: player appears at bottom, right stands an X ("End reading"), no separate stop button | | | |
-| TC-0957 | Tap X: playback ends, player disappears, switch "Auto-read" in this lesson off | | | |
-| TC-0958 | "Continue" to next step: nothing read aloud, player stays away | | | |
-| TC-0961 | Open another lesson: it is read aloud automatically again, switch on | | | |
-| TC-0960 | Tap X there again, then switch "Auto-read" in lesson options on again: current step read immediately, player appears again | | | |
-| TC-0962 | Switch "Auto-read" off in lesson options and open another lesson: "Auto-read" stays off | | | |
+| TC-0956 | Open a lesson, turn on "Auto read-aloud" in the lesson options: the player appears at the bottom with an X on the right ("End read-aloud"), no separate stop button | | | |
+| TC-0957 | Tap the X: playback ends, the player disappears, the "Auto read-aloud" toggle is off in this lesson | | | |
+| TC-0958 | "Next" to the following step: nothing is read, the player stays away | | | |
+| TC-0961 | Open another lesson: it is read aloud automatically again, the toggle is on | | | |
+| TC-0960 | Tap the X there again, then turn the toggle in the lesson options back on: the current step is read at once and the player reappears | | | |
+| TC-0962 | Switch the toggle in the lesson options off and open another lesson: "Auto read-aloud" stays off | | | |
 
 #### TS-0139 Reading Aloud Uses Device Voice (#3805)
 
+> An online voice (in Chrome the "Google ..." voices) sends the text being read
+> to its provider. With "Default (auto-pick)" the app takes a voice of the
+> device whenever there is one for the language; a voice you choose yourself
+> always applies. In the first moments after a page loads, a tap can still read
+> with an online voice, because the device has not yet made its own voices
+> available; the privacy policy says so too.
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0995 | Windows or macOS, Chrome: Settings → Learning > Reading aloud and dictation > Voice on "Default (auto)", open a German lesson and read theory step with read-aloud button, with key R, with "Read all" and with "Auto-read" on: it reads a system voice (for comparison briefly choose "Google Deutsch": both sound noticeably different) | | | |
-| TC-0996 | "Auto-read" on: close browser completely, reopen, open lesson directly from dashboard without visiting settings first: already first step read by system voice, not "Google Deutsch", and R afterwards reads with it too | | | |
-| TC-0997 | Choose "Google Deutsch" in list: button, key R and "Read all" read with "Google Deutsch" (own choice applies, also for online voice) | | | |
-| TC-0998 | Chrome under Linux (offers only online voices by itself): with "Default (auto)" app still reads aloud, then with "Google Deutsch" | | | |
+| TC-0995 | Windows or macOS, Chrome: Settings > Learning > Reading aloud and dictation > Voice set to "Default (auto-pick)", open a German lesson and have the theory step read with the read-aloud button, with the R key, with "Read all" and with "Auto read-aloud" on: a system voice reads (to compare, briefly pick "Google Deutsch" in the list: the two sound clearly different) | | | |
+| TC-0996 | "Auto read-aloud" on: close the browser completely, reopen it, open the lesson straight from the dashboard, without visiting Settings first: the very first step is read by a system voice, not "Google Deutsch", and R then reads with it as well | | | |
+| TC-0997 | Pick "Google Deutsch" in the list: button, R key and "Read all" read with "Google Deutsch" (your own choice applies, also for an online voice) | | | |
+| TC-0998 | Chrome on Linux (offers only online voices on its own): with "Default (auto-pick)" the app still reads aloud, then with "Google Deutsch" | | | |
 
 #### TS-0133 "Install as App" Hint as Card on Dashboard (#3765)
 
+> On an iPhone in Safari (not opened from the home screen) the hint appears as
+> a dismissable card at the top of the dashboard, no longer as a bar fixed at
+> the bottom of the screen.
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0964 | New profile on iPhone in Safari: start page, onboarding and assessment show no install hint; "Next question" and "Continue later" tappable without detour | | | |
-| TC-0965 | On dashboard stands card "Install as app" at top of page flow and scrolls with; "Learning path" and "Create lesson" remain tappable | | | |
-| TC-0966 | Contents (last "Download") and Settings > Learning ("Reset progress") tappable to page end | | | |
-| TC-0967 | Close card: it does not come back after reload either; instructions in settings remain reachable | | | |
+| TC-0964 | Fresh profile on the iPhone in Safari: the start page, onboarding and assessment show no install hint; "Next question" and "Continue later" can be tapped directly | | | |
+| TC-0965 | On the dashboard the "Install as an app" card sits at the top in the page flow and scrolls with it; "Learning Path" and "Create a lesson" stay tappable | | | |
+| TC-0966 | Content (the last "Download") and Settings > Learning ("Reset progress") can be tapped down to the end of the page | | | |
+| TC-0967 | Dismiss the card: it does not come back after a reload; the instructions in Settings stay available | | | |
 
 #### TS-0134 Banner "Add to Home Screen" as Card on Dashboard (#3782)
 
+> In Chrome on Android or on the desktop (not installed) the banner appears as
+> a card at the top of the dashboard, no longer as a bar fixed at the bottom of
+> every page.
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0968 | New profile in Chrome on Android: start page, onboarding and assessment show no banner; "Next question" and "Continue later" tappable without detour | | | |
-| TC-0969 | On dashboard stands card "Add to home screen" at top of page flow, also if app switched there only later; "Learning path" and "Create lesson" remain tappable | | | |
-| TC-0970 | Settings > Learning ("Reset progress") tappable to page end, on phone and desktop | | | |
-| TC-0971 | "Not now": card does not come back after reload (only after 7 days); "Install" opens browser install dialog | | | |
+| TC-0968 | Fresh profile in Chrome on Android: the start page, onboarding and assessment show no banner; "Next question" and "Continue later" can be tapped directly | | | |
+| TC-0969 | On the dashboard the "Add to home screen" card sits at the top in the page flow, also when the app only got there later; "Learning Path" and "Create a lesson" stay tappable | | | |
+| TC-0970 | Settings > Learning ("Reset progress") can be tapped down to the end of the page, on the phone and on the desktop | | | |
+| TC-0971 | "Not now": the card does not come back after a reload (only after 7 days); "Install" opens the browser's install dialog | | | |
 
 #### TS-0109 App Update as Installed iOS PWA (#1357 / #1873) – MANDATORY
 
@@ -184,29 +203,34 @@
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0778 | Install PWA on home screen, note build hash under Settings > About | | | |
-| TC-0779 | Deploy new build, bring app back from background (do NOT restart): update banner appears | | | |
-| TC-0780 | Banner additionally shows hint "Close app and reopen" – this hint must never be missing on iOS standalone | | | |
-| TC-0781 | Tap "Update": banner disappears and does NOT come back after reload (accept suppression) | | | |
-| TC-0782 | Fully close and reopen app: build hash under About is the new one | | | |
-| TC-0783 | On a NON-iOS device (Android/Desktop) same flow: restart hint must NOT appear there | | | |
+| TC-0778 | Install the PWA on the home screen, note the build hash under Settings > About | | | |
+| TC-0779 | Deploy a newer build, bring the app back from the background (do not relaunch it): the update banner appears | | | |
+| TC-0780 | The banner ALSO shows the hint "close the app and reopen it" - this hint must never be missing on iOS standalone | | | |
+| TC-0781 | Tap "Update": the banner disappears and does NOT come back after a reload (accept suppression) | | | |
+| TC-0782 | Fully close and reopen the app: the build hash under About is the new one | | | |
+| TC-0783 | On a NON-iOS device (Android/desktop) run the same flow: the restart hint must NOT appear there | | | |
 
 #### TS-0110 "What's New" Hint Window Remains Closable (#2266)
 
+> The desktop/API-mode update banner's "What's new" modal
+> (`DesktopUpdateHost`) must never trap the user, however tall the release
+> and installation notes are. Viewport height is most critical on a short
+> window, so verify the iOS-standalone / phone-portrait shape explicitly.
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0784 | In API/Desktop mode with available update open "What's new?" in banner – window appears with title, scrollable content and always visible X in header | | | |
-| TC-0785 | Long hints: content scrolls; X in header and "Close" button in footer remain reachable (hints never push actions out of view) | | | |
-| TC-0786 | Close via four ways, all work: X in header, "Close" button, Escape key, click on background outside card | | | |
-| TC-0787 | A click INSIDE card does NOT close it | | | |
-| TC-0788 | Short window / iOS standalone: shrink window to portrait height (or installed iOS standalone view) – X remains fixed in header while hints scroll; window remains closable via X, Escape and background tap. Repeat with on-screen keyboard visible | | | |
-| TC-0789 | Keyboard/screen reader: focus moves into window on opening, Tab stays inside, focus returns to "What's new?" button on closing (no axe regression) | | | |
+| TC-0784 | In API/desktop mode with an update available, open the banner's "What's new?" - the modal appears with a title, a scrollable body, and an always-visible X in the header | | | |
+| TC-0785 | Long release notes: the body scrolls; the header X and the footer "Close" button stay reachable (the notes never push the actions off screen) | | | |
+| TC-0786 | Close it four ways, each works: the header X, the footer "Close" button, the Escape key, and a click on the backdrop outside the card | | | |
+| TC-0787 | A click INSIDE the card does NOT close it | | | |
+| TC-0788 | Short viewport / iOS-standalone: shrink the window to a phone-portrait height (or an installed iOS standalone window) - the X stays fixed in the header while the notes scroll; the modal is still closable with the X, Escape, and a backdrop tap. Repeat with the on-screen keyboard raised | | | |
+| TC-0789 | Keyboard/SR: focus moves into the modal on open, Tab stays inside it, and focus returns to the "What's new?" button on close (no axe regression) | | | |
 
 ### TS-0111 Android Chrome
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0790 | "Install app" → maskable icon not cut off | | | |
+| TC-0790 | "Install app" → maskable icon not clipped | | | |
 | TC-0791 | PWA works, Dexie mode | | | |
 
 ### TS-0112 Desktop PWA
@@ -220,40 +244,53 @@
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0794 | Download set → visible in "My Content" (no cache problem) | | | |
+| TC-0794 | Download a set → visible in "My Content" (no cache problem) | | | |
 | TC-0795 | Backup import: no HTTP 413 | | | |
-| TC-0796 | Play lesson through: no workbox errors in console | | | |
-| TC-0797 | Change port → app reachable on new port | | | |
+| TC-0796 | Play a lesson: no workbox errors in the console | | | |
+| TC-0797 | Change the port → app reachable on the new port | | | |
 
 ### TS-0114 PRIO 9: Landing Page (static, #2409)
 
+> The landing page at `/start/` (DE) and `/start/en/` (EN) is real static
+> HTML in the Pages artifact - no React, no client-side loading. It carries
+> no numbers that could go stale, on purpose.
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0798 | `astrapi69.github.io/adaptive-learner/start/` loads; core sentence "Eine App, die sich dir anpasst, nicht umgekehrt." visible as headline | | | |
-| TC-0799 | "Open app in browser" leads to app; "Download launcher" leads to release page | | | |
-| TC-0800 | Language switch: "English" top right leads to `/start/en/`, there "German" leads back | | | |
-| TC-0801 | Links below (documentation, repository, learning content) work | | | |
-| TC-0802 | Footer (#3113): "Impressum" leads to `astrapi69.github.io/adaptive-learner/docs/legal/imprint/`, "Datenschutz" to `astrapi69.github.io/adaptive-learner/docs/legal/privacy/`; on `/start/en/` they are "Legal notice" / "Privacy policy" and lead to `astrapi69.github.io/adaptive-learner/docs/en/legal/…` | | | |
-| TC-0803 | Dark system theme: page follows (prefers-color-scheme), text readable | | | |
+| TC-0798 | `astrapi69.github.io/adaptive-learner/start/en/` loads; the core sentence "An app that adapts to you, not the other way around." is visible as the heading. | | | |
+| TC-0799 | "Open the app in your browser" leads into the app; "Download the launcher" leads to the release page. | | | |
+| TC-0800 | Language switch: "Deutsch" (top right on the EN page) leads to `/start/`, and "English" there leads back. | | | |
+| TC-0801 | The bottom links (Documentation, Repository, Learning content) work. | | | |
+| TC-0802 | Footer (#3113): "Legal notice" leads to `astrapi69.github.io/adaptive-learner/docs/en/legal/imprint/`, "Privacy policy" to `astrapi69.github.io/adaptive-learner/docs/en/legal/privacy/`; on `/start/` they read "Impressum" / "Datenschutz" and lead to `astrapi69.github.io/adaptive-learner/docs/legal/…`. | | | |
+| TC-0803 | Dark system theme: the page follows (prefers-color-scheme), text stays readable. | | | |
 | TC-0804 | Mobile (narrow window): single column, no horizontal scrolling | | | |
 
 #### TS-0115 Legal Texts Reachable in App (#3113)
 
+> Legal notice and privacy policy live as help pages on the docs site
+> (`astrapi69.github.io/adaptive-learner/docs/legal/imprint/`, `astrapi69.github.io/adaptive-learner/docs/legal/privacy/`; other languages under
+> `astrapi69.github.io/adaptive-learner/docs/<lang>/legal/…`; UI languages without their own docs version (hi, id, ko) land on the English one).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0805 | App start page `/` (without signed-in learner): under "Read documentation" stand "Impressum · Datenschutzerklärung" (`landing-imprint-link`, `landing-privacy-link`); both open docs page in new tab, in active UI language (German without prefix, English under `astrapi69.github.io/adaptive-learner/docs/en/`) | | | |
-| TC-0806 | Settings → About → card "License & Resources": two new lines "Impressum" and "Datenschutzerklärung" (`about-imprint-link`, `about-privacy-link`), same targets, new tab | | | |
-| TC-0807 | Docs site (#3807, #3139): section "Legal" with both pages in navigation of every language; imprint names name, address and email asteri.raptis@gmail.com (#3878), privacy policy same address and date at top; they address formally in every language, and every version except English says under date that it addresses formally as legal text; de, es, el and ja add that app and remaining help use du (fr, pt and tr not, they mix forms). Scope: app, public preview `astrapi69.github.io/adaptive-learner-content-test` and docs pages, plus sentence about self-installed copies (update check at `api.github.com`). "The most important in brief" lists when data leaves device; one section each for hosting, loading learning content (with automatic checks), GitHub functions with own access token, error reports, AI functions with own key (`api.anthropic.com`, `api.openai.com`, `generativelanguage.googleapis.com`, each with recipient and address), voice input, reading aloud, sharing buttons (Facebook, LinkedIn, X, WhatsApp), external links, storage on device (with sessionStorage, cache storage and docs color scheme), email contact and rights; no statement anymore about YouTube thumbnails. Every language version has same sections in same order. | | | |
-| TC-0808 | Share preview (e.g. in messenger): title, description and image appear (Open Graph data of landing page, not app) | | | |
+| TC-0805 | App start page `/` (no signed-in learner): below "Read the documentation" the row "Legal notice · Privacy policy" (`landing-imprint-link`, `landing-privacy-link`); both open the docs page in a new tab, in the active UI language (German without prefix, English under `astrapi69.github.io/adaptive-learner/docs/en/`). | | | |
+| TC-0806 | Settings → About → card "License & resources": two new rows "Legal notice" and "Privacy policy" (`about-imprint-link`, `about-privacy-link`), same targets, new tab. | | | |
+| TC-0807 | Docs site (#3807, #3139): section "Legal" with both pages in the navigation of every language; the legal notice names name, address and the email asteri.raptis@gmail.com (#3878), the privacy policy the same address and its date at the top; it addresses the reader formally in every language, and every version except the English one says under the date that it uses the formal address as a legal text; de, es, el and ja add that the app and the rest of the help address the reader informally (fr, pt and tr do not, as they mix both forms there). Scope: the app, the public preview `astrapi69.github.io/adaptive-learner-content-test` and the docs pages, plus one sentence on self-installed copies (update check at `api.github.com`). "The short version" lists when data leaves the device; one section each for hosting, loading learning content (with the automatic checks), GitHub features with your own access token, error reports, AI features with your own key (`api.anthropic.com`, `api.openai.com`, `generativelanguage.googleapis.com`, each with recipient and address), voice input, read-aloud, share buttons (Facebook, LinkedIn, X, WhatsApp), external links, storage on the device (with sessionStorage, Cache Storage and the docs colour scheme), contact by email and rights; no statement about YouTube preview images any more. Every language version has the same sections in the same order. | | | |
+| TC-0808 | Share preview (e.g. in a messenger): title, description and image appear (the landing page's Open Graph data, not the app's). | | | |
 
 #### TS-0137 Docs Site Loads Nothing from Third Parties (#3802)
 
+> No page of the docs site loads anything on its own from a host other than
+> `astrapi69.github.io`: no web font, no script, no image, no API call. Check
+> on the published site after the release, with the browser's developer tools
+> (Network, cache disabled).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0986 | `astrapi69.github.io/adaptive-learner/docs/`, privacy policy, an English and a Japanese page open and perform a search (e.g. "Backup"): every request goes to `astrapi69.github.io`, none to `fonts.googleapis.com`, `fonts.gstatic.com`, `api.github.com` or `unpkg.com`. | | | |
-| TC-0987 | Header: reference "astrapi69/adaptive-learner" with GitHub icon present and opens repository on GitHub; version, stars and forks no longer appear. Pencil top right on a page opens its source file on GitHub. | | | |
-| TC-0988 | Text and code appear in system font of device (not Roboto); in narrow window no horizontal scrolling, navigation opens via menu. | | | |
-| TC-0999 | Search a word (e.g. "Backup") and open a hit (#3843): address bar shows page without `?h=`, no request contains search terms; hits not highlighted on page anymore. | | | |
+| TC-0986 | Open `astrapi69.github.io/adaptive-learner/docs/`, the privacy policy, an English and a Japanese page, and run a search (e.g. "backup"): every request goes to `astrapi69.github.io`, none to `fonts.googleapis.com`, `fonts.gstatic.com`, `api.github.com` or `unpkg.com`. | | | |
+| TC-0987 | Header: the link "astrapi69/adaptive-learner" with the GitHub icon is there and opens the repository on GitHub; version, stars and forks no longer appear. The pencil at the top right of a page opens its source file on GitHub. | | | |
+| TC-0988 | Text and code use the device's system font (not Roboto); in a narrow window there is no horizontal scrolling and the navigation opens from the menu. | | | |
+| TC-0999 | Search for a word (e.g. "backup") and open a result (#3843): the address bar shows the page without `?h=`, no request carries the search terms; the matched words are no longer highlighted on the page. | | | |
 
 ### TS-0138 Content loads nothing from other servers (#3803)
 
@@ -287,143 +324,149 @@
 
 ### TS-0116 PRIO 10: Selective Data Export – Voice Recordings Category (#2840)
 
+> Location: Settings > Data > "Export selected data".
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0809 | Group "Media" with category "Voice recordings" visible, default NOT checked (in contrast to learning projects/curricula/progress/subjects which are preselected) | | | |
-| TC-0810 | Without checking: exported file contains NO `speech_recordings` rows, even if present | | | |
-| TC-0811 | Check + export: file contains `speech_recordings` rows of user | | | |
+| TC-0809 | The "Media" group with the "Speech recordings" category is visible, NOT checked by default (unlike Learning projects/Curricula/ Progress/Subjects, which are pre-selected) | | | |
+| TC-0810 | Without checking it: the exported file contains NO `speech_recordings` rows, even when some exist | | | |
+| TC-0811 | Checking it + export: the file contains the user's `speech_recordings` rows | | | |
 
 ### TS-0117 PRIO 11: Preset Avatar Gallery (#2848)
 
+> Location: Settings > General > Profile, below the photo upload.
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0812 | Line "Or choose a figure" with 8 figures visible (Spark, Robot, Star, Cat, Owl, Ghost, Lightning, Heart), each with speaking tooltip/screen-reader name | | | |
-| TC-0813 | Tap figure: success toast, preview at top and avatar in header bar show figure immediately (without reload) | | | |
-| TC-0814 | Chosen figure marked (frame); choosing another moves marking | | | |
-| TC-0815 | Upload photo replaces figure; afterwards NO figure marked; choosing figure over photo asks first (see photo buffer below) | | | |
-| TC-0816 | "Remove" deletes avatar; header bar falls back to initials | | | |
-| TC-0817 | Backup roundtrip: choose figure, export (`.alb`), delete data, import → figure set again | | | |
+| TC-0812 | "Or pick a figure" row with 8 figures visible (Spark, Robot, Star, Cat, Owl, Ghost, Lightning, Heart), each with a speaking tooltip/screen-reader name | | | |
+| TC-0813 | Tapping a figure: success toast, the preview above and the header avatar show the figure immediately (no reload) | | | |
+| TC-0814 | The chosen figure is marked (ring); picking another moves the mark | | | |
+| TC-0815 | Uploading a photo replaces the figure; afterwards NO figure is marked; picking a figure over a photo asks first (see the photo stash below) | | | |
+| TC-0816 | "Remove" clears the avatar; the header falls back to the initials | | | |
+| TC-0817 | Backup round-trip: pick a figure, export (`.alb`), wipe data, import - the figure is set again | | | |
 | TC-0818 | Both storage modes (server + browser) behave identically | | | |
 
 #### TS-0118 Photo Buffer on Figure Switch (#2862)
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0819 | Upload photo and crop, then tap a figure: confirmation dialog appears ("Replace photo?"); Cancel leaves photo and selection unchanged | | | |
-| TC-0820 | Confirm ("Use figure"): figure active and below gallery button "Restore photo" appears | | | |
-| TC-0821 | "Restore photo": photo back (preview + header bar), button disappears | | | |
-| TC-0822 | Figure-to-figure switch: NO dialog (only a real photo is protected) | | | |
-| TC-0823 | After figure choice upload a NEW photo: old buffer cleared (no restore button with outdated photo) | | | |
-| TC-0824 | Backup roundtrip: with filled buffer export → wipe → import; "Restore photo" still works (both storage modes) | | | |
+| TC-0819 | Upload and crop a photo, then tap a figure: a confirmation dialog appears ("Replace your photo?"); cancel leaves photo and selection unchanged | | | |
+| TC-0820 | Confirm ("Use figure"): the figure is active and a "Restore photo" button appears below the gallery | | | |
+| TC-0821 | "Restore photo": the photo is back (preview + header), the button disappears | | | |
+| TC-0822 | Figure-to-figure switch: NO dialog (only a real photo is guarded) | | | |
+| TC-0823 | Upload a NEW photo after picking a figure: the old stash is cleared (no restore button with a stale photo) | | | |
+| TC-0824 | Backup round-trip: with a filled stash export -> wipe -> import; "Restore photo" still works (both storage modes) | | | |
 
 #### TS-0119 Avatar Frame (#2850)
 
+> Location: Settings > General > Profile, below the figure gallery.
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0825 | Line "Avatar frame" with 7 options (None, Bronze, Silver, Gold, Flame, Star, Accent); locked ones show lock and condition ("From level 5", "Needs 3-day streak badge") | | | |
-| TC-0826 | Level unlock: with sufficient level frame selectable; selection places ring immediately around preview AND avatar in header bar (without reload) | | | |
-| TC-0827 | XP purchase (Star 150 / Accent 300): purchase button shows price, first click "Confirm", second click deducts XP (header XP updates live), frame afterwards permanently unlocked and chosen | | | |
-| TC-0828 | Not enough XP: purchase button disabled, no deduction possible | | | |
-| TC-0829 | Badge frame (Flame): only after earned 3-day streak badge selectable | | | |
-| TC-0830 | Frame works on photo avatars AND preset figures equally; "None" removes ring | | | |
-| TC-0831 | Backup roundtrip: choose frame + buy one, export (`.alb`), delete data, import → selection and purchase back | | | |
+| TC-0825 | "Avatar frame" row with 7 options (None, Bronze, Silver, Gold, Flame, Star, Accent); locked ones show a lock and the condition ("From level 5", "Needs the 3-day streak badge") | | | |
+| TC-0826 | Level unlock: with a sufficient level the frame is selectable; selecting puts the ring around the preview AND the header avatar immediately (no reload) | | | |
+| TC-0827 | XP purchase (Star 150 / Accent 300): the buy button shows the price, first click "Confirm", second click deducts the XP (header XP updates live); the frame is permanently unlocked and selected | | | |
+| TC-0828 | Insufficient XP: the buy button is disabled, no deduction possible | | | |
+| TC-0829 | Badge frame (Flame): selectable only after earning the 3-day streak badge | | | |
+| TC-0830 | The frame applies to photo avatars AND preset figures alike; "None" removes the ring | | | |
+| TC-0831 | Backup round-trip: pick a frame + buy one, export (`.alb`), wipe data, import - selection and purchase are back | | | |
 | TC-0832 | Both storage modes behave identically (XP deduction included) | | | |
-| TC-0951 | Ownership follows purchase, not browser (#3445, API mode): buy star frame, then open same user in second browser (or after deleting website data) and open Settings > General > Profile: star unlocked and selectable, XP deducted only once. Same for mascot variant Gold and an arcade game | | | |
-| TC-0952 | Purchases before #3445: a frame bought before update remains unlocked after update, XP does not change on first opening gallery, and afterwards also unlocked in second browser | | | |
+| TC-0951 | Ownership follows the purchase, not the browser (#3445, API mode): buy the Star frame, then open the same user in a second browser (or after clearing site data) and go to Settings > General > Profile: Star is unlocked and selectable, the XP was deducted only once. The same for the Gold mascot variant and an arcade game | | | |
+| TC-0952 | Purchases from before #3445: a frame bought before the update stays unlocked after it, the XP does not change when the gallery first opens, and afterwards the frame is unlocked in a second browser too | | | |
 
 ### TS-0120 Repetition: Only Errors, No Endless Round (#3170)
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0833 | Play a lesson WITHOUT errors: learning path shows for set and lesson NO "Train errors (N)", header badge "N due" and dashboard card "Due for repetition" do NOT count these elements; `/review/<set>` reports "All done" | | | |
-| TC-0834 | Play a lesson with some errors: "Train errors (N)" counts exactly wrongly answered elements (N), not all played; never-wrong elements do not appear in repetition session | | | |
-| TC-0835 | Repetition session with more due elements than "Questions per repetition": subtitle "{shown} of {due} element(s)"; after round "Still N due. Continue?" names EXACTLY not-yet-played elements; "Another round" shows only these; afterwards end ("All done"), no "Another round" anymore, no endless round | | | |
-| TC-0836 | A matching exercise covering several due elements (only ONE question in flow): subtitle counts covered ELEMENTS (e.g. "3 element(s)", not "1 of 3"), summary "N of N corrected" calculates on same basis, and after round nothing remains as "Still N due" | | | |
-| TC-0837 | Settings → Learning > Repetition: new switch "Also repeat error-free elements" stands under "Questions per repetition", default OFF and survives reload | | | |
-| TC-0838 | Switch ON: never-wrong elements come back after 3 resp. 7 days into repetition (badge, dashboard card, session). If session contains such elements, summary says "N of N consolidated" with neutral trend line (no "corrected", no "weaknesses"); "Train errors (N)" still counts only errors | | | |
-| TC-0839 | Learning path status: an error-free played lesson counts as mastered at OFF (both directions, SRS status "mastered", not eternally "due"); at ON again three-in-a-row rule applies | | | |
-| TC-0840 | Check both in browser mode (without server) AND server mode | | | |
+| TC-0833 | Play a lesson with NO mistakes: the learning path shows NO "Train errors (N)" for the set or the lesson, the header badge "N due" and the dashboard card "Due for review" do not count these elements; `/review/<set>` reports "All caught up" | | | |
+| TC-0834 | Play a lesson with some mistakes: "Train errors (N)" counts exactly the elements answered wrong (N), not every element played; never-wrong elements do not appear in the review session | | | |
+| TC-0835 | Review session with more due elements than "Questions per review": subtitle "{shown} of {due} elements"; after the round "Still N due. Keep going?" names EXACTLY the elements not played yet; "Another round" presents only those; then it ends ("All caught up"), no further "Another round", no endless loop | | | |
+| TC-0836 | A matching exercise covering several due elements (only ONE question in the flow): the subtitle counts the ELEMENTS covered (e.g. "3 elements", not "1 of 3"), the summary "N of N corrected" uses the same basis, and nothing lingers as "Still N due" after the round | | | |
+| TC-0837 | Settings > Learning > Review: the new toggle "Also review error-free elements" sits under "Questions per review", is OFF by default and survives a reload | | | |
+| TC-0838 | Toggle ON: never-wrong elements return for review after 3 and 7 days (badge, dashboard card, session). When the session holds such elements, the summary reads "N of N reinforced" with the neutral trend line (no "corrected", no "weak spots"); "Train errors (N)" still counts errors only | | | |
+| TC-0839 | Learning-path status: a lesson played without mistakes counts as mastered while OFF (both directions, SRS status "mastered", not "due" for ever); with ON the three-in-a-row rule applies again | | | |
+| TC-0840 | Check both in browser mode (no server) AND in server mode | | | |
 
 ### TS-0121 Repetition Session on Runner Shell (EXP-052 Slice 1, #3169)
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0841 | Open `/review/<set>` with due elements: head with "Back to dashboard", title "Repetition session" and element subtitle; below progress bar "Step 1 of N"; footer looks like in a lesson (chevron "Back" left, "Check" with checkmark right), no pause, no options bar | | | |
-| TC-0842 | "Back" disabled on first step; after "Continue" leads one step back within same run (not to dashboard) | | | |
-| TC-0923 | Repetition from a lesson (#3499): finish lesson, in summary start "Repetition" (card "Next step" or "Practice errors") and end round: end screen offers "Back to lesson" beside "Back to dashboard", and button leads to exactly this lesson; also after page reload. Started via dashboard: only "Back to dashboard" | | | |
-| TC-0843 | Enter in a cloze answer: first Enter checks, second Enter continues; without answer Enter does nothing; with Enter shortcut off (Settings > Learning) Enter does nothing | | | |
-| TC-0844 | On phone after "Continue" (or Enter): view jumps to beginning of new step (header pushed away, bar and task visible, no cut-off beginning); rotate device: task and footer back in view | | | |
-| TC-0845 | Back to an already answered step: answer locked (solution visible, no input), footer shows "Continue" instead of "Check", Enter continues instead of checking; in statistics / error training element counts EXACTLY ONCE for this round (no second attempt by re-answering) | | | |
-| TC-0846 | Back to a NOT YET answered step (e.g. after jump forward and back): step remains answerable, "Check" present | | | |
-| TC-0847 | Hints from a previous run do not count (#3196): in a lesson reveal a hint, then open `/review/<set>` and answer same element without hint: in statistics attempt NOT marked "with hint"; a hint revealed IN the session still counts; "Another round" starts again without hint marker | | | |
-| TC-0848 | Summary: unchanged (evaluation, SRS hint, "Another round" if rest, return line); footer there shows only "Back" (look back on last locked step) | | | |
-| TC-0849 | Loading state, "All done", "Set not downloaded" and errors show same screens as before (back to dashboard or content browser) | | | |
-| TC-0850 | Check both in browser mode (without server) AND server mode | | | |
+| TC-0841 | Open `/review/<set>` with due elements: header with "Back to Dashboard", the title "Review session" and the element subtitle; the progress bar "Step 1 of N" below; the footer looks like a lesson's (chevron "Previous" on the left, "Check" with a check icon on the right), no pause, no options bar | | | |
+| TC-0842 | "Previous" is disabled on the first step; after "Next" it goes one step back within the same run (not to the dashboard) | | | |
+| TC-0923 | Review from a lesson (#3499): finish a lesson, start the review from its summary (the "Next step" card or "Practise mistakes") and finish the round: the end screen offers "Back to lesson" next to "Back to Dashboard", and the button returns to exactly that lesson, also after a page reload. Started from the dashboard: only "Back to Dashboard" | | | |
+| TC-0843 | Enter in a cloze answer: the first Enter checks, the second Enter advances; without an answer Enter does nothing; with the Enter shortcut switched off (Settings > Learning) Enter does nothing | | | |
+| TC-0844 | On the phone after "Next" (or Enter): the view jumps to the top of the new step (the header slides away, bar and task are visible, no cut-off top); rotate the device: task and footer are back in view | | | |
+| TC-0845 | Going back to an already answered step: the answer is locked (solution visible, no input), the footer shows "Next" instead of "Check", Enter advances instead of checking; in Statistics / Train errors the element then counts EXACTLY ONCE for this round (no second attempt from answering again) | | | |
+| TC-0846 | Going back to a step NOT answered yet (e.g. after jumping forward and back): the step stays answerable, "Check" is there | | | |
+| TC-0847 | Hints from an earlier run do not count (#3196): reveal a hint in a lesson, then open `/review/<set>` and answer the same element without a hint: the attempt is NOT marked "with hint" in Statistics; a hint revealed IN the session still counts; "Another round" starts without hint marks again | | | |
+| TC-0848 | Summary: unchanged (recap, SRS note, "Another round" while elements remain, come-back line); the footer there shows only "Previous" (a look back at the last, locked step) | | | |
+| TC-0849 | Loading, "All caught up", "set not downloaded" and error show the same screens as before (Back to Dashboard or Open content browser) | | | |
+| TC-0850 | Check both in browser mode (no server) AND in server mode | | | |
 
 ### TS-0122 Shuffle Mode on Runner Shell (EXP-052 Slice 2, #3169)
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0851 | Open `/shuffle-lesson/<set>` for downloaded set with at least two lessons: head with "Back to dashboard", title and subtitle "N questions from M lessons mixed"; below progress bar "Step 1 of N"; footer looks like in a lesson (chevron "Back" left, "Check" with checkmark right), no pause, no options bar | | | |
-| TC-0852 | NEW: "Back" disabled on first step; after "Continue" leads one step back within same run | | | |
-| TC-0853 | NEW: Back to an already answered step: answer locked (solution visible, no input), footer shows "Continue" instead of "Check", Enter continues; in statistics / error training element counts GENAU EINMAL for this round (re-answering records no second attempt anymore, unlike before) | | | |
-| TC-0854 | Back to a NOT YET answered step: remains answerable, "Check" present | | | |
-| TC-0855 | Enter: first Enter checks an answered task, second Enter continues; without answer Enter does nothing; with Enter shortcut off (Settings > Learning) Enter does nothing | | | |
-| TC-0856 | NEW, on phone: after "Continue" (or Enter) view jumps to beginning of new step; rotate device: task and footer back in view | | | |
-| TC-0857 | Hints from a previous run do not count (#3196): in a lesson reveal a hint, then open shuffle mode of same set and answer element without hint: in statistics NOT marked "with hint"; a hint IN the session counts; "Shuffle again" starts again without hint marker and without locked steps | | | |
-| TC-0858 | NEW: Extension exercises (e.g. Speak & Record, Categorize, Correct errors, Reading comprehension, Graded quiz) and Multiple Choice from set are mixed in and played with "Check" (previously only core tasks) | | | |
-| TC-0859 | Summary unchanged: score with percent, "from M different lessons", "Shuffle again", "Back to dashboard"; footer there shows only "Back" | | | |
-| TC-0860 | Loading state, "too few lessons", "Set not downloaded" and errors show usual screens | | | |
-| TC-0861 | Check both in browser mode (without server) AND server mode | | | |
+| TC-0851 | Open `/shuffle-lesson/<set>` for a downloaded set with at least two lessons: header with "Back to Dashboard", the title and the subtitle "Mixing N questions from M lessons"; the progress bar "Step 1 of N" below; the footer looks like a lesson's (chevron "Previous" on the left, "Check" with a check icon on the right), no pause, no options bar | | | |
+| TC-0852 | NEW: "Previous" is disabled on the first step; after "Next" it goes one step back within the same run | | | |
+| TC-0853 | NEW: going back to an already answered step: the answer is locked (solution visible, no input), the footer shows "Next" instead of "Check", Enter advances; in Statistics / Train errors the element then counts EXACTLY ONCE for this round (answering again no longer records a second attempt, unlike before) | | | |
+| TC-0854 | Going back to a step NOT answered yet: it stays answerable, "Check" is there | | | |
+| TC-0855 | Enter: the first Enter checks an answered task, the second Enter advances; without an answer Enter does nothing; with the Enter shortcut switched off (Settings > Learning) Enter does nothing | | | |
+| TC-0856 | NEW, on the phone: after "Next" (or Enter) the view jumps to the top of the new step; rotate the device: task and footer are back in view | | | |
+| TC-0857 | Hints from an earlier run do not count (#3196): reveal a hint in a lesson, then open shuffle mode for the same set and answer the element without a hint: NOT marked "with hint" in Statistics; a hint revealed IN the session counts; "Shuffle again" starts without hint marks and without locked steps | | | |
+| TC-0858 | NEW: extension exercises (e.g. speak and record, categorization, error correction, reading comprehension, graded quiz) and multiple choice from the set are shuffled in and played with "Check" (previously only the core exercise types) | | | |
+| TC-0859 | Summary unchanged: score with percentage, "from M different lessons", "Shuffle again", "Back to Dashboard"; the footer there shows only "Previous" | | | |
+| TC-0860 | Loading, "too few lessons", "set not downloaded" and error show the usual screens | | | |
+| TC-0861 | Check both in browser mode (no server) AND in server mode | | | |
 
 ### TS-0123 Endless Mode on Runner Shell (EXP-052 Slice 2, #3169)
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0862 | Open `/endless-lesson/<set>` for a downloaded set: head with "Back to dashboard" and title "Endless exercise"; below status line "m:ss | N cards | K right (P%)"; clock runs | | | |
-| TC-0863 | NEW: status line is pure display (no buttons anymore); "Pause" and "End" sit in footer left, "Check" with checkmark right; NO "Back" (a stream has no previous step) | | | |
-| TC-0864 | NEW: "Pause" in footer: task disappears behind "Paused - take a short break.", clock stops, "Check" gone, Enter does nothing; same button (now "Continue") continues, a half-entered answer still there, clock keeps running | | | |
-| TC-0865 | "End" (also during pause) shows evaluation: duration, cards, correct with percent, completed repetitions, newly learned, practiced errors, exercise XP; only button "Back to dashboard" has focus, Enter leads to dashboard; on evaluation no footer | | | |
-| TC-0866 | Enter: first Enter checks, second Enter fetches next card; without answer Enter does nothing | | | |
-| TC-0867 | NEW, on phone: after "Continue" view jumps to beginning of new card; rotate device: card and footer back in view | | | |
-| TC-0868 | If same card comes again in stream, it is freshly answerable (no lock) and counts as new attempt | | | |
-| TC-0869 | Hints from a previous run do not count (#3196): reveal hint in a lesson, then open endless mode and answer element without hint: in statistics NOT marked "with hint" | | | |
-| TC-0870 | NEW: Extension exercises and Multiple Choice from set appear in stream. With a set containing "Speak & Record" (e.g. adaptive-learner-content or alc-dog-training): card appears, browser asks for microphone, start and stop recording, "Check", then "Continue": stream continues with next card (visual device check on real phone) | | | |
-| TC-0871 | Loading state, "no tasks", "Set not downloaded" and errors show usual screens | | | |
-| TC-0872 | Check both in browser mode (without server) AND server mode | | | |
+| TC-0862 | Open `/endless-lesson/<set>` for a downloaded set: header with "Back to Dashboard" and the title "Endless practice"; below it the stat line "m:ss \| N cards \| K correct (P%)"; the clock runs | | | |
+| TC-0863 | NEW: the stat line is display only (no buttons in it any more); "Pause" and "End" sit in the footer on the left, "Check" with a check icon on the right; there is NO "Previous" (a stream has no previous step) | | | |
+| TC-0864 | NEW: "Pause" in the footer: the task disappears behind "Paused - take a breather.", the clock stops, "Check" is gone, Enter does nothing; the same button (now "Resume") continues, a half-typed answer is still there, the clock runs again | | | |
+| TC-0865 | "End" (also while paused) shows the recap: duration, cards, correct with percentage, reviews done, new learned, errors practised, practice XP; the only button "Back to Dashboard" has focus, Enter goes to the dashboard; the recap has no footer | | | |
+| TC-0866 | Enter: the first Enter checks, the second Enter fetches the next card; without an answer Enter does nothing | | | |
+| TC-0867 | NEW, on the phone: after "Next" the view jumps to the top of the new card; rotate the device: card and footer are back in view | | | |
+| TC-0868 | When the stream brings the same card again, it is freshly answerable (no lock) and counts as a new attempt | | | |
+| TC-0869 | Hints from an earlier run do not count (#3196): reveal a hint in a lesson, then open endless mode and answer the element without a hint: NOT marked "with hint" in Statistics | | | |
+| TC-0870 | NEW: extension exercises and multiple choice from the set appear in the stream. With a set that contains "speak and record" (e.g. adaptive-learner-content or alc-dog-training): the card appears, the browser asks for the microphone, start and stop a recording, "Check", then "Next": the stream continues with the next card (Visual Device Check on a real phone) | | | |
+| TC-0871 | Loading, "no exercises", "set not downloaded" and error show the usual screens | | | |
+| TC-0872 | Check both in browser mode (no server) AND in server mode | | | |
 
 ### TS-0124 Adaptive Lesson on Runner Shell (EXP-052 Slice 3, #3169)
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0873 | Open `/adaptive-lesson/<set>` for a set with active errors: head with "Back to dashboard" and lesson title; directly under title transparency block ("This lesson focuses on: ..." and "Based on N active error(s)"); below progress bar "Step 1 of N"; footer looks like in a lesson (chevron "Back" left, at a task "Check" with checkmark right), no pause, no options bar | | | |
-| TC-0874 | NEW (#3224): with at least 3 active errors from same lesson adaptive lesson starts with a theory page from this lesson: its text with headings and bold, NOT "This exercise lacks an exercise type"; footer shows only "Continue", no "Check"; "Continue" (or Enter) leads to first task, there "Check" appears | | | |
-| TC-0875 | "Back" disabled on first step; after "Continue" leads one step back within same run | | | |
-| TC-0876 | NEW: Enter (adaptive lesson previously had no Enter shortcut): first Enter checks an answered task, second Enter continues; without answer Enter does nothing; with Enter shortcut off (Settings > Learning) Enter does nothing | | | |
-| TC-0877 | NEW: Back to an already answered step: answer locked (solution visible, no input), footer shows "Continue" instead of "Check", Enter continues; in statistics / error training element counts GENAU EINMAL for this round (re-answering records no second attempt anymore, unlike before) | | | |
-| TC-0878 | Back to a NOT YET answered step: remains answerable, "Check" present | | | |
-| TC-0879 | NEW, on phone: after "Continue" (or Enter) view jumps to beginning of new step; rotate device: task and footer back in view | | | |
-| TC-0880 | Hints from a previous run do not count (#3196): in a lesson reveal a hint, then open adaptive lesson of same set and answer element without hint: in statistics NOT marked "with hint"; a hint IN the session counts | | | |
-| TC-0881 | Summary unchanged: score with percent, line "Improvement: +N element(s) mastered in this session!" if elements mastered in session, SRS hint, "Back to dashboard", below "Save as offline lesson"; footer there shows only "Back" | | | |
-| TC-0882 | Loading state ("Your errors are being analyzed..."), "Nothing to adapt yet" and "Set not downloaded" show usual screens; NEW: error screen is shared shell screen (friendly hint, raw error only in dev mode, button "Open content browser" instead of "Back to dashboard") | | | |
-| TC-0883 | Check both in browser mode (without server) AND server mode | | | |
+| TC-0873 | Open `/adaptive-lesson/<set>` for a set with active errors: header with "Back to Dashboard" and the lesson title; right under the title the transparency block ("This lesson focuses on: ..." and "Based on N active error(s)"); below it the progress bar "Step 1 of N"; the footer looks like a lesson's (chevron "Previous" on the left, on an exercise "Check" with a check mark on the right), no pause, no options bar | | | |
+| TC-0874 | NEW (#3224): with at least 3 active errors from the same lesson the adaptive lesson opens on a theory page taken from that lesson: its text with headings and bold, NOT "This exercise is missing its type"; the footer shows only "Next", no "Check"; "Next" (or Enter) leads to the first exercise, where "Check" appears | | | |
+| TC-0875 | "Previous" is disabled on the first step; after "Next" it goes one step back in the same run | | | |
+| TC-0876 | NEW: Enter (the adaptive lesson had no Enter shortcut before): the first Enter checks an answered exercise, the second Enter moves on; without an answer Enter does nothing; with the Enter shortcut switched off (Settings > Learning) Enter does nothing | | | |
+| TC-0877 | NEW: back to an already answered step: the answer is locked (solution visible, no input), the footer shows "Next" instead of "Check", Enter moves on; in statistics / train errors the element then counts EXACTLY ONCE for this round (answering again no longer records a second attempt, unlike before) | | | |
+| TC-0878 | Back to a step NOT YET answered: stays answerable, "Check" is there | | | |
+| TC-0879 | NEW, on a phone: after "Next" (or Enter) the view jumps to the start of the new step; rotate the device: exercise and footer are back in view | | | |
+| TC-0880 | Hints from an earlier run do not count (#3196): reveal a hint in a lesson, then open the same set's adaptive lesson and answer that element without a hint: NOT marked "with hint" in the statistics; a hint revealed IN the session counts | | | |
+| TC-0881 | Summary unchanged: score with percentage, the line "Improvement: +N element(s) mastered this session!" when elements were mastered in the session, the SRS note, "Back to Dashboard", below it "Save as Offline Lesson"; the footer there shows only "Previous" | | | |
+| TC-0882 | Loading ("Analyzing your errors..."), "Nothing to adapt yet" and "set not downloaded" show the usual screens; NEW: the error screen is the shell's shared one (a friendly note, the raw error only in developer mode, button "Open content browser" instead of "Back to Dashboard") | | | |
+| TC-0883 | Check both in browser mode (no server) AND in server mode | | | |
 
 ### TS-0125 Repeat Errors on Runner Shell (EXP-052 Slice 3, #3169)
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0884 | Finish a lesson with at least two errors, in summary open "Repeat errors": head with "Back to lesson" and title "Repeat errors: <Lesson>"; below progress bar "Step 1 of N" (N = number of wrong tasks); footer looks like in a lesson (chevron "Back" left, "Check" with checkmark right), no pause | | | |
-| TC-0885 | NEW: "Back" in footer (previously none here). On first step disabled; after "Continue" leads one step back within same run, as pure look-back | | | |
-| TC-0886 | NEW: Back to an already answered step: answer locked (solution visible, no input), footer shows "Continue" instead of "Check", Enter continues; in statistics / error training element counts GENAU EINMAL for this round (no second attempt by re-answering) | | | |
-| TC-0887 | Back, BEFORE current step answered, and again forward: this step remains answerable, "Check" present | | | |
-| TC-0888 | Enter: first Enter checks an answered task, second Enter continues; without answer Enter does nothing | | | |
-| TC-0889 | NEW, on phone: after "Continue" (or Enter) view jumps to beginning of new step; rotate device: task and footer back in view; a very long word in lesson title wraps instead of widening page sideways (#2761) | | | |
-| TC-0890 | Hints from a previous run do not count (#3196): a hint revealed in the lesson does NOT mark repetition as "with hint"; a hint revealed in round 1 also counts in next round ("Again?") | | | |
-| TC-0891 | Summary: "X/Y now correct!"; all correct: "All errors corrected!" with confetti, "Back to lesson" has focus, Enter leads to lesson; still errors: "Still N errors. Again?" and "Back to lesson"; NEW: footer there shows "Back" (look back on last locked step) | | | |
-| TC-0892 | "Again?" plays ONLY still wrong tasks, and they are again answerable (not locked), "Back" disabled on their first step | | | |
-| TC-0893 | Blitz round (#2888): title "Blitz round: <Set>", countdown ring directly under title runs per task; after "Check" it stops; on a reopened answered step via "Back" it does not run; "Back to lesson" and end of round lead to set overview; a normal repetition shows no ring | | | |
-| TC-0894 | NEW: open page directly (reload address without tasks): title "Repeat errors", "Nothing to repeat - ...", button "Back to dashboard" (previously "Open content browser") | | | |
-| TC-0895 | Check both in browser mode (without server) AND server mode | | | |
+| TC-0884 | Finish a lesson with at least two mistakes, open "Retry Errors" from the summary: header with "Back to lesson" and the title "Retry errors: <lesson>"; below it the progress bar "Step 1 of N" (N = the number of wrong exercises); the footer looks like a lesson's (chevron "Previous" on the left, "Check" with a check mark on the right), no pause | | | |
+| TC-0885 | NEW: "Previous" in the footer (there was none before). Disabled on the first step; after "Next" it goes one step back in the same run, as a read-only look back | | | |
+| TC-0886 | NEW: back to an already answered step: the answer is locked (solution visible, no input), the footer shows "Next" instead of "Check", Enter moves on; in statistics / train errors the element counts EXACTLY ONCE for this round (no second attempt by answering again) | | | |
+| TC-0887 | Back BEFORE the current step is answered, then forward again: that step stays answerable, "Check" is there | | | |
+| TC-0888 | Enter: the first Enter checks an answered exercise, the second Enter moves on; without an answer Enter does nothing | | | |
+| TC-0889 | NEW, on a phone: after "Next" (or Enter) the view jumps to the start of the new step; rotate the device: exercise and footer are back in view; a very long word in the lesson title wraps instead of widening the page sideways (#2761) | | | |
+| TC-0890 | Hints from an earlier run do not count (#3196): a hint revealed in the lesson does NOT mark the replay's attempt "with hint"; a hint revealed in round one still counts in the next round ("Try again?") | | | |
+| TC-0891 | Summary: "X/Y correct now!"; all correct: "All errors corrected!" with confetti, "Back to lesson" has the focus, Enter goes to the lesson; errors left: "Still N errors. Try again?" and "Back to lesson"; NEW: the footer there shows "Previous" (a look back at the last, locked step) | | | |
+| TC-0892 | "Try again?" replays ONLY the still-wrong exercises, and they are answerable again (not locked); "Previous" is disabled on their first step | | | |
+| TC-0893 | Flash round (#2888): title "Flash round: <set>", the countdown ring sits right under the title and runs per exercise; it stops after "Check"; on an answered step reopened through "Previous" it does not run; "Back to lesson" and the end of the round lead to the set overview; a plain replay shows no ring | | | |
+| TC-0894 | NEW: open the page directly (reload the address, no exercises): title "Retry Errors", "Nothing to retry - ...", button "Back to Dashboard" (before: "Open content browser") | | | |
+| TC-0895 | Check both in browser mode (no server) AND in server mode | | | |
 
 ### Session A: iPhone (iOS PWA/standalone)
 

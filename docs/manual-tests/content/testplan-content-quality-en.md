@@ -24,17 +24,19 @@
 
 ### TS-0020 Content Quality (Native Speaker Sample)
 
+> Requires domain knowledge. Not automatable.
+
 | TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
 |----|------|-----------------|----|-----------------------------------|
-| TC-0108 | German-English A1/B1: check translations | Translations correct | | |
-| TC-0109 | AI beginner (DE): check terminology and explanations | Terminology correct, explanations understandable | | |
-| TC-0110 | Ansible QE: check commands and syntax | Commands correct, syntax correct | | |
-| TC-0111 | Japanese A1: check Hiragana/Katakana and romanization | Hiragana/Katakana correct, romanization correct | | |
-| TC-0112 | Korean A1: check Hangul and romanization | Hangul correct, romanization correct | | |
-| TC-0113 | Chinese A1: check Pinyin and characters | Pinyin correct, characters correct | | |
-| TC-0114 | Italian A1: sample grammar/vocabulary | Sample correct | | |
-| TC-0115 | Portuguese-BR A1: sample | Sample correct | | |
-| TC-0116 | AI-generated error correction (#2355/#2364): for a generated `ext:al-error-correction` task, check whether the marked token is really the wrong one and the accepted correction meaningfully replaces it | Marked token is really wrong, correction meaningful. Schema-conform does not equal meaningful: an already correct marked token is valid but not a real task, and no automation can detect that (only this sample). Similarly applies to the graded quiz and reading comprehension – solvable, unambiguous, evaluation as expected | | |
+| TC-0108 | German-English A1/B1: translations correct? | | | |
+| TC-0109 | AI for beginners (DE): technical terms correct? explanations clear? | | | |
+| TC-0110 | Ansible QE: commands correct? syntax right? | | | |
+| TC-0111 | Japanese A1: hiragana/katakana correct? romanization right? | | | |
+| TC-0112 | Korean A1: hangul correct? romanization right? | | | |
+| TC-0113 | Chinese A1: pinyin correct? characters right? | | | |
+| TC-0114 | Italian A1: spot check grammar/vocabulary | | | |
+| TC-0115 | Portuguese-BR A1: spot check | | | |
+| TC-0116 | AI-generated error correction (#2355/#2364): for a generated `ext:al-error-correction` exercise, check that the marked token is really the wrong one and the accepted correction actually fixes it. Schema-conformant is not the same as meaningful: an already-correct marked token is valid but not a real exercise, and no automation can detect it (this spot check only). The same idea applies to the graded quiz and reading comprehension - solvable, unambiguous, grading as expected | | | |
 
 > **Note**: Similarly applies to the graded quiz and reading comprehension – solvable, unambiguous, evaluation as expected.
 

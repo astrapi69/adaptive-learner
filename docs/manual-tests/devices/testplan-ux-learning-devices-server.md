@@ -142,6 +142,10 @@
 
 #### TS-0132 Vorlesen für diese Lektion beenden (#3760)
 
+> Das X im Vorlese-Player beendet das Vorlesen für die laufende Lektion. Die
+> gespeicherte Einstellung "Automatisch vorlesen" bleibt unberührt; dauerhaft
+> abschalten geht nur über den Schalter in den Lektionsoptionen.
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0956 | Lektion öffnen, in den Lektionsoptionen „Automatisch vorlesen" einschalten: der Player erscheint unten, rechts steht ein X („Vorlesen beenden"), kein separater Stopp-Knopf | | | |
@@ -198,6 +202,12 @@
 | TC-0783 | Auf einem NICHT-iOS-Gerät (Android/Desktop) denselben Ablauf: der Neustart-Hinweis darf dort NICHT erscheinen | | | |
 
 #### TS-0110 „Was ist neu"-Hinweisfenster bleibt schließbar (#2266)
+
+> Das "Was ist neu"-Fenster des Update-Banners im Desktop-/API-Modus
+> (`DesktopUpdateHost`) darf die Nutzerin nie einsperren, egal wie hoch die
+> Release- und Installationshinweise sind. Die Sichthöhe ist bei einem
+> kurzen Fenster am kritischsten, deshalb die iOS-Standalone- bzw.
+> Hochformat-Situation ausdrücklich prüfen.
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
@@ -299,6 +309,8 @@
 
 ### TS-0116 PRIO 10: Selektiver Datenexport - Sprachaufnahmen-Kategorie (#2840)
 
+> Ort: Einstellungen > Daten > "Ausgewählte Daten exportieren".
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0809 | Gruppe „Medien" mit Kategorie „Sprachaufnahmen" ist sichtbar, standardmäßig NICHT angehakt (im Gegensatz zu Lernprojekte/Curricula/Fortschritt/Fächer, die vorausgewählt sind) | | | |
@@ -306,6 +318,8 @@
 | TC-0811 | Anhaken + Export: die Datei enthält die `speech_recordings`-Zeilen des Nutzers | | | |
 
 ### TS-0117 PRIO 11: Preset-Avatar-Galerie (#2848)
+
+> Ort: Einstellungen > Allgemein > Profil, unter dem Foto-Upload.
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
@@ -329,6 +343,8 @@
 | TC-0824 | Backup-Round-trip: mit gefülltem Zwischenspeicher Export → Wipe → Import; „Foto wiederherstellen" funktioniert weiterhin (beide Speicher-Modi) | | | |
 
 #### TS-0119 Avatar-Rahmen (#2850)
+
+> Ort: Einstellungen > Allgemein > Profil, unter der Figuren-Galerie.
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
@@ -392,7 +408,7 @@
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0862 | `/endless-lesson/<set>` für ein heruntergeladenes Set öffnen: Kopf mit „Zurück zum Dashboard" und Titel „Endlos-Übung"; darunter die Statuszeile „m:ss | N Karten | K richtig (P%)"; die Uhr läuft | | | |
+| TC-0862 | `/endless-lesson/<set>` für ein heruntergeladenes Set öffnen: Kopf mit "Zurück zum Dashboard" und Titel "Endlos-Übung"; darunter die Statuszeile "m:ss \| N Karten \| K richtig (P%)"; die Uhr läuft | | | |
 | TC-0863 | NEU: die Statuszeile ist reine Anzeige (keine Knöpfe mehr darin); „Pause" und „Beenden" sitzen im Fuß links, „Prüfen" mit Haken rechts; es gibt KEIN „Zurück" (ein Strom hat keinen vorigen Schritt) | | | |
 | TC-0864 | NEU: „Pause" im Fuß: die Aufgabe verschwindet hinter „Pausiert - mach eine kurze Pause.", die Uhr steht, „Prüfen" ist weg, Enter tut nichts; derselbe Knopf (jetzt „Fortsetzen") setzt fort, eine halb eingegebene Antwort ist noch da, die Uhr läuft weiter | | | |
 | TC-0865 | „Beenden" (auch während der Pause) zeigt die Auswertung: Dauer, Karten, Richtig mit Prozent, erledigte Wiederholungen, neu gelernt, geübte Fehler, Übungs-XP; der einzige Knopf „Zurück zum Dashboard" hat den Fokus, Enter führt zum Dashboard; auf der Auswertung gibt es keinen Fuß | | | |
