@@ -241,23 +241,26 @@ Otros gates de PR viven en flujos de trabajo propios:
   superficie muy visible para el usuario) sin tocar la spec, el
   gate falla (`make check-testid-refs`); etiqueta de escape
   `testid-refs-unaffected`.
-- `docker-build-smoke.yml` - smoke de solo build de las imágenes
-  de Compose de producción (la ruta del launcher / install.sh),
-  filtrado por rutas en PRs, además en `release/**`, semanalmente
-  y bajo demanda; localmente `make docker-build-smoke`.
-- `dexie-smoke.yml` - el gate E2E del modo Dexie: en cada pull
-  request al que afecta (`scripts/dexie_smoke_affected.py` decide; el
-  job `Dexie smoke (required)` siempre informa), además a diario, en
-  `release/**` y bajo demanda; localmente `make test-dexie-smoke`.
-- `backup-e2e.yml` - se ejecuta en los PRs que tocan una ruta de
-  copias de seguridad (por ejemplo `frontend/src/storage/backup/`, los
-  stores de Dexie o los servicios de copia de seguridad del backend;
-  la lista está en el flujo de trabajo) y ejecuta cada
-  `e2e/dexie/backup-*.spec.ts`, incluido el viaje de ida y vuelta por
-  todas las tablas de la copia de seguridad.
 
 **Turno de noche / release (no en PRs):**
 
+- `docker-build-smoke.yml` - smoke de solo build de las imágenes
+  de Compose de producción (la ruta del launcher / install.sh), en
+  `release/**`, semanalmente y bajo demanda, no en PRs (#4048);
+  localmente `make docker-build-smoke`.
+- `dexie-smoke.yml` - el gate E2E del modo Dexie: a diario, en
+  `release/**`, bajo demanda y dentro de `make release-test`, no en
+  PRs (#4048). Un cambio que toca lo que mide recibe una ejecución
+  lanzada en su rama antes del merge (`gh workflow run
+  dexie-smoke.yml --ref <branch>`); `scripts/dexie_smoke_affected.py
+  --base origin/develop` indica si afecta al cambio. Localmente
+  `make test-dexie-smoke`.
+- `backup-e2e.yml` - solo bajo demanda (#4048); ejecuta cada
+  `e2e/dexie/backup-*.spec.ts`, incluido el viaje de ida y vuelta por
+  todas las tablas de la copia de seguridad. Las mismas specs también
+  se ejecutan en el smoke Dexie nocturno y en el de release. En un
+  cambio que toca una ruta de copias de seguridad, lánzalo en la rama
+  del PR (`gh workflow run backup-e2e.yml --ref <branch>`).
 - `coverage.yml` - informe de cobertura (diario + bajo demanda)
 - `security-scan.yml` - pip-audit / bun audit / bandit (semanal +
   en `release/**` + bajo demanda; solo de aviso)

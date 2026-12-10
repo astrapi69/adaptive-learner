@@ -7,15 +7,15 @@ die nur ein Mensch im echten Browser zuverlässig beurteilt:
 Layout, Lesbarkeit, Touch-Bedienung, Theme-Kontraste und das
 Gesamtgefühl des Lernflusses.
 
-> **Dexie-Smoke-Cadence (#552, #3748):** Der Dexie-Mode-E2E-Smoke
+> **Dexie-Smoke-Cadence (#552, #4048):** Der Dexie-Mode-E2E-Smoke
 > (`make test-dexie-smoke`) läuft **täglich** (Scheduled Run, 04:00 UTC),
-> **vor jedem Release** (Gate in `make release-test`), auf
-> `release/*`-Branches und seit #3748 auf **jedem PR, den er betrifft**:
-> `scripts/dexie_smoke_affected.py` entscheidet anhand der geänderten
-> Dateien (das ganze `frontend/` außer Unit-Tests, dazu was die Specs
-> außerhalb davon lesen); ein PR, den er nicht betrifft, überspringt ihn.
-> Bei Bedarf jederzeit manuell via `workflow_dispatch` oder lokal mit
-> `make test-dexie-smoke` auslösbar.
+> **vor jedem Release** (Gate in `make release-test`) und auf
+> `release/*`-Branches; ein PR löst ihn nicht aus. Berührt eine Änderung,
+> was er misst, startet man ihn vor dem Merge per `workflow_dispatch` auf dem
+> Branch (`gh workflow run dexie-smoke.yml --ref <branch>`);
+> `python3 scripts/dexie_smoke_affected.py --base origin/develop` sagt, ob
+> die Änderung ihn betrifft (das ganze `frontend/` außer Unit-Tests, dazu
+> was die Specs außerhalb davon lesen). Lokal mit `make test-dexie-smoke`.
 
 > **CI-Nachtschicht (#575):** PRs laufen **nur Korrektheits-Gates** (Backend-/
 > Plugin-/Frontend-Tests, ruff + mypy, Pre-commit, Docs-Drift, der

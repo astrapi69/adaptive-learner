@@ -207,23 +207,26 @@ D'autres gates PR vivent dans leurs propres workflows :
   surface fortement visible pour l'utilisateur) sans toucher la
   spec, le gate échoue (`make check-testid-refs`) ; label
   d'échappement `testid-refs-unaffected`.
-- `docker-build-smoke.yml` - smoke build-only des images Compose de
-  production (le chemin launcher / install.sh), filtré par chemins
-  sur les PR, en plus sur `release/**`, chaque semaine et à la
-  demande ; localement `make docker-build-smoke`.
-- `dexie-smoke.yml` - le gate E2E du mode Dexie : sur chaque pull
-  request qu'il concerne (`scripts/dexie_smoke_affected.py` décide ; le
-  job `Dexie smoke (required)` rend toujours compte), plus chaque jour,
-  sur `release/**` et à la demande ; localement
-  `make test-dexie-smoke`.
-- `backup-e2e.yml` - tourne sur les PR qui touchent un chemin de
-  sauvegarde (par exemple `frontend/src/storage/backup/`, les stores
-  Dexie ou les services de sauvegarde du backend ; la liste est dans
-  le workflow) et exécute chaque `e2e/dexie/backup-*.spec.ts`, dont
-  l'aller-retour sur toutes les tables de sauvegarde.
 
 **Équipe de nuit / release (pas sur les PR) :**
 
+- `docker-build-smoke.yml` - smoke build-only des images Compose de
+  production (le chemin launcher / install.sh), sur `release/**`,
+  chaque semaine et à la demande, pas sur les PR (#4048) ;
+  localement `make docker-build-smoke`.
+- `dexie-smoke.yml` - le gate E2E du mode Dexie : chaque jour, sur
+  `release/**`, à la demande et dans `make release-test`, pas sur les
+  PR (#4048). Un changement qui touche ce qu'il mesure reçoit, avant
+  la fusion, une exécution déclenchée sur sa branche (`gh workflow
+  run dexie-smoke.yml --ref <branch>`) ;
+  `scripts/dexie_smoke_affected.py --base origin/develop` indique s'il
+  concerne le changement. Localement `make test-dexie-smoke`.
+- `backup-e2e.yml` - uniquement à la demande (#4048) ; exécute chaque
+  `e2e/dexie/backup-*.spec.ts`, dont l'aller-retour sur toutes les
+  tables de sauvegarde. Les mêmes specs tournent aussi dans le smoke
+  Dexie nocturne et celui de release. Pour un changement qui touche un
+  chemin de sauvegarde, le lancer sur la branche de la PR (`gh
+  workflow run backup-e2e.yml --ref <branch>`).
 - `coverage.yml` - rapport de couverture (quotidien + à la
   demande)
 - `security-scan.yml` - pip-audit / bun audit / bandit

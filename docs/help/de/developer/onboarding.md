@@ -128,10 +128,7 @@ make test-plugin-gamification
 ```
 
 Bei backup-relevanten Änderungen gibt es ein zusätzliches Gate, den
-`BACKUP-AKZEPTANZTEST`: ein echter Export-→-Import-Round-Trip. Als
-Nachweis gilt auch ein grüner `backup-e2e.yml`-Lauf auf dem PR; er
-läuft automatisch, wenn der PR einen Backup-Pfad berührt, und prüft
-jede Backup-Tabelle durch die echte Oberfläche. Den manuellen
+`BACKUP-AKZEPTANZTEST`: ein echter Export-→-Import-Round-Trip. Als Nachweis gilt auch ein grüner `backup-e2e.yml`-Lauf, der auf dem Branch des PRs gestartet wurde (`gh workflow run backup-e2e.yml --ref <branch>`); er prüft jede Backup-Tabelle durch die echte Oberfläche. Den manuellen
 Round-Trip mit echten Daten brauchst du weiterhin für das, was nur ein
 echtes Gerät zeigt (Standalone-Modus, Speicherverdrängung). Unit-Tests
 allein rechtfertigen niemals einen Backup-Merge.

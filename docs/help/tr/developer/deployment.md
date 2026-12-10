@@ -169,4 +169,4 @@ durum yoktur:
 | `coverage.yml` | günlük zamanlama, manuel tetikleme | Kapsam HTML + xml (arka uç, frontend, eklenti başına) |
 | `release-gate.yml` | etiket push | Sürüm pin sapma denetimi |
 | `deploy-gh-pages.yml` | main'e push, dispatch | GH Pages derleme + dağıtım |
-| `launcher-{linux,macos,windows}.yml` | release: created | Derleme + başlatıcı ikilisini ekle |
+| `launcher-{linux,macos,windows}.yml` | `main`'e push (`launcher/**` yolları), dispatch | Derleme + başlatıcı ikilisini ekle |

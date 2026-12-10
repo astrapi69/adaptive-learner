@@ -220,5 +220,5 @@ ihnen:
 | `coverage.yml` | täglicher Schedule, dispatch | Coverage HTML + xml (Backend, Frontend, je Plugin) |
 | `release-gate.yml` | `v*.*.*`-Tag-Push, dispatch | Version-Pin-Drift-Check |
 | `deploy-gh-pages.yml` | push auf `main`, dispatch | GH-Pages-Build + Deploy |
-| `launcher-{linux,macos,windows}.yml` | release: created | Launcher-Binary bauen + anhängen |
-| `dexie-smoke.yml` | PR (wenn betroffen), täglicher Schedule, `release/**`, dispatch | Dexie-Modus-Route-Smoke-Gate |
+| `launcher-{linux,macos,windows}.yml` | push auf `main` (Pfade `launcher/**`), dispatch | Launcher-Binary bauen + anhängen |
+| `dexie-smoke.yml` | täglicher Schedule, `release/**`, dispatch (nicht bei PRs) | Dexie-Modus-Route-Smoke-Gate |

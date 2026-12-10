@@ -158,12 +158,12 @@ CIは2つの層に分かれます。正しさのゲートはすべてのPRで実
 - `cohesion-check.yml` - ファイルサイズガード（`.filesize-whitelist`に対するゲート）に加えて、2つのクラス名ゲート: 死んだCSSクラス名（`.dead-classnames-baseline`に対する`check-dead-classnames.py`）と**未スタイルclassNameゲート**（`--unstyled`、`.unstyled-classnames-baseline`に対するラチェット） - トークンがすべて死んでいる`className`はPRをブロックします。
 - `visual-baseline-gate.yml` - 視覚的にクリティカルなパス（レッスンコンポーネント、演習レンダラー、テーマ/CSSファイル）を変更するPRは、影響を受けるベースラインスクリーンショットを同じPRで持ち込まなければなりません。証明可能に無害な変更にはエスケープラベル`visual-baselines-unaffected`を使います。
 - `testid-reference-gate.yml` - E2Eスペックが静的に参照する`data-testid`を（ユーザーの目に付きやすいサーフェスで）、スペックに触れずに削除または改名するPRは、このゲートで失敗します（`make check-testid-refs`）。エスケープラベルは`testid-refs-unaffected`。
-- `docker-build-smoke.yml` - 本番Composeイメージ（ランチャー/install.shのパス）のビルドのみのスモーク。PRではパスフィルター付き、加えて`release/**`、週次、手動ディスパッチで実行。ローカルでは`make docker-build-smoke`。
-- `dexie-smoke.yml` - DexieモードのE2Eゲート。関係するすべてのプルリクエストで実行され（`scripts/dexie_smoke_affected.py`が判定し、`Dexie smoke (required)`ジョブは常に結果を報告します）、加えて毎日、`release/**`、手動ディスパッチでも実行されます。ローカルでは`make test-dexie-smoke`。
-- `backup-e2e.yml` - バックアップのパス（たとえば`frontend/src/storage/backup/`、Dexieのストア、バックエンドのバックアップサービス。一覧はワークフローにあります）に触れるPRで実行され、すべてのバックアップテーブルのラウンドトリップを含め、各`e2e/dexie/backup-*.spec.ts`を実行します。
 
 **ナイトシフト / リリース（PRでは実行されない）:**
 
+- `docker-build-smoke.yml` - 本番Composeイメージ（ランチャー/install.shのパス）のビルドのみのスモーク。`release/**`、週次、手動ディスパッチで実行され、PRでは実行されません（#4048）。ローカルでは`make docker-build-smoke`。
+- `dexie-smoke.yml` - DexieモードのE2Eゲート。毎日、`release/**`、手動ディスパッチ、`make release-test`の中で実行され、PRでは実行されません（#4048）。測定対象に触れる変更は、マージ前にそのブランチでディスパッチした実行を受けます（`gh workflow run dexie-smoke.yml --ref <branch>`）。変更が関係するかどうかは`scripts/dexie_smoke_affected.py --base origin/develop`が判定します。ローカルでは`make test-dexie-smoke`。
+- `backup-e2e.yml` - 手動ディスパッチのみ（#4048）。すべてのバックアップテーブルのラウンドトリップを含め、各`e2e/dexie/backup-*.spec.ts`を実行します。同じスペックはナイトリーとリリースのDexieスモークでも実行されます。バックアップのパスに触れる変更では、PRのブランチでディスパッチします（`gh workflow run backup-e2e.yml --ref <branch>`）。
 - `coverage.yml` - カバレッジレポート（毎日 + 手動ディスパッチ）
 - `security-scan.yml` - pip-audit / bun audit / bandit（週次 + `release/**` + 手動ディスパッチ。警告のみ）
 - `content-stats.yml` - フレッシュなコンテンツリポジトリのチェックアウトに対するコンテンツ統計ドリフトの検査（毎日 + 手動ディスパッチ）

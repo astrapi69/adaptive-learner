@@ -29,7 +29,7 @@ programación nocturna más `workflow_dispatch`).
 | pruebas de backend / plugins / frontend, ruff + mypy, pre-commit, verificador de deriva de documentación | análisis de seguridad (pip-audit / bun audit / bandit) |
 | ratchet de complejidad, guardas de tamaño de carpeta + de archivo | informe de cobertura (un informe, no una barrera) |
 | barrera de líneas base visuales, barrera de referencias testid | E2E en modo Dexie, regresión visual, pruebas de mutación |
-| docker-build-smoke (filtrado por rutas) | deriva de content-stats, barrera WebKit |
+| - | docker-build-smoke (semanal + release), deriva de content-stats, barrera WebKit |
 
 La consecuencia: un cambio en una superficie que solo cubre el turno de
 noche puede fusionar un PR limpio y poner en rojo la siguiente ejecución

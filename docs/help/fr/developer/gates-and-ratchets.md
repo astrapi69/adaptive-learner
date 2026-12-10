@@ -29,7 +29,7 @@ planification nocturne plus `workflow_dispatch`).
 | tests backend / plugins / frontend, ruff + mypy, pre-commit, vérificateur de dérive des docs | analyse de sécurité (pip-audit / bun audit / bandit) |
 | cliquet de complexité, gardes de taille de dossier + de fichier | rapport de couverture (un rapport, pas une porte) |
 | porte des références visuelles, porte des références testid | E2E en mode Dexie, régression visuelle, tests de mutation |
-| docker-build-smoke (filtré par chemin) | dérive des statistiques de contenu, porte WebKit |
+| - | docker-build-smoke (hebdomadaire + release), dérive des statistiques de contenu, porte WebKit |
 
 La conséquence : une modification d'une surface que seule l'équipe de nuit
 couvre peut passer une PR propre et rendre rouge l'exécution nocturne

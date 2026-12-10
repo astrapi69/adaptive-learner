@@ -238,23 +238,26 @@ PR (πρέπει να περάσουν για να γίνει merge), ενώ ο�
   έντονα ορατή για τον χρήστη επιφάνεια) χωρίς να αγγίξει το spec,
   η πύλη αποτυγχάνει (`make check-testid-refs`)· escape label
   `testid-refs-unaffected`.
-- `docker-build-smoke.yml` - build-only smoke των production
-  compose images (η διαδρομή launcher / install.sh), φιλτραρισμένο
-  κατά διαδρομές σε PRs, επιπλέον σε `release/**`, εβδομαδιαία και
-  κατόπιν dispatch· τοπικά `make docker-build-smoke`.
-- `dexie-smoke.yml` - η πύλη E2E της λειτουργίας Dexie: σε κάθε pull
-  request που την αφορά (αποφασίζει το
-  `scripts/dexie_smoke_affected.py`· το job `Dexie smoke (required)`
-  αναφέρει πάντα), καθώς και καθημερινά, σε `release/**` και κατόπιν
-  dispatch· τοπικά `make test-dexie-smoke`.
-- `backup-e2e.yml` - τρέχει σε PRs που αγγίζουν μια διαδρομή backup
-  (για παράδειγμα `frontend/src/storage/backup/`, τα Dexie stores ή
-  τις υπηρεσίες backup του backend· η λίστα βρίσκεται στο workflow)
-  και εκτελεί κάθε `e2e/dexie/backup-*.spec.ts`, μαζί με τον κύκλο
-  export/import για όλους τους πίνακες του backup.
 
 **Νυχτερινή βάρδια / Release (όχι σε PRs):**
 
+- `docker-build-smoke.yml` - build-only smoke των production
+  compose images (η διαδρομή launcher / install.sh), σε `release/**`,
+  εβδομαδιαία και κατόπιν dispatch, όχι σε PRs (#4048)· τοπικά
+  `make docker-build-smoke`.
+- `dexie-smoke.yml` - η πύλη E2E της λειτουργίας Dexie: καθημερινά,
+  σε `release/**`, κατόπιν dispatch και μέσα στο `make release-test`,
+  όχι σε PRs (#4048). Μια αλλαγή που αγγίζει ό,τι μετράει η πύλη
+  παίρνει πριν από το merge μια εκτέλεση που ξεκινά με dispatch στο
+  branch της (`gh workflow run dexie-smoke.yml --ref <branch>`)·
+  το `scripts/dexie_smoke_affected.py --base origin/develop` λέει αν
+  την αφορά. Τοπικά `make test-dexie-smoke`.
+- `backup-e2e.yml` - μόνο κατόπιν dispatch (#4048)· εκτελεί κάθε
+  `e2e/dexie/backup-*.spec.ts`, μαζί με τον κύκλο export/import για
+  όλους τους πίνακες του backup. Τα ίδια specs τρέχουν και στο
+  νυχτερινό και στο release Dexie smoke. Για αλλαγή που αγγίζει μια
+  διαδρομή backup, ξεκίνα το με dispatch στο branch του PR
+  (`gh workflow run backup-e2e.yml --ref <branch>`).
 - `coverage.yml` - αναφορά κάλυψης (καθημερινά + dispatch)
 - `security-scan.yml` - pip-audit / bun audit / bandit (εβδομαδιαία +
   σε `release/**` + dispatch· μόνο προειδοποιητικό)
