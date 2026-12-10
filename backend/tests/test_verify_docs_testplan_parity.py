@@ -302,6 +302,16 @@ class TestModularPlanIds:
         report = _run(_module_tree(tmp_path))
         assert report.fail_count == 0, _fails(report)
 
-    def test_a_duplicate_module_row_id_passes_the_parity_check(self, tmp_path: Path) -> None:
+    def test_a_duplicate_module_row_id_fails_the_parity_check(self, tmp_path: Path) -> None:
+        """#4056: the index-only main pair hands the TC/TS check to the modules."""
         report = _run(_module_tree(tmp_path, third="0002"))
-        assert report.fail_count == 0, _fails(report)
+        fails = "\n".join(_fails(report))
+        assert "TC-0002 used twice" in fails
+        assert "TC-0003 is in the register range but in no plan" in fails
+
+    def test_the_note_names_what_the_modules_hold(self, tmp_path: Path) -> None:
+        report = _run(_module_tree(tmp_path))
+        assert any(
+            n.startswith("testplan-ids TC modules: 1 pair(s), de 3 / en 3 rows")
+            for n in report.notes
+        ), report.notes

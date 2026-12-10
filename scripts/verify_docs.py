@@ -692,10 +692,8 @@ def check_testplan_parity(report: Report, plan_dir: Path | None = None) -> None:
                 + ", ".join(p.name for p in modular[:5])
                 + (" …" if len(modular) > 5 else ""),
             )
-            report.note(
-                "testplan-ids TC: TC/TS case/suite IDs live in modular "
-                "test plan files under docs/manual-tests/*/",
-            )
+            # #4056: the TC/TS IDs live in the module pairs; check them there.
+            _report_testplan_ids(report, "testplan-parity", base, ("TC",))
             return
         report.fail(
             "testplan-parity",
