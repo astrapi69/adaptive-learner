@@ -1,7 +1,7 @@
 # Testplan: Lernen — Settings, Navigation, Zusammenfassung, Create-Lesson — PRIO 4
 
 - **PRIO**: 4
-- **Issues**: #2956, #2959, #2962, #3122, #2961, #2479, #2757, #2496, #3125, #2125, #2654, #2655, #2656, #3356, #3839, #1672, #1681, #1685, #2755, #1745, #2510, #2522, #2992, #1946, #2036, #1927, #1949, #2353, #2355, #2356, #1740, #2519, #1919, #1967, #1970, #1971, #2061, #1989, #1860, #1741, #1721, #1730, #1716, #1929, #1724, #2384, #1674, #1756, #1852, #1887, #2817, #1895, #2508, #1911, #2095, #2817, #3002, #3012, #3007, #3006, #2904, #3001, #3081, #2985, #3092, #3339, #3355, #1888, #2992, #3387, #3389, #2511, #2511, #2511, #2511, #3072, #3072, #1763, #1764, #1644, #3075, #3364, #3075, #3361, #3365, #1921, #1635, #1649, #1727, #2037, #1808, #1824, #2782, #3060, #3055, #3043, #2799, #2786, #3123, #3126, #2955, #2793, #2796, #2792, #3171, #2793, #2807, #3031, #3124, #3124, #3124, #3575, #3575, #3575, #2811, #2813, #2789, #3804, #2320-#2324, #2329-#2331, #2333, #2336, #2337, #2359, #2123, #3020, #3023, #3076, #3792, #2128, #2188, #2161, #2160, #3451, #3403
+- **Issues**: #2956, #2959, #2962, #3122, #2961, #2479, #2757, #2496, #3125, #2125, #2654, #2655, #2656, #3356, #3839, #1672, #1681, #1685, #2755, #1745, #2510, #2522, #2992, #1946, #2036, #1927, #1949, #2353, #2355, #2356, #1740, #2519, #1919, #1967, #1970, #1971, #2061, #1989, #1860, #1741, #1721, #1730, #1716, #1929, #1724, #2384, #1674, #1756, #1852, #1887, #2817, #1895, #2508, #1911, #2095, #2817, #3002, #3012, #3007, #3006, #2904, #3001, #3081, #2985, #3092, #3339, #3355, #1888, #2992, #3387, #3389, #2511, #2511, #2511, #2511, #3072, #3072, #1763, #1764, #1644, #3075, #3364, #3075, #3361, #3365, #1921, #1635, #1649, #1727, #2037, #1808, #1824, #2782, #3060, #3055, #3043, #2799, #2786, #3123, #3126, #2955, #2793, #2796, #2792, #3171, #2793, #2807, #3031, #3124, #3124, #3124, #3575, #3575, #3575, #2811, #2813, #2789, #3804, #2320-#2324, #2329-#2331, #2333, #2336, #2337, #2359, #2123, #3020, #3023, #3076, #3792, #2128, #2188, #2161, #2160, #3451, #3403, #3425, #3426, #3431, #4023
 - **Stand**: offen
 - **Zuletzt geprüft**: –
 
@@ -221,6 +221,32 @@
 | TC-1010 | „Teilen" drücken: GitHub öffnet den Datei-Editor am richtigen Pfad | Titel und Beschreibung sind ausgefüllt, das Inhaltsfeld des Editors ist leer; die Adresszeile enthält `filename`, `message` und `description`, aber kein `value` und keinen Text aus der Lektion | | |
 | TC-1011 | Dieselbe Aktion lädt die Lektionsdatei herunter | Der Assistent zeigt die Anleitung zum Einfügen des Datei-Inhalts und den Knopf „Pull-Request-Beschreibung kopieren" | | |
 
+### TS-0129 Fortschrittsbericht als Markdown/PDF in der UI-Sprache (#3426)
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
+|----|----|----|----|----|
+| TC-0938 | UI-Sprache Französisch (oder Japanisch), Einstellungen > Daten > Export, Fortschrittsbericht als Markdown herunterladen: Titel, Abschnitte und Tabellenköpfe sind französisch (z. B. "Progression", "Projets"), nicht englisch | | | |
+| TC-0939 | Dasselbe mit Sitzungs-Detail und PDF (Druckdialog): Rollen, Bewertung und Schritt-Auswertung in der UI-Sprache | | | |
+| TC-0940 | UI-Sprache Deutsch: die Schritt-Namen im Bericht entsprechen denen in der App (z. B. "Eingabe" statt "Input") | | | |
+
+### TS-0130 Übersetzte Bedientexte und Vorlesetexte (#3425)
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
+|----|----|----|----|----|
+| TC-0941 | Lektion mit Freitext-Aufgabe, absichtlich falsch tippen (ein Wort vergessen, eines vertauschen), Bildschirmleser an (VoiceOver / NVDA / TalkBack): der Antwortvergleich liest "Fehlt: <Wort>" und "Geschrieben: <Wort>, erwartet: <Wort>" auf Deutsch, nicht "missing" / "wrote"; sichtbar sieht der Vergleich unverändert aus | | | |
+| TC-0942 | Lektion erstellen > Karten: die leeren Felder zeigen "Wort oder Ausdruck" und "Bedeutung" statt "Bonjour" / "Guten Tag" | | | |
+| TC-0943 | Anki-Seite, Karte bearbeiten: die Typ-Auswahl bietet "Einfach" und "Lückentext" | | | |
+| TC-0944 | Lernpfad und Dashboard-Karte "Weitermachen": der Bildschirmleser liest die Sterne als "2 von 3 Sternen" statt "2/3" | | | |
+| TC-0945 | Teilen-Assistent und "Als Repository teilen": der X-Knopf heißt für den Bildschirmleser "Schließen" | | | |
+
+### TS-0131 Seitentitel im Browser-Tab (#3431)
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
+|----|----|----|----|----|
+| TC-0946 | Durch Dashboard, Lernpfad, Inhalte, Einstellungen und eine Lektion klicken: der Tab-Titel lautet jeweils "<Seitenname> - Adaptive Learner" (z. B. "Einstellungen - Adaptive Learner", "Lektion - Adaptive Learner"); die Startseite zeigt nur "Adaptive Learner" | | | |
+| TC-0947 | Einstellungen > Allgemein, UI-Sprache auf Englisch: der Tab-Titel wechselt ohne Neuladen auf "Settings - Adaptive Learner" | | | |
+| TC-0948 | Browser-Verlauf (Zurück-Knopf lange drücken): die Einträge tragen unterschiedliche Seitennamen statt eines gleichen Titels | | | |
+
 ### TS-0053 Import/Export von Lektionen/Sets (#1672 / #1681 / #1685-Haertung)
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
@@ -293,7 +319,7 @@
 | TC-0439 | Leere Felder nach Umwandlung per KI vorschlagen (EXP-050 Stufe 4, #2511) | Nach einer Umwandlung (Stufe 3) das jeweils leere Zielfeld füllen lassen. Der Knopf erscheint **nur solange das Feld leer** ist (bei Multiple Choice: solange weniger als drei falsche Optionen vorhanden sind). - **Multiple Choice -> „Falsche Antworten per KI vorschlagen":** die richtige Antwort bleibt unberührt; die KI ergänzt die fehlenden falschen Optionen. Bereits eingetippte Optionen und die richtige Antwort werden **nie überschrieben**. Vorschläge, die der Antwort gleichen, zu kurz oder Dubletten sind, werden verworfen („lieber einer weniger"); bleibt nichts übrig, erscheint der Hinweis, eine falsche Antwort von Hand zu ergänzen. - **Lückentext -> „Satz per KI vorschlagen":** nur wenn der Satz noch der blosse Platzhalter `___` ist -> die KI liefert einen Beispielsatz, in dem die Antwort als `___` erscheint. Danach ist der Knopf weg. - **Leseverständnis -> „Lesetext per KI vorschlagen":** nur bei leerer Passage und mindestens einer Frage -> die KI schreibt einen Lesetext zu den Fragen. - **Ohne eigenen KI-Schlüssel (BYOK):** der Knopf ist ausgegraut, aber antippbar; Tippen/Fokus zeigt einen Hinweis mit Link zu **AI-Einstellungen** und löst **keine** KI-Anfrage aus. - Unter jedem Knopf steht der Hinweis, dass es KI-Entwürfe sind, die vor dem Speichern zu prüfen und anzupassen sind. (Sichtprüfung: Desktop + Mobil.) | | |
 | TC-0440 | Token-Rollen annotieren (#3072) | Schritt 2, eine Karte anlegen (z. B. Vorderseite „der Hund in dem Garten", Rückseite „the dog in the garden"), dann auf der Zeile „Bearbeiten" öffnen. Unter dem Bildfeld steht „Token-Rollen (optional)". Prüfe der Reihe nach: (a) Ein Wort eintippen, das NICHT genau so in der Vorderseite steht (z. B. „Katze") -> „Hinzufügen" bleibt grau und darunter erscheint die Meldung, dass das Wort so nicht vorkommt. Gleiches bei falscher Groß-/Kleinschreibung („der" statt „Der", wenn die Vorderseite groß beginnt). (b) Das Wort exakt wie in der Vorderseite eintippen, Rolle im Auswahlfeld wählen, „Hinzufügen" -> die Zeile erscheint mit Wort und Rollenname. (c) Dasselbe Wort noch einmal -> Meldung, dass es schon annotiert ist. (d) Das Auswahlfeld bietet GENAU sieben Rollen (Artikel, Substantiv, Verb, Adjektiv, Präposition, Genus-Marker, Tempus-Marker) und kein Freitextfeld. (e) Speichern, die Karte erneut zum Bearbeiten öffnen -> die Annotationen stehen noch da. (f) Telefon-Breite (unter 769 px, #3087): die Eingabezeile steht untereinander (Wortfeld volle Breite, Auswahlfeld volle Breite, „Hinzufügen" darunter), nichts ragt aus der Karte; ab Tablet-Breite bleibt sie einzeilig und das Wortfeld füllt den Restplatz. | | |
 | TC-0441 | Rollen vorschlagen (#3072) | In derselben Zeile „Rollen vorschlagen" klicken. Bei einer deutschen Vorderseite mit Artikeln und Präpositionen füllt sich die Liste (bei „der Hund in dem Garten": der = Artikel, in = Präposition, dem = Artikel). Substantive und Verben werden NICHT vorgeschlagen, das ist Absicht. Bei einer Vorderseite ohne solche Wörter (z. B. „Hund läuft") erscheint stattdessen der Hinweis, dass kein Wort erkannt wurde, und die Liste bleibt leer. Unter der Liste steht der Hinweis, dass Vorschläge geraten sind und jede Zeile geprüft gehört. | | |
-| TC-0442 | Neue Lektion mit kollidierender Set-ID (#4023) | Meine Inhalte → „Neue Lektion erstellen": Titel wählen, dessen titelgebundene Set-ID ein eigenes Set bereits trägt (z. B. zwei nicht-lateinische Titel, die früher dieselbe ID ergaben) → „Lokal speichern". Erwartung: Eine frische, nicht-kollidierende ID wird vergeben (z. B. „…-copy"); das bestehende Set wird NICHT ersetzt und bleibt unverändert. Gilt für beide Speichermodi (API + Dexie). | | |
+| TC-1017 | Neue Lektion mit kollidierender Set-ID (#4023) | Meine Inhalte → „Neue Lektion erstellen": Titel wählen, dessen titelgebundene Set-ID ein eigenes Set bereits trägt (z. B. zwei nicht-lateinische Titel, die früher dieselbe ID ergaben) → „Lokal speichern". Erwartung: Eine frische, nicht-kollidierende ID wird vergeben (z. B. „…-copy"); das bestehende Set wird NICHT ersetzt und bleibt unverändert. Gilt für beide Speichermodi (API + Dexie). | | |
 
 ### TS-0055 Karten-Bild-Upload (#1763 / #1764) [E2E: `card-image-upload.spec.ts`]
 

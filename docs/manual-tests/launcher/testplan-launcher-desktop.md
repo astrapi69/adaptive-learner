@@ -91,6 +91,21 @@
 | TC-0106 | Persistentes Fenster | KEINE Dialog-Kette! | | |
 | TC-0107 | Alle Funktionen wie auf Linux | | | |
 
+### TS-0011 Session B: Ubuntu (Launcher-Binary, nach der Launcher-Session)
+
+> Voraussetzung: die v2.8.2-Release-Binaries (der Launcher ist seit v2.8.0 im IMAGE-Modus, #2167; Engine-Pin docker-app-launcher ^0.25.1). Nur diese Binaries verwenden, alle aelteren sind obsolet. **Vorher Daten sichern.** Der Launcher mountet das präfixierte Volume mit der echten Datenbank, der Lauf arbeitet also auf realen Daten: Backup-Export aus der App, zusätzlich eine Kopie des Volumes, erst dann anfangen. Die Sicherung einmal zurücklesen, nicht nur prüfen, dass die Datei existiert.
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
+|----|----|----|----|----|
+| TC-0052 | Daemon läuft + Testnutzer OHNE docker-Gruppe (qatest): Permission-Meldung + pkexec-Fix-Angebot, NICHT "Docker starten". [seit dem 0.16.0-Fehlschlag ohne realen Beweis] | | | |
+| TC-0053 | pkexec-Fix ausführen, echte Neuanmeldung: Zustand wechselt zu "Docker läuft". | | | |
+| TC-0054 | Konsole sichtbar, Detection-Zeilen streamen, Text-Wrap korrekt, Fenster resizable. | | | |
+| TC-0055 | Branding "Adaptive Learner", About: App 2.8.2 mit Quellen-Label; die angezeigte Launcher-Version notieren (Ist-Wert aus dem v2.8.2-Binary). | | | |
+| TC-0056 | Setup läuft durch bis zum erreichbaren App-Frontend im Browser. Beweisziel (Image-Modus): anonymer Pull von ghcr.io/astrapi69/adaptive-learner:2.8.2 und Start - KEIN Build, kein buildx, kein Compose; Pull-Fortschritt sichtbar in der Konsole. | | | |
+| TC-0057 | Zweitstart bei laufendem Launcher: fokussiert das bestehende Fenster (#31). | | | |
+| TC-0058 | Stoppen, erneut starten, deinstallieren: keine Fehler, Konsole meldet nachvollziehbar. | | | |
+| TC-0059 | Portwechsel: nach den drei #2069-Faellen unter "PRIO 2 -> Portwechsel: Datenmitnahme" testen (der fruehere Vorbehalt ist geliefert). | | | |
+
 ### Zusätzliche TC-09xx (aus alter Datei)
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
