@@ -452,22 +452,25 @@ More PR gates live in their own workflows:
   high-user-visibility surface) without touching the spec, the
   gate fails (`make check-testid-refs`); escape label
   `testid-refs-unaffected`.
-- `docker-build-smoke.yml` - build-only smoke of the production
-  compose images (the launcher / install.sh path), path-filtered
-  on PRs, plus on `release/**`, weekly, and on dispatch;
-  locally `make docker-build-smoke`.
-- `dexie-smoke.yml` - the Dexie-mode E2E gate: on every pull
-  request it concerns (`scripts/dexie_smoke_affected.py` decides;
-  the `Dexie smoke (required)` job always reports), plus daily, on
-  `release/**` and by dispatch; locally `make test-dexie-smoke`.
-- `backup-e2e.yml` - runs on PRs that touch a backup path (for
-  example `frontend/src/storage/backup/`, the Dexie stores or the
-  backend backup services; the list is in the workflow) and runs
-  every `e2e/dexie/backup-*.spec.ts`, including the round trip over
-  all backup tables.
 
 **Night shift / release (not on PRs):**
 
+- `docker-build-smoke.yml` - build-only smoke of the production
+  compose images (the launcher / install.sh path), on `release/**`,
+  weekly and on dispatch, not on PRs (#4048); locally
+  `make docker-build-smoke`.
+- `dexie-smoke.yml` - the Dexie-mode E2E gate: daily, on `release/**`,
+  by dispatch and inside `make release-test`, not on PRs (#4048). A
+  change that touches what it measures gets a run dispatched on its
+  branch before the merge (`gh workflow run dexie-smoke.yml --ref
+  <branch>`); `scripts/dexie_smoke_affected.py --base origin/develop`
+  tells whether it concerns the change. Locally
+  `make test-dexie-smoke`.
+- `backup-e2e.yml` - by dispatch only (#4048); runs every
+  `e2e/dexie/backup-*.spec.ts`, including the round trip over all
+  backup tables. The same specs also run in the nightly and release
+  Dexie smoke. For a change that touches a backup path, dispatch it on
+  the PR's branch (`gh workflow run backup-e2e.yml --ref <branch>`).
 - `coverage.yml` - coverage report (daily + dispatch)
 - `security-scan.yml` - pip-audit / bun audit / bandit
   (weekly + on `release/**` + dispatch; warn-only)

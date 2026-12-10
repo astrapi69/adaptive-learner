@@ -47,12 +47,14 @@ all backend files).
 | Visual regression | `e2e/playwright.visual.config.ts` | `make test-visual` |
 | **Per-feature screenshots** | `e2e/playwright.features.config.ts` | `make verify-screenshots` |
 
-In CI the Dexie-mode gate (`dexie-smoke.yml`) runs nightly, on `release/**`
-pushes, on dispatch, and on every pull request that changes a file the Dexie
-build or its specs read: `frontend/` except unit tests, plus `schema/`,
-`e2e/dexie/`, the shared e2e helpers and fixtures (#3748,
-`scripts/dexie_smoke_affected.py`). A pull request it does not concern gets
-"not affected" from the `Dexie smoke (required)` job without the run.
+In CI the Dexie-mode gate (`dexie-smoke.yml`) runs nightly (04:00 UTC), on
+`release/**` pushes, on dispatch and inside `make release-test`; it has no
+pull request trigger (#4048). A change that touches what it measures gets a
+dispatched run on its branch before the merge:
+`gh workflow run dexie-smoke.yml --ref <branch>`.
+`python3 scripts/dexie_smoke_affected.py --base origin/develop` tells whether
+a change concerns it: `frontend/` except unit tests, plus `schema/`,
+`e2e/dexie/`, the shared e2e helpers and fixtures.
 
 The smoke specs call `POST /api/reset`, which wipes every learner row. So
 the smoke config starts its own backend and frontend on ports of their own
@@ -99,8 +101,10 @@ already run once for the data shape (this becomes the regression pin), or
 when the project owner explicitly defers the manual pass for a given PR
 (their call, stated in the PR/issue) - see the rule for the exact cases.
 
-Since #3693 a green `backup-e2e.yml` run on the PR counts as well. The
-workflow runs on every PR that touches a backup path and executes every
+Since #3693 a green `backup-e2e.yml` run dispatched on the PR's branch
+(`gh workflow run backup-e2e.yml --ref <branch>`) counts as well. The
+workflow runs by dispatch only (#4048; the same specs also run in the nightly
+and release Dexie smoke) and executes every
 `e2e/dexie/backup-*.spec.ts`, among them
 `backup-every-table-roundtrip.spec.ts`, which drives export, wipe and
 import through the real UI for every `BACKUP_TABLES` table, a new one

@@ -27,7 +27,7 @@ on the night shift (a nightly schedule plus `workflow_dispatch`).
 | backend / plugin / frontend tests, ruff + mypy, pre-commit, docs-drift verifier | security scan (pip-audit / bun audit / bandit) |
 | complexity ratchet, folder-size + file-size guards | coverage report (a report, not a gate) |
 | visual-baseline gate, testid-reference gate | Dexie-mode E2E, visual regression, mutation testing |
-| docker-build-smoke (path-filtered) | content-stats drift, WebKit gate |
+| - | docker-build-smoke (weekly + release), content-stats drift, WebKit gate |
 
 The consequence: a change to a surface only the night shift covers can
 merge a clean PR and turn the next nightly run red. That is a known,

@@ -31,7 +31,7 @@ noturno mais `workflow_dispatch`).
 | testes de backend / plugins / frontend, ruff + mypy, pre-commit, verificador de desvio da documentação | análise de segurança (pip-audit / bun audit / bandit) |
 | ratchet de complexidade, guardas de tamanho de pasta + de ficheiro | relatório de cobertura (um relatório, não um gate) |
 | gate de baselines visuais, gate de referências de testid | E2E em modo Dexie, regressão visual, testes de mutação |
-| docker-build-smoke (filtrado por caminho) | desvio de content-stats, gate WebKit |
+| - | docker-build-smoke (semanal + release), desvio de content-stats, gate WebKit |
 
 A consequência: uma alteração a uma superfície que só o turno da noite
 cobre pode passar um PR limpo e deixar vermelha a execução noturna

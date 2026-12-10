@@ -469,23 +469,26 @@ Weitere PR-Gates leben in eigenen Workflows:
   (auf einer stark nutzer-sichtbaren Fläche), ohne das Spec
   anzufassen, scheitert das Gate (`make check-testid-refs`);
   Escape-Label `testid-refs-unaffected`.
-- `docker-build-smoke.yml` - Build-only-Smoke der
-  Produktions-Compose-Images (der Launcher-/install.sh-Pfad),
-  pfadgefiltert bei PRs, zusätzlich auf `release/**`,
-  wöchentlich und per Abruf; lokal `make docker-build-smoke`.
-- `dexie-smoke.yml` - das Dexie-Modus-E2E-Gate: auf jedem Pull
-  Request, den es betrifft (`scripts/dexie_smoke_affected.py`
-  entscheidet; der Job `Dexie smoke (required)` meldet immer), dazu
-  täglich, auf `release/**` und per Abruf; lokal
-  `make test-dexie-smoke`.
-- `backup-e2e.yml` - läuft auf PRs, die einen Backup-Pfad berühren
-  (zum Beispiel `frontend/src/storage/backup/`, die Dexie-Stores oder
-  die Backend-Backup-Dienste; die Liste steht im Workflow), und führt
-  jede `e2e/dexie/backup-*.spec.ts` aus, darunter den Round-Trip über
-  alle Backup-Tabellen.
 
 **Nachtschicht / Release (nicht bei PRs):**
 
+- `docker-build-smoke.yml` - Build-only-Smoke der
+  Produktions-Compose-Images (der Launcher-/install.sh-Pfad), auf
+  `release/**`, wöchentlich und per Abruf, nicht bei PRs (#4048);
+  lokal `make docker-build-smoke`.
+- `dexie-smoke.yml` - das Dexie-Modus-E2E-Gate: täglich, auf
+  `release/**`, per Abruf und innerhalb von `make release-test`, nicht
+  bei PRs (#4048). Berührt eine Änderung, was es misst, wird vor dem
+  Merge ein Lauf auf ihrem Branch gestartet (`gh workflow run
+  dexie-smoke.yml --ref <branch>`); `scripts/dexie_smoke_affected.py
+  --base origin/develop` sagt, ob es die Änderung betrifft. Lokal
+  `make test-dexie-smoke`.
+- `backup-e2e.yml` - nur per Abruf (#4048); führt jede
+  `e2e/dexie/backup-*.spec.ts` aus, darunter den Round-Trip über alle
+  Backup-Tabellen. Dieselben Specs laufen auch im nächtlichen und im
+  Release-Dexie-Smoke. Bei einer Änderung an einem Backup-Pfad auf dem
+  Branch des PRs starten (`gh workflow run backup-e2e.yml --ref
+  <branch>`).
 - `coverage.yml` - Coverage-Bericht (täglich + Abruf)
 - `security-scan.yml` - pip-audit / bun audit / bandit
   (wöchentlich + auf `release/**` + Abruf; nur-warnend)

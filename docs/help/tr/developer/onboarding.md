@@ -128,9 +128,10 @@ make test-plugin-gamification
 
 Yedeğe dokunan değişiklikler için ek bir kapı vardır,
 `BACKUP-AKZEPTANZTEST`: gerçek bir Dışa aktar → İçe aktar
-gidiş-dönüşü. PR üzerindeki yeşil bir `backup-e2e.yml` koşusu da bu
-kanıt sayılır; PR bir yedekleme yoluna dokunduğunda kendiliğinden
-çalışır ve her yedekleme tablosunu gerçek arayüz üzerinden denetler.
+gidiş-dönüşü. PR'nin dalında elle tetiklenen yeşil bir
+`backup-e2e.yml` koşusu
+(`gh workflow run backup-e2e.yml --ref <branch>`) da bu kanıt sayılır;
+her yedekleme tablosunu gerçek arayüz üzerinden denetler.
 Yalnızca gerçek bir cihazın gösterdikleri için (standalone modu,
 depolamanın boşaltılması) gerçek verilerle elle gidiş-dönüş hâlâ
 gerekir. Birim testleri tek başına bir yedekleme merge'ünü asla haklı

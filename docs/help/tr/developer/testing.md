@@ -238,23 +238,26 @@ Diğer PR kapıları kendi workflow'larında yaşar:
   görünür bir yüzeyde) spec'e dokunmadan kaldırır ya da yeniden
   adlandırırsa kapı başarısız olur (`make check-testid-refs`);
   kaçış etiketi `testid-refs-unaffected`.
-- `docker-build-smoke.yml` - üretim compose imajlarının yalnızca
-  build içeren duman testi (launcher / install.sh yolu), PR'lerde
-  yol filtreli, ayrıca `release/**` üzerinde, haftalık ve manuel
-  tetiklemeyle; yerelde `make docker-build-smoke`.
-- `dexie-smoke.yml` - Dexie modu E2E kapısı: ilgilendirdiği her pull
-  request'te (`scripts/dexie_smoke_affected.py` karar verir;
-  `Dexie smoke (required)` işi her zaman rapor verir), ayrıca günlük,
-  `release/**` üzerinde ve manuel tetiklemeyle; yerelde
-  `make test-dexie-smoke`.
-- `backup-e2e.yml` - bir yedekleme yoluna dokunan PR'lerde çalışır
-  (örneğin `frontend/src/storage/backup/`, Dexie store'ları ya da arka
-  ucun yedekleme servisleri; liste workflow'dadır) ve her
-  `e2e/dexie/backup-*.spec.ts` dosyasını çalıştırır, tüm yedekleme
-  tabloları üzerinden gidiş-dönüş dahil.
 
 **Gece vardiyası / release (PR'lerde değil):**
 
+- `docker-build-smoke.yml` - üretim compose imajlarının yalnızca
+  build içeren duman testi (launcher / install.sh yolu), `release/**`
+  üzerinde, haftalık ve manuel tetiklemeyle; PR'lerde değil (#4048);
+  yerelde `make docker-build-smoke`.
+- `dexie-smoke.yml` - Dexie modu E2E kapısı: günlük, `release/**`
+  üzerinde, manuel tetiklemeyle ve `make release-test` içinde; PR'lerde
+  değil (#4048). Ölçtüğü şeye dokunan bir değişiklik, merge'den önce
+  kendi dalında tetiklenen bir koşu alır (`gh workflow run
+  dexie-smoke.yml --ref <branch>`); `scripts/dexie_smoke_affected.py
+  --base origin/develop` değişikliği ilgilendirip ilgilendirmediğini
+  söyler. Yerelde `make test-dexie-smoke`.
+- `backup-e2e.yml` - yalnızca manuel tetiklemeyle (#4048); her
+  `e2e/dexie/backup-*.spec.ts` dosyasını çalıştırır, tüm yedekleme
+  tabloları üzerinden gidiş-dönüş dahil. Aynı spec'ler gece ve release
+  Dexie duman testinde de çalışır. Bir yedekleme yoluna dokunan
+  değişiklikte PR'nin dalında tetikleyin (`gh workflow run
+  backup-e2e.yml --ref <branch>`).
 - `coverage.yml` - kapsam raporu (günlük + manuel tetikleme)
 - `security-scan.yml` - pip-audit / bun audit / bandit (haftalık +
   `release/**` üzerinde + manuel tetikleme; yalnızca uyarı)
