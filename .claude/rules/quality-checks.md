@@ -106,10 +106,12 @@ This is accepted evidence for a PR when EITHER:
   (their call, stated in the PR or the tracking issue), with the automated
   spec as interim evidence and the manual pass still expected before the
   next release ships that data path.
-- the PR's `backup-e2e.yml` run is green (#3693): its generic spec
-  `e2e/dexie/backup-every-table-roundtrip.spec.ts` drives this round trip
-  for every `BACKUP_TABLES` table, a new one included, on the PR itself. A
-  table the spec lists as known broken has no automated proof.
+- a `backup-e2e.yml` run dispatched on the PR's branch is green (#3693;
+  `gh workflow run backup-e2e.yml --ref <branch>`, no PR trigger since
+  #4048): its generic spec `e2e/dexie/backup-every-table-roundtrip.spec.ts`
+  drives this round trip for every `BACKUP_TABLES` table, a new one
+  included, on the PR's own tree. A table the spec lists as known broken
+  has no automated proof.
 
 It does NOT cover what only a real device shows: storage eviction under
 pressure and standalone (home-screen) mode - see
@@ -446,11 +448,18 @@ Informational, warn-only or externally driven checks run on the night shift
 |---|---|
 | `ci.yml`: backend / plugin / frontend tests, ruff + mypy, pre-commit, docs-drift verifier, dead-code ratchet (#3047) | Security scan (pip-audit / npm audit / bandit), weekly + `push: release/**` |
 | `complexity-check.yml` (baseline ratchet, hard fail) | Coverage (`coverage.yml`) - a report, not a gate |
-| `cohesion-check.yml`, `visual-baseline-gate.yml`, `testid-reference-gate.yml` | Content-stats drift, complexity report, full dexie-smoke, mutation testing |
-| `docker-build-smoke.yml` (path-filtered, #1990), `dexie-smoke.yml` (frontend PRs, #3748) | WebKit gate (#1843, `ENABLE_NIGHTLY_WEBKIT`) |
+| `cohesion-check.yml`, `visual-baseline-gate.yml`, `testid-reference-gate.yml` | Content-stats drift, complexity report, dexie-smoke, mutation testing |
+| | WebKit gate (#1843, `ENABLE_NIGHTLY_WEBKIT`), `docker-build-smoke.yml` (weekly) |
 
 Rule of thumb: if a job's failure should NOT block a merge, it belongs on the
 night shift, not on the `pull_request` trigger.
+
+Heavy suites never run on a PR (#4048, family rule AG-093): `dexie-smoke.yml`,
+`docker-build-smoke.yml`, `backup-e2e.yml` and the `launcher-*` builds run on
+the schedule, on `release/**`, on the push to `main` or by dispatch. A change
+that touches what one of them measures gets a dispatched run on its branch
+before the merge (`gh workflow run <file> --ref <branch>`;
+`scripts/dexie_smoke_affected.py` answers it for the Dexie smoke).
 
 ## Test Impact Analysis (#615)
 

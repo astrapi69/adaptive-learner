@@ -144,7 +144,7 @@ checks:
     probe: script_exists=backend/tests/test_ruff_plugin_config.py | ci_step=.github/workflows/ci.yml::lint-and-type-check::ruff format::ruff format --check
 
   - id: backup-round-trip-e2e
-    verifies: every e2e/dexie/backup-*.spec.ts passes on a PR that touches a backup path; the generic every-table spec exports, wipes, imports and re-exports through the real UI and compares every BACKUP_TABLES table, known-broken tables pinned to their issue (#3693, #3694)
+    verifies: every e2e/dexie/backup-*.spec.ts passes in a run dispatched on the branch of a PR that touches a backup path (no PR trigger since #4048); the generic every-table spec exports, wipes, imports and re-exports through the real UI and compares every BACKUP_TABLES table, known-broken tables pinned to their issue (#3693, #3694)
     rule: quality-checks.md BACKUP-AKZEPTANZTEST, accepted alternative evidence
     status: active
     wired_in: .github/workflows/backup-e2e.yml; nightly via dexie-smoke.yml
@@ -301,7 +301,7 @@ checks:
     verifies: every import in frontend/src resolves inside what the frontend-build stage of backend/Dockerfile copies (read from its COPY lines), and no module alias points outside frontend/ - a test importing e2e/ broke the production image while every full-checkout build stayed green (#3239, #2559)
     rule: "-"
     status: active
-    wired_in: frontend/src/test/build-context-boundary.test.ts; make test; .github/workflows/ci.yml fixed PR step "Build-context boundary guard (#3239)" on every frontend PR (vitest --changed never selects an fs-reading guard); full Vitest on develop push; docker-build-smoke.yml on frontend/** builds the real image
+    wired_in: frontend/src/test/build-context-boundary.test.ts; make test; .github/workflows/ci.yml fixed PR step "Build-context boundary guard (#3239)" on every frontend PR (vitest --changed never selects an fs-reading guard); full Vitest on develop push; docker-build-smoke.yml (release/**, weekly, dispatch; off PRs since #4048) builds the real image
     probe: script_exists=frontend/src/test/build-context-boundary.test.ts | ci_step=.github/workflows/ci.yml::frontend-tests::Build-context boundary guard (#3239)::build-context-boundary.test.ts
 
   - id: image-size
