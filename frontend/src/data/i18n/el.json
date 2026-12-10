@@ -320,7 +320,15 @@
     "card_recent_sessions": "Πρόσφατες συνεδρίες",
     "card_spaced": "Προγραμματισμένη εξάσκηση",
     "card_review_queue": "Προς επανάληψη",
+    "card_daily_plan": "Ημερήδιος σχεδιασμός",
     "card_focus_areas": "Σημεία εστίασης",
+    "daily_plan": {
+      "budget": "{spent} από {budget} λεπτά χρησιμοποιήθηκαν",
+      "today": "Σήμερα",
+      "overflow": "Δεν χωράει σήμερα",
+      "overflow_help": "Μεταφέρεται αύριο — το προϋπολογισμός επαναφέρεται καθημερινά.",
+      "empty": "Τίποτα προγραμμένο για σήμερα ακόμα."
+    },
     "card_paused_lessons": "Συνέχεια εκμάθησης",
     "review_queue": {
       "loading": "Φόρτωση…",

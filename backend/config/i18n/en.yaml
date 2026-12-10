@@ -301,7 +301,14 @@ dashboard:
   card_recent_sessions: Recent sessions
   card_spaced: Spaced practice
   card_review_queue: Due for review
+  card_daily_plan: Daily plan
   card_focus_areas: Focus areas
+  daily_plan:
+    budget: "{spent} of {budget} minutes used"
+    today: Today
+    overflow: Does not fit today
+    overflow_help: Moves up tomorrow — the budget resets daily.
+    empty: Nothing planned for today yet.
   card_paused_lessons: Continue learning
   review_queue:
     loading: "Loading…"

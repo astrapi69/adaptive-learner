@@ -1,0 +1,121 @@
+/**
+ * daily-plan — RED tests for the daily-budget packing algorithm (#3852).
+ *
+ * Packs lessons (with ``estimated_minutes``) and reviews into the learner's
+ * daily budget. Per the lesson-length audit (#3850): the field is present on
+ * 100% of lessons, so no fallback is needed; but a single whole lesson
+ * exceeds a 10-15 minute budget in most of the corpus, so the planner must
+ * handle overflow — shortest-first greedy packing, overflow list for the
+ * rest.
+ */
+
+import { packDailyPlan, type DailyPlanCandidate } from "./daily-plan";
+
+function lesson(
+  id: string,
+  title: string,
+  minutes: number,
+): DailyPlanCandidate {
+  return {
+    id,
+    title,
+    estimatedMinutes: minutes,
+    kind: "lesson",
+    route: `/content/learn/${id}`,
+  };
+}
+
+function review(
+  id: string,
+  title: string,
+): DailyPlanCandidate {
+  return {
+    id,
+    title,
+    estimatedMinutes: 1,
+    kind: "review",
+    route: `/review/${id}`,
+  };
+}
+
+describe("packDailyPlan", () => {
+  it("packs everything that fits, shortest first", () => {
+    const plan = packDailyPlan(
+      30, // budget
+      0, // spent
+      [
+        lesson("l1", "Long", 20),
+        lesson("l2", "Short", 5),
+        lesson("l3", "Medium", 10),
+      ],
+    );
+
+    expect(plan.packed.map((p) => p.id)).toEqual(["l2", "l3"]);
+    expect(plan.packedMinutes).toBe(15);
+    expect(plan.overflow.map((p) => p.id)).toEqual(["l1"]);
+    expect(plan.remainingMinutes).toBe(15);
+  });
+
+  it("respects already-spent time, shortest first", () => {
+    const plan = packDailyPlan(
+      30, // budget
+      20, // spent — only 10 left
+      [
+        lesson("l1", "Five", 5),
+        lesson("l2", "Six", 6),
+        lesson("l3", "Four", 4),
+      ],
+    );
+
+    // shortest first: l3 (4) + l1 (5) = 9 <= 10; l2 (6) would make 15 > 10
+    expect(plan.packed.map((p) => p.id)).toEqual(["l3", "l1"]);
+    expect(plan.packedMinutes).toBe(9);
+    expect(plan.overflow.map((p) => p.id)).toEqual(["l2"]);
+    expect(plan.remainingMinutes).toBe(1);
+  });
+
+  it("handles an empty candidate list", () => {
+    const plan = packDailyPlan(30, 0, []);
+    expect(plan.packed).toEqual([]);
+    expect(plan.overflow).toEqual([]);
+    expect(plan.packedMinutes).toBe(0);
+    expect(plan.remainingMinutes).toBe(30);
+  });
+
+  it("treats spent time above budget as zero remaining", () => {
+    const plan = packDailyPlan(30, 45, [lesson("l1", "Any", 5)]);
+    expect(plan.packed).toEqual([]);
+    expect(plan.overflow.map((p) => p.id)).toEqual(["l1"]);
+    expect(plan.remainingMinutes).toBe(0);
+  });
+
+  it("exactly fills the budget when a lesson matches the remainder", () => {
+    const plan = packDailyPlan(
+      30,
+      10, // 20 left — one 20-minute lesson fills it exactly
+      [lesson("l1", "Exact", 20)],
+    );
+    expect(plan.packed.map((p) => p.id)).toEqual(["l1"]);
+    expect(plan.packedMinutes).toBe(20);
+    expect(plan.remainingMinutes).toBe(0);
+    expect(plan.overflow).toEqual([]);
+  });
+
+  it("counts reviews as 1-minute candidates", () => {
+    const plan = packDailyPlan(
+      5,
+      0,
+      [review("r1", "Review one"), review("r2", "Review two"), lesson("l1", "Lesson", 5)],
+    );
+    // reviews (1 min each) sort before the 5-minute lesson
+    expect(plan.packed.map((p) => p.id)).toEqual(["r1", "r2"]);
+    expect(plan.packedMinutes).toBe(2);
+    expect(plan.overflow.map((p) => p.id)).toEqual(["l1"]);
+  });
+
+  it("returns stable fields", () => {
+    const plan = packDailyPlan(30, 5, [lesson("l1", "X", 10)]);
+    expect(plan.budgetMinutes).toBe(30);
+    expect(plan.spentMinutes).toBe(5);
+  });
+});

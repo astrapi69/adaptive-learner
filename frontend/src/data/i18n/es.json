@@ -320,7 +320,15 @@
     "card_recent_sessions": "Sesiones recientes",
     "card_spaced": "Práctica espaciada",
     "card_review_queue": "Para repasar",
+    "card_daily_plan": "Daily plan",
     "card_focus_areas": "Áreas de enfoque",
+    "daily_plan": {
+      "budget": "{spent} of {budget} minutes used",
+      "today": "Today",
+      "overflow": "Does not fit today",
+      "overflow_help": "Moves up tomorrow — the budget resets daily.",
+      "empty": "Nothing planned for today yet."
+    },
     "card_paused_lessons": "Continuar aprendiendo",
     "review_queue": {
       "loading": "Cargando…",

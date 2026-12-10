@@ -1,0 +1,196 @@
+/**
+ * Tests for DailyPlan (#3852).
+ *
+ * Pins:
+ * - userId empty → renders nothing.
+ * - loading → renders nothing.
+ * - No candidates → empty state.
+ * - In-progress lessons + due reviews are packed into the daily budget,
+ *   shortest first, with overflow for what does not fit.
+ * - Already-spent time reduces the budget.
+ */
+
+import "@testing-library/jest-dom/vitest";
+import {render, screen, waitFor} from "@testing-library/react";
+import {MemoryRouter} from "react-router";
+import {beforeEach, describe, expect, it, vi} from "vitest";
+
+import DailyPlan from "./DailyPlan";
+import type {LessonProgress} from "../../storage/types";
+
+const listProgressMock = vi.fn();
+const getLessonMock = vi.fn();
+const reviewQueueMock = vi.fn();
+
+vi.mock("../../storage", () => ({
+    getStorage: () => ({
+        lessonProgress: {list: listProgressMock},
+        contentLoader: {getLesson: getLessonMock},
+        elementErrors: {reviewQueue: reviewQueueMock},
+    }),
+}));
+
+vi.mock("../../hooks/ui/useI18n", () => ({
+    useI18n: () => ({t: (_k: string, fb: string) => fb, lang: "en"}),
+}));
+
+function progress(over: Partial<LessonProgress> & {
+    set_id: string;
+    lesson_filename: string;
+    updated_at: string;
+}): LessonProgress {
+    return {
+        id: `${over.set_id}#${over.lesson_filename}`,
+        user_id: "u1",
+        source: over.source ?? "owner/repo",
+        status: "in_progress",
+        step_results: {},
+        score_correct: 0,
+        score_total: 1,
+        time_spent_seconds: 0,
+        started_at: "2026-06-01T09:00:00Z",
+        updated_at: over.updated_at,
+        completed_at: null,
+        paused_at: null,
+        abandoned_at: null,
+        ...over,
+    };
+}
+
+function renderPlan(props: {userId?: string}) {
+    return render(
+        <MemoryRouter>
+            <DailyPlan userId={props.userId ?? "u1"} />
+        </MemoryRouter>,
+    );
+}
+
+beforeEach(() => {
+    listProgressMock.mockReset();
+    getLessonMock.mockReset();
+    reviewQueueMock.mockReset();
+    localStorage.clear();
+    listProgressMock.mockResolvedValue([]);
+    getLessonMock.mockResolvedValue(null);
+    reviewQueueMock.mockResolvedValue([]);
+});
+
+describe("DailyPlan", () => {
+    it("renders nothing when userId is empty", () => {
+        renderPlan({userId: ""});
+        expect(screen.queryByTestId("daily-plan-card")).not.toBeInTheDocument();
+    });
+
+    it("shows empty state when there are no candidates", async () => {
+        renderPlan({});
+        await waitFor(() =>
+            expect(screen.getByTestId("daily-plan-card")).toBeInTheDocument(),
+        );
+        expect(screen.getByText("Nothing planned for today yet.")).toBeInTheDocument();
+    });
+
+    it("packs in-progress lessons into the budget", async () => {
+        listProgressMock.mockResolvedValue([
+            progress({
+                set_id: "fr-a1",
+                lesson_filename: "03.json",
+                updated_at: "2026-06-03T10:00:00Z",
+            }),
+            progress({
+                set_id: "fr-a1",
+                lesson_filename: "01.json",
+                updated_at: "2026-06-03T09:00:00Z",
+            }),
+        ]);
+        getLessonMock
+            .mockResolvedValueOnce({title: "Long lesson", estimated_minutes: 20, steps: [], cards: []})
+            .mockResolvedValueOnce({title: "Short lesson", estimated_minutes: 5, steps: [], cards: []});
+        reviewQueueMock.mockResolvedValue([]);
+
+        renderPlan({});
+        await waitFor(() =>
+            expect(screen.getByTestId("daily-plan-card")).toBeInTheDocument(),
+        );
+        expect(screen.getByText("Short lesson")).toBeInTheDocument();
+        expect(screen.getByText("Long lesson")).toBeInTheDocument();
+    });
+
+    it("puts lessons that do not fit into overflow", async () => {
+        listProgressMock.mockResolvedValue([
+            progress({
+                set_id: "fr-a1",
+                lesson_filename: "01.json",
+                updated_at: "2026-06-03T10:00:00Z",
+            }),
+        ]);
+        getLessonMock.mockResolvedValue({
+            title: "Very long lesson",
+            estimated_minutes: 45,
+            steps: [],
+            cards: [],
+        });
+        reviewQueueMock.mockResolvedValue([]);
+
+        renderPlan({});
+        await waitFor(() =>
+            expect(screen.getByTestId("daily-plan-card")).toBeInTheDocument(),
+        );
+        expect(screen.getByText("Does not fit today")).toBeInTheDocument();
+        expect(screen.getByText("Very long lesson")).toBeInTheDocument();
+    });
+
+    it("respects already-spent time", async () => {
+        const today = new Date().toISOString().slice(0, 10);
+        listProgressMock.mockResolvedValue([
+            progress({
+                set_id: "fr-a1",
+                lesson_filename: "01.json",
+                updated_at: `${today}T10:00:00Z`,
+                time_spent_seconds: 1500, // 25 minutes spent today
+            }),
+        ]);
+        getLessonMock.mockResolvedValue({
+            title: "Lesson",
+            estimated_minutes: 10,
+            steps: [],
+            cards: [],
+        });
+        reviewQueueMock.mockResolvedValue([]);
+
+        renderPlan({});
+        await waitFor(() =>
+            expect(screen.getByTestId("daily-plan-card")).toBeInTheDocument(),
+        );
+        // Budget 30, spent 25 → 5 left → 10-minute lesson does not fit → overflow
+        expect(screen.getByText("Does not fit today")).toBeInTheDocument();
+    });
+
+    it("includes due reviews as 1-minute candidates", async () => {
+        listProgressMock.mockResolvedValue([]);
+        reviewQueueMock.mockResolvedValue([
+            {
+                id: "r1",
+                user_id: "u1",
+                set_id: "fr-a1",
+                lesson_id: "01",
+                exercise_id: "ex1",
+                element_key: "greeting-cloze-1",
+                element_type: "cloze",
+                user_answer: "",
+                correct_answer: "bonjour",
+                error_count: 2,
+                correct_streak: 0,
+                last_error_at: null,
+                last_attempt_at: "2026-06-01T09:00:00Z",
+                suggested_review_at: "2026-06-01T09:00:00Z",
+                overdue: true,
+            },
+        ]);
+
+        renderPlan({});
+        await waitFor(() =>
+            expect(screen.getByTestId("daily-plan-card")).toBeInTheDocument(),
+        );
+        expect(screen.getByText("greeting-cloze-1")).toBeInTheDocument();
+    });
+});

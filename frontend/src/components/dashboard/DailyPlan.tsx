@@ -1,0 +1,211 @@
+/**
+ * DailyPlan — Dashboard card for #3852.
+ *
+ * Shows the learner's daily learning budget, how much of it is already
+ * spent today, and a plan that packs in-progress lessons and due reviews
+ * into the remaining budget — shortest first, with an explicit overflow
+ * list for what does not fit (per the lesson-length audit #3850:
+ * ``estimated_minutes`` is present on 100% of lessons, but a single
+ * whole lesson exceeds a 10-15 minute budget in most of the corpus).
+ *
+ * Storage-mode-agnostic: every read routes through getStorage().
+ */
+
+import { useEffect, useState } from "react";
+
+import { DashboardCard, DashboardCardTitle } from "@/shared/layout";
+import { useI18n } from "../../hooks/ui/useI18n";
+import { readGamificationPrefs } from "../../lib/gamification/gamificationPref";
+import { packDailyPlan, type DailyPlan } from "../../lib/daily-plan/daily-plan";
+import { loadReviewQueue } from "../../lib/review/review-queue";
+import { resolveLessonTitle, lessonRoute } from "../../lib/content/browse/continue-learning";
+import { getStorage } from "../../storage";
+import type { LessonProgress } from "../../storage/types";
+
+export interface DailyPlanProps {
+  userId: string;
+}
+
+/** Build packing candidates from in-progress lessons. Each lesson row
+ *  needs its content fetched for ``estimated_minutes`` + title. */
+async function lessonCandidates(
+  rows: LessonProgress[],
+  storage: Awaited<ReturnType<typeof getStorage>>,
+): Promise<{ id: string; title: string; estimatedMinutes: number; kind: "lesson"; route: string }[]> {
+  const out: {
+    id: string;
+    title: string;
+    estimatedMinutes: number;
+    kind: "lesson";
+    route: string;
+  }[] = [];
+
+  for (const row of rows) {
+    const lesson = await storage.contentLoader
+      ?.getLesson(row.source, row.set_id, row.lesson_filename)
+      .catch(() => null);
+    if (!lesson) continue;
+    out.push({
+      id: `${row.source}#${row.set_id}#${row.lesson_filename}`,
+      title: resolveLessonTitle(lesson, row.lesson_filename, "Lesson"),
+      estimatedMinutes: lesson.estimated_minutes,
+      kind: "lesson",
+      route: lessonRoute(row.source, row.set_id, row.lesson_filename),
+    });
+  }
+  return out;
+}
+
+export default function DailyPlan({ userId }: DailyPlanProps) {
+  const { t } = useI18n();
+  const [plan, setPlan] = useState<DailyPlan | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  // Extracted once so the effect depends on stable strings, not the t
+  // identity (fresh per render under i18n test mocks).
+  const lessonFallback = t("content.continue_learning.lesson_fallback", "Lesson");
+
+  /** Run an async read, swallowing failures — including a synchronous throw
+   *  from a missing storage namespace — so one unreachable storage surface
+   *  never breaks the whole card. */
+  async function safeRead<T>(fn: () => Promise<T>): Promise<T | null> {
+    try {
+      return await fn();
+    } catch {
+      return null;
+    }
+  }
+
+  useEffect(() => {
+    if (!userId) {
+      setLoading(false);
+      setPlan(null);
+      return;
+    }
+    let cancelled = false;
+    void (async () => {
+      const prefs = readGamificationPrefs();
+      const storage = getStorage();
+      const [progress, reviewQueue] = await Promise.all([
+        safeRead(() => storage.lessonProgress?.list(userId) ?? Promise.resolve([])),
+        safeRead(() => loadReviewQueue(userId)),
+      ]);
+      if (cancelled) return;
+
+      const rows: LessonProgress[] = progress ?? [];
+      const today = new Date().toISOString().slice(0, 10);
+      const spentSeconds = rows
+        .filter((r) => r.updated_at.startsWith(today))
+        .reduce((sum, r) => sum + (r.time_spent_seconds ?? 0), 0);
+      const spentMinutes = Math.round(spentSeconds / 60);
+
+      const inProgress = rows.filter(
+        (r) => r.status === "in_progress" || r.status === "paused",
+      );
+      const lessonCands = await lessonCandidates(inProgress, storage);
+      if (cancelled) return;
+
+      const queue: { element_key: string; set_id: string }[] = reviewQueue ?? [];
+      const reviewCands = queue.map((r) => ({
+        id: `review#${r.set_id}#${r.element_key}`,
+        title: r.element_key,
+        estimatedMinutes: 1,
+        kind: "review" as const,
+        route: `/review/${encodeURIComponent(r.set_id)}`,
+      }));
+
+      const next = packDailyPlan(
+        prefs.dailyGoalMinutes,
+        spentMinutes,
+        [...lessonCands, ...reviewCands],
+      );
+      if (!cancelled) setPlan(next);
+      setLoading(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [userId, lessonFallback]);
+
+  if (loading) return null;
+  if (!plan) return null;
+
+  const pct =
+    plan.budgetMinutes > 0
+      ? Math.round(((plan.spentMinutes + plan.packedMinutes) / plan.budgetMinutes) * 100)
+      : 0;
+
+  return (
+    <DashboardCard data-testid="daily-plan-card">
+      <DashboardCardTitle>
+        {t("dashboard.card_daily_plan", "Daily plan")}
+      </DashboardCardTitle>
+      <div className="mb-3 text-sm text-fg-muted">
+        {t("dashboard.daily_plan.budget", "{spent} of {budget} minutes used")
+          .replace("{spent}", String(plan.spentMinutes))
+          .replace("{budget}", String(plan.budgetMinutes))}
+        {` — ${pct}%`}
+      </div>
+
+      {plan.packed.length > 0 && (
+        <section className="mb-3">
+          <h3 className="mt-0 mb-2 text-sm font-semibold text-foreground">
+            {t("dashboard.daily_plan.today", "Today")}
+          </h3>
+          <ul className="flex flex-col gap-1">
+            {plan.packed.map((item) => (
+              <li
+                key={item.id}
+                className="flex items-center gap-2 rounded border border-transparent p-2 hover:bg-muted hover:border-border"
+                data-testid={`daily-plan-packed-${item.id.replace(/[^a-z0-9]/gi, "-")}`}
+              >
+                <span
+                  className="shrink-0 text-sm font-medium text-foreground truncate"
+                  title={item.title}
+                >
+                  {item.title}
+                </span>
+                <span className="ml-auto shrink-0 text-xs text-fg-muted">
+                  {item.estimatedMinutes} min
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {plan.overflow.length > 0 && (
+        <section>
+          <h3 className="mt-0 mb-2 text-sm font-semibold text-foreground">
+            {t("dashboard.daily_plan.overflow", "Does not fit today")}
+          </h3>
+          <ul className="flex flex-col gap-1">
+            {plan.overflow.map((item) => (
+              <li
+                key={item.id}
+                className="flex items-center gap-2 rounded border border-transparent p-2 text-sm text-fg-muted"
+                data-testid={`daily-plan-overflow-${item.id.replace(/[^a-z0-9]/gi, "-")}`}
+              >
+                <span className="shrink-0 truncate" title={item.title}>
+                  {item.title}
+                </span>
+                <span className="ml-auto shrink-0">
+                  {item.estimatedMinutes} min
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-1 text-xs text-fg-muted">
+            {t("dashboard.daily_plan.overflow_help", "Moves up tomorrow — the budget resets daily.")}
+          </p>
+        </section>
+      )}
+
+      {plan.packed.length === 0 && plan.overflow.length === 0 && (
+        <p className="text-sm text-fg-muted">
+          {t("dashboard.daily_plan.empty", "Nothing planned for today yet.")}
+        </p>
+      )}
+    </DashboardCard>
+  );
+}

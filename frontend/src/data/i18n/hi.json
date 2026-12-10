@@ -320,7 +320,15 @@
     "card_recent_sessions": "हाल के सत्र",
     "card_spaced": "अंतराल अभ्यास",
     "card_review_queue": "पुनरावलोकन हेतु बकाया",
+    "card_daily_plan": "दैनिक योजना",
     "card_focus_areas": "फ़ोकस क्षेत्र",
+    "daily_plan": {
+      "budget": "{spent} में से {budget} मिनट उपयोग हुए",
+      "today": "आज",
+      "overflow": "आज फिट नहीं होता",
+      "overflow_help": "कल स्थानांतरित हो जाता है — बजट दैनिक रीसेट होता है.",
+      "empty": "आज के लिए कुछ भी योजनाबद्ध नहीं है."
+    },
     "card_paused_lessons": "सीखना जारी रखें",
     "review_queue": {
       "loading": "लोड हो रहा है…",

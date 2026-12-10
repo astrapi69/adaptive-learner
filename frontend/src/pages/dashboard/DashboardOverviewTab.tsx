@@ -10,6 +10,7 @@
 import AiInviteCard from "../../components/dashboard/AiInviteCard";
 import ArcadeCard from "../../components/dashboard/ArcadeCard";
 import ContinueLearning from "../../components/dashboard/ContinueLearning";
+import DailyPlan from "../../components/dashboard/DailyPlan";
 import {DashboardCard, DashboardCardTitle} from "@/shared/layout";
 import FavoritesCard from "../../components/dashboard/FavoritesCard";
 import FocusAreasCard from "../../components/dashboard/FocusAreasCard";
@@ -51,6 +52,12 @@ export default function DashboardOverviewTab({
       {userId && (
         <div className="mb-4">
           <ContinueLearning userId={userId} maxItems={3} />
+        </div>
+      )}
+
+      {userId && (
+        <div className="mb-4">
+          <DailyPlan userId={userId} />
         </div>
       )}
 

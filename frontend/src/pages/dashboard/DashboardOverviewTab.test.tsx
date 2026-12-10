@@ -19,6 +19,9 @@ import DashboardOverviewTab from "./DashboardOverviewTab";
 vi.mock("../../components/dashboard/ContinueLearning", () => ({
     default: () => <div data-testid="continue-learning" />,
 }));
+vi.mock("../../components/dashboard/DailyPlan", () => ({
+    default: () => <div data-testid="daily-plan-card" />,
+}));
 vi.mock("../../components/dashboard/ReviewQueueCard", () => ({
     default: () => <div data-testid="review-queue-card" />,
 }));

@@ -301,7 +301,14 @@ dashboard:
   card_recent_sessions: Sesi terbaru
   card_spaced: Latihan berjarak
   card_review_queue: Saatnya ditinjau
+  card_daily_plan: Daily plan
   card_focus_areas: Area fokus
+  daily_plan:
+    budget: "{spent} of {budget} minutes used"
+    today: Today
+    overflow: Does not fit today
+    overflow_help: Moves up tomorrow — the budget resets daily.
+    empty: Nothing planned for today yet.
   card_paused_lessons: Lanjutkan belajar
   review_queue:
     loading: "Memuat…"
