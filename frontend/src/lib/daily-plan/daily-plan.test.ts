@@ -11,7 +11,7 @@
 
 import { describe, expect, it } from "vitest";
 
-import { packDailyPlan, type DailyPlanCandidate } from "./daily-plan";
+import { nextPlanItem, packDailyPlan, type DailyPlanCandidate } from "./daily-plan";
 
 function lesson(
   id: string,
@@ -119,5 +119,36 @@ describe("packDailyPlan", () => {
     const plan = packDailyPlan(30, 5, [lesson("l1", "X", 10)]);
     expect(plan.budgetMinutes).toBe(30);
     expect(plan.spentMinutes).toBe(5);
+  });
+});
+
+describe("nextPlanItem", () => {
+  const paused = (id: string, minutes: number): DailyPlanCandidate => ({
+    ...lesson(id, id, minutes),
+    paused: true,
+  });
+
+  it("continues a paused lesson first, even when a shorter item is packed (#3852)", () => {
+    const plan = packDailyPlan(30, 0, [review("r1", "R"), lesson("l1", "L", 5), paused("p1", 12)]);
+    expect(plan.packed[0].id).toBe("r1");
+    expect(nextPlanItem(plan)?.id).toBe("p1");
+  });
+
+  it("starts with the first packed item when nothing is paused", () => {
+    const plan = packDailyPlan(30, 0, [lesson("l1", "L", 12), review("r1", "R")]);
+    expect(nextPlanItem(plan)?.id).toBe("r1");
+  });
+
+  it("does not start a paused lesson that does not fit today", () => {
+    const plan = packDailyPlan(10, 0, [paused("p1", 20), lesson("l1", "L", 5)]);
+    expect(plan.overflow.map((c) => c.id)).toEqual(["p1"]);
+    expect(nextPlanItem(plan)?.id).toBe("l1");
+  });
+
+  it.each([
+    ["nothing is planned", [] as DailyPlanCandidate[], 30],
+    ["nothing fits the budget", [lesson("l1", "L", 20)], 10],
+  ])("returns null when %s", (_case, candidates, budget) => {
+    expect(nextPlanItem(packDailyPlan(budget, 0, candidates))).toBeNull();
   });
 });

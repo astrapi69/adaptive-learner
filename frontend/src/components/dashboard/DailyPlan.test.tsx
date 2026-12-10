@@ -11,11 +11,13 @@
  */
 
 import "@testing-library/jest-dom/vitest";
-import {render, screen, waitFor} from "@testing-library/react";
+import {act, render, screen, waitFor} from "@testing-library/react";
 import {MemoryRouter} from "react-router";
 import {beforeEach, describe, expect, it, vi} from "vitest";
 
 import DailyPlan from "./DailyPlan";
+import {lessonRoute} from "../../lib/content/browse/continue-learning";
+import {GAMIFICATION_PREF_KEYS} from "../../lib/gamification/gamificationPref";
 import type {LessonProgress} from "../../storage/types";
 
 const listProgressMock = vi.fn();
@@ -35,6 +37,7 @@ vi.mock("../../storage", () => ({
 const TRANSLATED: Record<string, string> = {
     "content.continue_learning.lesson_fallback": "Lektion",
     "dashboard.daily_plan.minutes": "{n} Min",
+    "dashboard.daily_plan.start": "Heutige Einheit starten",
 };
 
 vi.mock("../../hooks/ui/useI18n", () => ({
@@ -79,6 +82,9 @@ beforeEach(() => {
     getLessonMock.mockReset();
     reviewQueueMock.mockReset();
     localStorage.clear();
+    // The plan is off by default (#3852); every test below except the
+    // switched-off one renders it switched on.
+    localStorage.setItem(GAMIFICATION_PREF_KEYS.dailyPlanEnabled, "true");
     listProgressMock.mockResolvedValue([]);
     getLessonMock.mockResolvedValue(null);
     reviewQueueMock.mockResolvedValue([]);
@@ -237,5 +243,58 @@ describe("DailyPlan", () => {
         );
         expect(screen.getByText("5 Min")).toBeInTheDocument();
         expect(screen.queryByText("5 min")).not.toBeInTheDocument();
+    });
+});
+
+describe("DailyPlan switch and start button (#3852)", () => {
+    it("renders nothing and reads no storage while the plan is switched off", async () => {
+        localStorage.removeItem(GAMIFICATION_PREF_KEYS.dailyPlanEnabled);
+        renderPlan({});
+        await act(async () => {});
+        expect(screen.queryByTestId("daily-plan-card")).not.toBeInTheDocument();
+        expect(listProgressMock).not.toHaveBeenCalled();
+    });
+
+    it("starts with the paused lesson, even when a shorter lesson is planned", async () => {
+        listProgressMock.mockResolvedValue([
+            progress({set_id: "fr-a1", lesson_filename: "01.json", updated_at: "2026-06-03T10:00:00Z"}),
+            progress({
+                set_id: "fr-a1",
+                lesson_filename: "02.json",
+                updated_at: "2026-06-03T09:00:00Z",
+                status: "paused",
+            }),
+        ]);
+        getLessonMock.mockImplementation(async (_source: string, _setId: string, filename: string) =>
+            filename === "02.json"
+                ? {title: "Paused lesson", estimated_minutes: 12, steps: [], cards: []}
+                : {title: "Short lesson", estimated_minutes: 5, steps: [], cards: []},
+        );
+
+        renderPlan({});
+        const start = await screen.findByRole("link", {name: "Heutige Einheit starten"});
+        expect(start).toHaveAttribute("href", lessonRoute("owner/repo", "fr-a1", "02.json"));
+    });
+
+    it("starts with the first planned item when nothing is paused", async () => {
+        listProgressMock.mockResolvedValue([
+            progress({set_id: "fr-a1", lesson_filename: "01.json", updated_at: "2026-06-03T10:00:00Z"}),
+        ]);
+        getLessonMock.mockResolvedValue({title: "Short lesson", estimated_minutes: 5, steps: [], cards: []});
+
+        renderPlan({});
+        const start = await screen.findByTestId("daily-plan-start");
+        expect(start).toHaveAttribute("href", lessonRoute("owner/repo", "fr-a1", "01.json"));
+    });
+
+    it("shows no start button when nothing fits today", async () => {
+        listProgressMock.mockResolvedValue([
+            progress({set_id: "fr-a1", lesson_filename: "01.json", updated_at: "2026-06-03T10:00:00Z"}),
+        ]);
+        getLessonMock.mockResolvedValue({title: "Very long lesson", estimated_minutes: 45, steps: [], cards: []});
+
+        renderPlan({});
+        await waitFor(() => expect(screen.getByText("Very long lesson")).toBeInTheDocument());
+        expect(screen.queryByTestId("daily-plan-start")).not.toBeInTheDocument();
     });
 });

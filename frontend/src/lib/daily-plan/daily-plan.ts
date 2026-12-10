@@ -22,6 +22,9 @@ export interface DailyPlanCandidate {
   estimatedMinutes: number;
   kind: "lesson" | "review";
   route: string;
+  /** True for a lesson the learner paused; "Start today's unit" continues
+   *  it first (#3852). */
+  paused?: boolean;
 }
 
 export interface DailyPlan {
@@ -75,4 +78,17 @@ export function packDailyPlan(
     overflow,
     overflowMinutes,
   };
+}
+
+/**
+ * The item "Start today's unit" opens (#3852): a paused lesson that fits
+ * today is continued first, otherwise the first packed item. ``null`` when
+ * nothing fits today; a paused lesson in ``overflow`` is never started.
+ *
+ * @example
+ * const next = nextPlanItem(packDailyPlan(30, 0, candidates));
+ * if (next) navigate(next.route);
+ */
+export function nextPlanItem(plan: DailyPlan): DailyPlanCandidate | null {
+  return plan.packed.find((c) => c.paused) ?? plan.packed[0] ?? null;
 }

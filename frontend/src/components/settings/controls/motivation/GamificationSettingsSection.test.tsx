@@ -102,4 +102,30 @@ describe("GamificationSettingsSection", () => {
         expect(ring).toHaveAttribute("aria-valuenow", "15");
         expect(ring).toHaveAttribute("aria-valuemax", "30");
     });
+
+    it("shows the daily plan switch off by default (#3852)", () => {
+        renderSection();
+        expect(screen.getByTestId("settings-daily-plan-toggle")).not.toBeChecked();
+    });
+
+    it("shows a stored daily plan switch as on (#3852)", () => {
+        localStorage.setItem("adaptive-learner.gamification.daily_plan_enabled", "true");
+        renderSection();
+        expect(screen.getByTestId("settings-daily-plan-toggle")).toBeChecked();
+    });
+
+    it("persists both states of the daily plan switch (#3852)", () => {
+        renderSection();
+        const toggle = screen.getByTestId("settings-daily-plan-toggle");
+        fireEvent.click(toggle);
+        expect(toggle).toBeChecked();
+        expect(
+            localStorage.getItem("adaptive-learner.gamification.daily_plan_enabled"),
+        ).toBe("true");
+        fireEvent.click(toggle);
+        expect(toggle).not.toBeChecked();
+        expect(
+            localStorage.getItem("adaptive-learner.gamification.daily_plan_enabled"),
+        ).toBe("false");
+    });
 });

@@ -12,18 +12,23 @@
  *   - xp_notifications: ON
  *   - badge_notifications: ON
  *   - daily_session_goal: 1
+ *   - daily_plan_enabled: OFF (#3852: the plan is opt-in; off keeps
+ *     free learning)
  */
 
 const KEY_XP_NOTIF = "adaptive-learner.gamification.xp_notifications";
 const KEY_BADGE_NOTIF = "adaptive-learner.gamification.badge_notifications";
 const KEY_DAILY_GOAL = "adaptive-learner.gamification.daily_session_goal";
 const KEY_DAILY_GOAL_MINUTES = "adaptive-learner.gamification.daily_goal_minutes";
+const KEY_DAILY_PLAN_ENABLED = "adaptive-learner.gamification.daily_plan_enabled";
 
 export interface GamificationPrefs {
     xpNotifications: boolean;
     badgeNotifications: boolean;
     dailySessionGoal: number;
     dailyGoalMinutes: number;
+    /** Whether the dashboard shows the daily plan card (#3852). */
+    dailyPlanEnabled: boolean;
 }
 
 function readBool(key: string, fallback: boolean): boolean {
@@ -56,6 +61,7 @@ export function readGamificationPrefs(): GamificationPrefs {
         badgeNotifications: readBool(KEY_BADGE_NOTIF, true),
         dailySessionGoal: readNumber(KEY_DAILY_GOAL, 1),
         dailyGoalMinutes: readNumber(KEY_DAILY_GOAL_MINUTES, 30),
+        dailyPlanEnabled: readBool(KEY_DAILY_PLAN_ENABLED, false),
     };
 }
 
@@ -103,9 +109,19 @@ export function setDailyGoalMinutes(goal: number): void {
     }
 }
 
+/** Persist the daily plan switch (#3852) to localStorage. */
+export function setDailyPlanEnabled(enabled: boolean): void {
+    try {
+        localStorage.setItem(KEY_DAILY_PLAN_ENABLED, enabled ? "true" : "false");
+    } catch {
+        /* no-op */
+    }
+}
+
 export const GAMIFICATION_PREF_KEYS = {
     xpNotifications: KEY_XP_NOTIF,
     badgeNotifications: KEY_BADGE_NOTIF,
     dailySessionGoal: KEY_DAILY_GOAL,
     dailyGoalMinutes: KEY_DAILY_GOAL_MINUTES,
+    dailyPlanEnabled: KEY_DAILY_PLAN_ENABLED,
 } as const;
