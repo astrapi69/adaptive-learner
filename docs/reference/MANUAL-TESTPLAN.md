@@ -83,9 +83,9 @@ Gesamtgefühl des Lernflusses.
 - [ ] RTC-0011 Nach dem Onboarding: Dashboard wird angezeigt
 - [ ] RTC-0012 "Aus Backup wiederherstellen"-Button NICHT mehr sichtbar
       (es liegen jetzt Daten vor)
-- [ ] (neu) Dashboard: Tagesplan-Karte zeigt Tagesbudget, verbrauchte
-      Minuten und geplante Lektionen/Reviews (kürzeste zuerst; Overflow für
-      das, was nicht ins Budget passt)
+- [ ] RTC-0100 Dashboard: Tagesplan-Karte zeigt Tagesbudget, verbrauchte
+      Minuten und geplante Lektionen/Reviews (kürzeste zuerst; was nicht
+      ins Budget passt, steht unter "Passt heute nicht")
 
 ---
 
