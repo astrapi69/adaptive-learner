@@ -13,6 +13,9 @@ Plans and prefixes (case / suite):
 
   TC / TS    docs/manual-tests/testplan-adaptive-learner.md (DE) and its -en
              sibling. DE and EN carry the SAME ID for the same case/suite.
+             Since the split (#4037) that pair is an index; the IDs live in
+             the module pairs docs/manual-tests/<group>/<name>.md and
+             <name>-en.md, one table row per case (#4056, testplan_modules.py).
   RTC / RTS  docs/reference/MANUAL-TESTPLAN.md
   LTC / LTS  launcher/TESTPLAN.md
   GTC / GTS  docs/manual-tests/geraete-check-liste.md
@@ -532,7 +535,8 @@ def check_plan(
     Index-only plans (no ``- [ ]`` checkpoints, just pointers to modular
     test plan files) are valid: the detailed test cases live in modular
     files under ``docs/manual-tests/*/``. When both plans in a pair are
-    index-only, the ID check is skipped entirely.
+    index-only, this function only notes it; ``check`` then checks the IDs
+    in the module pairs (``testplan_modules.check_modules``, #4056).
     """
     result = Result()
     empty_plans = [p for p in plans if not p.boxes]
@@ -606,6 +610,11 @@ def _read_plans(root: Path, spec: PlanSpec) -> list[ParsedPlan] | str:
     return plans
 
 
+def _is_index_pair(plans: list[ParsedPlan]) -> bool:
+    """A DE/EN pair without a single checkpoint: an index of the module files."""
+    return len(plans) == 2 and not any(plan.boxes for plan in plans)
+
+
 def check(root: Path = REPO, prefixes: tuple[str, ...] | None = None) -> Result:
     """Gate entry point: check every (or the named) ID space under ``root``."""
     result = Result()
@@ -624,6 +633,13 @@ def check(root: Path = REPO, prefixes: tuple[str, ...] | None = None) -> Result:
         sub = check_plan(spec, plans, register)
         result.findings.extend(sub.findings)
         result.notes.extend(sub.notes)
+        if _is_index_pair(plans):
+            # Imported here: testplan_modules imports this module.
+            from testplan_modules import check_modules
+
+            sub = check_modules(root, spec, register)
+            result.findings.extend(sub.findings)
+            result.notes.extend(sub.notes)
     return result
 
 
@@ -821,9 +837,9 @@ def assign(root: Path = REPO, manual: dict[int, int] | None = None) -> AssignOut
     differently in DE and EN). Those decisions are made by a human.
 
     A DE/EN pair whose plans both carry no checkpoint is an index of the
-    modular plan files (#4037): its IDs live in their tables, so the pair,
-    its files and its register entries are left as they are (#4053), the
-    same condition under which ``check_plan`` skips it.
+    modular plan files (#4037): the pair itself is left as it is (#4053), and
+    the ``TC-XXXX`` / ``TS-XXXX`` placeholders of its module pairs get their
+    numbers instead (#4056).
     """
     register_path = root / REGISTER_REL
     register = load_register(register_path)
@@ -832,7 +848,10 @@ def assign(root: Path = REPO, manual: dict[int, int] | None = None) -> AssignOut
         plans = _read_plans(root, spec)
         if isinstance(plans, str):
             raise RegisterError(plans)
-        if len(plans) == 2 and not any(plan.boxes for plan in plans):
+        if _is_index_pair(plans):
+            from testplan_modules import assign_modules
+
+            assign_modules(root, spec, register, out)
             continue
         counter = [_highest(register, spec.prefix)]
         if len(plans) == 2:

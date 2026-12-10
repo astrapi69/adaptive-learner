@@ -40,7 +40,7 @@
 | TC-XXXX | Was zu tun ist, in einem Satz. | Was danach zu sehen ist. | | |
 | TC-XXXX | … | … | | |
 
-> Jeder Testfall ist genau eine Tabellenzeile, und nur diese Zeile definiert seine TC-ID. Überschriften und Fließtext nennen IDs höchstens als Verweis. Die deutsche und die englische Datei tragen dieselben IDs. Eine neue ID ist die nächste freie Nummer aus `docs/manual-tests/testplan-ids.json`; IDs werden nie wiederverwendet und nie umnummeriert (#4056).
+> Jeder Testfall ist genau eine Tabellenzeile, und nur diese Zeile definiert seine TC-ID. Überschriften und Fließtext nennen IDs höchstens als Verweis. Die deutsche und die englische Datei tragen dieselben IDs. Ein neuer Fall oder eine neue Suite steht zuerst als `TC-XXXX` bzw. `TS-XXXX` in beiden Dateien, in derselben Reihenfolge; `python3 scripts/testplan_ids.py --assign` gibt beiden die nächste freie Nummer aus `docs/manual-tests/testplan-ids.json`, nie von Hand. IDs werden nie wiederverwendet und nie umnummeriert (#4056).
 
 ---
 

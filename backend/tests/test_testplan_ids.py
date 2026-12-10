@@ -382,7 +382,7 @@ class TestDetectsTheViolation:
 class TestIndexOnlyPair:
     """#4053: since the split (#4037) the DE/EN main plan is an index of the
     modular plan files. Its TC/TS IDs live in their tables, so the pair holds
-    no checkpoint, and ``check`` skips it."""
+    no checkpoint; ``check`` reads the modules instead (#4056)."""
 
     INDEX_DE = "# Testplan\n\n## Modulare Testplan-Dateien\n\n- [Lernen](ux/lernen.md)\n"
     INDEX_EN = "# Test plan\n\n## Modular test plan files\n\n- [Learning](ux/learning-en.md)\n"
@@ -393,10 +393,13 @@ class TestIndexOnlyPair:
         register["TS"] = {"highest": 3, "retired": []}
         return _tree(root, de=self.INDEX_DE, en=self.INDEX_EN, register=register)
 
-    def test_check_skips_an_index_only_pair(self, tmp_path: Path) -> None:
+    def test_check_of_an_index_pair_without_modules_fails_closed(self, tmp_path: Path) -> None:
+        """#4056: an index with nothing behind it is a missing basis, not a pass."""
         root = self._index_tree(tmp_path)
         assign(root)
-        assert check(root, ("TC",)).findings == []
+        findings = "\n".join(check(root, ("TC",)).findings)
+        assert "no module pair" in findings
+        assert "basis missing" in findings
 
     def test_assign_leaves_an_index_only_pair_and_its_register_alone(
         self, tmp_path: Path
@@ -414,6 +417,194 @@ class TestIndexOnlyPair:
         root = self._index_tree(tmp_path)
         assign(root)
         assert "- [ ] RTC-0001 One" in _read(root, REFERENCE_REL)
+
+
+MODULE_DE_REL = Path("docs") / "manual-tests" / "ux" / "testplan-demo.md"
+MODULE_EN_REL = Path("docs") / "manual-tests" / "ux" / "testplan-demo-en.md"
+TEMPLATE_REL = Path("docs") / "manual-tests" / "templates" / "testplan-template.md"
+
+MODULE_DE = """# Testplan: Demo
+
+### TS-0001 Erste Suite
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
+|----|----|----|----|----|
+| TC-0001 | Erster Schritt | | | |
+| TC-0002 | Zweiter Schritt | | | |
+
+### TS-0002 Zweite Suite
+
+> Hinweis zur Suite, nennt TC-0001 nur als Verweis.
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
+|----|----|----|----|----|
+| TC-0003 | Dritter Schritt | | | |
+"""
+
+MODULE_EN = """# Test plan: Demo
+
+### TS-0001 First suite
+
+| TC | Step | Expected Result | OK | BUG |
+|----|----|----|----|----|
+| TC-0001 | First step | | | |
+| TC-0002 | Second step | | | |
+
+### TS-0002 Second suite
+
+> A note on the suite, naming TC-0001 only as a reference.
+
+| TC | Step | Expected Result | OK | BUG |
+|----|----|----|----|----|
+| TC-0003 | Third step | | | |
+"""
+
+TEMPLATE = """# Testplan: [TITEL]
+
+### TS-XXXX Suite-Name
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
+|----|----|----|----|----|
+| TC-XXXX | Was zu tun ist. | Was danach zu sehen ist. | | |
+"""
+
+
+class TestModulePairs:
+    """#4056: since the split (#4037) the TC/TS IDs live in the table rows and
+    suite headings of the modular plan files under ``docs/manual-tests/*/``.
+    The main pair is an index; the modules are the ID space."""
+
+    def _module_tree(
+        self,
+        root: Path,
+        de: str | None = MODULE_DE,
+        en: str | None = MODULE_EN,
+    ) -> Path:
+        register = json.loads(json.dumps(EMPTY_REGISTER))
+        register["TC"] = {"highest": 3, "retired": []}
+        register["TS"] = {"highest": 2, "retired": []}
+        _tree(
+            root,
+            de=TestIndexOnlyPair.INDEX_DE,
+            en=TestIndexOnlyPair.INDEX_EN,
+            register=register,
+        )
+        for rel, body in ((MODULE_DE_REL, de), (MODULE_EN_REL, en), (TEMPLATE_REL, TEMPLATE)):
+            if body is not None:
+                _write(root, rel, body)
+        return root
+
+    def _findings(self, root: Path) -> str:
+        return "\n".join(check(root, ("TC",)).findings)
+
+    def _with_new_rows(self, root: Path) -> Path:
+        _edit(
+            root,
+            MODULE_DE_REL,
+            "| TC-0003 | Dritter",
+            "| TC-XXXX | Vierter | | | |\n| TC-0003 | Dritter",
+        )
+        _edit(
+            root,
+            MODULE_EN_REL,
+            "| TC-0003 | Third",
+            "| TC-XXXX | Fourth | | | |\n| TC-0003 | Third",
+        )
+        return root
+
+    # 2. a clean tree passes; the template and the mentions in prose count for nothing
+
+    def test_a_clean_module_pair_passes(self, tmp_path: Path) -> None:
+        assert check(self._module_tree(tmp_path), ("TC",)).findings == []
+
+    # 1. each violation class
+
+    def test_a_row_id_used_twice_fails(self, tmp_path: Path) -> None:
+        root = self._module_tree(tmp_path)
+        _edit(root, MODULE_DE_REL, "| TC-0003 |", "| TC-0002 |")
+        _edit(root, MODULE_EN_REL, "| TC-0003 |", "| TC-0002 |")
+        findings = self._findings(root)
+        assert "TC-0002 used twice" in findings
+        assert "TC-0003 is in the register range but in no plan" in findings
+
+    def test_an_id_only_in_one_language_fails(self, tmp_path: Path) -> None:
+        root = self._module_tree(tmp_path)
+        _edit(root, MODULE_EN_REL, "| TC-0003 | Third step | | | |\n", "")
+        assert "TC-0003 exists only in docs/manual-tests/ux/testplan-demo.md" in self._findings(
+            root
+        )
+
+    def test_a_case_defined_by_a_heading_fails(self, tmp_path: Path) -> None:
+        root = self._module_tree(tmp_path)
+        _edit(root, MODULE_DE_REL, "| TC-0003 | Dritter Schritt | | | |\n", "")
+        _edit(root, MODULE_DE_REL, "> Hinweis", "#### TC-0003 Dritter Schritt\n\n> Hinweis")
+        assert "TC-0003 is defined outside a table row" in self._findings(root)
+
+    def test_a_suite_id_used_twice_fails(self, tmp_path: Path) -> None:
+        root = self._module_tree(tmp_path)
+        _edit(root, MODULE_DE_REL, "### TS-0002 Zweite", "### TS-0001 Zweite")
+        _edit(root, MODULE_EN_REL, "### TS-0002 Second", "### TS-0001 Second")
+        assert "TS-0001 used twice" in self._findings(root)
+
+    def test_an_id_above_the_register_fails(self, tmp_path: Path) -> None:
+        root = self._module_tree(tmp_path)
+        _edit(root, MODULE_DE_REL, "| TC-0003 |", "| TC-0009 |")
+        _edit(root, MODULE_EN_REL, "| TC-0003 |", "| TC-0009 |")
+        assert "TC-0009 is above the register limit" in self._findings(root)
+
+    def test_a_row_without_a_number_fails(self, tmp_path: Path) -> None:
+        root = self._with_new_rows(self._module_tree(tmp_path))
+        assert "TC-XXXX has no number yet" in self._findings(root)
+
+    # 3. it fails closed
+
+    def test_missing_module_files_fail_closed(self, tmp_path: Path) -> None:
+        root = self._module_tree(tmp_path, de=None, en=None)
+        assert "no module pair" in self._findings(root)
+
+    def test_a_module_without_its_twin_fails(self, tmp_path: Path) -> None:
+        root = self._module_tree(tmp_path, en=None)
+        assert "has no English twin testplan-demo-en.md" in self._findings(root)
+
+    def test_a_module_without_a_case_row_fails(self, tmp_path: Path) -> None:
+        root = self._module_tree(tmp_path, de="# Testplan\n", en="# Test plan\n")
+        assert "holds no '| TC-NNNN |' row" in self._findings(root)
+
+    # 4. it reports what it measured
+
+    def test_the_notes_name_what_the_modules_hold(self, tmp_path: Path) -> None:
+        notes = check(self._module_tree(tmp_path), ("TC",)).notes
+        assert "testplan-ids TC modules: 1 pair(s), de 3 / en 3 rows, 3 distinct IDs" in "\n".join(
+            notes
+        ), notes
+        assert any(
+            n.startswith("testplan-ids TS modules: 1 pair(s), de 2 / en 2 suites") for n in notes
+        )
+
+    # assign writes the placeholders
+
+    def test_assign_numbers_a_new_row_in_both_languages(self, tmp_path: Path) -> None:
+        root = self._with_new_rows(self._module_tree(tmp_path))
+        outcome = assign(root)
+        assert outcome.unresolved == []
+        assert "| TC-0004 | Vierter |" in _read(root, MODULE_DE_REL)
+        assert "| TC-0004 | Fourth |" in _read(root, MODULE_EN_REL)
+        assert json.loads(_read(root, REGISTER_REL))["TC"]["highest"] == 4
+        assert "| TC-XXXX |" in _read(root, TEMPLATE_REL)
+        assert check(root, ("TC",)).findings == []
+
+    def test_assign_refuses_placeholders_that_do_not_pair(self, tmp_path: Path) -> None:
+        root = self._module_tree(tmp_path)
+        _edit(
+            root,
+            MODULE_DE_REL,
+            "| TC-0003 | Dritter",
+            "| TC-XXXX | Neu | | | |\n| TC-0003 | Dritter",
+        )
+        outcome = assign(root)
+        assert any("placeholder" in item for item in outcome.unresolved)
+        assert "| TC-XXXX | Neu |" in _read(root, MODULE_DE_REL)
+        assert json.loads(_read(root, REGISTER_REL))["TC"]["highest"] == 3
 
 
 class TestPassesOnACleanTree:
