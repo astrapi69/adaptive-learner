@@ -28,6 +28,12 @@ issues:
     detail: "The issue lists the seven titles to fix with file and line."
     evidence: https://github.com/astrapi69/adaptive-learner-content/issues/258
     checked: 2026-11-01
+  adaptive-learner#3933:
+    summary: "the origin value imported carries three meanings, a self-authored lesson shows the fork badge"
+    waits: nothing
+    detail: "The issue names the three readings, the class and the tests to add in both modes."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3933
+    checked: 2026-10-31
   adaptive-learner#3927:
     summary: "pattern drill: a cloze with worked examples, answered by typing or word tiles"
     waits: issue
@@ -65,6 +71,12 @@ issues:
     detail: "The issue names the fix (the displayed version from the visual pin), the binding test and a seeded probe across a version bump."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3896
     checked: 2026-10-30
+  adaptive-learner#3881:
+    summary: "visual capture fails on any random draw the pin does not cover"
+    waits: nothing
+    detail: "The issue names the guard and the retirement of pinRandomness as its steps."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3881
+    checked: 2026-10-30
   adaptive-learner#3876:
     summary: "data-model help gets an area map as overview"
     waits: nothing
@@ -90,25 +102,52 @@ issues:
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3873
     checked: 2026-11-27
 
+  adaptive-learner#3871:
+    summary: "a direct link to onboarding or assessment shows the navigation bar"
+    waits: nothing
+    detail: "The fix (normalise the trailing slash in HIDE_ON) is written in the issue."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3871
+    checked: 2026-10-29
+  adaptive-learner#3870:
+    summary: "Vitest and the Dexie smoke reach the network"
+    waits: nothing
+    detail: "The unit-test half landed with #3974; open are the 54 settings-page mounts that test the ledger failure state unmocked, and the Dexie smoke half."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3870#issuecomment-7192278619
+    checked: 2026-12-08
+
   adaptive-learner#3853:
     summary: "maximum lesson length rule with a justified exception, in the engine"
-    waits: decision
-    detail: "The audit is delivered (133 lessons above 15 min, 35 above 18, 7 above 20); the cap value is the owner's decision, then the drafted engine issue gets filed."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3850#issuecomment-7577917687
-    checked: 2026-12-10
+    waits: issue
+    detail: "Needs the lesson-length audit for the maximum value; the engine issue is drafted, not yet filed."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3853#issuecomment-6450574009
+    checked: 2026-10-29
+    blocked_by: [adaptive-learner#3850]
   adaptive-learner#3852:
     summary: "daily plan that packs lessons and reviews into the daily budget"
-    waits: nothing
-    detail: "Both prerequisites merged: the daily goal (#3851) and the audit (#3850, estimated_minutes present on every lesson, 89% above a 10-minute budget)."
+    waits: issue
+    detail: "Needs the daily goal (the budget) and the audit (whether estimated_minutes is reliable)."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3852
-    checked: 2026-12-10
+    checked: 2026-10-29
+    blocked_by: [adaptive-learner#3850, adaptive-learner#3851]
+  adaptive-learner#3851:
+    summary: "daily goal in minutes with progress ring and setting"
+    waits: nothing
+    detail: "The streak question is decided: not coupled to the goal."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3851#issuecomment-6450570755
+    checked: 2026-10-29
+  adaptive-learner#3850:
+    summary: "audit of lesson length across all content sets"
+    waits: nothing
+    detail: "Measurement over the content repositories; the method note is in the comment."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3850#issuecomment-6450572954
+    checked: 2026-10-29
   adaptive-learner#3849:
     summary: "daily goal and today plan (umbrella)"
     waits: issue
-    detail: "Closes when its four sub-issues are done; #3850 and #3851 are merged."
+    detail: "Closes when its four sub-issues are done."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3849
-    checked: 2026-12-10
-    blocked_by: [adaptive-learner#3852, adaptive-learner#3853]
+    checked: 2026-10-29
+    blocked_by: [adaptive-learner#3850, adaptive-learner#3851, adaptive-learner#3852, adaptive-learner#3853]
 
   adaptive-learner#3830:
     summary: "privacy-promises gate checks phrasings, not statements"
@@ -121,6 +160,18 @@ issues:
     waits: nothing
     detail: "One key older than 14 days to check by hand."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3795
+    checked: 2026-10-29
+  adaptive-learner#3792:
+    summary: "finished lessons stay in progress in API mode"
+    waits: nothing
+    detail: "The Dexie part is done; the API-mode closing condition is stated in the issue."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3792#issuecomment-6286977731
+    checked: 2026-10-29
+  adaptive-learner#3790:
+    summary: "a backup saves the current user, not the device"
+    waits: nothing
+    detail: "Next step is the measurement the acceptance names; the scope decision follows it."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3790
     checked: 2026-10-29
   adaptive-learner#3789:
     summary: "localStorage snapshot overwrites every key on restore"
@@ -369,6 +420,18 @@ issues:
     detail: "The fix (one total line with a pointer to the report issue before the findings) is written in the issue."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4004
     checked: 2026-11-28
+  adaptive-learner#4023:
+    summary: "a lesson title in a non-Latin script yields a set id that overwrites another set without warning"
+    waits: nothing
+    detail: "slugify keeps letters and digits of every script and the create paths check for an existing user set id before saving; fix and tests are written in the issue."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4023
+    checked: 2026-12-08
+  adaptive-learner#4024:
+    summary: "a set link misses a registry set published after the search index was cached"
+    waits: nothing
+    detail: "findSetInRegistry reloads the registry indices once with forceRefresh on a miss; fix and tests are written in the issue."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4024
+    checked: 2026-12-08
   adaptive-learner#4034:
     summary: "the release gate is the only run where two Playwright suites share a container"
     waits: nothing
