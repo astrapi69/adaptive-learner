@@ -1,4 +1,4 @@
-# Testplan: [TITEL] — [PRIO]
+# Testplan: [TITEL] - [PRIO]
 
 - **PRIO**: [1|2|3|4]
 - **Issues**: #[NNN], #[NNN]
@@ -33,27 +33,14 @@
 
 ### TS-XXXX Suite-Name
 
+> Optional: Ort, Vorbedingung oder Hinweis zur ganzen Suite.
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
-|----|---------|---------------------|----|----------------------------------|
+|----|----|----|----|----|
+| TC-XXXX | Was zu tun ist, in einem Satz. | Was danach zu sehen ist. | | |
+| TC-XXXX | … | … | | |
 
-#### TC-0001 …
-
-1. Schritt
-2. Schritt
-3. Schritt
-
-**Erwartet**: …
-
----
-
-#### TC-0002 …
-
-1. Schritt
-2. Schritt
-
-**Erwartet**: …
-
-> Wiederholen Sie das Muster für jeden Testfall. Jede Checkbox trägt eine permanente TC-ID (z. B. `TC-0001`). Neue IDs werden mit `python3 scripts/testplan_ids.py --assign` vergeben, nie von Hand gewählt.
+> Jeder Testfall ist genau eine Tabellenzeile, und nur diese Zeile definiert seine TC-ID. Überschriften und Fließtext nennen IDs höchstens als Verweis. Die deutsche und die englische Datei tragen dieselben IDs. Eine neue ID ist die nächste freie Nummer aus `docs/manual-tests/testplan-ids.json`; IDs werden nie wiederverwendet und nie umnummeriert (#4056).
 
 ---
 
