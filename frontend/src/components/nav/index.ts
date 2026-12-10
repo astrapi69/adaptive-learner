@@ -10,4 +10,5 @@ export { default as NavXpBadge } from "./NavXpBadge";
 export * from "./Navigation";
 export { default as BottomTabBar } from "./BottomTabBar";
 export { default as Navigation } from "./Navigation";
+export * from "./funnel-routes";
 export * from "./nav-targets";
