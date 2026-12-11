@@ -128,4 +128,30 @@ describe("GamificationSettingsSection", () => {
             localStorage.getItem("adaptive-learner.gamification.daily_plan_enabled"),
         ).toBe("false");
     });
+
+    it("offers the share of new material only while the plan is on (#3852)", () => {
+        renderSection();
+        expect(screen.queryByTestId("settings-daily-plan-new-share")).not.toBeInTheDocument();
+        fireEvent.click(screen.getByTestId("settings-daily-plan-toggle"));
+        const select = screen.getByTestId("settings-daily-plan-new-share");
+        expect(select).toHaveValue("auto");
+        expect(
+            Array.from((select as HTMLSelectElement).options).map((o) => o.value),
+        ).toEqual(["auto", "25", "50", "75"]);
+    });
+
+    it("persists the chosen share of new material (#3852)", () => {
+        localStorage.setItem("adaptive-learner.gamification.daily_plan_enabled", "true");
+        renderSection();
+        const select = screen.getByTestId("settings-daily-plan-new-share");
+        fireEvent.change(select, {target: {value: "50"}});
+        expect(select).toHaveValue("50");
+        expect(
+            localStorage.getItem("adaptive-learner.gamification.daily_plan_new_share"),
+        ).toBe("50");
+        fireEvent.change(select, {target: {value: "auto"}});
+        expect(
+            localStorage.getItem("adaptive-learner.gamification.daily_plan_new_share"),
+        ).toBe("auto");
+    });
 });

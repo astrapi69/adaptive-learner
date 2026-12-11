@@ -32,6 +32,9 @@ export interface LoadDailyPlanOptions {
   /** The day the spent minutes count for, ``YYYY-MM-DD`` (UTC);
    *  defaults to today. */
   today?: string;
+  /** Percent of the budget kept for new lessons; ``null`` or absent packs
+   *  shortest first (#3852). */
+  newShare?: number | null;
 }
 
 /** Run an async read, swallowing failures (including a synchronous throw
@@ -132,8 +135,10 @@ export async function loadDailyPlan(
     route: `/review/${encodeURIComponent(r.set_id)}`,
   }));
 
-  return packDailyPlan(options.budgetMinutes, spentMinutesToday(rows, today), [
-    ...lessonCands,
-    ...reviewCands,
-  ]);
+  return packDailyPlan(
+    options.budgetMinutes,
+    spentMinutesToday(rows, today),
+    [...lessonCands, ...reviewCands],
+    options.newShare ?? null,
+  );
 }

@@ -67,6 +67,9 @@
 | TC-1022 | Switch on, export a backup, clear the browser data, import the backup | The switch is on again and the card appears | | |
 | TC-1023 | Switch on, daily goal 30 minutes, complete a lesson in a set, go to the dashboard | The next lesson of that set is in the daily plan (under "Does not fit today" when it is longer than the remaining budget) | | |
 | TC-1024 | "Defer" the set from the previous step under Content, go to the dashboard | No lesson of that set is in the daily plan any more; after "Reactivate" it is back | | |
+| TC-1025 | Switch off: no "New material in the plan" choice below the switch; turn the switch on | The "New material in the plan" choice appears with "Automatic: shortest items first" selected and the levels 25%, 50%, 75% | | |
+| TC-1026 | Daily goal 10 minutes, many due reviews and one started lesson of about 5 minutes; set the choice to "Automatic", then to "50% new material", going to the dashboard each time | With "Automatic" the reviews fill the plan and the lesson is under "Does not fit today"; with 50% the lesson is in the plan beside fewer reviews | | |
+| TC-1027 | Choose "75% new material", export a backup, clear the browser data, import the backup | The choice is at 75% again | | |
 
 ### TS-0042 Data Tab: Area Bar + Deep Link (#3122)
 

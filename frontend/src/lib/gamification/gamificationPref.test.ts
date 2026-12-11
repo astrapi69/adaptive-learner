@@ -6,11 +6,13 @@
 import {beforeEach, describe, expect, it} from "vitest";
 
 import {
+    DAILY_PLAN_NEW_SHARES,
     GAMIFICATION_PREF_KEYS,
     readGamificationPrefs,
     setBadgeNotifications,
     setDailyGoalMinutes,
     setDailyPlanEnabled,
+    setDailyPlanNewShare,
     setDailySessionGoal,
     setXpNotifications,
 } from "./gamificationPref";
@@ -39,6 +41,24 @@ describe("readGamificationPrefs", () => {
     ])("reads the daily plan switch stored as %j as %s (#3852)", (stored, expected) => {
         localStorage.setItem(GAMIFICATION_PREF_KEYS.dailyPlanEnabled, stored);
         expect(readGamificationPrefs().dailyPlanEnabled).toBe(expected);
+    });
+
+    it("leaves the plan's share of new material automatic by default (#3852)", () => {
+        expect(readGamificationPrefs().dailyPlanNewShare).toBeNull();
+    });
+
+    it.each([
+        ["25", 25],
+        ["50", 50],
+        ["75", 75],
+        ["auto", null],
+        ["33", null],
+        ["0", null],
+        ["100", null],
+        ["half", null],
+    ])("reads the plan's share of new material stored as %j as %s (#3852)", (stored, expected) => {
+        localStorage.setItem(GAMIFICATION_PREF_KEYS.dailyPlanNewShare, stored);
+        expect(readGamificationPrefs().dailyPlanNewShare).toBe(expected);
     });
 
     it("reads persisted values", () => {
@@ -97,6 +117,18 @@ describe("setters", () => {
         expect(
             localStorage.getItem(GAMIFICATION_PREF_KEYS.dailyGoalMinutes),
         ).toBe("45");
+    });
+
+    it("setDailyPlanNewShare persists a share and the automatic choice (#3852)", () => {
+        setDailyPlanNewShare(75);
+        expect(
+            localStorage.getItem(GAMIFICATION_PREF_KEYS.dailyPlanNewShare),
+        ).toBe("75");
+        setDailyPlanNewShare(null);
+        expect(
+            localStorage.getItem(GAMIFICATION_PREF_KEYS.dailyPlanNewShare),
+        ).toBe("auto");
+        expect(DAILY_PLAN_NEW_SHARES).toEqual([25, 50, 75]);
     });
 
     it("setDailyPlanEnabled persists both states (#3852)", () => {
