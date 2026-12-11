@@ -901,6 +901,10 @@ settings:
   daily_goal_minutes_help: Günlük dakika. Halka bugünün ilerlemesini gösterir.
   daily_plan_enabled: "Panoda günlük plan"
   daily_plan_enabled_help: "Dersleri ve tekrarları günlük hedefine yerleştirir. Kapalıyken neyi öğreneceğini kendin seçersin."
+  daily_plan_new_share: "Plandaki yeni içerik"
+  daily_plan_new_share_help: "Günlük hedefinin ne kadarının yeni derslere gideceği; kalanı tekrarlara gider. Bir bölümün kullanmadığı süre diğerine geçer."
+  daily_plan_new_share_auto: "Otomatik: önce en kısa öğeler"
+  daily_plan_new_share_option: "%{n} yeni içerik"
   minutes: "{n} dakika"
   daily_goal_progress: "Günlük hedef ilerlemesi: {n} / {m} dakika"
   reset_progress: İlerlemeyi sıfırla

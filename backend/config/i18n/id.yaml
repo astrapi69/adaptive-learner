@@ -907,6 +907,10 @@ settings:
   daily_goal_minutes_help: Menit per hari. Lingkaran menunjukkan kemajuan hari ini.
   daily_plan_enabled: "Rencana harian di dasbor"
   daily_plan_enabled_help: "Menyusun pelajaran dan ulasan ke dalam tujuan belajar harian Anda. Jika dimatikan, Anda bebas memilih apa yang dipelajari."
+  daily_plan_new_share: "Materi baru dalam rencana"
+  daily_plan_new_share_help: "Seberapa banyak tujuan harian Anda untuk pelajaran baru; sisanya untuk ulasan. Waktu yang tidak dipakai satu bagian diberikan ke bagian lain."
+  daily_plan_new_share_auto: "Otomatis: item terpendek lebih dulu"
+  daily_plan_new_share_option: "{n}% materi baru"
   minutes: "{n} menit"
   daily_goal_progress: "Progres tujuan harian: {n} dari {m} menit"
   reset_progress: Atur ulang kemajuan

@@ -902,6 +902,10 @@ settings:
   daily_goal_minutes_help: प्रति दिन मिनट। रिंग आज की प्रगति दिखाता है।
   daily_plan_enabled: "डैशबोर्ड पर दैनिक योजना"
   daily_plan_enabled_help: "पाठों और समीक्षाओं को आपके दैनिक लक्ष्य में व्यवस्थित करता है। बंद होने पर आप स्वयं चुनते हैं कि क्या सीखना है।"
+  daily_plan_new_share: "योजना में नई सामग्री"
+  daily_plan_new_share_help: "आपके दैनिक लक्ष्य का कितना हिस्सा नए पाठों को मिलता है; बाकी समीक्षाओं को मिलता है। जो समय एक हिस्सा उपयोग नहीं करता, वह दूसरे को मिलता है।"
+  daily_plan_new_share_auto: "स्वचालित: सबसे छोटे पहले"
+  daily_plan_new_share_option: "{n}% नई सामग्री"
   minutes: "{n} मिनट"
   daily_goal_progress: "दैनिक लक्ष्य प्रगति: {n} में से {m} मिनट"
   reset_progress: प्रगति रीसेट करें
