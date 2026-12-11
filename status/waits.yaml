@@ -106,9 +106,9 @@ issues:
   adaptive-learner#3852:
     summary: "daily plan that packs lessons and reviews into the daily budget"
     waits: nothing
-    detail: "Four slices merged: the dashboard card packs lessons and reviews into the daily budget (#4052); a switch in Settings, off by default, turns the plan on, and \"Start today's unit\" opens a paused lesson first (#4066, switch pinned through the backup snapshot); the plan offers the next lesson of each started active set and leaves out deferred and finished sets (#4069); the plan's data path moved into loadDailyPlan and is tested against real Dexie and real API storage, one test per mode (#4071). Open: missions derived from the plan, scope and ratio settings and a smoke spec."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4071
-    checked: 2026-12-10
+    detail: "Four slices merged: the dashboard card packs lessons and reviews into the daily budget (#4052); a switch in Settings, off by default, turns the plan on, and \"Start today's unit\" opens a paused lesson first (#4066, switch pinned through the backup snapshot); the plan offers the next lesson of each started active set and leaves out deferred and finished sets (#4069); the plan's data path moved into loadDailyPlan and is tested against real Dexie and real API storage, one test per mode (#4071); a Dexie smoke spec drives the start button to the paused lesson (#4078); a setting splits the plan between new material and review, automatic or 25, 50, 75 percent new (#4079 strings, #4080). Open: missions derived from the plan, and the scope setting, whose meaning of \"per project\" waits for the maintainer (content sets have no project)."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4080
+    checked: 2026-12-11
   adaptive-learner#3849:
     summary: "daily goal and today plan (umbrella)"
     waits: issue
