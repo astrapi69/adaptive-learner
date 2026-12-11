@@ -323,7 +323,7 @@
     "card_daily_plan": "दैनिक योजना",
     "card_focus_areas": "फ़ोकस क्षेत्र",
     "daily_plan": {
-      "budget": "{spent} में से {budget} मिनट उपयोग हुए",
+      "budget": "{budget} में से {spent} मिनट उपयोग हुए",
       "today": "आज",
       "overflow": "आज फिट नहीं होता",
       "overflow_help": "कल पर स्थानांतरित हो जाता है। बजट हर दिन रीसेट होता है।",
@@ -949,7 +949,7 @@
     "daily_plan_new_share_auto": "स्वचालित: सबसे छोटे पहले",
     "daily_plan_new_share_option": "{n}% नई सामग्री",
     "minutes": "{n} मिनट",
-    "daily_goal_progress": "दैनिक लक्ष्य प्रगति: {n} में से {m} मिनट",
+    "daily_goal_progress": "दैनिक लक्ष्य प्रगति: {m} में से {n} मिनट",
     "reset_progress": "प्रगति रीसेट करें",
     "reset_progress_help": "XP, बैज, और स्ट्रीक स्थायी रूप से हटाएँ। पूर्ववत नहीं किया जा सकता।",
     "reset_confirm_first": "पुष्टि के लिए फिर से क्लिक करें",
