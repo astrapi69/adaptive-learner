@@ -907,6 +907,10 @@ settings:
   daily_goal_minutes_help: 하루에 분. 링은 오늘의 진행 상황을 표시합니다.
   daily_plan_enabled: "대시보드에 오늘의 계획 표시"
   daily_plan_enabled_help: "레슨과 복습을 일일 학습 목표에 맞게 배치합니다. 끄면 무엇을 배울지 자유롭게 선택합니다."
+  daily_plan_new_share: "계획의 새 내용"
+  daily_plan_new_share_help: "일일 학습 목표 중 새 레슨에 쓰는 비율입니다. 나머지는 복습에 씁니다. 한쪽에서 쓰지 않은 시간은 다른 쪽으로 넘어갑니다."
+  daily_plan_new_share_auto: "자동: 짧은 항목부터"
+  daily_plan_new_share_option: "새 내용 {n}%"
   minutes: "{n}분"
   daily_goal_progress: "일일 목표 진행률: {n} / {m}분"
   reset_progress: 진행도 초기화

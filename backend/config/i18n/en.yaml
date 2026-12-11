@@ -901,6 +901,10 @@ settings:
   daily_goal_minutes_help: Minutes per day. The ring shows today's progress.
   daily_plan_enabled: "Daily plan on the dashboard"
   daily_plan_enabled_help: "Packs lessons and reviews into your daily goal. When it is off, you choose freely what to learn."
+  daily_plan_new_share: "New material in the plan"
+  daily_plan_new_share_help: "How much of your daily goal goes to new lessons; the rest goes to reviews. Time one part does not use goes to the other."
+  daily_plan_new_share_auto: "Automatic: shortest items first"
+  daily_plan_new_share_option: "{n}% new material"
   minutes: "{n} minutes"
   daily_goal_progress: "Daily goal progress: {n} of {m} minutes"
   reset_progress: Reset progress
