@@ -152,6 +152,16 @@ describe("captureLocalStorageSnapshot", () => {
         expect(readGamificationPrefs().dailyPlanEnabled).toBe(true);
     });
 
+    it("carries the plan's share of new material through export, wipe and import (#3852 pin)", () => {
+        const key = GAMIFICATION_PREF_KEYS.dailyPlanNewShare;
+        localStorage.setItem(key, "75");
+        const snap = captureLocalStorageSnapshot();
+        expect(snap[key]).toBe("75");
+        localStorage.clear();
+        applyLocalStorageSnapshot(snap);
+        expect(readGamificationPrefs().dailyPlanNewShare).toBe(75);
+    });
+
     it.each([
         "adaptive-learner.sync-queue",
         "adaptive-learner.search_index::astrapi69/adaptive-learner-content",

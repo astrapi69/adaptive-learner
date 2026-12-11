@@ -7,7 +7,8 @@
  *   - "View all badges" (opens the badge gallery)
  *   - Weekend mode toggle (persisted in ``user_streaks``)
  *   - Daily goal in minutes (5..600, localStorage) with today's ring (#3851)
- *   - Daily plan switch (localStorage, off by default, #3852)
+ *   - Daily plan switch (localStorage, off by default, #3852), and while it
+ *     is on the plan's share of new material (automatic or 25/50/75 %)
  *   - Reset XP/badges/streak (destructive, double confirm)
  *
  * The weekend-mode toggle is the only control that round-trips
@@ -23,10 +24,12 @@ import {useI18n} from "../../../../hooks/ui/useI18n";
 import FormHint from "../../../../shared/forms/FormHint";
 import {SettingsSection} from "../../SettingsSection";
 import {
+    DAILY_PLAN_NEW_SHARES,
     readGamificationPrefs,
     setBadgeNotifications,
     setDailyGoalMinutes,
     setDailyPlanEnabled,
+    setDailyPlanNewShare,
     setXpNotifications,
 } from "../../../../lib/gamification/gamificationPref";
 import {readLearnerState} from "../../../../lib/learning/learnerState";
@@ -118,6 +121,11 @@ export default function GamificationSettingsSection() {
     const handleDailyPlanToggle = (enabled: boolean) => {
         setPrefs((p) => ({...p, dailyPlanEnabled: enabled}));
         setDailyPlanEnabled(enabled);
+    };
+    const handleNewShareChange = (raw: string) => {
+        const share = DAILY_PLAN_NEW_SHARES.find((s) => String(s) === raw) ?? null;
+        setPrefs((p) => ({...p, dailyPlanNewShare: share}));
+        setDailyPlanNewShare(share);
     };
     const handleWeekendToggle = async (enabled: boolean) => {
         if (!userId) return;
@@ -348,6 +356,39 @@ export default function GamificationSettingsSection() {
                     onChange={(e) => handleDailyPlanToggle(e.target.checked)}
                 />
             </label>
+
+            {prefs.dailyPlanEnabled && (
+                <label className="flex flex-col gap-2">
+                    <span className="flex flex-col gap-0.5">
+                        <span className="text-[0.95rem] font-medium">
+                            {t("settings.daily_plan_new_share", "New material in the plan")}
+                        </span>
+                        <FormHint as="span">
+                            {t(
+                                "settings.daily_plan_new_share_help",
+                                "How much of your daily goal goes to new lessons; the rest goes to reviews. Time one part does not use goes to the other.",
+                            )}
+                        </FormHint>
+                    </span>
+                    <select
+                        data-testid="settings-daily-plan-new-share"
+                        value={prefs.dailyPlanNewShare === null ? "auto" : String(prefs.dailyPlanNewShare)}
+                        onChange={(e) => handleNewShareChange(e.target.value)}
+                    >
+                        <option value="auto">
+                            {t("settings.daily_plan_new_share_auto", "Automatic: shortest items first")}
+                        </option>
+                        {DAILY_PLAN_NEW_SHARES.map((share) => (
+                            <option key={share} value={String(share)}>
+                                {t("settings.daily_plan_new_share_option", "{n}% new material").replace(
+                                    "{n}",
+                                    String(share),
+                                )}
+                            </option>
+                        ))}
+                    </select>
+                </label>
+            )}
 
             <div className="flex flex-col items-stretch gap-1">
                 <span className="flex flex-col gap-0.5">

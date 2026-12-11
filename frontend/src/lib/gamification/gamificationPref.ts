@@ -14,6 +14,8 @@
  *   - daily_session_goal: 1
  *   - daily_plan_enabled: OFF (#3852: the plan is opt-in; off keeps
  *     free learning)
+ *   - daily_plan_new_share: automatic (#3852: shortest items first,
+ *     no fixed share of new material)
  */
 
 const KEY_XP_NOTIF = "adaptive-learner.gamification.xp_notifications";
@@ -21,6 +23,13 @@ const KEY_BADGE_NOTIF = "adaptive-learner.gamification.badge_notifications";
 const KEY_DAILY_GOAL = "adaptive-learner.gamification.daily_session_goal";
 const KEY_DAILY_GOAL_MINUTES = "adaptive-learner.gamification.daily_goal_minutes";
 const KEY_DAILY_PLAN_ENABLED = "adaptive-learner.gamification.daily_plan_enabled";
+const KEY_DAILY_PLAN_NEW_SHARE = "adaptive-learner.gamification.daily_plan_new_share";
+
+/** The fixed shares of new material (percent) the daily plan offers (#3852). */
+export const DAILY_PLAN_NEW_SHARES = [25, 50, 75] as const;
+
+/** A fixed share of new material in percent. */
+export type DailyPlanNewShare = (typeof DAILY_PLAN_NEW_SHARES)[number];
 
 export interface GamificationPrefs {
     xpNotifications: boolean;
@@ -29,6 +38,18 @@ export interface GamificationPrefs {
     dailyGoalMinutes: number;
     /** Whether the dashboard shows the daily plan card (#3852). */
     dailyPlanEnabled: boolean;
+    /** Percent of the daily plan kept for new lessons, or ``null`` for the
+     *  automatic shortest-first packing (#3852). */
+    dailyPlanNewShare: DailyPlanNewShare | null;
+}
+
+function readNewShare(): DailyPlanNewShare | null {
+    try {
+        const raw = localStorage.getItem(KEY_DAILY_PLAN_NEW_SHARE);
+        return DAILY_PLAN_NEW_SHARES.find((share) => String(share) === raw) ?? null;
+    } catch {
+        return null;
+    }
 }
 
 function readBool(key: string, fallback: boolean): boolean {
@@ -62,6 +83,7 @@ export function readGamificationPrefs(): GamificationPrefs {
         dailySessionGoal: readNumber(KEY_DAILY_GOAL, 1),
         dailyGoalMinutes: readNumber(KEY_DAILY_GOAL_MINUTES, 30),
         dailyPlanEnabled: readBool(KEY_DAILY_PLAN_ENABLED, false),
+        dailyPlanNewShare: readNewShare(),
     };
 }
 
@@ -118,10 +140,23 @@ export function setDailyPlanEnabled(enabled: boolean): void {
     }
 }
 
+/**
+ * Persist the daily plan's share of new material (#3852): one of
+ * ``DAILY_PLAN_NEW_SHARES``, or ``null`` for the automatic packing.
+ */
+export function setDailyPlanNewShare(share: DailyPlanNewShare | null): void {
+    try {
+        localStorage.setItem(KEY_DAILY_PLAN_NEW_SHARE, share === null ? "auto" : String(share));
+    } catch {
+        /* no-op */
+    }
+}
+
 export const GAMIFICATION_PREF_KEYS = {
     xpNotifications: KEY_XP_NOTIF,
     badgeNotifications: KEY_BADGE_NOTIF,
     dailySessionGoal: KEY_DAILY_GOAL,
     dailyGoalMinutes: KEY_DAILY_GOAL_MINUTES,
     dailyPlanEnabled: KEY_DAILY_PLAN_ENABLED,
+    dailyPlanNewShare: KEY_DAILY_PLAN_NEW_SHARE,
 } as const;

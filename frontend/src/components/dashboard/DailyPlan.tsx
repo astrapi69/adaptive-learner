@@ -50,9 +50,11 @@ export default function DailyPlan({ userId }: DailyPlanProps) {
       return;
     }
     let cancelled = false;
+    const prefs = readGamificationPrefs();
     void loadDailyPlan(userId, {
-      budgetMinutes: readGamificationPrefs().dailyGoalMinutes,
+      budgetMinutes: prefs.dailyGoalMinutes,
       lessonFallback,
+      newShare: prefs.dailyPlanNewShare,
     }).then((next) => {
       if (cancelled) return;
       setPlan(next);

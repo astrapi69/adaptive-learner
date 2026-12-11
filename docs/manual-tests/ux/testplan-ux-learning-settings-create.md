@@ -67,6 +67,9 @@
 | TC-1022 | Schalter an, Backup exportieren, Browserdaten löschen, Backup importieren | Der Schalter steht wieder auf an, die Karte erscheint | | |
 | TC-1023 | Schalter an, Tagesziel 30 Minuten, in einem Set eine Lektion abschließen, zum Dashboard | Die nächste Lektion dieses Sets steht im Tagesplan (unter „Passt heute nicht", wenn sie länger ist als das Restbudget) | | |
 | TC-1024 | Das Set aus dem vorigen Schritt unter Inhalte „Zurückstellen", zum Dashboard | Keine Lektion dieses Sets mehr im Tagesplan; nach „Wieder aktivieren" ist sie wieder da | | |
+| TC-1025 | Schalter aus: unter dem Schalter keine Auswahl „Neuer Stoff im Plan"; Schalter an | Die Auswahl „Neuer Stoff im Plan" erscheint mit „Automatisch: kürzeste Einheiten zuerst" vorgewählt und den Stufen 25 %, 50 %, 75 % | | |
+| TC-1026 | Tagesziel 10 Minuten, viele fällige Wiederholungen und eine angefangene Lektion von etwa 5 Minuten; Auswahl erst „Automatisch", dann „50 % neuer Stoff", jeweils zum Dashboard | Bei „Automatisch" füllen die Wiederholungen den Plan und die Lektion steht unter „Passt heute nicht"; bei 50 % steht die Lektion im Plan neben weniger Wiederholungen | | |
+| TC-1027 | „75 % neuer Stoff" wählen, Backup exportieren, Browserdaten löschen, Backup importieren | Die Auswahl steht wieder auf 75 % | | |
 
 ### TS-0042 Daten-Tab: Bereichsleiste + Deep-Link (#3122)
 

@@ -349,3 +349,48 @@ describe("DailyPlan lessons from the active sets (#3852)", () => {
         expect(screen.queryByText("Deferred lesson")).not.toBeInTheDocument();
     });
 });
+
+describe("DailyPlan share of new material (#3852)", () => {
+    const LESSON_PACKED = "daily-plan-packed-owner-repo-fr-a1-01-json";
+    const LESSON_OVERFLOW = "daily-plan-overflow-owner-repo-fr-a1-01-json";
+
+    beforeEach(() => {
+        localStorage.setItem(GAMIFICATION_PREF_KEYS.dailyGoalMinutes, "10");
+        listProgressMock.mockResolvedValue([
+            progress({set_id: "fr-a1", lesson_filename: "01.json", updated_at: "2026-06-03T10:00:00Z"}),
+        ]);
+        getLessonMock.mockResolvedValue({title: "Greetings", estimated_minutes: 5, steps: [], cards: []});
+        reviewQueueMock.mockResolvedValue(
+            Array.from({length: 10}, (_, i) => ({
+                id: `r${i}`,
+                user_id: "u1",
+                set_id: "fr-a1",
+                lesson_id: "01",
+                exercise_id: "ex1",
+                element_key: `element-${i}`,
+                element_type: "cloze",
+                user_answer: "",
+                correct_answer: "bonjour",
+                error_count: 2,
+                correct_streak: 0,
+                last_error_at: null,
+                last_attempt_at: "2026-06-01T09:00:00Z",
+                suggested_review_at: "2026-06-01T09:00:00Z",
+                overdue: true,
+            })),
+        );
+    });
+
+    it("leaves the lesson for tomorrow when reviews fill the budget automatically", async () => {
+        renderPlan({});
+        await waitFor(() => expect(screen.getByTestId(LESSON_OVERFLOW)).toBeInTheDocument());
+        expect(screen.queryByTestId(LESSON_PACKED)).not.toBeInTheDocument();
+    });
+
+    it("plans the lesson when the learner gives new material half the budget", async () => {
+        localStorage.setItem(GAMIFICATION_PREF_KEYS.dailyPlanNewShare, "50");
+        renderPlan({});
+        await waitFor(() => expect(screen.getByTestId(LESSON_PACKED)).toBeInTheDocument());
+        expect(screen.queryByTestId(LESSON_OVERFLOW)).not.toBeInTheDocument();
+    });
+});
