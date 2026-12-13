@@ -72,6 +72,13 @@ export interface LessonRunnerProps {
   summary: RunnerSummaryRenderer;
   /** Optional header extension (transparency block, countdown ring). */
   headerExtra?: RunnerHeaderExtraRenderer;
+  /** Lesson chrome (options bar, tension, mascot, combo, timed status) that
+   *  the shell does not know about; rendered between progress and footer.
+   *  Only slice 4 (lesson) consumes this; the other five runners leave it out. */
+  children?: ReactNode;
+  /** Optional step-content override (used by Lesson for locked-step UI via
+   *  LessonStepView). When set, renders this instead of RunnerStep. */
+  stepContent?: ReactNode;
 }
 
 /** The policy's pinned mode around the content; ``"inherit"`` is slice 4's. */
@@ -99,7 +106,7 @@ function resultsKeyOf(source: RunnerSource): string {
 }
 
 /** The runner shell: status view, or the composed frame under ``{prefix}-page``. */
-export default function LessonRunner({ source, policy, summary, headerExtra }: LessonRunnerProps) {
+export default function LessonRunner({ source, policy, summary, headerExtra, children, stepContent }: LessonRunnerProps) {
   const prefix = policy.testIdPrefix;
   const index = stepIndexOf(source);
   const total = source.position?.total ?? 0;
@@ -169,19 +176,22 @@ export default function LessonRunner({ source, policy, summary, headerExtra }: L
           className="scroll-mt-4"
           data-testid={`${prefix}-step-anchor`}
         />
-        <RunnerProgress
-          testIdPrefix={prefix}
-          i18nNamespace={policy.i18nNamespace}
-          position={source.position}
-          isSummary={source.isSummary}
-          tallies={source.tallies}
-        />
+        {!children && (
+          <RunnerProgress
+            testIdPrefix={prefix}
+            i18nNamespace={policy.i18nNamespace}
+            position={source.position}
+            isSummary={source.isSummary}
+            tallies={source.tallies}
+          />
+        )}
         <RunnerMode mode={policy.mode}>
           <RunnerContent
             source={source}
             policy={policy}
             summary={summary}
             stepIndex={index}
+            stepContent={stepContent}
             stepProps={{
               exerciseRef,
               enteredReviewed,
@@ -196,6 +206,7 @@ export default function LessonRunner({ source, policy, summary, headerExtra }: L
             }}
           />
         </RunnerMode>
+        {children}
         <RunnerFooter
           policy={policy}
           isSummary={source.isSummary}

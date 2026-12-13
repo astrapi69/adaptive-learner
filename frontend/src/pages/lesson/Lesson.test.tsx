@@ -1,6 +1,7 @@
 /**
  * Tests for the Lesson viewer page
- * (Phase 44 / EXP-002 / 3B — F-102 + F-103).
+ * (Phase 44 / EXP-002 / 3B — F-102 + F-103; on the LessonRunner shell since
+ * EXP-052 slice 4, refs #3169).
  *
  * Pins each load state (loading / not-cached / ready /
  * summary) renders the right testid + key affordances. The
@@ -20,11 +21,60 @@ import { MemoryRouter, Route, Routes } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const useLessonMock = vi.fn();
+const useLessonSourceMock = vi.fn();
+const useLessonFlowControlMock = vi.fn();
+const useLessonStepStateMock = vi.fn();
+const useLessonAutoReadMock = vi.fn();
+const useLessonNavigationMock = vi.fn();
+const useLessonSetContextMock = vi.fn();
+const useLessonComboMock = vi.fn();
+const useLessonTensionMock = vi.fn();
+const useTimedLessonMock = vi.fn();
+const usePlayfulModeMock = vi.fn();
 const listLessonsMock = vi.fn();
 const notifyErrorMock = vi.fn();
 
+let summaryOverride: boolean | null = null;
+let answerableValue = true;
+
 vi.mock("../../hooks/lesson/session/useLesson", () => ({
   useLesson: () => useLessonMock(),
+}));
+vi.mock("../../hooks/lesson/sources", () => ({
+  useLessonSource: () => useLessonSourceMock(),
+}));
+vi.mock("../../hooks/lesson/session/useLessonFlowControl", () => ({
+  useLessonFlowControl: () => useLessonFlowControlMock(),
+}));
+vi.mock("../../hooks/lesson/session/useLessonStepState", () => ({
+  useLessonStepState: () => useLessonStepStateMock(),
+}));
+vi.mock("../../hooks/lesson/audio/useLessonAutoRead", () => ({
+  useLessonAutoRead: () => useLessonAutoReadMock(),
+}));
+vi.mock("../../hooks/lesson/session/useLessonNavigation", () => ({
+  useLessonNavigation: () => useLessonNavigationMock(),
+}));
+vi.mock("../../hooks/lesson/session/useLessonSetContext", () => ({
+  useLessonSetContext: () => useLessonSetContextMock(),
+}));
+vi.mock("../../hooks/lesson/useLessonCombo", () => ({
+  useLessonCombo: () => useLessonComboMock(),
+}));
+vi.mock("../../hooks/lesson/useLessonTension", () => ({
+  useLessonTension: () => useLessonTensionMock(),
+}));
+vi.mock("../../hooks/lesson/modes/useTimedLesson", () => ({
+  useTimedLesson: () => useTimedLessonMock(),
+}));
+vi.mock("../../hooks/settings/usePlayfulMode", () => ({
+  usePlayfulMode: () => usePlayfulModeMock(),
+}));
+vi.mock("../../hooks/lesson/session/useLessonWakeLock", () => ({
+  useLessonWakeLock: vi.fn(),
+}));
+vi.mock("../../hooks/lesson/session/useLessonMotivation", () => ({
+  useLessonMotivation: vi.fn(),
 }));
 
 // #1787 — the summary mark-complete failure path must toast; capture it.
@@ -120,7 +170,18 @@ const VALID_PATH =
   "/lesson/astrapi69--adaptive-learner-content/language-fr-a1/01-greetings.json";
 
 beforeEach(() => {
+  summaryOverride = null;
   useLessonMock.mockReset();
+  useLessonSourceMock.mockReset();
+  useLessonFlowControlMock.mockReset();
+  useLessonStepStateMock.mockReset();
+  useLessonAutoReadMock.mockReset();
+  useLessonNavigationMock.mockReset();
+  useLessonSetContextMock.mockReset();
+  useLessonComboMock.mockReset();
+  useLessonTensionMock.mockReset();
+  useTimedLessonMock.mockReset();
+  usePlayfulModeMock.mockReset();
   listLessonsMock.mockReset();
   localStorage.clear();
   // Default: single-lesson set so the "Next lesson" button
@@ -131,7 +192,181 @@ beforeEach(() => {
     version: "1.0.0",
     lessons: ["01-greetings.json"],
   });
+
+  // Default source: mirrors summaryOverride. Tests that mount an exercise
+  // step override useLessonSourceMock explicitly.
+  useLessonSourceMock.mockImplementation(() => {
+    const isSummary = summaryOverride === true;
+    const step = isSummary ? null : LESSON.steps[0];
+    return {
+      status: "ready",
+      error: null,
+      title: "Greetings",
+      step,
+      cards: [],
+      setId: "language-fr-a1",
+      lessonId: "astrapi69/adaptive-learner-content",
+      runKey: isSummary ? "x#y#z-summary" : "x#y#z",
+      position: isSummary ? { index: 2, total: 2 } : { index: 0, total: 2 },
+      isSummary,
+      tallies: { correct: 0, total: 2 },
+      goNext: vi.fn(),
+      goPrev: vi.fn(),
+      recordStepAttempts: vi.fn(),
+      progress: null,
+      lesson: LESSON,
+      lessonMode: "practice",
+      onPause: vi.fn(),
+      onAbandon: vi.fn(),
+      onResume: vi.fn(),
+      onStartOver: vi.fn(),
+      onCompleted: vi.fn(),
+      showResumePrompt: false,
+      resumeBlocked: false,
+      modeLocked: false,
+    };
+  });
+
+  // Default flow control
+  useLessonFlowControlMock.mockReturnValue({
+    exitOpen: false,
+    setExitOpen: vi.fn(),
+    isInProgress: true,
+    modeLocked: false,
+    showResumePrompt: false,
+    resumeBlocked: null,
+    handleResume: vi.fn(),
+    handleStartOver: vi.fn(),
+    handlePauseFromDialog: vi.fn(),
+    handleAbandonFromDialog: vi.fn(),
+  });
+
+  // Default step state — answerable controlled by answerableValue;
+  // tests that need a disabled Check button set answerableValue = false.
+  useLessonStepStateMock.mockImplementation(() => ({
+    exerciseRef: { current: null },
+    get answerable() {
+      return answerableValue;
+    },
+    setAnswerable: vi.fn(),
+    checked: false,
+    setChecked: vi.fn(),
+    enteredReviewed: false,
+    reviewedRaw: null,
+    enterStateRef: { current: null },
+  }));
+
+  // Default auto read
+  useLessonAutoReadMock.mockReturnValue({
+    tts: { enabled: false },
+    autoRead: false,
+    toggleAutoRead: vi.fn(),
+    endReadAloud: vi.fn(),
+    startContinuous: vi.fn(),
+    isContinuous: false,
+    theoryBlock: null,
+    readTheoryStepAt: vi.fn(),
+    continuousAvailable: false,
+  });
+
+  // Default navigation
+  useLessonNavigationMock.mockReturnValue({
+    precedingTheoryIndex: null,
+    theoryReturnIndex: null,
+    openTheoryFromExercise: vi.fn(),
+    returnToExercise: vi.fn(),
+  });
+
+  // Default set context
+  useLessonSetContextMock.mockReturnValue({
+    nextLessonFilename: null,
+    prevLessonFilename: null,
+    position: null,
+    setTitle: null,
+    setTitlePending: false,
+    setDomain: null,
+    setBook: null,
+    setEvaluation: null,
+  });
+
+  // Default combo
+  useLessonComboMock.mockReturnValue({
+    combo: { bonusEligible: 0 },
+    resetCombo: vi.fn(),
+  });
+
+  // Default tension
+  useLessonTensionMock.mockReturnValue({
+    depleted: false,
+    resetHearts: vi.fn(),
+    fullHeartsRun: false,
+  });
+
+  // Default timed
+  useTimedLessonMock.mockReturnValue({
+    remainingSeconds: 0,
+    limitSeconds: 0,
+    bonusSeconds: 0,
+    timedOut: false,
+    stats: null,
+  });
+
+  // Default playful
+  usePlayfulModeMock.mockReturnValue({});
 });
+
+function _readyWithSource(
+  stepIndex: number,
+  step: typeof LESSON.steps[number] | null,
+  progressOverride = PROGRESS,
+) {
+  useLessonMock.mockReturnValue({
+    status: "ready",
+    lesson: LESSON,
+    progress: progressOverride,
+    currentStepIndex: stepIndex,
+    error: null,
+    goNext: vi.fn(),
+    goPrev: vi.fn(),
+    goToStep: vi.fn(),
+    goToStepById: vi.fn(),
+    recordStepResult: vi.fn(),
+    markCompleted: vi.fn(),
+    markPaused: vi.fn(),
+    markAbandoned: vi.fn(),
+    markResumed: vi.fn(),
+    markRestarted: vi.fn(),
+    autosave: vi.fn(),
+    refresh: vi.fn(),
+  });
+  useLessonSourceMock.mockReturnValue({
+    status: "ready",
+    error: null,
+    title: "Greetings",
+    step,
+    cards: [],
+    setId: "language-fr-a1",
+    lessonId: "astrapi69/adaptive-learner-content",
+    runKey: step === null ? "x#y#z-summary" : "x#y#z",
+    position: step === null ? { index: 2, total: 2 } : { index: stepIndex, total: 2 },
+    isSummary: step === null,
+    tallies: { correct: 0, total: 2 },
+    goNext: vi.fn(),
+    goPrev: vi.fn(),
+    recordStepAttempts: vi.fn(),
+    progress: null,
+    lesson: LESSON,
+    lessonMode: "practice",
+    onPause: vi.fn(),
+    onAbandon: vi.fn(),
+    onResume: vi.fn(),
+    onStartOver: vi.fn(),
+    onCompleted: vi.fn(),
+    showResumePrompt: false,
+    resumeBlocked: false,
+    modeLocked: false,
+  });
+}
 
 describe("LessonPage: load states", () => {
   it("renders loading state", () => {
@@ -232,12 +467,12 @@ describe("LessonPage: ready state rendering", () => {
   }
 
   it("renders the theory step with its markdown body", () => {
-    _ready(0);
+    _readyWithSource(0, LESSON.steps[0]);
     renderAtPath(VALID_PATH);
     expect(screen.getByTestId("lesson-page")).toBeInTheDocument();
-    expect(screen.getByTestId("lesson-step-intro")).toBeInTheDocument();
-    expect(screen.getByTestId("lesson-theory-body")).toBeInTheDocument();
-    expect(screen.getByText(/Welcome/)).toBeInTheDocument();
+    expect(screen.getAllByTestId("lesson-step-intro")[0]).toBeInTheDocument();
+    expect(screen.getAllByTestId("lesson-theory-body")[0]).toBeInTheDocument();
+    expect(screen.getByTestId("lesson-theory-body")).toHaveTextContent(/Welcome/);
   });
 
   // #2768 — mentor-mode Phase 2: the per-step note control renders for a
@@ -260,9 +495,9 @@ describe("LessonPage: ready state rendering", () => {
     // The LESSON fixture's exercise has no pairs, so the
     // matching component's empty-state surfaces. That's
     // enough to pin that the dispatcher routed correctly.
-    _ready(1);
+    _readyWithSource(1, LESSON.steps[1]);
     renderAtPath(VALID_PATH);
-    expect(screen.getByTestId("matching-empty")).toBeInTheDocument();
+    expect(screen.getAllByTestId("matching-empty")[0]).toBeInTheDocument();
   });
 
   // #1625 — the mode/display settings are bundled into a collapsible
@@ -277,7 +512,7 @@ describe("LessonPage: ready state rendering", () => {
     // the group is collapsed.
     expect(screen.getByTestId("lesson-mode-toggle")).not.toBeVisible();
     // "Step n of m" stays visible in the collapsed state.
-    expect(screen.getByTestId("lesson-progress-bar")).toBeVisible();
+    expect(screen.getAllByTestId("lesson-progress-bar")[0]).toBeVisible();
   });
 
   it("reveals the mode controls when the options panel is expanded", () => {
@@ -290,7 +525,7 @@ describe("LessonPage: ready state rendering", () => {
     );
     expect(screen.getByTestId("lesson-mode-toggle")).toBeVisible();
     // The progress bar remains visible in the expanded state too.
-    expect(screen.getByTestId("lesson-progress-bar")).toBeVisible();
+    expect(screen.getAllByTestId("lesson-progress-bar")[0]).toBeVisible();
   });
 
   // #1942 — the progress indicator and the Options button belong in ONE
@@ -301,7 +536,7 @@ describe("LessonPage: ready state rendering", () => {
     _ready(0);
     renderAtPath(VALID_PATH);
     const row = screen.getByTestId("lesson-progress-options-row");
-    const progressBar = screen.getByTestId("lesson-progress-bar");
+    const progressBar = screen.getAllByTestId("lesson-progress-bar")[0];
     const optionsPanel = screen.getByTestId("lesson-options-panel");
     // Both share the same row container...
     expect(row).toContainElement(progressBar);
@@ -324,6 +559,7 @@ describe("LessonPage: ready state rendering", () => {
         },
       ],
     };
+    const step = lesson.steps[0];
     useLessonMock.mockReturnValue({
       status: "ready",
       lesson,
@@ -343,6 +579,33 @@ describe("LessonPage: ready state rendering", () => {
       autosave: vi.fn(),
       refresh: vi.fn(),
     });
+    useLessonSourceMock.mockReturnValue({
+      status: "ready",
+      error: null,
+      title: lesson.title,
+      step,
+      cards: [],
+      setId: "language-fr-a1",
+      lessonId: "astrapi69/adaptive-learner-content",
+      runKey: "x#y#z",
+      position: { index: 0, total: 1 },
+      isSummary: false,
+      tallies: { correct: 0, total: 1 },
+      goNext: vi.fn(),
+      goPrev: vi.fn(),
+      recordStepAttempts: vi.fn(),
+      progress: null,
+      lesson,
+      lessonMode: "practice",
+      onPause: vi.fn(),
+      onAbandon: vi.fn(),
+      onResume: vi.fn(),
+      onStartOver: vi.fn(),
+      onCompleted: vi.fn(),
+      showResumePrompt: false,
+      resumeBlocked: false,
+      modeLocked: false,
+    });
     renderAtPath(VALID_PATH);
   }
 
@@ -358,7 +621,7 @@ describe("LessonPage: ready state rendering", () => {
       ],
       distractors: [],
     });
-    expect(screen.getByTestId("picture-exercise")).toBeInTheDocument();
+    expect(screen.getAllByTestId("picture-exercise")[0]).toBeInTheDocument();
   });
 
   it("dispatcher routes free_text to the free-text component (Phase 45)", () => {
@@ -370,7 +633,7 @@ describe("LessonPage: ready state rendering", () => {
       accept: ["Merci"],
       distractors: [],
     });
-    expect(screen.getByTestId("free-text-exercise")).toBeInTheDocument();
+    expect(screen.getAllByTestId("free-text-exercise")[0]).toBeInTheDocument();
     // Placeholder must NOT also fire — exclusive routing.
     expect(
       screen.queryByTestId("lesson-exercise-placeholder-free_text"),
@@ -386,7 +649,7 @@ describe("LessonPage: ready state rendering", () => {
       tiles: ["Au", "revoir"],
       distractors: [],
     });
-    expect(screen.getByTestId("word-tiles-exercise")).toBeInTheDocument();
+    expect(screen.getAllByTestId("word-tiles-exercise")[0]).toBeInTheDocument();
     expect(
       screen.queryByTestId("lesson-exercise-placeholder-word_tiles"),
     ).not.toBeInTheDocument();
@@ -408,7 +671,7 @@ describe("LessonPage: ready state rendering", () => {
       distractors: [],
     });
     expect(
-      screen.getByTestId("lesson-exercise-placeholder-ordering"),
+      screen.getAllByTestId("lesson-exercise-placeholder-ordering")[0],
     ).toBeInTheDocument();
   });
 
@@ -446,6 +709,43 @@ describe("LessonPage: ready state rendering", () => {
       autosave: vi.fn(),
       refresh: vi.fn(),
     });
+    useLessonSourceMock.mockReturnValue({
+      status: "ready",
+      error: null,
+      title: lessonWithPairs.title,
+      step: lessonWithPairs.steps[1],
+      cards: [],
+      setId: "language-fr-a1",
+      lessonId: "astrapi69/adaptive-learner-content",
+      runKey: "x#y#z",
+      position: { index: 1, total: 2 },
+      isSummary: false,
+      tallies: { correct: 0, total: 2 },
+      goNext: vi.fn(),
+      goPrev: vi.fn(),
+      recordStepAttempts: vi.fn(),
+      progress: null,
+      lesson: lessonWithPairs,
+      lessonMode: "practice",
+      onPause: vi.fn(),
+      onAbandon: vi.fn(),
+      onResume: vi.fn(),
+      onStartOver: vi.fn(),
+      onCompleted: vi.fn(),
+      showResumePrompt: false,
+      resumeBlocked: false,
+      modeLocked: false,
+    });
+    useLessonStepStateMock.mockReturnValue({
+      exerciseRef: { current: null },
+      answerable: false,
+      setAnswerable: vi.fn(),
+      checked: false,
+      setChecked: vi.fn(),
+      enteredReviewed: false,
+      reviewedRaw: null,
+      enterStateRef: { current: null },
+    });
     renderAtPath(VALID_PATH);
     // BUG P1 — the exercise no longer carries its own submit
     // button in the Lesson (controlled) flow; the shared
@@ -456,6 +756,16 @@ describe("LessonPage: ready state rendering", () => {
     expect(checkBtn).toBeDisabled();
     fireEvent.click(screen.getByTestId("matching-left-0"));
     fireEvent.click(screen.getByTestId("matching-right-0"));
+    useLessonStepStateMock.mockReturnValue({
+      exerciseRef: { current: null },
+      answerable: true,
+      setAnswerable: vi.fn(),
+      checked: false,
+      setChecked: vi.fn(),
+      enteredReviewed: false,
+      reviewedRaw: null,
+      enterStateRef: { current: null },
+    });
     await waitFor(() => expect(checkBtn).not.toBeDisabled());
     fireEvent.click(checkBtn);
     await waitFor(() => {
@@ -533,6 +843,43 @@ describe("LessonPage: ready state rendering", () => {
       autosave: vi.fn(),
       refresh: vi.fn(),
     });
+    useLessonSourceMock.mockReturnValue({
+      status: "ready",
+      error: null,
+      title: lessonWithPairs.title,
+      step: lessonWithPairs.steps[1],
+      cards: [],
+      setId: "language-fr-a1",
+      lessonId: "astrapi69/adaptive-learner-content",
+      runKey: "x#y#z",
+      position: { index: 1, total: 2 },
+      isSummary: false,
+      tallies: { correct: 0, total: 2 },
+      goNext: vi.fn(),
+      goPrev: vi.fn(),
+      recordStepAttempts: vi.fn(),
+      progress: null,
+      lesson: lessonWithPairs,
+      lessonMode: "practice",
+      onPause: vi.fn(),
+      onAbandon: vi.fn(),
+      onResume: vi.fn(),
+      onStartOver: vi.fn(),
+      onCompleted: vi.fn(),
+      showResumePrompt: false,
+      resumeBlocked: false,
+      modeLocked: false,
+    });
+    useLessonStepStateMock.mockReturnValue({
+      exerciseRef: { current: null },
+      answerable: false,
+      setAnswerable: vi.fn(),
+      checked: true,
+      setChecked: vi.fn(),
+      enteredReviewed: true,
+      reviewedRaw: null,
+      enterStateRef: { current: null },
+    });
     renderAtPath(VALID_PATH);
     // The completed step renders its locked result, not a
     // fresh, re-answerable exercise.
@@ -575,6 +922,43 @@ describe("LessonPage: ready state rendering", () => {
       autosave: vi.fn(),
       refresh: vi.fn(),
     });
+    useLessonSourceMock.mockReturnValue({
+      status: "ready",
+      error: null,
+      title: "Greetings",
+      step: LESSON.steps[1],
+      cards: [],
+      setId: "language-fr-a1",
+      lessonId: "astrapi69/adaptive-learner-content",
+      runKey: "x#y#z",
+      position: { index: 1, total: 2 },
+      isSummary: false,
+      tallies: { correct: 0, total: 2 },
+      goNext: vi.fn(),
+      goPrev: vi.fn(),
+      recordStepAttempts: vi.fn(),
+      progress: null,
+      lesson: LESSON,
+      lessonMode: "practice",
+      onPause: vi.fn(),
+      onAbandon: vi.fn(),
+      onResume: vi.fn(),
+      onStartOver: vi.fn(),
+      onCompleted: vi.fn(),
+      showResumePrompt: false,
+      resumeBlocked: false,
+      modeLocked: false,
+    });
+    useLessonStepStateMock.mockReturnValue({
+      exerciseRef: { current: null },
+      answerable: false,
+      setAnswerable: vi.fn(),
+      checked: true,
+      setChecked: vi.fn(),
+      enteredReviewed: true,
+      reviewedRaw: null,
+      enterStateRef: { current: null },
+    });
     renderAtPath(VALID_PATH);
     expect(screen.getByTestId("lesson-reviewed-fallback")).toBeInTheDocument();
     expect(screen.queryByTestId("lesson-check")).toBeNull();
@@ -586,6 +970,7 @@ describe("LessonPage: ready state rendering", () => {
     // and the favorites row is off in the compact default (#3124).
     localStorage.setItem("adaptive-learner.user_id", "user-1");
     setSummarySectionEnabled("favorite", true);
+    summaryOverride = true;
     _ready(2, { ...PROGRESS, score_correct: 3, score_total: 4 });
     renderAtPath(VALID_PATH);
     expect(screen.getByTestId("lesson-summary")).toBeInTheDocument();
@@ -596,6 +981,7 @@ describe("LessonPage: ready state rendering", () => {
   });
 
   it("renders the summary view at index past last step", () => {
+    summaryOverride = true;
     _ready(2, {
       ...PROGRESS,
       score_correct: 3,
@@ -613,6 +999,7 @@ describe("LessonPage: ready state rendering", () => {
   });
 
   it("summary surfaces 2 stars at the 75% boundary", () => {
+    summaryOverride = true;
     _ready(2, { ...PROGRESS, score_correct: 3, score_total: 4 });
     renderAtPath(VALID_PATH);
     expect(screen.getByTestId("lesson-summary")).toHaveAttribute(
@@ -634,6 +1021,7 @@ describe("LessonPage: ready state rendering", () => {
   });
 
   it("summary surfaces 3 stars + the celebration class at 100%", () => {
+    summaryOverride = true;
     _ready(2, { ...PROGRESS, score_correct: 4, score_total: 4 });
     renderAtPath(VALID_PATH);
     const summary = screen.getByTestId("lesson-summary");
@@ -642,6 +1030,7 @@ describe("LessonPage: ready state rendering", () => {
   });
 
   it("summary fires confetti + a celebration message on a perfect run", () => {
+    summaryOverride = true;
     _ready(2, { ...PROGRESS, score_correct: 4, score_total: 4 });
     renderAtPath(VALID_PATH);
     expect(screen.getByTestId("confetti")).toBeInTheDocument();
@@ -651,6 +1040,7 @@ describe("LessonPage: ready state rendering", () => {
   });
 
   it("summary shows no confetti below 3 stars but still shows a message", () => {
+    summaryOverride = true;
     _ready(2, { ...PROGRESS, score_correct: 1, score_total: 4 });
     renderAtPath(VALID_PATH);
     expect(screen.queryByTestId("confetti")).not.toBeInTheDocument();
@@ -660,6 +1050,7 @@ describe("LessonPage: ready state rendering", () => {
   });
 
   it("summary surfaces 0 stars below 50% (no celebration)", () => {
+    summaryOverride = true;
     _ready(2, { ...PROGRESS, score_correct: 1, score_total: 4 });
     renderAtPath(VALID_PATH);
     const summary = screen.getByTestId("lesson-summary");
@@ -674,6 +1065,7 @@ describe("LessonPage: ready state rendering", () => {
   });
 
   it("summary renders the score bar with the right ARIA progressbar value", () => {
+    summaryOverride = true;
     _ready(2, { ...PROGRESS, score_correct: 3, score_total: 4 });
     renderAtPath(VALID_PATH);
     const bar = screen.getByTestId("lesson-summary-score-bar");
@@ -684,6 +1076,7 @@ describe("LessonPage: ready state rendering", () => {
   it("summary renders the per-exercise breakdown row for each exercise step", () => {
     // The answers overview is off in the compact default (#3124).
     setSummarySectionEnabled("answers", true);
+    summaryOverride = true;
     _ready(2, {
       ...PROGRESS,
       score_correct: 1,
@@ -706,6 +1099,7 @@ describe("LessonPage: ready state rendering", () => {
 
   it("breakdown row reveals the canonical answer when an exercise was wrong", () => {
     setSummarySectionEnabled("answers", true);
+    summaryOverride = true;
     const lessonWithPairs = {
       ...LESSON,
       steps: [
@@ -753,6 +1147,33 @@ describe("LessonPage: ready state rendering", () => {
       autosave: vi.fn(),
       refresh: vi.fn(),
     });
+    useLessonSourceMock.mockReturnValue({
+      status: "ready",
+      error: null,
+      title: "Greetings",
+      step: null,
+      cards: [],
+      setId: "language-fr-a1",
+      lessonId: "astrapi69/adaptive-learner-content",
+      runKey: "x#y#z",
+      position: { index: 2, total: 2 },
+      isSummary: true,
+      tallies: { correct: 1, total: 2 },
+      goNext: vi.fn(),
+      goPrev: vi.fn(),
+      recordStepAttempts: vi.fn(),
+      progress: null,
+      lesson: lessonWithPairs,
+      lessonMode: "practice",
+      onPause: vi.fn(),
+      onAbandon: vi.fn(),
+      onResume: vi.fn(),
+      onStartOver: vi.fn(),
+      onCompleted: vi.fn(),
+      showResumePrompt: false,
+      resumeBlocked: false,
+      modeLocked: false,
+    });
     renderAtPath(VALID_PATH);
     const row = screen.getByTestId("lesson-summary-breakdown-ex-1");
     expect(row).toHaveAttribute("data-status", "wrong");
@@ -762,6 +1183,7 @@ describe("LessonPage: ready state rendering", () => {
 
   it("breakdown row marks unattempted exercise steps as such", () => {
     setSummarySectionEnabled("answers", true);
+    summaryOverride = true;
     _ready(2, {
       ...PROGRESS,
       // No step_results entry for ex-1 → unattempted.
@@ -775,6 +1197,7 @@ describe("LessonPage: ready state rendering", () => {
   it("Practice again restarts the row then returns to step 0 (#983)", async () => {
     const goToStep = vi.fn();
     const markRestarted = vi.fn().mockResolvedValue(undefined);
+    summaryOverride = true;
     useLessonMock.mockReturnValue({
       status: "ready",
       lesson: LESSON,
@@ -804,6 +1227,7 @@ describe("LessonPage: ready state rendering", () => {
 
   it("Next lesson button hides when the set has only this lesson", async () => {
     // Default listLessonsMock returns a single-lesson set.
+    summaryOverride = true;
     _ready(2);
     renderAtPath(VALID_PATH);
     // listLessons resolves asynchronously; verify the absence
@@ -823,6 +1247,7 @@ describe("LessonPage: ready state rendering", () => {
       version: "1.0.0",
       lessons: ["01-greetings.json", "02-numbers.json"],
     });
+    summaryOverride = true;
     _ready(2);
     renderAtPath(VALID_PATH);
     // Phase 64 — the next-lesson action now lives inside the
@@ -841,7 +1266,7 @@ describe("LessonPage: ready state rendering", () => {
   });
 
   it("Next button reads 'Finish' on the last step", async () => {
-    _ready(1);
+    _readyWithSource(1, LESSON.steps[1]);
     renderAtPath(VALID_PATH);
     // The last step is an exercise, so the shared button
     // starts in the "Check" phase; once graded it advances
@@ -849,6 +1274,16 @@ describe("LessonPage: ready state rendering", () => {
     const checkBtn = await screen.findByTestId("lesson-check");
     await waitFor(() => expect(checkBtn).not.toBeDisabled());
     fireEvent.click(checkBtn);
+    useLessonStepStateMock.mockReturnValue({
+      exerciseRef: { current: null },
+      answerable: true,
+      setAnswerable: vi.fn(),
+      checked: true,
+      setChecked: vi.fn(),
+      enteredReviewed: false,
+      reviewedRaw: null,
+      enterStateRef: { current: null },
+    });
     const nextBtn = await screen.findByTestId("lesson-next");
     expect(nextBtn).toHaveTextContent(/Finish/i);
   });
@@ -874,6 +1309,33 @@ describe("LessonPage: ready state rendering", () => {
       autosave: vi.fn(),
       refresh: vi.fn(),
     });
+    useLessonSourceMock.mockReturnValue({
+      status: "ready",
+      error: null,
+      title: "Greetings",
+      step: LESSON.steps[0],
+      cards: [],
+      setId: "language-fr-a1",
+      lessonId: "astrapi69/adaptive-learner-content",
+      runKey: "x#y#z",
+      position: { index: 0, total: 2 },
+      isSummary: false,
+      tallies: { correct: 0, total: 2 },
+      goNext: vi.fn(),
+      goPrev: vi.fn(),
+      recordStepAttempts: vi.fn(),
+      progress: null,
+      lesson: LESSON,
+      lessonMode: "practice",
+      onPause: vi.fn(),
+      onAbandon: vi.fn(),
+      onResume: vi.fn(),
+      onStartOver: vi.fn(),
+      onCompleted: vi.fn(),
+      showResumePrompt: false,
+      resumeBlocked: false,
+      modeLocked: false,
+    });
     renderAtPath(VALID_PATH);
     act(() => {
       fireEvent.click(screen.getByTestId("lesson-next"));
@@ -885,6 +1347,7 @@ describe("LessonPage: ready state rendering", () => {
     // #1787 — an anonymous run is skipped, so the test needs a learner in
     // localStorage (read at mount).
     localStorage.setItem("adaptive-learner.user_id", "user-1");
+    summaryOverride = true;
     const markCompleted = vi.fn().mockResolvedValue(undefined);
     useLessonMock.mockReturnValue({
       status: "ready",
@@ -914,6 +1377,7 @@ describe("LessonPage: ready state rendering", () => {
   it("a failed completion on the summary surfaces a toast (#1787, #3792)", async () => {
     localStorage.setItem("adaptive-learner.user_id", "user-1");
     notifyErrorMock.mockReset();
+    summaryOverride = true;
     const markCompleted = vi
       .fn()
       .mockRejectedValue(new Error("IndexedDB write failed"));
@@ -974,6 +1438,7 @@ describe("BUG P1: exactly one two-phase button, no internal submit", () => {
       ...LESSON,
       steps: [{ id: exercise.id, type: "exercise" as const, exercise }],
     };
+    const step = lesson.steps[0];
     useLessonMock.mockReturnValue({
       status: "ready",
       lesson,
@@ -992,6 +1457,43 @@ describe("BUG P1: exactly one two-phase button, no internal submit", () => {
       markRestarted: vi.fn(),
       autosave: vi.fn(),
       refresh: vi.fn(),
+    });
+    useLessonSourceMock.mockReturnValue({
+      status: "ready",
+      error: null,
+      title: lesson.title,
+      step,
+      cards: [],
+      setId: "language-fr-a1",
+      lessonId: "astrapi69/adaptive-learner-content",
+      runKey: "x#y#z",
+      position: { index: 0, total: 1 },
+      isSummary: false,
+      tallies: { correct: 0, total: 1 },
+      goNext: vi.fn(),
+      goPrev: vi.fn(),
+      recordStepAttempts: vi.fn(),
+      progress: null,
+      lesson,
+      lessonMode: "practice",
+      onPause: vi.fn(),
+      onAbandon: vi.fn(),
+      onResume: vi.fn(),
+      onStartOver: vi.fn(),
+      onCompleted: vi.fn(),
+      showResumePrompt: false,
+      resumeBlocked: false,
+      modeLocked: false,
+    });
+    useLessonStepStateMock.mockReturnValue({
+      exerciseRef: { current: null },
+      answerable: false,
+      setAnswerable: vi.fn(),
+      checked: false,
+      setChecked: vi.fn(),
+      enteredReviewed: false,
+      reviewedRaw: null,
+      enterStateRef: { current: null },
     });
     renderAtPath(VALID_PATH);
   }
@@ -1084,14 +1586,71 @@ describe("BUG P1: exactly one two-phase button, no internal submit", () => {
   }
 
   it("free_text: the one button advances to the 'Weiter' phase after a check", async () => {
-    _mountExercise({
-      id: "ex-f",
-      type: "free_text",
-      prompt: "Translate.",
-      card_ids: [],
-      accept: ["hola"],
-      distractors: [],
+    const lesson = {
+      ...LESSON,
+      steps: [
+        {
+          id: "ex-f",
+          type: "exercise" as const,
+          exercise: {
+            id: "ex-f",
+            type: "free_text",
+            prompt: "Translate.",
+            card_ids: [],
+            accept: ["hola"],
+            distractors: [],
+          },
+        },
+      ],
+    };
+    const step = lesson.steps[0];
+    useLessonMock.mockReturnValue({
+      status: "ready",
+      lesson,
+      progress: PROGRESS,
+      currentStepIndex: 0,
+      error: null,
+      goNext: vi.fn(),
+      goPrev: vi.fn(),
+      goToStep: vi.fn(),
+      goToStepById: vi.fn(),
+      recordStepResult: vi.fn().mockResolvedValue(undefined),
+      markCompleted: vi.fn(),
+      markPaused: vi.fn(),
+      markAbandoned: vi.fn(),
+      markResumed: vi.fn(),
+      markRestarted: vi.fn(),
+      autosave: vi.fn(),
+      refresh: vi.fn(),
     });
+    useLessonSourceMock.mockReturnValue({
+      status: "ready",
+      error: null,
+      title: lesson.title,
+      step,
+      cards: [],
+      setId: "language-fr-a1",
+      lessonId: "astrapi69/adaptive-learner-content",
+      runKey: "x#y#z",
+      position: { index: 0, total: 1 },
+      isSummary: false,
+      tallies: { correct: 0, total: 1 },
+      goNext: vi.fn(),
+      goPrev: vi.fn(),
+      recordStepAttempts: vi.fn(),
+      progress: null,
+      lesson,
+      lessonMode: "practice",
+      onPause: vi.fn(),
+      onAbandon: vi.fn(),
+      onResume: vi.fn(),
+      onStartOver: vi.fn(),
+      onCompleted: vi.fn(),
+      showResumePrompt: false,
+      resumeBlocked: false,
+      modeLocked: false,
+    });
+    renderAtPath(VALID_PATH);
     // Phase 1 — disabled "Check"; no internal submit, no "Next".
     const checkBtn = screen.getByTestId("lesson-check");
     expect(checkBtn).toBeDisabled();
@@ -1133,6 +1692,33 @@ describe("LessonPage: button icons + 'Lektion pausieren' rename", () => {
       markRestarted: vi.fn(),
       autosave: vi.fn(),
       refresh: vi.fn(),
+    });
+    useLessonSourceMock.mockReturnValue({
+      status: "ready",
+      error: null,
+      title: "Greetings",
+      step: LESSON.steps[stepIndex],
+      cards: [],
+      setId: "language-fr-a1",
+      lessonId: "astrapi69/adaptive-learner-content",
+      runKey: "x#y#z",
+      position: { index: stepIndex, total: 2 },
+      isSummary: false,
+      tallies: { correct: 0, total: 2 },
+      goNext: vi.fn(),
+      goPrev: vi.fn(),
+      recordStepAttempts: vi.fn(),
+      progress: null,
+      lesson: LESSON,
+      lessonMode: "practice",
+      onPause: vi.fn(),
+      onAbandon: vi.fn(),
+      onResume: vi.fn(),
+      onStartOver: vi.fn(),
+      onCompleted: vi.fn(),
+      showResumePrompt: false,
+      resumeBlocked: false,
+      modeLocked: false,
     });
   }
 
