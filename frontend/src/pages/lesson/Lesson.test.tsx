@@ -23,7 +23,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const useLessonMock = vi.fn();
 const useLessonSourceMock = vi.fn();
 const useLessonFlowControlMock = vi.fn();
-const useLessonStepStateMock = vi.fn();
 const useLessonAutoReadMock = vi.fn();
 const useLessonNavigationMock = vi.fn();
 const useLessonSetContextMock = vi.fn();
@@ -36,6 +35,13 @@ const notifyErrorMock = vi.fn();
 
 let summaryOverride: boolean | null = null;
 let answerableValue = true;
+let checkedValue = false;
+let enteredReviewedValue = false;
+let reviewedRawValue: RawAnswer | null = null;
+// The flow-control mock's real setExitOpen, stashed so the mocked source's
+// pauseDialog.onOpen can open the same dialog the page renders (the real
+// useLessonSource wires pauseDialog to the page's flowControl instance).
+let flowControlSetExitOpen: ((open: boolean) => void) | null = null;
 
 vi.mock("../../hooks/lesson/session/useLesson", () => ({
   useLesson: () => useLessonMock(),
@@ -43,12 +49,46 @@ vi.mock("../../hooks/lesson/session/useLesson", () => ({
 vi.mock("../../hooks/lesson/sources", () => ({
   useLessonSource: () => useLessonSourceMock(),
 }));
-vi.mock("../../hooks/lesson/session/useLessonFlowControl", () => ({
-  useLessonFlowControl: () => useLessonFlowControlMock(),
-}));
-vi.mock("../../hooks/lesson/session/useLessonStepState", () => ({
-  useLessonStepState: () => useLessonStepStateMock(),
-}));
+// Real React state for exitOpen so clicking the footer pause re-renders
+// the page and opens the dialog, exactly as the real hook does.
+vi.mock("../../hooks/lesson/session/useLessonFlowControl", async () => {
+  const {useState} = await import("react");
+  return {
+    useLessonFlowControl: () => {
+      const base = useLessonFlowControlMock();
+      const [exitOpen, setExitOpen] = useState(false);
+      flowControlSetExitOpen = setExitOpen;
+      return {
+        ...base,
+        exitOpen,
+        setExitOpen,
+        handlePauseFromDialog: () => setExitOpen(true),
+      };
+    },
+  };
+});
+// Real React state for answerable/checked, seeded from the module-level
+// test variables: setAnswerable/setChecked trigger a re-render like the
+// real hook, so the two-phase Check→Next flow works under test.
+vi.mock("../../hooks/lesson/session/useLessonStepState", async () => {
+  const {useRef, useState} = await import("react");
+  return {
+    useLessonStepState: () => {
+      const [answerable, setAnswerable] = useState(answerableValue);
+      const [checked, setChecked] = useState(checkedValue);
+      return {
+        exerciseRef: useRef(null),
+        answerable,
+        setAnswerable,
+        checked,
+        setChecked,
+        enteredReviewed: enteredReviewedValue,
+        reviewedRaw: reviewedRawValue,
+        enterStateRef: useRef({current: null}),
+      };
+    },
+  };
+});
 vi.mock("../../hooks/lesson/audio/useLessonAutoRead", () => ({
   useLessonAutoRead: () => useLessonAutoReadMock(),
 }));
@@ -105,7 +145,7 @@ vi.mock("../../storage", () => ({
 
 import LessonPage from "./Lesson";
 import { setSummarySectionEnabled } from "../../lib/learning/summarySectionsPref";
-import type { ContentLessonExercise } from "../../storage/types";
+import type { ContentLessonExercise, RawAnswer } from "../../storage/types";
 
 const LESSON = {
   id: "01-greetings",
@@ -171,10 +211,14 @@ const VALID_PATH =
 
 beforeEach(() => {
   summaryOverride = null;
+  answerableValue = true;
+  checkedValue = false;
+  enteredReviewedValue = false;
+  reviewedRawValue = null;
+  flowControlSetExitOpen = null;
   useLessonMock.mockReset();
   useLessonSourceMock.mockReset();
   useLessonFlowControlMock.mockReset();
-  useLessonStepStateMock.mockReset();
   useLessonAutoReadMock.mockReset();
   useLessonNavigationMock.mockReset();
   useLessonSetContextMock.mockReset();
@@ -216,6 +260,11 @@ beforeEach(() => {
       progress: null,
       lesson: LESSON,
       lessonMode: "practice",
+      pauseDialog: {
+        isInProgress: true,
+        onOpen: () => flowControlSetExitOpen?.(true),
+        onExit: vi.fn(),
+      },
       onPause: vi.fn(),
       onAbandon: vi.fn(),
       onResume: vi.fn(),
@@ -241,20 +290,8 @@ beforeEach(() => {
     handleAbandonFromDialog: vi.fn(),
   });
 
-  // Default step state — answerable controlled by answerableValue;
-  // tests that need a disabled Check button set answerableValue = false.
-  useLessonStepStateMock.mockImplementation(() => ({
-    exerciseRef: { current: null },
-    get answerable() {
-      return answerableValue;
-    },
-    setAnswerable: vi.fn(),
-    checked: false,
-    setChecked: vi.fn(),
-    enteredReviewed: false,
-    reviewedRaw: null,
-    enterStateRef: { current: null },
-  }));
+  // Step state comes from the real-state mock above, seeded by
+  // answerableValue / checkedValue / enteredReviewedValue (reset here).
 
   // Default auto read
   useLessonAutoReadMock.mockReturnValue({
@@ -736,16 +773,7 @@ describe("LessonPage: ready state rendering", () => {
       resumeBlocked: false,
       modeLocked: false,
     });
-    useLessonStepStateMock.mockReturnValue({
-      exerciseRef: { current: null },
-      answerable: false,
-      setAnswerable: vi.fn(),
-      checked: false,
-      setChecked: vi.fn(),
-      enteredReviewed: false,
-      reviewedRaw: null,
-      enterStateRef: { current: null },
-    });
+    answerableValue = false;
     renderAtPath(VALID_PATH);
     // BUG P1 — the exercise no longer carries its own submit
     // button in the Lesson (controlled) flow; the shared
@@ -756,16 +784,6 @@ describe("LessonPage: ready state rendering", () => {
     expect(checkBtn).toBeDisabled();
     fireEvent.click(screen.getByTestId("matching-left-0"));
     fireEvent.click(screen.getByTestId("matching-right-0"));
-    useLessonStepStateMock.mockReturnValue({
-      exerciseRef: { current: null },
-      answerable: true,
-      setAnswerable: vi.fn(),
-      checked: false,
-      setChecked: vi.fn(),
-      enteredReviewed: false,
-      reviewedRaw: null,
-      enterStateRef: { current: null },
-    });
     await waitFor(() => expect(checkBtn).not.toBeDisabled());
     fireEvent.click(checkBtn);
     await waitFor(() => {
@@ -870,16 +888,18 @@ describe("LessonPage: ready state rendering", () => {
       resumeBlocked: false,
       modeLocked: false,
     });
-    useLessonStepStateMock.mockReturnValue({
-      exerciseRef: { current: null },
-      answerable: false,
-      setAnswerable: vi.fn(),
-      checked: true,
-      setChecked: vi.fn(),
-      enteredReviewed: true,
-      reviewedRaw: null,
-      enterStateRef: { current: null },
-    });
+    answerableValue = false;
+    checkedValue = true;
+    enteredReviewedValue = true;
+    // The real hook reconstructs reviewedRaw from the persisted row;
+    // the seeded mock carries the same raw answer for the locked visual.
+    reviewedRawValue = {
+      kind: "matching",
+      matches: [
+        [0, 0],
+        [1, 1],
+      ],
+    };
     renderAtPath(VALID_PATH);
     // The completed step renders its locked result, not a
     // fresh, re-answerable exercise.
@@ -949,16 +969,9 @@ describe("LessonPage: ready state rendering", () => {
       resumeBlocked: false,
       modeLocked: false,
     });
-    useLessonStepStateMock.mockReturnValue({
-      exerciseRef: { current: null },
-      answerable: false,
-      setAnswerable: vi.fn(),
-      checked: true,
-      setChecked: vi.fn(),
-      enteredReviewed: true,
-      reviewedRaw: null,
-      enterStateRef: { current: null },
-    });
+    answerableValue = false;
+    checkedValue = true;
+    enteredReviewedValue = true;
     renderAtPath(VALID_PATH);
     expect(screen.getByTestId("lesson-reviewed-fallback")).toBeInTheDocument();
     expect(screen.queryByTestId("lesson-check")).toBeNull();
@@ -1270,20 +1283,11 @@ describe("LessonPage: ready state rendering", () => {
     renderAtPath(VALID_PATH);
     // The last step is an exercise, so the shared button
     // starts in the "Check" phase; once graded it advances
-    // and reads "Finish".
+    // and reads "Finish". The real-state step mock flips
+    // checked through the exercise's onChecked on submit.
     const checkBtn = await screen.findByTestId("lesson-check");
     await waitFor(() => expect(checkBtn).not.toBeDisabled());
     fireEvent.click(checkBtn);
-    useLessonStepStateMock.mockReturnValue({
-      exerciseRef: { current: null },
-      answerable: true,
-      setAnswerable: vi.fn(),
-      checked: true,
-      setChecked: vi.fn(),
-      enteredReviewed: false,
-      reviewedRaw: null,
-      enterStateRef: { current: null },
-    });
     const nextBtn = await screen.findByTestId("lesson-next");
     expect(nextBtn).toHaveTextContent(/Finish/i);
   });
@@ -1321,7 +1325,8 @@ describe("LessonPage: ready state rendering", () => {
       position: { index: 0, total: 2 },
       isSummary: false,
       tallies: { correct: 0, total: 2 },
-      goNext: vi.fn(),
+      // The real adapter maps goNext straight from useLesson.
+      goNext,
       goPrev: vi.fn(),
       recordStepAttempts: vi.fn(),
       progress: null,
@@ -1336,6 +1341,7 @@ describe("LessonPage: ready state rendering", () => {
       resumeBlocked: false,
       modeLocked: false,
     });
+    // Step 0 is theory: the footer shows Next alone (no Check phase).
     renderAtPath(VALID_PATH);
     act(() => {
       fireEvent.click(screen.getByTestId("lesson-next"));
@@ -1485,16 +1491,9 @@ describe("BUG P1: exactly one two-phase button, no internal submit", () => {
       resumeBlocked: false,
       modeLocked: false,
     });
-    useLessonStepStateMock.mockReturnValue({
-      exerciseRef: { current: null },
-      answerable: false,
-      setAnswerable: vi.fn(),
-      checked: false,
-      setChecked: vi.fn(),
-      enteredReviewed: false,
-      reviewedRaw: null,
-      enterStateRef: { current: null },
-    });
+    // The real-state step mock seeds answerable from answerableValue:
+    // before answering, the shared Check button is disabled.
+    answerableValue = false;
     renderAtPath(VALID_PATH);
   }
 
@@ -1650,6 +1649,7 @@ describe("BUG P1: exactly one two-phase button, no internal submit", () => {
       resumeBlocked: false,
       modeLocked: false,
     });
+    answerableValue = false;
     renderAtPath(VALID_PATH);
     // Phase 1 — disabled "Check"; no internal submit, no "Next".
     const checkBtn = screen.getByTestId("lesson-check");
@@ -1669,6 +1669,55 @@ describe("BUG P1: exactly one two-phase button, no internal submit", () => {
     expect(screen.queryByTestId("lesson-check")).toBeNull();
     // Still no internal submit button.
     expect(screen.queryByTestId("free-text-submit")).toBeNull();
+  });
+});
+
+describe("LessonPage: exam mode on the runner shell (slice 4, #1007 Phase 2)", () => {
+  it("exam renders ONE submit-and-advance button, forward-only, and it submits + advances", () => {
+    localStorage.setItem("adaptive-learner.lesson.default_mode", "exam");
+    const goNext = vi.fn();
+    _readyWithSource(1, LESSON.steps[1]);
+    // The adapter normalises the exam choice onto the source; the mock
+    // mirrors it (delayedFeedback + the learner's mode for the provider).
+    useLessonSourceMock.mockReturnValue({
+      status: "ready",
+      error: null,
+      title: "Greetings",
+      step: LESSON.steps[1],
+      cards: [],
+      setId: "language-fr-a1",
+      lessonId: "astrapi69/adaptive-learner-content",
+      runKey: "x#y#z",
+      position: { index: 1, total: 2 },
+      isSummary: false,
+      tallies: { correct: 0, total: 2 },
+      goNext,
+      goPrev: vi.fn(),
+      recordStepAttempts: vi.fn(),
+      progress: null,
+      lesson: LESSON,
+      lessonMode: "exam",
+      delayedFeedback: true,
+      onPause: vi.fn(),
+      onAbandon: vi.fn(),
+      onResume: vi.fn(),
+      onStartOver: vi.fn(),
+      onCompleted: vi.fn(),
+      showResumePrompt: false,
+      resumeBlocked: false,
+      modeLocked: false,
+    });
+    renderAtPath(VALID_PATH);
+    // One forward button, no Check phase and no Previous (exam is
+    // forward-only); the source's delayedFeedback drives the shell.
+    expect(screen.queryByTestId("lesson-check")).toBeNull();
+    expect(screen.queryByTestId("lesson-prev")).toBeNull();
+    const next = screen.getByTestId("lesson-next");
+    // answerableValue seeds true: the exam button is enabled.
+    fireEvent.click(next);
+    // Submit-and-advance: the exercise grades AND the run advances in
+    // one click (the per-question feedback never paints).
+    expect(goNext).toHaveBeenCalled();
   });
 });
 
@@ -1711,6 +1760,11 @@ describe("LessonPage: button icons + 'Lektion pausieren' rename", () => {
       progress: null,
       lesson: LESSON,
       lessonMode: "practice",
+      pauseDialog: {
+        isInProgress: true,
+        onOpen: () => flowControlSetExitOpen?.(true),
+        onExit: vi.fn(),
+      },
       onPause: vi.fn(),
       onAbandon: vi.fn(),
       onResume: vi.fn(),
@@ -1740,6 +1794,8 @@ describe("LessonPage: button icons + 'Lektion pausieren' rename", () => {
     _ready(0);
     renderAtPath(VALID_PATH);
     expect(screen.queryByTestId("lesson-exit-dialog")).toBeNull();
+    // The footer pause goes through the source's pauseDialog.onOpen,
+    // which the default mock wires to the flow control's real setExitOpen.
     fireEvent.click(screen.getByTestId("lesson-pause-btn"));
     expect(screen.getByTestId("lesson-exit-dialog")).toBeInTheDocument();
   });

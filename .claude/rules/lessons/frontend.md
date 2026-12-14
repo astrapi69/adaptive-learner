@@ -248,6 +248,36 @@ Cross-platform precedent: GitHub's "Squash and merge" / "Create a merge commit" 
 - The alternatives have no clear primary: use a regular dropdown.
 - The action is destructive: a split-button can fire the primary by accident. Use a confirm dialog instead.
 
+## A shared-object hook mock hides double-mounted state hooks
+
+Symptom (EXP-052 slice 4, #3169): the lesson page mounted `useLessonStepState`
+itself AND the `LessonRunner` shell mounted it again. In the app these are two
+independent state machines — the exercise flips `answerable`/`checked` on the
+page's instance, the footer reads the shell's, so the Check button never
+enables and two Enter listeners fire. The tests stayed green because
+`useLessonStepStateMock.mockReturnValue({...})` returned ONE shared object to
+both call sites: the mock made two instances look like one. The same shape hid
+a double `useLesson` (two lesson loads, two step indexes) and a double
+`useLessonFlowControl` (the footer pause opened a dialog state nobody rendered).
+
+**Rules:**
+- A state hook is mounted exactly ONCE per run. When a shell owns it, the page
+  consumes the shell's state through a render prop (`stepContent={(s) => ...}`),
+  never through a second mount. Adapters (`useLessonSource`) normalise the
+  page's hook RESULTS; they do not call the hooks again.
+- A hook mock that returns a shared object cannot detect double mounting. Mock
+  state hooks with real `useState` per call (seeded from module-level test
+  variables) so two instances diverge exactly as in the app — the divergence
+  IS the regression signal.
+- When a page moves onto a shell, diff the hook call list old vs new: every
+  hook the shell mounts must disappear from the page (wake lock, re-anchor,
+  step state, Enter), and every provider the page wrapped around content
+  (`LessonModeProvider`) must be re-established by the shell — a missing
+  provider silently falls back to the context default (practice config).
+
+Pairs with: "wired-vs-working" (lessons/core.md) — the wiring looked complete
+while the state never flowed; the mock was the wire's false continuity tester.
+
 ## Prettier: the config states the defaults, `src/` does not follow it yet (#3270)
 
 The `prettier-frontend` pre-commit hook is gone (#318). `frontend/.prettierrc` exists since #250 and has stated the Prettier defaults explicitly since #3270 (80 columns, 2 spaces, double quotes, `{ x }`). `src/` is mixed, 4-space `{x}` next to 2-space `{ x }`, so `prettier --write` rewrites a 4-space file whole. Until the #3270 reformat lands, keep a touched file's style and commit no whole-file reformat (code-hygiene.md).
