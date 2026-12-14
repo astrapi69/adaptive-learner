@@ -16,9 +16,10 @@
  *   to the destination the source supplies (``RunnerSource.backTo``: the
  *   lesson the replay came from, or a flash round's origin). Without one
  *   no back button renders: a guessed history step could leave the app.
- * - ``"set-link"`` (the lesson, slice 4): the lesson variant, which slice 4
- *   makes byte-identical to ``chrome/LessonHeader.tsx`` (position row,
- *   set link, compact title, credit). Until then only the title renders.
+ * - ``"set-link"`` (the lesson, slice 4): the lesson variant, byte-identical
+ *   to ``chrome/LessonHeader.tsx`` (position row, set link, compact title,
+ *   credit) because it RENDERS that component from the source's
+ *   ``lessonHeader`` set context. Without the context only the title shows.
  *
  * Every title, fixed or content text, breaks a long word instead of
  * widening the page (#2761, #3406): the base ``:where(h1)`` rule in
@@ -34,6 +35,7 @@ import { BookOpen } from "lucide-react";
 import { useNavigate, type NavigateFunction } from "react-router";
 
 import { useI18n } from "../../../hooks/ui/useI18n";
+import LessonHeader from "../chrome/LessonHeader";
 import type { RunnerHeaderExtraRenderer, RunnerPolicy, RunnerSource } from "./types";
 
 export interface RunnerHeaderProps {
@@ -56,7 +58,9 @@ function backActionOf(
   navigate: NavigateFunction,
   t: Translate,
 ): BackAction | null {
-  // TODO(#3169) slice 4: "set-link" becomes the LessonHeader markup.
+  // The lesson's "set-link" exit has no back button; its header is the
+  // LessonHeader variant above (this fallback only serves a source
+  // without the set context).
   if (exit === "set-link") return null;
   if (exit === "back-button") {
     if (!backTo) return null;
@@ -71,11 +75,29 @@ function backActionOf(
   };
 }
 
-/** Session header (back button, title, subtitle) or the slice-4 lesson placeholder. */
+/** Session header (back button, title, subtitle) or the lesson's own header. */
 export default function RunnerHeader({ policy, source, headerExtra }: RunnerHeaderProps) {
   const { t } = useI18n();
   const navigate = useNavigate();
   const testId = (suffix: string) => `${policy.testIdPrefix}-${suffix}`;
+
+  // The lesson (slice 4): render the existing LessonHeader from the
+  // source's set context — one component, byte-identical markup.
+  if (policy.exit === "set-link" && source.lessonHeader) {
+    const h = source.lessonHeader;
+    return (
+      <LessonHeader
+        lesson={h.lesson}
+        setTitle={h.setTitle}
+        setTitlePending={h.setTitlePending}
+        position={h.position}
+        prevHref={h.prevHref}
+        nextHref={h.nextHref}
+        setHref={h.setHref}
+      />
+    );
+  }
+
   const back = backActionOf(policy.exit, source.backTo, navigate, t);
 
   return (

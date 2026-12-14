@@ -11,5 +11,6 @@
 export { useAdaptiveSource } from "./useAdaptiveSource";
 export { useEndlessSource } from "./useEndlessSource";
 export { useErrorReplaySource, type ReplayState } from "./useErrorReplaySource";
+export { useLessonSource } from "./useLessonSource";
 export { useReviewSource } from "./useReviewSource";
 export { useShuffleSource } from "./useShuffleSource";

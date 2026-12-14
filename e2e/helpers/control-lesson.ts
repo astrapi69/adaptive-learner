@@ -113,6 +113,12 @@ export async function openLesson(page: Page, mode: "practice" | "exam"): Promise
     await expect(open).toBeVisible({timeout: 15_000});
     await open.click();
     await expect(page.getByTestId("lesson-page")).toBeVisible({timeout: 15_000});
+    // EXP-052 slice 4 (#3169): the lesson renders through the LessonRunner
+    // shell; the page testid moved from the page's own <main> onto the
+    // shell's. Pin the shell's footer and scroll anchor with it, so a
+    // regression that drops the shell (or its frame) fails here.
+    await expect(page.getByTestId("lesson-footer")).toBeVisible({timeout: 15_000});
+    await expect(page.getByTestId("lesson-step-anchor")).toHaveCount(1);
     await page.setViewportSize({width: 390, height: 844});
     // #3765 - the add-to-home-screen hint is a card on the dashboard only, so
     // it cannot cover the lesson footer; it is not dismissed by this.
