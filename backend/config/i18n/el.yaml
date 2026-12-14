@@ -2111,6 +2111,7 @@ lesson:
   contributed_by: Συνεισφορά από {name}
   page_title: "Μάθημα"
   set_label: "Σετ"
+  step: "Βήμα {current} από {total}"
   position: "Μάθημα {current} από {total}"
   nav_previous: "Προηγούμενο μάθημα"
   nav_next: "Επόμενο μάθημα"
@@ -2124,6 +2125,8 @@ lesson:
   nav:
     aria_label: "Πλοήγηση βημάτων"
   action:
+    options: "Επιλογές"
+
     prev: "Προηγούμενο"
     finish: "Ολοκλήρωση μαθήματος"
     pause: "Παύση μαθήματος"
