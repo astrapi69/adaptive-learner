@@ -1,6 +1,7 @@
 {
   "A \"flaky\" test that fails deterministically on unchanged code is stale, not flaky": "7476e60e65cba178",
   "A ratchet baseline is itself a measurement - a stale branch measures against a stale baseline": "3e90c69c66ddfdbd",
+  "A shared-object hook mock hides double-mounted state hooks": "28250a9399241614",
   "Alembic `fileConfig` silences every existing logger": "6eab9630f14e0b4d",
   "Alembic migration + fresh test DB": "c956110ac3f1a5c3",
   "An i18n string change can break a nightly-only E2E gate invisibly": "5e84aff6f2fbd10f",
