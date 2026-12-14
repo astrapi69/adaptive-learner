@@ -9,9 +9,6 @@ import {renderHook} from "@testing-library/react";
 
 import {useCompactHeader} from "./useCompactHeader";
 
-const COMPACT_BREAKPOINT_PX = 640;
-const KEYBOARD_OPEN_FRACTION = 0.6;
-
 function setViewport(width: number, screenHeight: number, vvHeight: number) {
   const vv = {
     height: vvHeight,

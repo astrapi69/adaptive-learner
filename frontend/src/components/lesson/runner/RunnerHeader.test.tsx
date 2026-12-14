@@ -124,6 +124,40 @@ describe("RunnerHeader: the other two exits (slices 3 and 4)", () => {
     expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Review session");
     expect(screen.queryByTestId("lesson-back-btn")).toBeNull();
   });
+
+  it("set-link with the set context renders the LessonHeader variant byte-identically (slice 4)", () => {
+    mount(
+      <RunnerHeader
+        policy={LESSON_POLICY}
+        source={{
+          ...SOURCE,
+          lessonHeader: {
+            lesson: {
+              id: "01-greetings",
+              title: "Greetings",
+              estimated_minutes: 10,
+              cards: [],
+              steps: [],
+            },
+            setTitle: "Français A1",
+            setTitlePending: false,
+            position: {index: 1, total: 3, previous: "00-intro.json", next: "02-numbers.json"},
+            prevHref: "/lesson/slug/fr-a1/00-intro.json",
+            nextHref: "/lesson/slug/fr-a1/02-numbers.json",
+            setHref: "/content/set/fr-a1",
+          },
+        }}
+      />,
+    );
+    // The lesson's own header: compact title, set link, position row.
+    expect(screen.getByTestId("lesson-header-title")).toHaveTextContent("Greetings");
+    expect(screen.getByTestId("lesson-header-set-link")).toHaveTextContent("Français A1");
+    expect(screen.getByTestId("lesson-header-set-link")).toHaveAttribute("href", "/content/set/fr-a1");
+    expect(screen.getByTestId("lesson-position")).toHaveTextContent("Lesson 1 of 3");
+    expect(screen.getByTestId("lesson-nav-previous")).toHaveAttribute("href", "/lesson/slug/fr-a1/00-intro.json");
+    expect(screen.getByTestId("lesson-nav-next")).toHaveAttribute("href", "/lesson/slug/fr-a1/02-numbers.json");
+    expect(screen.queryByTestId("lesson-back-btn")).toBeNull();
+  });
 });
 
 describe("RunnerHeader: compact header (#3173)", () => {
