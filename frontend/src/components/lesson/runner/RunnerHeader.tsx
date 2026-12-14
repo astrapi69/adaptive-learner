@@ -83,7 +83,7 @@ function backActionOf(
  * the runner is in compact mode; mounts ``useCompactHeader`` unconditionally
  * so the React Hooks rules stay satisfied.
  */
-export function CompactHeader({
+function CompactHeader({
   policy,
   source,
 }: {
