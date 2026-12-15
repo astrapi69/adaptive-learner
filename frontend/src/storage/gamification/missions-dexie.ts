@@ -169,10 +169,36 @@ async function assignForDay(
         created_at: now,
         updated_at: now,
     }));
-    if (rows.length > 0) {
-        await db.userMissions.bulkAdd(rows);
-    }
-    return rows;
+    return storeDayOnce(userId, today, rows);
+}
+
+/**
+ * Store ``rows`` as the day's missions unless the day already has
+ * missions, and return what the day holds afterwards.
+ *
+ * The check and the insert share one read-write transaction on
+ * ``userMissions``. IndexedDB runs read-write transactions with
+ * overlapping scope one after the other, so of two tabs that open the
+ * dashboard on a new day the first stores its missions and the second
+ * finds and returns them: the first write of a day wins (#3852).
+ */
+async function storeDayOnce(
+    userId: string,
+    today: string,
+    rows: UserMissionRow[],
+): Promise<UserMissionRow[]> {
+    const db = getDb();
+    return db.transaction("rw", db.userMissions, async () => {
+        const existing = await db.userMissions
+            .where("[user_id+assigned_date]")
+            .equals([userId, today])
+            .toArray();
+        if (existing.length > 0) return existing;
+        if (rows.length > 0) {
+            await db.userMissions.bulkAdd(rows);
+        }
+        return rows;
+    });
 }
 
 const DIFFICULTY_RANK: Record<string, number> = {
