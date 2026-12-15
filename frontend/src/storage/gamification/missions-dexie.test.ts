@@ -155,6 +155,23 @@ describe("getDailyMissionsDexie", () => {
     });
 });
 
+describe("concurrent first calls on a day (#3852)", () => {
+    // Two tabs opening the dashboard on a new day both call getDaily
+    // before either has stored anything. This pins today's behaviour:
+    // both read an empty day and both store their draw.
+    it("two concurrent first calls store the day's missions twice", async () => {
+        await Promise.all([
+            getDailyMissionsDexie(USER, {todayIso: TODAY}),
+            getDailyMissionsDexie(USER, {todayIso: TODAY}),
+        ]);
+        const stored = await getDb()
+            .userMissions.where("[user_id+assigned_date]")
+            .equals([USER, TODAY])
+            .toArray();
+        expect(stored).toHaveLength(6);
+    });
+});
+
 describe("daily missions under the visual random pin (#3824)", () => {
     // Two learners whose ids pick different missions without a pin: the
     // visual runs seed a fresh random user id each time, so this difference
