@@ -207,9 +207,11 @@ jobs:
           make sync-versions-check
           ./scripts/verify_version_pins.sh ${{ inputs.version }}
 
-      - name: Fix doc headers + version badges (the 5 gated files)
-        # Best-effort, stdlib-only; aligns README / README-de / CLAUDE.md /
-        # ROADMAP / backlog version badges + headers to the canonical version.
+      - name: Fix doc version badges (README, README-de)
+        # Best-effort, stdlib-only; aligns the README / README-de version
+        # badges and current-release lines (scripts/version_display_sites.py)
+        # to the canonical version. ROADMAP and backlog headers were dropped
+        # on 2026-12-15: STATUS.md names the newest release from GitHub.
         run: python3 scripts/verify_docs.py --fix
 
       - name: Commit the release branch (on the runner)

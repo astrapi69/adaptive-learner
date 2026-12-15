@@ -360,8 +360,8 @@ and may resurface:
   Bibliogon project — does NOT apply here. Adaptive Learner
   has no Books/Articles surface.
 - "Auto-archive backlog [x] items" — when you close a backlog
-  entry in this phase, run `make archive-task` (or
-  `make archive-task-dry` for preview) to move closed entries
+  entry in this phase, run `make archive-task` (or <!-- doc-ref-exempt: historical handover, target retired 2026-12-15 -->
+  `make archive-task-dry` for preview) to move closed entries <!-- doc-ref-exempt: historical handover, target retired 2026-12-15 -->
   to `docs/roadmap-archive/YYYY-MM.md`.
 
 ## File map (where to look)

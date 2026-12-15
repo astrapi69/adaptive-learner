@@ -19,7 +19,7 @@ instead of re-deriving the PFLICHT chain per session.
 
 On the first message of a session:
 
-1. Read docs/ROADMAP.md (current state, open items).
+1. Read `STATUS.md` (where the project stands, the plan) and, for the open issues, `BOARD.md`.
 2. Review recent changes: `git log --oneline -10`
 3. Run `make test` (establish a green baseline).
 4. Only then start on the task.
@@ -38,9 +38,9 @@ after every commit verify HEAD moved (`git log -1`).
 
 When the user says "continue", "next item", "go on" or similar:
 
-1. Read docs/ROADMAP.md, section "Next steps".
-2. Name the first open item (unchecked checkbox).
-3. Wait for confirmation, do NOT start implementing immediately.
+1. Read `BOARD.md` "Doable now" (open issues by `P` label) and `STATUS.md` "Plan".
+2. Take the first item by the working mode below: open PRs first, then the highest tier.
+3. Name the item you take in your first reply; a new direction (an item of the plan without an issue) goes to the owner first.
 
 ## Order for new features
 

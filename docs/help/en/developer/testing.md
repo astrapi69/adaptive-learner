@@ -55,11 +55,16 @@ formatting, configuration without logic, or documentation.
 
 ### A real cycle from this repository
 
-The example is the release helper `scripts/bump_roadmap_header.py`
-with its suite `backend/tests/test_bump_roadmap_header.py`. It was
+The example is the release helper `scripts/bump_roadmap_header.py` <!-- doc-ref-exempt: retired 2026-12-15, kept as a worked TDD example -->
+with its suite `backend/tests/test_bump_roadmap_header.py`. It was <!-- doc-ref-exempt: retired 2026-12-15, kept as a worked TDD example -->
 chosen because its red state is unambiguous and needs no domain
 knowledge: the module under test did not exist yet, and the decisive
 error case is a missing file.
+
+The helper and its suite were removed on 2026-12-15, when `STATUS.md`
+became the one place for the project's state and the roadmap's dated
+headers went away. The cycle below stays as it was: it shows the
+steps, which do not depend on the tool still existing.
 
 **What was to be built**, in two sentences: `docs/ROADMAP.md` and
 `docs/backlog.md` open with a dated "Current state" prose entry that

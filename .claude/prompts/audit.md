@@ -21,8 +21,8 @@ Before flagging anything, consult:
 - `.claude/rules/code-hygiene.md` (error handling architecture, API conventions)
 - `.claude/rules/lessons-learned.md` + `.claude/rules/lessons/*.md` (known pitfalls)
 - `.claude/rules/quality-checks.md` (test pyramid, coverage targets, mutation testing)
-- `docs/ROADMAP.md` (current phase, open items, BLOCKED markers)
-- `docs/backlog.md` (top priorities, "Blocked or waiting" table, recently closed)
+- `STATUS.md` (where the project stands, the plan) and `BOARD.md` (every open issue by what it waits for)
+- `status/waits.yaml` (what each open issue waits for; `waits: external` is the blocked list)
 - `docs/audits/current-coverage.md` (canonical test counts — do NOT recompute
   unless the audit is producing fresh numbers)
 
@@ -90,8 +90,8 @@ If the convention itself is stale, flag it as Outdated under section 4.
   candidates per `release-workflow.md` Step 4b) from major bumps (own session).
 - Frontend: `frontend/package.json`. Run `npm outdated`. Stability filter:
   no beta/RC/alpha; LTS over Current for Node.js.
-- BLOCKED items: cross-check against `docs/backlog.md` "Blocked or waiting"
-  table. Run `make check-blockers` if available — surfaces upstream-resolved
+- BLOCKED items: cross-check against the `waits: external` entries of
+  `status/waits.yaml`. Run `make check-blockers` if available — surfaces upstream-resolved
   blockers automatically (DEP-02 npm publish, DEP-09 vite-plugin-pwa peer-dep,
   DEP-05 paid-API gate, AR-* validation thresholds).
 - Docker: `backend/Dockerfile`, `frontend/Dockerfile`, `docker-compose.yml`,
@@ -122,10 +122,8 @@ If the convention itself is stale, flag it as Outdated under section 4.
 - README: version line (current: `backend/pyproject.toml`, propagated via
   `make sync-versions`), install one-liner, port 18001 (backend) + 15174
   (frontend dev), pluginforge pin pointer, plugin table.
-- ROADMAP: header `Last updated:` + `Latest release:`; `Current focus` paragraph
-  reflects shipped state; BLOCKED items tagged inline.
-- backlog: "Blocked or waiting" table accuracy via `make check-blockers`;
-  "Recently closed" entries cite landing commit hash.
+- STATUS.md / BOARD.md: `make status-check` reports a match with GitHub;
+  `status/plan.md` names no closed issue as open work.
 - API docs: FastAPI `/docs` + `/openapi.json` are the source of truth.
   `docs/API.md` is high-level overview only.
 - Help system: `docs/help/_meta.yaml` drives the MkDocs nav (the docs site
@@ -158,8 +156,8 @@ If the convention itself is stale, flag it as Outdated under section 4.
   `[code-hygiene.md "Error handling architecture"]`.
 - Use `[TBD]` for context that cannot be verified in the current session
   (e.g. paid-API behaviour, hardware-only smoke tests, real-user metrics).
-- For BLOCKED upstream items, copy the unblock condition from
-  `docs/backlog.md` "Blocked or waiting" verbatim — do not paraphrase.
+- For BLOCKED upstream items, copy the unblock condition from the
+  issue's `status/waits.yaml` entry verbatim — do not paraphrase.
 
 ## After the audit
 
