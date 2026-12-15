@@ -10,12 +10,22 @@ import { expect, type Page } from "@playwright/test";
  *
  * The runner shell (EXP-052, #3169) renders the Adaptive and Error Replay
  * steps under the page's testid prefix (the adaptive step moved from
- * ``adaptive-step-`` onto ``adaptive-lesson-step-`` with slice 3) and puts a
- * scroll anchor ``<prefix>-step-anchor`` BEFORE the step. The anchor shares
- * the prefix but never unmounts, so it is excluded: picked first, it would
- * turn every ``waitForStepAdvance`` into a 5s timeout.
+ * ``adaptive-step-`` onto ``adaptive-lesson-step-`` with slice 3), and since
+ * slice 4 (#4084) the main lesson viewer too. It puts a scroll anchor
+ * ``<prefix>-step-anchor`` BEFORE the step. The anchor shares the prefix but
+ * is hidden and never unmounts, so it is excluded: picked first, it would
+ * turn every ``waitForStepAdvance`` into a 5s timeout and every visibility
+ * wait into a failure.
  */
 const NOT_ANCHOR = ':not([data-testid$="-step-anchor"])';
+
+/**
+ * The main lesson viewer's step container, without the shell's scroll
+ * anchor. Use it for any ``lesson-step-`` lookup instead of the bare prefix:
+ * ``page.locator(LESSON_STEP).first()`` is the step on screen.
+ */
+export const LESSON_STEP = `[data-testid^="lesson-step-"]${NOT_ANCHOR}`;
+
 const STEP_CONTAINER_SELECTOR = ["lesson-step-", "error-replay-step-", "adaptive-lesson-step-"]
   .map((prefix) => `[data-testid^="${prefix}"]${NOT_ANCHOR}`)
   .join(", ");
