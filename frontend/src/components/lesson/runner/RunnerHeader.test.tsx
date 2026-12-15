@@ -11,7 +11,7 @@
 import "@testing-library/jest-dom/vitest";
 import {fireEvent, render, screen} from "@testing-library/react";
 import {MemoryRouter, Route, Routes} from "react-router";
-import {describe, expect, it} from "vitest";
+import {describe, expect, it, vi, beforeEach, afterEach} from "vitest";
 
 import RunnerHeader from "./RunnerHeader";
 import {ERROR_REPLAY_POLICY, LESSON_POLICY, REVIEW_POLICY} from "./policies";
@@ -157,5 +157,95 @@ describe("RunnerHeader: the other two exits (slices 3 and 4)", () => {
     expect(screen.getByTestId("lesson-nav-previous")).toHaveAttribute("href", "/lesson/slug/fr-a1/00-intro.json");
     expect(screen.getByTestId("lesson-nav-next")).toHaveAttribute("href", "/lesson/slug/fr-a1/02-numbers.json");
     expect(screen.queryByTestId("lesson-back-btn")).toBeNull();
+  });
+});
+
+describe("RunnerHeader: compact header (#3173)", () => {
+  const LESSON_SOURCE: RunnerSource = {
+    ...SOURCE,
+    title: "Greetings",
+    position: {index: 6, total: 16},
+  };
+
+  function setViewport(width: number, screenHeight: number, vvHeight: number) {
+    const vv = {
+      height: vvHeight,
+      offsetTop: 0,
+      scale: 1,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    };
+    Object.defineProperty(window, "innerWidth", {
+      writable: true,
+      configurable: true,
+      value: width,
+    });
+    Object.defineProperty(window, "screen", {
+      writable: true,
+      configurable: true,
+      value: {height: screenHeight},
+    });
+    Object.defineProperty(window, "visualViewport", {
+      writable: true,
+      configurable: true,
+      value: vv,
+    });
+    window.dispatchEvent(new Event("resize"));
+    vv.dispatchEvent(new Event("resize"));
+  }
+
+  beforeEach(() => {
+    vi.restoreAllMocks();
+    // Default: wide desktop
+    setViewport(1024, 844, 844);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("renders the full header on a wide desktop viewport", () => {
+    mount(<RunnerHeader policy={LESSON_POLICY} source={LESSON_SOURCE} />);
+    expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Greetings");
+    expect(screen.queryByTestId("lesson-compact-header")).toBeNull();
+  });
+
+  it("renders the compact header on a narrow viewport", () => {
+    setViewport(390, 844, 844);
+    mount(<RunnerHeader policy={LESSON_POLICY} source={LESSON_SOURCE} />);
+    expect(screen.getByTestId("lesson-compact-header")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", {level: 1})).toBeNull();
+    // Position + step on one line
+    expect(screen.getByTestId("lesson-compact-position")).toBeInTheDocument();
+    expect(screen.getByTestId("lesson-compact-position-label")).toHaveTextContent(
+      "Lesson 6 of 16",
+    );
+    expect(screen.getByTestId("lesson-compact-step-label")).toHaveTextContent("Step 7 of 16");
+    // Options button present
+    expect(screen.getByTestId("lesson-compact-options")).toBeInTheDocument();
+  });
+
+  it("renders the compact header when the keyboard is open", () => {
+    setViewport(1024, 844, 400); // 400/844 = 0.47 < 0.6
+    mount(<RunnerHeader policy={LESSON_POLICY} source={LESSON_SOURCE} />);
+    expect(screen.getByTestId("lesson-compact-header")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", {level: 1})).toBeNull();
+  });
+
+  it("keeps the full header when the visual viewport shrinks only slightly", () => {
+    setViewport(1024, 844, 700); // 700/844 = 0.83 > 0.6
+    mount(<RunnerHeader policy={LESSON_POLICY} source={LESSON_SOURCE} />);
+    expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Greetings");
+    expect(screen.queryByTestId("lesson-compact-header")).toBeNull();
+  });
+
+  it("compact header renders no position line when source has no position", () => {
+    setViewport(390, 844, 844);
+    const sourceNoPosition = {...LESSON_SOURCE, position: null};
+    mount(<RunnerHeader policy={LESSON_POLICY} source={sourceNoPosition} />);
+    // Falls back to full header (no position → no compact line)
+    expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Greetings");
+    expect(screen.queryByTestId("lesson-compact-header")).toBeNull();
   });
 });

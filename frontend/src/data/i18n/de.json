@@ -2265,6 +2265,7 @@
     "contributed_by": "Bereitgestellt von {name}",
     "page_title": "Lektion",
     "set_label": "Lernset",
+    "step": "Schritt {current} von {total}",
     "position": "Lektion {current} von {total}",
     "nav_previous": "Vorige Lektion",
     "nav_next": "Nächste Lektion",
@@ -2280,6 +2281,7 @@
       "aria_label": "Schritt-Navigation"
     },
     "action": {
+      "options": "Optionen",
       "prev": "Zurück",
       "finish": "Lektion abschließen",
       "pause": "Lektion pausieren",
