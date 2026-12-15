@@ -19,9 +19,9 @@ issues:
   learn-content-engine#284:
     summary: "quality check for development provenance in text learners see"
     waits: nothing
-    detail: "The pattern list is decided by a measurement across the fleet, as the issue describes; type names in titles are a separate, differently built check."
+    detail: "Measured 2026-12-15 across 10 content repositories: no development provenance left after adaptive-learner-content#258; a rule for \"(Phase\" in learner-visible text with an exemption marker is being built (option A in the issue)."
     evidence: https://github.com/astrapi69/learn-content-engine/issues/284
-    checked: 2026-11-01
+    checked: 2026-12-15
   learn-content-engine#285:
     summary: "quality rule: a maximum lesson length of 18 minutes, lifted by a per-lesson justification"
     waits: nothing
@@ -31,9 +31,9 @@ issues:
   adaptive-learner-content#258:
     summary: "step titles show a development marker and the schema term Cloze in German sets"
     waits: nothing
-    detail: "The issue lists the seven titles to fix with file and line."
-    evidence: https://github.com/astrapi69/adaptive-learner-content/issues/258
-    checked: 2026-11-01
+    detail: "The four markers and three German \"Cloze:\" prefixes are fixed in adaptive-learner-content#259 (open); the app's visual fixtures under e2e/visual/fixtures/official-content/ are refreshed from that repository after the merge."
+    evidence: https://github.com/astrapi69/adaptive-learner-content/pull/259
+    checked: 2026-12-15
   adaptive-learner#3927:
     summary: "pattern drill: a cloze with worked examples, answered by typing or word tiles"
     waits: issue
@@ -50,9 +50,9 @@ issues:
   learn-content-engine#283:
     summary: "cloze_mode tiles: blanks filled from a word bank"
     waits: nothing
-    detail: "The proposal and its rules are written in the issue; the author picks the form through cloze_mode."
-    evidence: https://github.com/astrapi69/learn-content-engine/issues/283
-    checked: 2026-10-31
+    detail: "Built in learn-content-engine#288 (open): cloze_mode tiles, schema 1.21, rules E-CLOZE-TILES-DISJOINT and W-CLOZE-TILES-NO-DISTRACTORS; the author picks the form through cloze_mode."
+    evidence: https://github.com/astrapi69/learn-content-engine/pull/288
+    checked: 2026-12-15
   adaptive-learner#3922:
     summary: "a change under scripts/ runs the tests of every script"
     waits: nothing
@@ -106,9 +106,9 @@ issues:
   adaptive-learner#3852:
     summary: "daily plan that packs lessons and reviews into the daily budget"
     waits: nothing
-    detail: "Four slices merged: the dashboard card packs lessons and reviews into the daily budget (#4052); a switch in Settings, off by default, turns the plan on, and \"Start today's unit\" opens a paused lesson first (#4066, switch pinned through the backup snapshot); the plan offers the next lesson of each started active set and leaves out deferred and finished sets (#4069); the plan's data path moved into loadDailyPlan and is tested against real Dexie and real API storage, one test per mode (#4071); a Dexie smoke spec drives the start button to the paused lesson (#4078); a setting splits the plan between new material and review, automatic or 25, 50, 75 percent new (#4079 strings, #4080). Open: missions derived from the plan, and the scope setting, whose meaning of \"per project\" waits for the maintainer (content sets have no project)."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4080
-    checked: 2026-12-11
+    detail: "Four slices merged: the dashboard card packs lessons and reviews into the daily budget (#4052); a switch in Settings, off by default, turns the plan on, and \"Start today's unit\" opens a paused lesson first (#4066, switch pinned through the backup snapshot); the plan offers the next lesson of each started active set and leaves out deferred and finished sets (#4069); the plan's data path moved into loadDailyPlan and is tested against real Dexie and real API storage, one test per mode (#4071); a Dexie smoke spec drives the start button to the paused lesson (#4078); a setting splits the plan between new material and review, automatic or 25, 50, 75 percent new (#4079 strings, #4080). Decided 2026-12-15: the scope setting is dropped (content sets belong to no project in the data model), and missions are derived from the plan by the frontend in both modes, under three conditions now in the issue body (first write per user and day wins, the server checks the handed templates, the draw applies when the client never calls). Open: building the missions part."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3852
+    checked: 2026-12-15
   adaptive-learner#3849:
     summary: "daily goal and today plan (umbrella)"
     waits: issue
@@ -199,31 +199,11 @@ issues:
     checked: 2026-10-29
   adaptive-learner#3270:
     summary: "frontend Prettier reformat and blocking check"
-    waits: issue
-    detail: "Decided by the owner: the reformat comes after slice 4 of the runner shell (#3169)."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3270
-    checked: 2026-10-29
-    blocked_by: [adaptive-learner#3169]
-  adaptive-learner#3173:
-    summary: "iPhone keyboard covers the input; compact lesson header"
-    waits: issue
-    detail: "The compact header follows slice 4 of the runner shell, as the owner set the order in #3169."
+    waits: nothing
+    detail: "The owner set the reformat after slice 4 of the runner shell; #3169 is closed (2026-12-13), so the reformat is free to start."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3169
-    checked: 2026-10-29
-    blocked_by: [adaptive-learner#3169]
+    checked: 2026-12-15
 
-  adaptive-learner#3169:
-    summary: "one runner shell for all lesson and review runs"
-    waits: nothing
-    detail: "Slices are approved and in progress; slice 1 is merged."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3169#issuecomment-5793412742
-    checked: 2026-10-29
-  adaptive-learner#3163:
-    summary: "Portuguese catalog and help mix Brazilian and European variants"
-    waits: nothing
-    detail: "Decided 2026-11-26: pt is Brazilian Portuguese; the help under docs/help/pt is aligned to the catalog."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3163#issuecomment-7200996104
-    checked: 2026-11-27
   adaptive-learner#3151:
     summary: "websockets 17, isort 9 and filelock 4 bumps"
     waits: external
@@ -249,23 +229,11 @@ issues:
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3148
     checked: 2026-10-29
 
-  learn-content-engine#282:
-    summary: "picture_choice image paths are never checked for existence"
-    waits: nothing
-    detail: "The fix (E-ASSET-MISSING in the repository validator) is written in the issue."
-    evidence: https://github.com/astrapi69/learn-content-engine/issues/282
-    checked: 2026-10-29
   learn-content-engine#281:
     summary: "manifest schema_version description makes two false claims"
     waits: nothing
     detail: "Ships with the next engine release."
     evidence: https://github.com/astrapi69/learn-content-engine/issues/281
-    checked: 2026-10-29
-  learn-content-engine#275:
-    summary: "host gate misses five fetch spellings and exits 1 on a non-directory"
-    waits: nothing
-    detail: "Each form gets a seeded failing test first."
-    evidence: https://github.com/astrapi69/learn-content-engine/issues/275
     checked: 2026-10-29
   learn-content-engine#232:
     summary: "sung and chanted lessons with audio provenance"
