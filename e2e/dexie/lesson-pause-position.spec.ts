@@ -23,7 +23,7 @@
 import {expect, test, type Page} from "@playwright/test";
 
 import {createTestUser} from "../helpers";
-import {currentStepTestId, waitForStepAdvance} from "./_step-flow";
+import {currentStepTestId, LESSON_STEP, waitForStepAdvance} from "./_step-flow";
 
 const SET_ID = "fr-a1-from-en";
 const LESSON = "01-greetings.json";
@@ -40,7 +40,7 @@ async function openFirstLesson(page: Page): Promise<void> {
     await expect(openBtn).toBeVisible({timeout: 25_000});
     await openBtn.click();
     await expect(page.getByTestId("lesson-page")).toBeVisible({timeout: 20_000});
-    await expect(page.locator('[data-testid^="lesson-step-"]').first()).toBeVisible({
+    await expect(page.locator(LESSON_STEP).first()).toBeVisible({
         timeout: 10_000,
     });
 }
