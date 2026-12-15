@@ -21,7 +21,8 @@ from sqlalchemy.orm import Session
 from app.models import ElementError, LessonProgress, UserMission, UserStreak, UserXP
 
 from .catalog import get_template
-from .generator import assign_daily_missions, validate_proposal
+from .generator import assign_daily_missions
+from .proposal import validate_proposal
 from .schema import MissionTemplate
 
 logger = logging.getLogger(__name__)

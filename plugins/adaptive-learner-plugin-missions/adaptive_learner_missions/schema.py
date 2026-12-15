@@ -49,7 +49,7 @@ class MissionProposal(BaseModel):
 
     Template ids only: progress, target, XP and the day are the server's,
     so any other field is refused (422). Whether the ids are allowed is
-    checked by ``generator.validate_proposal`` (400).
+    checked by ``proposal.validate_proposal`` (400).
 
     Example::
 

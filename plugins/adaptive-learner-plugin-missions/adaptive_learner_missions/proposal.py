@@ -1,0 +1,61 @@
+"""Checks the daily plan's proposed missions against the catalog (#3852).
+
+Kept apart from ``generator`` so the draw stays importable without the
+backend: the plugin's own test run has no ``app`` package, and only the
+service, which already depends on it, uses this module.
+"""
+
+from __future__ import annotations
+
+from app.exceptions import ValidationError
+
+from .catalog import get_template
+from .generator import MAX_MISSIONS_PER_DAY, SUPPORTED_CHECK_FUNCTIONS
+from .schema import MissionTemplate
+
+
+def validate_proposal(template_ids: list[str], *, is_weekend: bool) -> list[MissionTemplate]:
+    """Check the daily plan's proposed missions against the catalog.
+
+    The same rules the draw follows: every id is a catalog entry whose
+    ``check_function`` the progress evaluation supports, no id repeats, one
+    to three ids, and ``weekend-learner`` only on a weekend. The whole
+    proposal is refused on the first rule it breaks.
+
+    Args:
+        template_ids: The ids the client proposes for the day.
+        is_weekend: Whether the server's day is a Saturday or a Sunday.
+
+    Returns:
+        The catalog templates, in the proposed order.
+
+    Raises:
+        ValidationError: The proposal breaks a rule; nothing may be stored.
+
+    Example::
+
+        validate_proposal(["complete-1-lesson"], is_weekend=False)
+    """
+    if not 1 <= len(template_ids) <= MAX_MISSIONS_PER_DAY:
+        raise ValidationError(
+            f"A daily mission proposal takes 1 to {MAX_MISSIONS_PER_DAY} "
+            f"template ids, got {len(template_ids)}"
+        )
+    if len(set(template_ids)) != len(template_ids):
+        raise ValidationError(f"A daily mission proposal repeats a template id: {template_ids}")
+    return [_allowed_template(template_id, is_weekend=is_weekend) for template_id in template_ids]
+
+
+def _allowed_template(template_id: str, *, is_weekend: bool) -> MissionTemplate:
+    """Return the catalog template for one proposed id, or refuse it."""
+    template = get_template(template_id)
+    if template is None:
+        raise ValidationError(f"Unknown mission template: {template_id}")
+    if template.check_function not in SUPPORTED_CHECK_FUNCTIONS:
+        raise ValidationError(
+            f"Mission template {template_id} has no supported progress check "
+            f"({template.check_function})"
+        )
+    if template.id == "weekend-learner" and not is_weekend:
+        raise ValidationError("Mission template weekend-learner is only given on a weekend")
+    return template
