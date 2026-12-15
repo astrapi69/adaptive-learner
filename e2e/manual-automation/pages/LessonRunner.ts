@@ -11,6 +11,8 @@
 
 import { expect, type Locator, type Page } from "@playwright/test";
 
+import { LESSON_STEP } from "../../dexie/_step-flow";
+
 export type ExerciseKind =
   | "matching"
   | "free_text"
@@ -53,7 +55,7 @@ export class LessonRunner {
     return this.page.getByTestId(`lesson-checkpoint-${pct}`);
   }
   private get activeStep(): Locator {
-    return this.page.locator('[data-testid^="lesson-step-"]').first();
+    return this.page.locator(LESSON_STEP).first();
   }
 
   /** Detect + answer the on-screen exercise (any answer — coverage, not
