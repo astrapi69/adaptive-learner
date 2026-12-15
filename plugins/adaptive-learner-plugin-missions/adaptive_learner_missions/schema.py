@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from enum import Enum
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class MissionDifficulty(str, Enum):
@@ -42,3 +42,20 @@ class MissionTemplate(BaseModel):
     # Name of the progress predicate evaluated against existing
     # learning data (see the generator's check_progress).
     check_function: str = Field(min_length=1)
+
+
+class MissionProposal(BaseModel):
+    """The day's missions as the daily plan derived them (#3852).
+
+    Template ids only: progress, target, XP and the day are the server's,
+    so any other field is refused (422). Whether the ids are allowed is
+    checked by ``generator.validate_proposal`` (400).
+
+    Example::
+
+        MissionProposal(template_ids=["complete-1-lesson", "learn-15-minutes"])
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    template_ids: list[str]

@@ -2,13 +2,16 @@
 
 Assigns + evaluates daily missions against EXISTING data
 (LessonProgress / ElementError / UserStreak), mirroring the Dexie
-client-side path. Idempotent per day via the UNIQUE constraint on
-(user_id, template_id, assigned_date).
+client-side path. A day's missions come from the seeded draw or, with the
+daily plan on, from the plan's proposal (#3852); either way the first write
+per user and day wins (``_create_day_once``), and progress is always
+computed here, never taken from the client.
 """
 
 from __future__ import annotations
 
 import logging
+from collections.abc import Callable
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
 
@@ -18,7 +21,8 @@ from sqlalchemy.orm import Session
 from app.models import ElementError, LessonProgress, UserMission, UserStreak, UserXP
 
 from .catalog import get_template
-from .generator import assign_daily_missions
+from .generator import assign_daily_missions, validate_proposal
+from .schema import MissionTemplate
 
 logger = logging.getLogger(__name__)
 
@@ -170,25 +174,18 @@ def _to_daily(row: UserMission) -> dict[str, Any] | None:
     }
 
 
-def _assign_for_day(
+def _draw_for_day(
     db: Session,
     user_id: str,
     today: str,
     *,
     count: int,
     difficulty_mix: str,
-) -> list[UserMission]:
+) -> list[MissionTemplate]:
+    """Draw the day's templates (seeded), skipping yesterday's."""
     profile = _gather_profile(db, user_id, today)
-    yesterday = (date.fromisoformat(today) - timedelta(days=1)).isoformat()
-    y_rows = list(
-        db.scalars(
-            select(UserMission).where(
-                UserMission.user_id == user_id,
-                UserMission.assigned_date == date.fromisoformat(yesterday),
-            )
-        )
-    )
-    templates = assign_daily_missions(
+    yesterday = date.fromisoformat(today) - timedelta(days=1)
+    return assign_daily_missions(
         user_id,
         today,
         lessons_completed=profile["lessons_completed"],
@@ -196,46 +193,113 @@ def _assign_for_day(
         is_weekend=profile["is_weekend"],
         count=count,
         difficulty_mix=difficulty_mix,
-        exclude_ids=tuple(r.template_id for r in y_rows),
+        exclude_ids=tuple(r.template_id for r in _rows_for_day(db, user_id, yesterday)),
     )
+
+
+def _rows_for_day(db: Session, user_id: str, day: date) -> list[UserMission]:
+    return list(
+        db.scalars(
+            select(UserMission).where(
+                UserMission.user_id == user_id,
+                UserMission.assigned_date == day,
+            )
+        )
+    )
+
+
+def _take_write_lock(db: Session) -> None:
+    """Hold SQLite's write lock from here until the commit (#3852).
+
+    The sqlite3 driver's legacy transaction mode runs a SELECT outside any
+    transaction, so "nothing stored for the day yet, insert mine" races
+    between two requests, the two workers of the production image included:
+    the unique constraint per template does not stop two different
+    proposals. ``BEGIN IMMEDIATE`` takes the database's write lock before
+    the re-read, so a second caller waits and then reads what the first
+    stored. A connection already inside a transaction keeps it.
+    """
+    connection = db.connection()
+    if connection.dialect.name != "sqlite":
+        return
+    if getattr(connection.connection.driver_connection, "in_transaction", False):
+        return
+    connection.exec_driver_sql("BEGIN IMMEDIATE")
+
+
+def _insert_day_rows(
+    db: Session, user_id: str, day: date, templates: list[MissionTemplate]
+) -> list[UserMission]:
     rows = [
         UserMission(
             user_id=user_id,
-            template_id=t.id,
-            assigned_date=date.fromisoformat(today),
+            template_id=template.id,
+            assigned_date=day,
             progress=0,
             completed=False,
             xp_awarded=False,
         )
-        for t in templates
+        for template in templates
     ]
-    for row in rows:
-        db.add(row)
+    db.add_all(rows)
     db.flush()
     return rows
 
 
-def get_daily(
+def _create_day_once(
     db: Session,
     user_id: str,
-    *,
-    count: int = 3,
-    difficulty_mix: str = "balanced",
-    today_iso: str | None = None,
-) -> dict[str, list[dict[str, Any]]]:
-    today = today_iso or _utc_today()
-    today_date = date.fromisoformat(today)
-    rows = list(
-        db.scalars(
-            select(UserMission).where(
-                UserMission.user_id == user_id,
-                UserMission.assigned_date == today_date,
-            )
-        )
-    )
-    if not rows:
-        rows = _assign_for_day(db, user_id, today, count=count, difficulty_mix=difficulty_mix)
+    today: str,
+    choose: Callable[[], list[MissionTemplate]],
+) -> list[UserMission]:
+    """Store the day's missions unless another caller stored them first.
 
+    The first write per user and day wins (#3852): under the write lock the
+    day is read again, and only an empty day gets ``choose()``'s templates.
+    """
+    day = date.fromisoformat(today)
+    _take_write_lock(db)
+    rows = _rows_for_day(db, user_id, day)
+    if not rows:
+        rows = _insert_day_rows(db, user_id, day, choose())
+    db.commit()
+    return rows
+
+
+def _award_mission_xp(
+    db: Session, user_id: str, row: UserMission, template: MissionTemplate
+) -> None:
+    """Award a completed mission's bonus XP once (guarded by ``xp_awarded``).
+
+    The lazy import keeps the missions plugin's own environment free of a
+    hard gamification dependency; XP is supplementary, so a failure is
+    logged and the mission stays completed.
+    """
+    if not row.completed or row.xp_awarded or template.xp_reward <= 0:
+        return
+    try:
+        from adaptive_learner_gamification.xp_service import award_xp_flat
+
+        award_xp_flat(
+            db,
+            user_id=user_id,
+            amount=template.xp_reward,
+            reason=f"mission:{template.id}",
+        )
+        row.xp_awarded = True
+    except Exception as err:  # noqa: BLE001 - XP is supplementary
+        logger.warning(
+            "Failed to award mission XP for user %s template %s: %s",
+            user_id,
+            template.id,
+            err,
+        )
+
+
+def _evaluate_day(
+    db: Session, user_id: str, today: str, rows: list[UserMission]
+) -> dict[str, list[dict[str, Any]]]:
+    """Recompute progress from the learner's data and award completions."""
     stats = _gather_stats(db, user_id, today)
     newly_completed: list[dict[str, Any]] = []
     now = datetime.now(UTC)
@@ -248,37 +312,61 @@ def get_daily(
         if raw >= template.target_value and not row.completed:
             row.completed = True
             row.completed_at = now
-            dm = _to_daily(row)
-            if dm:
+            if dm := _to_daily(row):
                 newly_completed.append(dm)
-        # Award the bonus XP once per completed mission (idempotent
-        # via xp_awarded). Lazy import keeps the missions plugin's
-        # own env free of a hard gamification dependency.
-        if row.completed and not row.xp_awarded and template.xp_reward > 0:
-            try:
-                from adaptive_learner_gamification.xp_service import (
-                    award_xp_flat,
-                )
-
-                award_xp_flat(
-                    db,
-                    user_id=user_id,
-                    amount=template.xp_reward,
-                    reason=f"mission:{template.id}",
-                )
-                row.xp_awarded = True
-            except Exception as err:  # noqa: BLE001 - XP is supplementary
-                logger.warning(
-                    "Failed to award mission XP for user %s template %s: %s",
-                    user_id,
-                    template.id,
-                    err,
-                )
+        _award_mission_xp(db, user_id, row, template)
     db.commit()
 
     missions = [dm for r in rows if (dm := _to_daily(r)) is not None]
     missions.sort(key=_display_order)
     return {"missions": missions, "newly_completed": newly_completed}
+
+
+def get_daily(
+    db: Session,
+    user_id: str,
+    *,
+    count: int = 3,
+    difficulty_mix: str = "balanced",
+    today_iso: str | None = None,
+) -> dict[str, list[dict[str, Any]]]:
+    """Today's missions: the stored day, or a seeded draw on the first call."""
+    today = today_iso or _utc_today()
+    rows = _rows_for_day(db, user_id, date.fromisoformat(today))
+    if not rows:
+        rows = _create_day_once(
+            db,
+            user_id,
+            today,
+            lambda: _draw_for_day(db, user_id, today, count=count, difficulty_mix=difficulty_mix),
+        )
+    return _evaluate_day(db, user_id, today, rows)
+
+
+def get_or_create_daily(
+    db: Session,
+    user_id: str,
+    template_ids: list[str],
+    *,
+    today_iso: str | None = None,
+) -> dict[str, list[dict[str, Any]]]:
+    """Today's missions, created from the daily plan's proposal (#3852).
+
+    The first write per user and day wins: a day that already holds
+    missions, from an earlier proposal or the draw, is returned unchanged.
+    An empty day takes the proposal once ``validate_proposal`` allows it.
+    The day is the server's; ``today_iso`` exists for tests only and is not
+    reachable from the endpoint.
+
+    Raises:
+        ValidationError: The proposal breaks a catalog rule; nothing is stored.
+    """
+    today = today_iso or _utc_today()
+    rows = _rows_for_day(db, user_id, date.fromisoformat(today))
+    if not rows:
+        templates = validate_proposal(template_ids, is_weekend=_is_weekend(today))
+        rows = _create_day_once(db, user_id, today, lambda: templates)
+    return _evaluate_day(db, user_id, today, rows)
 
 
 def regenerate(

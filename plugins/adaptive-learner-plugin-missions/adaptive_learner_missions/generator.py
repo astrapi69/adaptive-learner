@@ -17,7 +17,9 @@ from __future__ import annotations
 
 import random
 
-from .catalog import load_templates
+from app.exceptions import ValidationError
+
+from .catalog import get_template, load_templates
 from .schema import MissionTemplate
 
 # Parity with frontend/src/lib/missions/checks.ts.
@@ -36,6 +38,8 @@ SUPPORTED_CHECK_FUNCTIONS: frozenset[str] = frozenset(
         "weekend_learning_today",
     }
 )
+
+MAX_MISSIONS_PER_DAY = 3
 
 _DIFFICULTY_SEQUENCES: dict[str, list[str]] = {
     "balanced": ["easy", "medium", "hard"],
@@ -65,7 +69,7 @@ def assign_daily_missions(
     difficulty_mix: str = "balanced",
     exclude_ids: tuple[str, ...] = (),
 ) -> list[MissionTemplate]:
-    count = max(1, min(3, count))
+    count = max(1, min(MAX_MISSIONS_PER_DAY, count))
     mix = difficulty_mix if difficulty_mix in _DIFFICULTY_SEQUENCES else "balanced"
     exclude = set(exclude_ids)
     rng = random.Random(f"{user_id}:{date_iso}:{mix}")
@@ -101,3 +105,50 @@ def assign_daily_missions(
             picked_ids.add(chosen.id)
 
     return picked
+
+
+def validate_proposal(template_ids: list[str], *, is_weekend: bool) -> list[MissionTemplate]:
+    """Check the daily plan's proposed missions against the catalog (#3852).
+
+    The same rules the draw follows: every id is a catalog entry whose
+    ``check_function`` the progress evaluation supports, no id repeats, one
+    to three ids, and ``weekend-learner`` only on a weekend. The whole
+    proposal is refused on the first rule it breaks.
+
+    Args:
+        template_ids: The ids the client proposes for the day.
+        is_weekend: Whether the server's day is a Saturday or a Sunday.
+
+    Returns:
+        The catalog templates, in the proposed order.
+
+    Raises:
+        ValidationError: The proposal breaks a rule; nothing may be stored.
+
+    Example::
+
+        validate_proposal(["complete-1-lesson"], is_weekend=False)
+    """
+    if not 1 <= len(template_ids) <= MAX_MISSIONS_PER_DAY:
+        raise ValidationError(
+            f"A daily mission proposal takes 1 to {MAX_MISSIONS_PER_DAY} "
+            f"template ids, got {len(template_ids)}"
+        )
+    if len(set(template_ids)) != len(template_ids):
+        raise ValidationError(f"A daily mission proposal repeats a template id: {template_ids}")
+    return [_allowed_template(template_id, is_weekend=is_weekend) for template_id in template_ids]
+
+
+def _allowed_template(template_id: str, *, is_weekend: bool) -> MissionTemplate:
+    """Return the catalog template for one proposed id, or refuse it."""
+    template = get_template(template_id)
+    if template is None:
+        raise ValidationError(f"Unknown mission template: {template_id}")
+    if template.check_function not in SUPPORTED_CHECK_FUNCTIONS:
+        raise ValidationError(
+            f"Mission template {template_id} has no supported progress check "
+            f"({template.check_function})"
+        )
+    if template.id == "weekend-learner" and not is_weekend:
+        raise ValidationError("Mission template weekend-learner is only given on a weekend")
+    return template

@@ -11,6 +11,7 @@ from app.database import get_db
 
 from . import service
 from .catalog import load_templates
+from .schema import MissionProposal
 
 router = APIRouter(prefix="/plugins/missions", tags=["missions"])
 
@@ -38,6 +39,21 @@ def get_today(
         difficulty_mix=difficulty_mix,
         today_iso=today,
     )
+
+
+@router.post("/today/{user_id}")
+def propose_today(
+    user_id: str,
+    proposal: MissionProposal,
+    db: Session = Depends(get_db),
+) -> dict[str, list[dict[str, Any]]]:
+    """Today's missions from the daily plan's proposal (#3852).
+
+    A get-or-create on the server's day: a day that already holds missions
+    is returned unchanged; an empty day takes the proposal when the catalog
+    allows it (else 400, nothing stored, and the client falls back to
+    ``GET /today``)."""
+    return service.get_or_create_daily(db, user_id, proposal.template_ids)
 
 
 @router.post("/regenerate/{user_id}")
