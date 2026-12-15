@@ -45,7 +45,6 @@ These intentionally contain a hand-typed version literal as part of the release 
 
 - `CLAUDE.md` "Version: X.Y.Z (...)" prose summary
 - `changelog/releases/vX.Y.Z.md` per-release notes
-- `docs/ROADMAP.md`, `docs/backlog.md` (may reference versions in prose)
 - `docs/journal/chat-journal-session-YYYY-MM-DD.md` release session entry
 
 ---

@@ -4,6 +4,7 @@ Adaptive learning platform implementing the six-method learning model.
 Repository: https://github.com/astrapi69/adaptive-learner
 Version: see backend/pyproject.toml (canonical source)
 Changelog: changelog/releases/vX.Y.Z.md per release
+Where the project stands: STATUS.md (generated, the one entry; every open issue: BOARD.md)
 
 ## Tech Stack
 Backend: Python 3.11+, FastAPI, SQLAlchemy 2.0, Pydantic v2, Poetry
@@ -45,14 +46,15 @@ Full reference: .claude/rules/architecture.md
 - make test-coverage: full coverage (opt-in, heavy)
 - make sync-versions: propagate backend/pyproject.toml to 19 version-bearing files
 - make sync-i18n: regenerate frontend i18n JSON from backend YAML
-- make archive-task: archive completed ROADMAP tasks to docs/roadmap-archive/
+- make status: regenerate STATUS.md and BOARD.md from GitHub and status/
 - make release-test: full release gate (includes dexie-smoke)
 - make verify-docs-discipline: docs drift verifier
 
 ## Session Start
-1. git log --oneline -10
-2. make test (establish green baseline)
-3. Read this file + relevant .claude/rules/ per task
+1. Read STATUS.md (where the project stands, the plan)
+2. git log --oneline -10
+3. make test (establish green baseline)
+4. Read this file + relevant .claude/rules/ per task
 
 ## Data Model
 SQLAlchemy models in backend/app/models/__init__.py:

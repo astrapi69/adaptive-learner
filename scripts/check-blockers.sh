@@ -2,7 +2,7 @@
 # check-blockers.sh
 #
 # Pings the upstream sources for every BLOCKED dependency / security item
-# tracked in docs/backlog.md and reports whether anything has changed.
+# listed below and reports whether anything has changed.
 #
 # Run from the repo root:
 #   make check-blockers
@@ -92,8 +92,8 @@ mark_manual "Bump available (${el_pinned:-?} -> ${el_latest}). Manual unblock = 
 # -----------------------------------------------------------------------------
 # AR-03+: validation log
 # AR-02 architecture decision is already done (Option B, see
-# docs/ROADMAP.md:140). The remaining gate is AR-01 validation entries
-# driving the AR-03+ platform-API commitment per ROADMAP:199.
+# docs/roadmap-archive/roadmap-retired-2026-12-15.md). The remaining gate is AR-01 validation entries
+# driving the AR-03+ platform-API commitment per that roadmap.
 # Not network-checkable; counts ## headings in the journal.
 # -----------------------------------------------------------------------------
 print_header "AR-03+ platform APIs (cross-posting validation log)"
@@ -128,6 +128,6 @@ fi
 printf "\n%s---%s\n" "$BLU" "$RST"
 printf "%sSummary%s: %d blocked, %d unblocked, %d manual\n" "$BLU" "$RST" "$blocked" "$unblocked" "$manual"
 if [ "$unblocked" -gt 0 ]; then
-  printf "%sAction%s: at least one upstream item moved. Update docs/backlog.md and ROADMAP.md.\n" "$GRN" "$RST"
+  printf "%sAction%s: at least one upstream item moved. Update its issue and status/waits.yaml, then make status.\n" "$GRN" "$RST"
 fi
 exit 0

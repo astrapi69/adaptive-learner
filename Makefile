@@ -30,8 +30,7 @@ ADAPTIVE_LEARNER_DEV_SECRET_FILE ?= .adaptive-learner/dev-secret.env
        check-types check-types-backend check-types-frontend check-file-sizes check-css-size css-identity-ref css-identity-check check-dead-classnames check-testid-refs audit-legacy-conflicts check-complexity check-complexity-gate check-complexity-gate-update \
        check-directory-size check-directory-size-gate \
        check-folder-size check-folder-size-update \
-       check-blockers archive-task archive-task-dry install-hooks status status-check \
-       roadmap-header-bump roadmap-header-bump-dry \
+       check-blockers install-hooks status status-check \
        sync-versions sync-versions-dry sync-versions-check \
        docs-install docs-build docs-serve sync-mkdocs-nav verify-mkdocs-nav verify-docs-external-hosts \
        ci ci-full pre-push rule-change-log rule-change-log-check verify-docs check-privacy-date verify-mermaid verify-docs-fix verify-docs-hygiene verify-docs-hygiene-raise verify-doc-refs verify-doc-refs-bank verify-gate-rule-links verify-lessons-inventory verify-check-inventory verify-normative-changes verify-rule-corpus-size verify-rule-corpus-size-raise verify-docker-context verify-image-size verify-image-size-raise check-mkdocs-orphans verify-docs-discipline docs-checklist \
@@ -477,22 +476,10 @@ stryker-quick: ## Scoped Stryker run, e.g. make stryker-quick MUTATE="src/lib/to
 	@echo "=== Frontend Mutation Testing (Stryker, scoped: $(MUTATE)) ==="
 	cd frontend && bunx stryker run --mutate "$(MUTATE)"
 
-# --- Blocker / archival ---
+# --- Blockers ---
 
-check-blockers: ## Ping upstream sources for every BLOCKED item in docs/backlog.md
+check-blockers: ## Ping upstream sources for the dependency blockers listed in scripts/check-blockers.sh
 	@bash scripts/check-blockers.sh
-
-archive-task: ## Move completed [x] tasks out of ROADMAP/backlog into docs/roadmap-archive/YYYY-MM.md (interactive)
-	@python3 scripts/archive_completed_task.py
-
-archive-task-dry: ## Same as archive-task but writes nothing (preview)
-	@python3 scripts/archive_completed_task.py --dry-run
-
-roadmap-header-bump: ## Prepend the released version to the ROADMAP/backlog dated-prose headers (release Step 11; refine the seeded summary by hand)
-	@python3 scripts/bump_roadmap_header.py
-
-roadmap-header-bump-dry: ## Same as roadmap-header-bump but writes nothing (preview)
-	@python3 scripts/bump_roadmap_header.py --dry-run
 
 # --- Git Hooks ---
 

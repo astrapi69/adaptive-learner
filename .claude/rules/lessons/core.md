@@ -191,7 +191,7 @@ settings are visible at all is architecture.md "Plugin settings visibility".
 From the V-02 incident: there was a near-implementation of a backup-compare feature (V-02) that would have been built in parallel with the already-planned Git-based backup feature. Only by cross-checking against todo-prompts.md did the conflict become visible.
 
 Rule: before implementing a larger architectural decision, check:
-- ROADMAP entries in the area
+- open issues in the area (`BOARD.md`) and the plan (`STATUS.md`, `status/plan.md`)
 - todo-prompts.md for already-planned changes
 - docs/journal/ for earlier discussed decisions
 
