@@ -150,7 +150,7 @@ Neither workflow can do it: `release.yml` cuts from develop, `release-finish.yml
 - `docs/journal/chat-journal-session-{today}.md`: version, date, main changes, the run ids of the checklist.
 - `make docs-checklist VERSION=X.Y.Z` prints the docs to-do list of the changelog's features (README, CLAUDE.md, help pages); work it off.
 - `make status`: STATUS.md names the release under "Now", and `status/waits.yaml` drops the issues the release closed; `make status-check` reports a match with GitHub.
-- `waits: external` entries in `status/waits.yaml`: does this tag trigger one? Then move its issue on.
+- `waits: external` entries in `status/waits.yaml`: does this tag trigger one? Then un-draft and merge its held PR, move its issue on and update the entry.
 - `status/plan.md`: the owner's plan; adjust it only on the owner's word.
 - `CLAUDE.md` on new endpoints or architectural changes; `lessons-learned.md` when the release taught something.
 

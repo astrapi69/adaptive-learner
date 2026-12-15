@@ -40,7 +40,7 @@ When the user says "continue", "next item", "go on" or similar:
 
 1. Read `BOARD.md` "Doable now" (open issues by `P` label) and `STATUS.md` "Plan".
 2. Take the first item by the working mode below: open PRs first, then the highest tier.
-3. Say which one you take; a new direction (an item of the plan without an issue) goes to the owner first.
+3. Name the item you take in your first reply; a new direction (an item of the plan without an issue) goes to the owner first.
 
 ## Order for new features
 
