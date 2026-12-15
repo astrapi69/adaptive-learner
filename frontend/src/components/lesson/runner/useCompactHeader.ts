@@ -19,7 +19,7 @@
 
 import {useCallback, useEffect, useState} from "react";
 
-import {appendVvLogEntry, vvDiagEnabled} from "../../lib/diagnostics/vv-log";
+import {appendVvLogEntry, vvDiagEnabled} from "../../../lib/diagnostics/vv-log";
 
 /** Below this width the header goes compact, regardless of keyboard state. */
 const COMPACT_BREAKPOINT_PX = 640;

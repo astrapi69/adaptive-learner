@@ -34,7 +34,7 @@
 import { BookOpen } from "lucide-react";
 import { useNavigate, type NavigateFunction } from "react-router";
 
-import { useCompactHeader } from "../../../hooks/ui/useCompactHeader";
+import { useCompactHeader } from "./useCompactHeader";
 import { useI18n } from "../../../hooks/ui/useI18n";
 import LessonHeader from "../chrome/LessonHeader";
 import type { RunnerHeaderExtraRenderer, RunnerPolicy, RunnerSource } from "./types";
