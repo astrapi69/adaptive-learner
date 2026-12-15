@@ -157,10 +157,10 @@ describe("getDailyMissionsDexie", () => {
 
 describe("concurrent first calls on a day (#3852)", () => {
     // Two tabs opening the dashboard on a new day both call getDaily
-    // before either has stored anything. This pins today's behaviour:
-    // both read an empty day and both store their draw.
-    it("two concurrent first calls store the day's missions twice", async () => {
-        await Promise.all([
+    // before either has stored anything. The first write of the day
+    // wins: the second caller finds and returns the first caller's rows.
+    it("two concurrent first calls store the day's missions once", async () => {
+        const [first, second] = await Promise.all([
             getDailyMissionsDexie(USER, {todayIso: TODAY}),
             getDailyMissionsDexie(USER, {todayIso: TODAY}),
         ]);
@@ -168,7 +168,10 @@ describe("concurrent first calls on a day (#3852)", () => {
             .userMissions.where("[user_id+assigned_date]")
             .equals([USER, TODAY])
             .toArray();
-        expect(stored).toHaveLength(6);
+        expect(stored).toHaveLength(3);
+        const ids = (result: typeof first) => result.missions.map((m) => m.id).sort();
+        expect(ids(second)).toEqual(ids(first));
+        expect(ids(first)).toEqual(stored.map((r) => r.id).sort());
     });
 });
 
