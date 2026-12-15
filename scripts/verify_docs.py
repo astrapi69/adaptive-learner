@@ -178,8 +178,9 @@ VERSION_TARGETS = [(rel, pattern, label, True) for rel, pattern, label in VERSIO
     # condensation: it points at backend/pyproject.toml as the canonical
     # source, so there is nothing here to compare. The test-count line
     # (checked separately below) still carries a vX.Y.Z baseline label.
-    ("docs/ROADMAP.md", r"Current state: \*\*v(\d+\.\d+\.\d+)", "ROADMAP.md header", False),
-    ("docs/backlog.md", r"State: \*\*post v(\d+\.\d+\.\d+)", "backlog.md header", False),
+    # docs/ROADMAP.md and docs/backlog.md carried a dated-prose version
+    # header here until 2026-12-15; both are pointers to STATUS.md now,
+    # which names the newest release from GitHub.
 ]
 
 
@@ -207,13 +208,11 @@ def check_version(report: Report, fix: bool) -> None:
         if fixable:
             report.fail("version", f"{label}: says v{found}, canonical is v{canonical}")
         else:
-            # Dated-prose headers (ROADMAP.md / backlog.md) carry the version
-            # inside a hand-written "Current state" narrative, so --fix must
-            # not naively rewrite them. release-workflow.md Step 11 updates
-            # these as post-release documentation, so a mismatch during the
-            # release cut is a reminder (WARN), not a release-blocking FAIL --
-            # the version is still hard-gated on the README/CLAUDE badges and
-            # the required changelog file.
+            # A non-fixable entry carries its version inside hand-written
+            # dated prose, so --fix must not naively rewrite it; a mismatch
+            # is a reminder (WARN), not a release-blocking FAIL. The version
+            # stays hard-gated on the README badges and the required
+            # changelog file. No such entry is listed at the moment.
             report.warn(
                 "version",
                 f"{label}: says v{found}, canonical is v{canonical} "
@@ -273,7 +272,7 @@ def check_feature_completeness(report: Report) -> None:
 # Today is derived from the latest changelog release date so the check
 # needs no wall-clock (keeps it deterministic in CI).
 DATE_RE = re.compile(r"\b(20\d{2})-(\d{2})-(\d{2})\b")
-STALE_SCAN = ["README.md", "README-de.md", "CLAUDE.md", "docs/ROADMAP.md", "docs/backlog.md"]
+STALE_SCAN = ["README.md", "README-de.md", "CLAUDE.md"]
 
 
 def _latest_release_month() -> tuple[int, int]:

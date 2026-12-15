@@ -58,11 +58,17 @@ Beleg), Formatierung, Konfiguration ohne Logik oder Dokumentation.
 
 ### Ein echter Zyklus aus diesem Repository
 
-Das Beispiel ist der Release-Helfer `scripts/bump_roadmap_header.py`
-mit seiner Suite `backend/tests/test_bump_roadmap_header.py`.
+Das Beispiel ist der Release-Helfer `scripts/bump_roadmap_header.py` <!-- doc-ref-exempt: retired 2026-12-15, kept as a worked TDD example -->
+mit seiner Suite `backend/tests/test_bump_roadmap_header.py`. <!-- doc-ref-exempt: retired 2026-12-15, kept as a worked TDD example -->
 Gewählt, weil sein roter Zustand eindeutig ist und keine Fachlichkeit
 voraussetzt: das getestete Modul existierte noch nicht, und der
 entscheidende Fehlerfall ist eine fehlende Datei.
+
+Helfer und Suite wurden am 2026-12-15 entfernt, als `STATUS.md` der
+eine Ort für den Stand des Projekts wurde und die datierten Kopfzeilen
+der Roadmap wegfielen. Der Zyklus unten bleibt, wie er war: er zeigt
+die Schritte, und die hängen nicht davon ab, dass es das Werkzeug noch
+gibt.
 
 **Was gebaut werden sollte**, in zwei Sätzen: `docs/ROADMAP.md` und
 `docs/backlog.md` beginnen mit einem datierten "Current state"-

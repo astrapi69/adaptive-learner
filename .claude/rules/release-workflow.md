@@ -149,9 +149,9 @@ Neither workflow can do it: `release.yml` cuts from develop, `release-finish.yml
 
 - `docs/journal/chat-journal-session-{today}.md`: version, date, main changes, the run ids of the checklist.
 - `make docs-checklist VERSION=X.Y.Z` prints the docs to-do list of the changelog's features (README, CLAUDE.md, help pages); work it off.
-- `docs/ROADMAP.md`: mark what shipped, then archive (`python3 scripts/archive_completed_task.py --id <ID>`).
-- `docs/ROADMAP.md` + `docs/backlog.md` header prose: `make roadmap-header-bump`, then refine by hand; `verify-docs-discipline` must report zero version WARNs (#2503).
-- ROADMAP "Blocked / Upstream Wait": does this tag trigger a held entry? Then un-draft, merge, archive.
+- `make status`: STATUS.md names the release under "Now", and `status/waits.yaml` drops the issues the release closed; `make status-check` reports a match with GitHub.
+- `waits: external` entries in `status/waits.yaml`: does this tag trigger one? Then un-draft and merge its held PR, move its issue on and update the entry.
+- `status/plan.md`: the owner's plan; adjust it only on the owner's word.
 - `CLAUDE.md` on new endpoints or architectural changes; `lessons-learned.md` when the release taught something.
 
 ## Final checklist
@@ -175,7 +175,7 @@ Missing items block the release. A tick for work a workflow did carries its RUN 
 - [ ] `publish-image.yml` green, RUN ID: it proves the anonymous pull, the arm64 start, the per-arch size gates and the version agreement
 - [ ] Completeness checkpoint passed; release published
 - [ ] Docs site deployed and verified
-- [ ] Journal entry, docs checklist worked off, ROADMAP marked and archived, header prose refreshed (0 version WARNs), "Blocked / Upstream Wait" read
+- [ ] Journal entry, docs checklist worked off, `make status` run and `make status-check` matching GitHub, `waits: external` entries read
 - [ ] `CLAUDE.md` updated (if needed)
 
 ## Troubleshooting

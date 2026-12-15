@@ -65,8 +65,6 @@ done < <(find "$ROOT/plugins" -path '*/adaptive_learner_*/__init__.py' -type f 2
 # and don't need automation discovery.
 KNOWN_FILES+=(
     "CLAUDE.md"
-    "docs/ROADMAP.md"
-    "docs/backlog.md"
     "docs/pyproject.toml"
     ".github/RELEASE_TEMPLATE.md"
     "scripts/sync_versions.py"
