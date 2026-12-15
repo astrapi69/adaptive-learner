@@ -6,6 +6,10 @@ Contrairement aux pages [Architecture](architecture.md) et
 page vous guide pour *réaliser* votre première correction de bogue de bout
 en bout, d'un clone tout neuf à une pull request fusionnée.
 
+L'état actuel du projet (ce qui est en cours, ce qui attend quoi, le
+plan) se trouve dans [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md).
+Lisez-le d'abord ; chaque issue ouverte figure dans [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md).
+
 ## 1. Mettre en place l'environnement de développement
 
 Prérequis : **Python 3.12** (la contrainte du backend est `~3.12`),
@@ -303,4 +307,4 @@ Détails : [Architecture](architecture.md).
 | Format du contenu des leçons | [Rédiger du contenu de leçon](authoring-content.md) |
 | i18n | [i18n](i18n.md) |
 | Déploiement | [Déploiement](deployment.md) |
-| Feuille de route | [`docs/ROADMAP.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/docs/ROADMAP.md) |
+| État du projet | [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md), [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md) |

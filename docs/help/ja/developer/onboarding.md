@@ -8,6 +8,10 @@
 ページとは異なり、このページは最初のバグ修正を、新しいクローンから
 マージされたプルリクエストまで、端から端まで*実際に行う*手順を案内します。
 
+プロジェクトの現状（進行中の作業、何が何を待っているか、計画）は
+[`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md) にあります。
+まずこれを読んでください。未解決の issue はすべて [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md) にあります。
+
 ## 1. 開発環境をセットアップする
 
 前提条件: **Python 3.12**（バックエンドの制約は`~3.12`）、
@@ -297,4 +301,4 @@ plugins/        PluginForge plugins (one package each; the
 | レッスンコンテンツの形式 | [レッスンコンテンツのオーサリング](authoring-content.md) |
 | i18n | [i18n](i18n.md) |
 | デプロイ | [デプロイ](deployment.md) |
-| ロードマップ | [`docs/ROADMAP.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/docs/ROADMAP.md) |
+| プロジェクトの現状 | [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md), [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md) |

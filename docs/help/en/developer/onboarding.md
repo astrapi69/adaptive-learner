@@ -6,6 +6,10 @@ the [Architecture](architecture.md) and [Setup](setup.md) pages
 *doing* your first bug-fix end to end - from a fresh clone to a
 merged pull request.
 
+Where the project stands right now (what is being worked on, what waits
+for whom, the plan) is in [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md).
+Read it first; every open issue is on [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md).
+
 ## 1. Set up the development environment
 
 Prerequisites: **Python 3.12** (the backend constraint is `~3.12`),
@@ -291,4 +295,4 @@ Details: [Architecture](architecture.md).
 | Lesson content format | [Authoring lesson content](authoring-content.md) |
 | i18n | [i18n](i18n.md) |
 | Deployment | [Deployment](deployment.md) |
-| Roadmap | [`docs/ROADMAP.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/docs/ROADMAP.md) |
+| Project status | [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md), [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md) |

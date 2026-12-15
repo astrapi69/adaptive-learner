@@ -7,6 +7,10 @@ explican *qué* es el sistema), esta página te guía para *hacer* tu
 primera corrección de bug de principio a fin: desde un clon recién
 hecho hasta un pull request fusionado.
 
+Dónde está el proyecto ahora mismo (en qué se trabaja, qué espera a qué,
+el plan) lo dice [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md).
+Léelo primero; cada issue abierto está en [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md).
+
 ## 1. Configurar el entorno de desarrollo
 
 Requisitos previos: **Python 3.12** (la restricción del backend es
@@ -301,4 +305,4 @@ Detalles: [Arquitectura](architecture.md).
 | Formato del contenido de lecciones | [Crear contenido de lecciones](authoring-content.md) |
 | i18n | [Internacionalización](i18n.md) |
 | Despliegue | [Despliegue](deployment.md) |
-| Hoja de ruta | [`docs/ROADMAP.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/docs/ROADMAP.md) |
+| Estado del proyecto | [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md), [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md) |
