@@ -28,7 +28,7 @@
 
 import { expect, test, type Page } from "@playwright/test";
 import { createTestUser } from "../helpers/onboarding";
-import { currentStepTestId, waitForStepAdvance } from "./_step-flow";
+import { currentStepTestId, LESSON_STEP, waitForStepAdvance } from "./_step-flow";
 
 const WIDTHS = [320, 375, 414];
 
@@ -276,7 +276,7 @@ test.describe("No horizontal scroll — real lesson content", () => {
     const seen = new Set<string>();
     for (let i = 0; i < 40; i++) {
       if (await page.getByTestId("lesson-summary").count()) break;
-      const stepType = await page.locator('[data-testid^="lesson-step-"]').first().getAttribute("data-step-type").catch(() => "?");
+      const stepType = await page.locator(LESSON_STEP).first().getAttribute("data-step-type").catch(() => "?");
       await assertNoOverflow(page, `Lesson06 step${i}(${stepType})`, VW);
 
       // Answer whatever exercise is on screen to advance.
