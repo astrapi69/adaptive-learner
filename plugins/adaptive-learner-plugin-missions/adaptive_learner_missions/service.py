@@ -22,7 +22,7 @@ from app.models import ElementError, LessonProgress, UserMission, UserStreak, Us
 
 from .catalog import get_template
 from .generator import assign_daily_missions
-from .proposal import validate_proposal
+from .proposal import validate_proposal, validate_proposal_day
 from .schema import MissionTemplate
 
 logger = logging.getLogger(__name__)
@@ -356,13 +356,15 @@ def get_or_create_daily(
     The first write per user and day wins: a day that already holds
     missions, from an earlier proposal or the draw, is returned unchanged.
     An empty day takes the proposal once ``validate_proposal`` allows it.
-    The day is the server's; ``today_iso`` exists for tests only and is not
-    reachable from the endpoint.
+    The day is the learner's, the one the dashboard also names for the draw
+    (``today_iso``), and ``validate_proposal_day`` refuses one more than a
+    day from the server's UTC day.
 
     Raises:
-        ValidationError: The proposal breaks a catalog rule; nothing is stored.
+        ValidationError: The day or the proposal breaks a rule; nothing is
+            stored.
     """
-    today = today_iso or _utc_today()
+    today = validate_proposal_day(today_iso, server_day=_utc_today())
     rows = _rows_for_day(db, user_id, date.fromisoformat(today))
     if not rows:
         templates = validate_proposal(template_ids, is_weekend=_is_weekend(today))

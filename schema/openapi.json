@@ -4100,7 +4100,7 @@
       },
       "MissionProposal": {
         "additionalProperties": false,
-        "description": "The day's missions as the daily plan derived them (#3852).\n\nTemplate ids only: progress, target, XP and the day are the server's,\nso any other field is refused (422). Whether the ids are allowed is\nchecked by ``generator.validate_proposal`` (400).\n\nExample::\n\n    MissionProposal(template_ids=[\"complete-1-lesson\", \"learn-15-minutes\"])",
+        "description": "The day's missions as the daily plan derived them (#3852).\n\nTemplate ids only: progress, target and XP are the server's, so any\nother field is refused (422). The day comes as the ``today`` query\nparameter, as for ``GET /today``. Whether the ids and the day are\nallowed is checked in ``proposal`` (400).\n\nExample::\n\n    MissionProposal(template_ids=[\"complete-1-lesson\", \"learn-15-minutes\"])",
         "properties": {
           "template_ids": {
             "items": {
@@ -11574,7 +11574,7 @@
         ]
       },
       "post": {
-        "description": "Today's missions from the daily plan's proposal (#3852).\n\nA get-or-create on the server's day: a day that already holds missions\nis returned unchanged; an empty day takes the proposal when the catalog\nallows it (else 400, nothing stored, and the client falls back to\n``GET /today``).",
+        "description": "Today's missions from the daily plan's proposal (#3852).\n\nA get-or-create on the learner's day, the ``today`` the client also\nsends to ``GET /today`` (at most one day from the server's UTC day): a\nday that already holds missions is returned unchanged; an empty day\ntakes the proposal when the catalog allows it (else 400, nothing stored,\nand the client falls back to ``GET /today``).",
         "operationId": "propose_today_api_plugins_missions_today__user_id__post",
         "parameters": [
           {
@@ -11584,6 +11584,22 @@
             "schema": {
               "title": "User Id",
               "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "today",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Today"
             }
           }
         ],

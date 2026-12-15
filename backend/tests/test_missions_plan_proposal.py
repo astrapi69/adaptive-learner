@@ -6,7 +6,9 @@ plan on, the client sends its proposal (template ids only) in place of the
 2026-12-15 in #3852:
 
 1. The first write per user and day wins; a second call returns what is
-   stored (200) and changes nothing. The day is the server's.
+   stored (200) and changes nothing. The day is the learner's, the one the
+   dashboard names for ``GET /today`` too, and the server refuses any day
+   more than one day from its own UTC day.
 2. The server checks what it is handed: catalog ids, a supported
    ``check_function``, no repeats, 1 to 3 ids, ``weekend-learner`` only on a
    weekend. Anything else is a 400 and nothing is stored.
@@ -41,7 +43,7 @@ def client():
 
 @pytest.fixture()
 def server_day(monkeypatch: pytest.MonkeyPatch):
-    """Pin the server's day; the endpoint takes no day from the client."""
+    """Pin the server's UTC day, the anchor a learner's day may differ from by one."""
 
     def pin(iso: str) -> None:
         monkeypatch.setattr(service, "_utc_today", lambda: iso)
@@ -120,13 +122,47 @@ def test_a_proposal_after_the_draw_returns_the_drawn_day(client: TestClient, ser
     assert _ids(resp.json()) == _ids(drawn.json())
 
 
-def test_the_client_cannot_name_the_day(client: TestClient, server_day) -> None:
+@pytest.mark.parametrize(
+    "today",
+    [
+        pytest.param("2026-12-15", id="one-day-behind"),
+        pytest.param(WEDNESDAY, id="the-server-day"),
+        pytest.param("2026-12-17", id="one-day-ahead"),
+    ],
+)
+def test_the_proposal_lands_on_the_learners_day(client: TestClient, server_day, today: str) -> None:
+    """The dashboard names the learner's local day for the draw too.
+
+    ``localTodayIso`` runs up to one day ahead of or behind the server's UTC
+    day (time zones span UTC-12 to UTC+14); the proposal must land on the day
+    the draw then reads, or the plan's missions never show.
+    """
     user_id = _make_user(client)
 
-    resp = _propose(client, user_id, PROPOSAL, today="2020-01-01")
+    _propose(client, user_id, PROPOSAL, today=today)
+    drawn = client.get(f"/api/plugins/missions/today/{user_id}", params={"today": today})
 
-    assert resp.status_code == 200
-    assert {r.assigned_date for r in _stored(user_id)} == {date.fromisoformat(WEDNESDAY)}
+    assert _ids(drawn.json()) == sorted(PROPOSAL)
+    assert {r.assigned_date for r in _stored(user_id)} == {date.fromisoformat(today)}
+
+
+@pytest.mark.parametrize(
+    "today",
+    [
+        pytest.param("2026-12-14", id="two-days-behind"),
+        pytest.param("2026-12-18", id="two-days-ahead"),
+        pytest.param("2020-01-01", id="years-off"),
+        pytest.param("16.12.2026", id="not-an-iso-date"),
+    ],
+)
+def test_a_day_no_learner_can_be_on_is_rejected(client: TestClient, server_day, today: str) -> None:
+    user_id = _make_user(client)
+
+    resp = _propose(client, user_id, PROPOSAL, today=today)
+
+    assert resp.status_code == 400
+    assert resp.json()["detail"]
+    assert _stored(user_id) == []
 
 
 @pytest.mark.parametrize(
@@ -157,6 +193,17 @@ def test_the_weekend_mission_is_allowed_on_a_weekend(client: TestClient, server_
     user_id = _make_user(client)
 
     resp = _propose(client, user_id, ["complete-1-lesson", "weekend-learner"])
+
+    assert resp.status_code == 200
+    assert _ids(resp.json()) == ["complete-1-lesson", "weekend-learner"]
+
+
+def test_the_weekend_rule_follows_the_learners_day(client: TestClient, server_day) -> None:
+    """Friday on the server, already Saturday where the learner is."""
+    server_day("2026-12-18")
+    user_id = _make_user(client)
+
+    resp = _propose(client, user_id, ["complete-1-lesson", "weekend-learner"], today=SATURDAY)
 
     assert resp.status_code == 200
     assert _ids(resp.json()) == ["complete-1-lesson", "weekend-learner"]

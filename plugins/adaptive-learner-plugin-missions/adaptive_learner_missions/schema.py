@@ -47,9 +47,10 @@ class MissionTemplate(BaseModel):
 class MissionProposal(BaseModel):
     """The day's missions as the daily plan derived them (#3852).
 
-    Template ids only: progress, target, XP and the day are the server's,
-    so any other field is refused (422). Whether the ids are allowed is
-    checked by ``proposal.validate_proposal`` (400).
+    Template ids only: progress, target and XP are the server's, so any
+    other field is refused (422). The day comes as the ``today`` query
+    parameter, as for ``GET /today``. Whether the ids and the day are
+    allowed is checked in ``proposal`` (400).
 
     Example::
 

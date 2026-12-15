@@ -7,11 +7,54 @@ service, which already depends on it, uses this module.
 
 from __future__ import annotations
 
+from datetime import date
+
 from app.exceptions import ValidationError
 
 from .catalog import get_template
 from .generator import MAX_MISSIONS_PER_DAY, SUPPORTED_CHECK_FUNCTIONS
 from .schema import MissionTemplate
+
+MAX_DAYS_FROM_SERVER_DAY = 1
+
+
+def validate_proposal_day(today_iso: str | None, *, server_day: str) -> str:
+    """Return the day a proposal is written to, or refuse it.
+
+    The dashboard names the learner's local day for ``GET /today`` too
+    (``localTodayIso``), so a proposal has to land on that day or the draw
+    reads another one. Time zones run from UTC-12 to UTC+14, so a learner's
+    day is never more than one day from the server's UTC day; a day further
+    off comes from a wrong or stale client and is refused.
+
+    Args:
+        today_iso: The day the client names, or ``None`` for the server's day.
+        server_day: The server's UTC day as an ISO date.
+
+    Returns:
+        The day as an ISO date (``YYYY-MM-DD``).
+
+    Raises:
+        ValidationError: The day is no ISO date or lies more than one day
+            from the server's day; nothing may be stored.
+
+    Example::
+
+        validate_proposal_day("2026-12-17", server_day="2026-12-16")
+    """
+    anchor = date.fromisoformat(server_day)
+    if today_iso is None:
+        return anchor.isoformat()
+    try:
+        day = date.fromisoformat(today_iso)
+    except ValueError as exc:
+        raise ValidationError(f"Mission day is not an ISO date: {today_iso!r}") from exc
+    if abs((day - anchor).days) > MAX_DAYS_FROM_SERVER_DAY:
+        raise ValidationError(
+            f"Mission day {day.isoformat()} lies more than {MAX_DAYS_FROM_SERVER_DAY} day "
+            f"from the server's day {anchor.isoformat()}"
+        )
+    return day.isoformat()
 
 
 def validate_proposal(template_ids: list[str], *, is_weekend: bool) -> list[MissionTemplate]:
@@ -24,7 +67,7 @@ def validate_proposal(template_ids: list[str], *, is_weekend: bool) -> list[Miss
 
     Args:
         template_ids: The ids the client proposes for the day.
-        is_weekend: Whether the server's day is a Saturday or a Sunday.
+        is_weekend: Whether the proposal's day is a Saturday or a Sunday.
 
     Returns:
         The catalog templates, in the proposed order.
