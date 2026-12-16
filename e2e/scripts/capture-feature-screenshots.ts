@@ -14,17 +14,20 @@
  * deterministically (e.g. the bundled set has no matching exercise), and the
  * test is skipped rather than committing a meaningless baseline.
  *
- * Generating / updating the baselines (maintainer, on a consistent machine —
- * font anti-aliasing differs between machines, so NOT in an ephemeral
- * CI/web container):
- *   1. ``make capture-screenshots``  (builds the dexie frontend, then
- *      ``--update-snapshots``)
- *   2. REVIEW every PNG under ``e2e/visual/features/`` before committing.
- *      NEVER ``--update-snapshots`` to silence a diff that reveals a real bug —
- *      fix the bug.
+ * Generating / updating the baselines: font anti-aliasing differs between
+ * machines, so the committed PNGs come from ONE renderer, the pinned
+ * Playwright container of ``.github/workflows/feature-screenshots.yml``
+ * (the visual baselines' environment, #2715):
+ *   1. ``gh workflow run feature-screenshots.yml --ref <branch> -f update=true``
+ *      (builds the dexie frontend, then ``--update-snapshots``)
+ *   2. Download the ``feature-screenshots`` artifact and REVIEW every PNG
+ *      before committing. NEVER ``--update-snapshots`` to silence a diff
+ *      that reveals a real bug — fix the bug.
+ * ``make capture-screenshots`` does the same locally, as a preview.
  *
  * Verifying:
- *   ``make verify-screenshots``  (pixel-compares against the committed PNGs)
+ *   the same workflow without ``-f update=true``, or locally
+ *   ``make verify-screenshots`` (pixel-compares against the committed PNGs)
  *
  * Some product features are NOT web-reachable by Playwright and are captured
  * manually (documented in ``e2e/visual/features/README.md``): the desktop

@@ -162,19 +162,22 @@ build** (no backend, the GH-Pages shape):
   Source of truth: the `FEATURES` map in
   `e2e/scripts/capture-feature-screenshots.ts`; layout + conventions in
   [`e2e/visual/features/README.md`](../../e2e/visual/features/README.md).
-  - `make capture-screenshots` — capture/update (`--update-snapshots`);
-    `make verify-screenshots` — compare.
+  - `gh workflow run feature-screenshots.yml --ref <branch> -f update=true`
+    renders them in CI (artifact `feature-screenshots`); without
+    `-f update=true` the workflow compares. `make capture-screenshots` and
+    `make verify-screenshots` do the same locally, as a preview.
 
 Baselines are always **reviewed** image by image, and **never**
 `--update-snapshots`-ed to silence a diff that reveals a real bug — fix
-the bug; regenerate only after an intended visual change. Where they are
-*rendered* differs by surface, because font anti-aliasing differs per
-machine:
+the bug; regenerate only after an intended visual change. Both kinds are
+*rendered* in CI, in the pinned Playwright container, never on a dev
+machine, because font anti-aliasing differs per machine:
 
-- **Per-feature screenshots** (`e2e/visual/features/`): captured on a
-  consistent maintainer machine via `make capture-screenshots`.
+- **Per-feature screenshots** (`e2e/visual/features/`): the
+  `feature-screenshots.yml` workflow, dispatched on the PR branch; the
+  PNGs are never committed by it — download the artifact, review, commit.
 - **Visual-regression baselines** (`e2e/visual/screenshots/`): rendered
-  **in CI**, not on any dev machine (#1532) — see the refresh flow below.
+  **in CI** (#1532) — see the refresh flow below.
 
 ### Refreshing visual-regression baselines (CI-rendered, #1532/#1662)
 
@@ -218,8 +221,9 @@ into `e2e/visual/screenshots/`, commit.
    `e2e/scripts/capture-feature-screenshots.ts`: a kebab-case
    `<feature>/<shot>` `path` and a `setup(page)` that drives the dexie build
    into the state (returning `false` to skip when unreachable).
-2. `make capture-screenshots`, review the new PNGs under
-   `e2e/visual/features/<feature>/`, commit them.
+2. `gh workflow run feature-screenshots.yml --ref <branch> -f update=true`,
+   download the `feature-screenshots` artifact, review the new PNGs and
+   commit them under `e2e/visual/features/<feature>/`.
 
 A few features are **not** web-reachable by Playwright (the desktop launcher)
 and are captured manually into the matching folder — see the features README.
@@ -227,8 +231,10 @@ and are captured manually into the matching folder — see the features README.
 ### Feature-Screenshot-Katalog
 
 - **Directory:** `e2e/visual/features/{feature-name}/`
-- **Capture:** `make capture-screenshots`
-- **Verify:** `make verify-screenshots`
+- **Capture:** `gh workflow run feature-screenshots.yml --ref <branch> -f update=true`
+  (local preview: `make capture-screenshots`)
+- **Verify:** `gh workflow run feature-screenshots.yml --ref <branch>`
+  (local: `make verify-screenshots`)
 - **Spec:** `e2e/scripts/capture-feature-screenshots.ts` (the `FEATURES` map)
 - **No CI gate** (on-demand) — but **mandatory on UI PRs** (see
   [`CONTRIBUTING.md`](../../CONTRIBUTING.md) and
