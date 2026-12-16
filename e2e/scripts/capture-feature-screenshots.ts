@@ -1339,6 +1339,26 @@ function settledSetRunner(open: (page: Page) => Promise<boolean>) {
 }
 
 /**
+ * #4098 - on a phone the runner header is the compact one, whose Options
+ * panel holds the title, the subtitle and the header extension. Open it
+ * when it is there, so a shot that is about the header (the adaptive
+ * transparency block) still shows it at 375 px, and shows the open panel
+ * with it. A no-op on desktop, where the full header renders.
+ */
+function withCompactOptionsOpen(open: (page: Page) => Promise<boolean>, testIdPrefix: string) {
+    return async (page: Page): Promise<boolean> => {
+        if (!(await open(page))) return false;
+        const toggle = page.getByTestId(`${testIdPrefix}-compact-options-toggle`);
+        if (await toggle.isVisible()) {
+            await toggle.click();
+            await expect(toggle).toHaveAttribute("aria-expanded", "true");
+            await page.waitForTimeout(200);
+        }
+        return true;
+    };
+}
+
+/**
  * Answer the open replay exercise WRONG on purpose, the way the seed got
  * it wrong in the lesson: free text and typed cloze with a nonsense word,
  * matching with its first two pairs swapped (the rest by index, the mixed
@@ -2253,7 +2273,7 @@ const FEATURES: FeatureShot[] = [
     },
     {
         path: "adaptive-lesson/transparenz",
-        setup: settledSetRunner(gotoAdaptiveExercise),
+        setup: withCompactOptionsOpen(settledSetRunner(gotoAdaptiveExercise), "adaptive-lesson"),
         pinTo: "adaptive-lesson-page",
     },
     {path: "error-replay/zusammenfassung", setup: gotoErrorReplaySummary, pinTo: "error-replay-summary"},

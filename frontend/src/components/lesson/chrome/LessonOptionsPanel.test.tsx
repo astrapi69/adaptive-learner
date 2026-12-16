@@ -91,4 +91,42 @@ describe("LessonOptionsPanel", () => {
     expect(body.id).toBeTruthy();
     expect(toggle).toHaveAttribute("aria-controls", body.id);
   });
+
+  // #4098: the runner's compact header reuses the panel under its own
+  // testid prefix, with its back button on the trigger's line.
+  it("names its parts after a given testid base", () => {
+    render(
+      <LessonOptionsPanel summary="" testIdBase="review-compact-options">
+        <span />
+      </LessonOptionsPanel>,
+    );
+    expect(screen.getByTestId("review-compact-options-panel")).toBeInTheDocument();
+    expect(screen.getByTestId("review-compact-options-toggle")).toBeInTheDocument();
+    expect(screen.getByTestId("review-compact-options-body")).toBeInTheDocument();
+    expect(screen.queryByTestId("lesson-options-panel")).toBeNull();
+  });
+
+  it("puts a leading node on the trigger's line, outside the collapsible body", () => {
+    render(
+      <LessonOptionsPanel summary="" leading={<button data-testid="lead">Back</button>}>
+        <span data-testid="child" />
+      </LessonOptionsPanel>,
+    );
+    expect(screen.getByTestId("lead")).toBeVisible();
+    expect(screen.getByTestId("lead").parentElement).toBe(
+      screen.getByTestId("lesson-options-toggle").parentElement,
+    );
+    expect(screen.getByTestId("lesson-options-body")).not.toContainElement(
+      screen.getByTestId("lead"),
+    );
+  });
+
+  it("edge: an empty summary adds no separator to the trigger", () => {
+    render(
+      <LessonOptionsPanel summary="">
+        <span />
+      </LessonOptionsPanel>,
+    );
+    expect(screen.getByTestId("lesson-options-toggle")).not.toHaveTextContent("·");
+  });
 });

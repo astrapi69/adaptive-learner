@@ -453,6 +453,17 @@
 | TC-0894 | NEU: die Seite direkt aufrufen (Adresse neu laden, ohne Aufgaben): Titel „Fehler wiederholen", „Nichts zu wiederholen - ...", Knopf „Zurück zum Dashboard" (bisher „Inhalts-Browser öffnen") | | | |
 | TC-0895 | Beides im Browser-Modus (ohne Server) UND im Server-Modus prüfen | | | |
 
+### TS-0144 Kompakter Kopf der Runner-Hülle am Telefon (#3173, #4098)
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
+|----|---------|---------------------|----|-----|
+| TC-1032 | Am Telefon (oder Browserfenster schmaler als 640 px) eine Wiederholungssitzung öffnen | Der Kopf ist eine Zeile: „Zurück zum Dashboard" links, „Optionen" rechts. Kein „Lektion 0 von N", keine Schrittangabe im Kopf; die Schrittzahl steht nur im Fortschrittsbalken darunter („Schritt 1 von N") | | | |
+| TC-1033 | „Optionen" antippen, dann noch einmal | Das Panel klappt auf und zeigt den Titel der Sitzung und den Untertitel, der die Elemente zählt; beim zweiten Tippen klappt es wieder zu. Der Pfeil am Knopf zeigt den Zustand | | | |
+| TC-1034 | Adaptive Lektion am Telefon öffnen, „Optionen" antippen | Im Panel steht der Transparenzblock (warum diese Elemente gewählt wurden); eingeklappt ist er nicht zu sehen | | | |
+| TC-1035 | Fehler wiederholen am Telefon öffnen, eine Textaufgabe antippen, so dass die Tastatur aufgeht | Links „Zurück zur Lektion", rechts „Optionen" mit dem Titel „Fehler wiederholen: <Lektion>"; mit offener Tastatur bleibt der Kopf einzeilig, das Eingabefeld bleibt sichtbar | | | |
+| TC-1036 | Dieselben Seiten am Desktop (breiter als 640 px) | Der volle Kopf wie bisher: Zurück-Knopf, Titel als Überschrift, Untertitel, bei der adaptiven Lektion der Transparenzblock; kein „Optionen" im Kopf | | | |
+| TC-1037 | Mit VoiceOver am Telefon die Überschriften der Seite durchgehen, „Optionen" zu und auf | Die Seite hat eine Überschrift mit dem Titel, auch bei zugeklapptem Panel; aufgeklappt wird der Titel nicht ein zweites Mal vorgelesen | | | |
+
 ### Session A: iPhone (iOS PWA/Standalone)
 
 > Voraussetzung: #2050 gemerged, aktueller develop-Stand deployed (bzw. Preview).

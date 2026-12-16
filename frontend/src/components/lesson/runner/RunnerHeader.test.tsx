@@ -215,22 +215,18 @@ describe("RunnerHeader: compact header (#3173)", () => {
     setViewport(390, 844, 844);
     mount(<RunnerHeader policy={LESSON_POLICY} source={LESSON_SOURCE} />);
     expect(screen.getByTestId("lesson-compact-header")).toBeInTheDocument();
-    expect(screen.queryByRole("heading", {level: 1})).toBeNull();
-    // Position + step on one line
-    expect(screen.getByTestId("lesson-compact-position")).toBeInTheDocument();
-    expect(screen.getByTestId("lesson-compact-position-label")).toHaveTextContent(
-      "Lesson 6 of 16",
+    expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Greetings");
+    expect(screen.getByTestId("lesson-compact-options-toggle")).toHaveAttribute(
+      "aria-expanded",
+      "false",
     );
-    expect(screen.getByTestId("lesson-compact-step-label")).toHaveTextContent("Step 7 of 16");
-    // Options button present
-    expect(screen.getByTestId("lesson-compact-options")).toBeInTheDocument();
   });
 
   it("renders the compact header when the keyboard is open", () => {
     setViewport(1024, 844, 400); // 400/844 = 0.47 < 0.6
     mount(<RunnerHeader policy={LESSON_POLICY} source={LESSON_SOURCE} />);
     expect(screen.getByTestId("lesson-compact-header")).toBeInTheDocument();
-    expect(screen.queryByRole("heading", {level: 1})).toBeNull();
+    expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Greetings");
   });
 
   it("keeps the full header when the visual viewport shrinks only slightly", () => {
@@ -247,5 +243,58 @@ describe("RunnerHeader: compact header (#3173)", () => {
     // Falls back to full header (no position → no compact line)
     expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Greetings");
     expect(screen.queryByTestId("lesson-compact-header")).toBeNull();
+  });
+
+  // #4098: the Options disclosure holds what left the line.
+  describe("the Options disclosure (#4098)", () => {
+    const extra = (source: RunnerSource) => <p data-testid="extra">{source.title}!</p>;
+
+    it("opens the title, the subtitle and the header extension", () => {
+      setViewport(390, 844, 844);
+      mount(<RunnerHeader policy={REVIEW_POLICY} source={SOURCE} headerExtra={extra} />);
+      const toggle = screen.getByTestId("review-compact-options-toggle");
+      expect(toggle).toHaveAttribute("aria-expanded", "false");
+      expect(screen.getByTestId("review-subtitle")).not.toBeVisible();
+      expect(screen.getByTestId("extra")).not.toBeVisible();
+      fireEvent.click(toggle);
+      expect(toggle).toHaveAttribute("aria-expanded", "true");
+      expect(screen.getByTestId("review-compact-title")).toBeVisible();
+      expect(screen.getByTestId("review-compact-title")).toHaveTextContent("Review session");
+      expect(screen.getByTestId("review-subtitle")).toBeVisible();
+      expect(screen.getByTestId("review-subtitle")).toHaveTextContent("Reviewing 3 elements");
+      expect(screen.getByTestId("extra")).toBeVisible();
+    });
+
+    it("keeps the title as the page heading and reads it once", () => {
+      setViewport(390, 844, 844);
+      mount(<RunnerHeader policy={REVIEW_POLICY} source={SOURCE} headerExtra={extra} />);
+      expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Review session");
+      expect(screen.getByTestId("review-compact-title")).toHaveAttribute("aria-hidden", "true");
+    });
+
+    it("repeats no position: no lesson label and no step in the line", () => {
+      setViewport(390, 844, 844);
+      mount(<RunnerHeader policy={REVIEW_POLICY} source={SOURCE} />);
+      expect(screen.queryByTestId("review-compact-position-label")).toBeNull();
+      expect(screen.queryByTestId("review-compact-step-label")).toBeNull();
+      expect(screen.queryByText(/Lesson \d+ of/)).toBeNull();
+      expect(screen.queryByText(/Step \d+ of/)).toBeNull();
+    });
+
+    it("keeps the back button on the line, outside the disclosure", () => {
+      setViewport(390, 844, 844);
+      mount(<RunnerHeader policy={REVIEW_POLICY} source={SOURCE} />);
+      const back = screen.getByTestId("review-back-btn");
+      expect(back).toBeVisible();
+      expect(screen.getByTestId("review-compact-options-body")).not.toContainElement(back);
+      fireEvent.click(back);
+      expect(screen.getByTestId("dashboard-stub")).toBeInTheDocument();
+    });
+
+    it("edge: no subtitle element when the source carries none", () => {
+      setViewport(390, 844, 844);
+      mount(<RunnerHeader policy={REVIEW_POLICY} source={{...SOURCE, subtitle: undefined}} />);
+      expect(screen.queryByTestId("review-subtitle")).toBeNull();
+    });
   });
 });
