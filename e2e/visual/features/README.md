@@ -124,20 +124,28 @@ Baseline zu committen.
 | Create-Lesson - Entwurfs-Hinweis "Entwurf gefunden" mit "Neu starten" und "Fortsetzen" über einem gespeicherten Autosave-Entwurf; jeder andere Creator-Shot wählt "Neu starten" (#3227) | `create-lesson/entwurf-hinweis.png` | `create-lesson/entwurf-hinweis.mobile.png` | #3227 |
 | Erklärung im Inline-Editor - Markdown-Feld mit eingefügter Vorlage und Zeichenzähler; der Knopf "Vorlage einfügen" erscheint nur bei leerem Feld (#2992) | `exercise-explanation/editor-feld.png` | `exercise-explanation/editor-feld.mobile.png` | v2.15.0+ |
 
-> Die PNGs werden on-demand erzeugt (`make capture-screenshots`) und auf einer
-> konsistenten Maschine geprueft — bis dahin tragen die Ordner eine `.gitkeep`.
-> Beim Hinzufuegen eines Features hier eine Zeile ergaenzen.
+> Die PNGs werden on-demand im Workflow `feature-screenshots.yml` erzeugt und
+> vor dem Commit geprüft — bis dahin tragen die Ordner eine `.gitkeep`.
+> Beim Hinzufügen eines Features hier eine Zeile ergänzen.
 
 ## Screenshots aktualisieren
 
 ```bash
-make capture-screenshots
+gh workflow run feature-screenshots.yml --ref <branch> -f update=changed
+gh run download <run-id> --name feature-screenshots --dir e2e/visual/features
+git status e2e/visual/features
 ```
 
-Erzeugt/aktualisiert die PNGs (`--update-snapshots`). Danach **jedes** geaenderte
-PNG pruefen, dann `git add e2e/visual/features/` und committen. Generierung +
-Review laufen auf einer konsistenten Maschine — Font-Anti-Aliasing
-unterscheidet sich pro Maschine, daher NICHT im fluechtigen CI/Web-Container.
+Der Workflow rendert die PNGs im festgelegten Playwright-Container, in dem
+auch die Visual-Baselines entstehen (#2715): Font-Anti-Aliasing
+unterscheidet sich pro Maschine, darum werden sie in diesem einen Renderer
+erzeugt. `update=changed` schreibt fehlende und abweichende Shots,
+`update=all` rendert jeden Shot neu. Das Artefakt enthält alle PNGs, auch
+unveränderte; `git status` nach dem Download zeigt, welche sich bewegt
+haben. Er committet nichts (#1532): **jedes** geänderte PNG prüfen, nur die
+gewollten committen. Ohne `-f update` vergleicht er nur; der Vergleich
+schlägt fehl, solange eine Zeile mit `shot-pending` ihr PNG noch nicht hat.
+`make capture-screenshots` rendert dasselbe lokal, als Vorschau.
 
 ## Screenshots pruefen (Visual Regression)
 
