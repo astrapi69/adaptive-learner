@@ -21,6 +21,12 @@
  *   credit) because it RENDERS that component from the source's
  *   ``lessonHeader`` set context. Without the context only the title shows.
  *
+ * Below 640 px or with the keyboard open (``useCompactHeader``), the
+ * session and back-button variants of an indexed run collapse into the
+ * compact header (#3173, #4098): the back button and an Options
+ * disclosure on one line, the title, the subtitle and the header extension
+ * inside the disclosure.
+ *
  * Every title, fixed or content text, breaks a long word instead of
  * widening the page (#2761, #3406): the base ``:where(h1)`` rule in
  * ``legacy/01-base.css`` hyphenates at a syllable and falls back to
@@ -37,6 +43,7 @@ import { useNavigate, type NavigateFunction } from "react-router";
 import { useCompactHeader } from "./useCompactHeader";
 import { useI18n } from "../../../hooks/ui/useI18n";
 import LessonHeader from "../chrome/LessonHeader";
+import LessonOptionsPanel from "../chrome/LessonOptionsPanel";
 import type { RunnerHeaderExtraRenderer, RunnerPolicy, RunnerSource } from "./types";
 
 export interface RunnerHeaderProps {
@@ -76,72 +83,64 @@ function backActionOf(
   };
 }
 
-/** Compact single-line header for narrow viewports or open keyboard (#3173).
- *
- * Shows position + step on one line plus an Options button. The full header
- * (set link, title, credit) moves into the options panel. Called only when
- * the runner is in compact mode; mounts ``useCompactHeader`` unconditionally
- * so the React Hooks rules stay satisfied.
- */
-function CompactHeader({
-  policy,
-  source,
-}: {
-  policy: Pick<RunnerPolicy, "testIdPrefix" | "exit">;
-  source: RunnerSource;
-}) {
-  const {t} = useI18n();
-  const navigate = useNavigate();
-  const testId = (suffix: string) => `${policy.testIdPrefix}-${suffix}`;
-  const {isCompact} = useCompactHeader();
-  const back = backActionOf(policy.exit, source.backTo, navigate, t);
-
-  // isCompact is always true here (the caller guards on it); keep the check
-  // defensive so the component never renders the full header by mistake.
-  if (!isCompact || !source.position) return null;
-
+/** The exit's back button under ``{prefix}-back-btn``, in both header forms. */
+function BackButton({ back, testId }: { back: BackAction; testId: string }) {
   return (
-    <header
-      className="lesson-header lesson-header--compact"
-      data-testid={testId("compact-header")}
+    <button
+      type="button"
+      className="lesson-back-btn"
+      onClick={back.onBack}
+      data-testid={testId}
+      aria-label={back.label}
     >
-      {back && (
-        <button
-          type="button"
-          className="lesson-back-btn"
-          onClick={back.onBack}
-          data-testid={testId("back-btn")}
-          aria-label={back.label}
+      <BookOpen size={16} aria-hidden="true" />
+      {back.label}
+    </button>
+  );
+}
+
+interface CompactHeaderProps {
+  testId: (suffix: string) => string;
+  source: RunnerSource;
+  back: BackAction | null;
+  headerExtra?: RunnerHeaderExtraRenderer;
+}
+
+/**
+ * The compact header for a narrow viewport or an open keyboard (#3173,
+ * #4098): one line with the back button and the Options disclosure, whose
+ * body holds what left the line (the title, the subtitle under
+ * ``{prefix}-subtitle``, the header extension). The step stays in the
+ * progress row right below, so the line repeats no position. The ``<h1>``
+ * stays in the DOM, visually hidden, so the page keeps its heading for
+ * screen readers; the title in the panel is hidden from them instead of
+ * being read twice. The disclosure is ``LessonOptionsPanel`` (#1625), the
+ * one the lesson already uses, under the runner's testid prefix.
+ */
+function CompactHeader({ testId, source, back, headerExtra }: CompactHeaderProps) {
+  return (
+    <header className="lesson-header lesson-header--compact" data-testid={testId("compact-header")}>
+      <h1 className="sr-only">{source.title}</h1>
+      <LessonOptionsPanel
+        summary=""
+        className="px-0"
+        testIdBase={testId("compact-options")}
+        leading={back ? <BackButton back={back} testId={testId("back-btn")} /> : undefined}
+      >
+        <p
+          aria-hidden="true"
+          className="font-semibold text-fg-primary"
+          data-testid={testId("compact-title")}
         >
-          <BookOpen size={16} aria-hidden="true" />
-          {back.label}
-        </button>
-      )}
-      {/* Single line: "Lektion 1 of 16 · Schritt 7 of 8" */}
-      <div
-        className="flex items-center justify-between gap-2 px-3 py-1.5 text-sm text-fg-muted"
-        data-testid={testId("compact-position")}
-      >
-        <span data-testid={testId("compact-position-label")}>
-          {t("lesson.position", "Lesson {current} of {total}")
-            .replace("{current}", String(source.position.index))
-            .replace("{total}", String(source.position.total))}
-        </span>
-        <span data-testid={testId("compact-step-label")}>
-          {t("lesson.step", "Step {current} of {total}")
-            .replace("{current}", String(source.position.index + 1))
-            .replace("{total}", String(source.position.total))}
-          </span>
-        </div>
-      <button
-        type="button"
-        className="lesson-options-btn"
-        data-testid={testId("compact-options")}
-        aria-label={t("lesson.action.options", "Options")}
-        title={t("lesson.action.options", "Options")}
-      >
-        <span className="sr-only">{t("lesson.action.options", "Options")}</span>
-      </button>
+          {source.title}
+        </p>
+        {source.subtitle && (
+          <p className="lesson-description" data-testid={testId("subtitle")}>
+            {source.subtitle}
+          </p>
+        )}
+        {headerExtra?.(source)}
+      </LessonOptionsPanel>
     </header>
   );
 }
@@ -173,27 +172,16 @@ export default function RunnerHeader({ policy, source, headerExtra }: RunnerHead
     );
   }
 
-  // On narrow viewports or with the keyboard open the header collapses to a
-  // single line: position + step, with the set link and lesson title moving
-  // into the options panel (#3173). The full header stays on desktop.
+  // On narrow viewports or with the keyboard open the header collapses to
+  // one line (#3173, #4098). The full header stays on desktop, and the
+  // Endless stream (no position) keeps it everywhere.
   if (isCompact && source.position) {
-    return <CompactHeader policy={policy} source={source} />;
+    return <CompactHeader testId={testId} source={source} back={back} headerExtra={headerExtra} />;
   }
 
   return (
     <header className="lesson-header">
-      {back && (
-        <button
-          type="button"
-          className="lesson-back-btn"
-          onClick={back.onBack}
-          data-testid={testId("back-btn")}
-          aria-label={back.label}
-        >
-          <BookOpen size={16} aria-hidden="true" />
-          {back.label}
-        </button>
-      )}
+      {back && <BackButton back={back} testId={testId("back-btn")} />}
       <h1>{source.title}</h1>
       {source.subtitle && (
         <p className="lesson-description" data-testid={testId("subtitle")}>

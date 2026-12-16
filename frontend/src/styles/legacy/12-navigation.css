@@ -497,22 +497,6 @@
   color: var(--fg);
 }
 
-.lesson-options-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: none;
-  color: var(--fg-muted);
-  font-size: 0.875rem;
-  cursor: pointer;
-  padding: 4px 0;
-}
-
-.lesson-options-btn:hover {
-  color: var(--fg);
-}
-
 .lesson-description {
   color: var(--fg-muted);
   margin: var(--space-2) 0 0 0;
