@@ -2265,7 +2265,6 @@
     "contributed_by": "{name} द्वारा योगदान",
     "page_title": "पाठ",
     "set_label": "सेट",
-    "step": "चरण {current} / {total}",
     "position": "पाठ {current} / {total}",
     "nav_previous": "पिछला पाठ",
     "nav_next": "अगला पाठ",
@@ -2281,7 +2280,6 @@
       "aria_label": "चरण नेविगेशन"
     },
     "action": {
-      "options": "विकल्प",
       "prev": "पिछला",
       "finish": "पाठ समाप्त करें",
       "pause": "पाठ रोकें",

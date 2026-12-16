@@ -2121,7 +2121,6 @@ lesson:
   page_title: "Lesson"
   set_label: "Set"
   position: "Lesson {current} of {total}"
-  step: "Step {current} of {total}"
   nav_previous: "Previous lesson"
   nav_next: "Next lesson"
   nav_set_overview: "All lessons of this set"
@@ -2135,7 +2134,6 @@ lesson:
     aria_label: "Step navigation"
   action:
     prev: "Previous"
-    options: "Options"
     finish: "Finish lesson"
     pause: "Pause lesson"
     open_browser: "Open content browser"

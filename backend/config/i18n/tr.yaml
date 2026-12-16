@@ -2109,7 +2109,6 @@ lesson:
   contributed_by: '{name} tarafından katkıda bulunuldu'
   page_title: "Ders"
   set_label: "Set"
-  step: "Adım {current} / {total}"
   position: "Ders {current} / {total}"
   nav_previous: "Önceki ders"
   nav_next: "Sonraki ders"
@@ -2123,7 +2122,6 @@ lesson:
   nav:
     aria_label: "Adım gezintisi"
   action:
-    options: "Seçenekler"
 
     prev: "Önceki"
     finish: "Dersi bitir"

@@ -2111,7 +2111,6 @@ lesson:
   contributed_by: Contribuido por {name}
   page_title: "Lección"
   set_label: "Curso"
-  step: "Paso {current} de {total}"
   position: "Lección {current} de {total}"
   nav_previous: "Lección anterior"
   nav_next: "Lección siguiente"
@@ -2125,7 +2124,6 @@ lesson:
   nav:
     aria_label: "Navegación de pasos"
   action:
-    options: "Opciones"
 
     prev: "Anterior"
     finish: "Terminar lección"
