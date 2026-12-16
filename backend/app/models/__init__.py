@@ -1864,12 +1864,12 @@ class UserMission(Base):
     """A daily mission assigned to a user (EXP-010 / Phase 56).
 
     The mission CATALOG (``MissionTemplate``) is static config
-    loaded from ``config/plugins/missions.yaml`` - only the
+    loaded from the missions plugin's ``templates.yaml`` - only the
     per-user, per-day assignment + progress lives here, the one
     new tracking table the feature adds. ``template_id`` references
     a catalog entry by its string id; ``assigned_date`` is the day
-    the mission was handed out (deterministic assignment seeded by
-    ``user_id`` + date). ``xp_awarded`` guards against
+    the mission was handed out (the draw seeded by ``user_id`` + date,
+    or the daily plan's proposal, #3852; the first write per day wins). ``xp_awarded`` guards against
     double-awarding the completion bonus.
     """
 
