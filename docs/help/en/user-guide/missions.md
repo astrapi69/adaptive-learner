@@ -17,6 +17,13 @@ Tomorrow simply brings a fresh set.
 - They are **deterministic**: the same day shows you the same
   missions across your devices, and the same mission is never
   given two days in a row.
+- With the **daily plan** on (**Settings > Learning > Motivation
+  and routine**, "Daily plan on the dashboard"), a new day's
+  missions follow the plan instead: complete the lessons planned
+  for today, review the planned elements, and learn your daily
+  goal when it is 15 or 30 minutes. These missions can come back
+  the next day. Once a day has its missions, they stay for that
+  day.
 - Progress updates automatically from what you already do -
   finishing lessons, reviewing elements, mastering words. When a
   mission completes you earn its bonus **XP**.

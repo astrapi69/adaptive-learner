@@ -70,6 +70,10 @@
 | TC-1025 | Schalter aus: unter dem Schalter keine Auswahl „Neuer Stoff im Plan"; Schalter an | Die Auswahl „Neuer Stoff im Plan" erscheint mit „Automatisch: kürzeste Einheiten zuerst" vorgewählt und den Stufen 25 %, 50 %, 75 % | | |
 | TC-1026 | Tagesziel 10 Minuten, viele fällige Wiederholungen und eine angefangene Lektion von etwa 5 Minuten; Auswahl erst „Automatisch", dann „50 % neuer Stoff", jeweils zum Dashboard | Bei „Automatisch" füllen die Wiederholungen den Plan und die Lektion steht unter „Passt heute nicht"; bei 50 % steht die Lektion im Plan neben weniger Wiederholungen | | |
 | TC-1027 | „75 % neuer Stoff" wählen, Backup exportieren, Browserdaten löschen, Backup importieren | Die Auswahl steht wieder auf 75 % | | |
+| TC-1028 | Tagesplan an, Tagesziel 15 Minuten, eine angefangene Lektion von etwa 5 Minuten; an einem neuen Tag zuerst das Dashboard öffnen | Die Tagesmissionen folgen dem Plan: „Eine Lektion abschließen" und „15 Minuten lernen" - in beiden Speicher-Modi | | |
+| TC-1029 | Wie im vorigen Schritt, aber unter Tägliche Missionen die Anzahl auf 1 | Nur „Eine Lektion abschließen" | | |
+| TC-1030 | Tagesplan aus, an einem neuen Tag das Dashboard öffnen | Die Missionen werden wie bisher ausgelost; der Plan spielt keine Rolle | | |
+| TC-1031 | Tagesplan aus, Dashboard öffnen (die Missionen des Tages stehen), dann Tagesplan einschalten und zum Dashboard | Die Missionen des Tages bleiben unverändert; erst am nächsten Tag folgen sie dem Plan | | |
 
 ### TS-0042 Daten-Tab: Bereichsleiste + Deep-Link (#3122)
 

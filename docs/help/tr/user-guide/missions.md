@@ -20,6 +20,13 @@ olmadan da tamamen aynı şekilde çalışır ve bir günü kaçırmak için
 - **Deterministiktir**: aynı gün cihazlarınız genelinde size
   aynı görevleri gösterir ve aynı görev arka arkaya iki kez
   verilmez.
+- **Günlük plan** açıkken (**Ayarlar > Öğrenme > Motivasyon ve
+  rutin**, "Panoda günlük plan"), yeni bir günün görevleri bunun
+  yerine planı izler: bugün için planlanan dersleri tamamlamak,
+  planlanan öğeleri tekrar etmek ve günlük hedefiniz 15 veya 30
+  dakika olduğunda bu süre kadar öğrenmek. Bu görevler ertesi gün
+  yeniden gelebilir. Bir günün görevleri belirlendikten sonra o
+  gün için değişmez.
 - İlerleme, zaten yaptığınız şeylerden otomatik olarak güncellenir
   - dersleri tamamlamak, öğeleri incelemek, kelimelere ulaşmak.
   Bir görev tamamlandığında bonus **XP** kazanırsınız.
