@@ -87,7 +87,8 @@ test suite before merge.
   1280×720 `feature.png` + Mobile 375×812 `feature.mobile.png`, Default-Theme
   `dark`, Deutsch, realistische Testdaten). Ablauf: `FEATURES`-Eintrag in
   `e2e/scripts/capture-feature-screenshots.ts` ergänzen ->
-  `make capture-screenshots` -> PNGs + README-Katalog committen. Kein CI-Gate
+  `gh workflow run feature-screenshots.yml --ref <branch> -f update=changed` ->
+  Artefakt prüfen -> PNGs + README-Katalog committen. Kein CI-Gate
   (on-demand), aber Pflicht bei UI-PRs; reine Backend-/Launcher-/Test-/Doku-PRs
   sind ausgenommen. Details: `.claude/rules/quality-checks.md` ->
   Feature-Screenshots + `e2e/visual/features/README.md`.
