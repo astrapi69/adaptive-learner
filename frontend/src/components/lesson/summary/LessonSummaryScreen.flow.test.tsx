@@ -168,24 +168,26 @@ describe("LessonSummaryScreen missions refresh (#4092)", () => {
         vi.mocked(celebrateProgressSince).mockClear();
     });
 
-    it("refreshes the day's missions even while missions are switched off", async () => {
+    it("does not touch the day's missions while missions are switched off", async () => {
         localStorage.setItem("adaptive-learner.missions.enabled", "false");
         render(screenElement(vi.fn(async () => undefined)));
         await waitFor(() => {
-            expect(getDaily).toHaveBeenCalledTimes(1);
+            expect(celebrateProgressSince).toHaveBeenCalledTimes(1);
         });
+        await new Promise((resolve) => setTimeout(resolve, 20));
+        expect(getDaily).not.toHaveBeenCalled();
     });
 
     it.each([
-        {name: "a stored count and mix", count: "1", mix: "easy"},
-        {name: "nothing stored", count: null, mix: null},
-    ])("sends only the day, without the mission count and mix, with $name", async ({count, mix}) => {
+        {name: "a stored count and mix", count: "1", mix: "easy", sent: {count: 1, difficultyMix: "easy"}},
+        {name: "nothing stored", count: null, mix: null, sent: {count: 3, difficultyMix: "balanced"}},
+    ])("sends the mission count and mix with the day, with $name", async ({count, mix, sent}) => {
         if (count !== null) localStorage.setItem("adaptive-learner.missions.count", count);
         if (mix !== null) localStorage.setItem("adaptive-learner.missions.difficulty_mix", mix);
         render(screenElement(vi.fn(async () => undefined)));
         await waitFor(() => {
             expect(getDaily).toHaveBeenCalledTimes(1);
         });
-        expect(getDaily).toHaveBeenCalledWith("u1", {todayIso: expect.any(String)});
+        expect(getDaily).toHaveBeenCalledWith("u1", {...sent, todayIso: expect.any(String)});
     });
 });
