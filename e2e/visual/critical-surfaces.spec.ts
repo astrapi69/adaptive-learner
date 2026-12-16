@@ -16,7 +16,11 @@
  * The default theme is pinned to ``light`` explicitly (not left to OS
  * ``prefers-color-scheme``) so the baseline is machine-independent.
  *
- * Generating / updating the baseline (maintainer, on a consistent machine):
+ * Generating / updating the baseline: the committed PNGs are rendered in CI
+ * (``visual-regression.yml`` with ``update_baselines=true``, or the
+ * ``refresh-visual-baselines`` label; #1532, #1662), since font
+ * anti-aliasing differs per machine. Locally the steps below render a
+ * preview:
  *   1. build the dexie frontend (``make test-visual`` builds it for you), then
  *   2. ``npx playwright test -c playwright.visual.config.ts --update-snapshots``
  *   3. REVIEW every changed PNG before committing. NEVER ``--update-snapshots``

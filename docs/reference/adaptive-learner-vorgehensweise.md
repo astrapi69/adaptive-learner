@@ -132,7 +132,7 @@ flowchart TD
 ## Visual-Nachweis (zwei getrennte Mechanismen, beide Pflicht bei UI)
 
 **A. Visual Regression (automatisiert):**
-Playwright Visual Regression mit 60 Baselines. Bei UI-Änderung Baseline aktualisieren via `make capture-screenshots` in maschinen-konsistenter Umgebung (nicht im flüchtigen Container).
+Playwright Visual Regression gegen die Baselines unter `e2e/visual/screenshots/`. Bei UI-Änderung werden die Baselines in CI neu gerendert (`visual-regression.yml` mit `update_baselines=true` oder das Label `refresh-visual-baselines`), weil Font-Anti-Aliasing sich pro Maschine unterscheidet; jedes geänderte Bild wird vor dem Commit geprüft.
 
 **B. Visual-Device-Check (manuell, QA-Tester):**
 Agenten können keine Browser öffnen. Jedes sichtbare/interaktive Feature wird VOR dem Merge manuell auf echtem Gerät geprüft: iPhone plus Desktop-Chrome/Brave. "CI grün heißt nicht Browser grün". Dieses Gate ist nicht durch automatisierte Screenshots ersetzbar.
