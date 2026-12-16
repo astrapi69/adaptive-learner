@@ -468,6 +468,17 @@
 | TC-0894 | NEW: open the page directly (reload the address, no exercises): title "Retry Errors", "Nothing to retry - ...", button "Back to Dashboard" (before: "Open content browser") | | | |
 | TC-0895 | Check both in browser mode (no server) AND in server mode | | | |
 
+### TS-0144 Compact Runner Header on a Phone (#3173, #4098)
+
+| TC | Step | Expected Result | OK | BUG |
+|----|------|-----------------|----|-----|
+| TC-1032 | On a phone (or a browser window narrower than 640 px) open a review session | The header is one line: "Back to Dashboard" on the left, "Options" on the right. No "Lesson 0 of N", no step in the header; the step count appears only in the progress bar below ("Step 1 of N") | | | |
+| TC-1033 | Tap "Options", then tap it again | The panel opens and shows the session's title and the subtitle that counts the elements; the second tap closes it. The arrow on the button shows the state | | | |
+| TC-1034 | Open an adaptive lesson on a phone, tap "Options" | The panel holds the transparency block (why these elements were picked); while closed it is not shown | | | |
+| TC-1035 | Open Retry Errors on a phone, tap a text exercise so the keyboard opens | "Back to lesson" on the left, "Options" on the right holding the title "Retry errors: <lesson>"; with the keyboard open the header stays one line and the input stays in view | | | |
+| TC-1036 | The same pages on a desktop (wider than 640 px) | The full header as before: back button, title as heading, subtitle, the transparency block on the adaptive lesson; no "Options" in the header | | | |
+| TC-1037 | With VoiceOver on a phone, step through the page's headings, with "Options" closed and open | The page has a heading with the title even while the panel is closed; when open, the title is not read a second time | | | |
+
 ### Session A: iPhone (iOS PWA/standalone)
 
 > Prerequisite: #2050 merged, current `develop` deployed (or a preview build).
