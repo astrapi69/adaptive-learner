@@ -19,6 +19,13 @@ simplemente trae un conjunto nuevo.
 - Son **deterministas**: el mismo día te muestra las mismas
   misiones en todos tus dispositivos, y la misma misión nunca se
   asigna dos días seguidos.
+- Con el **plan diario** activado (**Ajustes > Aprendizaje >
+  Motivación y rutina**, «Plan diario en el panel»), las misiones
+  de un día nuevo siguen el plan: completar las lecciones
+  planificadas para hoy, repasar los elementos planificados y
+  aprender tu objetivo diario cuando es de 15 o 30 minutos. Estas
+  misiones pueden volver al día siguiente. Cuando un día ya tiene
+  sus misiones, se mantienen durante ese día.
 - El progreso se actualiza automáticamente a partir de lo que ya
   haces - terminar lecciones, repasar elementos, dominar palabras.
   Cuando una misión se completa, obtienes su **XP** de bonificación.

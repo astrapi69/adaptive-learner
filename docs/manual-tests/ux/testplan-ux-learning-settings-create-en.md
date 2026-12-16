@@ -70,6 +70,10 @@
 | TC-1025 | Switch off: no "New material in the plan" choice below the switch; turn the switch on | The "New material in the plan" choice appears with "Automatic: shortest items first" selected and the levels 25%, 50%, 75% | | |
 | TC-1026 | Daily goal 10 minutes, many due reviews and one started lesson of about 5 minutes; set the choice to "Automatic", then to "50% new material", going to the dashboard each time | With "Automatic" the reviews fill the plan and the lesson is under "Does not fit today"; with 50% the lesson is in the plan beside fewer reviews | | |
 | TC-1027 | Choose "75% new material", export a backup, clear the browser data, import the backup | The choice is at 75% again | | |
+| TC-1028 | Daily plan on, daily goal 15 minutes, one started lesson of about 5 minutes; on a new day open the dashboard first | The daily missions follow the plan: "Complete a lesson" and "Learn 15 minutes" - in both storage modes | | |
+| TC-1029 | As in the previous step, but with the mission count under Daily Missions at 1 | Only "Complete a lesson" | | |
+| TC-1030 | Daily plan off, open the dashboard on a new day | The missions are drawn as before; the plan plays no part | | |
+| TC-1031 | Daily plan off, open the dashboard (the day's missions are set), then turn the daily plan on and go to the dashboard | The day's missions stay as they are; from the next day on they follow the plan | | |
 
 ### TS-0042 Data Tab: Area Bar + Deep Link (#3122)
 

@@ -235,6 +235,10 @@ describe("ApiStorage — exhaustive delegation", () => {
       [() => apiStorage.elementErrors.recordBulk("u1", [] as never), "elementErrors.recordBulk"],
       [() => apiStorage.elementErrors.reviewQueue("u1", {} as never), "elementErrors.reviewQueue"],
       [() => apiStorage.missions.getDaily("u1", {} as never), "missions.getDaily"],
+      [
+        () => apiStorage.missions.getOrCreateDaily("u1", ["complete-1-lesson"], {} as never),
+        "missions.getOrCreateDaily",
+      ],
       [() => apiStorage.missions.regenerate("u1", {} as never), "missions.regenerate"],
       [
         () =>

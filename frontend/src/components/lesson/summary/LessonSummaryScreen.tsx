@@ -23,11 +23,11 @@ import {
   captureCelebrationSnapshot,
   celebrateProgressSince,
 } from "../../../lib/feedback/celebration-stats";
+import { loadTodaysMissions } from "../../../lib/missions/load-todays-missions";
 import { readMissionPrefs } from "../../../lib/missions/missionPref";
 import { localTodayIso } from "../../../lib/missions/schedule";
 import { celebrateMissions } from "../../../lib/praise/celebration-bus";
 import { notify } from "../../../utils/notify";
-import { getStorage } from "../../../storage";
 import type { ContentLesson, ContentSetBook } from "../../../storage/types";
 
 type SummaryPassThroughProps = Pick<
@@ -123,7 +123,7 @@ export default function LessonSummaryScreen({
     const missionPrefs = readMissionPrefs();
     if (userId && missionPrefs.enabled) {
       try {
-        const r = await getStorage().missions.getDaily(userId, {
+        const r = await loadTodaysMissions(userId, {
           count: missionPrefs.count,
           difficultyMix: missionPrefs.difficultyMix,
           todayIso: localTodayIso(lang),

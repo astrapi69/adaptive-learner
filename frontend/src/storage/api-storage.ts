@@ -440,6 +440,13 @@ export const apiStorage: IStorageService = {
         newlyCompleted: wire.newly_completed,
       };
     },
+    getOrCreateDaily: async (userId, templateIds, opts) => {
+      const wire = await api.missions.getOrCreateDaily(userId, templateIds, opts);
+      return {
+        missions: wire.missions,
+        newlyCompleted: wire.newly_completed,
+      };
+    },
     regenerate: async (userId, opts) => {
       const wire = await api.missions.regenerate(userId, opts);
       return {

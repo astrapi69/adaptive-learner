@@ -21,6 +21,13 @@ conjunto de missões.
 - São **determinísticas**: o mesmo dia mostra-lhe as mesmas
   missões em todos os seus dispositivos, e a mesma missão nunca
   é atribuída dois dias seguidos.
+- Com o **plano diário** ativado (**Definições > Aprendizagem >
+  Motivação e rotina**, "Plano diário no painel"), as missões de
+  um novo dia seguem o plano: concluir as lições planeadas para
+  hoje, rever os elementos planeados e aprender o seu objetivo
+  diário quando este é de 15 ou 30 minutos. Estas missões podem
+  voltar no dia seguinte. Quando um dia já tem as suas missões,
+  elas mantêm-se durante esse dia.
 - O progresso atualiza-se automaticamente a partir do que já faz
   - terminar lições, rever elementos, dominar palavras. Quando
   uma missão é concluída, ganha o **XP** bónus correspondente.

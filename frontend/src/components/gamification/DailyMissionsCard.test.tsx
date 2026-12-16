@@ -7,11 +7,20 @@ import {render, screen, waitFor} from "@testing-library/react";
 import {beforeEach, describe, expect, it, vi} from "vitest";
 
 import DailyMissionsCard from "./DailyMissionsCard";
+import {packDailyPlan} from "../../lib/daily-plan/daily-plan";
+import {setDailyPlanEnabled} from "../../lib/gamification/gamificationPref";
+import {_resetTodaysMissionsForTests} from "../../lib/missions/load-todays-missions";
 import type {DailyMission} from "../../lib/missions/types";
 
 const getDaily = vi.fn();
+const getOrCreateDaily = vi.fn();
 vi.mock("../../storage", () => ({
-    getStorage: () => ({missions: {getDaily}}),
+    getStorage: () => ({missions: {getDaily, getOrCreateDaily}}),
+}));
+
+const loadDailyPlan = vi.fn();
+vi.mock("../../lib/daily-plan/load-daily-plan", () => ({
+    loadDailyPlan: (...args: unknown[]) => loadDailyPlan(...args),
 }));
 
 function mission(
@@ -45,6 +54,9 @@ function mission(
 beforeEach(() => {
     localStorage.clear();
     getDaily.mockReset();
+    getOrCreateDaily.mockReset();
+    loadDailyPlan.mockReset();
+    _resetTodaysMissionsForTests();
 });
 
 describe("DailyMissionsCard", () => {
@@ -95,5 +107,32 @@ describe("DailyMissionsCard", () => {
         const opts = getDaily.mock.calls[0][1];
         expect(opts.count).toBe(2);
         expect(opts.difficultyMix).toBe("easy");
+    });
+
+    it("asks for the daily plan's missions when the plan is on (#3852)", async () => {
+        setDailyPlanEnabled(true);
+        loadDailyPlan.mockResolvedValue(
+            packDailyPlan(15, 0, [
+                {
+                    id: "bundled:test#set-a#lesson-1.json",
+                    title: "Lesson 1",
+                    estimatedMinutes: 5,
+                    kind: "lesson",
+                    route: "/content/bundled%3Atest/set-a/lesson-1.json",
+                },
+            ]),
+        );
+        getOrCreateDaily.mockResolvedValue({
+            missions: [mission("complete-1-lesson", 0, 1, false)],
+            newlyCompleted: [],
+        });
+        render(<DailyMissionsCard userId="u1" />);
+        await screen.findByTestId("mission-complete-1-lesson");
+        expect(getOrCreateDaily).toHaveBeenCalledWith(
+            "u1",
+            ["complete-1-lesson", "learn-15-minutes"],
+            expect.objectContaining({count: 3, difficultyMix: "balanced"}),
+        );
+        expect(getDaily).not.toHaveBeenCalled();
     });
 });

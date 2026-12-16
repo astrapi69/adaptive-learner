@@ -23,6 +23,9 @@ import {
     captureCelebrationSnapshot,
     celebrateProgressSince,
 } from "../../../lib/feedback/celebration-stats";
+import {packDailyPlan} from "../../../lib/daily-plan/daily-plan";
+import {setDailyPlanEnabled} from "../../../lib/gamification/gamificationPref";
+import {_resetTodaysMissionsForTests} from "../../../lib/missions/load-todays-missions";
 import {notify} from "../../../utils/notify";
 import type {ContentLesson, LessonProgress} from "../../../storage/types";
 
@@ -50,10 +53,23 @@ const getDaily = vi.hoisted(() =>
     })),
 );
 
+const getOrCreateDaily = vi.hoisted(() =>
+    vi.fn(async () => ({
+        missions: [],
+        newlyCompleted: [],
+    })),
+);
+
 vi.mock("../../../storage", () => ({
     getStorage: () => ({
-        missions: {getDaily},
+        missions: {getDaily, getOrCreateDaily},
     }),
+}));
+
+const loadDailyPlan = vi.hoisted(() => vi.fn());
+
+vi.mock("../../../lib/daily-plan/load-daily-plan", () => ({
+    loadDailyPlan,
 }));
 
 const LESSON = {
@@ -189,5 +205,32 @@ describe("LessonSummaryScreen missions refresh (#4092)", () => {
             expect(getDaily).toHaveBeenCalledTimes(1);
         });
         expect(getDaily).toHaveBeenCalledWith("u1", {...sent, todayIso: expect.any(String)});
+    });
+
+    it("proposes the daily plan's missions when the plan is on (#3852)", async () => {
+        _resetTodaysMissionsForTests();
+        getOrCreateDaily.mockClear();
+        setDailyPlanEnabled(true);
+        loadDailyPlan.mockResolvedValue(
+            packDailyPlan(15, 0, [
+                {
+                    id: "bundled:test#set-a#lesson-1.json",
+                    title: "Lesson 1",
+                    estimatedMinutes: 5,
+                    kind: "lesson",
+                    route: "/content/bundled%3Atest/set-a/lesson-1.json",
+                },
+            ]),
+        );
+        render(screenElement(vi.fn(async () => undefined)));
+        await waitFor(() => {
+            expect(getOrCreateDaily).toHaveBeenCalledTimes(1);
+        });
+        expect(getOrCreateDaily).toHaveBeenCalledWith(
+            "u1",
+            ["complete-1-lesson", "learn-15-minutes"],
+            {count: 3, difficultyMix: "balanced", todayIso: expect.any(String)},
+        );
+        expect(getDaily).not.toHaveBeenCalled();
     });
 });

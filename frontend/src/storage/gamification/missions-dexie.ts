@@ -23,6 +23,7 @@ import type {
     MissionStats,
 } from "../../lib/missions/types";
 import {getTemplate} from "../../lib/missions/catalog";
+import {validateMissionProposal} from "../../lib/missions/proposal";
 import {getDb, newId, nowIso, type UserMissionRow} from "../dexie/db";
 
 export interface MissionDailyOptions {
@@ -156,11 +157,16 @@ async function assignForDay(
         difficultyMix: options.difficultyMix,
         excludeIds: yRows.map((r) => r.template_id),
     });
+    return storeDayOnce(userId, today, missionRows(userId, today, templates.map((t) => t.id)));
+}
+
+/** Fresh, unstarted mission rows for ``templateIds`` on ``today``. */
+function missionRows(userId: string, today: string, templateIds: readonly string[]): UserMissionRow[] {
     const now = nowIso();
-    const rows: UserMissionRow[] = templates.map((t) => ({
+    return templateIds.map((templateId) => ({
         id: newId(),
         user_id: userId,
-        template_id: t.id,
+        template_id: templateId,
         assigned_date: today,
         progress: 0,
         completed: false,
@@ -169,7 +175,6 @@ async function assignForDay(
         created_at: now,
         updated_at: now,
     }));
-    return storeDayOnce(userId, today, rows);
 }
 
 /**
@@ -292,6 +297,34 @@ export async function getDailyMissionsDexie(
         .filter((m): m is DailyMission => m !== null)
         .sort(compareMissions);
     return {missions, newlyCompleted};
+}
+
+/**
+ * The daily plan's missions for the learner's day (#3852), the Dexie mirror
+ * of ``POST /plugins/missions/today``: a day without missions stores the
+ * proposed templates, a day that has missions (drawn or proposed) stays as
+ * it is. The proposal is checked by the server's rules first; a refused one
+ * stores nothing. Progress is evaluated as in ``getDailyMissionsDexie``.
+ *
+ * @throws MissionProposalError when the day holds no missions yet and the
+ *     proposal breaks a catalog rule.
+ */
+export async function getOrCreateDailyMissionsDexie(
+    userId: string,
+    templateIds: readonly string[],
+    options: MissionDailyOptions = {},
+): Promise<MissionDailyResult> {
+    const db = getDb();
+    const today = options.todayIso ?? utcToday();
+    const stored = await db.userMissions
+        .where("[user_id+assigned_date]")
+        .equals([userId, today])
+        .count();
+    if (stored === 0) {
+        const templates = validateMissionProposal(templateIds, {isWeekend: isWeekendIso(today)});
+        await storeDayOnce(userId, today, missionRows(userId, today, templates.map((t) => t.id)));
+    }
+    return getDailyMissionsDexie(userId, options);
 }
 
 /** Force-regenerate today's missions (Settings reset). */
