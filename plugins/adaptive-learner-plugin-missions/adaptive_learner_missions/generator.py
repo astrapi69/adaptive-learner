@@ -37,6 +37,8 @@ SUPPORTED_CHECK_FUNCTIONS: frozenset[str] = frozenset(
     }
 )
 
+MAX_MISSIONS_PER_DAY = 3
+
 _DIFFICULTY_SEQUENCES: dict[str, list[str]] = {
     "balanced": ["easy", "medium", "hard"],
     "easy": ["easy", "easy", "medium"],
@@ -65,7 +67,7 @@ def assign_daily_missions(
     difficulty_mix: str = "balanced",
     exclude_ids: tuple[str, ...] = (),
 ) -> list[MissionTemplate]:
-    count = max(1, min(3, count))
+    count = max(1, min(MAX_MISSIONS_PER_DAY, count))
     mix = difficulty_mix if difficulty_mix in _DIFFICULTY_SEQUENCES else "balanced"
     exclude = set(exclude_ids)
     rng = random.Random(f"{user_id}:{date_iso}:{mix}")
