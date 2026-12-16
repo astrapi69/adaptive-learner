@@ -2265,7 +2265,6 @@
     "contributed_by": "기여자 {name}",
     "page_title": "레슨",
     "set_label": "세트",
-    "step": "단계 {current} / {total}",
     "position": "레슨 {current} / {total}",
     "nav_previous": "이전 레슨",
     "nav_next": "다음 레슨",
@@ -2281,7 +2280,6 @@
       "aria_label": "단계 탐색"
     },
     "action": {
-      "options": "옵션",
       "prev": "이전",
       "finish": "레슨 끝내기",
       "pause": "레슨 일시 정지",
