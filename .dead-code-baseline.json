@@ -144,6 +144,7 @@
     "plugins/adaptive-learner-plugin-missions/adaptive_learner_missions/plugin.py::get_routes::method",
     "plugins/adaptive-learner-plugin-missions/adaptive_learner_missions/routes.py::get_templates::function",
     "plugins/adaptive-learner-plugin-missions/adaptive_learner_missions/routes.py::get_today::function",
+    "plugins/adaptive-learner-plugin-missions/adaptive_learner_missions/routes.py::propose_today::function",
     "plugins/adaptive-learner-plugin-notebooklm/adaptive_learner_notebooklm/plugin.py::NotebookLMPlugin::class",
     "plugins/adaptive-learner-plugin-notebooklm/adaptive_learner_notebooklm/plugin.py::get_routes::method",
     "plugins/adaptive-learner-plugin-notebooklm/adaptive_learner_notebooklm/routes.py::create_question::function",
