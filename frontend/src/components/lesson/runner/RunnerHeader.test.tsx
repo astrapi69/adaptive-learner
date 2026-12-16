@@ -248,4 +248,37 @@ describe("RunnerHeader: compact header (#3173)", () => {
     expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Greetings");
     expect(screen.queryByTestId("lesson-compact-header")).toBeNull();
   });
+
+  // #4098: these pin today's defects; the fix turns their assertions.
+  describe("today's defects (#4098)", () => {
+    const extra = (source: RunnerSource) => <p data-testid="extra">{source.title}!</p>;
+
+    it("the Options button is no disclosure and opens nothing", () => {
+      setViewport(390, 844, 844);
+      mount(<RunnerHeader policy={REVIEW_POLICY} source={SOURCE} headerExtra={extra} />);
+      const options = screen.getByTestId("review-compact-options");
+      expect(options).not.toHaveAttribute("aria-expanded");
+      fireEvent.click(options);
+      expect(screen.queryByTestId("review-subtitle")).toBeNull();
+      expect(screen.queryByTestId("extra")).toBeNull();
+    });
+
+    it("drops the title, the subtitle and the header extension", () => {
+      setViewport(390, 844, 844);
+      mount(<RunnerHeader policy={REVIEW_POLICY} source={SOURCE} headerExtra={extra} />);
+      expect(screen.queryByRole("heading", {level: 1})).toBeNull();
+      expect(screen.queryByText("Review session")).toBeNull();
+      expect(screen.queryByTestId("review-subtitle")).toBeNull();
+      expect(screen.queryByTestId("extra")).toBeNull();
+    });
+
+    it("names the 0-based step index a lesson and repeats the step", () => {
+      setViewport(390, 844, 844);
+      mount(<RunnerHeader policy={REVIEW_POLICY} source={SOURCE} />);
+      expect(screen.getByTestId("review-compact-position-label")).toHaveTextContent(
+        "Lesson 0 of 3",
+      );
+      expect(screen.getByTestId("review-compact-step-label")).toHaveTextContent("Step 1 of 3");
+    });
+  });
 });
