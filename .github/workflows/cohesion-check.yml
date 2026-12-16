@@ -106,7 +106,7 @@ jobs:
       # install cache below replaces it. #1506: this job still used npm +
       # the deleted package-lock.json after the Bun migration and failed on
       # every PR at the setup-node cache step.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: env.RUN_GATE == 'true'
         with:
           node-version: "24"
