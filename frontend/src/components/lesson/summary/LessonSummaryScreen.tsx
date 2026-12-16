@@ -23,6 +23,7 @@ import {
   captureCelebrationSnapshot,
   celebrateProgressSince,
 } from "../../../lib/feedback/celebration-stats";
+import { readMissionPrefs } from "../../../lib/missions/missionPref";
 import { localTodayIso } from "../../../lib/missions/schedule";
 import { celebrateMissions } from "../../../lib/praise/celebration-bus";
 import { notify } from "../../../utils/notify";
@@ -116,9 +117,15 @@ export default function LessonSummaryScreen({
     // Refresh daily missions so any whose progress
     // the just-completed lesson advanced flip to
     // complete (+ award their bonus XP). Best-effort.
-    if (userId) {
+    // Same settings as the Missions card (#4092): none
+    // while missions are off, else the learner's count
+    // and mix, which the day's first call assigns.
+    const missionPrefs = readMissionPrefs();
+    if (userId && missionPrefs.enabled) {
       try {
         const r = await getStorage().missions.getDaily(userId, {
+          count: missionPrefs.count,
+          difficultyMix: missionPrefs.difficultyMix,
           todayIso: localTodayIso(lang),
         });
         const allComplete =
