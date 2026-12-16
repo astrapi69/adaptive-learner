@@ -9,6 +9,8 @@
  * - re-renders do not complete twice
  * - failure (#1788): error toast with the reason, celebration and
  *   missions refresh both skipped (early return)
+ * - the missions refresh after the completion (#4092): what it sends
+ *   while missions are on or switched off
  */
 
 import "@testing-library/jest-dom/vitest";
@@ -41,14 +43,16 @@ vi.mock("../../../utils/notify", () => ({
     notify: {info: vi.fn(), error: vi.fn(), success: vi.fn()},
 }));
 
+const getDaily = vi.hoisted(() =>
+    vi.fn(async () => ({
+        missions: [],
+        newlyCompleted: [],
+    })),
+);
+
 vi.mock("../../../storage", () => ({
     getStorage: () => ({
-        missions: {
-            getDaily: vi.fn(async () => ({
-                missions: [],
-                newlyCompleted: [],
-            })),
-        },
+        missions: {getDaily},
     }),
 }));
 
@@ -154,5 +158,34 @@ describe("LessonSummaryScreen completion flow (#3792)", () => {
             error: {message: "quota exceeded"},
         });
         expect(celebrateProgressSince).not.toHaveBeenCalled();
+    });
+});
+
+describe("LessonSummaryScreen missions refresh (#4092)", () => {
+    beforeEach(() => {
+        localStorage.clear();
+        getDaily.mockClear();
+        vi.mocked(celebrateProgressSince).mockClear();
+    });
+
+    it("refreshes the day's missions even while missions are switched off", async () => {
+        localStorage.setItem("adaptive-learner.missions.enabled", "false");
+        render(screenElement(vi.fn(async () => undefined)));
+        await waitFor(() => {
+            expect(getDaily).toHaveBeenCalledTimes(1);
+        });
+    });
+
+    it.each([
+        {name: "a stored count and mix", count: "1", mix: "easy"},
+        {name: "nothing stored", count: null, mix: null},
+    ])("sends only the day, without the mission count and mix, with $name", async ({count, mix}) => {
+        if (count !== null) localStorage.setItem("adaptive-learner.missions.count", count);
+        if (mix !== null) localStorage.setItem("adaptive-learner.missions.difficulty_mix", mix);
+        render(screenElement(vi.fn(async () => undefined)));
+        await waitFor(() => {
+            expect(getDaily).toHaveBeenCalledTimes(1);
+        });
+        expect(getDaily).toHaveBeenCalledWith("u1", {todayIso: expect.any(String)});
     });
 });
