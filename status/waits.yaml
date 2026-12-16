@@ -110,13 +110,6 @@ issues:
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3849
     checked: 2026-12-16
     blocked_by: [adaptive-learner#3853]
-  adaptive-learner#4098:
-    summary: "compact runner header: the Options button opens the title, subtitle and header extension"
-    waits: decision
-    detail: "The fix #4099 is green (the four mobile baselines refreshed and reviewed); it waits for the owner's Visual Device Check on a phone, TC-1032 to TC-1037 in the device plan, then the merge."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4099
-    checked: 2026-12-16
-
   adaptive-learner#3830:
     summary: "privacy-promises gate checks phrasings, not statements"
     waits: nothing
