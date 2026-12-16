@@ -92,8 +92,11 @@ jobs:
       # --update-snapshots presets changed): a change under
       # maxDiffPixelRatio 0.01 is not written (the #3023 class). all
       # writes every shot.
+      # shell: bash, because a container job runs `run:` under sh (dash)
+      # without it, and dash rejects `set -o pipefail` (run 49845842804).
       - name: Render or compare the feature screenshots
         working-directory: e2e
+        shell: bash
         env:
           UPDATE_MODE: ${{ inputs.update }}
         run: |
