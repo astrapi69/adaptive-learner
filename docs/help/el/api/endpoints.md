@@ -100,6 +100,7 @@
 | `POST` | `/api/plugins/missions/regenerate/{user_id}` | Regenerate |
 | `GET` | `/api/plugins/missions/templates` | Get Templates |
 | `GET` | `/api/plugins/missions/today/{user_id}` | Get Today |
+| `POST` | `/api/plugins/missions/today/{user_id}` | Propose Today |
 
 ## Import/Analysis
 

@@ -4098,6 +4098,24 @@
         "title": "MessageRole",
         "type": "string"
       },
+      "MissionProposal": {
+        "additionalProperties": false,
+        "description": "The day's missions as the daily plan derived them (#3852).\n\nTemplate ids only: progress, target and XP are the server's, so any\nother field is refused (422). The day comes as the ``today`` query\nparameter, as for ``GET /today``. Whether the ids and the day are\nallowed is checked in ``proposal`` (400).\n\nExample::\n\n    MissionProposal(template_ids=[\"complete-1-lesson\", \"learn-15-minutes\"])",
+        "properties": {
+          "template_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Template Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "template_ids"
+        ],
+        "title": "MissionProposal",
+        "type": "object"
+      },
       "MultipleChoiceOption": {
         "additionalProperties": false,
         "description": "One answer option in a MULTIPLE_CHOICE exercise (schema v1.6).\n\nCorrectness is a per-option flag, so the type needs no separate\naccept/distractor lists and no disjointness rule - the structure\nmakes that class of authoring error impossible. Grading contract:\nwith ``multiple: false`` exactly one option carries ``correct``\nand a single pick is graded; with ``multiple: true`` the learner\nmust select the exact set of correct options (no partial credit,\nmirroring the cloze multiselect grading).",
@@ -11551,6 +11569,81 @@
           }
         },
         "summary": "Get Today",
+        "tags": [
+          "Gamification"
+        ]
+      },
+      "post": {
+        "description": "Today's missions from the daily plan's proposal (#3852).\n\nA get-or-create on the learner's day, the ``today`` the client also\nsends to ``GET /today`` (at most one day from the server's UTC day): a\nday that already holds missions is returned unchanged; an empty day\ntakes the proposal when the catalog allows it (else 400, nothing stored,\nand the client falls back to ``GET /today``).",
+        "operationId": "propose_today_api_plugins_missions_today__user_id__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "title": "User Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "today",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Today"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MissionProposal"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "items": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "title": "Response Propose Today Api Plugins Missions Today  User Id  Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Propose Today",
         "tags": [
           "Gamification"
         ]
