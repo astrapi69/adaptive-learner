@@ -10,22 +10,32 @@ name: Feature screenshots
 # Dispatch only: no schedule and no pull_request trigger. A render changes
 # nothing by itself, and heavy suites stay off PRs (#4048, AG-093).
 #
-#   update=false (default): pixel-compare against the committed PNGs.
-#   update=true: --update-snapshots, then upload the PNGs as the
-#     feature-screenshots artifact. They are NEVER committed by the
-#     workflow (#1532): download, review every image, commit the changed
-#     ones with their catalogue rows via PR.
+#   update=none (default): pixel-compare against the committed PNGs. A
+#     shot whose PNG is not committed yet (a shot-pending row) fails it.
+#   update=changed: --update-snapshots=changed, writes the missing shots
+#     and the ones that fail the compare; the rest keep their bytes.
+#   update=all: --update-snapshots=all, re-renders every shot, so the
+#     whole catalogue comes from this one renderer.
+#   Either update uploads ALL PNGs as the feature-screenshots artifact
+#   (unchanged ones included; `git status` after the download shows what
+#   moved). The workflow NEVER commits them (#1532): review every changed
+#   image, commit the wanted ones with their catalogue rows via PR.
 
 on:
   workflow_dispatch:
     inputs:
       update:
         description: >-
-          Render the FeatureShots with --update-snapshots and upload them as
-          the feature-screenshots artifact instead of comparing. Download,
-          review every image and commit the changed ones via PR (#1532).
-        type: boolean
-        default: false
+          none: compare against the committed PNGs. changed: render the
+          missing and failing shots. all: re-render every shot. Updates
+          upload the feature-screenshots artifact; review every changed
+          image and commit it via PR (#1532).
+        type: choice
+        options:
+          - none
+          - changed
+          - all
+        default: none
 
 permissions:
   contents: read
@@ -78,14 +88,21 @@ jobs:
         working-directory: e2e
         run: bun install --frozen-lockfile
 
-      # Same tolerance as `make capture-screenshots`: --update-snapshots
-      # writes only the shots that fail the compare (changed), so a change
-      # under maxDiffPixelRatio 0.01 is not written (the #3023 class).
+      # changed has the tolerance of `make capture-screenshots` (its bare
+      # --update-snapshots presets changed): a change under
+      # maxDiffPixelRatio 0.01 is not written (the #3023 class). all
+      # writes every shot.
       - name: Render or compare the feature screenshots
         working-directory: e2e
-        run: >-
-          npx playwright test --config=playwright.features.config.ts
-          ${{ inputs.update == true && '--update-snapshots=changed' || '' }}
+        env:
+          UPDATE_MODE: ${{ inputs.update }}
+        run: |
+          set -euo pipefail
+          case "$UPDATE_MODE" in
+            none) npx playwright test --config=playwright.features.config.ts ;;
+            changed|all) npx playwright test --config=playwright.features.config.ts "--update-snapshots=$UPDATE_MODE" ;;
+            *) echo "::error::unknown update mode: $UPDATE_MODE"; exit 1 ;;
+          esac
 
       - name: Upload report + diffs
         if: always()
@@ -101,7 +118,7 @@ jobs:
       # --update-snapshots; without always() the rendered PNGs of every
       # other shot would be lost with the runner (#2661).
       - name: Upload rendered screenshots
-        if: always() && inputs.update == true
+        if: always() && inputs.update != 'none'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: feature-screenshots

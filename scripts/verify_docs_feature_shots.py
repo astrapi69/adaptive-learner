@@ -1,7 +1,8 @@
 """FeatureShot catalogue gate for scripts/verify_docs.py (#3182).
 
 The catalogue table in ``e2e/visual/features/README.md`` names PNGs that
-a maintainer machine renders and commits (CI cannot render them). Three
+the dispatched ``feature-screenshots.yml`` workflow renders and a person
+reviews and commits; no gate renders them on a PR. Three
 times (#3080, #3088, #3182) the ``FEATURES`` entry and the README row
 merged while the files never did, so the catalogue promised images the
 gallery did not have. This check FAILs on a referenced PNG that is not

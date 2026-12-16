@@ -1,10 +1,11 @@
 """Tests for the FeatureShot catalogue gate in scripts/verify_docs.py (#3182).
 
-The catalogue table in e2e/visual/features/README.md names PNGs that a
-maintainer machine renders and commits; three times (#3080, #3088, #3182)
-the row merged and the files never did. The gate compares the rows with
-the files on disk in both directions and accepts a debt only when the row
-declares it with a ``shot-pending`` marker.
+The catalogue table in e2e/visual/features/README.md names PNGs that the
+feature-screenshots.yml workflow renders and a person commits; three
+times (#3080, #3088, #3182) the row merged and the files never did. The
+gate compares the rows with the files on disk in both directions and
+accepts a debt only when the row declares it with a ``shot-pending``
+marker.
 """
 
 from __future__ import annotations
@@ -18,7 +19,7 @@ sys.path.insert(0, str(REPO / "scripts"))
 from verify_docs import FAIL, Report, check_feature_shots  # noqa: E402
 
 HEADER = "# Feature-Screenshots\n\n## Katalog\n\n| Feature | Desktop | Mobile | Stand |\n|---|---|---|---|\n"
-PENDING = "<!-- shot-pending: render on the maintainer machine, #3182 -->"
+PENDING = "<!-- shot-pending: render with feature-screenshots.yml, #3182 -->"
 
 
 def _row(text: str, desktop: str, mobile: str = "—", stand: str = "#1") -> str:

@@ -113,17 +113,19 @@ with Playwright and tracked under `e2e/visual/features/`, doubling as
 pixel-diff regression and a documentation gallery. On any UI change:
 
 ```bash
-gh workflow run feature-screenshots.yml --ref <branch> -f update=true
+gh workflow run feature-screenshots.yml --ref <branch> -f update=changed
 gh run download <run-id> --name feature-screenshots --dir e2e/visual/features
-# review every changed PNG under e2e/visual/features/, then commit it
+git status e2e/visual/features   # the artifact holds all PNGs; this shows which moved
+# review every changed PNG, then commit the wanted ones
 git add e2e/visual/features/<feature>/
 ```
 
 Naming: kebab-case folder, `feature.png` (1280x720) desktop and
 `feature.mobile.png` (375x812) mobile, default theme (`dark`), German,
-realistic test data. The committed PNGs are rendered in CI, in the
-pinned Playwright container of that workflow (font anti-aliasing
-differs between machines); `make capture-screenshots` and
+realistic test data. The PNGs are rendered in CI, in the pinned
+Playwright container of that workflow (font anti-aliasing differs
+between machines; `-f update=all` re-renders every shot);
+`make capture-screenshots` and
 `make verify-screenshots` render and compare locally, as a preview.
 Never `--update-snapshots` to silence a diff that reveals a
 real bug. This applies to every PR with UI changes; pure backend /

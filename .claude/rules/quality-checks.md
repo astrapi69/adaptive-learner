@@ -154,16 +154,18 @@ backend, launcher, test and docs PRs are exempt.
 
 1. Add a `FeatureShot` entry to the `FEATURES` map in
    `e2e/scripts/capture-feature-screenshots.ts`.
-2. `gh workflow run feature-screenshots.yml --ref <branch> -f update=true`.
-3. Download the `feature-screenshots` artifact, review every PNG, commit it.
+2. `gh workflow run feature-screenshots.yml --ref <branch> -f update=changed`.
+3. Download the `feature-screenshots` artifact, review each changed PNG,
+   commit it.
 4. Update the catalogue table in `e2e/visual/features/README.md`.
 
 Settings: 1280x720 (desktop) + 375x812 (mobile, `.mobile.png` suffix), default
-theme (dark), German, PNG, realistic test data. Committed PNGs come from that
-workflow's pinned container, the visual baselines' renderer (#2715): font
-anti-aliasing differs per machine. `make capture-screenshots` is a local
-preview. On-demand, but mandatory on UI PRs. NEVER use
-`--update-snapshots` to paper over a diff that shows a real bug; fix the bug.
+theme (dark), German, PNG, realistic test data. PNGs are rendered in that
+workflow's pinned container, the visual baselines' renderer (#2715), since
+font anti-aliasing differs per machine; `update=all` re-renders every shot.
+`make capture-screenshots` is a local preview. On-demand, but mandatory on UI
+PRs. NEVER use `--update-snapshots` to paper over a diff that shows a real
+bug; fix the bug.
 Features Playwright cannot reach (the desktop launcher) are added manually.
 Full flow: docs/developer/testing.md + e2e/visual/features/README.md.
 

@@ -131,17 +131,21 @@ Baseline zu committen.
 ## Screenshots aktualisieren
 
 ```bash
-gh workflow run feature-screenshots.yml --ref <branch> -f update=true
+gh workflow run feature-screenshots.yml --ref <branch> -f update=changed
 gh run download <run-id> --name feature-screenshots --dir e2e/visual/features
+git status e2e/visual/features
 ```
 
-Der Workflow rendert die PNGs (`--update-snapshots`) im festgelegten
-Playwright-Container, in dem auch die Visual-Baselines entstehen (#2715):
-Font-Anti-Aliasing unterscheidet sich pro Maschine, darum stammen alle
-committeten PNGs aus diesem einen Renderer. Er committet nichts (#1532):
-**jedes** geänderte PNG prüfen, nur die gewollten committen. Ohne
-`-f update=true` vergleicht er nur. `make capture-screenshots` rendert
-dasselbe lokal, als Vorschau.
+Der Workflow rendert die PNGs im festgelegten Playwright-Container, in dem
+auch die Visual-Baselines entstehen (#2715): Font-Anti-Aliasing
+unterscheidet sich pro Maschine, darum werden sie in diesem einen Renderer
+erzeugt. `update=changed` schreibt fehlende und abweichende Shots,
+`update=all` rendert jeden Shot neu. Das Artefakt enthält alle PNGs, auch
+unveränderte; `git status` nach dem Download zeigt, welche sich bewegt
+haben. Er committet nichts (#1532): **jedes** geänderte PNG prüfen, nur die
+gewollten committen. Ohne `-f update` vergleicht er nur; der Vergleich
+schlägt fehl, solange eine Zeile mit `shot-pending` ihr PNG noch nicht hat.
+`make capture-screenshots` rendert dasselbe lokal, als Vorschau.
 
 ## Screenshots pruefen (Visual Regression)
 
