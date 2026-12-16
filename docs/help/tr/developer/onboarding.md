@@ -8,6 +8,10 @@ olarak (sistemin *ne* olduğunu açıklarlar), bu sayfa ilk hata
 düzeltmeni baştan sona *yapmanda* sana eşlik eder - taze bir klondan
 merge edilmiş bir pull request'e kadar.
 
+Projenin şu anki durumu (üzerinde çalışılanlar, neyin neyi beklediği,
+plan) [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md) dosyasında.
+Önce onu oku; açık her issue [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md) dosyasında.
+
 ## 1. Geliştirme ortamını kur
 
 Ön koşullar: **Python 3.12** (arka uç kısıtı `~3.12`),
@@ -300,4 +304,4 @@ Ayrıntılar: [Mimari](architecture.md).
 | Ders içeriği formatı | [Ders içeriği oluşturma](authoring-content.md) |
 | i18n | [Uluslararasılaştırma](i18n.md) |
 | Dağıtım | [Dağıtım](deployment.md) |
-| Yol haritası | [`docs/ROADMAP.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/docs/ROADMAP.md) |
+| Proje durumu | [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md), [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md) |

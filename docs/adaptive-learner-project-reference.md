@@ -3,8 +3,8 @@
 **Repository:** https://github.com/astrapi69/adaptive-learner
 **Aktueller Stand:** siehe die kanonische Version in
 `backend/pyproject.toml` sowie den Release-Verlauf in
-[`changelog/releases/`](../changelog/releases/) und den Ist-Stand oben
-in [ROADMAP.md](ROADMAP.md). Dieses Dokument beschreibt die dauerhafte
+[`changelog/releases/`](../changelog/releases/) und den Ist-Stand in
+[STATUS.md](../STATUS.md). Dieses Dokument beschreibt die dauerhafte
 Projekt-Referenz, keinen einzelnen Release-Stand.
 **Tests:** aktuelle Zählung siehe
 [docs/audits/current-coverage.md](audits/current-coverage.md) (nicht hier
