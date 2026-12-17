@@ -58,6 +58,7 @@ não o podem fazer:
   legível por máquina (Draft 2020-12). Referencia-o a partir de um
   `.json` de lição através de uma chave `"$schema"` de nível de topo
   para obteres autocompletar do IDE e validação inline.
+  Endereço público (para uma IA que não consegue ler este repositório): <https://raw.githubusercontent.com/astrapi69/adaptive-learner-content-template/main/schema/lesson.schema.json>
 - `schema/quality-rules.json`: os mínimos de qualidade partilhados
   (p. ex. número de exercícios, número de respostas aceites de
   free-text), como espelho da engine. O validador de conteúdo do lado
