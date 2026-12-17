@@ -790,7 +790,7 @@ Nachtrag 2026-12-17 (#4137, Owner-Entscheid): Die Review-Zelle von
 `theoryLink` steht jetzt auf ja. Eine Wiederholung mischt Aufgaben aus
 mehreren Lektionen und hat keine eigenen Theorie-Schritte; jeder Schritt
 trägt deshalb Titel und Theorie seiner Herkunftslektion (`review_source`),
-und `RunnerTheoryLink` öffnet diese Theorie in einem Dialog, ohne den Lauf
+und `SourceTheoryLink` öffnet diese Theorie in einem Dialog, ohne den Lauf
 zu verlassen.
 
 Begründung der drei festgelegten Zellen:

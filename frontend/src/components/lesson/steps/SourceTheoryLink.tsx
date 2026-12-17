@@ -1,5 +1,5 @@
 /**
- * RunnerTheoryLink (#4137).
+ * SourceTheoryLink (#4137).
  *
  * The "Re-read theory" link of a runner step that carries its source
  * lesson's context (``step.review_source``, set by the review synthesis).
@@ -13,7 +13,7 @@
  * the recap (exam, timed, ...) or the step has no theory step.
  *
  * @example
- * <RunnerTheoryLink testIdPrefix="review" step={step} enabled={policy.theoryLink} />
+ * <SourceTheoryLink testIdPrefix="review" step={step} enabled={policy.theoryLink} />
  */
 
 import { useState } from "react";
@@ -28,13 +28,13 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import TheoryBody from "../steps/TheoryBody";
+import TheoryBody from "./TheoryBody";
 import { useI18n } from "../../../hooks/ui/useI18n";
 import { useLessonMode } from "../../../hooks/lesson/modes/useLessonMode";
 import type { ContentLessonStep } from "../../../storage/types";
-import type { RunnerTestIdPrefix } from "./types";
+import type { RunnerTestIdPrefix } from "../runner/types";
 
-export interface RunnerTheoryLinkProps {
+export interface SourceTheoryLinkProps {
   testIdPrefix: RunnerTestIdPrefix;
   step: ContentLessonStep;
   /** The runner policy's ``theoryLink`` column. */
@@ -42,11 +42,11 @@ export interface RunnerTheoryLinkProps {
 }
 
 /** The link plus its dialog, or nothing when no theory can be offered. */
-export default function RunnerTheoryLink({
+export default function SourceTheoryLink({
   testIdPrefix,
   step,
   enabled,
-}: RunnerTheoryLinkProps) {
+}: SourceTheoryLinkProps) {
   const { t } = useI18n();
   const { showTheoryRecap } = useLessonMode();
   const [open, setOpen] = useState(false);

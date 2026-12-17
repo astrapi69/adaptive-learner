@@ -47,7 +47,7 @@ import type { ExerciseHandle, ExerciseScored } from "../../exercises";
 import StepExamples from "../steps/StepExamples";
 import TheoryBody from "../steps/TheoryBody";
 import ReviewedFallbackPanel from "../summary/ReviewedFallbackPanel";
-import RunnerTheoryLink from "./RunnerTheoryLink";
+import SourceTheoryLink from "../steps/SourceTheoryLink";
 import { stampHintUsage } from "../../../lib/hints/hint-usage";
 import type { ContentLessonStep, LessonStepResultStored, RawAnswer } from "../../../storage/types";
 import type { RunnerSource, RunnerTestIdPrefix } from "./types";
@@ -148,7 +148,7 @@ export default function RunnerStep({
   const { step } = exerciseProps;
   // #4137 — self-hiding: nothing without the policy, the recap or a theory.
   const theoryLinkNode = (
-    <RunnerTheoryLink testIdPrefix={testIdPrefix} step={step} enabled={theoryLink} />
+    <SourceTheoryLink testIdPrefix={testIdPrefix} step={step} enabled={theoryLink} />
   );
   const exerciseIsMatching = step.exercise?.type === "matching";
   return (
