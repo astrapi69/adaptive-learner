@@ -41,12 +41,6 @@ issues:
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3927
     checked: 2026-10-31
     blocked_by: [adaptive-learner#3926, learn-content-engine#283]
-  adaptive-learner#3926:
-    summary: "review, endless, shuffle, adaptive and error-replay runners skip an exercise's inline examples"
-    waits: nothing
-    detail: "The fix and its test are written in the issue."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3926
-    checked: 2026-10-31
   learn-content-engine#283:
     summary: "cloze_mode tiles: blanks filled from a word bank"
     waits: nothing
@@ -59,18 +53,6 @@ issues:
     detail: "The issue names the fix (select by changed file, imports counted, fail closed) and two probes."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3922
     checked: 2026-10-31
-  adaptive-learner#3921:
-    summary: "131 dead repo paths in the developer help under the doc-refs ceiling"
-    waits: nothing
-    detail: "The fix lists the 12 paths and the two exempt ones; strict doc-refs for docs/help is the open question inside."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3921
-    checked: 2026-10-31
-  adaptive-learner#3896:
-    summary: "settings-about baselines move with every version bump"
-    waits: nothing
-    detail: "The issue names the fix (the displayed version from the visual pin), the binding test and a seeded probe across a version bump."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3896
-    checked: 2026-10-30
   adaptive-learner#3876:
     summary: "data-model help gets an area map as overview"
     waits: nothing
@@ -131,9 +113,9 @@ issues:
   adaptive-learner#3788:
     summary: "restore can revive old or retired content"
     waits: nothing
-    detail: "The numeric version order landed with #3986; retired sets, what the backup carries and repository removal remain."
+    detail: "The numeric version order landed with #3986 and repository removal with #4120; retired sets and what the backup carries remain, the latter a backup-format decision for the owner."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3788
-    checked: 2026-11-27
+    checked: 2026-12-17
 
   adaptive-learner#3783:
     summary: "the visual suite has no phone"
@@ -166,12 +148,6 @@ issues:
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3773
     checked: 2026-10-29
 
-  adaptive-learner#3763:
-    summary: "rule change log keys a commit by the last (#N) of its subject"
-    waits: nothing
-    detail: "A parsing bug with a known cause."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3763
-    checked: 2026-10-29
   adaptive-learner#3733:
     summary: "image-size runners move to ubuntu-26.04 once it is GA"
     waits: external
