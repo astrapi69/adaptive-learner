@@ -138,16 +138,6 @@ export type SessionStatus = (typeof SESSION_STATUSES)[number];
 export const MESSAGE_ROLES = ["user", "assistant", "system"] as const;
 export type MessageRole = (typeof MESSAGE_ROLES)[number];
 
-// --- Languages -----------------------------------------------------------
-
-/**
- * Languages the backend i18n catalogs ship for the v0.1.0
- * release. Reference EN; DE shipped at parity. Adding a new
- * language requires both a ``backend/config/i18n/{code}.yaml``
- * file AND a row in this list.
- */
-export const SUPPORTED_LANGUAGES = ["de", "en", "es", "fr", "el"] as const;
-
 // --- Re-export the API_BASE for unit tests that exercise client ---------
 
 /**
