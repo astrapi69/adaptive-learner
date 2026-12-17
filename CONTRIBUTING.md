@@ -110,10 +110,17 @@ suppress iOS-Safari focus-zoom.
 
 Every UI feature is documented visually. Screenshots are generated
 with Playwright and tracked under `e2e/visual/features/`, doubling as
-pixel-diff regression and a documentation gallery. On any UI change:
+pixel-diff regression and a documentation gallery. They are rendered
+once per release, before the cut, not in each UI PR.
+
+A PR that adds a UI feature adds its `FeatureShot` entry to the
+`FEATURES` map in `e2e/scripts/capture-feature-screenshots.ts` and its
+catalogue row in `e2e/visual/features/README.md`, marked
+`<!-- shot-pending: rendered at the next release -->`. A PR that only
+changes how a feature looks carries no screenshot. At the release:
 
 ```bash
-gh workflow run feature-screenshots.yml --ref <branch> -f update=changed
+gh workflow run feature-screenshots.yml --ref develop -f update=all
 gh run download <run-id> --name feature-screenshots --dir e2e/visual/features
 git status e2e/visual/features   # the artifact holds all PNGs; this shows which moved
 # review every changed PNG, then commit the wanted ones
@@ -124,12 +131,10 @@ Naming: kebab-case folder, `feature.png` (1280x720) desktop and
 `feature.mobile.png` (375x812) mobile, default theme (`dark`), German,
 realistic test data. The PNGs are rendered in CI, in the pinned
 Playwright container of that workflow (font anti-aliasing differs
-between machines; `-f update=all` re-renders every shot);
-`make capture-screenshots` and
+between machines); `make capture-screenshots` and
 `make verify-screenshots` render and compare locally, as a preview.
 Never `--update-snapshots` to silence a diff that reveals a
-real bug. This applies to every PR with UI changes; pure backend /
-launcher / test / docs PRs are exempt. See
+real bug. See
 [`e2e/visual/features/README.md`](e2e/visual/features/README.md) and
 [`docs/developer/testing.md`](docs/developer/testing.md).
 

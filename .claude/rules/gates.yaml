@@ -87,7 +87,7 @@ no_rule:
   mutation-frontend.yml: informational report behind ENABLE_NIGHTLY_MUTATION
   visual-regression.yml: produces baselines; the duty to carry them is visual-baseline-gate.yml
   visual-baseline-sync.yml: housekeeping that pushes CI-rendered baselines onto the PR branch
-  feature-screenshots.yml: dispatch-only renderer (or comparer) of the FeatureShots; the duty to carry them is quality-checks.md "Feature Screenshots", the catalogue/file agreement is the feature-shots check in verify_docs
+  feature-screenshots.yml: dispatch-only renderer (or comparer) of the FeatureShots, run once per release before the cut; the duty to render them is quality-checks.md "Feature Screenshots" and release-workflow.md Step 4c, the catalogue/file agreement is the feature-shots check in verify_docs
   unused-catalog-keys.yml: night-shift report of catalog keys without a consumer older than 14 days (#3444), filed in one issue; not a merge gate so the #2578 translations-first order stays free
   status-board.yml: night-shift check that STATUS.md, BOARD.md and status/waits.yaml match the open issues of the ecosystem (#3889), filed in one issue; every merge and comment moves that state, so it is not a merge gate
   smoke-nightly.yml: night-shift run of the mobile-viewport smoke spec against backend + dev server (#3544), findings filed in one issue; checks function at narrow widths, not layout, and is not a merge gate

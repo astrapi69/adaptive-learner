@@ -17,13 +17,16 @@
  * Generating / updating the baselines: font anti-aliasing differs between
  * machines, so the committed PNGs come from ONE renderer, the pinned
  * Playwright container of ``.github/workflows/feature-screenshots.yml``
- * (the visual baselines' environment, #2715):
- *   1. ``gh workflow run feature-screenshots.yml --ref <branch> -f update=changed``
- *      (builds the dexie frontend, then ``--update-snapshots=changed``;
- *      ``update=all`` re-renders every shot)
+ * (the visual baselines' environment, #2715), once per release before the
+ * cut (``.claude/rules/release-workflow.md`` Step 4c):
+ *   1. ``gh workflow run feature-screenshots.yml --ref develop -f update=all``
+ *      (builds the dexie frontend, then ``--update-snapshots=all``;
+ *      ``update=changed`` renders only the missing and changed shots)
  *   2. Download the ``feature-screenshots`` artifact and REVIEW every PNG
  *      before committing. NEVER ``--update-snapshots`` to silence a diff
- *      that reveals a real bug — fix the bug.
+ *      that reveals a real bug: fix the bug.
+ * A PR that adds a shot adds its ``FEATURES`` entry and its catalogue row
+ * with a ``shot-pending`` marker; the release render brings the PNGs.
  * ``make capture-screenshots`` does the same locally, as a preview.
  *
  * Verifying:

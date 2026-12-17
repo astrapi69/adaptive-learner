@@ -117,7 +117,7 @@ checks:
 
   - id: feature-shots
     verifies: the FeatureShot catalogue (e2e/visual/features/README.md) and the PNGs on disk agree - every referenced file exists, every file has a row, and a shot-pending marker is accepted only while a file of its row is missing (#3182, after #3080 and #3088 merged rows whose renders never landed)
-    rule: quality-checks.md#feature-screenshots-mandatory-on-ui-prs
+    rule: quality-checks.md#feature-screenshots-rendered-at-release
     status: active
     wired_in: make verify-docs; .github/workflows/ci.yml; backend/tests/test_verify_docs_feature_shots.py
     probe: script_exists=backend/tests/test_verify_docs_feature_shots.py | ci_step=.github/workflows/ci.yml::docs-verification::Verify documentation for drift::verify_docs.py
