@@ -127,10 +127,42 @@ def test_the_check_step_still_reads_the_report_it_writes() -> None:
     assert "status_board.py check" in steps[CHECK_STEP]["run"]
 
 
-def test_each_finding_is_one_annotation_and_nothing_says_the_list_is_cut(
-    tmp_path: Path,
-) -> None:
-    """Today: 12 findings write 12 annotations and no total, so GitHub's
-    10-per-step cap hides two without a word."""
+def test_the_total_comes_first_and_names_the_report_issue(tmp_path: Path) -> None:
+    """12 findings: the total and the report issue first, then one
+    annotation per finding, so the 10-per-step cap cuts a list that says
+    it is longer and where the rest is."""
     annotations = _annotations(tmp_path, 12, on_develop=True, existing_issue="3924")
-    assert annotations == [f"::warning::{_finding(index)}" for index in range(12)]
+    assert annotations[0] == "::warning::12 findings, the full list is in the report issue #3924"
+    assert annotations[1:] == [f"::warning::{_finding(index)}" for index in range(12)]
+
+
+def test_a_report_issue_this_run_files_is_named_too(tmp_path: Path) -> None:
+    """The first failing night has no report issue yet; the one the run
+    files carries the pointer."""
+    annotations = _annotations(tmp_path, 12, on_develop=True, created_issue="4200")
+    assert annotations[0] == "::warning::12 findings, the full list is in the report issue #4200"
+
+
+def test_off_develop_the_total_points_at_the_step_summary(tmp_path: Path) -> None:
+    """A working branch files nothing; the full list is in the summary."""
+    annotations = _annotations(tmp_path, 12, on_develop=False)
+    assert annotations[0] == "::warning::12 findings, the full list is in the step summary"
+
+
+@pytest.mark.parametrize(
+    ("findings", "total"),
+    [(1, "1 finding"), (10, "10 findings"), (11, "11 findings")],
+    ids=["one-finding", "exactly-the-cap", "one-over-the-cap"],
+)
+def test_the_total_counts_the_findings(tmp_path: Path, findings: int, total: str) -> None:
+    annotations = _annotations(tmp_path, findings, on_develop=False)
+    assert annotations[0].startswith(f"::warning::{total}, ")
+    assert len(annotations) == findings + 1
+
+
+def test_the_annotations_follow_a_failed_check_even_when_filing_failed() -> None:
+    """Only a check with findings (exit 1) annotates; always() keeps the
+    annotations when the filing step failed, pointing at the summary."""
+    condition = _steps()[ANNOTATE_STEP]["if"]
+    assert "always()" in condition
+    assert "steps.check.outputs.code == '1'" in condition
