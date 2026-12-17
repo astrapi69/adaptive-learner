@@ -23,15 +23,23 @@ its own sha, and sha abbreviations grow with the repository, so a sha key
 made the push-time check unsatisfiable and reported every old row as
 missing. The PR is derived from, in order: a trailing ``(#N)`` in the
 declaring commit's subject; the ``Merge pull request #N`` commit that
-brought it onto the first-parent chain; ``--pr N`` (a pull_request run,
-where neither exists yet); else the row is ``legacy`` and its sha is its
-key.
+brought it onto the first-parent chain; else the row is ``legacy`` and its
+sha is its key.
+
+A pull_request run predicts the key its merge will get (#3763). An
+ordinary PR lands as one squash commit whose subject GitHub ends with
+``(#N)``, so ``--pr N`` names every declaration: a branch commit's own
+subject may end in its issue number, ``feat: x (#100)``, which the squash
+``feat: x (#100) (#200)`` no longer ends in. A back-merge lands as a merge
+commit (``--merge-commit``) and keeps its commits' subjects, so it keeps the
+order above and ``--pr N`` only names a commit that has no PR of its own.
 
 Usage::
 
     python3 scripts/append_rule_change_log.py --range <base>..<head>
     python3 scripts/append_rule_change_log.py --range <base>..<head> --check
     python3 scripts/append_rule_change_log.py --range <base>..<head> --pr 4242 --check
+    python3 scripts/append_rule_change_log.py --range <base>..<head> --pr 4242 --merge-commit --check
 
 ``--check`` reports what WOULD be appended, plus duplicate rows, and exits
 1 when the log is out of date; without it the file is rewritten.
@@ -171,8 +179,14 @@ def range_head(rev_range: str) -> str:
     return rev_range.split("..", 1)[1] if ".." in rev_range else rev_range
 
 
-def declarations(root: Path, rev_range: str, pr_override: str | None) -> list[Declaration]:
-    """One entry per declaration block, oldest commit first."""
+def declarations(
+    root: Path, rev_range: str, pr_override: str | None, merge_commit: bool = False
+) -> list[Declaration]:
+    """One entry per declaration block, oldest commit first.
+
+    ``pr_override`` names every declaration of a PR that lands as a squash;
+    with ``merge_commit`` it only names commits git cannot key (#3763).
+    """
     raw = git(root, "log", rev_range, "--format=%x00%H%x1f%ad%x1f%s%x1f%B", "--date=short")
     resolver = PrResolver(root, range_head(rev_range))
     found: list[Declaration] = []
@@ -186,7 +200,10 @@ def declarations(root: Path, rev_range: str, pr_override: str | None) -> list[De
         texts = blocks(message)
         if not texts:
             continue
-        pr = resolver.resolve(sha, subject) or pr_override or LEGACY
+        if pr_override and not merge_commit:
+            pr = pr_override
+        else:
+            pr = resolver.resolve(sha, subject) or pr_override or LEGACY
         found.extend(Declaration(date, sha, pr, text) for text in texts)
     return list(reversed(found))
 
@@ -255,6 +272,11 @@ def main() -> int:
         default=None,
         help="PR description; its declarations count too (they reach develop via the squash), needs --pr",
     )
+    parser.add_argument(
+        "--merge-commit",
+        action="store_true",
+        help="the PR lands as a merge commit (a back-merge), so its commits keep their subjects; needs --pr",
+    )
     args = parser.parse_args()
 
     root = (
@@ -263,7 +285,10 @@ def main() -> int:
     log = root / LOG_PATH
     pr_override = f"#{str(args.pr).lstrip('#')}" if args.pr else None
 
-    entries = declarations(root, args.range, pr_override)
+    if args.merge_commit and not pr_override:
+        print("rule-change-log: --merge-commit needs --pr", file=sys.stderr)
+        return 1
+    entries = declarations(root, args.range, pr_override, args.merge_commit)
     if args.pr_body:
         if not pr_override:
             print("rule-change-log: --pr-body needs --pr", file=sys.stderr)
