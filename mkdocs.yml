@@ -117,6 +117,7 @@ plugins:
             Release-Prozess: Release workflow
             Für Content-Ersteller: For content creators
             Überblick: Overview
+            Lektionen mit einer KI erstellen: Create lessons with an AI
             Mentor-Modus: Mentor mode
             Content-Repos: Content repos
             Buchempfehlungen: Book recommendations
@@ -189,6 +190,7 @@ plugins:
             Release-Prozess: Flujo de publicación
             Für Content-Ersteller: Para creadores de contenido
             Überblick: Visión general
+            Lektionen mit einer KI erstellen: Crear lecciones con una IA
             Mentor-Modus: Modo mentor
             Content-Repos: Repositorios de contenido
             Buchempfehlungen: Recomendaciones de libros
@@ -257,6 +259,7 @@ plugins:
             Release-Prozess: Processus de publication
             Für Content-Ersteller: Pour les créateurs de contenu
             Überblick: Vue d'ensemble
+            Lektionen mit einer KI erstellen: Créer des leçons avec une IA
             Mentor-Modus: Mode mentor
             Content-Repos: Dépôts de contenu
             Buchempfehlungen: Recommandations de livres
@@ -330,6 +333,7 @@ plugins:
             Release-Prozess: Ροή έκδοσης
             Für Content-Ersteller: Για δημιουργούς περιεχομένου
             Überblick: Επισκόπηση
+            Lektionen mit einer KI erstellen: Δημιουργία μαθημάτων με AI
             Mentor-Modus: Λειτουργία μέντορα
             Content-Repos: Αποθετήρια περιεχομένου
             Buchempfehlungen: Προτάσεις βιβλίων
@@ -403,6 +407,7 @@ plugins:
             Release-Prozess: Fluxo de lançamento
             Für Content-Ersteller: Para criadores de conteúdo
             Überblick: Visão geral
+            Lektionen mit einer KI erstellen: Criar lições com uma IA
             Mentor-Modus: Modo mentor
             Content-Repos: Repositórios de conteúdo
             Buchempfehlungen: Recomendações de livros
@@ -476,6 +481,7 @@ plugins:
             Release-Prozess: Yayın süreci
             Für Content-Ersteller: İçerik oluşturanlar için
             Überblick: Genel bakış
+            Lektionen mit einer KI erstellen: Yapay zeka ile ders oluşturma
             Mentor-Modus: Mentor modu
             Content-Repos: İçerik depoları
             Buchempfehlungen: Kitap önerileri
@@ -550,6 +556,7 @@ plugins:
             Release-Prozess: リリースワークフロー
             Für Content-Ersteller: コンテンツ作成者向け
             Überblick: 概要
+            Lektionen mit einer KI erstellen: AI でレッスンを作る
             Mentor-Modus: メンターモード
             Content-Repos: コンテンツリポジトリ
             Buchempfehlungen: 書籍の推薦
@@ -664,6 +671,7 @@ nav:
   - Release-Prozess: de/developer/release.md
 - Für Content-Ersteller:
   - Überblick: de/content-creation/overview.md
+  - Lektionen mit einer KI erstellen: de/content-creation/ai-authoring.md
   - Mentor-Modus: de/content-creation/mentor-mode.md
   - Content-Repos: de/content-creation/content-repos.md
   - Buchempfehlungen: de/content-creation/books.md

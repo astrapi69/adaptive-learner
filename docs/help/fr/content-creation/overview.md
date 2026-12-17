@@ -119,6 +119,7 @@ contenu assistée par IA ; elle ne bloque jamais le partage.
 
 ## Pages connexes
 
+- [Créer des leçons avec une IA](ai-authoring.md) - liens publics et un prompt pour briefer une IA de chat
 - [Créer des contenus de leçon (développeur)](../developer/authoring-content.md) - détails du schéma, ressources, cartes code/formule
 - [Recommandations de livres](books.md) - gérer `books.yaml`
 - [Plusieurs dépôts de contenu](../features/content-repos.md) - connecter son propre dépôt

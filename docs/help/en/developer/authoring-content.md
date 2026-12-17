@@ -55,6 +55,7 @@ drift can no longer:
   JSON Schema (Draft 2020-12). Reference it from a lesson `.json`
   via a top-level `"$schema"` key to get IDE autocomplete and
   inline validation.
+  Public address (for an AI that cannot read this repository): <https://raw.githubusercontent.com/astrapi69/adaptive-learner-content-template/main/schema/lesson.schema.json>
 - `schema/quality-rules.json` - the shared quality minimums (e.g.
   exercise counts, free-text accept counts), mirrored from the
   engine. The client-side content validator reads the same numbers
