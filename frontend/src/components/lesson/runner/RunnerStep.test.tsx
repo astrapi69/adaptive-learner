@@ -175,6 +175,35 @@ describe("RunnerStep", () => {
     expect(screen.getByTestId("mock-exercise")).toHaveAttribute("data-reviewed", "locked");
   });
 
+  it("drops the exercise's inline examples, pinned before #3926", () => {
+    const step = {
+      ...STEP,
+      exercise: {
+        ...STEP.exercise,
+        examples: [
+          {content: "Merci beaucoup !", title: "Thanks", language: null},
+          {content: "De rien.", title: null, language: null},
+        ],
+      },
+    };
+    render(
+      <RunnerStep
+        testIdPrefix="review"
+        step={step}
+        source={makeSource()}
+        exerciseRef={createRef<ExerciseHandle>()}
+        enteredReviewed={false}
+        reviewedRaw={null}
+        stored={undefined}
+        onInteraction={vi.fn()}
+        onChecked={vi.fn()}
+        onScored={vi.fn()}
+      />,
+    );
+    expect(screen.queryByTestId("step-examples-exercise")).toBeNull();
+    expect(screen.getByTestId("mock-exercise")).toBeInTheDocument();
+  });
+
   it("edge: locked re-entry without a raw answer renders the fallback panel instead", () => {
     render(
       <RunnerStep
