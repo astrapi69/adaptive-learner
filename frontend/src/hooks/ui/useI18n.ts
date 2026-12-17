@@ -270,8 +270,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       // Nullish, not falsy: an explicit empty-string fallback means "render
       // nothing", never the raw dot-notation key (#1667 / #1676).
       return fallback ?? key;
-      // eslint-disable-next-line react-hooks/exhaustive-deps
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [strings, lang],
   );
 
