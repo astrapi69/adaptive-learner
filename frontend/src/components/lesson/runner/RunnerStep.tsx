@@ -9,7 +9,9 @@
  * hint-stamped element attempts (#594) through the source. A step
  * re-entered with a stored result hands the dispatcher its ``reviewed``
  * raw answer, or the fallback panel when no raw answer exists; the
- * auto-advance is suppressed on such a re-entry (#1921).
+ * auto-advance is suppressed on such a re-entry (#1921). The exercise's
+ * inline worked examples render before the answer controls, as on the
+ * lesson page (#3926).
  *
  * A theory step (the adaptive lesson opens on one it borrows from the
  * source lesson, #3224) renders its authored content through
@@ -42,6 +44,7 @@ import type { Ref } from "react";
 import { AutoAdvanceSuppressedProvider } from "../../exercises/feedback/auto-advance-gate";
 import { ExerciseDispatcher } from "../../exercises";
 import type { ExerciseHandle, ExerciseScored } from "../../exercises";
+import StepExamples from "../steps/StepExamples";
 import TheoryBody from "../steps/TheoryBody";
 import ReviewedFallbackPanel from "../summary/ReviewedFallbackPanel";
 import { stampHintUsage } from "../../../lib/hints/hint-usage";
@@ -100,19 +103,24 @@ function RunnerExercise({
     return <ReviewedFallbackPanel exercise={step.exercise} stored={stored} />;
   }
   return (
-    <AutoAdvanceSuppressedProvider suppressed={enteredReviewed}>
-      <ExerciseDispatcher
-        ref={exerciseRef}
-        controlled
-        onInteraction={onInteraction}
-        reviewed={reviewedRaw}
-        step={step}
-        setId={source.setId}
-        lessonId={source.lessonId}
-        cards={source.cards}
-        onComplete={handleComplete}
-      />
-    </AutoAdvanceSuppressedProvider>
+    <>
+      {/* #3926 — the inline worked examples come BEFORE the answer
+                controls, as on the lesson page (LessonStepView, #1326). */}
+      <StepExamples examples={step.exercise?.examples ?? []} context="exercise" />
+      <AutoAdvanceSuppressedProvider suppressed={enteredReviewed}>
+        <ExerciseDispatcher
+          ref={exerciseRef}
+          controlled
+          onInteraction={onInteraction}
+          reviewed={reviewedRaw}
+          step={step}
+          setId={source.setId}
+          lessonId={source.lessonId}
+          cards={source.cards}
+          onComplete={handleComplete}
+        />
+      </AutoAdvanceSuppressedProvider>
+    </>
   );
 }
 
