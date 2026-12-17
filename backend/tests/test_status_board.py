@@ -671,17 +671,16 @@ NOW_REPOS = (
 
 
 def test_status_now_carries_no_open_pr_count():
-    # #4003 pin: today Now ends with the open pull request count.
+    # #4003 - the count moves with every new pull request, without any issue
+    # movement, and turned the fresh-render check red.
     lines = _now_lines(_FakeNowGitHub(3), "astrapi69", NOW_REPOS)
-    assert lines == (
-        "adaptive-learner: v2.18.0 (GitHub Release, 2026-12-06)",
-        "Open pull requests: 6 (adaptive-learner 3, alc-ai 3)",
-    )
+    assert lines == ("adaptive-learner: v2.18.0 (GitHub Release, 2026-12-06)",)
 
 
 def test_status_now_is_the_same_for_any_number_of_open_prs():
-    # #4003 pin: today a different number of open pull requests changes Now.
-    assert _now_lines(_FakeNowGitHub(0), "astrapi69", NOW_REPOS) != _now_lines(
+    # #4003 counter-probe: a different number of open pull requests renders
+    # the identical Now section, so the checked file cannot drift by it.
+    assert _now_lines(_FakeNowGitHub(0), "astrapi69", NOW_REPOS) == _now_lines(
         _FakeNowGitHub(8), "astrapi69", NOW_REPOS
     )
 
