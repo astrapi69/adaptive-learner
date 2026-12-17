@@ -335,3 +335,26 @@ def test_restore_synthesized_manifest_leaves_a_missing_target_language_empty():
     restored = read_manifest(_cache_root(), "user-generated", set_id, "1.0.0").sets[0]
     assert restored.target_language == ""
     assert restored.source_language == "en"
+
+
+def test_restore_of_an_older_version_leaves_the_newer_one_active():
+    """#3788: an older backed-up version never becomes the latest one.
+
+    Dexie half: ``frontend/src/storage/backup/backup-content-sets.test.ts``.
+    """
+    from adaptive_learner_content_loader.cache import latest_cached_version
+
+    source = "astrapi69/adaptive-learner-content"
+    _seed_cached_set(source, "fr-a1", "1.10.0")
+    older = {
+        "source": source,
+        "set_id": "fr-a1",
+        "version": "1.9.3",
+        "files": [
+            {"filename": "manifest.yaml", "body": _MANIFEST, "encoding": "text"},
+            {"filename": "lessons/01.json", "body": _LESSON, "encoding": "text"},
+        ],
+    }
+    summary = restore_content_sets([older])
+    assert summary["errors"] == []
+    assert latest_cached_version(_cache_root(), source, "fr-a1") == "1.10.0"
