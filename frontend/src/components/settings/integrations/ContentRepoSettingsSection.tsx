@@ -41,6 +41,7 @@ import RemoveRepoDialog from "./RemoveRepoDialog";
 import {
   OFFICIAL_SOURCE,
   addUserRepo,
+  deleteRepoSets,
   isOfficialSource,
   moveUserRepo,
   parseGitHubRepoUrl,
@@ -451,6 +452,9 @@ export default function ContentRepoSettingsSection() {
         const learnerData = deleteProgress
           ? await planAtConfirm(removePlan, () => planRepoDeletionOrThrow(source))
           : null;
+        // #3788 - the dialog promises the downloaded content goes too. It
+        // goes first, so a failed delete leaves the repo connected to retry.
+        await deleteRepoSets(source);
         await removeUserRepo(source);
         clearRepoToken(source);
         clearRepoRating(source);
