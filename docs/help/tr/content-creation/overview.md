@@ -110,6 +110,7 @@ denetimi vardır; bu hiçbir zaman paylaşmayı engellemez.
 
 ## İlgili sayfalar
 
+- [Yapay zeka ile ders oluşturma](ai-authoring.md) - herkese açık bağlantılar ve bir sohbet yapay zekasını yönlendirmek için istem
 - [Ders içeriği oluşturma (Geliştirici)](../developer/authoring-content.md) - şema ayrıntıları, asset'ler, kod/formül kartları
 - [Kitap önerileri](books.md) - `books.yaml` bakımı
 - [Birden Çok İçerik Repository'si](../features/content-repos.md) - kendi repoyu bağla

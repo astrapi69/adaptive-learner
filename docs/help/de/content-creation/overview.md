@@ -141,6 +141,7 @@ blockiert das Teilen nie.
 
 ## Verwandte Seiten
 
+- [Lektionen mit einer KI erstellen](ai-authoring.md) - öffentliche Links und ein Prompt, um eine Chat-KI einzuweisen
 - [Lektionsinhalte erstellen (Entwickler)](../developer/authoring-content.md) - Schemadetails, Assets, Code-/Formel-Karten
 - [Buchempfehlungen](books.md) - `books.yaml` pflegen
 - [Mehrere Content-Repositories](../features/content-repos.md) - eigenes Repo verbinden

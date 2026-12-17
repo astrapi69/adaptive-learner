@@ -116,6 +116,7 @@ ela nunca bloqueia a partilha.
 
 ## Páginas relacionadas
 
+- [Criar lições com uma IA](ai-authoring.md) - ligações públicas e um prompt para instruir uma IA de chat
 - [Criar conteúdos de lições (programador)](../developer/authoring-content.md) - detalhes do esquema, assets, cartões de código/fórmula
 - [Recomendações de livros](books.md) - manter `books.yaml`
 - [Múltiplos repositórios de conteúdo](../features/content-repos.md) - ligar repo próprio

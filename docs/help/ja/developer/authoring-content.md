@@ -59,6 +59,7 @@ Pydantic 層（`adaptive_learner_content_loader.schema`）は、その
   JSON Schema（Draft 2020-12）。レッスンの `.json` からトップ
   レベルの `"$schema"` キーで参照すると、IDE の自動補完と
   インライン検証が得られます。
+  公開アドレス（このリポジトリを読めない AI 向け）：<https://raw.githubusercontent.com/astrapi69/adaptive-learner-content-template/main/schema/lesson.schema.json>
 - `schema/quality-rules.json`：共有の品質最低ライン（例：演習数、
   free-text の許容回答数）で、エンジンのミラーです。クライアント側の
   コンテンツバリデーターは同じ値をエンジンパッケージから直接

@@ -103,6 +103,7 @@ ISBN/ASIN）を付けられ、後でレッスンを編集しても保持され�
 
 ## 関連ページ
 
+- [AI でレッスンを作る](ai-authoring.md) - 公開リンクと、チャット AI に指示するためのプロンプト
 - [レッスンコンテンツを作成する（開発者向け）](../developer/authoring-content.md) - スキーマの詳細、アセット、コード／数式カード
 - [書籍の推薦](books.md) - `books.yaml` の管理
 - [複数のコンテンツリポジトリ](../features/content-repos.md) - 自分のリポジトリを接続する

@@ -56,6 +56,7 @@ artefacts, και πύλες byte-ισοτιμίας αποδεικνύουν ό
   αναγνώσιμο JSON Schema (Draft 2020-12). Αναφέρσου σε αυτό από ένα
   `.json` μαθήματος μέσω ενός κλειδιού `"$schema"` κορυφαίου
   επιπέδου, για αυτόματη συμπλήρωση IDE και inline επικύρωση.
+  Δημόσια διεύθυνση (για ένα AI που δεν μπορεί να διαβάσει αυτό το αποθετήριο): <https://raw.githubusercontent.com/astrapi69/adaptive-learner-content-template/main/schema/lesson.schema.json>
 - `schema/quality-rules.json`: τα κοινά ελάχιστα ποιότητας (π.χ.
   αριθμός ασκήσεων, αριθμός αποδεκτών απαντήσεων free-text), ως
   καθρέφτης του engine. Ο client-side validator περιεχομένου διαβάζει
