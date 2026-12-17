@@ -111,6 +111,14 @@ Values kept only in this browser, such as display settings, are applied as
 in a merge: what the backup holds replaces yours, what it does not hold
 stays.
 
+A setting you changed after the backup returns to the backup's value: a
+restore brings back the saved state. Two things are never overwritten: the
+profile this device is signed in as, and the device's own diagnostic log and
+diagnostics switch. A backup carries the diagnostic log so it can be read
+from the file, but restoring it leaves the log of the restoring device alone.
+The one-click full backup in **Settings → Data → Data export** contains the
+same content as the backup under **Create backup**.
+
 ---
 
 ## Cross-identity import

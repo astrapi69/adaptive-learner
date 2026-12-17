@@ -118,6 +118,15 @@ Los valores que solo se guardan en este navegador, como los ajustes de
 visualización, se aplican como al combinar: lo que contiene la copia
 sustituye al tuyo, lo que no contiene se queda.
 
+Un ajuste que cambiaste después de la copia vuelve al valor de la copia: la
+restauración recupera el estado guardado. Dos cosas nunca se sobrescriben: el
+perfil con el que este dispositivo ha iniciado sesión y el registro de
+diagnóstico propio del dispositivo junto con su interruptor. Una copia incluye
+el registro de diagnóstico para poder leerlo desde el archivo, pero al
+restaurar no se toca el registro del dispositivo que restaura. La copia
+completa de un clic en **Ajustes → Datos → Exportación de datos** contiene lo
+mismo que la copia de **Crear copia de seguridad**.
+
 ---
 
 ## Importación entre identidades

@@ -331,6 +331,9 @@
 | TC-0809 | The "Media" group with the "Speech recordings" category is visible, NOT checked by default (unlike Learning projects/Curricula/ Progress/Subjects, which are pre-selected) | | | |
 | TC-0810 | Without checking it: the exported file contains NO `speech_recordings` rows, even when some exist | | | |
 | TC-0811 | Checking it + export: the file contains the user's `speech_recordings` rows | | | |
+| TC-1039 | Restore a backup after changing a setting (e.g. the theme) following the backup: the setting returns to the value saved in the backup | | | |
+| TC-1040 | Restore a backup made on another device that had Developer Mode and the diagnostics log on: this device keeps its own diagnostics log and switch (the log of the backup is only in the file) | | | |
+| TC-1041 | Settings > Data > "Full backup" file and the "Create backup" file hold the same blocks: both contain `local_storage`, `plugin_settings` and `ai_validation_results` | | | |
 
 ### TS-0117 PRIO 11: Preset Avatar Gallery (#2848)
 
