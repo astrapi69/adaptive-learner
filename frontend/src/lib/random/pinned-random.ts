@@ -7,7 +7,8 @@
  * draw anywhere else on the page (confetti, sound, another consumer) cannot
  * shift its sequence, and the per-mount exercise seed stops reading the clock.
  * The daily missions take their seed identity from the pin instead of the
- * learner's random id (#3824).
+ * learner's random id (#3824), and the About section shows a fixed version
+ * instead of the build's (#3896).
  *
  * Nothing in the app writes the pin. Without it the seam is inert: no
  * storage, no URL parameter, no UI, and exactly the production randomness
@@ -171,4 +172,34 @@ export function mountShuffleSeed(key: string): string {
 export function missionSeedIdentity(userId: string): string {
     const pin = readRandomPin();
     return pin === null ? userId : `random-pin-${pin.streamSeed}`;
+}
+
+/**
+ * The version the About section shows under a pin (#3896): the one the
+ * three ``settings-about`` baselines were captured with.
+ *
+ * It is a display value for visual runs, not the build's version, and it
+ * does not follow releases: the build's version still comes from
+ * ``__APP_VERSION__``. Moving it re-renders those baselines, so
+ * ``visual-pin-binding.test.ts`` pins it.
+ */
+export const PINNED_VERSION = "2.18.0";
+
+/**
+ * The app version the About section shows: ``version`` in production,
+ * {@link PINNED_VERSION} under a pin (#3896).
+ *
+ * The build's version is a build-time value that changes with every
+ * release, and the About motifs show it in one small box that stays under
+ * the diff tolerance, so each bump moved three baselines in silence. Without
+ * a pin, or with a malformed one, the version passes through unchanged.
+ *
+ * @param version - The build's version, e.g. ``info.app.version``.
+ * @returns The version to display.
+ *
+ * @example
+ * <VersionCard version={pinnedAppVersion(info.app.version)} />
+ */
+export function pinnedAppVersion(version: string): string {
+    return readRandomPin() === null ? version : PINNED_VERSION;
 }
