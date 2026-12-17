@@ -938,8 +938,6 @@
     "xp_notifications_help": "XP kazanırken yüzen «+50 XP» animasyonu.",
     "badge_notifications": "Rozet bildirimlerini göster",
     "badge_notifications_help": "Yeni rozet kazandığında bildirim.",
-    "daily_session_goal": "Günlük oturum hedefi",
-    "daily_session_goal_help": "İlerleme göstergesi olarak gün başına oturum.",
     "daily_goal_minutes": "Günlük öğrenme hedefi",
     "daily_goal_minutes_help": "Günlük dakika. Halka bugünün ilerlemesini gösterir.",
     "daily_plan_enabled": "Panoda günlük plan",
@@ -2652,7 +2650,6 @@
         "no_answer": "(yok)",
         "weak_areas": "Zayıf alanlar"
       },
-      "mark_complete": "Tamamlandı olarak işaretle",
       "mark_complete_needs_profile": "İlerlemeni kaydetmek için bir öğrenme profili oluştur",
       "mark_complete_failed": "Tamamlama kaydedilemedi",
       "next_lesson": "Sonraki ders",

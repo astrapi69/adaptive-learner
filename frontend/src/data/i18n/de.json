@@ -938,8 +938,6 @@
     "xp_notifications_help": "Schwebende „+50 XP\"-Animation beim Verdienen.",
     "badge_notifications": "Abzeichen-Benachrichtigungen anzeigen",
     "badge_notifications_help": "Toast, wenn ein neues Abzeichen verdient wurde.",
-    "daily_session_goal": "Tägliches Sitzungsziel",
-    "daily_session_goal_help": "Sitzungen pro Tag als Fortschrittshinweis.",
     "daily_goal_minutes": "Tägliches Lernziel",
     "daily_goal_minutes_help": "Minuten pro Tag. Der Ring zeigt den heutigen Fortschritt.",
     "daily_plan_enabled": "Tagesplan auf dem Dashboard",
@@ -2652,7 +2650,6 @@
         "no_answer": "(keine)",
         "weak_areas": "Schwache Bereiche"
       },
-      "mark_complete": "Als abgeschlossen markieren",
       "mark_complete_needs_profile": "Lege ein Lernprofil an, um deinen Fortschritt zu speichern",
       "mark_complete_failed": "Abschluss konnte nicht gespeichert werden",
       "next_lesson": "Nächste Lektion",

@@ -938,8 +938,6 @@
     "xp_notifications_help": "XP獲得時の「+50 XP」フローティングアニメーション。",
     "badge_notifications": "バッジ通知を表示",
     "badge_notifications_help": "新しいバッジを獲得したときの通知。",
-    "daily_session_goal": "1日のセッション目標",
-    "daily_session_goal_help": "進捗の目安として1日あたりのセッション数。",
     "daily_goal_minutes": "1日の学習目標",
     "daily_goal_minutes_help": "1日あたりの分数。リングは今日の進捗を表示します。",
     "daily_plan_enabled": "ダッシュボードに今日のプランを表示",
@@ -2652,7 +2650,6 @@
         "no_answer": "(なし)",
         "weak_areas": "弱点"
       },
-      "mark_complete": "完了としてマーク",
       "mark_complete_needs_profile": "進捗を保存するには学習プロファイルを作成してください",
       "mark_complete_failed": "完了の保存に失敗しました",
       "next_lesson": "次のレッスン",

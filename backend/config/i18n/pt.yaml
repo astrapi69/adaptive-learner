@@ -895,8 +895,6 @@ settings:
   xp_notifications_help: Animação flutuante «+50 XP» ao ganhar.
   badge_notifications: Mostrar notificações de emblemas
   badge_notifications_help: Aviso quando um novo emblema é ganho.
-  daily_session_goal: Meta diária de sessões
-  daily_session_goal_help: Sessões por dia como indicador de progresso.
   daily_goal_minutes: Meta de aprendizagem diária
   daily_goal_minutes_help: Minutos por dia. O anel mostra o progresso de hoje.
   daily_plan_enabled: "Plano diário no painel"
@@ -2461,7 +2459,6 @@ lesson:
       your_answer: "Sua resposta"
       no_answer: "(nenhuma)"
       weak_areas: "Áreas fracas"
-    mark_complete: "Marcar como concluída"
     mark_complete_needs_profile: "Crie um perfil de aprendizagem para salvar seu progresso"
     mark_complete_failed: "Falha ao salvar a conclusão"
     next_lesson: "Próxima lição"
