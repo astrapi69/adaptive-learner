@@ -100,5 +100,6 @@ export function useEndlessSource({setId}: UseEndlessSourceOptions): RunnerSource
         },
         goNext,
         recordStepAttempts: endless.recordStepAttempts,
+        lessonContext: endless.lessonContext,
     };
 }

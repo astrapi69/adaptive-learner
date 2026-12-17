@@ -211,3 +211,18 @@ describe("useReviewSource: summary data and run identity", () => {
     expect(result.current.runKey).toContain("fr-a1");
   });
 });
+
+describe("#4139 the review source carries the lesson context", () => {
+  it("maps the synthesised lesson's domain and pair for the exercise renderers", () => {
+    useReviewLessonMock.mockReturnValue({
+      ...BASE,
+      lesson: {...LESSON, domain: "psychology", source_language: "de", target_language: "de"},
+    });
+    const {result} = renderHook(() => useReviewSource({setId: "fr-a1", limit: 20}));
+    expect(result.current.lessonContext).toEqual({
+      domain: "psychology",
+      sourceLanguage: "de",
+      targetLanguage: "de",
+    });
+  });
+});

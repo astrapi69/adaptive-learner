@@ -39,7 +39,7 @@ function cached(context: Partial<ContentLesson>): Map<string, ContentLesson> {
 }
 
 describe("#4139 the adaptive lesson carries its set's context", () => {
-  it("today drops the domain and pair of the cached lessons", () => {
+  it("takes over the domain and pair of the cached lessons", () => {
     const lesson = generateAdaptiveLesson(NO_ERRORS, [], {
       lessons: cached({
         domain: "psychology",
@@ -50,9 +50,9 @@ describe("#4139 the adaptive lesson carries its set's context", () => {
       set_id: "psychologie",
       now: NOW,
     });
-    expect(lesson.domain).toBeUndefined();
-    expect(lesson.source_language).toBeUndefined();
-    expect(lesson.target_language).toBeUndefined();
+    expect(lesson.domain).toBe("psychology");
+    expect(lesson.source_language).toBe("de");
+    expect(lesson.target_language).toBe("de");
   });
 
   it("sets nothing when no cached lesson carries a field", () => {

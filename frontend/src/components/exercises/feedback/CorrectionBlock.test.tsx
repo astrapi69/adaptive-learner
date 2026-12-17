@@ -16,6 +16,7 @@ import {MemoryRouter} from "react-router";
 import {beforeEach, describe, expect, it, vi} from "vitest";
 
 import CorrectionBlock from "./CorrectionBlock";
+import {NO_LESSON_CONTEXT} from "../../../lib/lesson/lesson-context";
 import type {
     ContentLesson,
     ElementError,
@@ -726,6 +727,7 @@ describe("CorrectionBlock: folded-in full-replay CTA (#2496)", () => {
         exercises: [],
         cards: [],
         lessonTitle: "Articles",
+        lessonContext: NO_LESSON_CONTEXT,
     };
 
     it("#2570 — renders the replay CTA directly when no cloze generates, no expand step", async () => {

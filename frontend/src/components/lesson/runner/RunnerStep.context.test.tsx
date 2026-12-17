@@ -6,7 +6,7 @@
  * its column labels from them (#149, #2392) and the dispatcher its speech
  * language. A runner step passed none, so a knowledge set's matching step in
  * review read "Term / Translation" and a language set's lost its language
- * names. Pinned here: today the dispatcher gets none of the three.
+ * names. ``RunnerStep`` now passes the source's ``lessonContext``.
  */
 
 import "@testing-library/jest-dom/vitest";
@@ -14,6 +14,7 @@ import { render } from "@testing-library/react";
 import { createRef } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { LessonContext } from "../../../lib/lesson/lesson-context";
 import type { ContentLessonStep } from "../../../storage/types";
 import type { ExerciseHandle } from "../../exercises";
 import RunnerStep from "./RunnerStep";
@@ -50,7 +51,7 @@ const STEP: ContentLessonStep = {
   },
 };
 
-function makeSource(): RunnerSource {
+function makeSource(lessonContext?: LessonContext): RunnerSource {
   return {
     status: "ready",
     error: null,
@@ -65,6 +66,7 @@ function makeSource(): RunnerSource {
     tallies: { correct: 0, total: 0 },
     goNext: vi.fn(),
     recordStepAttempts: vi.fn().mockResolvedValue(undefined),
+    ...(lessonContext ? { lessonContext } : {}),
   };
 }
 
@@ -93,11 +95,30 @@ function lastProps(): Record<string, unknown> {
 describe("#4139 RunnerStep passes the lesson context to the exercise", () => {
   beforeEach(() => dispatcherProps.mockClear());
 
-  it("today hands the dispatcher no domain and no pair", () => {
+  it.each<[string, LessonContext]>([
+    [
+      "a knowledge set",
+      { domain: "psychology", sourceLanguage: "de", targetLanguage: "de" },
+    ],
+    [
+      "a language set",
+      { domain: "language", sourceLanguage: "de", targetLanguage: "fr" },
+    ],
+  ])("hands %s's domain and pair to the dispatcher", (_name, context) => {
+    mount(makeSource(context));
+    expect(lastProps()).toMatchObject({
+      domain: context.domain,
+      sourceLanguage: context.sourceLanguage,
+      targetLanguage: context.targetLanguage,
+    });
+  });
+
+  it("hands null for a source without a context", () => {
     mount(makeSource());
-    const props = lastProps();
-    expect(props.domain).toBeUndefined();
-    expect(props.sourceLanguage).toBeUndefined();
-    expect(props.targetLanguage).toBeUndefined();
+    expect(lastProps()).toMatchObject({
+      domain: null,
+      sourceLanguage: null,
+      targetLanguage: null,
+    });
   });
 });

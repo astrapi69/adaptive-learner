@@ -128,3 +128,12 @@ describe("useEndlessSource: timer, pause and end", () => {
         expect(result.current.isSummary).toBe(false);
     });
 });
+
+describe("#4139 the endless source carries the lesson context", () => {
+    it("passes the stream's lesson context on to the exercise renderers", () => {
+        const lessonContext = {domain: "psychology", sourceLanguage: "de", targetLanguage: "de"};
+        useEndlessLessonMock.mockReturnValue({...BASE, lessonContext});
+        const {result} = renderHook(() => useEndlessSource({setId: "fr-a1"}));
+        expect(result.current.lessonContext).toEqual(lessonContext);
+    });
+});

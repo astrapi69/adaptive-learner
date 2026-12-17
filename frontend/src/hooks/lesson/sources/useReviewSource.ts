@@ -26,6 +26,7 @@
 import {useCallback, useState} from "react";
 
 import type {RunnerSource, RunnerSourceStatus} from "../../../components/lesson/runner/types";
+import {lessonContextOf} from "../../../lib/lesson/lesson-context";
 import {countCoveredElements} from "../../../lib/review/review-lesson";
 import type {ContentLessonStep, ElementAttempt} from "../../../storage/types";
 import {useI18n} from "../../ui/useI18n";
@@ -129,6 +130,7 @@ export function useReviewSource({setId, limit}: UseReviewSourceOptions): ReviewS
         goNext: review.goNext,
         goPrev: review.goPrev,
         recordStepAttempts,
+        lessonContext: lessonContextOf(review.lesson),
         reload,
         neutral: (review.queue ?? []).some((item) => item.error_count === 0),
     };

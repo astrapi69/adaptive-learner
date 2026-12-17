@@ -74,25 +74,25 @@ function synthesize(context: Partial<ContentLesson>): ContentLesson {
 }
 
 describe("#4139 the review lesson carries its set's context", () => {
-  it("today drops a knowledge set's domain and pair", () => {
+  it("takes over a knowledge set's domain and pair", () => {
     const lesson = synthesize({
       domain: "psychology",
       source_language: "de",
       target_language: "de",
     });
-    expect(lesson.domain).toBeUndefined();
-    expect(lesson.source_language).toBeUndefined();
-    expect(lesson.target_language).toBeUndefined();
+    expect(lesson.domain).toBe("psychology");
+    expect(lesson.source_language).toBe("de");
+    expect(lesson.target_language).toBe("de");
   });
 
-  it("today drops a language set's pair", () => {
+  it("takes over a language set's pair", () => {
     const lesson = synthesize({
       domain: "language",
       source_language: "en",
       target_language: "fr",
     });
-    expect(lesson.source_language).toBeUndefined();
-    expect(lesson.target_language).toBeUndefined();
+    expect(lesson.source_language).toBe("en");
+    expect(lesson.target_language).toBe("fr");
   });
 
   it("sets nothing when the source lesson carries nothing", () => {

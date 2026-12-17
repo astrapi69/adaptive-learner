@@ -43,7 +43,7 @@ function source(
 }
 
 describe("#4139 the shuffle lesson carries its set's context", () => {
-  it("today drops the domain and pair of its source lessons", () => {
+  it("takes over the domain and pair of its source lessons", () => {
     const lesson = buildShuffleLesson(
       [
         source("01.json", {
@@ -59,9 +59,9 @@ describe("#4139 the shuffle lesson carries its set's context", () => {
       ],
       { title: "Shuffle", rng: () => 0.5 },
     );
-    expect(lesson.domain).toBeUndefined();
-    expect(lesson.source_language).toBeUndefined();
-    expect(lesson.target_language).toBeUndefined();
+    expect(lesson.domain).toBe("psychology");
+    expect(lesson.source_language).toBe("de");
+    expect(lesson.target_language).toBe("de");
   });
 
   it("sets nothing when no source lesson carries a field", () => {
