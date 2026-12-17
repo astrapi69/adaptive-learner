@@ -32,6 +32,7 @@ jobs:
       backend: ${{ steps.filter.outputs.backend }}
       frontend: ${{ steps.filter.outputs.frontend }}
       scripts: ${{ steps.filter.outputs.scripts }}
+      scripts_files: ${{ steps.filter.outputs.scripts_files }}
       plugins: ${{ steps.filter.outputs.plugins }}
       e2e: ${{ steps.filter.outputs.e2e }}
       data_model: ${{ steps.filter.outputs.data_model }}
@@ -43,6 +44,10 @@ jobs:
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         id: filter
         with:
+          # #3922: the scripts filter's matched paths narrow the #3250 step
+          # to the changed scripts. A file name is attacker-controlled on a
+          # pull request: it reaches that step through env:, never run:.
+          list-files: json
           # schema/** is a SHARED both-sides path (#1658): the backend drift
           # test regenerates lesson.schema.json from the Pydantic models, and
           # the frontend schema-mirror check reads the same file - a change
@@ -212,16 +217,20 @@ jobs:
       # subprocesses and load the plugins through PluginForge (CI run
       # 36006903648: "no tests ran" on a plugins/ push). The selector names
       # such tests by their source and this step runs them, bypassing
-      # testmon; a push runs the full suite anyway.
+      # testmon; a push runs the full suite anyway. #3922: given the changed
+      # paths, it runs the tests of the changed scripts and of the scripts
+      # importing them, not of every script.
       - name: Backend tests exercising changed scripts/ or plugins/ (#3250)
         if: github.event_name == 'pull_request' && needs.changes.outputs.i18n_only != 'true' && (needs.changes.outputs.scripts == 'true' || needs.changes.outputs.plugins == 'true')
         working-directory: backend
+        env:
+          SCRIPTS_FILES: ${{ needs.changes.outputs.scripts_files }}
         run: |
           set -euo pipefail
           areas=""
           if [ "${{ needs.changes.outputs.scripts }}" = "true" ]; then areas="$areas scripts"; fi
           if [ "${{ needs.changes.outputs.plugins }}" = "true" ]; then areas="$areas plugins"; fi
-          files="$(python3 ../scripts/select_impacted_tests.py $areas)"
+          files="$(python3 ../scripts/select_impacted_tests.py $areas --changed-json "$SCRIPTS_FILES")"
           echo "::notice::running the backend tests that name$areas/"
           # shellcheck disable=SC2086
           poetry run pytest -q $files
