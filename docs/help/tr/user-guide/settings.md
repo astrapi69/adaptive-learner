@@ -273,7 +273,7 @@ Oyun modu, geri bildirim, günlük görevler ve hatırlatıcılar.
   tane, zorluk karışımı ve bugünün görevlerinin yeniden karıştırılması.
 - **Hatırlatıcılar** - hatırlatma saati ve geçerli olduğu günler.
 - **Oyunlaştırma** - XP / rozet bildirimleri, hafta sonu modu, günlük
-  oturum hedefi ve *İlerlemeyi sıfırla*; son kart, aşağıya bak.
+  öğrenme hedefi, günlük plan ve *İlerlemeyi sıfırla*; son kart, aşağıya bak.
 
 Oyun modu kartı ana anahtarı, oyun modu seslerini ve ekstralardan
 kaçının açık olduğunu sayan bir durum satırını gösterir. **Oyun modu
@@ -296,8 +296,12 @@ döngüsü ayarlarıdır ve **Veri** sekmesinde yer alır (bkz. aşağıda
 XP / rozet / seviye atlama bildirimleri için anahtarlar (kapalıyken
 bildirimler susar ama sistem durumu kaydetmeye devam eder), **Hafta
 sonu modu** (seri ısı haritasında Cmt/Paz boşluklarını atlar),
-**Günlük oturum hedefi** (1..10) ve **İlerlemeyi sıfırla** (çift onay;
-`user_xp` + `user_badges` + `user_streaks` satırlarını siler).
+dakika cinsinden **Günlük öğrenme hedefi** (5 ile 600 arası, varsayılan
+30; bir halka bugünkü ilerlemeyi gösterir), panoda **Günlük plan**
+(varsayılan olarak kapalı; dersleri ve tekrarları hedefe sığdırır, yeni
+içeriğin payı otomatik ya da yüzde 25, 50 veya 75) ve **İlerlemeyi
+sıfırla** (çift onay; `user_xp` + `user_badges` + `user_streaks`
+satırlarını siler).
 
 ## Yapay zeka sağlayıcısı + model seçici
 

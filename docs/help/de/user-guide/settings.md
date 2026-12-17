@@ -279,7 +279,7 @@ Spielmodus, Feedback, tägliche Missionen und Erinnerungen.
   Schwierigkeits-Mischung und das Neumischen der heutigen Missionen.
 - **Erinnerungen** - die Erinnerungszeit und die Tage, an denen sie gilt.
 - **Gamification** - XP- und Abzeichen-Toasts, Wochenend-Modus, das
-  tägliche Sitzungsziel und *Fortschritt zurücksetzen*; die letzte
+  tägliche Lernziel, der Tagesplan und *Fortschritt zurücksetzen*; die letzte
   Karte, siehe unten.
 
 Die Spielmodus-Karte zeigt den Hauptschalter, die Spielmodus-Sounds und
@@ -303,10 +303,13 @@ Inhalte-Tabs** liegen im **Allgemein**-Tab unter *Darstellung*.
 Toggles für XP- / Badge- / Level-Up-Benachrichtigungen
 (Aus stoppt Toasts, das System speichert den Zustand
 trotzdem), **Wochenend-Modus** (Sa/So-Lücken in der
-Serien-Heatmap überspringen), tägliches Sitzungsziel
-(1..10) und **Fortschritt zurücksetzen** (doppelte
-Bestätigung; löscht `user_xp` + `user_badges` +
-`user_streaks`-Zeilen).
+Serien-Heatmap überspringen), das **tägliche Lernziel** in
+Minuten (5 bis 600, Standard 30; ein Ring zeigt den heutigen
+Fortschritt), der **Tagesplan** auf dem Dashboard (standardmäßig
+aus; er packt Lektionen und Wiederholungen in das Ziel, der Anteil
+neuen Stoffs automatisch oder 25, 50 oder 75 Prozent) und
+**Fortschritt zurücksetzen** (doppelte Bestätigung; löscht
+`user_xp` + `user_badges` + `user_streaks`-Zeilen).
 
 ## KI-Anbieter + Modell-Picker
 
