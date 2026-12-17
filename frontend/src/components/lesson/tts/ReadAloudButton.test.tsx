@@ -6,6 +6,7 @@
  * multiplies the utterance rate.
  */
 
+import {useLayoutEffect} from "react";
 import {act, fireEvent, render, screen} from "@testing-library/react";
 import {beforeEach, describe, expect, it, vi} from "vitest";
 
@@ -174,5 +175,33 @@ describe("ReadAloudButton voice choice (#3805)", () => {
     it("falls back to the local-first pick when the chosen voice is no longer offered", async () => {
         localStorage.setItem(VOICE_PREF_KEYS.voiceName, "Microsoft Hedda");
         expect(await voiceSpokenWith()).toBe(espeakGerman);
+    });
+});
+
+// The button sits in the prompt row above an exercise's options. When it
+// appeared one frame after the step was painted, the prompt could wrap anew
+// and push the options down after the learner saw them (the #3752 class; the
+// Dexie step-motion spec caught it on the error replay once #4139 gave the
+// replay its target language). A layout effect runs after the first commit's
+// DOM writes and before any passive effect: what it sees is the first frame.
+describe("ReadAloudButton first frame", () => {
+    function FirstCommitProbe({onCommit}: {onCommit: (present: boolean) => void}) {
+        useLayoutEffect(() => {
+            onCommit(document.querySelector('[data-testid="read-aloud-first"]') !== null);
+        }, [onCommit]);
+        return null;
+    }
+
+    it("pins today: is missing from the first commit and appears one commit later", () => {
+        setMockSynth();
+        const seen: boolean[] = [];
+        render(
+            <I18nProvider>
+                <ReadAloudButton text="Hallo" lang="de" testId="first" />
+                <FirstCommitProbe onCommit={(present) => seen.push(present)} />
+            </I18nProvider>,
+        );
+        expect(seen[0]).toBe(false);
+        expect(screen.getByTestId("read-aloud-first")).toBeTruthy();
     });
 });
