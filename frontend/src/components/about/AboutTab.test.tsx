@@ -21,6 +21,7 @@ import VersionSection from "./VersionSection";
 import {I18nProvider} from "../../hooks/ui/useI18n";
 import AppUpdateProvider from "../pwa/AppUpdateProvider";
 import {_resetStorageCacheForTests} from "../../storage";
+import {clearRandomPin, installVisualRandomPin} from "../../test-utils/visual-random-pin";
 import type {SystemInfo} from "../../types/domain";
 
 vi.mock("../../utils/notify", () => ({
@@ -121,6 +122,16 @@ describe("VersionSection", () => {
         const date = screen.getByTestId("about-build-date");
         // Locale-formatted; just check it's not the raw ISO.
         expect(date.textContent).not.toBe("2026-05-20T10:00:00+00:00");
+    });
+
+    it("shows the build's version under the visual random pin, pinned before #3896", () => {
+        installVisualRandomPin();
+        try {
+            renderVersionSection(apiInfo);
+            expect(screen.getByTestId("about-app-version").textContent).toContain("1.1.0");
+        } finally {
+            clearRandomPin();
+        }
     });
 
     it("renders the 'unknown' sentinel without a commit link", () => {
