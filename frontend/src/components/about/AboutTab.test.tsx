@@ -22,6 +22,7 @@ import {I18nProvider} from "../../hooks/ui/useI18n";
 import AppUpdateProvider from "../pwa/AppUpdateProvider";
 import {_resetStorageCacheForTests} from "../../storage";
 import {clearRandomPin, installVisualRandomPin} from "../../test-utils/visual-random-pin";
+import {PINNED_VERSION} from "../../lib/random/pinned-random";
 import type {SystemInfo} from "../../types/domain";
 
 vi.mock("../../utils/notify", () => ({
@@ -124,11 +125,13 @@ describe("VersionSection", () => {
         expect(date.textContent).not.toBe("2026-05-20T10:00:00+00:00");
     });
 
-    it("shows the build's version under the visual random pin, pinned before #3896", () => {
+    it("shows the fixed visual version under the visual random pin (#3896)", () => {
         installVisualRandomPin();
         try {
             renderVersionSection(apiInfo);
-            expect(screen.getByTestId("about-app-version").textContent).toContain("1.1.0");
+            const version = screen.getByTestId("about-app-version").textContent;
+            expect(version).toContain(PINNED_VERSION);
+            expect(version).not.toContain("1.1.0");
         } finally {
             clearRandomPin();
         }

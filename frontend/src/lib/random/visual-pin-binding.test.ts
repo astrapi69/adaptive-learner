@@ -25,7 +25,7 @@ import {
     randomPinInitScript,
     randomPinProblem,
 } from "../../test-utils/visual-pins";
-import {RANDOM_PIN_GLOBAL, isRandomPin} from "./pinned-random";
+import {PINNED_VERSION, RANDOM_PIN_GLOBAL, isRandomPin} from "./pinned-random";
 import {mulberry32} from "./prng";
 
 /** The suffix every existing matching and tile baseline was captured with. */
@@ -54,6 +54,15 @@ describe("visual random pin binding (#3214)", () => {
 
     it("the visual pin is well formed, so the app does not ignore it", () => {
         expect(isRandomPin(VISUAL_RANDOM_PIN)).toBe(true);
+    });
+
+    it("the pinned version is the one the settings-about baselines show (#3896)", () => {
+        expect(
+            PINNED_VERSION,
+            "PINNED_VERSION moved: the three settings-about baselines show v2.18.0. " +
+                "It does not follow releases; moving it re-renders them, so do it " +
+                "deliberately and update this pin.",
+        ).toBe("2.18.0");
     });
 });
 
