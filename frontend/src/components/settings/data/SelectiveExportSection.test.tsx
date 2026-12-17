@@ -57,6 +57,17 @@ describe("SelectiveExportSection", () => {
     expect(filename).toBe("adaptive-learner-backup-x.json");
   });
 
+  // #3789: pinned today, the full button saves the bare storage export.
+  it("today saves the bare storage export, without the client blocks (pinned)", async () => {
+    render(<SelectiveExportSection />);
+    fireEvent.click(screen.getByTestId("data-export-full"));
+    await waitFor(() => expect(saveBackupToDiskMock).toHaveBeenCalled());
+    const [payload] = saveBackupToDiskMock.mock.calls[0];
+    expect(payload).not.toHaveProperty("local_storage");
+    expect(payload).not.toHaveProperty("plugin_settings");
+    expect(payload).not.toHaveProperty("ai_validation_results");
+  });
+
   it("exports only the selected tables in the importable format", async () => {
     render(<SelectiveExportSection />);
     // Start from a known selection: select-all, then deselect, then pick subjects.
