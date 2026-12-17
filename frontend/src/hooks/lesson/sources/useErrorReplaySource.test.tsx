@@ -14,6 +14,7 @@
 import {act, renderHook} from "@testing-library/react";
 import {beforeEach, describe, expect, it, vi} from "vitest";
 
+import {NO_LESSON_CONTEXT} from "../../../lib/lesson/lesson-context";
 import type {ContentLessonExercise, ElementAttempt} from "../../../storage/types";
 
 const hoisted = vi.hoisted(() => ({
@@ -49,6 +50,7 @@ const STATE: ReplayState = {
     exercises: [FREE("ex-a"), FREE("ex-b")],
     cards: [],
     lessonTitle: "Greetings",
+    lessonContext: NO_LESSON_CONTEXT,
 };
 
 const PARAMS = {setSlug: "slug", setId: "fr-a1", filename: "03.json"};
@@ -203,5 +205,18 @@ describe("useErrorReplaySource: SRS merge (#1304)", () => {
         expect(warn).toHaveBeenCalled();
         expect(hoisted.notify).not.toHaveBeenCalled();
         warn.mockRestore();
+    });
+});
+
+describe("#4139 the error replay source carries the lesson context", () => {
+    it("passes the context the summary handed over to the exercise renderers", () => {
+        const lessonContext = {domain: "language", sourceLanguage: "de", targetLanguage: "es"};
+        const {result} = mount({...STATE, lessonContext});
+        expect(result.current.lessonContext).toEqual(lessonContext);
+    });
+
+    it("has no context after a direct navigation", () => {
+        const {result} = mount(null);
+        expect(result.current.lessonContext).toBeUndefined();
     });
 });

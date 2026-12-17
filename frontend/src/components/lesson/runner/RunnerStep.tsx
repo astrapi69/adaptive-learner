@@ -55,7 +55,10 @@ import type { RunnerSource, RunnerTestIdPrefix } from "./types";
 export interface RunnerStepProps {
   testIdPrefix: RunnerTestIdPrefix;
   step: ContentLessonStep;
-  source: Pick<RunnerSource, "setId" | "lessonId" | "cards" | "recordStepAttempts">;
+  source: Pick<
+    RunnerSource,
+    "setId" | "lessonId" | "cards" | "recordStepAttempts" | "lessonContext"
+  >;
   exerciseRef: Ref<ExerciseHandle>;
   enteredReviewed: boolean;
   reviewedRaw: RawAnswer | null;
@@ -129,6 +132,9 @@ function RunnerExercise({
           setId={source.setId}
           lessonId={source.lessonId}
           cards={source.cards}
+          domain={source.lessonContext?.domain ?? null}
+          targetLanguage={source.lessonContext?.targetLanguage ?? null}
+          sourceLanguage={source.lessonContext?.sourceLanguage ?? null}
           theoryLink={theoryLinkNode}
           onComplete={handleComplete}
         />

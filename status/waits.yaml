@@ -16,6 +16,24 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
+  adaptive-learner#4148:
+    summary: "a set its source no longer offers comes back after a restore: no retired-set state"
+    waits: nothing
+    detail: "Split off #3788 on 2026-12-17; the owner placed it after the v2.19.0 release."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4148
+    checked: 2026-12-17
+  adaptive-learner#4145:
+    summary: "backup format: carry only content that cannot be re-downloaded"
+    waits: nothing
+    detail: "Split off #3788 on 2026-12-17; the owner placed it after the v2.19.0 release; a backup-format change, so it goes to the owner before it is built."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4145
+    checked: 2026-12-17
+  adaptive-learner#4141:
+    summary: "lesson creator: a live preview of the edited exercise beside the editor"
+    waits: nothing
+    detail: "The owner asked for it on 2026-12-17; the recommendation is in the issue."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4141
+    checked: 2026-12-17
   learn-content-engine#284:
     summary: "quality check for development provenance in text learners see"
     waits: nothing
@@ -28,12 +46,6 @@ issues:
     detail: "The rule, the field, the issue id and the tests are written in the issue; the 35 lessons above 18 minutes are listed for the re-pin round."
     evidence: https://github.com/astrapi69/learn-content-engine/issues/285
     checked: 2026-12-10
-  adaptive-learner-content#258:
-    summary: "step titles show a development marker and the schema term Cloze in German sets"
-    waits: nothing
-    detail: "The four markers and three German \"Cloze:\" prefixes are fixed in adaptive-learner-content#259 (open); the app's visual fixtures under e2e/visual/fixtures/official-content/ are refreshed from that repository after the merge."
-    evidence: https://github.com/astrapi69/adaptive-learner-content/pull/259
-    checked: 2026-12-15
   adaptive-learner#3927:
     summary: "pattern drill: a cloze with worked examples, answered by typing or word tiles"
     waits: issue
@@ -59,13 +71,6 @@ issues:
     detail: "The acceptance asks for a viewer that shows every diagram whole."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3875
     checked: 2026-10-29
-  adaptive-learner#3873:
-    summary: "lesson-complete-on-summary spec counts done marks before the list loads"
-    waits: decision
-    detail: "The fix landed under the duplicate #4035 (PR #4033, closing keyword on #4035 only); the doneInSetView assertion held in three dexie-smoke runs of 2026-12-17. Close as a duplicate of #4035 by hand: AG-069 leaves that to the owner."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3873#issuecomment-7797263804
-    checked: 2026-12-17
-
   adaptive-learner#3853:
     summary: "maximum lesson length rule with a justified exception, in the engine"
     waits: issue
@@ -86,25 +91,6 @@ issues:
     detail: "Decided 2026-11-26: regular P3 work, the allowlist check is built in queue order."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3830#issuecomment-7200996680
     checked: 2026-11-27
-  adaptive-learner#3795:
-    summary: "catalog keys without a consumer, nightly report"
-    waits: external
-    detail: "The three keys of the last report were checked by hand and removed (#4128), their dead preference (#4129) and help text (#4130) with them; the nightly run closes the issue when it finds nothing."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4128
-    checked: 2026-12-17
-  adaptive-learner#3789:
-    summary: "localStorage snapshot overwrites every key on restore"
-    waits: nothing
-    detail: "The acceptance names a policy per key group."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3789
-    checked: 2026-10-29
-  adaptive-learner#3788:
-    summary: "restore can revive old or retired content"
-    waits: nothing
-    detail: "The numeric version order landed with #3986 and repository removal with #4120; retired sets and what the backup carries remain, the latter a backup-format decision for the owner."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3788
-    checked: 2026-12-17
-
   adaptive-learner#3783:
     summary: "the visual suite has no phone"
     waits: nothing
@@ -156,10 +142,10 @@ issues:
     checked: 2026-10-29
   adaptive-learner#3270:
     summary: "frontend Prettier reformat and blocking check"
-    waits: nothing
-    detail: "The owner set the reformat after slice 4 of the runner shell; #3169 is closed (2026-12-13), so the reformat is free to start."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3169
-    checked: 2026-12-15
+    waits: decision
+    detail: "The reformat is PR #4136; it re-fingerprints 11 CodeQL alerts, so its merge needs the owner's call on the CodeQL check, and with v2.19.0 being cut it lands after the release."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4136
+    checked: 2026-12-17
 
   adaptive-learner#3151:
     summary: "websockets 17, isort 9 and filelock 4 bumps"

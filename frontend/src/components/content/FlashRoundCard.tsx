@@ -15,6 +15,7 @@ import {useLocation, useNavigate} from "react-router";
 
 import {Button} from "@/components/ui/button";
 
+import type {ReplayState} from "../../hooks/lesson/sources";
 import {useI18n} from "../../hooks/ui/useI18n";
 import {baseLessons} from "../../lib/content/browse/bonus-lessons";
 import {
@@ -23,6 +24,10 @@ import {
     selectFlashRoundErrors,
 } from "../../lib/flash-round/flash-round";
 import {readLearnerState} from "../../lib/learning/learnerState";
+import {
+    inheritedContextFields,
+    lessonContextOf,
+} from "../../lib/lesson/lesson-context";
 import {
     PLAYFUL_SPECIAL_ROUNDS_CHANGE_EVENT,
     playfulSpecialRoundsActive,
@@ -148,19 +153,23 @@ export default function FlashRoundCard({
                 );
                 return;
             }
+            const state: ReplayState = {
+                exercises: round.exercises,
+                cards: round.cards,
+                lessonTitle: setTitle,
+                // #4139 - the set's domain and language pair, for the
+                // matching labels and the speech language.
+                lessonContext: lessonContextOf(
+                    inheritedContextFields(lessons.values()),
+                ),
+                flashRound: {
+                    seconds: readPlayfulCountdownSeconds(),
+                    backTo: location.pathname,
+                },
+            };
             navigate(
                 `/error-replay/${encodeURIComponent(slug)}/${encodeURIComponent(setId)}/flash-round`,
-                {
-                    state: {
-                        exercises: round.exercises,
-                        cards: round.cards,
-                        lessonTitle: setTitle,
-                        flashRound: {
-                            seconds: readPlayfulCountdownSeconds(),
-                            backTo: location.pathname,
-                        },
-                    },
-                },
+                {state},
             );
         } finally {
             setStarting(false);

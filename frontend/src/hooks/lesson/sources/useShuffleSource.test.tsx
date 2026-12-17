@@ -106,3 +106,18 @@ describe("useShuffleSource", () => {
         expect(result.current.runKey).not.toBe(firstKey);
     });
 });
+
+describe("#4139 the shuffle source carries the lesson context", () => {
+    it("maps the synthesised lesson's domain and pair for the exercise renderers", () => {
+        useShuffleLessonMock.mockReturnValue({
+            ...BASE,
+            lesson: {...LESSON, domain: "language", source_language: "de", target_language: "fr"},
+        });
+        const {result} = renderHook(() => useShuffleSource({setId: "fr-a1", limit: 20}));
+        expect(result.current.lessonContext).toEqual({
+            domain: "language",
+            sourceLanguage: "de",
+            targetLanguage: "fr",
+        });
+    });
+});
