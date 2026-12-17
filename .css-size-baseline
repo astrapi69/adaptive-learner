@@ -385,4 +385,7 @@
 # Seitentitel ("Wiederholungssitzung") machte die Seite bei 360/375 px breiter,
 # iOS schnitt dann den Weiter-Knopf ab (#1834). Eine Regel fuer alle h1
 # statt wrap-anywhere je Titel; Silbentrennung zuerst, Utilities gewinnen weiter.
-7504
+# 2026-12-17 (#3270): -39 Zeilen - der einmalige Prettier-Reformat von
+# frontend/src bricht und fasst Deklarationen neu; kein Selektor, keine
+# Regel geändert. Ratchet folgt nach unten.
+7465
