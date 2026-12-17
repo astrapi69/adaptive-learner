@@ -12,9 +12,9 @@
  */
 
 export interface RGB {
-    r: number;
-    g: number;
-    b: number;
+  r: number;
+  g: number;
+  b: number;
 }
 
 /**
@@ -24,22 +24,22 @@ export interface RGB {
  * a bug the caller wants to know about loudly.
  */
 export function parseHex(input: string): RGB {
-    const hex = input.trim().replace(/^#/, "");
-    if (hex.length === 3) {
-        return {
-            r: parseInt(hex[0] + hex[0], 16),
-            g: parseInt(hex[1] + hex[1], 16),
-            b: parseInt(hex[2] + hex[2], 16),
-        };
-    }
-    if (hex.length === 6) {
-        return {
-            r: parseInt(hex.slice(0, 2), 16),
-            g: parseInt(hex.slice(2, 4), 16),
-            b: parseInt(hex.slice(4, 6), 16),
-        };
-    }
-    throw new Error(`Invalid hex color: ${input}`);
+  const hex = input.trim().replace(/^#/, "");
+  if (hex.length === 3) {
+    return {
+      r: parseInt(hex[0] + hex[0], 16),
+      g: parseInt(hex[1] + hex[1], 16),
+      b: parseInt(hex[2] + hex[2], 16),
+    };
+  }
+  if (hex.length === 6) {
+    return {
+      r: parseInt(hex.slice(0, 2), 16),
+      g: parseInt(hex.slice(2, 4), 16),
+      b: parseInt(hex.slice(4, 6), 16),
+    };
+  }
+  throw new Error(`Invalid hex color: ${input}`);
 }
 
 /**
@@ -47,19 +47,19 @@ export function parseHex(input: string): RGB {
  * specification.
  */
 function srgbToLinear(channel8bit: number): number {
-    const c = channel8bit / 255;
-    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  const c = channel8bit / 255;
+  return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
 }
 
 /**
  * Relative luminance (L) for an sRGB color, per WCAG 2.1.
  */
 export function relativeLuminance(color: RGB | string): number {
-    const rgb = typeof color === "string" ? parseHex(color) : color;
-    const r = srgbToLinear(rgb.r);
-    const g = srgbToLinear(rgb.g);
-    const b = srgbToLinear(rgb.b);
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  const rgb = typeof color === "string" ? parseHex(color) : color;
+  const r = srgbToLinear(rgb.r);
+  const g = srgbToLinear(rgb.g);
+  const b = srgbToLinear(rgb.b);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
 /**
@@ -68,11 +68,11 @@ export function relativeLuminance(color: RGB | string): number {
  * the lighter color on top.
  */
 export function contrastRatio(a: RGB | string, b: RGB | string): number {
-    const la = relativeLuminance(a);
-    const lb = relativeLuminance(b);
-    const lighter = Math.max(la, lb);
-    const darker = Math.min(la, lb);
-    return (lighter + 0.05) / (darker + 0.05);
+  const la = relativeLuminance(a);
+  const lb = relativeLuminance(b);
+  const lighter = Math.max(la, lb);
+  const darker = Math.min(la, lb);
+  return (lighter + 0.05) / (darker + 0.05);
 }
 
 /**
@@ -94,7 +94,7 @@ export const AA_LARGE_TEXT_OR_UI = 3;
  * color that meets WCAG AA without changing the brand palette.
  */
 export function bestTextOn(background: string): "#000000" | "#ffffff" {
-    const onWhite = contrastRatio(background, "#ffffff");
-    const onBlack = contrastRatio(background, "#000000");
-    return onBlack >= onWhite ? "#000000" : "#ffffff";
+  const onWhite = contrastRatio(background, "#ffffff");
+  const onBlack = contrastRatio(background, "#000000");
+  return onBlack >= onWhite ? "#000000" : "#ffffff";
 }

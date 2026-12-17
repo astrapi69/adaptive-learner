@@ -12,7 +12,10 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import ImportActionBar from "./ImportActionBar";
-import type { ConversationAnalysisResult, LearningSession } from "../../types/domain";
+import type {
+  ConversationAnalysisResult,
+  LearningSession,
+} from "../../types/domain";
 
 const t = (_key: string, fallback?: string) => fallback ?? _key;
 
@@ -104,7 +107,11 @@ describe("ImportActionBar — tutor-session key gate (#1158)", () => {
 });
 
 /** Helper component fixing every prop except activeSession, gated off. */
-function DisabledBar({ activeSession }: { activeSession: LearningSession | null }) {
+function DisabledBar({
+  activeSession,
+}: {
+  activeSession: LearningSession | null;
+}) {
   const props = {
     t,
     online: true,

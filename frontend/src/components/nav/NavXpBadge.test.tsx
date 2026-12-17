@@ -70,8 +70,12 @@ describe("NavXpBadge", () => {
   it("renders the level and total once the XP state loads", async () => {
     renderBadge();
     expect(await screen.findByTestId("nav-xp-badge")).toBeInTheDocument();
-    expect(screen.getByTestId("nav-xp-badge-level").textContent).toBe("Level 4");
-    expect(screen.getByTestId("nav-xp-badge-total").textContent).toBe("1200 XP");
+    expect(screen.getByTestId("nav-xp-badge-level").textContent).toBe(
+      "Level 4",
+    );
+    expect(screen.getByTestId("nav-xp-badge-total").textContent).toBe(
+      "1200 XP",
+    );
   });
 
   it("never flex-shrinks in a crowded nav bar (#3339)", async () => {
@@ -135,19 +139,24 @@ describe("NavXpBadge", () => {
       "aria-valuenow",
       "40",
     );
-    expect(
-      screen.getByTestId("level-detail-tonext").textContent,
-    ).toContain("300");
-    expect(
-      screen.getByTestId("nav-xp-badge-dashboard-link"),
-    ).toHaveAttribute("href", "/dashboard");
+    expect(screen.getByTestId("level-detail-tonext").textContent).toContain(
+      "300",
+    );
+    expect(screen.getByTestId("nav-xp-badge-dashboard-link")).toHaveAttribute(
+      "href",
+      "/dashboard",
+    );
   });
 
   it("renders the badge two-line (level above total)", async () => {
     renderBadge();
     await screen.findByTestId("nav-xp-badge");
-    expect(screen.getByTestId("nav-xp-badge-level").textContent).toBe("Level 4");
-    expect(screen.getByTestId("nav-xp-badge-total").textContent).toBe("1200 XP");
+    expect(screen.getByTestId("nav-xp-badge-level").textContent).toBe(
+      "Level 4",
+    );
+    expect(screen.getByTestId("nav-xp-badge-total").textContent).toBe(
+      "1200 XP",
+    );
   });
 
   it("re-reads the XP state on an XP-affecting celebration", async () => {

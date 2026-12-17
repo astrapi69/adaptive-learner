@@ -7,10 +7,10 @@
  * half-done).
  */
 
-export type {ClozeBlank} from "./cloze-types";
+export type { ClozeBlank } from "./cloze-types";
 export {
-    ClozePromptRow,
-    ClozeSelectChoices,
-    ClozeSentence,
+  ClozePromptRow,
+  ClozeSelectChoices,
+  ClozeSentence,
 } from "./cloze-editor";
-export {ClozeResult} from "./cloze-feedback";
+export { ClozeResult } from "./cloze-feedback";

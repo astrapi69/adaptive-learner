@@ -14,10 +14,16 @@
  * exact schema the viewer expects.
  */
 
-
 import type { ContentLesson } from "../../../../storage/types";
-import { slugify, validateGeneratedLesson } from "../../analysis/analysis-to-lesson";
-import { parseManifest, resolveLanguagePair, type ParsedManifest } from "../../engine";
+import {
+  slugify,
+  validateGeneratedLesson,
+} from "../../analysis/analysis-to-lesson";
+import {
+  parseManifest,
+  resolveLanguagePair,
+  type ParsedManifest,
+} from "../../engine";
 
 export interface ImportedSet {
   set_id: string;

@@ -58,9 +58,14 @@ export function useLessonAutoRead({
   // (#3760): quiet for the rest of THAT lesson, the preference untouched,
   // so the next lesson reads again. An X means "end this", not "switch the
   // feature off".
-  const [storedAutoRead, setStoredAutoRead] = useState(() => readLessonAutoRead());
-  const [silencedLesson, setSilencedLesson] = useState<ContentLesson | null>(null);
-  const autoRead = storedAutoRead && (lesson === null || silencedLesson !== lesson);
+  const [storedAutoRead, setStoredAutoRead] = useState(() =>
+    readLessonAutoRead(),
+  );
+  const [silencedLesson, setSilencedLesson] = useState<ContentLesson | null>(
+    null,
+  );
+  const autoRead =
+    storedAutoRead && (lesson === null || silencedLesson !== lesson);
 
   const toggleAutoRead = useCallback(() => {
     const next = !autoRead;

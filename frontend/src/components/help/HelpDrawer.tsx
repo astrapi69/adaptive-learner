@@ -30,7 +30,10 @@ import { useHelp } from "../../contexts/HelpContext";
 import { useButtonTooltips } from "../../hooks/settings/useButtonTooltips";
 import { useGlossary } from "../../hooks/content/useGlossary";
 import { useI18n } from "../../hooks/ui/useI18n";
-import { getGlossaryEntry, listGlossaryEntries } from "../../lib/help/help-glossary";
+import {
+  getGlossaryEntry,
+  listGlossaryEntries,
+} from "../../lib/help/help-glossary";
 import { docsUrlForSlug } from "../../lib/help/help-routes";
 import MarkdownImage from "../../shared/data-display/MarkdownImage";
 import type { GlossaryEntry } from "../../types/help";

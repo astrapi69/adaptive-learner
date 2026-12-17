@@ -48,15 +48,15 @@
  *   preserving queue order. No theory steps.
  */
 
-import {generateClozeFromError} from "../exercises/grading/cloze-generator";
-import {matchesExerciseIdentity} from "../srs/exercise-identity";
+import { generateClozeFromError } from "../exercises/grading/cloze-generator";
+import { matchesExerciseIdentity } from "../srs/exercise-identity";
 import type {
-    ContentLesson,
-    ContentLessonCard,
-    ContentLessonExercise,
-    ContentLessonStep,
-    ElementError,
-    ReviewQueueItem,
+  ContentLesson,
+  ContentLessonCard,
+  ContentLessonExercise,
+  ContentLessonStep,
+  ElementError,
+  ReviewQueueItem,
 } from "../../storage/types";
 
 export const DEFAULT_REVIEW_LIMIT = 10;
@@ -67,17 +67,17 @@ export const DEFAULT_REVIEW_LIMIT = 10;
  *  occurrence is the most urgent direction/exercise; later duplicates
  *  (a second exercise drilling the same word, or the other EXP-018
  *  direction) are dropped. Pure + order-preserving. */
-export function dedupeReviewQueueByElement<T extends {element_key: string}>(
-    queue: readonly T[],
+export function dedupeReviewQueueByElement<T extends { element_key: string }>(
+  queue: readonly T[],
 ): T[] {
-    const seen = new Set<string>();
-    const unique: T[] = [];
-    for (const item of queue) {
-        if (seen.has(item.element_key)) continue;
-        seen.add(item.element_key);
-        unique.push(item);
-    }
-    return unique;
+  const seen = new Set<string>();
+  const unique: T[] = [];
+  for (const item of queue) {
+    if (seen.has(item.element_key)) continue;
+    seen.add(item.element_key);
+    unique.push(item);
+  }
+  return unique;
 }
 
 /** #664 — fingerprint a synthesised step by the QUESTION the learner
@@ -97,20 +97,20 @@ export function dedupeReviewQueueByElement<T extends {element_key: string}>(
  *     ``blanks`` per blanked token → different signature), which is
  *     correct: those are genuinely different questions. */
 function _stepQuestionSignature(step: ContentLessonStep): string {
-    const ex = step.exercise;
-    if (!ex) return `s:${step.id}`;
-    return JSON.stringify([
-        ex.type,
-        ex.direction ?? "",
-        ex.prompt ?? "",
-        ex.sentence ?? "",
-        ex.blanks ?? null,
-        ex.pairs ?? null,
-        ex.images ?? null,
-        ex.tiles ?? null,
-        ex.accept ?? null,
-        ex.card_ids ?? null,
-    ]);
+  const ex = step.exercise;
+  if (!ex) return `s:${step.id}`;
+  return JSON.stringify([
+    ex.type,
+    ex.direction ?? "",
+    ex.prompt ?? "",
+    ex.sentence ?? "",
+    ex.blanks ?? null,
+    ex.pairs ?? null,
+    ex.images ?? null,
+    ex.tiles ?? null,
+    ex.accept ?? null,
+    ex.card_ids ?? null,
+  ]);
 }
 
 /** #664 — keep at most one step per rendered question. Order-preserving
@@ -118,102 +118,102 @@ function _stepQuestionSignature(step: ContentLessonStep): string {
  *  error frequency), so the first occurrence of a shared exercise is the
  *  highest-priority (weakest) one — exactly the one to drill. Pure. */
 export function dedupeReviewSteps(
-    steps: readonly ContentLessonStep[],
+  steps: readonly ContentLessonStep[],
 ): ContentLessonStep[] {
-    const keptBySignature = new Map<string, number>();
-    const unique: ContentLessonStep[] = [];
-    for (const step of steps) {
-        const sig = _stepQuestionSignature(step);
-        const keptIndex = keptBySignature.get(sig);
-        if (keptIndex !== undefined) {
-            // #3170 — the dropped duplicate's elements are still covered by
-            // the surviving question, so the kept step inherits their keys
-            // (a fresh object: the input steps are never mutated).
-            const kept = unique[keptIndex];
-            const merged = _mergeElementKeys(
-                kept.review_element_keys,
-                step.review_element_keys,
-            );
-            if (merged !== kept.review_element_keys) {
-                unique[keptIndex] = {...kept, review_element_keys: merged};
-            }
-            continue;
-        }
-        keptBySignature.set(sig, unique.length);
-        unique.push(step);
+  const keptBySignature = new Map<string, number>();
+  const unique: ContentLessonStep[] = [];
+  for (const step of steps) {
+    const sig = _stepQuestionSignature(step);
+    const keptIndex = keptBySignature.get(sig);
+    if (keptIndex !== undefined) {
+      // #3170 — the dropped duplicate's elements are still covered by
+      // the surviving question, so the kept step inherits their keys
+      // (a fresh object: the input steps are never mutated).
+      const kept = unique[keptIndex];
+      const merged = _mergeElementKeys(
+        kept.review_element_keys,
+        step.review_element_keys,
+      );
+      if (merged !== kept.review_element_keys) {
+        unique[keptIndex] = { ...kept, review_element_keys: merged };
+      }
+      continue;
     }
-    return unique;
+    keptBySignature.set(sig, unique.length);
+    unique.push(step);
+  }
+  return unique;
 }
 
 function _mergeElementKeys(
-    kept: readonly string[] | undefined,
-    dropped: readonly string[] | undefined,
+  kept: readonly string[] | undefined,
+  dropped: readonly string[] | undefined,
 ): string[] | undefined {
-    if (!dropped || dropped.length === 0) return kept as string[] | undefined;
-    const merged = [...(kept ?? [])];
-    for (const key of dropped) {
-        if (!merged.includes(key)) merged.push(key);
-    }
-    return merged;
+  if (!dropped || dropped.length === 0) return kept as string[] | undefined;
+  const merged = [...(kept ?? [])];
+  for (const key of dropped) {
+    if (!merged.includes(key)) merged.push(key);
+  }
+  return merged;
 }
 
 /** #3170 — the distinct queue elements the given steps cover, in step
  *  order. A step without ``review_element_keys`` (authored content, a
  *  pre-#3170 fixture) counts as one element, keyed by its id. */
 export function coveredElementKeys(
-    steps: readonly ContentLessonStep[],
+  steps: readonly ContentLessonStep[],
 ): string[] {
-    const keys: string[] = [];
-    for (const step of steps) {
-        const own = step.review_element_keys;
-        if (!own || own.length === 0) {
-            if (!keys.includes(step.id)) keys.push(step.id);
-            continue;
-        }
-        for (const key of own) {
-            if (!keys.includes(key)) keys.push(key);
-        }
+  const keys: string[] = [];
+  for (const step of steps) {
+    const own = step.review_element_keys;
+    if (!own || own.length === 0) {
+      if (!keys.includes(step.id)) keys.push(step.id);
+      continue;
     }
-    return keys;
+    for (const key of own) {
+      if (!keys.includes(key)) keys.push(key);
+    }
+  }
+  return keys;
 }
 
 /** #3170 — how many distinct elements the given steps cover. The review
  *  page's subtitle and the hook's tallies count THIS, not the step count,
  *  so a collapsed matching question (#664) is not reported as "8 of 10". */
 export function countCoveredElements(
-    steps: readonly ContentLessonStep[],
+  steps: readonly ContentLessonStep[],
 ): number {
-    return coveredElementKeys(steps).length;
+  return coveredElementKeys(steps).length;
 }
 
 export interface SynthesizeOpts {
-    /** Cap on the number of elements pulled from the queue.
-     *  Default 10. Cap stays small so the review session
-     *  stays under ~5 minutes. */
-    limit?: number;
-    /** Title for the synthesised lesson. Callers pass an
-     *  already-localised string (this module is i18n-naive). */
-    title: string;
-    /** Optional description shown under the title. */
-    description?: string | null;
+  /** Cap on the number of elements pulled from the queue.
+   *  Default 10. Cap stays small so the review session
+   *  stays under ~5 minutes. */
+  limit?: number;
+  /** Title for the synthesised lesson. Callers pass an
+   *  already-localised string (this module is i18n-naive). */
+  title: string;
+  /** Optional description shown under the title. */
+  description?: string | null;
 }
 
 /** Look up an exercise by ``exercise_id`` inside a cached
  *  lesson payload. Returns null when the exercise can't be
  *  resolved (lesson evicted, content updated, etc.). */
 function _findExercise(
-    lesson: ContentLesson | undefined,
-    exerciseId: string,
+  lesson: ContentLesson | undefined,
+  exerciseId: string,
 ): ContentLessonExercise | null {
-    if (!lesson) return null;
-    for (const step of lesson.steps) {
-        // #2130: a row may be keyed by the authored slug (pre-switch) or
-        // the stable_id (post-switch); the exercise answers to either.
-        if (step.exercise && matchesExerciseIdentity(step.exercise, exerciseId)) {
-            return step.exercise;
-        }
+  if (!lesson) return null;
+  for (const step of lesson.steps) {
+    // #2130: a row may be keyed by the authored slug (pre-switch) or
+    // the stable_id (post-switch); the exercise answers to either.
+    if (step.exercise && matchesExerciseIdentity(step.exercise, exerciseId)) {
+      return step.exercise;
     }
-    return null;
+  }
+  return null;
 }
 
 /** Find the source card for an SRS review item. Prefers an exact
@@ -222,46 +222,41 @@ function _findExercise(
  *  first card the source exercise references. Returns null when
  *  the source exercise has no card_ids. */
 function _findSourceCard(
-    lesson: ContentLesson | undefined,
-    exercise: ContentLessonExercise,
-    elementKey: string,
+  lesson: ContentLesson | undefined,
+  exercise: ContentLessonExercise,
+  elementKey: string,
 ): ContentLessonCard | null {
-    if (!lesson) return null;
-    const exact = lesson.cards.find(
-        (c) =>
-            exercise.card_ids.includes(c.id) && c.front === elementKey,
-    );
-    if (exact) return exact;
-    const substr = lesson.cards.find(
-        (c) =>
-            exercise.card_ids.includes(c.id) &&
-            c.front.includes(elementKey),
-    );
-    if (substr) return substr;
-    const firstRef = lesson.cards.find((c) =>
-        exercise.card_ids.includes(c.id),
-    );
-    return firstRef ?? null;
+  if (!lesson) return null;
+  const exact = lesson.cards.find(
+    (c) => exercise.card_ids.includes(c.id) && c.front === elementKey,
+  );
+  if (exact) return exact;
+  const substr = lesson.cards.find(
+    (c) => exercise.card_ids.includes(c.id) && c.front.includes(elementKey),
+  );
+  if (substr) return substr;
+  const firstRef = lesson.cards.find((c) => exercise.card_ids.includes(c.id));
+  return firstRef ?? null;
 }
 
 /** What a review step is built from: the fields a queue item and a stored
  *  row share, so the same rule judges both (#3958). */
 export type ReviewSourceRow = Pick<
-    ReviewQueueItem,
-    | "id"
-    | "user_id"
-    | "set_id"
-    | "lesson_id"
-    | "exercise_id"
-    | "element_key"
-    | "direction"
-    | "element_type"
-    | "user_answer"
-    | "correct_answer"
-    | "error_count"
-    | "correct_streak"
-    | "last_error_at"
-    | "last_attempt_at"
+  ReviewQueueItem,
+  | "id"
+  | "user_id"
+  | "set_id"
+  | "lesson_id"
+  | "exercise_id"
+  | "element_key"
+  | "direction"
+  | "element_type"
+  | "user_answer"
+  | "correct_answer"
+  | "error_count"
+  | "correct_streak"
+  | "last_error_at"
+  | "last_attempt_at"
 >;
 
 /** Adapter: ReviewQueueItem already carries every SRS field the
@@ -270,26 +265,26 @@ export type ReviewSourceRow = Pick<
  *  item with the missing mastered/created/updated fields. Pure
  *  shape transform — no IO. */
 function _itemToError(item: ReviewSourceRow): ElementError {
-    return {
-        id: item.id,
-        user_id: item.user_id,
-        set_id: item.set_id,
-        lesson_id: item.lesson_id,
-        exercise_id: item.exercise_id,
-        element_key: item.element_key,
-        direction: item.direction,
-        element_type: item.element_type,
-        user_answer: item.user_answer,
-        correct_answer: item.correct_answer,
-        error_count: item.error_count,
-        correct_streak: item.correct_streak,
-        last_error_at: item.last_error_at,
-        last_attempt_at: item.last_attempt_at,
-        mastered: false,
-        mastered_at: null,
-        created_at: item.last_attempt_at,
-        updated_at: item.last_attempt_at,
-    };
+  return {
+    id: item.id,
+    user_id: item.user_id,
+    set_id: item.set_id,
+    lesson_id: item.lesson_id,
+    exercise_id: item.exercise_id,
+    element_key: item.element_key,
+    direction: item.direction,
+    element_type: item.element_type,
+    user_answer: item.user_answer,
+    correct_answer: item.correct_answer,
+    error_count: item.error_count,
+    correct_streak: item.correct_streak,
+    last_error_at: item.last_error_at,
+    last_attempt_at: item.last_attempt_at,
+    mastered: false,
+    mastered_at: null,
+    created_at: item.last_attempt_at,
+    updated_at: item.last_attempt_at,
+  };
 }
 
 /** Per-item branch (Phase 52G / Decision 5):
@@ -299,59 +294,59 @@ function _itemToError(item: ReviewSourceRow): ElementError {
  *  located in the cached lesson (the existing C14 semantics
  *  for "lesson evicted from cache"). */
 export function _buildReviewStep(
-    item: ReviewSourceRow,
-    sourceLesson: ContentLesson | undefined,
+  item: ReviewSourceRow,
+  sourceLesson: ContentLesson | undefined,
 ): ContentLessonStep | null {
-    const exercise = _findExercise(sourceLesson, item.exercise_id);
-    if (exercise === null) return null;
+  const exercise = _findExercise(sourceLesson, item.exercise_id);
+  if (exercise === null) return null;
 
-    // EXP-018 / Phase 62: the review drills the SAME direction the
-    // error was recorded under (a productive error reviews
-    // productively), so the per-direction SRS loop stays coherent.
-    const dir: "source_to_target" | "target_to_source" =
-        item.direction === "source_to_target"
-            ? "source_to_target"
-            : "target_to_source";
+  // EXP-018 / Phase 62: the review drills the SAME direction the
+  // error was recorded under (a productive error reviews
+  // productively), so the per-direction SRS loop stays coherent.
+  const dir: "source_to_target" | "target_to_source" =
+    item.direction === "source_to_target"
+      ? "source_to_target"
+      : "target_to_source";
 
-    if (exercise.type === "free_text" || exercise.type === "word_tiles") {
-        const sourceCard = _findSourceCard(
-            sourceLesson,
-            exercise,
-            item.element_key,
-        );
-        const generated = generateClozeFromError({
-            error: _itemToError(item),
-            sourceExercise: exercise,
-            sourceCard,
-        });
-        if (generated !== null) {
-            return {
-                id: `review-cloze-${item.lesson_id}-${item.exercise_id}-${item.element_key}`,
-                type: "exercise",
-                title: null,
-                // #673 — carry the source lesson_id explicitly so the
-                // recorder addresses the right SRS row (the step id is NOT
-                // parseable back into lesson_id when ids contain hyphens).
-                review_lesson_id: item.lesson_id,
-                // #3170 — the queue element this step covers; the question
-                // dedup merges collapsed duplicates into the kept step.
-                review_element_keys: [item.element_key],
-                exercise: {...generated, direction: dir},
-            };
-        }
-        // Fall through to replay on generator failure.
-    }
-
-    return {
-        id: `review-${item.lesson_id}-${item.exercise_id}-${item.element_key}`,
+  if (exercise.type === "free_text" || exercise.type === "word_tiles") {
+    const sourceCard = _findSourceCard(
+      sourceLesson,
+      exercise,
+      item.element_key,
+    );
+    const generated = generateClozeFromError({
+      error: _itemToError(item),
+      sourceExercise: exercise,
+      sourceCard,
+    });
+    if (generated !== null) {
+      return {
+        id: `review-cloze-${item.lesson_id}-${item.exercise_id}-${item.element_key}`,
         type: "exercise",
         title: null,
-        // #673 — see above; explicit lesson_id beats parsing the step id.
+        // #673 — carry the source lesson_id explicitly so the
+        // recorder addresses the right SRS row (the step id is NOT
+        // parseable back into lesson_id when ids contain hyphens).
         review_lesson_id: item.lesson_id,
-        // #3170 — see above.
+        // #3170 — the queue element this step covers; the question
+        // dedup merges collapsed duplicates into the kept step.
         review_element_keys: [item.element_key],
-        exercise: {...exercise, direction: dir},
-    };
+        exercise: { ...generated, direction: dir },
+      };
+    }
+    // Fall through to replay on generator failure.
+  }
+
+  return {
+    id: `review-${item.lesson_id}-${item.exercise_id}-${item.element_key}`,
+    type: "exercise",
+    title: null,
+    // #673 — see above; explicit lesson_id beats parsing the step id.
+    review_lesson_id: item.lesson_id,
+    // #3170 — see above.
+    review_element_keys: [item.element_key],
+    exercise: { ...exercise, direction: dir },
+  };
 }
 
 /** Synthesise a review-mode ``ContentLesson`` from the
@@ -364,43 +359,40 @@ export function _buildReviewStep(
  *  belongs in the hook layer (C15), not in this pure
  *  utility. */
 export function synthesizeReviewLesson(
-    queue: readonly ReviewQueueItem[],
-    cachedLessons: ReadonlyMap<string, ContentLesson>,
-    opts: SynthesizeOpts,
+  queue: readonly ReviewQueueItem[],
+  cachedLessons: ReadonlyMap<string, ContentLesson>,
+  opts: SynthesizeOpts,
 ): ContentLesson {
-    const limit = opts.limit ?? DEFAULT_REVIEW_LIMIT;
-    // #629 BUG 2 — de-dup by element first (one queue item per element_key).
-    const byElement = dedupeReviewQueueByElement(queue);
-    // Build a step for EVERY element (no cap yet). ``_buildReviewStep``
-    // returns null only when the source exercise can't be resolved (lesson
-    // evicted from cache) — that item is silently dropped, same as the
-    // pre-52G behaviour. Delegating keeps the free_text/word_tiles → cloze
-    // logic (Phase 52G) out of this loop.
-    const built: ContentLessonStep[] = [];
-    for (const item of byElement) {
-        const step = _buildReviewStep(
-            item,
-            cachedLessons.get(item.lesson_id),
-        );
-        if (step === null) continue;
-        built.push(step);
-    }
-    // #664 — de-dup on the RENDERED QUESTION (after synthesis), so a replay
-    // exercise (matching / picture_choice) covering several due cards
-    // appears once instead of once-per-card. Element-key dedup alone can't
-    // catch this because those cards have distinct element_keys.
-    const uniqueSteps = dedupeReviewSteps(built);
-    // #664 — cap AFTER question-dedup so the session fills to ``limit``
-    // UNIQUE QUESTIONS, not ``limit`` queue items that then collapse to
-    // fewer questions (which left the session short).
-    const steps = uniqueSteps.slice(0, limit);
-    const setId = byElement[0]?.set_id ?? "";
-    return {
-        id: `review-${setId}-${new Date().toISOString()}`,
-        title: opts.title,
-        description: opts.description ?? null,
-        estimated_minutes: Math.max(1, Math.round(steps.length / 2)),
-        cards: [],
-        steps,
-    };
+  const limit = opts.limit ?? DEFAULT_REVIEW_LIMIT;
+  // #629 BUG 2 — de-dup by element first (one queue item per element_key).
+  const byElement = dedupeReviewQueueByElement(queue);
+  // Build a step for EVERY element (no cap yet). ``_buildReviewStep``
+  // returns null only when the source exercise can't be resolved (lesson
+  // evicted from cache) — that item is silently dropped, same as the
+  // pre-52G behaviour. Delegating keeps the free_text/word_tiles → cloze
+  // logic (Phase 52G) out of this loop.
+  const built: ContentLessonStep[] = [];
+  for (const item of byElement) {
+    const step = _buildReviewStep(item, cachedLessons.get(item.lesson_id));
+    if (step === null) continue;
+    built.push(step);
+  }
+  // #664 — de-dup on the RENDERED QUESTION (after synthesis), so a replay
+  // exercise (matching / picture_choice) covering several due cards
+  // appears once instead of once-per-card. Element-key dedup alone can't
+  // catch this because those cards have distinct element_keys.
+  const uniqueSteps = dedupeReviewSteps(built);
+  // #664 — cap AFTER question-dedup so the session fills to ``limit``
+  // UNIQUE QUESTIONS, not ``limit`` queue items that then collapse to
+  // fewer questions (which left the session short).
+  const steps = uniqueSteps.slice(0, limit);
+  const setId = byElement[0]?.set_id ?? "";
+  return {
+    id: `review-${setId}-${new Date().toISOString()}`,
+    title: opts.title,
+    description: opts.description ?? null,
+    estimated_minutes: Math.max(1, Math.round(steps.length / 2)),
+    cards: [],
+    steps,
+  };
 }

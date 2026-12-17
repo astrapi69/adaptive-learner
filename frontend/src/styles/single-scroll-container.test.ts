@@ -14,9 +14,9 @@
  * only, or removes ``overflow-y: auto`` from ``#root``.
  */
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
-import {readLegacyCssSum} from "./legacy-css-sum";
+import { readLegacyCssSum } from "./legacy-css-sum";
 
 const GLOBAL_CSS = readLegacyCssSum();
 
@@ -26,33 +26,33 @@ const GLOBAL_CSS = readLegacyCssSum();
  * between the braces, with comments stripped, lowercased.
  */
 function ruleBody(selector: string): string {
-    const stripped = GLOBAL_CSS.replace(/\/\*[\s\S]*?\*\//g, "");
-    const rules = stripped.split("}");
-    const wanted = selector.replace(/\s+/g, "");
-    for (const rule of rules) {
-        const braceIndex = rule.indexOf("{");
-        if (braceIndex === -1) continue;
-        const head = rule.slice(0, braceIndex).replace(/\s+/g, "");
-        if (head === wanted) {
-            return rule.slice(braceIndex + 1).toLowerCase();
-        }
+  const stripped = GLOBAL_CSS.replace(/\/\*[\s\S]*?\*\//g, "");
+  const rules = stripped.split("}");
+  const wanted = selector.replace(/\s+/g, "");
+  for (const rule of rules) {
+    const braceIndex = rule.indexOf("{");
+    if (braceIndex === -1) continue;
+    const head = rule.slice(0, braceIndex).replace(/\s+/g, "");
+    if (head === wanted) {
+      return rule.slice(braceIndex + 1).toLowerCase();
     }
-    throw new Error(
-        `Rule for selector "${selector}" not found in global.css + styles/legacy`,
-    );
+  }
+  throw new Error(
+    `Rule for selector "${selector}" not found in global.css + styles/legacy`,
+  );
 }
 
 describe("#42 single scroll container", () => {
-    it("#root is the app scroll container (overflow-y: auto)", () => {
-        const body = ruleBody("#root");
-        expect(body).toMatch(/overflow-y:\s*auto/);
-    });
+  it("#root is the app scroll container (overflow-y: auto)", () => {
+    const body = ruleBody("#root");
+    expect(body).toMatch(/overflow-y:\s*auto/);
+  });
 
-    it("html/body lock BOTH overflow axes so only #root scrolls", () => {
-        const body = ruleBody("html,body");
-        // The combined-axis lock. ``overflow-x: hidden`` alone is the bug
-        // (forces overflow-y to compute as auto) — that must NOT be the form.
-        expect(body).toMatch(/overflow:\s*hidden/);
-        expect(body).not.toMatch(/overflow-x:\s*hidden\s*;/);
-    });
+  it("html/body lock BOTH overflow axes so only #root scrolls", () => {
+    const body = ruleBody("html,body");
+    // The combined-axis lock. ``overflow-x: hidden`` alone is the bug
+    // (forces overflow-y to compute as auto) — that must NOT be the form.
+    expect(body).toMatch(/overflow:\s*hidden/);
+    expect(body).not.toMatch(/overflow-x:\s*hidden\s*;/);
+  });
 });

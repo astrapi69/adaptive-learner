@@ -46,15 +46,22 @@ const FALLBACKS: Record<DataSectionId, string> = {
   danger: "Danger zone",
 };
 
-export const DATA_SECTIONS: readonly DataSectionDef[] = DATA_SECTION_IDS.map((id) => ({
-  id,
-  labelKey: `settings.cluster_data_${id}`,
-  fallback: FALLBACKS[id],
-}));
+export const DATA_SECTIONS: readonly DataSectionDef[] = DATA_SECTION_IDS.map(
+  (id) => ({
+    id,
+    labelKey: `settings.cluster_data_${id}`,
+    fallback: FALLBACKS[id],
+  }),
+);
 
 /** True when ``value`` names one of the Data sections (an unknown ``?section=`` is ignored). */
-export function isDataSectionId(value: string | null | undefined): value is DataSectionId {
-  return typeof value === "string" && (DATA_SECTION_IDS as readonly string[]).includes(value);
+export function isDataSectionId(
+  value: string | null | undefined,
+): value is DataSectionId {
+  return (
+    typeof value === "string" &&
+    (DATA_SECTION_IDS as readonly string[]).includes(value)
+  );
 }
 
 /** The DOM id ``SettingsCluster`` gives the section ``<section>``: ``data-<id>``. */

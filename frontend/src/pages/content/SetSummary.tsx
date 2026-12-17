@@ -21,8 +21,11 @@ import { useParams } from "react-router";
 import ReviewReport from "../../components/progress/ReviewReport";
 import OtherUsersNotice from "../../components/backup/OtherUsersNotice";
 import { useI18n } from "../../hooks/ui/useI18n";
-import {useOtherUsersNotice} from "../../hooks/learning/useOtherUsersNotice";
-import { buildSetReview, type SetReview } from "../../lib/statistics/set-review";
+import { useOtherUsersNotice } from "../../hooks/learning/useOtherUsersNotice";
+import {
+  buildSetReview,
+  type SetReview,
+} from "../../lib/statistics/set-review";
 import { readLearnerState } from "../../lib/learning/learnerState";
 import PageContainer from "../../shared/layout/PageContainer";
 import { getStorage } from "../../storage";

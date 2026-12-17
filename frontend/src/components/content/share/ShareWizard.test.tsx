@@ -60,7 +60,12 @@ function lesson(id: string, fronts: string[]): ContentLesson {
     id,
     title: id,
     estimated_minutes: 10,
-    cards: fronts.map((f, i) => ({ id: `${id}-c${i}`, front: f, back: `m${i}`, tags: [] })),
+    cards: fronts.map((f, i) => ({
+      id: `${id}-c${i}`,
+      front: f,
+      back: `m${i}`,
+      tags: [],
+    })),
     steps: [
       {
         id: `${id}-ex`,
@@ -115,7 +120,9 @@ function oversizedLesson(): ContentLesson {
 
 const okValidation = { ok: true, issues: [], warnings: [] };
 
-function renderWizard(over: Partial<React.ComponentProps<typeof ShareWizard>> = {}) {
+function renderWizard(
+  over: Partial<React.ComponentProps<typeof ShareWizard>> = {},
+) {
   const onShared = vi.fn();
   const onClose = vi.fn();
   // window.open succeeds by default (returns truthy); a test overrides
@@ -141,7 +148,13 @@ function renderWizard(over: Partial<React.ComponentProps<typeof ShareWizard>> = 
   };
   render(<ShareWizard {...props} />);
   // Return the EFFECTIVE download mock (an override in `over` wins).
-  return { onShared, onClose, openUrl, downloadLesson: props.downloadLesson, props };
+  return {
+    onShared,
+    onClose,
+    openUrl,
+    downloadLesson: props.downloadLesson,
+    props,
+  };
 }
 
 function advanceToStep4() {
@@ -185,16 +198,24 @@ describe("ShareWizard: duplicate scan (step 2)", () => {
   it("reports a unique lesson when no candidates match", async () => {
     renderWizard();
     fireEvent.click(screen.getByTestId("share-wizard-next"));
-    expect(await screen.findByTestId("share-wizard-unique")).toBeInTheDocument();
+    expect(
+      await screen.findByTestId("share-wizard-unique"),
+    ).toBeInTheDocument();
   });
 
   it("flags a near-duplicate and offers supplement + variation", async () => {
     const candidate = lesson("orig", ["word0", "word1", "word2"]); // 100% overlap
     renderWizard({ loadSimilarLessons: vi.fn(async () => [candidate]) });
     fireEvent.click(screen.getByTestId("share-wizard-next"));
-    expect(await screen.findByTestId("share-wizard-duplicate")).toBeInTheDocument();
-    expect(screen.getByTestId("share-wizard-mode-supplement")).toBeInTheDocument();
-    expect(screen.getByTestId("share-wizard-mode-variation")).toBeInTheDocument();
+    expect(
+      await screen.findByTestId("share-wizard-duplicate"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("share-wizard-mode-supplement"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("share-wizard-mode-variation"),
+    ).toBeInTheDocument();
     expect(screen.getByTestId("share-wizard-mode-full")).toBeInTheDocument();
   });
 });
@@ -263,7 +284,11 @@ describe("ShareWizard: share + celebration (step 4)", () => {
     expect(opened).toContain("/new/main?");
     const query = new URL(opened).searchParams;
     expect(query.get("value")).toBeNull();
-    expect([...query.keys()].sort()).toEqual(["description", "filename", "message"]);
+    expect([...query.keys()].sort()).toEqual([
+      "description",
+      "filename",
+      "message",
+    ]);
     expect(query.get("filename")).toMatch(/^sets\/.+\/lessons\/.+\.json$/);
     expect(query.get("message")).toContain("Konjugation Präteritum");
     expect(downloadLesson).toHaveBeenCalledTimes(1);
@@ -275,7 +300,9 @@ describe("ShareWizard: share + celebration (step 4)", () => {
   it("shows a manual fallback link when the popup is blocked", () => {
     // Regression (P0): window.open blocked -> the user must still be
     // able to reach GitHub via a visible link.
-    const { downloadLesson } = renderWizard({ openUrl: vi.fn((_url: string) => false) });
+    const { downloadLesson } = renderWizard({
+      openUrl: vi.fn((_url: string) => false),
+    });
     advanceToStep4();
     fireEvent.click(screen.getByTestId("share-wizard-share"));
 
@@ -332,12 +359,9 @@ describe("ShareWizard: share + celebration (step 4)", () => {
       screen.getByTestId("share-wizard-paste-instructions"),
     ).toBeInTheDocument();
     expect(screen.queryByTestId("share-wizard-pr-instructions")).toBeNull();
+    expect(screen.getByTestId("share-wizard-copy-pr-body")).toBeInTheDocument();
     expect(
-      screen.getByTestId("share-wizard-copy-pr-body"),
-    ).toBeInTheDocument();
-    expect(
-      (screen.getByTestId("share-wizard-pr-body") as HTMLTextAreaElement)
-        .value,
+      (screen.getByTestId("share-wizard-pr-body") as HTMLTextAreaElement).value,
     ).toContain("New lesson");
   });
 
@@ -409,14 +433,19 @@ describe("ShareWizard: carried foreign credit disclosure + removal (#2656)", () 
   });
 
   it("shows a disclosure naming the set-level attribution author", () => {
-    renderWizard({ entry: entry({ attribution: { author: "Original Author" } }) });
+    renderWizard({
+      entry: entry({ attribution: { author: "Original Author" } }),
+    });
     expect(screen.getByTestId("share-wizard-foreign-credit")).toHaveTextContent(
       "Original Author",
     );
   });
 
   it("falls back to the lesson's contributed_by when the set carries no attribution", () => {
-    const foreignLesson = { ...lesson("mine", ["word0"]), contributed_by: "Jane Doe" };
+    const foreignLesson = {
+      ...lesson("mine", ["word0"]),
+      contributed_by: "Jane Doe",
+    };
     renderWizard({ lessons: [foreignLesson] });
     expect(screen.getByTestId("share-wizard-foreign-credit")).toHaveTextContent(
       "Jane Doe",
@@ -424,7 +453,10 @@ describe("ShareWizard: carried foreign credit disclosure + removal (#2656)", () 
   });
 
   it("the foreign credit travels with the share by default (silent-travel gap closed by disclosure, not by dropping it)", async () => {
-    const foreignLesson = { ...lesson("mine", ["word0"]), contributed_by: "Jane Doe" };
+    const foreignLesson = {
+      ...lesson("mine", ["word0"]),
+      contributed_by: "Jane Doe",
+    };
     const { downloadLesson } = renderWizard({ lessons: [foreignLesson] });
     fireEvent.click(screen.getByTestId("share-wizard-next"));
     await screen.findByTestId("share-wizard-step-2");
@@ -436,7 +468,10 @@ describe("ShareWizard: carried foreign credit disclosure + removal (#2656)", () 
   });
 
   it("one-click 'Remove credits' strips the name from the outgoing share payload", async () => {
-    const foreignLesson = { ...lesson("mine", ["word0"]), contributed_by: "Jane Doe" };
+    const foreignLesson = {
+      ...lesson("mine", ["word0"]),
+      contributed_by: "Jane Doe",
+    };
     const { downloadLesson } = renderWizard({ lessons: [foreignLesson] });
     fireEvent.click(screen.getByTestId("share-wizard-foreign-credit-remove"));
     expect(
@@ -457,7 +492,10 @@ describe("ShareWizard: carried foreign credit disclosure + removal (#2656)", () 
   });
 
   it("the learner's own opted-in name still wins over a removed foreign credit", async () => {
-    const foreignLesson = { ...lesson("mine", ["word0"]), contributed_by: "Jane Doe" };
+    const foreignLesson = {
+      ...lesson("mine", ["word0"]),
+      contributed_by: "Jane Doe",
+    };
     const { downloadLesson } = renderWizard({ lessons: [foreignLesson] });
     fireEvent.change(screen.getByTestId("share-wizard-author-name"), {
       target: { value: "Maria S." },
@@ -521,7 +559,9 @@ describe("ShareWizard: editable metadata + gating (step 1)", () => {
     const user = userEvent.setup();
     renderWizard();
     await user.click(screen.getByTestId("share-wizard-edit-level"));
-    await user.click(await screen.findByRole("option", { name: /Select level/i }));
+    await user.click(
+      await screen.findByRole("option", { name: /Select level/i }),
+    );
     expect(screen.getByTestId("share-wizard-step1-errors")).toHaveTextContent(
       "CEFR",
     );
@@ -546,9 +586,13 @@ describe("ShareWizard: editable metadata + gating (step 1)", () => {
     expect(source.textContent).not.toBe(target.textContent);
     // The user sets a clean DE -> ES B1 pair.
     await user.click(source);
-    await user.click(await screen.findByRole("option", { name: "German (de)" }));
+    await user.click(
+      await screen.findByRole("option", { name: "German (de)" }),
+    );
     await user.click(target);
-    await user.click(await screen.findByRole("option", { name: "Spanish (es)" }));
+    await user.click(
+      await screen.findByRole("option", { name: "Spanish (es)" }),
+    );
     await user.click(screen.getByTestId("share-wizard-edit-level"));
     await user.click(await screen.findByRole("option", { name: "B1" }));
     // No blocking errors -> Continue enabled, placement reflects edits.
@@ -569,7 +613,9 @@ describe("ShareWizard: editable metadata + gating (step 1)", () => {
     renderWizard(); // default source de, target fr
     await user.click(screen.getByTestId("share-wizard-edit-target"));
     // now source == target == de
-    await user.click(await screen.findByRole("option", { name: "German (de)" }));
+    await user.click(
+      await screen.findByRole("option", { name: "German (de)" }),
+    );
     expect(screen.getByTestId("share-wizard-domain-hint")).toBeInTheDocument();
     expect(screen.queryByTestId("share-wizard-step1-errors")).toBeNull();
     expect(screen.getByTestId("share-wizard-next")).not.toBeDisabled();
@@ -618,7 +664,9 @@ describe("ShareWizard: editable metadata + gating (step 1)", () => {
 
     it("keeps a stored 'none' level as no level and lets the set continue", () => {
       renderKnowledge("none");
-      expect(screen.getByTestId("share-wizard-edit-level")).toHaveTextContent("No level");
+      expect(screen.getByTestId("share-wizard-edit-level")).toHaveTextContent(
+        "No level",
+      );
       expect(screen.queryByTestId("share-wizard-step1-errors")).toBeNull();
       expect(screen.getByTestId("share-wizard-next")).not.toBeDisabled();
     });
@@ -627,7 +675,9 @@ describe("ShareWizard: editable metadata + gating (step 1)", () => {
       const user = userEvent.setup();
       renderKnowledge("B1");
       await user.click(screen.getByTestId("share-wizard-edit-level"));
-      await user.click(await screen.findByRole("option", { name: /No level/i }));
+      await user.click(
+        await screen.findByRole("option", { name: /No level/i }),
+      );
       expect(screen.queryByTestId("share-wizard-step1-errors")).toBeNull();
       expect(screen.getByTestId("share-wizard-next")).not.toBeDisabled();
     });
@@ -687,7 +737,9 @@ describe("ShareWizard: editable metadata + gating (step 1)", () => {
     // source != target is TRUSTED (inherited), not overridden by the app
     // language. (English-for-French lesson shared by a German user.)
     i18nMock.lang = "de";
-    renderWizard({ entry: entry({ source_language: "en", target_language: "fr" }) });
+    renderWizard({
+      entry: entry({ source_language: "en", target_language: "fr" }),
+    });
     // The trigger renders the selected option's text ("English (en)").
     expect(screen.getByTestId("share-wizard-edit-source")).toHaveTextContent(
       "English",
@@ -727,7 +779,9 @@ describe("ShareWizard: editable metadata + gating (step 1)", () => {
     expect(screen.getByTestId("share-wizard-next")).toBeDisabled();
     // Pick a real, different target -> the gate re-runs and enables.
     await user.click(target);
-    await user.click(await screen.findByRole("option", { name: "French (fr)" }));
+    await user.click(
+      await screen.findByRole("option", { name: "French (fr)" }),
+    );
     expect(screen.getByTestId("share-wizard-next")).not.toBeDisabled();
   });
 
@@ -741,7 +795,9 @@ describe("ShareWizard: editable metadata + gating (step 1)", () => {
       "DE → FR",
     );
     await user.click(screen.getByTestId("share-wizard-edit-source"));
-    await user.click(await screen.findByRole("option", { name: "Spanish (es)" }));
+    await user.click(
+      await screen.findByRole("option", { name: "Spanish (es)" }),
+    );
     expect(screen.getByTestId("share-wizard-placement")).toHaveTextContent(
       "ES → FR",
     );
@@ -844,7 +900,9 @@ describe("ShareWizard: editable metadata + gating (step 1)", () => {
     // Set target = source so it's same-language domain content.
     const user = userEvent.setup();
     await user.click(screen.getByTestId("share-wizard-edit-target"));
-    await user.click(await screen.findByRole("option", { name: "German (de)" }));
+    await user.click(
+      await screen.findByRole("option", { name: "German (de)" }),
+    );
     expect(screen.getByTestId("share-wizard-domain-hint")).toBeInTheDocument();
     expect(screen.getByTestId("share-wizard-next")).not.toBeDisabled();
     // Advance to the quality step — no same_source_target issue.

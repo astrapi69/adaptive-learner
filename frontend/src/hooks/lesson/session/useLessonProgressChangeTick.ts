@@ -1,6 +1,6 @@
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
-import {subscribeLessonProgressChanged} from "../../../lib/lesson/progress/progress-change-event";
+import { subscribeLessonProgressChanged } from "../../../lib/lesson/progress/progress-change-event";
 
 /**
  * A counter that advances on every landed lesson-progress write (#3075).
@@ -15,10 +15,10 @@ import {subscribeLessonProgressChanged} from "../../../lib/lesson/progress/progr
  * useEffect(() => { void load(); }, [userId, progressTick]);
  */
 export function useLessonProgressChangeTick(): number {
-    const [tick, setTick] = useState(0);
-    useEffect(
-        () => subscribeLessonProgressChanged(() => setTick((value) => value + 1)),
-        [],
-    );
-    return tick;
+  const [tick, setTick] = useState(0);
+  useEffect(
+    () => subscribeLessonProgressChanged(() => setTick((value) => value + 1)),
+    [],
+  );
+  return tick;
 }

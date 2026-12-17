@@ -22,8 +22,16 @@ function installStub(): void {
   observers = [];
   class FakeIntersectionObserver {
     private readonly record: StubObserver;
-    constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
-      this.record = { callback, options, observed: [], disconnect: vi.fn<() => void>() };
+    constructor(
+      callback: IntersectionObserverCallback,
+      options?: IntersectionObserverInit,
+    ) {
+      this.record = {
+        callback,
+        options,
+        observed: [],
+        disconnect: vi.fn<() => void>(),
+      };
       observers.push(this.record);
     }
     observe(el: Element) {
@@ -40,12 +48,20 @@ function installStub(): void {
   vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
 }
 
-function fire(observer: StubObserver, intersecting: Record<string, boolean>): void {
+function fire(
+  observer: StubObserver,
+  intersecting: Record<string, boolean>,
+): void {
   const entries = Object.entries(intersecting).map(
     ([id, isIntersecting]) =>
-      ({ target: elements[id], isIntersecting }) as unknown as IntersectionObserverEntry,
+      ({
+        target: elements[id],
+        isIntersecting,
+      }) as unknown as IntersectionObserverEntry,
   );
-  act(() => observer.callback(entries, observer as unknown as IntersectionObserver));
+  act(() =>
+    observer.callback(entries, observer as unknown as IntersectionObserver),
+  );
 }
 
 const IDS = ["basics", "lessons", "review"] as const;
@@ -72,13 +88,17 @@ const resolve = (id: string) => elements[id] ?? null;
 describe("useScrollSpy (#2966)", () => {
   it("returns null and observes nothing without IntersectionObserver", () => {
     vi.stubGlobal("IntersectionObserver", undefined);
-    const { result } = renderHook(() => useScrollSpy(IDS, { enabled: true, resolve }));
+    const { result } = renderHook(() =>
+      useScrollSpy(IDS, { enabled: true, resolve }),
+    );
     expect(result.current).toBeNull();
   });
 
   it("observes every resolved element with the top offset folded into rootMargin", () => {
     installStub();
-    renderHook(() => useScrollSpy(IDS, { enabled: true, resolve, topOffset: 120 }));
+    renderHook(() =>
+      useScrollSpy(IDS, { enabled: true, resolve, topOffset: 120 }),
+    );
     expect(observers).toHaveLength(1);
     expect(observers[0].observed).toEqual(IDS.map((id) => elements[id]));
     expect(observers[0].options?.rootMargin).toBe("-120px 0px -50% 0px");
@@ -86,7 +106,9 @@ describe("useScrollSpy (#2966)", () => {
 
   it("reports the first intersecting id in list order and keeps the last one when none intersects", () => {
     installStub();
-    const { result } = renderHook(() => useScrollSpy(IDS, { enabled: true, resolve }));
+    const { result } = renderHook(() =>
+      useScrollSpy(IDS, { enabled: true, resolve }),
+    );
     expect(result.current).toBeNull();
     fire(observers[0], { lessons: true, review: true });
     expect(result.current).toBe("lessons");
@@ -101,7 +123,8 @@ describe("useScrollSpy (#2966)", () => {
   it("does nothing while disabled and disconnects on unmount", () => {
     installStub();
     const { result, rerender, unmount } = renderHook(
-      ({ enabled }: { enabled: boolean }) => useScrollSpy(IDS, { enabled, resolve }),
+      ({ enabled }: { enabled: boolean }) =>
+        useScrollSpy(IDS, { enabled, resolve }),
       { initialProps: { enabled: false } },
     );
     expect(observers).toHaveLength(0);

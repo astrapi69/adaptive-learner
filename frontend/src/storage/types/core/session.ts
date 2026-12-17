@@ -40,7 +40,10 @@ export interface StreamMessageHandlers {
 
 export interface ISessionNamespace {
   start(body: SessionStartBody): Promise<SessionStartResult>;
-  message(sessionId: string, body: SessionMessageBody): Promise<SessionMessageExchangeResult>;
+  message(
+    sessionId: string,
+    body: SessionMessageBody,
+  ): Promise<SessionMessageExchangeResult>;
   /**
    * v1.6.0 / Phase 19 — streaming variant of ``message``. Same
    * input + same exchange result, but the assistant text streams
@@ -66,7 +69,9 @@ export interface ISessionNamespace {
    * none. ImportDetail uses this to flip "Start session" into
    * "Continue session" before the user clicks.
    */
-  getActiveForConversation(conversationId: string): Promise<LearningSession | null>;
+  getActiveForConversation(
+    conversationId: string,
+  ): Promise<LearningSession | null>;
   /**
    * Phase 38 Bug 7 — return a session record by ID. Used by the
    * Session route's resume path (``?session=<id>``): the page

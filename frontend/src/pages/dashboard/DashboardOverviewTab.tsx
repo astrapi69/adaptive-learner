@@ -11,7 +11,7 @@ import AiInviteCard from "../../components/dashboard/AiInviteCard";
 import ArcadeCard from "../../components/dashboard/ArcadeCard";
 import ContinueLearning from "../../components/dashboard/ContinueLearning";
 import DailyPlan from "../../components/dashboard/DailyPlan";
-import {DashboardCard, DashboardCardTitle} from "@/shared/layout";
+import { DashboardCard, DashboardCardTitle } from "@/shared/layout";
 import FavoritesCard from "../../components/dashboard/FavoritesCard";
 import FocusAreasCard from "../../components/dashboard/FocusAreasCard";
 import OtherUsersNotice from "../../components/backup/OtherUsersNotice";
@@ -23,7 +23,7 @@ import HelpTooltip from "../../components/help/HelpTooltip";
 import StreakWidget from "../../components/gamification/StreakWidget";
 import XPWidget from "../../components/gamification/XPWidget";
 import { useI18n } from "../../hooks/ui/useI18n";
-import {useOtherUsersNotice} from "../../hooks/learning/useOtherUsersNotice";
+import { useOtherUsersNotice } from "../../hooks/learning/useOtherUsersNotice";
 import type { StreakStateOut, XPState } from "../../storage/types";
 
 export interface DashboardOverviewTabProps {

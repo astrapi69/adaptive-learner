@@ -222,9 +222,7 @@ export function SummaryScoreboard({
       );
   return (
     <>
-      {showStarScale && (
-        <StarScale stars={stars} message={message} t={t} />
-      )}
+      {showStarScale && <StarScale stars={stars} message={message} t={t} />}
 
       <div
         className="lesson-summary-score-bar"
@@ -424,7 +422,12 @@ export function SummaryTimedStats({
   timedStats: TimedRunStats | null;
   t: TFn;
 }) {
-  if (!enabled || lessonMode !== "timed" || !timedStats || timedStats.total <= 0)
+  if (
+    !enabled ||
+    lessonMode !== "timed" ||
+    !timedStats ||
+    timedStats.total <= 0
+  )
     return null;
   return (
     <ul
@@ -567,7 +570,8 @@ export function SummaryExplanations({
   // #3031 — the cap exists to keep the compact summary compact. The detailed
   // view is the place where every mistake of the run belongs.
   const mistakes = detailed ? wrong : wrong.slice(0, 5);
-  const corrected = correction?.entries.filter((entry) => entry.corrected) ?? [];
+  const corrected =
+    correction?.entries.filter((entry) => entry.corrected) ?? [];
   if (mistakes.length === 0 && corrected.length === 0) return null;
   return (
     <section

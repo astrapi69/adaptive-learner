@@ -17,10 +17,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import {
-  buildFileRequest,
-  fetchGitHubFileText,
-} from "./github-fetch";
+import { buildFileRequest, fetchGitHubFileText } from "./github-fetch";
 import { resolveRepoToken, writeRepoToken } from "./repo-token";
 import { OFFICIAL_SOURCE } from "./source-identity";
 
@@ -85,7 +82,9 @@ describe("official/public source → raw, never the contents API (#1429)", () =>
 
   it("fetches the manifest from raw and never calls the contents API", async () => {
     store.set(SHARED_KEY, "ghp_shared");
-    const fetchMock = vi.fn().mockResolvedValue(textRes(200, "schema_version: 1"));
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(textRes(200, "schema_version: 1"));
     vi.stubGlobal("fetch", fetchMock);
 
     const token = resolveRepoToken(OFFICIAL_SOURCE);

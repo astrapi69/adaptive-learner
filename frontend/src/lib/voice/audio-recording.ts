@@ -44,36 +44,38 @@ export const MAX_RECORDING_DURATION_MS = 30_000;
 const PREFERRED_MIME_TYPE = "audio/webm;codecs=opus";
 
 function getMediaRecorderCtor(): typeof MediaRecorder | null {
-    if (typeof window === "undefined") return null;
-    const w = window as unknown as {MediaRecorder?: typeof MediaRecorder};
-    return w.MediaRecorder ?? null;
+  if (typeof window === "undefined") return null;
+  const w = window as unknown as { MediaRecorder?: typeof MediaRecorder };
+  return w.MediaRecorder ?? null;
 }
 
 function getUserMediaFn(): typeof navigator.mediaDevices.getUserMedia | null {
-    if (typeof navigator === "undefined") return null;
-    return navigator.mediaDevices?.getUserMedia?.bind(navigator.mediaDevices) ?? null;
+  if (typeof navigator === "undefined") return null;
+  return (
+    navigator.mediaDevices?.getUserMedia?.bind(navigator.mediaDevices) ?? null
+  );
 }
 
 /** Whether the browser exposes both ``getUserMedia`` and
  *  ``MediaRecorder``. Gate record-button UI on this and hide the
  *  affordance entirely when false. */
 export function isMediaRecordingSupported(): boolean {
-    return getMediaRecorderCtor() !== null && getUserMediaFn() !== null;
+  return getMediaRecorderCtor() !== null && getUserMediaFn() !== null;
 }
 
 export interface RecordingHandlers {
-    /** Fires once the recording stops (explicit stop, auto-stop at the
-     *  duration cap, or the underlying recorder's own end) with the
-     *  captured clip and its measured duration. */
-    onStop?: (clip: {blob: Blob; mimeType: string; durationMs: number}) => void;
-    /** Microphone permission denied, no device, or any other capture
-     *  failure. Mapped to a short code, never the raw browser error. */
-    onError?: (code: "not-allowed" | "no-device" | "start-failed") => void;
+  /** Fires once the recording stops (explicit stop, auto-stop at the
+   *  duration cap, or the underlying recorder's own end) with the
+   *  captured clip and its measured duration. */
+  onStop?: (clip: { blob: Blob; mimeType: string; durationMs: number }) => void;
+  /** Microphone permission denied, no device, or any other capture
+   *  failure. Mapped to a short code, never the raw browser error. */
+  onError?: (code: "not-allowed" | "no-device" | "start-failed") => void;
 }
 
 export interface RecordingHandle {
-    /** Stop early and fire ``onStop`` with the clip captured so far. */
-    stop: () => void;
+  /** Stop early and fire ``onStop`` with the clip captured so far. */
+  stop: () => void;
 }
 
 /**
@@ -83,83 +85,83 @@ export interface RecordingHandle {
  * case). Auto-stops at {@link MAX_RECORDING_DURATION_MS}.
  */
 export async function startRecording(
-    options: RecordingHandlers = {},
+  options: RecordingHandlers = {},
 ): Promise<RecordingHandle | null> {
-    const Ctor = getMediaRecorderCtor();
-    const getUserMedia = getUserMediaFn();
-    if (Ctor === null || getUserMedia === null) return null;
+  const Ctor = getMediaRecorderCtor();
+  const getUserMedia = getUserMediaFn();
+  if (Ctor === null || getUserMedia === null) return null;
 
-    let stream: MediaStream;
-    try {
-        stream = await getUserMedia({audio: true});
-    } catch (err) {
-        const name = err instanceof Error ? err.name : "";
-        options.onError?.(
-            name === "NotFoundError" || name === "DevicesNotFoundError"
-                ? "no-device"
-                : "not-allowed",
-        );
-        return null;
-    }
+  let stream: MediaStream;
+  try {
+    stream = await getUserMedia({ audio: true });
+  } catch (err) {
+    const name = err instanceof Error ? err.name : "";
+    options.onError?.(
+      name === "NotFoundError" || name === "DevicesNotFoundError"
+        ? "no-device"
+        : "not-allowed",
+    );
+    return null;
+  }
 
-    const mimeType = Ctor.isTypeSupported?.(PREFERRED_MIME_TYPE)
-        ? PREFERRED_MIME_TYPE
-        : "";
-    const chunks: BlobPart[] = [];
-    const startedAt = Date.now();
-    let stopTimer: ReturnType<typeof setTimeout> | null = null;
+  const mimeType = Ctor.isTypeSupported?.(PREFERRED_MIME_TYPE)
+    ? PREFERRED_MIME_TYPE
+    : "";
+  const chunks: BlobPart[] = [];
+  const startedAt = Date.now();
+  let stopTimer: ReturnType<typeof setTimeout> | null = null;
 
-    // Voice-optimized bitrate, NOT the browser default: left unset, Chromium's
-    // default opus bitrate runs ~128kbps, which turns a 30s clip into a
-    // ~470KB blob (~625KB once base64-encoded for storage) - four to five
-    // times larger than needed for spoken-word clarity, and this is stored
-    // client-side (mobile IndexedDB quota, subject to eviction under
-    // pressure) as well as carried in every full backup export. 24kbps opus
-    // keeps a 30s clip's base64 form under ~120KB while staying clearly
-    // intelligible for speech.
-    const recorderOptions: MediaRecorderOptions = {audioBitsPerSecond: 24_000};
-    if (mimeType) recorderOptions.mimeType = mimeType;
+  // Voice-optimized bitrate, NOT the browser default: left unset, Chromium's
+  // default opus bitrate runs ~128kbps, which turns a 30s clip into a
+  // ~470KB blob (~625KB once base64-encoded for storage) - four to five
+  // times larger than needed for spoken-word clarity, and this is stored
+  // client-side (mobile IndexedDB quota, subject to eviction under
+  // pressure) as well as carried in every full backup export. 24kbps opus
+  // keeps a 30s clip's base64 form under ~120KB while staying clearly
+  // intelligible for speech.
+  const recorderOptions: MediaRecorderOptions = { audioBitsPerSecond: 24_000 };
+  if (mimeType) recorderOptions.mimeType = mimeType;
 
-    let recorder: MediaRecorder;
-    try {
-        recorder = new Ctor(stream, recorderOptions);
-    } catch {
-        for (const track of stream.getTracks()) track.stop();
-        options.onError?.("start-failed");
-        return null;
-    }
+  let recorder: MediaRecorder;
+  try {
+    recorder = new Ctor(stream, recorderOptions);
+  } catch {
+    for (const track of stream.getTracks()) track.stop();
+    options.onError?.("start-failed");
+    return null;
+  }
 
-    recorder.ondataavailable = (event: BlobEvent) => {
-        if (event.data.size > 0) chunks.push(event.data);
-    };
-    recorder.onstop = () => {
-        if (stopTimer !== null) clearTimeout(stopTimer);
-        for (const track of stream.getTracks()) track.stop();
-        const blob = new Blob(chunks, {type: mimeType || "audio/webm"});
-        options.onStop?.({
-            blob,
-            mimeType: mimeType || "audio/webm",
-            durationMs: Date.now() - startedAt,
-        });
-    };
+  recorder.ondataavailable = (event: BlobEvent) => {
+    if (event.data.size > 0) chunks.push(event.data);
+  };
+  recorder.onstop = () => {
+    if (stopTimer !== null) clearTimeout(stopTimer);
+    for (const track of stream.getTracks()) track.stop();
+    const blob = new Blob(chunks, { type: mimeType || "audio/webm" });
+    options.onStop?.({
+      blob,
+      mimeType: mimeType || "audio/webm",
+      durationMs: Date.now() - startedAt,
+    });
+  };
 
-    try {
-        recorder.start();
-    } catch {
-        for (const track of stream.getTracks()) track.stop();
-        options.onError?.("start-failed");
-        return null;
-    }
+  try {
+    recorder.start();
+  } catch {
+    for (const track of stream.getTracks()) track.stop();
+    options.onError?.("start-failed");
+    return null;
+  }
 
-    stopTimer = setTimeout(() => {
-        if (recorder.state !== "inactive") recorder.stop();
-    }, MAX_RECORDING_DURATION_MS);
+  stopTimer = setTimeout(() => {
+    if (recorder.state !== "inactive") recorder.stop();
+  }, MAX_RECORDING_DURATION_MS);
 
-    return {
-        stop: () => {
-            if (recorder.state !== "inactive") recorder.stop();
-        },
-    };
+  return {
+    stop: () => {
+      if (recorder.state !== "inactive") recorder.stop();
+    },
+  };
 }
 
 /**
@@ -169,18 +171,19 @@ export async function startRecording(
  * string would be a duplicate source of truth).
  */
 export function blobToBase64(blob: Blob): Promise<string> {
-    return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-            const result = reader.result;
-            if (typeof result !== "string") {
-                reject(new Error("audio-recording: unreadable clip"));
-                return;
-            }
-            const comma = result.indexOf(",");
-            resolve(comma === -1 ? result : result.slice(comma + 1));
-        };
-        reader.onerror = () => reject(new Error("audio-recording: unreadable clip"));
-        reader.readAsDataURL(blob);
-    });
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = reader.result;
+      if (typeof result !== "string") {
+        reject(new Error("audio-recording: unreadable clip"));
+        return;
+      }
+      const comma = result.indexOf(",");
+      resolve(comma === -1 ? result : result.slice(comma + 1));
+    };
+    reader.onerror = () =>
+      reject(new Error("audio-recording: unreadable clip"));
+    reader.readAsDataURL(blob);
+  });
 }

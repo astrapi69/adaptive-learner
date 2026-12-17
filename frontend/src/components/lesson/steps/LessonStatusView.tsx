@@ -55,7 +55,11 @@ export default function LessonStatusView({
 
   if (kind === "missing") {
     return (
-      <main id="main" className={MAIN_CLASS} data-testid="lesson-missing-params">
+      <main
+        id="main"
+        className={MAIN_CLASS}
+        data-testid="lesson-missing-params"
+      >
         <h1>{t("lesson.page_title", "Lesson")}</h1>
         <p>
           {t(

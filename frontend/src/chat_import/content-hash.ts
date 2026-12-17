@@ -20,22 +20,22 @@
  */
 
 interface HashableMessage {
-    role: string;
-    content: string;
+  role: string;
+  content: string;
 }
 
 export async function computeContentHash(
-    messages: ReadonlyArray<HashableMessage>,
+  messages: ReadonlyArray<HashableMessage>,
 ): Promise<string> {
-    const payload = messages
-        .map((m) => `${m.role.toLowerCase()}:${m.content.trim()}`)
-        .join("\n");
-    const data = new TextEncoder().encode(payload);
-    const digest = await crypto.subtle.digest("SHA-256", data);
-    const bytes = new Uint8Array(digest);
-    let hex = "";
-    for (const b of bytes) {
-        hex += b.toString(16).padStart(2, "0");
-    }
-    return hex;
+  const payload = messages
+    .map((m) => `${m.role.toLowerCase()}:${m.content.trim()}`)
+    .join("\n");
+  const data = new TextEncoder().encode(payload);
+  const digest = await crypto.subtle.digest("SHA-256", data);
+  const bytes = new Uint8Array(digest);
+  let hex = "";
+  for (const b of bytes) {
+    hex += b.toString(16).padStart(2, "0");
+  }
+  return hex;
 }

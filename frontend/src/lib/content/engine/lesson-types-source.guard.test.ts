@@ -22,9 +22,12 @@ import { describe, it, expect } from "vitest";
  * the scanned set size so a wrong root can never again read as clean.
  */
 
-const abs = (rel: string): string => fileURLToPath(new URL(rel, import.meta.url));
+const abs = (rel: string): string =>
+  fileURLToPath(new URL(rel, import.meta.url));
 const SRC_ROOT = abs("../../../"); // frontend/src (this file is src/lib/content/engine/)
-const FORBIDDEN_TYPES_FILE = abs("../../../storage/types/content/lesson-schema.generated.ts");
+const FORBIDDEN_TYPES_FILE = abs(
+  "../../../storage/types/content/lesson-schema.generated.ts",
+);
 const CONTENT_HUB = abs("../../../storage/types/content/content.ts");
 
 /** All *.ts / *.tsx files under frontend/src. */
@@ -42,9 +45,13 @@ describe("lesson type source - single engine origin (D1b)", () => {
     // a walk rooted too low or on a missing dir would print the same.
     const files = sourceFiles();
     expect(SRC_ROOT.replace(/\/$/, "")).toMatch(/[\\/]frontend[\\/]src$/);
-    expect(files.filter((file) => /[\\/]node_modules[\\/]/.test(file))).toEqual([]);
+    expect(files.filter((file) => /[\\/]node_modules[\\/]/.test(file))).toEqual(
+      [],
+    );
     expect(files.length).toBeGreaterThan(500);
-    console.log(`[lesson-types-source] scanned ${files.length} .ts/.tsx files under ${SRC_ROOT}`);
+    console.log(
+      `[lesson-types-source] scanned ${files.length} .ts/.tsx files under ${SRC_ROOT}`,
+    );
   });
 
   it("does not regenerate the local lesson-schema.generated.ts types file", () => {
@@ -53,7 +60,9 @@ describe("lesson type source - single engine origin (D1b)", () => {
 
   it("no source imports lesson TYPES from a local lesson-schema.generated module", () => {
     const offenders = sourceFiles().filter((file) =>
-      /from\s+["'][^"']*lesson-schema\.generated["']/.test(readFileSync(file, "utf-8")),
+      /from\s+["'][^"']*lesson-schema\.generated["']/.test(
+        readFileSync(file, "utf-8"),
+      ),
     );
     // Note: the ajv mirror is imported as `lesson.schema.generated.json` (a
     // .json, matched by the trailing `.json"` the regex above excludes).

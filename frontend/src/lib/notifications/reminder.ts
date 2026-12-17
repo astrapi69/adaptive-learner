@@ -9,21 +9,21 @@
  * server, which is deliberately out of scope ("no server"). See #723.
  */
 
-import type {ReminderSettings} from "./reminderPref";
+import type { ReminderSettings } from "./reminderPref";
 
 /** Local calendar day as ``YYYY-MM-DD`` (not UTC — reminders are local). */
 export function localDateKey(now: Date): string {
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, "0");
-    const day = String(now.getDate()).padStart(2, "0");
-    return `${year}-${month}-${day}`;
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
 /** Minutes since local midnight for a ``HH:MM`` string, or null if invalid. */
 function timeToMinutes(time: string): number | null {
-    const match = /^(\d{2}):(\d{2})$/.exec(time);
-    if (!match) return null;
-    return Number(match[1]) * 60 + Number(match[2]);
+  const match = /^(\d{2}):(\d{2})$/.exec(time);
+  if (!match) return null;
+  return Number(match[1]) * 60 + Number(match[2]);
 }
 
 /**
@@ -44,17 +44,17 @@ function timeToMinutes(time: string): number | null {
  * @param lastShownDate - ``YYYY-MM-DD`` of the last shown reminder, or null.
  */
 export function isReminderDue(
-    settings: ReminderSettings,
-    now: Date,
-    lastShownDate: string | null,
+  settings: ReminderSettings,
+  now: Date,
+  lastShownDate: string | null,
 ): boolean {
-    if (!settings.enabled) return false;
-    if (!settings.weekdays.includes(now.getDay())) return false;
+  if (!settings.enabled) return false;
+  if (!settings.weekdays.includes(now.getDay())) return false;
 
-    const target = timeToMinutes(settings.time);
-    if (target === null) return false;
-    const current = now.getHours() * 60 + now.getMinutes();
-    if (current < target) return false;
+  const target = timeToMinutes(settings.time);
+  if (target === null) return false;
+  const current = now.getHours() * 60 + now.getMinutes();
+  if (current < target) return false;
 
-    return lastShownDate !== localDateKey(now);
+  return lastShownDate !== localDateKey(now);
 }

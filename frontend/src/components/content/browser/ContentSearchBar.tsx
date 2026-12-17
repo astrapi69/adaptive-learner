@@ -31,7 +31,10 @@ export default function ContentSearchBar({
 }: ContentSearchBarProps) {
   const { t } = useI18n();
   return (
-    <div className="mb-4 flex flex-wrap items-center gap-2" data-testid="content-toolbar">
+    <div
+      className="mb-4 flex flex-wrap items-center gap-2"
+      data-testid="content-toolbar"
+    >
       <div
         className="relative flex min-w-[200px] flex-1 items-center"
         data-testid="content-search-bar"

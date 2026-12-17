@@ -16,7 +16,11 @@ export interface CorrectionMarkProps {
 }
 
 /** An icon plus "Corrected" or "Still open". */
-export default function CorrectionMark({ corrected, testId, t }: CorrectionMarkProps) {
+export default function CorrectionMark({
+  corrected,
+  testId,
+  t,
+}: CorrectionMarkProps) {
   const Icon = corrected ? CheckCircle2 : CircleDashed;
   return (
     <span

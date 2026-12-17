@@ -61,8 +61,7 @@ export default function RemoveRepoDialog({
     if (open) setDeleteProgress(false);
   }, [open]);
 
-  const hasProgress =
-    (lessonCount ?? 0) > 0 || (cardCount ?? 0) > 0;
+  const hasProgress = (lessonCount ?? 0) > 0 || (cardCount ?? 0) > 0;
   const countsKnown = lessonCount !== null && cardCount !== null;
   const showChoice = canDeleteProgress && (hasProgress || !countsKnown);
 

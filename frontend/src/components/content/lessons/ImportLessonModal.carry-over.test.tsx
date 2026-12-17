@@ -11,7 +11,13 @@
  * fresh set id and has no prior progress to carry.
  */
 
-import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
+import {
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+  act,
+} from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
 import ImportLessonModal from "./ImportLessonModal";
@@ -97,10 +103,26 @@ function analysisWith(waterTranslation: string): ConversationAnalysisResult {
     topic: "Spanish travel",
     summary: "Ordering food.",
     vocabulary: [
-      { word: "la cuenta", translation: "the bill", example: "La cuenta, por favor." },
-      { word: "el agua", translation: waterTranslation, example: "Quiero el agua." },
-      { word: "la calle", translation: "the street", example: "La calle esta cerca." },
-      { word: "izquierda", translation: "left", example: "Gira a la izquierda." },
+      {
+        word: "la cuenta",
+        translation: "the bill",
+        example: "La cuenta, por favor.",
+      },
+      {
+        word: "el agua",
+        translation: waterTranslation,
+        example: "Quiero el agua.",
+      },
+      {
+        word: "la calle",
+        translation: "the street",
+        example: "La calle esta cerca.",
+      },
+      {
+        word: "izquierda",
+        translation: "left",
+        example: "Gira a la izquierda.",
+      },
     ],
   };
 }
@@ -146,7 +168,11 @@ function exercisesOf(lesson: ContentLesson) {
  *  (``elementIdentityKeysOf``) rather than hand-typed, so the fixture cannot
  *  drift away from what the runtime really stores - the trap that left #2657
  *  green and inert. */
-function changedIdentity(): { exerciseId: string; oldKey: string; newKey: string } {
+function changedIdentity(): {
+  exerciseId: string;
+  oldKey: string;
+  newKey: string;
+} {
   const before = exercisesOf(savedLesson);
   const after = exercisesOf(importedLesson());
   for (const [index, exercise] of before.entries()) {
@@ -272,7 +298,11 @@ describe("ImportLessonModal overwrite carries review progress (#2592)", () => {
     await waitFor(() => expect(saveUserSet).toHaveBeenCalled());
 
     // A "lessons/"-prefixed filename would match nothing here (#2657).
-    expect(getLesson).toHaveBeenCalledWith("user-generated", SET_ID, SAVED_FILE);
+    expect(getLesson).toHaveBeenCalledWith(
+      "user-generated",
+      SET_ID,
+      SAVED_FILE,
+    );
   });
 
   it("reports an unresolvable row instead of dropping it in silence", async () => {

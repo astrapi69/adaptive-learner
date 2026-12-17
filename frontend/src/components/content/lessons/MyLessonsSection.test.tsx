@@ -68,7 +68,9 @@ function renderSection(onCreateLesson = vi.fn()) {
       onToggleSelectMode={vi.fn()}
       onToggleSelect={vi.fn()}
       onOpenCombine={vi.fn()}
-    />, { wrapper: DexieFeatureWrapper });
+    />,
+    { wrapper: DexieFeatureWrapper },
+  );
   return onCreateLesson;
 }
 
@@ -115,7 +117,9 @@ describe("MyLessonsSection create entry (#3007)", () => {
         onToggleSelectMode={vi.fn()}
         onToggleSelect={vi.fn()}
         onOpenCombine={vi.fn()}
-      />, { wrapper: DexieFeatureWrapper });
+      />,
+      { wrapper: DexieFeatureWrapper },
+    );
     expect(screen.getByTestId("my-lessons-create")).toBeInTheDocument();
   });
 });
@@ -150,7 +154,9 @@ describe("MyLessonsSection origin badges (#3933)", () => {
         onToggleSelectMode={vi.fn()}
         onToggleSelect={vi.fn()}
         onOpenCombine={vi.fn()}
-      />, { wrapper: DexieFeatureWrapper });
+      />,
+      { wrapper: DexieFeatureWrapper },
+    );
     const badge = screen.getByTestId("my-lesson-my-lesson-1-badge");
     expect(badge).toBeInTheDocument();
     expect(badge).toHaveTextContent("Your lesson");
@@ -178,7 +184,9 @@ describe("MyLessonsSection origin badges (#3933)", () => {
         onToggleSelectMode={vi.fn()}
         onToggleSelect={vi.fn()}
         onOpenCombine={vi.fn()}
-      />, { wrapper: DexieFeatureWrapper });
+      />,
+      { wrapper: DexieFeatureWrapper },
+    );
     const badge = screen.getByTestId("my-lesson-my-lesson-1-badge");
     expect(badge).toBeInTheDocument();
     expect(badge).toHaveTextContent("Your edit");
@@ -213,7 +221,9 @@ describe("MyLessonsSection AI check (AIV-07, #3060)", () => {
         onToggleSelectMode={vi.fn()}
         onToggleSelect={vi.fn()}
         onOpenCombine={vi.fn()}
-      />, { wrapper: DexieFeatureWrapper });
+      />,
+      { wrapper: DexieFeatureWrapper },
+    );
   }
 
   it("renders the check button per own set and hands the entry to the host", () => {
@@ -222,11 +232,16 @@ describe("MyLessonsSection AI check (AIV-07, #3060)", () => {
     const button = screen.getByTestId(`my-lesson-${entry().id}-ai-check`);
     expect(button).toBeEnabled();
     fireEvent.click(button);
-    expect(onAiCheck).toHaveBeenCalledWith(expect.objectContaining({ id: entry().id }));
+    expect(onAiCheck).toHaveBeenCalledWith(
+      expect.objectContaining({ id: entry().id }),
+    );
   });
 
   it("stays visible but disabled with the reason when the check is unavailable", () => {
-    renderWithAiCheck({ onAiCheck: vi.fn(), aiCheckDisabledReason: "API key required." });
+    renderWithAiCheck({
+      onAiCheck: vi.fn(),
+      aiCheckDisabledReason: "API key required.",
+    });
     const button = screen.getByTestId(`my-lesson-${entry().id}-ai-check`);
     expect(button).toBeDisabled();
     expect(button).toHaveAttribute("title", "API key required.");

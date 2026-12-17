@@ -23,39 +23,39 @@
  *   Dexie side effect) - the sibling stores' contract.
  */
 
-import {mirrorUserData} from "../../storage/dexie/dexie-user-data";
+import { mirrorUserData } from "../../storage/dexie/dexie-user-data";
 
 export interface SelectionState {
-    /** Item id from the surface's catalog. */
-    selected: string;
-    /** Ids of XP-purchased items, in purchase order. */
-    purchased: string[];
+  /** Item id from the surface's catalog. */
+  selected: string;
+  /** Ids of XP-purchased items, in purchase order. */
+  purchased: string[];
 }
 
 export interface SelectionStore {
-    /** The localStorage key (registered in ``MANAGED_USER_DATA_KEYS``). */
-    storageKey: string;
-    /** ``window`` event name fired after every write. */
-    changeEvent: string;
-    read(userId: string, storage?: Storage): SelectionState;
-    setSelected(userId: string, id: string, storage?: Storage): void;
-    addPurchased(userId: string, id: string, storage?: Storage): void;
+  /** The localStorage key (registered in ``MANAGED_USER_DATA_KEYS``). */
+  storageKey: string;
+  /** ``window`` event name fired after every write. */
+  changeEvent: string;
+  read(userId: string, storage?: Storage): SelectionState;
+  setSelected(userId: string, id: string, storage?: Storage): void;
+  addPurchased(userId: string, id: string, storage?: Storage): void;
 }
 
 function resolveStorage(override?: Storage): Storage | null {
-    if (override) return override;
-    if (typeof localStorage !== "undefined") return localStorage;
-    return null;
+  if (override) return override;
+  if (typeof localStorage !== "undefined") return localStorage;
+  return null;
 }
 
 function isSelectionState(value: unknown): value is SelectionState {
-    if (!value || typeof value !== "object") return false;
-    const candidate = value as Record<string, unknown>;
-    return (
-        typeof candidate.selected === "string" &&
-        Array.isArray(candidate.purchased) &&
-        candidate.purchased.every((p) => typeof p === "string")
-    );
+  if (!value || typeof value !== "object") return false;
+  const candidate = value as Record<string, unknown>;
+  return (
+    typeof candidate.selected === "string" &&
+    Array.isArray(candidate.purchased) &&
+    candidate.purchased.every((p) => typeof p === "string")
+  );
 }
 
 /**
@@ -71,86 +71,82 @@ function isSelectionState(value: unknown): value is SelectionState {
  *     "adaptive-learner.mascot.variants", "funke");
  */
 export function createSelectionStore(
-    storageKey: string,
-    defaultId: string,
+  storageKey: string,
+  defaultId: string,
 ): SelectionStore {
-    const changeEvent = `${storageKey}:changed`;
+  const changeEvent = `${storageKey}:changed`;
 
-    function readMap(storage: Storage): Record<string, SelectionState> {
-        try {
-            const raw = storage.getItem(storageKey);
-            if (!raw) return {};
-            const parsed: unknown = JSON.parse(raw);
-            if (
-                !parsed ||
-                typeof parsed !== "object" ||
-                Array.isArray(parsed)
-            ) {
-                return {};
-            }
-            const out: Record<string, SelectionState> = {};
-            for (const [key, val] of Object.entries(
-                parsed as Record<string, unknown>,
-            )) {
-                if (isSelectionState(val)) out[key] = val;
-            }
-            return out;
-        } catch {
-            return {};
-        }
+  function readMap(storage: Storage): Record<string, SelectionState> {
+    try {
+      const raw = storage.getItem(storageKey);
+      if (!raw) return {};
+      const parsed: unknown = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        return {};
+      }
+      const out: Record<string, SelectionState> = {};
+      for (const [key, val] of Object.entries(
+        parsed as Record<string, unknown>,
+      )) {
+        if (isSelectionState(val)) out[key] = val;
+      }
+      return out;
+    } catch {
+      return {};
     }
+  }
 
-    function writeMap(
-        storage: Storage,
-        map: Record<string, SelectionState>,
-        mirror: boolean,
-    ): void {
-        try {
-            const raw = JSON.stringify(map);
-            storage.setItem(storageKey, raw);
-            if (mirror) void mirrorUserData(storageKey, raw);
-        } catch {
-            /* quota / disabled storage - worst case the choice resets */
-        }
-        if (typeof window !== "undefined") {
-            window.dispatchEvent(new Event(changeEvent));
-        }
+  function writeMap(
+    storage: Storage,
+    map: Record<string, SelectionState>,
+    mirror: boolean,
+  ): void {
+    try {
+      const raw = JSON.stringify(map);
+      storage.setItem(storageKey, raw);
+      if (mirror) void mirrorUserData(storageKey, raw);
+    } catch {
+      /* quota / disabled storage - worst case the choice resets */
     }
-
-    function defaultState(): SelectionState {
-        return {selected: defaultId, purchased: []};
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event(changeEvent));
     }
+  }
 
-    return {
-        storageKey,
-        changeEvent,
-        read(userId, storage) {
-            const store = resolveStorage(storage);
-            if (!store) return defaultState();
-            const entry = readMap(store)[userId];
-            return entry
-                ? {selected: entry.selected, purchased: [...entry.purchased]}
-                : defaultState();
-        },
-        setSelected(userId, id, storage) {
-            const store = resolveStorage(storage);
-            if (!store) return;
-            const map = readMap(store);
-            const current = map[userId] ?? defaultState();
-            map[userId] = {...current, selected: id};
-            writeMap(store, map, storage === undefined);
-        },
-        addPurchased(userId, id, storage) {
-            const store = resolveStorage(storage);
-            if (!store) return;
-            const map = readMap(store);
-            const current = map[userId] ?? defaultState();
-            if (current.purchased.includes(id)) return;
-            map[userId] = {
-                ...current,
-                purchased: [...current.purchased, id],
-            };
-            writeMap(store, map, storage === undefined);
-        },
-    };
+  function defaultState(): SelectionState {
+    return { selected: defaultId, purchased: [] };
+  }
+
+  return {
+    storageKey,
+    changeEvent,
+    read(userId, storage) {
+      const store = resolveStorage(storage);
+      if (!store) return defaultState();
+      const entry = readMap(store)[userId];
+      return entry
+        ? { selected: entry.selected, purchased: [...entry.purchased] }
+        : defaultState();
+    },
+    setSelected(userId, id, storage) {
+      const store = resolveStorage(storage);
+      if (!store) return;
+      const map = readMap(store);
+      const current = map[userId] ?? defaultState();
+      map[userId] = { ...current, selected: id };
+      writeMap(store, map, storage === undefined);
+    },
+    addPurchased(userId, id, storage) {
+      const store = resolveStorage(storage);
+      if (!store) return;
+      const map = readMap(store);
+      const current = map[userId] ?? defaultState();
+      if (current.purchased.includes(id)) return;
+      map[userId] = {
+        ...current,
+        purchased: [...current.purchased, id],
+      };
+      writeMap(store, map, storage === undefined);
+    },
+  };
 }

@@ -22,7 +22,9 @@ vi.mock("../../../lib/provenance/build-info", () => ({
 const mockedGetBuildInfo = vi.mocked(getBuildInfo);
 
 function setStrang(strang: "latest" | "haupt" | "unknown") {
-  mockedGetBuildInfo.mockReturnValue({ strang } as ReturnType<typeof getBuildInfo>);
+  mockedGetBuildInfo.mockReturnValue({ strang } as ReturnType<
+    typeof getBuildInfo
+  >);
 }
 
 function entry(over: Partial<ContentSetEntry>): ContentSetEntry {
@@ -69,7 +71,13 @@ describe("ContentSetListView", () => {
 
   it("shows title + language codes for a language set", () => {
     renderList([
-      entry({ id: "lang", title: "English A1", source_language: "de", target_language: "en", domain: "language" }),
+      entry({
+        id: "lang",
+        title: "English A1",
+        source_language: "de",
+        target_language: "en",
+        domain: "language",
+      }),
     ]);
     const langs = screen.getByTestId("content-list-set-lang-langs");
     expect(langs).toHaveTextContent("de");
@@ -78,10 +86,20 @@ describe("ContentSetListView", () => {
 
   it("shows ONLY the title for a knowledge-domain set (no language codes)", () => {
     renderList([
-      entry({ id: "know", title: "Psychologie", domain: "psychology", source_language: "de", target_language: "de" }),
+      entry({
+        id: "know",
+        title: "Psychologie",
+        domain: "psychology",
+        source_language: "de",
+        target_language: "de",
+      }),
     ]);
-    expect(screen.getByTestId("content-list-set-know")).toHaveTextContent("Psychologie");
-    expect(screen.queryByTestId("content-list-set-know-langs")).not.toBeInTheDocument();
+    expect(screen.getByTestId("content-list-set-know")).toHaveTextContent(
+      "Psychologie",
+    );
+    expect(
+      screen.queryByTestId("content-list-set-know-langs"),
+    ).not.toBeInTheDocument();
   });
 
   it("links each row to the single-set deep link", () => {
@@ -104,30 +122,38 @@ describe("ContentSetListView", () => {
 
     it("shows downloaded_at when Dev Mode is ON", () => {
       setDevModeEnabled(true);
-      renderList([entry({ id: "a", downloaded_at: "2026-06-20T00:00:00.000Z" })]);
-      expect(screen.getByTestId("content-list-set-a-downloaded-at")).toHaveTextContent(
-        "downloaded_at: 2026-06-20T00:00:00.000Z",
-      );
+      renderList([
+        entry({ id: "a", downloaded_at: "2026-06-20T00:00:00.000Z" }),
+      ]);
+      expect(
+        screen.getByTestId("content-list-set-a-downloaded-at"),
+      ).toHaveTextContent("downloaded_at: 2026-06-20T00:00:00.000Z");
     });
 
     it("does NOT show downloaded_at when Dev Mode is OFF (no leak)", () => {
       setDevModeEnabled(false);
-      renderList([entry({ id: "a", downloaded_at: "2026-06-20T00:00:00.000Z" })]);
-      expect(screen.queryByTestId("content-list-set-a-downloaded-at")).toBeNull();
+      renderList([
+        entry({ id: "a", downloaded_at: "2026-06-20T00:00:00.000Z" }),
+      ]);
+      expect(
+        screen.queryByTestId("content-list-set-a-downloaded-at"),
+      ).toBeNull();
     });
 
     it("renders 'null' when downloaded_at is missing (old set, no crash)", () => {
       setDevModeEnabled(true);
       renderList([entry({ id: "a" })]);
-      expect(screen.getByTestId("content-list-set-a-downloaded-at")).toHaveTextContent(
-        "downloaded_at: null",
-      );
+      expect(
+        screen.getByTestId("content-list-set-a-downloaded-at"),
+      ).toHaveTextContent("downloaded_at: null");
     });
 
     it("shows downloaded_at per default in the Latest strand (#1273)", () => {
       localStorage.clear();
       setStrang("latest");
-      renderList([entry({ id: "a", downloaded_at: "2026-06-20T00:00:00.000Z" })]);
+      renderList([
+        entry({ id: "a", downloaded_at: "2026-06-20T00:00:00.000Z" }),
+      ]);
       expect(
         screen.getByTestId("content-list-set-a-downloaded-at"),
       ).toBeInTheDocument();
@@ -199,7 +225,9 @@ describe("ContentSetListView", () => {
         </MemoryRouter>,
       );
       expect(screen.getByText("Spanish A2")).toBeInTheDocument();
-      expect(screen.getByTestId("content-list-set-short").className).toContain("min-w-0");
+      expect(screen.getByTestId("content-list-set-short").className).toContain(
+        "min-w-0",
+      );
     });
   });
 
@@ -209,26 +237,40 @@ describe("ContentSetListView", () => {
     it("shows no marker and no Update button for an up-to-date set", () => {
       render(
         <MemoryRouter>
-          <ContentSetListView sets={[entry({ id: "ja-a1" })]} onUpdate={vi.fn()} />
+          <ContentSetListView
+            sets={[entry({ id: "ja-a1" })]}
+            onUpdate={vi.fn()}
+          />
         </MemoryRouter>,
       );
       expect(screen.queryByTestId("content-list-set-ja-a1-update")).toBeNull();
-      expect(screen.queryByTestId("content-list-set-ja-a1-update-button")).toBeNull();
+      expect(
+        screen.queryByTestId("content-list-set-ja-a1-update-button"),
+      ).toBeNull();
     });
 
     it("marks a set with update_available and applies the update from the row", () => {
       const onUpdate = vi.fn();
-      const held = entry({ id: "rhetorik", title: "Psychologie der Rhetorik", update_available: true });
+      const held = entry({
+        id: "rhetorik",
+        title: "Psychologie der Rhetorik",
+        update_available: true,
+      });
       render(
         <MemoryRouter>
           <ContentSetListView sets={[held]} onUpdate={onUpdate} />
         </MemoryRouter>,
       );
-      expect(screen.getByTestId("content-list-set-rhetorik-update")).toHaveTextContent(
-        "Update available",
+      expect(
+        screen.getByTestId("content-list-set-rhetorik-update"),
+      ).toHaveTextContent("Update available");
+      const button = screen.getByTestId(
+        "content-list-set-rhetorik-update-button",
       );
-      const button = screen.getByTestId("content-list-set-rhetorik-update-button");
-      expect(button).toHaveAttribute("aria-label", "Update: Psychologie der Rhetorik");
+      expect(button).toHaveAttribute(
+        "aria-label",
+        "Update: Psychologie der Rhetorik",
+      );
       fireEvent.click(button);
       expect(onUpdate).toHaveBeenCalledTimes(1);
       expect(onUpdate).toHaveBeenCalledWith(held);
@@ -236,8 +278,12 @@ describe("ContentSetListView", () => {
 
     it("keeps the marker but renders no button when no onUpdate handler is supplied", () => {
       renderList([entry({ id: "rhetorik", update_available: true })]);
-      expect(screen.getByTestId("content-list-set-rhetorik-update")).toBeInTheDocument();
-      expect(screen.queryByTestId("content-list-set-rhetorik-update-button")).toBeNull();
+      expect(
+        screen.getByTestId("content-list-set-rhetorik-update"),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByTestId("content-list-set-rhetorik-update-button"),
+      ).toBeNull();
     });
   });
 
@@ -249,7 +295,9 @@ describe("ContentSetListView", () => {
     it("lets the row wrap so the update group can drop below the title", () => {
       renderList([entry({ id: "rhetorik", update_available: true })]);
       const link = screen.getByTestId("content-list-set-rhetorik");
-      expect((link.parentElement as HTMLElement).className).toContain("flex-wrap");
+      expect((link.parentElement as HTMLElement).className).toContain(
+        "flex-wrap",
+      );
     });
 
     it("groups marker and button into a full-width, last-ordered line below sm", () => {
@@ -262,12 +310,16 @@ describe("ContentSetListView", () => {
         </MemoryRouter>,
       );
       const link = screen.getByTestId("content-list-set-rhetorik");
-      const group = screen.getByTestId("content-list-set-rhetorik-update-group");
+      const group = screen.getByTestId(
+        "content-list-set-rhetorik-update-group",
+      );
       expect(group.parentElement).toBe(link.parentElement);
       expect(group.className).toContain("shrink-0");
       expect(group.className).toContain("max-sm:basis-full");
       expect(group.className).toContain("max-sm:order-last");
-      expect(group).toContainElement(screen.getByTestId("content-list-set-rhetorik-update"));
+      expect(group).toContainElement(
+        screen.getByTestId("content-list-set-rhetorik-update"),
+      );
       expect(group).toContainElement(
         screen.getByTestId("content-list-set-rhetorik-update-button"),
       );
@@ -275,14 +327,16 @@ describe("ContentSetListView", () => {
 
     it("shows the marker on every width now that it has its own line on phones", () => {
       renderList([entry({ id: "rhetorik", update_available: true })]);
-      expect(screen.getByTestId("content-list-set-rhetorik-update").className).not.toContain(
-        "hidden",
-      );
+      expect(
+        screen.getByTestId("content-list-set-rhetorik-update").className,
+      ).not.toContain("hidden");
     });
 
     it("renders no update group for an up-to-date set", () => {
       renderList([entry({ id: "rhetorik" })]);
-      expect(screen.queryByTestId("content-list-set-rhetorik-update-group")).toBeNull();
+      expect(
+        screen.queryByTestId("content-list-set-rhetorik-update-group"),
+      ).toBeNull();
     });
   });
 

@@ -19,26 +19,26 @@
  */
 
 export type PraiseCategory =
-    | "correct_answer"
-    | "lesson_complete"
-    | "streak_milestone"
-    | "mastery"
-    | "improvement"
-    | "mission_complete";
+  | "correct_answer"
+  | "lesson_complete"
+  | "streak_milestone"
+  | "mastery"
+  | "improvement"
+  | "mission_complete";
 
 export interface PraisePhrase {
-    key: string;
-    text: string;
+  key: string;
+  text: string;
 }
 
 export interface PickedPhrase {
-    phrase: string;
-    key: string;
+  phrase: string;
+  key: string;
 }
 
 interface PraiseBundle {
-    language: string;
-    categories: Record<PraiseCategory, PraisePhrase[]>;
+  language: string;
+  categories: Record<PraiseCategory, PraisePhrase[]>;
 }
 
 // Stryker disable all: Vite's import.meta.glob macro is parsed statically by
@@ -46,35 +46,35 @@ interface PraiseBundle {
 // part of the call (pattern or options) breaks the parser (Rolldown
 // PARSE_ERROR in the Stryker dry run). See issue #1956.
 const BUNDLES = import.meta.glob<PraiseBundle>("../../data/praise/*.json", {
-    eager: true,
-    import: "default",
+  eager: true,
+  import: "default",
 });
 // Stryker restore all
 
 const CATALOG: Map<string, PraiseBundle> = (() => {
-    const map = new Map<string, PraiseBundle>();
-    for (const bundle of Object.values(BUNDLES)) {
-        const b = bundle as PraiseBundle;
-        map.set(b.language, b);
-    }
-    return map;
+  const map = new Map<string, PraiseBundle>();
+  for (const bundle of Object.values(BUNDLES)) {
+    const b = bundle as PraiseBundle;
+    map.set(b.language, b);
+  }
+  return map;
 })();
 
 const SUPPORTED_LANGS = new Set([
-    "en",
-    "de",
-    "es",
-    "fr",
-    "el",
-    "pt",
-    "tr",
-    "ja",
+  "en",
+  "de",
+  "es",
+  "fr",
+  "el",
+  "pt",
+  "tr",
+  "ja",
 ]);
 
 function resolveLang(lang: string): string {
-    if (SUPPORTED_LANGS.has(lang)) return lang;
-    const base = lang.split("-")[0]?.toLowerCase();
-    return base && SUPPORTED_LANGS.has(base) ? base : "en";
+  if (SUPPORTED_LANGS.has(lang)) return lang;
+  const base = lang.split("-")[0]?.toLowerCase();
+  return base && SUPPORTED_LANGS.has(base) ? base : "en";
 }
 
 /**
@@ -84,14 +84,14 @@ function resolveLang(lang: string): string {
  * each call so callers cannot mutate the catalog.
  */
 export function getPhrases(
-    category: PraiseCategory,
-    lang: string,
+  category: PraiseCategory,
+  lang: string,
 ): PraisePhrase[] {
-    const resolved = resolveLang(lang);
-    const fromLang = CATALOG.get(resolved)?.categories?.[category];
-    if (fromLang && fromLang.length > 0) return [...fromLang];
-    const fromEn = CATALOG.get("en")?.categories?.[category];
-    return fromEn ? [...fromEn] : [];
+  const resolved = resolveLang(lang);
+  const fromLang = CATALOG.get(resolved)?.categories?.[category];
+  if (fromLang && fromLang.length > 0) return [...fromLang];
+  const fromEn = CATALOG.get("en")?.categories?.[category];
+  return fromEn ? [...fromEn] : [];
 }
 
 /**
@@ -104,15 +104,15 @@ export function getPhrases(
  * (which never happens for the shipped catalogs).
  */
 export function pickPhrase(
-    category: PraiseCategory,
-    lang: string,
-    usedKeys: Set<string>,
+  category: PraiseCategory,
+  lang: string,
+  usedKeys: Set<string>,
 ): PickedPhrase | null {
-    const phrases = getPhrases(category, lang);
-    if (phrases.length === 0) return null;
-    const fresh = phrases.find((p) => !usedKeys.has(p.key));
-    const chosen = fresh ?? phrases[0];
-    return {phrase: chosen.text, key: chosen.key};
+  const phrases = getPhrases(category, lang);
+  if (phrases.length === 0) return null;
+  const fresh = phrases.find((p) => !usedKeys.has(p.key));
+  const chosen = fresh ?? phrases[0];
+  return { phrase: chosen.text, key: chosen.key };
 }
 
 // Session memory: category -> set of keys already shown this
@@ -128,21 +128,21 @@ const sessionUsed: Map<PraiseCategory, Set<string>> = new Map();
  * cycling restarts from the top.
  */
 export function nextPraise(
-    category: PraiseCategory,
-    lang: string,
+  category: PraiseCategory,
+  lang: string,
 ): PickedPhrase | null {
-    const phrases = getPhrases(category, lang);
-    if (phrases.length === 0) return null;
-    let used = sessionUsed.get(category);
-    if (!used) {
-        used = new Set<string>();
-        sessionUsed.set(category, used);
-    }
-    // Pool exhausted: recycle so the next pick is fresh again.
-    if (used.size >= phrases.length) used.clear();
-    const picked = pickPhrase(category, lang, used);
-    if (picked) used.add(picked.key);
-    return picked;
+  const phrases = getPhrases(category, lang);
+  if (phrases.length === 0) return null;
+  let used = sessionUsed.get(category);
+  if (!used) {
+    used = new Set<string>();
+    sessionUsed.set(category, used);
+  }
+  // Pool exhausted: recycle so the next pick is fresh again.
+  if (used.size >= phrases.length) used.clear();
+  const picked = pickPhrase(category, lang, used);
+  if (picked) used.add(picked.key);
+  return picked;
 }
 
 /**
@@ -150,5 +150,5 @@ export function nextPraise(
  * for an explicit "new session" reset.
  */
 export function resetPraiseSession(): void {
-    sessionUsed.clear();
+  sessionUsed.clear();
 }

@@ -60,17 +60,20 @@ function buildItems(
   for (const f of report.accents) {
     push(f.card_id, {
       field: f.field,
-      problem: t("content.quality.accent.problem", "Missing accent: {word}").replace(
-        "{word}",
-        f.word,
-      ),
+      problem: t(
+        "content.quality.accent.problem",
+        "Missing accent: {word}",
+      ).replace("{word}", f.word),
       suggestion: f.expected,
     });
   }
   for (const f of report.articles) {
     push(f.card_id, {
       field: "front",
-      problem: t("content.quality.article.problem", "Wrong article: {actual} {noun}")
+      problem: t(
+        "content.quality.article.problem",
+        "Wrong article: {actual} {noun}",
+      )
         .replace("{actual}", f.actual)
         .replace("{noun}", f.noun),
       suggestion: `${f.expected_article} ${f.noun}`,
@@ -80,10 +83,10 @@ function buildItems(
     const other = meta.get(f.card_id_a)?.front ?? f.card_id_a;
     push(f.card_id_b, {
       field: "",
-      problem: t("content.quality.duplicate.problem", "Duplicate of: {other}").replace(
-        "{other}",
-        other,
-      ),
+      problem: t(
+        "content.quality.duplicate.problem",
+        "Duplicate of: {other}",
+      ).replace("{other}", other),
       suggestion: "",
     });
   }
@@ -152,7 +155,10 @@ export default function QualityCheckDialog({
               )
                 .replace("{cards}", String(state.cardCount))
                 .replace("{lessons}", String(state.lessonCount))}
-              okText={t("content.quality.report.ok", "{count} cards OK").replace(
+              okText={t(
+                "content.quality.report.ok",
+                "{count} cards OK",
+              ).replace(
                 "{count}",
                 String(Math.max(0, state.cardCount - items.length)),
               )}

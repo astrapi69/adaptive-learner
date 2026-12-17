@@ -15,9 +15,9 @@
  * <AppToastContainer />   // once, inside the router, next to the routes
  */
 
-import {ToastContainer, type ToastContainerProps} from "react-toastify";
+import { ToastContainer, type ToastContainerProps } from "react-toastify";
 
-import {useIsLessonActive} from "../../hooks/lesson/session/useIsLessonActive";
+import { useIsLessonActive } from "../../hooks/lesson/session/useIsLessonActive";
 
 /** Class that lifts the container above the run footer (toast-theme.css). */
 export const ABOVE_RUN_FOOTER_CLASS = "toast-container-above-run-footer";
@@ -27,21 +27,23 @@ export const ABOVE_RUN_FOOTER_CLASS = "toast-container-above-run-footer";
  * unit-testable: a running lesson lifts the container and lets a tap
  * close a toast; any other route keeps the app-wide defaults.
  */
-export function toastContainerProps(lessonActive: boolean): ToastContainerProps {
-    return {
-        position: "bottom-right",
-        autoClose: 5000,
-        hideProgressBar: false,
-        newestOnTop: true,
-        closeOnClick: lessonActive,
-        draggable: false,
-        pauseOnHover: true,
-        theme: "colored",
-        className: lessonActive ? ABOVE_RUN_FOOTER_CLASS : undefined,
-    };
+export function toastContainerProps(
+  lessonActive: boolean,
+): ToastContainerProps {
+  return {
+    position: "bottom-right",
+    autoClose: 5000,
+    hideProgressBar: false,
+    newestOnTop: true,
+    closeOnClick: lessonActive,
+    draggable: false,
+    pauseOnHover: true,
+    theme: "colored",
+    className: lessonActive ? ABOVE_RUN_FOOTER_CLASS : undefined,
+  };
 }
 
 export default function AppToastContainer() {
-    const lessonActive = useIsLessonActive();
-    return <ToastContainer {...toastContainerProps(lessonActive)} />;
+  const lessonActive = useIsLessonActive();
+  return <ToastContainer {...toastContainerProps(lessonActive)} />;
 }

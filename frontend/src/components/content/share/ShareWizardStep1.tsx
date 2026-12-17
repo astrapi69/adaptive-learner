@@ -15,10 +15,17 @@ import {
 } from "@/components/ui/select";
 import { useI18n } from "../../../hooks/ui/useI18n";
 import type { UseShareWizardResult } from "../../../hooks/content/useShareWizard";
-import { CEFR_LEVELS, LANGUAGE_OPTIONS } from "../../../lib/content/language/language-options";
+import {
+  CEFR_LEVELS,
+  LANGUAGE_OPTIONS,
+} from "../../../lib/content/language/language-options";
 import { isCefr, LEVEL_NONE } from "./shareWizardHelpers";
 
-export default function ShareWizardStep1({ wiz }: { wiz: UseShareWizardResult }) {
+export default function ShareWizardStep1({
+  wiz,
+}: {
+  wiz: UseShareWizardResult;
+}) {
   const { t } = useI18n();
   const {
     isEmptyLesson,
@@ -102,7 +109,10 @@ export default function ShareWizardStep1({ wiz }: { wiz: UseShareWizardResult })
           />
         </label>
         <div className="flex flex-col gap-2">
-          <span className="text-[0.95rem] font-medium" id="share-wizard-edit-source-label">
+          <span
+            className="text-[0.95rem] font-medium"
+            id="share-wizard-edit-source-label"
+          >
             {t("content.wizard.edit_source", "Source language (you speak)")}
           </span>
           <Select
@@ -130,7 +140,10 @@ export default function ShareWizardStep1({ wiz }: { wiz: UseShareWizardResult })
           </Select>
         </div>
         <div className="flex flex-col gap-2">
-          <span className="text-[0.95rem] font-medium" id="share-wizard-edit-target-label">
+          <span
+            className="text-[0.95rem] font-medium"
+            id="share-wizard-edit-target-label"
+          >
             {t("content.wizard.edit_target", "Target language (you learn)")}
           </span>
           <Select
@@ -158,16 +171,15 @@ export default function ShareWizardStep1({ wiz }: { wiz: UseShareWizardResult })
           </Select>
         </div>
         <div className="flex flex-col gap-2">
-          <span className="text-[0.95rem] font-medium" id="share-wizard-edit-level-label">
+          <span
+            className="text-[0.95rem] font-medium"
+            id="share-wizard-edit-level-label"
+          >
             {t("content.wizard.edit_level", "Level (CEFR)")}
           </span>
           <Select
-            value={
-              isCefr(editLevel) ? editLevel.toUpperCase() : LEVEL_NONE
-            }
-            onValueChange={(v) =>
-              setEditLevel(v === LEVEL_NONE ? "" : v)
-            }
+            value={isCefr(editLevel) ? editLevel.toUpperCase() : LEVEL_NONE}
+            onValueChange={(v) => setEditLevel(v === LEVEL_NONE ? "" : v)}
           >
             <SelectTrigger
               data-testid="share-wizard-edit-level"
@@ -183,7 +195,10 @@ export default function ShareWizardStep1({ wiz }: { wiz: UseShareWizardResult })
               <SelectItem value={LEVEL_NONE}>
                 {resolvedDomain === "language"
                   ? t("content.wizard.select_level", "- Select level -")
-                  : t("content.wizard.level_none", "No level (not a language course)")}
+                  : t(
+                      "content.wizard.level_none",
+                      "No level (not a language course)",
+                    )}
               </SelectItem>
               {CEFR_LEVELS.map((lvl) => (
                 <SelectItem key={lvl} value={lvl}>
@@ -195,8 +210,7 @@ export default function ShareWizardStep1({ wiz }: { wiz: UseShareWizardResult })
         </div>
         <p className="share-wizard-counts mt-1 text-sm text-fg-secondary">
           <span data-testid="share-wizard-exercise-count">
-            {t("content.wizard.exercises_label", "Exercises")}:{" "}
-            {exerciseCount}
+            {t("content.wizard.exercises_label", "Exercises")}: {exerciseCount}
           </span>
           {" · "}
           <span data-testid="share-wizard-card-count">
@@ -242,8 +256,8 @@ export default function ShareWizardStep1({ wiz }: { wiz: UseShareWizardResult })
         </p>
         <p className="share-wizard-breadcrumb text-sm">
           <strong>
-            {placement.source.toUpperCase()} →{" "}
-            {placement.target.toUpperCase()} → {placement.level}
+            {placement.source.toUpperCase()} → {placement.target.toUpperCase()}{" "}
+            → {placement.level}
           </strong>
         </p>
         <code className="share-wizard-path block break-all text-xs text-fg-secondary">
@@ -255,15 +269,20 @@ export default function ShareWizardStep1({ wiz }: { wiz: UseShareWizardResult })
             className="share-wizard-newset text-sm text-fg-secondary"
             data-testid="share-wizard-newset"
           >
-            {t("content.wizard.new_set", "New set! You're the first to contribute here.")}
+            {t(
+              "content.wizard.new_set",
+              "New set! You're the first to contribute here.",
+            )}
           </p>
         ) : (
           <p
             className="share-wizard-existing text-sm text-fg-secondary"
             data-testid="share-wizard-existing"
           >
-            {t("content.wizard.next_to_existing", "Next to {count} existing lesson(s) in this set.")
-              .replace("{count}", String(placement.existingLessonCount))}
+            {t(
+              "content.wizard.next_to_existing",
+              "Next to {count} existing lesson(s) in this set.",
+            ).replace("{count}", String(placement.existingLessonCount))}
           </p>
         )}
       </div>

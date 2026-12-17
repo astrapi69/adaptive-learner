@@ -45,8 +45,14 @@ export default function SummaryFixMistakes({
   return (
     <div className="mb-4 flex flex-wrap items-center gap-3">
       {correctedCount > 0 && (
-        <p className="text-sm text-fg-muted" data-testid="lesson-summary-corrected-count">
-          {t("lesson.next_step.error_replay_corrected", "{corrected} of {total} corrected")
+        <p
+          className="text-sm text-fg-muted"
+          data-testid="lesson-summary-corrected-count"
+        >
+          {t(
+            "lesson.next_step.error_replay_corrected",
+            "{corrected} of {total} corrected",
+          )
             .replace("{corrected}", String(correctedCount))
             .replace("{total}", String(totalCount))}
         </p>
@@ -59,10 +65,10 @@ export default function SummaryFixMistakes({
           data-testid="lesson-summary-fix-mistakes"
         >
           <Wrench aria-hidden="true" />
-          {t("lesson.correction.fix_mistakes", "Fix mistakes ({count})").replace(
-            "{count}",
-            String(openCount),
-          )}
+          {t(
+            "lesson.correction.fix_mistakes",
+            "Fix mistakes ({count})",
+          ).replace("{count}", String(openCount))}
         </Button>
       )}
     </div>

@@ -26,8 +26,8 @@
 
 /** The slice of ``import.meta.env`` the console gate reads. */
 export interface DebugConsoleEnv {
-    DEV: boolean;
-    VITE_DEBUG_CONSOLE?: string;
+  DEV: boolean;
+  VITE_DEBUG_CONSOLE?: string;
 }
 
 /**
@@ -38,9 +38,9 @@ export interface DebugConsoleEnv {
  * @param env - injectable for tests; defaults to the real build env.
  */
 export function debugConsoleEnabled(
-    env: DebugConsoleEnv = import.meta.env,
+  env: DebugConsoleEnv = import.meta.env,
 ): boolean {
-    return env.DEV || env.VITE_DEBUG_CONSOLE === "1";
+  return env.DEV || env.VITE_DEBUG_CONSOLE === "1";
 }
 
 /**
@@ -52,17 +52,17 @@ export function debugConsoleEnabled(
  * @param env - injectable for tests; defaults to the real build env.
  */
 export function shouldLoadDebugConsole(
-    search: string,
-    env: DebugConsoleEnv = import.meta.env,
+  search: string,
+  env: DebugConsoleEnv = import.meta.env,
 ): boolean {
-    if (env.VITE_DEBUG_CONSOLE === "1") return true;
-    return env.DEV && new URLSearchParams(search).has("debug");
+  if (env.VITE_DEBUG_CONSOLE === "1") return true;
+  return env.DEV && new URLSearchParams(search).has("debug");
 }
 
 /** Loads and mounts eruda. Call only behind {@link shouldLoadDebugConsole}. */
 export async function loadDebugConsole(): Promise<void> {
-    if (import.meta.env.DEV || import.meta.env.VITE_DEBUG_CONSOLE === "1") {
-        const {default: eruda} = await import("eruda");
-        eruda.init();
-    }
+  if (import.meta.env.DEV || import.meta.env.VITE_DEBUG_CONSOLE === "1") {
+    const { default: eruda } = await import("eruda");
+    eruda.init();
+  }
 }

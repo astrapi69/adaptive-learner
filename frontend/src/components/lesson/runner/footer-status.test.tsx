@@ -9,11 +9,18 @@ import { describe, expect, it, vi } from "vitest";
 
 import LessonFooterNav from "../chrome/LessonFooterNav";
 import RunnerFooter from "./RunnerFooter";
-import { FooterStatusLine, FooterStatusProvider, useFooterStatus } from "./footer-status";
+import {
+  FooterStatusLine,
+  FooterStatusProvider,
+  useFooterStatus,
+} from "./footer-status";
 import type { RunnerPolicy } from "./types";
 
 vi.mock("../../../hooks/ui/useI18n", () => ({
-  useI18n: () => ({ t: (_k: string, fallback: string) => fallback, lang: "en" }),
+  useI18n: () => ({
+    t: (_k: string, fallback: string) => fallback,
+    lang: "en",
+  }),
 }));
 
 function Publisher({ text }: { text: string | null }) {
@@ -56,7 +63,9 @@ describe("footer status channel (#3237)", () => {
         <FooterStatusLine testId="probe-status" />
       </FooterStatusProvider>,
     );
-    expect(screen.getByTestId("probe-status")).toHaveTextContent("2 / 5 paired");
+    expect(screen.getByTestId("probe-status")).toHaveTextContent(
+      "2 / 5 paired",
+    );
     rerender(
       <FooterStatusProvider>
         <FooterStatusLine testId="probe-status" />
@@ -110,7 +119,9 @@ describe("footer status channel (#3237)", () => {
     );
     const runnerLine = screen.getByTestId("lesson-footer-status");
     expect(runnerLine).toHaveTextContent("1 / 3 paired");
-    expect(runnerLine.nextElementSibling).toBe(screen.getByTestId("lesson-check"));
+    expect(runnerLine.nextElementSibling).toBe(
+      screen.getByTestId("lesson-check"),
+    );
     expect(runnerLine).toHaveAttribute("aria-hidden", "true");
     unmount();
 
@@ -122,7 +133,9 @@ describe("footer status channel (#3237)", () => {
     );
     const lessonLine = screen.getByTestId("lesson-footer-status");
     expect(lessonLine).toHaveTextContent("1 / 3 paired");
-    expect(lessonLine.nextElementSibling).toBe(screen.getByTestId("lesson-check"));
+    expect(lessonLine.nextElementSibling).toBe(
+      screen.getByTestId("lesson-check"),
+    );
   });
 
   it("the summary footer never shows a status", () => {
@@ -132,6 +145,8 @@ describe("footer status channel (#3237)", () => {
         <LessonFooterNav {...FOOTER_PROPS} isSummary isExerciseStep={false} />
       </FooterStatusProvider>,
     );
-    expect(screen.queryByTestId("lesson-footer-status")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("lesson-footer-status"),
+    ).not.toBeInTheDocument();
   });
 });

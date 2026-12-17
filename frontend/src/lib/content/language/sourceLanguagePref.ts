@@ -16,7 +16,8 @@
 
 const KEY = "adaptive-learner.source_languages";
 
-export const SOURCE_LANGUAGES_CHANGE_EVENT = "adaptive-learner:source-languages-change";
+export const SOURCE_LANGUAGES_CHANGE_EVENT =
+  "adaptive-learner:source-languages-change";
 
 /** Read the opted-in additional source languages (base subtags,
  *  deduped, lowercased). Returns [] on any parse / storage error. */

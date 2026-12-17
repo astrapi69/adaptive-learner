@@ -12,19 +12,19 @@
  */
 
 :root {
-    --toastify-color-success: var(--success);
-    --toastify-color-error: var(--error);
-    --toastify-color-warning: var(--warning);
-    --toastify-color-info: var(--info);
+  --toastify-color-success: var(--success);
+  --toastify-color-error: var(--error);
+  --toastify-color-warning: var(--warning);
+  --toastify-color-info: var(--info);
 
-    /* Icons + progress bar inherit the status colour on the colored
+  /* Icons + progress bar inherit the status colour on the colored
        theme; pin them explicitly so they track our tokens too. */
-    --toastify-icon-color-success: var(--success);
-    --toastify-icon-color-error: var(--error);
-    --toastify-icon-color-warning: var(--warning);
-    --toastify-icon-color-info: var(--info);
+  --toastify-icon-color-success: var(--success);
+  --toastify-icon-color-error: var(--error);
+  --toastify-icon-color-warning: var(--warning);
+  --toastify-icon-color-info: var(--info);
 
-    /* Colored-toast backgrounds (#1474). The colored theme uses WHITE toast
+  /* Colored-toast backgrounds (#1474). The colored theme uses WHITE toast
        text, so the background must clear WCAG AA 4.5:1 against white. The
        per-theme --success/--error/... accents cannot (Soft Pop --success
        #4ade80 is ~1.7:1; warning/info fail too), so these are fixed,
@@ -33,10 +33,10 @@
        success 7.1:1, error 6.5:1, warning 5.0:1, info 6.7:1. Kept here (not
        in global.css) so the #1467 global.css inflow-stop guard is untouched;
        they live beside the toast rules that consume them. */
-    --toast-bg-success: #166534;
-    --toast-bg-error: #b91c1c;
-    --toast-bg-warning: #b45309;
-    --toast-bg-info: #1d4ed8;
+  --toast-bg-success: #166534;
+  --toast-bg-error: #b91c1c;
+  --toast-bg-warning: #b45309;
+  --toast-bg-info: #1d4ed8;
 }
 
 /*
@@ -51,17 +51,21 @@
  * toast--success`` regardless of bundle order. White text stays; only the
  * background changes. Icons + progress keep tracking the theme accent.
  */
-.Toastify__toast-container .Toastify__toast-theme--colored.Toastify__toast--success {
-    background: var(--toast-bg-success);
+.Toastify__toast-container
+  .Toastify__toast-theme--colored.Toastify__toast--success {
+  background: var(--toast-bg-success);
 }
-.Toastify__toast-container .Toastify__toast-theme--colored.Toastify__toast--error {
-    background: var(--toast-bg-error);
+.Toastify__toast-container
+  .Toastify__toast-theme--colored.Toastify__toast--error {
+  background: var(--toast-bg-error);
 }
-.Toastify__toast-container .Toastify__toast-theme--colored.Toastify__toast--warning {
-    background: var(--toast-bg-warning);
+.Toastify__toast-container
+  .Toastify__toast-theme--colored.Toastify__toast--warning {
+  background: var(--toast-bg-warning);
 }
-.Toastify__toast-container .Toastify__toast-theme--colored.Toastify__toast--info {
-    background: var(--toast-bg-info);
+.Toastify__toast-container
+  .Toastify__toast-theme--colored.Toastify__toast--info {
+  background: var(--toast-bg-info);
 }
 
 /*
@@ -74,9 +78,9 @@
  * fallback for engines without dvh (#1410).
  */
 .Toastify__toast-container {
-    max-height: 100vh;
-    max-height: 100dvh;
-    overflow-y: auto;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow-y: auto;
 }
 
 /*
@@ -92,10 +96,10 @@
  * over this stylesheet rule.
  */
 .Toastify__toast-container {
-    pointer-events: none;
+  pointer-events: none;
 }
 .Toastify__toast {
-    pointer-events: auto;
+  pointer-events: auto;
 }
 
 /*
@@ -112,8 +116,8 @@
  * beats the library's one-class phone rule regardless of bundle order.
  */
 :root {
-    --run-footer-clearance: 5rem;
+  --run-footer-clearance: 5rem;
 }
 .Toastify__toast-container.toast-container-above-run-footer {
-    bottom: calc(var(--run-footer-clearance) + env(safe-area-inset-bottom, 0px));
+  bottom: calc(var(--run-footer-clearance) + env(safe-area-inset-bottom, 0px));
 }

@@ -40,7 +40,12 @@ interface UseContentSetActionsDeps {
   setSets: React.Dispatch<React.SetStateAction<ContentSetEntry[]>>;
   /** Per-set download status, owned by the data hook. */
   setPerSetState: React.Dispatch<
-    React.SetStateAction<Record<string, import("../../components/content/browser/ContentSetRow").DownloadState>>
+    React.SetStateAction<
+      Record<
+        string,
+        import("../../components/content/browser/ContentSetRow").DownloadState
+      >
+    >
   >;
 }
 
@@ -66,7 +71,10 @@ export function useContentSetActions({
     editingAsCopy,
     requestEditAsCopy,
     handleConfirmEditAsCopy,
-  } = useEditAsCopy({ fetchSetLessons, onForked: navigation.handleEditUserSet });
+  } = useEditAsCopy({
+    fetchSetLessons,
+    onForked: navigation.handleEditUserSet,
+  });
 
   return {
     // #3001 — header "Aktualisieren": apply every pending update.
@@ -115,7 +123,8 @@ export function useContentSetActions({
     setBulkDeleteLessonsTarget: lessonDeletion.setBulkDeleteLessonsTarget,
     bulkDeletingLessons: lessonDeletion.bulkDeletingLessons,
     bulkDeleteLessonsPlan: lessonDeletion.bulkDeleteLessonsPlan,
-    handleConfirmBulkDeleteLessons: lessonDeletion.handleConfirmBulkDeleteLessons,
+    handleConfirmBulkDeleteLessons:
+      lessonDeletion.handleConfirmBulkDeleteLessons,
     openLessonFile: navigation.openLessonFile,
     handleOpenLesson: navigation.handleOpenLesson,
     handleEditUserSet: navigation.handleEditUserSet,

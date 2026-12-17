@@ -11,7 +11,10 @@
 import { useMemo, useState, type Dispatch, type SetStateAction } from "react";
 
 import { ApiError } from "../../../api/client";
-import { dismissSet, undismissSet } from "../../../lib/content/browse/lifecycle/dismissed-sets";
+import {
+  dismissSet,
+  undismissSet,
+} from "../../../lib/content/browse/lifecycle/dismissed-sets";
 import { discoverSetKey } from "../../../lib/content/repos/discover-index";
 import type { SearchableSet } from "../../../lib/content/repos/search-index-loader";
 import type { SetDiscoveryDownloadState } from "../../../shared/media/SetDiscoveryCard";
@@ -25,7 +28,9 @@ interface UseDiscoverSetActionsDeps {
 }
 
 /** Download/remove handlers + per-set download state for Discover. */
-export function useDiscoverSetActions({ setDownloadedKeys }: UseDiscoverSetActionsDeps) {
+export function useDiscoverSetActions({
+  setDownloadedKeys,
+}: UseDiscoverSetActionsDeps) {
   const { t } = useI18n();
   const [downloadState, setDownloadState] = useState<
     Record<string, SetDiscoveryDownloadState>
@@ -44,10 +49,16 @@ export function useDiscoverSetActions({ setDownloadedKeys }: UseDiscoverSetActio
   async function handleDownload(set: SearchableSet) {
     const key = discoverSetKey(set);
     setDownloadState((prev) => ({ ...prev, [key]: "downloading" }));
-    setDownloadProgress((prev) => ({ ...prev, [key]: { current: 0, total: set.lesson_count } }));
+    setDownloadProgress((prev) => ({
+      ...prev,
+      [key]: { current: 0, total: set.lesson_count },
+    }));
     try {
-      await getStorage().contentLoader.downloadSet(set.repo_url, set.id, (progress) =>
-        setDownloadProgress((prev) => ({ ...prev, [key]: progress })),
+      await getStorage().contentLoader.downloadSet(
+        set.repo_url,
+        set.id,
+        (progress) =>
+          setDownloadProgress((prev) => ({ ...prev, [key]: progress })),
       );
       // #1709 — an explicit (re-)download revives a previously deleted set in
       // "Meine Inhalte"; clear any stale dismissal record.
@@ -58,12 +69,17 @@ export function useDiscoverSetActions({ setDownloadedKeys }: UseDiscoverSetActio
         next.add(key);
         return next;
       });
-      notify.success(t("discover.toast.downloaded", "Set downloaded and ready to use."));
+      notify.success(
+        t("discover.toast.downloaded", "Set downloaded and ready to use."),
+      );
     } catch (err) {
       setDownloadState((prev) => ({ ...prev, [key]: "error" }));
-      notify.error(t("discover.error.download_failed", "Could not download the set."), {
-        apiError: err instanceof ApiError ? err : undefined,
-      });
+      notify.error(
+        t("discover.error.download_failed", "Could not download the set."),
+        {
+          apiError: err instanceof ApiError ? err : undefined,
+        },
+      );
     }
   }
 
@@ -81,13 +97,27 @@ export function useDiscoverSetActions({ setDownloadedKeys }: UseDiscoverSetActio
         return next;
       });
       setDownloadState((prev) => ({ ...prev, [key]: "idle" }));
-      notify.success(t("discover.toast.removed", "Set removed. You can download it again anytime."));
+      notify.success(
+        t(
+          "discover.toast.removed",
+          "Set removed. You can download it again anytime.",
+        ),
+      );
     } catch (err) {
-      notify.error(t("discover.error.remove_failed", "Could not remove the set."), {
-        apiError: err instanceof ApiError ? err : undefined,
-      });
+      notify.error(
+        t("discover.error.remove_failed", "Could not remove the set."),
+        {
+          apiError: err instanceof ApiError ? err : undefined,
+        },
+      );
     }
   }
 
-  return { downloadState, downloadProgress, handleDownload, handleRemove, hasDownloaded };
+  return {
+    downloadState,
+    downloadProgress,
+    handleDownload,
+    handleRemove,
+    hasDownloaded,
+  };
 }

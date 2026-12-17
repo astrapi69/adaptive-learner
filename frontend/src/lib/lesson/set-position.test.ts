@@ -1,8 +1,8 @@
 /** Tests for the in-set lesson position helper (#2793). */
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
-import {lessonAtOffset, resolveSetPosition} from "./set-position";
+import { lessonAtOffset, resolveSetPosition } from "./set-position";
 
 const LESSONS = ["01.json", "02.json", "03.json", "04.json", "05.json"];
 
@@ -15,7 +15,7 @@ describe("resolveSetPosition", () => {
     "reports index, total and both neighbours on the %s lesson",
     (_label, filename, index, previous, next) => {
       const pos = resolveSetPosition(LESSONS, filename as string);
-      expect(pos).toEqual({index, total: 5, previous, next});
+      expect(pos).toEqual({ index, total: 5, previous, next });
     },
   );
 
@@ -55,11 +55,14 @@ describe("lessonAtOffset", () => {
     ["already at the first edge going back", "01.json", -2],
     ["already at the last edge going forward", "05.json", 3],
     ["a zero offset", "03.json", 0],
-  ])("returns null when the offset does not move (%s)", (_l, filename, steps) => {
-    expect(
-      lessonAtOffset(LESSONS, filename as string, steps as number),
-    ).toBeNull();
-  });
+  ])(
+    "returns null when the offset does not move (%s)",
+    (_l, filename, steps) => {
+      expect(
+        lessonAtOffset(LESSONS, filename as string, steps as number),
+      ).toBeNull();
+    },
+  );
 
   it("returns null for a lesson that is not in the set", () => {
     expect(lessonAtOffset(LESSONS, "missing.json", -1)).toBeNull();

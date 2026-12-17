@@ -20,15 +20,12 @@
 
 /** What happened when the user triggered an image share. */
 export type ImageShareOutcome =
-  | "shared"
-  | "cancelled"
-  | "downloaded"
-  | "unavailable";
+  "shared" | "cancelled" | "downloaded" | "unavailable";
 
 /** Seams so the decision logic is testable without a browser share sheet. */
 export interface ShareImageDeps {
-  share?: (data: {files: File[]}) => Promise<void>;
-  canShare: (data: {files: File[]}) => boolean;
+  share?: (data: { files: File[] }) => Promise<void>;
+  canShare: (data: { files: File[] }) => boolean;
   download: (file: File) => void;
 }
 
@@ -50,8 +47,8 @@ function browserDeps(): ShareImageDeps {
     typeof navigator === "undefined"
       ? undefined
       : (navigator as Navigator & {
-          canShare?: (data: {files: File[]}) => boolean;
-          share?: (data: {files: File[]}) => Promise<void>;
+          canShare?: (data: { files: File[] }) => boolean;
+          share?: (data: { files: File[] }) => Promise<void>;
         });
   return {
     share: nav?.share ? (data) => nav.share!(data) : undefined,
@@ -71,7 +68,7 @@ export async function shareImageOnly(
   deps: ShareImageDeps = browserDeps(),
 ): Promise<ImageShareOutcome> {
   if (!file) return "unavailable";
-  const payload = {files: [file]};
+  const payload = { files: [file] };
   if (deps.share && deps.canShare(payload)) {
     try {
       await deps.share(payload);

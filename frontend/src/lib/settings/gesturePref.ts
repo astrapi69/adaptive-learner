@@ -18,14 +18,14 @@ const KEY_ENABLED = "adaptive-learner.gestures_enabled";
 const KEY_HINT_SHOWN = "adaptive-learner.gestures_hint_shown";
 
 function detectTouchCapable(): boolean {
-    if (typeof navigator === "undefined") return false;
-    if (typeof navigator.maxTouchPoints === "number") {
-        return navigator.maxTouchPoints > 0;
-    }
-    if (typeof window !== "undefined" && "ontouchstart" in window) {
-        return true;
-    }
-    return false;
+  if (typeof navigator === "undefined") return false;
+  if (typeof navigator.maxTouchPoints === "number") {
+    return navigator.maxTouchPoints > 0;
+  }
+  if (typeof window !== "undefined" && "ontouchstart" in window) {
+    return true;
+  }
+  return false;
 }
 
 /**
@@ -34,44 +34,44 @@ function detectTouchCapable(): boolean {
  * otherwise) when no value is stored.
  */
 export function readGesturePref(): boolean {
-    try {
-        const raw = localStorage.getItem(KEY_ENABLED);
-        if (raw === "true") return true;
-        if (raw === "false") return false;
-    } catch {
-        /* localStorage unavailable; fall through to default */
-    }
-    return detectTouchCapable();
+  try {
+    const raw = localStorage.getItem(KEY_ENABLED);
+    if (raw === "true") return true;
+    if (raw === "false") return false;
+  } catch {
+    /* localStorage unavailable; fall through to default */
+  }
+  return detectTouchCapable();
 }
 
 /** Persist the swipe-gesture on/off preference to localStorage. */
 export function writeGesturePref(enabled: boolean): void {
-    try {
-        localStorage.setItem(KEY_ENABLED, enabled ? "true" : "false");
-    } catch {
-        /* no-op */
-    }
+  try {
+    localStorage.setItem(KEY_ENABLED, enabled ? "true" : "false");
+  } catch {
+    /* no-op */
+  }
 }
 
 /** True once the "swipe to navigate" hint has been shown and recorded. */
 export function readGestureHintShown(): boolean {
-    try {
-        return localStorage.getItem(KEY_HINT_SHOWN) === "true";
-    } catch {
-        return false;
-    }
+  try {
+    return localStorage.getItem(KEY_HINT_SHOWN) === "true";
+  } catch {
+    return false;
+  }
 }
 
 /** Record that the "swipe to navigate" hint has been shown, so it never re-appears. */
 export function markGestureHintShown(): void {
-    try {
-        localStorage.setItem(KEY_HINT_SHOWN, "true");
-    } catch {
-        /* no-op */
-    }
+  try {
+    localStorage.setItem(KEY_HINT_SHOWN, "true");
+  } catch {
+    /* no-op */
+  }
 }
 
 export const GESTURE_PREF_KEYS = {
-    enabled: KEY_ENABLED,
-    hintShown: KEY_HINT_SHOWN,
+  enabled: KEY_ENABLED,
+  hintShown: KEY_HINT_SHOWN,
 } as const;

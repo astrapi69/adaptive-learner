@@ -1,13 +1,13 @@
-import {buildTreeFromFlat} from "@astrapi69/tree-kit";
+import { buildTreeFromFlat } from "@astrapi69/tree-kit";
 
 import TopicNode from "./TopicNode";
-import type {LearningTopic} from "../../types";
+import type { LearningTopic } from "../../types";
 
 interface TopicTreeProps {
-    topics: readonly LearningTopic[];
-    onAddSubtopic: (parentId: string) => void;
-    onRename: (topicId: string, currentTitle: string) => void;
-    onDelete: (topicId: string) => void;
+  topics: readonly LearningTopic[];
+  onAddSubtopic: (parentId: string) => void;
+  onRename: (topicId: string, currentTitle: string) => void;
+  onDelete: (topicId: string) => void;
 }
 
 /**
@@ -22,36 +22,36 @@ interface TopicTreeProps {
  * curriculum.
  */
 export default function TopicTree({
-    topics,
-    onAddSubtopic,
-    onRename,
-    onDelete,
+  topics,
+  onAddSubtopic,
+  onRename,
+  onDelete,
 }: TopicTreeProps) {
-    const forest = buildTreeFromFlat(topics, {
-        getId: (t) => t.id,
-        getParentId: (t) => t.parent_id,
-        sort: (a, b) => {
-            if (a.order_index !== b.order_index) {
-                return a.order_index - b.order_index;
-            }
-            return a.created_at.localeCompare(b.created_at);
-        },
-        // A dangling parent_id (parent deleted, child survived a sync)
-        // must render at top level, not crash the whole curriculum view -
-        // tree-kit's strict default throws on the first bad row.
-        onInvalidParent: "promoteToRoot",
-    });
-    return (
-        <ul className="topic-tree" data-testid="topic-tree">
-            {forest.map((root) => (
-                <TopicNode
-                    key={root.id}
-                    node={root}
-                    onAddSubtopic={onAddSubtopic}
-                    onRename={onRename}
-                    onDelete={onDelete}
-                />
-            ))}
-        </ul>
-    );
+  const forest = buildTreeFromFlat(topics, {
+    getId: (t) => t.id,
+    getParentId: (t) => t.parent_id,
+    sort: (a, b) => {
+      if (a.order_index !== b.order_index) {
+        return a.order_index - b.order_index;
+      }
+      return a.created_at.localeCompare(b.created_at);
+    },
+    // A dangling parent_id (parent deleted, child survived a sync)
+    // must render at top level, not crash the whole curriculum view -
+    // tree-kit's strict default throws on the first bad row.
+    onInvalidParent: "promoteToRoot",
+  });
+  return (
+    <ul className="topic-tree" data-testid="topic-tree">
+      {forest.map((root) => (
+        <TopicNode
+          key={root.id}
+          node={root}
+          onAddSubtopic={onAddSubtopic}
+          onRename={onRename}
+          onDelete={onDelete}
+        />
+      ))}
+    </ul>
+  );
 }

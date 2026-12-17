@@ -3,7 +3,12 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { APP_TITLE, PAGE_TITLE_KEYS, formatDocumentTitle, pageTitleFor } from "./page-title";
+import {
+  APP_TITLE,
+  PAGE_TITLE_KEYS,
+  formatDocumentTitle,
+  pageTitleFor,
+} from "./page-title";
 
 const CATALOG_DIR = join(process.cwd(), "src", "data", "i18n");
 
@@ -12,7 +17,9 @@ function lookup(catalog: unknown, key: string): unknown {
     .split(".")
     .reduce<unknown>(
       (node, part) =>
-        node && typeof node === "object" ? (node as Record<string, unknown>)[part] : undefined,
+        node && typeof node === "object"
+          ? (node as Record<string, unknown>)[part]
+          : undefined,
       catalog,
     );
 }
@@ -23,7 +30,11 @@ describe("pageTitleFor (#3431)", () => {
     ["a lesson deep link", "/lesson/fr-a1/set-1/01.json", "lesson.page_title"],
     ["a review run", "/review/set-1", "review.page_title"],
     ["a set inside the content hub", "/content/set/set-1", "nav.tab.content"],
-    ["the learning repository of a project", "/projects/p1/learning-repo", "repo.page.title"],
+    [
+      "the learning repository of a project",
+      "/projects/p1/learning-repo",
+      "repo.page.title",
+    ],
     ["a trailing slash", "/dashboard/", "dashboard.title"],
   ])("maps %s to its heading key", (_label, path, key) => {
     expect(pageTitleFor(path)?.key).toBe(key);
@@ -41,8 +52,12 @@ describe("pageTitleFor (#3431)", () => {
     const app = readFileSync(join(process.cwd(), "src", "App.tsx"), "utf-8");
     const segments = [...app.matchAll(/path="\/([^/":*]+)/g)].map((m) => m[1]);
     // #2083 point 4: never pass on an empty set.
-    expect(segments.length, "no routes parsed from App.tsx").toBeGreaterThan(20);
-    const untitled = [...new Set(segments)].filter((s) => pageTitleFor(`/${s}`) === null);
+    expect(segments.length, "no routes parsed from App.tsx").toBeGreaterThan(
+      20,
+    );
+    const untitled = [...new Set(segments)].filter(
+      (s) => pageTitleFor(`/${s}`) === null,
+    );
     expect(untitled).toEqual([]);
   });
 });
@@ -69,7 +84,11 @@ describe("page title keys exist in every catalog (#3431)", () => {
     const catalog = JSON.parse(readFileSync(join(CATALOG_DIR, file), "utf-8"));
     const broken = PAGE_TITLE_KEYS.filter((key) => {
       const value = lookup(catalog, key);
-      return typeof value !== "string" || value.trim() === "" || /\{[a-z_]+\}/.test(value);
+      return (
+        typeof value !== "string" ||
+        value.trim() === "" ||
+        /\{[a-z_]+\}/.test(value)
+      );
     });
     expect(broken).toEqual([]);
   });

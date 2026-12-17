@@ -9,8 +9,15 @@
  */
 import { describe, expect, it } from "vitest";
 
-import type { ContentLesson, ElementError, LessonProgress } from "../../../storage/types";
-import { buildCorrectionSummary, collectRunMistakes } from "./correction-summary";
+import type {
+  ContentLesson,
+  ElementError,
+  LessonProgress,
+} from "../../../storage/types";
+import {
+  buildCorrectionSummary,
+  collectRunMistakes,
+} from "./correction-summary";
 
 function step(id: string, accept: string, explanation?: string) {
   return {
@@ -66,7 +73,9 @@ function row(exerciseId: string, corrected: boolean): ElementError {
 describe("collectRunMistakes (#3575)", () => {
   it("lists the run's failed exercises with first answer and correct answer, in lesson order", () => {
     const { mistakes } = collectRunMistakes(LESSON, PROGRESS);
-    expect(mistakes.map((m) => [m.stepId, m.firstAnswer, m.correctAnswer])).toEqual([
+    expect(
+      mistakes.map((m) => [m.stepId, m.firstAnswer, m.correctAnswer]),
+    ).toEqual([
       ["s1", "ola", "hola"],
       ["s2", "adios", "adiós"],
     ]);
@@ -74,14 +83,25 @@ describe("collectRunMistakes (#3575)", () => {
   });
 
   it("counts the first try over the exercises the run answered", () => {
-    expect(collectRunMistakes(LESSON, PROGRESS).firstTry).toEqual({ correct: 1, total: 3 });
+    expect(collectRunMistakes(LESSON, PROGRESS).firstTry).toEqual({
+      correct: 1,
+      total: 3,
+    });
   });
 
   it.each([
     ["no progress", null],
-    ["a clean run", { ...PROGRESS, step_results: { s1: { correct: 1, total: 1, attempts: 1 } } }],
+    [
+      "a clean run",
+      {
+        ...PROGRESS,
+        step_results: { s1: { correct: 1, total: 1, attempts: 1 } },
+      },
+    ],
   ])("has no mistakes for %s", (_name, progress) => {
-    expect(collectRunMistakes(LESSON, progress as LessonProgress | null).mistakes).toEqual([]);
+    expect(
+      collectRunMistakes(LESSON, progress as LessonProgress | null).mistakes,
+    ).toEqual([]);
   });
 });
 
@@ -89,7 +109,10 @@ describe("buildCorrectionSummary (#3575)", () => {
   const run = collectRunMistakes(LESSON, PROGRESS);
 
   it("marks a mistake corrected when its live rows were answered right since", () => {
-    const summary = buildCorrectionSummary(run, [row("ex-s1", true), row("ex-s2", false)]);
+    const summary = buildCorrectionSummary(run, [
+      row("ex-s1", true),
+      row("ex-s2", false),
+    ]);
     expect(summary.entries.map((e) => [e.stepId, e.corrected])).toEqual([
       ["s1", true],
       ["s2", false],
@@ -103,13 +126,25 @@ describe("buildCorrectionSummary (#3575)", () => {
   });
 
   it("carries the exercise's own explanation, and none once the mistake is corrected", () => {
-    const open = buildCorrectionSummary(run, [row("ex-s1", false), row("ex-s2", false)]);
-    expect(open.entries.map((e) => e.explanation)).toEqual(["Spanish greets with hola.", null]);
-    const fixed = buildCorrectionSummary(run, [row("ex-s1", true), row("ex-s2", false)]);
+    const open = buildCorrectionSummary(run, [
+      row("ex-s1", false),
+      row("ex-s2", false),
+    ]);
+    expect(open.entries.map((e) => e.explanation)).toEqual([
+      "Spanish greets with hola.",
+      null,
+    ]);
+    const fixed = buildCorrectionSummary(run, [
+      row("ex-s1", true),
+      row("ex-s2", false),
+    ]);
     expect(fixed.entries[0].explanation).toBeNull();
   });
 
   it("passes the first-try tally through", () => {
-    expect(buildCorrectionSummary(run, []).firstTry).toEqual({ correct: 1, total: 3 });
+    expect(buildCorrectionSummary(run, []).firstTry).toEqual({
+      correct: 1,
+      total: 3,
+    });
   });
 });

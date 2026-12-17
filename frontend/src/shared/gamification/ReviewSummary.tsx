@@ -21,79 +21,79 @@
  * />
  */
 
-import type {ReactNode} from "react";
+import type { ReactNode } from "react";
 
 export interface ReviewSummaryProps {
-    heading: string;
-    corrected: number;
-    total: number;
-    /** Pre-formatted "{corrected} of {total} corrected" string. */
-    correctedLabel: string;
-    /** Optional improvement-trend line. */
-    trendLabel?: string;
-    /** Optional next-review suggestion line. */
-    nextReviewLabel?: string;
-    exitLabel: string;
-    onExit: () => void;
-    /** Optional extra content (e.g. an SRS note). */
-    children?: ReactNode;
-    testId?: string;
+  heading: string;
+  corrected: number;
+  total: number;
+  /** Pre-formatted "{corrected} of {total} corrected" string. */
+  correctedLabel: string;
+  /** Optional improvement-trend line. */
+  trendLabel?: string;
+  /** Optional next-review suggestion line. */
+  nextReviewLabel?: string;
+  exitLabel: string;
+  onExit: () => void;
+  /** Optional extra content (e.g. an SRS note). */
+  children?: ReactNode;
+  testId?: string;
 }
 
 /** Review-session recap (presentational, token-backed). */
 export default function ReviewSummary({
-    heading,
-    corrected,
-    total,
-    correctedLabel,
-    trendLabel,
-    nextReviewLabel,
-    exitLabel,
-    onExit,
-    children,
-    testId,
+  heading,
+  corrected,
+  total,
+  correctedLabel,
+  trendLabel,
+  nextReviewLabel,
+  exitLabel,
+  onExit,
+  children,
+  testId,
 }: ReviewSummaryProps) {
-    const pct = total > 0 ? Math.round((corrected / total) * 100) : 0;
-    return (
-        <section
-            className="lesson-summary"
-            data-testid={testId}
-            aria-label={heading}
+  const pct = total > 0 ? Math.round((corrected / total) * 100) : 0;
+  return (
+    <section
+      className="lesson-summary"
+      data-testid={testId}
+      aria-label={heading}
+    >
+      <h2>{heading}</h2>
+      <p
+        className="text-lg font-semibold text-fg-primary"
+        data-testid={testId ? `${testId}-corrected` : undefined}
+      >
+        {correctedLabel} ({pct}%)
+      </p>
+      {trendLabel && (
+        <p
+          className="mt-1 text-sm text-success"
+          data-testid={testId ? `${testId}-trend` : undefined}
         >
-            <h2>{heading}</h2>
-            <p
-                className="text-lg font-semibold text-fg-primary"
-                data-testid={testId ? `${testId}-corrected` : undefined}
-            >
-                {correctedLabel} ({pct}%)
-            </p>
-            {trendLabel && (
-                <p
-                    className="mt-1 text-sm text-success"
-                    data-testid={testId ? `${testId}-trend` : undefined}
-                >
-                    {trendLabel}
-                </p>
-            )}
-            {nextReviewLabel && (
-                <p
-                    className="mt-1 text-sm text-fg-muted"
-                    data-testid={testId ? `${testId}-next` : undefined}
-                >
-                    {nextReviewLabel}
-                </p>
-            )}
-            {children}
-            <div className="lesson-summary-actions">
-                <button
-                    type="button"
-                    onClick={onExit}
-                    className="inline-flex min-h-[44px] items-center rounded-md bg-accent px-4 font-medium text-accent-fg hover:bg-accent-hover"
-                    data-testid={testId ? `${testId}-exit` : undefined}
-                >
-                    {exitLabel}
-                </button>
-            </div>
-        </section>
-    );
+          {trendLabel}
+        </p>
+      )}
+      {nextReviewLabel && (
+        <p
+          className="mt-1 text-sm text-fg-muted"
+          data-testid={testId ? `${testId}-next` : undefined}
+        >
+          {nextReviewLabel}
+        </p>
+      )}
+      {children}
+      <div className="lesson-summary-actions">
+        <button
+          type="button"
+          onClick={onExit}
+          className="inline-flex min-h-[44px] items-center rounded-md bg-accent px-4 font-medium text-accent-fg hover:bg-accent-hover"
+          data-testid={testId ? `${testId}-exit` : undefined}
+        >
+          {exitLabel}
+        </button>
+      </div>
+    </section>
+  );
 }

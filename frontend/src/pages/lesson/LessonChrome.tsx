@@ -15,18 +15,18 @@
  * - ``LessonSummarySlot`` — the ``summary`` render prop's body.
  */
 
-import {useNavigate} from "react-router";
+import { useNavigate } from "react-router";
 
-import type {UseLessonFlowControlResult} from "../../hooks/lesson/session/useLessonFlowControl";
-import type {LessonTension} from "../../hooks/lesson/useLessonTension";
-import type {LessonRun} from "../../hooks/lesson/useLessonRun";
-import type {LessonMode} from "../../lib/learning/lessonModePref";
-import {configForMode} from "../../lib/learning/lessonModeConfig";
-import {exitRouteForLesson} from "../../lib/content/browse/continue-learning";
-import {useI18n} from "../../hooks/ui/useI18n";
-import {isPlayableExerciseStep} from "../../lib/lesson/lesson-step-state";
-import type {ContentLesson, ContentLessonStep} from "../../storage/types";
-import type {RunnerStepState} from "../../components/lesson/runner/types";
+import type { UseLessonFlowControlResult } from "../../hooks/lesson/session/useLessonFlowControl";
+import type { LessonTension } from "../../hooks/lesson/useLessonTension";
+import type { LessonRun } from "../../hooks/lesson/useLessonRun";
+import type { LessonMode } from "../../lib/learning/lessonModePref";
+import { configForMode } from "../../lib/learning/lessonModeConfig";
+import { exitRouteForLesson } from "../../lib/content/browse/continue-learning";
+import { useI18n } from "../../hooks/ui/useI18n";
+import { isPlayableExerciseStep } from "../../lib/lesson/lesson-step-state";
+import type { ContentLesson, ContentLessonStep } from "../../storage/types";
+import type { RunnerStepState } from "../../components/lesson/runner/types";
 
 import LessonExitDialog from "../../components/lesson/dialogs/LessonExitDialog";
 import LessonResumeDialog from "../../components/lesson/dialogs/LessonResumeDialog";
@@ -69,10 +69,27 @@ export function LessonChrome({
   lessonMode,
   onModeChange,
 }: LessonChromeProps) {
-  const {lessonResult, sourceResult, flowControl, setContext, autoRead, timed,
-    tension, playful, combo, comboBonusXp, learnerUserId} = run;
-  const {tts, autoRead: autoReadOn, toggleAutoRead, startContinuous, isContinuous,
-    continuousAvailable} = autoRead;
+  const {
+    lessonResult,
+    sourceResult,
+    flowControl,
+    setContext,
+    autoRead,
+    timed,
+    tension,
+    playful,
+    combo,
+    comboBonusXp,
+    learnerUserId,
+  } = run;
+  const {
+    tts,
+    autoRead: autoReadOn,
+    toggleAutoRead,
+    startContinuous,
+    isContinuous,
+    continuousAvailable,
+  } = autoRead;
   const isSummary = sourceResult.isSummary;
   const currentStepIndex = lessonResult.currentStepIndex;
   const isExerciseStep = isPlayableExerciseStep(step);
@@ -86,8 +103,10 @@ export function LessonChrome({
       {!isSummary && currentStepIndex === 0 && <PlayfulModeHint />}
 
       {/* #959 / #1942 — the sticky progress + options row above the step. */}
-      <div className="sticky top-0 z-10 flex flex-wrap items-start gap-2 bg-bg-primary py-3"
-           data-testid="lesson-progress-options-row">
+      <div
+        className="sticky top-0 z-10 flex flex-wrap items-start gap-2 bg-bg-primary py-3"
+        data-testid="lesson-progress-options-row"
+      >
         <TestModeActivationZone>
           <LessonProgressBar
             isSummary={isSummary}
@@ -99,7 +118,11 @@ export function LessonChrome({
         </TestModeActivationZone>
 
         {playful && (
-          <LessonComboChip combo={combo} showBest={isSummary} bonusXp={comboBonusXp} />
+          <LessonComboChip
+            combo={combo}
+            showBest={isSummary}
+            bonusXp={comboBonusXp}
+          />
         )}
 
         <LessonTensionChrome tension={tension} />
@@ -181,7 +204,12 @@ interface LessonDialogsProps {
 }
 
 /** The exit, resume and hearts dialogs (portals; order is layout-irrelevant). */
-export function LessonDialogs({flowControl, tension, lessonTitle, setId}: LessonDialogsProps) {
+export function LessonDialogs({
+  flowControl,
+  tension,
+  lessonTitle,
+  setId,
+}: LessonDialogsProps) {
   const navigate = useNavigate();
   return (
     <>
@@ -231,8 +259,8 @@ export function LessonStepSlot({
   setId,
   filename,
 }: LessonStepSlotProps) {
-  const {t} = useI18n();
-  const {lessonResult, navigation, autoRead, learnerUserId} = run;
+  const { t } = useI18n();
+  const { lessonResult, navigation, autoRead, learnerUserId } = run;
   if (!step) return null;
   const isLastStep = lessonResult.currentStepIndex + 1 === played.steps.length;
   return (
@@ -286,7 +314,14 @@ export function LessonSummarySlot({
   setId,
   filename,
 }: LessonSummarySlotProps) {
-  const {lessonResult, setContext, timed, tension, comboBonusXp, learnerUserId} = run;
+  const {
+    lessonResult,
+    setContext,
+    timed,
+    tension,
+    comboBonusXp,
+    learnerUserId,
+  } = run;
   return (
     <LessonSummaryScreen
       lesson={played}

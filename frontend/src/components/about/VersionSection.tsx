@@ -22,29 +22,29 @@ import { resolveStorageMode } from "../../storage";
 import DesktopUpdateCheckControl from "./DesktopUpdateCheckControl";
 
 interface Props {
-    info: SystemInfo;
-    t: (key: string, fallback?: string) => string;
+  info: SystemInfo;
+  t: (key: string, fallback?: string) => string;
 }
 
 export default function VersionSection({ info }: Props) {
-    // #840 — Dexie/PWA keeps the service-worker check; API/desktop uses the
-    // GitHub Releases check (no service worker exists in desktop mode).
-    const isApiMode = resolveStorageMode() === "api";
-    return (
-        <VersionCard
-            testId="about-version-section"
-            testIds={{
-                version: "about-app-version",
-                hash: "about-build-hash",
-                hashLink: "about-build-hash-link",
-                date: "about-build-date",
-            }}
-            version={pinnedAppVersion(info.app.version)}
-            buildHash={info.app.build_hash}
-            buildDate={info.app.build_date}
-            commitUrl={(hash) => `${info.app.repository_url}/commit/${hash}`}
-        >
-            {isApiMode ? <DesktopUpdateCheckControl /> : <UpdateCheckControl />}
-        </VersionCard>
-    );
+  // #840 — Dexie/PWA keeps the service-worker check; API/desktop uses the
+  // GitHub Releases check (no service worker exists in desktop mode).
+  const isApiMode = resolveStorageMode() === "api";
+  return (
+    <VersionCard
+      testId="about-version-section"
+      testIds={{
+        version: "about-app-version",
+        hash: "about-build-hash",
+        hashLink: "about-build-hash-link",
+        date: "about-build-date",
+      }}
+      version={pinnedAppVersion(info.app.version)}
+      buildHash={info.app.build_hash}
+      buildDate={info.app.build_date}
+      commitUrl={(hash) => `${info.app.repository_url}/commit/${hash}`}
+    >
+      {isApiMode ? <DesktopUpdateCheckControl /> : <UpdateCheckControl />}
+    </VersionCard>
+  );
 }

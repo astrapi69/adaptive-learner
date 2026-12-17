@@ -49,7 +49,12 @@ const lessons: UserFoldInput["lessons"] = [
 
 describe("computeUserFold", () => {
   it("folds a user set that matches a published node (leaves My Lessons)", () => {
-    const userSet = entry({ id: "u-match", source_language: "de", target_language: "es", level: "A1" });
+    const userSet = entry({
+      id: "u-match",
+      source_language: "de",
+      target_language: "es",
+      level: "A1",
+    });
     const { matchedFold, unmatchedUserSets } = computeUserFold(
       [userSet],
       [PUBLISHED],
@@ -61,7 +66,11 @@ describe("computeUserFold", () => {
   });
 
   it("keeps a user set with no matching published node in My Lessons", () => {
-    const userSet = entry({ id: "u-nomatch", target_language: "fr", level: "B2" });
+    const userSet = entry({
+      id: "u-nomatch",
+      target_language: "fr",
+      level: "B2",
+    });
     const { matchedFold, unmatchedUserSets } = computeUserFold(
       [userSet],
       [PUBLISHED],
@@ -72,7 +81,11 @@ describe("computeUserFold", () => {
   });
 
   it("never folds a set whose lessons have not loaded yet (undefined)", () => {
-    const userSet = entry({ id: "u-loading", target_language: "es", level: "A1" });
+    const userSet = entry({
+      id: "u-loading",
+      target_language: "es",
+      level: "A1",
+    });
     const { matchedFold, unmatchedUserSets } = computeUserFold(
       [userSet],
       [PUBLISHED],

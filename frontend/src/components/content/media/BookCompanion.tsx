@@ -29,10 +29,7 @@ export interface BookCompanionProps {
 export default function BookCompanion({ book, source }: BookCompanionProps) {
   const { t } = useI18n();
   return (
-    <Card
-      className="flex gap-3 p-3"
-      data-testid={`book-companion-${source}`}
-    >
+    <Card className="flex gap-3 p-3" data-testid={`book-companion-${source}`}>
       {book.coverUrl ? (
         <img
           src={book.coverUrl}
@@ -53,21 +50,36 @@ export default function BookCompanion({ book, source }: BookCompanionProps) {
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
           {t("content.book.companion", "Book companion")}
         </p>
-        <p className="font-medium leading-snug" data-testid="book-companion-title">
+        <p
+          className="font-medium leading-snug"
+          data-testid="book-companion-title"
+        >
           {book.title}
         </p>
         {book.subtitle ? (
-          <p className="text-sm leading-snug text-muted-foreground">{book.subtitle}</p>
+          <p className="text-sm leading-snug text-muted-foreground">
+            {book.subtitle}
+          </p>
         ) : null}
         <p className="text-sm text-muted-foreground">
-          {t("content.book.by_author", "by {author}").replace("{author}", book.author)}
+          {t("content.book.by_author", "by {author}").replace(
+            "{author}",
+            book.author,
+          )}
           {book.edition ? ` · ${book.edition}` : ""}
         </p>
         {book.description ? (
-          <p className="line-clamp-2 text-sm text-muted-foreground">{book.description}</p>
+          <p className="line-clamp-2 text-sm text-muted-foreground">
+            {book.description}
+          </p>
         ) : null}
         <div className="mt-1">
-          <Button asChild variant="outline" size="sm" className="min-h-11 gap-1.5">
+          <Button
+            asChild
+            variant="outline"
+            size="sm"
+            className="min-h-11 gap-1.5"
+          >
             <a
               href={book.url}
               target="_blank"

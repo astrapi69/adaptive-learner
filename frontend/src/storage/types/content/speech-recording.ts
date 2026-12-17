@@ -47,7 +47,10 @@ export interface ISpeechRecordingsNamespace {
     lessonFilename: string,
     exerciseId: string,
   ): Promise<SpeechRecording | null>;
-  save(userId: string, body: SpeechRecordingUpsertBody): Promise<SpeechRecording>;
+  save(
+    userId: string,
+    body: SpeechRecordingUpsertBody,
+  ): Promise<SpeechRecording>;
   delete(
     userId: string,
     source: string,

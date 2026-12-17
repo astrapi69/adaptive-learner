@@ -21,7 +21,11 @@ function Probe() {
   return (
     <div>
       <span data-testid="mode">{mode}</span>
-      <button type="button" onClick={() => setMode("grid")} data-testid="to-grid">
+      <button
+        type="button"
+        onClick={() => setMode("grid")}
+        data-testid="to-grid"
+      >
         grid
       </button>
     </div>

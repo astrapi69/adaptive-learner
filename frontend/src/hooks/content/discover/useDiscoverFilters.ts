@@ -68,8 +68,7 @@ export function useDiscoverFilters(allSets: SearchableSet[]) {
     () => (lang || "").split("-")[0],
     [lang],
   );
-  const effectiveSourceLanguage =
-    langChoice ?? localeDefaultLanguage;
+  const effectiveSourceLanguage = langChoice ?? localeDefaultLanguage;
 
   const effectiveEntry = entryChoice ?? "language";
 
@@ -132,7 +131,11 @@ export function useDiscoverFilters(allSets: SearchableSet[]) {
   function handlePairSelect(pair: DiscoverLanguagePair) {
     setEntryChoice("language");
     setLangChoice(pair.source);
-    setFilters((prev) => ({ ...prev, targetLanguage: pair.target, domain: "" }));
+    setFilters((prev) => ({
+      ...prev,
+      targetLanguage: pair.target,
+      domain: "",
+    }));
   }
 
   function handleFilterChange(id: string, value: string) {

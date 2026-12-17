@@ -52,16 +52,24 @@ describe("ResourceCard", () => {
   });
 
   it.each([
-    ["a watch URL inside a playlist", "https://www.youtube.com/watch?v=a0_lo_GDcFw&list=PLZZWrBYkx7Otcjr3eCLZDCgfpqnxMY29s"],
+    [
+      "a watch URL inside a playlist",
+      "https://www.youtube.com/watch?v=a0_lo_GDcFw&list=PLZZWrBYkx7Otcjr3eCLZDCgfpqnxMY29s",
+    ],
     ["a youtu.be short link", "https://youtu.be/vo4pMVb0R6M"],
     ["a shorts URL", "https://www.youtube.com/shorts/aircAruvnKk"],
-    ["an embed URL on the nocookie host", "https://www.youtube-nocookie.com/embed/aircAruvnKk"],
+    [
+      "an embed URL on the nocookie host",
+      "https://www.youtube-nocookie.com/embed/aircAruvnKk",
+    ],
     ["a channel URL", "https://www.youtube.com/@3blue1brown"],
   ])("%s gets the same placeholder and loads nothing", (_name, url) => {
     const { container } = render(
       <ResourceCard resource={make({ type: "youtube", url })} />,
     );
-    expect(screen.getByTestId("youtube-thumbnail-placeholder")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("youtube-thumbnail-placeholder"),
+    ).toBeInTheDocument();
     expect(container.querySelector("img")).toBeNull();
   });
 
@@ -75,7 +83,10 @@ describe("ResourceCard", () => {
       />,
     );
     const link = screen.getByTestId("resource-card-link");
-    expect(link).toHaveAttribute("href", "https://www.youtube.com/watch?v=aircAruvnKk");
+    expect(link).toHaveAttribute(
+      "href",
+      "https://www.youtube.com/watch?v=aircAruvnKk",
+    );
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
   });
@@ -87,11 +98,11 @@ describe("ResourceCard", () => {
 
   it("renders language + level badges when present", () => {
     render(
-      <ResourceCard
-        resource={make({ language: "de", level: "beginner" })}
-      />,
+      <ResourceCard resource={make({ language: "de", level: "beginner" })} />,
     );
-    expect(screen.getByTestId("resource-card-language")).toHaveTextContent("DE");
+    expect(screen.getByTestId("resource-card-language")).toHaveTextContent(
+      "DE",
+    );
     expect(screen.getByTestId("resource-card-level")).toHaveTextContent(
       "beginner",
     );

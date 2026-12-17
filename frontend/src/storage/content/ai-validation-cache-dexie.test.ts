@@ -19,7 +19,9 @@ import type { AiValidationCacheRecord } from "../types";
 const SOURCE = "astrapi69/adaptive-learner-content";
 const SET_ID = "es-a1";
 
-function record(over: Partial<AiValidationCacheRecord> = {}): AiValidationCacheRecord {
+function record(
+  over: Partial<AiValidationCacheRecord> = {},
+): AiValidationCacheRecord {
   return {
     source: SOURCE,
     set_id: SET_ID,
@@ -71,7 +73,9 @@ describe("Dexie AI-validation cache", () => {
 
   it("overwrites the prior report on resave (one row per set)", async () => {
     await saveAiValidationCacheDexie(record({ set_version: "1.0.0" }));
-    await saveAiValidationCacheDexie(record({ set_version: "2.0.0", issue_count: 0 }));
+    await saveAiValidationCacheDexie(
+      record({ set_version: "2.0.0", issue_count: 0 }),
+    );
     const got = await getAiValidationCacheDexie(SOURCE, SET_ID);
     expect(got?.set_version).toBe("2.0.0");
     expect(got?.issue_count).toBe(0);
@@ -81,8 +85,12 @@ describe("Dexie AI-validation cache", () => {
   it("keys by source + set id (different sources don't collide)", async () => {
     await saveAiValidationCacheDexie(record({ source: "user/repo-a" }));
     await saveAiValidationCacheDexie(record({ source: "user/repo-b" }));
-    expect(await getAiValidationCacheDexie("user/repo-a", SET_ID)).not.toBeNull();
-    expect(await getAiValidationCacheDexie("user/repo-b", SET_ID)).not.toBeNull();
+    expect(
+      await getAiValidationCacheDexie("user/repo-a", SET_ID),
+    ).not.toBeNull();
+    expect(
+      await getAiValidationCacheDexie("user/repo-b", SET_ID),
+    ).not.toBeNull();
     expect(await getDb().aiValidationResults.count()).toBe(2);
   });
 
@@ -103,7 +111,9 @@ describe("listAiValidationCacheDexie (#3412)", () => {
 
   it("returns every cached report, as get returns it", async () => {
     await saveAiValidationCacheDexie(record());
-    await saveAiValidationCacheDexie(record({ set_id: "fr-a1", source: "other/repo" }));
+    await saveAiValidationCacheDexie(
+      record({ set_id: "fr-a1", source: "other/repo" }),
+    );
     const listed = await listAiValidationCacheDexie();
     expect(listed.map((r) => `${r.source}#${r.set_id}`).sort()).toEqual([
       `${SOURCE}#${SET_ID}`,

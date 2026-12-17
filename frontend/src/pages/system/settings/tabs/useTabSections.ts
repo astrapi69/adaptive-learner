@@ -70,7 +70,8 @@ export function useTabSections<Id extends string>({
 
   const rawRequest = searchParams.get(TAB_SECTION_PARAM);
   const requested: Id | null =
-    isSectionId(rawRequest) && sections.some((section) => section.id === rawRequest)
+    isSectionId(rawRequest) &&
+    sections.some((section) => section.id === rawRequest)
       ? rawRequest
       : null;
 

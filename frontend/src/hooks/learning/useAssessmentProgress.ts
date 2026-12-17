@@ -8,33 +8,33 @@
  * read this so they appear / disappear without a reload.
  */
 
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
 import {
-    ASSESSMENT_PROGRESS_CHANGE_EVENT,
-    hasIncompleteAssessment,
+  ASSESSMENT_PROGRESS_CHANGE_EVENT,
+  hasIncompleteAssessment,
 } from "../../lib/assessment/assessmentProgress";
 
 export function useHasIncompleteAssessment(projectId: string | null): boolean {
-    const [incomplete, setIncomplete] = useState<boolean>(() =>
-        hasIncompleteAssessment(projectId),
-    );
+  const [incomplete, setIncomplete] = useState<boolean>(() =>
+    hasIncompleteAssessment(projectId),
+  );
 
-    useEffect(() => {
-        const refresh = () => setIncomplete(hasIncompleteAssessment(projectId));
+  useEffect(() => {
+    const refresh = () => setIncomplete(hasIncompleteAssessment(projectId));
 
-        window.addEventListener(ASSESSMENT_PROGRESS_CHANGE_EVENT, refresh);
-        window.addEventListener("storage", refresh);
+    window.addEventListener(ASSESSMENT_PROGRESS_CHANGE_EVENT, refresh);
+    window.addEventListener("storage", refresh);
 
-        // Re-read for the current projectId (and catch any change
-        // between the initial useState and mount).
-        refresh();
+    // Re-read for the current projectId (and catch any change
+    // between the initial useState and mount).
+    refresh();
 
-        return () => {
-            window.removeEventListener(ASSESSMENT_PROGRESS_CHANGE_EVENT, refresh);
-            window.removeEventListener("storage", refresh);
-        };
-    }, [projectId]);
+    return () => {
+      window.removeEventListener(ASSESSMENT_PROGRESS_CHANGE_EVENT, refresh);
+      window.removeEventListener("storage", refresh);
+    };
+  }, [projectId]);
 
-    return incomplete;
+  return incomplete;
 }

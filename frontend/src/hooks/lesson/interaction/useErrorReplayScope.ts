@@ -9,30 +9,30 @@
  * payload.
  */
 
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
 import {
-    ERROR_REPLAY_SCOPE_CHANGE_EVENT,
-    readErrorReplayErrorsOnly,
+  ERROR_REPLAY_SCOPE_CHANGE_EVENT,
+  readErrorReplayErrorsOnly,
 } from "../../../lib/lesson/prefs/errorReplayScopePref";
 
 /** Whether error-replay is scoped to only the wrong elements. */
 export function useErrorReplayScope(): boolean {
-    const [errorsOnly, setErrorsOnly] = useState<boolean>(() =>
-        readErrorReplayErrorsOnly(),
-    );
+  const [errorsOnly, setErrorsOnly] = useState<boolean>(() =>
+    readErrorReplayErrorsOnly(),
+  );
 
-    useEffect(() => {
-        const refresh = () => setErrorsOnly(readErrorReplayErrorsOnly());
-        window.addEventListener(ERROR_REPLAY_SCOPE_CHANGE_EVENT, refresh);
-        window.addEventListener("storage", refresh);
-        // Pick up any change between the initial useState and mount.
-        refresh();
-        return () => {
-            window.removeEventListener(ERROR_REPLAY_SCOPE_CHANGE_EVENT, refresh);
-            window.removeEventListener("storage", refresh);
-        };
-    }, []);
+  useEffect(() => {
+    const refresh = () => setErrorsOnly(readErrorReplayErrorsOnly());
+    window.addEventListener(ERROR_REPLAY_SCOPE_CHANGE_EVENT, refresh);
+    window.addEventListener("storage", refresh);
+    // Pick up any change between the initial useState and mount.
+    refresh();
+    return () => {
+      window.removeEventListener(ERROR_REPLAY_SCOPE_CHANGE_EVENT, refresh);
+      window.removeEventListener("storage", refresh);
+    };
+  }, []);
 
-    return errorsOnly;
+  return errorsOnly;
 }

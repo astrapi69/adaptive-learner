@@ -13,7 +13,7 @@
  * that merely mentions "index" or "appendix" mid-title is kept as content.
  */
 
-import type {BookSection} from "./types";
+import type { BookSection } from "./types";
 
 /**
  * Front/back-matter keyword patterns, anchored at the (numbering-stripped)
@@ -21,54 +21,54 @@ import type {BookSection} from "./types";
  * "Introduction" are real content and intentionally absent.
  */
 const NON_CONTENT_PATTERNS: RegExp[] = [
-    // German
-    /^vorwort/,
-    /^geleitwort/,
-    /^vorbemerkung/,
-    /^nachwort/,
-    /^widmung/,
-    /^danksagung/,
-    /^inhaltsverzeichnis/,
-    /^inhalt$/,
-    /^glossar/,
-    /^impressum/,
-    /^ue?ber (den|die) autor/,
-    /^ue?ber (den|die) verfasser/,
-    /^anhang/,
-    /^stichwortverzeichnis/,
-    /^literaturverzeichnis/,
-    /^quellenverzeichnis/,
-    /^abbildungsverzeichnis/,
-    /^register$/,
-    /^urheberrecht/,
-    // English
-    /^foreword/,
-    /^preface/,
-    /^afterword/,
-    /^acknowledge?ments?$/,
-    /^acknowledgements?$/,
-    /^table of contents/,
-    /^contents$/,
-    /^glossary/,
-    /^imprint/,
-    /^colophon/,
-    /^about the authors?/,
-    /^appendix/,
-    /^index$/,
-    /^bibliography/,
-    /^references$/,
-    /^further reading/,
-    /^dedication/,
-    /^copyright/,
-    // French
-    /^preface/,
-    /^avant-propos/,
-    /^remerciements/,
-    /^glossaire/,
-    /^table des matieres/,
-    /^annexe/,
-    /^bibliographie/,
-    /^a propos de l/,
+  // German
+  /^vorwort/,
+  /^geleitwort/,
+  /^vorbemerkung/,
+  /^nachwort/,
+  /^widmung/,
+  /^danksagung/,
+  /^inhaltsverzeichnis/,
+  /^inhalt$/,
+  /^glossar/,
+  /^impressum/,
+  /^ue?ber (den|die) autor/,
+  /^ue?ber (den|die) verfasser/,
+  /^anhang/,
+  /^stichwortverzeichnis/,
+  /^literaturverzeichnis/,
+  /^quellenverzeichnis/,
+  /^abbildungsverzeichnis/,
+  /^register$/,
+  /^urheberrecht/,
+  // English
+  /^foreword/,
+  /^preface/,
+  /^afterword/,
+  /^acknowledge?ments?$/,
+  /^acknowledgements?$/,
+  /^table of contents/,
+  /^contents$/,
+  /^glossary/,
+  /^imprint/,
+  /^colophon/,
+  /^about the authors?/,
+  /^appendix/,
+  /^index$/,
+  /^bibliography/,
+  /^references$/,
+  /^further reading/,
+  /^dedication/,
+  /^copyright/,
+  // French
+  /^preface/,
+  /^avant-propos/,
+  /^remerciements/,
+  /^glossaire/,
+  /^table des matieres/,
+  /^annexe/,
+  /^bibliographie/,
+  /^a propos de l/,
 ];
 
 /** Leading punctuation / separators (em/en dash, dot, colon, …). */
@@ -88,19 +88,19 @@ const LEADING_NUMBER = /^(\d+|[ivxlcdm]+)[.):\-—–\s]+/;
  * separators + one numbering token.
  */
 function normalizeTitle(title: string): string {
-    const folded = title
-        .trim()
-        .toLowerCase()
-        .replace(/ä/g, "ae")
-        .replace(/ö/g, "oe")
-        .replace(/ü/g, "ue")
-        .replace(/ß/g, "ss")
-        .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "");
-    return folded
-        .replace(LEADING_JUNK, "")
-        .replace(LEADING_NUMBER, "")
-        .replace(LEADING_JUNK, "");
+  const folded = title
+    .trim()
+    .toLowerCase()
+    .replace(/ä/g, "ae")
+    .replace(/ö/g, "oe")
+    .replace(/ü/g, "ue")
+    .replace(/ß/g, "ss")
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "");
+  return folded
+    .replace(LEADING_JUNK, "")
+    .replace(LEADING_NUMBER, "")
+    .replace(LEADING_JUNK, "");
 }
 
 /**
@@ -108,9 +108,9 @@ function normalizeTitle(title: string): string {
  * matter (preface, glossary, table of contents, imprint, index, …).
  */
 export function isLikelyNonContentSection(title: string): boolean {
-    const normalized = normalizeTitle(title);
-    if (normalized === "") return false;
-    return NON_CONTENT_PATTERNS.some((pattern) => pattern.test(normalized));
+  const normalized = normalizeTitle(title);
+  if (normalized === "") return false;
+  return NON_CONTENT_PATTERNS.some((pattern) => pattern.test(normalized));
 }
 
 /**
@@ -120,7 +120,7 @@ export function isLikelyNonContentSection(title: string): boolean {
  * the caller keeps all sections visible and manually selectable.
  */
 export function defaultSelectedSectionIds(sections: BookSection[]): string[] {
-    return sections
-        .filter((section) => !isLikelyNonContentSection(section.title))
-        .map((section) => section.id);
+  return sections
+    .filter((section) => !isLikelyNonContentSection(section.title))
+    .map((section) => section.id);
 }

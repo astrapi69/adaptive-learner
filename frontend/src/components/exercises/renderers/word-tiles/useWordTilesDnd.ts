@@ -29,18 +29,18 @@
  */
 
 import {
-    PointerSensor,
-    useSensor,
-    useSensors,
-    type DragEndEvent,
-    type DragStartEvent,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+  type DragStartEvent,
 } from "@dnd-kit/core";
-import {arrayMove} from "@dnd-kit/sortable";
-import type {Ref} from "react";
-import {useEffect, useMemo, useRef, useState} from "react";
+import { arrayMove } from "@dnd-kit/sortable";
+import type { Ref } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
-import {seededShuffle} from "../../../../lib/exercises/grading/seeded-shuffle";
-import {mountShuffleSeed} from "../../../../lib/random";
+import { seededShuffle } from "../../../../lib/exercises/grading/seeded-shuffle";
+import { mountShuffleSeed } from "../../../../lib/random";
 
 /** Apply a @dnd-kit drag-end to the placed-index sequence.
  *  ``activeId`` / ``overId`` are the stringified tile indices
@@ -50,63 +50,63 @@ import {mountShuffleSeed} from "../../../../lib/random";
  *  events (happy-dom pointer drag is unreliable — see
  *  lessons-learned "Radix DropdownMenu + happy-dom"). */
 export function applyDragReorder(
-    placed: readonly number[],
-    activeId: string,
-    overId: string,
+  placed: readonly number[],
+  activeId: string,
+  overId: string,
 ): number[] {
-    const oldIndex = placed.findIndex((i) => String(i) === activeId);
-    const newIndex = placed.findIndex((i) => String(i) === overId);
-    if (oldIndex === -1 || newIndex === -1 || oldIndex === newIndex) {
-        return [...placed];
-    }
-    return arrayMove([...placed], oldIndex, newIndex);
+  const oldIndex = placed.findIndex((i) => String(i) === activeId);
+  const newIndex = placed.findIndex((i) => String(i) === overId);
+  if (oldIndex === -1 || newIndex === -1 || oldIndex === newIndex) {
+    return [...placed];
+  }
+  return arrayMove([...placed], oldIndex, newIndex);
 }
 
 /** True when the user has asked the OS to minimise motion. Guarded
  *  for happy-dom / older environments where matchMedia is absent. */
 function _prefersReducedMotion(): boolean {
-    if (typeof window === "undefined" || !window.matchMedia) return false;
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (typeof window === "undefined" || !window.matchMedia) return false;
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 export interface UseWordTilesDndOptions {
-    /** Exercise id — keys the per-mount shuffle seed. */
-    exerciseId: string;
-    /** Canonical ordered tile list from the schema. */
-    tiles: readonly string[];
-    /** The learner's placed-index sequence (owned by the renderer). */
-    placed: number[];
-    /** State setter for ``placed`` (owned by the renderer). */
-    setPlaced: React.Dispatch<React.SetStateAction<number[]>>;
-    /** True once the answer is checked — every handler no-ops. */
-    submitted: boolean;
+  /** Exercise id — keys the per-mount shuffle seed. */
+  exerciseId: string;
+  /** Canonical ordered tile list from the schema. */
+  tiles: readonly string[];
+  /** The learner's placed-index sequence (owned by the renderer). */
+  placed: number[];
+  /** State setter for ``placed`` (owned by the renderer). */
+  setPlaced: React.Dispatch<React.SetStateAction<number[]>>;
+  /** True once the answer is checked — every handler no-ops. */
+  submitted: boolean;
 }
 
 export interface UseWordTilesDndResult {
-    /** @dnd-kit sensor set (PointerSensor, 5px activation). */
-    sensors: ReturnType<typeof useSensors>;
-    /** Tile index currently pointer-dragged (drives the DragOverlay). */
-    activeId: number | null;
-    /** Ref for the placed-tile list, used for focus restoration. */
-    placedListRef: Ref<HTMLUListElement>;
-    /** Snapshot of ``prefers-reduced-motion`` at mount. */
-    reduceMotion: boolean;
-    /** Display-shuffled indices of the not-yet-placed tiles. */
-    scrambledIndices: number[];
-    /** Place a scrambled tile at the end of the answer row. */
-    handlePlace: (index: number) => void;
-    /** Return a placed tile to the scrambled bar. */
-    handleReturn: (index: number) => void;
-    /** Move the placed tile at ``from`` to position ``to``. */
-    reorder: (from: number, to: number) => void;
-    /** Arrow-key reorder handler for a placed tile at ``slot``. */
-    handleTileKeyDown: (
-        slot: number,
-        e: React.KeyboardEvent<HTMLButtonElement>,
-    ) => void;
-    handleDragStart: (event: DragStartEvent) => void;
-    handleDragEnd: (event: DragEndEvent) => void;
-    handleDragCancel: () => void;
+  /** @dnd-kit sensor set (PointerSensor, 5px activation). */
+  sensors: ReturnType<typeof useSensors>;
+  /** Tile index currently pointer-dragged (drives the DragOverlay). */
+  activeId: number | null;
+  /** Ref for the placed-tile list, used for focus restoration. */
+  placedListRef: Ref<HTMLUListElement>;
+  /** Snapshot of ``prefers-reduced-motion`` at mount. */
+  reduceMotion: boolean;
+  /** Display-shuffled indices of the not-yet-placed tiles. */
+  scrambledIndices: number[];
+  /** Place a scrambled tile at the end of the answer row. */
+  handlePlace: (index: number) => void;
+  /** Return a placed tile to the scrambled bar. */
+  handleReturn: (index: number) => void;
+  /** Move the placed tile at ``from`` to position ``to``. */
+  reorder: (from: number, to: number) => void;
+  /** Arrow-key reorder handler for a placed tile at ``slot``. */
+  handleTileKeyDown: (
+    slot: number,
+    e: React.KeyboardEvent<HTMLButtonElement>,
+  ) => void;
+  handleDragStart: (event: DragStartEvent) => void;
+  handleDragEnd: (event: DragEndEvent) => void;
+  handleDragCancel: () => void;
 }
 
 /**
@@ -120,120 +120,120 @@ export interface UseWordTilesDndResult {
  * <WordTilesEditor sensors={dnd.sensors} onPlace={dnd.handlePlace} ... />
  */
 export function useWordTilesDnd({
-    exerciseId,
-    tiles,
-    placed,
-    setPlaced,
-    submitted,
+  exerciseId,
+  tiles,
+  placed,
+  setPlaced,
+  submitted,
 }: UseWordTilesDndOptions): UseWordTilesDndResult {
-    // Stable seed per-mount so the scrambled bar doesn't
-    // re-shuffle on every render.
-    const [shuffleSeed] = useState(() => mountShuffleSeed(exerciseId));
+  // Stable seed per-mount so the scrambled bar doesn't
+  // re-shuffle on every render.
+  const [shuffleSeed] = useState(() => mountShuffleSeed(exerciseId));
 
-    /** Display order = shuffled permutation of [0..tiles.length-1].
-     *  The scrambled bar iterates this list (and skips any
-     *  index that is currently placed). The answer row
-     *  iterates ``placed`` in user-tap order. */
-    const displayOrder: number[] = useMemo(() => {
-        const indices = Array.from({length: tiles.length}, (_, i) => i);
-        return seededShuffle(indices, shuffleSeed);
-    }, [tiles.length, shuffleSeed]);
+  /** Display order = shuffled permutation of [0..tiles.length-1].
+   *  The scrambled bar iterates this list (and skips any
+   *  index that is currently placed). The answer row
+   *  iterates ``placed`` in user-tap order. */
+  const displayOrder: number[] = useMemo(() => {
+    const indices = Array.from({ length: tiles.length }, (_, i) => i);
+    return seededShuffle(indices, shuffleSeed);
+  }, [tiles.length, shuffleSeed]);
 
-    // The tile index currently being pointer-dragged (drives the
-    // floating DragOverlay copy). null when no drag is active.
-    const [activeId, setActiveId] = useState<number | null>(null);
-    // The slot to re-focus after a keyboard/arrow move so focus
-    // follows the tile to its new position.
-    const [focusSlot, setFocusSlot] = useState<number | null>(null);
-    const placedListRef = useRef<HTMLUListElement>(null);
+  // The tile index currently being pointer-dragged (drives the
+  // floating DragOverlay copy). null when no drag is active.
+  const [activeId, setActiveId] = useState<number | null>(null);
+  // The slot to re-focus after a keyboard/arrow move so focus
+  // follows the tile to its new position.
+  const [focusSlot, setFocusSlot] = useState<number | null>(null);
+  const placedListRef = useRef<HTMLUListElement>(null);
 
-    const reduceMotion = useMemo(() => _prefersReducedMotion(), []);
+  const reduceMotion = useMemo(() => _prefersReducedMotion(), []);
 
-    // PointerSensor handles mouse + touch with no polyfill. The 5px
-    // activation distance means a tap (no movement) stays a click
-    // (tap-to-remove); a drag of 5px+ starts the reorder.
-    const sensors = useSensors(
-        useSensor(PointerSensor, {activationConstraint: {distance: 5}}),
+  // PointerSensor handles mouse + touch with no polyfill. The 5px
+  // activation distance means a tap (no movement) stays a click
+  // (tap-to-remove); a drag of 5px+ starts the reorder.
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+  );
+
+  // After a reorder, return focus to the moved tile at its new slot.
+  useEffect(() => {
+    if (focusSlot === null) return;
+    const btn = placedListRef.current?.querySelector<HTMLButtonElement>(
+      `[data-slot="${focusSlot}"]`,
     );
+    btn?.focus();
+    setFocusSlot(null);
+  }, [focusSlot, placed]);
 
-    // After a reorder, return focus to the moved tile at its new slot.
-    useEffect(() => {
-        if (focusSlot === null) return;
-        const btn = placedListRef.current?.querySelector<HTMLButtonElement>(
-            `[data-slot="${focusSlot}"]`,
-        );
-        btn?.focus();
-        setFocusSlot(null);
-    }, [focusSlot, placed]);
+  const placedSet = new Set(placed);
+  const scrambledIndices = displayOrder.filter((i) => !placedSet.has(i));
 
-    const placedSet = new Set(placed);
-    const scrambledIndices = displayOrder.filter((i) => !placedSet.has(i));
+  const handlePlace = (index: number) => {
+    if (submitted) return;
+    if (placedSet.has(index)) return;
+    setPlaced([...placed, index]);
+  };
 
-    const handlePlace = (index: number) => {
-        if (submitted) return;
-        if (placedSet.has(index)) return;
-        setPlaced([...placed, index]);
-    };
+  const handleReturn = (index: number) => {
+    if (submitted) return;
+    setPlaced(placed.filter((i) => i !== index));
+  };
 
-    const handleReturn = (index: number) => {
-        if (submitted) return;
-        setPlaced(placed.filter((i) => i !== index));
-    };
+  /** Move the placed tile at ``from`` to position ``to`` (splice
+   *  insert, so it works for both arrow ±1 and drag-to-position).
+   *  Refocuses the moved tile at its new slot for keyboard users. */
+  const reorder = (from: number, to: number) => {
+    if (submitted) return;
+    if (to < 0 || to >= placed.length || from === to) return;
+    const next = [...placed];
+    const [moved] = next.splice(from, 1);
+    next.splice(to, 0, moved);
+    setPlaced(next);
+    setFocusSlot(to);
+  };
 
-    /** Move the placed tile at ``from`` to position ``to`` (splice
-     *  insert, so it works for both arrow ±1 and drag-to-position).
-     *  Refocuses the moved tile at its new slot for keyboard users. */
-    const reorder = (from: number, to: number) => {
-        if (submitted) return;
-        if (to < 0 || to >= placed.length || from === to) return;
-        const next = [...placed];
-        const [moved] = next.splice(from, 1);
-        next.splice(to, 0, moved);
-        setPlaced(next);
-        setFocusSlot(to);
-    };
+  const handleTileKeyDown = (
+    slot: number,
+    e: React.KeyboardEvent<HTMLButtonElement>,
+  ) => {
+    if (submitted) return;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      reorder(slot, slot - 1);
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      reorder(slot, slot + 1);
+    }
+  };
 
-    const handleTileKeyDown = (
-        slot: number,
-        e: React.KeyboardEvent<HTMLButtonElement>,
-    ) => {
-        if (submitted) return;
-        if (e.key === "ArrowLeft") {
-            e.preventDefault();
-            reorder(slot, slot - 1);
-        } else if (e.key === "ArrowRight") {
-            e.preventDefault();
-            reorder(slot, slot + 1);
-        }
-    };
+  const handleDragStart = (event: DragStartEvent) => {
+    if (submitted) return;
+    setActiveId(Number(event.active.id));
+  };
 
-    const handleDragStart = (event: DragStartEvent) => {
-        if (submitted) return;
-        setActiveId(Number(event.active.id));
-    };
+  const handleDragEnd = (event: DragEndEvent) => {
+    setActiveId(null);
+    if (submitted) return;
+    const { active, over } = event;
+    if (!over || active.id === over.id) return;
+    setPlaced((prev) =>
+      applyDragReorder(prev, String(active.id), String(over.id)),
+    );
+  };
 
-    const handleDragEnd = (event: DragEndEvent) => {
-        setActiveId(null);
-        if (submitted) return;
-        const {active, over} = event;
-        if (!over || active.id === over.id) return;
-        setPlaced((prev) =>
-            applyDragReorder(prev, String(active.id), String(over.id)),
-        );
-    };
-
-    return {
-        sensors,
-        activeId,
-        placedListRef,
-        reduceMotion,
-        scrambledIndices,
-        handlePlace,
-        handleReturn,
-        reorder,
-        handleTileKeyDown,
-        handleDragStart,
-        handleDragEnd,
-        handleDragCancel: () => setActiveId(null),
-    };
+  return {
+    sensors,
+    activeId,
+    placedListRef,
+    reduceMotion,
+    scrambledIndices,
+    handlePlace,
+    handleReturn,
+    reorder,
+    handleTileKeyDown,
+    handleDragStart,
+    handleDragEnd,
+    handleDragCancel: () => setActiveId(null),
+  };
 }

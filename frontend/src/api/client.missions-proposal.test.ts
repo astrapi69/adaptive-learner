@@ -38,9 +38,13 @@ afterEach(() => {
 
 describe("api.missions.getOrCreateDaily (#3852)", () => {
   it("posts the template ids for the learner's day", async () => {
-    await api.missions.getOrCreateDaily("u 1", ["complete-1-lesson", "learn-15-minutes"], {
-      todayIso: "2026-12-16",
-    });
+    await api.missions.getOrCreateDaily(
+      "u 1",
+      ["complete-1-lesson", "learn-15-minutes"],
+      {
+        todayIso: "2026-12-16",
+      },
+    );
 
     expect(calls).toEqual([
       {

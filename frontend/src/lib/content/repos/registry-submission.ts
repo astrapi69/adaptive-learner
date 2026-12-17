@@ -72,7 +72,9 @@ export function languagePairs(
 }
 
 /** Build the registry entry object from the submission inputs. */
-export function buildRegistryEntry(input: RegistrySubmissionInput): RegistryEntry {
+export function buildRegistryEntry(
+  input: RegistrySubmissionInput,
+): RegistryEntry {
   const validation: RepoValidation = {
     status: input.validationStatus,
     validated_at: input.validatedAt,

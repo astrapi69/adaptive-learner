@@ -53,7 +53,11 @@ async function readInspections(): Promise<PluginInspection[]> {
 
 /** Loads the inspections once on mount; surfaces a failure inline and as a toast. */
 function useInspections(t: Translate): InspectionRead {
-  const [read, setRead] = useState<InspectionRead>({ rows: null, error: null, loading: true });
+  const [read, setRead] = useState<InspectionRead>({
+    rows: null,
+    error: null,
+    loading: true,
+  });
 
   useEffect(() => {
     let cancelled = false;
@@ -65,9 +69,12 @@ function useInspections(t: Translate): InspectionRead {
         if (cancelled) return;
         const message = inlineErrorText(err, t("common.error"), isDevMode());
         setRead({ rows: null, error: message, loading: false });
-        notify.error(t("settings.plugins_error_load", "Could not read the plugin status"), {
-          error: err,
-        });
+        notify.error(
+          t("settings.plugins_error_load", "Could not read the plugin status"),
+          {
+            error: err,
+          },
+        );
       });
     return () => {
       cancelled = true;
@@ -94,13 +101,14 @@ function formatActivated(iso: string | null, lang: string): string {
 function configChangedAfterActivation(state: PluginState): boolean {
   return Boolean(
     state.last_config_change &&
-      state.activated_at &&
-      state.last_config_change > state.activated_at,
+    state.activated_at &&
+    state.last_config_change > state.activated_at,
   );
 }
 
 function sourceLabel(source: PluginState["source"], t: Translate): string {
-  if (source === "entry_point") return t("settings.plugins_source_entry_point", "Package");
+  if (source === "entry_point")
+    return t("settings.plugins_source_entry_point", "Package");
   if (source === "direct_register") {
     return t("settings.plugins_source_direct", "Registered directly");
   }
@@ -147,7 +155,8 @@ function PluginRow({ row, lang, t }: PluginRowProps) {
     >
       <span className="font-medium text-fg-primary">{name}</span>
       <span className="text-fg-muted">
-        {version} · {sourceLabel(state.source, t)} · {formatActivated(state.activated_at, lang)}
+        {version} · {sourceLabel(state.source, t)} ·{" "}
+        {formatActivated(state.activated_at, lang)}
       </span>
       {state.load_error ? (
         <Marker
@@ -176,24 +185,43 @@ function PluginRow({ row, lang, t }: PluginRowProps) {
   );
 }
 
-function PluginLifecycleBody({ read, lang, t }: { read: InspectionRead; lang: string; t: Translate }) {
+function PluginLifecycleBody({
+  read,
+  lang,
+  t,
+}: {
+  read: InspectionRead;
+  lang: string;
+  t: Translate;
+}) {
   if (read.loading) {
     return (
-      <p data-testid="settings-plugins-lifecycle-loading" className="m-0 text-sm text-fg-muted">
+      <p
+        data-testid="settings-plugins-lifecycle-loading"
+        className="m-0 text-sm text-fg-muted"
+      >
         {t("settings.plugins_loading", "Reading plugins…")}
       </p>
     );
   }
   if (read.error !== null) {
     return (
-      <p data-testid="settings-plugins-lifecycle-error" role="alert" className="m-0 text-sm text-error">
-        {t("settings.plugins_error_load", "Could not read the plugin status")}: {read.error}
+      <p
+        data-testid="settings-plugins-lifecycle-error"
+        role="alert"
+        className="m-0 text-sm text-error"
+      >
+        {t("settings.plugins_error_load", "Could not read the plugin status")}:{" "}
+        {read.error}
       </p>
     );
   }
   if (!read.rows || read.rows.length === 0) {
     return (
-      <p data-testid="settings-plugins-lifecycle-empty" className="m-0 text-sm text-fg-muted">
+      <p
+        data-testid="settings-plugins-lifecycle-empty"
+        className="m-0 text-sm text-fg-muted"
+      >
         {t("settings.plugins_empty", "No plugins loaded.")}
       </p>
     );
@@ -234,7 +262,9 @@ function DesktopOnlyCard({ t }: { t: Translate }) {
     >
       <div className="flex items-start gap-2 rounded-app border border-border bg-card px-3 py-2 text-sm text-fg-secondary">
         <Monitor size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
-        <span>{t("feature.desktop_only", "Only available with the desktop app.")}</span>
+        <span>
+          {t("feature.desktop_only", "Only available with the desktop app.")}
+        </span>
       </div>
     </SettingsSection>
   );
@@ -244,7 +274,10 @@ function DesktopOnlyCard({ t }: { t: Translate }) {
 export default function PluginLifecycleSection() {
   const { t } = useI18n();
   return (
-    <Feature id={FEATURES.PLUGIN_LIFECYCLE} whenDisabled={<DesktopOnlyCard t={t} />}>
+    <Feature
+      id={FEATURES.PLUGIN_LIFECYCLE}
+      whenDisabled={<DesktopOnlyCard t={t} />}
+    >
       <PluginLifecycleList />
     </Feature>
   );

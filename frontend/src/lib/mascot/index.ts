@@ -4,15 +4,15 @@
  */
 
 export {
-    MASCOT_VARIANTS,
-    isVariantUnlocked,
-    mascotVariantById,
+  MASCOT_VARIANTS,
+  isVariantUnlocked,
+  mascotVariantById,
 } from "./mascot-variants";
-export type {MascotVariant} from "./mascot-variants";
+export type { MascotVariant } from "./mascot-variants";
 export {
-    MASCOT_VARIANT_CHANGE_EVENT,
-    MASCOT_VARIANT_PURCHASES,
-    addPurchasedMascotVariant,
-    readMascotVariantState,
-    setSelectedMascotVariant,
+  MASCOT_VARIANT_CHANGE_EVENT,
+  MASCOT_VARIANT_PURCHASES,
+  addPurchasedMascotVariant,
+  readMascotVariantState,
+  setSelectedMascotVariant,
 } from "./mascot-variant-store";

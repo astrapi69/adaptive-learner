@@ -14,36 +14,36 @@
 
 /** The option shape the renderer works with (engine `MultipleChoiceOption`). */
 export interface MultipleChoiceOptionLike {
-    text: string;
-    correct?: boolean;
+  text: string;
+  correct?: boolean;
 }
 
 /** Normalise an option text for set comparison (NFC + trim) - options are
  *  picked from a fixed list, but reviewed answers may round-trip through
  *  storage, so normalisation keeps the comparison robust. */
 function _norm(value: string): string {
-    return value.normalize("NFC").trim();
+  return value.normalize("NFC").trim();
 }
 
 /** Texts of every option marked correct, in authored order. */
 export function correctOptionTexts(
-    options: readonly MultipleChoiceOptionLike[],
+  options: readonly MultipleChoiceOptionLike[],
 ): string[] {
-    return options
-        .filter((option) => option.correct === true)
-        .map((option) => option.text);
+  return options
+    .filter((option) => option.correct === true)
+    .map((option) => option.text);
 }
 
 /** Exact-set verdict: the selected set equals the correct set. */
 function _exactSetCorrect(
-    selected: readonly string[],
-    correct: readonly string[],
+  selected: readonly string[],
+  correct: readonly string[],
 ): boolean {
-    const want = new Set(correct.map(_norm));
-    const got = new Set(selected.map(_norm));
-    if (want.size !== got.size) return false;
-    for (const value of want) if (!got.has(value)) return false;
-    return true;
+  const want = new Set(correct.map(_norm));
+  const got = new Set(selected.map(_norm));
+  if (want.size !== got.size) return false;
+  for (const value of want) if (!got.has(value)) return false;
+  return true;
 }
 
 /**
@@ -52,11 +52,11 @@ function _exactSetCorrect(
  * exact-set match over the correct options (no partial credit).
  */
 export function isMultipleChoiceCorrect(
-    selected: readonly string[],
-    options: readonly MultipleChoiceOptionLike[],
-    multiple: boolean,
+  selected: readonly string[],
+  options: readonly MultipleChoiceOptionLike[],
+  multiple: boolean,
 ): boolean {
-    const correct = correctOptionTexts(options);
-    if (multiple) return _exactSetCorrect(selected, correct);
-    return selected.length === 1 && _exactSetCorrect(selected, correct);
+  const correct = correctOptionTexts(options);
+  if (multiple) return _exactSetCorrect(selected, correct);
+  return selected.length === 1 && _exactSetCorrect(selected, correct);
 }

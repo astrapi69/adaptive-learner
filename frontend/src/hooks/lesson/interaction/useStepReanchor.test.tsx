@@ -41,13 +41,20 @@ beforeEach(() => {
       calls.push(`root.scrollTop=${value}`);
     },
   });
-  vi.stubGlobal("scrollTo", vi.fn(() => calls.push("window.scrollTo")));
+  vi.stubGlobal(
+    "scrollTo",
+    vi.fn(() => calls.push("window.scrollTo")),
+  );
   // #3752: the move must not wait for a frame. A frame that never comes
   // keeps a deferred scroll from ever running.
   vi.stubGlobal("requestAnimationFrame", (): number => 0);
   vi.stubGlobal(
     "matchMedia",
-    vi.fn(() => ({ matches: false, addEventListener() {}, removeEventListener() {} })),
+    vi.fn(() => ({
+      matches: false,
+      addEventListener() {},
+      removeEventListener() {},
+    })),
   );
   scrollSpy = vi.fn<(arg?: ScrollIntoViewOptions) => void>((opts) => {
     calls.push(`scrollIntoView:${opts?.behavior}`);
@@ -68,7 +75,10 @@ describe("useStepReanchor (#3126)", () => {
       "window.scrollTo",
       "scrollIntoView:auto",
     ]);
-    expect(scrollSpy).toHaveBeenCalledWith({ behavior: "auto", block: "start" });
+    expect(scrollSpy).toHaveBeenCalledWith({
+      behavior: "auto",
+      block: "start",
+    });
   });
 
   it("re-anchors on every step change, reset first each time", () => {
@@ -105,10 +115,17 @@ describe("useStepReanchor (#3126)", () => {
   it("scrolls without animation under prefers-reduced-motion", () => {
     vi.stubGlobal(
       "matchMedia",
-      vi.fn(() => ({ matches: true, addEventListener() {}, removeEventListener() {} })),
+      vi.fn(() => ({
+        matches: true,
+        addEventListener() {},
+        removeEventListener() {},
+      })),
     );
     render(<Harness />);
-    expect(scrollSpy).toHaveBeenCalledWith({ behavior: "auto", block: "start" });
+    expect(scrollSpy).toHaveBeenCalledWith({
+      behavior: "auto",
+      block: "start",
+    });
   });
 
   it("does nothing while disabled and re-anchors once enabled", () => {

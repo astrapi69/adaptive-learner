@@ -27,9 +27,18 @@ export interface AdaptiveTransparencyDisplayProps {
 
 /** Catalog key and en fallback per focus tag (shared with the dashboard's focus areas). */
 const TAG_I18N_KEYS: Record<ErrorTag, [string, string]> = {
-  article_gender: ["dashboard.focus_areas.tag.article_gender", "Article gender"],
-  spelling_accent: ["dashboard.focus_areas.tag.spelling_accent", "Spelling & accents"],
-  verb_conjugation: ["dashboard.focus_areas.tag.verb_conjugation", "Verb conjugation"],
+  article_gender: [
+    "dashboard.focus_areas.tag.article_gender",
+    "Article gender",
+  ],
+  spelling_accent: [
+    "dashboard.focus_areas.tag.spelling_accent",
+    "Spelling & accents",
+  ],
+  verb_conjugation: [
+    "dashboard.focus_areas.tag.verb_conjugation",
+    "Verb conjugation",
+  ],
   word_order: ["dashboard.focus_areas.tag.word_order", "Word order"],
 };
 
@@ -42,15 +51,21 @@ export default function AdaptiveTransparencyDisplay({
     transparency.tags.length > 0
       ? transparency.tags.map((tag) => t(...TAG_I18N_KEYS[tag])).join(", ")
       : t("adaptive.transparency.tag_none", "your weakest elements");
-  const errorsLine = t("adaptive.transparency.errors_line", "Based on {n} active error(s)").replace(
-    "{n}",
-    String(transparency.total_errors),
-  );
+  const errorsLine = t(
+    "adaptive.transparency.errors_line",
+    "Based on {n} active error(s)",
+  ).replace("{n}", String(transparency.total_errors));
   return (
-    <div className="lesson-description adaptive-transparency" data-testid="adaptive-transparency">
+    <div
+      className="lesson-description adaptive-transparency"
+      data-testid="adaptive-transparency"
+    >
       <p data-testid="adaptive-transparency-focus">
         <Sparkles size={14} aria-hidden="true" />
-        {t("adaptive.transparency.focus_prefix", "This lesson focuses on:")}{" "}
+        {t(
+          "adaptive.transparency.focus_prefix",
+          "This lesson focuses on:",
+        )}{" "}
         <strong>{tagText}</strong>
       </p>
       <p className="muted" data-testid="adaptive-transparency-errors">

@@ -28,7 +28,10 @@ interface TestFeatureProviderProps {
 /** Default context: API mode with a key — every feature is ``active``. */
 const DEFAULT_CONTEXT: FeatureContext = { mode: "api", hasAiKey: true };
 
-export function TestFeatureProvider({ children, context }: TestFeatureProviderProps) {
+export function TestFeatureProvider({
+  children,
+  context,
+}: TestFeatureProviderProps) {
   const merged: FeatureContext = { ...DEFAULT_CONTEXT, ...context };
   return (
     <FeatureProvider registry={featureRegistry} context={merged}>
@@ -67,5 +70,9 @@ export function DerivedFeatureProvider({ children }: { children: ReactNode }) {
  * render(<UserSetActions {...props} />, { wrapper: DexieFeatureWrapper });
  */
 export function DexieFeatureWrapper({ children }: { children: ReactNode }) {
-  return <TestFeatureProvider context={{ mode: "dexie", hasAiKey: true }}>{children}</TestFeatureProvider>;
+  return (
+    <TestFeatureProvider context={{ mode: "dexie", hasAiKey: true }}>
+      {children}
+    </TestFeatureProvider>
+  );
 }

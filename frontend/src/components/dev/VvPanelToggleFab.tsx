@@ -18,11 +18,11 @@
  * button (by its testid), so toggling never pollutes the tap protocol.
  */
 
-import {Ruler} from "lucide-react";
+import { Ruler } from "lucide-react";
 
-import {cn} from "@/lib/utils";
-import {useI18n} from "../../hooks/ui/useI18n";
-import {useNavPosition} from "../../hooks/settings/useNavPosition";
+import { cn } from "@/lib/utils";
+import { useI18n } from "../../hooks/ui/useI18n";
+import { useNavPosition } from "../../hooks/settings/useNavPosition";
 import {
   setVvPanelVisible,
   useViewportDiagnostic,
@@ -50,9 +50,9 @@ function positionClass(
 }
 
 export default function VvPanelToggleFab() {
-  const {t} = useI18n();
+  const { t } = useI18n();
   const probeOn = useViewportDiagnostic();
-  const {enabled, position} = useVvFab();
+  const { enabled, position } = useVvFab();
   const panelVisible = useVvPanelVisible();
   const navPosition = useNavPosition();
 

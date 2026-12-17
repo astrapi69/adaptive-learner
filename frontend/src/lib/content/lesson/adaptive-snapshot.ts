@@ -25,7 +25,10 @@
  */
 
 import type { ContentLesson, ContentLessonStep } from "../../../storage/types";
-import { slugify, validateGeneratedLesson } from "../analysis/analysis-to-lesson";
+import {
+  slugify,
+  validateGeneratedLesson,
+} from "../analysis/analysis-to-lesson";
 
 /**
  * Turn a live adaptive lesson into a self-contained, schema-valid

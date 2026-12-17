@@ -13,68 +13,68 @@ import { I18nProvider } from "../hooks/ui/useI18n";
 import { ConfirmProvider, useConfirm } from "./ConfirmContext";
 
 function Harness() {
-    const confirm = useConfirm();
-    const [result, setResult] = useState("pending");
-    return (
-        <button
-            type="button"
-            data-testid="trigger"
-            data-result={result}
-            onClick={async () => {
-                const ok = await confirm({
-                    message: "Delete this item?",
-                    confirmLabel: "Delete",
-                    variant: "danger",
-                });
-                setResult(String(ok));
-            }}
-        >
-            go
-        </button>
-    );
+  const confirm = useConfirm();
+  const [result, setResult] = useState("pending");
+  return (
+    <button
+      type="button"
+      data-testid="trigger"
+      data-result={result}
+      onClick={async () => {
+        const ok = await confirm({
+          message: "Delete this item?",
+          confirmLabel: "Delete",
+          variant: "danger",
+        });
+        setResult(String(ok));
+      }}
+    >
+      go
+    </button>
+  );
 }
 
 function renderHarness() {
-    return render(
-        <I18nProvider>
-            <ConfirmProvider>
-                <Harness />
-            </ConfirmProvider>
-        </I18nProvider>,
-    );
+  return render(
+    <I18nProvider>
+      <ConfirmProvider>
+        <Harness />
+      </ConfirmProvider>
+    </I18nProvider>,
+  );
 }
 
 describe("useConfirm", () => {
-    it("opens the modal with the given message and resolves true on confirm", async () => {
-        renderHarness();
-        fireEvent.click(screen.getByTestId("trigger"));
-        await waitFor(() =>
-            expect(screen.getByTestId("confirm-dialog")).toBeInTheDocument(),
-        );
-        expect(screen.getByText("Delete this item?")).toBeInTheDocument();
-        fireEvent.click(screen.getByTestId("confirm-dialog-confirm"));
-        await waitFor(() =>
-            expect(screen.getByTestId("trigger")).toHaveAttribute(
-                "data-result",
-                "true",
-            ),
-        );
-        // closes after resolving
-        expect(screen.queryByTestId("confirm-dialog")).toBeNull();
-    });
+  it("opens the modal with the given message and resolves true on confirm", async () => {
+    renderHarness();
+    fireEvent.click(screen.getByTestId("trigger"));
+    await waitFor(() =>
+      expect(screen.getByTestId("confirm-dialog")).toBeInTheDocument(),
+    );
+    expect(screen.getByText("Delete this item?")).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("confirm-dialog-confirm"));
+    await waitFor(() =>
+      expect(screen.getByTestId("trigger")).toHaveAttribute(
+        "data-result",
+        "true",
+      ),
+    );
+    // closes after resolving
+    expect(screen.queryByTestId("confirm-dialog")).toBeNull();
+  });
 
-    it("resolves false on cancel", async () => {
-        renderHarness();
-        fireEvent.click(screen.getByTestId("trigger"));
-        await waitFor(() =>
-            expect(screen.getByTestId("confirm-dialog")).toBeInTheDocument(),
-        );
-        fireEvent.click(screen.getByTestId("confirm-dialog-cancel"));
-        await waitFor(() =>
-            expect(screen.getByTestId("trigger")).toHaveAttribute(
-                "data-result",
-                "false",
-            ),
-        );
-    });
+  it("resolves false on cancel", async () => {
+    renderHarness();
+    fireEvent.click(screen.getByTestId("trigger"));
+    await waitFor(() =>
+      expect(screen.getByTestId("confirm-dialog")).toBeInTheDocument(),
+    );
+    fireEvent.click(screen.getByTestId("confirm-dialog-cancel"));
+    await waitFor(() =>
+      expect(screen.getByTestId("trigger")).toHaveAttribute(
+        "data-result",
+        "false",
+      ),
+    );
+  });
 });

@@ -17,9 +17,12 @@
  * through the #1569 probe.
  */
 
-import {useCallback, useEffect, useState} from "react";
+import { useCallback, useEffect, useState } from "react";
 
-import {appendVvLogEntry, vvDiagEnabled} from "../../../lib/diagnostics/vv-log";
+import {
+  appendVvLogEntry,
+  vvDiagEnabled,
+} from "../../../lib/diagnostics/vv-log";
 
 /** Below this width the header goes compact, regardless of keyboard state. */
 const COMPACT_BREAKPOINT_PX = 640;
@@ -44,7 +47,7 @@ export function useCompactHeader(): {
   measure: CompactHeaderMeasure;
 } {
   const [measure, setMeasure] = useState<CompactHeaderMeasure>(() => {
-    const {innerWidth, screen} = window;
+    const { innerWidth, screen } = window;
     const vvH = window.visualViewport?.height ?? screen.height;
     const keyboardOpen = vvH < screen.height * KEYBOARD_OPEN_FRACTION;
     const narrow = innerWidth < COMPACT_BREAKPOINT_PX;
@@ -54,12 +57,19 @@ export function useCompactHeader(): {
       screenHeight: screen.height,
       visualViewportHeight: vvH,
       isCompact,
-      reason: narrow && keyboardOpen ? "both" : narrow ? "narrow" : keyboardOpen ? "keyboard" : "none",
+      reason:
+        narrow && keyboardOpen
+          ? "both"
+          : narrow
+            ? "narrow"
+            : keyboardOpen
+              ? "keyboard"
+              : "none",
     };
   });
 
   const recompute = useCallback(() => {
-    const {innerWidth, screen} = window;
+    const { innerWidth, screen } = window;
     const vvH = window.visualViewport?.height ?? screen.height;
     const keyboardOpen = vvH < screen.height * KEYBOARD_OPEN_FRACTION;
     const narrow = innerWidth < COMPACT_BREAKPOINT_PX;
@@ -69,7 +79,14 @@ export function useCompactHeader(): {
       screenHeight: screen.height,
       visualViewportHeight: vvH,
       isCompact,
-      reason: narrow && keyboardOpen ? "both" : narrow ? "narrow" : keyboardOpen ? "keyboard" : "none",
+      reason:
+        narrow && keyboardOpen
+          ? "both"
+          : narrow
+            ? "narrow"
+            : keyboardOpen
+              ? "keyboard"
+              : "none",
     };
     setMeasure(next);
     if (vvDiagEnabled() && next.isCompact) {
@@ -96,5 +113,5 @@ export function useCompactHeader(): {
     };
   }, [recompute]);
 
-  return {isCompact: measure.isCompact, measure};
+  return { isCompact: measure.isCompact, measure };
 }

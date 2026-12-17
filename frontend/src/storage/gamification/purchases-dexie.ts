@@ -10,7 +10,10 @@
  */
 
 import { ApiError } from "../../api/client";
-import { XP_PURCHASE_KINDS, purchaseId } from "../../lib/gamification/purchase-id";
+import {
+  XP_PURCHASE_KINDS,
+  purchaseId,
+} from "../../lib/gamification/purchase-id";
 import { getDb, nowIso } from "../dexie/db";
 import type { XpPurchaseRow } from "../dexie/db";
 import type {
@@ -26,12 +29,19 @@ function validate(input: XpPurchaseInput): number {
   }
   const price = Math.round(input.cost);
   if (!Number.isFinite(price) || price < 0) {
-    throw new ApiError(400, `Purchase cost must not be negative, got ${input.cost}`);
+    throw new ApiError(
+      400,
+      `Purchase cost must not be negative, got ${input.cost}`,
+    );
   }
   return price;
 }
 
-async function deduct(userId: string, input: XpPurchaseInput, price: number): Promise<void> {
+async function deduct(
+  userId: string,
+  input: XpPurchaseInput,
+  price: number,
+): Promise<void> {
   const db = getDb();
   const xp = await db.userXp.where({ user_id: userId }).first();
   const balance = xp?.total_xp ?? 0;
@@ -88,7 +98,9 @@ export async function purchaseItemDexie(
 }
 
 /** Every recorded purchase of ``userId``, oldest first. */
-export async function listPurchasesDexie(userId: string): Promise<XpPurchaseRecord[]> {
+export async function listPurchasesDexie(
+  userId: string,
+): Promise<XpPurchaseRecord[]> {
   const rows = await getDb().xpPurchases.where({ user_id: userId }).toArray();
   return rows.sort((a, b) => a.purchased_at.localeCompare(b.purchased_at));
 }

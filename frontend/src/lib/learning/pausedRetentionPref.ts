@@ -8,39 +8,55 @@
  */
 
 export const RETENTION_PREF_KEY =
-    "adaptive-learner.paused_lessons_retention_days";
+  "adaptive-learner.paused_lessons_retention_days";
 
 export const DEFAULT_RETENTION_DAYS = 30;
 
 /** Ordered options shown in the Settings control. */
-export const RETENTION_OPTIONS: { days: number; labelKey: string; fallback: string }[] = [
-    {days: 7,  labelKey: "settings.paused_retention.7_days",  fallback: "7 days"},
-    {days: 14, labelKey: "settings.paused_retention.14_days", fallback: "14 days"},
-    {days: 30, labelKey: "settings.paused_retention.30_days", fallback: "30 days"},
-    {days: 60, labelKey: "settings.paused_retention.60_days", fallback: "60 days"},
-    {days: 0,  labelKey: "settings.paused_retention.never",   fallback: "Never"},
+export const RETENTION_OPTIONS: {
+  days: number;
+  labelKey: string;
+  fallback: string;
+}[] = [
+  { days: 7, labelKey: "settings.paused_retention.7_days", fallback: "7 days" },
+  {
+    days: 14,
+    labelKey: "settings.paused_retention.14_days",
+    fallback: "14 days",
+  },
+  {
+    days: 30,
+    labelKey: "settings.paused_retention.30_days",
+    fallback: "30 days",
+  },
+  {
+    days: 60,
+    labelKey: "settings.paused_retention.60_days",
+    fallback: "60 days",
+  },
+  { days: 0, labelKey: "settings.paused_retention.never", fallback: "Never" },
 ];
 
 /** The configured paused-lesson retention in days (``0`` = always
  *  show). Falls back to the default for a missing / negative /
  *  non-numeric value. */
 export function readRetentionDays(): number {
-    try {
-        const raw = localStorage.getItem(RETENTION_PREF_KEY);
-        if (raw === null) return DEFAULT_RETENTION_DAYS;
-        const parsed = parseInt(raw, 10);
-        return isNaN(parsed) || parsed < 0 ? DEFAULT_RETENTION_DAYS : parsed;
-    } catch {
-        return DEFAULT_RETENTION_DAYS;
-    }
+  try {
+    const raw = localStorage.getItem(RETENTION_PREF_KEY);
+    if (raw === null) return DEFAULT_RETENTION_DAYS;
+    const parsed = parseInt(raw, 10);
+    return isNaN(parsed) || parsed < 0 ? DEFAULT_RETENTION_DAYS : parsed;
+  } catch {
+    return DEFAULT_RETENTION_DAYS;
+  }
 }
 
 /** Persist the paused-lesson retention in days (best-effort; ignored
  *  when localStorage is unavailable). */
 export function writeRetentionDays(days: number): void {
-    try {
-        localStorage.setItem(RETENTION_PREF_KEY, String(days));
-    } catch {
-        /* localStorage unavailable */
-    }
+  try {
+    localStorage.setItem(RETENTION_PREF_KEY, String(days));
+  } catch {
+    /* localStorage unavailable */
+  }
 }

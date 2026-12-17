@@ -28,7 +28,10 @@ import FormHint from "../../../shared/forms/FormHint";
 import { SecretInput } from "../../../shared/forms/SecretInput";
 import { isValidGitHubTokenFormat } from "../../../lib/github/github-api";
 import { getStorage } from "../../../storage";
-import type { GitHubTokenStatus, GitHubVerifyKind } from "../../../storage/types";
+import type {
+  GitHubTokenStatus,
+  GitHubVerifyKind,
+} from "../../../storage/types";
 import { notify } from "../../../utils/notify";
 import { SettingsSection } from "../SettingsSection";
 
@@ -132,14 +135,17 @@ export default function GitHubIntegrationSection() {
 
   function testMessage(state: TestState): string {
     if (state.kind === "ok") {
-      return t("settings.github.test_success", "Connected as {username}").replace(
-        "{username}",
-        state.username ?? "?",
-      );
+      return t(
+        "settings.github.test_success",
+        "Connected as {username}",
+      ).replace("{username}", state.username ?? "?");
     }
     if (state.kind === "fail") {
       if (state.reason === "rate_limit")
-        return t("settings.github.test_rate_limit", "GitHub rate limit reached. Try again later.");
+        return t(
+          "settings.github.test_rate_limit",
+          "GitHub rate limit reached. Try again later.",
+        );
       if (state.reason === "network")
         return t("settings.github.test_network", "Could not reach GitHub.");
       if (state.reason === "no_token")
