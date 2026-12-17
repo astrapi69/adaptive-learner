@@ -44,6 +44,7 @@ import type {
 } from "../../storage/types";
 
 import type {ConcreteDirection} from "../exercises/direction";
+import {inheritedContextFields} from "../lesson/lesson-context";
 import {matchesExerciseIdentity} from "../srs/exercise-identity";
 import type {ExerciseCandidate} from "./exercise-pool";
 import type {ErrorAnalysis, PrioritizedElement} from "./types";
@@ -535,5 +536,8 @@ export function generateAdaptiveLesson(
         estimated_minutes: Math.max(1, Math.round(steps.length / 2)),
         cards: [],
         steps,
+        // #4139 - the domain and language pair of the set's cached lessons,
+        // for the matching labels and the speech language.
+        ...inheritedContextFields(opts.lessons.values()),
     };
 }

@@ -23,6 +23,7 @@ import type {
   RawAnswer,
 } from "../../../storage/types";
 import type {SetPosition} from "../../../lib/lesson/set-position";
+import type {LessonContext} from "../../../lib/lesson/lesson-context";
 
 /**
  * The load status every mode hook already reports: the identical union
@@ -135,6 +136,12 @@ export interface RunnerSource {
   /** Absent when the run cannot go back (Endless: no previous step exists). */
   goPrev?: () => void;
   recordStepAttempts: (attempts: readonly ElementAttempt[]) => Promise<void>;
+  /**
+   * #4139 - the run's domain and language pair, for the exercise renderers
+   * (matching column labels, speech language), as the lesson page passes
+   * its lesson's. Absent: the renderers use their neutral wording.
+   */
+  lessonContext?: LessonContext;
   /** Only the persisting lesson: the progress row for the reviewed-step lock. */
   progress?: LessonProgress | null;
   /**

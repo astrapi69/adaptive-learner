@@ -19,6 +19,12 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from "react";
 
 import {readLearnerState} from "../../../lib/learning/learnerState";
+import {
+    inheritedContextFields,
+    lessonContextOf,
+    NO_LESSON_CONTEXT,
+    type LessonContext,
+} from "../../../lib/lesson/lesson-context";
 import {isPlayableExerciseStep} from "../../../lib/lesson/lesson-step-state";
 import {
     buildEndlessPlan,
@@ -88,6 +94,8 @@ export interface UseEndlessLessonResult {
     recordStepAttempts: (
         attempts: readonly ElementAttempt[],
     ) => Promise<void>;
+    /** #4139 - the domain and language pair of the set's lessons. */
+    lessonContext: LessonContext;
 }
 
 /** The exercise id a step records under. */
@@ -105,6 +113,8 @@ export function useEndlessLesson(
     const [cards, setCards] = useState<ContentLessonCard[]>([]);
     const [stats, setStats] = useState<EndlessStats>(EMPTY_STATS);
     const [error, setError] = useState<string | null>(null);
+    const [lessonContext, setLessonContext] =
+        useState<LessonContext>(NO_LESSON_CONTEXT);
 
     const userId = useMemo(() => readLearnerState().userId, []);
 
@@ -206,6 +216,11 @@ export function useEndlessLesson(
                         .map((s) => exerciseIdOf(s) ?? ""),
                 );
                 learnedRef.current = new Set();
+                setLessonContext(
+                    lessonContextOf(
+                        inheritedContextFields(sources.map((s) => s.lesson)),
+                    ),
+                );
                 setCards(allCards);
                 setStats(EMPTY_STATS);
                 setStep(endlessStepAt(plan, 0, null, rngRef.current));
@@ -269,7 +284,16 @@ export function useEndlessLesson(
         [userId],
     );
 
-    return {status, step, cards, stats, error, advance, recordStepAttempts};
+    return {
+        status,
+        step,
+        cards,
+        stats,
+        error,
+        advance,
+        recordStepAttempts,
+        lessonContext,
+    };
 }
 
 /** Read the SRS inputs the plan needs: due exercise ids (priority order,

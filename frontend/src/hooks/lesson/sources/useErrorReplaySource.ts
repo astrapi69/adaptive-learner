@@ -39,13 +39,12 @@ import {readLearnerState} from "../../../lib/learning/learnerState";
 import {notifyReviewsChanged} from "../../../lib/review/reviewsChanged";
 import {getStorage} from "../../../storage";
 import type {
-    ContentLessonCard,
     ContentLessonExercise,
     ContentLessonStep,
     ElementAttempt,
 } from "../../../storage/types";
 import {useI18n} from "../../ui/useI18n";
-import type {RunMistakes} from "../../../lib/lesson/correction/correction-summary.types";
+import type {ErrorReplayPayload} from "../../../lib/lesson/error-replay";
 
 /** #2888 - a set flash round: seconds per exercise and where it leaves to. */
 interface FlashRound {
@@ -53,15 +52,12 @@ interface FlashRound {
     backTo: string;
 }
 
-/** The router state the correction block / flash-round card hands over. */
-export interface ReplayState {
-    exercises: ContentLessonExercise[];
-    cards: ContentLessonCard[];
-    lessonTitle: string;
+/** The router state the correction block / flash-round card hands over:
+ *  the replay payload (#4139: one definition, so a new field reaches every
+ *  producer) plus the flash-round settings. */
+export interface ReplayState extends ErrorReplayPayload {
     /** Present when this round is a set flash round (no source lesson file). */
     flashRound?: FlashRound;
-    /** #3575 - the source run's first pass, for the correction summary. */
-    firstPass?: RunMistakes;
 }
 
 interface UseErrorReplaySourceOptions {
@@ -187,6 +183,7 @@ export function useErrorReplaySource({
         goNext,
         goPrev,
         recordStepAttempts,
+        lessonContext: state?.lessonContext,
         onStepScored,
         flashRound,
         stepAnswered: step !== null && round.results[step.id] !== undefined,
