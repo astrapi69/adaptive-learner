@@ -106,9 +106,12 @@ export function LessonChrome({
 
         <LessonMascot large={isSummary} />
 
+        {/* #4109 — max-w-full: a shrink-0 item takes its max-content width,
+            which for the OPEN panel is the unwrapped mode row; capped at the
+            row's width the panel wraps its rows on a narrow phone. */}
         <LessonOptionsBar
           isSummary={isSummary}
-          className="shrink-0"
+          className="max-w-full shrink-0"
           userId={learnerUserId ?? ""}
           source={source}
           setId={setId}

@@ -263,11 +263,10 @@ async function openEsA1Lesson(page: Page): Promise<void> {
   await page.getByTestId("lesson-page").waitFor({ timeout: 15000 });
 }
 
-// #4109 - the collapsed Options button fits any phone; the OPEN panel takes
-// the max-content width of its unwrapped mode row, so the favorite star
-// runs past the right edge. The lesson test below measures the page with
-// the panel closed and never saw it. This pins today's behaviour; the fix
-// turns the assertion.
+// #4109 - the collapsed Options button fits any phone; the OPEN panel took
+// the max-content width of its unwrapped mode row, so the favorite star and
+// the reverse toggle ran past the right edge. The lesson test below measures
+// the page with the panel closed and never saw it.
 test.describe("No horizontal scroll — the open lesson Options panel", () => {
   for (const width of [320, 375]) {
     test(`the open Options panel fits a ${width}px phone`, async ({ page }) => {
@@ -279,9 +278,10 @@ test.describe("No horizontal scroll — the open lesson Options panel", () => {
       await page.getByTestId("lesson-options-toggle").click();
       await expect(page.getByTestId("lesson-options-body")).toBeVisible();
       await settleLayout(page);
-      const star = page.getByTestId("lesson-favorite-toggle");
-      await expect(star).toBeAttached();
-      await expect(star, `lesson-favorite-toggle @${width}px`).not.toBeInViewport({ ratio: 1 });
+      for (const id of ["lesson-favorite-toggle", "lesson-mode-reverse"]) {
+        await expect(page.getByTestId(id), `${id} @${width}px`).toBeInViewport({ ratio: 1 });
+      }
+      await assertNoOverflow(page, "the open lesson Options panel", width);
     });
   }
 });
