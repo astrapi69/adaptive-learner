@@ -1,10 +1,47 @@
-# Novedades (v1.61 – v2.18)
+# Novedades (v1.61 – v2.19)
 
 Una visión general orientada al usuario de las versiones desde
 v1.61.0. Las notas técnicas completas por versión están en
 [GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases).
 
 ---
+
+## v2.19.0 - Un plan diario, repaso con contexto
+
+- **Plan diario**: el panel puede planificar tu día. Actívalo en
+  Ajustes > Aprendizaje > Motivación y rutina. Reparte los repasos
+  pendientes y la siguiente lección de cada set empezado en tu tiempo
+  diario, muestra lo que ya no cabe, y «Empezar la unidad de hoy» abre el
+  siguiente punto. Un segundo ajuste decide qué parte del plan va a
+  material nuevo. Con el plan activado, las misiones del día lo siguen.
+- **Objetivo diario en minutos**: el objetivo diario cuenta minutos y se
+  muestra como un anillo de progreso.
+- **Repaso con contexto**: cada paso de repaso ofrece la teoría de la
+  lección de la que procede. En la sesión de repaso, la sesión aleatoria,
+  la práctica sin fin, la lección adaptativa y «Repetir errores», un
+  ejercicio de emparejar conserva las etiquetas de columna y la salida de
+  voz de su set en lugar de «Término / Traducción», y los ejemplos
+  aparecen como en la lección. Las áreas de enfoque y el informe de repaso
+  nombran cada elemento por su texto en lugar de un identificador interno.
+- **Cabecera compacta**: en el teléfono, o con el teclado abierto, las
+  lecciones muestran una cabecera compacta; su botón Opciones abre el título
+  y los detalles de la sesión. En un teléfono estrecho las opciones de la
+  lección quedan dentro de la pantalla. En Safari del iPhone la página ya
+  no queda medio desplazada tras escribir una respuesta y continuar.
+- **Copias de seguridad**: una copia guarda solo al estudiante actual. Al
+  restaurarla, el registro de diagnóstico y el interruptor de diagnóstico
+  del dispositivo que restaura no cambian, y la copia completa en
+  Ajustes > Datos > Exportación de datos contiene lo mismo que «Crear copia
+  de seguridad». El formato de copia sigue en 1.10.0.
+- **Lecciones y sets**: las lecciones con títulos en una escritura no
+  latina ya no acaban en el mismo set, y crear una lección ya no reemplaza
+  un set tuyo con el mismo nombre. Tus propias lecciones muestran «Tu
+  lección». Quitar un repositorio de contenido borra sus lecciones
+  descargadas, como dice la confirmación. Un enlace corto a un set recién
+  publicado lo abre ya en la primera visita.
+- **Escribir lecciones con una IA**: una nueva página de ayuda indica los
+  enlaces públicos que se dan a una IA de chat, ofrece un prompt para
+  copiar y muestra cómo comprobar el resultado.
 
 ## v2.18.0 - Restablecer según una copia de seguridad, un repaso más tranquilo
 

@@ -1,10 +1,49 @@
-# Quoi de neuf (v1.61 – v2.18)
+# Quoi de neuf (v1.61 – v2.19)
 
 Un aperçu orienté utilisateur des versions depuis la v1.61.0. Les
 notes techniques complètes par version se trouvent sous
 [GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases).
 
 ---
+
+## v2.19.0 - Un plan du jour, une révision avec contexte
+
+- **Plan du jour** : le tableau de bord peut planifier ta journée. Active-le
+  sous Paramètres > Apprentissage > Motivation et routine. Il répartit les
+  révisions dues et la leçon suivante de chaque set commencé sur ton temps
+  du jour, montre ce qui n'y tient plus, et « Commencer l'unité du jour »
+  ouvre l'élément suivant. Un second réglage décide quelle part du plan va
+  à la nouvelle matière. Quand le plan est activé, les missions du jour le
+  suivent.
+- **Objectif du jour en minutes** : l'objectif du jour compte des minutes
+  et s'affiche comme un anneau de progression.
+- **Révision avec contexte** : chaque étape de révision propose la théorie
+  de la leçon dont elle vient. Dans la session de révision, la session
+  aléatoire, l'entraînement sans fin, la leçon adaptative et « Revoir les
+  erreurs », un exercice d'association garde les intitulés de colonnes et
+  la sortie vocale de son set au lieu de « Terme / Traduction », et les
+  exemples apparaissent comme dans la leçon. Les points d'attention et le
+  rapport de révision nomment chaque élément par son texte au lieu d'un
+  identifiant interne.
+- **En-tête compact** : sur un téléphone, ou clavier ouvert, les leçons
+  affichent un en-tête compact ; son bouton Options ouvre le titre et les
+  détails de la session. Sur un téléphone étroit, les options de la leçon
+  restent dans l'écran. Dans Safari sur iPhone, la page ne reste plus à
+  moitié décalée après une réponse tapée et le passage à la suite.
+- **Sauvegardes** : une sauvegarde ne contient plus que l'apprenant actuel.
+  Une restauration laisse intacts le journal de diagnostic et l'interrupteur
+  de diagnostic de l'appareil qui restaure, et la sauvegarde complète sous
+  Paramètres > Données > Export de données contient la même chose que
+  « Créer une sauvegarde ». Le format de sauvegarde reste en 1.10.0.
+- **Leçons et sets** : les leçons dont le titre est dans une écriture non
+  latine ne finissent plus dans le même set, et créer une leçon ne remplace
+  plus un de tes sets portant le même nom. Tes propres leçons affichent
+  « Ta leçon ». Retirer un dépôt de contenu supprime ses leçons
+  téléchargées, comme le dit la confirmation. Un lien court vers un set
+  tout juste publié l'ouvre dès la première visite.
+- **Écrire des leçons avec une IA** : une nouvelle page d'aide donne les
+  liens publics à confier à une IA de chat, propose un prompt à copier et
+  montre comment vérifier le résultat.
 
 ## v2.18.0 - Rétablir une sauvegarde, une révision plus calme
 

@@ -1,4 +1,4 @@
-# Yenilikler (v1.61 – v2.18)
+# Yenilikler (v1.61 – v2.19)
 
 v1.61.0'dan bu yana çıkan sürümlere kullanıcı odaklı bir genel bakış.
 Sürüm başına eksiksiz, teknik notlar
@@ -6,6 +6,39 @@ Sürüm başına eksiksiz, teknik notlar
 altında bulunur.
 
 ---
+
+## v2.19.0 - Günlük plan, bağlamıyla tekrar
+
+- **Günlük plan**: Pano gününü planlayabilir. Ayarlar > Öğrenme >
+  Motivasyon ve rutin altında aç. Bekleyen tekrarları ve başladığın her
+  setin sıradaki dersini günlük süreye yerleştirir, sığmayanı gösterir ve
+  „Bugünün ünitesine başla" sıradaki öğeyi açar. İkinci bir ayar planın ne
+  kadarının yeni konuya ayrılacağını belirler. Plan açıkken günün
+  görevleri plana uyar.
+- **Dakika cinsinden günlük hedef**: Günlük hedef dakika sayar ve bir
+  ilerleme halkası olarak görünür.
+- **Bağlamıyla tekrar**: Her tekrar adımı, geldiği dersin teorisini sunar.
+  Tekrar oturumunda, karışık oturumda, sonsuz alıştırmada, uyarlanabilir
+  derste ve „Hataları tekrar et" içinde bir eşleştirme alıştırması,
+  „Terim / Çeviri" yerine setinin sütun başlıklarını ve sesli okumasını
+  korur; örnekler dersteki gibi görünür. Odak alanları ve tekrar raporu her
+  öğeyi iç kimliğiyle değil metniyle adlandırır.
+- **Kompakt başlık**: Telefonda ya da klavye açıkken dersler kompakt bir
+  başlık gösterir; Seçenekler düğmesi başlığı ve oturum ayrıntılarını
+  açar. Dar bir telefonda ders seçenekleri ekranın içinde kalır. iPhone'da
+  Safari'de bir cevap yazıp devam ettikten sonra sayfa yarı kaymış kalmaz.
+- **Yedekler**: Bir yedek yalnızca mevcut öğrenciyi kaydeder. Geri
+  yüklerken, geri yükleyen cihazın tanılama günlüğü ve tanılama anahtarı
+  değişmez; Ayarlar > Veri > Veri dışa aktarımı altındaki tam yedek,
+  „Yedek oluştur" ile aynı içeriği taşır. Yedek biçimi 1.10.0'da kalır.
+- **Dersler ve setler**: Latin dışı bir yazıyla başlıklandırılmış dersler
+  artık aynı sette toplanmaz ve bir ders oluşturmak aynı adlı kendi setini
+  artık değiştirmez. Kendi derslerin „Kendi dersin" gösterir. Bir içerik
+  deposunu kaldırmak, onayda yazdığı gibi indirilmiş derslerini siler.
+  Yeni yayımlanmış bir sete giden kısa bağlantı onu ilk ziyarette açar.
+- **Bir yapay zekâ ile ders yazmak**: Yeni bir yardım sayfası, bir sohbet
+  yapay zekâsına verilecek herkese açık bağlantıları listeler, kopyalanacak
+  bir istem sunar ve sonucun nasıl denetleneceğini gösterir.
 
 ## v2.18.0 - Yedeğe sıfırlama, daha sakin tekrar
 
