@@ -292,6 +292,46 @@ const FIXTURE_FILES: Record<string, string> = {
 };
 
 /**
+ * Answer every request to the official content repo and to
+ * raw.githubusercontent.com with an empty, fixed response: no recommended
+ * repos, no book domains, an empty set index, 404 for anything else. A shot
+ * then never depends on the live registry, and nothing loads late into a
+ * page the shot has already scrolled (#4106: the live recommended list,
+ * nine rows above the Data tab's backup cluster, pushed the deep-linked
+ * cluster out of the viewport after its scroll had settled).
+ *
+ * Register a fixture repo's own route AFTER this one: Playwright runs the
+ * most recently registered matching route first. Both routes are registered
+ * in the synchronous part of the call (``page.route`` adds its handler
+ * before its first ``await``), so a caller that does not await this, like
+ * ``mockUpdatableRepo``, still registers its own route after them.
+ *
+ * @example
+ * await routeEmptyOfficialContent(page);
+ * await page.goto("/settings?tab=data&section=backup");
+ */
+async function routeEmptyOfficialContent(page: Page): Promise<void> {
+    const emptyIndex = 'schema_version: "1.13"\nsets: []\n';
+    const emptyOfficial = (route: Route) => {
+        const url = route.request().url();
+        if (url.endsWith("/recommended-repos.json")) {
+            return route.fulfill({status: 200, body: '{"repos":[]}'});
+        }
+        if (url.endsWith("/books.yaml")) {
+            return route.fulfill({status: 200, body: "domains: {}\n"});
+        }
+        if (url.endsWith("/manifest.yaml")) {
+            return route.fulfill({status: 200, body: emptyIndex});
+        }
+        return route.fulfill({status: 404, body: ""});
+    };
+    await Promise.all([
+        page.route("**/raw.githubusercontent.com/**", emptyOfficial),
+        page.route("**/adaptive-learner-content/**", emptyOfficial),
+    ]);
+}
+
+/**
  * Serve ONE fixture lesson as a complete content repo through page.route,
  * exactly as ``e2e/dexie/exercise-explanation.spec.ts`` does, and silence
  * the official repo index so the content hub shows only the fixture set.
@@ -316,22 +356,7 @@ async function mockLessonRepo(page: Page, fixture: FixtureRepo): Promise<void> {
         "",
     ].join("\n");
     const setManifest = `metadata:\n  lessons:\n    - "${fixture.lessonFile}"\n`;
-    const emptyIndex = 'schema_version: "1.13"\nsets: []\n';
-    const emptyOfficial = (route: Route) => {
-        const url = route.request().url();
-        if (url.endsWith("/recommended-repos.json")) {
-            return route.fulfill({status: 200, body: '{"repos":[]}'});
-        }
-        if (url.endsWith("/books.yaml")) {
-            return route.fulfill({status: 200, body: "domains: {}\n"});
-        }
-        if (url.endsWith("/manifest.yaml")) {
-            return route.fulfill({status: 200, body: emptyIndex});
-        }
-        return route.fulfill({status: 404, body: ""});
-    };
-    await page.route("**/raw.githubusercontent.com/**", emptyOfficial);
-    await page.route("**/adaptive-learner-content/**", emptyOfficial);
+    await routeEmptyOfficialContent(page);
     await page.route(
         `**/raw.githubusercontent.com/${fixture.repo}/main/**`,
         (route) => {
@@ -1234,9 +1259,12 @@ async function gotoLearningSubNav(page: Page): Promise<boolean> {
     return true;
 }
 
-/** Open Settings → Data via the section deep link, backup area in view (#3122). */
+/** Open Settings → Data via the section deep link, backup area in view
+ *  (#3122). The official content is routed empty first: the sources cluster
+ *  above the backup cluster must not grow after the deep link has scrolled. */
 async function gotoDataSubNav(page: Page): Promise<boolean> {
     await seedLearner(page);
+    await routeEmptyOfficialContent(page);
     await page.goto("/settings?tab=data&section=backup");
     await expect(page.getByTestId("settings")).toBeVisible({timeout: 20_000});
     const chip = page.getByTestId("settings-subnav-backup");
@@ -1619,22 +1647,7 @@ function mockUpdatableRepo(page: Page): {bump: () => void} {
             "",
         ].join("\n");
     const setManifest = () => `metadata:\n  lessons:\n    - "${state.file}"\n`;
-    const emptyIndex = 'schema_version: "1.13"\nsets: []\n';
-    const emptyOfficial = (route: Route) => {
-        const url = route.request().url();
-        if (url.endsWith("/recommended-repos.json")) {
-            return route.fulfill({status: 200, body: '{"repos":[]}'});
-        }
-        if (url.endsWith("/books.yaml")) {
-            return route.fulfill({status: 200, body: "domains: {}\n"});
-        }
-        if (url.endsWith("/manifest.yaml")) {
-            return route.fulfill({status: 200, body: emptyIndex});
-        }
-        return route.fulfill({status: 404, body: ""});
-    };
-    void page.route("**/raw.githubusercontent.com/**", emptyOfficial);
-    void page.route("**/adaptive-learner-content/**", emptyOfficial);
+    void routeEmptyOfficialContent(page);
     void page.route(`**/raw.githubusercontent.com/${UPDATE_REPO}/main/**`, (route) => {
         const url = route.request().url();
         if (url.endsWith("/main/manifest.yaml")) {
