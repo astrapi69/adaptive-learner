@@ -14,6 +14,8 @@ import importlib.util
 import sys
 from pathlib import Path
 
+import pytest
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = REPO_ROOT / "scripts" / "release_outdated.py"
 _spec = importlib.util.spec_from_file_location("release_outdated", SCRIPT)
@@ -110,6 +112,75 @@ def test_poetry_notices_and_backend_plugin_lines_are_dropped() -> None:
     assert release_outdated.outdated_lines(out.splitlines()[0], drop_plugins=False) == (
         "(nothing outdated)"
     )
+
+
+def test_package_lines_without_versions_are_not_checked() -> None:
+    # #3874 - without a terminal poetry fits its table to a narrow width and
+    # drops the version columns; names alone are no report.
+    out = release_outdated.outdated_lines("alembic\nanthropic\n", drop_plugins=False)
+    assert out.startswith("(could not check: 2 package line(s) without a current and latest")
+    assert out.endswith("\nalembic\nanthropic")
+
+
+@pytest.mark.parametrize(
+    ("out", "expected"),
+    [
+        pytest.param(
+            "alembic 1.20.0 1.20.1 A database migration tool",
+            "alembic 1.20.0 1.20.1 A database migration tool",
+            id="full-row",
+        ),
+        pytest.param(
+            "httpx (!) 0.27.0 0.28.1 The next generation HTTP client.",
+            "httpx (!) 0.27.0 0.28.1 The next generation HTTP client.",
+            id="not-installed-mark",
+        ),
+        pytest.param("(nothing outdated)", "(nothing outdated)", id="run-mark"),
+        pytest.param(
+            "(could not check: exit 1)\nPoetry could not find a pyproject.toml file",
+            "(could not check: exit 1)\nPoetry could not find a pyproject.toml file",
+            id="failed-check-keeps-its-text",
+        ),
+    ],
+)
+def test_versioned_rows_and_marks_pass_unchanged(out: str, expected: str) -> None:
+    assert release_outdated.outdated_lines(out, drop_plugins=False) == expected
+
+
+def test_one_cut_row_marks_the_whole_surface() -> None:
+    out = release_outdated.outdated_lines(
+        "alembic 1.20.0 1.20.1 A database migration tool\nanthropic 0.122.0\n",
+        drop_plugins=False,
+    )
+    assert out.startswith("(could not check: 1 package line(s)")
+
+
+def test_run_hands_its_environment_to_the_command(tmp_path: Path) -> None:
+    out = release_outdated._run(
+        [sys.executable, "-c", "import os; print(os.environ['COLUMNS'])"],
+        tmp_path,
+        env=release_outdated.poetry_env(),
+    )
+    assert out == release_outdated.POETRY_COLUMNS
+
+
+def test_the_poetry_call_gets_a_wide_terminal(tmp_path: Path, monkeypatch) -> None:
+    # #3874 - a wide COLUMNS keeps poetry's version columns when captured.
+    calls: list[dict] = []
+
+    def fake_run(cmd: list[str], cwd: Path, **kwargs: object) -> str:
+        calls.append({"cmd": cmd, **kwargs})
+        return "(nothing outdated)"
+
+    monkeypatch.setattr(
+        release_outdated,
+        "package_surfaces",
+        lambda root: {"poetry": [tmp_path / "backend"], "bun": []},
+    )
+    monkeypatch.setattr(release_outdated, "_run", fake_run)
+    release_outdated._report_packages(tmp_path)
+    assert calls[0]["cmd"][:2] == ["poetry", "show"]
+    assert int(calls[0]["env"]["COLUMNS"]) >= 200
 
 
 def test_a_failing_check_is_marked_as_not_checked(tmp_path: Path) -> None:
