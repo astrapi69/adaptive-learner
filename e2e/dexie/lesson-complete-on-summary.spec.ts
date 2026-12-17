@@ -188,7 +188,11 @@ test.describe("Reaching the summary completes the lesson (#3792)", () => {
         await page.getByTestId("lesson-summary-next").click();
         await expect(page).not.toHaveURL(new RegExp(`${LESSON.replace(".", "\\.")}$`), {timeout: 15_000});
         await expect(page.getByTestId("lesson-page")).toBeVisible({timeout: 20_000});
-        const afterNext = await readState(page);
+        // #4113 - the lesson XP lands after the completion row, so a single
+        // read right after the next lesson opened could still see the old
+        // total (100 against 100, then 162 on the retry). Wait for the XP to
+        // settle; a grant that never comes still fails after the helper's cap.
+        const {state: afterNext, xpTimeline} = await settledState(page);
 
         await page.goto(`/content/set/${SET_ID}`);
         await expect(page.getByTestId("set-deep-link-found")).toBeVisible({timeout: 20_000});
@@ -204,7 +208,7 @@ test.describe("Reaching the summary completes the lesson (#3792)", () => {
 
         console.log(
             "[#3792] measured:",
-            JSON.stringify({before, atSummary, afterNext, doneInSetView, consoleErrors}),
+            JSON.stringify({before, atSummary, afterNext, xpTimeline, doneInSetView, consoleErrors}),
         );
 
         expect(afterNext.row?.status, "the finished lesson is completed").toBe("completed");
