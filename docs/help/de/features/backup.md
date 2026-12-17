@@ -118,6 +118,16 @@ Werte, die nur in diesem Browser liegen, etwa Anzeige-Einstellungen, werden
 wie beim Zusammenführen eingespielt: Was das Backup enthält, ersetzt deinen
 Wert, was es nicht enthält, bleibt.
 
+Eine Einstellung, die du nach dem Backup geändert hast, kehrt auf den Wert
+des Backups zurück: Das Zurückspielen holt den gesicherten Stand zurück.
+Zwei Dinge werden nie überschrieben: das Profil, mit dem dieses Gerät
+angemeldet ist, sowie das eigene Diagnose-Protokoll und der Diagnose-Schalter
+des Geräts. Ein Backup trägt das Diagnose-Protokoll mit, damit es aus der
+Datei gelesen werden kann, aber das Zurückspielen lässt das Protokoll des
+wiederherstellenden Geräts unberührt. Das Ein-Klick-Vollbackup unter
+**Einstellungen → Daten → Datenexport** enthält dasselbe wie das Backup unter
+**Backup erstellen**.
+
 ---
 
 ## Cross-Identity-Import

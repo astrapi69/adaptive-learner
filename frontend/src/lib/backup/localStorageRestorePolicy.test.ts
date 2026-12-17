@@ -52,13 +52,15 @@ describe("diagnostics: carried in the backup, never restored", () => {
         expect(captureLocalStorageSnapshot()).toMatchObject(DIAG);
     });
 
-    it("today overwrites the restoring device's log and switch (pinned, #3789 turns it)", async () => {
+    it("keeps the restoring device's own log and switch", async () => {
         localStorage.setItem(P + "vv_diag", "0");
         localStorage.setItem(P + "vv_diag_log", '[{"kind":"own"}]');
-        await restoreLocalStorageSnapshot({...DIAG, [P + "theme"]: "ocean"});
-        expect(localStorage.getItem(P + "vv_diag")).toBe("1");
-        expect(localStorage.getItem(P + "vv_diag_log")).toBe(DIAG[P + "vv_diag_log"]);
+        const applied = await restoreLocalStorageSnapshot({...DIAG, [P + "theme"]: "ocean"});
+        expect(localStorage.getItem(P + "vv_diag")).toBe("0");
+        expect(localStorage.getItem(P + "vv_diag_log")).toBe('[{"kind":"own"}]');
+        expect(localStorage.getItem(P + "vv_diag_panel")).toBeNull();
         expect(localStorage.getItem(P + "theme")).toBe("ocean");
+        expect(applied).toBe(1);
     });
 });
 

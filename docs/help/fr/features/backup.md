@@ -122,6 +122,16 @@ Les valeurs conservées uniquement dans ce navigateur, comme les réglages
 d'affichage, sont appliquées comme lors d'une fusion : ce que contient la
 sauvegarde remplace les tiennes, ce qu'elle ne contient pas reste.
 
+Un réglage modifié après la sauvegarde revient à la valeur de la sauvegarde :
+la restauration ramène l'état enregistré. Deux choses ne sont jamais
+écrasées : le profil avec lequel cet appareil est connecté, et le journal de
+diagnostic propre à l'appareil avec son interrupteur. Une sauvegarde contient
+le journal de diagnostic pour qu'on puisse le lire dans le fichier, mais la
+restauration laisse intact le journal de l'appareil qui restaure. La
+sauvegarde complète en un clic sous **Réglages → Données → Export de
+données** contient la même chose que la sauvegarde de **Créer une
+sauvegarde**.
+
 ---
 
 ## Import inter-identités
