@@ -285,7 +285,7 @@ Modo de jogo, feedback, missões diárias e lembretes.
   mistura de dificuldade e um baralhar das missões de hoje.
 - **Lembretes** - a hora do lembrete e os dias em que se aplica.
 - **Gamificação** - notificações de XP / emblemas, modo de fim de semana,
-  a meta diária de sessões e *Redefinir progresso*; o último cartão, ver
+  a meta de aprendizagem diária, o plano diário e *Redefinir progresso*; o último cartão, ver
   abaixo.
 
 O cartão do modo de jogo mostra o interruptor principal, os sons do modo de
@@ -309,9 +309,13 @@ Conteúdo** estão no separador **Geral** em *Aparência*.
 Alternâncias para notificações de XP / emblemas / subida de
 nível (desligado silencia as notificações toast mas o sistema
 continua a registar o estado), **Modo fim de semana** (ignorar
-lacunas de Sáb/Dom no mapa de calor de sequência), **Meta diária de
-sessões** (1..10) e **Redefinir progresso** (confirmação dupla; apaga
-linhas de `user_xp` + `user_badges` + `user_streaks`).
+lacunas de Sáb/Dom no mapa de calor de sequência), a **Meta de
+aprendizagem diária** em minutos (de 5 a 600, 30 por omissão; um anel
+mostra o progresso de hoje), o **Plano diário** no painel (desligado por
+omissão; distribui lições e revisões dentro da meta, com a parte de
+material novo automática ou de 25, 50 ou 75 por cento) e **Redefinir
+progresso** (confirmação dupla; apaga linhas de `user_xp` + `user_badges`
++ `user_streaks`).
 
 ## Fornecedor de IA + seletor de modelo
 

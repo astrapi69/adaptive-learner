@@ -50,7 +50,7 @@
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0282 | Einstellungen > Lernen > „Motivation und Routine" | Die Karte „Gamification" (XP-Benachrichtigungen, Abzeichen-Benachrichtigungen, „Alle Abzeichen anzeigen", Wochenend-Modus, Tägliches Sessions-Ziel, „Fortschritt zurücksetzen") ist die LETZTE Karte des Tabs, direkt hinter „Erinnerungen", optisch abgesetzt durch eine dickere Trennlinie mit Abstand darüber | | |
+| TC-0282 | Einstellungen > Lernen > „Motivation und Routine" | Die Karte „Gamification" (XP-Benachrichtigungen, Abzeichen-Benachrichtigungen, „Alle Abzeichen anzeigen", Wochenend-Modus, „Tägliches Lernziel" mit seinem Fortschrittsring, „Tagesplan auf dem Dashboard" und „Neuer Stoff im Plan", „Fortschritt zurücksetzen") ist die LETZTE Karte des Tabs, direkt hinter „Erinnerungen", optisch abgesetzt durch eine dickere Trennlinie mit Abstand darüber | | |
 | TC-0283 | Einstellungen > Plugins | Die Karte „Installierte Plugins" (#3055) und darunter die Karte „Lern-Repository"; keine Gamification-Karte mehr | | |
 | TC-0284 | Bereichsleiste, Chip „Motivation und Routine" | Der Sprung landet auf der Bereichs-Überschrift, die Gamification-Karte gehört zum Bereich (unter derselben Überschrift) | | |
 | TC-0285 | „Alle Abzeichen anzeigen" öffnet weiterhin die Abzeichen-Galerie | „Fortschritt zurücksetzen" fragt weiterhin zweimal nach; der Wochenend-Modus speichert (Reload) - in beiden Speicher-Modi | | |
