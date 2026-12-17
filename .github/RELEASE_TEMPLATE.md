@@ -11,8 +11,8 @@
 
 AdaptiveLearner runs in Docker. You need Docker Desktop installed and running before starting the launcher.
 
-- [Docker installation guide (English)](https://github.com/astrapi69/adaptive_learner/blob/main/docs/help/en/install/docker-desktop.md) - includes a "Is Docker safe to install?" section
-- [Docker-Installationsanleitung (Deutsch)](https://github.com/astrapi69/adaptive_learner/blob/main/docs/help/de/install/docker-desktop.md) - mit Abschnitt "Ist Docker sicher zu installieren?"
+- [Docker installation guide (English)](https://github.com/astrapi69/adaptive-learner/blob/main/docs/help/en/install/docker-desktop.md) - includes a "Is Docker safe to install?" section
+- [Docker-Installationsanleitung (Deutsch)](https://github.com/astrapi69/adaptive-learner/blob/main/docs/help/de/install/docker-desktop.md) - mit Abschnitt "Ist Docker sicher zu installieren?"
 
 The launcher detects Docker, downloads the ready-built AdaptiveLearner image from GitHub's registry (about 110-120 MB compressed, roughly 500 MB on disk - nothing is built on your machine), and opens the app in your browser. Later starts are fast and work offline.
 
@@ -48,7 +48,7 @@ program is not notarized by Apple (that needs a paid developer account).
 Dismiss with **Done**, then open **System Settings > Privacy & Security**,
 scroll down and click **Open Anyway**. Windows shows a SmartScreen notice
 with a "More info" > "Run anyway" path. Full walkthrough per platform:
-[installation overview](https://github.com/astrapi69/adaptive_learner/blob/main/docs/help/en/installation.md).
+[launcher guide](https://github.com/astrapi69/adaptive-learner/blob/main/docs/help/en/install/launcher.md).
 
 Verify the checksum first. When the system cannot tell you where a file
 came from, a matching checksum is the check you can still make yourself.
