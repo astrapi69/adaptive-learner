@@ -516,17 +516,15 @@ jobs:
         working-directory: frontend
         run: bun run check:circular
 
-      # Prettier (#254). Declared OFF in .claude/rules/checks.yaml
-      # (prettier-ci-check): it only lists unformatted files in the log.
-      # Most of src/ fails: it was never formatted and mixes 2- and 4-space.
-      # The style is decided (Prettier defaults, 2026-09-25, #3270) and
-      # .prettierrc states it; only the one-time reformat remains, and that
-      # PR makes this step blocking. Nothing here turns it on by itself.
-      - name: Prettier check (non-blocking)
+      # Prettier (#254, blocking since the #3270 reformat): src/ follows the
+      # Prettier defaults that .prettierrc states (owner decision 2026-09-25).
+      # Without the gate the 2-/4-space mix comes back: about 30 % of new
+      # files were still created 4-space before the reformat. A red step is
+      # fixed with `bun run format` in frontend/.
+      - name: Prettier check
         if: (github.event_name != 'pull_request' || needs.changes.outputs.frontend == 'true') && needs.changes.outputs.i18n_only != 'true'
         working-directory: frontend
         run: bun run format:check
-        continue-on-error: true
 
       # Stylelint (#257). Focused config: color-no-invalid-hex is a hard
       # error (clean baseline blocks new invalid hex); no-duplicate-selectors
