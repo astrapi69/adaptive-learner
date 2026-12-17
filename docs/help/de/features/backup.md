@@ -125,7 +125,7 @@ angemeldet ist, sowie das eigene Diagnose-Protokoll und der Diagnose-Schalter
 des Geräts. Ein Backup trägt das Diagnose-Protokoll mit, damit es aus der
 Datei gelesen werden kann, aber das Zurückspielen lässt das Protokoll des
 wiederherstellenden Geräts unberührt. Das Ein-Klick-Vollbackup unter
-**Einstellungen → Daten → Datenexport** enthält dasselbe wie das Backup unter
+**Einstellungen → Daten → Daten-Export** enthält dasselbe wie das Backup unter
 **Backup erstellen**.
 
 ---

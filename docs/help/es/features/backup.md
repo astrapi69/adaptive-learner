@@ -125,7 +125,7 @@ diagnóstico propio del dispositivo junto con su interruptor. Una copia incluye
 el registro de diagnóstico para poder leerlo desde el archivo, pero al
 restaurar no se toca el registro del dispositivo que restaura. La copia
 completa de un clic en **Ajustes → Datos → Exportación de datos** contiene lo
-mismo que la copia de **Crear copia**.
+mismo que la copia de **Crear copia de seguridad**.
 
 ---
 

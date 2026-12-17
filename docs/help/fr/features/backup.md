@@ -128,7 +128,7 @@ la restauration ramène l'état enregistré. Deux choses ne sont jamais
 diagnostic propre à l'appareil avec son interrupteur. Une sauvegarde contient
 le journal de diagnostic pour qu'on puisse le lire dans le fichier, mais la
 restauration laisse intact le journal de l'appareil qui restaure. La
-sauvegarde complète en un clic sous **Réglages → Données → Export de
+sauvegarde complète en un clic sous **Paramètres → Données → Export de
 données** contient la même chose que la sauvegarde de **Créer une
 sauvegarde**.
 

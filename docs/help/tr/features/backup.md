@@ -116,8 +116,8 @@ Yedekten sonra değiştirdiğin bir ayar yedekteki değere döner: geri yükleme
 kaydedilen durumu geri getirir. İki şey asla üzerine yazılmaz: bu cihazın
 oturum açtığı profil ile cihazın kendi tanılama günlüğü ve tanılama anahtarı.
 Yedek, dosyadan okunabilsin diye tanılama günlüğünü de taşır, ancak geri
-yükleme, geri yükleyen cihazın günlüğüne dokunmaz. **Ayarlar → Veriler → Veri
-dışa aktarma** altındaki tek tıkla tam yedek, **Yedek oluştur** altındaki
+yükleme, geri yükleyen cihazın günlüğüne dokunmaz. **Ayarlar → Veri → Veri
+dışa aktarımı** altındaki tek tıkla tam yedek, **Yedek oluştur** altındaki
 yedekle aynı içeriği taşır.
 
 ---
