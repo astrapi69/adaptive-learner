@@ -37,22 +37,16 @@ issues:
   adaptive-learner#3927:
     summary: "pattern drill: a cloze with worked examples, answered by typing or word tiles"
     waits: issue
-    detail: "Needs the inline examples in every lesson runner (#3926) and the engine's tiles mode (engine#283); the pilot condition stays in the issue."
+    detail: "The inline examples are in every lesson runner since #3926 closed (2026-12-17); still needs the engine's tiles mode (engine#283); the pilot condition stays in the issue."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3927
-    checked: 2026-10-31
-    blocked_by: [adaptive-learner#3926, learn-content-engine#283]
+    checked: 2026-12-17
+    blocked_by: [learn-content-engine#283]
   learn-content-engine#283:
     summary: "cloze_mode tiles: blanks filled from a word bank"
     waits: nothing
     detail: "Built in learn-content-engine#288 (open): cloze_mode tiles, schema 1.21, rules E-CLOZE-TILES-DISJOINT and W-CLOZE-TILES-NO-DISTRACTORS; the author picks the form through cloze_mode."
     evidence: https://github.com/astrapi69/learn-content-engine/pull/288
     checked: 2026-12-15
-  adaptive-learner#3922:
-    summary: "a change under scripts/ runs the tests of every script"
-    waits: nothing
-    detail: "The issue names the fix (select by changed file, imports counted, fail closed) and two probes."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3922
-    checked: 2026-10-31
   adaptive-learner#3876:
     summary: "data-model help gets an area map as overview"
     waits: nothing
@@ -65,18 +59,12 @@ issues:
     detail: "The acceptance asks for a viewer that shows every diagram whole."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3875
     checked: 2026-10-29
-  adaptive-learner#3874:
-    summary: "release_outdated prints poetry surfaces without versions off a terminal"
-    waits: nothing
-    detail: "A tooling bug with a measured cause."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3874
-    checked: 2026-10-29
   adaptive-learner#3873:
     summary: "lesson-complete-on-summary spec counts done marks before the list loads"
-    waits: nothing
-    detail: "Second occurrence on 2026-11-01; the fix (let the assertion wait) is still the one in the issue."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3873
-    checked: 2026-11-27
+    waits: decision
+    detail: "The fix landed under the duplicate #4035 (PR #4033, closing keyword on #4035 only); the doneInSetView assertion held in three dexie-smoke runs of 2026-12-17. Close as a duplicate of #4035 by hand: AG-069 leaves that to the owner."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3873#issuecomment-7797263804
+    checked: 2026-12-17
 
   adaptive-learner#3853:
     summary: "maximum lesson length rule with a justified exception, in the engine"
@@ -100,10 +88,10 @@ issues:
     checked: 2026-11-27
   adaptive-learner#3795:
     summary: "catalog keys without a consumer, nightly report"
-    waits: nothing
-    detail: "One key older than 14 days to check by hand."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3795
-    checked: 2026-10-29
+    waits: external
+    detail: "The three keys of the last report were checked by hand and removed (#4128), their dead preference (#4129) and help text (#4130) with them; the nightly run closes the issue when it finds nothing."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4128
+    checked: 2026-12-17
   adaptive-learner#3789:
     summary: "localStorage snapshot overwrites every key on restore"
     waits: nothing
@@ -131,10 +119,10 @@ issues:
     checked: 2026-10-29
   adaptive-learner#3777:
     summary: "two Radix lines in the frontend lock"
-    waits: nothing
-    detail: "An existing duplicate with a known fix, split out of #3776."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3776#issuecomment-6210646433
-    checked: 2026-10-29
+    waits: external
+    detail: "radix-ui 1.8.4 (2026-12-07) pins exactly the app's Radix line; by the two-week rule the lock refresh is possible from 2026-12-21."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3777#issuecomment-7801876191
+    checked: 2026-12-17
   adaptive-learner#3776:
     summary: "no gate reports a package installed twice"
     waits: nothing
@@ -301,18 +289,6 @@ issues:
     detail: "Point 2 waited for learn-content-engine#254, which is closed, so the cloze conversion can be rebuilt without retirement."
     evidence: https://github.com/astrapi69/adaptive-learner-content/issues/222#issuecomment-6098055490
     checked: 2026-10-29
-  adaptive-learner#4003:
-    summary: "STATUS.md renders the open PR count, which changes without issue movement"
-    waits: nothing
-    detail: "Owner direction: stop rendering the count, the check stays strict; keeping it with a timestamp is the open fallback in the issue."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4003
-    checked: 2026-11-28
-  adaptive-learner#4004:
-    summary: "the findings annotations stop at 10 per step without saying so"
-    waits: nothing
-    detail: "The fix (one total line with a pointer to the report issue before the findings) is written in the issue."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4004
-    checked: 2026-11-28
   adaptive-learner#4034:
     summary: "the release gate is the only run where two Playwright suites share a container"
     waits: nothing
