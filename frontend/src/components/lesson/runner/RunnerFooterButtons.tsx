@@ -9,7 +9,14 @@
  * <PrevButton testId="review-prev" disabled={index === 0} onClick={goPrev} />
  */
 
-import { Check, ChevronLeft, ChevronRight, Pause, Play, Square } from "lucide-react";
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Pause,
+  Play,
+  Square,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { useI18n } from "../../../hooks/ui/useI18n";
@@ -134,7 +141,9 @@ export function PrevButton({ testId, disabled, onClick }: PrevButtonProps) {
       title={t("lesson.action.prev", "Previous")}
     >
       <ChevronLeft size={20} aria-hidden="true" />
-      <span className="hidden md:inline">{t("lesson.action.prev", "Previous")}</span>
+      <span className="hidden md:inline">
+        {t("lesson.action.prev", "Previous")}
+      </span>
     </Button>
   );
 }
@@ -146,7 +155,12 @@ interface CheckButtonProps {
   onCheck: () => void;
 }
 
-export function CheckButton({ testId, className, answerable, onCheck }: CheckButtonProps) {
+export function CheckButton({
+  testId,
+  className,
+  answerable,
+  onCheck,
+}: CheckButtonProps) {
   const { t } = useI18n();
   return (
     <Button
@@ -191,11 +205,15 @@ export function NextButton({
       onClick={onClick}
       disabled={gated}
       title={
-        gated ? t("lesson.button.check_disabled_hint", "Answer the exercise first") : undefined
+        gated
+          ? t("lesson.button.check_disabled_hint", "Answer the exercise first")
+          : undefined
       }
       data-testid={testId}
     >
-      {isLastStep ? t("lesson.action.finish", "Finish lesson") : t("lesson.button.next", "Next")}
+      {isLastStep
+        ? t("lesson.action.finish", "Finish lesson")
+        : t("lesson.button.next", "Next")}
       <ChevronRight size={20} aria-hidden="true" />
     </Button>
   );

@@ -16,14 +16,14 @@
  */
 
 import type {
-    ContentLesson,
-    ContentLessonCard,
-    ContentLessonExercise,
-    ElementError,
-    LessonProgress,
+  ContentLesson,
+  ContentLessonCard,
+  ContentLessonExercise,
+  ElementError,
+  LessonProgress,
 } from "../../storage/types";
-import {matchesExerciseIdentity} from "../srs/exercise-identity";
-import type {RunMistakes} from "./correction/correction-summary.types";
+import { matchesExerciseIdentity } from "../srs/exercise-identity";
+import type { RunMistakes } from "./correction/correction-summary.types";
 
 /** The fewest pairs a trimmed replay matching keeps, so it stays a puzzle.
  *  A playability floor of the replay, not a content rule: authoring
@@ -36,42 +36,42 @@ const REPLAY_MIN_MATCHING_PAIRS = 2;
  *  replay lib) so every consumer — the summary's mistakes section and
  *  the replay page — shares one definition. */
 export interface ErrorReplayPayload {
-    exercises: ContentLessonExercise[];
-    cards: ContentLessonCard[];
-    lessonTitle: string;
-    /** #3575 - the source run's first pass, so the replay's end can show
-     *  the same correction summary as the lesson summary. Absent for a
-     *  set flash round (no single source run). */
-    firstPass?: RunMistakes;
+  exercises: ContentLessonExercise[];
+  cards: ContentLessonCard[];
+  lessonTitle: string;
+  /** #3575 - the source run's first pass, so the replay's end can show
+   *  the same correction summary as the lesson summary. Absent for a
+   *  set flash round (no single source run). */
+  firstPass?: RunMistakes;
 }
 
 /** The failed exercises of a lesson run, in lesson order. Empty when
  *  there's no progress, the lesson was perfect, or only theory steps
  *  were touched. */
 export function collectFailedExercises(
-    lesson: ContentLesson,
-    progress: LessonProgress | null,
+  lesson: ContentLesson,
+  progress: LessonProgress | null,
 ): ContentLessonExercise[] {
-    if (!progress) return [];
-    const failed: ContentLessonExercise[] = [];
-    for (const step of lesson.steps) {
-        if (step.type !== "exercise" || !step.exercise) continue;
-        const result = progress.step_results[step.id];
-        // Only steps that were attempted AND scored below full.
-        if (result && result.total > 0 && result.correct < result.total) {
-            failed.push(step.exercise);
-        }
+  if (!progress) return [];
+  const failed: ContentLessonExercise[] = [];
+  for (const step of lesson.steps) {
+    if (step.type !== "exercise" || !step.exercise) continue;
+    const result = progress.step_results[step.id];
+    // Only steps that were attempted AND scored below full.
+    if (result && result.total > 0 && result.correct < result.total) {
+      failed.push(step.exercise);
     }
-    return failed;
+  }
+  return failed;
 }
 
 /** Count of failed exercises — drives the Next-Step error-replay
  *  card's availability + "{count} exercises again" label. */
 export function failedExerciseCount(
-    lesson: ContentLesson,
-    progress: LessonProgress | null,
+  lesson: ContentLesson,
+  progress: LessonProgress | null,
 ): number {
-    return collectFailedExercises(lesson, progress).length;
+  return collectFailedExercises(lesson, progress).length;
 }
 
 /**
@@ -91,54 +91,52 @@ export function failedExerciseCount(
  * @param sessionErrors - live ``ElementError`` rows for this lesson.
  */
 export function openFailedExercises(
-    failed: readonly ContentLessonExercise[],
-    sessionErrors: readonly ElementError[],
+  failed: readonly ContentLessonExercise[],
+  sessionErrors: readonly ElementError[],
 ): ContentLessonExercise[] {
-    return failed.filter((exercise) => {
-        // #2130: rows may be keyed by the authored slug (pre-switch) or the
-        // stable_id (post-switch); the exercise answers to either.
-        const rows = sessionErrors.filter((row) =>
-            matchesExerciseIdentity(exercise, row.exercise_id),
-        );
-        if (rows.length === 0) return true; // no live signal → keep
-        return rows.some(
-            (row) => !row.mastered && (row.correct_streak ?? 0) === 0,
-        );
-    });
+  return failed.filter((exercise) => {
+    // #2130: rows may be keyed by the authored slug (pre-switch) or the
+    // stable_id (post-switch); the exercise answers to either.
+    const rows = sessionErrors.filter((row) =>
+      matchesExerciseIdentity(exercise, row.exercise_id),
+    );
+    if (rows.length === 0) return true; // no live signal → keep
+    return rows.some((row) => !row.mastered && (row.correct_streak ?? 0) === 0);
+  });
 }
 
 /** An element is "still wrong" when its SRS row is unmastered and its
  *  correct-streak sits at zero — the same predicate the replay CTA uses. */
 function isElementStillWrong(row: ElementError): boolean {
-    return !row.mastered && (row.correct_streak ?? 0) === 0;
+  return !row.mastered && (row.correct_streak ?? 0) === 0;
 }
 
 /** The set of still-wrong ``element_key``s for one exercise, drawn from the
  *  live SRS error rows. For matching, ``element_key === pair.left``. */
 function wrongElementKeys(
-    exercise: ContentLessonExercise,
-    sessionErrors: readonly ElementError[],
+  exercise: ContentLessonExercise,
+  sessionErrors: readonly ElementError[],
 ): Set<string> {
-    const keys = new Set<string>();
-    for (const row of sessionErrors) {
-        if (
-            matchesExerciseIdentity(exercise, row.exercise_id) &&
-            isElementStillWrong(row)
-        ) {
-            keys.add(row.element_key);
-        }
+  const keys = new Set<string>();
+  for (const row of sessionErrors) {
+    if (
+      matchesExerciseIdentity(exercise, row.exercise_id) &&
+      isElementStillWrong(row)
+    ) {
+      keys.add(row.element_key);
     }
-    return keys;
+  }
+  return keys;
 }
 
 /** Whether the error-replay round replays only the wrong elements
  *  (default) or the whole failed exercises unchanged (#1874). */
 export interface ReplayScope {
-    /** ``true`` = replay only the wrong elements; ``false`` = whole set. */
-    errorsOnly: boolean;
+  /** ``true`` = replay only the wrong elements; ``false`` = whole set. */
+  errorsOnly: boolean;
 }
 
-const DEFAULT_REPLAY_SCOPE: ReplayScope = {errorsOnly: true};
+const DEFAULT_REPLAY_SCOPE: ReplayScope = { errorsOnly: true };
 
 /**
  * Narrow the error-replay payload to what the learner actually got wrong
@@ -170,27 +168,27 @@ const DEFAULT_REPLAY_SCOPE: ReplayScope = {errorsOnly: true};
  * @param scope - replay scope; defaults to errors-only.
  */
 export function narrowReplayExercises(
-    exercises: readonly ContentLessonExercise[],
-    sessionErrors: readonly ElementError[],
-    scope: ReplayScope = DEFAULT_REPLAY_SCOPE,
+  exercises: readonly ContentLessonExercise[],
+  sessionErrors: readonly ElementError[],
+  scope: ReplayScope = DEFAULT_REPLAY_SCOPE,
 ): ContentLessonExercise[] {
-    if (!scope.errorsOnly) return [...exercises];
-    return exercises.map((exercise) => {
-        if (exercise.type !== "matching") return exercise;
-        const pairs = exercise.pairs ?? [];
-        if (pairs.length <= REPLAY_MIN_MATCHING_PAIRS) return exercise;
+  if (!scope.errorsOnly) return [...exercises];
+  return exercises.map((exercise) => {
+    if (exercise.type !== "matching") return exercise;
+    const pairs = exercise.pairs ?? [];
+    if (pairs.length <= REPLAY_MIN_MATCHING_PAIRS) return exercise;
 
-        const wrongKeys = wrongElementKeys(exercise, sessionErrors);
-        if (wrongKeys.size === 0) return exercise; // no signal → keep whole
+    const wrongKeys = wrongElementKeys(exercise, sessionErrors);
+    if (wrongKeys.size === 0) return exercise; // no signal → keep whole
 
-        const wrong = pairs.filter((pair) => wrongKeys.has(pair.left));
-        // Nothing to trim (all wrong) or nothing identified → keep whole.
-        if (wrong.length === 0 || wrong.length === pairs.length) return exercise;
+    const wrong = pairs.filter((pair) => wrongKeys.has(pair.left));
+    // Nothing to trim (all wrong) or nothing identified → keep whole.
+    if (wrong.length === 0 || wrong.length === pairs.length) return exercise;
 
-        const fillersNeeded = Math.max(0, REPLAY_MIN_MATCHING_PAIRS - wrong.length);
-        const distractors = pairs
-            .filter((pair) => !wrongKeys.has(pair.left))
-            .slice(0, fillersNeeded);
-        return {...exercise, pairs: [...wrong, ...distractors]};
-    });
+    const fillersNeeded = Math.max(0, REPLAY_MIN_MATCHING_PAIRS - wrong.length);
+    const distractors = pairs
+      .filter((pair) => !wrongKeys.has(pair.left))
+      .slice(0, fillersNeeded);
+    return { ...exercise, pairs: [...wrong, ...distractors] };
+  });
 }

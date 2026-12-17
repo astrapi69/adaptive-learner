@@ -139,5 +139,14 @@ export function useMenuButtonBehavior(): MenuButtonBehavior {
     action();
   }, []);
 
-  return { open, pos, triggerRef, menuRef, toggle, close, choose, onItemKeyDown };
+  return {
+    open,
+    pos,
+    triggerRef,
+    menuRef,
+    toggle,
+    close,
+    choose,
+    onItemKeyDown,
+  };
 }

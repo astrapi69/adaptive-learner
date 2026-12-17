@@ -13,21 +13,24 @@
  * unrelated changes (#1620) - the full/nightly run is the net.
  */
 
-import {readFileSync} from "node:fs";
-import {dirname, join} from "node:path";
-import {fileURLToPath} from "node:url";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const indexHtml = readFileSync(join(here, "..", "..", "index.html"), "utf-8");
 
 const COUNT_CLAIM =
-    /\b\d+\s+(?:content[- ]sets?|Content-Sets?|Lernmodi|learning modes|Sprachen|languages|Lektionen|lessons|Karten|cards|Domänen|domains)\b/gi;
+  /\b\d+\s+(?:content[- ]sets?|Content-Sets?|Lernmodi|learning modes|Sprachen|languages|Lektionen|lessons|Karten|cards|Domänen|domains)\b/gi;
 
 describe("index.html delivered text (#2403)", () => {
-    it("carries no hand-written content counts", () => {
-        const hits = indexHtml.match(COUNT_CLAIM) ?? [];
-        expect(hits, `stale count claims in index.html: ${hits.join(", ")}`).toEqual([]);
-    });
+  it("carries no hand-written content counts", () => {
+    const hits = indexHtml.match(COUNT_CLAIM) ?? [];
+    expect(
+      hits,
+      `stale count claims in index.html: ${hits.join(", ")}`,
+    ).toEqual([]);
+  });
 });

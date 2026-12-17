@@ -14,27 +14,27 @@
  * const queue = await loadReviewQueue(userId, {setId});
  */
 
-import {readReviewIncludeNeverWrong} from "../learning/reviewIncludeNeverWrongPref";
-import {getStorage} from "../../storage";
-import type {ReviewQueueItem} from "../../storage/types";
+import { readReviewIncludeNeverWrong } from "../learning/reviewIncludeNeverWrongPref";
+import { getStorage } from "../../storage";
+import type { ReviewQueueItem } from "../../storage/types";
 
 export interface LoadReviewQueueOpts {
-    setId?: string;
-    /** #603 — cap the returned list. */
-    limit?: number;
-    /** Explicit override; omitted, the Settings > Learning toggle decides. */
-    includeNeverWrong?: boolean;
+  setId?: string;
+  /** #603 — cap the returned list. */
+  limit?: number;
+  /** Explicit override; omitted, the Settings > Learning toggle decides. */
+  includeNeverWrong?: boolean;
 }
 
 /** Read the review queue with the learner's never-wrong preference applied. */
 export function loadReviewQueue(
-    userId: string,
-    opts: LoadReviewQueueOpts = {},
+  userId: string,
+  opts: LoadReviewQueueOpts = {},
 ): Promise<ReviewQueueItem[]> {
-    const includeNeverWrong =
-        opts.includeNeverWrong ?? readReviewIncludeNeverWrong();
-    return getStorage().elementErrors.reviewQueue(userId, {
-        ...opts,
-        includeNeverWrong,
-    });
+  const includeNeverWrong =
+    opts.includeNeverWrong ?? readReviewIncludeNeverWrong();
+  return getStorage().elementErrors.reviewQueue(userId, {
+    ...opts,
+    includeNeverWrong,
+  });
 }

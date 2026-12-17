@@ -18,11 +18,15 @@ describe("ValidationReport", () => {
         testId="report"
       />,
     );
-    expect(screen.getByTestId("validation-report-set")).toHaveTextContent("Spanisch A1");
+    expect(screen.getByTestId("validation-report-set")).toHaveTextContent(
+      "Spanisch A1",
+    );
     expect(screen.getByTestId("validation-report-summary")).toHaveTextContent(
       "Checked 120 cards in 15 lessons",
     );
-    expect(screen.getByTestId("validation-report-ok")).toHaveTextContent("115 cards OK");
+    expect(screen.getByTestId("validation-report-ok")).toHaveTextContent(
+      "115 cards OK",
+    );
   });
 
   it("shows the all-OK state when there are no issue items", () => {
@@ -61,7 +65,11 @@ describe("ValidationReport", () => {
             cardId: "c1",
             label: "Lektion 3, libro",
             issues: [
-              { field: "front", problem: "Artikel falsch", suggestion: "el libro" },
+              {
+                field: "front",
+                problem: "Artikel falsch",
+                suggestion: "el libro",
+              },
             ],
           },
         ]}

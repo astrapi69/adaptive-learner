@@ -25,115 +25,115 @@
  * parent only sees the success / failure callbacks.
  */
 
-import {useRef, useState} from "react";
+import { useRef, useState } from "react";
 
-import {Button} from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 
-import {decodeQrImage} from "../../shared/qr";
-import {parsePairingUri} from "../../storage/sync/sync-engine";
+import { decodeQrImage } from "../../shared/qr";
+import { parsePairingUri } from "../../storage/sync/sync-engine";
 
 export interface QRImageUploadProps {
-    /** Fires with the raw pairing URI on a successful scan. */
-    onScan: (uri: string) => void;
-    /** Optional localiser; defaults to identity (English fallbacks). */
-    t?: (key: string, fallback?: string) => string;
+  /** Fires with the raw pairing URI on a successful scan. */
+  onScan: (uri: string) => void;
+  /** Optional localiser; defaults to identity (English fallbacks). */
+  t?: (key: string, fallback?: string) => string;
 }
 
 type Status =
-    | {kind: "idle"}
-    | {kind: "decoding"}
-    | {kind: "invalid"; message: string}
-    | {kind: "decode-failed"; message: string};
+  | { kind: "idle" }
+  | { kind: "decoding" }
+  | { kind: "invalid"; message: string }
+  | { kind: "decode-failed"; message: string };
 
 export default function QRImageUpload({
-    onScan,
-    t = (_, fb) => fb ?? "",
+  onScan,
+  t = (_, fb) => fb ?? "",
 }: QRImageUploadProps) {
-    const inputRef = useRef<HTMLInputElement | null>(null);
-    const [status, setStatus] = useState<Status>({kind: "idle"});
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const [status, setStatus] = useState<Status>({ kind: "idle" });
 
-    async function handleFile(file: File) {
-        setStatus({kind: "decoding"});
-        // Decode via the shared ``html5-qrcode`` helper (it manages its own
-        // off-screen mount); sync-specific validation stays here.
-        try {
-            const decoded = await decodeQrImage(file);
-            const payload = parsePairingUri(decoded);
-            if (payload === null) {
-                setStatus({
-                    kind: "invalid",
-                    message: t("sync.invalid_qr"),
-                });
-                return;
-            }
-            onScan(decoded);
-        } catch (err) {
-            // ``scanFile`` rejects on "no QR found" + on image
-            // decode errors. We surface a single combined message;
-            // distinguishing the two doesn't help the user
-            // (re-take the screenshot either way).
-            const message = err instanceof Error ? err.message : String(err);
-            setStatus({
-                kind: "decode-failed",
-                message: t("sync.image_decode_failed").replace("{detail}", message),
-            });
-        } finally {
-            // Reset the input so picking the same file again
-            // re-fires the change handler.
-            if (inputRef.current) inputRef.current.value = "";
-        }
+  async function handleFile(file: File) {
+    setStatus({ kind: "decoding" });
+    // Decode via the shared ``html5-qrcode`` helper (it manages its own
+    // off-screen mount); sync-specific validation stays here.
+    try {
+      const decoded = await decodeQrImage(file);
+      const payload = parsePairingUri(decoded);
+      if (payload === null) {
+        setStatus({
+          kind: "invalid",
+          message: t("sync.invalid_qr"),
+        });
+        return;
+      }
+      onScan(decoded);
+    } catch (err) {
+      // ``scanFile`` rejects on "no QR found" + on image
+      // decode errors. We surface a single combined message;
+      // distinguishing the two doesn't help the user
+      // (re-take the screenshot either way).
+      const message = err instanceof Error ? err.message : String(err);
+      setStatus({
+        kind: "decode-failed",
+        message: t("sync.image_decode_failed").replace("{detail}", message),
+      });
+    } finally {
+      // Reset the input so picking the same file again
+      // re-fires the change handler.
+      if (inputRef.current) inputRef.current.value = "";
     }
+  }
 
-    function onChange(e: React.ChangeEvent<HTMLInputElement>) {
-        const file = e.target.files?.[0];
-        if (file) {
-            // Reset prior status when a new file arrives.
-            setStatus({kind: "idle"});
-            void handleFile(file);
-        }
+  function onChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (file) {
+      // Reset prior status when a new file arrives.
+      setStatus({ kind: "idle" });
+      void handleFile(file);
     }
+  }
 
-    return (
-        <div data-testid="qr-image-upload">
-            <Button
-                type="button"
-                variant="secondary"
-                onClick={() => inputRef.current?.click()}
-                disabled={status.kind === "decoding"}
-                data-testid="qr-image-upload-button"
-            >
-                {status.kind === "decoding"
-                    ? t("sync.image_decoding")
-                    : t("sync.upload_qr")}
-            </Button>
-            <input
-                ref={inputRef}
-                type="file"
-                accept="image/*"
-                onChange={onChange}
-                className="hidden"
-                data-testid="qr-image-upload-input"
-            />
-            {status.kind === "invalid" && (
-                <p
-                    className="mt-2 text-[0.85rem] text-[var(--danger)]"
-                    data-testid="qr-image-upload-invalid"
-                    role="status"
-                    aria-live="polite"
-                >
-                    {status.message}
-                </p>
-            )}
-            {status.kind === "decode-failed" && (
-                <p
-                    className="mt-2 text-[0.85rem] text-[var(--danger)]"
-                    data-testid="qr-image-upload-failed"
-                    role="status"
-                    aria-live="polite"
-                >
-                    {status.message}
-                </p>
-            )}
-        </div>
-    );
+  return (
+    <div data-testid="qr-image-upload">
+      <Button
+        type="button"
+        variant="secondary"
+        onClick={() => inputRef.current?.click()}
+        disabled={status.kind === "decoding"}
+        data-testid="qr-image-upload-button"
+      >
+        {status.kind === "decoding"
+          ? t("sync.image_decoding")
+          : t("sync.upload_qr")}
+      </Button>
+      <input
+        ref={inputRef}
+        type="file"
+        accept="image/*"
+        onChange={onChange}
+        className="hidden"
+        data-testid="qr-image-upload-input"
+      />
+      {status.kind === "invalid" && (
+        <p
+          className="mt-2 text-[0.85rem] text-[var(--danger)]"
+          data-testid="qr-image-upload-invalid"
+          role="status"
+          aria-live="polite"
+        >
+          {status.message}
+        </p>
+      )}
+      {status.kind === "decode-failed" && (
+        <p
+          className="mt-2 text-[0.85rem] text-[var(--danger)]"
+          data-testid="qr-image-upload-failed"
+          role="status"
+          aria-live="polite"
+        >
+          {status.message}
+        </p>
+      )}
+    </div>
+  );
 }

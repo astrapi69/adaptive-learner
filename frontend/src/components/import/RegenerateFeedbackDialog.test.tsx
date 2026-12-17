@@ -21,11 +21,15 @@ describe("feedbackForReason", () => {
   });
 
   it("names the language for 'wrong language'", () => {
-    expect(feedbackForReason("wrong_language", "", "German")).toContain("German");
+    expect(feedbackForReason("wrong_language", "", "German")).toContain(
+      "German",
+    );
   });
 
   it("appends free text", () => {
-    expect(feedbackForReason("none", "focus on idempotence")).toBe("focus on idempotence");
+    expect(feedbackForReason("none", "focus on idempotence")).toBe(
+      "focus on idempotence",
+    );
   });
 
   it("combines preset and free text", () => {
@@ -42,15 +46,27 @@ describe("feedbackForReason", () => {
 describe("RegenerateFeedbackDialog", () => {
   it("renders nothing when closed", () => {
     render(
-      <RegenerateFeedbackDialog open={false} onSubmit={vi.fn()} onCancel={vi.fn()} t={t} />,
+      <RegenerateFeedbackDialog
+        open={false}
+        onSubmit={vi.fn()}
+        onCancel={vi.fn()}
+        t={t}
+      />,
     );
-    expect(screen.queryByTestId("regenerate-feedback-dialog")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("regenerate-feedback-dialog"),
+    ).not.toBeInTheDocument();
   });
 
   it("submits the chosen reason + free text", () => {
     const onSubmit = vi.fn();
     render(
-      <RegenerateFeedbackDialog open onSubmit={onSubmit} onCancel={vi.fn()} t={t} />,
+      <RegenerateFeedbackDialog
+        open
+        onSubmit={onSubmit}
+        onCancel={vi.fn()}
+        t={t}
+      />,
     );
     fireEvent.click(screen.getByTestId("regenerate-reason-too_hard"));
     fireEvent.change(screen.getByTestId("regenerate-freetext"), {

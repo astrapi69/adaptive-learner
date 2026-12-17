@@ -65,7 +65,10 @@ function isSettingsTab(value: string | null): value is SettingsTab {
   return value !== null && (SETTINGS_TABS as readonly string[]).includes(value);
 }
 
-const SETTINGS_TAB_LABELS: Record<SettingsTab, { key: string; fallback: string }> = {
+const SETTINGS_TAB_LABELS: Record<
+  SettingsTab,
+  { key: string; fallback: string }
+> = {
   general: { key: "settings.tab_general", fallback: "General" },
   ai: { key: "settings.tab_ai", fallback: "AI" },
   learning: { key: "settings.tab_learning", fallback: "Learning" },
@@ -80,7 +83,10 @@ const SETTINGS_TAB_LABELS: Record<SettingsTab, { key: string; fallback: string }
   // tap/viewport probe (moved from General), and Developer Mode (moved from
   // General > Interface): all three serve the same job of helping the
   // developer see what happened on a user's device.
-  diagnostics: { key: "settings.tab_diagnostics", fallback: "Diagnostics & Support" },
+  diagnostics: {
+    key: "settings.tab_diagnostics",
+    fallback: "Diagnostics & Support",
+  },
   about: { key: "settings.tab_about", fallback: "About" },
 };
 
@@ -113,9 +119,9 @@ export default function Settings() {
   // scroll is performed by the effect below, AFTER the Data panel has actually
   // rendered visible — see the effect for why a single rAF here was wrong
   // (#1773). ``export`` targets the section top, ``import`` the Import block.
-  const [pendingScroll, setPendingScroll] = useState<"export" | "import" | null>(
-    null,
-  );
+  const [pendingScroll, setPendingScroll] = useState<
+    "export" | "import" | null
+  >(null);
   const openKeyExport = () => {
     setActiveTab("data");
     setPendingScroll("export");

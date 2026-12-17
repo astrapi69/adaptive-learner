@@ -21,7 +21,9 @@ function exercise(cardIds: string[]): ContentLessonExercise {
 
 describe("resolveCodeContext (schema v1.3)", () => {
   it("flags code mode for a code card + carries its language", () => {
-    const cards = [card({ id: "c1", media_type: "code", code_language: "python" })];
+    const cards = [
+      card({ id: "c1", media_type: "code", code_language: "python" }),
+    ];
     expect(resolveCodeContext(exercise(["c1"]), cards)).toEqual({
       codeMode: true,
       codeLanguage: "python",
@@ -29,7 +31,9 @@ describe("resolveCodeContext (schema v1.3)", () => {
   });
 
   it("flags code mode for a formula card", () => {
-    const cards = [card({ id: "c1", media_type: "formula", code_language: "excel" })];
+    const cards = [
+      card({ id: "c1", media_type: "formula", code_language: "excel" }),
+    ];
     expect(resolveCodeContext(exercise(["c1"]), cards)).toEqual({
       codeMode: true,
       codeLanguage: "excel",

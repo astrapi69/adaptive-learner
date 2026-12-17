@@ -31,12 +31,7 @@ const CACHE_KEY = "adaptive-learner.media-resources";
  *  partnership (see {@link PARTNERSHIP_REQUIRED}); the rest are always
  *  allowed when free. */
 export type MediaType =
-  | "youtube"
-  | "podcast"
-  | "article"
-  | "book"
-  | "course"
-  | "website";
+  "youtube" | "podcast" | "article" | "book" | "course" | "website";
 
 const MEDIA_TYPES: ReadonlySet<string> = new Set<MediaType>([
   "youtube",
@@ -133,7 +128,8 @@ export function bookToMediaResource(
   if (!book) return null;
   const title = asString(book.title);
   if (!title) return null;
-  const url = asString(book.url) ?? (book.asin ? amazonUrlForAsin(book.asin) : null);
+  const url =
+    asString(book.url) ?? (book.asin ? amazonUrlForAsin(book.asin) : null);
   if (!url || !/^https?:\/\//i.test(url)) return null;
   return {
     type: "book",

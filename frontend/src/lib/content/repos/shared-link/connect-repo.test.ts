@@ -57,21 +57,29 @@ describe("connectPublicRepo", () => {
   });
 
   it("reports the validation and stores nothing when the repo fails validation", async () => {
-    const validation = { ok: false, setCount: 0, lessonCount: 0, reasonCode: "no_sets" };
+    const validation = {
+      ok: false,
+      setCount: 0,
+      lessonCount: 0,
+      reasonCode: "no_sets",
+    };
     validateUserRepo.mockResolvedValue(validation);
-    const result = await connectPublicRepo({ url: "jane/deck", branch: "main" });
+    const result = await connectPublicRepo({
+      url: "jane/deck",
+      branch: "main",
+    });
     expect(result).toEqual({ ok: false, validation });
     expect(addUserRepo).not.toHaveBeenCalled();
     expect(syncUserRepo).not.toHaveBeenCalled();
   });
 
-  it.each([["an empty url", ""], ["a url without a repo", "not-a-repo"]])(
-    "rejects %s without validating",
-    async (_label, url) => {
-      await expect(connectPublicRepo({ url, branch: "main" })).rejects.toThrow(
-        /not a GitHub repository/,
-      );
-      expect(validateUserRepo).not.toHaveBeenCalled();
-    },
-  );
+  it.each([
+    ["an empty url", ""],
+    ["a url without a repo", "not-a-repo"],
+  ])("rejects %s without validating", async (_label, url) => {
+    await expect(connectPublicRepo({ url, branch: "main" })).rejects.toThrow(
+      /not a GitHub repository/,
+    );
+    expect(validateUserRepo).not.toHaveBeenCalled();
+  });
 });

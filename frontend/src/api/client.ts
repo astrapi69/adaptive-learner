@@ -61,10 +61,12 @@ export type {
 // --- Public namespaces --------------------------------------------------
 
 export const api = {
-  health: () => apiCall<{ status: string; version: string; debug: boolean }>("/health"),
+  health: () =>
+    apiCall<{ status: string; version: string; debug: boolean }>("/health"),
 
   i18n: {
-    get: (lang: string) => apiCall<Record<string, unknown>>(`/i18n/${encodeURIComponent(lang)}`),
+    get: (lang: string) =>
+      apiCall<Record<string, unknown>>(`/i18n/${encodeURIComponent(lang)}`),
   },
 
   ...accountApi,

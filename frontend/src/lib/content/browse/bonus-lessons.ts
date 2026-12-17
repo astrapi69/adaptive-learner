@@ -16,19 +16,19 @@
  * lessons/content-storage.md).
  */
 
-import {isFlashRoundUnlocked} from "../../flash-round/flash-round";
-import type {LessonProgress} from "../../../storage/types";
+import { isFlashRoundUnlocked } from "../../flash-round/flash-round";
+import type { LessonProgress } from "../../../storage/types";
 
 const BONUS_PREFIX = "bonus-";
 
 /** Whether ``filename`` marks a bonus lesson (``bonus-*.json``). */
 export function isBonusLesson(filename: string): boolean {
-    return filename.toLowerCase().startsWith(BONUS_PREFIX);
+  return filename.toLowerCase().startsWith(BONUS_PREFIX);
 }
 
 /** The set's regular lessons - everything that is not a bonus. */
 export function baseLessons(lessons: readonly string[]): string[] {
-    return lessons.filter((filename) => !isBonusLesson(filename));
+  return lessons.filter((filename) => !isBonusLesson(filename));
 }
 
 /**
@@ -38,11 +38,11 @@ export function baseLessons(lessons: readonly string[]): string[] {
  * unlocks - a bonus-only set has nothing to finish first.
  */
 export function isBonusUnlocked(
-    lessons: readonly string[],
-    progress: readonly LessonProgress[],
-    setId: string,
+  lessons: readonly string[],
+  progress: readonly LessonProgress[],
+  setId: string,
 ): boolean {
-    return isFlashRoundUnlocked(baseLessons(lessons), progress, setId);
+  return isFlashRoundUnlocked(baseLessons(lessons), progress, setId);
 }
 
 /**
@@ -53,5 +53,5 @@ export function isBonusUnlocked(
  * preserved, so a manifest-declared order still wins within them.
  */
 export function orderWithBonusLast(lessons: readonly string[]): string[] {
-    return [...baseLessons(lessons), ...lessons.filter(isBonusLesson)];
+  return [...baseLessons(lessons), ...lessons.filter(isBonusLesson)];
 }

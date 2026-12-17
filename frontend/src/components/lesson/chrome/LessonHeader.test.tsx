@@ -61,7 +61,10 @@ describe("LessonHeader in-set position (#2793)", () => {
   it("renders the position readout with both neighbours linked", () => {
     renderWithPosition(
       { index: 3, total: 12, previous: "02.json", next: "04.json" },
-      { prevHref: "/lesson/src/set/02.json", nextHref: "/lesson/src/set/04.json" },
+      {
+        prevHref: "/lesson/src/set/02.json",
+        nextHref: "/lesson/src/set/04.json",
+      },
     );
     expect(screen.getByTestId("lesson-position")).toHaveTextContent("3");
     expect(screen.getByTestId("lesson-position")).toHaveTextContent("12");
@@ -149,7 +152,9 @@ describe("LessonHeader", () => {
 
   it("renders the set title as plain text when no route is known (#2793)", () => {
     renderHeader();
-    expect(screen.queryByTestId("lesson-header-set-link")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("lesson-header-set-link"),
+    ).not.toBeInTheDocument();
     expect(screen.getByTestId("lesson-header-set")).toHaveTextContent(
       "Die Währung des Geistes",
     );

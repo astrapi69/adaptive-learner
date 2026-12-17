@@ -13,7 +13,11 @@ import CorrectionSummaryPanel from "./CorrectionSummaryPanel";
 
 const t = (_key: string, fallback?: string) => fallback ?? _key;
 
-function entry(stepId: string, corrected: boolean, over: Partial<CorrectionSummary["entries"][number]> = {}) {
+function entry(
+  stepId: string,
+  corrected: boolean,
+  over: Partial<CorrectionSummary["entries"][number]> = {},
+) {
   return {
     exercise: { id: `ex-${stepId}` } as ContentLessonExercise,
     stepId,
@@ -37,10 +41,12 @@ const SUMMARY: CorrectionSummary = {
 describe("CorrectionSummaryPanel (#3575)", () => {
   it("states the first try and how many mistakes are corrected", () => {
     render(<CorrectionSummaryPanel summary={SUMMARY} t={t} />);
-    expect(screen.getByTestId("correction-summary-first-try")).toHaveTextContent(
-      "First try: 1 of 3 correct",
+    expect(
+      screen.getByTestId("correction-summary-first-try"),
+    ).toHaveTextContent("First try: 1 of 3 correct");
+    expect(screen.getByTestId("correction-summary-count")).toHaveTextContent(
+      "1 of 2 corrected",
     );
-    expect(screen.getByTestId("correction-summary-count")).toHaveTextContent("1 of 2 corrected");
   });
 
   it("lists every mistake with its status and the first answer against the correct one", () => {
@@ -58,15 +64,22 @@ describe("CorrectionSummaryPanel (#3575)", () => {
   it("shows the explanation only for a mistake that is still open", () => {
     render(<CorrectionSummaryPanel summary={SUMMARY} t={t} />);
     expect(
-      within(screen.getByTestId("correction-summary-entry-s2")).getByTestId("correction-summary-explanation"),
+      within(screen.getByTestId("correction-summary-entry-s2")).getByTestId(
+        "correction-summary-explanation",
+      ),
     ).toHaveTextContent("Spanish greets with hola.");
     expect(
-      within(screen.getByTestId("correction-summary-entry-s1")).queryByTestId("correction-summary-explanation"),
+      within(screen.getByTestId("correction-summary-entry-s1")).queryByTestId(
+        "correction-summary-explanation",
+      ),
     ).toBeNull();
   });
 
   it("shows only the correct answer when the type keeps no first answer", () => {
-    const noAnswer = { ...SUMMARY, entries: [entry("s1", false, { firstAnswer: null })] };
+    const noAnswer = {
+      ...SUMMARY,
+      entries: [entry("s1", false, { firstAnswer: null })],
+    };
     render(<CorrectionSummaryPanel summary={noAnswer} t={t} />);
     const row = screen.getByTestId("correction-summary-entry-s1");
     expect(row).toHaveTextContent("Correct answer: hola");
@@ -75,7 +88,10 @@ describe("CorrectionSummaryPanel (#3575)", () => {
 
   it("renders nothing when the run had no mistakes", () => {
     const { container } = render(
-      <CorrectionSummaryPanel summary={{ ...SUMMARY, entries: [], correctedCount: 0, total: 0 }} t={t} />,
+      <CorrectionSummaryPanel
+        summary={{ ...SUMMARY, entries: [], correctedCount: 0, total: 0 }}
+        t={t}
+      />,
     );
     expect(container).toBeEmptyDOMElement();
   });

@@ -21,23 +21,23 @@
  * const css = readLegacyCssSum();
  * expect(css).toMatch(/--matching-pair-1:/);
  */
-import {readdirSync, readFileSync} from "node:fs";
-import {join} from "node:path";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
 export function readLegacyCssSum(): string {
-    const stylesDir = join(process.cwd(), "src", "styles");
-    const parts = [readFileSync(join(stylesDir, "global.css"), "utf-8")];
-    const legacyDir = join(stylesDir, "legacy");
-    let entries: string[] = [];
-    try {
-        entries = readdirSync(legacyDir).sort();
-    } catch {
-        /* styles/legacy does not exist before the first peel */
+  const stylesDir = join(process.cwd(), "src", "styles");
+  const parts = [readFileSync(join(stylesDir, "global.css"), "utf-8")];
+  const legacyDir = join(stylesDir, "legacy");
+  let entries: string[] = [];
+  try {
+    entries = readdirSync(legacyDir).sort();
+  } catch {
+    /* styles/legacy does not exist before the first peel */
+  }
+  for (const entry of entries) {
+    if (entry.endsWith(".css")) {
+      parts.push(readFileSync(join(legacyDir, entry), "utf-8"));
     }
-    for (const entry of entries) {
-        if (entry.endsWith(".css")) {
-            parts.push(readFileSync(join(legacyDir, entry), "utf-8"));
-        }
-    }
-    return parts.join("\n");
+  }
+  return parts.join("\n");
 }

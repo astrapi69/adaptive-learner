@@ -11,40 +11,40 @@
  * int/float/string/boolean, multi-step variants).
  */
 
-import {readFileSync} from "node:fs";
-import {join} from "node:path";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
-import {isFirstAttempt} from "./first-attempt";
+import { isFirstAttempt } from "./first-attempt";
 
 // Walk up: __dirname = frontend/src/lib/gamification
 // repo root = ../../../..
 const REPO_ROOT = join(__dirname, "..", "..", "..", "..");
 const INPUT_PATH = join(
-    REPO_ROOT,
-    "tests",
-    "fixtures",
-    "lesson-xp-parity",
-    "input.json",
+  REPO_ROOT,
+  "tests",
+  "fixtures",
+  "lesson-xp-parity",
+  "input.json",
 );
 
 interface FirstAttemptCase {
-    name: string;
-    step_results: string | null;
-    expected: boolean;
+  name: string;
+  step_results: string | null;
+  expected: boolean;
 }
 
 function loadFirstAttemptCases(): FirstAttemptCase[] {
-    const fixture = JSON.parse(readFileSync(INPUT_PATH, "utf-8"));
-    return fixture.first_attempt_cases;
+  const fixture = JSON.parse(readFileSync(INPUT_PATH, "utf-8"));
+  return fixture.first_attempt_cases;
 }
 
 describe("isFirstAttempt cross-language parity", () => {
-    it("matches the Python expected boolean for every fixture case", () => {
-        for (const c of loadFirstAttemptCases()) {
-            const actual = isFirstAttempt(c.step_results);
-            expect(actual, `first-attempt case '${c.name}'`).toBe(c.expected);
-        }
-    });
+  it("matches the Python expected boolean for every fixture case", () => {
+    for (const c of loadFirstAttemptCases()) {
+      const actual = isFirstAttempt(c.step_results);
+      expect(actual, `first-attempt case '${c.name}'`).toBe(c.expected);
+    }
+  });
 });

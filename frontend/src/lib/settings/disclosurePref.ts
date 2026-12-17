@@ -22,21 +22,21 @@
 
 /** The remembered open state for ``key``, or ``fallback`` when unset / unreadable. */
 export function readDisclosureOpen(key: string, fallback: boolean): boolean {
-    try {
-        const raw = localStorage.getItem(key);
-        if (raw === "true") return true;
-        if (raw === "false") return false;
-    } catch {
-        /* storage unavailable: fall through to the default */
-    }
-    return fallback;
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === "true") return true;
+    if (raw === "false") return false;
+  } catch {
+    /* storage unavailable: fall through to the default */
+  }
+  return fallback;
 }
 
 /** Persist the open state for ``key``; a throwing storage is a no-op. */
 export function writeDisclosureOpen(key: string, open: boolean): void {
-    try {
-        localStorage.setItem(key, open ? "true" : "false");
-    } catch {
-        /* no-op: storage unavailable */
-    }
+  try {
+    localStorage.setItem(key, open ? "true" : "false");
+  } catch {
+    /* no-op: storage unavailable */
+  }
 }

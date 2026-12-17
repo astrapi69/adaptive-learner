@@ -7,7 +7,10 @@ import DiscoverPairMatrix from "./DiscoverPairMatrix";
 import type { SearchableSet } from "../../lib/content/repos/search-index-loader";
 
 vi.mock("../../hooks/ui/useI18n", () => ({
-  useI18n: () => ({ t: (_k: string, fallback: string) => fallback, lang: "de" }),
+  useI18n: () => ({
+    t: (_k: string, fallback: string) => fallback,
+    lang: "de",
+  }),
 }));
 vi.mock("../../lib/content/language/language-names", () => ({
   languageDisplayName: (code: string) => code.toUpperCase(),
@@ -59,13 +62,15 @@ describe("DiscoverPairMatrix", () => {
     // buttons appear. The source is the group heading, so the button is
     // target-only.
     fireEvent.click(screen.getByTestId("discover-pair-matrix-trigger"));
-    expect(screen.getByTestId("discover-pair-matrix-group-de")).toHaveTextContent(
-      "DE",
-    );
+    expect(
+      screen.getByTestId("discover-pair-matrix-group-de"),
+    ).toHaveTextContent("DE");
     expect(screen.getByTestId("discover-pair-matrix-de-es")).toHaveTextContent(
       "ES (1)",
     );
-    expect(screen.getByTestId("discover-pair-matrix-de-fr")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("discover-pair-matrix-de-fr"),
+    ).toBeInTheDocument();
   });
 
   it("passes the clicked pair to onSelect", () => {
@@ -81,7 +86,11 @@ describe("DiscoverPairMatrix", () => {
     );
     fireEvent.click(screen.getByTestId("discover-pair-matrix-trigger"));
     fireEvent.click(screen.getByTestId("discover-pair-matrix-de-es"));
-    expect(onSelect).toHaveBeenCalledWith({ source: "de", target: "es", count: 1 });
+    expect(onSelect).toHaveBeenCalledWith({
+      source: "de",
+      target: "es",
+      count: 1,
+    });
   });
 
   it("summarizes the active pair on the collapsed trigger when it is present", () => {
@@ -94,9 +103,9 @@ describe("DiscoverPairMatrix", () => {
         onSelect={() => {}}
       />,
     );
-    expect(screen.getByTestId("discover-pair-matrix-trigger")).toHaveTextContent(
-      "DE → ES",
-    );
+    expect(
+      screen.getByTestId("discover-pair-matrix-trigger"),
+    ).toHaveTextContent("DE → ES");
   });
 
   it("keeps the trigger neutral when the active target is not a populated pair", () => {
@@ -110,9 +119,9 @@ describe("DiscoverPairMatrix", () => {
       />,
     );
     // "de + all targets" is not a pair; the trigger shows the neutral chooser.
-    expect(screen.getByTestId("discover-pair-matrix-trigger")).toHaveTextContent(
-      "Choose a language pair (2)",
-    );
+    expect(
+      screen.getByTestId("discover-pair-matrix-trigger"),
+    ).toHaveTextContent("Choose a language pair (2)");
   });
 
   it("renders nothing in the knowledge entry", () => {
@@ -125,7 +134,9 @@ describe("DiscoverPairMatrix", () => {
         onSelect={() => {}}
       />,
     );
-    expect(container.querySelector('[data-testid="discover-pair-matrix"]')).toBeNull();
+    expect(
+      container.querySelector('[data-testid="discover-pair-matrix"]'),
+    ).toBeNull();
   });
 
   it("renders nothing when only a single pair is populated", () => {
@@ -138,6 +149,8 @@ describe("DiscoverPairMatrix", () => {
         onSelect={() => {}}
       />,
     );
-    expect(container.querySelector('[data-testid="discover-pair-matrix"]')).toBeNull();
+    expect(
+      container.querySelector('[data-testid="discover-pair-matrix"]'),
+    ).toBeNull();
   });
 });

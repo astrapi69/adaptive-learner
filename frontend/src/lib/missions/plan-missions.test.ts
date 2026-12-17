@@ -8,7 +8,10 @@
 
 import { describe, expect, it } from "vitest";
 
-import { packDailyPlan, type DailyPlanCandidate } from "../daily-plan/daily-plan";
+import {
+  packDailyPlan,
+  type DailyPlanCandidate,
+} from "../daily-plan/daily-plan";
 import { getTemplate } from "./catalog";
 import { isSupportedCheck } from "./checks";
 import { planMissionTemplateIds } from "./plan-missions";
@@ -33,14 +36,31 @@ function review(n: number): DailyPlanCandidate {
   };
 }
 
-const lessons = (count: number) => Array.from({ length: count }, (_, i) => lesson(i + 1));
-const reviews = (count: number) => Array.from({ length: count }, (_, i) => review(i + 1));
+const lessons = (count: number) =>
+  Array.from({ length: count }, (_, i) => lesson(i + 1));
+const reviews = (count: number) =>
+  Array.from({ length: count }, (_, i) => review(i + 1));
 
 describe("planMissionTemplateIds (#3852)", () => {
   it.each([
-    { name: "one planned lesson", budget: 10, items: lessons(1), want: ["complete-1-lesson"] },
-    { name: "two planned lessons", budget: 10, items: lessons(2), want: ["complete-2-lessons"] },
-    { name: "three planned lessons", budget: 20, items: lessons(3), want: ["complete-3-lessons"] },
+    {
+      name: "one planned lesson",
+      budget: 10,
+      items: lessons(1),
+      want: ["complete-1-lesson"],
+    },
+    {
+      name: "two planned lessons",
+      budget: 10,
+      items: lessons(2),
+      want: ["complete-2-lessons"],
+    },
+    {
+      name: "three planned lessons",
+      budget: 20,
+      items: lessons(3),
+      want: ["complete-3-lessons"],
+    },
     {
       name: "five planned lessons still ask for three",
       budget: 25,
@@ -84,7 +104,9 @@ describe("planMissionTemplateIds (#3852)", () => {
       want: ["review-5-elements"],
     },
   ])("$name", ({ budget, items, want }) => {
-    expect(planMissionTemplateIds(packDailyPlan(budget, 0, items))).toEqual(want);
+    expect(planMissionTemplateIds(packDailyPlan(budget, 0, items))).toEqual(
+      want,
+    );
   });
 
   it("derives nothing from a plan with nothing packed", () => {
@@ -92,18 +114,26 @@ describe("planMissionTemplateIds (#3852)", () => {
   });
 
   it("derives nothing once the day's budget is spent", () => {
-    expect(planMissionTemplateIds(packDailyPlan(30, 30, lessons(2)))).toEqual([]);
+    expect(planMissionTemplateIds(packDailyPlan(30, 30, lessons(2)))).toEqual(
+      [],
+    );
   });
 
   it("counts only what fits today, not the overflow", () => {
-    const plan = packDailyPlan(10, 0, [lesson(1, 5), lesson(2, 5), lesson(3, 20)]);
+    const plan = packDailyPlan(10, 0, [
+      lesson(1, 5),
+      lesson(2, 5),
+      lesson(3, 20),
+    ]);
     expect(plan.overflow).toHaveLength(1);
     expect(planMissionTemplateIds(plan)).toEqual(["complete-2-lessons"]);
   });
 
   it("keeps the learner's mission count, the lesson mission first", () => {
     const plan = packDailyPlan(30, 0, [...lessons(2), ...reviews(5)]);
-    expect(planMissionTemplateIds(plan, { count: 1 })).toEqual(["complete-2-lessons"]);
+    expect(planMissionTemplateIds(plan, { count: 1 })).toEqual([
+      "complete-2-lessons",
+    ]);
     expect(planMissionTemplateIds(plan, { count: 2 })).toEqual([
       "complete-2-lessons",
       "review-5-elements",

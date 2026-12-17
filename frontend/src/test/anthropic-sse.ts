@@ -17,30 +17,30 @@
  * global.fetch = vi.fn(async () => anthropicSseResponse(["Hi ", "there!"]));
  */
 export function anthropicSseResponse(chunks: string[]): Response {
-    const frames = chunks
-        .map(
-            (c) =>
-                `event: content_block_delta\ndata: ${JSON.stringify({
-                    type: "content_block_delta",
-                    delta: {type: "text_delta", text: c},
-                })}`,
-        )
-        .concat(["event: message_stop\ndata: {\"type\":\"message_stop\"}"]);
-    const wire = frames.map((f) => `${f}\n\n`).join("");
-    const encoder = new TextEncoder();
-    let emitted = false;
-    const stream = new ReadableStream<Uint8Array>({
-        pull(controller) {
-            if (!emitted) {
-                controller.enqueue(encoder.encode(wire));
-                emitted = true;
-            } else {
-                controller.close();
-            }
-        },
-    });
-    return new Response(stream, {
-        status: 200,
-        headers: {"Content-Type": "text/event-stream"},
-    });
+  const frames = chunks
+    .map(
+      (c) =>
+        `event: content_block_delta\ndata: ${JSON.stringify({
+          type: "content_block_delta",
+          delta: { type: "text_delta", text: c },
+        })}`,
+    )
+    .concat(['event: message_stop\ndata: {"type":"message_stop"}']);
+  const wire = frames.map((f) => `${f}\n\n`).join("");
+  const encoder = new TextEncoder();
+  let emitted = false;
+  const stream = new ReadableStream<Uint8Array>({
+    pull(controller) {
+      if (!emitted) {
+        controller.enqueue(encoder.encode(wire));
+        emitted = true;
+      } else {
+        controller.close();
+      }
+    },
+  });
+  return new Response(stream, {
+    status: 200,
+    headers: { "Content-Type": "text/event-stream" },
+  });
 }

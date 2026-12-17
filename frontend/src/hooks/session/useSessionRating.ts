@@ -6,13 +6,13 @@
  * Dashboard on success.
  */
 
-import {useState} from "react";
-import type {NavigateFunction} from "react-router";
+import { useState } from "react";
+import type { NavigateFunction } from "react-router";
 
-import type {RatingValues} from "../../components/session/RatingDialog";
-import {getStorage} from "../../storage";
-import {notify} from "../../utils/notify";
-import type {LearningSession} from "../../types";
+import type { RatingValues } from "../../components/session/RatingDialog";
+import { getStorage } from "../../storage";
+import { notify } from "../../utils/notify";
+import type { LearningSession } from "../../types";
 
 /** i18n translate signature (key + optional fallback). */
 type Translate = (key: string, fallback?: string) => string;
@@ -27,37 +27,37 @@ type Translate = (key: string, fallback?: string) => string;
  * <RatingDialog open={showRating} onSubmit={handleRatingSubmit} ... />
  */
 export function useSessionRating({
-    session,
-    navigate,
-    t,
+  session,
+  navigate,
+  t,
 }: {
-    session: LearningSession | null;
-    navigate: NavigateFunction;
-    t: Translate;
+  session: LearningSession | null;
+  navigate: NavigateFunction;
+  t: Translate;
 }) {
-    const [showRating, setShowRating] = useState(false);
-    const [submittingRating, setSubmittingRating] = useState(false);
+  const [showRating, setShowRating] = useState(false);
+  const [submittingRating, setSubmittingRating] = useState(false);
 
-    const handleRatingSubmit = async (rating: RatingValues) => {
-        if (!session || submittingRating) return;
-        setSubmittingRating(true);
-        try {
-            await getStorage().session.rate(session.id, {
-                understanding: rating.understanding,
-                stress: rating.stress,
-                method_fit: rating.method_fit,
-                notes: rating.notes.length > 0 ? rating.notes : null,
-            });
-            await getStorage().session.end(session.id);
-            notify.success(t("toast.session_ended", "Session ended."));
-            setShowRating(false);
-            navigate("/dashboard");
-        } catch (err) {
-            notify.error(t("common.error"), {error: err});
-        } finally {
-            setSubmittingRating(false);
-        }
-    };
+  const handleRatingSubmit = async (rating: RatingValues) => {
+    if (!session || submittingRating) return;
+    setSubmittingRating(true);
+    try {
+      await getStorage().session.rate(session.id, {
+        understanding: rating.understanding,
+        stress: rating.stress,
+        method_fit: rating.method_fit,
+        notes: rating.notes.length > 0 ? rating.notes : null,
+      });
+      await getStorage().session.end(session.id);
+      notify.success(t("toast.session_ended", "Session ended."));
+      setShowRating(false);
+      navigate("/dashboard");
+    } catch (err) {
+      notify.error(t("common.error"), { error: err });
+    } finally {
+      setSubmittingRating(false);
+    }
+  };
 
-    return {showRating, setShowRating, submittingRating, handleRatingSubmit};
+  return { showRating, setShowRating, submittingRating, handleRatingSubmit };
 }

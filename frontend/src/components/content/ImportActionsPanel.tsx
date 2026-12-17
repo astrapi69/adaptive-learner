@@ -69,7 +69,9 @@ export default function ImportActionsPanel() {
   // AIV-07 (#3060): the set-wide AI check reachable for OWN sets, whose
   // report can write its suggestions back. Same gate as the browser rows
   // (Dexie-only, key required).
-  const [aiCheckTarget, setAiCheckTarget] = useState<ContentSetEntry | null>(null);
+  const [aiCheckTarget, setAiCheckTarget] = useState<ContentSetEntry | null>(
+    null,
+  );
   const aiCheckDisabledReason = resolveAiCheckDisabledReason(
     t,
     resolveStorageMode() === "dexie",
@@ -77,7 +79,10 @@ export default function ImportActionsPanel() {
   );
 
   const actions = useContentSetActions({ navigate, setSets, setPerSetState });
-  const share = useContentSharing({ sets, fetchSetLessons: actions.fetchSetLessons });
+  const share = useContentSharing({
+    sets,
+    fetchSetLessons: actions.fetchSetLessons,
+  });
 
   const recordShare = (url: string, title: string) => {
     if (!share.shareTarget) return;
@@ -106,7 +111,10 @@ export default function ImportActionsPanel() {
 
   return (
     <section data-testid="import-actions-panel">
-      <ContentActionButtons onImportLesson={() => setShowImport(true)} navigate={navigate} />
+      <ContentActionButtons
+        onImportLesson={() => setShowImport(true)}
+        navigate={navigate}
+      />
 
       {userSets.length > 0 && (
         <MyLessonsSection
@@ -118,8 +126,12 @@ export default function ImportActionsPanel() {
           onExportSet={(e) => void actions.handleExportSet(e)}
           onShare={(e) => void share.handleShare(e)}
           onDelete={actions.setDeleteTarget}
-          onPlayLessonFile={(e, filename) => actions.openLessonFile(e.source, e.id, filename)}
-          onEditLessonFile={(e, filename) => actions.handleEditUserSet(e, filename)}
+          onPlayLessonFile={(e, filename) =>
+            actions.openLessonFile(e.source, e.id, filename)
+          }
+          onEditLessonFile={(e, filename) =>
+            actions.handleEditUserSet(e, filename)
+          }
           onRequestDeleteLesson={actions.setDeleteLessonTarget}
           onRequestBulkDeleteLesson={actions.setBulkDeleteLessonsTarget}
           onCreateLesson={() => navigate("/create-lesson")}
@@ -184,7 +196,9 @@ export default function ImportActionsPanel() {
         deleting={actions.deletingLesson}
         plan={actions.deleteLessonPlan}
         onCancel={() => actions.setDeleteLessonTarget(null)}
-        onConfirm={(deleteProgress) => void actions.handleConfirmDeleteLesson(deleteProgress)}
+        onConfirm={(deleteProgress) =>
+          void actions.handleConfirmDeleteLesson(deleteProgress)
+        }
       />
 
       {/* #2065 — destructive confirmation for removing several lessons of a

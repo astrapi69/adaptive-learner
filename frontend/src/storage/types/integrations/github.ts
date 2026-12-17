@@ -6,13 +6,13 @@
 
 import type { RegistryEntry } from "../../../lib/content/repos/registry-types";
 
-
 export interface GitHubTokenStatus {
   configured: boolean;
   source: string;
 }
 
-export type GitHubVerifyKind = "ok" | "invalid" | "rate_limit" | "network" | "error" | "no_token";
+export type GitHubVerifyKind =
+  "ok" | "invalid" | "rate_limit" | "network" | "error" | "no_token";
 
 /** Result of verifying a GitHub token (``GET /user``). */
 export interface GitHubVerifyResult {
@@ -77,9 +77,7 @@ export interface IGitHubNamespace {
    *  adds its entry to the official registry (``recommended-repos.json``).
    *  Browser (Dexie) mode only for now; API mode throws a friendly 501.
    *  Throws ``ApiError`` on any GitHub failure. */
-  createRegistryPr(
-    args: CreateRegistryPrArgs,
-  ): Promise<CreateRegistryPrResult>;
+  createRegistryPr(args: CreateRegistryPrArgs): Promise<CreateRegistryPrResult>;
 }
 
 export interface CreateRegistryPrArgs {

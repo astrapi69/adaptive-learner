@@ -1,6 +1,12 @@
 import "fake-indexeddb/auto";
 
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { MemoryRouter, useNavigate } from "react-router";
 import { afterEach, describe, expect, it } from "vitest";
 
@@ -65,6 +71,8 @@ describe("DocumentTitle follows the UI language (#3431)", () => {
     await waitFor(() => expect(document.title).toMatch(/ - Adaptive Learner$/));
 
     fireEvent.click(screen.getByTestId("to-de"));
-    await waitFor(() => expect(document.title).toBe("Einstellungen - Adaptive Learner"));
+    await waitFor(() =>
+      expect(document.title).toBe("Einstellungen - Adaptive Learner"),
+    );
   });
 });

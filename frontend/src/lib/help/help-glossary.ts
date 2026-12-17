@@ -22,12 +22,12 @@
  * codes like ``de-DE`` resolve to ``de`` before lookup.
  */
 
-import type {GlossaryEntry} from "../../types/help";
+import type { GlossaryEntry } from "../../types/help";
 
 type Bundle = {
-    category: string;
-    language: string;
-    entries: GlossaryEntry[];
+  category: string;
+  language: string;
+  entries: GlossaryEntry[];
 };
 
 // ENGLISH eager: the lingua-franca fallback is always needed, so it is
@@ -37,8 +37,8 @@ type Bundle = {
 // the vite:import-glob plugin and requires literal arguments; mutating any
 // part of the call breaks the parser (Rolldown PARSE_ERROR). See issue #1956.
 const EN_BUNDLES = import.meta.glob<Bundle>("../../data/help/*.en.json", {
-    eager: true,
-    import: "default",
+  eager: true,
+  import: "default",
 });
 // Stryker restore all
 
@@ -47,103 +47,103 @@ const EN_BUNDLES = import.meta.glob<Bundle>("../../data/help/*.en.json", {
 // excludes EN so its files are not also emitted as unused lazy chunks.
 // Stryker disable all: static arguments required by import.meta.glob (#1956).
 const LAZY_BUNDLES = import.meta.glob<Bundle>(
-    ["../../data/help/*.json", "!../../data/help/*.en.json"],
-    {import: "default"},
+  ["../../data/help/*.json", "!../../data/help/*.en.json"],
+  { import: "default" },
 );
 // Stryker restore all
 
 const SUPPORTED_LANGS = new Set([
-    "en",
-    "de",
-    "es",
-    "fr",
-    "el",
-    "pt",
-    "tr",
-    "ja",
+  "en",
+  "de",
+  "es",
+  "fr",
+  "el",
+  "pt",
+  "tr",
+  "ja",
 ]);
 
 const CATEGORY_ORDER: GlossaryEntry["category"][] = [
-    "concepts",
-    "methods",
-    "steps",
-    "features",
+  "concepts",
+  "methods",
+  "steps",
+  "features",
 ];
 
 function resolveLang(lang: string): string {
-    if (SUPPORTED_LANGS.has(lang)) return lang;
-    const base = lang.split("-")[0]?.toLowerCase();
-    return base && SUPPORTED_LANGS.has(base) ? base : "en";
+  if (SUPPORTED_LANGS.has(lang)) return lang;
+  const base = lang.split("-")[0]?.toLowerCase();
+  return base && SUPPORTED_LANGS.has(base) ? base : "en";
 }
 
 // ``${lang}:${key}`` -> entry, populated as each language loads.
 const CATALOG = new Map<string, GlossaryEntry>();
 // Per-language ordered key list (category order, then file order), the
 // stable order ``listGlossaryEntries`` walks.
-type OrderedKey = {key: string; category: GlossaryEntry["category"]};
+type OrderedKey = { key: string; category: GlossaryEntry["category"] };
 const ORDER = new Map<string, OrderedKey[]>();
 const LOADED = new Set<string>();
 const IN_FLIGHT = new Map<string, Promise<void>>();
 const LISTENERS = new Set<() => void>();
 
 function indexBundle(bundle: Bundle, order: OrderedKey[]): void {
-    const category = bundle.category as GlossaryEntry["category"];
-    for (const entry of bundle.entries) {
-        const indexed: GlossaryEntry = {...entry, category};
-        CATALOG.set(`${bundle.language}:${entry.key}`, indexed);
-        order.push({key: entry.key, category});
-    }
+  const category = bundle.category as GlossaryEntry["category"];
+  for (const entry of bundle.entries) {
+    const indexed: GlossaryEntry = { ...entry, category };
+    CATALOG.set(`${bundle.language}:${entry.key}`, indexed);
+    order.push({ key: entry.key, category });
+  }
 }
 
 // Index EN synchronously at module load from the eager bundles.
 (() => {
-    const order: OrderedKey[] = [];
-    for (const category of CATEGORY_ORDER) {
-        const bundle = EN_BUNDLES[`../../data/help/${category}.en.json`];
-        if (bundle) indexBundle(bundle as Bundle, order);
-    }
-    ORDER.set("en", order);
-    LOADED.add("en");
+  const order: OrderedKey[] = [];
+  for (const category of CATEGORY_ORDER) {
+    const bundle = EN_BUNDLES[`../../data/help/${category}.en.json`];
+    if (bundle) indexBundle(bundle as Bundle, order);
+  }
+  ORDER.set("en", order);
+  LOADED.add("en");
 })();
 
 function notify(): void {
-    for (const listener of LISTENERS) listener();
+  for (const listener of LISTENERS) listener();
 }
 
 /** Subscribe to glossary-load events (fired after a language's chunks
  *  land). Returns an unsubscribe function. */
 export function subscribeGlossary(listener: () => void): () => void {
-    LISTENERS.add(listener);
-    return () => {
-        LISTENERS.delete(listener);
-    };
+  LISTENERS.add(listener);
+  return () => {
+    LISTENERS.delete(listener);
+  };
 }
 
 /** True when the resolved language's entries are in memory. EN is always
  *  loaded (eager). */
 export function isGlossaryLoaded(lang: string): boolean {
-    return LOADED.has(resolveLang(lang));
+  return LOADED.has(resolveLang(lang));
 }
 
 /** Load and index one language's four category chunks (idempotent,
  *  de-duplicated across concurrent callers). EN is a no-op (eager). */
 async function loadOne(lang: string): Promise<void> {
-    if (LOADED.has(lang)) return;
-    let pending = IN_FLIGHT.get(lang);
-    if (!pending) {
-        pending = (async () => {
-            const order: OrderedKey[] = [];
-            for (const category of CATEGORY_ORDER) {
-                const loader = LAZY_BUNDLES[`../../data/help/${category}.${lang}.json`];
-                if (!loader) continue;
-                indexBundle((await loader()) as Bundle, order);
-            }
-            ORDER.set(lang, order);
-            LOADED.add(lang);
-        })().finally(() => IN_FLIGHT.delete(lang));
-        IN_FLIGHT.set(lang, pending);
-    }
-    return pending;
+  if (LOADED.has(lang)) return;
+  let pending = IN_FLIGHT.get(lang);
+  if (!pending) {
+    pending = (async () => {
+      const order: OrderedKey[] = [];
+      for (const category of CATEGORY_ORDER) {
+        const loader = LAZY_BUNDLES[`../../data/help/${category}.${lang}.json`];
+        if (!loader) continue;
+        indexBundle((await loader()) as Bundle, order);
+      }
+      ORDER.set(lang, order);
+      LOADED.add(lang);
+    })().finally(() => IN_FLIGHT.delete(lang));
+    IN_FLIGHT.set(lang, pending);
+  }
+  return pending;
 }
 
 /**
@@ -153,11 +153,11 @@ async function loadOne(lang: string): Promise<void> {
  * Safe to call repeatedly — EN and already-loaded languages short-circuit.
  */
 export async function loadGlossaryLanguage(lang: string): Promise<void> {
-    const resolved = resolveLang(lang);
-    if (resolved === "en") return; // EN is eager — nothing to fetch.
-    if (LOADED.has(resolved)) return;
-    await loadOne(resolved);
-    notify();
+  const resolved = resolveLang(lang);
+  if (resolved === "en") return; // EN is eager — nothing to fetch.
+  if (LOADED.has(resolved)) return;
+  await loadOne(resolved);
+  notify();
 }
 
 /**
@@ -167,15 +167,11 @@ export async function loadGlossaryLanguage(lang: string): Promise<void> {
  * localized one after ``loadGlossaryLanguage`` resolves + re-renders).
  */
 export function getGlossaryEntry(
-    key: string,
-    lang: string,
+  key: string,
+  lang: string,
 ): GlossaryEntry | null {
-    const resolved = resolveLang(lang);
-    return (
-        CATALOG.get(`${resolved}:${key}`) ??
-        CATALOG.get(`en:${key}`) ??
-        null
-    );
+  const resolved = resolveLang(lang);
+  return CATALOG.get(`${resolved}:${key}`) ?? CATALOG.get(`en:${key}`) ?? null;
 }
 
 /**
@@ -186,22 +182,21 @@ export function getGlossaryEntry(
  * parity), so the list is complete even before the localized chunks land.
  */
 export function listGlossaryEntries(
-    lang: string,
-    options?: {category?: GlossaryEntry["category"]},
+  lang: string,
+  options?: { category?: GlossaryEntry["category"] },
 ): GlossaryEntry[] {
-    const resolved = resolveLang(lang);
-    const order = ORDER.get("en") ?? ORDER.get(resolved) ?? [];
-    const out: GlossaryEntry[] = [];
-    const seen = new Set<string>();
-    for (const {key, category} of order) {
-        if (options?.category && category !== options.category) continue;
-        if (seen.has(key)) continue;
-        const best =
-            CATALOG.get(`${resolved}:${key}`) ?? CATALOG.get(`en:${key}`);
-        if (best) {
-            out.push(best);
-            seen.add(key);
-        }
+  const resolved = resolveLang(lang);
+  const order = ORDER.get("en") ?? ORDER.get(resolved) ?? [];
+  const out: GlossaryEntry[] = [];
+  const seen = new Set<string>();
+  for (const { key, category } of order) {
+    if (options?.category && category !== options.category) continue;
+    if (seen.has(key)) continue;
+    const best = CATALOG.get(`${resolved}:${key}`) ?? CATALOG.get(`en:${key}`);
+    if (best) {
+      out.push(best);
+      seen.add(key);
     }
-    return out;
+  }
+  return out;
 }

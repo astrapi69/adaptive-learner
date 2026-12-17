@@ -20,61 +20,73 @@
 import engineLessonSchema from "learn-content-engine/schema/lesson.schema.json";
 
 interface SchemaNode {
-    $ref?: string;
-    anyOf?: SchemaNode[];
-    oneOf?: SchemaNode[];
-    type?: string | string[];
-    properties?: Record<string, SchemaNode>;
-    items?: SchemaNode;
-    default?: unknown;
+  $ref?: string;
+  anyOf?: SchemaNode[];
+  oneOf?: SchemaNode[];
+  type?: string | string[];
+  properties?: Record<string, SchemaNode>;
+  items?: SchemaNode;
+  default?: unknown;
 }
 
-const ROOT = engineLessonSchema as SchemaNode & {$defs: Record<string, SchemaNode>};
+const ROOT = engineLessonSchema as SchemaNode & {
+  $defs: Record<string, SchemaNode>;
+};
 
 function resolve(node: SchemaNode): SchemaNode {
-    if (node.$ref?.startsWith("#/$defs/")) {
-        return ROOT.$defs[node.$ref.slice("#/$defs/".length)] ?? {};
-    }
-    return node;
+  if (node.$ref?.startsWith("#/$defs/")) {
+    return ROOT.$defs[node.$ref.slice("#/$defs/".length)] ?? {};
+  }
+  return node;
 }
 
 function hasType(node: SchemaNode, type: string): boolean {
-    return Array.isArray(node.type) ? node.type.includes(type) : node.type === type;
+  return Array.isArray(node.type)
+    ? node.type.includes(type)
+    : node.type === type;
 }
 
 /** The branch of a union that describes ``value`` (object or array). */
 function branchFor(node: SchemaNode, value: unknown): SchemaNode | null {
-    const resolved = resolve(node);
-    const union = resolved.anyOf ?? resolved.oneOf;
-    if (!union) return resolved;
-    for (const option of union.map(resolve)) {
-        if (Array.isArray(value) ? hasType(option, "array") : option.properties !== undefined) {
-            return option;
-        }
+  const resolved = resolve(node);
+  const union = resolved.anyOf ?? resolved.oneOf;
+  if (!union) return resolved;
+  for (const option of union.map(resolve)) {
+    if (
+      Array.isArray(value)
+        ? hasType(option, "array")
+        : option.properties !== undefined
+    ) {
+      return option;
     }
-    return null;
+  }
+  return null;
 }
 
 function fill(value: unknown, node: SchemaNode): void {
-    if (value === null || typeof value !== "object") return;
-    const schema = branchFor(node, value);
-    if (schema === null) return;
-    if (Array.isArray(value)) {
-        if (schema.items) for (const item of value) fill(item, schema.items);
-        return;
+  if (value === null || typeof value !== "object") return;
+  const schema = branchFor(node, value);
+  if (schema === null) return;
+  if (Array.isArray(value)) {
+    if (schema.items) for (const item of value) fill(item, schema.items);
+    return;
+  }
+  const target = value as Record<string, unknown>;
+  for (const [key, property] of Object.entries(schema.properties ?? {})) {
+    if (
+      !(key in target) &&
+      property.default !== undefined &&
+      property.default !== null
+    ) {
+      target[key] = structuredClone(property.default);
     }
-    const target = value as Record<string, unknown>;
-    for (const [key, property] of Object.entries(schema.properties ?? {})) {
-        if (!(key in target) && property.default !== undefined && property.default !== null) {
-            target[key] = structuredClone(property.default);
-        }
-        if (key in target) fill(target[key], property);
-    }
+    if (key in target) fill(target[key], property);
+  }
 }
 
 /** Return ``lesson`` with every missing non-null schema default filled in
  *  (in place; the same object is returned for chaining). */
 export function applyLessonSchemaDefaults<T>(lesson: T): T {
-    fill(lesson, ROOT);
-    return lesson;
+  fill(lesson, ROOT);
+  return lesson;
 }

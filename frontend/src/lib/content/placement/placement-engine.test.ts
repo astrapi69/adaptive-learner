@@ -9,7 +9,10 @@
 
 import { describe, expect, it } from "vitest";
 
-import type { ContentLessonCard, ContentSetEntry } from "../../../storage/types";
+import type {
+  ContentLessonCard,
+  ContentSetEntry,
+} from "../../../storage/types";
 import {
   autoDetectTargetLanguage,
   computePlacement,
@@ -52,9 +55,7 @@ describe("nextLessonNumber", () => {
   });
 
   it("returns max leading number + 1", () => {
-    expect(
-      nextLessonNumber(["01-a.json", "02-b.json", "15-o.json"]),
-    ).toBe(16);
+    expect(nextLessonNumber(["01-a.json", "02-b.json", "15-o.json"])).toBe(16);
   });
 
   it("handles gaps (uses the max, not the count)", () => {
@@ -62,9 +63,9 @@ describe("nextLessonNumber", () => {
   });
 
   it("ignores files without a numeric prefix", () => {
-    expect(
-      nextLessonNumber(["readme.json", "03-c.json", "notes.json"]),
-    ).toBe(4);
+    expect(nextLessonNumber(["readme.json", "03-c.json", "notes.json"])).toBe(
+      4,
+    );
   });
 
   it("accepts underscore separators", () => {
@@ -90,46 +91,78 @@ describe("suggestFilename", () => {
 
 describe("setExistsInTree / new-set detection", () => {
   const known = [
-    setEntry({ id: "fr-a1-from-de", source_language: "de", target_language: "fr", level: "A1" }),
-    setEntry({ id: "es-a1-from-en", source_language: "en", target_language: "es", level: "A1" }),
+    setEntry({
+      id: "fr-a1-from-de",
+      source_language: "de",
+      target_language: "fr",
+      level: "A1",
+    }),
+    setEntry({
+      id: "es-a1-from-en",
+      source_language: "en",
+      target_language: "es",
+      level: "A1",
+    }),
   ];
 
   it("finds an existing published set for the pair + level", () => {
     expect(
-      setExistsInTree({ source_language: "de", target_language: "fr", level: "A1" }, known),
+      setExistsInTree(
+        { source_language: "de", target_language: "fr", level: "A1" },
+        known,
+      ),
     ).toBe(true);
   });
 
   it("reports no set for a missing level (A2)", () => {
     expect(
-      setExistsInTree({ source_language: "de", target_language: "fr", level: "A2" }, known),
+      setExistsInTree(
+        { source_language: "de", target_language: "fr", level: "A2" },
+        known,
+      ),
     ).toBe(false);
   });
 
   it("reports no set for a missing pair", () => {
     expect(
-      setExistsInTree({ source_language: "de", target_language: "it", level: "A1" }, known),
+      setExistsInTree(
+        { source_language: "de", target_language: "it", level: "A1" },
+        known,
+      ),
     ).toBe(false);
   });
 
   it("ignores the sharer's own user-generated drafts", () => {
     const draftOnly = [
-      setEntry({ source: "user-generated", source_language: "de", target_language: "it", level: "A1" }),
+      setEntry({
+        source: "user-generated",
+        source_language: "de",
+        target_language: "it",
+        level: "A1",
+      }),
     ];
     expect(
-      setExistsInTree({ source_language: "de", target_language: "it", level: "A1" }, draftOnly),
+      setExistsInTree(
+        { source_language: "de", target_language: "it", level: "A1" },
+        draftOnly,
+      ),
     ).toBe(false);
   });
 });
 
 describe("computePlacement", () => {
-  const known = [setEntry({ source_language: "de", target_language: "fr", level: "A1" })];
+  const known = [
+    setEntry({ source_language: "de", target_language: "fr", level: "A1" }),
+  ];
 
   it("places a new lesson next to existing ones in a known set", () => {
     const result = computePlacement({
       meta: { source_language: "de", target_language: "fr", level: "A1" },
       topic: "Konjugation Präteritum",
-      existingLessonFilenames: Array.from({ length: 15 }, (_, i) => `${String(i + 1).padStart(2, "0")}-x.json`),
+      existingLessonFilenames: Array.from(
+        { length: 15 },
+        (_, i) => `${String(i + 1).padStart(2, "0")}-x.json`,
+      ),
       knownSets: known,
     });
     expect(result.path).toBe("sets/de/fr-a1");
@@ -161,7 +194,10 @@ describe("autoDetectTargetLanguage", () => {
 
   it("detects a non-Latin target from card fronts when the topic is silent", () => {
     expect(
-      autoDetectTargetLanguage("My deck", [card("こんにちは"), card("ありがとう")]),
+      autoDetectTargetLanguage("My deck", [
+        card("こんにちは"),
+        card("ありがとう"),
+      ]),
     ).toBe("ja");
   });
 
@@ -176,7 +212,9 @@ describe("estimateLevel", () => {
   });
 
   it("rates single-word cards as A1", () => {
-    expect(estimateLevel([card("chat"), card("chien"), card("oiseau")])).toBe("A1");
+    expect(estimateLevel([card("chat"), card("chien"), card("oiseau")])).toBe(
+      "A1",
+    );
   });
 
   it("rates long sentences above A1", () => {
@@ -198,7 +236,11 @@ describe("suggestTopic", () => {
   });
 
   it("falls back to the title when no tag dominates", () => {
-    const cards = [card("rouge", ["color"]), card("manger", ["verb"]), card("trois", ["number"])];
+    const cards = [
+      card("rouge", ["color"]),
+      card("manger", ["verb"]),
+      card("trois", ["number"]),
+    ];
     expect(suggestTopic(cards, "Gemischte Wörter")).toBe("Gemischte Wörter");
   });
 });

@@ -9,107 +9,101 @@
  */
 
 import "@testing-library/jest-dom/vitest";
-import {act, render, screen} from "@testing-library/react";
-import {MemoryRouter} from "react-router";
-import {afterEach, beforeEach, describe, expect, it, vi} from "vitest";
+import { act, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import MilestoneHost from "./MilestoneHost";
 import {
-    clearMilestoneQueue,
-    enqueueMilestone,
+  clearMilestoneQueue,
+  enqueueMilestone,
 } from "../../lib/feedback/celebrationQueue";
-import {setFeedbackIntensity} from "../../lib/feedback/feedbackPref";
-import type {Milestone} from "../../lib/feedback/milestones";
+import { setFeedbackIntensity } from "../../lib/feedback/feedbackPref";
+import type { Milestone } from "../../lib/feedback/milestones";
 
 const GAP = 500;
 const DISMISS = 3000;
 
 function streak(value: number): Milestone {
-    return {id: `streak-${value}`, type: "streak", value};
+  return { id: `streak-${value}`, type: "streak", value };
 }
 
 function renderHost() {
-    return render(
-        <MemoryRouter>
-            <MilestoneHost />
-        </MemoryRouter>,
-    );
+  return render(
+    <MemoryRouter>
+      <MilestoneHost />
+    </MemoryRouter>,
+  );
 }
 
 beforeEach(() => {
-    vi.useFakeTimers();
-    localStorage.clear();
-    clearMilestoneQueue();
+  vi.useFakeTimers();
+  localStorage.clear();
+  clearMilestoneQueue();
 });
 
 afterEach(() => {
-    vi.runOnlyPendingTimers();
-    vi.useRealTimers();
+  vi.runOnlyPendingTimers();
+  vi.useRealTimers();
 });
 
 describe("MilestoneHost", () => {
-    it("shows a queued milestone after the gap, then auto-dismisses", () => {
-        setFeedbackIntensity("normal");
-        renderHost();
-        act(() => {
-            enqueueMilestone(streak(7));
-        });
-        // Not shown until the gap elapses.
-        expect(
-            screen.queryByTestId("milestone-overlay"),
-        ).not.toBeInTheDocument();
-        act(() => {
-            vi.advanceTimersByTime(GAP);
-        });
-        expect(screen.getByTestId("milestone-overlay")).toBeInTheDocument();
-        expect(
-            screen.getByTestId("milestone-overlay-title"),
-        ).toHaveTextContent("7");
-        // Auto-dismiss after the display window.
-        act(() => {
-            vi.advanceTimersByTime(DISMISS);
-        });
-        expect(
-            screen.queryByTestId("milestone-overlay"),
-        ).not.toBeInTheDocument();
+  it("shows a queued milestone after the gap, then auto-dismisses", () => {
+    setFeedbackIntensity("normal");
+    renderHost();
+    act(() => {
+      enqueueMilestone(streak(7));
     });
+    // Not shown until the gap elapses.
+    expect(screen.queryByTestId("milestone-overlay")).not.toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(GAP);
+    });
+    expect(screen.getByTestId("milestone-overlay")).toBeInTheDocument();
+    expect(screen.getByTestId("milestone-overlay-title")).toHaveTextContent(
+      "7",
+    );
+    // Auto-dismiss after the display window.
+    act(() => {
+      vi.advanceTimersByTime(DISMISS);
+    });
+    expect(screen.queryByTestId("milestone-overlay")).not.toBeInTheDocument();
+  });
 
-    it("shows multiple milestones sequentially", () => {
-        setFeedbackIntensity("normal");
-        renderHost();
-        act(() => {
-            enqueueMilestone(streak(7));
-            enqueueMilestone(streak(30));
-        });
-        act(() => {
-            vi.advanceTimersByTime(GAP);
-        });
-        expect(
-            screen.getByTestId("milestone-overlay-title"),
-        ).toHaveTextContent("7");
-        // Dismiss the first, then the gap before the second.
-        act(() => {
-            vi.advanceTimersByTime(DISMISS);
-        });
-        act(() => {
-            vi.advanceTimersByTime(GAP);
-        });
-        expect(
-            screen.getByTestId("milestone-overlay-title"),
-        ).toHaveTextContent("30");
+  it("shows multiple milestones sequentially", () => {
+    setFeedbackIntensity("normal");
+    renderHost();
+    act(() => {
+      enqueueMilestone(streak(7));
+      enqueueMilestone(streak(30));
     });
+    act(() => {
+      vi.advanceTimersByTime(GAP);
+    });
+    expect(screen.getByTestId("milestone-overlay-title")).toHaveTextContent(
+      "7",
+    );
+    // Dismiss the first, then the gap before the second.
+    act(() => {
+      vi.advanceTimersByTime(DISMISS);
+    });
+    act(() => {
+      vi.advanceTimersByTime(GAP);
+    });
+    expect(screen.getByTestId("milestone-overlay-title")).toHaveTextContent(
+      "30",
+    );
+  });
 
-    it("suppresses overlays under subtle intensity", () => {
-        setFeedbackIntensity("subtle");
-        renderHost();
-        act(() => {
-            enqueueMilestone(streak(7));
-        });
-        act(() => {
-            vi.advanceTimersByTime(GAP + DISMISS);
-        });
-        expect(
-            screen.queryByTestId("milestone-overlay"),
-        ).not.toBeInTheDocument();
+  it("suppresses overlays under subtle intensity", () => {
+    setFeedbackIntensity("subtle");
+    renderHost();
+    act(() => {
+      enqueueMilestone(streak(7));
     });
+    act(() => {
+      vi.advanceTimersByTime(GAP + DISMISS);
+    });
+    expect(screen.queryByTestId("milestone-overlay")).not.toBeInTheDocument();
+  });
 });

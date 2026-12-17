@@ -40,10 +40,15 @@ vi.mock("../../../storage", () => ({
 vi.mock("../../../utils/notify", () => ({
   notify: { error: notifyError, success: notifySuccess },
 }));
-vi.mock("../../../lib/content/repos/content-repo-validate", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../../../lib/content/repos/content-repo-validate")>()),
-  validateUserRepo,
-}));
+vi.mock(
+  "../../../lib/content/repos/content-repo-validate",
+  async (importOriginal) => ({
+    ...(await importOriginal<
+      typeof import("../../../lib/content/repos/content-repo-validate")
+    >()),
+    validateUserRepo,
+  }),
+);
 vi.mock("../../../lib/content/repos/github-fetch", () => ({
   fetchLatestCommitSha,
   fetchGitHubFileText,
@@ -122,7 +127,9 @@ describe("RegistrySubmitSection", () => {
       languages: ["de-fr"],
       validation: { status: "validated", index_schema_version: "1.0" },
     });
-    expect(screen.getByTestId("registry-status")).toHaveTextContent(/validated/i);
+    expect(screen.getByTestId("registry-status")).toHaveTextContent(
+      /validated/i,
+    );
     // The manual "propose" edit link is always offered.
     expect(screen.getByTestId("registry-edit-link").querySelector("a, button"));
   });
@@ -185,6 +192,9 @@ describe("RegistrySubmitSection", () => {
     await screen.findByTestId("registry-json");
     const button = screen.getByTestId("registry-create-pr");
     expect(button).toBeDisabled();
-    expect(button).toHaveAttribute("title", "Only available in the browser version of the app.");
+    expect(button).toHaveAttribute(
+      "title",
+      "Only available in the browser version of the app.",
+    );
   });
 });

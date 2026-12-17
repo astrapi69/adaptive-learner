@@ -12,9 +12,10 @@ import { describe, expect, it, vi } from "vitest";
 
 import { ReorderList, ReorderRow } from "./ReorderRow";
 
-function renderRow(
-  overrides: Partial<Parameters<typeof ReorderRow>[0]> = {},
-): { onMoveUp: ReturnType<typeof vi.fn>; onMoveDown: ReturnType<typeof vi.fn> } {
+function renderRow(overrides: Partial<Parameters<typeof ReorderRow>[0]> = {}): {
+  onMoveUp: ReturnType<typeof vi.fn>;
+  onMoveDown: ReturnType<typeof vi.fn>;
+} {
   const onMoveUp = vi.fn();
   const onMoveDown = vi.fn();
   render(
@@ -53,15 +54,46 @@ describe("ReorderRow", () => {
   });
 
   it.each([
-    { index: 0, count: 3, upDisabled: true, downDisabled: false, name: "first row" },
-    { index: 1, count: 3, upDisabled: false, downDisabled: false, name: "middle row" },
-    { index: 2, count: 3, upDisabled: false, downDisabled: true, name: "last row" },
-    { index: 0, count: 1, upDisabled: true, downDisabled: true, name: "only row" },
-  ])("disables the arrows at the list edges ($name)", ({ index, count, upDisabled, downDisabled }) => {
-    renderRow({ index, count });
-    expect(screen.getByTestId("row-b-up").hasAttribute("disabled")).toBe(upDisabled);
-    expect(screen.getByTestId("row-b-down").hasAttribute("disabled")).toBe(downDisabled);
-  });
+    {
+      index: 0,
+      count: 3,
+      upDisabled: true,
+      downDisabled: false,
+      name: "first row",
+    },
+    {
+      index: 1,
+      count: 3,
+      upDisabled: false,
+      downDisabled: false,
+      name: "middle row",
+    },
+    {
+      index: 2,
+      count: 3,
+      upDisabled: false,
+      downDisabled: true,
+      name: "last row",
+    },
+    {
+      index: 0,
+      count: 1,
+      upDisabled: true,
+      downDisabled: true,
+      name: "only row",
+    },
+  ])(
+    "disables the arrows at the list edges ($name)",
+    ({ index, count, upDisabled, downDisabled }) => {
+      renderRow({ index, count });
+      expect(screen.getByTestId("row-b-up").hasAttribute("disabled")).toBe(
+        upDisabled,
+      );
+      expect(screen.getByTestId("row-b-down").hasAttribute("disabled")).toBe(
+        downDisabled,
+      );
+    },
+  );
 
   it("calls the move handlers on click", () => {
     const { onMoveUp, onMoveDown } = renderRow();

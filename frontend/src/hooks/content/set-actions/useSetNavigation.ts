@@ -43,10 +43,18 @@ export function useSetNavigation({ navigate }: UseSetNavigationDeps) {
     // cached lesson. Future enhancements can swap this for
     // a dedicated per-set lesson list page.
     try {
-      const listing = await getStorage().contentLoader.listLessons(entry.source, entry.id);
+      const listing = await getStorage().contentLoader.listLessons(
+        entry.source,
+        entry.id,
+      );
       const first = listing.lessons[0];
       if (!first) {
-        notify.warning(t("content.warning.no_lessons_in_set", "This set has no lessons yet."));
+        notify.warning(
+          t(
+            "content.warning.no_lessons_in_set",
+            "This set has no lessons yet.",
+          ),
+        );
         return;
       }
       const slug = sourceSlug(entry.source);
@@ -58,7 +66,10 @@ export function useSetNavigation({ navigate }: UseSetNavigationDeps) {
         `/lesson/${encodeURIComponent(slug)}/${encodeURIComponent(entry.id)}/${encodeURIComponent(first)}${hash}`,
       );
     } catch (err) {
-      notify.error(t("content.error.open_failed", "Could not open the lesson."), { error: err });
+      notify.error(
+        t("content.error.open_failed", "Could not open the lesson."),
+        { error: err },
+      );
     }
   };
 
@@ -68,7 +79,10 @@ export function useSetNavigation({ navigate }: UseSetNavigationDeps) {
   // (Phase 59C). Every other own set (created / imported / adaptive)
   // opens the pre-filled Lesson Creator, which overwrites the same set
   // on save (#1740).
-  const handleEditUserSet = (entry: ContentSetEntry, lessonFilename?: string) => {
+  const handleEditUserSet = (
+    entry: ContentSetEntry,
+    lessonFilename?: string,
+  ) => {
     if (entry.domain === "analysis") {
       const convId = entry.id.replace(/^analysis-/, "");
       navigate(`/import/${encodeURIComponent(convId)}`);
@@ -79,7 +93,9 @@ export function useSetNavigation({ navigate }: UseSetNavigationDeps) {
     // keeps the historical "first lesson" landing.
     const base = `/create-lesson/edit/${encodeURIComponent(entry.source)}/${encodeURIComponent(entry.id)}`;
     navigate(
-      lessonFilename ? `${base}?lesson=${encodeURIComponent(lessonFilename)}` : base,
+      lessonFilename
+        ? `${base}?lesson=${encodeURIComponent(lessonFilename)}`
+        : base,
     );
   };
 

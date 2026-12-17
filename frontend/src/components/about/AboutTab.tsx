@@ -63,10 +63,7 @@ export default function AboutTab() {
       className="mt-6"
     >
       {loading && (
-        <p
-          data-testid="about-loading"
-          className="muted py-4 px-0"
-        >
+        <p data-testid="about-loading" className="muted py-4 px-0">
           {t("about.loading", "Loading information…")}
         </p>
       )}
@@ -80,10 +77,7 @@ export default function AboutTab() {
         </p>
       )}
       {info && (
-        <div
-          data-testid="about-content"
-          className="flex flex-col gap-4"
-        >
+        <div data-testid="about-content" className="flex flex-col gap-4">
           <StrangBadge t={t} />
           <VersionSection info={info} t={t} />
           <SystemInfoSection info={info} storageMode={storageMode} t={t} />

@@ -101,9 +101,7 @@ export default function ContentRepoRow({
           aria-hidden="true"
         />
         <span className="font-medium">{source}</span>
-        <span className="text-xs text-[var(--fg-muted)]">
-          @{repo.branch}
-        </span>
+        <span className="text-xs text-[var(--fg-muted)]">@{repo.branch}</span>
         {/* #1319 — one unified, typed category badge (official /
             private / validated / unverified) replaces the previously
             scattered trust + coach + recommended inline badges. */}
@@ -140,7 +138,7 @@ export default function ContentRepoRow({
           {t("content_repo.rating.label", "Your rating")}
         </span>
         {[1, 2, 3, 4, 5].map((n) => {
-          const rated = (rating) >= n;
+          const rated = rating >= n;
           return (
             <button
               key={n}
@@ -148,7 +146,7 @@ export default function ContentRepoRow({
               className="inline-flex h-11 w-7 items-center justify-center text-[var(--star)]"
               onClick={() => onRate(n)}
               role="radio"
-              aria-checked={(rating) === n}
+              aria-checked={rating === n}
               aria-label={t(
                 "content_repo.rating.star",
                 "Rate {n} of 5",
@@ -173,8 +171,7 @@ export default function ContentRepoRow({
           data-testid={`content-repo-syncing-${repo.owner}-${repo.repo}`}
         >
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-          {progressLabel ??
-            t("content_repo.progress.syncing", "Syncing…")}
+          {progressLabel ?? t("content_repo.progress.syncing", "Syncing…")}
         </p>
       )}
       {rowError && !isSyncing && (
@@ -328,7 +325,10 @@ export default function ContentRepoRow({
               {share.qr && (
                 <img
                   src={share.qr}
-                  alt={t("content_repo.share.qr_alt", "QR code for the share link")}
+                  alt={t(
+                    "content_repo.share.qr_alt",
+                    "QR code for the share link",
+                  )}
                   className="mt-3 rounded-sm"
                   width={180}
                   height={180}

@@ -76,10 +76,16 @@ export default function ValidationReport({
   return (
     <div className="flex flex-col gap-3" data-testid={testId}>
       <div>
-        <h3 className="text-lg font-semibold text-fg-primary" data-testid="validation-report-set">
+        <h3
+          className="text-lg font-semibold text-fg-primary"
+          data-testid="validation-report-set"
+        >
           {setName}
         </h3>
-        <p className="text-sm text-fg-muted" data-testid="validation-report-summary">
+        <p
+          className="text-sm text-fg-muted"
+          data-testid="validation-report-summary"
+        >
           {summaryText}
         </p>
       </div>
@@ -112,7 +118,10 @@ export default function ValidationReport({
           {allOkText}
         </p>
       ) : (
-        <ul className="flex flex-col gap-2" data-testid="validation-report-items">
+        <ul
+          className="flex flex-col gap-2"
+          data-testid="validation-report-items"
+        >
           {items.map((item) => (
             <li
               key={item.cardId}

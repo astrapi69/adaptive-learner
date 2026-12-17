@@ -60,10 +60,12 @@ function mockLessons() {
     version: "1.0.0",
     lessons: LESSONS.map((l) => `${l.id}.json`),
   });
-  getLesson.mockImplementation((_source: string, _setId: string, filename: string) => {
-    const found = LESSONS.find((l) => `${l.id}.json` === filename)!;
-    return Promise.resolve(found);
-  });
+  getLesson.mockImplementation(
+    (_source: string, _setId: string, filename: string) => {
+      const found = LESSONS.find((l) => `${l.id}.json` === filename)!;
+      return Promise.resolve(found);
+    },
+  );
 }
 
 async function renderExpanded() {
@@ -89,7 +91,9 @@ async function renderExpanded() {
 function orderOf(): string[] {
   return screen
     .getAllByTestId(/^set-lesson-mein-buch-.+\.json$/)
-    .map((el) => el.getAttribute("data-testid")!.replace("set-lesson-mein-buch-", ""));
+    .map((el) =>
+      el.getAttribute("data-testid")!.replace("set-lesson-mein-buch-", ""),
+    );
 }
 
 beforeEach(() => {
@@ -104,33 +108,59 @@ afterEach(() => {
 describe("SetLessonList - reorder", () => {
   it("shows the natural order when nothing was reordered", async () => {
     await renderExpanded();
-    expect(orderOf()).toEqual(["epilog.json", "kapitel-1.json", "kapitel-2.json"]);
+    expect(orderOf()).toEqual([
+      "epilog.json",
+      "kapitel-1.json",
+      "kapitel-2.json",
+    ]);
   });
 
   it("moves a lesson down and reflects the new order immediately", async () => {
     await renderExpanded();
-    fireEvent.click(screen.getByTestId("set-lesson-down-mein-buch-epilog.json"));
-    expect(orderOf()).toEqual(["kapitel-1.json", "epilog.json", "kapitel-2.json"]);
+    fireEvent.click(
+      screen.getByTestId("set-lesson-down-mein-buch-epilog.json"),
+    );
+    expect(orderOf()).toEqual([
+      "kapitel-1.json",
+      "epilog.json",
+      "kapitel-2.json",
+    ]);
   });
 
   it("moves a lesson up", async () => {
     await renderExpanded();
-    fireEvent.click(screen.getByTestId("set-lesson-up-mein-buch-kapitel-2.json"));
-    expect(orderOf()).toEqual(["epilog.json", "kapitel-2.json", "kapitel-1.json"]);
+    fireEvent.click(
+      screen.getByTestId("set-lesson-up-mein-buch-kapitel-2.json"),
+    );
+    expect(orderOf()).toEqual([
+      "epilog.json",
+      "kapitel-2.json",
+      "kapitel-1.json",
+    ]);
   });
 
   it("disables Up on the first row and Down on the last (edge behaviour)", async () => {
     await renderExpanded();
-    expect(screen.getByTestId("set-lesson-up-mein-buch-epilog.json")).toBeDisabled();
-    expect(screen.getByTestId("set-lesson-down-mein-buch-kapitel-2.json")).toBeDisabled();
+    expect(
+      screen.getByTestId("set-lesson-up-mein-buch-epilog.json"),
+    ).toBeDisabled();
+    expect(
+      screen.getByTestId("set-lesson-down-mein-buch-kapitel-2.json"),
+    ).toBeDisabled();
     // Middle rows can move both ways.
-    expect(screen.getByTestId("set-lesson-up-mein-buch-kapitel-1.json")).not.toBeDisabled();
-    expect(screen.getByTestId("set-lesson-down-mein-buch-kapitel-1.json")).not.toBeDisabled();
+    expect(
+      screen.getByTestId("set-lesson-up-mein-buch-kapitel-1.json"),
+    ).not.toBeDisabled();
+    expect(
+      screen.getByTestId("set-lesson-down-mein-buch-kapitel-1.json"),
+    ).not.toBeDisabled();
   });
 
   it("announces the new position for screen readers (aria-live)", async () => {
     await renderExpanded();
-    fireEvent.click(screen.getByTestId("set-lesson-down-mein-buch-epilog.json"));
+    fireEvent.click(
+      screen.getByTestId("set-lesson-down-mein-buch-epilog.json"),
+    );
     const live = screen.getByTestId("set-lessons-announce-mein-buch");
     expect(live).toHaveTextContent(/Epilog/);
     expect(live).toHaveTextContent(/2/);
@@ -148,19 +178,31 @@ describe("SetLessonList - reorder", () => {
     );
     fireEvent.click(screen.getByTestId("set-lessons-toggle-mein-buch"));
     await waitFor(() => screen.getByTestId("set-lesson-mein-buch-epilog.json"));
-    fireEvent.click(screen.getByTestId("set-lesson-down-mein-buch-epilog.json"));
-    expect(orderOf()).toEqual(["kapitel-1.json", "epilog.json", "kapitel-2.json"]);
+    fireEvent.click(
+      screen.getByTestId("set-lesson-down-mein-buch-epilog.json"),
+    );
+    expect(orderOf()).toEqual([
+      "kapitel-1.json",
+      "epilog.json",
+      "kapitel-2.json",
+    ]);
     unmount();
 
     // Fresh mount reads the persisted order.
     await renderExpanded();
-    expect(orderOf()).toEqual(["kapitel-1.json", "epilog.json", "kapitel-2.json"]);
+    expect(orderOf()).toEqual([
+      "kapitel-1.json",
+      "epilog.json",
+      "kapitel-2.json",
+    ]);
   });
 
   it("edits the row's own lesson (#2210): carries this row's filename, never the first", async () => {
     const { onEditLesson } = await renderExpanded();
     // Edit the third lesson; the target must be that row's filename, not epilog.
-    fireEvent.click(screen.getByTestId("set-lesson-edit-mein-buch-kapitel-2.json"));
+    fireEvent.click(
+      screen.getByTestId("set-lesson-edit-mein-buch-kapitel-2.json"),
+    );
     expect(onEditLesson).toHaveBeenCalledTimes(1);
     expect(onEditLesson).toHaveBeenCalledWith(
       expect.objectContaining({ id: "mein-buch" }),
@@ -170,9 +212,13 @@ describe("SetLessonList - reorder", () => {
 
   it("edit target follows the row after a reorder (identity, not position)", async () => {
     const { onEditLesson } = await renderExpanded();
-    fireEvent.click(screen.getByTestId("set-lesson-down-mein-buch-epilog.json"));
+    fireEvent.click(
+      screen.getByTestId("set-lesson-down-mein-buch-epilog.json"),
+    );
     // Epilog is now second; editing it still carries its own filename.
-    fireEvent.click(screen.getByTestId("set-lesson-edit-mein-buch-epilog.json"));
+    fireEvent.click(
+      screen.getByTestId("set-lesson-edit-mein-buch-epilog.json"),
+    );
     expect(onEditLesson).toHaveBeenCalledWith(
       expect.objectContaining({ id: "mein-buch" }),
       "epilog.json",
@@ -181,9 +227,13 @@ describe("SetLessonList - reorder", () => {
 
   it("keeps identities intact: the delete target still carries the row's filename", async () => {
     const { onRequestDelete } = await renderExpanded();
-    fireEvent.click(screen.getByTestId("set-lesson-down-mein-buch-epilog.json"));
+    fireEvent.click(
+      screen.getByTestId("set-lesson-down-mein-buch-epilog.json"),
+    );
     // Delete the moved lesson; the filename passed up is unchanged by the move.
-    fireEvent.click(screen.getByTestId("set-lesson-delete-mein-buch-epilog.json"));
+    fireEvent.click(
+      screen.getByTestId("set-lesson-delete-mein-buch-epilog.json"),
+    );
     expect(onRequestDelete).toHaveBeenCalledWith(
       expect.objectContaining({ filename: "epilog.json", title: "Epilog" }),
     );
@@ -194,30 +244,48 @@ describe("SetLessonList - multi-select delete (#2065)", () => {
   it("entering select mode replaces the per-row actions with checkboxes", async () => {
     await renderExpanded();
     // Default: row actions present, no checkboxes.
-    expect(screen.getByTestId("set-lesson-delete-mein-buch-epilog.json")).toBeInTheDocument();
-    expect(screen.queryByTestId("set-lesson-select-mein-buch-epilog.json")).toBeNull();
+    expect(
+      screen.getByTestId("set-lesson-delete-mein-buch-epilog.json"),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByTestId("set-lesson-select-mein-buch-epilog.json"),
+    ).toBeNull();
 
     fireEvent.click(screen.getByTestId("set-lessons-select-toggle-mein-buch"));
 
     // Now: checkboxes present, per-row Delete/Edit/Up/Down gone.
-    expect(screen.getByTestId("set-lesson-select-mein-buch-epilog.json")).toBeInTheDocument();
-    expect(screen.queryByTestId("set-lesson-delete-mein-buch-epilog.json")).toBeNull();
-    expect(screen.queryByTestId("set-lesson-up-mein-buch-kapitel-1.json")).toBeNull();
+    expect(
+      screen.getByTestId("set-lesson-select-mein-buch-epilog.json"),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByTestId("set-lesson-delete-mein-buch-epilog.json"),
+    ).toBeNull();
+    expect(
+      screen.queryByTestId("set-lesson-up-mein-buch-kapitel-1.json"),
+    ).toBeNull();
   });
 
   it("Select all checks every lesson; the delete button carries the count", async () => {
     await renderExpanded();
     fireEvent.click(screen.getByTestId("set-lessons-select-toggle-mein-buch"));
     fireEvent.click(screen.getByTestId("set-lessons-select-all-mein-buch"));
-    expect(screen.getByTestId("set-lessons-bulk-bar-mein-buch")).toHaveTextContent("3 selected");
-    expect(screen.getByTestId("set-lessons-bulk-delete-mein-buch")).toHaveTextContent("Delete 3");
+    expect(
+      screen.getByTestId("set-lessons-bulk-bar-mein-buch"),
+    ).toHaveTextContent("3 selected");
+    expect(
+      screen.getByTestId("set-lessons-bulk-delete-mein-buch"),
+    ).toHaveTextContent("Delete 3");
   });
 
   it("requests the bulk delete with exactly the checked filenames", async () => {
     const { onRequestBulkDelete } = await renderExpanded();
     fireEvent.click(screen.getByTestId("set-lessons-select-toggle-mein-buch"));
-    fireEvent.click(screen.getByTestId("set-lesson-select-mein-buch-epilog.json"));
-    fireEvent.click(screen.getByTestId("set-lesson-select-mein-buch-kapitel-2.json"));
+    fireEvent.click(
+      screen.getByTestId("set-lesson-select-mein-buch-epilog.json"),
+    );
+    fireEvent.click(
+      screen.getByTestId("set-lesson-select-mein-buch-kapitel-2.json"),
+    );
     fireEvent.click(screen.getByTestId("set-lessons-bulk-delete-mein-buch"));
     expect(onRequestBulkDelete).toHaveBeenCalledTimes(1);
     const target = onRequestBulkDelete.mock.calls[0][0];
@@ -228,17 +296,27 @@ describe("SetLessonList - multi-select delete (#2065)", () => {
   it("the delete button is disabled while nothing is selected", async () => {
     await renderExpanded();
     fireEvent.click(screen.getByTestId("set-lessons-select-toggle-mein-buch"));
-    expect(screen.getByTestId("set-lessons-bulk-delete-mein-buch")).toBeDisabled();
-    fireEvent.click(screen.getByTestId("set-lesson-select-mein-buch-epilog.json"));
-    expect(screen.getByTestId("set-lessons-bulk-delete-mein-buch")).not.toBeDisabled();
+    expect(
+      screen.getByTestId("set-lessons-bulk-delete-mein-buch"),
+    ).toBeDisabled();
+    fireEvent.click(
+      screen.getByTestId("set-lesson-select-mein-buch-epilog.json"),
+    );
+    expect(
+      screen.getByTestId("set-lessons-bulk-delete-mein-buch"),
+    ).not.toBeDisabled();
   });
 
   it("Cancel exits select mode and restores the per-row actions", async () => {
     await renderExpanded();
     fireEvent.click(screen.getByTestId("set-lessons-select-toggle-mein-buch"));
-    fireEvent.click(screen.getByTestId("set-lesson-select-mein-buch-epilog.json"));
+    fireEvent.click(
+      screen.getByTestId("set-lesson-select-mein-buch-epilog.json"),
+    );
     fireEvent.click(screen.getByTestId("set-lessons-select-cancel-mein-buch"));
-    expect(screen.getByTestId("set-lesson-delete-mein-buch-epilog.json")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("set-lesson-delete-mein-buch-epilog.json"),
+    ).toBeInTheDocument();
     expect(screen.queryByTestId("set-lessons-bulk-bar-mein-buch")).toBeNull();
   });
 });

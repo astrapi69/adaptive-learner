@@ -20,24 +20,25 @@
  * });
  */
 
-import {resolveExerciseVariables as engineResolveExerciseVariables} from "learn-content-engine";
+import { resolveExerciseVariables as engineResolveExerciseVariables } from "learn-content-engine";
 import type {
-    ResolveExerciseVariablesOptions,
-    ResolvedExerciseVariables as EngineResolvedExerciseVariables,
+  ResolveExerciseVariablesOptions,
+  ResolvedExerciseVariables as EngineResolvedExerciseVariables,
 } from "learn-content-engine";
 
-import type {ContentLessonExercise} from "../../../storage/types";
+import type { ContentLessonExercise } from "../../../storage/types";
 
-export {evaluateExpression} from "learn-content-engine";
+export { evaluateExpression } from "learn-content-engine";
 
 /** The engine's resolution result for an app exercise. */
-export type ResolvedExerciseVariables = EngineResolvedExerciseVariables<ContentLessonExercise>;
+export type ResolvedExerciseVariables =
+  EngineResolvedExerciseVariables<ContentLessonExercise>;
 
 /** Resolves an exercise's ``variables`` (if any) into a concrete instance,
  *  replaying ``options.values`` where given. Delegates to the engine. */
 export function resolveExerciseVariables(
-    exercise: ContentLessonExercise,
-    options?: ResolveExerciseVariablesOptions,
+  exercise: ContentLessonExercise,
+  options?: ResolveExerciseVariablesOptions,
 ): ResolvedExerciseVariables {
-    return engineResolveExerciseVariables(exercise, options);
+  return engineResolveExerciseVariables(exercise, options);
 }

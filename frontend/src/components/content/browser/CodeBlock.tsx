@@ -34,8 +34,7 @@ export default function CodeBlock({ code, language, output }: CodeBlockProps) {
     void (async () => {
       try {
         const hljs = (await import("../../../lib/content/media/hljs")).default;
-        const lang =
-          language && hljs.getLanguage(language) ? language : null;
+        const lang = language && hljs.getLanguage(language) ? language : null;
         // highlight.js HTML-escapes the input and only adds its own
         // <span> token markup, so the result is safe to inject.
         const result = lang

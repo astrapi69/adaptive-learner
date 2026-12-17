@@ -1,10 +1,10 @@
 /** Tests for the set-completion review aggregation (#2792). */
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
-import {buildSetReview} from "./set-review";
-import type {ElementError} from "../../storage/types/learning/element-errors";
-import type {LessonProgress} from "../../storage/types";
+import { buildSetReview } from "./set-review";
+import type { ElementError } from "../../storage/types/learning/element-errors";
+import type { LessonProgress } from "../../storage/types";
 
 function err(over: Partial<ElementError> = {}): ElementError {
   return {
@@ -54,8 +54,18 @@ describe("buildSetReview", () => {
   it("sums the headline figures across the whole set", () => {
     const review = buildSetReview({
       setId: "s1",
-      errors: [err({error_count: 3}), err({id: "e2", error_count: 2, mastered: true})],
-      progress: [progress(), progress({id: "p2", lesson_filename: "02.json", time_spent_seconds: 60})],
+      errors: [
+        err({ error_count: 3 }),
+        err({ id: "e2", error_count: 2, mastered: true }),
+      ],
+      progress: [
+        progress(),
+        progress({
+          id: "p2",
+          lesson_filename: "02.json",
+          time_spent_seconds: 60,
+        }),
+      ],
     });
     expect(review.totalErrors).toBe(5);
     expect(review.elementsTracked).toBe(2);
@@ -69,8 +79,14 @@ describe("buildSetReview", () => {
   it("ignores rows from other sets (the set is the scope)", () => {
     const review = buildSetReview({
       setId: "s1",
-      errors: [err({error_count: 3}), err({id: "e2", set_id: "other", error_count: 99})],
-      progress: [progress(), progress({id: "p2", set_id: "other", time_spent_seconds: 9999})],
+      errors: [
+        err({ error_count: 3 }),
+        err({ id: "e2", set_id: "other", error_count: 99 }),
+      ],
+      progress: [
+        progress(),
+        progress({ id: "p2", set_id: "other", time_spent_seconds: 9999 }),
+      ],
     });
     expect(review.totalErrors).toBe(3);
     expect(review.timeSpentSeconds).toBe(120);
@@ -80,9 +96,9 @@ describe("buildSetReview", () => {
     const review = buildSetReview({
       setId: "s1",
       errors: [
-        err({lesson_id: "01.json", error_count: 1}),
-        err({id: "e2", lesson_id: "02.json", error_count: 4}),
-        err({id: "e3", lesson_id: "02.json", error_count: 2}),
+        err({ lesson_id: "01.json", error_count: 1 }),
+        err({ id: "e2", lesson_id: "02.json", error_count: 4 }),
+        err({ id: "e3", lesson_id: "02.json", error_count: 2 }),
       ],
       progress: [],
     });
@@ -96,20 +112,29 @@ describe("buildSetReview", () => {
     const review = buildSetReview({
       setId: "s1",
       errors: [
-        err({element_type: "free_text", error_count: 2}),
-        err({id: "e2", element_type: "matching", error_count: 5}),
+        err({ element_type: "free_text", error_count: 2 }),
+        err({ id: "e2", element_type: "matching", error_count: 5 }),
       ],
       progress: [],
     });
-    expect(review.byType[0]).toEqual({type: "matching", errors: 5, elements: 1});
+    expect(review.byType[0]).toEqual({
+      type: "matching",
+      errors: 5,
+      elements: 1,
+    });
   });
 
   it("ranks weak spots unmastered-first, then by error count", () => {
     const review = buildSetReview({
       setId: "s1",
       errors: [
-        err({id: "a", element_key: "mastered-many", error_count: 9, mastered: true}),
-        err({id: "b", element_key: "open-few", error_count: 1}),
+        err({
+          id: "a",
+          element_key: "mastered-many",
+          error_count: 9,
+          mastered: true,
+        }),
+        err({ id: "b", element_key: "open-few", error_count: 1 }),
       ],
       progress: [],
     });
@@ -120,7 +145,7 @@ describe("buildSetReview", () => {
   });
 
   it("reports an empty, non-crashing review when nothing was recorded", () => {
-    const review = buildSetReview({setId: "s1", errors: [], progress: []});
+    const review = buildSetReview({ setId: "s1", errors: [], progress: [] });
     expect(review.totalErrors).toBe(0);
     expect(review.masteredShare).toBe(0);
     expect(review.byLesson).toEqual([]);
@@ -131,7 +156,7 @@ describe("buildSetReview", () => {
   it("counts an element with zero errors as tracked but not as a weak spot", () => {
     const review = buildSetReview({
       setId: "s1",
-      errors: [err({error_count: 0, mastered: true})],
+      errors: [err({ error_count: 0, mastered: true })],
       progress: [],
     });
     expect(review.elementsTracked).toBe(1);
@@ -149,13 +174,17 @@ describe("buildSetReview: mastered and open follow the errors, not the SRS flag 
    * as "0 % mastered, 12 open" although the learner scored 9 of 12.
    */
   function firstRun(): ElementError[] {
-    return Array.from({length: 12}, (_, i) =>
-      err({id: `e${i}`, element_key: `k${i}`, error_count: i < 3 ? 1 : 0}),
+    return Array.from({ length: 12 }, (_, i) =>
+      err({ id: `e${i}`, element_key: `k${i}`, error_count: i < 3 ? 1 : 0 }),
     );
   }
 
   it("counts an element as open only while it has an error and is not mastered", () => {
-    const review = buildSetReview({setId: "s1", errors: firstRun(), progress: []});
+    const review = buildSetReview({
+      setId: "s1",
+      errors: firstRun(),
+      progress: [],
+    });
     expect(review.elementsTracked).toBe(12);
     expect(review.totalErrors).toBe(3);
     expect(review.elementsOpen).toBe(3);
@@ -165,15 +194,15 @@ describe("buildSetReview: mastered and open follow the errors, not the SRS flag 
 
   it("closes an open element once the SRS marks it mastered", () => {
     const rows = firstRun();
-    rows[0] = err({...rows[0], mastered: true, correct_streak: 3});
-    const review = buildSetReview({setId: "s1", errors: rows, progress: []});
+    rows[0] = err({ ...rows[0], mastered: true, correct_streak: 3 });
+    const review = buildSetReview({ setId: "s1", errors: rows, progress: [] });
     expect(review.elementsOpen).toBe(2);
     expect(review.elementsMastered).toBe(10);
     expect(review.masteredShare).toBe(83);
   });
 
   it("reports zero open and a zero share when nothing was recorded", () => {
-    const review = buildSetReview({setId: "s1", errors: [], progress: []});
+    const review = buildSetReview({ setId: "s1", errors: [], progress: [] });
     expect(review.elementsTracked).toBe(0);
     expect(review.elementsOpen).toBe(0);
     expect(review.elementsMastered).toBe(0);
@@ -181,21 +210,42 @@ describe("buildSetReview: mastered and open follow the errors, not the SRS flag 
   });
 
   it.each([
-    ["every element wrong, none mastered", {wrong: 12, masteredOfWrong: 0}, {open: 12, share: 0}],
-    ["every element right", {wrong: 0, masteredOfWrong: 0}, {open: 0, share: 100}],
-    ["every wrong element mastered since", {wrong: 3, masteredOfWrong: 3}, {open: 0, share: 100}],
-  ])("partitions the tracked elements into open + mastered with %s", (_name, shape, expected) => {
-    const rows = Array.from({length: 12}, (_, i) =>
-      err({
-        id: `e${i}`,
-        element_key: `k${i}`,
-        error_count: i < shape.wrong ? 2 : 0,
-        mastered: i < shape.masteredOfWrong,
-      }),
-    );
-    const review = buildSetReview({setId: "s1", errors: rows, progress: []});
-    expect(review.elementsOpen).toBe(expected.open);
-    expect(review.masteredShare).toBe(expected.share);
-    expect(review.elementsOpen + review.elementsMastered).toBe(review.elementsTracked);
-  });
+    [
+      "every element wrong, none mastered",
+      { wrong: 12, masteredOfWrong: 0 },
+      { open: 12, share: 0 },
+    ],
+    [
+      "every element right",
+      { wrong: 0, masteredOfWrong: 0 },
+      { open: 0, share: 100 },
+    ],
+    [
+      "every wrong element mastered since",
+      { wrong: 3, masteredOfWrong: 3 },
+      { open: 0, share: 100 },
+    ],
+  ])(
+    "partitions the tracked elements into open + mastered with %s",
+    (_name, shape, expected) => {
+      const rows = Array.from({ length: 12 }, (_, i) =>
+        err({
+          id: `e${i}`,
+          element_key: `k${i}`,
+          error_count: i < shape.wrong ? 2 : 0,
+          mastered: i < shape.masteredOfWrong,
+        }),
+      );
+      const review = buildSetReview({
+        setId: "s1",
+        errors: rows,
+        progress: [],
+      });
+      expect(review.elementsOpen).toBe(expected.open);
+      expect(review.masteredShare).toBe(expected.share);
+      expect(review.elementsOpen + review.elementsMastered).toBe(
+        review.elementsTracked,
+      );
+    },
+  );
 });

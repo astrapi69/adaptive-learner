@@ -13,7 +13,7 @@
 
 /** The shape ``isParsonsCorrect`` needs from a line — only ``indent``. */
 interface IndentedLine {
-    indent: number;
+  indent: number;
 }
 
 /**
@@ -28,17 +28,17 @@ interface IndentedLine {
  * @param lines - The payload's canonical ``{code, indent}`` lines.
  */
 export function isParsonsCorrect(
-    placed: readonly number[],
-    indents: readonly number[],
-    lines: readonly IndentedLine[],
+  placed: readonly number[],
+  indents: readonly number[],
+  lines: readonly IndentedLine[],
 ): boolean {
-    if (placed.length !== lines.length || indents.length !== lines.length) {
-        return false;
-    }
-    return placed.every((tileIndex, slot) => {
-        if (tileIndex !== slot) return false;
-        return indents[slot] === lines[tileIndex]?.indent;
-    });
+  if (placed.length !== lines.length || indents.length !== lines.length) {
+    return false;
+  }
+  return placed.every((tileIndex, slot) => {
+    if (tileIndex !== slot) return false;
+    return indents[slot] === lines[tileIndex]?.indent;
+  });
 }
 
 /** Post-check verdict for one placed line. ``wrong_position`` wins over
@@ -47,12 +47,12 @@ type ParsonsLineStatus = "correct" | "wrong_position" | "wrong_indent";
 
 /** One placed line as the learner left it, with its verdict. */
 export interface ParsonsLineDiagnosis {
-    code: string;
-    /** The indent the learner chose for this slot. */
-    indent: number;
-    /** The canonical indent of the tile in this slot. */
-    expectedIndent: number;
-    status: ParsonsLineStatus;
+  code: string;
+  /** The indent the learner chose for this slot. */
+  indent: number;
+  /** The canonical indent of the tile in this slot. */
+  expectedIndent: number;
+  status: ParsonsLineStatus;
 }
 
 /**
@@ -72,17 +72,17 @@ export interface ParsonsLineDiagnosis {
  * // -> [{..., status: "correct"}, {..., status: "wrong_indent"}]
  */
 export function diagnoseParsonsLines(
-    placed: readonly number[],
-    indents: readonly number[],
-    lines: readonly (IndentedLine & {code: string})[],
+  placed: readonly number[],
+  indents: readonly number[],
+  lines: readonly (IndentedLine & { code: string })[],
 ): ParsonsLineDiagnosis[] {
-    return placed.map((tileIndex, slot) => {
-        const line = lines[tileIndex];
-        const indent = indents[slot] ?? 0;
-        const expectedIndent = line?.indent ?? 0;
-        let status: ParsonsLineStatus = "correct";
-        if (tileIndex !== slot) status = "wrong_position";
-        else if (indent !== expectedIndent) status = "wrong_indent";
-        return {code: line?.code ?? "", indent, expectedIndent, status};
-    });
+  return placed.map((tileIndex, slot) => {
+    const line = lines[tileIndex];
+    const indent = indents[slot] ?? 0;
+    const expectedIndent = line?.indent ?? 0;
+    let status: ParsonsLineStatus = "correct";
+    if (tileIndex !== slot) status = "wrong_position";
+    else if (indent !== expectedIndent) status = "wrong_indent";
+    return { code: line?.code ?? "", indent, expectedIndent, status };
+  });
 }

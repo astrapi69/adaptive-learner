@@ -15,7 +15,7 @@
  * </dl>
  */
 export const ABOUT_LIST_CLASS =
-    "grid grid-cols-1 sm:grid-cols-[minmax(0,max-content)_minmax(0,1fr)] gap-x-4 gap-y-1 text-[0.9rem] m-0";
+  "grid grid-cols-1 sm:grid-cols-[minmax(0,max-content)_minmax(0,1fr)] gap-x-4 gap-y-1 text-[0.9rem] m-0";
 
 /** Row label: the gap between stacked pairs on phones, none in the grid. */
 export const ABOUT_LABEL_CLASS = "mt-2 first:mt-0 sm:mt-0";

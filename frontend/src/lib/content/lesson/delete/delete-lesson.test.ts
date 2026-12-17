@@ -63,7 +63,10 @@ describe("removeLessonFromSet", () => {
     const result = removeLessonFromSet(entry(), lessons, "02-body.json");
     expect(result.found).toBe(true);
     expect(result.remaining).toBe(2);
-    expect(result.input?.lessons.map((l) => l.id)).toEqual(["01-intro", "03-end"]);
+    expect(result.input?.lessons.map((l) => l.id)).toEqual([
+      "01-intro",
+      "03-end",
+    ]);
     expect(result.input?.title).toBe("Mein Buch");
     expect(result.input?.level).toBe("A1");
     expect(result.input?.set_id).toBe("book42");
@@ -72,7 +75,10 @@ describe("removeLessonFromSet", () => {
 
   it("does NOT renumber the surviving lessons (keeps their ids/filenames)", () => {
     const result = removeLessonFromSet(entry(), lessons, "01-intro.json");
-    expect(result.input?.lessons.map((l) => l.id)).toEqual(["02-body", "03-end"]);
+    expect(result.input?.lessons.map((l) => l.id)).toEqual([
+      "02-body",
+      "03-end",
+    ]);
   });
 
   it("returns input=null when the removed lesson was the last one", () => {
@@ -107,7 +113,10 @@ describe("removeLessonsFromSet (bulk, #2065)", () => {
     expect(result.emptied).toBe(false);
     expect(result.remaining).toBe(2);
     // 01, 03 keep their relative order (no renumber, no resort).
-    expect(result.input?.lessons.map((l) => l.id)).toEqual(["01-intro", "03-mid"]);
+    expect(result.input?.lessons.map((l) => l.id)).toEqual([
+      "01-intro",
+      "03-mid",
+    ]);
     expect(result.input?.title).toBe("Mein Buch");
     expect(result.input?.set_id).toBe("book42");
   });

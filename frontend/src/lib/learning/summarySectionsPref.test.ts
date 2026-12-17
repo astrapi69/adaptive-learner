@@ -76,7 +76,11 @@ describe("summarySectionsPref", () => {
   });
 
   it("persists a full ordered round-trip (survives a fresh read = reload)", () => {
-    const config = moveSummarySection(defaultSummarySections(), "correction", -1);
+    const config = moveSummarySection(
+      defaultSummarySections(),
+      "correction",
+      -1,
+    );
     config.find((s) => s.id === "xp")!.enabled = false;
     writeSummarySections(config);
     // A fresh read models a page reload (localStorage is the persistence).
@@ -136,12 +140,23 @@ describe("summarySectionsPref", () => {
     // Stored known ids keep their order first (the mistake review slots in
     // before its correction anchor, see below), then the rest of the known
     // set at the end.
-    expect(orderOf(cleaned).slice(0, 3)).toEqual(["explanations", "correction", "xp"]);
+    expect(orderOf(cleaned).slice(0, 3)).toEqual([
+      "explanations",
+      "correction",
+      "xp",
+    ]);
     expect(cleaned.find((s) => s.id === "correction")!.enabled).toBe(false);
     expect(cleaned.find((s) => s.id === "xp")!.enabled).toBe(true);
     // A section the stored config did not carry was ON when it was written
     // (#3124: no silent reset to the compact default for stored state).
-    for (const id of ["favorite", "share", "answers", "export", "explanations", "next_steps"] as const) {
+    for (const id of [
+      "favorite",
+      "share",
+      "answers",
+      "export",
+      "explanations",
+      "next_steps",
+    ] as const) {
       expect(cleaned.find((s) => s.id === id)!.enabled, id).toBe(true);
     }
     // Every known section is present exactly once, none unknown.
@@ -196,7 +211,9 @@ describe("summarySectionsPref", () => {
 
   it("isSummarySectionEnabled treats a missing entry as ON", () => {
     expect(isSummarySectionEnabled([], "favorite")).toBe(true);
-    expect(isSummarySectionEnabled([{ id: "favorite", enabled: false }], "favorite")).toBe(false);
+    expect(
+      isSummarySectionEnabled([{ id: "favorite", enabled: false }], "favorite"),
+    ).toBe(false);
   });
 
   it("migrates the #1411 visibility object losslessly into the default order", () => {
@@ -212,7 +229,14 @@ describe("summarySectionsPref", () => {
     expect(isSummarySectionEnabled(config, "result")).toBe(true);
     // Sections the #1411 object never stored were ON for that learner, so
     // they stay ON - not the #3124 compact default.
-    for (const id of ["favorite", "answers", "export", "explanations", "correction", "next_steps"] as const) {
+    for (const id of [
+      "favorite",
+      "answers",
+      "export",
+      "explanations",
+      "correction",
+      "next_steps",
+    ] as const) {
       expect(isSummarySectionEnabled(config, id), id).toBe(true);
     }
     // Order starts at the default (no reorder implied by a visibility-only
@@ -249,7 +273,10 @@ describe("summarySectionsPref", () => {
       JSON.stringify({ result: false }),
     );
     writeSummarySections(
-      defaultSummarySections().map((section) => ({ ...section, enabled: true })),
+      defaultSummarySections().map((section) => ({
+        ...section,
+        enabled: true,
+      })),
     );
     const config = readSummarySections();
     expect(isSummarySectionEnabled(config, "correction")).toBe(true);

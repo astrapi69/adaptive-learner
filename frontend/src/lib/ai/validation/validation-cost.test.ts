@@ -37,7 +37,11 @@ describe("estimateValidationCost", () => {
   });
 
   it("carries the provider + model through", () => {
-    const est = estimateValidationCost(10, "anthropic", "claude-haiku-4-5-20251001");
+    const est = estimateValidationCost(
+      10,
+      "anthropic",
+      "claude-haiku-4-5-20251001",
+    );
     expect(est.provider).toBe("anthropic");
     expect(est.model).toBe("claude-haiku-4-5-20251001");
   });

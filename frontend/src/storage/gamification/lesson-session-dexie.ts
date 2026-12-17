@@ -57,23 +57,30 @@ async function findOrCreateContentProject(userId: string): Promise<string> {
  * Runs in one readwrite transaction so two completions in parallel tabs
  * cannot create two pseudo-projects.
  */
-export async function recordLessonCompletionSessionDexie(userId: string): Promise<void> {
+export async function recordLessonCompletionSessionDexie(
+  userId: string,
+): Promise<void> {
   const db = getDb();
-  await db.transaction("rw", db.learningProjects, db.learningSessions, async () => {
-    const projectId = await findOrCreateContentProject(userId);
-    const ts = nowIso();
-    const session: LearningSessionRow = {
-      id: newId(),
-      project_id: projectId,
-      // The row type lists the six chat methods; ``content`` rows belong to
-      // the pseudo-project, which no chat-session path ever opens.
-      method: CONTENT_LESSON_METHOD as LearningMethod,
-      started_at: ts,
-      ended_at: ts,
-      cycle_step: 1,
-      status: "completed",
-      imported_conversation_id: null,
-    };
-    await db.learningSessions.add(session);
-  });
+  await db.transaction(
+    "rw",
+    db.learningProjects,
+    db.learningSessions,
+    async () => {
+      const projectId = await findOrCreateContentProject(userId);
+      const ts = nowIso();
+      const session: LearningSessionRow = {
+        id: newId(),
+        project_id: projectId,
+        // The row type lists the six chat methods; ``content`` rows belong to
+        // the pseudo-project, which no chat-session path ever opens.
+        method: CONTENT_LESSON_METHOD as LearningMethod,
+        started_at: ts,
+        ended_at: ts,
+        cycle_step: 1,
+        status: "completed",
+        imported_conversation_id: null,
+      };
+      await db.learningSessions.add(session);
+    },
+  );
 }

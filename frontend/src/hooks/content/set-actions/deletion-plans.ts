@@ -143,7 +143,8 @@ export interface ConfirmedLearnerData {
   planError: string | null;
 }
 
-const messageOf = (err: unknown): string => (err instanceof Error ? err.message : String(err));
+const messageOf = (err: unknown): string =>
+  err instanceof Error ? err.message : String(err);
 
 /**
  * Settle the plan at confirm time, BEFORE the content is removed (the plan

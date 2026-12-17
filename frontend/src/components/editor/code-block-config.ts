@@ -11,8 +11,8 @@
  */
 
 import CodeBlockLowlight from "@tiptap/extension-code-block-lowlight";
-import {ReactNodeViewRenderer} from "@tiptap/react";
-import {createLowlight} from "lowlight";
+import { ReactNodeViewRenderer } from "@tiptap/react";
+import { createLowlight } from "lowlight";
 
 import bash from "highlight.js/lib/languages/bash";
 import css from "highlight.js/lib/languages/css";
@@ -46,28 +46,28 @@ lowlight.register("yaml", yaml);
  *  StarterKit's plain ``codeBlock`` (StarterKit must be
  *  configured with ``codeBlock: false`` when adding this). */
 export const codeBlockExtension = CodeBlockLowlight.configure({
-    lowlight,
-    defaultLanguage: null,
-    HTMLAttributes: {class: "code-block-lowlight"},
+  lowlight,
+  defaultLanguage: null,
+  HTMLAttributes: { class: "code-block-lowlight" },
 }).extend({
-    addNodeView() {
-        return ReactNodeViewRenderer(CodeBlockView);
-    },
+  addNodeView() {
+    return ReactNodeViewRenderer(CodeBlockView);
+  },
 });
 
 /** Exposed for tests + consumers that want to read which
  *  languages are registered. Mirrors the picker in
  *  ``CodeBlockView``. */
 export const SUPPORTED_LANGUAGES = [
-    "bash",
-    "css",
-    "html",
-    "java",
-    "javascript",
-    "json",
-    "markdown",
-    "python",
-    "sql",
-    "typescript",
-    "yaml",
+  "bash",
+  "css",
+  "html",
+  "java",
+  "javascript",
+  "json",
+  "markdown",
+  "python",
+  "sql",
+  "typescript",
+  "yaml",
 ] as const;

@@ -26,67 +26,67 @@ import { I18nProvider, _resetI18nCacheForTests } from "../../hooks/ui/useI18n";
 import { _resetStorageCacheForTests } from "../../storage";
 
 beforeEach(() => {
-    localStorage.clear();
-    _resetI18nCacheForTests();
-    _resetStorageCacheForTests();
-    // Force Dexie mode — the GH-Pages deployment shape the bug was reported on
-    // — so ``getStorage().i18n.get(lang)`` resolves the BUNDLED JSON catalog
-    // (via glob) instead of a backend fetch that has no server in the test env.
-    localStorage.setItem("adaptive-learner.storage_mode", "dexie");
-    _resetStorageCacheForTests();
-    // Persist a German choice so the init resolver skips the browser-locale
-    // derivation (happy-dom's navigator.language is en) and the German catalog
-    // is the one that loads. The persisted choice always wins (#1333).
-    localStorage.setItem("adaptive-learner.language", "de");
+  localStorage.clear();
+  _resetI18nCacheForTests();
+  _resetStorageCacheForTests();
+  // Force Dexie mode — the GH-Pages deployment shape the bug was reported on
+  // — so ``getStorage().i18n.get(lang)`` resolves the BUNDLED JSON catalog
+  // (via glob) instead of a backend fetch that has no server in the test env.
+  localStorage.setItem("adaptive-learner.storage_mode", "dexie");
+  _resetStorageCacheForTests();
+  // Persist a German choice so the init resolver skips the browser-locale
+  // derivation (happy-dom's navigator.language is en) and the German catalog
+  // is the one that loads. The persisted choice always wins (#1333).
+  localStorage.setItem("adaptive-learner.language", "de");
 });
 
 afterEach(() => {
-    localStorage.clear();
+  localStorage.clear();
 });
 
 describe("AppUpdateProvider — async catalog", () => {
-    it("shows the German update-control strings after the catalog loads", async () => {
-        render(
-            <I18nProvider>
-                <AppUpdateProvider>
-                    <UpdateCheckControl />
-                </AppUpdateProvider>
-            </I18nProvider>,
-        );
+  it("shows the German update-control strings after the catalog loads", async () => {
+    render(
+      <I18nProvider>
+        <AppUpdateProvider>
+          <UpdateCheckControl />
+        </AppUpdateProvider>
+      </I18nProvider>,
+    );
 
-        // The idle check button: German ``about.check_update`` is
-        // "Auf Updates prüfen"; the kit's English default is
-        // "Check for updates". The freeze bug keeps the English default even
-        // after the German catalog has resolved.
-        await waitFor(() => {
-            expect(screen.getByTestId("update-check-button").textContent).toContain(
-                "Auf Updates prüfen",
-            );
-        });
-
-        // The footer line: German ``about.never_checked`` is "Noch nie geprüft"
-        // (kit default: "Never checked").
-        expect(screen.getByTestId("update-check-last").textContent).toContain(
-            "Noch nie geprüft",
-        );
+    // The idle check button: German ``about.check_update`` is
+    // "Auf Updates prüfen"; the kit's English default is
+    // "Check for updates". The freeze bug keeps the English default even
+    // after the German catalog has resolved.
+    await waitFor(() => {
+      expect(screen.getByTestId("update-check-button").textContent).toContain(
+        "Auf Updates prüfen",
+      );
     });
 
-    it("keeps the English strings under the en locale (no regression)", async () => {
-        localStorage.setItem("adaptive-learner.language", "en");
-        render(
-            <I18nProvider>
-                <AppUpdateProvider>
-                    <UpdateCheckControl />
-                </AppUpdateProvider>
-            </I18nProvider>,
-        );
-        await waitFor(() => {
-            expect(screen.getByTestId("update-check-button").textContent).toContain(
-                "Check for updates",
-            );
-        });
-        expect(screen.getByTestId("update-check-last").textContent).toContain(
-            "Never checked",
-        );
+    // The footer line: German ``about.never_checked`` is "Noch nie geprüft"
+    // (kit default: "Never checked").
+    expect(screen.getByTestId("update-check-last").textContent).toContain(
+      "Noch nie geprüft",
+    );
+  });
+
+  it("keeps the English strings under the en locale (no regression)", async () => {
+    localStorage.setItem("adaptive-learner.language", "en");
+    render(
+      <I18nProvider>
+        <AppUpdateProvider>
+          <UpdateCheckControl />
+        </AppUpdateProvider>
+      </I18nProvider>,
+    );
+    await waitFor(() => {
+      expect(screen.getByTestId("update-check-button").textContent).toContain(
+        "Check for updates",
+      );
     });
+    expect(screen.getByTestId("update-check-last").textContent).toContain(
+      "Never checked",
+    );
+  });
 });

@@ -15,31 +15,27 @@
  */
 
 export interface ParsedCsvRow {
-    front: string;
-    back: string;
-    notes: string;
-    valid: boolean;
+  front: string;
+  back: string;
+  notes: string;
+  valid: boolean;
 }
 
 function stripQuotes(field: string): string {
-    const trimmed = field.trim();
-    if (
-        trimmed.length >= 2 &&
-        trimmed.startsWith('"') &&
-        trimmed.endsWith('"')
-    ) {
-        return trimmed.slice(1, -1).trim();
-    }
-    return trimmed;
+  const trimmed = field.trim();
+  if (trimmed.length >= 2 && trimmed.startsWith('"') && trimmed.endsWith('"')) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
 }
 
 /** Heuristic: skip an obvious header line (``front,back`` /
  *  ``front\tback``) so pasting a spreadsheet with headers works. */
 function isHeaderRow(front: string, back: string): boolean {
-    return (
-        front.toLowerCase() === "front" &&
-        (back.toLowerCase() === "back" || back.toLowerCase() === "")
-    );
+  return (
+    front.toLowerCase() === "front" &&
+    (back.toLowerCase() === "back" || back.toLowerCase() === "")
+  );
 }
 
 /**
@@ -54,26 +50,26 @@ function isHeaderRow(front: string, back: string): boolean {
  * @returns One {@link ParsedCsvRow} per non-empty, non-header line.
  */
 export function parseCsvCards(text: string): ParsedCsvRow[] {
-    const rows: ParsedCsvRow[] = [];
-    const lines = text.split(/\r?\n/);
-    let first = true;
-    for (const line of lines) {
-        if (line.trim() === "") continue;
-        const delimiter = line.includes("\t") ? "\t" : ",";
-        const fields = line.split(delimiter).map(stripQuotes);
-        const front = fields[0] ?? "";
-        const back = fields[1] ?? "";
-        const notes = fields.slice(2).join(", ").trim();
-        if (first) {
-            first = false;
-            if (isHeaderRow(front, back)) continue;
-        }
-        rows.push({
-            front,
-            back,
-            notes,
-            valid: front.length > 0 && back.length > 0,
-        });
+  const rows: ParsedCsvRow[] = [];
+  const lines = text.split(/\r?\n/);
+  let first = true;
+  for (const line of lines) {
+    if (line.trim() === "") continue;
+    const delimiter = line.includes("\t") ? "\t" : ",";
+    const fields = line.split(delimiter).map(stripQuotes);
+    const front = fields[0] ?? "";
+    const back = fields[1] ?? "";
+    const notes = fields.slice(2).join(", ").trim();
+    if (first) {
+      first = false;
+      if (isHeaderRow(front, back)) continue;
     }
-    return rows;
+    rows.push({
+      front,
+      back,
+      notes,
+      valid: front.length > 0 && back.length > 0,
+    });
+  }
+  return rows;
 }

@@ -17,67 +17,67 @@
  */
 
 import {
-    createContext,
-    useCallback,
-    useContext,
-    useMemo,
-    useState,
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
 } from "react";
-import type {ReactNode} from "react";
+import type { ReactNode } from "react";
 
-import {isTestModeAvailable} from "../../../lib/lesson/test-mode";
+import { isTestModeAvailable } from "../../../lib/lesson/test-mode";
 
 export interface TestModeContextValue {
-    /** The build opted in (``VITE_TEST_MODE``). Off in the regular build. */
-    available: boolean;
-    /** Test mode is currently active (only ever true when ``available``). */
-    enabled: boolean;
-    /** Turn test mode on. No-op unless ``available``. */
-    enable: () => void;
-    /** Turn test mode off. */
-    disable: () => void;
+  /** The build opted in (``VITE_TEST_MODE``). Off in the regular build. */
+  available: boolean;
+  /** Test mode is currently active (only ever true when ``available``). */
+  enabled: boolean;
+  /** Turn test mode on. No-op unless ``available``. */
+  enable: () => void;
+  /** Turn test mode off. */
+  disable: () => void;
 }
 
 const DEFAULT_VALUE: TestModeContextValue = {
-    available: false,
-    enabled: false,
-    enable: () => {},
-    disable: () => {},
+  available: false,
+  enabled: false,
+  enable: () => {},
+  disable: () => {},
 };
 
 export const TestModeContext =
-    createContext<TestModeContextValue>(DEFAULT_VALUE);
+  createContext<TestModeContextValue>(DEFAULT_VALUE);
 
-export function TestModeProvider({children}: {children: ReactNode}) {
-    const available = isTestModeAvailable();
-    const [enabled, setEnabled] = useState(false);
+export function TestModeProvider({ children }: { children: ReactNode }) {
+  const available = isTestModeAvailable();
+  const [enabled, setEnabled] = useState(false);
 
-    const enable = useCallback(() => {
-        if (available) setEnabled(true);
-    }, [available]);
-    const disable = useCallback(() => setEnabled(false), []);
+  const enable = useCallback(() => {
+    if (available) setEnabled(true);
+  }, [available]);
+  const disable = useCallback(() => setEnabled(false), []);
 
-    const value = useMemo<TestModeContextValue>(
-        () => ({
-            available,
-            // Belt and braces: even if enabled got set, it only reads true
-            // while the build allows it.
-            enabled: available && enabled,
-            enable,
-            disable,
-        }),
-        [available, enabled, enable, disable],
-    );
+  const value = useMemo<TestModeContextValue>(
+    () => ({
+      available,
+      // Belt and braces: even if enabled got set, it only reads true
+      // while the build allows it.
+      enabled: available && enabled,
+      enable,
+      disable,
+    }),
+    [available, enabled, enable, disable],
+  );
 
-    return (
-        <TestModeContext.Provider value={value}>
-            {children}
-        </TestModeContext.Provider>
-    );
+  return (
+    <TestModeContext.Provider value={value}>
+      {children}
+    </TestModeContext.Provider>
+  );
 }
 
 /** Read the current test-mode state. Returns the safe "disabled" default when
  *  no provider is present. */
 export function useTestMode(): TestModeContextValue {
-    return useContext(TestModeContext);
+  return useContext(TestModeContext);
 }

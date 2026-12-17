@@ -66,7 +66,8 @@ export function parsePhrase(raw: string | null | undefined): string | null {
   } catch {
     return null;
   }
-  if (typeof data !== "object" || data === null || Array.isArray(data)) return null;
+  if (typeof data !== "object" || data === null || Array.isArray(data))
+    return null;
   const phrase = String((data as Record<string, unknown>).phrase ?? "").trim();
   return phrase || null;
 }
@@ -124,13 +125,15 @@ export function parseJudge(
   } catch {
     return null;
   }
-  if (typeof data !== "object" || data === null || Array.isArray(data)) return null;
+  if (typeof data !== "object" || data === null || Array.isArray(data))
+    return null;
   const bag = data as Record<string, unknown>;
 
   let score = 0;
   const rawScore = bag.score;
   if (typeof rawScore === "number") score = rawScore;
-  else if (typeof rawScore === "string") score = Number.parseFloat(rawScore) || 0;
+  else if (typeof rawScore === "string")
+    score = Number.parseFloat(rawScore) || 0;
   score = Math.max(0, Math.min(1, score));
 
   const rawMatches = bag.matches;
@@ -143,7 +146,10 @@ export function parseJudge(
   const feedback = String(bag.feedback ?? "").trim();
   const rawMissed = Array.isArray(bag.missed_sounds) ? bag.missed_sounds : [];
   const missed_sounds = rawMissed
-    .filter((m): m is string | number => typeof m === "string" || typeof m === "number")
+    .filter(
+      (m): m is string | number =>
+        typeof m === "string" || typeof m === "number",
+    )
     .map((m) => String(m).trim())
     .filter((m) => m.length > 0);
 
@@ -157,7 +163,12 @@ export function parseJudge(
 /** Generate one practice phrase browser-direct; ``null`` on AI/parse failure. */
 export async function generatePhrase(
   config: DexieAiConfig,
-  args: { language: string; level?: string; focus?: string; previous?: string[] },
+  args: {
+    language: string;
+    level?: string;
+    focus?: string;
+    previous?: string[];
+  },
 ): Promise<string | null> {
   const raw = await aiComplete({
     provider: config.provider,

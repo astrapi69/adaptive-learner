@@ -54,7 +54,7 @@ export interface LessonSummaryScreenProps extends SummaryPassThroughProps {
   originalLesson: ContentLesson;
   setDomain: string | null;
   setBook: ContentSetBook | null;
-  markCompleted: (options?: {comboBonusXp?: number}) => Promise<unknown>;
+  markCompleted: (options?: { comboBonusXp?: number }) => Promise<unknown>;
   markRestarted: () => Promise<unknown>;
   goToStep: (stepIndex: number) => void;
 }
@@ -87,7 +87,7 @@ export default function LessonSummaryScreen({
     // can be detected + celebrated afterwards.
     const before = await captureCelebrationSnapshot(userId);
     try {
-      await markCompleted({comboBonusXp});
+      await markCompleted({ comboBonusXp });
     } catch (err) {
       // #1787 — a failed completion write was invisible on the
       // summary (the hook's error state only renders for load

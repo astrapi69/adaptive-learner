@@ -85,7 +85,11 @@ describe("verifySignature", () => {
 
   it("returns invalid for a future timestamp", () => {
     expect(
-      verifySignature(sig({ timestamp: "2099-01-01T00:00:00.000Z" }), "sha256:abc", NOW),
+      verifySignature(
+        sig({ timestamp: "2099-01-01T00:00:00.000Z" }),
+        "sha256:abc",
+        NOW,
+      ),
     ).toBe("invalid");
   });
 

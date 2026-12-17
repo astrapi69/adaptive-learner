@@ -19,56 +19,54 @@
  * regress into an undocumented naive zoom lock. The 16px floor stays primary.
  */
 
-import {readFileSync} from "node:fs";
-import {join} from "node:path";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
-import {readLegacyCssSum} from "./legacy-css-sum";
+import { readLegacyCssSum } from "./legacy-css-sum";
 
 const GLOBAL_CSS = readLegacyCssSum();
 
 describe("iOS focus-zoom guard (#1353, #1569)", () => {
-    it("floors focusable text controls at 16px on coarse pointers", () => {
-        // The block must be keyed on pointer type (touch), NOT a width
-        // breakpoint, so it also covers iPad portrait > 768px.
-        const match = GLOBAL_CSS.match(
-            /@media\s*\(pointer:\s*coarse\)\s*\{([\s\S]*?)\n\}/,
-        );
-        expect(match, "a @media (pointer: coarse) block must exist").not.toBeNull();
-        const body = match![1];
-        expect(body).toMatch(/textarea/);
-        expect(body).toMatch(/select/);
-        expect(body).toMatch(/input/);
-        // 16px is the iOS zoom threshold — never floor below it.
-        expect(body).toMatch(/font-size:\s*16px/);
-    });
+  it("floors focusable text controls at 16px on coarse pointers", () => {
+    // The block must be keyed on pointer type (touch), NOT a width
+    // breakpoint, so it also covers iPad portrait > 768px.
+    const match = GLOBAL_CSS.match(
+      /@media\s*\(pointer:\s*coarse\)\s*\{([\s\S]*?)\n\}/,
+    );
+    expect(match, "a @media (pointer: coarse) block must exist").not.toBeNull();
+    const body = match![1];
+    expect(body).toMatch(/textarea/);
+    expect(body).toMatch(/select/);
+    expect(body).toMatch(/input/);
+    // 16px is the iOS zoom threshold — never floor below it.
+    expect(body).toMatch(/font-size:\s*16px/);
+  });
 
-    it("keeps a responsive viewport and documents any #1569 zoom-suppression", () => {
-        // The 16px floor (above) is the primary defence. The viewport must
-        // keep its responsive base; if it additionally suppresses zoom for
-        // the #1569 caret-desync case, that trade-off must stay documented.
-        const indexHtml = readFileSync(
-            join(__dirname, "..", "..", "index.html"),
-            "utf-8",
-        );
-        const viewport = indexHtml.match(
-            /<meta[^>]*name="viewport"[^>]*>/i,
-        )?.[0];
-        expect(viewport, "a viewport meta must exist").toBeTruthy();
-        // Responsive base is non-negotiable regardless of the #1569 revision.
-        expect(viewport).toMatch(/width\s*=\s*device-width/i);
-        expect(viewport).toMatch(/initial-scale\s*=\s*1(\.0)?/i);
-        // Zoom-suppression is allowed ONLY as the deliberate, documented
-        // #1569 belt-and-suspenders — never as an undocumented naive lock.
-        const suppressesZoom = /maximum-scale|user-scalable\s*=\s*no/i.test(
-            viewport!,
-        );
-        if (suppressesZoom) {
-            expect(
-                indexHtml,
-                "viewport zoom-suppression must cite the #1569 WCAG trade-off",
-            ).toMatch(/#1569/);
-        }
-    });
+  it("keeps a responsive viewport and documents any #1569 zoom-suppression", () => {
+    // The 16px floor (above) is the primary defence. The viewport must
+    // keep its responsive base; if it additionally suppresses zoom for
+    // the #1569 caret-desync case, that trade-off must stay documented.
+    const indexHtml = readFileSync(
+      join(__dirname, "..", "..", "index.html"),
+      "utf-8",
+    );
+    const viewport = indexHtml.match(/<meta[^>]*name="viewport"[^>]*>/i)?.[0];
+    expect(viewport, "a viewport meta must exist").toBeTruthy();
+    // Responsive base is non-negotiable regardless of the #1569 revision.
+    expect(viewport).toMatch(/width\s*=\s*device-width/i);
+    expect(viewport).toMatch(/initial-scale\s*=\s*1(\.0)?/i);
+    // Zoom-suppression is allowed ONLY as the deliberate, documented
+    // #1569 belt-and-suspenders — never as an undocumented naive lock.
+    const suppressesZoom = /maximum-scale|user-scalable\s*=\s*no/i.test(
+      viewport!,
+    );
+    if (suppressesZoom) {
+      expect(
+        indexHtml,
+        "viewport zoom-suppression must cite the #1569 WCAG trade-off",
+      ).toMatch(/#1569/);
+    }
+  });
 });

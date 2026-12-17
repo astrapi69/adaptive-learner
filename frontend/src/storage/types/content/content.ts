@@ -242,7 +242,10 @@ export type ContentLessonCard = RequireKeys<GeneratedCard, "tags">;
 
 /** One exercise step. ``card_ids`` + ``distractors`` are always present at
  *  runtime (``default_factory=list``). */
-export type ContentLessonExercise = RequireKeys<GeneratedExercise, "card_ids" | "distractors">;
+export type ContentLessonExercise = RequireKeys<
+  GeneratedExercise,
+  "card_ids" | "distractors"
+>;
 
 /** One step in the lesson sequence. Re-wires ``exercise`` to the
  *  consumer-facing {@link ContentLessonExercise}.
@@ -260,7 +263,10 @@ export type ContentLessonStep = Omit<GeneratedLessonStep, "exercise"> & {
 /** One lesson in a content set. ``estimated_minutes`` (default 10),
  *  ``cards`` + ``steps`` are always present at runtime; ``cards`` /
  *  ``steps`` are re-wired to the consumer-facing element types. */
-export type ContentLesson = Omit<GeneratedLesson, "cards" | "steps" | "estimated_minutes"> & {
+export type ContentLesson = Omit<
+  GeneratedLesson,
+  "cards" | "steps" | "estimated_minutes"
+> & {
   cards: ContentLessonCard[];
   estimated_minutes: NonNullable<GeneratedLesson["estimated_minutes"]>;
   steps: ContentLessonStep[];
@@ -289,7 +295,11 @@ export interface IContentLoaderNamespace {
     onProgress?: (progress: ContentDownloadProgress) => void,
   ): Promise<ContentSetEntry>;
   listLessons(source: string, setId: string): Promise<ContentLessonList>;
-  getLesson(source: string, setId: string, filename: string): Promise<ContentLesson>;
+  getLesson(
+    source: string,
+    setId: string,
+    filename: string,
+  ): Promise<ContentLesson>;
   /** Phase 54 / v1.37.0 — fetch one cached asset by relative
    *  path (e.g. ``img/sunrise.png``). Returns ``null`` when
    *  the asset isn't cached so the asset resolver hook can
@@ -305,7 +315,11 @@ export interface IContentLoaderNamespace {
    *  on the returned Blob and the matching
    *  ``URL.revokeObjectURL`` on component unmount. The
    *  ``useAsset`` hook in Phase 54B handles that contract. */
-  getAsset(source: string, setId: string, assetPath: string): Promise<Blob | null>;
+  getAsset(
+    source: string,
+    setId: string,
+    assetPath: string,
+  ): Promise<Blob | null>;
   /** Phase 59B / v1.42.0 — persist a user-generated set (from a
    *  chat analysis, an adaptive lesson, or an imported file) into
    *  the SAME cache as downloaded sets, marked ``source:
@@ -387,7 +401,9 @@ export interface AiValidationCacheRecord {
   /** ISO timestamp the check completed. */
   checked_at: string;
   /** EXP-033 / AIV-09 signature, or null for pre-signature caches. */
-  signature?: import("../../../lib/ai/validation/validation-signature").AiValidationSignature | null;
+  signature?:
+    | import("../../../lib/ai/validation/validation-signature").AiValidationSignature
+    | null;
 }
 
 /** Input for the EXP-033 set-wide per-card AI check (AIV-02). */
@@ -439,7 +455,8 @@ export const USER_GENERATED_SOURCE = "user-generated";
 
 /** Origin of a user-generated lesson, surfaced in My Lessons and
  *  stored in the set's ``domain`` field. */
-export type UserLessonOrigin = "analysis" | "adaptive" | "imported" | "authored";
+export type UserLessonOrigin =
+  "analysis" | "adaptive" | "imported" | "authored";
 
 export interface SaveUserSetInput {
   /** Stable slug-safe set id (e.g. the conversation id). Re-saving

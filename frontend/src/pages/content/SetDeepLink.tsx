@@ -48,9 +48,12 @@ import {
   isBonusUnlocked,
   orderWithBonusLast,
 } from "../../lib/content/browse/bonus-lessons";
-import {buildSetLessonList, type SetLessonList} from "../../lib/content/browse/set-lesson-list";
-import {readLearnerState} from "../../lib/learning/learnerState";
-import {PLAYFUL_MODE_CHANGE_EVENT} from "../../lib/learning/playful/playfulModePref";
+import {
+  buildSetLessonList,
+  type SetLessonList,
+} from "../../lib/content/browse/set-lesson-list";
+import { readLearnerState } from "../../lib/learning/learnerState";
+import { PLAYFUL_MODE_CHANGE_EVENT } from "../../lib/learning/playful/playfulModePref";
 import {
   PLAYFUL_BONUS_CHANGE_EVENT,
   playfulBonusActive,
@@ -94,7 +97,10 @@ export default function SetDeepLink() {
   const [registry, setRegistry] = useState<RegistryFound | null>(null);
   const [offline, setOffline] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [progress, setProgress] = useState<{ current: number; total: number } | null>(null);
+  const [progress, setProgress] = useState<{
+    current: number;
+    total: number;
+  } | null>(null);
   // #2793 - the set page stops being a pure launcher: it lists the set's
   // lessons with their state, so any lesson is one click away and "how far am
   // I" is answered where the set actually appears.
@@ -212,7 +218,10 @@ export default function SetDeepLink() {
 
   const openFirstLesson = useCallback(
     async (set: ContentSetEntry) => {
-      const listing = await getStorage().contentLoader.listLessons(set.source, set.id);
+      const listing = await getStorage().contentLoader.listLessons(
+        set.source,
+        set.id,
+      );
       // #2890 - "start learning" targets the first REGULAR lesson; a
       // bonus-only set (unusual) falls back to its first file.
       const first = baseLessons(listing.lessons)[0] ?? listing.lessons[0];
@@ -223,7 +232,12 @@ export default function SetDeepLink() {
       // every lesson is completed (`currentFilename === null`).
       const target = lessonList?.currentFilename ?? first;
       if (!target) {
-        notify.warning(t("content.warning.no_lessons_in_set", "This set has no lessons yet."));
+        notify.warning(
+          t(
+            "content.warning.no_lessons_in_set",
+            "This set has no lessons yet.",
+          ),
+        );
         return;
       }
       navigate(
@@ -242,8 +256,10 @@ export default function SetDeepLink() {
         const downloaded = set.cached_version != null;
         if (!downloaded) {
           setProgress({ current: 0, total: 0 });
-          await getStorage().contentLoader.downloadSet(set.source, set.id, (p) =>
-            setProgress(p),
+          await getStorage().contentLoader.downloadSet(
+            set.source,
+            set.id,
+            (p) => setProgress(p),
           );
           // #1709 — an explicit deep-link download revives a previously
           // deleted set; clear any stale dismissal record.
@@ -251,7 +267,10 @@ export default function SetDeepLink() {
         }
         await openFirstLesson(set);
       } catch (err) {
-        notify.error(t("content.error.open_failed", "Could not open the lesson."), { error: err });
+        notify.error(
+          t("content.error.open_failed", "Could not open the lesson."),
+          { error: err },
+        );
       } finally {
         setBusy(false);
         setProgress(null);
@@ -276,7 +295,10 @@ export default function SetDeepLink() {
     [startSet],
   );
 
-  const goDiscover = useCallback(() => navigate("/content?tab=discover"), [navigate]);
+  const goDiscover = useCallback(
+    () => navigate("/content?tab=discover"),
+    [navigate],
+  );
 
   return (
     <PageContainer testId="set-deep-link-page">
@@ -335,11 +357,16 @@ export default function SetDeepLink() {
 
         {resolution === "found" && entry && (
           <div data-testid="set-deep-link-found">
-            <h1 className="m-0 wrap-anywhere text-xl font-semibold" data-testid="set-deep-link-title">
+            <h1
+              className="m-0 wrap-anywhere text-xl font-semibold"
+              data-testid="set-deep-link-title"
+            >
               {entry.title}
             </h1>
             {entry.title_native && (
-              <p className="mt-1 text-sm text-[var(--fg-muted)]">{entry.title_native}</p>
+              <p className="mt-1 text-sm text-[var(--fg-muted)]">
+                {entry.title_native}
+              </p>
             )}
             <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm text-[var(--fg-muted)]">
               <span>{entry.level}</span>
@@ -350,7 +377,9 @@ export default function SetDeepLink() {
                 )}
               </span>
             </p>
-            {entry.description && <p className="mt-3 text-sm">{entry.description}</p>}
+            {entry.description && (
+              <p className="mt-3 text-sm">{entry.description}</p>
+            )}
 
             {progress && (
               <div
@@ -360,7 +389,10 @@ export default function SetDeepLink() {
                 data-testid="set-deep-link-progress"
               >
                 <span className="flex items-center gap-2 text-sm text-[var(--fg-muted)]">
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  <Loader2
+                    className="h-4 w-4 animate-spin"
+                    aria-hidden="true"
+                  />
                   {progress.total > 0
                     ? `${progress.current}/${progress.total}`
                     : t("content.set_link.loading", "Loading set…")}
@@ -422,7 +454,10 @@ export default function SetDeepLink() {
                               className="flex-none rounded-md bg-accent px-2 py-0.5 text-xs text-accent-foreground"
                               data-testid="set-lesson-current"
                             >
-                              {t("content.set_link.current_lesson", "Continue here")}
+                              {t(
+                                "content.set_link.current_lesson",
+                                "Continue here",
+                              )}
                             </span>
                           )}
                         </span>
@@ -442,7 +477,10 @@ export default function SetDeepLink() {
                             >
                               <CheckCircle2
                                 className="h-4 w-4 text-success"
-                                aria-label={t("content.set_link.lesson_completed", "Completed")}
+                                aria-label={t(
+                                  "content.set_link.lesson_completed",
+                                  "Completed",
+                                )}
                               />
                               {lesson.scoreTotal !== null && (
                                 <span>

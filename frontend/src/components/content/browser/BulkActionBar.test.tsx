@@ -34,7 +34,9 @@ describe("BulkActionBar (#1351)", () => {
   it("shows the selection count once at least one is selected", () => {
     renderBar(3);
     expect(screen.getByTestId("content-bulk-bar")).toBeInTheDocument();
-    expect(screen.getByTestId("content-bulk-count")).toHaveTextContent("3 selected");
+    expect(screen.getByTestId("content-bulk-count")).toHaveTextContent(
+      "3 selected",
+    );
   });
 
   it("offers every status action + delete, wired to the reused handlers", () => {

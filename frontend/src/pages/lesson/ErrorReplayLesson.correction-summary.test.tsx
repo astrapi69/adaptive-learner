@@ -45,16 +45,23 @@ const FIRST_PASS: RunMistakes = {
 
 function renderWithState(state: unknown) {
   return render(
-    <MemoryRouter initialEntries={[{ pathname: "/error-replay/slug/fr-a1/03.json", state }]}>
+    <MemoryRouter
+      initialEntries={[{ pathname: "/error-replay/slug/fr-a1/03.json", state }]}
+    >
       <Routes>
-        <Route path="/error-replay/:setSlug/:setId/:filename" element={<ErrorReplayLesson />} />
+        <Route
+          path="/error-replay/:setSlug/:setId/:filename"
+          element={<ErrorReplayLesson />}
+        />
       </Routes>
     </MemoryRouter>,
   );
 }
 
 async function answerAndAdvance(value: string) {
-  fireEvent.change(screen.getByTestId("free-text-input"), { target: { value } });
+  fireEvent.change(screen.getByTestId("free-text-input"), {
+    target: { value },
+  });
   const check = screen.getByTestId("error-replay-check");
   await waitFor(() => expect(check).not.toBeDisabled());
   fireEvent.click(check);
@@ -64,18 +71,39 @@ async function answerAndAdvance(value: string) {
 describe("ErrorReplayLesson correction summary (#3575)", () => {
   it("shows the source run's corrections at the end", async () => {
     sessionErrorsMock.mockReturnValue([
-      { exercise_id: "ex-a", element_key: "k", correct_streak: 1, mastered: false } as ElementError,
+      {
+        exercise_id: "ex-a",
+        element_key: "k",
+        correct_streak: 1,
+        mastered: false,
+      } as ElementError,
     ]);
-    renderWithState({ exercises: [EXERCISE], cards: [], lessonTitle: "Greetings", firstPass: FIRST_PASS });
+    renderWithState({
+      exercises: [EXERCISE],
+      cards: [],
+      lessonTitle: "Greetings",
+      firstPass: FIRST_PASS,
+    });
     await answerAndAdvance("hola");
     await screen.findByTestId("error-replay-summary");
-    expect(screen.getByTestId("correction-summary-entry-s1")).toHaveAttribute("data-corrected", "true");
-    expect(sessionErrorsMock).toHaveBeenCalledWith(expect.any(String), "fr-a1", "03.json");
+    expect(screen.getByTestId("correction-summary-entry-s1")).toHaveAttribute(
+      "data-corrected",
+      "true",
+    );
+    expect(sessionErrorsMock).toHaveBeenCalledWith(
+      expect.any(String),
+      "fr-a1",
+      "03.json",
+    );
   });
 
   it("keeps the score-only recap without a first pass (a flash round)", async () => {
     sessionErrorsMock.mockReturnValue([]);
-    renderWithState({ exercises: [EXERCISE], cards: [], lessonTitle: "Greetings" });
+    renderWithState({
+      exercises: [EXERCISE],
+      cards: [],
+      lessonTitle: "Greetings",
+    });
     await answerAndAdvance("hola");
     await screen.findByTestId("error-replay-summary");
     expect(screen.queryByTestId("correction-summary")).toBeNull();

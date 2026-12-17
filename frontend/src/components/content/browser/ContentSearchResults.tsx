@@ -46,7 +46,10 @@ export default function ContentSearchResults({
 }: ContentSearchResultsProps) {
   const { t } = useI18n();
   return (
-    <section className="content-search-results space-y-4" data-testid="content-search-results">
+    <section
+      className="content-search-results space-y-4"
+      data-testid="content-search-results"
+    >
       <h2 className="font-semibold" data-testid="content-search-your">
         {t("content.search.your_content", "Your content")}
       </h2>
@@ -58,11 +61,16 @@ export default function ContentSearchResults({
               searchResult.query.trim(),
             )}
           </p>
-          <p className="muted">{t("content.search.hint", "Try a different search term")}</p>
+          <p className="muted">
+            {t("content.search.hint", "Try a different search term")}
+          </p>
         </div>
       ) : (
         <>
-          <p className="text-sm text-muted-foreground" data-testid="content-search-count">
+          <p
+            className="text-sm text-muted-foreground"
+            data-testid="content-search-count"
+          >
             {t("content.search.results", "{count} results").replace(
               "{count}",
               String(searchResult.lessonCount),
@@ -95,7 +103,11 @@ export default function ContentSearchResults({
                         type="button"
                         className="text-left text-accent hover:underline"
                         onClick={() =>
-                          openLessonFile(match.source, match.setId, lessonRef.filename)
+                          openLessonFile(
+                            match.source,
+                            match.setId,
+                            lessonRef.filename,
+                          )
                         }
                         data-testid={`content-search-lesson-${match.setId}-${lessonRef.filename}`}
                       >
@@ -112,8 +124,14 @@ export default function ContentSearchResults({
       {/* #772 — the Content Browser shows only local content. Not-yet-
           downloaded sets are discovered on /discover; point there instead
           of surfacing index results here. */}
-      <p className="text-sm text-muted-foreground" data-testid="content-search-discover-hint">
-        <Link to="/content?tab=discover" className="text-accent hover:underline">
+      <p
+        className="text-sm text-muted-foreground"
+        data-testid="content-search-discover-hint"
+      >
+        <Link
+          to="/content?tab=discover"
+          className="text-accent hover:underline"
+        >
           {t("content.discover_more", "Find more content")} →
         </Link>
       </p>

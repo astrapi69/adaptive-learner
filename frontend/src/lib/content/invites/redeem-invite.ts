@@ -18,7 +18,10 @@ import {
   type SyncProgress,
   type UserContentRepo,
 } from "../repos/content-repos";
-import { validateUserRepo, type RepoValidationResult } from "../repos/content-repo-validate";
+import {
+  validateUserRepo,
+  type RepoValidationResult,
+} from "../repos/content-repo-validate";
 import { resolveRepoToken, writeRepoToken } from "../repos/repo-token";
 import {
   evaluateInviteStatus,
@@ -115,7 +118,12 @@ export async function redeemInvite(
       deps.resolveRepoToken(source),
     );
     if (!validation.ok) {
-      return { ok: false, reason: "validate_failed", detail: validation.reason, validation };
+      return {
+        ok: false,
+        reason: "validate_failed",
+        detail: validation.reason,
+        validation,
+      };
     }
 
     const repo: UserContentRepo = {

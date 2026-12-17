@@ -16,32 +16,42 @@
  * await restoreClientSnapshots(payload);
  */
 
-import {getStorage} from "../../storage";
-import type {BackupPayload} from "../../types/domain";
-import {backupOwnerId} from "../../storage/backup";
+import { getStorage } from "../../storage";
+import type { BackupPayload } from "../../types/domain";
+import { backupOwnerId } from "../../storage/backup";
 import {
-    rehomeLocalStorageSnapshot,
-    restoreLocalStorageSnapshot,
-    withLocalStorageSnapshot,
+  rehomeLocalStorageSnapshot,
+  restoreLocalStorageSnapshot,
+  withLocalStorageSnapshot,
 } from "./localStorageSnapshot";
-import {restorePluginSettingsSnapshot, withPluginSettingsSnapshot} from "./pluginSettingsSnapshot";
-import {restoreAiValidationSnapshot, withAiValidationSnapshot} from "./aiValidationSnapshot";
+import {
+  restorePluginSettingsSnapshot,
+  withPluginSettingsSnapshot,
+} from "./pluginSettingsSnapshot";
+import {
+  restoreAiValidationSnapshot,
+  withAiValidationSnapshot,
+} from "./aiValidationSnapshot";
 
 /** The storage export plus the ``local_storage``, ``plugin_settings`` and
  *  ``ai_validation_results`` blocks. */
-export async function exportPortableBackup(userId: string): Promise<BackupPayload> {
-    const exported = await getStorage().backup.export(userId);
-    return withAiValidationSnapshot(await withPluginSettingsSnapshot(withLocalStorageSnapshot(exported)));
+export async function exportPortableBackup(
+  userId: string,
+): Promise<BackupPayload> {
+  const exported = await getStorage().backup.export(userId);
+  return withAiValidationSnapshot(
+    await withPluginSettingsSnapshot(withLocalStorageSnapshot(exported)),
+  );
 }
 
 /** What {@link restoreClientSnapshots} applied, for the round-trip trace. */
 export interface ClientSnapshotsApplied {
-    /** localStorage keys written. */
-    localStorageKeys: number;
-    /** Plugins whose settings were merged. */
-    pluginSettings: string[];
-    /** Cached AI content-check reports written (#3412). */
-    aiValidationResults: number;
+  /** localStorage keys written. */
+  localStorageKeys: number;
+  /** Plugins whose settings were merged. */
+  pluginSettings: string[];
+  /** Cached AI content-check reports written (#3412). */
+  aiValidationResults: number;
 }
 
 /**
@@ -56,15 +66,23 @@ export interface ClientSnapshotsApplied {
  *   own identity).
  */
 export async function restoreClientSnapshots(
-    payload: BackupPayload,
-    localUserId?: string,
+  payload: BackupPayload,
+  localUserId?: string,
 ): Promise<ClientSnapshotsApplied> {
-    const snapshot =
-        localUserId === undefined
-            ? payload.local_storage
-            : rehomeLocalStorageSnapshot(payload.local_storage, backupOwnerId(payload), localUserId);
-    const localStorageKeys = await restoreLocalStorageSnapshot(snapshot);
-    const pluginSettings = await restorePluginSettingsSnapshot(payload.plugin_settings);
-    const aiValidationResults = await restoreAiValidationSnapshot(payload.ai_validation_results);
-    return {localStorageKeys, pluginSettings, aiValidationResults};
+  const snapshot =
+    localUserId === undefined
+      ? payload.local_storage
+      : rehomeLocalStorageSnapshot(
+          payload.local_storage,
+          backupOwnerId(payload),
+          localUserId,
+        );
+  const localStorageKeys = await restoreLocalStorageSnapshot(snapshot);
+  const pluginSettings = await restorePluginSettingsSnapshot(
+    payload.plugin_settings,
+  );
+  const aiValidationResults = await restoreAiValidationSnapshot(
+    payload.ai_validation_results,
+  );
+  return { localStorageKeys, pluginSettings, aiValidationResults };
 }

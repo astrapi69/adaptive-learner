@@ -12,21 +12,36 @@ function matching(question: string, n = 3): ExerciseCard {
   return {
     type: "matching",
     question,
-    pairs: Array.from({ length: n }, (_, i) => ({ left: `l${i}`, right: `right${i}` })),
+    pairs: Array.from({ length: n }, (_, i) => ({
+      left: `l${i}`,
+      right: `right${i}`,
+    })),
   };
 }
 
-function freeText(question: string, accepts: string[], distractors: string[] = []): ExerciseCard {
+function freeText(
+  question: string,
+  accepts: string[],
+  distractors: string[] = [],
+): ExerciseCard {
   return { type: "free_text", question, accepts, distractors };
 }
 
-function cloze(question: string, answer: string, distractors: string[] = []): ExerciseCard {
+function cloze(
+  question: string,
+  answer: string,
+  distractors: string[] = [],
+): ExerciseCard {
   return { type: "cloze", question, answer, distractors };
 }
 
 describe("validateExerciseQuality", () => {
   it("returns empty for an empty list (no crash)", () => {
-    expect(validateExerciseQuality([])).toEqual({ passed: [], rejected: [], warnings: [] });
+    expect(validateExerciseQuality([])).toEqual({
+      passed: [],
+      rejected: [],
+      warnings: [],
+    });
   });
 
   it("passes good, varied exercises", () => {
@@ -51,7 +66,10 @@ describe("validateExerciseQuality", () => {
   });
 
   it("rejects a duplicate answer set", () => {
-    const cards = [cloze("A ___ here", "answer"), cloze("B ___ there", "answer")];
+    const cards = [
+      cloze("A ___ here", "answer"),
+      cloze("B ___ there", "answer"),
+    ];
     const { passed, rejected } = validateExerciseQuality(cards);
     expect(passed).toHaveLength(1);
     expect(rejected).toHaveLength(1);
@@ -101,7 +119,9 @@ describe("validateExerciseQuality", () => {
   it("warns when all distractors are identical", () => {
     const cards = [freeText("Q here?", ["right"], ["same", "same"])];
     const { warnings } = validateExerciseQuality(cards);
-    expect(warnings.some((w) => w.code === "all_distractors_identical")).toBe(true);
+    expect(warnings.some((w) => w.code === "all_distractors_identical")).toBe(
+      true,
+    );
   });
 
   it("warns when question and answer use different scripts", () => {
@@ -112,23 +132,29 @@ describe("validateExerciseQuality", () => {
 });
 
 describe("validateExerciseQuality — text extensions (#2355)", () => {
-  const readingCard = (passage: string, questions: unknown[]): ExtensionCard => ({
+  const readingCard = (
+    passage: string,
+    questions: unknown[],
+  ): ExtensionCard => ({
     type: "ext:al-reading-comprehension",
     question: "Read and answer.",
     ext_payload: { passage, questions },
   });
 
   it("passes a valid extension card (payload validated via its shipped validator)", () => {
-    const card = readingCard("A passage long enough to read and reason about.", [
-      { prompt: "Q?", type: "free_text", accept: ["an answer"] },
-    ]);
+    const card = readingCard(
+      "A passage long enough to read and reason about.",
+      [{ prompt: "Q?", type: "free_text", accept: ["an answer"] }],
+    );
     const { passed, rejected } = validateExerciseQuality([card]);
     expect(passed).toHaveLength(1);
     expect(rejected).toHaveLength(0);
   });
 
   it("rejects an extension card whose payload fails its validator (empty passage)", () => {
-    const card = readingCard("", [{ prompt: "Q?", type: "free_text", accept: ["a"] }]);
+    const card = readingCard("", [
+      { prompt: "Q?", type: "free_text", accept: ["a"] },
+    ]);
     const { passed, rejected } = validateExerciseQuality([card]);
     expect(passed).toHaveLength(0);
     expect(rejected).toHaveLength(1);

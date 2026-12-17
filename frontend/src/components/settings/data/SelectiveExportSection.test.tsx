@@ -7,7 +7,9 @@ const saveBackupToDiskMock = vi.fn();
 vi.mock("../../../storage", () => ({
   getStorage: () => ({ backup: { export: exportMock } }),
 }));
-vi.mock("../../../lib/learning/learnerState", () => ({ readLearnerState: () => ({ userId: "u1" }) }));
+vi.mock("../../../lib/learning/learnerState", () => ({
+  readLearnerState: () => ({ userId: "u1" }),
+}));
 vi.mock("../../../utils/backup-download", () => ({
   saveBackupToDisk: (...args: unknown[]) => saveBackupToDiskMock(...args),
   backupFilename: () => "adaptive-learner-backup-x.json",
@@ -38,7 +40,9 @@ function fullPayload() {
 describe("SelectiveExportSection", () => {
   beforeEach(() => {
     exportMock.mockReset().mockResolvedValue(fullPayload());
-    saveBackupToDiskMock.mockReset().mockResolvedValue({ method: "download", filename: "x" });
+    saveBackupToDiskMock
+      .mockReset()
+      .mockResolvedValue({ method: "download", filename: "x" });
   });
 
   it("renders all category groups and the master toggle", () => {
@@ -66,7 +70,9 @@ describe("SelectiveExportSection", () => {
     fireEvent.click(screen.getByTestId("data-export-selective"));
     await waitFor(() => expect(saveBackupToDiskMock).toHaveBeenCalled());
     const [payload, filename, backupType] = saveBackupToDiskMock.mock.calls[0];
-    expect(filename).toMatch(/^adaptive-learner-export-\d{4}-\d{2}-\d{2}\.alb$/);
+    expect(filename).toMatch(
+      /^adaptive-learner-export-\d{4}-\d{2}-\d{2}\.alb$/,
+    );
     expect(backupType).toBe("selective");
     expect(Object.keys(payload.data).sort()).toEqual(["subjects", "users"]);
     expect(payload.format).toBe("adaptive-learner-backup");

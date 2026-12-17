@@ -6,20 +6,20 @@
  * concern grouping the earlier split left half-done).
  */
 
-export {applyDragReorder, useWordTilesDnd} from "./useWordTilesDnd";
+export { applyDragReorder, useWordTilesDnd } from "./useWordTilesDnd";
 export type {
-    UseWordTilesDndOptions,
-    UseWordTilesDndResult,
+  UseWordTilesDndOptions,
+  UseWordTilesDndResult,
 } from "./useWordTilesDnd";
-export {WordTilesEditor, WordTilesScrambledRow} from "./word-tiles-editor";
-export type {WordTilesEditorProps} from "./word-tiles-editor";
+export { WordTilesEditor, WordTilesScrambledRow } from "./word-tiles-editor";
+export type { WordTilesEditorProps } from "./word-tiles-editor";
 export {
-    WordTilesResult,
-    WordTilesReveal,
-    type Translate,
+  WordTilesResult,
+  WordTilesReveal,
+  type Translate,
 } from "./word-tiles-feedback";
 export {
-    WORD_TILE_BASE,
-    WORD_TILE_PLACED,
-    WordTilesAnswerView,
+  WORD_TILE_BASE,
+  WORD_TILE_PLACED,
+  WordTilesAnswerView,
 } from "./word-tiles-parts";

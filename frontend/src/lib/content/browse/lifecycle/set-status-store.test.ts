@@ -153,7 +153,10 @@ describe("set-status-store — corruption tolerance", () => {
   it("drops non-status values on read", () => {
     localStorage.setItem(
       KEY,
-      JSON.stringify({ "owner/repo::psych": "bogus", "owner/repo::ok": "deferred" }),
+      JSON.stringify({
+        "owner/repo::psych": "bogus",
+        "owner/repo::ok": "deferred",
+      }),
     );
     const map = readSetStatuses();
     expect(map).toEqual({ "owner/repo::ok": "deferred" });
@@ -165,7 +168,9 @@ describe("set-status-store — backup portability (Export -> wipe -> Import)", (
     // Regression pin: the store key must never drift into the backup
     // exclusion list, or set status would silently stop surviving a
     // restore/device migration.
-    expect(isExcludedLocalStorageKey("adaptive-learner.set-status")).toBe(false);
+    expect(isExcludedLocalStorageKey("adaptive-learner.set-status")).toBe(
+      false,
+    );
   });
 
   it("deferred/completed marks survive a storage wipe via the .alb localStorage snapshot", () => {
@@ -173,10 +178,7 @@ describe("set-status-store — backup portability (Export -> wipe -> Import)", (
     // generic localStorage snapshot the backup attaches in BOTH storage
     // modes (the backend ignores the block; the frontend applies it).
     storeSetStatus("owner/repo", "psych", "deferred");
-    storeSetStatuses(
-      [{ source: "owner/repo", setId: "python" }],
-      "completed",
-    );
+    storeSetStatuses([{ source: "owner/repo", setId: "python" }], "completed");
 
     // Export: capture the snapshot the backup would carry.
     const snapshot = captureLocalStorageSnapshot();

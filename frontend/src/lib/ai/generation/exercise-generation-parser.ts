@@ -125,7 +125,10 @@ export const EXPLANATION_MAX_CHARS = 2000;
 const MIN_CHOICE_OPTIONS = 3;
 const MIN_MC_OPTIONS = 2;
 
-function validateMatching(raw: Record<string, unknown>, question: string): MatchingCard | string {
+function validateMatching(
+  raw: Record<string, unknown>,
+  question: string,
+): MatchingCard | string {
   const rawPairs = Array.isArray(raw.pairs) ? raw.pairs : [];
   const pairs: MatchingPair[] = [];
   for (const entry of rawPairs) {
@@ -141,7 +144,10 @@ function validateMatching(raw: Record<string, unknown>, question: string): Match
   return { type: "matching", question, pairs };
 }
 
-function validateCloze(raw: Record<string, unknown>, question: string): ClozeCard | string {
+function validateCloze(
+  raw: Record<string, unknown>,
+  question: string,
+): ClozeCard | string {
   if (!question.includes("___")) return "cloze: question has no ___ blank";
   const answer = cleanString(raw.answer);
   if (!answer) return "cloze: missing answer";
@@ -149,13 +155,24 @@ function validateCloze(raw: Record<string, unknown>, question: string): ClozeCar
   return { type: "cloze", question, answer, distractors };
 }
 
-function validateFreeText(raw: Record<string, unknown>, question: string): FreeTextCard | string {
+function validateFreeText(
+  raw: Record<string, unknown>,
+  question: string,
+): FreeTextCard | string {
   const accepts = cleanStringArray(raw.accepts);
   if (accepts.length < 1) return "free_text: needs >= 1 accepted answer";
-  return { type: "free_text", question, accepts, distractors: cleanStringArray(raw.distractors) };
+  return {
+    type: "free_text",
+    question,
+    accepts,
+    distractors: cleanStringArray(raw.distractors),
+  };
 }
 
-function validateWordTiles(raw: Record<string, unknown>, question: string): WordTilesCard | string {
+function validateWordTiles(
+  raw: Record<string, unknown>,
+  question: string,
+): WordTilesCard | string {
   const answer = cleanString(raw.answer);
   if (!answer) return "word_tiles: missing answer";
   if (answer.split(/\s+/).filter(Boolean).length < 2) {
@@ -223,13 +240,13 @@ function validateMultipleChoice(
 /** #2992 - attach the optional ``explanation``: a non-empty string is kept
  *  (trimmed, cut at the schema cap); anything else is dropped silently and
  *  the card survives without it. Never a reason to reject a card. */
-function withExplanation<T extends GeneratedCard>(
-  card: T,
-  raw: unknown,
-): T {
+function withExplanation<T extends GeneratedCard>(card: T, raw: unknown): T {
   const text = cleanString(raw);
   if (text === null) return card;
-  return { ...card, explanation: text.slice(0, EXPLANATION_MAX_CHARS).trimEnd() };
+  return {
+    ...card,
+    explanation: text.slice(0, EXPLANATION_MAX_CHARS).trimEnd(),
+  };
 }
 
 /** Validate one raw card object into a {@link GeneratedCard} or an error
@@ -299,7 +316,11 @@ export function extractCardsArray(raw: string): unknown[] | null {
   try {
     const direct: unknown = JSON.parse(stripped);
     if (Array.isArray(direct)) return direct;
-    if (direct && typeof direct === "object" && Array.isArray((direct as Record<string, unknown>).cards)) {
+    if (
+      direct &&
+      typeof direct === "object" &&
+      Array.isArray((direct as Record<string, unknown>).cards)
+    ) {
       return (direct as Record<string, unknown>).cards as unknown[];
     }
   } catch {
@@ -368,14 +389,20 @@ function findBalancedArrays(input: string): string[] {
  * @param raw - The model's raw text reply.
  * @returns Validated cards plus skip count and error reasons.
  */
-export function parseGeneratedExercises(raw: string): ExerciseGenerationParseResult {
+export function parseGeneratedExercises(
+  raw: string,
+): ExerciseGenerationParseResult {
   const errors: string[] = [];
   if (cleanString(raw) === null) {
     return { cards: [], skipped: 0, errors: ["empty AI response"] };
   }
   const candidates = extractCardsArray(raw);
   if (candidates === null) {
-    return { cards: [], skipped: 0, errors: ["no JSON cards array found in AI response"] };
+    return {
+      cards: [],
+      skipped: 0,
+      errors: ["no JSON cards array found in AI response"],
+    };
   }
 
   const cards: GeneratedCard[] = [];

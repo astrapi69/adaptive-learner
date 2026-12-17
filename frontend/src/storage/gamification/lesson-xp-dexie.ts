@@ -29,20 +29,20 @@
  * does before firing ``on_session_complete``.
  */
 
-import {isFirstAttempt} from "../../lib/gamification/first-attempt";
+import { isFirstAttempt } from "../../lib/gamification/first-attempt";
 import {
-    calculateLessonSessionXp,
-    computeStars,
+  calculateLessonSessionXp,
+  computeStars,
 } from "../../lib/gamification/lesson-xp";
-import type {XPAward} from "../../lib/gamification/lesson-xp";
-import {currentStreakDays} from "../../lib/gamification/streak";
-import {deriveCorrectionAdjustedScore} from "../../lib/lesson/correction-adjusted-score";
-import {configForMode} from "../../lib/learning/lessonModeConfig";
-import type {LessonMode} from "../../lib/learning/lessonModePref";
-import {nowIso} from "../dexie/db";
-import {listElementErrorsDexie} from "../lessons/element-errors-dexie";
-import {persistXP, userActivityDates} from "./gamification";
-import type {LessonProgress, XPAwardResult} from "../types";
+import type { XPAward } from "../../lib/gamification/lesson-xp";
+import { currentStreakDays } from "../../lib/gamification/streak";
+import { deriveCorrectionAdjustedScore } from "../../lib/lesson/correction-adjusted-score";
+import { configForMode } from "../../lib/learning/lessonModeConfig";
+import type { LessonMode } from "../../lib/learning/lessonModePref";
+import { nowIso } from "../dexie/db";
+import { listElementErrorsDexie } from "../lessons/element-errors-dexie";
+import { persistXP, userActivityDates } from "./gamification";
+import type { LessonProgress, XPAwardResult } from "../types";
 
 /**
  * #2479 — the stars the XP award is scored on. For practice (and every
@@ -57,27 +57,24 @@ import type {LessonProgress, XPAwardResult} from "../types";
  * to the frozen first-pass stars.
  */
 async function starsForAward(
-    userId: string,
-    progress: LessonProgress,
-    mode: LessonMode,
+  userId: string,
+  progress: LessonProgress,
+  mode: LessonMode,
 ): Promise<number> {
-    const immediate = computeStars(
-        progress.score_correct,
-        progress.score_total,
+  const immediate = computeStars(progress.score_correct, progress.score_total);
+  if (mode === "exam") return immediate;
+  try {
+    const rows = await listElementErrorsDexie(userId, {
+      setId: progress.set_id,
+    });
+    const sessionErrors = rows.filter(
+      (row) => row.lesson_id === progress.lesson_filename,
     );
-    if (mode === "exam") return immediate;
-    try {
-        const rows = await listElementErrorsDexie(userId, {
-            setId: progress.set_id,
-        });
-        const sessionErrors = rows.filter(
-            (row) => row.lesson_id === progress.lesson_filename,
-        );
-        const adjusted = deriveCorrectionAdjustedScore(progress, sessionErrors);
-        return computeStars(adjusted.finalCorrect, adjusted.total);
-    } catch {
-        return immediate;
-    }
+    const adjusted = deriveCorrectionAdjustedScore(progress, sessionErrors);
+    return computeStars(adjusted.finalCorrect, adjusted.total);
+  } catch {
+    return immediate;
+  }
 }
 
 /**
@@ -93,58 +90,58 @@ async function starsForAward(
  * so a gamification failure can't break a lesson completion.
  */
 export async function awardLessonXpDexie(
-    userId: string,
-    progress: LessonProgress,
-    comboBonusXp = 0,
+  userId: string,
+  progress: LessonProgress,
+  comboBonusXp = 0,
 ): Promise<XPAwardResult> {
-    const today = nowIso().slice(0, 10);
-    const activity = await userActivityDates(userId);
-    const streakDays = currentStreakDays(activity, today);
+  const today = nowIso().slice(0, 10);
+  const activity = await userActivityDates(userId);
+  const streakDays = currentStreakDays(activity, today);
 
-    // LessonProgress.step_results is already a parsed object;
-    // round-trip via JSON.stringify so the parity-tested
-    // isFirstAttempt (which expects the raw JSON-on-Text shape
-    // Python's _is_first_attempt_from_step_results consumes)
-    // sees the same input shape.
-    const firstAttempt = isFirstAttempt(JSON.stringify(progress.step_results));
-    // #1007 Phase 2 — apply the lesson mode's reward weight (exam = 1.5×).
-    // configForMode falls back to practice (1.0×) for an unknown/missing mode.
-    const mode = (progress.lesson_mode ?? "practice") as LessonMode;
-    // #2479 — score on the correction-adjusted stars so the credited XP
-    // matches what the summary shows after the correction round. The
-    // first-attempt bonus below still reads the frozen step_results, so a
-    // corrected (not first-try) run never earns the no-mistakes bonus.
-    const stars = await starsForAward(userId, progress, mode);
-    const xpMultiplier = configForMode(mode).xpMultiplier;
-    // #2893 - the game-mode combo bonus rides the upsert body; the
-    // calculator clamps it to the shared hard ceiling.
-    const award: XPAward = calculateLessonSessionXp({
-        stars,
-        first_attempt: firstAttempt,
-        streak_days: streakDays,
-        xp_multiplier: xpMultiplier,
-        combo_bonus: comboBonusXp,
-    });
+  // LessonProgress.step_results is already a parsed object;
+  // round-trip via JSON.stringify so the parity-tested
+  // isFirstAttempt (which expects the raw JSON-on-Text shape
+  // Python's _is_first_attempt_from_step_results consumes)
+  // sees the same input shape.
+  const firstAttempt = isFirstAttempt(JSON.stringify(progress.step_results));
+  // #1007 Phase 2 — apply the lesson mode's reward weight (exam = 1.5×).
+  // configForMode falls back to practice (1.0×) for an unknown/missing mode.
+  const mode = (progress.lesson_mode ?? "practice") as LessonMode;
+  // #2479 — score on the correction-adjusted stars so the credited XP
+  // matches what the summary shows after the correction round. The
+  // first-attempt bonus below still reads the frozen step_results, so a
+  // corrected (not first-try) run never earns the no-mistakes bonus.
+  const stars = await starsForAward(userId, progress, mode);
+  const xpMultiplier = configForMode(mode).xpMultiplier;
+  // #2893 - the game-mode combo bonus rides the upsert body; the
+  // calculator clamps it to the shared hard ceiling.
+  const award: XPAward = calculateLessonSessionXp({
+    stars,
+    first_attempt: firstAttempt,
+    streak_days: streakDays,
+    xp_multiplier: xpMultiplier,
+    combo_bonus: comboBonusXp,
+  });
 
-    const {row, levelUp} = await persistXP(userId, award.xp_earned);
-    // The XPBreakdown type uses optional snake_case fields;
-    // XPAwardResult expects a flat Record<string, number>. Filter
-    // out the undefined keys so the API-mode payload shape (which
-    // the Python ``XPAward.to_dict`` produces) matches.
-    const breakdown: Record<string, number> = {};
-    for (const [k, v] of Object.entries(award.breakdown)) {
-        if (typeof v === "number") {
-            breakdown[k] = v;
-        }
+  const { row, levelUp } = await persistXP(userId, award.xp_earned);
+  // The XPBreakdown type uses optional snake_case fields;
+  // XPAwardResult expects a flat Record<string, number>. Filter
+  // out the undefined keys so the API-mode payload shape (which
+  // the Python ``XPAward.to_dict`` produces) matches.
+  const breakdown: Record<string, number> = {};
+  for (const [k, v] of Object.entries(award.breakdown)) {
+    if (typeof v === "number") {
+      breakdown[k] = v;
     }
+  }
 
-    return {
-        xp_earned: award.xp_earned,
-        xp_total: row.total_xp,
-        level: row.level,
-        level_up: levelUp,
-        multiplier: award.multiplier,
-        breakdown,
-        reason: award.reason,
-    };
+  return {
+    xp_earned: award.xp_earned,
+    xp_total: row.total_xp,
+    level: row.level,
+    level_up: levelUp,
+    multiplier: award.multiplier,
+    breakdown,
+    reason: award.reason,
+  };
 }

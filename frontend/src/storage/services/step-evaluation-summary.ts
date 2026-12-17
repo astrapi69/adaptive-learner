@@ -54,11 +54,15 @@ function emptySummary(): StepEvaluationSummary {
 
 /** Seconds per FROM-step, summed over sessions; the gap between two
  *  consecutive evaluations counts for the earlier one's step. */
-function timeSecondsPerStep(bySession: Map<string, StepEvaluationInput[]>): Record<string, number> {
+function timeSecondsPerStep(
+  bySession: Map<string, StepEvaluationInput[]>,
+): Record<string, number> {
   const seconds: Record<string, number> = {};
   for (const rows of bySession.values()) {
     const ordered = [...rows].sort(
-      (a, b) => (parseTime(a.evaluated_at) ?? -Infinity) - (parseTime(b.evaluated_at) ?? -Infinity),
+      (a, b) =>
+        (parseTime(a.evaluated_at) ?? -Infinity) -
+        (parseTime(b.evaluated_at) ?? -Infinity),
     );
     for (let i = 1; i < ordered.length; i += 1) {
       const prev = parseTime(ordered[i - 1].evaluated_at);
@@ -70,7 +74,9 @@ function timeSecondsPerStep(bySession: Map<string, StepEvaluationInput[]>): Reco
       seconds[step] = (seconds[step] ?? 0) + delta;
     }
   }
-  return Object.fromEntries(Object.entries(seconds).map(([step, s]) => [step, round(s, 2)]));
+  return Object.fromEntries(
+    Object.entries(seconds).map(([step, s]) => [step, round(s, 2)]),
+  );
 }
 
 /**
@@ -78,7 +84,9 @@ function timeSecondsPerStep(bySession: Map<string, StepEvaluationInput[]>): Reco
  * Counts are mutually exclusive: applied forward moves are advances, applied
  * backward moves are backward, every unapplied verdict is a repeat.
  */
-export function aggregateStepEvaluations(rows: readonly StepEvaluationInput[]): StepEvaluationSummary {
+export function aggregateStepEvaluations(
+  rows: readonly StepEvaluationInput[],
+): StepEvaluationSummary {
   if (rows.length === 0) return emptySummary();
   const summary = emptySummary();
   const confidences: number[] = [];
@@ -90,8 +98,12 @@ export function aggregateStepEvaluations(rows: readonly StepEvaluationInput[]): 
     if (!row.applied) summary.repeat_count += 1;
     if (row.fallback_used) summary.fallback_count += 1;
     const step = String(row.from_step);
-    summary.evaluations_per_step[step] = (summary.evaluations_per_step[step] ?? 0) + 1;
-    bySession.set(row.session_id, [...(bySession.get(row.session_id) ?? []), row]);
+    summary.evaluations_per_step[step] =
+      (summary.evaluations_per_step[step] ?? 0) + 1;
+    bySession.set(row.session_id, [
+      ...(bySession.get(row.session_id) ?? []),
+      row,
+    ]);
   }
   summary.total_evaluations = rows.length;
   summary.average_confidence = confidences.length

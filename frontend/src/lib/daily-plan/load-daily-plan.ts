@@ -18,11 +18,22 @@
 
 import { getStorage } from "../../storage";
 import type { IStorageService, LessonProgress } from "../../storage/types";
-import { lessonRoute, resolveLessonTitle } from "../content/browse/continue-learning";
+import {
+  lessonRoute,
+  resolveLessonTitle,
+} from "../content/browse/continue-learning";
 import { getSetStatus } from "../content/browse/lifecycle/set-status-store";
 import { loadReviewQueue } from "../review/review-queue";
-import { packDailyPlan, type DailyPlan, type DailyPlanCandidate } from "./daily-plan";
-import { planLessonTargets, planSetKey, type PlanLessonTarget } from "./plan-lessons";
+import {
+  packDailyPlan,
+  type DailyPlan,
+  type DailyPlanCandidate,
+} from "./daily-plan";
+import {
+  planLessonTargets,
+  planSetKey,
+  type PlanLessonTarget,
+} from "./plan-lessons";
 
 export interface LoadDailyPlanOptions {
   /** The learner's daily goal in minutes. */
@@ -125,7 +136,11 @@ export async function loadDailyPlan(
     lessonLists ?? new Map(),
     (source, setId) => getSetStatus(source, setId) ?? "active",
   );
-  const lessonCands = await lessonCandidates(targets, storage, options.lessonFallback);
+  const lessonCands = await lessonCandidates(
+    targets,
+    storage,
+    options.lessonFallback,
+  );
 
   const reviewCands: DailyPlanCandidate[] = (reviewQueue ?? []).map((r) => ({
     id: `review#${r.set_id}#${r.element_key}`,

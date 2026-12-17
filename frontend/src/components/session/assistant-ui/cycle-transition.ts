@@ -11,7 +11,7 @@
  * conversation.
  */
 
-import type {TopicTransitionVerdict} from "../../../types";
+import type { TopicTransitionVerdict } from "../../../types";
 
 /** i18n translate signature (key + optional fallback). */
 type Translate = (key: string, fallback?: string) => string;
@@ -27,19 +27,19 @@ type Translate = (key: string, fallback?: string) => string;
  * runtime.thread.append(formatCycleTransition(transition, t));
  */
 export function formatCycleTransition(
-    transition: TopicTransitionVerdict,
-    t: Translate,
+  transition: TopicTransitionVerdict,
+  t: Translate,
 ): string {
-    const cycleLabel = t("session.cycle_label", "Cycle {n}").replace(
-        "{n}",
-        String(transition.new_cycle_count),
+  const cycleLabel = t("session.cycle_label", "Cycle {n}").replace(
+    "{n}",
+    String(transition.new_cycle_count),
+  );
+  const lines = [`**${cycleLabel}**`, "", transition.summary];
+  if (transition.next_topic) {
+    lines.push(
+      "",
+      `**${t("session.next_topic", "Next topic:")}** ${transition.next_topic}`,
     );
-    const lines = [`**${cycleLabel}**`, "", transition.summary];
-    if (transition.next_topic) {
-        lines.push(
-            "",
-            `**${t("session.next_topic", "Next topic:")}** ${transition.next_topic}`,
-        );
-    }
-    return lines.join("\n");
+  }
+  return lines.join("\n");
 }

@@ -24,8 +24,16 @@ interface PageTitleRule extends PageTitleKey {
 }
 
 const RULES: PageTitleRule[] = [
-  { segment: "onboarding", key: "onboarding.title", fallback: "Create a learning project" },
-  { segment: "assessment", key: "assessment.title", fallback: "Learning-type assessment" },
+  {
+    segment: "onboarding",
+    key: "onboarding.title",
+    fallback: "Create a learning project",
+  },
+  {
+    segment: "assessment",
+    key: "assessment.title",
+    fallback: "Learning-type assessment",
+  },
   { segment: "dashboard", key: "dashboard.title", fallback: "Dashboard" },
   { segment: "session", key: "nav.session", fallback: "Session" },
   { segment: "curriculum", key: "nav.curriculum", fallback: "Curriculum" },
@@ -38,25 +46,67 @@ const RULES: PageTitleRule[] = [
   { segment: "contribute", key: "nav.tab.content", fallback: "Content" },
   { segment: "anki", key: "anki.title", fallback: "Anki Export" },
   { segment: "arcade", key: "arcade.title", fallback: "Arcade" },
-  { segment: "add-repo", key: "content_repo.add.title", fallback: "Add a repository" },
-  { segment: "invite", key: "invitation_code.redeem.title", fallback: "Redeem an invitation code" },
-  { segment: "learning-path", key: "nav.learning_path", fallback: "Learning Path" },
-  { segment: "create-lesson", key: "create_lesson.title", fallback: "Create a lesson" },
+  {
+    segment: "add-repo",
+    key: "content_repo.add.title",
+    fallback: "Add a repository",
+  },
+  {
+    segment: "invite",
+    key: "invitation_code.redeem.title",
+    fallback: "Redeem an invitation code",
+  },
+  {
+    segment: "learning-path",
+    key: "nav.learning_path",
+    fallback: "Learning Path",
+  },
+  {
+    segment: "create-lesson",
+    key: "create_lesson.title",
+    fallback: "Create a lesson",
+  },
   { segment: "lesson", key: "lesson.page_title", fallback: "Lesson" },
   { segment: "review", key: "review.page_title", fallback: "Review" },
-  { segment: "adaptive-lesson", key: "adaptive.session_title", fallback: "Adaptive lesson" },
-  { segment: "shuffle-lesson", key: "shuffle.session_title", fallback: "Shuffle session" },
-  { segment: "endless-lesson", key: "endless.page_title", fallback: "Endless practice" },
-  { segment: "error-replay", key: "learning_path.error_replay", fallback: "Retry errors" },
-  { segment: "projects", key: "repo.page.title", fallback: "Learning Repository" },
-  { segment: "pronunciation", key: "pronunciation.title", fallback: "Pronunciation Practice" },
+  {
+    segment: "adaptive-lesson",
+    key: "adaptive.session_title",
+    fallback: "Adaptive lesson",
+  },
+  {
+    segment: "shuffle-lesson",
+    key: "shuffle.session_title",
+    fallback: "Shuffle session",
+  },
+  {
+    segment: "endless-lesson",
+    key: "endless.page_title",
+    fallback: "Endless practice",
+  },
+  {
+    segment: "error-replay",
+    key: "learning_path.error_replay",
+    fallback: "Retry errors",
+  },
+  {
+    segment: "projects",
+    key: "repo.page.title",
+    fallback: "Learning Repository",
+  },
+  {
+    segment: "pronunciation",
+    key: "pronunciation.title",
+    fallback: "Pronunciation Practice",
+  },
   { segment: "settings", key: "settings.title", fallback: "Settings" },
 ];
 
 const BY_SEGMENT = new Map(RULES.map((rule) => [rule.segment, rule]));
 
 /** Every key the table can hand to ``t``, for the catalog pin. */
-export const PAGE_TITLE_KEYS: readonly string[] = [...new Set(RULES.map((r) => r.key))];
+export const PAGE_TITLE_KEYS: readonly string[] = [
+  ...new Set(RULES.map((r) => r.key)),
+];
 
 /**
  * The title key for a router pathname, or ``null`` for the landing page and

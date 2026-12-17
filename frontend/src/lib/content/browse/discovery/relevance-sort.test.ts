@@ -54,10 +54,7 @@ describe("sortSetsByLanguageRelevance", () => {
   });
 
   it("compares base language codes, so regional variants still match", () => {
-    const catalogue = [
-      entry("a-from-en", "en"),
-      entry("b-from-pt", "pt-BR"),
-    ];
+    const catalogue = [entry("a-from-en", "en"), entry("b-from-pt", "pt-BR")];
     expect(ids(sortSetsByLanguageRelevance(catalogue, "pt"))).toEqual([
       "b-from-pt",
       "a-from-en",

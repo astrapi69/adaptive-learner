@@ -11,21 +11,21 @@
  * the attribute's meaning.
  */
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
-import {readLegacyCssSum} from "./legacy-css-sum";
+import { readLegacyCssSum } from "./legacy-css-sum";
 
 // Strip /* */ comments so the rule's example in a comment isn't matched.
 const CSS = readLegacyCssSum().replace(/\/\*[\s\S]*?\*\//g, "");
 
 describe("global [hidden] reset", () => {
-    it("forces display:none !important so the hidden attribute always wins", () => {
-        // Match the bare `[hidden] { ... }` rule.
-        const block = CSS.match(/\[hidden\]\s*\{([^}]*)\}/);
-        expect(
-            block,
-            "no [hidden] rule found in global.css + styles/legacy",
-        ).not.toBeNull();
-        expect(block![1]).toMatch(/display:\s*none\s*!important/);
-    });
+  it("forces display:none !important so the hidden attribute always wins", () => {
+    // Match the bare `[hidden] { ... }` rule.
+    const block = CSS.match(/\[hidden\]\s*\{([^}]*)\}/);
+    expect(
+      block,
+      "no [hidden] rule found in global.css + styles/legacy",
+    ).not.toBeNull();
+    expect(block![1]).toMatch(/display:\s*none\s*!important/);
+  });
 });

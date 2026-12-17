@@ -15,10 +15,9 @@
  * same change and make sure the class is actually used in markup.
  */
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
-import {readLegacyCssSum} from "./legacy-css-sum";
-
+import { readLegacyCssSum } from "./legacy-css-sum";
 
 /**
  * True when ``.selector`` appears in ``css`` as a WHOLE class token (a
@@ -28,44 +27,44 @@ import {readLegacyCssSum} from "./legacy-css-sum";
  * and checking the following character is not part of an identifier.
  */
 function definesSelector(css: string, selector: string): boolean {
-    const needle = `.${selector}`;
-    let from = 0;
-    for (;;) {
-        const idx = css.indexOf(needle, from);
-        if (idx === -1) return false;
-        const after = css.charAt(idx + needle.length);
-        if (after === "" || !/[\w-]/.test(after)) return true;
-        from = idx + needle.length;
-    }
+  const needle = `.${selector}`;
+  let from = 0;
+  for (;;) {
+    const idx = css.indexOf(needle, from);
+    if (idx === -1) return false;
+    const after = css.charAt(idx + needle.length);
+    if (after === "" || !/[\w-]/.test(after)) return true;
+    from = idx + needle.length;
+  }
 }
 
 /** Selectors deleted in Tranche 1 — must not be redefined in global.css. */
 const REMOVED_SELECTORS = [
-    "btn-danger",
-    "onboarding-header-row",
-    "form-optional",
-    "content-source-native",
-    "content-share-extra",
-    "content-share-placement-path",
-    "lesson-summary-link",
-    "analysis-cancel-link",
+  "btn-danger",
+  "onboarding-header-row",
+  "form-optional",
+  "content-source-native",
+  "content-share-extra",
+  "content-share-placement-path",
+  "lesson-summary-link",
+  "analysis-cancel-link",
 ] as const;
 
 describe("EXP-044 Tranche 1 dead selectors stay removed (#1485)", () => {
-    const css = readLegacyCssSum();
+  const css = readLegacyCssSum();
 
-    it.each(REMOVED_SELECTORS)(
-        "does not define .%s in global.css + styles/legacy",
-        (selector) => {
-            expect(
-                definesSelector(css, selector),
-                `\`.${selector}\` was deleted as a dead selector in EXP-044 ` +
-                    "Tranche 1 and must not reappear in global.css. If it is " +
-                    "genuinely used again, remove it from REMOVED_SELECTORS in " +
-                    "this test and confirm the class is rendered in markup.",
-            ).toBe(false);
-        },
-    );
+  it.each(REMOVED_SELECTORS)(
+    "does not define .%s in global.css + styles/legacy",
+    (selector) => {
+      expect(
+        definesSelector(css, selector),
+        `\`.${selector}\` was deleted as a dead selector in EXP-044 ` +
+          "Tranche 1 and must not reappear in global.css. If it is " +
+          "genuinely used again, remove it from REMOVED_SELECTORS in " +
+          "this test and confirm the class is rendered in markup.",
+      ).toBe(false);
+    },
+  );
 });
 
 /**
@@ -83,31 +82,31 @@ describe("EXP-044 Tranche 1 dead selectors stay removed (#1485)", () => {
  * ...) — a future component may legitimately mint them.
  */
 const REMOVED_SELECTORS_DEAD_CSS_TRANCHE = [
-    "chat-transition-badge",
-    "chat-transition-card",
-    "chat-transition-header",
-    "chat-transition-next",
-    "chat-transition-summary",
-    "metric-grid",
-    "onboarding-skip-top",
-    "chat-message-cursor",
+  "chat-transition-badge",
+  "chat-transition-card",
+  "chat-transition-header",
+  "chat-transition-next",
+  "chat-transition-summary",
+  "metric-grid",
+  "onboarding-skip-top",
+  "chat-message-cursor",
 ] as const;
 
 describe("dead-CSS tranche selectors stay removed (#2476, refs #1485)", () => {
-    const css = readLegacyCssSum();
+  const css = readLegacyCssSum();
 
-    it.each(REMOVED_SELECTORS_DEAD_CSS_TRANCHE)(
-        "does not define .%s in global.css + styles/legacy",
-        (selector) => {
-            expect(
-                definesSelector(css, selector),
-                `\`.${selector}\` was deleted as dead CSS in the #2476 ` +
-                    "tranche and must not reappear. If it is genuinely used " +
-                    "again, remove it from REMOVED_SELECTORS_DEAD_CSS_TRANCHE " +
-                    "and confirm the class is rendered in markup.",
-            ).toBe(false);
-        },
-    );
+  it.each(REMOVED_SELECTORS_DEAD_CSS_TRANCHE)(
+    "does not define .%s in global.css + styles/legacy",
+    (selector) => {
+      expect(
+        definesSelector(css, selector),
+        `\`.${selector}\` was deleted as dead CSS in the #2476 ` +
+          "tranche and must not reappear. If it is genuinely used " +
+          "again, remove it from REMOVED_SELECTORS_DEAD_CSS_TRANCHE " +
+          "and confirm the class is rendered in markup.",
+      ).toBe(false);
+    },
+  );
 });
 
 /**
@@ -118,25 +117,25 @@ describe("dead-CSS tranche selectors stay removed (#2476, refs #1485)", () => {
  * neither the classnames nor the rules may reappear.
  */
 const REMOVED_SELECTORS_MODAL_EXTRACTION = [
-    "modal-overlay",
-    "modal-card",
-    "modal-title",
+  "modal-overlay",
+  "modal-card",
+  "modal-title",
 ] as const;
 
 describe("modal-extraction selectors stay removed (#2729, refs #1485)", () => {
-    const css = readLegacyCssSum();
+  const css = readLegacyCssSum();
 
-    it.each(REMOVED_SELECTORS_MODAL_EXTRACTION)(
-        "does not define .%s in global.css + styles/legacy",
-        (selector) => {
-            expect(
-                definesSelector(css, selector),
-                `\`.${selector}\` was replaced by the shared Modal parts ` +
-                    "(src/shared/modal, #2729) and its legacy rule deleted. " +
-                    "Style the shared component instead of re-adding the rule.",
-            ).toBe(false);
-        },
-    );
+  it.each(REMOVED_SELECTORS_MODAL_EXTRACTION)(
+    "does not define .%s in global.css + styles/legacy",
+    (selector) => {
+      expect(
+        definesSelector(css, selector),
+        `\`.${selector}\` was replaced by the shared Modal parts ` +
+          "(src/shared/modal, #2729) and its legacy rule deleted. " +
+          "Style the shared component instead of re-adding the rule.",
+      ).toBe(false);
+    },
+  );
 });
 
 /**
@@ -148,27 +147,27 @@ describe("modal-extraction selectors stay removed (#2729, refs #1485)", () => {
  * base classes nor the spinner may reappear as legacy rules.
  */
 const REMOVED_SELECTORS_BTN_MIGRATION = [
-    "btn",
-    "btn-primary",
-    "btn-secondary",
-    "btn-spinner",
+  "btn",
+  "btn-primary",
+  "btn-secondary",
+  "btn-spinner",
 ] as const;
 
 describe("btn-family selectors stay removed (#2731, refs #1485)", () => {
-    const css = readLegacyCssSum();
+  const css = readLegacyCssSum();
 
-    it.each(REMOVED_SELECTORS_BTN_MIGRATION)(
-        "does not define .%s in global.css + styles/legacy",
-        (selector) => {
-            expect(
-                definesSelector(css, selector),
-                `\`.${selector}\` was replaced by the shadcn Button ` +
-                    "(components/ui/button.tsx, #2731) and its legacy rule " +
-                    "deleted. Use a Button variant (or buttonVariants()) " +
-                    "instead of re-adding the rule.",
-            ).toBe(false);
-        },
-    );
+  it.each(REMOVED_SELECTORS_BTN_MIGRATION)(
+    "does not define .%s in global.css + styles/legacy",
+    (selector) => {
+      expect(
+        definesSelector(css, selector),
+        `\`.${selector}\` was replaced by the shadcn Button ` +
+          "(components/ui/button.tsx, #2731) and its legacy rule " +
+          "deleted. Use a Button variant (or buttonVariants()) " +
+          "instead of re-adding the rule.",
+      ).toBe(false);
+    },
+  );
 });
 
 /**
@@ -179,26 +178,26 @@ describe("btn-family selectors stay removed (#2731, refs #1485)", () => {
  * The legacy rules were deleted WITH the extraction and may not reappear.
  */
 const REMOVED_SELECTORS_DASHBOARD_CARD = [
-    "dashboard-card",
-    "dashboard-card-wide",
-    "dashboard-card-title",
+  "dashboard-card",
+  "dashboard-card-wide",
+  "dashboard-card-title",
 ] as const;
 
 describe("dashboard-card selectors stay removed (refs #1485)", () => {
-    const css = readLegacyCssSum();
+  const css = readLegacyCssSum();
 
-    it.each(REMOVED_SELECTORS_DASHBOARD_CARD)(
-        "does not define .%s in global.css + styles/legacy",
-        (selector) => {
-            expect(
-                definesSelector(css, selector),
-                `\`.${selector}\` was replaced by the shared DashboardCard ` +
-                    "parts (src/shared/layout/DashboardCard) and its legacy " +
-                    "rule deleted. Style the shared component instead of " +
-                    "re-adding the rule.",
-            ).toBe(false);
-        },
-    );
+  it.each(REMOVED_SELECTORS_DASHBOARD_CARD)(
+    "does not define .%s in global.css + styles/legacy",
+    (selector) => {
+      expect(
+        definesSelector(css, selector),
+        `\`.${selector}\` was replaced by the shared DashboardCard ` +
+          "parts (src/shared/layout/DashboardCard) and its legacy " +
+          "rule deleted. Style the shared component instead of " +
+          "re-adding the rule.",
+      ).toBe(false);
+    },
+  );
 });
 
 /**
@@ -216,27 +215,27 @@ describe("dashboard-card selectors stay removed (refs #1485)", () => {
  * stay in 04-onboarding.css until the package ships its own styles.
  */
 const REMOVED_SELECTORS_FORM_FAMILY = [
-    "form-row-toggle",
-    "form-row-fieldset",
-    "form-row-stack",
-    "form-label-stack",
-    "form-required",
-    "form-actions",
+  "form-row-toggle",
+  "form-row-fieldset",
+  "form-row-stack",
+  "form-label-stack",
+  "form-required",
+  "form-actions",
 ] as const;
 
 describe("form-family selectors stay removed (#2735, refs #1485)", () => {
-    const css = readLegacyCssSum();
+  const css = readLegacyCssSum();
 
-    it.each(REMOVED_SELECTORS_FORM_FAMILY)(
-        "does not define .%s in global.css + styles/legacy",
-        (selector) => {
-            expect(
-                definesSelector(css, selector),
-                `\`.${selector}\` was converted to Tailwind utilities at its ` +
-                    "consumers (#2735) and its legacy rule deleted. Style the " +
-                    "consumers (or extract a real shared component) instead " +
-                    "of re-adding the rule.",
-            ).toBe(false);
-        },
-    );
+  it.each(REMOVED_SELECTORS_FORM_FAMILY)(
+    "does not define .%s in global.css + styles/legacy",
+    (selector) => {
+      expect(
+        definesSelector(css, selector),
+        `\`.${selector}\` was converted to Tailwind utilities at its ` +
+          "consumers (#2735) and its legacy rule deleted. Style the " +
+          "consumers (or extract a real shared component) instead " +
+          "of re-adding the rule.",
+      ).toBe(false);
+    },
+  );
 });

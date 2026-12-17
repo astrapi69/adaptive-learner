@@ -20,9 +20,9 @@ const IMPORT_EXTENSION = /\.(json|md|markdown|txt|html?|csv)$/i;
  * left untouched.
  */
 export function prettifyConversationTitle(rawTitle: string): string {
-    const noExt = rawTitle.trim().replace(IMPORT_EXTENSION, "");
-    if (/\s/.test(noExt)) return noExt;
-    return noExt.replace(/[-_]+/g, " ").trim();
+  const noExt = rawTitle.trim().replace(IMPORT_EXTENSION, "");
+  if (/\s/.test(noExt)) return noExt;
+  return noExt.replace(/[-_]+/g, " ").trim();
 }
 
 /**
@@ -30,10 +30,10 @@ export function prettifyConversationTitle(rawTitle: string): string {
  * topic when present, else the prettified stored title.
  */
 export function importHeadingTitle(
-    storedTitle: string,
-    analysisTopic?: string | null,
+  storedTitle: string,
+  analysisTopic?: string | null,
 ): string {
-    const topic = analysisTopic?.trim();
-    if (topic) return topic;
-    return prettifyConversationTitle(storedTitle);
+  const topic = analysisTopic?.trim();
+  if (topic) return topic;
+  return prettifyConversationTitle(storedTitle);
 }

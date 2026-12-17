@@ -44,7 +44,11 @@ import { useCompactHeader } from "./useCompactHeader";
 import { useI18n } from "../../../hooks/ui/useI18n";
 import LessonHeader from "../chrome/LessonHeader";
 import LessonOptionsPanel from "../chrome/LessonOptionsPanel";
-import type { RunnerHeaderExtraRenderer, RunnerPolicy, RunnerSource } from "./types";
+import type {
+  RunnerHeaderExtraRenderer,
+  RunnerPolicy,
+  RunnerSource,
+} from "./types";
 
 export interface RunnerHeaderProps {
   policy: Pick<RunnerPolicy, "testIdPrefix" | "exit">;
@@ -117,15 +121,27 @@ interface CompactHeaderProps {
  * being read twice. The disclosure is ``LessonOptionsPanel`` (#1625), the
  * one the lesson already uses, under the runner's testid prefix.
  */
-function CompactHeader({ testId, source, back, headerExtra }: CompactHeaderProps) {
+function CompactHeader({
+  testId,
+  source,
+  back,
+  headerExtra,
+}: CompactHeaderProps) {
   return (
-    <header className="lesson-header lesson-header--compact" data-testid={testId("compact-header")}>
+    <header
+      className="lesson-header lesson-header--compact"
+      data-testid={testId("compact-header")}
+    >
       <h1 className="sr-only">{source.title}</h1>
       <LessonOptionsPanel
         summary=""
         className="px-0"
         testIdBase={testId("compact-options")}
-        leading={back ? <BackButton back={back} testId={testId("back-btn")} /> : undefined}
+        leading={
+          back ? (
+            <BackButton back={back} testId={testId("back-btn")} />
+          ) : undefined
+        }
       >
         <p
           aria-hidden="true"
@@ -146,14 +162,18 @@ function CompactHeader({ testId, source, back, headerExtra }: CompactHeaderProps
 }
 
 /** Session header (back button, title, subtitle) or the lesson's own header. */
-export default function RunnerHeader({ policy, source, headerExtra }: RunnerHeaderProps) {
+export default function RunnerHeader({
+  policy,
+  source,
+  headerExtra,
+}: RunnerHeaderProps) {
   const { t } = useI18n();
   const navigate = useNavigate();
   const testId = (suffix: string) => `${policy.testIdPrefix}-${suffix}`;
   const back = backActionOf(policy.exit, source.backTo, navigate, t);
   // Call unconditionally so the Hooks rules stay satisfied; the result is
   // only used when source.position exists (non-Endless runs).
-  const {isCompact} = useCompactHeader();
+  const { isCompact } = useCompactHeader();
 
   // The lesson (slice 4): render the existing LessonHeader from the
   // source's set context — one component, byte-identical markup.
@@ -176,7 +196,14 @@ export default function RunnerHeader({ policy, source, headerExtra }: RunnerHead
   // one line (#3173, #4098). The full header stays on desktop, and the
   // Endless stream (no position) keeps it everywhere.
   if (isCompact && source.position) {
-    return <CompactHeader testId={testId} source={source} back={back} headerExtra={headerExtra} />;
+    return (
+      <CompactHeader
+        testId={testId}
+        source={source}
+        back={back}
+        headerExtra={headerExtra}
+      />
+    );
   }
 
   return (

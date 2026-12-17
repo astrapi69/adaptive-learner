@@ -27,30 +27,25 @@
 // ---------------------------------------------------------------------------
 
 type EventType =
-    | "click"
-    | "navigation"
-    | "dialog_open"
-    | "dialog_close"
-    | "dropdown_change"
-    | "checkbox_change"
-    | "file_upload"
-    | "api_call"
-    | "api_error"
-    | "toast"
-    | "uncaught_error"
-    | "unhandled_rejection";
+  | "click"
+  | "navigation"
+  | "dialog_open"
+  | "dialog_close"
+  | "dropdown_change"
+  | "checkbox_change"
+  | "file_upload"
+  | "api_call"
+  | "api_error"
+  | "toast"
+  | "uncaught_error"
+  | "unhandled_rejection";
 
 /**
  * Coarse classification over the fine-grained {@link EventType} (EVT-01).
  * Used to filter and group the action history in the report preview.
  */
 export type EventCategory =
-    | "navigation"
-    | "exercise"
-    | "storage"
-    | "error"
-    | "network"
-    | "ui";
+  "navigation" | "exercise" | "storage" | "error" | "network" | "ui";
 
 /**
  * Minimal app-state context attached to ``error``-category events
@@ -58,46 +53,46 @@ export type EventCategory =
  * place a bug: storage mode, UI language, online/offline.
  */
 export interface AppStateSnapshot {
-    storageMode: string;
-    language: string;
-    online: boolean;
+  storageMode: string;
+  language: string;
+  online: boolean;
 }
 
 export interface RecordedEvent {
-    type: EventType;
-    /** Milliseconds since page load (performance.now). */
-    timestamp: number;
-    /** Coarse category, derived from ``type`` when not set (EVT-01). */
-    category?: EventCategory;
-    /** App-state snapshot, attached on ``error``-category events (EVT-02). */
-    appState?: AppStateSnapshot;
-    /** Human-readable label (button text, dialog title, field name). */
-    text?: string;
-    /** data-testid of the element if present. */
-    testId?: string;
-    /** HTTP method for API calls. */
-    method?: string;
-    /** URL path (no query params, no host). */
-    endpoint?: string;
-    /** HTTP status code. */
-    status?: number;
-    /** Duration in ms for API calls. */
-    durationMs?: number;
-    /** Changed value for dropdowns/checkboxes. */
-    value?: string;
-    /** Field name for form interactions. */
-    field?: string;
-    /** Error message or toast text. */
-    message?: string;
-    /** Toast level (info/success/warning/error). */
-    level?: string;
-    /** Source file for uncaught errors. */
-    source?: string;
-    /** Line number for uncaught errors. */
-    line?: number;
-    /** Old and new path for navigation. */
-    from?: string;
-    to?: string;
+  type: EventType;
+  /** Milliseconds since page load (performance.now). */
+  timestamp: number;
+  /** Coarse category, derived from ``type`` when not set (EVT-01). */
+  category?: EventCategory;
+  /** App-state snapshot, attached on ``error``-category events (EVT-02). */
+  appState?: AppStateSnapshot;
+  /** Human-readable label (button text, dialog title, field name). */
+  text?: string;
+  /** data-testid of the element if present. */
+  testId?: string;
+  /** HTTP method for API calls. */
+  method?: string;
+  /** URL path (no query params, no host). */
+  endpoint?: string;
+  /** HTTP status code. */
+  status?: number;
+  /** Duration in ms for API calls. */
+  durationMs?: number;
+  /** Changed value for dropdowns/checkboxes. */
+  value?: string;
+  /** Field name for form interactions. */
+  field?: string;
+  /** Error message or toast text. */
+  message?: string;
+  /** Toast level (info/success/warning/error). */
+  level?: string;
+  /** Source file for uncaught errors. */
+  source?: string;
+  /** Line number for uncaught errors. */
+  line?: number;
+  /** Old and new path for navigation. */
+  from?: string;
+  to?: string;
 }
 
 // ---------------------------------------------------------------------------
@@ -111,18 +106,18 @@ export interface RecordedEvent {
  * value is its default (``ui``).
  */
 const EVENT_CATEGORIES: Record<EventType, EventCategory> = {
-    navigation: "navigation",
-    api_call: "network",
-    api_error: "network",
-    uncaught_error: "error",
-    unhandled_rejection: "error",
-    click: "ui",
-    dialog_open: "ui",
-    dialog_close: "ui",
-    dropdown_change: "ui",
-    checkbox_change: "ui",
-    file_upload: "ui",
-    toast: "ui",
+  navigation: "navigation",
+  api_call: "network",
+  api_error: "network",
+  uncaught_error: "error",
+  unhandled_rejection: "error",
+  click: "ui",
+  dialog_open: "ui",
+  dialog_close: "ui",
+  dropdown_change: "ui",
+  checkbox_change: "ui",
+  file_upload: "ui",
+  toast: "ui",
 };
 
 /**
@@ -132,9 +127,9 @@ const EVENT_CATEGORIES: Record<EventType, EventCategory> = {
  * ``error`` rather than ``ui``.
  */
 export function categoryFor(event: RecordedEvent): EventCategory {
-    if (event.category) return event.category;
-    if (event.type === "toast" && event.level === "error") return "error";
-    return EVENT_CATEGORIES[event.type] ?? "ui";
+  if (event.category) return event.category;
+  if (event.type === "toast" && event.level === "error") return "error";
+  return EVENT_CATEGORIES[event.type] ?? "ui";
 }
 
 // ---------------------------------------------------------------------------
@@ -152,7 +147,7 @@ let appStateProvider: AppStateProvider | null = null;
  * an import cycle (storage → api client → eventRecorder).
  */
 export function setAppStateProvider(provider: AppStateProvider | null): void {
-    appStateProvider = provider;
+  appStateProvider = provider;
 }
 
 // ---------------------------------------------------------------------------
@@ -163,42 +158,42 @@ const SENSITIVE_FIELD = /password|token|api.?key|secret|license|credential/i;
 const MAX_TEXT_LENGTH = 200;
 
 export function sanitizeEvent(event: RecordedEvent): RecordedEvent {
-    const copy = {...event};
+  const copy = { ...event };
 
-    // Redact values that look like credentials
-    if (copy.field && SENSITIVE_FIELD.test(copy.field)) {
-        copy.value = "[REDACTED]";
-    }
-    if (copy.text && SENSITIVE_FIELD.test(copy.text)) {
-        copy.text = "[REDACTED]";
-    }
+  // Redact values that look like credentials
+  if (copy.field && SENSITIVE_FIELD.test(copy.field)) {
+    copy.value = "[REDACTED]";
+  }
+  if (copy.text && SENSITIVE_FIELD.test(copy.text)) {
+    copy.text = "[REDACTED]";
+  }
 
-    // Strip query params from URLs
-    if (copy.endpoint) {
-        try {
-            const url = new URL(copy.endpoint, "http://localhost");
-            copy.endpoint = url.pathname;
-        } catch {
-            // not a URL, leave as-is
-        }
+  // Strip query params from URLs
+  if (copy.endpoint) {
+    try {
+      const url = new URL(copy.endpoint, "http://localhost");
+      copy.endpoint = url.pathname;
+    } catch {
+      // not a URL, leave as-is
     }
-    if (copy.to) {
-        try {
-            copy.to = new URL(copy.to, "http://localhost").pathname;
-        } catch {
-            /* ignore */
-        }
+  }
+  if (copy.to) {
+    try {
+      copy.to = new URL(copy.to, "http://localhost").pathname;
+    } catch {
+      /* ignore */
     }
+  }
 
-    // Truncate long text
-    if (copy.text && copy.text.length > MAX_TEXT_LENGTH) {
-        copy.text = copy.text.substring(0, MAX_TEXT_LENGTH) + "...";
-    }
-    if (copy.message && copy.message.length > MAX_TEXT_LENGTH) {
-        copy.message = copy.message.substring(0, MAX_TEXT_LENGTH) + "...";
-    }
+  // Truncate long text
+  if (copy.text && copy.text.length > MAX_TEXT_LENGTH) {
+    copy.text = copy.text.substring(0, MAX_TEXT_LENGTH) + "...";
+  }
+  if (copy.message && copy.message.length > MAX_TEXT_LENGTH) {
+    copy.message = copy.message.substring(0, MAX_TEXT_LENGTH) + "...";
+  }
 
-    return copy;
+  return copy;
 }
 
 // ---------------------------------------------------------------------------
@@ -210,11 +205,11 @@ const FLUSH_THROTTLE_MS = 500;
 
 /** Safe accessor — ``sessionStorage`` can throw (privacy mode, SSR). */
 function safeSessionStorage(): Storage | null {
-    try {
-        return typeof sessionStorage !== "undefined" ? sessionStorage : null;
-    } catch {
-        return null;
-    }
+  try {
+    return typeof sessionStorage !== "undefined" ? sessionStorage : null;
+  } catch {
+    return null;
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -224,96 +219,96 @@ function safeSessionStorage(): Storage | null {
 const MAX_BUFFER_SIZE = 100;
 
 export class EventRingBuffer {
-    private buffer: RecordedEvent[] = [];
-    private flushTimer: ReturnType<typeof setTimeout> | null = null;
+  private buffer: RecordedEvent[] = [];
+  private flushTimer: ReturnType<typeof setTimeout> | null = null;
 
-    constructor() {
-        this.buffer = this.load();
+  constructor() {
+    this.buffer = this.load();
+  }
+
+  add(event: RecordedEvent): void {
+    const sanitized = sanitizeEvent(event);
+    sanitized.category = categoryFor(sanitized);
+
+    // App-state snapshot on error-category events only (EVT-02).
+    if (
+      sanitized.category === "error" &&
+      !sanitized.appState &&
+      appStateProvider
+    ) {
+      try {
+        sanitized.appState = appStateProvider();
+      } catch {
+        /* never let snapshot capture break recording */
+      }
     }
 
-    add(event: RecordedEvent): void {
-        const sanitized = sanitizeEvent(event);
-        sanitized.category = categoryFor(sanitized);
-
-        // App-state snapshot on error-category events only (EVT-02).
-        if (
-            sanitized.category === "error" &&
-            !sanitized.appState &&
-            appStateProvider
-        ) {
-            try {
-                sanitized.appState = appStateProvider();
-            } catch {
-                /* never let snapshot capture break recording */
-            }
-        }
-
-        this.buffer.push(sanitized);
-        if (this.buffer.length > MAX_BUFFER_SIZE) {
-            this.buffer.shift();
-        }
-
-        // Error events flush immediately so a directly-following
-        // reload keeps the crash context; everything else is
-        // throttled to keep the click hot-path free (EVT-03).
-        if (sanitized.category === "error") {
-            this.flushNow();
-        } else {
-            this.scheduleFlush();
-        }
+    this.buffer.push(sanitized);
+    if (this.buffer.length > MAX_BUFFER_SIZE) {
+      this.buffer.shift();
     }
 
-    getAll(): RecordedEvent[] {
-        return [...this.buffer];
+    // Error events flush immediately so a directly-following
+    // reload keeps the crash context; everything else is
+    // throttled to keep the click hot-path free (EVT-03).
+    if (sanitized.category === "error") {
+      this.flushNow();
+    } else {
+      this.scheduleFlush();
     }
+  }
 
-    size(): number {
-        return this.buffer.length;
+  getAll(): RecordedEvent[] {
+    return [...this.buffer];
+  }
+
+  size(): number {
+    return this.buffer.length;
+  }
+
+  clear(): void {
+    this.buffer = [];
+    this.flushNow();
+  }
+
+  // --- persistence internals ---
+
+  private scheduleFlush(): void {
+    if (this.flushTimer !== null) return;
+    this.flushTimer = setTimeout(() => {
+      this.flushTimer = null;
+      this.flushNow();
+    }, FLUSH_THROTTLE_MS);
+  }
+
+  /** Write the buffer to ``sessionStorage`` synchronously. */
+  flushNow(): void {
+    if (this.flushTimer !== null) {
+      clearTimeout(this.flushTimer);
+      this.flushTimer = null;
     }
-
-    clear(): void {
-        this.buffer = [];
-        this.flushNow();
+    const store = safeSessionStorage();
+    if (!store) return;
+    try {
+      store.setItem(STORAGE_KEY, JSON.stringify(this.buffer));
+    } catch {
+      /* quota / serialization failure — non-fatal */
     }
+  }
 
-    // --- persistence internals ---
-
-    private scheduleFlush(): void {
-        if (this.flushTimer !== null) return;
-        this.flushTimer = setTimeout(() => {
-            this.flushTimer = null;
-            this.flushNow();
-        }, FLUSH_THROTTLE_MS);
+  private load(): RecordedEvent[] {
+    const store = safeSessionStorage();
+    if (!store) return [];
+    try {
+      const raw = store.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      const parsed: unknown = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return (parsed as RecordedEvent[]).slice(-MAX_BUFFER_SIZE);
+    } catch {
+      return [];
     }
-
-    /** Write the buffer to ``sessionStorage`` synchronously. */
-    flushNow(): void {
-        if (this.flushTimer !== null) {
-            clearTimeout(this.flushTimer);
-            this.flushTimer = null;
-        }
-        const store = safeSessionStorage();
-        if (!store) return;
-        try {
-            store.setItem(STORAGE_KEY, JSON.stringify(this.buffer));
-        } catch {
-            /* quota / serialization failure — non-fatal */
-        }
-    }
-
-    private load(): RecordedEvent[] {
-        const store = safeSessionStorage();
-        if (!store) return [];
-        try {
-            const raw = store.getItem(STORAGE_KEY);
-            if (!raw) return [];
-            const parsed: unknown = JSON.parse(raw);
-            if (!Array.isArray(parsed)) return [];
-            return (parsed as RecordedEvent[]).slice(-MAX_BUFFER_SIZE);
-        } catch {
-            return [];
-        }
-    }
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -329,54 +324,55 @@ export const eventRecorder = new EventRingBuffer();
 
 /** Format a timestamp (performance.now ms) as HH:MM:SS. */
 function formatTime(ms: number): string {
-    const totalSec = Math.floor(ms / 1000);
-    const h = Math.floor(totalSec / 3600);
-    const m = Math.floor((totalSec % 3600) / 60);
-    const s = totalSec % 60;
-    return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  const totalSec = Math.floor(ms / 1000);
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
 /** Per-event-type line formatters, keyed by ``EventType``. Each owns its
  *  own ``||`` / ``?:`` fallbacks in its own scope, so ``formatEvent`` stays
  *  a thin lookup. ``time`` is the pre-formatted ``HH:MM:SS`` prefix. */
 const EVENT_FORMATTERS: Record<
-    EventType,
-    (ev: RecordedEvent, time: string) => string
+  EventType,
+  (ev: RecordedEvent, time: string) => string
 > = {
-    click: (ev, time) =>
-        `${time}  Click: "${ev.text || "?"}"${ev.testId ? ` [${ev.testId}]` : ""}`,
-    navigation: (ev, time) =>
-        `${time}  Navigation: ${ev.from || "?"} -> ${ev.to || "?"}`,
-    dialog_open: (ev, time) => `${time}  Dialog opened: "${ev.text || "?"}"`,
-    dialog_close: (ev, time) => `${time}  Dialog closed: "${ev.text || "?"}"`,
-    dropdown_change: (ev, time) =>
-        `${time}  Dropdown: ${ev.field || "?"} = "${ev.value || "?"}"`,
-    checkbox_change: (ev, time) =>
-        `${time}  Checkbox: ${ev.field || "?"} = ${ev.value || "?"}`,
-    file_upload: (ev, time) =>
-        `${time}  Upload: ${ev.text || "File"} (${ev.value || "?"})`,
-    api_call: (ev, time) =>
-        `${time}  API: ${ev.method || "?"} ${ev.endpoint || "?"} -> ${ev.status || "?"} (${ev.durationMs || 0}ms)`,
-    api_error: (ev, time) =>
-        `${time}  API Error: ${ev.method || "?"} ${ev.endpoint || "?"} -> ${ev.message || "?"}`,
-    toast: (ev, time) => `${time}  Toast: ${ev.level || "?"} "${ev.message || "?"}"`,
-    uncaught_error: (ev, time) =>
-        `${time}  Uncaught Error: ${ev.message || "?"} (${ev.source || "?"}:${ev.line || "?"})`,
-    unhandled_rejection: (ev, time) =>
-        `${time}  Unhandled Rejection: ${ev.message || "?"}`,
+  click: (ev, time) =>
+    `${time}  Click: "${ev.text || "?"}"${ev.testId ? ` [${ev.testId}]` : ""}`,
+  navigation: (ev, time) =>
+    `${time}  Navigation: ${ev.from || "?"} -> ${ev.to || "?"}`,
+  dialog_open: (ev, time) => `${time}  Dialog opened: "${ev.text || "?"}"`,
+  dialog_close: (ev, time) => `${time}  Dialog closed: "${ev.text || "?"}"`,
+  dropdown_change: (ev, time) =>
+    `${time}  Dropdown: ${ev.field || "?"} = "${ev.value || "?"}"`,
+  checkbox_change: (ev, time) =>
+    `${time}  Checkbox: ${ev.field || "?"} = ${ev.value || "?"}`,
+  file_upload: (ev, time) =>
+    `${time}  Upload: ${ev.text || "File"} (${ev.value || "?"})`,
+  api_call: (ev, time) =>
+    `${time}  API: ${ev.method || "?"} ${ev.endpoint || "?"} -> ${ev.status || "?"} (${ev.durationMs || 0}ms)`,
+  api_error: (ev, time) =>
+    `${time}  API Error: ${ev.method || "?"} ${ev.endpoint || "?"} -> ${ev.message || "?"}`,
+  toast: (ev, time) =>
+    `${time}  Toast: ${ev.level || "?"} "${ev.message || "?"}"`,
+  uncaught_error: (ev, time) =>
+    `${time}  Uncaught Error: ${ev.message || "?"} (${ev.source || "?"}:${ev.line || "?"})`,
+  unhandled_rejection: (ev, time) =>
+    `${time}  Unhandled Rejection: ${ev.message || "?"}`,
 };
 
 /** Format one recorded event into its log line. */
 function formatEvent(ev: RecordedEvent): string {
-    const time = formatTime(ev.timestamp);
-    const formatter = EVENT_FORMATTERS[ev.type];
-    return formatter
-        ? formatter(ev, time)
-        : `${time}  ${ev.type}: ${ev.text || ev.message || ""}`;
+  const time = formatTime(ev.timestamp);
+  const formatter = EVENT_FORMATTERS[ev.type];
+  return formatter
+    ? formatter(ev, time)
+    : `${time}  ${ev.type}: ${ev.text || ev.message || ""}`;
 }
 
 /** Render the event buffer as a human-readable multi-line string. */
 export function formatEventLog(events?: RecordedEvent[]): string {
-    const items = events || eventRecorder.getAll();
-    return items.map(formatEvent).join("\n");
+  const items = events || eventRecorder.getAll();
+  return items.map(formatEvent).join("\n");
 }

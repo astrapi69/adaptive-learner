@@ -31,7 +31,11 @@ import { describe, expect, it } from "vitest";
 import { validateLessonShape } from "./lesson-schema-validator";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const FIXTURES_ROOT = resolve(HERE, "../../../../..", "tests/fixtures/lesson-schema-behavior");
+const FIXTURES_ROOT = resolve(
+  HERE,
+  "../../../../..",
+  "tests/fixtures/lesson-schema-behavior",
+);
 
 function fixtureNames(subdir: string): string[] {
   return readdirSync(resolve(FIXTURES_ROOT, subdir))
@@ -40,7 +44,9 @@ function fixtureNames(subdir: string): string[] {
 }
 
 function loadFixture(subdir: string, name: string): unknown {
-  return JSON.parse(readFileSync(resolve(FIXTURES_ROOT, subdir, name), "utf-8"));
+  return JSON.parse(
+    readFileSync(resolve(FIXTURES_ROOT, subdir, name), "utf-8"),
+  );
 }
 
 describe("lesson behaviour fixtures (schema-authority migration Phase 0)", () => {

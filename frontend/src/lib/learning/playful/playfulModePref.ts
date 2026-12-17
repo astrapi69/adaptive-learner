@@ -19,7 +19,8 @@
  */
 
 const MODE_KEY = "adaptive-learner.lesson.playful_mode";
-const HINT_DISMISSED_KEY = "adaptive-learner.lesson.playful_mode_hint_dismissed";
+const HINT_DISMISSED_KEY =
+  "adaptive-learner.lesson.playful_mode_hint_dismissed";
 
 export const DEFAULT_PLAYFUL_MODE = false;
 
@@ -29,43 +30,43 @@ export const PLAYFUL_MODE_CHANGE_EVENT = "adaptive-learner:playful-mode-pref";
 
 /** Whether playful mode is on, falling back to OFF when unset/invalid. */
 export function readPlayfulMode(): boolean {
-    try {
-        return localStorage.getItem(MODE_KEY) === "true";
-    } catch {
-        return DEFAULT_PLAYFUL_MODE;
-    }
+  try {
+    return localStorage.getItem(MODE_KEY) === "true";
+  } catch {
+    return DEFAULT_PLAYFUL_MODE;
+  }
 }
 
 /** Persist the playful-mode flag + dispatch the change event. */
 export function setPlayfulMode(on: boolean): void {
-    try {
-        localStorage.setItem(MODE_KEY, on ? "true" : "false");
-    } catch {
-        /* no-op: storage unavailable */
+  try {
+    localStorage.setItem(MODE_KEY, on ? "true" : "false");
+  } catch {
+    /* no-op: storage unavailable */
+  }
+  try {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event(PLAYFUL_MODE_CHANGE_EVENT));
     }
-    try {
-        if (typeof window !== "undefined") {
-            window.dispatchEvent(new Event(PLAYFUL_MODE_CHANGE_EVENT));
-        }
-    } catch {
-        /* no-op */
-    }
+  } catch {
+    /* no-op */
+  }
 }
 
 /** Whether the lesson-start playful-mode hint was dismissed. */
 export function readPlayfulHintDismissed(): boolean {
-    try {
-        return localStorage.getItem(HINT_DISMISSED_KEY) === "true";
-    } catch {
-        return false;
-    }
+  try {
+    return localStorage.getItem(HINT_DISMISSED_KEY) === "true";
+  } catch {
+    return false;
+  }
 }
 
 /** Persist the hint dismissal so the lesson-start banner stays gone. */
 export function dismissPlayfulHint(): void {
-    try {
-        localStorage.setItem(HINT_DISMISSED_KEY, "true");
-    } catch {
-        /* no-op: storage unavailable */
-    }
+  try {
+    localStorage.setItem(HINT_DISMISSED_KEY, "true");
+  } catch {
+    /* no-op: storage unavailable */
+  }
 }

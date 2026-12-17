@@ -1,4 +1,4 @@
-import type {KeyboardEvent as ReactKeyboardEvent} from "react";
+import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 
 /**
  * Shared Enter-key predicates for the lesson keyboard shortcuts
@@ -15,30 +15,30 @@ import type {KeyboardEvent as ReactKeyboardEvent} from "react";
  *  the Enter key, with no modifier, not an IME composition, and not
  *  already handled (``defaultPrevented``) by another listener. */
 export function isPlainEnter(e: KeyboardEvent): boolean {
-    return (
-        e.key === "Enter" &&
-        !e.shiftKey &&
-        !e.ctrlKey &&
-        !e.metaKey &&
-        !e.altKey &&
-        !e.isComposing &&
-        !e.defaultPrevented
-    );
+  return (
+    e.key === "Enter" &&
+    !e.shiftKey &&
+    !e.ctrlKey &&
+    !e.metaKey &&
+    !e.altKey &&
+    !e.isComposing &&
+    !e.defaultPrevented
+  );
 }
 
 /** True when the focused element already owns Enter (a button, link,
  *  textarea, select, contenteditable, or ``role=button``), so the
  *  lesson shortcut must step aside. */
 export function focusOwnsEnter(el: HTMLElement | null): boolean {
-    const tag = el?.tagName;
-    return (
-        tag === "BUTTON" ||
-        tag === "A" ||
-        tag === "TEXTAREA" ||
-        tag === "SELECT" ||
-        el?.isContentEditable === true ||
-        el?.getAttribute("role") === "button"
-    );
+  const tag = el?.tagName;
+  return (
+    tag === "BUTTON" ||
+    tag === "A" ||
+    tag === "TEXTAREA" ||
+    tag === "SELECT" ||
+    el?.isContentEditable === true ||
+    el?.getAttribute("role") === "button"
+  );
 }
 
 /**
@@ -55,13 +55,13 @@ export function focusOwnsEnter(el: HTMLElement | null): boolean {
  * <input onKeyDown={(event) => submitOnEnter(event, canCheck, submit)} />
  */
 export function submitOnEnter(
-    event: ReactKeyboardEvent<HTMLElement>,
-    canSubmit: boolean,
-    submit: () => void,
+  event: ReactKeyboardEvent<HTMLElement>,
+  canSubmit: boolean,
+  submit: () => void,
 ): boolean {
-    if (!isPlainEnter(event.nativeEvent)) return false;
-    event.preventDefault();
-    if (!canSubmit) return false;
-    submit();
-    return true;
+  if (!isPlainEnter(event.nativeEvent)) return false;
+  event.preventDefault();
+  if (!canSubmit) return false;
+  submit();
+  return true;
 }

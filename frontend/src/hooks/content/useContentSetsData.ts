@@ -33,7 +33,10 @@ import {
   listContributions,
   type SharedContribution,
 } from "../../lib/content/placement/contribution-history";
-import { readUserRepos, userRepoSource } from "../../lib/content/repos/content-repos";
+import {
+  readUserRepos,
+  userRepoSource,
+} from "../../lib/content/repos/content-repos";
 import { isDismissedSet } from "../../lib/content/browse/lifecycle/dismissed-sets";
 import { applyStoredStatuses } from "../../lib/content/browse/lifecycle/set-status-store";
 import {
@@ -316,7 +319,10 @@ export function useContentSetsData(): ContentSetsData {
       return visibleSets;
     } catch (err) {
       if (!mountedRef.current) return null;
-      notify.error(t("content.error.list_failed", "Could not load content sets."), { error: err });
+      notify.error(
+        t("content.error.list_failed", "Could not load content sets."),
+        { error: err },
+      );
       return null;
     } finally {
       if (mountedRef.current) {

@@ -16,7 +16,10 @@
 import { loadDailyPlan } from "../daily-plan/load-daily-plan";
 import { readGamificationPrefs } from "../gamification/gamificationPref";
 import { getStorage } from "../../storage";
-import type { MissionDailyOptions, MissionDailyResult } from "../../storage/types";
+import type {
+  MissionDailyOptions,
+  MissionDailyResult,
+} from "../../storage/types";
 import { planMissionTemplateIds } from "./plan-missions";
 
 const proposedDays = new Map<string, Promise<void>>();
@@ -65,16 +68,26 @@ async function proposeFromPlan(
     return getStorage().missions.getDaily(userId, options);
   }
   try {
-    return await getStorage().missions.getOrCreateDaily(userId, templateIds, options);
+    return await getStorage().missions.getOrCreateDaily(
+      userId,
+      templateIds,
+      options,
+    );
   } catch (error) {
-    console.warn("[missions] the daily plan's proposal was refused, drawing instead", error);
+    console.warn(
+      "[missions] the daily plan's proposal was refused, drawing instead",
+      error,
+    );
     return getStorage().missions.getDaily(userId, options);
   }
 }
 
 /** The plan's template ids, or none when the plan cannot be read. Titles do
  *  not count here, so no translated lesson fallback is needed. */
-async function planTemplateIds(userId: string, count: number | undefined): Promise<string[]> {
+async function planTemplateIds(
+  userId: string,
+  count: number | undefined,
+): Promise<string[]> {
   const prefs = readGamificationPrefs();
   try {
     const plan = await loadDailyPlan(userId, {
@@ -84,7 +97,10 @@ async function planTemplateIds(userId: string, count: number | undefined): Promi
     });
     return planMissionTemplateIds(plan, { count });
   } catch (error) {
-    console.warn("[missions] the daily plan could not be read, drawing instead", error);
+    console.warn(
+      "[missions] the daily plan could not be read, drawing instead",
+      error,
+    );
     return [];
   }
 }

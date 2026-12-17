@@ -16,11 +16,11 @@
  */
 
 import {
-    RANDOM_PIN_GLOBAL,
-    isRandomPin,
-    type RandomPin,
+  RANDOM_PIN_GLOBAL,
+  isRandomPin,
+  type RandomPin,
 } from "../lib/random/pinned-random";
-import {mulberry32} from "../lib/random/prng";
+import { mulberry32 } from "../lib/random/prng";
 
 /** Frozen wall-clock for every visual run (follows #244). Relative times
  *  ("vor 3 Minuten", streak dates, "Morgen neue Missionen") would otherwise
@@ -57,8 +57,8 @@ export const VISUAL_MOUNT_SALT = new Date(FIXED_NOW_ISO).getTime() & 0xffff;
  * await pinRandomStreams(page); // installs VISUAL_RANDOM_PIN (helpers.ts)
  */
 export const VISUAL_RANDOM_PIN: RandomPin = {
-    streamSeed: 0x1567,
-    mountSalt: VISUAL_MOUNT_SALT,
+  streamSeed: 0x1567,
+  mountSalt: VISUAL_MOUNT_SALT,
 };
 
 /**
@@ -69,13 +69,16 @@ export const VISUAL_RANDOM_PIN: RandomPin = {
  * on the non-configurable property.
  */
 function defineRandomPin(target: object, name: string, pin: RandomPin): void {
-    if (Object.hasOwn(target, name)) return;
-    Object.defineProperty(target, name, {
-        value: Object.freeze({streamSeed: pin.streamSeed, mountSalt: pin.mountSalt}),
-        writable: false,
-        configurable: false,
-        enumerable: false,
-    });
+  if (Object.hasOwn(target, name)) return;
+  Object.defineProperty(target, name, {
+    value: Object.freeze({
+      streamSeed: pin.streamSeed,
+      mountSalt: pin.mountSalt,
+    }),
+    writable: false,
+    configurable: false,
+    enumerable: false,
+  });
 }
 
 /**
@@ -89,9 +92,9 @@ function defineRandomPin(target: object, name: string, pin: RandomPin): void {
  * await page.addInitScript({content: randomPinInitScript()});
  */
 export function randomPinInitScript(): string {
-    const name = JSON.stringify(RANDOM_PIN_GLOBAL);
-    const pin = JSON.stringify(VISUAL_RANDOM_PIN);
-    return `(${defineRandomPin.toString()})(globalThis, ${name}, ${pin});`;
+  const name = JSON.stringify(RANDOM_PIN_GLOBAL);
+  const pin = JSON.stringify(VISUAL_RANDOM_PIN);
+  return `(${defineRandomPin.toString()})(globalThis, ${name}, ${pin});`;
 }
 
 /**
@@ -108,17 +111,17 @@ export function randomPinInitScript(): string {
  * randomPinProblem({...VISUAL_RANDOM_PIN}); // null
  */
 export function randomPinProblem(installed: unknown): string | null {
-    if (installed === undefined) return "no pin is installed";
-    if (!isRandomPin(installed)) {
-        return `the installed pin ${JSON.stringify(installed)} is malformed`;
-    }
-    if (
-        installed.streamSeed !== VISUAL_RANDOM_PIN.streamSeed ||
-        installed.mountSalt !== VISUAL_RANDOM_PIN.mountSalt
-    ) {
-        return `the installed pin ${JSON.stringify(installed)} is not VISUAL_RANDOM_PIN`;
-    }
-    return null;
+  if (installed === undefined) return "no pin is installed";
+  if (!isRandomPin(installed)) {
+    return `the installed pin ${JSON.stringify(installed)} is malformed`;
+  }
+  if (
+    installed.streamSeed !== VISUAL_RANDOM_PIN.streamSeed ||
+    installed.mountSalt !== VISUAL_RANDOM_PIN.mountSalt
+  ) {
+    return `the installed pin ${JSON.stringify(installed)} is not VISUAL_RANDOM_PIN`;
+  }
+  return null;
 }
 
 /** Seed of the one shared ``Math.random`` stream ``pinRandomness`` installs. */
@@ -131,16 +134,16 @@ export const LEGACY_RANDOM_SEED = 0x1567;
  * reaches the page.
  */
 function installLegacyRandomness(
-    createGenerator: (seed: number) => () => number,
-    seed: number,
+  createGenerator: (seed: number) => () => number,
+  seed: number,
 ): void {
-    let uuidCounter = 0;
-    crypto.randomUUID = () => {
-        uuidCounter += 1;
-        const tail = String(uuidCounter).padStart(12, "0");
-        return `00000000-0000-4000-8000-${tail}`;
-    };
-    Math.random = createGenerator(seed);
+  let uuidCounter = 0;
+  crypto.randomUUID = () => {
+    uuidCounter += 1;
+    const tail = String(uuidCounter).padStart(12, "0");
+    return `00000000-0000-4000-8000-${tail}`;
+  };
+  Math.random = createGenerator(seed);
 }
 
 /**
@@ -160,5 +163,5 @@ function installLegacyRandomness(
  * await page.addInitScript({content: legacyRandomInitScript()});
  */
 export function legacyRandomInitScript(): string {
-    return `(${installLegacyRandomness.toString()})(${mulberry32.toString()}, ${LEGACY_RANDOM_SEED});`;
+  return `(${installLegacyRandomness.toString()})(${mulberry32.toString()}, ${LEGACY_RANDOM_SEED});`;
 }

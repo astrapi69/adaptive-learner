@@ -63,9 +63,7 @@ export default function DeleteSetModal({
         aria-modal="true"
         aria-labelledby="delete-set-title"
       >
-        <ModalTitle id="delete-set-title">
-          {target.title}
-        </ModalTitle>
+        <ModalTitle id="delete-set-title">{target.title}</ModalTitle>
         <p>
           {t(
             "content.set_status.delete_confirm",

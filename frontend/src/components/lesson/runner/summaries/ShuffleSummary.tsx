@@ -52,24 +52,39 @@ export default function ShuffleSummary({
       aria-label={t("shuffle.summary.heading", "Shuffle training complete!")}
     >
       <h2>{t("shuffle.summary.heading", "Shuffle training complete!")}</h2>
-      <p className="text-lg font-semibold text-fg-primary" data-testid="shuffle-summary-score">
+      <p
+        className="text-lg font-semibold text-fg-primary"
+        data-testid="shuffle-summary-score"
+      >
         {t("shuffle.summary.score", "{correct} of {total} correct")
           .replace("{correct}", String(correct))
           .replace("{total}", String(total))}{" "}
         ({pct}%)
       </p>
-      <p className="mt-1 text-sm text-fg-muted" data-testid="shuffle-summary-lessons">
-        {t("shuffle.summary.from_lessons", "from {n} different lessons").replace(
-          "{n}",
-          String(lessons),
-        )}
+      <p
+        className="mt-1 text-sm text-fg-muted"
+        data-testid="shuffle-summary-lessons"
+      >
+        {t(
+          "shuffle.summary.from_lessons",
+          "from {n} different lessons",
+        ).replace("{n}", String(lessons))}
       </p>
       <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-        <Button type="button" onClick={onAnotherRound} data-testid="shuffle-another-round">
+        <Button
+          type="button"
+          onClick={onAnotherRound}
+          data-testid="shuffle-another-round"
+        >
           <RotateCcw size={14} aria-hidden="true" />
           {t("shuffle.summary.another", "Shuffle again")}
         </Button>
-        <Button type="button" variant="outline" onClick={onExit} data-testid="shuffle-exit">
+        <Button
+          type="button"
+          variant="outline"
+          onClick={onExit}
+          data-testid="shuffle-exit"
+        >
           <ArrowLeft size={14} aria-hidden="true" />
           {t("shuffle.back_to_dashboard", "Back to Dashboard")}
         </Button>

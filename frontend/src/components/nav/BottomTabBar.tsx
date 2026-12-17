@@ -93,10 +93,30 @@ export default function BottomTabBar() {
   // Routes + icons come from the shared target model (#1390); only the tab
   // LABELS are bar-specific (shorter, tab-idiomatic wording).
   const tabs: TabDef[] = [
-    { to: navTarget("/dashboard").to, icon: navTarget("/dashboard").icon, label: t("nav.tab.learn", "Learn"), testId: "tab-learn" },
-    { to: navTarget("/content").to, icon: navTarget("/content").icon, label: t("nav.tab.content", "Content"), testId: "tab-content" },
-    { to: navTarget("/learning-path").to, icon: navTarget("/learning-path").icon, label: t("nav.learning_path", "Learning Path"), testId: "tab-learning-path" },
-    { to: navTarget("/progress").to, icon: navTarget("/progress").icon, label: t("nav.tab.progress", "Progress"), testId: "tab-progress" },
+    {
+      to: navTarget("/dashboard").to,
+      icon: navTarget("/dashboard").icon,
+      label: t("nav.tab.learn", "Learn"),
+      testId: "tab-learn",
+    },
+    {
+      to: navTarget("/content").to,
+      icon: navTarget("/content").icon,
+      label: t("nav.tab.content", "Content"),
+      testId: "tab-content",
+    },
+    {
+      to: navTarget("/learning-path").to,
+      icon: navTarget("/learning-path").icon,
+      label: t("nav.learning_path", "Learning Path"),
+      testId: "tab-learning-path",
+    },
+    {
+      to: navTarget("/progress").to,
+      icon: navTarget("/progress").icon,
+      label: t("nav.tab.progress", "Progress"),
+      testId: "tab-progress",
+    },
   ];
   const settingsTarget = navTarget("/settings");
   const SettingsIcon = settingsTarget.icon;
@@ -170,7 +190,10 @@ export default function BottomTabBar() {
               </button>
             </div>
 
-            <NavGroup label={t("nav.group.more", "MORE")} testId="more-group-utility">
+            <NavGroup
+              label={t("nav.group.more", "MORE")}
+              testId="more-group-utility"
+            >
               <NavLink
                 to={settingsTarget.to}
                 className="flex min-h-[44px] items-center gap-3 rounded-app px-2 text-fg-primary hover:bg-bg-elevated"

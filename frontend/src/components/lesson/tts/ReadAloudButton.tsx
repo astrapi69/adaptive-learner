@@ -18,123 +18,123 @@
  * useless; callers gate on ``media_type`` before mounting this.
  */
 
-import {useEffect, useRef, useState} from "react";
-import {Volume2, Square} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Volume2, Square } from "lucide-react";
 
-import {useButtonTooltips} from "../../../hooks/settings/useButtonTooltips";
-import {useI18n} from "../../../hooks/ui/useI18n";
-import {readLessonSpeed} from "../../../hooks/lesson/audio/useReadAloud";
+import { useButtonTooltips } from "../../../hooks/settings/useButtonTooltips";
+import { useI18n } from "../../../hooks/ui/useI18n";
+import { readLessonSpeed } from "../../../hooks/lesson/audio/useReadAloud";
 import {
-    currentVoices,
-    isSpeechSynthesisSupported,
-    loadVoices,
-    resolveVoice,
-    speak,
-    stop,
+  currentVoices,
+  isSpeechSynthesisSupported,
+  loadVoices,
+  resolveVoice,
+  speak,
+  stop,
 } from "../../../lib/voice/speech-synthesis";
-import {readVoicePrefs} from "../../../lib/voice/voicePref";
+import { readVoicePrefs } from "../../../lib/voice/voicePref";
 
 interface ReadAloudButtonProps {
-    /** The text to read. Empty / whitespace renders nothing. */
-    text: string;
-    /** BCP-47 language code for voice selection. */
-    lang?: string;
-    /** Optional visible label beside the icon (icon-only by default). */
-    label?: string;
-    className?: string;
-    /** ``data-testid`` suffix; the root gets ``read-aloud-{suffix}``. */
-    testId?: string;
+  /** The text to read. Empty / whitespace renders nothing. */
+  text: string;
+  /** BCP-47 language code for voice selection. */
+  lang?: string;
+  /** Optional visible label beside the icon (icon-only by default). */
+  label?: string;
+  className?: string;
+  /** ``data-testid`` suffix; the root gets ``read-aloud-{suffix}``. */
+  testId?: string;
 }
 
 export default function ReadAloudButton({
-    text,
-    lang,
-    label,
-    className,
-    testId,
+  text,
+  lang,
+  label,
+  className,
+  testId,
 }: ReadAloudButtonProps) {
-    const {lang: docLang, t} = useI18n();
-    const tooltipsOn = useButtonTooltips();
-    const [speaking, setSpeaking] = useState(false);
-    const [supported, setSupported] = useState(false);
-    const [voiceList, setVoiceList] = useState<SpeechSynthesisVoice[]>([]);
-    const ttsEnabled = useRef(readVoicePrefs().ttsEnabled);
+  const { lang: docLang, t } = useI18n();
+  const tooltipsOn = useButtonTooltips();
+  const [speaking, setSpeaking] = useState(false);
+  const [supported, setSupported] = useState(false);
+  const [voiceList, setVoiceList] = useState<SpeechSynthesisVoice[]>([]);
+  const ttsEnabled = useRef(readVoicePrefs().ttsEnabled);
 
-    useEffect(() => {
-        if (!isSpeechSynthesisSupported()) {
-            setSupported(false);
-            return;
-        }
-        setSupported(true);
-        let cancelled = false;
-        loadVoices().then((vs) => {
-            if (!cancelled) setVoiceList(vs);
-        });
-        return () => {
-            cancelled = true;
-        };
-    }, []);
-
-    // Stop on unmount so a label keeps no audio playing after the
-    // step changes or the user navigates away.
-    useEffect(() => {
-        return () => {
-            if (speaking) stop();
-        };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
-
-    if (!supported || !ttsEnabled.current || !text.trim()) {
-        return null;
+  useEffect(() => {
+    if (!isSpeechSynthesisSupported()) {
+      setSupported(false);
+      return;
     }
-
-    const effectiveLang = lang || docLang || "en";
-
-    const onClick = () => {
-        if (speaking) {
-            stop();
-            setSpeaking(false);
-            return;
-        }
-        const prefs = readVoicePrefs();
-        const voice = resolveVoice(
-            currentVoices(voiceList),
-            effectiveLang,
-            prefs.ttsVoiceName,
-        );
-        setSpeaking(true);
-        speak(text, {
-            lang: effectiveLang,
-            voice,
-            // Inline lesson speed (read fresh so a speed change mid-lesson
-            // takes effect on the next click) multiplies the saved rate.
-            rate: prefs.ttsRate * readLessonSpeed(),
-            pitch: prefs.ttsPitch,
-            onEnd: () => setSpeaking(false),
-            onError: () => setSpeaking(false),
-        });
+    setSupported(true);
+    let cancelled = false;
+    loadVoices().then((vs) => {
+      if (!cancelled) setVoiceList(vs);
+    });
+    return () => {
+      cancelled = true;
     };
+  }, []);
 
-    const aria = speaking
-        ? t("lesson.tts.stop", "Stop")
-        : t("lesson.tts.read_aloud", "Read aloud");
+  // Stop on unmount so a label keeps no audio playing after the
+  // step changes or the user navigates away.
+  useEffect(() => {
+    return () => {
+      if (speaking) stop();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-    return (
-        <button
-            type="button"
-            className={`read-aloud-button${
-                speaking ? " is-speaking" : ""
-            }${className ? ` ${className}` : ""}`}
-            data-testid={testId ? `read-aloud-${testId}` : "read-aloud"}
-            data-speaking={speaking ? "true" : "false"}
-            onClick={onClick}
-            aria-label={aria}
-            title={tooltipsOn ? aria : undefined}
-        >
-            <span className="read-aloud-button__icon" aria-hidden="true">
-                {speaking ? <Square size={14} /> : <Volume2 size={14} />}
-            </span>
-            {label && <span className="read-aloud-button__label">{label}</span>}
-        </button>
+  if (!supported || !ttsEnabled.current || !text.trim()) {
+    return null;
+  }
+
+  const effectiveLang = lang || docLang || "en";
+
+  const onClick = () => {
+    if (speaking) {
+      stop();
+      setSpeaking(false);
+      return;
+    }
+    const prefs = readVoicePrefs();
+    const voice = resolveVoice(
+      currentVoices(voiceList),
+      effectiveLang,
+      prefs.ttsVoiceName,
     );
+    setSpeaking(true);
+    speak(text, {
+      lang: effectiveLang,
+      voice,
+      // Inline lesson speed (read fresh so a speed change mid-lesson
+      // takes effect on the next click) multiplies the saved rate.
+      rate: prefs.ttsRate * readLessonSpeed(),
+      pitch: prefs.ttsPitch,
+      onEnd: () => setSpeaking(false),
+      onError: () => setSpeaking(false),
+    });
+  };
+
+  const aria = speaking
+    ? t("lesson.tts.stop", "Stop")
+    : t("lesson.tts.read_aloud", "Read aloud");
+
+  return (
+    <button
+      type="button"
+      className={`read-aloud-button${
+        speaking ? " is-speaking" : ""
+      }${className ? ` ${className}` : ""}`}
+      data-testid={testId ? `read-aloud-${testId}` : "read-aloud"}
+      data-speaking={speaking ? "true" : "false"}
+      onClick={onClick}
+      aria-label={aria}
+      title={tooltipsOn ? aria : undefined}
+    >
+      <span className="read-aloud-button__icon" aria-hidden="true">
+        {speaking ? <Square size={14} /> : <Volume2 size={14} />}
+      </span>
+      {label && <span className="read-aloud-button__label">{label}</span>}
+    </button>
+  );
 }

@@ -6,7 +6,11 @@ import { SettingsCluster } from "./SettingsCluster";
 describe("SettingsCluster (#2956)", () => {
   it("renders a section landmark with the group heading, testid and anchor id", () => {
     render(
-      <SettingsCluster id="review" testid="settings-cluster-review" title="After the lesson">
+      <SettingsCluster
+        id="review"
+        testid="settings-cluster-review"
+        title="After the lesson"
+      >
         <p>card</p>
       </SettingsCluster>,
     );
@@ -14,13 +18,24 @@ describe("SettingsCluster (#2956)", () => {
     const cluster = screen.getByTestId("settings-cluster-review");
     expect(cluster.tagName).toBe("SECTION");
     expect(cluster).toHaveAttribute("id", "learning-review");
-    const heading = screen.getByRole("heading", { level: 2, name: "After the lesson" });
-    expect(heading).toHaveClass("uppercase", "tracking-wide", "text-fg-secondary");
+    const heading = screen.getByRole("heading", {
+      level: 2,
+      name: "After the lesson",
+    });
+    expect(heading).toHaveClass(
+      "uppercase",
+      "tracking-wide",
+      "text-fg-secondary",
+    );
   });
 
   it("labels the section by its heading (aria-labelledby wiring)", () => {
     render(
-      <SettingsCluster id="basics" testid="settings-cluster-basics" title="Basics">
+      <SettingsCluster
+        id="basics"
+        testid="settings-cluster-basics"
+        title="Basics"
+      >
         <p>card</p>
       </SettingsCluster>,
     );
@@ -51,7 +66,11 @@ describe("SettingsCluster (#2956)", () => {
 
   it("omits the description paragraph when none is given", () => {
     render(
-      <SettingsCluster id="voice" testid="settings-cluster-voice" title="Reading aloud and dictation">
+      <SettingsCluster
+        id="voice"
+        testid="settings-cluster-voice"
+        title="Reading aloud and dictation"
+      >
         <p>card</p>
       </SettingsCluster>,
     );
@@ -62,7 +81,11 @@ describe("SettingsCluster (#2956)", () => {
 
   it("renders its children inside the section, after the heading, in order", () => {
     render(
-      <SettingsCluster id="lessons" testid="settings-cluster-lessons" title="In the lesson">
+      <SettingsCluster
+        id="lessons"
+        testid="settings-cluster-lessons"
+        title="In the lesson"
+      >
         <div data-testid="card-a">A</div>
         <div data-testid="card-b">B</div>
       </SettingsCluster>,
@@ -83,10 +106,18 @@ describe("SettingsCluster (#2956)", () => {
   it("gives two clusters on one page distinct heading ids", () => {
     render(
       <>
-        <SettingsCluster id="basics" testid="settings-cluster-basics" title="Basics">
+        <SettingsCluster
+          id="basics"
+          testid="settings-cluster-basics"
+          title="Basics"
+        >
           <p>card</p>
         </SettingsCluster>
-        <SettingsCluster id="lessons" testid="settings-cluster-lessons" title="In the lesson">
+        <SettingsCluster
+          id="lessons"
+          testid="settings-cluster-lessons"
+          title="In the lesson"
+        >
           <p>card</p>
         </SettingsCluster>
       </>,

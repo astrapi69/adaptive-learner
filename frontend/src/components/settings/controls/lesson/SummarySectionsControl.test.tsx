@@ -42,11 +42,13 @@ describe("SummarySectionsControl", () => {
     }
     expect(screen.getByTestId("settings-summary-section-result")).toBeChecked();
     expect(screen.getByTestId("settings-summary-section-xp")).toBeChecked();
-    expect(screen.getByTestId("settings-summary-section-next_steps")).not.toBeChecked();
+    expect(
+      screen.getByTestId("settings-summary-section-next_steps"),
+    ).not.toBeChecked();
     // The #599 mistake review is a row of its own, labelled by its heading.
-    expect(screen.getByTestId("summary-sections-order-item-explanations")).toHaveTextContent(
-      "Why you missed these",
-    );
+    expect(
+      screen.getByTestId("summary-sections-order-item-explanations"),
+    ).toHaveTextContent("Why you missed these");
   });
 
   it("Move-up reorders the list and persists the new order", () => {
@@ -54,10 +56,11 @@ describe("SummarySectionsControl", () => {
     // result is second by default → move it up to first.
     fireEvent.click(screen.getByTestId("summary-sections-up-result"));
     expect(renderedOrder().slice(0, 2)).toEqual(["result", "favorite"]);
-    expect(readSummarySections().map((s) => s.id).slice(0, 2)).toEqual([
-      "result",
-      "favorite",
-    ]);
+    expect(
+      readSummarySections()
+        .map((s) => s.id)
+        .slice(0, 2),
+    ).toEqual(["result", "favorite"]);
   });
 
   it("the first row's Up and the last row's Down are disabled", () => {
@@ -82,7 +85,9 @@ describe("SummarySectionsControl", () => {
   it("a disabled section keeps its row + its arrows stay usable", () => {
     render(<SummarySectionsControl />);
     // share is OFF in the compact default (#3124).
-    expect(screen.getByTestId("settings-summary-section-share")).not.toBeChecked();
+    expect(
+      screen.getByTestId("settings-summary-section-share"),
+    ).not.toBeChecked();
     // Row still present, arrow enabled, and moving it keeps it OFF.
     const upShare = screen.getByTestId("summary-sections-up-share");
     expect(upShare).toBeEnabled();

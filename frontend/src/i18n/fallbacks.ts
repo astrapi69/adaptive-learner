@@ -17,8 +17,9 @@ import shellCatalogs from "../data/i18n/first-paint/catalogs.json";
 
 /** A nested catalog: values are strings or deeper groups (#2796 - the app's
  *  keys are not limited to two levels, e.g. ``update.banner.message``). */
-type CatalogNode = string | {[key: string]: CatalogNode};
+type CatalogNode = string | { [key: string]: CatalogNode };
 type Catalog = Record<string, CatalogNode>;
 
 /** First-paint catalog per UI language code (all shipped catalogs). */
-export const FALLBACK_CATALOGS: Record<string, Catalog> = shellCatalogs as Record<string, Catalog>;
+export const FALLBACK_CATALOGS: Record<string, Catalog> =
+  shellCatalogs as Record<string, Catalog>;

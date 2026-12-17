@@ -64,8 +64,11 @@ export const DEFAULT_EXTRACTION_LIMIT = 8;
  */
 export function resolveExtractionLimit(value: unknown): number {
   if (typeof value === "boolean") return DEFAULT_EXTRACTION_LIMIT;
-  const limit = typeof value === "number" ? value : Number(String(value ?? "").trim());
-  return Number.isInteger(limit) && limit > 0 ? limit : DEFAULT_EXTRACTION_LIMIT;
+  const limit =
+    typeof value === "number" ? value : Number(String(value ?? "").trim());
+  return Number.isInteger(limit) && limit > 0
+    ? limit
+    : DEFAULT_EXTRACTION_LIMIT;
 }
 
 /** Render the extraction prompt with the material clipped to ~8000 chars
@@ -86,7 +89,9 @@ export function buildExtractionPrompt(
  * treats that as "no cards extracted" rather than an error). Mirrors the
  * backend ``parse_response``.
  */
-export function parseExtractedCards(raw: string | null | undefined): ExtractedCard[] {
+export function parseExtractedCards(
+  raw: string | null | undefined,
+): ExtractedCard[] {
   if (!raw) return [];
   let text = raw.trim();
   const fence = text.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/);
@@ -109,7 +114,10 @@ export function parseExtractedCards(raw: string | null | undefined): ExtractedCa
     const back = String(bag.back ?? "").trim();
     const rawTags = Array.isArray(bag.tags) ? bag.tags : [];
     const tags = rawTags
-      .filter((t): t is string | number => typeof t === "string" || typeof t === "number")
+      .filter(
+        (t): t is string | number =>
+          typeof t === "string" || typeof t === "number",
+      )
       .map((t) => String(t).trim().toLowerCase())
       .filter((t) => t.length > 0);
     out.push({ card_type, front, back, tags });
@@ -124,7 +132,10 @@ export async function resolveDexieAiConfig(
   userId: string,
 ): Promise<DexieAiConfig | null> {
   const db = getDb();
-  const settings = await db.userSettings.where("user_id").equals(userId).first();
+  const settings = await db.userSettings
+    .where("user_id")
+    .equals(userId)
+    .first();
   if (!settings) return null;
   const bag = settings as unknown as Record<string, unknown>;
   const provider = bag.active_provider as AIProvider | undefined;
@@ -148,7 +159,9 @@ export async function aiExtractCards(
     provider: config.provider,
     model: config.model,
     apiKey: config.apiKey,
-    messages: [{ role: "user", content: buildExtractionPrompt(content, limit) }],
+    messages: [
+      { role: "user", content: buildExtractionPrompt(content, limit) },
+    ],
     maxTokens: 1500,
   });
   return parseExtractedCards(raw);

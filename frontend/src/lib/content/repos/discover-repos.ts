@@ -88,7 +88,12 @@ export async function collectRegistryRepos(): Promise<SearchIndexRepo[]> {
  */
 export async function collectDiscoveryRepos(): Promise<SearchIndexRepo[]> {
   const repos: SearchIndexRepo[] = [
-    { url: OFFICIAL_SOURCE, branch: "main", name: OFFICIAL_SOURCE, trustLevel: 3 },
+    {
+      url: OFFICIAL_SOURCE,
+      branch: "main",
+      name: OFFICIAL_SOURCE,
+      trustLevel: 3,
+    },
     ...(await collectRegistryRepos()),
   ];
   const seen = new Set<string>(repos.map((repo) => sourceOf(repo.url)));

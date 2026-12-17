@@ -13,125 +13,136 @@
  * page level and cannot read the shell's state directly.
  */
 
-import {useEffect, useMemo, useState} from "react";
+import { useEffect, useMemo, useState } from "react";
 
-import {useLessonSource} from "./sources";
-import {useLessonFlowControl} from "./session/useLessonFlowControl";
-import {useLessonAutoRead} from "./audio/useLessonAutoRead";
-import {useLessonNavigation} from "./session/useLessonNavigation";
-import {useLessonSetContext} from "./session/useLessonSetContext";
-import {useLessonCombo} from "./useLessonCombo";
-import {useLessonTension} from "./useLessonTension";
-import {useTimedLesson} from "./modes/useTimedLesson";
-import {usePlayfulMode} from "../settings/usePlayfulMode";
-import {readLearnerState} from "../../lib/learning/learnerState";
-import {maybeReverseLesson} from "../../lib/reverse/reverse-lesson";
-import {configForMode} from "../../lib/learning/lessonModeConfig";
-import type {LessonMode} from "../../lib/learning/lessonModePref";
-import {useLessonMotivation} from "./session/useLessonMotivation";
-import {comboBonusForRun} from "../../lib/learning/playful/playfulComboXpPref";
-import {useLesson} from "./session/useLesson";
+import { useLessonSource } from "./sources";
+import { useLessonFlowControl } from "./session/useLessonFlowControl";
+import { useLessonAutoRead } from "./audio/useLessonAutoRead";
+import { useLessonNavigation } from "./session/useLessonNavigation";
+import { useLessonSetContext } from "./session/useLessonSetContext";
+import { useLessonCombo } from "./useLessonCombo";
+import { useLessonTension } from "./useLessonTension";
+import { useTimedLesson } from "./modes/useTimedLesson";
+import { usePlayfulMode } from "../settings/usePlayfulMode";
+import { readLearnerState } from "../../lib/learning/learnerState";
+import { maybeReverseLesson } from "../../lib/reverse/reverse-lesson";
+import { configForMode } from "../../lib/learning/lessonModeConfig";
+import type { LessonMode } from "../../lib/learning/lessonModePref";
+import { useLessonMotivation } from "./session/useLessonMotivation";
+import { comboBonusForRun } from "../../lib/learning/playful/playfulComboXpPref";
+import { useLesson } from "./session/useLesson";
 
 interface UseLessonRunOptions {
-    source: string;
-    setId: string;
-    filename: string;
-    lessonMode: LessonMode;
+  source: string;
+  setId: string;
+  filename: string;
+  lessonMode: LessonMode;
 }
 
 /** Everything the lesson page and its slots read, from one mount each. */
-export function useLessonRun({source, setId, filename, lessonMode}: UseLessonRunOptions) {
-    // The shell owns the two-phase step state; the tension and timed
-    // chrome react to the graded answer through this mirror.
-    const [checked, setChecked] = useState(false);
+export function useLessonRun({
+  source,
+  setId,
+  filename,
+  lessonMode,
+}: UseLessonRunOptions) {
+  // The shell owns the two-phase step state; the tension and timed
+  // chrome react to the graded answer through this mirror.
+  const [checked, setChecked] = useState(false);
 
-    const lessonResult = useLesson({source, setId, lessonFilename: filename, lessonMode});
-    const flowControl = useLessonFlowControl({
-        status: lessonResult.status,
-        progress: lessonResult.progress,
-        markPaused: lessonResult.markPaused,
-        markAbandoned: lessonResult.markAbandoned,
-        markResumed: lessonResult.markResumed,
-        markRestarted: lessonResult.markRestarted,
-        autosave: lessonResult.autosave,
-        goToStep: lessonResult.goToStep,
-        atSummary: lessonResult.currentStepIndex >= (lessonResult.lesson?.steps.length ?? 0),
-        lessonMode,
-    });
-    const learnerUserId = useMemo(() => readLearnerState().userId, []);
-    const setContext = useLessonSetContext({source, setId, filename});
-    const sourceResult = useLessonSource({
-        lesson: lessonResult,
-        flowControl,
-        setContext,
-        source,
-        setId,
-        lessonFilename: filename,
-        lessonMode,
-    });
-    const autoRead = useLessonAutoRead({
-        lesson: lessonResult.lesson,
-        currentStepIndex: lessonResult.currentStepIndex,
-        showResumePrompt: flowControl.showResumePrompt,
-        goToStep: lessonResult.goToStep,
-    });
-    const navigation = useLessonNavigation({
-        lesson: lessonResult.lesson,
-        currentStepIndex: lessonResult.currentStepIndex,
-        goToStep: lessonResult.goToStep,
-    });
+  const lessonResult = useLesson({
+    source,
+    setId,
+    lessonFilename: filename,
+    lessonMode,
+  });
+  const flowControl = useLessonFlowControl({
+    status: lessonResult.status,
+    progress: lessonResult.progress,
+    markPaused: lessonResult.markPaused,
+    markAbandoned: lessonResult.markAbandoned,
+    markResumed: lessonResult.markResumed,
+    markRestarted: lessonResult.markRestarted,
+    autosave: lessonResult.autosave,
+    goToStep: lessonResult.goToStep,
+    atSummary:
+      lessonResult.currentStepIndex >= (lessonResult.lesson?.steps.length ?? 0),
+    lessonMode,
+  });
+  const learnerUserId = useMemo(() => readLearnerState().userId, []);
+  const setContext = useLessonSetContext({ source, setId, filename });
+  const sourceResult = useLessonSource({
+    lesson: lessonResult,
+    flowControl,
+    setContext,
+    source,
+    setId,
+    lessonFilename: filename,
+    lessonMode,
+  });
+  const autoRead = useLessonAutoRead({
+    lesson: lessonResult.lesson,
+    currentStepIndex: lessonResult.currentStepIndex,
+    showResumePrompt: flowControl.showResumePrompt,
+    goToStep: lessonResult.goToStep,
+  });
+  const navigation = useLessonNavigation({
+    lesson: lessonResult.lesson,
+    currentStepIndex: lessonResult.currentStepIndex,
+    goToStep: lessonResult.goToStep,
+  });
 
-    const playful = usePlayfulMode();
-    const {combo, resetCombo} = useLessonCombo(playful);
-    const comboBonusXp = comboBonusForRun(combo.bonusEligible);
-    useEffect(() => {
-        resetCombo();
-    }, [source, setId, filename, resetCombo]);
+  const playful = usePlayfulMode();
+  const { combo, resetCombo } = useLessonCombo(playful);
+  const comboBonusXp = comboBonusForRun(combo.bonusEligible);
+  useEffect(() => {
+    resetCombo();
+  }, [source, setId, filename, resetCombo]);
 
-    const tension = useLessonTension({
-        playful,
-        lesson: lessonResult.lesson,
-        playedLesson: maybeReverseLesson(
-            lessonResult.lesson,
-            configForMode(lessonMode).cardDirection,
-        ),
-        currentStepIndex: lessonResult.currentStepIndex,
-        lessonMode,
-        checked,
-        source,
-        setId,
-        filename,
-    });
-    const timed = useTimedLesson({
-        enabled: lessonMode === "timed",
-        lesson: lessonResult.lesson,
-        currentStepIndex: lessonResult.currentStepIndex,
-        checked,
-        progress: lessonResult.progress,
-        recordStepResult: lessonResult.recordStepResult,
-        goNext: lessonResult.goNext,
-    });
-    useLessonMotivation({
-        lesson: lessonResult.lesson,
-        currentStepIndex: lessonResult.currentStepIndex,
-    });
+  const tension = useLessonTension({
+    playful,
+    lesson: lessonResult.lesson,
+    playedLesson: maybeReverseLesson(
+      lessonResult.lesson,
+      configForMode(lessonMode).cardDirection,
+    ),
+    currentStepIndex: lessonResult.currentStepIndex,
+    lessonMode,
+    checked,
+    source,
+    setId,
+    filename,
+  });
+  const timed = useTimedLesson({
+    enabled: lessonMode === "timed",
+    lesson: lessonResult.lesson,
+    currentStepIndex: lessonResult.currentStepIndex,
+    checked,
+    progress: lessonResult.progress,
+    recordStepResult: lessonResult.recordStepResult,
+    goNext: lessonResult.goNext,
+  });
+  useLessonMotivation({
+    lesson: lessonResult.lesson,
+    currentStepIndex: lessonResult.currentStepIndex,
+  });
 
-    return {
-        checked,
-        setChecked,
-        lessonResult,
-        flowControl,
-        sourceResult,
-        learnerUserId,
-        setContext,
-        autoRead,
-        navigation,
-        playful,
-        combo,
-        comboBonusXp,
-        tension,
-        timed,
-    };
+  return {
+    checked,
+    setChecked,
+    lessonResult,
+    flowControl,
+    sourceResult,
+    learnerUserId,
+    setContext,
+    autoRead,
+    navigation,
+    playful,
+    combo,
+    comboBonusXp,
+    tension,
+    timed,
+  };
 }
 
 /** The bag the page's slots consume. */

@@ -39,7 +39,9 @@ describe("FilterBar", () => {
   it("emits onChange(id, value) on selection", () => {
     const onChange = vi.fn();
     render(<FilterBar filters={FILTERS} onChange={onChange} />);
-    fireEvent.change(screen.getByTestId("filter-bar-level"), { target: { value: "a1" } });
+    fireEvent.change(screen.getByTestId("filter-bar-level"), {
+      target: { value: "a1" },
+    });
     expect(onChange).toHaveBeenCalledWith("level", "a1");
   });
 });

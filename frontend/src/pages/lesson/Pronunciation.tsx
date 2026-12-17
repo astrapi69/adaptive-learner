@@ -128,7 +128,11 @@ export default function PronunciationPage() {
 
   if (eligible === null) {
     return (
-      <main id="main" className="pronunciation-page" data-testid="pronunciation-loading">
+      <main
+        id="main"
+        className="pronunciation-page"
+        data-testid="pronunciation-loading"
+      >
         <p className="muted" role="status">
           {t("common.loading", "Loading…")}
         </p>
@@ -137,7 +141,11 @@ export default function PronunciationPage() {
   }
   if (!eligible) {
     return (
-      <main id="main" className="pronunciation-page" data-testid="pronunciation-ineligible">
+      <main
+        id="main"
+        className="pronunciation-page"
+        data-testid="pronunciation-ineligible"
+      >
         <header className="page-header mb-4 flex flex-col gap-1">
           <h1>{t("pronunciation.title", "Pronunciation Practice")}</h1>
         </header>
@@ -147,7 +155,11 @@ export default function PronunciationPage() {
             "Pronunciation practice is available for language-learning projects. Add a subject under 'Languages' to your project to enable it.",
           )}
         </p>
-        <Button type="button" variant="secondary" onClick={() => navigate("/dashboard")}>
+        <Button
+          type="button"
+          variant="secondary"
+          onClick={() => navigate("/dashboard")}
+        >
           {t("common.back", "Back")}
         </Button>
       </main>
@@ -155,11 +167,18 @@ export default function PronunciationPage() {
   }
 
   return (
-    <main id="main" className="pronunciation-page" data-testid="pronunciation-page">
+    <main
+      id="main"
+      className="pronunciation-page"
+      data-testid="pronunciation-page"
+    >
       <header className="page-header mb-4 flex flex-col gap-1">
         <h1>{t("pronunciation.title", "Pronunciation Practice")}</h1>
         <p className="muted">
-          {t("pronunciation.intro", "Generate a phrase, speak it aloud, and get instant feedback.")}
+          {t(
+            "pronunciation.intro",
+            "Generate a phrase, speak it aloud, and get instant feedback.",
+          )}
         </p>
         {project && (
           <p className="muted" data-testid="pronunciation-project">
@@ -182,13 +201,19 @@ export default function PronunciationPage() {
             />
           )}
         </header>
-        <p className="pronunciation-card__target" data-testid="pronunciation-target">
+        <p
+          className="pronunciation-card__target"
+          data-testid="pronunciation-target"
+        >
           {target || t("pronunciation.no_phrase", "Click Generate to start.")}
         </p>
         {!pronunciation.available && (
           <ApiKeyRequiredNotice
             compact
-            feature={t("ui.api_key.feature_pronunciation", "for pronunciation practice")}
+            feature={t(
+              "ui.api_key.feature_pronunciation",
+              "for pronunciation practice",
+            )}
           />
         )}
         <Button
@@ -247,7 +272,9 @@ export default function PronunciationPage() {
         <section
           className={
             "pronunciation-verdict " +
-            (verdict.matches ? "pronunciation-verdict--match" : "pronunciation-verdict--miss")
+            (verdict.matches
+              ? "pronunciation-verdict--match"
+              : "pronunciation-verdict--miss")
           }
           data-testid="pronunciation-verdict"
           data-match={verdict.matches ? "true" : "false"}
@@ -260,8 +287,12 @@ export default function PronunciationPage() {
           </p>
           <p className="pronunciation-verdict__feedback">{verdict.feedback}</p>
           {verdict.missed_sounds.length > 0 && (
-            <p className="pronunciation-verdict__sounds" data-testid="pronunciation-missed-sounds">
-              {t("pronunciation.focus_on", "Focus on:")} {verdict.missed_sounds.join(", ")}
+            <p
+              className="pronunciation-verdict__sounds"
+              data-testid="pronunciation-missed-sounds"
+            >
+              {t("pronunciation.focus_on", "Focus on:")}{" "}
+              {verdict.missed_sounds.join(", ")}
             </p>
           )}
         </section>

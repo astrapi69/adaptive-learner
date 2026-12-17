@@ -10,7 +10,10 @@ import { act, render } from "@testing-library/react";
 import { useRef } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { stubMatchMedia, type MatchMediaStub } from "../../../test-utils/match-media-stub";
+import {
+  stubMatchMedia,
+  type MatchMediaStub,
+} from "../../../test-utils/match-media-stub";
 import { useOrientationReanchor } from "./useOrientationReanchor";
 
 function Harness({ enabled = true }: { enabled?: boolean }) {
@@ -27,13 +30,10 @@ beforeEach(() => {
   scrollSpy = vi.fn<(arg?: ScrollIntoViewOptions) => void>();
   // The hook defers behind a double rAF so the post-rotation reflow
   // finishes first; run callbacks synchronously in the test.
-  vi.stubGlobal(
-    "requestAnimationFrame",
-    (cb: FrameRequestCallback): number => {
-      cb(0);
-      return 0;
-    },
-  );
+  vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback): number => {
+    cb(0);
+    return 0;
+  });
   Element.prototype.scrollIntoView = scrollSpy;
 });
 

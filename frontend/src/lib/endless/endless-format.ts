@@ -10,12 +10,15 @@
 
 /** ``m:ss`` for a whole-second duration (minutes are not capped at 59). */
 export function formatDuration(totalSeconds: number): string {
-    const m = Math.floor(totalSeconds / 60);
-    const s = totalSeconds % 60;
-    return `${m}:${String(s).padStart(2, "0")}`;
+  const m = Math.floor(totalSeconds / 60);
+  const s = totalSeconds % 60;
+  return `${m}:${String(s).padStart(2, "0")}`;
 }
 
 /** Share of correct answers among answered cards, rounded; 0 before the first card. */
-export function hitRatePercent(stats: {cards: number; correct: number}): number {
-    return stats.cards > 0 ? Math.round((stats.correct / stats.cards) * 100) : 0;
+export function hitRatePercent(stats: {
+  cards: number;
+  correct: number;
+}): number {
+  return stats.cards > 0 ? Math.round((stats.correct / stats.cards) * 100) : 0;
 }

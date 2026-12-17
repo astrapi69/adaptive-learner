@@ -16,18 +16,24 @@ vi.mock("../../lib/content/repos/content-repos", async (orig) => ({
   syncUserRepo,
 }));
 
-import { isUserRepoSyncDue, SYNC_THRESHOLD_MS } from "../../lib/content/repos/content-repos";
+import {
+  isUserRepoSyncDue,
+  SYNC_THRESHOLD_MS,
+} from "../../lib/content/repos/content-repos";
 import { useContentRepoAutoSync } from "./useContentRepoAutoSync";
 
 const fresh = () => new Date().toISOString();
-const stale = () => new Date(Date.now() - SYNC_THRESHOLD_MS - 1000).toISOString();
+const stale = () =>
+  new Date(Date.now() - SYNC_THRESHOLD_MS - 1000).toISOString();
 
 describe("isUserRepoSyncDue", () => {
   const now = 1_000_000_000_000;
   it("due when never synced / unparseable, not when fresh", () => {
     expect(isUserRepoSyncDue(null, now)).toBe(true);
     expect(isUserRepoSyncDue("nonsense", now)).toBe(true);
-    expect(isUserRepoSyncDue(new Date(now - 1000).toISOString(), now)).toBe(false);
+    expect(isUserRepoSyncDue(new Date(now - 1000).toISOString(), now)).toBe(
+      false,
+    );
   });
 });
 

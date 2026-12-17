@@ -38,9 +38,9 @@
  * unavailable).
  */
 
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
-import {getBuildInfo} from "../../lib/provenance/build-info";
+import { getBuildInfo } from "../../lib/provenance/build-info";
 
 const STORAGE_KEY = "adaptive-learner.developer_mode";
 const EVENT_NAME = "adaptive-learner:developer-mode-changed";
@@ -54,23 +54,23 @@ const EVENT_NAME = "adaptive-learner:developer-mode-changed";
  * OFF.
  */
 function environmentDefault(): boolean {
-    try {
-        return getBuildInfo().strang === "latest";
-    } catch {
-        return false;
-    }
+  try {
+    return getBuildInfo().strang === "latest";
+  } catch {
+    return false;
+  }
 }
 
 function readPreference(): boolean {
-    if (typeof localStorage === "undefined") return environmentDefault();
-    try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw === "true") return true;
-        if (raw === "false") return false;
-        return environmentDefault();
-    } catch {
-        return environmentDefault();
-    }
+  if (typeof localStorage === "undefined") return environmentDefault();
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw === "true") return true;
+    if (raw === "false") return false;
+    return environmentDefault();
+  } catch {
+    return environmentDefault();
+  }
 }
 
 /**
@@ -79,7 +79,7 @@ function readPreference(): boolean {
  * UI re-renders when the toggle flips.
  */
 export function isDevMode(): boolean {
-    return readPreference();
+  return readPreference();
 }
 
 /**
@@ -88,30 +88,30 @@ export function isDevMode(): boolean {
  * preference, in this tab or another.
  */
 export function useDevMode(): boolean {
-    const [enabled, setEnabled] = useState<boolean>(() => readPreference());
+  const [enabled, setEnabled] = useState<boolean>(() => readPreference());
 
-    useEffect(() => {
-        if (
-            typeof window === "undefined" ||
-            typeof window.addEventListener !== "function"
-        ) {
-            return;
-        }
-        const handler = () => setEnabled(readPreference());
-        window.addEventListener(EVENT_NAME, handler);
-        const storageHandler = (e: StorageEvent) => {
-            if (e.key === STORAGE_KEY) {
-                setEnabled(readPreference());
-            }
-        };
-        window.addEventListener("storage", storageHandler);
-        return () => {
-            window.removeEventListener(EVENT_NAME, handler);
-            window.removeEventListener("storage", storageHandler);
-        };
-    }, []);
+  useEffect(() => {
+    if (
+      typeof window === "undefined" ||
+      typeof window.addEventListener !== "function"
+    ) {
+      return;
+    }
+    const handler = () => setEnabled(readPreference());
+    window.addEventListener(EVENT_NAME, handler);
+    const storageHandler = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY) {
+        setEnabled(readPreference());
+      }
+    };
+    window.addEventListener("storage", storageHandler);
+    return () => {
+      window.removeEventListener(EVENT_NAME, handler);
+      window.removeEventListener("storage", storageHandler);
+    };
+  }, []);
 
-    return enabled;
+  return enabled;
 }
 
 /**
@@ -120,12 +120,12 @@ export function useDevMode(): boolean {
  * re-renders immediately.
  */
 export function setDevModeEnabled(value: boolean): void {
-    try {
-        localStorage.setItem(STORAGE_KEY, value ? "true" : "false");
-    } catch {
-        /* localStorage unavailable — best effort */
-    }
-    if (typeof window !== "undefined") {
-        window.dispatchEvent(new CustomEvent(EVENT_NAME, {detail: {value}}));
-    }
+  try {
+    localStorage.setItem(STORAGE_KEY, value ? "true" : "false");
+  } catch {
+    /* localStorage unavailable — best effort */
+  }
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: { value } }));
+  }
 }

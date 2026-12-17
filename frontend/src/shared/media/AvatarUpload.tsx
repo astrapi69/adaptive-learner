@@ -176,7 +176,11 @@ export default function AvatarUpload({
             data-testid="avatar-preview-image"
           />
         ) : (
-          <InitialsAvatar name={name} size={size} testId="avatar-preview-initials" />
+          <InitialsAvatar
+            name={name}
+            size={size}
+            testId="avatar-preview-initials"
+          />
         )}
         <span
           aria-hidden="true"

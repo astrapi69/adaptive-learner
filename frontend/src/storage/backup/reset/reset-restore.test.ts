@@ -324,7 +324,11 @@ describe("restoreDexieBackup in reset mode (#3787)", () => {
       name: "Other",
       language: "de",
     });
-    await db.tags.put({ ...tag, user_id: other.id, name: "theirs now" } as never);
+    await db.tags.put({
+      ...tag,
+      user_id: other.id,
+      name: "theirs now",
+    } as never);
     await changeDevice(userId);
 
     await expect(

@@ -36,7 +36,9 @@ export function useContentRepoAutoSync(): void {
         if (cancelled) return;
         if (!repo.connected || !isUserRepoSyncDue(repo.last_synced)) continue;
         try {
-          const result = await syncUserRepo(userRepoSource(repo.owner, repo.repo));
+          const result = await syncUserRepo(
+            userRepoSource(repo.owner, repo.repo),
+          );
           // #2188 — an auto-applied update declared retirements: tell the
           // learner once, with the count (architect decision on #2188).
           if (result.retiredArchived > 0) {

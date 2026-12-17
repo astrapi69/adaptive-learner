@@ -23,11 +23,11 @@
  */
 
 import type {
-    ContentLessonClozeBlank,
-    ContentLessonExercise,
+  ContentLessonClozeBlank,
+  ContentLessonExercise,
 } from "../../../storage/types";
-import type {GeneratableType} from "./exercise-builder";
-import {createIdFactory} from "./id-factory";
+import type { GeneratableType } from "./exercise-builder";
+import { createIdFactory } from "./id-factory";
 
 /** Hard cap on the post-answer ``explanation`` (engine schema 1.13, #2992). */
 export const EXPLANATION_MAX_CHARS = 2000;
@@ -40,43 +40,43 @@ export const EXPLANATION_MAX_CHARS = 2000;
  * or, for a finding no rule names, the exercise ``type`` (#3387).
  */
 export type ExerciseEditCode =
-    | "prompt"
-    | "explanation"
-    | "matching_pairs"
-    | "matching_duplicate_left"
-    | "matching_from_cards"
-    | "cloze"
-    | "cloze_distractors"
-    | "cloze_multiselect"
-    | "word_tiles"
-    | "word_tiles_ordering"
-    | "picture_choice"
-    | "multiple_choice"
-    | "free_text"
-    | "card_ref";
+  | "prompt"
+  | "explanation"
+  | "matching_pairs"
+  | "matching_duplicate_left"
+  | "matching_from_cards"
+  | "cloze"
+  | "cloze_distractors"
+  | "cloze_multiselect"
+  | "word_tiles"
+  | "word_tiles_ordering"
+  | "picture_choice"
+  | "multiple_choice"
+  | "free_text"
+  | "card_ref";
 
 /** Result of validating an exercise draft: whether it is saveable and, when
  *  not, the machine {@link ExerciseEditCode} of the rule it failed. */
 export interface ExerciseEditIssue {
-    valid: boolean;
-    code: ExerciseEditCode | null;
+  valid: boolean;
+  code: ExerciseEditCode | null;
 }
 
 /** Count the visible ``___`` blank markers in a cloze sentence. */
 export function countClozeMarkers(sentence: string | null | undefined): number {
-    if (!sentence) return 0;
-    return (sentence.match(/___/g) ?? []).length;
+  if (!sentence) return 0;
+  return (sentence.match(/___/g) ?? []).length;
 }
 
 function nonEmpty(values: string[] | null | undefined): string[] {
-    return (values ?? []).map((v) => v.trim()).filter((v) => v.length > 0);
+  return (values ?? []).map((v) => v.trim()).filter((v) => v.length > 0);
 }
 
 /** True when the draft's ``explanation`` (trimmed) exceeds the schema cap
  *  (#2992). An absent or blank explanation is always fine - the field is
  *  optional on every exercise type. */
 export function explanationTooLong(ex: ContentLessonExercise): boolean {
-    return (ex.explanation ?? "").trim().length > EXPLANATION_MAX_CHARS;
+  return (ex.explanation ?? "").trim().length > EXPLANATION_MAX_CHARS;
 }
 
 /**
@@ -86,14 +86,14 @@ export function explanationTooLong(ex: ContentLessonExercise): boolean {
  * Shared by the core and the extension normalizers.
  */
 export function normalizeExplanation(
-    ex: ContentLessonExercise,
+  ex: ContentLessonExercise,
 ): ContentLessonExercise {
-    const text = (ex.explanation ?? "").trim();
-    if (text.length > 0) return {...ex, explanation: text};
-    if (!("explanation" in ex)) return ex;
-    const stripped = {...ex};
-    delete stripped.explanation;
-    return stripped;
+  const text = (ex.explanation ?? "").trim();
+  if (text.length > 0) return { ...ex, explanation: text };
+  if (!("explanation" in ex)) return ex;
+  const stripped = { ...ex };
+  delete stripped.explanation;
+  return stripped;
 }
 
 /**
@@ -104,67 +104,63 @@ export function normalizeExplanation(
  * ``distractors`` and every other field pass through untouched.
  */
 export function normalizeExerciseEdit(
-    ex: ContentLessonExercise,
+  ex: ContentLessonExercise,
 ): ContentLessonExercise {
-    return normalizeExplanation(normalizeTypeFields(ex));
+  return normalizeExplanation(normalizeTypeFields(ex));
 }
 
 /** The per-type half of {@link normalizeExerciseEdit}. */
-function normalizeTypeFields(
-    ex: ContentLessonExercise,
-): ContentLessonExercise {
-    const prompt = ex.prompt.trim();
-    switch (ex.type) {
-        case "matching":
-            return {
-                ...ex,
-                prompt,
-                pairs: (ex.pairs ?? [])
-                    .map((p) => ({left: p.left.trim(), right: p.right.trim()}))
-                    .filter((p) => p.left.length > 0 && p.right.length > 0),
-            };
-        case "free_text":
-            return {...ex, prompt, accept: nonEmpty(ex.accept)};
-        case "word_tiles":
-            return {...ex, prompt, tiles: nonEmpty(ex.tiles)};
-        case "cloze":
-            if (ex.cloze_mode === "multiselect") {
-                const {blanks: _stray, ...rest} = ex;
-                return {
-                    ...rest,
-                    prompt,
-                    // The question is the sentence (#1195): trimmed like
-                    // the prompt, so a blank one is empty, not "   ".
-                    sentence: ex.sentence?.trim() ?? ex.sentence,
-                    accept: nonEmpty(ex.accept),
-                    distractors: nonEmpty(ex.distractors),
-                };
-            }
-            return {...ex, prompt, blanks: normalizeClozeBlanks(ex)};
-        case "picture_choice":
-            return {
-                ...ex,
-                prompt,
-                images: (ex.images ?? []).map((img) => ({
-                    src: img.src.trim(),
-                    label: img.label.trim(),
-                    ...(img.is_correct === "true"
-                        ? {is_correct: "true"}
-                        : {}),
-                })),
-            };
-        case "multiple_choice":
-            return {
-                ...ex,
-                prompt,
-                multiple: ex.multiple === true,
-                options: (ex.options ?? [])
-                    .map((o) => ({text: o.text.trim(), correct: o.correct === true}))
-                    .filter((o) => o.text.length > 0),
-            };
-        default:
-            return {...ex, prompt};
-    }
+function normalizeTypeFields(ex: ContentLessonExercise): ContentLessonExercise {
+  const prompt = ex.prompt.trim();
+  switch (ex.type) {
+    case "matching":
+      return {
+        ...ex,
+        prompt,
+        pairs: (ex.pairs ?? [])
+          .map((p) => ({ left: p.left.trim(), right: p.right.trim() }))
+          .filter((p) => p.left.length > 0 && p.right.length > 0),
+      };
+    case "free_text":
+      return { ...ex, prompt, accept: nonEmpty(ex.accept) };
+    case "word_tiles":
+      return { ...ex, prompt, tiles: nonEmpty(ex.tiles) };
+    case "cloze":
+      if (ex.cloze_mode === "multiselect") {
+        const { blanks: _stray, ...rest } = ex;
+        return {
+          ...rest,
+          prompt,
+          // The question is the sentence (#1195): trimmed like
+          // the prompt, so a blank one is empty, not "   ".
+          sentence: ex.sentence?.trim() ?? ex.sentence,
+          accept: nonEmpty(ex.accept),
+          distractors: nonEmpty(ex.distractors),
+        };
+      }
+      return { ...ex, prompt, blanks: normalizeClozeBlanks(ex) };
+    case "picture_choice":
+      return {
+        ...ex,
+        prompt,
+        images: (ex.images ?? []).map((img) => ({
+          src: img.src.trim(),
+          label: img.label.trim(),
+          ...(img.is_correct === "true" ? { is_correct: "true" } : {}),
+        })),
+      };
+    case "multiple_choice":
+      return {
+        ...ex,
+        prompt,
+        multiple: ex.multiple === true,
+        options: (ex.options ?? [])
+          .map((o) => ({ text: o.text.trim(), correct: o.correct === true }))
+          .filter((o) => o.text.length > 0),
+      };
+    default:
+      return { ...ex, prompt };
+  }
 }
 
 /** Trim per-blank accepts and pad/trim the blanks array to the sentence's
@@ -172,15 +168,15 @@ function normalizeTypeFields(
  *  blank-based ``type`` / ``select`` modes (never called for
  *  ``multiselect``, which has no blanks, #3246). */
 function normalizeClozeBlanks(
-    ex: ContentLessonExercise,
+  ex: ContentLessonExercise,
 ): ContentLessonClozeBlank[] {
-    const markers = countClozeMarkers(ex.sentence);
-    const source = ex.blanks ?? [];
-    const out: ContentLessonClozeBlank[] = [];
-    for (let i = 0; i < markers; i++) {
-        out.push({...source[i], accept: nonEmpty(source[i]?.accept)});
-    }
-    return out;
+  const markers = countClozeMarkers(ex.sentence);
+  const source = ex.blanks ?? [];
+  const out: ContentLessonClozeBlank[] = [];
+  for (let i = 0; i < markers; i++) {
+    out.push({ ...source[i], accept: nonEmpty(source[i]?.accept) });
+  }
+  return out;
 }
 
 const manualExerciseIds = createIdFactory("ex-manual");
@@ -190,7 +186,7 @@ const manualExerciseIds = createIdFactory("ex-manual");
  *  default {@link IdFactory}; inject {@link createIdFactory} for an isolated
  *  sequence (#1862). */
 export function newExerciseId(): string {
-    return manualExerciseIds.next();
+  return manualExerciseIds.next();
 }
 
 /**
@@ -202,50 +198,50 @@ export function newExerciseId(): string {
  * step 4 until the author fills them in the inline editor.
  */
 export function createBlankExercise(
-    type: GeneratableType,
-    id: string,
+  type: GeneratableType,
+  id: string,
 ): ContentLessonExercise {
-    const base = {id, prompt: "", card_ids: [], distractors: []};
-    switch (type) {
-        case "matching":
-            return {
-                ...base,
-                type,
-                pairs: [
-                    {left: "", right: ""},
-                    {left: "", right: ""},
-                ],
-            } as ContentLessonExercise;
-        case "free_text":
-            return {...base, type, accept: []} as ContentLessonExercise;
-        case "cloze":
-            return {
-                ...base,
-                type,
-                sentence: "___",
-                blanks: [{accept: []}],
-                cloze_mode: "type",
-            } as ContentLessonExercise;
-        case "word_tiles":
-            return {...base, type, tiles: ["", ""]} as ContentLessonExercise;
-        case "picture_choice":
-            return {
-                ...base,
-                type,
-                images: [
-                    {src: "", label: ""},
-                    {src: "", label: ""},
-                ],
-            } as ContentLessonExercise;
-        case "multiple_choice":
-            return {
-                ...base,
-                type,
-                multiple: false,
-                options: [
-                    {text: "", correct: false},
-                    {text: "", correct: false},
-                ],
-            } as ContentLessonExercise;
-    }
+  const base = { id, prompt: "", card_ids: [], distractors: [] };
+  switch (type) {
+    case "matching":
+      return {
+        ...base,
+        type,
+        pairs: [
+          { left: "", right: "" },
+          { left: "", right: "" },
+        ],
+      } as ContentLessonExercise;
+    case "free_text":
+      return { ...base, type, accept: [] } as ContentLessonExercise;
+    case "cloze":
+      return {
+        ...base,
+        type,
+        sentence: "___",
+        blanks: [{ accept: [] }],
+        cloze_mode: "type",
+      } as ContentLessonExercise;
+    case "word_tiles":
+      return { ...base, type, tiles: ["", ""] } as ContentLessonExercise;
+    case "picture_choice":
+      return {
+        ...base,
+        type,
+        images: [
+          { src: "", label: "" },
+          { src: "", label: "" },
+        ],
+      } as ContentLessonExercise;
+    case "multiple_choice":
+      return {
+        ...base,
+        type,
+        multiple: false,
+        options: [
+          { text: "", correct: false },
+          { text: "", correct: false },
+        ],
+      } as ContentLessonExercise;
+  }
 }
