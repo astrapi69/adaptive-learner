@@ -318,7 +318,6 @@
     "frontend/src/hooks/content/ai-fix/useAiFix.ts::AiFixState::type",
     "frontend/src/hooks/content/browse/index.ts::FilterMenuOption::type",
     "frontend/src/hooks/content/browse/useContentFilters.ts::FilterMenuOption::type",
-    "frontend/src/hooks/content/edit/useEditLessonSession.ts::EditContext::type",
     "frontend/src/hooks/content/import/index.ts::firstLang::export",
     "frontend/src/hooks/content/import/index.ts::pickModelOverride::export",
     "frontend/src/hooks/content/import/index.ts::resolveAnalysisLang::export",
