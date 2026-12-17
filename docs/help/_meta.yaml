@@ -627,6 +627,16 @@ navigation:
           ja: 概要
         slug: content-creation/overview
       - title:
+          de: Lektionen mit einer KI erstellen
+          en: Create lessons with an AI
+          es: Crear lecciones con una IA
+          fr: Créer des leçons avec une IA
+          el: Δημιουργία μαθημάτων με AI
+          pt: Criar lições com uma IA
+          tr: Yapay zeka ile ders oluşturma
+          ja: AI でレッスンを作る
+        slug: content-creation/ai-authoring
+      - title:
           de: Mentor-Modus
           en: Mentor mode
           es: Modo mentor

@@ -120,6 +120,7 @@ por IA; nunca bloquea el compartir.
 
 ## Páginas relacionadas
 
+- [Crear lecciones con una IA](ai-authoring.md) - enlaces públicos y un prompt para instruir a una IA de chat
 - [Crear contenido de lecciones (desarrolladores)](../developer/authoring-content.md) - detalles del esquema, assets, tarjetas de código/fórmula
 - [Recomendaciones de libros](books.md) - mantener `books.yaml`
 - [Varios repositorios de contenido](../features/content-repos.md) - conectar un repo propio

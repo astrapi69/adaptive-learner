@@ -136,6 +136,14 @@ Want to create your own lessons? See the
 is, the directory layout, local validation, trust levels, and the
 ready-made [starter kit](https://github.com/astrapi69/adaptive-learner-content-test).
 
+### Write lessons with an AI
+
+A chat AI can draft a lesson, but it must be able to read the format.
+The help page
+[Create lessons with an AI](https://astrapi69.github.io/adaptive-learner/docs/en/content-creation/ai-authoring/)
+lists the public links to hand over (format guide, JSON Schema, an example
+lesson), a copyable prompt, and how to check the result.
+
 ## Install
 
 Four ways to run Adaptive Learner, in order of friction.

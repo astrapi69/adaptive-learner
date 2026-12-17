@@ -60,6 +60,7 @@ endroits qui dérivaient autrefois ne le peuvent plus :
   lisible par machine (Draft 2020-12). Référence-le depuis un `.json`
   de leçon via une clé `"$schema"` de premier niveau pour obtenir
   l'autocomplétion de l'IDE et la validation en ligne.
+  Adresse publique (pour une IA qui ne peut pas lire ce dépôt) : <https://raw.githubusercontent.com/astrapi69/adaptive-learner-content-template/main/schema/lesson.schema.json>
 - `schema/quality-rules.json` : les minimums de qualité partagés
   (p. ex. nombre d'exercices, nombre de réponses acceptées en
   free-text), en miroir de l'engine. Le validateur de contenu côté

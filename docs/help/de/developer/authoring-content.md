@@ -60,6 +60,7 @@ auseinanderdrifteten, können das nicht mehr:
   einer Lektions-`.json` über einen `"$schema"`-Schlüssel auf
   oberster Ebene, um IDE-Autovervollständigung und Inline-
   Validierung zu bekommen.
+  Öffentliche Adresse (für eine KI, die dieses Repository nicht lesen kann): <https://raw.githubusercontent.com/astrapi69/adaptive-learner-content-template/main/schema/lesson.schema.json>
 - `schema/quality-rules.json` - die geteilten Qualitäts-Minima
   (z. B. Übungsanzahl, Anzahl akzeptierter Freitext-Antworten) als
   Spiegel der Engine. Der client-seitige Content-Validator liest

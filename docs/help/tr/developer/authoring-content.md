@@ -53,6 +53,7 @@ olduğunu kanıtlar. Eskiden sapabilen yerler artık sapamaz:
   okunabilir JSON Schema (Draft 2020-12). IDE otomatik tamamlama ve
   satır içi doğrulama için, bir ders `.json`'ından en üst düzey bir
   `"$schema"` anahtarıyla referans ver.
+  Herkese açık adres (bu depoyu okuyamayan bir yapay zeka için): <https://raw.githubusercontent.com/astrapi69/adaptive-learner-content-template/main/schema/lesson.schema.json>
 - `schema/quality-rules.json`: paylaşılan kalite alt sınırları
   (örn. alıştırma sayıları, free-text kabul edilen yanıt sayıları),
   engine'in aynası olarak. İstemci tarafındaki içerik doğrulayıcısı
