@@ -1,6 +1,6 @@
 # Adaptive Learner
 
-[![Version](https://img.shields.io/badge/version-v2.18.0-blue)](https://github.com/astrapi69/adaptive-learner/releases/latest)
+[![Version](https://img.shields.io/badge/version-v2.19.0-blue)](https://github.com/astrapi69/adaptive-learner/releases/latest)
 [![CI (develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml?query=branch%3Adevelop)
 [![Nachtschicht](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml/badge.svg)](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml)
 [![Image](https://img.shields.io/github/v/release/astrapi69/adaptive-learner?label=image)](https://github.com/astrapi69/adaptive-learner/pkgs/container/adaptive-learner)
@@ -294,7 +294,7 @@ Aktive Entwicklung. Wo das Projekt gerade steht, woran gearbeitet wird, was
 worauf wartet und der Plan, steht in [`STATUS.md`](STATUS.md); jedes offene
 Issue steht in [`BOARD.md`](BOARD.md).
 
-Das aktuelle Release ist **v2.18.0**. Ein Backup kann das Gerät jetzt **auf
+Das aktuelle Release ist **v2.19.0**. Ein Backup kann das Gerät jetzt **auf
 seinen Stand zurücksetzen**: „Zusammenführen" bleibt die Wahl, wenn du nichts
 tust, und löscht nichts; „Auf die Sicherung zurücksetzen" bringt deinen
 Fortschritt, deine eigenen Lektionen und deine heruntergeladenen Sets auf den

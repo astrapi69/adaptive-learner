@@ -1,6 +1,6 @@
 # Adaptive Learner
 
-[![Version](https://img.shields.io/badge/version-v2.18.0-blue)](https://github.com/astrapi69/adaptive-learner/releases/latest)
+[![Version](https://img.shields.io/badge/version-v2.19.0-blue)](https://github.com/astrapi69/adaptive-learner/releases/latest)
 [![CI (develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml?query=branch%3Adevelop)
 [![Night shift](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml/badge.svg)](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml)
 [![Image](https://img.shields.io/github/v/release/astrapi69/adaptive-learner?label=image)](https://github.com/astrapi69/adaptive-learner/pkgs/container/adaptive-learner)
@@ -364,7 +364,7 @@ Active development. Where the project stands right now, what is being
 worked on, what waits for whom and the plan, is in [`STATUS.md`](STATUS.md);
 every open issue is on [`BOARD.md`](BOARD.md).
 
-The current release is **v2.18.0**. Restoring a backup can now **reset the
+The current release is **v2.19.0**. Restoring a backup can now **reset the
 device to it**: "Merge" stays the choice you get without doing anything and
 deletes nothing; "Reset to the backup" brings your progress, your own
 lessons and your downloaded sets to the backup's state, after a
