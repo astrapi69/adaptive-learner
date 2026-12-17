@@ -363,18 +363,11 @@ checks:
     probe: none
 
   - id: prettier-ci-check
-    verifies: bun run format:check in CI
+    verifies: every frontend/src/**/*.{ts,tsx,css} file follows the Prettier defaults that frontend/.prettierrc states (owner decision 2026-09-25, #3270); blocking since the one-time reformat of #3270, so the 2-/4-space mix cannot come back
     rule: "-"
-    status: disabled
-    reason: >-
-      the step runs with continue-on-error and only lists files in the log.
-      Most of src/ fails it: it was never formatted and mixes 2- and 4-space.
-      The style is decided (the Prettier defaults, owner decision 2026-09-25,
-      recorded in #3270) and .prettierrc states it; only the one-time
-      reformat remains, and that PR turns this check on. No condition here
-      turns it on by itself.
-    wired_in: .github/workflows/ci.yml
-    probe: none
+    status: active
+    wired_in: frontend/package.json format:check; .github/workflows/ci.yml step "Prettier check" on every frontend PR (i18n_only excluded) and on push
+    probe: ci_step=.github/workflows/ci.yml::frontend-tests::Prettier check::format:check
 
   - id: docs-umlaut-ratchet
     verifies: no NEW ASCII substitute-spelling (fuer/waehrend/...) enters docs prose - manuscript-tools whole-word ascii-umlauts rule (#2311), docs/**/*.md excl docs/journal/**, foreign-tool oracle (no auto-lower)
