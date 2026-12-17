@@ -175,7 +175,7 @@ Utilisez `@hookimpl` sur vos implémentations. Un seul plugin peut implémenter
 
 ## Configuration du plugin
 
-Ajoutez un fichier `backend/config/plugins/monplugin.yaml` :
+Ajoutez un fichier `backend/config/plugins/monplugin.yaml` : <!-- doc-ref-exempt: the file the reader creates -->
 
 ```yaml
 enabled: true

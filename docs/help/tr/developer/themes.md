@@ -33,10 +33,10 @@ Klasik altı (`light`, `dark`, `ocean`, `forest`, `high-contrast`,
   olarak aktif temayı izler.
 - Tema dosyaları `main.tsx` içinde içe aktarılır, **önce açık**,
   böylece aktif tema, özgüllük eşitliğini `:root`a karşı kazanır.
-- `frontend/src/lib/themes.ts` kayıt defteridir: `THEMES`, `ThemeId` /
+- `frontend/src/lib/theme/themes.ts` kayıt defteridir: `THEMES`, `ThemeId` /
   `ThemeChoice` türleri, `auto` eşlemesi için `resolveTheme(choice,
   prefersDark)` ve önizleme renk örnekleri.
-- `frontend/src/hooks/useTheme.ts`, uygulanan `data-theme` özniteliğine
+- `frontend/src/hooks/ui/useTheme.ts`, uygulanan `data-theme` özniteliğine
   sahiptir ve seçimi `adaptive-learner.theme` altında saklar (eski
   `adaptive-learner-theme` anahtarını bir kez taşır).
 - `index.html`, kaydedilen temayı **ilk paint'ten önce** uygulayan

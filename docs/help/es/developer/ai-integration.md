@@ -128,7 +128,7 @@ formato de bloque de contexto - sin deriva posible.
 
 ## Añadir un nuevo proveedor
 
-1. Crea `plugins/adaptive-learner-plugin-ai-nuevoproveedor/`.
+1. Crea `plugins/adaptive-learner-plugin-ai-nuevoproveedor/`. <!-- doc-ref-exempt: the directory the reader creates -->
 2. Implementa el hookimpl `ai_complete`: comprueba el prefijo del
    modelo, llama a la API HTTP del proveedor, devuelve el texto.
 3. Añade el proveedor con un modelo por defecto económico a

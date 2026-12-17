@@ -233,7 +233,7 @@ EXERCISE ステップ（ちょうど 1 つの演習）のいずれかです。
 テストスイートで検証された JSON 例とともに - は、**エンジンの
 リファレンス**にあります。
 
-- [learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md)
+- [learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md) <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
   - 著者やサードパーティのバリデーター向けの、正準的な
   レッスンフォーマットリファレンス（アプリのチェックアウト不要）
 - 各エンジンリリースに同梱される機械可読のスキーマ：
@@ -312,7 +312,7 @@ engine-parity-check` により強制）。したがって「エンジンに対�
 それらを使うレッスンは `requires_extensions` でそれらを宣言し、
 ペイロードは登録された拡張によって検証され、コアスキーマによっては
 決して検証されません。この仕組みはエンジンのリファレンス
-[learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md)
+[learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md) <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
 で説明されています。アプリは 5 つの拡張タイプを採用しています
 （`ExerciseDispatcher` の `SUPPORTED_EXT_EXERCISE_TYPES`。パリティ
 ゲートがディスパッチャーとロードガードを同期させるので、読み込め
@@ -342,7 +342,7 @@ graded-quiz、#1887 dictation）をカバーします。ディクテーション
 
 各ブロックは、レッスンの `.json` に現れる演習オブジェクトです。
 タイプ固有のデータは `ext_payload` の下にあります。正準的な
-フィールドリファレンスはエンジンの `docs/extensions.md` です。
+フィールドリファレンスはエンジンの `docs/extensions.md` です。 <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
 
 ```json
 {
@@ -518,7 +518,7 @@ JSON 例、意味的な規則（cloze の `___` マーカー == `blanks`、
 `card_ids` の参照整合性、multiselect の accept/distractor の
 非重複、picture-choice の正解ちょうど 1 つ）- は、エンジンの
 リファレンスにあります：
-[learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md)。
+[learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md)。 <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
 そこにある各 JSON 例はエンジンのテストスイートで抽出・検証される
 ので、リファレンスは腐りません。アプリ固有の作成慣習は以下に
 残します。
@@ -904,7 +904,7 @@ picture-choice タイルは、デスクトップで最大 150x150 px、モバイ
    設定済みのプロバイダーに送信されます）、共有を決してブロック
    しません - ルールベースのチェックが関門です。
 2. **コンテンツリポジトリの CI で。** `astrapi69/adaptive-learner-content`
-   へのプルリクエストは、独自の `scripts/validate_content.py`
+   へのプルリクエストは、独自の `scripts/validate_content.py` <!-- doc-ref-exempt: a path in the content repositories -->
    （ベンダー化された、エンジンにピン留めされたスキーマミラーに
    対する構造 + 品質最低基準）に加えて、エンジン適合ゲート
    （各レッスンに対する `learn-content-engine` の `validate()`）を

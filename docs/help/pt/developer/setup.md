@@ -141,8 +141,5 @@ mkdocs-static-i18n.
 - **`make dev` falha com "port already in use"**: outra instância do
   AdaptiveLearner ainda está a correr. Use `make dev-down` ou
   `pkill -f uvicorn`.
-- **Testes falham com "duplicate column name"**: uma migração Alembic
-  alterou o esquema. Elimine `backend/adaptive_learner.db` e
-  re-execute.
 - **`bun run build` falha no Node 18**: atualize para Node 24.
   O Vite 8 exige isso.

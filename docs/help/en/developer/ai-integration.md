@@ -147,7 +147,7 @@ port is byte-identical in
 
 ## Adding a new provider
 
-1. Create `plugins/adaptive-learner-plugin-ai-newprovider/`.
+1. Create `plugins/adaptive-learner-plugin-ai-newprovider/`. <!-- doc-ref-exempt: the directory the reader creates -->
 2. Implement the `ai_complete` hookimpl: check the model
    prefix, call the provider's HTTP API, return the text.
 3. Add the provider with a cheap default model to

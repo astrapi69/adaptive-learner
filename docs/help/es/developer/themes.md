@@ -37,10 +37,10 @@ permanecen sin cambios.
 - Los archivos de tema se importan en `main.tsx`, **el claro
   primero**, para que el tema activo gane el empate de
   especificidad frente a `:root`.
-- `frontend/src/lib/themes.ts` es el registro: `THEMES`, los tipos
+- `frontend/src/lib/theme/themes.ts` es el registro: `THEMES`, los tipos
   `ThemeId` / `ThemeChoice`, `resolveTheme(choice, prefersDark)`
   para el mapeo `auto` y las muestras de color de la vista previa.
-- `frontend/src/hooks/useTheme.ts` posee el atributo `data-theme`
+- `frontend/src/hooks/ui/useTheme.ts` posee el atributo `data-theme`
   aplicado y guarda la elección bajo `adaptive-learner.theme`
   (migra una sola vez la antigua clave `adaptive-learner-theme`).
 - `index.html` contiene un pequeño script en línea que aplica el

@@ -248,7 +248,7 @@ zaman tetiklenmez (arka uç yok, hook yok).
 - ``plugins/adaptive-learner-plugin-gamification/
   adaptive_learner_gamification/xp_service.py`` -
   ``calculate_lesson_session_xp`` + dağıtım.
-- ``frontend/src/lib/learning-project.ts`` - sözde proje
+- ``frontend/src/lib/learning/learning-project.ts`` - sözde proje
   filtre yardımcısı.
 
 ---
@@ -260,7 +260,7 @@ Pasif tekrarı aktif öğrenmeye dönüştüren üç katmanlı ekleme:
 **Token-diff + DiffHighlight** - Free_text ve word_tiles yanlış
 cevapları artık sonuç paragrafının hemen altında
 `<DiffHighlight tokens={tokenDiff(input, canonical)} />` oluşturur.
-Algoritma `frontend/src/lib/exercises/token-diff.ts`'de - saf
+Algoritma `frontend/src/lib/exercises/grading/token-diff.ts`'de - saf
 kelime düzeyinde LCS, NFC normalleştirilmiş.
 
 **Cloze alıştırma türü (şema 1.1)** - beşinci ExerciseType: görünür

@@ -24,7 +24,7 @@ Le déploiement GitHub Pages est un build frontend statique sans backend.
 cd frontend && VITE_STORAGE_MODE=dexie bun run build
 ```
 
-Le build résultant (`frontend/dist/`) peut être déployé sur n'importe
+Le build résultant (`frontend/dist/`) peut être déployé sur n'importe <!-- doc-ref-exempt: build output of the frontend build -->
 quel hébergement de fichiers statiques.
 
 **Limites :** pas de sessions IA backend, pas de synchronisation local,

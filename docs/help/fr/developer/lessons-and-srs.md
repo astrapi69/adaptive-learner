@@ -246,7 +246,7 @@ l'utilisateur a déjà vue sur l'écran de résumé.
 
 ### Filtre frontend
 
-`frontend/src/lib/learning-project.ts` expose
+`frontend/src/lib/learning/learning-project.ts` expose
 `isStandardProject` + `filterStandardProjects`. Trois
 consommateurs appliquent ce filtre :
 
@@ -340,7 +340,7 @@ ne contribuent pas encore à ce total.
 - `plugins/adaptive-learner-plugin-gamification/
   adaptive_learner_gamification/badge_service.py` -
   les quatre nouveaux prédicats.
-- `frontend/src/lib/learning-project.ts` - l'utilitaire de
+- `frontend/src/lib/learning/learning-project.ts` - l'utilitaire de
   filtre du pseudo-projet.
 - `e2e/dexie/dexie-mode.spec.ts` - la porte de sortie qui
   prévient les régressions en mode Dexie (spec leçon sur
@@ -360,7 +360,7 @@ ligne sous le paragraphe de résultat. Le résumé de leçon affiche
 le même diff pour les exercices texte libre + word-tiles quand le
 `user_answer` stocké en v1.35.0+ est disponible (les lignes plus
 anciennes replient sur la ligne canonique uniquement). Algorithme
-dans `frontend/src/lib/exercises/token-diff.ts` - LCS pur au
+dans `frontend/src/lib/exercises/grading/token-diff.ts` - LCS pur au
 niveau des mots, normalisé NFC, sensible à la casse et aux
 accents.
 
@@ -371,7 +371,7 @@ d'affichage : `type` (par défaut, `<input>`) et `select`
 par blanc via `deriveClozeAttempts` - un ElementAttempt par
 blanc, permettant un suivi de maîtrise par blanc clair.
 Composant dans
-`frontend/src/components/exercises/ClozeExercise.tsx` ;
+`frontend/src/components/exercises/renderers/cloze/ClozeExercise.tsx` ;
 schéma dans
 `plugins/adaptive-learner-plugin-content-loader/
 adaptive_learner_content_loader/schema.py`.
@@ -393,7 +393,7 @@ Déterministe : mêmes entrées → sortie identique octet à octet.
 Pas d'IA, pas d'aléatoire, pas d'async. Les distracteurs portent
 `error.user_answer` en premier (quand différent de la bonne
 réponse), puis `sourceExercise.distractors` filtrés et dédupliqués.
-Code dans `frontend/src/lib/exercises/cloze-generator.ts`.
+Code dans `frontend/src/lib/exercises/grading/cloze-generator.ts`.
 
 **Round de correction en fin de leçon** -
 `<CorrectionBlock />` se monte dans `LessonSummary` entre le
@@ -405,7 +405,7 @@ lignes ElementAttempt contre le même `element_key` que celui de
 l'échec original, afin que la série SRS et la maîtrise avancent.
 Se masque automatiquement en cas de score parfait / aucune erreur
 / aucun Cloze constructible. Code dans
-`frontend/src/components/exercises/CorrectionBlock.tsx`.
+`frontend/src/components/exercises/feedback/CorrectionBlock.tsx`.
 
 **Cloze dans les sessions de révision (Phase 52G)** -
 la branche par élément de `synthesizeReviewLesson`

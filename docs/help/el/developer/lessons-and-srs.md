@@ -254,7 +254,7 @@ plugin - μια κατάρρευση gamification δεν μπορεί να αν�
 
 ### Φίλτρο frontend
 
-Το ``frontend/src/lib/learning-project.ts`` εκθέτει
+Το ``frontend/src/lib/learning/learning-project.ts`` εκθέτει
 ``isStandardProject`` + ``filterStandardProjects``. Τρεις
 καταναλωτές εφαρμόζουν το φίλτρο:
 
@@ -367,7 +367,7 @@ Dexie να απονέμει επίσης XP τοπικά) είναι σκόπι�
 - ``plugins/adaptive-learner-plugin-gamification/
   adaptive_learner_gamification/badge_service.py`` -
   τα τέσσερα νέα κατηγορήματα.
-- ``frontend/src/lib/learning-project.ts`` - το βοηθητικό
+- ``frontend/src/lib/learning/learning-project.ts`` - το βοηθητικό
   φίλτρου ψευδο-project.
 - ``e2e/dexie/dexie-mode.spec.ts`` - η πύλη έκδοσης που
   αποτρέπει παλινδρομήσεις λειτουργίας Dexie (προδιαγραφή
@@ -388,7 +388,7 @@ input, canonical)} />` inline κάτω από την παράγραφο αποτ
 διαφορά για free-text + word-tiles όταν το αποθηκευμένο
 `user_answer` της v1.35.0+ είναι διαθέσιμο (παλαιότερες εγγραφές
 υποβαθμίζονται στη γραμμή μόνο-κανονικής). Αλγόριθμος στο
-`frontend/src/lib/exercises/token-diff.ts` - αμιγές LCS σε
+`frontend/src/lib/exercises/grading/token-diff.ts` - αμιγές LCS σε
 επίπεδο λέξης, κανονικοποιημένο NFC, ευαίσθητο σε πεζά/κεφαλαία
 + τόνους.
 
@@ -399,7 +399,7 @@ input, canonical)} />` inline κάτω από την παράγραφο αποτ
 SRS μέσω `deriveClozeAttempts` - ένα ElementAttempt ανά κενό,
 ώστε η παρακολούθηση κατάκτησης ανά κενό να λειτουργεί καθαρά.
 Αποδότης στο
-`frontend/src/components/exercises/ClozeExercise.tsx`·
+`frontend/src/components/exercises/renderers/cloze/ClozeExercise.tsx`·
 σχήμα στο
 `plugins/adaptive-learner-plugin-content-loader/
 adaptive_learner_content_loader/schema.py`.
@@ -423,7 +423,7 @@ sourceExercise, sourceCard)` συνθέτει ένα βήμα cloze από
 πρώτα το `error.user_answer` (όταν διαφέρει από το σωστό), μετά
 το `sourceExercise.distractors` φιλτραρισμένο + αφαιρούμενο
 από διπλότυπα. Κώδικας στο
-`frontend/src/lib/exercises/cloze-generator.ts`.
+`frontend/src/lib/exercises/grading/cloze-generator.ts`.
 
 **Γύρος διόρθωσης στο τέλος μαθήματος** -
 Το `<CorrectionBlock />` τοποθετείται μέσα στο `LessonSummary`
@@ -436,7 +436,7 @@ ElementAttempt έναντι του ίδιου element_key κατά του οπο
 καταγράφηκε η αρχική αποτυχία, οπότε το streak SRS + η κατάκτηση
 προχωρούν. Κρύβεται από μόνο του σε τέλεια βαθμολογία / κανένα
 σφάλμα / μη κατασκευάσιμο cloze. Κώδικας στο
-`frontend/src/components/exercises/CorrectionBlock.tsx`.
+`frontend/src/components/exercises/feedback/CorrectionBlock.tsx`.
 
 **Cloze σε συνεδρίες επανεξέτασης (Phase 52G)** -
 Ο κλάδος ανά-στοιχείο του `synthesizeReviewLesson`
@@ -447,7 +447,7 @@ ElementAttempt έναντι του ίδιου element_key κατά του οπο
 - matching, picture_choice, cloze → πάντα αναπαραγωγή
 
 Κριτήρια απόφασης τεκμηριωμένα στο
-`frontend/src/lib/review-lesson.ts`. Τα IDs βήματος αναπαραγωγής
+`frontend/src/lib/review/review-lesson.ts`. Τα IDs βήματος αναπαραγωγής
 αρχίζουν με `review-`· τα παραγόμενα IDs βήματος cloze αρχίζουν
 με `review-cloze-` για ανιχνευσιμότητα.
 
