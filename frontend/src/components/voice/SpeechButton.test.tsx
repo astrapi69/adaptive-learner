@@ -5,6 +5,7 @@
  * pref off → no render) and the click toggle.
  */
 
+import {useLayoutEffect} from "react";
 import {act, fireEvent, render, screen} from "@testing-library/react";
 import {beforeEach, describe, expect, it, vi} from "vitest";
 
@@ -176,5 +177,33 @@ describe("SpeechButton voice choice (#3805)", () => {
     it("falls back to the local-first pick when the chosen voice is no longer offered", async () => {
         localStorage.setItem(VOICE_PREF_KEYS.voiceName, "Microsoft Hedda");
         expect(await voiceSpokenWith()).toBe(espeakGerman);
+    });
+});
+
+// The button sits next to a sentence or a question above the controls of
+// an assessment question or a speak-and-record step. When it appeared one
+// frame after the step was painted, the text could wrap anew and move the
+// controls after the learner saw them (the #3752 class, the same defect as
+// ReadAloudButton's). A layout effect runs after the first commit's DOM
+// writes and before any passive effect: what it sees is the first frame.
+describe("SpeechButton first frame", () => {
+    function FirstCommitProbe({onCommit}: {onCommit: (present: boolean) => void}) {
+        useLayoutEffect(() => {
+            onCommit(document.querySelector('[data-testid="speech-button-first"]') !== null);
+        }, [onCommit]);
+        return null;
+    }
+
+    it("pins today: is missing from the first commit and appears one commit later", () => {
+        setMockSynth();
+        const seen: boolean[] = [];
+        render(
+            <I18nProvider>
+                <SpeechButton text="Hallo" lang="de" testId="first" />
+                <FirstCommitProbe onCommit={(present) => seen.push(present)} />
+            </I18nProvider>,
+        );
+        expect(seen[0]).toBe(false);
+        expect(screen.getByTestId("speech-button-first")).toBeTruthy();
     });
 });
