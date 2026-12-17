@@ -124,14 +124,18 @@ Baseline zu committen.
 | Create-Lesson - Entwurfs-Hinweis "Entwurf gefunden" mit "Neu starten" und "Fortsetzen" über einem gespeicherten Autosave-Entwurf; jeder andere Creator-Shot wählt "Neu starten" (#3227) | `create-lesson/entwurf-hinweis.png` | `create-lesson/entwurf-hinweis.mobile.png` | #3227 |
 | Erklärung im Inline-Editor - Markdown-Feld mit eingefügter Vorlage und Zeichenzähler; der Knopf "Vorlage einfügen" erscheint nur bei leerem Feld (#2992) | `exercise-explanation/editor-feld.png` | `exercise-explanation/editor-feld.mobile.png` | v2.15.0+ |
 
-> Die PNGs werden on-demand im Workflow `feature-screenshots.yml` erzeugt und
-> vor dem Commit geprüft — bis dahin tragen die Ordner eine `.gitkeep`.
-> Beim Hinzufügen eines Features hier eine Zeile ergänzen.
+> Die PNGs entstehen einmal pro Release im Workflow `feature-screenshots.yml`
+> und werden vor dem Commit geprüft. Ein PR mit neuem Feature ergänzt hier
+> seine Zeile mit dem Marker `<!-- shot-pending: rendered at the next release -->`
+> (ein neuer Ordner trägt bis dahin eine `.gitkeep`); ein PR, der nur das
+> Aussehen ändert, bringt keinen Screenshot mit.
 
-## Screenshots aktualisieren
+## Screenshots aktualisieren (zum Release)
+
+Vor dem Cut (`.claude/rules/release-workflow.md` Step 4c), auf develop:
 
 ```bash
-gh workflow run feature-screenshots.yml --ref <branch> -f update=changed
+gh workflow run feature-screenshots.yml --ref develop -f update=all
 gh run download <run-id> --name feature-screenshots --dir e2e/visual/features
 git status e2e/visual/features
 ```
@@ -139,33 +143,33 @@ git status e2e/visual/features
 Der Workflow rendert die PNGs im festgelegten Playwright-Container, in dem
 auch die Visual-Baselines entstehen (#2715): Font-Anti-Aliasing
 unterscheidet sich pro Maschine, darum werden sie in diesem einen Renderer
-erzeugt. `update=changed` schreibt fehlende und abweichende Shots,
-`update=all` rendert jeden Shot neu. Das Artefakt enthält alle PNGs, auch
-unveränderte; `git status` nach dem Download zeigt, welche sich bewegt
-haben. Er committet nichts (#1532): **jedes** geänderte PNG prüfen, nur die
-gewollten committen. Ohne `-f update` vergleicht er nur; der Vergleich
-schlägt fehl, solange eine Zeile mit `shot-pending` ihr PNG noch nicht hat.
-`make capture-screenshots` rendert dasselbe lokal, als Vorschau.
+erzeugt. `update=all` rendert jeden Shot neu, `update=changed` nur fehlende
+und abweichende. Das Artefakt enthält alle PNGs, auch unveränderte;
+`git status` nach dem Download zeigt, welche sich bewegt haben. Er committet
+nichts (#1532): **jedes** geänderte PNG prüfen, nur die gewollten per PR
+committen und die `shot-pending`-Marker der gerenderten Zeilen entfernen.
+Ohne `-f update` vergleicht er nur; der Vergleich schlägt fehl, solange eine
+Zeile mit `shot-pending` ihr PNG noch nicht hat. `make capture-screenshots`
+rendert dasselbe lokal, als Vorschau.
 
-## Screenshots pruefen (Visual Regression)
+## Screenshots prüfen (Visual Regression)
 
 ```bash
 make verify-screenshots
 ```
 
-**Niemals** `--update-snapshots` benutzen, um einen Diff zu uebertuenchen, der
-einen echten Bug zeigt — den Bug fixen; nur nach einer beabsichtigten visuellen
-Aenderung neu erzeugen.
+**Niemals** `--update-snapshots` benutzen, um einen Diff zu übertünchen, der
+einen echten Bug zeigt: den Bug fixen; nur nach einer beabsichtigten visuellen
+Änderung neu erzeugen.
 
 ### Katalog gegen Dateien (#3182)
 
 `make verify-docs` (Check `feature-shots`) vergleicht jede Tabellenzeile mit
 `e2e/visual/features/**.png`: eine genannte Datei, die fehlt, und eine Datei,
-die keine Zeile nennt, sind rot. Ein Motiv, dessen Aufnahme auf der
-Maintainer-Maschine noch aussteht, traegt in seiner Zeile
-`<!-- shot-pending: <Grund> -->`; der Marker gilt nur, solange mindestens eine
-Datei der Zeile fehlt (ein Marker auf einer vollstaendigen Zeile ist rot), und
-verschwindet mit den Dateien.
+die keine Zeile nennt, sind rot. Ein Motiv, dessen Aufnahme noch aussteht,
+trägt in seiner Zeile `<!-- shot-pending: <Grund> -->`; der Marker gilt nur,
+solange mindestens eine Datei der Zeile fehlt (ein Marker auf einer
+vollständigen Zeile ist rot), und verschwindet mit den Dateien.
 
 ## Manuell erfasste Features (nicht via Playwright erreichbar)
 

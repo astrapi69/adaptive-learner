@@ -162,12 +162,14 @@ build** (no backend, the GH-Pages shape):
   Source of truth: the `FEATURES` map in
   `e2e/scripts/capture-feature-screenshots.ts`; layout + conventions in
   [`e2e/visual/features/README.md`](../../e2e/visual/features/README.md).
-  - `gh workflow run feature-screenshots.yml --ref <branch> -f update=changed`
-    renders the missing and changed shots in CI, `-f update=all` every
-    shot (artifact `feature-screenshots`, which holds all PNGs: `git status`
-    after the download shows what moved); without `-f update` the workflow
-    compares. `make capture-screenshots` and `make verify-screenshots` do
-    the same locally, as a preview.
+  - Rendered once per release, before the cut
+    (`.claude/rules/release-workflow.md` Step 4c):
+    `gh workflow run feature-screenshots.yml --ref develop -f update=all`
+    renders every shot in CI (artifact `feature-screenshots`, which holds
+    all PNGs: `git status` after the download shows what moved);
+    `-f update=changed` renders only the missing and changed ones, and
+    without `-f update` the workflow compares. `make capture-screenshots`
+    and `make verify-screenshots` do the same locally, as a preview.
 
 Baselines are always **reviewed** image by image, and **never**
 `--update-snapshots`-ed to silence a diff that reveals a real bug — fix
@@ -177,8 +179,9 @@ dev machine, because font anti-aliasing differs per machine (the launcher
 shots, which Playwright cannot reach, are captured by hand):
 
 - **Per-feature screenshots** (`e2e/visual/features/`): the
-  `feature-screenshots.yml` workflow, dispatched on the PR branch; the
-  PNGs are never committed by it — download the artifact, review, commit.
+  `feature-screenshots.yml` workflow, dispatched on develop at each
+  release; the PNGs are never committed by it: download the artifact,
+  review, commit by PR.
 - **Visual-regression baselines** (`e2e/visual/screenshots/`): rendered
   **in CI** (#1532) — see the refresh flow below.
 
@@ -224,9 +227,11 @@ into `e2e/visual/screenshots/`, commit.
    `e2e/scripts/capture-feature-screenshots.ts`: a kebab-case
    `<feature>/<shot>` `path` and a `setup(page)` that drives the dexie build
    into the state (returning `false` to skip when unreachable).
-2. `gh workflow run feature-screenshots.yml --ref <branch> -f update=changed`,
-   download the `feature-screenshots` artifact, review the new PNGs and
-   commit them under `e2e/visual/features/<feature>/`.
+2. Add its row to the catalogue in `e2e/visual/features/README.md`, marked
+   `<!-- shot-pending: rendered at the next release -->`; the release
+   render (Step 4c) produces the PNGs and drops the marker. A setup you
+   want to see working before that can be checked with a dispatch on your
+   branch (`-f update=changed`), whose PNGs you do not commit.
 
 A few features are **not** web-reachable by Playwright (the desktop launcher)
 and are captured manually into the matching folder — see the features README.
@@ -234,15 +239,17 @@ and are captured manually into the matching folder — see the features README.
 ### Feature-Screenshot-Katalog
 
 - **Directory:** `e2e/visual/features/{feature-name}/`
-- **Capture:** `gh workflow run feature-screenshots.yml --ref <branch> -f update=changed`
-  (local preview: `make capture-screenshots`)
+- **Capture:** `gh workflow run feature-screenshots.yml --ref develop -f update=all`,
+  once per release before the cut (local preview: `make capture-screenshots`)
 - **Verify:** `gh workflow run feature-screenshots.yml --ref <branch>`
-  (local: `make verify-screenshots`)
+  (local: `make verify-screenshots`); it fails while a `shot-pending` row
+  still lacks its PNG, so between releases a red compare is expected
+  until the release render
 - **Spec:** `e2e/scripts/capture-feature-screenshots.ts` (the `FEATURES` map)
-- **No CI gate** (on-demand) — but **mandatory on UI PRs** (see
-  [`CONTRIBUTING.md`](../../CONTRIBUTING.md) and
+- **No CI gate on PRs:** a new UI feature brings its `FEATURES` entry and
+  its catalogue row with a `shot-pending` marker; the PNGs come with the
+  release (see [`CONTRIBUTING.md`](../../CONTRIBUTING.md) and
   [`.claude/rules/quality-checks.md`](../../.claude/rules/quality-checks.md)).
-  Pure backend / launcher / test / docs PRs are exempt.
 - The existing **theme-regression** suite under `e2e/visual/`
   (`theme-regression.spec.ts` + `critical-surfaces.spec.ts`) stays
   independent — it is organised by theme/surface, this catalog by feature.
