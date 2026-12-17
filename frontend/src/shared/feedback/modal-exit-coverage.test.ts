@@ -69,6 +69,8 @@ const MODAL_REGISTRY: Record<string, ExitKind> = {
   "components/lesson/dialogs/LessonExitDialog.tsx": "radix",
   // #2878 — out-of-hearts forced choice (Escape/overlay == retry).
   "components/lesson/dialogs/LessonHeartsDialog.tsx": "radix",
+  // #4137 — a review step's theory of its source lesson.
+  "components/lesson/steps/SourceTheoryLink.tsx": "radix",
 
   // ConfirmDialog consumers (rendered directly or via the provider).
   "components/create-lesson/book/BookFileUpload.tsx": "confirm",
