@@ -72,7 +72,6 @@ jobs:
             cat "$RUNNER_TEMP/report.txt"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-          grep "^FAIL " "$RUNNER_TEMP/report.txt" | sed 's/^FAIL /::warning::/' || true
           if [ "$code" -eq 2 ]; then
             reason=$(grep -m1 "could not check" "$RUNNER_TEMP/report.txt" || echo "no reason printed")
             echo "::error::the check could not read GitHub, nothing is filed: $reason"
@@ -106,6 +105,7 @@ jobs:
           fi
 
       - name: File the result in one issue (develop only)
+        id: file
         if: github.ref == 'refs/heads/develop' && github.event.inputs.mode != 'render'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -133,10 +133,12 @@ jobs:
               gh api -X PATCH "repos/$REPO/issues/$number" -F body=@"$RUNNER_TEMP/body.md" --silent
               echo "updated #$number"
             else
-              gh api -X POST "repos/$REPO/issues" \
+              number=$(gh api -X POST "repos/$REPO/issues" \
                 -f title="Status board out of date (nightly report)" \
-                -F body=@"$RUNNER_TEMP/body.md" -f "labels[]=tooling" -f "labels[]=P3" --jq '.html_url'
+                -F body=@"$RUNNER_TEMP/body.md" -f "labels[]=tooling" -f "labels[]=P3" --jq '.number')
+              echo "filed #$number"
             fi
+            echo "number=$number" >> "$GITHUB_OUTPUT"
           elif [ -n "$number" ]; then
             gh api -X POST "repos/$REPO/issues/$number/comments" \
               -f body="The nightly status check is green: STATUS.md, BOARD.md and status/waits.yaml match GitHub. Closing." --silent
@@ -145,3 +147,20 @@ jobs:
           else
             echo "nothing to file"
           fi
+
+      # #4004: GitHub shows at most 10 warning annotations per step, so the
+      # total comes first and says where the full list is: the report issue
+      # on develop, the step summary anywhere else (or when filing failed,
+      # hence always()). The per-finding annotations follow (#3891).
+      - name: Annotate the findings
+        if: always() && steps.check.outputs.code == '1'
+        env:
+          REPORT_ISSUE: ${{ steps.file.outputs.number }}
+        run: |
+          count=$(grep -c "^FAIL " "$RUNNER_TEMP/report.txt" || true)
+          noun="findings"
+          if [ "$count" = "1" ]; then noun="finding"; fi
+          where="the step summary"
+          if [ -n "$REPORT_ISSUE" ]; then where="the report issue #$REPORT_ISSUE"; fi
+          echo "::warning::$count $noun, the full list is in $where"
+          grep "^FAIL " "$RUNNER_TEMP/report.txt" | sed 's/^FAIL /::warning::/' || true
