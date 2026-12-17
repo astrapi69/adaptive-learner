@@ -1038,13 +1038,18 @@ async function gotoViewportDiagnostic(page: Page): Promise<boolean> {
     return true;
 }
 
+/** Open the Data tab on the Dexie-mode sync notice. The shot's ``pinTo``
+ *  scrolls to the notice: ``settleForScreenshot`` puts the scroller back
+ *  at the top, so a scroll in this setup would not survive it. The
+ *  official content is routed empty, as in ``gotoDataSubNav``, so the
+ *  live catalogue neither moves the notice nor shows its counts. */
 async function gotoSyncDesktopOnlyNotice(page: Page): Promise<boolean> {
     await seedLearner(page);
+    await routeEmptyOfficialContent(page);
     await page.goto("/settings?tab=data");
     await expect(page.getByTestId("settings")).toBeVisible({timeout: 20_000});
     const notice = page.getByTestId("settings-sync-not-available");
     if (!(await notice.count())) return false;
-    await notice.scrollIntoViewIfNeeded();
     await expect(notice).toBeVisible({timeout: 10_000});
     return true;
 }
@@ -2068,12 +2073,14 @@ const FEATURES: FeatureShot[] = [
             } catch {
                 return false;
             }
-            // #root is the app's scroll container (html/body are locked), so
-            // a fullPage shot cannot reach below the fold — bring the
-            // long-title row into the visible fold instead.
-            await longRow.scrollIntoViewIfNeeded();
             return true;
         },
+        // #root is the app's scroll container (html/body are locked), so a
+        // fullPage shot cannot reach below the fold. The pin brings the
+        // long-title row into the fold after settleForScreenshot, which
+        // scrolls back to the top and so undid the scroll this setup did.
+        pinTo: "content-list-set-pt-br-a1-from-de",
+        pinBelowHeader: true,
     },
     {path: "content-hub/import", setup: (p) => gotoContentTab(p, "import")},
     {path: "progress-hub/uebersicht", setup: (p) => gotoProgressTab(p, "overview")},
@@ -2083,8 +2090,15 @@ const FEATURES: FeatureShot[] = [
     // --- Matching animation / resolution --------------------------------
     // ``landscape: true`` (#1410): the exercise mask incl. the sticky
     // Prüfen/Weiter footer gets an iPhone-landscape baseline on top of the
-    // portrait one.
-    {path: "matching-animation/matching-pairing", setup: gotoLessonMatching, landscape: true, pinTo: "matching-exercise"},
+    // portrait one. ``pinBelow`` keeps the prompt out from under the sticky
+    // progress row, which covers it on the 375-px-high landscape viewport.
+    {
+        path: "matching-animation/matching-pairing",
+        setup: gotoLessonMatching,
+        landscape: true,
+        pinTo: "matching-exercise",
+        pinBelow: "lesson-progress-options-row",
+    },
     {path: "matching-animation/matching-resolved", setup: gotoLessonMatchingResolved, pinTo: "matching-exercise"},
     // #3174: a word wider than the tile hyphenates / wraps INSIDE the tile
     // (fixture lesson; the bundled set has no long matching word).
@@ -2190,7 +2204,12 @@ const FEATURES: FeatureShot[] = [
     {path: "error-report/vollvorschau", setup: gotoErrorReportFullPreview},
 
     // --- Sync (Dexie-mode desktop-only notice, #335 / #1480) ------------
-    {path: "sync/desktop-only-hinweis", setup: gotoSyncDesktopOnlyNotice},
+    {
+        path: "sync/desktop-only-hinweis",
+        setup: gotoSyncDesktopOnlyNotice,
+        pinTo: "settings-sync-not-available",
+        pinBelowStuck: "settings-subnav",
+    },
 
     // --- Create-Lesson book-text file upload (#1927) --------------------
     {
