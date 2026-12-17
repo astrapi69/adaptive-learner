@@ -107,3 +107,23 @@ describe("ReviewReport (#3124)", () => {
     expect(screen.queryByTestId("rr-report")).toBeNull();
   });
 });
+
+describe("ReviewReport element label (#4138)", () => {
+  it("pins today: shows the minted option id as the weak spot's text", () => {
+    renderReport({
+      review: review({
+        weakAreas: [
+          {
+            elementKey: "opt-mxach1i604pqc",
+            lessonId: "01.json",
+            errorCount: 5,
+            mastered: false,
+            lastAnswer: "le chat",
+            correctAnswer: "la maison",
+          },
+        ],
+      }),
+    });
+    expect(screen.getByText("opt-mxach1i604pqc")).toBeInTheDocument();
+  });
+});

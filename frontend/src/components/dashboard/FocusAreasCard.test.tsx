@@ -194,3 +194,22 @@ describe("FocusAreasCard", () => {
         expect(cta).toHaveAttribute("href", "/adaptive-lesson/language-fr-a1");
     });
 });
+
+describe("FocusAreasCard element label (#4138)", () => {
+    it("pins today: shows the minted option id as the element text", async () => {
+        listMock.mockResolvedValue([
+            makeError({
+                element_key: "opt-mxach1i604pqc",
+                element_type: "multiple_choice",
+                correct_answer: "la maison",
+                error_count: 5,
+            }),
+        ]);
+        renderCard("user-1");
+        const item = await screen.findByTestId(
+            "focus-area-item-opt-mxach1i604pqc",
+        );
+        expect(item).toHaveTextContent("opt-mxach1i604pqc");
+        expect(item).not.toHaveTextContent("la maison");
+    });
+});
