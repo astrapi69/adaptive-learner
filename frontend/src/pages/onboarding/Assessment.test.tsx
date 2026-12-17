@@ -15,6 +15,7 @@ vi.mock("react-router", async () => {
 
 const apiQuestions = vi.fn();
 const apiEvaluate = vi.fn();
+const apiAwardAssessment = vi.fn();
 vi.mock("../../api/client", async () => {
     const actual = await vi.importActual<typeof import("../../api/client")>(
         "../../api/client",
@@ -27,6 +28,10 @@ vi.mock("../../api/client", async () => {
                 questions: (...args: unknown[]) => apiQuestions(...args),
                 evaluate: (...args: unknown[]) => apiEvaluate(...args),
                 profile: vi.fn(),
+            },
+            gamification: {
+                ...actual.api.gamification,
+                awardAssessment: (...args: unknown[]) => apiAwardAssessment(...args),
             },
         },
     };
@@ -99,6 +104,18 @@ function renderAssessment() {
     );
 }
 
+/** Answer both questions of ``Q`` and submit, as a learner does. */
+async function answerAllAndSubmit() {
+    await screen.findByTestId("question-card-q01");
+    fireEvent.click(screen.getByTestId("question-q01-answer-a"));
+    fireEvent.click(screen.getByTestId("assessment-next"));
+    await screen.findByTestId("question-card-q02");
+    fireEvent.click(screen.getByTestId("question-q02-answer-a"));
+    await act(async () => {
+        fireEvent.click(screen.getByTestId("assessment-submit"));
+    });
+}
+
 /** Render with a router ``state.backTo`` on the /assessment entry. */
 function renderAssessmentWithBackTo(backTo: string) {
     return render(
@@ -115,6 +132,7 @@ describe("Assessment page", () => {
         mockNavigate.mockClear();
         apiQuestions.mockReset();
         apiEvaluate.mockReset();
+        apiAwardAssessment.mockReset();
         toastError.mockReset();
         toastSuccess.mockReset();
         localStorage.clear();
@@ -189,18 +207,43 @@ describe("Assessment page", () => {
         apiQuestions.mockResolvedValue(Q);
         apiEvaluate.mockResolvedValue(PROFILE);
         renderAssessment();
-        await screen.findByTestId("question-card-q01");
-        fireEvent.click(screen.getByTestId("question-q01-answer-a"));
-        fireEvent.click(screen.getByTestId("assessment-next"));
-        await screen.findByTestId("question-card-q02");
-        fireEvent.click(screen.getByTestId("question-q02-answer-a"));
-        await act(async () => {
-            fireEvent.click(screen.getByTestId("assessment-submit"));
-        });
+        await answerAllAndSubmit();
         await screen.findByTestId("assessment-result");
         fireEvent.click(screen.getByTestId("assessment-continue"));
         expect(mockNavigate).toHaveBeenCalledWith("/dashboard");
     });
+
+    // #4112 - the result shows before the assessment's XP and badge are
+    // stored; leaving (and reloading) in that moment lost the badge. This
+    // pins today's state, Continue active while the award is pending; the fix
+    // turns it.
+    it.each(["resolves", "rejects"] as const)(
+        "offers Continue while the assessment award is pending, before it %s (#4112)",
+        async (outcome) => {
+            vi.spyOn(console, "warn").mockImplementation(() => {});
+            localStorage.setItem("adaptive-learner.user_id", "u1");
+            let settleAward: () => void = () => {};
+            apiAwardAssessment.mockImplementation(
+                () =>
+                    new Promise((resolve, reject) => {
+                        settleAward = () =>
+                            outcome === "resolves" ? resolve({}) : reject(new Error("offline"));
+                    }),
+            );
+            apiQuestions.mockResolvedValue(Q);
+            apiEvaluate.mockResolvedValue(PROFILE);
+            renderAssessment();
+            await answerAllAndSubmit();
+            await screen.findByTestId("assessment-result");
+            await waitFor(() => expect(apiAwardAssessment).toHaveBeenCalledWith("u1"));
+
+            const continueButton = screen.getByTestId("assessment-continue") as HTMLButtonElement;
+            expect(continueButton.disabled, "Continue while the award is pending").toBe(false);
+
+            await act(async () => settleAward());
+            await waitFor(() => expect(continueButton.disabled).toBe(false));
+        },
+    );
 
     it("renders a friendly error state, not the backend detail, when the questions fetch fails (#3374)", async () => {
         const {ApiError} = await import("../../api/client");
@@ -285,6 +328,7 @@ describe("Assessment swipe + keyboard navigation (Phase 23B)", () => {
         mockNavigate.mockClear();
         apiQuestions.mockReset();
         apiEvaluate.mockReset();
+        apiAwardAssessment.mockReset();
         toastError.mockReset();
         toastSuccess.mockReset();
         localStorage.clear();
