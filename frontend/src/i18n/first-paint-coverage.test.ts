@@ -18,13 +18,13 @@
  * scan finds nothing — an empty scan can never read as a clean one.
  */
 
-import {readFileSync} from "node:fs";
-import {dirname, join} from "node:path";
-import {fileURLToPath} from "node:url";
-import {describe, expect, it} from "vitest";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
 
-import {NAMESPACE, getI18n} from "./engine";
-import {UI_LANGUAGES} from "../lib/i18n/languages";
+import { NAMESPACE, getI18n } from "./engine";
+import { UI_LANGUAGES } from "../lib/i18n/languages";
 
 /**
  * Resolve a key against ONE language's preloaded resources through the
@@ -104,7 +104,12 @@ describe("first-paint fallback coverage (#2796)", () => {
 
   it("names the navigation labels (#3378)", () => {
     expect(KEYS).toEqual(
-      expect.arrayContaining(["nav.group.learn", "nav.learning_path", "nav.help", "nav.tab.content"]),
+      expect.arrayContaining([
+        "nav.group.learn",
+        "nav.learning_path",
+        "nav.help",
+        "nav.tab.content",
+      ]),
     );
   });
 

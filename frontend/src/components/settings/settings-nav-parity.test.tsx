@@ -33,7 +33,9 @@ const SHARED_GROUPS: SidebarGroup[] = [
   {
     key: "general",
     label: "General",
-    items: [{ value: "general", label: "General", testId: "settings-tab-general" }],
+    items: [
+      { value: "general", label: "General", testId: "settings-tab-general" },
+    ],
   },
   {
     key: "learning",
@@ -47,7 +49,9 @@ const SHARED_GROUPS: SidebarGroup[] = [
   {
     key: "danger",
     variant: "danger",
-    items: [{ value: "danger", label: "Danger zone", testId: "settings-tab-danger" }],
+    items: [
+      { value: "danger", label: "Danger zone", testId: "settings-tab-danger" },
+    ],
   },
 ];
 
@@ -63,12 +67,24 @@ function valuesFrom(scope: HTMLElement, prefix: string): string[] {
 }
 
 function renderDesktop() {
-  render(<SettingsSidebar groups={SHARED_GROUPS} activeTab="general" onChange={vi.fn()} />);
+  render(
+    <SettingsSidebar
+      groups={SHARED_GROUPS}
+      activeTab="general"
+      onChange={vi.fn()}
+    />,
+  );
   return screen.getByTestId("settings-tabs");
 }
 
 function renderMobileOpen() {
-  render(<SettingsMobileMenu groups={SHARED_GROUPS} activeTab="general" onChange={vi.fn()} />);
+  render(
+    <SettingsMobileMenu
+      groups={SHARED_GROUPS}
+      activeTab="general"
+      onChange={vi.fn()}
+    />,
+  );
   fireEvent.click(screen.getByTestId("settings-mobile-trigger"));
   return screen.getByTestId("settings-mobile-menu");
 }
@@ -86,27 +102,45 @@ describe("#2344 Settings nav parity", () => {
       expect(within(nav).getByTestId(item.testId)).toBeInTheDocument();
     }
     // Every rendered item button carries an item testid — no extras.
-    expect(nav.querySelectorAll("button[data-testid]").length).toBe(EXPECTED_ITEMS.length);
+    expect(nav.querySelectorAll("button[data-testid]").length).toBe(
+      EXPECTED_ITEMS.length,
+    );
   });
 
   it("mobile exposes exactly the model's item values, no more, no fewer", () => {
     const menu = renderMobileOpen();
     for (const item of EXPECTED_ITEMS) {
-      expect(within(menu).getByTestId(`settings-mobile-tab-${item.value}`)).toBeInTheDocument();
+      expect(
+        within(menu).getByTestId(`settings-mobile-tab-${item.value}`),
+      ).toBeInTheDocument();
     }
     expect(
-      menu.querySelectorAll("button[data-testid^='settings-mobile-tab-']").length,
+      menu.querySelectorAll("button[data-testid^='settings-mobile-tab-']")
+        .length,
     ).toBe(EXPECTED_ITEMS.length);
   });
 
   it("both surfaces expose the SAME value set (keyed on value, not testId)", () => {
     const desktop = render(
-      <SettingsSidebar groups={SHARED_GROUPS} activeTab="general" onChange={vi.fn()} />,
+      <SettingsSidebar
+        groups={SHARED_GROUPS}
+        activeTab="general"
+        onChange={vi.fn()}
+      />,
     );
-    const desktopValues = valuesFrom(screen.getByTestId("settings-tabs"), "settings-tab-");
+    const desktopValues = valuesFrom(
+      screen.getByTestId("settings-tabs"),
+      "settings-tab-",
+    );
     desktop.unmount();
 
-    render(<SettingsMobileMenu groups={SHARED_GROUPS} activeTab="general" onChange={vi.fn()} />);
+    render(
+      <SettingsMobileMenu
+        groups={SHARED_GROUPS}
+        activeTab="general"
+        onChange={vi.fn()}
+      />,
+    );
     fireEvent.click(screen.getByTestId("settings-mobile-trigger"));
     const mobileValues = valuesFrom(
       screen.getByTestId("settings-mobile-menu"),
@@ -122,18 +156,32 @@ describe("#2344 Settings nav parity", () => {
   it("renders the variant:'danger' group on BOTH surfaces", () => {
     // Desktop: danger group container present, no <h2> header, item present.
     const desktop = render(
-      <SettingsSidebar groups={SHARED_GROUPS} activeTab="general" onChange={vi.fn()} />,
+      <SettingsSidebar
+        groups={SHARED_GROUPS}
+        activeTab="general"
+        onChange={vi.fn()}
+      />,
     );
     const dangerGroup = within(screen.getByTestId("settings-tabs")).getByTestId(
       "settings-group-danger",
     );
     expect(dangerGroup.querySelector("h2")).toBeNull();
-    expect(within(dangerGroup).getByTestId("settings-tab-danger")).toBeInTheDocument();
+    expect(
+      within(dangerGroup).getByTestId("settings-tab-danger"),
+    ).toBeInTheDocument();
     desktop.unmount();
 
     // Mobile: danger item present after opening (mobile has no per-group testid).
-    render(<SettingsMobileMenu groups={SHARED_GROUPS} activeTab="general" onChange={vi.fn()} />);
+    render(
+      <SettingsMobileMenu
+        groups={SHARED_GROUPS}
+        activeTab="general"
+        onChange={vi.fn()}
+      />,
+    );
     fireEvent.click(screen.getByTestId("settings-mobile-trigger"));
-    expect(screen.getByTestId("settings-mobile-tab-danger")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("settings-mobile-tab-danger"),
+    ).toBeInTheDocument();
   });
 });

@@ -30,7 +30,11 @@ describe("checkedWithLine", () => {
 
   it("returns empty string when the provider is unknown", () => {
     expect(
-      checkedWithLine({ prefix: "Checked with", providerLabel: "", model: "gpt-4o" }),
+      checkedWithLine({
+        prefix: "Checked with",
+        providerLabel: "",
+        model: "gpt-4o",
+      }),
     ).toBe("");
   });
 });

@@ -100,7 +100,9 @@ describe("AskAiPanel", () => {
       renderPanel();
       const button = screen.getByTestId("ask-ai-disabled");
       const hint = screen.getByTestId("ask-ai-no-key");
-      expect(button.getAttribute("aria-describedby")).toBe(hint.getAttribute("id"));
+      expect(button.getAttribute("aria-describedby")).toBe(
+        hint.getAttribute("id"),
+      );
       expect(hint).toBeInTheDocument();
       expect(screen.getByTestId("ask-ai-settings-link")).toHaveAttribute(
         "href",
@@ -138,9 +140,12 @@ describe("AskAiPanel", () => {
     renderPanel();
 
     fireEvent.click(screen.getByTestId("ask-ai-open"));
-    fireEvent.change(screen.getByTestId("ask-ai-panel").querySelector("textarea")!, {
-      target: { value: "Give an example" },
-    });
+    fireEvent.change(
+      screen.getByTestId("ask-ai-panel").querySelector("textarea")!,
+      {
+        target: { value: "Give an example" },
+      },
+    );
     fireEvent.click(screen.getByTestId("ask-ai-submit"));
 
     await waitFor(() => expect(aiComplete).toHaveBeenCalledTimes(1));
@@ -162,9 +167,12 @@ describe("AskAiPanel", () => {
     aiComplete.mockRejectedValue(new Error("HTTP 401: invalid key"));
     renderPanel();
     fireEvent.click(screen.getByTestId("ask-ai-open"));
-    fireEvent.change(screen.getByTestId("ask-ai-panel").querySelector("textarea")!, {
-      target: { value: "Explain" },
-    });
+    fireEvent.change(
+      screen.getByTestId("ask-ai-panel").querySelector("textarea")!,
+      {
+        target: { value: "Explain" },
+      },
+    );
     fireEvent.click(screen.getByTestId("ask-ai-submit"));
     await waitFor(() =>
       expect(screen.getByTestId("ask-ai-error")).toHaveTextContent(
@@ -178,9 +186,12 @@ describe("AskAiPanel", () => {
     resolveProvider.mockResolvedValue(null);
     renderPanel();
     fireEvent.click(screen.getByTestId("ask-ai-open"));
-    fireEvent.change(screen.getByTestId("ask-ai-panel").querySelector("textarea")!, {
-      target: { value: "Explain" },
-    });
+    fireEvent.change(
+      screen.getByTestId("ask-ai-panel").querySelector("textarea")!,
+      {
+        target: { value: "Explain" },
+      },
+    );
     fireEvent.click(screen.getByTestId("ask-ai-submit"));
     await waitFor(() =>
       expect(screen.getByTestId("ask-ai-error")).toBeInTheDocument(),

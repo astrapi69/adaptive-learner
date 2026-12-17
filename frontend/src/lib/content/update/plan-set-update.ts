@@ -28,38 +28,49 @@
  * ``confirmUpdate``.
  */
 
-import {getStorage} from "../../../storage";
-import type {ContentLesson} from "../../../storage/types";
-import {planExerciseIdRemaps, type ExerciseRemapPlan} from "./exercise-remap-plan";
-import {planElementKeyRemaps, type RemapPlan} from "./remap-plan";
-import type {PeekExercise, PeekLesson, SrsIdentity, UpdateImpact} from "./update-impact";
+import { getStorage } from "../../../storage";
+import type { ContentLesson } from "../../../storage/types";
+import {
+  planExerciseIdRemaps,
+  type ExerciseRemapPlan,
+} from "./exercise-remap-plan";
+import { planElementKeyRemaps, type RemapPlan } from "./remap-plan";
+import type {
+  PeekExercise,
+  PeekLesson,
+  SrsIdentity,
+  UpdateImpact,
+} from "./update-impact";
 
 /** The proposed re-keying for one set, both dimensions. */
 export interface SetUpdatePlan {
-    exercise: ExerciseRemapPlan;
-    element: RemapPlan;
+  exercise: ExerciseRemapPlan;
+  element: RemapPlan;
 }
 
 const EMPTY_PLAN: SetUpdatePlan = {
-    exercise: {certain: [], uncertain: []},
-    element: {certain: [], uncertain: []},
+  exercise: { certain: [], uncertain: [] },
+  element: { certain: [], uncertain: [] },
 };
 
 /** Unique (lesson_id, exercise_id) pairs a set of SRS identities touches -
  *  the exercise-level plan works on exercises, not on the (possibly several)
  *  element_keys recorded under each one. */
 function uniqueExerciseIdentities(
-    identities: readonly SrsIdentity[],
-): {lesson_id: string; exercise_id: string}[] {
-    const seen = new Set<string>();
-    const result: {lesson_id: string; exercise_id: string}[] = [];
-    for (const identity of identities) {
-        const key = `${identity.lesson_id} ${identity.exercise_id}`;
-        if (seen.has(key)) continue;
-        seen.add(key);
-        result.push({lesson_id: identity.lesson_id, exercise_id: identity.exercise_id});
-    }
-    return result;
+  identities: readonly SrsIdentity[],
+): { lesson_id: string; exercise_id: string }[] {
+  const seen = new Set<string>();
+  const result: { lesson_id: string; exercise_id: string }[] = [];
+  for (const identity of identities) {
+    const key = `${identity.lesson_id} ${identity.exercise_id}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    result.push({
+      lesson_id: identity.lesson_id,
+      exercise_id: identity.exercise_id,
+    });
+  }
+  return result;
 }
 
 /** Substitute each identity's ``exercise_id`` with its resolved value where
@@ -68,19 +79,19 @@ function uniqueExerciseIdentities(
  *  applied. An identity the exercise plan did not touch (already resolved,
  *  or genuinely gone) passes through unchanged. */
 function resolveExerciseIds(
-    identities: readonly SrsIdentity[],
-    exerciseRemaps: readonly {lesson_id: string; old: string; new: string}[],
+  identities: readonly SrsIdentity[],
+  exerciseRemaps: readonly { lesson_id: string; old: string; new: string }[],
 ): SrsIdentity[] {
-    const resolved = new Map(
-        exerciseRemaps.map((r) => [`${r.lesson_id} ${r.old}`, r.new]),
-    );
-    return identities.map((identity) => {
-        const key = `${identity.lesson_id} ${identity.exercise_id}`;
-        const newExerciseId = resolved.get(key);
-        return newExerciseId === undefined
-            ? identity
-            : {...identity, exercise_id: newExerciseId};
-    });
+  const resolved = new Map(
+    exerciseRemaps.map((r) => [`${r.lesson_id} ${r.old}`, r.new]),
+  );
+  return identities.map((identity) => {
+    const key = `${identity.lesson_id} ${identity.exercise_id}`;
+    const newExerciseId = resolved.get(key);
+    return newExerciseId === undefined
+      ? identity
+      : { ...identity, exercise_id: newExerciseId };
+  });
 }
 
 /**
@@ -93,25 +104,26 @@ function resolveExerciseIds(
  * exercise, under the id it will carry once the exercise remap is applied.
  */
 function relabelCachedExercises(
-    cached: readonly PeekLesson[],
-    exerciseRemaps: readonly {lesson_id: string; old: string; new: string}[],
+  cached: readonly PeekLesson[],
+  exerciseRemaps: readonly { lesson_id: string; old: string; new: string }[],
 ): PeekLesson[] {
-    const byLesson = new Map<string, Map<string, string>>();
-    for (const remap of exerciseRemaps) {
-        if (!byLesson.has(remap.lesson_id)) byLesson.set(remap.lesson_id, new Map());
-        byLesson.get(remap.lesson_id)?.set(remap.old, remap.new);
-    }
-    return cached.map((lesson) => {
-        const renames = byLesson.get(lesson.filename);
-        if (!renames) return lesson;
-        return {
-            filename: lesson.filename,
-            exercises: lesson.exercises.map((exercise) => {
-                const newId = exercise.id ? renames.get(exercise.id) : undefined;
-                return newId === undefined ? exercise : {...exercise, id: newId};
-            }),
-        };
-    });
+  const byLesson = new Map<string, Map<string, string>>();
+  for (const remap of exerciseRemaps) {
+    if (!byLesson.has(remap.lesson_id))
+      byLesson.set(remap.lesson_id, new Map());
+    byLesson.get(remap.lesson_id)?.set(remap.old, remap.new);
+  }
+  return cached.map((lesson) => {
+    const renames = byLesson.get(lesson.filename);
+    if (!renames) return lesson;
+    return {
+      filename: lesson.filename,
+      exercises: lesson.exercises.map((exercise) => {
+        const newId = exercise.id ? renames.get(exercise.id) : undefined;
+        return newId === undefined ? exercise : { ...exercise, id: newId };
+      }),
+    };
+  });
 }
 
 /**
@@ -126,19 +138,22 @@ function relabelCachedExercises(
  * row filter matched nothing and the fix shipped inert.
  */
 export function lessonFileName(lessonId: string): string {
-    return `${lessonId}.json`;
+  return `${lessonId}.json`;
 }
 
 /** Pull the exercises out of a cached lesson, mirroring the peek's shape so
  *  both sides of the comparison are read the same way. Shared with the
  *  #2130 stable-id migration, which reads cached lessons the same way. */
-export function cachedLessonToPeek(filename: string, lesson: ContentLesson): PeekLesson {
-    const exercises: PeekExercise[] = [];
-    for (const step of lesson.steps ?? []) {
-        const exercise = step.exercise;
-        if (exercise?.id) exercises.push(exercise);
-    }
-    return {filename, exercises};
+export function cachedLessonToPeek(
+  filename: string,
+  lesson: ContentLesson,
+): PeekLesson {
+  const exercises: PeekExercise[] = [];
+  for (const step of lesson.steps ?? []) {
+    const exercise = step.exercise;
+    if (exercise?.id) exercises.push(exercise);
+  }
+  return { filename, exercises };
 }
 
 /**
@@ -157,27 +172,27 @@ export function cachedLessonToPeek(filename: string, lesson: ContentLesson): Pee
  * already resolves - see this module's header.
  */
 export function planRemapsForVersions(
-    identities: readonly SrsIdentity[],
-    cached: readonly PeekLesson[],
-    incoming: readonly PeekLesson[],
-    setId: string,
+  identities: readonly SrsIdentity[],
+  cached: readonly PeekLesson[],
+  incoming: readonly PeekLesson[],
+  setId: string,
 ): SetUpdatePlan {
-    const exercise = planExerciseIdRemaps(
-        uniqueExerciseIdentities(identities),
-        cached,
-        incoming,
-        setId,
-    );
-    const resolvedIdentities = resolveExerciseIds(identities, exercise.certain);
-    const relabeledCached = relabelCachedExercises(cached, exercise.certain);
-    const element = planElementKeyRemaps(
-        resolvedIdentities,
-        relabeledCached,
-        incoming,
-        setId,
-    );
+  const exercise = planExerciseIdRemaps(
+    uniqueExerciseIdentities(identities),
+    cached,
+    incoming,
+    setId,
+  );
+  const resolvedIdentities = resolveExerciseIds(identities, exercise.certain);
+  const relabeledCached = relabelCachedExercises(cached, exercise.certain);
+  const element = planElementKeyRemaps(
+    resolvedIdentities,
+    relabeledCached,
+    incoming,
+    setId,
+  );
 
-    return {exercise, element};
+  return { exercise, element };
 }
 
 /**
@@ -195,25 +210,36 @@ export function planRemapsForVersions(
  * re-added by ``getLesson``). #2657 is what assuming otherwise costs.
  */
 export async function planSetUpdate(
-    source: string,
-    setId: string,
-    impact: UpdateImpact,
-    incomingLessons: readonly PeekLesson[],
+  source: string,
+  setId: string,
+  impact: UpdateImpact,
+  incomingLessons: readonly PeekLesson[],
 ): Promise<SetUpdatePlan> {
-    if (impact.lostCards.length === 0) return EMPTY_PLAN;
+  if (impact.lostCards.length === 0) return EMPTY_PLAN;
 
-    const storage = getStorage();
-    const filenames = [...new Set(impact.lostCards.map((card) => card.lesson_id))];
-    const cached: PeekLesson[] = [];
-    for (const filename of filenames) {
-        try {
-            const lesson = await storage.contentLoader.getLesson(source, setId, filename);
-            cached.push(cachedLessonToPeek(filename, lesson));
-        } catch {
-            // Unreadable -> the rows in it stay uncertain. Never inferred from
-            // a version we could not see.
-        }
+  const storage = getStorage();
+  const filenames = [
+    ...new Set(impact.lostCards.map((card) => card.lesson_id)),
+  ];
+  const cached: PeekLesson[] = [];
+  for (const filename of filenames) {
+    try {
+      const lesson = await storage.contentLoader.getLesson(
+        source,
+        setId,
+        filename,
+      );
+      cached.push(cachedLessonToPeek(filename, lesson));
+    } catch {
+      // Unreadable -> the rows in it stay uncertain. Never inferred from
+      // a version we could not see.
     }
+  }
 
-    return planRemapsForVersions(impact.lostCards, cached, incomingLessons, setId);
+  return planRemapsForVersions(
+    impact.lostCards,
+    cached,
+    incomingLessons,
+    setId,
+  );
 }

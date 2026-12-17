@@ -63,22 +63,19 @@ export function useDiscoverFacets({
   // filter panel, so the learner always sees THAT the list is filtered and
   // WHAT to (never silently). Reuses the FilterMenuButton pattern the Content
   // Browser uses for its Status/Source filters.
-  const languageOptions = useMemo(
-    () => {
-      const counts = sourceLanguageCounts(allSets);
-      return [
-        {
-          value: "",
-          label: t("discover.filter.all_languages", "All languages"),
-        },
-        ...availableSourceLanguages(allSets).map((code) => ({
-          value: code,
-          label: `${flaggedName(code, lang)} (${counts[code] ?? 0})`,
-        })),
-      ];
-    },
-    [allSets, t, lang],
-  );
+  const languageOptions = useMemo(() => {
+    const counts = sourceLanguageCounts(allSets);
+    return [
+      {
+        value: "",
+        label: t("discover.filter.all_languages", "All languages"),
+      },
+      ...availableSourceLanguages(allSets).map((code) => ({
+        value: code,
+        label: `${flaggedName(code, lang)} (${counts[code] ?? 0})`,
+      })),
+    ];
+  }, [allSets, t, lang]);
 
   // The "Durchsicht" (review-standing) facet is data-driven: only shown while
   // the loaded catalogue actually carries a machine-origin set (generated /
@@ -106,7 +103,10 @@ export function useDiscoverFacets({
     return [
       {
         value: "",
-        label: t("discover.filter.all_target_languages", "All target languages"),
+        label: t(
+          "discover.filter.all_target_languages",
+          "All target languages",
+        ),
       },
       ...codes.map((code) => ({
         value: code,
@@ -126,7 +126,9 @@ export function useDiscoverFacets({
     let language = 0;
     let knowledge = 0;
     for (const set of sourceScopedSets) {
-      if (isKnowledgeDomain(set.domain, set.source_language, set.target_language)) {
+      if (
+        isKnowledgeDomain(set.domain, set.source_language, set.target_language)
+      ) {
         knowledge += 1;
       } else {
         language += 1;
@@ -197,8 +199,14 @@ export function useDiscoverFacets({
             value: filters.reviewStatus,
             options: [
               all,
-              { value: "authored", label: t("discover.review.no_machine", "No machine sets") },
-              { value: "reviewed", label: t("discover.review.reviewed_only", "Reviewed only") },
+              {
+                value: "authored",
+                label: t("discover.review.no_machine", "No machine sets"),
+              },
+              {
+                value: "reviewed",
+                label: t("discover.review.reviewed_only", "Reviewed only"),
+              },
             ],
           },
         ]
@@ -208,11 +216,25 @@ export function useDiscoverFacets({
     // EXP-048 #2331. In "Alles" both show.
     const levelFacet: FilterDef[] =
       effectiveEntry !== "knowledge"
-        ? [{ id: "level", label: t("discover.filter.level", "Level"), value: filters.level, options: [all, ...levels] }]
+        ? [
+            {
+              id: "level",
+              label: t("discover.filter.level", "Level"),
+              value: filters.level,
+              options: [all, ...levels],
+            },
+          ]
         : [];
     const domainFacet: FilterDef[] =
       effectiveEntry !== "language"
-        ? [{ id: "domain", label: t("discover.filter.domain", "Domain"), value: filters.domain, options: [all, ...domains] }]
+        ? [
+            {
+              id: "domain",
+              label: t("discover.filter.domain", "Domain"),
+              value: filters.domain,
+              options: [all, ...domains],
+            },
+          ]
         : [];
     return [
       ...levelFacet,
@@ -223,7 +245,10 @@ export function useDiscoverFacets({
         value: filters.trust,
         options: [
           all,
-          { value: "3", label: t("discover.trust.official", "Officially recommended") },
+          {
+            value: "3",
+            label: t("discover.trust.official", "Officially recommended"),
+          },
           { value: "2", label: t("discover.trust.verified", "Verified") },
           { value: "1", label: t("discover.trust.validated", "Validated") },
         ],
@@ -235,9 +260,15 @@ export function useDiscoverFacets({
         label: t("discover.sort.label", "Sort"),
         value: sort,
         options: [
-          { value: "relevance", label: t("discover.sort.relevance", "Relevance") },
+          {
+            value: "relevance",
+            label: t("discover.sort.relevance", "Relevance"),
+          },
           { value: "newest", label: t("discover.sort.newest", "Newest") },
-          { value: "lessons", label: t("discover.sort.lessons", "Most lessons") },
+          {
+            value: "lessons",
+            label: t("discover.sort.lessons", "Most lessons"),
+          },
         ],
       },
     ];

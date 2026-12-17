@@ -23,7 +23,9 @@ vi.mock("../../../lib/provenance/build-info", () => ({
 const mockedGetBuildInfo = vi.mocked(getBuildInfo);
 
 function setStrang(strang: "latest" | "haupt" | "unknown") {
-  mockedGetBuildInfo.mockReturnValue({ strang } as ReturnType<typeof getBuildInfo>);
+  mockedGetBuildInfo.mockReturnValue({ strang } as ReturnType<
+    typeof getBuildInfo
+  >);
 }
 
 function entry(over: Partial<ContentSetEntry>): ContentSetEntry {
@@ -103,9 +105,9 @@ describe("ContentSetRow Dev-Mode download-date readout (#1298)", () => {
   it("shows downloaded_at when Dev Mode is ON", () => {
     setDevModeEnabled(true);
     renderRow({ downloaded_at: "2026-06-20T00:00:00.000Z" });
-    expect(screen.getByTestId("content-set-psych-downloaded-at")).toHaveTextContent(
-      "downloaded_at: 2026-06-20T00:00:00.000Z",
-    );
+    expect(
+      screen.getByTestId("content-set-psych-downloaded-at"),
+    ).toHaveTextContent("downloaded_at: 2026-06-20T00:00:00.000Z");
   });
 
   it("does NOT show downloaded_at when Dev Mode is OFF (no leak)", () => {
@@ -117,16 +119,18 @@ describe("ContentSetRow Dev-Mode download-date readout (#1298)", () => {
   it("renders 'null' when downloaded_at is missing (old set, no crash)", () => {
     setDevModeEnabled(true);
     renderRow({});
-    expect(screen.getByTestId("content-set-psych-downloaded-at")).toHaveTextContent(
-      "downloaded_at: null",
-    );
+    expect(
+      screen.getByTestId("content-set-psych-downloaded-at"),
+    ).toHaveTextContent("downloaded_at: null");
   });
 
   it("shows downloaded_at per default in the Latest strand (#1273)", () => {
     localStorage.clear();
     setStrang("latest");
     renderRow({ downloaded_at: "2026-06-20T00:00:00.000Z" });
-    expect(screen.getByTestId("content-set-psych-downloaded-at")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("content-set-psych-downloaded-at"),
+    ).toBeInTheDocument();
   });
 });
 
@@ -153,7 +157,9 @@ describe("ContentSetRow long-title containment (#1392)", () => {
     // Without max-w-full, the truncate span's nowrap intrinsic width leaks
     // through .content-set-meta (flex-basis 280px) as the item's rendered
     // size on a wrapped flex line, and the title clips with no ellipsis.
-    const meta = screen.getByTitle(LONG).closest(".content-set-meta") as HTMLElement;
+    const meta = screen
+      .getByTitle(LONG)
+      .closest(".content-set-meta") as HTMLElement;
     expect(meta).not.toBeNull();
     expect(meta.className).toContain("max-w-full");
   });
@@ -170,7 +176,9 @@ describe("ContentSetRow long-title containment (#1392)", () => {
       entry: { id: "pt-br", title: LONG, source: "coach/repo" },
       repoMeta: { "coach/repo": { trust: 1, coach: true } },
     });
-    expect(screen.getByTestId("content-set-pt-br-category").className).toContain("shrink-0");
+    expect(
+      screen.getByTestId("content-set-pt-br-category").className,
+    ).toContain("shrink-0");
   });
 
   it("leaves a short title fully rendered (no regression)", () => {

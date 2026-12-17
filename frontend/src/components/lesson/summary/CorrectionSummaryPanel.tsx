@@ -31,7 +31,10 @@ export interface CorrectionSummaryPanelProps {
 }
 
 /** The run's corrections, or nothing for a clean run. */
-export default function CorrectionSummaryPanel({ summary, t }: CorrectionSummaryPanelProps) {
+export default function CorrectionSummaryPanel({
+  summary,
+  t,
+}: CorrectionSummaryPanelProps) {
   if (summary.total === 0) return null;
   return (
     <section
@@ -42,13 +45,25 @@ export default function CorrectionSummaryPanel({ summary, t }: CorrectionSummary
       <h3 className="text-base font-semibold text-fg-primary">
         {t("lesson.correction.summary_heading", "Your corrections")}
       </h3>
-      <p className="text-sm text-fg-muted" data-testid="correction-summary-first-try">
-        {t("lesson.correction.first_try", "First try: {correct} of {total} correct")
+      <p
+        className="text-sm text-fg-muted"
+        data-testid="correction-summary-first-try"
+      >
+        {t(
+          "lesson.correction.first_try",
+          "First try: {correct} of {total} correct",
+        )
           .replace("{correct}", String(summary.firstTry.correct))
           .replace("{total}", String(summary.firstTry.total))}
       </p>
-      <p className="text-sm font-medium text-fg-primary" data-testid="correction-summary-count">
-        {t("lesson.next_step.error_replay_corrected", "{corrected} of {total} corrected")
+      <p
+        className="text-sm font-medium text-fg-primary"
+        data-testid="correction-summary-count"
+      >
+        {t(
+          "lesson.next_step.error_replay_corrected",
+          "{corrected} of {total} corrected",
+        )
           .replace("{corrected}", String(summary.correctedCount))
           .replace("{total}", String(summary.total))}
       </p>
@@ -61,7 +76,13 @@ export default function CorrectionSummaryPanel({ summary, t }: CorrectionSummary
   );
 }
 
-function CorrectionEntry({ entry, t }: { entry: CorrectionSummaryEntry; t: TFn }) {
+function CorrectionEntry({
+  entry,
+  t,
+}: {
+  entry: CorrectionSummaryEntry;
+  t: TFn;
+}) {
   return (
     <li
       className="flex flex-col gap-1 rounded-lg border border-border bg-card p-3"
@@ -83,14 +104,17 @@ function CorrectionEntry({ entry, t }: { entry: CorrectionSummaryEntry; t: TFn }
         />
       ) : (
         <p className="text-sm text-fg-muted">
-          {t("lesson.summary.breakdown_correct_answer", "Correct answer: {answer}").replace(
-            "{answer}",
-            entry.correctAnswer,
-          )}
+          {t(
+            "lesson.summary.breakdown_correct_answer",
+            "Correct answer: {answer}",
+          ).replace("{answer}", entry.correctAnswer)}
         </p>
       )}
       {entry.explanation && (
-        <p className="text-sm text-fg-secondary" data-testid="correction-summary-explanation">
+        <p
+          className="text-sm text-fg-secondary"
+          data-testid="correction-summary-explanation"
+        >
           {entry.explanation}
         </p>
       )}

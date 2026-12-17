@@ -106,10 +106,12 @@ describe("SaveOfflineLessonModal", () => {
       targetLanguage: "fr",
     });
     expect(
-      (screen.getByTestId("save-lesson-source-lang") as HTMLSelectElement).value,
+      (screen.getByTestId("save-lesson-source-lang") as HTMLSelectElement)
+        .value,
     ).toBe("de");
     expect(
-      (screen.getByTestId("save-lesson-target-lang") as HTMLSelectElement).value,
+      (screen.getByTestId("save-lesson-target-lang") as HTMLSelectElement)
+        .value,
     ).toBe("fr");
   });
 
@@ -122,10 +124,12 @@ describe("SaveOfflineLessonModal", () => {
       language: "en",
     });
     expect(
-      (screen.getByTestId("save-lesson-source-lang") as HTMLSelectElement).value,
+      (screen.getByTestId("save-lesson-source-lang") as HTMLSelectElement)
+        .value,
     ).toBe("de");
     expect(
-      (screen.getByTestId("save-lesson-target-lang") as HTMLSelectElement).value,
+      (screen.getByTestId("save-lesson-target-lang") as HTMLSelectElement)
+        .value,
     ).toBe("fr");
   });
 
@@ -162,7 +166,7 @@ describe("SaveOfflineLessonModal", () => {
     expect(arg.set_id).toBe("analysis-c1");
     expect(arg.origin).toBe("analysis");
     // The splitter may produce 1 or more parts depending on step count.
-    const lessons = arg.lessons as Array<{title: string}>;
+    const lessons = arg.lessons as Array<{ title: string }>;
     expect(lessons.length).toBeGreaterThanOrEqual(1);
     // All part titles start with the base lesson title.
     expect(lessons[0].title).toMatch(/^Spanish travel/);
@@ -255,9 +259,7 @@ describe("SaveOfflineLessonModal", () => {
       target: { value: "de" },
     });
     // The hint is shown...
-    expect(
-      screen.getByTestId("save-lesson-same-language"),
-    ).toBeInTheDocument();
+    expect(screen.getByTestId("save-lesson-same-language")).toBeInTheDocument();
     // ...but the Save button is NOT disabled (the lesson still has
     // enough exercises from the default ANALYSIS fixture).
     const saveBtn = screen.getByTestId("save-lesson-save");

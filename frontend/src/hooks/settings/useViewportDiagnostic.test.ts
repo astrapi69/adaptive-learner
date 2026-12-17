@@ -1,7 +1,7 @@
 /** Tests for the viewport-diagnostics preference hook (#2782). */
 
-import {act, renderHook} from "@testing-library/react";
-import {afterEach, beforeEach, describe, expect, it} from "vitest";
+import { act, renderHook } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import {
   isViewportDiagnosticEnabled,
@@ -22,19 +22,19 @@ describe("useViewportDiagnostic", () => {
 
   it("is off by default", () => {
     expect(isViewportDiagnosticEnabled()).toBe(false);
-    const {result} = renderHook(() => useViewportDiagnostic());
+    const { result } = renderHook(() => useViewportDiagnostic());
     expect(result.current).toBe(false);
   });
 
   it("reads the same flag the ?vvdiag=1 URL path persists", () => {
     localStorage.setItem(STORAGE_KEY, "1");
     expect(isViewportDiagnosticEnabled()).toBe(true);
-    const {result} = renderHook(() => useViewportDiagnostic());
+    const { result } = renderHook(() => useViewportDiagnostic());
     expect(result.current).toBe(true);
   });
 
   it("panel visibility defaults to ON and flips live via its setter (#2785)", () => {
-    const {result} = renderHook(() => useVvPanelVisible());
+    const { result } = renderHook(() => useVvPanelVisible());
     expect(result.current).toBe(true);
     act(() => setVvPanelVisible(false));
     expect(result.current).toBe(false);
@@ -45,7 +45,7 @@ describe("useViewportDiagnostic", () => {
   });
 
   it("fab defaults to OFF at bottom-left and flips live via its setters (#2799)", () => {
-    const {result} = renderHook(() => useVvFab());
+    const { result } = renderHook(() => useVvFab());
     expect(result.current.enabled).toBe(false);
     expect(result.current.position).toBe("bottom-left");
     act(() => setVvFabEnabled(true));
@@ -59,13 +59,16 @@ describe("useViewportDiagnostic", () => {
   });
 
   it("an unknown persisted fab position falls back to bottom-left (#2799)", () => {
-    localStorage.setItem("adaptive-learner.vv_diag_fab_pos", "middle-of-nowhere");
-    const {result} = renderHook(() => useVvFab());
+    localStorage.setItem(
+      "adaptive-learner.vv_diag_fab_pos",
+      "middle-of-nowhere",
+    );
+    const { result } = renderHook(() => useVvFab());
     expect(result.current.position).toBe("bottom-left");
   });
 
   it("setter flips subscribed consumers immediately (no reload)", () => {
-    const {result} = renderHook(() => useViewportDiagnostic());
+    const { result } = renderHook(() => useViewportDiagnostic());
     expect(result.current).toBe(false);
     act(() => setViewportDiagnosticEnabled(true));
     expect(result.current).toBe(true);

@@ -102,11 +102,7 @@ describe("listLessonsDexie honours manifest-declared order without the overlay (
       "11-b.json",
     ]);
     const listing = await listLessonsDexie(SOURCE, SET_ID);
-    expect(listing.lessons).toEqual([
-      "10-a.json",
-      "11-b.json",
-      "100-c.json",
-    ]);
+    expect(listing.lessons).toEqual(["10-a.json", "11-b.json", "100-c.json"]);
   });
 
   it("appends files the manifest doesn't declare, sorted, after the declared ones", async () => {
@@ -143,11 +139,7 @@ sets:
       "11-b.json",
     ]);
     const listing = await listLessonsDexie(SOURCE, SET_ID);
-    expect(listing.lessons).toEqual([
-      "10-a.json",
-      "100-c.json",
-      "11-b.json",
-    ]);
+    expect(listing.lessons).toEqual(["10-a.json", "100-c.json", "11-b.json"]);
   });
 });
 
@@ -195,18 +187,21 @@ describe("getLessonDexie parses like API mode (#3393)", () => {
       { left: "Pathos", right: "Emotion" },
       { left: "Logos", right: "Argument" },
     ]);
-    expect([lesson.target_language, lesson.source_language, lesson.domain]).toEqual([
-      "de",
-      "en",
-      "psychology",
-    ]);
+    expect([
+      lesson.target_language,
+      lesson.source_language,
+      lesson.domain,
+    ]).toEqual(["de", "en", "psychology"]);
   });
 });
 
 describe("Dexie read paths reject with ApiError 404, like ApiStorage (#3443)", () => {
   it.each([
     ["listLessons on an uncached set", () => listLessonsDexie(SOURCE, SET_ID)],
-    ["getLesson on an uncached set", () => getLessonDexie(SOURCE, SET_ID, "10-a.json")],
+    [
+      "getLesson on an uncached set",
+      () => getLessonDexie(SOURCE, SET_ID, "10-a.json"),
+    ],
   ])("%s", async (_label, call) => {
     const rejection = await call().then(
       () => null,
@@ -218,7 +213,11 @@ describe("Dexie read paths reject with ApiError 404, like ApiStorage (#3443)", (
 
   it("getLesson on a cached set without the file", async () => {
     await seedCachedSet(SET_MANIFEST_WITH_ORDER, ["10-a.json"]);
-    const rejection = await getLessonDexie(SOURCE, SET_ID, "99-missing.json").then(
+    const rejection = await getLessonDexie(
+      SOURCE,
+      SET_ID,
+      "99-missing.json",
+    ).then(
       () => null,
       (err: unknown) => err,
     );

@@ -120,7 +120,9 @@ export default function SummarySectionsControl() {
                   checked={enabled}
                   onChange={(e) => toggle(id, e.target.checked)}
                 />
-                <span className="mr-1 shrink-0 text-fg-muted">{index + 1}.</span>
+                <span className="mr-1 shrink-0 text-fg-muted">
+                  {index + 1}.
+                </span>
                 <span className="min-w-0 break-words">
                   {t(label.key, label.fallback)}
                 </span>

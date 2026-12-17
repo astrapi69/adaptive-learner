@@ -8,63 +8,63 @@
  * updates the affected ``expected/*.json`` in the same PR.
  */
 
-import {readFileSync} from "node:fs";
-import {join} from "node:path";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
-import type {ContentLesson} from "../../../storage/types";
-import {splitLesson} from "./lesson-splitter";
+import type { ContentLesson } from "../../../storage/types";
+import { splitLesson } from "./lesson-splitter";
 
 const REPO_ROOT = join(__dirname, "..", "..", "..", "..", "..");
 const FIXTURE_DIR = join(
-    REPO_ROOT,
-    "tests",
-    "fixtures",
-    "lesson-splitter-parity",
+  REPO_ROOT,
+  "tests",
+  "fixtures",
+  "lesson-splitter-parity",
 );
 
 function loadInput(): ContentLesson {
-    return JSON.parse(
-        readFileSync(join(FIXTURE_DIR, "input.json"), "utf-8"),
-    ) as ContentLesson;
+  return JSON.parse(
+    readFileSync(join(FIXTURE_DIR, "input.json"), "utf-8"),
+  ) as ContentLesson;
 }
 
 function loadGolden(name: string): unknown {
-    return JSON.parse(
-        readFileSync(join(FIXTURE_DIR, "expected", `${name}.json`), "utf-8"),
-    );
+  return JSON.parse(
+    readFileSync(join(FIXTURE_DIR, "expected", `${name}.json`), "utf-8"),
+  );
 }
 
 /** Structural summary in the golden format. */
 function summarize(parts: ContentLesson[]) {
-    return parts.map((p) => ({
-        id: p.id,
-        title: p.title,
-        estimated_minutes: p.estimated_minutes,
-        step_ids: p.steps.map((s) => s.id),
-        card_ids: p.cards.map((c) => c.id),
-    }));
+  return parts.map((p) => ({
+    id: p.id,
+    title: p.title,
+    estimated_minutes: p.estimated_minutes,
+    step_ids: p.steps.map((s) => s.id),
+    card_ids: p.cards.map((c) => c.id),
+  }));
 }
 
 describe("lesson-splitter goldens", () => {
-    it("split3: 8 steps → 3 parts of ≤3 steps each", () => {
-        const lesson = loadInput();
-        const parts = splitLesson(lesson, {maxStepsPerPart: 3});
-        expect(summarize(parts)).toEqual(loadGolden("split3"));
-    });
+  it("split3: 8 steps → 3 parts of ≤3 steps each", () => {
+    const lesson = loadInput();
+    const parts = splitLesson(lesson, { maxStepsPerPart: 3 });
+    expect(summarize(parts)).toEqual(loadGolden("split3"));
+  });
 
-    it("split4: 8 steps → 2 parts of ≤4 steps each", () => {
-        const lesson = loadInput();
-        const parts = splitLesson(lesson, {maxStepsPerPart: 4});
-        expect(summarize(parts)).toEqual(loadGolden("split4"));
-    });
+  it("split4: 8 steps → 2 parts of ≤4 steps each", () => {
+    const lesson = loadInput();
+    const parts = splitLesson(lesson, { maxStepsPerPart: 4 });
+    expect(summarize(parts)).toEqual(loadGolden("split4"));
+  });
 
-    it("no_split: ≤maxSteps → single part (same lesson)", () => {
-        const lesson = loadInput();
-        const parts = splitLesson(lesson, {maxStepsPerPart: 10});
-        expect(parts).toHaveLength(1);
-        expect(parts[0]).toBe(lesson); // same reference - no copy
-        expect(summarize(parts)).toEqual(loadGolden("no_split"));
-    });
+  it("no_split: ≤maxSteps → single part (same lesson)", () => {
+    const lesson = loadInput();
+    const parts = splitLesson(lesson, { maxStepsPerPart: 10 });
+    expect(parts).toHaveLength(1);
+    expect(parts[0]).toBe(lesson); // same reference - no copy
+    expect(summarize(parts)).toEqual(loadGolden("no_split"));
+  });
 });

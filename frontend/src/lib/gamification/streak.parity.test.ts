@@ -12,42 +12,42 @@
  * for the rationale. Output integers are byte-equal across both.
  */
 
-import {readFileSync} from "node:fs";
-import {join} from "node:path";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
-import {currentStreakDays} from "./streak";
+import { currentStreakDays } from "./streak";
 
 // Walk up: __dirname = frontend/src/lib/gamification
 // repo root = ../../../..
 const REPO_ROOT = join(__dirname, "..", "..", "..", "..");
 const INPUT_PATH = join(
-    REPO_ROOT,
-    "tests",
-    "fixtures",
-    "lesson-xp-parity",
-    "input.json",
+  REPO_ROOT,
+  "tests",
+  "fixtures",
+  "lesson-xp-parity",
+  "input.json",
 );
 
 interface StreakCase {
-    name: string;
-    activity_dates: string[];
-    today: string;
-    expected_streak: number;
+  name: string;
+  activity_dates: string[];
+  today: string;
+  expected_streak: number;
 }
 
 function loadStreakCases(): StreakCase[] {
-    const fixture = JSON.parse(readFileSync(INPUT_PATH, "utf-8"));
-    return fixture.streak_cases;
+  const fixture = JSON.parse(readFileSync(INPUT_PATH, "utf-8"));
+  return fixture.streak_cases;
 }
 
 describe("currentStreakDays cross-language parity", () => {
-    it("matches the Python expected streak for every fixture case", () => {
-        for (const c of loadStreakCases()) {
-            const activity_dates = new Set(c.activity_dates);
-            const actual = currentStreakDays(activity_dates, c.today);
-            expect(actual, `streak case '${c.name}'`).toBe(c.expected_streak);
-        }
-    });
+  it("matches the Python expected streak for every fixture case", () => {
+    for (const c of loadStreakCases()) {
+      const activity_dates = new Set(c.activity_dates);
+      const actual = currentStreakDays(activity_dates, c.today);
+      expect(actual, `streak case '${c.name}'`).toBe(c.expected_streak);
+    }
+  });
 });

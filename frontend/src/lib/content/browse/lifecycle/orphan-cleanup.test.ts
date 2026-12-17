@@ -24,9 +24,24 @@ const progress = [
 
 // Two SRS directions of the same element = one card.
 const cards = [
-  { set_id: "waehrung", lesson_id: "01", exercise_id: "e1", element_key: "geld" },
-  { set_id: "waehrung", lesson_id: "01", exercise_id: "e1", element_key: "geld" },
-  { set_id: "waehrung", lesson_id: "01", exercise_id: "e2", element_key: "wert" },
+  {
+    set_id: "waehrung",
+    lesson_id: "01",
+    exercise_id: "e1",
+    element_key: "geld",
+  },
+  {
+    set_id: "waehrung",
+    lesson_id: "01",
+    exercise_id: "e1",
+    element_key: "geld",
+  },
+  {
+    set_id: "waehrung",
+    lesson_id: "01",
+    exercise_id: "e2",
+    element_key: "wert",
+  },
   { set_id: "psych", lesson_id: "01", exercise_id: "e1", element_key: "bias" },
   { set_id: "shared", lesson_id: "01", exercise_id: "e1", element_key: "x" },
 ];
@@ -107,9 +122,24 @@ describe("planSetDataDeletion - single-set delete cleanup (#1819)", () => {
     { id: "lp-4", source: "user-generated", set_id: "waehrung" },
   ];
   const cards = [
-    { set_id: "waehrung", lesson_id: "01", exercise_id: "e1", element_key: "geld" },
-    { set_id: "waehrung", lesson_id: "01", exercise_id: "e1", element_key: "geld" },
-    { set_id: "other-set", lesson_id: "01", exercise_id: "e1", element_key: "zeit" },
+    {
+      set_id: "waehrung",
+      lesson_id: "01",
+      exercise_id: "e1",
+      element_key: "geld",
+    },
+    {
+      set_id: "waehrung",
+      lesson_id: "01",
+      exercise_id: "e1",
+      element_key: "geld",
+    },
+    {
+      set_id: "other-set",
+      lesson_id: "01",
+      exercise_id: "e1",
+      element_key: "zeit",
+    },
   ];
 
   it("plans exactly the set's progress rows + its cards", () => {
@@ -133,9 +163,13 @@ describe("planSetDataDeletion - single-set delete cleanup (#1819)", () => {
   });
 
   it("returns an empty plan when the set has no learner data", () => {
-    const plan = planSetDataDeletion("jane/repo", "untouched", progress, cards, [
-      { source: "jane/repo", id: "untouched" },
-    ]);
+    const plan = planSetDataDeletion(
+      "jane/repo",
+      "untouched",
+      progress,
+      cards,
+      [{ source: "jane/repo", id: "untouched" }],
+    );
     expect(isEmptyPlan(plan)).toBe(true);
   });
 
@@ -149,15 +183,50 @@ describe("planSetDataDeletion - single-set delete cleanup (#1819)", () => {
 
 describe("planLessonDataDeletion (#2064)", () => {
   const lessonProgress = [
-    { id: "lp-1", source: "user-generated", set_id: "book42", lesson_filename: "01-intro.json" },
-    { id: "lp-2", source: "user-generated", set_id: "book42", lesson_filename: "02-body.json" },
-    { id: "lp-3", source: "jane/repo", set_id: "book42", lesson_filename: "01-intro.json" },
+    {
+      id: "lp-1",
+      source: "user-generated",
+      set_id: "book42",
+      lesson_filename: "01-intro.json",
+    },
+    {
+      id: "lp-2",
+      source: "user-generated",
+      set_id: "book42",
+      lesson_filename: "02-body.json",
+    },
+    {
+      id: "lp-3",
+      source: "jane/repo",
+      set_id: "book42",
+      lesson_filename: "01-intro.json",
+    },
   ];
   const lessonCards = [
-    { set_id: "book42", lesson_id: "01-intro.json", exercise_id: "e1", element_key: "a" },
-    { set_id: "book42", lesson_id: "01-intro.json", exercise_id: "e1", element_key: "a" }, // dir dup
-    { set_id: "book42", lesson_id: "01-intro.json", exercise_id: "e2", element_key: "b" },
-    { set_id: "book42", lesson_id: "02-body.json", exercise_id: "e1", element_key: "c" },
+    {
+      set_id: "book42",
+      lesson_id: "01-intro.json",
+      exercise_id: "e1",
+      element_key: "a",
+    },
+    {
+      set_id: "book42",
+      lesson_id: "01-intro.json",
+      exercise_id: "e1",
+      element_key: "a",
+    }, // dir dup
+    {
+      set_id: "book42",
+      lesson_id: "01-intro.json",
+      exercise_id: "e2",
+      element_key: "b",
+    },
+    {
+      set_id: "book42",
+      lesson_id: "02-body.json",
+      exercise_id: "e1",
+      element_key: "c",
+    },
   ];
 
   it("plans only the target lesson's progress + deduped cards", () => {
@@ -169,7 +238,9 @@ describe("planLessonDataDeletion (#2064)", () => {
       lessonCards,
     );
     expect(plan.lessonProgressIds).toEqual(["lp-1"]);
-    expect(plan.lessonCards).toEqual([{ set_id: "book42", lesson_id: "01-intro.json" }]);
+    expect(plan.lessonCards).toEqual([
+      { set_id: "book42", lesson_id: "01-intro.json" },
+    ]);
     expect(plan.lessonCount).toBe(1);
     expect(plan.cardCount).toBe(2); // e1 (deduped) + e2
     expect(plan.orphanedSetIds).toEqual([]);
@@ -213,16 +284,56 @@ describe("planLessonDataDeletion (#2064)", () => {
 
 describe("planLessonsDataDeletion (bulk, #2065)", () => {
   const lessonProgress = [
-    { id: "lp-1", source: "user-generated", set_id: "book42", lesson_filename: "01-intro.json" },
-    { id: "lp-2", source: "user-generated", set_id: "book42", lesson_filename: "02-body.json" },
-    { id: "lp-3", source: "user-generated", set_id: "book42", lesson_filename: "03-end.json" },
-    { id: "lp-4", source: "jane/repo", set_id: "book42", lesson_filename: "01-intro.json" },
+    {
+      id: "lp-1",
+      source: "user-generated",
+      set_id: "book42",
+      lesson_filename: "01-intro.json",
+    },
+    {
+      id: "lp-2",
+      source: "user-generated",
+      set_id: "book42",
+      lesson_filename: "02-body.json",
+    },
+    {
+      id: "lp-3",
+      source: "user-generated",
+      set_id: "book42",
+      lesson_filename: "03-end.json",
+    },
+    {
+      id: "lp-4",
+      source: "jane/repo",
+      set_id: "book42",
+      lesson_filename: "01-intro.json",
+    },
   ];
   const lessonCards = [
-    { set_id: "book42", lesson_id: "01-intro.json", exercise_id: "e1", element_key: "a" },
-    { set_id: "book42", lesson_id: "01-intro.json", exercise_id: "e1", element_key: "a" }, // dir dup
-    { set_id: "book42", lesson_id: "02-body.json", exercise_id: "e1", element_key: "b" },
-    { set_id: "book42", lesson_id: "03-end.json", exercise_id: "e1", element_key: "c" },
+    {
+      set_id: "book42",
+      lesson_id: "01-intro.json",
+      exercise_id: "e1",
+      element_key: "a",
+    },
+    {
+      set_id: "book42",
+      lesson_id: "01-intro.json",
+      exercise_id: "e1",
+      element_key: "a",
+    }, // dir dup
+    {
+      set_id: "book42",
+      lesson_id: "02-body.json",
+      exercise_id: "e1",
+      element_key: "b",
+    },
+    {
+      set_id: "book42",
+      lesson_id: "03-end.json",
+      exercise_id: "e1",
+      element_key: "c",
+    },
   ];
 
   it("aggregates progress + one lessonCards ref per selected lesson (deduped counts)", () => {
@@ -253,7 +364,9 @@ describe("planLessonsDataDeletion (bulk, #2065)", () => {
     );
     expect(plan.lessonProgressIds).not.toContain("lp-2");
     expect(plan.lessonProgressIds).not.toContain("lp-3");
-    expect(plan.lessonCards).toEqual([{ set_id: "book42", lesson_id: "01-intro.json" }]);
+    expect(plan.lessonCards).toEqual([
+      { set_id: "book42", lesson_id: "01-intro.json" },
+    ]);
   });
 
   it("never plans another source's row for the same set id + filename", () => {
@@ -268,7 +381,13 @@ describe("planLessonsDataDeletion (bulk, #2065)", () => {
   });
 
   it("returns an empty plan for an empty selection", () => {
-    const plan = planLessonsDataDeletion("user-generated", "book42", [], lessonProgress, lessonCards);
+    const plan = planLessonsDataDeletion(
+      "user-generated",
+      "book42",
+      [],
+      lessonProgress,
+      lessonCards,
+    );
     expect(isEmptyPlan(plan)).toBe(true);
     expect(plan.lessonCards).toEqual([]);
   });
@@ -282,7 +401,9 @@ describe("planLessonsDataDeletion (bulk, #2065)", () => {
       lessonCards,
     );
     // 03-end has one card; 99-missing has none and no progress.
-    expect(plan.lessonCards).toEqual([{ set_id: "book42", lesson_id: "03-end.json" }]);
+    expect(plan.lessonCards).toEqual([
+      { set_id: "book42", lesson_id: "03-end.json" },
+    ]);
     expect(plan.lessonProgressIds).toEqual(["lp-3"]);
     expect(plan.cardCount).toBe(1);
   });

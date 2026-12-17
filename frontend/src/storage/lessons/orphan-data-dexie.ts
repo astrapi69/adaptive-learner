@@ -48,7 +48,11 @@ export async function deleteLearningDataDexie(
   const progressIds = [...deletion.lessonProgressIds];
   const setIds = [...deletion.setIds];
   const lessonCards = [...(deletion.lessonCards ?? [])];
-  if (progressIds.length === 0 && setIds.length === 0 && lessonCards.length === 0) {
+  if (
+    progressIds.length === 0 &&
+    setIds.length === 0 &&
+    lessonCards.length === 0
+  ) {
     return { lessonsDeleted: 0, cardsDeleted: 0 };
   }
   const lessonKeys = new Set(

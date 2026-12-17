@@ -103,7 +103,10 @@ describe("filterBackupPayload", () => {
   });
 
   it("drops downloaded content sets (re-downloadable, not user data)", () => {
-    const out = filterBackupPayload(fullPayload(), resolveSelectedTables(["tags"]));
+    const out = filterBackupPayload(
+      fullPayload(),
+      resolveSelectedTables(["tags"]),
+    );
     expect(out.content_sets).toBeUndefined();
     expect(out.stats.content_sets).toBe(0);
   });
@@ -116,7 +119,10 @@ describe("filterBackupPayload", () => {
   });
 
   it("a full selection reproduces every table", () => {
-    const out = filterBackupPayload(fullPayload(), resolveSelectedTables(allCategoryIds()));
+    const out = filterBackupPayload(
+      fullPayload(),
+      resolveSelectedTables(allCategoryIds()),
+    );
     expect(new Set(Object.keys(out.data))).toEqual(KNOWN_TABLES);
   });
 });

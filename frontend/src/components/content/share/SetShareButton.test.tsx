@@ -15,10 +15,16 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("qrcode", () => ({
   default: { toDataURL: () => Promise.resolve("data:image/png;base64,QQ==") },
 }));
-const { notify } = vi.hoisted(() => ({ notify: { success: vi.fn(), error: vi.fn() } }));
+const { notify } = vi.hoisted(() => ({
+  notify: { success: vi.fn(), error: vi.fn() },
+}));
 vi.mock("../../../utils/notify", () => ({ notify }));
-const { findSetInRegistry } = vi.hoisted(() => ({ findSetInRegistry: vi.fn() }));
-vi.mock("../../../lib/content/repos/shared-link/registry-set-lookup", () => ({ findSetInRegistry }));
+const { findSetInRegistry } = vi.hoisted(() => ({
+  findSetInRegistry: vi.fn(),
+}));
+vi.mock("../../../lib/content/repos/shared-link/registry-set-lookup", () => ({
+  findSetInRegistry,
+}));
 
 import SetShareButton from "./SetShareButton";
 import type { ContentSetEntry } from "../../../storage/types";
@@ -59,7 +65,10 @@ describe("SetShareButton (#1572)", () => {
     render(<SetShareButton entry={entry()} />);
     const btn = screen.getByTestId("set-share-coach/lesson-1");
     expect(btn).toBeInTheDocument();
-    expect(btn).toHaveAttribute("aria-label", expect.stringContaining("Coach Deck"));
+    expect(btn).toHaveAttribute(
+      "aria-label",
+      expect.stringContaining("Coach Deck"),
+    );
   });
 
   it("opens the QR modal with the add-repo link for a set outside the registry", async () => {
@@ -71,7 +80,9 @@ describe("SetShareButton (#1572)", () => {
     expect(parsed.searchParams.get("repo")).toBe("coach/deck");
     expect(parsed.searchParams.get("branch")).toBe("dev");
     expect(parsed.searchParams.get("set")).toBe("coach/lesson-1");
-    expect(screen.getByTestId("set-share-modal-note")).toHaveTextContent("PUBLIC repository");
+    expect(screen.getByTestId("set-share-modal-note")).toHaveTextContent(
+      "PUBLIC repository",
+    );
   });
 
   it("opens the QR modal with the short link for a set the registry lists (#3819)", async () => {
@@ -82,12 +93,18 @@ describe("SetShareButton (#1572)", () => {
     });
     render(
       <SetShareButton
-        entry={entry({ source: "astrapi69/alc-ai", branch: "main", id: "ki-einsteiger-from-de" })}
+        entry={entry({
+          source: "astrapi69/alc-ai",
+          branch: "main",
+          id: "ki-einsteiger-from-de",
+        })}
       />,
     );
     fireEvent.click(screen.getByTestId("set-share-ki-einsteiger-from-de"));
     const url = await screen.findByTestId("set-share-modal-url");
-    expect(new URL(url.textContent ?? "").pathname).toMatch(/\/content\/set\/ki-einsteiger-from-de$/);
+    expect(new URL(url.textContent ?? "").pathname).toMatch(
+      /\/content\/set\/ki-einsteiger-from-de$/,
+    );
     expect(findSetInRegistry).toHaveBeenCalledWith("ki-einsteiger-from-de");
     expect(screen.getByTestId("set-share-modal-note")).toHaveTextContent(
       "stays valid as long as the set keeps its id",
@@ -99,11 +116,9 @@ describe("SetShareButton (#1572)", () => {
     fireEvent.click(screen.getByTestId("set-share-coach/lesson-1"));
     const url = await screen.findByTestId("set-share-modal-url");
     expect((url.textContent ?? "").toLowerCase()).not.toContain("token");
-    expect([...new URL(url.textContent ?? "").searchParams.keys()].sort()).toEqual([
-      "branch",
-      "repo",
-      "set",
-    ]);
+    expect(
+      [...new URL(url.textContent ?? "").searchParams.keys()].sort(),
+    ).toEqual(["branch", "repo", "set"]);
   });
 
   it("copies the link and shows the copied feedback", async () => {

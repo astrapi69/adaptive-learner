@@ -57,10 +57,9 @@ export default function AnkiPage() {
       });
       setCards(data);
     } catch (err) {
-      notify.error(
-        t("anki.load_failed", "Could not load cards."),
-        { error: err },
-      );
+      notify.error(t("anki.load_failed", "Could not load cards."), {
+        error: err,
+      });
     } finally {
       setLoading(false);
     }
@@ -158,7 +157,12 @@ export default function AnkiPage() {
   const exportApkg = async () => {
     const accepted = cards.filter((c) => c.accepted);
     if (accepted.length === 0) {
-      notify.warning(t("anki.export_no_accepted", "Accept at least one card before exporting."));
+      notify.warning(
+        t(
+          "anki.export_no_accepted",
+          "Accept at least one card before exporting.",
+        ),
+      );
       return;
     }
     setExporting(true);
@@ -167,7 +171,8 @@ export default function AnkiPage() {
       // user actually exports.
       const { buildApkg } = await import("../../lib/anki/apkg-builder");
       const deckName = filterProject
-        ? (projects.find((p) => p.id === filterProject)?.topic ?? "Adaptive Learner")
+        ? (projects.find((p) => p.id === filterProject)?.topic ??
+          "Adaptive Learner")
         : "Adaptive Learner";
       const result = await buildApkg(
         accepted.map((c) => ({
@@ -179,7 +184,10 @@ export default function AnkiPage() {
         })),
         {
           name: `${deckName} - Adaptive Learner`,
-          description: t("anki.deck_description", "Cards exported from Adaptive Learner."),
+          description: t(
+            "anki.deck_description",
+            "Cards exported from Adaptive Learner.",
+          ),
         },
       );
       // Trigger the browser download.
@@ -223,13 +231,17 @@ export default function AnkiPage() {
 
       <section className="anki-toolbar" data-testid="anki-toolbar">
         <label className="flex flex-col gap-2">
-          <span className="text-[0.95rem] font-medium">{t("anki.filter_project", "Project")}</span>
+          <span className="text-[0.95rem] font-medium">
+            {t("anki.filter_project", "Project")}
+          </span>
           <select
             value={filterProject}
             onChange={(e) => setFilterProject(e.target.value)}
             data-testid="anki-filter-project"
           >
-            <option value="">{t("anki.filter_all_projects", "All projects")}</option>
+            <option value="">
+              {t("anki.filter_all_projects", "All projects")}
+            </option>
             {projects.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.topic}
@@ -238,7 +250,9 @@ export default function AnkiPage() {
           </select>
         </label>
         <label className="flex items-center justify-between gap-2">
-          <span className="text-[0.95rem] font-medium">{t("anki.filter_accepted", "Accepted only")}</span>
+          <span className="text-[0.95rem] font-medium">
+            {t("anki.filter_accepted", "Accepted only")}
+          </span>
           <input
             type="checkbox"
             className="m-0 size-4 flex-none p-0"
@@ -302,7 +316,10 @@ export default function AnkiPage() {
               <li
                 key={card.id}
                 className={
-                  "anki-card " + (card.accepted ? "anki-card--accepted" : "anki-card--suggested")
+                  "anki-card " +
+                  (card.accepted
+                    ? "anki-card--accepted"
+                    : "anki-card--suggested")
                 }
                 data-testid={`anki-card-${card.id}`}
                 data-accepted={card.accepted ? "true" : "false"}
@@ -313,7 +330,9 @@ export default function AnkiPage() {
                 {editing && editDraft ? (
                   <>
                     <label>
-                      <span className="text-[0.95rem] font-medium">{t("anki.front", "Front")}</span>
+                      <span className="text-[0.95rem] font-medium">
+                        {t("anki.front", "Front")}
+                      </span>
                       <textarea
                         value={editDraft.front}
                         onChange={(e) =>
@@ -326,7 +345,9 @@ export default function AnkiPage() {
                       />
                     </label>
                     <label>
-                      <span className="text-[0.95rem] font-medium">{t("anki.back", "Back")}</span>
+                      <span className="text-[0.95rem] font-medium">
+                        {t("anki.back", "Back")}
+                      </span>
                       <textarea
                         value={editDraft.back}
                         onChange={(e) =>
@@ -339,7 +360,9 @@ export default function AnkiPage() {
                       />
                     </label>
                     <label>
-                      <span className="text-[0.95rem] font-medium">{t("anki.card_type", "Type")}</span>
+                      <span className="text-[0.95rem] font-medium">
+                        {t("anki.card_type", "Type")}
+                      </span>
                       <select
                         value={editDraft.card_type}
                         onChange={(e) =>
@@ -358,7 +381,11 @@ export default function AnkiPage() {
                       </select>
                     </label>
                     <div className="anki-card__actions">
-                      <Button type="button" onClick={saveEdit} data-testid={`anki-save-${card.id}`}>
+                      <Button
+                        type="button"
+                        onClick={saveEdit}
+                        data-testid={`anki-save-${card.id}`}
+                      >
                         {t("common.save", "Save")}
                       </Button>
                       <Button
@@ -397,13 +424,25 @@ export default function AnkiPage() {
                           ? t("anki.unaccept", "Unaccept")
                           : t("anki.accept", "Accept")}
                       </Button>
-                      <Button type="button" variant="outline" onClick={() => startEdit(card)}>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => startEdit(card)}
+                      >
                         {t("common.edit", "Edit")}
                       </Button>
-                      <Button type="button" variant="outline" onClick={() => reject(card)}>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => reject(card)}
+                      >
                         {t("anki.reject", "Reject")}
                       </Button>
-                      <Button type="button" variant="destructive" onClick={() => remove(card)}>
+                      <Button
+                        type="button"
+                        variant="destructive"
+                        onClick={() => remove(card)}
+                      >
                         {t("common.delete", "Delete")}
                       </Button>
                     </div>

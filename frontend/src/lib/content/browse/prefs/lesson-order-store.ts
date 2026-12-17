@@ -104,7 +104,11 @@ function normalizeStored(value: unknown): StoredOrder | null {
   if (Array.isArray(value)) {
     return { order: onlyStrings(value), origin: "user" };
   }
-  if (value && typeof value === "object" && Array.isArray((value as { order?: unknown }).order)) {
+  if (
+    value &&
+    typeof value === "object" &&
+    Array.isArray((value as { order?: unknown }).order)
+  ) {
     const record = value as { order: unknown[]; origin?: unknown };
     const origin: OrderOrigin = record.origin === "import" ? "import" : "user";
     return { order: onlyStrings(record.order), origin };
@@ -123,9 +127,12 @@ function read(storage: Storage): Record<string, StoredOrder> {
     const raw = storage.getItem(STORAGE_KEY);
     if (!raw) return {};
     const parsed: unknown = JSON.parse(raw);
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed))
+      return {};
     const out: Record<string, StoredOrder> = {};
-    for (const [key, val] of Object.entries(parsed as Record<string, unknown>)) {
+    for (const [key, val] of Object.entries(
+      parsed as Record<string, unknown>,
+    )) {
       // Drop a corrupt entry rather than the whole map; a bad element inside a
       // valid order is filtered (not blanked) by ``normalizeStored``.
       const record = normalizeStored(val);
@@ -137,7 +144,11 @@ function read(storage: Storage): Record<string, StoredOrder> {
   }
 }
 
-function write(storage: Storage, map: Record<string, StoredOrder>, mirror: boolean): void {
+function write(
+  storage: Storage,
+  map: Record<string, StoredOrder>,
+  mirror: boolean,
+): void {
   try {
     const raw = JSON.stringify(map);
     storage.setItem(STORAGE_KEY, raw);
@@ -166,7 +177,8 @@ export function readLessonOrders(storage?: Storage): Record<string, string[]> {
   const store = resolveStorage(storage);
   if (!store) return {};
   const out: Record<string, string[]> = {};
-  for (const [key, record] of Object.entries(read(store))) out[key] = record.order;
+  for (const [key, record] of Object.entries(read(store)))
+    out[key] = record.order;
   return out;
 }
 
@@ -189,7 +201,12 @@ export function storeLessonOrder(
   filenames: readonly string[],
   storage?: Storage,
 ): void {
-  storeOrderRecord(source, setId, { order: [...filenames], origin: "user" }, storage);
+  storeOrderRecord(
+    source,
+    setId,
+    { order: [...filenames], origin: "user" },
+    storage,
+  );
 }
 
 /**
@@ -211,7 +228,12 @@ export function storeImportLessonOrder(
   if (!store) return;
   const existing = read(store)[orderKey(source, setId)];
   if (existing?.origin === "user") return;
-  storeOrderRecord(source, setId, { order: [...filenames], origin: "import" }, storage);
+  storeOrderRecord(
+    source,
+    setId,
+    { order: [...filenames], origin: "import" },
+    storage,
+  );
 }
 
 /**

@@ -16,11 +16,17 @@ import {
 } from "../../../lib/content/analysis/analysis-to-lesson";
 import { analysisLessonLabels } from "../../../lib/content/analysis/analysis-lesson-labels";
 import { appendExercisesToLesson } from "../../../lib/exercises";
-import {splitLesson} from "../../../lib/content/lesson/lesson-splitter";
-import {CEFR_LEVELS, LANGUAGE_OPTIONS} from "../../../lib/content/language/language-options";
-import {readMaxLessonSize} from "../../../lib/learning/maxLessonSizePref";
+import { splitLesson } from "../../../lib/content/lesson/lesson-splitter";
+import {
+  CEFR_LEVELS,
+  LANGUAGE_OPTIONS,
+} from "../../../lib/content/language/language-options";
+import { readMaxLessonSize } from "../../../lib/learning/maxLessonSizePref";
 import { getStorage } from "../../../storage";
-import type { ContentLessonExercise, ContentSetEntry } from "../../../storage/types";
+import type {
+  ContentLessonExercise,
+  ContentSetEntry,
+} from "../../../storage/types";
 import type { ConversationAnalysisResult } from "../../../types/domain";
 import { notify } from "../../../utils/notify";
 
@@ -131,11 +137,20 @@ export default function SaveOfflineLessonModal({
   // instead of the splitter's language-neutral default ("… — Part N of M").
   // The default stays in place for non-UI callers (and the Python parity
   // goldens); only this user-facing flow opts into the translated title.
-  const formatPartTitle = ({title: base, part}: {title: string; part: number}) =>
+  const formatPartTitle = ({
+    title: base,
+    part,
+  }: {
+    title: string;
+    part: number;
+  }) =>
     t("content.save_lesson.part_title", "{title} - Part {n}")
       .replace("{title}", base)
       .replace("{n}", String(part));
-  const lessonParts = splitLesson(baseLesson, {maxStepsPerPart, partTitle: formatPartTitle});
+  const lessonParts = splitLesson(baseLesson, {
+    maxStepsPerPart,
+    partTitle: formatPartTitle,
+  });
 
   if (!open) return null;
 
@@ -152,9 +167,11 @@ export default function SaveOfflineLessonModal({
       // legacy en/en mistake. The set's ``domain`` keeps storing the origin.
       const contentDomain = sourceLang === targetLang ? "knowledge" : undefined;
       const parts = splitLesson(
-        {...baseLesson, title: finalTitle},
-        {maxStepsPerPart, partTitle: formatPartTitle},
-      ).map((part) => (contentDomain ? {...part, domain: contentDomain} : part));
+        { ...baseLesson, title: finalTitle },
+        { maxStepsPerPart, partTitle: formatPartTitle },
+      ).map((part) =>
+        contentDomain ? { ...part, domain: contentDomain } : part,
+      );
       const entry = await getStorage().contentLoader.saveUserSet({
         set_id: setId,
         title: finalTitle,
@@ -225,7 +242,10 @@ export default function SaveOfflineLessonModal({
         </label>
         <label className="flex flex-col gap-2">
           <span className="text-[0.95rem] font-medium">
-            {t("content.save_lesson.title_native_label", "Title in target language")}
+            {t(
+              "content.save_lesson.title_native_label",
+              "Title in target language",
+            )}
           </span>
           <input
             type="text"
@@ -288,14 +308,9 @@ export default function SaveOfflineLessonModal({
             </select>
           </label>
         </div>
-        <FormHint data-testid="save-lesson-summary">
-          {summaryText}
-        </FormHint>
+        <FormHint data-testid="save-lesson-summary">{summaryText}</FormHint>
         {!shareable && (
-          <FormHint
-            variant="warning"
-            data-testid="save-lesson-not-enough-data"
-          >
+          <FormHint variant="warning" data-testid="save-lesson-not-enough-data">
             {t(
               "content.save_lesson.not_enough_data",
               "Few exercises - at least {min} are recommended for a full language lesson. You can still save it (for example as a theory-only lesson).",
@@ -303,9 +318,7 @@ export default function SaveOfflineLessonModal({
           </FormHint>
         )}
         {sameLanguage && (
-          <FormHint
-            data-testid="save-lesson-same-language"
-          >
+          <FormHint data-testid="save-lesson-same-language">
             {t(
               "content.save_lesson.same_language_hint",
               "Learned and your language are the same - fine for a grammar or native-language lesson. When shared, it lands in the same-language branch of the content tree.",
@@ -313,9 +326,7 @@ export default function SaveOfflineLessonModal({
           </FormHint>
         )}
         {lessonParts.length > 1 && (
-          <FormHint
-            data-testid="save-lesson-split-notice"
-          >
+          <FormHint data-testid="save-lesson-split-notice">
             {t(
               "content.save_lesson.split_notice",
               "This lesson has {steps} steps and will be saved as {parts} parts (max {max} steps each).",

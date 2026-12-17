@@ -92,7 +92,10 @@ function hasSnapshot(entry: ContentSetEntry | null): boolean {
   return entry !== null && readFixSnapshot(entry.source, entry.id) !== null;
 }
 
-export function useAiFix(entry: ContentSetEntry | null, t: Translate): UseAiFix {
+export function useAiFix(
+  entry: ContentSetEntry | null,
+  t: Translate,
+): UseAiFix {
   const [state, setState] = useState<AiFixState>(INITIAL);
   const lessonsRef = useRef<ContentLesson[]>([]);
 
@@ -105,7 +108,9 @@ export function useAiFix(entry: ContentSetEntry | null, t: Translate): UseAiFix 
     (err: unknown) => {
       const detail = errorDetail(err);
       notify.error(
-        t("content.ai_check.fix.failed", "Could not apply the suggestions") + ": " + detail,
+        t("content.ai_check.fix.failed", "Could not apply the suggestions") +
+          ": " +
+          detail,
       );
       setState((prev) => ({
         ...prev,
@@ -148,7 +153,9 @@ export function useAiFix(entry: ContentSetEntry | null, t: Translate): UseAiFix 
 
   const confirm = useCallback(async () => {
     if (!entry || !state.plan) return;
-    const chosen = state.plan.candidates.filter((c) => state.selected.has(c.key));
+    const chosen = state.plan.candidates.filter((c) =>
+      state.selected.has(c.key),
+    );
     if (chosen.length === 0) return;
     setState((prev) => ({ ...prev, phase: "busy", error: null }));
     try {
@@ -161,7 +168,10 @@ export function useAiFix(entry: ContentSetEntry | null, t: Translate): UseAiFix 
       const storage = getStorage();
       await storage.contentLoader.saveUserSet(input);
       writeFixSnapshot(snapshot);
-      await storage.contentLoader.deleteAiValidationCache(entry.source, entry.id);
+      await storage.contentLoader.deleteAiValidationCache(
+        entry.source,
+        entry.id,
+      );
       const cards = new Set(snapshot.changes.map((c) => c.cardId)).size;
       notify.success(
         t(
@@ -192,9 +202,17 @@ export function useAiFix(entry: ContentSetEntry | null, t: Translate): UseAiFix 
       const storage = getStorage();
       await storage.contentLoader.saveUserSet(input);
       clearFixSnapshot(entry.source, entry.id);
-      await storage.contentLoader.deleteAiValidationCache(entry.source, entry.id);
+      await storage.contentLoader.deleteAiValidationCache(
+        entry.source,
+        entry.id,
+      );
       notify.success(t("content.ai_check.fix.undone", "Apply undone."));
-      setState((prev) => ({ ...prev, phase: "undone", restored, canUndo: false }));
+      setState((prev) => ({
+        ...prev,
+        phase: "undone",
+        restored,
+        canUndo: false,
+      }));
     } catch (err) {
       fail(err);
     }

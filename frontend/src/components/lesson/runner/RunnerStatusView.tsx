@@ -52,7 +52,8 @@ import { useDevMode } from "../../../hooks/settings/useDevMode";
 import { useI18n } from "../../../hooks/ui/useI18n";
 import type { RunnerSourceStatus, RunnerTestIdPrefix } from "./types";
 
-export type RunnerStatusKind = "missing" | "loading" | "empty" | "not-cached" | "error";
+export type RunnerStatusKind =
+  "missing" | "loading" | "empty" | "not-cached" | "error";
 
 /**
  * The status screen the shell shows before the step view, or ``null``
@@ -95,7 +96,8 @@ const EN_FALLBACKS: Record<string, string> = {
     "This lesson isn't downloaded yet. Open the content browser and download the set first.",
   "runner.not_cached_body":
     "This set isn't downloaded yet. Open the content browser to download it first.",
-  "lesson.error.missing_params": "No lesson selected. Browse content sets to pick one.",
+  "lesson.error.missing_params":
+    "No lesson selected. Browse content sets to pick one.",
   "runner.error.missing_params": "No content set selected.",
   "lesson.next_step.error_replay": "Retry Errors",
 };
@@ -121,9 +123,18 @@ export default function RunnerStatusView({
 
   if (kind === "missing") {
     return (
-      <main id="main" className={MAIN_CLASS} data-testid={testId("missing-params")}>
+      <main
+        id="main"
+        className={MAIN_CLASS}
+        data-testid={testId("missing-params")}
+      >
         <h1>{pageTitle}</h1>
-        <p>{t(missingParamsKey, EN_FALLBACKS[missingParamsKey] ?? "No content set selected.")}</p>
+        <p>
+          {t(
+            missingParamsKey,
+            EN_FALLBACKS[missingParamsKey] ?? "No content set selected.",
+          )}
+        </p>
         <Button asChild variant="default">
           <Link to={CONTENT_BROWSER_ROUTE}>{openBrowser}</Link>
         </Button>
@@ -146,7 +157,9 @@ export default function RunnerStatusView({
           <h1>{pageTitle}</h1>
         </header>
         <p className="lesson-not-cached-body">
-          {emptyBodyKey === null ? EMPTY_FALLBACK : t(emptyBodyKey, EMPTY_FALLBACK)}
+          {emptyBodyKey === null
+            ? EMPTY_FALLBACK
+            : t(emptyBodyKey, EMPTY_FALLBACK)}
         </p>
         <p>
           <Button
@@ -199,7 +212,9 @@ export default function RunnerStatusView({
   );
   return (
     <main id="main" className={MAIN_CLASS} data-testid={testId("error")}>
-      <p>{devMode ? `${loadFailed}${error ? ` (${error})` : ""}` : invalidData}</p>
+      <p>
+        {devMode ? `${loadFailed}${error ? ` (${error})` : ""}` : invalidData}
+      </p>
       <Button type="button" onClick={() => navigate(CONTENT_BROWSER_ROUTE)}>
         {openBrowser}
       </Button>

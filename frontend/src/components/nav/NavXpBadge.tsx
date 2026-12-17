@@ -134,7 +134,10 @@ export default function NavXpBadge() {
     let cancelled = false;
     void (async () => {
       try {
-        const days = await getStorage().gamification.getStreakHeatmap(userId, 7);
+        const days = await getStorage().gamification.getStreakHeatmap(
+          userId,
+          7,
+        );
         if (!cancelled) setHistory(days.slice(-7));
       } catch {
         if (!cancelled) setHistory([]);

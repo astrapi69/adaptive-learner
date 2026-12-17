@@ -2,14 +2,14 @@ import ReadAloudButton from "../../lesson/tts/ReadAloudButton";
 import InlineMarkdown from "../../../shared/data-display/InlineMarkdown";
 
 interface ExercisePromptRowProps {
-    /** The exercise prompt (rendered as inline markdown). */
-    prompt: string;
-    /** TTS language; when set (and not in code mode) a read-aloud button shows. */
-    ttsLang?: string | null;
-    /** Code-mode exercises suppress the read-aloud button. */
-    codeMode?: boolean;
-    /** Stable test id applied to both the prompt paragraph and the TTS button. */
-    testId: string;
+  /** The exercise prompt (rendered as inline markdown). */
+  prompt: string;
+  /** TTS language; when set (and not in code mode) a read-aloud button shows. */
+  ttsLang?: string | null;
+  /** Code-mode exercises suppress the read-aloud button. */
+  codeMode?: boolean;
+  /** Stable test id applied to both the prompt paragraph and the TTS button. */
+  testId: string;
 }
 
 /**
@@ -25,19 +25,19 @@ interface ExercisePromptRowProps {
  * <ExercisePromptRow prompt={exercise.prompt ?? ""} ttsLang={ttsLang} testId="free-text-prompt" />
  */
 export default function ExercisePromptRow({
-    prompt,
-    ttsLang = null,
-    codeMode = false,
-    testId,
+  prompt,
+  ttsLang = null,
+  codeMode = false,
+  testId,
 }: ExercisePromptRowProps) {
-    return (
-        <div className="exercise-prompt-row">
-            <p className="m-0 flex-auto font-medium" data-testid={testId}>
-                <InlineMarkdown>{prompt}</InlineMarkdown>
-            </p>
-            {ttsLang && !codeMode && (
-                <ReadAloudButton text={prompt} lang={ttsLang} testId={testId} />
-            )}
-        </div>
-    );
+  return (
+    <div className="exercise-prompt-row">
+      <p className="m-0 flex-auto font-medium" data-testid={testId}>
+        <InlineMarkdown>{prompt}</InlineMarkdown>
+      </p>
+      {ttsLang && !codeMode && (
+        <ReadAloudButton text={prompt} lang={ttsLang} testId={testId} />
+      )}
+    </div>
+  );
 }

@@ -19,12 +19,12 @@ export const contentApi = {
       body: {
         lesson_progress_ids: string[];
         set_ids: string[];
-        lesson_cards?: {set_id: string; lesson_id: string}[];
+        lesson_cards?: { set_id: string; lesson_id: string }[];
       },
     ) =>
-      apiCall<{lessons_deleted: number; cards_deleted: number}>(
+      apiCall<{ lessons_deleted: number; cards_deleted: number }>(
         `/users/${encodeURIComponent(userId)}/learning-data/delete`,
-        {method: "POST", body},
+        { method: "POST", body },
       ),
   },
 
@@ -58,7 +58,10 @@ export const contentApi = {
     },
     /** POST /api/users/{user_id}/lesson-progress. ``keepalive`` so the
      *  pause on unload and the pagehide flush are not cancelled (#3364). */
-    upsert: (userId: string, body: import("../storage/types").LessonProgressUpsertBody) =>
+    upsert: (
+      userId: string,
+      body: import("../storage/types").LessonProgressUpsertBody,
+    ) =>
       apiCall<import("../storage/types").LessonProgress>(
         `/users/${encodeURIComponent(userId)}/lesson-progress`,
         { method: "POST", body, keepalive: true },
@@ -153,7 +156,10 @@ export const contentApi = {
       return apiCall<import("../storage/types").ElementError[]>(path);
     },
     /** POST /api/users/{user_id}/element-errors */
-    recordBulk: (userId: string, attempts: readonly import("../storage/types").ElementAttempt[]) =>
+    recordBulk: (
+      userId: string,
+      attempts: readonly import("../storage/types").ElementAttempt[],
+    ) =>
       apiCall<import("../storage/types").ElementError[]>(
         `/users/${encodeURIComponent(userId)}/element-errors`,
         { method: "POST", body: { attempts } },
@@ -197,7 +203,11 @@ export const contentApi = {
       ),
     /** POST /api/users/{user_id}/element-errors/archive-retired
      *  (#2188 retired_ids archival) */
-    archiveRetired: (userId: string, setId: string, retiredIds: readonly string[]) =>
+    archiveRetired: (
+      userId: string,
+      setId: string,
+      retiredIds: readonly string[],
+    ) =>
       apiCall<{ archived: number }>(
         `/users/${encodeURIComponent(userId)}/element-errors/archive-retired`,
         { method: "POST", body: { set_id: setId, retired_ids: retiredIds } },
@@ -216,7 +226,11 @@ export const contentApi = {
     /** GET /api/users/{user_id}/element-errors/review-queue */
     reviewQueue: (
       userId: string,
-      opts: { setId?: string; limit?: number; includeNeverWrong?: boolean } = {},
+      opts: {
+        setId?: string;
+        limit?: number;
+        includeNeverWrong?: boolean;
+      } = {},
     ) => {
       const params = new URLSearchParams();
       if (opts.setId !== undefined) params.set("set_id", opts.setId);
@@ -234,7 +248,10 @@ export const contentApi = {
   // --- Missions plugin (EXP-010 / Phase 56) ---------------------------
 
   missions: {
-    getDaily: (userId: string, opts: import("../storage/types").MissionDailyOptions = {}) => {
+    getDaily: (
+      userId: string,
+      opts: import("../storage/types").MissionDailyOptions = {},
+    ) => {
       const params = new URLSearchParams();
       if (opts.count !== undefined) params.set("count", String(opts.count));
       if (opts.difficultyMix !== undefined) {
@@ -263,7 +280,10 @@ export const contentApi = {
           query: { today: opts.todayIso },
         },
       ),
-    regenerate: (userId: string, opts: import("../storage/types").MissionDailyOptions = {}) => {
+    regenerate: (
+      userId: string,
+      opts: import("../storage/types").MissionDailyOptions = {},
+    ) => {
       const params = new URLSearchParams();
       if (opts.count !== undefined) params.set("count", String(opts.count));
       if (opts.difficultyMix !== undefined) {
@@ -285,7 +305,9 @@ export const contentApi = {
   contentLoader: {
     /** GET /api/plugins/content-loader/sets */
     listSets: () =>
-      apiCall<import("../storage/types").ContentSetsList>("/plugins/content-loader/sets"),
+      apiCall<import("../storage/types").ContentSetsList>(
+        "/plugins/content-loader/sets",
+      ),
     /** POST /api/plugins/content-loader/sets/{src}/{id}/download */
     downloadSet: (source: string, setId: string) => {
       const slug = source.replace(/\//g, "--");
@@ -314,18 +336,27 @@ export const contentApi = {
      *  Blob, OR ``null`` on 404 so the caller can fall back
      *  to a placeholder. The endpoint is added in Phase 54F;
      *  ApiStorage.contentLoader.getAsset delegates here. */
-    getAsset: async (source: string, setId: string, assetPath: string): Promise<Blob | null> => {
+    getAsset: async (
+      source: string,
+      setId: string,
+      assetPath: string,
+    ): Promise<Blob | null> => {
       const slug = source.replace(/\//g, "--");
       // assetPath contains forward slashes (e.g. "img/x.png")
       // and we want them preserved in the URL — encode each
       // segment individually so a literal "/" stays as "/".
-      const encodedAssetPath = assetPath.split("/").map(encodeURIComponent).join("/");
+      const encodedAssetPath = assetPath
+        .split("/")
+        .map(encodeURIComponent)
+        .join("/");
       const url = `/api/plugins/content-loader/sets/${encodeURIComponent(slug)}/${encodeURIComponent(setId)}/assets/${encodedAssetPath}`;
       try {
         const response = await fetch(url);
         if (response.status === 404) return null;
         if (!response.ok) {
-          throw new Error(`Asset fetch failed: ${response.status} ${response.statusText}`);
+          throw new Error(
+            `Asset fetch failed: ${response.status} ${response.statusText}`,
+          );
         }
         return await response.blob();
       } catch (err) {
@@ -360,12 +391,11 @@ export const contentApi = {
      *  Opt-in AI content review; the backend resolves the AI key
      *  server-side and returns the structured result. */
     aiValidate: (input: import("../storage/types").AiValidateInput) =>
-      apiCall<import("../lib/content/validation/content-validation-types").AiValidationResult>(
-        "/content/validate-lesson",
-        {
-          method: "POST",
-          body: input,
-        },
-      ),
+      apiCall<
+        import("../lib/content/validation/content-validation-types").AiValidationResult
+      >("/content/validate-lesson", {
+        method: "POST",
+        body: input,
+      }),
   },
 };

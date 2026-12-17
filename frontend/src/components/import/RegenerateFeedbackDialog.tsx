@@ -22,11 +22,7 @@ type Translate = (key: string, fallback?: string) => string;
 
 /** The structured regeneration reasons. */
 export type RegenerateReason =
-  | "too_easy"
-  | "too_hard"
-  | "wrong_language"
-  | "more_variety"
-  | "none";
+  "too_easy" | "too_hard" | "wrong_language" | "more_variety" | "none";
 
 /** The user's regeneration choice. */
 export interface RegenerateFeedback {
@@ -94,7 +90,10 @@ function reasonLabel(reason: RegenerateReason, t: Translate): string {
     case "too_hard":
       return t("content.ai_exercises.feedback.too_hard", "Too hard");
     case "wrong_language":
-      return t("content.ai_exercises.feedback.wrong_language", "Wrong language");
+      return t(
+        "content.ai_exercises.feedback.wrong_language",
+        "Wrong language",
+      );
     case "more_variety":
       return t("content.ai_exercises.feedback.more_variety", "More variety");
     case "none":
@@ -129,7 +128,10 @@ export default function RegenerateFeedbackDialog({
         </ModalTitle>
         <div className="flex flex-col gap-2">
           {REASONS.map((r) => (
-            <label key={r} className="flex items-center gap-2 text-sm text-fg-primary">
+            <label
+              key={r}
+              className="flex items-center gap-2 text-sm text-fg-primary"
+            >
               <input
                 type="radio"
                 name="regenerate-reason"
@@ -162,14 +164,20 @@ export default function RegenerateFeedbackDialog({
         )}
         <label className="mt-2 flex flex-col gap-2">
           <span className="text-[0.95rem] font-medium">
-            {t("content.ai_exercises.feedback.freetext_label", "Anything else? (optional)")}
+            {t(
+              "content.ai_exercises.feedback.freetext_label",
+              "Anything else? (optional)",
+            )}
           </span>
           <textarea
             data-testid="regenerate-freetext"
             value={freeText}
             onChange={(e) => setFreeText(e.target.value)}
             rows={2}
-            placeholder={t("content.ai_exercises.feedback.freetext_placeholder", "Your feedback…")}
+            placeholder={t(
+              "content.ai_exercises.feedback.freetext_placeholder",
+              "Your feedback…",
+            )}
           />
         </label>
         <div className="mt-4 flex justify-end gap-3 max-[769px]:flex-col max-[769px]:items-stretch max-[769px]:gap-2">

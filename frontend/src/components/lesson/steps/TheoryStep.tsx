@@ -74,7 +74,9 @@ function TheoryReadAloud({ body, stepId, ttsLang, tts }: TheoryReadAloudProps) {
         data-speaking={isReading ? "true" : "false"}
         aria-label={readLabel}
         onClick={() =>
-          isReading ? tts.stop() : tts.speak(speechText, { lang: ttsLang, id: utteranceId })
+          isReading
+            ? tts.stop()
+            : tts.speak(speechText, { lang: ttsLang, id: utteranceId })
         }
       >
         <span className="read-aloud-button__icon" aria-hidden="true">
@@ -106,7 +108,14 @@ export default function TheoryStep({
       exampleUrl={exampleUrl}
       exampleLabel={exampleLabel}
       examples={examples}
-      leading={<TheoryReadAloud body={body} stepId={stepId} ttsLang={ttsLang} tts={tts} />}
+      leading={
+        <TheoryReadAloud
+          body={body}
+          stepId={stepId}
+          ttsLang={ttsLang}
+          tts={tts}
+        />
+      }
       trailing={
         // #1321 - deepen this theory block via the existing BYOK AI path.
         // Self-gating: only shown with an AI key, discreet hint otherwise.

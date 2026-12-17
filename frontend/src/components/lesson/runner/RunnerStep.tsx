@@ -48,13 +48,20 @@ import StepExamples from "../steps/StepExamples";
 import TheoryBody from "../steps/TheoryBody";
 import ReviewedFallbackPanel from "../summary/ReviewedFallbackPanel";
 import { stampHintUsage } from "../../../lib/hints/hint-usage";
-import type { ContentLessonStep, LessonStepResultStored, RawAnswer } from "../../../storage/types";
+import type {
+  ContentLessonStep,
+  LessonStepResultStored,
+  RawAnswer,
+} from "../../../storage/types";
 import type { RunnerSource, RunnerTestIdPrefix } from "./types";
 
 export interface RunnerStepProps {
   testIdPrefix: RunnerTestIdPrefix;
   step: ContentLessonStep;
-  source: Pick<RunnerSource, "setId" | "lessonId" | "cards" | "recordStepAttempts">;
+  source: Pick<
+    RunnerSource,
+    "setId" | "lessonId" | "cards" | "recordStepAttempts"
+  >;
   exerciseRef: Ref<ExerciseHandle>;
   enteredReviewed: boolean;
   reviewedRaw: RawAnswer | null;
@@ -76,7 +83,10 @@ function isTheoryStep(step: ContentLessonStep): boolean {
   return step.type === "theory";
 }
 
-type RunnerExerciseProps = Omit<RunnerStepProps, "testIdPrefix" | "hidden" | "stream">;
+type RunnerExerciseProps = Omit<
+  RunnerStepProps,
+  "testIdPrefix" | "hidden" | "stream"
+>;
 
 /**
  * The exercise branch: the controlled dispatcher, or the fallback panel for
@@ -106,7 +116,10 @@ function RunnerExercise({
     <>
       {/* #3926 — the inline worked examples come BEFORE the answer
                 controls, as on the lesson page (LessonStepView, #1326). */}
-      <StepExamples examples={step.exercise?.examples ?? []} context="exercise" />
+      <StepExamples
+        examples={step.exercise?.examples ?? []}
+        context="exercise"
+      />
       <AutoAdvanceSuppressedProvider suppressed={enteredReviewed}>
         <ExerciseDispatcher
           ref={exerciseRef}
@@ -136,7 +149,9 @@ export default function RunnerStep({
     <article
       className="lesson-step"
       hidden={hidden}
-      data-testid={stream ? `${testIdPrefix}-step` : `${testIdPrefix}-step-${step.id}`}
+      data-testid={
+        stream ? `${testIdPrefix}-step` : `${testIdPrefix}-step-${step.id}`
+      }
       data-step-type={step.type}
     >
       {step.title && <h2 className="wrap-anywhere">{step.title}</h2>}

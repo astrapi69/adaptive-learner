@@ -105,7 +105,10 @@ describe("lesson-order-store - read overlay (applyStoredLessonOrder)", () => {
   it("drops a stored filename that is no longer present (self-healing)", () => {
     storeLessonOrder(SRC, SET, ["a.json", "gone.json", "b.json"]);
     const natural = ["a.json", "b.json"];
-    expect(applyStoredLessonOrder(natural, SRC, SET)).toEqual(["a.json", "b.json"]);
+    expect(applyStoredLessonOrder(natural, SRC, SET)).toEqual([
+      "a.json",
+      "b.json",
+    ]);
   });
 });
 
@@ -130,7 +133,13 @@ describe("lesson-order-store - move (immediately persistent)", () => {
   });
 
   it("is a no-op moving the last lesson down (edge, nothing persisted)", () => {
-    const next = moveLessonOrder(SRC, SET, BOOK_ORDER, "kapitel-7.json", "down");
+    const next = moveLessonOrder(
+      SRC,
+      SET,
+      BOOK_ORDER,
+      "kapitel-7.json",
+      "down",
+    );
     expect(next).toEqual(BOOK_ORDER);
     expect(getLessonOrder(SRC, SET)).toBeNull();
   });
@@ -192,7 +201,10 @@ describe("lesson-order-store - corruption tolerance", () => {
   it("drops non-array values on read", () => {
     localStorage.setItem(
       KEY,
-      JSON.stringify({ [`${SRC}::${SET}`]: "nope", [`${SRC}::ok`]: ["a.json"] }),
+      JSON.stringify({
+        [`${SRC}::${SET}`]: "nope",
+        [`${SRC}::ok`]: ["a.json"],
+      }),
     );
     expect(readLessonOrders()).toEqual({ [`${SRC}::ok`]: ["a.json"] });
   });
@@ -238,7 +250,13 @@ describe("storeImportLessonOrder - source order prepopulation (#2173)", () => {
 describe("storeImportLessonOrder - the user's arrangement wins (#2173 Teil 3)", () => {
   it("does NOT overwrite an order the user set via a move", () => {
     // The user reordered the set by hand.
-    const userOrder = moveLessonOrder(SRC, SET, BOOK_ORDER, "kapitel-7.json", "up");
+    const userOrder = moveLessonOrder(
+      SRC,
+      SET,
+      BOOK_ORDER,
+      "kapitel-7.json",
+      "up",
+    );
     // A re-import / content update must not clobber that work.
     storeImportLessonOrder(SRC, SET, BOOK_ORDER);
     expect(getLessonOrder(SRC, SET)).toEqual(userOrder);
@@ -262,7 +280,13 @@ describe("storeImportLessonOrder - the user's arrangement wins (#2173 Teil 3)", 
 
   it("Case 1: user moved + source adds new lessons -> new lessons land at the end, user order preserved", () => {
     // User arranged the set.
-    const userOrder = moveLessonOrder(SRC, SET, BOOK_ORDER, "kapitel-5.json", "up");
+    const userOrder = moveLessonOrder(
+      SRC,
+      SET,
+      BOOK_ORDER,
+      "kapitel-5.json",
+      "up",
+    );
     // Re-import brings two NEW lessons; the import write is a no-op (user-origin).
     const withNew = [...BOOK_ORDER, "kapitel-6.json", "anhang.json"];
     storeImportLessonOrder(SRC, SET, withNew);
@@ -270,11 +294,20 @@ describe("storeImportLessonOrder - the user's arrangement wins (#2173 Teil 3)", 
     // The user's arrangement is intact...
     expect(displayed.slice(0, userOrder.length)).toEqual(userOrder);
     // ...and the new lessons are appended at the end, visible, not interspersed.
-    expect(displayed.slice(userOrder.length)).toEqual(["kapitel-6.json", "anhang.json"]);
+    expect(displayed.slice(userOrder.length)).toEqual([
+      "kapitel-6.json",
+      "anhang.json",
+    ]);
   });
 
   it("Case 2: user moved + source removes a lesson -> the remaining order is preserved", () => {
-    const userOrder = moveLessonOrder(SRC, SET, BOOK_ORDER, "kapitel-7.json", "up");
+    const userOrder = moveLessonOrder(
+      SRC,
+      SET,
+      BOOK_ORDER,
+      "kapitel-7.json",
+      "up",
+    );
     // Re-import without "epilog.json"; the import write is a no-op (user-origin).
     const withoutEpilog = BOOK_ORDER.filter((f) => f !== "epilog.json");
     storeImportLessonOrder(SRC, SET, withoutEpilog);
@@ -289,7 +322,9 @@ describe("lesson-order-store - backup portability (Export -> wipe -> Import)", (
     // Regression pin: the store key must never drift into the backup
     // exclusion list, or the lesson order would silently stop surviving a
     // restore / device migration.
-    expect(isExcludedLocalStorageKey("adaptive-learner.lesson-order")).toBe(false);
+    expect(isExcludedLocalStorageKey("adaptive-learner.lesson-order")).toBe(
+      false,
+    );
   });
 
   it("a saved order survives a storage wipe via the .alb localStorage snapshot", () => {
@@ -315,9 +350,17 @@ describe("applyStoredLessonOrderToList (#2212) - the listLessons seam", () => {
   };
 
   it("orders the listing by the stored order, preserving the other fields", () => {
-    storeLessonOrder(SRC, SET, ["kapitel-1.json", "kapitel-2.json", "epilog.json"]);
+    storeLessonOrder(SRC, SET, [
+      "kapitel-1.json",
+      "kapitel-2.json",
+      "epilog.json",
+    ]);
     const out = applyStoredLessonOrderToList(NATURAL);
-    expect(out.lessons).toEqual(["kapitel-1.json", "kapitel-2.json", "epilog.json"]);
+    expect(out.lessons).toEqual([
+      "kapitel-1.json",
+      "kapitel-2.json",
+      "epilog.json",
+    ]);
     expect(out.set_id).toBe(SET);
     expect(out.source).toBe(SRC);
     expect(out.version).toBe("1.0.0");
@@ -328,7 +371,11 @@ describe("applyStoredLessonOrderToList (#2212) - the listLessons seam", () => {
   });
 
   it("scopes by source::set-id (a stored order for another set does not leak)", () => {
-    storeLessonOrder("other", SET, ["kapitel-2.json", "epilog.json", "kapitel-1.json"]);
+    storeLessonOrder("other", SET, [
+      "kapitel-2.json",
+      "epilog.json",
+      "kapitel-1.json",
+    ]);
     expect(applyStoredLessonOrderToList(NATURAL)).toBe(NATURAL);
   });
 });

@@ -20,12 +20,12 @@
  * ``backend/app/schemas.LearningMethod``.
  */
 export const LEARNING_METHODS = [
-    "deductive",
-    "inductive",
-    "error_based",
-    "dialogic",
-    "contextual",
-    "ai_adaptive",
+  "deductive",
+  "inductive",
+  "error_based",
+  "dialogic",
+  "contextual",
+  "ai_adaptive",
 ] as const;
 
 export type LearningMethod = (typeof LEARNING_METHODS)[number];
@@ -38,7 +38,7 @@ export type LearningMethod = (typeof LEARNING_METHODS)[number];
  * narrowed type.
  */
 export function isLearningMethod(value: string): value is LearningMethod {
-    return (LEARNING_METHODS as readonly string[]).includes(value);
+  return (LEARNING_METHODS as readonly string[]).includes(value);
 }
 
 /**
@@ -47,12 +47,12 @@ export function isLearningMethod(value: string): value is LearningMethod {
  * dashboard tile reads the same hex.
  */
 export const METHOD_COLORS: Record<LearningMethod, string> = {
-    deductive: "#3B82F6", // Blue
-    inductive: "#8B5CF6", // Violet
-    error_based: "#EF4444", // Red
-    dialogic: "#10B981", // Green
-    contextual: "#F59E0B", // Amber
-    ai_adaptive: "#6366F1", // Indigo
+  deductive: "#3B82F6", // Blue
+  inductive: "#8B5CF6", // Violet
+  error_based: "#EF4444", // Red
+  dialogic: "#10B981", // Green
+  contextual: "#F59E0B", // Amber
+  ai_adaptive: "#6366F1", // Indigo
 };
 
 // --- 7-step learning cycle ---------------------------------------------
@@ -64,13 +64,13 @@ export const METHOD_COLORS: Record<LearningMethod, string> = {
  * these keys for rendering.
  */
 export const CYCLE_STEPS = [
-    "input",
-    "attempt",
-    "error",
-    "feedback",
-    "adapt",
-    "repeat",
-    "integrate",
+  "input",
+  "attempt",
+  "error",
+  "feedback",
+  "adapt",
+  "repeat",
+  "integrate",
 ] as const;
 
 export type CycleStep = (typeof CYCLE_STEPS)[number];
@@ -83,10 +83,10 @@ export type CycleStep = (typeof CYCLE_STEPS)[number];
  * immediately.
  */
 export function cycleStepForIndex(index: number): CycleStep {
-    if (index < 1 || index > CYCLE_STEPS.length) {
-        throw new Error(`cycleStepForIndex: out of range (${index})`);
-    }
-    return CYCLE_STEPS[index - 1];
+  if (index < 1 || index > CYCLE_STEPS.length) {
+    throw new Error(`cycleStepForIndex: out of range (${index})`);
+  }
+  return CYCLE_STEPS[index - 1];
 }
 
 // --- AI providers --------------------------------------------------------
@@ -105,7 +105,12 @@ export function cycleStepForIndex(index: number): CycleStep {
  * ``constants.test.ts`` so a "looks alphabetical, let me tidy it"
  * refactor fails loudly.
  */
-export const AI_PROVIDERS = ["anthropic", "openai", "gemini", "perplexity"] as const;
+export const AI_PROVIDERS = [
+  "anthropic",
+  "openai",
+  "gemini",
+  "perplexity",
+] as const;
 
 export type AIProvider = (typeof AI_PROVIDERS)[number];
 
@@ -119,15 +124,15 @@ export type AIProvider = (typeof AI_PROVIDERS)[number];
  * ``ai_orchestration.DEFAULT_MODELS`` on the backend.
  */
 export const MODEL_SUGGESTIONS: Record<AIProvider, readonly string[]> = {
-    anthropic: [
-        "claude-3-5-haiku-latest",
-        "claude-3-5-sonnet-latest",
-        "claude-sonnet-4-20250514",
-        "claude-haiku-4-5-20251001",
-    ],
-    openai: ["gpt-4o-mini", "gpt-4o", "gpt-4-turbo"],
-    gemini: ["gemini-2.0-flash", "gemini-2.5-pro", "gemini-1.5-pro"],
-    perplexity: ["sonar", "sonar-pro", "sonar-reasoning"],
+  anthropic: [
+    "claude-3-5-haiku-latest",
+    "claude-3-5-sonnet-latest",
+    "claude-sonnet-4-20250514",
+    "claude-haiku-4-5-20251001",
+  ],
+  openai: ["gpt-4o-mini", "gpt-4o", "gpt-4-turbo"],
+  gemini: ["gemini-2.0-flash", "gemini-2.5-pro", "gemini-1.5-pro"],
+  perplexity: ["sonar", "sonar-pro", "sonar-reasoning"],
 };
 
 // --- Session enums -------------------------------------------------------
@@ -148,4 +153,4 @@ export type MessageRole = (typeof MESSAGE_ROLES)[number];
  * doesn't re-derive the URL.
  */
 export const API_BASE: string =
-    (import.meta.env.VITE_API_BASE as string | undefined) ?? "/api";
+  (import.meta.env.VITE_API_BASE as string | undefined) ?? "/api";

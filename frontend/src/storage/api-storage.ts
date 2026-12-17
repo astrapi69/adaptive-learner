@@ -29,7 +29,8 @@ import type {
  *  GitHub, and the lesson runners read many lessons in a row. */
 const SET_CONTEXT_TTL_MS = 60_000;
 
-let setContextCache: { at: number; sets: Promise<ContentSetEntry[]> } | null = null;
+let setContextCache: { at: number; sets: Promise<ContentSetEntry[]> } | null =
+  null;
 
 /** Remember a listing as the lesson context; a failed one leaves none. */
 function rememberSetListing(listing: Promise<ContentSetsList>): void {
@@ -49,7 +50,10 @@ async function setContextFor(
   source: string,
   setId: string,
 ): Promise<ContentSetEntry | undefined> {
-  if (!setContextCache || Date.now() - setContextCache.at > SET_CONTEXT_TTL_MS) {
+  if (
+    !setContextCache ||
+    Date.now() - setContextCache.at > SET_CONTEXT_TTL_MS
+  ) {
     rememberSetListing(api.contentLoader.listSets());
   }
   const sets = await setContextCache!.sets;
@@ -222,7 +226,8 @@ export const apiStorage: IStorageService = {
 
   backup: {
     export: (userId) => api.backup.export(userId),
-    import: (userId, payload, options) => api.backup.import(userId, payload, options),
+    import: (userId, payload, options) =>
+      api.backup.import(userId, payload, options),
     stats: (userId) => api.backup.stats(userId),
   },
 
@@ -267,7 +272,8 @@ export const apiStorage: IStorageService = {
     awardImport: (userId) => api.gamification.awardImport(userId),
     spendXp: (userId, amount, reason) =>
       api.gamification.spendXp(userId, amount, reason),
-    purchaseItem: (userId, input) => api.gamification.purchaseItem(userId, input),
+    purchaseItem: (userId, input) =>
+      api.gamification.purchaseItem(userId, input),
     listPurchases: (userId) => api.gamification.listPurchases(userId),
     listBadges: (userId) => api.gamification.listBadges(userId),
     evaluateBadges: (userId) => api.gamification.evaluateBadges(userId),
@@ -355,10 +361,7 @@ export const apiStorage: IStorageService = {
         try {
           await api.gamification.evaluateBadges(userId);
         } catch (err) {
-          console.warn(
-            "gamification (lesson-complete badge eval) failed",
-            err,
-          );
+          console.warn("gamification (lesson-complete badge eval) failed", err);
         }
       }
       return updated;
@@ -369,7 +372,13 @@ export const apiStorage: IStorageService = {
 
   speechRecordings: {
     get: (userId, source, setId, lessonFilename, exerciseId) =>
-      api.speechRecordings.get(userId, source, setId, lessonFilename, exerciseId),
+      api.speechRecordings.get(
+        userId,
+        source,
+        setId,
+        lessonFilename,
+        exerciseId,
+      ),
     save: async (userId, body) => {
       try {
         return await api.speechRecordings.save(userId, body);
@@ -388,7 +397,13 @@ export const apiStorage: IStorageService = {
       }
     },
     delete: (userId, source, setId, lessonFilename, exerciseId) =>
-      api.speechRecordings.delete(userId, source, setId, lessonFilename, exerciseId),
+      api.speechRecordings.delete(
+        userId,
+        source,
+        setId,
+        lessonFilename,
+        exerciseId,
+      ),
     // #2841 — API mode has no comparable browser-storage-quota risk (a
     // real SQLite DB on the user's own machine, not an IndexedDB cap),
     // so no cap/eviction exists here and nothing is ever "evicted".
@@ -401,7 +416,8 @@ export const apiStorage: IStorageService = {
     list: (userId, opts) => api.elementErrors.list(userId, opts),
     recordBulk: (userId, attempts) =>
       api.elementErrors.recordBulk(userId, attempts),
-    startRun: (userId, setId, opts) => api.elementErrors.startRun(userId, setId, opts),
+    startRun: (userId, setId, opts) =>
+      api.elementErrors.startRun(userId, setId, opts),
     listRuns: (userId, setId) => api.elementErrors.listRuns(userId, setId),
     reviewQueue: (userId, opts) => api.elementErrors.reviewQueue(userId, opts),
     remapKeys: (userId, remaps) => api.elementErrors.remap(userId, remaps),
@@ -441,7 +457,11 @@ export const apiStorage: IStorageService = {
       };
     },
     getOrCreateDaily: async (userId, templateIds, opts) => {
-      const wire = await api.missions.getOrCreateDaily(userId, templateIds, opts);
+      const wire = await api.missions.getOrCreateDaily(
+        userId,
+        templateIds,
+        opts,
+      );
       return {
         missions: wire.missions,
         newlyCompleted: wire.newly_completed,

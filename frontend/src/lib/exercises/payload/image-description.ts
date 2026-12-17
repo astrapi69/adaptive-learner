@@ -20,37 +20,37 @@
  * and grades with the shared ``isFreeTextCorrect`` matcher.
  */
 
-import type {ContentLessonExercise} from "../../../storage/types";
-import {isRemoteImageUrl} from "../../media/remote-image";
+import type { ContentLessonExercise } from "../../../storage/types";
+import { isRemoteImageUrl } from "../../media/remote-image";
 
 /** The adopted extension type; declared as ``ext:al-image-description@<major>``. */
 export const IMAGE_DESCRIPTION_EXT_TYPE = "ext:al-image-description";
 
 /** The ``ext_payload`` shape ``ext:al-image-description`` expects. */
 export interface ImageDescriptionPayload {
-    /** Embedded ``data:image/…;base64,…`` URI (preferred, offline) or a
-     *  relative ``assets/`` path (resolved by ``useAsset``). */
-    image: string;
-    /** Accepted answers (tolerant free-text match; ``accept[0]`` is the
-     *  canonical answer surfaced after a wrong attempt). */
-    accept: string[];
+  /** Embedded ``data:image/…;base64,…`` URI (preferred, offline) or a
+   *  relative ``assets/`` path (resolved by ``useAsset``). */
+  image: string;
+  /** Accepted answers (tolerant free-text match; ``accept[0]`` is the
+   *  canonical answer surfaced after a wrong attempt). */
+  accept: string[];
 }
 
 /** Read the payload, or null when it is not shaped right (``image`` string +
  *  ``accept`` string array). */
 export function asImageDescriptionPayload(
-    exercise: ContentLessonExercise,
+  exercise: ContentLessonExercise,
 ): ImageDescriptionPayload | null {
-    const payload = exercise.ext_payload;
-    if (!payload) return null;
-    if (typeof payload.image !== "string") return null;
-    if (
-        !Array.isArray(payload.accept) ||
-        !payload.accept.every((entry) => typeof entry === "string")
-    ) {
-        return null;
-    }
-    return {image: payload.image, accept: payload.accept as string[]};
+  const payload = exercise.ext_payload;
+  if (!payload) return null;
+  if (typeof payload.image !== "string") return null;
+  if (
+    !Array.isArray(payload.accept) ||
+    !payload.accept.every((entry) => typeof entry === "string")
+  ) {
+    return null;
+  }
+  return { image: payload.image, accept: payload.accept as string[] };
 }
 
 /** ENGINE half: validate one ``ext:al-image-description`` payload. Mirrors the
@@ -58,36 +58,36 @@ export function asImageDescriptionPayload(
  *  adds the app-side offline-first constraint (no remote image URL). Returns
  *  human-readable messages; empty when valid. */
 export function imageDescriptionPayloadErrors(
-    exercise: ContentLessonExercise,
+  exercise: ContentLessonExercise,
 ): string[] {
-    const payload = asImageDescriptionPayload(exercise);
-    if (!payload) {
-        return [
-            `'${exercise.id}' needs 'ext_payload' with image (string) and accept (string[])`,
-        ];
-    }
-    const payloadErrors: string[] = [];
-    if (payload.image.trim() === "") {
-        payloadErrors.push(`'${exercise.id}' needs a non-empty image reference`);
-    } else if (isRemoteImageUrl(payload.image)) {
-        payloadErrors.push(
-            `'${exercise.id}' image must be an embedded data URI or an assets/ path, not a remote URL (offline-first)`,
-        );
-    }
-    if (payload.accept.filter((entry) => entry.trim() !== "").length === 0) {
-        payloadErrors.push(
-            `'${exercise.id}' needs at least 1 non-empty accept entry`,
-        );
-    }
-    return payloadErrors;
+  const payload = asImageDescriptionPayload(exercise);
+  if (!payload) {
+    return [
+      `'${exercise.id}' needs 'ext_payload' with image (string) and accept (string[])`,
+    ];
+  }
+  const payloadErrors: string[] = [];
+  if (payload.image.trim() === "") {
+    payloadErrors.push(`'${exercise.id}' needs a non-empty image reference`);
+  } else if (isRemoteImageUrl(payload.image)) {
+    payloadErrors.push(
+      `'${exercise.id}' image must be an embedded data URI or an assets/ path, not a remote URL (offline-first)`,
+    );
+  }
+  if (payload.accept.filter((entry) => entry.trim() !== "").length === 0) {
+    payloadErrors.push(
+      `'${exercise.id}' needs at least 1 non-empty accept entry`,
+    );
+  }
+  return payloadErrors;
 }
 
 /** The canonical answer (first non-empty ``accept`` entry) — the SRS element
  *  key and the after-wrong-attempt solution. Empty string when the payload
  *  carries none. */
 export function canonicalImageDescriptionAnswer(
-    exercise: ContentLessonExercise,
+  exercise: ContentLessonExercise,
 ): string {
-    const payload = asImageDescriptionPayload(exercise);
-    return payload?.accept.find((entry) => entry.trim() !== "") ?? "";
+  const payload = asImageDescriptionPayload(exercise);
+  return payload?.accept.find((entry) => entry.trim() !== "") ?? "";
 }

@@ -8,8 +8,8 @@
  * network, no app-state imports.
  */
 
-import {cn} from "@/lib/utils";
-import {LONG_WORD_WRAP} from "../../../../lib/exercises/long-word-wrap";
+import { cn } from "@/lib/utils";
+import { LONG_WORD_WRAP } from "../../../../lib/exercises/long-word-wrap";
 
 /** Shared tile box styling (was .word-tile / .word-tile-placed).
  *  Reused by the scrambled tile, the placed tile, and the floating
@@ -20,55 +20,55 @@ export const WORD_TILE_BASE = `inline-flex min-h-11 max-w-full items-center just
 
 /** Placed-tile accent styling (overlaid on WORD_TILE_BASE). */
 export const WORD_TILE_PLACED =
-    "border-[var(--accent)] bg-[color-mix(in_srgb,var(--accent)_12%,var(--surface))]";
+  "border-[var(--accent)] bg-[color-mix(in_srgb,var(--accent)_12%,var(--surface))]";
 
 /** Read-only tile row shown after checking. Each tile carries enough
  *  spacing (flex gap) to read as a sentence — replacing the old squished
  *  token-diff line (#1005). ``correctness === null`` paints every tile
  *  green (the all-correct solution view); otherwise per-position. */
 export function WordTilesAnswerView({
-    labels,
-    correctness,
-    testId,
-    ariaLabel,
-    lang,
+  labels,
+  correctness,
+  testId,
+  ariaLabel,
+  lang,
 }: {
-    labels: string[];
-    correctness: boolean[] | null;
-    testId: string;
-    ariaLabel: string;
-    /** #3174 - BCP-47 content language of the tiles, for CSS hyphenation. */
-    lang?: string;
+  labels: string[];
+  correctness: boolean[] | null;
+  testId: string;
+  ariaLabel: string;
+  /** #3174 - BCP-47 content language of the tiles, for CSS hyphenation. */
+  lang?: string;
 }) {
-    return (
-        <div
-            className="rounded-sm border border-border bg-[var(--surface)] p-2"
-            data-testid={testId}
-            aria-label={ariaLabel}
-            lang={lang}
-        >
-            <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
-                {labels.map((label, i) => {
-                    const ok = correctness ? correctness[i] : true;
-                    return (
-                        <li key={i}>
-                            <span
-                                className={cn(
-                                    WORD_TILE_BASE,
-                                    "cursor-default",
-                                    ok
-                                        ? "border-[var(--exercise-correct)] bg-[color-mix(in_srgb,var(--exercise-correct)_18%,var(--surface))]"
-                                        : "border-[var(--exercise-wrong)] bg-[color-mix(in_srgb,var(--exercise-wrong)_12%,var(--surface))]",
-                                )}
-                                data-testid={`${testId}-tile-${i}`}
-                                data-correct={ok}
-                            >
-                                {label}
-                            </span>
-                        </li>
-                    );
-                })}
-            </ul>
-        </div>
-    );
+  return (
+    <div
+      className="rounded-sm border border-border bg-[var(--surface)] p-2"
+      data-testid={testId}
+      aria-label={ariaLabel}
+      lang={lang}
+    >
+      <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+        {labels.map((label, i) => {
+          const ok = correctness ? correctness[i] : true;
+          return (
+            <li key={i}>
+              <span
+                className={cn(
+                  WORD_TILE_BASE,
+                  "cursor-default",
+                  ok
+                    ? "border-[var(--exercise-correct)] bg-[color-mix(in_srgb,var(--exercise-correct)_18%,var(--surface))]"
+                    : "border-[var(--exercise-wrong)] bg-[color-mix(in_srgb,var(--exercise-wrong)_12%,var(--surface))]",
+                )}
+                data-testid={`${testId}-tile-${i}`}
+                data-correct={ok}
+              >
+                {label}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
 }

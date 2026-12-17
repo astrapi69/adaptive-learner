@@ -36,14 +36,33 @@ function lesson() {
 
 describe("parseImportFile — JSON lesson language pair (#3395)", () => {
   it.each([
-    ["the lesson's own pair", { target_language: "es", source_language: "de" }, "es", "de"],
+    [
+      "the lesson's own pair",
+      { target_language: "es", source_language: "de" },
+      "es",
+      "de",
+    ],
     ["en/en when the lesson names no pair", {}, "en", "en"],
-    ["en/en when the lesson's pair is null", { target_language: null, source_language: null }, "en", "en"],
-    ["en as the source when only the target is named", { target_language: "ja" }, "ja", "en"],
+    [
+      "en/en when the lesson's pair is null",
+      { target_language: null, source_language: null },
+      "en",
+      "en",
+    ],
+    [
+      "en as the source when only the target is named",
+      { target_language: "ja" },
+      "ja",
+      "en",
+    ],
   ])("keeps %s", async (_label, pair, target, source) => {
-    const file = new File([JSON.stringify({ ...lesson(), ...pair })], "lesson.json", {
-      type: "application/json",
-    });
+    const file = new File(
+      [JSON.stringify({ ...lesson(), ...pair })],
+      "lesson.json",
+      {
+        type: "application/json",
+      },
+    );
     const result = await parseImportFile(file);
     expect(result.ok).toBe(true);
     expect(result.set).toMatchObject({
@@ -117,7 +136,10 @@ describe("parseImportFile — ZIP language pair (#3244)", () => {
   async function zipWithSet(setYaml: string): Promise<File> {
     const JSZipMod = (await import("jszip")).default;
     const zip = new JSZipMod();
-    zip.file("manifest.yaml", `schema_version: '1.7'\nname: Pair\nsets:\n${setYaml}`);
+    zip.file(
+      "manifest.yaml",
+      `schema_version: '1.7'\nname: Pair\nsets:\n${setYaml}`,
+    );
     zip.folder("lessons")?.file("01-a.json", lessonJson(lesson()));
     const blob = await zip.generateAsync({ type: "blob" });
     return new File([blob], "pair-set.zip", { type: "application/zip" });
@@ -135,7 +157,9 @@ describe("parseImportFile — ZIP language pair (#3244)", () => {
   });
 
   it("still reads the legacy language alias, with the source defaulting to en", async () => {
-    const file = await zipWithSet("  - id: es-a1\n    title: Spanish\n    language: es\n    level: A1\n");
+    const file = await zipWithSet(
+      "  - id: es-a1\n    title: Spanish\n    language: es\n    level: A1\n",
+    );
     const result = await parseImportFile(file);
     expect(result.set?.target_language).toBe("es");
     expect(result.set?.source_language).toBe("en");
@@ -159,10 +183,19 @@ describe("parseImportFile — ZIP language pair (#3244)", () => {
 
   it("keeps a German source language across export -> import", async () => {
     const blob = await buildContentSetZip(
-      { set_id: "fr-a1", title: "French", language: "fr", target_language: "fr", source_language: "de", level: "A1" },
+      {
+        set_id: "fr-a1",
+        title: "French",
+        language: "fr",
+        target_language: "fr",
+        source_language: "de",
+        level: "A1",
+      },
       [lesson()],
     );
-    const result = await parseImportFile(new File([blob], "fr-set.zip", { type: "application/zip" }));
+    const result = await parseImportFile(
+      new File([blob], "fr-set.zip", { type: "application/zip" }),
+    );
     expect(result.set?.target_language).toBe("fr");
     expect(result.set?.source_language).toBe("de");
   });

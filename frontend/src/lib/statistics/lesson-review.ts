@@ -20,9 +20,9 @@
  * review.byLesson;      // at most one entry, the lesson itself
  */
 
-import type {ElementError} from "../../storage/types/learning/element-errors";
-import type {LessonProgress} from "../../storage/types";
-import {buildSetReview, type SetReview} from "./set-review";
+import type { ElementError } from "../../storage/types/learning/element-errors";
+import type { LessonProgress } from "../../storage/types";
+import { buildSetReview, type SetReview } from "./set-review";
 
 /** Inputs: raw rows plus the set AND lesson they must be filtered to. */
 export interface LessonReviewInput {
@@ -43,13 +43,11 @@ export interface LessonReviewInput {
  * unfiltered lists. Never throws.
  */
 export function buildLessonReview(input: LessonReviewInput): SetReview {
-  const {setId, lessonId, weakAreaLimit} = input;
+  const { setId, lessonId, weakAreaLimit } = input;
   return buildSetReview({
     setId,
     weakAreaLimit,
     errors: input.errors.filter((row) => row.lesson_id === lessonId),
-    progress: input.progress.filter(
-      (row) => row.lesson_filename === lessonId,
-    ),
+    progress: input.progress.filter((row) => row.lesson_filename === lessonId),
   });
 }

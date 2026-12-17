@@ -23,7 +23,7 @@
  * Dexie side effect).
  */
 
-import {mirrorUserData} from "../../../storage/dexie/dexie-user-data";
+import { mirrorUserData } from "../../../storage/dexie/dexie-user-data";
 
 const STORAGE_KEY = "adaptive-learner.contributions";
 const NAME_KEY = "adaptive-learner.contributor-name";
@@ -100,7 +100,8 @@ export function recordContribution(
   const existing = read(s).filter((e) => e.github_url !== entry.github_url);
   const next = [...existing, entry];
   write(s, next);
-  if (storage === undefined) void mirrorUserData(STORAGE_KEY, JSON.stringify(next));
+  if (storage === undefined)
+    void mirrorUserData(STORAGE_KEY, JSON.stringify(next));
   return next.slice().sort((a, b) => b.shared_at.localeCompare(a.shared_at));
 }
 

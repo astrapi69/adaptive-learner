@@ -51,10 +51,34 @@ describe("findSimilarSets", () => {
     level: "A1",
   };
   const candidates = [
-    entry({ id: "fr-a1-from-de", title: "Begruessung", source_language: "de", target_language: "fr", level: "A1" }),
-    entry({ id: "fr-a2-from-de", title: "Begrüßung", source_language: "de", target_language: "fr", level: "A2" }),
-    entry({ id: "fr-a1-from-en", title: "Greetings", source_language: "en", target_language: "fr", level: "A1" }),
-    entry({ id: "es-a1-from-de", title: "Begrüßung", source_language: "de", target_language: "es", level: "A1" }),
+    entry({
+      id: "fr-a1-from-de",
+      title: "Begruessung",
+      source_language: "de",
+      target_language: "fr",
+      level: "A1",
+    }),
+    entry({
+      id: "fr-a2-from-de",
+      title: "Begrüßung",
+      source_language: "de",
+      target_language: "fr",
+      level: "A2",
+    }),
+    entry({
+      id: "fr-a1-from-en",
+      title: "Greetings",
+      source_language: "en",
+      target_language: "fr",
+      level: "A1",
+    }),
+    entry({
+      id: "es-a1-from-de",
+      title: "Begrüßung",
+      source_language: "de",
+      target_language: "es",
+      level: "A1",
+    }),
   ];
 
   // T-1 (Phase 61 audit): this pure-function assertion is green in
@@ -63,10 +87,14 @@ describe("findSimilarSets", () => {
   // race, not a logic bug — normaliseTitle has no shared state). A
   // retry quarantines the coverage-only flake without single-
   // threading the whole suite.
-  it("flags a same-pair same-level set with a diacritic-insensitive title match", { retry: 2 }, () => {
-    const hits = findSimilarSets(query, candidates);
-    expect(hits.map((h) => h.id)).toEqual(["fr-a1-from-de"]);
-  });
+  it(
+    "flags a same-pair same-level set with a diacritic-insensitive title match",
+    { retry: 2 },
+    () => {
+      const hits = findSimilarSets(query, candidates);
+      expect(hits.map((h) => h.id)).toEqual(["fr-a1-from-de"]);
+    },
+  );
 
   it("does not flag a different level / pair", () => {
     const hits = findSimilarSets(query, candidates);
@@ -77,7 +105,11 @@ describe("findSimilarSets", () => {
 
   it("ignores the set's own id and user-generated sets", () => {
     const self = entry({ id: "my-new-set", title: "Begrüßung" });
-    const mine = entry({ id: "other", title: "Begrüßung", source: "user-generated" });
+    const mine = entry({
+      id: "other",
+      title: "Begrüßung",
+      source: "user-generated",
+    });
     const hits = findSimilarSets(query, [self, mine]);
     expect(hits).toEqual([]);
   });
@@ -148,10 +180,11 @@ describe("compareLessons + detectDuplicate", () => {
   const candidate = lesson("orig", TEN);
 
   it("reports no match for a completely different lesson", () => {
-    const query = lesson(
-      "new",
-      [["alpha", "a"], ["beta", "b"], ["gamma", "g"]],
-    );
+    const query = lesson("new", [
+      ["alpha", "a"],
+      ["beta", "b"],
+      ["gamma", "g"],
+    ]);
     const result = detectDuplicate(query, [candidate]);
     expect(result.tier).toBe("none");
     expect(result.match).toBeNull();
@@ -230,7 +263,11 @@ describe("extractSupplement", () => {
       exStep("q2", "word_tiles", ["mine-c3"]), // new type -> new
       exStep("q3", "free_text", ["mine-c4"]), // new card -> new
     ]);
-    const supplement = extractSupplement(query, original, "Zusätzliche Übungen");
+    const supplement = extractSupplement(
+      query,
+      original,
+      "Zusätzliche Übungen",
+    );
     expect(supplement).not.toBeNull();
     expect(supplement!.steps).toHaveLength(2);
     expect(supplement!.steps.map((s) => s.exercise!.id)).toEqual(["q2", "q3"]);

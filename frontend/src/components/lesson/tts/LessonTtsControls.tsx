@@ -121,10 +121,10 @@ export default function LessonTtsControls({
           data-testid="lesson-tts-novoice"
           role="status"
         >
-          {t("lesson.tts.no_voice", "No voice available for {language}").replace(
-            "{language}",
-            lesson.target_language ?? "",
-          )}
+          {t(
+            "lesson.tts.no_voice",
+            "No voice available for {language}",
+          ).replace("{language}", lesson.target_language ?? "")}
         </span>
       )}
     </div>

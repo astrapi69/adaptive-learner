@@ -20,7 +20,10 @@
 import { AlertTriangle, ExternalLink, QrCode } from "lucide-react";
 import { useState } from "react";
 
-import { HAUPT_APP_URL, LATEST_APP_URL } from "../../lib/share/generate-share-text";
+import {
+  HAUPT_APP_URL,
+  LATEST_APP_URL,
+} from "../../lib/share/generate-share-text";
 import QrCodeModal from "../../shared/feedback/QrCodeModal";
 import { notify } from "../../utils/notify";
 
@@ -37,9 +40,7 @@ export default function ShareAppSection({ t }: Props) {
       data-testid="about-share-section"
       className="border-t border-t-[var(--border)] pt-4"
     >
-      <h3 className="mt-0 mb-2">
-        {t("share.app.heading", "Share the app")}
-      </h3>
+      <h3 className="mt-0 mb-2">{t("share.app.heading", "Share the app")}</h3>
 
       {/* ---- Haupt (production / stable) ---- */}
       <div

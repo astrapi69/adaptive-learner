@@ -5,16 +5,16 @@
  * {@link expectUnmockedFetch}.
  */
 
-import baseline from "./unmocked-fetch-baseline.json"
+import baseline from "./unmocked-fetch-baseline.json";
 
-const BASELINED: ReadonlySet<string> = new Set(Object.keys(baseline.files))
+const BASELINED: ReadonlySet<string> = new Set(Object.keys(baseline.files));
 
-let urls: string[] = []
-let expected = false
+let urls: string[] = [];
+let expected = false;
 
 /** Called by the guard for every request it rejects. */
 export function recordUnmockedFetch(url: string): void {
-    urls.push(url)
+  urls.push(url);
 }
 
 /**
@@ -28,15 +28,15 @@ export function recordUnmockedFetch(url: string): void {
  * })
  */
 export function expectUnmockedFetch(): void {
-    expected = true
+  expected = true;
 }
 
 /** Hand the running test's record to the guard and start a new one. */
-export function takeUnmockedFetches(): {urls: string[]; expected: boolean} {
-    const taken = {urls, expected}
-    urls = []
-    expected = false
-    return taken
+export function takeUnmockedFetches(): { urls: string[]; expected: boolean } {
+  const taken = { urls, expected };
+  urls = [];
+  expected = false;
+  return taken;
 }
 
 /**
@@ -46,7 +46,9 @@ export function takeUnmockedFetches(): {urls: string[]; expected: boolean} {
  * @param testPath - The absolute path Vitest reports for the running file.
  */
 export function isBaselinedTestFile(testPath: string | undefined): boolean {
-    if (testPath === undefined) return false
-    const at = testPath.replaceAll("\\", "/").lastIndexOf("/src/")
-    return at !== -1 && BASELINED.has(testPath.replaceAll("\\", "/").slice(at + 1))
+  if (testPath === undefined) return false;
+  const at = testPath.replaceAll("\\", "/").lastIndexOf("/src/");
+  return (
+    at !== -1 && BASELINED.has(testPath.replaceAll("\\", "/").slice(at + 1))
+  );
 }

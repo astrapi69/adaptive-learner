@@ -14,7 +14,10 @@ import type {
 
 export interface IImportsNamespace {
   list(userId: string): Promise<ImportedConversation[]>;
-  create(userId: string, body: ImportedConversationCreateBody): Promise<ImportedConversation>;
+  create(
+    userId: string,
+    body: ImportedConversationCreateBody,
+  ): Promise<ImportedConversation>;
   get(conversationId: string): Promise<ImportedConversationDetail>;
   update(
     conversationId: string,

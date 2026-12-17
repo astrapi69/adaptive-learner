@@ -24,7 +24,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import DownloadProgress from "../../../shared/feedback/DownloadProgress";
 import { SecretInput } from "../../../shared/forms/SecretInput";
-import { buildAddRepoLink, parseAddRepoQr } from "../../../lib/content/placement/share-link";
+import {
+  buildAddRepoLink,
+  parseAddRepoQr,
+} from "../../../lib/content/placement/share-link";
 import { QrImageUpload } from "../../../shared/qr";
 import ContentRepoRow from "./ContentRepoRow";
 import RecommendedRepoList, { type RepoProgress } from "./RecommendedRepoList";
@@ -59,7 +62,11 @@ import {
   repoValidationReasonText,
   validateUserRepo,
 } from "../../../lib/content/repos/content-repo-validate";
-import { clearRepoToken, resolveRepoToken, writeRepoToken } from "../../../lib/content/repos/repo-token";
+import {
+  clearRepoToken,
+  resolveRepoToken,
+  writeRepoToken,
+} from "../../../lib/content/repos/repo-token";
 import {
   clearRepoRating,
   readRepoRating,
@@ -89,9 +96,9 @@ export default function ContentRepoSettingsSection() {
   const [branch, setBranch] = useState("main");
   const [token, setToken] = useState("");
   /** Feedback for the QR-image-upload prefill (#1317). */
-  const [qrNotice, setQrNotice] = useState<
-    { kind: "filled" | "invalid" } | null
-  >(null);
+  const [qrNotice, setQrNotice] = useState<{
+    kind: "filled" | "invalid";
+  } | null>(null);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState<RepoProgress | null>(null);
   // #1388 — per-row sync state: the source currently syncing (also the
@@ -105,12 +112,14 @@ export default function ContentRepoSettingsSection() {
     null,
   );
   const [removePlan, setRemovePlan] = useState<DeletionPlan | null>(null);
-  const [result, setResult] = useState<
-    { ok: boolean; message: string } | null
-  >(null);
-  const [share, setShare] = useState<
-    { source: string; link: string; qr: string } | null
-  >(null);
+  const [result, setResult] = useState<{ ok: boolean; message: string } | null>(
+    null,
+  );
+  const [share, setShare] = useState<{
+    source: string;
+    link: string;
+    qr: string;
+  } | null>(null);
   const [shareTab, setShareTab] = useState<"link" | "codes">("link");
   const [ratings, setRatings] = useState<Record<string, number>>({});
 
@@ -157,7 +166,11 @@ export default function ContentRepoSettingsSection() {
   const reportProgress = useCallback(
     (p: SyncProgress) => {
       const { key, fallback } = syncPhaseI18n(p.phase);
-      setProgress({ label: t(key, fallback), current: p.current, total: p.total });
+      setProgress({
+        label: t(key, fallback),
+        current: p.current,
+        total: p.total,
+      });
     },
     [t],
   );
@@ -249,7 +262,10 @@ export default function ContentRepoSettingsSection() {
    * succeeded so the sync-all loop can aggregate without aborting.
    */
   const syncOne = useCallback(
-    async (source: string, options: { quiet?: boolean } = {}): Promise<boolean> => {
+    async (
+      source: string,
+      options: { quiet?: boolean } = {},
+    ): Promise<boolean> => {
       setSyncing(source);
       setRowErrors((prev) => {
         const next = { ...prev };
@@ -257,10 +273,8 @@ export default function ContentRepoSettingsSection() {
         return next;
       });
       try {
-        const { setCount, lessonCount, trust, retiredArchived } = await syncUserRepo(
-          source,
-          reportProgress,
-        );
+        const { setCount, lessonCount, trust, retiredArchived } =
+          await syncUserRepo(source, reportProgress);
         // #2188 — an applied update declared retirements: one notice, with
         // the count, even on a quiet sync-all run.
         if (retiredArchived > 0) {
@@ -329,7 +343,10 @@ export default function ContentRepoSettingsSection() {
     await refresh();
     if (failed.length > 0) {
       notify.error(
-        t("content_repo.sync_all.failed", "Synced {ok} of {total}. Failed: {repos}")
+        t(
+          "content_repo.sync_all.failed",
+          "Synced {ok} of {total}. Failed: {repos}",
+        )
           .replace("{ok}", String(ok))
           .replace("{total}", String(repos.length))
           .replace("{repos}", failed.join(", ")),
@@ -365,7 +382,9 @@ export default function ContentRepoSettingsSection() {
         // #3382 - settle the plan before the repo goes (it reads the set
         // list); a confirm while the dialog was counting used to skip it.
         const learnerData = deleteProgress
-          ? await planAtConfirm(removePlan, () => planRepoDeletionOrThrow(source))
+          ? await planAtConfirm(removePlan, () =>
+              planRepoDeletionOrThrow(source),
+            )
           : null;
         // #3788 - the dialog promises the downloaded content goes too. It
         // goes first, so a failed delete leaves the repo connected to retry.
@@ -461,7 +480,10 @@ export default function ContentRepoSettingsSection() {
       } catch (err) {
         console.error("[content-repo] reorder failed", err);
         notify.error(
-          t("content_repo.reorder_error", "Could not change the repository order."),
+          t(
+            "content_repo.reorder_error",
+            "Could not change the repository order.",
+          ),
           { error: err },
         );
       } finally {
@@ -486,7 +508,6 @@ export default function ContentRepoSettingsSection() {
       testid="content-repo-section"
       title={t("content_repo.title", "Content repositories")}
     >
-
       {/* Official, read-only. */}
       <div
         className="mb-4 rounded-md border border-[var(--border)] bg-[var(--surface)] p-4"
@@ -650,7 +671,10 @@ export default function ContentRepoSettingsSection() {
             </label>
             <label className="flex min-w-[14rem] flex-1 flex-col gap-1 text-sm">
               <span className="font-medium">
-                {t("content_repo.field.token", "Token (private repos, optional)")}
+                {t(
+                  "content_repo.field.token",
+                  "Token (private repos, optional)",
+                )}
               </span>
               <SecretInput
                 value={token}

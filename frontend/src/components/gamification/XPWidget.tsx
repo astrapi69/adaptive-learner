@@ -25,12 +25,17 @@ export default function XPWidget({ state }: XPWidgetProps) {
   if (!state || state.total_xp === 0) {
     return (
       <div className="xp-widget xp-widget--empty" data-testid="xp-widget-empty">
-        <p className="muted">{t("gamification.xp_no_data", "Complete a session to earn XP.")}</p>
+        <p className="muted">
+          {t("gamification.xp_no_data", "Complete a session to earn XP.")}
+        </p>
       </div>
     );
   }
   const denom = state.xp_into_level + state.xp_to_next_level;
-  const pct = denom > 0 ? Math.min(100, Math.round((state.xp_into_level / denom) * 100)) : 100;
+  const pct =
+    denom > 0
+      ? Math.min(100, Math.round((state.xp_into_level / denom) * 100))
+      : 100;
   return (
     <div className="xp-widget" data-testid="xp-widget">
       <div className="xp-widget__header flex items-center gap-3">

@@ -54,7 +54,9 @@ export default function ErrorReplaySummary({
 }: ErrorReplaySummaryProps) {
   const { t } = useI18n();
   const allCorrected = stillWrong === 0;
-  const [showConfetti, setShowConfetti] = useState(() => allCorrected && !prefersReducedMotion());
+  const [showConfetti, setShowConfetti] = useState(
+    () => allCorrected && !prefersReducedMotion(),
+  );
 
   return (
     <section
@@ -84,17 +86,26 @@ export default function ErrorReplaySummary({
       </p>
       <div className="lesson-summary-actions">
         {allCorrected ? (
-          <Button type="button" autoFocus onClick={onDone} data-testid="error-replay-summary-done">
+          <Button
+            type="button"
+            autoFocus
+            onClick={onDone}
+            data-testid="error-replay-summary-done"
+          >
             {t("lesson.error_replay.done", "Back to lesson")}
           </Button>
         ) : (
           <>
-            <Button type="button" onClick={onRetry} data-testid="error-replay-summary-retry">
+            <Button
+              type="button"
+              onClick={onRetry}
+              data-testid="error-replay-summary-retry"
+            >
               <RotateCcw size={14} aria-hidden="true" />
-              {t("lesson.next_step.still_errors", "Still {count} errors. Try again?").replace(
-                "{count}",
-                String(stillWrong),
-              )}
+              {t(
+                "lesson.next_step.still_errors",
+                "Still {count} errors. Try again?",
+              ).replace("{count}", String(stillWrong))}
             </Button>
             <Button
               type="button"
@@ -107,7 +118,9 @@ export default function ErrorReplaySummary({
           </>
         )}
       </div>
-      {correctionSummary && <CorrectionSummaryPanel summary={correctionSummary} t={t} />}
+      {correctionSummary && (
+        <CorrectionSummaryPanel summary={correctionSummary} t={t} />
+      )}
     </section>
   );
 }

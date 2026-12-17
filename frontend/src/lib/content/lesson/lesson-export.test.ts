@@ -90,7 +90,10 @@ describe("buildManifestYaml", () => {
 
   it("#3244 writes the canonical language pair next to the legacy alias", () => {
     const parsed = parseYaml(
-      buildManifestYaml({ ...META, target_language: "es", source_language: "de" }, 1),
+      buildManifestYaml(
+        { ...META, target_language: "es", source_language: "de" },
+        1,
+      ),
     );
     expect(parsed.sets[0].target_language).toBe("es");
     expect(parsed.sets[0].source_language).toBe("de");
@@ -223,6 +226,10 @@ describe("communityPrUrl", () => {
     // the function does not even take the lesson.
     const qs = new URL(communityPrUrl(ARGS)).searchParams;
     expect(qs.get("value")).toBeNull();
-    expect([...qs.keys()].sort()).toEqual(["description", "filename", "message"]);
+    expect([...qs.keys()].sort()).toEqual([
+      "description",
+      "filename",
+      "message",
+    ]);
   });
 });

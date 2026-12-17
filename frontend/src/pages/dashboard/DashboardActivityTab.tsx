@@ -10,7 +10,7 @@
 
 import { useNavigate } from "react-router";
 
-import {DashboardCard, DashboardCardTitle} from "@/shared/layout";
+import { DashboardCard, DashboardCardTitle } from "@/shared/layout";
 import ActivityTrend from "../../components/dashboard/ActivityTrend";
 import LearningRepoWidget from "../../components/dashboard/LearningRepoWidget";
 import ReviewQueueCard from "../../components/dashboard/ReviewQueueCard";
@@ -87,7 +87,12 @@ export default function DashboardActivityTab({
             className="flex flex-col items-start gap-2"
             data-testid="dashboard-profile-resume"
           >
-            <p>{t("dashboard.profile_incomplete", "Learning profile incomplete.")}</p>
+            <p>
+              {t(
+                "dashboard.profile_incomplete",
+                "Learning profile incomplete.",
+              )}
+            </p>
             <Button
               type="button"
               data-testid="dashboard-profile-resume-btn"
@@ -125,7 +130,9 @@ export default function DashboardActivityTab({
       </DashboardCard>
 
       <DashboardCard wide>
-        <DashboardCardTitle>{t("dashboard.card_progress", "Progress")}</DashboardCardTitle>
+        <DashboardCardTitle>
+          {t("dashboard.card_progress", "Progress")}
+        </DashboardCardTitle>
         <ProgressTimeline summary={summary} />
       </DashboardCard>
 

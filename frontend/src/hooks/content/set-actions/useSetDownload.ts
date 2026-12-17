@@ -20,7 +20,10 @@ import {
   assessSetUpdate,
   type SetUpdateAssessment,
 } from "../../../lib/content/update/assess-set-update";
-import { planSetUpdate, type SetUpdatePlan } from "../../../lib/content/update/plan-set-update";
+import {
+  planSetUpdate,
+  type SetUpdatePlan,
+} from "../../../lib/content/update/plan-set-update";
 import { migrateSetExerciseIds } from "../../../lib/content/update/stable-id-migration";
 import { migrateSetElementKeys } from "../../../lib/content/update/element-key-migration";
 import type { UpdateImpact } from "../../../lib/content/update/update-impact";
@@ -38,7 +41,12 @@ interface UseSetDownloadDeps {
   setSets: SetSetsDispatch;
   /** Per-set download status, owned by the data hook. */
   setPerSetState: React.Dispatch<
-    React.SetStateAction<Record<string, import("../../../components/content/browser/ContentSetRow").DownloadState>>
+    React.SetStateAction<
+      Record<
+        string,
+        import("../../../components/content/browser/ContentSetRow").DownloadState
+      >
+    >
   >;
 }
 
@@ -78,7 +86,10 @@ async function planCarryOver(
 }
 
 /** Download/update handlers + the held-update guard for set rows. */
-export function useSetDownload({ setSets, setPerSetState }: UseSetDownloadDeps) {
+export function useSetDownload({
+  setSets,
+  setPerSetState,
+}: UseSetDownloadDeps) {
   const { t } = useI18n();
   const [updateGuard, setUpdateGuard] = useState<UpdateGuardState | null>(null);
 
@@ -150,7 +161,10 @@ export function useSetDownload({ setSets, setPerSetState }: UseSetDownloadDeps) 
     const key = setKey(entry);
     setPerSetState((prev) => ({ ...prev, [key]: "downloading" }));
     try {
-      const updated = await getStorage().contentLoader.downloadSet(entry.source, entry.id);
+      const updated = await getStorage().contentLoader.downloadSet(
+        entry.source,
+        entry.id,
+      );
       // #2130 — re-key this set's rows onto stable_id now that the freshly
       // downloaded lessons carry the mapping. Idempotent; best-effort — a
       // failure leaves the rows on their current key and the next
@@ -172,7 +186,9 @@ export function useSetDownload({ setSets, setPerSetState }: UseSetDownloadDeps) 
       // just keeps the store tidy).
       undismissSet(entry.source, entry.id);
       setSets((prev) =>
-        prev.map((row) => (row.source === entry.source && row.id === entry.id ? updated : row)),
+        prev.map((row) =>
+          row.source === entry.source && row.id === entry.id ? updated : row,
+        ),
       );
       // #2985 — the applied update lowers the header badge's count; drop
       // the session cache so the badge refreshes live instead of showing
@@ -222,7 +238,8 @@ export function useSetDownload({ setSets, setPerSetState }: UseSetDownloadDeps) 
     if (!downloaded || !userId) return;
     const totalCertain =
       target.plan.exercise.certain.length + target.plan.element.certain.length;
-    if (carryOver && totalCertain > 0) await carryProgressOver(userId, target.plan);
+    if (carryOver && totalCertain > 0)
+      await carryProgressOver(userId, target.plan);
     // #3952 — the rows this update orphans (what the plan could not re-key)
     // leave the due counts now, with the reason, instead of staying due
     // until a review session trips over them. After the carry-over, so a

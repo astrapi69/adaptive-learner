@@ -17,23 +17,24 @@
  */
 
 import {
-    BUILTIN_PROVIDERS,
-    PERPLEXITY_PROVIDER,
-    createProviderRegistry,
-    type AiProviderDescriptor,
-    type ProviderRegistry,
+  BUILTIN_PROVIDERS,
+  PERPLEXITY_PROVIDER,
+  createProviderRegistry,
+  type AiProviderDescriptor,
+  type ProviderRegistry,
 } from "@astrapi69/ai-key-vault";
 
 import { AI_PROVIDERS, type AIProvider } from "../constants";
 
 /** Every provider descriptor this app offers, in UI order. */
-export const APP_PROVIDER_DESCRIPTORS: readonly AiProviderDescriptor<AIProvider>[] = [
+export const APP_PROVIDER_DESCRIPTORS: readonly AiProviderDescriptor<AIProvider>[] =
+  [
     ...(BUILTIN_PROVIDERS.filter((d) =>
-        AI_PROVIDERS.includes(d.id as AIProvider),
+      AI_PROVIDERS.includes(d.id as AIProvider),
     ) as readonly AiProviderDescriptor<AIProvider>[]),
     PERPLEXITY_PROVIDER,
-];
+  ];
 
 /** Unlocalized registry over {@link APP_PROVIDER_DESCRIPTORS}. */
 export const APP_PROVIDER_REGISTRY: ProviderRegistry<AIProvider> =
-    createProviderRegistry(APP_PROVIDER_DESCRIPTORS);
+  createProviderRegistry(APP_PROVIDER_DESCRIPTORS);

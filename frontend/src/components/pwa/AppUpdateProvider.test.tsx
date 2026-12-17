@@ -17,37 +17,37 @@ import AppUpdateProvider from "./AppUpdateProvider";
 import { I18nProvider } from "../../hooks/ui/useI18n";
 
 describe("AppUpdateProvider", () => {
-    it("renders the update surface through the app's own i18n keys", async () => {
-        render(
-            <I18nProvider>
-                <AppUpdateProvider>
-                    <UpdateCheckControl />
-                </AppUpdateProvider>
-            </I18nProvider>,
-        );
-        // ``about.check_update`` — the app's existing key, translated in all
-        // 11 catalogs. The kit's own default would read "Check for updates".
-        const button = await screen.findByTestId("update-check-button");
-        expect(button.textContent?.trim().length).toBeGreaterThan(0);
-    });
+  it("renders the update surface through the app's own i18n keys", async () => {
+    render(
+      <I18nProvider>
+        <AppUpdateProvider>
+          <UpdateCheckControl />
+        </AppUpdateProvider>
+      </I18nProvider>,
+    );
+    // ``about.check_update`` — the app's existing key, translated in all
+    // 11 catalogs. The kit's own default would read "Check for updates".
+    const button = await screen.findByTestId("update-check-button");
+    expect(button.textContent?.trim().length).toBeGreaterThan(0);
+  });
 
-    it("provides the store so consumers mount without their own wiring", async () => {
-        render(
-            <I18nProvider>
-                <AppUpdateProvider>
-                    <UpdateCheckControl />
-                </AppUpdateProvider>
-            </I18nProvider>,
-        );
-        expect(await screen.findByTestId("update-check")).toBeTruthy();
-        expect(await screen.findByTestId("update-check-last")).toBeTruthy();
-    });
+  it("provides the store so consumers mount without their own wiring", async () => {
+    render(
+      <I18nProvider>
+        <AppUpdateProvider>
+          <UpdateCheckControl />
+        </AppUpdateProvider>
+      </I18nProvider>,
+    );
+    expect(await screen.findByTestId("update-check")).toBeTruthy();
+    expect(await screen.findByTestId("update-check-last")).toBeTruthy();
+  });
 
-    it("throws for a consumer mounted outside the provider", () => {
-        // Guard against a future refactor quietly dropping the provider from
-        // the root: the kit fails loudly rather than rendering a dead control.
-        expect(() => render(<UpdateCheckControl />)).toThrow(
-            /must be used within a <PwaUpdateProvider>/,
-        );
-    });
+  it("throws for a consumer mounted outside the provider", () => {
+    // Guard against a future refactor quietly dropping the provider from
+    // the root: the kit fails loudly rather than rendering a dead control.
+    expect(() => render(<UpdateCheckControl />)).toThrow(
+      /must be used within a <PwaUpdateProvider>/,
+    );
+  });
 });

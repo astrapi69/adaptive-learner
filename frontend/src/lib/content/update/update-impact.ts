@@ -15,8 +15,8 @@
  * storage-mode-independent).
  */
 
-import {elementIdentityKeysOf} from "../../srs/element-identity";
-import type {KeyBearingExercise} from "../../srs/element-keys";
+import { elementIdentityKeysOf } from "../../srs/element-identity";
+import type { KeyBearingExercise } from "../../srs/element-keys";
 
 /**
  * A lesson exercise as the peek sees it: raw parsed JSON, not a constructed
@@ -25,15 +25,15 @@ import type {KeyBearingExercise} from "../../srs/element-keys";
  * {@link elementKeysOf}).
  */
 export type PeekExercise = KeyBearingExercise & {
-    id?: string;
-    /** ``null`` admitted because the engine's generated type allows it. */
-    stable_id?: string | null;
+  id?: string;
+  /** ``null`` admitted because the engine's generated type allows it. */
+  stable_id?: string | null;
 };
 
 /** A lesson as the peek sees it: its filename + its exercises. */
 export interface PeekLesson {
-    filename: string;
-    exercises: PeekExercise[];
+  filename: string;
+  exercises: PeekExercise[];
 }
 
 /**
@@ -53,39 +53,39 @@ export interface PeekLesson {
  * empty set, which means the type is known and contributes no keys.
  */
 export function exerciseElementKeys(ex: PeekExercise): Set<string> | null {
-    const keys = elementIdentityKeysOf(ex);
-    return keys === null ? null : new Set(keys);
+  const keys = elementIdentityKeysOf(ex);
+  return keys === null ? null : new Set(keys);
 }
 
 /** Fold peeked lessons into the {@link IncomingSetIdentities} the impact
  *  check consumes. */
 export function buildIncomingIdentities(
-    lessons: readonly PeekLesson[],
+  lessons: readonly PeekLesson[],
 ): IncomingSetIdentities {
-    const byLesson = new Map<string, Map<string, Set<string> | null>>();
-    const lessonSet = new Set<string>();
-    for (const lesson of lessons) {
-        lessonSet.add(lesson.filename);
-        const byEx = new Map<string, Set<string> | null>();
-        for (const ex of lesson.exercises) {
-            // #2130: an exercise is reachable under BOTH of its ids — the
-            // authored slug (pre-switch rows) and the stable_id (post-switch
-            // rows). Both entries share one key set.
-            const keys = ex.id || ex.stable_id ? exerciseElementKeys(ex) : null;
-            if (ex.id) byEx.set(ex.id, keys);
-            if (ex.stable_id) byEx.set(ex.stable_id, keys);
-        }
-        byLesson.set(lesson.filename, byEx);
+  const byLesson = new Map<string, Map<string, Set<string> | null>>();
+  const lessonSet = new Set<string>();
+  for (const lesson of lessons) {
+    lessonSet.add(lesson.filename);
+    const byEx = new Map<string, Set<string> | null>();
+    for (const ex of lesson.exercises) {
+      // #2130: an exercise is reachable under BOTH of its ids — the
+      // authored slug (pre-switch rows) and the stable_id (post-switch
+      // rows). Both entries share one key set.
+      const keys = ex.id || ex.stable_id ? exerciseElementKeys(ex) : null;
+      if (ex.id) byEx.set(ex.id, keys);
+      if (ex.stable_id) byEx.set(ex.stable_id, keys);
     }
-    return {lessons: lessonSet, byLesson};
+    byLesson.set(lesson.filename, byEx);
+  }
+  return { lessons: lessonSet, byLesson };
 }
 
 /** The SRS identity a learner's ElementError row pins to. */
 export interface SrsIdentity {
-    /** Lesson filename (ElementError.lesson_id). */
-    lesson_id: string;
-    exercise_id: string;
-    element_key: string;
+  /** Lesson filename (ElementError.lesson_id). */
+  lesson_id: string;
+  exercise_id: string;
+  element_key: string;
 }
 
 /**
@@ -95,25 +95,25 @@ export interface SrsIdentity {
  * ``lib/srs/element-attempt.ts``).
  */
 export interface IncomingSetIdentities {
-    lessons: ReadonlySet<string>;
-    byLesson: ReadonlyMap<
-        string,
-        ReadonlyMap<string, ReadonlySet<string> | null>
-    >;
+  lessons: ReadonlySet<string>;
+  byLesson: ReadonlyMap<
+    string,
+    ReadonlyMap<string, ReadonlySet<string> | null>
+  >;
 }
 
 export interface UpdateImpact {
-    /** Distinct progress lesson filenames the incoming version no longer has. */
-    lostLessons: string[];
-    /** SRS identities the incoming version no longer resolves. */
-    lostCards: SrsIdentity[];
-    /** #2188 — identities the author DECLARED retired (manifest
-     *  ``retired_ids``). A declared retirement is not an accident: these
-     *  rows are archived on apply (history kept, out of scheduling), so
-     *  they never make the update breaking. */
-    retiredCards: SrsIdentity[];
-    /** True when applying the update would orphan any progress-bearing identity. */
-    breaking: boolean;
+  /** Distinct progress lesson filenames the incoming version no longer has. */
+  lostLessons: string[];
+  /** SRS identities the incoming version no longer resolves. */
+  lostCards: SrsIdentity[];
+  /** #2188 — identities the author DECLARED retired (manifest
+   *  ``retired_ids``). A declared retirement is not an accident: these
+   *  rows are archived on apply (history kept, out of scheduling), so
+   *  they never make the update breaking. */
+  retiredCards: SrsIdentity[];
+  /** True when applying the update would orphan any progress-bearing identity. */
+  breaking: boolean;
 }
 
 /**
@@ -126,31 +126,31 @@ export interface UpdateImpact {
  * rows are archived on apply instead of orphaned.
  */
 export function computeUpdateImpact(
-    progressLessonFilenames: readonly string[],
-    srsIdentities: readonly SrsIdentity[],
-    incoming: IncomingSetIdentities,
-    retiredIds: readonly string[] = [],
+  progressLessonFilenames: readonly string[],
+  srsIdentities: readonly SrsIdentity[],
+  incoming: IncomingSetIdentities,
+  retiredIds: readonly string[] = [],
 ): UpdateImpact {
-    const retired = new Set(retiredIds);
-    const lostLessons = [...new Set(progressLessonFilenames)].filter(
-        (filename) => !incoming.lessons.has(filename),
-    );
-    const unresolved = srsIdentities.filter((identity) => {
-        const keys = incoming.byLesson.get(identity.lesson_id)?.get(
-            identity.exercise_id,
-        );
-        return !keys || !keys.has(identity.element_key);
-    });
-    const retiredCards = unresolved.filter((identity) =>
-        retired.has(identity.exercise_id),
-    );
-    const lostCards = unresolved.filter(
-        (identity) => !retired.has(identity.exercise_id),
-    );
-    return {
-        lostLessons,
-        lostCards,
-        retiredCards,
-        breaking: lostLessons.length > 0 || lostCards.length > 0,
-    };
+  const retired = new Set(retiredIds);
+  const lostLessons = [...new Set(progressLessonFilenames)].filter(
+    (filename) => !incoming.lessons.has(filename),
+  );
+  const unresolved = srsIdentities.filter((identity) => {
+    const keys = incoming.byLesson
+      .get(identity.lesson_id)
+      ?.get(identity.exercise_id);
+    return !keys || !keys.has(identity.element_key);
+  });
+  const retiredCards = unresolved.filter((identity) =>
+    retired.has(identity.exercise_id),
+  );
+  const lostCards = unresolved.filter(
+    (identity) => !retired.has(identity.exercise_id),
+  );
+  return {
+    lostLessons,
+    lostCards,
+    retiredCards,
+    breaking: lostLessons.length > 0 || lostCards.length > 0,
+  };
 }

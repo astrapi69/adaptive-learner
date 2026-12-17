@@ -99,14 +99,30 @@ describe("LanguagePairMatrix", () => {
   it("calls onSelect with the clicked pair", () => {
     const { onSelect } = renderMatrix({ defaultOpen: true });
     fireEvent.click(screen.getByTestId("pm-de-es"));
-    expect(onSelect).toHaveBeenCalledWith({ source: "de", target: "es", count: 3 });
+    expect(onSelect).toHaveBeenCalledWith({
+      source: "de",
+      target: "es",
+      count: 3,
+    });
   });
 
   it("marks the active pair aria-pressed and leaves the others unpressed", () => {
-    renderMatrix({ defaultOpen: true, activePair: { source: "de", target: "es" } });
-    expect(screen.getByTestId("pm-de-es")).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByTestId("pm-de-fr")).toHaveAttribute("aria-pressed", "false");
-    expect(screen.getByTestId("pm-en-es")).toHaveAttribute("aria-pressed", "false");
+    renderMatrix({
+      defaultOpen: true,
+      activePair: { source: "de", target: "es" },
+    });
+    expect(screen.getByTestId("pm-de-es")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByTestId("pm-de-fr")).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    expect(screen.getByTestId("pm-en-es")).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
   });
 
   it("gives each pair button an unambiguous aria-label (source and target spoken)", () => {

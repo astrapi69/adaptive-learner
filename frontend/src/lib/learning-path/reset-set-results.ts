@@ -26,49 +26,54 @@
  * await resetSetResults(getStorage(), userId, {source, setId});
  */
 
-import {storeSetStatus} from "../content/browse/lifecycle/set-status-store";
-import type {IStorageService, LessonProgress} from "../../storage/types";
+import { storeSetStatus } from "../content/browse/lifecycle/set-status-store";
+import type { IStorageService, LessonProgress } from "../../storage/types";
 
 /** Which set to summarise / reset. */
 export interface SetResultsScope {
-    source: string;
-    setId: string;
+  source: string;
+  setId: string;
 }
 
 /** What the confirmation names before anything is deleted. */
 export interface SetResultsSummary {
-    /** Ids of the set's progress rows; exactly what the reset deletes. */
-    progressIds: string[];
-    /** Lessons of the set with any recorded progress. */
-    lessonCount: number;
-    /** Percent correct over every scored lesson (rounded), or null when
-     *  no lesson of the set has been scored yet. */
-    averagePercent: number | null;
+  /** Ids of the set's progress rows; exactly what the reset deletes. */
+  progressIds: string[];
+  /** Lessons of the set with any recorded progress. */
+  lessonCount: number;
+  /** Percent correct over every scored lesson (rounded), or null when
+   *  no lesson of the set has been scored yet. */
+  averagePercent: number | null;
 }
 
 /** What the reset did. */
 export interface SetResultsResetOutcome {
-    lessonsDeleted: number;
-    /** The newly opened run (``run_id``). */
-    runId: number;
+  lessonsDeleted: number;
+  /** The newly opened run (``run_id``). */
+  runId: number;
 }
 
-function rowsOfSet(rows: readonly LessonProgress[], scope: SetResultsScope): LessonProgress[] {
-    return rows.filter((row) => row.source === scope.source && row.set_id === scope.setId);
+function rowsOfSet(
+  rows: readonly LessonProgress[],
+  scope: SetResultsScope,
+): LessonProgress[] {
+  return rows.filter(
+    (row) => row.source === scope.source && row.set_id === scope.setId,
+  );
 }
 
 /** Percent correct across the scored rows, rounded; null without a score. */
 function averagePercentOf(rows: readonly LessonProgress[]): number | null {
-    let correct = 0;
-    let total = 0;
-    for (const row of rows) {
-        if (row.score_total > 0) {
-            correct += row.score_correct;
-            total += row.score_total;
-        }
+  let correct = 0;
+  let total = 0;
+  for (const row of rows) {
+    if (row.score_total > 0) {
+      correct += row.score_correct;
+      total += row.score_total;
     }
-    if (total === 0) return null;
-    return Math.round((correct / total) * 100);
+  }
+  if (total === 0) return null;
+  return Math.round((correct / total) * 100);
 }
 
 /**
@@ -76,16 +81,16 @@ function averagePercentOf(rows: readonly LessonProgress[]): number | null {
  * confirmation can name what is about to be reset.
  */
 export async function summarizeSetResults(
-    storage: IStorageService,
-    userId: string,
-    scope: SetResultsScope,
+  storage: IStorageService,
+  userId: string,
+  scope: SetResultsScope,
 ): Promise<SetResultsSummary> {
-    const rows = rowsOfSet(await storage.lessonProgress.list(userId), scope);
-    return {
-        progressIds: rows.map((row) => row.id),
-        lessonCount: rows.length,
-        averagePercent: averagePercentOf(rows),
-    };
+  const rows = rowsOfSet(await storage.lessonProgress.list(userId), scope);
+  return {
+    progressIds: rows.map((row) => row.id),
+    lessonCount: rows.length,
+    averagePercent: averagePercentOf(rows),
+  };
 }
 
 /**
@@ -96,20 +101,20 @@ export async function summarizeSetResults(
  * it as it was.
  */
 export async function resetSetResults(
-    storage: IStorageService,
-    userId: string,
-    scope: SetResultsScope,
+  storage: IStorageService,
+  userId: string,
+  scope: SetResultsScope,
 ): Promise<SetResultsResetOutcome> {
-    const summary = await summarizeSetResults(storage, userId, scope);
-    let lessonsDeleted = 0;
-    if (summary.progressIds.length > 0) {
-        const deleted = await storage.learningData.deleteLearningData(userId, {
-            lessonProgressIds: summary.progressIds,
-            setIds: [],
-        });
-        lessonsDeleted = deleted.lessonsDeleted;
-    }
-    const run = await storage.elementErrors.startRun(userId, scope.setId);
-    storeSetStatus(scope.source, scope.setId, "active");
-    return {lessonsDeleted, runId: run.run_id};
+  const summary = await summarizeSetResults(storage, userId, scope);
+  let lessonsDeleted = 0;
+  if (summary.progressIds.length > 0) {
+    const deleted = await storage.learningData.deleteLearningData(userId, {
+      lessonProgressIds: summary.progressIds,
+      setIds: [],
+    });
+    lessonsDeleted = deleted.lessonsDeleted;
+  }
+  const run = await storage.elementErrors.startRun(userId, scope.setId);
+  storeSetStatus(scope.source, scope.setId, "active");
+  return { lessonsDeleted, runId: run.run_id };
 }

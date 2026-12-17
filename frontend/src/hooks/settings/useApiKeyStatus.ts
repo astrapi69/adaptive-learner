@@ -40,24 +40,24 @@
  * Every mounted hook re-renders with the new value.
  */
 
-import {useCallback, useEffect, useState} from "react";
+import { useCallback, useEffect, useState } from "react";
 
-import type {AIProvider} from "../../lib/constants";
-import {readLearnerState} from "../../lib/learning/learnerState";
-import {subscribeSettingsRefresh} from "../../lib/settings/settings-refresh-bus";
-import {getStorage} from "../../storage";
+import type { AIProvider } from "../../lib/constants";
+import { readLearnerState } from "../../lib/learning/learnerState";
+import { subscribeSettingsRefresh } from "../../lib/settings/settings-refresh-bus";
+import { getStorage } from "../../storage";
 
 interface ApiKeyStatus {
-    ready: boolean;
-    hasKey: boolean;
-    activeProvider: AIProvider | null;
-    refresh: () => Promise<void>;
+  ready: boolean;
+  hasKey: boolean;
+  activeProvider: AIProvider | null;
+  refresh: () => Promise<void>;
 }
 
 type Snapshot = {
-    ready: boolean;
-    hasKey: boolean;
-    activeProvider: AIProvider | null;
+  ready: boolean;
+  hasKey: boolean;
+  activeProvider: AIProvider | null;
 };
 
 // Module-level cache keyed by userId. ``null`` userId
@@ -68,48 +68,48 @@ const SUBSCRIBERS = new Set<() => void>();
 const INFLIGHT = new Map<string, Promise<Snapshot>>();
 
 function notifySubscribers() {
-    for (const fn of SUBSCRIBERS) fn();
+  for (const fn of SUBSCRIBERS) fn();
 }
 
 async function fetchSnapshot(userId: string): Promise<Snapshot> {
-    const inflight = INFLIGHT.get(userId);
-    if (inflight) return inflight;
-    const promise = (async () => {
-        try {
-            const settings = await getStorage().settings.get(userId);
-            const provider = settings.active_provider;
-            const flag =
-                provider === "anthropic"
-                    ? settings.has_anthropic_key
-                    : provider === "openai"
-                      ? settings.has_openai_key
-                      : provider === "gemini"
-                        ? settings.has_gemini_key
-                        : false;
-            const snap: Snapshot = {
-                ready: true,
-                hasKey: !!flag,
-                activeProvider: provider,
-            };
-            CACHE.set(userId, snap);
-            return snap;
-        } catch {
-            // Failures are not fatal — the UI just treats the
-            // provider as "no key" and the user gets the same
-            // inline warning a freshly-onboarded user sees.
-            const snap: Snapshot = {
-                ready: true,
-                hasKey: false,
-                activeProvider: null,
-            };
-            CACHE.set(userId, snap);
-            return snap;
-        } finally {
-            INFLIGHT.delete(userId);
-        }
-    })();
-    INFLIGHT.set(userId, promise);
-    return promise;
+  const inflight = INFLIGHT.get(userId);
+  if (inflight) return inflight;
+  const promise = (async () => {
+    try {
+      const settings = await getStorage().settings.get(userId);
+      const provider = settings.active_provider;
+      const flag =
+        provider === "anthropic"
+          ? settings.has_anthropic_key
+          : provider === "openai"
+            ? settings.has_openai_key
+            : provider === "gemini"
+              ? settings.has_gemini_key
+              : false;
+      const snap: Snapshot = {
+        ready: true,
+        hasKey: !!flag,
+        activeProvider: provider,
+      };
+      CACHE.set(userId, snap);
+      return snap;
+    } catch {
+      // Failures are not fatal — the UI just treats the
+      // provider as "no key" and the user gets the same
+      // inline warning a freshly-onboarded user sees.
+      const snap: Snapshot = {
+        ready: true,
+        hasKey: false,
+        activeProvider: null,
+      };
+      CACHE.set(userId, snap);
+      return snap;
+    } finally {
+      INFLIGHT.delete(userId);
+    }
+  })();
+  INFLIGHT.set(userId, promise);
+  return promise;
 }
 
 // The encrypted key-vault import + backup restore mutate the
@@ -124,11 +124,11 @@ async function fetchSnapshot(userId: string): Promise<Snapshot> {
 let busWired = false;
 
 function ensureBusWiring(): void {
-    if (busWired) return;
-    busWired = true;
-    subscribeSettingsRefresh(() => {
-        void refreshApiKeyStatus();
-    });
+  if (busWired) return;
+  busWired = true;
+  subscribeSettingsRefresh(() => {
+    void refreshApiKeyStatus();
+  });
 }
 
 /**
@@ -137,54 +137,53 @@ function ensureBusWiring(): void {
  * they re-fetch + re-render.
  */
 export async function refreshApiKeyStatus(): Promise<void> {
-    const userId = readLearnerState().userId;
-    if (!userId) return;
-    CACHE.delete(userId);
-    INFLIGHT.delete(userId);
-    await fetchSnapshot(userId);
-    notifySubscribers();
+  const userId = readLearnerState().userId;
+  if (!userId) return;
+  CACHE.delete(userId);
+  INFLIGHT.delete(userId);
+  await fetchSnapshot(userId);
+  notifySubscribers();
 }
 
 /** Test-only hook: drop the module-level cache between tests. */
 export function _resetApiKeyStatusCacheForTests(): void {
-    CACHE.clear();
-    INFLIGHT.clear();
-    SUBSCRIBERS.clear();
+  CACHE.clear();
+  INFLIGHT.clear();
+  SUBSCRIBERS.clear();
 }
 
 export function useApiKeyStatus(): ApiKeyStatus {
-    const userId = readLearnerState().userId;
-    const [, force] = useState(0);
-    const snapshot: Snapshot =
-        (userId && CACHE.get(userId)) || {
-            ready: false,
-            hasKey: false,
-            activeProvider: null,
-        };
+  const userId = readLearnerState().userId;
+  const [, force] = useState(0);
+  const snapshot: Snapshot = (userId && CACHE.get(userId)) || {
+    ready: false,
+    hasKey: false,
+    activeProvider: null,
+  };
 
-    useEffect(() => {
-        ensureBusWiring();
-        if (!userId) return;
-        if (!CACHE.has(userId)) {
-            void fetchSnapshot(userId).then(() => {
-                force((v) => v + 1);
-            });
-        }
-        const subscriber = () => force((v) => v + 1);
-        SUBSCRIBERS.add(subscriber);
-        return () => {
-            SUBSCRIBERS.delete(subscriber);
-        };
-    }, [userId]);
-
-    const refresh = useCallback(async () => {
-        await refreshApiKeyStatus();
-    }, []);
-
-    return {
-        ready: snapshot.ready,
-        hasKey: snapshot.hasKey,
-        activeProvider: snapshot.activeProvider,
-        refresh,
+  useEffect(() => {
+    ensureBusWiring();
+    if (!userId) return;
+    if (!CACHE.has(userId)) {
+      void fetchSnapshot(userId).then(() => {
+        force((v) => v + 1);
+      });
+    }
+    const subscriber = () => force((v) => v + 1);
+    SUBSCRIBERS.add(subscriber);
+    return () => {
+      SUBSCRIBERS.delete(subscriber);
     };
+  }, [userId]);
+
+  const refresh = useCallback(async () => {
+    await refreshApiKeyStatus();
+  }, []);
+
+  return {
+    ready: snapshot.ready,
+    hasKey: snapshot.hasKey,
+    activeProvider: snapshot.activeProvider,
+    refresh,
+  };
 }

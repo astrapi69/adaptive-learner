@@ -19,7 +19,11 @@ export interface RunnerNoticeProps {
 }
 
 /** A ``lesson-step`` section with one line of secondary text. */
-export default function RunnerNotice({ testId, text, role }: RunnerNoticeProps) {
+export default function RunnerNotice({
+  testId,
+  text,
+  role,
+}: RunnerNoticeProps) {
   return (
     <section className="lesson-step" data-testid={testId} role={role}>
       <p className="text-fg-secondary">{text}</p>

@@ -4,39 +4,37 @@
  * click-to-navigate behaviour. Registered as nodeType ``"lesson"``.
  */
 
-import {Handle, Position, type Node, type NodeProps} from "@xyflow/react";
-import {useNavigate} from "react-router";
+import { Handle, Position, type Node, type NodeProps } from "@xyflow/react";
+import { useNavigate } from "react-router";
 
-import {LessonNodeView, type LessonNodeData} from "./LessonNodeView";
+import { LessonNodeView, type LessonNodeData } from "./LessonNodeView";
 
 export type LessonFlowNode = Node<LessonNodeData, "lesson">;
 
-export default function LessonNode({data}: NodeProps<LessonFlowNode>) {
-    const navigate = useNavigate();
-    return (
-        <>
-            <Handle
-                type="target"
-                position={Position.Top}
-                className="lesson-node-handle"
-            />
-            <LessonNodeView
-                data={data}
-                onActivate={() =>
-                    navigate(
-                        `/lesson/${encodeURIComponent(
-                            data.setSlug,
-                        )}/${encodeURIComponent(
-                            data.setId,
-                        )}/${encodeURIComponent(data.lessonFilename)}`,
-                    )
-                }
-            />
-            <Handle
-                type="source"
-                position={Position.Bottom}
-                className="lesson-node-handle"
-            />
-        </>
-    );
+export default function LessonNode({ data }: NodeProps<LessonFlowNode>) {
+  const navigate = useNavigate();
+  return (
+    <>
+      <Handle
+        type="target"
+        position={Position.Top}
+        className="lesson-node-handle"
+      />
+      <LessonNodeView
+        data={data}
+        onActivate={() =>
+          navigate(
+            `/lesson/${encodeURIComponent(data.setSlug)}/${encodeURIComponent(
+              data.setId,
+            )}/${encodeURIComponent(data.lessonFilename)}`,
+          )
+        }
+      />
+      <Handle
+        type="source"
+        position={Position.Bottom}
+        className="lesson-node-handle"
+      />
+    </>
+  );
 }

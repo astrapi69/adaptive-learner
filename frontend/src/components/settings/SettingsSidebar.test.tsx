@@ -8,7 +8,9 @@ const groups: SidebarGroup[] = [
   {
     key: "general",
     label: "General",
-    items: [{ value: "general", label: "General", testId: "settings-tab-general" }],
+    items: [
+      { value: "general", label: "General", testId: "settings-tab-general" },
+    ],
   },
   {
     key: "learning",
@@ -21,33 +23,60 @@ const groups: SidebarGroup[] = [
   {
     key: "danger",
     variant: "danger",
-    items: [{ value: "danger", label: "Danger", testId: "settings-tab-danger" }],
+    items: [
+      { value: "danger", label: "Danger", testId: "settings-tab-danger" },
+    ],
   },
 ];
 
 describe("SettingsSidebar", () => {
   it("renders every group and item", () => {
-    render(<SettingsSidebar groups={groups} activeTab="general" onChange={vi.fn()} />);
+    render(
+      <SettingsSidebar
+        groups={groups}
+        activeTab="general"
+        onChange={vi.fn()}
+      />,
+    );
     expect(screen.getByTestId("settings-tabs")).toBeInTheDocument();
     expect(screen.getByTestId("settings-group-general")).toBeInTheDocument();
     expect(screen.getByTestId("settings-tab-ai")).toHaveTextContent("AI");
   });
 
   it("marks the active item with aria-current=page", () => {
-    render(<SettingsSidebar groups={groups} activeTab="ai" onChange={vi.fn()} />);
-    expect(screen.getByTestId("settings-tab-ai")).toHaveAttribute("aria-current", "page");
-    expect(screen.getByTestId("settings-tab-general")).not.toHaveAttribute("aria-current");
+    render(
+      <SettingsSidebar groups={groups} activeTab="ai" onChange={vi.fn()} />,
+    );
+    expect(screen.getByTestId("settings-tab-ai")).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(screen.getByTestId("settings-tab-general")).not.toHaveAttribute(
+      "aria-current",
+    );
   });
 
   it("calls onChange with the tab value on click", () => {
     const onChange = vi.fn();
-    render(<SettingsSidebar groups={groups} activeTab="general" onChange={onChange} />);
+    render(
+      <SettingsSidebar
+        groups={groups}
+        activeTab="general"
+        onChange={onChange}
+      />,
+    );
     fireEvent.click(screen.getByTestId("settings-tab-learning"));
     expect(onChange).toHaveBeenCalledWith("learning");
   });
 
   it("renders a danger group without a header", () => {
-    render(<SettingsSidebar groups={groups} activeTab="general" onChange={vi.fn()} />);
+    render(
+      <SettingsSidebar
+        groups={groups}
+        activeTab="general"
+        onChange={vi.fn()}
+      />,
+    );
     const dangerGroup = screen.getByTestId("settings-group-danger");
     expect(dangerGroup).toBeInTheDocument();
     // danger variant: no <h2> header, but the item is present
@@ -64,14 +93,30 @@ describe("SettingsSidebar", () => {
   // e.g. word-tiles-editor.tsx, is an explicit per-component border-0).
   // Same defect class #2498 fixed for FilterMenuButton/SetActionsMenu.
   it("resets the native list marker on the group <ul> (#2498 sibling)", () => {
-    render(<SettingsSidebar groups={groups} activeTab="general" onChange={vi.fn()} />);
+    render(
+      <SettingsSidebar
+        groups={groups}
+        activeTab="general"
+        onChange={vi.fn()}
+      />,
+    );
     const list = screen.getByTestId("settings-tab-general").closest("ul");
     expect(list?.className).toContain("list-none");
   });
 
   it("resets the native UA button border on every item (#2498 sibling)", () => {
-    render(<SettingsSidebar groups={groups} activeTab="general" onChange={vi.fn()} />);
-    expect(screen.getByTestId("settings-tab-general").className).toContain("border-0");
-    expect(screen.getByTestId("settings-tab-danger").className).toContain("border-0");
+    render(
+      <SettingsSidebar
+        groups={groups}
+        activeTab="general"
+        onChange={vi.fn()}
+      />,
+    );
+    expect(screen.getByTestId("settings-tab-general").className).toContain(
+      "border-0",
+    );
+    expect(screen.getByTestId("settings-tab-danger").className).toContain(
+      "border-0",
+    );
   });
 });

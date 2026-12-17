@@ -2,7 +2,7 @@
  * EXP-018 / Phase 62 — direction-strategy preference.
  */
 
-import {afterEach, describe, expect, it} from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 
 import {
   DEFAULT_DIRECTION_STRATEGY,

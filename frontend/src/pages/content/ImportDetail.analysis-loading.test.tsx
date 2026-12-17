@@ -40,7 +40,13 @@ const h = vi.hoisted(() => {
     model: null as string | null,
     analysis_result: null as unknown,
     messages: [
-      { id: "m0", role: "user", content: "hi", order_index: 0, timestamp: null },
+      {
+        id: "m0",
+        role: "user",
+        content: "hi",
+        order_index: 0,
+        timestamp: null,
+      },
       {
         id: "m1",
         role: "assistant",
@@ -53,10 +59,12 @@ const h = vi.hoisted(() => {
   return {
     detail,
     analyzeConversationMock: vi.fn(),
-    saveAnalysisMock: vi.fn(async (_id: string, body: { analysis_result: unknown }) => ({
-      ...detail,
-      analysis_result: body.analysis_result,
-    })),
+    saveAnalysisMock: vi.fn(
+      async (_id: string, body: { analysis_result: unknown }) => ({
+        ...detail,
+        analysis_result: body.analysis_result,
+      }),
+    ),
     notifyMock: {
       error: vi.fn(),
       success: vi.fn(),
@@ -147,10 +155,14 @@ describe("ImportDetail analysis loading indicator", () => {
     const btn = await screen.findByTestId("analyze-button");
     fireEvent.click(btn);
 
-    await waitFor(() => expect(screen.getByTestId("analysis-loading")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("analysis-loading")).toBeInTheDocument(),
+    );
     expect(screen.getByTestId("analyze-spinner")).toBeInTheDocument();
     expect(screen.getByTestId("analyze-button")).toBeDisabled();
-    expect(screen.getByTestId("analysis-phase").textContent).toContain("Step 1/3");
+    expect(screen.getByTestId("analysis-phase").textContent).toContain(
+      "Step 1/3",
+    );
     expect(screen.getByTestId("cancel-analysis-button")).toBeInTheDocument();
   });
 
@@ -166,13 +178,19 @@ describe("ImportDetail analysis loading indicator", () => {
     renderDetail();
     const btn = await screen.findByTestId("analyze-button");
     fireEvent.click(btn);
-    await waitFor(() => expect(screen.getByTestId("analysis-loading")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("analysis-loading")).toBeInTheDocument(),
+    );
 
     fireEvent.click(screen.getByTestId("cancel-analysis-button"));
 
-    await waitFor(() => expect(screen.queryByTestId("analysis-loading")).not.toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.queryByTestId("analysis-loading")).not.toBeInTheDocument(),
+    );
     expect(screen.getByTestId("analyze-button")).not.toBeDisabled();
-    expect(screen.queryByTestId("analysis-error-inline")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("analysis-error-inline"),
+    ).not.toBeInTheDocument();
   });
 
   it("renders a friendly inline error when analysis fails", async () => {

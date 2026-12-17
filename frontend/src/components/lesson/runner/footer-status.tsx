@@ -19,7 +19,14 @@
  * <FooterStatusLine testId="lesson-footer-status" />
  */
 
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 
 interface FooterStatusValue {
   text: string | null;
@@ -34,7 +41,11 @@ const FooterStatusContext = createContext<FooterStatusValue>(NOOP);
 export function FooterStatusProvider({ children }: { children: ReactNode }) {
   const [text, setText] = useState<string | null>(null);
   const value = useMemo(() => ({ text, setText }), [text]);
-  return <FooterStatusContext.Provider value={value}>{children}</FooterStatusContext.Provider>;
+  return (
+    <FooterStatusContext.Provider value={value}>
+      {children}
+    </FooterStatusContext.Provider>
+  );
 }
 
 /** Publish ``text`` (or clear it with ``null``) while the caller is mounted. */

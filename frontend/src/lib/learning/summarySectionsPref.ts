@@ -93,7 +93,8 @@ const KEY_ORDER = "adaptive-learner.lesson.summary_sections_order";
 const LEGACY_SECTIONS_KEY = "adaptive-learner.lesson.summary_sections";
 
 /** The #1376 single-key predecessor of the ``correction`` flag. */
-const LEGACY_CORRECTION_KEY = "adaptive-learner.lesson.correction_round_enabled";
+const LEGACY_CORRECTION_KEY =
+  "adaptive-learner.lesson.correction_round_enabled";
 
 export const SUMMARY_SECTIONS_CHANGE_EVENT =
   "adaptive-learner:summary-sections-pref";
@@ -164,7 +165,10 @@ export function sanitizeSummarySections(raw: unknown): SummarySectionsConfig {
       if (!isKnown(id) || seen.has(id)) continue;
       const enabledRaw = (entry as { enabled?: unknown }).enabled;
       seen.add(id);
-      result.push({ id, enabled: typeof enabledRaw === "boolean" ? enabledRaw : true });
+      result.push({
+        id,
+        enabled: typeof enabledRaw === "boolean" ? enabledRaw : true,
+      });
     }
   }
   // Nothing usable stored: a fresh install, not a migration - the compact set.
@@ -172,7 +176,9 @@ export function sanitizeSummarySections(raw: unknown): SummarySectionsConfig {
   for (const id of DEFAULT_SUMMARY_SECTION_ORDER) {
     if (seen.has(id)) continue;
     const anchor = INSERT_BEFORE[id];
-    const at = anchor ? result.findIndex((section) => section.id === anchor) : -1;
+    const at = anchor
+      ? result.findIndex((section) => section.id === anchor)
+      : -1;
     result.splice(at === -1 ? result.length : at, 0, { id, enabled: true });
   }
   return result;

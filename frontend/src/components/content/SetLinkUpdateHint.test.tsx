@@ -5,7 +5,13 @@
  */
 
 import "@testing-library/jest-dom/vitest";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import type { UpdateState, UpdateStore } from "@astrapi69/pwa-update";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -53,7 +59,10 @@ function makeStore(afterCheck: Partial<UpdateState> | Error) {
 }
 
 function setOnline(online: boolean) {
-  Object.defineProperty(navigator, "onLine", { value: online, configurable: true });
+  Object.defineProperty(navigator, "onLine", {
+    value: online,
+    configurable: true,
+  });
 }
 
 describe("SetLinkUpdateHint", () => {
@@ -64,13 +73,18 @@ describe("SetLinkUpdateHint", () => {
   afterEach(() => setOnline(true));
 
   it("offers the update when the check finds a newer build, and applies it on click", async () => {
-    const { store, checkNow, apply } = makeStore({ phase: "available", updateAvailable: true });
+    const { store, checkNow, apply } = makeStore({
+      phase: "available",
+      updateAvailable: true,
+    });
     render(<SetLinkUpdateHint store={store} />);
 
     const hint = await screen.findByTestId("set-link-update-hint");
     expect(checkNow).toHaveBeenCalledTimes(1);
     expect(hint).toHaveTextContent("A new version is available.");
-    expect(screen.queryByTestId("set-link-update-restart")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("set-link-update-restart"),
+    ).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByTestId("set-link-update-apply"));
     expect(apply).toHaveBeenCalledTimes(1);
@@ -79,13 +93,20 @@ describe("SetLinkUpdateHint", () => {
   it("shows an update the store already knows, even when its banner was dismissed", async () => {
     const { store } = makeStore({ updateAvailable: true, dismissed: true });
     render(<SetLinkUpdateHint store={store} />);
-    expect(await screen.findByTestId("set-link-update-apply")).toBeInTheDocument();
+    expect(
+      await screen.findByTestId("set-link-update-apply"),
+    ).toBeInTheDocument();
   });
 
   it("names the full restart where the runtime needs one", async () => {
-    const { store } = makeStore({ updateAvailable: true, needsFullRestart: true });
+    const { store } = makeStore({
+      updateAvailable: true,
+      needsFullRestart: true,
+    });
     render(<SetLinkUpdateHint store={store} />);
-    expect(await screen.findByTestId("set-link-update-restart")).toBeInTheDocument();
+    expect(
+      await screen.findByTestId("set-link-update-restart"),
+    ).toBeInTheDocument();
   });
 
   it.each([
@@ -97,7 +118,9 @@ describe("SetLinkUpdateHint", () => {
     render(<SetLinkUpdateHint store={store} />);
     await waitFor(() => expect(checkNow).toHaveBeenCalledTimes(1));
     await act(async () => {});
-    expect(screen.queryByTestId("set-link-update-hint")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("set-link-update-hint"),
+    ).not.toBeInTheDocument();
   });
 
   it.each([
@@ -110,6 +133,8 @@ describe("SetLinkUpdateHint", () => {
     render(<SetLinkUpdateHint store={store} />);
     await act(async () => {});
     expect(checkNow).not.toHaveBeenCalled();
-    expect(screen.queryByTestId("set-link-update-hint")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("set-link-update-hint"),
+    ).not.toBeInTheDocument();
   });
 });

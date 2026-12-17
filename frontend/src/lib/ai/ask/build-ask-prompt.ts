@@ -64,7 +64,9 @@ export function buildAskAiMessages(
       ? `the topic "${context.domain}"`
       : context.targetLanguage
         ? `${context.targetLanguage}${
-            context.sourceLanguage ? ` (explained in ${context.sourceLanguage})` : ""
+            context.sourceLanguage
+              ? ` (explained in ${context.sourceLanguage})`
+              : ""
           }`
         : "this lesson";
 

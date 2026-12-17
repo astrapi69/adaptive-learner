@@ -19,7 +19,10 @@ export default function ContentBookCompanions({
   if (entries.length === 0) return null;
 
   return (
-    <section className="mb-4 flex flex-col gap-2" data-testid="content-book-companions">
+    <section
+      className="mb-4 flex flex-col gap-2"
+      data-testid="content-book-companions"
+    >
       {entries.map(([source, book]) => (
         <BookCompanion key={source} book={book} source={source} />
       ))}

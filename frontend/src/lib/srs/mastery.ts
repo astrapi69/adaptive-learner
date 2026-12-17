@@ -11,7 +11,7 @@
  * Mirror of ``app.services.element_errors.is_fully_mastered``.
  */
 
-import type {ElementError} from "../../storage/types";
+import type { ElementError } from "../../storage/types";
 
 export const RECEPTIVE = "target_to_source";
 export const PRODUCTIVE = "source_to_target";
@@ -75,5 +75,5 @@ export function masteryCounts(rows: readonly ElementError[]): MasteryCounts {
   for (const list of byElement.values()) {
     if (isFullyMastered(list)) fully += 1;
   }
-  return {receptive, productive, fully};
+  return { receptive, productive, fully };
 }

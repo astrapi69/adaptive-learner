@@ -19,7 +19,10 @@
  * payload itself came from the backend (API mode) or Dexie.
  */
 
-import {MANAGED_USER_DATA_KEYS, mirrorUserData} from "../../storage/dexie/dexie-user-data";
+import {
+  MANAGED_USER_DATA_KEYS,
+  mirrorUserData,
+} from "../../storage/dexie/dexie-user-data";
 
 /**
  * Substring patterns (case-insensitive) whose `localStorage` keys are
@@ -46,20 +49,20 @@ import {MANAGED_USER_DATA_KEYS, mirrorUserData} from "../../storage/dexie/dexie-
  *    keys stay carried on purpose (#2785).
  */
 export const BACKUP_EXCLUDED_LOCALSTORAGE_PATTERNS: readonly string[] = [
-    "github_token",
-    "content_repo_token",
-    "api_key",
-    "apikey",
-    "secret",
-    "password",
-    "storage_mode",
-    "last_backup_at",
-    "sync-queue",
-    "search_index::",
-    "media-resources",
-    "auto_backup_session_counter",
-    "auto_backup_last_at",
-    "sync.last_sync_at",
+  "github_token",
+  "content_repo_token",
+  "api_key",
+  "apikey",
+  "secret",
+  "password",
+  "storage_mode",
+  "last_backup_at",
+  "sync-queue",
+  "search_index::",
+  "media-resources",
+  "auto_backup_session_counter",
+  "auto_backup_last_at",
+  "sync.last_sync_at",
 ];
 
 /**
@@ -70,8 +73,8 @@ export const BACKUP_EXCLUDED_LOCALSTORAGE_PATTERNS: readonly string[] = [
  * it imports.
  */
 const BACKUP_IDENTITY_LOCALSTORAGE_KEYS: readonly string[] = [
-    "adaptive-learner.user_id",
-    "adaptive-learner.project_id",
+  "adaptive-learner.user_id",
+  "adaptive-learner.project_id",
 ];
 
 /** App namespace — only our own keys are snapshotted, never third-party. */
@@ -81,11 +84,11 @@ const APP_PREFIX = "adaptive-learner.";
  *  device-local boot setting or the device's active learner).
  *  Case-insensitive substring match, exact match for the identity keys. */
 export function isExcludedLocalStorageKey(key: string): boolean {
-    if (BACKUP_IDENTITY_LOCALSTORAGE_KEYS.includes(key)) return true;
-    const lower = key.toLowerCase();
-    return BACKUP_EXCLUDED_LOCALSTORAGE_PATTERNS.some((pattern) =>
-        lower.includes(pattern),
-    );
+  if (BACKUP_IDENTITY_LOCALSTORAGE_KEYS.includes(key)) return true;
+  const lower = key.toLowerCase();
+  return BACKUP_EXCLUDED_LOCALSTORAGE_PATTERNS.some((pattern) =>
+    lower.includes(pattern),
+  );
 }
 
 /**
@@ -95,20 +98,20 @@ export function isExcludedLocalStorageKey(key: string): boolean {
  * `localStorage` yields an empty snapshot).
  */
 export function captureLocalStorageSnapshot(): Record<string, string> {
-    const snapshot: Record<string, string> = {};
-    try {
-        for (let i = 0; i < localStorage.length; i++) {
-            const key = localStorage.key(i);
-            if (key === null) continue;
-            if (!key.startsWith(APP_PREFIX)) continue;
-            if (isExcludedLocalStorageKey(key)) continue;
-            const value = localStorage.getItem(key);
-            if (value !== null) snapshot[key] = value;
-        }
-    } catch {
-        /* localStorage unavailable — return whatever was collected */
+  const snapshot: Record<string, string> = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key === null) continue;
+      if (!key.startsWith(APP_PREFIX)) continue;
+      if (isExcludedLocalStorageKey(key)) continue;
+      const value = localStorage.getItem(key);
+      if (value !== null) snapshot[key] = value;
     }
-    return snapshot;
+  } catch {
+    /* localStorage unavailable — return whatever was collected */
+  }
+  return snapshot;
 }
 
 /**
@@ -122,24 +125,28 @@ export function captureLocalStorageSnapshot(): Record<string, string> {
  *   `undefined`/`null` for a legacy backup (then this is a no-op).
  */
 export function applyLocalStorageSnapshot(
-    snapshot: Record<string, string> | undefined | null,
+  snapshot: Record<string, string> | undefined | null,
 ): number {
-    if (snapshot === null || snapshot === undefined || typeof snapshot !== "object") {
-        return 0;
+  if (
+    snapshot === null ||
+    snapshot === undefined ||
+    typeof snapshot !== "object"
+  ) {
+    return 0;
+  }
+  let applied = 0;
+  try {
+    for (const [key, value] of Object.entries(snapshot)) {
+      if (typeof key !== "string" || typeof value !== "string") continue;
+      if (!key.startsWith(APP_PREFIX)) continue;
+      if (isExcludedLocalStorageKey(key)) continue;
+      localStorage.setItem(key, value);
+      applied++;
     }
-    let applied = 0;
-    try {
-        for (const [key, value] of Object.entries(snapshot)) {
-            if (typeof key !== "string" || typeof value !== "string") continue;
-            if (!key.startsWith(APP_PREFIX)) continue;
-            if (isExcludedLocalStorageKey(key)) continue;
-            localStorage.setItem(key, value);
-            applied++;
-        }
-    } catch {
-        /* localStorage unavailable — partial apply is acceptable */
-    }
-    return applied;
+  } catch {
+    /* localStorage unavailable — partial apply is acceptable */
+  }
+  return applied;
 }
 
 /**
@@ -148,9 +155,9 @@ export function applyLocalStorageSnapshot(
  * `.alb`/`.json` carries the user's preferences + contributions.
  */
 export function withLocalStorageSnapshot<
-    T extends {local_storage?: Record<string, string>},
+  T extends { local_storage?: Record<string, string> },
 >(payload: T): T {
-    return {...payload, local_storage: captureLocalStorageSnapshot()};
+  return { ...payload, local_storage: captureLocalStorageSnapshot() };
 }
 
 /**
@@ -165,19 +172,26 @@ export function withLocalStorageSnapshot<
  * rehomeLocalStorageSnapshot({k: '{"u-b":1}'}, "u-b", "u-a"); // {k: '{"u-a":1}'}
  */
 export function rehomeLocalStorageSnapshot(
-    snapshot: Record<string, string> | undefined | null,
-    sourceUserId: string | null,
-    targetUserId: string,
+  snapshot: Record<string, string> | undefined | null,
+  sourceUserId: string | null,
+  targetUserId: string,
 ): Record<string, string> | undefined | null {
-    if (snapshot == null || typeof snapshot !== "object") return snapshot;
-    if (sourceUserId === null || sourceUserId === "" || sourceUserId === targetUserId) {
-        return snapshot;
-    }
-    const out: Record<string, string> = {};
-    for (const [key, value] of Object.entries(snapshot)) {
-        out[key] = typeof value === "string" ? value.split(sourceUserId).join(targetUserId) : value;
-    }
-    return out;
+  if (snapshot == null || typeof snapshot !== "object") return snapshot;
+  if (
+    sourceUserId === null ||
+    sourceUserId === "" ||
+    sourceUserId === targetUserId
+  ) {
+    return snapshot;
+  }
+  const out: Record<string, string> = {};
+  for (const [key, value] of Object.entries(snapshot)) {
+    out[key] =
+      typeof value === "string"
+        ? value.split(sourceUserId).join(targetUserId)
+        : value;
+  }
+  return out;
 }
 
 /**
@@ -193,15 +207,16 @@ export function rehomeLocalStorageSnapshot(
  * await restoreLocalStorageSnapshot(payload.local_storage);
  */
 export async function restoreLocalStorageSnapshot(
-    snapshot: Record<string, string> | undefined | null,
+  snapshot: Record<string, string> | undefined | null,
 ): Promise<number> {
-    const applied = applyLocalStorageSnapshot(snapshot);
-    if (applied === 0 || snapshot === null || snapshot === undefined) return applied;
-    const managed = new Set<string>(MANAGED_USER_DATA_KEYS);
-    for (const [key, value] of Object.entries(snapshot)) {
-        if (!managed.has(key) || typeof value !== "string") continue;
-        if (isExcludedLocalStorageKey(key)) continue;
-        await mirrorUserData(key, value);
-    }
+  const applied = applyLocalStorageSnapshot(snapshot);
+  if (applied === 0 || snapshot === null || snapshot === undefined)
     return applied;
+  const managed = new Set<string>(MANAGED_USER_DATA_KEYS);
+  for (const [key, value] of Object.entries(snapshot)) {
+    if (!managed.has(key) || typeof value !== "string") continue;
+    if (isExcludedLocalStorageKey(key)) continue;
+    await mirrorUserData(key, value);
+  }
+  return applied;
 }

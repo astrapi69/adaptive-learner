@@ -15,14 +15,14 @@
  * + provider live in ``hooks/lesson/modes/useTestMode``.
  */
 
-import type {ExerciseScored} from "../../components/exercises/shell/exercise-control";
+import type { ExerciseScored } from "../../components/exercises/shell/exercise-control";
 
 /** True only in a build that opted in via ``VITE_TEST_MODE`` (``"true"`` /
  *  ``"1"``). Unset - the default for the regular and current GH-Pages builds -
  *  is false, so test mode is not reachable there at all. */
 export function isTestModeAvailable(): boolean {
-    const raw = String(import.meta.env.VITE_TEST_MODE ?? "").toLowerCase();
-    return raw === "true" || raw === "1";
+  const raw = String(import.meta.env.VITE_TEST_MODE ?? "").toLowerCase();
+  return raw === "true" || raw === "1";
 }
 
 /** Rewrite a scored outcome so it counts as fully correct: the aggregate hits
@@ -31,12 +31,12 @@ export function isTestModeAvailable(): boolean {
  *  right - "no evaluation", not "guess the right answer". The returned object
  *  is a copy; the input is not mutated. */
 export function forceCorrect(scored: ExerciseScored): ExerciseScored {
-    return {
-        ...scored,
-        correct: scored.total,
-        attempts: scored.attempts.map((attempt) => ({
-            ...attempt,
-            correct: true,
-        })),
-    };
+  return {
+    ...scored,
+    correct: scored.total,
+    attempts: scored.attempts.map((attempt) => ({
+      ...attempt,
+      correct: true,
+    })),
+  };
 }

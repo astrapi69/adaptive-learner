@@ -81,7 +81,10 @@ describe("SetSummary - element_type localization (#2981)", () => {
     _resetEngineForTests();
     addCatalog("de", {
       set_summary: {
-        element_type: { vocabulary: "Wortschatz", grammar_rule: "Grammatikregel" },
+        element_type: {
+          vocabulary: "Wortschatz",
+          grammar_rule: "Grammatikregel",
+        },
       },
     });
     listErrors.mockReset();
@@ -110,7 +113,9 @@ describe("SetSummary - element_type localization (#2981)", () => {
   });
 
   it("falls back to the raw string for an element_type with no translation", async () => {
-    listErrors.mockResolvedValue([error({ id: "e3", element_type: "some_future_type" })]);
+    listErrors.mockResolvedValue([
+      error({ id: "e3", element_type: "some_future_type" }),
+    ]);
 
     renderPage();
 

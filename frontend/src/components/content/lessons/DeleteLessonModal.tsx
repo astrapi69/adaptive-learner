@@ -36,11 +36,12 @@ export default function DeleteLessonModal({
         aria-modal="true"
         aria-labelledby="delete-lesson-title"
       >
-        <ModalTitle id="delete-lesson-title">
-          {target.title}
-        </ModalTitle>
+        <ModalTitle id="delete-lesson-title">{target.title}</ModalTitle>
         <p>
-          {t("content.my_lessons.delete_confirm", "Delete this lesson? This cannot be undone.")}
+          {t(
+            "content.my_lessons.delete_confirm",
+            "Delete this lesson? This cannot be undone.",
+          )}
         </p>
         <div className="mt-4 flex justify-end gap-3 max-[769px]:flex-col max-[769px]:items-stretch max-[769px]:gap-2">
           <Button

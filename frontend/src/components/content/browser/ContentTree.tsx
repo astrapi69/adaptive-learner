@@ -10,7 +10,14 @@
  * props.
  */
 
-import { Brain, Calculator, ChevronDown, ChevronRight, Code, GraduationCap } from "lucide-react";
+import {
+  Brain,
+  Calculator,
+  ChevronDown,
+  ChevronRight,
+  Code,
+  GraduationCap,
+} from "lucide-react";
 
 import { useI18n } from "../../../hooks/ui/useI18n";
 import {
@@ -20,8 +27,14 @@ import {
   type TargetGroup,
 } from "../../../lib/content/browse/discovery/content-tree";
 import { languageDisplayName } from "../../../lib/content/language/language-names";
-import { booksForDomain, type BookRecommendations } from "../../../lib/content/media/book-recommendations";
-import { mediaForDomain, type MediaResource } from "../../../lib/content/media/media-loader";
+import {
+  booksForDomain,
+  type BookRecommendations,
+} from "../../../lib/content/media/book-recommendations";
+import {
+  mediaForDomain,
+  type MediaResource,
+} from "../../../lib/content/media/media-loader";
 import type { ContentSetEntry, SetStatus } from "../../../storage/types";
 import BookRecommendationsSection from "../media/BookRecommendations";
 import ContentSetRow, { type DownloadState } from "./ContentSetRow";
@@ -128,7 +141,9 @@ export default function ContentTree({
     <ContentSetRow
       key={`${entry.source}#${entry.id}`}
       entry={entry}
-      downloadState={setRow.perSetState[`${entry.source}#${entry.id}`] ?? "idle"}
+      downloadState={
+        setRow.perSetState[`${entry.source}#${entry.id}`] ?? "idle"
+      }
       online={setRow.online}
       repoMeta={setRow.repoMeta}
       recommendedSources={setRow.recommendedSources}
@@ -145,7 +160,9 @@ export default function ContentTree({
       onRestart={setRow.onRestart}
       onEditAsCopy={setRow.onEditAsCopy}
       selectable={setRow.selectable}
-      selected={setRow.selectedKeys?.has(`${entry.source}#${entry.id}`) ?? false}
+      selected={
+        setRow.selectedKeys?.has(`${entry.source}#${entry.id}`) ?? false
+      }
       onToggleSelect={setRow.onToggleSelect}
     />
   );
@@ -157,7 +174,11 @@ export default function ContentTree({
     const isCollapsed = collapsed[nodeId] === true;
     const targetName = languageDisplayName(group.targetLanguage, lang);
     return (
-      <div key={nodeId} className="content-target-group" data-testid={`content-target-${nodeId}`}>
+      <div
+        key={nodeId}
+        className="content-target-group"
+        data-testid={`content-target-${nodeId}`}
+      >
         <button
           type="button"
           className="content-tree-toggle"
@@ -171,8 +192,11 @@ export default function ContentTree({
             <ChevronDown size={16} aria-hidden="true" />
           )}
           <span className="content-tree-label">
-            {t("content.tree.learn", "Learn {lang}").replace("{lang}", targetName)} (
-            {group.targetLanguage.toUpperCase()})
+            {t("content.tree.learn", "Learn {lang}").replace(
+              "{lang}",
+              targetName,
+            )}{" "}
+            ({group.targetLanguage.toUpperCase()})
           </span>
           <span className="content-tree-count">
             {group.setCount} {t("content.tree.sets", "sets")}
@@ -187,9 +211,13 @@ export default function ContentTree({
                 data-testid={`content-level-${nodeId}-${levelGroup.level}`}
               >
                 <h3 className="content-level-title">
-                  {levelGroup.level} · {levelGroup.sets.length} {t("content.lessons", "lessons")}
+                  {levelGroup.level} · {levelGroup.sets.length}{" "}
+                  {t("content.lessons", "lessons")}
                   {levelGroup.userLessons.length > 0 && (
-                    <span className="content-level-own-count text-fg-muted" data-testid={`content-level-${nodeId}-${levelGroup.level}-own-count`}>
+                    <span
+                      className="content-level-own-count text-fg-muted"
+                      data-testid={`content-level-${nodeId}-${levelGroup.level}-own-count`}
+                    >
                       {" ("}
                       {t("content.tree.plus_own", "+{n} own").replace(
                         "{n}",
@@ -212,7 +240,9 @@ export default function ContentTree({
   };
 
   const renderSourceTargets = (group: SourceGroup) =>
-    group.targets.map((target) => renderTargetGroup(group.sourceLanguage, target));
+    group.targets.map((target) =>
+      renderTargetGroup(group.sourceLanguage, target),
+    );
 
   // Domain icon for the knowledge ("Wissen") section. Unknown domains
   // fall back to a graduation-cap glyph.
@@ -224,19 +254,30 @@ export default function ContentTree({
   };
 
   const domainLabel = (domain: string) =>
-    t(`content.tree.domain_${domain}`, domain.charAt(0).toUpperCase() + domain.slice(1));
+    t(
+      `content.tree.domain_${domain}`,
+      domain.charAt(0).toUpperCase() + domain.slice(1),
+    );
 
   return (
     <div className="content-tree" data-testid="content-tree">
       {/* Primary: the source language(s) the learner speaks. */}
       {tree.primary.length > 0 && (
-        <section className="content-source-primary w-full" data-testid="content-source-primary">
+        <section
+          className="content-source-primary w-full"
+          data-testid="content-source-primary"
+        >
           <h2 className="content-source-heading">
             {t("content.tree.i_speak", "I speak")}:{" "}
-            {tree.primary.map((g) => languageDisplayName(g.sourceLanguage, lang)).join(", ")}
+            {tree.primary
+              .map((g) => languageDisplayName(g.sourceLanguage, lang))
+              .join(", ")}
           </h2>
           {tree.primary.map((group) => (
-            <div key={group.sourceLanguage} data-testid={`content-source-${group.sourceLanguage}`}>
+            <div
+              key={group.sourceLanguage}
+              data-testid={`content-source-${group.sourceLanguage}`}
+            >
               {tree.primary.length > 1 && (
                 <h3 className="content-source-sub">
                   {languageDisplayName(group.sourceLanguage, lang)}
@@ -259,7 +300,10 @@ export default function ContentTree({
 
       {/* Other source languages — collapsed by default. */}
       {tree.other.length > 0 && (
-        <section className="content-source-other w-full" data-testid="content-source-other">
+        <section
+          className="content-source-other w-full"
+          data-testid="content-source-other"
+        >
           <button
             type="button"
             className="content-tree-toggle content-other-toggle"
@@ -285,7 +329,10 @@ export default function ContentTree({
                   data-testid={`content-source-${group.sourceLanguage}`}
                 >
                   <h3 className="content-source-sub">
-                    {t("content.tree.for_speakers", "For {lang} speakers").replace(
+                    {t(
+                      "content.tree.for_speakers",
+                      "For {lang} speakers",
+                    ).replace(
                       "{lang}",
                       languageDisplayName(group.sourceLanguage, lang),
                     )}
@@ -301,10 +348,18 @@ export default function ContentTree({
       {/* v1.3 — Knowledge ("Wissen"): non-language domain sets,
       grouped by domain with a domain-specific icon. */}
       {tree.knowledge.length > 0 && (
-        <section className="content-source-knowledge w-full" data-testid="content-knowledge">
-          <h2 className="content-source-heading">{t("content.tree.knowledge", "Knowledge")}</h2>
+        <section
+          className="content-source-knowledge w-full"
+          data-testid="content-knowledge"
+        >
+          <h2 className="content-source-heading">
+            {t("content.tree.knowledge", "Knowledge")}
+          </h2>
           {tree.knowledge.map((group) => (
-            <div key={group.domain} data-testid={`content-domain-${group.domain}`}>
+            <div
+              key={group.domain}
+              data-testid={`content-domain-${group.domain}`}
+            >
               <h3 className="content-source-sub content-domain-sub">
                 {domainIcon(group.domain)} {domainLabel(group.domain)}
                 {group.userLessons.length > 0 && (
@@ -325,7 +380,9 @@ export default function ContentTree({
                   must wrap them in a list like the language sets do
                   (#273, axe listitem — a listitem must be contained
                   in a <ul>/<ol>). */}
-              <ul className="content-set-list">{group.sets.map((entry) => renderSetRow(entry))}</ul>
+              <ul className="content-set-list">
+                {group.sets.map((entry) => renderSetRow(entry))}
+              </ul>
               {renderFolded(group.userLessons)}
               <BookRecommendationsSection
                 domain={group.domain}

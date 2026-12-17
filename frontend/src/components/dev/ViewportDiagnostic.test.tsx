@@ -1,6 +1,12 @@
 /** Tests for the opt-in iOS tap-offset probe (#1569). */
 
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { setViewportDiagnosticEnabled } from "../../hooks/settings/useViewportDiagnostic";
@@ -26,10 +32,16 @@ describe("ViewportDiagnostic", () => {
     localStorage.setItem("adaptive-learner.vv_diag", "1");
     render(<ViewportDiagnostic />);
     expect(screen.getByTestId("viewport-diagnostic")).toBeInTheDocument();
-    expect(screen.getByTestId("viewport-diagnostic-values")).toHaveTextContent(/winY=/);
-    expect(screen.getByTestId("viewport-diagnostic-copy")).toHaveTextContent(/kopieren/i);
+    expect(screen.getByTestId("viewport-diagnostic-values")).toHaveTextContent(
+      /winY=/,
+    );
+    expect(screen.getByTestId("viewport-diagnostic-copy")).toHaveTextContent(
+      /kopieren/i,
+    );
     // Before any tap, the tap line prompts.
-    expect(screen.getByTestId("viewport-diagnostic-tap")).toHaveTextContent(/tippe irgendwo/i);
+    expect(screen.getByTestId("viewport-diagnostic-tap")).toHaveTextContent(
+      /tippe irgendwo/i,
+    );
   });
 
   it("?vvdiag=1 enables it and persists the flag; ?vvdiag=0 clears it", () => {
@@ -82,7 +94,9 @@ describe("ViewportDiagnostic", () => {
     expect(line).toHaveTextContent(/ΔY=/);
     // The report block carries the same tap for copy/paste (behind the toggle).
     fireEvent.click(screen.getByTestId("viewport-diagnostic-toggle"));
-    const report = screen.getByTestId("viewport-diagnostic-report") as HTMLTextAreaElement;
+    const report = screen.getByTestId(
+      "viewport-diagnostic-report",
+    ) as HTMLTextAreaElement;
     expect(report.value).toContain("button[target-btn]");
   });
 
@@ -267,7 +281,9 @@ describe("ViewportDiagnostic", () => {
     const toggle = screen.getByTestId("viewport-diagnostic-toggle");
     fireEvent.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByTestId("viewport-diagnostic-report")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("viewport-diagnostic-report"),
+    ).toBeInTheDocument();
     fireEvent.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     expect(screen.queryByTestId("viewport-diagnostic-report")).toBeNull();
@@ -402,7 +418,10 @@ describe("ViewportDiagnostic", () => {
         <button data-testid="b-btn">B</button>
       </>,
     );
-    fireEvent.pointerDown(screen.getByTestId("a-btn"), { clientX: 10, clientY: 300 });
+    fireEvent.pointerDown(screen.getByTestId("a-btn"), {
+      clientX: 10,
+      clientY: 300,
+    });
     fireEvent.click(screen.getByTestId("b-btn"), { clientX: 10, clientY: 330 });
     const clicks = readVvLog().filter((entry) => entry.kind === "click");
     expect(clicks).toHaveLength(1);
@@ -411,7 +430,9 @@ describe("ViewportDiagnostic", () => {
     expect(clicks[0].mismatch).toBe(1);
     expect(clicks[0].y).toBe(330);
     fireEvent.click(screen.getByTestId("viewport-diagnostic-toggle"));
-    const report = screen.getByTestId("viewport-diagnostic-report") as HTMLTextAreaElement;
+    const report = screen.getByTestId(
+      "viewport-diagnostic-report",
+    ) as HTMLTextAreaElement;
     expect(report.value).toContain("actions (newest first):");
     expect(report.value).toMatch(/click .*target=button\[b-btn\].*mismatch=1/);
   });
@@ -443,7 +464,10 @@ describe("ViewportDiagnostic", () => {
         <button data-testid="target-btn">Tap me</button>
       </>,
     );
-    fireEvent.pointerDown(screen.getByTestId("target-btn"), { clientX: 10, clientY: 300 });
+    fireEvent.pointerDown(screen.getByTestId("target-btn"), {
+      clientX: 10,
+      clientY: 300,
+    });
     fireEvent.click(screen.getByTestId("viewport-diagnostic-mark"));
     const taps = readVvLog().filter((entry) => entry.kind === "tap");
     expect(taps).toHaveLength(1);
@@ -452,9 +476,13 @@ describe("ViewportDiagnostic", () => {
     expect(marks[0].lastTap).toBe(taps[0].t);
     expect(marks[0].target).toBe("button[target-btn]");
     // The mark button's own click never counts as a click measurement.
-    expect(readVvLog().filter((entry) => entry.kind === "click")).toHaveLength(0);
+    expect(readVvLog().filter((entry) => entry.kind === "click")).toHaveLength(
+      0,
+    );
     fireEvent.click(screen.getByTestId("viewport-diagnostic-toggle"));
-    const report = screen.getByTestId("viewport-diagnostic-report") as HTMLTextAreaElement;
+    const report = screen.getByTestId(
+      "viewport-diagnostic-report",
+    ) as HTMLTextAreaElement;
     expect(report.value).toMatch(/mark .*target=button\[target-btn\]/);
   });
 
@@ -498,7 +526,9 @@ describe("ViewportDiagnostic", () => {
     localStorage.setItem("adaptive-learner.vv_diag", "1");
     render(<ViewportDiagnostic />);
     fireEvent.click(screen.getByTestId("viewport-diagnostic-toggle"));
-    const report = screen.getByTestId("viewport-diagnostic-report") as HTMLTextAreaElement;
+    const report = screen.getByTestId(
+      "viewport-diagnostic-report",
+    ) as HTMLTextAreaElement;
     expect(report.value).toContain("actions (newest first):");
     expect(report.value).toContain("(no actions yet)");
   });

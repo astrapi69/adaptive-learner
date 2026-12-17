@@ -26,8 +26,10 @@ const SRC = join(process.cwd(), "src");
 
 /** Lists covered by a descendant rule, path:line of the opening tag. */
 const ALLOWLIST: Record<string, string> = {
-  "components/settings/backup/BackupCompare.tsx:429": ".backup-compare-section ul sets list-style",
-  "components/settings/backup/BackupCompare.tsx:463": ".backup-compare-section ul sets list-style",
+  "components/settings/backup/BackupCompare.tsx:439":
+    ".backup-compare-section ul sets list-style",
+  "components/settings/backup/BackupCompare.tsx:473":
+    ".backup-compare-section ul sets list-style",
 };
 
 interface ListTag {
@@ -51,7 +53,8 @@ function extractListTags(source: string, file: string): ListTag[] {
     const lineStart = source.lastIndexOf("\n", start) + 1;
     const prefix = source.slice(lineStart, start);
     if (/\/\/|^\s*\*|`/.test(prefix)) continue;
-    if (source.lastIndexOf("/*", start) > source.lastIndexOf("*/", start)) continue;
+    if (source.lastIndexOf("/*", start) > source.lastIndexOf("*/", start))
+      continue;
     let depth = 0;
     let end = start;
     for (; end < source.length; end += 1) {
@@ -100,13 +103,18 @@ function allStyleCss(): string {
     }
   };
   walk(SRC);
-  return [readLegacyCssSum(), ...cssFiles.map((f) => readFileSync(f, "utf-8"))].join("\n");
+  return [
+    readLegacyCssSum(),
+    ...cssFiles.map((f) => readFileSync(f, "utf-8")),
+  ].join("\n");
 }
 
 function scan(): { files: number; tags: ListTag[]; offenders: string[] } {
   const cssClasses = listStyleClasses(allStyleCss());
   const files = listFiles(SRC);
-  const tags = files.flatMap((f) => extractListTags(readFileSync(f, "utf-8"), relative(SRC, f)));
+  const tags = files.flatMap((f) =>
+    extractListTags(readFileSync(f, "utf-8"), relative(SRC, f)),
+  );
   const offenders = tags
     .filter((t) => !isDeclared(t.tag, cssClasses) && !(t.loc in ALLOWLIST))
     .map((t) => `${t.loc}  ${t.tag.replace(/\s+/g, " ").slice(0, 120)}`);

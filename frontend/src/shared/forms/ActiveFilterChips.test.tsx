@@ -5,7 +5,11 @@ import { describe, expect, it, vi } from "vitest";
 import ActiveFilterChips, { type FilterChip } from "./ActiveFilterChips";
 
 function chip(over: Partial<FilterChip> & { id: string }): FilterChip {
-  return { label: over.label ?? over.id, onRemove: over.onRemove ?? vi.fn(), ...over };
+  return {
+    label: over.label ?? over.id,
+    onRemove: over.onRemove ?? vi.fn(),
+    ...over,
+  };
 }
 
 describe("ActiveFilterChips (EXP-048 #2323)", () => {
@@ -21,7 +25,9 @@ describe("ActiveFilterChips (EXP-048 #2323)", () => {
       />,
     );
     expect(screen.getByTestId("discover-chips")).toBeInTheDocument();
-    expect(screen.getByTestId("discover-chips-level")).toHaveTextContent("Niveau: A1");
+    expect(screen.getByTestId("discover-chips-level")).toHaveTextContent(
+      "Niveau: A1",
+    );
     expect(screen.getByTestId("discover-chips-domain")).toHaveTextContent(
       "Bereich: Hundetraining",
     );
@@ -47,7 +53,11 @@ describe("ActiveFilterChips (EXP-048 #2323)", () => {
 
   it("renders nothing when there are no active filters", () => {
     const { container } = render(
-      <ActiveFilterChips chips={[]} removeLabel={(l) => l} testId="discover-chips" />,
+      <ActiveFilterChips
+        chips={[]}
+        removeLabel={(l) => l}
+        testId="discover-chips"
+      />,
     );
     expect(container).toBeEmptyDOMElement();
   });

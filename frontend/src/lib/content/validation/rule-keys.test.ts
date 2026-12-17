@@ -21,7 +21,9 @@ describe("keyedByCurrentRuleId", () => {
   });
 
   it("keeps a current id as it is", () => {
-    expect(keyedByCurrentRuleId({ "E-CARD-REF": "card_ref" })).toEqual({ "E-CARD-REF": "card_ref" });
+    expect(keyedByCurrentRuleId({ "E-CARD-REF": "card_ref" })).toEqual({
+      "E-CARD-REF": "card_ref",
+    });
   });
 });
 

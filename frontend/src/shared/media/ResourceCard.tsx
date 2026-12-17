@@ -42,12 +42,7 @@ import { useI18n } from "../../hooks/ui/useI18n";
  *  component stays app-agnostic; the app's ``MediaType`` is the same union
  *  and is structurally assignable (#1021). */
 export type ResourceMediaType =
-  | "youtube"
-  | "podcast"
-  | "article"
-  | "book"
-  | "course"
-  | "website";
+  "youtube" | "podcast" | "article" | "book" | "course" | "website";
 
 /** The minimal structural shape this card renders. The app's richer
  *  ``MediaResource`` is structurally assignable; the generic ``T`` flows

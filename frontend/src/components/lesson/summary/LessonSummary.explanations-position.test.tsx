@@ -51,8 +51,7 @@ vi.mock("../../exercises", async (importOriginal) => {
 });
 
 vi.mock("./NextStepSuggestions", async (importOriginal) => {
-  const actual =
-    await importOriginal<typeof import("./NextStepSuggestions")>();
+  const actual = await importOriginal<typeof import("./NextStepSuggestions")>();
   return {
     ...actual,
     default: ({ enabled = true }: { enabled?: boolean }) =>
@@ -217,9 +216,9 @@ describe("LessonSummary mistake-review vs correction position (#1432)", () => {
 
     // next_steps is the last CONTENT section: nothing renders between it and
     // the pinned actions block.
-    expect(precedes(nextSteps, screen.getByTestId("lesson-summary-repeat"))).toBe(
-      true,
-    );
+    expect(
+      precedes(nextSteps, screen.getByTestId("lesson-summary-repeat")),
+    ).toBe(true);
   });
 
   it("a pre-#3124 stored config keeps the review directly above the reordered correction round", () => {

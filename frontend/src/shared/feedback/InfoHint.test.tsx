@@ -2,9 +2,15 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import InfoHint from "./InfoHint";
-import { INFO_BLINK_MAX_VISITS, readInfoHint, writeInfoHint } from "./infoHintPref";
+import {
+  INFO_BLINK_MAX_VISITS,
+  readInfoHint,
+  writeInfoHint,
+} from "./infoHintPref";
 
-function renderHint(overrides: Partial<React.ComponentProps<typeof InfoHint>> = {}) {
+function renderHint(
+  overrides: Partial<React.ComponentProps<typeof InfoHint>> = {},
+) {
   return render(
     <InfoHint
       storageId="content_my"
@@ -48,25 +54,35 @@ describe("InfoHint", () => {
       text: "My content explanation",
     });
     fireEvent.click(screen.getByTestId("info-hint-button"));
-    expect(screen.getByTestId("info-hint-text")).toHaveTextContent("My content explanation");
+    expect(screen.getByTestId("info-hint-text")).toHaveTextContent(
+      "My content explanation",
+    );
     unmount();
     cleanup();
     localStorage.clear();
 
     renderHint({ storageId: "content_discover", text: "Discover explanation" });
     fireEvent.click(screen.getByTestId("info-hint-button"));
-    expect(screen.getByTestId("info-hint-text")).toHaveTextContent("Discover explanation");
+    expect(screen.getByTestId("info-hint-text")).toHaveTextContent(
+      "Discover explanation",
+    );
   });
 
   it("blinks for a fresh user (never seen, below the visit threshold)", () => {
     renderHint();
-    expect(screen.getByTestId("info-hint-button")).toHaveAttribute("data-blink", "true");
+    expect(screen.getByTestId("info-hint-button")).toHaveAttribute(
+      "data-blink",
+      "true",
+    );
   });
 
   it("stops blinking after the button is clicked, and persists that across re-mounts", () => {
     const { unmount } = renderHint();
     fireEvent.click(screen.getByTestId("info-hint-button"));
-    expect(screen.getByTestId("info-hint-button")).not.toHaveAttribute("data-blink", "true");
+    expect(screen.getByTestId("info-hint-button")).not.toHaveAttribute(
+      "data-blink",
+      "true",
+    );
     // Persisted as seen.
     expect(readInfoHint("content_my").seen).toBe(true);
 
@@ -74,13 +90,19 @@ describe("InfoHint", () => {
     cleanup();
     // Re-mount: still no blink because the seen flag is persisted.
     renderHint();
-    expect(screen.getByTestId("info-hint-button")).not.toHaveAttribute("data-blink", "true");
+    expect(screen.getByTestId("info-hint-button")).not.toHaveAttribute(
+      "data-blink",
+      "true",
+    );
   });
 
   it("stops blinking once the visit count reaches the threshold without a click", () => {
     writeInfoHint("content_my", { seen: false, visits: INFO_BLINK_MAX_VISITS });
     renderHint();
-    expect(screen.getByTestId("info-hint-button")).not.toHaveAttribute("data-blink", "true");
+    expect(screen.getByTestId("info-hint-button")).not.toHaveAttribute(
+      "data-blink",
+      "true",
+    );
   });
 
   it("gates the blink animation behind motion-safe so reduced-motion users see none, but the button still works", () => {

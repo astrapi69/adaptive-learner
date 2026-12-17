@@ -131,7 +131,10 @@ export default function SetLessonList({
     setLoading(true);
     try {
       const storage = getStorage();
-      const listing = await storage.contentLoader.listLessons(entry.source, entry.id);
+      const listing = await storage.contentLoader.listLessons(
+        entry.source,
+        entry.id,
+      );
       const lessons = await Promise.all(
         listing.lessons.map((f) =>
           storage.contentLoader.getLesson(entry.source, entry.id, f),
@@ -168,11 +171,14 @@ export default function SetLessonList({
         if (next === filenames || next.every((f, i) => f === filenames[i])) {
           return current;
         }
-        const byFilename = new Map(current.map((item) => [item.filename, item]));
+        const byFilename = new Map(
+          current.map((item) => [item.filename, item]),
+        );
         const reordered = next
           .map((filename) => byFilename.get(filename))
           .filter((item): item is LessonRow => item !== undefined);
-        const position = reordered.findIndex((item) => item.filename === row.filename) + 1;
+        const position =
+          reordered.findIndex((item) => item.filename === row.filename) + 1;
         setAnnouncement(
           t(
             "content.lesson_order.moved",
@@ -190,7 +196,8 @@ export default function SetLessonList({
 
   const allFilenames = rows?.map((row) => row.filename) ?? [];
   const selectedCount = selected.size;
-  const allSelected = allFilenames.length > 0 && selectedCount === allFilenames.length;
+  const allSelected =
+    allFilenames.length > 0 && selectedCount === allFilenames.length;
 
   const requestBulkDelete = useCallback(() => {
     if (selected.size === 0) return;
@@ -239,13 +246,16 @@ export default function SetLessonList({
               className="flex flex-wrap items-center gap-2 rounded-md border border-border bg-card p-2"
               data-testid={`set-lessons-bulk-bar-${entry.id}`}
               role="group"
-              aria-label={t("content.lesson_delete.bulk_bar_aria", "Bulk lesson actions")}
+              aria-label={t(
+                "content.lesson_delete.bulk_bar_aria",
+                "Bulk lesson actions",
+              )}
             >
               <span className="text-sm" aria-live="polite">
-                {t("content.lesson_delete.bulk_selected", "{n} selected").replace(
-                  "{n}",
-                  String(selectedCount),
-                )}
+                {t(
+                  "content.lesson_delete.bulk_selected",
+                  "{n} selected",
+                ).replace("{n}", String(selectedCount))}
               </span>
               <Button
                 type="button"
@@ -269,10 +279,10 @@ export default function SetLessonList({
                 data-testid={`set-lessons-bulk-delete-${entry.id}`}
               >
                 <Trash2 size={14} aria-hidden="true" />
-                {t("content.lesson_delete.bulk_action_delete_n", "Delete {n}").replace(
-                  "{n}",
-                  String(selectedCount),
-                )}
+                {t(
+                  "content.lesson_delete.bulk_action_delete_n",
+                  "Delete {n}",
+                ).replace("{n}", String(selectedCount))}
               </Button>
               <Button
                 type="button"
@@ -318,7 +328,9 @@ export default function SetLessonList({
                         "Select lesson {title}",
                       ).replace("{title}", row.title)}
                     />
-                    <span className="min-w-0 truncate text-sm">{row.title}</span>
+                    <span className="min-w-0 truncate text-sm">
+                      {row.title}
+                    </span>
                   </label>
                 </li>
               );
@@ -425,7 +437,10 @@ export default function SetLessonList({
           })}
           {rows && rows.length === 0 && !loading && (
             <li className="py-1 text-sm text-muted-foreground">
-              {t("content.warning.no_lessons_in_set", "This set has no lessons yet.")}
+              {t(
+                "content.warning.no_lessons_in_set",
+                "This set has no lessons yet.",
+              )}
             </li>
           )}
         </ul>

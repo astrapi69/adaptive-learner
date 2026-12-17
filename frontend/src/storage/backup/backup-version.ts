@@ -14,27 +14,28 @@
  * const {newer_version, skipped_segments} = newerBackupReport(payload);
  */
 
-import {BACKUP_TABLES, BACKUP_VERSION} from "./backup-tables";
+import { BACKUP_TABLES, BACKUP_VERSION } from "./backup-tables";
 
 /** A parsed ``MAJOR.MINOR.PATCH`` format version. */
 export interface FormatVersion {
-    major: number;
-    minor: number;
-    patch: number;
+  major: number;
+  minor: number;
+  patch: number;
 }
 
 /** Where a backup's version stands against the app's. */
-export type VersionStanding = "unknown" | "newer_major" | "newer" | "current_or_older";
+export type VersionStanding =
+  "unknown" | "newer_major" | "newer" | "current_or_older";
 
 /** Why a backup was rejected for its version. */
 export type VersionRejection = "unknown_version" | "newer_major";
 
 /** What a restore reports about the backup's version. */
 export interface NewerBackupReport {
-    /** The backup's version when it is newer than the app's, else null. */
-    newer_version: string | null;
-    /** Segments with data this build does not know, sorted; only for a newer backup. */
-    skipped_segments: string[];
+  /** The backup's version when it is newer than the app's, else null. */
+  newer_version: string | null;
+  /** Segments with data this build does not know, sorted; only for a newer backup. */
+  skipped_segments: string[];
 }
 
 /**
@@ -43,18 +44,18 @@ export interface NewerBackupReport {
  * parity test); the client-side blocks count as known in both modes.
  */
 export const PAYLOAD_SEGMENTS: ReadonlySet<string> = new Set([
-    "format",
-    "version",
-    "app_version",
-    "created_at",
-    "user_id",
-    "storage_mode",
-    "data",
-    "content_sets",
-    "local_storage",
-    "plugin_settings",
-    "ai_validation_results",
-    "stats",
+  "format",
+  "version",
+  "app_version",
+  "created_at",
+  "user_id",
+  "storage_mode",
+  "data",
+  "content_sets",
+  "local_storage",
+  "plugin_settings",
+  "ai_validation_results",
+  "stats",
 ]);
 
 /** Bounded parts and a length check first, as in the backend (CodeQL polynomial-redos). */
@@ -63,19 +64,19 @@ const MAX_VERSION_LENGTH = 32;
 
 /** A backup this build refuses for its format version. */
 export class BackupVersionError extends Error {
-    readonly kind: VersionRejection;
-    readonly version: string;
+  readonly kind: VersionRejection;
+  readonly version: string;
 
-    constructor(kind: VersionRejection, version: string) {
-        super(
-            kind === "newer_major"
-                ? `Backup format ${version} is newer than this app reads (${supportedFormat()}).`
-                : `Backup format version ${JSON.stringify(version.slice(0, MAX_VERSION_LENGTH))} cannot be read.`,
-        );
-        this.name = "BackupVersionError";
-        this.kind = kind;
-        this.version = version;
-    }
+  constructor(kind: VersionRejection, version: string) {
+    super(
+      kind === "newer_major"
+        ? `Backup format ${version} is newer than this app reads (${supportedFormat()}).`
+        : `Backup format version ${JSON.stringify(version.slice(0, MAX_VERSION_LENGTH))} cannot be read.`,
+    );
+    this.name = "BackupVersionError";
+    this.kind = kind;
+    this.version = version;
+  }
 }
 
 /**
@@ -85,14 +86,18 @@ export class BackupVersionError extends Error {
  * @returns The parsed version, or null when it cannot be read.
  */
 export function parseFormatVersion(raw: unknown): FormatVersion | null {
-    if (typeof raw !== "string" || raw.length > MAX_VERSION_LENGTH) {
-        return null;
-    }
-    const match = VERSION_PATTERN.exec(raw);
-    if (match === null) {
-        return null;
-    }
-    return {major: Number(match[1]), minor: Number(match[2]), patch: Number(match[3])};
+  if (typeof raw !== "string" || raw.length > MAX_VERSION_LENGTH) {
+    return null;
+  }
+  const match = VERSION_PATTERN.exec(raw);
+  if (match === null) {
+    return null;
+  }
+  return {
+    major: Number(match[1]),
+    minor: Number(match[2]),
+    patch: Number(match[3]),
+  };
 }
 
 /**
@@ -101,22 +106,27 @@ export function parseFormatVersion(raw: unknown): FormatVersion | null {
  * @param raw - The backup's ``version`` field.
  * @param app - The app's format version; ``BACKUP_VERSION`` by default.
  */
-export function versionStanding(raw: unknown, app: string = BACKUP_VERSION): VersionStanding {
-    const backup = parseFormatVersion(raw);
-    const own = parseFormatVersion(app);
-    if (backup === null || own === null) {
-        return "unknown";
-    }
-    if (backup.major !== own.major) {
-        return backup.major > own.major ? "newer_major" : "current_or_older";
-    }
-    const order = [backup.minor - own.minor, backup.patch - own.patch].find((d) => d !== 0) ?? 0;
-    return order > 0 ? "newer" : "current_or_older";
+export function versionStanding(
+  raw: unknown,
+  app: string = BACKUP_VERSION,
+): VersionStanding {
+  const backup = parseFormatVersion(raw);
+  const own = parseFormatVersion(app);
+  if (backup === null || own === null) {
+    return "unknown";
+  }
+  if (backup.major !== own.major) {
+    return backup.major > own.major ? "newer_major" : "current_or_older";
+  }
+  const order =
+    [backup.minor - own.minor, backup.patch - own.patch].find((d) => d !== 0) ??
+    0;
+  return order > 0 ? "newer" : "current_or_older";
 }
 
 /** The formats this build reads, e.g. ``"1.x"``. */
 export function supportedFormat(): string {
-    return `${BACKUP_VERSION.split(".", 1)[0]}.x`;
+  return `${BACKUP_VERSION.split(".", 1)[0]}.x`;
 }
 
 /**
@@ -125,13 +135,16 @@ export function supportedFormat(): string {
  * @param raw - The backup's ``version`` field.
  */
 export function assertReadableVersion(raw: unknown): void {
-    const standing = versionStanding(raw);
-    if (standing === "unknown") {
-        throw new BackupVersionError("unknown_version", typeof raw === "string" ? raw : String(raw ?? ""));
-    }
-    if (standing === "newer_major") {
-        throw new BackupVersionError("newer_major", raw as string);
-    }
+  const standing = versionStanding(raw);
+  if (standing === "unknown") {
+    throw new BackupVersionError(
+      "unknown_version",
+      typeof raw === "string" ? raw : String(raw ?? ""),
+    );
+  }
+  if (standing === "newer_major") {
+    throw new BackupVersionError("newer_major", raw as string);
+  }
 }
 
 /**
@@ -144,28 +157,34 @@ export function assertReadableVersion(raw: unknown): void {
  *
  * @param payload - A payload that passed the shape check.
  */
-export function newerBackupReport(payload: Record<string, unknown>): NewerBackupReport {
-    if (versionStanding(payload.version) !== "newer") {
-        return {newer_version: null, skipped_segments: []};
-    }
-    const data = (payload.data ?? {}) as Record<string, unknown>;
-    const tables = Object.keys(data).filter((t) => !(t in BACKUP_TABLES) && hasData(data[t]));
-    const blocks = Object.keys(payload).filter((k) => !PAYLOAD_SEGMENTS.has(k) && hasData(payload[k]));
-    return {
-        newer_version: payload.version as string,
-        skipped_segments: [...new Set([...tables, ...blocks])].sort(),
-    };
+export function newerBackupReport(
+  payload: Record<string, unknown>,
+): NewerBackupReport {
+  if (versionStanding(payload.version) !== "newer") {
+    return { newer_version: null, skipped_segments: [] };
+  }
+  const data = (payload.data ?? {}) as Record<string, unknown>;
+  const tables = Object.keys(data).filter(
+    (t) => !(t in BACKUP_TABLES) && hasData(data[t]),
+  );
+  const blocks = Object.keys(payload).filter(
+    (k) => !PAYLOAD_SEGMENTS.has(k) && hasData(payload[k]),
+  );
+  return {
+    newer_version: payload.version as string,
+    skipped_segments: [...new Set([...tables, ...blocks])].sort(),
+  };
 }
 
 function hasData(value: unknown): boolean {
-    if (value === null || value === undefined || value === "") {
-        return false;
-    }
-    if (Array.isArray(value)) {
-        return value.length > 0;
-    }
-    if (typeof value === "object") {
-        return Object.keys(value).length > 0;
-    }
-    return true;
+  if (value === null || value === undefined || value === "") {
+    return false;
+  }
+  if (Array.isArray(value)) {
+    return value.length > 0;
+  }
+  if (typeof value === "object") {
+    return Object.keys(value).length > 0;
+  }
+  return true;
 }

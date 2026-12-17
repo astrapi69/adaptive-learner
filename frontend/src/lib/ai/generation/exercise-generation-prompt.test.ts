@@ -39,7 +39,10 @@ describe("buildExerciseGenerationPrompt", () => {
   it("names every allowed core type in the RULES 'Core types' line", () => {
     const lines = buildExerciseGenerationPrompt(ANSIBLE_STEPS).split("\n");
     const idx = lines.findIndex((line) => /Core types:/i.test(line));
-    expect(idx, "prompt must carry a 'Core types:' rule").toBeGreaterThanOrEqual(0);
+    expect(
+      idx,
+      "prompt must carry a 'Core types:' rule",
+    ).toBeGreaterThanOrEqual(0);
     // The joined core-types sentence may wrap across the next line; take both
     // so a trailing type on the continuation line still counts.
     const coreText = `${lines[idx]}\n${lines[idx + 1] ?? ""}`;
@@ -98,7 +101,9 @@ describe("buildExerciseGenerationPrompt", () => {
 
   it("routes single-answer definitions to cloze or picture_choice, not word_tiles — EXP-041", () => {
     const prompt = buildExerciseGenerationPrompt(ANSIBLE_STEPS);
-    expect(prompt).toMatch(/definition or fact with ONE correct answer -> cloze/i);
+    expect(prompt).toMatch(
+      /definition or fact with ONE correct answer -> cloze/i,
+    );
     expect(prompt).toMatch(/Do NOT model it as\s+word_tiles/i);
   });
 
@@ -127,10 +132,18 @@ describe("buildExerciseGenerationPrompt", () => {
   });
 
   it("drops picture_choice from every section when hasAssets is false (#2356)", () => {
-    const prompt = buildExerciseGenerationPrompt(ANSIBLE_STEPS, { hasAssets: false });
+    const prompt = buildExerciseGenerationPrompt(ANSIBLE_STEPS, {
+      hasAssets: false,
+    });
     expect(prompt).not.toContain("picture_choice");
     // The remaining core types are still offered.
-    for (const type of ["matching", "free_text", "word_tiles", "cloze", "multiple_choice"]) {
+    for (const type of [
+      "matching",
+      "free_text",
+      "word_tiles",
+      "cloze",
+      "multiple_choice",
+    ]) {
       expect(prompt).toContain(type);
     }
   });
@@ -141,7 +154,9 @@ describe("buildExerciseGenerationPrompt", () => {
   });
 
   it("honours an explicit language override", () => {
-    const prompt = buildExerciseGenerationPrompt(ANSIBLE_STEPS, { language: "fr" });
+    const prompt = buildExerciseGenerationPrompt(ANSIBLE_STEPS, {
+      language: "fr",
+    });
     expect(prompt).toContain("(fr)");
   });
 
@@ -221,16 +236,22 @@ describe("detectLanguageHint", () => {
   });
 
   it("flags German on stopwords without umlauts", () => {
-    expect(detectLanguageHint("der hund und die katze ist nicht hier")).toBe("de");
+    expect(detectLanguageHint("der hund und die katze ist nicht hier")).toBe(
+      "de",
+    );
   });
 
   it("defaults to English otherwise", () => {
-    expect(detectLanguageHint("The quick brown fox jumps over the lazy dog.")).toBe("en");
+    expect(
+      detectLanguageHint("The quick brown fox jumps over the lazy dog."),
+    ).toBe("en");
   });
 });
 
 describe("buildExerciseGenerationPrompt — regeneration (AIX-05)", () => {
-  const STEPS: TheoryStep[] = [{ id: "s1", title: "T", body: "Some theory text." }];
+  const STEPS: TheoryStep[] = [
+    { id: "s1", title: "T", body: "Some theory text." },
+  ];
 
   it("has no regeneration block on a first generation", () => {
     expect(buildExerciseGenerationPrompt(STEPS)).not.toContain("REGENERATION");
@@ -263,7 +284,9 @@ describe("buildExerciseGenerationPrompt — opt-in explanations (#2992)", () => 
   });
 
   it("asks for the convention (rule, word for word, examples, mistake) when opted in", () => {
-    const prompt = buildExerciseGenerationPrompt(ANSIBLE_STEPS, { explanations: true });
+    const prompt = buildExerciseGenerationPrompt(ANSIBLE_STEPS, {
+      explanations: true,
+    });
     expect(prompt).toMatch(/EXPLANATIONS \(optional field "explanation"/);
     expect(prompt).toMatch(/\*\*Rule:\*\*/);
     expect(prompt).toMatch(/\*\*Word for word:\*\*/);
@@ -275,7 +298,9 @@ describe("buildExerciseGenerationPrompt — opt-in explanations (#2992)", () => 
   });
 
   it("names only the qualifying types, never matching or picture_choice", () => {
-    const prompt = buildExerciseGenerationPrompt(ANSIBLE_STEPS, { explanations: true });
+    const prompt = buildExerciseGenerationPrompt(ANSIBLE_STEPS, {
+      explanations: true,
+    });
     const line = prompt.split("\n").find((l) => /^- Give every /.test(l)) ?? "";
     for (const type of EXPLANATION_CORE_TYPES) expect(line).toContain(type);
     expect(line).toContain("ext:al-error-correction");
@@ -305,7 +330,9 @@ describe("buildExerciseGenerationPrompt — opt-in explanations (#2992)", () => 
   });
 
   it("names the soft budget below the schema cap", () => {
-    const prompt = buildExerciseGenerationPrompt(ANSIBLE_STEPS, { explanations: true });
+    const prompt = buildExerciseGenerationPrompt(ANSIBLE_STEPS, {
+      explanations: true,
+    });
     expect(prompt).toContain(`under ${EXPLANATION_PROMPT_BUDGET} characters`);
     expect(EXPLANATION_PROMPT_BUDGET).toBeLessThan(2000);
   });

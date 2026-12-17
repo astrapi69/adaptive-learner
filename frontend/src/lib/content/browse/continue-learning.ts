@@ -14,14 +14,14 @@
  * does the storage reads and feeds the results in.
  */
 
-import {computeStars, type StarRating} from "../../lesson/lesson-summary";
-import type {LessonProgress, SetStatus} from "../../../storage/types";
+import { computeStars, type StarRating } from "../../lesson/lesson-summary";
+import type { LessonProgress, SetStatus } from "../../../storage/types";
 
 /** One set's most-recently-touched lesson-progress row. */
 export interface ContinueLearningGroup {
-    source: string;
-    setId: string;
-    mostRecent: LessonProgress;
+  source: string;
+  setId: string;
+  mostRecent: LessonProgress;
 }
 
 /** What the learner should do next for a given set. ``"review"`` is a
@@ -31,14 +31,14 @@ export interface ContinueLearningGroup {
 export type ContinueMode = "resume" | "next" | "set_complete" | "review";
 
 export interface ResolvedContinueAction {
-    mode: ContinueMode;
-    /** Lesson filename the row should navigate to (resume target,
-     *  next lesson, or — for a completed set — the last lesson so a
-     *  revisit still works). */
-    targetFilename: string;
-    /** When mode === "next", the lesson that was just completed
-     *  (so the card can show its stars alongside the next pointer). */
-    completedFilename?: string;
+  mode: ContinueMode;
+  /** Lesson filename the row should navigate to (resume target,
+   *  next lesson, or — for a completed set — the last lesson so a
+   *  revisit still works). */
+  targetFilename: string;
+  /** When mode === "next", the lesson that was just completed
+   *  (so the card can show its stars alongside the next pointer). */
+  completedFilename?: string;
 }
 
 /**
@@ -51,37 +51,37 @@ export interface ResolvedContinueAction {
  * A set whose ONLY progress is abandoned therefore drops out.
  */
 export function groupRecentProgress(
-    progress: readonly LessonProgress[],
-    maxItems: number,
+  progress: readonly LessonProgress[],
+  maxItems: number,
 ): ContinueLearningGroup[] {
-    const byKey = new Map<string, LessonProgress>();
-    for (const row of progress) {
-        if (row.status === "abandoned") continue;
-        const key = `${row.source}#${row.set_id}`;
-        const existing = byKey.get(key);
-        if (!existing || row.updated_at > existing.updated_at) {
-            byKey.set(key, row);
-        }
+  const byKey = new Map<string, LessonProgress>();
+  for (const row of progress) {
+    if (row.status === "abandoned") continue;
+    const key = `${row.source}#${row.set_id}`;
+    const existing = byKey.get(key);
+    if (!existing || row.updated_at > existing.updated_at) {
+      byKey.set(key, row);
     }
-    return [...byKey.values()]
-        .sort((a, b) => (a.updated_at > b.updated_at ? -1 : 1))
-        .slice(0, Math.max(0, maxItems))
-        .map((mostRecent) => ({
-            source: mostRecent.source,
-            setId: mostRecent.set_id,
-            mostRecent,
-        }));
+  }
+  return [...byKey.values()]
+    .sort((a, b) => (a.updated_at > b.updated_at ? -1 : 1))
+    .slice(0, Math.max(0, maxItems))
+    .map((mostRecent) => ({
+      source: mostRecent.source,
+      setId: mostRecent.set_id,
+      mostRecent,
+    }));
 }
 
 /** Number of steps the learner has finished in a row (keys of
  *  ``step_results``). Drives the "step n/total" resume hint. */
 export function completedStepCount(row: LessonProgress): number {
-    return Object.keys(row.step_results ?? {}).length;
+  return Object.keys(row.step_results ?? {}).length;
 }
 
 /** Star rating for a completed row, from its stored score. */
 export function rowStars(row: LessonProgress): StarRating {
-    return computeStars(row.score_correct, row.score_total);
+  return computeStars(row.score_correct, row.score_total);
 }
 
 /**
@@ -98,21 +98,21 @@ export function rowStars(row: LessonProgress): StarRating {
  * than throwing.
  */
 export function resolveContinueAction(
-    mostRecent: LessonProgress,
-    orderedLessons: readonly string[],
+  mostRecent: LessonProgress,
+  orderedLessons: readonly string[],
 ): ResolvedContinueAction {
-    if (mostRecent.status === "in_progress" || mostRecent.status === "paused") {
-        return {mode: "resume", targetFilename: mostRecent.lesson_filename};
-    }
-    const idx = orderedLessons.indexOf(mostRecent.lesson_filename);
-    if (idx >= 0 && idx < orderedLessons.length - 1) {
-        return {
-            mode: "next",
-            targetFilename: orderedLessons[idx + 1],
-            completedFilename: mostRecent.lesson_filename,
-        };
-    }
-    return {mode: "set_complete", targetFilename: mostRecent.lesson_filename};
+  if (mostRecent.status === "in_progress" || mostRecent.status === "paused") {
+    return { mode: "resume", targetFilename: mostRecent.lesson_filename };
+  }
+  const idx = orderedLessons.indexOf(mostRecent.lesson_filename);
+  if (idx >= 0 && idx < orderedLessons.length - 1) {
+    return {
+      mode: "next",
+      targetFilename: orderedLessons[idx + 1],
+      completedFilename: mostRecent.lesson_filename,
+    };
+  }
+  return { mode: "set_complete", targetFilename: mostRecent.lesson_filename };
 }
 
 /**
@@ -135,12 +135,12 @@ const DONE_TIER_LIMIT = 1;
  * status, and how many review cards are currently due for it.
  */
 export interface EntryRankInput {
-    group: ContinueLearningGroup;
-    action: ResolvedContinueAction;
-    /** Effective lifecycle status from the set-status store (default "active"). */
-    status: SetStatus;
-    /** Count of review cards currently overdue for this set. */
-    dueCount: number;
+  group: ContinueLearningGroup;
+  action: ResolvedContinueAction;
+  /** Effective lifecycle status from the set-status store (default "active"). */
+  status: SetStatus;
+  /** Count of review cards currently overdue for this set. */
+  dueCount: number;
 }
 
 /**
@@ -165,16 +165,18 @@ export interface EntryRankInput {
  * natural next step is to resume the lesson, not to jump into review; the
  * review nudge is for sets with no forward progress left.
  */
-export function classifyEntryCandidate(input: EntryRankInput): EntryTier | null {
-    const finished =
-        input.status === "completed" || input.action.mode === "set_complete";
-    if (finished) {
-        return input.dueCount > 0 ? "review" : "done";
-    }
-    if (input.status === "deferred") {
-        return input.dueCount > 0 ? "review" : null;
-    }
-    return "started";
+export function classifyEntryCandidate(
+  input: EntryRankInput,
+): EntryTier | null {
+  const finished =
+    input.status === "completed" || input.action.mode === "set_complete";
+  if (finished) {
+    return input.dueCount > 0 ? "review" : "done";
+  }
+  if (input.status === "deferred") {
+    return input.dueCount > 0 ? "review" : null;
+  }
+  return "started";
 }
 
 /**
@@ -190,37 +192,41 @@ export function classifyEntryCandidate(input: EntryRankInput): EntryTier | null 
  * filler set.
  */
 export function rankEntrySuggestions(
-    inputs: readonly EntryRankInput[],
-    maxItems: number,
+  inputs: readonly EntryRankInput[],
+  maxItems: number,
 ): EntryRankInput[] {
-    const tierRank: Record<EntryTier, number> = {review: 0, started: 1, done: 2};
-    let doneShown = 0;
-    return inputs
-        .map((input) => ({input, tier: classifyEntryCandidate(input)}))
-        .filter(
-            (x): x is {input: EntryRankInput; tier: EntryTier} => x.tier !== null,
-        )
-        .sort((a, b) => {
-            const byTier = tierRank[a.tier] - tierRank[b.tier];
-            if (byTier !== 0) return byTier;
-            return a.input.group.mostRecent.updated_at >
-                b.input.group.mostRecent.updated_at
-                ? -1
-                : 1;
-        })
-        .filter((x) => x.tier !== "done" || ++doneShown <= DONE_TIER_LIMIT)
-        .slice(0, Math.max(0, maxItems))
-        .map((x) => x.input);
+  const tierRank: Record<EntryTier, number> = {
+    review: 0,
+    started: 1,
+    done: 2,
+  };
+  let doneShown = 0;
+  return inputs
+    .map((input) => ({ input, tier: classifyEntryCandidate(input) }))
+    .filter(
+      (x): x is { input: EntryRankInput; tier: EntryTier } => x.tier !== null,
+    )
+    .sort((a, b) => {
+      const byTier = tierRank[a.tier] - tierRank[b.tier];
+      if (byTier !== 0) return byTier;
+      return a.input.group.mostRecent.updated_at >
+        b.input.group.mostRecent.updated_at
+        ? -1
+        : 1;
+    })
+    .filter((x) => x.tier !== "done" || ++doneShown <= DONE_TIER_LIMIT)
+    .slice(0, Math.max(0, maxItems))
+    .map((x) => x.input);
 }
 
 /** Human-readable label from a lesson filename. Strips the
  *  extension + numbering prefix-friendly separators. e.g.
  *  ``"03-articles.json"`` → ``"03 articles"``. */
 export function lessonLabelFromFilename(filename: string): string {
-    return filename
-        .replace(/\.[^.]+$/, "")
-        .replace(/[-_]+/g, " ")
-        .trim();
+  return filename
+    .replace(/\.[^.]+$/, "")
+    .replace(/[-_]+/g, " ")
+    .trim();
 }
 
 /**
@@ -240,24 +246,24 @@ export function lessonLabelFromFilename(filename: string): string {
  * any separator form REGARDLESS of what trails it, not an exact anchor.
  */
 export function looksLikeOpaqueId(value: string): boolean {
-    const v = value.trim();
-    if (!v) return true;
-    // ``analysis-<uuid>…`` set ids in any separator form (dash or the
-    // filename-derived space), with any trailing suffix ("…-part-2",
-    // "… — Part 2 of 3").
-    if (/^analysis[\s-]+[0-9a-f]{8}[\s-]/i.test(v)) return true;
-    // A UUID at the start (dash- or space-separated), with or without a
-    // short word prefix like "set-", regardless of what trails it.
-    if (
-        /^(?:[a-z]+[\s-])?[0-9a-f]{8}[\s-][0-9a-f]{4}[\s-][0-9a-f]{4}[\s-][0-9a-f]{4}[\s-][0-9a-f]{12}\b/i.test(
-            v,
-        )
-    ) {
-        return true;
-    }
-    // A long single token of hex / id chars with no spaces (a hash).
-    if (!/\s/.test(v) && /^[0-9a-f]{16,}$/i.test(v)) return true;
-    return false;
+  const v = value.trim();
+  if (!v) return true;
+  // ``analysis-<uuid>…`` set ids in any separator form (dash or the
+  // filename-derived space), with any trailing suffix ("…-part-2",
+  // "… — Part 2 of 3").
+  if (/^analysis[\s-]+[0-9a-f]{8}[\s-]/i.test(v)) return true;
+  // A UUID at the start (dash- or space-separated), with or without a
+  // short word prefix like "set-", regardless of what trails it.
+  if (
+    /^(?:[a-z]+[\s-])?[0-9a-f]{8}[\s-][0-9a-f]{4}[\s-][0-9a-f]{4}[\s-][0-9a-f]{4}[\s-][0-9a-f]{12}\b/i.test(
+      v,
+    )
+  ) {
+    return true;
+  }
+  // A long single token of hex / id chars with no spaces (a hash).
+  if (!/\s/.test(v) && /^[0-9a-f]{16,}$/i.test(v)) return true;
+  return false;
 }
 
 /**
@@ -272,8 +278,8 @@ export function looksLikeOpaqueId(value: string): boolean {
  * partNumberOf("03-articles.json");             // null
  */
 export function partNumberOf(value: string): number | null {
-    const match = value.match(/part[\s-]*(\d+)/i);
-    return match ? Number(match[1]) : null;
+  const match = value.match(/part[\s-]*(\d+)/i);
+  return match ? Number(match[1]) : null;
 }
 
 /**
@@ -290,14 +296,14 @@ export function partNumberOf(value: string): number | null {
  *   opaque id (e.g. "Importierte Analyse").
  */
 export function resolveSetTitle(
-    sets: ReadonlyArray<{source: string; id: string; title?: string | null}>,
-    source: string,
-    setId: string,
-    opaqueFallback: string,
+  sets: ReadonlyArray<{ source: string; id: string; title?: string | null }>,
+  source: string,
+  setId: string,
+  opaqueFallback: string,
 ): string {
-    const entry = sets.find((s) => s.source === source && s.id === setId);
-    const resolved = entry?.title ?? setId;
-    return looksLikeOpaqueId(resolved) ? opaqueFallback : resolved;
+  const entry = sets.find((s) => s.source === source && s.id === setId);
+  const resolved = entry?.title ?? setId;
+  return looksLikeOpaqueId(resolved) ? opaqueFallback : resolved;
 }
 
 /**
@@ -313,26 +319,26 @@ export function resolveSetTitle(
  * @param partLabel - Optional localized formatter for a split part number.
  */
 export function resolveLessonTitle(
-    lesson: {title?: string | null} | null,
-    filename: string,
-    opaqueFallback: string,
-    partLabel?: (part: number) => string,
+  lesson: { title?: string | null } | null,
+  filename: string,
+  opaqueFallback: string,
+  partLabel?: (part: number) => string,
 ): string {
-    const label = lesson?.title ?? lessonLabelFromFilename(filename);
-    if (!looksLikeOpaqueId(label)) return label;
-    const part = partNumberOf(filename) ?? partNumberOf(label);
-    if (part !== null && partLabel) return partLabel(part);
-    return opaqueFallback;
+  const label = lesson?.title ?? lessonLabelFromFilename(filename);
+  if (!looksLikeOpaqueId(label)) return label;
+  const part = partNumberOf(filename) ?? partNumberOf(label);
+  if (part !== null && partLabel) return partLabel(part);
+  return opaqueFallback;
 }
 
 /** Build the /lesson/... route for a set source + lesson. */
 export function lessonRoute(
-    source: string,
-    setId: string,
-    filename: string,
+  source: string,
+  setId: string,
+  filename: string,
 ): string {
-    const slug = source.replace(/\//g, "--");
-    return `/lesson/${slug}/${setId}/${filename}`;
+  const slug = source.replace(/\//g, "--");
+  return `/lesson/${slug}/${setId}/${filename}`;
 }
 
 /**
@@ -353,7 +359,7 @@ export function lessonRoute(
  * exitRouteForLesson(null);    // "/content?tab=my"
  */
 export function exitRouteForLesson(setId: string | null | undefined): string {
-    const trimmed = (setId ?? "").trim();
-    if (!trimmed) return "/content?tab=my";
-    return `/content/set/${encodeURIComponent(trimmed)}`;
+  const trimmed = (setId ?? "").trim();
+  if (!trimmed) return "/content?tab=my";
+  return `/content/set/${encodeURIComponent(trimmed)}`;
 }

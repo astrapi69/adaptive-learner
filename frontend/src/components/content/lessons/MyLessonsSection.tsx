@@ -85,11 +85,13 @@ export default function MyLessonsSection({
 }: MyLessonsSectionProps) {
   const { t } = useI18n();
 
-  const setKey = (entry: ContentSetEntry): string => `${entry.source}#${entry.id}`;
+  const setKey = (entry: ContentSetEntry): string =>
+    `${entry.source}#${entry.id}`;
   const originLabel = (entry: ContentSetEntry): string => {
     if (entry.domain === "adaptive")
       return t("content.my_lessons.from_adaptive", "from adaptive lesson");
-    if (entry.domain === "imported") return t("content.my_lessons.from_imported", "imported");
+    if (entry.domain === "imported")
+      return t("content.my_lessons.from_imported", "imported");
     return t("content.my_lessons.from_analysis", "from analysis");
   };
 
@@ -200,13 +202,15 @@ export default function MyLessonsSection({
                         label={t("content.tree.own_edit", "Your edit")}
                         testId={`my-lesson-${entry.id}-badge`}
                       />
-                    ) : isSelfAuthored && (
-                      <IconBadge
-                        variant="primary"
-                        icon={<User size={12} aria-hidden="true" />}
-                        label={t("content.tree.own_lesson", "Your lesson")}
-                        testId={`my-lesson-${entry.id}-badge`}
-                      />
+                    ) : (
+                      isSelfAuthored && (
+                        <IconBadge
+                          variant="primary"
+                          icon={<User size={12} aria-hidden="true" />}
+                          label={t("content.tree.own_lesson", "Your lesson")}
+                          testId={`my-lesson-${entry.id}-badge`}
+                        />
+                      )
                     )}
                   </h3>
                   <p className="content-set-tags">

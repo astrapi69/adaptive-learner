@@ -8,29 +8,29 @@
  * server (API) mode; the backend is authoritative there, so every /api/
  * request must go straight to the network (NetworkOnly).
  */
-import {readFileSync} from "node:fs";
-import {join} from "node:path";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
 const viteConfig = readFileSync(join(process.cwd(), "vite.config.ts"), "utf-8");
 
 describe("PWA service worker — /api/ is NetworkOnly (#997)", () => {
-    it("does not cache /api/ GETs with NetworkFirst", () => {
-        // Assert the workbox directive, not the bare word (comments may
-        // still explain the removed NetworkFirst behaviour).
-        expect(viteConfig).not.toContain('handler: "NetworkFirst"');
-        expect(viteConfig).not.toContain("adaptive-learner-api");
-    });
+  it("does not cache /api/ GETs with NetworkFirst", () => {
+    // Assert the workbox directive, not the bare word (comments may
+    // still explain the removed NetworkFirst behaviour).
+    expect(viteConfig).not.toContain('handler: "NetworkFirst"');
+    expect(viteConfig).not.toContain("adaptive-learner-api");
+  });
 
-    it("keeps a NetworkOnly handler for the /api/ route", () => {
-        expect(viteConfig).toContain('handler: "NetworkOnly"');
-        // The /api/ catch-all pattern is still present.
-        expect(viteConfig).toContain("/^\\/api\\//");
-    });
+  it("keeps a NetworkOnly handler for the /api/ route", () => {
+    expect(viteConfig).toContain('handler: "NetworkOnly"');
+    // The /api/ catch-all pattern is still present.
+    expect(viteConfig).toContain("/^\\/api\\//");
+  });
 
-    it("still caches lesson/asset content (offline playback is preserved)", () => {
-        expect(viteConfig).toContain("StaleWhileRevalidate");
-        expect(viteConfig).toContain("adaptive-learner-lessons");
-    });
+  it("still caches lesson/asset content (offline playback is preserved)", () => {
+    expect(viteConfig).toContain("StaleWhileRevalidate");
+    expect(viteConfig).toContain("adaptive-learner-lessons");
+  });
 });

@@ -13,31 +13,31 @@
  * and rely on the re-render alone.
  */
 
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
 import {
-    isGlossaryLoaded,
-    loadGlossaryLanguage,
-    subscribeGlossary,
+  isGlossaryLoaded,
+  loadGlossaryLanguage,
+  subscribeGlossary,
 } from "../../lib/help/help-glossary";
 
 export function useGlossary(lang: string): boolean {
-    const [loaded, setLoaded] = useState(() => isGlossaryLoaded(lang));
+  const [loaded, setLoaded] = useState(() => isGlossaryLoaded(lang));
 
-    useEffect(() => {
-        let active = true;
-        const sync = () => {
-            if (active) setLoaded(isGlossaryLoaded(lang));
-        };
-        const unsubscribe = subscribeGlossary(sync);
-        void loadGlossaryLanguage(lang).then(sync);
-        // Reconcile immediately for the EN / already-loaded case.
-        sync();
-        return () => {
-            active = false;
-            unsubscribe();
-        };
-    }, [lang]);
+  useEffect(() => {
+    let active = true;
+    const sync = () => {
+      if (active) setLoaded(isGlossaryLoaded(lang));
+    };
+    const unsubscribe = subscribeGlossary(sync);
+    void loadGlossaryLanguage(lang).then(sync);
+    // Reconcile immediately for the EN / already-loaded case.
+    sync();
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, [lang]);
 
-    return loaded;
+  return loaded;
 }

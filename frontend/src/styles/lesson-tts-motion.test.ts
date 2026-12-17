@@ -11,14 +11,11 @@
  * content-set-action.test.ts).
  */
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
-import {readLegacyCssSum} from "./legacy-css-sum";
+import { readLegacyCssSum } from "./legacy-css-sum";
 
-const CSS = readLegacyCssSum().replace(
-    /\/\*[\s\S]*?\*\//g,
-    "",
-);
+const CSS = readLegacyCssSum().replace(/\/\*[\s\S]*?\*\//g, "");
 
 /** Concatenate the bodies of every
  *  ``@media (prefers-reduced-motion: reduce) { ... }`` block via brace
@@ -26,50 +23,48 @@ const CSS = readLegacyCssSum().replace(
  *  do). Returns reduced-motion-only CSS so assertions can't be
  *  satisfied by a rule that lives outside the media query. */
 function reducedMotionCss(css: string): string {
-    const opener = /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{/g;
-    const bodies: string[] = [];
-    let m: RegExpExecArray | null;
-    while ((m = opener.exec(css)) !== null) {
-        let depth = 1;
-        let i = m.index + m[0].length;
-        const start = i;
-        for (; i < css.length && depth > 0; i++) {
-            if (css[i] === "{") depth++;
-            else if (css[i] === "}") depth--;
-        }
-        bodies.push(css.slice(start, i - 1));
+  const opener = /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{/g;
+  const bodies: string[] = [];
+  let m: RegExpExecArray | null;
+  while ((m = opener.exec(css)) !== null) {
+    let depth = 1;
+    let i = m.index + m[0].length;
+    const start = i;
+    for (; i < css.length && depth > 0; i++) {
+      if (css[i] === "{") depth++;
+      else if (css[i] === "}") depth--;
     }
-    return bodies.join("\n");
+    bodies.push(css.slice(start, i - 1));
+  }
+  return bodies.join("\n");
 }
 
 const RM = reducedMotionCss(CSS);
 
 describe("read-aloud reduced-motion handling (B3)", () => {
-    it("defines the speaking-button pulse animation (so there is something to disable)", () => {
-        expect(CSS).toMatch(/@keyframes\s+read-aloud-pulse\s*\{/);
-        expect(CSS).toMatch(
-            /\.read-aloud-button\.is-speaking\s*\{[^}]*animation:\s*read-aloud-pulse/,
-        );
-    });
+  it("defines the speaking-button pulse animation (so there is something to disable)", () => {
+    expect(CSS).toMatch(/@keyframes\s+read-aloud-pulse\s*\{/);
+    expect(CSS).toMatch(
+      /\.read-aloud-button\.is-speaking\s*\{[^}]*animation:\s*read-aloud-pulse/,
+    );
+  });
 
-    it("disables the speaking-button pulse under reduced motion", () => {
-        expect(RM).toMatch(
-            /\.read-aloud-button\.is-speaking\s*\{[^}]*animation:\s*none/,
-        );
-    });
+  it("disables the speaking-button pulse under reduced motion", () => {
+    expect(RM).toMatch(
+      /\.read-aloud-button\.is-speaking\s*\{[^}]*animation:\s*none/,
+    );
+  });
 
-    it("drops the follow-along wash for a static underline under reduced motion", () => {
-        const active = RM.match(
-            /\.lesson-read-along-word\.tts-active\s*\{([^}]*)\}/,
-        );
-        expect(active, "tts-active reduced-motion rule present").not.toBeNull();
-        expect(active![1]).toMatch(/background:\s*transparent/);
-        expect(active![1]).toMatch(/text-decoration:\s*underline/);
-    });
+  it("drops the follow-along wash for a static underline under reduced motion", () => {
+    const active = RM.match(
+      /\.lesson-read-along-word\.tts-active\s*\{([^}]*)\}/,
+    );
+    expect(active, "tts-active reduced-motion rule present").not.toBeNull();
+    expect(active![1]).toMatch(/background:\s*transparent/);
+    expect(active![1]).toMatch(/text-decoration:\s*underline/);
+  });
 
-    it("removes the active-word transition under reduced motion", () => {
-        expect(RM).toMatch(
-            /\.lesson-read-along-word\s*\{[^}]*transition:\s*none/,
-        );
-    });
+  it("removes the active-word transition under reduced motion", () => {
+    expect(RM).toMatch(/\.lesson-read-along-word\s*\{[^}]*transition:\s*none/);
+  });
 });

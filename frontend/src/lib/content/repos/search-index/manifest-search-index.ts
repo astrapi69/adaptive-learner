@@ -48,7 +48,11 @@ export function deriveSearchableSet(
 ): SearchableSet | null {
   const id = set.id?.trim();
   if (!id) return null;
-  const entry = asContentSetEntry({ source: repoSource, branch: "" }, { ...set, id }, null);
+  const entry = asContentSetEntry(
+    { source: repoSource, branch: "" },
+    { ...set, id },
+    null,
+  );
   if (entry.visibility === "hidden") return null;
   return {
     id,
