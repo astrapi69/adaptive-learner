@@ -273,6 +273,12 @@ strategy:
   review silently replays the original exercise. You never get a
   broken or empty step.
 
+Every step of a review comes from one of your lessons. When that
+lesson has a theory part before the exercise, the step shows
+**"Re-read theory"**: it opens that lesson's theory, with the
+lesson's title, in a dialog. Close it and you are back at the same
+step, with your answer and your progress unchanged.
+
 When you complete a review session, the same scoring + stars +
 element-tracking machinery runs. Master 50 elements through
 reviews and you earn the **Review Master** badge.

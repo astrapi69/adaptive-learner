@@ -72,6 +72,7 @@ export default function RunnerContent({
         source={source}
         hidden={paused || undefined}
         stream={source.position === null}
+        theoryLink={policy.theoryLink}
         {...stepProps}
       />
     </>
