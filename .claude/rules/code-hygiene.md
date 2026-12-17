@@ -52,23 +52,16 @@ poetry run ruff format app/ ../plugins/         # format (CI: --check)
 }
 ```
 
-```json
-// frontend/.prettierrc
-{
-  "semi": false,
-  "singleQuote": true,
-  "trailingComma": "all",
-  "printWidth": 100,
-  "tabWidth": 2
-}
-```
+`frontend/.prettierrc` states the Prettier defaults (`printWidth` 80,
+`tabWidth` 2, `semi`, double quotes, `trailingComma` all, `bracketSpacing`;
+the file is the source of truth, #3270).
 
 Commands:
 
 ```bash
 cd frontend && npx eslint src/ --fix     # lint + auto-fix
 cd frontend && bun run format:check      # Prettier check, src/**/*.{ts,tsx,css}
-cd frontend && bun run format            # rewrites the whole 4-space tree until the #3270 reformat
+cd frontend && bun run format            # Prettier write, same glob
 ```
 
 ### Setup (one-time)
@@ -95,9 +88,8 @@ Automatic checks before every commit, defined in `.pre-commit-config.yaml`
   `validate-bundled-content`, `i18n-script-sanity` (de/el/hi catalogs),
   `docs-hygiene`, `doc-refs`.
 
-Not hooks: prettier (`frontend/.prettierrc` states the defaults, #3270;
-`bun run format:check` is a non-blocking CI step until the reformat, and
-`bun run format` rewrites the whole 4-space tree, see lessons/frontend.md)
+Not hooks: prettier (`bun run format:check` blocks in CI since the #3270
+reformat; run `bun run format` before pushing, see lessons/frontend.md)
 and pytest (run `make test` before pushing; CI runs the suites).
 
 Setup: `cd backend && poetry run pre-commit install` (or `make install-hooks`).

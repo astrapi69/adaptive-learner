@@ -278,8 +278,8 @@ a double `useLesson` (two lesson loads, two step indexes) and a double
 Pairs with: "wired-vs-working" (lessons/core.md) — the wiring looked complete
 while the state never flowed; the mock was the wire's false continuity tester.
 
-## Prettier: the config states the defaults, `src/` does not follow it yet (#3270)
+## Prettier: `src/` follows the defaults, CI blocks on drift (#3270)
 
-The `prettier-frontend` pre-commit hook is gone (#318). `frontend/.prettierrc` exists since #250 and has stated the Prettier defaults explicitly since #3270 (80 columns, 2 spaces, double quotes, `{ x }`). `src/` is mixed, 4-space `{x}` next to 2-space `{ x }`, so `prettier --write` rewrites a 4-space file whole. Until the #3270 reformat lands, keep a touched file's style and commit no whole-file reformat (code-hygiene.md).
+`frontend/.prettierrc` states the Prettier defaults (80 columns, 2 spaces, double quotes, `{ x }`); the one-time #3270 reformat brought all of `src/` onto them, and the CI "Prettier check" blocks since. No pre-commit hook runs it (#318): run `bun run format` in `frontend/` before pushing. A format run moves lines, so a `eslint-disable-next-line` or `@ts-expect-error` above a statement Prettier splits can end up above the wrong line (the reformat moved one in `useI18n`); run `npx eslint` after a large format run.
 
 A hook that mutates files (`ruff format`, `--fix`, `end-of-file-fixer`) leaves its edits in the worktree when the commit aborts, and `git stash` then captures them instead of your edit (#314 committed a whole-file reformat this way, #315 undid it). After an aborted commit, a small change showing 200+ lines in `git diff --stat` is hook output: `git restore <file>` brings back the staged version, and `git diff --cached` shows what will really be committed.
