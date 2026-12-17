@@ -218,6 +218,12 @@ superiores de tu cola. Estrategia mixta:
   respuesta en la frase), el repaso reproduce silenciosamente el
   ejercicio original. Nunca obtienes un paso roto o vacío.
 
+Cada paso de un repaso procede de una de tus lecciones. Si esa
+lección tiene una parte de teoría antes del ejercicio, el paso
+muestra **«Releer la teoría»**: abre la teoría de esa lección, con
+su título, en una ventana. Al cerrarla vuelves al mismo paso, con
+tu respuesta y tu progreso intactos.
+
 Cuando completas una sesión de repaso, se ejecuta la misma
 maquinaria de valoración + estrellas + seguimiento de elementos.
 Domina 50 elementos mediante repasos y consigues la insignia

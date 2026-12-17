@@ -198,6 +198,12 @@ strateji:
   orijinal prompt yanıtı cümlede içermiyorsa), tekrar sessizce orijinal
   alıştırmayı oynatır. Asla bozuk ya da boş bir adım almazsın.
 
+Bir tekrarın her adımı derslerinden birinden gelir. O dersin
+alıştırmadan önce bir teori bölümü varsa, adım **"Teoriyi tekrar
+oku"** düğmesini gösterir: düğme o dersin teorisini, dersin
+başlığıyla birlikte bir pencerede açar. Pencereyi kapattığında aynı
+adıma dönersin; cevabın ve ilerlemen olduğu gibi kalır.
+
 Bir tekrar oturumunu tamamladığında aynı değerlendirme + yıldız +
 öğe izleme mekanizması çalışır. Tekrarlar yoluyla 50 öğeye ustalaş ve
 **Tekrar Ustası** rozetini kazan.

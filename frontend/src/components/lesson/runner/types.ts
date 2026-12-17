@@ -248,7 +248,9 @@ export interface RunnerPolicy {
   endRun: boolean;
   /** Whether the options bar (favourite, mode toggle, read-aloud) renders. */
   optionsBar: boolean;
-  /** Whether the step view offers the theory back-link. */
+  /** Whether the step view offers the theory link: the lesson jumps to its
+   *  own theory step (``LessonStepView``), a runner opens the theory a step
+   *  carries from its source lesson in a dialog (``SourceTheoryLink``, #4137). */
   theoryLink: boolean;
   /**
    * Literal ``true``: the Enter shortcut is mounted for every runner.
