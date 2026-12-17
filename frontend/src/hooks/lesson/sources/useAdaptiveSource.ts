@@ -28,6 +28,7 @@
 import {useEffect, useRef} from "react";
 
 import type {RunnerSource, RunnerSourceStatus} from "../../../components/lesson/runner/types";
+import {lessonContextOf} from "../../../lib/lesson/lesson-context";
 import type {ContentLesson} from "../../../storage/types";
 import {useI18n} from "../../ui/useI18n";
 import {useAdaptiveLesson, type AdaptiveTransparency} from "../modes/useAdaptiveLesson";
@@ -92,6 +93,7 @@ export function useAdaptiveSource({setId, lessonId}: UseAdaptiveSourceOptions): 
         goNext: adaptive.goNext,
         goPrev: adaptive.goPrev,
         recordStepAttempts: adaptive.recordStepAttempts,
+        lessonContext: lessonContextOf(adaptive.lesson),
         transparency: adaptive.transparency,
         lesson: adaptive.lesson,
     };

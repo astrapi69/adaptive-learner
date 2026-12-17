@@ -19,6 +19,7 @@
  * exact order; production defaults to ``Math.random``.
  */
 
+import {inheritedContextFields} from "../lesson/lesson-context";
 import {isPlayableExerciseStep} from "../lesson/lesson-step-state";
 import type {
     ContentLesson,
@@ -176,6 +177,9 @@ export function buildShuffleLesson(
         estimated_minutes: Math.max(1, Math.round(steps.length / 2)),
         cards: Array.from(cardById.values()),
         steps,
+        // #4139 - the domain and language pair of the set's lessons, for
+        // the matching labels and the speech language.
+        ...inheritedContextFields(contributing.map((s) => s.lesson)),
     };
 }
 

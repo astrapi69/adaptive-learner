@@ -110,6 +110,7 @@ import {
   type SetEvaluation,
 } from "../../../lib/lesson/summary/author-evaluation";
 import type { TimedRunStats } from "../../../lib/learning/timedMode";
+import { lessonContextOf } from "../../../lib/lesson/lesson-context";
 import { useSummaryCelebration } from "../../../hooks/lesson/useSummaryCelebration";
 import { getStorage } from "../../../storage";
 import type { ContentLesson, LessonProgress } from "../../../storage/types";
@@ -699,6 +700,7 @@ export default function LessonSummary({
                   exercises: replayExercises,
                   cards: lesson.cards,
                   lessonTitle: lesson.title,
+                  lessonContext: lessonContextOf(lesson),
                   firstPass: correctionRun,
                 }
               : null

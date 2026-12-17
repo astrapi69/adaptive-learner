@@ -51,6 +51,7 @@
  */
 
 import {generateClozeFromError} from "../exercises/grading/cloze-generator";
+import {inheritedContextFields} from "../lesson/lesson-context";
 import {findRelatedTheoryIndex} from "../lesson/theory-link";
 import {matchesExerciseIdentity} from "../srs/exercise-identity";
 import type {
@@ -438,5 +439,10 @@ export function synthesizeReviewLesson(
         estimated_minutes: Math.max(1, Math.round(steps.length / 2)),
         cards: [],
         steps,
+        // #4139 - the matching labels and the speech language need the
+        // domain and the language pair of the lessons the steps come from.
+        ...inheritedContextFields(
+            byElement.map((item) => cachedLessons.get(item.lesson_id)),
+        ),
     };
 }
