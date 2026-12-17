@@ -938,8 +938,6 @@
     "xp_notifications_help": "XP कमाने पर तैरता हुआ ‘+50 XP’ एनिमेशन।",
     "badge_notifications": "बैज सूचनाएँ दिखाएँ",
     "badge_notifications_help": "नया बैज मिलने पर टोस्ट।",
-    "daily_session_goal": "दैनिक सत्र लक्ष्य",
-    "daily_session_goal_help": "प्रगति संकेत के रूप में दिखाए जाने वाले प्रति दिन सत्र।",
     "daily_goal_minutes": "दैनिक सीखने का लक्ष्य",
     "daily_goal_minutes_help": "प्रति दिन मिनट। रिंग आज की प्रगति दिखाता है।",
     "daily_plan_enabled": "डैशबोर्ड पर दैनिक योजना",
@@ -2595,7 +2593,6 @@
         "no_answer": "(कोई नहीं)",
         "weak_areas": "कमज़ोर क्षेत्र"
       },
-      "mark_complete": "पूर्ण के रूप में चिह्नित करें",
       "mark_complete_needs_profile": "अपनी प्रगति सहेजने के लिए एक लर्निंग प्रोफ़ाइल बनाएँ",
       "mark_complete_failed": "पूर्णता सहेजने में विफल",
       "next_lesson": "अगला पाठ",

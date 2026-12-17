@@ -938,8 +938,6 @@
     "xp_notifications_help": "Αναδυόμενη κίνηση «+50 XP» όταν κερδίζεις.",
     "badge_notifications": "Εμφάνιση ειδοποιήσεων σημάτων",
     "badge_notifications_help": "Ειδοποίηση όταν κερδίζεις νέο σήμα.",
-    "daily_session_goal": "Ημερήσιος στόχος συνεδριών",
-    "daily_session_goal_help": "Συνεδρίες ανά ημέρα ως ένδειξη προόδου.",
     "daily_goal_minutes": "Ημερήσιος στόχος μάθησης",
     "daily_goal_minutes_help": "Λεπτά ανά ημέρα. Ο δακτύλιος εμφανίζει τη σημερινή πρόοδο.",
     "daily_plan_enabled": "Ημερήσιο πλάνο στον Πίνακα",
@@ -2652,7 +2650,6 @@
         "no_answer": "(καμία)",
         "weak_areas": "Αδύναμα σημεία"
       },
-      "mark_complete": "Σήμανση ως ολοκληρωμένο",
       "mark_complete_needs_profile": "Δημιούργησε προφίλ μάθησης για να αποθηκεύεται η πρόοδός σου",
       "mark_complete_failed": "Η αποθήκευση της ολοκλήρωσης απέτυχε",
       "next_lesson": "Επόμενο μάθημα",
