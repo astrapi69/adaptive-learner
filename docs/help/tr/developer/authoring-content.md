@@ -224,7 +224,7 @@ Eksiksiz, alan alan format referansı - her alan, her alıştırma türü,
 her cloze modu, engine'in test paketi tarafından doğrulanan JSON
 örnekleriyle - **engine referansında** bulunur:
 
-- [learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md)
+- [learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md) <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
   - yazarlar ve üçüncü taraf doğrulayıcılar için kanonik ders-format
   referansı (uygulama checkout'u gerekmez)
 - her engine release'iyle paketlenen makine tarafından okunabilir şema:
@@ -302,7 +302,7 @@ alıştırma türleri vardır. Bunlar çekirdek şemaya yapısal olarak
 opaktır: bunları kullanan bir ders onları `requires_extensions`
 içinde bildirir ve yük, çekirdek şema tarafından değil, kayıtlı uzantı
 tarafından doğrulanır. Mekanizma engine referansında açıklanmıştır
-[learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md).
+[learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md). <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
 Uygulama beş uzantı türünü benimsemiştir (`ExerciseDispatcher`'daki
 `SUPPORTED_EXT_EXERCISE_TYPES`; bir parite kapısı dispatcher ve yükleme
 korumasını senkronize tutar, böylece yüklenebilen her şey render
@@ -332,7 +332,7 @@ aynı ders JSON'ını üretir ve `requires_extensions`'ı ayarlar
 
 Her blok, bir ders `.json`'ında göründüğü haliyle alıştırma nesnesidir;
 türe özgü veri `ext_payload` altında bulunur. Kanonik alan referansı,
-engine'in `docs/extensions.md`'sidir.
+engine'in `docs/extensions.md`'sidir. <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
 
 ```json
 {
@@ -509,7 +509,7 @@ modlarıyla `cloze`: zorunlu alanlar, JSON örnekleri ve anlamsal kurallar
 (cloze `___` işaretleri == `blanks`, `card_ids` referans bütünlüğü,
 multiselect accept/distractor ayrıklığı, picture-choice tam-olarak-bir-
 doğru) - engine referansında bulunur:
-[learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md).
+[learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md). <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
 Oradaki her JSON örneği, engine'in test paketi tarafından çıkarılır ve
 doğrulanır, bu yüzden referans çürüyemez. Aşağıdaki uygulamaya özgü
 yazım konvansiyonları burada kalır.
@@ -890,7 +890,7 @@ altına alınır:
    gerektirir (ders içeriği yapılandırılmış sağlayıcıya gönderilir) ve
    paylaşmayı asla engellemez - kural tabanlı denetim kapıdır.
 2. **İçerik reposunun CI'sında.** `astrapi69/adaptive-learner-content`
-   reposuna bir Pull Request, kendi `scripts/validate_content.py`'sini
+   reposuna bir Pull Request, kendi `scripts/validate_content.py`'sini <!-- doc-ref-exempt: a path in the content repositories -->
    çalıştırır (vendored, engine-pinli şema aynasına karşı yapı + kalite
    alt sınırları) artı bir engine-uygunluk kapısı (`learn-content-engine`
    `validate()` her ders üzerinde), böylece manuel bir PR kapıyı

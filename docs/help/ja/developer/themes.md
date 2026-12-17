@@ -37,11 +37,11 @@ Phase 58（v1.41.0）は、旧来のライト／ダークのペアを、単一�
 - テーマファイルは `main.tsx` でインポートされ、**ライトが先頭**に
   来るので、アクティブなテーマが `:root` に対する特異性の引き分けに
   勝ちます。
-- `frontend/src/lib/themes.ts` はレジストリです。`THEMES`、型
+- `frontend/src/lib/theme/themes.ts` はレジストリです。`THEMES`、型
   `ThemeId` / `ThemeChoice`、`auto` のマッピング用の
   `resolveTheme(choice, prefersDark)`、そしてプレビューの
   スウォッチです。
-- `frontend/src/hooks/useTheme.ts` は適用される `data-theme` 属性を
+- `frontend/src/hooks/ui/useTheme.ts` は適用される `data-theme` 属性を
   所有し、選択を `adaptive-learner.theme` として永続化します
   （古い `adaptive-learner-theme` キーを一度だけ移行します）。
 - `index.html` には、保存されたテーマを**最初のペイントの前**に

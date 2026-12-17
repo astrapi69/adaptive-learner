@@ -124,7 +124,7 @@ hint: …") προσαρτάται κατά τη σύνθεση.
 
 ## Προσθήκη νέου παρόχου
 
-1. Δημιούργησε `plugins/adaptive-learner-plugin-ai-newprovider/`.
+1. Δημιούργησε `plugins/adaptive-learner-plugin-ai-newprovider/`. <!-- doc-ref-exempt: the directory the reader creates -->
 2. Υλοποίησε τον hookimpl `ai_complete`: ελέγξε το πρόθεμα
    μοντέλου, κάλεσε το HTTP API του παρόχου, επέστρεψε το κείμενο.
 3. Πρόσθεσε τον πάροχο με ένα φθηνό προεπιλεγμένο μοντέλο στο

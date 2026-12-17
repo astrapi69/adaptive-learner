@@ -140,8 +140,5 @@ dosyasına sahiptir.
 - **`make dev` "port already in use" hatasıyla çöküyor**: başka
   bir AdaptiveLearner örneği hâlâ çalışıyor. `make dev-down`
   veya `pkill -f uvicorn` çalıştırın.
-- **Testler "duplicate column name" hatasıyla başarısız**: bir
-  Alembic geçişi şemayı değiştirdi. `backend/adaptive_learner.db`
-  dosyasını silin ve yeniden çalıştırın.
 - **`bun run build` Node 18'de başarısız**: Node 24'e yükseltin.
   Vite 8 bunu gerektiriyor.

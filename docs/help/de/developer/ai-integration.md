@@ -151,7 +151,7 @@ auseinanderlaufen.
 
 ## Neuen Anbieter hinzufügen
 
-1. `plugins/adaptive-learner-plugin-ai-newprovider/` anlegen.
+1. `plugins/adaptive-learner-plugin-ai-newprovider/` anlegen. <!-- doc-ref-exempt: the directory the reader creates -->
 2. `ai_complete`-Hookimpl umsetzen: Modell-Präfix prüfen,
    HTTP-API des Anbieters rufen, Text zurückgeben.
 3. Anbieter mit billigem Default-Modell in `DEFAULT_MODELS` in

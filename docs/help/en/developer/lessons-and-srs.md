@@ -252,7 +252,7 @@ screen.
 
 ### Frontend filter
 
-``frontend/src/lib/learning-project.ts`` exposes
+``frontend/src/lib/learning/learning-project.ts`` exposes
 ``isStandardProject`` + ``filterStandardProjects``. Three
 consumers apply the filter:
 
@@ -363,7 +363,7 @@ refactors than the v1.31.0 scope allows.
 - ``plugins/adaptive-learner-plugin-gamification/
   adaptive_learner_gamification/badge_service.py`` -
   the four new predicates.
-- ``frontend/src/lib/learning-project.ts`` - the
+- ``frontend/src/lib/learning/learning-project.ts`` - the
   pseudo-project filter helper.
 - ``e2e/dexie/dexie-mode.spec.ts`` - the release gate that
   prevents Dexie-mode regressions (lessons spec at
@@ -383,7 +383,7 @@ The lesson summary's per-exercise breakdown shows the same
 diff for free-text + word-tiles when the v1.35.0+ stored
 `user_answer` is available (older rows fall back to the
 canonical-only line). Algorithm in
-`frontend/src/lib/exercises/token-diff.ts` - pure word-
+`frontend/src/lib/exercises/grading/token-diff.ts` - pure word-
 level LCS, NFC normalized, case + accent sensitive.
 
 **Cloze exercise type (schema 1.1)** - fifth ExerciseType:
@@ -393,7 +393,7 @@ modes: `type` (default, `<input>`) and `select`
 fan-out via `deriveClozeAttempts` - one ElementAttempt per
 blank, so per-blank mastery tracking lights up cleanly.
 Renderer at
-`frontend/src/components/exercises/ClozeExercise.tsx`;
+`frontend/src/components/exercises/renderers/cloze/ClozeExercise.tsx`;
 schema in
 `plugins/adaptive-learner-plugin-content-loader/
 adaptive_learner_content_loader/schema.py`.
@@ -415,7 +415,7 @@ Deterministic: same inputs → byte-identical output. No AI,
 no randomness, no async. Distractors carry
 `error.user_answer` first (when different from correct),
 then `sourceExercise.distractors` filtered + deduped. Code
-at `frontend/src/lib/exercises/cloze-generator.ts`.
+at `frontend/src/lib/exercises/grading/cloze-generator.ts`.
 
 **Lesson-end correction round** -
 `<CorrectionBlock />` mounts inside `LessonSummary` between
@@ -427,7 +427,7 @@ writes fresh ElementAttempt rows against the same
 element_key the original failure was recorded against, so
 SRS streak + mastery advances. Self-hides on perfect score
 / no errors / no cloze constructable. Code at
-`frontend/src/components/exercises/CorrectionBlock.tsx`.
+`frontend/src/components/exercises/feedback/CorrectionBlock.tsx`.
 
 **Cloze in review sessions (Phase 52G)** -
 `synthesizeReviewLesson`'s per-item branch
@@ -438,7 +438,7 @@ SRS streak + mastery advances. Self-hides on perfect score
 - matching, picture_choice, cloze → always replay
 
 Decision criteria documented in
-`frontend/src/lib/review-lesson.ts`. Replay step ids start
+`frontend/src/lib/review/review-lesson.ts`. Replay step ids start
 with `review-`; generated cloze step ids start with
 `review-cloze-` for traceability.
 

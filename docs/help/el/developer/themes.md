@@ -34,10 +34,10 @@ themes). Τα κλασικά έξι (`light`, `dark`, `ocean`, `forest`,
   tokens και ακολουθούν έτσι αυτόματα το ενεργό theme.
 - Τα αρχεία theme εισάγονται στο `main.tsx`, **πρώτα το φωτεινό**, ώστε
   το ενεργό theme να κερδίζει την ισοπαλία ειδικότητας έναντι του `:root`.
-- Το `frontend/src/lib/themes.ts` είναι το μητρώο: `THEMES`, οι τύποι
+- Το `frontend/src/lib/theme/themes.ts` είναι το μητρώο: `THEMES`, οι τύποι
   `ThemeId` / `ThemeChoice`, `resolveTheme(choice, prefersDark)` για την
   αντιστοίχιση `auto` και τα δείγματα χρώματος προεπισκόπησης.
-- Το `frontend/src/hooks/useTheme.ts` κατέχει το εφαρμοσμένο attribute
+- Το `frontend/src/hooks/ui/useTheme.ts` κατέχει το εφαρμοσμένο attribute
   `data-theme` και αποθηκεύει την επιλογή στο `adaptive-learner.theme`
   (μεταφέρει εφάπαξ το παλιό κλειδί `adaptive-learner-theme`).
 - Το `index.html` περιέχει ένα μικρό inline-script, που εφαρμόζει το

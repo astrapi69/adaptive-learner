@@ -38,10 +38,10 @@ klassischen sechs (`light`, `dark`, `ocean`, `forest`,
 - Die Theme-Dateien werden in `main.tsx` importiert, **Hell zuerst**,
   damit das aktive Theme den Gleichstand der Spezifität gegen `:root`
   gewinnt.
-- `frontend/src/lib/themes.ts` ist das Register: `THEMES`, die Typen
+- `frontend/src/lib/theme/themes.ts` ist das Register: `THEMES`, die Typen
   `ThemeId` / `ThemeChoice`, `resolveTheme(choice, prefersDark)` für
   das `auto`-Mapping und die Vorschau-Farbproben.
-- `frontend/src/hooks/useTheme.ts` besitzt das angewandte
+- `frontend/src/hooks/ui/useTheme.ts` besitzt das angewandte
   `data-theme`-Attribut und speichert die Wahl unter
   `adaptive-learner.theme` (migriert den alten
   `adaptive-learner-theme`-Schlüssel einmalig).

@@ -243,7 +243,7 @@ cada tipo de ejercicio, cada modo cloze, con ejemplos JSON validados
 por la suite de tests del engine - vive en la **referencia del
 engine**:
 
-- [learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md)
+- [learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md) <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
   - la referencia canónica del formato de lección para autoras y
   validadores de terceros (sin necesidad de un checkout de la app)
 - el esquema legible por máquina incluido con cada release del engine:
@@ -326,7 +326,7 @@ esquema core: una lección que los use los declara en
 `requires_extensions`, y el payload lo valida la extensión registrada,
 nunca el esquema core. El mecanismo se describe en la referencia del
 engine
-[learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md).
+[learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md). <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
 La app ha adoptado cinco tipos de extensión (`SUPPORTED_EXT_EXERCISE_TYPES`
 en el `ExerciseDispatcher`; una barrera de paridad mantiene el
 dispatcher y el guard de carga sincronizados, de modo que todo lo
@@ -357,7 +357,7 @@ de las dos vías emite el mismo JSON de lección y define
 
 Cada bloque es el objeto de ejercicio tal como aparece en un `.json`
 de lección; los datos específicos del tipo viven bajo `ext_payload`.
-La referencia canónica de campos es el `docs/extensions.md` del engine.
+La referencia canónica de campos es el `docs/extensions.md` del engine. <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
 
 ```json
 {
@@ -537,7 +537,7 @@ y las reglas semánticas (marcadores `___` de cloze == `blanks`,
 integridad referencial de `card_ids`, disyunción accept/distractors de
 multiselect, exactamente-una-correcta de picture-choice) - vive en la
 referencia del engine:
-[learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md).
+[learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md). <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
 Cada ejemplo JSON de allí se extrae y valida con la suite de tests del
 engine, así que la referencia no puede quedarse obsoleta. Las
 convenciones de autoría específicas de la app de abajo se quedan aquí.
@@ -937,7 +937,7 @@ MISMAS comprobaciones:
    barrera.
 2. **En la CI del repo de contenido.** Un pull request a
    `astrapi69/adaptive-learner-content` ejecuta su propio
-   `scripts/validate_content.py` (estructura contra el espejo de
+   `scripts/validate_content.py` (estructura contra el espejo de <!-- doc-ref-exempt: a path in the content repositories -->
    esquema fijado al engine, incluido en el repo + valores mínimos de
    calidad) más una barrera de conformidad con el engine
    (`learn-content-engine` `validate()` sobre cada lección), de modo

@@ -34,10 +34,10 @@ across all 12 themes). The classic six (`light`, `dark`, `ocean`,
   the active theme automatically.
 - The theme files are imported in `main.tsx`, **light first**, so
   the active theme wins the specificity tie against `:root`.
-- `frontend/src/lib/themes.ts` is the registry: `THEMES`, the
+- `frontend/src/lib/theme/themes.ts` is the registry: `THEMES`, the
   types `ThemeId` / `ThemeChoice`, `resolveTheme(choice,
   prefersDark)` for the `auto` mapping, and the preview swatches.
-- `frontend/src/hooks/useTheme.ts` owns the applied `data-theme`
+- `frontend/src/hooks/ui/useTheme.ts` owns the applied `data-theme`
   attribute and stores the choice under `adaptive-learner.theme`
   (migrating the old `adaptive-learner-theme` key once).
 - `index.html` contains a small inline script that applies the

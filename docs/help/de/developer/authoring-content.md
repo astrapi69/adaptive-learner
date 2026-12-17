@@ -261,7 +261,7 @@ Die vollständige Feld-für-Feld-Formatreferenz - jedes Feld, jeder
 Aufgabentyp, jeder Cloze-Modus, mit JSON-Beispielen, die von der
 Engine-Testsuite validiert werden - lebt in der **Engine-Referenz**:
 
-- [learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md)
+- [learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md) <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
   - die kanonische Lektionsformat-Referenz für Autoren und
   Dritt-Validatoren (kein App-Checkout nötig)
 - das maschinenlesbare Schema, das jedem Engine-Release beiliegt:
@@ -337,7 +337,7 @@ Neben dem geschlossenen Core-Enum gibt es Aufgabentypen im Namespace
 Lektion, die sie nutzt, deklariert sie in `requires_extensions`, und die
 Payload validiert die registrierte Extension, nie das Core-Schema. Der
 Mechanismus ist in der Engine-Referenz
-[learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md)
+[learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md) <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
 beschrieben. Die App hat neun Extension-Typen adoptiert
 (`SUPPORTED_EXT_EXERCISE_TYPES` im `ExerciseDispatcher`; ein
 Paritäts-Gate hält Dispatcher und Load-Guard synchron, sodass alles
@@ -375,7 +375,7 @@ setzen `requires_extensions` (versioniert, z. B. `ext:al-dictation@1`).
 
 Jeder Block ist das Übungsobjekt, wie es in einer Lektions-`.json` steht; die
 typspezifischen Daten liegen unter `ext_payload`. Die kanonische Feldreferenz
-ist die `docs/extensions.md` der Engine.
+ist die `docs/extensions.md` der Engine. <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
 
 ```json
 {
@@ -672,7 +672,7 @@ Die Feld-Referenz je Typ - `matching`, `picture_choice`, `free_text`,
 Regeln (Cloze-`___`-Marker == `blanks`, referenzielle Integrität der
 `card_ids`, Disjunktheit von accept/distractors bei multiselect,
 exactly-one-correct bei picture_choice) - lebt in der Engine-Referenz:
-[learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md).
+[learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md). <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
 Jedes JSON-Beispiel dort wird von der Engine-Testsuite extrahiert und
 validiert, die Referenz kann also nicht veralten. Die App-spezifischen
 Autoren-Konventionen unten bleiben hier.
@@ -1073,7 +1073,7 @@ Prüfungen abgesichert:
    blockiert das Teilen nie - die regelbasierte Prüfung ist das Tor.
 2. **In der CI des Content-Repos.** Ein Pull Request an
    `astrapi69/adaptive-learner-content` führt dessen eigenes
-   `scripts/validate_content.py` aus (Struktur gegen den vendored,
+   `scripts/validate_content.py` aus (Struktur gegen den vendored, <!-- doc-ref-exempt: a path in the content repositories -->
    Engine-gepinnten Schema-Spiegel + Qualitäts-Mindestwerte) plus
    ein Engine-Konformitäts-Gate (`learn-content-engine`
    `validate()` über jede Lektion), damit ein manueller PR das Tor

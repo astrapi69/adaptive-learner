@@ -81,7 +81,7 @@ Dexieモードでは、プロンプトは`frontend/src/data/session-prompts.json
 
 ## 新しいプロバイダーの追加
 
-1. `plugins/adaptive-learner-plugin-ai-newprovider/`を作成します。
+1. `plugins/adaptive-learner-plugin-ai-newprovider/`を作成します。 <!-- doc-ref-exempt: the directory the reader creates -->
 2. `ai_complete`フックimplを実装します: モデルプレフィックスを確認し、プロバイダーのHTTP APIを呼び出し、テキストを返します。
 3. `backend/app/services/ai_caller.py`の`DEFAULT_MODELS`に、プロバイダーと安価なデフォルトモデルを追加します。これが唯一のテーブルです（セッションプラグイン、インポート、レッスン検証が読み込み、2つ目のコピーはテストが拒否します）。
 4. `app/schemas/__init__.py`の`AIProvider`列挙型にプロバイダー名を追加します。

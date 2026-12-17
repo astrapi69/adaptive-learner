@@ -101,5 +101,4 @@ docsのvenvはバックエンドとは別です。MkDocsはmkdocs-material + mkd
 ## よくある問題
 
 - **`make dev`が「port already in use」でクラッシュする**: 別のAdaptiveLearnerインスタンスがまだ実行中です。`make dev-down`または`pkill -f uvicorn`を実行してください。
-- **「duplicate column name」でテストが失敗する**: Alembicのマイグレーションがスキーマを変更しています。`backend/adaptive_learner.db`を削除して再実行してください。
 - **`bun run build`がNode 18で失敗する**: Node 24にアップグレードしてください。Vite 8が必要です。
