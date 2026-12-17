@@ -194,6 +194,74 @@ def test_pr_override_names_the_pr_on_a_pull_request_run(repo: Path) -> None:
     assert "| #4306 | declared on a branch |" in (repo / LOG).read_text(encoding="utf-8")
 
 
+def _write_log(root: Path, pr: str, text: str) -> None:
+    """A log holding one row, keyed ``(pr, text)``."""
+    (root / LOG).parent.mkdir(parents=True, exist_ok=True)
+    (root / LOG).write_text(
+        "| Date | Commit | PR | Declared change |\n|---|---|---|---|\n"
+        f"| 2026-12-17 | `0000000` | {pr} | {text} |\n",
+        encoding="utf-8",
+    )
+
+
+def test_an_issue_number_in_the_subject_keys_one_row_on_the_pr_and_after_the_squash(
+    repo: Path,
+) -> None:
+    """#3763: the branch commit names its issue, ``feat: x (#100)``; the PR
+    is #200 and its squash subject ``feat: x (#100) (#200)``. The develop
+    push and the release push to main find the row keyed by the PR; the PR
+    run still keys the branch commit by its issue (pinned before the fix)."""
+    _git(repo, "checkout", "-q", "-b", "feat/z")
+    _commit(repo, "feat: x (#100)\n\nRULE-CHANGE DECLARED: keyed by the PR, not the issue\n")
+    _write_log(repo, "#200", "keyed by the PR, not the issue")
+    pr_run = _run(repo, "--range", "develop..feat/z", "--pr", "200", "--check")
+    assert pr_run.returncode == 1
+    assert "#100 keyed by the PR" in pr_run.stderr
+
+    _git(repo, "checkout", "-q", "develop")
+    _git(repo, "branch", "-q", "main")
+    _git(repo, "merge", "-q", "--squash", "feat/z")
+    _git(
+        repo,
+        "commit",
+        "-qm",
+        "feat: x (#100) (#200)\n\n* feat: x (#100)\n\n"
+        "RULE-CHANGE DECLARED: keyed by the PR, not the issue\n",
+    )
+    push_run = _run(repo, "--range", "HEAD~1..HEAD", "--check")
+    assert push_run.returncode == 0, push_run.stderr
+
+    _git(repo, "checkout", "-q", "main")
+    _git(repo, "merge", "-q", "--no-ff", "-m", "Release v9.9.9", "develop")
+    main_run = _run(repo, "--range", "HEAD~1..HEAD", "--check")
+    assert main_run.returncode == 0, main_run.stderr
+
+
+def test_a_back_merge_keys_one_row_on_the_pr_and_after_its_merge_commit(repo: Path) -> None:
+    """#3763, a back-merge: it lands as a merge commit, so its commits keep
+    their subjects, and ``feat: y (#101)`` is keyed #101 on the PR run and
+    on the develop push alike."""
+    _git(repo, "checkout", "-q", "-b", "release/9.9.9")
+    _commit(repo, "feat: y (#101)\n\nRULE-CHANGE DECLARED: merged with a merge commit\n")
+    _write_log(repo, "#101", "merged with a merge commit")
+    pr_run = _run(repo, "--range", "develop..release/9.9.9", "--pr", "201", "--check")
+    assert pr_run.returncode == 0, pr_run.stderr
+
+    _git(repo, "checkout", "-q", "develop")
+    _commit(repo, "chore: develop moved on", path="b.txt")
+    _git(
+        repo,
+        "merge",
+        "-q",
+        "--no-ff",
+        "-m",
+        "Merge pull request #201 from t/release/9.9.9",
+        "release/9.9.9",
+    )
+    push_run = _run(repo, "--range", "HEAD~2..HEAD", "--check")
+    assert push_run.returncode == 0, push_run.stderr
+
+
 def test_a_legacy_row_matches_its_sha_by_prefix(repo: Path) -> None:
     """A commit without any PR (pre-2026-08-06 direct push) is keyed by
     sha; the row's abbreviation may be shorter than git's current one
