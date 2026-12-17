@@ -56,16 +56,15 @@ export default function ReadAloudButton({
     const {lang: docLang, t} = useI18n();
     const tooltipsOn = useButtonTooltips();
     const [speaking, setSpeaking] = useState(false);
-    const [supported, setSupported] = useState(false);
+    // Decided in the first render, not in an effect: the button then is in
+    // the step's first frame and cannot re-wrap a prompt row after the
+    // options below it were painted (#3752 class).
+    const [supported] = useState(isSpeechSynthesisSupported);
     const [voiceList, setVoiceList] = useState<SpeechSynthesisVoice[]>([]);
     const ttsEnabled = useRef(readVoicePrefs().ttsEnabled);
 
     useEffect(() => {
-        if (!isSpeechSynthesisSupported()) {
-            setSupported(false);
-            return;
-        }
-        setSupported(true);
+        if (!supported) return;
         let cancelled = false;
         loadVoices().then((vs) => {
             if (!cancelled) setVoiceList(vs);
@@ -73,7 +72,7 @@ export default function ReadAloudButton({
         return () => {
             cancelled = true;
         };
-    }, []);
+    }, [supported]);
 
     // Stop on unmount so a label keeps no audio playing after the
     // step changes or the user navigates away.

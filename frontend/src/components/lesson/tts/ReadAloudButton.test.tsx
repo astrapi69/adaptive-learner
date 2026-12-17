@@ -192,7 +192,7 @@ describe("ReadAloudButton first frame", () => {
         return null;
     }
 
-    it("pins today: is missing from the first commit and appears one commit later", () => {
+    it("is in the DOM from the first commit when speech synthesis is supported", () => {
         setMockSynth();
         const seen: boolean[] = [];
         render(
@@ -201,7 +201,7 @@ describe("ReadAloudButton first frame", () => {
                 <FirstCommitProbe onCommit={(present) => seen.push(present)} />
             </I18nProvider>,
         );
-        expect(seen[0]).toBe(false);
+        expect(seen[0]).toBe(true);
         expect(screen.getByTestId("read-aloud-first")).toBeTruthy();
     });
 });

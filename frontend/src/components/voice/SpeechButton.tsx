@@ -49,16 +49,15 @@ export default function SpeechButton({
     const {lang: docLang, t} = useI18n();
     const tooltipsOn = useButtonTooltips();
     const [speaking, setSpeaking] = useState(false);
-    const [supported, setSupported] = useState(false);
+    // Decided in the first render, not in an effect: the button then is in
+    // the first frame and cannot re-wrap the text beside it after the
+    // controls below were painted (#3752 class).
+    const [supported] = useState(isSpeechSynthesisSupported);
     const [voiceList, setVoiceList] = useState<SpeechSynthesisVoice[]>([]);
     const ttsEnabled = useRef(readVoicePrefs().ttsEnabled);
 
     useEffect(() => {
-        if (!isSpeechSynthesisSupported()) {
-            setSupported(false);
-            return;
-        }
-        setSupported(true);
+        if (!supported) return;
         let cancelled = false;
         loadVoices().then((vs) => {
             if (!cancelled) setVoiceList(vs);
@@ -66,7 +65,7 @@ export default function SpeechButton({
         return () => {
             cancelled = true;
         };
-    }, []);
+    }, [supported]);
 
     useEffect(() => {
         // Stop speech on unmount so a long message doesn't keep
