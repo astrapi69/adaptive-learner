@@ -188,7 +188,7 @@ describe("Design tokens — non-theme CSS routes color through tokens", () => {
             const violations = cssConsumerColorViolations(file);
             expect(
                 violations,
-                `${rel} uses raw color literals outside a --token definition:\n` +
+                `${rel} uses raw color literals outside a token definition (--name: value):\n` +
                     `${violations.join("\n")}\n` +
                     `Define a token in :root (or the theme files) and reference it, ` +
                     `or mark a justified exception with an inline 'token-exempt:' comment.`,
