@@ -41,7 +41,6 @@ export {
     MESSAGE_ROLES,
     METHOD_COLORS,
     SESSION_STATUSES,
-    SUPPORTED_LANGUAGES,
     cycleStepForIndex,
     isLearningMethod,
     type AIProvider,
