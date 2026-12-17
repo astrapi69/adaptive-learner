@@ -63,31 +63,37 @@ def test_green_when_nothing_normative_changed(repo: Path) -> None:
     assert "no normative or gate-status changes" in result.stdout
 
 
+MANDATORY_HEADING = "## Visual Device Check (MANDATORY for visual features)"
+"""A binding heading of the real quality-checks.md. The incident's own
+heading, "Feature Screenshots (MANDATORY on UI PRs)", was renamed by a
+declared owner decision (2026-12-17), so the shape is replayed on a heading
+that still carries MANDATORY."""
+
+
 def test_red_when_a_mandatory_rule_is_softened(repo: Path) -> None:
     """The actual incident: MANDATORY -> 'recommended but not mandatory'."""
     path = repo / ".claude" / "rules" / "quality-checks.md"
     text = path.read_text(encoding="utf-8")
-    assert "## Feature Screenshots (MANDATORY on UI PRs)" in text
+    assert MANDATORY_HEADING in text
     path.write_text(
-        text.replace(
-            "## Feature Screenshots (MANDATORY on UI PRs)",
-            "## Feature Screenshots (Recommended)",
-        ),
+        text.replace(MANDATORY_HEADING, "## Visual Device Check (Recommended)"),
         encoding="utf-8",
     )
 
     result = _run(repo)
     assert result.returncode == 2
     assert "normative language" in result.stdout
-    assert "MANDATORY on UI PRs" in result.stdout
+    assert "MANDATORY for visual features" in result.stdout
     assert "UNDECLARED" in result.stderr
 
 
 def test_declaration_makes_it_pass(repo: Path) -> None:
     """Passable on purpose - via label or an explicit declaration line."""
     path = repo / ".claude" / "rules" / "quality-checks.md"
+    text = path.read_text(encoding="utf-8")
+    assert MANDATORY_HEADING in text
     path.write_text(
-        path.read_text(encoding="utf-8").replace("MANDATORY on UI PRs", "Recommended"),
+        text.replace("MANDATORY for visual features", "Recommended"),
         encoding="utf-8",
     )
     assert _run(repo).returncode == 2

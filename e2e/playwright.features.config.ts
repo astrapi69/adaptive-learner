@@ -20,10 +20,11 @@
  * served with NO backend — the GH-Pages shape, so themes resolve client-side.
  *
  * Baseline workflow:
- *   - ``.github/workflows/feature-screenshots.yml`` with ``update=changed``
- *     (or ``all``) runs ``--update-snapshots`` in the pinned Playwright
- *     container and uploads the PNGs; they are rendered there (#2715).
- *     REVIEW every changed PNG before committing.
+ *   - ``.github/workflows/feature-screenshots.yml`` with ``update=all``
+ *     (or ``changed``) runs ``--update-snapshots`` in the pinned Playwright
+ *     container and uploads the PNGs; they are rendered there (#2715), once
+ *     per release on develop before the cut. REVIEW every changed PNG before
+ *     committing.
  *   - The same workflow without ``update`` pixel-compares.
  *   - ``make capture-screenshots`` / ``make verify-screenshots`` do the same
  *     locally, as a preview.

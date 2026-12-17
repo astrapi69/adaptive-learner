@@ -77,6 +77,10 @@ Show the owner the summary and wait for confirmation.
 
 `make release-outdated` reports every dependency surface (it always exits 0; a surface it cannot check says so). Apply routine bumps (patch and minor) by PR; a major gets its own session. Check the `pluginforge` pin in `backend/pyproject.toml` and every `plugins/*/pyproject.toml` against PyPI (`pip index versions pluginforge`); it is not under `sync-versions`, and when it drifts more than once between releases it goes under it. Rules: `lessons/release-packaging.md`.
 
+### Step 4c: FeatureShots
+
+The screenshots of `e2e/visual/features/` are rendered here, once per release (`quality-checks.md` "Feature Screenshots"): `gh workflow run feature-screenshots.yml --ref develop -f update=all`, then review every changed PNG of its `feature-screenshots` artifact and commit the wanted ones by PR, with the `shot-pending` markers of the rendered rows dropped. That PR is merged before the cut dispatch, which copies develop. A PNG that shows a broken state is a bug, fixed by PR before the cut.
+
 ### Rehearse
 
 - `gh workflow run release-prepare.yml -f version=<develop's own version>`: the gate on develop's tree, read-only token.
@@ -162,6 +166,7 @@ Missing items block the release. A tick for work a workflow did carries its RUN 
 - [ ] Commits since the last tag reviewed; version confirmed by the owner
 - [ ] `changelog/releases/vX.Y.Z.md` with the template sections, and `docs/help/*/changelog.md` in all 8 languages, on develop
 - [ ] pluginforge and the routine dependency bumps on develop
+- [ ] FeatureShots rendered and reviewed on develop (Step 4c), RUN ID
 - [ ] A release that touches backup or restore: the manual round trip of `quality-checks.md` (BACKUP-AKZEPTANZTEST) is done, by the owner
 - [ ] Rehearsed (#3976): `release-prepare.yml` on develop and the rehearse dispatch of `release.yml`, RUN IDs
 - [ ] develop's CI green on the cut commit (ruff, mypy, pre-commit), RUN ID
