@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 
 import type { SetReview } from "../../lib/statistics/set-review";
+import { elementLabelKey } from "../../lib/srs/element-label-resolver";
 import ReviewReport from "./ReviewReport";
 
 const t = (_key: string, fallback?: string) => fallback ?? _key;
@@ -24,6 +25,7 @@ function review(overrides: Partial<SetReview> = {}): SetReview {
     weakAreas: [
       {
         elementKey: "bonjour",
+        exerciseId: "ex-1",
         lessonId: "01.json",
         errorCount: 4,
         mastered: false,
@@ -109,21 +111,49 @@ describe("ReviewReport (#3124)", () => {
 });
 
 describe("ReviewReport element label (#4138)", () => {
-  it("pins today: shows the minted option id as the weak spot's text", () => {
+  const weak = (over = {}) => ({
+    elementKey: "opt-mxach1i604pqc",
+    exerciseId: "exercise-mc0001",
+    lessonId: "01.json",
+    errorCount: 5,
+    mastered: false,
+    lastAnswer: "le chat",
+    correctAnswer: "la maison",
+    ...over,
+  });
+
+  it("shows the resolved content label instead of the minted id", () => {
+    const labels = new Map([
+      [
+        elementLabelKey({
+          set_id: "s1",
+          lesson_id: "01.json",
+          exercise_id: "exercise-mc0001",
+          element_key: "opt-mxach1i604pqc",
+        }),
+        "la maison (label)",
+      ],
+    ]);
     renderReport({
-      review: review({
-        weakAreas: [
-          {
-            elementKey: "opt-mxach1i604pqc",
-            lessonId: "01.json",
-            errorCount: 5,
-            mastered: false,
-            lastAnswer: "le chat",
-            correctAnswer: "la maison",
-          },
-        ],
-      }),
+      review: review({ weakAreas: [weak()] }),
+      elementLabels: labels,
     });
-    expect(screen.getByText("opt-mxach1i604pqc")).toBeInTheDocument();
+    expect(screen.getByTestId("rr-weak-area-label")).toHaveTextContent(
+      "la maison (label)",
+    );
+    expect(screen.queryByText("opt-mxach1i604pqc")).toBeNull();
+  });
+
+  it("falls back to the correct answer when no label was resolved", () => {
+    renderReport({ review: review({ weakAreas: [weak()] }) });
+    expect(screen.getByTestId("rr-weak-area-label")).toHaveTextContent("la maison");
+    expect(screen.queryByText("opt-mxach1i604pqc")).toBeNull();
+  });
+
+  it("falls back to the element key when there is no label and no answer", () => {
+    renderReport({ review: review({ weakAreas: [weak({ correctAnswer: "" })] }) });
+    expect(screen.getByTestId("rr-weak-area-label")).toHaveTextContent(
+      "opt-mxach1i604pqc",
+    );
   });
 });
