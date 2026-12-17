@@ -208,15 +208,14 @@ def test_an_issue_number_in_the_subject_keys_one_row_on_the_pr_and_after_the_squ
     repo: Path,
 ) -> None:
     """#3763: the branch commit names its issue, ``feat: x (#100)``; the PR
-    is #200 and its squash subject ``feat: x (#100) (#200)``. The develop
-    push and the release push to main find the row keyed by the PR; the PR
-    run still keys the branch commit by its issue (pinned before the fix)."""
+    is #200 and its squash subject ``feat: x (#100) (#200)``. The PR run,
+    the develop push and the release push to main find one row, keyed by
+    the PR."""
     _git(repo, "checkout", "-q", "-b", "feat/z")
     _commit(repo, "feat: x (#100)\n\nRULE-CHANGE DECLARED: keyed by the PR, not the issue\n")
     _write_log(repo, "#200", "keyed by the PR, not the issue")
     pr_run = _run(repo, "--range", "develop..feat/z", "--pr", "200", "--check")
-    assert pr_run.returncode == 1
-    assert "#100 keyed by the PR" in pr_run.stderr
+    assert pr_run.returncode == 0, pr_run.stderr
 
     _git(repo, "checkout", "-q", "develop")
     _git(repo, "branch", "-q", "main")
@@ -244,7 +243,9 @@ def test_a_back_merge_keys_one_row_on_the_pr_and_after_its_merge_commit(repo: Pa
     _git(repo, "checkout", "-q", "-b", "release/9.9.9")
     _commit(repo, "feat: y (#101)\n\nRULE-CHANGE DECLARED: merged with a merge commit\n")
     _write_log(repo, "#101", "merged with a merge commit")
-    pr_run = _run(repo, "--range", "develop..release/9.9.9", "--pr", "201", "--check")
+    pr_run = _run(
+        repo, "--range", "develop..release/9.9.9", "--pr", "201", "--merge-commit", "--check"
+    )
     assert pr_run.returncode == 0, pr_run.stderr
 
     _git(repo, "checkout", "-q", "develop")
@@ -260,6 +261,32 @@ def test_a_back_merge_keys_one_row_on_the_pr_and_after_its_merge_commit(repo: Pa
     )
     push_run = _run(repo, "--range", "HEAD~2..HEAD", "--check")
     assert push_run.returncode == 0, push_run.stderr
+
+
+def test_merge_commit_without_a_pr_fails_closed(repo: Path) -> None:
+    result = _run(repo, "--range", "HEAD~1..HEAD", "--merge-commit", "--check")
+    assert result.returncode == 1
+    assert "--merge-commit needs --pr" in result.stderr
+
+
+def test_the_ci_step_names_the_merge_method_from_the_head_branch() -> None:
+    """#3763: only a back-merge lands as a merge commit. The step reads that
+    from the PR's head branch, which a fork names, so via env only."""
+    import yaml
+
+    workflow = yaml.safe_load(
+        (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    )
+    step = next(
+        step
+        for job in workflow["jobs"].values()
+        for step in job.get("steps", [])
+        if step.get("name") == "Check the rule change log is current"
+    )
+    assert step["env"]["PR_HEAD_REF"] == "${{ github.event.pull_request.head.ref }}"
+    assert "head.ref" not in step["run"]
+    assert "release/*|hotfix/*|main) MERGE_COMMIT=1" in step["run"]
+    assert "${MERGE_COMMIT:+--merge-commit}" in step["run"]
 
 
 def test_a_legacy_row_matches_its_sha_by_prefix(repo: Path) -> None:

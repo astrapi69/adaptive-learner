@@ -813,6 +813,9 @@ jobs:
           # #3506: the squash copies the body into develop, so its
           # declarations need a row too. Via env, never interpolated.
           PR_BODY: ${{ github.event.pull_request.body }}
+          # #3763: the head branch names the merge method. A fork controls
+          # its branch name, so it also goes through env.
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
           set -euo pipefail
           if [ "${{ github.event_name }}" = "pull_request" ]; then
@@ -832,9 +835,18 @@ jobs:
               echo "::error::rule-change-log check: $RANGE holds no commits, nothing was checked"
               exit 1
             fi
+            # #3763: an ordinary PR lands as a squash whose subject ends with
+            # its own number, so --pr keys every declaration. A back-merge
+            # lands as a merge commit (release-workflow.md) and its commits
+            # keep their subjects.
+            case "${PR_HEAD_REF:-}" in
+              release/*|hotfix/*|main) MERGE_COMMIT=1 ;;
+              *) MERGE_COMMIT= ;;
+            esac
             python3 scripts/append_rule_change_log.py \
               --range "$RANGE" \
-              --pr "${{ github.event.pull_request.number }}" --pr-body "${PR_BODY:-}" --check
+              --pr "${{ github.event.pull_request.number }}" --pr-body "${PR_BODY:-}" \
+              ${MERGE_COMMIT:+--merge-commit} --check
           else
             # The pushed range's ends must be in the shallow clone. Fetching
             # develop alone left "before" missing on a main push whose
