@@ -29,6 +29,7 @@ from status_board import (  # noqa: E402
     Snapshot,
     WaitsError,
     _attach_commit_messages,
+    _now_lines,
     build_rows,
     check,
     compute_blocks,
@@ -645,6 +646,43 @@ def test_status_now_has_at_most_three_lines():
     snap = _snapshot(list(snap.issues.values()), now_lines=("a", "b", "c", "d"))
     with pytest.raises(ValueError):
         _files(snap, entries)
+
+
+class _FakeNowGitHub:
+    """GitHub stand-in for the Now section: one release, ``open_prs`` open
+    pull requests in every repository."""
+
+    def __init__(self, open_prs: int) -> None:
+        self.open_prs = open_prs
+
+    def get(self, path: str) -> dict[str, str]:
+        assert path.endswith("/releases/latest"), path
+        return {"tag_name": "v2.18.0", "published_at": "2026-12-06T10:00:00Z"}
+
+    def get_all(self, path: str) -> list[dict[str, list[str]]]:
+        assert "/pulls?state=open" in path, path
+        return [{"labels": []} for _ in range(self.open_prs)]
+
+
+NOW_REPOS = (
+    RepoConfig("adaptive-learner", "app", "github"),
+    RepoConfig("alc-ai", "content"),
+)
+
+
+def test_status_now_carries_no_open_pr_count():
+    # #4003 - the count moves with every new pull request, without any issue
+    # movement, and turned the fresh-render check red.
+    lines = _now_lines(_FakeNowGitHub(3), "astrapi69", NOW_REPOS)
+    assert lines == ("adaptive-learner: v2.18.0 (GitHub Release, 2026-12-06)",)
+
+
+def test_status_now_is_the_same_for_any_number_of_open_prs():
+    # #4003 counter-probe: a different number of open pull requests renders
+    # the identical Now section, so the checked file cannot drift by it.
+    assert _now_lines(_FakeNowGitHub(0), "astrapi69", NOW_REPOS) == _now_lines(
+        _FakeNowGitHub(8), "astrapi69", NOW_REPOS
+    )
 
 
 def test_normalize_drops_only_the_generated_at_line():

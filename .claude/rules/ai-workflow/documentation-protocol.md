@@ -89,7 +89,7 @@ Where the project stands lives in ONE place: `STATUS.md` in the repository root.
 
 | File | Holds | Written by |
 |------|-------|------------|
-| `STATUS.md` | now (releases, open PRs), waiting for the owner, the plan, recently happened, where things are | `make status` |
+| `STATUS.md` | now (releases), waiting for the owner, the plan, recently happened, where things are | `make status` |
 | `BOARD.md` | every open issue of the ecosystem, grouped by what it waits for | `make status` |
 | `status/plan.md` | the plan: direction and order beyond the open issues | the owner; copied into STATUS.md "Plan" |
 | `status/waits.yaml` | what each open issue waits for, with evidence and the date checked | whoever moves the issue |
