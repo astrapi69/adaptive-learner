@@ -112,6 +112,31 @@ def test_poetry_notices_and_backend_plugin_lines_are_dropped() -> None:
     )
 
 
+def test_package_lines_without_versions_are_not_checked() -> None:
+    # #3874 pin: today the bare names of a narrow poetry table pass as a report.
+    out = release_outdated.outdated_lines("alembic\nanthropic\n", drop_plugins=False)
+    assert out == "alembic\nanthropic"
+
+
+def test_the_poetry_call_gets_a_wide_terminal(tmp_path: Path, monkeypatch) -> None:
+    # #3874 pin: today the poetry call runs with the inherited environment.
+    calls: list[dict] = []
+
+    def fake_run(cmd: list[str], cwd: Path, **kwargs: object) -> str:
+        calls.append({"cmd": cmd, **kwargs})
+        return "(nothing outdated)"
+
+    monkeypatch.setattr(
+        release_outdated,
+        "package_surfaces",
+        lambda root: {"poetry": [tmp_path / "backend"], "bun": []},
+    )
+    monkeypatch.setattr(release_outdated, "_run", fake_run)
+    release_outdated._report_packages(tmp_path)
+    assert calls[0]["cmd"][:2] == ["poetry", "show"]
+    assert "env" not in calls[0]
+
+
 def test_a_failing_check_is_marked_as_not_checked(tmp_path: Path) -> None:
     # A local Bun 1.3 cannot read the v3 frontend lock; printed unmarked, its
     # error read as an empty report (found on the first full run, #3778).
