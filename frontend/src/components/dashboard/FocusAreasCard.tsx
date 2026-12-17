@@ -41,6 +41,11 @@ import {
 } from "../../lib/content/browse/lifecycle/content-availability";
 import {focusAreaTags} from "../../lib/adaptive/error-classifier";
 import type {ErrorTag} from "../../lib/adaptive/error-classifier";
+import {
+    elementLabelKey,
+    makeLessonLoader,
+    resolveElementLabels,
+} from "../../lib/srs/element-label-resolver";
 import {masteryCounts, type MasteryCounts} from "../../lib/srs/mastery";
 import type {PrioritizedElement} from "../../lib/adaptive/types";
 import {useI18n} from "../../hooks/ui/useI18n";
@@ -80,6 +85,9 @@ interface ResolvedState {
     mastery: MasteryCounts;
     /** #594 Hint Economy — lifetime count of answers given with a hint. */
     hintAnswers: number;
+    /** #4138 - readable text per {@link elementLabelKey}; a key the source
+     *  lesson could not name is absent (the row's answer is shown then). */
+    labels: Map<string, string>;
 }
 
 export default function FocusAreasCard({userId}: FocusAreasCardProps) {
@@ -115,6 +123,16 @@ export default function FocusAreasCard({userId}: FocusAreasCardProps) {
                 }
                 const tags = focusAreaTags(analysis.suggested_focus, errors);
                 const targetSetId = analysis.suggested_focus[0].set_id;
+                const contentLoader = getStorage().contentLoader;
+                const labels = await resolveElementLabels(
+                    analysis.suggested_focus,
+                    makeLessonLoader({
+                        listSets: async () => setsRes,
+                        getLesson: (source, setId, filename) =>
+                            contentLoader.getLesson(source, setId, filename),
+                    }),
+                );
+                if (cancelled) return;
                 setState({
                     suggested: analysis.suggested_focus,
                     tags,
@@ -125,6 +143,7 @@ export default function FocusAreasCard({userId}: FocusAreasCardProps) {
                         (sum, e) => sum + (e.hint_used_count ?? 0),
                         0,
                     ),
+                    labels,
                 });
             } catch {
                 if (!cancelled) setState("empty");
@@ -208,7 +227,9 @@ export default function FocusAreasCard({userId}: FocusAreasCardProps) {
                         data-testid={`focus-area-item-${focus.element_key}`}
                     >
                         <span className="focus-areas-key min-w-0 flex-1 truncate">
-                            {focus.element_key}
+                            {state.labels.get(elementLabelKey(focus)) ||
+                                focus.correct_answer ||
+                                focus.element_key}
                         </span>
                         <span className="muted shrink-0 whitespace-nowrap text-sm">
                             {focus.error_count}{" "}

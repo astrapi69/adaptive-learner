@@ -39,7 +39,7 @@
  * />
  */
 
-import type { Ref } from "react";
+import type { ReactNode, Ref } from "react";
 
 import { AutoAdvanceSuppressedProvider } from "../../exercises/feedback/auto-advance-gate";
 import { ExerciseDispatcher } from "../../exercises";
@@ -47,6 +47,7 @@ import type { ExerciseHandle, ExerciseScored } from "../../exercises";
 import StepExamples from "../steps/StepExamples";
 import TheoryBody from "../steps/TheoryBody";
 import ReviewedFallbackPanel from "../summary/ReviewedFallbackPanel";
+import SourceTheoryLink from "../steps/SourceTheoryLink";
 import { stampHintUsage } from "../../../lib/hints/hint-usage";
 import type { ContentLessonStep, LessonStepResultStored, RawAnswer } from "../../../storage/types";
 import type { RunnerSource, RunnerTestIdPrefix } from "./types";
@@ -69,6 +70,9 @@ export interface RunnerStepProps {
   /** A stream step (Endless): the testid carries no step id, because a
    *  stream repeats cards and the page has always rendered ``{prefix}-step``. */
   stream?: boolean;
+  /** #4137 — the policy's ``theoryLink`` column: offer the theory of the
+   *  step's source lesson (``step.review_source``) when it has one. */
+  theoryLink?: boolean;
 }
 
 /** Which renderer a step goes to: the step type decides (#3224). */
@@ -76,7 +80,14 @@ function isTheoryStep(step: ContentLessonStep): boolean {
   return step.type === "theory";
 }
 
-type RunnerExerciseProps = Omit<RunnerStepProps, "testIdPrefix" | "hidden" | "stream">;
+type RunnerExerciseProps = Omit<
+  RunnerStepProps,
+  "testIdPrefix" | "hidden" | "stream" | "theoryLink"
+> & {
+  /** #4137 / #2453 — the theory link a matching renderer places in its top
+   *  button row; every other renderer gets it from the step chrome. */
+  theoryLinkNode?: ReactNode;
+};
 
 /**
  * The exercise branch: the controlled dispatcher, or the fallback panel for
@@ -92,6 +103,7 @@ function RunnerExercise({
   onInteraction,
   onChecked,
   onScored,
+  theoryLinkNode,
 }: RunnerExerciseProps) {
   const handleComplete = async (scored: ExerciseScored) => {
     onChecked();
@@ -117,6 +129,7 @@ function RunnerExercise({
           setId={source.setId}
           lessonId={source.lessonId}
           cards={source.cards}
+          theoryLink={theoryLinkNode}
           onComplete={handleComplete}
         />
       </AutoAdvanceSuppressedProvider>
@@ -129,9 +142,15 @@ export default function RunnerStep({
   testIdPrefix,
   hidden,
   stream = false,
+  theoryLink = false,
   ...exerciseProps
 }: RunnerStepProps) {
   const { step } = exerciseProps;
+  // #4137 — self-hiding: nothing without the policy, the recap or a theory.
+  const theoryLinkNode = (
+    <SourceTheoryLink testIdPrefix={testIdPrefix} step={step} enabled={theoryLink} />
+  );
+  const exerciseIsMatching = step.exercise?.type === "matching";
   return (
     <article
       className="lesson-step"
@@ -140,6 +159,9 @@ export default function RunnerStep({
       data-step-type={step.type}
     >
       {step.title && <h2 className="wrap-anywhere">{step.title}</h2>}
+      {!isTheoryStep(step) && !exerciseIsMatching && (
+        <div className="mb-2 empty:hidden">{theoryLinkNode}</div>
+      )}
       {isTheoryStep(step) ? (
         <TheoryBody
           testId={`${testIdPrefix}-theory-body`}
@@ -149,7 +171,10 @@ export default function RunnerStep({
           examples={step.examples}
         />
       ) : (
-        <RunnerExercise {...exerciseProps} />
+        <RunnerExercise
+          {...exerciseProps}
+          theoryLinkNode={exerciseIsMatching ? theoryLinkNode : undefined}
+        />
       )}
     </article>
   );

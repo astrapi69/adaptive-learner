@@ -302,7 +302,6 @@
     "frontend/src/components/ui/dialog.tsx::DialogClose::export",
     "frontend/src/components/ui/dialog.tsx::DialogOverlay::export",
     "frontend/src/components/ui/dialog.tsx::DialogPortal::export",
-    "frontend/src/components/ui/dialog.tsx::DialogTrigger::export",
     "frontend/src/components/ui/select.tsx::SelectGroup::export",
     "frontend/src/components/ui/select.tsx::SelectLabel::export",
     "frontend/src/components/ui/select.tsx::SelectScrollDownButton::export",

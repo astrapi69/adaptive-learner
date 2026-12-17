@@ -331,9 +331,9 @@
 | TC-0809 | The "Media" group with the "Speech recordings" category is visible, NOT checked by default (unlike Learning projects/Curricula/ Progress/Subjects, which are pre-selected) | | | |
 | TC-0810 | Without checking it: the exported file contains NO `speech_recordings` rows, even when some exist | | | |
 | TC-0811 | Checking it + export: the file contains the user's `speech_recordings` rows | | | |
-| TC-1038 | Restore a backup after changing a setting (e.g. the theme) following the backup: the setting returns to the value saved in the backup | | | |
-| TC-1039 | Restore a backup made on another device that had Developer Mode and the diagnostics log on: this device keeps its own diagnostics log and switch (the log of the backup is only in the file) | | | |
-| TC-1040 | Settings > Data > "Full backup" file and the "Create backup" file hold the same blocks: both contain `local_storage`, `plugin_settings` and `ai_validation_results` | | | |
+| TC-1039 | Restore a backup after changing a setting (e.g. the theme) following the backup: the setting returns to the value saved in the backup | | | |
+| TC-1040 | Restore a backup made on another device that had Developer Mode and the diagnostics log on: this device keeps its own diagnostics log and switch (the log of the backup is only in the file) | | | |
+| TC-1041 | Settings > Data > "Full backup" file and the "Create backup" file hold the same blocks: both contain `local_storage`, `plugin_settings` and `ai_validation_results` | | | |
 
 ### TS-0117 PRIO 11: Preset Avatar Gallery (#2848)
 
@@ -397,6 +397,7 @@
 | TC-0841 | Open `/review/<set>` with due elements: header with "Back to Dashboard", the title "Review session" and the element subtitle; the progress bar "Step 1 of N" below; the footer looks like a lesson's (chevron "Previous" on the left, "Check" with a check icon on the right), no pause, no options bar | | | |
 | TC-0842 | "Previous" is disabled on the first step; after "Next" it goes one step back within the same run (not to the dashboard) | | | |
 | TC-0923 | Review from a lesson (#3499): finish a lesson, start the review from its summary (the "Next step" card or "Practise mistakes") and finish the round: the end screen offers "Back to lesson" next to "Back to Dashboard", and the button returns to exactly that lesson, also after a page reload. Started from the dashboard: only "Back to Dashboard" | | | |
+| TC-1038 | Theory in a review (#4137): on a step whose source lesson has a theory part before the exercise, "Re-read theory" is shown (for "Match pairs" in the top button row next to "How does it work?"); it opens a dialog with the source lesson's title and its theory; closing it (X or Escape) returns to the same step, an answer already started stays, counter and progress do not change. Without theory in the source lesson no button appears | | | |
 | TC-0843 | Enter in a cloze answer: the first Enter checks, the second Enter advances; without an answer Enter does nothing; with the Enter shortcut switched off (Settings > Learning) Enter does nothing | | | |
 | TC-0844 | On the phone after "Next" (or Enter): the view jumps to the top of the new step (the header slides away, bar and task are visible, no cut-off top); rotate the device: task and footer are back in view | | | |
 | TC-0845 | Going back to an already answered step: the answer is locked (solution visible, no input), the footer shows "Next" instead of "Check", Enter advances instead of checking; in Statistics / Train errors the element then counts EXACTLY ONCE for this round (no second attempt from answering again) | | | |

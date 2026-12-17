@@ -316,9 +316,9 @@
 | TC-0809 | Gruppe „Medien" mit Kategorie „Sprachaufnahmen" ist sichtbar, standardmäßig NICHT angehakt (im Gegensatz zu Lernprojekte/Curricula/Fortschritt/Fächer, die vorausgewählt sind) | | | |
 | TC-0810 | Ohne Anhaken: exportierte Datei enthält KEINE `speech_recordings`-Zeilen, auch wenn welche vorhanden sind | | | |
 | TC-0811 | Anhaken + Export: die Datei enthält die `speech_recordings`-Zeilen des Nutzers | | | |
-| TC-1038 | Ein Backup zurückspielen, nachdem nach dem Backup eine Einstellung (z. B. das Theme) geändert wurde: die Einstellung kehrt auf den im Backup gespeicherten Wert zurück | | | |
-| TC-1039 | Ein Backup von einem anderen Gerät zurückspielen, auf dem Entwicklermodus und Diagnose-Protokoll aktiv waren: dieses Gerät behält sein eigenes Diagnose-Protokoll und seinen Schalter (das Protokoll des Backups steht nur in der Datei) | | | |
-| TC-1040 | Die Datei von Einstellungen > Daten > „Vollständiges Backup" und die Datei von „Backup erstellen" enthalten dieselben Blöcke: beide enthalten `local_storage`, `plugin_settings` und `ai_validation_results` | | | |
+| TC-1039 | Ein Backup zurückspielen, nachdem nach dem Backup eine Einstellung (z. B. das Theme) geändert wurde: die Einstellung kehrt auf den im Backup gespeicherten Wert zurück | | | |
+| TC-1040 | Ein Backup von einem anderen Gerät zurückspielen, auf dem Entwicklermodus und Diagnose-Protokoll aktiv waren: dieses Gerät behält sein eigenes Diagnose-Protokoll und seinen Schalter (das Protokoll des Backups steht nur in der Datei) | | | |
+| TC-1041 | Die Datei von Einstellungen > Daten > „Vollständiges Backup" und die Datei von „Backup erstellen" enthalten dieselben Blöcke: beide enthalten `local_storage`, `plugin_settings` und `ai_validation_results` | | | |
 
 ### TS-0117 PRIO 11: Preset-Avatar-Galerie (#2848)
 
@@ -382,6 +382,7 @@
 | TC-0841 | `/review/<set>` mit fälligen Elementen öffnen: Kopf mit „Zurück zum Dashboard", Titel „Wiederholungssitzung" und dem Element-Untertitel; darunter der Fortschrittsbalken „Schritt 1 von N"; der Fuß sieht aus wie in einer Lektion (Chevron-Pfeil „Zurück" links, „Prüfen" mit Haken rechts), keine Pause, keine Optionen-Leiste | | | |
 | TC-0842 | „Zurück" ist auf dem ersten Schritt deaktiviert; nach „Weiter" führt es einen Schritt zurück im selben Durchlauf (nicht zum Dashboard) | | | |
 | TC-0923 | Wiederholung aus einer Lektion (#3499): eine Lektion abschließen, in der Zusammenfassung „Wiederholung" (Karte „Nächster Schritt" oder „Fehler üben") starten und die Runde beenden: der Endbildschirm bietet „Zurück zur Lektion" neben „Zurück zum Dashboard", und der Knopf führt zu genau dieser Lektion; auch nach einem Neuladen der Seite. Über das Dashboard gestartet: nur „Zurück zum Dashboard" | | | |
+| TC-1038 | Theorie in der Wiederholung (#4137): auf einem Schritt, dessen Herkunftslektion vor der Aufgabe einen Theorieteil hat, steht „Theorie nochmal lesen" (bei „Paare verbinden" in der oberen Knopfzeile neben „Wie funktioniert das?"); der Knopf öffnet einen Dialog mit dem Titel der Herkunftslektion und ihrer Theorie; Schließen (X oder Escape) führt zurück zum selben Schritt, eine schon begonnene Eingabe bleibt stehen, Zähler und Fortschritt ändern sich nicht. Ohne Theorie in der Herkunftslektion erscheint kein Knopf | | | |
 | TC-0843 | Enter in einer Lückentext-Antwort: erster Enter prüft, zweiter Enter geht weiter; ohne Antwort tut Enter nichts; mit ausgeschaltetem Enter-Kürzel (Einstellungen > Lernen) tut Enter nichts | | | |
 | TC-0844 | Am Telefon nach „Weiter" (oder Enter): die Ansicht springt an den Anfang des neuen Schritts (Kopf schiebt sich weg, Balken und Aufgabe sind sichtbar, kein abgeschnittener Anfang); Gerät drehen: die Aufgabe und der Fuß liegen wieder im Sichtfeld | | | |
 | TC-0845 | Zurück auf einen bereits beantworteten Schritt: die Antwort ist gesperrt (Lösung sichtbar, keine Eingabe), der Fuß zeigt „Weiter" statt „Prüfen", Enter geht weiter statt zu prüfen; in Statistik / Fehler trainieren zählt das Element danach GENAU EINMAL für diese Runde (kein zweiter Versuch durch erneutes Beantworten) | | | |

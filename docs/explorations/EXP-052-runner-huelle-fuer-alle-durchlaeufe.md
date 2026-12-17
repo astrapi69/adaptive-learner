@@ -778,13 +778,20 @@ mit. In der Matrix steht die Zeile danach als hergestellter Zustand.
 | `prevStep` (Fuß) | ja | ja | ja | nein (strukturell) | ja | ja (neu) |
 | `pause` (Fuß) | ja | nein | nein | ja (neu, aus der Statuszeile) | nein | nein |
 | `optionsBar` | ja | nein | nein | nein | nein | nein |
-| `theoryLink` / Schwierigkeit / TTS | ja | nein | nein | nein | nein | nein |
+| `theoryLink` / Schwierigkeit / TTS | ja | Theorie-Link ja (#4137), Schwierigkeit / TTS nein | nein | nein | nein | nein |
 | `enterShortcut` | ja | ja | ja | ja | ja (neu) | ja |
 | `reanchor` (Schritt + Drehung) | ja | ja (neu) | ja (neu) | ja (neu) | ja (neu) | ja (neu) |
 | `clearHints` beim Start | ja | ja | ja | ja | ja | ja (#3196) |
 | `persistProgress` | ja | nein | nein | nein | nein | nein |
 | `mode` | Wahl der Lernenden | `practice` | `practice` | `practice` | `practice` | `practice` |
 | `headerExtra` | nein | nein | nein | nein | Transparenzblock | Countdown-Ring |
+
+Nachtrag 2026-12-17 (#4137, Owner-Entscheid): Die Review-Zelle von
+`theoryLink` steht jetzt auf ja. Eine Wiederholung mischt Aufgaben aus
+mehreren Lektionen und hat keine eigenen Theorie-Schritte; jeder Schritt
+trägt deshalb Titel und Theorie seiner Herkunftslektion (`review_source`),
+und `SourceTheoryLink` öffnet diese Theorie in einem Dialog, ohne den Lauf
+zu verlassen.
 
 Begründung der drei festgelegten Zellen:
 
