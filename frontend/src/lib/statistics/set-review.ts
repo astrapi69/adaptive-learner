@@ -30,6 +30,7 @@
 
 import type {ElementError} from "../../storage/types/learning/element-errors";
 import type {LessonProgress} from "../../storage/types";
+import type {LabelRow} from "../srs/element-label-resolver";
 
 /** Mistakes attributed to one lesson of the set. */
 export interface SetReviewLesson {
@@ -50,6 +51,8 @@ export interface SetReviewType {
 /** One element the learner keeps getting wrong. */
 export interface SetReviewWeakArea {
   elementKey: string;
+  /** Needed with the set, lesson and key to resolve a readable label (#4138). */
+  exerciseId: string;
   lessonId: string;
   errorCount: number;
   mastered: boolean;
@@ -168,6 +171,7 @@ export function buildSetReview(input: SetReviewInput): SetReview {
       .slice(0, weakAreaLimit)
       .map((row) => ({
         elementKey: row.element_key,
+        exerciseId: row.exercise_id,
         lessonId: row.lesson_id,
         errorCount: row.error_count ?? 0,
         mastered: Boolean(row.mastered),
@@ -175,4 +179,17 @@ export function buildSetReview(input: SetReviewInput): SetReview {
         correctAnswer: row.correct_answer ?? "",
       })),
   };
+}
+
+/**
+ * The rows whose readable label the report's weak spots need (#4138): feed
+ * them to ``useElementLabels`` and hand the result to ``ReviewReport``.
+ */
+export function weakAreaLabelRows(review: SetReview | null): LabelRow[] {
+  return (review?.weakAreas ?? []).map((area) => ({
+    set_id: review?.setId ?? "",
+    lesson_id: area.lessonId,
+    exercise_id: area.exerciseId,
+    element_key: area.elementKey,
+  }));
 }

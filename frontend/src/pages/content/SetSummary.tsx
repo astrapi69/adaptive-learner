@@ -15,14 +15,16 @@
  */
 
 import { Loader2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router";
 
 import ReviewReport from "../../components/progress/ReviewReport";
 import OtherUsersNotice from "../../components/backup/OtherUsersNotice";
 import { useI18n } from "../../hooks/ui/useI18n";
 import {useOtherUsersNotice} from "../../hooks/learning/useOtherUsersNotice";
-import { buildSetReview, type SetReview } from "../../lib/statistics/set-review";
+import {makeLessonLoader} from "../../lib/srs/element-label-resolver";
+import { buildSetReview, weakAreaLabelRows, type SetReview } from "../../lib/statistics/set-review";
+import {useElementLabels} from "../../hooks/learning/useElementLabels";
 import { readLearnerState } from "../../lib/learning/learnerState";
 import PageContainer from "../../shared/layout/PageContainer";
 import { getStorage } from "../../storage";
@@ -35,6 +37,9 @@ export default function SetSummary() {
   const [review, setReview] = useState<SetReview | null>(null);
   const [setTitle, setSetTitle] = useState<string>(setId);
   const [loading, setLoading] = useState(true);
+  const labelRows = useMemo(() => weakAreaLabelRows(review), [review]);
+  const loadLesson = useMemo(() => makeLessonLoader(getStorage().contentLoader), []);
+  const elementLabels = useElementLabels(labelRows, loadLesson);
 
   useEffect(() => {
     if (!setId) return;
@@ -100,6 +105,7 @@ export default function SetSummary() {
           t={t}
           testIdPrefix="set-summary"
           showByLesson
+          elementLabels={elementLabels}
           practiceHref={`/review/${encodeURIComponent(setId)}`}
           backHref={`/content/set/${encodeURIComponent(setId)}`}
         />
