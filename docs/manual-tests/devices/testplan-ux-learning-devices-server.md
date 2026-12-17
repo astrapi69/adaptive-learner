@@ -316,6 +316,9 @@
 | TC-0809 | Gruppe „Medien" mit Kategorie „Sprachaufnahmen" ist sichtbar, standardmäßig NICHT angehakt (im Gegensatz zu Lernprojekte/Curricula/Fortschritt/Fächer, die vorausgewählt sind) | | | |
 | TC-0810 | Ohne Anhaken: exportierte Datei enthält KEINE `speech_recordings`-Zeilen, auch wenn welche vorhanden sind | | | |
 | TC-0811 | Anhaken + Export: die Datei enthält die `speech_recordings`-Zeilen des Nutzers | | | |
+| TC-1039 | Ein Backup zurückspielen, nachdem nach dem Backup eine Einstellung (z. B. das Theme) geändert wurde: die Einstellung kehrt auf den im Backup gespeicherten Wert zurück | | | |
+| TC-1040 | Ein Backup von einem anderen Gerät zurückspielen, auf dem Entwicklermodus und Diagnose-Protokoll aktiv waren: dieses Gerät behält sein eigenes Diagnose-Protokoll und seinen Schalter (das Protokoll des Backups steht nur in der Datei) | | | |
+| TC-1041 | Die Datei von Einstellungen > Daten > „Vollständiges Backup" und die Datei von „Backup erstellen" enthalten dieselben Blöcke: beide enthalten `local_storage`, `plugin_settings` und `ai_validation_results` | | | |
 
 ### TS-0117 PRIO 11: Preset-Avatar-Galerie (#2848)
 

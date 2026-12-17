@@ -116,6 +116,15 @@ Valores guardados apenas neste navegador, como as configurações de
 exibição, são aplicados como numa mesclagem: o que o backup contém
 substitui o seu, o que ele não contém permanece.
 
+Uma configuração alterada depois do backup volta ao valor do backup: a
+restauração traz de volta o estado guardado. Duas coisas nunca são
+sobrescritas: o perfil com o qual este dispositivo está conectado e o
+registro de diagnóstico próprio do dispositivo, com o respectivo interruptor.
+Um backup leva o registro de diagnóstico para que possa ser lido no arquivo,
+mas a restauração não toca no registro do dispositivo que restaura. O backup
+completo de um clique em **Configurações → Dados → Exportação de dados**
+contém o mesmo que o backup de **Criar backup**.
+
 ---
 
 ## Importação entre identidades

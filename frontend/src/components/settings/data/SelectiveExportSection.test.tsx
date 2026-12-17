@@ -7,6 +7,14 @@ const saveBackupToDiskMock = vi.fn();
 vi.mock("../../../storage", () => ({
   getStorage: () => ({ backup: { export: exportMock } }),
 }));
+vi.mock("../../../lib/backup/portableBackup", () => ({
+  exportPortableBackup: async (userId: string) => ({
+    ...(await exportMock(userId)),
+    local_storage: { "adaptive-learner.theme": "ocean" },
+    plugin_settings: {},
+    ai_validation_results: [],
+  }),
+}));
 vi.mock("../../../lib/learning/learnerState", () => ({ readLearnerState: () => ({ userId: "u1" }) }));
 vi.mock("../../../utils/backup-download", () => ({
   saveBackupToDisk: (...args: unknown[]) => saveBackupToDiskMock(...args),
@@ -55,6 +63,17 @@ describe("SelectiveExportSection", () => {
     await waitFor(() => expect(saveBackupToDiskMock).toHaveBeenCalled());
     const [, filename] = saveBackupToDiskMock.mock.calls[0];
     expect(filename).toBe("adaptive-learner-backup-x.json");
+  });
+
+  // #3789: the full button is the main backup, with all three client blocks.
+  it("saves the same payload as the main backup, client blocks included", async () => {
+    render(<SelectiveExportSection />);
+    fireEvent.click(screen.getByTestId("data-export-full"));
+    await waitFor(() => expect(saveBackupToDiskMock).toHaveBeenCalled());
+    const [payload] = saveBackupToDiskMock.mock.calls[0];
+    expect(payload.local_storage).toEqual({ "adaptive-learner.theme": "ocean" });
+    expect(payload).toHaveProperty("plugin_settings");
+    expect(payload).toHaveProperty("ai_validation_results");
   });
 
   it("exports only the selected tables in the importable format", async () => {

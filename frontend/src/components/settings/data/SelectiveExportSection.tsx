@@ -7,7 +7,9 @@
  *   - a **selective export** where you tick the data categories to
  *     include; picking a category auto-carries its dependent tables.
  *
- * Reuses the existing ``storage.backup.export`` + ``saveBackupToDisk``
+ * The full backup is ``exportPortableBackup`` (the main backup's payload,
+ * with ``local_storage``, ``plugin_settings`` and ``ai_validation_results``,
+ * #3789); the selective export reuses ``storage.backup.export`` + ``saveBackupToDisk``
  * pipeline (the file the restore wizard already reads), and trims the
  * payload client-side via {@link filterBackupPayload}, so it works in
  * both storage modes. Gated by the always-active ``SELECTIVE_EXPORT``
@@ -31,6 +33,7 @@ import {
   resolveSelectedTables,
   selectiveExportFilename,
 } from "../../../lib/backup/selective-export";
+import { exportPortableBackup } from "../../../lib/backup/portableBackup";
 import { getStorage } from "../../../storage";
 import { backupFilename, saveBackupToDisk } from "../../../utils/backup-download";
 import { notify } from "../../../utils/notify";
@@ -66,13 +69,14 @@ export default function SelectiveExportSection() {
     if (!userId) return;
     setBusy(mode);
     try {
-      const payload = await getStorage().backup.export(userId);
       if (mode === "full") {
+        const payload = await exportPortableBackup(userId);
         const outcome = await saveBackupToDisk(payload, backupFilename(userId));
         if (outcome.method !== "cancelled") {
           notify.success(t("data_export.full_done", "Full backup created."));
         }
       } else {
+        const payload = await getStorage().backup.export(userId);
         const tables = resolveSelectedTables(selected);
         const subset = filterBackupPayload(payload, tables);
         const outcome = await saveBackupToDisk(
