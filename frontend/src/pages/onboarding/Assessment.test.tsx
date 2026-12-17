@@ -214,11 +214,11 @@ describe("Assessment page", () => {
     });
 
     // #4112 - the result shows before the assessment's XP and badge are
-    // stored; leaving (and reloading) in that moment lost the badge. This
-    // pins today's state, Continue active while the award is pending; the fix
-    // turns it.
+    // stored; leaving (and reloading) in that moment lost the badge. Continue
+    // waits for the award, whether it is stored or fails (a failed award is
+    // non-fatal and must not trap the learner on the result).
     it.each(["resolves", "rejects"] as const)(
-        "offers Continue while the assessment award is pending, before it %s (#4112)",
+        "keeps Continue disabled until the assessment award %s (#4112)",
         async (outcome) => {
             vi.spyOn(console, "warn").mockImplementation(() => {});
             localStorage.setItem("adaptive-learner.user_id", "u1");
@@ -238,7 +238,7 @@ describe("Assessment page", () => {
             await waitFor(() => expect(apiAwardAssessment).toHaveBeenCalledWith("u1"));
 
             const continueButton = screen.getByTestId("assessment-continue") as HTMLButtonElement;
-            expect(continueButton.disabled, "Continue while the award is pending").toBe(false);
+            expect(continueButton.disabled, "Continue while the award is pending").toBe(true);
 
             await act(async () => settleAward());
             await waitFor(() => expect(continueButton.disabled).toBe(false));
