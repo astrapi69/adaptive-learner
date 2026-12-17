@@ -13,11 +13,12 @@ const listSets = vi.fn();
 const downloadSet = vi.fn();
 const githubGetStatus = vi.fn();
 const deleteLearningData = vi.fn();
+const deleteSets = vi.fn();
 
 vi.mock("../../../storage", () => ({
   getStorage: () => ({
     pluginSettings: { get: pluginGet, update: pluginUpdate },
-    contentLoader: { listSets, downloadSet },
+    contentLoader: { listSets, downloadSet, deleteSets },
     github: { getStatus: githubGetStatus },
     learningData: { deleteLearningData },
   }),
@@ -68,6 +69,12 @@ vi.mock("../../../lib/content/repos/repo-token", () => ({
 }));
 const { decodeQrImage } = vi.hoisted(() => ({ decodeQrImage: vi.fn() }));
 vi.mock("../../../shared/qr/decode-qr-image", () => ({ decodeQrImage }));
+const { purgeSetFromLessonCache } = vi.hoisted(() => ({
+  purgeSetFromLessonCache: vi.fn(),
+}));
+vi.mock("../../../lib/content/cache/sw-lesson-cache", () => ({
+  purgeSetFromLessonCache,
+}));
 
 import ContentRepoSettingsSection from "./ContentRepoSettingsSection";
 
@@ -93,6 +100,10 @@ beforeEach(() => {
   notifySuccess.mockReset();
   notifyWarning.mockReset();
   deleteLearningData.mockReset();
+  deleteSets.mockReset();
+  deleteSets.mockResolvedValue(undefined);
+  purgeSetFromLessonCache.mockReset();
+  purgeSetFromLessonCache.mockResolvedValue(0);
   computeRepoDeletionPlan.mockReset();
   computeRepoDeletionPlan.mockResolvedValue(null);
   validateUserRepo.mockReset();
@@ -270,6 +281,69 @@ describe("ContentRepoSettingsSection (multi-repo)", () => {
     await waitFor(() => expect(pluginUpdate).toHaveBeenCalled());
     const [, body] = pluginUpdate.mock.calls[0];
     expect(body.settings.user_repos).toEqual([]);
+  });
+
+  it("removes the repo's downloaded sets from this device, as the dialog says (#3788)", async () => {
+    pluginGet.mockResolvedValue({
+      plugin: "content-loader",
+      settings: { user_repos: [REPO] },
+    });
+    listSets.mockResolvedValue({
+      sets: [
+        { source: "astrapi69/adaptive-learner-content", id: "fr-a1", lesson_count: 10 },
+        { source: "jane/deck", id: "d1", lesson_count: 4 },
+        { source: "jane/deck", id: "d2", lesson_count: 3 },
+        { source: "other/repo", id: "x1", lesson_count: 2 },
+      ],
+    });
+    render(<ContentRepoSettingsSection />);
+    fireEvent.click(await screen.findByTestId("content-repo-remove-jane-deck"));
+    fireEvent.click(await screen.findByTestId("content-repo-remove-dialog-confirm"));
+    await waitFor(() => expect(pluginUpdate).toHaveBeenCalled());
+    expect(deleteSets).toHaveBeenCalledTimes(1);
+    expect(deleteSets).toHaveBeenCalledWith([
+      { source: "jane/deck", setId: "d1" },
+      { source: "jane/deck", setId: "d2" },
+    ]);
+    expect(purgeSetFromLessonCache.mock.calls).toEqual([
+      ["jane/deck", "d1"],
+      ["jane/deck", "d2"],
+    ]);
+    expect(deleteSets.mock.invocationCallOrder[0]).toBeLessThan(
+      pluginUpdate.mock.invocationCallOrder[0],
+    );
+  });
+
+  it("deletes nothing when the removed repo has no downloaded set (#3788)", async () => {
+    pluginGet.mockResolvedValue({
+      plugin: "content-loader",
+      settings: { user_repos: [REPO] },
+    });
+    listSets.mockResolvedValue({
+      sets: [{ source: "other/repo", id: "x1", lesson_count: 2 }],
+    });
+    render(<ContentRepoSettingsSection />);
+    fireEvent.click(await screen.findByTestId("content-repo-remove-jane-deck"));
+    fireEvent.click(await screen.findByTestId("content-repo-remove-dialog-confirm"));
+    await waitFor(() => expect(pluginUpdate).toHaveBeenCalled());
+    expect(deleteSets).not.toHaveBeenCalled();
+    expect(purgeSetFromLessonCache).not.toHaveBeenCalled();
+  });
+
+  it("keeps the repo connected when its downloaded sets cannot be deleted (#3788)", async () => {
+    pluginGet.mockResolvedValue({
+      plugin: "content-loader",
+      settings: { user_repos: [REPO] },
+    });
+    deleteSets.mockRejectedValue(new Error("quota exceeded"));
+    render(<ContentRepoSettingsSection />);
+    fireEvent.click(await screen.findByTestId("content-repo-remove-jane-deck"));
+    fireEvent.click(await screen.findByTestId("content-repo-remove-dialog-confirm"));
+    await waitFor(() => expect(notifyError).toHaveBeenCalled());
+    expect(notifyError.mock.calls[0][1]).toMatchObject({
+      error: { message: "quota exceeded" },
+    });
+    expect(pluginUpdate).not.toHaveBeenCalled();
   });
 
   it("warns instead of claiming success when the opted-in progress delete fails (#3382)", async () => {

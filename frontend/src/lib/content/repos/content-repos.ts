@@ -20,6 +20,7 @@
 
 import { getStorage } from "../../../storage";
 import { invalidateContentUpdateCount } from "../browse/content-updates-badge";
+import { purgeSetFromLessonCache } from "../cache/sw-lesson-cache";
 import { readLearnerState } from "../../learning/learnerState";
 import { assessSetUpdate } from "../update/assess-set-update";
 import { migrateSetExerciseIds } from "../update/stable-id-migration";
@@ -262,6 +263,31 @@ export async function removeUserRepo(
   );
   await writeUserRepos(repos);
   return repos;
+}
+
+/**
+ * Delete every downloaded set of ``source`` from this device (#3788): the
+ * storage cache (IndexedDB rows and files, or the backend's file cache) and
+ * the service-worker lesson cache, the same two steps as a set delete on the
+ * content page (#1351, #1819). Learner progress is not touched, and the sets
+ * are not dismissed, so reconnecting the repository downloads them again.
+ *
+ * @param source The repository's ``owner/repo`` source.
+ *
+ * @example
+ * await deleteRepoSets("jane/deck");
+ * await removeUserRepo("jane/deck");
+ */
+export async function deleteRepoSets(source: string): Promise<void> {
+  const { sets } = await getStorage().contentLoader.listSets();
+  const refs = sets
+    .filter((entry) => entry.source === source)
+    .map((entry) => ({ source, setId: entry.id }));
+  if (refs.length === 0) return;
+  await getStorage().contentLoader.deleteSets(refs);
+  for (const ref of refs) {
+    await purgeSetFromLessonCache(ref.source, ref.setId);
+  }
 }
 
 /**
