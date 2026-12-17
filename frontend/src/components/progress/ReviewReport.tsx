@@ -21,6 +21,7 @@
 
 import { Link } from "react-router";
 
+import { elementLabelKey } from "../../lib/srs/element-label-resolver";
 import type { SetReview } from "../../lib/statistics/set-review";
 
 type TFn = (key: string, fallback?: string) => string;
@@ -41,6 +42,9 @@ interface ReviewReportProps {
   practiceHref?: string;
   /** Route of the "Back to the set" action; omitted renders no button. */
   backHref?: string;
+  /** Readable text per {@link elementLabelKey} for the weak spots (#4138); a
+   *  spot without an entry shows its correct answer, then its element key. */
+  elementLabels?: ReadonlyMap<string, string>;
 }
 
 /** Whole-minute rendering of a second count ("47 min"). */
@@ -78,6 +82,7 @@ export default function ReviewReport({
   headingLevel = 2,
   practiceHref,
   backHref,
+  elementLabels,
 }: ReviewReportProps) {
   const Heading = `h${headingLevel}` as const;
   const headingClass = "text-base font-semibold text-fg-primary";
@@ -170,8 +175,20 @@ export default function ReviewReport({
                 className="rounded-app border border-border px-3 py-2 text-sm"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="truncate font-medium text-fg-primary">
-                    {area.elementKey}
+                  <span
+                    className="truncate font-medium text-fg-primary"
+                    data-testid={`${testIdPrefix}-weak-area-label`}
+                  >
+                    {elementLabels?.get(
+                      elementLabelKey({
+                        set_id: review.setId,
+                        lesson_id: area.lessonId,
+                        exercise_id: area.exerciseId,
+                        element_key: area.elementKey,
+                      }),
+                    ) ||
+                      area.correctAnswer ||
+                      area.elementKey}
                   </span>
                   <span className="flex-none text-fg-muted">{mistakes(area.errorCount)}</span>
                 </div>

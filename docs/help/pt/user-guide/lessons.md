@@ -214,6 +214,12 @@ Estratégia mista:
   na frase), a revisão reproduz silenciosamente o exercício
   original. Nunca recebes um passo partido ou vazio.
 
+Cada passo de uma revisão vem de uma das tuas lições. Se essa lição
+tiver uma parte de teoria antes do exercício, o passo mostra
+**«Reler a teoria»**: o botão abre a teoria dessa lição, com o seu
+título, numa janela. Ao fechá-la voltas ao mesmo passo, com a tua
+resposta e o teu progresso intactos.
+
 Quando concluis uma sessão de revisão, corre a mesma maquinaria de
 avaliação + estrelas + rastreio de elementos. Domina 50 elementos
 através de revisões e ganhas o badge **Mestre da revisão**.

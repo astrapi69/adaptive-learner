@@ -37,7 +37,8 @@ export const LESSON_POLICY: RunnerPolicy = Object.freeze({
   missingParamsKey: "lesson.error.missing_params",
 });
 
-/** Review session synthesised from the SRS queue. */
+/** Review session synthesised from the SRS queue. Offers the theory of each
+ *  step's source lesson (#4137, the owner's change of 2026-12-17). */
 export const REVIEW_POLICY: RunnerPolicy = Object.freeze({
   testIdPrefix: "review",
   i18nNamespace: "review",
@@ -46,7 +47,7 @@ export const REVIEW_POLICY: RunnerPolicy = Object.freeze({
   pause: false,
   endRun: false,
   optionsBar: false,
-  theoryLink: false,
+  theoryLink: true,
   enterShortcut: true,
   reanchor: true,
   clearHints: true,

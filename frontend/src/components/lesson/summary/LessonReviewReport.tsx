@@ -19,12 +19,14 @@
  *   userId={userId} t={t} />
  */
 
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { useLocation } from "react-router";
 
 import ReviewReport from "../../progress/ReviewReport";
 import { reviewHref } from "../../../lib/review/review-origin";
 import { buildLessonReview } from "../../../lib/statistics/lesson-review";
+import { weakAreaLabelRows } from "../../../lib/statistics/set-review";
+import { useElementLabels } from "../../../hooks/learning/useElementLabels";
 import type {
   ContentLesson,
   ElementError,
@@ -70,6 +72,10 @@ export default function LessonReviewReport({
       }),
     [setId, lessonFilename, sessionErrors, progress],
   );
+  // The lesson is already in hand: its labels need no second load (#4138).
+  const labelRows = useMemo(() => weakAreaLabelRows(review), [review]);
+  const loadLesson = useCallback(async () => lesson, [lesson]);
+  const elementLabels = useElementLabels(labelRows, loadLesson);
   if (!detailed) return null;
   return (
     <section
@@ -90,6 +96,7 @@ export default function LessonReviewReport({
         t={t}
         testIdPrefix="lesson-summary-review"
         headingLevel={4}
+        elementLabels={elementLabels}
         practiceHref={
           userId && review.hasData
             ? reviewHref(setId, pathname)

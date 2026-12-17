@@ -222,6 +222,13 @@ Stratégie mixte :
   l'exercice original. Tu n'obtiens jamais une étape cassée ou
   vide.
 
+Chaque étape d'une révision provient de l'une de tes leçons. Si
+cette leçon contient une partie théorique avant l'exercice, l'étape
+affiche **« Relire la théorie »** : le bouton ouvre la théorie de
+cette leçon, avec son titre, dans une fenêtre. Quand tu la fermes,
+tu reviens à la même étape, ta réponse et ta progression restent
+intactes.
+
 Lorsque tu termines une session de révision, la même machinerie
 d'évaluation + étoiles + suivi des éléments s'exécute. Maîtrise 50
 éléments par la révision et tu gagnes le badge **Maître de la

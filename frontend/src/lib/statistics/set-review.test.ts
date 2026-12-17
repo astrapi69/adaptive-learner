@@ -119,6 +119,15 @@ describe("buildSetReview", () => {
     ]);
   });
 
+  it("carries the exercise id of each weak spot so its label can be resolved (#4138)", () => {
+    const review = buildSetReview({
+      setId: "s1",
+      errors: [err({element_key: "opt-mxach1i604pqc", exercise_id: "exercise-mc0001"})],
+      progress: [],
+    });
+    expect(review.weakAreas[0].exerciseId).toBe("exercise-mc0001");
+  });
+
   it("reports an empty, non-crashing review when nothing was recorded", () => {
     const review = buildSetReview({setId: "s1", errors: [], progress: []});
     expect(review.totalErrors).toBe(0);
