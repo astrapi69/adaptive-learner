@@ -50,7 +50,7 @@
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0282 | Settings > Learning > "Motivation and routine": the "Gamification" card (XP notifications, badge notifications, "View all badges", weekend mode, daily session goal, "Reset progress") is the LAST card of the tab, right behind "Reminders", set apart by a thicker divider with extra space above it | | | |
+| TC-0282 | Settings > Learning > "Motivation and routine": the "Gamification" card (XP notifications, badge notifications, "View all badges", weekend mode, "Daily learning goal" with its progress ring, "Daily plan on the dashboard" and "New material in the plan", "Reset progress") is the LAST card of the tab, right behind "Reminders", set apart by a thicker divider with extra space above it | | | |
 | TC-0283 | Settings > Plugins: the "Installed plugins" card (#3055) and, below it, the "Learning Repository" card; no Gamification card any more | | | |
 | TC-0284 | Section bar, chip "Motivation and routine": the jump lands on the area heading, and the Gamification card belongs to the area (under the same heading) | | | |
 | TC-0285 | "View all badges" still opens the badge gallery; "Reset progress" still asks twice; weekend mode persists (reload) - in both storage modes | | | |

@@ -296,7 +296,7 @@ Mode jeu, retour, missions quotidiennes et rappels.
   jour, le mélange de difficulté et le remaniement des missions du jour.
 - **Rappels** - l'heure du rappel et les jours où il s'applique.
 - **Ludification** - les notifications XP / badge, le mode week-end,
-  l'objectif de sessions quotidien et *Réinitialiser la progression* ;
+  l'objectif d'apprentissage quotidien, le plan du jour et *Réinitialiser la progression* ;
   la dernière carte, voir ci-dessous.
 
 La carte du mode jeu affiche l'interrupteur principal, les sons du mode
@@ -322,10 +322,14 @@ hub de contenu** se trouvent dans l'onglet **Général**, sous
 Des commutateurs pour les notifications XP / badge / passage de niveau
 (désactivés, ils suppriment les notifications mais le système
 enregistre toujours l'état), le **mode week-end** (ignore les trous du
-samedi et du dimanche dans la carte de chaleur des séries), l'objectif
-de sessions quotidien (1..10) et **Réinitialiser la progression**
-(double confirmation ; efface les lignes `user_xp` + `user_badges` +
-`user_streaks`).
+samedi et du dimanche dans la carte de chaleur des séries),
+l'**objectif d'apprentissage quotidien** en minutes (de 5 à 600,
+30 par défaut ; un anneau montre la progression du jour), le **plan
+du jour** sur le tableau de bord (désactivé par défaut ; il répartit
+leçons et révisions dans l'objectif, avec une part de nouveau contenu
+automatique ou de 25, 50 ou 75 pour cent) et **Réinitialiser la
+progression** (double confirmation ; efface les lignes `user_xp` +
+`user_badges` + `user_streaks`).
 
 ## Fournisseur et choix du modèle
 

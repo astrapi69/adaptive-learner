@@ -292,7 +292,7 @@ Modo de juego, comentarios, misiones diarias y recordatorios.
 - **Recordatorios** - la hora del recordatorio y los días en que se
   aplica.
 - **Gamificación** - avisos de XP / insignias, modo fin de semana, la
-  meta de sesiones diaria y *Reiniciar progreso*; la última tarjeta, ver
+  meta de aprendizaje diaria, el plan diario y *Reiniciar progreso*; la última tarjeta, ver
   más abajo.
 
 La tarjeta del modo de juego muestra el interruptor principal, los sonidos
@@ -317,9 +317,13 @@ pestañas de Contenido** están en la pestaña **General** bajo
 Alternadores para notificaciones de XP / insignias / subida de
 nivel (desactivar silencia los toasts pero el sistema sigue
 registrando el estado), **Modo fin de semana** (omitir los huecos
-de sáb./dom. en el mapa de calor de racha), meta de sesiones diaria
-(1..10), y **Reiniciar progreso** (confirmación doble; borra las
-filas `user_xp` + `user_badges` + `user_streaks`).
+de sáb./dom. en el mapa de calor de racha), la **meta de aprendizaje
+diaria** en minutos (de 5 a 600, 30 por defecto; un anillo muestra el
+progreso de hoy), el **plan diario** en el panel (desactivado por
+defecto; reparte lecciones y repasos dentro de la meta, con la parte de
+material nuevo automática o del 25, 50 o 75 por ciento), y **Reiniciar
+progreso** (confirmación doble; borra las filas `user_xp` + `user_badges`
++ `user_streaks`).
 
 ## Proveedor de IA + selector de modelo
 
