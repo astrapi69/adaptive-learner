@@ -345,10 +345,15 @@ export default function Assessment() {
                         label={t("assessment.read_summary", "Read summary")}
                         testId="assessment-result"
                     />
+                    {/* #4112 — the result renders before awardAssessment has
+                        stored the XP and the badge; leaving (and reloading)
+                        in that moment lost the badge. ``submitting`` stays
+                        true until the award is done, stored or failed. */}
                     <Button
                         type="button"
                         data-testid="assessment-continue"
                         variant="default"
+                        disabled={submitting}
                         onClick={() => navigate("/dashboard")}
                     >
                         {t(
