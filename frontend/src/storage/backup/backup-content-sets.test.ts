@@ -14,6 +14,7 @@ import {afterEach, beforeEach, describe, expect, it} from "vitest";
 
 import {restoreDexieContentSets} from "./backup-content-sets";
 import {_resetDbForTests, getDb} from "../dexie/db";
+import {latestCachedRow} from "../content/content-loader-listing";
 import type {ContentSetBackupEntry} from "../../types/domain";
 
 beforeEach(async () => {
@@ -156,5 +157,17 @@ describe("restoreDexieContentSets", () => {
             source_language: "en",
             lesson_count: 1,
         });
+    });
+
+    it("keeps the newer installed version active when an older one is restored (#3788)", async () => {
+        const db = getDb();
+        const source = "astrapi69/adaptive-learner-content";
+        const entry = (version: string) =>
+            ({...metaLessEntry(), version}) as unknown as ContentSetBackupEntry;
+        // "1.9.3" sorts above "1.10.0" as a string; numerically it is older.
+        await restoreDexieContentSets(db, [entry("1.10.0")]);
+        const result = await restoreDexieContentSets(db, [entry("1.9.3")]);
+        expect(result.errors).toEqual([]);
+        expect((await latestCachedRow(source, "fr-a1"))?.version).toBe("1.10.0");
     });
 });
