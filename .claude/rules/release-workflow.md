@@ -138,7 +138,7 @@ The publisher workflows carry no `release:` trigger: the verified artifact must 
 4. COMPLETENESS CHECKPOINT: the draft's assets equal 3 binaries + 3 `.sha256` + `image-digest.txt`. Per-arch image archives are not in the set (#2938): no workflow builds them; when one does, they come back here and the install docs flip to "available" in the same PR. Anything missing: do not publish.
 5. Only then `gh release edit vX.Y.Z --draft=false`.
 
-The docs site deploys from the `main` push (`deploy-gh-pages.yml`); verify the run and https://astrapi69.github.io/adaptive-learner/.
+The site deploys from the `main` push (`deploy-gh-pages.yml`): the Dexie app at the root, the help under `/docs/`. Verify the run, then that the site serves the release: `curl -s https://astrapi69.github.io/adaptive-learner/ | grep softwareVersion` prints `"softwareVersion": "X.Y.Z"` (the JSON-LD of `frontend/index.html`, filled from `frontend/package.json` at build; Pages caches for up to 10 minutes), and `/docs/` answers 200. A version claim without this output is no check: v2.18.0 claimed it without a method, v2.19.0 first missed it in one JS chunk.
 
 ## Hotfix: the one path by hand
 
@@ -179,7 +179,7 @@ Missing items block the release. A tick for work a workflow did carries its RUN 
 - [ ] Back-merge PR merged (not squashed), release branch deleted
 - [ ] `publish-image.yml` green, RUN ID: it proves the anonymous pull, the arm64 start, the per-arch size gates and the version agreement
 - [ ] Completeness checkpoint passed; release published
-- [ ] Docs site deployed and verified
+- [ ] Site deployed and verified: the deploy RUN ID, the root's `softwareVersion` line showing X.Y.Z, `/docs/` 200
 - [ ] Journal entry, docs checklist worked off, `make status` run and `make status-check` matching GitHub, `waits: external` entries read
 - [ ] `CLAUDE.md` updated (if needed)
 
