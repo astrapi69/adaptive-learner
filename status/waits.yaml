@@ -143,9 +143,9 @@ issues:
   adaptive-learner#3270:
     summary: "frontend Prettier reformat and blocking check"
     waits: decision
-    detail: "The reformat is PR #4136; it re-fingerprints 11 CodeQL alerts, so its merge needs the owner's call on the CodeQL check, and with v2.19.0 being cut it lands after the release."
+    detail: "The reformat is PR #4136; it re-fingerprints 11 CodeQL alerts, so its merge needs the owner's call on the CodeQL check. v2.19.0 is out, so the call can be made now."
     evidence: https://github.com/astrapi69/adaptive-learner/pull/4136
-    checked: 2026-12-17
+    checked: 2026-12-18
 
   adaptive-learner#3151:
     summary: "websockets 17, isort 9 and filelock 4 bumps"
@@ -281,6 +281,12 @@ issues:
     detail: "The flaky gate is fixed by #4032 (--bypass-lock); the open part is the ci-gates.md rule the issue proposes."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4034
     checked: 2026-12-08
+  alc-books#54:
+    summary: "check a lesson set against the book it is made from: sentences, values, code blocks, table rows"
+    waits: nothing
+    detail: "A handover from the session of #53 to the session that owns alc-books: turn the throwaway comparison scripts into a repository check."
+    evidence: https://github.com/astrapi69/alc-books/issues/54
+    checked: 2026-12-18
   alc-books#50:
     summary: "copies differ from their owners"
     waits: nothing
