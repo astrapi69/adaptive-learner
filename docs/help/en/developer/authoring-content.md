@@ -55,6 +55,7 @@ drift can no longer:
   JSON Schema (Draft 2020-12). Reference it from a lesson `.json`
   via a top-level `"$schema"` key to get IDE autocomplete and
   inline validation.
+  Public address (for an AI that cannot read this repository): <https://raw.githubusercontent.com/astrapi69/adaptive-learner-content-template/main/schema/lesson.schema.json>
 - `schema/quality-rules.json` - the shared quality minimums (e.g.
   exercise counts, free-text accept counts), mirrored from the
   engine. The client-side content validator reads the same numbers
@@ -245,7 +246,7 @@ The complete, field-by-field format reference - every field, every
 exercise type, every cloze mode, with JSON examples that are validated
 by the engine's test suite - lives in the **engine reference**:
 
-- [learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md)
+- [learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md) <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
   - the canonical lesson-format reference for authors and third-party
   validators (no app checkout needed)
 - the machine-readable schema bundled with every engine release:
@@ -319,7 +320,7 @@ Beyond the closed core enum there are exercise types in the
 schema: a lesson using them declares them in `requires_extensions`, and
 the payload is validated by the registered extension, never by the core
 schema. The mechanism is described in the engine reference
-[learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md).
+[learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md). <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
 The app has adopted nine extension types (`SUPPORTED_EXT_EXERCISE_TYPES` in
 the `ExerciseDispatcher`; a parity gate keeps dispatcher and load guard in
 sync, so everything loadable is renderable):
@@ -355,7 +356,7 @@ record), not a silent gap. Either path emits the same lesson JSON and sets
 
 Each block is the exercise object as it appears in a lesson `.json`; the
 type-specific data lives under `ext_payload`. The canonical field reference
-is the engine's `docs/extensions.md`.
+is the engine's `docs/extensions.md`. <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
 
 ```json
 {
@@ -647,7 +648,7 @@ The per-type field reference - `matching`, `picture_choice`,
 rules (cloze `___` markers == `blanks`, `card_ids` referential
 integrity, multiselect accept/distractor disjointness, picture-choice
 exactly-one-correct) - lives in the engine reference:
-[learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md).
+[learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md). <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
 Every JSON example there is extracted and validated by the engine's
 test suite, so the reference cannot rot. The app-specific authoring
 conventions below stay here.
@@ -1032,7 +1033,7 @@ Content is secured by two validation layers with the SAME checks:
    rule-based check is the gate.
 2. **In the content repo's CI.** A pull request to
    `astrapi69/adaptive-learner-content` runs its own
-   `scripts/validate_content.py` (structure against the vendored,
+   `scripts/validate_content.py` (structure against the vendored, <!-- doc-ref-exempt: a path in the content repositories -->
    engine-pinned schema mirror + quality minimums) plus an
    engine-conformance gate (`learn-content-engine` `validate()` over
    every lesson), so a manual PR cannot bypass the gate.

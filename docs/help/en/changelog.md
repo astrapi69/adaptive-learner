@@ -1,10 +1,44 @@
-# What's new (v1.61 – v2.18)
+# What's new (v1.61 – v2.19)
 
 A user-oriented overview of the releases since v1.61.0. The full,
 technical notes per version are under
 [GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases).
 
 ---
+
+## v2.19.0 - A daily plan, review with context
+
+- **Daily plan**: the dashboard can plan your day. Switch it on under
+  Settings > Learning > Motivation and routine. It fits due reviews and the
+  next lesson of each set you have started into your daily time, shows what
+  does not fit, and "Start today's unit" opens the next item. A second
+  setting decides how much of the plan goes to new material. With the plan
+  on, the day's missions follow it.
+- **Daily goal in minutes**: the daily goal is counted in minutes and shown
+  as a progress ring.
+- **Review with context**: every review step offers the theory of the
+  lesson it comes from. In review, shuffle, endless practice, adaptive
+  lessons and error replay, a matching step keeps the column labels and the
+  speech output of its set instead of "Term / Translation", and worked
+  examples appear as they do in the lesson. The focus areas and the review
+  report name each element by its text instead of an internal id.
+- **Compact header**: on a phone, or while the keyboard is open, lessons
+  show a compact header; its Options button opens the title and the session
+  details. On a narrow phone the lesson options stay inside the screen. On
+  iPhone Safari the page no longer stays half shifted after you type an
+  answer and move on.
+- **Backups**: a backup saves only the current learner. Restoring one
+  leaves the restoring device's diagnostic log and diagnostics switch
+  alone, and the full backup under Settings > Data > Data export holds the
+  same content as "Create backup". The backup format stays at 1.10.0.
+- **Lessons and sets**: lessons with titles in a non-Latin script no longer
+  end up in the same set, and creating a lesson no longer replaces a set of
+  yours with the same name. Your own lessons show "Your lesson". Removing a
+  content repository deletes its downloaded lessons, as the confirmation
+  says. A short link to a newly published set opens it on the first visit.
+- **Writing lessons with an AI**: a new help page lists the public links to
+  give a chat AI, offers a prompt to copy, and shows how to check the
+  result.
 
 ## v2.18.0 - Reset to a backup, a calmer review
 

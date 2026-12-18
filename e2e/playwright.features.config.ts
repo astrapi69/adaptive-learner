@@ -20,9 +20,14 @@
  * served with NO backend — the GH-Pages shape, so themes resolve client-side.
  *
  * Baseline workflow:
- *   - ``make capture-screenshots`` runs with ``--update-snapshots`` (writes the
- *     PNGs). REVIEW every PNG before committing.
- *   - ``make verify-screenshots`` runs without it (pixel-compares).
+ *   - ``.github/workflows/feature-screenshots.yml`` with ``update=all``
+ *     (or ``changed``) runs ``--update-snapshots`` in the pinned Playwright
+ *     container and uploads the PNGs; they are rendered there (#2715), once
+ *     per release on develop before the cut. REVIEW every changed PNG before
+ *     committing.
+ *   - The same workflow without ``update`` pixel-compares.
+ *   - ``make capture-screenshots`` / ``make verify-screenshots`` do the same
+ *     locally, as a preview.
  */
 
 import {defineConfig, devices} from "@playwright/test";

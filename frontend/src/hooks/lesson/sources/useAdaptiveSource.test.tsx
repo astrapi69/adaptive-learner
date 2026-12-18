@@ -126,3 +126,18 @@ describe("useAdaptiveSource", () => {
         expect(finalize).toHaveBeenCalledTimes(1);
     });
 });
+
+describe("#4139 the adaptive source carries the lesson context", () => {
+    it("maps the generated lesson's domain and pair for the exercise renderers", () => {
+        useAdaptiveLessonMock.mockReturnValue({
+            ...BASE,
+            lesson: {...LESSON, domain: "language", source_language: "de", target_language: "fr"},
+        });
+        const {result} = renderHook(() => useAdaptiveSource({setId: "fr-a1"}));
+        expect(result.current.lessonContext).toEqual({
+            domain: "language",
+            sourceLanguage: "de",
+            targetLanguage: "fr",
+        });
+    });
+});

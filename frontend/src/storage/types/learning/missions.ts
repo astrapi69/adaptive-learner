@@ -6,6 +6,18 @@
 
 export interface IMissionsNamespace {
   getDaily(userId: string, options?: MissionDailyOptions): Promise<MissionDailyResult>;
+  /**
+   * The daily plan's missions for the learner's day (#3852): stores the
+   * proposed templates when the day holds none yet, else returns the stored
+   * day; the first write of a day wins in both modes. Rejects a proposal
+   * that breaks the catalog rules without storing anything. Only
+   * ``options.todayIso`` is read: the ids are the day's missions.
+   */
+  getOrCreateDaily(
+    userId: string,
+    templateIds: readonly string[],
+    options?: MissionDailyOptions,
+  ): Promise<MissionDailyResult>;
   regenerate(userId: string, options?: MissionDailyOptions): Promise<MissionDailyResult>;
 }
 

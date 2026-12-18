@@ -261,8 +261,8 @@ Game mode, feedback, daily missions and reminders.
 - **Daily Missions** - whether missions run, how many per day, the
   difficulty mix, and a reshuffle of today's missions.
 - **Reminders** - the reminder time and the days it applies to.
-- **Gamification** - XP / badge toasts, weekend mode, the daily session
-  goal and *Reset progress*; the last card, see below.
+- **Gamification** - XP / badge toasts, weekend mode, the daily learning
+  goal, the daily plan and *Reset progress*; the last card, see below.
 
 The game mode card shows the master switch, the game mode sounds and a
 status line counting how many of the extras are on. **Game mode details**
@@ -284,9 +284,12 @@ tabs** are on the **General** tab under *Appearance*.
 Toggles for XP / badge / level-up notifications (off
 silences toasts but the system still records state),
 **weekend mode** (skip Sat/Sun gaps in the streak heatmap),
-daily session goal (1..10), and **Reset progress** (double-
-confirm; wipes `user_xp` + `user_badges` + `user_streaks`
-rows).
+the **daily learning goal** in minutes (5 to 600, default 30;
+a ring shows today's progress), the **daily plan** on the
+dashboard (off by default; it packs lessons and reviews into
+the goal, with the share of new material automatic or 25, 50
+or 75 percent), and **Reset progress** (double-confirm; wipes
+`user_xp` + `user_badges` + `user_streaks` rows).
 
 ## AI provider + model picker
 

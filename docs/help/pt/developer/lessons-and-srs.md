@@ -251,7 +251,7 @@ o utilizador já viu no ecrã de resumo.
 
 ### Filtro frontend
 
-`frontend/src/lib/learning-project.ts` expõe
+`frontend/src/lib/learning/learning-project.ts` expõe
 `isStandardProject` + `filterStandardProjects`. Três consumidores
 aplicam o filtro:
 
@@ -362,7 +362,7 @@ on_session_complete. Ambas são refatorações maiores do que o
 - `plugins/adaptive-learner-plugin-gamification/
   adaptive_learner_gamification/badge_service.py` -
   os quatro novos predicados.
-- `frontend/src/lib/learning-project.ts` - o helper de filtro
+- `frontend/src/lib/learning/learning-project.ts` - o helper de filtro
   de pseudo-projeto.
 - `e2e/dexie/dexie-mode.spec.ts` - o portão de lançamento que
   previne regressões no modo Dexie (especificação de lições em
@@ -382,7 +382,7 @@ abaixo do parágrafo de resultado. A análise por exercício do resumo
 da lição mostra a mesma diferença para texto livre + mosaicos de
 palavras quando o `user_answer` armazenado em v1.35.0+ está
 disponível (linhas mais antigas voltam para a linha apenas canónica).
-Algoritmo em `frontend/src/lib/exercises/token-diff.ts` - LCS puro
+Algoritmo em `frontend/src/lib/exercises/grading/token-diff.ts` - LCS puro
 ao nível de palavras, normalizado NFC, sensível a maiúsculas +
 acentos.
 
@@ -393,7 +393,7 @@ renderização: `type` (padrão, `<input>`) e `select`
 via `deriveClozeAttempts` - um ElementAttempt por espaço, para que
 o rastreamento de domínio por espaço funcione claramente.
 Renderizador em
-`frontend/src/components/exercises/ClozeExercise.tsx`;
+`frontend/src/components/exercises/renderers/cloze/ClozeExercise.tsx`;
 esquema em
 `plugins/adaptive-learner-plugin-content-loader/
 adaptive_learner_content_loader/schema.py`.
@@ -416,7 +416,7 @@ Determinístico: mesmas entradas → saída byte-idêntica. Sem IA,
 sem aleatoriedade, sem async. Os distractores transportam
 `error.user_answer` primeiro (quando diferente do correto),
 depois `sourceExercise.distractors` filtrado + deduplicado. Código
-em `frontend/src/lib/exercises/cloze-generator.ts`.
+em `frontend/src/lib/exercises/grading/cloze-generator.ts`.
 
 **Ronda de correção no final da lição** -
 `<CorrectionBlock />` monta dentro de `LessonSummary` entre a
@@ -427,7 +427,7 @@ Cada cloze concluído escreve novas linhas ElementAttempt contra o
 mesmo element_key que a falha original foi registada, para que
 a sequência SRS + domínio avance. Auto-oculta-se numa pontuação
 perfeita / sem erros / sem cloze construível. Código em
-`frontend/src/components/exercises/CorrectionBlock.tsx`.
+`frontend/src/components/exercises/feedback/CorrectionBlock.tsx`.
 
 **Cloze em sessões de revisão (Fase 52G)** -
 O ramo por item de `synthesizeReviewLesson`
@@ -438,7 +438,7 @@ O ramo por item de `synthesizeReviewLesson`
 - matching, picture_choice, cloze → sempre reprodução
 
 Critérios de decisão documentados em
-`frontend/src/lib/review-lesson.ts`. Os ids de passo de reprodução
+`frontend/src/lib/review/review-lesson.ts`. Os ids de passo de reprodução
 começam com `review-`; os ids de passo cloze gerados começam com
 `review-cloze-` para rastreabilidade.
 

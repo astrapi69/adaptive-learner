@@ -7,6 +7,10 @@ explican *qué* es el sistema), esta página te guía para *hacer* tu
 primera corrección de bug de principio a fin: desde un clon recién
 hecho hasta un pull request fusionado.
 
+Dónde está el proyecto ahora mismo (en qué se trabaja, qué espera a qué,
+el plan) lo dice [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md).
+Léelo primero; cada issue abierto está en [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md).
+
 ## 1. Configurar el entorno de desarrollo
 
 Requisitos previos: **Python 3.12** (la restricción del backend es
@@ -128,10 +132,11 @@ make test-plugin-gamification
 
 Para los cambios que tocan las copias de seguridad hay una barrera
 adicional, el `BACKUP-AKZEPTANZTEST`: un viaje de ida y vuelta real
-Exportar → Importar. Una ejecución verde de `backup-e2e.yml` en el PR
-cuenta como esa prueba; se lanza sola cuando el PR toca una ruta de
-copias de seguridad y comprueba cada tabla de la copia de seguridad a
-través de la interfaz real. El viaje de ida y vuelta manual con datos
+Exportar → Importar. Una ejecución verde de `backup-e2e.yml` lanzada a
+mano en la rama del PR
+(`gh workflow run backup-e2e.yml --ref <branch>`) cuenta como esa
+prueba; comprueba cada tabla de la copia de seguridad a través de la
+interfaz real. El viaje de ida y vuelta manual con datos
 reales sigue haciendo falta para lo que solo muestra un dispositivo
 real (modo standalone, desalojo del almacenamiento). Las pruebas
 unitarias por sí solas nunca justifican fusionar un cambio de copias
@@ -300,4 +305,4 @@ Detalles: [Arquitectura](architecture.md).
 | Formato del contenido de lecciones | [Crear contenido de lecciones](authoring-content.md) |
 | i18n | [Internacionalización](i18n.md) |
 | Despliegue | [Despliegue](deployment.md) |
-| Hoja de ruta | [`docs/ROADMAP.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/docs/ROADMAP.md) |
+| Estado del proyecto | [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md), [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md) |

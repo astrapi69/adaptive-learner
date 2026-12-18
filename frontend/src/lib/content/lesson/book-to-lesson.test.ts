@@ -153,7 +153,7 @@ describe("buildBookUserSetInput", () => {
             asin: null,
         });
         expect(setInput.lessons).toEqual([lesson]);
-        expect(setInput.origin).toBe("imported");
+        expect(setInput.origin).toBe("authored");
         expect(setInput.target_language).toBe("de");
     });
 
@@ -205,7 +205,7 @@ describe("buildBookLessonsUserSetInput (batch, #1949)", () => {
         expect(input.lessons).toHaveLength(2);
         expect(input.title).toBe("Klassische Konditionierung");
         expect(input.target_language).toBe("de");
-        expect(input.origin).toBe("imported");
+        expect(input.origin).toBe("authored");
         expect(input.book).toBeNull();
     });
 

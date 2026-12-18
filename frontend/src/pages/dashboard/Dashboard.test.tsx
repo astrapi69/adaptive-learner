@@ -76,6 +76,9 @@ vi.mock("../../components/progress/ProgressTimeline", () => ({
 vi.mock("../../components/progress/MethodDistribution", () => ({
   default: () => <div data-testid="method-distribution" />,
 }));
+vi.mock("../../hooks/learning/useOtherUsersNotice", () => ({
+  useOtherUsersNotice: () => [],
+}));
 
 const PROFILE: LearningProfile = {
   id: "lp1",

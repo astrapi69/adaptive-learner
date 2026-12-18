@@ -6,6 +6,10 @@
 σελίδα σε καθοδηγεί να *κάνεις* την πρώτη σου διόρθωση bug από την αρχή ως
 το τέλος - από ένα φρέσκο clone ως ένα συγχωνευμένο pull request.
 
+Πού βρίσκεται τώρα το έργο (τι είναι σε εξέλιξη, τι περιμένει τι, το
+σχέδιο) το λέει το [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md).
+Διάβασέ το πρώτα· κάθε ανοιχτό issue βρίσκεται στο [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md).
+
 ## 1. Στήσε το περιβάλλον ανάπτυξης
 
 Προαπαιτούμενα: **Python 3.12** (ο περιορισμός του backend είναι `~3.12`),
@@ -126,9 +130,10 @@ make test-plugin-gamification
 
 Για αλλαγές που αγγίζουν το backup υπάρχει επιπλέον πύλη, το
 `BACKUP-AKZEPTANZTEST`: ένας πραγματικός κύκλος Export → Import. Ως
-απόδειξη μετράει και μια πράσινη εκτέλεση του `backup-e2e.yml` στο PR·
-τρέχει αυτόματα όταν το PR αγγίζει μια διαδρομή backup και ελέγχει
-κάθε πίνακα του backup μέσα από το πραγματικό UI. Τον χειροκίνητο
+απόδειξη μετράει και μια πράσινη εκτέλεση του `backup-e2e.yml` που
+ξεκίνησε με dispatch στο branch του PR
+(`gh workflow run backup-e2e.yml --ref <branch>`)· ελέγχει κάθε πίνακα
+του backup μέσα από το πραγματικό UI. Τον χειροκίνητο
 κύκλο με πραγματικά δεδομένα τον χρειάζεσαι ακόμη για ό,τι δείχνει
 μόνο μια πραγματική συσκευή (λειτουργία standalone, εκκαθάριση
 αποθήκευσης). Τα unit tests μόνα τους δεν δικαιολογούν ποτέ ένα merge
@@ -298,4 +303,4 @@ plugins/        PluginForge plugins (one package each; the
 | Μορφή περιεχομένου μαθημάτων | [Δημιουργία περιεχομένου μαθημάτων](authoring-content.md) |
 | i18n | [Διεθνοποίηση](i18n.md) |
 | Ανάπτυξη | [Ανάπτυξη](deployment.md) |
-| Roadmap | [`docs/ROADMAP.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/docs/ROADMAP.md) |
+| Κατάσταση έργου | [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md), [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md) |

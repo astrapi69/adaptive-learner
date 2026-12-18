@@ -1340,12 +1340,12 @@ async function reachView(page: Page, view: ViewName): Promise<boolean> {
             // deliberately pins the scroll to the top (#1785), so the
             // frame must FIT the content instead of scrolling to it.
             await page.setViewportSize({width: 1440, height: 1220});
-            await pinRandomness(page);
+            await pinRandomStreams(page);
             await seedLearner(page);
             return gotoReadingComprehensionChecked(page);
         case "lesson-graded-quiz-checked":
             await page.setViewportSize({width: 1440, height: 1220});
-            await pinRandomness(page);
+            await pinRandomStreams(page);
             await seedLearner(page);
             return gotoGradedQuizChecked(page);
         default:
@@ -1799,6 +1799,29 @@ async function settleDashboard(
 }
 
 /**
+ * Ready anchors that sit in the runner header. Below 640 px the header is
+ * the compact one (#4098), and these sit in its collapsed Options panel:
+ * rendered from the loaded run, but ``hidden``. Attached proves the data
+ * arrived at every viewport; visible would make the phone motifs
+ * unreachable (the #4085 regression read exactly that way).
+ */
+const RUNNER_HEADER_ANCHORS: ReadonlySet<string> = new Set([
+    "review-subtitle",
+    "shuffle-subtitle",
+    "adaptive-transparency",
+]);
+
+/** Wait for one ready anchor: attached for a runner-header anchor, else visible. */
+async function expectReadyAnchor(page: Page, testId: string, timeout: number): Promise<void> {
+    const anchor = page.getByTestId(testId);
+    if (RUNNER_HEADER_ANCHORS.has(testId)) {
+        await expect(anchor).toBeAttached({timeout});
+    } else {
+        await expect(anchor).toBeVisible({timeout});
+    }
+}
+
+/**
  * Seed a learner, then drive a wrong-answer matching playthrough (which
  * writes ``ElementError`` rows) and open the set's review session.
  *
@@ -1823,9 +1846,7 @@ export async function gotoReviewSession(page: Page): Promise<boolean> {
             await expect(page.getByTestId("review-page")).toBeVisible({
                 timeout: 5_000,
             });
-            await expect(page.getByTestId("review-subtitle")).toBeVisible({
-                timeout: 5_000,
-            });
+            await expectReadyAnchor(page, "review-subtitle", 5_000);
             return true;
         } catch {
             // Queue not materialised yet - re-enter the route.
@@ -1855,7 +1876,7 @@ async function gotoSetRunner(
         await page.goto(`${route}/${SET_ID}`);
         try {
             for (const anchor of anchors) {
-                await expect(page.getByTestId(anchor)).toBeVisible({timeout: 5_000});
+                await expectReadyAnchor(page, anchor, 5_000);
             }
         } catch {
             // Set list not materialised yet - re-enter the route.
@@ -1939,7 +1960,7 @@ export async function gotoAdaptiveLesson(page: Page): Promise<boolean> {
         await page.goto(`/adaptive-lesson/${SET_ID}`);
         try {
             for (const anchor of ["adaptive-lesson-page", "adaptive-transparency", "adaptive-lesson-footer"]) {
-                await expect(page.getByTestId(anchor)).toBeVisible({timeout: 5_000});
+                await expectReadyAnchor(page, anchor, 5_000);
             }
         } catch {
             // Lesson not generated yet - re-enter the route.
@@ -2231,7 +2252,7 @@ async function reachSurface(
             // any change to it, however wrong, still compared green.
             // Randomness is pinned before the first navigation because
             // the generated exercises derive their ids from it.
-            await pinRandomness(page);
+            await pinRandomStreams(page);
             await seedLearner(page);
             await createOwnLesson(page, OWN_LESSON_TITLE);
             await page.getByTestId("content-tab-import").click();
@@ -2413,9 +2434,7 @@ export async function assertSurfaceStillReady(
             await expect(page.getByTestId("review-page")).toBeVisible({
                 timeout: 2_000,
             });
-            await expect(page.getByTestId("review-subtitle")).toBeVisible({
-                timeout: 2_000,
-            });
+            await expectReadyAnchor(page, "review-subtitle", 2_000);
             return;
         case "content-my-lessons":
             // #3011 — the whole point of this motif is the section; an

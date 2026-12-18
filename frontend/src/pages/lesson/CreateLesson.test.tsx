@@ -49,6 +49,7 @@ import {PAGE_CONTAINER_CLASSES} from "../../shared/layout/PageContainer";
 import {buildLessonFromDraft} from "../../lib/content/lesson/draft-to-lesson";
 import {generateExercises} from "../../lib/exercises";
 import type {LessonMeta} from "../../lib/content/lesson/lesson-draft";
+import {USER_GENERATED_SOURCE} from "../../storage/types";
 
 function renderPage() {
     return render(
@@ -770,6 +771,67 @@ describe("CreateLesson — extension wizard (#1852)", () => {
         expect(input.lessons[0].requires_extensions).toContain(
             "ext:al-categorization@1",
         );
+    });
+});
+
+describe("CreateLesson — collision guard (#4023)", () => {
+    function addCard(front: string, back: string) {
+        fireEvent.change(screen.getByTestId("card-front-input"), {
+            target: {value: front},
+        });
+        fireEvent.change(screen.getByTestId("card-back-input"), {
+            target: {value: back},
+        });
+        fireEvent.click(screen.getByTestId("card-add-button"));
+    }
+
+    function toStep4(title: string) {
+        renderPage();
+        fireEvent.change(screen.getByTestId("create-lesson-title"), {
+            target: {value: title},
+        });
+        fireEvent.click(screen.getByTestId("create-lesson-next")); // → 2
+        addCard("Bonjour", "Hallo");
+        addCard("Merci", "Danke");
+        addCard("Oui", "Ja");
+        addCard("Non", "Nein");
+        fireEvent.click(screen.getByTestId("create-lesson-next")); // → 3
+        fireEvent.click(screen.getByTestId("exercise-generate"));
+        fireEvent.click(screen.getByTestId("create-lesson-next")); // → 4
+        expect(screen.getByTestId("create-lesson-step-4")).toBeInTheDocument();
+    }
+
+    beforeEach(() => {
+        saveUserSetMock.mockClear();
+        listSetsMock.mockClear();
+    });
+
+    it.each([
+        // title, existing user set ids, expected saved set_id
+        ["My French Basics", ["created-my-french-basics"], "created-my-french-basics-copy"],
+        ["My French Basics", [], "created-my-french-basics"],
+        ["Γαλλικά A1", ["created-γαλλικά-a1"], "created-γαλλικά-a1-copy"],
+        ["Γαλλικά A1", [], "created-γαλλικά-a1"],
+    ])("create with title %s yields set_id %s", async (title, existing, expected) => {
+        listSetsMock.mockResolvedValue({
+            sets: existing.map((id) => ({
+                source: USER_GENERATED_SOURCE,
+                id,
+                level: "A1",
+                title,
+            })),
+        });
+        toStep4(title);
+        const saveBtn = screen.getByTestId("create-lesson-save-local");
+        expect(saveBtn).not.toBeDisabled();
+        fireEvent.click(saveBtn);
+        await waitFor(() => expect(saveUserSetMock).toHaveBeenCalled());
+        const input = saveUserSetMock.mock.calls[0][0] as unknown as {
+            set_id: string;
+        };
+        expect(input.set_id).toBe(expected);
+        // the saved id is never one of the ids already in use
+        expect(existing).not.toContain(input.set_id);
     });
 });
 

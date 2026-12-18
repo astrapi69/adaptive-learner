@@ -109,7 +109,9 @@ describe("runner policies (ratified matrix 2026-09-23)", () => {
       persistProgress: false,
       mode: "practice",
     };
-    expect(varyingColumns(REVIEW_POLICY)).toEqual(session);
+    // #4137 — the owner moved this cell on 2026-12-17: a review offers the
+    // theory of each step's source lesson.
+    expect(varyingColumns(REVIEW_POLICY)).toEqual({ ...session, theoryLink: true });
     expect(varyingColumns(SHUFFLE_POLICY)).toEqual(session);
     expect(varyingColumns(ADAPTIVE_POLICY)).toEqual(session);
     expect(varyingColumns(ENDLESS_POLICY)).toEqual({
@@ -134,13 +136,18 @@ describe("runner policies (ratified matrix 2026-09-23)", () => {
     expect(withEnd).toEqual(["endless"]);
   });
 
-  it("only the lesson persists progress, inherits the mode and shows options bar + theory link", () => {
-    for (const column of ["persistProgress", "optionsBar", "theoryLink"] as const) {
+  it("only the lesson persists progress, inherits the mode and shows the options bar", () => {
+    for (const column of ["persistProgress", "optionsBar"] as const) {
       const enabled = ROWS.filter(([, policy]) => policy[column]).map(([p]) => p);
       expect(enabled, column).toEqual(["lesson"]);
     }
     const inheriting = ROWS.filter(([, policy]) => policy.mode === "inherit").map(([p]) => p);
     expect(inheriting).toEqual(["lesson"]);
+  });
+
+  it("the lesson and the review offer the theory link (#4137)", () => {
+    const enabled = ROWS.filter(([, policy]) => policy.theoryLink).map(([p]) => p);
+    expect(enabled).toEqual(["lesson", "review"]);
   });
 
   it("keeps the i18n namespaces the pages already use", () => {

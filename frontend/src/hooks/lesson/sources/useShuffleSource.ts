@@ -26,6 +26,7 @@
 import {useCallback, useState} from "react";
 
 import type {RunnerSource, RunnerSourceStatus} from "../../../components/lesson/runner/types";
+import {lessonContextOf} from "../../../lib/lesson/lesson-context";
 import {useI18n} from "../../ui/useI18n";
 import {useShuffleLesson} from "../modes/useShuffleLesson";
 
@@ -83,6 +84,7 @@ export function useShuffleSource({setId, limit}: UseShuffleSourceOptions): Shuff
         goNext: shuffle.goNext,
         goPrev: shuffle.goPrev,
         recordStepAttempts: shuffle.recordStepAttempts,
+        lessonContext: lessonContextOf(shuffle.lesson),
         reload,
         sourceLessonCount: shuffle.sourceLessonCount,
     };

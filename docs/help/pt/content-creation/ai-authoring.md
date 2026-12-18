@@ -1,0 +1,55 @@
+# Criar lições com uma IA
+
+Uma IA de chat pode escrever uma lição por ti, mas só se conhecer o formato de lição. A maioria das IA de chat só consegue ler endereços web públicos, por isso um caminho de ficheiro dentro deste repositório não lhes serve. Esta página indica os endereços públicos a entregar, um prompt que podes copiar e como verificar o resultado antes de o usares.
+
+---
+
+## Que ligações públicas dar à IA
+
+Cola estes endereços no chat:
+
+- **Guia do formato** (resumo campo a campo do ficheiro de lição): <https://raw.githubusercontent.com/astrapi69/adaptive-learner-content-template/main/docs/LESSON-FORMAT.md>
+- **JSON Schema** (a definição legível por máquina, autoridade final sobre nomes de campos e tipos): <https://raw.githubusercontent.com/astrapi69/adaptive-learner-content-template/main/schema/lesson.schema.json>
+- **Lição de exemplo** (uma lição pequena e válida para copiar a forma): <https://raw.githubusercontent.com/astrapi69/adaptive-learner-content-template/main/sets/en/es-a1/lessons/01-example.json>
+
+Se a IA não conseguir abrir ligações, cola antes o conteúdo dos três ficheiros no chat.
+
+## Prompt de geração
+
+Copia o prompt, substitui as palavras entre parênteses retos e envia-o:
+
+```text
+Escreves uma lição para a aplicação de aprendizagem Adaptive Learner.
+Primeiro lê estes três ficheiros públicos e segue-os exatamente:
+1. Guia do formato: https://raw.githubusercontent.com/astrapi69/adaptive-learner-content-template/main/docs/LESSON-FORMAT.md
+2. JSON Schema: https://raw.githubusercontent.com/astrapi69/adaptive-learner-content-template/main/schema/lesson.schema.json
+3. Lição de exemplo: https://raw.githubusercontent.com/astrapi69/adaptive-learner-content-template/main/sets/en/es-a1/lessons/01-example.json
+
+Tarefa: escreve uma lição sobre [TEMA] para aprendentes que falam [IDIOMA DAS EXPLICAÇÕES]. Nível: [NÍVEL]. Domínio: [language, ou a área temática]. Numa lição de línguas, a língua aprendida é [LÍNGUA ALVO].
+
+Regras:
+- Responde só com um ficheiro JSON, num único bloco de código, sem texto à volta.
+- O ficheiro tem de ser válido segundo o JSON Schema. Não uses nenhuma chave que o esquema não defina.
+- Os campos obrigatórios de nível superior são `id`, `title` e `steps`. Acrescenta `description`, `domain`, `source_language`, `target_language`, `estimated_minutes` e `cards` como o guia do formato descreve.
+- Todos os ids são slugs curtos em kebab-case, únicos dentro do seu tipo. O `id` da lição coincide com o nome do ficheiro sem `.json`.
+- Pelo menos um passo de teoria com um `body` em Markdown e pelo menos cinco exercícios de pelo menos dois tipos diferentes.
+- Cada entrada de `card_ids` nomeia um cartão que existe em `cards`.
+- `free_text` tem pelo menos duas respostas aceites, `matching` pelo menos três pares, `multiple_choice` pelo menos duas opções com exatamente uma correta.
+- Não acrescentes campos `stable_id`.
+- Escreve carateres reais (ä, é, ñ, ß), nunca substitutos ASCII.
+- Numa lição de línguas, a língua aprendida e a língua das explicações têm de ser diferentes.
+- Indica só factos de que tenhas a certeza. Em caso de dúvida, omite o elemento.
+```
+
+## Verificar o resultado antes de o usar
+
+- Lê a lição tu mesmo. Uma IA pode inventar factos ou aceitar só uma de várias respostas corretas; o conteúdo é da tua responsabilidade.
+- Copia o [modelo de conteúdo](https://github.com/astrapi69/adaptive-learner-content-template), coloca o ficheiro num set e executa `make validate` (estrutura e esquema) e `make lint` (as regras do motor e os mínimos de qualidade). Ambos estão descritos no seu [guia de início](https://github.com/astrapi69/adaptive-learner-content-template/blob/main/docs/GETTING-STARTED.md). <!-- doc-ref-exempt: make targets of the content template repository, not of this repo -->
+- Opcionalmente, pede a uma segunda IA que reveja a lição com o [prompt de revisão](https://github.com/astrapi69/adaptive-learner-content-template/blob/main/docs/ai-review-prompt-template.md) do modelo; verifica conteúdo e redação, não só a estrutura.
+- Para usar a lição na aplicação, coloca-a no teu próprio repositório de conteúdo, ver [Múltiplos repositórios de conteúdo](../features/content-repos.md).
+
+## Páginas relacionadas
+
+- [Criar lições - visão geral](overview.md)
+- [Criar conteúdos de lições (programador)](../developer/authoring-content.md) - detalhes do esquema, assets, cartões de código/fórmula
+- [Múltiplos repositórios de conteúdo](../features/content-repos.md) - ligar repo próprio

@@ -78,6 +78,16 @@ describe("BottomTabBar", () => {
     }
   });
 
+  // #3871 — the Pages trailing-slash redirect must not reveal the bar on a
+  // direct link to a funnel route.
+  it("is hidden on funnel routes with a trailing slash (#3871)", () => {
+    for (const path of ["/onboarding/", "/assessment/"]) {
+      const { unmount } = renderAt(path);
+      expect(screen.queryByTestId("bottom-tab-bar")).not.toBeInTheDocument();
+      unmount();
+    }
+  });
+
   it("is hidden during an active lesson", () => {
     renderAt("/lesson/astrapi69--content/es-a1/01.json");
     expect(screen.queryByTestId("bottom-tab-bar")).not.toBeInTheDocument();
@@ -117,6 +127,11 @@ describe("BottomTabBar", () => {
 
   it("does NOT reserve scroll space on the funnel (#1410)", () => {
     renderAt("/onboarding");
+    expect(document.body.classList.contains("has-bottom-nav")).toBe(false);
+  });
+
+  it("does NOT reserve scroll space on a funnel route with a trailing slash (#3871)", () => {
+    renderAt("/onboarding/");
     expect(document.body.classList.contains("has-bottom-nav")).toBe(false);
   });
 });

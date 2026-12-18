@@ -9,6 +9,10 @@ sistema é), esta página acompanha-o a *fazer* a sua primeira correção
 de bug de ponta a ponta, desde um clone fresco até um pull request
 integrado.
 
+Onde o projeto está neste momento (em que se trabalha, o que espera por
+quê, o plano) está em [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md).
+Leia-o primeiro; cada issue aberta está em [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md).
+
 ## 1. Configurar o ambiente de desenvolvimento
 
 Pré-requisitos: **Python 3.12** (a restrição do backend é `~3.12`),
@@ -130,9 +134,10 @@ make test-plugin-gamification
 
 Para alterações que tocam nas cópias de segurança há um gate extra, o
 `BACKUP-AKZEPTANZTEST`: uma ida e volta real Exportar → Importar. Uma
-execução verde de `backup-e2e.yml` no PR conta como essa prova; corre
-automaticamente quando o PR toca um caminho de cópias de segurança e
-verifica cada tabela da cópia de segurança através da interface real.
+execução verde de `backup-e2e.yml` lançada por dispatch no branch do
+PR (`gh workflow run backup-e2e.yml --ref <branch>`) conta como essa
+prova; verifica cada tabela da cópia de segurança através da interface
+real.
 A ida e volta manual com dados reais continua necessária para o que só
 um dispositivo real mostra (modo standalone, despejo do
 armazenamento). Os testes unitários por si só nunca justificam um
@@ -305,4 +310,4 @@ Detalhes: [Arquitetura](architecture.md).
 | Formato do conteúdo das lições | [Criar conteúdos de lições](authoring-content.md) |
 | i18n | [Internacionalização](i18n.md) |
 | Implementação | [Implementação](deployment.md) |
-| Roadmap | [`docs/ROADMAP.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/docs/ROADMAP.md) |
+| Estado do projeto | [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md), [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md) |

@@ -24,6 +24,7 @@ import type {
 } from "../../storage/types";
 import {matchesExerciseIdentity} from "../srs/exercise-identity";
 import type {RunMistakes} from "./correction/correction-summary.types";
+import type {LessonContext} from "./lesson-context";
 
 /** The fewest pairs a trimmed replay matching keeps, so it stays a puzzle.
  *  A playability floor of the replay, not a content rule: authoring
@@ -39,6 +40,10 @@ export interface ErrorReplayPayload {
     exercises: ContentLessonExercise[];
     cards: ContentLessonCard[];
     lessonTitle: string;
+    /** #4139 - the source lesson's domain and language pair, so a replayed
+     *  matching keeps its column labels and its speech language. Required,
+     *  so every producer has to hand it over. */
+    lessonContext: LessonContext;
     /** #3575 - the source run's first pass, so the replay's end can show
      *  the same correction summary as the lesson summary. Absent for a
      *  set flash round (no single source run). */

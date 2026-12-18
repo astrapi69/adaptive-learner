@@ -235,7 +235,7 @@ handovers still apply. Pattern unchanged.
    calls in their nested beforeEach blocks. Pattern documented
    in the lesson-xp-dexie test comments.
 2. **archive_completed_task.py regex doesn't recognize
-   multi-segment task IDs**: ``DONE_RE`` is
+   multi-segment task IDs**: ``DONE_RE`` is <!-- doc-ref-exempt: historical handover, the script was removed 2026-12-15 -->
    ``^\s*-\s*\[x\]\s*\*\*([A-Z]+-[0-9]+[a-z]*)\*\*:?\s*(.*)$``
    — captures ``PHASE-42`` from ``**PHASE-42-STORAGE-ABSTRACTION-01**``,
    then the trailing closing ``\*\*`` doesn't match because the

@@ -251,11 +251,29 @@ export type ContentLessonExercise = RequireKeys<GeneratedExercise, "card_ids" | 
  *  the engine schema: a SYNTHESISED review step names the SRS queue
  *  elements it covers, so the session can count elements (one matching
  *  step may cover several due cards, #664) and mark them played. Absent on
- *  authored content. */
+ *  authored content.
+ *
+ *  ``review_source`` (#4137) is app-side too: a SYNTHESISED review step
+ *  names the lesson it came from, so the runner can offer that lesson's
+ *  theory. Absent on authored content. */
 export type ContentLessonStep = Omit<GeneratedLessonStep, "exercise"> & {
   exercise?: ContentLessonExercise | null;
   review_element_keys?: string[];
+  review_source?: ReviewSourceContext;
 };
+
+/** #4137 — where a synthesised review step came from: the source lesson's
+ *  title and the theory step that lesson relates to the exercise (the
+ *  lesson page's lookup, ``findRelatedTheoryIndex``), ``null`` when the
+ *  lesson has none before the exercise.
+ *
+ *  @example
+ *  step.review_source = {lesson_title: "Lektion 3", theory: theoryStep};
+ */
+export interface ReviewSourceContext {
+  lesson_title: string;
+  theory: ContentLessonStep | null;
+}
 
 /** One lesson in a content set. ``estimated_minutes`` (default 10),
  *  ``cards`` + ``steps`` are always present at runtime; ``cards`` /
@@ -439,7 +457,7 @@ export const USER_GENERATED_SOURCE = "user-generated";
 
 /** Origin of a user-generated lesson, surfaced in My Lessons and
  *  stored in the set's ``domain`` field. */
-export type UserLessonOrigin = "analysis" | "adaptive" | "imported";
+export type UserLessonOrigin = "analysis" | "adaptive" | "imported" | "authored";
 
 export interface SaveUserSetInput {
   /** Stable slug-safe set id (e.g. the conversation id). Re-saving

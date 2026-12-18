@@ -16,6 +16,7 @@
 
 import { UpdateCheckControl, VersionCard } from "@astrapi69/pwa-update-react";
 
+import { pinnedAppVersion } from "../../lib/random";
 import type { SystemInfo } from "../../types/domain";
 import { resolveStorageMode } from "../../storage";
 import DesktopUpdateCheckControl from "./DesktopUpdateCheckControl";
@@ -38,7 +39,7 @@ export default function VersionSection({ info }: Props) {
                 hashLink: "about-build-hash-link",
                 date: "about-build-date",
             }}
-            version={info.app.version}
+            version={pinnedAppVersion(info.app.version)}
             buildHash={info.app.build_hash}
             buildDate={info.app.build_date}
             commitUrl={(hash) => `${info.app.repository_url}/commit/${hash}`}

@@ -19,6 +19,9 @@ const listSets = vi.fn();
 vi.mock("../../lib/learning/learnerState", () => ({
   readLearnerState: () => ({ userId: "u1" }),
 }));
+vi.mock("../../hooks/learning/useOtherUsersNotice", () => ({
+  useOtherUsersNotice: () => [],
+}));
 const DE_CATALOG = {
   set_summary: {
     element_type: { vocabulary: "Wortschatz", grammar_rule: "Grammatikregel" },

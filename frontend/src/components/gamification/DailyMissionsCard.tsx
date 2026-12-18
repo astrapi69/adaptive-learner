@@ -2,9 +2,10 @@
  * DailyMissionsCard (EXP-010 / Phase 56F).
  *
  * Dashboard widget showing today's missions with live progress.
- * Reads via ``getStorage().missions.getDaily`` (assigns on first
- * visit of the day), respects the mission preferences (on/off,
- * count, difficulty mix), and renders completion + all-done
+ * Reads via ``loadTodaysMissions`` (assigns on first visit of the
+ * day, from the daily plan when it is on, #3852), respects the
+ * mission preferences (on/off, count, difficulty mix), and renders
+ * completion + all-done
  * states. Real-time progress refresh on lesson completion is
  * wired in 56H; celebration on completion in 56J.
  */
@@ -30,11 +31,11 @@ import { DashboardCardTitle } from "@/shared/layout";
 
 import { useI18n } from "../../hooks/ui/useI18n";
 import { allowsConfetti, effectiveIntensity } from "../../lib/feedback/feedbackPref";
+import { loadTodaysMissions } from "../../lib/missions/load-todays-missions";
 import { MISSION_PREF_CHANGE_EVENT, readMissionPrefs } from "../../lib/missions/missionPref";
 import { localTodayIso } from "../../lib/missions/schedule";
 import type { DailyMission } from "../../lib/missions/types";
 import { celebrateMissions } from "../../lib/praise/celebration-bus";
-import { getStorage } from "../../storage";
 import { notify } from "../../utils/notify";
 import Confetti from "../feedback/Confetti";
 
@@ -71,7 +72,7 @@ export default function DailyMissionsCard({ userId }: DailyMissionsCardProps) {
         return;
       }
       try {
-        const result = await getStorage().missions.getDaily(userId, {
+        const result = await loadTodaysMissions(userId, {
           count: prefs.count,
           difficultyMix: prefs.difficultyMix,
           todayIso: localTodayIso(lang),

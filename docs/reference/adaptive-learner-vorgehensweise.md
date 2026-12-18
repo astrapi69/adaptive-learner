@@ -126,13 +126,13 @@ flowchart TD
 * **Echte UTF-8-Umlaute:** ä, ö, ü, ß. ae/oe/ue sind als Ersatz strikt verboten.
 * **Ratchet-Guards:** Kohäsions-Watcher (WARN >500, ERROR >1000), File-Size-Baseline, Complexity-Gate (radon E/F, ESLint cx >20). madge 0 Zyklen.
 * **Test Impact Analysis:** `vitest --changed` und `pytest --testmon` auf PRs. Volle Suite (5758+ FE, 1200+ BE) nachts plus bei Release.
-* **CI-Nachtschicht:** Security-Scan (pip-audit, bun audit, bandit), Coverage, Complexity-Report nachts; der Dexie-Smoke nachts und auf jedem PR, den er betrifft (#3748). Auf PRs nur Korrektheit.
+* **CI-Nachtschicht:** Security-Scan (pip-audit, bun audit, bandit), Coverage, Complexity-Report nachts; der Dexie-Smoke nachts und vor einem Release; ein PR führt nur die Pflicht-Checks und die Security-Scans aus (#4048). Wer berührt, was eine Nachtschicht-Prüfung misst, startet sie vor dem Merge per Dispatch auf seinem Branch.
 * **axe-core a11y** plus ESLint bei 0 Warnings.
 
 ## Visual-Nachweis (zwei getrennte Mechanismen, beide Pflicht bei UI)
 
 **A. Visual Regression (automatisiert):**
-Playwright Visual Regression mit 60 Baselines. Bei UI-Änderung Baseline aktualisieren via `make capture-screenshots` in maschinen-konsistenter Umgebung (nicht im flüchtigen Container).
+Playwright Visual Regression gegen die Baselines unter `e2e/visual/screenshots/`. Bei UI-Änderung werden die Baselines in CI neu gerendert (`visual-regression.yml` mit `update_baselines=true` oder das Label `refresh-visual-baselines`), weil Font-Anti-Aliasing sich pro Maschine unterscheidet; jedes geänderte Bild wird vor dem Commit geprüft.
 
 **B. Visual-Device-Check (manuell, QA-Tester):**
 Agenten können keine Browser öffnen. Jedes sichtbare/interaktive Feature wird VOR dem Merge manuell auf echtem Gerät geprüft: iPhone plus Desktop-Chrome/Brave. "CI grün heißt nicht Browser grün". Dieses Gate ist nicht durch automatisierte Screenshots ersetzbar.

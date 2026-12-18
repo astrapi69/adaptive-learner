@@ -303,7 +303,16 @@ dashboard:
   card_recent_sessions: हाल के सत्र
   card_spaced: अंतराल अभ्यास
   card_review_queue: पुनरावलोकन हेतु बकाया
+  card_daily_plan: दैनिक योजना
   card_focus_areas: फ़ोकस क्षेत्र
+  daily_plan:
+    budget: "{budget} में से {spent} मिनट उपयोग हुए"
+    today: आज
+    overflow: आज फिट नहीं होता
+    overflow_help: कल पर स्थानांतरित हो जाता है। बजट हर दिन रीसेट होता है।
+    empty: आज के लिए कुछ भी योजनाबद्ध नहीं है.
+    minutes: "{n} मिनट"
+    start: "आज की इकाई शुरू करें"
   card_paused_lessons: सीखना जारी रखें
   review_queue:
     loading: लोड हो रहा है…
@@ -887,8 +896,16 @@ settings:
   xp_notifications_help: XP कमाने पर तैरता हुआ ‘+50 XP’ एनिमेशन।
   badge_notifications: बैज सूचनाएँ दिखाएँ
   badge_notifications_help: नया बैज मिलने पर टोस्ट।
-  daily_session_goal: दैनिक सत्र लक्ष्य
-  daily_session_goal_help: प्रगति संकेत के रूप में दिखाए जाने वाले प्रति दिन सत्र।
+  daily_goal_minutes: दैनिक सीखने का लक्ष्य
+  daily_goal_minutes_help: प्रति दिन मिनट। रिंग आज की प्रगति दिखाता है।
+  daily_plan_enabled: "डैशबोर्ड पर दैनिक योजना"
+  daily_plan_enabled_help: "पाठों और समीक्षाओं को आपके दैनिक लक्ष्य में व्यवस्थित करता है। बंद होने पर आप स्वयं चुनते हैं कि क्या सीखना है।"
+  daily_plan_new_share: "योजना में नई सामग्री"
+  daily_plan_new_share_help: "आपके दैनिक लक्ष्य का कितना हिस्सा नए पाठों को मिलता है; बाकी समीक्षाओं को मिलता है। जो समय एक हिस्सा उपयोग नहीं करता, वह दूसरे को मिलता है।"
+  daily_plan_new_share_auto: "स्वचालित: सबसे छोटे पहले"
+  daily_plan_new_share_option: "{n}% नई सामग्री"
+  minutes: "{n} मिनट"
+  daily_goal_progress: "दैनिक लक्ष्य प्रगति: {m} में से {n} मिनट"
   reset_progress: प्रगति रीसेट करें
   reset_progress_help: XP, बैज, और स्ट्रीक स्थायी रूप से हटाएँ। पूर्ववत नहीं किया जा सकता।
   reset_confirm_first: पुष्टि के लिए फिर से क्लिक करें
@@ -2099,6 +2116,7 @@ lesson:
   nav:
     aria_label: चरण नेविगेशन
   action:
+
     prev: पिछला
     finish: पाठ समाप्त करें
     pause: पाठ रोकें
@@ -2384,7 +2402,6 @@ lesson:
       your_answer: आपका उत्तर
       no_answer: (कोई नहीं)
       weak_areas: कमज़ोर क्षेत्र
-    mark_complete: पूर्ण के रूप में चिह्नित करें
     mark_complete_needs_profile: "अपनी प्रगति सहेजने के लिए एक लर्निंग प्रोफ़ाइल बनाएँ"
     mark_complete_failed: "पूर्णता सहेजने में विफल"
     next_lesson: अगला पाठ

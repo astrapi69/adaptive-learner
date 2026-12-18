@@ -19,6 +19,7 @@ their own session, release-workflow.md Step 4b).
 
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import sys
@@ -38,6 +39,10 @@ SKIPPED_PARTS = {
 PLUGIN_PREFIX = "adaptive-learner-plugin-"
 POETRY_NOTICES = ("Creating virtualenv ", "Skipping virtualenv creation")
 VERSION_TAG = re.compile(r"^v?(\d+(?:\.\d+)*)$")
+# Captured without a terminal, poetry fits its table to a narrow default width
+# and drops the version columns (#3874); this width keeps them.
+POETRY_COLUMNS = "250"
+PACKAGE_VERSION = re.compile(r"^\d[\w.+!-]*$")
 
 
 def package_surfaces(root: Path) -> dict[str, list[Path]]:
@@ -104,20 +109,46 @@ def outdated_lines(out: str, drop_plugins: bool) -> str:
     """``poetry show --outdated`` output without poetry's own notices (a fresh
     surface prints "Creating virtualenv ..."), and without the plugin path
     dependencies when ``drop_plugins`` (the backend pulls them; their own
-    surfaces report them). ``(nothing outdated)`` when no package line is left."""
+    surfaces report them). ``(nothing outdated)`` when no package line is left.
+
+    A package line without its current and latest version is a table poetry
+    cut to a narrow width (#3874): the surface is then marked as not checked,
+    with the lines below the mark, never printed as a result."""
     lines = [
         line
         for line in out.splitlines()
         if not line.startswith(POETRY_NOTICES)
         and not (drop_plugins and line.startswith(PLUGIN_PREFIX))
     ]
+    if lines and lines[0].startswith("(could not check"):
+        return "\n".join(lines)
+    unversioned = [line for line in lines if not _has_versions(line)]
+    if unversioned:
+        return (
+            f"(could not check: {len(unversioned)} package line(s) without a "
+            "current and latest version; poetry cut its table)\n" + "\n".join(lines)
+        )
     return "\n".join(lines) or "(nothing outdated)"
 
 
-def _run(cmd: list[str], cwd: Path) -> str:
+def _has_versions(line: str) -> bool:
+    """Whether ``line`` names a package with its current and latest version,
+    or is a mark of ``_run`` such as ``(nothing outdated)``."""
+    if line.startswith("("):
+        return True
+    return sum(1 for token in line.split() if PACKAGE_VERSION.match(token)) >= 2
+
+
+def poetry_env() -> dict[str, str]:
+    """The environment of a captured poetry call: the inherited one with a
+    wide ``COLUMNS``, so poetry keeps its version columns (#3874)."""
+    return {**os.environ, "COLUMNS": POETRY_COLUMNS}
+
+
+def _run(cmd: list[str], cwd: Path, env: dict[str, str] | None = None) -> str:
     try:
         result = subprocess.run(
-            cmd, cwd=cwd, capture_output=True, text=True, timeout=300, check=False
+            cmd, cwd=cwd, capture_output=True, text=True, timeout=300, check=False, env=env
         )
     except FileNotFoundError as error:
         # A missing tool and a missing directory raise the same error.
@@ -153,7 +184,7 @@ def _report_packages(root: Path) -> None:
     surfaces = package_surfaces(root)
     for path in surfaces["poetry"]:
         _section(f"{path.relative_to(root)} (poetry show --outdated)")
-        out = _run(["poetry", "show", "--outdated", "--no-ansi"], path)
+        out = _run(["poetry", "show", "--outdated", "--no-ansi"], path, env=poetry_env())
         print(outdated_lines(out, drop_plugins=path.name == "backend"))
     for path in surfaces["bun"]:
         _section(f"{path.relative_to(root)} (bun outdated)")

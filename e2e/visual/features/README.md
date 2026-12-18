@@ -41,9 +41,9 @@ Baseline zu committen.
 
 | Feature | Desktop | Mobile | Stand |
 |---------|---------|--------|-------|
-| Wiederholungssitzung auf der Runner-Hülle - Sitzungskopf (Zurück, Titel, Element-Untertitel), geteilter Fortschrittsbalken, Lektions-Fuß mit Chevron-Zurück und Haken-Prüfen (EXP-052 Scheibe 1, #3169) | `review-session/schritt.png` | `review-session/schritt.mobile.png` | #3169 |
-| Wiederholungssitzung - Zusammenfassung über den Summary-Einschub der Hülle: Auswertung, SRS-Hinweis, Wiederkomm-Zeile; der Fuß behält Zurück als gesperrten Rückblick (#3169) | `review-session/zusammenfassung.png` | `review-session/zusammenfassung.mobile.png` | #3169 |
-| Zufallsmodus auf der Runner-Hülle - Sitzungskopf mit "n Fragen aus m Lektionen gemischt", geteilter Fortschrittsbalken, Lektions-Fuß mit Zurück und Haken-Prüfen (EXP-052 Scheibe 2, #3169) | `shuffle-session/schritt.png` | `shuffle-session/schritt.mobile.png` | #3169 |
+| Wiederholungssitzung auf der Runner-Hülle - Sitzungskopf (Zurück, Titel, Element-Untertitel), geteilter Fortschrittsbalken, Lektions-Fuß mit Chevron-Zurück und Haken-Prüfen (EXP-052 Scheibe 1, #3169); auf dem Telefon stehen Titel und Untertitel im aufklappbaren "Optionen"-Bereich des kompakten Kopfs (#4098) | `review-session/schritt.png` | `review-session/schritt.mobile.png` | #3169 |
+| Wiederholungssitzung - Zusammenfassung über den Summary-Einschub der Hülle: Auswertung, SRS-Hinweis, Wiederkomm-Zeile; der Fuß behält Zurück als gesperrten Rückblick (#3169); auf dem Telefon stehen Titel und Untertitel im aufklappbaren "Optionen"-Bereich des kompakten Kopfs (#4098) | `review-session/zusammenfassung.png` | `review-session/zusammenfassung.mobile.png` | #3169 |
+| Zufallsmodus auf der Runner-Hülle - Sitzungskopf mit "n Fragen aus m Lektionen gemischt", geteilter Fortschrittsbalken, Lektions-Fuß mit Zurück und Haken-Prüfen (EXP-052 Scheibe 2, #3169); auf dem Telefon stehen Titel und Untertitel im aufklappbaren "Optionen"-Bereich des kompakten Kopfs (#4098) | `shuffle-session/schritt.png` | `shuffle-session/schritt.mobile.png` | #3169 |
 | Endlosmodus auf der Runner-Hülle - Statuszeile (Zeit, Karten, Trefferquote) als reine Anzeige im Fortschrittsbereich, Fuß mit Pause und Beenden, ohne Zurück (EXP-052 Scheibe 2, Befund 2, #3169) | `endless-session/statuszeile.png` | `endless-session/statuszeile.mobile.png` | #3169 |
 | Adaptive Lektion - erster Bildschirm: die aus der Quell-Lektion übernommene Theorieseite mit ihrem Inhalt, darüber Transparenzblock und Fortschrittsbalken "Schritt 1 von N", Fuß mit Zurück und Weiter ohne Prüfen (#3224) | `adaptive-lesson/theorie.png` | `adaptive-lesson/theorie.mobile.png` | #3224 |
 | Adaptive Lektion auf der Runner-Hülle - Transparenzblock (Fokus und Zahl der aktiven Fehler) unter dem Titel als Kopf-Einschub, geteilter Fortschrittsbalken, Lektions-Fuß mit Zurück und Haken-Prüfen, auf der ersten Aufgabe ein Weiter nach der Theorieseite (EXP-052 Scheibe 3, #3169, #3224) | `adaptive-lesson/transparenz.png` | `adaptive-lesson/transparenz.mobile.png` | #3169 |
@@ -57,7 +57,7 @@ Baseline zu committen.
 | Set teilen - Dialog mit dem kurzen Link `…/content/set/<id>` für ein offizielles Set und dem Hinweis, dass er gültig bleibt, solange das Set seine Kennung behält (#3819) | `set-short-link/teilen-kurzlink.png` | `set-short-link/teilen-kurzlink.mobile.png` | #3819 |
 | Lektion ohne Lernprofil - Hinweis "Lege ein Lernprofil an, um deinen Fortschritt zu speichern" mit dem Link "Lernprofil anlegen" (#3364) | `lesson-no-profile/hinweis.png` | `lesson-no-profile/hinweis.mobile.png` | #3364 |
 | Lektion fortsetzen - "Neu starten" fragt zuerst nach ("Von vorne beginnen?", Zurück zu den Optionen / Neu starten) (#3361) | `lesson-resume/neu-starten-rueckfrage.png` | `lesson-resume/neu-starten-rueckfrage.mobile.png` | #3361 |
-| Teilen-Assistent Schritt 1 - Wissens-Set (gleiche Sprache oder Wissensdomain) mit "Kein Niveau (kein Sprachkurs)" in der Niveau-Auswahl, kein Fehler, "Weiter" aktiv (#3356) | `share-wizard/kein-niveau.png` | `share-wizard/kein-niveau.mobile.png` | #3356 <!-- shot-pending: new level choice for a knowledge set in the share wizard; needs a capture setup that seeds a knowledge user set, render on the maintainer machine --> |
+| Teilen-Assistent Schritt 1 - Wissens-Set (gleiche Sprache oder Wissensdomain) mit "Kein Niveau (kein Sprachkurs)" in der Niveau-Auswahl, kein Fehler, "Weiter" aktiv (#3356) | `share-wizard/kein-niveau.png` | `share-wizard/kein-niveau.mobile.png` | #3356 <!-- shot-pending: new level choice for a knowledge set in the share wizard; needs a FEATURES entry that seeds a knowledge user set, then the next release render brings it --> |
 | Ausführliche Lektions-Auswertung - Set-Auswertung dieser Lektion (Kennzahlen, Fehler nach Aufgabentyp, Schwachstellen, Fehler trainieren) unter dem Umschalter der Zusammenfassung (#3124) | `lesson-review/summary.png` | `lesson-review/summary.mobile.png` | #3124 |
 | Kopfzeile mit Abzeichen - fällige Wiederholungen + XP neben Menü-Knopf und Logo; unter 1536 px zeigt das Abzeichen nur die Zahl (das Wort steht im Tooltip), am Telefon bricht die Gruppe rechtsbündig um (#3123, #3339) | `nav-badges/dashboard.png` | `nav-badges/dashboard.mobile.png` | #3123 |
 | Über-Tab - Karte "Lizenz & Ressourcen" mit den Zeilen "Impressum" und "Datenschutzerklärung", Ziel Docs-Site in der UI-Sprache (#3113) | `legal/settings-about.png` | `legal/settings-about.mobile.png` | #3113 |
@@ -67,7 +67,7 @@ Baseline zu committen.
 | Meine Inhalte, Listenansicht - Set mit ausstehender Aktualisierung: Marker "Aktualisierung verfügbar" und Download-Icon-Knopf der Zeile, auf dem Telefon als eigene Zeile unter dem Titel (#3081, #3092; Upstream per page.route auf 1.1.0 gehoben) | `content-updates/listenansicht-aktualisierung.png` | `content-updates/listenansicht-aktualisierung.mobile.png` | #3081 |
 | Meine Inhalte - Kopfzeilen-"Aktualisieren" hält ein Breaking-Update zurück: der Toast nennt das Set und bleibt stehen (#3081, #2128) | `content-updates/zurueckgehalten-toast.png` | `content-updates/zurueckgehalten-toast.mobile.png` | #3081 |
 | KI-Prüfung - Knopf "Mit KI prüfen" auf jeder eigenen Set-Zeile unter Inhalte > Meine Inhalte, ohne Schlüssel deaktiviert mit Begründung (AIV-07, #3060) | `ai-check/eigenes-set-pruefen.png` | `ai-check/eigenes-set-pruefen.mobile.png` | #3060 |
-| KI-Prüfung - Bestätigungsschritt: unter der Kostenschätzung der Hinweis, was gesendet wird (die Karten des Sets mit Kennung, Vorderseite, Rückseite und Notizen, dazu Ausgangssprache, Zielsprache und Niveau, weder Profil noch Lernfortschritt, außerdem unter anderem IP-Adresse und API-Schlüssel), mit dem Link "Datenschutzerklärung" (#3812) | `ai-check/datenschutz-hinweis.png` | `ai-check/datenschutz-hinweis.mobile.png` | #3812 <!-- shot-pending: new privacy note on the AI check confirm step; render on the maintainer machine with make capture-screenshots --> |
+| KI-Prüfung - Bestätigungsschritt: unter der Kostenschätzung der Hinweis, was gesendet wird (die Karten des Sets mit Kennung, Vorderseite, Rückseite und Notizen, dazu Ausgangssprache, Zielsprache und Niveau, weder Profil noch Lernfortschritt, außerdem unter anderem IP-Adresse und API-Schlüssel), mit dem Link "Datenschutzerklärung" (#3812) | `ai-check/datenschutz-hinweis.png` | `ai-check/datenschutz-hinweis.mobile.png` | #3812 |
 | KI-Prüfung - Schritt "Vorschläge übernehmen": Tabelle mit aktuellem und vorgeschlagenem Wert je Kartenfeld, abhakbar, Zähler der manuellen Hinweise (AIV-07, #3060; Anbieter per page.route gemockt) | `ai-check/vorschlaege-uebernehmen.png` | `ai-check/vorschlaege-uebernehmen.mobile.png` | #3060 |
 | Lernen-Tab - Bereichsleiste über den fünf Bereichen, Deep-Link `?tab=learning&section=review`, Chip "Nach der Lektion" aktiv (#2961) | `learning-subnav/settings.png` | `learning-subnav/settings.mobile.png` | #2961 |
 | Lernen-Tab - fünf Bereiche "Grundlagen / In der Lektion / Vorlesen und Diktieren / Nach der Lektion / Motivation und Routine", Verteilte Wiederholung in der Wiederholungs-Karte (#2956) | `learning-clusters/settings.png` | `learning-clusters/settings.mobile.png` | #2956 |
@@ -124,40 +124,52 @@ Baseline zu committen.
 | Create-Lesson - Entwurfs-Hinweis "Entwurf gefunden" mit "Neu starten" und "Fortsetzen" über einem gespeicherten Autosave-Entwurf; jeder andere Creator-Shot wählt "Neu starten" (#3227) | `create-lesson/entwurf-hinweis.png` | `create-lesson/entwurf-hinweis.mobile.png` | #3227 |
 | Erklärung im Inline-Editor - Markdown-Feld mit eingefügter Vorlage und Zeichenzähler; der Knopf "Vorlage einfügen" erscheint nur bei leerem Feld (#2992) | `exercise-explanation/editor-feld.png` | `exercise-explanation/editor-feld.mobile.png` | v2.15.0+ |
 
-> Die PNGs werden on-demand erzeugt (`make capture-screenshots`) und auf einer
-> konsistenten Maschine geprueft — bis dahin tragen die Ordner eine `.gitkeep`.
-> Beim Hinzufuegen eines Features hier eine Zeile ergaenzen.
+> Die PNGs entstehen einmal pro Release im Workflow `feature-screenshots.yml`
+> und werden vor dem Commit geprüft. Ein PR mit neuem Feature ergänzt hier
+> seine Zeile mit dem Marker `<!-- shot-pending: rendered at the next release -->`
+> (ein neuer Ordner trägt bis dahin eine `.gitkeep`); ein PR, der nur das
+> Aussehen ändert, bringt keinen Screenshot mit.
 
-## Screenshots aktualisieren
+## Screenshots aktualisieren (zum Release)
+
+Vor dem Cut (`.claude/rules/release-workflow.md` Step 4c), auf develop:
 
 ```bash
-make capture-screenshots
+gh workflow run feature-screenshots.yml --ref develop -f update=all
+gh run download <run-id> --name feature-screenshots --dir e2e/visual/features
+git status e2e/visual/features
 ```
 
-Erzeugt/aktualisiert die PNGs (`--update-snapshots`). Danach **jedes** geaenderte
-PNG pruefen, dann `git add e2e/visual/features/` und committen. Generierung +
-Review laufen auf einer konsistenten Maschine — Font-Anti-Aliasing
-unterscheidet sich pro Maschine, daher NICHT im fluechtigen CI/Web-Container.
+Der Workflow rendert die PNGs im festgelegten Playwright-Container, in dem
+auch die Visual-Baselines entstehen (#2715): Font-Anti-Aliasing
+unterscheidet sich pro Maschine, darum werden sie in diesem einen Renderer
+erzeugt. `update=all` rendert jeden Shot neu, `update=changed` nur fehlende
+und abweichende. Das Artefakt enthält alle PNGs, auch unveränderte;
+`git status` nach dem Download zeigt, welche sich bewegt haben. Er committet
+nichts (#1532): **jedes** geänderte PNG prüfen, nur die gewollten per PR
+committen und die `shot-pending`-Marker der gerenderten Zeilen entfernen.
+Ohne `-f update` vergleicht er nur; der Vergleich schlägt fehl, solange eine
+Zeile mit `shot-pending` ihr PNG noch nicht hat. `make capture-screenshots`
+rendert dasselbe lokal, als Vorschau.
 
-## Screenshots pruefen (Visual Regression)
+## Screenshots prüfen (Visual Regression)
 
 ```bash
 make verify-screenshots
 ```
 
-**Niemals** `--update-snapshots` benutzen, um einen Diff zu uebertuenchen, der
-einen echten Bug zeigt — den Bug fixen; nur nach einer beabsichtigten visuellen
-Aenderung neu erzeugen.
+**Niemals** `--update-snapshots` benutzen, um einen Diff zu übertünchen, der
+einen echten Bug zeigt: den Bug fixen; nur nach einer beabsichtigten visuellen
+Änderung neu erzeugen.
 
 ### Katalog gegen Dateien (#3182)
 
 `make verify-docs` (Check `feature-shots`) vergleicht jede Tabellenzeile mit
 `e2e/visual/features/**.png`: eine genannte Datei, die fehlt, und eine Datei,
-die keine Zeile nennt, sind rot. Ein Motiv, dessen Aufnahme auf der
-Maintainer-Maschine noch aussteht, traegt in seiner Zeile
-`<!-- shot-pending: <Grund> -->`; der Marker gilt nur, solange mindestens eine
-Datei der Zeile fehlt (ein Marker auf einer vollstaendigen Zeile ist rot), und
-verschwindet mit den Dateien.
+die keine Zeile nennt, sind rot. Ein Motiv, dessen Aufnahme noch aussteht,
+trägt in seiner Zeile `<!-- shot-pending: <Grund> -->`; der Marker gilt nur,
+solange mindestens eine Datei der Zeile fehlt (ein Marker auf einer
+vollständigen Zeile ist rot), und verschwindet mit den Dateien.
 
 ## Manuell erfasste Features (nicht via Playwright erreichbar)
 

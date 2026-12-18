@@ -11,7 +11,7 @@
 import "@testing-library/jest-dom/vitest";
 import {fireEvent, render, screen} from "@testing-library/react";
 import {MemoryRouter, Route, Routes} from "react-router";
-import {describe, expect, it} from "vitest";
+import {describe, expect, it, vi, beforeEach, afterEach} from "vitest";
 
 import RunnerHeader from "./RunnerHeader";
 import {ERROR_REPLAY_POLICY, LESSON_POLICY, REVIEW_POLICY} from "./policies";
@@ -123,5 +123,178 @@ describe("RunnerHeader: the other two exits (slices 3 and 4)", () => {
     mount(<RunnerHeader policy={LESSON_POLICY} source={SOURCE} />);
     expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Review session");
     expect(screen.queryByTestId("lesson-back-btn")).toBeNull();
+  });
+
+  it("set-link with the set context renders the LessonHeader variant byte-identically (slice 4)", () => {
+    mount(
+      <RunnerHeader
+        policy={LESSON_POLICY}
+        source={{
+          ...SOURCE,
+          lessonHeader: {
+            lesson: {
+              id: "01-greetings",
+              title: "Greetings",
+              estimated_minutes: 10,
+              cards: [],
+              steps: [],
+            },
+            setTitle: "Français A1",
+            setTitlePending: false,
+            position: {index: 1, total: 3, previous: "00-intro.json", next: "02-numbers.json"},
+            prevHref: "/lesson/slug/fr-a1/00-intro.json",
+            nextHref: "/lesson/slug/fr-a1/02-numbers.json",
+            setHref: "/content/set/fr-a1",
+          },
+        }}
+      />,
+    );
+    // The lesson's own header: compact title, set link, position row.
+    expect(screen.getByTestId("lesson-header-title")).toHaveTextContent("Greetings");
+    expect(screen.getByTestId("lesson-header-set-link")).toHaveTextContent("Français A1");
+    expect(screen.getByTestId("lesson-header-set-link")).toHaveAttribute("href", "/content/set/fr-a1");
+    expect(screen.getByTestId("lesson-position")).toHaveTextContent("Lesson 1 of 3");
+    expect(screen.getByTestId("lesson-nav-previous")).toHaveAttribute("href", "/lesson/slug/fr-a1/00-intro.json");
+    expect(screen.getByTestId("lesson-nav-next")).toHaveAttribute("href", "/lesson/slug/fr-a1/02-numbers.json");
+    expect(screen.queryByTestId("lesson-back-btn")).toBeNull();
+  });
+});
+
+describe("RunnerHeader: compact header (#3173)", () => {
+  const LESSON_SOURCE: RunnerSource = {
+    ...SOURCE,
+    title: "Greetings",
+    position: {index: 6, total: 16},
+  };
+
+  function setViewport(width: number, screenHeight: number, vvHeight: number) {
+    const vv = {
+      height: vvHeight,
+      offsetTop: 0,
+      scale: 1,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    };
+    Object.defineProperty(window, "innerWidth", {
+      writable: true,
+      configurable: true,
+      value: width,
+    });
+    Object.defineProperty(window, "screen", {
+      writable: true,
+      configurable: true,
+      value: {height: screenHeight},
+    });
+    Object.defineProperty(window, "visualViewport", {
+      writable: true,
+      configurable: true,
+      value: vv,
+    });
+    window.dispatchEvent(new Event("resize"));
+    vv.dispatchEvent(new Event("resize"));
+  }
+
+  beforeEach(() => {
+    vi.restoreAllMocks();
+    // Default: wide desktop
+    setViewport(1024, 844, 844);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("renders the full header on a wide desktop viewport", () => {
+    mount(<RunnerHeader policy={LESSON_POLICY} source={LESSON_SOURCE} />);
+    expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Greetings");
+    expect(screen.queryByTestId("lesson-compact-header")).toBeNull();
+  });
+
+  it("renders the compact header on a narrow viewport", () => {
+    setViewport(390, 844, 844);
+    mount(<RunnerHeader policy={LESSON_POLICY} source={LESSON_SOURCE} />);
+    expect(screen.getByTestId("lesson-compact-header")).toBeInTheDocument();
+    expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Greetings");
+    expect(screen.getByTestId("lesson-compact-options-toggle")).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+  });
+
+  it("renders the compact header when the keyboard is open", () => {
+    setViewport(1024, 844, 400); // 400/844 = 0.47 < 0.6
+    mount(<RunnerHeader policy={LESSON_POLICY} source={LESSON_SOURCE} />);
+    expect(screen.getByTestId("lesson-compact-header")).toBeInTheDocument();
+    expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Greetings");
+  });
+
+  it("keeps the full header when the visual viewport shrinks only slightly", () => {
+    setViewport(1024, 844, 700); // 700/844 = 0.83 > 0.6
+    mount(<RunnerHeader policy={LESSON_POLICY} source={LESSON_SOURCE} />);
+    expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Greetings");
+    expect(screen.queryByTestId("lesson-compact-header")).toBeNull();
+  });
+
+  it("compact header renders no position line when source has no position", () => {
+    setViewport(390, 844, 844);
+    const sourceNoPosition = {...LESSON_SOURCE, position: null};
+    mount(<RunnerHeader policy={LESSON_POLICY} source={sourceNoPosition} />);
+    // Falls back to full header (no position → no compact line)
+    expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Greetings");
+    expect(screen.queryByTestId("lesson-compact-header")).toBeNull();
+  });
+
+  // #4098: the Options disclosure holds what left the line.
+  describe("the Options disclosure (#4098)", () => {
+    const extra = (source: RunnerSource) => <p data-testid="extra">{source.title}!</p>;
+
+    it("opens the title, the subtitle and the header extension", () => {
+      setViewport(390, 844, 844);
+      mount(<RunnerHeader policy={REVIEW_POLICY} source={SOURCE} headerExtra={extra} />);
+      const toggle = screen.getByTestId("review-compact-options-toggle");
+      expect(toggle).toHaveAttribute("aria-expanded", "false");
+      expect(screen.getByTestId("review-subtitle")).not.toBeVisible();
+      expect(screen.getByTestId("extra")).not.toBeVisible();
+      fireEvent.click(toggle);
+      expect(toggle).toHaveAttribute("aria-expanded", "true");
+      expect(screen.getByTestId("review-compact-title")).toBeVisible();
+      expect(screen.getByTestId("review-compact-title")).toHaveTextContent("Review session");
+      expect(screen.getByTestId("review-subtitle")).toBeVisible();
+      expect(screen.getByTestId("review-subtitle")).toHaveTextContent("Reviewing 3 elements");
+      expect(screen.getByTestId("extra")).toBeVisible();
+    });
+
+    it("keeps the title as the page heading and reads it once", () => {
+      setViewport(390, 844, 844);
+      mount(<RunnerHeader policy={REVIEW_POLICY} source={SOURCE} headerExtra={extra} />);
+      expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Review session");
+      expect(screen.getByTestId("review-compact-title")).toHaveAttribute("aria-hidden", "true");
+    });
+
+    it("repeats no position: no lesson label and no step in the line", () => {
+      setViewport(390, 844, 844);
+      mount(<RunnerHeader policy={REVIEW_POLICY} source={SOURCE} />);
+      expect(screen.queryByTestId("review-compact-position-label")).toBeNull();
+      expect(screen.queryByTestId("review-compact-step-label")).toBeNull();
+      expect(screen.queryByText(/Lesson \d+ of/)).toBeNull();
+      expect(screen.queryByText(/Step \d+ of/)).toBeNull();
+    });
+
+    it("keeps the back button on the line, outside the disclosure", () => {
+      setViewport(390, 844, 844);
+      mount(<RunnerHeader policy={REVIEW_POLICY} source={SOURCE} />);
+      const back = screen.getByTestId("review-back-btn");
+      expect(back).toBeVisible();
+      expect(screen.getByTestId("review-compact-options-body")).not.toContainElement(back);
+      fireEvent.click(back);
+      expect(screen.getByTestId("dashboard-stub")).toBeInTheDocument();
+    });
+
+    it("edge: no subtitle element when the source carries none", () => {
+      setViewport(390, 844, 844);
+      mount(<RunnerHeader policy={REVIEW_POLICY} source={{...SOURCE, subtitle: undefined}} />);
+      expect(screen.queryByTestId("review-subtitle")).toBeNull();
+    });
   });
 });

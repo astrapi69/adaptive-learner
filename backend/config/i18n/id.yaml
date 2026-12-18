@@ -301,7 +301,16 @@ dashboard:
   card_recent_sessions: Sesi terbaru
   card_spaced: Latihan berjarak
   card_review_queue: Saatnya ditinjau
+  card_daily_plan: Rencana harian
   card_focus_areas: Area fokus
+  daily_plan:
+    budget: "{spent} dari {budget} menit terpakai"
+    today: Hari ini
+    overflow: Tidak muat hari ini
+    overflow_help: Dipindahkan ke besok. Anggaran diatur ulang setiap hari.
+    empty: Belum ada rencana untuk hari ini.
+    minutes: "{n} mnt"
+    start: "Mulai unit hari ini"
   card_paused_lessons: Lanjutkan belajar
   review_queue:
     loading: "Memuat…"
@@ -892,8 +901,16 @@ settings:
   xp_notifications_help: Animasi mengambang ‘+50 XP’ saat Anda mendapatkan XP.
   badge_notifications: Tampilkan notifikasi lencana
   badge_notifications_help: Toast saat lencana baru diperoleh.
-  daily_session_goal: Sasaran sesi harian
-  daily_session_goal_help: Sesi per hari ditampilkan sebagai petunjuk kemajuan.
+  daily_goal_minutes: Tujuan belajar harian
+  daily_goal_minutes_help: Menit per hari. Lingkaran menunjukkan kemajuan hari ini.
+  daily_plan_enabled: "Rencana harian di dasbor"
+  daily_plan_enabled_help: "Menyusun pelajaran dan ulasan ke dalam tujuan belajar harian Anda. Jika dimatikan, Anda bebas memilih apa yang dipelajari."
+  daily_plan_new_share: "Materi baru dalam rencana"
+  daily_plan_new_share_help: "Seberapa banyak tujuan harian Anda untuk pelajaran baru; sisanya untuk ulasan. Waktu yang tidak dipakai satu bagian diberikan ke bagian lain."
+  daily_plan_new_share_auto: "Otomatis: item terpendek lebih dulu"
+  daily_plan_new_share_option: "{n}% materi baru"
+  minutes: "{n} menit"
+  daily_goal_progress: "Progres tujuan harian: {n} dari {m} menit"
   reset_progress: Atur ulang kemajuan
   reset_progress_help: Hapus XP, lencana, dan rentetan secara permanen. Tidak dapat dibatalkan.
   reset_confirm_first: Klik lagi untuk mengonfirmasi
@@ -2114,6 +2131,7 @@ lesson:
   nav:
     aria_label: "Navigasi langkah"
   action:
+
     prev: "Sebelumnya"
     finish: "Selesaikan pelajaran"
     pause: "Jeda pelajaran"
@@ -2399,7 +2417,6 @@ lesson:
       your_answer: "Jawaban Anda"
       no_answer: "(tidak ada)"
       weak_areas: "Area lemah"
-    mark_complete: "Tandai sebagai selesai"
     mark_complete_needs_profile: "Buat profil belajar untuk menyimpan kemajuanmu"
     mark_complete_failed: "Gagal menyimpan penyelesaian"
     next_lesson: "Pelajaran berikutnya"

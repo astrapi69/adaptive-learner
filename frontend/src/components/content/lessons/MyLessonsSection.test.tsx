@@ -120,6 +120,71 @@ describe("MyLessonsSection create entry (#3007)", () => {
   });
 });
 
+describe("MyLessonsSection origin badges (#3933)", () => {
+  it("shows no badge for an analysis-origin lesson", () => {
+    renderSection();
+    expect(screen.queryByTestId("my-lesson-my-lesson-1-badge")).toBeNull();
+  });
+
+  it("shows 'Your lesson' badge for a self-authored lesson", () => {
+    renderSection();
+    // Re-render with authored origin
+    render(
+      <MyLessonsSection
+        userSets={[entry({ domain: "authored" })]}
+        communitySharingEnabled={false}
+        onOpen={vi.fn()}
+        onEdit={vi.fn()}
+        onExportJson={vi.fn()}
+        onExportSet={vi.fn()}
+        onShare={vi.fn()}
+        onDelete={vi.fn()}
+        onPlayLessonFile={vi.fn()}
+        onEditLessonFile={vi.fn()}
+        onRequestDeleteLesson={vi.fn()}
+        onRequestBulkDeleteLesson={vi.fn()}
+        onCreateLesson={vi.fn()}
+        selectMode={false}
+        selectedCount={0}
+        isSelected={() => false}
+        onToggleSelectMode={vi.fn()}
+        onToggleSelect={vi.fn()}
+        onOpenCombine={vi.fn()}
+      />, { wrapper: DexieFeatureWrapper });
+    const badge = screen.getByTestId("my-lesson-my-lesson-1-badge");
+    expect(badge).toBeInTheDocument();
+    expect(badge).toHaveTextContent("Your lesson");
+  });
+
+  it("shows 'Your edit' badge for an imported (forked) lesson", () => {
+    render(
+      <MyLessonsSection
+        userSets={[entry({ domain: "imported" })]}
+        communitySharingEnabled={false}
+        onOpen={vi.fn()}
+        onEdit={vi.fn()}
+        onExportJson={vi.fn()}
+        onExportSet={vi.fn()}
+        onShare={vi.fn()}
+        onDelete={vi.fn()}
+        onPlayLessonFile={vi.fn()}
+        onEditLessonFile={vi.fn()}
+        onRequestDeleteLesson={vi.fn()}
+        onRequestBulkDeleteLesson={vi.fn()}
+        onCreateLesson={vi.fn()}
+        selectMode={false}
+        selectedCount={0}
+        isSelected={() => false}
+        onToggleSelectMode={vi.fn()}
+        onToggleSelect={vi.fn()}
+        onOpenCombine={vi.fn()}
+      />, { wrapper: DexieFeatureWrapper });
+    const badge = screen.getByTestId("my-lesson-my-lesson-1-badge");
+    expect(badge).toBeInTheDocument();
+    expect(badge).toHaveTextContent("Your edit");
+  });
+});
+
 describe("MyLessonsSection AI check (AIV-07, #3060)", () => {
   function renderWithAiCheck(over: {
     onAiCheck?: (e: ReturnType<typeof entry>) => void;

@@ -14,17 +14,24 @@
  * deterministically (e.g. the bundled set has no matching exercise), and the
  * test is skipped rather than committing a meaningless baseline.
  *
- * Generating / updating the baselines (maintainer, on a consistent machine —
- * font anti-aliasing differs between machines, so NOT in an ephemeral
- * CI/web container):
- *   1. ``make capture-screenshots``  (builds the dexie frontend, then
- *      ``--update-snapshots``)
- *   2. REVIEW every PNG under ``e2e/visual/features/`` before committing.
- *      NEVER ``--update-snapshots`` to silence a diff that reveals a real bug —
- *      fix the bug.
+ * Generating / updating the baselines: font anti-aliasing differs between
+ * machines, so the committed PNGs come from ONE renderer, the pinned
+ * Playwright container of ``.github/workflows/feature-screenshots.yml``
+ * (the visual baselines' environment, #2715), once per release before the
+ * cut (``.claude/rules/release-workflow.md`` Step 4c):
+ *   1. ``gh workflow run feature-screenshots.yml --ref develop -f update=all``
+ *      (builds the dexie frontend, then ``--update-snapshots=all``;
+ *      ``update=changed`` renders only the missing and changed shots)
+ *   2. Download the ``feature-screenshots`` artifact and REVIEW every PNG
+ *      before committing. NEVER ``--update-snapshots`` to silence a diff
+ *      that reveals a real bug: fix the bug.
+ * A PR that adds a shot adds its ``FEATURES`` entry and its catalogue row
+ * with a ``shot-pending`` marker; the release render brings the PNGs.
+ * ``make capture-screenshots`` does the same locally, as a preview.
  *
  * Verifying:
- *   ``make verify-screenshots``  (pixel-compares against the committed PNGs)
+ *   the same workflow without ``-f update``, or locally
+ *   ``make verify-screenshots`` (pixel-compares against the committed PNGs)
  *
  * Some product features are NOT web-reachable by Playwright and are captured
  * manually (documented in ``e2e/visual/features/README.md``): the desktop
@@ -44,7 +51,6 @@ import {
     createOwnLesson,
     freezeClock,
     OWN_LESSON_TITLE,
-    pinRandomness,
     pinRandomStreams,
     openFirstBundledLesson,
     seedLearner,
@@ -286,6 +292,46 @@ const FIXTURE_FILES: Record<string, string> = {
 };
 
 /**
+ * Answer every request to the official content repo and to
+ * raw.githubusercontent.com with an empty, fixed response: no recommended
+ * repos, no book domains, an empty set index, 404 for anything else. A shot
+ * then never depends on the live registry, and nothing loads late into a
+ * page the shot has already scrolled (#4106: the live recommended list,
+ * nine rows above the Data tab's backup cluster, pushed the deep-linked
+ * cluster out of the viewport after its scroll had settled).
+ *
+ * Register a fixture repo's own route AFTER this one: Playwright runs the
+ * most recently registered matching route first. Both routes are registered
+ * in the synchronous part of the call (``page.route`` adds its handler
+ * before its first ``await``), so a caller that does not await this, like
+ * ``mockUpdatableRepo``, still registers its own route after them.
+ *
+ * @example
+ * await routeEmptyOfficialContent(page);
+ * await page.goto("/settings?tab=data&section=backup");
+ */
+async function routeEmptyOfficialContent(page: Page): Promise<void> {
+    const emptyIndex = 'schema_version: "1.13"\nsets: []\n';
+    const emptyOfficial = (route: Route) => {
+        const url = route.request().url();
+        if (url.endsWith("/recommended-repos.json")) {
+            return route.fulfill({status: 200, body: '{"repos":[]}'});
+        }
+        if (url.endsWith("/books.yaml")) {
+            return route.fulfill({status: 200, body: "domains: {}\n"});
+        }
+        if (url.endsWith("/manifest.yaml")) {
+            return route.fulfill({status: 200, body: emptyIndex});
+        }
+        return route.fulfill({status: 404, body: ""});
+    };
+    await Promise.all([
+        page.route("**/raw.githubusercontent.com/**", emptyOfficial),
+        page.route("**/adaptive-learner-content/**", emptyOfficial),
+    ]);
+}
+
+/**
  * Serve ONE fixture lesson as a complete content repo through page.route,
  * exactly as ``e2e/dexie/exercise-explanation.spec.ts`` does, and silence
  * the official repo index so the content hub shows only the fixture set.
@@ -310,22 +356,7 @@ async function mockLessonRepo(page: Page, fixture: FixtureRepo): Promise<void> {
         "",
     ].join("\n");
     const setManifest = `metadata:\n  lessons:\n    - "${fixture.lessonFile}"\n`;
-    const emptyIndex = 'schema_version: "1.13"\nsets: []\n';
-    const emptyOfficial = (route: Route) => {
-        const url = route.request().url();
-        if (url.endsWith("/recommended-repos.json")) {
-            return route.fulfill({status: 200, body: '{"repos":[]}'});
-        }
-        if (url.endsWith("/books.yaml")) {
-            return route.fulfill({status: 200, body: "domains: {}\n"});
-        }
-        if (url.endsWith("/manifest.yaml")) {
-            return route.fulfill({status: 200, body: emptyIndex});
-        }
-        return route.fulfill({status: 404, body: ""});
-    };
-    await page.route("**/raw.githubusercontent.com/**", emptyOfficial);
-    await page.route("**/adaptive-learner-content/**", emptyOfficial);
+    await routeEmptyOfficialContent(page);
     await page.route(
         `**/raw.githubusercontent.com/${fixture.repo}/main/**`,
         (route) => {
@@ -1007,13 +1038,18 @@ async function gotoViewportDiagnostic(page: Page): Promise<boolean> {
     return true;
 }
 
+/** Open the Data tab on the Dexie-mode sync notice. The shot's ``pinTo``
+ *  scrolls to the notice: ``settleForScreenshot`` puts the scroller back
+ *  at the top, so a scroll in this setup would not survive it. The
+ *  official content is routed empty, as in ``gotoDataSubNav``, so the
+ *  live catalogue neither moves the notice nor shows its counts. */
 async function gotoSyncDesktopOnlyNotice(page: Page): Promise<boolean> {
     await seedLearner(page);
+    await routeEmptyOfficialContent(page);
     await page.goto("/settings?tab=data");
     await expect(page.getByTestId("settings")).toBeVisible({timeout: 20_000});
     const notice = page.getByTestId("settings-sync-not-available");
     if (!(await notice.count())) return false;
-    await notice.scrollIntoViewIfNeeded();
     await expect(notice).toBeVisible({timeout: 10_000});
     return true;
 }
@@ -1228,9 +1264,12 @@ async function gotoLearningSubNav(page: Page): Promise<boolean> {
     return true;
 }
 
-/** Open Settings → Data via the section deep link, backup area in view (#3122). */
+/** Open Settings → Data via the section deep link, backup area in view
+ *  (#3122). The official content is routed empty first: the sources cluster
+ *  above the backup cluster must not grow after the deep link has scrolled. */
 async function gotoDataSubNav(page: Page): Promise<boolean> {
     await seedLearner(page);
+    await routeEmptyOfficialContent(page);
     await page.goto("/settings?tab=data&section=backup");
     await expect(page.getByTestId("settings")).toBeVisible({timeout: 20_000});
     const chip = page.getByTestId("settings-subnav-backup");
@@ -1335,6 +1374,26 @@ function settledSetRunner(open: (page: Page) => Promise<boolean>) {
     return async (page: Page): Promise<boolean> => {
         if (!(await open(page))) return false;
         await page.waitForTimeout(400);
+        return true;
+    };
+}
+
+/**
+ * #4098 - on a phone the runner header is the compact one, whose Options
+ * panel holds the title, the subtitle and the header extension. Open it
+ * when it is there, so a shot that is about the header (the adaptive
+ * transparency block) still shows it at 375 px, and shows the open panel
+ * with it. A no-op on desktop, where the full header renders.
+ */
+function withCompactOptionsOpen(open: (page: Page) => Promise<boolean>, testIdPrefix: string) {
+    return async (page: Page): Promise<boolean> => {
+        if (!(await open(page))) return false;
+        const toggle = page.getByTestId(`${testIdPrefix}-compact-options-toggle`);
+        if (await toggle.isVisible()) {
+            await toggle.click();
+            await expect(toggle).toHaveAttribute("aria-expanded", "true");
+            await page.waitForTimeout(200);
+        }
         return true;
     };
 }
@@ -1506,7 +1565,7 @@ async function mockAnthropicReview(page: Page): Promise<void> {
  *  "Check with AI" button (AIV-07, #3060). Key-less, so the button renders
  *  disabled with its reason, exactly the #335 shape worth pinning. */
 async function gotoOwnSetAiCheckButton(page: Page): Promise<boolean> {
-    await pinRandomness(page);
+    await pinRandomStreams(page);
     await seedLearner(page);
     await createOwnLesson(page, OWN_LESSON_TITLE);
     await page.getByTestId("content-tab-import").click();
@@ -1541,7 +1600,7 @@ async function openOwnSetAiCheckConfirm(page: Page): Promise<void> {
  *  progress, and among other things IP address and key) and links the
  *  privacy policy. The run is not started. */
 async function gotoAiCheckPrivacyNote(page: Page): Promise<boolean> {
-    await pinRandomness(page);
+    await pinRandomStreams(page);
     await seedLearner(page);
     await openOwnSetAiCheckConfirm(page);
     await expect(page.getByTestId("ai-validation-privacy-link")).toBeVisible();
@@ -1549,7 +1608,7 @@ async function gotoAiCheckPrivacyNote(page: Page): Promise<boolean> {
 }
 
 async function gotoAiFixReview(page: Page): Promise<boolean> {
-    await pinRandomness(page);
+    await pinRandomStreams(page);
     await seedLearner(page);
     await mockAnthropicReview(page);
     await openOwnSetAiCheckConfirm(page);
@@ -1593,22 +1652,7 @@ function mockUpdatableRepo(page: Page): {bump: () => void} {
             "",
         ].join("\n");
     const setManifest = () => `metadata:\n  lessons:\n    - "${state.file}"\n`;
-    const emptyIndex = 'schema_version: "1.13"\nsets: []\n';
-    const emptyOfficial = (route: Route) => {
-        const url = route.request().url();
-        if (url.endsWith("/recommended-repos.json")) {
-            return route.fulfill({status: 200, body: '{"repos":[]}'});
-        }
-        if (url.endsWith("/books.yaml")) {
-            return route.fulfill({status: 200, body: "domains: {}\n"});
-        }
-        if (url.endsWith("/manifest.yaml")) {
-            return route.fulfill({status: 200, body: emptyIndex});
-        }
-        return route.fulfill({status: 404, body: ""});
-    };
-    void page.route("**/raw.githubusercontent.com/**", emptyOfficial);
-    void page.route("**/adaptive-learner-content/**", emptyOfficial);
+    void routeEmptyOfficialContent(page);
     void page.route(`**/raw.githubusercontent.com/${UPDATE_REPO}/main/**`, (route) => {
         const url = route.request().url();
         if (url.endsWith("/main/manifest.yaml")) {
@@ -2029,12 +2073,14 @@ const FEATURES: FeatureShot[] = [
             } catch {
                 return false;
             }
-            // #root is the app's scroll container (html/body are locked), so
-            // a fullPage shot cannot reach below the fold — bring the
-            // long-title row into the visible fold instead.
-            await longRow.scrollIntoViewIfNeeded();
             return true;
         },
+        // #root is the app's scroll container (html/body are locked), so a
+        // fullPage shot cannot reach below the fold. The pin brings the
+        // long-title row into the fold after settleForScreenshot, which
+        // scrolls back to the top and so undid the scroll this setup did.
+        pinTo: "content-list-set-pt-br-a1-from-de",
+        pinBelowHeader: true,
     },
     {path: "content-hub/import", setup: (p) => gotoContentTab(p, "import")},
     {path: "progress-hub/uebersicht", setup: (p) => gotoProgressTab(p, "overview")},
@@ -2044,8 +2090,15 @@ const FEATURES: FeatureShot[] = [
     // --- Matching animation / resolution --------------------------------
     // ``landscape: true`` (#1410): the exercise mask incl. the sticky
     // Prüfen/Weiter footer gets an iPhone-landscape baseline on top of the
-    // portrait one.
-    {path: "matching-animation/matching-pairing", setup: gotoLessonMatching, landscape: true, pinTo: "matching-exercise"},
+    // portrait one. ``pinBelow`` keeps the prompt out from under the sticky
+    // progress row, which covers it on the 375-px-high landscape viewport.
+    {
+        path: "matching-animation/matching-pairing",
+        setup: gotoLessonMatching,
+        landscape: true,
+        pinTo: "matching-exercise",
+        pinBelow: "lesson-progress-options-row",
+    },
     {path: "matching-animation/matching-resolved", setup: gotoLessonMatchingResolved, pinTo: "matching-exercise"},
     // #3174: a word wider than the tile hyphenates / wraps INSIDE the tile
     // (fixture lesson; the bundled set has no long matching word).
@@ -2151,7 +2204,12 @@ const FEATURES: FeatureShot[] = [
     {path: "error-report/vollvorschau", setup: gotoErrorReportFullPreview},
 
     // --- Sync (Dexie-mode desktop-only notice, #335 / #1480) ------------
-    {path: "sync/desktop-only-hinweis", setup: gotoSyncDesktopOnlyNotice},
+    {
+        path: "sync/desktop-only-hinweis",
+        setup: gotoSyncDesktopOnlyNotice,
+        pinTo: "settings-sync-not-available",
+        pinBelowStuck: "settings-subnav",
+    },
 
     // --- Create-Lesson book-text file upload (#1927) --------------------
     {
@@ -2254,7 +2312,7 @@ const FEATURES: FeatureShot[] = [
     },
     {
         path: "adaptive-lesson/transparenz",
-        setup: settledSetRunner(gotoAdaptiveExercise),
+        setup: withCompactOptionsOpen(settledSetRunner(gotoAdaptiveExercise), "adaptive-lesson"),
         pinTo: "adaptive-lesson-page",
     },
     {path: "error-replay/zusammenfassung", setup: gotoErrorReplaySummary, pinTo: "error-replay-summary"},
@@ -2287,7 +2345,6 @@ for (const feature of FEATURES) {
             // settle fonts + kill animations.
             await freezeClock(page);
             await pinRandomStreams(page);
-            await pinRandomness(page);
             await setTheme(page, DEFAULT_THEME);
             const ready = await feature.setup(page);
             test.skip(!ready, `Could not reach ${feature.path} deterministically`);

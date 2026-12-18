@@ -322,6 +322,13 @@ Strategie:
   geräuschlos die Originalübung ab. Du bekommst nie einen
   kaputten oder leeren Schritt.
 
+Jeder Schritt einer Wiederholung kommt aus einer deiner Lektionen.
+Hat diese Lektion vor der Aufgabe einen Theorieteil, zeigt der
+Schritt **„Theorie nochmal lesen"**: Der Knopf öffnet die Theorie
+dieser Lektion samt ihrem Titel in einem Fenster. Schließt du es,
+bist du wieder am selben Schritt, deine Eingabe und dein
+Fortschritt bleiben erhalten.
+
 Wenn du eine Wiederholungssitzung abschließt, läuft
 dieselbe Bewertungs- + Sterne- + Element-Verfolgungs-
 Maschinerie. Meistere 50 Elemente durch Wiederholungen und

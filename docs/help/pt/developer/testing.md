@@ -240,23 +240,26 @@ Mais alguns gates de PR vivem em workflows próprios:
   superfície muito visível para o utilizador) sem tocar no spec,
   o gate falha (`make check-testid-refs`); label de escape
   `testid-refs-unaffected`.
-- `docker-build-smoke.yml` - smoke só de build das imagens
-  Compose de produção (o caminho do launcher / install.sh),
-  filtrado por caminhos nos PRs, além de em `release/**`,
-  semanalmente e por dispatch; localmente
-  `make docker-build-smoke`.
-- `dexie-smoke.yml` - o gate E2E do modo Dexie: em cada pull request
-  que lhe diga respeito (`scripts/dexie_smoke_affected.py` decide; o
-  job `Dexie smoke (required)` reporta sempre), além de diariamente,
-  em `release/**` e por dispatch; localmente `make test-dexie-smoke`.
-- `backup-e2e.yml` - corre nos PRs que tocam um caminho de cópias de
-  segurança (por exemplo `frontend/src/storage/backup/`, as stores do
-  Dexie ou os serviços de cópia de segurança do backend; a lista está
-  no workflow) e executa cada `e2e/dexie/backup-*.spec.ts`, incluindo
-  a ida e volta por todas as tabelas da cópia de segurança.
 
 **Turno noturno / release (não nos PRs):**
 
+- `docker-build-smoke.yml` - smoke só de build das imagens
+  Compose de produção (o caminho do launcher / install.sh), em
+  `release/**`, semanalmente e por dispatch, não nos PRs (#4048);
+  localmente `make docker-build-smoke`.
+- `dexie-smoke.yml` - o gate E2E do modo Dexie: diariamente, em
+  `release/**`, por dispatch e dentro de `make release-test`, não nos
+  PRs (#4048). Uma alteração que toca no que ele mede recebe, antes do
+  merge, uma execução lançada por dispatch no seu branch (`gh workflow
+  run dexie-smoke.yml --ref <branch>`);
+  `scripts/dexie_smoke_affected.py --base origin/develop` diz se lhe
+  diz respeito. Localmente `make test-dexie-smoke`.
+- `backup-e2e.yml` - só por dispatch (#4048); executa cada
+  `e2e/dexie/backup-*.spec.ts`, incluindo a ida e volta por todas as
+  tabelas da cópia de segurança. As mesmas specs também correm no
+  smoke Dexie noturno e no de release. Numa alteração que toca num
+  caminho de cópias de segurança, lança-o no branch do PR (`gh
+  workflow run backup-e2e.yml --ref <branch>`).
 - `coverage.yml` - relatório de cobertura (diário + dispatch)
 - `security-scan.yml` - pip-audit / bun audit / bandit (semanal +
   em `release/**` + dispatch; apenas aviso)

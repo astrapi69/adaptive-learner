@@ -56,6 +56,7 @@ artefacts, και πύλες byte-ισοτιμίας αποδεικνύουν ό
   αναγνώσιμο JSON Schema (Draft 2020-12). Αναφέρσου σε αυτό από ένα
   `.json` μαθήματος μέσω ενός κλειδιού `"$schema"` κορυφαίου
   επιπέδου, για αυτόματη συμπλήρωση IDE και inline επικύρωση.
+  Δημόσια διεύθυνση (για ένα AI που δεν μπορεί να διαβάσει αυτό το αποθετήριο): <https://raw.githubusercontent.com/astrapi69/adaptive-learner-content-template/main/schema/lesson.schema.json>
 - `schema/quality-rules.json`: τα κοινά ελάχιστα ποιότητας (π.χ.
   αριθμός ασκήσεων, αριθμός αποδεκτών απαντήσεων free-text), ως
   καθρέφτης του engine. Ο client-side validator περιεχομένου διαβάζει
@@ -233,7 +234,7 @@ front/back, Markdown `notes`, `tags` για το SRS) και μια λίστα �
 άσκησης, κάθε λειτουργία cloze, με παραδείγματα JSON που επικυρώνονται
 από τη σουίτα δοκιμών του engine - βρίσκεται στην **αναφορά του engine**:
 
-- [learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md)
+- [learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md) <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
   - η κανονική αναφορά μορφής μαθήματος για συντάκτες και τρίτους
   validators (χωρίς ανάγκη checkout της εφαρμογής)
 - το μηχανικά αναγνώσιμο σχήμα που ομαδοποιείται με κάθε release του
@@ -313,7 +314,7 @@ v1.4-preview / `picture_choice`). Νέοι τύποι προστίθενται �
 ένα μάθημα που τους χρησιμοποιεί τους δηλώνει στο `requires_extensions`,
 και το payload επικυρώνεται από την εγγεγραμμένη επέκταση, ποτέ από το
 βασικό σχήμα. Ο μηχανισμός περιγράφεται στην αναφορά του engine
-[learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md).
+[learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md). <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
 Η εφαρμογή έχει υιοθετήσει πέντε τύπους επέκτασης
 (`SUPPORTED_EXT_EXERCISE_TYPES` στον `ExerciseDispatcher`· μια πύλη
 ισοτιμίας κρατά dispatcher και load guard συγχρονισμένους, ώστε
@@ -344,7 +345,7 @@ JSON μαθήματος και ορίζουν το `requires_extensions` (με �
 
 Κάθε μπλοκ είναι το αντικείμενο άσκησης όπως εμφανίζεται σε ένα `.json`
 μαθήματος· τα δεδομένα ανά τύπο βρίσκονται κάτω από το `ext_payload`. Η
-κανονική αναφορά πεδίων είναι το `docs/extensions.md` του engine.
+κανονική αναφορά πεδίων είναι το `docs/extensions.md` του engine. <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
 
 ```json
 {
@@ -525,7 +526,7 @@ JSON μαθήματος και ορίζουν το `requires_extensions` (με �
 αναφορική ακεραιότητα `card_ids`, μη επικάλυψη accept/distractor στο
 multiselect, ακριβώς-μία-σωστή στο picture-choice) - βρίσκεται στην
 αναφορά του engine:
-[learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md).
+[learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md). <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
 Κάθε παράδειγμα JSON εκεί εξάγεται και επικυρώνεται από τη σουίτα
 δοκιμών του engine, οπότε η αναφορά δεν μπορεί να σαπίσει. Οι συμβάσεις
 δημιουργίας ειδικές για την εφαρμογή παρακάτω παραμένουν εδώ.
@@ -926,7 +927,7 @@ desktop και 100x100 px στο κινητό (`object-fit: contain`). Πηγα�
    κοινοποίηση - ο έλεγχος βασισμένος σε κανόνες είναι η πύλη.
 2. **Στο CI του repo περιεχομένου.** Ένα Pull Request στο
    `astrapi69/adaptive-learner-content` εκτελεί το δικό του
-   `scripts/validate_content.py` (δομή έναντι του vendored,
+   `scripts/validate_content.py` (δομή έναντι του vendored, <!-- doc-ref-exempt: a path in the content repositories -->
    engine-καρφιτσωμένου καθρέφτη σχήματος + ελάχιστα ποιότητας) συν μια
    πύλη συμμόρφωσης engine (το `validate()` του `learn-content-engine`
    πάνω σε κάθε μάθημα), ώστε ένα χειροκίνητο PR να μην μπορεί να

@@ -14,8 +14,10 @@ import {afterEach, describe, expect, it, vi} from "vitest";
 import {
     RANDOM_PIN_GLOBAL,
     isRandomPin,
+    PINNED_VERSION,
     missionSeedIdentity,
     mountShuffleSeed,
+    pinnedAppVersion,
     pinnedRandom,
     type RandomPin,
 } from "./pinned-random";
@@ -262,5 +264,25 @@ describe("missionSeedIdentity (#3824)", () => {
     it("falls back to the user id for a malformed pin", () => {
         setPin({streamSeed: 1.5, mountSalt: 0});
         expect(missionSeedIdentity("user-a")).toBe("user-a");
+    });
+});
+
+describe("pinnedAppVersion (#3896)", () => {
+    it("passes the build's version through without a pin", () => {
+        expect(pinnedAppVersion("2.19.0")).toBe("2.19.0");
+    });
+
+    it.each([
+        {name: "the build's version", version: "2.19.0"},
+        {name: "another version", version: "3.0.0"},
+        {name: "the version it already pins", version: PINNED_VERSION},
+    ])("is the pinned version under a pin, whatever $name", ({version}) => {
+        setPin(PIN);
+        expect(pinnedAppVersion(version)).toBe(PINNED_VERSION);
+    });
+
+    it("passes the build's version through for a malformed pin", () => {
+        setPin({streamSeed: 1.5, mountSalt: 0});
+        expect(pinnedAppVersion("2.19.0")).toBe("2.19.0");
     });
 });

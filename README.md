@@ -1,6 +1,6 @@
 # Adaptive Learner
 
-[![Version](https://img.shields.io/badge/version-v2.18.0-blue)](https://github.com/astrapi69/adaptive-learner/releases/latest)
+[![Version](https://img.shields.io/badge/version-v2.19.0-blue)](https://github.com/astrapi69/adaptive-learner/releases/latest)
 [![CI (develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml?query=branch%3Adevelop)
 [![Night shift](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml/badge.svg)](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml)
 [![Image](https://img.shields.io/github/v/release/astrapi69/adaptive-learner?label=image)](https://github.com/astrapi69/adaptive-learner/pkgs/container/adaptive-learner)
@@ -135,6 +135,14 @@ Want to create your own lessons? See the
 [Content-Repo Guide](docs/reference/CONTENT-REPO-GUIDE.md) — what a content repo
 is, the directory layout, local validation, trust levels, and the
 ready-made [starter kit](https://github.com/astrapi69/adaptive-learner-content-test).
+
+### Write lessons with an AI
+
+A chat AI can draft a lesson, but it must be able to read the format.
+The help page
+[Create lessons with an AI](https://astrapi69.github.io/adaptive-learner/docs/en/content-creation/ai-authoring/)
+lists the public links to hand over (format guide, JSON Schema, an example
+lesson), a copyable prompt, and how to check the result.
 
 ## Install
 
@@ -341,9 +349,9 @@ walking every nav-reachable route against the GH-Pages build.
   (under 10K, single-line state pointer).
 - [`docs/configuration.md`](docs/configuration.md) — the
   three-layer config chain.
-- [`docs/ROADMAP.md`](docs/ROADMAP.md) — phase history + next.
-- [`docs/backlog.md`](docs/backlog.md) — daily-planning view
-  (P0–P5 tiers + blocked items).
+- [`STATUS.md`](STATUS.md) — where the project stands: what is
+  being worked on, what waits for whom, the plan. Start here.
+- [`BOARD.md`](BOARD.md) — every open issue, by priority.
 - [`docs/adaptive-learner-project-reference.md`](docs/adaptive-learner-project-reference.md)
   — original plan + shipped architecture.
 
@@ -352,24 +360,28 @@ the in-repo files above are for contributors.
 
 ## Status
 
-Active development. The current release is **v2.18.0**, a correction on
-v2.17.0: the legal notice and the privacy policy name the right contact
-address. v2.17.0 is a **privacy release**: the privacy policy was rewritten in all eight help languages and
-describes when and where data leaves your device, the documentation site
-loads nothing from servers other than GitHub Pages, and an error report
-includes the environment info and the action history only when you tick
-them. The end of a lesson now leads to **fixing it**: when a run had
-mistakes, the compact summary offers Fix mistakes, and the detailed
-evaluation marks each mistake Corrected or Still open. In exam mode, a set
-that brings its own evaluation rules is graded by them. **Backups** now also
-carry connected repositories, redeemed invites and AI content-check reports,
-and importing another learner's backup merges its progress into the active
-profile. Restore a backup made with v2.17.0 only in v2.17.0 or newer. Full
-notes: [`changelog/releases/v2.17.1.md`](changelog/releases/v2.17.1.md) and
-[`changelog/releases/v2.17.0.md`](changelog/releases/v2.17.0.md).
+Active development. Where the project stands right now, what is being
+worked on, what waits for whom and the plan, is in [`STATUS.md`](STATUS.md);
+every open issue is on [`BOARD.md`](BOARD.md).
+
+The current release is **v2.19.0**. Restoring a backup can now **reset the
+device to it**: "Merge" stays the choice you get without doing anything and
+deletes nothing; "Reset to the backup" brings your progress, your own
+lessons and your downloaded sets to the backup's state, after a
+confirmation that offers a backup of the current state first. **Review**
+no longer gets stuck on elements it cannot serve: elements a set update
+removed, and cards recorded before their content had a permanent id, are
+retired or moved onto the permanent id, and the dashboard, the header badge
+and the reminder stop counting them. A shared set gets a **short link**,
+`/content/set/<id>`, when the recipient's app can open it. Restore a backup
+made with v2.18.0 in v2.18.0 or newer. Full notes:
+[`changelog/releases/v2.18.0.md`](changelog/releases/v2.18.0.md).
 
 Earlier releases, newest first (full details in
 [`changelog/releases/`](changelog/releases/)):
+
+- **v2.17.1** - the legal notice and the privacy policy name the right contact address, in all eight help languages.
+- **v2.17.0** - privacy release: the privacy policy rewritten in all eight help languages, the documentation site loads nothing from servers other than GitHub Pages, an error report includes the environment info and the action history only when you tick them; the end of a lesson leads to fixing its mistakes, a set's own evaluation rules grade exam mode, backups carry connected repositories, redeemed invites and AI content-check reports.
 
 - **v2.16.0** - errors that used to vanish say what went wrong (a failed tutor reply, a history that could not load, a crashed page, Settings actions, exports, lesson progress), the exercise editor, the share check and repository validation follow the content engine's rules, backups carry every stored field and restore across the desktop app and the browser version, phone fixes for the compact menu below 1280 px and the dashboard.
 - **v2.15.0** - parametric exercises whose values are drawn fresh for every attempt, three new exercise types (Hotspot, Parsons, Ordering) authorable in the lesson creator, explanations after an answer, a compact lesson summary with a Detailed evaluation, Settings in labelled sections, Refresh in My content applies every available set update at once, a legal notice and privacy policy in German and English.

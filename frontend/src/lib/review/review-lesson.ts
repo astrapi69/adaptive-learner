@@ -45,10 +45,14 @@
  * - ``cards``: empty (cards are display-only metadata for
  *   real lessons; reviews use the underlying exercises).
  * - ``steps``: one exercise step per selected element,
- *   preserving queue order. No theory steps.
+ *   preserving queue order. No theory steps: instead each step
+ *   carries ``review_source`` (#4137), its source lesson's title
+ *   and related theory step, which the runner offers on demand.
  */
 
 import {generateClozeFromError} from "../exercises/grading/cloze-generator";
+import {inheritedContextFields} from "../lesson/lesson-context";
+import {findRelatedTheoryIndex} from "../lesson/theory-link";
 import {matchesExerciseIdentity} from "../srs/exercise-identity";
 import type {
     ContentLesson,
@@ -57,6 +61,7 @@ import type {
     ContentLessonStep,
     ElementError,
     ReviewQueueItem,
+    ReviewSourceContext,
 } from "../../storage/types";
 
 export const DEFAULT_REVIEW_LIMIT = 10;
@@ -216,6 +221,34 @@ function _findExercise(
     return null;
 }
 
+/** #4137 — the context a review step carries from its source lesson: the
+ *  lesson's title and the theory step the lesson relates to the exercise,
+ *  found by the lesson page's own lookup (``theory_ref`` first, then the
+ *  best-overlapping preceding theory, then the nearest, #634 / #709).
+ *  ``theory`` is ``null`` when no theory step precedes the exercise. */
+function _reviewSourceContext(
+    sourceLesson: ContentLesson,
+    exerciseId: string,
+): ReviewSourceContext {
+    const index = sourceLesson.steps.findIndex(
+        (step) =>
+            step.exercise != null &&
+            matchesExerciseIdentity(step.exercise, exerciseId),
+    );
+    const theoryIndex =
+        index === -1
+            ? null
+            : findRelatedTheoryIndex(
+                  sourceLesson.steps,
+                  sourceLesson.cards ?? [],
+                  index,
+              );
+    return {
+        lesson_title: sourceLesson.title,
+        theory: theoryIndex === null ? null : sourceLesson.steps[theoryIndex],
+    };
+}
+
 /** Find the source card for an SRS review item. Prefers an exact
  *  front-string match against ``element_key`` (the canonical the
  *  generator targets) and falls back to substring then to the
@@ -303,7 +336,9 @@ export function _buildReviewStep(
     sourceLesson: ContentLesson | undefined,
 ): ContentLessonStep | null {
     const exercise = _findExercise(sourceLesson, item.exercise_id);
-    if (exercise === null) return null;
+    if (exercise === null || sourceLesson === undefined) return null;
+    // #4137 — the step keeps its source lesson's title and theory.
+    const reviewSource = _reviewSourceContext(sourceLesson, item.exercise_id);
 
     // EXP-018 / Phase 62: the review drills the SAME direction the
     // error was recorded under (a productive error reviews
@@ -336,6 +371,7 @@ export function _buildReviewStep(
                 // #3170 — the queue element this step covers; the question
                 // dedup merges collapsed duplicates into the kept step.
                 review_element_keys: [item.element_key],
+                review_source: reviewSource,
                 exercise: {...generated, direction: dir},
             };
         }
@@ -350,6 +386,7 @@ export function _buildReviewStep(
         review_lesson_id: item.lesson_id,
         // #3170 — see above.
         review_element_keys: [item.element_key],
+        review_source: reviewSource,
         exercise: {...exercise, direction: dir},
     };
 }
@@ -402,5 +439,10 @@ export function synthesizeReviewLesson(
         estimated_minutes: Math.max(1, Math.round(steps.length / 2)),
         cards: [],
         steps,
+        // #4139 - the matching labels and the speech language need the
+        // domain and the language pair of the lessons the steps come from.
+        ...inheritedContextFields(
+            byElement.map((item) => cachedLessons.get(item.lesson_id)),
+        ),
     };
 }

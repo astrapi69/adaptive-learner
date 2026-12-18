@@ -9,17 +9,21 @@
  * the six policy constants (``policies.ts``); no page consumes them yet.
  */
 
-import type { ReactNode } from "react";
+import type { ReactNode, RefObject } from "react";
 
-import type { ExerciseScored } from "../../exercises";
+import type { ExerciseHandle, ExerciseScored } from "../../exercises";
 import type { EndlessStats } from "../../../hooks/lesson/modes/useEndlessLesson";
 import type { LessonMode } from "../../../lib/learning/lessonModePref";
 import type {
+  ContentLesson,
   ContentLessonCard,
   ContentLessonStep,
   ElementAttempt,
   LessonProgress,
+  RawAnswer,
 } from "../../../storage/types";
+import type {SetPosition} from "../../../lib/lesson/set-position";
+import type {LessonContext} from "../../../lib/lesson/lesson-context";
 
 /**
  * The load status every mode hook already reports: the identical union
@@ -106,6 +110,20 @@ export interface RunnerSource {
    * footer toggle and the End that leads to the summary.
    */
   pause?: RunnerPauseControl;
+  /**
+   * The dialog pause of the lesson (slice 4): the footer pause opens the
+   * exit dialog while the run is in progress, and leaves the run otherwise
+   * (the old ``LessonFooterNav`` ``isInProgress`` / ``onPause`` / ``onExit``
+   * trio). Mutually exclusive with ``pause`` (the Endless toggle).
+   */
+  pauseDialog?: RunnerPauseDialog;
+  /**
+   * Exam delayed feedback (#1007 Phase 2, slice 4): one submit-and-advance
+   * button instead of the two-phase Check / Next, forward-only, and Enter
+   * submits + advances in one keystroke. Only the lesson in exam mode sets
+   * it; every other runner pins practice (immediate feedback).
+   */
+  delayedFeedback?: boolean;
   isSummary: boolean;
   /**
    * What the summary render prop receives (slice 1). The mode hook owns
@@ -118,8 +136,51 @@ export interface RunnerSource {
   /** Absent when the run cannot go back (Endless: no previous step exists). */
   goPrev?: () => void;
   recordStepAttempts: (attempts: readonly ElementAttempt[]) => Promise<void>;
+  /**
+   * #4139 - the run's domain and language pair, for the exercise renderers
+   * (matching column labels, speech language), as the lesson page passes
+   * its lesson's. Absent: the renderers use their neutral wording.
+   */
+  lessonContext?: LessonContext;
   /** Only the persisting lesson: the progress row for the reviewed-step lock. */
   progress?: LessonProgress | null;
+  /**
+   * The lesson's resume prompt overlays the step view (Phase 63C): while
+   * it is open the step and orientation re-anchor wait, so the scroll
+   * never fights the prompt (the old page's ``!showResumePrompt`` gate).
+   * Absent for the five session runners, which have no resume prompt.
+   */
+  showResumePrompt?: boolean;
+  /**
+   * The set context of the lesson header (slice 4, the ``"set-link"``
+   * exit): the shell renders the existing ``chrome/LessonHeader`` from
+   * it, byte-identical to the old page's header. Absent for the five
+   * session runners, whose headers are the session variant.
+   */
+  lessonHeader?: RunnerLessonHeader;
+  /**
+   * The learner's own mode choice (slice 4): the lesson policy pins
+   * ``"inherit"``, and the shell provides THIS mode's config around the
+   * chrome and the step, as the old page's LessonModeProvider did. Absent
+   * for the five session runners, whose policies pin ``practice``.
+   */
+  lessonMode?: LessonMode;
+}
+
+/** The lesson header's set context: the props of ``chrome/LessonHeader``. */
+interface RunnerLessonHeader {
+  lesson: ContentLesson;
+  setTitle: string | null;
+  /** The set title is still loading: the line's height is reserved (#3772). */
+  setTitlePending?: boolean;
+  /** Position of this lesson in its set (#2793); omitted when unknown. */
+  position?: SetPosition | null;
+  /** Route of the preceding lesson, when there is one (#2793). */
+  prevHref?: string | null;
+  /** Route of the following lesson, when there is one (#2793). */
+  nextHref?: string | null;
+  /** Route of the set's lesson list, when the set is known (#2793). */
+  setHref?: string | null;
 }
 
 /** The paused state plus the two footer handlers of a pausable stream. */
@@ -130,6 +191,16 @@ interface RunnerPauseControl {
   onToggle: () => void;
   /** Footer End button: end the run, the summary follows. */
   onEnd: () => void;
+}
+
+/** The lesson's exit-dialog pause: open while in progress, else leave. */
+interface RunnerPauseDialog {
+  /** ``progress.status === "in_progress"``: pause, otherwise exit. */
+  isInProgress: boolean;
+  /** Footer pause button while in progress: open the exit dialog. */
+  onOpen: () => void;
+  /** Footer pause button outside a running run: leave to the set. */
+  onExit: () => void;
 }
 
 /** The six testid prefixes the pages already carry; they stay (policy). */
@@ -184,7 +255,9 @@ export interface RunnerPolicy {
   endRun: boolean;
   /** Whether the options bar (favourite, mode toggle, read-aloud) renders. */
   optionsBar: boolean;
-  /** Whether the step view offers the theory back-link. */
+  /** Whether the step view offers the theory link: the lesson jumps to its
+   *  own theory step (``LessonStepView``), a runner opens the theory a step
+   *  carries from its source lesson in a dialog (``SourceTheoryLink``, #4137). */
   theoryLink: boolean;
   /**
    * Literal ``true``: the Enter shortcut is mounted for every runner.
@@ -276,3 +349,39 @@ export type RunnerSummaryRenderer = (tallies: RunnerSummaryTallies) => ReactNode
  * headerExtra={(source) => <AdaptiveTransparencyDisplay title={source.title} />}
  */
 export type RunnerHeaderExtraRenderer = (source: RunnerSource) => ReactNode;
+
+/**
+ * The shell's two-phase step state, handed to the ``stepContent`` render
+ * prop (slice 4). The shell mounts ``useLessonStepState`` exactly once for
+ * every runner; a page that brings its own step view (the lesson's
+ * ``LessonStepView`` with the locked-step UI) consumes THIS state instead
+ * of mounting a second instance, so the footer's Check / Next phases and
+ * the exercise's answerable / checked flags stay one state machine.
+ */
+export interface RunnerStepState {
+  /** The active exercise handle; the footer's Check calls ``submit()``. */
+  exerciseRef: RefObject<ExerciseHandle | null>;
+  /** The exercise reports its answer checkable (enables Check). */
+  answerable: boolean;
+  /** The answer is graded; the footer flips to Next. */
+  checked: boolean;
+  /** The step was ENTERED with a stored result: locked, not re-answerable. */
+  enteredReviewed: boolean;
+  /** The persisted raw answer for the exact locked reconstruction. */
+  reviewedRaw: RawAnswer | null;
+  /** Wire to the exercise's ``onInteraction``. */
+  setAnswerable: (answerable: boolean) => void;
+  /** Wire to the exercise's ``onChecked`` (``setChecked(true)``). */
+  setChecked: (checked: boolean) => void;
+}
+
+/**
+ * Render prop for a page's own step view (slice 4, the lesson). Receives
+ * the shell's step state; returns the step content. The other five runners
+ * leave it out and get the shell's ``RunnerStep``.
+ *
+ * @example
+ * stepContent={(s) => <LessonStepView exerciseRef={s.exerciseRef}
+ *   onInteraction={s.setAnswerable} onChecked={() => s.setChecked(true)} ... />}
+ */
+export type RunnerStepContentRenderer = (stepState: RunnerStepState) => ReactNode;

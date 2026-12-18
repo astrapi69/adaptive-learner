@@ -135,6 +135,7 @@ AI-assisted content review; it never blocks sharing.
 
 ## Related pages
 
+- [Create lessons with an AI](ai-authoring.md) - public links and a prompt for briefing a chat AI
 - [Authoring lesson content (developer)](../developer/authoring-content.md) - schema details, assets, code/formula cards
 - [Book recommendations](books.md) - maintaining `books.yaml`
 - [Multiple content repositories](../features/content-repos.md) - connect your own repo

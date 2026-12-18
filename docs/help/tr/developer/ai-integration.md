@@ -127,7 +127,7 @@ aynı bağlam bloğu biçimi - hiçbir kayma mümkün değildir.
 
 ## Yeni sağlayıcı ekleme
 
-1. `plugins/adaptive-learner-plugin-ai-newprovider/` oluşturun.
+1. `plugins/adaptive-learner-plugin-ai-newprovider/` oluşturun. <!-- doc-ref-exempt: the directory the reader creates -->
 2. `ai_complete` hookimpl'ini uygulayın: model ön ekini kontrol
    edin, sağlayıcının HTTP API'sini çağırın, metni döndürün.
 3. Sağlayıcıyı ucuz bir varsayılan modelle

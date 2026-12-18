@@ -43,7 +43,7 @@ import {MANAGED_USER_DATA_KEYS, mirrorUserData} from "../../storage/dexie/dexie-
  *    `auto_backup_last_at`; the `auto_backup_enabled` preference still
  *    travels) and the LAN-sync cursor `sync.last_sync_at` (restored
  *    elsewhere it could make that device skip changes). The diagnostics
- *    keys stay carried on purpose (#2785).
+ *    keys stay carried on purpose (#2785) but are never restored (#3789).
  */
 export const BACKUP_EXCLUDED_LOCALSTORAGE_PATTERNS: readonly string[] = [
     "github_token",
@@ -76,6 +76,25 @@ const BACKUP_IDENTITY_LOCALSTORAGE_KEYS: readonly string[] = [
 
 /** App namespace — only our own keys are snapshotted, never third-party. */
 const APP_PREFIX = "adaptive-learner.";
+
+/**
+ * The diagnostic recorder and its switches (#3789): `vv_diag` (the switch),
+ * `vv_diag_log`, `vv_diag_panel`, `vv_diag_fab`, `vv_diag_fab_pos`. They are
+ * CARRIED in a backup (a phone's log can still be read from its backup file)
+ * but never restored: the restoring device keeps its own log and switch.
+ */
+const BACKUP_DIAGNOSTICS_KEY_PREFIX = "adaptive-learner.vv_diag";
+
+/** True for a diagnostics key, which a backup carries but never restores. */
+function isDiagnosticsLocalStorageKey(key: string): boolean {
+    return key.startsWith(BACKUP_DIAGNOSTICS_KEY_PREFIX);
+}
+
+/** True when a key must not be written back by a restore: everything
+ *  {@link isExcludedLocalStorageKey} covers, plus the diagnostics keys. */
+function isNeverRestoredLocalStorageKey(key: string): boolean {
+    return isExcludedLocalStorageKey(key) || isDiagnosticsLocalStorageKey(key);
+}
 
 /** True when a key must be excluded from backup/restore (a secret, a
  *  device-local boot setting or the device's active learner).
@@ -113,7 +132,9 @@ export function captureLocalStorageSnapshot(): Record<string, string> {
 
 /**
  * Write a snapshot back into `localStorage`, overwriting existing values
- * (the backup is the source of truth). The same exclusion filter is
+ * (settings are restored as saved: a setting changed after the backup returns
+ * to the backup's value, #3789). The diagnostics keys are never written (the
+ * device keeps its own log and switch). The same exclusion filter is
  * re-applied here as defense-in-depth, so a hand-edited backup that smuggled
  * a secret key cannot inject it. Returns the number of keys applied. Never
  * throws.
@@ -132,7 +153,7 @@ export function applyLocalStorageSnapshot(
         for (const [key, value] of Object.entries(snapshot)) {
             if (typeof key !== "string" || typeof value !== "string") continue;
             if (!key.startsWith(APP_PREFIX)) continue;
-            if (isExcludedLocalStorageKey(key)) continue;
+            if (isNeverRestoredLocalStorageKey(key)) continue;
             localStorage.setItem(key, value);
             applied++;
         }
@@ -200,7 +221,7 @@ export async function restoreLocalStorageSnapshot(
     const managed = new Set<string>(MANAGED_USER_DATA_KEYS);
     for (const [key, value] of Object.entries(snapshot)) {
         if (!managed.has(key) || typeof value !== "string") continue;
-        if (isExcludedLocalStorageKey(key)) continue;
+        if (isNeverRestoredLocalStorageKey(key)) continue;
         await mirrorUserData(key, value);
     }
     return applied;

@@ -106,10 +106,12 @@ This is accepted evidence for a PR when EITHER:
   (their call, stated in the PR or the tracking issue), with the automated
   spec as interim evidence and the manual pass still expected before the
   next release ships that data path.
-- the PR's `backup-e2e.yml` run is green (#3693): its generic spec
-  `e2e/dexie/backup-every-table-roundtrip.spec.ts` drives this round trip
-  for every `BACKUP_TABLES` table, a new one included, on the PR itself. A
-  table the spec lists as known broken has no automated proof.
+- a `backup-e2e.yml` run dispatched on the PR's branch is green (#3693;
+  `gh workflow run backup-e2e.yml --ref <branch>`, no PR trigger since
+  #4048): its generic spec `e2e/dexie/backup-every-table-roundtrip.spec.ts`
+  drives this round trip for every `BACKUP_TABLES` table, a new one
+  included, on the PR's own tree. A table the spec lists as known broken
+  has no automated proof.
 
 It does NOT cover what only a real device shows: storage eviction under
 pressure and standalone (home-screen) mode - see
@@ -144,23 +146,31 @@ No screenshot = no merge for visual features. Unit tests and Playwright verify f
 - Test-only changes
 - Documentation-only changes
 
-## Feature Screenshots (MANDATORY on UI PRs)
+## Feature Screenshots (rendered at release)
 
-Every new or visually changed feature MUST get a screenshot in
-`e2e/visual/features/`. This applies to EVERY PR containing UI changes; pure
-backend, launcher, test and docs PRs are exempt.
+The screenshots in `e2e/visual/features/` are rendered once per release, not
+in each UI PR (owner decision 2026-12-17): the per-PR render often went
+undone, and a local render of develop (67028efac, 2026-12-16) differed
+from 86 of the 158 committed shots.
 
-1. Add a `FeatureShot` entry to the `FEATURES` map in
-   `e2e/scripts/capture-feature-screenshots.ts`.
-2. Run `make capture-screenshots`.
-3. Commit the new PNGs: `git add e2e/visual/features/`.
-4. Update the catalogue table in `e2e/visual/features/README.md`.
+- A PR that adds a UI feature adds its `FeatureShot` entry to the `FEATURES`
+  map in `e2e/scripts/capture-feature-screenshots.ts` and its row in the
+  catalogue `e2e/visual/features/README.md`, marked
+  `<!-- shot-pending: rendered at the next release -->`. A PR that only
+  changes how a feature looks carries no screenshot.
+- Before the cut (`release-workflow.md` Step 4c):
+  `gh workflow run feature-screenshots.yml --ref develop -f update=all`,
+  download the `feature-screenshots` artifact, review every changed PNG,
+  commit the wanted ones by PR and drop the `shot-pending` markers whose
+  files now exist. A PNG that shows a broken state is a bug to fix, never
+  a PNG to commit.
 
 Settings: 1280x720 (desktop) + 375x812 (mobile, `.mobile.png` suffix), default
-theme (dark), German, PNG, realistic test data. Generate and review on a
-consistent machine (font anti-aliasing differs per machine), not in the
-ephemeral CI container - on-demand, but mandatory on UI PRs. NEVER use
-`--update-snapshots` to paper over a diff that shows a real bug; fix the bug.
+theme (dark), German, PNG, realistic test data. PNGs are rendered in that
+workflow's pinned container, the visual baselines' renderer (#2715), since
+font anti-aliasing differs per machine. `make capture-screenshots` is a local
+preview. NEVER use `--update-snapshots` to paper over a diff that shows a real
+bug; fix the bug.
 Features Playwright cannot reach (the desktop launcher) are added manually.
 Full flow: docs/developer/testing.md + e2e/visual/features/README.md.
 
@@ -446,11 +456,18 @@ Informational, warn-only or externally driven checks run on the night shift
 |---|---|
 | `ci.yml`: backend / plugin / frontend tests, ruff + mypy, pre-commit, docs-drift verifier, dead-code ratchet (#3047) | Security scan (pip-audit / npm audit / bandit), weekly + `push: release/**` |
 | `complexity-check.yml` (baseline ratchet, hard fail) | Coverage (`coverage.yml`) - a report, not a gate |
-| `cohesion-check.yml`, `visual-baseline-gate.yml`, `testid-reference-gate.yml` | Content-stats drift, complexity report, full dexie-smoke, mutation testing |
-| `docker-build-smoke.yml` (path-filtered, #1990), `dexie-smoke.yml` (frontend PRs, #3748) | WebKit gate (#1843, `ENABLE_NIGHTLY_WEBKIT`) |
+| `cohesion-check.yml`, `visual-baseline-gate.yml`, `testid-reference-gate.yml` | Content-stats drift, complexity report, dexie-smoke, mutation testing |
+| | WebKit gate (#1843, `ENABLE_NIGHTLY_WEBKIT`), `docker-build-smoke.yml` (weekly) |
 
 Rule of thumb: if a job's failure should NOT block a merge, it belongs on the
 night shift, not on the `pull_request` trigger.
+
+Heavy suites never run on a PR (#4048, family rule AG-093): `dexie-smoke.yml`,
+`docker-build-smoke.yml`, `backup-e2e.yml` and the `launcher-*` builds run on
+the schedule, on `release/**`, on the push to `main` or by dispatch. A change
+that touches what one of them measures gets a dispatched run on its branch
+before the merge (`gh workflow run <file> --ref <branch>`;
+`scripts/dexie_smoke_affected.py` answers it for the Dexie smoke).
 
 ## Test Impact Analysis (#615)
 

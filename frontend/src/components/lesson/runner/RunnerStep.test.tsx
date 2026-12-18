@@ -175,6 +175,59 @@ describe("RunnerStep", () => {
     expect(screen.getByTestId("mock-exercise")).toHaveAttribute("data-reviewed", "locked");
   });
 
+  it("shows the exercise's inline examples before the answer controls (#3926)", () => {
+    const step = {
+      ...STEP,
+      exercise: {
+        ...STEP.exercise,
+        examples: [
+          {content: "Merci beaucoup !", title: "Thanks", language: null},
+          {content: "De rien.", title: null, language: null},
+        ],
+      },
+    };
+    render(
+      <RunnerStep
+        testIdPrefix="review"
+        step={step}
+        source={makeSource()}
+        exerciseRef={createRef<ExerciseHandle>()}
+        enteredReviewed={false}
+        reviewedRaw={null}
+        stored={undefined}
+        onInteraction={vi.fn()}
+        onChecked={vi.fn()}
+        onScored={vi.fn()}
+      />,
+    );
+    const examples = screen.getByTestId("step-examples-exercise");
+    expect(screen.getAllByTestId("step-example")).toHaveLength(2);
+    expect(examples).toHaveTextContent("Merci beaucoup !");
+    const exercise = screen.getByTestId("mock-exercise");
+    expect(
+      examples.compareDocumentPosition(exercise) & Node.DOCUMENT_POSITION_FOLLOWING,
+      "the examples must come before the answer controls",
+    ).toBeTruthy();
+  });
+
+  it("shows no examples block for an exercise without examples (#3926)", () => {
+    render(
+      <RunnerStep
+        testIdPrefix="review"
+        step={STEP}
+        source={makeSource()}
+        exerciseRef={createRef<ExerciseHandle>()}
+        enteredReviewed={false}
+        reviewedRaw={null}
+        stored={undefined}
+        onInteraction={vi.fn()}
+        onChecked={vi.fn()}
+        onScored={vi.fn()}
+      />,
+    );
+    expect(screen.queryByTestId("step-examples-exercise")).toBeNull();
+  });
+
   it("edge: locked re-entry without a raw answer renders the fallback panel instead", () => {
     render(
       <RunnerStep

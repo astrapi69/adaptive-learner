@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thanks for asking.
-        For usage questions, also check the documentation: https://astrapi69.github.io/adaptive_learner/
+        For usage questions, also check the documentation: https://astrapi69.github.io/adaptive-learner/
   - type: textarea
     id: question
     attributes:

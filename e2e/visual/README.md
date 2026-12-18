@@ -113,9 +113,8 @@ already applied in `helpers.ts`:
 word-tiles mount salt from `FIXED_NOW_ISO` instead of the page clock, so
 no draw elsewhere on the page can move a baseline. The legacy
 `pinRandomness` (one shared `Math.random` stream on the app's own
-`mulberry32`) stays only for the three motifs captured with it:
-lesson-reading-comprehension-checked, lesson-graded-quiz-checked and
-content-my-lessons. `gotoView`, `gotoSurface`, the set runners and the
+`mulberry32`) is retired (#3881) — all visual motifs now use
+`pinRandomStreams`. `gotoView`, `gotoSurface`, the set runners and the
 FeatureShot loop fail closed when a page lacks the pin, so a forgotten
 `pinRandomStreams` fails the test instead of capturing random orders.
 
@@ -130,19 +129,18 @@ pinned, and for nothing else; everything around it stays compared. Leaving
 such a change to the diff tolerance is not an option, because the same
 tolerance swallows a real change of the same size (#3023).
 
-## Generating / updating the baseline (maintainer)
+## Generating / updating the baseline
 
-The baseline is generated and **reviewed** on a consistent machine — font
-anti-aliasing differs between machines, so baselines are not generated in
-an ephemeral CI/web container. Claude Code writes the harness; the
-maintainer runs `--update-snapshots` and reviews the PNGs. From the repo
-root:
+The committed baselines are rendered **in CI**, in the pinned Playwright
+container, and **reviewed** image by image before they are committed: font
+anti-aliasing differs between machines (#1532, #2715). The CI flows are
+below. Locally, from the repo root,
 
 ```bash
 make test-visual-update   # builds the dexie frontend, then --update-snapshots
 ```
 
-Then **review every changed PNG** and commit them.
+renders the same surfaces as a preview; those PNGs are not committed.
 
 ### When a UI PR intentionally changes the layout
 

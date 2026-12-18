@@ -129,7 +129,7 @@ describe("combine-lessons (#1741)", () => {
         expect(input.set_id).toBe("created-my-bundle");
         expect(input.title).toBe("My Bundle");
         expect(input.description).toBe("grouped");
-        expect(input.origin).toBe("imported");
+        expect(input.origin).toBe("authored");
         expect(input.target_language).toBe("fr");
         expect(input.lessons).toHaveLength(2);
     });

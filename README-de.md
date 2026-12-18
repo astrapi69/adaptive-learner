@@ -1,6 +1,6 @@
 # Adaptive Learner
 
-[![Version](https://img.shields.io/badge/version-v2.18.0-blue)](https://github.com/astrapi69/adaptive-learner/releases/latest)
+[![Version](https://img.shields.io/badge/version-v2.19.0-blue)](https://github.com/astrapi69/adaptive-learner/releases/latest)
 [![CI (develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml?query=branch%3Adevelop)
 [![Nachtschicht](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml/badge.svg)](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml)
 [![Image](https://img.shields.io/github/v/release/astrapi69/adaptive-learner?label=image)](https://github.com/astrapi69/adaptive-learner/pkgs/container/adaptive-learner)
@@ -278,9 +278,9 @@ navigierbare Route gegen den GitHub-Pages-Build durchläuft.
   Claude Code (unter 10K, Single-Line-State-Pointer).
 - [`docs/configuration.md`](docs/configuration.md) —
   Drei-Schichten-Config-Kette.
-- [`docs/ROADMAP.md`](docs/ROADMAP.md) — Phasenhistorie + Nächstes.
-- [`docs/backlog.md`](docs/backlog.md) — Daily-Planning-View
-  (P0–P5-Tiers + Blocked-Items).
+- [`STATUS.md`](STATUS.md) — wo das Projekt steht: woran gearbeitet
+  wird, was worauf wartet, der Plan. Hier anfangen.
+- [`BOARD.md`](BOARD.md) — jedes offene Issue, nach Priorität.
 - [`docs/adaptive-learner-project-reference.md`](docs/adaptive-learner-project-reference.md)
   — Originalplan + ausgelieferte Architektur.
 
@@ -290,26 +290,30 @@ die In-Repo-Dateien oben sind für Mitwirkende.
 
 ## Status
 
-Aktive Entwicklung. Das aktuelle Release ist **v2.18.0**, eine Korrektur zu
-v2.17.0: Impressum und Datenschutzerklärung nennen die richtige
-Kontaktadresse. v2.17.0 ist ein **Datenschutz-Release**: Die Datenschutzerklärung ist neu geschrieben, in
-allen acht Hilfesprachen da und beschreibt, wann und wohin Daten dein Gerät
-verlassen. Die Dokumentationsseiten laden nichts mehr von anderen Servern als
-GitHub Pages, und ein Fehlerbericht enthält Umgebungsinformationen und
-Aktionsverlauf nur, wenn du sie ankreuzt. Das Lektionsende führt jetzt zum
-**Korrigieren**: Hatte ein Durchgang Fehler, bietet die kompakte
-Zusammenfassung „Fehler korrigieren" an, und die ausführliche Auswertung
-zeigt bei jedem Fehler, ob er korrigiert oder noch offen ist. Bringt ein Set
-eigene Bewertungsregeln mit, wird eine Prüfung danach bewertet. **Backups**
-enthalten jetzt auch verbundene Repositories, eingelöste Einladungen und
-KI-Prüfberichte, und das importierte Backup eines anderen Profils landet im
-aktiven Profil. Ein Backup aus v2.17.0 spielst du nur in v2.17.0 oder neuer
-ein. Vollständige Notizen:
-[`changelog/releases/v2.17.1.md`](changelog/releases/v2.17.1.md) und
-[`changelog/releases/v2.17.0.md`](changelog/releases/v2.17.0.md).
+Aktive Entwicklung. Wo das Projekt gerade steht, woran gearbeitet wird, was
+worauf wartet und der Plan, steht in [`STATUS.md`](STATUS.md); jedes offene
+Issue steht in [`BOARD.md`](BOARD.md).
+
+Das aktuelle Release ist **v2.19.0**. Ein Backup kann das Gerät jetzt **auf
+seinen Stand zurücksetzen**: „Zusammenführen" bleibt die Wahl, wenn du nichts
+tust, und löscht nichts; „Auf die Sicherung zurücksetzen" bringt deinen
+Fortschritt, deine eigenen Lektionen und deine heruntergeladenen Sets auf den
+Stand des Backups, nach einer Bestätigung, die zuerst ein Backup des
+aktuellen Stands anbietet. Die **Wiederholung** bleibt nicht mehr an
+Elementen hängen, die sie nicht abfragen kann: Elemente, die ein Set-Update
+entfernt hat, und Karten aus der Zeit, bevor ihr Inhalt eine feste ID hatte,
+werden stillgelegt oder auf die feste ID umgezogen, und Dashboard,
+Kopfzeilen-Abzeichen und Erinnerung zählen sie nicht mehr. Ein geteiltes Set
+bekommt einen **kurzen Link**, `/content/set/<id>`, wenn die App des
+Empfängers es öffnen kann. Ein Backup aus v2.18.0 spielst du in v2.18.0 oder
+neuer ein. Vollständige Notizen:
+[`changelog/releases/v2.18.0.md`](changelog/releases/v2.18.0.md).
 
 Frühere Releases, neueste zuerst (vollständige Details in
 [`changelog/releases/`](changelog/releases/)):
+
+- **v2.17.1** - Impressum und Datenschutzerklärung nennen die richtige Kontaktadresse, in allen acht Hilfesprachen.
+- **v2.17.0** - Datenschutz-Release: die Datenschutzerklärung neu geschrieben, in allen acht Hilfesprachen, die Dokumentationsseiten laden nichts mehr von anderen Servern als GitHub Pages, ein Fehlerbericht enthält Umgebungsinformationen und Aktionsverlauf nur, wenn du sie ankreuzt; das Lektionsende führt zum Korrigieren der Fehler, eigene Bewertungsregeln eines Sets bewerten die Prüfung, Backups enthalten verbundene Repositories, eingelöste Einladungen und KI-Prüfberichte.
 
 - **v2.16.0** - Fehler, die bisher verschwanden, sagen, was los ist (eine gescheiterte Tutor-Antwort, ein Verlauf, der nicht geladen werden konnte, eine abgestürzte Seite, Aktionen in den Einstellungen, Exporte, Lektionsfortschritt), Übungseditor, Teilen-Prüfung und Repository-Prüfung folgen dem Regelwerk der Content-Engine, Backups enthalten jedes gespeicherte Feld und lassen sich zwischen Desktop-App und Browser-Version wiederherstellen, Telefon-Korrekturen für das kompakte Menü unter 1280 px und das Dashboard.
 - **v2.15.0** - parametrische Übungen, deren Werte bei jedem Versuch neu gezogen werden, drei neue Übungstypen (Hotspot, Parsons, Sortieren) unter "Lektion erstellen", Erklärungen nach einer Antwort, eine kompakte Zusammenfassung am Lektionsende mit Ausführlicher Auswertung, Einstellungen in beschrifteten Abschnitten, Aktualisieren unter Meine Inhalte spielt alle verfügbaren Set-Updates auf einmal ein, Impressum und Datenschutzerklärung auf Deutsch und Englisch.

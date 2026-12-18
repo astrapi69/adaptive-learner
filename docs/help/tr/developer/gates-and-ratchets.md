@@ -30,7 +30,7 @@ bir zamanlama artı `workflow_dispatch`).
 | arka uç / eklenti / frontend testleri, ruff + mypy, pre-commit, docs-drift doğrulayıcısı | güvenlik taraması (pip-audit / bun audit / bandit) |
 | karmaşıklık ratchet'i, klasör boyutu + dosya boyutu korumaları | kapsam raporu (bir rapor, kapı değil) |
 | görsel baseline kapısı, testid referans kapısı | Dexie modu E2E, görsel regresyon, mutasyon testleri |
-| docker-build-smoke (yol filtreli) | content-stats sapması, WebKit kapısı |
+| - | docker-build-smoke (haftalık + release), content-stats sapması, WebKit kapısı |
 
 Sonuç: yalnızca gece vardiyasının kapsadığı bir yüzeydeki değişiklik,
 temiz bir PR ile merge edilip bir sonraki gece koşusunu kırmızıya

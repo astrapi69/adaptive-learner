@@ -28,7 +28,7 @@
 
 import { expect, test, type Page } from "@playwright/test";
 import { createTestUser } from "../helpers/onboarding";
-import { currentStepTestId, waitForStepAdvance } from "./_step-flow";
+import { currentStepTestId, LESSON_STEP, waitForStepAdvance } from "./_step-flow";
 
 const WIDTHS = [320, 375, 414];
 
@@ -251,20 +251,47 @@ test.describe("No horizontal scroll — a page title with one long word", () => 
   });
 });
 
+/** Open the first es-a1 lesson the way a learner does, from My content. */
+async function openEsA1Lesson(page: Page): Promise<void> {
+  await page.goto("/content?tab=my");
+  await page.getByTestId("content-tree").waitFor({ timeout: 15000 });
+  await page.getByTestId("content-other-toggle").click();
+  await page.getByTestId("content-set-es-a1-from-en-action").click();
+  const openBtn = page.getByTestId("content-set-es-a1-from-en-open");
+  await openBtn.waitFor({ timeout: 25000 });
+  await openBtn.click();
+  await page.getByTestId("lesson-page").waitFor({ timeout: 15000 });
+}
+
+// #4109 - the collapsed Options button fits any phone; the OPEN panel took
+// the max-content width of its unwrapped mode row, so the favorite star and
+// the reverse toggle ran past the right edge. The lesson test below measures
+// the page with the panel closed and never saw it.
+test.describe("No horizontal scroll — the open lesson Options panel", () => {
+  for (const width of [320, 375]) {
+    test(`the open Options panel fits a ${width}px phone`, async ({ page }) => {
+      test.setTimeout(90_000);
+      await page.setViewportSize({ width, height: 720 });
+      // A learner first: the favorite star renders only for a user id.
+      await createTestUser(page);
+      await openEsA1Lesson(page);
+      await page.getByTestId("lesson-options-toggle").click();
+      await expect(page.getByTestId("lesson-options-body")).toBeVisible();
+      await settleLayout(page);
+      for (const id of ["lesson-favorite-toggle", "lesson-mode-reverse"]) {
+        await expect(page.getByTestId(id), `${id} @${width}px`).toBeInViewport({ ratio: 1 });
+      }
+      await assertNoOverflow(page, "the open lesson Options panel", width);
+    });
+  }
+});
+
 test.describe("No horizontal scroll — real lesson content", () => {
   test("es-a1 lesson at 320px (theory tables + every exercise renderer)", async ({ page }) => {
     test.setTimeout(150_000);
     const VW = 320;
     await page.setViewportSize({ width: VW, height: 720 });
-
-    await page.goto("/content?tab=my");
-    await page.getByTestId("content-tree").waitFor({ timeout: 15000 });
-    await page.getByTestId("content-other-toggle").click();
-    await page.getByTestId("content-set-es-a1-from-en-action").click();
-    const openBtn = page.getByTestId("content-set-es-a1-from-en-open");
-    await openBtn.waitFor({ timeout: 25000 });
-    await openBtn.click();
-    await page.getByTestId("lesson-page").waitFor({ timeout: 15000 });
+    await openEsA1Lesson(page);
 
     // Lesson 06 (regular -AR verbs): markdown conjugation table in
     // theory + all 5 exercise renderers.
@@ -276,7 +303,7 @@ test.describe("No horizontal scroll — real lesson content", () => {
     const seen = new Set<string>();
     for (let i = 0; i < 40; i++) {
       if (await page.getByTestId("lesson-summary").count()) break;
-      const stepType = await page.locator('[data-testid^="lesson-step-"]').first().getAttribute("data-step-type").catch(() => "?");
+      const stepType = await page.locator(LESSON_STEP).first().getAttribute("data-step-type").catch(() => "?");
       await assertNoOverflow(page, `Lesson06 step${i}(${stepType})`, VW);
 
       // Answer whatever exercise is on screen to advance.

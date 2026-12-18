@@ -29,6 +29,17 @@ describe("Navigation", () => {
         }
     });
 
+    // #3871 — GitHub Pages answers /onboarding with a 301 to /onboarding/
+    // (one <route>/index.html per route) and React Router keeps the trailing
+    // slash, so a direct link must hide the nav exactly like the in-app path.
+    it("hides itself on funnel routes with a trailing slash (#3871)", () => {
+        for (const path of ["/onboarding/", "/assessment/"]) {
+            const {unmount} = renderAt(path);
+            expect(screen.queryByTestId("app-nav")).not.toBeInTheDocument();
+            unmount();
+        }
+    });
+
     // EXP-037 (#850) reduced the primary nav to grouped-order entries; #856
     // merged "My content" + "Discover" into one "Content" entry; #1129 re-added
     // Session; #1494 dropped Contribute (the gap section moved into /content).

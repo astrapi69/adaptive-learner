@@ -9,6 +9,7 @@
  *   wins). An "Add repository" form connects a new repo by URL + branch +
  *   optional token (private/coach repos); the token is kept in the
  *   per-repo token store, not the exportable settings.
+ * - "Recommended repositories" — rendered by RecommendedRepoList.
  *
  * Read-only consumption (no pushing — Share-Wizard direct-push is Phase B+
  * deferred). Both storage modes via ``getStorage()`` + the content-repos
@@ -26,6 +27,7 @@ import { SecretInput } from "../../../shared/forms/SecretInput";
 import { buildAddRepoLink, parseAddRepoQr } from "../../../lib/content/placement/share-link";
 import { QrImageUpload } from "../../../shared/qr";
 import ContentRepoRow from "./ContentRepoRow";
+import RecommendedRepoList, { type RepoProgress } from "./RecommendedRepoList";
 import { SettingsSection } from "../SettingsSection";
 import { useI18n } from "../../../hooks/ui/useI18n";
 import { getStorage } from "../../../storage";
@@ -41,6 +43,7 @@ import RemoveRepoDialog from "./RemoveRepoDialog";
 import {
   OFFICIAL_SOURCE,
   addUserRepo,
+  deleteRepoSets,
   isOfficialSource,
   moveUserRepo,
   parseGitHubRepoUrl,
@@ -65,7 +68,6 @@ import {
 import {
   fetchRecommendedRepos,
   isRecommendedSource,
-  recommendedSource,
   type RecommendedRepo,
 } from "../../../lib/content/repos/recommended-repos";
 import { notify } from "../../../utils/notify";
@@ -73,13 +75,6 @@ import { notify } from "../../../utils/notify";
 interface OfficialSummary {
   setCount: number;
   lessonCount: number;
-}
-
-/** Progress shown in the UI while a repo loads (#645). */
-interface RepoProgress {
-  label: string;
-  current: number;
-  total: number;
 }
 
 export default function ContentRepoSettingsSection() {
@@ -99,15 +94,6 @@ export default function ContentRepoSettingsSection() {
   >(null);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState<RepoProgress | null>(null);
-  // #2558 — recommended-repo "Add" is per-row, not gated by the shared
-  // `busy` flag: clicking one must not disable the others. Keyed by source
-  // so more than one can be in flight without the rows fighting over state.
-  const [addingRecommended, setAddingRecommended] = useState<
-    Record<string, boolean>
-  >({});
-  const [addingProgress, setAddingProgress] = useState<
-    Record<string, RepoProgress>
-  >({});
   // #1388 — per-row sync state: the source currently syncing (also the
   // double-start guard) and per-row error messages, reported at the row.
   const [syncing, setSyncing] = useState<string | null>(null);
@@ -248,76 +234,6 @@ export default function ContentRepoSettingsSection() {
     }
   }, [url, branch, token, refresh, reportProgress, t]);
 
-  const handleAddRecommended = useCallback(
-    async (rec: RecommendedRepo) => {
-      const parsed = parseGitHubRepoUrl(rec.url);
-      if (!parsed) return;
-      const source = userRepoSource(parsed.owner, parsed.repo);
-      setAddingRecommended((prev) => ({ ...prev, [source]: true }));
-      setAddingProgress((prev) => ({
-        ...prev,
-        [source]: {
-          label: t("content_repo.progress.validating", "Validating repository…"),
-          current: 0,
-          total: 0,
-        },
-      }));
-      const reportItemProgress = (p: SyncProgress) => {
-        const { key, fallback } = syncPhaseI18n(p.phase);
-        setAddingProgress((prev) => ({
-          ...prev,
-          [source]: { label: t(key, fallback), current: p.current, total: p.total },
-        }));
-      };
-      try {
-        const validation = await validateUserRepo({
-          owner: parsed.owner,
-          repo: parsed.repo,
-          branch: rec.branch,
-        });
-        if (!validation.ok) {
-          notify.error(
-            t("content_repo.validation.failed", "Validation failed: {reason}").replace(
-              "{reason}",
-              repoValidationReasonText(validation, t),
-            ),
-          );
-          return;
-        }
-        await addUserRepo({
-          url: rec.url,
-          owner: parsed.owner,
-          repo: parsed.repo,
-          branch: rec.branch,
-          connected: true,
-          last_synced: null,
-          set_count: validation.setCount,
-          lesson_count: validation.lessonCount,
-          trust: 1,
-        });
-        await syncUserRepo(source, reportItemProgress);
-        await refresh();
-        notify.success(t("content_repo.added", "Repository added."));
-      } catch {
-        notify.error(
-          t("content_repo.error.save_failed", "Could not add the repository."),
-        );
-      } finally {
-        setAddingRecommended((prev) => {
-          const next = { ...prev };
-          delete next[source];
-          return next;
-        });
-        setAddingProgress((prev) => {
-          const next = { ...prev };
-          delete next[source];
-          return next;
-        });
-      }
-    },
-    [refresh, t],
-  );
-
   const handleRate = useCallback((source: string, rating: number) => {
     // Toggle off when the same star is clicked again.
     setRatings((prev) => {
@@ -451,6 +367,9 @@ export default function ContentRepoSettingsSection() {
         const learnerData = deleteProgress
           ? await planAtConfirm(removePlan, () => planRepoDeletionOrThrow(source))
           : null;
+        // #3788 - the dialog promises the downloaded content goes too. It
+        // goes first, so a failed delete leaves the repo connected to retry.
+        await deleteRepoSets(source);
         await removeUserRepo(source);
         clearRepoToken(source);
         clearRepoRating(source);
@@ -670,82 +589,11 @@ export default function ContentRepoSettingsSection() {
       )}
 
       {/* Recommended repositories (curated discovery, EXP-023 Phase C). */}
-      {(() => {
-        const connected = new Set(
-          repos.map((r) => userRepoSource(r.owner, r.repo)),
-        );
-        const available = recommended.filter((rec) => {
-          // The official ``self`` registry entry is the always-present base
-          // repo, not an addable recommendation — skip it (and any official
-          // source) so it never shows up as an "Add repository" card.
-          if (rec.self || isOfficialSource(rec.url)) return false;
-          const s = recommendedSource(rec);
-          return s !== null && !connected.has(s) && !isOfficialSource(s);
-        });
-        if (available.length === 0) return null;
-        return (
-          <div
-            className="mb-4 rounded-md border border-[var(--border)] bg-[var(--surface)] p-4"
-            data-testid="content-repo-recommended"
-          >
-            <h3 className="m-0 text-base font-semibold">
-              {t("content_repo.recommended.title", "Recommended repositories")}
-            </h3>
-            <ul className="m-0 mt-2 flex list-none flex-col gap-2 p-0">
-              {available.map((rec) => {
-                const source = recommendedSource(rec) as string;
-                return (
-                  <li
-                    key={source}
-                    className="flex flex-wrap items-center gap-2"
-                    data-testid={`content-repo-recommended-${source}`}
-                  >
-                    <span className="font-medium">{rec.title ?? source}</span>
-                    {rec.description && (
-                      <span className="text-sm text-[var(--fg-muted)]">
-                        {rec.description}
-                      </span>
-                    )}
-                    <Button
-                      type="button"
-                      size="sm"
-                      className="ml-auto min-h-11"
-                      onClick={() => handleAddRecommended(rec)}
-                      disabled={Boolean(addingRecommended[source])}
-                      data-testid={`content-repo-recommended-add-${source}`}
-                    >
-                      {t("content_repo.action.add", "Add repository")}
-                    </Button>
-                    {addingRecommended[source] && addingProgress[source] && (
-                      <div
-                        className="flex w-full items-center gap-2"
-                        role="status"
-                        aria-live="polite"
-                        data-testid={`content-repo-recommended-progress-${source}`}
-                      >
-                        <span className="flex items-center gap-2 text-sm text-[var(--fg-muted)]">
-                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                          {addingProgress[source].total > 0
-                            ? `${addingProgress[source].label} (${addingProgress[source].current}/${addingProgress[source].total})`
-                            : addingProgress[source].label}
-                        </span>
-                        {addingProgress[source].total > 0 && (
-                          <DownloadProgress
-                            current={addingProgress[source].current}
-                            total={addingProgress[source].total}
-                            ariaLabel={addingProgress[source].label}
-                            testId={`content-repo-recommended-progress-bar-${source}`}
-                          />
-                        )}
-                      </div>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        );
-      })()}
+      <RecommendedRepoList
+        repos={repos}
+        recommended={recommended}
+        onAdded={refresh}
+      />
 
       {/* Add a repository. */}
       <div

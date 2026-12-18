@@ -17,6 +17,7 @@ import {beforeEach, describe, expect, it, vi} from "vitest";
 
 const listMock = vi.fn();
 const listSetsMock = vi.fn();
+const getLessonMock = vi.fn();
 
 vi.mock("../../storage", () => ({
     getStorage: () => ({
@@ -25,7 +26,7 @@ vi.mock("../../storage", () => ({
             recordBulk: vi.fn(),
             reviewQueue: vi.fn(),
         },
-        contentLoader: {listSets: listSetsMock},
+        contentLoader: {listSets: listSetsMock, getLesson: getLessonMock},
     }),
 }));
 
@@ -66,6 +67,8 @@ function renderCard(userId: string) {
 
 beforeEach(() => {
     listMock.mockReset();
+    // Default: no source lesson can be loaded (#4138 falls back to the answer).
+    getLessonMock.mockReset().mockRejectedValue(new Error("not cached"));
     // Default: the sets behind the test errors are loadable, so the #1445
     // availability filter is a no-op unless a test removes them.
     listSetsMock.mockReset().mockResolvedValue({
@@ -192,5 +195,120 @@ describe("FocusAreasCard", () => {
         // The high-error orphaned set is ignored; the CTA targets the loadable
         // set instead of leading into a removed repo.
         expect(cta).toHaveAttribute("href", "/adaptive-lesson/language-fr-a1");
+    });
+});
+
+/** A lesson as the content ships it since engine#91: minted stable ids. */
+function lessonWith(exercise: unknown) {
+    return {
+        id: "L1",
+        title: "L1",
+        description: null,
+        estimated_minutes: 5,
+        cards: [],
+        steps: [{id: "s1", type: "exercise", title: null, exercise}],
+    };
+}
+
+describe("FocusAreasCard element label (#4138)", () => {
+    it("falls back to the correct answer when the source lesson cannot be loaded", async () => {
+        listMock.mockResolvedValue([
+            makeError({
+                element_key: "opt-mxach1i604pqc",
+                element_type: "multiple_choice",
+                correct_answer: "la maison",
+                error_count: 5,
+            }),
+        ]);
+        renderCard("user-1");
+        const item = await screen.findByTestId(
+            "focus-area-item-opt-mxach1i604pqc",
+        );
+        expect(item).toHaveTextContent("la maison");
+        expect(item).not.toHaveTextContent("opt-mxach1i604pqc");
+    });
+
+    it("shows the option text read from the source lesson for a minted option id", async () => {
+        getLessonMock.mockResolvedValue(
+            lessonWith({
+                id: "ex-mc",
+                stable_id: "exercise-mc0001",
+                type: "multiple_choice",
+                prompt: "p",
+                card_ids: [],
+                distractors: [],
+                options: [
+                    {text: "la maison", correct: true, stable_id: "opt-mxach1i604pqc"},
+                    {text: "le chat", correct: false, stable_id: "opt-mxach1i604uaq"},
+                ],
+            }),
+        );
+        listMock.mockResolvedValue([
+            makeError({
+                element_key: "opt-mxach1i604pqc",
+                exercise_id: "exercise-mc0001",
+                element_type: "multiple_choice",
+                correct_answer: "",
+                error_count: 5,
+            }),
+        ]);
+        renderCard("user-1");
+        const item = await screen.findByTestId(
+            "focus-area-item-opt-mxach1i604pqc",
+        );
+        expect(item).toHaveTextContent("la maison");
+        expect(item).not.toHaveTextContent("opt-mxach1i604pqc");
+        expect(getLessonMock).toHaveBeenCalledWith(
+            "astrapi69/adaptive-learner-content",
+            "language-fr-a1",
+            "01.json",
+        );
+    });
+
+    it("shows the pair's left text, not the right-hand correct answer, for a matching pair id", async () => {
+        getLessonMock.mockResolvedValue(
+            lessonWith({
+                id: "ex-match",
+                stable_id: "exercise-ma0001",
+                type: "matching",
+                prompt: "p",
+                card_ids: [],
+                distractors: [],
+                pairs: [
+                    {left: "merci", right: "danke", stable_id: "pair-mxach1i604pqc"},
+                ],
+            }),
+        );
+        listMock.mockResolvedValue([
+            makeError({
+                element_key: "pair-mxach1i604pqc",
+                exercise_id: "exercise-ma0001",
+                element_type: "matching",
+                correct_answer: "danke",
+                error_count: 4,
+            }),
+        ]);
+        renderCard("user-1");
+        const item = await screen.findByTestId(
+            "focus-area-item-pair-mxach1i604pqc",
+        );
+        expect(item).toHaveTextContent("merci");
+        expect(item).not.toHaveTextContent("danke");
+        expect(item).not.toHaveTextContent("pair-mxach1i604pqc");
+    });
+
+    it("falls back to the element key when neither a label nor an answer exists", async () => {
+        listMock.mockResolvedValue([
+            makeError({
+                element_key: "opt-mxach1i604pqc",
+                correct_answer: "",
+                error_count: 5,
+            }),
+        ]);
+        renderCard("user-1");
+        const item = await screen.findByTestId(
+            "focus-area-item-opt-mxach1i604pqc",
+        );
+        expect(item).toHaveTextContent("opt-mxach1i604pqc");
     });
 });

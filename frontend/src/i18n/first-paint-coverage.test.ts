@@ -76,8 +76,8 @@ function shellKeys(): string[] {
 }
 
 const KEYS = shellKeys();
-// #3378 - every UI language paints first from the subset, not the stale
-// 5-entry SUPPORTED_LANGUAGES list.
+// #3378 - every UI language paints first from the subset, not a hard-coded
+// list of some of them.
 const LANGS = UI_LANGUAGES.map((meta) => meta.code);
 
 describe("first-paint fallback coverage (#2796)", () => {

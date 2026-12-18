@@ -15,12 +15,16 @@
  */
 
 import { Loader2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router";
 
 import ReviewReport from "../../components/progress/ReviewReport";
+import OtherUsersNotice from "../../components/backup/OtherUsersNotice";
 import { useI18n } from "../../hooks/ui/useI18n";
-import { buildSetReview, type SetReview } from "../../lib/statistics/set-review";
+import {useOtherUsersNotice} from "../../hooks/learning/useOtherUsersNotice";
+import {makeLessonLoader} from "../../lib/srs/element-label-resolver";
+import { buildSetReview, weakAreaLabelRows, type SetReview } from "../../lib/statistics/set-review";
+import {useElementLabels} from "../../hooks/learning/useElementLabels";
 import { readLearnerState } from "../../lib/learning/learnerState";
 import PageContainer from "../../shared/layout/PageContainer";
 import { getStorage } from "../../storage";
@@ -28,9 +32,14 @@ import { getStorage } from "../../storage";
 export default function SetSummary() {
   const { setId = "" } = useParams();
   const { t } = useI18n();
+  const userId = readLearnerState().userId;
+  const otherUserIds = useOtherUsersNotice(userId ?? "");
   const [review, setReview] = useState<SetReview | null>(null);
   const [setTitle, setSetTitle] = useState<string>(setId);
   const [loading, setLoading] = useState(true);
+  const labelRows = useMemo(() => weakAreaLabelRows(review), [review]);
+  const loadLesson = useMemo(() => makeLessonLoader(getStorage().contentLoader), []);
+  const elementLabels = useElementLabels(labelRows, loadLesson);
 
   useEffect(() => {
     if (!setId) return;
@@ -83,6 +92,7 @@ export default function SetSummary() {
   return (
     <PageContainer>
       <main data-testid="set-summary">
+        <OtherUsersNotice otherUserIds={otherUserIds} />
         <h1 className="wrap-anywhere text-xl font-semibold text-fg-primary">
           {t("set_summary.title", "Review: {set}").replace("{set}", setTitle)}
         </h1>
@@ -95,6 +105,7 @@ export default function SetSummary() {
           t={t}
           testIdPrefix="set-summary"
           showByLesson
+          elementLabels={elementLabels}
           practiceHref={`/review/${encodeURIComponent(setId)}`}
           backHref={`/content/set/${encodeURIComponent(setId)}`}
         />

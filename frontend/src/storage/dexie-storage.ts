@@ -41,6 +41,7 @@ import {
 import { evaluateBadgesForUser } from "./gamification/badges";
 import {
   getDailyMissionsDexie,
+  getOrCreateDailyMissionsDexie,
   regenerateDailyMissionsDexie,
 } from "./gamification/missions-dexie";
 import { getDb } from "./dexie/db";
@@ -301,6 +302,8 @@ export const dexieStorage: IStorageService = {
   // --- Daily missions (EXP-010 / Phase 56) -----------------------------
   missions: {
     getDaily: (userId, opts) => getDailyMissionsDexie(userId, opts),
+    getOrCreateDaily: (userId, templateIds, opts) =>
+      getOrCreateDailyMissionsDexie(userId, templateIds, opts),
     regenerate: (userId, opts) => regenerateDailyMissionsDexie(userId, opts),
   },
 

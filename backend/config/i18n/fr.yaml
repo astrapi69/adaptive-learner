@@ -301,7 +301,16 @@ dashboard:
   card_recent_sessions: "Sessions récentes"
   card_spaced: Pratique espacée
   card_review_queue: À réviser
+  card_daily_plan: Plan du jour
   card_focus_areas: Points d'attention
+  daily_plan:
+    budget: "{spent} sur {budget} minutes utilisées"
+    today: Aujourd'hui
+    overflow: Ne tient pas aujourd'hui
+    overflow_help: Reporté à demain. Le budget se réinitialise chaque jour.
+    empty: Rien de prévu pour aujourd'hui.
+    minutes: "{n} min"
+    start: "Commencer l'unité du jour"
   card_paused_lessons: Continuer à apprendre
   review_queue:
     loading: "Chargement…"
@@ -886,8 +895,16 @@ settings:
   xp_notifications_help: Animation flottante « +50 XP » à chaque gain.
   badge_notifications: Afficher les notifications de badge
   badge_notifications_help: Notification lorsqu'un nouveau badge est gagné.
-  daily_session_goal: Objectif quotidien de sessions
-  daily_session_goal_help: Sessions par jour comme indicateur de progression.
+  daily_goal_minutes: Objectif d'apprentissage quotidien
+  daily_goal_minutes_help: Minutes par jour. L'anneau montre la progression d'aujourd'hui.
+  daily_plan_enabled: "Plan du jour sur le tableau de bord"
+  daily_plan_enabled_help: "Répartit leçons et révisions dans ton objectif quotidien. Désactivé, tu choisis librement ce que tu apprends."
+  daily_plan_new_share: "Nouveau contenu dans le plan"
+  daily_plan_new_share_help: "La part de ton objectif quotidien qui va aux nouvelles leçons ; le reste va aux révisions. Le temps qu'une part n'utilise pas revient à l'autre."
+  daily_plan_new_share_auto: "Automatique : les éléments les plus courts d'abord"
+  daily_plan_new_share_option: "{n} % de nouveau contenu"
+  minutes: "{n} minutes"
+  daily_goal_progress: "Progression de l'objectif quotidien : {n} sur {m} minutes"
   reset_progress: Réinitialiser la progression
   reset_progress_help: Supprime XP, badges et série. Irréversible.
   reset_confirm_first: Clique encore pour confirmer
@@ -2105,6 +2122,7 @@ lesson:
   nav:
     aria_label: "Navigation entre les étapes"
   action:
+
     prev: "Précédent"
     finish: "Terminer la leçon"
     pause: "Mettre la leçon en pause"
@@ -2443,7 +2461,6 @@ lesson:
       your_answer: "Ta réponse"
       no_answer: "(aucune)"
       weak_areas: "Points faibles"
-    mark_complete: "Marquer comme terminée"
     mark_complete_needs_profile: "Crée un profil d'apprentissage pour enregistrer ta progression"
     mark_complete_failed: "L'enregistrement de la fin de leçon a échoué"
     next_lesson: "Leçon suivante"

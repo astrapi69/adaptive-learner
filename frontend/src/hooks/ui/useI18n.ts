@@ -15,10 +15,9 @@ interface I18nContextValue {
     setLang: (lang: string) => void;
 }
 
-/** The 11 shipped UI-language codes — the picker's source of truth
- *  ({@link UI_LANGUAGES}). Used to validate a persisted / derived language,
- *  NOT the stale 5-entry ``SUPPORTED_LANGUAGES`` constant (which would wrongly
- *  reject a saved ``ko`` / ``ja`` / ``hi`` / ``id`` / ``pt`` / ``tr``). */
+/** The shipped UI-language codes — the picker's source of truth
+ *  ({@link UI_LANGUAGES}). Used to validate a persisted / derived language;
+ *  a hard-coded subset would wrongly reject a saved language outside it. */
 const UI_LANGUAGE_CODES = new Set(UI_LANGUAGES.map((meta) => meta.code));
 
 /** True when ``code`` is one of the shipped UI languages. */

@@ -258,7 +258,7 @@ bereits gesehen hat, nicht zurückrollen.
 
 ### Frontend-Filter
 
-``frontend/src/lib/learning-project.ts`` exponiert
+``frontend/src/lib/learning/learning-project.ts`` exponiert
 ``isStandardProject`` + ``filterStandardProjects``. Drei
 Konsumenten wenden den Filter an:
 
@@ -376,7 +376,7 @@ Refactors als der v1.31.0-Umfang zulässt.
 - ``plugins/adaptive-learner-plugin-gamification/
   adaptive_learner_gamification/badge_service.py`` - die
   vier neuen Prädikate.
-- ``frontend/src/lib/learning-project.ts`` - der
+- ``frontend/src/lib/learning/learning-project.ts`` - der
   Pseudo-Projekt-Filter-Helfer.
 - ``e2e/dexie/dexie-mode.spec.ts`` - das Release-Gate, das
   Dexie-Modus-Regressionen verhindert (Lektions-Spec unter

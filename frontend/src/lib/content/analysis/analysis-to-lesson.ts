@@ -253,14 +253,19 @@ export function isSaveableLesson(summary: GeneratedLessonSummary): boolean {
 // Slug + text helpers
 // ---------------------------------------------------------------------------
 
-/** Reduce arbitrary text to a slug-safe token (the schema's
- *  ``^[a-z0-9]+(-[a-z0-9]+)*$``). Returns "" when nothing survives. */
+/** Reduce arbitrary text to a slug-safe token. Keeps letters and digits of
+ *  every script (lowercased, ``\p{L}`` / ``\p{N}``) and collapses runs of
+ *  anything else to single hyphens. Returns "" when nothing survives.
+ *
+ *  Note: the legacy ``SlugId`` letter class (``\p{Ll}\p{Nd}``) does not cover
+ *  caseless scripts (e.g. Japanese/Chinese ideographs), so ids derived from
+ *  such titles can exceed it. That is intended here: set ids are user-facing
+ *  identities and are not re-validated against ``SlugId`` on save; only
+ *  newly derived ids change, already stored ones stay as they are (#4023). */
 export function slugify(text: string): string {
   return text
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 80);
 }

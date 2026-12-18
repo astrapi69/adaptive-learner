@@ -31,7 +31,7 @@ correct state).
 
 | Check | Severity | Catches | `--fix` |
 |---|---|---|---|
-| `version` | FAIL | README/README-de badges, CLAUDE.md current-state, ROADMAP/backlog headers vs `backend/pyproject.toml` | badges + CLAUDE only; dated prose flagged |
+| `version` | FAIL | README/README-de badges and current-release lines (`scripts/version_display_sites.py`) vs `backend/pyproject.toml` | yes |
 | `plugins` | FAIL | CLAUDE.md / README plugin counts vs `plugins/` dirs on disk | yes |
 | `test-counts` | WARN | CLAUDE.md `backend+plugins+Vitest=total` arithmetic; README test badges; optional real pytest/vitest collection (`--test-counts`, 5% drift) | total + badges |
 | `feature-completeness` | WARN | README may not mention features shipped since its version badge (changelog `###` headings) | no (human writing) |
@@ -75,11 +75,11 @@ python3 scripts/verify_docs.py --fix                   # auto-fix
 
 Only mechanically-safe drift is rewritten: version badges, plugin
 counts, the CLAUDE.md test-total arithmetic, README test badges, and
-i18n sync. Anything needing human writing (dated/phase prose in
-ROADMAP/backlog, missing help pages, feature lists) is **flagged,
-never edited**. ROADMAP/backlog version headers are deliberately
-non-fixable because the version sits inside dated, phase-specific
-prose that a naive replace would falsify.
+i18n sync. Anything needing human writing (missing help pages,
+feature lists) is **flagged, never edited**. The ROADMAP/backlog
+dated-prose version headers were checked here until 2026-12-15; both
+files point to `STATUS.md` now, which names the newest release from
+GitHub.
 
 ## Post-release checklist
 

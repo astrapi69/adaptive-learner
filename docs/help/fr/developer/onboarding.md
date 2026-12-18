@@ -6,6 +6,10 @@ Contrairement aux pages [Architecture](architecture.md) et
 page vous guide pour *réaliser* votre première correction de bogue de bout
 en bout, d'un clone tout neuf à une pull request fusionnée.
 
+L'état actuel du projet (ce qui est en cours, ce qui attend quoi, le
+plan) se trouve dans [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md).
+Lisez-le d'abord ; chaque issue ouverte figure dans [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md).
+
 ## 1. Mettre en place l'environnement de développement
 
 Prérequis : **Python 3.12** (la contrainte du backend est `~3.12`),
@@ -128,10 +132,11 @@ make test-plugin-gamification
 
 Pour les changements qui touchent à la sauvegarde, il existe une porte
 supplémentaire, le `BACKUP-AKZEPTANZTEST` : un véritable aller-retour
-Export → Import. Une exécution verte de `backup-e2e.yml` sur la PR
-vaut cette preuve ; elle se lance d'elle-même quand la PR touche un
-chemin de sauvegarde et vérifie chaque table de sauvegarde par la
-vraie interface. L'aller-retour manuel avec des données réelles reste
+Export → Import. Une exécution verte de `backup-e2e.yml` déclenchée à
+la main sur la branche de la PR
+(`gh workflow run backup-e2e.yml --ref <branch>`) vaut cette preuve ;
+elle vérifie chaque table de sauvegarde par la vraie interface.
+L'aller-retour manuel avec des données réelles reste
 nécessaire pour ce que seul un vrai appareil montre (mode standalone,
 éviction du stockage). Les tests unitaires seuls ne justifient jamais
 la fusion d'un changement de sauvegarde.
@@ -302,4 +307,4 @@ Détails : [Architecture](architecture.md).
 | Format du contenu des leçons | [Rédiger du contenu de leçon](authoring-content.md) |
 | i18n | [i18n](i18n.md) |
 | Déploiement | [Déploiement](deployment.md) |
-| Feuille de route | [`docs/ROADMAP.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/docs/ROADMAP.md) |
+| État du projet | [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md), [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md) |

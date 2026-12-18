@@ -135,8 +135,5 @@ make docs-build     # χτίζει στατικό site στο site/
 - **Το `make dev` κρασάρει με "port already in use"**: μια άλλη
   εκτέλεση AdaptiveLearner εξακολουθεί να τρέχει. `make dev-down`
   ή `pkill -f uvicorn`.
-- **Οι δοκιμές αποτυγχάνουν με "duplicate column name"**: μια
-  μετεγκατάσταση Alembic άλλαξε το σχήμα. Διέγραψε
-  `backend/adaptive_learner.db` και εκτέλεσε ξανά.
 - **Το `bun run build` αποτυγχάνει στο Node 18**: αναβάθμισε σε
   Node 24. Το Vite 8 το απαιτεί.

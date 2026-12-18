@@ -58,6 +58,7 @@ não o podem fazer:
   legível por máquina (Draft 2020-12). Referencia-o a partir de um
   `.json` de lição através de uma chave `"$schema"` de nível de topo
   para obteres autocompletar do IDE e validação inline.
+  Endereço público (para uma IA que não consegue ler este repositório): <https://raw.githubusercontent.com/astrapi69/adaptive-learner-content-template/main/schema/lesson.schema.json>
 - `schema/quality-rules.json`: os mínimos de qualidade partilhados
   (p. ex. número de exercícios, número de respostas aceites de
   free-text), como espelho da engine. O validador de conteúdo do lado
@@ -235,7 +236,7 @@ A referência de formato completa, campo a campo - cada campo, cada
 tipo de exercício, cada modo de cloze, com exemplos JSON validados
 pela suite de testes da engine - fica na **referência da engine**:
 
-- [learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md)
+- [learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md) <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
   - a referência canónica do formato de lição para autores e
   validadores de terceiros (sem necessidade de checkout da app)
 - o esquema legível por máquina empacotado com cada release da
@@ -317,7 +318,7 @@ esquema do núcleo: uma lição que os usa declara-os em
 `requires_extensions`, e o payload é validado pela extensão
 registada, nunca pelo esquema do núcleo. O mecanismo está descrito na
 referência da engine
-[learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md).
+[learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md). <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
 A app adotou cinco tipos de extensão (`SUPPORTED_EXT_EXERCISE_TYPES`
 no `ExerciseDispatcher`; um portão de paridade mantém o dispatcher e
 o load guard em sincronia, de forma que tudo o que é carregável é
@@ -348,7 +349,7 @@ mesmo JSON de lição e define `requires_extensions` (versionado, p. ex.
 
 Cada bloco é o objeto de exercício tal como aparece num `.json` de
 lição; os dados específicos do tipo ficam sob `ext_payload`. A
-referência canónica dos campos é o `docs/extensions.md` da engine.
+referência canónica dos campos é o `docs/extensions.md` da engine. <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
 
 ```json
 {
@@ -529,7 +530,7 @@ exemplos JSON e as regras semânticas (marcadores `___` de cloze ==
 `blanks`, integridade referencial de `card_ids`, disjunção
 accept/distractor no multiselect, exatamente-uma-correta no
 picture-choice) - fica na referência da engine:
-[learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md).
+[learn-content-engine - `docs/lesson-format.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/lesson-format.md). <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
 Cada exemplo JSON aí é extraído e validado pela suite de testes da
 engine, por isso a referência não pode apodrecer. As convenções de
 autoria específicas da app abaixo permanecem aqui.
@@ -926,7 +927,7 @@ MESMAS verificações:
    verificação baseada em regras é o portão.
 2. **Na CI do repo de conteúdo.** Um Pull Request a
    `astrapi69/adaptive-learner-content` executa o seu próprio
-   `scripts/validate_content.py` (estrutura contra o espelho de
+   `scripts/validate_content.py` (estrutura contra o espelho de <!-- doc-ref-exempt: a path in the content repositories -->
    esquema fixado à engine e vendorizado + valores mínimos de
    qualidade) mais um portão de conformidade com a engine
    (`learn-content-engine` `validate()` sobre cada lição), de forma

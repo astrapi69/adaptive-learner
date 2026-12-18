@@ -1,17 +1,17 @@
 {
   "TC": {
-    "highest": 1016,
+    "highest": 1041,
     "retired": [
       642,
       959
     ]
   },
   "TS": {
-    "highest": 142,
+    "highest": 144,
     "retired": []
   },
   "RTC": {
-    "highest": 99,
+    "highest": 100,
     "retired": []
   },
   "RTS": {

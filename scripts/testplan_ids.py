@@ -13,6 +13,9 @@ Plans and prefixes (case / suite):
 
   TC / TS    docs/manual-tests/testplan-adaptive-learner.md (DE) and its -en
              sibling. DE and EN carry the SAME ID for the same case/suite.
+             Since the split (#4037) that pair is an index; the IDs live in
+             the module pairs docs/manual-tests/<group>/<name>.md and
+             <name>-en.md, one table row per case (#4056, testplan_modules.py).
   RTC / RTS  docs/reference/MANUAL-TESTPLAN.md
   LTC / LTS  launcher/TESTPLAN.md
   GTC / GTS  docs/manual-tests/geraete-check-liste.md
@@ -527,41 +530,73 @@ def check_plan(
     plans: list[ParsedPlan],
     register: dict[str, dict[str, object]],
 ) -> Result:
-    """Check one ID space (one file, or the DE/EN pair)."""
+    """Check one ID space (one file, or the DE/EN pair).
+
+    Index-only plans (no ``- [ ]`` checkpoints, just pointers to modular
+    test plan files) are valid: the detailed test cases live in modular
+    files under ``docs/manual-tests/*/``. When both plans in a pair are
+    index-only, this function only notes it; ``check`` then checks the IDs
+    in the module pairs (``testplan_modules.check_modules``, #4056).
+    """
     result = Result()
-    per_file: list[dict[int, Box]] = []
-    for plan in plans:
-        if not plan.boxes:
+    empty_plans = [p for p in plans if not p.boxes]
+    non_empty_plans = [p for p in plans if p.boxes]
+
+    if empty_plans and non_empty_plans:
+        # Mixed: one plan has checkpoints, the other doesn't - that's a problem
+        for plan in empty_plans:
             result.findings.append(
                 f"{plan.path} contains no '- [ ]' checkpoint - an empty plan would pass "
                 "vacuously (basis missing)"
             )
+        return result
+
+    if empty_plans:
+        # All plans are index-only. A single plan being empty is an error
+        # (basis missing); a DE/EN pair both being empty is valid (index files).
+        if len(plans) == 1:
+            result.findings.append(
+                f"{plans[0].path} contains no '- [ ]' checkpoint - an empty plan would pass "
+                "vacuously (basis missing)"
+            )
             return result
+        # Both DE and EN are index-only: skip ID checks
+        counts = " / ".join(p.path.name for p in plans)
+        result.notes.append(
+            f"testplan-ids {spec.prefix}: {counts} index-only plan(s), no checkpoints "
+            f"(detailed cases in modular test plan files), "
+            f"register highest {format_id(spec.prefix, _highest(register, spec.prefix))}, "
+            f"{len(_retired(register, spec.prefix))} retired"
+        )
+        return result
+
+    per_file: list[dict[int, Box]] = []
+    for plan in non_empty_plans:
         per_file.append(_check_ids_in_file(plan, spec.prefix, result))
 
     present = set().union(*(set(ids) for ids in per_file))
-    if len(plans) == 2:
+    if len(non_empty_plans) == 2:
         de_ids, en_ids = set(per_file[0]), set(per_file[1])
         for number in sorted(de_ids - en_ids):
             result.findings.append(
-                f"{format_id(spec.prefix, number)} exists only in {plans[0].path} "
+                f"{format_id(spec.prefix, number)} exists only in {non_empty_plans[0].path} "
                 f"(line {per_file[0][number].line_no})"
             )
         for number in sorted(en_ids - de_ids):
             result.findings.append(
-                f"{format_id(spec.prefix, number)} exists only in {plans[1].path} "
+                f"{format_id(spec.prefix, number)} exists only in {non_empty_plans[1].path} "
                 f"(line {per_file[1][number].line_no})"
             )
-        _check_pair_mapping(plans[0], plans[1], result)
+        _check_pair_mapping(non_empty_plans[0], non_empty_plans[1], result)
     _check_register_bounds(spec.prefix, present, register, result)
 
-    counts = " / ".join(f"{p.path.name} {len(p.boxes)}" for p in plans)
+    counts = " / ".join(f"{p.path.name} {len(p.boxes)}" for p in non_empty_plans)
     result.notes.append(
         f"testplan-ids {spec.prefix}: {counts} checkpoints, {len(present)} distinct IDs, "
         f"register highest {format_id(spec.prefix, _highest(register, spec.prefix))}, "
         f"{len(_retired(register, spec.prefix))} retired"
     )
-    _check_suites(spec, plans, register, result)
+    _check_suites(spec, non_empty_plans, register, result)
     return result
 
 
@@ -573,6 +608,11 @@ def _read_plans(root: Path, spec: PlanSpec) -> list[ParsedPlan] | str:
             return f"{path} not found - cannot check {spec.prefix} IDs (basis missing)"
         plans.append(parse_plan(rel, path.read_text(encoding="utf-8")))
     return plans
+
+
+def _is_index_pair(plans: list[ParsedPlan]) -> bool:
+    """A DE/EN pair without a single checkpoint: an index of the module files."""
+    return len(plans) == 2 and not any(plan.boxes for plan in plans)
 
 
 def check(root: Path = REPO, prefixes: tuple[str, ...] | None = None) -> Result:
@@ -593,6 +633,13 @@ def check(root: Path = REPO, prefixes: tuple[str, ...] | None = None) -> Result:
         sub = check_plan(spec, plans, register)
         result.findings.extend(sub.findings)
         result.notes.extend(sub.notes)
+        if _is_index_pair(plans):
+            # Imported here: testplan_modules imports this module.
+            from testplan_modules import check_modules
+
+            sub = check_modules(root, spec, register)
+            result.findings.extend(sub.findings)
+            result.notes.extend(sub.notes)
     return result
 
 
@@ -788,6 +835,11 @@ def assign(root: Path = REPO, manual: dict[int, int] | None = None) -> AssignOut
     ``manual`` maps a DE checkbox line to its EN checkbox line for the cases
     the automatic pairing refuses (a section whose checkboxes are ordered
     differently in DE and EN). Those decisions are made by a human.
+
+    A DE/EN pair whose plans both carry no checkpoint is an index of the
+    modular plan files (#4037): the pair itself is left as it is (#4053), and
+    the ``TC-XXXX`` / ``TS-XXXX`` placeholders of its module pairs get their
+    numbers instead (#4056).
     """
     register_path = root / REGISTER_REL
     register = load_register(register_path)
@@ -796,6 +848,11 @@ def assign(root: Path = REPO, manual: dict[int, int] | None = None) -> AssignOut
         plans = _read_plans(root, spec)
         if isinstance(plans, str):
             raise RegisterError(plans)
+        if _is_index_pair(plans):
+            from testplan_modules import assign_modules
+
+            assign_modules(root, spec, register, out)
+            continue
         counter = [_highest(register, spec.prefix)]
         if len(plans) == 2:
             _assign_pair(spec, plans[0], plans[1], counter, out, manual or {})

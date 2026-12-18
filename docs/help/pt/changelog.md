@@ -1,10 +1,47 @@
-# Novidades (v1.61 – v2.18)
+# Novidades (v1.61 – v2.19)
 
 Uma visão geral orientada ao utilizador dos lançamentos desde a
 v1.61.0. As notas técnicas completas por versão estão em
 [GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases).
 
 ---
+
+## v2.19.0 - Um plano diário, revisão com contexto
+
+- **Plano diário**: o painel pode planear o teu dia. Ativa-o em
+  Configurações > Aprendizagem > Motivação e rotina. Distribui as revisões
+  pendentes e a lição seguinte de cada set começado pelo teu tempo diário,
+  mostra o que já não cabe, e «Começar a unidade de hoje» abre o item
+  seguinte. Uma segunda definição decide que parte do plano vai para
+  matéria nova. Com o plano ativo, as missões do dia seguem-no.
+- **Objetivo diário em minutos**: o objetivo diário conta minutos e aparece
+  como um anel de progresso.
+- **Revisão com contexto**: cada passo de revisão oferece a teoria da lição
+  de onde vem. Na sessão de revisão, na sessão aleatória, na prática sem
+  fim, na lição adaptativa e em «Repetir erros», um exercício de associação
+  mantém os rótulos das colunas e a saída de voz do seu set em vez de
+  «Termo / Tradução», e os exemplos aparecem como na lição. As áreas de
+  foco e o relatório de revisão nomeiam cada elemento pelo seu texto em vez
+  de um identificador interno.
+- **Cabeçalho compacto**: no telemóvel, ou com o teclado aberto, as lições
+  mostram um cabeçalho compacto; o botão Opções abre o título e os detalhes
+  da sessão. Num telemóvel estreito as opções da lição ficam dentro do
+  ecrã. No Safari do iPhone a página já não fica meio deslocada depois de
+  escreveres uma resposta e avançares.
+- **Cópias de segurança**: uma cópia guarda só o estudante atual. Ao
+  restaurá-la, o registo de diagnóstico e o interruptor de diagnóstico do
+  dispositivo que restaura ficam como estão, e a cópia completa em
+  Configurações > Dados > Exportação de dados contém o mesmo que «Criar
+  backup». O formato da cópia continua em 1.10.0.
+- **Lições e sets**: lições com títulos numa escrita não latina já não vão
+  parar ao mesmo set, e criar uma lição já não substitui um set teu com o
+  mesmo nome. As tuas próprias lições mostram «Sua lição». Remover um
+  repositório de conteúdo apaga as suas lições descarregadas, como diz a
+  confirmação. Uma ligação curta para um set acabado de publicar abre-o
+  logo na primeira visita.
+- **Escrever lições com uma IA**: uma nova página de ajuda indica as
+  ligações públicas a dar a uma IA de chat, oferece um prompt para copiar
+  e mostra como verificar o resultado.
 
 ## v2.18.0 - Repor a partir de uma cópia de segurança, uma revisão mais calma
 

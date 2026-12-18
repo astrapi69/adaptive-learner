@@ -8,6 +8,10 @@ olarak (sistemin *ne* olduğunu açıklarlar), bu sayfa ilk hata
 düzeltmeni baştan sona *yapmanda* sana eşlik eder - taze bir klondan
 merge edilmiş bir pull request'e kadar.
 
+Projenin şu anki durumu (üzerinde çalışılanlar, neyin neyi beklediği,
+plan) [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md) dosyasında.
+Önce onu oku; açık her issue [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md) dosyasında.
+
 ## 1. Geliştirme ortamını kur
 
 Ön koşullar: **Python 3.12** (arka uç kısıtı `~3.12`),
@@ -128,9 +132,10 @@ make test-plugin-gamification
 
 Yedeğe dokunan değişiklikler için ek bir kapı vardır,
 `BACKUP-AKZEPTANZTEST`: gerçek bir Dışa aktar → İçe aktar
-gidiş-dönüşü. PR üzerindeki yeşil bir `backup-e2e.yml` koşusu da bu
-kanıt sayılır; PR bir yedekleme yoluna dokunduğunda kendiliğinden
-çalışır ve her yedekleme tablosunu gerçek arayüz üzerinden denetler.
+gidiş-dönüşü. PR'nin dalında elle tetiklenen yeşil bir
+`backup-e2e.yml` koşusu
+(`gh workflow run backup-e2e.yml --ref <branch>`) da bu kanıt sayılır;
+her yedekleme tablosunu gerçek arayüz üzerinden denetler.
 Yalnızca gerçek bir cihazın gösterdikleri için (standalone modu,
 depolamanın boşaltılması) gerçek verilerle elle gidiş-dönüş hâlâ
 gerekir. Birim testleri tek başına bir yedekleme merge'ünü asla haklı
@@ -299,4 +304,4 @@ Ayrıntılar: [Mimari](architecture.md).
 | Ders içeriği formatı | [Ders içeriği oluşturma](authoring-content.md) |
 | i18n | [Uluslararasılaştırma](i18n.md) |
 | Dağıtım | [Dağıtım](deployment.md) |
-| Yol haritası | [`docs/ROADMAP.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/docs/ROADMAP.md) |
+| Proje durumu | [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md), [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md) |

@@ -8,6 +8,10 @@
 ページとは異なり、このページは最初のバグ修正を、新しいクローンから
 マージされたプルリクエストまで、端から端まで*実際に行う*手順を案内します。
 
+プロジェクトの現状（進行中の作業、何が何を待っているか、計画）は
+[`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md) にあります。
+まずこれを読んでください。未解決の issue はすべて [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md) にあります。
+
 ## 1. 開発環境をセットアップする
 
 前提条件: **Python 3.12**（バックエンドの制約は`~3.12`）、
@@ -127,9 +131,7 @@ make test-plugin-gamification
 
 バックアップに関わる変更には追加のゲート`BACKUP-AKZEPTANZTEST`が
 あります。実際のエクスポート → インポートのラウンドトリップです。
-PR上で`backup-e2e.yml`の実行がグリーンなら、それも証拠になります。
-PRがバックアップのパスに触れると自動的に実行され、実際のUIを通して
-すべてのバックアップテーブルを確認します。実機でしか分からないこと
+PRのブランチ上でディスパッチした`backup-e2e.yml`の実行（`gh workflow run backup-e2e.yml --ref <branch>`）がグリーンなら、それも証拠になります。実際のUIを通してすべてのバックアップテーブルを確認します。実機でしか分からないこと
 （スタンドアロンモード、ストレージの退避）には、実データでの手動の
 ラウンドトリップが引き続き必要です。ユニットテストだけでは、
 バックアップのマージを正当化することは決してできません。
@@ -299,4 +301,4 @@ plugins/        PluginForge plugins (one package each; the
 | レッスンコンテンツの形式 | [レッスンコンテンツのオーサリング](authoring-content.md) |
 | i18n | [i18n](i18n.md) |
 | デプロイ | [デプロイ](deployment.md) |
-| ロードマップ | [`docs/ROADMAP.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/docs/ROADMAP.md) |
+| プロジェクトの現状 | [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md), [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md) |

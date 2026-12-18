@@ -6,6 +6,10 @@ Anders als die Seiten [Architektur](architecture.md) und
 Seite dich durch das *Tun* deines ersten Bug-Fixes - vom frischen
 Klon bis zum gemergten Pull Request.
 
+Wo das Projekt gerade steht (woran gearbeitet wird, was worauf wartet,
+der Plan), steht in [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md).
+Lies sie zuerst; jedes offene Issue steht in [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md).
+
 ## 1. Entwicklungsumgebung einrichten
 
 Voraussetzungen: **Python 3.12** (die Backend-Vorgabe ist `~3.12`),
@@ -129,9 +133,10 @@ make test-plugin-gamification
 
 Bei backup-relevanten Änderungen gibt es ein zusätzliches Gate, den
 `BACKUP-AKZEPTANZTEST`: ein echter Export-→-Import-Round-Trip. Als
-Nachweis gilt auch ein grüner `backup-e2e.yml`-Lauf auf dem PR; er
-läuft automatisch, wenn der PR einen Backup-Pfad berührt, und prüft
-jede Backup-Tabelle durch die echte Oberfläche. Den manuellen
+Nachweis gilt auch ein grüner `backup-e2e.yml`-Lauf, der auf dem
+Branch des PRs gestartet wurde
+(`gh workflow run backup-e2e.yml --ref <branch>`); er prüft jede
+Backup-Tabelle durch die echte Oberfläche. Den manuellen
 Round-Trip mit echten Daten brauchst du weiterhin für das, was nur ein
 echtes Gerät zeigt (Standalone-Modus, Speicherverdrängung). Unit-Tests
 allein rechtfertigen niemals einen Backup-Merge.
@@ -302,4 +307,4 @@ Details: [Architektur](architecture.md).
 | Lektionsinhalt-Format | [Lektionsinhalte erstellen](authoring-content.md) |
 | i18n | [i18n](i18n.md) |
 | Deployment | [Deployment](deployment.md) |
-| Roadmap | [`docs/ROADMAP.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/docs/ROADMAP.md) |
+| Projektstand | [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md), [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md) |

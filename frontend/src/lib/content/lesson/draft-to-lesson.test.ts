@@ -67,7 +67,7 @@ describe("draft-to-lesson", () => {
         expect(set.target_language).toBe("fr");
         expect(set.source_language).toBe("de");
         expect(set.title_native).toBe("Bases du français");
-        expect(set.origin).toBe("imported");
+        expect(set.origin).toBe("authored");
         expect(set.lessons).toHaveLength(1);
     });
 

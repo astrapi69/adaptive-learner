@@ -77,6 +77,10 @@ Show the owner the summary and wait for confirmation.
 
 `make release-outdated` reports every dependency surface (it always exits 0; a surface it cannot check says so). Apply routine bumps (patch and minor) by PR; a major gets its own session. Check the `pluginforge` pin in `backend/pyproject.toml` and every `plugins/*/pyproject.toml` against PyPI (`pip index versions pluginforge`); it is not under `sync-versions`, and when it drifts more than once between releases it goes under it. Rules: `lessons/release-packaging.md`.
 
+### Step 4c: FeatureShots
+
+The screenshots of `e2e/visual/features/` are rendered here, once per release (`quality-checks.md` "Feature Screenshots"): `gh workflow run feature-screenshots.yml --ref develop -f update=all`, then review every changed PNG of its `feature-screenshots` artifact and commit the wanted ones by PR, with the `shot-pending` markers of the rendered rows dropped. That PR is merged before the cut dispatch, which copies develop. A PNG that shows a broken state is a bug, fixed by PR before the cut.
+
 ### Rehearse
 
 - `gh workflow run release-prepare.yml -f version=<develop's own version>`: the gate on develop's tree, read-only token.
@@ -149,9 +153,9 @@ Neither workflow can do it: `release.yml` cuts from develop, `release-finish.yml
 
 - `docs/journal/chat-journal-session-{today}.md`: version, date, main changes, the run ids of the checklist.
 - `make docs-checklist VERSION=X.Y.Z` prints the docs to-do list of the changelog's features (README, CLAUDE.md, help pages); work it off.
-- `docs/ROADMAP.md`: mark what shipped, then archive (`python3 scripts/archive_completed_task.py --id <ID>`).
-- `docs/ROADMAP.md` + `docs/backlog.md` header prose: `make roadmap-header-bump`, then refine by hand; `verify-docs-discipline` must report zero version WARNs (#2503).
-- ROADMAP "Blocked / Upstream Wait": does this tag trigger a held entry? Then un-draft, merge, archive.
+- `make status`: STATUS.md names the release under "Now", and `status/waits.yaml` drops the issues the release closed; `make status-check` reports a match with GitHub.
+- `waits: external` entries in `status/waits.yaml`: does this tag trigger one? Then un-draft and merge its held PR, move its issue on and update the entry.
+- `status/plan.md`: the owner's plan; adjust it only on the owner's word.
 - `CLAUDE.md` on new endpoints or architectural changes; `lessons-learned.md` when the release taught something.
 
 ## Final checklist
@@ -162,6 +166,7 @@ Missing items block the release. A tick for work a workflow did carries its RUN 
 - [ ] Commits since the last tag reviewed; version confirmed by the owner
 - [ ] `changelog/releases/vX.Y.Z.md` with the template sections, and `docs/help/*/changelog.md` in all 8 languages, on develop
 - [ ] pluginforge and the routine dependency bumps on develop
+- [ ] FeatureShots rendered and reviewed on develop (Step 4c), RUN ID
 - [ ] A release that touches backup or restore: the manual round trip of `quality-checks.md` (BACKUP-AKZEPTANZTEST) is done, by the owner
 - [ ] Rehearsed (#3976): `release-prepare.yml` on develop and the rehearse dispatch of `release.yml`, RUN IDs
 - [ ] develop's CI green on the cut commit (ruff, mypy, pre-commit), RUN ID
@@ -175,7 +180,7 @@ Missing items block the release. A tick for work a workflow did carries its RUN 
 - [ ] `publish-image.yml` green, RUN ID: it proves the anonymous pull, the arm64 start, the per-arch size gates and the version agreement
 - [ ] Completeness checkpoint passed; release published
 - [ ] Docs site deployed and verified
-- [ ] Journal entry, docs checklist worked off, ROADMAP marked and archived, header prose refreshed (0 version WARNs), "Blocked / Upstream Wait" read
+- [ ] Journal entry, docs checklist worked off, `make status` run and `make status-check` matching GitHub, `waits: external` entries read
 - [ ] `CLAUDE.md` updated (if needed)
 
 ## Troubleshooting

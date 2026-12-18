@@ -30,7 +30,7 @@ Release-Session v2.17.0, begonnen am 2026-10-28. Abweichung vom Ablauf: Der Rele
   - **Falsch, korrigiert in 21c145a3a:**
     - Der Lernleitfaden und die Lernfragen schicken den Verlauf der Sitzungen mit. Die Lernfragen fehlten in der Funktionsliste.
     - Die ausführliche Auswertung zeigt den Teilen-Knopf immer.
-    - Der Repo-Abgleich läuft beim Laden jeder Seite. Die Ausnahmeliste hielt auch bei Direktlinks nicht: Pages leitet `/onboarding` auf `/onboarding/` um, und `HIDE_ON` vergleicht exakt.
+    - Der Repo-Abgleich läuft beim Laden jeder Seite. Die Ausnahmeliste hielt auch bei Direktlinks nicht: Pages leitet `/onboarding` auf `/onboarding/` um, und `HIDE_ON` vergleicht exakt. <!-- doc-ref-exempt: historische Nennung, die Konstante wurde mit #4046 durch FUNNEL_ROUTES ersetzt -->
   - **Prüfung:** Vorprüfung am deutschen Master vom Code her (Runde 8: kein Satz mehr falsch). Blinde Rückübersetzung in Runde 7 (28 Texte), 8 (15) und 9 (4); Runde 9 ohne mittlere oder hohe Abweichung.
 - Commit: 21c145a3a.
 

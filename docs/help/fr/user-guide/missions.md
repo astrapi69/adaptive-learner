@@ -14,6 +14,14 @@ basé sur :
 - Votre statut d'éligibilité (nouveau/actif/vétéran)
 - La difficulté configurée (facile/moyen/difficile ou un mix)
 
+Avec le **plan du jour** activé (**Paramètres > Apprentissage >
+Motivation et routine**, « Plan du jour sur le tableau de bord »), les
+missions d'un nouveau jour suivent le plan : terminer les leçons prévues
+pour aujourd'hui, réviser les éléments prévus et apprendre votre objectif
+quotidien lorsqu'il est de 15 ou 30 minutes. Ces missions peuvent revenir
+le lendemain. Une fois qu'un jour a ses missions, elles restent les mêmes
+pour ce jour.
+
 Les missions utilisent les **données existantes** - aucun nouveau suivi
 n'est requis au-delà du tableau `UserMission`.
 

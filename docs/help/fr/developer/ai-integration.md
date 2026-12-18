@@ -52,14 +52,17 @@ pour éviter les biais.
 
 ## La matrice d'invites (42 cellules)
 
-Les invites système vivent dans `backend/config/sessions/` sous
-`{méthode}_{étape}.txt`. Chaque fichier est un template Jinja2 avec :
+`plugins/adaptive-learner-plugin-session/adaptive_learner_session/prompts.py`
+contient un `dict[méthode, dict[étape, dict[langue, str]]]` - six
+méthodes, sept étapes, deux langues (de / en), 84 cellules. Chaque
+cellule tient en une ou deux phrases qui fixent le rôle de l'IA et la
+tâche de l'étape. Un bloc de contexte (« Learning project: 'X' | Goal:
+'Y'. Profile hint: … ») y est ajouté au moment de la composition.
 
-- `{{ topic }}` - le sujet d'apprentissage du projet
-- `{{ goal }}` - l'objectif d'apprentissage
-- `{{ language }}` - la langue de la session
-- `{{ step }}` - l'étape courante du cycle (1-7)
-- `{{ history_summary }}` - résumé des échanges précédents
+En mode Dexie, les invites sont exportées telles quelles vers
+`frontend/src/data/session-prompts.json` et chargées par
+`frontend/src/storage/ai/prompts.ts`. Même texte, même format de bloc
+de contexte - aucune dérive possible.
 
 ---
 

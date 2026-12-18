@@ -7,10 +7,9 @@
  * the newer-side-wins merge.
  */
 
-import {describe, expect, it} from "vitest";
-
 import {
     dropApiKeyFields,
+    otherUserIdsOnDevice,
     parseTimestamp,
     recordBelongsToUser,
     rowsBelongToUser,
@@ -18,6 +17,9 @@ import {
     type ScopedIdSets,
 } from "./backup-scope";
 import {BACKUP_TABLES, type BackupTableSpec} from "./backup-tables";
+import "fake-indexeddb/auto";
+import {afterEach, beforeEach, describe, expect, it} from "vitest";
+import {_resetDbForTests, getDb} from "../dexie/db";
 
 const USER = "u-1";
 
@@ -27,6 +29,14 @@ const SCOPES: ScopedIdSets = {
     sessionIds: new Set(["s-1"]),
     conversationIds: new Set(["conv-1"]),
 };
+
+beforeEach(async () => {
+    await _resetDbForTests();
+});
+
+afterEach(async () => {
+    await _resetDbForTests();
+});
 
 function spec(scope: BackupTableSpec["scope"]): BackupTableSpec {
     return {store: "users", timestampField: "updated_at", appendOnly: false, scope};
@@ -156,5 +166,36 @@ describe("spec sanity against the real table map", () => {
             .filter(([, tableSpec]) => tableSpec.scope === "self")
             .map(([table]) => table);
         expect(selfScoped).toEqual(["users"]);
+    });
+});
+
+describe("#3790 otherUserIdsOnDevice", () => {
+    async function seedUsers(ids: string[]) {
+        const db = getDb();
+        await db.users.clear();
+        const now = "2026-10-17T09:00:00Z";
+        await db.users.bulkAdd(
+            ids.map((id) => ({
+                id,
+                name: id,
+                language: "de",
+                email: `${id}@example.com`,
+                created_at: now,
+                updated_at: now,
+            })),
+        );
+        return db;
+    }
+
+    it("lists every id on the device except the current user", async () => {
+        const db = await seedUsers(["u-1", "u-2", "u-3"]);
+        const others = await otherUserIdsOnDevice(db, "u-1");
+        expect(others).toEqual(["u-2", "u-3"]);
+    });
+
+    it("returns an empty list when the current user is the only one", async () => {
+        const db = await seedUsers(["u-1"]);
+        const others = await otherUserIdsOnDevice(db, "u-1");
+        expect(others).toEqual([]);
     });
 });

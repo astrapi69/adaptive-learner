@@ -51,6 +51,8 @@ import { LessonModeProvider } from "../../../hooks/lesson/modes/useLessonMode";
 import { useLessonStepState } from "../../../hooks/lesson/session/useLessonStepState";
 import { clearHintUsage } from "../../../lib/hints/hint-usage";
 import { isPlayableExerciseStep } from "../../../lib/lesson/lesson-step-state";
+import type { LessonMode } from "../../../lib/learning/lessonModePref";
+import type { StepResultsSource } from "../../../hooks/lesson/session/useLessonStepState";
 import RunnerFooter from "./RunnerFooter";
 import { FooterStatusProvider } from "./footer-status";
 import RunnerHeader from "./RunnerHeader";
@@ -61,9 +63,11 @@ import type {
   RunnerHeaderExtraRenderer,
   RunnerPolicy,
   RunnerSource,
+  RunnerStepContentRenderer,
+  RunnerStepState,
   RunnerSummaryRenderer,
 } from "./types";
-import { useRunStepResults } from "./useRunStepResults";
+import { useRunStepResults, type RunStepResults } from "./useRunStepResults";
 
 export interface LessonRunnerProps {
   source: RunnerSource;
@@ -72,13 +76,28 @@ export interface LessonRunnerProps {
   summary: RunnerSummaryRenderer;
   /** Optional header extension (transparency block, countdown ring). */
   headerExtra?: RunnerHeaderExtraRenderer;
+  /** Lesson chrome (options bar, tension, mascot, combo, timed status) that
+   *  the shell does not know about; rendered between progress and step,
+   *  where the lesson's sticky options row has always sat. Only slice 4
+   *  (lesson) consumes this; the other five runners leave it out. */
+  children?: ReactNode;
+  /** Optional step-content render prop (slice 4, the lesson's locked-step
+   *  UI via LessonStepView). Receives the shell's OWN step state, so the
+   *  page's step view and the footer share one two-phase state machine;
+   *  the shell mounts useLessonStepState exactly once. Without it the
+   *  shell renders RunnerStep. */
+  stepContent?: RunnerStepContentRenderer;
+  /** Reports the shell's ``checked`` flag upward (slice 4): the lesson's
+   *  tension and timed chrome react to the graded answer, and only the
+   *  shell knows when it flips. */
+  onCheckedChange?: (checked: boolean) => void;
 }
 
-/** The policy's pinned mode around the content; ``"inherit"`` is slice 4's. */
-function RunnerMode({ mode, children }: { mode: RunnerPolicy["mode"]; children: ReactNode }) {
-  // TODO(#3169) slice 4: the lesson inherits the learner's own choice.
-  if (mode === "inherit") return <>{children}</>;
-  return <LessonModeProvider mode={mode}>{children}</LessonModeProvider>;
+/** The policy's pinned mode around the chrome and content; ``"inherit"``
+ *  (slice 4, the lesson) provides the learner's own choice off the source. */
+function RunnerMode({ mode, inheritMode, children }: { mode: RunnerPolicy["mode"]; inheritMode?: LessonMode; children: ReactNode }) {
+  const resolved = mode === "inherit" ? (inheritMode ?? "practice") : mode;
+  return <LessonModeProvider mode={resolved}>{children}</LessonModeProvider>;
 }
 
 /**
@@ -98,29 +117,118 @@ function resultsKeyOf(source: RunnerSource): string {
   return source.sectionKey === undefined ? source.runKey : `${source.runKey}#${source.sectionKey}`;
 }
 
+/**
+ * The #1790 lock's results source: the lesson's persisted row, or this
+ * run's own results. A stream has no Previous, so there is nothing to
+ * lock: a repeated card is a new attempt, not a re-entered step.
+ */
+function progressOf(
+  policy: RunnerPolicy,
+  source: RunnerSource,
+  runResults: RunStepResults,
+): StepResultsSource | null {
+  if (policy.persistProgress) return source.progress ?? null;
+  if (source.position === null) return null;
+  return runResults.progress;
+}
+
+/** The status screens under the policy's catalog keys (slice 3). */
+function PolicyStatusView({
+  policy,
+  kind,
+  error,
+}: {
+  policy: RunnerPolicy;
+  kind: NonNullable<ReturnType<typeof resolveRunnerStatusKind>>;
+  error: string | null;
+}) {
+  return (
+    <RunnerStatusView
+      testIdPrefix={policy.testIdPrefix}
+      i18nNamespace={policy.i18nNamespace}
+      pageTitleKey={policy.pageTitleKey}
+      emptyBodyKey={policy.emptyBodyKey}
+      loadFailedKey={policy.loadFailedKey}
+      notCachedBodyKey={policy.notCachedBodyKey}
+      missingParamsKey={policy.missingParamsKey}
+      kind={kind}
+      error={error}
+    />
+  );
+}
+
+/**
+ * The footer wired to the source (slice 4): the Endless toggle pause, the
+ * lesson's exit-dialog pause, and the exam submit-and-advance flow all
+ * read off the source, so the shell's own body stays one composition.
+ */
+function RunnerFooterForRun({
+  source,
+  policy,
+  stepState,
+  index,
+  total,
+}: {
+  source: RunnerSource;
+  policy: RunnerPolicy;
+  stepState: RunnerStepState;
+  index: number;
+  total: number;
+}) {
+  const { exerciseRef, answerable, checked, enteredReviewed } = stepState;
+  const submitAndAdvance = () => {
+    exerciseRef.current?.submit();
+    source.goNext();
+  };
+  return (
+    <RunnerFooter
+      policy={policy}
+      isSummary={source.isSummary}
+      isExerciseStep={isPlayableExerciseStep(source.step)}
+      checked={checked}
+      enteredReviewed={enteredReviewed}
+      answerable={answerable}
+      isLastStep={index + 1 === total}
+      currentStepIndex={index}
+      delayedFeedback={source.delayedFeedback}
+      isInProgress={source.pauseDialog?.isInProgress}
+      goPrev={source.goPrev}
+      goNext={source.goNext}
+      onCheck={() => exerciseRef.current?.submit()}
+      paused={source.pause?.paused}
+      onPause={source.pause ? source.pause.onToggle : source.pauseDialog?.onOpen}
+      onExit={source.pauseDialog?.onExit}
+      onEnd={source.pause?.onEnd}
+      onSubmitAndAdvance={submitAndAdvance}
+    />
+  );
+}
+
 /** The runner shell: status view, or the composed frame under ``{prefix}-page``. */
-export default function LessonRunner({ source, policy, summary, headerExtra }: LessonRunnerProps) {
+export default function LessonRunner({ source, policy, summary, headerExtra, children, stepContent, onCheckedChange }: LessonRunnerProps) {
   const prefix = policy.testIdPrefix;
   const index = stepIndexOf(source);
   const total = source.position?.total ?? 0;
   const stepId = source.step?.id ?? null;
   const paused = source.pause?.paused ?? false;
 
-  // The #1790 lock: the lesson's persisted row, or this run's own results.
-  // A stream has no Previous, so there is nothing to lock: a repeated card
-  // is a new attempt, not a re-entered step.
   const runResults = useRunStepResults(resultsKeyOf(source));
-  const progress = policy.persistProgress
-    ? (source.progress ?? null)
-    : source.position === null
-      ? null
-      : runResults.progress;
+  const progress = progressOf(policy, source, runResults);
   const stepState = useLessonStepState({ currentStepIndex: index, stepId, progress });
   const { exerciseRef, answerable, checked, enteredReviewed, enterStateRef } = stepState;
 
+  // Slice 4: the lesson's tension / timed chrome reacts to the graded
+  // answer; the shell reports every flip (including the per-step reset).
+  useEffect(() => {
+    onCheckedChange?.(checked);
+  }, [checked, onCheckedChange]);
+
   const stepScrollRef = useRef<HTMLDivElement>(null);
-  useStepReanchor(stepScrollRef, index, policy.reanchor);
-  useOrientationReanchor(stepScrollRef, policy.reanchor);
+  // The lesson's resume prompt overlays the step view: the re-anchor
+  // waits until the learner chose (the old page's !showResumePrompt gate).
+  const reanchor = policy.reanchor && !source.showResumePrompt;
+  useStepReanchor(stepScrollRef, index, reanchor);
+  useOrientationReanchor(stepScrollRef, reanchor);
 
   // #594 / #3196: hint usage is per run, cleared when the run starts.
   useEffect(() => {
@@ -132,19 +240,7 @@ export default function LessonRunner({ source, policy, summary, headerExtra }: L
   const [keepScreenOn] = useState(readKeepScreenOn);
   useScreenWakeLock(keepScreenOn && statusKind === null && !source.isSummary);
   if (statusKind) {
-    return (
-      <RunnerStatusView
-        testIdPrefix={prefix}
-        i18nNamespace={policy.i18nNamespace}
-        pageTitleKey={policy.pageTitleKey}
-        emptyBodyKey={policy.emptyBodyKey}
-        loadFailedKey={policy.loadFailedKey}
-        notCachedBodyKey={policy.notCachedBodyKey}
-        missingParamsKey={policy.missingParamsKey}
-        kind={statusKind}
-        error={source.error}
-      />
-    );
+    return <PolicyStatusView policy={policy} kind={statusKind} error={source.error} />;
   }
 
   const isExerciseStep = isPlayableExerciseStep(source.step);
@@ -156,8 +252,20 @@ export default function LessonRunner({ source, policy, summary, headerExtra }: L
         checked,
         enteredReviewed,
         answerable,
+        // #1007 Phase 2 — exam: Enter submits + advances in one keystroke.
+        delayedFeedback: source.delayedFeedback ?? false,
         goNext: source.goNext,
       };
+
+  const runnerStepState: RunnerStepState = {
+    exerciseRef,
+    answerable,
+    checked,
+    enteredReviewed,
+    reviewedRaw: stepState.reviewedRaw,
+    setAnswerable: stepState.setAnswerable,
+    setChecked: stepState.setChecked,
+  };
 
   return (
     <main id="main" className="lesson-page flex flex-col min-h-full" data-testid={`${prefix}-page`}>
@@ -169,19 +277,23 @@ export default function LessonRunner({ source, policy, summary, headerExtra }: L
           className="scroll-mt-4"
           data-testid={`${prefix}-step-anchor`}
         />
-        <RunnerProgress
-          testIdPrefix={prefix}
-          i18nNamespace={policy.i18nNamespace}
-          position={source.position}
-          isSummary={source.isSummary}
-          tallies={source.tallies}
-        />
-        <RunnerMode mode={policy.mode}>
+        {!children && (
+          <RunnerProgress
+            testIdPrefix={prefix}
+            i18nNamespace={policy.i18nNamespace}
+            position={source.position}
+            isSummary={source.isSummary}
+            tallies={source.tallies}
+          />
+        )}
+        <RunnerMode mode={policy.mode} inheritMode={source.lessonMode}>
+          {children}
           <RunnerContent
             source={source}
             policy={policy}
             summary={summary}
             stepIndex={index}
+            stepContent={stepContent ? stepContent(runnerStepState) : undefined}
             stepProps={{
               exerciseRef,
               enteredReviewed,
@@ -196,21 +308,12 @@ export default function LessonRunner({ source, policy, summary, headerExtra }: L
             }}
           />
         </RunnerMode>
-        <RunnerFooter
+        <RunnerFooterForRun
+          source={source}
           policy={policy}
-          isSummary={source.isSummary}
-          isExerciseStep={isExerciseStep}
-          checked={checked}
-          enteredReviewed={enteredReviewed}
-          answerable={answerable}
-          isLastStep={index + 1 === total}
-          currentStepIndex={index}
-          goPrev={source.goPrev}
-          goNext={source.goNext}
-          onCheck={() => exerciseRef.current?.submit()}
-          paused={source.pause?.paused}
-          onPause={source.pause?.onToggle}
-          onEnd={source.pause?.onEnd}
+          stepState={runnerStepState}
+          index={index}
+          total={total}
         />
       </FooterStatusProvider>
     </main>

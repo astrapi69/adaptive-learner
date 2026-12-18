@@ -60,6 +60,19 @@ export async function scopedIdSets(
     return {projectIds, curriculumIds, sessionIds, conversationIds};
 }
 
+/** All user ids on this device except `userId` (#3790). Used to surface a
+ *  visible notice where the learner looks for progress when other identities
+ *  have stored rows here that this backup / these views will never show. */
+export async function otherUserIdsOnDevice(
+    db: AdaptiveLearnerDB,
+    userId: string,
+): Promise<string[]> {
+    const all = await db.users.toArray();
+    return all
+        .map((row) => row.id)
+        .filter((id) => id !== userId);
+}
+
 /** Filter a table's rows down to the user per the spec's scope. */
 export function rowsBelongToUser(
     spec: BackupTableSpec,

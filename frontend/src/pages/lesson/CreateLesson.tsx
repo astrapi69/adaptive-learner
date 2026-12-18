@@ -45,11 +45,9 @@ import {
     DEFAULT_EXERCISE_GEN_CONFIG,
     generateExercises,
     validateExtensionExercise,
-    buildExtensionLesson,
     type ExerciseGenConfig,
 } from "../../lib/exercises";
 import {localizedExercisePrompts} from "../../lib/content/lesson/exercise/exercise-prompts";
-import {buildExtensionUserSetInput} from "../../lib/content/lesson/user-set-input";
 import ExtensionSteps from "../../components/create-lesson/ExtensionSteps";
 import ExerciseEditSteps from "../../components/create-lesson/ExerciseEditSteps";
 import {
@@ -70,19 +68,14 @@ import {
     type LessonMeta,
 } from "../../lib/content/lesson/lesson-draft";
 import {
-    buildLessonFromDraft,
-    buildUserSetInput,
     checkDraft,
     draftCardsToGeneratorCards,
     draftSetId,
-    preservedTheorySteps,
     type DraftValidationChecks,
 } from "../../lib/content/lesson/draft-to-lesson";
 import {
     buildSaveCopyInput,
     editSnapshot,
-    mergeEditedLessonIntoSet,
-    withPreservedSetBook,
 } from "../../lib/content/lesson/edit/edit-session";
 import {carryOverReviewProgress} from "../../lib/content/lesson/edit/edit-remap";
 import {
@@ -91,12 +84,12 @@ import {
 } from "../../lib/content/lesson/edit/draft-share-check";
 import {useEditLessonSession} from "../../hooks/content/edit/useEditLessonSession";
 import {
-    buildBookLessons,
-    buildBookLessonsUserSetInput,
-    normalizeBook,
-} from "../../lib/content/lesson/book-to-lesson";
+    buildWizardSaveInput,
+    listExistingUserSetIds,
+} from "../../hooks/content/edit/wizard-save-input";
 import type {GeneratedBookLesson} from "../../lib/ai/generation/generate-book-lessons";
 import {downloadLessonJson} from "../../lib/content/lesson/lesson-export";
+import {resolveCreateSetId} from "../../lib/content/lesson/draft-to-lesson";
 import {nextCopySetId} from "../../lib/content/lesson/fork/lesson-import";
 import {BookSteps, type BookFields} from "../../components/create-lesson/book";
 import {resolveActiveAiProvider} from "../../lib/ai/providers/resolve-provider";
@@ -108,11 +101,10 @@ import {
     applyTemplate,
     type LessonTemplateKey,
 } from "../../lib/content/lesson/lesson-templates";
-import {
-    USER_GENERATED_SOURCE,
-    type ContentLesson,
-    type ContentLessonExercise,
-    type ContentSetEntry,
+import type {
+    ContentLesson,
+    ContentLessonExercise,
+    ContentSetEntry,
 } from "../../storage/types";
 
 const TOTAL_STEPS = 4;
@@ -475,21 +467,6 @@ export default function CreateLesson() {
         [meta, cards, exercises],
     );
 
-    /** #1740 — the set ids already taken by user-generated sets, so a
-     *  "save as copy" never collides with an existing lesson. */
-    async function listExistingUserSetIds(): Promise<Set<string>> {
-        try {
-            const list = await getStorage().contentLoader.listSets();
-            return new Set(
-                list.sets
-                    .filter((s) => s.source === USER_GENERATED_SOURCE)
-                    .map((s) => s.id),
-            );
-        } catch {
-            return new Set();
-        }
-    }
-
     async function saveLocally(): Promise<ContentSetEntry | null> {
         if (saving) return null;
         // #1946 — defense-in-depth: every save path (book / extension / core)
@@ -505,63 +482,12 @@ export default function CreateLesson() {
         }
         setSaving(true);
         try {
-            let lesson: ContentLesson;
-            let input: Parameters<
-                ReturnType<typeof getStorage>["contentLoader"]["saveUserSet"]
-            >[0];
-            if (editContext) {
-                // Edit mode (#1740): reuse the existing set id + lesson
-                // filename so the save OVERWRITES in place (progress keyed
-                // on the filename survives), preserve the lesson's authored
-                // theory, and carry any sibling lessons the wizard doesn't
-                // touch.
-                lesson = buildLessonFromDraft(
-                    {meta, cards, exercises},
-                    {
-                        id: editContext.lessonId,
-                        theorySteps: preservedTheorySteps(
-                            editContext.originalSteps,
-                            meta,
-                        ),
-                        // #3543 - purpose, resources, the variation pair
-                        // and any later schema field survive the edit.
-                        carryFrom: editContext.lessons[editContext.editIndex],
-                    },
-                );
-                // #1971 — for a multi-lesson set, replace only the edited
-                // lesson and preserve the SET-level metadata from the original
-                // entry (so editing a non-first lesson never renames the set).
-                // #1989 — also carry the set-level book block (buildUserSetInput
-                // drops it, which would wipe sets[].book on every edit-save).
-                input = mergeEditedLessonIntoSet(
-                    withPreservedSetBook(
-                        buildUserSetInput({meta, cards, exercises}, lesson, {
-                            setId: editContext.setId,
-                            origin: editContext.origin,
-                        }),
-                        editContext.entry,
-                    ),
-                    editContext,
-                    lesson,
-                );
-            } else if (bookMode) {
-                // #1949 — build one lesson per generated entry (single = 1,
-                // batch = N) into a single set.
-                const builtLessons = buildBookLessons(meta, bookLessons);
-                lesson = builtLessons[0];
-                input = buildBookLessonsUserSetInput(
-                    meta,
-                    builtLessons,
-                    normalizeBook(bookFields),
-                );
-            } else if (extMode) {
-                const extInput = {meta, exercises};
-                lesson = buildExtensionLesson(extInput);
-                input = buildExtensionUserSetInput(extInput, lesson);
-            } else {
-                lesson = buildLessonFromDraft({meta, cards, exercises});
-                input = buildUserSetInput({meta, cards, exercises}, lesson);
-            }
+            const {lesson, input} = buildWizardSaveInput(
+                {meta, cards, exercises, bookMode, extMode, bookLessons, bookFields},
+                editContext,
+            );
+            // #4023 — never replace an existing user set on create.
+            if (!editContext) input.set_id = resolveCreateSetId(meta, { bookMode, extMode }, await listExistingUserSetIds());
             const entry = await getStorage().contentLoader.saveUserSet(input);
             if (editContext) {
                 await carryOverReviewProgress(

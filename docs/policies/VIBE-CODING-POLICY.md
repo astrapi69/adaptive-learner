@@ -82,15 +82,19 @@ test suite before merge.
 - Backup-touching changes require a manual round-trip test (export -> import
   -> verify) in addition to unit tests. Unit tests are necessary but not
   sufficient (BACKUP-AKZEPTANZTEST rule).
-- **Feature-Screenshots:** jedes neue oder visuell geänderte UI-Feature
-  bekommt einen Screenshot in `e2e/visual/features/{feature-name}/` (Desktop
-  1280×720 `feature.png` + Mobile 375×812 `feature.mobile.png`, Default-Theme
-  `dark`, Deutsch, realistische Testdaten). Ablauf: `FEATURES`-Eintrag in
-  `e2e/scripts/capture-feature-screenshots.ts` ergänzen ->
-  `make capture-screenshots` -> PNGs + README-Katalog committen. Kein CI-Gate
-  (on-demand), aber Pflicht bei UI-PRs; reine Backend-/Launcher-/Test-/Doku-PRs
-  sind ausgenommen. Details: `.claude/rules/quality-checks.md` ->
-  Feature-Screenshots + `e2e/visual/features/README.md`.
+- **Feature-Screenshots:** die Screenshots in
+  `e2e/visual/features/{feature-name}/` (Desktop 1280×720 `feature.png` +
+  Mobile 375×812 `feature.mobile.png`, Default-Theme `dark`, Deutsch,
+  realistische Testdaten) entstehen einmal pro Release, vor dem Cut, nicht
+  in jedem UI-PR. Ein PR mit neuem UI-Feature ergänzt den `FEATURES`-Eintrag
+  in `e2e/scripts/capture-feature-screenshots.ts` und die Katalogzeile mit
+  `shot-pending`-Marker; ein PR, der nur das Aussehen ändert, bringt keinen
+  Screenshot mit. Zum Release:
+  `gh workflow run feature-screenshots.yml --ref develop -f update=all` ->
+  Artefakt prüfen -> gewollte PNGs per PR committen. Details:
+  `.claude/rules/quality-checks.md` -> Feature Screenshots,
+  `.claude/rules/release-workflow.md` Step 4c und
+  `e2e/visual/features/README.md`.
 
 **Enforcement:**
 

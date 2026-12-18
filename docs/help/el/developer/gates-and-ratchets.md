@@ -28,7 +28,7 @@ admins. Σχεδόν τίποτα από αυτά δεν γράφτηκε εκε
 | backend / plugin / frontend tests, ruff + mypy, pre-commit, docs-drift verifier | security scan (pip-audit / bun audit / bandit) |
 | complexity ratchet, φύλακες μεγέθους φακέλων + αρχείων | αναφορά coverage (αναφορά, όχι πύλη) |
 | visual-baseline gate, testid-reference gate | Dexie-mode E2E, visual regression, mutation testing |
-| docker-build-smoke (με φίλτρο διαδρομών) | content-stats drift, WebKit gate |
+| - | docker-build-smoke (εβδομαδιαία + release), content-stats drift, WebKit gate |
 
 Η συνέπεια: μια αλλαγή σε επιφάνεια που καλύπτει μόνο η νυχτερινή βάρδια
 μπορεί να περάσει καθαρά ένα PR και να κάνει κόκκινη την επόμενη νυχτερινή

@@ -186,7 +186,7 @@ Alembic ``0020_learning_project_kind``は``batch_alter_table`` + ``add_column``�
 
 ### フロントエンドフィルター
 
-``frontend/src/lib/learning-project.ts``は``isStandardProject`` + ``filterStandardProjects``を公開します。3つのコンシューマーがフィルターを適用します:
+``frontend/src/lib/learning/learning-project.ts``は``isStandardProject`` + ``filterStandardProjects``を公開します。3つのコンシューマーがフィルターを適用します:
 
 - ``DashboardFilterBar.tsx``（ダッシュボードプロジェクトピッカー）
 - ``ExportSection.tsx``（エクスポートピッカー）
@@ -241,7 +241,7 @@ Alembic ``0020_learning_project_kind``は``batch_alter_table`` + ``add_column``�
 - ``backend/app/services/lesson_session_unification.py`` - 擬似プロジェクト + フック発火。
 - ``plugins/adaptive-learner-plugin-gamification/adaptive_learner_gamification/xp_service.py`` - ``calculate_lesson_session_xp`` + ディスパッチ。
 - ``plugins/adaptive-learner-plugin-gamification/adaptive_learner_gamification/badge_service.py`` - 4つの新しい述語。
-- ``frontend/src/lib/learning-project.ts`` - 擬似プロジェクトフィルターヘルパー。
+- ``frontend/src/lib/learning/learning-project.ts`` - 擬似プロジェクトフィルターヘルパー。
 - ``e2e/dexie/dexie-mode.spec.ts`` - Dexieモードのリグレッションを防ぐリリースゲート（``/lesson/...``のレッスンスペック、``/review/...``のレビュースペック）。
 
 ---
@@ -250,9 +250,9 @@ Alembic ``0020_learning_project_kind``は``batch_alter_table`` + ``add_column``�
 
 受動的な再生をアクティブな学習に変える3つの重層的な追加:
 
-**トークンdiff + DiffHighlight** - free-textとword-tilesの誤答が、結果の段落の下に`<DiffHighlight tokens={tokenDiff(input, canonical)} />`インラインでレンダリングされるようになりました。レッスンサマリーの演習ごとの内訳は、v1.35.0以降に保存された`user_answer`が利用可能な場合、free-text + word-tilesの同じdiffを表示します（古い行は正規のみの行にフォールバックします）。アルゴリズムは`frontend/src/lib/exercises/token-diff.ts`内 - 純粋な単語レベルLCS、NFC正規化、大文字/小文字 + アクセント感応性。
+**トークンdiff + DiffHighlight** - free-textとword-tilesの誤答が、結果の段落の下に`<DiffHighlight tokens={tokenDiff(input, canonical)} />`インラインでレンダリングされるようになりました。レッスンサマリーの演習ごとの内訳は、v1.35.0以降に保存された`user_answer`が利用可能な場合、free-text + word-tilesの同じdiffを表示します（古い行は正規のみの行にフォールバックします）。アルゴリズムは`frontend/src/lib/exercises/grading/token-diff.ts`内 - 純粋な単語レベルLCS、NFC正規化、大文字/小文字 + アクセント感応性。
 
-**Cloze演習タイプ（スキーマ1.1）** - 5番目のExerciseType: 見えやすい`___`マーカーを使った穴埋め。2つのレンダリングモード: `type`（デフォルト、`<input>`）と`select`（`distractors`からのオプションを持つ`<select>`）。`deriveClozeAttempts`によるブランクごとのSRSファンアウト - ブランクごとに1つのElementAttempt、ブランクごとのマスタリートラッキングがきれいに機能します。レンダラーは`frontend/src/components/exercises/ClozeExercise.tsx`; スキーマは`plugins/adaptive-learner-plugin-content-loader/adaptive_learner_content_loader/schema.py`。
+**Cloze演習タイプ（スキーマ1.1）** - 5番目のExerciseType: 見えやすい`___`マーカーを使った穴埋め。2つのレンダリングモード: `type`（デフォルト、`<input>`）と`select`（`distractors`からのオプションを持つ`<select>`）。`deriveClozeAttempts`によるブランクごとのSRSファンアウト - ブランクごとに1つのElementAttempt、ブランクごとのマスタリートラッキングがきれいに機能します。レンダラーは`frontend/src/components/exercises/renderers/cloze/ClozeExercise.tsx`; スキーマは`plugins/adaptive-learner-plugin-content-loader/adaptive_learner_content_loader/schema.py`。
 
 **Clozeジェネレーター** - `generateClozeFromError(error, sourceExercise, sourceCard)`がElementErrorからclozeステップを合成します。アルゴリズム:
 
@@ -261,15 +261,15 @@ Alembic ``0020_learning_project_kind``は``batch_alter_table`` + ``add_column``�
 3. そうでなければ、ソースがfree_textでそのプロンプトが答えをちょうど1回含む場合、それを空白にします。
 4. そうでなければnullを返します - 呼び出し元は再生にフォールバックします。
 
-決定論的: 同じ入力 → バイト同一の出力。AI、ランダム性、非同期なし。Distractorsは`error.user_answer`（正解と異なる場合）を最初に、次に`sourceExercise.distractors`をフィルタリングして重複排除したものを含みます。コードは`frontend/src/lib/exercises/cloze-generator.ts`。
+決定論的: 同じ入力 → バイト同一の出力。AI、ランダム性、非同期なし。Distractorsは`error.user_answer`（正解と異なる場合）を最初に、次に`sourceExercise.distractors`をフィルタリングして重複排除したものを含みます。コードは`frontend/src/lib/exercises/grading/cloze-generator.ts`。
 
-**レッスン終了後の修正ラウンド** - `<CorrectionBlock />`が`LessonSummary`内にスコア / 内訳とアクションボタンの間にマウントされます。マウント時に、完了したばかりのレッスンのElementError行を読み取り、未マスタリーの失敗ごとにclozeを生成し（上限5）、ユーザーがそれらを1つずつ処理できるようにします。各完了したclozeは、元の失敗が記録されたのと同じelement_keyに対して新鮮なElementAttempt行を書き込むため、SRSのストリーク + マスタリーが進みます。完璧なスコア / エラーなし / 構築可能なclozeなしの場合に自己非表示します。コードは`frontend/src/components/exercises/CorrectionBlock.tsx`。
+**レッスン終了後の修正ラウンド** - `<CorrectionBlock />`が`LessonSummary`内にスコア / 内訳とアクションボタンの間にマウントされます。マウント時に、完了したばかりのレッスンのElementError行を読み取り、未マスタリーの失敗ごとにclozeを生成し（上限5）、ユーザーがそれらを1つずつ処理できるようにします。各完了したclozeは、元の失敗が記録されたのと同じelement_keyに対して新鮮なElementAttempt行を書き込むため、SRSのストリーク + マスタリーが進みます。完璧なスコア / エラーなし / 構築可能なclozeなしの場合に自己非表示します。コードは`frontend/src/components/exercises/feedback/CorrectionBlock.tsx`。
 
 **レビューセッションでのCloze（Phase 52G）** - `synthesizeReviewLesson`のアイテムごとのブランチ（`_buildReviewStep`）が選択するようになりました:
 
 - free_textまたはword_tilesのソース → clozeを試み、再生にフォールバック
 - matching、picture_choice、cloze → 常に再生
 
-決定基準は`frontend/src/lib/review-lesson.ts`に記載されています。再生ステップのIDは`review-`で始まります; 生成されたclozeステップのIDはトレーサビリティのために`review-cloze-`で始まります。
+決定基準は`frontend/src/lib/review/review-lesson.ts`に記載されています。再生ステップのIDは`review-`で始まります; 生成されたclozeステップのIDはトレーサビリティのために`review-cloze-`で始まります。
 
 **カードのトークンロール（Phase 52I）** - カード上のオプションの`token_roles: list[{token, role}]`アノテーション、閉じた列挙型の文法ロール（article / verb / noun / adjective / preposition / gender_marker / tense_marker）。ジェネレーターはこれらを使用して、部分文字列マッチングではなく意味的に意味のある空白を選択します。ロールの追加はマイナーなschema_versionバンプです - 列挙型を閉じたまま保つ。

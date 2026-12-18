@@ -8,10 +8,12 @@
 import "fake-indexeddb/auto";
 import {beforeEach, describe, expect, it} from "vitest";
 
+import {MissionProposalError} from "../../lib/missions/proposal";
 import {RANDOM_PIN_GLOBAL} from "../../lib/random/pinned-random";
 import {_resetDbForTests, getDb, newId} from "../dexie/db";
 import {
     getDailyMissionsDexie,
+    getOrCreateDailyMissionsDexie,
     regenerateDailyMissionsDexie,
 } from "./missions-dexie";
 
@@ -152,6 +154,125 @@ describe("getDailyMissionsDexie", () => {
             .equals([USER, TODAY])
             .toArray();
         expect(stored).toHaveLength(3);
+    });
+});
+
+describe("concurrent first calls on a day (#3852)", () => {
+    // Two tabs opening the dashboard on a new day both call getDaily
+    // before either has stored anything. The first write of the day
+    // wins: the second caller finds and returns the first caller's rows.
+    it("two concurrent first calls store the day's missions once", async () => {
+        const [first, second] = await Promise.all([
+            getDailyMissionsDexie(USER, {todayIso: TODAY}),
+            getDailyMissionsDexie(USER, {todayIso: TODAY}),
+        ]);
+        const stored = await getDb()
+            .userMissions.where("[user_id+assigned_date]")
+            .equals([USER, TODAY])
+            .toArray();
+        expect(stored).toHaveLength(3);
+        const ids = (result: typeof first) => result.missions.map((m) => m.id).sort();
+        expect(ids(second)).toEqual(ids(first));
+        expect(ids(first)).toEqual(stored.map((r) => r.id).sort());
+    });
+});
+
+describe("getOrCreateDailyMissionsDexie: the daily plan's proposal (#3852)", () => {
+    const PROPOSAL = ["complete-1-lesson", "learn-15-minutes", "try-new-set"];
+    const OTHER = ["score-2-stars", "learn-30-minutes", "complete-3-lessons"];
+    const SATURDAY = "2026-05-30";
+
+    async function storedIds(day: string = TODAY): Promise<string[]> {
+        const rows = await getDb()
+            .userMissions.where("[user_id+assigned_date]")
+            .equals([USER, day])
+            .toArray();
+        return rows.map((r) => r.template_id).sort();
+    }
+
+    const templateIds = (result: {missions: {template_id: string}[]}) =>
+        result.missions.map((m) => m.template_id).sort();
+
+    it("stores the proposal as the day's missions", async () => {
+        const result = await getOrCreateDailyMissionsDexie(USER, PROPOSAL, {todayIso: TODAY});
+
+        expect(templateIds(result)).toEqual([...PROPOSAL].sort());
+        expect(await storedIds()).toEqual([...PROPOSAL].sort());
+        for (const m of result.missions) {
+            expect(m.assigned_date).toBe(TODAY);
+            expect(m.completed).toBe(false);
+        }
+    });
+
+    it("the draw then reads the proposed day", async () => {
+        await getOrCreateDailyMissionsDexie(USER, PROPOSAL, {todayIso: TODAY});
+
+        const drawn = await getDailyMissionsDexie(USER, {todayIso: TODAY});
+
+        expect(templateIds(drawn)).toEqual([...PROPOSAL].sort());
+    });
+
+    it("a second proposal returns the stored day unchanged", async () => {
+        const first = await getOrCreateDailyMissionsDexie(USER, PROPOSAL, {todayIso: TODAY});
+
+        const second = await getOrCreateDailyMissionsDexie(USER, OTHER, {todayIso: TODAY});
+
+        expect(second.missions.map((m) => m.id).sort()).toEqual(
+            first.missions.map((m) => m.id).sort(),
+        );
+        expect(await storedIds()).toEqual([...PROPOSAL].sort());
+    });
+
+    it("a proposal after the draw returns the drawn day", async () => {
+        const drawn = await getDailyMissionsDexie(USER, {todayIso: TODAY});
+
+        const result = await getOrCreateDailyMissionsDexie(USER, PROPOSAL, {todayIso: TODAY});
+
+        expect(templateIds(result)).toEqual(templateIds(drawn));
+    });
+
+    it("refuses a proposal the catalog does not allow and stores nothing", async () => {
+        await expect(
+            getOrCreateDailyMissionsDexie(USER, ["complete-1-lesson", "no-such-template"], {
+                todayIso: TODAY,
+            }),
+        ).rejects.toThrow(MissionProposalError);
+        expect(await storedIds()).toEqual([]);
+    });
+
+    it("judges the weekend mission by the proposal's day", async () => {
+        await expect(
+            getOrCreateDailyMissionsDexie(USER, ["weekend-learner"], {todayIso: TODAY}),
+        ).rejects.toThrow(MissionProposalError);
+
+        const result = await getOrCreateDailyMissionsDexie(USER, ["weekend-learner"], {
+            todayIso: SATURDAY,
+        });
+
+        expect(templateIds(result)).toEqual(["weekend-learner"]);
+    });
+
+    it("evaluates live progress on the proposed missions", async () => {
+        await seedCompletedLesson("set-a", 9, 10, TODAY);
+
+        const result = await getOrCreateDailyMissionsDexie(USER, ["complete-1-lesson"], {
+            todayIso: TODAY,
+        });
+
+        expect(result.missions[0].completed).toBe(true);
+        expect(result.newlyCompleted.map((m) => m.template_id)).toEqual(["complete-1-lesson"]);
+    });
+
+    it("two concurrent first proposals store the day once", async () => {
+        const [first, second] = await Promise.all([
+            getOrCreateDailyMissionsDexie(USER, PROPOSAL, {todayIso: TODAY}),
+            getOrCreateDailyMissionsDexie(USER, OTHER, {todayIso: TODAY}),
+        ]);
+
+        const stored = await storedIds();
+        expect(stored).toHaveLength(3);
+        expect(templateIds(first)).toEqual(stored);
+        expect(templateIds(second)).toEqual(stored);
     });
 });
 

@@ -174,4 +174,4 @@ PyInstaller. Το GitHub Actions χτίζει τρία binaries ανά release:
 | `coverage.yml` | καθημερινό schedule, dispatch | Coverage HTML + xml (backend, frontend, ανά plugin) |
 | `release-gate.yml` | tag push | Έλεγχος απόκλισης pin έκδοσης |
 | `deploy-gh-pages.yml` | push στο main, dispatch | Build + deploy GH Pages |
-| `launcher-{linux,macos,windows}.yml` | release: created | Build + επισύναψη binary launcher |
+| `launcher-{linux,macos,windows}.yml` | push στο `main` (διαδρομές `launcher/**`), dispatch | Build του binary launcher + `.sha256` (artifact του workflow· ο release manager το επισυνάπτει χειροκίνητα στο release) |

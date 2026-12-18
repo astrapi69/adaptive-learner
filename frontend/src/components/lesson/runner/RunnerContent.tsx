@@ -19,6 +19,7 @@ import { useI18n } from "../../../hooks/ui/useI18n";
 import RunnerNotice from "./RunnerNotice";
 import RunnerStep, { type RunnerStepProps } from "./RunnerStep";
 import type { RunnerPolicy, RunnerSource, RunnerSummaryRenderer } from "./types";
+import type { ReactNode } from "react";
 
 interface RunnerContentProps {
   source: RunnerSource;
@@ -27,6 +28,9 @@ interface RunnerContentProps {
   stepIndex: number;
   /** Everything ``RunnerStep`` needs beyond the step, the source and the keys. */
   stepProps: Omit<RunnerStepProps, "testIdPrefix" | "step" | "source" | "hidden" | "stream">;
+  /** Optional step-content override (used by Lesson for locked-step UI via
+   *  LessonStepView). When set, renders this instead of RunnerStep. */
+  stepContent?: ReactNode;
 }
 
 /** The slot between progress and footer: summary, notice, or the step. */
@@ -36,6 +40,7 @@ export default function RunnerContent({
   summary,
   stepIndex,
   stepProps,
+  stepContent,
 }: RunnerContentProps) {
   const { t } = useI18n();
   const prefix = policy.testIdPrefix;
@@ -50,6 +55,7 @@ export default function RunnerContent({
     );
   }
   const paused = source.pause?.paused ?? false;
+  if (stepContent) return <>{stepContent}</>;
   return (
     <>
       {paused && (
@@ -66,6 +72,7 @@ export default function RunnerContent({
         source={source}
         hidden={paused || undefined}
         stream={source.position === null}
+        theoryLink={policy.theoryLink}
         {...stepProps}
       />
     </>

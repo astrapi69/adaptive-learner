@@ -29,7 +29,7 @@ Zeitplan plus `workflow_dispatch`).
 | Backend-/Plugin-/Frontend-Tests, ruff + mypy, pre-commit, Docs-Drift-Prüfer | Sicherheits-Scan (pip-audit / bun audit / bandit) |
 | Komplexitäts-Ratchet, Ordner- und Dateigrößen-Wachen | Deckungsbericht (Bericht, kein Tor) |
 | Visual-Baseline-Tor, Testid-Referenz-Tor | Dexie-Modus-E2E, Visuelle Regression, Mutationstests |
-| docker-build-smoke (pfadgefiltert) | Content-Stats-Drift, WebKit-Tor |
+| - | docker-build-smoke (wöchentlich + Release), Content-Stats-Drift, WebKit-Tor |
 
 Die Folge: eine Änderung an einer Fläche, die nur die Nachtschicht
 prüft, kann einen sauberen PR mergen und den nächsten nächtlichen Lauf

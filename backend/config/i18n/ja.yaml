@@ -301,7 +301,16 @@ dashboard:
   card_recent_sessions: 最近のセッション
   card_spaced: 予定された練習
   card_review_queue: 復習する要素
+  card_daily_plan: 今日のプラン
   card_focus_areas: 重点学習エリア
+  daily_plan:
+    budget: "{budget}分中{spent}分を使用"
+    today: 今日
+    overflow: 今日は収まりません
+    overflow_help: 明日に回されます。予算は毎日リセットされます。
+    empty: 今日の予定はまだありません。
+    minutes: "{n} 分"
+    start: "今日のユニットを始める"
   card_paused_lessons: 学習を続ける
   review_queue:
     loading: "読み込み中…"
@@ -886,8 +895,16 @@ settings:
   xp_notifications_help: XP獲得時の「+50 XP」フローティングアニメーション。
   badge_notifications: バッジ通知を表示
   badge_notifications_help: 新しいバッジを獲得したときの通知。
-  daily_session_goal: 1日のセッション目標
-  daily_session_goal_help: 進捗の目安として1日あたりのセッション数。
+  daily_goal_minutes: 1日の学習目標
+  daily_goal_minutes_help: 1日あたりの分数。リングは今日の進捗を表示します。
+  daily_plan_enabled: "ダッシュボードに今日のプランを表示"
+  daily_plan_enabled_help: "レッスンと復習を1日の学習目標に収まるように配分します。オフにすると、学ぶ内容を自由に選べます。"
+  daily_plan_new_share: "プランの新しい内容"
+  daily_plan_new_share_help: "1日の学習目標のうち新しいレッスンに充てる割合です。残りは復習に充てます。一方で使われなかった時間はもう一方に回ります。"
+  daily_plan_new_share_auto: "自動: 短い項目から順に"
+  daily_plan_new_share_option: "新しい内容 {n}%"
+  minutes: "{n}分"
+  daily_goal_progress: "1日の目標進捗: {n} / {m} 分"
   reset_progress: 進捗をリセット
   reset_progress_help: XP、バッジ、連続記録を完全に削除。元に戻せません。
   reset_confirm_first: 確認のためもう一度クリック
@@ -2103,6 +2120,7 @@ lesson:
   nav:
     aria_label: "ステップナビゲーション"
   action:
+
     prev: "前へ"
     finish: "レッスンを終了"
     pause: "レッスンを一時停止"
@@ -2441,7 +2459,6 @@ lesson:
       your_answer: "あなたの回答"
       no_answer: "(なし)"
       weak_areas: "弱点"
-    mark_complete: "完了としてマーク"
     mark_complete_needs_profile: "進捗を保存するには学習プロファイルを作成してください"
     mark_complete_failed: "完了の保存に失敗しました"
     next_lesson: "次のレッスン"

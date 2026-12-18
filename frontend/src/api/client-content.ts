@@ -247,6 +247,22 @@ export const contentApi = {
         : `/plugins/missions/today/${encodeURIComponent(userId)}`;
       return apiCall<import("../storage/types").MissionDailyResultWire>(path);
     },
+    /** POST /api/plugins/missions/today/{user_id}?today=<day>: the daily
+     *  plan's missions for the learner's day (#3852); a day already stored
+     *  comes back unchanged. Count and mix are not sent: the ids are the day. */
+    getOrCreateDaily: (
+      userId: string,
+      templateIds: readonly string[],
+      opts: import("../storage/types").MissionDailyOptions = {},
+    ) =>
+      apiCall<import("../storage/types").MissionDailyResultWire>(
+        `/plugins/missions/today/${encodeURIComponent(userId)}`,
+        {
+          method: "POST",
+          body: { template_ids: templateIds },
+          query: { today: opts.todayIso },
+        },
+      ),
     regenerate: (userId: string, opts: import("../storage/types").MissionDailyOptions = {}) => {
       const params = new URLSearchParams();
       if (opts.count !== undefined) params.set("count", String(opts.count));

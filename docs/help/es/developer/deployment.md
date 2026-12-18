@@ -174,4 +174,4 @@ compartido entre ellos:
 | `coverage.yml` | programación diaria, despacho | Cobertura HTML + xml (backend, frontend, por plugin) |
 | `release-gate.yml` | push de etiqueta | Comprobación de deriva de versiones |
 | `deploy-gh-pages.yml` | push a main, despacho | Compilación + despliegue en GH Pages |
-| `launcher-{linux,macos,windows}.yml` | release: created | Compilar + adjuntar binario del lanzador |
+| `launcher-{linux,macos,windows}.yml` | push a `main` (rutas `launcher/**`), dispatch | Compilar binario del lanzador + `.sha256` (artefacto del workflow; el responsable de la release lo adjunta a mano) |

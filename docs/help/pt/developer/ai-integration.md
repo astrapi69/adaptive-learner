@@ -128,7 +128,7 @@ bloco de contexto - sem possibilidade de divergência.
 
 ## Adicionar um novo fornecedor
 
-1. Criar `plugins/adaptive-learner-plugin-ai-newprovider/`.
+1. Criar `plugins/adaptive-learner-plugin-ai-newprovider/`. <!-- doc-ref-exempt: the directory the reader creates -->
 2. Implementar o hookimpl `ai_complete`: verificar o prefixo do
    modelo, chamar a API HTTP do fornecedor, retornar o texto.
 3. Adicionar o fornecedor com um modelo padrão económico a

@@ -1,10 +1,49 @@
-# Was ist neu (v1.61 – v2.18)
+# Was ist neu (v1.61 – v2.19)
 
 Ein nutzerorientierter Überblick über die Releases seit v1.61.0.
 Die vollständigen, technischen Notizen pro Version stehen unter
 [GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases).
 
 ---
+
+## v2.19.0 - Ein Tagesplan, Wiederholung mit Kontext
+
+- **Tagesplan**: Das Dashboard kann deinen Tag planen. Schalte ihn unter
+  Einstellungen > Lernen > Motivation und Routine ein. Er verteilt fällige
+  Wiederholungen und die nächste Lektion jedes begonnenen Sets auf deine
+  Tageszeit, zeigt, was nicht mehr hineinpasst, und „Heutige Einheit
+  starten" öffnet den nächsten Punkt. Eine zweite Einstellung legt fest, wie
+  viel des Plans auf neuen Stoff entfällt. Ist der Plan an, richten sich die
+  Missionen des Tages nach ihm.
+- **Tagesziel in Minuten**: Das Tagesziel zählt Minuten und erscheint als
+  Fortschrittsring.
+- **Wiederholung mit Kontext**: Jeder Wiederholungsschritt bietet die
+  Theorie der Lektion an, aus der er stammt. In Wiederholungssitzung,
+  Zufallssitzung, Endlos-Übung, adaptiver Lektion und „Fehler wiederholen"
+  behält eine Zuordnungsaufgabe die Spaltenbeschriftung und die
+  Sprachausgabe ihres Sets statt „Begriff / Übersetzung", und Beispiele
+  erscheinen wie in der Lektion. Der Übungsschwerpunkt und der
+  Wiederholungsbericht nennen jedes Element mit seinem Text statt mit einer
+  internen Kennung.
+- **Kompakter Kopf**: Auf dem Telefon oder bei geöffneter Tastatur zeigen
+  Lektionen einen kompakten Kopf; sein Optionen-Knopf öffnet Titel und
+  Sitzungsdetails. Auf einem schmalen Telefon bleiben die Lektionsoptionen
+  im Bildschirm. In Safari auf dem iPhone bleibt die Seite nach dem Tippen
+  einer Antwort und dem Weitergehen nicht mehr halb verschoben.
+- **Backups**: Ein Backup sichert nur noch den aktuellen Lernenden. Beim
+  Wiederherstellen bleiben das Diagnoseprotokoll und der Diagnoseschalter
+  des wiederherstellenden Geräts unberührt, und das vollständige Backup
+  unter Einstellungen > Daten > Daten-Export enthält dasselbe wie „Backup
+  erstellen". Das Backup-Format bleibt bei 1.10.0.
+- **Lektionen und Sets**: Lektionen mit Titeln in einer nicht-lateinischen
+  Schrift landen nicht mehr im selben Set, und das Erstellen einer Lektion
+  ersetzt kein gleichnamiges eigenes Set mehr. Eigene Lektionen zeigen
+  „Eigene Lektion". Das Entfernen eines Inhalts-Repositorys löscht seine
+  heruntergeladenen Lektionen, wie die Bestätigung sagt. Ein Kurzlink auf
+  ein neu veröffentlichtes Set öffnet es schon beim ersten Besuch.
+- **Lektionen mit einer KI schreiben**: Eine neue Hilfeseite nennt die
+  öffentlichen Links, die du einer Chat-KI gibst, bietet einen Prompt zum
+  Kopieren und zeigt, wie du das Ergebnis prüfst.
 
 ## v2.18.0 - Auf ein Backup zurücksetzen, ruhigere Wiederholung
 
