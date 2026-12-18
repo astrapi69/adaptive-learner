@@ -138,7 +138,7 @@ The publisher workflows carry no `release:` trigger: the verified artifact must 
 4. COMPLETENESS CHECKPOINT: the draft's assets equal 3 binaries + 3 `.sha256` + `image-digest.txt`. Per-arch image archives are not in the set (#2938): no workflow builds them; when one does, they come back here and the install docs flip to "available" in the same PR. Anything missing: do not publish.
 5. Only then `gh release edit vX.Y.Z --draft=false`.
 
-The docs site deploys from the `main` push (`deploy-gh-pages.yml`); verify the run and https://astrapi69.github.io/adaptive-learner/.
+The site deploys from the `main` push (`deploy-gh-pages.yml`): the Dexie app at the root, the help under `/docs/`, both from one run. Verify that run is on `main` with the tag commit as its head SHA (a later dispatch from another ref overwrites the site), then that the site serves it: `curl -s https://astrapi69.github.io/adaptive-learner/ | grep softwareVersion` prints a line with `"softwareVersion": "X.Y.Z"` (the JSON-LD of `frontend/index.html`, filled at build from `frontend/package.json`, which `make sync-versions` sets, Step 4), and `/docs/` answers 200. Pages caches for up to 10 minutes: an older version right after the deploy is retried once after that; a second miss is a finding.
 
 ## Hotfix: the one path by hand
 
@@ -179,7 +179,7 @@ Missing items block the release. A tick for work a workflow did carries its RUN 
 - [ ] Back-merge PR merged (not squashed), release branch deleted
 - [ ] `publish-image.yml` green, RUN ID: it proves the anonymous pull, the arm64 start, the per-arch size gates and the version agreement
 - [ ] Completeness checkpoint passed; release published
-- [ ] Docs site deployed and verified
+- [ ] Site deployed and verified: the deploy RUN ID (on `main`, head SHA the tag commit), the root's `softwareVersion` line showing X.Y.Z, `/docs/` 200
 - [ ] Journal entry, docs checklist worked off, `make status` run and `make status-check` matching GitHub, `waits: external` entries read
 - [ ] `CLAUDE.md` updated (if needed)
 
