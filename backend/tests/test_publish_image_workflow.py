@@ -231,6 +231,43 @@ def test_the_walker_asserts_the_steps_it_used_to_swallow() -> None:
     ], "a swallowed step is a step that never fails: " + repr(swallowed)
 
 
+DASHBOARD_DIR = Path(__file__).resolve().parents[2] / "frontend" / "src" / "pages" / "dashboard"
+DASHBOARD_TABS = ("activity", "missions", "overview")
+
+
+def _dashboard_tab_loop(walker: str) -> str:
+    """The body of the walker's loop over the three dashboard tabs."""
+    head = 'for (const tab of ["activity", "missions", "overview"]) {'
+    assert head in walker, "the dashboard tab loop is gone: its chunks would go unproven"
+    return walker.split(head, 1)[1].split("\n    }", 1)[0]
+
+
+@pytest.mark.parametrize("tab", DASHBOARD_TABS)
+def test_every_dashboard_tab_renders_the_panel_the_walker_waits_for(tab: str) -> None:
+    """The walker waits for ``dashboard-tab-<tab>-panel``; each lazy tab
+    component renders it unconditionally, so the panel showing proves the
+    tab's chunk arrived."""
+    source = DASHBOARD_DIR / f"Dashboard{tab.capitalize()}Tab.tsx"
+    assert f'data-testid="dashboard-tab-{tab}-panel"' in source.read_text(encoding="utf-8")
+
+
+def test_the_walker_waits_for_each_dashboard_tab_panel() -> None:
+    """Each dashboard tab's content is a lazy chunk. The v2.19.0 publish
+    run 50307578738 clicked through the tabs with a fixed 1200 ms settle
+    each and left the dashboard before DashboardMissionsTab arrived on the
+    amd64 runner (20 requests aborted by navigation), so a chunk a walked
+    route does load was reported as never loaded. This pins today's loop,
+    which does not wait for the panel."""
+    if not WALKER.is_file():
+        pytest.fail(f"{WALKER} is missing - the page walk is not a passing gate")
+    loop = _dashboard_tab_loop(WALKER.read_text(encoding="utf-8"))
+    assert "await click(`dashboard-tab-${tab}`);" in loop
+    assert (
+        'await page.getByTestId(`dashboard-tab-${tab}-panel`).waitFor({state: "visible"'
+        not in loop
+    )
+
+
 def _excused_patterns(walker: str) -> list[re.Pattern[str]]:
     """The regexes of the walker's ``EXCUSED_UNLOADED`` list, as Python patterns."""
     block = walker.split("const EXCUSED_UNLOADED = [", 1)[1].split("\n];", 1)[0]
