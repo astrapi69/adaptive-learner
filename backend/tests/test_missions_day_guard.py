@@ -36,6 +36,18 @@ PROPOSAL_B = ["score-2-stars", "learn-30-minutes", "complete-3-lessons"]
 BARRIER_TIMEOUT_S = 2.0
 
 
+@pytest.fixture(autouse=True)
+def server_day_is_day(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Pin the server's UTC day to ``DAY``.
+
+    ``get_or_create_daily`` refuses a day more than one day from the
+    server's, so without the pin these tests passed only until the wall
+    clock left ``DAY`` behind (red from 2026-12-18 on). The sibling
+    ``test_missions_plan_proposal.py`` pins the same way.
+    """
+    monkeypatch.setattr(service, "_utc_today", lambda: DAY)
+
+
 @pytest.fixture()
 def file_engine(tmp_path: Path) -> Iterator[Engine]:
     engine = create_engine(

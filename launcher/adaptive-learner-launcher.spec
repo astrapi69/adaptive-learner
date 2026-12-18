@@ -115,8 +115,8 @@ if sys.platform == "darwin":
         info_plist={
             "CFBundleName": "AdaptiveLearner Launcher",
             "CFBundleDisplayName": "AdaptiveLearner Launcher",
-            "CFBundleVersion": "2.18.0",
-            "CFBundleShortVersionString": "2.18.0",
+            "CFBundleVersion": "2.19.0",
+            "CFBundleShortVersionString": "2.19.0",
             "NSHighResolutionCapable": True,
             "NSRequiresAquaSystemAppearance": False,
         },
