@@ -150,9 +150,9 @@ issues:
   adaptive-learner#3151:
     summary: "websockets 17, isort 9 and filelock 4 bumps"
     waits: external
-    detail: "websockets and isort wait for their upstream caps, filelock for its 4.x line to settle."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3151#issuecomment-6098113008
-    checked: 2026-10-29
+    detail: "filelock 4.6.1, datamodel-code-generator 0.112.0 and ast-serialize 0.13.1 are in; isort 9 waits for datamodel-code-generator to lift isort<9, and websockets 17 comes only with the google-genai 3.x major (live-call proof as #3148/#3149)."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3151#issuecomment-7843690254
+    checked: 2026-12-18
   adaptive-learner#3150:
     summary: "TypeScript 7"
     waits: external
