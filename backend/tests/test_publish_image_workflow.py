@@ -256,15 +256,14 @@ def test_the_walker_waits_for_each_dashboard_tab_panel() -> None:
     run 50307578738 clicked through the tabs with a fixed 1200 ms settle
     each and left the dashboard before DashboardMissionsTab arrived on the
     amd64 runner (20 requests aborted by navigation), so a chunk a walked
-    route does load was reported as never loaded. This pins today's loop,
-    which does not wait for the panel."""
+    route does load was reported as never loaded. The walk waits for each
+    tab's panel before it moves on."""
     if not WALKER.is_file():
         pytest.fail(f"{WALKER} is missing - the page walk is not a passing gate")
     loop = _dashboard_tab_loop(WALKER.read_text(encoding="utf-8"))
     assert "await click(`dashboard-tab-${tab}`);" in loop
     assert (
-        'await page.getByTestId(`dashboard-tab-${tab}-panel`).waitFor({state: "visible"'
-        not in loop
+        'await page.getByTestId(`dashboard-tab-${tab}-panel`).waitFor({state: "visible"' in loop
     )
 
 

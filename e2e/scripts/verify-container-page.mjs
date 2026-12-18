@@ -213,9 +213,14 @@ try {
     await page.getByTestId("dashboard").waitFor({state: "visible", timeout: 20_000});
     // #3319: the three tabs are DASHBOARD_TAB_ORDER (Dashboard.tsx), always
     // rendered; each click loads that tab's lazy content, so a tab that is
-    // gone would silently shrink the chunk coverage.
+    // gone would silently shrink the chunk coverage. Each tab's content is
+    // a lazy chunk behind Suspense: wait for its panel before moving on, or
+    // a slow runner leaves before the chunk arrives (v2.19.0 publish run
+    // 50307578738, amd64: DashboardMissionsTab reported as never loaded).
     for (const tab of ["activity", "missions", "overview"]) {
         await click(`dashboard-tab-${tab}`);
+        await page.getByTestId(`dashboard-tab-${tab}-panel`).waitFor({state: "visible", timeout: 20_000});
+        await quiesce();
     }
     console.log("onboarded: dashboard visible");
 
