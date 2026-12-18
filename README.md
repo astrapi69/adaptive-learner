@@ -4,7 +4,7 @@
 [![CI (develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml?query=branch%3Adevelop)
 [![Night shift](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml/badge.svg)](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml)
 [![Image](https://img.shields.io/github/v/release/astrapi69/adaptive-learner?label=image)](https://github.com/astrapi69/adaptive-learner/pkgs/container/adaptive-learner)
-[![Tests](https://img.shields.io/badge/tests-13433%20green-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-17169%20green-brightgreen)](#tests)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Docs](https://img.shields.io/badge/docs-online-blue)](https://astrapi69.github.io/adaptive-learner/docs/en/)
 
@@ -325,14 +325,14 @@ testing (frontend logic layers, nightly interleaved shards via
 Stryker); its per-shard reports are CI artifacts, not a single rate,
 which is why no mutation-score badge exists (#2257).
 
-Verified 2026-09-17 (v2.15.0):
+Verified 2026-12-18 (v2.19.0):
 
 | Suite | Count |
 |---|---|
-| Backend (pytest) | 1858 |
-| Plugins (14 × pytest) | 1137 |
-| Frontend (Vitest) | 10438 |
-| **Total** | **13433** |
+| Backend (pytest) | 2981 |
+| Plugins (14 × pytest) | 1161 |
+| Frontend (Vitest) | 13027 |
+| **Total** | **17169** |
 
 Plus the Playwright smoke specs under `e2e/smoke/`, covering among
 others: landing,
