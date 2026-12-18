@@ -258,3 +258,26 @@ def test_the_walker_excuses_the_lesson_only_correction_summary(chunk: str, excus
         pytest.fail(f"{WALKER} is missing - the page walk is not a passing gate")
     patterns = _excused_patterns(WALKER.read_text(encoding="utf-8"))
     assert any(p.search(chunk) for p in patterns) is excused
+
+
+@pytest.mark.parametrize(
+    ("chunk", "excused"),
+    [
+        ("useElementLabels-BmtjEMZg.js", True),
+        ("Statistics-BmtjEMZg.js", False),
+        ("useElementLabelsPanel-BmtjEMZg.js", False),
+    ],
+    ids=["set-only-element-labels", "walked-route", "unrelated-prefix"],
+)
+def test_the_walker_excuses_the_set_only_element_labels(chunk: str, excused: bool) -> None:
+    """The element-label hook (#4138) is a shared chunk imported only by
+    the SetSummary chunk and the lesson summary's review report, both of
+    which need a real set that a bare container does not have. No walked
+    route can load it, so it is excused like set-review- (#3155) and the
+    correction summary (#3728). The v2.19.0 publish run 50300426649 failed
+    on exactly this chunk. The pattern stays narrow enough that a walked
+    route's chunk is not hidden."""
+    if not WALKER.is_file():
+        pytest.fail(f"{WALKER} is missing - the page walk is not a passing gate")
+    patterns = _excused_patterns(WALKER.read_text(encoding="utf-8"))
+    assert any(p.search(chunk) for p in patterns) is excused

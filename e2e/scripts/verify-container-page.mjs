@@ -71,6 +71,11 @@ const EXCUSED_UNLOADED = [
     // mistakes were fixed. Found by the weekly run 38248071878 (#3728).
     [/^correction-summary-/,
         "lesson summary internals shared by Lesson + ErrorReplayLesson - needs a set; covered by vitest"],
+    // The element-label hook (#4138) is a shared chunk imported only by
+    // SetSummary and the lesson summary's review report; both need a real
+    // set. Found by the v2.19.0 publish run 50300426649.
+    [/^useElementLabels-/,
+        "readable SRS labels shared by SetSummary + the lesson review report - needs a set; covered by vitest"],
     [/^(RedeemInvite|QRScannerModal|ErrorReportDialog)-/,
         "loads on user action (invite link, QR scan, error report dialog)"],
     [/^apkg-builder-/, "loads on Anki .apkg export click - needs cards"],
