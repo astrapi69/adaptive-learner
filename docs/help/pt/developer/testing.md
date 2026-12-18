@@ -173,8 +173,8 @@ mudaram desde que o lock foi escrito; também corre no job de
 pré-commit do CI sobre todos os ficheiros. Nesse job o hook `eslint`
 é ignorado (o job de testes do frontend corre o ESLint com as
 dependências instaladas). O Prettier não é um hook:
-`bun run format:check` corre no job de testes do frontend, sem
-bloquear até à reformatação única de #3270.
+`bun run format:check` corre no job de testes do frontend e
+bloqueia desde a reformatação única de #3270.
 
 ## CI
 

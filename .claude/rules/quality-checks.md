@@ -252,8 +252,7 @@ Every commit MUST pass the hooks in `.pre-commit-config.yaml` (the file is
 the source of truth; code-hygiene.md "Pre-commit hooks" lists what they
 cover). Tests are NOT a pre-commit hook: run `make test` yourself before
 pushing, CI runs the suites on the PR. Prettier is not a hook either:
-`bun run format:check` runs only as a non-blocking CI step until the #3270
-reformat.
+`bun run format:check` is a blocking CI step (#3270).
 
 ## Makefile targets for quality checks
 
