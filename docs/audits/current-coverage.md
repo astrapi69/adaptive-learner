@@ -12,12 +12,12 @@ is opt-in only). Re-measure with the commands in the last section.
 
 ## Test counts
 
-| Level | Suite | Count | How measured (this session, v2.15.0) |
+| Level | Suite | Count | How measured (v2.19.0, CI develop push run 50312805560 on b10613c2d, 2026-12-18) |
 |---|---|---|---|
-| Unit + integration | Backend (`backend/tests`) | 1858 | `cd backend && poetry run pytest --collect-only -q` |
-| Unit + integration | Plugins (14 packages, sum below) | 1137 | per-plugin `pytest --collect-only`, backend's shared venv |
-| Unit + component | Frontend (Vitest) | 10438 (988 files) | `cd frontend && bunx vitest run` (tail total, CI push run) |
-| **Grand total** | measured this session | 13433 | 1858 + 1137 + 10438 |
+| Unit + integration | Backend (`backend/tests`) | 2981 | full `pytest tests/`: 2980 passed + 1 skipped |
+| Unit + integration | Plugins (14 packages, sum below) | 1161 | per-plugin `pytest tests/`, backend's shared venv |
+| Unit + component | Frontend (Vitest) | 13027 (1159 files) | `bunx vitest run`, "Tests 13027 passed" |
+| **Grand total** | measured in that run | 17169 | 2981 + 1161 + 13027 |
 
 E2E (Playwright smoke + Dexie-mode + visual) is separate from
 `make test` and is not counted here; run `cd e2e && npx playwright
@@ -29,11 +29,11 @@ test`.
 |---|---|
 | assessment | 110 |
 | session | 237 |
-| tracking | 64 |
+| tracking | 65 |
 | tools | 58 |
 | gamification | 69 |
-| content-loader | 339 |
-| anki | 20 |
+| content-loader | 353 |
+| anki | 29 |
 | notebooklm | 27 |
 | learning-repo | 53 |
 | missions | 41 |
@@ -41,20 +41,20 @@ test`.
 | ai-openai | 32 |
 | ai-gemini | 34 |
 | ai-perplexity | 18 |
-| **Total** | **1137** |
+| **Total** | **1161** |
 
 ## Delta since the last recorded baseline
 
-The previous recorded baseline is the v2.14.0 snapshot
-(`history/2026-09-17-coverage.md`). v2.15.0 added parametric
-exercises, three extension types, the Settings reorganisation, the
-compact lesson summary and the pytest path-isolation guard (#3145).
+The previous recorded baseline is the v2.15.0 snapshot
+(`history/2026-12-18-coverage.md`). The counts were not refreshed for
+v2.16.0 to v2.18.0, so the delta spans four releases (v2.16.0 to
+v2.19.0).
 
-| Suite | Baseline (v2.14.0) | Current (v2.15.0) | Delta |
+| Suite | Baseline (v2.15.0) | Current (v2.19.0) | Delta |
 |---|---|---|---|
-| Backend | 1824 | 1858 | +34 |
-| Plugins | 1130 | 1137 | +7 |
-| Frontend (Vitest) | 9775 | 10438 | +663 |
+| Backend | 1858 | 2981 | +1123 |
+| Plugins | 1137 | 1161 | +24 |
+| Frontend (Vitest) | 10438 | 13027 | +2589 |
 
 ## Coverage percentages
 
