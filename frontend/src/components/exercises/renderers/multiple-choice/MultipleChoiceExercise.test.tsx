@@ -197,7 +197,7 @@ describe("MultipleChoiceExercise #3174: long option words wrap", () => {
 });
 
 describe("MultipleChoiceExercise: how often a correct answer is confirmed (#4174)", () => {
-    it("today the result line and the success-advance badge both say Correct", () => {
+    it("the result line says Correct, the success-advance box does not repeat it", () => {
         render(
             <MultipleChoiceExercise
                 exercise={SINGLE}
@@ -211,6 +211,7 @@ describe("MultipleChoiceExercise: how often a correct answer is confirmed (#4174
         const confirmations = document.querySelectorAll(
             "[data-testid=\"multiple-choice-result\"][data-result=\"correct\"], [data-testid=\"multiple-choice-success-badge\"]",
         );
-        expect(confirmations).toHaveLength(2);
+        expect(confirmations).toHaveLength(1);
+        expect(confirmations[0]).toHaveAttribute("data-testid", "multiple-choice-result");
     });
 });

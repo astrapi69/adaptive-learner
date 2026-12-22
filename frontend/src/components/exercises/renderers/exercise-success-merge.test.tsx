@@ -276,13 +276,15 @@ function correctConfirmations(prefix: string): Element[] {
 
 describe("success-merge: how often a correct answer is confirmed (#4174)", () => {
     it.each([
-        {type: "word_tiles" as const, prefix: "word-tiles", today: 2},
-        {type: "cloze" as const, prefix: "cloze", today: 2},
-        {type: "free_text" as const, prefix: "free-text", today: 2},
-        {type: "matching" as const, prefix: "matching", today: 2},
-    ])("$type: today a correct answer is confirmed $today time(s)", ({type, prefix, today}) => {
+        {type: "word_tiles" as const, prefix: "word-tiles", by: "result"},
+        {type: "cloze" as const, prefix: "cloze", by: "result"},
+        {type: "free_text" as const, prefix: "free-text", by: "result"},
+        {type: "matching" as const, prefix: "matching", by: "result"},
+    ])("$type: a correct answer is confirmed once, by its $by", ({type, prefix, by}) => {
         answerCorrectly(type);
         expect(screen.getByTestId(`${prefix}-success-advance`)).toBeInTheDocument();
-        expect(correctConfirmations(prefix)).toHaveLength(today);
+        const confirmations = correctConfirmations(prefix);
+        expect(confirmations).toHaveLength(1);
+        expect(confirmations[0]).toHaveAttribute("data-testid", `${prefix}-${by}`);
     });
 });
