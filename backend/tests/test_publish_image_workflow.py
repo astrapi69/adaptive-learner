@@ -353,11 +353,15 @@ def test_the_verify_job_takes_its_scripts_from_the_tools_commit(parsed: dict) ->
     assert len(source) == 1
     assert source[0]["with"]["ref"] == "${{ needs.build-and-push.outputs.source_sha }}"
     assert source[0]["if"] == "needs.build-and-push.outputs.pushed != 'true'"
-    build = _step(
-        parsed,
-        "verify-anonymous-pull",
-        name="Build this architecture locally (dry run only, #3159)",
-    )
+    # YAML reads " #3159)" in that step's name as a comment, so match the
+    # name's start, as test_a_weekly_dry_run_exercises_the_tag_time_gates does.
+    builds = [
+        s
+        for s in parsed["jobs"]["verify-anonymous-pull"]["steps"]
+        if str(s.get("name", "")).startswith("Build this architecture locally")
+    ]
+    assert len(builds) == 1, "no single dry-run build step in the verify job"
+    build = builds[0]
     assert re.search(
         r"docker buildx build .*-f image-source/backend/Dockerfile .* image-source$",
         build["run"],
