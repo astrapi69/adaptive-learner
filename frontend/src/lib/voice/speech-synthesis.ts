@@ -155,10 +155,12 @@ function voicesKnown(synth: SpeechSynthesis, preferredName: string): boolean {
 
 /**
  * The voice to read with: the one the learner chose in Settings
- * (``preferredName``, "" for none) while the browser offers it, even a
- * network voice, because the learner picked it on purpose. Otherwise
- * {@link pickVoice}'s local-first pick for ``lang``. Returns ``null`` when
- * nothing matches.
+ * (``preferredName``, "" for none) while the browser offers it and it
+ * speaks ``lang``, even a network voice, because the learner picked it on
+ * purpose. A chosen voice of another language never reads the text
+ * (#4169): then, and without a choice, {@link pickVoice}'s local-first
+ * pick for ``lang``. A request without a language keeps the chosen
+ * voice. Returns ``null`` when nothing matches.
  *
  * @example
  * resolveVoice(voices, "de", readVoicePrefs().ttsVoiceName);
@@ -171,7 +173,8 @@ export function resolveVoice(
     const chosen = preferredName
         ? voices.find((v) => v.name === preferredName)
         : undefined;
-    return chosen ?? pickVoice(voices, lang);
+    if (chosen && (!lang || matchLanguage([chosen], lang))) return chosen;
+    return pickVoice(voices, lang);
 }
 
 /**
