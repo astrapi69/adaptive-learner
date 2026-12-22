@@ -14,8 +14,8 @@ import {
   type TimedRunAction,
   type TimedRunState,
 } from "./timed-run";
-import { TIMED_BONUS_SECONDS } from "../learning/timedMode";
-import type { ContentLessonExercise } from "../../storage/types";
+import { TIMED_BONUS_SECONDS } from "../../learning/timedMode";
+import type { ContentLessonExercise } from "../../../storage/types";
 
 function exercise(over: Partial<ContentLessonExercise>): ContentLessonExercise {
   return { id: "e", type: "cloze", prompt: "p", ...over } as ContentLessonExercise;

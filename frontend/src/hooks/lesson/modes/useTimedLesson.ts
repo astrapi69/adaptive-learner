@@ -8,7 +8,7 @@
  * short pause), the correct-answer bonus, and the per-question timing
  * records that feed the end-of-run stats.
  *
- * The rules live in the pure reducer of ``lib/lesson/timed-run`` (#4177);
+ * The rules live in the pure reducer of ``lib/lesson/modes/timed-run`` (#4177);
  * this hook keeps the React parts: the state hook, the one-second
  * interval, the pause timer, and recording the result.
  *
@@ -26,7 +26,7 @@ import {
     isCaptured,
     questionLimitSeconds,
     timedRunReducer,
-} from "../../../lib/lesson/timed-run";
+} from "../../../lib/lesson/modes/timed-run";
 import {
     summarizeTimedRun,
     TIMED_TIMEOUT_PAUSE_SECONDS,

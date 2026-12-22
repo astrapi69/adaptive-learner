@@ -25,8 +25,8 @@ import {
   type ExerciseType,
   type TimedDifficulty,
   type TimedQuestionRecord,
-} from "../learning/timedMode";
-import type { ContentLessonExercise } from "../../storage/types";
+} from "../../learning/timedMode";
+import type { ContentLessonExercise } from "../../../storage/types";
 
 /** One timed run, from the first step to the end. */
 export interface TimedRunState {
