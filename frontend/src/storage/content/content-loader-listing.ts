@@ -121,9 +121,7 @@ function rowAsParsedSet(row: ContentSetRow, tags: string[]): ParsedSet {
 
 /** A cached row as a listing entry, through the engine's
  *  ``asContentSetEntry`` like every other set (#3395). */
-async function rowToCachedEntry(
-  row: ContentSetRow,
-): Promise<ContentSetEntry> {
+async function rowToCachedEntry(row: ContentSetRow): Promise<ContentSetEntry> {
   let tags: string[] = [];
   try {
     const parsed: unknown = JSON.parse(row.tags || "[]");
@@ -194,59 +192,64 @@ export async function latestCachedRow(
   return rows[rows.length - 1];
 }
 
+/**
+ * The listing entries of one source: its manifest's sets with their cached
+ * version, or, when the manifest cannot be fetched or parsed, the rows the
+ * source has cached.
+ *
+ * @param src - The source to ask.
+ */
+async function entriesForSource(
+  src: ContentSetSource,
+): Promise<ContentSetEntry[]> {
+  let manifest: ParsedManifest | null;
+  try {
+    const text = await fetchText(
+      src.source,
+      src.branch,
+      "manifest.yaml",
+      tokenForSource(src.source),
+    );
+    manifest = parseManifest(text);
+  } catch (err) {
+    // Upstream offline / 404 / network failure: fall back to whatever this
+    // source has cached so the Set Browser stays usable on a flaky
+    // connection. Expected for a not-yet-published content repo, so the
+    // diagnostic shows only in Developer Mode.
+    if (isDevMode()) {
+      console.warn(
+        `content-loader: upstream ${src.source}@${src.branch} unreachable, surfacing cached only`,
+        err,
+      );
+    }
+    const cached = await getDb()
+      .contentSets.where("source")
+      .equals(src.source)
+      .toArray();
+    return Promise.all(cached.map(rowToCachedEntry));
+  }
+  if (!manifest || !Array.isArray(manifest.sets)) return [];
+  return Promise.all(
+    manifest.sets.map(async (parsed) => {
+      const cached = await latestCachedRow(src.source, parsed.id);
+      return asContentSetEntry(
+        src,
+        parsed,
+        cached ? cached.version : null,
+        cached ? (cached.downloaded_at ?? null) : null,
+        cached?.status ?? "active",
+      );
+    }),
+  );
+}
+
 export async function listSetsDexie(
   sources: ContentSetSource[] = DEFAULT_SOURCES,
 ): Promise<ContentSetsList> {
-  const entries: ContentSetEntry[] = [];
-  for (const src of sources) {
-    const token = tokenForSource(src.source);
-    let manifest: ParsedManifest | null;
-    try {
-      const text = await fetchText(
-        src.source,
-        src.branch,
-        "manifest.yaml",
-        token,
-      );
-      manifest = parseManifest(text);
-    } catch (err) {
-      // Upstream offline / 404 / network failure: fall
-      // back to whatever this source has cached so the
-      // Set Browser stays usable on a flaky connection.
-      const db = getDb();
-      const cached = await db.contentSets
-        .where("source")
-        .equals(src.source)
-        .toArray();
-      for (const row of cached) {
-        entries.push(await rowToCachedEntry(row));
-      }
-      // Expected for the not-yet-published upstream content repo
-      // (the bundled pilots already loaded above). Only surface
-      // the diagnostic in Developer Mode so production users don't
-      // see repeated warnings for a graceful, by-design fallback.
-      if (isDevMode()) {
-        console.warn(
-          `content-loader: upstream ${src.source}@${src.branch} unreachable, surfacing cached only`,
-          err,
-        );
-      }
-      continue;
-    }
-    if (!manifest || !Array.isArray(manifest.sets)) continue;
-    for (const parsed of manifest.sets) {
-      const cached = await latestCachedRow(src.source, parsed.id);
-      entries.push(
-        asContentSetEntry(
-          src,
-          parsed,
-          cached ? cached.version : null,
-          cached ? (cached.downloaded_at ?? null) : null,
-          cached?.status ?? "active",
-        ),
-      );
-    }
-  }
+  // The sources do not depend on each other, so they are asked at once
+  // (#3773); ``Promise.all`` keeps the source order, which decides a
+  // same-id collision in ``dedupeContentEntries``.
+  const entries = (await Promise.all(sources.map(entriesForSource))).flat();
   // Collapse same-id sets advertised by more than one source
   // (bundled pilot + external repo) to a single row before the
   // cached-only sets are appended.
