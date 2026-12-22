@@ -317,3 +317,56 @@ def test_the_walker_excuses_the_set_only_element_labels(chunk: str, excused: boo
         pytest.fail(f"{WALKER} is missing - the page walk is not a passing gate")
     patterns = _excused_patterns(WALKER.read_text(encoding="utf-8"))
     assert any(p.search(chunk) for p in patterns) is excused
+
+
+# #4165: what is verified and what verifies. The image of a release is the
+# tag's; the scripts that verify it are tooling. These pins state today's
+# shape, where both are the dispatched commit.
+
+
+def _step(parsed: dict, job: str, *, name: str | None = None, step_id: str | None = None) -> dict:
+    """The one step of ``job`` with this name or id; fails when absent."""
+    for step in parsed["jobs"][job]["steps"]:
+        if (name is not None and step.get("name") == name) or (
+            step_id is not None and step.get("id") == step_id
+        ):
+            return step
+    pytest.fail(f"{job}: no step named {name!r} / id {step_id!r}")
+
+
+def _checkouts(parsed: dict, job: str) -> list[dict]:
+    """Every actions/checkout step of ``job``, in order."""
+    steps = parsed["jobs"][job]["steps"]
+    found = [s for s in steps if "actions/checkout" in str(s.get("uses", ""))]
+    assert found, f"{job} has no checkout step"
+    return found
+
+
+def test_today_the_verify_job_checks_out_the_dispatched_commit(parsed: dict) -> None:
+    """#4165 pin: no checkout of the verify job names a ref, so the scripts
+    that verify the image are always the commit the run was dispatched on."""
+    checkouts = _checkouts(parsed, "verify-anonymous-pull")
+    assert all("ref" not in (s.get("with") or {}) for s in checkouts)
+
+
+def test_today_the_green_gate_checks_the_dispatched_commit(parsed: dict) -> None:
+    """#4165 pin: the gate checks github.sha, which on a dispatch from develop
+    is the develop commit, not the tag commit the image was built from."""
+    gate = _step(
+        parsed, "build-and-push", name="Refuse to publish from a commit that was not green"
+    )
+    assert '--sha "${{ github.sha }}"' in gate["run"]
+
+
+def test_today_the_version_check_reads_the_checked_out_pyproject(parsed: dict) -> None:
+    """#4165 pin: the canonical version comes from the checkout, so a dispatch
+    from a branch whose version differs from the tag fails."""
+    resolve = _step(parsed, "build-and-push", step_id="resolve")["run"]
+    assert "git show" not in resolve
+    assert "Path('backend/pyproject.toml')" in resolve
+
+
+def test_today_there_is_no_input_for_the_verifying_commit(parsed: dict) -> None:
+    """#4165 pin: the dispatch has no way to name the commit of the scripts."""
+    triggers = parsed[True] if True in parsed else parsed["on"]
+    assert "verify_ref" not in triggers["workflow_dispatch"]["inputs"]
