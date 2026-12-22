@@ -244,6 +244,31 @@ describe("resolveVoice: an explicit choice wins (#3805)", () => {
     });
 });
 
+describe("resolveVoice: the chosen voice and the lesson language (#4169)", () => {
+    const anna = makeVoice("Anna", "de-DE");
+    const samantha = makeVoice("Samantha", "en-US");
+    const offered = [anna, samantha];
+
+    it.each([
+        {lang: "en", chosen: "Anna"},
+        {lang: "en-GB", chosen: "Anna"},
+        {lang: "de", chosen: "Samantha"},
+    ])(
+        "today a $lang lesson with $chosen chosen in Settings reads with $chosen",
+        ({lang, chosen}) => {
+            expect(resolveVoice(offered, lang, chosen)?.name).toBe(chosen);
+        },
+    );
+
+    it("today a lesson in a language no voice speaks still gets the chosen voice", () => {
+        expect(resolveVoice(offered, "el", "Anna")?.name).toBe("Anna");
+    });
+
+    it("a request without a language keeps the chosen voice", () => {
+        expect(resolveVoice(offered, "", "Samantha")?.name).toBe("Samantha");
+    });
+});
+
 // --- currentVoices ---------------------------------------------------
 
 // The browser can add voices after the page loaded its list, for example
