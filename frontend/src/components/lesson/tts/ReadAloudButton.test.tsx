@@ -196,13 +196,35 @@ describe("ReadAloudButton without a voice for its language (#4170)", () => {
         return mock;
     }
 
-    it("today it stays clickable and reads with the browser's default voice", async () => {
+    it("is disabled, says why, and reads nothing with another language's voice", async () => {
         const {speak} = await renderPortugueseWithGermanVoiceOnly();
         const button = screen.getByTestId("read-aloud-pt");
-        expect(button).not.toBeDisabled();
+        expect(button).toBeDisabled();
+        // The reason names the language; its wording follows the UI
+        // language, so the test reads it from the tooltip, not a literal.
+        const reason = button.getAttribute("title") ?? "";
+        expect(reason).toMatch(/\bpt\b/);
+        expect(button.getAttribute("aria-label")).toContain(reason);
         fireEvent.click(button);
-        const utter = speak.mock.calls[0][0] as SpeechSynthesisUtterance;
-        expect(utter.voice).toBeNull();
+        expect(speak).not.toHaveBeenCalled();
+    });
+
+    it("stays enabled when an offered voice speaks its language", async () => {
+        setMockSynth([espeakGerman]);
+        renderBtn({text: "Wie viel kostet das?", lang: "de", testId: "de"});
+        await act(async () => {
+            await new Promise((resolve) => setTimeout(resolve, 0));
+        });
+        expect(screen.getByTestId("read-aloud-de")).not.toBeDisabled();
+    });
+
+    it("stays enabled while the browser lists no voices yet", async () => {
+        setMockSynth([]);
+        renderBtn({text: "Quanto custa?", lang: "pt", testId: "pt"});
+        await act(async () => {
+            await new Promise((resolve) => setTimeout(resolve, 0));
+        });
+        expect(screen.getByTestId("read-aloud-pt")).not.toBeDisabled();
     });
 });
 

@@ -178,6 +178,25 @@ export function resolveVoice(
 }
 
 /**
+ * Whether a read-aloud in ``lang`` gets a voice of its language (#4170):
+ * ``false`` only when the browser offers voices and none of them, the one
+ * chosen in Settings included, speaks ``lang`` (see {@link resolveVoice}).
+ * An empty list counts as "not known yet", not "missing": Chrome lists no
+ * voices until its first ``voiceschanged``, and a control must not turn
+ * off before the list arrived.
+ *
+ * @example
+ * hasVoiceFor(currentVoices(loaded), "pt", readVoicePrefs().ttsVoiceName);
+ */
+export function hasVoiceFor(
+    voices: SpeechSynthesisVoice[],
+    lang: string,
+    preferredName: string,
+): boolean {
+    return voices.length === 0 || resolveVoice(voices, lang, preferredName) !== null;
+}
+
+/**
  * Pick the best available voice for the given BCP-47 language
  * code, local voices first: a network voice (``localService`` not
  * ``true``) sends the text being read to its provider, so it is

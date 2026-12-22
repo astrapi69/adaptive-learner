@@ -17,6 +17,8 @@ import AskAiPanel from "../ask/AskAiPanel";
 import TheoryBody from "./TheoryBody";
 import { useI18n } from "../../../hooks/ui/useI18n";
 import type { ReadAloudController } from "../../../hooks/lesson/audio/useReadAloud";
+import { useHasVoiceFor } from "../../../hooks/lesson/audio/useHasVoiceFor";
+import { noVoiceReason } from "../tts/no-voice";
 import type { ContentLessonExample } from "../../../storage/types";
 import { markdownToSpeech } from "../../../lib/lesson/tts-text";
 
@@ -52,7 +54,8 @@ interface TheoryReadAloudProps {
  * The per-step read-aloud button. #147 - read-aloud only plays audio; the
  * panel keeps its rendered Markdown formatting (it used to swap to a
  * plain-text follow-along while speaking). Returns null when the step has
- * nothing to read or TTS is off.
+ * nothing to read or TTS is off. Disabled, with the reason as its tooltip,
+ * when the browser offers voices but none speaks ``ttsLang`` (#4170).
  */
 function TheoryReadAloud({ body, stepId, ttsLang, tts }: TheoryReadAloudProps) {
   const { t } = useI18n();
@@ -61,10 +64,12 @@ function TheoryReadAloud({ body, stepId, ttsLang, tts }: TheoryReadAloudProps) {
   const speechText = useMemo(() => markdownToSpeech(body), [body]);
   const utteranceId = `theory-${stepId}`;
   const isReading = tts.speaking && tts.activeId === utteranceId;
+  const voiceFound = useHasVoiceFor(ttsLang);
   if (!tts.enabled || !ttsLang || speechText.length === 0) return null;
   const readLabel = isReading
     ? t("lesson.tts.stop", "Stop")
     : t("lesson.tts.read_aloud", "Read aloud");
+  const noVoice = voiceFound || isReading ? null : noVoiceReason(t, ttsLang);
   return (
     <div className="lesson-theory-tts">
       <button
@@ -72,7 +77,9 @@ function TheoryReadAloud({ body, stepId, ttsLang, tts }: TheoryReadAloudProps) {
         className={`read-aloud-button${isReading ? " is-speaking" : ""}`}
         data-testid="read-aloud-theory"
         data-speaking={isReading ? "true" : "false"}
-        aria-label={readLabel}
+        disabled={noVoice !== null}
+        title={noVoice ?? undefined}
+        aria-label={noVoice ? `${readLabel} - ${noVoice}` : readLabel}
         onClick={() =>
           isReading ? tts.stop() : tts.speak(speechText, { lang: ttsLang, id: utteranceId })
         }
