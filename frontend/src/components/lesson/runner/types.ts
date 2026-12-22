@@ -133,6 +133,12 @@ export interface RunnerSource {
    */
   tallies: RunnerSummaryTallies;
   goNext: () => void;
+  /**
+   * #4168 - the forward button's label when ``goNext`` does not lead to
+   * the next step (a theory opened from an exercise leads back to it).
+   * Absent: "Next", or "Finish lesson" on the last step.
+   */
+  nextLabel?: string;
   /** Absent when the run cannot go back (Endless: no previous step exists). */
   goPrev?: () => void;
   recordStepAttempts: (attempts: readonly ElementAttempt[]) => Promise<void>;

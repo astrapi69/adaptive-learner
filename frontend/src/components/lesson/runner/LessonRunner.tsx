@@ -194,6 +194,7 @@ function RunnerFooterForRun({
       isInProgress={source.pauseDialog?.isInProgress}
       goPrev={source.goPrev}
       goNext={source.goNext}
+      nextLabel={source.nextLabel}
       onCheck={() => exerciseRef.current?.submit()}
       paused={source.pause?.paused}
       onPause={source.pause ? source.pause.onToggle : source.pauseDialog?.onOpen}

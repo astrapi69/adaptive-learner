@@ -255,3 +255,47 @@ describe("RunnerFooter - neither prev nor pause", () => {
     expect(screen.queryByTestId("review-next")).not.toBeInTheDocument();
   });
 });
+
+describe("RunnerFooter - nextLabel (#4168)", () => {
+  it("names the forward button with nextLabel when it leads elsewhere", () => {
+    render(
+      <RunnerFooter
+        policy={LESSON}
+        {...BASE}
+        isExerciseStep={false}
+        isLastStep
+        nextLabel="Back to exercise"
+      />,
+    );
+    expect(screen.getByTestId("lesson-next")).toHaveTextContent("Back to exercise");
+  });
+
+  it("keeps Next without a nextLabel", () => {
+    render(<RunnerFooter policy={LESSON} {...BASE} isExerciseStep={false} />);
+    expect(screen.getByTestId("lesson-next")).toHaveTextContent("Next");
+  });
+
+  it("names the exam forward button with nextLabel on a theory step only", () => {
+    const { unmount } = render(
+      <RunnerFooter
+        policy={LESSON}
+        {...BASE}
+        delayedFeedback
+        isExerciseStep={false}
+        nextLabel="Back to exercise"
+      />,
+    );
+    expect(screen.getByTestId("lesson-next")).toHaveTextContent("Back to exercise");
+    unmount();
+    render(
+      <RunnerFooter
+        policy={LESSON}
+        {...BASE}
+        delayedFeedback
+        onSubmitAndAdvance={() => {}}
+        nextLabel="Back to exercise"
+      />,
+    );
+    expect(screen.getByTestId("lesson-next")).toHaveTextContent("Next");
+  });
+});

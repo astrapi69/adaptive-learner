@@ -77,6 +77,8 @@ export interface RunnerFooterProps {
   /** Required in practice whenever ``policy.prevStep`` is set. */
   goPrev?: () => void;
   goNext: () => void;
+  /** #4168 - the forward button's label when it does not lead to the next step. */
+  nextLabel?: string;
   onCheck: () => void;
   /** Open the pause / exit dialog; required whenever ``policy.pause`` is set.
    *  With ``paused`` given it toggles pause and resume instead. */
@@ -162,6 +164,7 @@ function FooterAction({ props, testId, className }: FooterActionProps) {
       className={className}
       isLastStep={isLastStep}
       onClick={props.goNext}
+      label={props.nextLabel}
     />
   );
 }
@@ -184,6 +187,7 @@ function ExamFooter({ props, testId }: { props: RunnerFooterProps; testId: TestI
         isLastStep={props.isLastStep}
         onClick={advanceExam}
         gated={isExerciseStep && !answerable}
+        label={isExerciseStep ? undefined : props.nextLabel}
       />
     </nav>
   );

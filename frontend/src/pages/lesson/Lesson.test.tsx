@@ -1851,18 +1851,18 @@ describe("LessonPage: theory opened from an exercise (#4168)", () => {
     return { goNext, returnToExercise };
   }
 
-  it("today the footer forward button goes on to the next step, not back to the exercise", () => {
+  it("the footer forward button returns to the exercise, like the top button", () => {
     const { goNext, returnToExercise } = readTheoryFromExercise();
     renderAtPath(VALID_PATH);
     fireEvent.click(screen.getByTestId("lesson-next"));
-    expect(goNext).toHaveBeenCalledTimes(1);
-    expect(returnToExercise).not.toHaveBeenCalled();
+    expect(returnToExercise).toHaveBeenCalledTimes(1);
+    expect(goNext).not.toHaveBeenCalled();
   });
 
-  it("today the footer forward button says Next", () => {
+  it("the footer forward button says where it leads", () => {
     readTheoryFromExercise();
     renderAtPath(VALID_PATH);
-    expect(screen.getByTestId("lesson-next")).toHaveTextContent("Next");
+    expect(screen.getByTestId("lesson-next")).toHaveTextContent("Back to exercise");
   });
 
   it("a theory step reached by plain navigation keeps the ordinary Next", () => {

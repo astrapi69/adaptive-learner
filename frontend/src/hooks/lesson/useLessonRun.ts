@@ -31,6 +31,8 @@ import type {LessonMode} from "../../lib/learning/lessonModePref";
 import {useLessonMotivation} from "./session/useLessonMotivation";
 import {comboBonusForRun} from "../../lib/learning/playful/playfulComboXpPref";
 import {useLesson} from "./session/useLesson";
+import {useI18n} from "../ui/useI18n";
+import {withTheoryReturn} from "../../lib/lesson/theory-return";
 
 interface UseLessonRunOptions {
     source: string;
@@ -44,6 +46,7 @@ export function useLessonRun({source, setId, filename, lessonMode}: UseLessonRun
     // The shell owns the two-phase step state; the tension and timed
     // chrome react to the graded answer through this mirror.
     const [checked, setChecked] = useState(false);
+    const {t} = useI18n();
 
     const lessonResult = useLesson({source, setId, lessonFilename: filename, lessonMode});
     const flowControl = useLessonFlowControl({
@@ -60,7 +63,7 @@ export function useLessonRun({source, setId, filename, lessonMode}: UseLessonRun
     });
     const learnerUserId = useMemo(() => readLearnerState().userId, []);
     const setContext = useLessonSetContext({source, setId, filename});
-    const sourceResult = useLessonSource({
+    const lessonSource = useLessonSource({
         lesson: lessonResult,
         flowControl,
         setContext,
@@ -80,6 +83,14 @@ export function useLessonRun({source, setId, filename, lessonMode}: UseLessonRun
         currentStepIndex: lessonResult.currentStepIndex,
         goToStep: lessonResult.goToStep,
     });
+    // #4168: on a theory opened from an exercise, the footer and Enter
+    // lead back to the exercise, like the step's own top button.
+    const sourceResult = withTheoryReturn(
+        lessonSource,
+        navigation.theoryReturnIndex,
+        navigation.returnToExercise,
+        t("lesson.exercise.back_to_exercise", "Back to exercise"),
+    );
 
     const playful = usePlayfulMode();
     const {combo, resetCombo} = useLessonCombo(playful);
