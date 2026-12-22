@@ -174,6 +174,8 @@ interface NextButtonProps {
   onClick: () => void;
   /** Exam flow: gate the forward button on an answer for an exercise step. */
   gated?: boolean;
+  /** #4168 - overrides "Next" / "Finish lesson" when the button leads elsewhere. */
+  label?: string;
 }
 
 export function NextButton({
@@ -182,6 +184,7 @@ export function NextButton({
   isLastStep,
   onClick,
   gated = false,
+  label,
 }: NextButtonProps) {
   const { t } = useI18n();
   return (
@@ -195,7 +198,8 @@ export function NextButton({
       }
       data-testid={testId}
     >
-      {isLastStep ? t("lesson.action.finish", "Finish lesson") : t("lesson.button.next", "Next")}
+      {label ??
+        (isLastStep ? t("lesson.action.finish", "Finish lesson") : t("lesson.button.next", "Next"))}
       <ChevronRight size={20} aria-hidden="true" />
     </Button>
   );
