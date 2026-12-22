@@ -16,6 +16,12 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
+  adaptive-learner#4177:
+    summary: "pilot: useTimedLesson's rules as a pure reducer in lib, then a decision on the other lesson-mode hooks"
+    waits: nothing
+    detail: "Filed on 2026-12-22 on the owner's word (DC-035 domain-module round); P3, after the open bugs and the P2 items."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4177
+    checked: 2026-12-22
   adaptive-learner#4148:
     summary: "a set its source no longer offers comes back after a restore: no retired-set state"
     waits: nothing
