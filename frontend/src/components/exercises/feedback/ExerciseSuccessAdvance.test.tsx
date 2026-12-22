@@ -32,6 +32,27 @@ describe("ExerciseSuccessAdvance", () => {
         expect(screen.getByTestId("word-tiles-advance")).toBeInTheDocument();
     });
 
+    it.each([
+        {showBadge: undefined, shown: false, name: "not asked"},
+        {showBadge: false, shown: false, name: "showBadge false"},
+        {showBadge: true, shown: true, name: "showBadge true"},
+    ])("its own Correct badge, $name: shown=$shown (#4174)", ({showBadge, shown}) => {
+        render(
+            <ExerciseSuccessAdvance
+                onAdvance={vi.fn()}
+                testIdPrefix="word-tiles"
+                showBadge={showBadge}
+            />,
+        );
+        const badge = screen.queryByTestId("word-tiles-success-badge");
+        if (shown) {
+            expect(badge).toHaveTextContent("Correct!");
+        } else {
+            expect(badge).toBeNull();
+        }
+        expect(screen.getByTestId("word-tiles-advance")).toBeInTheDocument();
+    });
+
     it("calls onAdvance when the Continue button is clicked", () => {
         const onAdvance = vi.fn();
         render(
