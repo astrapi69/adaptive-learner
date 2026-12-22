@@ -32,6 +32,18 @@ describe("ExerciseSuccessAdvance", () => {
         expect(screen.getByTestId("word-tiles-advance")).toBeInTheDocument();
     });
 
+    it("today it shows its Correct badge without being asked (#4174)", () => {
+        render(
+            <ExerciseSuccessAdvance
+                onAdvance={vi.fn()}
+                testIdPrefix="word-tiles"
+            />,
+        );
+        expect(screen.getByTestId("word-tiles-success-badge")).toHaveTextContent(
+            "Correct!",
+        );
+    });
+
     it("calls onAdvance when the Continue button is clicked", () => {
         const onAdvance = vi.fn();
         render(

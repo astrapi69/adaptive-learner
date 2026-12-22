@@ -238,3 +238,51 @@ describe("success-merge: correct answer replaces the toggle (#1218)", () => {
         expect(screen.queryByTestId("matching-view-toggle")).toBeNull();
     });
 });
+
+/** Mounts one exercise type controlled, with ``onAdvance``, and submits a
+ *  correct answer. */
+function answerCorrectly(type: "word_tiles" | "cloze" | "free_text" | "matching") {
+    const ref = createRef<ExerciseHandle>();
+    const common = {ref, controlled: true, onAdvance: vi.fn(), onComplete: vi.fn()};
+    if (type === "word_tiles") {
+        render(<WordTilesExercise exercise={WORD_TILES} {...common} />);
+        fireEvent.click(screen.getByTestId("word-tile-scrambled-0"));
+        fireEvent.click(screen.getByTestId("word-tile-scrambled-1"));
+    } else if (type === "cloze") {
+        render(<ClozeExercise exercise={CLOZE} {...common} />);
+        fireEvent.change(screen.getByTestId("cloze-input-0"), {target: {value: "hablo"}});
+    } else if (type === "free_text") {
+        render(<FreeTextExercise exercise={FREE_TEXT} {...common} />);
+        fireEvent.change(screen.getByTestId("free-text-input"), {target: {value: "hola"}});
+    } else {
+        render(<MatchingExercise exercise={MATCHING} {...common} />);
+        fireEvent.click(screen.getByTestId("matching-left-0"));
+        fireEvent.click(screen.getByTestId("matching-right-0"));
+        fireEvent.click(screen.getByTestId("matching-left-1"));
+        fireEvent.click(screen.getByTestId("matching-right-1"));
+    }
+    act(() => ref.current!.submit());
+}
+
+/** The places that say "correct": the renderer's own result line and the
+ *  success-advance box's badge. */
+function correctConfirmations(prefix: string): Element[] {
+    return Array.from(
+        document.querySelectorAll(
+            `[data-testid="${prefix}-result"][data-result="correct"], [data-testid="${prefix}-success-badge"]`,
+        ),
+    );
+}
+
+describe("success-merge: how often a correct answer is confirmed (#4174)", () => {
+    it.each([
+        {type: "word_tiles" as const, prefix: "word-tiles", today: 2},
+        {type: "cloze" as const, prefix: "cloze", today: 2},
+        {type: "free_text" as const, prefix: "free-text", today: 2},
+        {type: "matching" as const, prefix: "matching", today: 1},
+    ])("$type: today a correct answer is confirmed $today time(s)", ({type, prefix, today}) => {
+        answerCorrectly(type);
+        expect(screen.getByTestId(`${prefix}-success-advance`)).toBeInTheDocument();
+        expect(correctConfirmations(prefix)).toHaveLength(today);
+    });
+});
