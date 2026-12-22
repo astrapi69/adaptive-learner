@@ -80,6 +80,13 @@ checks:
     wired_in: make check-dead-code; scripts/check_dead_code.py; .github/workflows/dead-code.yml; .github/workflows/ci.yml
     probe: make_target=check-dead-code | ci_step=.github/workflows/ci.yml::backend-tests::Dead-code ratchet, Python side (#3047)::check_dead_code.py | ci_step=.github/workflows/ci.yml::frontend-tests::Dead-code ratchet, TypeScript side (#3047)::check_dead_code.py
 
+  - id: bun-reads-lockfiles
+    verifies: the pinned Bun reads frontend/bun.lock and e2e/bun.lock, asked of Bun itself (bun pm hash) instead of a table of formats; a self-test on every run reads an unchanged copy and refuses a copy seeded with lockfileVersion 4, failing closed otherwise; the step has no if, so a pull request that changes only e2e/bun.lock is read in the required Frontend Tests check too (#3780)
+    rule: none (mechanism; the one-pin test is backend/tests/test_bun_version_single_source.py, #3774)
+    status: active
+    wired_in: scripts/check_bun_reads_lockfiles.sh; .github/workflows/ci.yml; backend/tests/test_check_bun_reads_lockfiles.py
+    probe: script_exists=scripts/check_bun_reads_lockfiles.sh | ci_step=.github/workflows/ci.yml::frontend-tests::The pinned Bun reads both lockfiles (#3780)::check_bun_reads_lockfiles.sh
+
   - id: unused-catalog-keys
     verifies: catalog keys no consumer reads (static and data-held t() keys, dynamic patterns, literals in Python/YAML/JSON, @astrapi69 package dists, whole-block readers) that already existed 14 days ago; nightly on develop, filed in one issue, fails closed without catalog, sources or history (#3444)
     rule: none (night-shift report; the #2578 order forbids a merge gate on this direction)
