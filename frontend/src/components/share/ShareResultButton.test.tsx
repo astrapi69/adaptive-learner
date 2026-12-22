@@ -61,4 +61,16 @@ describe("ShareResultButton", () => {
         expect(btn).toHaveAttribute("aria-label", "Share your great result!");
         expect(btn).not.toHaveTextContent("Share your great result!");
     });
+
+    it("today icon-only still writes the share-image label as text (#4172)", () => {
+        render(<ShareResultButton result={greatResult} iconOnly />);
+        const image = screen.getByTestId("share-result-image");
+        expect(image).toHaveTextContent("Share image only");
+        expect(image).not.toHaveAttribute("aria-label");
+    });
+
+    it("without icon-only the share-image button shows its label", () => {
+        render(<ShareResultButton result={greatResult} />);
+        expect(screen.getByTestId("share-result-image")).toHaveTextContent("Share image only");
+    });
 });
