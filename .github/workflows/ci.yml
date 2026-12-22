@@ -524,6 +524,15 @@ jobs:
         working-directory: frontend
         run: bunx vitest run src/test/build-context-boundary.test.ts
 
+      # Layer boundaries of frontend/src/lib (#4175, family rule DC-035), a
+      # fixed step on every frontend PR for the same reason as the guard
+      # above: the scan reads lib through fs, so `vitest --changed` never
+      # selects it for the file that adds a React or storage/dexie import.
+      - name: Layer boundaries of lib (#4175)
+        if: github.event_name == 'pull_request' && needs.changes.outputs.frontend == 'true' && needs.changes.outputs.i18n_only != 'true'
+        working-directory: frontend
+        run: bunx vitest run src/test/layer-boundaries.test.ts
+
       # Full-tree i18n key coverage (#3249), a fixed step on every frontend
       # PR, i18n_only ones included. The test walks frontend/src and reads
       # the catalogs through fs, so `vitest --changed` below never selects

@@ -178,6 +178,56 @@ describe("ReadAloudButton voice choice (#3805)", () => {
     });
 });
 
+describe("ReadAloudButton without a voice for its language (#4170)", () => {
+    const espeakGerman = {
+        name: "German espeak-ng",
+        lang: "de",
+        localService: true,
+    } as SpeechSynthesisVoice;
+
+    /** Render a Portuguese text while the browser offers only a German
+     *  voice, and let the voice list load. */
+    async function renderPortugueseWithGermanVoiceOnly() {
+        const mock = setMockSynth([espeakGerman]);
+        renderBtn({text: "Quanto custa?", lang: "pt", testId: "pt"});
+        await act(async () => {
+            await new Promise((resolve) => setTimeout(resolve, 0));
+        });
+        return mock;
+    }
+
+    it("is disabled, says why, and reads nothing with another language's voice", async () => {
+        const {speak} = await renderPortugueseWithGermanVoiceOnly();
+        const button = screen.getByTestId("read-aloud-pt");
+        expect(button).toBeDisabled();
+        // The reason names the language; its wording follows the UI
+        // language, so the test reads it from the tooltip, not a literal.
+        const reason = button.getAttribute("title") ?? "";
+        expect(reason).toMatch(/\bpt\b/);
+        expect(button.getAttribute("aria-label")).toContain(reason);
+        fireEvent.click(button);
+        expect(speak).not.toHaveBeenCalled();
+    });
+
+    it("stays enabled when an offered voice speaks its language", async () => {
+        setMockSynth([espeakGerman]);
+        renderBtn({text: "Wie viel kostet das?", lang: "de", testId: "de"});
+        await act(async () => {
+            await new Promise((resolve) => setTimeout(resolve, 0));
+        });
+        expect(screen.getByTestId("read-aloud-de")).not.toBeDisabled();
+    });
+
+    it("stays enabled while the browser lists no voices yet", async () => {
+        setMockSynth([]);
+        renderBtn({text: "Quanto custa?", lang: "pt", testId: "pt"});
+        await act(async () => {
+            await new Promise((resolve) => setTimeout(resolve, 0));
+        });
+        expect(screen.getByTestId("read-aloud-pt")).not.toBeDisabled();
+    });
+});
+
 // The button sits in the prompt row above an exercise's options. When it
 // appeared one frame after the step was painted, the prompt could wrap anew
 // and push the options down after the learner saw them (the #3752 class; the

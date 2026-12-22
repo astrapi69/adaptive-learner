@@ -251,6 +251,7 @@ function SpeakAndRecordExercise(
                         onAdvance={onAdvance}
                         label={advanceLabel}
                         testIdPrefix="speak-and-record"
+                        showBadge
                     />
                 ) : (
                     <ExerciseFooter

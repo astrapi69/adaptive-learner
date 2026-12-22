@@ -29,6 +29,7 @@ import {useCallback, useEffect, useRef, useState} from "react";
 
 import {
     currentVoices,
+    hasVoiceFor,
     isSpeechSynthesisSupported,
     loadVoices,
     pause as pauseRaw,
@@ -170,10 +171,9 @@ export function useReadAloud(): ReadAloudController {
             const lang = request?.lang || "en";
             const offered = currentVoices(voices);
             const matched = resolveVoice(offered, lang, prefs.ttsVoiceName);
-            // "Unavailable" only when the browser offers voices yet none
-            // matched the requested language (and the voice the user
-            // pinned is not among them).
-            setVoiceAvailable(offered.length === 0 || matched !== null);
+            // The same rule as the read-aloud buttons (#4170): unavailable
+            // only when voices are offered and none speaks the language.
+            setVoiceAvailable(hasVoiceFor(offered, lang, prefs.ttsVoiceName));
             lastRef.current = {text, request};
             speakingRef.current = true;
             setSpeaking(true);

@@ -16,7 +16,9 @@ import {
   READ_ALOUD_SPEEDS,
   type ReadAloudController,
 } from "../../../hooks/lesson/audio/useReadAloud";
+import { useHasVoiceFor } from "../../../hooks/lesson/audio/useHasVoiceFor";
 import { useI18n } from "../../../hooks/ui/useI18n";
+import { noVoiceReason } from "./no-voice";
 
 interface LessonTtsControlsProps {
   isSummary: boolean;
@@ -41,7 +43,13 @@ export default function LessonTtsControls({
   continuousAvailable,
 }: LessonTtsControlsProps) {
   const { t } = useI18n();
+  const lessonLang = lesson.target_language ?? "";
+  // #4170 — known before the first click: "Read all" is off and the notice
+  // shows when no offered voice speaks the lesson's language.
+  const lessonVoice = useHasVoiceFor(lessonLang);
   if (isSummary || !tts.enabled) return null;
+  const noVoice = noVoiceReason(t, lessonLang);
+  const readAllOff = !lessonVoice && !isContinuous;
 
   return (
     <div className="lesson-tts-controls" data-testid="lesson-tts-controls">
@@ -69,6 +77,11 @@ export default function LessonTtsControls({
           className={`lesson-tts-autoread${isContinuous ? " is-on" : ""}`}
           data-testid="lesson-tts-readall"
           aria-pressed={isContinuous}
+          disabled={readAllOff}
+          title={readAllOff ? noVoice : undefined}
+          aria-label={
+            readAllOff ? `${t("lesson.tts.read_all", "Read all")} - ${noVoice}` : undefined
+          }
           onClick={() => (isContinuous ? tts.stop() : startContinuous())}
         >
           {isContinuous ? (
@@ -113,18 +126,15 @@ export default function LessonTtsControls({
         </div>
       )}
 
-      {/* No-voice warning — the requested language has no installed
-                voice; playback falls back to the engine default. */}
-      {!tts.voiceAvailable && (
+      {/* No-voice warning — the lesson's language has no offered voice
+                (known up front, #4170) or the last read found none. */}
+      {(!lessonVoice || !tts.voiceAvailable) && (
         <span
           className="lesson-tts-novoice"
           data-testid="lesson-tts-novoice"
           role="status"
         >
-          {t("lesson.tts.no_voice", "No voice available for {language}").replace(
-            "{language}",
-            lesson.target_language ?? "",
-          )}
+          {noVoice}
         </span>
       )}
     </div>

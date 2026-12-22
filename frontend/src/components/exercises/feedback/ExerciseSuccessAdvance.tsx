@@ -5,9 +5,12 @@
  * toggle is redundant — both views show the same all-green answer and
  * there is nothing to reveal. This component is rendered in its place:
  * the two buttons "merge" (with a subtle, reduced-motion-aware entrance
- * effect) into a success badge plus a single "Continue" action that
- * drives the lesson's existing forward navigation (``onAdvance`` ===
- * the two-phase footer's ``goNext`` — no parallel path).
+ * effect) into a single "Continue" action that drives the lesson's
+ * existing forward navigation (``onAdvance`` === the two-phase footer's
+ * ``goNext`` — no parallel path). The box's own "Correct!" badge shows
+ * only with ``showBadge`` (#4174): most renderers already confirm the
+ * answer in their result line, and a second "Correct!" right below it
+ * was a repetition.
  *
  * Opt-in: a renderer only mounts this when the controlled parent passes
  * ``onAdvance``. The Review / Adaptive runners pass none, so they keep
@@ -58,6 +61,11 @@ export interface ExerciseSuccessAdvanceProps {
     /** Move focus to the Continue button on mount (default true). Kept
      *  overridable so a host that manages focus itself can opt out. */
     autoFocus?: boolean;
+    /** Show the box's own "Correct!" badge (default false, #4174). A
+     *  renderer that already prints its own result line leaves it off, so
+     *  a correct answer is confirmed once; a renderer without a result
+     *  line of its own (speak-and-record) turns it on. */
+    showBadge?: boolean;
 }
 
 /**
@@ -70,6 +78,7 @@ export default function ExerciseSuccessAdvance({
     label,
     testIdPrefix = "exercise",
     autoFocus = true,
+    showBadge = false,
 }: ExerciseSuccessAdvanceProps) {
     const {t} = useI18n();
     const buttonRef = useRef<HTMLButtonElement>(null);
@@ -117,13 +126,15 @@ export default function ExerciseSuccessAdvance({
             role="group"
             data-testid={`${testIdPrefix}-success-advance`}
         >
-            <span
-                className="inline-flex items-center gap-1.5 font-semibold text-[var(--exercise-correct)]"
-                data-testid={`${testIdPrefix}-success-badge`}
-            >
-                <Check size={16} aria-hidden="true" />
-                {t("lesson.exercise.success.badge", "Correct!")}
-            </span>
+            {showBadge && (
+                <span
+                    className="inline-flex items-center gap-1.5 font-semibold text-[var(--exercise-correct)]"
+                    data-testid={`${testIdPrefix}-success-badge`}
+                >
+                    <Check size={16} aria-hidden="true" />
+                    {t("lesson.exercise.success.badge", "Correct!")}
+                </span>
+            )}
             <Button
                 ref={buttonRef}
                 type="button"

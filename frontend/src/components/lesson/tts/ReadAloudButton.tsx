@@ -13,6 +13,8 @@
  * user disabled TTS in Voice Settings. ``lang`` drives voice
  * selection so a Spanish card speaks Spanish; the inline lesson
  * speed (0.5/0.75/1/1.25x, remembered) multiplies the saved rate.
+ * Disabled, with the reason as its tooltip, when the browser offers
+ * voices but none speaks ``lang`` (#4170).
  *
  * NOT rendered for code/formula content — reading code aloud is
  * useless; callers gate on ``media_type`` before mounting this.
@@ -26,6 +28,7 @@ import {useI18n} from "../../../hooks/ui/useI18n";
 import {readLessonSpeed} from "../../../hooks/lesson/audio/useReadAloud";
 import {
     currentVoices,
+    hasVoiceFor,
     isSpeechSynthesisSupported,
     loadVoices,
     resolveVoice,
@@ -33,6 +36,7 @@ import {
     stop,
 } from "../../../lib/voice/speech-synthesis";
 import {readVoicePrefs} from "../../../lib/voice/voicePref";
+import {noVoiceReason} from "./no-voice";
 
 interface ReadAloudButtonProps {
     /** The text to read. Empty / whitespace renders nothing. */
@@ -117,6 +121,16 @@ export default function ReadAloudButton({
     const aria = speaking
         ? t("lesson.tts.stop", "Stop")
         : t("lesson.tts.read_aloud", "Read aloud");
+    // #4170 — no offered voice speaks this language: the default voice
+    // would read it in another language's pronunciation, so the button is
+    // off and says why (#335: a disabled button carries its reason).
+    const noVoice = hasVoiceFor(
+        currentVoices(voiceList),
+        effectiveLang,
+        readVoicePrefs().ttsVoiceName,
+    )
+        ? null
+        : noVoiceReason(t, effectiveLang);
 
     return (
         <button
@@ -127,8 +141,9 @@ export default function ReadAloudButton({
             data-testid={testId ? `read-aloud-${testId}` : "read-aloud"}
             data-speaking={speaking ? "true" : "false"}
             onClick={onClick}
-            aria-label={aria}
-            title={tooltipsOn ? aria : undefined}
+            disabled={noVoice !== null}
+            aria-label={noVoice ? `${aria} - ${noVoice}` : aria}
+            title={noVoice ?? (tooltipsOn ? aria : undefined)}
         >
             <span className="read-aloud-button__icon" aria-hidden="true">
                 {speaking ? <Square size={14} /> : <Volume2 size={14} />}
