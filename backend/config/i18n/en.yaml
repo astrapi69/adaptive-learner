@@ -1224,6 +1224,10 @@ backup:
   auto_compare_as_b: Compare as B
   compare_auto_label: Auto-backup {{date}}
   auto_compare_missing: Auto-backup is no longer available - it was rotated out.
+  other_users_notice:
+    heading: "Progress under other user IDs on this device"
+    body: "This device stores learning progress under {n} other user IDs. This view and the backup show only the current user, so that progress is missing here, in the backup and in the statistics."
+    body_one: "This device stores learning progress under one other user ID. This view and the backup show only the current user, so that progress is missing here, in the backup and in the statistics."
 export:
   # #3426 - the Markdown/PDF report strings (were a private DE/EN table).
   report:
