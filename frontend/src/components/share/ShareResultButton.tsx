@@ -31,7 +31,8 @@ export interface ShareResultButtonProps {
     /** ShareButton visual variant (the lesson summary uses a button, the
      *  dashboard rows use the icon-only form). */
     variant?: "button" | "link";
-    /** Render only the share icon (dense dashboard rows). */
+    /** Render only the icons, labels as accessible names (dense dashboard
+     *  rows): the share button and the share-image button (#4172). */
     iconOnly?: boolean;
     testId?: string;
 }
@@ -46,6 +47,7 @@ export default function ShareResultButton({
 }: ShareResultButtonProps) {
     const {t} = useI18n();
     const {text, url} = buildLessonShareText(result, t);
+    const imageLabel = t("share.share_image", "Share image only");
 
     /** #2813 - share the card ALONE (no text, no link). A link-only target
      *  like Facebook otherwise posts the link and scrapes the app's single
@@ -100,16 +102,18 @@ export default function ShareResultButton({
         />
         <Button
             type="button"
-            variant="outline"
+            variant={iconOnly ? "ghost" : "outline"}
+            size={iconOnly ? "icon" : "default"}
             onClick={() => void handleShareImage()}
             title={t(
                 "share.share_image_hint",
                 "Shares the result card as an image - for networks like Facebook that show only the app image for links.",
             )}
+            aria-label={iconOnly ? imageLabel : undefined}
             data-testid="share-result-image"
         >
             <ImageDown aria-hidden="true" />
-            {t("share.share_image", "Share image only")}
+            {!iconOnly && imageLabel}
         </Button>
         </div>
     );
