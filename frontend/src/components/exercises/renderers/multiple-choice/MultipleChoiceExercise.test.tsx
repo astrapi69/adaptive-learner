@@ -195,3 +195,23 @@ describe("MultipleChoiceExercise #3174: long option words wrap", () => {
         ).not.toHaveAttribute("lang");
     });
 });
+
+describe("MultipleChoiceExercise: how often a correct answer is confirmed (#4174)", () => {
+    it("the result line says Correct, the success-advance box does not repeat it", () => {
+        render(
+            <MultipleChoiceExercise
+                exercise={SINGLE}
+                onComplete={vi.fn()}
+                onAdvance={vi.fn()}
+            />,
+        );
+        fireEvent.click(input("Wer von rechts kommt"));
+        check();
+        expect(screen.getByTestId("multiple-choice-success-advance")).toBeInTheDocument();
+        const confirmations = document.querySelectorAll(
+            "[data-testid=\"multiple-choice-result\"][data-result=\"correct\"], [data-testid=\"multiple-choice-success-badge\"]",
+        );
+        expect(confirmations).toHaveLength(1);
+        expect(confirmations[0]).toHaveAttribute("data-testid", "multiple-choice-result");
+    });
+});
