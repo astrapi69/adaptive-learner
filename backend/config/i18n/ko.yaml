@@ -1224,6 +1224,10 @@ backup:
   auto_compare_as_b: B로 비교
   compare_auto_label: 자동 백업 {{date}}
   auto_compare_missing: 자동 백업을 더 이상 사용할 수 없습니다 - 순환되어 삭제되었습니다.
+  other_users_notice:
+    heading: "이 기기의 다른 사용자 ID에 저장된 진행 상황"
+    body: "이 기기에는 다른 사용자 ID {n}개로 학습 진행 상황이 저장되어 있습니다. 이 화면과 백업에는 현재 사용자만 표시되므로 해당 진행 상황은 여기, 백업, 통계에 포함되지 않습니다."
+    body_one: "이 기기에는 다른 사용자 ID 1개로 학습 진행 상황이 저장되어 있습니다. 이 화면과 백업에는 현재 사용자만 표시되므로 해당 진행 상황은 여기, 백업, 통계에 포함되지 않습니다."
 export:
   # #3426 - the Markdown/PDF report strings (were a private DE/EN table).
   report:

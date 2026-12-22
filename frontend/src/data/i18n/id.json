@@ -1300,7 +1300,12 @@
     "auto_compare_as_a": "Bandingkan sebagai A",
     "auto_compare_as_b": "Bandingkan sebagai B",
     "compare_auto_label": "Pencadangan otomatis {{date}}",
-    "auto_compare_missing": "Pencadangan otomatis tidak lagi tersedia - sudah dirotasi keluar."
+    "auto_compare_missing": "Pencadangan otomatis tidak lagi tersedia - sudah dirotasi keluar.",
+    "other_users_notice": {
+      "heading": "Kemajuan di bawah ID pengguna lain di perangkat ini",
+      "body": "Perangkat ini menyimpan kemajuan belajar di bawah {n} ID pengguna lain. Tampilan ini dan cadangan hanya menampilkan pengguna saat ini, jadi kemajuan itu tidak ada di sini, di cadangan, maupun di statistik.",
+      "body_one": "Perangkat ini menyimpan kemajuan belajar di bawah satu ID pengguna lain. Tampilan ini dan cadangan hanya menampilkan pengguna saat ini, jadi kemajuan itu tidak ada di sini, di cadangan, maupun di statistik."
+    }
   },
   "export": {
     "report": {

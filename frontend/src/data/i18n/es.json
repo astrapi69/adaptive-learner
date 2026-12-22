@@ -1300,7 +1300,12 @@
     "auto_compare_as_a": "Comparar como A",
     "auto_compare_as_b": "Comparar como B",
     "compare_auto_label": "Copia automática {{date}}",
-    "auto_compare_missing": "La copia de seguridad automática ya no está disponible: se rotó."
+    "auto_compare_missing": "La copia de seguridad automática ya no está disponible: se rotó.",
+    "other_users_notice": {
+      "heading": "Progreso con otros ID de usuario en este dispositivo",
+      "body": "Este dispositivo guarda progreso de aprendizaje con {n} ID de usuario más. Esta vista y la copia de seguridad muestran solo al usuario actual, así que ese progreso falta aquí, en la copia de seguridad y en las estadísticas.",
+      "body_one": "Este dispositivo guarda progreso de aprendizaje con un ID de usuario más. Esta vista y la copia de seguridad muestran solo al usuario actual, así que ese progreso falta aquí, en la copia de seguridad y en las estadísticas."
+    }
   },
   "export": {
     "report": {
