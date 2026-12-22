@@ -18,10 +18,18 @@ import { TIMED_BONUS_SECONDS } from "../../learning/timedMode";
 import type { ContentLessonExercise } from "../../../storage/types";
 
 function exercise(over: Partial<ContentLessonExercise>): ContentLessonExercise {
-  return { id: "e", type: "cloze", prompt: "p", ...over } as ContentLessonExercise;
+  return {
+    id: "e",
+    type: "cloze",
+    prompt: "p",
+    ...over,
+  } as ContentLessonExercise;
 }
 
-function play(actions: TimedRunAction[], from = INITIAL_TIMED_RUN): TimedRunState {
+function play(
+  actions: TimedRunAction[],
+  from = INITIAL_TIMED_RUN,
+): TimedRunState {
   return actions.reduce(timedRunReducer, from);
 }
 
@@ -75,16 +83,28 @@ describe("questionLimitSeconds", () => {
   });
 
   it("scales with the difficulty", () => {
-    expect(questionLimitSeconds(exercise({ type: "cloze" }), "relaxed", 0)).toBe(40);
-    expect(questionLimitSeconds(exercise({ type: "cloze" }), "fast", 0)).toBe(14);
+    expect(
+      questionLimitSeconds(exercise({ type: "cloze" }), "relaxed", 0),
+    ).toBe(40);
+    expect(questionLimitSeconds(exercise({ type: "cloze" }), "fast", 0)).toBe(
+      14,
+    );
   });
 });
 
 describe("forcedWrongTotal", () => {
   it.each([
-    ["matching counts pairs", exercise({ type: "matching", pairs: [{}, {}] as never }), 2],
+    [
+      "matching counts pairs",
+      exercise({ type: "matching", pairs: [{}, {}] as never }),
+      2,
+    ],
     ["matching without pairs is one", exercise({ type: "matching" }), 1],
-    ["cloze counts blanks", exercise({ type: "cloze", blanks: [{}, {}, {}] as never }), 3],
+    [
+      "cloze counts blanks",
+      exercise({ type: "cloze", blanks: [{}, {}, {}] as never }),
+      3,
+    ],
     ["cloze without blanks is one", exercise({ type: "cloze" }), 1],
     ["any other type is one", exercise({ type: "free_text" }), 1],
   ])("%s", (_name, ex, expected) => {
@@ -117,7 +137,11 @@ describe("timedRunReducer: step_entered", () => {
   });
 
   it("a step without a countdown stays at 0, bonus or not", () => {
-    const run = play([enter(0), answer(0, 1, 1), enter(1, { baseLimitSeconds: 0 })]);
+    const run = play([
+      enter(0),
+      answer(0, 1, 1),
+      enter(1, { baseLimitSeconds: 0 }),
+    ]);
     expect(run.remaining).toBe(0);
   });
 
@@ -129,7 +153,9 @@ describe("timedRunReducer: step_entered", () => {
 
 describe("timedRunReducer: tick", () => {
   it("takes one second off", () => {
-    expect(play([enter(0), { type: "tick" }, { type: "tick" }]).remaining).toBe(18);
+    expect(play([enter(0), { type: "tick" }, { type: "tick" }]).remaining).toBe(
+      18,
+    );
   });
 
   it("never goes below 0 and keeps the same state at 0", () => {
@@ -146,7 +172,9 @@ describe("timedRunReducer: answered", () => {
     ["wrong carries none", 0, 1, 0],
     ["an empty result carries none", 0, 0, 0],
   ])("%s", (_name, correct, total, bonus) => {
-    expect(play([enter(0), answer(0, correct, total)]).carriedBonus).toBe(bonus);
+    expect(play([enter(0), answer(0, correct, total)]).carriedBonus).toBe(
+      bonus,
+    );
   });
 
   it("records the whole seconds taken, in time", () => {
@@ -178,7 +206,11 @@ describe("timedRunReducer: timed_out and pause_ended", () => {
     const run = play([enter(0), answer(0, 1, 1), enter(1), timeOut(1, 25)]);
     expect(run.timedOut).toBe(true);
     expect(run.carriedBonus).toBe(0);
-    expect(run.records[1]).toEqual({ type: "cloze", seconds: 25, inTime: false });
+    expect(run.records[1]).toEqual({
+      type: "cloze",
+      seconds: 25,
+      inTime: false,
+    });
     expect(isCaptured(run, 1)).toBe(true);
   });
 
@@ -189,7 +221,9 @@ describe("timedRunReducer: timed_out and pause_ended", () => {
 
   it("pause_ended ends the pause and is a no-op without one", () => {
     const paused = play([enter(0), timeOut(0)]);
-    expect(timedRunReducer(paused, { type: "pause_ended" }).timedOut).toBe(false);
+    expect(timedRunReducer(paused, { type: "pause_ended" }).timedOut).toBe(
+      false,
+    );
     const running = play([enter(0)]);
     expect(timedRunReducer(running, { type: "pause_ended" })).toBe(running);
   });
