@@ -143,11 +143,16 @@ Runs on every `v*` tag push + manual `workflow_dispatch`. One job:
 
 The green gate checks the image's source and, when it differs, the `verify_ref` commit. The run summary names both commits.
 
-When the walk fails because of the walker itself after the tag, the tag stays (RL-056): fix the walker on develop by PR, then dispatch again from develop with the new commit as the tools, and name the run and the commit in the release evidence:
+When the walk fails after the tag, the tag stays (RL-056). First show from the run's log that the walker is wrong and not the image: an exemption in the walker weakens the check (RL-003). Fix the walker on develop by PR; during the release freeze that PR is a release blocker and merges only on the owner's grant. Then re-run on the same tag (RL-084) with the fix commit as the tools:
 
 ```bash
-gh workflow run publish-image.yml --ref develop -f dry_run=false -f version=X.Y.Z -f verify_ref=<develop commit SHA>
+gh workflow run publish-image.yml --ref vX.Y.Z -f dry_run=false -f version=X.Y.Z -f verify_ref=<full 40-character SHA of the fix commit>
 ```
+
+- `--ref develop` instead of `--ref vX.Y.Z` when the tag predates #4165 (its `publish-image.yml` has no `verify_ref` input) or when the fix is in `publish-image.yml` itself: the workflow file and the green gate script always come from the dispatched ref.
+- `dry_run` defaults to `true`; without `-f dry_run=false` the run builds the dispatched commit instead of verifying the published tag.
+- The verify job checks out the whole `verify_ref` tree, not only the walker: its walker exemptions, `e2e/` dependencies and `.image-size-baseline.json` apply too. The green gate wants that commit green as well.
+- The release evidence names the run, the commit and `git diff vX.Y.Z..<SHA> -- e2e/ scripts/ .image-size-baseline.json`, so a reader sees everything that verified the image.
 
 ---
 
