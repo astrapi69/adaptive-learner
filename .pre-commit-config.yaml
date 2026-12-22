@@ -122,6 +122,19 @@ repos:
         files: ^backend/config/(i18n/(de|el|hi)|help/[a-z]+\.de)\.yaml$
         stages: [pre-commit]
 
+      # #4176: the SRS schedule has one source; the frontend copy is
+      # generated. Runs on every file in the CI pre-commit job, so a
+      # source edit without `make sync-srs`, or an edit of the copy, fails
+      # whatever the PR's path filters select.
+      - id: srs-schedule-sync
+        name: SRS schedule copy matches its one source (#4176)
+        entry: python scripts/sync_srs_to_frontend.py --check
+        language: python
+        additional_dependencies: ["pyyaml>=6"]
+        pass_filenames: false
+        files: ^(backend/config/srs/schedule\.yaml|frontend/src/data/srs/schedule\.json|scripts/sync_srs_to_frontend\.py)$
+        stages: [pre-commit]
+
       - id: docs-hygiene
         name: docs hygiene (umlaut-substitute ratchet + exploration-index orphans)
         # The umlaut detector is manuscript-tools' whole-word ascii-umlauts rule

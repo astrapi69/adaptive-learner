@@ -31,11 +31,19 @@ import {
     isActiveRunRow,
     openRunBySetDexie,
 } from "./set-runs-dexie";
+import {
+    EXAM_INTERVAL_FACTOR,
+    HINT_INTERVAL_FACTOR,
+    SRS_MASTERY_THRESHOLD,
+    intervalDaysForStreak,
+} from "../../lib/srs/schedule";
 
-/** Phase 46 D4: 3 consecutive correct → mastered. Same
- *  constant as ``backend/app/services/element_errors.py``;
- *  intrinsic to the SRS semantics, not a config knob. */
-export const MASTERY_THRESHOLD = 3;
+export {EXAM_INTERVAL_FACTOR, HINT_INTERVAL_FACTOR, intervalDaysForStreak};
+
+/** Phase 46 D4: consecutive correct answers until mastered. From the one
+ *  source of the schedule (#4176) the backend reads too; intrinsic to the
+ *  SRS semantics, not a user setting. */
+export const MASTERY_THRESHOLD = SRS_MASTERY_THRESHOLD;
 
 /** EXP-018 / Phase 62: a recorded attempt is always a concrete
  *  direction. Fall back to receptive (the pre-62 implicit
@@ -515,33 +523,8 @@ export async function retireUnservableDexie(
 
 // --- Phase 46C / C12: SRS review-queue computation ---------------------
 
-/** Map a correct-streak count to the next-review interval
- *  in days. Mirrors ``app.services.element_srs.
- *  interval_days_for_streak``: streak 0 → 1d, 1 → 3d, 2 →
- *  7d, 3+ (mastered) → 7d as safe fallback. */
-export function intervalDaysForStreak(correctStreak: number): number {
-    if (correctStreak <= 0) return 1;
-    if (correctStreak === 1) return 3;
-    return 7;
-}
-
-/** #594 Hint Economy — a hint-assisted answer is weaker, so the next
- *  review comes sooner. The base interval is multiplied by this factor
- *  when the element's last attempt used a hint. Mirrors the backend
- *  ``element_srs.HINT_INTERVAL_FACTOR``. */
-export const HINT_INTERVAL_FACTOR = 0.5;
-
-/** #1040 Exam-Mode SRS boost (Phase 2 of #1007) — a card answered
- *  CORRECTLY under exam pressure is stronger retention evidence, so the
- *  next review comes LATER. The base interval is multiplied by this factor
- *  when the element's most recent attempt was a correct exam answer
- *  (``last_attempt_exam``). The mathematical inverse of
- *  {@link HINT_INTERVAL_FACTOR} (0.5 -> 2.0), as the issue specifies.
- *  Naturally bounded: the flag is only ever set on a correct answer
- *  (streak >= 1), so the longest band it stretches is 7d (streak 2) -> 14d;
- *  a mastered element (streak 3) leaves the queue, so there is no runaway.
- *  Mirrors the backend ``element_srs.EXAM_INTERVAL_FACTOR``. */
-export const EXAM_INTERVAL_FACTOR = 2.0;
+// The interval bands and the #594 hint / #1040 exam factors come from
+// lib/srs/schedule, the one source of the schedule (#4176).
 
 function _addDays(iso: string, days: number): string {
     // Millisecond arithmetic so fractional days (the #594 hint factor
