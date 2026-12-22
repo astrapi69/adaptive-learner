@@ -12,7 +12,7 @@
 
 import "@testing-library/jest-dom/vitest";
 import {fireEvent, render, screen, waitFor} from "@testing-library/react";
-import {MemoryRouter} from "react-router";
+import {MemoryRouter, Route, Routes} from "react-router";
 import {beforeEach, describe, expect, it, vi} from "vitest";
 
 import CorrectionBlock from "./CorrectionBlock";
@@ -764,6 +764,56 @@ describe("CorrectionBlock: folded-in full-replay CTA (#2496)", () => {
             "href",
             "/error-replay/bundled:x/fr-a1/03-articles.json",
         );
+    });
+
+    describe("opened by Fix mistakes with only the replay to offer (#4173)", () => {
+        /** The summary route with the block opened the way the compact
+         *  summary's "Fix mistakes" button opens it (#3575), next to the
+         *  replay route its CTA leads to. */
+        function renderOpenedByFixMistakes() {
+            render(
+                <MemoryRouter initialEntries={["/lesson/summary"]}>
+                    <Routes>
+                        <Route
+                            path="/lesson/summary"
+                            element={
+                                <div data-testid="summary-page">
+                                    <CorrectionBlock
+                                        lesson={_lesson()}
+                                        progress={_progress()}
+                                        userId="user-1"
+                                        setId="fr-a1"
+                                        lessonFilename="03-articles.json"
+                                        onComplete={vi.fn()}
+                                        onSkip={vi.fn()}
+                                        replayHref="/error-replay/bundled:x/fr-a1/03-articles.json"
+                                        replayState={REPLAY}
+                                        errorCount={2}
+                                        initiallyExpanded
+                                    />
+                                </div>
+                            }
+                        />
+                        <Route
+                            path="/error-replay/*"
+                            element={<div data-testid="error-replay-page" />}
+                        />
+                    </Routes>
+                </MemoryRouter>,
+            );
+        }
+
+        it("today it stays on the summary and waits for a second click on the replay", async () => {
+            listMock.mockResolvedValue([_error({exercise_id: "ex-ghost"})]);
+            renderOpenedByFixMistakes();
+            expect(
+                await screen.findByTestId("lesson-correction-replay"),
+            ).toBeInTheDocument();
+            expect(screen.getByTestId("summary-page")).toBeInTheDocument();
+            expect(
+                screen.queryByTestId("error-replay-page"),
+            ).not.toBeInTheDocument();
+        });
     });
 
     it("shows the corrected-progress note when some errors are already fixed", async () => {
