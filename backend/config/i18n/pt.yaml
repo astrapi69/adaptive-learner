@@ -1224,6 +1224,10 @@ backup:
   auto_compare_as_b: Comparar como B
   compare_auto_label: Backup automático {{date}}
   auto_compare_missing: O backup automático não está mais disponível - foi rotacionado.
+  other_users_notice:
+    heading: "Progresso com outros IDs de usuário neste dispositivo"
+    body: "Este dispositivo guarda progresso de aprendizagem com mais {n} IDs de usuário. Esta visualização e o backup mostram apenas o usuário atual, então esse progresso falta aqui, no backup e nas estatísticas."
+    body_one: "Este dispositivo guarda progresso de aprendizagem com mais um ID de usuário. Esta visualização e o backup mostram apenas o usuário atual, então esse progresso falta aqui, no backup e nas estatísticas."
 export:
   # #3426 - the Markdown/PDF report strings (were a private DE/EN table).
   report:

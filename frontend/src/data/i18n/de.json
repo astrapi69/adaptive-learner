@@ -1300,7 +1300,12 @@
     "auto_compare_as_a": "Als A vergleichen",
     "auto_compare_as_b": "Als B vergleichen",
     "compare_auto_label": "Auto-Sicherung {{date}}",
-    "auto_compare_missing": "Auto-Sicherung ist nicht mehr verfügbar - sie wurde rotiert."
+    "auto_compare_missing": "Auto-Sicherung ist nicht mehr verfügbar - sie wurde rotiert.",
+    "other_users_notice": {
+      "heading": "Fortschritt unter weiteren Benutzer-IDs auf diesem Gerät",
+      "body": "Dieses Gerät speichert Lernfortschritt unter {n} weiteren Benutzer-IDs. Diese Ansicht und die Datensicherung zeigen nur den aktuellen Benutzer, deshalb fehlt dieser Fortschritt hier, in der Datensicherung und in der Statistik.",
+      "body_one": "Dieses Gerät speichert Lernfortschritt unter einer weiteren Benutzer-ID. Diese Ansicht und die Datensicherung zeigen nur den aktuellen Benutzer, deshalb fehlt dieser Fortschritt hier, in der Datensicherung und in der Statistik."
+    }
   },
   "export": {
     "report": {
