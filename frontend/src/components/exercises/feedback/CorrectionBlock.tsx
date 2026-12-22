@@ -56,7 +56,7 @@ import {
     type ReactNode,
     type RefObject,
 } from "react";
-import {Link} from "react-router";
+import {Link, useNavigate} from "react-router";
 
 import {Button} from "@/components/ui/button";
 import {useI18n} from "../../../hooks/ui/useI18n";
@@ -398,14 +398,23 @@ export default function CorrectionBlock({
     // #2570 — no cloze exists to fix in place; the replay link is the only
     // real option in EITHER the collapsed or expanded state, so it renders
     // directly instead of behind an "expand" step that would reveal nothing.
+    // #4173 — opened by "Fix mistakes", the replay starts without the
+    // second click.
     if (kind === "replay_only") {
         return (
-            <CorrectionReplayOnly
-                t={t}
-                errorCount={errorCount}
-                correctedCount={correctedCount}
-                replay={replay}
-            />
+            <>
+                <StartReplayOnce
+                    enabled={initiallyExpanded}
+                    replayHref={replayHref}
+                    replayState={replayState}
+                />
+                <CorrectionReplayOnly
+                    t={t}
+                    errorCount={errorCount}
+                    correctedCount={correctedCount}
+                    replay={replay}
+                />
+            </>
         );
     }
 
@@ -484,6 +493,38 @@ export function correctionView(args: {
         return {kind: "replay_only", ...flags};
     }
     return {kind: args.expanded ? "drill" : "collapsed", ...flags};
+}
+
+/**
+ * Starts the full replay once, for a block opened by the summary's "Fix
+ * mistakes" button whose only offer is the replay (#4173): that click
+ * already said "fix them", so the replay-only panel would be a second
+ * click for the same intent (the drill case is #3575). Navigates exactly
+ * as the replay link does (same href, same route state, a history push so
+ * Back returns to the summary). The ref keeps a re-run of the effect, such
+ * as React's development double-mount, from pushing the replay twice.
+ *
+ * @param enabled - The block was opened by "Fix mistakes" (``initiallyExpanded``).
+ * @param replayHref - The ErrorReplay route; nothing happens without it.
+ * @param replayState - The router-state payload the replay reads its exercises from.
+ */
+function StartReplayOnce({
+    enabled,
+    replayHref,
+    replayState,
+}: {
+    enabled: boolean;
+    replayHref: string | null;
+    replayState: ErrorReplayPayload | null;
+}) {
+    const navigate = useNavigate();
+    const startedRef = useRef(false);
+    useEffect(() => {
+        if (!enabled || !replayHref || startedRef.current) return;
+        startedRef.current = true;
+        navigate(replayHref, {state: replayState ?? undefined});
+    }, [enabled, replayHref, replayState, navigate]);
+    return null;
 }
 
 /** The full-replay CTA — redo the exact failed exercises (any type). */
