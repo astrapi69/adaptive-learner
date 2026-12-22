@@ -250,19 +250,30 @@ describe("resolveVoice: the chosen voice and the lesson language (#4169)", () =>
     const offered = [anna, samantha];
 
     it.each([
-        {lang: "en", chosen: "Anna"},
-        {lang: "en-GB", chosen: "Anna"},
-        {lang: "de", chosen: "Samantha"},
+        {lang: "en", chosen: "Anna", expected: "Samantha"},
+        {lang: "en-GB", chosen: "Anna", expected: "Samantha"},
+        {lang: "de", chosen: "Samantha", expected: "Anna"},
     ])(
-        "today a $lang lesson with $chosen chosen in Settings reads with $chosen",
+        "a $lang lesson with $chosen chosen in Settings reads with $expected",
+        ({lang, chosen, expected}) => {
+            expect(resolveVoice(offered, lang, chosen)?.name).toBe(expected);
+        },
+    );
+
+    it("a lesson in a language no voice speaks gets no voice, not the chosen one", () => {
+        expect(resolveVoice(offered, "el", "Anna")).toBeNull();
+    });
+
+    it.each([
+        {lang: "en-GB", chosen: "Samantha"},
+        {lang: "EN", chosen: "Samantha"},
+        {lang: "de-AT", chosen: "Anna"},
+    ])(
+        "a chosen voice of the same language serves a $lang lesson ($chosen)",
         ({lang, chosen}) => {
             expect(resolveVoice(offered, lang, chosen)?.name).toBe(chosen);
         },
     );
-
-    it("today a lesson in a language no voice speaks still gets the chosen voice", () => {
-        expect(resolveVoice(offered, "el", "Anna")?.name).toBe("Anna");
-    });
 
     it("a request without a language keeps the chosen voice", () => {
         expect(resolveVoice(offered, "", "Samantha")?.name).toBe("Samantha");
