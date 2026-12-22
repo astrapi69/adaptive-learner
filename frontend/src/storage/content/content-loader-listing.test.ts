@@ -1,6 +1,6 @@
 /**
- * ``listSetsDexie`` over several sources (#3773). Pins today: the sources
- * are asked one after another; the result keeps the source
+ * ``listSetsDexie`` over several sources (#3773): the manifest fetches of
+ * the sources run at the same time, while the result keeps the source
  * order (a later source still wins a same-id collision) and a failing
  * source still falls back to its cached rows.
  */
@@ -69,7 +69,7 @@ afterEach(() => {
 });
 
 describe("listSetsDexie over several sources (#3773)", () => {
-  it("asks the sources one after another (today, #3773 pin)", async () => {
+  it("starts every source's manifest fetch before the first one answers", async () => {
     const held: Array<{ url: string; release: () => void }> = [];
     const fetchMock = vi.fn(
       (input: RequestInfo | URL) =>
@@ -96,7 +96,7 @@ describe("listSetsDexie over several sources (#3773)", () => {
     for (const call of held) call.release();
     const result = await listing;
 
-    expect(started).toBe(1);
+    expect(started).toBe(SOURCES.length);
     expect(result.sets.map((s) => s.id)).toEqual([
       "set-a",
       "shared",
