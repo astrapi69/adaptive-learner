@@ -276,6 +276,13 @@ checks:
     wired_in: make verify-i18n-scripts; .pre-commit-config.yaml
     probe: make_target=verify-i18n-scripts | precommit_hook=i18n-script-sanity
 
+  - id: srs-schedule-sync
+    verifies: the frontend copy of the SRS schedule equals its one source, so both storage modes schedule alike (#4176)
+    rule: "-"
+    status: active
+    wired_in: make sync-srs-check; .pre-commit-config.yaml; backend/tests/test_srs_schedule.py
+    probe: make_target=sync-srs-check | precommit_hook=srs-schedule-sync
+
   - id: rule-corpus-size
     verifies: the always-injected rule corpus may shrink, not grow silently
     rule: quality-checks.md#the-rule-corpus-has-a-ceiling-2091

@@ -41,13 +41,13 @@ from app.repositories.element_errors_repo import ElementErrorsRepository
 from app.repositories.set_runs_repo import SetRunsRepository
 from app.schemas import ElementAttemptIn
 from app.services import set_runs as set_runs_service
+from app.services.srs_schedule import SRS_SCHEDULE
 
-# D4 (Phase 46 plan): 3 consecutive correct = mastered. The
-# constant lives here at the service layer (not in a global
-# settings module) because the rule is intrinsic to the
-# tracking semantics — a different mastery rule would be a
-# different SRS algorithm, not a configuration tweak.
-MASTERY_THRESHOLD: int = 3
+# D4 (Phase 46 plan): 3 consecutive correct = mastered. The value
+# comes from the one source of the schedule,
+# backend/config/srs/schedule.yaml (#4176), which the Dexie scheduler
+# reads too; it is part of the algorithm, not a user setting.
+MASTERY_THRESHOLD: int = SRS_SCHEDULE.mastery_threshold
 
 # #603 Smart Review Queue — keep the last N attempts per element so the
 # UI can show the trajectory without unbounded row growth.
