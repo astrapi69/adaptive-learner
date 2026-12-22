@@ -8,67 +8,37 @@
  * short pause), the correct-answer bonus, and the per-question timing
  * records that feed the end-of-run stats.
  *
+ * The rules live in the pure reducer of ``lib/lesson/modes/timed-run`` (#4177);
+ * this hook keeps the React parts: the state hook, the one-second
+ * interval, the pause timer, and recording the result.
+ *
  * Inert unless ``enabled`` (the lesson is in timed mode): the countdown is
  * never active, no effect fires, and ``limitSeconds`` is 0 — so practice
  * and exam runs are completely unaffected.
  */
 
-import {useCallback, useEffect, useRef, useState} from "react";
+import {useEffect, useReducer, useRef, useState} from "react";
 
 import {storedStepResult} from "../../../lib/lesson/lesson-step-state";
 import {
+    forcedWrongTotal,
+    INITIAL_TIMED_RUN,
+    isCaptured,
+    questionLimitSeconds,
+    timedRunReducer,
+} from "../../../lib/lesson/modes/timed-run";
+import {
     summarizeTimedRun,
-    TIMED_BONUS_SECONDS,
     TIMED_TIMEOUT_PAUSE_SECONDS,
-    timeLimitSeconds,
     readTimedDifficulty,
     type ExerciseType,
-    type TimedDifficulty,
-    type TimedQuestionRecord,
     type TimedRunStats,
 } from "../../../lib/learning/timedMode";
 import type {
     ContentLesson,
-    ContentLessonExercise,
     LessonProgress,
     LessonStepResult,
 } from "../../../storage/types";
-
-/** Wrong-answer ``total`` for a timed-out question (mirrors each renderer's
- *  own scoring): matching counts pairs, cloze counts blanks, the rest are
- *  one. */
-function forcedWrongTotal(exercise: ContentLessonExercise): number {
-    if (exercise.type === "matching") return exercise.pairs?.length ?? 1;
-    if (exercise.type === "cloze") return exercise.blanks?.length ?? 1;
-    return 1;
-}
-
-/**
- * The countdown length for the active question: the per-type × difficulty
- * limit plus the carried correct-answer bonus, or 0 when the step is not a
- * timed exercise step. Extracted so the hook computes it the same way in the
- * render-phase `limitSeconds` and the new-step `setRemaining` reset.
- *
- * @param isExerciseStep - True on an enabled, non-theory exercise step.
- * @param exercise - The active step's exercise (``null`` on a theory step).
- * @param difficulty - The run's timed difficulty.
- * @param appliedBonus - Bonus seconds carried into this question.
- */
-function questionLimitSeconds(
-    isExerciseStep: boolean,
-    exercise: ContentLessonExercise | null,
-    difficulty: TimedDifficulty,
-    appliedBonus: number,
-): number {
-    if (!isExerciseStep || !exercise) return 0;
-    return (
-        timeLimitSeconds(
-            exercise.type as ExerciseType,
-            difficulty,
-            exercise.pairs?.length ?? 1,
-        ) + appliedBonus
-    );
-}
 
 export interface UseTimedLessonOptions {
     enabled: boolean;
@@ -109,19 +79,9 @@ export function useTimedLesson({
     recordStepResult,
     goNext,
 }: UseTimedLessonOptions): UseTimedLesson {
-    const difficultyRef = useRef(readTimedDifficulty());
-    const [carriedBonus, setCarriedBonus] = useState(0);
-    const [timedOut, setTimedOut] = useState(false);
-    const [remaining, setRemaining] = useState(0);
-
-    // Refs that must survive re-renders without re-triggering effects.
-    const appliedBonusRef = useRef(0);
-    const stepStartRef = useRef(Date.now());
-    const capturedRef = useRef<Set<number>>(new Set());
-    const recordsRef = useRef<TimedQuestionRecord[]>([]);
+    const [difficulty] = useState(readTimedDifficulty);
+    const [run, dispatch] = useReducer(timedRunReducer, INITIAL_TIMED_RUN);
     const advanceTimerRef = useRef<number | null>(null);
-    const tickRef = useRef<number | null>(null);
-    const prevIndexRef = useRef(-1);
 
     const steps = lesson?.steps ?? null;
     const step =
@@ -131,62 +91,69 @@ export function useTimedLesson({
     const exercise = step?.exercise ?? null;
     const isExerciseStep =
         enabled && exercise != null && step != null && step.type !== "theory";
+    const timedExercise = isExerciseStep ? exercise : null;
 
-    const limitSeconds = questionLimitSeconds(
-        isExerciseStep,
-        exercise,
-        difficultyRef.current,
-        appliedBonusRef.current,
-    );
-
-    // Render-phase reset on a new step: snapshot the bonus EARNED so far as
-    // the bonus APPLIED to this question (so earning a bonus mid-step never
-    // mutates the current countdown), restart the clock, clear the
-    // timed-out flag, and reset the displayed remaining.
-    if (prevIndexRef.current !== currentStepIndex) {
-        prevIndexRef.current = currentStepIndex;
-        appliedBonusRef.current = enabled ? carriedBonus : 0;
-        stepStartRef.current = Date.now();
-        setTimedOut(false);
-        setRemaining(
-            questionLimitSeconds(
-                isExerciseStep,
-                exercise,
-                difficultyRef.current,
-                appliedBonusRef.current,
-            ),
-        );
+    // Render-phase reset on a new step (React's "storing information from
+    // previous renders"): the reducer snapshots the earned bonus as this
+    // question's applied bonus and restarts the clock; a pending
+    // auto-advance of the previous step is cancelled.
+    if (run.stepIndex !== currentStepIndex) {
+        dispatch({
+            type: "step_entered",
+            stepIndex: currentStepIndex,
+            enabled,
+            baseLimitSeconds: questionLimitSeconds(timedExercise, difficulty, 0),
+            now: Date.now(),
+        });
         if (advanceTimerRef.current !== null) {
             window.clearTimeout(advanceTimerRef.current);
             advanceTimerRef.current = null;
         }
     }
 
-    const handleTimeout = useCallback(() => {
-        if (!enabled || step == null || exercise == null) return;
-        if (capturedRef.current.has(currentStepIndex)) return;
-        capturedRef.current.add(currentStepIndex);
-        recordsRef.current.push({
-            type: exercise.type as ExerciseType,
-            seconds: limitSeconds,
-            inTime: false,
+    const limitSeconds = questionLimitSeconds(
+        timedExercise,
+        difficulty,
+        run.appliedBonus,
+    );
+    const captured = isCaptured(run, currentStepIndex);
+
+    // The one-second countdown. Runs only on an unanswered, not-timed-out
+    // timed exercise step with time left. Freezes (no tick) once the answer
+    // is checked; stops at 0.
+    const counting =
+        isExerciseStep && !checked && !run.timedOut && limitSeconds > 0;
+    const ticking = counting && run.remaining > 0;
+    useEffect(() => {
+        if (!ticking) return;
+        const tick = window.setInterval(() => dispatch({type: "tick"}), 1000);
+        return () => window.clearInterval(tick);
+    }, [ticking, currentStepIndex]);
+
+    // Time ran out: score the question wrong, show the pause, then advance.
+    const expired = counting && run.remaining === 0;
+    useEffect(() => {
+        if (!expired || captured || step == null || exercise == null) return;
+        dispatch({
+            type: "timed_out",
+            stepIndex: currentStepIndex,
+            exerciseType: exercise.type as ExerciseType,
+            limitSeconds,
         });
-        // A timed-out question scores wrong; no bonus carries forward.
-        setCarriedBonus(0);
         void recordStepResult({
             step_id: step.id,
             correct: 0,
             total: forcedWrongTotal(exercise),
             attempts: 1,
         });
-        setTimedOut(true);
         advanceTimerRef.current = window.setTimeout(() => {
             advanceTimerRef.current = null;
-            setTimedOut(false);
+            dispatch({type: "pause_ended"});
             goNext();
         }, TIMED_TIMEOUT_PAUSE_SECONDS * 1000);
     }, [
-        enabled,
+        expired,
+        captured,
         step,
         exercise,
         currentStepIndex,
@@ -195,60 +162,25 @@ export function useTimedLesson({
         goNext,
     ]);
 
-    // The one-second countdown. Active only on an unanswered, not-timed-out
-    // timed exercise step. Freezes (no tick) once the answer is checked.
-    const active =
-        isExerciseStep && !checked && !timedOut && limitSeconds > 0;
-    const onExpireRef = useRef(handleTimeout);
-    onExpireRef.current = handleTimeout;
-    useEffect(() => {
-        if (!active) return;
-        tickRef.current = window.setInterval(() => {
-            setRemaining((prev) => {
-                if (prev <= 1) {
-                    if (tickRef.current !== null) {
-                        window.clearInterval(tickRef.current);
-                        tickRef.current = null;
-                    }
-                    onExpireRef.current();
-                    return 0;
-                }
-                return prev - 1;
-            });
-        }, 1000);
-        return () => {
-            if (tickRef.current !== null) {
-                window.clearInterval(tickRef.current);
-                tickRef.current = null;
-            }
-        };
-        // ``remaining`` omitted on purpose — the interval owns the decrement.
-    }, [active, currentStepIndex]);
-
     // Capture the answered question (timing + correct-answer bonus) once the
-    // result has landed in ``progress``. Guarded per step so it fires once.
+    // result has landed in ``progress``. The reducer records it once per step.
     useEffect(() => {
-        if (!enabled || !isExerciseStep || !checked || exercise == null) return;
-        if (capturedRef.current.has(currentStepIndex)) return;
+        if (!isExerciseStep || !checked || exercise == null || captured) return;
         const stored = storedStepResult(lesson, currentStepIndex, progress);
         if (!stored) return; // wait for the upsert to land
-        capturedRef.current.add(currentStepIndex);
-        const seconds = Math.max(
-            0,
-            Math.round((Date.now() - stepStartRef.current) / 1000),
-        );
-        recordsRef.current.push({
-            type: exercise.type as ExerciseType,
-            seconds,
-            inTime: true,
+        dispatch({
+            type: "answered",
+            stepIndex: currentStepIndex,
+            exerciseType: exercise.type as ExerciseType,
+            correct: stored.correct,
+            total: stored.total,
+            now: Date.now(),
         });
-        const fullyCorrect = stored.total > 0 && stored.correct === stored.total;
-        setCarriedBonus(fullyCorrect ? TIMED_BONUS_SECONDS : 0);
     }, [
-        enabled,
         isExerciseStep,
         checked,
         exercise,
+        captured,
         lesson,
         currentStepIndex,
         progress,
@@ -265,9 +197,9 @@ export function useTimedLesson({
 
     return {
         limitSeconds,
-        remainingSeconds: remaining,
-        timedOut,
-        bonusSeconds: isExerciseStep ? appliedBonusRef.current : 0,
-        stats: summarizeTimedRun(recordsRef.current),
+        remainingSeconds: run.remaining,
+        timedOut: run.timedOut,
+        bonusSeconds: isExerciseStep ? run.appliedBonus : 0,
+        stats: summarizeTimedRun(run.records),
     };
 }
