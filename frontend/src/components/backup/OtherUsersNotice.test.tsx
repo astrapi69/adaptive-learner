@@ -1,5 +1,5 @@
 /**
- * #3790 — OtherUsersNotice renders exactly when other identities exist
+ * #3790: OtherUsersNotice renders exactly when other identities exist
  * on this device; never when only the current user is present.
  */
 
@@ -39,33 +39,49 @@ describe("OtherUsersNotice", () => {
 });
 
 describe("OtherUsersNotice: what the learner reads (#4171)", () => {
-    it("today its heading, text and label are fixed English, whatever the catalog says", () => {
+    it("takes its heading, text and label from the catalog, not fixed English", () => {
         tMode = "keys";
         render(<OtherUsersNotice otherUserIds={["u-2"]} />);
         const notice = screen.getByTestId("other-users-progress-notice");
-        expect(notice.textContent).toMatch(/Progress under/);
-        expect(notice.textContent).toMatch(/This device stores/);
-        expect(notice.getAttribute("aria-label")).toBe(
-            "Progress under other user IDs on this device",
-        );
+        expect(notice.textContent).not.toMatch(/Progress under|This device stores/);
+        expect(notice.textContent).toContain("<backup.other_users_notice.heading>");
+        expect(notice.getAttribute("aria-label")).toBe("<backup.other_users_notice.heading>");
     });
 
-    it("today writes an em-dash", () => {
+    it.each([
+        {ids: ["u-2"], key: "<backup.other_users_notice.body_one>"},
+        {ids: ["u-2", "u-3"], key: "<backup.other_users_notice.body>"},
+    ])("reads $key for $ids.length other ID(s)", ({ids, key}) => {
+        tMode = "keys";
+        render(<OtherUsersNotice otherUserIds={ids} />);
+        expect(screen.getByTestId("other-users-progress-notice").textContent).toContain(key);
+    });
+
+    it("writes no em-dash", () => {
         render(<OtherUsersNotice otherUserIds={["u-2", "u-3"]} />);
-        expect(screen.getByTestId("other-users-progress-notice").textContent).toContain(
+        expect(screen.getByTestId("other-users-progress-notice").textContent).not.toContain(
             "\u2014",
         );
     });
 
-    it("today says 1 other user IDs for one other user", () => {
+    it("says one other user ID, not 1 other user IDs", () => {
         render(<OtherUsersNotice otherUserIds={["u-2"]} />);
-        expect(screen.getByTestId("other-users-progress-notice").textContent).toMatch(
-            /\b1 other user IDs\b/,
-        );
+        const text = screen.getByTestId("other-users-progress-notice").textContent;
+        expect(text).not.toMatch(/\b1 other user IDs\b/);
+        expect(text).toContain("one other user ID.");
     });
 
-    it("today sets its muted text on the accent surface (the button colour)", () => {
+    it("puts the count into the text for more than one other ID", () => {
+        render(<OtherUsersNotice otherUserIds={["u-2", "u-3", "u-4"]} />);
+        const text = screen.getByTestId("other-users-progress-notice").textContent;
+        expect(text).toContain("under 3 other user IDs.");
+        expect(text).not.toContain("{n}");
+    });
+
+    it("does not set its muted text on the accent surface (the button colour)", () => {
         render(<OtherUsersNotice otherUserIds={["u-2"]} />);
-        expect(screen.getByTestId("other-users-progress-notice")).toHaveClass("bg-accent");
+        const notice = screen.getByTestId("other-users-progress-notice");
+        expect(notice).not.toHaveClass("bg-accent");
+        expect(notice).toHaveClass("bg-bg-surface");
     });
 });
