@@ -43,6 +43,7 @@ from datetime import UTC, datetime, timedelta
 from app.models import ElementError
 from app.repositories.element_errors_repo import ElementErrorsRepository
 from app.services import element_errors as element_errors_service
+from app.services.srs_schedule import SRS_SCHEDULE
 
 
 def _utcnow() -> datetime:
@@ -58,47 +59,25 @@ def _ensure_utc(dt: datetime) -> datetime:
     return dt
 
 
-# Interval (days) keyed by correct_streak. v1 uses three
-# bands; 14/30 are reserved for a future mastery-relapse
-# track (see module docstring).
-_INTERVAL_DAYS_BY_STREAK: dict[int, int] = {
-    0: 1,
-    1: 3,
-    2: 7,
-}
-
-# #594 Hint Economy — a hint-assisted answer is weaker, so the next
-# review comes sooner. The base interval is multiplied by this factor
-# when the element's last attempt used a hint. Mirrored in the Dexie
-# scheduler (``element-errors-dexie.ts``).
-HINT_INTERVAL_FACTOR: float = 0.5
-
-# #1040 Exam-Mode SRS boost (Phase 2 of #1007) — a card answered CORRECTLY
-# under exam pressure is stronger retention evidence, so the next review
-# comes LATER. The base interval is multiplied by this factor when the
-# element's most recent attempt was a correct exam answer
-# (``last_attempt_exam``). Chosen as the mathematical inverse of
-# HINT_INTERVAL_FACTOR (0.5 -> 2.0): the issue specifies it "mirrors the
-# inverse of the #594 hint-economy factor". The effect is naturally
-# bounded — the flag is only ever set on a correct answer (streak >= 1),
-# so the longest band it can stretch is the 7-day (streak 2) band -> 14
-# days, exactly the longer interval the module docstring reserves for a
-# strong element; a mastered element (streak 3) leaves the queue, so there
-# is no runaway. Mirrored in the Dexie scheduler.
-EXAM_INTERVAL_FACTOR: float = 2.0
+# #594 Hint Economy: a hint-assisted answer is weaker, so the next review
+# comes sooner. #1040 Exam mode: a correct exam answer is stronger evidence,
+# so it comes later; the flag is only set on a correct answer, so the
+# longest band it stretches is 7 days -> 14, and a mastered element leaves
+# the queue. Both factors, like the interval bands, come from the one
+# source backend/config/srs/schedule.yaml (#4176).
+HINT_INTERVAL_FACTOR: float = SRS_SCHEDULE.hint_interval_factor
+EXAM_INTERVAL_FACTOR: float = SRS_SCHEDULE.exam_interval_factor
 
 
 def interval_days_for_streak(correct_streak: int) -> int:
-    """Map a correct-streak count to the next-review
-    interval in days. Streaks of 3+ shouldn't reach this
-    function (mastered elements are filtered upstream) but
-    we return 7 as a safe upper bound rather than raising —
-    the queue stays responsive even if the filter is wrong."""
-    if correct_streak <= 0:
-        return _INTERVAL_DAYS_BY_STREAK[0]
-    if correct_streak >= 2:
-        return _INTERVAL_DAYS_BY_STREAK[2]
-    return _INTERVAL_DAYS_BY_STREAK[correct_streak]
+    """Map a correct-streak count to the next-review interval in days.
+
+    Mastered streaks shouldn't reach this function (mastered elements are
+    filtered upstream), but they take the last band as a safe upper bound
+    rather than raising, so the queue stays responsive even if the filter
+    is wrong. The bands come from ``backend/config/srs/schedule.yaml``.
+    """
+    return SRS_SCHEDULE.interval_days(correct_streak)
 
 
 @dataclass(frozen=True)

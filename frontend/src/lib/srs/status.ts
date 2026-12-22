@@ -3,25 +3,24 @@
  * visualization (#588).
  *
  * Derives a lesson-level SRS status + per-element review detail from the
- * raw {@link ElementError} rows the app already stores, mirroring the
- * scheduler in ``storage/element-errors-dexie`` (interval bands 1/3/7
- * days by correct-streak; mastered at a 3-streak). Everything here is
- * synchronous + side-effect-free so it unit-tests without a DOM, and a
- * parity test pins ``intervalForStreak`` against the storage scheduler.
+ * raw {@link ElementError} rows the app already stores, with the
+ * schedule the storage scheduler uses: both read ``./schedule``, the one
+ * source of the bands and the mastery threshold (#4176). Everything here
+ * is synchronous + side-effect-free so it unit-tests without a DOM.
  */
 
 import type {ElementError} from "../../storage/types";
+import {
+    SRS_INTERVAL_DAYS_BY_STREAK,
+    SRS_MASTERY_THRESHOLD,
+    intervalDaysForStreak,
+} from "./schedule";
 
-/** Consecutive-correct count at which an element is mastered. */
-export const SRS_MASTERY_THRESHOLD = 3;
+export {SRS_MASTERY_THRESHOLD};
 
-/** Review interval (days) by correct-streak band. Mirrors
- *  ``intervalDaysForStreak`` in the storage scheduler. */
-export function intervalForStreak(correctStreak: number): number {
-    if (correctStreak <= 0) return 1;
-    if (correctStreak === 1) return 3;
-    return 7;
-}
+/** Review interval (days) by correct-streak band; the scheduler's own
+ *  function under the name the SRS display uses. */
+export const intervalForStreak = intervalDaysForStreak;
 
 /** The interval schedule, for the read-only transparency display. */
 export interface SrsScheduleStep {
@@ -33,11 +32,13 @@ export interface SrsScheduleStep {
     days: number;
 }
 
-export const SRS_SCHEDULE: readonly SrsScheduleStep[] = [
-    {streak: 0, openEnded: false, days: 1},
-    {streak: 1, openEnded: false, days: 3},
-    {streak: 2, openEnded: true, days: 7},
-];
+export const SRS_SCHEDULE: readonly SrsScheduleStep[] = SRS_INTERVAL_DAYS_BY_STREAK.map(
+    (days, streak) => ({
+        streak,
+        openEnded: streak === SRS_INTERVAL_DAYS_BY_STREAK.length - 1,
+        days,
+    }),
+);
 
 /** #3170 — the one knob behind the never-wrong semantics. */
 export interface SrsStatusOpts {
