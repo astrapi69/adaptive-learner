@@ -1825,3 +1825,51 @@ describe("LessonPage: button icons + 'Lektion pausieren' rename", () => {
     expect(check).toHaveClass("min-h-11");
   });
 });
+
+describe("LessonPage: theory opened from an exercise (#4168)", () => {
+  /** The theory step intro as a ready source whose goNext is a spy. */
+  function theorySourceWithSpy() {
+    _readyWithSource(0, LESSON.steps[0]);
+    const base = (useLessonSourceMock.getMockImplementation() as () => object)();
+    const goNext = vi.fn();
+    useLessonSourceMock.mockReturnValue({ ...base, goNext });
+    return goNext;
+  }
+
+  /** The learner followed "Re-read theory" on exercise ex-1 (index 1) and
+   *  now reads the theory step intro (index 0): the navigation remembers
+   *  index 1 as the way back. */
+  function readTheoryFromExercise() {
+    const goNext = theorySourceWithSpy();
+    const returnToExercise = vi.fn();
+    useLessonNavigationMock.mockReturnValue({
+      precedingTheoryIndex: null,
+      theoryReturnIndex: 1,
+      openTheoryFromExercise: vi.fn(),
+      returnToExercise,
+    });
+    return { goNext, returnToExercise };
+  }
+
+  it("today the footer forward button goes on to the next step, not back to the exercise", () => {
+    const { goNext, returnToExercise } = readTheoryFromExercise();
+    renderAtPath(VALID_PATH);
+    fireEvent.click(screen.getByTestId("lesson-next"));
+    expect(goNext).toHaveBeenCalledTimes(1);
+    expect(returnToExercise).not.toHaveBeenCalled();
+  });
+
+  it("today the footer forward button says Next", () => {
+    readTheoryFromExercise();
+    renderAtPath(VALID_PATH);
+    expect(screen.getByTestId("lesson-next")).toHaveTextContent("Next");
+  });
+
+  it("a theory step reached by plain navigation keeps the ordinary Next", () => {
+    const goNext = theorySourceWithSpy();
+    renderAtPath(VALID_PATH);
+    fireEvent.click(screen.getByTestId("lesson-next"));
+    expect(goNext).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId("lesson-next")).toHaveTextContent("Next");
+  });
+});
