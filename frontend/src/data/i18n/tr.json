@@ -1300,7 +1300,12 @@
     "auto_compare_as_a": "A olarak karşılaştır",
     "auto_compare_as_b": "B olarak karşılaştır",
     "compare_auto_label": "Otomatik yedek {{date}}",
-    "auto_compare_missing": "Otomatik yedek artık mevcut değil - döngüden çıkarıldı."
+    "auto_compare_missing": "Otomatik yedek artık mevcut değil - döngüden çıkarıldı.",
+    "other_users_notice": {
+      "heading": "Bu cihazda diğer kullanıcı kimlikleri altındaki ilerleme",
+      "body": "Bu cihaz, {n} başka kullanıcı kimliği altında öğrenme ilerlemesi saklıyor. Bu görünüm ve yedek yalnızca geçerli kullanıcıyı gösterir; bu nedenle o ilerleme burada, yedekte ve istatistiklerde yer almaz.",
+      "body_one": "Bu cihaz, başka bir kullanıcı kimliği altında öğrenme ilerlemesi saklıyor. Bu görünüm ve yedek yalnızca geçerli kullanıcıyı gösterir; bu nedenle o ilerleme burada, yedekte ve istatistiklerde yer almaz."
+    }
   },
   "export": {
     "report": {
