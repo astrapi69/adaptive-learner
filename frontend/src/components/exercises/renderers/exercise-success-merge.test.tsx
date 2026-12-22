@@ -279,7 +279,7 @@ describe("success-merge: how often a correct answer is confirmed (#4174)", () =>
         {type: "word_tiles" as const, prefix: "word-tiles", today: 2},
         {type: "cloze" as const, prefix: "cloze", today: 2},
         {type: "free_text" as const, prefix: "free-text", today: 2},
-        {type: "matching" as const, prefix: "matching", today: 1},
+        {type: "matching" as const, prefix: "matching", today: 2},
     ])("$type: today a correct answer is confirmed $today time(s)", ({type, prefix, today}) => {
         answerCorrectly(type);
         expect(screen.getByTestId(`${prefix}-success-advance`)).toBeInTheDocument();
