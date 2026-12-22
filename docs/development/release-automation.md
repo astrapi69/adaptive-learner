@@ -134,6 +134,23 @@ Runs on every `v*` tag push + manual `workflow_dispatch`. One job:
 
 ---
 
+## Image publish: what is verified and what verifies (#4165)
+
+`publish-image.yml` keeps two commits apart:
+
+- **The image's source.** A sharp run (`dry_run=false`) always publishes the tag `vX.Y.Z`, wherever it is dispatched from: the version check reads `backend/pyproject.toml` from the tag, a build checks out the tag, and an already published tag is only re-verified (#2187). A dry run builds the dispatched commit.
+- **The verify scripts** (page walker, size gate) come from the input `verify_ref`, a full commit SHA; empty means the image's source.
+
+The green gate checks the image's source and, when it differs, the `verify_ref` commit. The run summary names both commits.
+
+When the walk fails because of the walker itself after the tag, the tag stays (RL-056): fix the walker on develop by PR, then dispatch again from develop with the new commit as the tools, and name the run and the commit in the release evidence:
+
+```bash
+gh workflow run publish-image.yml --ref develop -f dry_run=false -f version=X.Y.Z -f verify_ref=<develop commit SHA>
+```
+
+---
+
 ## Adding a new propagated file
 
 When a future feature introduces a new file that needs to track the canonical version:

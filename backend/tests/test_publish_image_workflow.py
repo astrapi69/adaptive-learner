@@ -14,7 +14,9 @@ file is not a passing workflow.
 
 from __future__ import annotations
 
+import os
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -317,3 +319,247 @@ def test_the_walker_excuses_the_set_only_element_labels(chunk: str, excused: boo
         pytest.fail(f"{WALKER} is missing - the page walk is not a passing gate")
     patterns = _excused_patterns(WALKER.read_text(encoding="utf-8"))
     assert any(p.search(chunk) for p in patterns) is excused
+
+
+# #4165: what is verified and what verifies. The image of a release is the
+# tag's; the scripts that verify it are tooling, named by `verify_ref`.
+
+
+def _step(parsed: dict, job: str, *, name: str | None = None, step_id: str | None = None) -> dict:
+    """The one step of ``job`` with this name or id; fails when absent."""
+    for step in parsed["jobs"][job]["steps"]:
+        if (name is not None and step.get("name") == name) or (
+            step_id is not None and step.get("id") == step_id
+        ):
+            return step
+    pytest.fail(f"{job}: no step named {name!r} / id {step_id!r}")
+
+
+def _checkouts(parsed: dict, job: str) -> list[dict]:
+    """Every actions/checkout step of ``job``, in order."""
+    steps = parsed["jobs"][job]["steps"]
+    found = [s for s in steps if "actions/checkout" in str(s.get("uses", ""))]
+    assert found, f"{job} has no checkout step"
+    return found
+
+
+def test_the_verify_job_takes_its_scripts_from_the_tools_commit(parsed: dict) -> None:
+    """The first checkout of the verify job holds the page walker and the
+    size gate, from verify_sha; a dry run builds the image from its own
+    source in a second checkout, so a tools commit never becomes the image."""
+    checkouts = _checkouts(parsed, "verify-anonymous-pull")
+    assert checkouts[0]["with"]["ref"] == "${{ needs.build-and-push.outputs.verify_sha }}"
+    source = [c for c in checkouts if (c.get("with") or {}).get("path") == "image-source"]
+    assert len(source) == 1
+    assert source[0]["with"]["ref"] == "${{ needs.build-and-push.outputs.source_sha }}"
+    assert source[0]["if"] == "needs.build-and-push.outputs.pushed != 'true'"
+    # YAML reads " #3159)" in that step's name as a comment, so match the
+    # name's start, as test_a_weekly_dry_run_exercises_the_tag_time_gates does.
+    builds = [
+        s
+        for s in parsed["jobs"]["verify-anonymous-pull"]["steps"]
+        if str(s.get("name", "")).startswith("Build this architecture locally")
+    ]
+    assert len(builds) == 1, "no single dry-run build step in the verify job"
+    build = builds[0]
+    assert re.search(
+        r"docker buildx build .*-f image-source/backend/Dockerfile .* image-source$",
+        build["run"],
+        re.M,
+    ), "the dry-run build does not take the image's source as its context"
+
+
+def test_the_green_gate_checks_the_image_source_and_the_tools_commit(parsed: dict) -> None:
+    """The gate checks the tag commit the image comes from, and the verify
+    scripts' commit too when it is another one; never just github.sha."""
+    steps = parsed["jobs"]["build-and-push"]["steps"]
+    names = [s.get("name") for s in steps]
+    gate = _step(
+        parsed, "build-and-push", name="Refuse to publish from a commit that was not green"
+    )
+    assert names.index(gate["name"]) > names.index("Resolve version and push mode")
+    assert gate["env"]["SOURCE_SHA"] == "${{ steps.resolve.outputs.source_sha }}"
+    assert gate["env"]["VERIFY_SHA"] == "${{ steps.resolve.outputs.verify_sha }}"
+    assert "github.sha" not in gate["run"]
+    assert '--sha "$SOURCE_SHA"' in gate["run"]
+    assert '--sha "$VERIFY_SHA"' in gate["run"]
+
+
+def test_a_sharp_build_checks_out_the_tag_before_it_builds(parsed: dict) -> None:
+    """A tag not yet in the registry is built from the tag's tree, wherever
+    the run was dispatched from."""
+    steps = parsed["jobs"]["build-and-push"]["steps"]
+    names = [s.get("name") for s in steps]
+    tag_checkout = _step(
+        parsed, "build-and-push", name="Check out the tag the image is built from (#4165)"
+    )
+    assert tag_checkout["with"]["ref"] == "${{ steps.resolve.outputs.source_sha }}"
+    assert "steps.state.outputs.exists != 'true'" in tag_checkout["if"]
+    assert names.index(tag_checkout["name"]) < names.index("Build (and push) multi-arch")
+
+
+def test_the_dispatch_names_the_tools_commit(parsed: dict) -> None:
+    """verify_ref is optional: empty verifies with the image's own source."""
+    triggers = parsed[True] if True in parsed else parsed["on"]
+    verify_ref = triggers["workflow_dispatch"]["inputs"]["verify_ref"]
+    assert verify_ref["required"] is False
+    assert verify_ref["type"] == "string"
+
+
+TAG_SHA = "a" * 40
+DISPATCH_SHA = "b" * 40
+TOOLS_SHA = "c" * 40
+
+
+def _run_resolve(
+    parsed: dict,
+    tmp_path: Path,
+    *,
+    sharp: bool,
+    version: str,
+    verify_ref: str,
+    tree_version: str,
+    tag_version: str,
+) -> tuple[subprocess.CompletedProcess[str], dict[str, str]]:
+    """Run the resolve step's own script under bash, the way the runner does,
+    against a fake ``git`` that serves the tag's tree. Returns the process
+    and the step outputs it wrote."""
+    block = _step(parsed, "build-and-push", step_id="resolve")["run"]
+    expressions = {
+        "${{ github.event_name }}": "workflow_dispatch",
+        "${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == false }}": (
+            "true" if sharp else "false"
+        ),
+    }
+    for expression, value in expressions.items():
+        block = block.replace(expression, value)
+    assert "${{" not in block, "an expression the harness does not know - substitute it"
+
+    (tmp_path / "backend").mkdir()
+    (tmp_path / "backend" / "pyproject.toml").write_text(
+        f'[tool.poetry]\nversion = "{tree_version}"\n', encoding="utf-8"
+    )
+    tag_tree = tmp_path / "tag-pyproject.toml"
+    tag_tree.write_text(f'[tool.poetry]\nversion = "{tag_version}"\n', encoding="utf-8")
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    fake_git = bin_dir / "git"
+    fake_git.write_text(
+        "#!/bin/sh\n"
+        'echo "$*" >> "$GIT_LOG"\n'
+        'case "$1" in\n'
+        "  fetch) exit 0 ;;\n"
+        f"  rev-parse) echo {TAG_SHA} ;;\n"
+        f'  show) cat "{tag_tree}" ;;\n'
+        "  *) exit 2 ;;\n"
+        "esac\n",
+        encoding="utf-8",
+    )
+    fake_git.chmod(0o755)
+    outputs = tmp_path / "outputs"
+    env = {
+        **os.environ,
+        "PATH": f"{bin_dir}{os.pathsep}{os.environ['PATH']}",
+        "GIT_LOG": str(tmp_path / "git.log"),
+        "GITHUB_OUTPUT": str(outputs),
+        "GITHUB_SHA": DISPATCH_SHA,
+        "GITHUB_REPOSITORY": "Owner/Repo",
+        "REGISTRY": "ghcr.io",
+        "INPUT_VERSION": version,
+        "VERIFY_REF": verify_ref,
+    }
+    proc = subprocess.run(
+        ["bash", "-c", block], cwd=tmp_path, env=env, capture_output=True, text=True, check=False
+    )
+    written = {}
+    if outputs.is_file():
+        for line in outputs.read_text(encoding="utf-8").splitlines():
+            key, _, value = line.partition("=")
+            written[key] = value
+    return proc, written
+
+
+@pytest.mark.parametrize(
+    ("verify_ref", "expected_verify"),
+    [("", TAG_SHA), (TOOLS_SHA, TOOLS_SHA)],
+    ids=["tools-default-to-the-tag", "tools-from-a-named-commit"],
+)
+def test_a_sharp_run_from_develop_publishes_the_tag(
+    parsed: dict, tmp_path: Path, verify_ref: str, expected_verify: str
+) -> None:
+    """v2.19.0 case: dispatched from develop, whose version has moved on,
+    the run reads the tag's version and builds the tag's commit."""
+    proc, out = _run_resolve(
+        parsed,
+        tmp_path,
+        sharp=True,
+        version="2.19.0",
+        verify_ref=verify_ref,
+        tree_version="2.20.0",
+        tag_version="2.19.0",
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert out["version"] == "2.19.0"
+    assert out["source_sha"] == TAG_SHA
+    assert out["verify_sha"] == expected_verify
+    assert out["pushed"] == "true"
+    assert "refs/tags/v2.19.0:refs/tags/v2.19.0" in (tmp_path / "git.log").read_text()
+
+
+def test_a_sharp_run_refuses_a_tag_whose_tree_names_another_version(
+    parsed: dict, tmp_path: Path
+) -> None:
+    """The version check reads the TAG's pyproject, not the checkout's."""
+    proc, _ = _run_resolve(
+        parsed,
+        tmp_path,
+        sharp=True,
+        version="2.19.0",
+        verify_ref="",
+        tree_version="2.19.0",
+        tag_version="2.18.0",
+    )
+    assert proc.returncode != 0
+    assert "::error::tag version 2.19.0 != backend/pyproject.toml 2.18.0" in proc.stdout
+
+
+@pytest.mark.parametrize(
+    "verify_ref",
+    ["develop", "c" * 39, "C" * 40, "c" * 40 + "\nexit 0"],
+    ids=["branch-name", "short-sha", "upper-case", "trailing-line"],
+)
+def test_verify_ref_takes_only_a_full_commit_sha(
+    parsed: dict, tmp_path: Path, verify_ref: str
+) -> None:
+    """A branch moves; the release evidence names a commit. Fail closed."""
+    proc, _ = _run_resolve(
+        parsed,
+        tmp_path,
+        sharp=True,
+        version="2.19.0",
+        verify_ref=verify_ref,
+        tree_version="2.19.0",
+        tag_version="2.19.0",
+    )
+    assert proc.returncode != 0
+    assert "::error::verify_ref must be a full 40-character commit SHA" in proc.stdout
+
+
+def test_a_dry_run_builds_the_dispatched_commit_without_a_tag(
+    parsed: dict, tmp_path: Path
+) -> None:
+    """The weekly schedule and a default dispatch need no tag."""
+    proc, out = _run_resolve(
+        parsed,
+        tmp_path,
+        sharp=False,
+        version="",
+        verify_ref="",
+        tree_version="2.20.0",
+        tag_version="9.9.9",
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert out["version"] == "2.20.0"
+    assert out["source_sha"] == DISPATCH_SHA
+    assert out["verify_sha"] == DISPATCH_SHA
+    assert not (tmp_path / "git.log").exists(), "a dry run touched git"
