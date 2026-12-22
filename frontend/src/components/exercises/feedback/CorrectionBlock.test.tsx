@@ -12,7 +12,7 @@
 
 import "@testing-library/jest-dom/vitest";
 import {fireEvent, render, screen, waitFor} from "@testing-library/react";
-import {MemoryRouter} from "react-router";
+import {MemoryRouter, Route, Routes, useLocation} from "react-router";
 import {beforeEach, describe, expect, it, vi} from "vitest";
 
 import CorrectionBlock from "./CorrectionBlock";
@@ -764,6 +764,69 @@ describe("CorrectionBlock: folded-in full-replay CTA (#2496)", () => {
             "href",
             "/error-replay/bundled:x/fr-a1/03-articles.json",
         );
+    });
+
+    describe("opened by Fix mistakes with only the replay to offer (#4173)", () => {
+        /** The replay route: shows the lesson title its route state carries,
+         *  so a test sees that the replay got the same state as the link. */
+        function ReplayPage() {
+            const {state} = useLocation();
+            const title = (state as {lessonTitle?: string} | null)?.lessonTitle;
+            return <div data-testid="error-replay-page">{title ?? "no state"}</div>;
+        }
+
+        /** The summary route with the block, opened the way the compact
+         *  summary's "Fix mistakes" button opens it (#3575) or not, next to
+         *  the replay route its CTA leads to. */
+        function renderSummaryWithBlock(initiallyExpanded: boolean) {
+            render(
+                <MemoryRouter initialEntries={["/lesson/summary"]}>
+                    <Routes>
+                        <Route
+                            path="/lesson/summary"
+                            element={
+                                <div data-testid="summary-page">
+                                    <CorrectionBlock
+                                        lesson={_lesson()}
+                                        progress={_progress()}
+                                        userId="user-1"
+                                        setId="fr-a1"
+                                        lessonFilename="03-articles.json"
+                                        onComplete={vi.fn()}
+                                        onSkip={vi.fn()}
+                                        replayHref="/error-replay/bundled:x/fr-a1/03-articles.json"
+                                        replayState={REPLAY}
+                                        errorCount={2}
+                                        initiallyExpanded={initiallyExpanded}
+                                    />
+                                </div>
+                            }
+                        />
+                        <Route path="/error-replay/*" element={<ReplayPage />} />
+                    </Routes>
+                </MemoryRouter>,
+            );
+        }
+
+        it("starts the replay with the route state its link carries, no second click", async () => {
+            listMock.mockResolvedValue([_error({exercise_id: "ex-ghost"})]);
+            renderSummaryWithBlock(true);
+            const replayPage = await screen.findByTestId("error-replay-page");
+            expect(replayPage).toHaveTextContent("Articles");
+            expect(screen.queryByTestId("summary-page")).not.toBeInTheDocument();
+        });
+
+        it("not opened by Fix mistakes, it keeps the replay-only panel and stays", async () => {
+            listMock.mockResolvedValue([_error({exercise_id: "ex-ghost"})]);
+            renderSummaryWithBlock(false);
+            expect(
+                await screen.findByTestId("lesson-correction-replay"),
+            ).toBeInTheDocument();
+            expect(screen.getByTestId("summary-page")).toBeInTheDocument();
+            expect(
+                screen.queryByTestId("error-replay-page"),
+            ).not.toBeInTheDocument();
+        });
     });
 
     it("shows the corrected-progress note when some errors are already fixed", async () => {
