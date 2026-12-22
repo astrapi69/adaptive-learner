@@ -178,6 +178,34 @@ describe("ReadAloudButton voice choice (#3805)", () => {
     });
 });
 
+describe("ReadAloudButton without a voice for its language (#4170)", () => {
+    const espeakGerman = {
+        name: "German espeak-ng",
+        lang: "de",
+        localService: true,
+    } as SpeechSynthesisVoice;
+
+    /** Render a Portuguese text while the browser offers only a German
+     *  voice, and let the voice list load. */
+    async function renderPortugueseWithGermanVoiceOnly() {
+        const mock = setMockSynth([espeakGerman]);
+        renderBtn({text: "Quanto custa?", lang: "pt", testId: "pt"});
+        await act(async () => {
+            await new Promise((resolve) => setTimeout(resolve, 0));
+        });
+        return mock;
+    }
+
+    it("today it stays clickable and reads with the browser's default voice", async () => {
+        const {speak} = await renderPortugueseWithGermanVoiceOnly();
+        const button = screen.getByTestId("read-aloud-pt");
+        expect(button).not.toBeDisabled();
+        fireEvent.click(button);
+        const utter = speak.mock.calls[0][0] as SpeechSynthesisUtterance;
+        expect(utter.voice).toBeNull();
+    });
+});
+
 // The button sits in the prompt row above an exercise's options. When it
 // appeared one frame after the step was painted, the prompt could wrap anew
 // and push the options down after the learner saw them (the #3752 class; the
