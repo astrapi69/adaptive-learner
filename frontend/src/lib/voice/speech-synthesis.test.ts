@@ -12,6 +12,7 @@ import {beforeEach, describe, expect, it, vi} from "vitest";
 import {
     currentVoices,
     DEVICE_VOICE_WAIT_MS,
+    hasVoiceFor,
     isSpeaking,
     isSpeechSynthesisSupported,
     loadVoices,
@@ -546,5 +547,21 @@ describe("stop / pause / resume / isSpeaking", () => {
             resume();
             expect(isSpeaking()).toBe(false);
         }).not.toThrow();
+    });
+});
+
+describe("hasVoiceFor: is there a voice for the language read (#4170)", () => {
+    const anna = makeVoice("Anna", "de-DE");
+    const samantha = makeVoice("Samantha", "en-US");
+
+    it.each([
+        {name: "no voices listed yet", voices: [], lang: "pt", chosen: "", expected: true},
+        {name: "a voice of the language", voices: [anna, samantha], lang: "de", chosen: "", expected: true},
+        {name: "a regional voice for a bare code", voices: [samantha], lang: "en", chosen: "", expected: true},
+        {name: "no voice of the language", voices: [anna, samantha], lang: "pt", chosen: "", expected: false},
+        {name: "only the chosen voice, of another language", voices: [anna], lang: "pt", chosen: "Anna", expected: false},
+        {name: "the chosen voice speaks the language", voices: [anna], lang: "de", chosen: "Anna", expected: true},
+    ])("$name: $expected", ({voices, lang, chosen, expected}) => {
+        expect(hasVoiceFor(voices, lang, chosen)).toBe(expected);
     });
 });
