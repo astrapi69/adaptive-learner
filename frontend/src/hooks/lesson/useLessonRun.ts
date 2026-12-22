@@ -32,7 +32,7 @@ import {useLessonMotivation} from "./session/useLessonMotivation";
 import {comboBonusForRun} from "../../lib/learning/playful/playfulComboXpPref";
 import {useLesson} from "./session/useLesson";
 import {useI18n} from "../ui/useI18n";
-import {withTheoryReturn} from "../../lib/lesson/theory-return";
+import {withTheoryReturn} from "../../lib/lesson/navigation/theory-return";
 
 interface UseLessonRunOptions {
     source: string;

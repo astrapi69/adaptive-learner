@@ -40,7 +40,7 @@ export function withTheoryReturn<S extends ForwardAction>(
     theoryReturnIndex: number | null,
     returnToExercise: () => void,
     backLabel: string,
-): S {
+): S & ForwardAction {
     if (theoryReturnIndex === null) return source;
     return {...source, goNext: returnToExercise, nextLabel: backLabel};
 }
