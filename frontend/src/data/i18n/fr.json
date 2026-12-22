@@ -1300,7 +1300,12 @@
     "auto_compare_as_a": "Comparer comme A",
     "auto_compare_as_b": "Comparer comme B",
     "compare_auto_label": "Sauvegarde automatique {{date}}",
-    "auto_compare_missing": "La sauvegarde automatique n’est plus disponible - elle a été remplacée."
+    "auto_compare_missing": "La sauvegarde automatique n’est plus disponible - elle a été remplacée.",
+    "other_users_notice": {
+      "heading": "Progression sous d'autres identifiants utilisateur sur cet appareil",
+      "body": "Cet appareil enregistre une progression sous {n} autres identifiants utilisateur. Cette vue et la sauvegarde ne montrent que l'utilisateur actuel : cette progression manque donc ici, dans la sauvegarde et dans les statistiques.",
+      "body_one": "Cet appareil enregistre une progression sous un autre identifiant utilisateur. Cette vue et la sauvegarde ne montrent que l'utilisateur actuel : cette progression manque donc ici, dans la sauvegarde et dans les statistiques."
+    }
   },
   "export": {
     "report": {
