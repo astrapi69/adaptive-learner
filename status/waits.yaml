@@ -16,12 +16,6 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
-  adaptive-learner#4196:
-    summary: "help: an AI-written lesson is imported as a .json, and the format reference advises a $schema key the import refuses"
-    waits: nothing
-    detail: "Owner request of 2026-12-22; the fix is written in the issue and in work."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4196
-    checked: 2026-12-23
   adaptive-learner#4148:
     summary: "a set its source no longer offers comes back after a restore: no retired-set state"
     waits: nothing
@@ -36,10 +30,10 @@ issues:
     checked: 2026-12-17
   adaptive-learner#4141:
     summary: "lesson creator: a live preview of the edited exercise beside the editor"
-    waits: nothing
-    detail: "The owner asked for it on 2026-12-17; the recommendation is in the issue."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4141
-    checked: 2026-12-17
+    waits: decision
+    detail: "Asked for again on 2026-12-22 (from an iPhone), raised to P2 and built in draft PR #4200 (catalog texts in #4199); the PR waits for the owner's device check (iPhone and desktop) before it is merged."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4200
+    checked: 2026-12-23
   learn-content-engine#284:
     summary: "quality check for development provenance in text learners see"
     waits: nothing
@@ -105,10 +99,10 @@ issues:
     checked: 2026-12-23
   adaptive-learner#3777:
     summary: "two Radix lines in the frontend lock"
-    waits: external
-    detail: "radix-ui 1.8.4 (2026-12-07) pins exactly the app's Radix line; by the two-week rule the lock refresh is possible from 2026-12-21."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3777#issuecomment-7801876191
-    checked: 2026-12-17
+    waits: nothing
+    detail: "Fixed by #4153: frontend/bun.lock had 25 duplicate Radix packages before it and 0 after (measured on 6f6ee5f47, 2026-12-23); the status PR that records this closes the issue."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3777#issuecomment-7986547285
+    checked: 2026-12-23
   adaptive-learner#3776:
     summary: "no gate reports a package installed twice"
     waits: nothing
