@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import textwrap
+from collections.abc import Callable
 from pathlib import Path
 from unittest.mock import patch
 
@@ -357,6 +358,122 @@ class TestListSets:
         assert entries[0].source == SOURCE
         assert entries[0].set.id == SET_ID
         assert entries[0].cached_version == "1.0.0"
+
+
+# --- retired sets (#4148) ---------------------------------------------
+
+RETIRED_SET_ID = "psych-intro"
+
+RETIRED_SET_MANIFEST = textwrap.dedent(
+    """
+    schema_version: '1.0'
+    name: Psychology intro
+    sets:
+      - id: psych-intro
+        title: Psychology intro
+        language: de
+        level: A1
+        version: '1.0.0'
+        lesson_count: 1
+        domain: psychology
+    """
+).strip()
+
+
+def _cache_set(cache_root: Path, set_id: str, manifest_yaml: str) -> None:
+    """Cache version 1.0.0 of ``set_id`` from ``SOURCE`` with one lesson."""
+    from adaptive_learner_content_loader.cache import store_set
+
+    store_set(
+        cache_root,
+        SOURCE,
+        set_id,
+        "1.0.0",
+        manifest_yaml=manifest_yaml,
+        lessons={"01-intro.json": _make_lesson("01", "Intro")},
+    )
+
+
+def _unreachable_transport() -> httpx.MockTransport:
+    """A transport whose every request fails to connect (offline)."""
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("offline", request=request)
+
+    return httpx.MockTransport(handler)
+
+
+async def _retired_by_id(
+    cache_root: Path,
+    transport: httpx.MockTransport,
+    sources: list[SourceRef],
+) -> dict[str, bool]:
+    """The ``retired`` flag of every listed set, by set id."""
+    service = ContentLoaderService(cache_root=cache_root, sources=sources)
+    with _install_mock(transport):
+        entries = await service.list_sets()
+    return {entry.set.id: entry.retired for entry in entries}
+
+
+class TestRetiredSets:
+    """A cached set its source answered without listing is retired (#4148).
+
+    Owner decision of 2026-12-23: only a source that answered counts. A
+    source that is offline, answers with an error or serves a manifest
+    that cannot be read never retires anything, and a cached set from a
+    source the loader did not ask is not retired either. Retired is a
+    flag beside the lifecycle status; the set stays listed and playable.
+    """
+
+    async def test_a_cached_set_its_answered_source_no_longer_lists_is_retired(
+        self,
+        tmp_path: Path,
+    ) -> None:
+        _cache_set(tmp_path, SET_ID, REPO_MANIFEST)
+        _cache_set(tmp_path, RETIRED_SET_ID, RETIRED_SET_MANIFEST)
+        transport = _make_mock_transport(
+            {f"/{SOURCE}/{BRANCH}/manifest.yaml": REPO_MANIFEST},
+        )
+
+        retired = await _retired_by_id(
+            tmp_path, transport, [SourceRef(source=SOURCE, branch=BRANCH)]
+        )
+
+        assert retired == {SET_ID: False, RETIRED_SET_ID: True}
+
+    @pytest.mark.parametrize(
+        "transport_factory",
+        [
+            lambda: _make_mock_transport({f"/{SOURCE}/{BRANCH}/manifest.yaml": None}),
+            _unreachable_transport,
+            lambda: _make_mock_transport({f"/{SOURCE}/{BRANCH}/manifest.yaml": "sets: ["}),
+        ],
+        ids=["source answers 404", "source unreachable", "manifest unreadable"],
+    )
+    async def test_a_source_that_did_not_answer_retires_nothing(
+        self,
+        tmp_path: Path,
+        transport_factory: Callable[[], httpx.MockTransport],
+    ) -> None:
+        _cache_set(tmp_path, RETIRED_SET_ID, RETIRED_SET_MANIFEST)
+
+        retired = await _retired_by_id(
+            tmp_path,
+            transport_factory(),
+            [SourceRef(source=SOURCE, branch=BRANCH)],
+        )
+
+        assert retired == {RETIRED_SET_ID: False}
+
+    async def test_a_cached_set_no_configured_source_was_asked_about_is_not_retired(
+        self,
+        tmp_path: Path,
+    ) -> None:
+        _cache_set(tmp_path, RETIRED_SET_ID, RETIRED_SET_MANIFEST)
+
+        retired = await _retired_by_id(tmp_path, _unreachable_transport(), [])
+
+        assert retired == {RETIRED_SET_ID: False}
 
 
 # --- dedupe across sources --------------------------------------------

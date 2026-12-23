@@ -91,6 +91,11 @@ export const MANAGED_USER_DATA_KEYS = [
     // values, so the apply can be undone. Mode-agnostic, survives a Dexie
     // restore + rides the .alb backup's localStorage snapshot.
     "adaptive-learner.ai-fix-undo",
+    // #4148 — the retired sets the learner was told about once
+    // (lib/content/browse/lifecycle/retired-set-notice). A display
+    // decision, not learning data: mode-agnostic, survives a Dexie
+    // restore + rides the .alb backup's localStorage snapshot.
+    "adaptive-learner.retired-sets-noticed",
 ] as const;
 
 /**

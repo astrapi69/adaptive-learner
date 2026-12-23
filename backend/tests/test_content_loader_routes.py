@@ -328,6 +328,53 @@ def test_list_sets_degrades_when_upstream_404(
     assert isinstance(r.json()["sets"], list)
 
 
+OTHER_SET_ID = "language-es-a1"
+
+MANIFEST_WITHOUT_THE_SET = textwrap.dedent(
+    """
+    schema_version: '1.0'
+    name: Adaptive Learner Pilot
+    sets:
+      - id: language-es-a1
+        title: Spanish A1
+        language: es
+        level: A1
+        version: '1.0.0'
+        lesson_count: 1
+        domain: language
+    """
+).strip()
+
+
+def test_list_sets_flags_a_downloaded_set_its_source_dropped(client: TestClient) -> None:
+    """#4148: once the source's manifest no longer lists a downloaded set,
+    GET /sets keeps the set, still cached, and marks it ``retired``; a set
+    the source lists is not retired."""
+    download_transport = _make_mock_transport(
+        {
+            f"/{SOURCE}/main/manifest.yaml": REPO_MANIFEST,
+            f"/{SOURCE}/main/sets/{SET_ID}/manifest.yaml": SET_MANIFEST,
+            f"/{SOURCE}/main/sets/{SET_ID}/lessons/01-greetings.json": LESSON_JSON,
+        },
+    )
+    with _install_mock_transport(download_transport):
+        download = client.post(
+            f"/api/plugins/content-loader/sets/{SOURCE_SLUG}/{SET_ID}/download",
+        )
+    assert download.status_code == 200, download.text
+
+    dropped_transport = _make_mock_transport(
+        {f"/{SOURCE}/main/manifest.yaml": MANIFEST_WITHOUT_THE_SET},
+    )
+    with _install_mock_transport(dropped_transport):
+        listing = client.get("/api/plugins/content-loader/sets")
+    assert listing.status_code == 200, listing.text
+    by_id = {s["id"]: s for s in listing.json()["sets"]}
+    assert by_id[SET_ID]["retired"] is True
+    assert by_id[SET_ID]["cached_version"] == "1.0.0"
+    assert by_id[OTHER_SET_ID]["retired"] is False
+
+
 # --- Download + read ------------------------------------------------------
 
 

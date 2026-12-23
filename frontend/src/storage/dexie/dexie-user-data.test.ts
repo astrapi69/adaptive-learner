@@ -84,7 +84,7 @@ describe("syncUserDataAtBoot (#791)", () => {
         expect(await getDb().userData.get(CONTRIB_KEY)).toBeUndefined();
     });
 
-    it("covers the contributions, contributor-name, custom-paths, dismissed-sets, set-status, lesson-order, mentor-notes, speech-recording-evicted, avatar-frames, mascot-variants, photo-stash, arcade-unlocks, arcade-tickets, continue-dismissed and ai-fix-undo keys", () => {
+    it("covers the contributions, contributor-name, custom-paths, dismissed-sets, set-status, lesson-order, mentor-notes, speech-recording-evicted, avatar-frames, mascot-variants, photo-stash, arcade-unlocks, arcade-tickets, continue-dismissed, ai-fix-undo and retired-sets-noticed keys", () => {
         expect(MANAGED_USER_DATA_KEYS).toEqual([
             "adaptive-learner.contributions",
             "adaptive-learner.contributor-name",
@@ -112,6 +112,9 @@ describe("syncUserDataAtBoot (#791)", () => {
             // #3060 — last apply of AI-check suggestions per own set
             // (lib/content/validation/ai-fix-undo-store).
             "adaptive-learner.ai-fix-undo",
+            // #4148 - retired sets the learner was told about
+            // (storage/content/retired-sets-noticed).
+            "adaptive-learner.retired-sets-noticed",
         ]);
     });
 });

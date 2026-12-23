@@ -19,6 +19,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useContentSetsData } from "./useContentSetsData";
 import { dismissSet } from "../../lib/content/browse/lifecycle/dismissed-sets";
 import { storeSetStatus } from "../../lib/content/browse/lifecycle/set-status-store";
+import { notify } from "../../utils/notify";
 import type { ContentSetEntry } from "../../storage/types";
 
 const listSetsMock = vi.fn();
@@ -36,7 +37,7 @@ vi.mock("../../storage", () => ({
 }));
 
 vi.mock("../../utils/notify", () => ({
-  notify: { success: vi.fn(), error: vi.fn(), warning: vi.fn() },
+  notify: { success: vi.fn(), error: vi.fn(), warning: vi.fn(), info: vi.fn() },
 }));
 
 vi.mock("../ui/useI18n", () => ({
@@ -245,5 +246,43 @@ describe("useContentSetsData — handleRefresh hands back the fresh list (#3001)
     });
     await waitFor(() => expect(result.current.refreshing).toBe(false));
     expect(await refreshed).toBeNull();
+  });
+});
+
+describe("useContentSetsData — the one notice about retired sets (#4148)", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    listSetsMock.mockReset();
+    vi.mocked(notify.info).mockClear();
+  });
+
+  it("tells the learner once about a set its source no longer offers", async () => {
+    const gone = entry({ id: "psych-intro-from-de", title: "Psychologie", cached_version: "1.0.0", retired: true });
+    listSetsMock.mockResolvedValue({ sets: [gone], sources: [] });
+
+    const { result } = renderHook(() => useContentSetsData());
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(notify.info).toHaveBeenCalledTimes(1);
+    expect(vi.mocked(notify.info).mock.calls[0][0]).toContain('"Psychologie"');
+    expect(result.current.sets.map((s) => s.id)).toEqual(["psych-intro-from-de"]);
+
+    act(() => {
+      void result.current.handleRefresh();
+    });
+    await waitFor(() => expect(result.current.refreshing).toBe(false));
+    expect(notify.info).toHaveBeenCalledTimes(1);
+  });
+
+  it("says nothing when no set is retired", async () => {
+    listSetsMock.mockResolvedValue({
+      sets: [entry({ cached_version: "1.0.0" }), entry({ id: "fr-a1-from-de", retired: false })],
+      sources: [],
+    });
+
+    const { result } = renderHook(() => useContentSetsData());
+    await waitFor(() => expect(result.current.loading).toBe(false));
+
+    expect(notify.info).not.toHaveBeenCalled();
   });
 });
