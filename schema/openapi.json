@@ -5292,6 +5292,11 @@
             "title": "Level",
             "type": "string"
           },
+          "retired": {
+            "default": false,
+            "title": "Retired",
+            "type": "boolean"
+          },
           "review_status": {
             "default": "authored",
             "title": "Review Status",
