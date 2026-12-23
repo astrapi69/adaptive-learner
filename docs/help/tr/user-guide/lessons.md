@@ -22,6 +22,13 @@ tıkla. Set yerel olarak önbelleğe alınır (arka uçla çalışırken dosya
 sisteminde, yalnızca tarayıcı modunda IndexedDB'de), böylece ilk
 indirmeden sonra çevrimdışı öğrenebilirsin.
 
+Bir kaynak indirdiğin bir seti artık sunmazsa set, ilerlemenle
+birlikte içeriğinde kalır ve onunla öğrenmeye devam edebilirsin;
+uygulama bunu sana bir kez bildirir. Yalnızca yanıt veren bir kaynak
+sayılır: Bir kaynak çevrimdışıyken ya da ulaşılamazken hiçbir şey
+değişmez. Yedek, böyle bir seti tam olarak saklar, çünkü artık
+yeniden indirilemez.
+
 Yerleşik kitaplık, farklı diller ve alanlarda birden çok içerik
 seti içerir. Her sürüm yenilerini ekler - güncel katalog için
 [Set reposuna](https://github.com/astrapi69/adaptive-learner-content)

@@ -25,6 +25,13 @@ cache localement (dans le système de fichiers en fonctionnement
 backend, dans IndexedDB en mode purement navigateur), de sorte
 qu'après le premier téléchargement tu peux apprendre hors ligne.
 
+Si une source ne propose plus un ensemble que tu as téléchargé,
+l'ensemble reste dans ton contenu avec ta progression et tu peux
+continuer à apprendre avec lui ; l'app te le signale une fois. Seule
+compte une source qui a répondu : tant qu'une source est hors ligne
+ou injoignable, rien ne change. Une sauvegarde conserve un tel
+ensemble en entier, car il ne peut plus être téléchargé.
+
 La bibliothèque intégrée couvre plusieurs ensembles de contenu dans
 différentes langues et domaines. Chaque version en ajoute - voir le
 [dépôt d'ensembles](https://github.com/astrapi69/adaptive-learner-content)
