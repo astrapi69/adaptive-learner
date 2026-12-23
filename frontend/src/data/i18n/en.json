@@ -2722,6 +2722,10 @@
       "carry_over_failed": "The update was applied, but the progress could not be carried over.",
       "retired_archived": "{count} exercises were retired by the author; the related progress is archived."
     },
+    "retired_sets": {
+      "notice": "{count} of your sets are no longer offered by their source. They stay in your content, and you can keep learning with them.",
+      "notice_one": "\"{title}\" is no longer offered by its source. It stays in your content, and you can keep learning with it."
+    },
     "recovery": {
       "title": "Restore review progress for corrected lessons",
       "message": "We corrected some Japanese, Korean and Chinese (A1) lessons. Review cards you already created for the changed items no longer match, so they are not being scheduled. You can relink them to the corrected lessons, or start a set fresh. Only these sets are affected; your other sets are untouched.",

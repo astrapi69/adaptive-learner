@@ -2722,6 +2722,10 @@
       "carry_over_failed": "La mise à jour a été appliquée, mais la progression n'a pas pu être conservée.",
       "retired_archived": "{count} exercices ont été retirés par l'auteur ; la progression associée est archivée."
     },
+    "retired_sets": {
+      "notice": "{count} de tes sets ne sont plus proposés par leur source. Ils restent dans ton contenu et tu peux continuer à apprendre avec eux.",
+      "notice_one": "\"{title}\" n'est plus proposé par sa source. Il reste dans ton contenu et tu peux continuer à apprendre avec lui."
+    },
     "recovery": {
       "title": "Restaurer la progression de révision des leçons corrigées",
       "message": "Nous avons corrigé certaines leçons de japonais, de coréen et de chinois (A1). Les cartes de révision que vous aviez créées pour les éléments modifiés ne correspondent plus et ne sont donc plus programmées. Vous pouvez les relier aux leçons corrigées ou recommencer un ensemble. Seuls ces ensembles sont concernés ; vos autres ensembles restent intacts.",
