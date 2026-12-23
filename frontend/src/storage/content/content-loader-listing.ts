@@ -5,7 +5,8 @@
  * Owns the Set-Browser read path: cached-row projection, the
  * per-source latest-version lookup, cross-source dedupe, and
  * ``listSetsDexie`` (manifest sweep + cached fallback + the #1731
- * cached-only sweep).
+ * cached-only sweep, which flags a set its answering source no longer
+ * lists as retired, #4148).
  */
 
 import { asContentSetEntry, parseManifest } from "../../lib/content/engine";
@@ -192,6 +193,23 @@ export async function latestCachedRow(
   return rows[rows.length - 1];
 }
 
+/** What one source contributed to the listing. */
+interface SourceListing {
+  entries: ContentSetEntry[];
+  /** The set ids the source's manifest lists, or ``null`` when the source
+   *  did not answer with a readable manifest (#4148). */
+  listedIds: Set<string> | null;
+}
+
+/** The rows ``source`` has cached, as listing entries. */
+async function cachedEntriesOf(source: string): Promise<ContentSetEntry[]> {
+  const cached = await getDb()
+    .contentSets.where("source")
+    .equals(source)
+    .toArray();
+  return Promise.all(cached.map(rowToCachedEntry));
+}
+
 /**
  * The listing entries of one source: its manifest's sets with their cached
  * version, or, when the manifest cannot be fetched or parsed, the rows the
@@ -201,7 +219,7 @@ export async function latestCachedRow(
  */
 async function entriesForSource(
   src: ContentSetSource,
-): Promise<ContentSetEntry[]> {
+): Promise<SourceListing> {
   let manifest: ParsedManifest | null;
   try {
     const text = await fetchText(
@@ -222,14 +240,14 @@ async function entriesForSource(
         err,
       );
     }
-    const cached = await getDb()
-      .contentSets.where("source")
-      .equals(src.source)
-      .toArray();
-    return Promise.all(cached.map(rowToCachedEntry));
+    return { entries: await cachedEntriesOf(src.source), listedIds: null };
   }
-  if (!manifest || !Array.isArray(manifest.sets)) return [];
-  return Promise.all(
+  // A manifest without a set list is no answer either (#4148): it must not
+  // retire every cached set of the source.
+  if (!manifest || !Array.isArray(manifest.sets)) {
+    return { entries: [], listedIds: null };
+  }
+  const entries = await Promise.all(
     manifest.sets.map(async (parsed) => {
       const cached = await latestCachedRow(src.source, parsed.id);
       return asContentSetEntry(
@@ -241,6 +259,25 @@ async function entriesForSource(
       );
     }),
   );
+  return { entries, listedIds: new Set(manifest.sets.map((parsed) => parsed.id)) };
+}
+
+/**
+ * Whether a cached set is retired (#4148): its source answered with a
+ * readable manifest that does not list it. Owner decision of 2026-12-23:
+ * only a source that answered counts, so a source missing from
+ * ``listedBySource`` (offline, failing, or not asked at all) retires
+ * nothing.
+ *
+ * @param row - A cached set from the cached-only sweep.
+ * @param listedBySource - The ids each answering source lists.
+ */
+function isRetired(
+  row: ContentSetRow,
+  listedBySource: ReadonlyMap<string, ReadonlySet<string>>,
+): boolean {
+  const listed = listedBySource.get(row.source);
+  return listed !== undefined && !listed.has(row.set_id);
 }
 
 export async function listSetsDexie(
@@ -249,7 +286,16 @@ export async function listSetsDexie(
   // The sources do not depend on each other, so they are asked at once
   // (#3773); ``Promise.all`` keeps the source order, which decides a
   // same-id collision in ``dedupeContentEntries``.
-  const entries = (await Promise.all(sources.map(entriesForSource))).flat();
+  const listings = await Promise.all(sources.map(entriesForSource));
+  const entries = listings.flatMap((listing) => listing.entries);
+  const listedBySource = new Map<string, Set<string>>();
+  listings.forEach((listing, index) => {
+    if (listing.listedIds === null) return;
+    const source = sources[index].source;
+    const listed = listedBySource.get(source) ?? new Set<string>();
+    listing.listedIds.forEach((id) => listed.add(id));
+    listedBySource.set(source, listed);
+  });
   // Collapse same-id sets advertised by more than one source
   // (bundled pilot + external repo) to a single row before the
   // cached-only sets are appended.
@@ -274,7 +320,8 @@ export async function listSetsDexie(
     }
   }
   for (const row of latestBySet.values()) {
-    deduped.push(await rowToCachedEntry(row));
+    const entry = await rowToCachedEntry(row);
+    deduped.push(isRetired(row, listedBySource) ? { ...entry, retired: true } : entry);
   }
   return { sets: deduped, sources };
 }

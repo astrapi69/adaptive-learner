@@ -1,7 +1,7 @@
 # Testplan: Lernen — Content Hub, Discover, Dashboard, Diagnose & Support — PRIO 4
 
 - **PRIO**: 4
-- **Issues**: #2793, #2796, #2792, #3171, #2793, #2807, #3031, #3124, #3124, #3124, #3575, #3575, #3575, #2811, #2813, #2789, #3804, #2320-#2324, #2329-#2331, #2333, #2336, #2337, #2359, #2123, #3020, #3023, #3076, #3792, #2128, #2188, #2161, #2160, #3451, #3403, #1709, #1719, #1731, #2064, #2065, #1651, #1652, #2558, #3075, #3361, #3365, #1921, #1635, #1649, #1727, #2037, #1808, #1824, #2782, #3060
+- **Issues**: #2793, #2796, #2792, #3171, #2793, #2807, #3031, #3124, #3124, #3124, #3575, #3575, #3575, #2811, #2813, #2789, #3804, #2320-#2324, #2329-#2331, #2333, #2336, #2337, #2359, #2123, #3020, #3023, #3076, #3792, #2128, #2188, #2161, #2160, #3451, #3403, #1709, #1719, #1731, #2064, #2065, #1651, #1652, #2558, #3075, #3361, #3365, #1921, #1635, #1649, #1727, #2037, #1808, #1824, #2782, #3060, #4148
 - **Stand**: offen
 - **Zuletzt geprüft**: –
 
@@ -413,6 +413,24 @@
 | TC-0663 | Nach dem Update: die ausgemusterten Elemente erscheinen NICHT mehr in der Wiederholungs-Warteschlange und zählen NICHT mehr in die „N fällig"-Zahl. | | | |
 | TC-0664 | Update erneut anstoßen: kein zweiter Toast, keine Doppel-Archivierung (idempotent; Zahl wäre 0, kein Hinweis). | | | |
 | TC-0665 | Sprache prüfen: der Hinweis erscheint in der App-Sprache (de/ja/ko stichprobenartig). | | | |
+
+### TS-0146 Set, das seine Quelle nicht mehr anbietet (#4148)
+
+> Ort: Inhalte-Seite, ein heruntergeladenes Set mit Lernfortschritt, das seine
+> Quelle aus ihrem Manifest entfernt hat (zum Beispiel ein eigenes Test-Repo,
+> aus dessen `manifest.yaml` ein Set gestrichen wurde). In BEIDEN Speichermodi
+> prüfen. Hintergrund: Entscheidung des Owners vom 2026-12-23 - das Set bleibt
+> spielbar, wo es ist, nichts wird archiviert, der Nutzer erfährt es einmal.
+> Es zählt nur eine Quelle, die geantwortet hat.
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
+|----|---------|---------------------|----|-----|
+| TC-1044 | Inhalte-Seite öffnen, während die Quelle erreichbar ist: EIN Hinweis-Toast nennt das Set mit Titel („"…" wird von seiner Quelle nicht mehr angeboten. …"); bei mehreren Sets nennt er die Anzahl. | | | |
+| TC-1045 | Das Set steht weiter in der Liste, lässt sich öffnen und spielen; sein Lernfortschritt und seine Wiederholungskarten sind unverändert da. | | | |
+| TC-1046 | Seite neu laden und „Aktualisieren" drücken: kein zweiter Hinweis. | | | |
+| TC-1047 | Offline oder mit nicht erreichbarer Quelle (Netz aus): kein Hinweis, das Set bleibt unverändert in der Liste. | | | |
+| TC-1048 | Datensicherung exportieren, Daten löschen, Sicherung importieren: das Set ist wieder da, mit Lektionen und Fortschritt; der Hinweis kommt nicht erneut. | | | |
+| TC-1049 | Sprache prüfen: der Hinweis erscheint in der App-Sprache (de/ja/el stichprobenartig). | | | |
 
 ### TS-0091 Wiederherstellung: Wiederholungsfortschritt nach ja/ko/zh-Korrektur (#2161)
 

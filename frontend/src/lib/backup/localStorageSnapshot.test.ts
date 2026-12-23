@@ -65,6 +65,17 @@ describe("captureLocalStorageSnapshot", () => {
         );
     });
 
+    it("carries the record of retired sets already told (#4148 pin: never drift into the exclusion list)", () => {
+        localStorage.setItem(
+            "adaptive-learner.retired-sets-noticed",
+            '["owner/repo::psych-intro"]',
+        );
+        const snap = captureLocalStorageSnapshot();
+        expect(snap["adaptive-learner.retired-sets-noticed"]).toBe(
+            '["owner/repo::psych-intro"]',
+        );
+    });
+
     it("carries the arcade-ticket state (#2889 pin: never drift into the exclusion list)", () => {
         localStorage.setItem(
             "adaptive-learner.arcade.tickets",

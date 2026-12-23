@@ -99,6 +99,13 @@ export interface ContentSetEntry {
    *  Absent when no status was stored; the UI treats a missing value as
    *  ``"active"``. */
   status?: SetStatus;
+  /** #4148 - the set is cached, and its source answered without listing
+   *  it. A flag beside {@link status}, not a fourth status: a retired set
+   *  stays listed and playable, its progress stays active. Set by the
+   *  listing in both modes (the Dexie listing, the API loader's response);
+   *  absent or ``false`` while its source is offline, fails or was not
+   *  asked. */
+  retired?: boolean;
   /** Optional set-level book (#769). When present, the lesson's "Vertiefe
    *  das Thema" section auto-inserts it as the first media item. */
   book?: ContentSetBook | null;

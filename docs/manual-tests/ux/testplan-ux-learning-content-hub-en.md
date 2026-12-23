@@ -1,7 +1,7 @@
 # Testplan: Learning — Content Hub, Discover, Dashboard, Diagnosis & Support — PRIO 4
 
 - **PRIO**: 4
-- **Issues**: #2793, #2796, #2792, #3171, #2807, #3031, #3124, #3575, #2811, #2813, #2789, #3804, #2320-#2324, #2329-#2331, #2333, #2336, #2337, #2359, #2123, #3020, #3023, #3076, #3792, #2128, #2188, #2161, #2160, #3451, #3403, #1709, #1719, #1731, #2064, #2065, #1651, #1652, #2558, #3075, #3361, #3365, #1921, #1635, #1649, #1727, #2037, #1808, #1824, #2782, #3060
+- **Issues**: #2793, #2796, #2792, #3171, #2807, #3031, #3124, #3575, #2811, #2813, #2789, #3804, #2320-#2324, #2329-#2331, #2333, #2336, #2337, #2359, #2123, #3020, #3023, #3076, #3792, #2128, #2188, #2161, #2160, #3451, #3403, #1709, #1719, #1731, #2064, #2065, #1651, #1652, #2558, #3075, #3361, #3365, #1921, #1635, #1649, #1727, #2037, #1808, #1824, #2782, #3060, #4148
 - **Status**: open
 - **Last verified**: –
 
@@ -411,6 +411,23 @@
 | TC-0663 | After the update: the retired elements no longer appear in the review queue and no longer count into the "N due" number. | | | |
 | TC-0664 | Trigger the update again: no second toast, no double archival (idempotent; the count would be 0, so no notice). | | | |
 | TC-0665 | Language check: the notice appears in the app language (spot-check de/ja/ko). | | | |
+
+### TS-0146 A Set Its Source No Longer Offers (#4148)
+
+> Location: Content page, a downloaded set with learner progress that its
+> source removed from its manifest (for example an own test repo whose
+> `manifest.yaml` dropped a set). Check in BOTH storage modes. Background: the
+> owner's decision of 2026-12-23 - the set stays playable where it is, nothing
+> is archived, the learner is told once. Only a source that answered counts.
+
+| TC | Step | Expected Result | OK | BUG |
+|----|------|-----------------|----|-----|
+| TC-1044 | Open the Content page while the source is reachable: ONE notice toast names the set by title (“"…" is no longer offered by its source. …”); with several sets it gives the count. | | | |
+| TC-1045 | The set is still in the list, opens and plays; its learner progress and review cards are unchanged. | | | |
+| TC-1046 | Reload the page and press Refresh: no second notice. | | | |
+| TC-1047 | Offline or with the source unreachable (network off): no notice, the set stays in the list unchanged. | | | |
+| TC-1048 | Export a backup, clear the data, import the backup: the set is back, with its lessons and progress; the notice does not come again. | | | |
+| TC-1049 | Language check: the notice appears in the app language (spot-check de/ja/el). | | | |
 
 ### TS-0091 Restore: Repetition Progress After ja/ko/zh Correction (#2161)
 
