@@ -37,7 +37,7 @@
   "Globals invoked with `new` need a function constructor, not an arrow": "a4dea1b3aef8e43b",
   "Hard to test is a design verdict, not a testing problem": "99360da4e8f77cc8",
   "Help system: two surfaces, two sources": "918ecfc25f406816",
-  "Hotfix cluster tag policy": "26bba7c2f544b0bb",
+  "Hotfix cluster tag policy": "cc69e6b9008518fa",
   "Module-level caches survive test boundaries (test isolation, in-memory edition)": "de5fcc376283d11c",
   "Never run an ad-hoc script against the real `SessionLocal`": "a34e43f96435cb4a",
   "One-mode fix: a storage change is proven in BOTH modes or it is not proven (#2053)": "74bc59fbb3ababbb",
