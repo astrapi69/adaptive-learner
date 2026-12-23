@@ -87,6 +87,13 @@ checks:
     wired_in: scripts/check_bun_reads_lockfiles.sh; .github/workflows/ci.yml; backend/tests/test_check_bun_reads_lockfiles.py
     probe: script_exists=scripts/check_bun_reads_lockfiles.sh | ci_step=.github/workflows/ci.yml::frontend-tests::The pinned Bun reads both lockfiles (#3780)::check_bun_reads_lockfiles.sh
 
+  - id: duplicate-packages
+    verifies: no package in frontend/bun.lock is installed in a second version unless frontend/.duplicate-packages-baseline.json holds it; the never-twice packages (prosemirror-*, @tiptap/*, react, react-dom, i18next, react-i18next, dexie, @radix-ui/*) fail at a second version, naming every version and what requests it, and may not appear in the baseline; every other package may not become duplicated or gain a version, and one that has fewer versions than the baseline says fails until --update-baseline lowers it, which refuses to raise anything; a missing or unreadable lock or baseline exits 2; the output names the package, copy and duplicate counts; no if, so every pull request is read (#3776)
+    rule: none (owner decision 2026-12-23 in #3776 - two stages, the narrow list at 0 and a shrinking baseline for the rest)
+    status: active
+    wired_in: make check-duplicate-packages; make ci; .github/workflows/ci.yml; backend/tests/test_check_duplicate_packages.py
+    probe: script_exists=scripts/check_duplicate_packages.py | make_target=check-duplicate-packages | ci_step=.github/workflows/ci.yml::frontend-tests::No package installed twice beyond the baseline (#3776)::check_duplicate_packages.py
+
   - id: unused-catalog-keys
     verifies: catalog keys no consumer reads (static and data-held t() keys, dynamic patterns, literals in Python/YAML/JSON, @astrapi69 package dists, whole-block readers) that already existed 14 days ago; nightly on develop, filed in one issue, fails closed without catalog, sources or history (#3444)
     rule: none (night-shift report; the #2578 order forbids a merge gate on this direction)
