@@ -13,8 +13,10 @@ kalır: örneğin bir topluluk katkısı (pull request) ya da
 "Depo olarak paylaş" özelliği dersi GitHub'a yükler, bir yapay zekâ
 denetimi ise içeriğini yapay zekâ sağlayıcınıza gönderir.
 
-Derslerimi, indirilen setlerin üzerinde **Set Tarayıcısı**'nın
-(`/content`) en üstünde bulabilirsiniz.
+**Derslerim** bölümünü **İçe aktar** sayfasında (`/import`), ders
+içe aktarma ve oluşturma düğmelerinin altında bulabilirsiniz.
+Derslerinizden bazıları ayrıca **Set Tarayıcısı**'nda (`/content`),
+eşleşen indirilmiş içeriğin içinde görünür.
 
 ---
 
@@ -136,10 +138,15 @@ hata kalıpları vardır.
 
 ## Ders içe aktarma
 
-**Ders İçe Aktar**'a tıklayın, bir `.json` dersi veya `.zip` seti
-seçin ve uygulama doğrulayıp bir önizleme gösterir. Derslerrime
-eklemek için onaylayın. Dosya geçersizse bozuk bir içe aktarma
-yerine belirli bir neden göreceksiniz.
+**İçe aktar** sayfasında **Ders içe aktar**'a tıklayın, bir `.json`
+dersi veya `.zip` seti seçin ve uygulama doğrulayıp bir önizleme
+gösterir. Derslerime eklemek için onaylayın. Dosya geçersizse bozuk
+bir içe aktarma yerine belirli bir neden göreceksiniz.
 
 Bu döngüyü kapatır: bir öğrenci bir dersi dışa aktarır, bir diğeri
 içe aktarıp oynatır - tamamen çevrimdışı.
+
+Bir sohbet yapay zekâsının yazdığı ders de aynı şekilde, `.json`
+dosyası olarak içe aktarılır. [Yapay zeka ile ders oluşturma](../content-creation/ai-authoring.md)
+sayfasında kopyalanacak istem ve yapay zekânın yanıtından içe
+aktarılmış derse kadar olan adımlar yer alır.
