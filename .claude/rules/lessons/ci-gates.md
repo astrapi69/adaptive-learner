@@ -146,6 +146,16 @@ Same shape as the #575 PR-CI-vs-nightly classes: a gate that runs on a slower ca
 
 Pairs with "PR-CI vs nightly gates: different test surfaces" - the cadence-gap family this belongs to. "Cross-layer assumptions must be pinned against REAL data shapes" - the mirror IS the pinned shape; regenerating it is how the pin stays honest.
 
+## The content fleet re-pins in the same round as the app
+
+Order and recipe are the engine's (its architecture doc, "Order: the application first, the content fleet in the same round"). For whoever re-pins the app:
+
+- The app's re-pin PR names the fleet re-pin as its follow-up: every content repository that runs `engine-currency.yml`, each measured with the new release over its content first, then the pin and the mirror in one commit per repository.
+- The nightly `engine-currency` issues are the check, not the list: they open on the first scheduled run after a release, so they may not exist yet when the app's PR is written.
+- The round stays open until the fleet's re-pin PRs are merged. The content repositories are not on the relevance list, so their merges are the owner's (AG-078): open the PRs, report which are open, hand them over.
+
+Precedent: #3832 pinned 0.42.2 on 2026-10-22 and named no content repository; eleven of them stayed on 0.42.0 until 2026-12-23, their currency issues listed in BOARD.md without a level and never carried to the Agenten-Board.
+
 ## A ratchet baseline is itself a measurement - a stale branch measures against a stale baseline
 
 Surfaced 2026-07-30 (#2180). A ratchet gate (css-size, rule-corpus, filesize, complexity) compares a CURRENT measurement against a frozen baseline; both halves live in the tree, so both drift. A branch behind its base carries an OLD baseline AND old content, so the same baseline number means something different on the branch than in CI - CI evaluates the branch MERGED WITH the base, whose content has moved. One case: a rule-corpus add read 480 over the ceiling in CI but 386 locally, because the branch's baseline (278616) lagged develop's (279758) and develop's rule files had grown too.
