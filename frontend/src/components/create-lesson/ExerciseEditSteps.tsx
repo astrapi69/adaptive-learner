@@ -16,6 +16,7 @@
 
 import ExerciseGenerator from "./ExerciseGenerator";
 import ReviewStep from "./ReviewStep";
+import {previewContextOf} from "./preview/ExercisePreview";
 import FormHint from "../../shared/forms/FormHint";
 import type {ExerciseGenConfig} from "../../lib/exercises";
 import type {DraftValidationChecks} from "../../lib/content/lesson/draft-to-lesson";
@@ -87,6 +88,7 @@ export default function ExerciseEditSteps({
                         // #1970 — no cards to generate from in the cardless edit
                         // flow: hide the generate-config + minimum/missing hints.
                         hideGenerator
+                        previewContext={previewContextOf(meta)}
                     />
                     {exerciseError && (
                         <FormHint

@@ -25,6 +25,11 @@ Der **Lektions-Creator** unter `/create-lesson` ist ein
   Kern-Übungstypen lassen sich anlegen, ändern und manuell
   hinzufügen - inklusive nativem **Multiple Choice** mit einem
   prominenten Umschalter für **Einfach-/Mehrfachauswahl**.
+- Beim Bearbeiten einer Übung steht daneben eine **Vorschau**: die
+  Übung, wie Lernende sie sehen, und du kannst sie ausprobieren. Auf
+  schmalen Bildschirmen wie dem Telefon wechselst du mit **Editor** und
+  **Vorschau** zwischen beiden. Die Vorschau speichert nichts und
+  bringt keine XP.
 - **Diktat** (Audio-Diktat) steht direkt im Aufgabentyp-Picker;
   den Audio-Clip lädst du als Datei hoch (in der Lektion
   eingebettet) oder gibst einen Asset-Pfad an. Die Lektion wird

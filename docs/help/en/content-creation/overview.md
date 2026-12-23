@@ -24,6 +24,10 @@ needs **no AI key**:
   yourself** in step 3: every core exercise type can be created,
   changed, and added manually - including native **multiple
   choice** with a prominent **single/multi selection** toggle.
+- While you edit an exercise, a **Preview** stands beside it: the
+  exercise as learners see it, and you can try it out. On narrow
+  screens such as a phone, **Editor** and **Preview** switch between
+  the two. The preview saves nothing and earns no XP.
 - **Dictation** (audio dictation) is available right in the
   exercise-type picker; upload the audio clip as a file (embedded
   in the lesson) or type an asset path. The lesson is

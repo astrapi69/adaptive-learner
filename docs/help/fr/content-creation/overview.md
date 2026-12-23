@@ -27,6 +27,11 @@ IA** :
   d'exercice de base peut être créé, modifié et ajouté
   manuellement - y compris le **choix multiple** natif avec un
   commutateur bien visible **sélection simple/multiple**.
+- Pendant que tu modifies un exercice, un **Aperçu** s'affiche à
+  côté : l'exercice tel que les apprenants le voient, et tu peux
+  l'essayer. Sur les écrans étroits, comme un téléphone, **Éditeur** et
+  **Aperçu** permettent de passer de l'un à l'autre. L'aperçu
+  n'enregistre rien et ne rapporte pas d'XP.
 - La **dictée** (dictée audio) est disponible directement dans le
   sélecteur de type d'exercice ; téléverse le clip audio comme
   fichier (intégré dans la leçon) ou saisis un chemin d'asset. La
