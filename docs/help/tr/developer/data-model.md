@@ -17,18 +17,82 @@ Sunucu veritabanı: 33 tablo, 45 yabancı anahtar. Tarayıcı veritabanı: 38 st
 
 ## Bölümler
 
+İki harita bölümlerin nasıl bağlandığını gösterir. Bir ok, varlıkları başka bir bölüme başvuran bir bölümden o bölüme doğru gider; üzerindeki sayı ikisi arasındaki ilişkileri sayar. Bir bölümün içindeki ilişki yalnızca o bölümün diyagramında görünür. Aşağıdaki tabloda her bölüm kendi kısmına bağlanır.
+
+### Sunucu veritabanı
+
+```mermaid
+flowchart TB
+    accTitle: Veri modeli, bölüm haritası: sunucu veritabanı
+    accDescr: Bölümler: Hesap ve ayarlar, Öğrenme projeleri, Oturumlar, İlerleme, İçerik, Oyunlaştırma, İçe aktarma, Yapay zekâ. İlişkiler: Öğrenme projeleri → Hesap ve ayarlar (3), Oturumlar → Öğrenme projeleri (1), Oturumlar → İçe aktarma (1), İlerleme → Hesap ve ayarlar (4), İlerleme → Öğrenme projeleri (2), İlerleme → Oturumlar (1), İçerik → Hesap ve ayarlar (1), İçerik → İçe aktarma (1), Oyunlaştırma → Hesap ve ayarlar (5), İçe aktarma → Hesap ve ayarlar (1), İçe aktarma → Öğrenme projeleri (1), Yapay zekâ → Hesap ve ayarlar (2), Yapay zekâ → Öğrenme projeleri (2), Yapay zekâ → Oturumlar (2), Yapay zekâ → İçe aktarma (1).
+    area_account["Hesap ve ayarlar"]
+    area_projects["Öğrenme projeleri"]
+    area_sessions["Oturumlar"]
+    area_progress["İlerleme"]
+    area_content["İçerik"]
+    area_gamification["Oyunlaştırma"]
+    area_import["İçe aktarma"]
+    area_ai["Yapay zekâ"]
+    area_projects -->|3| area_account
+    area_sessions -->|1| area_projects
+    area_sessions -->|1| area_import
+    area_progress -->|4| area_account
+    area_progress -->|2| area_projects
+    area_progress -->|1| area_sessions
+    area_content -->|1| area_account
+    area_content -->|1| area_import
+    area_gamification -->|5| area_account
+    area_import -->|1| area_account
+    area_import -->|1| area_projects
+    area_ai -->|2| area_account
+    area_ai -->|2| area_projects
+    area_ai -->|2| area_sessions
+    area_ai -->|1| area_import
+```
+
+### Tarayıcı veritabanı
+
+```mermaid
+flowchart TB
+    accTitle: Veri modeli, bölüm haritası: tarayıcı veritabanı
+    accDescr: Bölümler: Hesap ve ayarlar, Öğrenme projeleri, Oturumlar, İlerleme, İçerik, Oyunlaştırma, İçe aktarma, Yapay zekâ. İlişkiler: Öğrenme projeleri → Hesap ve ayarlar (3), Oturumlar → Öğrenme projeleri (1), Oturumlar → İçe aktarma (1), İlerleme → Hesap ve ayarlar (4), İlerleme → Öğrenme projeleri (2), İlerleme → Oturumlar (2), İçerik → Hesap ve ayarlar (1), İçerik → İçe aktarma (1), Oyunlaştırma → Hesap ve ayarlar (5), İçe aktarma → Hesap ve ayarlar (1), İçe aktarma → Öğrenme projeleri (1), Yapay zekâ → Hesap ve ayarlar (2), Yapay zekâ → Öğrenme projeleri (2), Yapay zekâ → Oturumlar (2), Yapay zekâ → İçe aktarma (1).
+    area_account["Hesap ve ayarlar"]
+    area_projects["Öğrenme projeleri"]
+    area_sessions["Oturumlar"]
+    area_progress["İlerleme"]
+    area_content["İçerik"]
+    area_gamification["Oyunlaştırma"]
+    area_import["İçe aktarma"]
+    area_ai["Yapay zekâ"]
+    area_projects -->|3| area_account
+    area_sessions -->|1| area_projects
+    area_sessions -->|1| area_import
+    area_progress -->|4| area_account
+    area_progress -->|2| area_projects
+    area_progress -->|2| area_sessions
+    area_content -->|1| area_account
+    area_content -->|1| area_import
+    area_gamification -->|5| area_account
+    area_import -->|1| area_account
+    area_import -->|1| area_projects
+    area_ai -->|2| area_account
+    area_ai -->|2| area_projects
+    area_ai -->|2| area_sessions
+    area_ai -->|1| area_import
+```
+
 | Bölüm | Sunucu tabloları | Tarayıcı store'ları |
 |---|---|---|
-| Hesap ve ayarlar | 3 | 5 |
-| Öğrenme projeleri | 6 | 6 |
-| Oturumlar | 5 | 5 |
-| İlerleme | 6 | 6 |
-| İçerik | 3 | 5 |
-| Oyunlaştırma | 6 | 6 |
-| İçe aktarma | 2 | 2 |
-| Yapay zekâ | 2 | 3 |
+| [Hesap ve ayarlar](#area-account) | 3 | 5 |
+| [Öğrenme projeleri](#area-projects) | 6 | 6 |
+| [Oturumlar](#area-sessions) | 5 | 5 |
+| [İlerleme](#area-progress) | 6 | 6 |
+| [İçerik](#area-content) | 3 | 5 |
+| [Oyunlaştırma](#area-gamification) | 6 | 6 |
+| [İçe aktarma](#area-import) | 2 | 2 |
+| [Yapay zekâ](#area-ai) | 2 | 3 |
 
-## Hesap ve ayarlar
+## Hesap ve ayarlar {#area-account}
 
 Kullanıcı, API anahtarlarıyla birlikte ayarları ve çalışan API anahtarlarının geri alma önbelleği; tarayıcıda ayrıca eklenti ayarları ve cihaza özgü kullanıcı verileri.
 
@@ -178,7 +242,7 @@ erDiagram
 | - | `pluginSettings` |
 | - | `userData` |
 
-## Öğrenme projeleri
+## Öğrenme projeleri {#area-projects}
 
 Değerlendirmeden gelen öğrenme profiliyle bir öğrenme projesi ve projeleri sınıflandıran konular ile etiketler.
 
@@ -355,7 +419,7 @@ erDiagram
 | `project_subjects` | `projectSubjects` |
 | `project_tags` | `projectTags` |
 
-## Oturumlar
+## Oturumlar {#area-sessions}
 
 Mesajları, puanlamaları, notları ve adım değerlendirmeleriyle bir öğrenme oturumu.
 
@@ -507,7 +571,7 @@ erDiagram
 | `session_notes` | `sessionNotes` |
 | `step_evaluations` | `stepEvaluations` |
 
-## İlerleme
+## İlerleme {#area-progress}
 
 Bir projenin ilerleme kayıtları ve yöntem değişiklikleri, içerik setlerindeki ders ilerlemesi, aralıklı tekrar için öğe düzeyindeki hatalar, set turları ve ses kayıtları.
 
@@ -754,7 +818,7 @@ erDiagram
 | `set_runs` | `setRuns` |
 | `speech_recordings` | `speechRecordings` |
 
-## İçerik
+## İçerik {#area-content}
 
 Konuları ve dersleriyle müfredatlar; tarayıcıda ayrıca indirilen içerik setlerinin ve dosyalarının önbelleği.
 
@@ -894,7 +958,7 @@ erDiagram
 | - | `contentSets` |
 | - | `contentSetFiles` |
 
-## Oyunlaştırma
+## Oyunlaştırma {#area-gamification}
 
 XP ve XP ile satın almalar, kazanılan rozetlerle birlikte rozet kataloğu, seriler ve günlük görevler.
 
@@ -1061,7 +1125,7 @@ erDiagram
 | `user_streaks` | `userStreaks` |
 | `user_missions` | `userMissions` |
 
-## İçe aktarma
+## İçe aktarma {#area-import}
 
 İçe aktarılan sohbet konuşmaları ve mesajları.
 
@@ -1160,7 +1224,7 @@ erDiagram
 | `imported_conversations` | `importedConversations` |
 | `imported_messages` | `importedMessages` |
 
-## Yapay zekâ
+## Yapay zekâ {#area-ai}
 
 Yapay zekânın ürettiği Anki kartı önerileri ve çalışma soruları; tarayıcıda ayrıca yapay zekâ ile içerik denetiminin önbelleğe alınmış raporları.
 

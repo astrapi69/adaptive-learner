@@ -15,18 +15,82 @@ Base du serveur : 33 tables, 45 clés étrangères. Base du navigateur : 38 maga
 
 ## Domaines
 
+Les deux cartes montrent comment les domaines sont reliés. Une flèche va d'un domaine dont les entités font référence à un autre domaine vers ce domaine ; son nombre compte les relations entre les deux. Une relation à l'intérieur d'un domaine n'apparaît que dans le diagramme de ce domaine. Dans le tableau ci-dessous, chaque domaine renvoie à sa section.
+
+### Base du serveur
+
+```mermaid
+flowchart TB
+    accTitle: Modèle de données, carte des domaines : base du serveur
+    accDescr: Domaines : Compte et paramètres, Projets d'apprentissage, Sessions, Progression, Contenu, Ludification, Importation, IA. Relations : Projets d'apprentissage → Compte et paramètres (3), Sessions → Projets d'apprentissage (1), Sessions → Importation (1), Progression → Compte et paramètres (4), Progression → Projets d'apprentissage (2), Progression → Sessions (1), Contenu → Compte et paramètres (1), Contenu → Importation (1), Ludification → Compte et paramètres (5), Importation → Compte et paramètres (1), Importation → Projets d'apprentissage (1), IA → Compte et paramètres (2), IA → Projets d'apprentissage (2), IA → Sessions (2), IA → Importation (1).
+    area_account["Compte et paramètres"]
+    area_projects["Projets d'apprentissage"]
+    area_sessions["Sessions"]
+    area_progress["Progression"]
+    area_content["Contenu"]
+    area_gamification["Ludification"]
+    area_import["Importation"]
+    area_ai["IA"]
+    area_projects -->|3| area_account
+    area_sessions -->|1| area_projects
+    area_sessions -->|1| area_import
+    area_progress -->|4| area_account
+    area_progress -->|2| area_projects
+    area_progress -->|1| area_sessions
+    area_content -->|1| area_account
+    area_content -->|1| area_import
+    area_gamification -->|5| area_account
+    area_import -->|1| area_account
+    area_import -->|1| area_projects
+    area_ai -->|2| area_account
+    area_ai -->|2| area_projects
+    area_ai -->|2| area_sessions
+    area_ai -->|1| area_import
+```
+
+### Base du navigateur
+
+```mermaid
+flowchart TB
+    accTitle: Modèle de données, carte des domaines : base du navigateur
+    accDescr: Domaines : Compte et paramètres, Projets d'apprentissage, Sessions, Progression, Contenu, Ludification, Importation, IA. Relations : Projets d'apprentissage → Compte et paramètres (3), Sessions → Projets d'apprentissage (1), Sessions → Importation (1), Progression → Compte et paramètres (4), Progression → Projets d'apprentissage (2), Progression → Sessions (2), Contenu → Compte et paramètres (1), Contenu → Importation (1), Ludification → Compte et paramètres (5), Importation → Compte et paramètres (1), Importation → Projets d'apprentissage (1), IA → Compte et paramètres (2), IA → Projets d'apprentissage (2), IA → Sessions (2), IA → Importation (1).
+    area_account["Compte et paramètres"]
+    area_projects["Projets d'apprentissage"]
+    area_sessions["Sessions"]
+    area_progress["Progression"]
+    area_content["Contenu"]
+    area_gamification["Ludification"]
+    area_import["Importation"]
+    area_ai["IA"]
+    area_projects -->|3| area_account
+    area_sessions -->|1| area_projects
+    area_sessions -->|1| area_import
+    area_progress -->|4| area_account
+    area_progress -->|2| area_projects
+    area_progress -->|2| area_sessions
+    area_content -->|1| area_account
+    area_content -->|1| area_import
+    area_gamification -->|5| area_account
+    area_import -->|1| area_account
+    area_import -->|1| area_projects
+    area_ai -->|2| area_account
+    area_ai -->|2| area_projects
+    area_ai -->|2| area_sessions
+    area_ai -->|1| area_import
+```
+
 | Domaine | Tables du serveur | Magasins du navigateur |
 |---|---|---|
-| Compte et paramètres | 3 | 5 |
-| Projets d'apprentissage | 6 | 6 |
-| Sessions | 5 | 5 |
-| Progression | 6 | 6 |
-| Contenu | 3 | 5 |
-| Ludification | 6 | 6 |
-| Importation | 2 | 2 |
-| IA | 2 | 3 |
+| [Compte et paramètres](#area-account) | 3 | 5 |
+| [Projets d'apprentissage](#area-projects) | 6 | 6 |
+| [Sessions](#area-sessions) | 5 | 5 |
+| [Progression](#area-progress) | 6 | 6 |
+| [Contenu](#area-content) | 3 | 5 |
+| [Ludification](#area-gamification) | 6 | 6 |
+| [Importation](#area-import) | 2 | 2 |
+| [IA](#area-ai) | 2 | 3 |
 
-## Compte et paramètres
+## Compte et paramètres {#area-account}
 
 L'utilisateur, ses paramètres avec les clés API et le cache de restauration des clés API qui fonctionnent ; dans le navigateur, en plus, les paramètres des plugins et les données utilisateur locales à l'appareil.
 
@@ -176,7 +240,7 @@ erDiagram
 | - | `pluginSettings` |
 | - | `userData` |
 
-## Projets d'apprentissage
+## Projets d'apprentissage {#area-projects}
 
 Un projet d'apprentissage avec le profil d'apprentissage issu de l'évaluation, ainsi que les matières et les étiquettes qui classent les projets.
 
@@ -353,7 +417,7 @@ erDiagram
 | `project_subjects` | `projectSubjects` |
 | `project_tags` | `projectTags` |
 
-## Sessions
+## Sessions {#area-sessions}
 
 Une session d'apprentissage avec ses messages, évaluations, notes et évaluations d'étapes.
 
@@ -505,7 +569,7 @@ erDiagram
 | `session_notes` | `sessionNotes` |
 | `step_evaluations` | `stepEvaluations` |
 
-## Progression
+## Progression {#area-progress}
 
 Les commits de progression et les changements de méthode d'un projet, la progression des leçons dans les sets de contenu, les erreurs par élément pour la répétition espacée, les passages d'un set et les enregistrements vocaux.
 
@@ -752,7 +816,7 @@ erDiagram
 | `set_runs` | `setRuns` |
 | `speech_recordings` | `speechRecordings` |
 
-## Contenu
+## Contenu {#area-content}
 
 Les curriculums avec leurs sujets et leçons ; dans le navigateur, en plus, le cache des sets de contenu téléchargés et de leurs fichiers.
 
@@ -892,7 +956,7 @@ erDiagram
 | - | `contentSets` |
 | - | `contentSetFiles` |
 
-## Ludification
+## Ludification {#area-gamification}
 
 L'XP et les achats en XP, le catalogue des badges avec les badges obtenus, les séries et les missions quotidiennes.
 
@@ -1059,7 +1123,7 @@ erDiagram
 | `user_streaks` | `userStreaks` |
 | `user_missions` | `userMissions` |
 
-## Importation
+## Importation {#area-import}
 
 Les conversations de chat importées et leurs messages.
 
@@ -1158,7 +1222,7 @@ erDiagram
 | `imported_conversations` | `importedConversations` |
 | `imported_messages` | `importedMessages` |
 
-## IA
+## IA {#area-ai}
 
 Les suggestions de cartes Anki et les questions d'étude générées par IA ; dans le navigateur, en plus, les rapports en cache de la vérification de contenu par IA.
 

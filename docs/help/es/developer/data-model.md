@@ -15,18 +15,82 @@ Base de datos del servidor: 33 tablas, 45 claves foráneas. Base de datos del na
 
 ## Áreas
 
+Los dos mapas muestran cómo se conectan las áreas. Una flecha va de un área cuyas entidades hacen referencia a otra área hacia esa área; su número cuenta las relaciones entre ambas. Una relación dentro de un área aparece solo en el diagrama de esa área. En la tabla de abajo, cada área enlaza con su sección.
+
+### Base de datos del servidor
+
+```mermaid
+flowchart TB
+    accTitle: Modelo de datos, mapa de áreas: base de datos del servidor
+    accDescr: Áreas: Cuenta y configuración, Proyectos de aprendizaje, Sesiones, Progreso, Contenido, Gamificación, Importación, IA. Relaciones: Proyectos de aprendizaje → Cuenta y configuración (3), Sesiones → Proyectos de aprendizaje (1), Sesiones → Importación (1), Progreso → Cuenta y configuración (4), Progreso → Proyectos de aprendizaje (2), Progreso → Sesiones (1), Contenido → Cuenta y configuración (1), Contenido → Importación (1), Gamificación → Cuenta y configuración (5), Importación → Cuenta y configuración (1), Importación → Proyectos de aprendizaje (1), IA → Cuenta y configuración (2), IA → Proyectos de aprendizaje (2), IA → Sesiones (2), IA → Importación (1).
+    area_account["Cuenta y configuración"]
+    area_projects["Proyectos de aprendizaje"]
+    area_sessions["Sesiones"]
+    area_progress["Progreso"]
+    area_content["Contenido"]
+    area_gamification["Gamificación"]
+    area_import["Importación"]
+    area_ai["IA"]
+    area_projects -->|3| area_account
+    area_sessions -->|1| area_projects
+    area_sessions -->|1| area_import
+    area_progress -->|4| area_account
+    area_progress -->|2| area_projects
+    area_progress -->|1| area_sessions
+    area_content -->|1| area_account
+    area_content -->|1| area_import
+    area_gamification -->|5| area_account
+    area_import -->|1| area_account
+    area_import -->|1| area_projects
+    area_ai -->|2| area_account
+    area_ai -->|2| area_projects
+    area_ai -->|2| area_sessions
+    area_ai -->|1| area_import
+```
+
+### Base de datos del navegador
+
+```mermaid
+flowchart TB
+    accTitle: Modelo de datos, mapa de áreas: base de datos del navegador
+    accDescr: Áreas: Cuenta y configuración, Proyectos de aprendizaje, Sesiones, Progreso, Contenido, Gamificación, Importación, IA. Relaciones: Proyectos de aprendizaje → Cuenta y configuración (3), Sesiones → Proyectos de aprendizaje (1), Sesiones → Importación (1), Progreso → Cuenta y configuración (4), Progreso → Proyectos de aprendizaje (2), Progreso → Sesiones (2), Contenido → Cuenta y configuración (1), Contenido → Importación (1), Gamificación → Cuenta y configuración (5), Importación → Cuenta y configuración (1), Importación → Proyectos de aprendizaje (1), IA → Cuenta y configuración (2), IA → Proyectos de aprendizaje (2), IA → Sesiones (2), IA → Importación (1).
+    area_account["Cuenta y configuración"]
+    area_projects["Proyectos de aprendizaje"]
+    area_sessions["Sesiones"]
+    area_progress["Progreso"]
+    area_content["Contenido"]
+    area_gamification["Gamificación"]
+    area_import["Importación"]
+    area_ai["IA"]
+    area_projects -->|3| area_account
+    area_sessions -->|1| area_projects
+    area_sessions -->|1| area_import
+    area_progress -->|4| area_account
+    area_progress -->|2| area_projects
+    area_progress -->|2| area_sessions
+    area_content -->|1| area_account
+    area_content -->|1| area_import
+    area_gamification -->|5| area_account
+    area_import -->|1| area_account
+    area_import -->|1| area_projects
+    area_ai -->|2| area_account
+    area_ai -->|2| area_projects
+    area_ai -->|2| area_sessions
+    area_ai -->|1| area_import
+```
+
 | Área | Tablas del servidor | Almacenes del navegador |
 |---|---|---|
-| Cuenta y configuración | 3 | 5 |
-| Proyectos de aprendizaje | 6 | 6 |
-| Sesiones | 5 | 5 |
-| Progreso | 6 | 6 |
-| Contenido | 3 | 5 |
-| Gamificación | 6 | 6 |
-| Importación | 2 | 2 |
-| IA | 2 | 3 |
+| [Cuenta y configuración](#area-account) | 3 | 5 |
+| [Proyectos de aprendizaje](#area-projects) | 6 | 6 |
+| [Sesiones](#area-sessions) | 5 | 5 |
+| [Progreso](#area-progress) | 6 | 6 |
+| [Contenido](#area-content) | 3 | 5 |
+| [Gamificación](#area-gamification) | 6 | 6 |
+| [Importación](#area-import) | 2 | 2 |
+| [IA](#area-ai) | 2 | 3 |
 
-## Cuenta y configuración
+## Cuenta y configuración {#area-account}
 
 El usuario, su configuración con las claves de API y la caché de reversión de claves de API que funcionan; en el navegador, además, la configuración de los plugins y los datos de usuario locales del dispositivo.
 
@@ -176,7 +240,7 @@ erDiagram
 | - | `pluginSettings` |
 | - | `userData` |
 
-## Proyectos de aprendizaje
+## Proyectos de aprendizaje {#area-projects}
 
 Un proyecto de aprendizaje con el perfil de aprendizaje de la evaluación, y las materias y etiquetas que clasifican los proyectos.
 
@@ -353,7 +417,7 @@ erDiagram
 | `project_subjects` | `projectSubjects` |
 | `project_tags` | `projectTags` |
 
-## Sesiones
+## Sesiones {#area-sessions}
 
 Una sesión de aprendizaje con sus mensajes, valoraciones, notas y evaluaciones de pasos.
 
@@ -505,7 +569,7 @@ erDiagram
 | `session_notes` | `sessionNotes` |
 | `step_evaluations` | `stepEvaluations` |
 
-## Progreso
+## Progreso {#area-progress}
 
 Commits de progreso y cambios de método de un proyecto, progreso de lecciones en sets de contenido, errores por elemento para la repetición espaciada, pasadas por set y grabaciones de voz.
 
@@ -752,7 +816,7 @@ erDiagram
 | `set_runs` | `setRuns` |
 | `speech_recordings` | `speechRecordings` |
 
-## Contenido
+## Contenido {#area-content}
 
 Currículos con sus temas y lecciones; en el navegador, además, la caché de los sets de contenido descargados y sus archivos.
 
@@ -892,7 +956,7 @@ erDiagram
 | - | `contentSets` |
 | - | `contentSetFiles` |
 
-## Gamificación
+## Gamificación {#area-gamification}
 
 XP y compras con XP, el catálogo de insignias con las insignias obtenidas, rachas y misiones diarias.
 
@@ -1059,7 +1123,7 @@ erDiagram
 | `user_streaks` | `userStreaks` |
 | `user_missions` | `userMissions` |
 
-## Importación
+## Importación {#area-import}
 
 Conversaciones de chat importadas y sus mensajes.
 
@@ -1158,7 +1222,7 @@ erDiagram
 | `imported_conversations` | `importedConversations` |
 | `imported_messages` | `importedMessages` |
 
-## IA
+## IA {#area-ai}
 
 Sugerencias de tarjetas Anki y preguntas de estudio generadas con IA; en el navegador, además, los informes en caché de la verificación de contenido con IA.
 
