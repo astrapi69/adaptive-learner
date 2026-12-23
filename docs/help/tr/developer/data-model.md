@@ -98,6 +98,8 @@ Kullanıcı, API anahtarlarıyla birlikte ayarları ve çalışan API anahtarlar
 
 ### Sunucu veritabanı
 
+<div class="diagram-viewer" markdown>
+
 ```mermaid
 ---
 config:
@@ -161,7 +163,11 @@ erDiagram
     users ||--o{ xp_purchases : "user_id"
 ```
 
+</div>
+
 ### Tarayıcı veritabanı
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -234,6 +240,8 @@ erDiagram
     users ||..o{ studyQuestions : "user_id"
 ```
 
+</div>
+
 | Sunucu tablosu | Tarayıcı store'u |
 |---|---|
 | `users` | `users` |
@@ -247,6 +255,8 @@ erDiagram
 Değerlendirmeden gelen öğrenme profiliyle bir öğrenme projesi ve projeleri sınıflandıran konular ile etiketler.
 
 ### Sunucu veritabanı
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -328,7 +338,11 @@ erDiagram
     users ||--o{ tags : "user_id"
 ```
 
+</div>
+
 ### Tarayıcı veritabanı
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -410,6 +424,8 @@ erDiagram
     learningProjects ||..o{ studyQuestions : "project_id"
 ```
 
+</div>
+
 | Sunucu tablosu | Tarayıcı store'u |
 |---|---|
 | `learning_projects` | `learningProjects` |
@@ -424,6 +440,8 @@ erDiagram
 Mesajları, puanlamaları, notları ve adım değerlendirmeleriyle bir öğrenme oturumu.
 
 ### Sunucu veritabanı
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -493,7 +511,11 @@ erDiagram
     learning_sessions |o--o{ study_questions : "session_id"
 ```
 
+</div>
+
 ### Tarayıcı veritabanı
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -563,6 +585,8 @@ erDiagram
     learningSessions |o..o{ studyQuestions : "session_id"
 ```
 
+</div>
+
 | Sunucu tablosu | Tarayıcı store'u |
 |---|---|
 | `learning_sessions` | `learningSessions` |
@@ -576,6 +600,8 @@ erDiagram
 Bir projenin ilerleme kayıtları ve yöntem değişiklikleri, içerik setlerindeki ders ilerlemesi, aralıklı tekrar için öğe düzeyindeki hatalar, set turları ve ses kayıtları.
 
 ### Sunucu veritabanı
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -691,7 +717,11 @@ erDiagram
     set_runs ||..o{ element_errors : "run_id"
 ```
 
+</div>
+
 ### Tarayıcı veritabanı
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -809,6 +839,8 @@ erDiagram
     users ||..o{ speechRecordings : "user_id"
 ```
 
+</div>
+
 | Sunucu tablosu | Tarayıcı store'u |
 |---|---|
 | `progress_commits` | `progressCommits` |
@@ -823,6 +855,8 @@ erDiagram
 Konuları ve dersleriyle müfredatlar; tarayıcıda ayrıca indirilen içerik setlerinin ve dosyalarının önbelleği.
 
 ### Sunucu veritabanı
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -869,7 +903,11 @@ erDiagram
     curriculums ||--o{ lessons : "curriculum_id"
 ```
 
+</div>
+
 ### Tarayıcı veritabanı
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -950,6 +988,8 @@ erDiagram
     contentSets ||..o{ contentSetFiles : "set_pk"
 ```
 
+</div>
+
 | Sunucu tablosu | Tarayıcı store'u |
 |---|---|
 | `curriculums` | `curricula` |
@@ -963,6 +1003,8 @@ erDiagram
 XP ve XP ile satın almalar, kazanılan rozetlerle birlikte rozet kataloğu, seriler ve günlük görevler.
 
 ### Sunucu veritabanı
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1039,7 +1081,11 @@ erDiagram
     users ||--o{ xp_purchases : "user_id"
 ```
 
+</div>
+
 ### Tarayıcı veritabanı
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1116,6 +1162,8 @@ erDiagram
     users ||..o{ userMissions : "user_id"
 ```
 
+</div>
+
 | Sunucu tablosu | Tarayıcı store'u |
 |---|---|
 | `user_xp` | `userXp` |
@@ -1130,6 +1178,8 @@ erDiagram
 İçe aktarılan sohbet konuşmaları ve mesajları.
 
 ### Sunucu veritabanı
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1174,7 +1224,11 @@ erDiagram
     imported_conversations |o--o{ learning_sessions : "imported_conversation_id"
 ```
 
+</div>
+
 ### Tarayıcı veritabanı
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1219,6 +1273,8 @@ erDiagram
     importedConversations |o..o{ ankiCards : "conversation_id"
 ```
 
+</div>
+
 | Sunucu tablosu | Tarayıcı store'u |
 |---|---|
 | `imported_conversations` | `importedConversations` |
@@ -1229,6 +1285,8 @@ erDiagram
 Yapay zekânın ürettiği Anki kartı önerileri ve çalışma soruları; tarayıcıda ayrıca yapay zekâ ile içerik denetiminin önbelleğe alınmış raporları.
 
 ### Sunucu veritabanı
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1278,7 +1336,11 @@ erDiagram
     learning_sessions |o--o{ study_questions : "session_id"
 ```
 
+</div>
+
 ### Tarayıcı veritabanı
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1342,6 +1404,8 @@ erDiagram
     learningProjects ||..o{ studyQuestions : "project_id"
     learningSessions |o..o{ studyQuestions : "session_id"
 ```
+
+</div>
 
 | Sunucu tablosu | Tarayıcı store'u |
 |---|---|

@@ -98,6 +98,8 @@ flowchart TB
 
 ### サーバーデータベース
 
+<div class="diagram-viewer" markdown>
+
 ```mermaid
 ---
 config:
@@ -161,7 +163,11 @@ erDiagram
     users ||--o{ xp_purchases : "user_id"
 ```
 
+</div>
+
 ### ブラウザデータベース
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -234,6 +240,8 @@ erDiagram
     users ||..o{ studyQuestions : "user_id"
 ```
 
+</div>
+
 | サーバーのテーブル | ブラウザのストア |
 |---|---|
 | `users` | `users` |
@@ -247,6 +255,8 @@ erDiagram
 評価から得た学習プロファイルを持つ学習プロジェクトと、プロジェクトを分類する分野とタグ。
 
 ### サーバーデータベース
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -328,7 +338,11 @@ erDiagram
     users ||--o{ tags : "user_id"
 ```
 
+</div>
+
 ### ブラウザデータベース
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -410,6 +424,8 @@ erDiagram
     learningProjects ||..o{ studyQuestions : "project_id"
 ```
 
+</div>
+
 | サーバーのテーブル | ブラウザのストア |
 |---|---|
 | `learning_projects` | `learningProjects` |
@@ -424,6 +440,8 @@ erDiagram
 メッセージ、評価、メモ、ステップ評価を持つ学習セッション。
 
 ### サーバーデータベース
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -493,7 +511,11 @@ erDiagram
     learning_sessions |o--o{ study_questions : "session_id"
 ```
 
+</div>
+
 ### ブラウザデータベース
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -563,6 +585,8 @@ erDiagram
     learningSessions |o..o{ studyQuestions : "session_id"
 ```
 
+</div>
+
 | サーバーのテーブル | ブラウザのストア |
 |---|---|
 | `learning_sessions` | `learningSessions` |
@@ -576,6 +600,8 @@ erDiagram
 プロジェクトの進捗コミットとメソッド切り替え、コンテンツセット内のレッスン進捗、間隔反復のための要素単位のエラー、セットの周回、音声録音。
 
 ### サーバーデータベース
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -691,7 +717,11 @@ erDiagram
     set_runs ||..o{ element_errors : "run_id"
 ```
 
+</div>
+
 ### ブラウザデータベース
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -809,6 +839,8 @@ erDiagram
     users ||..o{ speechRecordings : "user_id"
 ```
 
+</div>
+
 | サーバーのテーブル | ブラウザのストア |
 |---|---|
 | `progress_commits` | `progressCommits` |
@@ -823,6 +855,8 @@ erDiagram
 トピックとレッスンを持つカリキュラム。ブラウザではさらに、ダウンロードしたコンテンツセットとそのファイルのキャッシュ。
 
 ### サーバーデータベース
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -869,7 +903,11 @@ erDiagram
     curriculums ||--o{ lessons : "curriculum_id"
 ```
 
+</div>
+
 ### ブラウザデータベース
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -950,6 +988,8 @@ erDiagram
     contentSets ||..o{ contentSetFiles : "set_pk"
 ```
 
+</div>
+
 | サーバーのテーブル | ブラウザのストア |
 |---|---|
 | `curriculums` | `curricula` |
@@ -963,6 +1003,8 @@ erDiagram
 XPとXPでの購入、獲得したバッジを含むバッジカタログ、連続記録、デイリーミッション。
 
 ### サーバーデータベース
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1039,7 +1081,11 @@ erDiagram
     users ||--o{ xp_purchases : "user_id"
 ```
 
+</div>
+
 ### ブラウザデータベース
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1116,6 +1162,8 @@ erDiagram
     users ||..o{ userMissions : "user_id"
 ```
 
+</div>
+
 | サーバーのテーブル | ブラウザのストア |
 |---|---|
 | `user_xp` | `userXp` |
@@ -1130,6 +1178,8 @@ erDiagram
 インポートしたチャットの会話とそのメッセージ。
 
 ### サーバーデータベース
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1174,7 +1224,11 @@ erDiagram
     imported_conversations |o--o{ learning_sessions : "imported_conversation_id"
 ```
 
+</div>
+
 ### ブラウザデータベース
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1219,6 +1273,8 @@ erDiagram
     importedConversations |o..o{ ankiCards : "conversation_id"
 ```
 
+</div>
+
 | サーバーのテーブル | ブラウザのストア |
 |---|---|
 | `imported_conversations` | `importedConversations` |
@@ -1229,6 +1285,8 @@ erDiagram
 AIが生成したAnkiカードの提案と学習問題。ブラウザではさらに、AIコンテンツチェックのキャッシュ済みレポート。
 
 ### サーバーデータベース
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1278,7 +1336,11 @@ erDiagram
     learning_sessions |o--o{ study_questions : "session_id"
 ```
 
+</div>
+
 ### ブラウザデータベース
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1342,6 +1404,8 @@ erDiagram
     learningProjects ||..o{ studyQuestions : "project_id"
     learningSessions |o..o{ studyQuestions : "session_id"
 ```
+
+</div>
 
 | サーバーのテーブル | ブラウザのストア |
 |---|---|

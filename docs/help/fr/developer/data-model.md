@@ -96,6 +96,8 @@ L'utilisateur, ses paramètres avec les clés API et le cache de restauration de
 
 ### Base du serveur
 
+<div class="diagram-viewer" markdown>
+
 ```mermaid
 ---
 config:
@@ -159,7 +161,11 @@ erDiagram
     users ||--o{ xp_purchases : "user_id"
 ```
 
+</div>
+
 ### Base du navigateur
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -232,6 +238,8 @@ erDiagram
     users ||..o{ studyQuestions : "user_id"
 ```
 
+</div>
+
 | Table du serveur | Magasin du navigateur |
 |---|---|
 | `users` | `users` |
@@ -245,6 +253,8 @@ erDiagram
 Un projet d'apprentissage avec le profil d'apprentissage issu de l'évaluation, ainsi que les matières et les étiquettes qui classent les projets.
 
 ### Base du serveur
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -326,7 +336,11 @@ erDiagram
     users ||--o{ tags : "user_id"
 ```
 
+</div>
+
 ### Base du navigateur
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -408,6 +422,8 @@ erDiagram
     learningProjects ||..o{ studyQuestions : "project_id"
 ```
 
+</div>
+
 | Table du serveur | Magasin du navigateur |
 |---|---|
 | `learning_projects` | `learningProjects` |
@@ -422,6 +438,8 @@ erDiagram
 Une session d'apprentissage avec ses messages, évaluations, notes et évaluations d'étapes.
 
 ### Base du serveur
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -491,7 +509,11 @@ erDiagram
     learning_sessions |o--o{ study_questions : "session_id"
 ```
 
+</div>
+
 ### Base du navigateur
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -561,6 +583,8 @@ erDiagram
     learningSessions |o..o{ studyQuestions : "session_id"
 ```
 
+</div>
+
 | Table du serveur | Magasin du navigateur |
 |---|---|
 | `learning_sessions` | `learningSessions` |
@@ -574,6 +598,8 @@ erDiagram
 Les commits de progression et les changements de méthode d'un projet, la progression des leçons dans les sets de contenu, les erreurs par élément pour la répétition espacée, les passages d'un set et les enregistrements vocaux.
 
 ### Base du serveur
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -689,7 +715,11 @@ erDiagram
     set_runs ||..o{ element_errors : "run_id"
 ```
 
+</div>
+
 ### Base du navigateur
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -807,6 +837,8 @@ erDiagram
     users ||..o{ speechRecordings : "user_id"
 ```
 
+</div>
+
 | Table du serveur | Magasin du navigateur |
 |---|---|
 | `progress_commits` | `progressCommits` |
@@ -821,6 +853,8 @@ erDiagram
 Les curriculums avec leurs sujets et leçons ; dans le navigateur, en plus, le cache des sets de contenu téléchargés et de leurs fichiers.
 
 ### Base du serveur
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -867,7 +901,11 @@ erDiagram
     curriculums ||--o{ lessons : "curriculum_id"
 ```
 
+</div>
+
 ### Base du navigateur
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -948,6 +986,8 @@ erDiagram
     contentSets ||..o{ contentSetFiles : "set_pk"
 ```
 
+</div>
+
 | Table du serveur | Magasin du navigateur |
 |---|---|
 | `curriculums` | `curricula` |
@@ -961,6 +1001,8 @@ erDiagram
 L'XP et les achats en XP, le catalogue des badges avec les badges obtenus, les séries et les missions quotidiennes.
 
 ### Base du serveur
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1037,7 +1079,11 @@ erDiagram
     users ||--o{ xp_purchases : "user_id"
 ```
 
+</div>
+
 ### Base du navigateur
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1114,6 +1160,8 @@ erDiagram
     users ||..o{ userMissions : "user_id"
 ```
 
+</div>
+
 | Table du serveur | Magasin du navigateur |
 |---|---|
 | `user_xp` | `userXp` |
@@ -1128,6 +1176,8 @@ erDiagram
 Les conversations de chat importées et leurs messages.
 
 ### Base du serveur
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1172,7 +1222,11 @@ erDiagram
     imported_conversations |o--o{ learning_sessions : "imported_conversation_id"
 ```
 
+</div>
+
 ### Base du navigateur
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1217,6 +1271,8 @@ erDiagram
     importedConversations |o..o{ ankiCards : "conversation_id"
 ```
 
+</div>
+
 | Table du serveur | Magasin du navigateur |
 |---|---|
 | `imported_conversations` | `importedConversations` |
@@ -1227,6 +1283,8 @@ erDiagram
 Les suggestions de cartes Anki et les questions d'étude générées par IA ; dans le navigateur, en plus, les rapports en cache de la vérification de contenu par IA.
 
 ### Base du serveur
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1276,7 +1334,11 @@ erDiagram
     learning_sessions |o--o{ study_questions : "session_id"
 ```
 
+</div>
+
 ### Base du navigateur
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1340,6 +1402,8 @@ erDiagram
     learningProjects ||..o{ studyQuestions : "project_id"
     learningSessions |o..o{ studyQuestions : "session_id"
 ```
+
+</div>
 
 | Table du serveur | Magasin du navigateur |
 |---|---|
