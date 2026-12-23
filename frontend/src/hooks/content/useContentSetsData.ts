@@ -37,12 +37,21 @@ import { readUserRepos, userRepoSource } from "../../lib/content/repos/content-r
 import { isDismissedSet } from "../../lib/content/browse/lifecycle/dismissed-sets";
 import { applyStoredStatuses } from "../../lib/content/browse/lifecycle/set-status-store";
 import {
+  retiredSetKey,
+  retiredSetsNotice,
+  unnoticedRetiredSets,
+} from "../../lib/content/browse/lifecycle/retired-set-notice";
+import {
   fetchRecommendedRepos,
   recommendedSource,
 } from "../../lib/content/repos/recommended-repos";
 import { badgeStatusForCachedSet } from "../../lib/ai/validation/validation-signature";
 import type { AiCheckBadgeStatus } from "../../shared/status/AiCheckedBadge";
 import { getStorage } from "../../storage";
+import {
+  readRetiredSetsNoticed,
+  recordRetiredSetsNoticed,
+} from "../../storage/content/retired-sets-noticed";
 import { USER_GENERATED_SOURCE } from "../../storage/types";
 import type { ContentSetEntry, ContentSetSource } from "../../storage/types";
 import { useI18n } from "../ui/useI18n";
@@ -313,6 +322,13 @@ export function useContentSetsData(): ContentSetsData {
       const visibleSets = applyStoredStatuses(ordered);
       setSets(visibleSets);
       setSources(data.sources);
+      // #4148 — a set its source no longer offers stays in the list; the
+      // learner is told once, not on every load or refresh.
+      const unnoticed = unnoticedRetiredSets(visibleSets, readRetiredSetsNoticed());
+      if (unnoticed.length > 0) {
+        notify.info(retiredSetsNotice(unnoticed, t));
+        recordRetiredSetsNoticed(unnoticed.map(retiredSetKey));
+      }
       return visibleSets;
     } catch (err) {
       if (!mountedRef.current) return null;
