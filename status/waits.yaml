@@ -16,12 +16,6 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
-  adaptive-learner#4148:
-    summary: "a set its source no longer offers comes back after a restore: no retired-set state"
-    waits: nothing
-    detail: "Built as PR #4214 after the red run (texts #4211 and help #4212 merged); it closes the issue when its checks are green and it merges."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4214
-    checked: 2026-12-23
   adaptive-learner#4145:
     summary: "backup format: carry only content that cannot be re-downloaded"
     waits: decision
