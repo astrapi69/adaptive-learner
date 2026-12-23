@@ -22,6 +22,12 @@ available set; click one to download it. The set is cached locally
 browser-only mode), so you can learn offline after the first
 download.
 
+If a source stops offering a set you have downloaded, the set stays
+in your content with your progress, and you can keep learning with
+it; the app tells you once. Only a source that answered counts: while
+a source is offline or cannot be reached, nothing changes. A backup
+keeps such a set in full, because it can no longer be downloaded.
+
 The bundled library keeps growing across multiple content
 languages and domains; the set browser shows the current
 inventory. Every release adds more - see the

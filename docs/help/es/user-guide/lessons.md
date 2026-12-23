@@ -24,6 +24,13 @@ almacena en caché localmente (en el sistema de archivos en modo
 backend, en IndexedDB en modo navegador puro), de modo que tras la
 primera descarga puedas aprender sin conexión.
 
+Si una fuente deja de ofrecer un conjunto que descargaste, el
+conjunto sigue en tu contenido con tu progreso y puedes seguir
+aprendiendo con él; la app te avisa una vez. Solo cuenta una fuente
+que respondió: mientras una fuente está sin conexión o no se puede
+alcanzar, no cambia nada. Una copia de seguridad guarda ese conjunto
+completo, porque ya no se puede volver a descargar.
+
 La biblioteca incluida abarca varios conjuntos de contenido en
 distintos idiomas y dominios. Cada versión añade más: consulta
 el
