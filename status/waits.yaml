@@ -18,9 +18,9 @@
 issues:
   adaptive-learner#4145:
     summary: "backup format: carry only content that cannot be re-downloaded"
-    waits: decision
-    detail: "Three design questions with options and a recommendation each: how a restore treats a set it cannot download, whether a full backup can still be chosen, and whether a set whose source does not answer at export goes in full; nothing is built before the answers (a format change)."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4145#issuecomment-7993410990
+    waits: nothing
+    detail: "Decided on 2026-12-23: the restore fetches what it can and names the rest once, a full backup is an export option off by default, and own, retired and unanswered sets always go in full, which overrides that option; the format change is the next build."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4145#issuecomment-7997815840
     checked: 2026-12-23
   adaptive-learner#4141:
     summary: "lesson creator: a live preview of the edited exercise beside the editor"
