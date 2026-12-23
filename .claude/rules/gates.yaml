@@ -93,6 +93,7 @@ no_rule:
   smoke-nightly.yml: night-shift run of the mobile-viewport smoke spec against backend + dev server (#3544), findings filed in one issue; checks function at narrow widths, not layout, and is not a merge gate
   dead-code.yml: night-shift dead-code report (#2741, vulture+knip list baseline); findings are detector claims, deletion PRs verify individually (#2486)
   manual-automation.yml: executes the manual test plan, does not gate a rule
+  help-site-browser.yml: dispatch-only run of e2e/help-site/ against the built help site (#3875); measures the data-model diagrams in Chromium, enforces no rule section of its own
   deploy-gh-pages.yml: deployment
   deploy-preview.yml: deployment
   image-size-measure.yml: measurement only (#2151 - reports a size, enforces nothing, writes nothing)
