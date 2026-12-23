@@ -3821,6 +3821,13 @@
         "hotspot_zone_add": "Zone hinzufügen"
       }
     },
+    "preview": {
+      "title": "Vorschau",
+      "editor": "Editor",
+      "switch_label": "Editor oder Vorschau zeigen",
+      "incomplete": "Die Vorschau erscheint, sobald die Felder der Aufgabe vollständig sind.",
+      "sandbox_note": "Probiere die Aufgabe hier aus: Nichts wird gespeichert, und es gibt keine XP."
+    },
     "review": {
       "heading": "Überprüfen und speichern",
       "title": "Titel",

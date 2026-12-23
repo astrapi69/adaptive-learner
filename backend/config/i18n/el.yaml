@@ -3531,6 +3531,12 @@ create_lesson:
       hotspot_correct_label: "Σωστό"
       hotspot_zone_remove: "Αφαίρεση ζώνης"
       hotspot_zone_add: "Προσθήκη ζώνης"
+  preview:
+    title: "Προεπισκόπηση"
+    editor: "Επεξεργασία"
+    switch_label: "Εμφάνιση επεξεργασίας ή προεπισκόπησης"
+    incomplete: "Η προεπισκόπηση εμφανίζεται μόλις συμπληρωθούν τα πεδία της άσκησης."
+    sandbox_note: "Δοκίμασε την άσκηση εδώ: τίποτα δεν αποθηκεύεται και δεν κερδίζεις XP."
   review:
     heading: "Έλεγχος και αποθήκευση"
     title: "Τίτλος"

@@ -3821,6 +3821,13 @@
         "hotspot_zone_add": "Adicionar zona"
       }
     },
+    "preview": {
+      "title": "Pré-visualização",
+      "editor": "Editor",
+      "switch_label": "Mostrar o editor ou a pré-visualização",
+      "incomplete": "A pré-visualização aparece quando os campos do exercício estiverem completos.",
+      "sandbox_note": "Experimente o exercício aqui: nada é salvo e não dá XP."
+    },
     "review": {
       "heading": "Revisar e salvar",
       "title": "Título",
