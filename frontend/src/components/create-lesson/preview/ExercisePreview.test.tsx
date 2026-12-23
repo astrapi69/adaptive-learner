@@ -106,7 +106,7 @@ describe("ExercisePreview (#4141)", () => {
 
     it("answering and revealing a hint write nothing for the learner", async () => {
         renderPreview(freeText("How do you say 'Thank you'?"));
-        fireEvent.click(screen.getByTestId("exercise-hint-reveal"));
+        fireEvent.click(screen.getByTestId("free-text-hint-button-reveal"));
         fireEvent.change(screen.getByTestId("free-text-input"), {
             target: {value: "Merci"},
         });
