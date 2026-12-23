@@ -144,64 +144,64 @@ issues:
     checked: 2026-11-27
   adaptive-learner-content-test#117:
     summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-test/issues/117
-    checked: 2026-10-29
+    waits: decision
+    detail: "The re-pin PR #118 is green (pin 0.42.2 and the refreshed schema mirror, 4 files, +5 -5); this repository is not on the relevance list, so its merge waits for the owner's word."
+    evidence: https://github.com/astrapi69/adaptive-learner-content-test/pull/118
+    checked: 2026-12-23
   alc-ai#47:
     summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-ai/issues/47
-    checked: 2026-10-29
+    waits: decision
+    detail: "The re-pin PR #48 is green (pin 0.42.2 and the refreshed schema mirror, 4 files, +5 -5); this repository is not on the relevance list, so its merge waits for the owner's word."
+    evidence: https://github.com/astrapi69/alc-ai/pull/48
+    checked: 2026-12-23
   alc-books#46:
     summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-books/issues/46
-    checked: 2026-10-29
+    waits: decision
+    detail: "The re-pin PR #58 is green (pin 0.42.2 and the refreshed schema mirror, 4 files, +5 -5); this repository is not on the relevance list, so its merge waits for the owner's word."
+    evidence: https://github.com/astrapi69/alc-books/pull/58
+    checked: 2026-12-23
   alc-die-waehrung-des-geistes#75:
     summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-die-waehrung-des-geistes/issues/75
-    checked: 2026-10-29
+    waits: decision
+    detail: "The re-pin PR #76 is green (pin 0.42.2 and the refreshed schema mirror, 4 files, +5 -5); this repository is not on the relevance list, so its merge waits for the owner's word."
+    evidence: https://github.com/astrapi69/alc-die-waehrung-des-geistes/pull/76
+    checked: 2026-12-23
   alc-dog-training#54:
     summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-dog-training/issues/54
-    checked: 2026-10-29
+    waits: decision
+    detail: "The re-pin PR #55 is green (pin 0.42.2 and the refreshed schema mirror, 4 files, +5 -5); this repository is not on the relevance list, so its merge waits for the owner's word."
+    evidence: https://github.com/astrapi69/alc-dog-training/pull/55
+    checked: 2026-12-23
   alc-programming#58:
     summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-programming/issues/58
-    checked: 2026-10-29
+    waits: decision
+    detail: "The re-pin PR #59 is green (pin 0.42.2 and the refreshed schema mirror, 4 files, +5 -5); this repository is not on the relevance list, so its merge waits for the owner's word."
+    evidence: https://github.com/astrapi69/alc-programming/pull/59
+    checked: 2026-12-23
   alc-psychology#86:
     summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-psychology/issues/86
-    checked: 2026-10-29
+    waits: decision
+    detail: "The re-pin PR #87 is green (pin 0.42.2 and the refreshed schema mirror, 4 files, +5 -5); this repository is not on the relevance list, so its merge waits for the owner's word."
+    evidence: https://github.com/astrapi69/alc-psychology/pull/87
+    checked: 2026-12-23
   alc-technology#47:
     summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-technology/issues/47
-    checked: 2026-10-29
+    waits: decision
+    detail: "The re-pin PR #48 is green (pin 0.42.2 and the refreshed schema mirror, 4 files, +5 -5); this repository is not on the relevance list, so its merge waits for the owner's word."
+    evidence: https://github.com/astrapi69/alc-technology/pull/48
+    checked: 2026-12-23
   alc-traffic-knowledge#47:
     summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-traffic-knowledge/issues/47
-    checked: 2026-10-29
+    waits: decision
+    detail: "The re-pin PR #48 is green (pin 0.42.2 and the refreshed schema mirror, 4 files, +5 -5); this repository is not on the relevance list, so its merge waits for the owner's word."
+    evidence: https://github.com/astrapi69/alc-traffic-knowledge/pull/48
+    checked: 2026-12-23
   adaptive-learner-content-template#109:
     summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/109
-    checked: 2026-10-29
+    waits: decision
+    detail: "The re-pin PR #110 is green (pin 0.42.2 and the refreshed schema mirror, 4 files, +5 -5); this repository is not on the relevance list, so its merge waits for the owner's word."
+    evidence: https://github.com/astrapi69/adaptive-learner-content-template/pull/110
+    checked: 2026-12-23
   adaptive-learner-content-template#91:
     summary: "validate_content.py takes quality minimums and language rules from the engine"
     waits: issue
@@ -217,16 +217,16 @@ issues:
     checked: 2026-10-29
   adaptive-learner-content-template#64:
     summary: "mirror the corrected prose lines into the nine content repositories"
-    waits: nothing
-    detail: "Replace lines, not files; best together with each repository's re-pin."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/64
-    checked: 2026-10-29
+    waits: decision
+    detail: "Measured done on 2026-12-23: the prose gate blocks in all 11 repositories and no file outside schema/ holds an em-dash; no PR named the issue, so closing it is the owner's act."
+    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/64#issuecomment-7994896461
+    checked: 2026-12-23
   adaptive-learner-content#257:
     summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/adaptive-learner-content/issues/257
-    checked: 2026-10-29
+    waits: decision
+    detail: "The re-pin PR #260 is green (pin 0.42.2 and the refreshed schema mirror, 4 files, +5 -5); this repository is not on the relevance list, so its merge waits for the owner's word."
+    evidence: https://github.com/astrapi69/adaptive-learner-content/pull/260
+    checked: 2026-12-23
   adaptive-learner-content#222:
     summary: "author lint findings after the engine re-pin"
     waits: nothing
