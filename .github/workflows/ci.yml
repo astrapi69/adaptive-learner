@@ -429,6 +429,14 @@ jobs:
         with:
           bun-version: "1.4.2"
 
+      # #3780: the pinned Bun itself says whether it reads each lockfile
+      # (`bun pm hash`, no install, no network), not a table of formats.
+      # No `if:` on purpose: a PR that changes only e2e/bun.lock or
+      # e2e/package.json is read here too, in a required check, whatever
+      # the Dexie smoke's scope list says.
+      - name: The pinned Bun reads both lockfiles (#3780)
+        run: bash scripts/check_bun_reads_lockfiles.sh frontend e2e
+
       - name: Cache bun install
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
