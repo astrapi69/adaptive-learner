@@ -12,9 +12,10 @@ ejemplo una contribución a la comunidad (pull request) o
 "Compartir como repositorio", que suben la lección a GitHub, o una
 revisión con IA, que envía su contenido a tu proveedor de IA.
 
-Encontrarás Mis lecciones en la parte superior del **Navegador
-de conjuntos** (`/content`), por encima de los conjuntos
-descargados.
+Encontrarás **Mis lecciones** en la página **Importar** (`/import`),
+debajo de los botones para importar y crear lecciones. Algunas de tus
+lecciones aparecen además en el **Navegador de conjuntos**
+(`/content`), dentro del contenido descargado correspondiente.
 
 ---
 
@@ -147,11 +148,16 @@ fuertes y débiles y tus patrones de error frecuentes.
 
 ## Importar una lección
 
-Haz clic en **Importar lección**, elige un archivo de lección
-`.json` o un conjunto `.zip` y la aplicación lo valida y muestra
-una vista previa. Confirma para añadirlo a Mis lecciones. Si el
-archivo no es válido, verás un motivo específico en lugar de una
-importación rota.
+En la página **Importar**, haz clic en **Importar lección**, elige un
+archivo de lección `.json` o un conjunto `.zip` y la aplicación lo
+valida y muestra una vista previa. Confirma para añadirlo a Mis
+lecciones. Si el archivo no es válido, verás un motivo específico en
+lugar de una importación rota.
 
 Esto cierra el ciclo: un aprendiz exporta una lección, otro la
 importa y la reproduce - completamente sin conexión.
+
+Una lección escrita por una IA de chat se importa de la misma forma,
+como archivo `.json`. [Crear lecciones con una IA](../content-creation/ai-authoring.md)
+contiene el prompt para copiar y los pasos desde la respuesta de la
+IA hasta la lección importada.
