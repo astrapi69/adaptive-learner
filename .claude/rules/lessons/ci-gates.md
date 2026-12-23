@@ -114,6 +114,8 @@ A green PR merge proves only that the surface the PR-CI looks at is green. By th
 
 4. **No cadence at all** (#1771). The verified variant: the surface is not even nightly-covered. The bun migration (#1496) dropped `package-lock.json`; `frontend/Dockerfile` still ran `npm ci` and broke the entire self-hosted/desktop path for ~2 release cycles. No automated consumer existed - discovery was manual. Shipped (#1990): `docker-build-smoke.yml` - a build-only `docker compose -f docker-compose.prod.yml build`, on `release/**` + weekly (path-filtered on PRs until #4048), analogous to the dexie-smoke pattern (#552).
 
+5. **Composite-only: two suites chained in one container** (#4034). Only `make release-test` runs `test-dexie-smoke` and then `test-manual-automation` in one container. No pull request runs either suite (#4048); dispatched, scheduled and `release/**` runs give each its own job. Vite 8.4's process lock is per project, not per port, and refused the second preview start in both 2.18.0 rehearsals (#4032). A change to a tool both suites share at run time (preview server, port, lock or cache directory) gets, before the merge, a `release-prepare.yml` run on its branch, because no other run chains the suites: `gh workflow run release-prepare.yml --ref <branch> -f version=<version in backend/pyproject.toml on that branch>`.
+
 (Orthogonal, listed for contrast: #1653 `settings-data` baseline churn from live `recommended-repos.json` is the external-data class (#575), not this "spec-not-dragged-along" class.)
 
 ### The reviewer rule
