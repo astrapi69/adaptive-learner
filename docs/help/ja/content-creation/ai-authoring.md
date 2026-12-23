@@ -35,7 +35,7 @@ AI がリンクを開けない場合は、代わりに 3 つのファイルの�
 - Markdown の `body` を持つ理論ステップを少なくとも 1 つ、少なくとも 2 種類以上の演習を合計 5 つ以上含めてください。
 - `card_ids` の各項目は `cards` に存在するカードを指してください。
 - `free_text` は受け付ける答えを 2 つ以上、`matching` はペアを 3 組以上、`multiple_choice` は選択肢を 2 つ以上で正解をちょうど 1 つにしてください。
-- `stable_id` フィールドは追加しないでください。
+- `stable_id` フィールドと `$schema` キーは追加しないでください。
 - 実際の文字（ä、é、ñ、ß）で書き、ASCII の代用表記は使わないでください。
 - 語学レッスンでは、学習する言語と解説の言語を異なるものにしてください。
 - 確かな事実だけを書いてください。自信がない項目は省いてください。
@@ -44,12 +44,22 @@ AI がリンクを開けない場合は、代わりに 3 つのファイルの�
 ## 使う前に結果を確認する
 
 - レッスンを自分で読みます。AI は事実を作り上げたり、複数ある正解のうち 1 つしか受け付けなかったりすることがあります。内容の責任はあなたにあります。
-- [コンテンツテンプレート](https://github.com/astrapi69/adaptive-learner-content-template)をコピーし、ファイルをセットに入れて、`make validate`（構造とスキーマ）と `make lint`（エンジンのルールと品質の最低基準）を実行します。どちらもテンプレートの[はじめにガイド](https://github.com/astrapi69/adaptive-learner-content-template/blob/main/docs/GETTING-STARTED.md)で説明されています。 <!-- doc-ref-exempt: make targets of the content template repository, not of this repo -->
+- 形式はレッスンをインポートするときにアプリが確認します（下記参照）。レッスンをセットとして公開する前には、さらに[コンテンツテンプレート](https://github.com/astrapi69/adaptive-learner-content-template)をコピーし、ファイルをセットに入れて、`make validate`（構造とスキーマ）と `make lint`（エンジンのルールと品質の最低基準）を実行します。どちらもテンプレートの[はじめにガイド](https://github.com/astrapi69/adaptive-learner-content-template/blob/main/docs/GETTING-STARTED.md)で説明されています。 <!-- doc-ref-exempt: make targets of the content template repository, not of this repo -->
 - 任意で、2 つ目の AI にテンプレートの[レビュー用プロンプト](https://github.com/astrapi69/adaptive-learner-content-template/blob/main/docs/ai-review-prompt-template.md)でレッスンを確認させます。構造だけでなく内容と言い回しも確認します。
-- レッスンをアプリで使うには、自分のコンテンツリポジトリに置きます。[複数のコンテンツリポジトリ](../features/content-repos.md)を参照してください。
+
+## アプリでレッスンを使う
+
+1. AI の回答にあるコードブロックの中身を、前後の 3 つのバッククォートを除いてコピーし、名前が `.json` で終わるファイル（例: `lesson.json`）として保存します。
+2. アプリで**インポート**（`/import`）を開き、**レッスンをインポート**をクリックします。ファイルを選びます。
+3. アプリは何かを保存する前に、ファイルをレッスン形式に照らして確認します。ファイルが合っていれば、プレビューにタイトル、言語、演習の数が表示されます。**インポート**をクリックします。レッスンは同じページの**マイレッスン**に表示され、再生したりレッスンクリエイターで編集したりできます。
+
+ファイルが形式に合わない場合、アプリは**無効なファイル**と表示し、最初に見つかった問題を技術的な説明で示します。たとえば、欠けているフィールドや、レッスンにないカードを指している演習です。このメッセージをチャットに貼り付け、AI にファイルの修正を頼んでください。修正したファイルをインポートすると、アプリは同じタイトルのレッスンがすでにあることに気づき、**上書き**するか**コピーとしてインポート**するかを尋ねます。
+
+1 つの `.json` ファイルには 1 つのレッスンが入ります。**マイレッスン**では、自分の複数のレッスンを 1 つのセットにまとめられます。[マイレッスン](../user-guide/my-lessons.md)を参照してください。ダウンロード用のセットとして他の人にレッスンを提供するには、自分のコンテンツリポジトリに置きます。[複数のコンテンツリポジトリ](../features/content-repos.md)を参照してください。
 
 ## 関連ページ
 
+- [マイレッスン](../user-guide/my-lessons.md) - 自分のレッスンのインポート、再生、編集、まとめ
 - [レッスンを作成する - 概要](overview.md)
 - [レッスンコンテンツを作成する（開発者向け）](../developer/authoring-content.md) - スキーマの詳細、アセット、コード／数式カード
 - [複数のコンテンツリポジトリ](../features/content-repos.md) - 自分のリポジトリを接続する

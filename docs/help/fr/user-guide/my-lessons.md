@@ -1,8 +1,11 @@
 # Mes leçons
 
-La section **Mes leçons** à `/content` affiche les leçons que vous avez
-créées vous-même - soit générées à partir d'une analyse de chat, soit
-importées manuellement.
+La section **Mes leçons**, sur la page **Importer** (`/import`) sous les
+boutons d'import et de création de leçons, affiche les leçons que vous
+avez créées vous-même - soit générées à partir d'une analyse de chat,
+soit importées manuellement. Certaines de vos leçons apparaissent aussi
+dans le **navigateur de sets** (`/content`), dans le contenu téléchargé
+correspondant.
 
 ---
 
@@ -46,11 +49,16 @@ Dans la section **Mes leçons**, chaque leçon possède des actions :
 
 ## Importer une leçon
 
-Cliquez sur **Importer une leçon** dans la section Mes leçons :
+Cliquez sur **Importer une leçon** sur la page **Importer** :
 
 1. Sélectionnez un fichier `.json` ou `.zip`
 2. Le système valide le schéma avant d'enregistrer
 3. La leçon apparaît dans Mes leçons et peut être lue immédiatement
+
+Une leçon écrite par une IA de chat s'importe de la même façon, sous
+forme de fichier `.json`. [Créer des leçons avec une IA](../content-creation/ai-authoring.md)
+contient le prompt à copier et les étapes de la réponse de l'IA jusqu'à
+la leçon importée.
 
 ---
 

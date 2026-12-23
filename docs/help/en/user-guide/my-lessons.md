@@ -10,8 +10,10 @@ community contribution (pull request) or "Share as repository", which
 upload the lesson to GitHub, or an AI check, which sends its content
 to your AI provider.
 
-You'll find My Lessons at the top of the **Set Browser** (`/content`),
-above the downloaded sets.
+You'll find **My Lessons** on the **Import** page (`/import`), below
+the buttons for importing and creating lessons. Some of your lessons
+also show up in the **Set Browser** (`/content`), inside the matching
+downloaded content.
 
 ---
 
@@ -143,10 +145,15 @@ chat, your strengths and weaknesses and your frequent error patterns.
 
 ## Import a lesson
 
-Click **Import Lesson**, choose a `.json` lesson or a `.zip` set, and
-the app validates it and shows a preview. Confirm to add it to My
-Lessons. If the file is invalid you'll see a specific reason rather
-than a broken import.
+On the **Import** page, click **Import Lesson**, choose a `.json`
+lesson or a `.zip` set, and the app validates it and shows a preview.
+Confirm to add it to My Lessons. If the file is invalid you'll see a
+specific reason rather than a broken import.
 
 This closes the loop: one learner exports a lesson, another imports
 and plays it - completely offline.
+
+A lesson written by a chat AI is imported the same way, as a `.json`
+file. [Create lessons with an AI](../content-creation/ai-authoring.md)
+has the prompt to copy and the steps from the AI's answer to the
+imported lesson.

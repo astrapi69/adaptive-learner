@@ -11,8 +11,10 @@ Beispiel einen Beitrag zur Community (Pull Request) oder
 „Als Repository teilen", die die Lektion zu GitHub hochladen, oder
 eine KI-Prüfung, die ihren Inhalt an deinen KI-Anbieter schickt.
 
-Du findest „Meine Lektionen" oben im **Set-Browser** (`/content`),
-über den heruntergeladenen Sets.
+Du findest **Meine Lektionen** auf der Seite **Import** (`/import`),
+unter den Knöpfen zum Importieren und Erstellen von Lektionen. Manche
+deiner Lektionen erscheinen außerdem im **Set-Browser** (`/content`),
+innerhalb der passenden heruntergeladenen Inhalte.
 
 ---
 
@@ -157,11 +159,16 @@ Schwächen und deine häufigen Fehlermuster.
 
 ## Eine Lektion importieren
 
-Klicke auf **Lektion importieren**, wähle eine `.json`-Lektion oder
-ein `.zip`-Set, und die App validiert sie und zeigt eine Vorschau.
-Bestätige, um sie zu „Meine Lektionen" hinzuzufügen. Ist die Datei
-ungültig, siehst du einen konkreten Grund statt eines kaputten
-Imports.
+Klicke auf der Seite **Import** auf **Lektion importieren**, wähle
+eine `.json`-Lektion oder ein `.zip`-Set, und die App validiert sie
+und zeigt eine Vorschau. Bestätige, um sie zu „Meine Lektionen"
+hinzuzufügen. Ist die Datei ungültig, siehst du einen konkreten Grund
+statt eines kaputten Imports.
 
 So schließt sich der Kreis: Eine lernende Person exportiert eine
 Lektion, eine andere importiert und spielt sie - vollständig offline.
+
+Eine Lektion, die eine Chat-KI geschrieben hat, importierst du genauso,
+als `.json`-Datei. [Lektionen mit einer KI erstellen](../content-creation/ai-authoring.md)
+enthält den Prompt zum Kopieren und die Schritte von der Antwort der
+KI bis zur importierten Lektion.
