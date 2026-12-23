@@ -9,6 +9,7 @@
 
 import "@testing-library/jest-dom/vitest";
 import {act, fireEvent, render, screen} from "@testing-library/react";
+import type {ReactNode} from "react";
 import {afterEach, beforeEach, describe, expect, it, vi} from "vitest";
 
 /** Every storage method the subtree calls, as ``namespace.method``. */
@@ -39,6 +40,17 @@ vi.mock("../../../storage", () => ({
 vi.mock("../../../lib/hints/hintPref", () => ({
     readHintsEnabled: () => true,
     readHintXpCost: () => 5,
+}));
+
+// The real provider loads its catalog through storage, which the recording
+// mock above answers with ``undefined``; the fallback texts suffice here.
+vi.mock("../../../hooks/ui/useI18n", () => ({
+    useI18n: () => ({
+        t: (key: string, fallback?: string) => fallback ?? key,
+        lang: "en",
+        setLang: () => {},
+    }),
+    I18nProvider: ({children}: {children: ReactNode}) => children,
 }));
 
 import ExercisePreview, {PREVIEW_DELAY_MS, previewContextOf} from "./ExercisePreview";

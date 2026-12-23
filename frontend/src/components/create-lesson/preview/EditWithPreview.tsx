@@ -20,6 +20,11 @@ import {useI18n} from "../../../hooks/ui/useI18n";
 
 type View = "editor" | "preview";
 
+/** A pane's classes: hidden below ``lg`` unless it is the chosen one. */
+function paneClass(chosen: boolean): string {
+    return chosen ? "min-w-0" : "min-w-0 max-lg:hidden";
+}
+
 export interface EditWithPreviewProps {
     editor: ReactNode;
     preview: ReactNode;
@@ -30,6 +35,8 @@ export interface EditWithPreviewProps {
 export default function EditWithPreview({editor, preview, idPrefix}: EditWithPreviewProps) {
     const {t} = useI18n();
     const [view, setView] = useState<View>("editor");
+    const editorPaneClass = paneClass(view === "editor");
+    const previewPaneClass = paneClass(view === "preview");
 
     const switchButton = (target: View, label: string) => (
         <Button
@@ -56,16 +63,10 @@ export default function EditWithPreview({editor, preview, idPrefix}: EditWithPre
                 {switchButton("preview", t("create_lesson.preview.title", "Preview"))}
             </div>
             <div className="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:items-start">
-                <div
-                    className={view === "editor" ? "min-w-0" : "min-w-0 max-lg:hidden"}
-                    data-testid={`${idPrefix}-pane-editor`}
-                >
+                <div className={editorPaneClass} data-testid={`${idPrefix}-pane-editor`}>
                     {editor}
                 </div>
-                <div
-                    className={view === "preview" ? "min-w-0" : "min-w-0 max-lg:hidden"}
-                    data-testid={`${idPrefix}-pane-preview`}
-                >
+                <div className={previewPaneClass} data-testid={`${idPrefix}-pane-preview`}>
                     {preview}
                 </div>
             </div>
