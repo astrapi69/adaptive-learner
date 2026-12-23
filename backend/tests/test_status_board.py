@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import sys
 import urllib.error
+from dataclasses import replace
 from datetime import UTC, date, datetime
 from pathlib import Path
 
@@ -806,7 +807,7 @@ def test_check_flags_an_unlisted_ecosystem_repository():
 def _without_level(snap: Snapshot, key: str) -> Snapshot:
     """Return ``snap`` with the ``P`` label of ``key`` removed, other labels kept."""
     issues = [
-        Issue(**{**i.__dict__, "labels": tuple(lbl for lbl in i.labels if lbl not in LEVELS)})
+        replace(i, labels=tuple(lbl for lbl in i.labels if lbl not in LEVELS))
         if issue_key(i.repo, i.number) == key
         else i
         for i in snap.issues.values()

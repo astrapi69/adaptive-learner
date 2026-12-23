@@ -3,7 +3,7 @@
 # STATUS.md and BOARD.md cover every open issue of the repositories in
 # status/repos.yaml. `make status-check` fails when they, or the
 # classification in status/waits.yaml, no longer match GitHub: an open
-# issue without an entry, an entry for a closed issue, an issue that moved
+# issue without an entry or without a P0..P5 label, an entry for a closed issue, an issue that moved
 # after its entry was checked, a blocked_by on a closed or unknown issue, a
 # file older than the newest issue movement or different from a fresh run,
 # an ecosystem repository that is not listed.
@@ -88,7 +88,7 @@ jobs:
           case "$BRANCH" in
             develop|main) echo "::error::render commits only to a working branch, not $BRANCH"; exit 1 ;;
           esac
-          python3 scripts/status_board.py render || echo "render refused, see the open issues without an entry"
+          python3 scripts/status_board.py render || echo "render refused, see the open issues without an entry or a level"
           if [ -s "$RUNNER_TEMP/unclassified.json" ] && [ "$(jq length "$RUNNER_TEMP/unclassified.json")" -gt 0 ]; then
             cp "$RUNNER_TEMP/unclassified.json" status/unclassified.json
           fi
@@ -119,7 +119,7 @@ jobs:
             {
               echo "\`make status-check\` found that STATUS.md, BOARD.md or status/waits.yaml no longer match GitHub (#3889)."
               echo
-              echo "Fix: check each finding, update \`status/waits.yaml\` where the classification changed, run \`make status\` and open a PR labelled \`status-board\`."
+              echo "Fix: check each finding, give an issue without a level its \`P0\`..\`P5\` label, update \`status/waits.yaml\` where the classification changed, run \`make status\` and open a PR labelled \`status-board\`."
               echo
               echo '```'
               cat "$RUNNER_TEMP/report.txt"
