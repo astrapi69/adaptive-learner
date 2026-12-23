@@ -24,6 +24,13 @@ sistema de ficheiros em funcionamento com backend, no IndexedDB no
 modo apenas browser), para que possas aprender offline após o
 primeiro download.
 
+Se uma fonte deixar de oferecer um conjunto que descarregaste, o
+conjunto fica no teu conteúdo com o teu progresso e podes continuar a
+aprender com ele; a app avisa-te uma vez. Só conta uma fonte que
+respondeu: enquanto uma fonte está offline ou inacessível, nada muda.
+Uma cópia de segurança guarda esse conjunto completo, porque já não
+pode ser descarregado.
+
 A biblioteca incluída abrange vários conjuntos de conteúdo em
 diferentes idiomas e domínios. Cada lançamento adiciona mais - vê o
 [repo de conjuntos](https://github.com/astrapi69/adaptive-learner-content)
