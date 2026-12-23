@@ -153,6 +153,7 @@
     "browserslist": "^4.28.8",
     "prosemirror-view": "^1.42.6",
     "prosemirror-model": "^1.25.12",
+    "prosemirror-transform": "^1.12.7",
     "source-map-js": "^1.2.2",
     "zod": "^4.6.6",
     "cross-spawn": "^7.1.2",

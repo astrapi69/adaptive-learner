@@ -27,7 +27,7 @@ ADAPTIVE_LEARNER_DEV_SECRET_FILE ?= .adaptive-learner/dev-secret.env
        test-one test-watch tdd-help \
        stryker stryker-quick \
        verify-theme verify-theme-baseline-update \
-       check-types check-types-backend check-types-frontend check-file-sizes check-css-size css-identity-ref css-identity-check check-dead-classnames check-testid-refs audit-legacy-conflicts check-complexity check-complexity-gate check-complexity-gate-update \
+       check-types check-types-backend check-types-frontend check-file-sizes check-duplicate-packages check-css-size css-identity-ref css-identity-check check-dead-classnames check-testid-refs audit-legacy-conflicts check-complexity check-complexity-gate check-complexity-gate-update \
        check-directory-size check-directory-size-gate \
        check-folder-size check-folder-size-update \
        check-blockers install-hooks status status-check \
@@ -506,6 +506,9 @@ install-hooks: ## Install scripts/git-hooks/* into .git/hooks and point git blam
 check-file-sizes: ## Cohesion watcher: warn >500, error >1000 lines (ratchet via .filesize-baseline)
 	bash scripts/check-file-sizes.sh
 
+check-duplicate-packages: ## No package in frontend/bun.lock installed twice beyond .duplicate-packages-baseline.json (#3776)
+	@python3 scripts/check_duplicate_packages.py
+
 check-css-size: ## CSS inflow-stop: global.css may only shrink (ratchet via .css-size-baseline, #1467)
 	bash scripts/check-css-size.sh
 
@@ -920,6 +923,7 @@ ci: ## Run every gate locally, in the CI order (#2083). BASE=<ref> for the diff-
 	@echo "== testid references"   && $(MAKE) --no-print-directory check-testid-refs
 	@echo "== docker context"      && $(MAKE) --no-print-directory verify-docker-context
 	@echo "== file sizes"          && $(MAKE) --no-print-directory check-file-sizes
+	@echo "== duplicate packages"  && $(MAKE) --no-print-directory check-duplicate-packages
 	@echo "== openapi snapshot"    && $(MAKE) --no-print-directory sync-openapi-check
 	@echo "== data model diagrams" && $(MAKE) --no-print-directory sync-data-model-check
 	@echo ""

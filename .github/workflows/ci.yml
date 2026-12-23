@@ -437,6 +437,14 @@ jobs:
       - name: The pinned Bun reads both lockfiles (#3780)
         run: bash scripts/check_bun_reads_lockfiles.sh frontend e2e
 
+      # #3776: a package in two versions broke the editor twice (#2227,
+      # #3704). The never-twice packages fail at a second version, every
+      # other duplicate is held by a baseline that only shrinks. Stdlib
+      # Python over the lock, before the install; no `if:` for the same
+      # reason as the step above.
+      - name: No package installed twice beyond the baseline (#3776)
+        run: python3 scripts/check_duplicate_packages.py
+
       - name: Cache bun install
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
