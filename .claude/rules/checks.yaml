@@ -192,6 +192,13 @@ checks:
     wired_in: make verify-docs; .github/workflows/ci.yml; backend/tests/test_verify_docs_privacy_promises.py
     probe: script_exists=backend/tests/test_verify_docs_privacy_promises.py | ci_step=.github/workflows/ci.yml::docs-verification::Verify documentation for drift::verify_docs.py
 
+  - id: privacy-statements
+    verifies: every sentence about data being sent, uploaded, transferred, stored or kept on the device, about a server, a third party, personal data or an IP address, in the catalogs, the help glossary, the help pages the learner reads (index, user-guide, legal, features, content-creation, install, concept) and the two READMEs, in each of the 11 catalog languages, is in scripts/privacy_statements.yaml, approved with its basis or unreviewed; a new statement fails with its place, an entry no text holds fails, the unreviewed list may not outgrow its ceiling, an empty surface or a missing allowlist fails, and the note names the statement and file counts; the developer, api and architecture help is out of scope, named in the script (#3830)
+    rule: none (owner decision 2026-12-23 in #3830 - an allowlist with a baseline over the learner-facing texts, after a phrasing list caught false promises only in words already seen)
+    status: active
+    wired_in: make verify-docs; .github/workflows/ci.yml; backend/tests/test_privacy_statements.py
+    probe: script_exists=backend/tests/test_privacy_statements.py | ci_step=.github/workflows/ci.yml::docs-verification::Verify documentation for drift::verify_docs.py
+
   - id: privacy-date
     verifies: every docs/help/<lang>/legal/privacy.md that differs from the merge base carries a readable date line, and when its text changed, a date no older than the change (the newest commit's author date, today for an uncommitted change); a body change under an unchanged date fails in all eight languages, a dated change, a same-day second edit and a date-only change pass, a file outside legal/ is ignored, and an unresolvable base exits 2 (cannot check) (#3823)
     rule: none (#3823 - a policy whose text changes while its date stays is a silent false statement)
