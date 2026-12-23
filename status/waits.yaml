@@ -59,12 +59,6 @@ issues:
     detail: "Built in learn-content-engine#288 (open): cloze_mode tiles, schema 1.21, rules E-CLOZE-TILES-DISJOINT and W-CLOZE-TILES-NO-DISTRACTORS; the author picks the form through cloze_mode."
     evidence: https://github.com/astrapi69/learn-content-engine/pull/288
     checked: 2026-12-15
-  adaptive-learner#3876:
-    summary: "data-model help gets an area map as overview"
-    waits: nothing
-    detail: "The solution and acceptance are stated in the issue."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3876
-    checked: 2026-10-29
   adaptive-learner#3875:
     summary: "ER diagrams need a zoom and pan viewer instead of horizontal scroll"
     waits: nothing
@@ -87,10 +81,10 @@ issues:
     blocked_by: [adaptive-learner#3853]
   adaptive-learner#3830:
     summary: "privacy-promises gate checks phrasings, not statements"
-    waits: nothing
-    detail: "Decided 2026-11-26: regular P3 work, the allowlist check is built in queue order."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3830#issuecomment-7200996680
-    checked: 2026-11-27
+    waits: decision
+    detail: "Who approves, and how much at once: about 1500 to 2000 transfer statements (inferred from 139 English help sentences and 70 English catalog lines); options baseline-then-batches, review-first, narrower scope."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3830#issuecomment-7990005567
+    checked: 2026-12-23
   adaptive-learner#3783:
     summary: "the visual suite has no phone"
     waits: decision
