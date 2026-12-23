@@ -45,6 +45,14 @@ TEXT: dict[str, dict[str, Any]] = {
         ],
         "areas_heading": "Areas",
         "areas_header": "| Area | Server tables | Browser stores |",
+        "map_intro": (
+            "The two maps show how the areas connect. An arrow points from an area whose entities "
+            "reference another area to that area; its number counts the relationships between the "
+            "two. A relationship inside one area appears only in that area's diagram. In the table "
+            "below each area links to its section."
+        ),
+        "acc_map_title": "Data model, area map: {database}",
+        "acc_map": "Areas: {areas}.",
         "server_heading": "Server database",
         "browser_heading": "Browser database",
         "pairs_header": "| Server table | Browser store |",
@@ -108,6 +116,15 @@ TEXT: dict[str, dict[str, Any]] = {
         ],
         "areas_heading": "Bereiche",
         "areas_header": "| Bereich | Server-Tabellen | Browser-Stores |",
+        "map_intro": (
+            "Die beiden Karten zeigen, wie die Bereiche zusammenhängen. Ein Pfeil zeigt von einem "
+            "Bereich, dessen Entitäten auf einen anderen Bereich verweisen, auf diesen Bereich; "
+            "seine Zahl zählt die Beziehungen zwischen beiden. Eine Beziehung innerhalb eines "
+            "Bereichs steht nur in dessen Diagramm. In der Tabelle darunter verlinkt jeder Bereich "
+            "auf seinen Abschnitt."
+        ),
+        "acc_map_title": "Datenmodell, Bereichskarte: {database}",
+        "acc_map": "Bereiche: {areas}.",
         "server_heading": "Server-Datenbank",
         "browser_heading": "Browser-Datenbank",
         "pairs_header": "| Server-Tabelle | Browser-Store |",
@@ -170,6 +187,14 @@ TEXT: dict[str, dict[str, Any]] = {
         ],
         "areas_heading": "Áreas",
         "areas_header": "| Área | Tablas del servidor | Almacenes del navegador |",
+        "map_intro": (
+            "Los dos mapas muestran cómo se conectan las áreas. Una flecha va de un área cuyas "
+            "entidades hacen referencia a otra área hacia esa área; su número cuenta las relaciones "
+            "entre ambas. Una relación dentro de un área aparece solo en el diagrama de esa área. "
+            "En la tabla de abajo, cada área enlaza con su sección."
+        ),
+        "acc_map_title": "Modelo de datos, mapa de áreas: {database}",
+        "acc_map": "Áreas: {areas}.",
         "server_heading": "Base de datos del servidor",
         "browser_heading": "Base de datos del navegador",
         "pairs_header": "| Tabla del servidor | Almacén del navegador |",
@@ -234,6 +259,15 @@ TEXT: dict[str, dict[str, Any]] = {
         ],
         "areas_heading": "Domaines",
         "areas_header": "| Domaine | Tables du serveur | Magasins du navigateur |",
+        "map_intro": (
+            "Les deux cartes montrent comment les domaines sont reliés. Une flèche va d'un domaine "
+            "dont les entités font référence à un autre domaine vers ce domaine ; son nombre compte "
+            "les relations entre les deux. Une relation à l'intérieur d'un domaine n'apparaît que "
+            "dans le diagramme de ce domaine. Dans le tableau ci-dessous, chaque domaine renvoie à "
+            "sa section."
+        ),
+        "acc_map_title": "Modèle de données, carte des domaines : {database}",
+        "acc_map": "Domaines : {areas}.",
         "server_heading": "Base du serveur",
         "browser_heading": "Base du navigateur",
         "pairs_header": "| Table du serveur | Magasin du navigateur |",
@@ -299,6 +333,15 @@ TEXT: dict[str, dict[str, Any]] = {
         ],
         "areas_heading": "Περιοχές",
         "areas_header": "| Περιοχή | Πίνακες διακομιστή | Stores προγράμματος περιήγησης |",
+        "map_intro": (
+            "Οι δύο χάρτες δείχνουν πώς συνδέονται οι περιοχές. Ένα βέλος δείχνει από μια περιοχή, "
+            "της οποίας οι οντότητες αναφέρονται σε άλλη περιοχή, προς εκείνη την περιοχή· ο "
+            "αριθμός του μετρά τις σχέσεις μεταξύ των δύο. Μια σχέση μέσα σε μία περιοχή εμφανίζεται "
+            "μόνο στο διάγραμμα εκείνης της περιοχής. Στον παρακάτω πίνακα κάθε περιοχή συνδέεται "
+            "με την ενότητά της."
+        ),
+        "acc_map_title": "Μοντέλο δεδομένων, χάρτης περιοχών: {database}",
+        "acc_map": "Περιοχές: {areas}.",
         "server_heading": "Βάση του διακομιστή",
         "browser_heading": "Βάση του προγράμματος περιήγησης",
         "pairs_header": "| Πίνακας διακομιστή | Store προγράμματος περιήγησης |",
@@ -362,6 +405,14 @@ TEXT: dict[str, dict[str, Any]] = {
         ],
         "areas_heading": "Áreas",
         "areas_header": "| Área | Tabelas do servidor | Stores do navegador |",
+        "map_intro": (
+            "Os dois mapas mostram como as áreas se conectam. Uma seta aponta de uma área cujas "
+            "entidades fazem referência a outra área para essa área; seu número conta as relações "
+            "entre as duas. Uma relação dentro de uma área aparece apenas no diagrama dessa área. "
+            "Na tabela abaixo, cada área leva à sua seção."
+        ),
+        "acc_map_title": "Modelo de dados, mapa de áreas: {database}",
+        "acc_map": "Áreas: {areas}.",
         "server_heading": "Banco do servidor",
         "browser_heading": "Banco do navegador",
         "pairs_header": "| Tabela do servidor | Store do navegador |",
@@ -424,6 +475,14 @@ TEXT: dict[str, dict[str, Any]] = {
         ],
         "areas_heading": "Bölümler",
         "areas_header": "| Bölüm | Sunucu tabloları | Tarayıcı store'ları |",
+        "map_intro": (
+            "İki harita bölümlerin nasıl bağlandığını gösterir. Bir ok, varlıkları başka bir "
+            "bölüme başvuran bir bölümden o bölüme doğru gider; üzerindeki sayı ikisi arasındaki "
+            "ilişkileri sayar. Bir bölümün içindeki ilişki yalnızca o bölümün diyagramında görünür. "
+            "Aşağıdaki tabloda her bölüm kendi kısmına bağlanır."
+        ),
+        "acc_map_title": "Veri modeli, bölüm haritası: {database}",
+        "acc_map": "Bölümler: {areas}.",
         "server_heading": "Sunucu veritabanı",
         "browser_heading": "Tarayıcı veritabanı",
         "pairs_header": "| Sunucu tablosu | Tarayıcı store'u |",
@@ -482,6 +541,14 @@ TEXT: dict[str, dict[str, Any]] = {
         ],
         "areas_heading": "領域",
         "areas_header": "| 領域 | サーバーのテーブル | ブラウザのストア |",
+        "map_intro": (
+            "2つのマップは領域どうしのつながりを示します。矢印は、エンティティが別の領域を参照している"
+            "領域から、参照先の領域へ向かいます。矢印の数字は2つの領域の間の関係の数です。"
+            "1つの領域内の関係は、その領域の図にのみ表示されます。下の表では、各領域がその節に"
+            "リンクしています。"
+        ),
+        "acc_map_title": "データモデル、領域マップ: {database}",
+        "acc_map": "領域: {areas}。",
         "server_heading": "サーバーデータベース",
         "browser_heading": "ブラウザデータベース",
         "pairs_header": "| サーバーのテーブル | ブラウザのストア |",

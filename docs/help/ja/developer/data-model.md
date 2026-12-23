@@ -17,18 +17,82 @@
 
 ## 領域
 
+2つのマップは領域どうしのつながりを示します。矢印は、エンティティが別の領域を参照している領域から、参照先の領域へ向かいます。矢印の数字は2つの領域の間の関係の数です。1つの領域内の関係は、その領域の図にのみ表示されます。下の表では、各領域がその節にリンクしています。
+
+### サーバーデータベース
+
+```mermaid
+flowchart TB
+    accTitle: データモデル、領域マップ: サーバーデータベース
+    accDescr: 領域: アカウントと設定, 学習プロジェクト, セッション, 進捗, コンテンツ, ゲーミフィケーション, インポート, AI。 関係: 学習プロジェクト → アカウントと設定 (3), セッション → 学習プロジェクト (1), セッション → インポート (1), 進捗 → アカウントと設定 (4), 進捗 → 学習プロジェクト (2), 進捗 → セッション (1), コンテンツ → アカウントと設定 (1), コンテンツ → インポート (1), ゲーミフィケーション → アカウントと設定 (5), インポート → アカウントと設定 (1), インポート → 学習プロジェクト (1), AI → アカウントと設定 (2), AI → 学習プロジェクト (2), AI → セッション (2), AI → インポート (1)。
+    area_account["アカウントと設定"]
+    area_projects["学習プロジェクト"]
+    area_sessions["セッション"]
+    area_progress["進捗"]
+    area_content["コンテンツ"]
+    area_gamification["ゲーミフィケーション"]
+    area_import["インポート"]
+    area_ai["AI"]
+    area_projects -->|3| area_account
+    area_sessions -->|1| area_projects
+    area_sessions -->|1| area_import
+    area_progress -->|4| area_account
+    area_progress -->|2| area_projects
+    area_progress -->|1| area_sessions
+    area_content -->|1| area_account
+    area_content -->|1| area_import
+    area_gamification -->|5| area_account
+    area_import -->|1| area_account
+    area_import -->|1| area_projects
+    area_ai -->|2| area_account
+    area_ai -->|2| area_projects
+    area_ai -->|2| area_sessions
+    area_ai -->|1| area_import
+```
+
+### ブラウザデータベース
+
+```mermaid
+flowchart TB
+    accTitle: データモデル、領域マップ: ブラウザデータベース
+    accDescr: 領域: アカウントと設定, 学習プロジェクト, セッション, 進捗, コンテンツ, ゲーミフィケーション, インポート, AI。 関係: 学習プロジェクト → アカウントと設定 (3), セッション → 学習プロジェクト (1), セッション → インポート (1), 進捗 → アカウントと設定 (4), 進捗 → 学習プロジェクト (2), 進捗 → セッション (2), コンテンツ → アカウントと設定 (1), コンテンツ → インポート (1), ゲーミフィケーション → アカウントと設定 (5), インポート → アカウントと設定 (1), インポート → 学習プロジェクト (1), AI → アカウントと設定 (2), AI → 学習プロジェクト (2), AI → セッション (2), AI → インポート (1)。
+    area_account["アカウントと設定"]
+    area_projects["学習プロジェクト"]
+    area_sessions["セッション"]
+    area_progress["進捗"]
+    area_content["コンテンツ"]
+    area_gamification["ゲーミフィケーション"]
+    area_import["インポート"]
+    area_ai["AI"]
+    area_projects -->|3| area_account
+    area_sessions -->|1| area_projects
+    area_sessions -->|1| area_import
+    area_progress -->|4| area_account
+    area_progress -->|2| area_projects
+    area_progress -->|2| area_sessions
+    area_content -->|1| area_account
+    area_content -->|1| area_import
+    area_gamification -->|5| area_account
+    area_import -->|1| area_account
+    area_import -->|1| area_projects
+    area_ai -->|2| area_account
+    area_ai -->|2| area_projects
+    area_ai -->|2| area_sessions
+    area_ai -->|1| area_import
+```
+
 | 領域 | サーバーのテーブル | ブラウザのストア |
 |---|---|---|
-| アカウントと設定 | 3 | 5 |
-| 学習プロジェクト | 6 | 6 |
-| セッション | 5 | 5 |
-| 進捗 | 6 | 6 |
-| コンテンツ | 3 | 5 |
-| ゲーミフィケーション | 6 | 6 |
-| インポート | 2 | 2 |
-| AI | 2 | 3 |
+| [アカウントと設定](#area-account) | 3 | 5 |
+| [学習プロジェクト](#area-projects) | 6 | 6 |
+| [セッション](#area-sessions) | 5 | 5 |
+| [進捗](#area-progress) | 6 | 6 |
+| [コンテンツ](#area-content) | 3 | 5 |
+| [ゲーミフィケーション](#area-gamification) | 6 | 6 |
+| [インポート](#area-import) | 2 | 2 |
+| [AI](#area-ai) | 2 | 3 |
 
-## アカウントと設定
+## アカウントと設定 {#area-account}
 
 ユーザー、APIキーを含むその設定、動作するAPIキーのロールバック用キャッシュ。ブラウザではさらにプラグイン設定と端末ローカルのユーザーデータ。
 
@@ -178,7 +242,7 @@ erDiagram
 | - | `pluginSettings` |
 | - | `userData` |
 
-## 学習プロジェクト
+## 学習プロジェクト {#area-projects}
 
 評価から得た学習プロファイルを持つ学習プロジェクトと、プロジェクトを分類する分野とタグ。
 
@@ -355,7 +419,7 @@ erDiagram
 | `project_subjects` | `projectSubjects` |
 | `project_tags` | `projectTags` |
 
-## セッション
+## セッション {#area-sessions}
 
 メッセージ、評価、メモ、ステップ評価を持つ学習セッション。
 
@@ -507,7 +571,7 @@ erDiagram
 | `session_notes` | `sessionNotes` |
 | `step_evaluations` | `stepEvaluations` |
 
-## 進捗
+## 進捗 {#area-progress}
 
 プロジェクトの進捗コミットとメソッド切り替え、コンテンツセット内のレッスン進捗、間隔反復のための要素単位のエラー、セットの周回、音声録音。
 
@@ -754,7 +818,7 @@ erDiagram
 | `set_runs` | `setRuns` |
 | `speech_recordings` | `speechRecordings` |
 
-## コンテンツ
+## コンテンツ {#area-content}
 
 トピックとレッスンを持つカリキュラム。ブラウザではさらに、ダウンロードしたコンテンツセットとそのファイルのキャッシュ。
 
@@ -894,7 +958,7 @@ erDiagram
 | - | `contentSets` |
 | - | `contentSetFiles` |
 
-## ゲーミフィケーション
+## ゲーミフィケーション {#area-gamification}
 
 XPとXPでの購入、獲得したバッジを含むバッジカタログ、連続記録、デイリーミッション。
 
@@ -1061,7 +1125,7 @@ erDiagram
 | `user_streaks` | `userStreaks` |
 | `user_missions` | `userMissions` |
 
-## インポート
+## インポート {#area-import}
 
 インポートしたチャットの会話とそのメッセージ。
 
@@ -1160,7 +1224,7 @@ erDiagram
 | `imported_conversations` | `importedConversations` |
 | `imported_messages` | `importedMessages` |
 
-## AI
+## AI {#area-ai}
 
 AIが生成したAnkiカードの提案と学習問題。ブラウザではさらに、AIコンテンツチェックのキャッシュ済みレポート。
 

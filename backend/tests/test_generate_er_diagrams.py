@@ -13,9 +13,11 @@ missing source turns ``--check`` red instead of green.
 
 from __future__ import annotations
 
+import dataclasses
 import re
 import shutil
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -29,7 +31,7 @@ import data_model_dexie as dexie  # noqa: E402
 import data_model_mapping as mapping_rules  # noqa: E402
 import data_model_server as server_reader  # noqa: E402
 import generate_er_diagrams as erd  # noqa: E402
-from data_model_types import DataModel, MappingError, SchemaReadError  # noqa: E402
+from data_model_types import Database, DataModel, MappingError, SchemaReadError  # noqa: E402
 from verify_docs_locale_coverage import help_locales  # noqa: E402
 
 DB_TS = REPO / "frontend" / "src" / "storage" / "dexie" / "db.ts"
@@ -499,6 +501,99 @@ def test_every_table_and_store_is_drawn_with_its_attributes_once(real_model: Dat
             for name in re.findall(r"^\s*(\w+) \{$", diagram.code, re.M)
         ]
         assert sorted(owners) == sorted(database.entities), database.kind
+
+
+# --- the area map (#3876) ----------------------------------------------------
+
+MAP_NODE = re.compile(r'^\s*area_(\w+)\["([^"]+)"\]$', re.M)
+MAP_EDGE = re.compile(r"^\s*area_(\w+) -->\|(\d+)\| area_(\w+)$", re.M)
+
+
+def _crossings(model: DataModel, database: Database) -> dict[tuple[str, str], int]:
+    """What the map must draw: per pair of areas, the relationships between them."""
+    areas = model.areas_of(database.kind)
+    return dict(
+        Counter(
+            (areas[edge.child], areas[edge.parent])
+            for edge in database.edges
+            if areas[edge.child] != areas[edge.parent]
+        )
+    )
+
+
+def test_each_database_has_an_area_map_with_every_area_as_a_node(real_model: DataModel) -> None:
+    for database in (real_model.server, real_model.browser):
+        block = erd.area_map("en", real_model, database)
+        assert block.database == database.kind
+        nodes = dict(MAP_NODE.findall(block.code))
+        assert nodes == {area.key: area.title["en"] for area in real_model.mapping.areas}
+
+
+def test_the_area_map_draws_each_cross_area_pair_once_with_its_count(
+    real_model: DataModel,
+) -> None:
+    """An edge is a pair of areas, pointing from the referencing area to the
+    referenced one, labelled with the number of relationships between them.
+    A relationship inside one area is in that area's diagram, not on the map."""
+    for database in (real_model.server, real_model.browser):
+        expected = _crossings(real_model, database)
+        assert expected, f"{database.kind}: no relationship crosses an area"
+        drawn = MAP_EDGE.findall(erd.area_map("en", real_model, database).code)
+        assert len(drawn) == len(expected), database.kind
+        assert {(child, parent): int(count) for child, count, parent in drawn} == expected
+
+
+def test_an_area_map_without_crossings_keeps_every_area_and_says_so(
+    real_model: DataModel,
+) -> None:
+    lonely = dataclasses.replace(real_model.server, edges=())
+    code = erd.area_map("en", real_model, lonely).code
+    assert len(MAP_NODE.findall(code)) == len(real_model.mapping.areas)
+    assert MAP_EDGE.findall(code) == []
+    assert erd.TEXT["en"]["acc_no_relations"] in code
+
+
+def test_the_area_map_fits_the_column_instead_of_scrolling(real_model: DataModel) -> None:
+    """#3876 acceptance: the map renders within the content column. Unlike the
+    area diagrams it keeps Mermaid's default useMaxWidth, which caps the SVG at
+    the column width, so it can never scroll sideways."""
+    for lang in erd.TEXT:
+        for database in (real_model.server, real_model.browser):
+            code = erd.area_map(lang, real_model, database).code
+            assert code.startswith("flowchart TB\n"), (lang, database.kind)
+            assert "useMaxWidth" not in code, (lang, database.kind)
+
+
+def test_area_maps_carry_acc_title_and_acc_descr_in_every_locale(real_model: DataModel) -> None:
+    for lang in erd.TEXT:
+        for database in (real_model.server, real_model.browser):
+            code = erd.area_map(lang, real_model, database).code
+            assert re.search(r"^\s*accTitle: \S", code, re.M), (lang, database.kind)
+            assert re.search(r"^\s*accDescr: \S", code, re.M), (lang, database.kind)
+
+
+def test_area_maps_translate_the_labels_and_keep_the_edges(real_model: DataModel) -> None:
+    for database in (real_model.server, real_model.browser):
+        english = MAP_EDGE.findall(erd.area_map("en", real_model, database).code)
+        for lang in erd.TEXT:
+            code = erd.area_map(lang, real_model, database).code
+            assert MAP_EDGE.findall(code) == english, (lang, database.kind)
+            labels = dict(MAP_NODE.findall(code))
+            assert labels == {a.key: a.title[lang] for a in real_model.mapping.areas}, lang
+
+
+def test_the_page_shows_both_maps_and_links_each_area_to_its_section(
+    real_model: DataModel,
+) -> None:
+    for lang in erd.TEXT:
+        page = erd.render_page(lang, real_model)
+        for database in (real_model.server, real_model.browser):
+            block = erd.area_map(lang, real_model, database).code
+            assert f"```mermaid\n{block}\n```" in page, (lang, database.kind)
+        for area in real_model.mapping.areas:
+            title = area.title[lang]
+            assert f"## {title} {{#area-{area.key}}}\n" in page, (lang, area.key)
+            assert f"| [{title}](#area-{area.key}) |" in page, (lang, area.key)
 
 
 def test_committed_pages_match_the_sources(capsys: pytest.CaptureFixture[str]) -> None:

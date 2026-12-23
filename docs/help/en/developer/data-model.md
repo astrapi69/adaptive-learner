@@ -15,18 +15,82 @@ Server database: 33 tables, 45 foreign keys. Browser database: 38 stores, Dexie 
 
 ## Areas
 
+The two maps show how the areas connect. An arrow points from an area whose entities reference another area to that area; its number counts the relationships between the two. A relationship inside one area appears only in that area's diagram. In the table below each area links to its section.
+
+### Server database
+
+```mermaid
+flowchart TB
+    accTitle: Data model, area map: server database
+    accDescr: Areas: Account and settings, Learning projects, Sessions, Progress, Content, Gamification, Import, AI. Relationships: Learning projects → Account and settings (3), Sessions → Learning projects (1), Sessions → Import (1), Progress → Account and settings (4), Progress → Learning projects (2), Progress → Sessions (1), Content → Account and settings (1), Content → Import (1), Gamification → Account and settings (5), Import → Account and settings (1), Import → Learning projects (1), AI → Account and settings (2), AI → Learning projects (2), AI → Sessions (2), AI → Import (1).
+    area_account["Account and settings"]
+    area_projects["Learning projects"]
+    area_sessions["Sessions"]
+    area_progress["Progress"]
+    area_content["Content"]
+    area_gamification["Gamification"]
+    area_import["Import"]
+    area_ai["AI"]
+    area_projects -->|3| area_account
+    area_sessions -->|1| area_projects
+    area_sessions -->|1| area_import
+    area_progress -->|4| area_account
+    area_progress -->|2| area_projects
+    area_progress -->|1| area_sessions
+    area_content -->|1| area_account
+    area_content -->|1| area_import
+    area_gamification -->|5| area_account
+    area_import -->|1| area_account
+    area_import -->|1| area_projects
+    area_ai -->|2| area_account
+    area_ai -->|2| area_projects
+    area_ai -->|2| area_sessions
+    area_ai -->|1| area_import
+```
+
+### Browser database
+
+```mermaid
+flowchart TB
+    accTitle: Data model, area map: browser database
+    accDescr: Areas: Account and settings, Learning projects, Sessions, Progress, Content, Gamification, Import, AI. Relationships: Learning projects → Account and settings (3), Sessions → Learning projects (1), Sessions → Import (1), Progress → Account and settings (4), Progress → Learning projects (2), Progress → Sessions (2), Content → Account and settings (1), Content → Import (1), Gamification → Account and settings (5), Import → Account and settings (1), Import → Learning projects (1), AI → Account and settings (2), AI → Learning projects (2), AI → Sessions (2), AI → Import (1).
+    area_account["Account and settings"]
+    area_projects["Learning projects"]
+    area_sessions["Sessions"]
+    area_progress["Progress"]
+    area_content["Content"]
+    area_gamification["Gamification"]
+    area_import["Import"]
+    area_ai["AI"]
+    area_projects -->|3| area_account
+    area_sessions -->|1| area_projects
+    area_sessions -->|1| area_import
+    area_progress -->|4| area_account
+    area_progress -->|2| area_projects
+    area_progress -->|2| area_sessions
+    area_content -->|1| area_account
+    area_content -->|1| area_import
+    area_gamification -->|5| area_account
+    area_import -->|1| area_account
+    area_import -->|1| area_projects
+    area_ai -->|2| area_account
+    area_ai -->|2| area_projects
+    area_ai -->|2| area_sessions
+    area_ai -->|1| area_import
+```
+
 | Area | Server tables | Browser stores |
 |---|---|---|
-| Account and settings | 3 | 5 |
-| Learning projects | 6 | 6 |
-| Sessions | 5 | 5 |
-| Progress | 6 | 6 |
-| Content | 3 | 5 |
-| Gamification | 6 | 6 |
-| Import | 2 | 2 |
-| AI | 2 | 3 |
+| [Account and settings](#area-account) | 3 | 5 |
+| [Learning projects](#area-projects) | 6 | 6 |
+| [Sessions](#area-sessions) | 5 | 5 |
+| [Progress](#area-progress) | 6 | 6 |
+| [Content](#area-content) | 3 | 5 |
+| [Gamification](#area-gamification) | 6 | 6 |
+| [Import](#area-import) | 2 | 2 |
+| [AI](#area-ai) | 2 | 3 |
 
-## Account and settings
+## Account and settings {#area-account}
 
 The user, the user's settings with the API keys, and the rollback cache of working API keys; in the browser also the plugin settings and device-local user data.
 
@@ -176,7 +240,7 @@ erDiagram
 | - | `pluginSettings` |
 | - | `userData` |
 
-## Learning projects
+## Learning projects {#area-projects}
 
 A learning project with the learning profile from the assessment, and the subjects and tags that classify projects.
 
@@ -353,7 +417,7 @@ erDiagram
 | `project_subjects` | `projectSubjects` |
 | `project_tags` | `projectTags` |
 
-## Sessions
+## Sessions {#area-sessions}
 
 A learning session with its messages, ratings, notes and step evaluations.
 
@@ -505,7 +569,7 @@ erDiagram
 | `session_notes` | `sessionNotes` |
 | `step_evaluations` | `stepEvaluations` |
 
-## Progress
+## Progress {#area-progress}
 
 Progress commits and method switches of a project, lesson progress in content sets, element-level errors for spaced repetition, set runs and speech recordings.
 
@@ -752,7 +816,7 @@ erDiagram
 | `set_runs` | `setRuns` |
 | `speech_recordings` | `speechRecordings` |
 
-## Content
+## Content {#area-content}
 
 Curricula with their topics and lessons; in the browser also the cache of downloaded content sets and their files.
 
@@ -892,7 +956,7 @@ erDiagram
 | - | `contentSets` |
 | - | `contentSetFiles` |
 
-## Gamification
+## Gamification {#area-gamification}
 
 XP and XP purchases, the badge catalog with the earned badges, streaks and daily missions.
 
@@ -1059,7 +1123,7 @@ erDiagram
 | `user_streaks` | `userStreaks` |
 | `user_missions` | `userMissions` |
 
-## Import
+## Import {#area-import}
 
 Imported chat conversations and their messages.
 
@@ -1158,7 +1222,7 @@ erDiagram
 | `imported_conversations` | `importedConversations` |
 | `imported_messages` | `importedMessages` |
 
-## AI
+## AI {#area-ai}
 
 AI-generated Anki card suggestions and study questions; in the browser also the cached reports of the AI content check.
 

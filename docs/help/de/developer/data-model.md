@@ -15,18 +15,82 @@ Server-Datenbank: 33 Tabellen, 45 Fremdschlüssel. Browser-Datenbank: 38 Stores,
 
 ## Bereiche
 
+Die beiden Karten zeigen, wie die Bereiche zusammenhängen. Ein Pfeil zeigt von einem Bereich, dessen Entitäten auf einen anderen Bereich verweisen, auf diesen Bereich; seine Zahl zählt die Beziehungen zwischen beiden. Eine Beziehung innerhalb eines Bereichs steht nur in dessen Diagramm. In der Tabelle darunter verlinkt jeder Bereich auf seinen Abschnitt.
+
+### Server-Datenbank
+
+```mermaid
+flowchart TB
+    accTitle: Datenmodell, Bereichskarte: Server-Datenbank
+    accDescr: Bereiche: Konto und Einstellungen, Lernprojekte, Sitzungen, Fortschritt, Inhalte, Gamification, Import, KI. Beziehungen: Lernprojekte → Konto und Einstellungen (3), Sitzungen → Lernprojekte (1), Sitzungen → Import (1), Fortschritt → Konto und Einstellungen (4), Fortschritt → Lernprojekte (2), Fortschritt → Sitzungen (1), Inhalte → Konto und Einstellungen (1), Inhalte → Import (1), Gamification → Konto und Einstellungen (5), Import → Konto und Einstellungen (1), Import → Lernprojekte (1), KI → Konto und Einstellungen (2), KI → Lernprojekte (2), KI → Sitzungen (2), KI → Import (1).
+    area_account["Konto und Einstellungen"]
+    area_projects["Lernprojekte"]
+    area_sessions["Sitzungen"]
+    area_progress["Fortschritt"]
+    area_content["Inhalte"]
+    area_gamification["Gamification"]
+    area_import["Import"]
+    area_ai["KI"]
+    area_projects -->|3| area_account
+    area_sessions -->|1| area_projects
+    area_sessions -->|1| area_import
+    area_progress -->|4| area_account
+    area_progress -->|2| area_projects
+    area_progress -->|1| area_sessions
+    area_content -->|1| area_account
+    area_content -->|1| area_import
+    area_gamification -->|5| area_account
+    area_import -->|1| area_account
+    area_import -->|1| area_projects
+    area_ai -->|2| area_account
+    area_ai -->|2| area_projects
+    area_ai -->|2| area_sessions
+    area_ai -->|1| area_import
+```
+
+### Browser-Datenbank
+
+```mermaid
+flowchart TB
+    accTitle: Datenmodell, Bereichskarte: Browser-Datenbank
+    accDescr: Bereiche: Konto und Einstellungen, Lernprojekte, Sitzungen, Fortschritt, Inhalte, Gamification, Import, KI. Beziehungen: Lernprojekte → Konto und Einstellungen (3), Sitzungen → Lernprojekte (1), Sitzungen → Import (1), Fortschritt → Konto und Einstellungen (4), Fortschritt → Lernprojekte (2), Fortschritt → Sitzungen (2), Inhalte → Konto und Einstellungen (1), Inhalte → Import (1), Gamification → Konto und Einstellungen (5), Import → Konto und Einstellungen (1), Import → Lernprojekte (1), KI → Konto und Einstellungen (2), KI → Lernprojekte (2), KI → Sitzungen (2), KI → Import (1).
+    area_account["Konto und Einstellungen"]
+    area_projects["Lernprojekte"]
+    area_sessions["Sitzungen"]
+    area_progress["Fortschritt"]
+    area_content["Inhalte"]
+    area_gamification["Gamification"]
+    area_import["Import"]
+    area_ai["KI"]
+    area_projects -->|3| area_account
+    area_sessions -->|1| area_projects
+    area_sessions -->|1| area_import
+    area_progress -->|4| area_account
+    area_progress -->|2| area_projects
+    area_progress -->|2| area_sessions
+    area_content -->|1| area_account
+    area_content -->|1| area_import
+    area_gamification -->|5| area_account
+    area_import -->|1| area_account
+    area_import -->|1| area_projects
+    area_ai -->|2| area_account
+    area_ai -->|2| area_projects
+    area_ai -->|2| area_sessions
+    area_ai -->|1| area_import
+```
+
 | Bereich | Server-Tabellen | Browser-Stores |
 |---|---|---|
-| Konto und Einstellungen | 3 | 5 |
-| Lernprojekte | 6 | 6 |
-| Sitzungen | 5 | 5 |
-| Fortschritt | 6 | 6 |
-| Inhalte | 3 | 5 |
-| Gamification | 6 | 6 |
-| Import | 2 | 2 |
-| KI | 2 | 3 |
+| [Konto und Einstellungen](#area-account) | 3 | 5 |
+| [Lernprojekte](#area-projects) | 6 | 6 |
+| [Sitzungen](#area-sessions) | 5 | 5 |
+| [Fortschritt](#area-progress) | 6 | 6 |
+| [Inhalte](#area-content) | 3 | 5 |
+| [Gamification](#area-gamification) | 6 | 6 |
+| [Import](#area-import) | 2 | 2 |
+| [KI](#area-ai) | 2 | 3 |
 
-## Konto und Einstellungen
+## Konto und Einstellungen {#area-account}
 
 Der Benutzer, seine Einstellungen mit den API-Schlüsseln und der Rollback-Cache funktionierender API-Schlüssel; im Browser außerdem die Plugin-Einstellungen und gerätelokale Benutzerdaten.
 
@@ -176,7 +240,7 @@ erDiagram
 | - | `pluginSettings` |
 | - | `userData` |
 
-## Lernprojekte
+## Lernprojekte {#area-projects}
 
 Ein Lernprojekt mit dem Lernprofil aus dem Lerntyp-Test sowie die Fachgebiete und Tags, die Projekte einordnen.
 
@@ -353,7 +417,7 @@ erDiagram
 | `project_subjects` | `projectSubjects` |
 | `project_tags` | `projectTags` |
 
-## Sitzungen
+## Sitzungen {#area-sessions}
 
 Eine Lern-Sitzung mit ihren Nachrichten, Bewertungen, Notizen und Schritt-Auswertungen.
 
@@ -505,7 +569,7 @@ erDiagram
 | `session_notes` | `sessionNotes` |
 | `step_evaluations` | `stepEvaluations` |
 
-## Fortschritt
+## Fortschritt {#area-progress}
 
 Fortschritts-Commits und Methodenwechsel eines Projekts, Lektionsfortschritt in Content-Sets, Fehler auf Element-Ebene für die verteilte Wiederholung, Set-Durchgänge und Sprachaufnahmen.
 
@@ -752,7 +816,7 @@ erDiagram
 | `set_runs` | `setRuns` |
 | `speech_recordings` | `speechRecordings` |
 
-## Inhalte
+## Inhalte {#area-content}
 
 Curricula mit ihren Themen und Lektionen; im Browser außerdem der Cache heruntergeladener Content-Sets und ihrer Dateien.
 
@@ -892,7 +956,7 @@ erDiagram
 | - | `contentSets` |
 | - | `contentSetFiles` |
 
-## Gamification
+## Gamification {#area-gamification}
 
 XP und XP-Käufe, der Abzeichen-Katalog mit den verdienten Abzeichen, Serien und tägliche Missionen.
 
@@ -1059,7 +1123,7 @@ erDiagram
 | `user_streaks` | `userStreaks` |
 | `user_missions` | `userMissions` |
 
-## Import
+## Import {#area-import}
 
 Importierte Chat-Unterhaltungen und ihre Nachrichten.
 
@@ -1158,7 +1222,7 @@ erDiagram
 | `imported_conversations` | `importedConversations` |
 | `imported_messages` | `importedMessages` |
 
-## KI
+## KI {#area-ai}
 
 KI-generierte Anki-Kartenvorschläge und Lernfragen; im Browser außerdem die zwischengespeicherten Berichte der KI-Inhaltsprüfung.
 
