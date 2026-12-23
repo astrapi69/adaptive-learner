@@ -3539,6 +3539,12 @@ create_lesson:
       hotspot_correct_label: "Benar"
       hotspot_zone_remove: "Hapus zona"
       hotspot_zone_add: "Tambah zona"
+  preview:
+    title: "Pratinjau"
+    editor: "Editor"
+    switch_label: "Tampilkan editor atau pratinjau"
+    incomplete: "Pratinjau muncul setelah semua kolom latihan lengkap."
+    sandbox_note: "Coba latihannya di sini: tidak ada yang disimpan dan tidak memberi XP."
   review:
     heading: "Tinjau dan simpan"
     title: "Judul"

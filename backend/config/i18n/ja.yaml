@@ -3529,6 +3529,12 @@ create_lesson:
       hotspot_correct_label: "正解"
       hotspot_zone_remove: "ゾーンを削除"
       hotspot_zone_add: "ゾーンを追加"
+  preview:
+    title: "プレビュー"
+    editor: "エディター"
+    switch_label: "エディターまたはプレビューを表示"
+    incomplete: "演習の項目がすべて入力されると、プレビューが表示されます。"
+    sandbox_note: "ここで演習を試せます。何も保存されず、XP も獲得しません。"
   review:
     heading: "確認して保存"
     title: "タイトル"

@@ -3821,6 +3821,13 @@
         "hotspot_zone_add": "Add zone"
       }
     },
+    "preview": {
+      "title": "Preview",
+      "editor": "Editor",
+      "switch_label": "Show the editor or the preview",
+      "incomplete": "The preview appears once the exercise fields are complete.",
+      "sandbox_note": "Try the exercise here: nothing is saved, and it earns no XP."
+    },
     "review": {
       "heading": "Review and save",
       "title": "Title",

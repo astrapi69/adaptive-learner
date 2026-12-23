@@ -3531,6 +3531,12 @@ create_lesson:
       hotspot_correct_label: "Correct"
       hotspot_zone_remove: "Supprimer la zone"
       hotspot_zone_add: "Ajouter une zone"
+  preview:
+    title: "Aperçu"
+    editor: "Éditeur"
+    switch_label: "Afficher l'éditeur ou l'aperçu"
+    incomplete: "L'aperçu apparaît dès que les champs de l'exercice sont complets."
+    sandbox_note: "Essaie l'exercice ici : rien n'est enregistré et il ne rapporte pas d'XP."
   review:
     heading: "Vérifier et enregistrer"
     title: "Titre"

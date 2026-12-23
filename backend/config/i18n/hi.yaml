@@ -3522,6 +3522,12 @@ create_lesson:
       hotspot_correct_label: "सही"
       hotspot_zone_remove: "क्षेत्र हटाएं"
       hotspot_zone_add: "क्षेत्र जोड़ें"
+  preview:
+    title: "पूर्वावलोकन"
+    editor: "संपादक"
+    switch_label: "संपादक या पूर्वावलोकन दिखाएँ"
+    incomplete: "अभ्यास के सभी फ़ील्ड पूरे होते ही पूर्वावलोकन दिखाई देगा।"
+    sandbox_note: "यहाँ अभ्यास आज़माएँ: कुछ भी सहेजा नहीं जाता और कोई XP नहीं मिलता।"
   review:
     heading: समीक्षा करें और सहेजें
     title: शीर्षक

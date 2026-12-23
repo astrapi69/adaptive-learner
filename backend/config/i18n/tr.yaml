@@ -3529,6 +3529,12 @@ create_lesson:
       hotspot_correct_label: "Doğru"
       hotspot_zone_remove: "Bölgeyi kaldır"
       hotspot_zone_add: "Bölge ekle"
+  preview:
+    title: "Önizleme"
+    editor: "Düzenleyici"
+    switch_label: "Düzenleyiciyi veya önizlemeyi göster"
+    incomplete: "Alıştırmanın alanları tamamlanınca önizleme görünür."
+    sandbox_note: "Alıştırmayı burada dene: hiçbir şey kaydedilmez ve XP kazandırmaz."
   review:
     heading: "İncele ve kaydet"
     title: "Başlık"
