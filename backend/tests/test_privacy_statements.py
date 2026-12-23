@@ -299,6 +299,7 @@ def _repo(tmp_path: Path) -> Path:
     )
     _write(tmp_path / "README.md", "# App\n\nNo account, no server of ours.\n")
     found, _ = find_statements(tmp_path)
+    (tmp_path / ALLOWLIST_REL).parent.mkdir(parents=True, exist_ok=True)
     write_allowlist(tmp_path / ALLOWLIST_REL, {}, set(found))
     return tmp_path
 
