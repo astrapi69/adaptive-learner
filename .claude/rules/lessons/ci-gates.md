@@ -148,7 +148,7 @@ Pairs with "PR-CI vs nightly gates: different test surfaces" - the cadence-gap f
 
 ## The content fleet re-pins in the same round as the app
 
-Order and recipe are the engine's (its architecture doc, "Order: the application first, the content fleet in the same round"). For whoever re-pins the app:
+The binding version is the engine's: [learn-content-engine, architecture doc, "Order: the application first, the content fleet in the same round"](https://github.com/astrapi69/learn-content-engine/blob/main/docs/architecture.md#order-the-application-first-the-content-fleet-in-the-same-round). The first bullet below repeats it for whoever re-pins the app; where the two differ, the engine doc applies and the bullet is corrected to it. The second and third bullets and the precedent are this repository's additions.
 
 - The app's re-pin PR names the fleet re-pin as its follow-up: every content repository that runs `engine-currency.yml`, each measured with the new release over its content first, then the pin and the mirror in one commit per repository.
 - The nightly `engine-currency` issues are the check, not the list: they open on the first scheduled run after a release, so they may not exist yet when the app's PR is written.
