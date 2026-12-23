@@ -58,3 +58,46 @@ export async function openRendered(page: Page, path: string): Promise<PageBlocks
     await expect(page.locator(".diagram-viewer--active")).toHaveCount(blocks.viewers);
     return blocks;
 }
+
+/**
+ * What diagram-viewer.js assumes about mkdocs-material's rendered Mermaid
+ * output, checked on the page that is open; one finding per broken
+ * assumption, none when all hold.
+ *
+ * The viewer moves Material's ``div.mermaid`` host into a stage and scales
+ * the stage. It cannot see the SVG, which Material draws into a closed
+ * shadow root of that host (measured with mkdocs-material 9.8.2). Should a
+ * Material release render differently, the viewer may stop moving anything
+ * while the page still shows a plain diagram, so each assumption is named
+ * here: no ``pre.mermaid`` left, every viewer block mounted, its stage
+ * holding exactly the one host, the host's shadow root closed and without
+ * light-DOM children yet drawing a box, and panzoom's transform on the
+ * stage. Runs in the page, so it takes no arguments from the test.
+ */
+export function materialStructureFindings(): string[] {
+    const findings: string[] = [];
+    const blocks = Array.from(document.querySelectorAll(".diagram-viewer"));
+    if (blocks.length === 0) findings.push("no .diagram-viewer block on the page");
+    if (document.querySelector("pre.mermaid")) findings.push("a pre.mermaid is still in the page");
+    blocks.forEach((block, index) => {
+        const label = `viewer ${index + 1}`;
+        const stage = block.querySelector<HTMLElement>(".diagram-viewer__stage");
+        if (!stage) {
+            findings.push(`${label}: no stage, the viewer did not mount`);
+            return;
+        }
+        const children = Array.from(stage.children);
+        const host = children[0];
+        if (children.length !== 1 || !(host instanceof HTMLDivElement) || !host.classList.contains("mermaid")) {
+            const found = children.map((child) => `${child.tagName.toLowerCase()}.${child.className}`).join(", ");
+            findings.push(`${label}: the stage holds ${found || "nothing"}, not one div.mermaid host`);
+            return;
+        }
+        if (host.shadowRoot !== null) findings.push(`${label}: the host's shadow root is open`);
+        if (host.children.length > 0) findings.push(`${label}: the host has light-DOM children`);
+        const box = host.getBoundingClientRect();
+        if (box.width === 0 || box.height === 0) findings.push(`${label}: the host draws no box`);
+        if (!/scale\(/.test(stage.style.transform)) findings.push(`${label}: the stage carries no panzoom transform`);
+    });
+    return findings;
+}
