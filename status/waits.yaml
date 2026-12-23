@@ -97,12 +97,6 @@ issues:
     detail: "#4013 gave three surfaces their touch images; whether the assessment swipe hint and a Mac profile get images, and the rest moves to the device checklist, is the owner's call."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3783#issuecomment-7239142200
     checked: 2026-12-23
-  adaptive-learner#3777:
-    summary: "two Radix lines in the frontend lock"
-    waits: nothing
-    detail: "Fixed by #4153: frontend/bun.lock had 25 duplicate Radix packages before it and 0 after (measured on 6f6ee5f47, 2026-12-23); the status PR that records this closes the issue."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3777#issuecomment-7986547285
-    checked: 2026-12-23
   adaptive-learner#3776:
     summary: "no gate reports a package installed twice"
     waits: nothing
