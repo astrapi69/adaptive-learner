@@ -2507,7 +2507,7 @@ lesson:
     exam_single_sitting: "Başlanmış bir sınava devam edilemez: Sınav yalnızca tek seferde yapıldığında geçerlidir, bu yüzden ders baştan başlar."
     mode_conflict: "Bu tur başka bir modda başlatıldı. Sınav ve alıştırma cevapları karıştırılamaz, bu yüzden ders baştan başlar."
     heading: "Ders devam ettirilsin mi?"
-    body: '"{title}" dersini duraklatttınız. Kaldığınız yerden devam etmek veya baştan başlamak ister misiniz?'
+    body: '"{title}" dersini duraklattınız. Kaldığınız yerden devam etmek veya baştan başlamak ister misiniz?'
     action_resume: "Devam et"
     action_restart: "Baştan başla"
     restart_confirm_title: "Baştan başlansın mı?"
@@ -2525,6 +2525,9 @@ content:
     carried_over: 'İlerleme korundu.'
     carry_over_failed: 'Güncelleme uygulandı, ancak ilerleme korunamadı.'
     retired_archived: '{count} alıştırma yazar tarafından emekliye ayrıldı; ilgili ilerleme arşivlendi.'
+  retired_sets:
+    notice: '{count} setiniz artık kaynağı tarafından sunulmuyor. Setler içeriğinizde kalır ve onlarla öğrenmeye devam edebilirsiniz.'
+    notice_one: '"{title}" artık kaynağı tarafından sunulmuyor. Set içeriğinizde kalır ve onunla öğrenmeye devam edebilirsiniz.'
   recovery:
     title: 'Düzeltilen dersler için tekrar ilerlemesini geri yükle'
     message: 'Bazı Japonca, Korece ve Çince (A1) derslerini düzelttik. Değişen ögeler için oluşturduğunuz tekrar kartları artık eşleşmiyor ve bu yüzden planlanmıyor. Bunları düzeltilmiş derslerle yeniden bağlayabilir ya da bir seti baştan başlatabilirsiniz. Yalnızca bu setler etkilenir; diğer setleriniz olduğu gibi kalır.'
