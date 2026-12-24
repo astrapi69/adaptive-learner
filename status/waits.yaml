@@ -16,12 +16,6 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
-  adaptive-learner#4145:
-    summary: "backup format: carry only content that cannot be re-downloaded"
-    waits: nothing
-    detail: "Decided on 2026-12-23: the restore fetches what it can and names the rest once, a full backup is an export option off by default, and own, retired and unanswered sets always go in full, which overrides that option; the format change is the next build."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4145#issuecomment-7997815840
-    checked: 2026-12-23
   adaptive-learner#4141:
     summary: "lesson creator: a live preview of the edited exercise beside the editor"
     waits: decision
@@ -176,9 +170,9 @@ issues:
   alc-books#57:
     summary: "a pull request can change a set's lessons and leave its version where it is"
     waits: nothing
-    detail: "A handover of 2026-12-23 to the session that owns alc-books: a pull request check that a set whose lessons changed also raises its version, since installed copies update only on a new version."
-    evidence: https://github.com/astrapi69/alc-books/issues/57
-    checked: 2026-12-23
+    detail: "A handover of 2026-12-23 to the session that owns alc-books: a pull request check that a set whose lessons changed also raises its version, since installed copies update only on a new version. On 2026-12-24 the owner set the direction: the gate goes into the content template, so it holds in all eleven content repositories, and the issue points to the same mechanism in adaptive-learner#3932."
+    evidence: https://github.com/astrapi69/alc-books/issues/57#issuecomment-8026575815
+    checked: 2026-12-24
   alc-books#50:
     summary: "copies differ from their owners"
     waits: nothing
