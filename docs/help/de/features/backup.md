@@ -106,6 +106,13 @@ bist. Ein Verweis bringt die aktuelle Version des Sets, nicht die
 gesicherte, und dein Lernstand geht mit wie nach einer Aktualisierung
 des Sets.
 
+Ändert die aktuelle Version eines Sets Übungen, in denen du Fortschritt
+hast, wird es nicht heruntergeladen: Lade es unter „Meine Inhalte“
+herunter; dort zeigt die App, was sich ändern würde, und bietet an, zu
+übernehmen, was noch passt. Ein Set, dessen Quelle auf diesem Gerät
+nicht verbunden ist, nennt der Hinweis mit seiner Quelle; verbinde die
+Quelle unter **Einstellungen > Daten > Inhalts-Repositories**.
+
 Ist dieselbe Lektion auf diesem Gerät und im Backup, werden beide
 zusammengeführt: Eine abgeschlossene Lektion bleibt abgeschlossen,
 außer sie wurde nach diesem Abschluss neu gestartet. Von zwei

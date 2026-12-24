@@ -105,6 +105,13 @@ online. Uma referência traz a versão atual do conjunto, não a que foi
 guardada, e o teu progresso mantém-se como após uma atualização do
 conjunto.
 
+Se a versão atual de um conjunto alterar exercícios em que tens
+progresso, ele não é descarregado: descarrega-o em Meu conteúdo, onde a
+aplicação mostra o que mudaria e oferece manter o que ainda corresponde.
+Um conjunto cuja fonte não está ligada neste dispositivo é indicado com
+a sua fonte; liga a fonte em **Configurações > Dados > Repositórios de
+conteúdo**.
+
 Se a mesma lição estiver neste dispositivo e na cópia, as duas são
 combinadas: uma lição concluída continua concluída, a menos que
 tenha sido recomeçada depois dessa conclusão. De duas lições em
