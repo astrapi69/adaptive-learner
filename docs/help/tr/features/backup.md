@@ -14,7 +14,20 @@ Veri** altında bulursun.
 Bir yedek, **eksiksiz bir snapshot'tır**: tüm veri tabloları
 (öğrenme projeleri, oturumlar, ders ilerlemesi, öğe düzeyinde
 hatalar, XP/Streak/Badge ile gamification, görevler, Anki kartları,
-notlar ve daha fazlası) **artı indirdiğin İçerik Setlerin**.
+notlar ve daha fazlası) **artı kendi ve indirdiğin içerik setlerin**.
+
+### İndirilen setler: eksiksiz veya referans olarak
+
+Kendi setlerin yedeğe her zaman eksiksiz girer. İndirdiğin bir set,
+kaynağı yedek alınırken yanıt veriyor ve seti hâlâ sunuyorsa **referans**
+olarak (kaynağı, adı ve sürümü) girer; yedek geri yüklenirken set yeniden
+indirilir. İndirilen diğer her set eksiksiz girer: kaynağının artık
+sunmadığı set ve kaynağı yanıt vermeyen set, örneğin çevrimdışı olduğun
+için. Dosya küçük kalır ve yeniden indirilemeyecek hiçbir şey eksik olmaz.
+
+İndirilen tüm setleri yedeğe eksiksiz koymak istersen, örneğin internet
+bağlantısı olmayan bir cihaza geçmeden önce, yedeği oluşturmadan önce
+**İndirilen içeriği dahil et** seçeneğini aç.
 
 **Bunlar da dahil:** bağlı içerik repository'leri, kullanılan
 davetler ve Learning Repository'nin açık olup olmadığı.
@@ -51,8 +64,11 @@ görmen için bölüm başına veri kümesi sayılarıyla bir **"Yedeğin
 ## Yedek oluşturma
 
 1. **Ayarlar > Veri**'yi aç.
-2. **Yedek oluştur**'a bas.
-3. Yalnızca tarayıcı modunda, File System Access API üzerinden
+2. Yedeğin indirilen tüm setleri eksiksiz taşıması gerekiyorsa
+   **İndirilen içeriği dahil et** seçeneğini aç (varsayılan olarak
+   kapalıdır, yukarıya bak).
+3. **Yedek oluştur**'a bas.
+4. Yalnızca tarayıcı modunda, File System Access API üzerinden
    doğrudan bir kayıt konumu seçebilirsin ("Diske kaydet"); tarayıcı
    bunu desteklemiyorsa uygulama dosyayı bunun yerine indirir.
 
@@ -74,6 +90,13 @@ tutar.
 **kalıcı bir hata uyarısı** (Toast) görünür - böylece hiçbir hatayı
 gözden kaçırmazsın. Geliştirici modunda (Ayarlar > Tanılama ve destek), mesaj bir
 GitHub Issue için teknik ayrıntıları içerir.
+
+Yedek, indirilen setleri referans olarak içeriyorsa geri yükleme önce
+biter, ardından uygulama cihaz çevrimiçi olduğu sürece bu setleri
+indirir. Bu cihazda zaten olan bir set yeniden indirilmez. Bir uyarı,
+indirilemeyen setleri belirtir; çevrimiçi olduğunda bunları sonra indir.
+Bir referans setin güncel sürümünü getirir, yedeklenen sürümü değil;
+ilerlemen, setin bir güncellemesinden sonraki gibi korunur.
 
 Aynı ders hem bu cihazda hem yedekte varsa ikisi birleştirilir:
 Tamamlanmış bir ders, bu tamamlamadan sonra yeniden
@@ -100,7 +123,8 @@ Sıfırlama şunlara dokunmaz: yapay zeka anahtarların, bu cihazdaki diğer
 kataloğu).
 
 Setleri bir cihazdaki tüm profiller paylaşır; bu yüzden sıfırlama onları
-her profil için değiştirir.
+her profil için değiştirir. Yedeğin işaret ettiği indirilmiş bir set,
+cihazda zaten varsa silinmez; böylece yeniden indirilmesi gerekmez.
 
 Sıfırlama ya tamamen yapılır ya da hiç yapılmaz. Yedek tümüyle
 uygulanamıyorsa hiçbir şey değiştirilmez ve uygulama bunu söyler.
@@ -118,7 +142,7 @@ oturum açtığı profil ile cihazın kendi tanılama günlüğü ve tanılama a
 Yedek, dosyadan okunabilsin diye tanılama günlüğünü de taşır, ancak geri
 yükleme, geri yükleyen cihazın günlüğüne dokunmaz. **Ayarlar → Veri → Veri
 dışa aktarımı** altındaki tek tıkla tam yedek, **Yedek oluştur** altındaki
-yedekle aynı içeriği taşır.
+yedekle, **İndirilen içeriği dahil et** kapalıyken, aynı içeriği taşır.
 
 ---
 
@@ -152,10 +176,12 @@ değişikliğinden sonra öğrenme akışına hemen geri dönersin.
 Yedekleme ve geri yükleme **her iki** depolama modunda da çalışır -
 sunucu (API) ve yalnızca tarayıcı (Dexie/IndexedDB). Yedek bir
 **`.alb` dosyasıdır** - veri tablolarını, localStorage anlık
-görüntüsünü ve içerik setlerini bir araya getiren bir ZIP arşivi.
+görüntüsünü, eksiksiz taşıdığı içerik setlerini ve diğerlerine
+referansları bir araya getiren bir ZIP arşivi.
 `.alb` dosyaları tüm yedek içe aktarma noktalarında kabul edilir
 (Ayarlar > Veri ve Tehlike bölgesi). Tek bir JSON dosyasından oluşan
-eski yedekler de sorunsuz içe aktarılır.
+eski yedekler de sorunsuz içe aktarılır, indirilen tüm setleri eksiksiz
+taşıyan eski yedekler de.
 
 Uygulamanın daha yeni bir sürümünden gelen bir yedek, bu sürümün
 tanıdığı her şeyle geri yüklenir ve ardından bir bildirim nelerin

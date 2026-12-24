@@ -14,8 +14,23 @@ instalação nova ou após uma mudança de browser. Encontras tudo em
 Um backup é um **snapshot completo**: todas as tabelas de dados
 (projetos de aprendizagem, sessões, progresso de lições, erros ao
 nível do elemento, gamificação com XP/Streak/Badges, missões,
-cartões Anki, notas e mais) **mais os teus conjuntos de conteúdo
-descarregados**.
+cartões Anki, notas e mais) **mais os teus próprios conjuntos de
+conteúdo e os que descarregaste**.
+
+### Conjuntos descarregados: completos ou como referência
+
+Os teus próprios conjuntos entram sempre completos no backup. Um
+conjunto que descarregaste entra como **referência** (a sua fonte, o
+seu nome e a sua versão) quando a fonte responde no momento do backup e
+ainda o oferece; ao restaurar, o conjunto é descarregado de novo. Todos
+os outros conjuntos descarregados entram completos: um que a fonte já
+não oferece e um cuja fonte não responde, por exemplo porque estás
+offline. O ficheiro continua pequeno, e nada falta que não pudesse ser
+descarregado de novo.
+
+Para pôr todos os conjuntos descarregados completos no backup, por
+exemplo antes de mudares para um dispositivo sem ligação à internet,
+ativa **Incluir o conteúdo baixado** antes de criar o backup.
 
 **Também incluídos:** os repositórios de conteúdo ligados, os
 convites utilizados e se o Learning Repository está ativo.
@@ -52,8 +67,11 @@ para que vejas antes de guardar o que será salvaguardado.
 ## Criar backup
 
 1. Abre **Definições → Dados**.
-2. Prime **Criar backup**.
-3. No modo apenas browser podes escolher diretamente um local de
+2. Ativa **Incluir o conteúdo baixado** se o backup deve levar todos os
+   conjuntos descarregados completos (desativado por predefinição, ver
+   acima).
+3. Prime **Criar backup**.
+4. No modo apenas browser podes escolher diretamente um local de
    gravação através da File System Access API
    ("Guardar no disco"); se o browser não o suportar, a aplicação
    descarrega o ficheiro em vez disso.
@@ -77,6 +95,15 @@ permanente** (toast) que não desaparece por si - assim não passas
 nenhum erro despercebido. No modo programador (Definições >
 Diagnóstico e suporte), a mensagem contém os detalhes técnicos para um issue no
 GitHub.
+
+Se o backup contiver conjuntos descarregados como referência, a
+restauração termina primeiro e depois a aplicação descarrega-os,
+enquanto o dispositivo estiver online. Um conjunto que este dispositivo
+já tem não é descarregado de novo. Um aviso indica os conjuntos que não
+puderam ser descarregados; descarrega-os mais tarde, quando estiveres
+online. Uma referência traz a versão atual do conjunto, não a que foi
+guardada, e o teu progresso mantém-se como após uma atualização do
+conjunto.
 
 Se a mesma lição estiver neste dispositivo e na cópia, as duas são
 combinadas: uma lição concluída continua concluída, a menos que
@@ -104,7 +131,9 @@ aprendizagem deste dispositivo e as listas que todos os perfis compartilham
 (matérias, catálogo de insígnias).
 
 Todos os perfis de um dispositivo compartilham os sets, então uma
-redefinição os altera para todos os perfis.
+redefinição os altera para todos os perfis. Um conjunto descarregado a
+que o backup se refere não é apagado se o dispositivo já o tiver, por isso
+não precisa de ser descarregado de novo.
 
 Uma redefinição acontece por completo ou não acontece. Se o backup não
 puder ser aplicado por inteiro, nada é alterado e o app avisa.
@@ -123,7 +152,8 @@ registro de diagnóstico próprio do dispositivo, com o respectivo interruptor.
 Um backup leva o registro de diagnóstico para que possa ser lido no arquivo,
 mas a restauração não toca no registro do dispositivo que restaura. O backup
 completo de um clique em **Configurações → Dados → Exportação de dados**
-contém o mesmo que o backup de **Criar backup**.
+contém o mesmo que o backup de **Criar backup** com **Incluir o
+conteúdo baixado** desativado.
 
 ---
 
@@ -159,11 +189,13 @@ mudança de dispositivo ou browser.
 O backup e o restauro funcionam em **ambos** os modos de
 armazenamento - servidor (API) e apenas browser (Dexie/IndexedDB).
 O backup é um **ficheiro `.alb`** - um arquivo ZIP que reúne as
-tabelas de dados, o instantâneo do localStorage e os conjuntos de
-conteúdo. Os ficheiros `.alb` são aceites em todos os pontos de
+tabelas de dados, o instantâneo do localStorage, os conjuntos de
+conteúdo que leva completos e as referências aos restantes. Os
+ficheiros `.alb` são aceites em todos os pontos de
 importação de backup (Definições > Dados e a Zona de perigo). Os
 backups antigos num único ficheiro JSON continuam a ser importados
-sem problemas.
+sem problemas, tal como os backups antigos que levam todos os
+conjuntos descarregados completos.
 
 Uma cópia de uma versão mais recente da app é restaurada com tudo
 o que esta versão conhece e, em seguida, um aviso indica o que foi

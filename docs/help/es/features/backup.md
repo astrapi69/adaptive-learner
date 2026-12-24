@@ -15,7 +15,21 @@ Una copia de seguridad es un **snapshot completo**: todas las tablas
 de datos (proyectos de aprendizaje, sesiones, progreso de
 lecciones, errores a nivel de elemento, gamificación con
 XP/racha/insignias, misiones, tarjetas de Anki, notas y más)
-**más tus conjuntos de contenido descargados**.
+**más tus propios conjuntos de contenido y los que descargaste**.
+
+### Sets descargados: completos o como referencia
+
+Tus propios sets siempre entran completos en la copia de seguridad. Un
+set que descargaste entra como **referencia** (su fuente, su nombre y su
+versión) cuando su fuente responde en el momento de la copia y todavía lo
+ofrece; al restaurar, el set se descarga de nuevo. Todo otro set
+descargado entra completo: uno que su fuente ya no ofrece y uno cuya
+fuente no responde, por ejemplo porque estás sin conexión. El archivo
+sigue siendo pequeño y no falta nada que no se pudiera descargar de nuevo.
+
+Para que todos los sets descargados entren completos en la copia, por
+ejemplo antes de pasar a un dispositivo sin conexión a internet, activa
+**Incluir el contenido descargado** antes de crear la copia.
 
 **También incluidos:** los repositorios de contenido conectados, las
 invitaciones canjeadas y si el Learning Repository está activado.
@@ -53,8 +67,11 @@ que veas antes de guardar qué se está respaldando.
 ## Crear una copia de seguridad
 
 1. Abre **Ajustes → Datos**.
-2. Pulsa **Crear copia de seguridad**.
-3. En modo navegador puro puedes elegir directamente una
+2. Activa **Incluir el contenido descargado** si la copia debe llevar
+   todos los sets descargados completos (desactivado por defecto, ver
+   arriba).
+3. Pulsa **Crear copia de seguridad**.
+4. En modo navegador puro puedes elegir directamente una
    ubicación de guardado mediante la API File System Access
    ("Guardar en disco"); si el navegador no lo admite, la app
    descarga el archivo en su lugar.
@@ -78,6 +95,14 @@ error persistente** (toast) que no desaparece por sí solo, de modo
 que no se te pase ningún error. En modo desarrollador (Ajustes >
 Diagnóstico y soporte), el mensaje incluye los detalles técnicos para abrir un
 issue en GitHub.
+
+Si la copia contiene sets descargados como referencias, la restauración
+termina primero y después la app los descarga mientras el dispositivo
+esté en línea. Un set que este dispositivo ya tiene no se descarga de
+nuevo. Un aviso nombra los sets que no se pudieron descargar; descárgalos
+más tarde, cuando estés en línea. Una referencia trae la versión actual
+del set, no la que se guardó, y tu progreso se conserva como tras una
+actualización del set.
 
 Si la misma lección está en este dispositivo y en la copia, ambas
 se combinan: una lección completada sigue completada, salvo que se
@@ -106,7 +131,9 @@ aprendizaje de este dispositivo y las listas que comparten todos los
 perfiles (materias, catálogo de insignias).
 
 Todos los perfiles de un dispositivo comparten los sets, así que un
-restablecimiento los cambia para todos los perfiles.
+restablecimiento los cambia para todos los perfiles. Un set descargado al
+que la copia hace referencia no se borra si el dispositivo ya lo tiene, así
+que no hace falta descargarlo de nuevo.
 
 Un restablecimiento se hace por completo o no se hace. Si la copia no se
 puede aplicar entera, no se cambia nada y la app te lo dice.
@@ -125,7 +152,8 @@ diagnóstico propio del dispositivo junto con su interruptor. Una copia incluye
 el registro de diagnóstico para poder leerlo desde el archivo, pero al
 restaurar no se toca el registro del dispositivo que restaura. La copia
 completa de un clic en **Ajustes → Datos → Exportación de datos** contiene lo
-mismo que la copia de **Crear copia de seguridad**.
+mismo que la copia de **Crear copia de seguridad** con **Incluir el
+contenido descargado** desactivado.
 
 ---
 
@@ -163,10 +191,12 @@ La copia de seguridad y la restauración funcionan en **ambos**
 modos de almacenamiento: servidor (API) y navegador puro
 (Dexie/IndexedDB). La copia de seguridad es un **archivo `.alb`**: un
 archivo ZIP que reúne las tablas de datos, la instantánea de
-localStorage y los conjuntos de contenido. Los archivos `.alb` se
+localStorage, los conjuntos de contenido que lleva completos y las
+referencias a los demás. Los archivos `.alb` se
 aceptan en todos los puntos de importación de copias de seguridad
 (Ajustes > Datos y la Zona de peligro). Las copias antiguas en un
-único archivo JSON se siguen importando sin problemas.
+único archivo JSON se siguen importando sin problemas, igual que las
+copias antiguas que llevan todos los sets descargados completos.
 
 Una copia de una versión más reciente de la app se restaura con
 todo lo que conoce esta versión, y después un aviso indica qué se
