@@ -138,7 +138,7 @@ function BackupActionToolbar({
             ? t("backup.importing", "Restoring…")
             : t("backup.import", "Restore from Backup");
     return (
-        <div className="backup-actions flex flex-col gap-2 md:flex-row">
+        <div className="backup-actions flex flex-col gap-2 md:flex-row md:flex-wrap">
             <Button
                 type="button"
                 variant="default"
