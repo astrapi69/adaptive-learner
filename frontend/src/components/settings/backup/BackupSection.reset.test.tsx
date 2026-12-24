@@ -331,6 +331,10 @@ describe("BackupSection: downloaded sets as references (#4145)", () => {
         const downloadSpy = vi
             .spyOn(getStorage().contentLoader, "downloadSet")
             .mockResolvedValue({} as never);
+        // The update guard (#2128) reads the learner's rows of the set; the
+        // backup brought none, so it lets the download through.
+        vi.spyOn(getStorage().lessonProgress, "list").mockResolvedValue([]);
+        vi.spyOn(getStorage().elementErrors, "list").mockResolvedValue([]);
         // happy-dom reports the device online.
         const payload: BackupPayload = {
             ...payloadOf(USER_ID),

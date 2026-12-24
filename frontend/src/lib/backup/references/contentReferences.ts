@@ -16,7 +16,7 @@
  * @example
  * const payload = await withContentReferences(exported, getStorage().contentLoader);
  * ...
- * const {failed} = await downloadContentReferences(payload.content_set_refs, loader, navigator.onLine);
+ * const {held, failed} = await downloadContentReferences(payload.content_set_refs, loader, navigator.onLine);
  */
 
 import type {ContentSetEntry, ContentSetSource} from "../../../storage/types";
@@ -24,16 +24,30 @@ import {USER_GENERATED_SOURCE} from "../../../storage/types";
 import type {BackupPayload, ContentSetBackupEntry, ContentSetReference} from "../../../types/domain";
 import {compareVersions} from "../../utils/updateChecker";
 
-/** The part of the content loader the references need. */
-export interface ContentReferenceLoader {
+/** The part of the content loader the export needs. */
+export interface ContentListing {
     listSets(): Promise<{sets: ContentSetEntry[]; sources: ContentSetSource[]}>;
-    downloadSet(source: string, setId: string): Promise<unknown>;
+}
+
+/** What one restore download came to: the set is downloaded, or the update
+ *  guard holds it (#2128) because its current version would orphan progress
+ *  the backup brought back. */
+export type ReferenceOutcome = "downloaded" | "held";
+
+/** The part of the content loader the restore needs. */
+export interface ContentReferenceLoader extends ContentListing {
+    downloadSet(source: string, setId: string): Promise<ReferenceOutcome>;
 }
 
 /** What a restore's downloads came to. A set the device already held is in
- *  neither list. */
+ *  none of the lists. */
 export interface ReferenceDownloads {
     downloaded: ContentSetReference[];
+    /** Held by the update guard; downloading it from My content asks. */
+    held: ContentSetReference[];
+    /** Its source is not connected on this device, so it is not listed there. */
+    unconnected: ContentSetReference[];
+    /** Offline, the listing failed, or the download failed. */
     failed: ContentSetReference[];
 }
 
@@ -95,7 +109,7 @@ export function partitionContentSets(
  */
 export async function withContentReferences(
     payload: BackupPayload,
-    loader: ContentReferenceLoader,
+    loader: ContentListing,
 ): Promise<BackupPayload> {
     if (!Array.isArray(payload.content_sets)) return payload;
     let listing: ContentSetEntry[];
@@ -118,7 +132,11 @@ export async function withContentReferences(
 function isReference(value: unknown): value is ContentSetReference {
     if (typeof value !== "object" || value === null) return false;
     const ref = value as Record<string, unknown>;
-    return typeof ref.source === "string" && typeof ref.set_id === "string";
+    return (
+        typeof ref.source === "string" &&
+        typeof ref.set_id === "string" &&
+        (ref.title === undefined || typeof ref.title === "string")
+    );
 }
 
 /** The block's references, one per set; an entry that is no reference is dropped. */
@@ -153,11 +171,14 @@ async function deviceContent(
 
 /**
  * Download the sets a restored backup names (#4145). A set the device holds
- * is skipped. A set is downloaded only from a source this device has
- * configured, which the restored connected repositories include; a backup
- * file cannot make the app fetch from anywhere else. Offline, or when the
- * listing fails, nothing is tried and every set is named as failed, so the
- * learner can download it later.
+ * is skipped. A set is downloaded only from a source connected on this
+ * device after the restore: the official sources and the connected
+ * repositories, which include the ones the same backup's ``plugin_settings``
+ * restored. Only a set such a source lists can be downloaded, so the
+ * downloads are bounded by what the connected sources offer. A set of a
+ * source that is not connected is named as unconnected, since this device
+ * does not list it. Offline, or when the listing fails, nothing is tried and
+ * every set is named as failed, so the learner can download it later.
  *
  * @param refs - The backup's ``content_set_refs`` block.
  * @param loader - The content loader of the storage in use.
@@ -171,7 +192,7 @@ export async function downloadContentReferences(
     online: boolean,
     onStart?: (pending: readonly ContentSetReference[]) => void,
 ): Promise<ReferenceDownloads> {
-    const result: ReferenceDownloads = {downloaded: [], failed: []};
+    const result: ReferenceDownloads = {downloaded: [], held: [], unconnected: [], failed: []};
     const unique = uniqueReferences(refs);
     if (unique.length === 0) return result;
     const device = online ? await deviceContent(loader) : null;
@@ -183,13 +204,13 @@ export async function downloadContentReferences(
     for (const ref of unique) {
         if (device.held.has(setKey(ref.source, ref.set_id))) continue;
         if (device.configured.has(ref.source)) pending.push(ref);
-        else result.failed.push(ref);
+        else result.unconnected.push(ref);
     }
     if (pending.length > 0) onStart?.(pending);
     for (const ref of pending) {
         try {
-            await loader.downloadSet(ref.source, ref.set_id);
-            result.downloaded.push(ref);
+            const outcome = await loader.downloadSet(ref.source, ref.set_id);
+            result[outcome].push(ref);
         } catch (err) {
             console.warn(`[Backup] ${ref.source}/${ref.set_id} could not be downloaded.`, err);
             result.failed.push(ref);

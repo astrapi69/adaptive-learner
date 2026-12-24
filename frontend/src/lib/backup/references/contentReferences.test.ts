@@ -17,7 +17,9 @@ import {
     downloadContentReferences,
     partitionContentSets,
     withContentReferences,
+    type ContentListing,
     type ContentReferenceLoader,
+    type ReferenceOutcome,
 } from "./contentReferences";
 import type {ContentSetEntry, ContentSetSource} from "../../../storage/types";
 import type {BackupPayload, ContentSetBackupEntry, ContentSetReference} from "../../../types/domain";
@@ -71,10 +73,10 @@ type Listing = Awaited<ReturnType<ContentReferenceLoader["listSets"]>>;
 
 function loaderOf(
     sets: ContentSetEntry[],
-    download: (source: string, setId: string) => Promise<unknown> = async () => ({}),
+    download: (source: string, setId: string) => Promise<ReferenceOutcome> = async () => "downloaded",
 ): {
     listSets: Mock<() => Promise<Listing>>;
-    downloadSet: Mock<(source: string, setId: string) => Promise<unknown>>;
+    downloadSet: Mock<(source: string, setId: string) => Promise<ReferenceOutcome>>;
 } {
     return {
         listSets: vi.fn(async () => ({sets, sources: SOURCES})),
@@ -150,11 +152,10 @@ describe("withContentReferences (#4145)", () => {
 
     it("carries every set in full when the listing fails", async () => {
         const payload = payloadWith([backedUp("fr-a1")]);
-        const loader: ContentReferenceLoader = {
+        const loader: ContentListing = {
             listSets: async () => {
                 throw new Error("offline");
             },
-            downloadSet: async () => ({}),
         };
 
         const result = await withContentReferences(payload, loader);
@@ -180,13 +181,15 @@ describe("withContentReferences (#4145)", () => {
     });
 });
 
+
 describe("downloadContentReferences (#4145)", () => {
-    const ref = (setId: string): ContentSetReference => ({
-        source: REPO,
+    const ref = (setId: string, source: string = REPO): ContentSetReference => ({
+        source,
         set_id: setId,
         version: "2.0.0",
         title: `Title of ${setId}`,
     });
+    const NONE = {downloaded: [], held: [], unconnected: [], failed: []};
 
     it("downloads every referenced set the device lacks", async () => {
         const loader = loaderOf([listed("fr-a1", {cached_version: null})]);
@@ -194,7 +197,7 @@ describe("downloadContentReferences (#4145)", () => {
         const result = await downloadContentReferences([ref("fr-a1")], loader, true);
 
         expect(loader.downloadSet).toHaveBeenCalledWith(REPO, "fr-a1");
-        expect(result).toEqual({downloaded: [ref("fr-a1")], failed: []});
+        expect(result).toEqual({...NONE, downloaded: [ref("fr-a1")]});
     });
 
     it("skips a set the device already holds", async () => {
@@ -203,7 +206,7 @@ describe("downloadContentReferences (#4145)", () => {
         const result = await downloadContentReferences([ref("fr-a1")], loader, true);
 
         expect(loader.downloadSet).not.toHaveBeenCalled();
-        expect(result).toEqual({downloaded: [], failed: []});
+        expect(result).toEqual(NONE);
     });
 
     it("names a set whose download fails and goes on with the next", async () => {
@@ -211,13 +214,24 @@ describe("downloadContentReferences (#4145)", () => {
             [listed("fr-a1", {cached_version: null}), listed("es-a1", {cached_version: null})],
             async (_source, setId) => {
                 if (setId === "fr-a1") throw new Error("404");
-                return {};
+                return "downloaded";
             },
         );
 
         const result = await downloadContentReferences([ref("fr-a1"), ref("es-a1")], loader, true);
 
-        expect(result).toEqual({downloaded: [ref("es-a1")], failed: [ref("fr-a1")]});
+        expect(result).toEqual({...NONE, downloaded: [ref("es-a1")], failed: [ref("fr-a1")]});
+    });
+
+    it("names a set the update guard holds apart from the downloaded ones (#2128)", async () => {
+        const loader = loaderOf(
+            [listed("fr-a1", {cached_version: null}), listed("es-a1", {cached_version: null})],
+            async (_source, setId) => (setId === "fr-a1" ? "held" : "downloaded"),
+        );
+
+        const result = await downloadContentReferences([ref("fr-a1"), ref("es-a1")], loader, true);
+
+        expect(result).toEqual({...NONE, downloaded: [ref("es-a1")], held: [ref("fr-a1")]});
     });
 
     it("tries nothing while offline and names every set", async () => {
@@ -227,17 +241,17 @@ describe("downloadContentReferences (#4145)", () => {
 
         expect(loader.listSets).not.toHaveBeenCalled();
         expect(loader.downloadSet).not.toHaveBeenCalled();
-        expect(result).toEqual({downloaded: [], failed: [ref("fr-a1")]});
+        expect(result).toEqual({...NONE, failed: [ref("fr-a1")]});
     });
 
-    it("downloads nothing from a source this device does not have configured", async () => {
+    it("downloads nothing from a source this device has not connected, and names it apart", async () => {
         const loader = loaderOf([]);
-        const foreign = {...ref("x-a1"), source: "someone/else"};
+        const foreign = ref("x-a1", "someone/else");
 
         const result = await downloadContentReferences([foreign], loader, true);
 
         expect(loader.downloadSet).not.toHaveBeenCalled();
-        expect(result).toEqual({downloaded: [], failed: [foreign]});
+        expect(result).toEqual({...NONE, unconnected: [foreign]});
     });
 
     it("names every set when the listing fails", async () => {
@@ -245,13 +259,13 @@ describe("downloadContentReferences (#4145)", () => {
             listSets: async () => {
                 throw new Error("backend down");
             },
-            downloadSet: vi.fn(async () => ({})),
+            downloadSet: vi.fn(async () => "downloaded" as const),
         };
 
         const result = await downloadContentReferences([ref("fr-a1")], loader, true);
 
         expect(loader.downloadSet).not.toHaveBeenCalled();
-        expect(result).toEqual({downloaded: [], failed: [ref("fr-a1")]});
+        expect(result).toEqual({...NONE, failed: [ref("fr-a1")]});
     });
 
     it.each([
@@ -260,7 +274,7 @@ describe("downloadContentReferences (#4145)", () => {
     ])("does nothing for %s", async (_case, refs) => {
         const loader = loaderOf([]);
 
-        expect(await downloadContentReferences(refs, loader, true)).toEqual({downloaded: [], failed: []});
+        expect(await downloadContentReferences(refs, loader, true)).toEqual(NONE);
         expect(loader.listSets).not.toHaveBeenCalled();
     });
 
@@ -296,11 +310,15 @@ describe("downloadContentReferences (#4145)", () => {
         expect(onStart).not.toHaveBeenCalled();
     });
 
-    it("skips an entry that is no reference", async () => {
-        const loader = loaderOf([]);
-        const broken = [{source: 7, set_id: null}] as unknown as ContentSetReference[];
+    it.each([
+        ["source and set id are no strings", {source: 7, set_id: null}],
+        ["the title is no string", {source: REPO, set_id: "fr-a1", version: "2.0.0", title: {}}],
+        ["the entry is no object", "owner/repo#fr-a1"],
+    ])("skips an entry that is no reference: %s", async (_case, entry) => {
+        const loader = loaderOf([listed("fr-a1", {cached_version: null})]);
+        const broken = [entry] as unknown as ContentSetReference[];
 
-        expect(await downloadContentReferences(broken, loader, true)).toEqual({downloaded: [], failed: []});
+        expect(await downloadContentReferences(broken, loader, true)).toEqual(NONE);
         expect(loader.downloadSet).not.toHaveBeenCalled();
     });
 });
