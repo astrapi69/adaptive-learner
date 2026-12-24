@@ -731,7 +731,7 @@
     "cluster_motivation": "Motivation und Routine",
     "cluster_motivation_desc": "Spielmodus, Feedback, tägliche Missionen und Erinnerungen.",
     "cluster_data_sources": "Quellen",
-    "cluster_data_sources_desc": "Inhalte-Repositorys und dein Eintrag im Verzeichnis.",
+    "cluster_data_sources_desc": "Inhalts-Repositories und dein Eintrag im Verzeichnis.",
     "cluster_data_sync": "Synchronisation",
     "cluster_data_sync_desc": "Geräte koppeln und Daten abgleichen: in Vorbereitung.",
     "cluster_data_offline": "Offline-Inhalte",
