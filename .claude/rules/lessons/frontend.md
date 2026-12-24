@@ -27,9 +27,9 @@ The `mockClear` vs `mockReset` distinction matters specifically because of the f
 ## TipTap: JSON is the storage format, and it renders inside `.ProseMirror`
 
 TipTap stores JSON - not HTML, not Markdown, and it cannot render Markdown.
-Markdown has to become HTML before it becomes TipTap JSON (on import: the
-Python `markdown` library, then JSON; switching the editor mode converts in
-whichever direction the user moved).
+The app converts one way only: TipTap JSON to Markdown for the exports
+(architecture.md "Internal storage format"). The editor has no Markdown mode
+and nothing imports Markdown into TipTap JSON.
 
 Its DOM lives inside `.ProseMirror`, so component CSS has to account for that
 level: `.ProseMirror p.classname`, not `.tiptap-editor classname` - see the
