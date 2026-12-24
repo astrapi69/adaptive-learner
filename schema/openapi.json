@@ -5292,6 +5292,11 @@
             "title": "Level",
             "type": "string"
           },
+          "offered": {
+            "default": false,
+            "title": "Offered",
+            "type": "boolean"
+          },
           "retired": {
             "default": false,
             "title": "Retired",
