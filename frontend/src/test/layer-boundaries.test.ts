@@ -20,6 +20,9 @@
  *   ``UI_LAYER_ALLOWED`` (#4232): the inner layers do not depend on the
  *   outer ones, so another interface could reuse them unchanged. No file
  *   under ``storage`` imports the UI framework.
+ * - The use cases under ``application`` (#4233) import no UI framework and
+ *   reach only ``application``, ``lib``, ``storage`` and ``types``: what
+ *   only the UI has (``t``, ``notify``) comes in as a parameter.
  *
  * Specifiers are read from the TypeScript syntax tree (static and type-only
  * ``import`` / ``export ... from``, dynamic ``import()``), so comments and
@@ -45,6 +48,12 @@ const LIB_ROOT = join(SRC_ROOT, "lib");
 const LIB_FLOOR = 300;
 const STORAGE_ROOT = join(SRC_ROOT, "storage");
 const STORAGE_FLOOR = 80;
+const APPLICATION_ROOT = join(SRC_ROOT, "application");
+const APPLICATION_FLOOR = 1;
+
+/** The top-level folders of ``frontend/src`` a use case may import from
+ *  (architecture.md "Layer direction and the application layer", #4233). */
+const APPLICATION_MAY_REACH = ["application", "lib", "storage", "types"];
 
 /** lib files that import the UI framework, each with its reason; empty
  *  since #4232 (the hook moved to components/exercises/shell, the
@@ -116,21 +125,28 @@ function isDexieSpecifier(specifier: string): boolean {
     return /(^|\/)storage\/dexie(\/|$)/.test(specifier);
 }
 
-/** Whether ``specifier``, imported by ``fromFile`` (a POSIX path from
- *  ``frontend/src``), resolves into one of the UI layers. A relative
- *  specifier is resolved against the importing file, the ``@/`` alias
- *  (tsconfig ``paths``, the Vite alias) against ``frontend/src``; package
- *  specifiers never reach a UI layer. */
-function reachesUiLayer(fromFile: string, specifier: string): boolean {
+/** The top-level folder of ``frontend/src`` that ``specifier``, imported by
+ *  ``fromFile`` (a POSIX path from ``frontend/src``), resolves into, or
+ *  ``null`` for a package. A relative specifier is resolved against the
+ *  importing file, the ``@/`` alias (tsconfig ``paths``, the Vite alias)
+ *  against ``frontend/src``. */
+function targetFolder(fromFile: string, specifier: string): string | null {
     let target: string;
     if (specifier.startsWith("@/")) {
         target = specifier.slice(2);
     } else if (specifier.startsWith(".")) {
         target = posix.normalize(posix.join(posix.dirname(fromFile), specifier));
     } else {
-        return false;
+        return null;
     }
-    return UI_LAYERS.includes(target.split("/")[0]);
+    return target.split("/")[0];
+}
+
+/** Whether ``specifier``, imported by ``fromFile``, resolves into one of the
+ *  UI layers; package specifiers never do. */
+function reachesUiLayer(fromFile: string, specifier: string): boolean {
+    const folder = targetFolder(fromFile, specifier);
+    return folder !== null && UI_LAYERS.includes(folder);
 }
 
 /** The files of ``layer`` (``lib`` or ``storage``), as paths from
@@ -233,6 +249,44 @@ describe("lib and storage import no UI layer (#4232)", () => {
         {from: "lib/a/b.ts", specifier: "../../components-extra/x", reaches: false},
     ])("$from imports $specifier: reaches a UI layer = $reaches", ({from, specifier, reaches}) => {
         expect(reachesUiLayer(from, specifier)).toBe(reaches);
+    });
+});
+
+describe("layer boundaries of frontend/src/application (#4233)", () => {
+    const files = sourceFiles(APPLICATION_ROOT);
+    const scanned = `${files.length} application files scanned`;
+
+    it(`scans at least ${APPLICATION_FLOOR} application file`, () => {
+        expect(files.length, scanned).toBeGreaterThanOrEqual(APPLICATION_FLOOR);
+    });
+
+    it("imports no UI framework", () => {
+        expect(crossings(APPLICATION_ROOT, files, isReactSpecifier), scanned).toEqual([]);
+    });
+
+    it("imports only from application, lib, storage and types", () => {
+        const found = files.flatMap((rel) => {
+            const fromFile = `application/${rel}`;
+            return importSpecifiers(readFileSync(join(SRC_ROOT, fromFile), "utf-8"), fromFile)
+                .filter((specifier) => {
+                    const folder = targetFolder(fromFile, specifier);
+                    return folder !== null && !APPLICATION_MAY_REACH.includes(folder);
+                })
+                .map((specifier) => `${fromFile}: ${specifier}`);
+        });
+        expect(found, scanned).toEqual([]);
+    });
+
+    it.each([
+        {from: "application/a/b.ts", specifier: "../../lib/backup/x", folder: "lib"},
+        {from: "application/a/b.ts", specifier: "../../storage", folder: "storage"},
+        {from: "application/a/b.ts", specifier: "./c", folder: "application"},
+        {from: "application/a/b.ts", specifier: "../../utils/notify", folder: "utils"},
+        {from: "application/a/b.ts", specifier: "@/shared/feedback/X", folder: "shared"},
+        {from: "application/a/b.ts", specifier: "../../hooks/ui/useI18n", folder: "hooks"},
+        {from: "application/a/b.ts", specifier: "react", folder: null},
+    ])("$from imports $specifier: lands in $folder", ({from, specifier, folder}) => {
+        expect(targetFolder(from, specifier)).toBe(folder);
     });
 });
 

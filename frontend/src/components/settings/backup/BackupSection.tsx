@@ -6,7 +6,8 @@
  *   - "Create Backup" — downloads a JSON file (one per click).
  *   - "Restore from Backup" — file picker, parses JSON locally,
  *     shows a pre-restore comparison ("current vs incoming"
- *     row counts), confirms, then merges via storage.backup.import.
+ *     row counts), confirms, then runs the restore use case
+ *     (``application/backup``, #4233).
  *   - "Last backup" indicator — read from localStorage; nudges
  *     the user if it's been more than 7 days.
  *
@@ -70,14 +71,8 @@ function daysSince(iso: string | null): number | null {
 // Phase 41F: extracted to ``utils/backup-download.ts`` so the
 // DangerZone pre-reset backup button can produce identical files.
 import {saveBackupToDisk, backupFilename} from "../../../utils/backup-download";
-import {
-    exportPortableBackup,
-    restoreClientSnapshots,
-} from "../../../lib/backup/portableBackup";
-import {
-    contentReferenceLoader,
-    restoreContentReferences,
-} from "../../../lib/backup/references";
+import {exportPortableBackup} from "../../../lib/backup/portableBackup";
+import {browserRestorePorts, restoreBackup} from "../../../application/backup";
 import {IncludeContentOption} from "./IncludeContentOption";
 
 // BACKUP-DIR-EXPORT-01 — the high-signal tables surfaced in the
@@ -538,24 +533,15 @@ export default function BackupSection() {
         setConfirmingReset(false);
         setBusy("import");
         try {
-            const summary =
-                mode === "reset"
-                    ? await storage.backup.import(userId, pendingPayload, {mode: "reset"})
-                    : await storage.backup.import(userId, pendingPayload);
-            // Restore the localStorage snapshot and the plugin settings
-            // (#3412) frontend-side, in both storage modes — the backend
-            // ignores both blocks. Legacy backups carry none -> no-op.
-            const clientApplied = await restoreClientSnapshots(pendingPayload, userId);
+            // The import, the client-side blocks and the background downloads
+            // of the named sets, in that order (#4233).
+            const {summary, clientApplied, references} = await restoreBackup(
+                {userId, payload: pendingPayload, mode},
+                browserRestorePorts(userId, {t, notify}),
+            );
+            void references;
             // eslint-disable-next-line no-console -- round-trip trace, see below
             console.log("[Backup] client snapshots applied:", clientApplied);
-            // #4145 - the sets the backup names download in the background,
-            // after the connected repositories above are back.
-            void restoreContentReferences(pendingPayload, {
-                loader: contentReferenceLoader(userId),
-                online: navigator.onLine,
-                t,
-                notify,
-            });
             // #126 — surface the full result in the browser console so a
             // real Export -> Import round-trip is debuggable without a
             // backend log. Errors are logged separately as a list.

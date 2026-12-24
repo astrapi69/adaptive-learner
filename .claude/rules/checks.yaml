@@ -438,3 +438,10 @@ checks:
     status: active
     wired_in: make verify-workflow-health; .github/workflows/red-runs-rollup.yml
     probe: make_target=verify-workflow-health | ci_step=.github/workflows/red-runs-rollup.yml::rollup::Roll up red runs (watcher) or re-measure now (tool)::verify_workflow_health.py
+
+  - id: frontend-layer-boundaries
+    verifies: lib/ and storage/ import no React package and nothing from components/, pages/ or hooks/, lib/ reaches storage/dexie only from its baseline, and the use cases under application/ import no React package and reach only application/, lib/, storage/ and types/ - each list only shrinks, and a scan of fewer files than its floor fails (#4175, #4232, #4233)
+    rule: architecture.md "Use cases and layer direction (#4232, #4233)"
+    status: active
+    wired_in: frontend/src/test/layer-boundaries.test.ts; make test; .github/workflows/ci.yml fixed PR step "Layer boundaries of lib (#4175)" on every frontend PR (the scan reads files through fs, so vitest --changed never selects it); full Vitest on develop push
+    probe: script_exists=frontend/src/test/layer-boundaries.test.ts | ci_step=.github/workflows/ci.yml::frontend-tests::Layer boundaries of lib (#4175)::layer-boundaries.test.ts
