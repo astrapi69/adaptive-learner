@@ -150,7 +150,7 @@ issues:
     checked: 2026-12-24
   alc-books#54:
     summary: "check a lesson set against the book it is made from: sentences, values, code blocks, table rows"
-    waits: nothing
-    detail: "A handover from the session of #53 to the session that owns alc-books: turn the throwaway comparison scripts into a repository check."
-    evidence: https://github.com/astrapi69/alc-books/issues/54
-    checked: 2026-12-18
+    waits: decision
+    detail: "Built on the owner's word of 2026-12-24: adaptive-learner-content-template#114 and its 10 mirror pull requests (alc-books#61 closes the issue), all checks green. Merging them is the owner's act: the content repositories are not on the relevance list."
+    evidence: https://github.com/astrapi69/adaptive-learner-content-template/pull/114
+    checked: 2026-12-24
