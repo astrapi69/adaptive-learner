@@ -13,7 +13,7 @@
  *
  * The contract is unchanged, so the Lesson / Review / AdaptiveLesson
  * pages and every renderer test keep working: see
- * {@link ./../../components/exercises/shell/exercise-control.ts}.
+ * {@link ./exercise-control.ts}.
  */
 
 import {useEffect, useImperativeHandle, useState, type Ref} from "react";
@@ -21,9 +21,9 @@ import {useEffect, useImperativeHandle, useState, type Ref} from "react";
 import type {
     ExerciseHandle,
     ExerciseScored,
-} from "../../components/exercises/shell/exercise-control";
-import {useTestMode} from "../../hooks/lesson/modes/useTestMode";
-import {forceCorrect} from "../lesson/test-mode";
+} from "./exercise-control";
+import {useTestMode} from "../../../hooks/lesson/modes/useTestMode";
+import {forceCorrect} from "../../../lib/lesson/test-mode";
 
 /** The minimal post-check result a renderer displays. The full
  *  {@link ExerciseScored} (attempts + raw_answer) still flows to

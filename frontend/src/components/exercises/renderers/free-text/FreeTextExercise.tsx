@@ -43,7 +43,7 @@ import ExerciseHint from "../../feedback/ExerciseHint";
 import ExerciseAnswerToggle, {type AnswerView} from "../../feedback/ExerciseAnswerToggle";
 import ExerciseSuccessAdvance from "../../feedback/ExerciseSuccessAdvance";
 import {deriveFreeTextAttempt} from "../../../../lib/srs/element-attempt";
-import {useControlledExercise} from "../../../../lib/exercises/useControlledExercise";
+import {useControlledExercise} from "../../shell/useControlledExercise";
 import {tokenDiff} from "../../../../lib/exercises/grading/token-diff";
 import {submitOnEnter} from "../../../../hooks/lesson/interaction/enterKeyGuards";
 import {

@@ -7,7 +7,7 @@ import { AiKeyVaultProvider } from "./components/settings/ai/AiKeyVaultProvider"
 import AppUpdateProvider from "./components/pwa/AppUpdateProvider";
 import { resolveStorageMode } from "./storage";
 import { syncLanguageAtBoot, syncUserDataAtBoot } from "./storage/dexie/dexie-user-data";
-import { lazyWithReload } from "./lib/pwa/lazy-route";
+import { lazyWithReload } from "./pwa/lazy-route";
 import { Routes, Route, Navigate, useLocation } from "react-router";
 import "react-toastify/dist/ReactToastify.css";
 import "./styles/toast-theme.css";

@@ -34,7 +34,7 @@ import {
 import type {ContentSetEntry} from "../../storage/types";
 import type {ElementError, LessonProgress} from "../../storage/types";
 import {lessonKey, masteryForLesson} from "./graph-builder";
-import type {LessonNodeStatus} from "../../components/learning-path/LessonNodeView";
+import type {LessonNodeStatus} from "./node-data";
 
 /** Mini-track dot state for a lesson (Level 1 progress track). */
 export type DotState = "done" | "in_progress" | "not_started";

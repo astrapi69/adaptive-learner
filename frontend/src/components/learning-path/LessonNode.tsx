@@ -7,7 +7,8 @@
 import {Handle, Position, type Node, type NodeProps} from "@xyflow/react";
 import {useNavigate} from "react-router";
 
-import {LessonNodeView, type LessonNodeData} from "./LessonNodeView";
+import {LessonNodeView} from "./LessonNodeView";
+import type {LessonNodeData} from "../../lib/learning-path/node-data";
 
 export type LessonFlowNode = Node<LessonNodeData, "lesson">;
 

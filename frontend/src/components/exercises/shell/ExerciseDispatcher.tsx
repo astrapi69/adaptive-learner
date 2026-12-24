@@ -8,8 +8,9 @@
  * the if-cascade across the two pages.
  *
  * Future schema_version bumps that add a fifth exercise
- * type land here: extend ``SUPPORTED_EXERCISE_TYPES`` +
- * add a new ``if (ex.type === ...)`` branch. The defensive
+ * type land here: extend ``SUPPORTED_EXERCISE_TYPES``
+ * (``lib/exercises/supported-types.ts``) + add a new
+ * ``if (ex.type === ...)`` branch. The defensive
  * placeholder fallback (``ExerciseStepPlaceholder``) catches
  * any runtime type outside the closed union.
  */
@@ -53,35 +54,10 @@ import MatchingExercise from "../renderers/matching/MatchingExercise";
 import MultipleChoiceExercise from "../renderers/multiple-choice/MultipleChoiceExercise";
 import PictureChoiceExercise from "../renderers/picture-choice/PictureChoiceExercise";
 import WordTilesExercise from "../renderers/word-tiles/WordTilesExercise";
-
-export const SUPPORTED_EXERCISE_TYPES: ReadonlySet<string> = new Set([
-    "matching",
-    "picture_choice",
-    "free_text",
-    "word_tiles",
-    "cloze",
-    "multiple_choice",
-]);
-
-/** The ext: extension types this app has ADOPTED (#1579) - kept
- *  separate from the core set because the parity gate locks
- *  SUPPORTED_EXERCISE_TYPES to the schema's closed core enum, while
- *  this set is locked to the load guard's SUPPORTED_EXTENSIONS
- *  (dispatcher and guard must agree: everything loadable is renderable). */
-export const SUPPORTED_EXT_EXERCISE_TYPES: ReadonlySet<string> = new Set([
-    "ext:al-categorization",
-    "ext:al-error-correction",
-    "ext:al-reading-comprehension",
-    "ext:al-graded-quiz",
-    "ext:al-dictation",
-    "ext:al-image-description",
-    "ext:al-speak-and-record",
-    "ext:al-audio-choice",
-    "ext:al-audio-tiles",
-    "ext:al-ordering",
-    "ext:al-parsons",
-    "ext:al-hotspot",
-]);
+import {
+    SUPPORTED_EXERCISE_TYPES,
+    SUPPORTED_EXT_EXERCISE_TYPES,
+} from "../../../lib/exercises/supported-types";
 
 /** The prop bag every renderer shares (everything except the exercise, the
  *  set/lesson ids, and any type-specific extras). */

@@ -52,7 +52,7 @@ import {
     graphStats,
     type GraphFilters,
 } from "../../lib/learning-path/filters";
-import type {LessonNodeData} from "../../components/learning-path/LessonNodeView";
+import type {LessonNodeData} from "../../lib/learning-path/node-data";
 import type {ErrorTag} from "../../lib/adaptive/error-classifier";
 
 const nodeTypes = {lesson: LessonNode, setGroup: SetGroupNode};

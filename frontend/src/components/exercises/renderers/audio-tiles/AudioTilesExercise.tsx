@@ -17,7 +17,7 @@ import {forwardRef, useMemo, useState} from "react";
 
 import {useI18n} from "../../../../hooks/ui/useI18n";
 import {useLessonMode} from "../../../../hooks/lesson/modes/useLessonMode";
-import {useControlledExercise} from "../../../../lib/exercises/useControlledExercise";
+import {useControlledExercise} from "../../shell/useControlledExercise";
 import {asAudioTilesPayload} from "../../../../lib/exercises/payload/audio-tiles";
 import {isWordTilesCorrect} from "../../../../lib/exercises/grading/word-tiles-equivalence";
 import {deriveAudioTilesAttempt} from "../../../../lib/srs/element-attempt";

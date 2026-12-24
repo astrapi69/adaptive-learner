@@ -29,12 +29,9 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 
 WEB_FRAMEWORK = frozenset({"fastapi", "starlette"})
 
-ROUTER_SQLALCHEMY_ALLOWED: dict[str, str] = {
-    "backend/app/routers/sync.py": (
-        "the pairing endpoints take the request Session through Depends(get_db); "
-        "they predate the repository pattern (EXP-024) and have no repository yet"
-    ),
-}
+# Empty since #4232: the pairing endpoints of routers/sync.py read the user
+# through UsersRepository in services/pairing.py.
+ROUTER_SQLALCHEMY_ALLOWED: dict[str, str] = {}
 
 
 def imported_roots(source: str) -> set[str]:
