@@ -167,7 +167,7 @@ The Settings page is tab-grouped via a single shared model, rendered two ways so
 
 ### Internal storage format
 
-TipTap JSON is the rich-text storage format. NOT HTML, NOT Markdown. Markdown is only a display/input mode in the editor. Conversion (JSON -> Markdown, JSON -> HTML) lives in `frontend/src/lib/tiptap-to-markdown.ts` and is consumed by the export plugins (Anki, NotebookLM, Learning Repository renderer).
+TipTap JSON is the rich-text storage format. NOT HTML, NOT Markdown. Markdown is only a display/input mode in the editor. Conversion to Markdown lives in `frontend/src/lib/utils/tiptap-to-markdown.ts` (`renderStoredContent`) and is used by the Markdown and PDF exports in `frontend/src/lib/export/`.
 
 TipTap JSON is stored in: `SessionNote.body`, `Curriculum.description`, `Lesson.content`.
 
