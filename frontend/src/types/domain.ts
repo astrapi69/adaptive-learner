@@ -719,6 +719,8 @@ export interface BackupStats {
     tables: Record<string, number>;
     /** Number of downloaded content sets carried in the backup (#130). */
     content_sets?: number;
+    /** Number of sets the backup refers to instead of carrying (#4145). */
+    content_set_refs?: number;
 }
 
 /**
@@ -754,6 +756,19 @@ export interface ContentSetBackupEntry {
     files: ContentSetBackupFile[];
 }
 
+/** A downloaded set the backup names instead of carrying (#4145): its
+ *  source offered it at export, so a restore downloads it again, in its
+ *  current version. ``version`` is the one the device had cached. */
+export interface ContentSetReference {
+    source: string;
+    set_id: string;
+    version: string;
+    branch?: string;
+    /** The set's title at export, for the notice that names a set the
+     *  restore could not download. */
+    title?: string;
+}
+
 export interface BackupPayload {
     format: "adaptive-learner-backup";
     version: string;
@@ -764,6 +779,10 @@ export interface BackupPayload {
     data: Record<string, Record<string, unknown>[]>;
     /** Downloaded lesson content (#130). Absent in pre-1.3.0 backups. */
     content_sets?: ContentSetBackupEntry[];
+    /** Downloaded sets named instead of carried (#4145); a restore
+     *  downloads them. Absent in pre-1.11.0 backups and in a backup made
+     *  with "Include downloaded content". */
+    content_set_refs?: ContentSetReference[];
     /** Flat snapshot of backup-eligible localStorage keys (P1 offline
      *  parity). Carries user preferences + contributions that don't live
      *  in the DB tables. Absent in pre-1.4.0 backups; secrets excluded.

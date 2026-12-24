@@ -51,6 +51,7 @@ export const PAYLOAD_SEGMENTS: ReadonlySet<string> = new Set([
     "storage_mode",
     "data",
     "content_sets",
+    "content_set_refs",
     "local_storage",
     "plugin_settings",
     "ai_validation_results",

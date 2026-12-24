@@ -15,6 +15,7 @@ does.
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -43,6 +44,7 @@ from app.paths import get_cache_dir
 from app.repositories.backup_repo import SqlAlchemyBackupRepository
 from app.routers.backup import router as backup_router
 from app.routers.users import router as users_router
+from app.services.backup_export import BACKUP_VERSION, PAYLOAD_SEGMENTS
 from app.services.backup_service import create_backup, restore_backup
 from app.services.content_backup import CONTENT_LOADER_DIR
 from tests.router_test_client import make_client
@@ -390,6 +392,118 @@ def test_reset_leaves_the_sets_when_the_backup_has_no_set_block(db):
     restore_backup(_repo(db), backup, mode="reset")
 
     assert _sets_on_disk() == after_the_changes
+
+
+# --- the sets a backup names instead of carrying (#4145) ---------------------
+
+NAMED = DOWNLOADED[:2]
+
+
+def _naming(backup: dict[str, Any], source: str, set_id: str) -> dict[str, Any]:
+    """The backup as an export with references writes it: the set's entries
+    leave ``content_sets`` and one reference names it. The producer is the
+    frontend, ``frontend/src/lib/backup/references/contentReferences.ts``."""
+    named = [e for e in backup["content_sets"] if (e["source"], e["set_id"]) == (source, set_id)]
+    assert named, "the backup carries the set"
+    return {
+        **backup,
+        "content_sets": [e for e in backup["content_sets"] if e not in named],
+        "content_set_refs": [{"source": source, "set_id": set_id, "version": named[-1]["version"]}],
+    }
+
+
+def _named_on_disk() -> dict[str, dict[str, str]]:
+    prefix = f"{NAMED[0].replace('/', '--')}/{NAMED[1]}/"
+    return {label: files for label, files in _sets_on_disk().items() if label.startswith(prefix)}
+
+
+def test_reset_keeps_a_cached_set_the_backup_names(db):
+    """The set is downloaded, not restored: a reset keeps the device's copy,
+    so it need not be downloaded again. Everything else is as in the backup."""
+    user = _seed(db)
+    _seed_sets()
+    backup = _naming(create_backup(_repo(db), user.id), *NAMED)
+    _change_the_sets_after_the_backup()
+    named_before = _named_on_disk()
+    assert named_before
+
+    summary = restore_backup(_repo(db), backup, mode="reset")
+
+    assert summary["content_sets"]["errors"] == []
+    assert _named_on_disk() == named_before
+    assert not any(label.startswith("owner--repo/es-a1/") for label in _sets_on_disk())
+    assert _own_titles() == {"l-1.json": "One", "l-2.json": "Two"}
+
+
+def test_reset_leaves_a_named_set_the_device_lacks_to_the_download(db):
+    user = _seed(db)
+    _seed_sets()
+    backup = _naming(create_backup(_repo(db), user.id), *NAMED)
+    shutil.rmtree(cache_path_for_set(_cache_root(), *DOWNLOADED).parent)
+
+    summary = restore_backup(_repo(db), backup, mode="reset")
+
+    assert summary["content_sets"]["errors"] == []
+    assert _named_on_disk() == {}
+
+
+@pytest.mark.parametrize(
+    "ref",
+    [
+        {"source": "..", "set_id": "beside-the-cache"},
+        {"source": USER_GENERATED_SOURCE, "set_id": "added-own"},
+        {"source": 7, "set_id": None},
+        "not a reference",
+    ],
+    ids=["name-not-one-directory", "own-set", "not-strings", "not-an-object"],
+)
+def test_reset_keeps_nothing_for_a_reference_it_cannot_use(db, ref):
+    user = _seed(db)
+    _seed_sets()
+    backup = create_backup(_repo(db), user.id)
+    _change_the_sets_after_the_backup()
+
+    summary = restore_backup(_repo(db), {**backup, "content_set_refs": [ref]}, mode="reset")
+
+    assert summary["content_sets"]["errors"] == []
+    assert not any("/added-own/" in label for label in _sets_on_disk())
+    assert sorted(
+        path.name
+        for path in _cache_root().parent.iterdir()
+        if path.name.startswith(CONTENT_LOADER_DIR)
+    ) == [CONTENT_LOADER_DIR]
+    assert not (_cache_root().parent / "beside-the-cache").exists()
+
+
+def test_reset_with_a_named_set_is_all_or_nothing(db):
+    user = _seed(db)
+    _seed_sets()
+    backup = _naming(create_backup(_repo(db), user.id), *NAMED)
+    _change_the_sets_after_the_backup()
+    sets_before = _sets_on_disk()
+
+    with pytest.raises(ValidationError, match="not applied"):
+        restore_backup(_repo(db), _unusable(backup), mode="reset")
+
+    assert _sets_on_disk() == sets_before
+
+
+def test_the_format_names_the_reference_block():
+    assert BACKUP_VERSION == "1.11.0"
+    assert "content_set_refs" in PAYLOAD_SEGMENTS
+
+
+def test_a_merge_leaves_a_named_set_as_the_device_has_it(db):
+    user = _seed(db)
+    _seed_sets()
+    backup = _naming(create_backup(_repo(db), user.id), *NAMED)
+    _change_the_sets_after_the_backup()
+    named_before = _named_on_disk()
+
+    summary = restore_backup(_repo(db), backup)
+
+    assert summary["content_sets"]["errors"] == []
+    assert _named_on_disk() == named_before
 
 
 # --- all or nothing ---------------------------------------------------------

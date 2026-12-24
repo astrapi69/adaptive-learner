@@ -26,12 +26,30 @@ import {
 } from "./localStorageSnapshot";
 import {restorePluginSettingsSnapshot, withPluginSettingsSnapshot} from "./pluginSettingsSnapshot";
 import {restoreAiValidationSnapshot, withAiValidationSnapshot} from "./aiValidationSnapshot";
+import {withContentReferences} from "./references";
 
-/** The storage export plus the ``local_storage``, ``plugin_settings`` and
- *  ``ai_validation_results`` blocks. */
-export async function exportPortableBackup(userId: string): Promise<BackupPayload> {
-    const exported = await getStorage().backup.export(userId);
-    return withAiValidationSnapshot(await withPluginSettingsSnapshot(withLocalStorageSnapshot(exported)));
+/** How a full backup is made. */
+interface PortableBackupOptions {
+    /** Every downloaded set in full instead of a reference to the sets
+     *  their source still offers (#4145). Off by default. */
+    includeDownloadedContent?: boolean;
+}
+
+/** The storage export, its offered downloaded sets named instead of carried
+ *  (#4145) unless ``includeDownloadedContent`` is set, plus the
+ *  ``local_storage``, ``plugin_settings`` and ``ai_validation_results``
+ *  blocks. */
+export async function exportPortableBackup(
+    userId: string,
+    options: PortableBackupOptions = {},
+): Promise<BackupPayload> {
+    const storage = getStorage();
+    const exported = await storage.backup.export(userId);
+    const content =
+        options.includeDownloadedContent === true
+            ? exported
+            : await withContentReferences(exported, storage.contentLoader);
+    return withAiValidationSnapshot(await withPluginSettingsSnapshot(withLocalStorageSnapshot(content)));
 }
 
 /** What {@link restoreClientSnapshots} applied, for the round-trip trace. */

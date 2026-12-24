@@ -835,7 +835,7 @@ def _reset_backup(
         ValidationError: The backup cannot be applied in full. Rows and
             sets are as they were.
     """
-    staged = stage_content_reset(payload.get("content_sets"))
+    staged = stage_content_reset(payload.get("content_sets"), payload.get("content_set_refs"))
     try:
         totals = _commit_reset(repo, data, user_id, staged)
     except Exception as exc:

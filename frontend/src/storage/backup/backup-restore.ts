@@ -310,8 +310,14 @@ async function applyBackup(
         totalSkipped += summary.skipped;
         allErrors.push(...summary.errors);
     }
-    // Restore downloaded content sets into the cache (#130).
-    const contentSummary = await restoreDexieContentSets(db, payload.content_sets, mode);
+    // Restore downloaded content sets into the cache (#130); a reset keeps
+    // the sets the backup names (#4145).
+    const contentSummary = await restoreDexieContentSets(
+        db,
+        payload.content_sets,
+        mode,
+        payload.content_set_refs,
+    );
     allErrors.push(...contentSummary.errors);
     return {
         user_id: userId,

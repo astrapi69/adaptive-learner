@@ -33,7 +33,11 @@ export const BACKUP_FORMAT = "adaptive-learner-backup" as const;
 // 1.10.0 — #3952: ``element_errors`` gains ``retired_reason``. A backup
 // without it restores its retired rows with no reason; such a row reads as
 // "author" (storage/lessons/element-errors-dexie.ts).
-export const BACKUP_VERSION = "1.10.0";
+// 1.11.0 - #4145: an optional ``content_set_refs`` block. A downloaded set
+// its source still offers is named instead of carried, and the restore
+// downloads it again (lib/backup/references/contentReferences.ts); a reset keeps the
+// cached sets it names. An older app skips the block and names it.
+export const BACKUP_VERSION = "1.11.0";
 
 /**
  * The ``user_settings`` fields that never travel in a backup and that a
