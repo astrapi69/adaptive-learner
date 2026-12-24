@@ -144,15 +144,8 @@ issues:
     checked: 2026-11-27
   adaptive-learner-content-template#91:
     summary: "validate_content.py takes quality minimums and language rules from the engine"
-    waits: issue
-    detail: "Decided to ship only with or after the blocking-warnings switch in #83."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/91
-    checked: 2026-10-29
-    blocked_by: [adaptive-learner-content-template#83]
-  adaptive-learner-content-template#83:
-    summary: "a quality-state switch that makes selected warning ids blocking"
-    waits: decision
-    detail: "Built in PR #113 on 2026-12-24 (pin and fix commit green); the template is not on the relevance list, so the merge is the owner's."
+    waits: nothing
+    detail: "Unblocked: the blocking-warnings switch of #83 merged on 2026-12-24 (#113); the order in the issue starts with alc-books and alc-traffic-knowledge declaring purpose on their 8 lessons."
     evidence: https://github.com/astrapi69/adaptive-learner-content-template/pull/113
     checked: 2026-12-24
   adaptive-learner-content-template#64:
@@ -167,15 +160,9 @@ issues:
     detail: "A handover from the session of #53 to the session that owns alc-books: turn the throwaway comparison scripts into a repository check."
     evidence: https://github.com/astrapi69/alc-books/issues/54
     checked: 2026-12-18
-  alc-books#57:
-    summary: "a pull request can change a set's lessons and leave its version where it is"
-    waits: decision
-    detail: "The gate is built in the template (PR adaptive-learner-content-template#111) and copied byte for byte in PR #59, both green on 2026-12-24; the merges are the owner's, #111 first."
-    evidence: https://github.com/astrapi69/alc-books/pull/59
-    checked: 2026-12-24
   alc-books#50:
     summary: "copies differ from their owners"
     waits: decision
-    detail: "alc-books' prose gate is the better copy; PR adaptive-learner-content-template#112 ports it to the template (green on 2026-12-24), and once the owner merges it the ownership workflow closes this issue."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/pull/112
+    detail: "The template took alc-books' prose gate (template#112, merged 2026-12-24); the three files of template#113 follow in PR #60, whose merge is the owner's, and the ownership workflow then closes this issue."
+    evidence: https://github.com/astrapi69/alc-books/pull/60
     checked: 2026-12-24
