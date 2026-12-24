@@ -1220,6 +1220,14 @@ backup:
   reset_shared_sets_note: "Setleri bu cihazdaki tüm profiller paylaşır. Sıfırlama onları her profil için değiştirir."
   reset_foreign_unavailable: "Bu yedek başka bir öğrenme profiline ait. Sıfırlama, etkin profildeki her şeyi diğer profilin verileriyle değiştirirdi; bu yüzden yalnızca birleştirilebilir."
   reset_failed: "Sıfırlama uygulanmadı. Hiçbir şey değiştirilmedi."
+  include_content: "İndirilen içeriği dahil et"
+  include_content_hint: "Kapalıysa, indirdiğin setler yedeğe bir referans olarak girer ve yedek geri yüklenirken yeniden indirilir, böylece dosya küçük kalır. Kendi setlerin, kaynağının artık sunmadığı setler ve kaynağı yanıt vermeyen setler her zaman eksiksiz girer."
+  restore_content_downloading: "Yedekten {count} set indiriliyor…"
+  restore_content_downloading_one: "Yedekten \"{title}\" indiriliyor…"
+  restore_content_downloaded: "Yedekten {count} set indirildi."
+  restore_content_downloaded_one: "Yedekten \"{title}\" indirildi."
+  restore_content_failed: "Yedekten {count} set indirilemedi: {titles}. Çevrimiçi olduğunda onları indir."
+  restore_content_failed_one: "Yedekten \"{title}\" indirilemedi. Çevrimiçi olduğunda onu indir."
   auto_compare_as_a: A olarak karşılaştır
   auto_compare_as_b: B olarak karşılaştır
   compare_auto_label: Otomatik yedek {{date}}
