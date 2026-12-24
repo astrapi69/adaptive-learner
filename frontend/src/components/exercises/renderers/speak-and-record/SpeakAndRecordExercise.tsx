@@ -28,7 +28,7 @@ import {forwardRef, useEffect, useMemo, useState} from "react";
 
 import {useI18n} from "../../../../hooks/ui/useI18n";
 import InlineMarkdown from "../../../../shared/data-display/InlineMarkdown";
-import {useControlledExercise} from "../../../../lib/exercises/useControlledExercise";
+import {useControlledExercise} from "../../shell/useControlledExercise";
 import {asSpeakAndRecordPayload} from "../../../../lib/exercises/payload/speak-and-record";
 import {blobToBase64} from "../../../../lib/voice/audio-recording";
 import {readLearnerState} from "../../../../lib/learning/learnerState";

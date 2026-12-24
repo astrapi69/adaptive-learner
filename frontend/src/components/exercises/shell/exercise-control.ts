@@ -21,12 +21,15 @@
  * re-answer.
  */
 
-import type {ElementAttempt, RawAnswer} from "../../../storage/types";
+import type {RawAnswer} from "../../../storage/types";
 
 // ``RawAnswer`` is defined in the storage layer (it is a
-// persistence shape); re-exported here so the renderers can
-// import it alongside the rest of the control contract.
+// persistence shape) and ``ExerciseScored`` in lib (the lesson
+// rules read it, #4232); both are re-exported here so the
+// renderers can import them alongside the rest of the control
+// contract.
 export type {RawAnswer};
+export type {ExerciseScored} from "../../../lib/exercises/exercise-scored";
 
 /** Imperative handle the controlled parent uses to drive the
  *  shared "Check" button. */
@@ -35,18 +38,6 @@ export interface ExerciseHandle {
      *  not yet checkable or the exercise is already
      *  submitted / reviewed. */
     submit: () => void;
-}
-
-/** The scored outcome an exercise reports on submit. Extends
- *  the original ``{correct, total, attempts}`` shape with the
- *  optional ``raw_answer`` the controlled (Lesson) path
- *  persists for the locked revisit state. Older consumers
- *  (Review / AdaptiveLesson) ignore the extra field. */
-export interface ExerciseScored {
-    correct: number;
-    total: number;
-    attempts: ElementAttempt[];
-    raw_answer?: RawAnswer;
 }
 
 /** Props every exercise renderer gains for the two-phase

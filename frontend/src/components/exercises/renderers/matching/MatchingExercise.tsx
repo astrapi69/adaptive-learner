@@ -43,7 +43,7 @@ import {
     readMatchingResolveEffect,
     type MatchingResolveEffect,
 } from "../../../../lib/learning/matchingResolvePref";
-import {useControlledExercise} from "../../../../lib/exercises/useControlledExercise";
+import {useControlledExercise} from "../../shell/useControlledExercise";
 import {seededShuffle} from "../../../../lib/exercises/grading/seeded-shuffle";
 import {mountShuffleSeed} from "../../../../lib/random";
 import {

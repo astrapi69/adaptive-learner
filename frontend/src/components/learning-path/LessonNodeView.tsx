@@ -15,32 +15,7 @@ import {memo} from "react";
 import {Lock, Star} from "lucide-react";
 
 import {useI18n} from "../../hooks/ui/useI18n";
-
-export type LessonNodeStatus =
-    | "not_started"
-    | "in_progress"
-    | "paused"
-    | "completed"
-    | "mastered";
-
-export interface LessonNodeData {
-    lessonNumber: number;
-    title: string;
-    stars: number;
-    status: LessonNodeStatus;
-    receptiveMastered: boolean;
-    productiveMastered: boolean;
-    xp: number;
-    exerciseCount: number;
-    recommended: boolean;
-    locked: boolean;
-    lockReason?: string;
-    /** Navigation target (set when not locked). */
-    setSlug: string;
-    setId: string;
-    lessonFilename: string;
-    [key: string]: unknown;
-}
+import type {LessonNodeData} from "../../lib/learning-path/node-data";
 
 const TITLE_MAX = 20;
 
