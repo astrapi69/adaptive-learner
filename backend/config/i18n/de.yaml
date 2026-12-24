@@ -1220,6 +1220,14 @@ backup:
   reset_shared_sets_note: "Die Sets teilen sich alle Profile auf diesem Gerät. Das Zurücksetzen ändert sie für jedes Profil."
   reset_foreign_unavailable: "Diese Sicherung gehört zu einem anderen Lernprofil. Ein Zurücksetzen würde alles im aktiven Profil durch die Daten des anderen ersetzen, deshalb lässt sie sich nur zusammenführen."
   reset_failed: "Das Zurücksetzen wurde nicht ausgeführt. Es wurde nichts geändert."
+  include_content: "Heruntergeladene Inhalte einschließen"
+  include_content_hint: "Ist das aus, kommen heruntergeladene Sets als Verweis in die Sicherung und werden beim Wiederherstellen erneut heruntergeladen; so bleibt die Datei klein. Deine eigenen Sets, Sets, die ihre Quelle nicht mehr anbietet, und Sets, deren Quelle nicht antwortet, kommen immer vollständig hinein."
+  restore_content_downloading: "{count} Sets aus der Sicherung werden heruntergeladen…"
+  restore_content_downloading_one: "„{title}“ aus der Sicherung wird heruntergeladen…"
+  restore_content_downloaded: "{count} Sets aus der Sicherung sind heruntergeladen."
+  restore_content_downloaded_one: "„{title}“ aus der Sicherung ist heruntergeladen."
+  restore_content_failed: "{count} Sets aus der Sicherung konnten nicht heruntergeladen werden: {titles}. Lade sie herunter, wenn du online bist."
+  restore_content_failed_one: "„{title}“ aus der Sicherung konnte nicht heruntergeladen werden. Lade es herunter, wenn du online bist."
   auto_compare_as_a: Als A vergleichen
   auto_compare_as_b: Als B vergleichen
   compare_auto_label: Auto-Sicherung {{date}}
