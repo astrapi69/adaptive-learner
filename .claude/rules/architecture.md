@@ -72,6 +72,8 @@ Business logic stays in the service: validation, orchestration, transaction-boun
 
 **Plugins are NOT yet migrated** (EXP-024 Phase 2). Plugin route modules still use `Session` directly; where a plugin handler resolves an API key it wraps `SqlAlchemySettingsRepository(db)` inline at the call site. New CORE services use the repository pattern; new plugin services may keep direct `Session` until Phase 2 lands.
 
+`backend/tests/test_layer_boundaries.py` pins the core side by import scans (family rule DC-035): no module under `backend/app/services/` imports `fastapi` or `starlette`, and no module under `backend/app/routers/` imports `sqlalchemy`. Its allowlists only shrink; the routers' one is empty since #4232.
+
 ### Plugin installation
 
 Plugins ship as packages under `plugins/` and register through entry points. There is no runtime install path: the ZIP install inherited from the Bibliogon foundation was stripped with the skeleton (76baa1147), and its leftover scan of an install directory was removed in #3446. A third-party install path is a new architecture decision.
@@ -173,7 +175,7 @@ TipTap JSON is stored in: `SessionNote.body`, `Curriculum.description`, `Lesson.
 
 ### Persistence — dual storage abstraction
 
-Adaptive Learner ships with TWO independent storage backings, selected by the user in Settings (reload required to switch). Every page + component reads via `getStorage()` → `IStorageService` so the same code runs against either backing.
+Adaptive Learner ships with TWO independent storage backings, selected by the user in Settings (reload required to switch). Every page + component reads through a use case in `application/` where one exists, otherwise via `getStorage()` → `IStorageService`, so the same code runs against either backing.
 
 #### ApiStorage (default)
 
@@ -223,14 +225,22 @@ The sync feature is seen from three device roles, each needing a different slice
 
 Full reference: docs/policies/SYNC-ARCHITECTURE.md. Origin: issue #51; state policy revised in #335.
 
+### Use cases and layer direction (#4232, #4233)
+
+A use case is one user action end to end, in `frontend/src/application/<area>/<action>.ts`; the area's `index.ts` re-exports it. It orders the action's steps over `lib/` and the storage, and takes what it acts through as ports (the storage namespace, `t`, `notify`, connectivity), so a test drives it with fakes; a builder beside it gives the app's own ports. Errors pass through: the calling screen catches them and raises the toast. Example: `application/backup/restore-backup.ts`, shared by Settings > Data and the onboarding restore.
+
+`frontend/src/test/layer-boundaries.test.ts` pins the direction by direct imports (DC-035; its lists only shrink): `lib/` and `storage/` import no React package and nothing from `components/`, `pages/`, `hooks/`; `application/` imports no React package and reaches only `application/`, `lib/`, `storage/`, `types/`, so `utils/notify`, `shared/` and the UI folders stay out.
+
+Where a flow goes (owner decision 2026-12-24, #4233): a new user action with storage calls gets a use case; an existing flow moves when a change alters its storage calls, in its own PR, not as a side effect of a style or text fix. `lib/` keeps the rules and single-step helpers, those that call `getStorage()` included. A use case tested with fake ports proves the order, not either storage mode; that proof stays with the backings (lessons/content-storage.md "One-mode fix"). Another driver reuses the domain and the use cases and rebuilds its own surface; outside the browser it also needs its own storage adapter.
+
 ### Data flow
 
 ```
-API mode:    UI (React) -> getStorage() (ApiStorage) -> api.* -> FastAPI router -> service -> repository -> SQLAlchemy -> SQLite
-Dexie mode:  UI (React) -> getStorage() (DexieStorage) -> Dexie -> IndexedDB
+API mode:    UI (React) -> [application/ use case] -> getStorage() (ApiStorage) -> api.* -> FastAPI router -> service -> repository -> SQLAlchemy -> SQLite
+Dexie mode:  UI (React) -> [application/ use case] -> getStorage() (DexieStorage) -> Dexie -> IndexedDB
 ```
 
-Unidirectional. No direct DB access from routers. Core request services reach the DB only through a repository interface (EXP-024; plugins still use SQLAlchemy directly pending Phase 2). No frontend code in the backend. No `fetch()` or `api.*` calls outside the storage abstraction.
+The use case step exists where a flow has moved (above). Unidirectional. No direct DB access from routers. Core request services reach the DB only through a repository interface (EXP-024; plugins still use SQLAlchemy directly pending Phase 2). No frontend code in the backend. No `fetch()` or `api.*` calls outside the storage abstraction.
 
 ### Error handling
 
