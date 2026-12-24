@@ -1228,6 +1228,10 @@ backup:
   restore_content_downloaded_one: "„{title}“ aus der Sicherung ist heruntergeladen."
   restore_content_failed: "{count} Sets aus der Sicherung konnten nicht heruntergeladen werden: {titles}. Lade sie herunter, wenn du online bist."
   restore_content_failed_one: "„{title}“ aus der Sicherung konnte nicht heruntergeladen werden. Lade es herunter, wenn du online bist."
+  restore_content_held: "{count} Sets aus der Sicherung wurden nicht heruntergeladen, weil ihre aktuelle Version Übungen ändert, in denen du Fortschritt hast: {titles}. Lade sie unter „Meine Inhalte“ herunter, um zu entscheiden, was mit diesem Fortschritt geschieht."
+  restore_content_held_one: "„{title}“ aus der Sicherung wurde nicht heruntergeladen, weil seine aktuelle Version Übungen ändert, in denen du Fortschritt hast. Lade es unter „Meine Inhalte“ herunter, um zu entscheiden, was mit diesem Fortschritt geschieht."
+  restore_content_unconnected: "{count} Sets aus der Sicherung konnten nicht heruntergeladen werden, weil ihre Quellen auf diesem Gerät nicht verbunden sind: {titles}. Verbinde die Quellen unter Einstellungen, Inhalts-Repositories."
+  restore_content_unconnected_one: "„{title}“ aus der Sicherung konnte nicht heruntergeladen werden, weil seine Quelle {source} auf diesem Gerät nicht verbunden ist. Verbinde sie unter Einstellungen, Inhalts-Repositories."
   auto_compare_as_a: Als A vergleichen
   auto_compare_as_b: Als B vergleichen
   compare_auto_label: Auto-Sicherung {{date}}
