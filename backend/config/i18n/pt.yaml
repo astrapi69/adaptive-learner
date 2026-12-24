@@ -1228,6 +1228,10 @@ backup:
   restore_content_downloaded_one: "\"{title}\" do backup foi baixado."
   restore_content_failed: "{count} sets do backup não puderam ser baixados: {titles}. Baixe-os quando estiver online."
   restore_content_failed_one: "\"{title}\" do backup não pôde ser baixado. Baixe-o quando estiver online."
+  restore_content_held: "{count} sets do backup não foram baixados porque a versão atual deles muda exercícios em que você tem progresso: {titles}. Baixe-os em Meu conteúdo para decidir o que acontece com esse progresso."
+  restore_content_held_one: "\"{title}\" do backup não foi baixado porque a versão atual dele muda exercícios em que você tem progresso. Baixe-o em Meu conteúdo para decidir o que acontece com esse progresso."
+  restore_content_unconnected: "{count} sets do backup não puderam ser baixados porque as fontes deles não estão conectadas neste dispositivo: {titles}. Conecte as fontes em Configurações, Repositórios de conteúdo."
+  restore_content_unconnected_one: "\"{title}\" do backup não pôde ser baixado porque a fonte {source} dele não está conectada neste dispositivo. Conecte-a em Configurações, Repositórios de conteúdo."
   auto_compare_as_a: Comparar como A
   auto_compare_as_b: Comparar como B
   compare_auto_label: Backup automático {{date}}
