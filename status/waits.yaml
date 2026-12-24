@@ -2,7 +2,7 @@
 #
 # One entry per open issue in a repository of status/repos.yaml, keyed repo#N.
 # Read by scripts/status_board.py into BOARD.md and STATUS.md; `make status-check`
-# fails when an open issue has no entry, an entry belongs to a closed issue, or an
+# fails when an open issue has no entry or no P0..P5 label, an entry belongs to a closed issue, or an
 # issue moved after `checked` (check the classification again).
 #
 #   summary     the title as half a sentence

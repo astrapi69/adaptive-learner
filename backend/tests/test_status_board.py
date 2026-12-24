@@ -11,15 +11,19 @@ from __future__ import annotations
 
 import sys
 import urllib.error
+from dataclasses import replace
 from datetime import UTC, date, datetime
 from pathlib import Path
 
 import pytest
+import yaml
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "scripts"))
 
+import status_board  # noqa: E402
 from status_board import (  # noqa: E402
+    LEVELS,
     STATUS_REPORT_MARKER,
     Entry,
     FetchError,
@@ -117,7 +121,7 @@ def _clean():
     issues = [
         _issue("app", 1, labels=("P1", "bug")),
         _issue("app", 2, labels=("P3",)),
-        _issue("engine", 5),
+        _issue("engine", 5, labels=("P2",)),
     ]
     entries = {
         "app#1": _entry("app#1"),
@@ -798,6 +802,69 @@ def test_check_flags_an_unlisted_ecosystem_repository():
     snap, entries = _clean()
     snap = _snapshot(list(snap.issues.values()), ecosystem_repos=("app", "engine", "alc-new"))
     assert any("alc-new" in f for f in _check(snap, entries))
+
+
+def _without_level(snap: Snapshot, key: str) -> Snapshot:
+    """Return ``snap`` with the ``P`` label of ``key`` removed, other labels kept."""
+    issues = [
+        replace(i, labels=tuple(lbl for lbl in i.labels if lbl not in LEVELS))
+        if issue_key(i.repo, i.number) == key
+        else i
+        for i in snap.issues.values()
+    ]
+    return _snapshot(issues)
+
+
+def test_check_flags_an_open_issue_without_a_level():
+    """A row without a level sorts below P5 and stays there, so none may reach the board."""
+    snap, entries = _clean()
+    snap = _without_level(snap, "app#1")
+    assert any("app#1" in f and "no level" in f for f in _check(snap, entries))
+
+
+def _write_root(root: Path, entries: dict[str, Entry]) -> None:
+    """Write the ``status/waits.yaml`` that ``main`` reads, from fixture entries."""
+    issues = {}
+    for key, entry in entries.items():
+        item = {
+            "summary": entry.summary,
+            "waits": entry.waits,
+            "detail": entry.detail,
+            "evidence": entry.evidence,
+            "checked": entry.checked.isoformat(),
+        }
+        if entry.blocked_by:
+            item["blocked_by"] = list(entry.blocked_by)
+        if entry.needed_by:
+            item["needed_by"] = entry.needed_by
+        issues[key] = item
+    (root / "status").mkdir()
+    (root / "status/waits.yaml").write_text(yaml.safe_dump({"issues": issues}), "utf-8")
+
+
+def _render(root: Path, snap: Snapshot, monkeypatch) -> int:
+    """Run ``main render`` against ``root`` with ``snap`` in place of the GitHub reads."""
+    monkeypatch.setattr(
+        status_board, "fetch_snapshot", lambda _root, _entries, *, with_ecosystem: (snap, {})
+    )
+    return status_board.main(["render", "--root", str(root)])
+
+
+def test_render_writes_both_files_on_a_clean_fixture(tmp_path, monkeypatch):
+    """Counter-probe: the refusal below is not the harness failing for another reason."""
+    snap, entries = _clean()
+    _write_root(tmp_path, entries)
+    assert _render(tmp_path, snap, monkeypatch) == 0
+    assert (tmp_path / "BOARD.md").is_file()
+    assert (tmp_path / "STATUS.md").is_file()
+
+
+def test_render_refuses_an_open_issue_without_a_level(tmp_path, monkeypatch, capsys):
+    snap, entries = _clean()
+    _write_root(tmp_path, entries)
+    assert _render(tmp_path, _without_level(snap, "app#1"), monkeypatch) == 1
+    assert not (tmp_path / "BOARD.md").exists()
+    assert "app#1" in capsys.readouterr().err
 
 
 def test_report_issue_is_excluded_by_its_marker():
