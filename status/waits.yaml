@@ -148,12 +148,6 @@ issues:
     detail: "Unblocked: the blocking-warnings switch of #83 merged on 2026-12-24 (#113); the order in the issue starts with alc-books and alc-traffic-knowledge declaring purpose on their 8 lessons."
     evidence: https://github.com/astrapi69/adaptive-learner-content-template/pull/113
     checked: 2026-12-24
-  adaptive-learner-content-template#64:
-    summary: "mirror the corrected prose lines into the nine content repositories"
-    waits: decision
-    detail: "Measured done on 2026-12-23: the prose gate blocks in all 11 repositories and no file outside schema/ holds an em-dash; no PR named the issue, so closing it is the owner's act."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/64#issuecomment-7994896461
-    checked: 2026-12-23
   alc-books#54:
     summary: "check a lesson set against the book it is made from: sentences, values, code blocks, table rows"
     waits: nothing
