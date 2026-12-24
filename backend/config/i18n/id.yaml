@@ -1220,6 +1220,14 @@ backup:
   reset_shared_sets_note: "Set dibagikan oleh semua profil di perangkat ini. Penyetelan ulang mengubahnya untuk setiap profil."
   reset_foreign_unavailable: "Cadangan ini milik profil belajar lain. Penyetelan ulang akan mengganti semua isi profil aktif dengan data profil lain itu, sehingga cadangan ini hanya dapat digabungkan."
   reset_failed: "Penyetelan ulang tidak diterapkan. Tidak ada yang diubah."
+  include_content: "Sertakan konten yang diunduh"
+  include_content_hint: "Jika nonaktif, set yang Anda unduh masuk ke cadangan sebagai referensi dan diunduh lagi saat cadangan dipulihkan, sehingga berkasnya tetap kecil. Set Anda sendiri, set yang tidak lagi ditawarkan oleh sumbernya, dan set yang sumbernya tidak merespons selalu masuk secara lengkap."
+  restore_content_downloading: "Mengunduh {count} set dari cadangan…"
+  restore_content_downloading_one: "Mengunduh \"{title}\" dari cadangan…"
+  restore_content_downloaded: "{count} set dari cadangan telah diunduh."
+  restore_content_downloaded_one: "\"{title}\" dari cadangan telah diunduh."
+  restore_content_failed: "{count} set dari cadangan tidak dapat diunduh: {titles}. Unduh set tersebut saat Anda online."
+  restore_content_failed_one: "\"{title}\" dari cadangan tidak dapat diunduh. Unduh set ini saat Anda online."
   auto_compare_as_a: Bandingkan sebagai A
   auto_compare_as_b: Bandingkan sebagai B
   compare_auto_label: Pencadangan otomatis {{date}}
