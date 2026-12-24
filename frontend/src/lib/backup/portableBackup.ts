@@ -31,24 +31,28 @@ import {withContentReferences} from "./references";
 /** How a full backup is made. */
 interface PortableBackupOptions {
     /** Every downloaded set in full instead of a reference to the sets
-     *  their source still offers (#4145). Off by default. */
+     *  their source still offers (#4145). The backup export of Settings
+     *  passes its option, off by default there; a path without that option
+     *  (the safety backup before a reset, the recovery offer, the selective
+     *  export) leaves this out and keeps every set in full, so it never makes
+     *  a restore depend on the network without the learner having chosen
+     *  it. */
     includeDownloadedContent?: boolean;
 }
 
 /** The storage export, its offered downloaded sets named instead of carried
- *  (#4145) unless ``includeDownloadedContent`` is set, plus the
+ *  (#4145) when ``includeDownloadedContent`` is false, plus the
  *  ``local_storage``, ``plugin_settings`` and ``ai_validation_results``
  *  blocks. */
 export async function exportPortableBackup(
     userId: string,
-    options: PortableBackupOptions = {},
+    {includeDownloadedContent = true}: PortableBackupOptions = {},
 ): Promise<BackupPayload> {
     const storage = getStorage();
     const exported = await storage.backup.export(userId);
-    const content =
-        options.includeDownloadedContent === true
-            ? exported
-            : await withContentReferences(exported, storage.contentLoader);
+    const content = includeDownloadedContent
+        ? exported
+        : await withContentReferences(exported, storage.contentLoader);
     return withAiValidationSnapshot(await withPluginSettingsSnapshot(withLocalStorageSnapshot(content)));
 }
 

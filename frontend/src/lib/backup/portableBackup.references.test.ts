@@ -1,8 +1,11 @@
 /**
- * #4145 - every full backup goes through ``exportPortableBackup``: by default
- * a downloaded set its source still offers is named instead of carried; the
- * option "Include downloaded content" carries every set and does not ask the
- * sources.
+ * #4145 - every full backup goes through ``exportPortableBackup``. The backup
+ * export of Settings names a downloaded set its source still offers instead
+ * of carrying it, unless the learner includes the downloaded content. A path
+ * without that option (the safety backup before a reset, the recovery
+ * offer, the selective export) keeps every set in full, as before: it never
+ * makes a restore depend on the network without the learner having chosen
+ * it (review of #4145, parked under the cautious assumption).
  */
 
 import {beforeEach, describe, expect, it, vi} from "vitest";
@@ -61,8 +64,8 @@ beforeEach(() => {
 });
 
 describe("exportPortableBackup and the downloaded sets (#4145)", () => {
-    it("names an offered downloaded set by default", async () => {
-        const payload = await exportPortableBackup("u-1");
+    it("names an offered downloaded set when the learner leaves the content out", async () => {
+        const payload = await exportPortableBackup("u-1", {includeDownloadedContent: false});
 
         expect(payload.content_sets).toEqual([]);
         expect(payload.content_set_refs).toEqual([
@@ -70,8 +73,11 @@ describe("exportPortableBackup and the downloaded sets (#4145)", () => {
         ]);
     });
 
-    it("carries every set when the learner includes the downloaded content", async () => {
-        const payload = await exportPortableBackup("u-1", {includeDownloadedContent: true});
+    it.each([
+        ["the learner includes the downloaded content", {includeDownloadedContent: true}],
+        ["a path without the option", undefined],
+    ])("carries every set when %s", async (_case, options) => {
+        const payload = await exportPortableBackup("u-1", options);
 
         expect(payload.content_sets).toEqual([SET]);
         expect(payload.content_set_refs).toBeUndefined();
