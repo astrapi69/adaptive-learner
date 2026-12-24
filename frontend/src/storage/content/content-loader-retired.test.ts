@@ -11,6 +11,10 @@
  *
  * The API-mode half of the same rule is pinned in the content-loader
  * plugin's ``TestRetiredSets`` (lessons/content-storage.md, #2053).
+ *
+ * The same answer decides ``offered`` (#4145): a set its answering source
+ * lists, downloaded or not. The backup references only an offered set and
+ * carries every other one in full; the API half is ``TestOfferedSets``.
  */
 
 import "fake-indexeddb/auto";
@@ -69,6 +73,13 @@ async function cache(source: string, setId: string): Promise<void> {
 function retiredOf(list: ContentSetsList): Record<string, boolean> {
   return Object.fromEntries(
     list.sets.map((entry) => [`${entry.source}#${entry.id}`, entry.retired === true]),
+  );
+}
+
+/** Every listed set's offered flag, keyed ``source#id``. */
+function offeredOf(list: ContentSetsList): Record<string, boolean> {
+  return Object.fromEntries(
+    list.sets.map((entry) => [`${entry.source}#${entry.id}`, entry.offered === true]),
   );
 }
 
@@ -143,5 +154,53 @@ describe("listSetsDexie and sets their source no longer offers (#4148)", () => {
     const list = await listSetsDexie(SOURCES);
 
     expect(retiredOf(list)[`${USER_GENERATED_SOURCE}#my-lesson`]).toBe(false);
+  });
+});
+
+describe("listSetsDexie and the sets an answering source offers (#4145)", () => {
+  it("marks every set an answered source lists as offered, downloaded or not", async () => {
+    await cache(SOURCE, "kept");
+    await cache(SOURCE, "gone");
+    serve(async () => new Response(manifest("kept", "fresh"), { status: 200 }));
+
+    const list = await listSetsDexie(SOURCES);
+
+    expect(offeredOf(list)).toEqual({
+      [`${SOURCE}#kept`]: true,
+      [`${SOURCE}#fresh`]: true,
+      [`${SOURCE}#gone`]: false,
+    });
+  });
+
+  it.each([
+    ["answers 404", async () => new Response("not found", { status: 404 })],
+    [
+      "is unreachable",
+      async (): Promise<Response> => {
+        throw new TypeError("Failed to fetch");
+      },
+    ],
+    ["serves an unreadable manifest", async () => new Response("sets: [", { status: 200 })],
+  ])("offers nothing while the source %s", async (_label, respond) => {
+    await cache(SOURCE, "kept");
+    serve(respond);
+
+    const list = await listSetsDexie(SOURCES);
+
+    expect(offeredOf(list)).toEqual({ [`${SOURCE}#kept`]: false });
+  });
+
+  it("does not offer a set from a source it did not ask, nor a learner's own set", async () => {
+    await cache("kim/elsewhere", "downloaded-elsewhere");
+    await cache(USER_GENERATED_SOURCE, "my-lesson");
+    serve(async () => new Response(manifest("kept"), { status: 200 }));
+
+    const list = await listSetsDexie(SOURCES);
+
+    expect(offeredOf(list)).toEqual({
+      [`${SOURCE}#kept`]: true,
+      "kim/elsewhere#downloaded-elsewhere": false,
+      [`${USER_GENERATED_SOURCE}#my-lesson`]: false,
+    });
   });
 });

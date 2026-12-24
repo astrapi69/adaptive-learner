@@ -87,6 +87,10 @@ class SetEntry:
     # #4148: the set is cached, and its source answered without listing it.
     # A flag beside the lifecycle status; the set stays listed and playable.
     retired: bool = False
+    # #4145: the set's source answered and its manifest lists the set,
+    # cached or not. The backup references only such a set and carries
+    # every other one in full.
+    offered: bool = False
 
 
 BUNDLED_SOURCE_PREFIX = "bundled:"
@@ -262,7 +266,8 @@ class ContentLoaderService:
 
         A cached set its source answered without listing comes back with
         ``retired`` set (#4148); a source that did not answer, or that was
-        not asked, retires nothing.
+        not asked, retires nothing. A set an answering source lists comes
+        back with ``offered`` set (#4145), cached or not; no other set does.
         """
         entries, listed_by_source = await self._upstream_entries()
         # Collapse same-id sets advertised by more than one source
@@ -334,6 +339,7 @@ class ContentLoaderService:
             set=content_set,
             cached_version=cached,
             update_available=cached is not None and cached != content_set.version,
+            offered=True,
         )
 
     def _with_download_time(self, entry: SetEntry) -> SetEntry:
