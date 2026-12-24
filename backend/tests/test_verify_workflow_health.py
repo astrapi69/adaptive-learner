@@ -60,8 +60,25 @@ case "$endpoint" in
     wf_id=$(printf '%s' "$endpoint" | sed -E 's|.*/workflows/([0-9]+)/runs.*|\\1|')
     cat "$GH_STUB_DIR/success_${wf_id}.json" ;;
   *"/actions/workflows/"*)
+    # Applies `event` and `per_page` as the API does (#4240): runs of other
+    # events are left out, and a page holds at most per_page runs (default
+    # 30), newest first as the fixture lists them.
     wf_id=$(printf '%s' "$endpoint" | sed -E 's|.*/workflows/([0-9]+)/runs.*|\\1|')
-    cat "$GH_STUB_DIR/runs_${wf_id}.json" ;;
+    python3 - "$GH_STUB_DIR/runs_${wf_id}.json" "$endpoint" <<'PY'
+import json
+import sys
+import urllib.parse
+
+path, endpoint = sys.argv[1], sys.argv[2]
+query = urllib.parse.parse_qs(endpoint.partition("?")[2])
+with open(path) as handle:
+    runs = json.load(handle)["workflow_runs"]
+if "event" in query:
+    runs = [run for run in runs if run.get("event") == query["event"][0]]
+per_page = int(query.get("per_page", ["30"])[0])
+print(json.dumps({"workflow_runs": runs[:per_page]}))
+PY
+    ;;
   *) exit 1 ;;
 esac
 """
@@ -241,6 +258,31 @@ def test_rollup_ignores_red_runs_older_than_the_window(tmp_path: Path) -> None:
         },
     )
     assert result.returncode == 0, result.stdout
+
+
+def _behind_pull_request_runs(counted: dict) -> list[dict]:
+    """Thirty pull_request runs newer than ``counted``, as on a gate that runs on every PR.
+
+    complexity-check on 2026-12-23: its newest 30 completed runs were all
+    pull_request runs, its scheduled run of that morning came after them (#4240).
+    """
+    return [_run("pull_request", "success", hours_ago=1) for _ in range(30)] + [counted]
+
+
+def test_rollup_misses_a_red_scheduled_run_behind_thirty_pull_request_runs(
+    tmp_path: Path,
+) -> None:
+    """Pins today's behaviour (#4240): the red nightly is not seen."""
+    result = _invoke(
+        tmp_path,
+        [_workflow(1, "Complexity", "complexity.yml"), _workflow(2, "Nightly", "nightly.yml")],
+        {
+            1: _behind_pull_request_runs(_run("schedule", "failure", hours_ago=20)),
+            2: [_run("schedule", "success")],
+        },
+    )
+    assert result.returncode == 0, result.stdout
+    assert "no schedule/push run in window       .github/workflows/complexity.yml" in result.stdout
 
 
 def test_rollup_fails_closed_when_the_api_errors(tmp_path: Path) -> None:
