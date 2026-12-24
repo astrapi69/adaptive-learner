@@ -15,6 +15,10 @@ restart, which is a tiny price).
 
 If a future deployment scales to multiple workers, swap the
 backing store for Redis without changing the public functions.
+
+``pair_user`` and ``redeem_pairing`` are the two pairing use cases the
+``/api/sync/pair`` endpoints call: they look the user up through
+``UsersRepository``, so the router never touches the database (#4232).
 """
 
 from __future__ import annotations
@@ -23,6 +27,13 @@ import secrets
 import threading
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from typing import TYPE_CHECKING
+
+from app.exceptions import NotFoundError
+
+if TYPE_CHECKING:
+    from app.models import User
+    from app.repositories.users_repo import UsersRepository
 
 # 5-minute TTL per the project spec. Long enough to scan / type
 # in, short enough that a leaked token has near-zero residual
@@ -101,6 +112,51 @@ def verify_token(token: str) -> PairingToken | None:
         return existing
 
 
+def pair_user(users: UsersRepository, user_id: str) -> PairingToken:
+    """Mint a pairing token for an existing user (``POST /pair/generate``).
+
+    Args:
+        users: The user repository of the request.
+        user_id: The user the desktop pairs a device for.
+
+    Returns:
+        The fresh one-time token, carrying the user's id and name.
+
+    Raises:
+        NotFoundError: when no user has ``user_id``.
+    """
+    user = users.get_by_id(user_id)
+    if user is None:
+        raise NotFoundError(f"User {user_id!r} not found.")
+    return generate_token(user.id, user.name)
+
+
+def redeem_pairing(users: UsersRepository, token: str) -> User:
+    """Consume a pairing token and return its user (``POST /pair/verify``).
+
+    The token is consumed before the user is read, so a token whose user
+    was deleted after the mint is spent as well.
+
+    Args:
+        users: The user repository of the request.
+        token: The token the phone scanned or pasted.
+
+    Returns:
+        The user the phone adopts for its sync calls.
+
+    Raises:
+        NotFoundError: when the token is unknown, expired or already used,
+            or when its user no longer exists.
+    """
+    paired = verify_token(token)
+    if paired is None:
+        raise NotFoundError("Pairing token is invalid, expired, or already used.")
+    user = users.get_by_id(paired.user_id)
+    if user is None:
+        raise NotFoundError(f"User {paired.user_id!r} not found.")
+    return user
+
+
 def _purge_expired_locked() -> None:
     """Drop expired tokens. Caller holds ``_lock``."""
     now = _now()
@@ -125,5 +181,7 @@ __all__ = [
     "PairingToken",
     "_reset_for_tests",
     "generate_token",
+    "pair_user",
+    "redeem_pairing",
     "verify_token",
 ]
