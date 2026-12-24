@@ -247,6 +247,18 @@ jobs:
         working-directory: backend
         run: poetry run pytest -q tests/test_e2e_path_isolation.py tests/test_e2e_no_focused_tests.py
 
+      # Backend layer boundaries (#4175, #4232; family rule DC-035): the scan
+      # reads backend/app/services and backend/app/routers through read_text
+      # and imports neither, so testmon never selects it for the router that
+      # adds a sqlalchemy import (the selection gap of lessons/ci-gates.md,
+      # #1620/#1665). It runs as a fixed step on every backend PR, the
+      # counterpart of the frontend step "Layer boundaries of lib (#4175)".
+      # A push runs the full suite, which includes it.
+      - name: Backend layer boundaries (#4175)
+        if: github.event_name == 'pull_request' && needs.changes.outputs.backend == 'true' && needs.changes.outputs.i18n_only != 'true'
+        working-directory: backend
+        run: poetry run pytest -q tests/test_layer_boundaries.py
+
       # #2281: the committed schema/openapi.json must match the spec the
       # booted app serves (13/13 plugins asserted before comparing; fails
       # closed). Runs as an explicit step, not only via the pytest suite,
