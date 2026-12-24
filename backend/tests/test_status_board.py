@@ -9,10 +9,11 @@ clean fixture must stay green - a check that cannot fail proves nothing
 
 from __future__ import annotations
 
+import base64
 import sys
 import urllib.error
 from dataclasses import replace
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -26,8 +27,6 @@ from status_board import (  # noqa: E402
     LEVELS,
     STATUS_REPORT_MARKER,
     Entry,
-    FetchError,
-    GitHub,
     Issue,
     RepoConfig,
     Snapshot,
@@ -49,7 +48,16 @@ from status_board import (  # noqa: E402
     render_status,
     stale_rows,
 )
+from status_github import FetchError, GitHub  # noqa: E402
 from status_movement import works_on  # noqa: E402
+from status_schedules import (  # noqa: E402
+    ScheduledWorkflow,
+    at_least_weekly,
+    fetch_schedules,
+    schedule_findings,
+    schedule_summary,
+    workflow_crons,
+)
 
 T0 = datetime(2026, 10, 29, 12, 0, tzinfo=UTC)
 GEN = datetime(2026, 10, 29, 13, 0, tzinfo=UTC)
@@ -100,6 +108,7 @@ REPOS = (
     RepoConfig(name="app", role="the app", release="github"),
     RepoConfig(name="engine", role="the engine", release="tag", npm="engine-pkg"),
 )
+REPO_NAMES = tuple(repo.name for repo in REPOS)
 
 
 def _snapshot(issues: list[Issue], **kw) -> Snapshot:
@@ -845,7 +854,7 @@ def _write_root(root: Path, entries: dict[str, Entry]) -> None:
 def _render(root: Path, snap: Snapshot, monkeypatch) -> int:
     """Run ``main render`` against ``root`` with ``snap`` in place of the GitHub reads."""
     monkeypatch.setattr(
-        status_board, "fetch_snapshot", lambda _root, _entries, *, with_ecosystem: (snap, {})
+        status_board, "fetch_snapshot", lambda _root, _entries, **_kwargs: (snap, {})
     )
     return status_board.main(["render", "--root", str(root)])
 
@@ -869,3 +878,329 @@ def test_render_refuses_an_open_issue_without_a_level(tmp_path, monkeypatch, cap
 
 def test_report_issue_is_excluded_by_its_marker():
     assert "status-board-report" in STATUS_REPORT_MARKER
+
+
+# --- scheduled workflows (#4241) -------------------------------------------------------
+
+
+def _wf(
+    name: str = "nightly.yml",
+    *,
+    repo: str = "app",
+    state: str = "active",
+    crons: tuple[str, ...] = ("17 5 * * *",),
+    last_run: datetime | None = GEN - timedelta(days=1),
+    created_at: datetime = datetime(2026, 1, 1, tzinfo=UTC),
+) -> ScheduledWorkflow:
+    return ScheduledWorkflow(
+        repo=repo,
+        path=f".github/workflows/{name}",
+        state=state,
+        crons=crons,
+        created_at=created_at,
+        last_run=last_run,
+    )
+
+
+@pytest.mark.parametrize(
+    ("cron", "expected"),
+    [
+        ("17 5 * * *", True),
+        ("30 3 * * 0", True),
+        ("0 6 * * 1-5", True),
+        ("0 0 1 * *", False),
+        ("0 0 * 6 *", False),
+        ("0 0 * *", False),
+    ],
+    ids=["daily", "weekly", "weekdays", "monthly", "one-month", "four-fields"],
+)
+def test_at_least_weekly_holds_only_when_day_of_month_and_month_are_open(cron, expected):
+    assert at_least_weekly(cron) is expected
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("on:\n  schedule:\n    - cron: '17 5 * * *'\n", ("17 5 * * *",)),
+        ('"on":\n  schedule:\n    - cron: "0 6 * * 1"\n', ("0 6 * * 1",)),
+        (
+            "on:\n  schedule:\n    - cron: '0 3 * * *'\n    - cron: '0 4 * * 0'\n",
+            ("0 3 * * *", "0 4 * * 0"),
+        ),
+        ("on:\n  pull_request:\n  workflow_dispatch:\n", ()),
+        ("on: push\n", ()),
+        ("name: no trigger\n", ()),
+    ],
+    ids=["bare-on-key", "quoted-on-key", "two-crons", "no-schedule", "string-trigger", "no-on"],
+)
+def test_workflow_crons_reads_the_schedule_of_a_workflow_file(text, expected):
+    assert workflow_crons(text) == expected
+
+
+def test_workflow_crons_raises_on_a_file_that_does_not_parse():
+    with pytest.raises(ValueError):
+        workflow_crons("on: [unclosed\n")
+
+
+def test_schedule_findings_report_a_stale_and_a_disabled_workflow_and_not_a_healthy_one():
+    """The counter-check of #4241: both broken ones are reported, the healthy one is not."""
+    findings = schedule_findings(
+        (
+            _wf("stale.yml", last_run=GEN - timedelta(days=12)),
+            _wf("off.yml", state="disabled_inactivity", last_run=GEN - timedelta(days=30)),
+            _wf("healthy.yml"),
+        ),
+        GEN,
+    )
+    assert len(findings) == 2, findings
+    assert any(
+        "stale.yml" in f and "last scheduled run 2026-10-17 13:00 UTC" in f for f in findings
+    )
+    assert [f for f in findings if "off.yml" in f] == [
+        "app .github/workflows/off.yml: scheduled workflow is disabled_inactivity, "
+        "its schedule does not run"
+    ]
+    assert not any("healthy.yml" in f for f in findings)
+
+
+@pytest.mark.parametrize(
+    ("age", "reported"),
+    [
+        (timedelta(days=9), False),
+        (timedelta(days=10), False),
+        (timedelta(days=10, minutes=1), True),
+    ],
+    ids=["nine-days", "exactly-ten-days", "ten-days-and-a-minute"],
+)
+def test_schedule_findings_threshold_is_ten_days(age, reported):
+    assert bool(schedule_findings((_wf(last_run=GEN - age),), GEN)) is reported
+
+
+@pytest.mark.parametrize(
+    ("created_ago", "reported"),
+    [(timedelta(days=11), True), (timedelta(days=2), False)],
+    ids=["created-eleven-days-ago", "created-two-days-ago"],
+)
+def test_a_workflow_without_any_scheduled_run_counts_from_its_creation(created_ago, reported):
+    findings = schedule_findings((_wf(last_run=None, created_at=GEN - created_ago),), GEN)
+    assert bool(findings) is reported
+    if reported:
+        assert "no scheduled run since it was created" in findings[0]
+
+
+def test_a_cron_rarer_than_weekly_is_reported_not_passed():
+    findings = schedule_findings((_wf(crons=("0 0 1 * *",)),), GEN)
+    assert len(findings) == 1
+    assert "runs less often than weekly" in findings[0]
+
+
+def test_check_reports_schedule_findings_and_passes_healthy_schedules():
+    snap, entries = _clean()
+    healthy = replace(snap, schedules=(_wf(), _wf("weekly.yml", repo="engine")))
+    assert _check(healthy, entries) == []
+    stale = replace(snap, schedules=(_wf(last_run=GEN - timedelta(days=11)),))
+    assert any("nightly.yml" in f for f in _check(stale, entries))
+
+
+def test_schedule_summary_says_per_repository_when_the_schedules_last_ran():
+    lines = schedule_summary(
+        (_wf("a.yml", last_run=GEN - timedelta(days=3)), _wf("b.yml", last_run=None)),
+        REPO_NAMES,
+        GEN,
+    )
+    assert lines[0].startswith("scheduled workflows: 2 in 2 repositories")
+    assert lines[1] == (
+        "  app: 2 scheduled, last runs 2026-10-26 13:00 .. 2026-10-26 13:00 UTC, 1 without a run"
+    )
+    assert lines[2] == "  engine: no scheduled workflow"
+
+
+NIGHTLY = "on:\n  schedule:\n    - cron: '17 5 * * *'\n  workflow_dispatch:\n"
+
+
+def _contents(text: str) -> dict:
+    return {"encoding": "base64", "content": base64.b64encode(text.encode()).decode()}
+
+
+class _FakeGitHub:
+    """Answers the schedule reads by path; an exception as the answer is raised.
+
+    ``None`` answers ``get_optional`` like a 404. An unexpected path fails
+    the test, so a read nobody planned for cannot pass unnoticed.
+    """
+
+    def __init__(self, answers: dict) -> None:
+        self.answers = answers
+        self.calls: list[str] = []
+
+    def _answer(self, path: str):
+        self.calls.append(path)
+        assert path in self.answers, f"unexpected read {path}"
+        answer = self.answers[path]
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+    def get(self, path: str):
+        answer = self._answer(path)
+        if answer is None:
+            raise FetchError(f"GET {path}: HTTP 404")
+        return answer
+
+    def get_optional(self, path: str):
+        return self._answer(path)
+
+
+def _schedule_answers() -> dict:
+    """Healthy: one daily workflow per repository, last run the day before GEN."""
+    answers: dict = {}
+    for repo in ("app", "engine"):
+        base = f"repos/o/{repo}/actions/workflows"
+        answers[f"{base}?per_page=100"] = {
+            "total_count": 1,
+            "workflows": [
+                {
+                    "id": 7,
+                    "path": ".github/workflows/nightly.yml",
+                    "state": "active",
+                    "created_at": "2026-01-01T00:00:00Z",
+                }
+            ],
+        }
+        answers[f"repos/o/{repo}/contents/.github/workflows/nightly.yml"] = _contents(NIGHTLY)
+        answers[f"{base}/7/runs?event=schedule&per_page=1"] = {
+            "workflow_runs": [{"event": "schedule", "created_at": "2026-10-28T12:30:00Z"}]
+        }
+    return answers
+
+
+def test_fetch_schedules_reads_only_workflows_scheduled_on_the_default_branch():
+    answers = _schedule_answers()
+    base = "repos/o/app/actions/workflows"
+    answers[f"{base}?per_page=100"]["total_count"] = 4
+    answers[f"{base}?per_page=100"]["workflows"] += [
+        {"id": 8, "path": "dynamic/pages/pages-build-deployment", "state": "active"},
+        {"id": 9, "path": ".github/workflows/gone.yml", "state": "active"},
+        {"id": 10, "path": ".github/workflows/pr.yml", "state": "active"},
+    ]
+    answers["repos/o/app/contents/.github/workflows/gone.yml"] = None
+    answers["repos/o/app/contents/.github/workflows/pr.yml"] = _contents("on:\n  pull_request:\n")
+    answers["repos/o/engine/actions/workflows/7/runs?event=schedule&per_page=1"] = {
+        "workflow_runs": []
+    }
+    gh = _FakeGitHub(answers)
+    found = fetch_schedules(gh, "o", REPO_NAMES)
+    assert [(wf.repo, wf.path) for wf in found] == [
+        ("app", ".github/workflows/nightly.yml"),
+        ("engine", ".github/workflows/nightly.yml"),
+    ]
+    assert found[0].crons == ("17 5 * * *",)
+    assert found[0].last_run == datetime(2026, 10, 28, 12, 30, tzinfo=UTC)
+    assert found[1].last_run is None
+    assert not any("dynamic/" in call for call in gh.calls)
+
+
+def _break_runs_read(answers: dict) -> None:
+    path = "repos/o/app/actions/workflows/7/runs?event=schedule&per_page=1"
+    answers[path] = FetchError("GET runs: HTTP 502")
+
+
+def _break_list_completeness(answers: dict) -> None:
+    answers["repos/o/app/actions/workflows?per_page=100"]["total_count"] = 150
+
+
+def _break_event_filter(answers: dict) -> None:
+    path = "repos/o/app/actions/workflows/7/runs?event=schedule&per_page=1"
+    answers[path]["workflow_runs"][0]["event"] = "pull_request"
+
+
+def _break_workflow_file(answers: dict) -> None:
+    answers["repos/o/app/contents/.github/workflows/nightly.yml"] = _contents("on: [unclosed\n")
+
+
+def _break_contents_encoding(answers: dict) -> None:
+    answers["repos/o/app/contents/.github/workflows/nightly.yml"] = {"encoding": "none"}
+
+
+def _break_state(answers: dict) -> None:
+    del answers["repos/o/app/actions/workflows?per_page=100"]["workflows"][0]["state"]
+
+
+def _schedule_nothing(answers: dict) -> None:
+    for repo in ("app", "engine"):
+        answers[f"repos/o/{repo}/contents/.github/workflows/nightly.yml"] = _contents(
+            "on:\n  pull_request:\n"
+        )
+
+
+@pytest.mark.parametrize(
+    "breakage",
+    [
+        _break_runs_read,
+        _break_list_completeness,
+        _break_event_filter,
+        _break_workflow_file,
+        _break_contents_encoding,
+        _break_state,
+        _schedule_nothing,
+    ],
+    ids=[
+        "runs-read-fails",
+        "workflow-list-incomplete",
+        "run-of-another-event",
+        "file-does-not-parse",
+        "contents-not-base64",
+        "no-workflow-state",
+        "nothing-scheduled-anywhere",
+    ],
+)
+def test_fetch_schedules_raises_instead_of_counting_a_failed_read_as_healthy(breakage):
+    answers = _schedule_answers()
+    breakage(answers)
+    with pytest.raises(FetchError):
+        fetch_schedules(_FakeGitHub(answers), "o", REPO_NAMES)
+
+
+def _check_main(tmp_path, monkeypatch, gh: _FakeGitHub, flags: list[str]) -> int:
+    """Render the clean fixture, then run ``main check`` with ``gh`` behind the schedule reads."""
+    snap, entries = _clean()
+    _write_root(tmp_path, entries)
+    assert _render(tmp_path, snap, monkeypatch) == 0
+
+    def fetch(_root, _entries, *, with_ecosystem, with_schedules=False):
+        schedules = (
+            fetch_schedules(gh, "o", tuple(r.name for r in snap.repos)) if with_schedules else ()
+        )
+        return replace(snap, schedules=schedules), {}
+
+    monkeypatch.setattr(status_board, "fetch_snapshot", fetch)
+    return status_board.main(["check", "--root", str(tmp_path), *flags])
+
+
+def test_check_with_schedules_passes_and_reports_each_repository(tmp_path, monkeypatch, capsys):
+    """Counter-probe for the two below: healthy schedules pass, and the summary is printed."""
+    code = _check_main(
+        tmp_path, monkeypatch, _FakeGitHub(_schedule_answers()), ["--with-schedules"]
+    )
+    out = capsys.readouterr().out
+    assert code == 0, out
+    assert "scheduled workflows: 2 in 2 repositories" in out
+    assert "  engine: 1 scheduled, last runs 2026-10-28 12:30 .. 2026-10-28 12:30 UTC" in out
+    assert "every scheduled workflow is active and ran" in out
+
+
+def test_check_with_schedules_cannot_check_when_a_schedule_read_fails(
+    tmp_path, monkeypatch, capsys
+):
+    answers = _schedule_answers()
+    _break_runs_read(answers)
+    code = _check_main(tmp_path, monkeypatch, _FakeGitHub(answers), ["--with-schedules"])
+    assert code == 2
+    assert "could not check" in capsys.readouterr().err
+
+
+def test_check_without_the_flag_reads_no_schedule(tmp_path, monkeypatch, capsys):
+    gh = _FakeGitHub({})
+    assert _check_main(tmp_path, monkeypatch, gh, []) == 0
+    assert gh.calls == []
+    assert "scheduled workflows" not in capsys.readouterr().out
