@@ -476,6 +476,76 @@ class TestRetiredSets:
         assert retired == {RETIRED_SET_ID: False}
 
 
+async def _offered_by_id(
+    cache_root: Path,
+    transport: httpx.MockTransport,
+    sources: list[SourceRef],
+) -> dict[str, bool]:
+    """The ``offered`` flag of every listed set, by set id."""
+    service = ContentLoaderService(cache_root=cache_root, sources=sources)
+    with _install_mock(transport):
+        entries = await service.list_sets()
+    return {entry.set.id: entry.offered for entry in entries}
+
+
+class TestOfferedSets:
+    """A set its source answered with and lists is offered (#4145).
+
+    The backup references only such a set and carries every other one in
+    full (owner decisions of 2026-12-23 on #4145): a set whose source did
+    not answer, or was not asked, may not be downloadable again, so it is
+    never offered. The Dexie half is pinned in
+    ``content-loader-retired.test.ts``.
+    """
+
+    async def test_the_sets_an_answered_source_lists_are_offered(self, tmp_path: Path) -> None:
+        _cache_set(tmp_path, SET_ID, REPO_MANIFEST)
+        _cache_set(tmp_path, RETIRED_SET_ID, RETIRED_SET_MANIFEST)
+        transport = _make_mock_transport(
+            {f"/{SOURCE}/{BRANCH}/manifest.yaml": REPO_MANIFEST},
+        )
+
+        offered = await _offered_by_id(
+            tmp_path, transport, [SourceRef(source=SOURCE, branch=BRANCH)]
+        )
+
+        assert offered == {SET_ID: True, RETIRED_SET_ID: False}
+
+    @pytest.mark.parametrize(
+        "transport_factory",
+        [
+            lambda: _make_mock_transport({f"/{SOURCE}/{BRANCH}/manifest.yaml": None}),
+            _unreachable_transport,
+            lambda: _make_mock_transport({f"/{SOURCE}/{BRANCH}/manifest.yaml": "sets: ["}),
+        ],
+        ids=["source answers 404", "source unreachable", "manifest unreadable"],
+    )
+    async def test_a_source_that_did_not_answer_offers_nothing(
+        self,
+        tmp_path: Path,
+        transport_factory: Callable[[], httpx.MockTransport],
+    ) -> None:
+        _cache_set(tmp_path, SET_ID, REPO_MANIFEST)
+
+        offered = await _offered_by_id(
+            tmp_path,
+            transport_factory(),
+            [SourceRef(source=SOURCE, branch=BRANCH)],
+        )
+
+        assert offered == {SET_ID: False}
+
+    async def test_a_cached_set_no_configured_source_was_asked_about_is_not_offered(
+        self,
+        tmp_path: Path,
+    ) -> None:
+        _cache_set(tmp_path, SET_ID, REPO_MANIFEST)
+
+        offered = await _offered_by_id(tmp_path, _unreachable_transport(), [])
+
+        assert offered == {SET_ID: False}
+
+
 # --- dedupe across sources --------------------------------------------
 
 

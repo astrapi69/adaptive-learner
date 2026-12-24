@@ -247,16 +247,19 @@ async function entriesForSource(
   if (!manifest || !Array.isArray(manifest.sets)) {
     return { entries: [], listedIds: null };
   }
+  // Every set of an answering source is offered (#4145): it can be
+  // downloaded again, so the backup references it instead of carrying it.
   const entries = await Promise.all(
     manifest.sets.map(async (parsed) => {
       const cached = await latestCachedRow(src.source, parsed.id);
-      return asContentSetEntry(
+      const entry = asContentSetEntry(
         src,
         parsed,
         cached ? cached.version : null,
         cached ? (cached.downloaded_at ?? null) : null,
         cached?.status ?? "active",
       );
+      return { ...entry, offered: true };
     }),
   );
   return { entries, listedIds: new Set(manifest.sets.map((parsed) => parsed.id)) };

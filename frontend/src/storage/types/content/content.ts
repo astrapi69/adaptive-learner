@@ -106,6 +106,12 @@ export interface ContentSetEntry {
    *  absent or ``false`` while its source is offline, fails or was not
    *  asked. */
   retired?: boolean;
+  /** #4145 - the set's source answered and its manifest lists the set,
+   *  downloaded or not, so it can be downloaded again. Set by the listing in
+   *  both modes, like {@link retired}; absent or ``false`` for a set whose
+   *  source is offline, fails, was not asked or dropped it, and for a
+   *  learner's own set. The backup references only an offered set. */
+  offered?: boolean;
   /** Optional set-level book (#769). When present, the lesson's "Vertiefe
    *  das Thema" section auto-inserts it as the first media item. */
   book?: ContentSetBook | null;
