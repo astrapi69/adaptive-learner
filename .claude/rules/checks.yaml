@@ -150,6 +150,13 @@ checks:
     wired_in: scripts/generate_pydantic_models.py --check; .github/workflows/ci.yml backend-tests step; backend/tests/test_pydantic_layer_single_writer.py; make sync-schema-check
     probe: script_exists=backend/tests/test_pydantic_layer_single_writer.py | ci_step=.github/workflows/ci.yml::backend-tests::Generated Pydantic layer drift gate (#3650)::generate_pydantic_models.py
 
+  - id: backend-layer-boundaries
+    verifies: no module under backend/app/services imports fastapi or starlette, and no module under backend/app/routers imports sqlalchemy beyond its shrinking allowlist; a scan of fewer modules than its floor fails (#4175, #4232)
+    rule: architecture.md "Repository pattern (data layer, EXP-024)"
+    status: active
+    wired_in: backend/tests/test_layer_boundaries.py; make test; .github/workflows/ci.yml fixed PR step "Backend layer boundaries (#4175)" on every backend PR (the scan reads the modules through read_text, so testmon never selects it); full suite on develop push
+    probe: script_exists=backend/tests/test_layer_boundaries.py | ci_step=.github/workflows/ci.yml::backend-tests::Backend layer boundaries (#4175)::test_layer_boundaries.py
+
   - id: ruff-format-plugins
     verifies: backend/app and every plugin module are ruff-formatted with the backend config; pre-commit (repo root, --config=backend/pyproject.toml) and CI (backend/ cwd) judge plugin code identically, including the import order (#3658)
     rule: code-hygiene.md "Formatting and linting (automatic)"
