@@ -29,7 +29,7 @@ import {cn} from "@/lib/utils";
 import {Input} from "@/components/ui/input";
 import InlineMarkdown from "../../../../shared/data-display/InlineMarkdown";
 import {deriveDictationAttempt} from "../../../../lib/srs/element-attempt";
-import {useControlledExercise} from "../../../../lib/exercises/useControlledExercise";
+import {useControlledExercise} from "../../shell/useControlledExercise";
 import {asDictationPayload, canonicalDictationAnswer} from "../../../../lib/exercises/payload/dictation";
 import {
     isFreeTextCorrect,

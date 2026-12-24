@@ -33,7 +33,7 @@
 import type {Ref} from "react";
 import {forwardRef, useState} from "react";
 
-import {useControlledExercise} from "../../../../lib/exercises/useControlledExercise";
+import {useControlledExercise} from "../../shell/useControlledExercise";
 
 import {useI18n} from "../../../../hooks/ui/useI18n";
 import {useLessonMode} from "../../../../hooks/lesson/modes/useLessonMode";

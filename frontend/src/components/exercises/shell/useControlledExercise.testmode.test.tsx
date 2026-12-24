@@ -10,11 +10,11 @@ import {describe, expect, it, vi} from "vitest";
 import {useRef} from "react";
 
 import {useControlledExercise} from "./useControlledExercise";
-import {TestModeContext} from "../../hooks/lesson/modes/useTestMode";
+import {TestModeContext} from "../../../hooks/lesson/modes/useTestMode";
 import type {
     ExerciseHandle,
     ExerciseScored,
-} from "../../components/exercises/shell/exercise-control";
+} from "./exercise-control";
 
 /** A wrong answer: 0 of 1 correct, the single attempt marked incorrect. */
 function wrongScore(): ExerciseScored {

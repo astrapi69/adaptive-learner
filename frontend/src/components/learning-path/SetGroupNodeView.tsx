@@ -15,19 +15,7 @@ import {memo} from "react";
 import {ChevronDown, ChevronRight} from "lucide-react";
 
 import {useI18n} from "../../hooks/ui/useI18n";
-
-export interface SetGroupNodeData {
-    setId: string;
-    title: string;
-    sourceLanguage: string;
-    targetLanguage: string;
-    completed: number;
-    total: number;
-    receptiveMastered: number;
-    productiveMastered: number;
-    collapsed: boolean;
-    [key: string]: unknown;
-}
+import type {SetGroupNodeData} from "../../lib/learning-path/node-data";
 
 export interface SetGroupNodeViewProps {
     data: SetGroupNodeData;
