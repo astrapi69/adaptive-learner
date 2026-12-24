@@ -77,7 +77,7 @@ Theorieschritt je Lektion, gefuellte Kartenfelder usw.).
 ## Wie wird es in der App gelistet?
 
 Sobald dein Repo validiert, verbindet ein Lernender es unter
-**Einstellungen > Daten > Content-Repositories**: URL einfügen, die App
+**Einstellungen > Daten > Inhalts-Repositories**: URL einfügen, die App
 holt das Wurzel-Manifest, validiert technisch, synchronisiert und cacht
 die Sets. Sie erscheinen dann im **Content Browser** mit einem
 Quellen-Badge. Repos lassen sich auch per `/add-repo`-Link und
