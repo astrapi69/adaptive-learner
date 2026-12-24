@@ -6,6 +6,10 @@
  * The storage call is spied on: what a reset does to the data is pinned by
  * ``storage/backup/reset/reset-restore.test.ts`` (browser) and
  * ``backend/tests/test_backup_reset.py`` (server).
+ *
+ * #4145 - the export option "Include downloaded content" and the downloads
+ * after a restore are pinned here too; what goes into the backup is
+ * ``lib/backup/references/contentReferences.test.ts``.
  */
 
 import "fake-indexeddb/auto";
@@ -201,7 +205,9 @@ describe("BackupSection: merge or reset (#3787)", () => {
         await click("backup-reset-backup-btn");
 
         await waitFor(() => {
-            expect(vi.mocked(exportPortableBackup)).toHaveBeenCalledWith(USER_ID);
+            expect(vi.mocked(exportPortableBackup)).toHaveBeenCalledWith(USER_ID, {
+                includeDownloadedContent: false,
+            });
         });
         // While the current state is being written, the reset cannot start.
         expect(screen.getByTestId("backup-reset-confirm-confirm")).toBeDisabled();
@@ -266,5 +272,85 @@ describe("BackupSection: merge or reset (#3787)", () => {
         expect(message).not.toMatch(/Restore failed|Wiederherstellung fehlgeschlagen/);
         expect(options).toEqual({error: refused});
         expect(vi.mocked(notify.success)).not.toHaveBeenCalled();
+    });
+});
+
+describe("BackupSection: downloaded sets as references (#4145)", () => {
+    const REPO = "owner/repo";
+
+    async function renderSection() {
+        vi.spyOn(getStorage().backup, "stats").mockResolvedValue({
+            user_id: USER_ID,
+            total_records: 3,
+            tables: {users: 1, learning_projects: 2},
+        });
+        render(
+            <I18nProvider>
+                <BackupSection />
+            </I18nProvider>,
+        );
+    }
+
+    it("offers the option off, and the backup names the downloaded sets", async () => {
+        vi.mocked(exportPortableBackup).mockResolvedValue(payloadOf(USER_ID));
+        vi.mocked(saveBackupToDisk).mockResolvedValue({method: "download", filename: "b.alb"});
+        await renderSection();
+
+        const toggle = screen.getByTestId("backup-include-content-toggle") as HTMLInputElement;
+        expect(toggle.checked).toBe(false);
+        await click("backup-export");
+
+        await waitFor(() => {
+            expect(vi.mocked(exportPortableBackup)).toHaveBeenCalledWith(USER_ID, {
+                includeDownloadedContent: false,
+            });
+        });
+    });
+
+    it("carries every set when the learner includes the downloaded content", async () => {
+        vi.mocked(exportPortableBackup).mockResolvedValue(payloadOf(USER_ID));
+        vi.mocked(saveBackupToDisk).mockResolvedValue({method: "download", filename: "b.alb"});
+        await renderSection();
+
+        await click("backup-include-content-toggle");
+        await click("backup-export");
+
+        await waitFor(() => {
+            expect(vi.mocked(exportPortableBackup)).toHaveBeenCalledWith(USER_ID, {
+                includeDownloadedContent: true,
+            });
+        });
+    });
+
+    it("downloads the sets a restored backup names and says so", async () => {
+        vi.spyOn(getStorage().backup, "import").mockResolvedValue(SUMMARY);
+        vi.spyOn(getStorage().contentLoader, "listSets").mockResolvedValue({
+            sets: [],
+            sources: [{source: REPO, branch: "main"}],
+        });
+        const downloadSpy = vi
+            .spyOn(getStorage().contentLoader, "downloadSet")
+            .mockResolvedValue({} as never);
+        // The update guard (#2128) reads the learner's rows of the set; the
+        // backup brought none, so it lets the download through.
+        vi.spyOn(getStorage().lessonProgress, "list").mockResolvedValue([]);
+        vi.spyOn(getStorage().elementErrors, "list").mockResolvedValue([]);
+        // happy-dom reports the device online.
+        const payload: BackupPayload = {
+            ...payloadOf(USER_ID),
+            content_set_refs: [{source: REPO, set_id: "fr-a1", version: "2.0.0", title: "French A1"}],
+        };
+        await loadBackup(payload);
+
+        await click("backup-confirm");
+
+        await waitFor(() => {
+            expect(downloadSpy).toHaveBeenCalledWith(REPO, "fr-a1");
+        });
+        await waitFor(() => {
+            expect(vi.mocked(notify.success)).toHaveBeenCalledWith(
+                expect.stringContaining("French A1"),
+            );
+        });
     });
 });

@@ -266,6 +266,7 @@ export function filterBackupPayload(
     ...full,
     data,
     content_sets: undefined,
+    content_set_refs: undefined,
     stats: { total_records: total, tables: tableCounts, content_sets: 0 },
   };
 }

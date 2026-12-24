@@ -22,6 +22,10 @@ import {isMigrationOffered, markMigrationOffered} from "../../lib/backup/migrati
 import {readBackupFile} from "../../lib/backup/validateBackupFile";
 import {backupFileErrorText, newerBackupNotice} from "../../lib/backup/backupVersionNotice";
 import {restoreClientSnapshots} from "../../lib/backup/portableBackup";
+import {
+    contentReferenceLoader,
+    restoreContentReferences,
+} from "../../lib/backup/references";
 import {SHARE_URL} from "../../lib/share/generate-share-text";
 import {
     readLearnerState,
@@ -321,6 +325,13 @@ export default function Onboarding() {
             // Restore the localStorage snapshot and the plugin settings
             // (#3412) frontend-side. Legacy backups carry none -> no-op.
             await restoreClientSnapshots(payload);
+            // #4145 - the sets the backup names download in the background.
+            void restoreContentReferences(payload, {
+                loader: contentReferenceLoader(identity.userId),
+                online: navigator.onLine,
+                t,
+                notify,
+            });
             // #126 parity — surface the round-trip in the console so a
             // real restore is debuggable without a backend log.
             // eslint-disable-next-line no-console -- #126: intentional round-trip trace for backend-less debugging

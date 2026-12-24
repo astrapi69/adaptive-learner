@@ -169,7 +169,10 @@ repository token and the repository folder do not travel) and
 `ai_validation_results` (cached AI content-check reports, empty in API
 mode). Every full-backup path goes through `exportPortableBackup` /
 `restoreClientSnapshots`; the table logic lives under
-`storage/backup/`.
+`storage/backup/`. A downloaded set its source still offers travels in
+`content_set_refs` (source, set id, version) instead of `content_sets`,
+and the restore downloads it again; own sets and sets nothing else could
+bring back stay in `content_sets` (`frontend/src/lib/backup/references/contentReferences.ts`).
 
 ## Adding a third storage backend
 

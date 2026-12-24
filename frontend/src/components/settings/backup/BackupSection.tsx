@@ -74,6 +74,11 @@ import {
     exportPortableBackup,
     restoreClientSnapshots,
 } from "../../../lib/backup/portableBackup";
+import {
+    contentReferenceLoader,
+    restoreContentReferences,
+} from "../../../lib/backup/references";
+import {IncludeContentOption} from "./IncludeContentOption";
 
 // BACKUP-DIR-EXPORT-01 — the high-signal tables surfaced in the
 // "Your backup contains" preview. Each maps a backup-table name to
@@ -322,6 +327,9 @@ export default function BackupSection() {
     // reset is confirmed in a dialog before anything is sent.
     const [restoreMode, setRestoreMode] = useState<RestoreMode>("merge");
     const [confirmingReset, setConfirmingReset] = useState(false);
+    // #4145 - off: a downloaded set its source still offers goes in as a
+    // reference, and a restore downloads it again.
+    const [includeContent, setIncludeContent] = useState(false);
     const [restoreSummary, setRestoreSummary] = useState<RestoreSummary | null>(
         null,
     );
@@ -393,7 +401,9 @@ export default function BackupSection() {
             // contributions) and the plugin settings (connected repos,
             // invites; #3412), so the backup is portable across a browser
             // reset / device migration (P1 offline parity).
-            const payload = await exportPortableBackup(userId);
+            const payload = await exportPortableBackup(userId, {
+                includeDownloadedContent: includeContent,
+            });
             const filename = backupFilename(userId);
             const outcome = await saveBackupToDisk(payload, filename);
             if (outcome.method === "cancelled") {
@@ -538,6 +548,14 @@ export default function BackupSection() {
             const clientApplied = await restoreClientSnapshots(pendingPayload, userId);
             // eslint-disable-next-line no-console -- round-trip trace, see below
             console.log("[Backup] client snapshots applied:", clientApplied);
+            // #4145 - the sets the backup names download in the background,
+            // after the connected repositories above are back.
+            void restoreContentReferences(pendingPayload, {
+                loader: contentReferenceLoader(userId),
+                online: navigator.onLine,
+                t,
+                notify,
+            });
             // #126 — surface the full result in the browser console so a
             // real Export -> Import round-trip is debuggable without a
             // backend log. Errors are logged separately as a list.
@@ -648,6 +666,12 @@ export default function BackupSection() {
                 onImport={handlePickFile}
                 fileInputRef={fileInputRef}
                 onFileChange={handleFileChange}
+                t={t}
+            />
+            <IncludeContentOption
+                checked={includeContent}
+                onChange={setIncludeContent}
+                disabled={busy !== null}
                 t={t}
             />
 
