@@ -22,6 +22,7 @@ import { getStorage } from "../../../storage";
 import { invalidateContentUpdateCount } from "../browse/content-updates-badge";
 import { purgeSetFromLessonCache } from "../cache/sw-lesson-cache";
 import { readLearnerState } from "../../learning/learnerState";
+import { archiveDeclaredRetirements } from "../update/archive-declared-retirements";
 import { assessSetUpdate } from "../update/assess-set-update";
 import { migrateSetExerciseIds } from "../update/stable-id-migration";
 import { migrateSetElementKeys } from "../update/element-key-migration";
@@ -432,17 +433,12 @@ export async function syncUserRepo(
       // #2188 — the applied version declared retirements: archive the
       // matching learner rows (history kept, out of scheduling). The count
       // rides the SyncResult so the caller can surface the one-time notice.
-      if (userId && assessment && assessment.retiredIds.length > 0) {
-        try {
-          const { archived } = await storage.elementErrors.archiveRetired(
-            userId,
-            manifestSet.id,
-            assessment.retiredIds,
-          );
-          retiredArchived += archived;
-        } catch {
-          // Archival is repeatable; the next sync retries.
-        }
+      if (userId && assessment) {
+        retiredArchived += await archiveDeclaredRetirements(
+          userId,
+          manifestSet.id,
+          assessment.retiredIds,
+        );
       }
     }
     done += 1;
