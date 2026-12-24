@@ -14,9 +14,26 @@ findest alles unter **Einstellungen → Daten**.
 Ein Backup ist ein **vollständiger Snapshot**: alle
 Datentabellen (Lernprojekte, Sitzungen, Lektionsfortschritt,
 element-genaue Fehler, Gamification mit XP/Serie/Badges,
-Missionen, Anki-Karten, Notizen und mehr), **deine
-heruntergeladenen Content-Sets** und ein **localStorage-Snapshot**
-(deine Beiträge, eigene Lernpfade und lokale Einstellungen).
+Missionen, Anki-Karten, Notizen und mehr), **deine eigenen und
+deine heruntergeladenen Content-Sets** und ein
+**localStorage-Snapshot** (deine Beiträge, eigene Lernpfade und
+lokale Einstellungen).
+
+### Heruntergeladene Sets: vollständig oder als Verweis
+
+Deine eigenen Sets kommen immer vollständig ins Backup. Ein Set, das
+du heruntergeladen hast, kommt als **Verweis** hinein (seine Quelle,
+sein Name und seine Version), wenn seine Quelle beim Erstellen des
+Backups antwortet und das Set noch anbietet; beim Wiederherstellen
+wird es erneut heruntergeladen. Jedes andere heruntergeladene Set
+kommt vollständig hinein: eines, das seine Quelle nicht mehr anbietet,
+und eines, dessen Quelle nicht antwortet, etwa weil du offline bist.
+So bleibt die Datei klein, und nichts geht verloren, das sich nicht
+erneut herunterladen ließe.
+
+Sollen alle heruntergeladenen Sets vollständig ins Backup, etwa vor
+dem Umzug auf ein Gerät ohne Internetverbindung, schalte vor dem
+Erstellen **Heruntergeladene Inhalte einschließen** ein.
 
 **Auch enthalten:** verbundene Content-Repositories, eingelöste
 Einladungen und ob das Learning Repository eingeschaltet ist.
@@ -52,8 +69,11 @@ Speichern siehst, was gesichert wird.
 ## Backup erstellen
 
 1. Öffne **Einstellungen → Daten**.
-2. Drücke **Sicherung erstellen**.
-3. Im reinen Browser-Modus kannst du über die
+2. Schalte **Heruntergeladene Inhalte einschließen** ein, wenn das
+   Backup alle heruntergeladenen Sets vollständig tragen soll
+   (vorgegeben ist aus, siehe oben).
+3. Drücke **Sicherung erstellen**.
+4. Im reinen Browser-Modus kannst du über die
    File-System-Access-API direkt einen Speicherort wählen
    („Auf Datenträger speichern"); unterstützt der Browser das
    nicht, lädt die App die Datei stattdessen herunter.
@@ -76,6 +96,15 @@ Fehler-Hinweis** (Toast), der nicht von selbst verschwindet - so
 übersiehst du keinen Fehler. Im Entwicklermodus (Einstellungen >
 Diagnose & Support) enthält die Meldung die technischen Details für einen
 GitHub-Issue.
+
+Enthält das Backup heruntergeladene Sets als Verweis, wird zuerst
+alles andere wiederhergestellt; danach lädt die App diese Sets herunter,
+solange das Gerät online ist. Ein Set, das dieses Gerät schon hat, wird
+nicht erneut heruntergeladen. Ein Hinweis nennt die Sets, die sich
+nicht herunterladen ließen; lade sie später herunter, wenn du online
+bist. Ein Verweis bringt die aktuelle Version des Sets, nicht die
+gesicherte, und dein Lernstand geht mit wie nach einer Aktualisierung
+des Sets.
 
 Ist dieselbe Lektion auf diesem Gerät und im Backup, werden beide
 zusammengeführt: Eine abgeschlossene Lektion bleibt abgeschlossen,
@@ -105,7 +134,9 @@ Lernprofile auf diesem Gerät und die Listen, die sich alle Profile teilen
 (Fächer, Abzeichen-Katalog).
 
 Die Sets teilen sich alle Profile eines Geräts. Ein Zurücksetzen ändert sie
-deshalb für jedes Profil.
+deshalb für jedes Profil. Ein Zurücksetzen löscht ein heruntergeladenes Set,
+auf das das Backup verweist, nicht, wenn das Gerät es schon hat; es muss
+dann nicht erneut heruntergeladen werden.
 
 Ein Zurücksetzen geschieht ganz oder gar nicht. Lässt sich das Backup nicht
 vollständig einspielen, wird nichts geändert, und die App sagt es dir.
@@ -126,7 +157,8 @@ des Geräts. Ein Backup trägt das Diagnose-Protokoll mit, damit es aus der
 Datei gelesen werden kann, aber das Zurückspielen lässt das Protokoll des
 wiederherstellenden Geräts unberührt. Das Ein-Klick-Vollbackup unter
 **Einstellungen → Daten → Daten-Export** enthält dasselbe wie das Backup unter
-**Backup erstellen**.
+**Backup erstellen** mit ausgeschaltetem **Heruntergeladene Inhalte
+einschließen**.
 
 ---
 
@@ -164,10 +196,12 @@ Lernfluss.
 Backup und Wiederherstellung funktionieren in **beiden**
 Speichermodi - Server (API) und reiner Browser (Dexie/IndexedDB).
 Das Backup ist eine **`.alb`-Datei** - ein ZIP-Archiv, das die
-Datentabellen, den localStorage-Snapshot und die Content-Sets
-bündelt. `.alb`-Dateien werden an jeder Backup-Import-Stelle
-akzeptiert (Einstellungen → Daten und die Danger Zone). Ältere
-reine JSON-Backups lassen sich weiterhin sauber importieren.
+Datentabellen, den localStorage-Snapshot, die vollständig getragenen
+Content-Sets und die Verweise auf die übrigen bündelt.
+`.alb`-Dateien werden an jeder Backup-Import-Stelle akzeptiert
+(Einstellungen → Daten und die Danger Zone). Ältere reine
+JSON-Backups lassen sich weiterhin sauber importieren, ebenso ältere
+Backups, die alle heruntergeladenen Sets vollständig tragen.
 
 Ein Backup aus einer neueren Version der App wird mit allem
 wiederhergestellt, was diese Version kennt; ein Hinweis nennt

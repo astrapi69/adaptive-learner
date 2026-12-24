@@ -15,7 +15,22 @@ Une sauvegarde est un **instantané complet** : toutes les tables de
 données (projets d'apprentissage, sessions, progression des
 leçons, erreurs au niveau des éléments, gamification avec
 XP/série/badges, missions, cartes Anki, notes et plus encore)
-**plus tes ensembles de contenu téléchargés**.
+**plus tes propres ensembles de contenu et ceux que tu as téléchargés**.
+
+### Ensembles téléchargés : en entier ou comme référence
+
+Tes propres ensembles entrent toujours en entier dans la sauvegarde. Un
+ensemble que tu as téléchargé y entre comme **référence** (sa source, son
+nom et sa version) quand sa source répond au moment de la sauvegarde et
+le propose encore ; la restauration le télécharge alors à nouveau. Tout
+autre ensemble téléchargé entre en entier : celui que sa source ne
+propose plus, et celui dont la source ne répond pas, par exemple parce
+que tu es hors ligne. Le fichier reste petit, et rien ne manque qui ne
+pourrait pas être retéléchargé.
+
+Pour mettre tous les ensembles téléchargés en entier dans la sauvegarde,
+par exemple avant de passer à un appareil sans connexion internet,
+active **Inclure le contenu téléchargé** avant de créer la sauvegarde.
 
 **Également inclus :** les dépôts de contenu connectés, les
 invitations utilisées et l'activation du Learning Repository.
@@ -53,8 +68,11 @@ que tu voies avant d'enregistrer ce qui sera sauvegardé.
 ## Créer une sauvegarde
 
 1. Ouvre **Paramètres → Données**.
-2. Appuie sur **Créer une sauvegarde**.
-3. En mode purement navigateur, tu peux choisir directement un
+2. Active **Inclure le contenu téléchargé** si la sauvegarde doit
+   contenir tous les ensembles téléchargés en entier (désactivé par
+   défaut, voir ci-dessus).
+3. Appuie sur **Créer une sauvegarde**.
+4. En mode purement navigateur, tu peux choisir directement un
    emplacement via l'API File System Access (« Enregistrer sur le
    disque ») ; si le navigateur ne le prend pas en charge,
    l'application télécharge le fichier à la place.
@@ -78,6 +96,15 @@ permanent** (toast) apparaît, qui ne disparaît pas de lui-même -
 ainsi tu ne manques aucune erreur. En mode développeur
 (Paramètres > Diagnostic et assistance), le message contient les détails
 techniques pour un ticket GitHub.
+
+Si la sauvegarde contient des ensembles téléchargés comme références,
+la restauration se termine d'abord, puis l'application les télécharge
+tant que tu es en ligne. Un ensemble que cet appareil possède
+déjà n'est pas téléchargé à nouveau. Un avis nomme les ensembles qui
+n'ont pas pu être téléchargés ; télécharge-les plus tard, une fois en
+ligne. Une référence apporte la version actuelle de l'ensemble, pas
+celle qui a été sauvegardée, et ta progression est conservée comme
+après une mise à jour de l'ensemble.
 
 Si la même leçon se trouve sur cet appareil et dans la sauvegarde,
 les deux sont fusionnées : une leçon terminée reste terminée, sauf
@@ -108,7 +135,9 @@ d'apprentissage de cet appareil et les listes que tous les profils
 partagent (matières, catalogue de badges).
 
 Tous les profils d'un appareil partagent les sets ; une réinitialisation
-les modifie donc pour chaque profil.
+les modifie donc pour chaque profil. Un ensemble téléchargé auquel la
+sauvegarde renvoie n'est pas supprimé si l'appareil l'a déjà, il n'a donc
+pas besoin d'être téléchargé à nouveau.
 
 Une réinitialisation se fait entièrement ou pas du tout. Si la sauvegarde
 ne peut pas être appliquée en entier, rien n'est modifié et l'application
@@ -130,7 +159,7 @@ le journal de diagnostic pour qu'on puisse le lire dans le fichier, mais la
 restauration laisse intact le journal de l'appareil qui restaure. La
 sauvegarde complète en un clic sous **Paramètres → Données → Export de
 données** contient la même chose que la sauvegarde de **Créer une
-sauvegarde**.
+sauvegarde** avec **Inclure le contenu téléchargé** désactivé.
 
 ---
 
@@ -169,10 +198,12 @@ La sauvegarde et la restauration fonctionnent dans les **deux**
 modes de stockage - serveur (API) et purement navigateur
 (Dexie/IndexedDB). La sauvegarde est un **fichier `.alb`** : une
 archive ZIP qui regroupe les tables de données, l'instantané du
-localStorage et les ensembles de contenu. Les fichiers `.alb` sont
+localStorage, les ensembles de contenu qu'elle contient en entier et les
+références aux autres. Les fichiers `.alb` sont
 acceptés partout où l'on importe une sauvegarde (Paramètres > Données
 et la Zone de danger). Les anciennes sauvegardes en un seul fichier
-JSON s'importent toujours sans problème.
+JSON s'importent toujours sans problème, tout comme les anciennes
+sauvegardes qui contiennent tous les ensembles téléchargés en entier.
 
 Une sauvegarde d'une version plus récente de l'appli est restaurée
 avec tout ce que cette version connaît, puis un message indique ce
