@@ -29,7 +29,7 @@ import {LONG_WORD_WRAP} from "../../../../lib/exercises/long-word-wrap";
 import InlineMarkdown from "../../../../shared/data-display/InlineMarkdown";
 import ReadAloudButton from "../../../lesson/tts/ReadAloudButton";
 import {deriveClozeMultiSelectAttempt} from "../../../../lib/srs/element-attempt";
-import {useControlledExercise} from "../../../../lib/exercises/useControlledExercise";
+import {useControlledExercise} from "../../shell/useControlledExercise";
 import {normalizeClozeChoice} from "../../../../lib/exercises/grading/cloze-select-grading";
 import {seededShuffle} from "../../../../lib/exercises/grading/seeded-shuffle";
 import type {ContentLessonExercise} from "../../../../storage/types";

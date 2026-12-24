@@ -4,7 +4,7 @@ import schema from "../../../lib/content/validation/lesson.schema.generated.json
 import {
     SUPPORTED_EXERCISE_TYPES,
     SUPPORTED_EXT_EXERCISE_TYPES,
-} from "./ExerciseDispatcher";
+} from "../../../lib/exercises/supported-types";
 import {SUPPORTED_EXTENSIONS} from "../../../lib/content/validation/lesson-schema-validator";
 
 /**

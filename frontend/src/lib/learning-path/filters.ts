@@ -3,7 +3,7 @@
  * Pure helpers over LessonNodeData — testable without React/React Flow.
  */
 
-import type {LessonNodeData} from "../../components/learning-path/LessonNodeView";
+import type {LessonNodeData} from "./node-data";
 
 export type StatusFilter = "all" | "not_started" | "in_progress" | "mastered";
 export type DirectionFilter = "all" | "receptive" | "productive";

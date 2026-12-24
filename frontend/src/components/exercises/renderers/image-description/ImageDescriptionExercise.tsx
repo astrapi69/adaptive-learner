@@ -38,7 +38,7 @@ import {Input} from "@/components/ui/input";
 import InlineMarkdown from "../../../../shared/data-display/InlineMarkdown";
 import ReadAloudButton from "../../../lesson/tts/ReadAloudButton";
 import {deriveImageDescriptionAttempt} from "../../../../lib/srs/element-attempt";
-import {useControlledExercise} from "../../../../lib/exercises/useControlledExercise";
+import {useControlledExercise} from "../../shell/useControlledExercise";
 import {
     asImageDescriptionPayload,
     canonicalImageDescriptionAnswer,

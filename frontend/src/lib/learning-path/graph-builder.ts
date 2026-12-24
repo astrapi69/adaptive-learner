@@ -15,8 +15,7 @@
 
 import type {Edge, Node} from "@xyflow/react";
 
-import type {LessonNodeData} from "../../components/learning-path/LessonNodeView";
-import type {SetGroupNodeData} from "../../components/learning-path/SetGroupNodeView";
+import type {LessonNodeData, SetGroupNodeData} from "./node-data";
 import {computeStars} from "../lesson/lesson-summary";
 import {isSettledElement, type SrsStatusOpts} from "../srs/status";
 import type {ElementError, LessonProgress} from "../../storage/types";

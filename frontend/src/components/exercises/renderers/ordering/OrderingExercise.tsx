@@ -22,7 +22,7 @@ import {forwardRef, useMemo, useState} from "react";
 
 import {useI18n} from "../../../../hooks/ui/useI18n";
 import {useLessonMode} from "../../../../hooks/lesson/modes/useLessonMode";
-import {useControlledExercise} from "../../../../lib/exercises/useControlledExercise";
+import {useControlledExercise} from "../../shell/useControlledExercise";
 import {
     asOrderingPayload,
     ORDERING_EXT_TYPE,

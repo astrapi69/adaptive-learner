@@ -46,31 +46,18 @@ const LIB_FLOOR = 300;
 const STORAGE_ROOT = join(SRC_ROOT, "storage");
 const STORAGE_FLOOR = 80;
 
-/** lib files that import the UI framework, each with its reason. */
-const LIB_REACT_ALLOWED: Record<string, string> = {
-    "exercises/useControlledExercise.ts":
-        "a React hook (the renderers' shared submit lifecycle) that lives in lib, not in hooks/",
-    "pwa/lazy-route.ts":
-        "the app binding of a React.lazy wrapper from @astrapi69/pwa-update-react; a type import",
-};
+/** lib files that import the UI framework, each with its reason; empty
+ *  since #4232 (the hook moved to components/exercises/shell, the
+ *  React.lazy binding to src/pwa). */
+const LIB_REACT_ALLOWED: Record<string, string> = {};
 
 /** The top-level folders of ``frontend/src`` that hold the UI. */
 const UI_LAYERS = ["components", "pages", "hooks"];
 
 /** Files under lib or storage (paths from ``frontend/src``) that import a
- *  UI layer, each with its reason: the baseline of #4232, measured on
- *  develop b59b18121. */
-const UI_LAYER_ALLOWED: Record<string, string> = {
-    "lib/exercises/useControlledExercise.ts":
-        "a React hook importing the exercise control contract and useTestMode",
-    "lib/learning-path/filters.ts": "the node data type is declared in LessonNodeView",
-    "lib/learning-path/graph-builder.ts": "the node data types are declared in the node views",
-    "lib/learning-path/personal-path.ts": "the node status type is declared in LessonNodeView",
-    "lib/lesson/lesson-step-state.ts":
-        "the supported exercise type sets are declared in ExerciseDispatcher",
-    "lib/lesson/test-mode.ts": "ExerciseScored is declared in the exercise control contract",
-    "storage/content/content-loader-listing.ts": "isDevMode is declared in the useDevMode hook module",
-};
+ *  UI layer, each with its reason; empty since #4232, which moved the 7
+ *  declarations they reached for into lib. */
+const UI_LAYER_ALLOWED: Record<string, string> = {};
 
 /** lib files that import storage/dexie: the baseline of #4175, measured on
  *  develop 3806bc275. */

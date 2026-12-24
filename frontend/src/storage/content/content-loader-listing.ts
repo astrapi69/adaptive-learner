@@ -17,7 +17,7 @@ import type {
   ContentSetSource,
   ContentSetsList,
 } from "../types";
-import { isDevMode } from "../../hooks/settings/useDevMode";
+import { isDevMode } from "../../lib/settings/dev-mode";
 import { getDb } from "../dexie/db";
 import type { ContentSetRow } from "../dexie/db";
 import {

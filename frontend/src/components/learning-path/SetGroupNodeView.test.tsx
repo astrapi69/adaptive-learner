@@ -7,7 +7,8 @@ import "@testing-library/jest-dom/vitest";
 import {fireEvent, render, screen} from "@testing-library/react";
 import {describe, expect, it, vi} from "vitest";
 
-import {SetGroupNodeView, type SetGroupNodeData} from "./SetGroupNodeView";
+import {SetGroupNodeView} from "./SetGroupNodeView";
+import type {SetGroupNodeData} from "../../lib/learning-path/node-data";
 
 function data(overrides: Partial<SetGroupNodeData> = {}): SetGroupNodeData {
     return {

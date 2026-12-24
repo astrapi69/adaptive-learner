@@ -7,7 +7,8 @@
 
 import {type Node, type NodeProps} from "@xyflow/react";
 
-import {SetGroupNodeView, type SetGroupNodeData} from "./SetGroupNodeView";
+import {SetGroupNodeView} from "./SetGroupNodeView";
+import type {SetGroupNodeData} from "../../lib/learning-path/node-data";
 
 export type SetGroupFlowNode = Node<SetGroupNodeData, "setGroup">;
 

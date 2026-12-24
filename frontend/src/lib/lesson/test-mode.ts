@@ -15,7 +15,7 @@
  * + provider live in ``hooks/lesson/modes/useTestMode``.
  */
 
-import type {ExerciseScored} from "../../components/exercises/shell/exercise-control";
+import type {ExerciseScored} from "../exercises/exercise-scored";
 
 /** True only in a build that opted in via ``VITE_TEST_MODE`` (``"true"`` /
  *  ``"1"``). Unset - the default for the regular and current GH-Pages builds -

@@ -8,11 +8,8 @@ import "@testing-library/jest-dom/vitest";
 import {fireEvent, render, screen} from "@testing-library/react";
 import {describe, expect, it, vi} from "vitest";
 
-import {
-    LessonNodeView,
-    type LessonNodeData,
-    type LessonNodeStatus,
-} from "./LessonNodeView";
+import type {LessonNodeData, LessonNodeStatus} from "../../lib/learning-path/node-data";
+import {LessonNodeView} from "./LessonNodeView";
 
 function data(overrides: Partial<LessonNodeData> = {}): LessonNodeData {
     return {

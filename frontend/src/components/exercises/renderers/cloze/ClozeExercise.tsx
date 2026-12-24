@@ -43,7 +43,7 @@ import {useLessonMode} from "../../../../hooks/lesson/modes/useLessonMode";
 import {playfulDataAttr} from "../../../../lib/learning/lessonModeConfig";
 import ExerciseHint from "../../feedback/ExerciseHint";
 import {deriveClozeAttempts} from "../../../../lib/srs/element-attempt";
-import {useControlledExercise} from "../../../../lib/exercises/useControlledExercise";
+import {useControlledExercise} from "../../shell/useControlledExercise";
 import {seededShuffle} from "../../../../lib/exercises/grading/seeded-shuffle";
 import type {ContentLessonExercise} from "../../../../storage/types";
 import ClozeMultiSelect from "./ClozeMultiSelect";

@@ -54,7 +54,7 @@ import {
 } from "./repos/content-repos";
 import {getStorage} from "../../storage";
 import {_resetDbForTests, getDb} from "../../storage/dexie/db";
-import {SUPPORTED_EXERCISE_TYPES} from "../../components/exercises";
+import {SUPPORTED_EXERCISE_TYPES} from "../exercises/supported-types";
 
 // --- real fixtures captured from the test repo -----------------------------
 
