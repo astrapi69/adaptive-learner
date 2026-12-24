@@ -71,12 +71,12 @@
 | TC-0062 | Import the `.alb` from GH Pages → everything carried over | | | |
 | TC-0063 | Produce data: download at least 2 sets, start 3 lessons, switch theme | | | |
 | TC-0064 | Export: Settings → Data → Create backup → download the `.alb` file | | | |
-| TC-0065 | Check file size (should be >1MB when sets are loaded) | | | |
+| TC-0065 | Check file size: with "Include downloaded content" on, >1MB when sets are loaded; with it off (the default) the downloaded sets are only named and the file stays small (#4145) | | | |
 | TC-0066 | Clear browser data COMPLETELY: DevTools → Application → Storage → "Clear site data" AND: delete the "adaptive-learner" IndexedDB AND: `localStorage.clear()` | | | |
 | TC-0067 | Open app → onboarding → "Restore from backup" | | | |
 | TC-0068 | Pick the `.alb` file → import starts | | | |
 | TC-0069 | NO HTTP 413 error (nginx 50MB limit fixed) | | | |
-| TC-0070 | Sets present (My Content → all previously loaded sets) | | | |
+| TC-0070 | Sets present (My Content → all previously loaded sets; sets the backup only names are downloaded again right after the restore, #4145) | | | |
 | TC-0071 | Progress preserved (started lessons, scores) | | | |
 | TC-0072 | Settings correct (theme, language, voice settings) | | | |
 | TC-0073 | Learning-mode settings preserved | | | |
@@ -90,6 +90,11 @@
 | TC-1014 | Merge or reset (#3787): after choosing a backup file in Settings → Data, "How should the backup be applied?" offers "Merge" and "Reset to the backup", with "Merge" chosen. Left alone, the restore button merges at once as before: nothing is deleted, a lesson started after the backup is still there. | | | |
 | TC-1015 | Reset to the backup (#3787): export a backup; afterwards start a new lesson, delete one of your own lessons and download another set. Import the backup, choose "Reset to the backup": the button now reads "Reset to the backup" and opens a dialog that says what is removed, that the AI keys stay, and that the sets are shared by all profiles. It offers "Create a backup first?" with "Create backup": the current state is saved, the reset button waits until the file is written, and the dialog stays open. "Cancel" changes nothing. After confirming: "Reset complete. This device now matches the backup."; the new lesson's progress is gone, the deleted own lesson is back, the set downloaded later is gone, the AI key still works. Once in server mode and once in browser mode. | | | |
 | TC-1016 | Reset with another profile's backup (#3787): import a backup made under a different learner profile. "Reset to the backup" cannot be chosen, and the text below it says why (a reset would replace everything in the active profile with the other profile's data). "Merge" still works. | | | |
+| TC-1050 | Downloaded sets as references (#4145): download a set from a repository, then in Settings → Data leave "Include downloaded content" off (the default) and create a backup. The file is small and does not carry the set. Import it into a fresh browser (or after "Clear site data") while online: right after the restore a notice says the set is being downloaded from the backup, then that it is downloaded; the set is in My Content with its progress. Once in server mode and once in browser mode. | | | |
+| TC-1051 | Include downloaded content (#4145): the same with "Include downloaded content" on: the file is larger, and the restore needs no network: with the device offline (DevTools → Network → Offline) the set is there after the restore, nothing is downloaded. | | | |
+| TC-1052 | Restore offline (#4145): import a backup made with the option off while the device is offline. The restore completes; one notice names the sets that could not be downloaded. They show as not downloaded in the learning path and can be downloaded there once online. | | | |
+| TC-1053 | Own sets always go in full (#4145): create an own set (an import saved as a lesson), leave the option off and create a backup. Restore it into a fresh browser while offline: the own set is there with its lessons. | | | |
+| TC-1054 | Reset keeps a named set (#4145): create a backup with the option off, download one more set, then reset to the backup. The set the backup names stays on the device and is not downloaded again; the set downloaded after the backup is gone. Once in server mode and once in browser mode. | | | |
 
 ## 4. Recommended Order
 
