@@ -104,6 +104,13 @@ más tarde, cuando estés en línea. Una referencia trae la versión actual
 del set, no la que se guardó, y tu progreso se conserva como tras una
 actualización del set.
 
+Si la versión actual de un set cambia ejercicios en los que tienes
+progreso, no se descarga: descárgalo en Mi contenido, donde la app
+muestra qué cambiaría y ofrece conservar lo que aún coincide. Un set
+cuya fuente no está conectada en este dispositivo se nombra con su
+fuente; conecta la fuente en **Ajustes > Datos > Repositorios de
+contenido**.
+
 Si la misma lección está en este dispositivo y en la copia, ambas
 se combinan: una lección completada sigue completada, salvo que se
 haya reiniciado después de esa finalización. De dos lecciones en

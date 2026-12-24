@@ -98,6 +98,12 @@ indirilemeyen setleri belirtir; çevrimiçi olduğunda bunları sonra indir.
 Bir referans setin güncel sürümünü getirir, yedeklenen sürümü değil;
 ilerlemen, setin bir güncellemesinden sonraki gibi korunur.
 
+Bir setin güncel sürümü ilerleme kaydettiğin alıştırmaları
+değiştiriyorsa set indirilmez: onu İçeriğim'de indir; uygulama orada
+neyin değişeceğini gösterir ve hâlâ eşleşenleri aktarmayı önerir.
+Kaynağı bu cihazda bağlı olmayan bir set, kaynağıyla birlikte
+belirtilir; kaynağı **Ayarlar > Veri > İçerik depoları** altında bağla.
+
 Aynı ders hem bu cihazda hem yedekte varsa ikisi birleştirilir:
 Tamamlanmış bir ders, bu tamamlamadan sonra yeniden
 başlatılmadıysa tamamlanmış olarak kalır. Devam eden iki dersten

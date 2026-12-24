@@ -100,6 +100,12 @@ are online. A reference brings the set's current version, not the one
 that was backed up, and your progress carries over as after an update
 of the set.
 
+If the set's current version changes exercises you have progress in, it
+is not downloaded: download it in My content, where the app shows what
+would change and offers to carry over what still matches. A set whose
+source is not connected on this device is named with its source; connect
+the source under **Settings > Data > Content repositories**.
+
 If the same lesson is on this device and in the backup, the two
 are merged: a completed lesson stays completed, unless it was
 restarted after that completion. Of two lessons in progress, the

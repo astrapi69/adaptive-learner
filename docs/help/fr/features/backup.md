@@ -106,6 +106,13 @@ ligne. Une référence apporte la version actuelle de l'ensemble, pas
 celle qui a été sauvegardée, et ta progression est conservée comme
 après une mise à jour de l'ensemble.
 
+Si la version actuelle d'un ensemble modifie des exercices dans lesquels
+tu as de la progression, il n'est pas téléchargé : télécharge-le dans
+Mon contenu, où l'application montre ce qui changerait et propose de
+reprendre ce qui correspond encore. Un ensemble dont la source n'est pas
+connectée sur cet appareil est nommé avec sa source ; connecte la source
+dans **Paramètres > Données > Dépôts de contenu**.
+
 Si la même leçon se trouve sur cet appareil et dans la sauvegarde,
 les deux sont fusionnées : une leçon terminée reste terminée, sauf
 si elle a été recommencée après cette fin. De deux leçons en
