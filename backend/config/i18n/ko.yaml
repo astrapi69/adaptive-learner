@@ -1228,6 +1228,10 @@ backup:
   restore_content_downloaded_one: "백업에서 \"{title}\"을(를) 다운로드했습니다."
   restore_content_failed: "백업에서 세트 {count}개를 다운로드할 수 없었습니다: {titles}. 온라인 상태일 때 다운로드하세요."
   restore_content_failed_one: "백업에서 \"{title}\"을(를) 다운로드할 수 없었습니다. 온라인 상태일 때 다운로드하세요."
+  restore_content_held: "백업의 세트 {count}개는 다운로드하지 않았습니다. 현재 버전에서 학습 진행이 있는 연습 문제가 바뀌었습니다: {titles}. 그 진행을 어떻게 할지 정하려면 내 콘텐츠에서 다운로드하세요."
+  restore_content_held_one: "백업의 \"{title}\"은(는) 다운로드하지 않았습니다. 현재 버전에서 학습 진행이 있는 연습 문제가 바뀌었습니다. 그 진행을 어떻게 할지 정하려면 내 콘텐츠에서 다운로드하세요."
+  restore_content_unconnected: "백업에서 세트 {count}개를 다운로드할 수 없었습니다. 이 기기에서 소스가 연결되어 있지 않습니다: {titles}. 설정의 콘텐츠 저장소에서 소스를 연결하세요."
+  restore_content_unconnected_one: "백업에서 \"{title}\"을(를) 다운로드할 수 없었습니다. 소스 {source}이(가) 이 기기에서 연결되어 있지 않습니다. 설정의 콘텐츠 저장소에서 연결하세요."
   auto_compare_as_a: A로 비교
   auto_compare_as_b: B로 비교
   compare_auto_label: 자동 백업 {{date}}
