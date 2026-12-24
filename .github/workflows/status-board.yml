@@ -8,6 +8,13 @@
 # file older than the newest issue movement or different from a fresh run,
 # an ecosystem repository that is not listed.
 #
+# The nightly check also passes --with-schedules (#4241): a scheduled
+# workflow of a listed repository whose state is not active (GitHub stops the
+# schedules of a public repository after 60 days without activity) or whose
+# newest scheduled run is more than 10 days old is a finding too. A check
+# inside the affected repository would stop with it, so it runs here. Its
+# limit: if this run itself stops, nothing reports it.
+#
 # Every merge and every comment moves that state, so a merge gate would block
 # unrelated PRs. The result is filed instead: on develop the run opens or
 # updates ONE issue (found by its marker) and closes it once the check is
@@ -40,6 +47,8 @@ permissions:
   # the rendered files there; the step refuses develop and main.
   contents: write
   issues: write
+  # Reads the workflows and their scheduled runs (#4241).
+  actions: read
 
 jobs:
   status:
@@ -64,7 +73,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set +e
-          python3 scripts/status_board.py check --dump-unclassified "$RUNNER_TEMP/unclassified.json" 2>&1 | tee "$RUNNER_TEMP/report.txt"
+          python3 scripts/status_board.py check --with-schedules --dump-unclassified "$RUNNER_TEMP/unclassified.json" 2>&1 | tee "$RUNNER_TEMP/report.txt"
           code=${PIPESTATUS[0]}
           echo "code=$code" >> "$GITHUB_OUTPUT"
           {
@@ -120,6 +129,8 @@ jobs:
               echo "\`make status-check\` found that STATUS.md, BOARD.md or status/waits.yaml no longer match GitHub (#3889)."
               echo
               echo "Fix: check each finding, give an issue without a level its \`P0\`..\`P5\` label, update \`status/waits.yaml\` where the classification changed, run \`make status\` and open a PR labelled \`status-board\`."
+              echo
+              echo "A finding about a scheduled workflow (#4241): when its state is not \`active\`, enable it with \`gh workflow enable <file> -R <owner/repo>\`; when it is active and has not run, look at why its schedule stopped."
               echo
               echo '```'
               cat "$RUNNER_TEMP/report.txt"

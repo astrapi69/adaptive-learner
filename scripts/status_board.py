@@ -29,10 +29,23 @@ different from a fresh render, an ecosystem repository that is not listed.
 It exits 2 when it cannot check at all (an API read fails, no repository
 configured): "could not check" is never green (#2083).
 
+``check --with-schedules`` (the nightly run passes it, #4241) also reads every
+workflow with an ``on.schedule`` on the default branch of each listed
+repository and reports when its scheduled runs last happened. A finding is a
+scheduled workflow whose state is not ``active`` (``disabled_inactivity`` is
+GitHub's stop after 60 days without activity in a public repository, the
+direct signal), whose newest scheduled run is more than
+``SCHEDULE_STALE_AFTER`` old (the absence of runs, an indication; measured
+from the workflow's creation while it has none), or whose cron runs less
+often than weekly (no threshold exists for it). A scheduled workflow that
+cannot be read, and a read that finds none at all, end in exit 2. Without
+the flag ``check`` stays about the status files, so a stopped schedule in
+another repository never fails the check that follows an issue move.
+
 Usage::
 
     python3 scripts/status_board.py render
-    python3 scripts/status_board.py check [--dump-unclassified out.json]
+    python3 scripts/status_board.py check [--with-schedules] [--dump-unclassified out.json]
 
 ``GITHUB_TOKEN`` (or ``GH_TOKEN``) is sent when set; public repositories
 need nothing more.
@@ -41,6 +54,7 @@ need nothing more.
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import os
 import re
@@ -64,6 +78,10 @@ from status_movement import (
 WAITS_VALUES = ("decision", "external", "issue", "nothing")
 LEVELS = ("P0", "P1", "P2", "P3", "P4", "P5")
 STALE_AFTER = timedelta(days=14)
+# A cron that fires at least weekly, plus a late start: measured on
+# 2026-12-24, all 62 scheduled workflows of the 13 listed repositories ran
+# daily or weekly and the daily ones started up to 7.7 hours late (#4241).
+SCHEDULE_STALE_AFTER = timedelta(days=10)
 MAX_IN_PROGRESS = 5
 MAX_NOW_LINES = 3
 RECENT_LIMIT = 5
@@ -126,6 +144,18 @@ class Entry:
 
 
 @dataclass(frozen=True)
+class ScheduledWorkflow:
+    """A workflow with an ``on.schedule`` on its repository's default branch."""
+
+    repo: str
+    path: str
+    state: str
+    crons: tuple[str, ...]
+    created_at: datetime
+    last_run: datetime | None
+
+
+@dataclass(frozen=True)
 class Snapshot:
     """Everything read from GitHub for one run."""
 
@@ -137,6 +167,7 @@ class Snapshot:
     recent: tuple[str, ...]
     ecosystem_repos: tuple[str, ...]
     generated_at: datetime
+    schedules: tuple[ScheduledWorkflow, ...] = ()
 
 
 @dataclass
@@ -567,10 +598,102 @@ def check(
     newest = newest_movement(snap)
     findings += _file_findings("BOARD.md", board, render_board(snap, rows), newest)
     findings += _file_findings("STATUS.md", status, render_status(snap, rows, plan), newest)
+    findings += schedule_findings(snap.schedules, snap.generated_at)
     return findings
 
 
-# --- GitHub reads (not unit-tested; the check above is) ---------------------------
+# --- scheduled workflows (#4241) ---------------------------------------------------
+
+
+def at_least_weekly(cron: str) -> bool:
+    """True when ``cron`` fires at least once a week.
+
+    Five fields with day of month and month both ``*``: whatever the day of
+    the week says, every week has a matching day. Anything else (a day of the
+    month, a month, a field count GitHub does not use) has no threshold here.
+    """
+    fields = cron.split()
+    return len(fields) == 5 and fields[2] == "*" and fields[3] == "*"
+
+
+def workflow_crons(text: str) -> tuple[str, ...]:
+    """The cron expressions of a workflow file's ``on.schedule``.
+
+    PyYAML reads the bare key ``on`` as ``True`` (YAML 1.1), so both keys are
+    looked up. Raises ``ValueError`` when the file does not parse.
+    """
+    try:
+        doc = yaml.safe_load(text)
+    except yaml.YAMLError as exc:
+        raise ValueError(f"does not parse: {exc}") from exc
+    if not isinstance(doc, dict):
+        return ()
+    triggers = doc.get("on", doc.get(True))
+    if not isinstance(triggers, dict) or not isinstance(triggers.get("schedule"), list):
+        return ()
+    return tuple(
+        str(item["cron"])
+        for item in triggers["schedule"]
+        if isinstance(item, dict) and "cron" in item
+    )
+
+
+def schedule_findings(schedules: tuple[ScheduledWorkflow, ...], as_of: datetime) -> list[str]:
+    """Every scheduled workflow that is off or has stopped running.
+
+    The state is the direct signal and settles the workflow; the age of its
+    newest scheduled run is the indication, measured from the workflow's
+    creation while it has none. A cron rarer than weekly is reported, not
+    passed: no threshold exists for it.
+    """
+    findings: list[str] = []
+    for wf in schedules:
+        where = f"{wf.repo} {wf.path}"
+        if wf.state != "active":
+            findings.append(f"{where}: scheduled workflow is {wf.state}, its schedule does not run")
+            continue
+        rare = [cron for cron in wf.crons if not at_least_weekly(cron)]
+        if rare:
+            findings.append(
+                f"{where}: cron {', '.join(rare)} runs less often than weekly or is not "
+                "understood; no threshold is set for it"
+            )
+            continue
+        since = wf.last_run or wf.created_at
+        if as_of - since > SCHEDULE_STALE_AFTER:
+            what = (
+                f"last scheduled run {_fmt_ts(wf.last_run)} UTC"
+                if wf.last_run
+                else f"no scheduled run since it was created {_fmt_ts(wf.created_at)} UTC"
+            )
+            findings.append(f"{where}: {what}, more than {SCHEDULE_STALE_AFTER.days} days ago")
+    return findings
+
+
+def schedule_summary(
+    schedules: tuple[ScheduledWorkflow, ...], repos: tuple[RepoConfig, ...], as_of: datetime
+) -> list[str]:
+    """Per repository: how many scheduled workflows, and when they last ran."""
+    lines = [
+        f"scheduled workflows: {len(schedules)} in {len(repos)} repositories, as of "
+        f"{_fmt_ts(as_of)} UTC, threshold {SCHEDULE_STALE_AFTER.days} days"
+    ]
+    for repo in repos:
+        own = [wf for wf in schedules if wf.repo == repo.name]
+        runs = sorted(wf.last_run for wf in own if wf.last_run)
+        if not own:
+            lines.append(f"  {repo.name}: no scheduled workflow")
+            continue
+        span = f"last runs {_fmt_ts(runs[0])} .. {_fmt_ts(runs[-1])} UTC" if runs else "no run"
+        never = len(own) - len(runs)
+        lines.append(
+            f"  {repo.name}: {len(own)} scheduled, {span}"
+            + (f", {never} without a run" if never and runs else "")
+        )
+    return lines
+
+
+# --- GitHub reads (the check above is unit-tested; of these, the schedule reads) ---
 
 
 class GitHub:
@@ -765,8 +888,96 @@ def _ecosystem(gh: GitHub, owner: str, pattern: str) -> tuple[str, ...]:
     )
 
 
+def _parse_ts(value: object, where: str) -> datetime:
+    if not isinstance(value, str):
+        raise FetchError(f"{where}: no timestamp in the payload")
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def _default_branch_crons(gh: GitHub, owner: str, repo: str, path: str) -> tuple[str, ...]:
+    """Crons of a workflow file on the default branch, ``()`` when it is not there.
+
+    GitHub runs a schedule only from the default branch, so a workflow whose
+    file is gone from it (a 404) has none; every other failure raises.
+    """
+    content = gh.get_optional(f"repos/{owner}/{repo}/contents/{path}")
+    if content is None:
+        return ()
+    if not isinstance(content, dict) or content.get("encoding") != "base64":
+        raise FetchError(f"{repo} {path}: unexpected contents payload")
+    try:
+        return workflow_crons(base64.b64decode(str(content.get("content", ""))).decode("utf-8"))
+    except ValueError as exc:
+        raise FetchError(f"{repo} {path}: {exc}") from exc
+
+
+def _newest_scheduled_run(
+    gh: GitHub, base: str, workflow_id: object, where: str
+) -> datetime | None:
+    """When the workflow's newest ``schedule`` run was created, ``None`` when it has none."""
+    payload = gh.get(f"{base}/{workflow_id}/runs?event=schedule&per_page=1")
+    runs = payload.get("workflow_runs") if isinstance(payload, dict) else None
+    if not isinstance(runs, list):
+        raise FetchError(f"{where}: unexpected runs payload")
+    if not runs:
+        return None
+    if runs[0].get("event") != "schedule":
+        raise FetchError(f"{where}: asked for schedule runs, got a {runs[0].get('event')} run")
+    return _parse_ts(runs[0].get("created_at"), where)
+
+
+def _repo_schedules(gh: GitHub, owner: str, repo: str) -> list[ScheduledWorkflow]:
+    base = f"repos/{owner}/{repo}/actions/workflows"
+    payload = gh.get(f"{base}?per_page=100")
+    workflows = payload.get("workflows") if isinstance(payload, dict) else None
+    if not isinstance(workflows, list) or payload.get("total_count", 0) > len(workflows):
+        raise FetchError(f"{repo}: unexpected or incomplete workflow list")
+    found: list[ScheduledWorkflow] = []
+    for wf in workflows:
+        path = str(wf.get("path", ""))
+        if not path.startswith(".github/workflows/"):
+            continue
+        crons = _default_branch_crons(gh, owner, repo, path)
+        if not crons:
+            continue
+        where = f"{repo} {path}"
+        if not isinstance(wf.get("state"), str):
+            raise FetchError(f"{where}: no workflow state in the payload")
+        found.append(
+            ScheduledWorkflow(
+                repo=repo,
+                path=path,
+                state=wf["state"],
+                crons=crons,
+                created_at=_parse_ts(wf.get("created_at"), where),
+                last_run=_newest_scheduled_run(gh, base, wf.get("id"), where),
+            )
+        )
+    return found
+
+
+def _fetch_schedules(
+    gh: GitHub, owner: str, repos: tuple[RepoConfig, ...]
+) -> tuple[ScheduledWorkflow, ...]:
+    """Every scheduled workflow of the listed repositories (#4241).
+
+    Raises FetchError on any failed or unexpected read, and when no
+    repository has a scheduled workflow at all: a read that failed, or found
+    nothing, never counts as a healthy schedule.
+    """
+    found: list[ScheduledWorkflow] = []
+    for repo in repos:
+        found += _repo_schedules(gh, owner, repo.name)
+    if not found:
+        raise FetchError(
+            f"no scheduled workflow found in {len(repos)} repositories; "
+            "an empty set is not a clean one"
+        )
+    return tuple(found)
+
+
 def fetch_snapshot(
-    root: Path, entries: dict[str, Entry], *, with_ecosystem: bool
+    root: Path, entries: dict[str, Entry], *, with_ecosystem: bool, with_schedules: bool = False
 ) -> tuple[Snapshot, dict]:
     """Read everything one run needs from GitHub (and npm)."""
     owner, pattern, repos = parse_repos(
@@ -790,6 +1001,7 @@ def fetch_snapshot(
         recent=_recent(gh, owner, repos),
         ecosystem_repos=_ecosystem(gh, owner, pattern) if with_ecosystem and pattern else (),
         generated_at=datetime.now(UTC).replace(second=0, microsecond=0),
+        schedules=_fetch_schedules(gh, owner, repos) if with_schedules else (),
     )
     return snap, raw
 
@@ -824,14 +1036,51 @@ def _dump_unclassified(path: Path, snap: Snapshot, entries: dict[str, Entry], ra
     path.write_text(json.dumps(dump, indent=1, ensure_ascii=False) + "\n", "utf-8")
 
 
-def main(argv: list[str] | None = None) -> int:
+def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("mode", choices=("render", "check"))
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument(
         "--dump-unclassified", type=Path, help="check: write open issues without an entry as JSON"
     )
-    args = parser.parse_args(argv)
+    parser.add_argument(
+        "--with-schedules",
+        action="store_true",
+        help="check: also report scheduled workflows of the listed repositories that are "
+        "off or stopped running (#4241); the nightly run passes it",
+    )
+    return parser
+
+
+def _render_files(root: Path, snap: Snapshot, entries: dict[str, Entry], plan: str | None) -> int:
+    refused = unboardable(snap, entries)
+    if refused:
+        for finding in refused:
+            print(f"REFUSED {finding}", file=sys.stderr)
+        return EXIT_FINDINGS
+    rows = build_rows(snap, entries)
+    (root / "BOARD.md").write_text(render_board(snap, rows), "utf-8")
+    (root / "STATUS.md").write_text(render_status(snap, rows, plan), "utf-8")
+    print("wrote BOARD.md and STATUS.md")
+    return EXIT_OK
+
+
+def _report_findings(findings: list[str], with_schedules: bool) -> int:
+    for finding in findings:
+        print(f"FAIL {finding}")
+    if findings:
+        print(f"{len(findings)} findings")
+        return EXIT_FINDINGS
+    print(
+        "status files and status/waits.yaml match GitHub"
+        + (", every scheduled workflow is active and ran" if with_schedules else "")
+    )
+    return EXIT_OK
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _parser().parse_args(argv)
+    with_schedules = args.mode == "check" and args.with_schedules
     root = args.root
     try:
         entries = parse_waits(yaml.safe_load(_read(root / "status/waits.yaml")))
@@ -839,7 +1088,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"status/waits.yaml: {exc}", file=sys.stderr)
         return EXIT_FINDINGS
     try:
-        snap, raw = fetch_snapshot(root, entries, with_ecosystem=args.mode == "check")
+        snap, raw = fetch_snapshot(
+            root, entries, with_ecosystem=args.mode == "check", with_schedules=with_schedules
+        )
     except (FetchError, WaitsError, OSError) as exc:
         print(f"could not check: {exc}", file=sys.stderr)
         return EXIT_CANNOT_CHECK
@@ -849,27 +1100,15 @@ def main(argv: list[str] | None = None) -> int:
         f"read {len(snap.issues)} open issues in {len(snap.repos)} repositories, "
         f"{len(entries)} entries in status/waits.yaml"
     )
+    if with_schedules:
+        for line in schedule_summary(snap.schedules, snap.repos, snap.generated_at):
+            print(line)
     if args.mode == "render":
-        refused = unboardable(snap, entries)
-        if refused:
-            for finding in refused:
-                print(f"REFUSED {finding}", file=sys.stderr)
-            return EXIT_FINDINGS
-        rows = build_rows(snap, entries)
-        (root / "BOARD.md").write_text(render_board(snap, rows), "utf-8")
-        (root / "STATUS.md").write_text(render_status(snap, rows, plan), "utf-8")
-        print("wrote BOARD.md and STATUS.md")
-        return EXIT_OK
+        return _render_files(root, snap, entries, plan)
     if args.dump_unclassified:
         _dump_unclassified(args.dump_unclassified, snap, entries, raw)
     findings = check(snap, entries, _read(root / "BOARD.md"), _read(root / "STATUS.md"), plan)
-    for finding in findings:
-        print(f"FAIL {finding}")
-    if findings:
-        print(f"{len(findings)} findings")
-        return EXIT_FINDINGS
-    print("status files and status/waits.yaml match GitHub")
-    return EXIT_OK
+    return _report_findings(findings, with_schedules)
 
 
 if __name__ == "__main__":
