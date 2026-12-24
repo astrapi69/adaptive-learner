@@ -22,6 +22,12 @@ issues:
     detail: "Asked for again on 2026-12-22 (from an iPhone), raised to P2 and built in draft PR #4200 (catalog texts in #4199); the PR waits for the owner's device check (iPhone and desktop) before it is merged."
     evidence: https://github.com/astrapi69/adaptive-learner/pull/4200
     checked: 2026-12-23
+  adaptive-learner#4233:
+    summary: "the application layer between the UI and getStorage(), one use case at a time"
+    waits: nothing
+    detail: "The first use case (the restore) merged in #4237 on 2026-12-24; each further flow moves when a change touches it, as architecture.md 'Use cases and layer direction' says."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4237
+    checked: 2026-12-24
   learn-content-engine#284:
     summary: "quality check for development provenance in text learners see"
     waits: nothing
@@ -145,22 +151,16 @@ issues:
     blocked_by: [adaptive-learner-content-template#83]
   adaptive-learner-content-template#83:
     summary: "a quality-state switch that makes selected warning ids blocking"
-    waits: nothing
-    detail: "The gap and the proposal are written in the issue."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/83
-    checked: 2026-10-29
+    waits: decision
+    detail: "Built in PR #113 on 2026-12-24 (pin and fix commit green); the template is not on the relevance list, so the merge is the owner's."
+    evidence: https://github.com/astrapi69/adaptive-learner-content-template/pull/113
+    checked: 2026-12-24
   adaptive-learner-content-template#64:
     summary: "mirror the corrected prose lines into the nine content repositories"
     waits: decision
     detail: "Measured done on 2026-12-23: the prose gate blocks in all 11 repositories and no file outside schema/ holds an em-dash; no PR named the issue, so closing it is the owner's act."
     evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/64#issuecomment-7994896461
     checked: 2026-12-23
-  adaptive-learner-content#222:
-    summary: "author lint findings after the engine re-pin"
-    waits: nothing
-    detail: "Point 2 waited for learn-content-engine#254, which is closed, so the cloze conversion can be rebuilt without retirement."
-    evidence: https://github.com/astrapi69/adaptive-learner-content/issues/222#issuecomment-6098055490
-    checked: 2026-10-29
   alc-books#54:
     summary: "check a lesson set against the book it is made from: sentences, values, code blocks, table rows"
     waits: nothing
@@ -169,13 +169,13 @@ issues:
     checked: 2026-12-18
   alc-books#57:
     summary: "a pull request can change a set's lessons and leave its version where it is"
-    waits: nothing
-    detail: "A handover of 2026-12-23 to the session that owns alc-books: a pull request check that a set whose lessons changed also raises its version, since installed copies update only on a new version. On 2026-12-24 the owner set the direction: the gate goes into the content template, so it holds in all eleven content repositories, and the issue points to the same mechanism in adaptive-learner#3932."
-    evidence: https://github.com/astrapi69/alc-books/issues/57#issuecomment-8026575815
+    waits: decision
+    detail: "The gate is built in the template (PR adaptive-learner-content-template#111) and copied byte for byte in PR #59, both green on 2026-12-24; the merges are the owner's, #111 first."
+    evidence: https://github.com/astrapi69/alc-books/pull/59
     checked: 2026-12-24
   alc-books#50:
     summary: "copies differ from their owners"
-    waits: nothing
-    detail: "Bring scripts/check_prose.py and tests/test_check_prose.py in line with .github/ownership.json; the ownership workflow closes the issue once they agree."
-    evidence: https://github.com/astrapi69/alc-books/issues/50
-    checked: 2026-12-08
+    waits: decision
+    detail: "alc-books' prose gate is the better copy; PR adaptive-learner-content-template#112 ports it to the template (green on 2026-12-24), and once the owner merges it the ownership workflow closes this issue."
+    evidence: https://github.com/astrapi69/adaptive-learner-content-template/pull/112
+    checked: 2026-12-24
