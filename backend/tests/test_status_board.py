@@ -27,17 +27,12 @@ from status_board import (  # noqa: E402
     LEVELS,
     STATUS_REPORT_MARKER,
     Entry,
-    FetchError,
-    GitHub,
     Issue,
     RepoConfig,
-    ScheduledWorkflow,
     Snapshot,
     WaitsError,
     _attach_commit_messages,
-    _fetch_schedules,
     _now_lines,
-    at_least_weekly,
     build_rows,
     check,
     compute_blocks,
@@ -51,12 +46,18 @@ from status_board import (  # noqa: E402
     parse_waits,
     render_board,
     render_status,
+    stale_rows,
+)
+from status_github import FetchError, GitHub  # noqa: E402
+from status_movement import works_on  # noqa: E402
+from status_schedules import (  # noqa: E402
+    ScheduledWorkflow,
+    at_least_weekly,
+    fetch_schedules,
     schedule_findings,
     schedule_summary,
-    stale_rows,
     workflow_crons,
 )
-from status_movement import works_on  # noqa: E402
 
 T0 = datetime(2026, 10, 29, 12, 0, tzinfo=UTC)
 GEN = datetime(2026, 10, 29, 13, 0, tzinfo=UTC)
@@ -107,6 +108,7 @@ REPOS = (
     RepoConfig(name="app", role="the app", release="github"),
     RepoConfig(name="engine", role="the engine", release="tag", npm="engine-pkg"),
 )
+REPO_NAMES = tuple(repo.name for repo in REPOS)
 
 
 def _snapshot(issues: list[Issue], **kw) -> Snapshot:
@@ -1002,7 +1004,9 @@ def test_check_reports_schedule_findings_and_passes_healthy_schedules():
 
 def test_schedule_summary_says_per_repository_when_the_schedules_last_ran():
     lines = schedule_summary(
-        (_wf("a.yml", last_run=GEN - timedelta(days=3)), _wf("b.yml", last_run=None)), REPOS, GEN
+        (_wf("a.yml", last_run=GEN - timedelta(days=3)), _wf("b.yml", last_run=None)),
+        REPO_NAMES,
+        GEN,
     )
     assert lines[0].startswith("scheduled workflows: 2 in 2 repositories")
     assert lines[1] == (
@@ -1085,7 +1089,7 @@ def test_fetch_schedules_reads_only_workflows_scheduled_on_the_default_branch():
         "workflow_runs": []
     }
     gh = _FakeGitHub(answers)
-    found = _fetch_schedules(gh, "o", REPOS)
+    found = fetch_schedules(gh, "o", REPO_NAMES)
     assert [(wf.repo, wf.path) for wf in found] == [
         ("app", ".github/workflows/nightly.yml"),
         ("engine", ".github/workflows/nightly.yml"),
@@ -1154,7 +1158,7 @@ def test_fetch_schedules_raises_instead_of_counting_a_failed_read_as_healthy(bre
     answers = _schedule_answers()
     breakage(answers)
     with pytest.raises(FetchError):
-        _fetch_schedules(_FakeGitHub(answers), "o", REPOS)
+        fetch_schedules(_FakeGitHub(answers), "o", REPO_NAMES)
 
 
 def _check_main(tmp_path, monkeypatch, gh: _FakeGitHub, flags: list[str]) -> int:
@@ -1164,7 +1168,9 @@ def _check_main(tmp_path, monkeypatch, gh: _FakeGitHub, flags: list[str]) -> int
     assert _render(tmp_path, snap, monkeypatch) == 0
 
     def fetch(_root, _entries, *, with_ecosystem, with_schedules=False):
-        schedules = _fetch_schedules(gh, "o", snap.repos) if with_schedules else ()
+        schedules = (
+            fetch_schedules(gh, "o", tuple(r.name for r in snap.repos)) if with_schedules else ()
+        )
         return replace(snap, schedules=schedules), {}
 
     monkeypatch.setattr(status_board, "fetch_snapshot", fetch)
