@@ -160,9 +160,3 @@ issues:
     detail: "A handover from the session of #53 to the session that owns alc-books: turn the throwaway comparison scripts into a repository check."
     evidence: https://github.com/astrapi69/alc-books/issues/54
     checked: 2026-12-18
-  alc-books#50:
-    summary: "copies differ from their owners"
-    waits: decision
-    detail: "The template took alc-books' prose gate (template#112, merged 2026-12-24); the three files of template#113 follow in PR #60, whose merge is the owner's, and the ownership workflow then closes this issue."
-    evidence: https://github.com/astrapi69/alc-books/pull/60
-    checked: 2026-12-24
