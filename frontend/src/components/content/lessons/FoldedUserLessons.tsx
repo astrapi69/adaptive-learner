@@ -32,6 +32,7 @@ export interface FoldedUserLessonsProps {
   onEdit: (entry: ContentSetEntry, filename?: string) => void;
   onExportJson: (entry: ContentSetEntry) => void;
   onExportSet: (entry: ContentSetEntry) => void;
+  onSendSet: (entry: ContentSetEntry) => void;
   onShare: (entry: ContentSetEntry) => void;
   onDelete: (entry: ContentSetEntry) => void;
 }
@@ -44,6 +45,7 @@ export default function FoldedUserLessons({
   onEdit,
   onExportJson,
   onExportSet,
+  onSendSet,
   onShare,
   onDelete,
 }: FoldedUserLessonsProps) {
@@ -96,6 +98,7 @@ export default function FoldedUserLessons({
                 onEdit={(e) => onEdit(e, lesson.filename)}
                 onExportJson={onExportJson}
                 onExportSet={onExportSet}
+                onSendSet={onSendSet}
                 onShare={onShare}
                 onDelete={onDelete}
               />
