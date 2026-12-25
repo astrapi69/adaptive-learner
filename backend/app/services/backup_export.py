@@ -31,6 +31,9 @@ logger = logging.getLogger(__name__)
 # ``BACKUP_VERSION`` (storage/backup/backup-tables.ts) must match, pinned
 # by a parity test there. The backend said 1.4.0 and the frontend 1.5.0 for
 # the same EXP-051 change until #3363.
+# 1.12.0 - #4255: due_reviews (the retention log) and review_runs (review
+# time) ride the export. Older backups have neither; the log then starts
+# empty and the statistics page keeps its stage-1 approximation.
 # 1.11.0 - #4145: an optional content_set_refs block. A downloaded set its
 # source still offers is named (source, set id, version) instead of carried,
 # and the restore downloads it again, frontend-side in both modes. This
@@ -52,7 +55,7 @@ logger = logging.getLogger(__name__)
 # the export. Older backups lack them and import with the column defaults.
 # 1.5.0 (1.4.0 here) - EXP-051 / #2125: element_errors gains run_id and
 # set_runs rides the export; older backups import with run_id 1.
-BACKUP_VERSION = "1.11.0"
+BACKUP_VERSION = "1.12.0"
 BACKUP_FORMAT = "adaptive-learner-backup"
 
 #: The top-level keys of a backup this build knows (#3827). A newer backup's

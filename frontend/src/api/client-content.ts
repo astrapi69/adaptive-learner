@@ -158,7 +158,23 @@ export const contentApi = {
         `/users/${encodeURIComponent(userId)}/element-errors`,
         { method: "POST", body: { attempts } },
       ),
-    /** POST /api/users/{user_id}/set-runs (EXP-051 / #2125 — start a run) */
+    /** GET /api/users/{user_id}/due-reviews (#4255 — the due-review log) */
+    listDueReviews: (userId: string) =>
+      apiCall<import("../storage/types").DueReview[]>(
+        `/users/${encodeURIComponent(userId)}/due-reviews`,
+      ),
+    /** GET /api/users/{user_id}/review-runs (#4255 — review time per run) */
+    listReviewRuns: (userId: string) =>
+      apiCall<import("../storage/types").ReviewRun[]>(
+        `/users/${encodeURIComponent(userId)}/review-runs`,
+      ),
+    /** POST /api/users/{user_id}/review-runs/{run_id}/time (#4255) */
+    addReviewTime: (userId: string, reviewRunId: string, setId: string, seconds: number) =>
+      apiCall<import("../storage/types").ReviewRun>(
+        `/users/${encodeURIComponent(userId)}/review-runs/${encodeURIComponent(reviewRunId)}/time`,
+        { method: "POST", body: { set_id: setId, seconds: Math.max(0, Math.round(seconds)) } },
+      ),
+        /** POST /api/users/{user_id}/set-runs (EXP-051 / #2125 — start a run) */
     startRun: (
       userId: string,
       setId: string,

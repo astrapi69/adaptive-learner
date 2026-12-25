@@ -4338,7 +4338,9 @@
     "retention_title": "Recordado en los repasos pendientes",
     "retention_detail": "{correct} de {due} respuestas pendientes correctas, sin pista",
     "retention_empty": "Aún no hay respuestas a un repaso pendiente.",
-    "retention_note": "Aproximación: cuentan como máximo las últimas 10 respuestas por elemento. Un repaso está pendiente cuando ha pasado su intervalo."
+    "retention_note": "Aproximación: cuentan como máximo las últimas 10 respuestas por elemento. Un repaso está pendiente cuando ha pasado su intervalo.",
+    "retention_per_hour": "{n} respuestas recordadas por hora de aprendizaje",
+    "retention_note_measured": "Medido: cuenta cada respuesta a un repaso pendiente, también la que sigue a un error. El tiempo de aprendizaje es el tiempo en lecciones y repasos desde la primera respuesta pendiente."
   },
   "shortcuts": {
     "title": "Atajos de teclado",

@@ -70,6 +70,7 @@ describe("backup-tables parity", () => {
             .map(([table]) => table)
             .sort();
         expect(appendOnly).toEqual([
+            "due_reviews",
             "imported_conversations",
             "imported_messages",
             "learning_sessions",
@@ -87,7 +88,7 @@ describe("backup-tables parity", () => {
 
     it("keeps the wire constants", () => {
         expect(BACKUP_FORMAT).toBe("adaptive-learner-backup");
-        expect(BACKUP_VERSION).toBe("1.11.0");
+        expect(BACKUP_VERSION).toBe("1.12.0");
     });
 });
 

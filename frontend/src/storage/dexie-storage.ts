@@ -29,6 +29,7 @@
  */
 
 
+import {addReviewTimeDexie, listDueReviewsDexie, listReviewRunsDexie} from "./lessons/due-reviews-dexie";
 import {
   createAnkiCard,
   deleteAnkiCard,
@@ -282,6 +283,10 @@ export const dexieStorage: IStorageService = {
     list: (userId, opts) => listElementErrorsDexie(userId, opts),
     recordBulk: (userId, attempts) =>
       recordElementAttemptsDexie(userId, attempts),
+    listDueReviews: (userId) => listDueReviewsDexie(userId),
+    listReviewRuns: (userId) => listReviewRunsDexie(userId),
+    addReviewTime: (userId, reviewRunId, setId, seconds) =>
+      addReviewTimeDexie(userId, reviewRunId, setId, seconds),
     startRun: (userId, setId, opts) => startRunDexie(userId, setId, opts),
     listRuns: (userId, setId) => listRunsDexie(userId, setId),
     reviewQueue: (userId, opts) => computeReviewQueueDexie(userId, opts),

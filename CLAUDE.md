@@ -65,7 +65,7 @@ SessionRating, SessionNote, ProgressCommit, StepEvaluation, MethodSwitch,
 ImportedConversation, ImportedMessage, Subject, Tag, ProjectSubject,
 ProjectTag, UserXP, XpPurchase, Badge, UserBadge, UserStreak, AnkiCardSuggestion,
 StudyQuestion, LessonProgress, ElementError, SetRun, UserMission,
-SpeechRecording
+SpeechRecording, DueReview, ReviewRun
 Full spec: docs/adaptive-learner-project-reference.md
 
 ## Plugins (14 shipped)

@@ -41,6 +41,7 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from "react";
 
 import {clearHintUsage, stampHintUsage} from "../../../lib/hints/hint-usage";
+import {stampSurface} from "../../../lib/srs/surface-attempt";
 import {analyzeErrors} from "../../../lib/adaptive/error-analyzer";
 import {buildExercisePool} from "../../../lib/adaptive/exercise-pool";
 import {focusAreaTags} from "../../../lib/adaptive/error-classifier";
@@ -300,7 +301,7 @@ export function useAdaptiveLesson(
             try {
                 await getStorage().elementErrors.recordBulk(
                     userId,
-                    stampHintUsage(attempts),
+                    stampSurface(stampHintUsage(attempts), "adaptive"),
                 );
             } catch {
                 // Same failure-tolerance as the review session.

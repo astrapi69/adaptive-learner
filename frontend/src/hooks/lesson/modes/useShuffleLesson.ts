@@ -33,6 +33,7 @@ import {
 import {pinnedRandom} from "../../../lib/random";
 import {notifyReviewsChanged} from "../../../lib/review/reviewsChanged";
 import {clearHintUsage, stampHintUsage} from "../../../lib/hints/hint-usage";
+import {stampSurface} from "../../../lib/srs/surface-attempt";
 import {getStorage} from "../../../storage";
 import type {ContentLesson, ElementAttempt} from "../../../storage/types";
 
@@ -209,7 +210,7 @@ export function useShuffleLesson(
             try {
                 await getStorage().elementErrors.recordBulk(
                     userId,
-                    stampHintUsage(attempts),
+                    stampSurface(stampHintUsage(attempts), "shuffle"),
                 );
                 // A correct/incorrect answer moved the element's SRS schedule;
                 // refresh the header due badge live.

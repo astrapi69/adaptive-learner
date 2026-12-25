@@ -30,6 +30,7 @@ import { useTestMode } from "../../../hooks/lesson/modes/useTestMode";
 import { stampHintUsage, wasHintUsed } from "../../../lib/hints/hint-usage";
 import { exerciseIdentityOf } from "../../../lib/srs/exercise-identity";
 import { stampExamAttempts } from "../../../lib/srs/exam-attempt";
+import { stampSurface } from "../../../lib/srs/surface-attempt";
 import { formatUserAnswer } from "../../../lib/lesson/export/result-export";
 import { rewriteAnchors } from "../../../lib/lesson/lesson-anchors";
 import { getStorage } from "../../../storage";
@@ -184,7 +185,10 @@ export default function LessonStepView({
           // #594 stamp hints, then #1040 stamp the exam flag — the SRS
           // layer shortens hint-assisted intervals and lengthens correct
           // exam intervals.
-          stampExamAttempts(stampHintUsage(scored.attempts), mode === "exam"),
+          stampSurface(
+            stampExamAttempts(stampHintUsage(scored.attempts), mode === "exam"),
+            "lesson",
+          ),
         );
       } catch (err) {
         console.warn("elementErrors.recordBulk failed:", err);

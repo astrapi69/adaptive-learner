@@ -4338,7 +4338,9 @@
     "retention_title": "예정된 복습에서 기억한 비율",
     "retention_detail": "예정된 답변 {due}개 중 {correct}개를 힌트 없이 맞힘",
     "retention_empty": "예정된 복습에 대한 답변이 아직 없습니다.",
-    "retention_note": "근사치입니다. 요소마다 최근 답변을 최대 10개까지 셉니다. 간격이 지나면 복습이 예정 상태가 됩니다."
+    "retention_note": "근사치입니다. 요소마다 최근 답변을 최대 10개까지 셉니다. 간격이 지나면 복습이 예정 상태가 됩니다.",
+    "retention_per_hour": "학습 1시간당 기억한 답변 {n}개",
+    "retention_note_measured": "측정값입니다. 예정된 복습에 대한 답변은 모두 세며, 틀린 뒤의 답변도 포함합니다. 학습 시간은 첫 예정 답변 이후 레슨과 복습에 쓴 시간입니다."
   },
   "shortcuts": {
     "title": "키보드 단축키",
