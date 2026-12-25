@@ -3991,6 +3991,10 @@ statistics:
   pairs_title: "Progress by language pair"
   pairs_empty: "Download a lesson set to start tracking progress."
   pair_level_aria: "{level}: {percent}% complete"
+  retention_title: "Remembered at due reviews"
+  retention_detail: "{correct} of {due} due answers correct, without a hint"
+  retention_empty: "No answer to a due review yet."
+  retention_note: "Approximation: at most the last 10 answers per element count. A review is due once its interval has passed."
 
 shortcuts:
   title: "Keyboard shortcuts"

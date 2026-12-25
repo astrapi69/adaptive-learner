@@ -3984,6 +3984,10 @@ statistics:
   pairs_title: "Progreso por par de idiomas"
   pairs_empty: "Descarga un conjunto de lecciones para empezar a registrar el progreso."
   pair_level_aria: "{level}: {percent}% completado"
+  retention_title: "Recordado en los repasos pendientes"
+  retention_detail: "{correct} de {due} respuestas pendientes correctas, sin pista"
+  retention_empty: "Aún no hay respuestas a un repaso pendiente."
+  retention_note: "Aproximación: cuentan como máximo las últimas 10 respuestas por elemento. Un repaso está pendiente cuando ha pasado su intervalo."
 
 shortcuts:
   title: "Atajos de teclado"
