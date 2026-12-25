@@ -31,6 +31,7 @@ describe("useSetExport failure message (#3416)", () => {
   it.each([
     ["JSON export", "handleExportJson"],
     ["ZIP export", "handleExportSet"],
+    ["Send (#4249)", "handleSendSet"],
   ] as const)("%s reports export_failed with the detail", async (_name, handler) => {
     const { result } = renderHook(() => useSetExport());
     await result.current[handler](entry);

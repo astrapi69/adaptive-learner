@@ -1,11 +1,14 @@
 /**
  * Set export for the /content page (Phase 59D), split out of
  * ``useContentSetActions`` (#3271): a single-lesson set downloads as one
- * lesson JSON, anything larger as the content-set ZIP.
+ * lesson JSON, anything larger as the content-set ZIP. "Send" (#4249) hands
+ * the set ZIP to the system share sheet and downloads it where the browser
+ * cannot share files.
  *
  * @example
  * const { handleExportJson, handleExportSet } = useSetExport();
  * await handleExportSet(entry); // always the ZIP
+ * await handleSendSet(entry);   // the ZIP through the share sheet
  */
 
 import {
@@ -15,6 +18,7 @@ import {
   triggerDownload,
   type ExportSetMeta,
 } from "../../../lib/content/lesson/lesson-export";
+import { shareFileOrDownload } from "../../../lib/share";
 import type { ContentSetEntry } from "../../../storage/types";
 import { notify } from "../../../utils/notify";
 import { useI18n } from "../../ui/useI18n";
@@ -67,5 +71,23 @@ export function useSetExport() {
     }
   };
 
-  return { handleExportJson, handleExportSet };
+  const handleSendSet = async (entry: ContentSetEntry) => {
+    try {
+      const lessons = await fetchSetLessons(entry);
+      const blob = await buildContentSetZip(exportMeta(entry), lessons);
+      const outcome = await shareFileOrDownload(blob, contentSetFileName(entry.title), entry.title, {
+        download: triggerDownload,
+      });
+      if (outcome !== "cancelled") {
+        notify.success(t("content.my_lessons.exported", "Lesson exported."));
+      }
+    } catch (err) {
+      notify.error(
+        t("content.error.export_failed", "Could not export the lesson set."),
+        { error: err },
+      );
+    }
+  };
+
+  return { handleExportJson, handleExportSet, handleSendSet };
 }

@@ -2682,6 +2682,8 @@ content:
     failed: "Dersler birleştirilemedi."
   my_lessons:
     export_set: "Set olarak dışa aktar"
+    send: "Gönder"
+    send_unavailable: "Bu tarayıcıda dosyalar için paylaşım menüsü yok. Bunun yerine Dışa aktar'ı kullanın."
     share: "Toplulukla paylaş"
     exported: "Ders dışa aktarıldı."
     title: "Derslerim"

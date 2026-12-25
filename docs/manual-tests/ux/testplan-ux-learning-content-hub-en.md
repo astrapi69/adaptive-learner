@@ -204,6 +204,8 @@
 | TC-0914 | "Share as repository" (#3222): a set whose lesson breaks an engine rule the app has no dedicated wording for (e.g. a multiple-choice exercise with TWO options marked correct) lists the finding with the rule id (E-MC-ONE-CORRECT), the JSON path and the engine's message; a lint (e.g. an unused card, W-CARD-UNUSED) appears yellow and does not block the share | | | |
 | TC-0578 | "Share as repository" (#2376): when lesson filenames do not sort into the source order (kapitel-1..kapitel-10), the success screen reports the NN-prefix renaming; the exported repo lists the lessons in source order | | | |
 | TC-0929 | **"Share as repository" yields a loadable repo (#3403):** after the export, the GitHub repo holds a `manifest.yaml` with a `sets` list (an entry with `path: sets/<set-id>`), a `manifest.yaml` of its own under `sets/<set-id>/` with `metadata.lessons`, and the lessons in `sets/<set-id>/lessons/`. Add this repo under Settings > Data > Sources: the set appears in the content browser, downloads, and every lesson opens | | | |
+| TC-1057 | **Send an own set (#4249):** on a phone (Android Chrome or iOS Safari), under Content, press "Send" on an own set - the system share sheet opens with the file `<title>-set.zip`; send it to mail, a messenger or Files, the file arrives and imports on a second device under Content > Import; cancel the share sheet: no download, no message | | | |
+| TC-1058 | Send an own set in a browser that cannot share files (#4249, e.g. Firefox on the desktop): "Send" is visible but greyed out; its hover hint says this browser has no share menu for files and "Export" is the way | | | |
 
 ### TS-0080 Discover Stage 1: Facets, Brands, Empty State (EXP-048, #2320-#2324)
 

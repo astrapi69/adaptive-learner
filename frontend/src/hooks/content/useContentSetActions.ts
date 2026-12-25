@@ -54,7 +54,7 @@ export function useContentSetActions({
   const lessonDeletion = useLessonDeletion({ setSets });
   const lifecycle = useSetLifecycle({ setSets });
   const navigation = useSetNavigation({ navigate });
-  const { handleExportJson, handleExportSet } = useSetExport();
+  const { handleExportJson, handleExportSet, handleSendSet } = useSetExport();
   const download = useSetDownload({ setSets, setPerSetState });
 
   // EXP-046 item 3 / #2654 — "Als Kopie bearbeiten": fork a downloaded set
@@ -122,6 +122,7 @@ export function useContentSetActions({
     handleDeleteUserSet: deletion.handleDeleteUserSet,
     handleExportJson,
     handleExportSet,
+    handleSendSet,
     fetchSetLessons,
     handleDownload: download.handleDownload,
   };
