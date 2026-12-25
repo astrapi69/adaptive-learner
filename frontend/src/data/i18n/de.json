@@ -4304,7 +4304,12 @@
     "activity_empty": "Noch keine Aktivität.",
     "pairs_title": "Fortschritt pro Sprachpaar",
     "pairs_empty": "Lade ein Lektionsset herunter, um den Fortschritt zu verfolgen.",
-    "pair_level_aria": "{level}: {percent}% abgeschlossen"
+    "pair_level_aria": "{level}: {percent}% abgeschlossen",
+    "retention_title": "Behalten bei fälligen Wiederholungen",
+    "retention_summary": "{retained} von {due} fälligen Wiederholungen ohne Hinweis richtig beantwortet",
+    "retention_per_hour": "{n} behaltene Antworten pro Lernstunde",
+    "retention_empty": "Noch keine fällige Wiederholung erfasst.",
+    "retention_note": "Näherung aus den letzten 10 Versuchen je Element. Die Zeit für Wiederholungen ist in der Lernzeit noch nicht enthalten."
   },
   "shortcuts": {
     "title": "Tastenkürzel",

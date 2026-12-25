@@ -3982,6 +3982,11 @@ statistics:
   pairs_title: "Dil çiftine göre ilerleme"
   pairs_empty: "İlerlemeyi takip etmek için bir ders seti indir."
   pair_level_aria: "{level}: %{percent} tamamlandı"
+  retention_title: "Zamanı gelen tekrarlarda hatırlama"
+  retention_summary: "Zamanı gelen {due} tekrarın {retained} tanesi ipucu olmadan doğru yanıtlandı"
+  retention_per_hour: "Öğrenme saati başına {n} hatırlanan yanıt"
+  retention_empty: "Henüz zamanı gelen bir tekrar kaydedilmedi."
+  retention_note: "Öğe başına son 10 denemeden yaklaşık değer. Tekrar süresi henüz öğrenme süresine dahil değil."
 
 shortcuts:
   title: "Klavye kısayolları"

@@ -3984,6 +3984,11 @@ statistics:
   pairs_title: "Progression par paire de langues"
   pairs_empty: "Télécharge un ensemble de leçons pour suivre la progression."
   pair_level_aria: "{level} : {percent}% terminé"
+  retention_title: "Rétention aux révisions dues"
+  retention_summary: "{retained} sur {due} révisions dues réussies sans indice"
+  retention_per_hour: "{n} réponses retenues par heure d'apprentissage"
+  retention_empty: "Aucune révision due enregistrée pour l'instant."
+  retention_note: "Approximation à partir des 10 dernières tentatives par élément. Le temps de révision n'est pas encore compté dans le temps d'apprentissage."
 
 shortcuts:
   title: "Raccourcis clavier"

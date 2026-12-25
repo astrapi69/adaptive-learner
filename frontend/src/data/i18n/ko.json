@@ -4304,7 +4304,12 @@
     "activity_empty": "아직 활동이 없습니다.",
     "pairs_title": "언어 쌍별 진행도",
     "pairs_empty": "진행도 추적을 시작하려면 레슨 세트를 다운로드하세요.",
-    "pair_level_aria": "{level}: {percent}% 완료"
+    "pair_level_aria": "{level}: {percent}% 완료",
+    "retention_title": "복습 시점의 기억 유지",
+    "retention_summary": "복습 시점이 된 {due}개 중 {retained}개를 힌트 없이 정답",
+    "retention_per_hour": "학습 시간당 기억된 답변 {n}개",
+    "retention_empty": "아직 기록된 복습 시점 답변이 없습니다.",
+    "retention_note": "요소별 최근 10회 시도를 바탕으로 한 근사치입니다. 복습 시간은 아직 학습 시간에 포함되지 않습니다."
   },
   "shortcuts": {
     "title": "키보드 단축키",

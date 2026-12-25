@@ -4304,7 +4304,12 @@
     "activity_empty": "Ainda não há atividade.",
     "pairs_title": "Progresso por par de idiomas",
     "pairs_empty": "Baixe um conjunto de lições para começar a acompanhar o progresso.",
-    "pair_level_aria": "{level}: {percent}% concluído"
+    "pair_level_aria": "{level}: {percent}% concluído",
+    "retention_title": "Retenção nas revisões devidas",
+    "retention_summary": "{retained} de {due} revisões devidas respondidas corretamente sem dica",
+    "retention_per_hour": "{n} respostas retidas por hora de estudo",
+    "retention_empty": "Nenhuma revisão devida registrada ainda.",
+    "retention_note": "Aproximação a partir das últimas 10 tentativas por elemento. O tempo de revisão ainda não está incluído no tempo de estudo."
   },
   "shortcuts": {
     "title": "Atalhos de teclado",

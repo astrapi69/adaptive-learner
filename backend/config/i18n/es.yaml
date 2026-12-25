@@ -3984,6 +3984,11 @@ statistics:
   pairs_title: "Progreso por par de idiomas"
   pairs_empty: "Descarga un conjunto de lecciones para empezar a registrar el progreso."
   pair_level_aria: "{level}: {percent}% completado"
+  retention_title: "Retención en repasos pendientes"
+  retention_summary: "{retained} de {due} repasos pendientes respondidos correctamente sin pista"
+  retention_per_hour: "{n} respuestas retenidas por hora de aprendizaje"
+  retention_empty: "Aún no se ha registrado ningún repaso pendiente."
+  retention_note: "Aproximación a partir de los últimos 10 intentos por elemento. El tiempo de repaso aún no se incluye en el tiempo de aprendizaje."
 
 shortcuts:
   title: "Atajos de teclado"

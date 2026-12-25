@@ -3992,6 +3992,11 @@ statistics:
   pairs_title: "Kemajuan menurut pasangan bahasa"
   pairs_empty: "Unduh sebuah set pelajaran untuk mulai melacak kemajuan."
   pair_level_aria: "{level}: {percent}% selesai"
+  retention_title: "Retensi pada ulasan jatuh tempo"
+  retention_summary: "{retained} dari {due} ulasan jatuh tempo dijawab benar tanpa petunjuk"
+  retention_per_hour: "{n} jawaban yang diingat per jam belajar"
+  retention_empty: "Belum ada ulasan jatuh tempo yang tercatat."
+  retention_note: "Perkiraan dari 10 percobaan terakhir per elemen. Waktu ulasan belum termasuk dalam waktu belajar."
 
 shortcuts:
   title: "Pintasan keyboard"

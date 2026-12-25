@@ -4304,7 +4304,12 @@
     "activity_empty": "まだアクティビティはありません。",
     "pairs_title": "言語ペアごとの進捗",
     "pairs_empty": "進捗を記録するにはレッスンセットをダウンロードしてください。",
-    "pair_level_aria": "{level}：{percent}% 完了"
+    "pair_level_aria": "{level}：{percent}% 完了",
+    "retention_title": "期限到来時の定着",
+    "retention_summary": "期限が来た復習 {due} 件のうち {retained} 件をヒントなしで正解",
+    "retention_per_hour": "学習1時間あたり {n} 件の定着した回答",
+    "retention_empty": "期限が来た復習はまだ記録されていません。",
+    "retention_note": "要素ごとの直近10回の解答からの近似値です。復習時間はまだ学習時間に含まれていません。"
   },
   "shortcuts": {
     "title": "キーボードショートカット",
