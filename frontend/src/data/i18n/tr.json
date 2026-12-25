@@ -4340,7 +4340,7 @@
     "retention_empty": "Zamanı gelen bir tekrara henüz cevap yok.",
     "retention_note": "Yaklaşık değer: öğe başına en fazla son 10 cevap sayılır. Bir tekrarın zamanı, aralığı dolunca gelir.",
     "retention_per_hour": "Öğrenme saati başına {n} hatırlanan cevap",
-    "retention_note_measured": "Ölçülen: zamanı gelmiş bir tekrara verilen her cevap sayılır, bir hatadan sonraki de. Öğrenme süresi derslerde ve tekrarlarda geçen süredir; derslerdeki süre ölçüm başlamadan öncesini de kapsar."
+    "retention_note_measured": "Ölçülen: zamanı gelmiş bir tekrara verilen her cevap sayılır, bir hatadan sonraki de. Öğrenme süresi, zamanı gelmiş ilk cevaptan bu yana derslerde ve tekrarlarda geçen süredir."
   },
   "shortcuts": {
     "title": "Klavye kısayolları",
