@@ -39,8 +39,11 @@ import {
 } from "../../lib/statistics/summary";
 import {getStorage} from "../../storage";
 import RetentionCard from "./RetentionCard";
+import {learningSecondsOf} from "../../lib/statistics/retention-log";
 import type {
+    DueReview,
     ElementError,
+    ReviewRun,
     LessonProgress,
     StreakStateOut,
 } from "../../storage/types";
@@ -72,6 +75,9 @@ export default function LearningStatistics() {
     const [progress, setProgress] = useState<LessonProgress[] | null>(null);
     const [streak, setStreak] = useState<StreakStateOut | null>(null);
     const [errors, setErrors] = useState<ElementError[] | null>(null);
+    // #4255 — the due-review log and the review time behind the measured figure.
+    const [dueReviews, setDueReviews] = useState<DueReview[]>([]);
+    const [reviewRuns, setReviewRuns] = useState<ReviewRun[]>([]);
 
     const path = usePersonalPath(userId ?? "");
 
@@ -83,17 +89,21 @@ export default function LearningStatistics() {
         let cancelled = false;
         const storage = getStorage();
         void (async () => {
-            const [progressRes, streakRes, errorsRes] = await Promise.all([
+            const [progressRes, streakRes, errorsRes, dueRes, runsRes] = await Promise.all([
                 storage.lessonProgress.list(userId).catch(() => []),
                 storage.gamification.getStreak(userId).catch(() => null),
                 storage.elementErrors
                     .list(userId, {includeMastered: true})
                     .catch(() => []),
+                storage.elementErrors.listDueReviews(userId).catch(() => []),
+                storage.elementErrors.listReviewRuns(userId).catch(() => []),
             ]);
             if (cancelled) return;
             setProgress(progressRes);
             setStreak(streakRes);
             setErrors(errorsRes);
+            setDueReviews(dueRes);
+            setReviewRuns(runsRes);
         })();
         return () => {
             cancelled = true;
@@ -107,6 +117,10 @@ export default function LearningStatistics() {
     const activity = useMemo(
         () => buildLessonActivity(progress ?? [], HEATMAP_DAYS),
         [progress],
+    );
+    const learningSeconds = useMemo(
+        () => learningSecondsOf(progress ?? [], reviewRuns),
+        [progress, reviewRuns],
     );
     const weakAreas = useMemo(() => topWeakAreas(errors ?? [], 10), [errors]);
     const pairs = useMemo(() => {
@@ -212,7 +226,11 @@ export default function LearningStatistics() {
                 ))}
             </section>
 
-            <RetentionCard rows={errors ?? []} />
+            <RetentionCard
+                rows={errors ?? []}
+                log={dueReviews}
+                learningSeconds={learningSeconds}
+            />
 
             <DashboardCard as="section" wide>
                 <DashboardCardTitle>

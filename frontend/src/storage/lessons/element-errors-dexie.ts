@@ -14,6 +14,7 @@
  * matching the backend UNIQUE constraint.
  */
 
+import {currentAppVersion, dueReviewFor, setVersionOfRunDexie} from "./due-reviews-dexie";
 import {getDb} from "../dexie/db";
 import type {ElementErrorRow} from "../dexie/db";
 import type {
@@ -269,8 +270,12 @@ export async function recordElementAttemptsDexie(
     // run-1 materialisation and the attempt rows commit together. The
     // active run is resolved once per set (cached) and stamped into the
     // composite key, so a second run's attempts never overwrite the first.
-    await db.transaction("rw", db.elementErrors, db.setRuns, async () => {
+    //
+    // #4255: ``dueReviews`` joins the transaction, so a due answer and its
+    // log row commit together, judged on the row BEFORE the transition.
+    await db.transaction("rw", db.elementErrors, db.setRuns, db.dueReviews, async () => {
         const runBySet = new Map<string, number>();
+        const appVersion = currentAppVersion();
         for (const attempt of attempts) {
             const nowIso = new Date().toISOString();
             let runId = runBySet.get(attempt.set_id);
@@ -280,6 +285,11 @@ export async function recordElementAttemptsDexie(
             }
             const key = rowKey(userId, attempt, runId);
             const existing = await db.elementErrors.get(key);
+            if (existing) {
+                const setVersion = await setVersionOfRunDexie(userId, attempt.set_id, runId);
+                const entry = dueReviewFor(existing, attempt, nowIso, {setVersion, appVersion});
+                if (entry) await db.dueReviews.add(entry);
+            }
             const next = applyTransition(existing, userId, attempt, nowIso, runId);
             await db.elementErrors.put(next);
             result.push(next);

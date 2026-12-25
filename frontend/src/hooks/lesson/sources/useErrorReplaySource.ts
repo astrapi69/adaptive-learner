@@ -31,6 +31,7 @@
  * <LessonRunner source={source} policy={ERROR_REPLAY_POLICY} summary={...} />
  */
 
+import {stampSurface} from "../../../lib/srs/surface-attempt";
 import {useCallback, useMemo, useState} from "react";
 
 import type {ExerciseScored} from "../../../components/exercises";
@@ -129,7 +130,10 @@ function useReplayRecorder(): RunnerSource["recordStepAttempts"] {
         async (attempts: readonly ElementAttempt[]) => {
             if (attempts.length === 0 || !userId) return;
             try {
-                await getStorage().elementErrors.recordBulk(userId, attempts);
+                await getStorage().elementErrors.recordBulk(
+                    userId,
+                    stampSurface(attempts, "error_replay"),
+                );
                 notifyReviewsChanged();
             } catch (err) {
                 console.warn("elementErrors.recordBulk failed:", err);

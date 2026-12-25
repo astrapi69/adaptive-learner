@@ -69,6 +69,7 @@ import {generateClozeFromError} from "../../../lib/exercises/grading/cloze-gener
 import type {ErrorReplayPayload} from "../../../lib/lesson/error-replay";
 import {notifyReviewsChanged} from "../../../lib/review/reviewsChanged";
 import {matchesExerciseIdentity} from "../../../lib/srs/exercise-identity";
+import {stampSurface} from "../../../lib/srs/surface-attempt";
 import {resolveCorrectionSourceCard} from "./correction-source-card";
 import {getStorage} from "../../../storage";
 import type {
@@ -270,7 +271,7 @@ export default function CorrectionBlock({
             try {
                 await getStorage().elementErrors.recordBulk(
                     userId,
-                    attempts,
+                    stampSurface(attempts, "correction"),
                 );
                 // #2479 — the SRS state changed, so the lesson summary's live
                 // ElementError read (useLessonSessionErrors) must refresh: the

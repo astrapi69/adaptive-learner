@@ -246,6 +246,8 @@ Die Wire-Form ist der lowercase-String-Value (z.B.
 | ProjectTag | project_tags | v1.9.0 | M:N (LearningProject, Tag) |
 | UserXP | user_xp | v1.16.0 | XP + Level, ein Datensatz pro Nutzer |
 | XpPurchase | xp_purchases | v2.17.0 | Ein Kauf mit XP (Avatar-Rahmen, Maskottchen-Variante, Arcade-Spiel); der Besitz ergibt sich daraus |
+| DueReview | due_reviews | v2.20.0 | Eine Antwort, die gegeben wurde, als ihr Element fällig war; daraus wird die Behaltensquote berechnet |
+| ReviewRun | review_runs | v2.20.0 | Die Zeit eines Wiederholungslaufs; Lernzeit ist Lektionszeit plus Wiederholungszeit |
 | Badge | badges | v1.16.0 | Badge-Katalog (aus YAML befüllt) |
 | UserBadge | user_badges | v1.16.0 | Verdientes Badge (nur anhängend) |
 | UserStreak | user_streaks | v1.16.0 | Serienstand + Freezes + Wochenend-Modus |

@@ -54,6 +54,8 @@ import type {
     SpeechRecordingRow,
     ElementErrorRow,
     SetRunRow,
+    DueReviewRow,
+    ReviewRunRow,
     ContentSetFileRow,
     UserStreakRow,
     StepEvaluationRow,
@@ -124,6 +126,10 @@ export class AdaptiveLearnerDB extends Dexie {
     // {user_id, set_id, run_id}; ``[user_id+set_id]`` supports the
     // active-run lookup + the per-set run list.
     setRuns!: EntityTable<SetRunRow, "id">;
+    // #4255 — the due-review log behind the retention figure, and the
+    // time of each review run.
+    dueReviews!: EntityTable<DueReviewRow, "id">;
+    reviewRuns!: EntityTable<ReviewRunRow, "id">;
     // Phase 49 / v1.32.0 (PHASE-42-STORAGE-ABSTRACTION-01) —
     // per-plugin settings round-trip. One row per plugin
     // name; lazy-created on first ``update``. Reads against
@@ -706,6 +712,13 @@ export class AdaptiveLearnerDB extends Dexie {
                     /* the record is diagnostic only */
                 }
             });
+
+        // #4255 — the due-review log and the review-run time. Additive new
+        // stores; the log starts empty (nothing earlier recorded it).
+        this.version(36).stores({
+            dueReviews: "id, user_id, [user_id+answered_at]",
+            reviewRuns: "id, user_id",
+        });
     }
 }
 

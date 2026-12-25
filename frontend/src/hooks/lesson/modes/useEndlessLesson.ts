@@ -36,6 +36,7 @@ import {pinnedRandom} from "../../../lib/random";
 import {loadReviewQueue} from "../../../lib/review/review-queue";
 import {notifyReviewsChanged} from "../../../lib/review/reviewsChanged";
 import {clearHintUsage, stampHintUsage} from "../../../lib/hints/hint-usage";
+import {stampSurface} from "../../../lib/srs/surface-attempt";
 import {getStorage} from "../../../storage";
 import type {
     ContentLessonCard,
@@ -273,7 +274,7 @@ export function useEndlessLesson(
             try {
                 await getStorage().elementErrors.recordBulk(
                     userId,
-                    stampHintUsage(attempts),
+                    stampSurface(stampHintUsage(attempts), "endless"),
                 );
                 notifyReviewsChanged();
             } catch {
