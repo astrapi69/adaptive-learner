@@ -3997,6 +3997,8 @@ statistics:
   retention_detail: "{correct} of {due} due answers correct, without a hint"
   retention_empty: "No answer to a due review yet."
   retention_note: "Approximation: at most the last 10 answers per element count. A review is due once its interval has passed."
+  retention_per_hour: "{n} remembered answers per hour of learning"
+  retention_note_measured: "Measured: every answer to a due review counts, also the one after a mistake. Learning time is the time in lessons and reviews; lesson time also counts from before the measurement began."
 
 shortcuts:
   title: "Keyboard shortcuts"

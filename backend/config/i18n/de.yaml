@@ -3992,6 +3992,8 @@ statistics:
   retention_detail: "{correct} von {due} fälligen Antworten richtig, ohne Tipp"
   retention_empty: "Noch keine Antwort auf eine fällige Wiederholung."
   retention_note: "Näherung: Je Element zählen höchstens die letzten 10 Antworten. Fällig ist eine Wiederholung, sobald ihr Intervall abgelaufen ist."
+  retention_per_hour: "{n} behaltene Antworten je Lernstunde"
+  retention_note_measured: "Gemessen: Jede Antwort auf eine fällige Wiederholung zählt, auch die nach einem Fehler. Lernzeit ist die Zeit in Lektionen und Wiederholungen; die Zeit in Lektionen zählt auch von vor Beginn der Messung."
 
 shortcuts:
   title: "Tastenkürzel"
