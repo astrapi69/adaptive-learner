@@ -112,7 +112,7 @@ Adaptives Lernsystem basierend auf der Artikelserie "Von Theorie zur Praxis" von
 
 Kernthese: Die beste Lernmethode ist keine feste Methode, sondern die Faehigkeit, zwischen Methoden zu wechseln.
 
-Langfristiges Ziel: Kommerzielles SaaS-Produkt. Core Open Source (MIT), Premium-Plugins kostenpflichtig.
+Ziele: [GOALS.md](reference/GOALS.md) ist die verbindliche Stelle. Das frühere Ziel "kommerzielles SaaS-Produkt mit kostenpflichtigen Premium-Plugins" ist gestrichen: Die App bleibt kostenlos, ohne Bezahlstufe (Entscheidung des Owners, 2026-12-25).
 
 ---
 
@@ -546,10 +546,9 @@ Wiring in `frontend/vite.config.ts` unter `VitePWA(...)`:
 - Plugins in separate PyPI-Pakete
 - pluginforge-app-template Repo erstellen und publishen
 
-### Phase 4: SaaS
+### Phase 4: SaaS (gestrichen)
 
-- PostgreSQL, JWT-Auth, Multi-User
-- Premium-Plugins, Stripe
+Gestrichen am 2026-12-25: keine Bezahlstufe, keine Premium-Plugins, ein Konto ist nie Pflicht ([GOALS.md](reference/GOALS.md)).
 
 ---
 
