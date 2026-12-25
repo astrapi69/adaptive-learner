@@ -53,6 +53,28 @@ IA** :
 Des points d'entrée existent dans le navigateur de contenu et dans
 le tableau de bord.
 
+#### Importer un tableau
+
+Si ton vocabulaire est déjà dans Excel, LibreOffice ou Google Sheets, tu
+n'as pas besoin de l'assistant : **Contenu > Importer > Importer un
+tableau** transforme un tableau collé ou un fichier CSV/TSV directement
+en leçons prêtes dans **Mes leçons**, sans clé IA.
+
+- Une carte par ligne. Les colonnes peuvent être dans n'importe quel
+  ordre : **Recto, Verso, Phrase d'exemple, Image, Notes**. Si la
+  première ligne porte ces noms, l'application les attribue elle-même ;
+  tu peux modifier chaque attribution.
+- Les **phrases d'exemple** donnent des textes à trous et des exercices
+  d'ordre des mots lorsque le mot appris figure dans la phrase ; les
+  **images** donnent des exercices de choix d'image.
+- La colonne des images contient des **noms de fichier** (`maison.png`).
+  Tu choisis les fichiers image dans la même fenêtre ; les adresses web
+  ne sont pas chargées.
+- Les lignes ayant le même recto deviennent **une seule carte** qui
+  accepte toutes ses traductions.
+- Un tableau a besoin d'au moins 4 cartes. Les longs tableaux sont
+  répartis en plusieurs leçons de 10 cartes au maximum.
+
 #### Leçon de savoir à partir d'un texte (mode livre)
 
 La cinquième carte de modèle, **« Leçon de savoir à partir d'un
