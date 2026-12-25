@@ -28,6 +28,43 @@ issues:
     detail: "The first use case (the restore) merged in #4237 on 2026-12-24; each further flow moves when a change touches it, as architecture.md 'Use cases and layer direction' says."
     evidence: https://github.com/astrapi69/adaptive-learner/pull/4237
     checked: 2026-12-24
+  adaptive-learner#4249:
+    summary: "content: share an exported set through the system share sheet"
+    waits: nothing
+    detail: "Filed 2026-12-24 from the measurement of the ways to bring and pass on content without Git; the share-sheet pattern to reuse is in QrCodeModal.tsx."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4249
+    checked: 2026-12-25
+  adaptive-learner#4250:
+    summary: "content: the CSV card import misreads semicolon files, localized headers and quoted commas"
+    waits: decision
+    detail: "Fixed in PR #4257 (CI green on 2026-12-25); the PR waits for the owner's merge."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4257
+    checked: 2026-12-25
+  adaptive-learner#4251:
+    summary: "content: import a table from the Import tab with example and image columns"
+    waits: issue
+    detail: "Builds on the CSV parser fix of #4250."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4251
+    checked: 2026-12-25
+    blocked_by: [adaptive-learner#4250]
+  adaptive-learner#4252:
+    summary: "content: verify the set ZIP round trip with images across two devices"
+    waits: external
+    detail: "Needs two real devices for the export on one and the import on the other; the open points (5 MiB cap, URL images, relative asset paths) are listed in the issue."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4252
+    checked: 2026-12-25
+  adaptive-learner#4253:
+    summary: "content: import Anki .apkg decks (basic and cloze notes, images)"
+    waits: decision
+    detail: "Deliberately deferred (P4); reading the current Anki export format needs a zstd decoder, a new dependency that is the owner's call."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4253
+    checked: 2026-12-25
+  adaptive-learner#4255:
+    summary: "learning: a local metric for retention per learning minute"
+    waits: nothing
+    detail: "Stage 1, an approximation from the stored attempt history, can start; stage 2 needs the definition of 'retained' and 'learning minute' from the owner, as the issue says."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4255
+    checked: 2026-12-25
   learn-content-engine#284:
     summary: "quality check for development provenance in text learners see"
     waits: nothing
