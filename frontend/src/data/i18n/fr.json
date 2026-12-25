@@ -4340,7 +4340,7 @@
     "retention_empty": "Pas encore de réponse à une révision à faire.",
     "retention_note": "Approximation : au plus les 10 dernières réponses par élément comptent. Une révision est à faire dès que son intervalle est écoulé.",
     "retention_per_hour": "{n} réponses retenues par heure d'apprentissage",
-    "retention_note_measured": "Mesuré : chaque réponse à une révision due compte, aussi celle qui suit une erreur. Le temps d'apprentissage est le temps passé en leçons et en révisions ; le temps en leçons compte aussi d'avant le début de la mesure."
+    "retention_note_measured": "Mesuré : chaque réponse à une révision due compte, aussi celle qui suit une erreur. Le temps d'apprentissage est le temps passé en leçons et en révisions depuis la première réponse due."
   },
   "shortcuts": {
     "title": "Raccourcis clavier",
