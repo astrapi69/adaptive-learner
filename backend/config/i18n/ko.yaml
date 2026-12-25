@@ -2694,7 +2694,7 @@ content:
   my_lessons:
     export_set: "세트로 내보내기"
     send: "보내기"
-    send_unavailable: "이 브라우저는 파일을 보낼 수 없습니다. 대신 내보내기를 사용하세요."
+    send_unavailable: "이 브라우저에는 파일 공유 메뉴가 없습니다. 대신 내보내기를 사용하세요."
     share: "커뮤니티에 공유"
     exported: "레슨을 내보냈습니다."
     title: "내 레슨"

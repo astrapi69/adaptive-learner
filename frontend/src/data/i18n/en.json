@@ -2898,7 +2898,7 @@
     "my_lessons": {
       "export_set": "Export as set",
       "send": "Send",
-      "send_unavailable": "This browser cannot send files. Use Export instead.",
+      "send_unavailable": "This browser cannot open the share menu for files. Use Export instead.",
       "share": "Share with Community",
       "exported": "Lesson exported.",
       "title": "My Lessons",

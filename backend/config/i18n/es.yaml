@@ -2685,7 +2685,7 @@ content:
   my_lessons:
     export_set: "Exportar como conjunto"
     send: "Enviar"
-    send_unavailable: "Este navegador no puede enviar archivos. Usa Exportar en su lugar."
+    send_unavailable: "Este navegador no ofrece un menú para compartir archivos. Usa Exportar en su lugar."
     share: "Compartir con la comunidad"
     exported: "Lección exportada."
     title: "Mis lecciones"
