@@ -31,7 +31,7 @@ issues:
   adaptive-learner#4251:
     summary: "content: import a table from the Import tab with example and image columns"
     waits: nothing
-    detail: "The CSV parser fix it builds on (#4250) merged in PR #4257 on 2026-12-25."
+    detail: "In progress since 2026-12-25: the texts are PR #4264, the feature follows in its own PR. The CSV parser fix it builds on (#4250) merged in PR #4257."
     evidence: https://github.com/astrapi69/adaptive-learner/pull/4257
     checked: 2026-12-25
   adaptive-learner#4252:
