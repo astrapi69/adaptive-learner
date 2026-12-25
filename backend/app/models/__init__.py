@@ -2040,6 +2040,96 @@ class SpeechRecording(Base):
         )
 
 
+class DueReview(Base):
+    """One answer given while its element was due (#4255, stage 2).
+
+    The retention metric counts, of the answers given once an element's
+    review interval had passed, those answered correctly without a hint.
+    ``ElementError`` keeps only the latest state and the last ten attempts,
+    so this append-only log records each due answer with the schedule state
+    it was judged against: the interval applied (hint and exam factors
+    included), the streak, the error and attempt counts before, where it was
+    answered, and the app version whose schedule applied. A later analysis
+    can redefine "retained" from these rows; nothing here is overwritten.
+
+    Rows outlive their element row: identity columns are copied, not keyed,
+    so a retired, reset or deleted element keeps its retention history.
+    """
+
+    __tablename__ = "due_reviews"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=_new_id)
+    user_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    set_id: Mapped[str] = mapped_column(String(120), nullable=False)
+    # The set's content version at the start of the Durchgang, when known.
+    set_version: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    run_id: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    lesson_id: Mapped[str] = mapped_column(String(200), nullable=False)
+    exercise_id: Mapped[str] = mapped_column(String(120), nullable=False)
+    exercise_type: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    element_key: Mapped[str] = mapped_column(String(500), nullable=False)
+    direction: Mapped[str] = mapped_column(String(32), nullable=False, default="target_to_source")
+    element_type: Mapped[str] = mapped_column(String(32), nullable=False, default="")
+    # Where it was answered: review, lesson, adaptive, endless, shuffle,
+    # error_replay, correction; null when the caller did not say.
+    context: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    # The review run (review_runs.id) the answer belongs to, if any.
+    review_run_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    answered_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    interval_days: Mapped[float] = mapped_column(Float, nullable=False)
+    overdue_days: Mapped[float] = mapped_column(Float, nullable=False)
+    correct: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    hint_used: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    exam: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    prev_hint_used: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    prev_exam: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    streak_before: Mapped[int] = mapped_column(Integer, nullable=False)
+    error_count_before: Mapped[int] = mapped_column(Integer, nullable=False)
+    attempt_count_before: Mapped[int] = mapped_column(Integer, nullable=False)
+    app_version: Mapped[str] = mapped_column(String(32), nullable=False, default="")
+
+    def __repr__(self) -> str:
+        outcome = "correct" if self.correct else "wrong"
+        return f"<DueReview user={self.user_id!r} element={self.element_key!r} {outcome}>"
+
+
+class ReviewRun(Base):
+    """The time of one review run (#4255, stage 2).
+
+    "Learning minute" is lesson time plus review time. Review sessions keep
+    no ``LessonProgress`` row, so their time lands here: one row per run,
+    its seconds grown by each recorded answer. The id is chosen by the
+    client, so ``DueReview.review_run_id`` links the run's answers to it.
+    """
+
+    __tablename__ = "review_runs"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    user_id: Mapped[str] = mapped_column(
+        String(36),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    set_id: Mapped[str] = mapped_column(String(120), nullable=False)
+    started_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=_utcnow
+    )
+    seconds: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=_utcnow, onupdate=_utcnow
+    )
+
+    def __repr__(self) -> str:
+        return f"<ReviewRun user={self.user_id!r} set={self.set_id!r} {self.seconds}s>"
+
+
 __all__ = [
     "Base",
     "User",
@@ -2074,4 +2164,6 @@ __all__ = [
     "SetRun",
     "UserMission",
     "SpeechRecording",
+    "DueReview",
+    "ReviewRun",
 ]

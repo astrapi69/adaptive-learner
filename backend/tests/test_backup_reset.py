@@ -489,7 +489,8 @@ def test_reset_with_a_named_set_is_all_or_nothing(db):
 
 
 def test_the_format_names_the_reference_block():
-    assert BACKUP_VERSION == "1.11.0"
+    # The block arrived with 1.11.0 (#4145); later formats keep it.
+    assert tuple(int(part) for part in BACKUP_VERSION.split(".")) >= (1, 11, 0)
     assert "content_set_refs" in PAYLOAD_SEGMENTS
 
 
