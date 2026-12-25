@@ -2693,6 +2693,8 @@ content:
     failed: "레슨을 묶을 수 없습니다."
   my_lessons:
     export_set: "세트로 내보내기"
+    send: "보내기"
+    send_unavailable: "이 브라우저에는 파일 공유 메뉴가 없습니다. 대신 내보내기를 사용하세요."
     share: "커뮤니티에 공유"
     exported: "레슨을 내보냈습니다."
     title: "내 레슨"
@@ -3992,6 +3994,10 @@ statistics:
   pairs_title: "언어 쌍별 진행도"
   pairs_empty: "진행도 추적을 시작하려면 레슨 세트를 다운로드하세요."
   pair_level_aria: "{level}: {percent}% 완료"
+  retention_title: "예정된 복습에서 기억한 비율"
+  retention_detail: "예정된 답변 {due}개 중 {correct}개를 힌트 없이 맞힘"
+  retention_empty: "예정된 복습에 대한 답변이 아직 없습니다."
+  retention_note: "근사치입니다. 요소마다 최근 답변을 최대 10개까지 셉니다. 간격이 지나면 복습이 예정 상태가 됩니다."
 
 shortcuts:
   title: "키보드 단축키"

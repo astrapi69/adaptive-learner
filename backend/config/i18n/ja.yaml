@@ -2682,6 +2682,8 @@ content:
     failed: "レッスンをまとめられませんでした。"
   my_lessons:
     export_set: "セットとしてエクスポート"
+    send: "送信"
+    send_unavailable: "このブラウザーにはファイルの共有メニューがありません。代わりに「エクスポート」を使ってください。"
     share: "コミュニティで共有"
     exported: "レッスンをエクスポートしました。"
     title: "マイレッスン"
@@ -3982,6 +3984,10 @@ statistics:
   pairs_title: "言語ペアごとの進捗"
   pairs_empty: "進捗を記録するにはレッスンセットをダウンロードしてください。"
   pair_level_aria: "{level}：{percent}% 完了"
+  retention_title: "期限が来た復習で覚えていた割合"
+  retention_detail: "期限が来た{due}件の回答のうち、ヒントなしの正解は{correct}件"
+  retention_empty: "期限が来た復習への回答はまだありません。"
+  retention_note: "概算です。要素ごとに直近10回までの回答を数えます。復習は間隔が過ぎると期限になります。"
 
 shortcuts:
   title: "キーボードショートカット"

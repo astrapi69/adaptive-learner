@@ -3,10 +3,10 @@
  *
  * Surfaces the learner-scoped progress the app already collects but
  * never showed beyond the header XP badge: headline counters (learning
- * time, completed lessons, average accuracy, current streak), the
- * weakest elements with a one-click practice entry, a 90-day activity
- * heatmap of lessons completed per day, and per-language-pair
- * completion split by CEFR level.
+ * time, completed lessons, average accuracy, current streak), the share
+ * of due reviews still known, the weakest elements with a one-click
+ * practice entry, a 90-day activity heatmap of lessons completed per day,
+ * and per-language-pair completion split by CEFR level.
  *
  * Distinct from ``/progress`` (which is session/AI-coaching oriented):
  * this reads gamification + lessonProgress + elementErrors, while
@@ -38,6 +38,7 @@ import {
     topWeakAreas,
 } from "../../lib/statistics/summary";
 import {getStorage} from "../../storage";
+import RetentionCard from "./RetentionCard";
 import type {
     ElementError,
     LessonProgress,
@@ -210,6 +211,8 @@ export default function LearningStatistics() {
                     </DashboardCard>
                 ))}
             </section>
+
+            <RetentionCard rows={errors ?? []} />
 
             <DashboardCard as="section" wide>
                 <DashboardCardTitle>
