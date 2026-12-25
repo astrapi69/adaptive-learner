@@ -4015,6 +4015,8 @@ statistics:
   retention_detail: "期限が来た{due}件の回答のうち、ヒントなしの正解は{correct}件"
   retention_empty: "期限が来た復習への回答はまだありません。"
   retention_note: "概算です。要素ごとに直近10回までの回答を数えます。復習は間隔が過ぎると期限になります。"
+  retention_per_hour: "学習1時間あたり{n}件の定着した回答"
+  retention_note_measured: "計測値です。期限の来た復習への回答はすべて数え、間違えた後の回答も含みます。学習時間はレッスンと復習の時間で、レッスンの時間には計測開始前の分も含まれます。"
 
 shortcuts:
   title: "キーボードショートカット"
