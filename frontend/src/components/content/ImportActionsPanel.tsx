@@ -116,6 +116,7 @@ export default function ImportActionsPanel() {
           onEdit={actions.handleEditUserSet}
           onExportJson={(e) => void actions.handleExportJson(e)}
           onExportSet={(e) => void actions.handleExportSet(e)}
+          onSendSet={(e) => void actions.handleSendSet(e)}
           onShare={(e) => void share.handleShare(e)}
           onDelete={actions.setDeleteTarget}
           onPlayLessonFile={(e, filename) => actions.openLessonFile(e.source, e.id, filename)}
