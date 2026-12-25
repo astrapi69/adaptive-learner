@@ -4306,7 +4306,11 @@
     "activity_empty": "Aucune activité pour l'instant.",
     "pairs_title": "Progression par paire de langues",
     "pairs_empty": "Télécharge un ensemble de leçons pour suivre la progression.",
-    "pair_level_aria": "{level} : {percent}% terminé"
+    "pair_level_aria": "{level} : {percent}% terminé",
+    "retention_title": "Retenu aux révisions à faire",
+    "retention_detail": "{correct} réponses justes sur {due} révisions à faire, sans indice",
+    "retention_empty": "Pas encore de réponse à une révision à faire.",
+    "retention_note": "Approximation : au plus les 10 dernières réponses par élément comptent. Une révision est à faire dès que son intervalle est écoulé."
   },
   "shortcuts": {
     "title": "Raccourcis clavier",

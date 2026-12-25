@@ -4306,7 +4306,11 @@
     "activity_empty": "Noch keine Aktivität.",
     "pairs_title": "Fortschritt pro Sprachpaar",
     "pairs_empty": "Lade ein Lektionsset herunter, um den Fortschritt zu verfolgen.",
-    "pair_level_aria": "{level}: {percent}% abgeschlossen"
+    "pair_level_aria": "{level}: {percent}% abgeschlossen",
+    "retention_title": "Behalten bei fälliger Wiederholung",
+    "retention_detail": "{correct} von {due} fälligen Antworten richtig, ohne Tipp",
+    "retention_empty": "Noch keine Antwort auf eine fällige Wiederholung.",
+    "retention_note": "Näherung: Je Element zählen höchstens die letzten 10 Antworten. Fällig ist eine Wiederholung, sobald ihr Intervall abgelaufen ist."
   },
   "shortcuts": {
     "title": "Tastenkürzel",
