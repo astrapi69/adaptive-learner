@@ -48,6 +48,7 @@ const foldedActions: FoldedLessonActions = {
     onEdit: vi.fn(),
     onExportJson: vi.fn(),
     onExportSet: vi.fn(),
+    onSendSet: vi.fn(),
     onShare: vi.fn(),
     onDelete: vi.fn(),
 };

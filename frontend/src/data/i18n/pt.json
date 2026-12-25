@@ -2897,6 +2897,8 @@
     },
     "my_lessons": {
       "export_set": "Exportar como conjunto",
+      "send": "Enviar",
+      "send_unavailable": "Este navegador não oferece um menu de compartilhamento de arquivos. Use Exportar em vez disso.",
       "share": "Compartilhar com a comunidade",
       "exported": "Lição exportada.",
       "title": "Minhas lições",
@@ -4304,7 +4306,11 @@
     "activity_empty": "Ainda não há atividade.",
     "pairs_title": "Progresso por par de idiomas",
     "pairs_empty": "Baixe um conjunto de lições para começar a acompanhar o progresso.",
-    "pair_level_aria": "{level}: {percent}% concluído"
+    "pair_level_aria": "{level}: {percent}% concluído",
+    "retention_title": "Lembrado nas revisões pendentes",
+    "retention_detail": "{correct} de {due} respostas pendentes corretas, sem dica",
+    "retention_empty": "Ainda não há respostas a uma revisão pendente.",
+    "retention_note": "Aproximação: contam no máximo as últimas 10 respostas por elemento. Uma revisão fica pendente assim que o seu intervalo termina."
   },
   "shortcuts": {
     "title": "Atalhos de teclado",
