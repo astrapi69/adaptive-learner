@@ -13,10 +13,9 @@ Carried over from the retired roadmap on 2026-12-15 (`docs/roadmap-archive/roadm
 
 ### Later (community-funded)
 
-- **Multi-user** ([EXP-030](docs/explorations/EXP-030-multi-user-strategy.md), MU-01..05, MU-10, MU-20): local profiles, then device pairing, then cloud accounts.
+- **Multi-user** ([EXP-030](docs/explorations/EXP-030-multi-user-strategy.md), MU-01..05, MU-10, MU-20): local profiles, then device pairing, then cloud accounts. An account stays optional, never required ([goals](docs/reference/GOALS.md)).
 - **Server features** ([EXP-023](docs/explorations/EXP-023-multi-content-repository.md), phase C): community star aggregation, trust level 2 (community-verified), a central index, coach aggregation, one-time invite tokens.
 - **Right-to-left languages** (EXP-027, I18N-01, I18N-04/12 Arabic, I18N-10): high effort.
 - **Deferred longer** (EXP-004, 009, 011, 012, 015): a GitHub organisation, social features, leaderboards and tournaments, a children's variant.
-- **SaaS tier** (BL-14..17, BL-19): PostgreSQL, JWT, multi-user, Stripe, once the single-user model reaches a limit.
 
 Smaller items that never became issues are listed in the retired roadmap and backlog under `docs/roadmap-archive/`; one that is still wanted comes back as an issue.

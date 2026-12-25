@@ -292,6 +292,5 @@ Hidden settings that influence user behavior without a UI are forbidden. A setti
 - SQLite as the default (no external DB required).
 - Assets local on the filesystem under `~/.local/share/adaptive_learner/`.
 - Frontend deliverable as static files (GitHub Pages-shape build runs Dexie-mode with no backend).
-- License validation offline (signed keys, no license server).
 
 **Exception**: plugins with external AI providers (Anthropic, OpenAI, Gemini) need network access; the three-layer key resolution chain (env > `~/.config/adaptive_learner/secrets.yaml` > Fernet-encrypted DB) means the user controls where the key lives.

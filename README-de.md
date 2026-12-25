@@ -35,6 +35,8 @@ Englisch unter `/docs/en/`):
   — Architektur, Plugins, Mitwirken
 - [API-Referenz](https://astrapi69.github.io/adaptive-learner/docs/api/overview/)
   — alle Endpunkte und Modelle
+- [Projektziele](docs/reference/GOALS.md): der Zweck, die Grenzen,
+  die nicht verhandelt werden, und die Mittel (Englisch)
 - [Konfiguration](docs/configuration.md) — Drei-Schichten-Config-
   Kette (env > `secrets.yaml` > DB)
 - [App-Ablauf](docs/reference/APP-FLOW.md): jeder Bildschirm, wie man

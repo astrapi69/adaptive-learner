@@ -2,6 +2,7 @@
 
 Adaptive learning platform implementing the six-method learning model.
 Repository: https://github.com/astrapi69/adaptive-learner
+Goals (binding, ranked): docs/reference/GOALS.md
 Version: see backend/pyproject.toml (canonical source)
 Changelog: changelog/releases/vX.Y.Z.md per release
 Where the project stands: STATUS.md (generated, the one entry; every open issue: BOARD.md)
