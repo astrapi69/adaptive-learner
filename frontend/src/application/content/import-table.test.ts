@@ -1,6 +1,6 @@
 import {describe, expect, it, vi} from "vitest";
 
-import {rowsToCards} from "../../lib/content/lesson/table-import";
+import {rowsToCards} from "../../lib/content/lesson/table/table-import";
 import {DEFAULT_EXERCISE_PROMPTS} from "../../lib/exercises";
 import type {ContentSetEntry, SaveUserSetInput} from "../../storage/types";
 import {importTable, type ImportTablePorts, type ImportTableRequest} from "./import-table";

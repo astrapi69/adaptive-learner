@@ -24,7 +24,7 @@ import {
 } from "../../lib/content/lesson/draft-to-lesson";
 import {localizedExercisePrompts} from "../../lib/content/lesson/exercise/exercise-prompts";
 import type {LessonCardDraft, LessonMeta} from "../../lib/content/lesson/lesson-draft";
-import {chunkCards} from "../../lib/content/lesson/table-import";
+import {chunkCards} from "../../lib/content/lesson/table/table-import";
 import {
     DEFAULT_EXERCISE_GEN_CONFIG,
     generateExercises,

@@ -19,8 +19,8 @@
  */
 
 import {HEADER_BACK, HEADER_FRONT, headerWord} from "./csv-cards";
-import {CARD_SIDE_MAX_LENGTH, MIN_CARDS_FOR_SAVE} from "./draft-to-lesson";
-import type {LessonCardDraft} from "./lesson-draft";
+import {CARD_SIDE_MAX_LENGTH, MIN_CARDS_FOR_SAVE} from "../draft-to-lesson";
+import type {LessonCardDraft} from "../lesson-draft";
 
 /** What a table column holds. */
 export type ColumnRole = "front" | "back" | "example" | "image" | "notes" | "ignore";

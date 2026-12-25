@@ -37,7 +37,7 @@ import {useI18n} from "../../hooks/ui/useI18n";
 import FormHint from "../../shared/forms/FormHint";
 import StringListEditor from "../../shared/forms/StringListEditor";
 import {CardImageField, TokenRoleField} from "./fields";
-import {parseCsvCards, type ParsedCsvRow} from "../../lib/content/lesson/csv-cards";
+import {parseCsvCards, type ParsedCsvRow} from "../../lib/content/lesson/table/csv-cards";
 import type {LessonCardDraft} from "../../lib/content/lesson/lesson-draft";
 
 export const MIN_CARDS = 4;

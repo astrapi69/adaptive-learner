@@ -1,7 +1,7 @@
 /**
  * State of the "Import a table" dialog (#4251): the table text, the column
  * roles, the picked images and the lesson data, plus the derived cards.
- * The reading rules live in ``lib/content/lesson/table-import``, the save
+ * The reading rules live in ``lib/content/lesson/table/table-import``, the save
  * in the ``importTable`` use case.
  *
  * @example
@@ -13,7 +13,7 @@ import { useMemo, useState } from "react";
 
 import { importTable, tableImportPorts } from "../../../application/content";
 import { processCardImageFile } from "../../../lib/content/lesson/card-image";
-import { parseTable } from "../../../lib/content/lesson/csv-cards";
+import { parseTable } from "../../../lib/content/lesson/table/csv-cards";
 import {
   assignRole,
   chunkCards,
@@ -23,7 +23,7 @@ import {
   imageKey,
   rowsToCards,
   type ColumnRole,
-} from "../../../lib/content/lesson/table-import";
+} from "../../../lib/content/lesson/table/table-import";
 import { LANGUAGE_OPTIONS } from "../../../lib/content/language/language-options";
 import { notify } from "../../../utils/notify";
 import { useI18n } from "../../ui/useI18n";
