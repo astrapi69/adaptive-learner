@@ -28,12 +28,6 @@ issues:
     detail: "The first use case (the restore) merged in #4237 on 2026-12-24; each further flow moves when a change touches it, as architecture.md 'Use cases and layer direction' says."
     evidence: https://github.com/astrapi69/adaptive-learner/pull/4237
     checked: 2026-12-24
-  adaptive-learner#4251:
-    summary: "content: import a table from the Import tab with example and image columns"
-    waits: nothing
-    detail: "In progress since 2026-12-25: the texts merged in PR #4264, the feature follows in its own PR. The CSV parser fix it builds on (#4250) merged in PR #4257."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4264
-    checked: 2026-12-25
   adaptive-learner#4252:
     summary: "content: verify the set ZIP round trip with images across two devices"
     waits: external
