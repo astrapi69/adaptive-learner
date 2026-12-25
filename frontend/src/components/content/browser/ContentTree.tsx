@@ -79,6 +79,7 @@ export interface FoldedLessonActions {
   onEdit: (entry: ContentSetEntry) => void;
   onExportJson: (entry: ContentSetEntry) => void;
   onExportSet: (entry: ContentSetEntry) => void;
+  onSendSet: (entry: ContentSetEntry) => void;
   onShare: (entry: ContentSetEntry) => void;
   onDelete: (entry: ContentSetEntry) => void;
 }
@@ -119,6 +120,7 @@ export default function ContentTree({
         onEdit={folded.onEdit}
         onExportJson={folded.onExportJson}
         onExportSet={folded.onExportSet}
+        onSendSet={folded.onSendSet}
         onShare={folded.onShare}
         onDelete={folded.onDelete}
       />
