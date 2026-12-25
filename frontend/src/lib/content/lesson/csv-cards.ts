@@ -69,7 +69,7 @@ function delimiterScores(text: string): Map<string, number> {
  * @param text - The raw table text.
  * @returns ``"\t"``, ``";"`` or ``","``.
  */
-export function detectDelimiter(text: string): string {
+function detectDelimiter(text: string): string {
     const scores = delimiterScores(text);
     let best: string = ",";
     let bestScore = 0;
