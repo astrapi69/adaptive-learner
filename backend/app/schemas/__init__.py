@@ -1929,6 +1929,7 @@ class DueReviewOut(BaseModel):
     streak_before: int
     error_count_before: int
     attempt_count_before: int
+    lesson_seconds_before: int
     app_version: str
 
 

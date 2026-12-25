@@ -711,6 +711,7 @@ erDiagram
         Integer streak_before
         Integer error_count_before
         Integer attempt_count_before
+        Integer lesson_seconds_before
         String app_version
     }
     review_runs {
@@ -868,6 +869,7 @@ erDiagram
         number streak_before
         number error_count_before
         number attempt_count_before
+        number lesson_seconds_before
         string app_version
     }
     reviewRuns {

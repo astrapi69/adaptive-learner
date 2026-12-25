@@ -40,16 +40,26 @@ describe("computeRetentionFromLog", () => {
 });
 
 describe("learningSecondsOf", () => {
-    it("adds lesson time and review time", () => {
+    it("counts lesson time only from the first logged answer, plus review time", () => {
         expect(
             learningSecondsOf(
                 [{time_spent_seconds: 600}, {time_spent_seconds: 300}],
                 [{seconds: 120}],
+                [{lesson_seconds_before: 500}, {lesson_seconds_before: 800}],
             ),
-        ).toBe(1020);
+        ).toBe(520);
     });
 
-    it("ignores negative values", () => {
-        expect(learningSecondsOf([{time_spent_seconds: -10}], [{seconds: -3}])).toBe(0);
+    it("counts no lesson time while the log is empty", () => {
+        expect(learningSecondsOf([{time_spent_seconds: 600}], [{seconds: 60}], [])).toBe(60);
+    });
+
+    it.each([
+        {name: "lesson time removed after the start", now: 100, start: 500, expected: 0},
+        {name: "negative values", now: -10, start: -5, expected: 0},
+    ])("never goes below zero: $name", ({now, start, expected}) => {
+        expect(
+            learningSecondsOf([{time_spent_seconds: now}], [{seconds: -3}], [{lesson_seconds_before: start}]),
+        ).toBe(expected);
     });
 });

@@ -68,6 +68,7 @@ def upgrade() -> None:
         sa.Column("streak_before", sa.Integer(), nullable=False),
         sa.Column("error_count_before", sa.Integer(), nullable=False),
         sa.Column("attempt_count_before", sa.Integer(), nullable=False),
+        sa.Column("lesson_seconds_before", sa.Integer(), nullable=False, server_default="0"),
         sa.Column("app_version", sa.String(length=32), nullable=False),
     )
     op.create_table(

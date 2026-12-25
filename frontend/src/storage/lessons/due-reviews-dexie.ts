@@ -10,7 +10,7 @@
  * element, so it outlives reset, retired or deleted element rows.
  *
  * @example
- * const entry = dueReviewFor(existingRow, attempt, nowIso, {setVersion: null, appVersion: "2.19.0"});
+ * const entry = dueReviewFor(existingRow, attempt, nowIso, {setVersion: null, appVersion: "2.19.0", lessonSeconds: 600});
  * if (entry) await db.dueReviews.add(entry);
  */
 
@@ -39,6 +39,8 @@ export function dueStateOf(row: ElementErrorRow): {dueAt: Date; intervalDays: nu
 export interface DueReviewStamp {
     setVersion: string | null;
     appVersion: string;
+    /** The learner's lesson time so far, in seconds. */
+    lessonSeconds: number;
 }
 
 /**
@@ -80,6 +82,7 @@ export function dueReviewFor(
         streak_before: row.correct_streak ?? 0,
         error_count_before: row.error_count ?? 0,
         attempt_count_before: row.attempt_count ?? 0,
+        lesson_seconds_before: Math.max(0, stamp.lessonSeconds),
         app_version: stamp.appVersion,
     };
 }
@@ -97,6 +100,12 @@ export async function setVersionOfRunDexie(
 ): Promise<string | null> {
     const run = await getDb().setRuns.get(setRunKey(userId, setId, runId));
     return run?.content_version_at_start ?? null;
+}
+
+/** The learner's lesson time so far: ``time_spent_seconds`` over every lesson. */
+export async function lessonSecondsOfDexie(userId: string): Promise<number> {
+    const rows = await getDb().lessonProgress.where("user_id").equals(userId).toArray();
+    return rows.reduce((sum, row) => sum + Math.max(0, row.time_spent_seconds ?? 0), 0);
 }
 
 /** The user's due-review log, oldest answer first. */

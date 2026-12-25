@@ -5,12 +5,16 @@
  *
  * Every answer given while its element was due is one log row, the
  * re-review after a mistake included. An answer is retained when it was
- * correct without a hint. Learning time is lesson time plus review time.
+ * correct without a hint. Learning time is lesson time plus review time,
+ * counted from the first logged answer: each log row keeps the learner's
+ * lesson time at the answer, so lesson time from before the log is left
+ * out. Review time is recorded from the same release on as the log.
  * The figure is computed here and never stored, so the definition can
  * change without touching the data.
  *
  * @example
- * computeRetentionFromLog(log, 7_200); // {due: 50, correct: 41, percent: 82, perHour: 20.5, ...}
+ * const seconds = learningSecondsOf(progress, reviewRuns, log);
+ * computeRetentionFromLog(log, seconds); // {due: 50, correct: 41, percent: 82, perHour: 20.5, ...}
  */
 
 import type {DueReview, LessonProgress, ReviewRun} from "../../storage/types";
@@ -28,14 +32,26 @@ export interface MeasuredRetention {
     perHour: number | null;
 }
 
-/** Seconds of learning: every lesson's time plus every review run's time. */
+/**
+ * Seconds of learning since the measurement began: lesson time since the
+ * first logged answer plus every review run's time.
+ *
+ * @param progress - Every lesson-progress row of the learner.
+ * @param runs - Every review run of the learner.
+ * @param log - The due-review log, oldest answer first; its first row's
+ *   ``lesson_seconds_before`` is where lesson time starts to count. An
+ *   empty log counts no lesson time.
+ */
 export function learningSecondsOf(
     progress: readonly Pick<LessonProgress, "time_spent_seconds">[],
     runs: readonly Pick<ReviewRun, "seconds">[],
+    log: readonly Pick<DueReview, "lesson_seconds_before">[],
 ): number {
-    const lesson = progress.reduce((sum, row) => sum + Math.max(0, row.time_spent_seconds ?? 0), 0);
     const review = runs.reduce((sum, run) => sum + Math.max(0, run.seconds ?? 0), 0);
-    return lesson + review;
+    if (log.length === 0) return review;
+    const lessonNow = progress.reduce((sum, row) => sum + Math.max(0, row.time_spent_seconds ?? 0), 0);
+    const lessonAtStart = Math.max(0, log[0].lesson_seconds_before ?? 0);
+    return Math.max(0, lessonNow - lessonAtStart) + review;
 }
 
 /**

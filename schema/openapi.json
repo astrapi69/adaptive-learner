@@ -1117,6 +1117,10 @@
             "title": "Lesson Id",
             "type": "string"
           },
+          "lesson_seconds_before": {
+            "title": "Lesson Seconds Before",
+            "type": "integer"
+          },
           "overdue_days": {
             "title": "Overdue Days",
             "type": "number"
@@ -1190,6 +1194,7 @@
           "streak_before",
           "error_count_before",
           "attempt_count_before",
+          "lesson_seconds_before",
           "app_version"
         ],
         "title": "DueReviewOut",

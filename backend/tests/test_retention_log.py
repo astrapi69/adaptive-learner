@@ -223,3 +223,41 @@ def test_review_run_of_another_user_is_not_taken_over(client: TestClient, user_i
 def test_unknown_user_returns_404(client: TestClient) -> None:
     assert client.get("/api/users/nobody/due-reviews").status_code == 404
     assert client.get("/api/users/nobody/review-runs").status_code == 404
+
+
+def _add_lesson_time(client: TestClient, user_id: str, seconds: int, lesson: str) -> None:
+    r = client.post(
+        f"/api/users/{user_id}/lesson-progress",
+        json={
+            "source": "astrapi69/content",
+            "set_id": "language-fr-a1",
+            "lesson_filename": lesson,
+            "time_spent_seconds_delta": seconds,
+        },
+    )
+    assert r.status_code in (200, 201), r.text
+
+
+def test_a_due_answer_records_the_lesson_time_before_it(
+    client: TestClient, user_id: str, clock: list[datetime]
+) -> None:
+    """The first row's lesson time is where the measured learning time starts."""
+    _add_lesson_time(client, user_id, 600, "01-greetings.json")
+    _add_lesson_time(client, user_id, 300, "02-numbers.json")
+    _record(client, user_id, correct=True)
+    clock[0] = T0 + timedelta(days=SRS_SCHEDULE.interval_days(1) + 1)
+    _record(client, user_id, correct=True)
+
+    (row,) = _due_reviews(client, user_id)
+    assert row["lesson_seconds_before"] == 900
+
+
+def test_without_lesson_time_the_log_records_zero(
+    client: TestClient, user_id: str, clock: list[datetime]
+) -> None:
+    _record(client, user_id, correct=True)
+    clock[0] = T0 + timedelta(days=SRS_SCHEDULE.interval_days(1) + 1)
+    _record(client, user_id, correct=True)
+
+    (row,) = _due_reviews(client, user_id)
+    assert row["lesson_seconds_before"] == 0

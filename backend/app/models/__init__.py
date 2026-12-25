@@ -2092,6 +2092,10 @@ class DueReview(Base):
     streak_before: Mapped[int] = mapped_column(Integer, nullable=False)
     error_count_before: Mapped[int] = mapped_column(Integer, nullable=False)
     attempt_count_before: Mapped[int] = mapped_column(Integer, nullable=False)
+    #: The learner's lesson time (sum of ``LessonProgress.time_spent_seconds``)
+    #: at the answer. The first row's value is where the measured learning
+    #: time starts, so the rate never counts lesson time from before the log.
+    lesson_seconds_before: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     app_version: Mapped[str] = mapped_column(String(32), nullable=False, default="")
 
     def __repr__(self) -> str:

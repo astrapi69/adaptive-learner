@@ -3,7 +3,8 @@
  * (#4255).
  *
  * Measured from the due-review log once it holds an answer, with the rate
- * per hour of learning (lesson time plus review time). Before that, the
+ * per hour of learning (lesson time plus review time since the first logged
+ * answer). Before that, the
  * stage-1 approximation from the element rows, with its limits named below
  * the figure.
  */
@@ -76,7 +77,7 @@ export default function RetentionCard({rows, log = [], learningSeconds = 0}: Ret
                 {measured
                     ? t(
                           "statistics.retention_note_measured",
-                          "Measured: every answer to a due review counts, also the one after a mistake. Learning time is the time in lessons and reviews; lesson time also counts from before the measurement began.",
+                          "Measured: every answer to a due review counts, also the one after a mistake. Learning time is the time in lessons and reviews since the first due answer.",
                       )
                     : t(
                           "statistics.retention_note",

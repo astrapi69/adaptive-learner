@@ -686,6 +686,8 @@ export interface DueReviewRow {
     streak_before: number;
     error_count_before: number;
     attempt_count_before: number;
+    /** The learner's lesson time at the answer (sum over lessonProgress). */
+    lesson_seconds_before: number;
     app_version: string;
 }
 

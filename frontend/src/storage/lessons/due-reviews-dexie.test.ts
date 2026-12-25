@@ -50,6 +50,7 @@ beforeEach(async () => {
         await db.dueReviews.clear();
         await db.reviewRuns.clear();
         await db.setRuns.clear();
+        await db.lessonProgress.clear();
     } catch {
         /* fresh DB */
     }
@@ -125,6 +126,34 @@ describe("due-review log (Dexie)", () => {
         await recordElementAttemptsDexie(USER, [attempt({correct: false})]);
         const [entry] = await listDueReviewsDexie(USER);
         expect(entry).toMatchObject({correct: false, streak_before: 0, interval_days: 1});
+    });
+});
+
+describe("due-review log: where the learning time starts (Dexie)", () => {
+    async function addLessonTime(id: string, seconds: number): Promise<void> {
+        await getDb().lessonProgress.put({
+            id,
+            user_id: USER,
+            time_spent_seconds: seconds,
+        } as never);
+    }
+
+    it("records the learner's lesson time at the due answer", async () => {
+        await addLessonTime("lp-1", 600);
+        await addLessonTime("lp-2", 300);
+        await recordElementAttemptsDexie(USER, [attempt({correct: true})]);
+        await backdate(4);
+        await recordElementAttemptsDexie(USER, [attempt({correct: true})]);
+        const [entry] = await listDueReviewsDexie(USER);
+        expect(entry.lesson_seconds_before).toBe(900);
+    });
+
+    it("records zero without any lesson time", async () => {
+        await recordElementAttemptsDexie(USER, [attempt({correct: true})]);
+        await backdate(4);
+        await recordElementAttemptsDexie(USER, [attempt({correct: true})]);
+        const [entry] = await listDueReviewsDexie(USER);
+        expect(entry.lesson_seconds_before).toBe(0);
     });
 });
 

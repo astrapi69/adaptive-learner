@@ -10,10 +10,10 @@ from __future__ import annotations
 
 from abc import abstractmethod
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.models import DueReview, ReviewRun, SetRun, User
+from app.models import DueReview, LessonProgress, ReviewRun, SetRun, User
 from app.repositories.base import Repository
 
 
@@ -35,6 +35,10 @@ class RetentionRepository(Repository):
     @abstractmethod
     def set_version_of(self, user_id: str, set_id: str, run_id: int) -> str | None:
         """Return the content version the set's run started with, if recorded."""
+
+    @abstractmethod
+    def lesson_seconds_of(self, user_id: str) -> int:
+        """Return the user's lesson time so far, summed over lesson progress."""
 
     @abstractmethod
     def get_review_run(self, run_id: str) -> ReviewRun | None:
@@ -88,6 +92,13 @@ class SqlAlchemyRetentionRepository(RetentionRepository):
             SetRun.run_id == run_id,
         )
         return self._db.execute(stmt).scalars().first()
+
+    def lesson_seconds_of(self, user_id: str) -> int:
+        """Return ``sum(LessonProgress.time_spent_seconds)`` for the user."""
+        stmt = select(func.coalesce(func.sum(LessonProgress.time_spent_seconds), 0)).where(
+            LessonProgress.user_id == user_id
+        )
+        return int(self._db.execute(stmt).scalar_one())
 
     def get_review_run(self, run_id: str) -> ReviewRun | None:
         """Return the review run by primary key, or ``None`` if absent."""

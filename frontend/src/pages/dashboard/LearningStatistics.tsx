@@ -119,8 +119,8 @@ export default function LearningStatistics() {
         [progress],
     );
     const learningSeconds = useMemo(
-        () => learningSecondsOf(progress ?? [], reviewRuns),
-        [progress, reviewRuns],
+        () => learningSecondsOf(progress ?? [], reviewRuns, dueReviews),
+        [progress, reviewRuns, dueReviews],
     );
     const weakAreas = useMemo(() => topWeakAreas(errors ?? [], 10), [errors]);
     const pairs = useMemo(() => {

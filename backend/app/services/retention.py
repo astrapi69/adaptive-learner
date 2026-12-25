@@ -64,6 +64,7 @@ def due_review_for(
     now: datetime,
     *,
     set_version: str | None,
+    lesson_seconds: int = 0,
 ) -> DueReview | None:
     """Build the log row for an answer to ``row``, or ``None`` when it was not due.
 
@@ -98,6 +99,7 @@ def due_review_for(
         streak_before=int(row.correct_streak or 0),
         error_count_before=int(row.error_count or 0),
         attempt_count_before=int(row.attempt_count or 0),
+        lesson_seconds_before=max(0, lesson_seconds),
         app_version=__version__,
     )
 
@@ -109,8 +111,13 @@ def log_if_due(
     now: datetime,
 ) -> DueReview | None:
     """Stage the log row for a due answer; return it, or ``None`` when not due."""
+    if _as_utc(now) < due_state_of(row).due_at:
+        return None
     set_version = repo.set_version_of(row.user_id, row.set_id, row.run_id)
-    entry = due_review_for(row, attempt, now, set_version=set_version)
+    lesson_seconds = repo.lesson_seconds_of(row.user_id)
+    entry = due_review_for(
+        row, attempt, now, set_version=set_version, lesson_seconds=lesson_seconds
+    )
     if entry is not None:
         repo.add_due_review(entry)
     return entry

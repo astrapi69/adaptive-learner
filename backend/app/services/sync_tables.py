@@ -768,6 +768,7 @@ TABLES: dict[str, TableSpec] = {
             "streak_before",
             "error_count_before",
             "attempt_count_before",
+            "lesson_seconds_before",
             "app_version",
         ),
         timestamp_field="answered_at",

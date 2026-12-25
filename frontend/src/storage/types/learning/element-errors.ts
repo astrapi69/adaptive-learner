@@ -92,6 +92,9 @@ export interface DueReview {
   streak_before: number;
   error_count_before: number;
   attempt_count_before: number;
+  /** The learner's lesson time at the answer; the first row's value is
+   *  where the measured learning time starts. */
+  lesson_seconds_before: number;
   app_version: string;
 }
 
