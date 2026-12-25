@@ -99,7 +99,9 @@ test.describe("Backup - AI content-check reports round trip (Dexie, #3412)", () 
             version?: string;
             ai_validation_results?: unknown[];
         };
-        expect(payload.version).toBe("1.11.0");
+        // The block arrived with format 1.9.0 (#3412); later formats keep it.
+        const [major, minor] = String(payload.version).split(".").map(Number);
+        expect(major === 1 && minor >= 9, `format ${payload.version} carries the block`).toBe(true);
         expect(payload.ai_validation_results).toEqual([REPORT]);
 
         // --- Wipe: a fresh device has no cached report ---------------------
