@@ -35,11 +35,11 @@ const DETECT_SAMPLE_LINES = 20;
  * catalog (``backend/config/i18n/*.yaml``), lower case. "verso" serves
  * French and Portuguese.
  */
-const HEADER_FRONT = new Set([
+export const HEADER_FRONT: ReadonlySet<string> = new Set([
     "front", "vorderseite", "μπροστά", "anverso", "recto", "आगे",
     "depan", "表", "앞면", "frente", "ön yüz",
 ]);
-const HEADER_BACK = new Set([
+export const HEADER_BACK: ReadonlySet<string> = new Set([
     "back", "rückseite", "πίσω", "reverso", "verso", "पीछे",
     "belakang", "裏", "뒷면", "arka yüz",
 ]);
@@ -133,7 +133,7 @@ function parseRecords(text: string, delimiter: string): string[][] {
 
 /** A header cell's base word: lower case, without a trailing
  *  ``(...)`` / ``（...）`` explanation as in the app's own labels. */
-function headerWord(cell: string): string {
+export function headerWord(cell: string): string {
     return cell.replace(/\s*[(（].*$/u, "").trim().toLowerCase();
 }
 
@@ -145,12 +145,29 @@ function isHeaderRow(front: string, back: string): boolean {
 }
 
 /**
+ * Split pasted or loaded tabular text into rows of trimmed cells: the
+ * delimiter is detected once for the whole text, quoted fields follow
+ * RFC 4180, a byte order mark and blank records are dropped. The header
+ * row, if there is one, stays the first row.
+ *
+ * @example
+ * parseTable("Haus;house\nBaum;tree"); // [["Haus", "house"], ["Baum", "tree"]]
+ *
+ * @param text - The raw pasted / file text.
+ */
+export function parseTable(text: string): string[][] {
+    const clean = text.replace(/^\uFEFF/, "");
+    if (clean.trim() === "") return [];
+    return parseRecords(clean, detectDelimiter(clean))
+        .map((record) => record.map((field) => field.trim()))
+        .filter((record) => record.some((field) => field !== ""));
+}
+
+/**
  * Parse pasted or loaded tabular text into card rows
- * (``front, back, notes``). The delimiter is detected once for the
- * whole text, quoted fields follow RFC 4180, a header row in any UI
- * language is skipped, a byte order mark and blank records are ignored.
- * Each row carries a ``valid`` flag (front + back both non-empty) so the
- * caller can preview and fix invalid rows.
+ * (``front, back, notes``), read with {@link parseTable}. A header row in
+ * any UI language is skipped. Each row carries a ``valid`` flag (front +
+ * back both non-empty) so the caller can preview and fix invalid rows.
  *
  * @example
  * parseCsvCards("Vorderseite;Rückseite\nHaus;house");
@@ -160,21 +177,13 @@ function isHeaderRow(front: string, back: string): boolean {
  * @returns One {@link ParsedCsvRow} per non-empty, non-header record.
  */
 export function parseCsvCards(text: string): ParsedCsvRow[] {
-    const clean = text.replace(/^\uFEFF/, "");
-    if (clean.trim() === "") return [];
-    const rows: ParsedCsvRow[] = [];
-    let first = true;
-    for (const raw of parseRecords(clean, detectDelimiter(clean))) {
-        const fields = raw.map((f) => f.trim());
-        if (fields.every((f) => f === "")) continue;
+    const records = parseTable(text);
+    const hasHeader =
+        records.length > 0 && isHeaderRow(records[0][0] ?? "", records[0][1] ?? "");
+    return records.slice(hasHeader ? 1 : 0).map((fields) => {
         const front = fields[0] ?? "";
         const back = fields[1] ?? "";
         const notes = fields.slice(2).join(", ").trim();
-        if (first) {
-            first = false;
-            if (isHeaderRow(front, back)) continue;
-        }
-        rows.push({front, back, notes, valid: front.length > 0 && back.length > 0});
-    }
-    return rows;
+        return {front, back, notes, valid: front.length > 0 && back.length > 0};
+    });
 }

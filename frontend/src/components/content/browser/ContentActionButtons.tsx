@@ -1,13 +1,13 @@
 /**
  * Content action buttons (split out of the former ContentToolbar, #1253).
  *
- * The four actions — Import Lesson / Import Chat / Anki export / Learning
- * Path — living in the **Import tab** since the content IA redesign.
+ * The five actions - Import Lesson / Import Table (#4251) / Import Chat /
+ * Anki export / Learning Path - living in the **Import tab** since the content IA redesign.
  *
- * #3006 removed the fifth, "Create New Lesson": creating has its own tab in
+ * #3006 removed "Create New Lesson": creating has its own tab in
  * the hub now, so a button pointing at the neighbouring tab is noise. That
  * revises #1253's "they are all import- or creation-related" grouping for the
- * creation half only; the four here are two imports, one export and one
+ * creation half only; the five here are three imports, one export and one
  * navigation, and their placement is a separate decision.
  * Icon-only on mobile (icon + label from ``md`` up). Props-driven and
  * presentational — navigation + the import-lesson modal trigger come from
@@ -19,6 +19,7 @@ import {
   Layers,
   Map as MapIcon,
   MessageSquare,
+  Table,
   Upload,
 } from "lucide-react";
 import type { NavigateFunction } from "react-router";
@@ -29,12 +30,15 @@ import { useI18n } from "../../../hooks/ui/useI18n";
 interface ContentActionButtonsProps {
   /** Open the import-lesson modal (owned by the host). */
   onImportLesson: () => void;
+  /** Open the import-table modal (owned by the host, #4251). */
+  onImportTable: () => void;
   navigate: NavigateFunction;
 }
 
-/** The four content import/export/navigation action buttons. */
+/** The content import/export/navigation action buttons. */
 export default function ContentActionButtons({
   onImportLesson,
+  onImportTable,
   navigate,
 }: ContentActionButtonsProps) {
   const { t } = useI18n();
@@ -55,6 +59,20 @@ export default function ContentActionButtons({
         <Upload className="h-5 w-5" aria-hidden="true" />
         <span className="hidden md:inline">
           {t("content.import_lesson.button", "Import Lesson")}
+        </span>
+      </Button>
+      <Button
+        type="button"
+        variant="outline"
+        className="min-h-[44px] gap-2"
+        onClick={onImportTable}
+        title={t("content.import_table.button", "Import table")}
+        aria-label={t("content.import_table.button", "Import table")}
+        data-testid="content-import-table"
+      >
+        <Table className="h-5 w-5" aria-hidden="true" />
+        <span className="hidden md:inline">
+          {t("content.import_table.button", "Import table")}
         </span>
       </Button>
       <Button

@@ -25,7 +25,7 @@ import ContentActionButtons from "./ContentActionButtons";
 
 function renderButtons() {
   return render(
-    <ContentActionButtons onImportLesson={vi.fn()} navigate={vi.fn()} />,
+    <ContentActionButtons onImportLesson={vi.fn()} onImportTable={vi.fn()} navigate={vi.fn()} />,
   );
 }
 
@@ -35,10 +35,11 @@ describe("ContentActionButtons after the create tab (#3006)", () => {
     expect(screen.queryByTestId("content-create-lesson")).toBeNull();
   });
 
-  it("keeps the four remaining actions", () => {
+  it("keeps the remaining actions and the table import (#4251)", () => {
     renderButtons();
     for (const id of [
       "content-import-lesson",
+      "content-import-table",
       "content-import-chat",
       "content-anki-export",
       "content-learning-path",
