@@ -2897,6 +2897,8 @@
     },
     "my_lessons": {
       "export_set": "Ekspor sebagai set",
+      "send": "Kirim",
+      "send_unavailable": "Browser ini tidak dapat mengirim file. Gunakan Ekspor sebagai gantinya.",
       "share": "Bagikan ke Komunitas",
       "exported": "Pelajaran diekspor.",
       "title": "Pelajaran Saya",

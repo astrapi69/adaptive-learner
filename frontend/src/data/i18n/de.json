@@ -2897,6 +2897,8 @@
     },
     "my_lessons": {
       "export_set": "Als Content-Set exportieren",
+      "send": "Senden",
+      "send_unavailable": "Dieser Browser kann keine Dateien senden. Nutze stattdessen Exportieren.",
       "share": "Für die Community bereitstellen",
       "exported": "Lektion exportiert.",
       "title": "Meine Lektionen",

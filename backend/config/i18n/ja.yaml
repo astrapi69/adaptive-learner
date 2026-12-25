@@ -2682,6 +2682,8 @@ content:
     failed: "レッスンをまとめられませんでした。"
   my_lessons:
     export_set: "セットとしてエクスポート"
+    send: "送信"
+    send_unavailable: "このブラウザーではファイルを送信できません。代わりに「エクスポート」を使ってください。"
     share: "コミュニティで共有"
     exported: "レッスンをエクスポートしました。"
     title: "マイレッスン"

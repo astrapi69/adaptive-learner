@@ -2897,6 +2897,8 @@
     },
     "my_lessons": {
       "export_set": "Exporter comme ensemble",
+      "send": "Envoyer",
+      "send_unavailable": "Ce navigateur ne peut pas envoyer de fichiers. Utilise plutôt Exporter.",
       "share": "Partager avec la communauté",
       "exported": "Leçon exportée.",
       "title": "Mes leçons",
