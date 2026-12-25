@@ -51,6 +51,28 @@ O **Criador de Lições** em `/create-lesson` é um assistente de
 
 Existem pontos de entrada no Navegador de Conteúdo e no Dashboard.
 
+#### Importar uma tabela
+
+Se já tens o teu vocabulário no Excel, no LibreOffice ou no Google
+Sheets, não precisas do assistente: **Conteúdo > Importar > Importar
+tabela** transforma uma tabela colada ou um ficheiro CSV/TSV diretamente
+em lições prontas em **Minhas lições**, sem chave de IA.
+
+- Um cartão por linha. As colunas podem estar em qualquer ordem:
+  **Frente, Verso, Frase de exemplo, Imagem, Notas**. Se a primeira
+  linha tiver estes nomes, a aplicação atribui-as sozinha; podes alterar
+  cada atribuição.
+- As **frases de exemplo** dão origem a exercícios de preencher lacunas
+  e de ordenar palavras quando a palavra aprendida aparece na frase; as
+  **imagens**, a exercícios de escolha de imagem.
+- A coluna da imagem contém **nomes de ficheiros** (`casa.png`).
+  Escolhes os ficheiros de imagem na mesma janela; os endereços web não
+  são carregados.
+- As linhas com a mesma frente tornam-se **um único cartão** que aceita
+  todas as suas traduções.
+- Uma tabela precisa de pelo menos 4 cartões. As tabelas longas são
+  distribuídas por várias lições com 10 cartões no máximo.
+
 #### Lição de conhecimento a partir de texto (modo livro)
 
 O quinto cartão de modelo, **«Lição de conhecimento a partir de

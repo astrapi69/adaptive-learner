@@ -46,6 +46,27 @@ Kaydet/Paylaş) ve **bir yapay zeka anahtarına ihtiyaç duymaz**:
 
 İçerik Tarayıcısı'nda ve Dashboard'da giriş noktaları bulunur.
 
+#### Bir tablo içe aktarma
+
+Kelimelerin zaten Excel, LibreOffice veya Google Sheets'te duruyorsa
+yardımcıya ihtiyacın yok: **İçerik > İçe aktar > Tablo içe aktar**,
+yapıştırılan bir tabloyu ya da bir CSV/TSV dosyasını doğrudan
+**Derslerim** altında hazır derslere dönüştürür, yapay zeka anahtarı
+gerekmez.
+
+- Her satır bir kart. Sütunlar istediğin sırada olabilir: **Ön yüz, Arka
+  yüz, Örnek cümle, Görsel, Notlar**. İlk satırda bu adlar varsa
+  uygulama sütunları kendisi eşler; her eşlemeyi değiştirebilirsin.
+- Öğrenilen kelime cümlede geçiyorsa **örnek cümlelerden** boşluk
+  doldurma ve kelime sıralama alıştırmaları, **görsellerden** ise görsel
+  seçme alıştırmaları oluşur.
+- Görsel sütunu **dosya adlarını** içerir (`ev.png`). Görsel dosyalarını
+  aynı pencerede seçersin; web adresleri yüklenmez.
+- Ön yüzü aynı olan satırlar, tüm çevirileri kabul eden **tek bir kart**
+  olur.
+- Bir tablo için en az 4 kart gerekir. Uzun tablolar, en fazla 10
+  kartlık birkaç derse bölünür.
+
 #### Metinden bilgi dersi (kitap modu)
 
 Beşinci şablon kartı **"Metinden bilgi dersi"**, özel bir 3 adımlı
