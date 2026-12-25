@@ -4306,7 +4306,11 @@
     "activity_empty": "Henüz etkinlik yok.",
     "pairs_title": "Dil çiftine göre ilerleme",
     "pairs_empty": "İlerlemeyi takip etmek için bir ders seti indir.",
-    "pair_level_aria": "{level}: %{percent} tamamlandı"
+    "pair_level_aria": "{level}: %{percent} tamamlandı",
+    "retention_title": "Zamanı gelen tekrarlarda hatırlanan",
+    "retention_detail": "Zamanı gelen {due} cevaptan {correct} tanesi ipucu olmadan doğru",
+    "retention_empty": "Zamanı gelen bir tekrara henüz cevap yok.",
+    "retention_note": "Yaklaşık değer: öğe başına en fazla son 10 cevap sayılır. Bir tekrarın zamanı, aralığı dolunca gelir."
   },
   "shortcuts": {
     "title": "Klavye kısayolları",
