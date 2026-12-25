@@ -52,9 +52,11 @@ export interface AttemptContext {
 function _baseAttempt(
     exercise: ContentLessonExercise,
     ctx: AttemptContext,
-): Pick<ElementAttempt, "set_id" | "lesson_id" | "exercise_id" | "direction"> {
+): Pick<ElementAttempt, "set_id" | "lesson_id" | "exercise_id" | "direction" | "exercise_type"> {
     return {
         set_id: ctx.setId,
+        // #4255: the exercise type rides into the due-review log.
+        exercise_type: exercise.type,
         lesson_id: ctx.lessonId,
         // #2130: rows are keyed by the version-stable identity (stable_id
         // when the content ships one, authored id otherwise).

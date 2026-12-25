@@ -1030,9 +1030,200 @@
         "title": "Direction",
         "type": "string"
       },
+      "DueReviewOut": {
+        "description": "#4255 - one answer given while its element was due.",
+        "properties": {
+          "answered_at": {
+            "format": "date-time",
+            "title": "Answered At",
+            "type": "string"
+          },
+          "app_version": {
+            "title": "App Version",
+            "type": "string"
+          },
+          "attempt_count_before": {
+            "title": "Attempt Count Before",
+            "type": "integer"
+          },
+          "context": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Context"
+          },
+          "correct": {
+            "title": "Correct",
+            "type": "boolean"
+          },
+          "direction": {
+            "title": "Direction",
+            "type": "string"
+          },
+          "due_at": {
+            "format": "date-time",
+            "title": "Due At",
+            "type": "string"
+          },
+          "element_key": {
+            "title": "Element Key",
+            "type": "string"
+          },
+          "element_type": {
+            "title": "Element Type",
+            "type": "string"
+          },
+          "error_count_before": {
+            "title": "Error Count Before",
+            "type": "integer"
+          },
+          "exam": {
+            "title": "Exam",
+            "type": "boolean"
+          },
+          "exercise_id": {
+            "title": "Exercise Id",
+            "type": "string"
+          },
+          "exercise_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exercise Type"
+          },
+          "hint_used": {
+            "title": "Hint Used",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "interval_days": {
+            "title": "Interval Days",
+            "type": "number"
+          },
+          "lesson_id": {
+            "title": "Lesson Id",
+            "type": "string"
+          },
+          "lesson_seconds_before": {
+            "title": "Lesson Seconds Before",
+            "type": "integer"
+          },
+          "overdue_days": {
+            "title": "Overdue Days",
+            "type": "number"
+          },
+          "prev_exam": {
+            "title": "Prev Exam",
+            "type": "boolean"
+          },
+          "prev_hint_used": {
+            "title": "Prev Hint Used",
+            "type": "boolean"
+          },
+          "review_run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Review Run Id"
+          },
+          "run_id": {
+            "title": "Run Id",
+            "type": "integer"
+          },
+          "set_id": {
+            "title": "Set Id",
+            "type": "string"
+          },
+          "set_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Set Version"
+          },
+          "streak_before": {
+            "title": "Streak Before",
+            "type": "integer"
+          },
+          "user_id": {
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "user_id",
+          "set_id",
+          "run_id",
+          "lesson_id",
+          "exercise_id",
+          "element_key",
+          "direction",
+          "element_type",
+          "answered_at",
+          "due_at",
+          "interval_days",
+          "overdue_days",
+          "correct",
+          "hint_used",
+          "exam",
+          "prev_hint_used",
+          "prev_exam",
+          "streak_before",
+          "error_count_before",
+          "attempt_count_before",
+          "lesson_seconds_before",
+          "app_version"
+        ],
+        "title": "DueReviewOut",
+        "type": "object"
+      },
       "ElementAttemptIn": {
         "description": "One element attempt - the unit the recording endpoint\nconsumes. Multiple attempts per exercise (matching fans out\none per pair); one attempt per submit for the other types.",
         "properties": {
+          "context": {
+            "anyOf": [
+              {
+                "enum": [
+                  "lesson",
+                  "review",
+                  "adaptive",
+                  "endless",
+                  "shuffle",
+                  "error_replay",
+                  "correction"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "#4255: where the answer was given. Copied into the due-review log so retention can be compared between reviews and replays.",
+            "title": "Context"
+          },
           "correct": {
             "description": "True if this attempt was scored as correct. The service layer increments correct_streak on true; resets to 0 and bumps error_count on false.",
             "title": "Correct",
@@ -1080,6 +1271,19 @@
             "title": "Exercise Id",
             "type": "string"
           },
+          "exercise_type": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "#4255: the exercise type (matching, cloze, ...). Copied into the due-review log, where the element row cannot supply it.",
+            "title": "Exercise Type"
+          },
           "hint_used": {
             "default": false,
             "description": "#594 Hint Economy: true when the learner revealed a hint before answering. Shortens the SRS review interval and feeds the 'answers with hint' statistic.",
@@ -1091,6 +1295,19 @@
             "minLength": 1,
             "title": "Lesson Id",
             "type": "string"
+          },
+          "review_run_id": {
+            "anyOf": [
+              {
+                "maxLength": 36,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "#4255: the review run (review_runs.id) the answer belongs to.",
+            "title": "Review Run Id"
           },
           "set_id": {
             "maxLength": 120,
@@ -4901,6 +5118,70 @@
           "overdue"
         ],
         "title": "ReviewQueueItemOut",
+        "type": "object"
+      },
+      "ReviewRunOut": {
+        "description": "#4255 - the time of one review run.",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "seconds": {
+            "title": "Seconds",
+            "type": "integer"
+          },
+          "set_id": {
+            "title": "Set Id",
+            "type": "string"
+          },
+          "started_at": {
+            "format": "date-time",
+            "title": "Started At",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "user_id": {
+            "title": "User Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "user_id",
+          "set_id",
+          "started_at",
+          "seconds",
+          "updated_at"
+        ],
+        "title": "ReviewRunOut",
+        "type": "object"
+      },
+      "ReviewRunTimeIn": {
+        "description": "#4255 - seconds to add to a review run; creates the run on first use.",
+        "properties": {
+          "seconds": {
+            "maximum": 86400.0,
+            "minimum": 0.0,
+            "title": "Seconds",
+            "type": "integer"
+          },
+          "set_id": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Set Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "set_id",
+          "seconds"
+        ],
+        "title": "ReviewRunTimeIn",
         "type": "object"
       },
       "SaveUserSetRequest": {
@@ -14627,6 +14908,53 @@
         ]
       }
     },
+    "/api/users/{user_id}/due-reviews": {
+      "get": {
+        "description": "Return every answer the user gave while its element was due, oldest first.",
+        "operationId": "list_due_reviews_api_users__user_id__due_reviews_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "title": "User Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DueReviewOut"
+                  },
+                  "title": "Response List Due Reviews Api Users  User Id  Due Reviews Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Due Reviews",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
     "/api/users/{user_id}/element-errors": {
       "get": {
         "description": "List the user's element-error rows, optionally filtered by set, mastery\nstate, and Durchgang.",
@@ -14735,7 +15063,7 @@
         ]
       },
       "post": {
-        "description": "Bulk upsert; preserves input order in the response.\n\nThe viewer's per-step recordStepResult hook (C10) calls\nthis once per exercise submit with the attempts the\nexercise-side deriver produced. Per the Pydantic schema\nin C4 the body caps at 100 attempts per call.\n\nEach attempt is recorded under its set's active Durchgang (EXP-051 /\n#2125). ``repo`` and ``set_runs_repo`` share the request session, so\nthe lazy run-1 materialisation and the attempt rows commit together.",
+        "description": "Bulk upsert; preserves input order in the response.\n\nThe viewer's per-step recordStepResult hook (C10) calls\nthis once per exercise submit with the attempts the\nexercise-side deriver produced. Per the Pydantic schema\nin C4 the body caps at 100 attempts per call.\n\nEach attempt is recorded under its set's active Durchgang (EXP-051 /\n#2125). ``repo`` and ``set_runs_repo`` share the request session, so\nthe lazy run-1 materialisation and the attempt rows commit together.\nDue answers enter the retention log (#4255) in the same transaction.",
         "operationId": "record_element_attempts_api_users__user_id__element_errors_post",
         "parameters": [
           {
@@ -15512,6 +15840,117 @@
         "summary": "Create Project",
         "tags": [
           "Projects"
+        ]
+      }
+    },
+    "/api/users/{user_id}/review-runs": {
+      "get": {
+        "description": "Return the time of each review run of the user, oldest first.",
+        "operationId": "list_review_runs_api_users__user_id__review_runs_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "title": "User Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ReviewRunOut"
+                  },
+                  "title": "Response List Review Runs Api Users  User Id  Review Runs Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Review Runs",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/users/{user_id}/review-runs/{run_id}/time": {
+      "post": {
+        "description": "Add seconds to a review run; the first call creates the run.",
+        "operationId": "add_review_time_api_users__user_id__review_runs__run_id__time_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "title": "User Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "run_id",
+            "required": true,
+            "schema": {
+              "maxLength": 36,
+              "minLength": 1,
+              "title": "Run Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewRunTimeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewRunOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Add Review Time",
+        "tags": [
+          "Users"
         ]
       }
     },

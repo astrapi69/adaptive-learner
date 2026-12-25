@@ -183,7 +183,7 @@ describe("useErrorReplaySource: SRS merge (#1304)", () => {
     it("happy path: records the attempts for the learner and announces the change", async () => {
         const {result} = mount();
         await act(() => result.current.recordStepAttempts([ATTEMPT]));
-        expect(hoisted.recordBulk).toHaveBeenCalledWith("user-1", [ATTEMPT]);
+        expect(hoisted.recordBulk).toHaveBeenCalledWith("user-1", [{...ATTEMPT, context: "error_replay"}]);
         expect(hoisted.notify).toHaveBeenCalledTimes(1);
     });
 

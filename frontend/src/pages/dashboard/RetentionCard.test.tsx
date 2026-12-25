@@ -37,4 +37,36 @@ describe("RetentionCard", () => {
         expect(screen.getByTestId("statistics-retention-empty")).toBeInTheDocument();
         expect(screen.queryByTestId("statistics-retention-percent")).not.toBeInTheDocument();
     });
+
+    it("measures from the log once it holds an answer, with the rate per hour", () => {
+        render(
+            <RetentionCard
+                rows={[]}
+                log={[
+                    {correct: true, hint_used: false},
+                    {correct: true, hint_used: true},
+                    {correct: false, hint_used: false},
+                    {correct: true, hint_used: false},
+                ]}
+                learningSeconds={1800}
+            />,
+        );
+        expect(screen.getByTestId("statistics-retention-percent")).toHaveTextContent("50%");
+        expect(screen.getByTestId("statistics-retention-per-hour")).toHaveTextContent(
+            "4 remembered answers per hour of learning",
+        );
+        expect(screen.getByTestId("statistics-retention-note")).toHaveTextContent(/^Measured:/);
+    });
+
+    it("keeps the approximation and its note while the log is empty", () => {
+        render(<RetentionCard rows={[]} log={[]} learningSeconds={600} />);
+        expect(screen.queryByTestId("statistics-retention-per-hour")).not.toBeInTheDocument();
+        expect(screen.getByTestId("statistics-retention-note")).toHaveTextContent(/^Approximation:/);
+    });
+
+    it("shows no rate without learning time", () => {
+        render(<RetentionCard rows={[]} log={[{correct: true, hint_used: false}]} learningSeconds={0} />);
+        expect(screen.getByTestId("statistics-retention-percent")).toHaveTextContent("100%");
+        expect(screen.queryByTestId("statistics-retention-per-hour")).not.toBeInTheDocument();
+    });
 });

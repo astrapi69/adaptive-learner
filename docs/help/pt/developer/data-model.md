@@ -6,7 +6,7 @@
 
 O app guarda seus dados em um de dois bancos de dados: o banco do servidor (SQLAlchemy sobre SQLite) ou, no modo navegador, o banco do navegador (Dexie sobre IndexedDB). A [camada de armazenamento](storage-layer.md) decide com qual deles uma página fala. Cada área abaixo mostra os dois.
 
-Banco do servidor: 33 tabelas, 45 chaves estrangeiras. Banco do navegador: 38 stores, versão 35 do esquema Dexie.
+Banco do servidor: 35 tabelas, 47 chaves estrangeiras. Banco do navegador: 40 stores, versão 36 do esquema Dexie.
 
 ## Como ler os diagramas
 
@@ -24,7 +24,7 @@ Os dois mapas mostram como as áreas se conectam. Uma seta aponta de uma área c
 ```mermaid
 flowchart TB
     accTitle: Modelo de dados, mapa de áreas: banco do servidor
-    accDescr: Áreas: Conta e configurações, Projetos de aprendizagem, Sessões, Progresso, Conteúdo, Gamificação, Importação, IA. Relações: Projetos de aprendizagem → Conta e configurações (3), Sessões → Projetos de aprendizagem (1), Sessões → Importação (1), Progresso → Conta e configurações (4), Progresso → Projetos de aprendizagem (2), Progresso → Sessões (1), Conteúdo → Conta e configurações (1), Conteúdo → Importação (1), Gamificação → Conta e configurações (5), Importação → Conta e configurações (1), Importação → Projetos de aprendizagem (1), IA → Conta e configurações (2), IA → Projetos de aprendizagem (2), IA → Sessões (2), IA → Importação (1).
+    accDescr: Áreas: Conta e configurações, Projetos de aprendizagem, Sessões, Progresso, Conteúdo, Gamificação, Importação, IA. Relações: Projetos de aprendizagem → Conta e configurações (3), Sessões → Projetos de aprendizagem (1), Sessões → Importação (1), Progresso → Conta e configurações (6), Progresso → Projetos de aprendizagem (2), Progresso → Sessões (1), Conteúdo → Conta e configurações (1), Conteúdo → Importação (1), Gamificação → Conta e configurações (5), Importação → Conta e configurações (1), Importação → Projetos de aprendizagem (1), IA → Conta e configurações (2), IA → Projetos de aprendizagem (2), IA → Sessões (2), IA → Importação (1).
     area_account["Conta e configurações"]
     area_projects["Projetos de aprendizagem"]
     area_sessions["Sessões"]
@@ -36,7 +36,7 @@ flowchart TB
     area_projects -->|3| area_account
     area_sessions -->|1| area_projects
     area_sessions -->|1| area_import
-    area_progress -->|4| area_account
+    area_progress -->|6| area_account
     area_progress -->|2| area_projects
     area_progress -->|1| area_sessions
     area_content -->|1| area_account
@@ -55,7 +55,7 @@ flowchart TB
 ```mermaid
 flowchart TB
     accTitle: Modelo de dados, mapa de áreas: banco do navegador
-    accDescr: Áreas: Conta e configurações, Projetos de aprendizagem, Sessões, Progresso, Conteúdo, Gamificação, Importação, IA. Relações: Projetos de aprendizagem → Conta e configurações (3), Sessões → Projetos de aprendizagem (1), Sessões → Importação (1), Progresso → Conta e configurações (4), Progresso → Projetos de aprendizagem (2), Progresso → Sessões (2), Conteúdo → Conta e configurações (1), Conteúdo → Importação (1), Gamificação → Conta e configurações (5), Importação → Conta e configurações (1), Importação → Projetos de aprendizagem (1), IA → Conta e configurações (2), IA → Projetos de aprendizagem (2), IA → Sessões (2), IA → Importação (1).
+    accDescr: Áreas: Conta e configurações, Projetos de aprendizagem, Sessões, Progresso, Conteúdo, Gamificação, Importação, IA. Relações: Projetos de aprendizagem → Conta e configurações (3), Sessões → Projetos de aprendizagem (1), Sessões → Importação (1), Progresso → Conta e configurações (6), Progresso → Projetos de aprendizagem (2), Progresso → Sessões (2), Conteúdo → Conta e configurações (1), Conteúdo → Importação (1), Gamificação → Conta e configurações (5), Importação → Conta e configurações (1), Importação → Projetos de aprendizagem (1), IA → Conta e configurações (2), IA → Projetos de aprendizagem (2), IA → Sessões (2), IA → Importação (1).
     area_account["Conta e configurações"]
     area_projects["Projetos de aprendizagem"]
     area_sessions["Sessões"]
@@ -67,7 +67,7 @@ flowchart TB
     area_projects -->|3| area_account
     area_sessions -->|1| area_projects
     area_sessions -->|1| area_import
-    area_progress -->|4| area_account
+    area_progress -->|6| area_account
     area_progress -->|2| area_projects
     area_progress -->|2| area_sessions
     area_content -->|1| area_account
@@ -86,7 +86,7 @@ flowchart TB
 | [Conta e configurações](#area-account) | 3 | 5 |
 | [Projetos de aprendizagem](#area-projects) | 6 | 6 |
 | [Sessões](#area-sessions) | 5 | 5 |
-| [Progresso](#area-progress) | 6 | 6 |
+| [Progresso](#area-progress) | 8 | 8 |
 | [Conteúdo](#area-content) | 3 | 5 |
 | [Gamificação](#area-gamification) | 6 | 6 |
 | [Importação](#area-import) | 2 | 2 |
@@ -106,7 +106,7 @@ config:
 ---
 erDiagram
     accTitle: Modelo de dados, Conta e configurações: banco do servidor
-    accDescr: Tabelas da área Conta e configurações: users, user_settings, api_key_backups. Relações: anki_card_suggestions.user_id → users, api_key_backups.user_id → users, curriculums.user_id → users, element_errors.user_id → users, imported_conversations.user_id → users, learning_profiles.user_id → users, learning_projects.user_id → users, lesson_progress.user_id → users, set_runs.user_id → users, speech_recordings.user_id → users, study_questions.user_id → users, tags.user_id → users, user_badges.user_id → users, user_missions.user_id → users, user_settings.user_id → users, user_streaks.user_id → users, user_xp.user_id → users, xp_purchases.user_id → users.
+    accDescr: Tabelas da área Conta e configurações: users, user_settings, api_key_backups. Relações: anki_card_suggestions.user_id → users, api_key_backups.user_id → users, curriculums.user_id → users, due_reviews.user_id → users, element_errors.user_id → users, imported_conversations.user_id → users, learning_profiles.user_id → users, learning_projects.user_id → users, lesson_progress.user_id → users, review_runs.user_id → users, set_runs.user_id → users, speech_recordings.user_id → users, study_questions.user_id → users, tags.user_id → users, user_badges.user_id → users, user_missions.user_id → users, user_settings.user_id → users, user_streaks.user_id → users, user_xp.user_id → users, xp_purchases.user_id → users.
     users {
         String id PK
         String name
@@ -144,11 +144,13 @@ erDiagram
     users ||--o{ anki_card_suggestions : "user_id"
     users ||--o{ api_key_backups : "user_id"
     users ||--o{ curriculums : "user_id"
+    users ||--o{ due_reviews : "user_id"
     users ||--o{ element_errors : "user_id"
     users ||--o{ imported_conversations : "user_id"
     users ||--o{ learning_profiles : "user_id"
     users ||--o{ learning_projects : "user_id"
     users ||--o{ lesson_progress : "user_id"
+    users ||--o{ review_runs : "user_id"
     users ||--o{ set_runs : "user_id"
     users ||--o{ speech_recordings : "user_id"
     users ||--o{ study_questions : "user_id"
@@ -171,7 +173,7 @@ config:
 ---
 erDiagram
     accTitle: Modelo de dados, Conta e configurações: banco do navegador
-    accDescr: Stores da área Conta e configurações: users, userSettings, apiKeyBackups, pluginSettings, userData. Relações: userSettings.user_id → users, apiKeyBackups.user_id → users, learningProjects.user_id → users, learningProfiles.user_id → users, tags.user_id → users, lessonProgress.user_id → users, elementErrors.user_id → users, setRuns.user_id → users, speechRecordings.user_id → users, curricula.user_id → users, userXp.user_id → users, xpPurchases.user_id → users, userBadges.user_id → users, userStreaks.user_id → users, userMissions.user_id → users, importedConversations.user_id → users, ankiCards.user_id → users, studyQuestions.user_id → users.
+    accDescr: Stores da área Conta e configurações: users, userSettings, apiKeyBackups, pluginSettings, userData. Relações: userSettings.user_id → users, apiKeyBackups.user_id → users, learningProjects.user_id → users, learningProfiles.user_id → users, tags.user_id → users, lessonProgress.user_id → users, elementErrors.user_id → users, setRuns.user_id → users, speechRecordings.user_id → users, dueReviews.user_id → users, reviewRuns.user_id → users, curricula.user_id → users, userXp.user_id → users, xpPurchases.user_id → users, userBadges.user_id → users, userStreaks.user_id → users, userMissions.user_id → users, importedConversations.user_id → users, ankiCards.user_id → users, studyQuestions.user_id → users.
     users {
         string id PK
         string name
@@ -223,6 +225,8 @@ erDiagram
     users ||..o{ elementErrors : "user_id"
     users ||..o{ setRuns : "user_id"
     users ||..o{ speechRecordings : "user_id"
+    users ||..o{ dueReviews : "user_id"
+    users ||..o{ reviewRuns : "user_id"
     users ||..o{ curricula : "user_id"
     users ||..o| userXp : "user_id"
     users ||..o{ xpPurchases : "user_id"
@@ -573,7 +577,7 @@ erDiagram
 
 ## Progresso {#area-progress}
 
-Commits de progresso e trocas de método de um projeto, progresso de lições em sets de conteúdo, erros por elemento para a repetição espaçada, passagens por set e gravações de voz.
+Commits de progresso e trocas de método de um projeto, progresso de lições em sets de conteúdo, erros por elemento para a repetição espaçada, passagens por set, gravações de voz e o registro de revisões pendentes com o tempo de revisão por trás da taxa de retenção.
 
 ### Banco do servidor
 
@@ -585,7 +589,7 @@ config:
 ---
 erDiagram
     accTitle: Modelo de dados, Progresso: banco do servidor
-    accDescr: Tabelas da área Progresso: progress_commits, method_switches, lesson_progress, element_errors, set_runs, speech_recordings. Relações: element_errors.user_id → users, lesson_progress.user_id → users, method_switches.project_id → learning_projects, progress_commits.project_id → learning_projects, progress_commits.session_id → learning_sessions, set_runs.user_id → users, speech_recordings.user_id → users, element_errors.run_id → set_runs.
+    accDescr: Tabelas da área Progresso: progress_commits, method_switches, lesson_progress, element_errors, set_runs, speech_recordings, due_reviews, review_runs. Relações: due_reviews.user_id → users, element_errors.user_id → users, lesson_progress.user_id → users, method_switches.project_id → learning_projects, progress_commits.project_id → learning_projects, progress_commits.session_id → learning_sessions, review_runs.user_id → users, set_runs.user_id → users, speech_recordings.user_id → users, element_errors.run_id → set_runs, due_reviews.run_id → set_runs, due_reviews.review_run_id → review_runs.
     progress_commits {
         String id PK
         String project_id FK
@@ -681,14 +685,55 @@ erDiagram
         DateTime recorded_at
         DateTime updated_at
     }
+    due_reviews {
+        String id PK
+        String user_id FK
+        String set_id
+        String set_version
+        Integer run_id
+        String lesson_id
+        String exercise_id
+        String exercise_type
+        String element_key
+        String direction
+        String element_type
+        String context
+        String review_run_id
+        DateTime answered_at
+        DateTime due_at
+        Float interval_days
+        Float overdue_days
+        Boolean correct
+        Boolean hint_used
+        Boolean exam
+        Boolean prev_hint_used
+        Boolean prev_exam
+        Integer streak_before
+        Integer error_count_before
+        Integer attempt_count_before
+        Integer lesson_seconds_before
+        String app_version
+    }
+    review_runs {
+        String id PK
+        String user_id FK
+        String set_id
+        DateTime started_at
+        Integer seconds
+        DateTime updated_at
+    }
+    users ||--o{ due_reviews : "user_id"
     users ||--o{ element_errors : "user_id"
     users ||--o{ lesson_progress : "user_id"
     learning_projects ||--o{ method_switches : "project_id"
     learning_projects ||--o{ progress_commits : "project_id"
     learning_sessions ||--o{ progress_commits : "session_id"
+    users ||--o{ review_runs : "user_id"
     users ||--o{ set_runs : "user_id"
     users ||--o{ speech_recordings : "user_id"
     set_runs ||..o{ element_errors : "run_id"
+    set_runs ||..o{ due_reviews : "run_id"
+    review_runs |o..o{ due_reviews : "review_run_id"
 ```
 
 ### Banco do navegador
@@ -701,7 +746,7 @@ config:
 ---
 erDiagram
     accTitle: Modelo de dados, Progresso: banco do navegador
-    accDescr: Stores da área Progresso: progressCommits, methodSwitches, lessonProgress, elementErrors, setRuns, speechRecordings. Relações: progressCommits.project_id → learningProjects, progressCommits.session_id → learningSessions, methodSwitches.project_id → learningProjects, methodSwitches.session_id → learningSessions, lessonProgress.user_id → users, elementErrors.user_id → users, elementErrors.run_id → setRuns, setRuns.user_id → users, speechRecordings.user_id → users.
+    accDescr: Stores da área Progresso: progressCommits, methodSwitches, lessonProgress, elementErrors, setRuns, speechRecordings, dueReviews, reviewRuns. Relações: progressCommits.project_id → learningProjects, progressCommits.session_id → learningSessions, methodSwitches.project_id → learningProjects, methodSwitches.session_id → learningSessions, lessonProgress.user_id → users, elementErrors.user_id → users, elementErrors.run_id → setRuns, setRuns.user_id → users, speechRecordings.user_id → users, dueReviews.user_id → users, dueReviews.run_id → setRuns, dueReviews.review_run_id → reviewRuns, reviewRuns.user_id → users.
     progressCommits {
         string id PK
         string project_id "project_id"
@@ -798,6 +843,43 @@ erDiagram
         string recorded_at "recorded_at"
         string updated_at
     }
+    dueReviews {
+        string id PK
+        string user_id "user_id, [user_id+answered_at]"
+        string set_id
+        string set_version
+        number run_id
+        string lesson_id
+        string exercise_id
+        string exercise_type
+        string element_key
+        string direction
+        string element_type
+        string context
+        string review_run_id
+        string answered_at "[user_id+answered_at]"
+        string due_at
+        number interval_days
+        number overdue_days
+        boolean correct
+        boolean hint_used
+        boolean exam
+        boolean prev_hint_used
+        boolean prev_exam
+        number streak_before
+        number error_count_before
+        number attempt_count_before
+        number lesson_seconds_before
+        string app_version
+    }
+    reviewRuns {
+        string id PK
+        string user_id "user_id"
+        string set_id
+        string started_at
+        number seconds
+        string updated_at
+    }
     learningProjects ||..o{ progressCommits : "project_id"
     learningSessions ||..o{ progressCommits : "session_id"
     learningProjects ||..o{ methodSwitches : "project_id"
@@ -807,6 +889,10 @@ erDiagram
     setRuns |o..o{ elementErrors : "run_id"
     users ||..o{ setRuns : "user_id"
     users ||..o{ speechRecordings : "user_id"
+    users ||..o{ dueReviews : "user_id"
+    setRuns ||..o{ dueReviews : "run_id"
+    reviewRuns |o..o{ dueReviews : "review_run_id"
+    users ||..o{ reviewRuns : "user_id"
 ```
 
 | Tabela do servidor | Store do navegador |
@@ -817,6 +903,8 @@ erDiagram
 | `element_errors` | `elementErrors` |
 | `set_runs` | `setRuns` |
 | `speech_recordings` | `speechRecordings` |
+| `due_reviews` | `dueReviews` |
+| `review_runs` | `reviewRuns` |
 
 ## Conteúdo {#area-content}
 
@@ -1355,11 +1443,17 @@ O banco do navegador não declara chaves estrangeiras, e algumas colunas do serv
 
 | Banco | Campo | Resolvido como | Motivo |
 |---|---|---|---|
+| servidor | `due_reviews.exercise_id` | fora do banco | id of an exercise inside a lesson of a content set |
+| servidor | `due_reviews.lesson_id` | fora do banco | id of a lesson inside a content set, referenced by its string id |
+| servidor | `due_reviews.review_run_id` | referência a `review_runs` | names the review run the answer was given in; null outside the review page; no foreign key because the log row is written while the run's time is still being sent |
+| servidor | `due_reviews.run_id` | referência a `set_runs` | with user_id and set_id names the run the answer belonged to; copied, not keyed, so the log outlives the run's learning data |
+| servidor | `due_reviews.set_id` | fora do banco | id of a content set from a content repository; the set lives in the content cache on disk, not in the database |
 | servidor | `element_errors.exercise_id` | fora do banco | id of an exercise inside a lesson of a content set |
 | servidor | `element_errors.lesson_id` | fora do banco | id of a lesson inside a content set, referenced by its string id |
 | servidor | `element_errors.run_id` | referência a `set_runs` | with user_id and set_id names a run in set_runs (unique per user, set and run); no foreign key because rows from before set runs existed get their set_runs row only when the run is first read or written |
 | servidor | `element_errors.set_id` | fora do banco | id of a content set from a content repository; the set lives in the content cache on disk, not in the database |
 | servidor | `lesson_progress.set_id` | fora do banco | id of a content set from a content repository; the set lives in the content cache on disk, not in the database |
+| servidor | `review_runs.set_id` | fora do banco | id of a content set from a content repository; the set lives in the content cache on disk, not in the database |
 | servidor | `set_runs.run_id` | não é referência | the run's own number within its user and set (1, 2, ...) |
 | servidor | `set_runs.set_id` | fora do banco | id of a content set from a content repository; the set lives in the content cache on disk, not in the database |
 | servidor | `speech_recordings.exercise_id` | fora do banco | id of an exercise inside a lesson of a content set |
@@ -1368,11 +1462,17 @@ O banco do navegador não declara chaves estrangeiras, e algumas colunas do serv
 | servidor | `xp_purchases.item_id` | fora do banco | id of an avatar frame, mascot variant or arcade game from the frontend shop catalogs; item_kind says which |
 | navegador | `aiValidationResults.set_id` | fora do banco | id of the checked content set; the report's id is source#set_id |
 | navegador | `contentSets.set_id` | fora do banco | the set's own id from the content repository manifest; with source and version it forms the cache key id |
+| navegador | `dueReviews.exercise_id` | fora do banco | id of an exercise inside a lesson of a content set |
+| navegador | `dueReviews.lesson_id` | fora do banco | id of a lesson inside a content set, referenced by its string id |
+| navegador | `dueReviews.review_run_id` | referência a `reviewRuns` | names the review run the answer was given in; null outside the review page |
+| navegador | `dueReviews.run_id` | referência a `setRuns` | with user_id and set_id names the run the answer belonged to; copied, not keyed, so the log outlives the run's learning data |
+| navegador | `dueReviews.set_id` | fora do banco | id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row |
 | navegador | `elementErrors.exercise_id` | fora do banco | id of an exercise inside a lesson of a content set |
 | navegador | `elementErrors.lesson_id` | fora do banco | id of a lesson inside a content set, referenced by its string id |
 | navegador | `elementErrors.run_id` | referência a `setRuns` | with user_id and set_id names a run in setRuns; the run of a row from before set runs existed is created only when it is first read or written |
 | navegador | `elementErrors.set_id` | fora do banco | id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row |
 | navegador | `lessonProgress.set_id` | fora do banco | id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row |
+| navegador | `reviewRuns.set_id` | fora do banco | id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row |
 | navegador | `setRuns.run_id` | não é referência | the run's own number within its user and set (1, 2, ...) |
 | navegador | `setRuns.set_id` | fora do banco | id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row |
 | navegador | `speechRecordings.exercise_id` | fora do banco | id of an exercise inside a lesson of a content set |

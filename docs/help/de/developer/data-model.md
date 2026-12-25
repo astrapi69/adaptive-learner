@@ -4,7 +4,7 @@
 
 Die App hält ihre Daten in einer von zwei Datenbanken: der Server-Datenbank (SQLAlchemy auf SQLite) oder, im Browser-Modus, der Browser-Datenbank (Dexie auf IndexedDB). Der [Storage-Layer](storage-layer.md) entscheidet, mit welcher eine Seite spricht. Jeder Bereich unten zeigt beide.
 
-Server-Datenbank: 33 Tabellen, 45 Fremdschlüssel. Browser-Datenbank: 38 Stores, Dexie-Schemaversion 35.
+Server-Datenbank: 35 Tabellen, 47 Fremdschlüssel. Browser-Datenbank: 40 Stores, Dexie-Schemaversion 36.
 
 ## Die Diagramme lesen
 
@@ -22,7 +22,7 @@ Die beiden Karten zeigen, wie die Bereiche zusammenhängen. Ein Pfeil zeigt von 
 ```mermaid
 flowchart TB
     accTitle: Datenmodell, Bereichskarte: Server-Datenbank
-    accDescr: Bereiche: Konto und Einstellungen, Lernprojekte, Sitzungen, Fortschritt, Inhalte, Gamification, Import, KI. Beziehungen: Lernprojekte → Konto und Einstellungen (3), Sitzungen → Lernprojekte (1), Sitzungen → Import (1), Fortschritt → Konto und Einstellungen (4), Fortschritt → Lernprojekte (2), Fortschritt → Sitzungen (1), Inhalte → Konto und Einstellungen (1), Inhalte → Import (1), Gamification → Konto und Einstellungen (5), Import → Konto und Einstellungen (1), Import → Lernprojekte (1), KI → Konto und Einstellungen (2), KI → Lernprojekte (2), KI → Sitzungen (2), KI → Import (1).
+    accDescr: Bereiche: Konto und Einstellungen, Lernprojekte, Sitzungen, Fortschritt, Inhalte, Gamification, Import, KI. Beziehungen: Lernprojekte → Konto und Einstellungen (3), Sitzungen → Lernprojekte (1), Sitzungen → Import (1), Fortschritt → Konto und Einstellungen (6), Fortschritt → Lernprojekte (2), Fortschritt → Sitzungen (1), Inhalte → Konto und Einstellungen (1), Inhalte → Import (1), Gamification → Konto und Einstellungen (5), Import → Konto und Einstellungen (1), Import → Lernprojekte (1), KI → Konto und Einstellungen (2), KI → Lernprojekte (2), KI → Sitzungen (2), KI → Import (1).
     area_account["Konto und Einstellungen"]
     area_projects["Lernprojekte"]
     area_sessions["Sitzungen"]
@@ -34,7 +34,7 @@ flowchart TB
     area_projects -->|3| area_account
     area_sessions -->|1| area_projects
     area_sessions -->|1| area_import
-    area_progress -->|4| area_account
+    area_progress -->|6| area_account
     area_progress -->|2| area_projects
     area_progress -->|1| area_sessions
     area_content -->|1| area_account
@@ -53,7 +53,7 @@ flowchart TB
 ```mermaid
 flowchart TB
     accTitle: Datenmodell, Bereichskarte: Browser-Datenbank
-    accDescr: Bereiche: Konto und Einstellungen, Lernprojekte, Sitzungen, Fortschritt, Inhalte, Gamification, Import, KI. Beziehungen: Lernprojekte → Konto und Einstellungen (3), Sitzungen → Lernprojekte (1), Sitzungen → Import (1), Fortschritt → Konto und Einstellungen (4), Fortschritt → Lernprojekte (2), Fortschritt → Sitzungen (2), Inhalte → Konto und Einstellungen (1), Inhalte → Import (1), Gamification → Konto und Einstellungen (5), Import → Konto und Einstellungen (1), Import → Lernprojekte (1), KI → Konto und Einstellungen (2), KI → Lernprojekte (2), KI → Sitzungen (2), KI → Import (1).
+    accDescr: Bereiche: Konto und Einstellungen, Lernprojekte, Sitzungen, Fortschritt, Inhalte, Gamification, Import, KI. Beziehungen: Lernprojekte → Konto und Einstellungen (3), Sitzungen → Lernprojekte (1), Sitzungen → Import (1), Fortschritt → Konto und Einstellungen (6), Fortschritt → Lernprojekte (2), Fortschritt → Sitzungen (2), Inhalte → Konto und Einstellungen (1), Inhalte → Import (1), Gamification → Konto und Einstellungen (5), Import → Konto und Einstellungen (1), Import → Lernprojekte (1), KI → Konto und Einstellungen (2), KI → Lernprojekte (2), KI → Sitzungen (2), KI → Import (1).
     area_account["Konto und Einstellungen"]
     area_projects["Lernprojekte"]
     area_sessions["Sitzungen"]
@@ -65,7 +65,7 @@ flowchart TB
     area_projects -->|3| area_account
     area_sessions -->|1| area_projects
     area_sessions -->|1| area_import
-    area_progress -->|4| area_account
+    area_progress -->|6| area_account
     area_progress -->|2| area_projects
     area_progress -->|2| area_sessions
     area_content -->|1| area_account
@@ -84,7 +84,7 @@ flowchart TB
 | [Konto und Einstellungen](#area-account) | 3 | 5 |
 | [Lernprojekte](#area-projects) | 6 | 6 |
 | [Sitzungen](#area-sessions) | 5 | 5 |
-| [Fortschritt](#area-progress) | 6 | 6 |
+| [Fortschritt](#area-progress) | 8 | 8 |
 | [Inhalte](#area-content) | 3 | 5 |
 | [Gamification](#area-gamification) | 6 | 6 |
 | [Import](#area-import) | 2 | 2 |
@@ -104,7 +104,7 @@ config:
 ---
 erDiagram
     accTitle: Datenmodell, Konto und Einstellungen: Server-Datenbank
-    accDescr: Tabellen des Bereichs Konto und Einstellungen: users, user_settings, api_key_backups. Beziehungen: anki_card_suggestions.user_id → users, api_key_backups.user_id → users, curriculums.user_id → users, element_errors.user_id → users, imported_conversations.user_id → users, learning_profiles.user_id → users, learning_projects.user_id → users, lesson_progress.user_id → users, set_runs.user_id → users, speech_recordings.user_id → users, study_questions.user_id → users, tags.user_id → users, user_badges.user_id → users, user_missions.user_id → users, user_settings.user_id → users, user_streaks.user_id → users, user_xp.user_id → users, xp_purchases.user_id → users.
+    accDescr: Tabellen des Bereichs Konto und Einstellungen: users, user_settings, api_key_backups. Beziehungen: anki_card_suggestions.user_id → users, api_key_backups.user_id → users, curriculums.user_id → users, due_reviews.user_id → users, element_errors.user_id → users, imported_conversations.user_id → users, learning_profiles.user_id → users, learning_projects.user_id → users, lesson_progress.user_id → users, review_runs.user_id → users, set_runs.user_id → users, speech_recordings.user_id → users, study_questions.user_id → users, tags.user_id → users, user_badges.user_id → users, user_missions.user_id → users, user_settings.user_id → users, user_streaks.user_id → users, user_xp.user_id → users, xp_purchases.user_id → users.
     users {
         String id PK
         String name
@@ -142,11 +142,13 @@ erDiagram
     users ||--o{ anki_card_suggestions : "user_id"
     users ||--o{ api_key_backups : "user_id"
     users ||--o{ curriculums : "user_id"
+    users ||--o{ due_reviews : "user_id"
     users ||--o{ element_errors : "user_id"
     users ||--o{ imported_conversations : "user_id"
     users ||--o{ learning_profiles : "user_id"
     users ||--o{ learning_projects : "user_id"
     users ||--o{ lesson_progress : "user_id"
+    users ||--o{ review_runs : "user_id"
     users ||--o{ set_runs : "user_id"
     users ||--o{ speech_recordings : "user_id"
     users ||--o{ study_questions : "user_id"
@@ -169,7 +171,7 @@ config:
 ---
 erDiagram
     accTitle: Datenmodell, Konto und Einstellungen: Browser-Datenbank
-    accDescr: Stores des Bereichs Konto und Einstellungen: users, userSettings, apiKeyBackups, pluginSettings, userData. Beziehungen: userSettings.user_id → users, apiKeyBackups.user_id → users, learningProjects.user_id → users, learningProfiles.user_id → users, tags.user_id → users, lessonProgress.user_id → users, elementErrors.user_id → users, setRuns.user_id → users, speechRecordings.user_id → users, curricula.user_id → users, userXp.user_id → users, xpPurchases.user_id → users, userBadges.user_id → users, userStreaks.user_id → users, userMissions.user_id → users, importedConversations.user_id → users, ankiCards.user_id → users, studyQuestions.user_id → users.
+    accDescr: Stores des Bereichs Konto und Einstellungen: users, userSettings, apiKeyBackups, pluginSettings, userData. Beziehungen: userSettings.user_id → users, apiKeyBackups.user_id → users, learningProjects.user_id → users, learningProfiles.user_id → users, tags.user_id → users, lessonProgress.user_id → users, elementErrors.user_id → users, setRuns.user_id → users, speechRecordings.user_id → users, dueReviews.user_id → users, reviewRuns.user_id → users, curricula.user_id → users, userXp.user_id → users, xpPurchases.user_id → users, userBadges.user_id → users, userStreaks.user_id → users, userMissions.user_id → users, importedConversations.user_id → users, ankiCards.user_id → users, studyQuestions.user_id → users.
     users {
         string id PK
         string name
@@ -221,6 +223,8 @@ erDiagram
     users ||..o{ elementErrors : "user_id"
     users ||..o{ setRuns : "user_id"
     users ||..o{ speechRecordings : "user_id"
+    users ||..o{ dueReviews : "user_id"
+    users ||..o{ reviewRuns : "user_id"
     users ||..o{ curricula : "user_id"
     users ||..o| userXp : "user_id"
     users ||..o{ xpPurchases : "user_id"
@@ -571,7 +575,7 @@ erDiagram
 
 ## Fortschritt {#area-progress}
 
-Fortschritts-Commits und Methodenwechsel eines Projekts, Lektionsfortschritt in Content-Sets, Fehler auf Element-Ebene für die verteilte Wiederholung, Set-Durchgänge und Sprachaufnahmen.
+Fortschritts-Commits und Methodenwechsel eines Projekts, Lektionsfortschritt in Content-Sets, Fehler auf Element-Ebene für die verteilte Wiederholung, Set-Durchgänge, Sprachaufnahmen sowie das Protokoll fälliger Wiederholungen mit der Wiederholungszeit hinter der Behaltensquote.
 
 ### Server-Datenbank
 
@@ -583,7 +587,7 @@ config:
 ---
 erDiagram
     accTitle: Datenmodell, Fortschritt: Server-Datenbank
-    accDescr: Tabellen des Bereichs Fortschritt: progress_commits, method_switches, lesson_progress, element_errors, set_runs, speech_recordings. Beziehungen: element_errors.user_id → users, lesson_progress.user_id → users, method_switches.project_id → learning_projects, progress_commits.project_id → learning_projects, progress_commits.session_id → learning_sessions, set_runs.user_id → users, speech_recordings.user_id → users, element_errors.run_id → set_runs.
+    accDescr: Tabellen des Bereichs Fortschritt: progress_commits, method_switches, lesson_progress, element_errors, set_runs, speech_recordings, due_reviews, review_runs. Beziehungen: due_reviews.user_id → users, element_errors.user_id → users, lesson_progress.user_id → users, method_switches.project_id → learning_projects, progress_commits.project_id → learning_projects, progress_commits.session_id → learning_sessions, review_runs.user_id → users, set_runs.user_id → users, speech_recordings.user_id → users, element_errors.run_id → set_runs, due_reviews.run_id → set_runs, due_reviews.review_run_id → review_runs.
     progress_commits {
         String id PK
         String project_id FK
@@ -679,14 +683,55 @@ erDiagram
         DateTime recorded_at
         DateTime updated_at
     }
+    due_reviews {
+        String id PK
+        String user_id FK
+        String set_id
+        String set_version
+        Integer run_id
+        String lesson_id
+        String exercise_id
+        String exercise_type
+        String element_key
+        String direction
+        String element_type
+        String context
+        String review_run_id
+        DateTime answered_at
+        DateTime due_at
+        Float interval_days
+        Float overdue_days
+        Boolean correct
+        Boolean hint_used
+        Boolean exam
+        Boolean prev_hint_used
+        Boolean prev_exam
+        Integer streak_before
+        Integer error_count_before
+        Integer attempt_count_before
+        Integer lesson_seconds_before
+        String app_version
+    }
+    review_runs {
+        String id PK
+        String user_id FK
+        String set_id
+        DateTime started_at
+        Integer seconds
+        DateTime updated_at
+    }
+    users ||--o{ due_reviews : "user_id"
     users ||--o{ element_errors : "user_id"
     users ||--o{ lesson_progress : "user_id"
     learning_projects ||--o{ method_switches : "project_id"
     learning_projects ||--o{ progress_commits : "project_id"
     learning_sessions ||--o{ progress_commits : "session_id"
+    users ||--o{ review_runs : "user_id"
     users ||--o{ set_runs : "user_id"
     users ||--o{ speech_recordings : "user_id"
     set_runs ||..o{ element_errors : "run_id"
+    set_runs ||..o{ due_reviews : "run_id"
+    review_runs |o..o{ due_reviews : "review_run_id"
 ```
 
 ### Browser-Datenbank
@@ -699,7 +744,7 @@ config:
 ---
 erDiagram
     accTitle: Datenmodell, Fortschritt: Browser-Datenbank
-    accDescr: Stores des Bereichs Fortschritt: progressCommits, methodSwitches, lessonProgress, elementErrors, setRuns, speechRecordings. Beziehungen: progressCommits.project_id → learningProjects, progressCommits.session_id → learningSessions, methodSwitches.project_id → learningProjects, methodSwitches.session_id → learningSessions, lessonProgress.user_id → users, elementErrors.user_id → users, elementErrors.run_id → setRuns, setRuns.user_id → users, speechRecordings.user_id → users.
+    accDescr: Stores des Bereichs Fortschritt: progressCommits, methodSwitches, lessonProgress, elementErrors, setRuns, speechRecordings, dueReviews, reviewRuns. Beziehungen: progressCommits.project_id → learningProjects, progressCommits.session_id → learningSessions, methodSwitches.project_id → learningProjects, methodSwitches.session_id → learningSessions, lessonProgress.user_id → users, elementErrors.user_id → users, elementErrors.run_id → setRuns, setRuns.user_id → users, speechRecordings.user_id → users, dueReviews.user_id → users, dueReviews.run_id → setRuns, dueReviews.review_run_id → reviewRuns, reviewRuns.user_id → users.
     progressCommits {
         string id PK
         string project_id "project_id"
@@ -796,6 +841,43 @@ erDiagram
         string recorded_at "recorded_at"
         string updated_at
     }
+    dueReviews {
+        string id PK
+        string user_id "user_id, [user_id+answered_at]"
+        string set_id
+        string set_version
+        number run_id
+        string lesson_id
+        string exercise_id
+        string exercise_type
+        string element_key
+        string direction
+        string element_type
+        string context
+        string review_run_id
+        string answered_at "[user_id+answered_at]"
+        string due_at
+        number interval_days
+        number overdue_days
+        boolean correct
+        boolean hint_used
+        boolean exam
+        boolean prev_hint_used
+        boolean prev_exam
+        number streak_before
+        number error_count_before
+        number attempt_count_before
+        number lesson_seconds_before
+        string app_version
+    }
+    reviewRuns {
+        string id PK
+        string user_id "user_id"
+        string set_id
+        string started_at
+        number seconds
+        string updated_at
+    }
     learningProjects ||..o{ progressCommits : "project_id"
     learningSessions ||..o{ progressCommits : "session_id"
     learningProjects ||..o{ methodSwitches : "project_id"
@@ -805,6 +887,10 @@ erDiagram
     setRuns |o..o{ elementErrors : "run_id"
     users ||..o{ setRuns : "user_id"
     users ||..o{ speechRecordings : "user_id"
+    users ||..o{ dueReviews : "user_id"
+    setRuns ||..o{ dueReviews : "run_id"
+    reviewRuns |o..o{ dueReviews : "review_run_id"
+    users ||..o{ reviewRuns : "user_id"
 ```
 
 | Server-Tabelle | Browser-Store |
@@ -815,6 +901,8 @@ erDiagram
 | `element_errors` | `elementErrors` |
 | `set_runs` | `setRuns` |
 | `speech_recordings` | `speechRecordings` |
+| `due_reviews` | `dueReviews` |
+| `review_runs` | `reviewRuns` |
 
 ## Inhalte {#area-content}
 
@@ -1353,11 +1441,17 @@ Die Browser-Datenbank deklariert keine Fremdschlüssel, und manche Server-Spalte
 
 | Datenbank | Feld | Aufgelöst als | Grund |
 |---|---|---|---|
+| Server | `due_reviews.exercise_id` | außerhalb der Datenbank | id of an exercise inside a lesson of a content set |
+| Server | `due_reviews.lesson_id` | außerhalb der Datenbank | id of a lesson inside a content set, referenced by its string id |
+| Server | `due_reviews.review_run_id` | Verweis auf `review_runs` | names the review run the answer was given in; null outside the review page; no foreign key because the log row is written while the run's time is still being sent |
+| Server | `due_reviews.run_id` | Verweis auf `set_runs` | with user_id and set_id names the run the answer belonged to; copied, not keyed, so the log outlives the run's learning data |
+| Server | `due_reviews.set_id` | außerhalb der Datenbank | id of a content set from a content repository; the set lives in the content cache on disk, not in the database |
 | Server | `element_errors.exercise_id` | außerhalb der Datenbank | id of an exercise inside a lesson of a content set |
 | Server | `element_errors.lesson_id` | außerhalb der Datenbank | id of a lesson inside a content set, referenced by its string id |
 | Server | `element_errors.run_id` | Verweis auf `set_runs` | with user_id and set_id names a run in set_runs (unique per user, set and run); no foreign key because rows from before set runs existed get their set_runs row only when the run is first read or written |
 | Server | `element_errors.set_id` | außerhalb der Datenbank | id of a content set from a content repository; the set lives in the content cache on disk, not in the database |
 | Server | `lesson_progress.set_id` | außerhalb der Datenbank | id of a content set from a content repository; the set lives in the content cache on disk, not in the database |
+| Server | `review_runs.set_id` | außerhalb der Datenbank | id of a content set from a content repository; the set lives in the content cache on disk, not in the database |
 | Server | `set_runs.run_id` | kein Verweis | the run's own number within its user and set (1, 2, ...) |
 | Server | `set_runs.set_id` | außerhalb der Datenbank | id of a content set from a content repository; the set lives in the content cache on disk, not in the database |
 | Server | `speech_recordings.exercise_id` | außerhalb der Datenbank | id of an exercise inside a lesson of a content set |
@@ -1366,11 +1460,17 @@ Die Browser-Datenbank deklariert keine Fremdschlüssel, und manche Server-Spalte
 | Server | `xp_purchases.item_id` | außerhalb der Datenbank | id of an avatar frame, mascot variant or arcade game from the frontend shop catalogs; item_kind says which |
 | Browser | `aiValidationResults.set_id` | außerhalb der Datenbank | id of the checked content set; the report's id is source#set_id |
 | Browser | `contentSets.set_id` | außerhalb der Datenbank | the set's own id from the content repository manifest; with source and version it forms the cache key id |
+| Browser | `dueReviews.exercise_id` | außerhalb der Datenbank | id of an exercise inside a lesson of a content set |
+| Browser | `dueReviews.lesson_id` | außerhalb der Datenbank | id of a lesson inside a content set, referenced by its string id |
+| Browser | `dueReviews.review_run_id` | Verweis auf `reviewRuns` | names the review run the answer was given in; null outside the review page |
+| Browser | `dueReviews.run_id` | Verweis auf `setRuns` | with user_id and set_id names the run the answer belonged to; copied, not keyed, so the log outlives the run's learning data |
+| Browser | `dueReviews.set_id` | außerhalb der Datenbank | id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row |
 | Browser | `elementErrors.exercise_id` | außerhalb der Datenbank | id of an exercise inside a lesson of a content set |
 | Browser | `elementErrors.lesson_id` | außerhalb der Datenbank | id of a lesson inside a content set, referenced by its string id |
 | Browser | `elementErrors.run_id` | Verweis auf `setRuns` | with user_id and set_id names a run in setRuns; the run of a row from before set runs existed is created only when it is first read or written |
 | Browser | `elementErrors.set_id` | außerhalb der Datenbank | id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row |
 | Browser | `lessonProgress.set_id` | außerhalb der Datenbank | id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row |
+| Browser | `reviewRuns.set_id` | außerhalb der Datenbank | id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row |
 | Browser | `setRuns.run_id` | kein Verweis | the run's own number within its user and set (1, 2, ...) |
 | Browser | `setRuns.set_id` | außerhalb der Datenbank | id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row |
 | Browser | `speechRecordings.exercise_id` | außerhalb der Datenbank | id of an exercise inside a lesson of a content set |

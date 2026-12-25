@@ -401,6 +401,10 @@ export const apiStorage: IStorageService = {
     list: (userId, opts) => api.elementErrors.list(userId, opts),
     recordBulk: (userId, attempts) =>
       api.elementErrors.recordBulk(userId, attempts),
+    listDueReviews: (userId) => api.elementErrors.listDueReviews(userId),
+    listReviewRuns: (userId) => api.elementErrors.listReviewRuns(userId),
+    addReviewTime: (userId, reviewRunId, setId, seconds) =>
+      api.elementErrors.addReviewTime(userId, reviewRunId, setId, seconds),
     startRun: (userId, setId, opts) => api.elementErrors.startRun(userId, setId, opts),
     listRuns: (userId, setId) => api.elementErrors.listRuns(userId, setId),
     reviewQueue: (userId, opts) => api.elementErrors.reviewQueue(userId, opts),

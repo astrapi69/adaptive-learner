@@ -6,7 +6,7 @@
 
 アプリはデータを2つのデータベースのどちらかに保存します。サーバーデータベース（SQLite上のSQLAlchemy）か、ブラウザモードではブラウザデータベース（IndexedDB上のDexie）です。ページがどちらと通信するかは[ストレージレイヤー](storage-layer.md)が決めます。以下の各領域は両方を示します。
 
-サーバーデータベース: 33テーブル、外部キー45個。ブラウザデータベース: 38ストア、Dexieスキーマバージョン35。
+サーバーデータベース: 35テーブル、外部キー47個。ブラウザデータベース: 40ストア、Dexieスキーマバージョン36。
 
 ## 図の読み方
 
@@ -24,7 +24,7 @@
 ```mermaid
 flowchart TB
     accTitle: データモデル、領域マップ: サーバーデータベース
-    accDescr: 領域: アカウントと設定, 学習プロジェクト, セッション, 進捗, コンテンツ, ゲーミフィケーション, インポート, AI。 関係: 学習プロジェクト → アカウントと設定 (3), セッション → 学習プロジェクト (1), セッション → インポート (1), 進捗 → アカウントと設定 (4), 進捗 → 学習プロジェクト (2), 進捗 → セッション (1), コンテンツ → アカウントと設定 (1), コンテンツ → インポート (1), ゲーミフィケーション → アカウントと設定 (5), インポート → アカウントと設定 (1), インポート → 学習プロジェクト (1), AI → アカウントと設定 (2), AI → 学習プロジェクト (2), AI → セッション (2), AI → インポート (1)。
+    accDescr: 領域: アカウントと設定, 学習プロジェクト, セッション, 進捗, コンテンツ, ゲーミフィケーション, インポート, AI。 関係: 学習プロジェクト → アカウントと設定 (3), セッション → 学習プロジェクト (1), セッション → インポート (1), 進捗 → アカウントと設定 (6), 進捗 → 学習プロジェクト (2), 進捗 → セッション (1), コンテンツ → アカウントと設定 (1), コンテンツ → インポート (1), ゲーミフィケーション → アカウントと設定 (5), インポート → アカウントと設定 (1), インポート → 学習プロジェクト (1), AI → アカウントと設定 (2), AI → 学習プロジェクト (2), AI → セッション (2), AI → インポート (1)。
     area_account["アカウントと設定"]
     area_projects["学習プロジェクト"]
     area_sessions["セッション"]
@@ -36,7 +36,7 @@ flowchart TB
     area_projects -->|3| area_account
     area_sessions -->|1| area_projects
     area_sessions -->|1| area_import
-    area_progress -->|4| area_account
+    area_progress -->|6| area_account
     area_progress -->|2| area_projects
     area_progress -->|1| area_sessions
     area_content -->|1| area_account
@@ -55,7 +55,7 @@ flowchart TB
 ```mermaid
 flowchart TB
     accTitle: データモデル、領域マップ: ブラウザデータベース
-    accDescr: 領域: アカウントと設定, 学習プロジェクト, セッション, 進捗, コンテンツ, ゲーミフィケーション, インポート, AI。 関係: 学習プロジェクト → アカウントと設定 (3), セッション → 学習プロジェクト (1), セッション → インポート (1), 進捗 → アカウントと設定 (4), 進捗 → 学習プロジェクト (2), 進捗 → セッション (2), コンテンツ → アカウントと設定 (1), コンテンツ → インポート (1), ゲーミフィケーション → アカウントと設定 (5), インポート → アカウントと設定 (1), インポート → 学習プロジェクト (1), AI → アカウントと設定 (2), AI → 学習プロジェクト (2), AI → セッション (2), AI → インポート (1)。
+    accDescr: 領域: アカウントと設定, 学習プロジェクト, セッション, 進捗, コンテンツ, ゲーミフィケーション, インポート, AI。 関係: 学習プロジェクト → アカウントと設定 (3), セッション → 学習プロジェクト (1), セッション → インポート (1), 進捗 → アカウントと設定 (6), 進捗 → 学習プロジェクト (2), 進捗 → セッション (2), コンテンツ → アカウントと設定 (1), コンテンツ → インポート (1), ゲーミフィケーション → アカウントと設定 (5), インポート → アカウントと設定 (1), インポート → 学習プロジェクト (1), AI → アカウントと設定 (2), AI → 学習プロジェクト (2), AI → セッション (2), AI → インポート (1)。
     area_account["アカウントと設定"]
     area_projects["学習プロジェクト"]
     area_sessions["セッション"]
@@ -67,7 +67,7 @@ flowchart TB
     area_projects -->|3| area_account
     area_sessions -->|1| area_projects
     area_sessions -->|1| area_import
-    area_progress -->|4| area_account
+    area_progress -->|6| area_account
     area_progress -->|2| area_projects
     area_progress -->|2| area_sessions
     area_content -->|1| area_account
@@ -86,7 +86,7 @@ flowchart TB
 | [アカウントと設定](#area-account) | 3 | 5 |
 | [学習プロジェクト](#area-projects) | 6 | 6 |
 | [セッション](#area-sessions) | 5 | 5 |
-| [進捗](#area-progress) | 6 | 6 |
+| [進捗](#area-progress) | 8 | 8 |
 | [コンテンツ](#area-content) | 3 | 5 |
 | [ゲーミフィケーション](#area-gamification) | 6 | 6 |
 | [インポート](#area-import) | 2 | 2 |
@@ -106,7 +106,7 @@ config:
 ---
 erDiagram
     accTitle: データモデル、アカウントと設定: サーバーデータベース
-    accDescr: 領域「アカウントと設定」のテーブル: users, user_settings, api_key_backups。 関係: anki_card_suggestions.user_id → users, api_key_backups.user_id → users, curriculums.user_id → users, element_errors.user_id → users, imported_conversations.user_id → users, learning_profiles.user_id → users, learning_projects.user_id → users, lesson_progress.user_id → users, set_runs.user_id → users, speech_recordings.user_id → users, study_questions.user_id → users, tags.user_id → users, user_badges.user_id → users, user_missions.user_id → users, user_settings.user_id → users, user_streaks.user_id → users, user_xp.user_id → users, xp_purchases.user_id → users。
+    accDescr: 領域「アカウントと設定」のテーブル: users, user_settings, api_key_backups。 関係: anki_card_suggestions.user_id → users, api_key_backups.user_id → users, curriculums.user_id → users, due_reviews.user_id → users, element_errors.user_id → users, imported_conversations.user_id → users, learning_profiles.user_id → users, learning_projects.user_id → users, lesson_progress.user_id → users, review_runs.user_id → users, set_runs.user_id → users, speech_recordings.user_id → users, study_questions.user_id → users, tags.user_id → users, user_badges.user_id → users, user_missions.user_id → users, user_settings.user_id → users, user_streaks.user_id → users, user_xp.user_id → users, xp_purchases.user_id → users。
     users {
         String id PK
         String name
@@ -144,11 +144,13 @@ erDiagram
     users ||--o{ anki_card_suggestions : "user_id"
     users ||--o{ api_key_backups : "user_id"
     users ||--o{ curriculums : "user_id"
+    users ||--o{ due_reviews : "user_id"
     users ||--o{ element_errors : "user_id"
     users ||--o{ imported_conversations : "user_id"
     users ||--o{ learning_profiles : "user_id"
     users ||--o{ learning_projects : "user_id"
     users ||--o{ lesson_progress : "user_id"
+    users ||--o{ review_runs : "user_id"
     users ||--o{ set_runs : "user_id"
     users ||--o{ speech_recordings : "user_id"
     users ||--o{ study_questions : "user_id"
@@ -171,7 +173,7 @@ config:
 ---
 erDiagram
     accTitle: データモデル、アカウントと設定: ブラウザデータベース
-    accDescr: 領域「アカウントと設定」のストア: users, userSettings, apiKeyBackups, pluginSettings, userData。 関係: userSettings.user_id → users, apiKeyBackups.user_id → users, learningProjects.user_id → users, learningProfiles.user_id → users, tags.user_id → users, lessonProgress.user_id → users, elementErrors.user_id → users, setRuns.user_id → users, speechRecordings.user_id → users, curricula.user_id → users, userXp.user_id → users, xpPurchases.user_id → users, userBadges.user_id → users, userStreaks.user_id → users, userMissions.user_id → users, importedConversations.user_id → users, ankiCards.user_id → users, studyQuestions.user_id → users。
+    accDescr: 領域「アカウントと設定」のストア: users, userSettings, apiKeyBackups, pluginSettings, userData。 関係: userSettings.user_id → users, apiKeyBackups.user_id → users, learningProjects.user_id → users, learningProfiles.user_id → users, tags.user_id → users, lessonProgress.user_id → users, elementErrors.user_id → users, setRuns.user_id → users, speechRecordings.user_id → users, dueReviews.user_id → users, reviewRuns.user_id → users, curricula.user_id → users, userXp.user_id → users, xpPurchases.user_id → users, userBadges.user_id → users, userStreaks.user_id → users, userMissions.user_id → users, importedConversations.user_id → users, ankiCards.user_id → users, studyQuestions.user_id → users。
     users {
         string id PK
         string name
@@ -223,6 +225,8 @@ erDiagram
     users ||..o{ elementErrors : "user_id"
     users ||..o{ setRuns : "user_id"
     users ||..o{ speechRecordings : "user_id"
+    users ||..o{ dueReviews : "user_id"
+    users ||..o{ reviewRuns : "user_id"
     users ||..o{ curricula : "user_id"
     users ||..o| userXp : "user_id"
     users ||..o{ xpPurchases : "user_id"
@@ -573,7 +577,7 @@ erDiagram
 
 ## 進捗 {#area-progress}
 
-プロジェクトの進捗コミットとメソッド切り替え、コンテンツセット内のレッスン進捗、間隔反復のための要素単位のエラー、セットの周回、音声録音。
+プロジェクトの進捗コミットとメソッド切り替え、コンテンツセット内のレッスン進捗、間隔反復のための要素単位のエラー、セットの周回、音声録音、そして定着率の元になる復習時間付きの期限到来復習ログ。
 
 ### サーバーデータベース
 
@@ -585,7 +589,7 @@ config:
 ---
 erDiagram
     accTitle: データモデル、進捗: サーバーデータベース
-    accDescr: 領域「進捗」のテーブル: progress_commits, method_switches, lesson_progress, element_errors, set_runs, speech_recordings。 関係: element_errors.user_id → users, lesson_progress.user_id → users, method_switches.project_id → learning_projects, progress_commits.project_id → learning_projects, progress_commits.session_id → learning_sessions, set_runs.user_id → users, speech_recordings.user_id → users, element_errors.run_id → set_runs。
+    accDescr: 領域「進捗」のテーブル: progress_commits, method_switches, lesson_progress, element_errors, set_runs, speech_recordings, due_reviews, review_runs。 関係: due_reviews.user_id → users, element_errors.user_id → users, lesson_progress.user_id → users, method_switches.project_id → learning_projects, progress_commits.project_id → learning_projects, progress_commits.session_id → learning_sessions, review_runs.user_id → users, set_runs.user_id → users, speech_recordings.user_id → users, element_errors.run_id → set_runs, due_reviews.run_id → set_runs, due_reviews.review_run_id → review_runs。
     progress_commits {
         String id PK
         String project_id FK
@@ -681,14 +685,55 @@ erDiagram
         DateTime recorded_at
         DateTime updated_at
     }
+    due_reviews {
+        String id PK
+        String user_id FK
+        String set_id
+        String set_version
+        Integer run_id
+        String lesson_id
+        String exercise_id
+        String exercise_type
+        String element_key
+        String direction
+        String element_type
+        String context
+        String review_run_id
+        DateTime answered_at
+        DateTime due_at
+        Float interval_days
+        Float overdue_days
+        Boolean correct
+        Boolean hint_used
+        Boolean exam
+        Boolean prev_hint_used
+        Boolean prev_exam
+        Integer streak_before
+        Integer error_count_before
+        Integer attempt_count_before
+        Integer lesson_seconds_before
+        String app_version
+    }
+    review_runs {
+        String id PK
+        String user_id FK
+        String set_id
+        DateTime started_at
+        Integer seconds
+        DateTime updated_at
+    }
+    users ||--o{ due_reviews : "user_id"
     users ||--o{ element_errors : "user_id"
     users ||--o{ lesson_progress : "user_id"
     learning_projects ||--o{ method_switches : "project_id"
     learning_projects ||--o{ progress_commits : "project_id"
     learning_sessions ||--o{ progress_commits : "session_id"
+    users ||--o{ review_runs : "user_id"
     users ||--o{ set_runs : "user_id"
     users ||--o{ speech_recordings : "user_id"
     set_runs ||..o{ element_errors : "run_id"
+    set_runs ||..o{ due_reviews : "run_id"
+    review_runs |o..o{ due_reviews : "review_run_id"
 ```
 
 ### ブラウザデータベース
@@ -701,7 +746,7 @@ config:
 ---
 erDiagram
     accTitle: データモデル、進捗: ブラウザデータベース
-    accDescr: 領域「進捗」のストア: progressCommits, methodSwitches, lessonProgress, elementErrors, setRuns, speechRecordings。 関係: progressCommits.project_id → learningProjects, progressCommits.session_id → learningSessions, methodSwitches.project_id → learningProjects, methodSwitches.session_id → learningSessions, lessonProgress.user_id → users, elementErrors.user_id → users, elementErrors.run_id → setRuns, setRuns.user_id → users, speechRecordings.user_id → users。
+    accDescr: 領域「進捗」のストア: progressCommits, methodSwitches, lessonProgress, elementErrors, setRuns, speechRecordings, dueReviews, reviewRuns。 関係: progressCommits.project_id → learningProjects, progressCommits.session_id → learningSessions, methodSwitches.project_id → learningProjects, methodSwitches.session_id → learningSessions, lessonProgress.user_id → users, elementErrors.user_id → users, elementErrors.run_id → setRuns, setRuns.user_id → users, speechRecordings.user_id → users, dueReviews.user_id → users, dueReviews.run_id → setRuns, dueReviews.review_run_id → reviewRuns, reviewRuns.user_id → users。
     progressCommits {
         string id PK
         string project_id "project_id"
@@ -798,6 +843,43 @@ erDiagram
         string recorded_at "recorded_at"
         string updated_at
     }
+    dueReviews {
+        string id PK
+        string user_id "user_id, [user_id+answered_at]"
+        string set_id
+        string set_version
+        number run_id
+        string lesson_id
+        string exercise_id
+        string exercise_type
+        string element_key
+        string direction
+        string element_type
+        string context
+        string review_run_id
+        string answered_at "[user_id+answered_at]"
+        string due_at
+        number interval_days
+        number overdue_days
+        boolean correct
+        boolean hint_used
+        boolean exam
+        boolean prev_hint_used
+        boolean prev_exam
+        number streak_before
+        number error_count_before
+        number attempt_count_before
+        number lesson_seconds_before
+        string app_version
+    }
+    reviewRuns {
+        string id PK
+        string user_id "user_id"
+        string set_id
+        string started_at
+        number seconds
+        string updated_at
+    }
     learningProjects ||..o{ progressCommits : "project_id"
     learningSessions ||..o{ progressCommits : "session_id"
     learningProjects ||..o{ methodSwitches : "project_id"
@@ -807,6 +889,10 @@ erDiagram
     setRuns |o..o{ elementErrors : "run_id"
     users ||..o{ setRuns : "user_id"
     users ||..o{ speechRecordings : "user_id"
+    users ||..o{ dueReviews : "user_id"
+    setRuns ||..o{ dueReviews : "run_id"
+    reviewRuns |o..o{ dueReviews : "review_run_id"
+    users ||..o{ reviewRuns : "user_id"
 ```
 
 | サーバーのテーブル | ブラウザのストア |
@@ -817,6 +903,8 @@ erDiagram
 | `element_errors` | `elementErrors` |
 | `set_runs` | `setRuns` |
 | `speech_recordings` | `speechRecordings` |
+| `due_reviews` | `dueReviews` |
+| `review_runs` | `reviewRuns` |
 
 ## コンテンツ {#area-content}
 
@@ -1355,11 +1443,17 @@ erDiagram
 
 | データベース | フィールド | 解決 | 理由 |
 |---|---|---|---|
+| サーバー | `due_reviews.exercise_id` | データベースの外 | id of an exercise inside a lesson of a content set |
+| サーバー | `due_reviews.lesson_id` | データベースの外 | id of a lesson inside a content set, referenced by its string id |
+| サーバー | `due_reviews.review_run_id` | `review_runs`への参照 | names the review run the answer was given in; null outside the review page; no foreign key because the log row is written while the run's time is still being sent |
+| サーバー | `due_reviews.run_id` | `set_runs`への参照 | with user_id and set_id names the run the answer belonged to; copied, not keyed, so the log outlives the run's learning data |
+| サーバー | `due_reviews.set_id` | データベースの外 | id of a content set from a content repository; the set lives in the content cache on disk, not in the database |
 | サーバー | `element_errors.exercise_id` | データベースの外 | id of an exercise inside a lesson of a content set |
 | サーバー | `element_errors.lesson_id` | データベースの外 | id of a lesson inside a content set, referenced by its string id |
 | サーバー | `element_errors.run_id` | `set_runs`への参照 | with user_id and set_id names a run in set_runs (unique per user, set and run); no foreign key because rows from before set runs existed get their set_runs row only when the run is first read or written |
 | サーバー | `element_errors.set_id` | データベースの外 | id of a content set from a content repository; the set lives in the content cache on disk, not in the database |
 | サーバー | `lesson_progress.set_id` | データベースの外 | id of a content set from a content repository; the set lives in the content cache on disk, not in the database |
+| サーバー | `review_runs.set_id` | データベースの外 | id of a content set from a content repository; the set lives in the content cache on disk, not in the database |
 | サーバー | `set_runs.run_id` | 参照ではない | the run's own number within its user and set (1, 2, ...) |
 | サーバー | `set_runs.set_id` | データベースの外 | id of a content set from a content repository; the set lives in the content cache on disk, not in the database |
 | サーバー | `speech_recordings.exercise_id` | データベースの外 | id of an exercise inside a lesson of a content set |
@@ -1368,11 +1462,17 @@ erDiagram
 | サーバー | `xp_purchases.item_id` | データベースの外 | id of an avatar frame, mascot variant or arcade game from the frontend shop catalogs; item_kind says which |
 | ブラウザ | `aiValidationResults.set_id` | データベースの外 | id of the checked content set; the report's id is source#set_id |
 | ブラウザ | `contentSets.set_id` | データベースの外 | the set's own id from the content repository manifest; with source and version it forms the cache key id |
+| ブラウザ | `dueReviews.exercise_id` | データベースの外 | id of an exercise inside a lesson of a content set |
+| ブラウザ | `dueReviews.lesson_id` | データベースの外 | id of a lesson inside a content set, referenced by its string id |
+| ブラウザ | `dueReviews.review_run_id` | `reviewRuns`への参照 | names the review run the answer was given in; null outside the review page |
+| ブラウザ | `dueReviews.run_id` | `setRuns`への参照 | with user_id and set_id names the run the answer belonged to; copied, not keyed, so the log outlives the run's learning data |
+| ブラウザ | `dueReviews.set_id` | データベースの外 | id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row |
 | ブラウザ | `elementErrors.exercise_id` | データベースの外 | id of an exercise inside a lesson of a content set |
 | ブラウザ | `elementErrors.lesson_id` | データベースの外 | id of a lesson inside a content set, referenced by its string id |
 | ブラウザ | `elementErrors.run_id` | `setRuns`への参照 | with user_id and set_id names a run in setRuns; the run of a row from before set runs existed is created only when it is first read or written |
 | ブラウザ | `elementErrors.set_id` | データベースの外 | id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row |
 | ブラウザ | `lessonProgress.set_id` | データベースの外 | id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row |
+| ブラウザ | `reviewRuns.set_id` | データベースの外 | id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row |
 | ブラウザ | `setRuns.run_id` | 参照ではない | the run's own number within its user and set (1, 2, ...) |
 | ブラウザ | `setRuns.set_id` | データベースの外 | id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row |
 | ブラウザ | `speechRecordings.exercise_id` | データベースの外 | id of an exercise inside a lesson of a content set |

@@ -263,6 +263,20 @@ export const SYNC_TABLES: SyncTable[] = [
         timestampField: "updated_at",
         appendOnly: false,
     },
+    {
+        // #4255 — review time per run. MUTABLE: the seconds grow per answer.
+        name: "review_runs",
+        dexieTable: "reviewRuns",
+        timestampField: "updated_at",
+        appendOnly: false,
+    },
+    {
+        // #4255 — the due-review log. APPEND-ONLY: one row per due answer.
+        name: "due_reviews",
+        dexieTable: "dueReviews",
+        timestampField: "answered_at",
+        appendOnly: true,
+    },
     // #3854: ``api_key_backups`` (the API-key rollback cache) is a
     // backup SECRET_TABLE and stays off the sync wire: its rows are keys.
 ];
