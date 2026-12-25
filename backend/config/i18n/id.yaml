@@ -4025,6 +4025,8 @@ statistics:
   retention_detail: "{correct} dari {due} jawaban jatuh tempo benar, tanpa petunjuk"
   retention_empty: "Belum ada jawaban untuk ulasan yang jatuh tempo."
   retention_note: "Perkiraan: paling banyak 10 jawaban terakhir per elemen yang dihitung. Ulasan jatuh tempo setelah intervalnya lewat."
+  retention_per_hour: "{n} jawaban yang diingat per jam belajar"
+  retention_note_measured: "Terukur: setiap jawaban untuk ulasan yang jatuh tempo dihitung, juga jawaban setelah kesalahan. Waktu belajar adalah waktu di pelajaran dan ulasan sejak jawaban jatuh tempo pertama."
 
 shortcuts:
   title: "Pintasan keyboard"

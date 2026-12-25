@@ -4338,7 +4338,9 @@
     "retention_title": "Lembrado nas revisões pendentes",
     "retention_detail": "{correct} de {due} respostas pendentes corretas, sem dica",
     "retention_empty": "Ainda não há respostas a uma revisão pendente.",
-    "retention_note": "Aproximação: contam no máximo as últimas 10 respostas por elemento. Uma revisão fica pendente assim que o seu intervalo termina."
+    "retention_note": "Aproximação: contam no máximo as últimas 10 respostas por elemento. Uma revisão fica pendente assim que o seu intervalo termina.",
+    "retention_per_hour": "{n} respostas lembradas por hora de estudo",
+    "retention_note_measured": "Medido: conta cada resposta a uma revisão pendente, também a que vem depois de um erro. O tempo de estudo é o tempo em lições e revisões desde a primeira resposta pendente."
   },
   "shortcuts": {
     "title": "Atalhos de teclado",
