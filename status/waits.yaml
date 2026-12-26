@@ -16,6 +16,19 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
+  adaptive-learner#4291:
+    summary: "CI: backend tests that read frontend files do not run on a pull request that changes only those files"
+    waits: nothing
+    detail: "The first two parts (#4292, #4296) are merged and proven; the selection by the paths a test names is built in #4299, its run time is being measured."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4299
+    checked: 2026-12-26
+  adaptive-learner#4294:
+    summary: "CI: record which files each backend test really opens"
+    waits: issue
+    detail: "Not to be built before #4291 is done, by the owner's decision of 2026-12-26."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4294
+    checked: 2026-12-26
+    blocked_by: [adaptive-learner#4291]
   adaptive-learner#4233:
     summary: "the application layer between the UI and getStorage(), one use case at a time"
     waits: nothing
@@ -36,9 +49,9 @@ issues:
     checked: 2026-12-25
   adaptive-learner#3927:
     summary: "pattern drill: a cloze with worked examples, answered by typing or word tiles"
-    waits: external
-    detail: "The engine's tiles mode is merged (engine#288, 2026-12-26) and not released yet; the app needs the engine release and its re-pin first. The pilot condition stays in the issue."
-    evidence: https://github.com/astrapi69/learn-content-engine/pull/288
+    waits: nothing
+    detail: "The engine's tiles mode is in the app since the re-pin to 0.43.0 (#4284); the app accepts it but shows typed blanks. The word bank is the work left."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4284
     checked: 2026-12-26
   adaptive-learner#3875:
     summary: "ER diagrams need a zoom and pan viewer instead of horizontal scroll"
@@ -48,16 +61,16 @@ issues:
     checked: 2026-12-23
   adaptive-learner#3853:
     summary: "maximum lesson length rule with a justified exception, in the engine"
-    waits: external
-    detail: "The 18-minute rule and its justification field are merged in the engine (engine#289, 2026-12-26) and not released yet; then the re-pin here with make sync-schema."
-    evidence: https://github.com/astrapi69/learn-content-engine/pull/289
+    waits: nothing
+    detail: "The 18-minute rule and its justification field are in the app since the re-pin to 0.43.0 (#4284); how the app shows the justification is left."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4284
     checked: 2026-12-26
   adaptive-learner#3849:
     summary: "daily goal and today plan (umbrella)"
     waits: issue
-    detail: "Closes when its four sub-issues are done; #3850, #3851 and #3852 are merged (the daily plan closed with its missions part in #4096), #3853 waits for the engine release."
+    detail: "Closes when its four sub-issues are done; #3850, #3851 and #3852 are merged (the daily plan closed with its missions part in #4096), #3853 is open."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3849
-    checked: 2026-12-16
+    checked: 2026-12-26
     blocked_by: [adaptive-learner#3853]
   adaptive-learner#3783:
     summary: "the visual suite has no phone"
@@ -116,3 +129,37 @@ issues:
     detail: "Deferred by the owner on 2026-11-26 (P4); the five open questions are answered when the work starts."
     evidence: https://github.com/astrapi69/learn-content-engine/issues/232#issuecomment-7200997753
     checked: 2026-11-27
+  learn-content-engine#298:
+    summary: "dev dependency updates, the vitest major as its own pull request"
+    waits: nothing
+    detail: "Filed on 2026-12-26 after the 0.43.0 release."
+    evidence: https://github.com/astrapi69/learn-content-engine/issues/298
+    checked: 2026-12-26
+
+  adaptive-learner-content-template#118:
+    summary: "schema lock for the content repositories (option A)"
+    waits: decision
+    detail: "The lock would let content use the tiles mode after the next app release, before the app shows its word bank (#3927); whether tiles stays held back until then is the owner's call."
+    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/118
+    checked: 2026-12-26
+
+  adaptive-learner-content#268:
+    summary: "lessons above 18 minutes: check the estimate, then shorten"
+    waits: nothing
+    detail: "Check the estimate first, then shorten; split only once the learners' progress is settled; a justification only after an app release that knows the field."
+    evidence: https://github.com/astrapi69/adaptive-learner-content/issues/268
+    checked: 2026-12-26
+
+  alc-books#65:
+    summary: "lessons above 18 minutes: check the estimate, then shorten"
+    waits: nothing
+    detail: "Check the estimate first, then shorten; split only once the learners' progress is settled; a justification only after an app release that knows the field."
+    evidence: https://github.com/astrapi69/alc-books/issues/65
+    checked: 2026-12-26
+
+  alc-programming#66:
+    summary: "lessons above 18 minutes: check the estimate, then shorten"
+    waits: nothing
+    detail: "Check the estimate first, then shorten; split only once the learners' progress is settled; a justification only after an app release that knows the field."
+    evidence: https://github.com/astrapi69/alc-programming/issues/66
+    checked: 2026-12-26
