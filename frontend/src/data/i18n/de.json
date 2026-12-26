@@ -2970,7 +2970,9 @@
       "bulk_delete_progress_option_nocounts": "Auch meinen Lernfortschritt für diese Lektionen löschen",
       "bulk_action_delete": "Lektionen löschen",
       "bulk_deleted": "{n} Lektionen gelöscht.",
-      "bulk_delete_failed": "Die Lektionen konnten nicht gelöscht werden."
+      "bulk_delete_failed": "Die Lektionen konnten nicht gelöscht werden.",
+      "lesson_load_failed": "Diese Lektion konnte nicht geladen werden.",
+      "list_load_failed": "Die Lektionen dieses Sets konnten nicht geladen werden."
     },
     "lesson_order": {
       "move_up": "Lektion {title} nach oben verschieben",

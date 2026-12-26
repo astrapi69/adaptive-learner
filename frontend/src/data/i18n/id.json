@@ -2970,7 +2970,9 @@
       "bulk_delete_progress_option_nocounts": "Hapus juga progres belajar saya untuk pelajaran ini",
       "bulk_action_delete": "Hapus pelajaran",
       "bulk_deleted": "{n} pelajaran dihapus.",
-      "bulk_delete_failed": "Tidak dapat menghapus pelajaran."
+      "bulk_delete_failed": "Tidak dapat menghapus pelajaran.",
+      "lesson_load_failed": "Tidak dapat memuat pelajaran ini.",
+      "list_load_failed": "Tidak dapat memuat pelajaran dari set ini."
     },
     "lesson_order": {
       "move_up": "Pindahkan pelajaran {title} ke atas",
