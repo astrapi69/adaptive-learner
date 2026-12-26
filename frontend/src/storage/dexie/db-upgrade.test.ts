@@ -17,6 +17,7 @@ import { IDBFactory } from "fake-indexeddb";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
+import ts from "typescript";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { AdaptiveLearnerDB, _resetDbForTests } from "./db";
@@ -271,13 +272,34 @@ describe("Dexie v21 upgrade (badge tiers)", () => {
     db.close();
   });
 
-  it("does not use a dynamic import inside the v21 upgrade (the bug pattern)", () => {
+  it("uses no dynamic import in any upgrade (the bug pattern)", () => {
     const here = dirname(fileURLToPath(import.meta.url));
     const dbSrc = readFileSync(resolve(here, "db.ts"), "utf-8");
-    const upgradeIdx = dbSrc.indexOf("this.version(21)");
-    expect(upgradeIdx).toBeGreaterThan(-1);
-    const upgradeBlock = dbSrc.slice(upgradeIdx, upgradeIdx + 1500);
-    expect(upgradeBlock).not.toMatch(/await\s+import\s*\(/);
+    const file = ts.createSourceFile(
+      "db.ts",
+      dbSrc,
+      ts.ScriptTarget.Latest,
+      true,
+    );
+    let upgrades = 0;
+    const dynamicImports: string[] = [];
+    const visit = (node: ts.Node): void => {
+      if (ts.isCallExpression(node)) {
+        if (node.expression.kind === ts.SyntaxKind.ImportKeyword) {
+          dynamicImports.push(node.getText());
+        }
+        if (
+          ts.isPropertyAccessExpression(node.expression) &&
+          node.expression.name.text === "upgrade"
+        ) {
+          upgrades += 1;
+        }
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(file);
+    expect(upgrades, "upgrades found in db.ts").toBeGreaterThan(0);
+    expect(dynamicImports, `${upgrades} upgrades read`).toEqual([]);
   });
 
   it("badges-data.ts has no db.ts dependency (keeps the cycle broken)", () => {

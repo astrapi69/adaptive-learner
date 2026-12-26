@@ -104,23 +104,11 @@ describe("NavXpBadge", () => {
     expect(content.parentElement).toBe(button);
     expect(content.className).toContain("grid"); // Tailwind grid container
 
-    // Layout PROOF: with the grid the content wrapper applies, the level
-    // span resolves to row 1 and the total span to row 2 — two lines.
-    // (happy-dom resolves grid placement from a stylesheet.)
-    const style = document.createElement("style");
-    style.textContent = `
-      [data-testid="nav-xp-badge-content"] { display: grid; grid-template-columns: auto auto; }
-      [data-testid="nav-xp-badge-level"] { grid-row: 1; grid-column: 2; }
-      [data-testid="nav-xp-badge-total"] { grid-row: 2; grid-column: 2; }
-    `;
-    document.head.appendChild(style);
-    try {
-      expect(getComputedStyle(content).display).toBe("grid");
-      expect(getComputedStyle(level).gridRow).toBe("1");
-      expect(getComputedStyle(total).gridRow).toBe("2");
-    } finally {
-      document.head.removeChild(style);
-    }
+    // The rows themselves: level in row 1, total in row 2, same column.
+    // happy-dom has no Tailwind CSS, so the placement is read from the
+    // classes; the FeatureShot ``nav-badges/dashboard`` shows the result.
+    expect(level).toHaveClass("row-start-1", "col-start-2");
+    expect(total).toHaveClass("row-start-2", "col-start-2");
   });
 
   it("opens a level-detail popover with a dashboard link on click (#730)", async () => {
