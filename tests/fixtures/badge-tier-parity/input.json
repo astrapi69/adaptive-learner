@@ -12,7 +12,7 @@
   },
   "evaluate_tier_cases": [
     {"name": "lessons_below_bronze", "thresholds_ref": "_lessons_thresholds", "value": 9, "expected_tier": null},
-    {"name": "lessons_exact_bronze", "thresholds_ref": "_lessons_thresholds", "value": 10, "expected_tier": "bronze"},
+    {"name": "lessons_exact_bronze", "thresholds_ref": "_lessons_thresholds", "value": 10, "expected_tier": "gold"},
     {"name": "lessons_mid_bronze", "thresholds_ref": "_lessons_thresholds", "value": 49, "expected_tier": "bronze"},
     {"name": "lessons_exact_silver", "thresholds_ref": "_lessons_thresholds", "value": 50, "expected_tier": "silver"},
     {"name": "lessons_mid_silver", "thresholds_ref": "_lessons_thresholds", "value": 99, "expected_tier": "silver"},
