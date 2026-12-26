@@ -14,6 +14,10 @@ from three sources, never by hand:
   table and store belongs to, which table a store stands for, and what every
   ``*_id`` field without a foreign key points to.
 
+The page opens with an area map of each database (#3876): the areas as
+nodes and the relationships between two areas as one counted edge, so a
+reader sees how the areas connect before opening one.
+
 A hand-drawn diagram is wrong after the next migration PR and still looks
 like a measurement. So ``--check`` regenerates in memory and exits 1 when a
 page differs, when a table or store has no area (or two), when a ``*_id``
@@ -36,6 +40,7 @@ from __future__ import annotations
 import argparse
 import subprocess
 import sys
+from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -63,6 +68,7 @@ EXIT_FAIL_CLOSED = 2
 
 DEXIE_DB_REL = "frontend/src/storage/dexie/db.ts"
 DEXIE_ROWS_REL = "frontend/src/storage/dexie/db-rows.ts"
+MAP_AREA = "map"
 
 
 @dataclass(frozen=True)
@@ -151,13 +157,62 @@ def diagrams(lang: str, model: DataModel) -> list[Diagram]:
     ]
 
 
+def _node(area_key: str) -> str:
+    """The Mermaid node id of an area; the prefix keeps keys like ``end`` legal."""
+    return f"area_{area_key}"
+
+
+def _label(title: str) -> str:
+    """An area title as a quoted node label; Mermaid writes a quote as ``#quot;``."""
+    return title.replace('"', "#quot;")
+
+
+def _crossings(model: DataModel, database: Database) -> list[tuple[tuple[str, str], int]]:
+    """``((referencing area, referenced area), count)`` in the mapping's area order."""
+    areas = model.areas_of(database.kind)
+    counts = Counter(
+        (areas[edge.child], areas[edge.parent])
+        for edge in database.edges
+        if areas[edge.child] != areas[edge.parent]
+    )
+    order = {area.key: index for index, area in enumerate(model.mapping.areas)}
+    return sorted(counts.items(), key=lambda item: (order[item[0][0]], order[item[0][1]]))
+
+
+def area_map(lang: str, model: DataModel, database: Database) -> Diagram:
+    """The overview of one database (#3876): its areas and how they connect.
+
+    Each area is a node; each pair of areas with relationships between them is
+    one edge, from the referencing area to the referenced one, labelled with
+    the number of relationships. A relationship inside one area stays in that
+    area's diagram. Unlike the area diagrams the map keeps Mermaid's default
+    ``useMaxWidth``: its eight nodes fit the content column, so it never
+    scrolls sideways.
+    """
+    text = TEXT[lang]
+    titles = {area.key: area.title[lang] for area in model.mapping.areas}
+    pairs = _crossings(model, database)
+    database_name = text[f"{database.kind}_name"]
+    edges = ", ".join(f"{titles[child]} → {titles[parent]} ({n})" for (child, parent), n in pairs)
+    descr = text["acc_map"].format(areas=", ".join(titles.values())) + " "
+    descr += text["acc_relations"].format(edges=edges) if pairs else text["acc_no_relations"]
+    lines = [
+        "flowchart TB",
+        f"    accTitle: {text['acc_map_title'].format(database=database_name)}",
+        f"    accDescr: {descr}",
+    ]
+    lines += [f'    {_node(key)}["{_label(title)}"]' for key, title in titles.items()]
+    lines += [f"    {_node(child)} -->|{n}| {_node(parent)}" for (child, parent), n in pairs]
+    return Diagram(MAP_AREA, database.kind, "\n".join(lines))
+
+
 def _cell(text: str) -> str:
     return " ".join(text.split()).replace("|", "\\|")
 
 
 def _area_section(lang: str, area: Area, blocks: dict[tuple[str, str], Diagram]) -> list[str]:
     text = TEXT[lang]
-    lines = [f"## {area.title[lang]}", "", area.summary[lang], ""]
+    lines = [f"## {area.title[lang]} {{#area-{area.key}}}", "", area.summary[lang], ""]
     for kind in (SERVER, BROWSER):
         lines += [
             f"### {text[f'{kind}_heading']}",
@@ -220,9 +275,20 @@ def _page_head(lang: str, model: DataModel) -> list[str]:
     )
     lines = [f"# {text['title']}", "", text["generated"], "", text["intro"], "", counts, ""]
     lines += [f"## {text['legend_heading']}", "", *[f"- {item}" for item in text["legend"]], ""]
-    lines += [f"## {text['areas_heading']}", "", text["areas_header"], "|---|---|---|"]
+    return [*lines, *_areas_overview(lang, model)]
+
+
+def _areas_overview(lang: str, model: DataModel) -> list[str]:
+    """The area map of each database, then the areas, each linked to its section (#3876)."""
+    text = TEXT[lang]
+    lines = [f"## {text['areas_heading']}", "", text["map_intro"], ""]
+    for database in (model.server, model.browser):
+        code = area_map(lang, model, database).code
+        lines += [f"### {text[f'{database.kind}_heading']}", "", "```mermaid", code, "```", ""]
+    lines += [text["areas_header"], "|---|---|---|"]
     lines += [
-        f"| {a.title[lang]} | {len(a.tables)} | {len(a.stores)} |" for a in model.mapping.areas
+        f"| [{a.title[lang]}](#area-{a.key}) | {len(a.tables)} | {len(a.stores)} |"
+        for a in model.mapping.areas
     ]
     return [*lines, ""]
 

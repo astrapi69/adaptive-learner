@@ -39,7 +39,75 @@ export interface ElementAttempt {
    *  of {@link hint_used}). The recorder stores the boost only when the
    *  attempt is also correct. Omitted = not exam mode (the default). */
   exam?: boolean;
+  /** #4255 — the exercise type the answer was given in (matching,
+   *  cloze, ...). Copied into the due-review log; omitted = unknown. */
+  exercise_type?: string;
+  /** #4255 — where the answer was given. Copied into the due-review log. */
+  context?: AttemptSurface;
+  /** #4255 — the review run the answer belongs to (review page only). */
+  review_run_id?: string;
 }
+
+/** #4255 — the surfaces an answer can come from. */
+export type AttemptSurface =
+  | "lesson"
+  | "review"
+  | "adaptive"
+  | "endless"
+  | "shuffle"
+  | "error_replay"
+  | "correction";
+
+/**
+ * One answer given while its element was due (#4255). Append-only; the
+ * retention figure ("retained" = correct and no hint) is computed from
+ * these rows, never stored. Mirrors the backend ``due_reviews`` table.
+ */
+export interface DueReview {
+  id: string;
+  user_id: string;
+  set_id: string;
+  /** The set's content version at the start of the run, if known. */
+  set_version: string | null;
+  run_id: number;
+  lesson_id: string;
+  exercise_id: string;
+  exercise_type: string | null;
+  element_key: string;
+  direction: string;
+  element_type: string;
+  /** Where the answer was given (lesson, review, adaptive, ...). */
+  context: string | null;
+  review_run_id: string | null;
+  answered_at: string;
+  due_at: string;
+  /** The interval the answer fell due under, hint and exam factor included. */
+  interval_days: number;
+  overdue_days: number;
+  correct: boolean;
+  hint_used: boolean;
+  exam: boolean;
+  prev_hint_used: boolean;
+  prev_exam: boolean;
+  streak_before: number;
+  error_count_before: number;
+  attempt_count_before: number;
+  /** The learner's lesson time at the answer; the first row's value is
+   *  where the measured learning time starts. */
+  lesson_seconds_before: number;
+  app_version: string;
+}
+
+/** The time of one review run (#4255); ``seconds`` grows per answer. */
+export interface ReviewRun {
+  id: string;
+  user_id: string;
+  set_id: string;
+  started_at: string;
+  seconds: number;
+  updated_at: string;
+}
+
 
 /**
  * Server-side element-error payload. Identical shape on both
@@ -201,6 +269,17 @@ export interface IElementErrorsNamespace {
     },
   ): Promise<ElementError[]>;
   recordBulk(userId: string, attempts: readonly ElementAttempt[]): Promise<ElementError[]>;
+  /** #4255 — the due-review log, oldest answer first. Works in both modes. */
+  listDueReviews(userId: string): Promise<DueReview[]>;
+  /** #4255 — every review run with its accumulated seconds. */
+  listReviewRuns(userId: string): Promise<ReviewRun[]>;
+  /** #4255 — add ``seconds`` to a review run, creating it on first use. */
+  addReviewTime(
+    userId: string,
+    reviewRunId: string,
+    setId: string,
+    seconds: number,
+  ): Promise<ReviewRun>;
   /** EXP-051 / #2125 — start a new Durchgang of a set ("Set erneut
    *  durcharbeiten"). Atomically closes the active run and opens the next:
    *  the prior run's rows stay frozen for the Fehlerhistorie, new attempts

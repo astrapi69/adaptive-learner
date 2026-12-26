@@ -31,6 +31,14 @@ logger = logging.getLogger(__name__)
 # ``BACKUP_VERSION`` (storage/backup/backup-tables.ts) must match, pinned
 # by a parity test there. The backend said 1.4.0 and the frontend 1.5.0 for
 # the same EXP-051 change until #3363.
+# 1.12.0 - #4255: due_reviews (the retention log) and review_runs (review
+# time) ride the export. Older backups have neither; the log then starts
+# empty and the statistics page keeps its stage-1 approximation.
+# 1.11.0 - #4145: an optional content_set_refs block. A downloaded set its
+# source still offers is named (source, set id, version) instead of carried,
+# and the restore downloads it again, frontend-side in both modes. This
+# import ignores the block, except that a reset keeps the cached sets it
+# names. An older app skips the block and names it in the restore summary.
 # 1.10.0 - #3952: element_errors gains retired_reason. A backup without it
 # has its retired rows restored as "author", the only cause there was.
 # 1.9.0 - #3412: an optional ai_validation_results block (cached AI
@@ -47,7 +55,7 @@ logger = logging.getLogger(__name__)
 # the export. Older backups lack them and import with the column defaults.
 # 1.5.0 (1.4.0 here) - EXP-051 / #2125: element_errors gains run_id and
 # set_runs rides the export; older backups import with run_id 1.
-BACKUP_VERSION = "1.10.0"
+BACKUP_VERSION = "1.12.0"
 BACKUP_FORMAT = "adaptive-learner-backup"
 
 #: The top-level keys of a backup this build knows (#3827). A newer backup's
@@ -65,6 +73,7 @@ PAYLOAD_SEGMENTS: frozenset[str] = frozenset(
         "storage_mode",
         "data",
         "content_sets",
+        "content_set_refs",
         "local_storage",
         "plugin_settings",
         "ai_validation_results",

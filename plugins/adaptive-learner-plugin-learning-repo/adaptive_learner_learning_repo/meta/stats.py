@@ -111,7 +111,7 @@ def _method_switch_table(ctx: RenderContext, labels: Labels) -> list[str]:
     lines.append("|" + "---|" * 4)
     for switch in sorted(ctx.method_switches, key=lambda s: s.switched_at):
         when = switch.switched_at.strftime("%Y-%m-%d")
-        reason = switch.reason.replace("|", "\\|").replace("\n", " ")
+        reason = switch.reason.replace("\\", "\\\\").replace("|", "\\|").replace("\n", " ")
         lines.append(f"| {switch.from_method} | {switch.to_method} | {reason} | {when} |")
     lines.append("")
     return lines

@@ -38,8 +38,10 @@ from datetime import UTC, datetime
 
 from app.models import ElementError
 from app.repositories.element_errors_repo import ElementErrorsRepository
+from app.repositories.retention_repo import RetentionRepository
 from app.repositories.set_runs_repo import SetRunsRepository
 from app.schemas import ElementAttemptIn
+from app.services import retention as retention_service
 from app.services import set_runs as set_runs_service
 from app.services.srs_schedule import SRS_SCHEDULE
 
@@ -104,6 +106,7 @@ def record_attempt(
     attempt: ElementAttemptIn,
     *,
     run_id: int = 1,
+    retention_repo: RetentionRepository | None = None,
 ) -> ElementError:
     """Upsert one attempt; apply the transition matrix.
 
@@ -116,6 +119,10 @@ def record_attempt(
     a row of the SAME run, so a second run never overwrites the first.
     The route resolves the active run per set; direct callers default to
     the first run.
+
+    With ``retention_repo`` (the route path), an answer given once the
+    element was due is appended to the due-review log (#4255) from the
+    row's state BEFORE this answer is applied.
     """
     now = _utcnow()
     row = _find_row(repo, user_id, attempt, run_id)
@@ -159,6 +166,9 @@ def record_attempt(
         repo.add(row)
         repo.flush()
         return row
+
+    if retention_repo is not None:
+        retention_service.log_if_due(retention_repo, row, attempt, now)
 
     # Existing row — apply the transition matrix.
     row.element_type = attempt.element_type or row.element_type
@@ -211,6 +221,7 @@ def record_attempts(
     attempts: list[ElementAttemptIn],
     *,
     set_runs_repo: SetRunsRepository | None = None,
+    retention_repo: RetentionRepository | None = None,
 ) -> list[ElementError]:
     """Bulk upsert; preserves input order in the return list.
 
@@ -224,6 +235,9 @@ def record_attempts(
     materialising the implicit run 1 on first write. The active run is
     resolved once per set (cached) so a bulk of same-set attempts costs
     one lookup. Without it, attempts default to run 1.
+
+    ``retention_repo`` is passed through to :func:`record_attempt` so due
+    answers enter the retention log (#4255) in the same transaction.
     """
     if not attempts:
         return []
@@ -237,7 +251,9 @@ def record_attempts(
                 run_by_set[attempt.set_id] = run_id
         else:
             run_id = 1
-        rows.append(record_attempt(repo, user_id, attempt, run_id=run_id))
+        rows.append(
+            record_attempt(repo, user_id, attempt, run_id=run_id, retention_repo=retention_repo)
+        )
     return rows
 
 

@@ -1913,6 +1913,13 @@ const FEATURES: FeatureShot[] = [
         setup: gotoDataSubNav,
         pinTo: "settings-cluster-data-backup",
     },
+    // --- Backup: the option "Include downloaded content" (#4145) ---------
+    {
+        path: "backup-export/include-content",
+        setup: gotoDataSubNav,
+        pinTo: "backup-include-content",
+        pinBelowStuck: "settings-subnav",
+    },
     // --- Restore: merge or reset, and the reset's confirmation (#3787) ---
     {
         path: "backup-restore/mode-choice",

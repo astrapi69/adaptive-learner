@@ -2,8 +2,8 @@
 
 The maintainer's decision of 2026-12-10, family rule AG-093: a pull request
 into develop runs the required checks and the security scans. The heavy
-suites (the Dexie smoke, the backup round trip, the Docker image build and
-the launcher builds) run every night, on release branches, by dispatch or
+suites (the Dexie smoke, the backup round trip, the Docker image build, the
+launcher builds and the help site in a browser, #3875) run every night, on release branches, by dispatch or
 on the push to main, never on a pull request and never on the develop push.
 A change that touches what one of them measures gets a dispatched run on its
 branch before the merge.
@@ -27,6 +27,7 @@ HEAVY = [
     "launcher-linux.yml",
     "launcher-macos.yml",
     "launcher-windows.yml",
+    "help-site-browser.yml",
 ]
 
 

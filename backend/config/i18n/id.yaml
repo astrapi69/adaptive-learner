@@ -1220,6 +1220,18 @@ backup:
   reset_shared_sets_note: "Set dibagikan oleh semua profil di perangkat ini. Penyetelan ulang mengubahnya untuk setiap profil."
   reset_foreign_unavailable: "Cadangan ini milik profil belajar lain. Penyetelan ulang akan mengganti semua isi profil aktif dengan data profil lain itu, sehingga cadangan ini hanya dapat digabungkan."
   reset_failed: "Penyetelan ulang tidak diterapkan. Tidak ada yang diubah."
+  include_content: "Sertakan konten yang diunduh"
+  include_content_hint: "Jika nonaktif, set yang Anda unduh masuk ke cadangan sebagai referensi dan diunduh lagi saat cadangan dipulihkan, sehingga berkasnya tetap kecil. Set Anda sendiri, set yang tidak lagi ditawarkan oleh sumbernya, dan set yang sumbernya tidak merespons selalu masuk secara lengkap."
+  restore_content_downloading: "Mengunduh {count} set dari cadangan…"
+  restore_content_downloading_one: "Mengunduh \"{title}\" dari cadangan…"
+  restore_content_downloaded: "{count} set dari cadangan telah diunduh."
+  restore_content_downloaded_one: "\"{title}\" dari cadangan telah diunduh."
+  restore_content_failed: "{count} set dari cadangan tidak dapat diunduh: {titles}. Unduh set tersebut saat Anda online."
+  restore_content_failed_one: "\"{title}\" dari cadangan tidak dapat diunduh. Unduh set ini saat Anda online."
+  restore_content_held: "{count} set dari cadangan tidak diunduh karena versi saat ini mengubah latihan yang sudah Anda kerjakan: {titles}. Unduh set tersebut di Konten saya untuk memutuskan apa yang terjadi pada kemajuan Anda."
+  restore_content_held_one: "\"{title}\" dari cadangan tidak diunduh karena versi saat ini mengubah latihan yang sudah Anda kerjakan. Unduh set ini di Konten saya untuk memutuskan apa yang terjadi pada kemajuan Anda."
+  restore_content_unconnected: "{count} set dari cadangan tidak dapat diunduh karena sumbernya tidak terhubung di perangkat ini: {titles}. Hubungkan sumber tersebut di Pengaturan, Repositori konten."
+  restore_content_unconnected_one: "\"{title}\" dari cadangan tidak dapat diunduh karena sumbernya {source} tidak terhubung di perangkat ini. Hubungkan sumber tersebut di Pengaturan, Repositori konten."
   auto_compare_as_a: Bandingkan sebagai A
   auto_compare_as_b: Bandingkan sebagai B
   compare_auto_label: Pencadangan otomatis {{date}}
@@ -2536,6 +2548,9 @@ content:
     carried_over: 'Kemajuan dipertahankan.'
     carry_over_failed: 'Pembaruan diterapkan, tetapi kemajuan tidak dapat dipertahankan.'
     retired_archived: '{count} latihan telah dipensiunkan oleh penulis; kemajuan terkait diarsipkan.'
+  retired_sets:
+    notice: '{count} set Anda tidak lagi ditawarkan oleh sumbernya. Set tersebut tetap ada di konten Anda, dan Anda dapat terus belajar dengannya.'
+    notice_one: '"{title}" tidak lagi ditawarkan oleh sumbernya. Set ini tetap ada di konten Anda, dan Anda dapat terus belajar dengannya.'
   recovery:
     title: 'Pulihkan progres ulasan untuk pelajaran yang diperbaiki'
     message: 'Kami memperbaiki beberapa pelajaran bahasa Jepang, Korea, dan Tionghoa (A1). Kartu ulasan yang sudah Anda buat untuk item yang berubah tidak lagi cocok sehingga tidak dijadwalkan. Anda dapat menautkannya kembali ke pelajaran yang diperbaiki atau memulai ulang satu set. Hanya set ini yang terpengaruh; set Anda yang lain tetap utuh.'
@@ -2656,6 +2671,33 @@ content:
     copy: "Impor sebagai salinan"
     copy_suffix: "salinan"
     skipped: "{n} pelajaran dilewati karena gagal validasi."
+  import_table:
+    button: "Impor tabel"
+    modal_title: "Impor sebuah tabel"
+    paste_label: "Tempel tabel"
+    paste_hint: "Salin sel dari Excel, LibreOffice, atau Google Sheets, satu kartu per baris."
+    file_label: "Atau pilih file CSV atau TSV"
+    file_failed: "File tidak dapat dibaca."
+    mapping: "Apa isi kolom-kolomnya?"
+    has_header: "Baris pertama berisi nama kolom"
+    column: "Kolom {n}"
+    role_front: "Depan (yang dipelajari)"
+    role_back: "Belakang (bahasamu)"
+    role_example: "Kalimat contoh"
+    role_image: "Gambar (nama file)"
+    role_notes: "Catatan"
+    role_ignore: "Abaikan"
+    unmapped: "Tetapkan satu kolom untuk sisi depan dan satu untuk sisi belakang."
+    summary: "Kartu: {cards} · Pelajaran: {lessons}"
+    too_few: "Sebuah pelajaran membutuhkan minimal 4 kartu."
+    skipped: "Baris yang dilewati: {n}. Sisi depan atau belakang kosong, atau ada teks yang terlalu panjang."
+    merged: "Baris dengan sisi depan berulang: {n}. Setiap sisi depan menjadi satu kartu yang menerima semua terjemahannya."
+    missing_images: "Gambar tanpa file: {n}. Pilih file di bawah, atau kartu ini tetap tanpa gambar."
+    images_label: "Pilih file gambar yang disebut dalam tabel"
+    images_hint: "Gambar menjadi bagian dari pelajaran. Alamat web tidak dimuat."
+    images_unreadable: "Gambar ini tidak dapat dibaca: {names}"
+    imported: "Tabel diimpor. Pelajarannya ada di Pelajaran Saya."
+    failed: "Tabel tidak dapat diimpor."
   combine:
     title: "Gabungkan ke dalam satu set"
     start: "Gabungkan ke dalam satu set"
@@ -2678,6 +2720,8 @@ content:
     failed: "Tidak dapat menggabungkan pelajaran."
   my_lessons:
     export_set: "Ekspor sebagai set"
+    send: "Kirim"
+    send_unavailable: "Browser ini tidak memiliki menu berbagi untuk file. Gunakan Ekspor sebagai gantinya."
     share: "Bagikan ke Komunitas"
     exported: "Pelajaran diekspor."
     title: "Pelajaran Saya"
@@ -3977,6 +4021,12 @@ statistics:
   pairs_title: "Kemajuan menurut pasangan bahasa"
   pairs_empty: "Unduh sebuah set pelajaran untuk mulai melacak kemajuan."
   pair_level_aria: "{level}: {percent}% selesai"
+  retention_title: "Diingat pada ulasan yang jatuh tempo"
+  retention_detail: "{correct} dari {due} jawaban jatuh tempo benar, tanpa petunjuk"
+  retention_empty: "Belum ada jawaban untuk ulasan yang jatuh tempo."
+  retention_note: "Perkiraan: paling banyak 10 jawaban terakhir per elemen yang dihitung. Ulasan jatuh tempo setelah intervalnya lewat."
+  retention_per_hour: "{n} jawaban yang diingat per jam belajar"
+  retention_note_measured: "Terukur: setiap jawaban untuk ulasan yang jatuh tempo dihitung, juga jawaban setelah kesalahan. Waktu belajar adalah waktu di pelajaran dan ulasan sejak jawaban jatuh tempo pertama."
 
 shortcuts:
   title: "Pintasan keyboard"

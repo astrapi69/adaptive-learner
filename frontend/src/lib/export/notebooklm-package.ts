@@ -39,19 +39,13 @@ import type {
     ImportedConversation,
     VocabularyEntry,
 } from "../../types/domain";
+import {escapeMarkdownPipes} from "../utils/markdown-escape";
 
 export interface NotebookLMPackageResult {
     blob: Blob;
     filename: string;
     /** How many files landed in the ZIP. */
     fileCount: number;
-}
-
-function escMd(s: string): string {
-    // Escape Markdown control chars that would break NotebookLM's
-    // parser. Conservative — we leave headers + lists alone since
-    // those are intentional structure.
-    return s.replace(/\|/g, "\\|");
 }
 
 function bullet(s: string): string {
@@ -147,9 +141,9 @@ function buildVocabulary(entries: VocabularyEntry[]): string {
     lines.push("| Word | Translation | Example |");
     lines.push("|------|-------------|---------|");
     for (const e of entries) {
-        const word = escMd(e.word);
-        const tr = escMd(e.translation);
-        const ex = escMd(e.example ?? "");
+        const word = escapeMarkdownPipes(e.word);
+        const tr = escapeMarkdownPipes(e.translation);
+        const ex = escapeMarkdownPipes(e.example ?? "");
         lines.push(`| ${word} | ${tr} | ${ex} |`);
     }
     lines.push("");
@@ -190,7 +184,7 @@ function buildErrors(notes: string[]): string {
     );
     lines.push("");
     for (const n of notes) {
-        lines.push(bullet(escMd(n)));
+        lines.push(bullet(escapeMarkdownPipes(n)));
     }
     lines.push("");
     return lines.join("\n");

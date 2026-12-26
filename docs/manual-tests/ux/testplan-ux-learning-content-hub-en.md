@@ -1,7 +1,7 @@
 # Testplan: Learning — Content Hub, Discover, Dashboard, Diagnosis & Support — PRIO 4
 
 - **PRIO**: 4
-- **Issues**: #2793, #2796, #2792, #3171, #2807, #3031, #3124, #3575, #2811, #2813, #2789, #3804, #2320-#2324, #2329-#2331, #2333, #2336, #2337, #2359, #2123, #3020, #3023, #3076, #3792, #2128, #2188, #2161, #2160, #3451, #3403, #1709, #1719, #1731, #2064, #2065, #1651, #1652, #2558, #3075, #3361, #3365, #1921, #1635, #1649, #1727, #2037, #1808, #1824, #2782, #3060
+- **Issues**: #2793, #2796, #2792, #3171, #2807, #3031, #3124, #3575, #2811, #2813, #2789, #3804, #2320-#2324, #2329-#2331, #2333, #2336, #2337, #2359, #2123, #3020, #3023, #3076, #3792, #2128, #2188, #2161, #2160, #3451, #3403, #1709, #1719, #1731, #2064, #2065, #1651, #1652, #2558, #3075, #3361, #3365, #1921, #1635, #1649, #1727, #2037, #1808, #1824, #2782, #3060, #4148
 - **Status**: open
 - **Last verified**: –
 
@@ -204,6 +204,13 @@
 | TC-0914 | "Share as repository" (#3222): a set whose lesson breaks an engine rule the app has no dedicated wording for (e.g. a multiple-choice exercise with TWO options marked correct) lists the finding with the rule id (E-MC-ONE-CORRECT), the JSON path and the engine's message; a lint (e.g. an unused card, W-CARD-UNUSED) appears yellow and does not block the share | | | |
 | TC-0578 | "Share as repository" (#2376): when lesson filenames do not sort into the source order (kapitel-1..kapitel-10), the success screen reports the NN-prefix renaming; the exported repo lists the lessons in source order | | | |
 | TC-0929 | **"Share as repository" yields a loadable repo (#3403):** after the export, the GitHub repo holds a `manifest.yaml` with a `sets` list (an entry with `path: sets/<set-id>`), a `manifest.yaml` of its own under `sets/<set-id>/` with `metadata.lessons`, and the lessons in `sets/<set-id>/lessons/`. Add this repo under Settings > Data > Sources: the set appears in the content browser, downloads, and every lesson opens | | | |
+| TC-1057 | **Send an own set (#4249):** on a phone (Android Chrome or iOS Safari), under Content, press "Send" on an own set - the system share sheet opens with the file `<title>-set.zip`; send it to mail, a messenger or Files, the file arrives and imports on a second device under Content > Import; cancel the share sheet: no download, no message | | | |
+| TC-1058 | Send an own set in a browser that cannot share files (#4249, e.g. Firefox on the desktop): "Send" is visible but greyed out; its hover hint says this browser has no share menu for files and "Export" is the way | | | |
+| TC-1059 | Progress > Statistics (#4255): without a due review the card "Remembered at due reviews" says "No answer to a due review yet."; play a lesson and answer the same elements again after 3 days at the earliest (elements answered wrong: after 1 day): a percentage and "X of Y due answers correct, without a hint" appear; an answer with a hint counts as due but not as remembered; playing the same lesson again right away does not change the figure | | | |
+| TC-1060 | Progress > Statistics, measured (#4255): answer a review only once it is due (in Review or in a lesson); then the card "Remembered at due reviews" shows the figure from the log, below it "N remembered answers per hour of learning", and the note starts with "Measured:"; every due answer counts, also the re-review after a mistake; before the first due answer the approximation and its note stay | | | |
+| TC-1061 | Review time (#4255): play a round with several questions under Review, then open Progress > Statistics - the rate per hour of learning includes the time of that round (a longer round lowers it for the same number of remembered answers); export the data, delete everything, import it again: figure and rate are unchanged (both storage modes) | | | |
+| TC-1062 | **Import a table (#4251):** Content > Import > "Import table", paste cells from Excel, LibreOffice or Google Sheets (header front, back, example sentence, image, notes in any order, at least 4 rows) - the columns are assigned correctly, the number of cards and lessons stands below; choose the files named in the image column: the "Images without a file" note disappears; set title and languages, "Import": the set is under My Lessons, plays, and has fill-in-the-blank and picture exercises | | | |
+| TC-1063 | Import a table, file and limits (#4251): choose a CSV saved from Excel on Windows - special characters are right, the file name becomes the title; a row without a back: "Rows left out" counts it; two rows with the same front: one card, both translations are accepted when typed; 3 rows: note about at least 4 cards, "Import" disabled; 25 rows: three lessons in table order; import the same table again: a second set, the first one stays | | | |
 
 ### TS-0080 Discover Stage 1: Facets, Brands, Empty State (EXP-048, #2320-#2324)
 
@@ -411,6 +418,23 @@
 | TC-0663 | After the update: the retired elements no longer appear in the review queue and no longer count into the "N due" number. | | | |
 | TC-0664 | Trigger the update again: no second toast, no double archival (idempotent; the count would be 0, so no notice). | | | |
 | TC-0665 | Language check: the notice appears in the app language (spot-check de/ja/ko). | | | |
+
+### TS-0146 A Set Its Source No Longer Offers (#4148)
+
+> Location: Content page, a downloaded set with learner progress that its
+> source removed from its manifest (for example an own test repo whose
+> `manifest.yaml` dropped a set). Check in BOTH storage modes. Background: the
+> owner's decision of 2026-12-23 - the set stays playable where it is, nothing
+> is archived, the learner is told once. Only a source that answered counts.
+
+| TC | Step | Expected Result | OK | BUG |
+|----|------|-----------------|----|-----|
+| TC-1044 | Open the Content page while the source is reachable: ONE notice toast names the set by title (“"…" is no longer offered by its source. …”); with several sets it gives the count. | | | |
+| TC-1045 | The set is still in the list, opens and plays; its learner progress and review cards are unchanged. | | | |
+| TC-1046 | Reload the page and press Refresh: no second notice. | | | |
+| TC-1047 | Offline or with the source unreachable (network off): no notice, the set stays in the list unchanged. | | | |
+| TC-1048 | Export a backup, clear the data, import the backup: the set is back, with its lessons and progress; the notice does not come again. | | | |
+| TC-1049 | Language check: the notice appears in the app language (spot-check de/ja/el). | | | |
 
 ### TS-0091 Restore: Repetition Progress After ja/ko/zh Correction (#2161)
 

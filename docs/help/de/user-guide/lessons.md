@@ -25,6 +25,14 @@ wird lokal zwischengespeichert (im Dateisystem bei Backend-
 Betrieb, in IndexedDB im reinen Browser-Modus), sodass du
 nach dem ersten Download offline lernen kannst.
 
+Bietet eine Quelle einen Satz, den du heruntergeladen hast, nicht
+mehr an, bleibt er mit deinem Fortschritt in deinen Inhalten, und du
+kannst weiter damit lernen; die App weist dich einmal darauf hin. Es
+zählt nur eine Quelle, die geantwortet hat: Solange eine Quelle
+offline oder nicht erreichbar ist, ändert sich nichts. Eine
+Datensicherung enthält einen solchen Satz vollständig, weil er sich
+nicht mehr herunterladen lässt.
+
 Die gebündelte Bibliothek wächst über mehrere Content-Sprachen
 und Domänen; den aktuellen Bestand zeigt der Set-Browser.
 Jedes Release bringt neue Sets hinzu - siehe

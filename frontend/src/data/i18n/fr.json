@@ -1297,6 +1297,18 @@
     "reset_shared_sets_note": "Tous les profils de cet appareil partagent les sets. La réinitialisation les modifie pour chaque profil.",
     "reset_foreign_unavailable": "Cette sauvegarde appartient à un autre profil d'apprentissage. Une réinitialisation remplacerait tout le profil actif par les données de l'autre ; elle ne peut donc être que fusionnée.",
     "reset_failed": "La réinitialisation n'a pas été appliquée. Rien n'a été modifié.",
+    "include_content": "Inclure le contenu téléchargé",
+    "include_content_hint": "Si c'est désactivé, les sets que tu as téléchargés entrent dans la sauvegarde comme référence et sont téléchargés à nouveau lors de la restauration, ainsi le fichier reste petit. Tes propres sets, les sets que leur source ne propose plus et les sets dont la source ne répond pas y entrent toujours en entier.",
+    "restore_content_downloading": "Téléchargement de {count} sets de la sauvegarde…",
+    "restore_content_downloading_one": "Téléchargement de « {title} » de la sauvegarde…",
+    "restore_content_downloaded": "{count} sets de la sauvegarde sont téléchargés.",
+    "restore_content_downloaded_one": "« {title} » de la sauvegarde est téléchargé.",
+    "restore_content_failed": "{count} sets de la sauvegarde n'ont pas pu être téléchargés : {titles}. Télécharge-les quand tu es en ligne.",
+    "restore_content_failed_one": "« {title} » de la sauvegarde n'a pas pu être téléchargé. Télécharge-le quand tu es en ligne.",
+    "restore_content_held": "{count} sets de la sauvegarde n'ont pas été téléchargés, car leur version actuelle modifie des exercices dans lesquels tu as de la progression : {titles}. Télécharge-les dans Mon contenu pour décider de ce qu'il advient de cette progression.",
+    "restore_content_held_one": "« {title} » de la sauvegarde n'a pas été téléchargé, car sa version actuelle modifie des exercices dans lesquels tu as de la progression. Télécharge-le dans Mon contenu pour décider de ce qu'il advient de cette progression.",
+    "restore_content_unconnected": "{count} sets de la sauvegarde n'ont pas pu être téléchargés, car leurs sources ne sont pas connectées sur cet appareil : {titles}. Connecte les sources dans Paramètres, Dépôts de contenu.",
+    "restore_content_unconnected_one": "« {title} » de la sauvegarde n'a pas pu être téléchargé, car sa source {source} n'est pas connectée sur cet appareil. Connecte-la dans Paramètres, Dépôts de contenu.",
     "auto_compare_as_a": "Comparer comme A",
     "auto_compare_as_b": "Comparer comme B",
     "compare_auto_label": "Sauvegarde automatique {{date}}",
@@ -2722,6 +2734,10 @@
       "carry_over_failed": "La mise à jour a été appliquée, mais la progression n'a pas pu être conservée.",
       "retired_archived": "{count} exercices ont été retirés par l'auteur ; la progression associée est archivée."
     },
+    "retired_sets": {
+      "notice": "{count} de tes sets ne sont plus proposés par leur source. Ils restent dans ton contenu et tu peux continuer à apprendre avec eux.",
+      "notice_one": "\"{title}\" n'est plus proposé par sa source. Il reste dans ton contenu et tu peux continuer à apprendre avec lui."
+    },
     "recovery": {
       "title": "Restaurer la progression de révision des leçons corrigées",
       "message": "Nous avons corrigé certaines leçons de japonais, de coréen et de chinois (A1). Les cartes de révision que vous aviez créées pour les éléments modifiés ne correspondent plus et ne sont donc plus programmées. Vous pouvez les relier aux leçons corrigées ou recommencer un ensemble. Seuls ces ensembles sont concernés ; vos autres ensembles restent intacts.",
@@ -2858,6 +2874,34 @@
       "copy_suffix": "copie",
       "skipped": "{n} leçon(s) ignorée(s) car la validation a échoué."
     },
+    "import_table": {
+      "button": "Importer un tableau",
+      "modal_title": "Importer un tableau",
+      "paste_label": "Colle le tableau",
+      "paste_hint": "Copie les cellules depuis Excel, LibreOffice ou Google Sheets, une carte par ligne.",
+      "file_label": "Ou choisis un fichier CSV ou TSV",
+      "file_failed": "Impossible de lire le fichier.",
+      "mapping": "Que contiennent les colonnes ?",
+      "has_header": "La première ligne contient les noms des colonnes",
+      "column": "Colonne {n}",
+      "role_front": "Recto (appris)",
+      "role_back": "Verso (ta langue)",
+      "role_example": "Phrase d'exemple",
+      "role_image": "Image (nom de fichier)",
+      "role_notes": "Notes",
+      "role_ignore": "Ignorer",
+      "unmapped": "Attribue une colonne au recto et une au verso.",
+      "summary": "Cartes : {cards} · Leçons : {lessons}",
+      "too_few": "Une leçon a besoin d'au moins 4 cartes.",
+      "skipped": "Lignes ignorées : {n}. Le recto ou le verso manque, ou un texte est trop long.",
+      "merged": "Lignes avec un recto répété : {n}. Chaque recto devient une carte qui accepte toutes ses traductions.",
+      "missing_images": "Images sans fichier : {n}. Choisis les fichiers ci-dessous, sinon ces cartes restent sans image.",
+      "images_label": "Choisis les fichiers image nommés dans le tableau",
+      "images_hint": "Les images font partie des leçons. Les adresses web ne sont pas chargées.",
+      "images_unreadable": "Ces images n'ont pas pu être lues : {names}",
+      "imported": "Tableau importé. Les leçons se trouvent dans Mes leçons.",
+      "failed": "Impossible d'importer le tableau."
+    },
     "combine": {
       "title": "Regrouper dans un ensemble",
       "start": "Regrouper dans un ensemble",
@@ -2881,6 +2925,8 @@
     },
     "my_lessons": {
       "export_set": "Exporter comme ensemble",
+      "send": "Envoyer",
+      "send_unavailable": "Ce navigateur ne propose pas de menu de partage pour les fichiers. Utilise plutôt Exporter.",
       "share": "Partager avec la communauté",
       "exported": "Leçon exportée.",
       "title": "Mes leçons",
@@ -4288,7 +4334,13 @@
     "activity_empty": "Aucune activité pour l'instant.",
     "pairs_title": "Progression par paire de langues",
     "pairs_empty": "Télécharge un ensemble de leçons pour suivre la progression.",
-    "pair_level_aria": "{level} : {percent}% terminé"
+    "pair_level_aria": "{level} : {percent}% terminé",
+    "retention_title": "Retenu aux révisions à faire",
+    "retention_detail": "{correct} réponses justes sur {due} révisions à faire, sans indice",
+    "retention_empty": "Pas encore de réponse à une révision à faire.",
+    "retention_note": "Approximation : au plus les 10 dernières réponses par élément comptent. Une révision est à faire dès que son intervalle est écoulé.",
+    "retention_per_hour": "{n} réponses retenues par heure d'apprentissage",
+    "retention_note_measured": "Mesuré : chaque réponse à une révision due compte, aussi celle qui suit une erreur. Le temps d'apprentissage est le temps passé en leçons et en révisions depuis la première réponse due."
   },
   "shortcuts": {
     "title": "Raccourcis clavier",

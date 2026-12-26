@@ -34,6 +34,8 @@ Full documentation (German default at `/docs/`, English at
   — architecture, plugins, contributing
 - [API Reference](https://astrapi69.github.io/adaptive-learner/docs/en/api/overview/)
   — all endpoints and models
+- [Project goals](docs/reference/GOALS.md): the purpose, the
+  limits that are not negotiable, and the means
 - [Configuration](docs/configuration.md) — three-layer config
   chain (env > `secrets.yaml` > DB)
 - [App Flow](docs/reference/APP-FLOW.md): every screen, how it is

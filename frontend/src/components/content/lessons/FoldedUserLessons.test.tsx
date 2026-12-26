@@ -60,6 +60,7 @@ function renderFolded(extra: Partial<React.ComponentProps<typeof FoldedUserLesso
             onEdit={onEdit}
             onExportJson={vi.fn()}
             onExportSet={vi.fn()}
+            onSendSet={vi.fn()}
             onShare={vi.fn()}
             onDelete={vi.fn()}
             {...extra}
@@ -78,6 +79,7 @@ describe("FoldedUserLessons", () => {
                 onEdit={vi.fn()}
                 onExportJson={vi.fn()}
                 onExportSet={vi.fn()}
+                onSendSet={vi.fn()}
                 onShare={vi.fn()}
                 onDelete={vi.fn()}
             />, { wrapper: DexieFeatureWrapper });

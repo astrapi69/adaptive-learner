@@ -46,6 +46,8 @@ import {retireUnservableRows} from "../../../lib/review/retire-unservable";
 import {loadReviewQueue} from "../../../lib/review/review-queue";
 import {notifyReviewsChanged} from "../../../lib/review/reviewsChanged";
 import {clearHintUsage, stampHintUsage} from "../../../lib/hints/hint-usage";
+import {stampSurface} from "../../../lib/srs/surface-attempt";
+import {createReviewClock, type ReviewClock} from "../../../lib/review/review-clock";
 import {getStorage} from "../../../storage";
 import type {
     ContentLesson,
@@ -124,6 +126,22 @@ export interface UseReviewLessonResult {
     reload: () => void;
 }
 
+/** #4255 — add the time since the last answer to the review run. A failed
+ *  write hands its seconds back, so the next answer carries them. */
+async function recordReviewTime(
+    userId: string,
+    reviewRunId: string,
+    setId: string,
+    clock: ReviewClock,
+): Promise<void> {
+    const seconds = clock.consume();
+    try {
+        await getStorage().elementErrors.addReviewTime(userId, reviewRunId, setId, seconds);
+    } catch {
+        clock.giveBack(seconds);
+    }
+}
+
 /** Element keys a completed step counts as played: the recorded attempts
  *  plus every queue element the step covers (#3170). */
 function playedKeysOf(
@@ -157,8 +175,19 @@ export function useReviewLesson(
     const playedRef = useRef<Set<string>>(new Set());
     const [played, setPlayed] = useState<ReadonlySet<string>>(() => new Set());
     const tallyRef = useRef<Map<string, boolean>>(new Map());
+    // #4255 — one review run per round: its id goes onto every due answer
+    // of the round, and its clock adds the round's time to review_runs, so
+    // a learning minute counts review time like lesson time.
+    const reviewRunIdRef = useRef<string>(crypto.randomUUID());
+    const clockRef = useRef<ReviewClock>(createReviewClock(() => performance.now()));
 
     const userId = useMemo(() => readLearnerState().userId, []);
+
+    // #4255 — loading the round is not review time; the clock starts when
+    // the first question is on screen.
+    useEffect(() => {
+        if (status === "ready") clockRef.current.restart();
+    }, [status]);
 
     // #2703 — ``title``/``description`` are DISPLAY-ONLY strings (they end
     // up on ``lesson.title``/``.description``, never in a fetch parameter).
@@ -309,6 +338,9 @@ export function useReviewLesson(
         setCurrentStepIndex(0);
         // #3170 — the tally is per round; the played set is per session.
         tallyRef.current = new Map();
+        // #4255 — a further round is a new review run.
+        reviewRunIdRef.current = crypto.randomUUID();
+        clockRef.current = createReviewClock(() => performance.now());
         setSessionScoreCorrect(0);
         setSessionScoreTotal(0);
         setLesson(null);
@@ -358,11 +390,13 @@ export function useReviewLesson(
             for (const ok of tallyRef.current.values()) if (ok) correct += 1;
             setSessionScoreCorrect(correct);
             setSessionScoreTotal(tallyRef.current.size);
+            const reviewRunId = reviewRunIdRef.current;
             try {
                 await getStorage().elementErrors.recordBulk(
                     userId,
-                    stampHintUsage(attempts),
+                    stampSurface(stampHintUsage(attempts), "review", reviewRunId),
                 );
+                await recordReviewTime(userId, reviewRunId, setId, clockRef.current);
                 // #629 BUG 3c — the element's suggested-review time just
                 // moved; tell the header badge to recompute the due count
                 // live instead of staying stale until a route change.
@@ -374,7 +408,7 @@ export function useReviewLesson(
                 // primary feedback.
             }
         },
-        [userId],
+        [userId, setId],
     );
 
     return {

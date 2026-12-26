@@ -8,7 +8,7 @@
 
 import {describe, expect, it} from "vitest";
 
-import {SUPPORTED_EXT_EXERCISE_TYPES} from "../../components/exercises";
+import {SUPPORTED_EXT_EXERCISE_TYPES} from "../exercises/supported-types";
 import {isPlayableExerciseStep} from "./lesson-step-state";
 import type {ContentLessonStep} from "../../storage/types";
 

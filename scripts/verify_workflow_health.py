@@ -247,29 +247,55 @@ def list_active_workflows(repo: str) -> list[dict]:
     ]
 
 
-def latest_counted_run(repo: str, workflow: dict, cutoff: datetime) -> WorkflowVerdict:
-    """Newest completed schedule/push run inside the window, if any."""
+def newest_run_of_event(repo: str, workflow: dict, event: str) -> dict | None:
+    """The newest completed run of one workflow for one event, or ``None``.
+
+    Asks the API with ``event=<event>`` instead of reading the newest runs of
+    any event and filtering here: a gate that also runs on every pull request
+    filled a whole page with pull_request runs, and its nightly run was never
+    seen (#4240). A returned run of another event means the filter was not
+    applied; that raises instead of being counted.
+    """
     runs_payload = gh_api(
         f"repos/{repo}/actions/workflows/{workflow['id']}/runs"
-        "?status=completed&per_page=30"
+        f"?event={event}&status=completed&per_page=1"
     )
     if not isinstance(runs_payload, dict) or "workflow_runs" not in runs_payload:
         raise RuntimeError(f"unexpected runs payload for {workflow['path']}")
-    for run in runs_payload["workflow_runs"]:
-        if run.get("event") not in COUNTED_EVENTS:
+    runs = runs_payload["workflow_runs"]
+    if not runs:
+        return None
+    run = runs[0]
+    if run.get("event") != event:
+        raise RuntimeError(
+            f"asked for {event} runs of {workflow['path']}, got a {run.get('event')} run"
+        )
+    return run
+
+
+def latest_counted_run(repo: str, workflow: dict, cutoff: datetime) -> WorkflowVerdict:
+    """Newest completed schedule/push run inside the window, if any."""
+    newest: dict | None = None
+    newest_created: datetime | None = None
+    for event in sorted(COUNTED_EVENTS):
+        run = newest_run_of_event(repo, workflow, event)
+        if run is None:
             continue
         created = datetime.fromisoformat(run["created_at"].replace("Z", "+00:00"))
         if created < cutoff:
-            break
+            continue
+        if newest_created is None or created > newest_created:
+            newest, newest_created = run, created
+    if newest is not None:
         return WorkflowVerdict(
             name=workflow["name"],
             path=workflow["path"],
-            conclusion=run.get("conclusion") or "unknown",
-            event=run["event"],
-            created_at=run["created_at"],
-            url=run.get("html_url"),
+            conclusion=newest.get("conclusion") or "unknown",
+            event=newest["event"],
+            created_at=newest["created_at"],
+            url=newest.get("html_url"),
             workflow_id=workflow["id"],
-            head_sha=run.get("head_sha"),
+            head_sha=newest.get("head_sha"),
         )
     return WorkflowVerdict(
         name=workflow["name"],

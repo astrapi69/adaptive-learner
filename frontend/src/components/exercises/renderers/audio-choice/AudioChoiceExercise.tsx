@@ -26,7 +26,7 @@ import {useAsset} from "../../../../hooks/ui/useAsset";
 import {useI18n} from "../../../../hooks/ui/useI18n";
 import {cn} from "@/lib/utils";
 import InlineMarkdown from "../../../../shared/data-display/InlineMarkdown";
-import {useControlledExercise} from "../../../../lib/exercises/useControlledExercise";
+import {useControlledExercise} from "../../shell/useControlledExercise";
 import {asAudioChoicePayload} from "../../../../lib/exercises/payload/audio-choice";
 import {deriveAudioChoiceAttempt} from "../../../../lib/srs/element-attempt";
 import ExercisePromptRow from "../../shell/ExercisePromptRow";

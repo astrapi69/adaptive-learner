@@ -33,7 +33,14 @@ export const BACKUP_FORMAT = "adaptive-learner-backup" as const;
 // 1.10.0 — #3952: ``element_errors`` gains ``retired_reason``. A backup
 // without it restores its retired rows with no reason; such a row reads as
 // "author" (storage/lessons/element-errors-dexie.ts).
-export const BACKUP_VERSION = "1.10.0";
+// 1.11.0 - #4145: an optional ``content_set_refs`` block. A downloaded set
+// its source still offers is named instead of carried, and the restore
+// downloads it again (lib/backup/references/contentReferences.ts); a reset keeps the
+// cached sets it names. An older app skips the block and names it.
+// 1.12.0 - #4255: ``due_reviews`` (the retention log) and ``review_runs``
+// (review time) ride the backup. An older backup has neither; the log then
+// starts empty and the statistics page keeps its stage-1 approximation.
+export const BACKUP_VERSION = "1.12.0";
 
 /**
  * The ``user_settings`` fields that never travel in a backup and that a
@@ -295,6 +302,20 @@ export const BACKUP_TABLES: Record<string, BackupTableSpec> = {
         appendOnly: false,
         scope: "user",
     },
+    // #4255 — the due-review log: one row per due answer, never edited.
+    due_reviews: {
+        store: "dueReviews",
+        timestampField: "answered_at",
+        appendOnly: true,
+        scope: "user",
+    },
+    // #4255 — review time per run; ``seconds`` grows with each answer.
+    review_runs: {
+        store: "reviewRuns",
+        timestampField: "updated_at",
+        appendOnly: false,
+        scope: "user",
+    },
     // Phase 65 — API-key rollback cache. In Dexie mode each row holds
     // the key in cleartext (``ApiKeyBackupRow.key``); in API mode the
     // backend holds Fernet ciphertext keyed to the install's secret.
@@ -355,5 +376,8 @@ export const RESTORE_ORDER: readonly string[] = [
     "user_missions",
     // EXP-051 / #2125 — direct user-scope, no cross-table FK in the backup set.
     "set_runs",
+    // #4255 — direct user scope; review_run_id names no row inside the set.
+    "review_runs",
+    "due_reviews",
     "api_key_backups",
 ];

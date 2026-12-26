@@ -247,6 +247,18 @@ jobs:
         working-directory: backend
         run: poetry run pytest -q tests/test_e2e_path_isolation.py tests/test_e2e_no_focused_tests.py
 
+      # Backend layer boundaries (#4175, #4232; family rule DC-035): the scan
+      # reads backend/app/services and backend/app/routers through read_text
+      # and imports neither, so testmon never selects it for the router that
+      # adds a sqlalchemy import (the selection gap of lessons/ci-gates.md,
+      # #1620/#1665). It runs as a fixed step on every backend PR, the
+      # counterpart of the frontend step "Layer boundaries of lib (#4175)".
+      # A push runs the full suite, which includes it.
+      - name: Backend layer boundaries (#4175)
+        if: github.event_name == 'pull_request' && needs.changes.outputs.backend == 'true' && needs.changes.outputs.i18n_only != 'true'
+        working-directory: backend
+        run: poetry run pytest -q tests/test_layer_boundaries.py
+
       # #2281: the committed schema/openapi.json must match the spec the
       # booted app serves (13/13 plugins asserted before comparing; fails
       # closed). Runs as an explicit step, not only via the pytest suite,
@@ -436,6 +448,14 @@ jobs:
       # the Dexie smoke's scope list says.
       - name: The pinned Bun reads both lockfiles (#3780)
         run: bash scripts/check_bun_reads_lockfiles.sh frontend e2e
+
+      # #3776: a package in two versions broke the editor twice (#2227,
+      # #3704). The never-twice packages fail at a second version, every
+      # other duplicate is held by a baseline that only shrinks. Stdlib
+      # Python over the lock, before the install; no `if:` for the same
+      # reason as the step above.
+      - name: No package installed twice beyond the baseline (#3776)
+        run: python3 scripts/check_duplicate_packages.py
 
       - name: Cache bun install
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

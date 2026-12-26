@@ -49,6 +49,26 @@ needs **no AI key**:
 
 Entry points exist in the Content Browser and on the Dashboard.
 
+#### Import a table
+
+If your vocabulary is already in Excel, LibreOffice or Google Sheets,
+you do not need the wizard: **Content > Import > Import table** turns a
+pasted table or a CSV/TSV file straight into finished lessons under
+**My Lessons**, without an AI key.
+
+- One card per row. The columns can be in any order: **front, back,
+  example sentence, image, notes**. When the first row carries these
+  names the app assigns them itself; you can change every assignment.
+- **Example sentences** become fill-in-the-blank and word-order
+  exercises when the learned word appears in the sentence, **images**
+  become picture-choice exercises.
+- The image column holds **file names** (`house.png`). You choose the
+  image files in the same dialog; web addresses are not loaded.
+- Rows with the same front become **one card** that accepts all its
+  translations.
+- A table needs at least 4 cards. Long tables are split into several
+  lessons of at most 10 cards.
+
 #### Knowledge lesson from text (book mode)
 
 The fifth template card, **"Knowledge lesson from text"**, starts a

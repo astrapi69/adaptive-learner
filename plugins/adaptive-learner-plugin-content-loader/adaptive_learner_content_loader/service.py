@@ -84,6 +84,13 @@ class SetEntry:
     # #3418: when the cached version was downloaded (ISO-8601 UTC), None
     # when the set is not cached.
     downloaded_at: str | None = None
+    # #4148: the set is cached, and its source answered without listing it.
+    # A flag beside the lifecycle status; the set stays listed and playable.
+    retired: bool = False
+    # #4145: the set's source answered and its manifest lists the set,
+    # cached or not. The backup references only such a set and carries
+    # every other one in full.
+    offered: bool = False
 
 
 BUNDLED_SOURCE_PREFIX = "bundled:"
@@ -127,6 +134,29 @@ def _dedupe_content_entries(entries: list[SetEntry]) -> list[SetEntry]:
         ):
             winners[entry.set.id] = entry
     return list(winners.values())
+
+
+def _mark_retired(entry: SetEntry, listed_by_source: dict[str, set[str]]) -> SetEntry:
+    """``entry`` flagged retired when its source answered without listing it (#4148).
+
+    Owner decision of 2026-12-23: only a source that answered counts. A
+    source missing from ``listed_by_source`` was offline, answered with
+    an error or was not asked at all (a learner's own set, a set
+    downloaded from a source that is not configured), and retires
+    nothing.
+
+    Args:
+        entry: A cached set from the cache sweep of ``list_sets``.
+        listed_by_source: For each source whose manifest was read, the
+            set ids it lists.
+
+    Returns:
+        ``entry`` itself, or a copy with ``retired`` set.
+    """
+    listed = listed_by_source.get(entry.source)
+    if listed is None or entry.set.id in listed:
+        return entry
+    return replace(entry, retired=True)
 
 
 def _validate_asset_size(
@@ -233,8 +263,42 @@ class ContentLoaderService:
         skipped — the Set Browser falls back to whatever the
         loader has already cached for that source. This
         keeps the page usable when the user is offline.
+
+        A cached set its source answered without listing comes back with
+        ``retired`` set (#4148); a source that did not answer, or that was
+        not asked, retires nothing. A set an answering source lists comes
+        back with ``offered`` set (#4145), cached or not; no other set does.
+        """
+        entries, listed_by_source = await self._upstream_entries()
+        # Collapse same-id sets advertised by more than one source
+        # before the user-generated lessons (unique ids) are added.
+        deduped = _dedupe_content_entries(entries)
+        # A downloaded set lives in the cache and must ALWAYS appear in "My
+        # Content", even if its source is not in self.sources (or the source
+        # list is empty / unreachable). Without this, a set downloaded from a
+        # source the download endpoint accepted by slug but that is not in the
+        # configured sources is cached on disk yet never listed -> GET /sets
+        # returns [] right after a successful download. This is the cache
+        # directory-listing the slugify/unslugify round-trip was designed for.
+        seen = {(entry.source, entry.set.id) for entry in deduped}
+        for entry in self._all_cached_entries():
+            key = (entry.source, entry.set.id)
+            if key not in seen:
+                deduped.append(_mark_retired(entry, listed_by_source))
+                seen.add(key)
+        return [self._with_download_time(entry) for entry in deduped]
+
+    async def _upstream_entries(self) -> tuple[list[SetEntry], dict[str, set[str]]]:
+        """Ask every configured source for its repo manifest.
+
+        Returns:
+            The entries of every source, and, for each source that
+            answered, the ids its manifest lists. A source whose manifest
+            could not be fetched or read contributes its cached sets and no
+            ids, so nothing of it counts as retired (#4148).
         """
         entries: list[SetEntry] = []
+        listed_by_source: dict[str, set[str]] = {}
         async with httpx.AsyncClient(timeout=20.0) as client:
             for source_ref in self.sources:
                 try:
@@ -254,41 +318,29 @@ class ContentLoaderService:
                         self._cached_entries_for_source(source_ref),
                     )
                     continue
-                for s in manifest.sets:
-                    cached = latest_cached_version(
-                        self.cache_root,
-                        source_ref.source,
-                        s.id,
-                    )
-                    update_available = cached is not None and cached != s.version
-                    if cached is None:
-                        update_available = False
-                    entries.append(
-                        SetEntry(
-                            source=source_ref.source,
-                            branch=source_ref.branch,
-                            set=s,
-                            cached_version=cached,
-                            update_available=update_available,
-                        ),
-                    )
-        # Collapse same-id sets advertised by more than one source
-        # before the user-generated lessons (unique ids) are added.
-        deduped = _dedupe_content_entries(entries)
-        # A downloaded set lives in the cache and must ALWAYS appear in "My
-        # Content", even if its source is not in self.sources (or the source
-        # list is empty / unreachable). Without this, a set downloaded from a
-        # source the download endpoint accepted by slug but that is not in the
-        # configured sources is cached on disk yet never listed -> GET /sets
-        # returns [] right after a successful download. This is the cache
-        # directory-listing the slugify/unslugify round-trip was designed for.
-        seen = {(entry.source, entry.set.id) for entry in deduped}
-        for entry in self._all_cached_entries():
-            key = (entry.source, entry.set.id)
-            if key not in seen:
-                deduped.append(entry)
-                seen.add(key)
-        return [self._with_download_time(entry) for entry in deduped]
+                listed_by_source.setdefault(source_ref.source, set()).update(
+                    content_set.id for content_set in manifest.sets
+                )
+                entries.extend(
+                    self._upstream_entry(source_ref, content_set) for content_set in manifest.sets
+                )
+        return entries, listed_by_source
+
+    def _upstream_entry(self, source_ref: SourceRef, content_set: ContentSet) -> SetEntry:
+        """The entry of one set a source's manifest lists, with its cache state."""
+        cached = latest_cached_version(
+            self.cache_root,
+            source_ref.source,
+            content_set.id,
+        )
+        return SetEntry(
+            source=source_ref.source,
+            branch=source_ref.branch,
+            set=content_set,
+            cached_version=cached,
+            update_available=cached is not None and cached != content_set.version,
+            offered=True,
+        )
 
     def _with_download_time(self, entry: SetEntry) -> SetEntry:
         """``entry`` with ``downloaded_at`` read from its cached version (#3418)."""

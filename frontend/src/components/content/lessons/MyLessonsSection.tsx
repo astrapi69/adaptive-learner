@@ -34,6 +34,7 @@ interface MyLessonsSectionProps {
   onEdit: (entry: ContentSetEntry) => void;
   onExportJson: (entry: ContentSetEntry) => void;
   onExportSet: (entry: ContentSetEntry) => void;
+  onSendSet: (entry: ContentSetEntry) => void;
   onShare: (entry: ContentSetEntry) => void;
   onDelete: (entry: ContentSetEntry) => void;
   // #2064 — per-lesson list actions for a multi-lesson user set.
@@ -67,6 +68,7 @@ export default function MyLessonsSection({
   onEdit,
   onExportJson,
   onExportSet,
+  onSendSet,
   onShare,
   onDelete,
   onPlayLessonFile,
@@ -248,6 +250,7 @@ export default function MyLessonsSection({
                   onEdit={onEdit}
                   onExportJson={onExportJson}
                   onExportSet={onExportSet}
+                  onSendSet={onSendSet}
                   onShare={onShare}
                   onDelete={onDelete}
                   showEdit={entry.lesson_count <= 1}

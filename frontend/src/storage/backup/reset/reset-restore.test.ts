@@ -22,8 +22,9 @@ import { _resetDbForTests, getDb } from "../../dexie/db";
 import { dexieStorage } from "../../dexie-storage";
 import { saveUserSetDexie } from "../../content/content-loader-dexie";
 import { recordElementAttemptsDexie } from "../../lessons/element-errors-dexie";
-import type { ContentLesson, SaveUserSetInput } from "../../types";
+import type { ContentLesson, ContentSetEntry, SaveUserSetInput } from "../../types";
 import type { BackupPayload } from "../../../types/domain";
+import { partitionContentSets } from "../../../lib/backup/references";
 
 async function freshDb() {
   await _resetDbForTests();
@@ -252,6 +253,29 @@ describe("restoreDexieBackup in reset mode (#3787)", () => {
       skipped: 0,
       errors: [],
     });
+  });
+
+  it("keeps a downloaded set the backup names instead of carrying it (#4145)", async () => {
+    const { userId } = await seed();
+    await putDownloadedSet("named");
+    await putDownloadedSet("carried");
+    const full = await createDexieBackup(userId, "9.9.9");
+    // The export names what its source offers (lib/backup/references/contentReferences).
+    const { sets, refs } = partitionContentSets(full.content_sets ?? [], [
+      { source: "owner/repo", id: "named", title: "Named", offered: true } as ContentSetEntry,
+    ]);
+    const backup = { ...full, content_sets: sets, content_set_refs: refs } as BackupPayload;
+    await putDownloadedSet("added-later");
+
+    const summary = await restoreDexieBackup(userId, backup, { mode: "reset" });
+
+    expect(await setIds()).toEqual(["carried", "named"]);
+    const files = await getDb().contentSetFiles.toArray();
+    expect(files.map((file) => file.set_pk).sort()).toEqual([
+      "owner--repo/carried/3",
+      "owner--repo/named/3",
+    ]);
+    expect(summary.content_sets).toEqual({ restored: 1, skipped: 0, errors: [] });
   });
 
   it("is all or nothing: a backup it cannot apply in full leaves the device as it was", async () => {

@@ -1,7 +1,7 @@
 # Testplan: Lernen — Content Hub, Discover, Dashboard, Diagnose & Support — PRIO 4
 
 - **PRIO**: 4
-- **Issues**: #2793, #2796, #2792, #3171, #2793, #2807, #3031, #3124, #3124, #3124, #3575, #3575, #3575, #2811, #2813, #2789, #3804, #2320-#2324, #2329-#2331, #2333, #2336, #2337, #2359, #2123, #3020, #3023, #3076, #3792, #2128, #2188, #2161, #2160, #3451, #3403, #1709, #1719, #1731, #2064, #2065, #1651, #1652, #2558, #3075, #3361, #3365, #1921, #1635, #1649, #1727, #2037, #1808, #1824, #2782, #3060
+- **Issues**: #2793, #2796, #2792, #3171, #2793, #2807, #3031, #3124, #3124, #3124, #3575, #3575, #3575, #2811, #2813, #2789, #3804, #2320-#2324, #2329-#2331, #2333, #2336, #2337, #2359, #2123, #3020, #3023, #3076, #3792, #2128, #2188, #2161, #2160, #3451, #3403, #1709, #1719, #1731, #2064, #2065, #1651, #1652, #2558, #3075, #3361, #3365, #1921, #1635, #1649, #1727, #2037, #1808, #1824, #2782, #3060, #4148
 - **Stand**: offen
 - **Zuletzt geprüft**: –
 
@@ -204,6 +204,13 @@
 | TC-0914 | „Als Repository teilen" (#3222): ein Set, dessen Lektion eine Engine-Regel ohne eigene App-Formulierung verletzt (z. B. eine Multiple-Choice-Übung mit ZWEI als richtig markierten Optionen), listet den Befund mit Regel-ID (E-MC-ONE-CORRECT), JSON-Pfad und Engine-Meldung; ein Hinweis (z. B. eine ungenutzte Karte, W-CARD-UNUSED) erscheint gelb und blockiert das Teilen nicht | | | |
 | TC-0578 | „Als Repository teilen" (#2376): bei Lektionsdateien, deren Namen nicht in Quellreihenfolge sortieren (kapitel-1..kapitel-10), meldet der Erfolgs-Screen die Umbenennung mit NN-Präfixen; das exportierte Repo listet die Lektionen in Quellreihenfolge | | | |
 | TC-0929 | **„Als Repository teilen" ergibt ein ladbares Repo (#3403):** Nach dem Export enthält das GitHub-Repo eine `manifest.yaml` mit einer `sets`-Liste (Eintrag mit `path: sets/<set-id>`), unter `sets/<set-id>/` eine eigene `manifest.yaml` mit `metadata.lessons` und die Lektionen in `sets/<set-id>/lessons/`. Dieses Repo unter Einstellungen > Daten > Quellen als Repository hinzufügen: das Set erscheint im Content-Browser, lässt sich herunterladen, und alle Lektionen öffnen sich | | | |
+| TC-1057 | **Eigenes Set senden (#4249):** am Telefon (Android Chrome oder iOS Safari) unter Inhalte bei einem eigenen Set „Senden" drücken - das System-Teilen-Menü öffnet sich mit der Datei `<titel>-set.zip`; an Mail, Messenger oder Dateien schicken, die Datei kommt an und lässt sich auf einem zweiten Gerät unter Inhalte > Importieren einlesen; Teilen-Menü abbrechen: kein Download, keine Meldung | | | |
+| TC-1058 | Eigenes Set senden in einem Browser ohne Datei-Teilen (#4249, z. B. Firefox am Desktop): „Senden" ist sichtbar, aber ausgegraut; der Hinweis beim Überfahren sagt, dass dieser Browser kein Teilen-Menü für Dateien bietet und „Exportieren" der Weg ist | | | |
+| TC-1059 | Fortschritt > Statistik (#4255): ohne fällige Wiederholung steht in der Karte „Behalten bei fälliger Wiederholung" „Noch keine Antwort auf eine fällige Wiederholung."; eine Lektion spielen, frühestens nach 3 Tagen (falsch beantwortete Elemente: nach 1 Tag) dieselben Elemente wieder beantworten: Prozentwert und „X von Y fälligen Antworten richtig, ohne Tipp" erscheinen; eine Antwort mit Tipp zählt als fällig, aber nicht als behalten; dieselbe Lektion sofort noch einmal spielen ändert den Wert nicht | | | |
+| TC-1060 | Fortschritt > Statistik, gemessen (#4255): eine Wiederholung erst beantworten, wenn sie fällig ist (in Wiederholen oder in einer Lektion); danach zeigt die Karte „Behalten bei fälliger Wiederholung" den Wert aus dem Protokoll, darunter „N behaltene Antworten je Lernstunde", und der Hinweis beginnt mit „Gemessen:"; jede fällige Antwort zählt, auch die erneute Wiederholung nach einem Fehler; vor der ersten fälligen Antwort steht weiter die Näherung mit ihrem Hinweis | | | |
+| TC-1061 | Wiederholungszeit (#4255): unter Wiederholen eine Runde mit mehreren Fragen spielen, dann Fortschritt > Statistik öffnen - die Rate je Lernstunde berücksichtigt die Zeit dieser Runde (eine längere Runde senkt sie bei gleich vielen behaltenen Antworten); Daten exportieren, alles löschen, wieder einlesen: Wert und Rate sind unverändert (beide Speichermodi) | | | |
+| TC-1062 | **Tabelle importieren (#4251):** Inhalte > Importieren > „Tabelle importieren", Zellen aus Excel, LibreOffice oder Google Sheets einfügen (Kopfzeile Vorderseite, Rückseite, Beispielsatz, Bild, Notizen in beliebiger Reihenfolge, mindestens 4 Zeilen) - die Spalten sind richtig zugeordnet, Karten- und Lektionszahl stehen darunter; die in der Bildspalte genannten Dateien auswählen: der Hinweis „Bilder ohne Datei" verschwindet; Titel und Sprachen setzen, „Importieren": das Set steht unter Meine Lektionen, spielt sich ab und enthält Lückentext- und Bildübungen | | | |
+| TC-1063 | Tabelle importieren, Datei und Grenzen (#4251): eine auf Windows aus Excel gespeicherte CSV wählen - Umlaute stimmen, der Dateiname wird Titel; Zeile ohne Rückseite: „Ausgelassene Zeilen" zählt sie; zwei Zeilen mit gleicher Vorderseite: eine Karte, beide Übersetzungen gelten bei der Eingabe als richtig; 3 Zeilen: Hinweis auf mindestens 4 Karten, „Importieren" gesperrt; 25 Zeilen: drei Lektionen in Tabellenreihenfolge; dieselbe Tabelle nochmals importieren: ein zweites Set, das erste bleibt | | | |
 
 ### TS-0080 Discover Stufe 1: Facetten, Marken, Leerzustand (EXP-048, #2320-#2324)
 
@@ -413,6 +420,24 @@
 | TC-0663 | Nach dem Update: die ausgemusterten Elemente erscheinen NICHT mehr in der Wiederholungs-Warteschlange und zählen NICHT mehr in die „N fällig"-Zahl. | | | |
 | TC-0664 | Update erneut anstoßen: kein zweiter Toast, keine Doppel-Archivierung (idempotent; Zahl wäre 0, kein Hinweis). | | | |
 | TC-0665 | Sprache prüfen: der Hinweis erscheint in der App-Sprache (de/ja/ko stichprobenartig). | | | |
+
+### TS-0146 Set, das seine Quelle nicht mehr anbietet (#4148)
+
+> Ort: Inhalte-Seite, ein heruntergeladenes Set mit Lernfortschritt, das seine
+> Quelle aus ihrem Manifest entfernt hat (zum Beispiel ein eigenes Test-Repo,
+> aus dessen `manifest.yaml` ein Set gestrichen wurde). In BEIDEN Speichermodi
+> prüfen. Hintergrund: Entscheidung des Owners vom 2026-12-23 - das Set bleibt
+> spielbar, wo es ist, nichts wird archiviert, der Nutzer erfährt es einmal.
+> Es zählt nur eine Quelle, die geantwortet hat.
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
+|----|---------|---------------------|----|-----|
+| TC-1044 | Inhalte-Seite öffnen, während die Quelle erreichbar ist: EIN Hinweis-Toast nennt das Set mit Titel („"…" wird von seiner Quelle nicht mehr angeboten. …"); bei mehreren Sets nennt er die Anzahl. | | | |
+| TC-1045 | Das Set steht weiter in der Liste, lässt sich öffnen und spielen; sein Lernfortschritt und seine Wiederholungskarten sind unverändert da. | | | |
+| TC-1046 | Seite neu laden und „Aktualisieren" drücken: kein zweiter Hinweis. | | | |
+| TC-1047 | Offline oder mit nicht erreichbarer Quelle (Netz aus): kein Hinweis, das Set bleibt unverändert in der Liste. | | | |
+| TC-1048 | Datensicherung exportieren, Daten löschen, Sicherung importieren: das Set ist wieder da, mit Lektionen und Fortschritt; der Hinweis kommt nicht erneut. | | | |
+| TC-1049 | Sprache prüfen: der Hinweis erscheint in der App-Sprache (de/ja/el stichprobenartig). | | | |
 
 ### TS-0091 Wiederherstellung: Wiederholungsfortschritt nach ja/ko/zh-Korrektur (#2161)
 

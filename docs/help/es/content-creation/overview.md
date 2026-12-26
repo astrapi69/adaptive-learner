@@ -57,6 +57,28 @@ El **creador de lecciones** en `/create-lesson` es un asistente de
 Hay puntos de entrada en el explorador de contenido y en el
 Dashboard.
 
+#### Importar una tabla
+
+Si ya tienes tu vocabulario en Excel, LibreOffice o Google Sheets, no
+necesitas el asistente: **Contenido > Importar > Importar tabla**
+convierte una tabla pegada o un archivo CSV/TSV directamente en
+lecciones terminadas en **Mis lecciones**, sin clave de IA.
+
+- Una tarjeta por fila. Las columnas pueden ir en cualquier orden:
+  **Anverso, Reverso, Frase de ejemplo, Imagen, Notas**. Si la primera
+  fila lleva estos nombres, la app las asigna sola; puedes cambiar cada
+  asignación.
+- Las **frases de ejemplo** dan lugar a ejercicios de rellenar huecos y
+  de ordenar palabras cuando la palabra aprendida aparece en la frase;
+  las **imágenes**, a ejercicios de elegir la imagen.
+- La columna de imagen contiene **nombres de archivo** (`casa.png`). Los
+  archivos de imagen los eliges en el mismo diálogo; las direcciones web
+  no se cargan.
+- Las filas con el mismo anverso se convierten en **una sola tarjeta**
+  que acepta todas sus traducciones.
+- Una tabla necesita al menos 4 tarjetas. Las tablas largas se reparten
+  en varias lecciones de 10 tarjetas como máximo.
+
 #### Lección de conocimiento a partir de texto (modo libro)
 
 La quinta tarjeta de plantilla, **"Lección de conocimiento a

@@ -7,8 +7,8 @@
  * "edit the set" is unambiguously "edit its one lesson".
  */
 
-import {render, screen} from "@testing-library/react";
-import {describe, expect, it, vi} from "vitest";
+import {fireEvent, render, screen} from "@testing-library/react";
+import {afterEach, describe, expect, it, vi} from "vitest";
 
 import UserSetActions from "./UserSetActions";
 import type {ContentSetEntry} from "../../../storage/types";
@@ -46,6 +46,7 @@ function renderActions(over: Partial<React.ComponentProps<typeof UserSetActions>
             onEdit={vi.fn()}
             onExportJson={vi.fn()}
             onExportSet={vi.fn()}
+            onSendSet={vi.fn()}
             onShare={vi.fn()}
             onDelete={vi.fn()}
             {...over}
@@ -64,5 +65,29 @@ describe("UserSetActions - set-level Edit visibility (#2210)", () => {
         // The other actions stay.
         expect(screen.getByTestId("my-lesson-mein-buch-play")).toBeInTheDocument();
         expect(screen.getByTestId("my-lesson-mein-buch-delete")).toBeInTheDocument();
+    });
+});
+
+describe("UserSetActions - Send (#4249)", () => {
+    afterEach(() => {
+        vi.unstubAllGlobals();
+    });
+
+    it("sends the set when the browser can share files", () => {
+        vi.stubGlobal("navigator", {...navigator, share: vi.fn(), canShare: () => true});
+        const onSendSet = vi.fn();
+        renderActions({onSendSet});
+        const button = screen.getByTestId("my-lesson-mein-buch-send");
+        expect(button).toBeEnabled();
+        fireEvent.click(button);
+        expect(onSendSet).toHaveBeenCalledWith(expect.objectContaining({id: "mein-buch"}));
+    });
+
+    it("stays visible but disabled, with the reason, where files cannot be shared", () => {
+        vi.stubGlobal("navigator", {...navigator, share: undefined, canShare: undefined});
+        renderActions();
+        const button = screen.getByTestId("my-lesson-mein-buch-send");
+        expect(button).toBeDisabled();
+        expect(button).toHaveAttribute("title", "This browser cannot open the share menu for files. Use Export instead.");
     });
 });

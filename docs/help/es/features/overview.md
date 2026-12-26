@@ -111,6 +111,10 @@ Consulta [Resumen de finalización de set](set-summary.md).
 
 ## Creación de lecciones (Create-Lesson)
 
+- **Importar una tabla**: una tabla pegada o un archivo CSV con anverso
+  y reverso, frases de ejemplo e imágenes se convierte directamente en
+  lecciones, sin asistente y sin clave de API
+  ([guía](../content-creation/overview.md)).
 - **Un asistente sin clave de API** construye una lección completa y
   compartible: editor de tarjetas con arrastrar y soltar e
   importación CSV, subida de imagen por tarjeta, plantillas,

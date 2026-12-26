@@ -31,7 +31,7 @@ import {useLessonMode} from "../../../../hooks/lesson/modes/useLessonMode";
 import {cn} from "@/lib/utils";
 import InlineMarkdown from "../../../../shared/data-display/InlineMarkdown";
 import {deriveMultipleChoiceAttempt} from "../../../../lib/srs/element-attempt";
-import {useControlledExercise} from "../../../../lib/exercises/useControlledExercise";
+import {useControlledExercise} from "../../shell/useControlledExercise";
 import {seededShuffle} from "../../../../lib/exercises/grading/seeded-shuffle";
 import {playfulDataAttr} from "../../../../lib/learning/lessonModeConfig";
 import {LONG_WORD_WRAP} from "../../../../lib/exercises/long-word-wrap";

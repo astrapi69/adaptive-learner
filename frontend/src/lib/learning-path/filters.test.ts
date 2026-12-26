@@ -7,7 +7,7 @@ import {
     matchesQuery,
     type GraphFilters,
 } from "./filters";
-import type {LessonNodeData} from "../../components/learning-path/LessonNodeView";
+import type {LessonNodeData} from "./node-data";
 
 function lesson(overrides: Partial<LessonNodeData> = {}): LessonNodeData {
     return {

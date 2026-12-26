@@ -36,12 +36,12 @@ gates:
 
   - workflow: testid-reference-gate.yml
     enforces: lessons/ci-gates.md#pr-ci-vs-nightly-gates-different-test-surfaces-green-pr---red-nightlypush
-    body_sha: 04ebb0d01bacd217
+    body_sha: 580b2f758aea7793
     note: spec-referenced testids may not be removed without touching the spec (escape label testid-refs-unaffected)
 
   - workflow: docker-build-smoke.yml
     enforces: lessons/ci-gates.md#pr-ci-vs-nightly-gates-different-test-surfaces-green-pr---red-nightlypush
-    body_sha: 04ebb0d01bacd217
+    body_sha: 580b2f758aea7793
     note: builds the prod compose path no other gate builds (the #1771 no-cadence class); release/**, weekly and dispatch, off PRs since #4048
 
   - workflow: complexity-check.yml
@@ -93,6 +93,7 @@ no_rule:
   smoke-nightly.yml: night-shift run of the mobile-viewport smoke spec against backend + dev server (#3544), findings filed in one issue; checks function at narrow widths, not layout, and is not a merge gate
   dead-code.yml: night-shift dead-code report (#2741, vulture+knip list baseline); findings are detector claims, deletion PRs verify individually (#2486)
   manual-automation.yml: executes the manual test plan, does not gate a rule
+  help-site-browser.yml: dispatch-only run of e2e/help-site/ against the built help site (#3875); measures the data-model diagrams in Chromium, enforces no rule section of its own
   deploy-gh-pages.yml: deployment
   deploy-preview.yml: deployment
   image-size-measure.yml: measurement only (#2151 - reports a size, enforces nothing, writes nothing)

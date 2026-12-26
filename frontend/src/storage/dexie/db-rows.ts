@@ -651,6 +651,56 @@ export interface ElementErrorRow {
  * (``run_id + 1``); ``element_errors`` rows carry the matching
  * ``run_id`` so a second run never overwrites the first.
  */
+/**
+ * One answer given while its element was due (#4255). Append-only; the
+ * retention figure ("retained" = correct and no hint) is computed from
+ * these rows, never stored. Mirrors the backend ``due_reviews``
+ * table and the wire type ``DueReview``.
+ */
+export interface DueReviewRow {
+    id: string;
+    user_id: string;
+    set_id: string;
+    /** The set's content version at the start of the run, if known. */
+    set_version: string | null;
+    run_id: number;
+    lesson_id: string;
+    exercise_id: string;
+    exercise_type: string | null;
+    element_key: string;
+    direction: string;
+    element_type: string;
+    /** Where the answer was given (lesson, review, adaptive, ...). */
+    context: string | null;
+    review_run_id: string | null;
+    answered_at: string;
+    due_at: string;
+    /** The interval the answer fell due under, hint and exam factor included. */
+    interval_days: number;
+    overdue_days: number;
+    correct: boolean;
+    hint_used: boolean;
+    exam: boolean;
+    prev_hint_used: boolean;
+    prev_exam: boolean;
+    streak_before: number;
+    error_count_before: number;
+    attempt_count_before: number;
+    /** The learner's lesson time at the answer (sum over lessonProgress). */
+    lesson_seconds_before: number;
+    app_version: string;
+}
+
+/** The time of one review run (#4255); ``seconds`` grows per answer. */
+export interface ReviewRunRow {
+    id: string;
+    user_id: string;
+    set_id: string;
+    started_at: string;
+    seconds: number;
+    updated_at: string;
+}
+
 export interface SetRunRow {
     /** Composite key ``{user_id}#{set_id}#{run_id}``. */
     id: string;

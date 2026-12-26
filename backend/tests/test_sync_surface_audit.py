@@ -81,6 +81,8 @@ EXPECTED_MUTABLE: frozenset[str] = frozenset(
         # engine#68 idea 3: speak-and-record clip storage - re-recording
         # overwrites the existing row in place (upsert, no history).
         "speech_recordings",
+        # #4255: review-run time - the seconds grow with each answer.
+        "review_runs",
     }
 )
 
@@ -102,6 +104,8 @@ EXPECTED_APPEND_ONLY: frozenset[str] = frozenset(
         # #3445: XP purchases - a purchase is never undone; the uuid5 id
         # makes the same purchase from a second device a known id.
         "xp_purchases",
+        # #4255: the due-review log - one row per due answer, never rewritten.
+        "due_reviews",
     }
 )
 

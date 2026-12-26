@@ -129,6 +129,10 @@ describe("payload segments parity (#3827)", () => {
         expect(backend.length).toBeGreaterThan(5);
         expect([...PAYLOAD_SEGMENTS].sort()).toEqual(backend);
     });
+
+    it("knows the block of the sets a backup names (#4145)", () => {
+        expect(PAYLOAD_SEGMENTS.has("content_set_refs")).toBe(true);
+    });
 });
 
 function captureError(action: () => void): BackupVersionError {

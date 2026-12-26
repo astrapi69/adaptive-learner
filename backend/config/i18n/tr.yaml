@@ -1220,6 +1220,18 @@ backup:
   reset_shared_sets_note: "Setleri bu cihazdaki tüm profiller paylaşır. Sıfırlama onları her profil için değiştirir."
   reset_foreign_unavailable: "Bu yedek başka bir öğrenme profiline ait. Sıfırlama, etkin profildeki her şeyi diğer profilin verileriyle değiştirirdi; bu yüzden yalnızca birleştirilebilir."
   reset_failed: "Sıfırlama uygulanmadı. Hiçbir şey değiştirilmedi."
+  include_content: "İndirilen içeriği dahil et"
+  include_content_hint: "Kapalıysa, indirdiğin setler yedeğe bir referans olarak girer ve yedek geri yüklenirken yeniden indirilir, böylece dosya küçük kalır. Kendi setlerin, kaynağının artık sunmadığı setler ve kaynağı yanıt vermeyen setler her zaman eksiksiz girer."
+  restore_content_downloading: "Yedekten {count} set indiriliyor…"
+  restore_content_downloading_one: "Yedekten \"{title}\" indiriliyor…"
+  restore_content_downloaded: "Yedekten {count} set indirildi."
+  restore_content_downloaded_one: "Yedekten \"{title}\" indirildi."
+  restore_content_failed: "Yedekten {count} set indirilemedi: {titles}. Çevrimiçi olduğunda onları indir."
+  restore_content_failed_one: "Yedekten \"{title}\" indirilemedi. Çevrimiçi olduğunda onu indir."
+  restore_content_held: "Yedekten {count} set indirilmedi, çünkü güncel sürümleri ilerleme kaydettiğin alıştırmaları değiştiriyor: {titles}. Bu ilerlemeye ne olacağına karar vermek için onları İçeriğim'den indir."
+  restore_content_held_one: "Yedekten \"{title}\" indirilmedi, çünkü güncel sürümü ilerleme kaydettiğin alıştırmaları değiştiriyor. Bu ilerlemeye ne olacağına karar vermek için onu İçeriğim'den indir."
+  restore_content_unconnected: "Yedekten {count} set indirilemedi, çünkü kaynakları bu cihazda bağlı değil: {titles}. Kaynakları Ayarlar, İçerik depoları altında bağla."
+  restore_content_unconnected_one: "Yedekten \"{title}\" indirilemedi, çünkü kaynağı {source} bu cihazda bağlı değil. Onu Ayarlar, İçerik depoları altında bağla."
   auto_compare_as_a: A olarak karşılaştır
   auto_compare_as_b: B olarak karşılaştır
   compare_auto_label: Otomatik yedek {{date}}
@@ -2507,7 +2519,7 @@ lesson:
     exam_single_sitting: "Başlanmış bir sınava devam edilemez: Sınav yalnızca tek seferde yapıldığında geçerlidir, bu yüzden ders baştan başlar."
     mode_conflict: "Bu tur başka bir modda başlatıldı. Sınav ve alıştırma cevapları karıştırılamaz, bu yüzden ders baştan başlar."
     heading: "Ders devam ettirilsin mi?"
-    body: '"{title}" dersini duraklatttınız. Kaldığınız yerden devam etmek veya baştan başlamak ister misiniz?'
+    body: '"{title}" dersini duraklattınız. Kaldığınız yerden devam etmek veya baştan başlamak ister misiniz?'
     action_resume: "Devam et"
     action_restart: "Baştan başla"
     restart_confirm_title: "Baştan başlansın mı?"
@@ -2525,6 +2537,9 @@ content:
     carried_over: 'İlerleme korundu.'
     carry_over_failed: 'Güncelleme uygulandı, ancak ilerleme korunamadı.'
     retired_archived: '{count} alıştırma yazar tarafından emekliye ayrıldı; ilgili ilerleme arşivlendi.'
+  retired_sets:
+    notice: '{count} setiniz artık kaynağı tarafından sunulmuyor. Setler içeriğinizde kalır ve onlarla öğrenmeye devam edebilirsiniz.'
+    notice_one: '"{title}" artık kaynağı tarafından sunulmuyor. Set içeriğinizde kalır ve onunla öğrenmeye devam edebilirsiniz.'
   recovery:
     title: 'Düzeltilen dersler için tekrar ilerlemesini geri yükle'
     message: 'Bazı Japonca, Korece ve Çince (A1) derslerini düzelttik. Değişen ögeler için oluşturduğunuz tekrar kartları artık eşleşmiyor ve bu yüzden planlanmıyor. Bunları düzeltilmiş derslerle yeniden bağlayabilir ya da bir seti baştan başlatabilirsiniz. Yalnızca bu setler etkilenir; diğer setleriniz olduğu gibi kalır.'
@@ -2645,6 +2660,33 @@ content:
     copy: "Kopya olarak içe aktar"
     copy_suffix: "kopya"
     skipped: "{n} ders doğrulamayı geçemediği için atlandı."
+  import_table:
+    button: "Tablo içe aktar"
+    modal_title: "Bir tablo içe aktar"
+    paste_label: "Tabloyu yapıştırın"
+    paste_hint: "Hücreleri Excel, LibreOffice veya Google Sheets'ten kopyalayın, her satır bir kart."
+    file_label: "Veya bir CSV ya da TSV dosyası seçin"
+    file_failed: "Dosya okunamadı."
+    mapping: "Sütunlarda ne var?"
+    has_header: "İlk satır sütun adlarını içeriyor"
+    column: "Sütun {n}"
+    role_front: "Ön yüz (öğrenilen)"
+    role_back: "Arka yüz (sizin diliniz)"
+    role_example: "Örnek cümle"
+    role_image: "Görsel (dosya adı)"
+    role_notes: "Notlar"
+    role_ignore: "Yok say"
+    unmapped: "Bir sütunu ön yüze, bir sütunu arka yüze atayın."
+    summary: "Kartlar: {cards} · Dersler: {lessons}"
+    too_few: "Bir ders için en az 4 kart gerekir."
+    skipped: "Atlanan satırlar: {n}. Ön veya arka yüz eksik ya da bir metin çok uzun."
+    merged: "Ön yüzü tekrarlanan satırlar: {n}. Her ön yüz, tüm çevirilerini kabul eden tek bir kart olur."
+    missing_images: "Dosyası olmayan görseller: {n}. Dosyaları aşağıdan seçin, yoksa bu kartlar görselsiz kalır."
+    images_label: "Tabloda adı geçen görsel dosyalarını seçin"
+    images_hint: "Görseller derslerin parçası olur. Web adresleri yüklenmez."
+    images_unreadable: "Şu görseller okunamadı: {names}"
+    imported: "Tablo içe aktarıldı. Dersler Derslerim bölümünde."
+    failed: "Tablo içe aktarılamadı."
   combine:
     title: "Bir sette birleştir"
     start: "Bir sette birleştir"
@@ -2667,6 +2709,8 @@ content:
     failed: "Dersler birleştirilemedi."
   my_lessons:
     export_set: "Set olarak dışa aktar"
+    send: "Gönder"
+    send_unavailable: "Bu tarayıcıda dosyalar için paylaşım menüsü yok. Bunun yerine Dışa aktar'ı kullanın."
     share: "Toplulukla paylaş"
     exported: "Ders dışa aktarıldı."
     title: "Derslerim"
@@ -3967,6 +4011,12 @@ statistics:
   pairs_title: "Dil çiftine göre ilerleme"
   pairs_empty: "İlerlemeyi takip etmek için bir ders seti indir."
   pair_level_aria: "{level}: %{percent} tamamlandı"
+  retention_title: "Zamanı gelen tekrarlarda hatırlanan"
+  retention_detail: "Zamanı gelen {due} cevaptan {correct} tanesi ipucu olmadan doğru"
+  retention_empty: "Zamanı gelen bir tekrara henüz cevap yok."
+  retention_note: "Yaklaşık değer: öğe başına en fazla son 10 cevap sayılır. Bir tekrarın zamanı, aralığı dolunca gelir."
+  retention_per_hour: "Öğrenme saati başına {n} hatırlanan cevap"
+  retention_note_measured: "Ölçülen: zamanı gelmiş bir tekrara verilen her cevap sayılır, bir hatadan sonraki de. Öğrenme süresi, zamanı gelmiş ilk cevaptan bu yana derslerde ve tekrarlarda geçen süredir."
 
 shortcuts:
   title: "Klavye kısayolları"

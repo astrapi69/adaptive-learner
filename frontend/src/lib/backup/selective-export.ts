@@ -97,8 +97,8 @@ export const EXPORT_GROUPS: readonly ExportGroup[] = [
         id: "progress",
         labelKey: "data_export.cat_progress",
         labelFallback: "Lesson progress (with mistakes / SRS)",
-        tables: ["lesson_progress", "element_errors", "set_runs"],
-        includes: ["element_errors", "set_runs"],
+        tables: ["lesson_progress", "element_errors", "set_runs", "due_reviews", "review_runs"],
+        includes: ["element_errors", "set_runs", "due_reviews", "review_runs"],
       },
     ],
   },
@@ -266,6 +266,7 @@ export function filterBackupPayload(
     ...full,
     data,
     content_sets: undefined,
+    content_set_refs: undefined,
     stats: { total_records: total, tables: tableCounts, content_sets: 0 },
   };
 }

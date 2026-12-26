@@ -1297,6 +1297,18 @@
     "reset_shared_sets_note": "Todos los perfiles de este dispositivo comparten los sets. El restablecimiento los cambia para todos los perfiles.",
     "reset_foreign_unavailable": "Esta copia pertenece a otro perfil de aprendizaje. Un restablecimiento sustituiría todo el perfil activo por los datos del otro, por eso solo se puede combinar.",
     "reset_failed": "El restablecimiento no se aplicó. No se cambió nada.",
+    "include_content": "Incluir el contenido descargado",
+    "include_content_hint": "Si está desactivado, los sets que descargaste entran en la copia como referencia y se vuelven a descargar al restaurarla, así el archivo sigue siendo pequeño. Tus propios sets, los sets que su fuente ya no ofrece y los sets cuya fuente no responde siempre entran completos.",
+    "restore_content_downloading": "Descargando {count} sets de la copia…",
+    "restore_content_downloading_one": "Descargando «{title}» de la copia…",
+    "restore_content_downloaded": "{count} sets de la copia están descargados.",
+    "restore_content_downloaded_one": "«{title}» de la copia está descargado.",
+    "restore_content_failed": "{count} sets de la copia no se pudieron descargar: {titles}. Descárgalos cuando tengas conexión.",
+    "restore_content_failed_one": "«{title}» de la copia no se pudo descargar. Descárgalo cuando tengas conexión.",
+    "restore_content_held": "{count} sets de la copia no se descargaron porque su versión actual cambia ejercicios en los que tienes progreso: {titles}. Descárgalos en Mi contenido para decidir qué pasa con ese progreso.",
+    "restore_content_held_one": "«{title}» de la copia no se descargó porque su versión actual cambia ejercicios en los que tienes progreso. Descárgalo en Mi contenido para decidir qué pasa con ese progreso.",
+    "restore_content_unconnected": "{count} sets de la copia no se pudieron descargar porque sus fuentes no están conectadas en este dispositivo: {titles}. Conecta las fuentes en Ajustes, Repositorios de contenido.",
+    "restore_content_unconnected_one": "«{title}» de la copia no se pudo descargar porque su fuente {source} no está conectada en este dispositivo. Conéctala en Ajustes, Repositorios de contenido.",
     "auto_compare_as_a": "Comparar como A",
     "auto_compare_as_b": "Comparar como B",
     "compare_auto_label": "Copia automática {{date}}",
@@ -2722,6 +2734,10 @@
       "carry_over_failed": "La actualización se aplicó, pero no se pudo conservar el progreso.",
       "retired_archived": "{count} ejercicios fueron retirados por el autor; el progreso correspondiente está archivado."
     },
+    "retired_sets": {
+      "notice": "{count} de tus sets ya no los ofrece su fuente. Siguen en tu contenido y puedes seguir aprendiendo con ellos.",
+      "notice_one": "\"{title}\" ya no lo ofrece su fuente. Sigue en tu contenido y puedes seguir aprendiendo con él."
+    },
     "recovery": {
       "title": "Restaurar el progreso de repaso de las lecciones corregidas",
       "message": "Corregimos algunas lecciones de japonés, coreano y chino (A1). Las tarjetas de repaso que ya creaste para los elementos modificados ya no coinciden, por lo que no se programan. Puedes volver a vincularlas con las lecciones corregidas o empezar un conjunto de nuevo. Solo estos conjuntos se ven afectados; los demás quedan intactos.",
@@ -2858,6 +2874,34 @@
       "copy_suffix": "copia",
       "skipped": "{n} lección(es) omitida(s) porque no superaron la validación."
     },
+    "import_table": {
+      "button": "Importar tabla",
+      "modal_title": "Importar una tabla",
+      "paste_label": "Pega la tabla",
+      "paste_hint": "Copia las celdas de Excel, LibreOffice o Google Sheets, una tarjeta por fila.",
+      "file_label": "O elige un archivo CSV o TSV",
+      "file_failed": "No se pudo leer el archivo.",
+      "mapping": "¿Qué hay en las columnas?",
+      "has_header": "La primera fila contiene los nombres de las columnas",
+      "column": "Columna {n}",
+      "role_front": "Anverso (aprendido)",
+      "role_back": "Reverso (tu idioma)",
+      "role_example": "Frase de ejemplo",
+      "role_image": "Imagen (nombre de archivo)",
+      "role_notes": "Notas",
+      "role_ignore": "Ignorar",
+      "unmapped": "Asigna una columna al anverso y otra al reverso.",
+      "summary": "Tarjetas: {cards} · Lecciones: {lessons}",
+      "too_few": "Una lección necesita al menos 4 tarjetas.",
+      "skipped": "Filas omitidas: {n}. Falta el anverso o el reverso, o un texto es demasiado largo.",
+      "merged": "Filas con un anverso repetido: {n}. Cada anverso se convierte en una tarjeta que acepta todas sus traducciones.",
+      "missing_images": "Imágenes sin archivo: {n}. Elige los archivos abajo o estas tarjetas quedarán sin imagen.",
+      "images_label": "Elige los archivos de imagen que aparecen en la tabla",
+      "images_hint": "Las imágenes pasan a formar parte de las lecciones. No se cargan direcciones web.",
+      "images_unreadable": "No se pudieron leer estas imágenes: {names}",
+      "imported": "Tabla importada. Las lecciones están en Mis lecciones.",
+      "failed": "No se pudo importar la tabla."
+    },
     "combine": {
       "title": "Combinar en un conjunto",
       "start": "Combinar en un conjunto",
@@ -2881,6 +2925,8 @@
     },
     "my_lessons": {
       "export_set": "Exportar como conjunto",
+      "send": "Enviar",
+      "send_unavailable": "Este navegador no ofrece un menú para compartir archivos. Usa Exportar en su lugar.",
       "share": "Compartir con la comunidad",
       "exported": "Lección exportada.",
       "title": "Mis lecciones",
@@ -4288,7 +4334,13 @@
     "activity_empty": "Aún no hay actividad.",
     "pairs_title": "Progreso por par de idiomas",
     "pairs_empty": "Descarga un conjunto de lecciones para empezar a registrar el progreso.",
-    "pair_level_aria": "{level}: {percent}% completado"
+    "pair_level_aria": "{level}: {percent}% completado",
+    "retention_title": "Recordado en los repasos pendientes",
+    "retention_detail": "{correct} de {due} respuestas pendientes correctas, sin pista",
+    "retention_empty": "Aún no hay respuestas a un repaso pendiente.",
+    "retention_note": "Aproximación: cuentan como máximo las últimas 10 respuestas por elemento. Un repaso está pendiente cuando ha pasado su intervalo.",
+    "retention_per_hour": "{n} respuestas recordadas por hora de aprendizaje",
+    "retention_note_measured": "Medido: cuenta cada respuesta a un repaso pendiente, también la que sigue a un error. El tiempo de aprendizaje es el tiempo en lecciones y repasos desde la primera respuesta pendiente."
   },
   "shortcuts": {
     "title": "Atajos de teclado",

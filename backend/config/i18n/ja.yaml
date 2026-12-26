@@ -1220,6 +1220,18 @@ backup:
   reset_shared_sets_note: "セットはこの端末のすべてのプロフィールで共有されています。リセットするとすべてのプロフィールで変更されます。"
   reset_foreign_unavailable: "このバックアップは別の学習プロフィールのものです。リセットすると有効なプロフィールのすべてが別のプロフィールのデータに置き換わるため、統合のみ可能です。"
   reset_failed: "リセットは適用されませんでした。何も変更されていません。"
+  include_content: "ダウンロードしたコンテンツを含める"
+  include_content_hint: "オフの場合、ダウンロードしたセットは参照としてバックアップに入り、復元時にもう一度ダウンロードされるため、ファイルは小さいままです。自分で作ったセット、提供元が提供しなくなったセット、提供元が応答しないセットは常に完全な形で入ります。"
+  restore_content_downloading: "バックアップから{count}件のセットをダウンロードしています…"
+  restore_content_downloading_one: "バックアップから「{title}」をダウンロードしています…"
+  restore_content_downloaded: "バックアップから{count}件のセットをダウンロードしました。"
+  restore_content_downloaded_one: "バックアップから「{title}」をダウンロードしました。"
+  restore_content_failed: "バックアップから{count}件のセットをダウンロードできませんでした: {titles}。オンラインのときにダウンロードしてください。"
+  restore_content_failed_one: "バックアップから「{title}」をダウンロードできませんでした。オンラインのときにダウンロードしてください。"
+  restore_content_held: "バックアップの{count}件のセットはダウンロードしませんでした。現在のバージョンで、学習進捗のある練習問題が変更されています: {titles}。その進捗をどうするか決めるには、マイコンテンツからダウンロードしてください。"
+  restore_content_held_one: "バックアップの「{title}」はダウンロードしませんでした。現在のバージョンで、学習進捗のある練習問題が変更されています。その進捗をどうするか決めるには、マイコンテンツからダウンロードしてください。"
+  restore_content_unconnected: "バックアップから{count}件のセットをダウンロードできませんでした。このデバイスでソースが接続されていません: {titles}。設定のコンテンツリポジトリでソースを接続してください。"
+  restore_content_unconnected_one: "バックアップから「{title}」をダウンロードできませんでした。ソース {source} がこのデバイスで接続されていません。設定のコンテンツリポジトリで接続してください。"
   auto_compare_as_a: A として比較
   auto_compare_as_b: B として比較
   compare_auto_label: 自動バックアップ {{date}}
@@ -2525,6 +2537,9 @@ content:
     carried_over: '学習の記録を引き継ぎました。'
     carry_over_failed: '更新は適用されましたが、学習の記録は引き継げませんでした。'
     retired_archived: '{count}件の練習問題が作者により廃止されました。関連する学習進捗はアーカイブされています。'
+  retired_sets:
+    notice: '{count}件のセットが提供元から提供されなくなりました。セットはコンテンツに残り、引き続き学習できます。'
+    notice_one: '「{title}」は提供元から提供されなくなりました。セットはコンテンツに残り、引き続き学習できます。'
   recovery:
     title: '修正されたレッスンの復習の進捗を復元'
     message: '日本語・韓国語・中国語（A1）の一部のレッスンを修正しました。変更された項目についてすでに作成した復習カードが一致しなくなり、スケジュールされなくなっています。修正後のレッスンに再リンクするか、セットを最初からやり直すことができます。影響を受けるのはこれらのセットだけで、ほかのセットはそのまま残ります。'
@@ -2645,6 +2660,33 @@ content:
     copy: "コピーとしてインポート"
     copy_suffix: "コピー"
     skipped: "{n} 件のレッスンが検証に失敗したためスキップされました。"
+  import_table:
+    button: "表をインポート"
+    modal_title: "表をインポートする"
+    paste_label: "表を貼り付け"
+    paste_hint: "Excel、LibreOffice、Google Sheets からセルをコピーしてください。1行が1枚のカードになります。"
+    file_label: "または CSV か TSV ファイルを選択"
+    file_failed: "ファイルを読み込めませんでした。"
+    mapping: "各列の内容は何ですか？"
+    has_header: "最初の行は列の名前です"
+    column: "列 {n}"
+    role_front: "表（学習対象）"
+    role_back: "裏（あなたの言語）"
+    role_example: "例文"
+    role_image: "画像（ファイル名）"
+    role_notes: "メモ"
+    role_ignore: "無視"
+    unmapped: "表と裏にそれぞれ1つの列を割り当ててください。"
+    summary: "カード: {cards} · レッスン: {lessons}"
+    too_few: "レッスンには4枚以上のカードが必要です。"
+    skipped: "除外された行: {n}。表か裏がないか、テキストが長すぎます。"
+    merged: "表が重複する行: {n}。同じ表は1枚のカードにまとめられ、すべての訳が正解になります。"
+    missing_images: "ファイルのない画像: {n}。下でファイルを選択しないと、これらのカードは画像なしになります。"
+    images_label: "表に書かれた画像ファイルを選択"
+    images_hint: "画像はレッスンの一部になります。ウェブアドレスは読み込まれません。"
+    images_unreadable: "次の画像を読み込めませんでした: {names}"
+    imported: "表をインポートしました。レッスンはマイレッスンにあります。"
+    failed: "表をインポートできませんでした。"
   combine:
     title: "セットにまとめる"
     start: "セットにまとめる"
@@ -2667,6 +2709,8 @@ content:
     failed: "レッスンをまとめられませんでした。"
   my_lessons:
     export_set: "セットとしてエクスポート"
+    send: "送信"
+    send_unavailable: "このブラウザーにはファイルの共有メニューがありません。代わりに「エクスポート」を使ってください。"
     share: "コミュニティで共有"
     exported: "レッスンをエクスポートしました。"
     title: "マイレッスン"
@@ -3967,6 +4011,12 @@ statistics:
   pairs_title: "言語ペアごとの進捗"
   pairs_empty: "進捗を記録するにはレッスンセットをダウンロードしてください。"
   pair_level_aria: "{level}：{percent}% 完了"
+  retention_title: "期限が来た復習で覚えていた割合"
+  retention_detail: "期限が来た{due}件の回答のうち、ヒントなしの正解は{correct}件"
+  retention_empty: "期限が来た復習への回答はまだありません。"
+  retention_note: "概算です。要素ごとに直近10回までの回答を数えます。復習は間隔が過ぎると期限になります。"
+  retention_per_hour: "学習1時間あたり{n}件の定着した回答"
+  retention_note_measured: "計測値です。期限の来た復習への回答はすべて数え、間違えた後の回答も含みます。学習時間は、最初に期限の来た回答以降のレッスンと復習の時間です。"
 
 shortcuts:
   title: "キーボードショートカット"

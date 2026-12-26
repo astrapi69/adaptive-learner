@@ -21,7 +21,7 @@ import {isEmptyInstall, pickAdoptedIdentity} from "../../lib/backup/firstRunRest
 import {isMigrationOffered, markMigrationOffered} from "../../lib/backup/migrationFlag";
 import {readBackupFile} from "../../lib/backup/validateBackupFile";
 import {backupFileErrorText, newerBackupNotice} from "../../lib/backup/backupVersionNotice";
-import {restoreClientSnapshots} from "../../lib/backup/portableBackup";
+import {browserRestorePorts, restoreBackup} from "../../application/backup";
 import {SHARE_URL} from "../../lib/share/generate-share-text";
 import {
     readLearnerState,
@@ -314,13 +314,13 @@ export default function Onboarding() {
             setUserId(identity.userId);
             if (identity.projectId) setProjectId(identity.projectId);
             if (identity.language) setLanguage(identity.language);
-            const summary = await getStorage().backup.import(
-                identity.userId,
-                payload,
+            // The same restore as Settings > Data (#4233). The learner is
+            // the backup's own owner here, so its snapshot keeps its ids.
+            const {summary, references} = await restoreBackup(
+                {userId: identity.userId, payload, mode: "merge"},
+                browserRestorePorts(identity.userId, {t, notify}),
             );
-            // Restore the localStorage snapshot and the plugin settings
-            // (#3412) frontend-side. Legacy backups carry none -> no-op.
-            await restoreClientSnapshots(payload);
+            void references;
             // #126 parity — surface the round-trip in the console so a
             // real restore is debuggable without a backend log.
             // eslint-disable-next-line no-console -- #126: intentional round-trip trace for backend-less debugging

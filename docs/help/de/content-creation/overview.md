@@ -52,6 +52,27 @@ Der **Lektions-Creator** unter `/create-lesson` ist ein
 
 Einstiegspunkte gibt es im Content Browser und im Dashboard.
 
+#### Eine Tabelle importieren
+
+Hast du deine Vokabeln schon in Excel, LibreOffice oder Google Sheets,
+brauchst du den Assistenten nicht: **Inhalte > Importieren > Tabelle
+importieren** macht aus einer eingefügten Tabelle oder einer CSV-/
+TSV-Datei direkt fertige Lektionen unter **Meine Lektionen**, ohne
+KI-Schlüssel.
+
+- Pro Zeile eine Karte. Die Spalten dürfen in beliebiger Reihenfolge
+  stehen: **Vorderseite, Rückseite, Beispielsatz, Bild, Notizen**. Trägt
+  die erste Zeile diese Namen, ordnet die App sie selbst zu; du kannst
+  jede Zuordnung ändern.
+- Aus **Beispielsätzen** entstehen Lückentexte und Wortreihenfolgen, wenn
+  das gelernte Wort im Satz vorkommt, aus **Bildern** Bildauswahl-Übungen.
+- Die Bildspalte enthält **Dateinamen** (`haus.png`). Die Bilddateien
+  wählst du im selben Dialog aus; Webadressen werden nicht geladen.
+- Zeilen mit derselben Vorderseite werden **eine Karte**, die alle
+  Übersetzungen annimmt.
+- Eine Tabelle braucht mindestens 4 Karten. Lange Tabellen werden auf
+  mehrere Lektionen mit höchstens 10 Karten verteilt.
+
 #### Wissens-Lektion aus Text (Buch-Modus)
 
 Die fünfte Vorlagen-Karte, **„Wissens-Lektion aus Text"**, startet

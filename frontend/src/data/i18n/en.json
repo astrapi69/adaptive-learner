@@ -1297,6 +1297,18 @@
     "reset_shared_sets_note": "The sets are shared by all profiles on this device. The reset changes them for every profile.",
     "reset_foreign_unavailable": "This backup belongs to another learner profile. A reset would replace everything in the active profile with the other profile's data, so it can only be merged.",
     "reset_failed": "The reset was not applied. Nothing was changed.",
+    "include_content": "Include downloaded content",
+    "include_content_hint": "When this is off, sets you downloaded go into the backup as a reference and are downloaded again when you restore it, which keeps the file small. Your own sets, sets their source no longer offers and sets whose source does not answer always go in full.",
+    "restore_content_downloading": "Downloading {count} sets from the backup…",
+    "restore_content_downloading_one": "Downloading \"{title}\" from the backup…",
+    "restore_content_downloaded": "{count} sets from the backup are downloaded.",
+    "restore_content_downloaded_one": "\"{title}\" from the backup is downloaded.",
+    "restore_content_failed": "{count} sets from the backup could not be downloaded: {titles}. Download them when you are online.",
+    "restore_content_failed_one": "\"{title}\" from the backup could not be downloaded. Download it when you are online.",
+    "restore_content_held": "{count} sets from the backup were not downloaded because their current version changes exercises you have progress in: {titles}. Download them in My content to decide what happens to that progress.",
+    "restore_content_held_one": "\"{title}\" from the backup was not downloaded because its current version changes exercises you have progress in. Download it in My content to decide what happens to that progress.",
+    "restore_content_unconnected": "{count} sets from the backup could not be downloaded because their sources are not connected on this device: {titles}. Connect the sources under Settings, Content repositories.",
+    "restore_content_unconnected_one": "\"{title}\" from the backup could not be downloaded because its source {source} is not connected on this device. Connect it under Settings, Content repositories.",
     "auto_compare_as_a": "Compare as A",
     "auto_compare_as_b": "Compare as B",
     "compare_auto_label": "Auto-backup {{date}}",
@@ -2722,6 +2734,10 @@
       "carry_over_failed": "The update was applied, but the progress could not be carried over.",
       "retired_archived": "{count} exercises were retired by the author; the related progress is archived."
     },
+    "retired_sets": {
+      "notice": "{count} of your sets are no longer offered by their source. They stay in your content, and you can keep learning with them.",
+      "notice_one": "\"{title}\" is no longer offered by its source. It stays in your content, and you can keep learning with it."
+    },
     "recovery": {
       "title": "Restore review progress for corrected lessons",
       "message": "We corrected some Japanese, Korean and Chinese (A1) lessons. Review cards you already created for the changed items no longer match, so they are not being scheduled. You can relink them to the corrected lessons, or start a set fresh. Only these sets are affected; your other sets are untouched.",
@@ -2858,6 +2874,34 @@
       "copy_suffix": "copy",
       "skipped": "{n} lesson(s) were skipped because they failed validation."
     },
+    "import_table": {
+      "button": "Import table",
+      "modal_title": "Import a table",
+      "paste_label": "Paste the table",
+      "paste_hint": "Copy the cells from Excel, LibreOffice or Google Sheets, one card per row.",
+      "file_label": "Or choose a CSV or TSV file",
+      "file_failed": "Could not read the file.",
+      "mapping": "What is in the columns?",
+      "has_header": "The first row holds the column names",
+      "column": "Column {n}",
+      "role_front": "Front (learned)",
+      "role_back": "Back (your language)",
+      "role_example": "Example sentence",
+      "role_image": "Image (file name)",
+      "role_notes": "Notes",
+      "role_ignore": "Ignore",
+      "unmapped": "Assign one column to the front and one to the back.",
+      "summary": "Cards: {cards} · Lessons: {lessons}",
+      "too_few": "A lesson needs at least 4 cards.",
+      "skipped": "Rows left out: {n}. The front or back is missing, or a text is too long.",
+      "merged": "Rows with a repeated front: {n}. Each front becomes one card that accepts all its translations.",
+      "missing_images": "Images without a file: {n}. Choose the files below, or these cards stay without an image.",
+      "images_label": "Choose the image files named in the table",
+      "images_hint": "The images become part of the lessons. Web addresses are not loaded.",
+      "images_unreadable": "These images could not be read: {names}",
+      "imported": "Table imported. The lessons are in My Lessons.",
+      "failed": "Could not import the table."
+    },
     "combine": {
       "title": "Combine into a set",
       "start": "Combine into a set",
@@ -2881,6 +2925,8 @@
     },
     "my_lessons": {
       "export_set": "Export as set",
+      "send": "Send",
+      "send_unavailable": "This browser cannot open the share menu for files. Use Export instead.",
       "share": "Share with Community",
       "exported": "Lesson exported.",
       "title": "My Lessons",
@@ -4288,7 +4334,13 @@
     "activity_empty": "No activity yet.",
     "pairs_title": "Progress by language pair",
     "pairs_empty": "Download a lesson set to start tracking progress.",
-    "pair_level_aria": "{level}: {percent}% complete"
+    "pair_level_aria": "{level}: {percent}% complete",
+    "retention_title": "Remembered at due reviews",
+    "retention_detail": "{correct} of {due} due answers correct, without a hint",
+    "retention_empty": "No answer to a due review yet.",
+    "retention_note": "Approximation: at most the last 10 answers per element count. A review is due once its interval has passed.",
+    "retention_per_hour": "{n} remembered answers per hour of learning",
+    "retention_note_measured": "Measured: every answer to a due review counts, also the one after a mistake. Learning time is the time in lessons and reviews since the first due answer."
   },
   "shortcuts": {
     "title": "Keyboard shortcuts",

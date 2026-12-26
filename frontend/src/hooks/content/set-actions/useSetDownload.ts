@@ -15,6 +15,7 @@
 import { useState } from "react";
 
 import { invalidateContentUpdateCount } from "../../../lib/content/browse/content-updates-badge";
+import { archiveDeclaredRetirements } from "../../../lib/content/update/archive-declared-retirements";
 import { undismissSet } from "../../../lib/content/browse/lifecycle/dismissed-sets";
 import {
   assessSetUpdate,
@@ -117,25 +118,16 @@ export function useSetDownload({ setSets, setPerSetState }: UseSetDownloadDeps) 
     entry: ContentSetEntry,
     retiredIds: readonly string[],
   ) => {
-    if (retiredIds.length === 0) return;
     const userId = readLearnerState().userId;
     if (!userId) return;
-    try {
-      const { archived } = await getStorage().elementErrors.archiveRetired(
-        userId,
-        entry.id,
-        retiredIds,
+    const archived = await archiveDeclaredRetirements(userId, entry.id, retiredIds);
+    if (archived > 0) {
+      notify.info(
+        t(
+          "content.update_guard.retired_archived",
+          "{count} exercises were retired by the author; the related progress is archived.",
+        ).replace("{count}", String(archived)),
       );
-      if (archived > 0) {
-        notify.info(
-          t(
-            "content.update_guard.retired_archived",
-            "{count} exercises were retired by the author; the related progress is archived.",
-          ).replace("{count}", String(archived)),
-        );
-      }
-    } catch {
-      // Archival is repeatable; the next download/sync retries.
     }
   };
 

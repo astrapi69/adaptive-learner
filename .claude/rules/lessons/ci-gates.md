@@ -114,6 +114,8 @@ A green PR merge proves only that the surface the PR-CI looks at is green. By th
 
 4. **No cadence at all** (#1771). The verified variant: the surface is not even nightly-covered. The bun migration (#1496) dropped `package-lock.json`; `frontend/Dockerfile` still ran `npm ci` and broke the entire self-hosted/desktop path for ~2 release cycles. No automated consumer existed - discovery was manual. Shipped (#1990): `docker-build-smoke.yml` - a build-only `docker compose -f docker-compose.prod.yml build`, on `release/**` + weekly (path-filtered on PRs until #4048), analogous to the dexie-smoke pattern (#552).
 
+5. **Composite-only: two suites chained in one container** (#4034). Only `make release-test` runs `test-dexie-smoke` and then `test-manual-automation` in one container. No pull request runs either suite (#4048); dispatched, scheduled and `release/**` runs give each its own job. Vite 8.4's process lock is per project, not per port, and refused the second preview start in both 2.18.0 rehearsals (#4032). A change to a tool both suites share at run time (preview server, port, lock or cache directory) gets, before the merge, a `release-prepare.yml` run on its branch, because no other run chains the suites: `gh workflow run release-prepare.yml --ref <branch> -f version=<version in backend/pyproject.toml on that branch>`.
+
 (Orthogonal, listed for contrast: #1653 `settings-data` baseline churn from live `recommended-repos.json` is the external-data class (#575), not this "spec-not-dragged-along" class.)
 
 ### The reviewer rule
@@ -143,6 +145,16 @@ When reviewing an engine re-pin, the tell is cheap: a bump of the `learn-content
 Same shape as the #575 PR-CI-vs-nightly classes: a gate that runs on a slower cadence than the change class it guards leaves a latent window. If engine re-pins become frequent, promote `sync-schema-check` into the PR path filter for `frontend/package.json` changes touching the engine pin.
 
 Pairs with "PR-CI vs nightly gates: different test surfaces" - the cadence-gap family this belongs to. "Cross-layer assumptions must be pinned against REAL data shapes" - the mirror IS the pinned shape; regenerating it is how the pin stays honest.
+
+## The content fleet re-pins in the same round as the app
+
+The binding version is the engine's: [learn-content-engine, architecture doc, "Order: the application first, the content fleet in the same round"](https://github.com/astrapi69/learn-content-engine/blob/main/docs/architecture.md#order-the-application-first-the-content-fleet-in-the-same-round). The first bullet below repeats it for whoever re-pins the app; where the two differ, the engine doc applies and the bullet is corrected to it. The second and third bullets and the precedent are this repository's additions.
+
+- The app's re-pin PR names the fleet re-pin as its follow-up: every content repository that runs `engine-currency.yml`, each measured with the new release over its content first, then the pin and the mirror in one commit per repository.
+- The nightly `engine-currency` issues are the check, not the list: they open on the first scheduled run after a release, so they may not exist yet when the app's PR is written.
+- The round stays open until the fleet's re-pin PRs are merged. The content repositories are not on the relevance list, so their merges are the owner's (AG-078): open the PRs, report which are open, hand them over.
+
+Precedent: #3832 pinned 0.42.2 on 2026-10-22 and named no content repository; eleven of them stayed on 0.42.0 until 2026-12-23, their currency issues listed in BOARD.md without a level and never carried to the Agenten-Board.
 
 ## A ratchet baseline is itself a measurement - a stale branch measures against a stale baseline
 

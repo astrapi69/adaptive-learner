@@ -6,7 +6,8 @@
  *   - "Create Backup" — downloads a JSON file (one per click).
  *   - "Restore from Backup" — file picker, parses JSON locally,
  *     shows a pre-restore comparison ("current vs incoming"
- *     row counts), confirms, then merges via storage.backup.import.
+ *     row counts), confirms, then runs the restore use case
+ *     (``application/backup``, #4233).
  *   - "Last backup" indicator — read from localStorage; nudges
  *     the user if it's been more than 7 days.
  *
@@ -70,10 +71,9 @@ function daysSince(iso: string | null): number | null {
 // Phase 41F: extracted to ``utils/backup-download.ts`` so the
 // DangerZone pre-reset backup button can produce identical files.
 import {saveBackupToDisk, backupFilename} from "../../../utils/backup-download";
-import {
-    exportPortableBackup,
-    restoreClientSnapshots,
-} from "../../../lib/backup/portableBackup";
+import {exportPortableBackup} from "../../../lib/backup/portableBackup";
+import {browserRestorePorts, restoreBackup} from "../../../application/backup";
+import {IncludeContentOption} from "./IncludeContentOption";
 
 // BACKUP-DIR-EXPORT-01 — the high-signal tables surfaced in the
 // "Your backup contains" preview. Each maps a backup-table name to
@@ -133,7 +133,7 @@ function BackupActionToolbar({
             ? t("backup.importing", "Restoring…")
             : t("backup.import", "Restore from Backup");
     return (
-        <div className="backup-actions flex flex-col gap-2 md:flex-row">
+        <div className="backup-actions flex flex-col gap-2 md:flex-row md:flex-wrap">
             <Button
                 type="button"
                 variant="default"
@@ -322,6 +322,9 @@ export default function BackupSection() {
     // reset is confirmed in a dialog before anything is sent.
     const [restoreMode, setRestoreMode] = useState<RestoreMode>("merge");
     const [confirmingReset, setConfirmingReset] = useState(false);
+    // #4145 - off: a downloaded set its source still offers goes in as a
+    // reference, and a restore downloads it again.
+    const [includeContent, setIncludeContent] = useState(false);
     const [restoreSummary, setRestoreSummary] = useState<RestoreSummary | null>(
         null,
     );
@@ -393,7 +396,9 @@ export default function BackupSection() {
             // contributions) and the plugin settings (connected repos,
             // invites; #3412), so the backup is portable across a browser
             // reset / device migration (P1 offline parity).
-            const payload = await exportPortableBackup(userId);
+            const payload = await exportPortableBackup(userId, {
+                includeDownloadedContent: includeContent,
+            });
             const filename = backupFilename(userId);
             const outcome = await saveBackupToDisk(payload, filename);
             if (outcome.method === "cancelled") {
@@ -528,14 +533,13 @@ export default function BackupSection() {
         setConfirmingReset(false);
         setBusy("import");
         try {
-            const summary =
-                mode === "reset"
-                    ? await storage.backup.import(userId, pendingPayload, {mode: "reset"})
-                    : await storage.backup.import(userId, pendingPayload);
-            // Restore the localStorage snapshot and the plugin settings
-            // (#3412) frontend-side, in both storage modes — the backend
-            // ignores both blocks. Legacy backups carry none -> no-op.
-            const clientApplied = await restoreClientSnapshots(pendingPayload, userId);
+            // The import, the client-side blocks and the background downloads
+            // of the named sets, in that order (#4233).
+            const {summary, clientApplied, references} = await restoreBackup(
+                {userId, payload: pendingPayload, mode},
+                browserRestorePorts(userId, {t, notify}),
+            );
+            void references;
             // eslint-disable-next-line no-console -- round-trip trace, see below
             console.log("[Backup] client snapshots applied:", clientApplied);
             // #126 — surface the full result in the browser console so a
@@ -648,6 +652,12 @@ export default function BackupSection() {
                 onImport={handlePickFile}
                 fileInputRef={fileInputRef}
                 onFileChange={handleFileChange}
+                t={t}
+            />
+            <IncludeContentOption
+                checked={includeContent}
+                onChange={setIncludeContent}
+                disabled={busy !== null}
                 t={t}
             />
 

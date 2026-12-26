@@ -15,7 +15,7 @@ import {parseManifest, resolveLanguagePair} from "../../lib/content/engine";
 
 import {nowIso, type AdaptiveLearnerDB} from "../dexie/db";
 import type {ContentSetRow, ContentSetFileRow} from "../dexie/db";
-import type {ContentSetBackupEntry, RestoreMode} from "../../types/domain";
+import type {ContentSetBackupEntry, ContentSetReference, RestoreMode} from "../../types/domain";
 import {USER_GENERATED_SOURCE} from "../types";
 
 /** Slugify a ``owner/name`` source the same way the content cache key
@@ -60,6 +60,36 @@ async function addMissingLessons(
 }
 
 /**
+ * The reset's deleting half for the sets: every cached set goes except the
+ * downloaded ones the backup names (#4145), every cached version of those.
+ * An own set is never named; a reference to one keeps nothing. One ``rw``
+ * transaction, so rows and files never disagree.
+ */
+async function removeSetsNotNamed(
+    db: AdaptiveLearnerDB,
+    refs: readonly ContentSetReference[] | undefined,
+): Promise<void> {
+    const named = new Set(
+        (Array.isArray(refs) ? refs : [])
+            .filter((ref) => typeof ref?.source === "string" && typeof ref?.set_id === "string")
+            .filter((ref) => ref.source !== USER_GENERATED_SOURCE)
+            .map((ref) => `${ref.source}#${ref.set_id}`),
+    );
+    await db.transaction("rw", db.contentSets, db.contentSetFiles, async () => {
+        if (named.size === 0) {
+            await db.contentSets.clear();
+            await db.contentSetFiles.clear();
+            return;
+        }
+        const gone = (await db.contentSets.toArray())
+            .filter((row) => !named.has(`${row.source}#${row.set_id}`))
+            .map((row) => row.id);
+        await db.contentSets.bulkDelete(gone);
+        await db.contentSetFiles.where("set_pk").anyOf(gone).delete();
+    });
+}
+
+/**
  * Restore downloaded content sets into IndexedDB (#130). A set already
  * present locally is skipped, except an own set, which gets the lessons
  * it lacks (#3932); a missing set is written to ``contentSets``
@@ -72,6 +102,7 @@ export async function restoreDexieContentSets(
     db: AdaptiveLearnerDB,
     entries: ContentSetBackupEntry[] | undefined,
     mode: RestoreMode = "merge",
+    refs?: readonly ContentSetReference[],
 ): Promise<{restored: number; skipped: number; errors: string[]}> {
     const result = {restored: 0, skipped: 0, errors: [] as string[]};
     if (!Array.isArray(entries)) {
@@ -82,10 +113,9 @@ export async function restoreDexieContentSets(
     if (mode === "reset") {
         // #3787 - the sets end up exactly as in the backup, own and
         // downloaded alike: every set goes, then the backup's are written.
-        await db.transaction("rw", db.contentSets, db.contentSetFiles, async () => {
-            await db.contentSets.clear();
-            await db.contentSetFiles.clear();
-        });
+        // #4145 - a set the backup names stays, so it need not be
+        // downloaded again.
+        await removeSetsNotNamed(db, refs);
     }
     for (const entry of entries) {
         const label = `${entry.source}/${entry.set_id}@v${entry.version}`;

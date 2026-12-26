@@ -901,6 +901,8 @@ describe("SYNC_TABLES — surface audit", () => {
                 // #3445 — XP purchase ledger: one row per purchase, never
                 // edited; the uuid5 id lets a second device skip it.
                 "xp_purchases",
+                // #4255 — the due-review log: one row per due answer.
+                "due_reviews",
             ].sort(),
         );
     });

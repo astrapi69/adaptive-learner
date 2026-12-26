@@ -1297,6 +1297,18 @@
     "reset_shared_sets_note": "세트는 이 기기의 모든 프로필이 공유합니다. 초기화하면 모든 프로필에서 변경됩니다.",
     "reset_foreign_unavailable": "이 백업은 다른 학습 프로필의 것입니다. 초기화하면 활성 프로필의 모든 내용이 다른 프로필의 데이터로 바뀌므로 병합만 할 수 있습니다.",
     "reset_failed": "초기화가 적용되지 않았습니다. 변경된 것은 없습니다.",
+    "include_content": "다운로드한 콘텐츠 포함",
+    "include_content_hint": "끄면 다운로드한 세트는 참조로 백업에 들어가고 백업을 복원할 때 다시 다운로드되므로 파일이 작게 유지됩니다. 직접 만든 세트, 출처에서 더 이상 제공하지 않는 세트, 출처가 응답하지 않는 세트는 항상 전체가 들어갑니다.",
+    "restore_content_downloading": "백업에서 세트 {count}개를 다운로드하는 중…",
+    "restore_content_downloading_one": "백업에서 \"{title}\"을(를) 다운로드하는 중…",
+    "restore_content_downloaded": "백업에서 세트 {count}개를 다운로드했습니다.",
+    "restore_content_downloaded_one": "백업에서 \"{title}\"을(를) 다운로드했습니다.",
+    "restore_content_failed": "백업에서 세트 {count}개를 다운로드할 수 없었습니다: {titles}. 온라인 상태일 때 다운로드하세요.",
+    "restore_content_failed_one": "백업에서 \"{title}\"을(를) 다운로드할 수 없었습니다. 온라인 상태일 때 다운로드하세요.",
+    "restore_content_held": "백업의 세트 {count}개는 다운로드하지 않았습니다. 현재 버전에서 학습 진행이 있는 연습 문제가 바뀌었습니다: {titles}. 그 진행을 어떻게 할지 정하려면 내 콘텐츠에서 다운로드하세요.",
+    "restore_content_held_one": "백업의 \"{title}\"은(는) 다운로드하지 않았습니다. 현재 버전에서 학습 진행이 있는 연습 문제가 바뀌었습니다. 그 진행을 어떻게 할지 정하려면 내 콘텐츠에서 다운로드하세요.",
+    "restore_content_unconnected": "백업에서 세트 {count}개를 다운로드할 수 없었습니다. 이 기기에서 소스가 연결되어 있지 않습니다: {titles}. 설정의 콘텐츠 저장소에서 소스를 연결하세요.",
+    "restore_content_unconnected_one": "백업에서 \"{title}\"을(를) 다운로드할 수 없었습니다. 소스 {source}이(가) 이 기기에서 연결되어 있지 않습니다. 설정의 콘텐츠 저장소에서 연결하세요.",
     "auto_compare_as_a": "A로 비교",
     "auto_compare_as_b": "B로 비교",
     "compare_auto_label": "자동 백업 {{date}}",
@@ -2722,6 +2734,10 @@
       "carry_over_failed": "업데이트는 적용되었지만 학습 기록을 이어가지 못했습니다.",
       "retired_archived": "{count}개의 연습 문제가 작성자에 의해 퇴역되었습니다. 관련 학습 진행은 보관되었습니다."
     },
+    "retired_sets": {
+      "notice": "세트 {count}개가 더 이상 출처에서 제공되지 않습니다. 세트는 콘텐츠에 그대로 남아 있으며 계속 학습할 수 있습니다.",
+      "notice_one": "\"{title}\"은(는) 더 이상 출처에서 제공되지 않습니다. 세트는 콘텐츠에 그대로 남아 있으며 계속 학습할 수 있습니다."
+    },
     "recovery": {
       "title": "수정된 레슨의 복습 진행 상황 복원",
       "message": "일본어, 한국어, 중국어(A1) 일부 레슨을 수정했습니다. 변경된 항목에 대해 이미 만든 복습 카드가 더 이상 일치하지 않아 예약되지 않습니다. 수정된 레슨에 다시 연결하거나 세트를 처음부터 다시 시작할 수 있습니다. 이 세트만 영향을 받으며 다른 세트는 그대로 유지됩니다.",
@@ -2858,6 +2874,34 @@
       "copy_suffix": "사본",
       "skipped": "{n}개의 레슨이 검증에 실패하여 건너뛰었습니다."
     },
+    "import_table": {
+      "button": "표 가져오기",
+      "modal_title": "표 하나 가져오기",
+      "paste_label": "표 붙여넣기",
+      "paste_hint": "Excel, LibreOffice 또는 Google Sheets에서 셀을 복사하세요. 한 행이 카드 한 장이 됩니다.",
+      "file_label": "또는 CSV나 TSV 파일 선택",
+      "file_failed": "파일을 읽을 수 없습니다.",
+      "mapping": "각 열에는 무엇이 있나요?",
+      "has_header": "첫 번째 행은 열 이름입니다",
+      "column": "열 {n}",
+      "role_front": "앞면 (학습하는 언어)",
+      "role_back": "뒷면 (당신의 언어)",
+      "role_example": "예문",
+      "role_image": "이미지 (파일 이름)",
+      "role_notes": "메모",
+      "role_ignore": "무시",
+      "unmapped": "앞면과 뒷면에 열을 하나씩 지정하세요.",
+      "summary": "카드: {cards} · 레슨: {lessons}",
+      "too_few": "레슨에는 카드가 최소 4장 필요합니다.",
+      "skipped": "제외된 행: {n}. 앞면이나 뒷면이 없거나 텍스트가 너무 깁니다.",
+      "merged": "앞면이 반복된 행: {n}. 같은 앞면은 모든 번역을 정답으로 인정하는 카드 한 장이 됩니다.",
+      "missing_images": "파일이 없는 이미지: {n}. 아래에서 파일을 선택하지 않으면 이 카드에는 이미지가 없습니다.",
+      "images_label": "표에 적힌 이미지 파일 선택",
+      "images_hint": "이미지는 레슨의 일부가 됩니다. 웹 주소는 불러오지 않습니다.",
+      "images_unreadable": "다음 이미지를 읽을 수 없습니다: {names}",
+      "imported": "표를 가져왔습니다. 레슨은 내 레슨에 있습니다.",
+      "failed": "표를 가져올 수 없습니다."
+    },
     "combine": {
       "title": "세트로 묶기",
       "start": "세트로 묶기",
@@ -2881,6 +2925,8 @@
     },
     "my_lessons": {
       "export_set": "세트로 내보내기",
+      "send": "보내기",
+      "send_unavailable": "이 브라우저에는 파일 공유 메뉴가 없습니다. 대신 내보내기를 사용하세요.",
       "share": "커뮤니티에 공유",
       "exported": "레슨을 내보냈습니다.",
       "title": "내 레슨",
@@ -4288,7 +4334,13 @@
     "activity_empty": "아직 활동이 없습니다.",
     "pairs_title": "언어 쌍별 진행도",
     "pairs_empty": "진행도 추적을 시작하려면 레슨 세트를 다운로드하세요.",
-    "pair_level_aria": "{level}: {percent}% 완료"
+    "pair_level_aria": "{level}: {percent}% 완료",
+    "retention_title": "예정된 복습에서 기억한 비율",
+    "retention_detail": "예정된 답변 {due}개 중 {correct}개를 힌트 없이 맞힘",
+    "retention_empty": "예정된 복습에 대한 답변이 아직 없습니다.",
+    "retention_note": "근사치입니다. 요소마다 최근 답변을 최대 10개까지 셉니다. 간격이 지나면 복습이 예정 상태가 됩니다.",
+    "retention_per_hour": "학습 1시간당 기억한 답변 {n}개",
+    "retention_note_measured": "측정값입니다. 예정된 복습에 대한 답변은 모두 세며, 틀린 뒤의 답변도 포함합니다. 학습 시간은 첫 예정 답변 이후 레슨과 복습에 쓴 시간입니다."
   },
   "shortcuts": {
     "title": "키보드 단축키",
