@@ -285,8 +285,8 @@ export interface SubjectRow {
 }
 
 export interface TagRow {
-  id: string;
   user_id: string;
+  id: string;
   name: string;
   color: string | null;
   created_at: string;
