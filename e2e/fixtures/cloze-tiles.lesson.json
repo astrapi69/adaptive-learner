@@ -1,0 +1,84 @@
+{
+  "id": "01-ich-gehe-ins-kino",
+  "title": "Wohin gehst du?",
+  "description": "Referenz-Lektion für #3927: ein Muster-Drill, ein Lückentext mit Beispielsätzen und Wortbank.",
+  "target_language": "de",
+  "source_language": "de",
+  "domain": "language",
+  "estimated_minutes": 2,
+  "cards": [],
+  "steps": [
+    {
+      "id": "ex-ort",
+      "type": "exercise",
+      "title": "Gleiches Muster",
+      "exercise": {
+        "id": "ex-ort",
+        "type": "cloze",
+        "cloze_mode": "tiles",
+        "prompt": "Ergänze den Satz nach dem Muster.",
+        "card_ids": [],
+        "examples": [
+          {
+            "content": "Ich gehe heute ins Museum."
+          },
+          {
+            "content": "Du gehst morgen in die Schule."
+          }
+        ],
+        "sentence": "Wir ___ am Samstag ___ Kino.",
+        "blanks": [
+          {
+            "accept": [
+              "gehen"
+            ]
+          },
+          {
+            "accept": [
+              "ins"
+            ]
+          }
+        ],
+        "distractors": [
+          "geht",
+          "gehst",
+          "in die"
+        ]
+      }
+    },
+    {
+      "id": "ex-doppelt",
+      "type": "exercise",
+      "title": "Gleiches Muster",
+      "exercise": {
+        "id": "ex-doppelt",
+        "type": "cloze",
+        "cloze_mode": "tiles",
+        "prompt": "Ergänze den Satz nach dem Muster.",
+        "card_ids": [],
+        "examples": [
+          {
+            "content": "Die Frau und die Tochter lesen."
+          }
+        ],
+        "sentence": "___ Mann und ___ Sohn lesen.",
+        "blanks": [
+          {
+            "accept": [
+              "Der"
+            ]
+          },
+          {
+            "accept": [
+              "der"
+            ]
+          }
+        ],
+        "distractors": [
+          "die",
+          "das"
+        ]
+      }
+    }
+  ]
+}

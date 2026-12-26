@@ -29,6 +29,7 @@
  *   - picture_choice    →  1   (visual recognition; lowest demand)
  *   - matching          →  2   (recognition + pairing)
  *   - cloze (select)    →  2   (recognition + position)
+ *   - cloze (tiles)     →  2   (recognition + position)
  *   - cloze (type)      →  3   (recall + position; medium)
  *   - free_text         →  4   (full recall)
  *   - word_tiles        →  4   (recall + sequencing)
@@ -78,7 +79,7 @@ export interface PoolBuildOpts {
 }
 
 /** Difficulty estimate keyed by exercise type. Cloze depends
- *  on ``cloze_mode`` (select=2, type=3 — see module doc). */
+ *  on ``cloze_mode`` (select=2, tiles=2, type=3 — see module doc). */
 function _estimateDifficulty(
   exercise: ContentLessonExercise,
 ): DifficultyEstimate {
@@ -88,7 +89,9 @@ function _estimateDifficulty(
     case "matching":
       return 2;
     case "cloze":
-      return exercise.cloze_mode === "select" ? 2 : 3;
+      return exercise.cloze_mode === "select" || exercise.cloze_mode === "tiles"
+        ? 2
+        : 3;
     case "free_text":
       return 4;
     case "word_tiles":

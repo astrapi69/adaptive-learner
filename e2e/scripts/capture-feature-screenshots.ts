@@ -282,6 +282,24 @@ const REMOTE_MEDIA_FIXTURE: FixtureRepo = {
     lessonFile: "01-mitose.json",
 };
 
+/**
+ * Pattern drill (#3927): a cloze with worked examples and a word bank, as
+ * ``e2e/fixtures/cloze-tiles.lesson.json``. The bundled set has no cloze in
+ * ``tiles`` mode.
+ */
+const CLOZE_TILES_FIXTURE: FixtureRepo = {
+    repo: "e2e/cloze-tiles",
+    setId: "wohin-from-de",
+    manifest: {
+        title: "Wohin gehst du?",
+        targetLanguage: "de",
+        sourceLanguage: "de",
+        domain: "language",
+    },
+    setPath: "sets/de/wohin",
+    lessonFile: "01-ich-gehe-ins-kino.json",
+};
+
 /** The fixture file on disk is named after its purpose, the served copy
  *  after the lesson (the set manifest lists the served name). */
 const FIXTURE_FILES: Record<string, string> = {
@@ -289,6 +307,7 @@ const FIXTURE_FILES: Record<string, string> = {
     [LONG_WORD_FIXTURE.lessonFile]: "matching-long-word.lesson.json",
     [ORDERING_FIXTURE.lessonFile]: "ordering-review.lesson.json",
     [REMOTE_MEDIA_FIXTURE.lessonFile]: "remote-media.lesson.json",
+    [CLOZE_TILES_FIXTURE.lessonFile]: "cloze-tiles.lesson.json",
 };
 
 /**
@@ -628,6 +647,17 @@ async function gotoMatchingLongWordResolved(page: Page): Promise<boolean> {
     if (!(await gotoMatchingLongWord(page))) return false;
     if (!(await resolveOpenMatching(page))) return false;
     await openMatchingCorrections(page);
+    return true;
+}
+
+/** The pattern drill with its first blank filled from the word bank (#3927). */
+async function gotoClozeWordBank(page: Page): Promise<boolean> {
+    await openFixtureLesson(page, CLOZE_TILES_FIXTURE);
+    await page
+        .getByTestId("cloze-bank")
+        .getByRole("button", {name: "gehen", exact: true})
+        .click();
+    await expect(page.getByTestId("cloze-slot-0")).toHaveText("gehen");
     return true;
 }
 
@@ -2134,6 +2164,7 @@ const FEATURES: FeatureShot[] = [
     {path: "matching-animation/matching-resolved", setup: gotoLessonMatchingResolved, pinTo: "matching-exercise"},
     // #3174: a word wider than the tile hyphenates / wraps INSIDE the tile
     // (fixture lesson; the bundled set has no long matching word).
+    {path: "cloze-word-bank/muster-drill", setup: gotoClozeWordBank, pinTo: "lesson-page"},
     {path: "matching-animation/matching-long-word", setup: gotoMatchingLongWord, pinTo: "matching-exercise"},
     {path: "matching-animation/matching-long-word-resolved", setup: gotoMatchingLongWordResolved, pinTo: "matching-exercise"},
 

@@ -321,6 +321,7 @@ kommen bei konkretem Content-Bedarf über das Rezept
 | `word_tiles` | Eine eindeutige Wortreihenfolge (Sprache) | Kacheln gemischt; `accept_orderings` für Varianten. |
 | `cloze` (`type`) | Ein Fakt mit einer Antwort | Ein `<input>` pro Lücke. |
 | `cloze` (`select`) | Single Multiple Choice (Legacy-Mittel) | Rendert als tappbare Buttons (#1342). `accept[0]` korrekt + `distractors`. |
+| `cloze` (`tiles`) | Satzmuster üben, Lücken aus einer Wortbank | Antippen füllt die nächste Lücke. Bank: `accept[0]` jeder Lücke + `distractors` (#3927). |
 | `cloze` (`multiselect`) | „Alles Zutreffende auswählen" (Legacy-Mittel) | Exakt-Mengen-Abgleich über `accept` (alle korrekt) + `distractors` (#1195). |
 | `multiple_choice` | **Nativer Text-Multiple-Choice** (Schema v1.6, #1525) | `options` (`{text, correct?}`, eindeutige Texte) + `multiple`. Single = genau eine korrekt; Multi = Exakt-Mengen-Abgleich, keine Teilpunkte. |
 
@@ -746,6 +747,22 @@ Antworten, z. B. eine Führerscheinprüfungs-Frage) nutzt
   "sentence": "Welche Städte liegen in Deutschland?",
   "accept": ["Berlin", "Hamburg"],
   "distractors": ["Wien", "Zürich"]
+}
+```
+
+**Wortbank** (ein Muster-Drill) nutzt `cloze_mode: "tiles"`: Die Bank
+enthält den ersten `accept`-Eintrag jeder Lücke plus die `distractors`.
+Ein Distraktor darf bei keiner Lücke eine akzeptierte Antwort sein; ohne
+Distraktoren geht es nur noch um die Reihenfolge:
+
+```json
+{
+  "type": "cloze",
+  "cloze_mode": "tiles",
+  "examples": [{"content": "Ich gehe heute ins Museum."}],
+  "sentence": "Wir ___ am Samstag ___ Kino.",
+  "blanks": [{"accept": ["gehen"]}, {"accept": ["ins"]}],
+  "distractors": ["geht", "in die"]
 }
 ```
 

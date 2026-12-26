@@ -303,6 +303,7 @@ demand via the [Adding a new exercise type](adding-exercise-type.md) recipe.
 | `word_tiles` | One unambiguous word order (language) | Tiles shuffled; `accept_orderings` for variants. |
 | `cloze` (`type`) | A fact with one answer | One `<input>` per blank. |
 | `cloze` (`select`) | Single multiple choice (legacy vehicle) | Renders as tappable buttons (#1342). `accept[0]` correct + `distractors`. |
+| `cloze` (`tiles`) | Practise a sentence pattern, blanks from a word bank | A tap fills the next blank. Bank: each blank's `accept[0]` + `distractors` (#3927). |
 | `cloze` (`multiselect`) | "Select all that apply" (legacy vehicle) | Exact-set match over `accept` (all correct) + `distractors` (#1195). |
 | `multiple_choice` | **Native text multiple choice** (schema v1.6, #1525) | `options` (`{text, correct?}`, unique texts) + `multiple`. Single = exactly one correct; multi = exact-set match, no partial credit. |
 
@@ -718,6 +719,22 @@ driving-licence exam question) uses `cloze_mode: "multiselect"`:
   "sentence": "Which cities are in Germany?",
   "accept": ["Berlin", "Hamburg"],
   "distractors": ["Vienna", "Zurich"]
+}
+```
+
+**Word bank** (a pattern drill) uses `cloze_mode: "tiles"`: the bank
+holds the first `accept` entry of every blank plus the `distractors`. A
+distractor must not be an accepted answer of any blank; without
+distractors the task is only about the order:
+
+```json
+{
+  "type": "cloze",
+  "cloze_mode": "tiles",
+  "examples": [{"content": "Ich gehe heute ins Museum."}],
+  "sentence": "Wir ___ am Samstag ___ Kino.",
+  "blanks": [{"accept": ["gehen"]}, {"accept": ["ins"]}],
+  "distractors": ["geht", "in die"]
 }
 ```
 

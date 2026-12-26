@@ -13,4 +13,5 @@ export {
   ClozeSelectChoices,
   ClozeSentence,
 } from "./cloze-editor";
+export { default as ClozeTiles } from "./ClozeTiles";
 export { ClozeResult } from "./cloze-feedback";

@@ -139,8 +139,10 @@ adaptive Generator eine Karte früher oder häufiger
 vorschlagen kann - an Bewertung oder Reihenfolge ändert das
 Badge nichts.
 
-Eine **Lückentext**-Lücke gibt es in drei Spielarten: Antwort
-*eintippen*, eine Option aus einer Liste *auswählen*, oder - wenn
+Eine **Lückentext**-Lücke gibt es in vier Spielarten: Antwort
+*eintippen*, eine Option aus einer Liste *auswählen*, die Lücken
+aus einer *Wortbank* füllen (Wort antippen setzt es ein, gefüllte
+Lücke antippen legt es zurück), oder - wenn
 mehrere Antworten richtig sind - **„Alle zutreffenden
 auswählen"** (eine Mehrfachauswahl-/Checkbox-Lücke, die nur dann
 als richtig gewertet wird, wenn du genau die korrekte Menge

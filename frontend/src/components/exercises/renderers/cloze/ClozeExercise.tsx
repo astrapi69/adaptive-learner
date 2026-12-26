@@ -18,6 +18,10 @@
  *              has no typo to forgive, and the typed-answer tolerance
  *              let near-answer distractors pass as correct.
  *
+ *   "tiles"  → a word bank under the sentence (``ClozeTiles``, #3927):
+ *              the first accept of every blank plus ``distractors``.
+ *              A tile is right when it is any accept of its blank.
+ *
  * Element-attempt fan-out: one ElementAttempt per blank via
  * ``deriveClozeAttempts`` — so per-blank mastery tracking lights
  * up cleanly when one blank is consistently missed and another
@@ -54,18 +58,35 @@ import {
   ClozeResult,
   ClozeSelectChoices,
   ClozeSentence,
+  ClozeTiles,
 } from "./index";
 import type {
   ControlledExerciseProps,
   ExerciseHandle,
   ExerciseScored,
 } from "../../shell/exercise-control";
+import {
+  buildClozeWordBank,
+  isClozeTileCorrect,
+} from "../../../../lib/exercises/grading/cloze-word-bank";
 import { isClozeSelectCorrect } from "../../../../lib/exercises/grading/cloze-select-grading";
 import { isFreeTextCorrect } from "../../../../lib/exercises/grading/free-text-grading";
 
 /** The two blank-based answer modes this renderer handles (``multiselect``
  *  is dispatched to ``ClozeMultiSelect`` before it gets here). */
-type ClozeBlankMode = "type" | "select";
+type ClozeBlankMode = "type" | "select" | "tiles";
+
+/** What decides whether one blank is right. */
+interface ClozeGrading {
+  mode: ClozeBlankMode;
+  codeMode: boolean;
+  caseSensitive: boolean;
+}
+
+function clozeBlankMode(exercise: ContentLessonExercise): ClozeBlankMode {
+  const mode = exercise.cloze_mode;
+  return mode === "select" || mode === "tiles" ? mode : "type";
+}
 
 export interface ClozeExerciseProps extends ControlledExerciseProps {
   exercise: ContentLessonExercise;
@@ -95,15 +116,18 @@ function _splitOnMarkers(sentence: string): string[] {
  *  A picked option goes through exact membership: the learner chose a
  *  string from a fixed list, so there is no typo to forgive, and the
  *  typed budget would wave a near-answer distractor through as correct.
+ *  A tile is a pick too; it differs only in ``case_sensitive`` (#3927).
  *  Every grading call site in this renderer (fresh submit, post-check
  *  display, reviewed revisit) routes through here so the verdict cannot
  *  drift between them. */
 function isBlankCorrect(
   input: string,
   blank: ClozeBlank,
-  mode: ClozeBlankMode,
-  codeMode: boolean,
+  { mode, codeMode, caseSensitive }: ClozeGrading,
 ): boolean {
+  if (mode === "tiles") {
+    return isClozeTileCorrect(input, blank.accept, caseSensitive);
+  }
   if (mode === "select") return isClozeSelectCorrect(input, blank.accept);
   return isFreeTextCorrect(input, blank.accept, codeMode);
 }
@@ -116,13 +140,12 @@ function isBlankCorrect(
 function clozeReviewedResult(
   reviewedInputs: readonly string[] | null,
   blanks: readonly ClozeBlank[],
-  mode: ClozeBlankMode,
-  codeMode: boolean,
+  grading: ClozeGrading,
 ): { correct: number; total: number } | null {
   if (!reviewedInputs) return null;
   return {
     correct: blanks.filter((blank, i) =>
-      isBlankCorrect(reviewedInputs[i] ?? "", blank, mode, codeMode),
+      isBlankCorrect(reviewedInputs[i] ?? "", blank, grading),
     ).length,
     total: blanks.length,
   };
@@ -149,9 +172,13 @@ function ClozeExercise(
   const sentence = exercise.sentence ?? "";
   const blanks = useMemo(() => exercise.blanks ?? [], [exercise.blanks]);
   // ``multiselect`` is handled by the dispatch wrapper before reaching
-  // this blank-based renderer, so only type/select arrive here.
-  const mode: ClozeBlankMode =
-    exercise.cloze_mode === "select" ? "select" : "type";
+  // this blank-based renderer, so it never arrives here.
+  const mode = clozeBlankMode(exercise);
+  const grading: ClozeGrading = {
+    mode,
+    codeMode,
+    caseSensitive: exercise.case_sensitive === true,
+  };
   const reviewedCloze = reviewed?.kind === "cloze" ? reviewed : null;
 
   const [inputs, setInputs] = useState<string[]>(() =>
@@ -174,14 +201,18 @@ function ClozeExercise(
     });
   }, [exercise.id, exercise.distractors, blanks, mode]);
 
+  const wordBank = useMemo(
+    () => (mode === "tiles" ? buildClozeWordBank(exercise) : []),
+    [exercise, mode],
+  );
+
   const segments = _splitOnMarkers(sentence);
   const allFilled = inputs.length > 0 && inputs.every((s) => s.trim() !== "");
 
   const reviewedResult = clozeReviewedResult(
     reviewedCloze ? reviewedCloze.inputs : null,
     blanks,
-    mode,
-    codeMode,
+    grading,
   );
 
   const { submitted, submit, reset } = useControlledExercise({
@@ -193,7 +224,7 @@ function ClozeExercise(
     reviewedResult,
     score: (): ExerciseScored => {
       const perCorrect = blanks.map((blank, i) =>
-        isBlankCorrect(inputs[i], blank, mode, codeMode),
+        isBlankCorrect(inputs[i], blank, grading),
       );
       return {
         correct: perCorrect.filter(Boolean).length,
@@ -213,7 +244,7 @@ function ClozeExercise(
   // Per-blank correctness for the post-check display. Derived (not
   // stored): inputs are frozen once submitted, so this stays stable.
   const perBlankCorrect = submitted
-    ? blanks.map((blank, i) => isBlankCorrect(inputs[i], blank, mode, codeMode))
+    ? blanks.map((blank, i) => isBlankCorrect(inputs[i], blank, grading))
     : blanks.map(() => false);
 
   const handleChange = (idx: number, value: string) => {
@@ -303,7 +334,20 @@ function ClozeExercise(
         testId="cloze-hint-button"
       />
 
-      {mode === "select" ? (
+      {mode === "tiles" && (
+        <ClozeTiles
+          playful={playful}
+          segments={segments}
+          blanks={blanks}
+          bank={wordBank}
+          submitted={submitted}
+          inputs={inputs}
+          perBlankCorrect={perBlankCorrect}
+          onChange={handleChange}
+          codeMode={codeMode}
+        />
+      )}
+      {mode === "select" && (
         <ClozeSelectChoices
           playful={playful}
           segments={segments}
@@ -314,7 +358,8 @@ function ClozeExercise(
           perBlankCorrect={perBlankCorrect}
           onChange={handleChange}
         />
-      ) : (
+      )}
+      {mode === "type" && (
         <ClozeSentence
           segments={segments}
           blanks={blanks}
