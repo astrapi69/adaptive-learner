@@ -26,9 +26,9 @@ const SRC = join(process.cwd(), "src");
 
 /** Lists covered by a descendant rule, path:line of the opening tag. */
 const ALLOWLIST: Record<string, string> = {
-  "components/settings/backup/BackupCompare.tsx:429":
+  "components/settings/backup/BackupCompare.tsx:439":
     ".backup-compare-section ul sets list-style",
-  "components/settings/backup/BackupCompare.tsx:463":
+  "components/settings/backup/BackupCompare.tsx:473":
     ".backup-compare-section ul sets list-style",
 };
 
