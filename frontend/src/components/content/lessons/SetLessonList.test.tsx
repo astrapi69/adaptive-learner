@@ -6,12 +6,18 @@
  * underlying lesson filenames (identities) are only permuted - the delete
  * target passed up for any row still carries that row's original filename, so
  * progress/SRS keyed on the filename can never be orphaned by a reorder.
+ *
+ * Load failures (#4285): each storage mode rejects a lesson its own way - the
+ * API backing with the backend's ApiError (a lesson that fails validation),
+ * the Dexie backing with a 404 ApiError (file missing from the cache) or a
+ * SyntaxError (corrupt file) - so every shape gets its own case.
  */
 
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import SetLessonList from "./SetLessonList";
+import { ApiError } from "../../../api/client";
 import type { ContentSetEntry } from "../../../storage/types";
 
 const listLessons = vi.fn();
@@ -237,6 +243,87 @@ describe("SetLessonList - reorder", () => {
     expect(onRequestDelete).toHaveBeenCalledWith(
       expect.objectContaining({ filename: "epilog.json", title: "Epilog" }),
     );
+  });
+});
+
+/** Expand the list without waiting for a lesson row: a failure path has none. */
+async function renderAndExpand() {
+  render(
+    <SetLessonList
+      entry={entry()}
+      onPlayLesson={vi.fn()}
+      onRequestDelete={vi.fn()}
+      onRequestBulkDelete={vi.fn()}
+      onEditLesson={vi.fn()}
+    />,
+  );
+  fireEvent.click(screen.getByTestId("set-lessons-toggle-mein-buch"));
+  await waitFor(() => expect(listLessons).toHaveBeenCalledTimes(1));
+  await waitFor(() =>
+    expect(screen.queryByText("Loading…")).not.toBeInTheDocument(),
+  );
+}
+
+/** Let one lesson fail with ``error``; the others load as before. */
+function failLesson(filename: string, error: unknown) {
+  getLesson.mockImplementation(
+    (_source: string, _setId: string, requested: string) => {
+      if (requested === filename) return Promise.reject(error);
+      const found = LESSONS.find((l) => `${l.id}.json` === requested)!;
+      return Promise.resolve(found);
+    },
+  );
+}
+
+describe("SetLessonList - load failures (#4285, today's behaviour)", () => {
+  it("API mode: one lesson the backend refuses empties the whole list", async () => {
+    failLesson("kapitel-1.json", new ApiError(400, "Lesson failed validation"));
+    await renderAndExpand();
+    expect(
+      screen.queryAllByTestId(/^set-lesson-mein-buch-.+\.json$/),
+    ).toHaveLength(0);
+    expect(
+      screen.getByText("This set has no lessons yet."),
+    ).toBeInTheDocument();
+  });
+
+  it("Dexie mode: one lesson missing from the cache empties the whole list", async () => {
+    failLesson(
+      "kapitel-1.json",
+      new ApiError(
+        404,
+        "Lesson kapitel-1.json not found in user-generated/mein-buch",
+      ),
+    );
+    await renderAndExpand();
+    expect(
+      screen.queryAllByTestId(/^set-lesson-mein-buch-.+\.json$/),
+    ).toHaveLength(0);
+    expect(
+      screen.getByText("This set has no lessons yet."),
+    ).toBeInTheDocument();
+  });
+
+  it("Dexie mode: one lesson with a corrupt file empties the whole list", async () => {
+    failLesson(
+      "kapitel-1.json",
+      new SyntaxError("Unexpected end of JSON input"),
+    );
+    await renderAndExpand();
+    expect(
+      screen.queryAllByTestId(/^set-lesson-mein-buch-.+\.json$/),
+    ).toHaveLength(0);
+    expect(
+      screen.getByText("This set has no lessons yet."),
+    ).toBeInTheDocument();
+  });
+
+  it("a listing that fails reads as an empty set", async () => {
+    listLessons.mockRejectedValue(new ApiError(500, "listing failed"));
+    await renderAndExpand();
+    expect(
+      screen.getByText("This set has no lessons yet."),
+    ).toBeInTheDocument();
   });
 });
 
