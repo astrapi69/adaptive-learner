@@ -26,6 +26,11 @@ O **Criador de Lições** em `/create-lesson` é um assistente de
   exercício do núcleo podem ser criados, alterados e adicionados
   manualmente - incluindo **escolha múltipla** nativa com um
   controlo destacado de **resposta única/múltipla**.
+- Enquanto editas um exercício, ao lado aparece uma
+  **Pré-visualização**: o exercício como os alunos o veem, e podes
+  experimentá-lo. Em ecrãs estreitos, como o telemóvel, alternas entre
+  os dois com **Editor** e **Pré-visualização**. A pré-visualização
+  não guarda nada e não dá XP.
 - O **Ditado** (ditado de áudio) está disponível diretamente no
   seletor de tipos de exercício; carregas o clip de áudio como
   ficheiro (incorporado na lição) ou indicas um caminho de asset.

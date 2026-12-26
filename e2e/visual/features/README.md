@@ -124,6 +124,7 @@ Baseline zu committen.
 | Erklärungen generieren - Opt-in-Kontrollkästchen unter der Aufgabentyp-Auswahl im Buchtext-Schritt (#2992) | `create-lesson/erklaerungen-opt-in.png` | `create-lesson/erklaerungen-opt-in.mobile.png` | v2.15.0+ |
 | Create-Lesson - Entwurfs-Hinweis "Entwurf gefunden" mit "Neu starten" und "Fortsetzen" über einem gespeicherten Autosave-Entwurf; jeder andere Creator-Shot wählt "Neu starten" (#3227) | `create-lesson/entwurf-hinweis.png` | `create-lesson/entwurf-hinweis.mobile.png` | #3227 |
 | Erklärung im Inline-Editor - Markdown-Feld mit eingefügter Vorlage und Zeichenzähler; der Knopf "Vorlage einfügen" erscheint nur bei leerem Feld (#2992) | `exercise-explanation/editor-feld.png` | `exercise-explanation/editor-feld.mobile.png` | v2.15.0+ |
+| Übungs-Vorschau im Lesson Creator - Desktop: Felder links, die Übung rechts, wie der Lernende sie sieht; Telefon: Umschalter "Editor"/"Vorschau" mit gewählter Vorschau (#4141) | `create-lesson/uebungs-vorschau.png` | `create-lesson/uebungs-vorschau.mobile.png` | #4141 <!-- shot-pending: rendered at the next release --> |
 
 > Die PNGs entstehen einmal pro Release im Workflow `feature-screenshots.yml`
 > und werden vor dem Commit geprüft. Ein PR mit neuem Feature ergänzt hier

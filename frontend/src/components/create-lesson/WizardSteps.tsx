@@ -12,6 +12,7 @@
 import CardEditor, {MIN_CARDS} from "./CardEditor";
 import ExerciseGenerator, {MIN_EXERCISES_TO_ADVANCE} from "./ExerciseGenerator";
 import ReviewStep from "./ReviewStep";
+import {previewContextOf} from "./preview/ExercisePreview";
 import FormHint from "../../shared/forms/FormHint";
 import type {ExerciseGenConfig} from "../../lib/exercises";
 import type {
@@ -132,6 +133,7 @@ export default function WizardSteps({
                         onUpdate={onUpdateExercise}
                         onAdd={onAddExercise}
                         cardIds={cards.map((card) => card.id)}
+                        previewContext={previewContextOf(meta)}
                     />
                     {exerciseError && (
                         <FormHint
