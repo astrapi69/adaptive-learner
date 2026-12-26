@@ -100,4 +100,4 @@ predates the PR-only channel to develop and is keyed by its commit.
 | 2026-12-24 | `c8288132a` | #4237 | architecture.md "Persistence - dual storage abstraction" no longer says every page reads via getStorage(); where a use case exists, the page reads through it (#4233). |
 | 2026-12-25 | `9efc13ab6` | #4256 | .claude/rules/architecture.md drops "License validation offline (signed keys, no license server)", a leftover of the removed licensing infrastructure that the same file already declares gone. |
 | 2026-12-25 | `9efc13ab6` | #4256 | `.claude/rules/architecture.md` drops the stale offline license validation line; the same file already declares licensing removed. |
-| 2026-12-26 | `e5028329f` | #4291 | pr-policy.md and quality-checks.md say that a pull request, a documentation-only one included, runs the backend tests that read what it changes. |
+| 2026-12-26 | `e5028329f` | #4299 | pr-policy.md and quality-checks.md say that a pull request, a documentation-only one included, runs the backend tests that read what it changes. |
