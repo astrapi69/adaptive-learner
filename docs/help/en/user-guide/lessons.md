@@ -115,8 +115,10 @@ transparency: you can see why the adaptive generator may surface
 a card earlier or more often - the badge never changes scoring or
 ordering.
 
-A **cloze** gap comes in three flavours: *type* the answer,
-*select* one option from a list, or - when several answers are
+A **cloze** gap comes in four flavours: *type* the answer,
+*select* one option from a list, fill the gaps from a *word bank*
+(tap a word to place it, tap a filled gap to put it back), or - when
+several answers are
 correct - **"select all that apply"** (a multi-select / checkbox
 gap that is only marked right when you pick exactly the correct
 set, no more and no fewer). The multi-answer variant lets authors
