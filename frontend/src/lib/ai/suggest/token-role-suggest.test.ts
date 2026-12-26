@@ -15,6 +15,7 @@
  * roles.
  */
 
+import lessonSchema from "learn-content-engine/schema/lesson.schema.json";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -136,7 +137,9 @@ describe("suggestTokenRoles: boundaries", () => {
   });
 
   it("pins the schema's cap so a schema bump is noticed here", () => {
-    expect(MAX_TOKEN_ROLES).toBe(10);
+    const tokenRoles = lessonSchema.$defs.Card.properties.token_roles;
+    const list = tokenRoles.anyOf.find((option) => option.type === "array");
+    expect(MAX_TOKEN_ROLES).toBe(list?.maxItems);
   });
 });
 

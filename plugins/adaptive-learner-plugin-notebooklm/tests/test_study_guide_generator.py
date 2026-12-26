@@ -87,9 +87,11 @@ def test_build_prompt_truncates_sessions_when_over_budget() -> None:
             }
         )
     p = build_prompt(project={"topic": "x", "goal": "y", "sessions": sessions})
-    # Some truncation marker must appear because we ran past the
-    # budget on at least one block.
-    assert "[...truncated...]" in p or len(p) <= 50_000
+    assert p.endswith("[...truncated...]")
+    # Shorter than the transcripts alone: the oldest sessions are gone.
+    assert len(p) < 10 * 5000
+    assert "2026-05-01" in p
+    assert "2026-05-10" not in p
 
 
 def test_parse_response_strips_outer_markdown_fence() -> None:

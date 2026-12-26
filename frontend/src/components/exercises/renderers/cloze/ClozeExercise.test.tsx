@@ -13,6 +13,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import ClozeExercise from "./ClozeExercise";
+import { hintControls } from "../../../../test/hint-controls";
 import type { ContentLessonExercise } from "../../../../storage/types";
 
 const SINGLE_BLANK: ContentLessonExercise = {
@@ -664,11 +665,10 @@ describe("ClozeExercise: hint affordance (#3168, one surface)", () => {
     hint: "Denk daran, warum man className statt class schreibt.",
   };
 
-  it("renders ONLY the XP hint button, never the old cloze-hint-show link", () => {
+  it("renders ONLY the XP hint button", () => {
     render(<ClozeExercise exercise={WITH_HINT} onComplete={vi.fn()} />);
     expect(screen.getByTestId("cloze-hint-button-reveal")).toBeInTheDocument();
-    expect(screen.queryByTestId("cloze-hint-show")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("cloze-hint")).not.toBeInTheDocument();
+    expect(hintControls()).toHaveLength(1);
   });
 
   it("the first paid reveal shows the AUTHORED hint text", () => {
@@ -677,13 +677,12 @@ describe("ClozeExercise: hint affordance (#3168, one surface)", () => {
     expect(screen.getByTestId("cloze-hint-button-hint-0")).toHaveTextContent(
       "Denk daran, warum man className statt class schreibt.",
     );
-    expect(screen.queryByTestId("cloze-hint-show")).not.toBeInTheDocument();
   });
 
   it("keeps the XP hint button (generated stages) when exercise.hint is absent", () => {
     render(<ClozeExercise exercise={SINGLE_BLANK} onComplete={vi.fn()} />);
     expect(screen.getByTestId("cloze-hint-button-reveal")).toBeInTheDocument();
-    expect(screen.queryByTestId("cloze-hint-show")).not.toBeInTheDocument();
+    expect(hintControls()).toHaveLength(1);
   });
 
   it("hides every hint affordance after submit", () => {
@@ -693,6 +692,6 @@ describe("ClozeExercise: hint affordance (#3168, one surface)", () => {
     });
     fireEvent.click(screen.getByTestId("cloze-submit"));
     expect(screen.queryByTestId("cloze-hint-button")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("cloze-hint-show")).not.toBeInTheDocument();
+    expect(hintControls()).toHaveLength(0);
   });
 });

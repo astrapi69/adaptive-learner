@@ -38,6 +38,7 @@ import WordTilesExercise, {
   isWordTilesCorrect,
   wordTilesPerTileCorrect,
 } from "./WordTilesExercise";
+import { hintControls } from "../../../../test/hint-controls";
 import type { ContentLessonExercise } from "../../../../storage/types";
 
 const EXERCISE: ContentLessonExercise = {
@@ -351,15 +352,12 @@ describe("WordTilesExercise: duplicate tokens graded by string (#1544)", () => {
 });
 
 describe("WordTilesExercise: hint affordance (#3168, one surface)", () => {
-  it("renders ONLY the XP hint button, never the old word-tiles-hint-show link", () => {
+  it("renders ONLY the XP hint button", () => {
     render(<WordTilesExercise exercise={EXERCISE} onComplete={vi.fn()} />);
     expect(
       screen.getByTestId("word-tiles-hint-button-reveal"),
     ).toBeInTheDocument();
-    expect(
-      screen.queryByTestId("word-tiles-hint-show"),
-    ).not.toBeInTheDocument();
-    expect(screen.queryByTestId("word-tiles-hint")).not.toBeInTheDocument();
+    expect(hintControls()).toHaveLength(1);
   });
 
   it("the first paid reveal shows the AUTHORED hint text", () => {
@@ -368,9 +366,6 @@ describe("WordTilesExercise: hint affordance (#3168, one surface)", () => {
     expect(
       screen.getByTestId("word-tiles-hint-button-hint-0"),
     ).toHaveTextContent("Two short words");
-    expect(
-      screen.queryByTestId("word-tiles-hint-show"),
-    ).not.toBeInTheDocument();
   });
 
   it("keeps the XP hint button (generated stages) when exercise.hint is absent", () => {
@@ -379,9 +374,7 @@ describe("WordTilesExercise: hint affordance (#3168, one surface)", () => {
     expect(
       screen.getByTestId("word-tiles-hint-button-reveal"),
     ).toBeInTheDocument();
-    expect(
-      screen.queryByTestId("word-tiles-hint-show"),
-    ).not.toBeInTheDocument();
+    expect(hintControls()).toHaveLength(1);
   });
 
   it("hides every hint affordance after submit", () => {
@@ -392,9 +385,7 @@ describe("WordTilesExercise: hint affordance (#3168, one surface)", () => {
     expect(
       screen.queryByTestId("word-tiles-hint-button"),
     ).not.toBeInTheDocument();
-    expect(
-      screen.queryByTestId("word-tiles-hint-show"),
-    ).not.toBeInTheDocument();
+    expect(hintControls()).toHaveLength(0);
   });
 });
 

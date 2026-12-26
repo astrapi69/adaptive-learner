@@ -29,6 +29,7 @@ import {
   setLessonAutoAdvanceEnabled,
 } from "../../../../hooks/settings/useLessonAutoAdvance";
 import { LessonModeProvider } from "../../../../hooks/lesson/modes/useLessonMode";
+import { hintControls } from "../../../../test/hint-controls";
 import type { ContentLessonExercise } from "../../../../storage/types";
 
 const EXERCISE: ContentLessonExercise = {
@@ -297,13 +298,12 @@ describe("FreeTextExercise: submit lifecycle", () => {
 });
 
 describe("FreeTextExercise: hint affordance (#3168, one surface)", () => {
-  it("renders ONLY the XP hint button, never the old free-text-hint-show link", () => {
+  it("renders ONLY the XP hint button", () => {
     render(<FreeTextExercise exercise={EXERCISE} onComplete={vi.fn()} />);
     expect(
       screen.getByTestId("free-text-hint-button-reveal"),
     ).toBeInTheDocument();
-    expect(screen.queryByTestId("free-text-hint-show")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("free-text-hint")).not.toBeInTheDocument();
+    expect(hintControls()).toHaveLength(1);
   });
 
   it("the first paid reveal shows the AUTHORED hint text", () => {
@@ -312,7 +312,6 @@ describe("FreeTextExercise: hint affordance (#3168, one surface)", () => {
     expect(
       screen.getByTestId("free-text-hint-button-hint-0"),
     ).toHaveTextContent("It starts with M.");
-    expect(screen.queryByTestId("free-text-hint-show")).not.toBeInTheDocument();
   });
 
   it("keeps the XP hint button (generated stages) when exercise.hint is absent", () => {
@@ -321,7 +320,7 @@ describe("FreeTextExercise: hint affordance (#3168, one surface)", () => {
     expect(
       screen.getByTestId("free-text-hint-button-reveal"),
     ).toBeInTheDocument();
-    expect(screen.queryByTestId("free-text-hint-show")).not.toBeInTheDocument();
+    expect(hintControls()).toHaveLength(1);
   });
 
   it("hides every hint affordance after submit", () => {
@@ -333,7 +332,7 @@ describe("FreeTextExercise: hint affordance (#3168, one surface)", () => {
     expect(
       screen.queryByTestId("free-text-hint-button"),
     ).not.toBeInTheDocument();
-    expect(screen.queryByTestId("free-text-hint-show")).not.toBeInTheDocument();
+    expect(hintControls()).toHaveLength(0);
   });
 });
 

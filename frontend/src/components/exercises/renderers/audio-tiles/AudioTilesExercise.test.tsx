@@ -34,6 +34,7 @@ vi.mock("../../shared/ListenFirstAudio", () => ({
 }));
 
 import AudioTilesExercise from "./AudioTilesExercise";
+import { hintControls } from "../../../../test/hint-controls";
 import type { ContentLessonExercise } from "../../../../storage/types";
 
 const EXERCISE: ContentLessonExercise = {
@@ -180,7 +181,7 @@ describe("AudioTilesExercise: reviewed reconstruction", () => {
 });
 
 describe("AudioTilesExercise: hint affordance (#3168, one surface)", () => {
-  it("routes the authored hint through the XP button; no old word-tiles-hint-show link", () => {
+  it("routes the authored hint through the XP button", () => {
     const withHint: ContentLessonExercise = {
       ...EXERCISE,
       hint: "Literally 'until the re-seeing'.",
@@ -193,9 +194,7 @@ describe("AudioTilesExercise: hint affordance (#3168, one surface)", () => {
         onComplete={vi.fn()}
       />,
     );
-    expect(
-      screen.queryByTestId("word-tiles-hint-show"),
-    ).not.toBeInTheDocument();
+    expect(hintControls()).toHaveLength(1);
     fireEvent.click(screen.getByTestId("audio-tiles-hint-button-reveal"));
     expect(
       screen.getByTestId("audio-tiles-hint-button-hint-0"),
@@ -211,9 +210,7 @@ describe("AudioTilesExercise: hint affordance (#3168, one surface)", () => {
         onComplete={vi.fn()}
       />,
     );
-    expect(
-      screen.queryByTestId("word-tiles-hint-show"),
-    ).not.toBeInTheDocument();
+    expect(hintControls()).toHaveLength(0);
     expect(
       screen.queryByTestId("audio-tiles-hint-button"),
     ).not.toBeInTheDocument();
