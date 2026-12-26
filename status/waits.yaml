@@ -43,8 +43,26 @@ issues:
   adaptive-learner#3927:
     summary: "pattern drill: a cloze with worked examples, answered by typing or word tiles"
     waits: nothing
-    detail: "The engine's tiles mode is in the app since the re-pin to 0.43.0 (#4284); the app accepts it but shows typed blanks. The word bank is the work left."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4284
+    detail: "The word bank is in (#4314). Left: a choice of the answer form in the lesson wizard, and one pilot drill in real content."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4314
+    checked: 2026-12-26
+  adaptive-learner#4311:
+    summary: "tests turn red for harmless changes: numbers that move with normal work"
+    waits: nothing
+    detail: "Follow-up of the audit #4304; the issue lists each finding with its fix."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4311
+    checked: 2026-12-26
+  adaptive-learner#4312:
+    summary: "gate tests cut real files at headings and step names"
+    waits: nothing
+    detail: "Follow-up of the audit #4304; the issue lists each finding with its fix."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4312
+    checked: 2026-12-26
+  adaptive-learner#4313:
+    summary: "pinned tests, the rest: class strings, tuning values, ids that are gone"
+    waits: nothing
+    detail: "Follow-up of the audit #4304; the issue lists each finding with its fix. Fix a finding when its file is touched anyway."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4313
     checked: 2026-12-26
   adaptive-learner#3875:
     summary: "ER diagrams need a zoom and pan viewer instead of horizontal scroll"
