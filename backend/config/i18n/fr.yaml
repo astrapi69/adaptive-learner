@@ -2756,6 +2756,8 @@ content:
     bulk_action_delete: "Supprimer les leçons"
     bulk_deleted: "{n} leçons supprimées."
     bulk_delete_failed: "Impossible de supprimer les leçons."
+    lesson_load_failed: "Impossible de charger cette leçon."
+    list_load_failed: "Impossible de charger les leçons de ce set."
   lesson_order:
     move_up: "Déplacer la leçon {title} vers le haut"
     move_down: "Déplacer la leçon {title} vers le bas"

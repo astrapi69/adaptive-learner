@@ -291,6 +291,17 @@ jobs:
         working-directory: backend
         run: poetry run python ../scripts/generate_er_diagrams.py --check
 
+      # #4291: the tests of that gate read frontend/src/storage/dexie/*.ts
+      # through read_text, so testmon never selects them for a Dexie change,
+      # and the backend filter does not match frontend/. #4280 re-indented
+      # db-rows.ts: the gate above passed, the test's seed anchor matched
+      # nothing, and develop turned red on the push after the merge. They
+      # run here on every data_model PR; a push runs the full suite anyway.
+      - name: Data-model ER diagram tests on data_model changes (#4291)
+        if: github.event_name == 'pull_request' && needs.changes.outputs.data_model == 'true' && needs.changes.outputs.i18n_only != 'true'
+        working-directory: backend
+        run: poetry run pytest -q tests/test_generate_er_diagrams.py
+
       # Dead-code ratchet, Python side (#3047): vulture over backend/app plus
       # every plugin package against the list baseline. The weekly
       # dead-code.yml stays the full-scope report; running the side a PR can
