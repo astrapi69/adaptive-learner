@@ -16,12 +16,6 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
-  adaptive-learner#4141:
-    summary: "lesson creator: a live preview of the edited exercise beside the editor"
-    waits: decision
-    detail: "Asked for again on 2026-12-22 (from an iPhone), raised to P2 and built in draft PR #4200 (catalog texts in #4199); the PR waits for the owner's device check (iPhone and desktop) before it is merged."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4200
-    checked: 2026-12-23
   adaptive-learner#4233:
     summary: "the application layer between the UI and getStorage(), one use case at a time"
     waits: nothing
@@ -40,31 +34,12 @@ issues:
     detail: "Deliberately deferred (P4); reading the current Anki export format needs a zstd decoder, a new dependency that is the owner's call."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4253
     checked: 2026-12-25
-  learn-content-engine#284:
-    summary: "quality check for development provenance in text learners see"
-    waits: nothing
-    detail: "Measured 2026-12-15 across 10 content repositories: no development provenance left after adaptive-learner-content#258; a rule for \"(Phase\" in learner-visible text with an exemption marker is being built (option A in the issue)."
-    evidence: https://github.com/astrapi69/learn-content-engine/issues/284
-    checked: 2026-12-15
-  learn-content-engine#285:
-    summary: "quality rule: a maximum lesson length of 18 minutes, lifted by a per-lesson justification"
-    waits: nothing
-    detail: "The rule, the field, the issue id and the tests are written in the issue; the 35 lessons above 18 minutes are listed for the re-pin round."
-    evidence: https://github.com/astrapi69/learn-content-engine/issues/285
-    checked: 2026-12-10
   adaptive-learner#3927:
     summary: "pattern drill: a cloze with worked examples, answered by typing or word tiles"
-    waits: issue
-    detail: "The inline examples are in every lesson runner since #3926 closed (2026-12-17); still needs the engine's tiles mode (engine#283); the pilot condition stays in the issue."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3927
-    checked: 2026-12-17
-    blocked_by: [learn-content-engine#283]
-  learn-content-engine#283:
-    summary: "cloze_mode tiles: blanks filled from a word bank"
-    waits: nothing
-    detail: "Built in learn-content-engine#288 (open): cloze_mode tiles, schema 1.21, rules E-CLOZE-TILES-DISJOINT and W-CLOZE-TILES-NO-DISTRACTORS; the author picks the form through cloze_mode."
+    waits: external
+    detail: "The engine's tiles mode is merged (engine#288, 2026-12-26) and not released yet; the app needs the engine release and its re-pin first. The pilot condition stays in the issue."
     evidence: https://github.com/astrapi69/learn-content-engine/pull/288
-    checked: 2026-12-15
+    checked: 2026-12-26
   adaptive-learner#3875:
     summary: "ER diagrams need a zoom and pan viewer instead of horizontal scroll"
     waits: decision
@@ -73,11 +48,10 @@ issues:
     checked: 2026-12-23
   adaptive-learner#3853:
     summary: "maximum lesson length rule with a justified exception, in the engine"
-    waits: issue
-    detail: "The owner set the cap to 18 minutes; the rule and the justification field come with the engine release (engine#285), then the re-pin here with make sync-schema."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3853#issuecomment-7588061806
-    checked: 2026-12-10
-    blocked_by: [learn-content-engine#285]
+    waits: external
+    detail: "The 18-minute rule and its justification field are merged in the engine (engine#289, 2026-12-26) and not released yet; then the re-pin here with make sync-schema."
+    evidence: https://github.com/astrapi69/learn-content-engine/pull/289
+    checked: 2026-12-26
   adaptive-learner#3849:
     summary: "daily goal and today plan (umbrella)"
     waits: issue
@@ -110,12 +84,6 @@ issues:
     detail: "The direction (stable ids on export and share first) is stated in the issue."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3407
     checked: 2026-10-29
-  adaptive-learner#3270:
-    summary: "frontend Prettier reformat and blocking check"
-    waits: decision
-    detail: "The reformat is PR #4136; it re-fingerprints 11 CodeQL alerts, so its merge needs the owner's call on the CodeQL check. v2.19.0 is out, so the call can be made now."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4136
-    checked: 2026-12-18
 
   adaptive-learner#3151:
     summary: "websockets 17, isort 9 and filelock 4 bumps"
@@ -142,27 +110,9 @@ issues:
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3148
     checked: 2026-10-29
 
-  learn-content-engine#281:
-    summary: "manifest schema_version description makes two false claims"
-    waits: nothing
-    detail: "Ships with the next engine release."
-    evidence: https://github.com/astrapi69/learn-content-engine/issues/281
-    checked: 2026-10-29
   learn-content-engine#232:
     summary: "sung and chanted lessons with audio provenance"
     waits: nothing
     detail: "Deferred by the owner on 2026-11-26 (P4); the five open questions are answered when the work starts."
     evidence: https://github.com/astrapi69/learn-content-engine/issues/232#issuecomment-7200997753
     checked: 2026-11-27
-  adaptive-learner-content-template#91:
-    summary: "validate_content.py takes quality minimums and language rules from the engine"
-    waits: nothing
-    detail: "Unblocked: the blocking-warnings switch of #83 merged on 2026-12-24 (#113); the order in the issue starts with alc-books and alc-traffic-knowledge declaring purpose on their 8 lessons."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/pull/113
-    checked: 2026-12-24
-  alc-books#54:
-    summary: "check a lesson set against the book it is made from: sentences, values, code blocks, table rows"
-    waits: decision
-    detail: "Built on the owner's word of 2026-12-24: adaptive-learner-content-template#114 and its 10 mirror pull requests (alc-books#61 closes the issue), all checks green. Merging them is the owner's act: the content repositories are not on the relevance list."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/pull/114
-    checked: 2026-12-24
