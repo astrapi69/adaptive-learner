@@ -105,6 +105,10 @@ Set als eigenes Repository zu teilen:
   herunterladen.
 - **Als Content-Set exportieren** - ein Content-Set als `.zip`
   herunterladen (Manifest + Lektionen).
+- **Senden** - öffnet das Teilen-Menü deines Geräts mit dem Set als
+  Datei, etwa für Mail oder Messenger. Auf dem iPhone ist das die
+  `.zip`; andere Browser teilen keine ZIP-Dateien, dort ist es eine
+  `.txt` mit demselben Inhalt.
 - **Für die Community bereitstellen** - führt zu einem **Pull Request**
   im offiziellen Inhalts-Repository. Die Lektions-JSON landet am
   richtigen Pfad im Inhaltsbaum, und die Validierung des Repositorys
@@ -160,8 +164,8 @@ Schwächen und deine häufigen Fehlermuster.
 ## Eine Lektion importieren
 
 Klicke auf der Seite **Import** auf **Lektion importieren**, wähle
-eine `.json`-Lektion oder ein `.zip`-Set, und die App validiert sie
-und zeigt eine Vorschau. Bestätige, um sie zu „Meine Lektionen"
+eine `.json`-Lektion oder ein Set als `.zip` oder `.txt`, und die App
+validiert sie und zeigt eine Vorschau. Bestätige, um sie zu „Meine Lektionen"
 hinzuzufügen. Ist die Datei ungültig, siehst du einen konkreten Grund
 statt eines kaputten Imports.
 

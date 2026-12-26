@@ -94,6 +94,10 @@ request and is needed for sharing a whole set as your own repository:
 - **Export** - download the lesson as a single `.json` file.
 - **Export as set** - download a content-set `.zip` (manifest +
   lessons).
+- **Send** - opens your device's share menu with the set as a file, for
+  example for mail or a messenger. On an iPhone this is the `.zip`;
+  other browsers do not share ZIP files, there it is a `.txt` with the
+  same content.
 - **Share with Community** - leads to a **pull request** in the
   official content repository. The lesson JSON lands at the right path
   in the content tree, and the repository's validation runs
@@ -146,7 +150,7 @@ chat, your strengths and weaknesses and your frequent error patterns.
 ## Import a lesson
 
 On the **Import** page, click **Import Lesson**, choose a `.json`
-lesson or a `.zip` set, and the app validates it and shows a preview.
+lesson or a set as `.zip` or `.txt`, and the app validates it and shows a preview.
 Confirm to add it to My Lessons. If the file is invalid you'll see a
 specific reason rather than a broken import.
 

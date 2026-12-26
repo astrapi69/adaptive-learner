@@ -2861,7 +2861,7 @@
     "import_lesson": {
       "button": "Εισαγωγή μαθήματος",
       "modal_title": "Εισαγωγή μαθήματος",
-      "choose_file": "Επιλέξτε αρχείο .json ή .zip",
+      "choose_file": "Επιλέξτε αρχείο .json, .zip ή .txt",
       "invalid": "Μη έγκυρο αρχείο",
       "preview": "{title} · {lang} · {lessons} μαθήματα · {exercises} ασκήσεις",
       "import": "Εισαγωγή",

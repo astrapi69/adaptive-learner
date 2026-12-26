@@ -2648,7 +2648,7 @@ content:
   import_lesson:
     button: "Ders içe aktar"
     modal_title: "Bir ders içe aktar"
-    choose_file: ".json veya .zip dosyası seç"
+    choose_file: ".json, .zip veya .txt dosyası seç"
     invalid: "Geçersiz dosya"
     preview: "{title} · {lang} · {lessons} ders · {exercises} alıştırma"
     import: "İçe aktar"

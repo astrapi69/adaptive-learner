@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 
 import { generateLessonFromAnalysis } from "../../analysis/analysis-to-lesson";
-import { buildContentSetZip, lessonJson } from "../lesson-export";
+import { buildContentSetText, buildContentSetZip, lessonJson } from "../lesson-export";
 import {
   asImportedCopy,
   MAX_IMPORT_FILE_SIZE,
@@ -170,7 +170,7 @@ describe("parseImportFile — ZIP language pair (#3244)", () => {
 
 describe("parseImportFile — unsupported", () => {
   it("rejects an unsupported extension", async () => {
-    const file = new File(["x"], "notes.txt");
+    const file = new File(["x"], "notes.pdf");
     const result = await parseImportFile(file);
     expect(result.ok).toBe(false);
     expect(result.error).toMatch(/unsupported/i);
@@ -300,5 +300,59 @@ describe("round-trip export -> import (#1672)", () => {
     const result = await parseImportFile(file);
     expect(result.ok).toBe(true);
     expect(result.set?.lessons[0].cards[0].image).toBe(dataUri);
+  });
+});
+
+describe("parseImportFile - set as .txt (#4276)", () => {
+  const META = {
+    set_id: "mein-set",
+    title: "Mein Set äöü",
+    language: "es",
+    target_language: "es",
+    source_language: "de",
+    level: "A1",
+    description: "Kurz",
+  };
+  const textFile = (content: BlobPart, name = "mein-set-set.txt") =>
+    new File([content], name, { type: "text/plain" });
+
+  it("imports the same set as the ZIP does", async () => {
+    const lessons = [
+      { ...lesson(), id: "01-a" },
+      { ...lesson(), id: "02-b" },
+    ];
+    const fromText = await parseImportFile(textFile(buildContentSetText(META, lessons)));
+    const zip = await buildContentSetZip(META, lessons);
+    const fromZip = await parseImportFile(new File([zip], "mein-set-set.zip"));
+    expect(fromText.ok).toBe(true);
+    expect(fromText).toEqual(fromZip);
+    expect(fromText.set?.lessons).toHaveLength(2);
+  });
+
+  it("keeps the valid lessons and names the broken one", async () => {
+    const broken = { id: "02-broken", title: "Broken" } as never;
+    const result = await parseImportFile(
+      textFile(buildContentSetText(META, [lesson(), broken])),
+    );
+    expect(result.ok).toBe(true);
+    expect(result.set?.lessons).toHaveLength(1);
+    expect(result.skipped).toHaveLength(1);
+    expect(result.skipped?.[0].file).toContain("02-broken");
+  });
+
+  it("reads a lesson JSON that arrived as .txt", async () => {
+    const result = await parseImportFile(textFile(lessonJson(lesson())));
+    expect(result.set?.title).toBe("Spanish travel");
+  });
+
+  it.each([
+    ["ordinary text", "Hello there", /invalid JSON/i],
+    ["a set without lessons", buildContentSetText(META, []), /no lessons/i],
+    ["a set without a manifest", '{"format":"adaptive-learner-set","lessons":[]}', /manifest/i],
+    ["JSON null", "null", /not a lesson/i],
+  ])("refuses %s with a reason", async (_label, content, reason) => {
+    const result = await parseImportFile(textFile(content));
+    expect(result.ok).toBe(false);
+    expect(result.error).toMatch(reason);
   });
 });

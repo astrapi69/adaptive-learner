@@ -2659,7 +2659,7 @@ content:
   import_lesson:
     button: "레슨 가져오기"
     modal_title: "레슨 가져오기"
-    choose_file: ".json 또는 .zip 파일 선택"
+    choose_file: ".json, .zip 또는 .txt 파일 선택"
     invalid: "잘못된 파일"
     preview: "{title} · {lang} · 레슨 {lessons}개 · 연습 {exercises}개"
     import: "가져오기"
