@@ -1,49 +1,50 @@
 #!/usr/bin/env python3
-"""Name the backend tests that exercise scripts/ or plugins/ (#3250).
+"""Name the backend tests a pull request needs beyond testmon (#3250, #4291).
 
 ``pytest --testmon`` builds its dependency graph from Python coverage of
-``backend/app`` and ``backend/tests`` only, so a PR that changes a file
-under ``scripts/`` or ``plugins/`` selects no test on a selective run,
-although backend tests drive those scripts as subprocesses and load the
-plugins through PluginForge. CI ran such pushes with "no tests ran" (run
-36006903648). This selects those tests by what their source names, the
-way testmon never can: a test that reaches into ``scripts/`` spells the
-directory (``REPO / "scripts"``, ``../scripts/x.py``), a test that loads
-a plugin imports ``adaptive_learner_<name>`` or spells ``plugins/``.
+``backend/app`` and ``backend/tests`` only. A change anywhere else selects no
+test there, although backend tests drive scripts as subprocesses, load the
+plugins through PluginForge, and read compose files, workflows, frontend
+sources and help pages. CI ran such pushes with "no tests ran" (run
+36006903648), and develop turned red after a green pull request (#4291).
+This selects those tests by what their source names:
 
-Given the changed paths (``--changed-json``, the JSON list the CI step
-gets from ``dorny/paths-filter``), the scripts area narrows to the changed
-scripts (#3922): the tests naming a changed script, by file name
-(``status_board.py``, ``check-css-size.sh``) or as an imported module
-(``import status_board``); the tests of every script that imports a
-changed one, transitively; and the tests that spell only the directory,
-which no change can be matched against. A changed script that neither it
-nor any importer is named by a test falls back to every test naming
-``scripts/`` and says so: over-selection stays the safe side.
+- a changed file outside ``backend/`` and ``plugins/``: the tests that name
+  its path, directly or through a script they run (``impacted_test_paths.py``);
+- a changed script, in addition (#3922): the tests naming it or a script that
+  imports it, and the tests that spell only the ``scripts/`` directory. A
+  script nothing names falls back to every test naming ``scripts/``;
+- a change under ``plugins/``: every test that names a plugin.
 
-Prints one test path per line on stdout; the counts go to stderr. Exits 1
-when an area selects nothing (fail closed, #2083): a change to an area no
-test names is a finding, not a pass.
+Runs before the backend is installed, so it uses the standard library only.
+Input is a file with every changed path, NUL-separated (``git diff
+--name-only -z``). Prints one test file name per line; the counts go to
+stderr. An empty answer is an answer: no backend test reads what changed. Any
+exit other than 0 means "not computed", and the caller runs the full suite.
 
 Usage::
 
-    python3 scripts/select_impacted_tests.py scripts
-    python3 scripts/select_impacted_tests.py scripts --changed-json '["scripts/x.py"]'
-    python3 scripts/select_impacted_tests.py scripts plugins --tests-dir backend/tests
+    git diff --name-only --no-renames -z origin/develop...HEAD > changed
+    python3 scripts/select_impacted_tests.py --changed-files changed
 """
 
 from __future__ import annotations
 
 import argparse
-import json
+import functools
 import re
 import sys
 from pathlib import Path
+
+from impacted_test_paths import PathIndex
 
 AREA_PATTERNS: dict[str, re.Pattern[str]] = {
     "scripts": re.compile(r"(?<![A-Za-z0-9_])scripts(?![A-Za-z0-9_])"),
     "plugins": re.compile(r"adaptive_learner_[a-z0-9_]+|(?<![A-Za-z0-9_])plugins(?![A-Za-z0-9_])"),
 }
+
+_AREAS_AND_BACKEND = ("backend", *AREA_PATTERNS)
+SELF_TEST = "test_select_impacted_tests.py"  # it reads every script of the real tree
 
 
 def select(tests_dir: Path, area: str) -> list[str]:
@@ -56,12 +57,14 @@ def select(tests_dir: Path, area: str) -> list[str]:
     )
 
 
+@functools.cache
 def _import_pattern(stem: str) -> re.Pattern[str]:
     """Matches a line that imports the script module ``stem``."""
     name = re.escape(stem)
     return re.compile(rf"(?m)^\s*(?:from\s+{name}\s+import\b|import\s+{name}\b)")
 
 
+@functools.cache
 def names_script(source: str, script: Path) -> bool:
     """True when ``source`` names ``script`` by file name or imports it.
 
@@ -113,12 +116,6 @@ def select_for_changes(tests_dir: Path, scripts_dir: Path, changed: list[str]) -
     changed_scripts = [
         scripts_dir.parent / path for path in changed if Path(path).parts[:1] == ("scripts",)
     ]
-    if not changed_scripts:
-        print(
-            "no changed path under scripts/ given - selecting every test naming scripts/",
-            file=sys.stderr,
-        )
-        return area_files
     selected = set(directory_only)
     for script in affected_scripts(changed_scripts, scripts_dir):
         selected.update(test for test in area_files if names_script(sources[test], script))
@@ -139,51 +136,72 @@ def select_for_changes(tests_dir: Path, scripts_dir: Path, changed: list[str]) -
     return sorted(selected)
 
 
+def _of_area(area: str, files: list[str]) -> set[str]:
+    """The names of an area's tests; an area no test names is a finding (#2083)."""
+    if not files:
+        raise ValueError(f"no test names {area}/ - refusing to run nothing")
+    return {Path(test).name for test in files}
+
+
+def select_for_pull_request(tests_dir: Path, scripts_dir: Path, changed: list[str]) -> list[str]:
+    """File names of the tests testmon cannot select for these paths.
+
+    A changed script counts by its exact path: a directory a script merely
+    walks (``scripts/``) would pull in the tests of every script driving it.
+
+    Raises:
+        ValueError: when a changed area is named by no test at all.
+    """
+    index = PathIndex.build(tests_dir, scripts_dir)
+    tops = {Path(path).parts[0] for path in changed}
+    outside = [path for path in changed if Path(path).parts[0] not in _AREAS_AND_BACKEND]
+    selected = index.tests_for(outside)
+    if "scripts" in tops:
+        selected |= _of_area("scripts", select_for_changes(tests_dir, scripts_dir, changed))
+        selected |= {SELF_TEST} & {test.name for test in tests_dir.glob("test_*.py")}
+        for path in changed:
+            selected |= index.tests_naming(path)
+    if "plugins" in tops:
+        selected |= _of_area("plugins", select(tests_dir, "plugins"))
+    return sorted(selected)
+
+
+def _read_changed(changed_file: Path) -> list[str]:
+    changed = [path for path in changed_file.read_text(encoding="utf-8").split("\0") if path]
+    if not changed:
+        raise ValueError(f"{changed_file} names no changed path - refusing to guess")
+    return changed
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("areas", nargs="+", choices=sorted(AREA_PATTERNS))
-    parser.add_argument("--tests-dir", default="tests", help="the backend tests directory")
-    parser.add_argument(
-        "--scripts-dir",
-        help="the scripts directory (default: scripts/ beside the tests' backend/)",
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument(
-        "--changed-json",
-        help="JSON list of the changed repo paths; narrows the scripts area (#3922)",
+        "--changed-files",
+        type=Path,
+        required=True,
+        help="file with every changed repo path, NUL-separated",
     )
+    parser.add_argument("--tests-dir", type=Path, default=Path("backend/tests"))
+    parser.add_argument("--scripts-dir", type=Path, default=Path("scripts"))
     args = parser.parse_args()
-    tests_dir = Path(args.tests_dir)
-    if not tests_dir.is_dir():
-        print(f"{tests_dir} is not a directory - nothing to select from", file=sys.stderr)
+    if not any(args.tests_dir.glob("test_*.py")):
+        print(f"no test file under {args.tests_dir} - nothing to select from", file=sys.stderr)
         return 1
-    changed: list[str] | None = None
-    if args.changed_json is not None and args.changed_json.strip():
-        try:
-            changed = json.loads(args.changed_json)
-        except json.JSONDecodeError as error:
-            print(f"--changed-json is not JSON ({error}) - refusing to guess", file=sys.stderr)
-            return 1
-        if not isinstance(changed, list) or not all(isinstance(p, str) for p in changed):
-            print("--changed-json must be a list of paths - refusing to guess", file=sys.stderr)
-            return 1
-    scripts_dir = (
-        Path(args.scripts_dir) if args.scripts_dir else tests_dir.resolve().parents[1] / "scripts"
-    )
-    selected: list[str] = []
-    for area in dict.fromkeys(args.areas):
-        if area == "scripts" and changed is not None:
-            files = select_for_changes(tests_dir, scripts_dir, changed)
-        else:
-            files = select(tests_dir, area)
-        print(f"impacted tests: {len(files)} files name {area}/", file=sys.stderr)
-        if not files:
-            print(
-                f"no test under {tests_dir} names {area}/ - refusing to run nothing",
-                file=sys.stderr,
-            )
-            return 1
-        selected.extend(f for f in files if f not in selected)
-    print("\n".join(selected))
+    try:
+        changed = _read_changed(args.changed_files)
+        names = select_for_pull_request(args.tests_dir, args.scripts_dir, changed)
+    except (OSError, ValueError, SyntaxError) as error:
+        print(f"selection not computed: {error}", file=sys.stderr)
+        return 1
+    odd = [name for name in names if not re.fullmatch(r"test_\w+\.py", name, re.ASCII)]
+    if odd:
+        print(f"unexpected test file names {odd} - refusing to pass them on", file=sys.stderr)
+        return 1
+    print(f"{len(changed)} changed paths, {len(names)} test files read them", file=sys.stderr)
+    if names:
+        print("\n".join(names))
     return 0
 
 

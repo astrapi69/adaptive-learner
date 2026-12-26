@@ -56,8 +56,8 @@ checks:
     verifies: docs/help/<lang>/developer/data-model.md equals what scripts/generate_er_diagrams.py renders from the SQLAlchemy metadata, the final Dexie schema of db.ts and scripts/data_model_areas.yaml, and the mapping leaves no gap - every table and store in exactly one area, every *_id field without a foreign key resolved, no entry naming something gone; a missing source exits 2, never green (#3828)
     rule: none (mechanism; CONTRIBUTING.md "Diagrams in help pages")
     status: active
-    wired_in: scripts/generate_er_diagrams.py --check; make sync-data-model-check (in make ci and make release-test); .github/workflows/ci.yml backend-tests step on backend, models, Dexie, mapping or page changes (#3828); backend/tests/test_generate_er_diagrams.py, run by its own backend-tests step on every data_model PR because it reads the Dexie sources through read_text (#4291)
-    probe: script_exists=backend/tests/test_generate_er_diagrams.py | make_target=sync-data-model-check | ci_step=.github/workflows/ci.yml::backend-tests::Data-model ER diagram drift gate (#3828)::generate_er_diagrams.py | ci_step=.github/workflows/ci.yml::backend-tests::Data-model ER diagram tests on data_model changes (#4291)::test_generate_er_diagrams.py
+    wired_in: scripts/generate_er_diagrams.py --check; make sync-data-model-check (in make ci and make release-test); .github/workflows/ci.yml backend-tests step on backend, models, Dexie, mapping or page changes (#3828); backend/tests/test_generate_er_diagrams.py, selected on a pull request by check impacted-tests-outside-testmon (#4291)
+    probe: script_exists=backend/tests/test_generate_er_diagrams.py | make_target=sync-data-model-check | ci_step=.github/workflows/ci.yml::backend-tests::Data-model ER diagram drift gate (#3828)::generate_er_diagrams.py
 
   - id: e2e-guard-tests
     verifies: the e2e harness never reuses a backend it did not start, keeps its own ports and data dir (#3316), and carries no committed test.only (#3439); run as a fixed step on every PR touching e2e TypeScript because the tests read their subject through read_text (#3342)
@@ -245,7 +245,7 @@ checks:
     verifies: verify_docs.py FAILs (not WARNs) on a missing basis - no theme files, no mkdocs.yml, no en.json, an unparseable catalog - so "could not check" never prints as a green pass (#2287)
     rule: quality-checks.md#gate-test-contract-five-tests-and-fail-closed-2083
     status: active
-    wired_in: backend/tests/test_verify_docs_fail_closed.py; make test; ci.yml backend pytest step (a scripts/ change runs it through the #3250 fixed step, outside testmon)
+    wired_in: backend/tests/test_verify_docs_fail_closed.py; make test; ci.yml backend pytest step (a scripts/ change runs it through the step of check impacted-tests-outside-testmon)
     probe: script_exists=backend/tests/test_verify_docs_fail_closed.py | ci_step=.github/workflows/ci.yml::backend-tests::Run backend tests (selective on PR, full on push)::pytest
 
   - id: openapi-snapshot
@@ -319,11 +319,11 @@ checks:
     probe: make_target=verify-rule-corpus-size | ci_step=.github/workflows/ci.yml::docs-verification::Verify rule corpus size::verify_rule_corpus_size.py
 
   - id: impacted-tests-outside-testmon
-    verifies: a PR that changes scripts/ or plugins/ runs the backend tests naming those trees, which pytest --testmon never selects because its graph covers backend/app and backend/tests only (#3250, CI run 36006903648 "no tests ran" on a plugins/ push); the scripts area narrows to the changed scripts, the scripts importing them and the directory-only tests, falling back to every scripts/ test for a script no test names (#3922); the selector fails closed when an area selects nothing
+    verifies: a PR runs the backend tests that read what it changes outside backend/app and backend/tests - scripts, plugins, compose files, workflows, frontend sources, help pages - which pytest --testmon never selects (#3250, CI run 36006903648 "no tests ran" on a plugins/ push; #4291, develop red after a green #4280); the 183 (test, path) pairs of the #4291 inventory are the test data; an area no test names, an unreadable tree or an unresolvable base runs the full suite
     rule: quality-checks.md#test-impact-analysis-615
     status: active
-    wired_in: scripts/select_impacted_tests.py; .github/workflows/ci.yml; backend/tests/test_select_impacted_tests.py
-    probe: script_exists=backend/tests/test_select_impacted_tests.py | ci_step=.github/workflows/ci.yml::backend-tests::Backend tests exercising changed scripts/ or plugins/ (#3250)::select_impacted_tests.py
+    wired_in: scripts/select_impacted_tests.py; scripts/impacted_test_paths.py; .github/workflows/ci.yml; backend/tests/test_select_impacted_tests.py; backend/tests/external_reads.json
+    probe: script_exists=backend/tests/test_select_impacted_tests.py | ci_step=.github/workflows/ci.yml::changes::Select the backend tests that read the changed files (#4291)::select_impacted_tests.py | ci_step=.github/workflows/ci.yml::backend-tests::Backend tests that read the changed files (#3250, #4291)::pytest
 
   - id: docker-context
     verifies: no node_modules survives the .dockerignore rules (absolute symlinks dangle in the container) - probed with synthesized paths under every COPY root of backend/Dockerfile, so a checkout without node_modules cannot pass it blind (#3253), and on every PR
