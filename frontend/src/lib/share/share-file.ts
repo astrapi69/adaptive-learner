@@ -26,8 +26,8 @@ export type ShareFileOutcome = "shared" | "cancelled" | "downloaded";
 
 /** Dependencies of {@link shareFileOrDownload}. */
 export interface ShareFileDeps {
-    /** Saves the file when sharing is not possible. */
-    download: (blob: Blob, filename: string) => void;
+    /** Saves the file when sharing is not possible; may save another format. */
+    download: (blob: Blob, filename: string) => void | Promise<void>;
     /** Defaults to the browser's ``navigator``. */
     nav?: ShareNavigator;
 }
@@ -48,14 +48,29 @@ function canShareFile(nav: ShareNavigator | undefined, file: File): boolean {
 }
 
 /**
+ * Whether the browser shares ZIP files. Only WebKit does (Safari, and every
+ * browser on an iPhone); Chromium (Chrome, Brave, Edge, Samsung Internet)
+ * shares a fixed list of types without ZIP and JSON, and its ``canShare``
+ * answers true for them all the same, so the answer has to come from the
+ * engine (#4276). An unknown browser counts as one that does not.
+ *
+ * @param userAgent - Defaults to the browser's own.
+ */
+export function sharesZipFiles(
+    userAgent: string = typeof navigator === "undefined" ? "" : navigator.userAgent,
+): boolean {
+    return userAgent.includes("AppleWebKit/") && !/Chrom(e|ium)\//.test(userAgent);
+}
+
+/**
  * Whether the browser can hand a file to the share sheet. Probes with a
- * small JSON file, which every share target that takes files accepts.
+ * small text file, a type every engine that shares files accepts.
  *
  * @param nav - Defaults to the browser's ``navigator``.
  */
 export function canShareFiles(nav: ShareNavigator | undefined = browserNavigator()): boolean {
     if (typeof File === "undefined") return false;
-    return canShareFile(nav, new File(["{}"], "probe.json", {type: "application/json"}));
+    return canShareFile(nav, new File(["probe"], "probe.txt", {type: "text/plain"}));
 }
 
 /**
@@ -85,6 +100,6 @@ export async function shareFileOrDownload(
             if (err instanceof DOMException && err.name === "AbortError") return "cancelled";
         }
     }
-    deps.download(blob, filename);
+    await deps.download(blob, filename);
     return "downloaded";
 }

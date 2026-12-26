@@ -2650,7 +2650,7 @@ content:
   import_lesson:
     button: "Importer une leçon"
     modal_title: "Importer une leçon"
-    choose_file: "Choisis un fichier .json ou .zip"
+    choose_file: "Choisis un fichier .json, .zip ou .txt"
     invalid: "Fichier non valide"
     preview: "{title} · {lang} · {lessons} leçons · {exercises} exercices"
     import: "Importer"

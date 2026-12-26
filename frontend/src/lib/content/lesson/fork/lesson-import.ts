@@ -2,7 +2,8 @@
  * Lesson import (Phase 59E / v1.42.0).
  *
  * Parses + validates a shared lesson file — a single ``.json`` lesson
- * or a ``.zip`` content set (manifest.yaml + lessons/) — into a set
+ * or a content set, as ``.zip`` (manifest.yaml + lessons/) or as the
+ * ``.txt`` a browser without ZIP sharing sends (#4276) — into a set
  * ready to save under "My Lessons" (origin = "imported"). Closes the
  * sharing loop: User A exports (59D), User B imports here. No server,
  * no account, fully offline.
@@ -17,6 +18,7 @@
 
 import type { ContentLesson } from "../../../../storage/types";
 import { slugify, validateGeneratedLesson } from "../../analysis/analysis-to-lesson";
+import { SET_TEXT_FORMAT, type SetTextFile } from "../lesson-export";
 import { parseManifest, resolveLanguagePair, type ParsedManifest } from "../../engine";
 
 export interface ImportedSet {
@@ -114,14 +116,20 @@ function asValidLesson(value: unknown): ContentLesson {
   return lesson;
 }
 
-/** Parse a single-lesson ``.json`` file. */
-async function parseJsonLesson(file: File): Promise<ImportParseResult> {
+function isSetTextFile(value: unknown): value is Partial<SetTextFile> {
+  return (value as { format?: unknown } | null)?.format === SET_TEXT_FORMAT;
+}
+
+/** Parse a ``.json`` or ``.txt`` file: a content set as text, else a
+ *  single lesson. */
+async function parseJsonFile(file: File): Promise<ImportParseResult> {
   let parsed: unknown;
   try {
     parsed = JSON.parse(await file.text());
   } catch (err) {
     return { ok: false, error: `invalid JSON: ${(err as Error).message}` };
   }
+  if (isSetTextFile(parsed)) return parseTextSet(parsed);
   try {
     const lesson = asValidLesson(parsed);
     // #3395: the lesson's own pair, resolved like a manifest's; a lesson
@@ -150,6 +158,32 @@ async function parseJsonLesson(file: File): Promise<ImportParseResult> {
   }
 }
 
+/** One lesson of a set before validation. */
+interface LessonSource {
+  /** Name shown when the lesson is skipped. */
+  file: string;
+  /** The parsed lesson; throws when its text is not JSON. */
+  read: () => unknown;
+}
+
+/** Parse a content set sent as text (#4276). */
+function parseTextSet(setFile: Partial<SetTextFile>): ImportParseResult {
+  if (typeof setFile.manifest !== "string") {
+    return { ok: false, error: "the set file has no manifest" };
+  }
+  const lessons = Array.isArray(setFile.lessons) ? setFile.lessons : [];
+  if (lessons.length === 0) {
+    return { ok: false, error: "the set file has no lessons" };
+  }
+  return assembleSet(
+    setFile.manifest,
+    lessons.map((lesson: ContentLesson | null, index) => ({
+      file: `lessons/${lesson?.id ?? index + 1}.json`,
+      read: () => lesson,
+    })),
+  );
+}
+
 /** Parse a ``.zip`` content set (manifest.yaml + lessons/*.json). */
 async function parseZipSet(file: File): Promise<ImportParseResult> {
   let zip;
@@ -163,11 +197,32 @@ async function parseZipSet(file: File): Promise<ImportParseResult> {
   if (!manifestFile) {
     return { ok: false, error: "ZIP is missing manifest.yaml" };
   }
+  const lessonFiles = Object.keys(zip.files).filter(
+    (name) => name.startsWith("lessons/") && name.endsWith(".json"),
+  );
+  if (lessonFiles.length === 0) {
+    return { ok: false, error: "ZIP has no lessons/*.json files" };
+  }
+  const sources = await Promise.all(
+    lessonFiles.sort().map(async (name) => {
+      const text = await zip.files[name].async("string");
+      return { file: name, read: (): unknown => JSON.parse(text) };
+    }),
+  );
+  return assembleSet(await manifestFile.async("string"), sources);
+}
+
+/** Build the set from its manifest and at least one lesson, whatever
+ *  file they came in. */
+function assembleSet(
+  manifestText: string,
+  sources: LessonSource[],
+): ImportParseResult {
   // #3395 - the engine's manifest parser, not a second YAML read with its
   // own shape: one deserialiser for every manifest the app reads.
   let manifest: ParsedManifest;
   try {
-    manifest = parseManifest(await manifestFile.async("string")) ?? {};
+    manifest = parseManifest(manifestText) ?? {};
   } catch (err) {
     return {
       ok: false,
@@ -179,32 +234,22 @@ async function parseZipSet(file: File): Promise<ImportParseResult> {
     return { ok: false, error: "manifest.yaml has no sets" };
   }
 
-  const lessonFiles = Object.keys(zip.files).filter(
-    (name) => name.startsWith("lessons/") && name.endsWith(".json"),
-  );
-  if (lessonFiles.length === 0) {
-    return { ok: false, error: "ZIP has no lessons/*.json files" };
-  }
   // Partial import (#1672): keep the lessons that validate, collect the
   // ones that don't with a specific reason. A set with SOME valid lessons
   // imports the valid ones + reports the skipped; a set with NONE fails.
   const lessons: ContentLesson[] = [];
   const skipped: SkippedLesson[] = [];
-  for (const name of lessonFiles.sort()) {
+  for (const source of sources) {
     try {
-      const parsed: unknown = JSON.parse(await zip.files[name].async("string"));
-      lessons.push(asValidLesson(parsed));
+      lessons.push(asValidLesson(source.read()));
     } catch (err) {
-      skipped.push({ file: name, error: (err as Error).message });
+      skipped.push({ file: source.file, error: (err as Error).message });
     }
   }
   if (lessons.length === 0) {
     return {
       ok: false,
-      error:
-        skipped.length > 0
-          ? `no valid lessons (${skipped.length} invalid); first: ${skipped[0].error}`
-          : "ZIP has no lessons/*.json files",
+      error: `no valid lessons (${skipped.length} invalid); first: ${skipped[0].error}`,
     };
   }
 
@@ -238,6 +283,6 @@ export async function parseImportFile(file: File): Promise<ImportParseResult> {
   }
   const name = file.name.toLowerCase();
   if (name.endsWith(".zip")) return parseZipSet(file);
-  if (name.endsWith(".json")) return parseJsonLesson(file);
-  return { ok: false, error: "unsupported file type (expected .json or .zip)" };
+  if (name.endsWith(".json") || name.endsWith(".txt")) return parseJsonFile(file);
+  return { ok: false, error: "unsupported file type (expected .json, .zip or .txt)" };
 }

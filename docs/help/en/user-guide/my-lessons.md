@@ -146,7 +146,7 @@ chat, your strengths and weaknesses and your frequent error patterns.
 ## Import a lesson
 
 On the **Import** page, click **Import Lesson**, choose a `.json`
-lesson or a `.zip` set, and the app validates it and shows a preview.
+lesson or a set as `.zip` or `.txt`, and the app validates it and shows a preview.
 Confirm to add it to My Lessons. If the file is invalid you'll see a
 specific reason rather than a broken import.
 

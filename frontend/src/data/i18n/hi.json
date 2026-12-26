@@ -2861,7 +2861,7 @@
     "import_lesson": {
       "button": "पाठ आयात करें",
       "modal_title": "एक पाठ आयात करें",
-      "choose_file": "एक .json या .zip फ़ाइल चुनें",
+      "choose_file": "एक .json, .zip या .txt फ़ाइल चुनें",
       "invalid": "अमान्य फ़ाइल",
       "preview": "{title} · {lang} · {lessons} पाठ · {exercises} अभ्यास",
       "import": "आयात करें",

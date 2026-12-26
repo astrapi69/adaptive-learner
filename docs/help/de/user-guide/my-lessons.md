@@ -160,8 +160,8 @@ Schwächen und deine häufigen Fehlermuster.
 ## Eine Lektion importieren
 
 Klicke auf der Seite **Import** auf **Lektion importieren**, wähle
-eine `.json`-Lektion oder ein `.zip`-Set, und die App validiert sie
-und zeigt eine Vorschau. Bestätige, um sie zu „Meine Lektionen"
+eine `.json`-Lektion oder ein Set als `.zip` oder `.txt`, und die App
+validiert sie und zeigt eine Vorschau. Bestätige, um sie zu „Meine Lektionen"
 hinzuzufügen. Ist die Datei ungültig, siehst du einen konkreten Grund
 statt eines kaputten Imports.
 

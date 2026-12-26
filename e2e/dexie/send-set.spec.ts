@@ -3,7 +3,8 @@
  *
  * Dexie build, NO backend. ``navigator.share`` is stubbed before the app
  * loads, so the spec sees exactly what the app hands to the share sheet:
- * the set ZIP under its export file name. Without file sharing the button
+ * the set as a ``.txt`` in Chromium, which shares no ZIP files (#4276), and
+ * as the ZIP on an iPhone. The ``.txt`` is imported again. Without file sharing the button
  * stays visible, disabled, with its reason as the tooltip.
  *
  * STABLE SELECTORS ONLY: ``data-testid`` anchors.
@@ -39,33 +40,77 @@ async function gotoImportTab(page: Page): Promise<void> {
     await expect(page.getByTestId("import-actions-panel")).toBeVisible({timeout: 15000});
 }
 
-test.describe("Send an own set (#4249)", () => {
-    test("hands the set ZIP to the share sheet", async ({page}) => {
-        await page.addInitScript(() => {
-            const shared: Array<{name: string; type: string; size: number}> = [];
-            (window as unknown as {__shared: typeof shared}).__shared = shared;
-            Object.defineProperty(navigator, "canShare", {configurable: true, value: () => true});
-            Object.defineProperty(navigator, "share", {
-                configurable: true,
-                value: async (data: ShareData) => {
-                    for (const f of data.files ?? []) shared.push({name: f.name, type: f.type, size: f.size});
-                },
-            });
+interface SharedFile {
+    name: string;
+    type: string;
+    size: number;
+    text: string;
+}
+
+type SharedWindow = Window & {__shared: SharedFile[]};
+
+/** Record what the app hands to the share sheet. */
+async function stubShareSheet(page: Page): Promise<void> {
+    await page.addInitScript(() => {
+        const shared: SharedFile[] = [];
+        (window as unknown as SharedWindow).__shared = shared;
+        Object.defineProperty(navigator, "canShare", {configurable: true, value: () => true});
+        Object.defineProperty(navigator, "share", {
+            configurable: true,
+            value: async (data: ShareData) => {
+                for (const f of data.files ?? []) {
+                    shared.push({name: f.name, type: f.type, size: f.size, text: await f.text()});
+                }
+            },
         });
+    });
+}
+
+/** Press "Send" on the only own set and return the shared file. */
+async function sendFirstSet(page: Page): Promise<SharedFile> {
+    await gotoImportTab(page);
+    const send = page.locator(SEND).first();
+    await expect(send).toBeEnabled();
+    await send.click();
+    const sharedFiles = () => page.evaluate(() => (window as unknown as SharedWindow).__shared);
+    await expect.poll(async () => (await sharedFiles()).length).toBe(1);
+    return (await sharedFiles())[0];
+}
+
+test.describe("Send an own set (#4249)", () => {
+    test("Chromium: shares a .txt that imports as the same set", async ({page}) => {
+        await stubShareSheet(page);
         await saveLesson(page, "E2E Senden");
-        await gotoImportTab(page);
-        const send = page.locator(SEND).first();
-        await expect(send).toBeEnabled();
-        await send.click();
-        await expect
-            .poll(() => page.evaluate(() => (window as unknown as {__shared: unknown[]}).__shared.length))
-            .toBe(1);
-        const [file] = await page.evaluate(
-            () => (window as unknown as {__shared: Array<{name: string; type: string; size: number}>}).__shared,
-        );
-        expect(file.name).toBe("e2e-senden-set.zip");
-        expect(file.type).toBe("application/zip");
-        expect(file.size).toBeGreaterThan(0);
+        const file = await sendFirstSet(page);
+        expect(file.name).toBe("e2e-senden-set.txt");
+        expect(file.type).toBe("text/plain");
+
+        await page.getByTestId("content-import-lesson").click();
+        await page.getByTestId("import-lesson-file").setInputFiles({
+            name: file.name,
+            mimeType: file.type,
+            buffer: Buffer.from(file.text, "utf-8"),
+        });
+        await expect(page.getByTestId("import-lesson-preview")).toContainText("E2E Senden");
+        await page.getByTestId("import-lesson-confirm").click();
+        await expect(page.getByTestId("import-lesson-modal")).toHaveCount(0, {timeout: 15000});
+        await expect(page.locator('[data-testid="content-my-lessons-list"] > li')).toHaveCount(2, {timeout: 15000});
+    });
+
+    test.describe("on an iPhone", () => {
+        test.use({
+            userAgent:
+                "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+        });
+
+        test("shares the set ZIP", async ({page}) => {
+            await stubShareSheet(page);
+            await saveLesson(page, "E2E Senden");
+            const file = await sendFirstSet(page);
+            expect(file.name).toBe("e2e-senden-set.zip");
+            expect(file.type).toBe("application/zip");
+            expect(file.size).toBeGreaterThan(0);
+        });
     });
 
     test("stays visible but disabled where files cannot be shared", async ({page}) => {

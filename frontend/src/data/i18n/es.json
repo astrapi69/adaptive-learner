@@ -2861,7 +2861,7 @@
     "import_lesson": {
       "button": "Importar lección",
       "modal_title": "Importar una lección",
-      "choose_file": "Elige un archivo .json o .zip",
+      "choose_file": "Elige un archivo .json, .zip o .txt",
       "invalid": "Archivo no válido",
       "preview": "{title} · {lang} · {lessons} lecciones · {exercises} ejercicios",
       "import": "Importar",

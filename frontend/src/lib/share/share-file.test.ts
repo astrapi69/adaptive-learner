@@ -3,7 +3,7 @@
  */
 import {describe, expect, it, vi} from "vitest";
 
-import {canShareFiles, shareFileOrDownload, type ShareNavigator} from "./share-file";
+import {canShareFiles, shareFileOrDownload, sharesZipFiles, type ShareNavigator} from "./share-file";
 
 function blob(): Blob {
     return new Blob(["{}"], {type: "application/zip"});
@@ -33,6 +33,22 @@ describe("canShareFiles", () => {
 
     it("is false when canShare throws", () => {
         expect(canShareFiles(nav({canShare: () => { throw new TypeError("bad"); }}))).toBe(false);
+    });
+});
+
+describe("sharesZipFiles (#4276)", () => {
+    const CHROME = "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0";
+    it.each([
+        ["Safari on an iPhone", "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1", true],
+        ["the installed app on an iPhone", "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148", true],
+        ["Chrome on an iPhone (WebKit)", "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/140.0.0.0 Mobile/15E148 Safari/604.1", true],
+        ["Chrome and Brave on Android", `Mozilla/5.0 (Linux; Android 10; K) ${CHROME} Mobile Safari/537.36`, false],
+        ["Samsung Internet", `Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/28.0 Chrome/130.0.0.0 Mobile Safari/537.36`, false],
+        ["Edge on a desktop", `Mozilla/5.0 (Windows NT 10.0; Win64; x64) ${CHROME} Safari/537.36 Edg/140.0.0.0`, false],
+        ["Firefox on Android", "Mozilla/5.0 (Android 14; Mobile; rv:140.0) Gecko/140.0 Firefox/140.0", false],
+        ["an unknown browser", "", false],
+    ])("%s", (_browser, userAgent, expected) => {
+        expect(sharesZipFiles(userAgent)).toBe(expected);
     });
 });
 

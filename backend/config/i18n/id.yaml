@@ -2659,7 +2659,7 @@ content:
   import_lesson:
     button: "Impor Pelajaran"
     modal_title: "Impor sebuah pelajaran"
-    choose_file: "Pilih berkas .json atau .zip"
+    choose_file: "Pilih berkas .json, .zip atau .txt"
     invalid: "Berkas tidak valid"
     preview: "{title} · {lang} · {lessons} pelajaran · {exercises} latihan"
     import: "Impor"
