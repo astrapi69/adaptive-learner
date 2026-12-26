@@ -54,7 +54,7 @@ services:
     # now a DELIBERATE act: set ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0 in
     # .env - and only where the network is one you control.
     ports:
-      - "${ADAPTIVE_LEARNER_BIND_ADDRESS:-127.0.0.1}:${ADAPTIVE_LEARNER_PUBLIC_PORT:-8501}:${ADAPTIVE_LEARNER_BACKEND_PORT:-8000}"
+      - "${ADAPTIVE_LEARNER_BIND_ADDRESS:-0.0.0.0}:${ADAPTIVE_LEARNER_PUBLIC_PORT:-8501}:${ADAPTIVE_LEARNER_BACKEND_PORT:-8000}"
     volumes:
       - adaptive-learner-data:/app/data
     environment:
