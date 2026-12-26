@@ -69,6 +69,11 @@ EXIT_FAIL_CLOSED = 2
 DEXIE_DB_REL = "frontend/src/storage/dexie/db.ts"
 DEXIE_ROWS_REL = "frontend/src/storage/dexie/db-rows.ts"
 MAP_AREA = "map"
+# #3875: the block around each area diagram that
+# docs/help/assets/javascripts/diagram-viewer.js turns into a zoom and pan
+# view. md_in_html keeps the fenced block inside it a Mermaid block.
+VIEWER_OPEN = '<div class="diagram-viewer" markdown>'
+VIEWER_CLOSE = "</div>"
 
 
 @dataclass(frozen=True)
@@ -137,7 +142,7 @@ def _diagram(lang: str, area: Area, database: Database) -> Diagram:
     )
     # #3828: Mermaid's default useMaxWidth fits a diagram to the content column,
     # which shrank 15 of 16 to an unreadable 1.8 to 8 px font. Off, the diagram
-    # keeps its size and its block scrolls (docs/help/assets/stylesheets).
+    # keeps its size, and the zoom and pan viewer fits it on load (#3875).
     lines = ["---", "config:", "  er:", "    useMaxWidth: false", "---"]
     lines += ["erDiagram", f"    accTitle: {title}", f"    accDescr: {descr}"]
     for name in owned:
@@ -217,9 +222,13 @@ def _area_section(lang: str, area: Area, blocks: dict[tuple[str, str], Diagram])
         lines += [
             f"### {text[f'{kind}_heading']}",
             "",
+            VIEWER_OPEN,
+            "",
             "```mermaid",
             blocks[(kind, area.key)].code,
             "```",
+            "",
+            VIEWER_CLOSE,
             "",
         ]
     lines += [text["pairs_header"], "|---|---|"]

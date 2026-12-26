@@ -578,10 +578,16 @@ plugins:
 # (mermaid@11.17.2, dist/mermaid.min.js, checked by
 # scripts/verify_mermaid_blocks.mjs). With it loaded, Material never falls
 # back to its CDN, so the docs site gains no foreign host.
+# #3875 - panzoom (pinned the same way, @panzoom/panzoom 4.6.2) and the
+# viewer that puts each wide diagram of a .diagram-viewer block into a zoom
+# and pan view fitted on load.
 extra_javascript:
   - assets/javascripts/mermaid-11.17.2.min.js
+  - assets/javascripts/panzoom-4.6.2.min.js
+  - assets/javascripts/diagram-viewer.js
 
-# #3828: wide diagrams scroll inside their block (assets/stylesheets/extra.css).
+# #3828: wide diagrams scroll inside their block; #3875: the diagram viewer's
+# toolbar and view (assets/stylesheets/extra.css).
 extra_css:
   - assets/stylesheets/extra.css
 

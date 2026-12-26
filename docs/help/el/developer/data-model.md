@@ -96,6 +96,8 @@ flowchart TB
 
 ### Βάση του διακομιστή
 
+<div class="diagram-viewer" markdown>
+
 ```mermaid
 ---
 config:
@@ -161,7 +163,11 @@ erDiagram
     users ||--o{ xp_purchases : "user_id"
 ```
 
+</div>
+
 ### Βάση του προγράμματος περιήγησης
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -236,6 +242,8 @@ erDiagram
     users ||..o{ studyQuestions : "user_id"
 ```
 
+</div>
+
 | Πίνακας διακομιστή | Store προγράμματος περιήγησης |
 |---|---|
 | `users` | `users` |
@@ -249,6 +257,8 @@ erDiagram
 Ένα έργο μάθησης με το προφίλ μάθησης από την αξιολόγηση, καθώς και τα γνωστικά αντικείμενα και οι ετικέτες που κατατάσσουν τα έργα.
 
 ### Βάση του διακομιστή
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -330,7 +340,11 @@ erDiagram
     users ||--o{ tags : "user_id"
 ```
 
+</div>
+
 ### Βάση του προγράμματος περιήγησης
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -412,6 +426,8 @@ erDiagram
     learningProjects ||..o{ studyQuestions : "project_id"
 ```
 
+</div>
+
 | Πίνακας διακομιστή | Store προγράμματος περιήγησης |
 |---|---|
 | `learning_projects` | `learningProjects` |
@@ -426,6 +442,8 @@ erDiagram
 Μια συνεδρία μάθησης με τα μηνύματα, τις βαθμολογίες, τις σημειώσεις και τις αξιολογήσεις βημάτων της.
 
 ### Βάση του διακομιστή
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -495,7 +513,11 @@ erDiagram
     learning_sessions |o--o{ study_questions : "session_id"
 ```
 
+</div>
+
 ### Βάση του προγράμματος περιήγησης
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -565,6 +587,8 @@ erDiagram
     learningSessions |o..o{ studyQuestions : "session_id"
 ```
 
+</div>
+
 | Πίνακας διακομιστή | Store προγράμματος περιήγησης |
 |---|---|
 | `learning_sessions` | `learningSessions` |
@@ -578,6 +602,8 @@ erDiagram
 Commits προόδου και αλλαγές μεθόδου ενός έργου, πρόοδος μαθημάτων σε σετ περιεχομένου, σφάλματα ανά στοιχείο για την επανάληψη σε διαστήματα, διελεύσεις σετ, ηχογραφήσεις ομιλίας και το αρχείο των οφειλόμενων επαναλήψεων με τον χρόνο επανάληψης πίσω από το ποσοστό διατήρησης.
 
 ### Βάση του διακομιστή
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -734,7 +760,11 @@ erDiagram
     review_runs |o..o{ due_reviews : "review_run_id"
 ```
 
+</div>
+
 ### Βάση του προγράμματος περιήγησης
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -893,6 +923,8 @@ erDiagram
     users ||..o{ reviewRuns : "user_id"
 ```
 
+</div>
+
 | Πίνακας διακομιστή | Store προγράμματος περιήγησης |
 |---|---|
 | `progress_commits` | `progressCommits` |
@@ -909,6 +941,8 @@ erDiagram
 Προγράμματα σπουδών με τις ενότητες και τα μαθήματά τους· στο πρόγραμμα περιήγησης επιπλέον η κρυφή μνήμη των σετ περιεχομένου που έχουν ληφθεί και των αρχείων τους.
 
 ### Βάση του διακομιστή
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -955,7 +989,11 @@ erDiagram
     curriculums ||--o{ lessons : "curriculum_id"
 ```
 
+</div>
+
 ### Βάση του προγράμματος περιήγησης
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1036,6 +1074,8 @@ erDiagram
     contentSets ||..o{ contentSetFiles : "set_pk"
 ```
 
+</div>
+
 | Πίνακας διακομιστή | Store προγράμματος περιήγησης |
 |---|---|
 | `curriculums` | `curricula` |
@@ -1049,6 +1089,8 @@ erDiagram
 XP και αγορές με XP, ο κατάλογος σημάτων με τα σήματα που κερδήθηκαν, σερί και καθημερινές αποστολές.
 
 ### Βάση του διακομιστή
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1125,7 +1167,11 @@ erDiagram
     users ||--o{ xp_purchases : "user_id"
 ```
 
+</div>
+
 ### Βάση του προγράμματος περιήγησης
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1202,6 +1248,8 @@ erDiagram
     users ||..o{ userMissions : "user_id"
 ```
 
+</div>
+
 | Πίνακας διακομιστή | Store προγράμματος περιήγησης |
 |---|---|
 | `user_xp` | `userXp` |
@@ -1216,6 +1264,8 @@ erDiagram
 Εισαγόμενες συνομιλίες chat και τα μηνύματά τους.
 
 ### Βάση του διακομιστή
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1260,7 +1310,11 @@ erDiagram
     imported_conversations |o--o{ learning_sessions : "imported_conversation_id"
 ```
 
+</div>
+
 ### Βάση του προγράμματος περιήγησης
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1305,6 +1359,8 @@ erDiagram
     importedConversations |o..o{ ankiCards : "conversation_id"
 ```
 
+</div>
+
 | Πίνακας διακομιστή | Store προγράμματος περιήγησης |
 |---|---|
 | `imported_conversations` | `importedConversations` |
@@ -1315,6 +1371,8 @@ erDiagram
 Προτάσεις καρτών Anki και ερωτήσεις μελέτης που δημιουργεί το AI· στο πρόγραμμα περιήγησης επιπλέον οι αποθηκευμένες αναφορές του ελέγχου περιεχομένου με AI.
 
 ### Βάση του διακομιστή
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1364,7 +1422,11 @@ erDiagram
     learning_sessions |o--o{ study_questions : "session_id"
 ```
 
+</div>
+
 ### Βάση του προγράμματος περιήγησης
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1428,6 +1490,8 @@ erDiagram
     learningProjects ||..o{ studyQuestions : "project_id"
     learningSessions |o..o{ studyQuestions : "session_id"
 ```
+
+</div>
 
 | Πίνακας διακομιστή | Store προγράμματος περιήγησης |
 |---|---|

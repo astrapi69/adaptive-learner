@@ -2,37 +2,39 @@
  * The data-model diagrams of the help site, measured in a browser (#3875).
  *
  * Loads the data-model page of every help locale, waits until
- * mkdocs-material has rendered every Mermaid block, and records per diagram
- * its natural size against the content column, and whether the page itself
- * scrolls sideways. The numbers go to the run summary, so the measurement
- * of the issue can be repeated in CI instead of on a local machine.
+ * mkdocs-material has rendered every Mermaid block and the diagram viewer
+ * has mounted, and checks the acceptance of #3875: every diagram can be seen
+ * whole, and the page does not scroll sideways. Per diagram it records the
+ * natural size, the width it has to fit into, whether it sits in a viewer
+ * and whether it is whole in view; the numbers go to the run summary, so
+ * the measurement of the issue is repeated in CI.
  *
  * mkdocs-material renders each diagram into a closed shadow root, so no
- * page script can read the SVG. The size is read from the host element
- * instead: its scrollWidth is the diagram's width, its clientWidth the
- * column it sits in.
+ * page script can read the SVG. Everything is read from the host element:
+ * its size, and its box on screen after the viewer's transform.
  *
  * Fails closed (quality-checks.md, gate test contract points 3 and 4): no
- * locale with a data-model page, a page without a Mermaid block in its HTML,
- * a block left unrendered or a diagram of zero size fails the test, and
- * every run reports how many diagrams it measured.
+ * locale with a data-model page, a page without a Mermaid block, a block
+ * left unrendered or a diagram of zero size fails the test, and every run
+ * reports how many diagrams it measured.
  */
 
-import {appendFileSync, existsSync, readdirSync, writeFileSync} from "node:fs";
-import {join} from "node:path";
+import {appendFileSync, writeFileSync} from "node:fs";
 
-import {expect, test} from "@playwright/test";
+import {expect, type Page, test} from "@playwright/test";
 
-const HELP_DIR = join(__dirname, "..", "..", "docs", "help");
+import {DEFAULT_LOCALE, dataModelLocales, dataModelPath, openRendered} from "./help-site";
 
-/** The site root holds this locale; every other one sits under /<locale>/ (help-routes.ts). */
-const DEFAULT_LOCALE = "de";
-
-interface DiagramSize {
+interface DiagramMeasurement {
     label: string;
+    /** Natural size of the diagram in px. */
     width: number;
     height: number;
-    column: number;
+    /** Width of what the diagram is shown in: the viewer, or its column. */
+    room: number;
+    inViewer: boolean;
+    /** The whole diagram is on screen inside its viewer or column. */
+    whole: boolean;
 }
 
 interface PageMeasurement {
@@ -40,39 +42,71 @@ interface PageMeasurement {
     locale: string;
     path: string;
     pageOverflow: number;
-    diagrams: DiagramSize[];
+    diagrams: DiagramMeasurement[];
 }
 
-/** Every help locale with a data-model page, read from docs/help. */
-function dataModelLocales(): string[] {
-    return readdirSync(HELP_DIR, {withFileTypes: true})
-        .filter((entry) => entry.isDirectory())
-        .map((entry) => entry.name)
-        .filter((name) => existsSync(join(HELP_DIR, name, "developer", "data-model.md")))
-        .sort();
-}
+/** One pixel of tolerance for sub-pixel layout. */
+const TOLERANCE = 1;
 
-function pagePath(locale: string): string {
-    return locale === DEFAULT_LOCALE
-        ? "/developer/data-model/"
-        : `/${locale}/developer/data-model/`;
+async function measureDiagrams(page: Page): Promise<DiagramMeasurement[]> {
+    return page.locator("div.mermaid").evaluateAll((hosts, tolerance) => {
+        const headings = Array.from(document.querySelectorAll("article h2, article h3"));
+        const text = (heading: Element | undefined): string =>
+            (heading?.textContent ?? "").replace("¶", "").trim();
+        const follows = (first: Element, second: Element): boolean =>
+            Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING);
+        return hosts.map((host) => {
+            const before = headings.filter((heading) => follows(heading, host));
+            const area = before.filter((heading) => heading.tagName === "H2").at(-1);
+            const database = before
+                .filter((heading) => heading.tagName === "H3")
+                .filter((heading) => !area || follows(area, heading))
+                .at(-1);
+            const view = host.closest(".diagram-viewer__view");
+            let whole: boolean;
+            let room: number;
+            if (view) {
+                const shown = host.getBoundingClientRect();
+                const box = view.getBoundingClientRect();
+                room = view.clientWidth;
+                whole =
+                    shown.left >= box.left - tolerance &&
+                    shown.right <= box.right + tolerance &&
+                    shown.top >= box.top - tolerance &&
+                    shown.bottom <= box.bottom + tolerance;
+            } else {
+                room = host.clientWidth;
+                whole = host.scrollWidth <= host.clientWidth + tolerance;
+            }
+            return {
+                label: [text(area), text(database)].filter(Boolean).join(" / "),
+                width: host.scrollWidth,
+                height: host.scrollHeight,
+                room,
+                inViewer: view !== null,
+                whole,
+            };
+        });
+    }, TOLERANCE);
 }
 
 function summaryTable(measurement: PageMeasurement): string {
     const rows = measurement.diagrams.map((diagram) => {
-        const factor = (diagram.width / diagram.column).toFixed(1);
-        const scrolls = diagram.width > diagram.column ? "yes" : "no";
-        return `| ${diagram.label} | ${diagram.width} x ${diagram.height} | ${diagram.column} | ${factor}x | ${scrolls} |`;
+        const factor = (diagram.width / diagram.room).toFixed(1);
+        return (
+            `| ${diagram.label} | ${diagram.width} x ${diagram.height} | ${diagram.room} | ${factor}x | ` +
+            `${diagram.inViewer ? "yes" : "no"} | ${diagram.whole ? "yes" : "no"} |`
+        );
     });
-    const scrolling = measurement.diagrams.filter((diagram) => diagram.width > diagram.column).length;
+    const whole = measurement.diagrams.filter((diagram) => diagram.whole).length;
     return [
         `### ${measurement.project}, ${measurement.locale} (${measurement.path})`,
         "",
-        `${measurement.diagrams.length} diagrams, ${scrolling} wider than their column; ` +
+        `${measurement.diagrams.length} diagrams, ${whole} whole in view; ` +
             `the page scrolls sideways by ${measurement.pageOverflow} px.`,
         "",
-        "| Diagram | Width x height (px) | Column (px) | Factor | Scrolls |",
-        "|---|---|---|---|---|",
+        "| Diagram | Natural size (px) | Room (px) | Factor | Viewer | Whole in view |",
+        "|---|---|---|---|---|---|",
         ...rows,
         "",
     ].join("\n");
@@ -85,51 +119,25 @@ test("the help tree has a data-model page in the default locale", () => {
 });
 
 for (const locale of LOCALES) {
-    test(`every data-model diagram renders and is measured (${locale})`, async ({page}, testInfo) => {
-        const path = pagePath(locale);
-        const response = await page.request.get(path);
-        expect(response.ok(), `${path} answered ${response.status()}`).toBe(true);
-        const sourceBlocks = ((await response.text()).match(/<pre class="mermaid">/g) ?? []).length;
-        expect(sourceBlocks, `${path}: Mermaid blocks in the built HTML`).toBeGreaterThan(0);
+    test(`every data-model diagram is whole in view without sideways scroll (${locale})`, async ({
+        page,
+    }, testInfo) => {
+        const path = dataModelPath(locale);
+        await openRendered(page, path);
 
-        await page.goto(path);
-        // mkdocs-material replaces each <pre class="mermaid"> with a
-        // <div class="mermaid"> host once the diagram has rendered.
-        await expect(page.locator("pre.mermaid")).toHaveCount(0, {timeout: 60_000});
-        await expect(page.locator("div.mermaid")).toHaveCount(sourceBlocks);
-
-        const diagrams = await page.locator("div.mermaid").evaluateAll((hosts) => {
-            const headings = Array.from(document.querySelectorAll("article h2, article h3"));
-            const text = (heading: Element | undefined): string =>
-                (heading?.textContent ?? "").replace("¶", "").trim();
-            return hosts.map((host) => {
-                const before = headings.filter(
-                    (heading) => heading.compareDocumentPosition(host) & Node.DOCUMENT_POSITION_FOLLOWING,
-                );
-                const area = before.filter((heading) => heading.tagName === "H2").at(-1);
-                const database = before
-                    .filter((heading) => heading.tagName === "H3")
-                    .filter((heading) => !area || area.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING)
-                    .at(-1);
-                return {
-                    label: [text(area), text(database)].filter(Boolean).join(" / "),
-                    width: host.scrollWidth,
-                    height: host.scrollHeight,
-                    column: host.clientWidth,
-                };
-            });
-        });
+        // Panzoom applies the fitted position one task after it mounts. The
+        // measurement is recorded whatever it shows, then asserted.
+        let diagrams = await measureDiagrams(page);
+        const deadline = Date.now() + 10_000;
+        while (diagrams.some((diagram) => !diagram.whole) && Date.now() < deadline) {
+            await page.waitForTimeout(250);
+            diagrams = await measureDiagrams(page);
+        }
         const pageOverflow = await page.evaluate(
             () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
         );
 
-        const measurement: PageMeasurement = {
-            project: testInfo.project.name,
-            locale,
-            path,
-            pageOverflow,
-            diagrams,
-        };
+        const measurement: PageMeasurement = {project: testInfo.project.name, locale, path, pageOverflow, diagrams};
         const report = JSON.stringify(measurement, null, 2);
         writeFileSync(testInfo.outputPath(`data-model-${locale}.json`), report);
         await testInfo.attach(`data-model-${locale}.json`, {body: report, contentType: "application/json"});
@@ -137,10 +145,23 @@ for (const locale of LOCALES) {
             appendFileSync(process.env.GITHUB_STEP_SUMMARY, summaryTable(measurement));
         }
         console.log(`${testInfo.project.name} ${locale}: ${diagrams.length} diagrams measured`);
+        if (locale === DEFAULT_LOCALE) {
+            // Pictures of the first two viewers for the review of the PR,
+            // uploaded with the report; nothing compares them.
+            const viewers = page.locator(".diagram-viewer--active");
+            for (let index = 0; index < Math.min(2, await viewers.count()); index += 1) {
+                await viewers.nth(index).screenshot({path: testInfo.outputPath(`viewer-${index + 1}.png`)});
+            }
+        }
 
         for (const diagram of diagrams) {
             expect(diagram.width, `${diagram.label}: rendered width`).toBeGreaterThan(0);
             expect(diagram.height, `${diagram.label}: rendered height`).toBeGreaterThan(0);
         }
+        expect(
+            diagrams.filter((diagram) => !diagram.whole).map((diagram) => diagram.label),
+            `${path}: diagrams not whole in view`,
+        ).toEqual([]);
+        expect(pageOverflow, `${path}: sideways page scroll in px`).toBeLessThanOrEqual(0);
     });
 }

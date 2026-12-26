@@ -96,6 +96,8 @@ The user, the user's settings with the API keys, and the rollback cache of worki
 
 ### Server database
 
+<div class="diagram-viewer" markdown>
+
 ```mermaid
 ---
 config:
@@ -161,7 +163,11 @@ erDiagram
     users ||--o{ xp_purchases : "user_id"
 ```
 
+</div>
+
 ### Browser database
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -236,6 +242,8 @@ erDiagram
     users ||..o{ studyQuestions : "user_id"
 ```
 
+</div>
+
 | Server table | Browser store |
 |---|---|
 | `users` | `users` |
@@ -249,6 +257,8 @@ erDiagram
 A learning project with the learning profile from the assessment, and the subjects and tags that classify projects.
 
 ### Server database
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -330,7 +340,11 @@ erDiagram
     users ||--o{ tags : "user_id"
 ```
 
+</div>
+
 ### Browser database
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -412,6 +426,8 @@ erDiagram
     learningProjects ||..o{ studyQuestions : "project_id"
 ```
 
+</div>
+
 | Server table | Browser store |
 |---|---|
 | `learning_projects` | `learningProjects` |
@@ -426,6 +442,8 @@ erDiagram
 A learning session with its messages, ratings, notes and step evaluations.
 
 ### Server database
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -495,7 +513,11 @@ erDiagram
     learning_sessions |o--o{ study_questions : "session_id"
 ```
 
+</div>
+
 ### Browser database
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -565,6 +587,8 @@ erDiagram
     learningSessions |o..o{ studyQuestions : "session_id"
 ```
 
+</div>
+
 | Server table | Browser store |
 |---|---|
 | `learning_sessions` | `learningSessions` |
@@ -578,6 +602,8 @@ erDiagram
 Progress commits and method switches of a project, lesson progress in content sets, element-level errors for spaced repetition, set runs, speech recordings, and the due-review log with the review time behind the retention figure.
 
 ### Server database
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -734,7 +760,11 @@ erDiagram
     review_runs |o..o{ due_reviews : "review_run_id"
 ```
 
+</div>
+
 ### Browser database
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -893,6 +923,8 @@ erDiagram
     users ||..o{ reviewRuns : "user_id"
 ```
 
+</div>
+
 | Server table | Browser store |
 |---|---|
 | `progress_commits` | `progressCommits` |
@@ -909,6 +941,8 @@ erDiagram
 Curricula with their topics and lessons; in the browser also the cache of downloaded content sets and their files.
 
 ### Server database
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -955,7 +989,11 @@ erDiagram
     curriculums ||--o{ lessons : "curriculum_id"
 ```
 
+</div>
+
 ### Browser database
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1036,6 +1074,8 @@ erDiagram
     contentSets ||..o{ contentSetFiles : "set_pk"
 ```
 
+</div>
+
 | Server table | Browser store |
 |---|---|
 | `curriculums` | `curricula` |
@@ -1049,6 +1089,8 @@ erDiagram
 XP and XP purchases, the badge catalog with the earned badges, streaks and daily missions.
 
 ### Server database
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1125,7 +1167,11 @@ erDiagram
     users ||--o{ xp_purchases : "user_id"
 ```
 
+</div>
+
 ### Browser database
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1202,6 +1248,8 @@ erDiagram
     users ||..o{ userMissions : "user_id"
 ```
 
+</div>
+
 | Server table | Browser store |
 |---|---|
 | `user_xp` | `userXp` |
@@ -1216,6 +1264,8 @@ erDiagram
 Imported chat conversations and their messages.
 
 ### Server database
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1260,7 +1310,11 @@ erDiagram
     imported_conversations |o--o{ learning_sessions : "imported_conversation_id"
 ```
 
+</div>
+
 ### Browser database
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1305,6 +1359,8 @@ erDiagram
     importedConversations |o..o{ ankiCards : "conversation_id"
 ```
 
+</div>
+
 | Server table | Browser store |
 |---|---|
 | `imported_conversations` | `importedConversations` |
@@ -1315,6 +1371,8 @@ erDiagram
 AI-generated Anki card suggestions and study questions; in the browser also the cached reports of the AI content check.
 
 ### Server database
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1364,7 +1422,11 @@ erDiagram
     learning_sessions |o--o{ study_questions : "session_id"
 ```
 
+</div>
+
 ### Browser database
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1428,6 +1490,8 @@ erDiagram
     learningProjects ||..o{ studyQuestions : "project_id"
     learningSessions |o..o{ studyQuestions : "session_id"
 ```
+
+</div>
 
 | Server table | Browser store |
 |---|---|
