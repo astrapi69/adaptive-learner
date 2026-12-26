@@ -32,7 +32,7 @@ export const LessonNodeView = memo(function LessonNodeView({data, onActivate}: L
     const {t} = useI18n();
     const statusClass = `lesson-node--${data.status.replace(/_/g, "-")}`;
     const statusLabel = t(
-        `learning_path.status.${data.status.replace(/_/g, "_")}`,
+        `learning_path.status.${data.status}`,
         data.status.replace(/_/g, " "),
     );
     const ariaLabel =

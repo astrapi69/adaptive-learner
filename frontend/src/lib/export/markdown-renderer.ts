@@ -29,6 +29,7 @@ import type {
 import {renderStoredContent} from "../utils/tiptap-to-markdown";
 import {methodLabel, reportText, statusLabel, stepLabel, t} from "./i18n";
 import type {ReportText, Translate} from "./i18n";
+import {escapeMarkdownPipes} from "../utils/markdown-escape";
 
 export type ExportPayload = ProgressReport | SessionDetail | CurriculumOverview;
 
@@ -83,10 +84,6 @@ function formatDate(iso: string | null): string {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return iso;
     return d.toISOString().slice(0, 10);
-}
-
-function escapePipe(s: string): string {
-    return s.replace(/\|/g, "\\|");
 }
 
 function envelopeFooter(payload: ExportPayload, text: ReportText): string {
@@ -239,7 +236,7 @@ function renderRecentSessionsSection(payload: ProgressReport, text: ReportText):
         const understanding = s.rating ? `${s.rating.understanding}/5` : "-";
         lines.push(
             `| ${formatDate(s.started_at)} | ` +
-                `${escapePipe(s.project_topic)} | ${methodLabel(text, s.method)} | ` +
+                `${escapeMarkdownPipes(s.project_topic)} | ${methodLabel(text, s.method)} | ` +
                 `${s.duration_minutes} ${t(text, "minutes_short")} | ` +
                 `${understanding} | ${statusLabel(text, s.status)} |`,
         );
@@ -561,7 +558,7 @@ function renderSessionStepEvaluations(payload: SessionDetail, text: ReportText):
                 `${e.from_step}. ${stepLabel(text, e.from_step)} | ` +
                 `${e.to_step}. ${stepLabel(text, e.to_step)} | ` +
                 `${fraction01ToPercent(e.confidence)}% | ${status} | ` +
-                `${escapePipe(e.reason)} |`,
+                `${escapeMarkdownPipes(e.reason)} |`,
         );
     }
     lines.push("");

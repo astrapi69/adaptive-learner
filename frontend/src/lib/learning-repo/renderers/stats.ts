@@ -19,6 +19,7 @@ import type {Labels} from "../labels";
 import {latestRating, type RatingData, type SessionData} from "../render-context";
 import type {RenderContext} from "../render-context";
 import {exitThresholdIndices} from "../thresholds";
+import {escapeMarkdownPipes} from "../../utils/markdown-escape";
 
 /**
  * Render the LEARNING_STATS.md body for one project: the
@@ -142,9 +143,10 @@ function methodSwitchTable(
         // the source datetime carries a non-Z offset since
         // the date portion is the same.
         const when = switchRow.switched_at.slice(0, 10);
-        const reason = switchRow.reason
-            .replace(/\|/g, "\\|")
-            .replace(/\n/g, " ");
+        const reason = escapeMarkdownPipes(switchRow.reason).replace(
+            /\n/g,
+            " ",
+        );
         lines.push(
             `| ${switchRow.from_method} | ${switchRow.to_method} | ${reason} | ${when} |`,
         );

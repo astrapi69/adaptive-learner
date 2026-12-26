@@ -21,6 +21,7 @@
  */
 
 import type {BackupDiff, TableDiff} from "./backup-diff";
+import {escapeMarkdownPipes} from "../utils/markdown-escape";
 
 export interface RenderMarkdownOptions {
     labelA: string;
@@ -171,7 +172,7 @@ function formatValueShort(value: unknown): string {
         // Quote strings, escape pipes (Markdown table safety) +
         // truncate long content so a single huge field doesn't
         // dominate the section.
-        const escaped = value.replace(/\|/g, "\\|");
+        const escaped = escapeMarkdownPipes(value);
         const max = 80;
         return escaped.length > max
             ? `"${escaped.slice(0, max)}…"`

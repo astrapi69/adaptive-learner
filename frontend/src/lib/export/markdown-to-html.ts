@@ -27,7 +27,7 @@ function escapeHtml(s: string): string {
 }
 
 /** Inline markup: ``**bold**``, ``_italic_``, ````code```` and the
- * pipe-escape ``\|`` used inside table cells. Applied after HTML-
+ * escapes ``\|`` and ``\\`` used inside table cells. Applied after HTML-
  * escaping so the user's literal text can't inject tags. */
 function applyInline(s: string): string {
     let out = escapeHtml(s);
@@ -35,8 +35,7 @@ function applyInline(s: string): string {
     out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
     out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     out = out.replace(/(^|[\s(])_([^_]+)_/g, "$1<em>$2</em>");
-    // \| → | (we escape pipes in table cells)
-    out = out.replace(/\\\|/g, "|");
+    out = out.replace(/\\([\\|])/g, "$1");
     return out;
 }
 
@@ -63,12 +62,12 @@ function parseTable(lines: string[], start: number): {table: ParsedTable; consum
 
 function splitRow(line: string): string[] {
     const trimmed = line.trim().replace(/^\|/, "").replace(/\|$/, "");
-    // Respect \| as a literal pipe inside cells (escaped).
+    // An escaped character never ends a cell; applyInline unescapes it.
     const cells: string[] = [];
     let buf = "";
     for (let i = 0; i < trimmed.length; i += 1) {
-        if (trimmed[i] === "\\" && trimmed[i + 1] === "|") {
-            buf += "\\|";
+        if (trimmed[i] === "\\" && /[\\|]/.test(trimmed[i + 1] ?? "")) {
+            buf += trimmed.slice(i, i + 2);
             i += 1;
             continue;
         }
