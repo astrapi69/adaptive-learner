@@ -16,12 +16,6 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
-  adaptive-learner#4141:
-    summary: "lesson creator: a live preview of the edited exercise beside the editor"
-    waits: decision
-    detail: "Asked for again on 2026-12-22 (from an iPhone), raised to P2 and built in draft PR #4200 (catalog texts in #4199); the PR waits for the owner's device check (iPhone and desktop) before it is merged."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4200
-    checked: 2026-12-23
   adaptive-learner#4233:
     summary: "the application layer between the UI and getStorage(), one use case at a time"
     waits: nothing
@@ -110,12 +104,6 @@ issues:
     detail: "The direction (stable ids on export and share first) is stated in the issue."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3407
     checked: 2026-10-29
-  adaptive-learner#3270:
-    summary: "frontend Prettier reformat and blocking check"
-    waits: decision
-    detail: "The reformat is PR #4136; it re-fingerprints 11 CodeQL alerts, so its merge needs the owner's call on the CodeQL check. v2.19.0 is out, so the call can be made now."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4136
-    checked: 2026-12-18
 
   adaptive-learner#3151:
     summary: "websockets 17, isort 9 and filelock 4 bumps"
