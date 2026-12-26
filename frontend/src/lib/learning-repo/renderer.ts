@@ -17,13 +17,13 @@
  * Markdown file byte-for-byte.
  */
 
-import {labelsFor} from "./labels";
-import type {RenderContext} from "./render-context";
-import {renderCheatsheet} from "./renderers/cheatsheet";
-import {renderReadme} from "./renderers/readme";
-import {renderRoadmap} from "./renderers/roadmap";
-import {renderStats} from "./renderers/stats";
-import {renderTopicFolders} from "./topic-folders";
+import { labelsFor } from "./labels";
+import type { RenderContext } from "./render-context";
+import { renderCheatsheet } from "./renderers/cheatsheet";
+import { renderReadme } from "./renderers/readme";
+import { renderRoadmap } from "./renderers/roadmap";
+import { renderStats } from "./renderers/stats";
+import { renderTopicFolders } from "./topic-folders";
 
 /**
  * Build the full ``{path: content}`` map for one project's
@@ -39,19 +39,19 @@ import {renderTopicFolders} from "./topic-folders";
  * English defaults.
  */
 export async function renderRepository(
-    ctx: RenderContext,
-    language: string = "en",
+  ctx: RenderContext,
+  language: string = "en",
 ): Promise<Record<string, string>> {
-    const labels = await labelsFor(language);
-    const tree: Record<string, string> = {
-        "README.md": renderReadme(ctx, labels),
-        "LEARNING_STATS.md": renderStats(ctx, labels),
-        "CHEATSHEET.md": renderCheatsheet(ctx, labels),
-        "ROADMAP.md": renderRoadmap(ctx, labels),
-    };
-    const topicStubs = renderTopicFolders(ctx, labels);
-    for (const [path, content] of Object.entries(topicStubs)) {
-        tree[path] = content;
-    }
-    return tree;
+  const labels = await labelsFor(language);
+  const tree: Record<string, string> = {
+    "README.md": renderReadme(ctx, labels),
+    "LEARNING_STATS.md": renderStats(ctx, labels),
+    "CHEATSHEET.md": renderCheatsheet(ctx, labels),
+    "ROADMAP.md": renderRoadmap(ctx, labels),
+  };
+  const topicStubs = renderTopicFolders(ctx, labels);
+  for (const [path, content] of Object.entries(topicStubs)) {
+    tree[path] = content;
+  }
+  return tree;
 }

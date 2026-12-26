@@ -115,7 +115,9 @@ export default function ContentActionButtons({
         data-testid="content-learning-path"
       >
         <MapIcon className="h-5 w-5" aria-hidden="true" />
-        <span className="hidden md:inline">{t("nav.learning_path", "Learning Path")}</span>
+        <span className="hidden md:inline">
+          {t("nav.learning_path", "Learning Path")}
+        </span>
       </Button>
     </div>
   );

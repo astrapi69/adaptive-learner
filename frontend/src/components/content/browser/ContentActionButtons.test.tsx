@@ -25,7 +25,11 @@ import ContentActionButtons from "./ContentActionButtons";
 
 function renderButtons() {
   return render(
-    <ContentActionButtons onImportLesson={vi.fn()} onImportTable={vi.fn()} navigate={vi.fn()} />,
+    <ContentActionButtons
+      onImportLesson={vi.fn()}
+      onImportTable={vi.fn()}
+      navigate={vi.fn()}
+    />,
   );
 }
 

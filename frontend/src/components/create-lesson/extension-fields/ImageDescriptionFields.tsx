@@ -14,75 +14,75 @@
  * matcher, so there is no image-specific list control or grader.
  */
 
-import {CardImageField} from "../fields";
+import { CardImageField } from "../fields";
 import StringListEditor from "../../../shared/forms/StringListEditor";
 import FormHint from "../../../shared/forms/FormHint";
 
 type Translate = (key: string, fallback?: string) => string;
 
 interface ImageDescriptionPayload {
-    image: string;
-    accept: string[];
+  image: string;
+  accept: string[];
 }
 
 export default function ImageDescriptionFields({
-    id,
-    payload,
-    onChange,
-    t,
+  id,
+  payload,
+  onChange,
+  t,
 }: {
-    id: string;
-    payload: ImageDescriptionPayload;
-    onChange: (payload: ImageDescriptionPayload) => void;
-    t: Translate;
+  id: string;
+  payload: ImageDescriptionPayload;
+  onChange: (payload: ImageDescriptionPayload) => void;
+  t: Translate;
 }) {
-    const image = payload?.image ?? "";
-    const accept = payload?.accept ?? [];
+  const image = payload?.image ?? "";
+  const accept = payload?.accept ?? [];
 
-    return (
-        <div className="flex flex-col gap-3">
-            <CardImageField
-                value={image}
-                onChange={(next) => onChange({image: next, accept})}
-                idPrefix={`exercise-ext-imgdesc-${id}`}
-                label={t(
-                    "create_lesson.extensions.edit.imgdesc_image_label",
-                    "Image to describe",
-                )}
-                previewAlt={t(
-                    "create_lesson.extensions.edit.imgdesc_image_preview_alt",
-                    "Image to describe",
-                )}
-            />
+  return (
+    <div className="flex flex-col gap-3">
+      <CardImageField
+        value={image}
+        onChange={(next) => onChange({ image: next, accept })}
+        idPrefix={`exercise-ext-imgdesc-${id}`}
+        label={t(
+          "create_lesson.extensions.edit.imgdesc_image_label",
+          "Image to describe",
+        )}
+        previewAlt={t(
+          "create_lesson.extensions.edit.imgdesc_image_preview_alt",
+          "Image to describe",
+        )}
+      />
 
-            <FormHint as="span" data-testid={`exercise-ext-imgdesc-budget-${id}`}>
-                {t(
-                    "create_lesson.extensions.edit.imgdesc_image_budget_hint",
-                    "The image is compressed and embedded (max ~150 KB, 512 px) so the exercise works offline and travels in the backup. Remote links are not allowed.",
-                )}
-            </FormHint>
+      <FormHint as="span" data-testid={`exercise-ext-imgdesc-budget-${id}`}>
+        {t(
+          "create_lesson.extensions.edit.imgdesc_image_budget_hint",
+          "The image is compressed and embedded (max ~150 KB, 512 px) so the exercise works offline and travels in the backup. Remote links are not allowed.",
+        )}
+      </FormHint>
 
-            <StringListEditor
-                values={accept}
-                onChange={(next) => onChange({image, accept: next})}
-                label={t(
-                    "create_lesson.extensions.edit.imgdesc_accept_label",
-                    "Accepted answers",
-                )}
-                addButtonLabel={t(
-                    "create_lesson.extensions.edit.imgdesc_accept_add",
-                    "Add",
-                )}
-                removeItemLabel={t(
-                    "create_lesson.extensions.edit.imgdesc_accept_remove",
-                    "Remove answer",
-                )}
-                placeholder={t(
-                    "create_lesson.extensions.edit.imgdesc_accept_placeholder",
-                    "What the learner should type",
-                )}
-                testIdPrefix={`exercise-ext-imgdesc-accept-${id}`}
-            />
-        </div>
-    );
+      <StringListEditor
+        values={accept}
+        onChange={(next) => onChange({ image, accept: next })}
+        label={t(
+          "create_lesson.extensions.edit.imgdesc_accept_label",
+          "Accepted answers",
+        )}
+        addButtonLabel={t(
+          "create_lesson.extensions.edit.imgdesc_accept_add",
+          "Add",
+        )}
+        removeItemLabel={t(
+          "create_lesson.extensions.edit.imgdesc_accept_remove",
+          "Remove answer",
+        )}
+        placeholder={t(
+          "create_lesson.extensions.edit.imgdesc_accept_placeholder",
+          "What the learner should type",
+        )}
+        testIdPrefix={`exercise-ext-imgdesc-accept-${id}`}
+      />
+    </div>
+  );
 }

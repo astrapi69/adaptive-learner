@@ -26,7 +26,13 @@ function payload(overrides: Partial<BackupPayload> = {}): BackupPayload {
     user_id: "user-1234",
     storage_mode: "dexie",
     data: {
-      users: [{ id: "user-1234", name: "Aster", updated_at: "2026-06-17T00:00:00.000Z" }],
+      users: [
+        {
+          id: "user-1234",
+          name: "Aster",
+          updated_at: "2026-06-17T00:00:00.000Z",
+        },
+      ],
       user_settings: [{ id: "s1", user_id: "user-1234", language: "de" }],
     },
     content_sets: [],
@@ -43,7 +49,9 @@ describe("buildAlbBytes / parseAlbBytes (BAK-02)", () => {
     expect(Object.keys(files)).toEqual(
       expect.arrayContaining(["manifest.json", "data.json"]),
     );
-    const manifest = JSON.parse(strFromU8(files["manifest.json"])) as AlbManifest;
+    const manifest = JSON.parse(
+      strFromU8(files["manifest.json"]),
+    ) as AlbManifest;
     expect(manifest.format).toBe("adaptive-learner-backup");
     expect(manifest.container).toBe("alb");
     expect(manifest.app_version).toBe("1.86.0");
@@ -81,8 +89,12 @@ describe("avatar as an asset (BAK-04)", () => {
     expect(Object.keys(files)).toContain("assets/avatar.jpg");
     const data = JSON.parse(strFromU8(files["data.json"])) as BackupPayload;
     // The data.json carries a reference, NOT the base64 blob.
-    expect(data.data.user_settings[0].avatar).toBe("alb-asset:assets/avatar.jpg");
-    const manifest = JSON.parse(strFromU8(files["manifest.json"])) as AlbManifest;
+    expect(data.data.user_settings[0].avatar).toBe(
+      "alb-asset:assets/avatar.jpg",
+    );
+    const manifest = JSON.parse(
+      strFromU8(files["manifest.json"]),
+    ) as AlbManifest;
     expect(manifest.assets).toEqual(["assets/avatar.jpg"]);
   });
 
@@ -125,7 +137,9 @@ describe("avatar as an asset (BAK-04)", () => {
 
 describe("isZipBytes", () => {
   it("recognises the ZIP signature", () => {
-    expect(isZipBytes(new Uint8Array([0x50, 0x4b, 0x03, 0x04, 0x0]))).toBe(true);
+    expect(isZipBytes(new Uint8Array([0x50, 0x4b, 0x03, 0x04, 0x0]))).toBe(
+      true,
+    );
   });
   it("rejects JSON / other bytes", () => {
     expect(isZipBytes(new Uint8Array([0x7b, 0x22]))).toBe(false); // {"

@@ -35,7 +35,10 @@ import {
 } from "../../../lib/backup/selective-export";
 import { exportPortableBackup } from "../../../lib/backup/portableBackup";
 import { getStorage } from "../../../storage";
-import { backupFilename, saveBackupToDisk } from "../../../utils/backup-download";
+import {
+  backupFilename,
+  saveBackupToDisk,
+} from "../../../utils/backup-download";
 import { notify } from "../../../utils/notify";
 
 /** Default ticked categories — the everyday content the learner owns. */
@@ -44,7 +47,9 @@ const DEFAULT_SELECTED = ["projects", "curricula", "progress", "subjects"];
 export default function SelectiveExportSection() {
   const { t } = useI18n();
   const { userId } = readLearnerState();
-  const [selected, setSelected] = useState<Set<string>>(new Set(DEFAULT_SELECTED));
+  const [selected, setSelected] = useState<Set<string>>(
+    new Set(DEFAULT_SELECTED),
+  );
   const [busy, setBusy] = useState<"full" | "selective" | null>(null);
 
   const allIds = useMemo(() => allCategoryIds(), []);
@@ -94,7 +99,9 @@ export default function SelectiveExportSection() {
         }
       }
     } catch (err) {
-      notify.error(t("data_export.export_failed", "Export failed."), { error: err });
+      notify.error(t("data_export.export_failed", "Export failed."), {
+        error: err,
+      });
     } finally {
       setBusy(null);
     }
@@ -170,7 +177,9 @@ export default function SelectiveExportSection() {
                         />
                         {t(cat.labelKey, cat.labelFallback)}
                       </label>
-                      {dep && dep.includes.length > 0 && selected.has(cat.id) ? (
+                      {dep &&
+                      dep.includes.length > 0 &&
+                      selected.has(cat.id) ? (
                         <span className="ml-6 text-xs text-fg-secondary">
                           {t(
                             "data_export.includes_hint",

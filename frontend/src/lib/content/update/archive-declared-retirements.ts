@@ -13,7 +13,7 @@
  * const archived = await archiveDeclaredRetirements(userId, setId, assessment.retiredIds);
  */
 
-import {getStorage} from "../../../storage";
+import { getStorage } from "../../../storage";
 
 /**
  * @param userId - The learner whose rows are archived.
@@ -22,16 +22,23 @@ import {getStorage} from "../../../storage";
  * @returns How many rows were archived.
  */
 export async function archiveDeclaredRetirements(
-    userId: string,
-    setId: string,
-    retiredIds: readonly string[],
+  userId: string,
+  setId: string,
+  retiredIds: readonly string[],
 ): Promise<number> {
-    if (retiredIds.length === 0) return 0;
-    try {
-        const {archived} = await getStorage().elementErrors.archiveRetired(userId, setId, retiredIds);
-        return archived;
-    } catch (err) {
-        console.warn(`[Content] ${setId}: the retired exercises stay unarchived until the next download.`, err);
-        return 0;
-    }
+  if (retiredIds.length === 0) return 0;
+  try {
+    const { archived } = await getStorage().elementErrors.archiveRetired(
+      userId,
+      setId,
+      retiredIds,
+    );
+    return archived;
+  } catch (err) {
+    console.warn(
+      `[Content] ${setId}: the retired exercises stay unarchived until the next download.`,
+      err,
+    );
+    return 0;
+  }
 }

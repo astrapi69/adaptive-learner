@@ -42,7 +42,9 @@ describe("FormHint (#1629)", () => {
         x
       </FormHint>,
     );
-    expect(screen.getByTestId("h").className).toBe("text-fg-muted text-[0.85rem]");
+    expect(screen.getByTestId("h").className).toBe(
+      "text-fg-muted text-[0.85rem]",
+    );
   });
 
   it("merges an extra utility class AFTER the defaults", () => {
@@ -63,7 +65,9 @@ describe("FormHint (#1629)", () => {
       </FormHint>,
     );
     // twMerge drops the conflicting `text-fg-muted`, keeps the size + override.
-    expect(screen.getByTestId("h").className).toBe("text-[0.85rem] text-warning");
+    expect(screen.getByTestId("h").className).toBe(
+      "text-[0.85rem] text-warning",
+    );
   });
 
   it("passes through arbitrary attributes", () => {

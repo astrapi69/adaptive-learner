@@ -98,9 +98,7 @@ export default function LessonReviewReport({
         headingLevel={4}
         elementLabels={elementLabels}
         practiceHref={
-          userId && review.hasData
-            ? reviewHref(setId, pathname)
-            : undefined
+          userId && review.hasData ? reviewHref(setId, pathname) : undefined
         }
       />
     </section>

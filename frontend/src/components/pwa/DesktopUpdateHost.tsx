@@ -26,7 +26,11 @@ import {
   shouldNotifyForUpdate,
   type UpdateCheckResult,
 } from "../../lib/utils/updateChecker";
-import { isCheckDue, readUpdatePrefs, writeUpdatePrefs } from "../../lib/utils/updatePrefs";
+import {
+  isCheckDue,
+  readUpdatePrefs,
+  writeUpdatePrefs,
+} from "../../lib/utils/updatePrefs";
 import ReleaseNotes, { RELEASE_NOTES_LIMIT } from "../about/ReleaseNotes";
 import ModalShell from "../../shared/feedback/ModalShell";
 
@@ -80,12 +84,16 @@ export default function DesktopUpdateHost() {
         className="fixed inset-x-0 bottom-0 z-[9999] flex flex-wrap items-center justify-between gap-3 border-t border-border bg-bg-surface px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] text-sm text-fg-primary shadow-md"
       >
         <div className="flex min-w-0 items-center gap-2">
-          <RefreshCw size={16} aria-hidden="true" className="shrink-0 text-fg-secondary" />
+          <RefreshCw
+            size={16}
+            aria-hidden="true"
+            className="shrink-0 text-fg-secondary"
+          />
           <span className="truncate text-fg-primary">
-            {t("update.banner.message", "New version {version} available").replace(
-              "{version}",
-              version,
-            )}
+            {t(
+              "update.banner.message",
+              "New version {version} available",
+            ).replace("{version}", version)}
           </span>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -134,10 +142,10 @@ export default function DesktopUpdateHost() {
         <ModalShell
           open
           onClose={() => setModalOpen(false)}
-          title={t("update.banner.whats_new_title", "What's new in {version}").replace(
-            "{version}",
-            version,
-          )}
+          title={t(
+            "update.banner.whats_new_title",
+            "What's new in {version}",
+          ).replace("{version}", version)}
           closeLabel={t("common.close", "Close")}
           testId="desktop-update-modal"
         >

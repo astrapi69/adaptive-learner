@@ -18,21 +18,21 @@ export const DEFAULT_KEEP_SCREEN_ON = true;
 /** Read the preference; {@link DEFAULT_KEEP_SCREEN_ON} when unset or
  *  unreadable. */
 export function readKeepScreenOn(): boolean {
-    try {
-        const raw = localStorage.getItem(KEY);
-        if (raw === "true") return true;
-        if (raw === "false") return false;
-    } catch {
-        /* no-op */
-    }
-    return DEFAULT_KEEP_SCREEN_ON;
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw === "true") return true;
+    if (raw === "false") return false;
+  } catch {
+    /* no-op */
+  }
+  return DEFAULT_KEEP_SCREEN_ON;
 }
 
 /** Persist the preference. Storage failures are swallowed. */
 export function setKeepScreenOn(on: boolean): void {
-    try {
-        localStorage.setItem(KEY, on ? "true" : "false");
-    } catch {
-        /* no-op */
-    }
+  try {
+    localStorage.setItem(KEY, on ? "true" : "false");
+  } catch {
+    /* no-op */
+  }
 }

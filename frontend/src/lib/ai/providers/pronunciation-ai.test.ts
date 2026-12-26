@@ -38,7 +38,9 @@ describe("buildPhrasePrompt", () => {
 
 describe("parsePhrase", () => {
   it("parses the phrase field", () => {
-    expect(parsePhrase('{"phrase": "Bonjour le monde"}')).toBe("Bonjour le monde");
+    expect(parsePhrase('{"phrase": "Bonjour le monde"}')).toBe(
+      "Bonjour le monde",
+    );
   });
   it("strips a json fence", () => {
     expect(parsePhrase('```json\n{"phrase":"Hola"}\n```')).toBe("Hola");

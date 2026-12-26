@@ -14,7 +14,9 @@ const { connectPublicRepo, listSets } = vi.hoisted(() => ({
   connectPublicRepo: vi.fn(),
   listSets: vi.fn(),
 }));
-vi.mock("../../lib/content/repos/shared-link/connect-repo", () => ({ connectPublicRepo }));
+vi.mock("../../lib/content/repos/shared-link/connect-repo", () => ({
+  connectPublicRepo,
+}));
 vi.mock("../../storage", () => ({
   getStorage: () => ({ contentLoader: { listSets } }),
 }));
@@ -57,7 +59,12 @@ const CONNECTED: Partial<ContentSetEntry> = {
 
 function renderCard(onConnected = vi.fn(), onDiscover = vi.fn()) {
   render(
-    <RegistrySetCard set={SET} repo={REPO} onConnected={onConnected} onDiscover={onDiscover} />,
+    <RegistrySetCard
+      set={SET}
+      repo={REPO}
+      onConnected={onConnected}
+      onDiscover={onDiscover}
+    />,
   );
   return { onConnected, onDiscover };
 }
@@ -65,17 +72,27 @@ function renderCard(onConnected = vi.fn(), onDiscover = vi.fn()) {
 beforeEach(() => {
   vi.clearAllMocks();
   connectPublicRepo.mockResolvedValue({ ok: true, source: "astrapi69/alc-ai" });
-  listSets.mockResolvedValue({ sets: [{ id: "other", source: "astrapi69/alc-ai" }, CONNECTED] });
+  listSets.mockResolvedValue({
+    sets: [{ id: "other", source: "astrapi69/alc-ai" }, CONNECTED],
+  });
 });
 
 describe("RegistrySetCard", () => {
   it("shows the set from the index and the repo it comes from", () => {
     renderCard();
-    expect(screen.getByTestId("set-deep-link-title")).toHaveTextContent("KI für Einsteiger");
-    expect(screen.getByTestId("set-deep-link-lessons")).toHaveTextContent("6 lessons");
-    expect(screen.getByTestId("registry-set-repo")).toHaveTextContent("From the repository KI");
+    expect(screen.getByTestId("set-deep-link-title")).toHaveTextContent(
+      "KI für Einsteiger",
+    );
+    expect(screen.getByTestId("set-deep-link-lessons")).toHaveTextContent(
+      "6 lessons",
+    );
+    expect(screen.getByTestId("registry-set-repo")).toHaveTextContent(
+      "From the repository KI",
+    );
     expect(screen.getByTestId("registry-set-explain")).toBeInTheDocument();
-    expect(screen.getByTestId("set-deep-link-start")).toHaveTextContent("Add & start");
+    expect(screen.getByTestId("set-deep-link-start")).toHaveTextContent(
+      "Add & start",
+    );
   });
 
   it("connects the repo and hands over the set from the fresh listing", async () => {
@@ -88,7 +105,12 @@ describe("RegistrySetCard", () => {
   it("shows the validation reason and hands over nothing when the repo fails", async () => {
     connectPublicRepo.mockResolvedValue({
       ok: false,
-      validation: { ok: false, setCount: 0, lessonCount: 0, reasonCode: "no_sets" },
+      validation: {
+        ok: false,
+        setCount: 0,
+        lessonCount: 0,
+        reasonCode: "no_sets",
+      },
     });
     const { onConnected } = renderCard();
     fireEvent.click(screen.getByTestId("set-deep-link-start"));
@@ -101,7 +123,10 @@ describe("RegistrySetCard", () => {
 
   it.each([
     ["the id is missing", [{ id: "other", source: "astrapi69/alc-ai" }]],
-    ["only another repo carries the id", [{ ...CONNECTED, source: "jane/deck" }]],
+    [
+      "only another repo carries the id",
+      [{ ...CONNECTED, source: "jane/deck" }],
+    ],
   ])("names the set when %s after connecting", async (_label, sets) => {
     listSets.mockResolvedValue({ sets });
     const { onConnected } = renderCard();

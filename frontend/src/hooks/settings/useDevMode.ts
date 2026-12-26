@@ -12,15 +12,15 @@
  * lockstep; the standard ``storage`` event handles cross-tab sync.
  */
 
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
 import {
-    DEV_MODE_CHANGED_EVENT,
-    DEV_MODE_STORAGE_KEY,
-    isDevMode,
+  DEV_MODE_CHANGED_EVENT,
+  DEV_MODE_STORAGE_KEY,
+  isDevMode,
 } from "../../lib/settings/dev-mode";
 
-export {isDevMode, setDevModeEnabled} from "../../lib/settings/dev-mode";
+export { isDevMode, setDevModeEnabled } from "../../lib/settings/dev-mode";
 
 /**
  * Hook returning the current Developer Mode value. Re-renders
@@ -28,28 +28,28 @@ export {isDevMode, setDevModeEnabled} from "../../lib/settings/dev-mode";
  * preference, in this tab or another.
  */
 export function useDevMode(): boolean {
-    const [enabled, setEnabled] = useState<boolean>(() => isDevMode());
+  const [enabled, setEnabled] = useState<boolean>(() => isDevMode());
 
-    useEffect(() => {
-        if (
-            typeof window === "undefined" ||
-            typeof window.addEventListener !== "function"
-        ) {
-            return;
-        }
-        const handler = () => setEnabled(isDevMode());
-        window.addEventListener(DEV_MODE_CHANGED_EVENT, handler);
-        const storageHandler = (e: StorageEvent) => {
-            if (e.key === DEV_MODE_STORAGE_KEY) {
-                setEnabled(isDevMode());
-            }
-        };
-        window.addEventListener("storage", storageHandler);
-        return () => {
-            window.removeEventListener(DEV_MODE_CHANGED_EVENT, handler);
-            window.removeEventListener("storage", storageHandler);
-        };
-    }, []);
+  useEffect(() => {
+    if (
+      typeof window === "undefined" ||
+      typeof window.addEventListener !== "function"
+    ) {
+      return;
+    }
+    const handler = () => setEnabled(isDevMode());
+    window.addEventListener(DEV_MODE_CHANGED_EVENT, handler);
+    const storageHandler = (e: StorageEvent) => {
+      if (e.key === DEV_MODE_STORAGE_KEY) {
+        setEnabled(isDevMode());
+      }
+    };
+    window.addEventListener("storage", storageHandler);
+    return () => {
+      window.removeEventListener(DEV_MODE_CHANGED_EVENT, handler);
+      window.removeEventListener("storage", storageHandler);
+    };
+  }, []);
 
-    return enabled;
+  return enabled;
 }

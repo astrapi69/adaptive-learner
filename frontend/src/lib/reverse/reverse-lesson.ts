@@ -33,21 +33,21 @@
  */
 
 import {
-    resolveConcreteDirection,
-    type ConcreteDirection,
+  resolveConcreteDirection,
+  type ConcreteDirection,
 } from "../exercises/direction";
-import {reverseCloze} from "./reverse-cloze";
+import { reverseCloze } from "./reverse-cloze";
 import type {
-    ContentLesson,
-    ContentLessonExercise,
-    ContentLessonStep,
+  ContentLesson,
+  ContentLessonExercise,
+  ContentLessonStep,
 } from "../../storage/types";
 
 /** The opposite concrete drill direction. */
 function flipDirection(direction: ConcreteDirection): ConcreteDirection {
-    return direction === "target_to_source"
-        ? "source_to_target"
-        : "target_to_source";
+  return direction === "target_to_source"
+    ? "source_to_target"
+    : "target_to_source";
 }
 
 /**
@@ -57,10 +57,8 @@ function flipDirection(direction: ConcreteDirection): ConcreteDirection {
  *
  * @param type - The {@link ContentLessonExercise.type}.
  */
-export function isReversibleType(
-    type: ContentLessonExercise["type"],
-): boolean {
-    return type === "matching" || type === "cloze";
+export function isReversibleType(type: ContentLessonExercise["type"]): boolean {
+  return type === "matching" || type === "cloze";
 }
 
 /**
@@ -71,11 +69,11 @@ export function isReversibleType(
  * @param step - A {@link ContentLessonStep}.
  */
 export function stepIsReversible(step: ContentLessonStep): boolean {
-    return (
-        step.type === "exercise" &&
-        step.exercise != null &&
-        isReversibleType(step.exercise.type)
-    );
+  return (
+    step.type === "exercise" &&
+    step.exercise != null &&
+    isReversibleType(step.exercise.type)
+  );
 }
 
 /**
@@ -89,18 +87,18 @@ export function stepIsReversible(step: ContentLessonStep): boolean {
  * @returns A new exercise (matching / cloze) or the same reference.
  */
 export function reverseExercise(
-    exercise: ContentLessonExercise,
+  exercise: ContentLessonExercise,
 ): ContentLessonExercise {
-    if (exercise.type === "matching") {
-        const flipped = flipDirection(
-            resolveConcreteDirection(exercise.direction, exercise.id),
-        );
-        return {...exercise, direction: flipped};
-    }
-    if (exercise.type === "cloze") {
-        return reverseCloze(exercise) ?? exercise;
-    }
-    return exercise;
+  if (exercise.type === "matching") {
+    const flipped = flipDirection(
+      resolveConcreteDirection(exercise.direction, exercise.id),
+    );
+    return { ...exercise, direction: flipped };
+  }
+  if (exercise.type === "cloze") {
+    return reverseCloze(exercise) ?? exercise;
+  }
+  return exercise;
 }
 
 /**
@@ -111,14 +109,14 @@ export function reverseExercise(
  * @returns A new lesson with reversed exercise steps.
  */
 export function reverseLesson(lesson: ContentLesson): ContentLesson {
-    return {
-        ...lesson,
-        steps: lesson.steps.map((step) =>
-            step.type === "exercise" && step.exercise
-                ? {...step, exercise: reverseExercise(step.exercise)}
-                : step,
-        ),
-    };
+  return {
+    ...lesson,
+    steps: lesson.steps.map((step) =>
+      step.type === "exercise" && step.exercise
+        ? { ...step, exercise: reverseExercise(step.exercise) }
+        : step,
+    ),
+  };
 }
 
 /**
@@ -133,9 +131,9 @@ export function reverseLesson(lesson: ContentLesson): ContentLesson {
  *   ``null`` when ``lesson`` is ``null``.
  */
 export function maybeReverseLesson(
-    lesson: ContentLesson | null,
-    direction: "normal" | "reverse",
+  lesson: ContentLesson | null,
+  direction: "normal" | "reverse",
 ): ContentLesson | null {
-    if (!lesson || direction !== "reverse") return lesson;
-    return reverseLesson(lesson);
+  if (!lesson || direction !== "reverse") return lesson;
+  return reverseLesson(lesson);
 }

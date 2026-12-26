@@ -23,10 +23,10 @@
  * useEditor({ extensions: [StarterKit, LocalImage] });
  */
 
-import {InputRule} from "@tiptap/core";
+import { InputRule } from "@tiptap/core";
 import Image from "@tiptap/extension-image";
 
-import {isForeignImageUrl} from "../../lib/media/remote-image";
+import { isForeignImageUrl } from "../../lib/media/remote-image";
 
 /** Capture group of the image input rule's regex that holds the URL. */
 const INPUT_RULE_SRC_GROUP = 3;
@@ -39,38 +39,38 @@ const INPUT_RULE_SRC_GROUP = 3;
  *   source; ``null`` for an empty one or one on another origin.
  */
 function localImageSource(value: unknown): string | null {
-    if (typeof value !== "string" || value === "") return null;
-    return isForeignImageUrl(value, document.baseURI) ? null : value;
+  if (typeof value !== "string" || value === "") return null;
+  return isForeignImageUrl(value, document.baseURI) ? null : value;
 }
 
 const LocalImage = Image.extend({
-    addAttributes() {
-        return {
-            ...this.parent?.(),
-            src: {
-                default: null,
-                parseHTML: (element: HTMLElement) =>
-                    localImageSource(element.getAttribute("src")),
-                renderHTML: (attributes: Record<string, unknown>) => {
-                    const src = localImageSource(attributes.src);
-                    return src ? {src} : {};
-                },
-            },
-        };
-    },
+  addAttributes() {
+    return {
+      ...this.parent?.(),
+      src: {
+        default: null,
+        parseHTML: (element: HTMLElement) =>
+          localImageSource(element.getAttribute("src")),
+        renderHTML: (attributes: Record<string, unknown>) => {
+          const src = localImageSource(attributes.src);
+          return src ? { src } : {};
+        },
+      },
+    };
+  },
 
-    addInputRules() {
-        return (this.parent?.() ?? []).map(
-            (rule) =>
-                new InputRule({
-                    find: rule.find,
-                    handler: (props) =>
-                        localImageSource(props.match[INPUT_RULE_SRC_GROUP])
-                            ? rule.handler(props)
-                            : null,
-                }),
-        );
-    },
+  addInputRules() {
+    return (this.parent?.() ?? []).map(
+      (rule) =>
+        new InputRule({
+          find: rule.find,
+          handler: (props) =>
+            localImageSource(props.match[INPUT_RULE_SRC_GROUP])
+              ? rule.handler(props)
+              : null,
+        }),
+    );
+  },
 });
 
 export default LocalImage;

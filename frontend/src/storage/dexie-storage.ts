@@ -28,8 +28,11 @@
  * ``learning-repo/``), following the #809 namespace-module split.
  */
 
-
-import {addReviewTimeDexie, listDueReviewsDexie, listReviewRunsDexie} from "./lessons/due-reviews-dexie";
+import {
+  addReviewTimeDexie,
+  listDueReviewsDexie,
+  listReviewRunsDexie,
+} from "./lessons/due-reviews-dexie";
 import {
   createAnkiCard,
   deleteAnkiCard,
@@ -112,17 +115,28 @@ import {
 } from "./lessons/element-errors-dexie";
 import { listRunsDexie, startRunDexie } from "./lessons/set-runs-dexie";
 import { deleteLearningDataDexie } from "./lessons/orphan-data-dexie";
-import type {
-  IStorageService,
-} from "./types";
+import type { IStorageService } from "./types";
 import { dexiePronunciation } from "./ai/pronunciation-dexie";
 import { dexieGamification } from "./gamification/dexie-gamification";
-import { dexieCurricula, dexieLessons, dexieTopics } from "./dexie/dexie-curricula";
+import {
+  dexieCurricula,
+  dexieLessons,
+  dexieTopics,
+} from "./dexie/dexie-curricula";
 import { dexiePluginSettings } from "./dexie/dexie-plugin-settings";
-import { dexieAssessment, dexieSession, dexieTools, dexieTracking } from "./dexie/dexie-session";
+import {
+  dexieAssessment,
+  dexieSession,
+  dexieTools,
+  dexieTracking,
+} from "./dexie/dexie-session";
 import { dexieSettings } from "./dexie/dexie-settings";
 import { dexieI18n, dexieReset, dexieSystem } from "./dexie/dexie-system";
-import { dexieProjectTaxonomy, dexieSubjects, dexieTags } from "./dexie/dexie-taxonomy";
+import {
+  dexieProjectTaxonomy,
+  dexieSubjects,
+  dexieTags,
+} from "./dexie/dexie-taxonomy";
 import { dexieProjects, dexieUsers } from "./dexie/dexie-users";
 import { dexieImports } from "./dexie/dexie-imports";
 import { dexieGithub } from "./github";
@@ -183,7 +197,8 @@ export const dexieStorage: IStorageService = {
 
   backup: {
     export: (userId) => createDexieBackup(userId, __APP_VERSION__),
-    import: (userId, payload, options) => restoreDexieBackup(userId, payload, options),
+    import: (userId, payload, options) =>
+      restoreDexieBackup(userId, payload, options),
     stats: (userId) => getDexieBackupStats(userId),
   },
 
@@ -269,10 +284,22 @@ export const dexieStorage: IStorageService = {
 
   speechRecordings: {
     get: (userId, source, setId, lessonFilename, exerciseId) =>
-      getSpeechRecordingDexie(userId, source, setId, lessonFilename, exerciseId),
+      getSpeechRecordingDexie(
+        userId,
+        source,
+        setId,
+        lessonFilename,
+        exerciseId,
+      ),
     save: (userId, body) => saveSpeechRecordingDexie(userId, body),
     delete: (userId, source, setId, lessonFilename, exerciseId) =>
-      deleteSpeechRecordingDexie(userId, source, setId, lessonFilename, exerciseId),
+      deleteSpeechRecordingDexie(
+        userId,
+        source,
+        setId,
+        lessonFilename,
+        exerciseId,
+      ),
     wasEvicted: (userId, source, setId, lessonFilename, exerciseId) =>
       wasEvictedDexie(userId, source, setId, lessonFilename, exerciseId),
   },

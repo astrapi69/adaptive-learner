@@ -18,10 +18,12 @@ describe("migration offered flag", () => {
 
   it("persists under the namespaced key", () => {
     markMigrationOffered();
-    expect(localStorage.getItem("adaptive-learner.migration_offered")).toBe("true");
+    expect(localStorage.getItem("adaptive-learner.migration_offered")).toBe(
+      "true",
+    );
   });
 
-  it("treats any non-\"true\" value as not offered", () => {
+  it('treats any non-"true" value as not offered', () => {
     localStorage.setItem("adaptive-learner.migration_offered", "1");
     expect(isMigrationOffered()).toBe(false);
   });

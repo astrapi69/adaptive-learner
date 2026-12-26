@@ -15,42 +15,38 @@
 
 /** A lesson's state on the path. */
 export type LessonNodeStatus =
-    | "not_started"
-    | "in_progress"
-    | "paused"
-    | "completed"
-    | "mastered";
+  "not_started" | "in_progress" | "paused" | "completed" | "mastered";
 
 /** What a lesson node shows and where it leads. */
 export interface LessonNodeData {
-    lessonNumber: number;
-    title: string;
-    stars: number;
-    status: LessonNodeStatus;
-    receptiveMastered: boolean;
-    productiveMastered: boolean;
-    xp: number;
-    exerciseCount: number;
-    recommended: boolean;
-    locked: boolean;
-    lockReason?: string;
-    /** Navigation target (set when not locked). */
-    setSlug: string;
-    setId: string;
-    lessonFilename: string;
-    [key: string]: unknown;
+  lessonNumber: number;
+  title: string;
+  stars: number;
+  status: LessonNodeStatus;
+  receptiveMastered: boolean;
+  productiveMastered: boolean;
+  xp: number;
+  exerciseCount: number;
+  recommended: boolean;
+  locked: boolean;
+  lockReason?: string;
+  /** Navigation target (set when not locked). */
+  setSlug: string;
+  setId: string;
+  lessonFilename: string;
+  [key: string]: unknown;
 }
 
 /** What a content-set group node shows. */
 export interface SetGroupNodeData {
-    setId: string;
-    title: string;
-    sourceLanguage: string;
-    targetLanguage: string;
-    completed: number;
-    total: number;
-    receptiveMastered: number;
-    productiveMastered: number;
-    collapsed: boolean;
-    [key: string]: unknown;
+  setId: string;
+  title: string;
+  sourceLanguage: string;
+  targetLanguage: string;
+  completed: number;
+  total: number;
+  receptiveMastered: number;
+  productiveMastered: number;
+  collapsed: boolean;
+  [key: string]: unknown;
 }

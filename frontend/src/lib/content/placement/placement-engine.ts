@@ -21,7 +21,10 @@
  * always override it in the wizard.
  */
 
-import type { ContentLessonCard, ContentSetEntry } from "../../../storage/types";
+import type {
+  ContentLessonCard,
+  ContentSetEntry,
+} from "../../../storage/types";
 import { detectTargetLanguage, slugify } from "../analysis/analysis-to-lesson";
 import { treePlacement } from "../validation/content-validator";
 
@@ -67,9 +70,7 @@ function leadingNumber(filename: string): number | null {
 /** Next lesson number for a set = (highest existing leading number)
  *  + 1, or 1 for an empty/new set. Non-numbered files are ignored,
  *  so a stray ``readme.json`` never derails the sequence. */
-export function nextLessonNumber(
-  existingFilenames: readonly string[],
-): number {
+export function nextLessonNumber(existingFilenames: readonly string[]): number {
   let max = 0;
   for (const filename of existingFilenames) {
     const n = leadingNumber(filename);

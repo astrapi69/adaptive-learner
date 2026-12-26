@@ -12,25 +12,25 @@
  * passes it in.
  */
 
-import type {BackupPayload} from "../types/domain";
-import {buildAlbBytes, type BackupType} from "../lib/backup/albContainer";
+import type { BackupPayload } from "../types/domain";
+import { buildAlbBytes, type BackupType } from "../lib/backup/albContainer";
 
 export function triggerBackupDownload(
-    payload: BackupPayload,
-    filename: string,
-    backupType: BackupType = "full",
+  payload: BackupPayload,
+  filename: string,
+  backupType: BackupType = "full",
 ): void {
-    const blob = new Blob([buildAlbBytes(payload, backupType)], {
-        type: "application/zip",
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = filename;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+  const blob = new Blob([buildAlbBytes(payload, backupType)], {
+    type: "application/zip",
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
 }
 
 // --- File System Access API (BACKUP-DIR-EXPORT-01) -----------------
@@ -47,45 +47,45 @@ export function triggerBackupDownload(
 // the File System Access API ambient types.
 
 interface SaveFilePickerOptions {
-    suggestedName?: string;
-    types?: {description: string; accept: Record<string, string[]>}[];
+  suggestedName?: string;
+  types?: { description: string; accept: Record<string, string[]> }[];
 }
 
 interface FileSystemWritableLike {
-    write: (data: BufferSource | string) => Promise<void>;
-    close: () => Promise<void>;
+  write: (data: BufferSource | string) => Promise<void>;
+  close: () => Promise<void>;
 }
 
 interface FileSystemFileHandleLike {
-    readonly name: string;
-    createWritable: () => Promise<FileSystemWritableLike>;
+  readonly name: string;
+  createWritable: () => Promise<FileSystemWritableLike>;
 }
 
 type ShowSaveFilePicker = (
-    options?: SaveFilePickerOptions,
+  options?: SaveFilePickerOptions,
 ) => Promise<FileSystemFileHandleLike>;
 
 /** True when the native save-file picker is available. */
 export function supportsSaveFilePicker(): boolean {
-    return typeof window !== "undefined" && "showSaveFilePicker" in window;
+  return typeof window !== "undefined" && "showSaveFilePicker" in window;
 }
 
 function isAbortError(err: unknown): boolean {
-    // Chromium throws a DOMException named "AbortError" when the
-    // user dismisses the dialog; some builds throw a plain object
-    // carrying the same ``name``.
-    return (
-        typeof err === "object" &&
-        err !== null &&
-        "name" in err &&
-        (err as {name?: unknown}).name === "AbortError"
-    );
+  // Chromium throws a DOMException named "AbortError" when the
+  // user dismisses the dialog; some builds throw a plain object
+  // carrying the same ``name``.
+  return (
+    typeof err === "object" &&
+    err !== null &&
+    "name" in err &&
+    (err as { name?: unknown }).name === "AbortError"
+  );
 }
 
 export type BackupSaveResult =
-    | {method: "picker"; filename: string}
-    | {method: "download"; filename: string}
-    | {method: "cancelled"};
+  | { method: "picker"; filename: string }
+  | { method: "download"; filename: string }
+  | { method: "cancelled" };
 
 /**
  * Save a backup to disk, preferring the native save dialog and
@@ -95,44 +95,45 @@ export type BackupSaveResult =
  * dismisses the OS dialog.
  */
 export async function saveBackupToDisk(
-    payload: BackupPayload,
-    filename: string,
-    backupType: BackupType = "full",
+  payload: BackupPayload,
+  filename: string,
+  backupType: BackupType = "full",
 ): Promise<BackupSaveResult> {
-    const picker = (window as unknown as {showSaveFilePicker?: ShowSaveFilePicker})
-        .showSaveFilePicker;
-    if (supportsSaveFilePicker() && typeof picker === "function") {
-        try {
-            const handle = await picker({
-                suggestedName: filename,
-                types: [
-                    {
-                        description: "Adaptive Learner Backup",
-                        accept: {"application/zip": [".alb"]},
-                    },
-                ],
-            });
-            const writable = await handle.createWritable();
-            await writable.write(buildAlbBytes(payload, backupType));
-            await writable.close();
-            return {method: "picker", filename: handle.name || filename};
-        } catch (err) {
-            if (isAbortError(err)) {
-                return {method: "cancelled"};
-            }
-            // A real write failure (permission revoked mid-write,
-            // disk full): fall back to the download path so the user
-            // still gets their file rather than nothing.
-            triggerBackupDownload(payload, filename, backupType);
-            return {method: "download", filename};
-        }
+  const picker = (
+    window as unknown as { showSaveFilePicker?: ShowSaveFilePicker }
+  ).showSaveFilePicker;
+  if (supportsSaveFilePicker() && typeof picker === "function") {
+    try {
+      const handle = await picker({
+        suggestedName: filename,
+        types: [
+          {
+            description: "Adaptive Learner Backup",
+            accept: { "application/zip": [".alb"] },
+          },
+        ],
+      });
+      const writable = await handle.createWritable();
+      await writable.write(buildAlbBytes(payload, backupType));
+      await writable.close();
+      return { method: "picker", filename: handle.name || filename };
+    } catch (err) {
+      if (isAbortError(err)) {
+        return { method: "cancelled" };
+      }
+      // A real write failure (permission revoked mid-write,
+      // disk full): fall back to the download path so the user
+      // still gets their file rather than nothing.
+      triggerBackupDownload(payload, filename, backupType);
+      return { method: "download", filename };
     }
-    triggerBackupDownload(payload, filename, backupType);
-    return {method: "download", filename};
+  }
+  triggerBackupDownload(payload, filename, backupType);
+  return { method: "download", filename };
 }
 
 export function backupFilename(userId: string): string {
-    const date = new Date().toISOString().slice(0, 10);
-    const short = userId.slice(0, 8);
-    return `adaptive-learner-backup-${date}-${short}.alb`;
+  const date = new Date().toISOString().slice(0, 10);
+  const short = userId.slice(0, 8);
+  return `adaptive-learner-backup-${date}-${short}.alb`;
 }

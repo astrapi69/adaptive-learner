@@ -24,11 +24,16 @@ describe("infoHintPref", () => {
     writeInfoHint("content_my", { seen: true, visits: 1 });
     writeInfoHint("content_discover", { seen: false, visits: 2 });
     expect(readInfoHint("content_my")).toEqual({ seen: true, visits: 1 });
-    expect(readInfoHint("content_discover")).toEqual({ seen: false, visits: 2 });
+    expect(readInfoHint("content_discover")).toEqual({
+      seen: false,
+      visits: 2,
+    });
   });
 
   it("uses the established adaptive-learner.* localStorage namespace", () => {
-    expect(infoHintKey("content_my")).toBe("adaptive-learner.info_hint.content_my");
+    expect(infoHintKey("content_my")).toBe(
+      "adaptive-learner.info_hint.content_my",
+    );
   });
 
   it("falls back to the default on corrupt JSON", () => {

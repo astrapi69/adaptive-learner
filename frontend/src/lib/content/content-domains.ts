@@ -62,11 +62,13 @@ export function normalizeLevel(level: string | null | undefined): string {
  *  engine's ``isKnownContentDomain`` ("a known domain?", which counts
  *  ``language`` and empty as known). It is built on the engine's answer and
  *  named for its own, so the two can no longer be mistaken. */
-export function isKnowledgeDomain(
-  domain: string | null | undefined,
-): boolean {
+export function isKnowledgeDomain(domain: string | null | undefined): boolean {
   const value = (domain || "").trim().toLowerCase();
-  return value !== "" && value !== DEFAULT_DOMAIN && engineIsKnownContentDomain(value);
+  return (
+    value !== "" &&
+    value !== DEFAULT_DOMAIN &&
+    engineIsKnownContentDomain(value)
+  );
 }
 
 /** The content domain to STAMP on a built lesson for a chosen authoring

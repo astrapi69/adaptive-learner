@@ -81,7 +81,9 @@ export function removeLessonFromSet(
   lessons: ContentLesson[],
   filename: string,
 ): LessonRemoval {
-  const remaining = lessons.filter((lesson) => lessonFilename(lesson) !== filename);
+  const remaining = lessons.filter(
+    (lesson) => lessonFilename(lesson) !== filename,
+  );
   if (remaining.length === lessons.length) {
     return { found: false, input: null, remaining: lessons.length };
   }
@@ -136,9 +138,16 @@ export function removeLessonsFromSet(
     .map((lesson) => lessonFilename(lesson))
     .filter((filename) => targets.has(filename));
   if (found.length === 0) {
-    return { found: [], input: null, remaining: lessons.length, emptied: false };
+    return {
+      found: [],
+      input: null,
+      remaining: lessons.length,
+      emptied: false,
+    };
   }
-  const remaining = lessons.filter((lesson) => !targets.has(lessonFilename(lesson)));
+  const remaining = lessons.filter(
+    (lesson) => !targets.has(lessonFilename(lesson)),
+  );
   if (remaining.length === 0) {
     return { found, input: null, remaining: 0, emptied: true };
   }

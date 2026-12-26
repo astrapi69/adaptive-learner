@@ -80,8 +80,11 @@
   --radius-1: var(--radius-sm);
   --radius-2: var(--radius-md);
 
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --font-sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
   /* --------------------------------------------------------------
    * Legacy aliases. Resolve through the canonical theme tokens so
@@ -119,9 +122,17 @@
    * --exercise-correct / --exercise-wrong + --bg-surface, so they adapt
    * to all 12 themes. The tint is subtle enough that --fg-primary stays
    * readable on it; contrast.test.ts pins the computed mix at WCAG AA. */
-  --matching-correct-bg: color-mix(in srgb, var(--exercise-correct) 22%, var(--bg-surface));
+  --matching-correct-bg: color-mix(
+    in srgb,
+    var(--exercise-correct) 22%,
+    var(--bg-surface)
+  );
   --matching-correct-fg: var(--fg-primary);
-  --matching-error-bg: color-mix(in srgb, var(--exercise-wrong) 22%, var(--bg-surface));
+  --matching-error-bg: color-mix(
+    in srgb,
+    var(--exercise-wrong) 22%,
+    var(--bg-surface)
+  );
   --matching-error-fg: var(--fg-primary);
 
   /* TipTap highlighter ("mark") — a translucent amber drawn from the

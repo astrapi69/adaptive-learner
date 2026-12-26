@@ -18,111 +18,111 @@
  * />
  */
 
-import type {ReactNode} from "react";
+import type { ReactNode } from "react";
 
 export interface BadgeGridItem {
-    id: string;
-    label: string;
-    icon: ReactNode;
-    earned: boolean;
-    /** Shown as a tooltip — e.g. what unlocks a locked badge. */
-    hint?: string;
-    /** Accent ring (e.g. the most-recently-earned badge). */
-    highlight?: boolean;
+  id: string;
+  label: string;
+  icon: ReactNode;
+  earned: boolean;
+  /** Shown as a tooltip — e.g. what unlocks a locked badge. */
+  hint?: string;
+  /** Accent ring (e.g. the most-recently-earned badge). */
+  highlight?: boolean;
 }
 
 export interface BadgeGridProps {
-    items: BadgeGridItem[];
-    onSelect?: (id: string) => void;
-    ariaLabel?: string;
-    emptyLabel?: string;
-    className?: string;
-    testId?: string;
+  items: BadgeGridItem[];
+  onSelect?: (id: string) => void;
+  ariaLabel?: string;
+  emptyLabel?: string;
+  className?: string;
+  testId?: string;
 }
 
 export default function BadgeGrid({
-    items,
-    onSelect,
-    ariaLabel,
-    emptyLabel = "No badges yet.",
-    className,
-    testId = "badge-grid",
+  items,
+  onSelect,
+  ariaLabel,
+  emptyLabel = "No badges yet.",
+  className,
+  testId = "badge-grid",
 }: BadgeGridProps) {
-    if (items.length === 0) {
-        return (
-            <p className={className} data-testid={`${testId}-empty`}>
-                {emptyLabel}
-            </p>
-        );
-    }
-
+  if (items.length === 0) {
     return (
-        <ul
-            className={`m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(48px,1fr))] gap-2 p-0 ${className ?? ""}`}
-            data-testid={testId}
-            aria-label={ariaLabel}
-        >
-            {items.map((item) => {
-                const title = item.earned
-                    ? item.label
-                    : item.hint
-                      ? `${item.label} - ${item.hint}`
-                      : item.label;
-                const inner = (
-                    <span
-                        style={{
-                            display: "flex",
-                            flexDirection: "column",
-                            alignItems: "center",
-                            gap: 2,
-                            opacity: item.earned ? 1 : 0.4,
-                            filter: item.earned ? "none" : "grayscale(1)",
-                        }}
-                    >
-                        {item.icon}
-                    </span>
-                );
-                const frameStyle: React.CSSProperties = {
-                    display: "flex",
-                    minHeight: 44,
-                    minWidth: 44,
-                    alignItems: "center",
-                    justifyContent: "center",
-                    borderRadius: "var(--radius-sm)",
-                    border: item.highlight
-                        ? "2px solid var(--accent)"
-                        : "1px solid var(--border)",
-                    background: "var(--surface)",
-                    padding: 4,
-                };
-                return (
-                    <li key={item.id} data-testid={`${testId}-item-${item.id}`}>
-                        {onSelect ? (
-                            <button
-                                type="button"
-                                onClick={() => onSelect(item.id)}
-                                title={title}
-                                aria-label={title}
-                                data-earned={item.earned}
-                                data-highlight={item.highlight ? "true" : "false"}
-                                style={{...frameStyle, cursor: "pointer", width: "100%"}}
-                            >
-                                {inner}
-                            </button>
-                        ) : (
-                            <div
-                                title={title}
-                                aria-label={title}
-                                data-earned={item.earned}
-                                data-highlight={item.highlight ? "true" : "false"}
-                                style={frameStyle}
-                            >
-                                {inner}
-                            </div>
-                        )}
-                    </li>
-                );
-            })}
-        </ul>
+      <p className={className} data-testid={`${testId}-empty`}>
+        {emptyLabel}
+      </p>
     );
+  }
+
+  return (
+    <ul
+      className={`m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(48px,1fr))] gap-2 p-0 ${className ?? ""}`}
+      data-testid={testId}
+      aria-label={ariaLabel}
+    >
+      {items.map((item) => {
+        const title = item.earned
+          ? item.label
+          : item.hint
+            ? `${item.label} - ${item.hint}`
+            : item.label;
+        const inner = (
+          <span
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: 2,
+              opacity: item.earned ? 1 : 0.4,
+              filter: item.earned ? "none" : "grayscale(1)",
+            }}
+          >
+            {item.icon}
+          </span>
+        );
+        const frameStyle: React.CSSProperties = {
+          display: "flex",
+          minHeight: 44,
+          minWidth: 44,
+          alignItems: "center",
+          justifyContent: "center",
+          borderRadius: "var(--radius-sm)",
+          border: item.highlight
+            ? "2px solid var(--accent)"
+            : "1px solid var(--border)",
+          background: "var(--surface)",
+          padding: 4,
+        };
+        return (
+          <li key={item.id} data-testid={`${testId}-item-${item.id}`}>
+            {onSelect ? (
+              <button
+                type="button"
+                onClick={() => onSelect(item.id)}
+                title={title}
+                aria-label={title}
+                data-earned={item.earned}
+                data-highlight={item.highlight ? "true" : "false"}
+                style={{ ...frameStyle, cursor: "pointer", width: "100%" }}
+              >
+                {inner}
+              </button>
+            ) : (
+              <div
+                title={title}
+                aria-label={title}
+                data-earned={item.earned}
+                data-highlight={item.highlight ? "true" : "false"}
+                style={frameStyle}
+              >
+                {inner}
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
 }

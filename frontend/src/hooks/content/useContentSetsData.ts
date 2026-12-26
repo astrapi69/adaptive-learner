@@ -33,7 +33,10 @@ import {
   listContributions,
   type SharedContribution,
 } from "../../lib/content/placement/contribution-history";
-import { readUserRepos, userRepoSource } from "../../lib/content/repos/content-repos";
+import {
+  readUserRepos,
+  userRepoSource,
+} from "../../lib/content/repos/content-repos";
 import { isDismissedSet } from "../../lib/content/browse/lifecycle/dismissed-sets";
 import { applyStoredStatuses } from "../../lib/content/browse/lifecycle/set-status-store";
 import {
@@ -324,7 +327,10 @@ export function useContentSetsData(): ContentSetsData {
       setSources(data.sources);
       // #4148 — a set its source no longer offers stays in the list; the
       // learner is told once, not on every load or refresh.
-      const unnoticed = unnoticedRetiredSets(visibleSets, readRetiredSetsNoticed());
+      const unnoticed = unnoticedRetiredSets(
+        visibleSets,
+        readRetiredSetsNoticed(),
+      );
       if (unnoticed.length > 0) {
         notify.info(retiredSetsNotice(unnoticed, t));
         recordRetiredSetsNoticed(unnoticed.map(retiredSetKey));
@@ -332,7 +338,10 @@ export function useContentSetsData(): ContentSetsData {
       return visibleSets;
     } catch (err) {
       if (!mountedRef.current) return null;
-      notify.error(t("content.error.list_failed", "Could not load content sets."), { error: err });
+      notify.error(
+        t("content.error.list_failed", "Could not load content sets."),
+        { error: err },
+      );
       return null;
     } finally {
       if (mountedRef.current) {

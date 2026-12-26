@@ -21,12 +21,19 @@ const CASES = [
 ] as const;
 
 describe("escapeMarkdownPipes", () => {
-  it.each(CASES)("keeps %s in its cell for a Markdown reader", (_name, text) => {
-    const html = renderToStaticMarkup(
-      createElement(ReactMarkdown, { remarkPlugins: [remarkGfm] }, tableWith(text)),
-    );
-    expect(html).toContain(`<tr><td>${text}</td><td>next</td></tr>`);
-  });
+  it.each(CASES)(
+    "keeps %s in its cell for a Markdown reader",
+    (_name, text) => {
+      const html = renderToStaticMarkup(
+        createElement(
+          ReactMarkdown,
+          { remarkPlugins: [remarkGfm] },
+          tableWith(text),
+        ),
+      );
+      expect(html).toContain(`<tr><td>${text}</td><td>next</td></tr>`);
+    },
+  );
 
   it.each(CASES)("keeps %s in its cell in the PDF export", (_name, text) => {
     expect(markdownToHtml(tableWith(text))).toContain(

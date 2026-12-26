@@ -109,7 +109,10 @@ export default function GenerateExercisesButton({
         avoidQuestions: feedbackOpts?.feedback ? previousQuestions : undefined,
       });
       const { exercises, skipped } = cardsToExercises(result.cards, {
-        clozePrompt: t("content.lesson_gen.cloze_prompt", "Fill in the missing word."),
+        clozePrompt: t(
+          "content.lesson_gen.cloze_prompt",
+          "Fill in the missing word.",
+        ),
       });
       if (exercises.length === 0) {
         notify.error(
@@ -129,15 +132,18 @@ export default function GenerateExercisesButton({
             )
               .replace("{n}", String(exercises.length))
               .replace("{r}", String(rejected))
-          : t("content.ai_exercises.generated", "{n} exercises generated.").replace(
-              "{n}",
-              String(exercises.length),
-            ),
+          : t(
+              "content.ai_exercises.generated",
+              "{n} exercises generated.",
+            ).replace("{n}", String(exercises.length)),
       );
       onGenerated(exercises, skipped);
     } catch (err) {
       notify.error(
-        t("content.ai_exercises.failed", "Could not generate exercises. Please try again."),
+        t(
+          "content.ai_exercises.failed",
+          "Could not generate exercises. Please try again.",
+        ),
         { error: err },
       );
     } finally {
@@ -161,7 +167,11 @@ export default function GenerateExercisesButton({
       : undefined;
     setRegenCount((count) => count + 1);
     void runGeneration({
-      feedback: feedbackForReason(feedback.reason, feedback.freeText, languageName),
+      feedback: feedbackForReason(
+        feedback.reason,
+        feedback.freeText,
+        languageName,
+      ),
       language: feedback.language,
     });
   }

@@ -71,8 +71,7 @@ export const DashboardCard = forwardRef<HTMLElement, DashboardCardProps>(
 );
 
 /** The uppercase muted widget heading; `as` keeps the outline level. */
-export interface DashboardCardTitleProps
-  extends ComponentPropsWithoutRef<"h2"> {
+export interface DashboardCardTitleProps extends ComponentPropsWithoutRef<"h2"> {
   /** Heading level — keep each consumer's existing outline level. */
   as?: "h2" | "h3";
 }

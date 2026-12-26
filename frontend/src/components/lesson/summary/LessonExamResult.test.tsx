@@ -36,7 +36,9 @@ describe("LessonExamResult", () => {
   });
 
   it("shows the failed verdict", () => {
-    render(<LessonExamResult {...BASE} examPass={false} correct={3} scorePct={30} />);
+    render(
+      <LessonExamResult {...BASE} examPass={false} correct={3} scorePct={30} />,
+    );
     expect(screen.getByTestId("lesson-exam-result")).toHaveAttribute(
       "data-passed",
       "false",
@@ -69,14 +71,22 @@ describe("LessonExamResult", () => {
 });
 
 describe("LessonExamResult with the set's evaluation block (#3736)", () => {
-  const author = (block: Parameters<typeof resolveAuthorEvaluation>[0], correct: number, total = 10) =>
-    resolveAuthorEvaluation(block, correct, total);
+  const author = (
+    block: Parameters<typeof resolveAuthorEvaluation>[0],
+    correct: number,
+    total = 10,
+  ) => resolveAuthorEvaluation(block, correct, total);
 
   it("without a block keeps the learner verdict and names no source", () => {
     render(<LessonExamResult {...BASE} authorEvaluation={null} />);
-    expect(screen.getByTestId("lesson-exam-result")).toHaveAttribute("data-evaluation-source", "learner");
+    expect(screen.getByTestId("lesson-exam-result")).toHaveAttribute(
+      "data-evaluation-source",
+      "learner",
+    );
     expect(screen.queryByTestId("lesson-exam-result-source")).toBeNull();
-    expect(screen.getByTestId("lesson-exam-result-verdict")).toHaveTextContent("(pass ≥ 60%)");
+    expect(screen.getByTestId("lesson-exam-result-verdict")).toHaveTextContent(
+      "(pass ≥ 60%)",
+    );
   });
 
   it("pass_fail: the author's mark decides, is labelled, and the title replaces the heading", () => {
@@ -87,7 +97,14 @@ describe("LessonExamResult with the set's evaluation block (#3736)", () => {
         correct={7}
         scorePct={70}
         examPass={true}
-        authorEvaluation={author({ scheme: "pass_fail", pass_percent: 60, title: "Hauptstadt-Prüfung" }, 7)}
+        authorEvaluation={author(
+          {
+            scheme: "pass_fail",
+            pass_percent: 60,
+            title: "Hauptstadt-Prüfung",
+          },
+          7,
+        )}
       />,
     );
     const panel = screen.getByTestId("lesson-exam-result");
@@ -112,8 +129,13 @@ describe("LessonExamResult with the set's evaluation block (#3736)", () => {
         authorEvaluation={author({ scheme: "pass_fail", pass_percent: 60 }, 5)}
       />,
     );
-    expect(screen.getByTestId("lesson-exam-result")).toHaveAttribute("data-passed", "false");
-    expect(screen.getByTestId("lesson-exam-result-verdict")).toHaveTextContent("Not passed");
+    expect(screen.getByTestId("lesson-exam-result")).toHaveAttribute(
+      "data-passed",
+      "false",
+    );
+    expect(screen.getByTestId("lesson-exam-result-verdict")).toHaveTextContent(
+      "Not passed",
+    );
     expect(screen.getByRole("heading")).toHaveTextContent("Exam result");
   });
 
@@ -127,31 +149,69 @@ describe("LessonExamResult with the set's evaluation block (#3736)", () => {
   };
 
   it("grades: shows the grade label with its native label, and the pass line", () => {
-    render(<LessonExamResult {...BASE} correct={69} total={80} authorEvaluation={author(GRADES, 69, 80)} />);
-    expect(screen.getByTestId("lesson-exam-result-verdict")).toHaveTextContent("Grade: B (gut)");
-    expect(screen.getByTestId("lesson-exam-result-pass")).toHaveTextContent("Passed");
+    render(
+      <LessonExamResult
+        {...BASE}
+        correct={69}
+        total={80}
+        authorEvaluation={author(GRADES, 69, 80)}
+      />,
+    );
+    expect(screen.getByTestId("lesson-exam-result-verdict")).toHaveTextContent(
+      "Grade: B (gut)",
+    );
+    expect(screen.getByTestId("lesson-exam-result-pass")).toHaveTextContent(
+      "Passed",
+    );
   });
 
   it("grades: below the lowest row reaches no grade", () => {
-    render(<LessonExamResult {...BASE} examPass={false} correct={5} authorEvaluation={author(GRADES, 5)} />);
-    expect(screen.getByTestId("lesson-exam-result-verdict")).toHaveTextContent("No grade reached");
-    expect(screen.getByTestId("lesson-exam-result-pass")).toHaveTextContent("Not passed");
+    render(
+      <LessonExamResult
+        {...BASE}
+        examPass={false}
+        correct={5}
+        authorEvaluation={author(GRADES, 5)}
+      />,
+    );
+    expect(screen.getByTestId("lesson-exam-result-verdict")).toHaveTextContent(
+      "No grade reached",
+    );
+    expect(screen.getByTestId("lesson-exam-result-pass")).toHaveTextContent(
+      "Not passed",
+    );
   });
 
   it("percent: shows the percent and the advisory mark", () => {
     render(
-      <LessonExamResult {...BASE} correct={2} total={3} authorEvaluation={author({ scheme: "percent", pass_percent: 70 }, 2, 3)} />,
+      <LessonExamResult
+        {...BASE}
+        correct={2}
+        total={3}
+        authorEvaluation={author({ scheme: "percent", pass_percent: 70 }, 2, 3)}
+      />,
     );
-    expect(screen.getByTestId("lesson-exam-result-verdict")).toHaveTextContent("66.7% correct");
+    expect(screen.getByTestId("lesson-exam-result-verdict")).toHaveTextContent(
+      "66.7% correct",
+    );
     expect(screen.getByTestId("lesson-exam-result-advisory")).toHaveTextContent(
       "Recommended mark of 70% not reached",
     );
-    expect(screen.getByTestId("lesson-exam-result")).not.toHaveAttribute("data-passed");
+    expect(screen.getByTestId("lesson-exam-result")).not.toHaveAttribute(
+      "data-passed",
+    );
   });
 
   it("percent without a mark shows no advisory line", () => {
-    render(<LessonExamResult {...BASE} authorEvaluation={author({ scheme: "percent" }, 9)} />);
-    expect(screen.getByTestId("lesson-exam-result-verdict")).toHaveTextContent("90% correct");
+    render(
+      <LessonExamResult
+        {...BASE}
+        authorEvaluation={author({ scheme: "percent" }, 9)}
+      />,
+    );
+    expect(screen.getByTestId("lesson-exam-result-verdict")).toHaveTextContent(
+      "90% correct",
+    );
     expect(screen.queryByTestId("lesson-exam-result-advisory")).toBeNull();
   });
 });

@@ -1,9 +1,13 @@
 // Vitest setup file
 // Extends vitest matchers with jest-dom matchers (toBeDisabled, toBeVisible, etc.)
-import "@testing-library/jest-dom/vitest"
-import {afterEach, expect} from "vitest"
+import "@testing-library/jest-dom/vitest";
+import { afterEach, expect } from "vitest";
 
-import {isBaselinedTestFile, recordUnmockedFetch, takeUnmockedFetches} from "./network-guard"
+import {
+  isBaselinedTestFile,
+  recordUnmockedFetch,
+  takeUnmockedFetches,
+} from "./network-guard";
 
 // #3973 / #3870: no unit test reaches the network.
 //
@@ -20,19 +24,25 @@ import {isBaselinedTestFile, recordUnmockedFetch, takeUnmockedFetches} from "./n
 // vi.unstubAllGlobals brings it back. data: and blob: URLs never leave the
 // process and keep the real fetch.
 if (typeof globalThis.fetch === "function") {
-    const realFetch = globalThis.fetch.bind(globalThis)
-    const urlOf = (input: RequestInfo | URL): string => {
-        if (typeof input === "string") return input
-        return input instanceof URL ? input.href : input.url
-    }
-    globalThis.fetch = (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
-        const url = urlOf(input)
-        if (url.startsWith("data:") || url.startsWith("blob:")) return realFetch(input, init)
-        recordUnmockedFetch(url)
-        return Promise.reject(
-            new TypeError(`fetch("${url}") is not mocked: unit tests do not reach the network`),
-        )
-    }
+  const realFetch = globalThis.fetch.bind(globalThis);
+  const urlOf = (input: RequestInfo | URL): string => {
+    if (typeof input === "string") return input;
+    return input instanceof URL ? input.href : input.url;
+  };
+  globalThis.fetch = (
+    input: RequestInfo | URL,
+    init?: RequestInit,
+  ): Promise<Response> => {
+    const url = urlOf(input);
+    if (url.startsWith("data:") || url.startsWith("blob:"))
+      return realFetch(input, init);
+    recordUnmockedFetch(url);
+    return Promise.reject(
+      new TypeError(
+        `fetch("${url}") is not mocked: unit tests do not reach the network`,
+      ),
+    );
+  };
 }
 
 // #3870: rejecting the request made it harmless, it did not make the test
@@ -47,40 +57,40 @@ if (typeof globalThis.fetch === "function") {
 // are listed in ./unmocked-fetch-baseline.json and are not failed yet; the
 // list only shrinks. Every other file, and every new one, is held to it.
 afterEach(() => {
-    const {urls, expected} = takeUnmockedFetches()
-    if (urls.length === 0 || expected) return
-    if (isBaselinedTestFile(expect.getState().testPath)) return
-    const unique = [...new Set(urls)]
-    throw new Error(
-        `${urls.length} request(s) in this test found no mock: ${unique.join(", ")}. ` +
-            "Mock the call, or call expectUnmockedFetch() if the test means the network to be unreachable.",
-    )
-})
+  const { urls, expected } = takeUnmockedFetches();
+  if (urls.length === 0 || expected) return;
+  if (isBaselinedTestFile(expect.getState().testPath)) return;
+  const unique = [...new Set(urls)];
+  throw new Error(
+    `${urls.length} request(s) in this test found no mock: ${unique.join(", ")}. ` +
+      "Mock the call, or call expectUnmockedFetch() if the test means the network to be unreachable.",
+  );
+});
 
 // Radix UI primitives (Select, etc.) rely on a few DOM APIs that
 // happy-dom does not implement. Polyfill them so portal-based
 // components can open/close and scroll in the test environment.
 if (typeof Element !== "undefined") {
-    if (!Element.prototype.hasPointerCapture) {
-        Element.prototype.hasPointerCapture = () => false
-    }
-    if (!Element.prototype.setPointerCapture) {
-        Element.prototype.setPointerCapture = () => {}
-    }
-    if (!Element.prototype.releasePointerCapture) {
-        Element.prototype.releasePointerCapture = () => {}
-    }
-    if (!Element.prototype.scrollIntoView) {
-        Element.prototype.scrollIntoView = () => {}
-    }
+  if (!Element.prototype.hasPointerCapture) {
+    Element.prototype.hasPointerCapture = () => false;
+  }
+  if (!Element.prototype.setPointerCapture) {
+    Element.prototype.setPointerCapture = () => {};
+  }
+  if (!Element.prototype.releasePointerCapture) {
+    Element.prototype.releasePointerCapture = () => {};
+  }
+  if (!Element.prototype.scrollIntoView) {
+    Element.prototype.scrollIntoView = () => {};
+  }
 }
 
 if (typeof globalThis.ResizeObserver === "undefined") {
-    globalThis.ResizeObserver = class {
-        observe() {}
-        unobserve() {}
-        disconnect() {}
-    }
+  globalThis.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
 }
 
 // #1345: break happy-dom's synchronous focus-event recursion.
@@ -105,18 +115,21 @@ if (typeof globalThis.ResizeObserver === "undefined") {
 // A -> B -> A ping-pong. Linear focus moves inside a handler (A -> B -> C,
 // no repeats) are untouched, so legitimate focus management is unaffected.
 if (typeof HTMLElement !== "undefined") {
-    const proto = HTMLElement.prototype
-    const nativeFocus = proto.focus
-    let cascade: Set<Element> | null = null
-    proto.focus = function focusNoSyncCycle(this: HTMLElement, options?: FocusOptions): void {
-        const isTop = cascade === null
-        if (cascade === null) cascade = new Set<Element>()
-        if (cascade.has(this)) return // cyclic re-focus within one cascade
-        cascade.add(this)
-        try {
-            nativeFocus.call(this, options)
-        } finally {
-            if (isTop) cascade = null
-        }
+  const proto = HTMLElement.prototype;
+  const nativeFocus = proto.focus;
+  let cascade: Set<Element> | null = null;
+  proto.focus = function focusNoSyncCycle(
+    this: HTMLElement,
+    options?: FocusOptions,
+  ): void {
+    const isTop = cascade === null;
+    if (cascade === null) cascade = new Set<Element>();
+    if (cascade.has(this)) return; // cyclic re-focus within one cascade
+    cascade.add(this);
+    try {
+      nativeFocus.call(this, options);
+    } finally {
+      if (isTop) cascade = null;
     }
+  };
 }

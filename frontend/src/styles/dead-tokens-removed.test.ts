@@ -23,43 +23,43 @@
  * reappear as a definition that nothing reads (the exact state removed).
  */
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
-import {THEME_IDS} from "../lib/theme/themes";
-import {readLegacyCssSum} from "./legacy-css-sum";
-import {readFileSync} from "node:fs";
-import {fileURLToPath} from "node:url";
-import {dirname, resolve} from "node:path";
+import { THEME_IDS } from "../lib/theme/themes";
+import { readLegacyCssSum } from "./legacy-css-sum";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, resolve } from "node:path";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
 /** Token names that must never be redefined (dead, 0 consumers). */
 const REMOVED_TOKENS = [
-    "exercise-matched",
-    "matching-paired-bg",
-    "matching-paired-fg",
+  "exercise-matched",
+  "matching-paired-bg",
+  "matching-paired-fg",
 ];
 
 describe("#2451 — dead matching-twin tokens stay removed", () => {
-    for (const id of THEME_IDS) {
-        it(`theme=${id} defines none of the removed tokens`, () => {
-            const css = readFileSync(
-                resolve(HERE, `themes/theme-${id}.css`),
-                "utf-8",
-            );
-            for (const tok of REMOVED_TOKENS) {
-                expect(
-                    css.includes(`--${tok}:`),
-                    `theme ${id} re-defines --${tok}`,
-                ).toBe(false);
-            }
-        });
-    }
-
-    it("no legacy/global CSS redefines the removed tokens", () => {
-        const css = readLegacyCssSum();
-        for (const tok of REMOVED_TOKENS) {
-            expect(css.includes(`--${tok}:`), `--${tok} redefined`).toBe(false);
-        }
+  for (const id of THEME_IDS) {
+    it(`theme=${id} defines none of the removed tokens`, () => {
+      const css = readFileSync(
+        resolve(HERE, `themes/theme-${id}.css`),
+        "utf-8",
+      );
+      for (const tok of REMOVED_TOKENS) {
+        expect(
+          css.includes(`--${tok}:`),
+          `theme ${id} re-defines --${tok}`,
+        ).toBe(false);
+      }
     });
+  }
+
+  it("no legacy/global CSS redefines the removed tokens", () => {
+    const css = readLegacyCssSum();
+    for (const tok of REMOVED_TOKENS) {
+      expect(css.includes(`--${tok}:`), `--${tok} redefined`).toBe(false);
+    }
+  });
 });

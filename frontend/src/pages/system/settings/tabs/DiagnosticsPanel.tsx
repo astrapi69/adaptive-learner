@@ -26,7 +26,10 @@ import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useI18n } from "../../../../hooks/ui/useI18n";
-import { setDevModeEnabled, useDevMode } from "../../../../hooks/settings/useDevMode";
+import {
+  setDevModeEnabled,
+  useDevMode,
+} from "../../../../hooks/settings/useDevMode";
 import {
   setViewportDiagnosticEnabled,
   setVvFabEnabled,
@@ -38,7 +41,11 @@ import {
   VV_FAB_POSITIONS,
 } from "../../../../hooks/settings/useViewportDiagnostic";
 import type { VvFabPosition } from "../../../../hooks/settings/useViewportDiagnostic";
-import { clearVvLog, vvLogAsText, vvLogCount } from "../../../../lib/diagnostics/vv-log";
+import {
+  clearVvLog,
+  vvLogAsText,
+  vvLogCount,
+} from "../../../../lib/diagnostics/vv-log";
 import FormHint from "../../../../shared/forms/FormHint";
 import { SettingsSection } from "../../../../components/settings/SettingsSection";
 
@@ -205,7 +212,10 @@ export default function DiagnosticsPanel({ active }: DiagnosticsPanelProps) {
         <label className="flex items-center justify-between gap-2">
           <span className="flex flex-col gap-0.5">
             <span className="text-[0.95rem] font-medium">
-              {t("settings.vvdiag_fab_toggle", "Sticky button for the measurement bar")}
+              {t(
+                "settings.vvdiag_fab_toggle",
+                "Sticky button for the measurement bar",
+              )}
             </span>
             <FormHint as="span">
               {t(

@@ -221,7 +221,8 @@ export function useShareWizard({
     const v = (d || "").toLowerCase();
     return KNOWN_CONTENT_DOMAINS.has(v) ? v : null;
   };
-  const explicitDomain = knownDomain(primary?.domain) ?? knownDomain(entry.domain);
+  const explicitDomain =
+    knownDomain(primary?.domain) ?? knownDomain(entry.domain);
   const isDomainContent = explicitDomain !== null;
   const [editTitle, setEditTitle] = useState(() => entry.title || "");
   // SOURCE (the language the learner SPEAKS). v1.54.0: now that the
@@ -328,7 +329,9 @@ export function useShareWizard({
   // parent-provided result while the lessons are still loading.
   const liveValidation = useMemo(
     () =>
-      lessons.length > 0 ? validateSetForSharing(editedMeta, lessons) : validation,
+      lessons.length > 0
+        ? validateSetForSharing(editedMeta, lessons)
+        : validation,
     // editedMeta is rebuilt every render; depend on its primitives.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [editTitle, editSource, editTarget, editLevel, lessons, validation],
@@ -343,7 +346,14 @@ export function useShareWizard({
   // domain content; see resolvedDomain — so there is no same-language
   // block.)
   const step1Errors = computeStep1Errors(
-    { editTitle, editSource, editTarget, editLevel, domain: resolvedDomain, isEmptyLesson },
+    {
+      editTitle,
+      editSource,
+      editTarget,
+      editLevel,
+      domain: resolvedDomain,
+      isEmptyLesson,
+    },
     t,
   );
   const step1Blocked = step1Errors.length > 0;
@@ -549,10 +559,10 @@ export function useShareWizard({
           "GitHub rate limit reached. Please try again later.",
         );
       }
-      return t("share.pr.err_github", "GitHub rejected the request: {detail}").replace(
-        "{detail}",
-        error.detail,
-      );
+      return t(
+        "share.pr.err_github",
+        "GitHub rejected the request: {detail}",
+      ).replace("{detail}", error.detail);
     }
     return t(
       "share.pr.err_network",

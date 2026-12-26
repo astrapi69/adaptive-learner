@@ -18,14 +18,10 @@
  * rules, so the two cannot drift.
  */
 
-import type {BackupPayload} from "../../types/domain";
-import {validateBackupPayload} from "../../storage/backup/backup";
-import {BackupVersionError} from "../../storage/backup/backup-version";
-import {
-    type AlbManifest,
-    isZipBytes,
-    parseAlbBytes,
-} from "./albContainer";
+import type { BackupPayload } from "../../types/domain";
+import { validateBackupPayload } from "../../storage/backup/backup";
+import { BackupVersionError } from "../../storage/backup/backup-version";
+import { type AlbManifest, isZipBytes, parseAlbBytes } from "./albContainer";
 
 /**
  * Largest file we attempt to read + parse (uncompressed). A multi-hundred-
@@ -36,32 +32,33 @@ import {
 export const MAX_BACKUP_BYTES = 100 * 1024 * 1024;
 
 /** Why a file was rejected — maps to a `backup.*` i18n key in the UI. */
-export type BackupFileError = "too_large" | "not_a_backup" | "unknown_version" | "newer_major";
+export type BackupFileError =
+  "too_large" | "not_a_backup" | "unknown_version" | "newer_major";
 
 export type BackupFileResult =
-    | {
-          ok: true;
-          payload: BackupPayload;
-          /** ``"alb"`` for a ZIP container, ``"json"`` for a legacy file. */
-          container: "alb" | "json";
-          /** Present only for an ``.alb`` file (BAK-03 version check). */
-          manifest?: AlbManifest;
-      }
-    | {
-          ok: false;
-          error: BackupFileError;
-          /** The backup's format version, for a ``newer_major`` rejection (#3827). */
-          version?: string;
-      };
+  | {
+      ok: true;
+      payload: BackupPayload;
+      /** ``"alb"`` for a ZIP container, ``"json"`` for a legacy file. */
+      container: "alb" | "json";
+      /** Present only for an ``.alb`` file (BAK-03 version check). */
+      manifest?: AlbManifest;
+    }
+  | {
+      ok: false;
+      error: BackupFileError;
+      /** The backup's format version, for a ``newer_major`` rejection (#3827). */
+      version?: string;
+    };
 
 /** The result for a payload ``validateBackupPayload`` refused. */
 function rejection(error: unknown): BackupFileResult {
-    if (error instanceof BackupVersionError) {
-        return error.kind === "newer_major"
-            ? {ok: false, error: "newer_major", version: error.version}
-            : {ok: false, error: "unknown_version"};
-    }
-    return {ok: false, error: "not_a_backup"};
+  if (error instanceof BackupVersionError) {
+    return error.kind === "newer_major"
+      ? { ok: false, error: "newer_major", version: error.version }
+      : { ok: false, error: "unknown_version" };
+  }
+  return { ok: false, error: "not_a_backup" };
 }
 
 /**
@@ -78,19 +75,19 @@ function rejection(error: unknown): BackupFileResult {
  *   `{ok: false, error}`.
  */
 export function validateBackupText(text: string): BackupFileResult {
-    let parsed: unknown;
-    try {
-        parsed = JSON.parse(text);
-    } catch {
-        return {ok: false, error: "not_a_backup"};
-    }
-    try {
-        // Throws on any non-conforming shape; narrows `parsed` on success.
-        validateBackupPayload(parsed);
-    } catch (error) {
-        return rejection(error);
-    }
-    return {ok: true, payload: parsed, container: "json"};
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    return { ok: false, error: "not_a_backup" };
+  }
+  try {
+    // Throws on any non-conforming shape; narrows `parsed` on success.
+    validateBackupPayload(parsed);
+  } catch (error) {
+    return rejection(error);
+  }
+  return { ok: true, payload: parsed, container: "json" };
 }
 
 /**
@@ -100,23 +97,23 @@ export function validateBackupText(text: string): BackupFileResult {
  * version check). Never throws.
  */
 export function validateAlbBytes(bytes: Uint8Array): BackupFileResult {
-    let parsed;
-    try {
-        parsed = parseAlbBytes(bytes, MAX_BACKUP_BYTES);
-    } catch {
-        return {ok: false, error: "not_a_backup"};
-    }
-    try {
-        validateBackupPayload(parsed.payload);
-    } catch (error) {
-        return rejection(error);
-    }
-    return {
-        ok: true,
-        payload: parsed.payload,
-        container: "alb",
-        manifest: parsed.manifest,
-    };
+  let parsed;
+  try {
+    parsed = parseAlbBytes(bytes, MAX_BACKUP_BYTES);
+  } catch {
+    return { ok: false, error: "not_a_backup" };
+  }
+  try {
+    validateBackupPayload(parsed.payload);
+  } catch (error) {
+    return rejection(error);
+  }
+  return {
+    ok: true,
+    payload: parsed.payload,
+    container: "alb",
+    manifest: parsed.manifest,
+  };
 }
 
 /**
@@ -130,27 +127,27 @@ export function validateAlbBytes(bytes: Uint8Array): BackupFileResult {
  * @returns A typed result; never throws for bad input.
  */
 export async function readBackupFile(file: File): Promise<BackupFileResult> {
-    if (file.size > MAX_BACKUP_BYTES) {
-        return {ok: false, error: "too_large"};
-    }
-    // Format is decided by MAGIC BYTES, not the extension (users rename):
-    // a ZIP signature (PK\x03\x04) is an `.alb` container; anything else is
-    // parsed as legacy JSON (#642 contract). EXP-031 / BAK-03.
-    let buffer: ArrayBuffer;
-    try {
-        buffer = await file.arrayBuffer();
-    } catch {
-        return {ok: false, error: "not_a_backup"};
-    }
-    const bytes = new Uint8Array(buffer);
-    if (isZipBytes(bytes)) {
-        return validateAlbBytes(bytes);
-    }
-    let text: string;
-    try {
-        text = new TextDecoder().decode(bytes);
-    } catch {
-        return {ok: false, error: "not_a_backup"};
-    }
-    return validateBackupText(text);
+  if (file.size > MAX_BACKUP_BYTES) {
+    return { ok: false, error: "too_large" };
+  }
+  // Format is decided by MAGIC BYTES, not the extension (users rename):
+  // a ZIP signature (PK\x03\x04) is an `.alb` container; anything else is
+  // parsed as legacy JSON (#642 contract). EXP-031 / BAK-03.
+  let buffer: ArrayBuffer;
+  try {
+    buffer = await file.arrayBuffer();
+  } catch {
+    return { ok: false, error: "not_a_backup" };
+  }
+  const bytes = new Uint8Array(buffer);
+  if (isZipBytes(bytes)) {
+    return validateAlbBytes(bytes);
+  }
+  let text: string;
+  try {
+    text = new TextDecoder().decode(bytes);
+  } catch {
+    return { ok: false, error: "not_a_backup" };
+  }
+  return validateBackupText(text);
 }

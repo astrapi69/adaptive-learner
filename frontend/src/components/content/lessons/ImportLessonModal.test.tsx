@@ -116,7 +116,9 @@ describe("ImportLessonModal", () => {
 
   it("#2655 — stamps variation_of on every imported lesson", async () => {
     saveUserSet.mockResolvedValue({});
-    render(<ImportLessonModal open onCancel={() => {}} onImported={() => {}} />);
+    render(
+      <ImportLessonModal open onCancel={() => {}} onImported={() => {}} />,
+    );
     await act(async () => {
       fireEvent.change(screen.getByTestId("import-lesson-file"), {
         target: { files: [validLessonFile()] },
@@ -130,7 +132,10 @@ describe("ImportLessonModal", () => {
     });
     await waitFor(() => expect(saveUserSet).toHaveBeenCalled());
     const arg = saveUserSet.mock.calls[0][0] as Record<string, unknown>;
-    const lessons = arg.lessons as { id: string; variation_of?: string | null }[];
+    const lessons = arg.lessons as {
+      id: string;
+      variation_of?: string | null;
+    }[];
     expect(lessons[0].variation_of).toBe(lessons[0].id);
   });
 
@@ -143,7 +148,9 @@ describe("ImportLessonModal", () => {
     const file = new File([JSON.stringify(lesson)], "spanish.json", {
       type: "application/json",
     });
-    render(<ImportLessonModal open onCancel={() => {}} onImported={() => {}} />);
+    render(
+      <ImportLessonModal open onCancel={() => {}} onImported={() => {}} />,
+    );
     await act(async () => {
       fireEvent.change(screen.getByTestId("import-lesson-file"), {
         target: { files: [file] },
@@ -185,7 +192,9 @@ describe("ImportLessonModal", () => {
       sources: [],
     });
     saveUserSet.mockResolvedValue({});
-    render(<ImportLessonModal open onCancel={() => {}} onImported={() => {}} />);
+    render(
+      <ImportLessonModal open onCancel={() => {}} onImported={() => {}} />,
+    );
     await act(async () => {
       fireEvent.change(screen.getByTestId("import-lesson-file"), {
         target: { files: [validLessonFile()] },
@@ -225,7 +234,9 @@ describe("ImportLessonModal", () => {
       sources: [],
     });
     saveUserSet.mockResolvedValue({});
-    render(<ImportLessonModal open onCancel={() => {}} onImported={() => {}} />);
+    render(
+      <ImportLessonModal open onCancel={() => {}} onImported={() => {}} />,
+    );
     await act(async () => {
       fireEvent.change(screen.getByTestId("import-lesson-file"), {
         target: { files: [validLessonFile()] },

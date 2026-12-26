@@ -14,61 +14,61 @@
  * {@link ./playfulModePref}.
  */
 
-import {readPlayfulMode} from "./playfulModePref";
+import { readPlayfulMode } from "./playfulModePref";
 
 const SOUNDS_KEY = "adaptive-learner.lesson.playful_sounds";
 const PROMPTED_KEY = "adaptive-learner.lesson.playful_sounds_prompted";
 
 /** Dispatched on the window when the preference changes in THIS tab. */
 export const PLAYFUL_SOUNDS_CHANGE_EVENT =
-    "adaptive-learner:playful-sounds-pref";
+  "adaptive-learner:playful-sounds-pref";
 
 /** Whether game-mode sounds are on, falling back to OFF. */
 export function readPlayfulSounds(): boolean {
-    try {
-        return localStorage.getItem(SOUNDS_KEY) === "true";
-    } catch {
-        return false;
-    }
+  try {
+    return localStorage.getItem(SOUNDS_KEY) === "true";
+  } catch {
+    return false;
+  }
 }
 
 /** Persist the game-mode sound flag + dispatch the change event.
  *  Any explicit choice also answers the one-time offer. */
 export function setPlayfulSounds(on: boolean): void {
-    try {
-        localStorage.setItem(SOUNDS_KEY, on ? "true" : "false");
-        localStorage.setItem(PROMPTED_KEY, "true");
-    } catch {
-        /* no-op: storage unavailable */
+  try {
+    localStorage.setItem(SOUNDS_KEY, on ? "true" : "false");
+    localStorage.setItem(PROMPTED_KEY, "true");
+  } catch {
+    /* no-op: storage unavailable */
+  }
+  try {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event(PLAYFUL_SOUNDS_CHANGE_EVENT));
     }
-    try {
-        if (typeof window !== "undefined") {
-            window.dispatchEvent(new Event(PLAYFUL_SOUNDS_CHANGE_EVENT));
-        }
-    } catch {
-        /* no-op */
-    }
+  } catch {
+    /* no-op */
+  }
 }
 
 /** Whether the one-time sound offer was already answered. */
 export function readPlayfulSoundsPrompted(): boolean {
-    try {
-        return localStorage.getItem(PROMPTED_KEY) === "true";
-    } catch {
-        return true;
-    }
+  try {
+    return localStorage.getItem(PROMPTED_KEY) === "true";
+  } catch {
+    return true;
+  }
 }
 
 /** Dismiss the one-time offer without turning sounds on ("later"). */
 export function markPlayfulSoundsPrompted(): void {
-    try {
-        localStorage.setItem(PROMPTED_KEY, "true");
-    } catch {
-        /* no-op */
-    }
+  try {
+    localStorage.setItem(PROMPTED_KEY, "true");
+  } catch {
+    /* no-op */
+  }
 }
 
 /** The game-mode sound gate: game mode on AND its sound flag on. */
 export function playfulSoundsActive(): boolean {
-    return readPlayfulMode() && readPlayfulSounds();
+  return readPlayfulMode() && readPlayfulSounds();
 }

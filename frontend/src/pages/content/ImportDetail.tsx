@@ -217,12 +217,16 @@ export default function ImportDetail({
           {importHeadingTitle(detail.title, analysis?.topic)}
         </h1>
         <p className="mt-2 mb-0 text-sm text-fg-muted">
-          {detail.source} · {detail.message_count} {t("import.messages", "messages")}
+          {detail.source} · {detail.message_count}{" "}
+          {t("import.messages", "messages")}
           {detail.model ? ` · ${detail.model}` : ""}
         </p>
         {apiKeyReady && analyzeFeature.isDisabled && (
           <ApiKeyRequiredNotice
-            feature={t("ui.api_key.feature_analyze", "to analyze conversations")}
+            feature={t(
+              "ui.api_key.feature_analyze",
+              "to analyze conversations",
+            )}
           />
         )}
         {/* v1.54.0 — set the language pair BEFORE analysis so it flows

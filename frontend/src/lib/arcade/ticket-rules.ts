@@ -13,12 +13,12 @@
 export const TICKET_STREAK_MILESTONES = [3, 7, 14, 30] as const;
 
 export interface TicketRunInput {
-    /** First-pass correct count (the frozen ``score_correct``). */
-    scoreCorrect: number;
-    /** First-pass total (0 for an unscored run - earns nothing). */
-    scoreTotal: number;
-    /** The hearts system was active AND no heart was lost (#2878). */
-    fullHeartsRun: boolean;
+  /** First-pass correct count (the frozen ``score_correct``). */
+  scoreCorrect: number;
+  /** First-pass total (0 for an unscored run - earns nothing). */
+  scoreTotal: number;
+  /** The hearts system was active AND no heart was lost (#2878). */
+  fullHeartsRun: boolean;
 }
 
 /**
@@ -29,9 +29,9 @@ export interface TicketRunInput {
  * // 2
  */
 export function ticketsForRun(input: TicketRunInput): number {
-    const fullScore =
-        input.scoreTotal > 0 && input.scoreCorrect === input.scoreTotal;
-    return (fullScore ? 1 : 0) + (input.fullHeartsRun ? 1 : 0);
+  const fullScore =
+    input.scoreTotal > 0 && input.scoreCorrect === input.scoreTotal;
+  return (fullScore ? 1 : 0) + (input.fullHeartsRun ? 1 : 0);
 }
 
 /**
@@ -42,10 +42,10 @@ export function ticketsForRun(input: TicketRunInput): number {
  * newStreakMilestones(8, [3]) // [7]
  */
 export function newStreakMilestones(
-    streakDays: number,
-    alreadyAwarded: readonly number[],
+  streakDays: number,
+  alreadyAwarded: readonly number[],
 ): number[] {
-    return TICKET_STREAK_MILESTONES.filter(
-        (m) => streakDays >= m && !alreadyAwarded.includes(m),
-    );
+  return TICKET_STREAK_MILESTONES.filter(
+    (m) => streakDays >= m && !alreadyAwarded.includes(m),
+  );
 }

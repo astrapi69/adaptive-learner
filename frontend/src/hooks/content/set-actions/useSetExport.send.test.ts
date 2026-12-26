@@ -14,7 +14,10 @@ const shareFileOrDownload = vi.fn();
 const triggerDownload = vi.fn();
 let zipShareable = true;
 vi.mock("../../../utils/notify", () => ({
-  notify: { error: vi.fn(), success: (...args: unknown[]) => notifySuccess(...args) },
+  notify: {
+    error: vi.fn(),
+    success: (...args: unknown[]) => notifySuccess(...args),
+  },
 }));
 vi.mock("../../ui/useI18n", () => ({
   useI18n: () => ({ t: (key: string) => key }),
@@ -24,7 +27,9 @@ vi.mock("./set-entry", () => ({
 }));
 vi.mock("../../../lib/content/lesson/lesson-export", async (orig) => ({
   ...(await orig<typeof import("../../../lib/content/lesson/lesson-export")>()),
-  buildContentSetZip: vi.fn(async () => new Blob(["zip"], { type: "application/zip" })),
+  buildContentSetZip: vi.fn(
+    async () => new Blob(["zip"], { type: "application/zip" }),
+  ),
   triggerDownload: (...args: unknown[]) => triggerDownload(...args),
 }));
 vi.mock("../../../lib/share", () => ({
@@ -74,7 +79,10 @@ describe("useSetExport handleSendSet (#4249)", () => {
     shareFileOrDownload.mockResolvedValue("shared");
     const { result } = renderHook(() => useSetExport());
     await result.current.handleSendSet(entry);
-    const [blob, filename] = shareFileOrDownload.mock.calls[0] as [Blob, string];
+    const [blob, filename] = shareFileOrDownload.mock.calls[0] as [
+      Blob,
+      string,
+    ];
     expect(filename).toBe("mein-set-set.txt");
     expect(blob.type).toBe("text/plain");
     expect(triggerDownload).not.toHaveBeenCalled();
@@ -82,10 +90,12 @@ describe("useSetExport handleSendSet (#4249)", () => {
 
   it("still downloads the ZIP when sharing the .txt fails", async () => {
     zipShareable = false;
-    shareFileOrDownload.mockImplementation(async (blob, filename, _title, deps) => {
-      await deps.download(blob, filename);
-      return "downloaded";
-    });
+    shareFileOrDownload.mockImplementation(
+      async (blob, filename, _title, deps) => {
+        await deps.download(blob, filename);
+        return "downloaded";
+      },
+    );
     const { result } = renderHook(() => useSetExport());
     await result.current.handleSendSet(entry);
     expect(triggerDownload).toHaveBeenCalledExactlyOnceWith(

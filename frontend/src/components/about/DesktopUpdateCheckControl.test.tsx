@@ -42,7 +42,8 @@ describe("DesktopUpdateCheckControl", () => {
       status: "update-available",
       currentVersion: "1.89.0",
       latestVersion: "1.90.0",
-      releaseUrl: "https://github.com/astrapi69/adaptive-learner/releases/tag/v1.90.0",
+      releaseUrl:
+        "https://github.com/astrapi69/adaptive-learner/releases/tag/v1.90.0",
       releaseNotes: "## What's new\n- AI exercises",
     });
     renderControl();
@@ -53,9 +54,12 @@ describe("DesktopUpdateCheckControl", () => {
         "update-available",
       ),
     );
-    const link = screen.getByTestId("desktop-update-open").querySelector("a") ??
+    const link =
+      screen.getByTestId("desktop-update-open").querySelector("a") ??
       screen.getByTestId("desktop-update-open");
-    expect((link as HTMLAnchorElement).getAttribute("href")).toContain("/releases/tag/v1.90.0");
+    expect((link as HTMLAnchorElement).getAttribute("href")).toContain(
+      "/releases/tag/v1.90.0",
+    );
     expect(screen.getByTestId("release-notes")).toBeInTheDocument();
   });
 
@@ -67,7 +71,9 @@ describe("DesktopUpdateCheckControl", () => {
     renderControl();
     fireEvent.click(screen.getByTestId("desktop-update-button"));
     await waitFor(() =>
-      expect(localStorage.getItem("adaptive-learner.updates")).toContain("last_check_at"),
+      expect(localStorage.getItem("adaptive-learner.updates")).toContain(
+        "last_check_at",
+      ),
     );
   });
 

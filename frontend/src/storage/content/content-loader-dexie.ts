@@ -31,10 +31,7 @@ export {
   mimeTypeForAssetPath,
   slugifySource,
 } from "./content-loader-sources";
-export {
-  dedupeContentEntries,
-  listSetsDexie,
-} from "./content-loader-listing";
+export { dedupeContentEntries, listSetsDexie } from "./content-loader-listing";
 export { downloadSetDexie } from "./content-loader-download";
 export {
   getAssetDexie,

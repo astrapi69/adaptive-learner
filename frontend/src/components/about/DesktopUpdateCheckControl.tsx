@@ -18,7 +18,10 @@ import { ExternalLink, Loader2, RefreshCw, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "../../hooks/ui/useI18n";
 import { CURRENT_BUILD } from "../../lib/pwa/update-store";
-import { checkForUpdate, type UpdateCheckResult } from "../../lib/utils/updateChecker";
+import {
+  checkForUpdate,
+  type UpdateCheckResult,
+} from "../../lib/utils/updateChecker";
 import { writeUpdatePrefs } from "../../lib/utils/updatePrefs";
 import ReleaseNotes from "./ReleaseNotes";
 
@@ -41,7 +44,10 @@ export default function DesktopUpdateCheckControl() {
   }
 
   return (
-    <div data-testid="desktop-update-check" className="mt-3 flex flex-col gap-2">
+    <div
+      data-testid="desktop-update-check"
+      className="mt-3 flex flex-col gap-2"
+    >
       {state === "update-available" && result ? (
         <div className="flex flex-col gap-2">
           <span
@@ -51,18 +57,31 @@ export default function DesktopUpdateCheckControl() {
             className="inline-flex items-center gap-1.5 text-sm font-medium text-fg-primary"
           >
             <Zap size={16} aria-hidden="true" className="text-accent" />
-            {t("about.update_available", "Version {version} is available!").replace(
-              "{version}",
-              `v${result.latestVersion ?? ""}`,
-            )}
+            {t(
+              "about.update_available",
+              "Version {version} is available!",
+            ).replace("{version}", `v${result.latestVersion ?? ""}`)}
           </span>
           {result.releaseNotes && (
-            <ReleaseNotes notes={result.releaseNotes} releaseUrl={result.releaseUrl} t={t} />
+            <ReleaseNotes
+              notes={result.releaseNotes}
+              releaseUrl={result.releaseUrl}
+              t={t}
+            />
           )}
           <div className="flex flex-wrap items-center gap-2">
             {result.releaseUrl && (
-              <Button asChild size="sm" className="min-h-11" data-testid="desktop-update-open">
-                <a href={result.releaseUrl} target="_blank" rel="noopener noreferrer">
+              <Button
+                asChild
+                size="sm"
+                className="min-h-11"
+                data-testid="desktop-update-open"
+              >
+                <a
+                  href={result.releaseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <ExternalLink size={16} aria-hidden="true" className="mr-2" />
                   {t("about.update.open_release", "Open release page")}
                 </a>
@@ -98,11 +117,17 @@ export default function DesktopUpdateCheckControl() {
           aria-busy={busy}
         >
           {busy ? (
-            <Loader2 size={16} aria-hidden="true" className="mr-2 animate-spin" />
+            <Loader2
+              size={16}
+              aria-hidden="true"
+              className="mr-2 animate-spin"
+            />
           ) : (
             <RefreshCw size={16} aria-hidden="true" className="mr-2" />
           )}
-          {busy ? t("about.checking", "Checking…") : t("about.check_update", "Check for updates")}
+          {busy
+            ? t("about.checking", "Checking…")
+            : t("about.check_update", "Check for updates")}
         </Button>
       )}
 
@@ -113,7 +138,10 @@ export default function DesktopUpdateCheckControl() {
           role="status"
           className="m-0 text-sm font-medium text-success"
         >
-          {t("about.up_to_date_version", "You have the latest version. (v{version})").replace(
+          {t(
+            "about.up_to_date_version",
+            "You have the latest version. (v{version})",
+          ).replace(
             "{version}",
             result?.currentVersion ?? CURRENT_BUILD.version,
           )}

@@ -20,21 +20,21 @@
  */
 
 export const SUPPORTED_CHECK_FUNCTIONS: ReadonlySet<string> = new Set([
-    "lessons_completed_today",
-    "lessons_min_2_stars_today",
-    "lessons_min_3_stars_today",
-    "new_sets_started_today",
-    "elements_reviewed_today",
-    "elements_mastered_today",
-    "perfect_lessons_today",
-    "minutes_learned_today",
-    "streak_kept_today",
-    "current_streak_days",
-    "weekend_learning_today",
+  "lessons_completed_today",
+  "lessons_min_2_stars_today",
+  "lessons_min_3_stars_today",
+  "new_sets_started_today",
+  "elements_reviewed_today",
+  "elements_mastered_today",
+  "perfect_lessons_today",
+  "minutes_learned_today",
+  "streak_kept_today",
+  "current_streak_days",
+  "weekend_learning_today",
 ]);
 
 /** Whether a mission's ``check_function`` can be evaluated against
  *  existing data, and so is safe for the generator to assign. */
 export function isSupportedCheck(checkFunction: string): boolean {
-    return SUPPORTED_CHECK_FUNCTIONS.has(checkFunction);
+  return SUPPORTED_CHECK_FUNCTIONS.has(checkFunction);
 }

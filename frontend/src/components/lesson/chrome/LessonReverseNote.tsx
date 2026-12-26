@@ -11,17 +11,17 @@
  * is a non-reversible exercise step.
  */
 
-import {useI18n} from "../../../hooks/ui/useI18n";
-import {stepIsReversible} from "../../../lib/reverse/reverse-lesson";
-import type {ContentLessonStep} from "../../../storage/types";
+import { useI18n } from "../../../hooks/ui/useI18n";
+import { stepIsReversible } from "../../../lib/reverse/reverse-lesson";
+import type { ContentLessonStep } from "../../../storage/types";
 
 export interface LessonReverseNoteProps {
-    /** Whether the lesson is running in reverse mode. */
-    reverseMode: boolean;
-    /** Whether the current step is a playable exercise step. */
-    isExerciseStep: boolean;
-    /** The current step (``null`` on the summary screen). */
-    step: ContentLessonStep | null;
+  /** Whether the lesson is running in reverse mode. */
+  reverseMode: boolean;
+  /** Whether the current step is a playable exercise step. */
+  isExerciseStep: boolean;
+  /** The current step (``null`` on the summary screen). */
+  step: ContentLessonStep | null;
 }
 
 /**
@@ -30,24 +30,24 @@ export interface LessonReverseNoteProps {
  * @param props - See {@link LessonReverseNoteProps}.
  */
 export default function LessonReverseNote({
-    reverseMode,
-    isExerciseStep,
-    step,
+  reverseMode,
+  isExerciseStep,
+  step,
 }: LessonReverseNoteProps) {
-    const {t} = useI18n();
-    if (!reverseMode || !isExerciseStep || !step || stepIsReversible(step)) {
-        return null;
-    }
-    return (
-        <p
-            className="m-0 px-2 text-sm italic text-[var(--fg-secondary)]"
-            role="note"
-            data-testid="lesson-reverse-not-reversible"
-        >
-            {t(
-                "lesson.reverse.not_reversible",
-                "This exercise type can't be reversed - shown in its original format.",
-            )}
-        </p>
-    );
+  const { t } = useI18n();
+  if (!reverseMode || !isExerciseStep || !step || stepIsReversible(step)) {
+    return null;
+  }
+  return (
+    <p
+      className="m-0 px-2 text-sm italic text-[var(--fg-secondary)]"
+      role="note"
+      data-testid="lesson-reverse-not-reversible"
+    >
+      {t(
+        "lesson.reverse.not_reversible",
+        "This exercise type can't be reversed - shown in its original format.",
+      )}
+    </p>
+  );
 }

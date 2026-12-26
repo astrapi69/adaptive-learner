@@ -38,7 +38,10 @@ const backings = vi.hoisted(() => ({
 }));
 
 vi.mock("../../hooks/ui/useI18n", () => ({
-  useI18n: () => ({ t: (_k: string, fallback: string) => fallback, lang: "de" }),
+  useI18n: () => ({
+    t: (_k: string, fallback: string) => fallback,
+    lang: "de",
+  }),
 }));
 vi.mock("../../lib/content/language/language-names", () => ({
   languageDisplayName: (code: string) => code.toUpperCase(),
@@ -47,10 +50,14 @@ vi.mock("../../lib/content/language/language-names", () => ({
   flaggedName: (code: string) => code.toUpperCase(),
 }));
 vi.mock("../../lib/content/repos/discover-repos", () => ({
-  collectDiscoveryRepos: vi.fn(async () => [{ url: "owner/repo", branch: "main" }]),
+  collectDiscoveryRepos: vi.fn(async () => [
+    { url: "owner/repo", branch: "main" },
+  ]),
 }));
 vi.mock("../../lib/content/repos/search-index-loader", async (orig) => ({
-  ...(await orig<typeof import("../../lib/content/repos/search-index-loader")>()),
+  ...(await orig<
+    typeof import("../../lib/content/repos/search-index-loader")
+  >()),
   fetchAllIndices: (...args: unknown[]) => fetchAllIndicesMock(...args),
 }));
 vi.mock("../../storage", () => ({
@@ -102,14 +109,26 @@ describe.each(["api", "dexie"] as const)(
       backings[mode].listSets.mockResolvedValue({ sets: [], sources: [] });
       backings[mode].downloadSet.mockResolvedValue({});
       fetchAllIndicesMock.mockResolvedValue([
-        makeSet({ id: "ja-a1", name: "Japanisch A1", target_language: "ja", review_status: "generated" }),
-        makeSet({ id: "es-a1", name: "Spanisch A1", target_language: "es", review_status: "authored" }),
+        makeSet({
+          id: "ja-a1",
+          name: "Japanisch A1",
+          target_language: "ja",
+          review_status: "generated",
+        }),
+        makeSet({
+          id: "es-a1",
+          name: "Spanisch A1",
+          target_language: "es",
+          review_status: "authored",
+        }),
       ]);
     });
 
     it("renders the review badge + target facet and downloads via this mode's contentLoader", async () => {
       renderDiscover();
-      await waitFor(() => expect(screen.getByTestId("discover-page")).toBeInTheDocument());
+      await waitFor(() =>
+        expect(screen.getByTestId("discover-page")).toBeInTheDocument(),
+      );
 
       // Durchsichtsstand badge reaches the card (identical in both modes).
       expect(screen.getByTestId("discover-card-ja-a1-review")).toHaveAttribute(
@@ -135,24 +154,43 @@ describe.each(["api", "dexie"] as const)(
 
     it("applies the entry preset (language vs knowledge) identically in this mode", async () => {
       fetchAllIndicesMock.mockResolvedValue([
-        makeSet({ id: "es-a1", name: "Spanisch A1", target_language: "es", domain: "language" }),
-        makeSet({ id: "psy", name: "Psychologie", source_language: "de", target_language: "de", domain: "psychology" }),
+        makeSet({
+          id: "es-a1",
+          name: "Spanisch A1",
+          target_language: "es",
+          domain: "language",
+        }),
+        makeSet({
+          id: "psy",
+          name: "Psychologie",
+          source_language: "de",
+          target_language: "de",
+          domain: "psychology",
+        }),
       ]);
       renderDiscover();
       // Default entry "language" shows only the language pair, in both modes.
-      await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"));
+      await waitFor(() =>
+        expect(screen.getByTestId("discover-count")).toHaveTextContent(
+          "1 sets",
+        ),
+      );
       expect(screen.getByText("Spanisch A1")).toBeInTheDocument();
       expect(screen.queryByText("Psychologie")).toBeNull();
       // Switching to the knowledge entry shows the knowledge set instead.
       fireEvent.click(screen.getByTestId("discover-entry-filter"));
       fireEvent.click(screen.getByTestId("discover-entry-filter-knowledge"));
-      await waitFor(() => expect(screen.getByText("Psychologie")).toBeInTheDocument());
+      await waitFor(() =>
+        expect(screen.getByText("Psychologie")).toBeInTheDocument(),
+      );
       expect(screen.queryByText("Spanisch A1")).toBeNull();
     });
 
     it("offers the language-pair matrix and presets both axes on selection, in this mode (EXP-048 #2337)", async () => {
       renderDiscover();
-      await waitFor(() => expect(screen.getByTestId("discover-page")).toBeInTheDocument());
+      await waitFor(() =>
+        expect(screen.getByTestId("discover-page")).toBeInTheDocument(),
+      );
       // Two populated pairs (de→ja, de→es) => the matrix is shown; no pair is
       // active until one is chosen. Collapsed by default (#2359): expand it
       // first, then the target buttons are in the DOM.
@@ -165,7 +203,9 @@ describe.each(["api", "dexie"] as const)(
       // Selecting de→es presets both language axes at once: only Spanisch A1 stays.
       fireEvent.click(screen.getByTestId("discover-pair-matrix-de-es"));
       await waitFor(() =>
-        expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"),
+        expect(screen.getByTestId("discover-count")).toHaveTextContent(
+          "1 sets",
+        ),
       );
       expect(screen.getByText("Spanisch A1")).toBeInTheDocument();
       expect(screen.queryByText("Japanisch A1")).toBeNull();

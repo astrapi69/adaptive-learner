@@ -73,9 +73,10 @@ export default function GenerateSetExercisesButton({
   const confirm = useConfirm();
   const [busy, setBusy] = useState(false);
   const [needsKey, setNeedsKey] = useState(false);
-  const [progress, setProgress] = useState<{ current: number; total: number } | null>(
-    null,
-  );
+  const [progress, setProgress] = useState<{
+    current: number;
+    total: number;
+  } | null>(null);
   /** ``null`` = probe not finished (or it failed) — treat as "may generate". */
   const [pending, setPending] = useState<number | null>(null);
   const controllerRef = useRef<AbortController | null>(null);
@@ -99,7 +100,10 @@ export default function GenerateSetExercisesButton({
 
   const nothingToGenerate = pending === 0;
   const disabledReason = nothingToGenerate
-    ? t("content.ai_exercises.batch.none", "All lessons already have exercises.")
+    ? t(
+        "content.ai_exercises.batch.none",
+        "All lessons already have exercises.",
+      )
     : undefined;
 
   async function handleClick() {
@@ -120,12 +124,17 @@ export default function GenerateSetExercisesButton({
         return;
       }
       const lessons = await deps.loadLessons();
-      const candidates = lessons.filter((lesson) => lesson.exerciseCount === 0).length;
+      const candidates = lessons.filter(
+        (lesson) => lesson.exerciseCount === 0,
+      ).length;
       if (candidates === 0) {
         // Stale probe (or a concurrent edit) — sync the button state too.
         setPending(0);
         notify.info(
-          t("content.ai_exercises.batch.none", "All lessons already have exercises."),
+          t(
+            "content.ai_exercises.batch.none",
+            "All lessons already have exercises.",
+          ),
         );
         return;
       }
@@ -135,8 +144,14 @@ export default function GenerateSetExercisesButton({
           "This generates exercises for {n} lessons (about {tokens} tokens). Continue?",
         )
           .replace("{n}", String(candidates))
-          .replace("{tokens}", estimateBatchTokens(candidates).toLocaleString()),
-        confirmLabel: t("content.ai_exercises.batch.button", "Generate for all lessons"),
+          .replace(
+            "{tokens}",
+            estimateBatchTokens(candidates).toLocaleString(),
+          ),
+        confirmLabel: t(
+          "content.ai_exercises.batch.button",
+          "Generate for all lessons",
+        ),
       });
       if (!ok) return;
       const controller = new AbortController();
@@ -167,7 +182,10 @@ export default function GenerateSetExercisesButton({
       if (!result.cancelled) onDone?.();
     } catch (err) {
       notify.error(
-        t("content.ai_exercises.batch.failed", "Batch generation failed. Please try again."),
+        t(
+          "content.ai_exercises.batch.failed",
+          "Batch generation failed. Please try again.",
+        ),
         { error: err },
       );
     } finally {
@@ -202,7 +220,10 @@ export default function GenerateSetExercisesButton({
           className="flex items-center gap-2 text-sm text-fg-muted"
           data-testid={`generate-set-progress-${entry.id}`}
         >
-          {t("content.ai_exercises.batch.progress", "Lesson {current} of {total}…")
+          {t(
+            "content.ai_exercises.batch.progress",
+            "Lesson {current} of {total}…",
+          )
             .replace("{current}", String(progress.current))
             .replace("{total}", String(progress.total))}
           <Button

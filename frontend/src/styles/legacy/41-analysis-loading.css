@@ -1,4 +1,3 @@
-
 /* ==============================================================
  * Chat-analysis loading indicator (import detail page).
  * A phase-driven progress bar, an inline friendly error, and a
@@ -8,48 +7,49 @@
  * each consumer, #2731.)
  * ============================================================== */
 
-@layer legacy { /* EXP-044 Tranche 2c (#1585): utilities must win over this block */
-.analysis-loading {
-  margin-bottom: 2rem;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--border-primary);
-  border-radius: 8px;
-  background: var(--bg-surface);
-}
+@layer legacy {
+  /* EXP-044 Tranche 2c (#1585): utilities must win over this block */
+  .analysis-loading {
+    margin-bottom: 2rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border-primary);
+    border-radius: 8px;
+    background: var(--bg-surface);
+  }
 
-.analysis-loading-phase {
-  margin: 0 0 0.75rem;
-  font-weight: 600;
-  color: var(--fg-primary);
-}
+  .analysis-loading-phase {
+    margin: 0 0 0.75rem;
+    font-weight: 600;
+    color: var(--fg-primary);
+  }
 
-.analysis-progress-track {
-  height: 8px;
-  border-radius: 4px;
-  background: var(--border-subtle);
-  overflow: hidden;
-}
+  .analysis-progress-track {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--border-subtle);
+    overflow: hidden;
+  }
 
-.analysis-progress-fill {
-  height: 100%;
-  border-radius: 4px;
-  background: var(--accent);
-  transition: width 0.4s ease;
-}
+  .analysis-progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--accent);
+    transition: width 0.4s ease;
+  }
 
-.analysis-loading-estimate {
-  margin: 0.75rem 0 0;
-  font-size: 0.85rem;
-  color: var(--fg-muted);
-}
+  .analysis-loading-estimate {
+    margin: 0.75rem 0 0;
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+  }
 
-.analysis-error-inline {
-  margin-bottom: 2rem;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--error);
-  border-radius: 8px;
-  background: var(--error-bg);
-}
+  .analysis-error-inline {
+    margin-bottom: 2rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--error);
+    border-radius: 8px;
+    background: var(--error-bg);
+  }
 } /* @layer legacy */
 
 @keyframes analysis-results-in {

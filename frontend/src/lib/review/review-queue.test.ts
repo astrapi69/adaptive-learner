@@ -6,54 +6,54 @@
  * whether never-wrong elements are due.
  */
 
-import {afterEach, beforeEach, describe, expect, it, vi} from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const reviewQueueMock = vi.fn();
 
 vi.mock("../../storage", () => ({
-    getStorage: () => ({elementErrors: {reviewQueue: reviewQueueMock}}),
+  getStorage: () => ({ elementErrors: { reviewQueue: reviewQueueMock } }),
 }));
 
-import {loadReviewQueue} from "./review-queue";
-import {writeReviewIncludeNeverWrong} from "../learning/reviewIncludeNeverWrongPref";
+import { loadReviewQueue } from "./review-queue";
+import { writeReviewIncludeNeverWrong } from "../learning/reviewIncludeNeverWrongPref";
 
 beforeEach(() => {
-    reviewQueueMock.mockReset();
-    reviewQueueMock.mockResolvedValue([]);
+  reviewQueueMock.mockReset();
+  reviewQueueMock.mockResolvedValue([]);
 });
 
 afterEach(() => localStorage.clear());
 
 describe("loadReviewQueue (#3170)", () => {
-    it("asks for errors only while the preference is OFF (default)", async () => {
-        await loadReviewQueue("u1", {setId: "es-a1"});
-        expect(reviewQueueMock).toHaveBeenCalledWith("u1", {
-            setId: "es-a1",
-            includeNeverWrong: false,
-        });
+  it("asks for errors only while the preference is OFF (default)", async () => {
+    await loadReviewQueue("u1", { setId: "es-a1" });
+    expect(reviewQueueMock).toHaveBeenCalledWith("u1", {
+      setId: "es-a1",
+      includeNeverWrong: false,
     });
+  });
 
-    it("asks for never-wrong rows too once the preference is ON", async () => {
-        writeReviewIncludeNeverWrong(true);
-        await loadReviewQueue("u1");
-        expect(reviewQueueMock).toHaveBeenCalledWith("u1", {
-            includeNeverWrong: true,
-        });
+  it("asks for never-wrong rows too once the preference is ON", async () => {
+    writeReviewIncludeNeverWrong(true);
+    await loadReviewQueue("u1");
+    expect(reviewQueueMock).toHaveBeenCalledWith("u1", {
+      includeNeverWrong: true,
     });
+  });
 
-    it("an explicit option wins over the preference", async () => {
-        writeReviewIncludeNeverWrong(true);
-        await loadReviewQueue("u1", {includeNeverWrong: false, limit: 3});
-        expect(reviewQueueMock).toHaveBeenCalledWith("u1", {
-            includeNeverWrong: false,
-            limit: 3,
-        });
+  it("an explicit option wins over the preference", async () => {
+    writeReviewIncludeNeverWrong(true);
+    await loadReviewQueue("u1", { includeNeverWrong: false, limit: 3 });
+    expect(reviewQueueMock).toHaveBeenCalledWith("u1", {
+      includeNeverWrong: false,
+      limit: 3,
     });
+  });
 
-    it("returns whatever the storage returns", async () => {
-        reviewQueueMock.mockResolvedValue([{element_key: "merci"}]);
-        await expect(loadReviewQueue("u1")).resolves.toEqual([
-            {element_key: "merci"},
-        ]);
-    });
+  it("returns whatever the storage returns", async () => {
+    reviewQueueMock.mockResolvedValue([{ element_key: "merci" }]);
+    await expect(loadReviewQueue("u1")).resolves.toEqual([
+      { element_key: "merci" },
+    ]);
+  });
 });

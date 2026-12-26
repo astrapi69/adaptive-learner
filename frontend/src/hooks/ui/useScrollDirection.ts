@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type ScrollDirection = "up" | "down" | "top";
 
@@ -22,44 +22,43 @@ export type ScrollDirection = "up" | "down" | "top";
  * on ``"down"`` and reveal it on ``"up"`` / ``"top"``.
  */
 export function useScrollDirection(
-    threshold = 10,
-    containerSelector = "#root",
+  threshold = 10,
+  containerSelector = "#root",
 ): ScrollDirection {
-    const [direction, setDirection] = useState<ScrollDirection>("top");
-    const lastScrollY = useRef(0);
+  const [direction, setDirection] = useState<ScrollDirection>("top");
+  const lastScrollY = useRef(0);
 
-    useEffect(() => {
-        const container =
-            document.querySelector<HTMLElement>(containerSelector);
-        if (!container) return;
+  useEffect(() => {
+    const container = document.querySelector<HTMLElement>(containerSelector);
+    if (!container) return;
 
-        const handleScroll = () => {
-            const currentY = container.scrollTop;
-            // Near the top: always show, and reset the reference point.
-            if (currentY <= threshold) {
-                setDirection("top");
-                lastScrollY.current = currentY;
-                return;
-            }
-            // Measure movement since the last COMMITTED reference, not since
-            // the previous event. Real momentum scrolling fires many small
-            // deltas; updating the reference on every event would mean a
-            // slow read-scroll never accumulates past the threshold, so the
-            // direction would never flip to "down". Only commit a direction
-            // (and move the reference) once the cumulative movement since the
-            // last commit crosses the threshold.
-            const delta = currentY - lastScrollY.current;
-            if (Math.abs(delta) < threshold) return;
-            setDirection(delta > 0 ? "down" : "up");
-            lastScrollY.current = currentY;
-        };
+    const handleScroll = () => {
+      const currentY = container.scrollTop;
+      // Near the top: always show, and reset the reference point.
+      if (currentY <= threshold) {
+        setDirection("top");
+        lastScrollY.current = currentY;
+        return;
+      }
+      // Measure movement since the last COMMITTED reference, not since
+      // the previous event. Real momentum scrolling fires many small
+      // deltas; updating the reference on every event would mean a
+      // slow read-scroll never accumulates past the threshold, so the
+      // direction would never flip to "down". Only commit a direction
+      // (and move the reference) once the cumulative movement since the
+      // last commit crosses the threshold.
+      const delta = currentY - lastScrollY.current;
+      if (Math.abs(delta) < threshold) return;
+      setDirection(delta > 0 ? "down" : "up");
+      lastScrollY.current = currentY;
+    };
 
-        // Reconcile against the initial scroll position on mount (a
-        // remounted lesson view may already be scrolled down).
-        handleScroll();
-        container.addEventListener("scroll", handleScroll, {passive: true});
-        return () => container.removeEventListener("scroll", handleScroll);
-    }, [threshold, containerSelector]);
+    // Reconcile against the initial scroll position on mount (a
+    // remounted lesson view may already be scrolled down).
+    handleScroll();
+    container.addEventListener("scroll", handleScroll, { passive: true });
+    return () => container.removeEventListener("scroll", handleScroll);
+  }, [threshold, containerSelector]);
 
-    return direction;
+  return direction;
 }

@@ -12,367 +12,368 @@
  */
 
 import "@testing-library/jest-dom/vitest";
-import {fireEvent, render, screen} from "@testing-library/react";
-import {MemoryRouter, useLocation} from "react-router";
-import {afterEach, describe, expect, it, vi} from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter, useLocation } from "react-router";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import {setLessonShortcutsEnabled} from "../../../lib/lesson/prefs/lessonShortcutsPref";
+import { setLessonShortcutsEnabled } from "../../../lib/lesson/prefs/lessonShortcutsPref";
 
 const reducedMotionMock = vi.fn(() => false);
 vi.mock("../../../lib/feedback/feedbackPref", () => ({
-    prefersReducedMotion: () => reducedMotionMock(),
+  prefersReducedMotion: () => reducedMotionMock(),
 }));
 
 import NextStepSuggestions from "./NextStepSuggestions";
-import type {NextStepSuggestions as Suggestions} from "../../../hooks/learning/useNextStepSuggestions";
+import type { NextStepSuggestions as Suggestions } from "../../../hooks/learning/useNextStepSuggestions";
 
-function makeSuggestions(
-    overrides: Partial<Suggestions> = {},
-): Suggestions {
-    return {
-        loading: false,
-        nextLesson: {available: false, isPaused: false},
-        errorReplay: {available: false, errorCount: 0, correctedCount: 0, allCorrected: false},
-        adaptiveLesson: {available: false, focusTag: null, errorCount: 0},
-        reviewSession: {available: false, dueCount: 0},
-        setComplete: false,
-        primaryAction: "next",
-        ...overrides,
-    };
+function makeSuggestions(overrides: Partial<Suggestions> = {}): Suggestions {
+  return {
+    loading: false,
+    nextLesson: { available: false, isPaused: false },
+    errorReplay: {
+      available: false,
+      errorCount: 0,
+      correctedCount: 0,
+      allCorrected: false,
+    },
+    adaptiveLesson: { available: false, focusTag: null, errorCount: 0 },
+    reviewSession: { available: false, dueCount: 0 },
+    setComplete: false,
+    primaryAction: "next",
+    ...overrides,
+  };
 }
 
 function renderCard(suggestions: Suggestions, setId = "fr-a1") {
-    return render(
-        <MemoryRouter>
-            <NextStepSuggestions
-                suggestions={suggestions}
-                setId={setId}
-                setSlug="bundled:adaptive-learner-content"
-            />
-        </MemoryRouter>,
-    );
+  return render(
+    <MemoryRouter>
+      <NextStepSuggestions
+        suggestions={suggestions}
+        setId={setId}
+        setSlug="bundled:adaptive-learner-content"
+      />
+    </MemoryRouter>,
+  );
 }
 
 afterEach(() => {
-    reducedMotionMock.mockReset();
-    reducedMotionMock.mockReturnValue(false);
-    setLessonShortcutsEnabled(true);
+  reducedMotionMock.mockReset();
+  reducedMotionMock.mockReturnValue(false);
+  setLessonShortcutsEnabled(true);
 });
 
 /** Render the card inside a router that reports the current path, so a
  *  test can assert whether an Enter keystroke navigated (and to where).
  *  Returns a getter for the live path. */
 function renderWithLocation(suggestions: Suggestions): () => string {
-    let path = "/summary";
-    function Probe() {
-        path = useLocation().pathname;
-        return null;
-    }
-    render(
-        <MemoryRouter initialEntries={["/summary"]}>
-            <NextStepSuggestions
-                suggestions={suggestions}
-                setId="fr-a1"
-                setSlug="bundled:adaptive-learner-content"
-            />
-            <Probe />
-        </MemoryRouter>,
-    );
-    return () => path;
+  let path = "/summary";
+  function Probe() {
+    path = useLocation().pathname;
+    return null;
+  }
+  render(
+    <MemoryRouter initialEntries={["/summary"]}>
+      <NextStepSuggestions
+        suggestions={suggestions}
+        setId="fr-a1"
+        setSlug="bundled:adaptive-learner-content"
+      />
+      <Probe />
+    </MemoryRouter>,
+  );
+  return () => path;
 }
 
 describe("NextStepSuggestions Enter shortcut (#1943)", () => {
-    it("Enter activates the primary next-lesson CTA without a prior click", () => {
-        const path = renderWithLocation(
-            makeSuggestions({
-                nextLesson: {
-                    available: true,
-                    lessonFilename: "04-family.json",
-                    title: "Family",
-                    isPaused: false,
-                },
-                primaryAction: "next",
-            }),
-        );
-        expect(path()).toBe("/summary");
-        fireEvent.keyDown(window, {key: "Enter"});
-        expect(path()).toBe(
-            "/lesson/bundled:adaptive-learner-content/fr-a1/04-family.json",
-        );
-    });
+  it("Enter activates the primary next-lesson CTA without a prior click", () => {
+    const path = renderWithLocation(
+      makeSuggestions({
+        nextLesson: {
+          available: true,
+          lessonFilename: "04-family.json",
+          title: "Family",
+          isPaused: false,
+        },
+        primaryAction: "next",
+      }),
+    );
+    expect(path()).toBe("/summary");
+    fireEvent.keyDown(window, { key: "Enter" });
+    expect(path()).toBe(
+      "/lesson/bundled:adaptive-learner-content/fr-a1/04-family.json",
+    );
+  });
 
-    it("Enter picks the PRIMARY card, not a secondary one", () => {
-        const path = renderWithLocation(
-            makeSuggestions({
-                nextLesson: {
-                    available: true,
-                    lessonFilename: "04-family.json",
-                    title: "Family",
-                    isPaused: false,
-                },
-                // A secondary review ("Wiederholung") card is also present.
-                reviewSession: {available: true, dueCount: 5},
-                primaryAction: "next",
-            }),
-        );
-        fireEvent.keyDown(window, {key: "Enter"});
-        // The next-lesson route, NOT /review/... .
-        expect(path()).toBe(
-            "/lesson/bundled:adaptive-learner-content/fr-a1/04-family.json",
-        );
-    });
+  it("Enter picks the PRIMARY card, not a secondary one", () => {
+    const path = renderWithLocation(
+      makeSuggestions({
+        nextLesson: {
+          available: true,
+          lessonFilename: "04-family.json",
+          title: "Family",
+          isPaused: false,
+        },
+        // A secondary review ("Wiederholung") card is also present.
+        reviewSession: { available: true, dueCount: 5 },
+        primaryAction: "next",
+      }),
+    );
+    fireEvent.keyDown(window, { key: "Enter" });
+    // The next-lesson route, NOT /review/... .
+    expect(path()).toBe(
+      "/lesson/bundled:adaptive-learner-content/fr-a1/04-family.json",
+    );
+  });
 
-    it("last lesson without a next card: Enter does nothing, no error", () => {
-        const path = renderWithLocation(
-            makeSuggestions({
-                nextLesson: {available: false, isPaused: false},
-                setComplete: true,
-                setTitle: "Spanish A1",
-                lessonCount: 5,
-                primaryAction: "next",
-            }),
-        );
-        // The set-complete card renders, but its "View Set" CTA is not primary.
-        expect(screen.getByTestId("next-step-card-complete")).toBeInTheDocument();
-        fireEvent.keyDown(window, {key: "Enter"});
-        expect(path()).toBe("/summary");
-    });
+  it("last lesson without a next card: Enter does nothing, no error", () => {
+    const path = renderWithLocation(
+      makeSuggestions({
+        nextLesson: { available: false, isPaused: false },
+        setComplete: true,
+        setTitle: "Spanish A1",
+        lessonCount: 5,
+        primaryAction: "next",
+      }),
+    );
+    // The set-complete card renders, but its "View Set" CTA is not primary.
+    expect(screen.getByTestId("next-step-card-complete")).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: "Enter" });
+    expect(path()).toBe("/summary");
+  });
 
-    it("does nothing when the Enter shortcut preference is disabled", () => {
-        setLessonShortcutsEnabled(false);
-        const path = renderWithLocation(
-            makeSuggestions({
-                nextLesson: {
-                    available: true,
-                    lessonFilename: "04-family.json",
-                    title: "Family",
-                    isPaused: false,
-                },
-                primaryAction: "next",
-            }),
-        );
-        fireEvent.keyDown(window, {key: "Enter"});
-        expect(path()).toBe("/summary");
-    });
+  it("does nothing when the Enter shortcut preference is disabled", () => {
+    setLessonShortcutsEnabled(false);
+    const path = renderWithLocation(
+      makeSuggestions({
+        nextLesson: {
+          available: true,
+          lessonFilename: "04-family.json",
+          title: "Family",
+          isPaused: false,
+        },
+        primaryAction: "next",
+      }),
+    );
+    fireEvent.keyDown(window, { key: "Enter" });
+    expect(path()).toBe("/summary");
+  });
 });
 
 describe("NextStepSuggestions", () => {
-    it("renders nothing while loading", () => {
-        const {container} = renderCard(makeSuggestions({loading: true}));
-        expect(container).toBeEmptyDOMElement();
-    });
+  it("renders nothing while loading", () => {
+    const { container } = renderCard(makeSuggestions({ loading: true }));
+    expect(container).toBeEmptyDOMElement();
+  });
 
-    it("renders nothing when no suggestion is available", () => {
-        const {container} = renderCard(makeSuggestions());
-        expect(container).toBeEmptyDOMElement();
-    });
+  it("renders nothing when no suggestion is available", () => {
+    const { container } = renderCard(makeSuggestions());
+    expect(container).toBeEmptyDOMElement();
+  });
 
-    it("renders the next-lesson card with a Start link", () => {
-        renderCard(
-            makeSuggestions({
-                nextLesson: {
-                    available: true,
-                    lessonFilename: "04.json",
-                    title: "Être et Avoir",
-                    isPaused: false,
-                },
-                primaryAction: "next",
-            }),
-        );
-        expect(screen.getByTestId("next-step-card-next")).toBeInTheDocument();
-        expect(screen.getByText("Être et Avoir")).toBeInTheDocument();
-        const cta = screen.getByTestId("next-step-cta-next");
-        expect(cta).toHaveAttribute(
-            "href",
-            "/lesson/bundled:adaptive-learner-content/fr-a1/04.json",
-        );
-    });
+  it("renders the next-lesson card with a Start link", () => {
+    renderCard(
+      makeSuggestions({
+        nextLesson: {
+          available: true,
+          lessonFilename: "04.json",
+          title: "Être et Avoir",
+          isPaused: false,
+        },
+        primaryAction: "next",
+      }),
+    );
+    expect(screen.getByTestId("next-step-card-next")).toBeInTheDocument();
+    expect(screen.getByText("Être et Avoir")).toBeInTheDocument();
+    const cta = screen.getByTestId("next-step-cta-next");
+    expect(cta).toHaveAttribute(
+      "href",
+      "/lesson/bundled:adaptive-learner-content/fr-a1/04.json",
+    );
+  });
 
-    it("renders the resume variant when the next lesson is paused", () => {
-        renderCard(
-            makeSuggestions({
-                nextLesson: {
-                    available: true,
-                    lessonFilename: "04.json",
-                    title: "Être et Avoir",
-                    isPaused: true,
-                    pausedStep: 3,
-                    totalSteps: 8,
-                },
-            }),
-        );
-        expect(screen.getByTestId("next-step-card-next")).toHaveTextContent(
-            "Resume",
-        );
-        expect(screen.getByTestId("next-step-card-next")).toHaveTextContent(
-            "Step 3 of 8",
-        );
-    });
+  it("renders the resume variant when the next lesson is paused", () => {
+    renderCard(
+      makeSuggestions({
+        nextLesson: {
+          available: true,
+          lessonFilename: "04.json",
+          title: "Être et Avoir",
+          isPaused: true,
+          pausedStep: 3,
+          totalSteps: 8,
+        },
+      }),
+    );
+    expect(screen.getByTestId("next-step-card-next")).toHaveTextContent(
+      "Resume",
+    );
+    expect(screen.getByTestId("next-step-card-next")).toHaveTextContent(
+      "Step 3 of 8",
+    );
+  });
 
-    it("renders the adaptive card only when errors exist", () => {
-        renderCard(
-            makeSuggestions({
-                adaptiveLesson: {
-                    available: true,
-                    focusTag: "article_gender",
-                    errorCount: 5,
-                },
-                primaryAction: "adaptive",
-            }),
-        );
-        const card = screen.getByTestId("next-step-card-adaptive");
-        expect(card).toHaveTextContent("Article gender");
-        expect(card).toHaveTextContent("5 errors in this lesson");
-        expect(screen.getByTestId("next-step-cta-adaptive")).toHaveAttribute(
-            "href",
-            "/adaptive-lesson/fr-a1",
-        );
-    });
+  it("renders the adaptive card only when errors exist", () => {
+    renderCard(
+      makeSuggestions({
+        adaptiveLesson: {
+          available: true,
+          focusTag: "article_gender",
+          errorCount: 5,
+        },
+        primaryAction: "adaptive",
+      }),
+    );
+    const card = screen.getByTestId("next-step-card-adaptive");
+    expect(card).toHaveTextContent("Article gender");
+    expect(card).toHaveTextContent("5 errors in this lesson");
+    expect(screen.getByTestId("next-step-cta-adaptive")).toHaveAttribute(
+      "href",
+      "/adaptive-lesson/fr-a1",
+    );
+  });
 
-    it("does not render the adaptive card when unavailable", () => {
-        renderCard(
-            makeSuggestions({
-                nextLesson: {available: true, isPaused: false, title: "x"},
-            }),
-        );
-        expect(
-            screen.queryByTestId("next-step-card-adaptive"),
-        ).not.toBeInTheDocument();
-    });
+  it("does not render the adaptive card when unavailable", () => {
+    renderCard(
+      makeSuggestions({
+        nextLesson: { available: true, isPaused: false, title: "x" },
+      }),
+    );
+    expect(
+      screen.queryByTestId("next-step-card-adaptive"),
+    ).not.toBeInTheDocument();
+  });
 
-    it("renders the review card only when items are due", () => {
-        renderCard(
-            makeSuggestions({
-                reviewSession: {available: true, dueCount: 12},
-                primaryAction: "review",
-            }),
-        );
-        const card = screen.getByTestId("next-step-card-review");
-        expect(card).toHaveTextContent("12 elements due");
-        expect(screen.getByTestId("next-step-cta-review")).toHaveAttribute(
-            "href",
-            expect.stringMatching(/^\/review\/fr-a1\?from=%2F/),
-        );
-    });
+  it("renders the review card only when items are due", () => {
+    renderCard(
+      makeSuggestions({
+        reviewSession: { available: true, dueCount: 12 },
+        primaryAction: "review",
+      }),
+    );
+    const card = screen.getByTestId("next-step-card-review");
+    expect(card).toHaveTextContent("12 elements due");
+    expect(screen.getByTestId("next-step-cta-review")).toHaveAttribute(
+      "href",
+      expect.stringMatching(/^\/review\/fr-a1\?from=%2F/),
+    );
+  });
 
-    it("set-complete 'View Set' links to the COMPLETED set's detail (#1370)", () => {
-        // Even with a "How about …" suggestion for a *different* set, the
-        // "View Set" CTA opens the just-completed set's detail page, not the
-        // generic Discover overview and not the suggested set.
-        renderCard(
-            makeSuggestions({
-                setComplete: true,
-                setTitle: "French A1",
-                lessonCount: 5,
-                suggestedSet: {setId: "es-a1", title: "Spanish A1"},
-            }),
-        );
-        const card = screen.getByTestId("next-step-card-complete");
-        expect(card).toHaveTextContent(
-            "All 5 lessons in French A1 completed!",
-        );
-        expect(card).toHaveTextContent("Spanish A1");
-        expect(screen.getByTestId("next-step-cta-view-set")).toHaveAttribute(
-            "href",
-            "/content/set/fr-a1",
-        );
-    });
+  it("set-complete 'View Set' links to the COMPLETED set's detail (#1370)", () => {
+    // Even with a "How about …" suggestion for a *different* set, the
+    // "View Set" CTA opens the just-completed set's detail page, not the
+    // generic Discover overview and not the suggested set.
+    renderCard(
+      makeSuggestions({
+        setComplete: true,
+        setTitle: "French A1",
+        lessonCount: 5,
+        suggestedSet: { setId: "es-a1", title: "Spanish A1" },
+      }),
+    );
+    const card = screen.getByTestId("next-step-card-complete");
+    expect(card).toHaveTextContent("All 5 lessons in French A1 completed!");
+    expect(card).toHaveTextContent("Spanish A1");
+    expect(screen.getByTestId("next-step-cta-view-set")).toHaveAttribute(
+      "href",
+      "/content/set/fr-a1",
+    );
+  });
 
-    it("'View Set' uses the set-id from the completed-lesson context (#1370)", () => {
-        renderCard(
-            makeSuggestions({
-                setComplete: true,
-                setTitle: "Python Grundlagen",
-                lessonCount: 3,
-            }),
-            "de/python-basics",
-        );
-        expect(screen.getByTestId("next-step-cta-view-set")).toHaveAttribute(
-            "href",
-            "/content/set/de%2Fpython-basics",
-        );
-    });
+  it("'View Set' uses the set-id from the completed-lesson context (#1370)", () => {
+    renderCard(
+      makeSuggestions({
+        setComplete: true,
+        setTitle: "Python Grundlagen",
+        lessonCount: 3,
+      }),
+      "de/python-basics",
+    );
+    expect(screen.getByTestId("next-step-cta-view-set")).toHaveAttribute(
+      "href",
+      "/content/set/de%2Fpython-basics",
+    );
+  });
 
-    it("'View Set' is shown even without a suggested set (#1370)", () => {
-        // The CTA is about the completed set, so it no longer depends on the
-        // optional "How about …" next-set suggestion.
-        renderCard(
-            makeSuggestions({
-                setComplete: true,
-                setTitle: "French A1",
-                lessonCount: 5,
-            }),
-        );
-        const cta = screen.getByTestId("next-step-cta-view-set");
-        expect(cta).toHaveAttribute("href", "/content/set/fr-a1");
-        // No suggestion text when there is no suggested set.
-        expect(
-            screen.getByTestId("next-step-card-complete"),
-        ).not.toHaveTextContent("How about");
-    });
+  it("'View Set' is shown even without a suggested set (#1370)", () => {
+    // The CTA is about the completed set, so it no longer depends on the
+    // optional "How about …" next-set suggestion.
+    renderCard(
+      makeSuggestions({
+        setComplete: true,
+        setTitle: "French A1",
+        lessonCount: 5,
+      }),
+    );
+    const cta = screen.getByTestId("next-step-cta-view-set");
+    expect(cta).toHaveAttribute("href", "/content/set/fr-a1");
+    // No suggestion text when there is no suggested set.
+    expect(screen.getByTestId("next-step-card-complete")).not.toHaveTextContent(
+      "How about",
+    );
+  });
 
-    it("marks the primary card and leaves others secondary", () => {
-        renderCard(
-            makeSuggestions({
-                nextLesson: {available: true, isPaused: false, title: "x"},
-                adaptiveLesson: {
-                    available: true,
-                    focusTag: null,
-                    errorCount: 2,
-                },
-                primaryAction: "next",
-            }),
-        );
-        const next = screen.getByTestId("next-step-card-next");
-        const adaptive = screen.getByTestId("next-step-card-adaptive");
-        expect(next).toHaveAttribute("data-primary", "true");
-        expect(next.className).toContain("is-primary");
-        expect(adaptive).toHaveAttribute("data-primary", "false");
-        expect(adaptive.className).toContain("is-secondary");
-    });
+  it("marks the primary card and leaves others secondary", () => {
+    renderCard(
+      makeSuggestions({
+        nextLesson: { available: true, isPaused: false, title: "x" },
+        adaptiveLesson: {
+          available: true,
+          focusTag: null,
+          errorCount: 2,
+        },
+        primaryAction: "next",
+      }),
+    );
+    const next = screen.getByTestId("next-step-card-next");
+    const adaptive = screen.getByTestId("next-step-card-adaptive");
+    expect(next).toHaveAttribute("data-primary", "true");
+    expect(next.className).toContain("is-primary");
+    expect(adaptive).toHaveAttribute("data-primary", "false");
+    expect(adaptive.className).toContain("is-secondary");
+  });
 
-    it("applies the animation class by default", () => {
-        renderCard(
-            makeSuggestions({
-                nextLesson: {available: true, isPaused: false, title: "x"},
-            }),
-        );
-        expect(
-            screen.getByTestId("next-step-card-next").className,
-        ).toContain("is-animated");
-    });
+  it("applies the animation class by default", () => {
+    renderCard(
+      makeSuggestions({
+        nextLesson: { available: true, isPaused: false, title: "x" },
+      }),
+    );
+    expect(screen.getByTestId("next-step-card-next").className).toContain(
+      "is-animated",
+    );
+  });
 
-    it("suppresses the animation class under prefers-reduced-motion", () => {
-        reducedMotionMock.mockReturnValue(true);
-        renderCard(
-            makeSuggestions({
-                nextLesson: {available: true, isPaused: false, title: "x"},
-            }),
-        );
-        const card = screen.getByTestId("next-step-card-next");
-        expect(card.className).not.toContain("is-animated");
-        expect(card.getAttribute("style")).toBeFalsy();
-    });
+  it("suppresses the animation class under prefers-reduced-motion", () => {
+    reducedMotionMock.mockReturnValue(true);
+    renderCard(
+      makeSuggestions({
+        nextLesson: { available: true, isPaused: false, title: "x" },
+      }),
+    );
+    const card = screen.getByTestId("next-step-card-next");
+    expect(card.className).not.toContain("is-animated");
+    expect(card.getAttribute("style")).toBeFalsy();
+  });
 
-    // #2496 — the error-replay CTA moved into the summary's correction
-    // section; this card stack never renders it, even with open errors.
-    it("never renders an error-replay card (moved to the correction section)", () => {
-        renderCard(
-            makeSuggestions({
-                nextLesson: {available: true, isPaused: false, title: "x"},
-                errorReplay: {
-                    available: true,
-                    errorCount: 3,
-                    correctedCount: 0,
-                    allCorrected: false,
-                },
-            }),
-        );
-        expect(
-            screen.queryByTestId("next-step-card-error-replay"),
-        ).not.toBeInTheDocument();
-        expect(
-            screen.queryByTestId("next-step-card-all-corrected"),
-        ).not.toBeInTheDocument();
-    });
+  // #2496 — the error-replay CTA moved into the summary's correction
+  // section; this card stack never renders it, even with open errors.
+  it("never renders an error-replay card (moved to the correction section)", () => {
+    renderCard(
+      makeSuggestions({
+        nextLesson: { available: true, isPaused: false, title: "x" },
+        errorReplay: {
+          available: true,
+          errorCount: 3,
+          correctedCount: 0,
+          allCorrected: false,
+        },
+      }),
+    );
+    expect(
+      screen.queryByTestId("next-step-card-error-replay"),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("next-step-card-all-corrected"),
+    ).not.toBeInTheDocument();
+  });
 });

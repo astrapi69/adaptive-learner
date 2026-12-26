@@ -37,7 +37,12 @@ function fullPayload(): BackupPayload {
     data,
     content_sets: [{ source: "x", id: "y" } as never],
     content_set_refs: [{ source: "x", set_id: "z", version: "1.0.0" }],
-    stats: { total_records: tables.length, tables: {}, content_sets: 1, content_set_refs: 1 },
+    stats: {
+      total_records: tables.length,
+      tables: {},
+      content_sets: 1,
+      content_set_refs: 1,
+    },
   };
 }
 
@@ -104,13 +109,19 @@ describe("filterBackupPayload", () => {
   });
 
   it("drops downloaded content sets (re-downloadable, not user data)", () => {
-    const out = filterBackupPayload(fullPayload(), resolveSelectedTables(["tags"]));
+    const out = filterBackupPayload(
+      fullPayload(),
+      resolveSelectedTables(["tags"]),
+    );
     expect(out.content_sets).toBeUndefined();
     expect(out.stats.content_sets).toBe(0);
   });
 
   it("drops the sets a backup names instead of carrying (#4145)", () => {
-    const out = filterBackupPayload(fullPayload(), resolveSelectedTables(["tags"]));
+    const out = filterBackupPayload(
+      fullPayload(),
+      resolveSelectedTables(["tags"]),
+    );
     expect(out.content_set_refs).toBeUndefined();
     expect(out.stats.content_set_refs).toBeUndefined();
   });
@@ -123,7 +134,10 @@ describe("filterBackupPayload", () => {
   });
 
   it("a full selection reproduces every table", () => {
-    const out = filterBackupPayload(fullPayload(), resolveSelectedTables(allCategoryIds()));
+    const out = filterBackupPayload(
+      fullPayload(),
+      resolveSelectedTables(allCategoryIds()),
+    );
     expect(new Set(Object.keys(out.data))).toEqual(KNOWN_TABLES);
   });
 });

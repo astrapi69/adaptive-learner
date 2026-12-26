@@ -16,13 +16,21 @@ import { describe, expect, it } from "vitest";
 import { METHOD_COLORS, LEARNING_METHODS } from "../lib/constants";
 import { readLegacyCssSum } from "./legacy-css-sum";
 import { THEME_IDS } from "../lib/theme/themes";
-import { AA_LARGE_TEXT_OR_UI, AA_NORMAL_TEXT, bestTextOn, contrastRatio } from "./contrast";
+import {
+  AA_LARGE_TEXT_OR_UI,
+  AA_NORMAL_TEXT,
+  bestTextOn,
+  contrastRatio,
+} from "./contrast";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
 /** Read every ``--name: #hex`` declaration from a theme file. */
 function readThemeTokens(themeId: string): Record<string, string> {
-  const css = readFileSync(resolve(HERE, "themes", `theme-${themeId}.css`), "utf-8");
+  const css = readFileSync(
+    resolve(HERE, "themes", `theme-${themeId}.css`),
+    "utf-8",
+  );
   const tokens: Record<string, string> = {};
   const re = /--([a-z0-9-]+):\s*(#[0-9a-fA-F]{3,8})\b/g;
   let m: RegExpExecArray | null;
@@ -152,7 +160,11 @@ describe("Phase 58D — WCAG AA contrast (all themes)", () => {
       // fg-primary on top (--matching-correct-bg / --matching-error-bg
       // in global.css). The text must stay AA on the computed tint.
       it("matching correct/wrong feedback backgrounds keep fg-primary at AA", () => {
-        const correctBg = mixSrgb(t()["exercise-correct"], t()["bg-surface"], 22);
+        const correctBg = mixSrgb(
+          t()["exercise-correct"],
+          t()["bg-surface"],
+          22,
+        );
         const wrongBg = mixSrgb(t()["exercise-wrong"], t()["bg-surface"], 22);
         expect(
           contrastRatio(t()["fg-primary"], correctBg),
@@ -171,7 +183,9 @@ describe("shadcn accent-foreground passes AA on the brand accent (#82)", () => {
   const bridge = readFileSync(resolve(HERE, "tailwind.css"), "utf-8");
 
   it("maps --color-accent-foreground to --accent-fg, not --fg-primary", () => {
-    const match = bridge.match(/--color-accent-foreground:\s*var\((--[a-z-]+)\)/);
+    const match = bridge.match(
+      /--color-accent-foreground:\s*var\((--[a-z-]+)\)/,
+    );
     expect(match?.[1], "accent-foreground mapping not found").toBeTruthy();
     expect(match?.[1]).toBe("--accent-fg");
   });
@@ -240,10 +254,14 @@ describe("#185 / #271 — raw <button> never falls back to UA system colours", (
   const baseButton = css.match(/@layer base\s*\{\s*button\s*\{([^}]*)\}\s*\}/);
 
   it("global.css declares a base-layer button color fallback (#185)", () => {
-    expect(baseButton, "missing `@layer base { button { ... } }` (see #185/#271)").toBeTruthy();
-    expect(baseButton?.[1], "base-layer button missing `color: inherit`").toMatch(
-      /color:\s*inherit;/,
-    );
+    expect(
+      baseButton,
+      "missing `@layer base { button { ... } }` (see #185/#271)",
+    ).toBeTruthy();
+    expect(
+      baseButton?.[1],
+      "base-layer button missing `color: inherit`",
+    ).toMatch(/color:\s*inherit;/);
   });
 
   it("global.css declares a base-layer button background fallback (#271)", () => {
@@ -332,7 +350,10 @@ describe("Phase 39 C5 — contrast helper sanity", () => {
     expect(contrastRatio("#000000", "#ffffff")).toBeCloseTo(21, 0);
   });
   it("argument order does not affect the ratio", () => {
-    expect(contrastRatio("#1a1a1a", "#ffffff")).toBeCloseTo(contrastRatio("#ffffff", "#1a1a1a"), 5);
+    expect(contrastRatio("#1a1a1a", "#ffffff")).toBeCloseTo(
+      contrastRatio("#ffffff", "#1a1a1a"),
+      5,
+    );
   });
 });
 
@@ -353,7 +374,11 @@ describe("#108 — matching side tints pass WCAG AA (text on the tinted tile)", 
         .map((c) => c + c)
         .join("");
     }
-    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    return [
+      parseInt(h.slice(0, 2), 16),
+      parseInt(h.slice(2, 4), 16),
+      parseInt(h.slice(4, 6), 16),
+    ];
   }
 
   /** color-mix(in srgb, src `frac`%, surface) — src fraction in [0,1]. */
@@ -378,9 +403,10 @@ describe("#108 — matching side tints pass WCAG AA (text on the tinted tile)", 
         ["side-b", mixSrgb(t()["success"], surface, 0.16)],
       ];
       for (const [name, bg] of tints) {
-        expect(contrastRatio(fg, bg), `matching ${name} fg on tint`).toBeGreaterThanOrEqual(
-          AA_NORMAL_TEXT,
-        );
+        expect(
+          contrastRatio(fg, bg),
+          `matching ${name} fg on tint`,
+        ).toBeGreaterThanOrEqual(AA_NORMAL_TEXT);
       }
     });
   }

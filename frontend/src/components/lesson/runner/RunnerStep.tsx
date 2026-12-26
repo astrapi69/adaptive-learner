@@ -49,7 +49,11 @@ import TheoryBody from "../steps/TheoryBody";
 import ReviewedFallbackPanel from "../summary/ReviewedFallbackPanel";
 import SourceTheoryLink from "../steps/SourceTheoryLink";
 import { stampHintUsage } from "../../../lib/hints/hint-usage";
-import type { ContentLessonStep, LessonStepResultStored, RawAnswer } from "../../../storage/types";
+import type {
+  ContentLessonStep,
+  LessonStepResultStored,
+  RawAnswer,
+} from "../../../storage/types";
 import type { RunnerSource, RunnerTestIdPrefix } from "./types";
 
 export interface RunnerStepProps {
@@ -121,7 +125,10 @@ function RunnerExercise({
     <>
       {/* #3926 — the inline worked examples come BEFORE the answer
                 controls, as on the lesson page (LessonStepView, #1326). */}
-      <StepExamples examples={step.exercise?.examples ?? []} context="exercise" />
+      <StepExamples
+        examples={step.exercise?.examples ?? []}
+        context="exercise"
+      />
       <AutoAdvanceSuppressedProvider suppressed={enteredReviewed}>
         <ExerciseDispatcher
           ref={exerciseRef}
@@ -154,14 +161,20 @@ export default function RunnerStep({
   const { step } = exerciseProps;
   // #4137 — self-hiding: nothing without the policy, the recap or a theory.
   const theoryLinkNode = (
-    <SourceTheoryLink testIdPrefix={testIdPrefix} step={step} enabled={theoryLink} />
+    <SourceTheoryLink
+      testIdPrefix={testIdPrefix}
+      step={step}
+      enabled={theoryLink}
+    />
   );
   const exerciseIsMatching = step.exercise?.type === "matching";
   return (
     <article
       className="lesson-step"
       hidden={hidden}
-      data-testid={stream ? `${testIdPrefix}-step` : `${testIdPrefix}-step-${step.id}`}
+      data-testid={
+        stream ? `${testIdPrefix}-step` : `${testIdPrefix}-step-${step.id}`
+      }
       data-step-type={step.type}
     >
       {step.title && <h2 className="wrap-anywhere">{step.title}</h2>}

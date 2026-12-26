@@ -8,26 +8,26 @@
  * so the wrapped progress bar keeps its flex sizing.
  */
 
-import type {ReactNode} from "react";
+import type { ReactNode } from "react";
 
-import {useTestMode} from "../../../hooks/lesson/modes/useTestMode";
-import {useSecretTapGesture} from "../../../hooks/ui/useSecretTapGesture";
+import { useTestMode } from "../../../hooks/lesson/modes/useTestMode";
+import { useSecretTapGesture } from "../../../hooks/ui/useSecretTapGesture";
 
 export default function TestModeActivationZone({
-    children,
+  children,
 }: {
-    children: ReactNode;
+  children: ReactNode;
 }) {
-    const {available, enabled, enable} = useTestMode();
-    const gesture = useSecretTapGesture({
-        taps: 6,
-        windowMs: 2000,
-        enabled: available && !enabled,
-        onTrigger: enable,
-    });
-    return (
-        <div {...gesture} data-testid="test-mode-activation" className="contents">
-            {children}
-        </div>
-    );
+  const { available, enabled, enable } = useTestMode();
+  const gesture = useSecretTapGesture({
+    taps: 6,
+    windowMs: 2000,
+    enabled: available && !enabled,
+    onTrigger: enable,
+  });
+  return (
+    <div {...gesture} data-testid="test-mode-activation" className="contents">
+      {children}
+    </div>
+  );
 }

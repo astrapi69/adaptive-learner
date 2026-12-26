@@ -66,7 +66,13 @@ function langPair(set: SearchableSet): string | null {
 /** Durchsichtsstand pill for one row (EXP-048 #2321): neutral for a
  *  ``generated`` set, positive for ``reviewed``, nothing for ``authored``.
  *  ``shrink-0`` so it never squeezes the truncating title (#1380). */
-function RowReviewBadge({ set, labels }: { set: SearchableSet; labels: DiscoverListLabels }) {
+function RowReviewBadge({
+  set,
+  labels,
+}: {
+  set: SearchableSet;
+  labels: DiscoverListLabels;
+}) {
   if (set.review_status === "generated") {
     return (
       <span
@@ -123,7 +129,9 @@ function DiscoverSetListRow({
       className="flex min-h-11 items-center gap-2 rounded-md px-2 py-1.5 hover:bg-[var(--bg-elevated)]"
       data-testid={`discover-list-${set.id}`}
     >
-      <span className="flex-1 truncate font-medium text-fg-primary">{set.name}</span>
+      <span className="flex-1 truncate font-medium text-fg-primary">
+        {set.name}
+      </span>
       {isNew && (
         <span
           className="shrink-0 rounded-full bg-primary px-1.5 py-0.5 text-[10px] font-semibold uppercase text-primary-foreground"

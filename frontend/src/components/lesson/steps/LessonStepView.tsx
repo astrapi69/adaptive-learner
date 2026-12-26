@@ -19,10 +19,7 @@ import AskAiPanel from "../ask/AskAiPanel";
 import ReviewedFallbackPanel from "../summary/ReviewedFallbackPanel";
 import { AutoAdvanceSuppressedProvider } from "../../exercises/feedback/auto-advance-gate";
 import { ExerciseDispatcher } from "../../exercises";
-import type {
-  ExerciseHandle,
-  ExerciseScored,
-} from "../../exercises";
+import type { ExerciseHandle, ExerciseScored } from "../../exercises";
 import type { ReadAloudController } from "../../../hooks/lesson/audio/useReadAloud";
 import { useI18n } from "../../../hooks/ui/useI18n";
 import { useLessonMode } from "../../../hooks/lesson/modes/useLessonMode";
@@ -89,7 +86,11 @@ function ExerciseTheoryReadLink({
   onReadTheory: () => void;
 }) {
   const { t } = useI18n();
-  if (stepType === "theory" || precedingTheoryIndex === null || !showTheoryRecap) {
+  if (
+    stepType === "theory" ||
+    precedingTheoryIndex === null ||
+    !showTheoryRecap
+  ) {
     return null;
   }
   return (
@@ -163,7 +164,9 @@ export default function LessonStepView({
     // exercise (the ExerciseHint reveal marked it). Persisted on the
     // step result so the summary can count it. Same identity the reveal
     // marked (#2130: stable_id ?? id).
-    const hintUsed = wasHintUsed(exerciseIdentityOf(step.exercise) ?? step.exercise.id);
+    const hintUsed = wasHintUsed(
+      exerciseIdentityOf(step.exercise) ?? step.exercise.id,
+    );
     await recordStepResult({
       step_id: step.id,
       correct: scored.correct,
@@ -223,7 +226,9 @@ export default function LessonStepView({
           row, so the chrome omits its copy for matching steps. The link is
           self-hiding, so it renders directly (no wrapper that could leave an
           empty margin when there is no preceding theory). */}
-      {!exerciseIsMatching && <div className="mb-2 empty:hidden">{theoryLink}</div>}
+      {!exerciseIsMatching && (
+        <div className="mb-2 empty:hidden">{theoryLink}</div>
+      )}
       {step.type === "theory" ? (
         <>
           {theoryReturnIndex !== null && (

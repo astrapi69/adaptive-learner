@@ -15,11 +15,17 @@
  * exact schema the viewer expects.
  */
 
-
 import type { ContentLesson } from "../../../../storage/types";
-import { slugify, validateGeneratedLesson } from "../../analysis/analysis-to-lesson";
+import {
+  slugify,
+  validateGeneratedLesson,
+} from "../../analysis/analysis-to-lesson";
 import { SET_TEXT_FORMAT, type SetTextFile } from "../lesson-export";
-import { parseManifest, resolveLanguagePair, type ParsedManifest } from "../../engine";
+import {
+  parseManifest,
+  resolveLanguagePair,
+  type ParsedManifest,
+} from "../../engine";
 
 export interface ImportedSet {
   set_id: string;
@@ -283,6 +289,10 @@ export async function parseImportFile(file: File): Promise<ImportParseResult> {
   }
   const name = file.name.toLowerCase();
   if (name.endsWith(".zip")) return parseZipSet(file);
-  if (name.endsWith(".json") || name.endsWith(".txt")) return parseJsonFile(file);
-  return { ok: false, error: "unsupported file type (expected .json, .zip or .txt)" };
+  if (name.endsWith(".json") || name.endsWith(".txt"))
+    return parseJsonFile(file);
+  return {
+    ok: false,
+    error: "unsupported file type (expected .json, .zip or .txt)",
+  };
 }

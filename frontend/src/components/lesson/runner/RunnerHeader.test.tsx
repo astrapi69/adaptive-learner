@@ -9,13 +9,13 @@
  */
 
 import "@testing-library/jest-dom/vitest";
-import {fireEvent, render, screen} from "@testing-library/react";
-import {MemoryRouter, Route, Routes} from "react-router";
-import {describe, expect, it, vi, beforeEach, afterEach} from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter, Route, Routes } from "react-router";
+import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 
 import RunnerHeader from "./RunnerHeader";
-import {ERROR_REPLAY_POLICY, LESSON_POLICY, REVIEW_POLICY} from "./policies";
-import type {RunnerSource} from "./types";
+import { ERROR_REPLAY_POLICY, LESSON_POLICY, REVIEW_POLICY } from "./policies";
+import type { RunnerSource } from "./types";
 
 const SOURCE: RunnerSource = {
   status: "ready",
@@ -27,9 +27,9 @@ const SOURCE: RunnerSource = {
   setId: "fr-a1",
   lessonId: "l1",
   runKey: "fr-a1#0",
-  position: {index: 0, total: 3},
+  position: { index: 0, total: 3 },
   isSummary: false,
-  tallies: {correct: 0, total: 0},
+  tallies: { correct: 0, total: 0 },
   goNext: () => {},
   recordStepAttempts: async () => {},
 };
@@ -39,7 +39,10 @@ function mount(ui: React.ReactElement) {
     <MemoryRouter initialEntries={["/review/fr-a1"]}>
       <Routes>
         <Route path="/review/:setId" element={ui} />
-        <Route path="/dashboard" element={<div data-testid="dashboard-stub" />} />
+        <Route
+          path="/dashboard"
+          element={<div data-testid="dashboard-stub" />}
+        />
       </Routes>
     </MemoryRouter>,
   );
@@ -49,8 +52,12 @@ describe("RunnerHeader: session variant", () => {
   it("renders the back button, the full title and the subtitle under the prefix", () => {
     mount(<RunnerHeader policy={REVIEW_POLICY} source={SOURCE} />);
     expect(screen.getByTestId("review-back-btn")).toBeInTheDocument();
-    expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Review session");
-    expect(screen.getByTestId("review-subtitle")).toHaveTextContent("Reviewing 3 elements");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Review session",
+    );
+    expect(screen.getByTestId("review-subtitle")).toHaveTextContent(
+      "Reviewing 3 elements",
+    );
   });
 
   it("the back button navigates to the policy's backTo route", () => {
@@ -65,14 +72,27 @@ describe("RunnerHeader: session variant", () => {
   // alike. The h1 stays unclassed so the rule, not a per-source flag, decides.
   it.each([
     ["a fixed title", SOURCE],
-    ["a content title", {...SOURCE, title: "Fehler wiederholen: Organisationspsychologie"}],
-  ])("%s renders an unclassed h1 the base wrap rule applies to (#3406)", (_label, source) => {
-    mount(<RunnerHeader policy={REVIEW_POLICY} source={source} />);
-    expect(screen.getByRole("heading", {level: 1})).not.toHaveAttribute("class");
-  });
+    [
+      "a content title",
+      { ...SOURCE, title: "Fehler wiederholen: Organisationspsychologie" },
+    ],
+  ])(
+    "%s renders an unclassed h1 the base wrap rule applies to (#3406)",
+    (_label, source) => {
+      mount(<RunnerHeader policy={REVIEW_POLICY} source={source} />);
+      expect(screen.getByRole("heading", { level: 1 })).not.toHaveAttribute(
+        "class",
+      );
+    },
+  );
 
   it("edge: no subtitle element when the source carries none", () => {
-    mount(<RunnerHeader policy={REVIEW_POLICY} source={{...SOURCE, subtitle: undefined}} />);
+    mount(
+      <RunnerHeader
+        policy={REVIEW_POLICY}
+        source={{ ...SOURCE, subtitle: undefined }}
+      />,
+    );
     expect(screen.queryByTestId("review-subtitle")).toBeNull();
   });
 
@@ -95,17 +115,25 @@ describe("RunnerHeader: the other two exits (slices 3 and 4)", () => {
         <Routes>
           <Route
             path="/error-replay/:setSlug/:setId/:filename"
-            element={<RunnerHeader policy={ERROR_REPLAY_POLICY} source={source} />}
+            element={
+              <RunnerHeader policy={ERROR_REPLAY_POLICY} source={source} />
+            }
           />
-          <Route path="/lesson/:setSlug/:setId/:filename" element={<div data-testid="lesson-stub" />} />
-          <Route path="/dashboard" element={<div data-testid="dashboard-stub" />} />
+          <Route
+            path="/lesson/:setSlug/:setId/:filename"
+            element={<div data-testid="lesson-stub" />}
+          />
+          <Route
+            path="/dashboard"
+            element={<div data-testid="dashboard-stub" />}
+          />
         </Routes>
       </MemoryRouter>,
     );
   }
 
   it("back-button (Error Replay, slice 3) leaves to the source's run-time destination", () => {
-    mountReplay({...SOURCE, backTo: "/lesson/slug/fr-a1/03.json"});
+    mountReplay({ ...SOURCE, backTo: "/lesson/slug/fr-a1/03.json" });
     const back = screen.getByTestId("error-replay-back-btn");
     expect(back).toHaveTextContent("Back to lesson");
     expect(back).toHaveAttribute("aria-label", "Back to lesson");
@@ -114,14 +142,18 @@ describe("RunnerHeader: the other two exits (slices 3 and 4)", () => {
   });
 
   it("edge: back-button without a destination renders no back button (no guessed history step)", () => {
-    mountReplay({...SOURCE, backTo: undefined});
+    mountReplay({ ...SOURCE, backTo: undefined });
     expect(screen.queryByTestId("error-replay-back-btn")).toBeNull();
-    expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Review session");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Review session",
+    );
   });
 
   it("set-link (lesson, slice 4) renders the title and no back button", () => {
     mount(<RunnerHeader policy={LESSON_POLICY} source={SOURCE} />);
-    expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Review session");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Review session",
+    );
     expect(screen.queryByTestId("lesson-back-btn")).toBeNull();
   });
 
@@ -141,7 +173,12 @@ describe("RunnerHeader: the other two exits (slices 3 and 4)", () => {
             },
             setTitle: "Français A1",
             setTitlePending: false,
-            position: {index: 1, total: 3, previous: "00-intro.json", next: "02-numbers.json"},
+            position: {
+              index: 1,
+              total: 3,
+              previous: "00-intro.json",
+              next: "02-numbers.json",
+            },
             prevHref: "/lesson/slug/fr-a1/00-intro.json",
             nextHref: "/lesson/slug/fr-a1/02-numbers.json",
             setHref: "/content/set/fr-a1",
@@ -150,12 +187,27 @@ describe("RunnerHeader: the other two exits (slices 3 and 4)", () => {
       />,
     );
     // The lesson's own header: compact title, set link, position row.
-    expect(screen.getByTestId("lesson-header-title")).toHaveTextContent("Greetings");
-    expect(screen.getByTestId("lesson-header-set-link")).toHaveTextContent("Français A1");
-    expect(screen.getByTestId("lesson-header-set-link")).toHaveAttribute("href", "/content/set/fr-a1");
-    expect(screen.getByTestId("lesson-position")).toHaveTextContent("Lesson 1 of 3");
-    expect(screen.getByTestId("lesson-nav-previous")).toHaveAttribute("href", "/lesson/slug/fr-a1/00-intro.json");
-    expect(screen.getByTestId("lesson-nav-next")).toHaveAttribute("href", "/lesson/slug/fr-a1/02-numbers.json");
+    expect(screen.getByTestId("lesson-header-title")).toHaveTextContent(
+      "Greetings",
+    );
+    expect(screen.getByTestId("lesson-header-set-link")).toHaveTextContent(
+      "Français A1",
+    );
+    expect(screen.getByTestId("lesson-header-set-link")).toHaveAttribute(
+      "href",
+      "/content/set/fr-a1",
+    );
+    expect(screen.getByTestId("lesson-position")).toHaveTextContent(
+      "Lesson 1 of 3",
+    );
+    expect(screen.getByTestId("lesson-nav-previous")).toHaveAttribute(
+      "href",
+      "/lesson/slug/fr-a1/00-intro.json",
+    );
+    expect(screen.getByTestId("lesson-nav-next")).toHaveAttribute(
+      "href",
+      "/lesson/slug/fr-a1/02-numbers.json",
+    );
     expect(screen.queryByTestId("lesson-back-btn")).toBeNull();
   });
 });
@@ -164,7 +216,7 @@ describe("RunnerHeader: compact header (#3173)", () => {
   const LESSON_SOURCE: RunnerSource = {
     ...SOURCE,
     title: "Greetings",
-    position: {index: 6, total: 16},
+    position: { index: 6, total: 16 },
   };
 
   function setViewport(width: number, screenHeight: number, vvHeight: number) {
@@ -184,7 +236,7 @@ describe("RunnerHeader: compact header (#3173)", () => {
     Object.defineProperty(window, "screen", {
       writable: true,
       configurable: true,
-      value: {height: screenHeight},
+      value: { height: screenHeight },
     });
     Object.defineProperty(window, "visualViewport", {
       writable: true,
@@ -207,7 +259,9 @@ describe("RunnerHeader: compact header (#3173)", () => {
 
   it("renders the full header on a wide desktop viewport", () => {
     mount(<RunnerHeader policy={LESSON_POLICY} source={LESSON_SOURCE} />);
-    expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Greetings");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Greetings",
+    );
     expect(screen.queryByTestId("lesson-compact-header")).toBeNull();
   });
 
@@ -215,7 +269,9 @@ describe("RunnerHeader: compact header (#3173)", () => {
     setViewport(390, 844, 844);
     mount(<RunnerHeader policy={LESSON_POLICY} source={LESSON_SOURCE} />);
     expect(screen.getByTestId("lesson-compact-header")).toBeInTheDocument();
-    expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Greetings");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Greetings",
+    );
     expect(screen.getByTestId("lesson-compact-options-toggle")).toHaveAttribute(
       "aria-expanded",
       "false",
@@ -226,32 +282,46 @@ describe("RunnerHeader: compact header (#3173)", () => {
     setViewport(1024, 844, 400); // 400/844 = 0.47 < 0.6
     mount(<RunnerHeader policy={LESSON_POLICY} source={LESSON_SOURCE} />);
     expect(screen.getByTestId("lesson-compact-header")).toBeInTheDocument();
-    expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Greetings");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Greetings",
+    );
   });
 
   it("keeps the full header when the visual viewport shrinks only slightly", () => {
     setViewport(1024, 844, 700); // 700/844 = 0.83 > 0.6
     mount(<RunnerHeader policy={LESSON_POLICY} source={LESSON_SOURCE} />);
-    expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Greetings");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Greetings",
+    );
     expect(screen.queryByTestId("lesson-compact-header")).toBeNull();
   });
 
   it("compact header renders no position line when source has no position", () => {
     setViewport(390, 844, 844);
-    const sourceNoPosition = {...LESSON_SOURCE, position: null};
+    const sourceNoPosition = { ...LESSON_SOURCE, position: null };
     mount(<RunnerHeader policy={LESSON_POLICY} source={sourceNoPosition} />);
     // Falls back to full header (no position → no compact line)
-    expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Greetings");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Greetings",
+    );
     expect(screen.queryByTestId("lesson-compact-header")).toBeNull();
   });
 
   // #4098: the Options disclosure holds what left the line.
   describe("the Options disclosure (#4098)", () => {
-    const extra = (source: RunnerSource) => <p data-testid="extra">{source.title}!</p>;
+    const extra = (source: RunnerSource) => (
+      <p data-testid="extra">{source.title}!</p>
+    );
 
     it("opens the title, the subtitle and the header extension", () => {
       setViewport(390, 844, 844);
-      mount(<RunnerHeader policy={REVIEW_POLICY} source={SOURCE} headerExtra={extra} />);
+      mount(
+        <RunnerHeader
+          policy={REVIEW_POLICY}
+          source={SOURCE}
+          headerExtra={extra}
+        />,
+      );
       const toggle = screen.getByTestId("review-compact-options-toggle");
       expect(toggle).toHaveAttribute("aria-expanded", "false");
       expect(screen.getByTestId("review-subtitle")).not.toBeVisible();
@@ -259,17 +329,32 @@ describe("RunnerHeader: compact header (#3173)", () => {
       fireEvent.click(toggle);
       expect(toggle).toHaveAttribute("aria-expanded", "true");
       expect(screen.getByTestId("review-compact-title")).toBeVisible();
-      expect(screen.getByTestId("review-compact-title")).toHaveTextContent("Review session");
+      expect(screen.getByTestId("review-compact-title")).toHaveTextContent(
+        "Review session",
+      );
       expect(screen.getByTestId("review-subtitle")).toBeVisible();
-      expect(screen.getByTestId("review-subtitle")).toHaveTextContent("Reviewing 3 elements");
+      expect(screen.getByTestId("review-subtitle")).toHaveTextContent(
+        "Reviewing 3 elements",
+      );
       expect(screen.getByTestId("extra")).toBeVisible();
     });
 
     it("keeps the title as the page heading and reads it once", () => {
       setViewport(390, 844, 844);
-      mount(<RunnerHeader policy={REVIEW_POLICY} source={SOURCE} headerExtra={extra} />);
-      expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Review session");
-      expect(screen.getByTestId("review-compact-title")).toHaveAttribute("aria-hidden", "true");
+      mount(
+        <RunnerHeader
+          policy={REVIEW_POLICY}
+          source={SOURCE}
+          headerExtra={extra}
+        />,
+      );
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+        "Review session",
+      );
+      expect(screen.getByTestId("review-compact-title")).toHaveAttribute(
+        "aria-hidden",
+        "true",
+      );
     });
 
     it("repeats no position: no lesson label and no step in the line", () => {
@@ -286,14 +371,21 @@ describe("RunnerHeader: compact header (#3173)", () => {
       mount(<RunnerHeader policy={REVIEW_POLICY} source={SOURCE} />);
       const back = screen.getByTestId("review-back-btn");
       expect(back).toBeVisible();
-      expect(screen.getByTestId("review-compact-options-body")).not.toContainElement(back);
+      expect(
+        screen.getByTestId("review-compact-options-body"),
+      ).not.toContainElement(back);
       fireEvent.click(back);
       expect(screen.getByTestId("dashboard-stub")).toBeInTheDocument();
     });
 
     it("edge: no subtitle element when the source carries none", () => {
       setViewport(390, 844, 844);
-      mount(<RunnerHeader policy={REVIEW_POLICY} source={{...SOURCE, subtitle: undefined}} />);
+      mount(
+        <RunnerHeader
+          policy={REVIEW_POLICY}
+          source={{ ...SOURCE, subtitle: undefined }}
+        />,
+      );
       expect(screen.queryByTestId("review-subtitle")).toBeNull();
     });
   });

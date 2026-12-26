@@ -38,7 +38,9 @@ function canCheck(): boolean {
   return typeof navigator === "undefined" || navigator.onLine !== false;
 }
 
-export default function SetLinkUpdateHint({ store = appUpdateStore }: SetLinkUpdateHintProps) {
+export default function SetLinkUpdateHint({
+  store = appUpdateStore,
+}: SetLinkUpdateHintProps) {
   const { t } = useI18n();
   const enabled = canCheck();
   const state = useSyncExternalStore(store.subscribe, store.getSnapshot);
@@ -58,9 +60,14 @@ export default function SetLinkUpdateHint({ store = appUpdateStore }: SetLinkUpd
       aria-live="polite"
       data-testid="set-link-update-hint"
     >
-      <p className="m-0 text-sm">{t("pwa.update.message", "A new version is available.")}</p>
+      <p className="m-0 text-sm">
+        {t("pwa.update.message", "A new version is available.")}
+      </p>
       {state.needsFullRestart && (
-        <p className="mt-1 text-sm text-fg-muted" data-testid="set-link-update-restart">
+        <p
+          className="mt-1 text-sm text-fg-muted"
+          data-testid="set-link-update-restart"
+        >
           {t(
             "pwa.update.ios_restart_hint",
             "If nothing changes, close the app and reopen it.",

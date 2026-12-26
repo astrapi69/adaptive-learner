@@ -15,7 +15,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-import {DashboardCard, DashboardCardTitle} from "@/shared/layout";
+import { DashboardCard, DashboardCardTitle } from "@/shared/layout";
 import { useFeature } from "@astrapi69/feature-strategy-react";
 
 import ApiKeyRequiredNotice from "../ai/ApiKeyRequiredNotice";
@@ -26,7 +26,10 @@ import { useConfirm } from "../../../contexts/ConfirmContext";
 import { buildNotebookLMPackage } from "../../../lib/export/notebooklm-package";
 import { readLearnerState } from "../../../lib/learning/learnerState";
 import { getStorage } from "../../../storage";
-import type { StudyQuestion, StudyQuestionDifficulty } from "../../../storage/types";
+import type {
+  StudyQuestion,
+  StudyQuestionDifficulty,
+} from "../../../storage/types";
 import { notify } from "../../../utils/notify";
 
 interface NotebookLMSectionProps {
@@ -35,11 +38,15 @@ interface NotebookLMSectionProps {
 
 const DIFFICULTIES: StudyQuestionDifficulty[] = ["easy", "medium", "hard"];
 
-export default function NotebookLMSection({ projectId }: NotebookLMSectionProps) {
+export default function NotebookLMSection({
+  projectId,
+}: NotebookLMSectionProps) {
   const { t } = useI18n();
   const confirm = useConfirm();
   const [questions, setQuestions] = useState<StudyQuestion[] | null>(null);
-  const [filterDifficulty, setFilterDifficulty] = useState<StudyQuestionDifficulty | "">("");
+  const [filterDifficulty, setFilterDifficulty] = useState<
+    StudyQuestionDifficulty | ""
+  >("");
   const [generating, setGenerating] = useState(false);
   const [exportingZip, setExportingZip] = useState(false);
   const [generatingGuide, setGeneratingGuide] = useState(false);
@@ -57,7 +64,10 @@ export default function NotebookLMSection({ projectId }: NotebookLMSectionProps)
       setQuestions(rows);
     } catch (err) {
       notify.error(
-        t("notebooklm.questions_load_failed", "Could not load study questions."),
+        t(
+          "notebooklm.questions_load_failed",
+          "Could not load study questions.",
+        ),
         { error: err },
       );
       setQuestions([]);
@@ -81,10 +91,10 @@ export default function NotebookLMSection({ projectId }: NotebookLMSectionProps)
         );
       } else {
         notify.success(
-          t("notebooklm.questions_generated", "Generated {n} new study question(s).").replace(
-            "{n}",
-            String(rows.length),
-          ),
+          t(
+            "notebooklm.questions_generated",
+            "Generated {n} new study question(s).",
+          ).replace("{n}", String(rows.length)),
         );
         void refresh();
       }
@@ -134,10 +144,9 @@ export default function NotebookLMSection({ projectId }: NotebookLMSectionProps)
           .replace("{filename}", result.filename),
       );
     } catch (err) {
-      notify.error(
-        t("notebooklm.zip_failed", "ZIP export failed."),
-        { error: err },
-      );
+      notify.error(t("notebooklm.zip_failed", "ZIP export failed."), {
+        error: err,
+      });
     } finally {
       setExportingZip(false);
     }
@@ -175,7 +184,10 @@ export default function NotebookLMSection({ projectId }: NotebookLMSectionProps)
 
       {questionsFeature.isDisabled && (
         <ApiKeyRequiredNotice
-          feature={t("ui.api_key.feature_study_questions", "to generate study questions")}
+          feature={t(
+            "ui.api_key.feature_study_questions",
+            "to generate study questions",
+          )}
         />
       )}
 
@@ -231,7 +243,11 @@ export default function NotebookLMSection({ projectId }: NotebookLMSectionProps)
           </span>
           <select
             value={filterDifficulty}
-            onChange={(e) => setFilterDifficulty(e.target.value as StudyQuestionDifficulty | "")}
+            onChange={(e) =>
+              setFilterDifficulty(
+                e.target.value as StudyQuestionDifficulty | "",
+              )
+            }
             data-testid="notebooklm-filter-difficulty"
           >
             <option value="">{t("notebooklm.filter_all", "All")}</option>
@@ -256,7 +272,10 @@ export default function NotebookLMSection({ projectId }: NotebookLMSectionProps)
           )}
         </p>
       ) : (
-        <ul className="notebooklm-question-list" data-testid="notebooklm-question-list">
+        <ul
+          className="notebooklm-question-list"
+          data-testid="notebooklm-question-list"
+        >
           {questions.map((q) => (
             <li
               key={q.id}
@@ -264,9 +283,15 @@ export default function NotebookLMSection({ projectId }: NotebookLMSectionProps)
               data-testid={`notebooklm-question-${q.id}`}
             >
               <div className="notebooklm-question__meta">
-                <span className={`badge badge--${q.difficulty}`}>{q.difficulty}</span>
-                {q.topic && <span className="notebooklm-question__topic">{q.topic}</span>}
-                <span className="notebooklm-question__type">{q.question_type}</span>
+                <span className={`badge badge--${q.difficulty}`}>
+                  {q.difficulty}
+                </span>
+                {q.topic && (
+                  <span className="notebooklm-question__topic">{q.topic}</span>
+                )}
+                <span className="notebooklm-question__type">
+                  {q.question_type}
+                </span>
               </div>
               <p className="notebooklm-question__q">
                 <strong>Q:</strong> {q.question}
@@ -277,7 +302,11 @@ export default function NotebookLMSection({ projectId }: NotebookLMSectionProps)
                 </p>
               )}
               <div className="notebooklm-question__actions">
-                <Button type="button" variant="destructive" onClick={() => removeQuestion(q)}>
+                <Button
+                  type="button"
+                  variant="destructive"
+                  onClick={() => removeQuestion(q)}
+                >
                   {t("common.delete", "Delete")}
                 </Button>
               </div>

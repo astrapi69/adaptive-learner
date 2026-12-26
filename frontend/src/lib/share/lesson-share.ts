@@ -18,7 +18,7 @@
  * await shareOrCopy(text, url);
  */
 
-import {SHARE_URL, interpolate} from "./generate-share-text";
+import { SHARE_URL, interpolate } from "./generate-share-text";
 
 /** Minimal ``t`` shape so this module stays free of the i18n hook type. */
 type Translate = (key: string, fallback?: string) => string;
@@ -29,26 +29,26 @@ type Translate = (key: string, fallback?: string) => string;
  * user identifier.
  */
 export interface LessonShareResult {
-    /** Lesson title (content metadata, not personal). */
-    lessonTitle: string;
-    /** Correct answers this run. */
-    correct: number;
-    /** Total scored items this run. */
-    total: number;
-    /** Score percentage 0-100 (derived; passed in so the card matches the UI). */
-    scorePct: number;
-    /** Stars earned 0-3. */
-    stars: number;
-    /** Current gamification level (optional — omitted on an anonymous run). */
-    level?: number;
-    /** Total XP (optional). */
-    xp?: number;
-    /** Current learning-streak length in days (optional). */
-    streakDays?: number;
-    /** This run set a new personal best for the lesson (optional). */
-    isNewRecord?: boolean;
-    /** This run pushed the learner to a new level (optional). */
-    leveledUp?: boolean;
+  /** Lesson title (content metadata, not personal). */
+  lessonTitle: string;
+  /** Correct answers this run. */
+  correct: number;
+  /** Total scored items this run. */
+  total: number;
+  /** Score percentage 0-100 (derived; passed in so the card matches the UI). */
+  scorePct: number;
+  /** Stars earned 0-3. */
+  stars: number;
+  /** Current gamification level (optional — omitted on an anonymous run). */
+  level?: number;
+  /** Total XP (optional). */
+  xp?: number;
+  /** Current learning-streak length in days (optional). */
+  streakDays?: number;
+  /** This run set a new personal best for the lesson (optional). */
+  isNewRecord?: boolean;
+  /** This run pushed the learner to a new level (optional). */
+  leveledUp?: boolean;
 }
 
 /**
@@ -74,24 +74,27 @@ export const STREAK_MILESTONE_DAYS = 7;
  * @param result - The completed-lesson result.
  */
 export function motivationTier(result: LessonShareResult): MotivationTier {
-    if (
-        result.isNewRecord ||
-        result.leveledUp ||
-        (result.streakDays ?? 0) >= STREAK_MILESTONE_DAYS
-    ) {
-        return "record";
-    }
-    if (result.scorePct >= GREAT_SCORE_PCT) return "great";
-    if (result.scorePct < LOW_SCORE_PCT) return "low";
-    return "neutral";
+  if (
+    result.isNewRecord ||
+    result.leveledUp ||
+    (result.streakDays ?? 0) >= STREAK_MILESTONE_DAYS
+  ) {
+    return "record";
+  }
+  if (result.scorePct >= GREAT_SCORE_PCT) return "great";
+  if (result.scorePct < LOW_SCORE_PCT) return "low";
+  return "neutral";
 }
 
 /** The i18n key + English fallback for a tier's share-button label. */
-const CTA_BY_TIER: Record<MotivationTier, {key: string; fallback: string}> = {
-    record: {key: "share.result.cta_record", fallback: "Show your friends!"},
-    great: {key: "share.result.cta_great", fallback: "Share your great result!"},
-    neutral: {key: "share.result.cta_neutral", fallback: "Share result"},
-    low: {key: "share.result.cta_low", fallback: "Share result"},
+const CTA_BY_TIER: Record<MotivationTier, { key: string; fallback: string }> = {
+  record: { key: "share.result.cta_record", fallback: "Show your friends!" },
+  great: {
+    key: "share.result.cta_great",
+    fallback: "Share your great result!",
+  },
+  neutral: { key: "share.result.cta_neutral", fallback: "Share result" },
+  low: { key: "share.result.cta_low", fallback: "Share result" },
 };
 
 /**
@@ -100,21 +103,18 @@ const CTA_BY_TIER: Record<MotivationTier, {key: string; fallback: string}> = {
  * @param result - The completed-lesson result.
  * @param t - The i18n lookup.
  */
-export function shareCtaLabel(
-    result: LessonShareResult,
-    t: Translate,
-): string {
-    const {key, fallback} = CTA_BY_TIER[motivationTier(result)];
-    return t(key, fallback);
+export function shareCtaLabel(result: LessonShareResult, t: Translate): string {
+  const { key, fallback } = CTA_BY_TIER[motivationTier(result)];
+  return t(key, fallback);
 }
 
 /** English fallback for the shared phrase. */
 const TEXT_FALLBACK =
-    'I completed "{title}" with {pct}%! 🎓 {correct} of {total} correct.';
+  'I completed "{title}" with {pct}%! 🎓 {correct} of {total} correct.';
 
 export interface LessonShareTextResult {
-    text: string;
-    url: string;
+  text: string;
+  url: string;
 }
 
 /**
@@ -126,16 +126,16 @@ export interface LessonShareTextResult {
  * @param t - The i18n lookup (shares in the learner's UI language).
  */
 export function buildLessonShareText(
-    result: LessonShareResult,
-    t: Translate,
+  result: LessonShareResult,
+  t: Translate,
 ): LessonShareTextResult {
-    const phrase = interpolate(t("share.result.text", TEXT_FALLBACK), {
-        title: result.lessonTitle,
-        pct: String(result.scorePct),
-        correct: String(result.correct),
-        total: String(result.total),
-    }).trim();
-    const hashtag = t("share.achievement.hashtag", "#AdaptiveLearner").trim();
-    const text = `${phrase} ${hashtag}`.trim();
-    return {text, url: SHARE_URL};
+  const phrase = interpolate(t("share.result.text", TEXT_FALLBACK), {
+    title: result.lessonTitle,
+    pct: String(result.scorePct),
+    correct: String(result.correct),
+    total: String(result.total),
+  }).trim();
+  const hashtag = t("share.achievement.hashtag", "#AdaptiveLearner").trim();
+  const text = `${phrase} ${hashtag}`.trim();
+  return { text, url: SHARE_URL };
 }

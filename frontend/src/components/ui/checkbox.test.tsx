@@ -16,14 +16,18 @@ describe("Checkbox", () => {
 
   it("toggles on click", () => {
     const onChange = vi.fn();
-    render(<Checkbox checked={false} onCheckedChange={onChange} data-testid="c" />);
+    render(
+      <Checkbox checked={false} onCheckedChange={onChange} data-testid="c" />,
+    );
     fireEvent.click(screen.getByTestId("c"));
     expect(onChange).toHaveBeenCalledWith(true);
   });
 
   it("does not fire when disabled", () => {
     const onChange = vi.fn();
-    render(<Checkbox checked disabled onCheckedChange={onChange} data-testid="c" />);
+    render(
+      <Checkbox checked disabled onCheckedChange={onChange} data-testid="c" />,
+    );
     fireEvent.click(screen.getByTestId("c"));
     expect(onChange).not.toHaveBeenCalled();
   });

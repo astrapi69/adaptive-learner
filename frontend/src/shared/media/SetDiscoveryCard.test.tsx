@@ -2,7 +2,9 @@ import "@testing-library/jest-dom/vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import SetDiscoveryCard, { type SetDiscoveryCardLabels } from "./SetDiscoveryCard";
+import SetDiscoveryCard, {
+  type SetDiscoveryCardLabels,
+} from "./SetDiscoveryCard";
 import type { SearchableSet } from "../../lib/content/repos/search-index-loader";
 
 const LABELS: SetDiscoveryCardLabels = {
@@ -55,12 +57,24 @@ describe("SetDiscoveryCard", () => {
       />,
     );
     expect(screen.getByText("Spanisch A1")).toBeInTheDocument();
-    expect(screen.getByTestId("set-discovery-card-language")).toHaveTextContent("DE → ES");
-    expect(screen.getByTestId("set-discovery-card-level")).toHaveTextContent("A1");
-    expect(screen.getByTestId("set-discovery-card-lessons")).toHaveTextContent("15 lessons");
-    expect(screen.getByTestId("set-discovery-card-cards")).toHaveTextContent("450 cards");
-    expect(screen.getByTestId("set-discovery-card-ai")).toHaveTextContent("AI-checked");
-    expect(screen.getByTestId("set-discovery-card-trust")).toHaveTextContent("Official");
+    expect(screen.getByTestId("set-discovery-card-language")).toHaveTextContent(
+      "DE → ES",
+    );
+    expect(screen.getByTestId("set-discovery-card-level")).toHaveTextContent(
+      "A1",
+    );
+    expect(screen.getByTestId("set-discovery-card-lessons")).toHaveTextContent(
+      "15 lessons",
+    );
+    expect(screen.getByTestId("set-discovery-card-cards")).toHaveTextContent(
+      "450 cards",
+    );
+    expect(screen.getByTestId("set-discovery-card-ai")).toHaveTextContent(
+      "AI-checked",
+    );
+    expect(screen.getByTestId("set-discovery-card-trust")).toHaveTextContent(
+      "Official",
+    );
   });
 
   it("fires onDownload with the set when the button is clicked", () => {
@@ -89,7 +103,9 @@ describe("SetDiscoveryCard", () => {
         labels={LABELS}
       />,
     );
-    expect(screen.getByTestId("set-discovery-card-downloaded")).toHaveTextContent("Already present");
+    expect(
+      screen.getByTestId("set-discovery-card-downloaded"),
+    ).toHaveTextContent("Already present");
     expect(screen.queryByTestId("set-discovery-card-download")).toBeNull();
   });
 
@@ -120,7 +136,9 @@ describe("SetDiscoveryCard", () => {
         labels={LABELS}
       />,
     );
-    expect(screen.getByTestId("set-discovery-card-download")).toHaveTextContent("Retry");
+    expect(screen.getByTestId("set-discovery-card-download")).toHaveTextContent(
+      "Retry",
+    );
   });
 
   it("shows the per-lesson progress bar while downloading", () => {
@@ -135,8 +153,12 @@ describe("SetDiscoveryCard", () => {
         labels={LABELS}
       />,
     );
-    expect(screen.getByTestId("set-discovery-card-progress")).toBeInTheDocument();
-    expect(screen.getByTestId("set-discovery-card-progress-count")).toHaveTextContent("3 / 15");
+    expect(
+      screen.getByTestId("set-discovery-card-progress"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("set-discovery-card-progress-count"),
+    ).toHaveTextContent("3 / 15");
   });
 
   it("shows a remove action on a downloaded set and fires onRemove", () => {

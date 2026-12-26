@@ -10,14 +10,14 @@
 /** Fire a short vibration pulse (default 10ms). No-op when the
  *  Vibration API is unavailable. */
 export function fireHaptic(ms = 10): void {
-    if (
-        typeof navigator !== "undefined" &&
-        typeof navigator.vibrate === "function"
-    ) {
-        try {
-            navigator.vibrate(ms);
-        } catch {
-            /* ignore */
-        }
+  if (
+    typeof navigator !== "undefined" &&
+    typeof navigator.vibrate === "function"
+  ) {
+    try {
+      navigator.vibrate(ms);
+    } catch {
+      /* ignore */
     }
+  }
 }

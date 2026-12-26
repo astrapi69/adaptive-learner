@@ -49,7 +49,9 @@ describe("the record of told retired sets (#4148)", () => {
     recordRetiredSetsNoticed(["jane/a::first"], storage);
     recordRetiredSetsNoticed(["jane/a::second", "jane/a::first"], storage);
 
-    expect(readRetiredSetsNoticed(storage)).toEqual(new Set(["jane/a::first", "jane/a::second"]));
+    expect(readRetiredSetsNoticed(storage)).toEqual(
+      new Set(["jane/a::first", "jane/a::second"]),
+    );
   });
 
   it.each([

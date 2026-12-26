@@ -16,28 +16,34 @@
  * await restoreClientSnapshots(payload);
  */
 
-import {getStorage} from "../../storage";
-import type {BackupPayload} from "../../types/domain";
-import {backupOwnerId} from "../../storage/backup";
+import { getStorage } from "../../storage";
+import type { BackupPayload } from "../../types/domain";
+import { backupOwnerId } from "../../storage/backup";
 import {
-    rehomeLocalStorageSnapshot,
-    restoreLocalStorageSnapshot,
-    withLocalStorageSnapshot,
+  rehomeLocalStorageSnapshot,
+  restoreLocalStorageSnapshot,
+  withLocalStorageSnapshot,
 } from "./localStorageSnapshot";
-import {restorePluginSettingsSnapshot, withPluginSettingsSnapshot} from "./pluginSettingsSnapshot";
-import {restoreAiValidationSnapshot, withAiValidationSnapshot} from "./aiValidationSnapshot";
-import {withContentReferences} from "./references";
+import {
+  restorePluginSettingsSnapshot,
+  withPluginSettingsSnapshot,
+} from "./pluginSettingsSnapshot";
+import {
+  restoreAiValidationSnapshot,
+  withAiValidationSnapshot,
+} from "./aiValidationSnapshot";
+import { withContentReferences } from "./references";
 
 /** How a full backup is made. */
 interface PortableBackupOptions {
-    /** Every downloaded set in full instead of a reference to the sets
-     *  their source still offers (#4145). The backup export of Settings
-     *  passes its option, off by default there; a path without that option
-     *  (the safety backup before a reset, the recovery offer, the selective
-     *  export) leaves this out and keeps every set in full, so it never makes
-     *  a restore depend on the network without the learner having chosen
-     *  it. */
-    includeDownloadedContent?: boolean;
+  /** Every downloaded set in full instead of a reference to the sets
+   *  their source still offers (#4145). The backup export of Settings
+   *  passes its option, off by default there; a path without that option
+   *  (the safety backup before a reset, the recovery offer, the selective
+   *  export) leaves this out and keeps every set in full, so it never makes
+   *  a restore depend on the network without the learner having chosen
+   *  it. */
+  includeDownloadedContent?: boolean;
 }
 
 /** The storage export, its offered downloaded sets named instead of carried
@@ -45,25 +51,27 @@ interface PortableBackupOptions {
  *  ``local_storage``, ``plugin_settings`` and ``ai_validation_results``
  *  blocks. */
 export async function exportPortableBackup(
-    userId: string,
-    {includeDownloadedContent = true}: PortableBackupOptions = {},
+  userId: string,
+  { includeDownloadedContent = true }: PortableBackupOptions = {},
 ): Promise<BackupPayload> {
-    const storage = getStorage();
-    const exported = await storage.backup.export(userId);
-    const content = includeDownloadedContent
-        ? exported
-        : await withContentReferences(exported, storage.contentLoader);
-    return withAiValidationSnapshot(await withPluginSettingsSnapshot(withLocalStorageSnapshot(content)));
+  const storage = getStorage();
+  const exported = await storage.backup.export(userId);
+  const content = includeDownloadedContent
+    ? exported
+    : await withContentReferences(exported, storage.contentLoader);
+  return withAiValidationSnapshot(
+    await withPluginSettingsSnapshot(withLocalStorageSnapshot(content)),
+  );
 }
 
 /** What {@link restoreClientSnapshots} applied, for the round-trip trace. */
 export interface ClientSnapshotsApplied {
-    /** localStorage keys written. */
-    localStorageKeys: number;
-    /** Plugins whose settings were merged. */
-    pluginSettings: string[];
-    /** Cached AI content-check reports written (#3412). */
-    aiValidationResults: number;
+  /** localStorage keys written. */
+  localStorageKeys: number;
+  /** Plugins whose settings were merged. */
+  pluginSettings: string[];
+  /** Cached AI content-check reports written (#3412). */
+  aiValidationResults: number;
 }
 
 /**
@@ -78,15 +86,23 @@ export interface ClientSnapshotsApplied {
  *   own identity).
  */
 export async function restoreClientSnapshots(
-    payload: BackupPayload,
-    localUserId?: string,
+  payload: BackupPayload,
+  localUserId?: string,
 ): Promise<ClientSnapshotsApplied> {
-    const snapshot =
-        localUserId === undefined
-            ? payload.local_storage
-            : rehomeLocalStorageSnapshot(payload.local_storage, backupOwnerId(payload), localUserId);
-    const localStorageKeys = await restoreLocalStorageSnapshot(snapshot);
-    const pluginSettings = await restorePluginSettingsSnapshot(payload.plugin_settings);
-    const aiValidationResults = await restoreAiValidationSnapshot(payload.ai_validation_results);
-    return {localStorageKeys, pluginSettings, aiValidationResults};
+  const snapshot =
+    localUserId === undefined
+      ? payload.local_storage
+      : rehomeLocalStorageSnapshot(
+          payload.local_storage,
+          backupOwnerId(payload),
+          localUserId,
+        );
+  const localStorageKeys = await restoreLocalStorageSnapshot(snapshot);
+  const pluginSettings = await restorePluginSettingsSnapshot(
+    payload.plugin_settings,
+  );
+  const aiValidationResults = await restoreAiValidationSnapshot(
+    payload.ai_validation_results,
+  );
+  return { localStorageKeys, pluginSettings, aiValidationResults };
 }

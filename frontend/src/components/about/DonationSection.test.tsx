@@ -8,29 +8,29 @@
  */
 
 import "@testing-library/jest-dom/vitest";
-import {render, screen} from "@testing-library/react";
-import {describe, expect, it} from "vitest";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 
 import DonationSection from "./DonationSection";
 
 const t = (_key: string, fallback?: string) => fallback ?? _key;
 
 describe("DonationSection: preferred badge (#201)", () => {
-    it("renders the preferred badge on the primary channel", () => {
-        render(<DonationSection t={t} />);
-        const badge = screen.getByTestId("about-donation-preferred-badge");
-        expect(badge).toHaveTextContent("preferred");
-    });
+  it("renders the preferred badge on the primary channel", () => {
+    render(<DonationSection t={t} />);
+    const badge = screen.getByTestId("about-donation-preferred-badge");
+    expect(badge).toHaveTextContent("preferred");
+  });
 
-    it("badge carries no hardcoded colour and routes through --accent-fg", () => {
-        render(<DonationSection t={t} />);
-        const badge = screen.getByTestId("about-donation-preferred-badge");
+  it("badge carries no hardcoded colour and routes through --accent-fg", () => {
+    render(<DonationSection t={t} />);
+    const badge = screen.getByTestId("about-donation-preferred-badge");
 
-        // No inline colour literal (the dark-theme invisibility cause).
-        const inlineStyle = badge.getAttribute("style") ?? "";
-        expect(inlineStyle).not.toMatch(/rgba?\(|#[0-9a-fA-F]{3}/);
+    // No inline colour literal (the dark-theme invisibility cause).
+    const inlineStyle = badge.getAttribute("style") ?? "";
+    expect(inlineStyle).not.toMatch(/rgba?\(|#[0-9a-fA-F]{3}/);
 
-        // Text + background both reference the on-accent token.
-        expect(badge.className).toContain("var(--accent-fg)");
-    });
+    // Text + background both reference the on-accent token.
+    expect(badge.className).toContain("var(--accent-fg)");
+  });
 });

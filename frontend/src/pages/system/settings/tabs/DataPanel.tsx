@@ -92,7 +92,11 @@ export default function DataPanel({ active }: DataPanelProps) {
     anchorId: dataSectionAnchorId,
     topOffset: anchorOffset,
   });
-  const cluster = (id: DataSectionId, fallbackTitle: string, fallbackDesc: string) => ({
+  const cluster = (
+    id: DataSectionId,
+    fallbackTitle: string,
+    fallbackDesc: string,
+  ) => ({
     id,
     anchorPrefix: "data",
     testid: `settings-cluster-data-${id}`,
@@ -106,7 +110,9 @@ export default function DataPanel({ active }: DataPanelProps) {
       role="tabpanel"
       hidden={!active}
       data-testid="settings-panel-data"
-      style={{ "--settings-anchor-offset": `${anchorOffset}px` } as CSSProperties}
+      style={
+        { "--settings-anchor-offset": `${anchorOffset}px` } as CSSProperties
+      }
     >
       <SettingsSubNav
         ref={subNavRef}
@@ -123,7 +129,11 @@ export default function DataPanel({ active }: DataPanelProps) {
       {/* 1. Source: the content repositories everything else acts on, and
           the registry entry for your OWN repo (federated cross-repo search). */}
       <SettingsCluster
-        {...cluster("sources", "Sources", "Content repositories and your entry in the directory.")}
+        {...cluster(
+          "sources",
+          "Sources",
+          "Content repositories and your entry in the directory.",
+        )}
       >
         <ContentRepoSettingsSection />
         <RegistrySubmitSection />
@@ -136,7 +146,11 @@ export default function DataPanel({ active }: DataPanelProps) {
           used to point to the desktop app, which cannot sync either until
           LAN mode lands (#3858). */}
       <SettingsCluster
-        {...cluster("sync", "Sync", "Pairing devices and syncing data: in preparation.")}
+        {...cluster(
+          "sync",
+          "Sync",
+          "Pairing devices and syncing data: in preparation.",
+        )}
       >
         <Feature
           id={FEATURES.SYNC}
@@ -146,8 +160,14 @@ export default function DataPanel({ active }: DataPanelProps) {
               title={t("settings.section_sync", "Sync")}
             >
               <div className="flex items-start gap-2 rounded-app border border-border bg-card px-3 py-2 text-sm text-fg-secondary">
-                <Hourglass size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
-                <span>{t("sync.not_available_yet", "Sync is not available yet.")}</span>
+                <Hourglass
+                  size={16}
+                  aria-hidden="true"
+                  className="mt-0.5 shrink-0"
+                />
+                <span>
+                  {t("sync.not_available_yet", "Sync is not available yet.")}
+                </span>
               </div>
             </SettingsSection>
           }
@@ -160,7 +180,11 @@ export default function DataPanel({ active }: DataPanelProps) {
           ("Install app" lives in the General tab, #1455) and the split size
           SaveOfflineLessonModal applies to a saved chat analysis (#2955). */}
       <SettingsCluster
-        {...cluster("offline", "Offline content", "The lesson cache and the size of saved lessons.")}
+        {...cluster(
+          "offline",
+          "Offline content",
+          "The lesson cache and the size of saved lessons.",
+        )}
       >
         <CacheManagementSection />
         <MaxLessonSizeControl />
@@ -170,7 +194,11 @@ export default function DataPanel({ active }: DataPanelProps) {
           diagnostic (a recovery concern, API-mode only), key export,
           selective + full export. */}
       <SettingsCluster
-        {...cluster("backup", "Backup and export", "Backup, identity, keys and exports.")}
+        {...cluster(
+          "backup",
+          "Backup and export",
+          "Backup, identity, keys and exports.",
+        )}
       >
         <BackupSection />
         {resolveStorageMode() === "api" && <IdentitySection t={t} />}
@@ -183,7 +211,11 @@ export default function DataPanel({ active }: DataPanelProps) {
 
       {/* 5. Retention policy beside the reversible cleanup (#2955, #1445). */}
       <SettingsCluster
-        {...cluster("cleanup", "Housekeeping", "Retention of paused lessons and orphaned data.")}
+        {...cluster(
+          "cleanup",
+          "Housekeeping",
+          "Retention of paused lessons and orphaned data.",
+        )}
       >
         <PausedLessonsRetentionControl />
         <OrphanedDataSection />
@@ -191,7 +223,13 @@ export default function DataPanel({ active }: DataPanelProps) {
 
       {/* 6. Irreversible danger zone, always last, visually separated so
           its severity is unmistakable. */}
-      <SettingsCluster {...cluster("danger", "Danger zone", "Irreversible: delete everything.")}>
+      <SettingsCluster
+        {...cluster(
+          "danger",
+          "Danger zone",
+          "Irreversible: delete everything.",
+        )}
+      >
         <div className="mt-8 border-t-2 border-border pt-8">
           <DangerZoneSection />
         </div>

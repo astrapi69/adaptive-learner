@@ -25,8 +25,8 @@ import type { LearningProject } from "../../types/domain";
  * ``kind`` didn't exist on the wire) is treated as standard.
  */
 export function isStandardProject(project: LearningProject): boolean {
-    const kind = project.kind ?? "standard";
-    return kind === "standard";
+  const kind = project.kind ?? "standard";
+  return kind === "standard";
 }
 
 /**
@@ -34,7 +34,7 @@ export function isStandardProject(project: LearningProject): boolean {
  * Use at every project-picker callsite.
  */
 export function filterStandardProjects(
-    projects: LearningProject[],
+  projects: LearningProject[],
 ): LearningProject[] {
-    return projects.filter(isStandardProject);
+  return projects.filter(isStandardProject);
 }

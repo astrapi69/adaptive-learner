@@ -11,7 +11,7 @@
  * ```
  */
 
-import type {ElementAttempt, RawAnswer} from "../../storage/types";
+import type { ElementAttempt, RawAnswer } from "../../storage/types";
 
 /** The scored outcome an exercise reports on submit. Extends
  *  the original ``{correct, total, attempts}`` shape with the
@@ -19,8 +19,8 @@ import type {ElementAttempt, RawAnswer} from "../../storage/types";
  *  persists for the locked revisit state. Older consumers
  *  (Review / AdaptiveLesson) ignore the extra field. */
 export interface ExerciseScored {
-    correct: number;
-    total: number;
-    attempts: ElementAttempt[];
-    raw_answer?: RawAnswer;
+  correct: number;
+  total: number;
+  attempts: ElementAttempt[];
+  raw_answer?: RawAnswer;
 }

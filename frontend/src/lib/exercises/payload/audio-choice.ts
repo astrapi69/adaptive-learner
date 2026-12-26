@@ -20,50 +20,54 @@
  * option's ``audio`` reference against {@link correctAudioChoiceOption}.
  */
 
-import type {ContentLessonExercise} from "../../../storage/types";
+import type { ContentLessonExercise } from "../../../storage/types";
 
 /** The adopted extension type; declared as ``ext:al-audio-choice@<major>``. */
 export const AUDIO_CHOICE_EXT_TYPE = "ext:al-audio-choice";
 
 /** One audio option in an ``ext:al-audio-choice`` payload. */
 export interface AudioChoiceOption {
-    /** Relative ``assets/`` path or embedded ``data:audio/…`` URI. */
-    audio: string;
-    is_correct?: "true";
+  /** Relative ``assets/`` path or embedded ``data:audio/…`` URI. */
+  audio: string;
+  is_correct?: "true";
 }
 
 /** The ``ext_payload`` shape ``ext:al-audio-choice`` expects. */
 export interface AudioChoicePayload {
-    /** The gapped sentence shown as text, containing the marker ``___``. */
-    sentence: string;
-    /** At least 2 audio options; exactly one carries ``is_correct: "true"``. */
-    options: AudioChoiceOption[];
+  /** The gapped sentence shown as text, containing the marker ``___``. */
+  sentence: string;
+  /** At least 2 audio options; exactly one carries ``is_correct: "true"``. */
+  options: AudioChoiceOption[];
 }
 
 function asAudioChoiceOption(value: unknown): AudioChoiceOption | null {
-    if (typeof value !== "object" || value === null) return null;
-    const candidate = value as {audio?: unknown; is_correct?: unknown};
-    if (typeof candidate.audio !== "string") return null;
-    if (candidate.is_correct !== undefined && candidate.is_correct !== "true") return null;
-    return {
-        audio: candidate.audio,
-        is_correct: candidate.is_correct as "true" | undefined,
-    };
+  if (typeof value !== "object" || value === null) return null;
+  const candidate = value as { audio?: unknown; is_correct?: unknown };
+  if (typeof candidate.audio !== "string") return null;
+  if (candidate.is_correct !== undefined && candidate.is_correct !== "true")
+    return null;
+  return {
+    audio: candidate.audio,
+    is_correct: candidate.is_correct as "true" | undefined,
+  };
 }
 
 /** Read the payload, or null when it is not shaped right (``sentence``
  *  string + at least 2 options each ``{audio: string, is_correct?: "true"}``). */
 export function asAudioChoicePayload(
-    exercise: ContentLessonExercise,
+  exercise: ContentLessonExercise,
 ): AudioChoicePayload | null {
-    const payload = exercise.ext_payload;
-    if (!payload) return null;
-    if (typeof payload.sentence !== "string") return null;
-    const rawOptions = payload.options;
-    if (!Array.isArray(rawOptions) || rawOptions.length < 2) return null;
-    const options = rawOptions.map(asAudioChoiceOption);
-    if (options.some((option) => option === null)) return null;
-    return {sentence: payload.sentence, options: options as AudioChoiceOption[]};
+  const payload = exercise.ext_payload;
+  if (!payload) return null;
+  if (typeof payload.sentence !== "string") return null;
+  const rawOptions = payload.options;
+  if (!Array.isArray(rawOptions) || rawOptions.length < 2) return null;
+  const options = rawOptions.map(asAudioChoiceOption);
+  if (options.some((option) => option === null)) return null;
+  return {
+    sentence: payload.sentence,
+    options: options as AudioChoiceOption[],
+  };
 }
 
 /** ENGINE half: validate one ``ext:al-audio-choice`` payload. Mirrors the
@@ -71,42 +75,46 @@ export function asAudioChoicePayload(
  *  ``-AUDIO`` / ``-CORRECT``. Returns human-readable messages; empty when
  *  valid. */
 export function audioChoicePayloadErrors(
-    exercise: ContentLessonExercise,
+  exercise: ContentLessonExercise,
 ): string[] {
-    const payload = asAudioChoicePayload(exercise);
-    if (!payload) {
-        return [
-            `'${exercise.id}' needs 'ext_payload' with sentence (string) and at least 2 options ({audio: string, is_correct?: 'true'})`,
-        ];
-    }
-    const payloadErrors: string[] = [];
-    if (payload.sentence.trim() === "" || !payload.sentence.includes("___")) {
-        payloadErrors.push(
-            `'${exercise.id}' needs a non-empty sentence containing the gap marker '___'`,
-        );
-    }
-    if (payload.options.some((option) => option.audio.trim() === "")) {
-        payloadErrors.push(`'${exercise.id}' needs every option's audio to be non-empty`);
-    }
-    const correctCount = payload.options.filter(
-        (option) => option.is_correct === "true",
-    ).length;
-    if (correctCount !== 1) {
-        payloadErrors.push(
-            `'${exercise.id}' needs exactly one option marked is_correct: 'true'`,
-        );
-    }
-    return payloadErrors;
+  const payload = asAudioChoicePayload(exercise);
+  if (!payload) {
+    return [
+      `'${exercise.id}' needs 'ext_payload' with sentence (string) and at least 2 options ({audio: string, is_correct?: 'true'})`,
+    ];
+  }
+  const payloadErrors: string[] = [];
+  if (payload.sentence.trim() === "" || !payload.sentence.includes("___")) {
+    payloadErrors.push(
+      `'${exercise.id}' needs a non-empty sentence containing the gap marker '___'`,
+    );
+  }
+  if (payload.options.some((option) => option.audio.trim() === "")) {
+    payloadErrors.push(
+      `'${exercise.id}' needs every option's audio to be non-empty`,
+    );
+  }
+  const correctCount = payload.options.filter(
+    (option) => option.is_correct === "true",
+  ).length;
+  if (correctCount !== 1) {
+    payloadErrors.push(
+      `'${exercise.id}' needs exactly one option marked is_correct: 'true'`,
+    );
+  }
+  return payloadErrors;
 }
 
 /** The audio reference of the single ``is_correct: "true"`` option — the SRS
  *  element key and the value graded against. Empty string when the payload
  *  is malformed or does not carry exactly one correct option. */
 export function correctAudioChoiceOption(
-    exercise: ContentLessonExercise,
+  exercise: ContentLessonExercise,
 ): string {
-    const payload = asAudioChoicePayload(exercise);
-    if (!payload) return "";
-    const correct = payload.options.filter((option) => option.is_correct === "true");
-    return correct.length === 1 ? correct[0]!.audio : "";
+  const payload = asAudioChoicePayload(exercise);
+  if (!payload) return "";
+  const correct = payload.options.filter(
+    (option) => option.is_correct === "true",
+  );
+  return correct.length === 1 ? correct[0]!.audio : "";
 }

@@ -39,7 +39,9 @@ afterEach(() => {
 describe("decodeQrImage", () => {
   it("resolves to the decoded payload for a readable QR image", async () => {
     scanFileMock.mockResolvedValue("adaptive-learner://pair?x=1");
-    await expect(decodeQrImage(file)).resolves.toBe("adaptive-learner://pair?x=1");
+    await expect(decodeQrImage(file)).resolves.toBe(
+      "adaptive-learner://pair?x=1",
+    );
   });
 
   it("rejects when the image contains no QR code", async () => {

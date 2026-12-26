@@ -9,9 +9,15 @@
 
 import { Button } from "@/components/ui/button";
 import ModalShell from "@/shared/feedback/ModalShell";
-import { useTableImport, type TableImport } from "../../../hooks/content/import/useTableImport";
+import {
+  useTableImport,
+  type TableImport,
+} from "../../../hooks/content/import/useTableImport";
 import { useI18n } from "../../../hooks/ui/useI18n";
-import { CEFR_LEVELS, LANGUAGE_OPTIONS } from "../../../lib/content/language/language-options";
+import {
+  CEFR_LEVELS,
+  LANGUAGE_OPTIONS,
+} from "../../../lib/content/language/language-options";
 import { ACCEPTED_CARD_IMAGE_TYPES } from "../../../lib/content/lesson/card-image";
 import FormHint from "../../../shared/forms/FormHint";
 import TableColumnMapping from "./TableColumnMapping";
@@ -28,7 +34,11 @@ export interface ImportTableModalProps {
 }
 
 /** The dialog; its state starts fresh each time it opens. */
-export default function ImportTableModal({ open, onCancel, onImported }: ImportTableModalProps) {
+export default function ImportTableModal({
+  open,
+  onCancel,
+  onImported,
+}: ImportTableModalProps) {
   const { t } = useI18n();
   return (
     <ModalShell
@@ -43,7 +53,10 @@ export default function ImportTableModal({ open, onCancel, onImported }: ImportT
   );
 }
 
-function ImportTableForm({ onCancel, onImported }: Omit<ImportTableModalProps, "open">) {
+function ImportTableForm({
+  onCancel,
+  onImported,
+}: Omit<ImportTableModalProps, "open">) {
   const { t } = useI18n();
   const table = useTableImport({ onImported });
   const hasTable = table.rows.length > 0;
@@ -57,13 +70,24 @@ function ImportTableForm({ onCancel, onImported }: Omit<ImportTableModalProps, "
     >
       <TableSource table={table} />
       {hasTable && <TableColumnMapping table={table} />}
-      {hasTable && table.roles.includes("image") && <ImagePicker table={table} />}
+      {hasTable && table.roles.includes("image") && (
+        <ImagePicker table={table} />
+      )}
       {hasTable && <LessonData table={table} />}
       <div className="mt-2 flex justify-end gap-3 max-[769px]:flex-col max-[769px]:items-stretch max-[769px]:gap-2">
-        <Button type="button" variant="secondary" onClick={onCancel} data-testid="import-table-cancel">
+        <Button
+          type="button"
+          variant="secondary"
+          onClick={onCancel}
+          data-testid="import-table-cancel"
+        >
           {t("common.cancel", "Cancel")}
         </Button>
-        <Button type="submit" disabled={!table.canImport} data-testid="import-table-confirm">
+        <Button
+          type="submit"
+          disabled={!table.canImport}
+          data-testid="import-table-confirm"
+        >
           {table.busy
             ? t("common.loading", "Loading…")
             : t("content.import_lesson.import", "Import")}
@@ -114,14 +138,19 @@ function ImagePicker({ table }: { table: TableImport }) {
   const { t } = useI18n();
   return (
     <label className="flex flex-col gap-1.5 text-sm font-medium text-fg-primary">
-      {t("content.import_table.images_label", "Choose the image files named in the table")}
+      {t(
+        "content.import_table.images_label",
+        "Choose the image files named in the table",
+      )}
       <input
         type="file"
         multiple
         accept={ACCEPTED_CARD_IMAGE_TYPES.join(",")}
         className="font-normal"
         disabled={table.busy}
-        onChange={(e) => void table.loadImages(Array.from(e.target.files ?? []))}
+        onChange={(e) =>
+          void table.loadImages(Array.from(e.target.files ?? []))
+        }
         data-testid="import-table-images"
       />
       <FormHint>
@@ -193,7 +222,12 @@ interface LanguageSelectProps {
   testId: string;
 }
 
-function LanguageSelect({ label, value, onChange, testId }: LanguageSelectProps) {
+function LanguageSelect({
+  label,
+  value,
+  onChange,
+  testId,
+}: LanguageSelectProps) {
   return (
     <label className="flex flex-col gap-1.5 text-sm font-medium text-fg-primary">
       {label}

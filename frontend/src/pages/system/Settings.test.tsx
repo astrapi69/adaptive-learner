@@ -3,7 +3,14 @@
 // in-memory implementation so it resolves instead of throwing.
 import "fake-indexeddb/auto";
 
-import { render, screen, fireEvent, waitFor, act, within } from "@testing-library/react";
+import {
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+  act,
+  within,
+} from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -14,7 +21,8 @@ import type { UserSettings } from "../../types";
 
 const mockNavigate = vi.fn();
 vi.mock("react-router", async () => {
-  const actual = await vi.importActual<typeof import("react-router")>("react-router");
+  const actual =
+    await vi.importActual<typeof import("react-router")>("react-router");
   return { ...actual, useNavigate: () => mockNavigate };
 });
 
@@ -28,10 +36,15 @@ const apiTestKey = vi.fn();
 const apiBackupKey = vi.fn();
 const apiGetBackup = vi.fn();
 const apiRestoreBackup = vi.fn();
-const apiAvailableModels = vi.fn(async (..._args: unknown[]) => [] as unknown[]);
+const apiAvailableModels = vi.fn(
+  async (..._args: unknown[]) => [] as unknown[],
+);
 const apiListPurchases = vi.fn(async (..._args: unknown[]) => []);
 vi.mock("../../api/client", async () => {
-  const actual = await vi.importActual<typeof import("../../api/client")>("../../api/client");
+  const actual =
+    await vi.importActual<typeof import("../../api/client")>(
+      "../../api/client",
+    );
   return {
     ...actual,
     api: {
@@ -77,7 +90,8 @@ vi.mock("../../api/client", async () => {
 // unaffected.
 const storageState = vi.hoisted(() => ({ mode: "api" as "api" | "dexie" }));
 vi.mock("../../storage", async () => {
-  const actual = await vi.importActual<typeof import("../../storage")>("../../storage");
+  const actual =
+    await vi.importActual<typeof import("../../storage")>("../../storage");
   return { ...actual, resolveStorageMode: () => storageState.mode };
 });
 
@@ -105,7 +119,7 @@ const BASE: UserSettings = {
   model_override_openai: null,
   model_override_gemini: null,
   model_override_perplexity: null,
-          avatar: null,
+  avatar: null,
   key_source_anthropic: "none",
   key_source_openai: "none",
   key_source_gemini: "none",
@@ -132,7 +146,10 @@ function renderSettings(initialEntry = "/settings") {
  * nested ones it contains). Shared by the tab-order pins (#1451, #1459,
  * #2955) so every pin measures the order the same way.
  */
-function sectionRootsInDomOrder(panel: HTMLElement, ids: readonly string[]): string[] {
+function sectionRootsInDomOrder(
+  panel: HTMLElement,
+  ids: readonly string[],
+): string[] {
   const seen = new Set<string>();
   return Array.from(panel.querySelectorAll("[data-testid]"))
     .map((el) => el.getAttribute("data-testid"))
@@ -178,9 +195,17 @@ describe("Settings page", () => {
     apiUsersGet.mockReset();
     apiUsersUpdate.mockReset();
     // #579 — the active learner the profile section edits.
-    apiUsersGet.mockResolvedValue({ id: "u-1", name: "Ada Lovelace", language: "de" });
+    apiUsersGet.mockResolvedValue({
+      id: "u-1",
+      name: "Ada Lovelace",
+      language: "de",
+    });
     apiUsersUpdate.mockImplementation((_id: string, body: { name?: string }) =>
-      Promise.resolve({ id: "u-1", name: body.name ?? "Ada Lovelace", language: "de" }),
+      Promise.resolve({
+        id: "u-1",
+        name: body.name ?? "Ada Lovelace",
+        language: "de",
+      }),
     );
     apiSetKey.mockReset();
     apiDeleteKey.mockReset();
@@ -215,7 +240,9 @@ describe("Settings page", () => {
     renderSettings("/settings?tab=data");
     await screen.findByTestId("settings");
     expect(screen.getByTestId("settings-sync")).toBeInTheDocument();
-    expect(screen.queryByTestId("settings-sync-not-available")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("settings-sync-not-available"),
+    ).not.toBeInTheDocument();
   });
 
   it("replaces the Sync controls with a not-available-yet notice in Dexie mode (#3858)", async () => {
@@ -319,10 +346,14 @@ describe("Settings page", () => {
     );
     const learning = screen.getByTestId("settings-panel-learning");
     expect(
-      learning.querySelector('[data-testid="settings-section-max-lesson-size"]'),
+      learning.querySelector(
+        '[data-testid="settings-section-max-lesson-size"]',
+      ),
     ).toBeNull();
     expect(
-      learning.querySelector('[data-testid="settings-section-paused-retention"]'),
+      learning.querySelector(
+        '[data-testid="settings-section-paused-retention"]',
+      ),
     ).toBeNull();
   });
 
@@ -370,9 +401,13 @@ describe("Settings page", () => {
     // STT (happy-dom does not), so compare against the present subset —
     // but require every other section explicitly, so a silently dropped
     // section cannot make the relative-order assertion vacuously pass.
-    const ALWAYS_PRESENT = CAUSAL_ORDER.filter((id) => id !== "settings-section-voice");
+    const ALWAYS_PRESENT = CAUSAL_ORDER.filter(
+      (id) => id !== "settings-section-voice",
+    );
     ALWAYS_PRESENT.forEach((id) => expect(domOrder).toContain(id));
-    expect(domOrder).toEqual(CAUSAL_ORDER.filter((id) => domOrder.includes(id)));
+    expect(domOrder).toEqual(
+      CAUSAL_ORDER.filter((id) => domOrder.includes(id)),
+    );
     // Headline invariants: the in-lesson interaction toggles sit with
     // the lesson-flow block (before Review), review and SRS are
     // adjacent, reminders close the routine block (#2955) and the
@@ -456,23 +491,39 @@ describe("Settings page", () => {
     apiGet.mockResolvedValue(BASE);
     renderSettings("/settings?tab=learning");
     await screen.findByTestId("settings");
-    expect(screen.getAllByTestId("settings-section-gamification")).toHaveLength(1);
-    const gamification = screen.getByTestId("settings-section-gamification");
-    expect(screen.getByTestId("settings-panel-plugins").contains(gamification)).toBe(false);
-    const motivation = within(screen.getByTestId("settings-panel-learning")).getByTestId(
-      "settings-cluster-motivation",
+    expect(screen.getAllByTestId("settings-section-gamification")).toHaveLength(
+      1,
     );
+    const gamification = screen.getByTestId("settings-section-gamification");
+    expect(
+      screen.getByTestId("settings-panel-plugins").contains(gamification),
+    ).toBe(false);
+    const motivation = within(
+      screen.getByTestId("settings-panel-learning"),
+    ).getByTestId("settings-cluster-motivation");
     expect(motivation.contains(gamification)).toBe(true);
     expect(gamification).toBeVisible();
     const separator = screen.getByTestId("settings-gamification-separator");
-    expect(separator).toHaveClass("mt-8", "border-t-2", "border-border", "pt-8");
+    expect(separator).toHaveClass(
+      "mt-8",
+      "border-t-2",
+      "border-border",
+      "pt-8",
+    );
     expect(separator.contains(gamification)).toBe(true);
     expect(motivation.lastElementChild).toBe(separator);
-    expect(within(motivation).getByTestId("settings-section-reminders").compareDocumentPosition(gamification) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(
+      within(motivation)
+        .getByTestId("settings-section-reminders")
+        .compareDocumentPosition(gamification) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     // The Plugins tab still exists and still carries the Learning-Repository card.
     fireEvent.click(screen.getByTestId("settings-tab-plugins"));
     expect(screen.getByTestId("settings-panel-plugins")).toBeVisible();
-    expect(screen.getByTestId("settings-section-gamification")).not.toBeVisible();
+    expect(
+      screen.getByTestId("settings-section-gamification"),
+    ).not.toBeVisible();
   });
 
   // #2956 — the read-only SRS schedule has no input of its own, so it is
@@ -484,9 +535,9 @@ describe("Settings page", () => {
     apiGet.mockResolvedValue(BASE);
     renderSettings("/settings?tab=learning");
     await screen.findByTestId("settings");
-    const review = within(screen.getByTestId("settings-panel-learning")).getByTestId(
-      "settings-section-review",
-    );
+    const review = within(
+      screen.getByTestId("settings-panel-learning"),
+    ).getByTestId("settings-section-review");
     const srs = within(review).getByTestId("settings-section-srs");
     within(srs).getByTestId("srs-schedule");
     within(srs).getByTestId("srs-methodology-link");
@@ -522,7 +573,11 @@ describe("Settings page", () => {
         "settings-cluster-voice",
         "settings-cluster-review",
       ]),
-    ).toEqual(["settings-cluster-lessons", "settings-cluster-voice", "settings-cluster-review"]);
+    ).toEqual([
+      "settings-cluster-lessons",
+      "settings-cluster-voice",
+      "settings-cluster-review",
+    ]);
   });
 
   // #1484 — the General + AI tabs wrap their sections in a
@@ -590,9 +645,9 @@ describe("Settings page", () => {
     await screen.findByTestId("settings");
     const install = screen.getByTestId("settings-install-section");
     // Not a descendant of the Data panel anymore.
-    expect(
-      screen.getByTestId("settings-panel-data").contains(install),
-    ).toBe(false);
+    expect(screen.getByTestId("settings-panel-data").contains(install)).toBe(
+      false,
+    );
     // Visible on the General tab...
     expect(install).toBeVisible();
     // ...hidden when another tab is active.
@@ -634,7 +689,10 @@ describe("Settings page", () => {
     renderSettings();
     await screen.findByTestId("settings");
     expect(screen.getByTestId("settings-tabs")).toBeInTheDocument();
-    expect(screen.getByTestId("settings-tab-general")).toHaveAttribute("aria-current", "page");
+    expect(screen.getByTestId("settings-tab-general")).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
     // General panel sections are visible; AI panel is hidden. Wait for the
     // (async-loaded) AI panel content to mount before asserting it is hidden.
     await screen.findByTestId("settings-model-overrides");
@@ -647,7 +705,10 @@ describe("Settings page", () => {
     renderSettings();
     await screen.findByTestId("settings");
     fireEvent.click(screen.getByTestId("settings-tab-ai"));
-    expect(screen.getByTestId("settings-tab-ai")).toHaveAttribute("aria-current", "page");
+    expect(screen.getByTestId("settings-tab-ai")).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
     // AI panel content loads asynchronously through the package adapter.
     await screen.findByTestId("settings-model-overrides");
     expect(screen.getByTestId("settings-model-overrides")).toBeVisible();
@@ -701,7 +762,10 @@ describe("Settings page", () => {
     apiGet.mockResolvedValue(BASE);
     renderSettings("/settings?tab=data");
     await screen.findByTestId("settings");
-    expect(screen.getByTestId("settings-tab-data")).toHaveAttribute("aria-current", "page");
+    expect(screen.getByTestId("settings-tab-data")).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
     expect(screen.getByTestId("settings-panel-data")).toBeVisible();
     // General sections are hidden when a deep link opens another tab.
     expect(screen.getByTestId("settings-section-ui")).not.toBeVisible();
@@ -711,7 +775,10 @@ describe("Settings page", () => {
     apiGet.mockResolvedValue(BASE);
     renderSettings("/settings?tab=bogus");
     await screen.findByTestId("settings");
-    expect(screen.getByTestId("settings-tab-general")).toHaveAttribute("aria-current", "page");
+    expect(screen.getByTestId("settings-tab-general")).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
   });
 
   it("changing the language calls update + flips i18n provider", async () => {
@@ -731,17 +798,17 @@ describe("Settings page", () => {
     expect(localStorage.getItem("adaptive-learner.language")).toBe("en");
   });
 
-
   it("renders an error state when /settings GET fails", async () => {
     const { ApiError } = await import("../../api/client");
     apiGet.mockRejectedValue(new ApiError(500, "DB down"));
     renderSettings();
     const panel = await screen.findByTestId("settings-error");
     // #3374 - friendly status text, never the backend detail.
-    expect([panel.textContent?.includes("An internal error occurred."), panel.textContent?.includes("DB down")]).toEqual([true, false]);
+    expect([
+      panel.textContent?.includes("An internal error occurred."),
+      panel.textContent?.includes("DB down"),
+    ]).toEqual([true, false]);
   });
-
-
 
   it("renders the Phase 10F storage-mode section with both radios", async () => {
     apiGet.mockResolvedValue(BASE);
@@ -759,7 +826,9 @@ describe("Settings page", () => {
     renderSettings();
     await screen.findByTestId("settings");
     const apiRadio = screen.getByTestId("storage-mode-api") as HTMLInputElement;
-    const dexieRadio = screen.getByTestId("storage-mode-dexie") as HTMLInputElement;
+    const dexieRadio = screen.getByTestId(
+      "storage-mode-dexie",
+    ) as HTMLInputElement;
     expect(apiRadio.checked).toBe(true);
     expect(dexieRadio.checked).toBe(false);
   });
@@ -768,7 +837,9 @@ describe("Settings page", () => {
     apiGet.mockResolvedValue(BASE);
     renderSettings();
     await screen.findByTestId("settings");
-    const dexieRadio = screen.getByTestId("storage-mode-dexie") as HTMLInputElement;
+    const dexieRadio = screen.getByTestId(
+      "storage-mode-dexie",
+    ) as HTMLInputElement;
     fireEvent.click(dexieRadio);
     expect(localStorage.getItem("adaptive-learner.storage_mode")).toBe("dexie");
     expect(toastSuccess).toHaveBeenCalledWith(expect.stringMatching(/Reload/i));
@@ -799,11 +870,15 @@ describe("Settings page", () => {
       fireEvent.click(screen.getByTestId("settings-username-save"));
     });
     await waitFor(() =>
-      expect(apiUsersUpdate).toHaveBeenCalledWith("u-1", { name: "Grace Hopper" }),
+      expect(apiUsersUpdate).toHaveBeenCalledWith("u-1", {
+        name: "Grace Hopper",
+      }),
     );
     // No avatar set -> the InitialsAvatar fallback reflects the new name live.
     await waitFor(() =>
-      expect(screen.getByTestId("avatar-preview-initials")).toHaveTextContent("GH"),
+      expect(screen.getByTestId("avatar-preview-initials")).toHaveTextContent(
+        "GH",
+      ),
     );
     expect(toastSuccess).toHaveBeenCalled();
   });
@@ -815,12 +890,16 @@ describe("Settings page", () => {
       "settings-username-input",
     )) as HTMLInputElement;
     await waitFor(() => expect(input.value).toBe("Ada Lovelace"));
-    fireEvent.change(input, { target: { value: "   " + "x".repeat(60) + "   " } });
+    fireEvent.change(input, {
+      target: { value: "   " + "x".repeat(60) + "   " },
+    });
     await act(async () => {
       fireEvent.click(screen.getByTestId("settings-username-save"));
     });
     await waitFor(() =>
-      expect(apiUsersUpdate).toHaveBeenCalledWith("u-1", { name: "x".repeat(50) }),
+      expect(apiUsersUpdate).toHaveBeenCalledWith("u-1", {
+        name: "x".repeat(50),
+      }),
     );
   });
 
@@ -885,11 +964,15 @@ describe("Settings — gesture toggle (Phase 23E)", () => {
     apiGet.mockResolvedValue(BASE);
     renderSettings();
     await screen.findByTestId("settings");
-    const toggle = screen.getByTestId("settings-gestures-toggle") as HTMLInputElement;
+    const toggle = screen.getByTestId(
+      "settings-gestures-toggle",
+    ) as HTMLInputElement;
     const initial = toggle.checked;
     fireEvent.click(toggle);
     expect(toggle.checked).toBe(!initial);
-    expect(localStorage.getItem("adaptive-learner.gestures_enabled")).toBe(String(!initial));
+    expect(localStorage.getItem("adaptive-learner.gestures_enabled")).toBe(
+      String(!initial),
+    );
   });
 
   it("initialises from the persisted value (true)", async () => {
@@ -897,7 +980,9 @@ describe("Settings — gesture toggle (Phase 23E)", () => {
     apiGet.mockResolvedValue(BASE);
     renderSettings();
     await screen.findByTestId("settings");
-    const toggle = screen.getByTestId("settings-gestures-toggle") as HTMLInputElement;
+    const toggle = screen.getByTestId(
+      "settings-gestures-toggle",
+    ) as HTMLInputElement;
     expect(toggle.checked).toBe(true);
   });
 
@@ -906,7 +991,9 @@ describe("Settings — gesture toggle (Phase 23E)", () => {
     apiGet.mockResolvedValue(BASE);
     renderSettings();
     await screen.findByTestId("settings");
-    const toggle = screen.getByTestId("settings-gestures-toggle") as HTMLInputElement;
+    const toggle = screen.getByTestId(
+      "settings-gestures-toggle",
+    ) as HTMLInputElement;
     expect(toggle.checked).toBe(false);
   });
 });
@@ -947,9 +1034,9 @@ describe("Settings — Ask AI visibility toggle (#2693)", () => {
     ) as HTMLInputElement;
     fireEvent.click(toggle);
     expect(toggle.checked).toBe(false);
-    expect(
-      localStorage.getItem("adaptive-learner.lesson.ask_ai_visible"),
-    ).toBe("false");
+    expect(localStorage.getItem("adaptive-learner.lesson.ask_ai_visible")).toBe(
+      "false",
+    );
   });
 
   it("initialises from a persisted opt-out", async () => {

@@ -25,25 +25,25 @@
  * )}
  */
 
-import {Check, Sparkles} from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 
-import {Button} from "@/components/ui/button";
-import {useI18n} from "../../../hooks/ui/useI18n";
+import { Button } from "@/components/ui/button";
+import { useI18n } from "../../../hooks/ui/useI18n";
 
 /** Which answer view is currently shown. */
 export type AnswerView = "my-answer" | "solution";
 
 export interface ExerciseAnswerToggleProps {
-    /** The active view (caller-owned state). */
-    view: AnswerView;
-    /** Switch to the learner's own graded answer. */
-    onShowMyAnswer: () => void;
-    /** Switch to the revealed correct solution. */
-    onShowSolution: () => void;
-    /** Prefix for the ``data-testid`` hooks, e.g. ``"word-tiles"`` ->
-     *  ``word-tiles-answer-toggle`` / ``word-tiles-my-answer`` /
-     *  ``word-tiles-solution``. */
-    testIdPrefix?: string;
+  /** The active view (caller-owned state). */
+  view: AnswerView;
+  /** Switch to the learner's own graded answer. */
+  onShowMyAnswer: () => void;
+  /** Switch to the revealed correct solution. */
+  onShowSolution: () => void;
+  /** Prefix for the ``data-testid`` hooks, e.g. ``"word-tiles"`` ->
+   *  ``word-tiles-answer-toggle`` / ``word-tiles-my-answer`` /
+   *  ``word-tiles-solution``. */
+  testIdPrefix?: string;
 }
 
 /**
@@ -52,46 +52,46 @@ export interface ExerciseAnswerToggleProps {
  * @param props - See {@link ExerciseAnswerToggleProps}.
  */
 export default function ExerciseAnswerToggle({
-    view,
-    onShowMyAnswer,
-    onShowSolution,
-    testIdPrefix = "exercise",
+  view,
+  onShowMyAnswer,
+  onShowSolution,
+  testIdPrefix = "exercise",
 }: ExerciseAnswerToggleProps) {
-    const {t} = useI18n();
-    const myActive = view === "my-answer";
-    const solutionActive = view === "solution";
-    return (
-        <div
-            className="flex flex-wrap gap-2"
-            role="group"
-            data-testid={`${testIdPrefix}-answer-toggle`}
-        >
-            <Button
-                type="button"
-                variant={myActive ? "default" : "outline"}
-                size="sm"
-                aria-pressed={myActive}
-                onClick={onShowMyAnswer}
-                data-testid={`${testIdPrefix}-my-answer`}
-            >
-                {myActive && <Check size={14} aria-hidden="true" />}
-                {t("lesson.exercise.toggle.my_answer", "My answer")}
-            </Button>
-            <Button
-                type="button"
-                variant={solutionActive ? "default" : "outline"}
-                size="sm"
-                aria-pressed={solutionActive}
-                onClick={onShowSolution}
-                data-testid={`${testIdPrefix}-solution`}
-            >
-                {solutionActive ? (
-                    <Check size={14} aria-hidden="true" />
-                ) : (
-                    <Sparkles size={14} aria-hidden="true" />
-                )}
-                {t("lesson.exercise.toggle.solution", "Solution")}
-            </Button>
-        </div>
-    );
+  const { t } = useI18n();
+  const myActive = view === "my-answer";
+  const solutionActive = view === "solution";
+  return (
+    <div
+      className="flex flex-wrap gap-2"
+      role="group"
+      data-testid={`${testIdPrefix}-answer-toggle`}
+    >
+      <Button
+        type="button"
+        variant={myActive ? "default" : "outline"}
+        size="sm"
+        aria-pressed={myActive}
+        onClick={onShowMyAnswer}
+        data-testid={`${testIdPrefix}-my-answer`}
+      >
+        {myActive && <Check size={14} aria-hidden="true" />}
+        {t("lesson.exercise.toggle.my_answer", "My answer")}
+      </Button>
+      <Button
+        type="button"
+        variant={solutionActive ? "default" : "outline"}
+        size="sm"
+        aria-pressed={solutionActive}
+        onClick={onShowSolution}
+        data-testid={`${testIdPrefix}-solution`}
+      >
+        {solutionActive ? (
+          <Check size={14} aria-hidden="true" />
+        ) : (
+          <Sparkles size={14} aria-hidden="true" />
+        )}
+        {t("lesson.exercise.toggle.solution", "Solution")}
+      </Button>
+    </div>
+  );
 }

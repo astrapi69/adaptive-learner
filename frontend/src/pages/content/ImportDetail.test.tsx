@@ -5,7 +5,13 @@
 import "fake-indexeddb/auto";
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router";
 
@@ -48,7 +54,8 @@ beforeEach(async () => {
   // pollute the module-level i18n cache across tests).
   vi.spyOn(navigator, "language", "get").mockReturnValue("de-DE");
   const { IDBFactory } = await import("fake-indexeddb");
-  (globalThis as unknown as { indexedDB: IDBFactory }).indexedDB = new IDBFactory();
+  (globalThis as unknown as { indexedDB: IDBFactory }).indexedDB =
+    new IDBFactory();
 });
 
 afterEach(() => {
@@ -76,7 +83,9 @@ async function setup(analyzed = false) {
         weaknesses: ["Lacks detail"],
         recommended_method: "inductive",
         recommended_focus: "Practice more examples.",
-        suggested_curriculum: [{ title: "Lesson 1", description: "Intro", priority: 1 }],
+        suggested_curriculum: [
+          { title: "Lesson 1", description: "Intro", priority: 1 },
+        ],
       },
     });
   }
@@ -172,7 +181,9 @@ describe("ImportDetail page", () => {
     expect(screen.getByTestId("import-source-language")).not.toHaveTextContent(
       /Select a language/i,
     );
-    expect(screen.getByTestId("import-target-language")).toHaveTextContent(/French/);
+    expect(screen.getByTestId("import-target-language")).toHaveTextContent(
+      /French/,
+    );
   });
 
   it("persists a language change onto the import record", async () => {
@@ -261,7 +272,9 @@ describe("ImportDetail page", () => {
     // "1/3" is locale-independent (both EN "Step 1/3" and DE
     // "Schritt 1/3"); the I18nProvider default locale varies.
     expect(screen.getByTestId("analysis-phase").textContent).toContain("1/3");
-    expect((screen.getByTestId("analyze-button") as HTMLButtonElement).disabled).toBe(true);
+    expect(
+      (screen.getByTestId("analyze-button") as HTMLButtonElement).disabled,
+    ).toBe(true);
   });
 
   it("cancel aborts the analysis and returns to the pre-analysis state", async () => {
@@ -289,7 +302,9 @@ describe("ImportDetail page", () => {
       return b;
     });
     fireEvent.click(button);
-    const cancel = await waitFor(() => screen.getByTestId("cancel-analysis-button"));
+    const cancel = await waitFor(() =>
+      screen.getByTestId("cancel-analysis-button"),
+    );
     fireEvent.click(cancel);
     // Loading panel disappears, no results, no inline error,
     // button is enabled again. A generous timeout keeps this
@@ -304,12 +319,16 @@ describe("ImportDetail page", () => {
     );
     expect(screen.queryByTestId("analysis-results")).toBeNull();
     expect(screen.queryByTestId("analysis-error-inline")).toBeNull();
-    expect((screen.getByTestId("analyze-button") as HTMLButtonElement).disabled).toBe(false);
+    expect(
+      (screen.getByTestId("analyze-button") as HTMLButtonElement).disabled,
+    ).toBe(false);
   });
 
   it("does not dial the provider when unmounted mid-flight (#1739)", async () => {
     const conv = await setupWithKey();
-    mockAiComplete.mockResolvedValue(JSON.stringify({ topic: "T", summary: "S" }));
+    mockAiComplete.mockResolvedValue(
+      JSON.stringify({ topic: "T", summary: "S" }),
+    );
     const view = renderDetail(conv.id);
     const button = await waitFor(() => {
       const b = screen.getByTestId("analyze-button") as HTMLButtonElement;
@@ -344,7 +363,9 @@ describe("ImportDetail page", () => {
 
   it("shows a friendly inline error when the analysis throws", async () => {
     const conv = await setupWithKey();
-    mockAiComplete.mockResolvedValue(JSON.stringify({ topic: "T", summary: "S" }));
+    mockAiComplete.mockResolvedValue(
+      JSON.stringify({ topic: "T", summary: "S" }),
+    );
     // Force the persist step to throw so runAnalysis hits the
     // inline-error branch (provider parse failures collapse to a
     // fallback instead and are covered separately).
@@ -363,12 +384,14 @@ describe("ImportDetail page", () => {
     });
     // Locale-agnostic: a non-empty friendly message is present
     // (exact wording depends on the I18nProvider default locale).
-    expect((screen.getByTestId("analysis-error-inline").textContent ?? "").length).toBeGreaterThan(
-      0,
-    );
+    expect(
+      (screen.getByTestId("analysis-error-inline").textContent ?? "").length,
+    ).toBeGreaterThan(0);
     // Button re-enabled, loading panel gone.
     expect(screen.queryByTestId("analysis-loading")).toBeNull();
-    expect((screen.getByTestId("analyze-button") as HTMLButtonElement).disabled).toBe(false);
+    expect(
+      (screen.getByTestId("analyze-button") as HTMLButtonElement).disabled,
+    ).toBe(false);
     saveSpy.mockRestore();
   });
 });
@@ -387,7 +410,10 @@ function LocationProbe() {
 async function seedAnalysedConvWithProject() {
   const user = await dexieStorage.users.create({ name: "A", language: "en" });
   localStorage.setItem("adaptive-learner.user_id", user.id);
-  await dexieStorage.settings.setApiKey(user.id, { provider: "anthropic", key: "k" });
+  await dexieStorage.settings.setApiKey(user.id, {
+    provider: "anthropic",
+    key: "k",
+  });
   const project = await dexieStorage.users.projects.create(user.id, {
     topic: "T",
     goal: "G",
@@ -412,7 +438,9 @@ async function seedAnalysedConvWithProject() {
       weaknesses: ["Lacks detail"],
       recommended_method: "inductive",
       recommended_focus: "Practice more.",
-      suggested_curriculum: [{ title: "Lesson 1", description: "Intro", priority: 1 }],
+      suggested_curriculum: [
+        { title: "Lesson 1", description: "Intro", priority: 1 },
+      ],
     },
   });
   return { userId: user.id, projectId: project.id, conv };
@@ -494,7 +522,9 @@ describe("ImportDetail: curriculum navigation (#3659)", () => {
     const createSpy = vi.spyOn(dexieStorage.curricula, "create");
 
     renderDetailWithProgressRoute(conv.id);
-    await userEvent.click(await screen.findByTestId("create-curriculum-button"));
+    await userEvent.click(
+      await screen.findByTestId("create-curriculum-button"),
+    );
 
     await waitFor(() => expect(createSpy).toHaveBeenCalledTimes(1));
     const created = await createSpy.mock.results[0].value;

@@ -18,20 +18,20 @@
  * <LessonEditLink source={source} setId={setId} filename={filename} />
  */
 
-import {Pencil} from "lucide-react";
-import {Link} from "react-router";
+import { Pencil } from "lucide-react";
+import { Link } from "react-router";
 
-import {Button} from "@/components/ui/button";
-import {isOwnEditableSet} from "../../../lib/lesson/own-set";
-import {useI18n} from "../../../hooks/ui/useI18n";
+import { Button } from "@/components/ui/button";
+import { isOwnEditableSet } from "../../../lib/lesson/own-set";
+import { useI18n } from "../../../hooks/ui/useI18n";
 
 export interface LessonEditLinkProps {
-    /** Content source of the running lesson's set. */
-    source: string;
-    /** Set id of the running lesson. */
-    setId: string;
-    /** Lesson filename inside the set (e.g. ``01.json``). */
-    filename: string;
+  /** Content source of the running lesson's set. */
+  source: string;
+  /** Set id of the running lesson. */
+  setId: string;
+  /** Lesson filename inside the set (e.g. ``01.json``). */
+  filename: string;
 }
 
 /**
@@ -41,23 +41,23 @@ export interface LessonEditLinkProps {
  * @param props - See {@link LessonEditLinkProps}.
  */
 export default function LessonEditLink({
-    source,
-    setId,
-    filename,
+  source,
+  setId,
+  filename,
 }: LessonEditLinkProps) {
-    const {t} = useI18n();
-    if (!isOwnEditableSet(source, setId)) return null;
+  const { t } = useI18n();
+  if (!isOwnEditableSet(source, setId)) return null;
 
-    const href =
-        `/create-lesson/edit/${encodeURIComponent(source)}/` +
-        `${encodeURIComponent(setId)}?lesson=${encodeURIComponent(filename)}`;
+  const href =
+    `/create-lesson/edit/${encodeURIComponent(source)}/` +
+    `${encodeURIComponent(setId)}?lesson=${encodeURIComponent(filename)}`;
 
-    return (
-        <Button asChild variant="outline" size="sm" className="justify-start">
-            <Link to={href} data-testid="lesson-edit-in-editor">
-                <Pencil aria-hidden="true" />
-                {t("lesson.options.edit_in_editor", "Edit this lesson in the editor")}
-            </Link>
-        </Button>
-    );
+  return (
+    <Button asChild variant="outline" size="sm" className="justify-start">
+      <Link to={href} data-testid="lesson-edit-in-editor">
+        <Pencil aria-hidden="true" />
+        {t("lesson.options.edit_in_editor", "Edit this lesson in the editor")}
+      </Link>
+    </Button>
+  );
 }

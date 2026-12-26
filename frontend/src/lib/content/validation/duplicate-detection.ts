@@ -20,17 +20,19 @@ function baseLang(code: string): string {
 }
 
 function normaliseTitle(title: string): string {
-  return title
-    .toLowerCase()
-    // German transliteration so "Begr\u00fc\u00dfung" == "Begruessung".
-    .replace(/\u00e4/g, "ae")
-    .replace(/\u00f6/g, "oe")
-    .replace(/\u00fc/g, "ue")
-    .replace(/\u00df/g, "ss")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "") // strip remaining combining diacritics
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
+  return (
+    title
+      .toLowerCase()
+      // German transliteration so "Begr\u00fc\u00dfung" == "Begruessung".
+      .replace(/\u00e4/g, "ae")
+      .replace(/\u00f6/g, "oe")
+      .replace(/\u00fc/g, "ue")
+      .replace(/\u00df/g, "ss")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "") // strip remaining combining diacritics
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim()
+  );
 }
 
 /** Levenshtein edit distance, capped (returns >= cap+1 once it is
@@ -236,8 +238,7 @@ export function detectDuplicate(
     .map((candidate) => compareLessons(query, candidate))
     .sort(
       (a, b) =>
-        b.cardOverlap - a.cardOverlap ||
-        b.exerciseOverlap - a.exerciseOverlap,
+        b.cardOverlap - a.cardOverlap || b.exerciseOverlap - a.exerciseOverlap,
     );
   const best = comparisons[0] ?? null;
   let tier: DuplicateTier = "none";
@@ -276,9 +277,7 @@ export function extractSupplement(
 ): ContentLesson | null {
   const originalKeyById = cardKeyMap(original);
   const originalSigs = new Set(
-    exerciseSteps(original).map((ex) =>
-      exerciseSignature(ex, originalKeyById),
-    ),
+    exerciseSteps(original).map((ex) => exerciseSignature(ex, originalKeyById)),
   );
   const queryKeyById = cardKeyMap(query);
   const newExerciseSteps: ContentLessonStep[] = query.steps.filter(

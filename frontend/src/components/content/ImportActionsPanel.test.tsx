@@ -14,7 +14,13 @@
  */
 
 import "@testing-library/jest-dom/vitest";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -113,9 +119,42 @@ function shareableLesson() {
           distractors: ["Salut", "Merci"],
         },
       },
-      { id: "t1", type: "exercise", exercise: { id: "t1", type: "word_tiles", prompt: "x", card_ids: ["c1"], tiles: ["Bon", "jour"], distractors: [] } },
-      { id: "t2", type: "exercise", exercise: { id: "t2", type: "word_tiles", prompt: "x", card_ids: ["c2"], tiles: ["Mer", "ci"], distractors: [] } },
-      { id: "t3", type: "exercise", exercise: { id: "t3", type: "word_tiles", prompt: "x", card_ids: ["c3"], tiles: ["Sa", "lut"], distractors: [] } },
+      {
+        id: "t1",
+        type: "exercise",
+        exercise: {
+          id: "t1",
+          type: "word_tiles",
+          prompt: "x",
+          card_ids: ["c1"],
+          tiles: ["Bon", "jour"],
+          distractors: [],
+        },
+      },
+      {
+        id: "t2",
+        type: "exercise",
+        exercise: {
+          id: "t2",
+          type: "word_tiles",
+          prompt: "x",
+          card_ids: ["c2"],
+          tiles: ["Mer", "ci"],
+          distractors: [],
+        },
+      },
+      {
+        id: "t3",
+        type: "exercise",
+        exercise: {
+          id: "t3",
+          type: "word_tiles",
+          prompt: "x",
+          card_ids: ["c3"],
+          tiles: ["Sa", "lut"],
+          distractors: [],
+        },
+      },
     ],
   };
 }
@@ -144,7 +183,9 @@ function renderPanel() {
   return render(
     <MemoryRouter>
       <ImportActionsPanel />
-    </MemoryRouter>, { wrapper: DexieFeatureWrapper });
+    </MemoryRouter>,
+    { wrapper: DexieFeatureWrapper },
+  );
 }
 
 beforeEach(() => {
@@ -230,13 +271,27 @@ describe("ImportActionsPanel — My Lessons", () => {
     listSetsMock.mockResolvedValue({ sets: [USER_ENTRY], sources: [] });
     renderPanel();
     await screen.findByTestId("import-actions-panel");
-    expect(await screen.findByTestId("my-lesson-analysis-conv-1")).toBeInTheDocument();
-    expect(screen.getByTestId("my-lesson-analysis-conv-1-play")).toBeInTheDocument();
-    expect(screen.getByTestId("my-lesson-analysis-conv-1-edit")).toBeInTheDocument();
-    expect(screen.getByTestId("my-lesson-analysis-conv-1-delete")).toBeInTheDocument();
-    expect(screen.getByTestId("my-lesson-analysis-conv-1-export")).toBeInTheDocument();
-    expect(screen.getByTestId("my-lesson-analysis-conv-1-export-set")).toBeInTheDocument();
-    expect(screen.getByTestId("my-lesson-analysis-conv-1-share")).toBeInTheDocument();
+    expect(
+      await screen.findByTestId("my-lesson-analysis-conv-1"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("my-lesson-analysis-conv-1-play"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("my-lesson-analysis-conv-1-edit"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("my-lesson-analysis-conv-1-delete"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("my-lesson-analysis-conv-1-export"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("my-lesson-analysis-conv-1-export-set"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("my-lesson-analysis-conv-1-share"),
+    ).toBeInTheDocument();
   });
 
   it("shows Edit for every own lesson, incl. non-analysis origins (#1740)", async () => {
@@ -246,7 +301,9 @@ describe("ImportActionsPanel — My Lessons", () => {
     });
     renderPanel();
     await screen.findByTestId("import-actions-panel");
-    expect(await screen.findByTestId("my-lesson-adaptive-x-play")).toBeInTheDocument();
+    expect(
+      await screen.findByTestId("my-lesson-adaptive-x-play"),
+    ).toBeInTheDocument();
     // #1740 — Edit is now offered for created / imported / adaptive
     // origins too (dispatched to the wizard), not analysis only.
     expect(screen.getByTestId("my-lesson-adaptive-x-edit")).toBeInTheDocument();
@@ -273,9 +330,9 @@ describe("ImportActionsPanel — My Lessons", () => {
     });
     renderPanel();
     await screen.findByTestId("import-actions-panel");
-    expect(await screen.findByTestId("my-lesson-forked-x-badge")).toHaveTextContent(
-      "Your edit",
-    );
+    expect(
+      await screen.findByTestId("my-lesson-forked-x-badge"),
+    ).toHaveTextContent("Your edit");
     expect(screen.getByTestId("my-lesson-forked-x-credit")).toHaveTextContent(
       "Based on Original Author",
     );
@@ -320,7 +377,10 @@ describe("ImportActionsPanel — My Lessons", () => {
       fireEvent.click(screen.getByTestId("my-lesson-delete-confirm"));
     });
     await waitFor(() =>
-      expect(deleteSetMock).toHaveBeenCalledWith("user-generated", "analysis-conv-1"),
+      expect(deleteSetMock).toHaveBeenCalledWith(
+        "user-generated",
+        "analysis-conv-1",
+      ),
     );
   });
 });
@@ -361,7 +421,9 @@ describe("ImportActionsPanel — community share", () => {
     fireEvent.click(screen.getByTestId("share-wizard-next"));
     await screen.findByTestId("share-wizard-unique");
     fireEvent.click(screen.getByTestId("share-wizard-next"));
-    expect(screen.getByTestId("share-wizard-quality-issues")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("share-wizard-quality-issues"),
+    ).toBeInTheDocument();
     fireEvent.click(screen.getByTestId("share-wizard-next"));
     fireEvent.click(screen.getByTestId("share-wizard-share"));
     expect(openSpy).toHaveBeenCalled();
@@ -382,7 +444,9 @@ describe("ImportActionsPanel — community share", () => {
       fireEvent.click(screen.getByTestId("my-lesson-analysis-conv-1-share"));
     });
     await screen.findByTestId("share-wizard-step-1");
-    expect(screen.getByTestId("share-wizard-placement")).toHaveTextContent("sets/de/es-a1");
+    expect(screen.getByTestId("share-wizard-placement")).toHaveTextContent(
+      "sets/de/es-a1",
+    );
     fireEvent.click(screen.getByTestId("share-wizard-next"));
     await screen.findByTestId("share-wizard-unique");
     fireEvent.click(screen.getByTestId("share-wizard-next"));
@@ -390,7 +454,9 @@ describe("ImportActionsPanel — community share", () => {
     fireEvent.click(screen.getByTestId("share-wizard-next"));
     fireEvent.click(screen.getByTestId("share-wizard-share"));
     const url = openSpy.mock.calls[0][0] as string;
-    expect(url).toMatch(/github\.com\/astrapi69\/adaptive-learner-content\/new\/main\?/);
+    expect(url).toMatch(
+      /github\.com\/astrapi69\/adaptive-learner-content\/new\/main\?/,
+    );
     vi.unstubAllGlobals();
   });
 
@@ -407,7 +473,9 @@ describe("ImportActionsPanel — community share", () => {
     getLessonMock.mockResolvedValue(shareableLesson());
     aiValidateMock.mockResolvedValue({
       overall: "review_needed",
-      translation_issues: [{ card_id: "c1", issue: "x", suggestion: "Guten Morgen" }],
+      translation_issues: [
+        { card_id: "c1", issue: "x", suggestion: "Guten Morgen" },
+      ],
       distractor_issues: [],
       grammar_issues: [],
       level_issues: [],
@@ -433,9 +501,9 @@ describe("ImportActionsPanel — community share", () => {
       "as with every AI request, anthropic receives, among other things, your IP address and your API key",
     );
     expect(note).not.toHaveTextContent(/no personal data/i);
-    expect(screen.getByTestId("content-ai-privacy-link").getAttribute("href")).toMatch(
-      /\/legal\/privacy\/$/,
-    );
+    expect(
+      screen.getByTestId("content-ai-privacy-link").getAttribute("href"),
+    ).toMatch(/\/legal\/privacy\/$/);
   });
 
   it("records a local contribution after sharing", async () => {
@@ -463,8 +531,18 @@ describe("ImportActionsPanel — community share", () => {
 
 // #1741 — combine several own sets' lessons into one set.
 describe("ImportActionsPanel — combine into a set (#1741)", () => {
-  const SET_A = { ...USER_ENTRY, id: "created-a", title: "Set A", domain: "imported" };
-  const SET_B = { ...USER_ENTRY, id: "created-b", title: "Set B", domain: "imported" };
+  const SET_A = {
+    ...USER_ENTRY,
+    id: "created-a",
+    title: "Set A",
+    domain: "imported",
+  };
+  const SET_B = {
+    ...USER_ENTRY,
+    id: "created-b",
+    title: "Set B",
+    domain: "imported",
+  };
 
   function primeTwoUserSets() {
     listSetsMock.mockResolvedValue({ sets: [SET_A, SET_B], sources: [] });
@@ -490,8 +568,12 @@ describe("ImportActionsPanel — combine into a set (#1741)", () => {
       screen.queryByTestId("my-lesson-created-a-select"),
     ).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId("my-lessons-combine-toggle"));
-    expect(screen.getByTestId("my-lesson-created-a-select")).toBeInTheDocument();
-    expect(screen.getByTestId("my-lesson-created-b-select")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("my-lesson-created-a-select"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("my-lesson-created-b-select"),
+    ).toBeInTheDocument();
   });
 
   it("combines the selected sets' lessons into a NEW set", async () => {

@@ -18,7 +18,11 @@
  * unverified text only (EXP-046 Teil 3.3) — never rendered as verified.
  */
 
-import type { ContentLesson, SetAttribution, SetDerivedFromItem } from "../../../../storage/types";
+import type {
+  ContentLesson,
+  SetAttribution,
+  SetDerivedFromItem,
+} from "../../../../storage/types";
 
 /** ``attribution.derived_from`` bound (schema/content-set.schema.json,
  *  engine#90 / schema 1.9: ``maxItems: 8``). */
@@ -51,7 +55,9 @@ export function stampVariationOf(lessons: ContentLesson[]): ContentLesson[] {
  *  description, the origin (first entry) always stays; when over the
  *  cap, the oldest MIDDLE entry is what drops (chain remains oldest
  *  first). A chain already within bounds is returned unchanged. */
-function boundDerivedFromChain(chain: SetDerivedFromItem[]): SetDerivedFromItem[] {
+function boundDerivedFromChain(
+  chain: SetDerivedFromItem[],
+): SetDerivedFromItem[] {
   if (chain.length <= MAX_DERIVED_FROM_ITEMS) return chain;
   const kept = chain.slice(chain.length - (MAX_DERIVED_FROM_ITEMS - 1));
   return [chain[0], ...kept];
@@ -77,7 +83,9 @@ export function buildForkAttribution(
     const derivedFrom = sourceAttribution.derived_from;
     return {
       author: sourceAttribution.author,
-      ...(derivedFrom ? { derived_from: boundDerivedFromChain(derivedFrom) } : {}),
+      ...(derivedFrom
+        ? { derived_from: boundDerivedFromChain(derivedFrom) }
+        : {}),
     };
   }
   const contributedBy = sourceLessons
@@ -109,8 +117,8 @@ export function forkCreditLine(
       attribution.author,
     );
   }
-  return t("content.fork.based_on_and_others", "Based on {author} and others").replace(
-    "{author}",
-    chain[0].author,
-  );
+  return t(
+    "content.fork.based_on_and_others",
+    "Based on {author} and others",
+  ).replace("{author}", chain[0].author);
 }

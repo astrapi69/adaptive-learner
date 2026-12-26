@@ -64,7 +64,10 @@ function entry(over: Partial<ContentSetEntry> = {}): ContentSetEntry {
 function setup(initial: ContentSetEntry[]) {
   let sets = initial;
   const setSets = vi.fn((updater: unknown) => {
-    sets = typeof updater === "function" ? (updater as (p: ContentSetEntry[]) => ContentSetEntry[])(sets) : (updater as ContentSetEntry[]);
+    sets =
+      typeof updater === "function"
+        ? (updater as (p: ContentSetEntry[]) => ContentSetEntry[])(sets)
+        : (updater as ContentSetEntry[]);
   });
   const hook = renderHook(() =>
     useContentSetActions({
@@ -284,7 +287,9 @@ describe("dismissal on delete/download (#1709)", () => {
 
   it("handleDownload clears a stale dismissal (re-download revives the set)", async () => {
     const target = entry({ id: "psych", source: "owner/repo" });
-    downloadSetMock.mockResolvedValue(entry({ id: "psych", cached_version: "1.0.0" }));
+    downloadSetMock.mockResolvedValue(
+      entry({ id: "psych", cached_version: "1.0.0" }),
+    );
     dismissSet("owner/repo", "psych");
     const { hook } = setup([target]);
     await act(async () => {

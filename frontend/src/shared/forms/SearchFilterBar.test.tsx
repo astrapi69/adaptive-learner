@@ -78,7 +78,10 @@ describe("SearchFilterBar", () => {
     // a11y: aria-expanded flips, aria-controls points at the panel.
     const btn = screen.getByTestId("sfbar-filter-btn");
     expect(btn).toHaveAttribute("aria-expanded", "true");
-    expect(btn).toHaveAttribute("aria-controls", screen.getByTestId("sfbar-filter-region").id);
+    expect(btn).toHaveAttribute(
+      "aria-controls",
+      screen.getByTestId("sfbar-filter-region").id,
+    );
     // Mutual exclusion: the search field is hidden while filtering.
     expect(screen.queryByTestId("my-search")).toBeNull();
   });

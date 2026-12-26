@@ -18,32 +18,29 @@
  * regardless of how they paint. Pin the CSS rule directly.
  */
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
-import {readLegacyCssSum} from "./legacy-css-sum";
+import { readLegacyCssSum } from "./legacy-css-sum";
 
-const CSS = readLegacyCssSum().replace(
-    /\/\*[\s\S]*?\*\//g,
-    "",
-);
+const CSS = readLegacyCssSum().replace(/\/\*[\s\S]*?\*\//g, "");
 
 describe(".content-set-action", () => {
-    const blocks = [...CSS.matchAll(/\.content-set-action\s*\{([^}]*)\}/g)];
+  const blocks = [...CSS.matchAll(/\.content-set-action\s*\{([^}]*)\}/g)];
 
-    it("rule exists exactly once at the top level", () => {
-        // The @media (max-width: 600px) variant inside a block is
-        // a separate match because its own outer braces aren't
-        // captured here — we only count the top-level rule.
-        expect(blocks.length).toBeGreaterThanOrEqual(1);
-    });
+  it("rule exists exactly once at the top level", () => {
+    // The @media (max-width: 600px) variant inside a block is
+    // a separate match because its own outer braces aren't
+    // captured here — we only count the top-level rule.
+    expect(blocks.length).toBeGreaterThanOrEqual(1);
+  });
 
-    it("declares flex-wrap: wrap so 5-6 action buttons can wrap", () => {
-        const body = blocks[0]![1];
-        expect(body).toMatch(/flex-wrap:\s*wrap/);
-    });
+  it("declares flex-wrap: wrap so 5-6 action buttons can wrap", () => {
+    const body = blocks[0]![1];
+    expect(body).toMatch(/flex-wrap:\s*wrap/);
+  });
 
-    it("declares a gap so wrapped buttons stay visually separated", () => {
-        const body = blocks[0]![1];
-        expect(body).toMatch(/gap:\s*[^;]+;/);
-    });
+  it("declares a gap so wrapped buttons stay visually separated", () => {
+    const body = blocks[0]![1];
+    expect(body).toMatch(/gap:\s*[^;]+;/);
+  });
 });

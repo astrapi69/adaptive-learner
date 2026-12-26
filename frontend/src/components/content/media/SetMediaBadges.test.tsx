@@ -32,8 +32,12 @@ describe("SetMediaBadges", () => {
         onOpen={() => {}}
       />,
     );
-    expect(screen.getByTestId("content-set-s1-media-youtube")).toBeInTheDocument();
-    expect(screen.getByTestId("content-set-s1-media-article")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("content-set-s1-media-youtube"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("content-set-s1-media-article"),
+    ).toBeInTheDocument();
     // No podcast badge when no podcast media.
     expect(screen.queryByTestId("content-set-s1-media-podcast")).toBeNull();
   });
@@ -41,7 +45,11 @@ describe("SetMediaBadges", () => {
   it("calls onOpen when a badge is clicked", () => {
     const onOpen = vi.fn();
     render(
-      <SetMediaBadges resources={[res("youtube")]} setId="s1" onOpen={onOpen} />,
+      <SetMediaBadges
+        resources={[res("youtube")]}
+        setId="s1"
+        onOpen={onOpen}
+      />,
     );
     fireEvent.click(screen.getByTestId("content-set-s1-media-youtube"));
     expect(onOpen).toHaveBeenCalledTimes(1);

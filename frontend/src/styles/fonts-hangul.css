@@ -19,11 +19,12 @@
  */
 
 :root {
-    --font-hangul: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic",
-        system-ui, sans-serif;
+  --font-hangul:
+    "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui,
+    sans-serif;
 }
 
 body:lang(ko),
 [lang="ko"] {
-    font-family: var(--font-hangul);
+  font-family: var(--font-hangul);
 }

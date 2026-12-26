@@ -10,17 +10,17 @@
  * the page works in API mode AND Dexie-mode (GitHub Pages).
  */
 
-import {useMemo, useState} from "react";
-import {useParams} from "react-router";
+import { useMemo, useState } from "react";
+import { useParams } from "react-router";
 
-import {LessonRunner, LESSON_POLICY} from "../../components/lesson/runner";
-import {useLessonRun} from "../../hooks/lesson/useLessonRun";
-import {maybeReverseLesson} from "../../lib/reverse/reverse-lesson";
-import {configForMode} from "../../lib/learning/lessonModeConfig";
-import type {LessonMode} from "../../lib/learning/lessonModePref";
-import {readDefaultLessonMode} from "../../lib/learning/lessonModePref";
+import { LessonRunner, LESSON_POLICY } from "../../components/lesson/runner";
+import { useLessonRun } from "../../hooks/lesson/useLessonRun";
+import { maybeReverseLesson } from "../../lib/reverse/reverse-lesson";
+import { configForMode } from "../../lib/learning/lessonModeConfig";
+import type { LessonMode } from "../../lib/learning/lessonModePref";
+import { readDefaultLessonMode } from "../../lib/learning/lessonModePref";
 
-import {TestModeProvider} from "../../hooks/lesson/modes/useTestMode";
+import { TestModeProvider } from "../../hooks/lesson/modes/useTestMode";
 import LessonTtsMiniPlayerSlot from "../../components/lesson/tts/LessonTtsMiniPlayerSlot";
 import LessonStatusView, {
   resolveLessonStatusKind,
@@ -48,25 +48,37 @@ export default function LessonPage() {
   const setId = params.setId ?? "";
   const filename = params.filename ?? "";
 
-  const [lessonMode, setLessonMode] = useState<LessonMode>(() => readDefaultLessonMode());
-  const run = useLessonRun({source, setId, filename, lessonMode});
-  const {lessonResult, flowControl, sourceResult, autoRead} = run;
+  const [lessonMode, setLessonMode] = useState<LessonMode>(() =>
+    readDefaultLessonMode(),
+  );
+  const run = useLessonRun({ source, setId, filename, lessonMode });
+  const { lessonResult, flowControl, sourceResult, autoRead } = run;
 
   const statusKind = resolveLessonStatusKind(
-    source, setId, filename, lessonResult.status, lessonResult.lesson,
+    source,
+    setId,
+    filename,
+    lessonResult.status,
+    lessonResult.lesson,
   );
-  if (statusKind) return <LessonStatusView kind={statusKind} error={lessonResult.error} />;
+  if (statusKind)
+    return <LessonStatusView kind={statusKind} error={lessonResult.error} />;
   if (lessonResult.lesson === null) return null;
 
   const played = maybeReverseLesson(
-    lessonResult.lesson, configForMode(lessonMode).cardDirection,
+    lessonResult.lesson,
+    configForMode(lessonMode).cardDirection,
   ) as NonNullable<typeof lessonResult.lesson>;
   const step = sourceResult.step;
 
   return (
     <TestModeProvider>
-      <LessonDialogs flowControl={flowControl} tension={run.tension}
-        lessonTitle={lessonResult.lesson.title} setId={setId} />
+      <LessonDialogs
+        flowControl={flowControl}
+        tension={run.tension}
+        lessonTitle={lessonResult.lesson.title}
+        setId={setId}
+      />
       <LessonRunner
         source={sourceResult}
         policy={LESSON_POLICY}

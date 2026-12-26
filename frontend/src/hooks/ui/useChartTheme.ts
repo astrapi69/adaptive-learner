@@ -1,6 +1,6 @@
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
-import {readChartTheme, type ChartTheme} from "../../lib/theme/chartTheme";
+import { readChartTheme, type ChartTheme } from "../../lib/theme/chartTheme";
 
 /**
  * Phase 58F — resolved chart colors that track the active theme.
@@ -10,16 +10,16 @@ import {readChartTheme, type ChartTheme} from "../../lib/theme/chartTheme";
  * Settings), so Recharts recolors instantly without a reload.
  */
 export function useChartTheme(): ChartTheme {
-    const [theme, setTheme] = useState<ChartTheme>(readChartTheme);
+  const [theme, setTheme] = useState<ChartTheme>(readChartTheme);
 
-    useEffect(() => {
-        const observer = new MutationObserver(() => setTheme(readChartTheme()));
-        observer.observe(document.documentElement, {
-            attributes: true,
-            attributeFilter: ["data-theme"],
-        });
-        return () => observer.disconnect();
-    }, []);
+  useEffect(() => {
+    const observer = new MutationObserver(() => setTheme(readChartTheme()));
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+    return () => observer.disconnect();
+  }, []);
 
-    return theme;
+  return theme;
 }

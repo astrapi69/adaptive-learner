@@ -17,8 +17,8 @@ type Translate = (key: string, fallback?: string) => string;
  * <button disabled title={noVoiceReason(t, "pt")} />
  */
 export function noVoiceReason(t: Translate, lang: string): string {
-    return t("lesson.tts.no_voice", "No voice available for {language}").replace(
-        "{language}",
-        lang,
-    );
+  return t("lesson.tts.no_voice", "No voice available for {language}").replace(
+    "{language}",
+    lang,
+  );
 }

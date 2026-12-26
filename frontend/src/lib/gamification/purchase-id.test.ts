@@ -13,7 +13,11 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { PURCHASE_ID_NAMESPACE, XP_PURCHASE_KINDS, purchaseId } from "./purchase-id";
+import {
+  PURCHASE_ID_NAMESPACE,
+  XP_PURCHASE_KINDS,
+  purchaseId,
+} from "./purchase-id";
 
 const PURCHASES_PY = join(
   process.cwd(),
@@ -43,16 +47,24 @@ describe("purchaseId (#3445)", () => {
 
   it("is a version 5, RFC 4122 variant uuid", async () => {
     const id = await purchaseId("user-1", "arcade_game", "snake");
-    expect(id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    expect(id).toMatch(
+      /^[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
+    );
   });
 
   it("uses the namespace and the item kinds the backend declares", () => {
     const source = readFileSync(PURCHASES_PY, "utf-8");
-    const namespace = /PURCHASE_ID_NAMESPACE = uuid\.UUID\("([0-9a-f-]+)"\)/.exec(source);
+    const namespace =
+      /PURCHASE_ID_NAMESPACE = uuid\.UUID\("([0-9a-f-]+)"\)/.exec(source);
     expect(namespace?.[1]).toBe(PURCHASE_ID_NAMESPACE);
     const kinds = /ITEM_KINDS = frozenset\(\{([^}]*)\}\)/.exec(source);
-    const backendKinds = [...(kinds?.[1] ?? "").matchAll(/"([a-z_]+)"/g)].map((m) => m[1]);
-    expect(backendKinds.length, "no kinds parsed from purchases.py").toBeGreaterThan(0);
+    const backendKinds = [...(kinds?.[1] ?? "").matchAll(/"([a-z_]+)"/g)].map(
+      (m) => m[1],
+    );
+    expect(
+      backendKinds.length,
+      "no kinds parsed from purchases.py",
+    ).toBeGreaterThan(0);
     expect([...backendKinds].sort()).toEqual([...XP_PURCHASE_KINDS].sort());
   });
 });

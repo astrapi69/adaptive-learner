@@ -22,45 +22,42 @@
  *  - Missing / malformed metadata → fallback (never guess).
  */
 
-import type {ContentSetEntry} from "../../../storage/types";
-import {baseLanguage, domainOf} from "../language/language-utils";
+import type { ContentSetEntry } from "../../../storage/types";
+import { baseLanguage, domainOf } from "../language/language-utils";
 
 /** Why a user-generated set could not be placed in the tree. */
 export type PlacementFallbackReason =
-    | "incomplete_metadata"
-    | "same_language"
-    | "no_matching_node"
-    | "ambiguous";
+  "incomplete_metadata" | "same_language" | "no_matching_node" | "ambiguous";
 
 /** Result of {@link resolveTreePlacement}. */
 export type TreePlacement =
-    | {matched: true; set: ContentSetEntry}
-    | {matched: false; reason: PlacementFallbackReason};
+  | { matched: true; set: ContentSetEntry }
+  | { matched: false; reason: PlacementFallbackReason };
 
 /** The user-generated set metadata needed to place it. */
 export interface UserSetPlacementInput {
-    source_language: string;
-    target_language: string;
-    level: string;
-    domain: string;
-    title: string;
-    /**
-     * A representative ``variation_of`` from the set's lessons (the
-     * original lesson/set id). Used ONLY to break ambiguity between
-     * several candidate published sets (E1) — a fork (AUTH-06) carries
-     * it pointing at the original it was derived from.
-     */
-    variationOf?: string | null;
+  source_language: string;
+  target_language: string;
+  level: string;
+  domain: string;
+  title: string;
+  /**
+   * A representative ``variation_of`` from the set's lessons (the
+   * original lesson/set id). Used ONLY to break ambiguity between
+   * several candidate published sets (E1) — a fork (AUTH-06) carries
+   * it pointing at the original it was derived from.
+   */
+  variationOf?: string | null;
 }
 
 /** Normalised level marker for matching ("A1" / " a1 " -> "a1"). */
 function normLevel(level: string): string {
-    return (level || "").trim().toLowerCase();
+  return (level || "").trim().toLowerCase();
 }
 
 /** Normalised title for the knowledge-domain exact-title match. */
 function normTitle(title: string): string {
-    return (title || "").trim().toLowerCase();
+  return (title || "").trim().toLowerCase();
 }
 
 /**
@@ -69,11 +66,11 @@ function normTitle(title: string): string {
  * ``"<setId>/..."``) — the convention forks inherit.
  */
 function variationPointsAt(variationOf: string, set: ContentSetEntry): boolean {
-    return (
-        variationOf === set.id ||
-        variationOf.startsWith(`${set.id}-`) ||
-        variationOf.startsWith(`${set.id}/`)
-    );
+  return (
+    variationOf === set.id ||
+    variationOf.startsWith(`${set.id}-`) ||
+    variationOf.startsWith(`${set.id}/`)
+  );
 }
 
 /**
@@ -96,63 +93,62 @@ function variationPointsAt(variationOf: string, set: ContentSetEntry): boolean {
  * else keepInMyLessons(placement.reason);
  */
 export function resolveTreePlacement(
-    userSet: UserSetPlacementInput,
-    publishedSets: ContentSetEntry[],
+  userSet: UserSetPlacementInput,
+  publishedSets: ContentSetEntry[],
 ): TreePlacement {
-    const domain = (userSet.domain || "language").trim().toLowerCase();
+  const domain = (userSet.domain || "language").trim().toLowerCase();
 
-    if (domain === "language") {
-        const source = baseLanguage(userSet.source_language);
-        const target = baseLanguage(userSet.target_language);
-        const level = normLevel(userSet.level);
-        if (!source || !target || !level) {
-            return {matched: false, reason: "incomplete_metadata"};
-        }
-        // A "language" set that teaches its own language is malformed
-        // (the real domain would be knowledge); never guess a node.
-        if (source === target) {
-            return {matched: false, reason: "same_language"};
-        }
-        const candidates = publishedSets.filter(
-            (s) =>
-                domainOf(s) === "language" &&
-                baseLanguage(s.source_language) === source &&
-                baseLanguage(s.target_language) === target &&
-                normLevel(s.level) === level,
-        );
-        return pickCandidate(candidates, userSet.variationOf);
+  if (domain === "language") {
+    const source = baseLanguage(userSet.source_language);
+    const target = baseLanguage(userSet.target_language);
+    const level = normLevel(userSet.level);
+    if (!source || !target || !level) {
+      return { matched: false, reason: "incomplete_metadata" };
     }
-
-    // Knowledge domain: domain match + exact title (E3).
-    if (!domain || !normTitle(userSet.title)) {
-        return {matched: false, reason: "incomplete_metadata"};
+    // A "language" set that teaches its own language is malformed
+    // (the real domain would be knowledge); never guess a node.
+    if (source === target) {
+      return { matched: false, reason: "same_language" };
     }
     const candidates = publishedSets.filter(
-        (s) =>
-            domainOf(s) === domain &&
-            normTitle(s.title) === normTitle(userSet.title),
+      (s) =>
+        domainOf(s) === "language" &&
+        baseLanguage(s.source_language) === source &&
+        baseLanguage(s.target_language) === target &&
+        normLevel(s.level) === level,
     );
     return pickCandidate(candidates, userSet.variationOf);
+  }
+
+  // Knowledge domain: domain match + exact title (E3).
+  if (!domain || !normTitle(userSet.title)) {
+    return { matched: false, reason: "incomplete_metadata" };
+  }
+  const candidates = publishedSets.filter(
+    (s) =>
+      domainOf(s) === domain && normTitle(s.title) === normTitle(userSet.title),
+  );
+  return pickCandidate(candidates, userSet.variationOf);
 }
 
 /** Reduce a candidate list to a single placement, applying the E1
  *  ambiguity policy. */
 function pickCandidate(
-    candidates: ContentSetEntry[],
-    variationOf: string | null | undefined,
+  candidates: ContentSetEntry[],
+  variationOf: string | null | undefined,
 ): TreePlacement {
-    if (candidates.length === 0) {
-        return {matched: false, reason: "no_matching_node"};
+  if (candidates.length === 0) {
+    return { matched: false, reason: "no_matching_node" };
+  }
+  if (candidates.length === 1) {
+    return { matched: true, set: candidates[0] };
+  }
+  // Ambiguous: a variation_of tie-breaker must single out exactly one.
+  if (variationOf) {
+    const pinned = candidates.filter((s) => variationPointsAt(variationOf, s));
+    if (pinned.length === 1) {
+      return { matched: true, set: pinned[0] };
     }
-    if (candidates.length === 1) {
-        return {matched: true, set: candidates[0]};
-    }
-    // Ambiguous: a variation_of tie-breaker must single out exactly one.
-    if (variationOf) {
-        const pinned = candidates.filter((s) => variationPointsAt(variationOf, s));
-        if (pinned.length === 1) {
-            return {matched: true, set: pinned[0]};
-        }
-    }
-    return {matched: false, reason: "ambiguous"};
+  }
+  return { matched: false, reason: "ambiguous" };
 }

@@ -1,7 +1,7 @@
 /** Tests for the sticky measurement-bar toggle button (#2799). */
 
-import {act, fireEvent, render, screen} from "@testing-library/react";
-import {afterEach, beforeEach, describe, expect, it} from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import {
   setViewportDiagnosticEnabled,
@@ -58,7 +58,7 @@ describe("VvPanelToggleFab", () => {
   it("sits at the configured corner (default bottom-left)", () => {
     setViewportDiagnosticEnabled(true);
     setVvFabEnabled(true);
-    const {unmount} = render(<VvPanelToggleFab />);
+    const { unmount } = render(<VvPanelToggleFab />);
     expect(screen.getByTestId("vv-panel-fab")).toHaveAttribute(
       "data-position",
       "bottom-left",

@@ -16,21 +16,21 @@
  * "AI+Content" / "Content".
  */
 
-import {useApiKeyStatus} from "./useApiKeyStatus";
+import { useApiKeyStatus } from "./useApiKeyStatus";
 
 export type AppMode = "content-only" | "ai-augmented";
 
 export interface AppModeState {
-    /** Resolved once the underlying API-key status has loaded. */
-    ready: boolean;
-    /** The active mode at this moment. */
-    mode: AppMode;
+  /** Resolved once the underlying API-key status has loaded. */
+  ready: boolean;
+  /** The active mode at this moment. */
+  mode: AppMode;
 }
 
 export function useAppMode(): AppModeState {
-    const {ready, hasKey} = useApiKeyStatus();
-    return {
-        ready,
-        mode: hasKey ? "ai-augmented" : "content-only",
-    };
+  const { ready, hasKey } = useApiKeyStatus();
+  return {
+    ready,
+    mode: hasKey ? "ai-augmented" : "content-only",
+  };
 }

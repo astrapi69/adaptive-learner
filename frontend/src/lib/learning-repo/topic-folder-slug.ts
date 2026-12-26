@@ -24,24 +24,24 @@
  * collapsed to underscores (empty slug defaults to "topic").
  */
 export function topicFolderName(order: number, title: string): string {
-    // Replace each char: alphanumeric stays (lowercased),
-    // everything else becomes ``_``. Matches Python's
-    // ``c.lower() if c.isalnum() else "_"``. Note: Python's
-    // ``isalnum`` is Unicode-aware (returns True for letters
-    // in any script); JavaScript's default char-class isn't.
-    // The slug helper here matches Python by using the same
-    // Unicode property tests via the ``u`` regex flag on
-    // ``\p{L}\p{N}``.
-    const chars = Array.from(title).map((c) =>
-        /\p{L}|\p{N}/u.test(c) ? c.toLowerCase() : "_",
-    );
-    let slug = chars.join("").replace(/^_+|_+$/g, "");
-    while (slug.includes("__")) {
-        slug = slug.replaceAll("__", "_");
-    }
-    if (slug === "") {
-        slug = "topic";
-    }
-    const padded = order.toString().padStart(2, "0");
-    return `${padded}_${slug}`;
+  // Replace each char: alphanumeric stays (lowercased),
+  // everything else becomes ``_``. Matches Python's
+  // ``c.lower() if c.isalnum() else "_"``. Note: Python's
+  // ``isalnum`` is Unicode-aware (returns True for letters
+  // in any script); JavaScript's default char-class isn't.
+  // The slug helper here matches Python by using the same
+  // Unicode property tests via the ``u`` regex flag on
+  // ``\p{L}\p{N}``.
+  const chars = Array.from(title).map((c) =>
+    /\p{L}|\p{N}/u.test(c) ? c.toLowerCase() : "_",
+  );
+  let slug = chars.join("").replace(/^_+|_+$/g, "");
+  while (slug.includes("__")) {
+    slug = slug.replaceAll("__", "_");
+  }
+  if (slug === "") {
+    slug = "topic";
+  }
+  const padded = order.toString().padStart(2, "0");
+  return `${padded}_${slug}`;
 }

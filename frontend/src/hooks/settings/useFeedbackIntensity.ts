@@ -12,57 +12,57 @@
  * the Settings control takes effect without a reload.
  */
 
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
 import {
-    effectiveIntensity,
-    FEEDBACK_PREF_CHANGE_EVENT,
-    type FeedbackIntensity,
+  effectiveIntensity,
+  FEEDBACK_PREF_CHANGE_EVENT,
+  type FeedbackIntensity,
 } from "../../lib/feedback/feedbackPref";
-import {PLAYFUL_MODE_CHANGE_EVENT} from "../../lib/learning/playful/playfulModePref";
+import { PLAYFUL_MODE_CHANGE_EVENT } from "../../lib/learning/playful/playfulModePref";
 
 export function useFeedbackIntensity(): FeedbackIntensity {
-    const [intensity, setIntensity] = useState<FeedbackIntensity>(() =>
-        effectiveIntensity(),
-    );
+  const [intensity, setIntensity] = useState<FeedbackIntensity>(() =>
+    effectiveIntensity(),
+  );
 
-    useEffect(() => {
-        const refresh = () => setIntensity(effectiveIntensity());
+  useEffect(() => {
+    const refresh = () => setIntensity(effectiveIntensity());
 
-        window.addEventListener(FEEDBACK_PREF_CHANGE_EVENT, refresh);
-        // Playful mode (#2844) raises the effective intensity, so its
-        // pref changes must refresh celebration components too.
-        window.addEventListener(PLAYFUL_MODE_CHANGE_EVENT, refresh);
-        window.addEventListener("storage", refresh);
+    window.addEventListener(FEEDBACK_PREF_CHANGE_EVENT, refresh);
+    // Playful mode (#2844) raises the effective intensity, so its
+    // pref changes must refresh celebration components too.
+    window.addEventListener(PLAYFUL_MODE_CHANGE_EVENT, refresh);
+    window.addEventListener("storage", refresh);
 
-        let media: MediaQueryList | null = null;
-        if (typeof window.matchMedia === "function") {
-            media = window.matchMedia("(prefers-reduced-motion: reduce)");
-            // Safari < 14 only supports addListener.
-            if (typeof media.addEventListener === "function") {
-                media.addEventListener("change", refresh);
-            } else if (typeof media.addListener === "function") {
-                media.addListener(refresh);
-            }
+    let media: MediaQueryList | null = null;
+    if (typeof window.matchMedia === "function") {
+      media = window.matchMedia("(prefers-reduced-motion: reduce)");
+      // Safari < 14 only supports addListener.
+      if (typeof media.addEventListener === "function") {
+        media.addEventListener("change", refresh);
+      } else if (typeof media.addListener === "function") {
+        media.addListener(refresh);
+      }
+    }
+
+    // Pick up any change that happened between the initial
+    // useState and the effect mount.
+    refresh();
+
+    return () => {
+      window.removeEventListener(FEEDBACK_PREF_CHANGE_EVENT, refresh);
+      window.removeEventListener(PLAYFUL_MODE_CHANGE_EVENT, refresh);
+      window.removeEventListener("storage", refresh);
+      if (media) {
+        if (typeof media.removeEventListener === "function") {
+          media.removeEventListener("change", refresh);
+        } else if (typeof media.removeListener === "function") {
+          media.removeListener(refresh);
         }
+      }
+    };
+  }, []);
 
-        // Pick up any change that happened between the initial
-        // useState and the effect mount.
-        refresh();
-
-        return () => {
-            window.removeEventListener(FEEDBACK_PREF_CHANGE_EVENT, refresh);
-            window.removeEventListener(PLAYFUL_MODE_CHANGE_EVENT, refresh);
-            window.removeEventListener("storage", refresh);
-            if (media) {
-                if (typeof media.removeEventListener === "function") {
-                    media.removeEventListener("change", refresh);
-                } else if (typeof media.removeListener === "function") {
-                    media.removeListener(refresh);
-                }
-            }
-        };
-    }, []);
-
-    return intensity;
+  return intensity;
 }

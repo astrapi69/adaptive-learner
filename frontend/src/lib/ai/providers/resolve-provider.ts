@@ -26,7 +26,10 @@ async function readApiKeyFor(
   provider: AIProvider,
 ): Promise<string | null> {
   try {
-    const row = await getDb().userSettings.where("user_id").equals(userId).first();
+    const row = await getDb()
+      .userSettings.where("user_id")
+      .equals(userId)
+      .first();
     if (!row) return null;
     if (provider === "anthropic") return row.api_key_anthropic ?? null;
     if (provider === "openai") return row.api_key_openai ?? null;

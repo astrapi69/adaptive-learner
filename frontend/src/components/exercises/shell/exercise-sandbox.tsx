@@ -19,20 +19,20 @@
  * ```
  */
 
-import {createContext, useContext, type ReactNode} from "react";
+import { createContext, useContext, type ReactNode } from "react";
 
 const ExerciseSandboxContext = createContext(false);
 
 /** Marks everything below it as a sandbox: answers and hints record nothing. */
-export function ExerciseSandboxProvider({children}: {children: ReactNode}) {
-    return (
-        <ExerciseSandboxContext.Provider value={true}>
-            {children}
-        </ExerciseSandboxContext.Provider>
-    );
+export function ExerciseSandboxProvider({ children }: { children: ReactNode }) {
+  return (
+    <ExerciseSandboxContext.Provider value={true}>
+      {children}
+    </ExerciseSandboxContext.Provider>
+  );
 }
 
 /** True inside an {@link ExerciseSandboxProvider}, false everywhere else. */
 export function useExerciseSandbox(): boolean {
-    return useContext(ExerciseSandboxContext);
+  return useContext(ExerciseSandboxContext);
 }

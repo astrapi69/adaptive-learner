@@ -8,7 +8,7 @@
 
 import DailyMissionsCard from "../../components/gamification/DailyMissionsCard";
 import DashboardBadgeWidget from "../../components/badges/DashboardBadgeWidget";
-import {DashboardCard, DashboardCardTitle} from "@/shared/layout";
+import { DashboardCard, DashboardCardTitle } from "@/shared/layout";
 import { useI18n } from "../../hooks/ui/useI18n";
 import type { BadgeWithProgress } from "../../storage/types";
 
@@ -34,7 +34,9 @@ export default function DashboardMissionsTab({
       )}
 
       <DashboardCard wide>
-        <DashboardCardTitle>{t("gamification.card_badges", "Badges")}</DashboardCardTitle>
+        <DashboardCardTitle>
+          {t("gamification.card_badges", "Badges")}
+        </DashboardCardTitle>
         <DashboardBadgeWidget badges={badges} />
       </DashboardCard>
     </section>

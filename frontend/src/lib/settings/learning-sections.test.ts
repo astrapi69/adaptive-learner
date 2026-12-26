@@ -10,8 +10,16 @@ import {
 
 describe("learning-sections (#2961)", () => {
   it("lists the five clusters in the #1459 tab order", () => {
-    expect(LEARNING_SECTION_IDS).toEqual(["basics", "lessons", "voice", "review", "motivation"]);
-    expect(LEARNING_SECTIONS.map((section) => section.id)).toEqual([...LEARNING_SECTION_IDS]);
+    expect(LEARNING_SECTION_IDS).toEqual([
+      "basics",
+      "lessons",
+      "voice",
+      "review",
+      "motivation",
+    ]);
+    expect(LEARNING_SECTIONS.map((section) => section.id)).toEqual([
+      ...LEARNING_SECTION_IDS,
+    ]);
   });
 
   it("pairs every section with the cluster i18n key and an English fallback", () => {

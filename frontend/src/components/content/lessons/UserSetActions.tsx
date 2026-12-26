@@ -10,7 +10,15 @@
  */
 
 import { useState } from "react";
-import { Download, FolderOpen, Pencil, Play, Send, Share2, Trash2 } from "lucide-react";
+import {
+  Download,
+  FolderOpen,
+  Pencil,
+  Play,
+  Send,
+  Share2,
+  Trash2,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
@@ -64,7 +72,11 @@ export default function UserSetActions({
   );
   return (
     <div className="content-set-action w-full">
-      <Button type="button" onClick={() => onPlay(entry)} data-testid={`${testIdPrefix}-play`}>
+      <Button
+        type="button"
+        onClick={() => onPlay(entry)}
+        data-testid={`${testIdPrefix}-play`}
+      >
         <Play size={14} aria-hidden="true" />
         {t("content.my_lessons.play", "Play")}
       </Button>

@@ -7,7 +7,10 @@ vi.mock("../../../storage", () => ({
   getStorage: () => ({
     pluginSettings: {
       get: async (plugin: string) => ({ settings: settingsBag[plugin] ?? {} }),
-      update: async (plugin: string, body: { settings: Record<string, unknown> }) => {
+      update: async (
+        plugin: string,
+        body: { settings: Record<string, unknown> },
+      ) => {
         settingsBag[plugin] = body.settings;
       },
     },
@@ -30,7 +33,11 @@ function rawFileResponse(file: unknown): Response {
 }
 
 function notFound(): Response {
-  return { status: 404, ok: false, json: async () => ({}) } as unknown as Response;
+  return {
+    status: 404,
+    ok: false,
+    json: async () => ({}),
+  } as unknown as Response;
 }
 
 beforeEach(() => {
@@ -81,7 +88,13 @@ describe("fetchInviteCode", () => {
           created: "",
         }),
     );
-    await fetchInviteCode("a/b", "main", "AB12", "", fetchImpl as unknown as typeof fetch);
+    await fetchInviteCode(
+      "a/b",
+      "main",
+      "AB12",
+      "",
+      fetchImpl as unknown as typeof fetch,
+    );
     const [url, init] = fetchImpl.mock.calls[0];
     expect(String(url)).toBe(
       "https://raw.githubusercontent.com/a/b/main/codes/AB12.json",
@@ -92,9 +105,22 @@ describe("fetchInviteCode", () => {
   it("sends a bearer token through the authenticated contents API", async () => {
     const fetchImpl = vi.fn(
       async (_url: string | URL | Request, _init?: RequestInit) =>
-        rawFileResponse({ code: "AB12", repo: "a/b", max_uses: 0, expires: null, note: "", created: "" }),
+        rawFileResponse({
+          code: "AB12",
+          repo: "a/b",
+          max_uses: 0,
+          expires: null,
+          note: "",
+          created: "",
+        }),
     );
-    await fetchInviteCode("a/b", "main", "AB12", "ghp_secret", fetchImpl as unknown as typeof fetch);
+    await fetchInviteCode(
+      "a/b",
+      "main",
+      "AB12",
+      "ghp_secret",
+      fetchImpl as unknown as typeof fetch,
+    );
     const [url, init] = fetchImpl.mock.calls[0];
     expect(String(url)).toBe(
       "https://api.github.com/repos/a/b/contents/codes/AB12.json?ref=main",
@@ -108,16 +134,33 @@ describe("fetchInviteCode", () => {
   it("returns null for an unknown code (404)", async () => {
     const fetchImpl = vi.fn(async () => notFound());
     expect(
-      await fetchInviteCode("a/b", "main", "NOPE-1234", "", fetchImpl as unknown as typeof fetch),
+      await fetchInviteCode(
+        "a/b",
+        "main",
+        "NOPE-1234",
+        "",
+        fetchImpl as unknown as typeof fetch,
+      ),
     ).toBeNull();
   });
 
   it("throws on an unexpected non-404 error", async () => {
     const fetchImpl = vi.fn(
-      async () => ({ status: 500, ok: false, json: async () => ({}) }) as unknown as Response,
+      async () =>
+        ({
+          status: 500,
+          ok: false,
+          json: async () => ({}),
+        }) as unknown as Response,
     );
     await expect(
-      fetchInviteCode("a/b", "main", "AB12", "", fetchImpl as unknown as typeof fetch),
+      fetchInviteCode(
+        "a/b",
+        "main",
+        "AB12",
+        "",
+        fetchImpl as unknown as typeof fetch,
+      ),
     ).rejects.toThrow(/500/);
   });
 
@@ -173,9 +216,16 @@ describe("redemption records", () => {
   });
 
   it("de-duplicates by code on re-redeem", async () => {
-    const base = { repo: "coach/deutsch-b1", redeemed_at: "2026-06-24T12:00:00.000Z" };
+    const base = {
+      repo: "coach/deutsch-b1",
+      redeemed_at: "2026-06-24T12:00:00.000Z",
+    };
     await recordRedemption({ code: "AB12", ...base });
-    await recordRedemption({ code: "ab12", ...base, redeemed_at: "2026-06-25T12:00:00.000Z" });
+    await recordRedemption({
+      code: "ab12",
+      ...base,
+      redeemed_at: "2026-06-25T12:00:00.000Z",
+    });
     const list = await readRedemptions();
     expect(list).toHaveLength(1);
     expect(list[0].redeemed_at).toBe("2026-06-25T12:00:00.000Z");
@@ -183,8 +233,14 @@ describe("redemption records", () => {
 
   it("preserves other content-loader settings (e.g. user_repos)", async () => {
     settingsBag["content-loader"] = { user_repos: [{ owner: "x", repo: "y" }] };
-    await recordRedemption({ code: "AB12", repo: "x/y", redeemed_at: "2026-06-24T12:00:00.000Z" });
-    expect(settingsBag["content-loader"].user_repos).toEqual([{ owner: "x", repo: "y" }]);
+    await recordRedemption({
+      code: "AB12",
+      repo: "x/y",
+      redeemed_at: "2026-06-24T12:00:00.000Z",
+    });
+    expect(settingsBag["content-loader"].user_repos).toEqual([
+      { owner: "x", repo: "y" },
+    ]);
     expect(settingsBag["content-loader"].invite_redemptions).toHaveLength(1);
   });
 });

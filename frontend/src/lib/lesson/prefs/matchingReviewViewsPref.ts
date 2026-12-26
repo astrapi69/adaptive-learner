@@ -22,33 +22,31 @@ export const DEFAULT_MATCHING_SEPARATE_CORRECTIONS = true;
 /** Dispatched on the window when the preference changes in THIS tab
  *  (the native ``storage`` event only fires in other tabs). */
 export const MATCHING_REVIEW_VIEWS_PREF_CHANGE_EVENT =
-    "adaptive-learner:matching-review-views-pref";
+  "adaptive-learner:matching-review-views-pref";
 
 /** Whether corrections get their own view, falling back to the default
  *  for an unset / unrecognised value or unavailable storage. */
 export function readMatchingSeparateCorrections(): boolean {
-    try {
-        const raw = localStorage.getItem(KEY);
-        if (raw === "true") return true;
-        if (raw === "false") return false;
-    } catch {
-        /* no-op: storage unavailable */
-    }
-    return DEFAULT_MATCHING_SEPARATE_CORRECTIONS;
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw === "true") return true;
+    if (raw === "false") return false;
+  } catch {
+    /* no-op: storage unavailable */
+  }
+  return DEFAULT_MATCHING_SEPARATE_CORRECTIONS;
 }
 
 /** Persist the preference and dispatch
  *  {@link MATCHING_REVIEW_VIEWS_PREF_CHANGE_EVENT} so same-tab listeners
  *  refresh. */
 export function writeMatchingSeparateCorrections(separate: boolean): void {
-    try {
-        localStorage.setItem(KEY, String(separate));
-        if (typeof window !== "undefined") {
-            window.dispatchEvent(
-                new Event(MATCHING_REVIEW_VIEWS_PREF_CHANGE_EVENT),
-            );
-        }
-    } catch {
-        /* no-op: storage unavailable */
+  try {
+    localStorage.setItem(KEY, String(separate));
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event(MATCHING_REVIEW_VIEWS_PREF_CHANGE_EVENT));
     }
+  } catch {
+    /* no-op: storage unavailable */
+  }
 }

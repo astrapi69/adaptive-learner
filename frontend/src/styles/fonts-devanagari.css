@@ -18,11 +18,11 @@
  */
 
 :root {
-    --font-devanagari: "Noto Sans Devanagari", "Nirmala UI", system-ui,
-        sans-serif;
+  --font-devanagari:
+    "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif;
 }
 
 body:lang(hi),
 [lang="hi"] {
-    font-family: var(--font-devanagari);
+  font-family: var(--font-devanagari);
 }

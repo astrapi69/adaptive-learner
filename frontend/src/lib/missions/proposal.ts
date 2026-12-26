@@ -53,7 +53,10 @@ export function validateMissionProposal(
   return templateIds.map((id) => allowedTemplate(id, options.isWeekend));
 }
 
-function allowedTemplate(templateId: string, isWeekend: boolean): MissionTemplate {
+function allowedTemplate(
+  templateId: string,
+  isWeekend: boolean,
+): MissionTemplate {
   const template = getTemplate(templateId);
   if (!template) {
     throw new MissionProposalError(`Unknown mission template: ${templateId}`);
@@ -64,7 +67,9 @@ function allowedTemplate(templateId: string, isWeekend: boolean): MissionTemplat
     );
   }
   if (template.id === "weekend-learner" && !isWeekend) {
-    throw new MissionProposalError("Mission template weekend-learner is only given on a weekend");
+    throw new MissionProposalError(
+      "Mission template weekend-learner is only given on a weekend",
+    );
   }
   return template;
 }

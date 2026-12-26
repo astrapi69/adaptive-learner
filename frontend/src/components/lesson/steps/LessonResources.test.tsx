@@ -16,7 +16,9 @@ vi.mock("../../../hooks/ui/useI18n", () => ({
 const domainMedia = vi.hoisted(() => ({ value: [] as MediaResource[] }));
 vi.mock("../../../lib/content/media/media-loader", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("../../../lib/content/media/media-loader")>();
+    await importOriginal<
+      typeof import("../../../lib/content/media/media-loader")
+    >();
   return {
     ...actual,
     fetchMediaResources: vi.fn(async () => domainMedia.value),
@@ -95,9 +97,7 @@ describe("LessonResources", () => {
 
   it("dedupes a domain entry that also appears as a lesson resource", async () => {
     const url = "https://youtu.be/aircAruvnKk";
-    domainMedia.value = [
-      { type: "youtube", title: "Same", url, domain: "ai" },
-    ];
+    domainMedia.value = [{ type: "youtube", title: "Same", url, domain: "ai" }];
     render(
       <LessonResources
         lesson={lesson({

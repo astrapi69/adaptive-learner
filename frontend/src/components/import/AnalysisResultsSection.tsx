@@ -27,7 +27,10 @@ export default function AnalysisResultsSection({
   if (!analysis) return null;
 
   return (
-    <section className="analysis-results-fade-in mb-8" data-testid="analysis-results">
+    <section
+      className="analysis-results-fade-in mb-8"
+      data-testid="analysis-results"
+    >
       <h2>
         {t("import.analysis_title", "Analysis")}
         <HelpLink glossaryKey="feature_conversation_analysis" />
@@ -73,10 +76,15 @@ function AnalysisGrid({
         </Card>
       )}
       {result.recommended_method && (
-        <Card title={t("import.field_method", "Recommended method")} tone="default">
+        <Card
+          title={t("import.field_method", "Recommended method")}
+          tone="default"
+        >
           {result.recommended_method}
           {result.recommended_focus && (
-            <p className="mt-1 mb-0 text-sm text-fg-muted">{result.recommended_focus}</p>
+            <p className="mt-1 mb-0 text-sm text-fg-muted">
+              {result.recommended_focus}
+            </p>
           )}
         </Card>
       )}
@@ -112,21 +120,28 @@ function AnalysisGrid({
           {result.subtopics.join(" · ")}
         </Card>
       )}
-      {result.suggested_curriculum && result.suggested_curriculum.length > 0 && (
-        <Card title={t("import.field_curriculum", "Suggested curriculum")} tone="default" wide>
-          <ol className="m-0 list-decimal pl-5">
-            {result.suggested_curriculum.map((l, i) => (
-              <li key={i} data-testid={`lesson-${i}`} className="mb-2">
-                <strong>{l.title}</strong>{" "}
-                <small className="text-fg-muted">
-                  ({t("import.priority", "priority")} {l.priority})
-                </small>
-                {l.description && <p className="mt-0.5 mb-0 text-fg-muted">{l.description}</p>}
-              </li>
-            ))}
-          </ol>
-        </Card>
-      )}
+      {result.suggested_curriculum &&
+        result.suggested_curriculum.length > 0 && (
+          <Card
+            title={t("import.field_curriculum", "Suggested curriculum")}
+            tone="default"
+            wide
+          >
+            <ol className="m-0 list-decimal pl-5">
+              {result.suggested_curriculum.map((l, i) => (
+                <li key={i} data-testid={`lesson-${i}`} className="mb-2">
+                  <strong>{l.title}</strong>{" "}
+                  <small className="text-fg-muted">
+                    ({t("import.priority", "priority")} {l.priority})
+                  </small>
+                  {l.description && (
+                    <p className="mt-0.5 mb-0 text-fg-muted">{l.description}</p>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </Card>
+        )}
     </div>
   );
 }

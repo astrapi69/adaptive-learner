@@ -168,7 +168,10 @@ export default function AskAiPanel({
       setError(
         err instanceof Error && err.message
           ? err.message
-          : t("lesson.ask_ai.error", "The AI request failed. Please try again."),
+          : t(
+              "lesson.ask_ai.error",
+              "The AI request failed. Please try again.",
+            ),
       );
     } finally {
       setBusy(false);

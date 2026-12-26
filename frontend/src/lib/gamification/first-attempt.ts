@@ -25,9 +25,7 @@
  */
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
-    return (
-        typeof value === "object" && value !== null && !Array.isArray(value)
-    );
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 /**
@@ -37,43 +35,43 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
  * the first-attempt bonus is only awarded on positive evidence.
  */
 export function isFirstAttempt(
-    step_results: string | null | undefined,
+  step_results: string | null | undefined,
 ): boolean {
-    if (!step_results) {
-        return false;
+  if (!step_results) {
+    return false;
+  }
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(step_results);
+  } catch {
+    return false;
+  }
+  if (!isPlainObject(parsed)) {
+    return false;
+  }
+  const values = Object.values(parsed);
+  if (values.length === 0) {
+    return false;
+  }
+  for (const value of values) {
+    if (!isPlainObject(value)) {
+      // Mirror Python's ``if not isinstance(value, dict): continue``.
+      continue;
     }
-    let parsed: unknown;
-    try {
-        parsed = JSON.parse(step_results);
-    } catch {
-        return false;
+    // ``value.get("attempts", 1)`` in Python; default to 1 when
+    // the key is missing. ``Number.isInteger`` + the explicit
+    // typeof check rule out booleans, NaN, floats, and strings
+    // — matches the refactored Python guard
+    // ``isinstance(attempts, bool): continue`` followed by
+    // ``isinstance(attempts, int) and attempts > 1``.
+    const attempts = "attempts" in value ? value.attempts : 1;
+    if (
+      typeof attempts === "number" &&
+      Number.isInteger(attempts) &&
+      attempts > 1
+    ) {
+      return false;
     }
-    if (!isPlainObject(parsed)) {
-        return false;
-    }
-    const values = Object.values(parsed);
-    if (values.length === 0) {
-        return false;
-    }
-    for (const value of values) {
-        if (!isPlainObject(value)) {
-            // Mirror Python's ``if not isinstance(value, dict): continue``.
-            continue;
-        }
-        // ``value.get("attempts", 1)`` in Python; default to 1 when
-        // the key is missing. ``Number.isInteger`` + the explicit
-        // typeof check rule out booleans, NaN, floats, and strings
-        // — matches the refactored Python guard
-        // ``isinstance(attempts, bool): continue`` followed by
-        // ``isinstance(attempts, int) and attempts > 1``.
-        const attempts = "attempts" in value ? value.attempts : 1;
-        if (
-            typeof attempts === "number" &&
-            Number.isInteger(attempts) &&
-            attempts > 1
-        ) {
-            return false;
-        }
-    }
-    return true;
+  }
+  return true;
 }

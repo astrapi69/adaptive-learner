@@ -5,4 +5,4 @@
  * import {browserRestorePorts, restoreBackup} from "../../application/backup";
  */
 
-export {browserRestorePorts, restoreBackup} from "./restore-backup";
+export { browserRestorePorts, restoreBackup } from "./restore-backup";

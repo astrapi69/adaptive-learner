@@ -29,7 +29,10 @@ export function dataUrlByteLength(dataUrl: string): number {
 }
 
 /** The center square crop box for an image of the given dimensions. */
-export function squareCropBox(width: number, height: number): {
+export function squareCropBox(
+  width: number,
+  height: number,
+): {
   sx: number;
   sy: number;
   size: number;
