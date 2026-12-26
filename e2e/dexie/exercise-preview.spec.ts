@@ -76,6 +76,14 @@ test.describe("Exercise preview beside the editor (#4141), desktop", () => {
         await prompt.fill(MARKER);
         await expect(preview).toContainText(MARKER);
 
+        // Typing on after the preview's update stays in the editor (#4278).
+        await prompt.click();
+        await prompt.press("End");
+        await page.keyboard.type(" one");
+        await expect(preview).toContainText(`${MARKER} one`);
+        await page.keyboard.type(" two");
+        await expect(prompt).toHaveValue(`${MARKER} one two`);
+
         await preview.getByTestId("free-text-input").fill("x");
         await preview.getByTestId("free-text-submit").click();
         await expect(preview.getByTestId("free-text-result")).toBeVisible();
