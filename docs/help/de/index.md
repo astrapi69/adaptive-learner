@@ -116,3 +116,4 @@ die vollständige Historie liegt in
 
 Quellcode, Issues und Beiträge:
 [github.com/astrapi69/adaptive-learner](https://github.com/astrapi69/adaptive-learner).
+Eine Zeile für die Messung.
