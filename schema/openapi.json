@@ -876,11 +876,12 @@
         "type": "object"
       },
       "ClozeMode": {
-        "description": "CLOZE: ``type`` renders an ``<input>`` per blank, ``select`` renders a single-answer ``<select>`` per blank with options from ``distractors``, ``multiselect`` (#1195) renders a checkbox group of ``accept`` (all correct) + ``distractors`` for a 'select all that apply' question. Defaults to ``type`` when omitted on a CLOZE exercise. Phase 52D / v1.35.0.",
+        "description": "CLOZE: ``type`` renders an ``<input>`` per blank, ``select`` renders a single-answer ``<select>`` per blank with options from ``distractors``, ``multiselect`` (#1195) renders a checkbox group of ``accept`` (all correct) + ``distractors`` for a 'select all that apply' question, ``tiles`` fills the blanks from a word bank of the first ``accept`` entry of each blank plus ``distractors``, a blank being correct when its tile is any of its ``accept`` entries. Defaults to ``type`` when omitted on a CLOZE exercise. Phase 52D / v1.35.0.",
         "enum": [
           "type",
           "select",
-          "multiselect"
+          "multiselect",
+          "tiles"
         ],
         "title": "ClozeMode",
         "type": "string"
@@ -3523,6 +3524,19 @@
             "pattern": "^[\\p{Ll}\\p{Nd}]+(-[\\p{Ll}\\p{Nd}]+)*$",
             "title": "Id",
             "type": "string"
+          },
+          "length_justification": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Length Justification"
           },
           "purpose": {
             "$ref": "#/components/schemas/Purpose",
