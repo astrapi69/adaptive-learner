@@ -16,12 +16,6 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
-  adaptive-learner#4307:
-    summary: "seven tests stay green over the fault they are named after"
-    waits: nothing
-    detail: "Follow-up of the audit #4304; the issue names each test, its seeded fault and the fix."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4307
-    checked: 2026-12-26
   adaptive-learner#4294:
     summary: "CI: record which files each backend test really opens"
     waits: nothing
