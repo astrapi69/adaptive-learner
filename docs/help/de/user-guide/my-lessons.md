@@ -105,10 +105,6 @@ Set als eigenes Repository zu teilen:
   herunterladen.
 - **Als Content-Set exportieren** - ein Content-Set als `.zip`
   herunterladen (Manifest + Lektionen).
-- **Senden** - öffnet das Teilen-Menü deines Geräts mit dem Set als
-  Datei, etwa für Mail oder Messenger. Auf dem iPhone ist das die
-  `.zip`; andere Browser teilen keine ZIP-Dateien, dort ist es eine
-  `.txt` mit demselben Inhalt.
 - **Für die Community bereitstellen** - führt zu einem **Pull Request**
   im offiziellen Inhalts-Repository. Die Lektions-JSON landet am
   richtigen Pfad im Inhaltsbaum, und die Validierung des Repositorys
