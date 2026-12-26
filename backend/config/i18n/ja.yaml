@@ -2754,6 +2754,8 @@ content:
     bulk_action_delete: "レッスンを削除"
     bulk_deleted: "{n} 件のレッスンを削除しました。"
     bulk_delete_failed: "レッスンを削除できませんでした。"
+    lesson_load_failed: "このレッスンを読み込めませんでした。"
+    list_load_failed: "このセットのレッスンを読み込めませんでした。"
   lesson_order:
     move_up: "レッスン{title}を上に移動"
     move_down: "レッスン{title}を下に移動"

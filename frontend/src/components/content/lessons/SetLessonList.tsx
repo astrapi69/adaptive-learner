@@ -30,6 +30,18 @@
  * user has never reordered keeps its natural order (no silent resort). The
  * order is saved immediately on each move - there is no separate Save action.
  *
+ * ## Load failures (#4285): shown, never an empty set
+ *
+ * The lessons load with ``Promise.allSettled``: a lesson that fails (a lesson
+ * the backend refuses, a file missing from or corrupt in the browser cache)
+ * becomes a row of its own with its filename and a "could not be loaded"
+ * note, and the other lessons render as usual. Such a row keeps Up/Down - the
+ * order is a list of
+ * filenames - but offers no Play, Edit, Delete or checkbox, since each of
+ * those needs the lesson itself. A listing that fails shows an error in the
+ * panel instead of "This set has no lessons yet."; collapsing and expanding
+ * the panel loads it again. Developer Mode adds the raw reason to the text.
+ *
  * Presentational + storage-reading: the actual delete is owned by the page's
  * ``useContentSetActions`` (passed in as ``onRequestDelete``).
  */
@@ -48,6 +60,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 
+import { isDevMode } from "../../../hooks/settings/useDevMode";
 import { useI18n } from "../../../hooks/ui/useI18n";
 import { lessonFilename } from "../../../lib/content/lesson/delete/delete-lesson";
 import {
@@ -56,15 +69,72 @@ import {
   type MoveDirection,
 } from "../../../lib/content/browse/prefs/lesson-order-store";
 import { getStorage } from "../../../storage";
+import { inlineErrorText } from "../../../utils/errorMessages";
 import type {
   BulkLessonDeleteTarget,
   LessonDeleteTarget,
 } from "../../../hooks/content/useContentSetActions";
 import type { ContentSetEntry } from "../../../storage/types";
 
+/** A caught rejection, kept so its text is built at render time (#4285). */
+interface LoadFailure {
+  error: unknown;
+}
+
 interface LessonRow {
   filename: string;
   title: string;
+  /** Set when this lesson failed to load (#4285): the row shows a note
+   *  in place of Play, Edit and Delete. */
+  failure?: LoadFailure;
+}
+
+/**
+ * Load the set's listing and every lesson in it (#4285).
+ *
+ * A lesson that rejects becomes a row with its listing filename and the
+ * rejection; the others become normal rows. Rejects only when the listing
+ * itself fails.
+ *
+ * @param source The set's source (e.g. ``user-generated``).
+ * @param setId The set's id.
+ */
+async function loadLessonRows(
+  source: string,
+  setId: string,
+): Promise<LessonRow[]> {
+  const storage = getStorage();
+  const listing = await storage.contentLoader.listLessons(source, setId);
+  const results = await Promise.allSettled(
+    listing.lessons.map((filename) =>
+      storage.contentLoader.getLesson(source, setId, filename),
+    ),
+  );
+  return results.map((result, index) => {
+    if (result.status === "rejected") {
+      const filename = listing.lessons[index];
+      return { filename, title: filename, failure: { error: result.reason } };
+    }
+    const filename = lessonFilename(result.value);
+    return { filename, title: result.value.title?.trim() || filename };
+  });
+}
+
+/**
+ * The text of a load failure: the localized ``label``, and in Developer Mode
+ * the raw reason after it (the backend's detail or the error message).
+ *
+ * The friendly ``ui.errors.*`` status text is left out on purpose: for a
+ * lesson it reads as "This page or feature was not found." (404) or "The
+ * request could not be processed." (400), which says less than the label.
+ *
+ * @param failure The caught rejection.
+ * @param label Localized "could not be loaded" text.
+ */
+function failureText(failure: LoadFailure, label: string): string {
+  if (!isDevMode()) return label;
+  const reason = inlineErrorText(failure.error, "", true);
+  return reason ? `${label} ${reason}` : label;
 }
 
 export interface SetLessonListProps {
@@ -108,6 +178,7 @@ export default function SetLessonList({
   const [open, setOpen] = useState(false);
   const [rows, setRows] = useState<LessonRow[] | null>(null);
   const [loading, setLoading] = useState(false);
+  const [listFailure, setListFailure] = useState<LoadFailure | null>(null);
   const [announcement, setAnnouncement] = useState("");
   // #2065 — multi-select delete mode: a Set of the currently checked filenames.
   const [selectMode, setSelectMode] = useState(false);
@@ -129,32 +200,28 @@ export default function SetLessonList({
 
   const load = useCallback(async () => {
     setLoading(true);
+    setListFailure(null);
     try {
-      const storage = getStorage();
-      const listing = await storage.contentLoader.listLessons(
-        entry.source,
-        entry.id,
-      );
-      const lessons = await Promise.all(
-        listing.lessons.map((f) =>
-          storage.contentLoader.getLesson(entry.source, entry.id, f),
-        ),
-      );
-      const loaded = lessons.map((lesson) => ({
-        filename: lessonFilename(lesson),
-        title: lesson.title?.trim() || lessonFilename(lesson),
-      }));
+      const loaded = await loadLessonRows(entry.source, entry.id);
       setRows(orderRows(loaded, entry.source, entry.id));
-    } catch {
-      setRows([]);
+    } catch (error) {
+      setRows(null);
+      setListFailure({ error });
     } finally {
       setLoading(false);
     }
   }, [entry.source, entry.id]);
 
   useEffect(() => {
-    if (open && rows === null) void load();
-  }, [open, rows, load]);
+    // A failed listing leaves ``rows`` null; it loads again on the next
+    // expand, not in a loop (``load`` keeps its identity).
+    if (open && rows === null && listFailure === null) void load();
+  }, [open, rows, listFailure, load]);
+
+  const toggleOpen = useCallback(() => {
+    setOpen((value) => !value);
+    setListFailure(null);
+  }, []);
 
   const move = useCallback(
     (row: LessonRow, direction: MoveDirection) => {
@@ -194,7 +261,14 @@ export default function SetLessonList({
     [entry.source, entry.id, t],
   );
 
-  const allFilenames = rows?.map((row) => row.filename) ?? [];
+  const lessonFailedLabel = t(
+    "content.lesson_delete.lesson_load_failed",
+    "This lesson could not be loaded.",
+  );
+  // A lesson that failed to load cannot be deleted from here (#4285), so the
+  // selection only ever covers the loaded ones.
+  const allFilenames =
+    rows?.filter((row) => !row.failure).map((row) => row.filename) ?? [];
   const selectedCount = selected.size;
   const allSelected =
     allFilenames.length > 0 && selectedCount === allFilenames.length;
@@ -218,7 +292,7 @@ export default function SetLessonList({
         variant="ghost"
         size="sm"
         aria-expanded={open}
-        onClick={() => setOpen((value) => !value)}
+        onClick={toggleOpen}
         data-testid={`set-lessons-toggle-${entry.id}`}
       >
         {open ? (
@@ -228,7 +302,7 @@ export default function SetLessonList({
         )}
         {t("content.lesson_delete.manage_lessons", "Manage lessons")}
       </Button>
-      {open && rows && rows.length > 0 && (
+      {open && allFilenames.length > 0 && (
         <div className="mt-1 flex flex-wrap items-center gap-2">
           {!selectMode ? (
             <Button
@@ -310,6 +384,26 @@ export default function SetLessonList({
           {rows?.map((row, index) => {
             const isFirst = index === 0;
             const isLast = index === rows.length - 1;
+            const failureNote = row.failure && (
+              <span
+                className="text-sm text-error"
+                data-testid={`set-lesson-error-${entry.id}-${row.filename}`}
+              >
+                {failureText(row.failure, lessonFailedLabel)}
+              </span>
+            );
+            if (selectMode && row.failure) {
+              return (
+                <li
+                  key={row.filename}
+                  className="flex flex-col py-1"
+                  data-testid={`set-lesson-${entry.id}-${row.filename}`}
+                >
+                  <span className="min-w-0 truncate text-sm">{row.title}</span>
+                  {failureNote}
+                </li>
+              );
+            }
             if (selectMode) {
               return (
                 <li
@@ -341,7 +435,16 @@ export default function SetLessonList({
                 className="flex items-center justify-between gap-2 py-1"
                 data-testid={`set-lesson-${entry.id}-${row.filename}`}
               >
-                <span className="min-w-0 truncate text-sm">{row.title}</span>
+                {row.failure ? (
+                  <span className="flex min-w-0 flex-col">
+                    <span className="min-w-0 truncate text-sm">
+                      {row.title}
+                    </span>
+                    {failureNote}
+                  </span>
+                ) : (
+                  <span className="min-w-0 truncate text-sm">{row.title}</span>
+                )}
                 <span className="flex items-center gap-1">
                   <Button
                     type="button"
@@ -385,56 +488,74 @@ export default function SetLessonList({
                   >
                     <ArrowDown size={14} aria-hidden="true" />
                   </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => onPlayLesson(entry, row.filename)}
-                    data-testid={`set-lesson-play-${entry.id}-${row.filename}`}
-                    aria-label={t(
-                      "content.lesson_delete.play_aria",
-                      "Play lesson {title}",
-                    ).replace("{title}", row.title)}
-                  >
-                    <Play size={14} aria-hidden="true" />
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => onEditLesson(entry, row.filename)}
-                    data-testid={`set-lesson-edit-${entry.id}-${row.filename}`}
-                    aria-label={t(
-                      "content.lesson_delete.edit_aria",
-                      "Edit lesson {title}",
-                    ).replace("{title}", row.title)}
-                  >
-                    <Pencil size={14} aria-hidden="true" />
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="destructive"
-                    size="sm"
-                    onClick={() =>
-                      onRequestDelete({
-                        entry,
-                        filename: row.filename,
-                        title: row.title,
-                        onDeleted: load,
-                      })
-                    }
-                    data-testid={`set-lesson-delete-${entry.id}-${row.filename}`}
-                    aria-label={t(
-                      "content.lesson_delete.delete_aria",
-                      "Delete lesson {title}",
-                    ).replace("{title}", row.title)}
-                  >
-                    <Trash2 size={14} aria-hidden="true" />
-                  </Button>
+                  {!row.failure && (
+                    <>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => onPlayLesson(entry, row.filename)}
+                        data-testid={`set-lesson-play-${entry.id}-${row.filename}`}
+                        aria-label={t(
+                          "content.lesson_delete.play_aria",
+                          "Play lesson {title}",
+                        ).replace("{title}", row.title)}
+                      >
+                        <Play size={14} aria-hidden="true" />
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => onEditLesson(entry, row.filename)}
+                        data-testid={`set-lesson-edit-${entry.id}-${row.filename}`}
+                        aria-label={t(
+                          "content.lesson_delete.edit_aria",
+                          "Edit lesson {title}",
+                        ).replace("{title}", row.title)}
+                      >
+                        <Pencil size={14} aria-hidden="true" />
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="destructive"
+                        size="sm"
+                        onClick={() =>
+                          onRequestDelete({
+                            entry,
+                            filename: row.filename,
+                            title: row.title,
+                            onDeleted: load,
+                          })
+                        }
+                        data-testid={`set-lesson-delete-${entry.id}-${row.filename}`}
+                        aria-label={t(
+                          "content.lesson_delete.delete_aria",
+                          "Delete lesson {title}",
+                        ).replace("{title}", row.title)}
+                      >
+                        <Trash2 size={14} aria-hidden="true" />
+                      </Button>
+                    </>
+                  )}
                 </span>
               </li>
             );
           })}
+          {listFailure && !loading && (
+            <li
+              className="py-1 text-sm text-error"
+              data-testid={`set-lessons-error-${entry.id}`}
+            >
+              {failureText(
+                listFailure,
+                t(
+                  "content.lesson_delete.list_load_failed",
+                  "The lessons of this set could not be loaded.",
+                ),
+              )}
+            </li>
+          )}
           {rows && rows.length === 0 && !loading && (
             <li className="py-1 text-sm text-muted-foreground">
               {t(

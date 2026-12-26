@@ -2970,7 +2970,9 @@
       "bulk_delete_progress_option_nocounts": "Bu derslere ait öğrenme ilerlememi de sil",
       "bulk_action_delete": "Dersleri sil",
       "bulk_deleted": "{n} ders silindi.",
-      "bulk_delete_failed": "Dersler silinemedi."
+      "bulk_delete_failed": "Dersler silinemedi.",
+      "lesson_load_failed": "Bu ders yüklenemedi.",
+      "list_load_failed": "Bu setin dersleri yüklenemedi."
     },
     "lesson_order": {
       "move_up": "{title} dersini yukarı taşı",
