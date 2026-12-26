@@ -43,6 +43,7 @@ import {useLessonMode} from "../../../../hooks/lesson/modes/useLessonMode";
 import {playfulDataAttr} from "../../../../lib/learning/lessonModeConfig";
 import ExerciseHint from "../../feedback/ExerciseHint";
 import {deriveClozeAttempts} from "../../../../lib/srs/element-attempt";
+import {useExerciseSandbox} from "../../shell/exercise-sandbox";
 import {useControlledExercise} from "../../shell/useControlledExercise";
 import {seededShuffle} from "../../../../lib/exercises/grading/seeded-shuffle";
 import type {ContentLessonExercise} from "../../../../storage/types";
@@ -251,9 +252,11 @@ function ClozeExercise(
     // each step by id, so the renderer remounts per step and this fires on
     // every step change (regular lesson, review, error-replay). Skipped
     // for a reviewed (read-only) revisit and for select mode (a dropdown,
-    // not a text field). Mobile keyboard opening is the desired behaviour.
+    // not a text field), and in a sandbox, whose preview remounts while the
+    // author types in the editor beside it. Mobile keyboard opening is the desired behaviour.
+    const sandbox = useExerciseSandbox();
     useEffect(() => {
-        if (submitted || mode !== "type") return;
+        if (submitted || sandbox || mode !== "type") return;
         // #1353 — preventScroll so the mount focus doesn't add a second
         // competing scroll on top of the step's own ``scrollIntoView``.
         sectionRef.current

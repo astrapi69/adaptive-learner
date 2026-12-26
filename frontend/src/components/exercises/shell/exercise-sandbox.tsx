@@ -7,7 +7,8 @@
  * (XP spend + the SRS hint mark in ``ExerciseHint``). That path reads
  * {@link useExerciseSandbox} and skips both inside a sandbox, so the Lesson
  * Creator's preview can mount the real renderers without touching the
- * learner's XP or review schedule.
+ * learner's XP or review schedule. Inside a sandbox the renderers also leave
+ * the focus where it is: they do not focus their answer field on mount.
  *
  * @example
  * ```tsx

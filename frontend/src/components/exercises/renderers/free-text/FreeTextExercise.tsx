@@ -43,6 +43,7 @@ import ExerciseHint from "../../feedback/ExerciseHint";
 import ExerciseAnswerToggle, {type AnswerView} from "../../feedback/ExerciseAnswerToggle";
 import ExerciseSuccessAdvance from "../../feedback/ExerciseSuccessAdvance";
 import {deriveFreeTextAttempt} from "../../../../lib/srs/element-attempt";
+import {useExerciseSandbox} from "../../shell/exercise-sandbox";
 import {useControlledExercise} from "../../shell/useControlledExercise";
 import {tokenDiff} from "../../../../lib/exercises/grading/token-diff";
 import {submitOnEnter} from "../../../../hooks/lesson/interaction/enterKeyGuards";
@@ -130,12 +131,14 @@ function FreeTextInput({
     // the renderer remounts per step and this fires on every step change
     // (regular lesson, review, error-replay). Skipped for a reviewed
     // (read-only, submitted) revisit; focusing a disabled field is a no-op
-    // anyway. On mobile this opens the keyboard, which is the desired
+    // anyway. Skipped in a sandbox too: the Lesson Creator's preview remounts
+    // while the author types in the editor beside it. On mobile this opens the keyboard, which is the desired
     // behaviour (the learner wants to type).
+    const sandbox = useExerciseSandbox();
     const inputRef = useRef<HTMLInputElement>(null);
     const textareaRef = useRef<HTMLTextAreaElement>(null);
     useEffect(() => {
-        if (submitted) return;
+        if (submitted || sandbox) return;
         // #1353 — preventScroll so the mount focus doesn't fight the step's
         // own ``scrollIntoView`` (Lesson.tsx). The keyboard still opens; we
         // just don't add a second competing scroll on every step change.

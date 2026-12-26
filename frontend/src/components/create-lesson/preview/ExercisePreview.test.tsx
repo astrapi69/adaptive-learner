@@ -69,6 +69,19 @@ function freeText(prompt: string): ContentLessonExercise {
     };
 }
 
+function typedCloze(prompt: string): ContentLessonExercise {
+    return {
+        id: "ex-cloze",
+        type: "cloze",
+        prompt,
+        card_ids: [],
+        accept: [],
+        distractors: [],
+        sentence: "Je ___ Anna.",
+        blanks: [{accept: ["suis"]}],
+    };
+}
+
 function renderPreview(exercise: ContentLessonExercise, valid = true) {
     return render(
         <I18nProvider>
@@ -132,6 +145,27 @@ describe("ExercisePreview (#4141)", () => {
         });
         expect(preview).toHaveTextContent("Second prompt");
         expect(preview).not.toHaveTextContent("First prompt");
+    });
+
+    it.each([
+        ["free text", freeText, "free-text-input"],
+        ["typed cloze", typedCloze, "cloze-input-0"],
+    ])("leaves the focus in the editor (%s, #4278)", (_type, build, answerField) => {
+        vi.useFakeTimers();
+        const page = (prompt: string) => (
+            <I18nProvider>
+                <input data-testid="editor-field" />
+                <ExercisePreview exercise={build(prompt)} valid />
+            </I18nProvider>
+        );
+        const {rerender} = render(page("First"));
+        expect(screen.getByTestId(answerField)).not.toHaveFocus();
+
+        screen.getByTestId("editor-field").focus();
+        rerender(page("Second"));
+        act(() => vi.advanceTimersByTime(PREVIEW_DELAY_MS));
+        expect(screen.getByTestId("create-lesson-preview")).toHaveTextContent("Second");
+        expect(screen.getByTestId("editor-field")).toHaveFocus();
     });
 
     it("an incomplete draft shows the hint at once, a completed one after the delay", () => {
