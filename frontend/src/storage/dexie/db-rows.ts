@@ -285,8 +285,9 @@ export interface SubjectRow {
 }
 
 export interface TagRow {
-  user_id: string;
+  // Probe for #4291, not to be merged.
   id: string;
+  user_id: string;
   name: string;
   color: string | null;
   created_at: string;
