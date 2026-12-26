@@ -34,12 +34,6 @@ issues:
     detail: "Deliberately deferred (P4); reading the current Anki export format needs a zstd decoder, a new dependency that is the owner's call."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4253
     checked: 2026-12-25
-  learn-content-engine#284:
-    summary: "quality check for development provenance in text learners see"
-    waits: nothing
-    detail: "Measured 2026-12-15 across 10 content repositories: no development provenance left after adaptive-learner-content#258; a rule for \"(Phase\" in learner-visible text with an exemption marker is being built (option A in the issue)."
-    evidence: https://github.com/astrapi69/learn-content-engine/issues/284
-    checked: 2026-12-26
   adaptive-learner#3927:
     summary: "pattern drill: a cloze with worked examples, answered by typing or word tiles"
     waits: external
@@ -122,15 +116,3 @@ issues:
     detail: "Deferred by the owner on 2026-11-26 (P4); the five open questions are answered when the work starts."
     evidence: https://github.com/astrapi69/learn-content-engine/issues/232#issuecomment-7200997753
     checked: 2026-11-27
-  adaptive-learner-content-template#91:
-    summary: "validate_content.py takes quality minimums and language rules from the engine"
-    waits: nothing
-    detail: "In progress: the language rules block again (#115, merged 2026-12-26); the search index generator is the open pull request #116."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/pull/116
-    checked: 2026-12-26
-  alc-books#54:
-    summary: "check a lesson set against the book it is made from: sentences, values, code blocks, table rows"
-    waits: decision
-    detail: "Built on the owner's word of 2026-12-24: adaptive-learner-content-template#114 and its 10 mirror pull requests (alc-books#61 closes the issue), all checks green. Merging them is the owner's act: the content repositories are not on the relevance list."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/pull/114
-    checked: 2026-12-24
