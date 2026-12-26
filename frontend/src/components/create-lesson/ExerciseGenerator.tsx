@@ -38,6 +38,7 @@ import {useI18n} from "../../hooks/ui/useI18n";
 import FormHint from "../../shared/forms/FormHint";
 import ExerciseEditor from "./ExerciseEditor";
 import ExtensionExerciseEditor from "./ExtensionExerciseEditor";
+import ExercisePreview, {type ExercisePreviewContext} from "./preview/ExercisePreview";
 import {
     createBlankExercise,
     createBlankExtensionExercise,
@@ -151,6 +152,9 @@ export interface ExerciseGeneratorProps {
      *  "Generate" click would wipe the loaded exercises. The exercise list +
      *  add / edit / delete stay. */
     hideGenerator?: boolean;
+    /** #4141 — the lesson's language pair and domain, so the live preview
+     *  beside the inline editor renders as the learner will see it. */
+    previewContext?: ExercisePreviewContext;
 }
 
 export default function ExerciseGenerator({
@@ -164,6 +168,7 @@ export default function ExerciseGenerator({
     onAdd,
     cardIds,
     hideGenerator = false,
+    previewContext,
 }: ExerciseGeneratorProps) {
     const {t} = useI18n();
     const sensors = useSensors(
@@ -432,6 +437,7 @@ export default function ExerciseGenerator({
                                 onUpdate={onUpdate}
                                 cardIds={cardIds}
                                 autoEdit={ex.id === autoEditId}
+                                previewContext={previewContext}
                             />
                         ))}
                     </ul>
@@ -577,6 +583,7 @@ interface SortableExerciseRowProps {
     /** Open straight in the inline editor on mount (a manually-added
      *  exercise, #1849). */
     autoEdit?: boolean;
+    previewContext?: ExercisePreviewContext;
 }
 
 function SortableExerciseRow({
@@ -585,6 +592,7 @@ function SortableExerciseRow({
     onUpdate,
     cardIds,
     autoEdit = false,
+    previewContext,
 }: SortableExerciseRowProps) {
     const {t} = useI18n();
     const {attributes, listeners, setNodeRef, transform, transition, isDragging} =
@@ -656,6 +664,13 @@ function SortableExerciseRow({
                         cardIds={cardIds}
                         onSave={handleSave}
                         onCancel={handleCancel}
+                        preview={(draft, valid) => (
+                            <ExercisePreview
+                                exercise={draft}
+                                valid={valid}
+                                {...previewContext}
+                            />
+                        )}
                     />
                 )}
             </li>

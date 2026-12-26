@@ -26,6 +26,11 @@ El **creador de lecciones** en `/create-lesson` es un asistente de
   tipos de ejercicio principales se pueden crear, cambiar y añadir
   manualmente - incluida la **opción múltiple** nativa con un
   conmutador destacado de **selección única/múltiple**.
+- Mientras editas un ejercicio, a su lado aparece una **Vista
+  previa**: el ejercicio tal como lo ven los alumnos, y puedes
+  probarlo. En pantallas estrechas, como el móvil, cambias entre ambos
+  con **Editor** y **Vista previa**. La vista previa no guarda nada y
+  no da XP.
 - El **dictado** (dictado de audio) está disponible directamente
   en el selector de tipos de ejercicio; sube el clip de audio como
   archivo (incrustado en la lección) o indica una ruta de asset.

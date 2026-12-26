@@ -12,9 +12,13 @@
  * record — no separate save step).
  *
  * Presentational + props-driven; the parent owns the exercise array.
+ *
+ * With ``preview`` (#4141) the fields sit beside a live preview of the
+ * draft as the parent renders it (side by side from ``lg``, switched below
+ * it); Save and Cancel stay under both.
  */
 
-import {useState} from "react";
+import {useMemo, useState, type ReactNode} from "react";
 import {Plus, Trash2, X} from "lucide-react";
 
 import {Button} from "@/components/ui/button";
@@ -23,6 +27,7 @@ import {useI18n} from "../../hooks/ui/useI18n";
 import FormHint from "../../shared/forms/FormHint";
 import StringListEditor from "../../shared/forms/StringListEditor";
 import {AiSuggestButton, CardImageField, ExplanationField} from "./fields";
+import EditWithPreview from "./preview/EditWithPreview";
 import {
     suggestClozeSentence,
     suggestDistractors,
@@ -54,6 +59,9 @@ export interface ExerciseEditorProps {
     cardIds: readonly string[];
     onSave: (updated: ContentLessonExercise) => void;
     onCancel: () => void;
+    /** #4141 - renders the live preview of the draft (normalized as it would
+     *  be saved) and whether it passes the check; omitted, no preview. */
+    preview?: (draft: ContentLessonExercise, valid: boolean) => ReactNode;
 }
 
 type Patch = Partial<ContentLessonExercise>;
@@ -63,6 +71,7 @@ export default function ExerciseEditor({
     cardIds,
     onSave,
     onCancel,
+    preview,
 }: ExerciseEditorProps) {
     const {t} = useI18n();
     const confirm = useConfirm();
@@ -100,17 +109,16 @@ export default function ExerciseEditor({
 
     const issue = checkExerciseDraft(draft, cardIds);
     const id = exercise.id;
+    // One object per draft, so the preview remounts only when the draft changes.
+    const normalizedDraft = useMemo(() => normalizeExerciseEdit(draft), [draft]);
 
     function save() {
         if (!issue.valid) return;
-        onSave(normalizeExerciseEdit(draft));
+        onSave(normalizedDraft);
     }
 
-    return (
-        <div
-            className="flex flex-col gap-3"
-            data-testid={`exercise-editor-${id}`}
-        >
+    const fields = (
+        <>
             <label className="form-field flex flex-col gap-1.5">
                 <span className="text-sm font-medium text-fg-primary">
                     {t("create_lesson.exercises.edit.prompt_label", "Question / prompt")}
@@ -176,6 +184,23 @@ export default function ExerciseEditor({
                         "Please complete the exercise fields.",
                     )}
                 </FormHint>
+            )}
+        </>
+    );
+
+    return (
+        <div
+            className="flex flex-col gap-3"
+            data-testid={`exercise-editor-${id}`}
+        >
+            {preview ? (
+                <EditWithPreview
+                    idPrefix={`exercise-preview-${id}`}
+                    editor={<div className="flex flex-col gap-3">{fields}</div>}
+                    preview={preview(normalizedDraft, issue.valid)}
+                />
+            ) : (
+                fields
             )}
 
             <div className="mt-4 flex justify-end gap-3 max-[769px]:flex-col max-[769px]:items-stretch max-[769px]:gap-2">

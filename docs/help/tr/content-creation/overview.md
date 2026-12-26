@@ -24,6 +24,11 @@ Kaydet/Paylaş) ve **bir yapay zeka anahtarına ihtiyaç duymaz**:
   oluşturulabilir, değiştirilebilir ve elle eklenebilir - belirgin
   bir **tekli/çoklu seçim** anahtarına sahip yerleşik **çoktan
   seçmeli (Multiple Choice)** dahil.
+- Bir alıştırmayı düzenlerken yanında bir **Önizleme** durur:
+  alıştırma, öğrencilerin gördüğü gibi görünür ve onu deneyebilirsin.
+  Telefon gibi dar ekranlarda **Düzenleyici** ve **Önizleme** ile
+  ikisi arasında geçiş yaparsın. Önizleme hiçbir şey kaydetmez ve XP
+  kazandırmaz.
 - **Dikte** (sesli dikte) doğrudan alıştırma türü seçicisinde yer
   alır; ses klibini dosya olarak yükle (derse gömülür) ya da bir
   asset yolu gir. Ders bu sırada otomatik olarak uzantıya bağımlı

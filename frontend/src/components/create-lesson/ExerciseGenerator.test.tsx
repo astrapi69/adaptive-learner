@@ -187,6 +187,34 @@ function renderWith(
     );
 }
 
+describe("ExerciseGenerator — live preview beside the editor (#4141)", () => {
+    it("editing a row shows the exercise as the learner sees it", () => {
+        render(<ListHarness initial={[freeTextEx("f1")]} />);
+        expect(screen.queryByTestId("create-lesson-preview")).not.toBeInTheDocument();
+        fireEvent.click(screen.getByTestId("exercise-edit-f1"));
+        const preview = screen.getByTestId("create-lesson-preview");
+        expect(preview).toContainElement(screen.getByTestId("free-text-exercise"));
+        expect(preview).toHaveTextContent("Translate: Bonjour");
+        expect(screen.getByTestId("exercise-editor-f1")).toBeInTheDocument();
+    });
+
+    it("the preview waits for complete fields instead of rendering a broken exercise", () => {
+        render(<ListHarness initial={[freeTextEx("f1")]} />);
+        fireEvent.click(screen.getByTestId("exercise-edit-f1"));
+        fireEvent.change(screen.getByTestId("exercise-edit-prompt-f1"), {
+            target: {value: ""},
+        });
+        expect(screen.getByTestId("create-lesson-preview-incomplete")).toBeInTheDocument();
+    });
+
+    it("closing the editor closes the preview", () => {
+        render(<ListHarness initial={[freeTextEx("f1")]} />);
+        fireEvent.click(screen.getByTestId("exercise-edit-f1"));
+        fireEvent.click(screen.getByTestId("exercise-edit-cancel-f1"));
+        expect(screen.queryByTestId("create-lesson-preview")).not.toBeInTheDocument();
+    });
+});
+
 describe("ExerciseGenerator — unmet-type hints (#1847)", () => {
     it("explains a selected type that produced nothing after generation", () => {
         renderWith([freeTextEx("f1")], ["free_text", "cloze", "picture_choice"]);
