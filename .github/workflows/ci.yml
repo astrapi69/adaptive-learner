@@ -36,6 +36,7 @@ jobs:
       plugins: ${{ steps.filter.outputs.plugins }}
       e2e: ${{ steps.filter.outputs.e2e }}
       data_model: ${{ steps.filter.outputs.data_model }}
+      fixtures: ${{ steps.filter.outputs.fixtures }}
       i18n_only: ${{ steps.scope.outputs.i18n_only }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -83,6 +84,12 @@ jobs:
               - 'scripts/generate_er_diagrams.py'
               - 'scripts/data_model_*'
               - 'docs/help/*/developer/data-model.md'
+            # #4291: the fixtures at the repository root pin backend, plugins
+            # and frontend to one behaviour, and every side reads them
+            # through the file system. Neither testmon nor `vitest --changed`
+            # can see that, so a change here runs all three suites in full.
+            fixtures:
+              - 'tests/fixtures/**'
             frontend:
               - 'frontend/**'
               - 'Makefile'
@@ -148,11 +155,11 @@ jobs:
             poetry-backend-${{ runner.os }}-py3.12-
 
       - name: Install Poetry
-        if: github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.e2e == 'true' || needs.changes.outputs.data_model == 'true'
+        if: github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.e2e == 'true' || needs.changes.outputs.data_model == 'true' || needs.changes.outputs.fixtures == 'true'
         run: pip install poetry
 
       - name: Install backend dependencies
-        if: github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.e2e == 'true' || needs.changes.outputs.data_model == 'true'
+        if: github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.e2e == 'true' || needs.changes.outputs.data_model == 'true' || needs.changes.outputs.fixtures == 'true'
         working-directory: backend
         run: poetry install --no-interaction --no-ansi
 
@@ -175,7 +182,7 @@ jobs:
             testmon-${{ runner.os }}-py3.12-${{ hashFiles('backend/poetry.lock') }}-
 
       - name: Run backend tests (selective on PR, full on push)
-        if: github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true'
+        if: github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.fixtures == 'true'
         working-directory: backend
         # On PR: pytest --testmon runs only impacted tests (Test Impact
         # Analysis, #615). On push to develop/main: the FULL suite, the merge
@@ -195,6 +202,9 @@ jobs:
           if [ "${{ needs.changes.outputs.i18n_only }}" = "true" ]; then
             echo "::notice::i18n-only changeset, running test_i18n_parity.py only"
             poetry run pytest tests/test_i18n_parity.py -q
+          elif [ "${{ needs.changes.outputs.fixtures }}" = "true" ]; then
+            echo "::notice::tests/fixtures changed, FULL backend suite (#4291)"
+            poetry run pytest tests/ -q
           elif [ "${{ github.event_name }}" = "pull_request" ]; then
             echo "::notice::PR detected — Test Impact Analysis (pytest --testmon)"
             set +e
@@ -413,16 +423,16 @@ jobs:
       # i18n_only PRs (translation-PR-policy) skip this job entirely: the
       # plugin suites cover no i18n catalog behaviour.
       - name: Install Poetry
-        if: (github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true') && needs.changes.outputs.i18n_only != 'true'
+        if: (github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.fixtures == 'true') && needs.changes.outputs.i18n_only != 'true'
         run: pip install poetry
 
       - name: Install backend dependencies (path-installs every plugin)
-        if: (github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true') && needs.changes.outputs.i18n_only != 'true'
+        if: (github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.fixtures == 'true') && needs.changes.outputs.i18n_only != 'true'
         working-directory: backend
         run: poetry install --no-interaction --no-ansi
 
       - name: Run plugin tests (make test-plugins via the backend venv)
-        if: (github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true') && needs.changes.outputs.i18n_only != 'true'
+        if: (github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.fixtures == 'true') && needs.changes.outputs.i18n_only != 'true'
         run: make test-plugins
 
   frontend-tests:
@@ -476,7 +486,7 @@ jobs:
           restore-keys: bun-${{ runner.os }}-
 
       - name: Install dependencies
-        if: github.event_name != 'pull_request' || needs.changes.outputs.frontend == 'true'
+        if: github.event_name != 'pull_request' || needs.changes.outputs.frontend == 'true' || needs.changes.outputs.fixtures == 'true'
         working-directory: frontend
         # --frozen-lockfile is the bun equivalent of `npm ci` (no lockfile
         # mutation). No --legacy-peer-deps needed: bun resolves the tree
@@ -618,13 +628,16 @@ jobs:
       # parity pin (i18n-sync.test.ts). Same on PR and push - no reason to
       # run testmon-equivalent selection for a single fixed target.
       - name: Run Vitest (selective on PR, full on push)
-        if: github.event_name != 'pull_request' || needs.changes.outputs.frontend == 'true'
+        if: github.event_name != 'pull_request' || needs.changes.outputs.frontend == 'true' || needs.changes.outputs.fixtures == 'true'
         working-directory: frontend
         run: |
           if [ "${{ needs.changes.outputs.i18n_only }}" = "true" ]; then
             echo "::notice::i18n-only changeset, running i18n-sync.test.ts + fallbacks.test.ts only"
             # fallbacks.test.ts: the first-paint subset still equals the catalogs (#3378)
             bunx vitest run src/data/i18n/i18n-sync.test.ts src/i18n/fallbacks.test.ts
+          elif [ "${{ needs.changes.outputs.fixtures }}" = "true" ]; then
+            echo "::notice::tests/fixtures changed, FULL Vitest suite (#4291)"
+            bunx vitest run
           elif [ "${{ github.event_name }}" = "pull_request" ]; then
             BASE="origin/${{ github.base_ref }}"
             git fetch --no-tags --depth=200 origin "${{ github.base_ref }}" >/dev/null 2>&1 || true
