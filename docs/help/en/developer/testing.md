@@ -394,8 +394,8 @@ dependencies changed since the lock was written; it also runs in
 the CI pre-commit job over all files. There the
 `eslint` hook is skipped (the Frontend Tests job runs ESLint
 with deps installed instead). Prettier is not a hook:
-`bun run format:check` runs in the Frontend Tests job,
-non-blocking until the one-time reformat of #3270.
+`bun run format:check` runs in the Frontend Tests job and
+blocks since the one-time reformat of #3270.
 
 ## CI
 

@@ -8,3 +8,5 @@
 
 # ruff format of every plugin module (#3658, #3665)
 62c904c295fdc6adb8a5ce3c499b54fab49801a6
+# style(frontend): one-time Prettier reformat of frontend/src (#3270, #4280)
+65b181919bb38b72253ba7076b4fe63ff34a6f33

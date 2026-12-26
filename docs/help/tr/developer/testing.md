@@ -172,8 +172,8 @@ bağımlılıklar değiştiyse başarısız olur; CI'daki pre-commit işinde
 de tüm dosyalar üzerinde çalışır. Bu işte `eslint` kancası atlanır
 (frontend test işi ESLint'i kurulu bağımlılıklarla çalıştırır).
 Prettier bir kanca değildir: `bun run format:check` frontend test
-işinde çalışır ve #3270'teki tek seferlik yeniden biçimlendirmeye
-kadar engellemez.
+işinde çalışır ve #3270'teki tek seferlik yeniden biçimlendirmeden
+beri engeller.
 
 ## CI
 

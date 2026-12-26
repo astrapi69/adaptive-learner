@@ -104,7 +104,7 @@ If the convention itself is stale, flag it as Outdated under section 4.
   format on `backend/app/`, eslint on `frontend/src/`,
   plugin-lock-paired-with-pyproject, validate-bundled-content,
   i18n-script-sanity, docs-hygiene, doc-refs). No Prettier or pytest hook:
-  Prettier runs as a non-blocking CI step until the #3270 reformat.
+  Prettier runs as a blocking CI step (#3270).
 - `.gitignore` consistency: `.env`, `*.db`, `backend/uploads/`, `__pycache__/`,
   `mutants/`, `coverage.xml`, `htmlcov/`, encrypted credential blobs.
 - Secrets: three-layer chain per `docs/configuration.md`. Project YAML
