@@ -16,10 +16,13 @@ export const engagementApi = {
      *  (Phase 61 C2) so failures surface as ``ApiError``, not a bare
      *  ``Error``. */
     generatePairToken: (userId: string) =>
-      apiCall<{ token: string; user_id: string; expires_at: string }>("/sync/pair/generate", {
-        method: "POST",
-        body: { user_id: userId },
-      }),
+      apiCall<{ token: string; user_id: string; expires_at: string }>(
+        "/sync/pair/generate",
+        {
+          method: "POST",
+          body: { user_id: userId },
+        },
+      ),
   },
 
   // --- Pronunciation Practice (v1.18.0 / Phase 31C) -------------------
@@ -36,11 +39,19 @@ export const engagementApi = {
       focus?: string;
       previous?: string[];
     }) =>
-      apiCall<{ phrase: string; language: string }>(`/plugins/session/pronunciation/phrase`, {
-        method: "POST",
-        body,
-      }),
-    judge: (body: { project_id: string; target: string; actual: string; language: string }) =>
+      apiCall<{ phrase: string; language: string }>(
+        `/plugins/session/pronunciation/phrase`,
+        {
+          method: "POST",
+          body,
+        },
+      ),
+    judge: (body: {
+      project_id: string;
+      target: string;
+      actual: string;
+      language: string;
+    }) =>
       apiCall<{
         matches: boolean;
         score: number;
@@ -74,7 +85,10 @@ export const engagementApi = {
         `/plugins/gamification/xp/${encodeURIComponent(userId)}/spend`,
         { method: "POST", body: { amount, reason } },
       ),
-    purchaseItem: (userId: string, input: import("../storage/types").XpPurchaseInput) =>
+    purchaseItem: (
+      userId: string,
+      input: import("../storage/types").XpPurchaseInput,
+    ) =>
       apiCall<import("../storage/types").XpPurchaseResult>(
         `/plugins/gamification/xp/${encodeURIComponent(userId)}/purchases`,
         { method: "POST", body: input },
@@ -120,7 +134,10 @@ export const engagementApi = {
   // --- Anki plugin (v1.17.0 / Phase 30) -------------------------------
 
   anki: {
-    list: (userId: string, filters?: import("../storage/types").AnkiCardListFilters) => {
+    list: (
+      userId: string,
+      filters?: import("../storage/types").AnkiCardListFilters,
+    ) => {
       const query: Record<string, string> = {};
       if (filters?.projectId) query.project_id = filters.projectId;
       if (filters?.acceptedOnly) query.accepted_only = "true";
@@ -130,20 +147,29 @@ export const engagementApi = {
         Object.keys(query).length > 0 ? { query } : undefined,
       );
     },
-    create: (userId: string, body: import("../storage/types").AnkiCardCreateBody) =>
+    create: (
+      userId: string,
+      body: import("../storage/types").AnkiCardCreateBody,
+    ) =>
       apiCall<import("../storage/types").AnkiCardSuggestion>(
         `/plugins/anki/cards?user_id=${encodeURIComponent(userId)}`,
         { method: "POST", body },
       ),
-    update: (cardId: string, body: import("../storage/types").AnkiCardUpdateBody) =>
+    update: (
+      cardId: string,
+      body: import("../storage/types").AnkiCardUpdateBody,
+    ) =>
       apiCall<import("../storage/types").AnkiCardSuggestion>(
         `/plugins/anki/cards/${encodeURIComponent(cardId)}`,
         { method: "PATCH", body },
       ),
     remove: (cardId: string) =>
-      apiCall<{ deleted: string }>(`/plugins/anki/cards/${encodeURIComponent(cardId)}`, {
-        method: "DELETE",
-      }),
+      apiCall<{ deleted: string }>(
+        `/plugins/anki/cards/${encodeURIComponent(cardId)}`,
+        {
+          method: "DELETE",
+        },
+      ),
     extractFromSession: (sessionId: string) =>
       apiCall<import("../storage/types").AnkiCardSuggestion[]>(
         `/plugins/anki/cards/extract/session/${encodeURIComponent(sessionId)}`,
@@ -168,7 +194,10 @@ export const engagementApi = {
       apiCall<import("../types/domain").ImportedConversation[]>(
         `/users/${encodeURIComponent(userId)}/imports`,
       ),
-    create: (userId: string, body: import("../types/domain").ImportedConversationCreateBody) =>
+    create: (
+      userId: string,
+      body: import("../types/domain").ImportedConversationCreateBody,
+    ) =>
       apiCall<import("../types/domain").ImportedConversation>(
         `/users/${encodeURIComponent(userId)}/imports`,
         { method: "POST", body },

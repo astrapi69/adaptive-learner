@@ -20,36 +20,43 @@
  * via ``recordStepAttempts``. Dexie-mode-friendly via ``getStorage()``.
  */
 
-import {useNavigate, useParams} from "react-router";
+import { useNavigate, useParams } from "react-router";
 
-import {ENDLESS_POLICY, LessonRunner} from "../../components/lesson/runner";
+import { ENDLESS_POLICY, LessonRunner } from "../../components/lesson/runner";
 import EndlessSummary from "../../components/lesson/runner/summaries/EndlessSummary";
-import {useEndlessSource} from "../../hooks/lesson/sources";
+import { useEndlessSource } from "../../hooks/lesson/sources";
 
 interface UrlParams {
-    setId: string;
-    [key: string]: string | undefined;
+  setId: string;
+  [key: string]: string | undefined;
 }
 
 /** A stream that ended before its first answer reports zero counters. */
-const NO_STATS = {cards: 0, correct: 0, reviewsDone: 0, newLearned: 0, errorsPracticed: 0, xp: 0};
+const NO_STATS = {
+  cards: 0,
+  correct: 0,
+  reviewsDone: 0,
+  newLearned: 0,
+  errorsPracticed: 0,
+  xp: 0,
+};
 
 export default function EndlessLessonPage() {
-    const params = useParams<UrlParams>();
-    const navigate = useNavigate();
-    const source = useEndlessSource({setId: params.setId ?? ""});
+  const params = useParams<UrlParams>();
+  const navigate = useNavigate();
+  const source = useEndlessSource({ setId: params.setId ?? "" });
 
-    return (
-        <LessonRunner
-            source={source}
-            policy={ENDLESS_POLICY}
-            summary={(tallies) => (
-                <EndlessSummary
-                    stats={tallies.stats ?? NO_STATS}
-                    elapsedSec={tallies.elapsedSec ?? 0}
-                    onExit={() => navigate("/dashboard")}
-                />
-            )}
+  return (
+    <LessonRunner
+      source={source}
+      policy={ENDLESS_POLICY}
+      summary={(tallies) => (
+        <EndlessSummary
+          stats={tallies.stats ?? NO_STATS}
+          elapsedSec={tallies.elapsedSec ?? 0}
+          onExit={() => navigate("/dashboard")}
         />
-    );
+      )}
+    />
+  );
 }

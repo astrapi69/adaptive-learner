@@ -44,9 +44,9 @@ describe("BulkDeleteLessonsModal", () => {
     const dialog = screen.getByTestId("bulk-delete-lessons-modal");
     expect(dialog).toHaveTextContent("Delete 3 lessons?");
     expect(dialog).toHaveTextContent(/cannot be undone/i);
-    expect(screen.getByTestId("bulk-delete-lessons-backup-hint")).toHaveTextContent(
-      /backup/i,
-    );
+    expect(
+      screen.getByTestId("bulk-delete-lessons-backup-hint"),
+    ).toHaveTextContent(/backup/i);
     const confirm = screen.getByTestId("bulk-delete-lessons-confirm");
     expect(confirm).toHaveTextContent(/delete/i);
     expect(confirm).toHaveFocus();

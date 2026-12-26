@@ -10,86 +10,83 @@
  * the previous 7.
  */
 
-import {Minus, TrendingDown, TrendingUp} from "lucide-react";
+import { Minus, TrendingDown, TrendingUp } from "lucide-react";
 
-import {useI18n} from "../../hooks/ui/useI18n";
+import { useI18n } from "../../hooks/ui/useI18n";
 import StreakCalendar from "../../shared/gamification/StreakCalendar";
-import type {HeatmapEntryOut} from "../../storage/types";
+import type { HeatmapEntryOut } from "../../storage/types";
 
 interface ActivityTrendProps {
-    entries: HeatmapEntryOut[] | null;
+  entries: HeatmapEntryOut[] | null;
 }
 
 function sum(entries: HeatmapEntryOut[]): number {
-    return entries.reduce((acc, e) => acc + e.count, 0);
+  return entries.reduce((acc, e) => acc + e.count, 0);
 }
 
-export default function ActivityTrend({entries}: ActivityTrendProps) {
-    const {t} = useI18n();
-    if (!entries || entries.length === 0) {
-        return null;
-    }
+export default function ActivityTrend({ entries }: ActivityTrendProps) {
+  const { t } = useI18n();
+  if (!entries || entries.length === 0) {
+    return null;
+  }
 
-    const last7 = entries.slice(-7);
-    const prev7 = entries.slice(-14, -7);
-    const lastTotal = sum(last7);
-    const prevTotal = sum(prev7);
-    const today = new Date().toISOString().slice(0, 10);
+  const last7 = entries.slice(-7);
+  const prev7 = entries.slice(-14, -7);
+  const lastTotal = sum(last7);
+  const prevTotal = sum(prev7);
+  const today = new Date().toISOString().slice(0, 10);
 
-    const direction: "up" | "down" | "flat" =
-        lastTotal > prevTotal ? "up" : lastTotal < prevTotal ? "down" : "flat";
+  const direction: "up" | "down" | "flat" =
+    lastTotal > prevTotal ? "up" : lastTotal < prevTotal ? "down" : "flat";
 
-    const trend = {
-        up: {
-            Icon: TrendingUp,
-            label: t("gamification.trend_up", "More than last week"),
-            color: "var(--success-fg, var(--accent))",
-        },
-        down: {
-            Icon: TrendingDown,
-            label: t("gamification.trend_down", "Less than last week"),
-            color: "var(--fg-muted)",
-        },
-        flat: {
-            Icon: Minus,
-            label: t("gamification.trend_flat", "Same as last week"),
-            color: "var(--fg-muted)",
-        },
-    }[direction];
+  const trend = {
+    up: {
+      Icon: TrendingUp,
+      label: t("gamification.trend_up", "More than last week"),
+      color: "var(--success-fg, var(--accent))",
+    },
+    down: {
+      Icon: TrendingDown,
+      label: t("gamification.trend_down", "Less than last week"),
+      color: "var(--fg-muted)",
+    },
+    flat: {
+      Icon: Minus,
+      label: t("gamification.trend_flat", "Same as last week"),
+      color: "var(--fg-muted)",
+    },
+  }[direction];
 
-    const {Icon} = trend;
+  const { Icon } = trend;
 
-    return (
-        <div className="activity-trend w-full" data-testid="activity-trend">
-            <div className="mb-2 flex items-center justify-between gap-2">
-                <span className="text-[0.8125rem] text-[var(--fg-muted)]">
-                    {t("gamification.activity_7d", "Activity (last 7 days)")}
-                </span>
-                <span
-                    data-testid="activity-trend-indicator"
-                    data-direction={direction}
-                    className="inline-flex items-center gap-1 text-[0.8125rem]"
-                    style={{color: trend.color}}
-                >
-                    <Icon size={14} aria-hidden="true" />
-                    {trend.label}
-                </span>
-            </div>
-            <StreakCalendar
-                days={last7.map((e) => ({date: e.date, count: e.count}))}
-                today={today}
-                ariaLabel={t(
-                    "gamification.activity_7d",
-                    "Activity (last 7 days)",
-                )}
-                cellTitle={(date, count) =>
-                    t("gamification.activity_cell", "{count} on {date}")
-                        .replace("{count}", String(count))
-                        .replace("{date}", date)
-                }
-                testId="activity-sparkline"
-                layout="row"
-            />
-        </div>
-    );
+  return (
+    <div className="activity-trend w-full" data-testid="activity-trend">
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <span className="text-[0.8125rem] text-[var(--fg-muted)]">
+          {t("gamification.activity_7d", "Activity (last 7 days)")}
+        </span>
+        <span
+          data-testid="activity-trend-indicator"
+          data-direction={direction}
+          className="inline-flex items-center gap-1 text-[0.8125rem]"
+          style={{ color: trend.color }}
+        >
+          <Icon size={14} aria-hidden="true" />
+          {trend.label}
+        </span>
+      </div>
+      <StreakCalendar
+        days={last7.map((e) => ({ date: e.date, count: e.count }))}
+        today={today}
+        ariaLabel={t("gamification.activity_7d", "Activity (last 7 days)")}
+        cellTitle={(date, count) =>
+          t("gamification.activity_cell", "{count} on {date}")
+            .replace("{count}", String(count))
+            .replace("{date}", date)
+        }
+        testId="activity-sparkline"
+        layout="row"
+      />
+    </div>
+  );
 }

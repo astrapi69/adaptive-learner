@@ -8,7 +8,13 @@
  * Remove clearing the token.
  */
 
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { I18nProvider } from "../../../hooks/ui/useI18n";
@@ -23,7 +29,8 @@ vi.mock("../../../utils/notify", () => ({
 const verifyTokenSpy = vi.fn();
 
 vi.mock("../../../lib/github/github-api", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("../../../lib/github/github-api")>();
+  const actual =
+    await importOriginal<typeof import("../../../lib/github/github-api")>();
   return {
     ...actual,
     GitHubApi: class {
@@ -88,7 +95,9 @@ describe("GitHubIntegrationSection", () => {
   it("warns on a malformed token and gates Save", async () => {
     renderSection();
     await waitFor(() =>
-      expect(screen.getByTestId("settings-github-token-input")).toBeInTheDocument(),
+      expect(
+        screen.getByTestId("settings-github-token-input"),
+      ).toBeInTheDocument(),
     );
     fireEvent.change(screen.getByTestId("settings-github-token-input"), {
       target: { value: "not-a-token" },
@@ -102,7 +111,9 @@ describe("GitHubIntegrationSection", () => {
   it("saves a valid token and surfaces source + Remove", async () => {
     renderSection();
     await waitFor(() =>
-      expect(screen.getByTestId("settings-github-token-input")).toBeInTheDocument(),
+      expect(
+        screen.getByTestId("settings-github-token-input"),
+      ).toBeInTheDocument(),
     );
     fireEvent.change(screen.getByTestId("settings-github-token-input"), {
       target: { value: VALID_TOKEN },
@@ -125,7 +136,9 @@ describe("GitHubIntegrationSection", () => {
   it("Test shows the connected username on success", async () => {
     renderSection();
     await waitFor(() =>
-      expect(screen.getByTestId("settings-github-token-input")).toBeInTheDocument(),
+      expect(
+        screen.getByTestId("settings-github-token-input"),
+      ).toBeInTheDocument(),
     );
     fireEvent.change(screen.getByTestId("settings-github-token-input"), {
       target: { value: VALID_TOKEN },
@@ -134,9 +147,9 @@ describe("GitHubIntegrationSection", () => {
       fireEvent.click(screen.getByTestId("settings-github-test"));
     });
     await waitFor(() => {
-      expect(screen.getByTestId("settings-github-test-result")).toHaveTextContent(
-        "octocat",
-      );
+      expect(
+        screen.getByTestId("settings-github-test-result"),
+      ).toHaveTextContent("octocat");
     });
   });
 
@@ -148,7 +161,9 @@ describe("GitHubIntegrationSection", () => {
     });
     renderSection();
     await waitFor(() =>
-      expect(screen.getByTestId("settings-github-token-input")).toBeInTheDocument(),
+      expect(
+        screen.getByTestId("settings-github-token-input"),
+      ).toBeInTheDocument(),
     );
     fireEvent.change(screen.getByTestId("settings-github-token-input"), {
       target: { value: VALID_TOKEN },

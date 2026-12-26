@@ -83,7 +83,9 @@ export function SettingsCluster({
           <p className="m-0 text-sm text-fg-muted">{description}</p>
         )}
       </div>
-      <SettingsHeadingLevelContext.Provider value={3}>{children}</SettingsHeadingLevelContext.Provider>
+      <SettingsHeadingLevelContext.Provider value={3}>
+        {children}
+      </SettingsHeadingLevelContext.Provider>
     </section>
   );
 }

@@ -17,7 +17,8 @@ import { dexieStorage } from "../dexie-storage";
 import { buildAlbBytes } from "../../lib/backup/albContainer";
 import { readBackupFile } from "../../lib/backup/validateBackupFile";
 
-const AVATAR = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
+const AVATAR =
+  "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
 
 async function freshDb() {
   await _resetDbForTests();
@@ -32,7 +33,10 @@ afterEach(_resetDbForTests);
 describe("EXP-031 .alb full round-trip", () => {
   it("export -> .alb -> readBackupFile -> restore preserves data + avatar", async () => {
     // 1. Seed a user + project + an avatar in user_settings.
-    const user = await dexieStorage.users.create({ name: "Aster", language: "de" });
+    const user = await dexieStorage.users.create({
+      name: "Aster",
+      language: "de",
+    });
     await dexieStorage.users.projects.create(user.id, {
       topic: "Bayes",
       goal: "Master it",
@@ -80,7 +84,10 @@ describe("EXP-031 .alb full round-trip", () => {
   });
 
   it("a legacy JSON backup still restores (cross-format, no regression)", async () => {
-    const user = await dexieStorage.users.create({ name: "Legacy", language: "en" });
+    const user = await dexieStorage.users.create({
+      name: "Legacy",
+      language: "en",
+    });
     const payload = await createDexieBackup(user.id, "1.0.0");
     const jsonFile = new File([JSON.stringify(payload)], "old-backup.json");
     const result = await readBackupFile(jsonFile);

@@ -32,12 +32,16 @@ interface ReleaseNotesProps {
 }
 
 /** Truncate at a word boundary near ``limit`` without cutting mid-word. */
-function truncate(text: string, limit: number): { text: string; truncated: boolean } {
+function truncate(
+  text: string,
+  limit: number,
+): { text: string; truncated: boolean } {
   if (text.length <= limit) return { text, truncated: false };
   const slice = text.slice(0, limit);
   const lastBreak = slice.lastIndexOf("\n");
   const lastSpace = slice.lastIndexOf(" ");
-  const cut = lastBreak > limit * 0.5 ? lastBreak : lastSpace > 0 ? lastSpace : limit;
+  const cut =
+    lastBreak > limit * 0.5 ? lastBreak : lastSpace > 0 ? lastSpace : limit;
   return { text: `${slice.slice(0, cut).trimEnd()}…`, truncated: true };
 }
 

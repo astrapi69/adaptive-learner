@@ -5,16 +5,20 @@
  */
 
 import "@testing-library/jest-dom/vitest";
-import {render, screen} from "@testing-library/react";
-import {describe, expect, it} from "vitest";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 
 import LessonModeControl from "./LessonModeControl";
 
 describe("LessonModeControl threshold hint (#3742)", () => {
-    it("says under the threshold that a set's own pass mark wins", () => {
-        render(<LessonModeControl />);
-        const hint = screen.getByTestId("lesson-mode-threshold-set-hint");
-        expect(hint).toHaveTextContent("Sets with their own pass mark use that mark instead.");
-        expect(screen.getByTestId("lesson-mode-threshold-select")).toBeInTheDocument();
-    });
+  it("says under the threshold that a set's own pass mark wins", () => {
+    render(<LessonModeControl />);
+    const hint = screen.getByTestId("lesson-mode-threshold-set-hint");
+    expect(hint).toHaveTextContent(
+      "Sets with their own pass mark use that mark instead.",
+    );
+    expect(
+      screen.getByTestId("lesson-mode-threshold-select"),
+    ).toBeInTheDocument();
+  });
 });

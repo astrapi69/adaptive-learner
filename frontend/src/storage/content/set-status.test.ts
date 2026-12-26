@@ -90,7 +90,8 @@ function installFetchMock(routes: Record<string, string | null>): Mock {
 const DOWNLOAD_ROUTES = {
   [`/${SOURCE}/${BRANCH}/manifest.yaml`]: REPO_MANIFEST,
   [`/${SOURCE}/${BRANCH}/sets/${SET_ID}/manifest.yaml`]: SET_MANIFEST,
-  [`/${SOURCE}/${BRANCH}/sets/${SET_ID}/lessons/01-greetings.json`]: LESSON_JSON,
+  [`/${SOURCE}/${BRANCH}/sets/${SET_ID}/lessons/01-greetings.json`]:
+    LESSON_JSON,
 };
 
 async function download() {
@@ -153,9 +154,11 @@ describe("set status — real persistence cycle (store overlay over Dexie read)"
   it("reads a row without a status field as 'active' (migration default)", async () => {
     await download();
     // Simulate a pre-#1300 cached row: strip the status field.
-    await getDb().contentSets.toCollection().modify((row) => {
-      delete (row as unknown as Record<string, unknown>).status;
-    });
+    await getDb()
+      .contentSets.toCollection()
+      .modify((row) => {
+        delete (row as unknown as Record<string, unknown>).status;
+      });
     const overlaid = await loadSetsWithOverlay();
     expect(overlaid.find((s) => s.id === SET_ID)?.status).toBe("active");
   });
@@ -168,7 +171,11 @@ describe("bulk set operations (Dexie batch, #1351)", () => {
     await download();
     const db = getDb();
     const [row] = await db.contentSets.toArray();
-    await db.contentSets.add({ ...row, id: `${row.id}-2`, set_id: "second-set" });
+    await db.contentSets.add({
+      ...row,
+      id: `${row.id}-2`,
+      set_id: "second-set",
+    });
     return db;
   }
 

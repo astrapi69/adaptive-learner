@@ -314,19 +314,30 @@ button {
     border: none;
   }
 }
-@layer base { /* #3373 - a flex-item SVG may shrink to 0: a wrapping label squeezed icons. */
-  svg.lucide { flex-shrink: 0; }
+@layer base {
+  /* #3373 - a flex-item SVG may shrink to 0: a wrapping label squeezed icons. */
+  svg.lucide {
+    flex-shrink: 0;
+  }
 }
 
 /* #3371 - preflight is OFF, so a flex/grid <ul>/<ol> (rows or chips, never
    bullets) kept the UA disc, 40 px indent and margins. Zero specificity:
    utilities still win. Other lists declare their marker (list-reset.test.ts). */
 @layer base {
-  :where(ul, ol):where(.flex, .inline-flex, .grid) { list-style: none; margin: 0; padding: 0; }
+  :where(ul, ol):where(.flex, .inline-flex, .grid) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
 }
 
-@layer base { /* #3406 - a long h1 word widened the page; hyphenate, else break anywhere. */
-  :where(h1) { overflow-wrap: anywhere; hyphens: auto; }
+@layer base {
+  /* #3406 - a long h1 word widened the page; hyphenate, else break anywhere. */
+  :where(h1) {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
 }
 
 button:disabled {

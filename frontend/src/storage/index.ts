@@ -24,10 +24,10 @@
  * connections are expensive to reopen.
  */
 
-import {apiStorage} from "./api-storage";
-import {getDb} from "./dexie/db";
-import {dexieStorage} from "./dexie-storage";
-import type {IStorageService, StorageMode} from "./types";
+import { apiStorage } from "./api-storage";
+import { getDb } from "./dexie/db";
+import { dexieStorage } from "./dexie-storage";
+import type { IStorageService, StorageMode } from "./types";
 
 const STORAGE_MODE_KEY = "adaptive-learner.storage_mode";
 
@@ -37,13 +37,13 @@ const STORAGE_MODE_KEY = "adaptive-learner.storage_mode";
  * ``localStorage`` is unavailable (SSR, locked-down iframes).
  */
 function readPersistedMode(): StorageMode | null {
-    try {
-        const raw = localStorage.getItem(STORAGE_MODE_KEY);
-        if (raw === "api" || raw === "dexie") return raw;
-        return null;
-    } catch {
-        return null;
-    }
+  try {
+    const raw = localStorage.getItem(STORAGE_MODE_KEY);
+    if (raw === "api" || raw === "dexie") return raw;
+    return null;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -52,11 +52,11 @@ function readPersistedMode(): StorageMode | null {
  * backend (live-swap is not in scope for v0.7.0).
  */
 export function setPersistedStorageMode(mode: StorageMode): void {
-    try {
-        localStorage.setItem(STORAGE_MODE_KEY, mode);
-    } catch {
-        /* localStorage unavailable — silent no-op */
-    }
+  try {
+    localStorage.setItem(STORAGE_MODE_KEY, mode);
+  } catch {
+    /* localStorage unavailable — silent no-op */
+  }
 }
 
 /**
@@ -64,9 +64,9 @@ export function setPersistedStorageMode(mode: StorageMode): void {
  * ``VITE_STORAGE_MODE=dexie``; local dev leaves it empty.
  */
 function readBuildTimeMode(): StorageMode | null {
-    const raw = (import.meta.env.VITE_STORAGE_MODE as string | undefined) ?? "";
-    if (raw === "api" || raw === "dexie") return raw;
-    return null;
+  const raw = (import.meta.env.VITE_STORAGE_MODE as string | undefined) ?? "";
+  if (raw === "api" || raw === "dexie") return raw;
+  return null;
 }
 
 /**
@@ -80,16 +80,16 @@ function readBuildTimeMode(): StorageMode | null {
  * mode is forced to ``"dexie"`` regardless of any persisted preference (#907).
  */
 export function isDexieOnlyBuild(): boolean {
-    return readBuildTimeMode() === "dexie";
+  return readBuildTimeMode() === "dexie";
 }
 
 export function resolveStorageMode(): StorageMode {
-    const buildTime = readBuildTimeMode();
-    // A dexie-only deployment (GH Pages / installed PWA) has no backend, so the
-    // build-time mode is authoritative — a stale persisted "api" preference
-    // cannot be honoured there and would 404 every request (#907).
-    if (buildTime === "dexie") return "dexie";
-    return readPersistedMode() ?? buildTime ?? "api";
+  const buildTime = readBuildTimeMode();
+  // A dexie-only deployment (GH Pages / installed PWA) has no backend, so the
+  // build-time mode is authoritative — a stale persisted "api" preference
+  // cannot be honoured there and would 404 every request (#907).
+  if (buildTime === "dexie") return "dexie";
+  return readPersistedMode() ?? buildTime ?? "api";
 }
 
 let cachedStorage: IStorageService | null = null;
@@ -99,10 +99,10 @@ let cachedStorage: IStorageService | null = null;
  * subsequent calls return the same instance.
  */
 export function getStorage(): IStorageService {
-    if (cachedStorage !== null) return cachedStorage;
-    const mode = resolveStorageMode();
-    cachedStorage = mode === "dexie" ? dexieStorage : apiStorage;
-    return cachedStorage;
+  if (cachedStorage !== null) return cachedStorage;
+  const mode = resolveStorageMode();
+  cachedStorage = mode === "dexie" ? dexieStorage : apiStorage;
+  return cachedStorage;
 }
 
 /**
@@ -112,7 +112,7 @@ export function getStorage(): IStorageService {
  * out of scope (the Settings UI persists + reloads instead).
  */
 export function _resetStorageCacheForTests(): void {
-    cachedStorage = null;
+  cachedStorage = null;
 }
 
 /**
@@ -121,25 +121,25 @@ export function _resetStorageCacheForTests(): void {
  * map (counting backend rows from the browser is not in scope).
  */
 export async function getStorageRowCounts(): Promise<Record<string, number>> {
-    const mode = resolveStorageMode();
-    if (mode !== "dexie") return {};
-    const db = getDb();
-    return {
-        users: await db.users.count(),
-        learningProjects: await db.learningProjects.count(),
-        learningProfiles: await db.learningProfiles.count(),
-        curricula: await db.curricula.count(),
-        learningTopics: await db.learningTopics.count(),
-        lessons: await db.lessons.count(),
-        learningSessions: await db.learningSessions.count(),
-        sessionMessages: await db.sessionMessages.count(),
-        sessionRatings: await db.sessionRatings.count(),
-        progressCommits: await db.progressCommits.count(),
-        stepEvaluations: await db.stepEvaluations.count(),
-        methodSwitches: await db.methodSwitches.count(),
-    };
+  const mode = resolveStorageMode();
+  if (mode !== "dexie") return {};
+  const db = getDb();
+  return {
+    users: await db.users.count(),
+    learningProjects: await db.learningProjects.count(),
+    learningProfiles: await db.learningProfiles.count(),
+    curricula: await db.curricula.count(),
+    learningTopics: await db.learningTopics.count(),
+    lessons: await db.lessons.count(),
+    learningSessions: await db.learningSessions.count(),
+    sessionMessages: await db.sessionMessages.count(),
+    sessionRatings: await db.sessionRatings.count(),
+    progressCommits: await db.progressCommits.count(),
+    stepEvaluations: await db.stepEvaluations.count(),
+    methodSwitches: await db.methodSwitches.count(),
+  };
 }
 
-export type {IStorageService, StorageMode} from "./types";
-export {apiStorage} from "./api-storage";
-export {dexieStorage} from "./dexie-storage";
+export type { IStorageService, StorageMode } from "./types";
+export { apiStorage } from "./api-storage";
+export { dexieStorage } from "./dexie-storage";

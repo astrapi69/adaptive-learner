@@ -20,7 +20,7 @@
  * setNavPosition("bottom"); // tab bar appears at once
  */
 
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "adaptive-learner.nav_position";
 const EVENT_NAME = "adaptive-learner:nav-position-changed";
@@ -75,6 +75,6 @@ export function setNavPosition(value: NavPosition): void {
     /* localStorage unavailable — best effort */
   }
   if (typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent(EVENT_NAME, {detail: {value}}));
+    window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: { value } }));
   }
 }

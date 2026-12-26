@@ -87,10 +87,26 @@ beforeEach(async () => {
 
 describe("the latest cached version of a set is the numerically highest (#3788)", () => {
   it.each([
-    { name: "a two-digit minor above a one-digit one", older: "1.9.3", newer: "1.10.0" },
-    { name: "a two-digit patch above a one-digit one", older: "1.0.9", newer: "1.0.10" },
-    { name: "a two-digit major above a one-digit one", older: "9.0.0", newer: "10.0.0" },
-    { name: "the plain case, which a string comparison gets right too", older: "1.2.0", newer: "1.3.0" },
+    {
+      name: "a two-digit minor above a one-digit one",
+      older: "1.9.3",
+      newer: "1.10.0",
+    },
+    {
+      name: "a two-digit patch above a one-digit one",
+      older: "1.0.9",
+      newer: "1.0.10",
+    },
+    {
+      name: "a two-digit major above a one-digit one",
+      older: "9.0.0",
+      newer: "10.0.0",
+    },
+    {
+      name: "the plain case, which a string comparison gets right too",
+      older: "1.2.0",
+      newer: "1.3.0",
+    },
   ])("$name: $newer over $older", async ({ older, newer }) => {
     // Seeded newest first and oldest first: the answer may not depend on
     // the order the rows come back in.

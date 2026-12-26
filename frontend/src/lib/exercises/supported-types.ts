@@ -18,12 +18,12 @@
 
 /** The core exercise types the app renders. */
 export const SUPPORTED_EXERCISE_TYPES: ReadonlySet<string> = new Set([
-    "matching",
-    "picture_choice",
-    "free_text",
-    "word_tiles",
-    "cloze",
-    "multiple_choice",
+  "matching",
+  "picture_choice",
+  "free_text",
+  "word_tiles",
+  "cloze",
+  "multiple_choice",
 ]);
 
 /** The ext: extension types this app has ADOPTED (#1579) - kept
@@ -32,16 +32,16 @@ export const SUPPORTED_EXERCISE_TYPES: ReadonlySet<string> = new Set([
  *  this set is locked to the load guard's SUPPORTED_EXTENSIONS
  *  (dispatcher and guard must agree: everything loadable is renderable). */
 export const SUPPORTED_EXT_EXERCISE_TYPES: ReadonlySet<string> = new Set([
-    "ext:al-categorization",
-    "ext:al-error-correction",
-    "ext:al-reading-comprehension",
-    "ext:al-graded-quiz",
-    "ext:al-dictation",
-    "ext:al-image-description",
-    "ext:al-speak-and-record",
-    "ext:al-audio-choice",
-    "ext:al-audio-tiles",
-    "ext:al-ordering",
-    "ext:al-parsons",
-    "ext:al-hotspot",
+  "ext:al-categorization",
+  "ext:al-error-correction",
+  "ext:al-reading-comprehension",
+  "ext:al-graded-quiz",
+  "ext:al-dictation",
+  "ext:al-image-description",
+  "ext:al-speak-and-record",
+  "ext:al-audio-choice",
+  "ext:al-audio-tiles",
+  "ext:al-ordering",
+  "ext:al-parsons",
+  "ext:al-hotspot",
 ]);

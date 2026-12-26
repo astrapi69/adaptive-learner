@@ -28,10 +28,10 @@
  * fallback)`` form is not) so that grep and this guard always agree.
  */
 
-import {readdirSync, readFileSync, statSync} from "node:fs";
-import {fileURLToPath} from "node:url";
-import {dirname, join} from "node:path";
-import {describe, expect, it} from "vitest";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+import { describe, expect, it } from "vitest";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SRC = join(HERE, "..");
@@ -43,19 +43,19 @@ const CONSUMER_ROOTS = ["components", "pages", "shared"] as const;
  * references; raising one is the deliberate act that belongs in a diff.
  */
 const LEGACY_ALIAS_PINS: Record<string, number> = {
-    bg: 5,
-    "bg-alt": 0,
-    surface: 103,
-    "surface-2": 31,
-    "surface-3": 0,
-    border: 53,
-    "border-strong": 48,
-    fg: 17,
-    "fg-inverted": 0,
-    text: 5,
-    "text-muted": 1,
-    muted: 0,
-    danger: 53,
+  bg: 5,
+  "bg-alt": 0,
+  surface: 103,
+  "surface-2": 31,
+  "surface-3": 0,
+  border: 53,
+  "border-strong": 48,
+  fg: 17,
+  "fg-inverted": 0,
+  text: 5,
+  "text-muted": 1,
+  muted: 0,
+  danger: 53,
 };
 
 /**
@@ -65,148 +65,164 @@ const LEGACY_ALIAS_PINS: Record<string, number> = {
  * failure, never as "nothing to check".
  */
 function parseLegacyAliases(css: string): string[] {
-    const start = css.indexOf("Legacy aliases");
-    if (start < 0) return [];
-    const rest = css.slice(start);
-    const declarationsFrom = rest.indexOf("*/") + 2;
-    const nextComment = rest.indexOf("/*", declarationsFrom);
-    const block = rest.slice(declarationsFrom, nextComment < 0 ? undefined : nextComment);
-    return [...block.matchAll(/^\s*--([a-z0-9-]+):/gm)].map((m) => m[1]);
+  const start = css.indexOf("Legacy aliases");
+  if (start < 0) return [];
+  const rest = css.slice(start);
+  const declarationsFrom = rest.indexOf("*/") + 2;
+  const nextComment = rest.indexOf("/*", declarationsFrom);
+  const block = rest.slice(
+    declarationsFrom,
+    nextComment < 0 ? undefined : nextComment,
+  );
+  return [...block.matchAll(/^\s*--([a-z0-9-]+):/gm)].map((m) => m[1]);
 }
 
 /** Consumer ``.ts``/``.tsx`` files under the three UI roots, tests excluded. */
 function walkConsumerFiles(): string[] {
-    const acc: string[] = [];
-    const visit = (dir: string): void => {
-        for (const entry of readdirSync(dir)) {
-            const full = join(dir, entry);
-            if (statSync(full).isDirectory()) {
-                visit(full);
-            } else if (/\.tsx?$/.test(entry) && !entry.includes(".test.")) {
-                acc.push(full);
-            }
-        }
-    };
-    for (const root of CONSUMER_ROOTS) visit(join(SRC, root));
-    return acc;
+  const acc: string[] = [];
+  const visit = (dir: string): void => {
+    for (const entry of readdirSync(dir)) {
+      const full = join(dir, entry);
+      if (statSync(full).isDirectory()) {
+        visit(full);
+      } else if (/\.tsx?$/.test(entry) && !entry.includes(".test.")) {
+        acc.push(full);
+      }
+    }
+  };
+  for (const root of CONSUMER_ROOTS) visit(join(SRC, root));
+  return acc;
 }
 
 /** Raw ``var(--<alias>)`` occurrences per alias, exact name only. */
-function countAliasRefs(sources: readonly string[], aliases: readonly string[]): Record<string, number> {
-    const counts: Record<string, number> = Object.fromEntries(aliases.map((alias) => [alias, 0]));
-    for (const code of sources) {
-        for (const alias of aliases) {
-            counts[alias] += code.split(`var(--${alias})`).length - 1;
-        }
+function countAliasRefs(
+  sources: readonly string[],
+  aliases: readonly string[],
+): Record<string, number> {
+  const counts: Record<string, number> = Object.fromEntries(
+    aliases.map((alias) => [alias, 0]),
+  );
+  for (const code of sources) {
+    for (const alias of aliases) {
+      counts[alias] += code.split(`var(--${alias})`).length - 1;
     }
-    return counts;
+  }
+  return counts;
 }
 
 /** Every pin/count mismatch, in both directions, as one line each. */
-function ratchetViolations(counts: Record<string, number>, pins: Record<string, number>): string[] {
-    const lines: string[] = [];
-    for (const alias of Object.keys(pins)) {
-        if (!(alias in counts)) {
-            lines.push(`--${alias}: pinned but not a legacy alias any more; drop the pin`);
-        }
+function ratchetViolations(
+  counts: Record<string, number>,
+  pins: Record<string, number>,
+): string[] {
+  const lines: string[] = [];
+  for (const alias of Object.keys(pins)) {
+    if (!(alias in counts)) {
+      lines.push(
+        `--${alias}: pinned but not a legacy alias any more; drop the pin`,
+      );
     }
-    for (const [alias, actual] of Object.entries(counts)) {
-        const pinned = pins[alias];
-        if (pinned === undefined) {
-            lines.push(`--${alias}: legacy alias without a pin; add it to LEGACY_ALIAS_PINS`);
-        } else if (actual > pinned) {
-            lines.push(
-                `--${alias}: ${actual} references, pinned ${pinned} (+${actual - pinned}); use the semantic token instead`,
-            );
-        } else if (actual < pinned) {
-            lines.push(
-                `--${alias}: ${actual} references, pinned ${pinned} (-${pinned - actual}); lower the pin in this PR`,
-            );
-        }
+  }
+  for (const [alias, actual] of Object.entries(counts)) {
+    const pinned = pins[alias];
+    if (pinned === undefined) {
+      lines.push(
+        `--${alias}: legacy alias without a pin; add it to LEGACY_ALIAS_PINS`,
+      );
+    } else if (actual > pinned) {
+      lines.push(
+        `--${alias}: ${actual} references, pinned ${pinned} (+${actual - pinned}); use the semantic token instead`,
+      );
+    } else if (actual < pinned) {
+      lines.push(
+        `--${alias}: ${actual} references, pinned ${pinned} (-${pinned - actual}); lower the pin in this PR`,
+      );
     }
-    return lines;
+  }
+  return lines;
 }
 
 describe("legacy alias ratchet: helpers (gate contract, #3051)", () => {
-    const pins = {surface: 2, border: 1};
+  const pins = { surface: 2, border: 1 };
 
-    it("passes when every count equals its pin", () => {
-        expect(ratchetViolations({surface: 2, border: 1}, pins)).toEqual([]);
-    });
+  it("passes when every count equals its pin", () => {
+    expect(ratchetViolations({ surface: 2, border: 1 }, pins)).toEqual([]);
+  });
 
-    it("names a grown alias with its delta", () => {
-        expect(ratchetViolations({surface: 3, border: 1}, pins)).toEqual([
-            expect.stringMatching(/^--surface: 3 references, pinned 2 \(\+1\)/),
-        ]);
-    });
+  it("names a grown alias with its delta", () => {
+    expect(ratchetViolations({ surface: 3, border: 1 }, pins)).toEqual([
+      expect.stringMatching(/^--surface: 3 references, pinned 2 \(\+1\)/),
+    ]);
+  });
 
-    it("flags an unexpected shrink so the pin gets lowered", () => {
-        expect(ratchetViolations({surface: 2, border: 0}, pins)).toEqual([
-            expect.stringMatching(/^--border: 0 references, pinned 1 \(-1\)/),
-        ]);
-    });
+  it("flags an unexpected shrink so the pin gets lowered", () => {
+    expect(ratchetViolations({ surface: 2, border: 0 }, pins)).toEqual([
+      expect.stringMatching(/^--border: 0 references, pinned 1 \(-1\)/),
+    ]);
+  });
 
-    it("flags an alias without a pin and a pin without an alias", () => {
-        expect(ratchetViolations({surface: 2, border: 1, fg: 0}, pins)).toEqual([
-            expect.stringMatching(/^--fg: legacy alias without a pin/),
-        ]);
-        expect(ratchetViolations({surface: 2}, pins)).toEqual([
-            expect.stringMatching(/^--border: pinned but not a legacy alias/),
-        ]);
-    });
+  it("flags an alias without a pin and a pin without an alias", () => {
+    expect(ratchetViolations({ surface: 2, border: 1, fg: 0 }, pins)).toEqual([
+      expect.stringMatching(/^--fg: legacy alias without a pin/),
+    ]);
+    expect(ratchetViolations({ surface: 2 }, pins)).toEqual([
+      expect.stringMatching(/^--border: pinned but not a legacy alias/),
+    ]);
+  });
 
-    it("counts raw var(--alias) occurrences per alias, exact name only", () => {
-        const code = 'className="bg-[var(--surface)] border-[var(--surface-2)]" /* var(--surface) */ var(--fg, red)';
-        expect(countAliasRefs([code], ["surface", "surface-2", "fg"])).toEqual({
-            surface: 2,
-            "surface-2": 1,
-            fg: 0,
-        });
+  it("counts raw var(--alias) occurrences per alias, exact name only", () => {
+    const code =
+      'className="bg-[var(--surface)] border-[var(--surface-2)]" /* var(--surface) */ var(--fg, red)';
+    expect(countAliasRefs([code], ["surface", "surface-2", "fg"])).toEqual({
+      surface: 2,
+      "surface-2": 1,
+      fg: 0,
     });
+  });
 
-    it("reads the alias names from the legacy block only", () => {
-        const css = [
-            ":root {",
-            "  --radius-1: 1px;",
-            "  /* Legacy aliases. Kept for old CSS. */",
-            "  --surface: var(--bg-surface);",
-            "  --danger: var(--error);",
-            "",
-            "  /* Theme-agnostic tokens. */",
-            "  --danger-fg: #ffffff;",
-            "}",
-        ].join("\n");
-        expect(parseLegacyAliases(css)).toEqual(["surface", "danger"]);
-    });
+  it("reads the alias names from the legacy block only", () => {
+    const css = [
+      ":root {",
+      "  --radius-1: 1px;",
+      "  /* Legacy aliases. Kept for old CSS. */",
+      "  --surface: var(--bg-surface);",
+      "  --danger: var(--error);",
+      "",
+      "  /* Theme-agnostic tokens. */",
+      "  --danger-fg: #ffffff;",
+      "}",
+    ].join("\n");
+    expect(parseLegacyAliases(css)).toEqual(["surface", "danger"]);
+  });
 
-    it("yields nothing when the legacy block is absent (the gate then fails closed)", () => {
-        expect(parseLegacyAliases(":root { --surface: red; }")).toEqual([]);
-    });
+  it("yields nothing when the legacy block is absent (the gate then fails closed)", () => {
+    expect(parseLegacyAliases(":root { --surface: red; }")).toEqual([]);
+  });
 });
 
 describe("legacy alias ratchet: consumer TypeScript (#3051)", () => {
-    const aliases = parseLegacyAliases(readFileSync(LEGACY_HEAD_CSS, "utf-8"));
-    const files = walkConsumerFiles();
-    const counts = countAliasRefs(
-        files.map((file) => readFileSync(file, "utf-8")),
-        aliases,
-    );
+  const aliases = parseLegacyAliases(readFileSync(LEGACY_HEAD_CSS, "utf-8"));
+  const files = walkConsumerFiles();
+  const counts = countAliasRefs(
+    files.map((file) => readFileSync(file, "utf-8")),
+    aliases,
+  );
 
-    it("reads a non-trivial legacy alias block (fail closed)", () => {
-        expect(aliases.length).toBeGreaterThanOrEqual(10);
-    });
+  it("reads a non-trivial legacy alias block (fail closed)", () => {
+    expect(aliases.length).toBeGreaterThanOrEqual(10);
+  });
 
-    it("scans a non-trivial consumer scope (fail closed)", () => {
-        expect(files.length).toBeGreaterThan(300);
-    });
+  it("scans a non-trivial consumer scope (fail closed)", () => {
+    expect(files.length).toBeGreaterThan(300);
+  });
 
-    it("every legacy alias count equals its pin", () => {
-        const violations = ratchetViolations(counts, LEGACY_ALIAS_PINS);
-        expect(
-            violations,
-            `legacy alias references drifted from LEGACY_ALIAS_PINS ` +
-                `(scanned ${files.length} files under src/{${CONSUMER_ROOTS.join(",")}}):\n` +
-                `${violations.join("\n")}\nmeasured: ${JSON.stringify(counts)}`,
-        ).toEqual([]);
-    });
+  it("every legacy alias count equals its pin", () => {
+    const violations = ratchetViolations(counts, LEGACY_ALIAS_PINS);
+    expect(
+      violations,
+      `legacy alias references drifted from LEGACY_ALIAS_PINS ` +
+        `(scanned ${files.length} files under src/{${CONSUMER_ROOTS.join(",")}}):\n` +
+        `${violations.join("\n")}\nmeasured: ${JSON.stringify(counts)}`,
+    ).toEqual([]);
+  });
 });

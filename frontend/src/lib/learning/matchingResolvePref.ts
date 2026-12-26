@@ -18,46 +18,48 @@ export type MatchingResolveEffect = "slide" | "color" | "connect" | "stack";
 const KEY = "adaptive-learner.matching.resolve_effect";
 
 const VALID: readonly MatchingResolveEffect[] = [
-    "slide",
-    "color",
-    "connect",
-    "stack",
+  "slide",
+  "color",
+  "connect",
+  "stack",
 ];
 
 export const DEFAULT_RESOLVE_EFFECT: MatchingResolveEffect = "slide";
 
 export const MATCHING_RESOLVE_EFFECT_OPTIONS: readonly MatchingResolveEffect[] =
-    VALID;
+  VALID;
 
 /** Dispatched on the window when the preference changes in THIS tab
  *  (the native ``storage`` event only fires in other tabs). */
 export const MATCHING_RESOLVE_PREF_CHANGE_EVENT =
-    "adaptive-learner:matching-resolve-pref";
+  "adaptive-learner:matching-resolve-pref";
 
 /** The configured resolve effect, falling back to the default for an
  *  unset / unrecognised value. */
 export function readMatchingResolveEffect(): MatchingResolveEffect {
-    try {
-        const raw = localStorage.getItem(KEY);
-        if (raw && (VALID as string[]).includes(raw)) {
-            return raw as MatchingResolveEffect;
-        }
-    } catch {
-        /* no-op: storage unavailable */
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw && (VALID as string[]).includes(raw)) {
+      return raw as MatchingResolveEffect;
     }
-    return DEFAULT_RESOLVE_EFFECT;
+  } catch {
+    /* no-op: storage unavailable */
+  }
+  return DEFAULT_RESOLVE_EFFECT;
 }
 
 /** Persist the resolve effect and dispatch
  *  {@link MATCHING_RESOLVE_PREF_CHANGE_EVENT} so same-tab listeners
  *  refresh. */
-export function writeMatchingResolveEffect(effect: MatchingResolveEffect): void {
-    try {
-        localStorage.setItem(KEY, effect);
-        if (typeof window !== "undefined") {
-            window.dispatchEvent(new Event(MATCHING_RESOLVE_PREF_CHANGE_EVENT));
-        }
-    } catch {
-        /* no-op: storage unavailable */
+export function writeMatchingResolveEffect(
+  effect: MatchingResolveEffect,
+): void {
+  try {
+    localStorage.setItem(KEY, effect);
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event(MATCHING_RESOLVE_PREF_CHANGE_EVENT));
     }
+  } catch {
+    /* no-op: storage unavailable */
+  }
 }

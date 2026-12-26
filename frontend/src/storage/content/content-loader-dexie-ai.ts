@@ -19,7 +19,11 @@ import type {
 import { getDb } from "../dexie/db";
 import type { AiValidationResultRow } from "../dexie/db-rows";
 import { ApiError } from "../../api/client";
-import { aiComplete, aiCompleteWithMeta, resolveModel } from "../ai/ai-providers";
+import {
+  aiComplete,
+  aiCompleteWithMeta,
+  resolveModel,
+} from "../ai/ai-providers";
 import type { AIProvider } from "../../lib/constants";
 import {
   buildAiValidationMessages,
@@ -68,7 +72,8 @@ export async function aiValidateDexie(
     maxTokens: 1500,
   });
   const parsed = parseAiValidationResult(raw);
-  if (!parsed) throw new ApiError(502, "AI validation response was not valid JSON");
+  if (!parsed)
+    throw new ApiError(502, "AI validation response was not valid JSON");
   return parsed;
 }
 
@@ -79,7 +84,10 @@ async function resolveDexieAiConfig(
   userId: string,
 ): Promise<{ provider: AIProvider; model: string; apiKey: string }> {
   const db = getDb();
-  const settings = await db.userSettings.where("user_id").equals(userId).first();
+  const settings = await db.userSettings
+    .where("user_id")
+    .equals(userId)
+    .first();
   if (!settings) throw new ApiError(400, "No settings for user");
   const bag = settings as unknown as Record<string, unknown>;
   const provider = bag.active_provider as AIProvider | undefined;
@@ -153,12 +161,16 @@ export async function getAiValidationCacheDexie(
 }
 
 /** #3412: every cached report, for the backup's ai_validation_results block. */
-export async function listAiValidationCacheDexie(): Promise<AiValidationCacheRecord[]> {
+export async function listAiValidationCacheDexie(): Promise<
+  AiValidationCacheRecord[]
+> {
   const rows = await getDb().aiValidationResults.toArray();
   return rows.map(rowToAiValidationRecord);
 }
 
-function rowToAiValidationRecord(row: AiValidationResultRow): AiValidationCacheRecord {
+function rowToAiValidationRecord(
+  row: AiValidationResultRow,
+): AiValidationCacheRecord {
   return {
     source: row.source,
     set_id: row.set_id,

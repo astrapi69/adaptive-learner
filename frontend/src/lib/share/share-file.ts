@@ -17,8 +17,8 @@
 
 /** The part of ``Navigator`` this module uses; injectable for tests. */
 export interface ShareNavigator {
-    share?: (data: ShareData) => Promise<void>;
-    canShare?: (data: ShareData) => boolean;
+  share?: (data: ShareData) => Promise<void>;
+  canShare?: (data: ShareData) => boolean;
 }
 
 /** What became of the file. */
@@ -26,25 +26,31 @@ export type ShareFileOutcome = "shared" | "cancelled" | "downloaded";
 
 /** Dependencies of {@link shareFileOrDownload}. */
 export interface ShareFileDeps {
-    /** Saves the file when sharing is not possible; may save another format. */
-    download: (blob: Blob, filename: string) => void | Promise<void>;
-    /** Defaults to the browser's ``navigator``. */
-    nav?: ShareNavigator;
+  /** Saves the file when sharing is not possible; may save another format. */
+  download: (blob: Blob, filename: string) => void | Promise<void>;
+  /** Defaults to the browser's ``navigator``. */
+  nav?: ShareNavigator;
 }
 
 function browserNavigator(): ShareNavigator | undefined {
-    return typeof navigator === "undefined" ? undefined : (navigator as ShareNavigator);
+  return typeof navigator === "undefined"
+    ? undefined
+    : (navigator as ShareNavigator);
 }
 
 function canShareFile(nav: ShareNavigator | undefined, file: File): boolean {
-    if (!nav || typeof nav.share !== "function" || typeof nav.canShare !== "function") {
-        return false;
-    }
-    try {
-        return nav.canShare({files: [file]});
-    } catch {
-        return false;
-    }
+  if (
+    !nav ||
+    typeof nav.share !== "function" ||
+    typeof nav.canShare !== "function"
+  ) {
+    return false;
+  }
+  try {
+    return nav.canShare({ files: [file] });
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -57,9 +63,13 @@ function canShareFile(nav: ShareNavigator | undefined, file: File): boolean {
  * @param userAgent - Defaults to the browser's own.
  */
 export function sharesZipFiles(
-    userAgent: string = typeof navigator === "undefined" ? "" : navigator.userAgent,
+  userAgent: string = typeof navigator === "undefined"
+    ? ""
+    : navigator.userAgent,
 ): boolean {
-    return userAgent.includes("AppleWebKit/") && !/Chrom(e|ium)\//.test(userAgent);
+  return (
+    userAgent.includes("AppleWebKit/") && !/Chrom(e|ium)\//.test(userAgent)
+  );
 }
 
 /**
@@ -68,9 +78,14 @@ export function sharesZipFiles(
  *
  * @param nav - Defaults to the browser's ``navigator``.
  */
-export function canShareFiles(nav: ShareNavigator | undefined = browserNavigator()): boolean {
-    if (typeof File === "undefined") return false;
-    return canShareFile(nav, new File(["probe"], "probe.txt", {type: "text/plain"}));
+export function canShareFiles(
+  nav: ShareNavigator | undefined = browserNavigator(),
+): boolean {
+  if (typeof File === "undefined") return false;
+  return canShareFile(
+    nav,
+    new File(["probe"], "probe.txt", { type: "text/plain" }),
+  );
 }
 
 /**
@@ -85,21 +100,22 @@ export function canShareFiles(nav: ShareNavigator | undefined = browserNavigator
  *   ``"downloaded"``.
  */
 export async function shareFileOrDownload(
-    blob: Blob,
-    filename: string,
-    title: string,
-    deps: ShareFileDeps,
+  blob: Blob,
+  filename: string,
+  title: string,
+  deps: ShareFileDeps,
 ): Promise<ShareFileOutcome> {
-    const nav = "nav" in deps ? deps.nav : browserNavigator();
-    const file = new File([blob], filename, {type: blob.type});
-    if (canShareFile(nav, file) && nav?.share) {
-        try {
-            await nav.share({files: [file], title});
-            return "shared";
-        } catch (err) {
-            if (err instanceof DOMException && err.name === "AbortError") return "cancelled";
-        }
+  const nav = "nav" in deps ? deps.nav : browserNavigator();
+  const file = new File([blob], filename, { type: blob.type });
+  if (canShareFile(nav, file) && nav?.share) {
+    try {
+      await nav.share({ files: [file], title });
+      return "shared";
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError")
+        return "cancelled";
     }
-    await deps.download(blob, filename);
-    return "downloaded";
+  }
+  await deps.download(blob, filename);
+  return "downloaded";
 }

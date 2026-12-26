@@ -37,11 +37,36 @@ describe("baseLanguage", () => {
 
 describe("buildContentTree", () => {
   const sets = [
-    entry({ id: "fr-a1-from-de", target_language: "fr", source_language: "de", level: "A1" }),
-    entry({ id: "fr-a2-from-de", target_language: "fr", source_language: "de", level: "A2" }),
-    entry({ id: "es-a1-from-de", target_language: "es", source_language: "de", level: "A1" }),
-    entry({ id: "fr-a1-from-en", target_language: "fr", source_language: "en", level: "A1" }),
-    entry({ id: "es-a1-from-en", target_language: "es", source_language: "en", level: "A1" }),
+    entry({
+      id: "fr-a1-from-de",
+      target_language: "fr",
+      source_language: "de",
+      level: "A1",
+    }),
+    entry({
+      id: "fr-a2-from-de",
+      target_language: "fr",
+      source_language: "de",
+      level: "A2",
+    }),
+    entry({
+      id: "es-a1-from-de",
+      target_language: "es",
+      source_language: "de",
+      level: "A1",
+    }),
+    entry({
+      id: "fr-a1-from-en",
+      target_language: "fr",
+      source_language: "en",
+      level: "A1",
+    }),
+    entry({
+      id: "es-a1-from-en",
+      target_language: "es",
+      source_language: "en",
+      level: "A1",
+    }),
   ];
 
   it("puts the active source language in primary, others in other", () => {
@@ -194,13 +219,21 @@ describe("buildContentTree", () => {
       }),
     ];
     const tree = buildContentTree(sameDomain, ["de"]);
-    expect(tree.knowledge[0].sets.map((s) => s.id)).toEqual(["yak", "aardvark"]);
+    expect(tree.knowledge[0].sets.map((s) => s.id)).toEqual([
+      "yak",
+      "aardvark",
+    ]);
   });
 
   it("falls back to a stable title sort when download times are missing/equal (#1241)", () => {
     const noTimestamps = [
       entry({ id: "zeta", source_language: "de", level: "A1", title: "Zeta" }),
-      entry({ id: "alpha", source_language: "de", level: "A1", title: "Alpha" }),
+      entry({
+        id: "alpha",
+        source_language: "de",
+        level: "A1",
+        title: "Alpha",
+      }),
       entry({
         id: "beta",
         source_language: "de",

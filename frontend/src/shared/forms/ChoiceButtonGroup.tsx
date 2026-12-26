@@ -98,7 +98,8 @@ export default function ChoiceButtonGroup({
             disabled={disabled}
             onClick={inert ? undefined : () => onChange(opt.value)}
             data-testid={
-              opt.testId ?? (testIdPrefix ? `${testIdPrefix}-${index}` : undefined)
+              opt.testId ??
+              (testIdPrefix ? `${testIdPrefix}-${index}` : undefined)
             }
             data-selected={selected ? "true" : undefined}
             data-state={state}

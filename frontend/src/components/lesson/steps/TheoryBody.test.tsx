@@ -14,7 +14,9 @@ describe("TheoryBody images (#3803)", () => {
     render(
       <TheoryBody
         testId="lesson-theory-body"
-        body={"Text.\n\n![Probebild](https://probe-image.example/p.png?from=theory)"}
+        body={
+          "Text.\n\n![Probebild](https://probe-image.example/p.png?from=theory)"
+        }
       />,
     );
     const body = screen.getByTestId("lesson-theory-body");
@@ -28,7 +30,9 @@ describe("TheoryBody images (#3803)", () => {
   });
 
   it("renders a same-origin image as an image, as before", () => {
-    render(<TheoryBody testId="lesson-theory-body" body="![Skizze](/skizze.png)" />);
+    render(
+      <TheoryBody testId="lesson-theory-body" body="![Skizze](/skizze.png)" />,
+    );
     const img = screen.getByTestId("lesson-theory-body").querySelector("img");
     expect(img).toHaveAttribute("src", "/skizze.png");
     expect(img).toHaveAttribute("alt", "Skizze");

@@ -14,7 +14,10 @@ function resolver(displayLang: string): Intl.DisplayNames | null {
   if (cache.has(displayLang)) return cache.get(displayLang) ?? null;
   let instance: Intl.DisplayNames | null = null;
   try {
-    if (typeof Intl !== "undefined" && typeof Intl.DisplayNames === "function") {
+    if (
+      typeof Intl !== "undefined" &&
+      typeof Intl.DisplayNames === "function"
+    ) {
       instance = new Intl.DisplayNames([displayLang], { type: "language" });
     }
   } catch {
@@ -54,13 +57,46 @@ export function languageDisplayName(code: string, displayLang: string): string {
  * Covers every language in the content catalogue plus all UI-catalogue codes.
  */
 const LANGUAGE_REGION: Record<string, string> = {
-  de: "DE", en: "GB", es: "ES", fr: "FR", it: "IT", pt: "PT",
-  nl: "NL", pl: "PL", ru: "RU", uk: "UA", tr: "TR", el: "GR",
-  sv: "SE", da: "DK", no: "NO", fi: "FI", cs: "CZ", sk: "SK",
-  hu: "HU", ro: "RO", bg: "BG", hr: "HR", sr: "RS", sl: "SI",
-  ja: "JP", ko: "KR", zh: "CN", hi: "IN", id: "ID", th: "TH",
-  vi: "VN", ar: "SA", he: "IL", fa: "IR", ur: "PK", bn: "BD",
-  ms: "MY", tl: "PH", sw: "KE", af: "ZA",
+  de: "DE",
+  en: "GB",
+  es: "ES",
+  fr: "FR",
+  it: "IT",
+  pt: "PT",
+  nl: "NL",
+  pl: "PL",
+  ru: "RU",
+  uk: "UA",
+  tr: "TR",
+  el: "GR",
+  sv: "SE",
+  da: "DK",
+  no: "NO",
+  fi: "FI",
+  cs: "CZ",
+  sk: "SK",
+  hu: "HU",
+  ro: "RO",
+  bg: "BG",
+  hr: "HR",
+  sr: "RS",
+  sl: "SI",
+  ja: "JP",
+  ko: "KR",
+  zh: "CN",
+  hi: "IN",
+  id: "ID",
+  th: "TH",
+  vi: "VN",
+  ar: "SA",
+  he: "IL",
+  fa: "IR",
+  ur: "PK",
+  bn: "BD",
+  ms: "MY",
+  tl: "PH",
+  sw: "KE",
+  af: "ZA",
 };
 
 const REGIONAL_INDICATOR_A = 0x1f1e6;

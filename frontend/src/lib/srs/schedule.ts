@@ -15,7 +15,8 @@ import schedule from "../../data/srs/schedule.json";
 
 /** Review interval in days, indexed by the correct streak; the last band
  *  is open-ended. */
-export const SRS_INTERVAL_DAYS_BY_STREAK: readonly number[] = schedule.interval_days_by_streak;
+export const SRS_INTERVAL_DAYS_BY_STREAK: readonly number[] =
+  schedule.interval_days_by_streak;
 
 /** #594 Hint Economy: multiplier for a hint-assisted last answer. */
 export const HINT_INTERVAL_FACTOR: number = schedule.hint_interval_factor;
@@ -29,6 +30,6 @@ export const SRS_MASTERY_THRESHOLD: number = schedule.mastery_threshold;
 /** The review interval in days for a correct streak. A negative streak
  *  counts as none; a streak beyond the last band takes the last band. */
 export function intervalDaysForStreak(correctStreak: number): number {
-    const bands = SRS_INTERVAL_DAYS_BY_STREAK;
-    return bands[Math.min(Math.max(correctStreak, 0), bands.length - 1)];
+  const bands = SRS_INTERVAL_DAYS_BY_STREAK;
+  return bands[Math.min(Math.max(correctStreak, 0), bands.length - 1)];
 }

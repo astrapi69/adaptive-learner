@@ -78,7 +78,12 @@ export default function ContentShareDialog({
   // advisory only.
   const renderAiIssues = () => {
     if (!aiResult) return null;
-    const fixBtn = (fixKey: string, kind: "card" | "step", targetId: string, text: string) =>
+    const fixBtn = (
+      fixKey: string,
+      kind: "card" | "step",
+      targetId: string,
+      text: string,
+    ) =>
       text ? (
         appliedFixes.has(fixKey) ? (
           <span className="content-ai-applied">
@@ -98,9 +103,15 @@ export default function ContentShareDialog({
         )
       ) : null;
     return (
-      <ul className="content-ai-issues list-disc" data-testid="content-ai-issues">
+      <ul
+        className="content-ai-issues list-disc"
+        data-testid="content-ai-issues"
+      >
         {aiResult.translation_issues.map((it, i) => (
-          <li key={`tr-${i}`} className="content-ai-issue content-ai-issue-warn">
+          <li
+            key={`tr-${i}`}
+            className="content-ai-issue content-ai-issue-warn"
+          >
             <span>
               {it.card_id}: {it.issue}
               {it.suggestion && ` → ${it.suggestion}`}
@@ -109,7 +120,10 @@ export default function ContentShareDialog({
           </li>
         ))}
         {aiResult.grammar_issues.map((it, i) => (
-          <li key={`gr-${i}`} className="content-ai-issue content-ai-issue-warn">
+          <li
+            key={`gr-${i}`}
+            className="content-ai-issue content-ai-issue-warn"
+          >
             <span>
               {it.step_id}: {it.issue}
               {it.correction && ` → ${it.correction}`}
@@ -130,7 +144,10 @@ export default function ContentShareDialog({
           </li>
         ))}
         {aiResult.cultural_flags.map((flag, i) => (
-          <li key={`cf-${i}`} className="content-ai-issue content-ai-issue-flag">
+          <li
+            key={`cf-${i}`}
+            className="content-ai-issue content-ai-issue-flag"
+          >
             {flag}
           </li>
         ))}
@@ -163,7 +180,10 @@ export default function ContentShareDialog({
       onClose={closeShareModal}
       aiSection={
         shareResult && hasKey ? (
-          <section className="content-ai-validation" data-testid="content-ai-validation">
+          <section
+            className="content-ai-validation"
+            data-testid="content-ai-validation"
+          >
             {!aiResult && !aiRunning && (
               <>
                 <p className="content-ai-intro text-sm text-fg-muted">
@@ -205,19 +225,30 @@ export default function ContentShareDialog({
             )}
             {aiRunning && (
               <p data-testid="content-ai-running">
-                {t("content.ai_validation.running", "AI is reviewing your lesson…")}
+                {t(
+                  "content.ai_validation.running",
+                  "AI is reviewing your lesson…",
+                )}
               </p>
             )}
             {aiResult && (
               <div data-testid="content-ai-result">
                 <p
                   className={
-                    aiResult.overall === "pass" ? "content-share-passed" : "content-share-failed"
+                    aiResult.overall === "pass"
+                      ? "content-share-passed"
+                      : "content-share-failed"
                   }
                 >
                   {aiResult.overall === "pass"
-                    ? t("content.ai_validation.ai_passed", "AI review: looks good.")
-                    : t("content.ai_validation.ai_review", "AI review: suggestions below.")}{" "}
+                    ? t(
+                        "content.ai_validation.ai_passed",
+                        "AI review: looks good.",
+                      )
+                    : t(
+                        "content.ai_validation.ai_review",
+                        "AI review: suggestions below.",
+                      )}{" "}
                   ({t("content.ai_validation.score", "score")}:{" "}
                   {aiResult.quality_score.toFixed(2)})
                 </p>

@@ -18,7 +18,7 @@
  * Pure + input-immutable.
  */
 
-import type {ContentLessonExercise} from "../../storage/types";
+import type { ContentLessonExercise } from "../../storage/types";
 
 /** Words shorter than this are skipped when choosing the new blank — they
  *  are usually articles / prepositions, not meaningful targets. */
@@ -34,23 +34,23 @@ const WORD_RE = /[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu;
  * not match the blanks, or a blank has no answer).
  */
 function fillClozeBlanks(exercise: ContentLessonExercise): string | null {
-    const {sentence, blanks} = exercise;
-    if (!sentence || !blanks || blanks.length === 0) return null;
-    const segments = sentence.split("___");
-    if (segments.length !== blanks.length + 1) return null;
-    let out = segments[0];
-    for (let i = 0; i < blanks.length; i++) {
-        const answer = blanks[i].accept?.[0];
-        if (!answer) return null;
-        out += answer + segments[i + 1];
-    }
-    return out;
+  const { sentence, blanks } = exercise;
+  if (!sentence || !blanks || blanks.length === 0) return null;
+  const segments = sentence.split("___");
+  if (segments.length !== blanks.length + 1) return null;
+  let out = segments[0];
+  for (let i = 0; i < blanks.length; i++) {
+    const answer = blanks[i].accept?.[0];
+    if (!answer) return null;
+    out += answer + segments[i + 1];
+  }
+  return out;
 }
 
 /** The chosen new blank: the word + its character offset in the sentence. */
 interface ContextWord {
-    word: string;
-    index: number;
+  word: string;
+  index: number;
 }
 
 /**
@@ -61,20 +61,20 @@ interface ContextWord {
  * word (never a substring of a longer one) without a dynamic RegExp.
  */
 function pickContextWord(
-    fullSentence: string,
-    answers: readonly string[],
+  fullSentence: string,
+  answers: readonly string[],
 ): ContextWord | null {
-    const answerSet = new Set(answers.map((a) => a.toLowerCase()));
-    let best: ContextWord | null = null;
-    for (const match of fullSentence.matchAll(WORD_RE)) {
-        const word = match[0];
-        if (word.length < MIN_CONTEXT_WORD_LEN) continue;
-        if (answerSet.has(word.toLowerCase())) continue;
-        if (best === null || word.length > best.word.length) {
-            best = {word, index: match.index};
-        }
+  const answerSet = new Set(answers.map((a) => a.toLowerCase()));
+  let best: ContextWord | null = null;
+  for (const match of fullSentence.matchAll(WORD_RE)) {
+    const word = match[0];
+    if (word.length < MIN_CONTEXT_WORD_LEN) continue;
+    if (answerSet.has(word.toLowerCase())) continue;
+    if (best === null || word.length > best.word.length) {
+      best = { word, index: match.index };
     }
-    return best;
+  }
+  return best;
 }
 
 /**
@@ -85,25 +85,25 @@ function pickContextWord(
  * @param exercise - A cloze exercise (any other type returns ``null``).
  */
 export function reverseCloze(
-    exercise: ContentLessonExercise,
+  exercise: ContentLessonExercise,
 ): ContentLessonExercise | null {
-    if (exercise.type !== "cloze") return null;
-    const full = fillClozeBlanks(exercise);
-    if (!full) return null;
-    const answers = (exercise.blanks ?? [])
-        .map((b) => b.accept?.[0] ?? "")
-        .filter((a) => a !== "");
-    const chosen = pickContextWord(full, answers);
-    if (!chosen) return null;
-    const sentence =
-        full.slice(0, chosen.index) +
-        "___" +
-        full.slice(chosen.index + chosen.word.length);
-    return {
-        ...exercise,
-        sentence,
-        blanks: [{accept: [chosen.word]}],
-        cloze_mode: "type",
-        distractors: [],
-    };
+  if (exercise.type !== "cloze") return null;
+  const full = fillClozeBlanks(exercise);
+  if (!full) return null;
+  const answers = (exercise.blanks ?? [])
+    .map((b) => b.accept?.[0] ?? "")
+    .filter((a) => a !== "");
+  const chosen = pickContextWord(full, answers);
+  if (!chosen) return null;
+  const sentence =
+    full.slice(0, chosen.index) +
+    "___" +
+    full.slice(chosen.index + chosen.word.length);
+  return {
+    ...exercise,
+    sentence,
+    blanks: [{ accept: [chosen.word] }],
+    cloze_mode: "type",
+    distractors: [],
+  };
 }

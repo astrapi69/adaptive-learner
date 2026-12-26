@@ -31,14 +31,19 @@ async function startSession(): Promise<string> {
     timeframe: "1w",
     daily_minutes: 10,
   });
-  await dexieStorage.settings.setApiKey(u.id, { provider: "anthropic", key: "sk-fake" });
-  return (await dexieStorage.session.start({ project_id: p.id, lang: "en" })).session.id;
+  await dexieStorage.settings.setApiKey(u.id, {
+    provider: "anthropic",
+    key: "sk-fake",
+  });
+  return (await dexieStorage.session.start({ project_id: p.id, lang: "en" }))
+    .session.id;
 }
 
 beforeEach(async () => {
   await _resetDbForTests();
   const { IDBFactory } = await import("fake-indexeddb");
-  (globalThis as unknown as { indexedDB: IDBFactory }).indexedDB = new IDBFactory();
+  (globalThis as unknown as { indexedDB: IDBFactory }).indexedDB =
+    new IDBFactory();
 });
 
 afterEach(async () => {
@@ -55,7 +60,10 @@ describe("Dexie session flow ai_error_code (#3376)", () => {
   ])("a %i from the provider on /message is %s", async (status, code) => {
     const sessionId = await startSession();
     failWith(status);
-    const result = await dexieStorage.session.message(sessionId, { role: "user", content: "hi" });
+    const result = await dexieStorage.session.message(sessionId, {
+      role: "user",
+      content: "hi",
+    });
     expect(result.assistant_message).toBeNull();
     expect(result.ai_error).toMatch(/AI provider error/);
     expect(result.ai_error_code).toBe(code);

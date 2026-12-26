@@ -185,28 +185,36 @@ describe("useContentSetsData — lifecycle status survives a reload (status-rese
     // The storage layer returns the set with the default "active" status
     // (API mode has no status column; a fresh Dexie row reads active) — the
     // exact byte the bug produced. The store must overlay the deferral.
-    const set = entry({ id: "es-a1-from-de", cached_version: "1.0.0", status: "active" });
+    const set = entry({
+      id: "es-a1-from-de",
+      cached_version: "1.0.0",
+      status: "active",
+    });
     listSetsMock.mockResolvedValue({ sets: [set], sources: [] });
     storeSetStatus(set.source, set.id, "deferred");
 
     const { result } = renderHook(() => useContentSetsData());
     await waitFor(() => expect(result.current.loading).toBe(false));
 
-    expect(result.current.sets.find((s) => s.id === "es-a1-from-de")?.status).toBe(
-      "deferred",
-    );
+    expect(
+      result.current.sets.find((s) => s.id === "es-a1-from-de")?.status,
+    ).toBe("deferred");
   });
 
   it("leaves an unstored set at its own status (no spurious overlay)", async () => {
-    const set = entry({ id: "fr-a1-from-de", cached_version: "1.0.0", status: "active" });
+    const set = entry({
+      id: "fr-a1-from-de",
+      cached_version: "1.0.0",
+      status: "active",
+    });
     listSetsMock.mockResolvedValue({ sets: [set], sources: [] });
 
     const { result } = renderHook(() => useContentSetsData());
     await waitFor(() => expect(result.current.loading).toBe(false));
 
-    expect(result.current.sets.find((s) => s.id === "fr-a1-from-de")?.status).toBe(
-      "active",
-    );
+    expect(
+      result.current.sets.find((s) => s.id === "fr-a1-from-de")?.status,
+    ).toBe("active");
   });
 });
 
@@ -222,7 +230,11 @@ describe("useContentSetsData — handleRefresh hands back the fresh list (#3001)
     await waitFor(() => expect(result.current.loading).toBe(false));
 
     const deleted = entry({ id: "es-a1-from-de", cached_version: null });
-    const pending = entry({ id: "fr-a1-from-de", cached_version: "1.0.0", update_available: true });
+    const pending = entry({
+      id: "fr-a1-from-de",
+      cached_version: "1.0.0",
+      update_available: true,
+    });
     listSetsMock.mockResolvedValue({ sets: [deleted, pending], sources: [] });
     dismissSet(deleted.source, deleted.id);
 
@@ -257,7 +269,12 @@ describe("useContentSetsData — the one notice about retired sets (#4148)", () 
   });
 
   it("tells the learner once about a set its source no longer offers", async () => {
-    const gone = entry({ id: "psych-intro-from-de", title: "Psychologie", cached_version: "1.0.0", retired: true });
+    const gone = entry({
+      id: "psych-intro-from-de",
+      title: "Psychologie",
+      cached_version: "1.0.0",
+      retired: true,
+    });
     listSetsMock.mockResolvedValue({ sets: [gone], sources: [] });
 
     const { result } = renderHook(() => useContentSetsData());
@@ -265,7 +282,9 @@ describe("useContentSetsData — the one notice about retired sets (#4148)", () 
 
     expect(notify.info).toHaveBeenCalledTimes(1);
     expect(vi.mocked(notify.info).mock.calls[0][0]).toContain('"Psychologie"');
-    expect(result.current.sets.map((s) => s.id)).toEqual(["psych-intro-from-de"]);
+    expect(result.current.sets.map((s) => s.id)).toEqual([
+      "psych-intro-from-de",
+    ]);
 
     act(() => {
       void result.current.handleRefresh();
@@ -276,7 +295,10 @@ describe("useContentSetsData — the one notice about retired sets (#4148)", () 
 
   it("says nothing when no set is retired", async () => {
     listSetsMock.mockResolvedValue({
-      sets: [entry({ cached_version: "1.0.0" }), entry({ id: "fr-a1-from-de", retired: false })],
+      sets: [
+        entry({ cached_version: "1.0.0" }),
+        entry({ id: "fr-a1-from-de", retired: false }),
+      ],
       sources: [],
     });
 

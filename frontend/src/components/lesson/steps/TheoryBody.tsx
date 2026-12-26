@@ -59,11 +59,15 @@ export interface TheoryBodyProps {
   trailing?: ReactNode;
 }
 
-type MarkdownComponents = NonNullable<Parameters<typeof Markdown>[0]["components"]>;
+type MarkdownComponents = NonNullable<
+  Parameters<typeof Markdown>[0]["components"]
+>;
 
 /** The react-markdown element overrides: code blocks, table wrapper, step
  *  anchors, and images (another host's image becomes a link, #3803). */
-function markdownComponents(onAnchorClick?: (stepId: string) => void): MarkdownComponents {
+function markdownComponents(
+  onAnchorClick?: (stepId: string) => void,
+): MarkdownComponents {
   return {
     img: MarkdownImage,
     // Fenced code blocks (```python ...) render via the syntax-highlighted
@@ -111,14 +115,27 @@ function markdownComponents(onAnchorClick?: (stepId: string) => void): MarkdownC
 }
 
 /** The #139 external example link, rendered only when the author supplied one. */
-function TheoryExampleLink({ url, label }: { url: string; label: string | null }) {
+function TheoryExampleLink({
+  url,
+  label,
+}: {
+  url: string;
+  label: string | null;
+}) {
   const { t } = useI18n();
   return (
     <div className="mt-4">
       <Button asChild variant="outline" size="sm" className="min-h-11 gap-1.5">
-        <a href={url} target="_blank" rel="noopener noreferrer" data-testid="theory-example-link">
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testid="theory-example-link"
+        >
           <ExternalLink aria-hidden="true" />
-          {label?.trim() ? label : t("lesson.theory.view_example", "Beispiel ansehen")}
+          {label?.trim()
+            ? label
+            : t("lesson.theory.view_example", "Beispiel ansehen")}
         </a>
       </Button>
     </div>
@@ -137,7 +154,10 @@ export default function TheoryBody({
   leading,
   trailing,
 }: TheoryBodyProps) {
-  const rendered = useMemo(() => (rewrite ? rewrite(body) : body), [body, rewrite]);
+  const rendered = useMemo(
+    () => (rewrite ? rewrite(body) : body),
+    [body, rewrite],
+  );
   return (
     <div className="lesson-theory markdown-body" data-testid={testId}>
       {leading}
@@ -151,7 +171,9 @@ export default function TheoryBody({
       {examples && examples.length > 0 ? (
         <StepExamples examples={examples} context="theory" />
       ) : null}
-      {exampleUrl ? <TheoryExampleLink url={exampleUrl} label={exampleLabel} /> : null}
+      {exampleUrl ? (
+        <TheoryExampleLink url={exampleUrl} label={exampleLabel} />
+      ) : null}
       {trailing}
     </div>
   );

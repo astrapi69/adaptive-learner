@@ -95,7 +95,15 @@ export interface LessonRunnerProps {
 
 /** The policy's pinned mode around the chrome and content; ``"inherit"``
  *  (slice 4, the lesson) provides the learner's own choice off the source. */
-function RunnerMode({ mode, inheritMode, children }: { mode: RunnerPolicy["mode"]; inheritMode?: LessonMode; children: ReactNode }) {
+function RunnerMode({
+  mode,
+  inheritMode,
+  children,
+}: {
+  mode: RunnerPolicy["mode"];
+  inheritMode?: LessonMode;
+  children: ReactNode;
+}) {
   const resolved = mode === "inherit" ? (inheritMode ?? "practice") : mode;
   return <LessonModeProvider mode={resolved}>{children}</LessonModeProvider>;
 }
@@ -114,7 +122,9 @@ function stepIndexOf(source: RunnerSource): number {
  * round). A new section re-opens the steps; hint usage stays per run.
  */
 function resultsKeyOf(source: RunnerSource): string {
-  return source.sectionKey === undefined ? source.runKey : `${source.runKey}#${source.sectionKey}`;
+  return source.sectionKey === undefined
+    ? source.runKey
+    : `${source.runKey}#${source.sectionKey}`;
 }
 
 /**
@@ -197,7 +207,9 @@ function RunnerFooterForRun({
       nextLabel={source.nextLabel}
       onCheck={() => exerciseRef.current?.submit()}
       paused={source.pause?.paused}
-      onPause={source.pause ? source.pause.onToggle : source.pauseDialog?.onOpen}
+      onPause={
+        source.pause ? source.pause.onToggle : source.pauseDialog?.onOpen
+      }
       onExit={source.pauseDialog?.onExit}
       onEnd={source.pause?.onEnd}
       onSubmitAndAdvance={submitAndAdvance}
@@ -206,7 +218,15 @@ function RunnerFooterForRun({
 }
 
 /** The runner shell: status view, or the composed frame under ``{prefix}-page``. */
-export default function LessonRunner({ source, policy, summary, headerExtra, children, stepContent, onCheckedChange }: LessonRunnerProps) {
+export default function LessonRunner({
+  source,
+  policy,
+  summary,
+  headerExtra,
+  children,
+  stepContent,
+  onCheckedChange,
+}: LessonRunnerProps) {
   const prefix = policy.testIdPrefix;
   const index = stepIndexOf(source);
   const total = source.position?.total ?? 0;
@@ -215,8 +235,13 @@ export default function LessonRunner({ source, policy, summary, headerExtra, chi
 
   const runResults = useRunStepResults(resultsKeyOf(source));
   const progress = progressOf(policy, source, runResults);
-  const stepState = useLessonStepState({ currentStepIndex: index, stepId, progress });
-  const { exerciseRef, answerable, checked, enteredReviewed, enterStateRef } = stepState;
+  const stepState = useLessonStepState({
+    currentStepIndex: index,
+    stepId,
+    progress,
+  });
+  const { exerciseRef, answerable, checked, enteredReviewed, enterStateRef } =
+    stepState;
 
   // Slice 4: the lesson's tension / timed chrome reacts to the graded
   // answer; the shell reports every flip (including the per-step reset).
@@ -236,12 +261,21 @@ export default function LessonRunner({ source, policy, summary, headerExtra, chi
     clearHintUsage();
   }, [source.runKey]);
 
-  const statusKind = resolveRunnerStatusKind(source.setId !== "", source.status);
+  const statusKind = resolveRunnerStatusKind(
+    source.setId !== "",
+    source.status,
+  );
   // #3358 — the runner modes keep the screen on like a lesson does.
   const [keepScreenOn] = useState(readKeepScreenOn);
   useScreenWakeLock(keepScreenOn && statusKind === null && !source.isSummary);
   if (statusKind) {
-    return <PolicyStatusView policy={policy} kind={statusKind} error={source.error} />;
+    return (
+      <PolicyStatusView
+        policy={policy}
+        kind={statusKind}
+        error={source.error}
+      />
+    );
   }
 
   const isExerciseStep = isPlayableExerciseStep(source.step);
@@ -269,9 +303,17 @@ export default function LessonRunner({ source, policy, summary, headerExtra, chi
   };
 
   return (
-    <main id="main" className="lesson-page flex flex-col min-h-full" data-testid={`${prefix}-page`}>
+    <main
+      id="main"
+      className="lesson-page flex flex-col min-h-full"
+      data-testid={`${prefix}-page`}
+    >
       <FooterStatusProvider>
-        <RunnerHeader policy={policy} source={source} headerExtra={headerExtra} />
+        <RunnerHeader
+          policy={policy}
+          source={source}
+          headerExtra={headerExtra}
+        />
         <div
           ref={stepScrollRef}
           aria-hidden="true"

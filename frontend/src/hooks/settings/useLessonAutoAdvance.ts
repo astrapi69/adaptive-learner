@@ -23,7 +23,7 @@
  * tabs).
  */
 
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "adaptive-learner.lesson.auto_advance_enabled";
 const EVENT_NAME = "adaptive-learner:lesson-auto-advance-changed";
@@ -40,17 +40,17 @@ export const AUTO_ADVANCE_DELAY_MS = 650;
 /** Read whether auto-advance is enabled. Falls back to
  *  {@link DEFAULT_LESSON_AUTO_ADVANCE_ENABLED} when unset or unreadable. */
 export function readLessonAutoAdvanceEnabled(): boolean {
-    if (typeof localStorage === "undefined") {
-        return DEFAULT_LESSON_AUTO_ADVANCE_ENABLED;
-    }
-    try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw === "true") return true;
-        if (raw === "false") return false;
-    } catch {
-        /* no-op */
-    }
+  if (typeof localStorage === "undefined") {
     return DEFAULT_LESSON_AUTO_ADVANCE_ENABLED;
+  }
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw === "true") return true;
+    if (raw === "false") return false;
+  } catch {
+    /* no-op */
+  }
+  return DEFAULT_LESSON_AUTO_ADVANCE_ENABLED;
 }
 
 /**
@@ -59,30 +59,30 @@ export function readLessonAutoAdvanceEnabled(): boolean {
  * or another tab (storage event).
  */
 export function useLessonAutoAdvance(): boolean {
-    const [enabled, setEnabled] = useState<boolean>(() =>
-        readLessonAutoAdvanceEnabled(),
-    );
+  const [enabled, setEnabled] = useState<boolean>(() =>
+    readLessonAutoAdvanceEnabled(),
+  );
 
-    useEffect(() => {
-        if (
-            typeof window === "undefined" ||
-            typeof window.addEventListener !== "function"
-        ) {
-            return;
-        }
-        const handler = () => setEnabled(readLessonAutoAdvanceEnabled());
-        window.addEventListener(EVENT_NAME, handler);
-        const storageHandler = (e: StorageEvent) => {
-            if (e.key === STORAGE_KEY) setEnabled(readLessonAutoAdvanceEnabled());
-        };
-        window.addEventListener("storage", storageHandler);
-        return () => {
-            window.removeEventListener(EVENT_NAME, handler);
-            window.removeEventListener("storage", storageHandler);
-        };
-    }, []);
+  useEffect(() => {
+    if (
+      typeof window === "undefined" ||
+      typeof window.addEventListener !== "function"
+    ) {
+      return;
+    }
+    const handler = () => setEnabled(readLessonAutoAdvanceEnabled());
+    window.addEventListener(EVENT_NAME, handler);
+    const storageHandler = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY) setEnabled(readLessonAutoAdvanceEnabled());
+    };
+    window.addEventListener("storage", storageHandler);
+    return () => {
+      window.removeEventListener(EVENT_NAME, handler);
+      window.removeEventListener("storage", storageHandler);
+    };
+  }, []);
 
-    return enabled;
+  return enabled;
 }
 
 /**
@@ -91,16 +91,16 @@ export function useLessonAutoAdvance(): boolean {
  * reload). Storage / dispatch failures are swallowed (best effort).
  */
 export function setLessonAutoAdvanceEnabled(value: boolean): void {
-    try {
-        localStorage.setItem(STORAGE_KEY, value ? "true" : "false");
-    } catch {
-        /* localStorage unavailable — best effort */
+  try {
+    localStorage.setItem(STORAGE_KEY, value ? "true" : "false");
+  } catch {
+    /* localStorage unavailable — best effort */
+  }
+  try {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: { value } }));
     }
-    try {
-        if (typeof window !== "undefined") {
-            window.dispatchEvent(new CustomEvent(EVENT_NAME, {detail: {value}}));
-        }
-    } catch {
-        /* no-op */
-    }
+  } catch {
+    /* no-op */
+  }
 }

@@ -5,11 +5,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import Dashboard from "./Dashboard";
 import type { FeatureContext } from "../../features/featureConfig";
 import { TestFeatureProvider } from "../../features/testFeatureProvider";
-import type { LearningProfile, ProgressSummary, ToolRecommendation } from "../../types";
+import type {
+  LearningProfile,
+  ProgressSummary,
+  ToolRecommendation,
+} from "../../types";
 
 const mockNavigate = vi.fn();
 vi.mock("react-router", async () => {
-  const actual = await vi.importActual<typeof import("react-router")>("react-router");
+  const actual =
+    await vi.importActual<typeof import("react-router")>("react-router");
   return { ...actual, useNavigate: () => mockNavigate };
 });
 
@@ -19,7 +24,10 @@ const apiTools = vi.fn();
 const apiSpaced = vi.fn();
 const apiSettingsGet = vi.fn();
 vi.mock("../../api/client", async () => {
-  const actual = await vi.importActual<typeof import("../../api/client")>("../../api/client");
+  const actual =
+    await vi.importActual<typeof import("../../api/client")>(
+      "../../api/client",
+    );
   return {
     ...actual,
     api: {
@@ -157,7 +165,10 @@ const ACTIVITY = "/dashboard?tab=activity";
 // SESSION_START is disabled in Dexie mode without a key — the context that
 // engages the Dashboard's QuickStart gate + skip banner after the
 // feature-strategy migration (#286). In API mode the feature is active.
-const NO_AI_CONTEXT: Partial<FeatureContext> = { mode: "dexie", hasAiKey: false };
+const NO_AI_CONTEXT: Partial<FeatureContext> = {
+  mode: "dexie",
+  hasAiKey: false,
+};
 
 describe("Dashboard page", () => {
   beforeEach(async () => {
@@ -180,7 +191,8 @@ describe("Dashboard page", () => {
     });
     // Drop the module-level useApiKeyStatus cache so each
     // test's apiSettingsGet mock is honoured.
-    const { _resetApiKeyStatusCacheForTests } = await import("../../hooks/settings/useApiKeyStatus");
+    const { _resetApiKeyStatusCacheForTests } =
+      await import("../../hooks/settings/useApiKeyStatus");
     _resetApiKeyStatusCacheForTests();
     localStorage.clear();
     localStorage.setItem("adaptive-learner.project_id", "p1");
@@ -194,7 +206,9 @@ describe("Dashboard page", () => {
     localStorage.removeItem("adaptive-learner.project_id");
     renderDashboard();
     await waitFor(() => {
-      expect(mockNavigate).toHaveBeenCalledWith("/onboarding", { replace: true });
+      expect(mockNavigate).toHaveBeenCalledWith("/onboarding", {
+        replace: true,
+      });
     });
   });
 
@@ -227,10 +241,13 @@ describe("Dashboard page", () => {
     apiProfile.mockResolvedValue(PROFILE);
     apiProgress.mockResolvedValue(SUMMARY);
     apiTools.mockResolvedValue(TOOLS);
-    const offer = Object.assign(new Event("beforeinstallprompt", { cancelable: true }), {
-      prompt: async () => {},
-      userChoice: Promise.resolve({ outcome: "dismissed" as const }),
-    });
+    const offer = Object.assign(
+      new Event("beforeinstallprompt", { cancelable: true }),
+      {
+        prompt: async () => {},
+        userChoice: Promise.resolve({ outcome: "dismissed" as const }),
+      },
+    );
     window.dispatchEvent(offer);
     try {
       renderDashboard();
@@ -263,7 +280,9 @@ describe("Dashboard page", () => {
 
   it("renders empty states when the profile is 404", async () => {
     const { ApiError } = await import("../../api/client");
-    apiProfile.mockRejectedValue(new ApiError(404, "No assessment profile yet."));
+    apiProfile.mockRejectedValue(
+      new ApiError(404, "No assessment profile yet."),
+    );
     apiProgress.mockResolvedValue({ tracking: undefined } as ProgressSummary);
     apiTools.mockResolvedValue([]);
     renderDashboard(undefined, ACTIVITY);
@@ -314,7 +333,9 @@ describe("Dashboard page", () => {
     renderDashboard(undefined, ACTIVITY);
     await screen.findByTestId("dashboard");
     expect(await screen.findByTestId("spaced-recs")).toBeInTheDocument();
-    expect(screen.getByTestId("spaced-rec-sr-deductive-first")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("spaced-rec-sr-deductive-first"),
+    ).toBeInTheDocument();
   });
 
   it("renders the spaced empty-state when the server returns []", async () => {
@@ -361,7 +382,9 @@ describe("Dashboard page", () => {
     // Pre-#1417 the blue skip banner AND the yellow warning rendered
     // simultaneously. Both are gone — structurally, not just re-styled.
     expect(screen.queryByTestId("api-key-skip-banner")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("api-key-required-notice")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("api-key-required-notice"),
+    ).not.toBeInTheDocument();
     expect(
       container.querySelector(
         ".api-key-skip-banner, .api-key-required-notice, .api-key-required-compact",
@@ -449,8 +472,12 @@ describe("Dashboard page", () => {
     expect(
       await screen.findByTestId("help-term-learning_profile"),
     ).toBeInTheDocument();
-    expect(screen.getByTestId("help-term-learning_session")).toBeInTheDocument();
-    expect(screen.getByTestId("help-term-method_ai_adaptive")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("help-term-learning_session"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("help-term-method_ai_adaptive"),
+    ).toBeInTheDocument();
     expect(
       screen.getByTestId("help-term-feature_spaced_repetition"),
     ).toBeInTheDocument();

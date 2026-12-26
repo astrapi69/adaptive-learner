@@ -17,10 +17,10 @@
  */
 
 export interface ParsedCsvRow {
-    front: string;
-    back: string;
-    notes: string;
-    valid: boolean;
+  front: string;
+  back: string;
+  notes: string;
+  valid: boolean;
 }
 
 /** Delimiters in tie-break order: tab, then semicolon, then comma. */
@@ -36,28 +36,45 @@ const DETECT_SAMPLE_LINES = 20;
  * French and Portuguese.
  */
 export const HEADER_FRONT: ReadonlySet<string> = new Set([
-    "front", "vorderseite", "μπροστά", "anverso", "recto", "आगे",
-    "depan", "表", "앞면", "frente", "ön yüz",
+  "front",
+  "vorderseite",
+  "μπροστά",
+  "anverso",
+  "recto",
+  "आगे",
+  "depan",
+  "表",
+  "앞면",
+  "frente",
+  "ön yüz",
 ]);
 export const HEADER_BACK: ReadonlySet<string> = new Set([
-    "back", "rückseite", "πίσω", "reverso", "verso", "पीछे",
-    "belakang", "裏", "뒷면", "arka yüz",
+  "back",
+  "rückseite",
+  "πίσω",
+  "reverso",
+  "verso",
+  "पीछे",
+  "belakang",
+  "裏",
+  "뒷면",
+  "arka yüz",
 ]);
 
 /** Count, per delimiter, the sample lines that contain it outside quotes. */
 function delimiterScores(text: string): Map<string, number> {
-    const scores = new Map<string, number>(DELIMITERS.map((d) => [d, 0]));
-    const lines = text.split(/\r?\n/).filter((l) => l.trim() !== "");
-    for (const line of lines.slice(0, DETECT_SAMPLE_LINES)) {
-        const seen = new Set<string>();
-        let quoted = false;
-        for (const ch of line) {
-            if (ch === '"') quoted = !quoted;
-            else if (!quoted && scores.has(ch)) seen.add(ch);
-        }
-        for (const d of seen) scores.set(d, (scores.get(d) ?? 0) + 1);
+  const scores = new Map<string, number>(DELIMITERS.map((d) => [d, 0]));
+  const lines = text.split(/\r?\n/).filter((l) => l.trim() !== "");
+  for (const line of lines.slice(0, DETECT_SAMPLE_LINES)) {
+    const seen = new Set<string>();
+    let quoted = false;
+    for (const ch of line) {
+      if (ch === '"') quoted = !quoted;
+      else if (!quoted && scores.has(ch)) seen.add(ch);
     }
-    return scores;
+    for (const d of seen) scores.set(d, (scores.get(d) ?? 0) + 1);
+  }
+  return scores;
 }
 
 /**
@@ -70,17 +87,17 @@ function delimiterScores(text: string): Map<string, number> {
  * @returns ``"\t"``, ``";"`` or ``","``.
  */
 function detectDelimiter(text: string): string {
-    const scores = delimiterScores(text);
-    let best: string = ",";
-    let bestScore = 0;
-    for (const d of DELIMITERS) {
-        const score = scores.get(d) ?? 0;
-        if (score > bestScore) {
-            best = d;
-            bestScore = score;
-        }
+  const scores = delimiterScores(text);
+  let best: string = ",";
+  let bestScore = 0;
+  for (const d of DELIMITERS) {
+    const score = scores.get(d) ?? 0;
+    if (score > bestScore) {
+      best = d;
+      bestScore = score;
     }
-    return best;
+  }
+  return best;
 }
 
 /**
@@ -89,59 +106,62 @@ function detectDelimiter(text: string): string {
  * unquoted field is kept as a literal character.
  */
 function parseRecords(text: string, delimiter: string): string[][] {
-    const records: string[][] = [];
-    let record: string[] = [];
-    let field = "";
-    let quoted = false;
-    let atFieldStart = true;
-    for (let i = 0; i < text.length; i += 1) {
-        const ch = text[i];
-        if (quoted) {
-            if (ch === '"' && text[i + 1] === '"') {
-                field += '"';
-                i += 1;
-            } else if (ch === '"') {
-                quoted = false;
-            } else {
-                field += ch;
-            }
-        } else if (ch === '"' && atFieldStart && field.trim() === "") {
-            quoted = true;
-            field = "";
-        } else if (ch === delimiter) {
-            record.push(field);
-            field = "";
-            atFieldStart = true;
-            continue;
-        } else if (ch === "\n" || ch === "\r") {
-            if (ch === "\r" && text[i + 1] === "\n") i += 1;
-            record.push(field);
-            records.push(record);
-            record = [];
-            field = "";
-            atFieldStart = true;
-            continue;
-        } else {
-            field += ch;
-        }
-        if (ch !== " " && ch !== "\t") atFieldStart = false;
+  const records: string[][] = [];
+  let record: string[] = [];
+  let field = "";
+  let quoted = false;
+  let atFieldStart = true;
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') {
+        field += '"';
+        i += 1;
+      } else if (ch === '"') {
+        quoted = false;
+      } else {
+        field += ch;
+      }
+    } else if (ch === '"' && atFieldStart && field.trim() === "") {
+      quoted = true;
+      field = "";
+    } else if (ch === delimiter) {
+      record.push(field);
+      field = "";
+      atFieldStart = true;
+      continue;
+    } else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && text[i + 1] === "\n") i += 1;
+      record.push(field);
+      records.push(record);
+      record = [];
+      field = "";
+      atFieldStart = true;
+      continue;
+    } else {
+      field += ch;
     }
-    record.push(field);
-    records.push(record);
-    return records;
+    if (ch !== " " && ch !== "\t") atFieldStart = false;
+  }
+  record.push(field);
+  records.push(record);
+  return records;
 }
 
 /** A header cell's base word: lower case, without a trailing
  *  ``(...)`` / ``（...）`` explanation as in the app's own labels. */
 export function headerWord(cell: string): string {
-    return cell.replace(/\s*[(（].*$/u, "").trim().toLowerCase();
+  return cell
+    .replace(/\s*[(（].*$/u, "")
+    .trim()
+    .toLowerCase();
 }
 
 /** Whether a first row names the front and back columns. */
 function isHeaderRow(front: string, back: string): boolean {
-    const f = headerWord(front);
-    const b = headerWord(back);
-    return HEADER_FRONT.has(f) && (HEADER_BACK.has(b) || b === "");
+  const f = headerWord(front);
+  const b = headerWord(back);
+  return HEADER_FRONT.has(f) && (HEADER_BACK.has(b) || b === "");
 }
 
 /**
@@ -156,11 +176,11 @@ function isHeaderRow(front: string, back: string): boolean {
  * @param text - The raw pasted / file text.
  */
 export function parseTable(text: string): string[][] {
-    const clean = text.replace(/^\uFEFF/, "");
-    if (clean.trim() === "") return [];
-    return parseRecords(clean, detectDelimiter(clean))
-        .map((record) => record.map((field) => field.trim()))
-        .filter((record) => record.some((field) => field !== ""));
+  const clean = text.replace(/^\uFEFF/, "");
+  if (clean.trim() === "") return [];
+  return parseRecords(clean, detectDelimiter(clean))
+    .map((record) => record.map((field) => field.trim()))
+    .filter((record) => record.some((field) => field !== ""));
 }
 
 /**
@@ -177,13 +197,13 @@ export function parseTable(text: string): string[][] {
  * @returns One {@link ParsedCsvRow} per non-empty, non-header record.
  */
 export function parseCsvCards(text: string): ParsedCsvRow[] {
-    const records = parseTable(text);
-    const hasHeader =
-        records.length > 0 && isHeaderRow(records[0][0] ?? "", records[0][1] ?? "");
-    return records.slice(hasHeader ? 1 : 0).map((fields) => {
-        const front = fields[0] ?? "";
-        const back = fields[1] ?? "";
-        const notes = fields.slice(2).join(", ").trim();
-        return {front, back, notes, valid: front.length > 0 && back.length > 0};
-    });
+  const records = parseTable(text);
+  const hasHeader =
+    records.length > 0 && isHeaderRow(records[0][0] ?? "", records[0][1] ?? "");
+  return records.slice(hasHeader ? 1 : 0).map((fields) => {
+    const front = fields[0] ?? "";
+    const back = fields[1] ?? "";
+    const notes = fields.slice(2).join(", ").trim();
+    return { front, back, notes, valid: front.length > 0 && back.length > 0 };
+  });
 }

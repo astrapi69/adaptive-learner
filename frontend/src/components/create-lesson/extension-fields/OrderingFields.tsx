@@ -11,40 +11,43 @@ import StringListEditor from "../../../shared/forms/StringListEditor";
 type Translate = (key: string, fallback?: string) => string;
 
 interface OrderingPayload {
-    items: string[];
+  items: string[];
 }
 
 export default function OrderingFields({
-    id,
-    payload,
-    onChange,
-    t,
+  id,
+  payload,
+  onChange,
+  t,
 }: {
-    id: string;
-    payload: OrderingPayload;
-    onChange: (payload: OrderingPayload) => void;
-    t: Translate;
+  id: string;
+  payload: OrderingPayload;
+  onChange: (payload: OrderingPayload) => void;
+  t: Translate;
 }) {
-    const items = payload?.items ?? [];
+  const items = payload?.items ?? [];
 
-    return (
-        <StringListEditor
-            values={items}
-            onChange={(next) => onChange({items: next})}
-            label={t(
-                "create_lesson.extensions.edit.ordering_items_label",
-                "Steps, in the correct order",
-            )}
-            addButtonLabel={t("create_lesson.extensions.edit.ordering_item_add", "Add step")}
-            removeItemLabel={t(
-                "create_lesson.extensions.edit.ordering_item_remove",
-                "Remove step",
-            )}
-            placeholder={t(
-                "create_lesson.extensions.edit.ordering_item_placeholder",
-                "Step",
-            )}
-            testIdPrefix={`exercise-ext-ordering-items-${id}`}
-        />
-    );
+  return (
+    <StringListEditor
+      values={items}
+      onChange={(next) => onChange({ items: next })}
+      label={t(
+        "create_lesson.extensions.edit.ordering_items_label",
+        "Steps, in the correct order",
+      )}
+      addButtonLabel={t(
+        "create_lesson.extensions.edit.ordering_item_add",
+        "Add step",
+      )}
+      removeItemLabel={t(
+        "create_lesson.extensions.edit.ordering_item_remove",
+        "Remove step",
+      )}
+      placeholder={t(
+        "create_lesson.extensions.edit.ordering_item_placeholder",
+        "Step",
+      )}
+      testIdPrefix={`exercise-ext-ordering-items-${id}`}
+    />
+  );
 }

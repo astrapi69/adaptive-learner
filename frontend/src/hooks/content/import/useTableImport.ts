@@ -37,7 +37,10 @@ export interface UseTableImportOptions {
 function defaultPair(lang: string): { source: string; target: string } {
   const app = (lang || "en").split("-")[0];
   const source = LANGUAGE_OPTIONS.some((o) => o.code === app) ? app : "en";
-  return { source, target: LANGUAGE_OPTIONS.find((o) => o.code !== source)?.code ?? source };
+  return {
+    source,
+    target: LANGUAGE_OPTIONS.find((o) => o.code !== source)?.code ?? source,
+  };
 }
 
 /** Pick images by file name; a file that cannot be read is left out and
@@ -93,7 +96,10 @@ export function useTableImport({ onImported }: UseTableImportOptions) {
     try {
       setText(decodeTableFile(new Uint8Array(await file.arrayBuffer())));
     } catch (error) {
-      notify.error(t("content.import_table.file_failed", "Could not read the file."), { error });
+      notify.error(
+        t("content.import_table.file_failed", "Could not read the file."),
+        { error },
+      );
       return;
     }
     setTitle((current) => current || file.name.replace(/\.[^.]+$/, ""));
@@ -106,10 +112,10 @@ export function useTableImport({ onImported }: UseTableImportOptions) {
     setBusy(false);
     if (read.unreadable.length > 0) {
       notify.error(
-        t("content.import_table.images_unreadable", "These images could not be read: {names}").replace(
-          "{names}",
-          () => read.unreadable.join(", "),
-        ),
+        t(
+          "content.import_table.images_unreadable",
+          "These images could not be read: {names}",
+        ).replace("{names}", () => read.unreadable.join(", ")),
       );
     }
   }
@@ -127,10 +133,18 @@ export function useTableImport({ onImported }: UseTableImportOptions) {
         },
         tableImportPorts(t),
       );
-      notify.success(t("content.import_table.imported", "Table imported. The lessons are in My Lessons."));
+      notify.success(
+        t(
+          "content.import_table.imported",
+          "Table imported. The lessons are in My Lessons.",
+        ),
+      );
       onImported();
     } catch (error) {
-      notify.error(t("content.import_table.failed", "Could not import the table."), { error });
+      notify.error(
+        t("content.import_table.failed", "Could not import the table."),
+        { error },
+      );
     } finally {
       setBusy(false);
     }
@@ -144,7 +158,8 @@ export function useTableImport({ onImported }: UseTableImportOptions) {
     hasHeader,
     setHasHeader,
     roles,
-    setRole: (index: number, role: ColumnRole) => setRoles((r) => assignRole(r, index, role)),
+    setRole: (index: number, role: ColumnRole) =>
+      setRoles((r) => assignRole(r, index, role)),
     mapped,
     table,
     lessonCount: chunkCards(table.cards).length,
@@ -157,7 +172,8 @@ export function useTableImport({ onImported }: UseTableImportOptions) {
     level,
     setLevel,
     busy,
-    canImport: !busy && mapped && enoughCards(table.cards) && title.trim() !== "",
+    canImport:
+      !busy && mapped && enoughCards(table.cards) && title.trim() !== "",
     submit,
   };
 }

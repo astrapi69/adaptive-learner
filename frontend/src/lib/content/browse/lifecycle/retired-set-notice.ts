@@ -45,7 +45,9 @@ export function unnoticedRetiredSets<T extends RetirableSet>(
   entries: readonly T[],
   noticed: ReadonlySet<string>,
 ): T[] {
-  return entries.filter((entry) => entry.retired === true && !noticed.has(retiredSetKey(entry)));
+  return entries.filter(
+    (entry) => entry.retired === true && !noticed.has(retiredSetKey(entry)),
+  );
 }
 
 /**
@@ -55,7 +57,10 @@ export function unnoticedRetiredSets<T extends RetirableSet>(
  * @param entries - The retired sets the learner is told about, at least one.
  * @param t - The i18n lookup.
  */
-export function retiredSetsNotice(entries: readonly RetirableSet[], t: Translate): string {
+export function retiredSetsNotice(
+  entries: readonly RetirableSet[],
+  t: Translate,
+): string {
   if (entries.length === 1) {
     return t(
       "content.retired_sets.notice_one",

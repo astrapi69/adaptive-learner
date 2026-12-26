@@ -60,7 +60,9 @@ export function buildValidationMarkdown(args: {
     return lines.join("\n");
   }
   const h = args.headers;
-  lines.push(`| ${h.lesson} | ${h.card} | ${h.field} | ${h.problem} | ${h.suggestion} |`);
+  lines.push(
+    `| ${h.lesson} | ${h.card} | ${h.field} | ${h.problem} | ${h.suggestion} |`,
+  );
   lines.push("| --- | --- | --- | --- | --- |");
   for (const row of args.rows) {
     lines.push(

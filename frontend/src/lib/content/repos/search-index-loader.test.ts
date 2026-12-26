@@ -37,7 +37,11 @@ function notFoundRes(): Response {
 }
 
 function textRes(status: number, body: string): Response {
-  return { ok: status >= 200 && status < 300, status, text: async () => body } as Response;
+  return {
+    ok: status >= 200 && status < 300,
+    status,
+    text: async () => body,
+  } as Response;
 }
 
 const SAMPLE_INDEX = {
@@ -74,7 +78,11 @@ afterEach(() => {
 
 describe("parseSearchIndex", () => {
   it("maps every field and enriches with repo source + name", () => {
-    const sets = parseSearchIndex(SAMPLE_INDEX, "jane/content", "Jane's Content");
+    const sets = parseSearchIndex(
+      SAMPLE_INDEX,
+      "jane/content",
+      "Jane's Content",
+    );
     expect(sets).toHaveLength(1);
     const set = sets[0];
     expect(set.id).toBe("es-a1-from-de");
@@ -176,7 +184,11 @@ describe("fetchSearchIndex — pinned ref + trust floor", () => {
     const commit = "a".repeat(40);
     const fetchMock = vi.fn().mockResolvedValue(jsonRes(200, SAMPLE_INDEX));
     vi.stubGlobal("fetch", fetchMock);
-    await fetchSearchIndex({ url: "jane/content", branch: "main", ref: commit });
+    await fetchSearchIndex({
+      url: "jane/content",
+      branch: "main",
+      ref: commit,
+    });
     const calledUrl = fetchMock.mock.calls[0][0] as string;
     expect(calledUrl).toBe(
       `https://raw.githubusercontent.com/jane/content/${commit}/search-index.json`,
@@ -184,9 +196,9 @@ describe("fetchSearchIndex — pinned ref + trust floor", () => {
   });
 
   it("floors every fetched set's trust at the repo's registry trustLevel", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
-      jsonRes(200, { sets: [{ id: "x" }] }),
-    );
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(jsonRes(200, { sets: [{ id: "x" }] }));
     vi.stubGlobal("fetch", fetchMock);
     const sets = await fetchSearchIndex({ url: "jane/content", trustLevel: 2 });
     expect(sets[0].trust_level).toBe(2);
@@ -210,7 +222,11 @@ describe("fetchSearchIndex — caching", () => {
   it("returns the cached index WITHOUT a network request when fresh", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
-    const sample = parseSearchIndex(SAMPLE_INDEX, "jane/content", "jane/content");
+    const sample = parseSearchIndex(
+      SAMPLE_INDEX,
+      "jane/content",
+      "jane/content",
+    );
     writeSearchIndexCache("jane/content", sample);
 
     const sets = await fetchSearchIndex({ url: "jane/content" });
@@ -220,7 +236,9 @@ describe("fetchSearchIndex — caching", () => {
   });
 
   it("offline (rejected fetch) on a cache miss resolves to [] and does not cache", async () => {
-    const fetchMock = vi.fn().mockRejectedValue(new TypeError("Failed to fetch"));
+    const fetchMock = vi
+      .fn()
+      .mockRejectedValue(new TypeError("Failed to fetch"));
     vi.stubGlobal("fetch", fetchMock);
 
     const sets = await fetchSearchIndex({ url: "jane/content" });
@@ -230,10 +248,16 @@ describe("fetchSearchIndex — caching", () => {
   });
 
   it("offline falls back to a cached index when one exists", async () => {
-    const fetchMock = vi.fn().mockRejectedValue(new TypeError("Failed to fetch"));
+    const fetchMock = vi
+      .fn()
+      .mockRejectedValue(new TypeError("Failed to fetch"));
     vi.stubGlobal("fetch", fetchMock);
     // Fresh cache → no network at all, returns cache.
-    const sample = parseSearchIndex(SAMPLE_INDEX, "jane/content", "jane/content");
+    const sample = parseSearchIndex(
+      SAMPLE_INDEX,
+      "jane/content",
+      "jane/content",
+    );
     writeSearchIndexCache("jane/content", sample);
 
     const sets = await fetchSearchIndex({ url: "jane/content" });
@@ -278,8 +302,10 @@ describe("fetchSearchIndex — manifest fallback (#2562)", () => {
 
   it("a repo WITH allowManifestFallback derives sets from manifest.yaml when search-index.json is missing", async () => {
     const fetchMock = vi.fn().mockImplementation((url: string) => {
-      if (url.includes("search-index.json")) return Promise.resolve(notFoundRes());
-      if (url.includes("manifest.yaml")) return Promise.resolve(textRes(200, MANIFEST_YAML));
+      if (url.includes("search-index.json"))
+        return Promise.resolve(notFoundRes());
+      if (url.includes("manifest.yaml"))
+        return Promise.resolve(textRes(200, MANIFEST_YAML));
       throw new Error(`unexpected fetch: ${url}`);
     });
     vi.stubGlobal("fetch", fetchMock);
@@ -295,14 +321,21 @@ describe("fetchSearchIndex — manifest fallback (#2562)", () => {
 
   it("caches the manifest-derived fallback so a second call makes no network request", async () => {
     const fetchMock = vi.fn().mockImplementation((url: string) => {
-      if (url.includes("search-index.json")) return Promise.resolve(notFoundRes());
+      if (url.includes("search-index.json"))
+        return Promise.resolve(notFoundRes());
       return Promise.resolve(textRes(200, MANIFEST_YAML));
     });
     vi.stubGlobal("fetch", fetchMock);
 
-    await fetchSearchIndex({ url: "jane/content", allowManifestFallback: true });
+    await fetchSearchIndex({
+      url: "jane/content",
+      allowManifestFallback: true,
+    });
     fetchMock.mockClear();
-    const sets = await fetchSearchIndex({ url: "jane/content", allowManifestFallback: true });
+    const sets = await fetchSearchIndex({
+      url: "jane/content",
+      allowManifestFallback: true,
+    });
 
     expect(fetchMock).not.toHaveBeenCalled();
     expect(sets).toHaveLength(1);
@@ -425,7 +458,11 @@ describe("mapWithConcurrency", () => {
   });
 
   it("handles an empty input", async () => {
-    const results = await mapWithConcurrency<number, number>([], 10, async (n) => n);
+    const results = await mapWithConcurrency<number, number>(
+      [],
+      10,
+      async (n) => n,
+    );
     expect(results).toEqual([]);
   });
 });
@@ -444,7 +481,9 @@ describe("fetchAllIndices", () => {
     });
     vi.stubGlobal("fetch", fetchMock);
 
-    const repos = Array.from({ length: 15 }, (_, i) => ({ url: `owner/repo-${i}` }));
+    const repos = Array.from({ length: 15 }, (_, i) => ({
+      url: `owner/repo-${i}`,
+    }));
     const sets = await fetchAllIndices(repos);
 
     expect(sets).toHaveLength(15); // one set per repo, flattened
@@ -519,7 +558,10 @@ describe("fetchSearchIndex — forceRefresh (#1337)", () => {
     const fetchMock = vi.fn().mockResolvedValue(jsonRes(200, NEW_INDEX));
     vi.stubGlobal("fetch", fetchMock);
 
-    const sets = await fetchSearchIndex({ url: "jane/content" }, { forceRefresh: true });
+    const sets = await fetchSearchIndex(
+      { url: "jane/content" },
+      { forceRefresh: true },
+    );
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(sets.map((s) => s.id)).toContain("fr-a1-from-el");
@@ -531,9 +573,15 @@ describe("fetchSearchIndex — forceRefresh (#1337)", () => {
 
   it("forceRefresh falls back to the cached sets on a network error (never blanks)", async () => {
     seedFreshCacheWithoutNewSet();
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockRejectedValue(new TypeError("Failed to fetch")),
+    );
 
-    const sets = await fetchSearchIndex({ url: "jane/content" }, { forceRefresh: true });
+    const sets = await fetchSearchIndex(
+      { url: "jane/content" },
+      { forceRefresh: true },
+    );
 
     expect(sets.map((s) => s.id)).toEqual(["es-a1-from-de"]);
   });
@@ -543,7 +591,9 @@ describe("fetchSearchIndex — forceRefresh (#1337)", () => {
     const fetchMock = vi.fn().mockResolvedValue(jsonRes(200, NEW_INDEX));
     vi.stubGlobal("fetch", fetchMock);
 
-    const sets = await fetchAllIndices([{ url: "jane/content" }], { forceRefresh: true });
+    const sets = await fetchAllIndices([{ url: "jane/content" }], {
+      forceRefresh: true,
+    });
 
     expect(sets.map((s) => s.id)).toContain("fr-a1-from-el");
   });
@@ -581,10 +631,17 @@ describe("parseSearchIndex against the real official index", () => {
   });
 
   it("folds an absent review_status to authored (index from before the field existed)", () => {
-    const legacyEntry = { ...OFFICIAL_INDEX.sets[0] } as Record<string, unknown>;
+    const legacyEntry = { ...OFFICIAL_INDEX.sets[0] } as Record<
+      string,
+      unknown
+    >;
     delete legacyEntry.review_status;
 
-    const [set] = parseSearchIndex({ sets: [legacyEntry] }, REAL_SOURCE, "Official Content");
+    const [set] = parseSearchIndex(
+      { sets: [legacyEntry] },
+      REAL_SOURCE,
+      "Official Content",
+    );
 
     expect(set.review_status).toBe("authored");
   });
@@ -592,7 +649,11 @@ describe("parseSearchIndex against the real official index", () => {
   it("folds an out-of-enum review_status to authored (engine-parity normalisation)", () => {
     const oddEntry = { ...OFFICIAL_INDEX.sets[0], review_status: "pending" };
 
-    const [set] = parseSearchIndex({ sets: [oddEntry] }, REAL_SOURCE, "Official Content");
+    const [set] = parseSearchIndex(
+      { sets: [oddEntry] },
+      REAL_SOURCE,
+      "Official Content",
+    );
 
     expect(set.review_status).toBe("authored");
   });
@@ -629,7 +690,10 @@ describe("parseSearchIndex against the real official index", () => {
     };
     expect(Object.keys(carried).sort()).toEqual(declared);
     for (const [field, value] of Object.entries(carried)) {
-      expect(value, `index field "${field}" is dropped by normalizeSet`).toBeDefined();
+      expect(
+        value,
+        `index field "${field}" is dropped by normalizeSet`,
+      ).toBeDefined();
     }
   });
 });

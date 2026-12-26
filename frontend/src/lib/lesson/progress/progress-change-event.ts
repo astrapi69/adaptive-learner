@@ -16,13 +16,13 @@ export const LESSON_PROGRESS_CHANGE_EVENT = "adaptive-learner:lesson-progress";
 
 /** Announce that a lesson-progress row was written. Never throws. */
 export function notifyLessonProgressChanged(): void {
-    try {
-        if (typeof window !== "undefined") {
-            window.dispatchEvent(new Event(LESSON_PROGRESS_CHANGE_EVENT));
-        }
-    } catch {
-        /* no-op: a listener-less or windowless environment has nobody to tell */
+  try {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event(LESSON_PROGRESS_CHANGE_EVENT));
     }
+  } catch {
+    /* no-op: a listener-less or windowless environment has nobody to tell */
+  }
 }
 
 /**
@@ -31,8 +31,11 @@ export function notifyLessonProgressChanged(): void {
  * @example
  * useEffect(() => subscribeLessonProgressChanged(() => setTick((t) => t + 1)), []);
  */
-export function subscribeLessonProgressChanged(listener: () => void): () => void {
-    if (typeof window === "undefined") return () => undefined;
-    window.addEventListener(LESSON_PROGRESS_CHANGE_EVENT, listener);
-    return () => window.removeEventListener(LESSON_PROGRESS_CHANGE_EVENT, listener);
+export function subscribeLessonProgressChanged(
+  listener: () => void,
+): () => void {
+  if (typeof window === "undefined") return () => undefined;
+  window.addEventListener(LESSON_PROGRESS_CHANGE_EVENT, listener);
+  return () =>
+    window.removeEventListener(LESSON_PROGRESS_CHANGE_EVENT, listener);
 }

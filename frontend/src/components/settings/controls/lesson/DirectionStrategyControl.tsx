@@ -10,12 +10,12 @@
  *   - Balanced   → alternate
  */
 
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
-import {useI18n} from "../../../../hooks/ui/useI18n";
+import { useI18n } from "../../../../hooks/ui/useI18n";
 import FormHint from "../../../../shared/forms/FormHint";
-import {SettingsSection} from "../../SettingsSection";
-import type {DirectionStrategy} from "../../../../lib/adaptive/lesson-generator";
+import { SettingsSection } from "../../SettingsSection";
+import type { DirectionStrategy } from "../../../../lib/adaptive/lesson-generator";
 import {
   DIRECTION_PREF_CHANGE_EVENT,
   DIRECTION_STRATEGY_OPTIONS,
@@ -23,8 +23,8 @@ import {
   writeDirectionStrategy,
 } from "../../../../lib/learning/directionPref";
 
-const LABELS: Record<DirectionStrategy, {key: string; fallback: string}> = {
-  auto: {key: "settings.direction.auto", fallback: "Automatic"},
+const LABELS: Record<DirectionStrategy, { key: string; fallback: string }> = {
+  auto: { key: "settings.direction.auto", fallback: "Automatic" },
   receptive_first: {
     key: "settings.direction.receptive_first",
     fallback: "Recognise first",
@@ -33,11 +33,11 @@ const LABELS: Record<DirectionStrategy, {key: string; fallback: string}> = {
     key: "settings.direction.productive_focus",
     fallback: "Produce",
   },
-  balanced: {key: "settings.direction.balanced", fallback: "Balanced"},
+  balanced: { key: "settings.direction.balanced", fallback: "Balanced" },
 };
 
 export default function DirectionStrategyControl() {
-  const {t} = useI18n();
+  const { t } = useI18n();
   const [strategy, setStrategy] = useState<DirectionStrategy>(() =>
     readDirectionStrategy(),
   );

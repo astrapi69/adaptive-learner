@@ -85,7 +85,9 @@ describe("generateInviteCode", () => {
   });
 
   it("self-validates its own output", () => {
-    expect(isValidInviteCodeFormat(generateInviteCode({ prefix: "X" }))).toBe(true);
+    expect(isValidInviteCodeFormat(generateInviteCode({ prefix: "X" }))).toBe(
+      true,
+    );
     expect(isValidInviteCodeFormat(generateInviteCode())).toBe(true);
   });
 });
@@ -125,7 +127,9 @@ describe("evaluateInviteStatus", () => {
 
   it("is inactive when deactivated (even if otherwise valid)", () => {
     expect(
-      evaluateInviteStatus(makeFile({ deactivated: true, expires: "2999-01-01" })),
+      evaluateInviteStatus(
+        makeFile({ deactivated: true, expires: "2999-01-01" }),
+      ),
     ).toBe("inactive");
   });
 
@@ -141,7 +145,9 @@ describe("evaluateInviteStatus", () => {
 
   it("treats an unparseable/empty expiry as no expiry", () => {
     expect(evaluateInviteStatus(makeFile({ expires: "" }))).toBe("ok");
-    expect(evaluateInviteStatus(makeFile({ expires: "not-a-date" }))).toBe("ok");
+    expect(evaluateInviteStatus(makeFile({ expires: "not-a-date" }))).toBe(
+      "ok",
+    );
   });
 
   it("enforces max_uses only when a redemption count is supplied", () => {
@@ -153,7 +159,9 @@ describe("evaluateInviteStatus", () => {
 
   it("never reports full for an unlimited (0) code", () => {
     expect(
-      evaluateInviteStatus(makeFile({ max_uses: 0 }), { knownRedemptions: 999 }),
+      evaluateInviteStatus(makeFile({ max_uses: 0 }), {
+        knownRedemptions: 999,
+      }),
     ).toBe("ok");
   });
 
@@ -163,7 +171,9 @@ describe("evaluateInviteStatus", () => {
       expires: "2000-01-01",
       max_uses: 1,
     });
-    expect(evaluateInviteStatus(file, { knownRedemptions: 5 })).toBe("inactive");
+    expect(evaluateInviteStatus(file, { knownRedemptions: 5 })).toBe(
+      "inactive",
+    );
   });
 });
 
@@ -198,10 +208,18 @@ describe("buildInviteLink", () => {
 
   it("includes a non-default branch only", () => {
     expect(
-      buildInviteLink("https://x.test", { code: "AB12", repo: "a/b", branch: "main" }),
+      buildInviteLink("https://x.test", {
+        code: "AB12",
+        repo: "a/b",
+        branch: "main",
+      }),
     ).not.toContain("branch=");
     expect(
-      buildInviteLink("https://x.test", { code: "AB12", repo: "a/b", branch: "v2" }),
+      buildInviteLink("https://x.test", {
+        code: "AB12",
+        repo: "a/b",
+        branch: "v2",
+      }),
     ).toContain("branch=v2");
   });
 
@@ -225,7 +243,11 @@ describe("parseInviteInput", () => {
       parseInviteInput(
         "https://astrapi69.github.io/adaptive-learner/invite?code=deutsch-8x4k&repo=coach/deutsch-b1",
       ),
-    ).toEqual({ code: "DEUTSCH-8X4K", repo: "coach/deutsch-b1", branch: undefined });
+    ).toEqual({
+      code: "DEUTSCH-8X4K",
+      repo: "coach/deutsch-b1",
+      branch: undefined,
+    });
   });
 
   it("parses a bare query string", () => {
@@ -237,7 +259,9 @@ describe("parseInviteInput", () => {
   });
 
   it("parses a bare code with no repo", () => {
-    expect(parseInviteInput("  deutsch-8x4k ")).toEqual({ code: "DEUTSCH-8X4K" });
+    expect(parseInviteInput("  deutsch-8x4k ")).toEqual({
+      code: "DEUTSCH-8X4K",
+    });
   });
 
   it("returns null for empty or invalid input", () => {

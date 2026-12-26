@@ -8,31 +8,31 @@
  * Settings toggle takes effect without a reload.
  */
 
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
 import {
-    PLAYFUL_MODE_CHANGE_EVENT,
-    readPlayfulMode,
+  PLAYFUL_MODE_CHANGE_EVENT,
+  readPlayfulMode,
 } from "../../lib/learning/playful/playfulModePref";
 
 export function usePlayfulMode(): boolean {
-    const [playful, setPlayful] = useState<boolean>(() => readPlayfulMode());
+  const [playful, setPlayful] = useState<boolean>(() => readPlayfulMode());
 
-    useEffect(() => {
-        const refresh = () => setPlayful(readPlayfulMode());
+  useEffect(() => {
+    const refresh = () => setPlayful(readPlayfulMode());
 
-        window.addEventListener(PLAYFUL_MODE_CHANGE_EVENT, refresh);
-        window.addEventListener("storage", refresh);
+    window.addEventListener(PLAYFUL_MODE_CHANGE_EVENT, refresh);
+    window.addEventListener("storage", refresh);
 
-        // Pick up any change that happened between the initial
-        // useState and the effect mount.
-        refresh();
+    // Pick up any change that happened between the initial
+    // useState and the effect mount.
+    refresh();
 
-        return () => {
-            window.removeEventListener(PLAYFUL_MODE_CHANGE_EVENT, refresh);
-            window.removeEventListener("storage", refresh);
-        };
-    }, []);
+    return () => {
+      window.removeEventListener(PLAYFUL_MODE_CHANGE_EVENT, refresh);
+      window.removeEventListener("storage", refresh);
+    };
+  }, []);
 
-    return playful;
+  return playful;
 }

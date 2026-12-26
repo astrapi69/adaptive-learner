@@ -15,8 +15,12 @@
  *     observations about *how* the learner learns.
  */
 
-import type {Labels} from "../labels";
-import {notesByKind, type RenderContext, type SessionNoteData} from "../render-context";
+import type { Labels } from "../labels";
+import {
+  notesByKind,
+  type RenderContext,
+  type SessionNoteData,
+} from "../render-context";
 
 // Mirror Python's hard-coded literals. The canonical
 // ``SESSION_NOTE_KINDS`` frozenset lives in the backend
@@ -29,56 +33,44 @@ const SESSION_NOTE_KIND_META_LEARNING = "meta_learning";
  * Notes section (``kind="note"``) followed by a Meta-Learning
  * Insights section (``kind="meta_learning"``).
  */
-export function renderCheatsheet(
-    ctx: RenderContext,
-    labels: Labels,
-): string {
-    const lines: string[] = [
-        `# ${labels.cheatsheet_title}`,
-        "",
-        labels.cheatsheet_intro,
-        "",
-    ];
-    lines.push(...notesSection(ctx, labels));
-    lines.push(...metaLearningSection(ctx, labels));
-    return rstripWithNewline(lines.join("\n"));
+export function renderCheatsheet(ctx: RenderContext, labels: Labels): string {
+  const lines: string[] = [
+    `# ${labels.cheatsheet_title}`,
+    "",
+    labels.cheatsheet_intro,
+    "",
+  ];
+  lines.push(...notesSection(ctx, labels));
+  lines.push(...metaLearningSection(ctx, labels));
+  return rstripWithNewline(lines.join("\n"));
 }
 
 function notesSection(ctx: RenderContext, labels: Labels): string[] {
-    const lines: string[] = [
-        `## ${labels.cheatsheet_notes_heading}`,
-        "",
-    ];
-    const notes = notesByKind(ctx, SESSION_NOTE_KIND_NOTE);
-    if (notes.length === 0) {
-        lines.push(labels.cheatsheet_no_notes, "");
-        return lines;
-    }
-    for (const content of dedupeByContent(notes)) {
-        lines.push(`- ${inline(content)}`);
-    }
-    lines.push("");
+  const lines: string[] = [`## ${labels.cheatsheet_notes_heading}`, ""];
+  const notes = notesByKind(ctx, SESSION_NOTE_KIND_NOTE);
+  if (notes.length === 0) {
+    lines.push(labels.cheatsheet_no_notes, "");
     return lines;
+  }
+  for (const content of dedupeByContent(notes)) {
+    lines.push(`- ${inline(content)}`);
+  }
+  lines.push("");
+  return lines;
 }
 
-function metaLearningSection(
-    ctx: RenderContext,
-    labels: Labels,
-): string[] {
-    const lines: string[] = [
-        `## ${labels.cheatsheet_meta_learning_heading}`,
-        "",
-    ];
-    const notes = notesByKind(ctx, SESSION_NOTE_KIND_META_LEARNING);
-    if (notes.length === 0) {
-        lines.push(labels.cheatsheet_no_meta_learning, "");
-        return lines;
-    }
-    for (const content of dedupeByContent(notes)) {
-        lines.push(`- ${inline(content)}`);
-    }
-    lines.push("");
+function metaLearningSection(ctx: RenderContext, labels: Labels): string[] {
+  const lines: string[] = [`## ${labels.cheatsheet_meta_learning_heading}`, ""];
+  const notes = notesByKind(ctx, SESSION_NOTE_KIND_META_LEARNING);
+  if (notes.length === 0) {
+    lines.push(labels.cheatsheet_no_meta_learning, "");
     return lines;
+  }
+  for (const content of dedupeByContent(notes)) {
+    lines.push(`- ${inline(content)}`);
+  }
+  lines.push("");
+  return lines;
 }
 
 /**
@@ -87,18 +79,18 @@ function metaLearningSection(
  * ``_dedupe_by_content``.
  */
 function dedupeByContent(notes: readonly SessionNoteData[]): string[] {
-    const sorted = [...notes].sort((a, b) =>
-        a.created_at.localeCompare(b.created_at),
-    );
-    const seen = new Set<string>();
-    const ordered: string[] = [];
-    for (const note of sorted) {
-        const key = note.content.trim().toLowerCase();
-        if (seen.has(key)) continue;
-        seen.add(key);
-        ordered.push(note.content.trim());
-    }
-    return ordered;
+  const sorted = [...notes].sort((a, b) =>
+    a.created_at.localeCompare(b.created_at),
+  );
+  const seen = new Set<string>();
+  const ordered: string[] = [];
+  for (const note of sorted) {
+    const key = note.content.trim().toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    ordered.push(note.content.trim());
+  }
+  return ordered;
 }
 
 /**
@@ -107,9 +99,12 @@ function dedupeByContent(notes: readonly SessionNoteData[]): string[] {
  * any whitespace and rejoin with single spaces.
  */
 function inline(content: string): string {
-    return content.split(/\s+/).filter((s) => s.length > 0).join(" ");
+  return content
+    .split(/\s+/)
+    .filter((s) => s.length > 0)
+    .join(" ");
 }
 
 function rstripWithNewline(s: string): string {
-    return s.replace(/[\s\n]+$/, "") + "\n";
+  return s.replace(/[\s\n]+$/, "") + "\n";
 }

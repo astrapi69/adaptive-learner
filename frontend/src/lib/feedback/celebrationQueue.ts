@@ -12,7 +12,7 @@
  * provider in scope.
  */
 
-import type {Milestone} from "./milestones";
+import type { Milestone } from "./milestones";
 
 const queue: Milestone[] = [];
 let listener: (() => void) | null = null;
@@ -22,32 +22,32 @@ const seenIds = new Set<string>();
  *  the lifetime of the page so the same threshold is not
  *  celebrated twice in one session. */
 export function enqueueMilestone(milestone: Milestone): void {
-    if (seenIds.has(milestone.id)) return;
-    seenIds.add(milestone.id);
-    queue.push(milestone);
-    listener?.();
+  if (seenIds.has(milestone.id)) return;
+  seenIds.add(milestone.id);
+  queue.push(milestone);
+  listener?.();
 }
 
 /** Register the (single) host listener. Returns an unsubscribe. */
 export function setMilestoneListener(cb: () => void): () => void {
-    listener = cb;
-    return () => {
-        if (listener === cb) listener = null;
-    };
+  listener = cb;
+  return () => {
+    if (listener === cb) listener = null;
+  };
 }
 
 /** Remove and return the next milestone, or undefined if empty. */
 export function dequeueMilestone(): Milestone | undefined {
-    return queue.shift();
+  return queue.shift();
 }
 
 /** Number of milestones currently waiting in the queue. */
 export function milestoneQueueLength(): number {
-    return queue.length;
+  return queue.length;
 }
 
 /** Clear the queue + de-dup memory (tests + explicit resets). */
 export function clearMilestoneQueue(): void {
-    queue.length = 0;
-    seenIds.clear();
+  queue.length = 0;
+  seenIds.clear();
 }

@@ -17,48 +17,48 @@
  * ``getStorage()``.
  */
 
-import {useMemo} from "react";
-import {useNavigate, useParams, useSearchParams} from "react-router";
+import { useMemo } from "react";
+import { useNavigate, useParams, useSearchParams } from "react-router";
 
-import {LessonRunner, SHUFFLE_POLICY} from "../../components/lesson/runner";
+import { LessonRunner, SHUFFLE_POLICY } from "../../components/lesson/runner";
 import ShuffleSummary from "../../components/lesson/runner/summaries/ShuffleSummary";
-import {useShuffleSource} from "../../hooks/lesson/sources";
-import {DEFAULT_SHUFFLE_LIMIT} from "../../lib/shuffle/shuffle-lesson";
+import { useShuffleSource } from "../../hooks/lesson/sources";
+import { DEFAULT_SHUFFLE_LIMIT } from "../../lib/shuffle/shuffle-lesson";
 
 interface UrlParams {
-    setId: string;
-    [key: string]: string | undefined;
+  setId: string;
+  [key: string]: string | undefined;
 }
 
 /** Selectable session lengths (issue #1014); default 20. */
 const ALLOWED_LENGTHS = [10, 20, 30, 50];
 
 export default function ShuffleLessonPage() {
-    const params = useParams<UrlParams>();
-    const [searchParams] = useSearchParams();
-    const navigate = useNavigate();
-    const setId = params.setId ?? "";
-    // Configurable session length via ?len= (10/20/30/50); default 20.
-    const limit = useMemo(() => {
-        const raw = Number(searchParams.get("len"));
-        return ALLOWED_LENGTHS.includes(raw) ? raw : DEFAULT_SHUFFLE_LIMIT;
-    }, [searchParams]);
+  const params = useParams<UrlParams>();
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const setId = params.setId ?? "";
+  // Configurable session length via ?len= (10/20/30/50); default 20.
+  const limit = useMemo(() => {
+    const raw = Number(searchParams.get("len"));
+    return ALLOWED_LENGTHS.includes(raw) ? raw : DEFAULT_SHUFFLE_LIMIT;
+  }, [searchParams]);
 
-    const source = useShuffleSource({setId, limit});
+  const source = useShuffleSource({ setId, limit });
 
-    return (
-        <LessonRunner
-            source={source}
-            policy={SHUFFLE_POLICY}
-            summary={(tallies) => (
-                <ShuffleSummary
-                    correct={tallies.correct}
-                    total={tallies.total}
-                    lessons={source.sourceLessonCount}
-                    onAnotherRound={source.reload}
-                    onExit={() => navigate("/dashboard")}
-                />
-            )}
+  return (
+    <LessonRunner
+      source={source}
+      policy={SHUFFLE_POLICY}
+      summary={(tallies) => (
+        <ShuffleSummary
+          correct={tallies.correct}
+          total={tallies.total}
+          lessons={source.sourceLessonCount}
+          onAnotherRound={source.reload}
+          onExit={() => navigate("/dashboard")}
         />
-    );
+      )}
+    />
+  );
 }

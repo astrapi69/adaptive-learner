@@ -6,5 +6,11 @@
  * import {withContentReferences, restoreContentReferences} from "../lib/backup/references";
  */
 
-export {partitionContentSets, withContentReferences} from "./contentReferences";
-export {contentReferenceLoader, restoreContentReferences} from "./contentReferenceRestore";
+export {
+  partitionContentSets,
+  withContentReferences,
+} from "./contentReferences";
+export {
+  contentReferenceLoader,
+  restoreContentReferences,
+} from "./contentReferenceRestore";

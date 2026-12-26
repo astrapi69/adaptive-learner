@@ -38,7 +38,11 @@ import {
   reportRemoval,
 } from "./deletion-plans";
 import { fetchSetLessons } from "./set-entry";
-import type { BulkLessonDeleteTarget, LessonDeleteTarget, SetSetsDispatch } from "./types";
+import type {
+  BulkLessonDeleteTarget,
+  LessonDeleteTarget,
+  SetSetsDispatch,
+} from "./types";
 
 interface UseLessonDeletionDeps {
   setSets: SetSetsDispatch;
@@ -52,7 +56,9 @@ export function useLessonDeletion({ setSets }: UseLessonDeletionDeps) {
   const [deleteLessonTarget, setDeleteLessonTargetState] =
     useState<LessonDeleteTarget | null>(null);
   const [deletingLesson, setDeletingLesson] = useState(false);
-  const [deleteLessonPlan, setDeleteLessonPlan] = useState<DeletionPlan | null>(null);
+  const [deleteLessonPlan, setDeleteLessonPlan] = useState<DeletionPlan | null>(
+    null,
+  );
   // #2065 — bulk multi-select lesson delete-confirm target + in-flight flag +
   // aggregated learner-data plan across the selected lessons.
   const [bulkDeleteLessonsTarget, setBulkDeleteLessonsTargetState] =
@@ -64,10 +70,13 @@ export function useLessonDeletion({ setSets }: UseLessonDeletionDeps) {
   const setDeleteLessonTarget = (target: LessonDeleteTarget | null) => {
     setDeleteLessonTargetState(target);
     setDeleteLessonPlan(null);
-    if (target) void computeLessonDeletionPlan(target).then(setDeleteLessonPlan);
+    if (target)
+      void computeLessonDeletionPlan(target).then(setDeleteLessonPlan);
   };
 
-  const setBulkDeleteLessonsTarget = (target: BulkLessonDeleteTarget | null) => {
+  const setBulkDeleteLessonsTarget = (
+    target: BulkLessonDeleteTarget | null,
+  ) => {
     setBulkDeleteLessonsTargetState(target);
     setBulkDeleteLessonsPlan(null);
     if (target && target.filenames.length > 0) {
@@ -82,7 +91,9 @@ export function useLessonDeletion({ setSets }: UseLessonDeletionDeps) {
     await purgeSetFromLessonCache(entry.source, entry.id);
     dismissSet(entry.source, entry.id);
     setSets((prev) =>
-      prev.filter((row) => !(row.source === entry.source && row.id === entry.id)),
+      prev.filter(
+        (row) => !(row.source === entry.source && row.id === entry.id),
+      ),
     );
   };
 
@@ -109,7 +120,9 @@ export function useLessonDeletion({ setSets }: UseLessonDeletionDeps) {
     setDeletingLesson(true);
     try {
       const learnerData = deleteProgress
-        ? await planAtConfirm(deleteLessonPlan, () => planLessonDeletionOrThrow(target))
+        ? await planAtConfirm(deleteLessonPlan, () =>
+            planLessonDeletionOrThrow(target),
+          )
         : null;
       const lessons = await fetchSetLessons(entry);
       const removal = removeLessonFromSet(entry, lessons, filename);
@@ -134,13 +147,22 @@ export function useLessonDeletion({ setSets }: UseLessonDeletionDeps) {
       // it, regardless of the progress opt-in.
       const userId = readLearnerState().userId;
       if (userId) removeFavorite(userId, entry.id, filename);
-      const progressError = learnerData ? await deleteConfirmedLearnerData(learnerData) : null;
-      reportRemoval(t, progressError, t("content.lesson_delete.deleted", "Lesson deleted."));
+      const progressError = learnerData
+        ? await deleteConfirmedLearnerData(learnerData)
+        : null;
+      reportRemoval(
+        t,
+        progressError,
+        t("content.lesson_delete.deleted", "Lesson deleted."),
+      );
       target.onDeleted?.();
       setDeleteLessonTarget(null);
     } catch (err) {
       notify.error(
-        t("content.lesson_delete.delete_failed", "Could not delete the lesson."),
+        t(
+          "content.lesson_delete.delete_failed",
+          "Could not delete the lesson.",
+        ),
         { error: err },
       );
     } finally {
@@ -162,7 +184,9 @@ export function useLessonDeletion({ setSets }: UseLessonDeletionDeps) {
     setBulkDeletingLessons(true);
     try {
       const learnerData = deleteProgress
-        ? await planAtConfirm(bulkDeleteLessonsPlan, () => planLessonsDeletionOrThrow(target))
+        ? await planAtConfirm(bulkDeleteLessonsPlan, () =>
+            planLessonsDeletionOrThrow(target),
+          )
         : null;
       const lessons = await fetchSetLessons(entry);
       const removal = removeLessonsFromSet(entry, lessons, filenames);
@@ -190,9 +214,12 @@ export function useLessonDeletion({ setSets }: UseLessonDeletionDeps) {
       // remove it, regardless of the progress opt-in.
       const userId = readLearnerState().userId;
       if (userId) {
-        for (const filename of removal.found) removeFavorite(userId, entry.id, filename);
+        for (const filename of removal.found)
+          removeFavorite(userId, entry.id, filename);
       }
-      const progressError = learnerData ? await deleteConfirmedLearnerData(learnerData) : null;
+      const progressError = learnerData
+        ? await deleteConfirmedLearnerData(learnerData)
+        : null;
       reportRemoval(
         t,
         progressError,
@@ -205,7 +232,10 @@ export function useLessonDeletion({ setSets }: UseLessonDeletionDeps) {
       setBulkDeleteLessonsTarget(null);
     } catch (err) {
       notify.error(
-        t("content.lesson_delete.bulk_delete_failed", "Could not delete the lessons."),
+        t(
+          "content.lesson_delete.bulk_delete_failed",
+          "Could not delete the lessons.",
+        ),
         { error: err },
       );
     } finally {

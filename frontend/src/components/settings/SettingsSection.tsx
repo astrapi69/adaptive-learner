@@ -38,8 +38,10 @@ import type { ComponentPropsWithoutRef, ReactNode, CSSProperties } from "react";
 import { SettingsHeadingLevelContext } from "./settings-heading-level";
 import type { SettingsHeadingLevel } from "./settings-heading-level";
 
-export interface SettingsSectionProps
-  extends Omit<ComponentPropsWithoutRef<"section">, "title"> {
+export interface SettingsSectionProps extends Omit<
+  ComponentPropsWithoutRef<"section">,
+  "title"
+> {
   /** Heading text/content. Omit for the rare section with no title. */
   title?: ReactNode;
   /** `data-testid` on the `<section>` root. */
@@ -66,13 +68,25 @@ export interface SettingsSectionProps
  */
 export const SettingsSection = forwardRef<HTMLElement, SettingsSectionProps>(
   function SettingsSection(
-    { title, testid, className, titleClassName, titleStyle, headingLevel, children, ...rest },
+    {
+      title,
+      testid,
+      className,
+      titleClassName,
+      titleStyle,
+      headingLevel,
+      children,
+      ...rest
+    },
     ref,
   ) {
     const contextLevel = useContext(SettingsHeadingLevelContext);
     const Heading = (headingLevel ?? contextLevel) === 3 ? "h3" : "h2";
-    const baseClassName = "settings-section scroll-mt-[var(--settings-anchor-offset,0px)]";
-    const sectionClassName = className ? `${baseClassName} ${className}` : baseClassName;
+    const baseClassName =
+      "settings-section scroll-mt-[var(--settings-anchor-offset,0px)]";
+    const sectionClassName = className
+      ? `${baseClassName} ${className}`
+      : baseClassName;
     const titleClass = titleClassName
       ? `settings-section-title ${titleClassName}`
       : "settings-section-title";

@@ -12,12 +12,20 @@ import { getStorage } from "../../../storage";
 import type { ContentLesson, ContentSetEntry } from "../../../storage/types";
 
 /** The ``source#id`` key a set is tracked under in list + download state. */
-export const setKey = (entry: ContentSetEntry): string => `${entry.source}#${entry.id}`;
+export const setKey = (entry: ContentSetEntry): string =>
+  `${entry.source}#${entry.id}`;
 
 /** Fetch every cached lesson of a set, in listing order. */
-export const fetchSetLessons = async (entry: ContentSetEntry): Promise<ContentLesson[]> => {
-  const listing = await getStorage().contentLoader.listLessons(entry.source, entry.id);
+export const fetchSetLessons = async (
+  entry: ContentSetEntry,
+): Promise<ContentLesson[]> => {
+  const listing = await getStorage().contentLoader.listLessons(
+    entry.source,
+    entry.id,
+  );
   return Promise.all(
-    listing.lessons.map((f) => getStorage().contentLoader.getLesson(entry.source, entry.id, f)),
+    listing.lessons.map((f) =>
+      getStorage().contentLoader.getLesson(entry.source, entry.id, f),
+    ),
   );
 };

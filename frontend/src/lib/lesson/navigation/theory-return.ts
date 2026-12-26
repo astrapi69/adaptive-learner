@@ -11,9 +11,9 @@
 
 /** The part of a run source this module reads and replaces. */
 export interface ForwardAction {
-    goNext: () => void;
-    /** Label of the forward button when it does not lead to the next step. */
-    nextLabel?: string;
+  goNext: () => void;
+  /** Label of the forward button when it does not lead to the next step. */
+  nextLabel?: string;
 }
 
 /**
@@ -36,11 +36,11 @@ export interface ForwardAction {
  * );
  */
 export function withTheoryReturn<S extends ForwardAction>(
-    source: S,
-    theoryReturnIndex: number | null,
-    returnToExercise: () => void,
-    backLabel: string,
+  source: S,
+  theoryReturnIndex: number | null,
+  returnToExercise: () => void,
+  backLabel: string,
 ): S & ForwardAction {
-    if (theoryReturnIndex === null) return source;
-    return {...source, goNext: returnToExercise, nextLabel: backLabel};
+  if (theoryReturnIndex === null) return source;
+  return { ...source, goNext: returnToExercise, nextLabel: backLabel };
 }

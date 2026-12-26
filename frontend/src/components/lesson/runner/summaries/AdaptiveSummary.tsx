@@ -82,13 +82,20 @@ export default function AdaptiveSummary({
           )}
         </p>
         <div className="lesson-summary-actions">
-          <Button type="button" onClick={onExit} data-testid="adaptive-summary-exit">
+          <Button
+            type="button"
+            onClick={onExit}
+            data-testid="adaptive-summary-exit"
+          >
             {t("adaptive.back_to_dashboard", "Back to Dashboard")}
           </Button>
         </div>
       </section>
       {lesson && (
-        <div className="adaptive-save-row mt-4 flex justify-center" data-testid="adaptive-save-row">
+        <div
+          className="adaptive-save-row mt-4 flex justify-center"
+          data-testid="adaptive-save-row"
+        >
           <SaveAdaptiveLessonButton lesson={lesson} />
         </div>
       )}

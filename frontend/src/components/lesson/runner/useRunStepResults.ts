@@ -47,7 +47,10 @@ const NO_RESULTS: StepResultMap = Object.freeze({}) as StepResultMap;
 
 /** Run-local step results keyed by step id, reset on a new run key. */
 export function useRunStepResults(runKey: string): RunStepResults {
-  const [keyed, setKeyed] = useState<KeyedResults>({ key: runKey, results: NO_RESULTS });
+  const [keyed, setKeyed] = useState<KeyedResults>({
+    key: runKey,
+    results: NO_RESULTS,
+  });
   const current = keyed.key === runKey;
   if (!current) setKeyed({ key: runKey, results: NO_RESULTS });
   const results = current ? keyed.results : NO_RESULTS;

@@ -74,7 +74,8 @@ describe("parseGeneratedExercises — happy path", () => {
   });
 
   it("extracts JSON from Markdown code fences", () => {
-    const fenced = "Here you go:\n```json\n" + ALL_TYPES + "\n```\nHope it helps!";
+    const fenced =
+      "Here you go:\n```json\n" + ALL_TYPES + "\n```\nHope it helps!";
     const result = parseGeneratedExercises(fenced);
     expect(result.cards).toHaveLength(6);
   });
@@ -103,7 +104,9 @@ describe("parseGeneratedExercises — graceful degradation", () => {
   });
 
   it("handles a valid JSON object with no cards array", () => {
-    const result = parseGeneratedExercises(JSON.stringify({ note: "no cards here" }));
+    const result = parseGeneratedExercises(
+      JSON.stringify({ note: "no cards here" }),
+    );
     expect(result.cards).toEqual([]);
     expect(result.errors.length).toBeGreaterThan(0);
   });
@@ -152,7 +155,9 @@ describe("parseGeneratedExercises — multiple_choice (#2353)", () => {
   });
 
   it("drops an MC card with fewer than two options", () => {
-    const result = parseGeneratedExercises(mc([{ text: "apt", is_correct: true }]));
+    const result = parseGeneratedExercises(
+      mc([{ text: "apt", is_correct: true }]),
+    );
     expect(result.cards).toHaveLength(0);
     expect(result.errors.join(" ")).toMatch(/at least 2 options|>= 2 options/i);
   });
@@ -237,11 +242,15 @@ describe("parseGeneratedExercises — text extensions (#2355)", () => {
 
   it("does NOT parse the media extensions (out of scope)", () => {
     const raw = JSON.stringify({
-      cards: [{ type: "ext:al-dictation", question: "?", audio: "", accept: [] }],
+      cards: [
+        { type: "ext:al-dictation", question: "?", audio: "", accept: [] },
+      ],
     });
     const result = parseGeneratedExercises(raw);
     expect(result.cards).toHaveLength(0);
-    expect(result.errors.join(" ")).toMatch(/unknown exercise type: ext:al-dictation/);
+    expect(result.errors.join(" ")).toMatch(
+      /unknown exercise type: ext:al-dictation/,
+    );
   });
 });
 
@@ -258,9 +267,18 @@ describe("parseGeneratedExercises — branch coverage guard (#2353)", () => {
         { left: "c", right: "3" },
       ],
     },
-    cloze: { type: "cloze", question: "a ___ b", answer: "xx", distractors: [] },
+    cloze: {
+      type: "cloze",
+      question: "a ___ b",
+      answer: "xx",
+      distractors: [],
+    },
     free_text: { type: "free_text", question: "why?", accepts: ["because"] },
-    word_tiles: { type: "word_tiles", question: "order", answer: "one two three" },
+    word_tiles: {
+      type: "word_tiles",
+      question: "order",
+      answer: "one two three",
+    },
     picture_choice: {
       type: "picture_choice",
       question: "pick",
@@ -284,7 +302,9 @@ describe("parseGeneratedExercises — branch coverage guard (#2353)", () => {
     for (const type of ALLOWED_EXERCISE_TYPES) {
       const minimal = MINIMAL[type];
       expect(minimal, `add a minimal fixture for ${type}`).toBeDefined();
-      const result = parseGeneratedExercises(JSON.stringify({ cards: [minimal] }));
+      const result = parseGeneratedExercises(
+        JSON.stringify({ cards: [minimal] }),
+      );
       expect(
         result.cards.map((c) => c.type),
         `type ${type} must parse to a card (has a branch), errors: ${result.errors.join("; ")}`,
@@ -322,22 +342,39 @@ describe("parseGeneratedExercises — per-type validation", () => {
   });
 
   it("skips a cloze whose question has no ___ blank", () => {
-    const result = single({ type: "cloze", question: "no blank", answer: "x", distractors: [] });
+    const result = single({
+      type: "cloze",
+      question: "no blank",
+      answer: "x",
+      distractors: [],
+    });
     expect(result.errors[0]).toMatch(/no ___ blank/);
   });
 
   it("skips a cloze missing its answer", () => {
-    const result = single({ type: "cloze", question: "a ___ b", distractors: ["y"] });
+    const result = single({
+      type: "cloze",
+      question: "a ___ b",
+      distractors: ["y"],
+    });
     expect(result.errors[0]).toMatch(/missing answer/);
   });
 
   it("skips free_text with no accepted answers", () => {
-    const result = single({ type: "free_text", question: "Explain.", accepts: [] });
+    const result = single({
+      type: "free_text",
+      question: "Explain.",
+      accepts: [],
+    });
     expect(result.errors[0]).toMatch(/>= 1 accepted answer/);
   });
 
   it("skips word_tiles with a single-token answer", () => {
-    const result = single({ type: "word_tiles", question: "Build.", answer: "word" });
+    const result = single({
+      type: "word_tiles",
+      question: "Build.",
+      answer: "word",
+    });
     expect(result.errors[0]).toMatch(/at least two tokens/);
   });
 
@@ -385,8 +422,15 @@ describe("parseGeneratedExercises — mixed quality + duplicates", () => {
   });
 
   it("drops duplicate cards (identical type + content)", () => {
-    const card = { type: "cloze", question: "a ___ b", answer: "x", distractors: ["y"] };
-    const result = parseGeneratedExercises(JSON.stringify({ cards: [card, { ...card }] }));
+    const card = {
+      type: "cloze",
+      question: "a ___ b",
+      answer: "x",
+      distractors: ["y"],
+    };
+    const result = parseGeneratedExercises(
+      JSON.stringify({ cards: [card, { ...card }] }),
+    );
     expect(result.cards).toHaveLength(1);
     expect(result.skipped).toBe(1);
     expect(result.errors[0]).toMatch(/duplicate cloze card/);
@@ -394,7 +438,11 @@ describe("parseGeneratedExercises — mixed quality + duplicates", () => {
 
   it("drops empty string fields (treated as missing)", () => {
     const result = parseGeneratedExercises(
-      JSON.stringify({ cards: [{ type: "cloze", question: "  ", answer: "x", distractors: [] }] }),
+      JSON.stringify({
+        cards: [
+          { type: "cloze", question: "  ", answer: "x", distractors: [] },
+        ],
+      }),
     );
     expect(result.cards).toEqual([]);
     expect(result.errors[0]).toMatch(/missing question/);
@@ -416,12 +464,16 @@ describe("parseGeneratedExercises — explanation (#2992)", () => {
     });
 
   it("keeps a trimmed Markdown explanation on the card", () => {
-    const { cards } = parseGeneratedExercises(cloze("  **Rule:** all is every host.\n "));
+    const { cards } = parseGeneratedExercises(
+      cloze("  **Rule:** all is every host.\n "),
+    );
     expect(cards[0].explanation).toBe("**Rule:** all is every host.");
   });
 
   it("cuts an over-long explanation at the schema cap instead of dropping the card", () => {
-    const { cards, skipped } = parseGeneratedExercises(cloze("x".repeat(EXPLANATION_MAX_CHARS + 50)));
+    const { cards, skipped } = parseGeneratedExercises(
+      cloze("x".repeat(EXPLANATION_MAX_CHARS + 50)),
+    );
     expect(skipped).toBe(0);
     expect(cards[0].explanation).toHaveLength(EXPLANATION_MAX_CHARS);
   });
@@ -459,7 +511,9 @@ describe("parseGeneratedExercises — explanation (#2992)", () => {
 
 describe("extractCardsArray", () => {
   it("reads cards from an object, a bare array, and prose-wrapped JSON", () => {
-    expect(extractCardsArray(JSON.stringify({ cards: [1, 2] }))).toEqual([1, 2]);
+    expect(extractCardsArray(JSON.stringify({ cards: [1, 2] }))).toEqual([
+      1, 2,
+    ]);
     expect(extractCardsArray(JSON.stringify([3, 4]))).toEqual([3, 4]);
     expect(extractCardsArray('blah {"cards": [5]} tail')).toEqual([5]);
   });

@@ -17,7 +17,9 @@ const CSS = readLegacyCssSum().replace(/\/\*[\s\S]*?\*\//g, "");
 
 describe("lucide icon shrink reset (#3373)", () => {
   it("keeps lucide icons at their size inside the base layer", () => {
-    const layers = [...CSS.matchAll(/@layer base\s*\{([\s\S]*?)\n\}/g)].map((m) => m[1]);
+    const layers = [...CSS.matchAll(/@layer base\s*\{([\s\S]*?)\n\}/g)].map(
+      (m) => m[1],
+    );
     const rule = layers.join("\n").match(/svg\.lucide\s*\{([^}]*)\}/);
     expect(rule, "no svg.lucide rule in a base layer").not.toBeNull();
     expect(rule![1]).toMatch(/flex-shrink:\s*0/);

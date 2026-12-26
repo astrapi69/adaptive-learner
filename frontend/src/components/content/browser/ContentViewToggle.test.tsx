@@ -13,8 +13,14 @@ import ContentViewToggle from "./ContentViewToggle";
 describe("ContentViewToggle", () => {
   it("marks the active mode with aria-pressed", () => {
     render(<ContentViewToggle mode="grid" onChange={vi.fn()} />);
-    expect(screen.getByTestId("content-view-grid")).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByTestId("content-view-list")).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByTestId("content-view-grid")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByTestId("content-view-list")).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
   });
 
   it("calls onChange with 'list' when the list option is clicked", () => {
@@ -27,7 +33,10 @@ describe("ContentViewToggle", () => {
   it("calls onChange with 'grid' when the grid option is clicked from list mode", () => {
     const onChange = vi.fn();
     render(<ContentViewToggle mode="list" onChange={onChange} />);
-    expect(screen.getByTestId("content-view-list")).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByTestId("content-view-list")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     fireEvent.click(screen.getByTestId("content-view-grid"));
     expect(onChange).toHaveBeenCalledWith("grid");
   });

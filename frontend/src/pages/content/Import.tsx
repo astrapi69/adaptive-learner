@@ -69,7 +69,9 @@ export default function Import({ onNavigate }: ImportPageProps = {}) {
 
   const [pasteText, setPasteText] = useState("");
   const [pasteFormat, setPasteFormat] = useState<string>("unknown");
-  const [conversations, setConversations] = useState<ImportedConversation[]>([]);
+  const [conversations, setConversations] = useState<ImportedConversation[]>(
+    [],
+  );
   const [loadingList, setLoadingList] = useState(true);
   const [busy, setBusy] = useState(false);
   const [busyAction, setBusyAction] = useState<string>("");
@@ -117,9 +119,15 @@ export default function Import({ onNavigate }: ImportPageProps = {}) {
   ): Promise<ImportedConversation | null> {
     const { userId } = readLearnerState();
     if (!userId) {
-      notify.error(t("import.no_user", "Complete the onboarding before importing conversations."), {
-        persistent: true,
-      });
+      notify.error(
+        t(
+          "import.no_user",
+          "Complete the onboarding before importing conversations.",
+        ),
+        {
+          persistent: true,
+        },
+      );
       go("/onboarding");
       return null;
     }
@@ -143,7 +151,10 @@ export default function Import({ onNavigate }: ImportPageProps = {}) {
       // the existing record instead of leaving them stranded
       // with a generic save error.
       if (err instanceof ApiError && err.isConflict) {
-        const existingId = typeof err.extra.existing_id === "string" ? err.extra.existing_id : null;
+        const existingId =
+          typeof err.extra.existing_id === "string"
+            ? err.extra.existing_id
+            : null;
         if (existingId) {
           notify.info(
             t(
@@ -155,10 +166,10 @@ export default function Import({ onNavigate }: ImportPageProps = {}) {
           return null;
         }
       }
-      notify.error(
-        t("import.save_error", "Could not save the conversation."),
-        { error: err, persistent: true },
-      );
+      notify.error(t("import.save_error", "Could not save the conversation."), {
+        error: err,
+        persistent: true,
+      });
       return null;
     }
   }
@@ -247,7 +258,9 @@ export default function Import({ onNavigate }: ImportPageProps = {}) {
     try {
       const detail = await getStorage().imports.analyze(conversationId);
       const result = detail.analysis_result ?? {};
-      await reportAnalysis(Boolean((result as { fallback_used?: boolean }).fallback_used));
+      await reportAnalysis(
+        Boolean((result as { fallback_used?: boolean }).fallback_used),
+      );
       return true;
     } catch (err) {
       reportAnalysisError(err);
@@ -287,10 +300,9 @@ export default function Import({ onNavigate }: ImportPageProps = {}) {
             : settings.model_override_gemini;
       providerInfo = { provider, apiKey, modelOverride };
     } catch (err) {
-      notify.error(
-        t("import.settings_error", "Could not read AI settings."),
-        { error: err },
-      );
+      notify.error(t("import.settings_error", "Could not read AI settings."), {
+        error: err,
+      });
       return false;
     }
 
@@ -340,7 +352,9 @@ export default function Import({ onNavigate }: ImportPageProps = {}) {
         notify.warning(parsed.warnings.slice(0, 3).join(" "));
       }
       if (parsed.conversations.length === 0) {
-        notify.error(t("import.parse_error", "Could not recognise the input format."));
+        notify.error(
+          t("import.parse_error", "Could not recognise the input format."),
+        );
         return;
       }
       const first = parsed.conversations[0];
@@ -351,7 +365,9 @@ export default function Import({ onNavigate }: ImportPageProps = {}) {
       setPasteFormat("unknown");
       go(`/content/import/${saved.id}`);
     } catch (err) {
-      notify.error(t("import.parse_error", "Could not parse the input."), { error: err });
+      notify.error(t("import.parse_error", "Could not parse the input."), {
+        error: err,
+      });
     } finally {
       setBusy(false);
       setBusyAction("");
@@ -369,7 +385,9 @@ export default function Import({ onNavigate }: ImportPageProps = {}) {
         notify.warning(parsed.warnings.slice(0, 3).join(" "));
       }
       if (parsed.conversations.length === 0) {
-        notify.error(t("import.parse_error", "Could not recognise the input format."));
+        notify.error(
+          t("import.parse_error", "Could not recognise the input format."),
+        );
         return;
       }
       const saved: ImportedConversation[] = [];
@@ -380,19 +398,24 @@ export default function Import({ onNavigate }: ImportPageProps = {}) {
       if (saved.length === 0) return;
       if (saved.length === 1) {
         notify.success(
-          t("import.file_imported_one", "Conversation imported. Click Analyze on the detail page."),
+          t(
+            "import.file_imported_one",
+            "Conversation imported. Click Analyze on the detail page.",
+          ),
         );
         go(`/content/import/${saved[0].id}`);
       } else {
         notify.success(
-          t("import.file_imported_many", `Imported ${saved.length} conversations.`).replace(
-            "{count}",
-            String(saved.length),
-          ),
+          t(
+            "import.file_imported_many",
+            `Imported ${saved.length} conversations.`,
+          ).replace("{count}", String(saved.length)),
         );
       }
     } catch (err) {
-      notify.error(t("import.parse_error", "Could not parse the file."), { error: err });
+      notify.error(t("import.parse_error", "Could not parse the file."), {
+        error: err,
+      });
     } finally {
       setBusy(false);
       setBusyAction("");
@@ -445,7 +468,10 @@ export default function Import({ onNavigate }: ImportPageProps = {}) {
         </p>
         {!analyze.available && (
           <ApiKeyRequiredNotice
-            feature={t("ui.api_key.feature_analyze", "to analyze conversations")}
+            feature={t(
+              "ui.api_key.feature_analyze",
+              "to analyze conversations",
+            )}
           />
         )}
         <textarea
@@ -498,7 +524,10 @@ export default function Import({ onNavigate }: ImportPageProps = {}) {
           }}
         >
           <p className="m-0 text-fg-muted">
-            {t("import.file.hint", "Drag a .json, .md, or .txt file here, or click to choose.")}
+            {t(
+              "import.file.hint",
+              "Drag a .json, .md, or .txt file here, or click to choose.",
+            )}
           </p>
           <p className="mt-2 mb-0 text-sm text-fg-muted">
             {t(
@@ -518,7 +547,9 @@ export default function Import({ onNavigate }: ImportPageProps = {}) {
       </section>
 
       <section className="max-w-3xl mx-auto mb-8" data-testid="invite-redeem">
-        <h3>{t("invitation_code.redeem.title", "Redeem an invitation code")}</h3>
+        <h3>
+          {t("invitation_code.redeem.title", "Redeem an invitation code")}
+        </h3>
         <div className="border border-border rounded-lg p-6 text-center bg-card">
           <p className="m-0 text-fg-muted">
             {t(
@@ -540,13 +571,17 @@ export default function Import({ onNavigate }: ImportPageProps = {}) {
 
       <section className="max-w-3xl mx-auto mb-12" data-testid="imports-list">
         <h3>
-          {t("import.list.title", "Your imported conversations")} ({conversations.length})
+          {t("import.list.title", "Your imported conversations")} (
+          {conversations.length})
         </h3>
         {loadingList ? (
           <p className="text-fg-muted">{t("common.loading", "Loading…")}</p>
         ) : conversations.length === 0 ? (
           <p className="text-fg-muted" data-testid="imports-empty">
-            {t("import.list.empty", "No conversations yet. Use Quick Analysis or upload a file.")}
+            {t(
+              "import.list.empty",
+              "No conversations yet. Use Quick Analysis or upload a file.",
+            )}
           </p>
         ) : (
           <ul className="list-none p-0 m-0">
@@ -565,7 +600,8 @@ export default function Import({ onNavigate }: ImportPageProps = {}) {
                     {c.title}
                   </div>
                   <small className="text-fg-muted">
-                    {c.source} · {c.message_count} {t("import.messages", "messages")} ·{" "}
+                    {c.source} · {c.message_count}{" "}
+                    {t("import.messages", "messages")} ·{" "}
                     {new Date(c.imported_at).toLocaleDateString()}
                   </small>
                 </div>
@@ -583,9 +619,14 @@ export default function Import({ onNavigate }: ImportPageProps = {}) {
                   size="sm"
                   onClick={(e) => handleDelete(e, c)}
                   data-testid={`import-delete-${c.id}`}
-                  aria-label={t("import.delete_aria", "Delete this conversation")}
+                  aria-label={t(
+                    "import.delete_aria",
+                    "Delete this conversation",
+                  )}
                   title={
-                    tooltipsOn ? t("import.delete_aria", "Delete this conversation") : undefined
+                    tooltipsOn
+                      ? t("import.delete_aria", "Delete this conversation")
+                      : undefined
                   }
                 >
                   {t("import.delete", "Delete")}
@@ -608,7 +649,10 @@ export default function Import({ onNavigate }: ImportPageProps = {}) {
  * ``/analyze`` route exists to fix. Callers must branch on
  * ``storage.mode`` BEFORE invoking this helper.
  */
-async function readDexieApiKey(userId: string, provider: AIProvider): Promise<string | null> {
+async function readDexieApiKey(
+  userId: string,
+  provider: AIProvider,
+): Promise<string | null> {
   try {
     const db = getDb();
     const row = await db.userSettings.where("user_id").equals(userId).first();

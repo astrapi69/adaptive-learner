@@ -79,7 +79,9 @@ export function buildManifestYaml(
         // versions that read only ``language``.
         language: meta.language,
         target_language: meta.target_language ?? meta.language,
-        ...(meta.source_language ? { source_language: meta.source_language } : {}),
+        ...(meta.source_language
+          ? { source_language: meta.source_language }
+          : {}),
         level: normalizeLevel(meta.level),
         version: "1.0.0",
         lesson_count: lessonCount,

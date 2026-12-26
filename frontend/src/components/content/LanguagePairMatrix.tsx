@@ -137,7 +137,11 @@ export default function LanguagePairMatrix({
         <span className="truncate">{activeSummary ?? triggerLabel}</span>
       </button>
       {open ? (
-        <div id={panelId} className="mt-2 space-y-3" data-testid={`${testId}-panel`}>
+        <div
+          id={panelId}
+          className="mt-2 space-y-3"
+          data-testid={`${testId}-panel`}
+        >
           <h2 className="sr-only">{heading}</h2>
           {groups.map((group) => (
             <div key={group.source}>

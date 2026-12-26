@@ -61,7 +61,10 @@ export function useImportDetailData({
         const d = await getStorage().imports.get(conversationId);
         // #3424: rows analysed before the fix carry an English placeholder.
         if (!cancelled) {
-          setDetail({...d, analysis_result: withoutLegacyFallbackText(d.analysis_result)});
+          setDetail({
+            ...d,
+            analysis_result: withoutLegacyFallbackText(d.analysis_result),
+          });
         }
         // Phase 36 Bug 3 — load the linked curriculum in
         // parallel; missing endpoint / null result is

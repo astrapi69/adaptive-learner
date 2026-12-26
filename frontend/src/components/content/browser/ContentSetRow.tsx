@@ -10,13 +10,21 @@
  * tag, status and action blocks live in the sub-components below.
  */
 
-import { BookOpen, Download, FolderOpen, ListChecks, Sparkles } from "lucide-react";
+import {
+  BookOpen,
+  Download,
+  FolderOpen,
+  ListChecks,
+  Sparkles,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 
 import ListRow from "../../../shared/layout/ListRow";
-import AiCheckedBadge, { type AiCheckBadgeStatus } from "../../../shared/status/AiCheckedBadge";
+import AiCheckedBadge, {
+  type AiCheckBadgeStatus,
+} from "../../../shared/status/AiCheckedBadge";
 import { useI18n } from "../../../hooks/ui/useI18n";
 import {
   isOfficialSource,
@@ -155,7 +163,13 @@ function ContentSetHeading({
 }
 
 /** The language-pair / level / lesson-count line + cached/update tags. */
-function ContentSetTags({ entry, isCached }: { entry: ContentSetEntry; isCached: boolean }) {
+function ContentSetTags({
+  entry,
+  isCached,
+}: {
+  entry: ContentSetEntry;
+  isCached: boolean;
+}) {
   const { t } = useI18n();
   return (
     <p className="content-set-tags">
@@ -169,12 +183,18 @@ function ContentSetTags({ entry, isCached }: { entry: ContentSetEntry; isCached:
         {entry.lesson_count} {t("content.lessons", "lessons")}
       </span>
       {isCached && (
-        <span className="content-set-cached" data-testid={`content-set-${entry.id}-cached`}>
+        <span
+          className="content-set-cached"
+          data-testid={`content-set-${entry.id}-cached`}
+        >
           {t("content.status.ready", "Ready")} ({entry.cached_version})
         </span>
       )}
       {entry.update_available && (
-        <span className="content-set-update" data-testid={`content-set-${entry.id}-update`}>
+        <span
+          className="content-set-update"
+          data-testid={`content-set-${entry.id}-update`}
+        >
           {t("content.status.update_available", "Update available")}
         </span>
       )}
@@ -322,12 +342,22 @@ function ContentSetActions({
         className="content-set-download-btn"
         onClick={() => onDownload(entry)}
         disabled={
-          downloadState === "downloading" || (isCached && !entry.update_available) || !online
+          downloadState === "downloading" ||
+          (isCached && !entry.update_available) ||
+          !online
         }
-        title={!online ? t("pwa.action_unavailable", "Not available offline") : undefined}
+        title={
+          !online
+            ? t("pwa.action_unavailable", "Not available offline")
+            : undefined
+        }
         data-testid={`content-set-${entry.id}-action`}
       >
-        <ContentSetDownloadLabel entry={entry} downloadState={downloadState} isCached={isCached} />
+        <ContentSetDownloadLabel
+          entry={entry}
+          downloadState={downloadState}
+          isCached={isCached}
+        />
       </Button>
     </>
   );
@@ -376,10 +406,10 @@ export default function ContentSetRow({
               <Checkbox
                 checked={selected}
                 onCheckedChange={() => onToggleSelect?.(entry)}
-                aria-label={t("content.set_status.select_set", "Select {title}").replace(
-                  "{title}",
-                  entry.title,
-                )}
+                aria-label={t(
+                  "content.set_status.select_set",
+                  "Select {title}",
+                ).replace("{title}", entry.title)}
                 data-testid={`content-select-${entry.id}`}
               />
             </label>
@@ -403,7 +433,9 @@ export default function ContentSetRow({
       }
       description={
         <>
-          {entry.description && <p className="content-set-desc">{entry.description}</p>}
+          {entry.description && (
+            <p className="content-set-desc">{entry.description}</p>
+          )}
           {/* #1298 — the Dev-Mode download-date diagnostic (the #1259 readout,
               extended from the Learning Path SetRow to "Meine Inhalte"). */}
           <DownloadedAtReadout
@@ -415,12 +447,19 @@ export default function ContentSetRow({
       }
       status={
         <>
-          <ContentSetStatus entry={entry} downloadState={downloadState} isCached={isCached} />
+          <ContentSetStatus
+            entry={entry}
+            downloadState={downloadState}
+            isCached={isCached}
+          />
           <AiCheckedBadge
             status={aiBadgeStatus}
             verifiedLabel={t("content.ai_check.badge.verified", "AI-checked")}
             staleLabel={t("content.ai_check.badge.stale", "AI-check outdated")}
-            invalidLabel={t("content.ai_check.badge.invalid", "AI-check invalid")}
+            invalidLabel={t(
+              "content.ai_check.badge.invalid",
+              "AI-check invalid",
+            )}
             testId={`content-set-${entry.id}-ai-badge`}
           />
         </>
@@ -449,7 +488,9 @@ export default function ContentSetRow({
               onSetStatus={(status) => onSetStatus(entry, status)}
               onDelete={() => onDelete(entry)}
               onRestart={onRestart ? () => onRestart(entry) : undefined}
-              onEditAsCopy={onEditAsCopy ? () => onEditAsCopy(entry) : undefined}
+              onEditAsCopy={
+                onEditAsCopy ? () => onEditAsCopy(entry) : undefined
+              }
             />
           )}
         </>

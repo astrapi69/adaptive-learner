@@ -83,7 +83,10 @@ interface Natural {
   height: number;
 }
 
-function distance(a: { x: number; y: number }, b: { x: number; y: number }): number {
+function distance(
+  a: { x: number; y: number },
+  b: { x: number; y: number },
+): number {
   return Math.hypot(a.x - b.x, a.y - b.y);
 }
 
@@ -105,7 +108,9 @@ export default function ImageCropDialog({
   const imageRef = useRef<HTMLImageElement | null>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const pointers = useRef<Map<number, { x: number; y: number }>>(new Map());
-  const pinch = useRef<{ startDistance: number; startScale: number } | null>(null);
+  const pinch = useRef<{ startDistance: number; startScale: number } | null>(
+    null,
+  );
 
   const [natural, setNatural] = useState<Natural | null>(null);
   const [view, setView] = useState<View>({ scale: 1, offset: { x: 0, y: 0 } });
@@ -149,7 +154,9 @@ export default function ImageCropDialog({
     return () => window.removeEventListener("keydown", onKey);
   }, [onCancel]);
 
-  const minScale = natural ? coverScale(natural.width, natural.height, VIEWPORT) : 1;
+  const minScale = natural
+    ? coverScale(natural.width, natural.height, VIEWPORT)
+    : 1;
 
   function panBy(dx: number, dy: number): void {
     if (!natural) return;
@@ -189,7 +196,10 @@ export default function ImageCropDialog({
 
   function onPointerDown(event: React.PointerEvent<HTMLDivElement>): void {
     viewportRef.current?.setPointerCapture?.(event.pointerId);
-    pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    pointers.current.set(event.pointerId, {
+      x: event.clientX,
+      y: event.clientY,
+    });
     if (pointers.current.size === 2) {
       const [a, b] = [...pointers.current.values()];
       pinch.current = { startDistance: distance(a, b), startScale: view.scale };
@@ -325,7 +335,9 @@ export default function ImageCropDialog({
             min={1}
             max={maxZoom}
             step={0.01}
-            value={Number.isFinite(zoomRatio) ? Math.min(zoomRatio, maxZoom) : 1}
+            value={
+              Number.isFinite(zoomRatio) ? Math.min(zoomRatio, maxZoom) : 1
+            }
             onChange={onZoomSlider}
             disabled={!natural}
             className="w-full"

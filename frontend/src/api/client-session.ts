@@ -5,7 +5,12 @@
  * composed into ``api`` by the client.ts barrel via spread.
  */
 
-import { apiCall, buildApiError, networkApiError, recordApiCall } from "./client-core";
+import {
+  apiCall,
+  buildApiError,
+  networkApiError,
+  recordApiCall,
+} from "./client-core";
 import { API_BASE, type LearningMethod } from "../lib/constants";
 import type {
   AssessmentEvaluatePayload,
@@ -19,12 +24,12 @@ import type {
   SessionRating,
   SessionStartResult,
   SwitchRecommendation,
-  ToolRecommendation
+  ToolRecommendation,
 } from "../types/domain";
 import type {
   SessionStartBody,
   SessionMessageBody,
-  SessionRatingBody
+  SessionRatingBody,
 } from "./request-types";
 
 export const sessionApi = {
@@ -41,7 +46,9 @@ export const sessionApi = {
         body,
       }),
     profile: (projectId: string) =>
-      apiCall<LearningProfile>(`/plugins/assessment/profile/${encodeURIComponent(projectId)}`),
+      apiCall<LearningProfile>(
+        `/plugins/assessment/profile/${encodeURIComponent(projectId)}`,
+      ),
   },
 
   // --- Session plugin --------------------------------------------------
@@ -89,12 +96,16 @@ export const sessionApi = {
           url: `${API_BASE}${path}`,
           body,
           signal: handlers.signal,
-          onResponse: (response) => recordApiCall(path, "POST", startTime, response.status),
+          onResponse: (response) =>
+            recordApiCall(path, "POST", startTime, response.status),
           toHttpError: (response) => buildApiError(response, path, "POST"),
-          toNetworkError: (cause) => networkApiError(cause, path, "POST", startTime),
+          toNetworkError: (cause) =>
+            networkApiError(cause, path, "POST", startTime),
           onEvent: (event) => {
             if (event.event === "start" && handlers.onStart) {
-              handlers.onStart((event.data as { user_message: SessionMessage }).user_message);
+              handlers.onStart(
+                (event.data as { user_message: SessionMessage }).user_message,
+              );
             } else if (event.event === "chunk") {
               handlers.onChunk((event.data as { delta: string }).delta);
             } else if (event.event === "done") {
@@ -104,14 +115,20 @@ export const sessionApi = {
         });
       }),
     rate: (sessionId: string, body: SessionRatingBody) =>
-      apiCall<SessionRating>(`/plugins/session/${encodeURIComponent(sessionId)}/rate`, {
-        method: "POST",
-        body,
-      }),
+      apiCall<SessionRating>(
+        `/plugins/session/${encodeURIComponent(sessionId)}/rate`,
+        {
+          method: "POST",
+          body,
+        },
+      ),
     end: (sessionId: string) =>
-      apiCall<SessionEndResult>(`/plugins/session/${encodeURIComponent(sessionId)}/end`, {
-        method: "POST",
-      }),
+      apiCall<SessionEndResult>(
+        `/plugins/session/${encodeURIComponent(sessionId)}/end`,
+        {
+          method: "POST",
+        },
+      ),
     /**
      * v0.2.0: GET the current ``recommend_method_switch`` hook
      * output. Returns ``{recommended:false}`` when no
@@ -127,7 +144,10 @@ export const sessionApi = {
      * audit row and flips the active session's method in
      * place. Returns the updated LearningSession.
      */
-    acceptSwitch: (sessionId: string, body: { to_method: LearningMethod; reason: string }) =>
+    acceptSwitch: (
+      sessionId: string,
+      body: { to_method: LearningMethod; reason: string },
+    ) =>
       apiCall<import("../types/domain").LearningSession>(
         `/plugins/session/${encodeURIComponent(sessionId)}/switch`,
         { method: "POST", body },
@@ -146,16 +166,22 @@ export const sessionApi = {
      * appears as the first entry.
      */
     getMessages: (sessionId: string) =>
-      apiCall<SessionMessage[]>(`/plugins/session/${encodeURIComponent(sessionId)}/messages`),
+      apiCall<SessionMessage[]>(
+        `/plugins/session/${encodeURIComponent(sessionId)}/messages`,
+      ),
   },
 
   // --- Tracking plugin -------------------------------------------------
 
   tracking: {
     progress: (projectId: string) =>
-      apiCall<ProgressSummary>(`/plugins/tracking/progress/${encodeURIComponent(projectId)}`),
+      apiCall<ProgressSummary>(
+        `/plugins/tracking/progress/${encodeURIComponent(projectId)}`,
+      ),
     commits: (projectId: string) =>
-      apiCall<ProgressCommit[]>(`/plugins/tracking/commits/${encodeURIComponent(projectId)}`),
+      apiCall<ProgressCommit[]>(
+        `/plugins/tracking/commits/${encodeURIComponent(projectId)}`,
+      ),
   },
 
   // --- Tools plugin ----------------------------------------------------

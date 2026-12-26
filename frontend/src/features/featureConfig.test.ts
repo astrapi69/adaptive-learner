@@ -62,7 +62,9 @@ describe("featureRegistry", () => {
       expect(featureRegistry.getState(id, API)).toBe("active");
       expect(featureRegistry.getState(id, DEXIE_KEY)).toBe("active");
       expect(featureRegistry.getState(id, DEXIE_NO_KEY)).toBe("disabled");
-      expect(featureRegistry.getReason(id, DEXIE_NO_KEY)).toBe(REASON_API_KEY_REQUIRED);
+      expect(featureRegistry.getReason(id, DEXIE_NO_KEY)).toBe(
+        REASON_API_KEY_REQUIRED,
+      );
     }
   });
 
@@ -71,8 +73,12 @@ describe("featureRegistry", () => {
       expect(featureRegistry.getState(id, API)).toBe("active");
       expect(featureRegistry.getState(id, DEXIE_NO_KEY)).toBe("disabled");
       expect(featureRegistry.getState(id, DEXIE_KEY)).toBe("disabled");
-      expect(featureRegistry.getReason(id, DEXIE_NO_KEY)).toBe(REASON_DESKTOP_ONLY);
-      expect(featureRegistry.getReason(id, DEXIE_KEY)).toBe(REASON_DESKTOP_ONLY);
+      expect(featureRegistry.getReason(id, DEXIE_NO_KEY)).toBe(
+        REASON_DESKTOP_ONLY,
+      );
+      expect(featureRegistry.getReason(id, DEXIE_KEY)).toBe(
+        REASON_DESKTOP_ONLY,
+      );
     }
   });
 
@@ -105,7 +111,9 @@ describe("featureRegistry", () => {
 
   it("fails closed: an unknown feature id resolves to hidden", () => {
     expect(featureRegistry.has("does-not-exist")).toBe(false);
-    expect(featureRegistry.getState("does-not-exist", DEXIE_NO_KEY)).toBe("hidden");
+    expect(featureRegistry.getState("does-not-exist", DEXIE_NO_KEY)).toBe(
+      "hidden",
+    );
     expect(featureRegistry.getState("does-not-exist", API)).toBe("hidden");
   });
 });

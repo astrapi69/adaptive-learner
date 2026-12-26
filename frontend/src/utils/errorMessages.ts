@@ -15,8 +15,8 @@
  * only saw the friendly toast.
  */
 
-import {ApiError} from "../api/client";
-import {resolveI18n} from "../hooks/ui/useI18n";
+import { ApiError } from "../api/client";
+import { resolveI18n } from "../hooks/ui/useI18n";
 
 /**
  * Subset of ApiError properties relevant for friendly-message
@@ -24,7 +24,7 @@ import {resolveI18n} from "../hooks/ui/useI18n";
  * reads ``status``.
  */
 interface ApiErrorLike {
-    status?: number;
+  status?: number;
 }
 
 /**
@@ -33,8 +33,7 @@ interface ApiErrorLike {
  * fallback if the i18n catalogue is empty.
  */
 const GENERIC_FALLBACK_KEY = "ui.errors.generic";
-const GENERIC_FALLBACK_TEXT =
-    "Something went wrong. Please try again later.";
+const GENERIC_FALLBACK_TEXT = "Something went wrong. Please try again later.";
 
 /**
  * Map a status code to its ``ui.errors.<code>`` key. Groups
@@ -44,16 +43,16 @@ const GENERIC_FALLBACK_TEXT =
  * unrecognised falls through to ``generic``.
  */
 function keyForStatus(status: number): string {
-    if (status === 0) return "ui.errors.network";
-    if (status === 400 || status === 422) return "ui.errors.bad_request";
-    if (status === 401 || status === 403) return "ui.errors.forbidden";
-    if (status === 404) return "ui.errors.not_found";
-    if (status === 409) return "ui.errors.conflict";
-    if (status === 429) return "ui.errors.rate_limited";
-    if (status === 502 || status === 503 || status === 504)
-        return "ui.errors.upstream_unavailable";
-    if (status >= 500) return "ui.errors.server";
-    return GENERIC_FALLBACK_KEY;
+  if (status === 0) return "ui.errors.network";
+  if (status === 400 || status === 422) return "ui.errors.bad_request";
+  if (status === 401 || status === 403) return "ui.errors.forbidden";
+  if (status === 404) return "ui.errors.not_found";
+  if (status === 409) return "ui.errors.conflict";
+  if (status === 429) return "ui.errors.rate_limited";
+  if (status === 502 || status === 503 || status === 504)
+    return "ui.errors.upstream_unavailable";
+  if (status >= 500) return "ui.errors.server";
+  return GENERIC_FALLBACK_KEY;
 }
 
 /**
@@ -61,19 +60,17 @@ function keyForStatus(status: number): string {
  * hasn't loaded yet (first-paint resilience).
  */
 const ENGLISH_FALLBACKS: Record<string, string> = {
-    "ui.errors.bad_request": "The request could not be processed.",
-    "ui.errors.forbidden":
-        "Access denied. Please check your settings.",
-    "ui.errors.not_found": "This page or feature was not found.",
-    "ui.errors.conflict": "This action conflicts with the current state.",
-    "ui.errors.rate_limited":
-        "Too many requests. Please wait a moment and try again.",
-    "ui.errors.upstream_unavailable":
-        "The AI service is currently unreachable.",
-    "ui.errors.server": "An internal error occurred.",
-    "ui.errors.network": "No connection to the server.",
-    "ui.errors.timeout": "The request took too long.",
-    [GENERIC_FALLBACK_KEY]: GENERIC_FALLBACK_TEXT,
+  "ui.errors.bad_request": "The request could not be processed.",
+  "ui.errors.forbidden": "Access denied. Please check your settings.",
+  "ui.errors.not_found": "This page or feature was not found.",
+  "ui.errors.conflict": "This action conflicts with the current state.",
+  "ui.errors.rate_limited":
+    "Too many requests. Please wait a moment and try again.",
+  "ui.errors.upstream_unavailable": "The AI service is currently unreachable.",
+  "ui.errors.server": "An internal error occurred.",
+  "ui.errors.network": "No connection to the server.",
+  "ui.errors.timeout": "The request took too long.",
+  [GENERIC_FALLBACK_KEY]: GENERIC_FALLBACK_TEXT,
 };
 
 /**
@@ -83,7 +80,7 @@ const ENGLISH_FALLBACKS: Record<string, string> = {
  * current language's translation.
  */
 function lookupFriendly(key: string): string {
-    return resolveI18n(key, ENGLISH_FALLBACKS[key] ?? GENERIC_FALLBACK_TEXT);
+  return resolveI18n(key, ENGLISH_FALLBACKS[key] ?? GENERIC_FALLBACK_TEXT);
 }
 
 /**
@@ -92,10 +89,10 @@ function lookupFriendly(key: string): string {
  * always sets one), returns the generic fallback.
  */
 export function friendlyErrorMessage(error: ApiError | ApiErrorLike): string {
-    if (typeof error.status !== "number") {
-        return lookupFriendly(GENERIC_FALLBACK_KEY);
-    }
-    return lookupFriendly(keyForStatus(error.status));
+  if (typeof error.status !== "number") {
+    return lookupFriendly(GENERIC_FALLBACK_KEY);
+  }
+  return lookupFriendly(keyForStatus(error.status));
 }
 
 /**
@@ -105,14 +102,14 @@ export function friendlyErrorMessage(error: ApiError | ApiErrorLike): string {
  * pseudo-ApiError.
  */
 export function friendlyNetworkErrorMessage(): string {
-    return lookupFriendly("ui.errors.network");
+  return lookupFriendly("ui.errors.network");
 }
 
 /**
  * Friendly message for a request that exceeded its timeout.
  */
 export function friendlyTimeoutMessage(): string {
-    return lookupFriendly("ui.errors.timeout");
+  return lookupFriendly("ui.errors.timeout");
 }
 
 /**
@@ -136,10 +133,19 @@ export function friendlyTimeoutMessage(): string {
  * setError(inlineErrorText(err, t("x.load_failed", "Could not load."), isDevMode()));
  * ```
  */
-export function inlineErrorText(error: unknown, fallback: string, devMode: boolean): string {
-    if (devMode) {
-        const raw = error instanceof ApiError ? error.detail : error instanceof Error ? error.message : "";
-        return raw || fallback;
-    }
-    return error instanceof ApiError ? friendlyErrorMessage(error) : fallback;
+export function inlineErrorText(
+  error: unknown,
+  fallback: string,
+  devMode: boolean,
+): string {
+  if (devMode) {
+    const raw =
+      error instanceof ApiError
+        ? error.detail
+        : error instanceof Error
+          ? error.message
+          : "";
+    return raw || fallback;
+  }
+  return error instanceof ApiError ? friendlyErrorMessage(error) : fallback;
 }

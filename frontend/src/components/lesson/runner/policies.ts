@@ -159,7 +159,9 @@ export const ERROR_REPLAY_POLICY: RunnerPolicy = Object.freeze({
 });
 
 /** All six, keyed by testid prefix (the table the tests iterate). */
-export const RUNNER_POLICIES: Readonly<Record<RunnerTestIdPrefix, RunnerPolicy>> = Object.freeze({
+export const RUNNER_POLICIES: Readonly<
+  Record<RunnerTestIdPrefix, RunnerPolicy>
+> = Object.freeze({
   lesson: LESSON_POLICY,
   review: REVIEW_POLICY,
   shuffle: SHUFFLE_POLICY,

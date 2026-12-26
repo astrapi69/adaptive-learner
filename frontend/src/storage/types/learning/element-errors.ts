@@ -4,7 +4,6 @@
  * Split out of the former ``storage/types.ts`` god-file (#354).
  */
 
-
 /** #603 Smart Review Queue — one recorded attempt in the per-element
  *  history ring buffer (last 10 kept). */
 export interface AttemptRecord {
@@ -108,7 +107,6 @@ export interface ReviewRun {
   updated_at: string;
 }
 
-
 /**
  * Server-side element-error payload. Identical shape on both
  * ApiStorage and DexieStorage so the review-queue UI in
@@ -182,7 +180,8 @@ export type RetiredReason = "author" | AppRetiredReason;
 export type AppRetiredReason = UnservableReason | "superseded";
 
 /** The reasons a row is retired for because no question reaches it. */
-export type UnservableReason = "exercise_missing" | "lesson_missing" | "element_missing";
+export type UnservableReason =
+  "exercise_missing" | "lesson_missing" | "element_missing";
 
 /**
  * One Durchgang (run/pass) of a content set (EXP-051 / #2125). Mirrors
@@ -268,7 +267,10 @@ export interface IElementErrorsNamespace {
       runId?: number;
     },
   ): Promise<ElementError[]>;
-  recordBulk(userId: string, attempts: readonly ElementAttempt[]): Promise<ElementError[]>;
+  recordBulk(
+    userId: string,
+    attempts: readonly ElementAttempt[],
+  ): Promise<ElementError[]>;
   /** #4255 — the due-review log, oldest answer first. Works in both modes. */
   listDueReviews(userId: string): Promise<DueReview[]>;
   /** #4255 — every review run with its accumulated seconds. */

@@ -43,7 +43,12 @@ metadata:
  *  rules satisfied) and per adopted extension (the app's payload validator
  *  satisfied; the payloads are the renderer tests' fixtures). */
 const CORE_BODIES: Record<string, Record<string, unknown>> = {
-  matching: { pairs: [{ left: "Hund", right: "dog" }, { left: "Katze", right: "cat" }] },
+  matching: {
+    pairs: [
+      { left: "Hund", right: "dog" },
+      { left: "Katze", right: "cat" },
+    ],
+  },
   free_text: { accept: ["dog"] },
   word_tiles: { tiles: ["Je", "suis", "ici"] },
   picture_choice: {
@@ -74,7 +79,10 @@ const EXT_PAYLOADS: Record<string, unknown> = {
       {
         prompt: "Wohin lief Rex?",
         type: "multiple_choice",
-        options: [{ text: "In den Garten", correct: true }, { text: "Auf die Strasse" }],
+        options: [
+          { text: "In den Garten", correct: true },
+          { text: "Auf die Strasse" },
+        ],
       },
       { prompt: "Wie hiess der Hund?", type: "free_text", accept: ["Rex"] },
     ],
@@ -88,10 +96,18 @@ const EXT_PAYLOADS: Record<string, unknown> = {
         options: [{ text: "4", correct: true }, { text: "5" }],
         points: 2,
       },
-      { prompt: "Synonym fuer schnell?", type: "free_text", accept: ["rasch"], points: 3 },
+      {
+        prompt: "Synonym fuer schnell?",
+        type: "free_text",
+        accept: ["rasch"],
+        points: 3,
+      },
     ],
   },
-  "ext:al-dictation": { audio: "assets/audio/bonjour.mp3", accept: ["Bonjour", "bonjour"] },
+  "ext:al-dictation": {
+    audio: "assets/audio/bonjour.mp3",
+    accept: ["Bonjour", "bonjour"],
+  },
   "ext:al-image-description": {
     image: "data:image/jpeg;base64,/9j/4AAQSkZJRg==",
     accept: ["a cat"],
@@ -105,8 +121,13 @@ const EXT_PAYLOADS: Record<string, unknown> = {
       { audio: "assets/audio/sommes.mp3" },
     ],
   },
-  "ext:al-audio-tiles": { audio: "assets/audio/je-suis-ici.mp3", tiles: ["Je", "suis", "ici"] },
-  "ext:al-ordering": { items: ["Engage clutch", "Select gear", "Release clutch"] },
+  "ext:al-audio-tiles": {
+    audio: "assets/audio/je-suis-ici.mp3",
+    tiles: ["Je", "suis", "ici"],
+  },
+  "ext:al-ordering": {
+    items: ["Engage clutch", "Select gear", "Release clutch"],
+  },
   "ext:al-parsons": {
     language: "python",
     lines: [
@@ -118,7 +139,11 @@ const EXT_PAYLOADS: Record<string, unknown> = {
   "ext:al-hotspot": {
     src: "data:image/png;base64,AAAA",
     zones: [
-      { shape: "rect", coords: { x: 10, y: 10, width: 20, height: 20 }, is_correct: "true" },
+      {
+        shape: "rect",
+        coords: { x: 10, y: 10, width: 20, height: 20 },
+        is_correct: "true",
+      },
       { shape: "circle", coords: { cx: 70, cy: 70, radius: 15 } },
     ],
   },
@@ -138,7 +163,10 @@ function lessonJson(
   options: { declare?: string[] | null; extra?: Record<string, unknown> } = {},
 ): string {
   const extensions = [...new Set(types.filter((t) => t.startsWith("ext:")))];
-  const declare = options.declare === undefined ? extensions.map((t) => `${t}@1`) : options.declare;
+  const declare =
+    options.declare === undefined
+      ? extensions.map((t) => `${t}@1`)
+      : options.declare;
   return JSON.stringify({
     id: "01",
     title: "Lesson",
@@ -220,7 +248,9 @@ describe("validateUserRepo", () => {
 
   it("fails when no sets are listed", async () => {
     mockFetchSequence((url) =>
-      url.endsWith("manifest.yaml") ? ok(`schema_version: "1.3"\nsets: []\n`) : notFound(),
+      url.endsWith("manifest.yaml")
+        ? ok(`schema_version: "1.3"\nsets: []\n`)
+        : notFound(),
     );
     const res = await validateUserRepo(REF, "");
     expect(res.ok).toBe(false);
@@ -248,22 +278,37 @@ describe("validateUserRepo", () => {
     expect(res.transient).toBeUndefined();
   });
 
-  it.each(Object.keys(CORE_BODIES))("accepts the core type %s", async (type) => {
-    mockRepoWithLesson(lessonJson([type]));
-    expect(await validateUserRepo(REF, "")).toEqual({ ok: true, setCount: 2, lessonCount: 5 });
-  });
+  it.each(Object.keys(CORE_BODIES))(
+    "accepts the core type %s",
+    async (type) => {
+      mockRepoWithLesson(lessonJson([type]));
+      expect(await validateUserRepo(REF, "")).toEqual({
+        ok: true,
+        setCount: 2,
+        lessonCount: 5,
+      });
+    },
+  );
 
   it.each([...SUPPORTED_EXTENSIONS])(
     "accepts the adopted extension %s declared at major 1",
     async (type) => {
       mockRepoWithLesson(lessonJson([type]));
-      expect(await validateUserRepo(REF, "")).toEqual({ ok: true, setCount: 2, lessonCount: 5 });
+      expect(await validateUserRepo(REF, "")).toEqual({
+        ok: true,
+        setCount: 2,
+        lessonCount: 5,
+      });
     },
   );
 
   it("accepts a lesson with theory steps only", async () => {
     mockRepoWithLesson(lessonJson([]));
-    expect(await validateUserRepo(REF, "")).toEqual({ ok: true, setCount: 2, lessonCount: 5 });
+    expect(await validateUserRepo(REF, "")).toEqual({
+      ok: true,
+      setCount: 2,
+      lessonCount: 5,
+    });
   });
 
   it("treats an empty object as a structural failure", async () => {
@@ -289,7 +334,9 @@ describe("validateUserRepo", () => {
   });
 
   it("refuses an adopted extension pinned at a major this app does not implement", async () => {
-    mockRepoWithLesson(lessonJson(["ext:al-ordering"], { declare: ["ext:al-ordering@2"] }));
+    mockRepoWithLesson(
+      lessonJson(["ext:al-ordering"], { declare: ["ext:al-ordering@2"] }),
+    );
     const res = await validateUserRepo(REF, "");
     expect(res.ok).toBe(false);
     expect(res.reason).toMatch(/ext:al-ordering@2/);
@@ -298,7 +345,10 @@ describe("validateUserRepo", () => {
   it("reports the engine's semantic verdict on a shape-valid lesson", async () => {
     // a single-mode multiple_choice with two correct options
     const lesson = JSON.parse(lessonJson(["multiple_choice"]));
-    lesson.steps[1].exercise.options = [{ text: "4", correct: true }, { text: "5", correct: true }];
+    lesson.steps[1].exercise.options = [
+      { text: "4", correct: true },
+      { text: "5", correct: true },
+    ];
     mockRepoWithLesson(JSON.stringify(lesson));
     const res = await validateUserRepo(REF, "");
     expect(res.ok).toBe(false);
@@ -318,7 +368,9 @@ describe("validateUserRepo", () => {
   });
 
   it("rejects lessons that carry executable content", async () => {
-    const evil = lessonJson(["matching"], { extra: { description: "<script>alert(1)</script>" } });
+    const evil = lessonJson(["matching"], {
+      extra: { description: "<script>alert(1)</script>" },
+    });
     mockRepoWithLesson(evil);
     const res = await validateUserRepo(REF, "");
     expect(res.ok).toBe(false);
@@ -333,9 +385,8 @@ describe("validateUserRepo", () => {
   });
 
   it("sends a Bearer header when a token is given", async () => {
-    const spy = vi.fn(
-      async (_url: string, _init?: RequestInit) =>
-        ok(`schema_version: "1.3"\nsets: []\n`),
+    const spy = vi.fn(async (_url: string, _init?: RequestInit) =>
+      ok(`schema_version: "1.3"\nsets: []\n`),
     );
     vi.stubGlobal("fetch", spy);
     await validateUserRepo(REF, "ghp_secret");
@@ -381,7 +432,8 @@ describe("failure classification: transient (I/O) vs structural (#1441)", () => 
     mockFetchSequence((url) => {
       if (url.endsWith("/main/manifest.yaml")) return ok(ROOT_MANIFEST);
       if (url.endsWith("/sets/de/fr-a1/manifest.yaml")) return ok(SET_MANIFEST);
-      if (url.endsWith("/sets/de/fr-a1/lessons/01.json")) return ok("{ not json");
+      if (url.endsWith("/sets/de/fr-a1/lessons/01.json"))
+        return ok("{ not json");
       return notFound();
     });
     const res = await validateUserRepo(REF, "");
@@ -391,7 +443,9 @@ describe("failure classification: transient (I/O) vs structural (#1441)", () => 
 
   it("structural content failures are NOT transient (no sets / unknown type)", async () => {
     mockFetchSequence((url) =>
-      url.endsWith("manifest.yaml") ? ok(`schema_version: "1.3"\nsets: []\n`) : notFound(),
+      url.endsWith("manifest.yaml")
+        ? ok(`schema_version: "1.3"\nsets: []\n`)
+        : notFound(),
     );
     const noSets = await validateUserRepo(REF, "");
     expect(noSets.ok).toBe(false);
@@ -413,7 +467,8 @@ describe("failure classification: transient (I/O) vs structural (#1441)", () => 
     mockFetchSequence((url) => {
       if (url.endsWith("/main/manifest.yaml")) return ok(ROOT_MANIFEST);
       if (url.endsWith("/sets/de/fr-a1/manifest.yaml")) return ok(SET_MANIFEST);
-      if (url.endsWith("/sets/de/fr-a1/lessons/01.json")) return ok(GOOD_LESSON);
+      if (url.endsWith("/sets/de/fr-a1/lessons/01.json"))
+        return ok(GOOD_LESSON);
       return notFound();
     });
     const res = await validateUserRepo(REF, "");
@@ -422,10 +477,10 @@ describe("failure classification: transient (I/O) vs structural (#1441)", () => 
   });
 });
 
-
 describe("repoValidationReasonText (#3424)", () => {
   const german: Record<string, string> = {
-    "content_repo.validation.reason.no_sets": "manifest.yaml enthält keine Sets.",
+    "content_repo.validation.reason.no_sets":
+      "manifest.yaml enthält keine Sets.",
     "content_repo.validation.reason.unsupported_schema":
       "Nicht unterstützte Schema-Version {version}.",
     "content_repo.validation.reason.lesson_invalid":
@@ -434,15 +489,25 @@ describe("repoValidationReasonText (#3424)", () => {
   const t = (key: string, fallback?: string) => german[key] ?? fallback ?? key;
 
   it.each([
-    ["a plain code", { reasonCode: "no_sets" as const }, "manifest.yaml enthält keine Sets."],
+    [
+      "a plain code",
+      { reasonCode: "no_sets" as const },
+      "manifest.yaml enthält keine Sets.",
+    ],
     [
       "a code with a version",
-      { reasonCode: "unsupported_schema" as const, reasonParams: { version: "3.0" } },
+      {
+        reasonCode: "unsupported_schema" as const,
+        reasonParams: { version: "3.0" },
+      },
       "Nicht unterstützte Schema-Version 3.0.",
     ],
     [
       "a code with the engine verdict",
-      { reasonCode: "lesson_invalid" as const, reasonParams: { detail: "steps/1: bad" } },
+      {
+        reasonCode: "lesson_invalid" as const,
+        reasonParams: { detail: "steps/1: bad" },
+      },
       "Die erste Lektion des ersten Sets besteht die Prüfung nicht: steps/1: bad",
     ],
     [
@@ -450,14 +515,20 @@ describe("repoValidationReasonText (#3424)", () => {
       { reasonCode: "unreachable" as const },
       "Repository unreachable.",
     ],
-    ["a result without a code (the English reason)", { reason: "Legacy text." }, "Legacy text."],
+    [
+      "a result without a code (the English reason)",
+      { reason: "Legacy text." },
+      "Legacy text.",
+    ],
   ])("renders %s", (_label, result, expected) => {
     expect(repoValidationReasonText(result, t)).toBe(expected);
   });
 
   it("returns the code and the English reason from validateUserRepo", async () => {
     mockFetchSequence((url) =>
-      url.endsWith("manifest.yaml") ? ok(`schema_version: "1.3"\nsets: []\n`) : notFound(),
+      url.endsWith("manifest.yaml")
+        ? ok(`schema_version: "1.3"\nsets: []\n`)
+        : notFound(),
     );
     const res = await validateUserRepo(REF, "");
     expect(res.reasonCode).toBe("no_sets");

@@ -35,34 +35,30 @@ export const HAUPT_APP_URL = SHARE_URL;
  * warning; the QR is never a bare scan-and-go.
  */
 export const LATEST_APP_URL =
-    "https://astrapi69.github.io/adaptive-learner-content-test/";
+  "https://astrapi69.github.io/adaptive-learner-content-test/";
 
 /** Minimal ``t`` shape so this module stays free of the i18n hook type. */
 type Translate = (key: string, fallback?: string) => string;
 
 /** The achievement a learner can share. Each maps to one phrase. */
 export type ShareKind =
-    | "lesson_complete"
-    | "streak"
-    | "level"
-    | "badge"
-    | "progress";
+  "lesson_complete" | "streak" | "level" | "badge" | "progress";
 
 export interface ShareTextInput {
-    kind: ShareKind;
-    /** Current learning level (gamification level number). */
-    level?: number;
-    /** Streak length in days. */
-    days?: number;
-    /** Human-readable badge name (already localized by the caller). */
-    badge?: string;
-    /** Optional learning-language label (e.g. "Spanish"); never the user. */
-    language?: string;
+  kind: ShareKind;
+  /** Current learning level (gamification level number). */
+  level?: number;
+  /** Streak length in days. */
+  days?: number;
+  /** Human-readable badge name (already localized by the caller). */
+  badge?: string;
+  /** Optional learning-language label (e.g. "Spanish"); never the user. */
+  language?: string;
 }
 
 export interface ShareTextResult {
-    text: string;
-    url: string;
+  text: string;
+  url: string;
 }
 
 /**
@@ -72,22 +68,22 @@ export interface ShareTextResult {
  * lesson-result share builder reuses one interpolation contract.
  */
 export function interpolate(
-    template: string,
-    values: Record<string, string>,
+  template: string,
+  values: Record<string, string>,
 ): string {
-    return template.replace(/\{([a-z_][a-z0-9_]*)\}/g, (whole, key: string) =>
-        key in values ? values[key] : whole,
-    );
+  return template.replace(/\{([a-z_][a-z0-9_]*)\}/g, (whole, key: string) =>
+    key in values ? values[key] : whole,
+  );
 }
 
 /** Default English phrasing — the fallback when a catalog lacks the key. */
 const FALLBACK: Record<ShareKind, string> = {
-    lesson_complete: "I just aced a lesson on Adaptive Learner!",
-    streak: "I am on a {days}-day learning streak with Adaptive Learner!",
-    level: "I just reached level {level} on Adaptive Learner!",
-    badge: 'I earned the "{badge}" badge on Adaptive Learner!',
-    progress:
-        "I am learning with Adaptive Learner, level {level}, {days}-day streak.",
+  lesson_complete: "I just aced a lesson on Adaptive Learner!",
+  streak: "I am on a {days}-day learning streak with Adaptive Learner!",
+  level: "I just reached level {level} on Adaptive Learner!",
+  badge: 'I earned the "{badge}" badge on Adaptive Learner!',
+  progress:
+    "I am learning with Adaptive Learner, level {level}, {days}-day streak.",
 };
 
 /**
@@ -95,21 +91,18 @@ const FALLBACK: Record<ShareKind, string> = {
  * The returned ``text`` contains no personal data by construction.
  */
 export function generateShareText(
-    input: ShareTextInput,
-    t: Translate,
+  input: ShareTextInput,
+  t: Translate,
 ): ShareTextResult {
-    const values: Record<string, string> = {
-        level: String(input.level ?? 0),
-        days: String(input.days ?? 0),
-        badge: input.badge ?? "",
-        language: input.language ?? "",
-    };
-    const template = t(
-        `share.achievement.${input.kind}`,
-        FALLBACK[input.kind],
-    );
-    const phrase = interpolate(template, values).trim();
-    const hashtag = t("share.achievement.hashtag", "#AdaptiveLearner").trim();
-    const text = `${phrase} ${hashtag}`.trim();
-    return {text, url: SHARE_URL};
+  const values: Record<string, string> = {
+    level: String(input.level ?? 0),
+    days: String(input.days ?? 0),
+    badge: input.badge ?? "",
+    language: input.language ?? "",
+  };
+  const template = t(`share.achievement.${input.kind}`, FALLBACK[input.kind]);
+  const phrase = interpolate(template, values).trim();
+  const hashtag = t("share.achievement.hashtag", "#AdaptiveLearner").trim();
+  const text = `${phrase} ${hashtag}`.trim();
+  return { text, url: SHARE_URL };
 }

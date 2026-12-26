@@ -95,7 +95,9 @@ function base64ToBytes(b64: string): Uint8Array {
 
 /** Parse a ``data:<mime>;base64,<payload>`` URL. Returns null when the value
  *  is not a base64 data URL (a plain URL, empty, or non-string). */
-function parseDataUrl(value: unknown): { mime: string; bytes: Uint8Array } | null {
+function parseDataUrl(
+  value: unknown,
+): { mime: string; bytes: Uint8Array } | null {
   if (typeof value !== "string") return null;
   const match = /^data:([^;,]+);base64,(.*)$/s.exec(value);
   if (!match) return null;
@@ -217,7 +219,9 @@ export function parseAlbBytes(
   const manifestRaw = files["manifest.json"];
   const dataRaw = files["data.json"];
   if (!manifestRaw || !dataRaw) {
-    throw new Error("Not a valid .alb backup (missing manifest.json/data.json).");
+    throw new Error(
+      "Not a valid .alb backup (missing manifest.json/data.json).",
+    );
   }
   const manifest = JSON.parse(strFromU8(manifestRaw)) as AlbManifest;
   const payload = JSON.parse(strFromU8(dataRaw)) as BackupPayload;

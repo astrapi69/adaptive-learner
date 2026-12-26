@@ -217,9 +217,7 @@ async function cachedEntriesOf(source: string): Promise<ContentSetEntry[]> {
  *
  * @param src - The source to ask.
  */
-async function entriesForSource(
-  src: ContentSetSource,
-): Promise<SourceListing> {
+async function entriesForSource(src: ContentSetSource): Promise<SourceListing> {
   let manifest: ParsedManifest | null;
   try {
     const text = await fetchText(
@@ -262,7 +260,10 @@ async function entriesForSource(
       return { ...entry, offered: true };
     }),
   );
-  return { entries, listedIds: new Set(manifest.sets.map((parsed) => parsed.id)) };
+  return {
+    entries,
+    listedIds: new Set(manifest.sets.map((parsed) => parsed.id)),
+  };
 }
 
 /**
@@ -324,7 +325,9 @@ export async function listSetsDexie(
   }
   for (const row of latestBySet.values()) {
     const entry = await rowToCachedEntry(row);
-    deduped.push(isRetired(row, listedBySource) ? { ...entry, retired: true } : entry);
+    deduped.push(
+      isRetired(row, listedBySource) ? { ...entry, retired: true } : entry,
+    );
   }
   return { sets: deduped, sources };
 }

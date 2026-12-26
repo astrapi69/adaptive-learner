@@ -8,32 +8,32 @@
  * effect without a reload.
  */
 
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
 import {
-    LESSON_SHORTCUTS_CHANGE_EVENT,
-    readLessonShortcutsEnabled,
+  LESSON_SHORTCUTS_CHANGE_EVENT,
+  readLessonShortcutsEnabled,
 } from "../../../lib/lesson/prefs/lessonShortcutsPref";
 
 export function useLessonShortcuts(): boolean {
-    const [enabled, setEnabled] = useState<boolean>(() =>
-        readLessonShortcutsEnabled(),
-    );
+  const [enabled, setEnabled] = useState<boolean>(() =>
+    readLessonShortcutsEnabled(),
+  );
 
-    useEffect(() => {
-        const refresh = () => setEnabled(readLessonShortcutsEnabled());
+  useEffect(() => {
+    const refresh = () => setEnabled(readLessonShortcutsEnabled());
 
-        window.addEventListener(LESSON_SHORTCUTS_CHANGE_EVENT, refresh);
-        window.addEventListener("storage", refresh);
+    window.addEventListener(LESSON_SHORTCUTS_CHANGE_EVENT, refresh);
+    window.addEventListener("storage", refresh);
 
-        // Pick up any change between the initial useState and mount.
-        refresh();
+    // Pick up any change between the initial useState and mount.
+    refresh();
 
-        return () => {
-            window.removeEventListener(LESSON_SHORTCUTS_CHANGE_EVENT, refresh);
-            window.removeEventListener("storage", refresh);
-        };
-    }, []);
+    return () => {
+      window.removeEventListener(LESSON_SHORTCUTS_CHANGE_EVENT, refresh);
+      window.removeEventListener("storage", refresh);
+    };
+  }, []);
 
-    return enabled;
+  return enabled;
 }

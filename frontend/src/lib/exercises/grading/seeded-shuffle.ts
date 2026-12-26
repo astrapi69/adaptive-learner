@@ -1,4 +1,4 @@
-import {fnv1a32, mulberry32} from "../../random";
+import { fnv1a32, mulberry32 } from "../../random";
 
 /**
  * Deterministic, seed-stable Fisher-Yates shuffle for exercise option
@@ -32,12 +32,12 @@ import {fnv1a32, mulberry32} from "../../random";
  * seededShuffle(["a", "b", "c"], "ex-1"); // stable order for that seed
  */
 export function seededShuffle<T>(items: readonly T[], seed: string): T[] {
-    const out = [...items];
-    const next = mulberry32(fnv1a32(seed));
-    for (let i = out.length - 1; i > 0; i--) {
-        const rnd = Math.floor(next() * 0x100000000);
-        const j = rnd % (i + 1);
-        [out[i], out[j]] = [out[j], out[i]];
-    }
-    return out;
+  const out = [...items];
+  const next = mulberry32(fnv1a32(seed));
+  for (let i = out.length - 1; i > 0; i--) {
+    const rnd = Math.floor(next() * 0x100000000);
+    const j = rnd % (i + 1);
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
 }

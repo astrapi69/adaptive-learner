@@ -50,7 +50,9 @@ describe("RedeemInvite", () => {
     });
     render(<RedeemInvite />);
     fireEvent.click(screen.getByTestId("redeem-invite-submit"));
-    await waitFor(() => expect(navigate).toHaveBeenCalledWith("/content?tab=my"));
+    await waitFor(() =>
+      expect(navigate).toHaveBeenCalledWith("/content?tab=my"),
+    );
   });
 
   it("shows a friendly message for an expired code", async () => {

@@ -15,67 +15,67 @@
  * exam lessons and on the summary.
  */
 
-import {useEffect, useRef, useState} from "react";
+import { useEffect, useRef, useState } from "react";
 
-import {emitCelebration} from "../../lib/praise/celebration-bus";
+import { emitCelebration } from "../../lib/praise/celebration-bus";
 
 export interface LessonCountdownOptions {
-    enabled: boolean;
-    /** Seconds per exercise step (already clamped by the pref). */
-    seconds: number;
-    /** Current step index - a change resets the ring. */
-    stepIndex: number;
-    isExerciseStep: boolean;
-    /** True once the step's answer was checked - the ring pauses. */
-    checked: boolean;
+  enabled: boolean;
+  /** Seconds per exercise step (already clamped by the pref). */
+  seconds: number;
+  /** Current step index - a change resets the ring. */
+  stepIndex: number;
+  isExerciseStep: boolean;
+  /** True once the step's answer was checked - the ring pauses. */
+  checked: boolean;
 }
 
 export interface LessonCountdown {
-    /** Seconds left on the current step. */
-    remaining: number;
-    /** The full ring length (= the configured seconds). */
-    total: number;
-    /** True once this step's time ran out (one expiry per step). */
-    expired: boolean;
+  /** Seconds left on the current step. */
+  remaining: number;
+  /** The full ring length (= the configured seconds). */
+  total: number;
+  /** True once this step's time ran out (one expiry per step). */
+  expired: boolean;
 }
 
 export function useLessonCountdown({
-    enabled,
-    seconds,
-    stepIndex,
-    isExerciseStep,
-    checked,
+  enabled,
+  seconds,
+  stepIndex,
+  isExerciseStep,
+  checked,
 }: LessonCountdownOptions): LessonCountdown {
-    const [remaining, setRemaining] = useState<number>(seconds);
-    const [expired, setExpired] = useState<boolean>(false);
+  const [remaining, setRemaining] = useState<number>(seconds);
+  const [expired, setExpired] = useState<boolean>(false);
 
-    // Render-phase reset on step change (the useTimedLesson pattern):
-    // the new step starts with a full ring and a re-armed expiry.
-    const stepRef = useRef(stepIndex);
-    if (stepRef.current !== stepIndex) {
-        stepRef.current = stepIndex;
-        setRemaining(seconds);
-        setExpired(false);
+  // Render-phase reset on step change (the useTimedLesson pattern):
+  // the new step starts with a full ring and a re-armed expiry.
+  const stepRef = useRef(stepIndex);
+  if (stepRef.current !== stepIndex) {
+    stepRef.current = stepIndex;
+    setRemaining(seconds);
+    setExpired(false);
+  }
+
+  const running =
+    enabled && isExerciseStep && !checked && !expired && remaining > 0;
+
+  useEffect(() => {
+    if (!running) return;
+    const id = setInterval(() => {
+      setRemaining((prev) => Math.max(0, prev - 1));
+    }, 1000);
+    return () => clearInterval(id);
+  }, [running]);
+
+  useEffect(() => {
+    if (!enabled || !isExerciseStep || checked) return;
+    if (remaining === 0 && !expired) {
+      setExpired(true);
+      emitCelebration({ type: "answer_wrong" });
     }
+  }, [remaining, expired, enabled, isExerciseStep, checked]);
 
-    const running =
-        enabled && isExerciseStep && !checked && !expired && remaining > 0;
-
-    useEffect(() => {
-        if (!running) return;
-        const id = setInterval(() => {
-            setRemaining((prev) => Math.max(0, prev - 1));
-        }, 1000);
-        return () => clearInterval(id);
-    }, [running]);
-
-    useEffect(() => {
-        if (!enabled || !isExerciseStep || checked) return;
-        if (remaining === 0 && !expired) {
-            setExpired(true);
-            emitCelebration({type: "answer_wrong"});
-        }
-    }, [remaining, expired, enabled, isExerciseStep, checked]);
-
-    return {remaining, total: seconds, expired};
+  return { remaining, total: seconds, expired };
 }

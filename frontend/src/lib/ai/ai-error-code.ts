@@ -63,6 +63,8 @@ export function aiErrorMessage(
   code: string | null | undefined,
 ): string {
   const [key, fallback] =
-    code && code in MESSAGES ? MESSAGES[code as AiErrorCode] : MESSAGES.provider_error;
+    code && code in MESSAGES
+      ? MESSAGES[code as AiErrorCode]
+      : MESSAGES.provider_error;
   return t(key, fallback);
 }

@@ -6,20 +6,20 @@
  */
 
 import { ApiError, apiCall } from "./client-core";
-import type { IdentityPayload, IdentityStatusPayload, AvailableModelResponse } from "./client-core";
-import type { AIProvider } from "../lib/constants";
 import type {
-  LearningProject,
-  User,
-  UserSettings
-} from "../types/domain";
+  IdentityPayload,
+  IdentityStatusPayload,
+  AvailableModelResponse,
+} from "./client-core";
+import type { AIProvider } from "../lib/constants";
+import type { LearningProject, User, UserSettings } from "../types/domain";
 import type {
   UserCreateBody,
   UserUpdateBody,
   LearningProjectCreateBody,
   LearningProjectUpdateBody,
   SettingsPatchBody,
-  ApiKeySetBody
+  ApiKeySetBody,
 } from "./request-types";
 
 export const accountApi = {
@@ -59,8 +59,10 @@ export const accountApi = {
   // --- Users -----------------------------------------------------------
 
   users: {
-    create: (body: UserCreateBody) => apiCall<User>("/users", { method: "POST", body }),
-    get: (userId: string) => apiCall<User>(`/users/${encodeURIComponent(userId)}`),
+    create: (body: UserCreateBody) =>
+      apiCall<User>("/users", { method: "POST", body }),
+    get: (userId: string) =>
+      apiCall<User>(`/users/${encodeURIComponent(userId)}`),
     update: (userId: string, body: UserUpdateBody) =>
       apiCall<User>(`/users/${encodeURIComponent(userId)}`, {
         method: "PATCH",
@@ -70,12 +72,17 @@ export const accountApi = {
     // User-scoped projects -- nested under the user prefix.
     projects: {
       list: (userId: string) =>
-        apiCall<LearningProject[]>(`/users/${encodeURIComponent(userId)}/projects`),
+        apiCall<LearningProject[]>(
+          `/users/${encodeURIComponent(userId)}/projects`,
+        ),
       create: (userId: string, body: LearningProjectCreateBody) =>
-        apiCall<LearningProject>(`/users/${encodeURIComponent(userId)}/projects`, {
-          method: "POST",
-          body,
-        }),
+        apiCall<LearningProject>(
+          `/users/${encodeURIComponent(userId)}/projects`,
+          {
+            method: "POST",
+            body,
+          },
+        ),
     },
   },
 
@@ -100,7 +107,8 @@ export const accountApi = {
      * ``setApiKey`` / ``deleteApiKey`` (the encrypted-write
      * path is intentionally separate).
      */
-    get: (userId: string) => apiCall<UserSettings>(`/settings/${encodeURIComponent(userId)}`),
+    get: (userId: string) =>
+      apiCall<UserSettings>(`/settings/${encodeURIComponent(userId)}`),
     update: (userId: string, body: SettingsPatchBody) =>
       apiCall<UserSettings>(`/settings/${encodeURIComponent(userId)}`, {
         method: "PATCH",
@@ -124,7 +132,10 @@ export const accountApi = {
      * ``key`` is omitted the backend tests the configured key.
      * Does NOT save anything.
      */
-    testApiKey: (userId: string, body: { provider: AIProvider; key?: string }) =>
+    testApiKey: (
+      userId: string,
+      body: { provider: AIProvider; key?: string },
+    ) =>
       apiCall<{ success: boolean; kind: string }>(
         `/settings/${encodeURIComponent(userId)}/test-api-key`,
         { method: "POST", body },
@@ -132,11 +143,17 @@ export const accountApi = {
 
     /** Phase 65 — rollback cache: store a tested-good key as the
      *  last-known-good backup. */
-    backupApiKey: (userId: string, body: { provider: AIProvider; key: string }) =>
-      apiCall<UserSettings>(`/settings/${encodeURIComponent(userId)}/api-key-backup`, {
-        method: "POST",
-        body,
-      }),
+    backupApiKey: (
+      userId: string,
+      body: { provider: AIProvider; key: string },
+    ) =>
+      apiCall<UserSettings>(
+        `/settings/${encodeURIComponent(userId)}/api-key-backup`,
+        {
+          method: "POST",
+          body,
+        },
+      ),
     getApiKeyBackup: (userId: string, provider: AIProvider) =>
       apiCall<{ has: boolean; tested_at: string | null }>(
         `/settings/${encodeURIComponent(userId)}/api-key-backup/${encodeURIComponent(provider)}`,
@@ -176,7 +193,8 @@ export const accountApi = {
   github: {
     /** Token status: configured + source (env / secrets.yaml / none).
      *  The token itself is never returned. */
-    getStatus: () => apiCall<{ configured: boolean; source: string }>(`/github/token`),
+    getStatus: () =>
+      apiCall<{ configured: boolean; source: string }>(`/github/token`),
     /** Store a GitHub PAT (Fernet-encrypted in secrets.yaml). */
     setToken: (token: string) =>
       apiCall<{ configured: boolean; source: string }>(`/github/token`, {
@@ -189,10 +207,13 @@ export const accountApi = {
       }),
     /** Verify a token (or the configured one when omitted). */
     verifyToken: (token?: string) =>
-      apiCall<{ valid: boolean; username: string | null; kind: string }>(`/github/verify-token`, {
-        method: "POST",
-        body: { token: token ?? null },
-      }),
+      apiCall<{ valid: boolean; username: string | null; kind: string }>(
+        `/github/verify-token`,
+        {
+          method: "POST",
+          body: { token: token ?? null },
+        },
+      ),
     /** Run the fork -> branch -> commit -> PR flow server-side. */
     createPr: (body: {
       upstream: string;
@@ -205,9 +226,12 @@ export const accountApi = {
       pr_body: string;
       manifest_update?: { set_path: string; lesson_filename: string } | null;
     }) =>
-      apiCall<{ url: string; number: number; manifest_updated: boolean }>(`/github/create-pr`, {
-        method: "POST",
-        body,
-      }),
+      apiCall<{ url: string; number: number; manifest_updated: boolean }>(
+        `/github/create-pr`,
+        {
+          method: "POST",
+          body,
+        },
+      ),
   },
 };

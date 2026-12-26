@@ -20,7 +20,9 @@ describe("InlineMarkdown", () => {
   });
 
   it("renders *italic* as <em>", () => {
-    const { container } = render(<InlineMarkdown>{"un *gato*"}</InlineMarkdown>);
+    const { container } = render(
+      <InlineMarkdown>{"un *gato*"}</InlineMarkdown>,
+    );
     expect(container.querySelector("em")?.textContent).toBe("gato");
   });
 
@@ -33,7 +35,9 @@ describe("InlineMarkdown", () => {
 
   it("never loads an image: images are not inline content (#3803)", () => {
     const { container } = render(
-      <InlineMarkdown>{"![x](https://probe-image.example/p.png) Text"}</InlineMarkdown>,
+      <InlineMarkdown>
+        {"![x](https://probe-image.example/p.png) Text"}
+      </InlineMarkdown>,
     );
     expect(container.querySelector("img")).toBeNull();
     expect(container.textContent).toBe(" Text");
@@ -67,17 +71,13 @@ describe("InlineMarkdown", () => {
   });
 
   it("renders an inline <b> tag as escaped text, not bold", () => {
-    const { container } = render(
-      <InlineMarkdown>{"<b>x</b>"}</InlineMarkdown>,
-    );
+    const { container } = render(<InlineMarkdown>{"<b>x</b>"}</InlineMarkdown>);
     expect(container.querySelector("b")).toBeNull();
     expect(container.textContent).toContain("<b>x</b>");
   });
 
   it("unwraps a block heading to plain text (no <h1>)", () => {
-    const { container } = render(
-      <InlineMarkdown>{"# Title"}</InlineMarkdown>,
-    );
+    const { container } = render(<InlineMarkdown>{"# Title"}</InlineMarkdown>);
     expect(container.querySelector("h1")).toBeNull();
     expect(container.textContent).toBe("Title");
   });

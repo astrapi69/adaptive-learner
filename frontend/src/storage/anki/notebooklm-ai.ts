@@ -15,10 +15,7 @@
 import { aiComplete } from "../ai/ai-providers";
 import { getDb } from "../dexie/db";
 import { resolveDexieAiConfig, type DexieAiConfig } from "./anki-extraction";
-import type {
-  StudyQuestionDifficulty,
-  StudyQuestionType,
-} from "../types";
+import type { StudyQuestionDifficulty, StudyQuestionType } from "../types";
 
 const _MAX_CONTEXT_CHARS = 30_000;
 const _TRANSCRIPT_CLIP = 8000;
@@ -168,16 +165,17 @@ export interface GeneratedQuestion {
 }
 
 export function buildQuestionPrompt(content: string, limit = 8): string {
-  return _QUESTION_PROMPT.replace("{limit}", String(limit)).replace(
-    "{content}",
-    content.slice(0, _TRANSCRIPT_CLIP),
-  );
+  return _QUESTION_PROMPT
+    .replace("{limit}", String(limit))
+    .replace("{content}", content.slice(0, _TRANSCRIPT_CLIP));
 }
 
 /** Tolerant parser: strips a ```json fence, returns ``[]`` on parse failure,
  *  coerces out-of-range fields instead of dropping the row. Mirrors the
  *  backend ``question_generator.parse_response``. */
-export function parseQuestions(raw: string | null | undefined): GeneratedQuestion[] {
+export function parseQuestions(
+  raw: string | null | undefined,
+): GeneratedQuestion[] {
   if (!raw) return [];
   let text = raw.trim();
   const fence = text.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/);
@@ -196,13 +194,17 @@ export function parseQuestions(raw: string | null | undefined): GeneratedQuestio
     const question = String(bag.question ?? "").trim();
     if (!question) continue;
     const expected = String(bag.expected_answer ?? "").trim();
-    let qtype = String(bag.type ?? "open").toLowerCase().trim() as StudyQuestionType;
+    let qtype = String(bag.type ?? "open")
+      .toLowerCase()
+      .trim() as StudyQuestionType;
     if (!_ALLOWED_TYPES.has(qtype)) qtype = "open";
     let difficulty = String(bag.difficulty ?? "medium")
       .toLowerCase()
       .trim() as StudyQuestionDifficulty;
     if (!_ALLOWED_DIFFICULTIES.has(difficulty)) difficulty = "medium";
-    const topic = String(bag.topic ?? "").trim().slice(0, 200);
+    const topic = String(bag.topic ?? "")
+      .trim()
+      .slice(0, 200);
     out.push({
       question,
       expected_answer: expected,
@@ -258,7 +260,11 @@ async function _projectVocabulary(userId: string): Promise<VocabEntry[]> {
       const word = String(bag.word ?? "").trim();
       const translation = String(bag.translation ?? "").trim();
       if (!word || !translation) continue;
-      vocab.push({ word, translation, example: String(bag.example ?? "").trim() });
+      vocab.push({
+        word,
+        translation,
+        example: String(bag.example ?? "").trim(),
+      });
     }
   }
   return vocab;
@@ -354,7 +360,9 @@ async function _runQuestions(
     provider: config.provider,
     model: config.model,
     apiKey: config.apiKey,
-    messages: [{ role: "user", content: buildQuestionPrompt(transcript, limit) }],
+    messages: [
+      { role: "user", content: buildQuestionPrompt(transcript, limit) },
+    ],
     maxTokens: 2000,
   });
   return parseQuestions(raw);

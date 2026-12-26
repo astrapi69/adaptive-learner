@@ -34,7 +34,7 @@
  * ```
  */
 
-import {getBuildInfo} from "../provenance/build-info";
+import { getBuildInfo } from "../provenance/build-info";
 
 /** The ``localStorage`` key of the stored choice. */
 export const DEV_MODE_STORAGE_KEY = "adaptive-learner.developer_mode";
@@ -51,11 +51,11 @@ export const DEV_MODE_CHANGED_EVENT = "adaptive-learner:developer-mode-changed";
  * OFF.
  */
 function environmentDefault(): boolean {
-    try {
-        return getBuildInfo().strang === "latest";
-    } catch {
-        return false;
-    }
+  try {
+    return getBuildInfo().strang === "latest";
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -65,15 +65,15 @@ function environmentDefault(): boolean {
  * components use ``useDevMode`` so the UI re-renders when it flips.
  */
 export function isDevMode(): boolean {
-    if (typeof localStorage === "undefined") return environmentDefault();
-    try {
-        const raw = localStorage.getItem(DEV_MODE_STORAGE_KEY);
-        if (raw === "true") return true;
-        if (raw === "false") return false;
-        return environmentDefault();
-    } catch {
-        return environmentDefault();
-    }
+  if (typeof localStorage === "undefined") return environmentDefault();
+  try {
+    const raw = localStorage.getItem(DEV_MODE_STORAGE_KEY);
+    if (raw === "true") return true;
+    if (raw === "false") return false;
+    return environmentDefault();
+  } catch {
+    return environmentDefault();
+  }
 }
 
 /**
@@ -82,12 +82,14 @@ export function isDevMode(): boolean {
  * re-renders immediately.
  */
 export function setDevModeEnabled(value: boolean): void {
-    try {
-        localStorage.setItem(DEV_MODE_STORAGE_KEY, value ? "true" : "false");
-    } catch {
-        /* localStorage unavailable — best effort */
-    }
-    if (typeof window !== "undefined") {
-        window.dispatchEvent(new CustomEvent(DEV_MODE_CHANGED_EVENT, {detail: {value}}));
-    }
+  try {
+    localStorage.setItem(DEV_MODE_STORAGE_KEY, value ? "true" : "false");
+  } catch {
+    /* localStorage unavailable — best effort */
+  }
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(
+      new CustomEvent(DEV_MODE_CHANGED_EVENT, { detail: { value } }),
+    );
+  }
 }

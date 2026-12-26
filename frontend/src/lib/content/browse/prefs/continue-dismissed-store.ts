@@ -37,53 +37,62 @@
  * effect) - the same contract ``set-status-store`` uses.
  */
 
-import {mirrorUserData} from "../../../../storage/dexie/dexie-user-data";
+import { mirrorUserData } from "../../../../storage/dexie/dexie-user-data";
 
 /** localStorage key; registered in ``MANAGED_USER_DATA_KEYS``. */
 const STORAGE_KEY = "adaptive-learner.continue-dismissed";
 
 function dismissalKey(source: string, setId: string): string {
-    return `${source}::${setId}`;
+  return `${source}::${setId}`;
 }
 
 function resolveStorage(override?: Storage): Storage | null {
-    if (override) return override;
-    if (typeof localStorage !== "undefined") return localStorage;
-    return null;
+  if (override) return override;
+  if (typeof localStorage !== "undefined") return localStorage;
+  return null;
 }
 
 function read(storage: Storage): Record<string, string> {
-    try {
-        const raw = storage.getItem(STORAGE_KEY);
-        if (!raw) return {};
-        const parsed: unknown = JSON.parse(raw);
-        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
-        const out: Record<string, string> = {};
-        for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
-            // Drop a corrupt entry rather than the whole map.
-            if (typeof value === "string" && value) out[key] = value;
-        }
-        return out;
-    } catch {
-        return {};
+  try {
+    const raw = storage.getItem(STORAGE_KEY);
+    if (!raw) return {};
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed))
+      return {};
+    const out: Record<string, string> = {};
+    for (const [key, value] of Object.entries(
+      parsed as Record<string, unknown>,
+    )) {
+      // Drop a corrupt entry rather than the whole map.
+      if (typeof value === "string" && value) out[key] = value;
     }
+    return out;
+  } catch {
+    return {};
+  }
 }
 
-function write(storage: Storage, map: Record<string, string>, mirror: boolean): void {
-    try {
-        const raw = JSON.stringify(map);
-        storage.setItem(STORAGE_KEY, raw);
-        if (mirror) void mirrorUserData(STORAGE_KEY, raw);
-    } catch {
-        /* quota / disabled storage - worst case the row reappears on reload */
-    }
+function write(
+  storage: Storage,
+  map: Record<string, string>,
+  mirror: boolean,
+): void {
+  try {
+    const raw = JSON.stringify(map);
+    storage.setItem(STORAGE_KEY, raw);
+    if (mirror) void mirrorUserData(STORAGE_KEY, raw);
+  } catch {
+    /* quota / disabled storage - worst case the row reappears on reload */
+  }
 }
 
 /** All recorded dismissals as ``source::set-id`` -> dismissed-at stamp. */
-export function readContinueDismissals(storage?: Storage): Record<string, string> {
-    const store = resolveStorage(storage);
-    if (!store) return {};
-    return read(store);
+export function readContinueDismissals(
+  storage?: Storage,
+): Record<string, string> {
+  const store = resolveStorage(storage);
+  if (!store) return {};
+  return read(store);
 }
 
 /**
@@ -95,36 +104,36 @@ export function readContinueDismissals(storage?: Storage): Record<string, string
  *   while the set's progress is no newer than this.
  */
 export function dismissContinueRow(
-    source: string,
-    setId: string,
-    updatedAt: string,
-    storage?: Storage,
+  source: string,
+  setId: string,
+  updatedAt: string,
+  storage?: Storage,
 ): void {
-    const store = resolveStorage(storage);
-    if (!store) return;
-    const map = read(store);
-    const key = dismissalKey(source, setId);
-    const previous = map[key];
-    // A second dismissal keeps the NEWER stamp: an older one would let the row
-    // resurface immediately for progress the learner has already dismissed.
-    if (previous && previous > updatedAt) return;
-    map[key] = updatedAt;
-    write(store, map, storage === undefined);
+  const store = resolveStorage(storage);
+  if (!store) return;
+  const map = read(store);
+  const key = dismissalKey(source, setId);
+  const previous = map[key];
+  // A second dismissal keeps the NEWER stamp: an older one would let the row
+  // resurface immediately for progress the learner has already dismissed.
+  if (previous && previous > updatedAt) return;
+  map[key] = updatedAt;
+  write(store, map, storage === undefined);
 }
 
 /** Undo a dismissal (the row shows again immediately). No-op when absent. */
 export function restoreContinueRow(
-    source: string,
-    setId: string,
-    storage?: Storage,
+  source: string,
+  setId: string,
+  storage?: Storage,
 ): void {
-    const store = resolveStorage(storage);
-    if (!store) return;
-    const map = read(store);
-    const key = dismissalKey(source, setId);
-    if (!(key in map)) return;
-    delete map[key];
-    write(store, map, storage === undefined);
+  const store = resolveStorage(storage);
+  if (!store) return;
+  const map = read(store);
+  const key = dismissalKey(source, setId);
+  if (!(key in map)) return;
+  delete map[key];
+  write(store, map, storage === undefined);
 }
 
 /**
@@ -135,14 +144,14 @@ export function restoreContinueRow(
  *   lexicographically like everywhere else in the entry block).
  */
 export function isContinueRowDismissed(
-    source: string,
-    setId: string,
-    updatedAt: string,
-    storage?: Storage,
+  source: string,
+  setId: string,
+  updatedAt: string,
+  storage?: Storage,
 ): boolean {
-    const store = resolveStorage(storage);
-    if (!store) return false;
-    const dismissedAt = read(store)[dismissalKey(source, setId)];
-    if (!dismissedAt) return false;
-    return dismissedAt >= updatedAt;
+  const store = resolveStorage(storage);
+  if (!store) return false;
+  const dismissedAt = read(store)[dismissalKey(source, setId)];
+  if (!dismissedAt) return false;
+  return dismissedAt >= updatedAt;
 }

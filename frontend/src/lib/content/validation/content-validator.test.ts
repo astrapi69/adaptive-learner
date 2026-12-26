@@ -144,16 +144,23 @@ describe("validateSetForSharing", () => {
   it.each([
     { field: "source_language", tag: "de_DE", code: "invalid_source_language" },
     { field: "target_language", tag: "e s", code: "invalid_target_language" },
-  ])("rejects a $field that is not a well-formed language tag ($tag)", ({ field, tag, code }) => {
-    // #3356: the rule is the engine's E-LANG-TAG (well-formed BCP 47).
-    const result = validateSetForSharing({ ...META, [field]: tag }, [goodLesson()]);
-    expect(result.issues).toContainEqual({ code, params: { code: tag } });
-  });
+  ])(
+    "rejects a $field that is not a well-formed language tag ($tag)",
+    ({ field, tag, code }) => {
+      // #3356: the rule is the engine's E-LANG-TAG (well-formed BCP 47).
+      const result = validateSetForSharing({ ...META, [field]: tag }, [
+        goodLesson(),
+      ]);
+      expect(result.issues).toContainEqual({ code, params: { code: tag } });
+    },
+  );
 
   it.each(["gsw", "yue", "fil", "pt-BR"])(
     "accepts the well-formed target tag %s, which the old 2-letter check rejected",
     (tag) => {
-      const codesFound = codes({ ...META, target_language: tag }, [goodLesson()]);
+      const codesFound = codes({ ...META, target_language: tag }, [
+        goodLesson(),
+      ]);
       expect(codesFound).not.toContain("invalid_target_language");
     },
   );
@@ -167,13 +174,18 @@ describe("validateSetForSharing", () => {
       domain: "psychology",
       level: "none",
     };
-    expect(codes(knowledge, [goodLesson()])).not.toContain("missing_title_native");
+    expect(codes(knowledge, [goodLesson()])).not.toContain(
+      "missing_title_native",
+    );
   });
 
   it("does not report a same-language pair when the source is missing", () => {
     // The engine defaults an absent source to "en"; that default must not
     // add a pair finding next to missing_source_language.
-    const result = codes({ ...META, source_language: "", target_language: "en" }, [goodLesson()]);
+    const result = codes(
+      { ...META, source_language: "", target_language: "en" },
+      [goodLesson()],
+    );
     expect(result).toContain("missing_source_language");
     expect(result).not.toContain("same_source_target");
   });
@@ -261,7 +273,11 @@ describe("validateSetForSharing", () => {
     function withExercises(count: number, purpose?: string): ContentLesson {
       const l = goodLesson();
       const tiles = l.steps.filter((s) => s.exercise?.type === "word_tiles");
-      l.steps = [l.steps[0], ...tiles, ...tiles.map((s) => ({ ...s, id: `${s.id}b` }))]
+      l.steps = [
+        l.steps[0],
+        ...tiles,
+        ...tiles.map((s) => ({ ...s, id: `${s.id}b` })),
+      ]
         .slice(0, count + 1)
         .map((s) =>
           s.exercise ? { ...s, exercise: { ...s.exercise, id: s.id } } : s,
@@ -277,9 +293,9 @@ describe("validateSetForSharing", () => {
     });
 
     it("flags a from_cards matching with fewer cards than the pair minimum", () => {
-      const issue = validateSetForSharing(META, [withMatching(["c1", "c2"])]).issues.find(
-        (i) => i.code === "matching_too_few_pairs",
-      );
+      const issue = validateSetForSharing(META, [
+        withMatching(["c1", "c2"]),
+      ]).issues.find((i) => i.code === "matching_too_few_pairs");
       expect(issue?.params).toMatchObject({
         lesson: "01-begruessung",
         exercise: "e1",
@@ -289,15 +305,22 @@ describe("validateSetForSharing", () => {
     });
 
     it.each([
-      ["practice (default)", undefined, ["lesson_too_few_exercises", "lesson_too_few_types"]],
+      [
+        "practice (default)",
+        undefined,
+        ["lesson_too_few_exercises", "lesson_too_few_types"],
+      ],
       ["bridge", "bridge", []],
       ["quiz", "quiz", ["lesson_too_few_exercises"]],
-    ])("applies the count minimums of purpose %s", (_label, purpose, expected) => {
-      const found = codes(META, [withExercises(1, purpose)]).filter((c) =>
-        ["lesson_too_few_exercises", "lesson_too_few_types"].includes(c),
-      );
-      expect(found.sort()).toEqual([...expected].sort());
-    });
+    ])(
+      "applies the count minimums of purpose %s",
+      (_label, purpose, expected) => {
+        const found = codes(META, [withExercises(1, purpose)]).filter((c) =>
+          ["lesson_too_few_exercises", "lesson_too_few_types"].includes(c),
+        );
+        expect(found.sort()).toEqual([...expected].sort());
+      },
+    );
 
     it("lifts the type minimum but not the count for a full quiz", () => {
       const found = codes(META, [withExercises(5, "quiz")]);
@@ -334,9 +357,7 @@ describe("validateSetForSharing", () => {
       { left: "Salut", right: "Hallo" },
     ];
     const result = validateSetForSharing(META, [l]);
-    const dup = result.issues.find(
-      (i) => i.code === "matching_duplicate_left",
-    );
+    const dup = result.issues.find((i) => i.code === "matching_duplicate_left");
     expect(dup).toBeDefined();
     expect(dup!.params).toMatchObject({
       lesson: "01-begruessung",
@@ -395,36 +416,49 @@ describe("validateSetForSharing", () => {
         { left: "Salut", right: "Hallo" },
       ];
       const issues = validateSetForSharing(META, [l]).issues;
-      expect(issues.filter((i) => i.code === "matching_duplicate_left")).toHaveLength(1);
+      expect(
+        issues.filter((i) => i.code === "matching_duplicate_left"),
+      ).toHaveLength(1);
       expect(
         issues.filter(
-          (i) => i.code === "engine_rule" && i.params?.rule === "E-MATCH-DUP-LEFT",
+          (i) =>
+            i.code === "engine_rule" && i.params?.rule === "E-MATCH-DUP-LEFT",
         ),
       ).toHaveLength(0);
     });
 
     it("reports an engine lint as engine_warning without blocking the share", () => {
       const l = goodLesson();
-      l.cards.push({ id: "c-unused", front: "Au revoir", back: "Auf Wiedersehen", tags: [] });
+      l.cards.push({
+        id: "c-unused",
+        front: "Au revoir",
+        back: "Auf Wiedersehen",
+        tags: [],
+      });
       const result = validateSetForSharing(META, [l]);
       expect(result.ok).toBe(true);
       const lint = result.warnings.find((w) => w.code === "engine_warning");
       expect(lint).toBeDefined();
-      expect(lint!.params).toMatchObject({ lesson: "01-begruessung", rule: "W-CARD-UNUSED" });
+      expect(lint!.params).toMatchObject({
+        lesson: "01-begruessung",
+        rule: "W-CARD-UNUSED",
+      });
     });
 
     it("does not repeat a lint the app already reports under its own code", () => {
       const l = goodLesson();
       (l as ContentLesson & { domain?: string }).domain = "basket-weaving";
-      const rules = validateSetForSharing(META, [l]).warnings.map((w) => w.params?.rule);
+      const rules = validateSetForSharing(META, [l]).warnings.map(
+        (w) => w.params?.rule,
+      );
       expect(rules).not.toContain("W-DOMAIN-UNKNOWN");
     });
 
     it("accepts an adopted extension exercise through the app registry", () => {
       const l = goodLesson();
-      (l as ContentLesson & { requires_extensions?: string[] }).requires_extensions = [
-        "ext:al-ordering@1",
-      ];
+      (
+        l as ContentLesson & { requires_extensions?: string[] }
+      ).requires_extensions = ["ext:al-ordering@1"];
       l.steps.push({
         id: "e-order",
         type: "exercise",
@@ -438,8 +472,12 @@ describe("validateSetForSharing", () => {
         } as unknown as ContentLesson["steps"][number]["exercise"],
       });
       const issues = validateSetForSharing(META, [l]).issues;
-      expect(issues.map((i) => i.params?.rule)).not.toContain("E-EXT-UNSUPPORTED");
-      expect(issues.map((i) => i.params?.rule)).not.toContain("E-EXT-UNDECLARED");
+      expect(issues.map((i) => i.params?.rule)).not.toContain(
+        "E-EXT-UNSUPPORTED",
+      );
+      expect(issues.map((i) => i.params?.rule)).not.toContain(
+        "E-EXT-UNDECLARED",
+      );
     });
   });
 
@@ -532,17 +570,45 @@ describe("validateSetForSharing", () => {
   // #3383 - the script check is the engine's W-CARD-BACK-SCRIPT (CLDR
   // likely-script for any language), not a hand-kept table of six.
   it.each([
-    { name: "a Ukrainian source with Latin backs", source: "uk", back: "the house", flagged: true },
-    { name: "a Hebrew source with Latin backs", source: "he", back: "the house", flagged: true },
-    { name: "a Greek source with a back of digits only", source: "el", back: "42", flagged: false },
-    { name: "a Korean source with a Han back", source: "ko", back: "學校", flagged: false },
-    { name: "a Greek source with a Greek back", source: "el", back: "το σπίτι", flagged: false },
-  ])("$name: back_language_mismatch is $flagged", ({ source, back, flagged }) => {
-    const meta: ValidationMeta = { ...META, source_language: source };
-    const l = goodLesson();
-    for (const card of l.cards) card.back = back;
-    expect(codes(meta, [l]).includes("back_language_mismatch")).toBe(flagged);
-  });
+    {
+      name: "a Ukrainian source with Latin backs",
+      source: "uk",
+      back: "the house",
+      flagged: true,
+    },
+    {
+      name: "a Hebrew source with Latin backs",
+      source: "he",
+      back: "the house",
+      flagged: true,
+    },
+    {
+      name: "a Greek source with a back of digits only",
+      source: "el",
+      back: "42",
+      flagged: false,
+    },
+    {
+      name: "a Korean source with a Han back",
+      source: "ko",
+      back: "學校",
+      flagged: false,
+    },
+    {
+      name: "a Greek source with a Greek back",
+      source: "el",
+      back: "το σπίτι",
+      flagged: false,
+    },
+  ])(
+    "$name: back_language_mismatch is $flagged",
+    ({ source, back, flagged }) => {
+      const meta: ValidationMeta = { ...META, source_language: source };
+      const l = goodLesson();
+      for (const card of l.cards) card.back = back;
+      expect(codes(meta, [l]).includes("back_language_mismatch")).toBe(flagged);
+    },
+  );
 
   it("does not flag Latin-script source backs (de can't be told from en)", () => {
     expect(codes(META, [goodLesson()])).not.toContain("back_language_mismatch");
@@ -614,13 +680,26 @@ describe("validateSetForSharing — warnings (non-blocking)", () => {
   it.each([
     { name: "a language set", domain: undefined, warned: true },
     { name: "a knowledge set", domain: "psychology", warned: false },
-  ])("treats level 'none' on $name as the engine does (W-LEVEL-UNKNOWN)", ({ domain, warned }) => {
-    const meta: ValidationMeta = { ...META, level: "none", ...(domain ? { domain, source_language: "de", target_language: "de" } : {}) };
-    expect(warnCodes(meta, [goodLesson()]).includes("non_cefr_level")).toBe(warned);
-  });
+  ])(
+    "treats level 'none' on $name as the engine does (W-LEVEL-UNKNOWN)",
+    ({ domain, warned }) => {
+      const meta: ValidationMeta = {
+        ...META,
+        level: "none",
+        ...(domain
+          ? { domain, source_language: "de", target_language: "de" }
+          : {}),
+      };
+      expect(warnCodes(meta, [goodLesson()]).includes("non_cefr_level")).toBe(
+        warned,
+      );
+    },
+  );
 
   it("carries a set-level engine warning without an app code, non-blocking", () => {
-    const result = validateSetForSharing({ ...META, target_language: "EN" }, [goodLesson()]);
+    const result = validateSetForSharing({ ...META, target_language: "EN" }, [
+      goodLesson(),
+    ]);
     expect(result.ok).toBe(true);
     expect(result.warnings).toContainEqual(
       expect.objectContaining({

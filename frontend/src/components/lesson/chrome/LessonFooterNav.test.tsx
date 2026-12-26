@@ -128,7 +128,11 @@ describe("LessonFooterNav — landscape / safe-area reachability (#1410)", () =>
 
   it("exam (delayed-feedback) footer carries the same safe-area padding", () => {
     render(
-      <LessonFooterNav {...BASE} delayedFeedback onSubmitAndAdvance={() => {}} />,
+      <LessonFooterNav
+        {...BASE}
+        delayedFeedback
+        onSubmitAndAdvance={() => {}}
+      />,
     );
     const nav = screen.getByTestId("lesson-footer");
     expect(nav.className).toContain("sticky");
@@ -152,7 +156,11 @@ describe("LessonFooterNav — footer pause control (#1642)", () => {
 
   it("is also present in the exam delayed-feedback flow", () => {
     render(
-      <LessonFooterNav {...BASE} delayedFeedback onSubmitAndAdvance={() => {}} />,
+      <LessonFooterNav
+        {...BASE}
+        delayedFeedback
+        onSubmitAndAdvance={() => {}}
+      />,
     );
     expect(screen.getByTestId("lesson-pause-btn")).toBeInTheDocument();
   });
@@ -161,7 +169,12 @@ describe("LessonFooterNav — footer pause control (#1642)", () => {
     const onPause = vi.fn();
     const onExit = vi.fn();
     render(
-      <LessonFooterNav {...BASE} isInProgress onPause={onPause} onExit={onExit} />,
+      <LessonFooterNav
+        {...BASE}
+        isInProgress
+        onPause={onPause}
+        onExit={onExit}
+      />,
     );
     fireEvent.click(screen.getByTestId("lesson-pause-btn"));
     expect(onPause).toHaveBeenCalledTimes(1);
@@ -200,7 +213,14 @@ describe("LessonFooterNav — footer pause control (#1642)", () => {
   it("keeps Previous and Check working after the layout change (no regression)", () => {
     const goPrev = vi.fn();
     const onCheck = vi.fn();
-    render(<LessonFooterNav {...BASE} currentStepIndex={1} goPrev={goPrev} onCheck={onCheck} />);
+    render(
+      <LessonFooterNav
+        {...BASE}
+        currentStepIndex={1}
+        goPrev={goPrev}
+        onCheck={onCheck}
+      />,
+    );
     fireEvent.click(screen.getByTestId("lesson-prev"));
     expect(goPrev).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByTestId("lesson-check"));
@@ -237,7 +257,11 @@ describe("LessonFooterNav — WebKit overlap-proof layout (#1834)", () => {
 
   it("exam flow: pause is pushed to the edge with mr-auto, both shrink-0", () => {
     render(
-      <LessonFooterNav {...BASE} delayedFeedback onSubmitAndAdvance={() => {}} />,
+      <LessonFooterNav
+        {...BASE}
+        delayedFeedback
+        onSubmitAndAdvance={() => {}}
+      />,
     );
     const nav = screen.getByTestId("lesson-footer");
     const pause = screen.getByTestId("lesson-pause-btn");

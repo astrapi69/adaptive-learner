@@ -47,12 +47,7 @@ export function isValidGitHubTokenFormat(token: string): boolean {
 /** Stable machine codes the UI maps to a localized message (mirrors
  *  the AI-key test result). */
 export type GitHubVerifyKind =
-  | "ok"
-  | "invalid"
-  | "rate_limit"
-  | "network"
-  | "error"
-  | "no_token";
+  "ok" | "invalid" | "rate_limit" | "network" | "error" | "no_token";
 
 export interface GitHubVerifyResult {
   valid: boolean;

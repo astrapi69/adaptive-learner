@@ -16,21 +16,21 @@
 
 /** Coarse language -> IANA timezone heuristic. */
 const LANGUAGE_TIMEZONE: Record<string, string> = {
-    de: "Europe/Berlin",
-    en: "UTC",
-    es: "Europe/Madrid",
-    fr: "Europe/Paris",
-    el: "Europe/Athens",
-    pt: "Europe/Lisbon",
-    tr: "Europe/Istanbul",
-    ja: "Asia/Tokyo",
+  de: "Europe/Berlin",
+  en: "UTC",
+  es: "Europe/Madrid",
+  fr: "Europe/Paris",
+  el: "Europe/Athens",
+  pt: "Europe/Lisbon",
+  tr: "Europe/Istanbul",
+  ja: "Asia/Tokyo",
 };
 
 /** Map a UI language code to a coarse IANA timezone, defaulting to
  *  UTC for unknown languages. */
 export function languageToTimezone(lang: string): string {
-    const base = lang.split("-")[0]?.toLowerCase() ?? "";
-    return LANGUAGE_TIMEZONE[base] ?? "UTC";
+  const base = lang.split("-")[0]?.toLowerCase() ?? "";
+  return LANGUAGE_TIMEZONE[base] ?? "UTC";
 }
 
 /**
@@ -38,24 +38,24 @@ export function languageToTimezone(lang: string): string {
  * to the UTC date when ``Intl`` / the timezone is unavailable.
  */
 export function localTodayIso(lang: string, now: Date = new Date()): string {
-    const timeZone = languageToTimezone(lang);
-    try {
-        // en-CA formats as YYYY-MM-DD.
-        return new Intl.DateTimeFormat("en-CA", {
-            timeZone,
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit",
-        }).format(now);
-    } catch {
-        return now.toISOString().slice(0, 10);
-    }
+  const timeZone = languageToTimezone(lang);
+  try {
+    // en-CA formats as YYYY-MM-DD.
+    return new Intl.DateTimeFormat("en-CA", {
+      timeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(now);
+  } catch {
+    return now.toISOString().slice(0, 10);
+  }
 }
 
 function previousDayIso(iso: string): string {
-    const d = new Date(`${iso}T00:00:00Z`);
-    d.setUTCDate(d.getUTCDate() - 1);
-    return d.toISOString().slice(0, 10);
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
 }
 
 /**
@@ -70,32 +70,32 @@ function previousDayIso(iso: string): string {
  * Returns ``{streak, jokerUsed}``.
  */
 export function missionStreakWithJoker(
-    completionDates: ReadonlySet<string>,
-    today: string,
-    options: {freezeAvailable: boolean} = {freezeAvailable: false},
-): {streak: number; jokerUsed: boolean} {
-    let streak = 0;
-    let jokerUsed = false;
-    let cursor = today;
-    // Allow today itself to be incomplete without ending the
-    // streak prematurely: if today is missing, start from
-    // yesterday (today is simply not done YET).
-    if (!completionDates.has(cursor)) {
-        cursor = previousDayIso(cursor);
+  completionDates: ReadonlySet<string>,
+  today: string,
+  options: { freezeAvailable: boolean } = { freezeAvailable: false },
+): { streak: number; jokerUsed: boolean } {
+  let streak = 0;
+  let jokerUsed = false;
+  let cursor = today;
+  // Allow today itself to be incomplete without ending the
+  // streak prematurely: if today is missing, start from
+  // yesterday (today is simply not done YET).
+  if (!completionDates.has(cursor)) {
+    cursor = previousDayIso(cursor);
+  }
+  while (true) {
+    if (completionDates.has(cursor)) {
+      streak += 1;
+      cursor = previousDayIso(cursor);
+      continue;
     }
-    while (true) {
-        if (completionDates.has(cursor)) {
-            streak += 1;
-            cursor = previousDayIso(cursor);
-            continue;
-        }
-        // Missing day: spend the joker once if available.
-        if (options.freezeAvailable && !jokerUsed) {
-            jokerUsed = true;
-            cursor = previousDayIso(cursor);
-            continue;
-        }
-        break;
+    // Missing day: spend the joker once if available.
+    if (options.freezeAvailable && !jokerUsed) {
+      jokerUsed = true;
+      cursor = previousDayIso(cursor);
+      continue;
     }
-    return {streak, jokerUsed};
+    break;
+  }
+  return { streak, jokerUsed };
 }

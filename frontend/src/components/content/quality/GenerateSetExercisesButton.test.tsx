@@ -8,8 +8,14 @@ import { MemoryRouter } from "react-router";
 
 import GenerateSetExercisesButton from "./GenerateSetExercisesButton";
 import { I18nProvider } from "../../../hooks/ui/useI18n";
-import type { BatchLesson, SetBatchDeps } from "../../../lib/ai/generation/generate-exercises-for-set";
-import type { ContentLessonExercise, ContentSetEntry } from "../../../storage/types";
+import type {
+  BatchLesson,
+  SetBatchDeps,
+} from "../../../lib/ai/generation/generate-exercises-for-set";
+import type {
+  ContentLessonExercise,
+  ContentSetEntry,
+} from "../../../storage/types";
 import { notify } from "../../../utils/notify";
 
 vi.mock("../../../utils/notify", () => ({
@@ -24,7 +30,11 @@ vi.mock("../../../lib/ai/generation/set-exercise-candidates", () => ({
 
 const mockNotify = vi.mocked(notify);
 
-const ENTRY = { id: "set1", source: "user-generated", title: "My set" } as ContentSetEntry;
+const ENTRY = {
+  id: "set1",
+  source: "user-generated",
+  title: "My set",
+} as ContentSetEntry;
 
 function lesson(id: string, exerciseCount: number): BatchLesson {
   return {
@@ -37,7 +47,14 @@ function lesson(id: string, exerciseCount: number): BatchLesson {
 }
 
 function ex(id: string): ContentLessonExercise {
-  return { id, type: "free_text", prompt: "Q", card_ids: [], accept: ["a"], distractors: [] };
+  return {
+    id,
+    type: "free_text",
+    prompt: "Q",
+    card_ids: [],
+    accept: ["a"],
+    distractors: [],
+  };
 }
 
 function mockDeps(lessons: BatchLesson[]): SetBatchDeps {
@@ -76,7 +93,9 @@ afterEach(() => vi.restoreAllMocks());
 describe("GenerateSetExercisesButton", () => {
   it("renders the batch button", () => {
     renderButton(async () => mockDeps([lesson("a", 0)]));
-    expect(screen.getByTestId("generate-set-exercises-set1")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("generate-set-exercises-set1"),
+    ).toBeInTheDocument();
   });
 
   it("confirms cost then generates for every theory-only lesson", async () => {
@@ -90,7 +109,10 @@ describe("GenerateSetExercisesButton", () => {
   // Click-path guard (defense in depth): the probe said "1 pending" but the
   // freshly loaded lessons all carry exercises (stale probe / concurrent edit).
   it("does nothing (info toast) when all lessons already have exercises", async () => {
-    renderButton(async () => mockDeps([lesson("a", 3)]), async () => 1);
+    renderButton(
+      async () => mockDeps([lesson("a", 3)]),
+      async () => 1,
+    );
     fireEvent.click(screen.getByTestId("generate-set-exercises-set1"));
     await waitFor(() => expect(mockNotify.info).toHaveBeenCalled());
     expect(window.confirm).not.toHaveBeenCalled();
@@ -125,7 +147,10 @@ describe("GenerateSetExercisesButton", () => {
   });
 
   it("keeps the button active when some lessons still lack exercises", async () => {
-    renderButton(async () => mockDeps([lesson("a", 0), lesson("b", 2)]), async () => 1);
+    renderButton(
+      async () => mockDeps([lesson("a", 0), lesson("b", 2)]),
+      async () => 1,
+    );
     const button = await screen.findByTestId("generate-set-exercises-set1");
     await waitFor(() => expect(button).toBeEnabled());
     expect(button).not.toHaveAttribute("title");
@@ -150,7 +175,9 @@ describe("GenerateSetExercisesButton", () => {
     renderButton(async () => null);
     fireEvent.click(screen.getByTestId("generate-set-exercises-set1"));
     await waitFor(() =>
-      expect(screen.getByTestId("generate-set-no-key-set1")).toBeInTheDocument(),
+      expect(
+        screen.getByTestId("generate-set-no-key-set1"),
+      ).toBeInTheDocument(),
     );
     expect(mockNotify.success).not.toHaveBeenCalled();
   });

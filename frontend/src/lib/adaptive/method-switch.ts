@@ -48,9 +48,9 @@ function nextMethod(
 ): string | null {
   const skip = new Set([current, ...recentlyUsed]);
   if (profile) {
-    const ranked = LEARNING_METHODS.filter((m) => typeof profile[m] === "number").sort(
-      (a, b) => (profile[b] as number) - (profile[a] as number),
-    );
+    const ranked = LEARNING_METHODS.filter(
+      (m) => typeof profile[m] === "number",
+    ).sort((a, b) => (profile[b] as number) - (profile[a] as number));
     const pick = ranked.find((m) => !skip.has(m));
     if (pick) return pick;
   }
@@ -70,7 +70,10 @@ export function recommendMethodSwitch(
   projectId: string,
   currentMethod: string,
   ratings: readonly SwitchRatingInput[],
-  options: { profile?: Record<string, unknown> | null; recentlyUsedMethods?: string[] | null } = {},
+  options: {
+    profile?: Record<string, unknown> | null;
+    recentlyUsedMethods?: string[] | null;
+  } = {},
 ): MethodSwitchRecommendation | null {
   const recentlyUsed = options.recentlyUsedMethods ?? [currentMethod];
   const window = ratings.slice(-STAGNATION_WINDOW);
@@ -78,8 +81,14 @@ export function recommendMethodSwitch(
   const understanding = window
     .filter((r) => typeof r.understanding === "number")
     .map((r) => r.understanding as number);
-  const stress = window.filter((r) => typeof r.stress === "number").map((r) => r.stress as number);
-  if (understanding.length < STAGNATION_WINDOW || stress.length < STAGNATION_WINDOW) return null;
+  const stress = window
+    .filter((r) => typeof r.stress === "number")
+    .map((r) => r.stress as number);
+  if (
+    understanding.length < STAGNATION_WINDOW ||
+    stress.length < STAGNATION_WINDOW
+  )
+    return null;
   if (!isStagnant(understanding)) return null;
   const meanStress = mean(stress);
   if (meanStress <= STRESS_THRESHOLD) return null;

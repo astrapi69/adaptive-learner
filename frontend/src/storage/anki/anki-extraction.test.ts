@@ -37,7 +37,12 @@ describe("buildExtractionPrompt", () => {
 describe("parseExtractedCards", () => {
   it("parses a clean basic + cloze array", () => {
     const raw = JSON.stringify([
-      { type: "basic", front: "What is Ansible?", back: "An automation tool", tags: ["it"] },
+      {
+        type: "basic",
+        front: "What is Ansible?",
+        back: "An automation tool",
+        tags: ["it"],
+      },
       { type: "cloze", front: "Ansible uses {{c1::YAML}}", back: "", tags: [] },
     ]);
     const cards = parseExtractedCards(raw);
@@ -52,7 +57,8 @@ describe("parseExtractedCards", () => {
   });
 
   it("strips a ```json fence", () => {
-    const raw = '```json\n[{"type":"basic","front":"Q","back":"A","tags":[]}]\n```';
+    const raw =
+      '```json\n[{"type":"basic","front":"Q","back":"A","tags":[]}]\n```';
     expect(parseExtractedCards(raw)).toHaveLength(1);
   });
 
@@ -119,11 +125,15 @@ describe("aiExtractCards uses the plugin's extraction_limit (#3435)", () => {
 
   it("asks for the bundled default on a fresh install", async () => {
     await aiExtractCards(config, "material");
-    expect(promptSent()).toContain(`extract up to ${DEFAULT_EXTRACTION_LIMIT} high-value`);
+    expect(promptSent()).toContain(
+      `extract up to ${DEFAULT_EXTRACTION_LIMIT} high-value`,
+    );
   });
 
   it("asks for a stored limit", async () => {
-    await dexiePluginSettings.update("anki", { settings: { extraction_limit: 3 } });
+    await dexiePluginSettings.update("anki", {
+      settings: { extraction_limit: 3 },
+    });
     await aiExtractCards(config, "material");
     expect(promptSent()).toContain("extract up to 3 high-value");
   });

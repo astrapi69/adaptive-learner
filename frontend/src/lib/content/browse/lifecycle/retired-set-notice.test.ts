@@ -15,7 +15,10 @@ import {
   unnoticedRetiredSets,
 } from "./retired-set-notice";
 
-function set(id: string, over: { source?: string; retired?: boolean; title?: string } = {}) {
+function set(
+  id: string,
+  over: { source?: string; retired?: boolean; title?: string } = {},
+) {
   return {
     source: over.source ?? "jane/a",
     id,
@@ -29,16 +32,24 @@ const t = (_key: string, fallback: string): string => fallback;
 
 describe("unnoticedRetiredSets (#4148)", () => {
   it("returns the retired sets, and only those, while nothing was told", () => {
-    const sets = [set("gone", { retired: true }), set("kept", { retired: false }), set("plain")];
+    const sets = [
+      set("gone", { retired: true }),
+      set("kept", { retired: false }),
+      set("plain"),
+    ];
 
-    expect(unnoticedRetiredSets(sets, new Set()).map((entry) => entry.id)).toEqual(["gone"]);
+    expect(
+      unnoticedRetiredSets(sets, new Set()).map((entry) => entry.id),
+    ).toEqual(["gone"]);
   });
 
   it("leaves out a retired set the learner was told about", () => {
     const told = set("told", { retired: true });
     const fresh = set("fresh", { retired: true });
 
-    expect(unnoticedRetiredSets([told, fresh], new Set([retiredSetKey(told)]))).toEqual([fresh]);
+    expect(
+      unnoticedRetiredSets([told, fresh], new Set([retiredSetKey(told)])),
+    ).toEqual([fresh]);
   });
 
   it("keys a set by its source, so the same id from another source is told separately", () => {
@@ -46,7 +57,9 @@ describe("unnoticedRetiredSets (#4148)", () => {
     const other = set("gone", { source: "bob/b", retired: true });
 
     expect(retiredSetKey(told)).toBe("jane/a::gone");
-    expect(unnoticedRetiredSets([other], new Set([retiredSetKey(told)]))).toEqual([other]);
+    expect(
+      unnoticedRetiredSets([other], new Set([retiredSetKey(told)])),
+    ).toEqual([other]);
   });
 });
 

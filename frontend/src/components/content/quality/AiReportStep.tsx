@@ -74,10 +74,10 @@ export default function AiReportStep({
         )}
         issuesText={
           reportItems.length > 0
-            ? t("content.ai_check.report.issues", "{count} cards with issues").replace(
-                "{count}",
-                String(reportItems.length),
-              )
+            ? t(
+                "content.ai_check.report.issues",
+                "{count} cards with issues",
+              ).replace("{count}", String(reportItems.length))
             : undefined
         }
         allOkText={t(
@@ -140,7 +140,11 @@ export default function AiReportStep({
             {t("content.ai_check.recheck", "Re-check")}
           </Button>
         )}
-        <Button type="button" onClick={onClose} data-testid="ai-validation-close">
+        <Button
+          type="button"
+          onClick={onClose}
+          data-testid="ai-validation-close"
+        >
           {t("common.close", "Close")}
         </Button>
       </div>

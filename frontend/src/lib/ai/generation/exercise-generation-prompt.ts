@@ -174,7 +174,9 @@ export function detectLanguageHint(text: string): string {
 function theoryContext(steps: TheoryStep[]): string {
   return steps
     .map((step, index) => {
-      const heading = step.title?.trim() ? step.title.trim() : `Step ${index + 1}`;
+      const heading = step.title?.trim()
+        ? step.title.trim()
+        : `Step ${index + 1}`;
       const body = (step.body ?? "").trim();
       return `### ${heading}\n${body}`;
     })
@@ -184,7 +186,10 @@ function theoryContext(steps: TheoryStep[]): string {
 /** Number of exercises to request: at least one per 2-3 theory steps,
  *  capped at ``maxCards`` (and never below 3 so a "mix of >= 3 types" is
  *  achievable). */
-export function recommendedCardCount(stepCount: number, maxCards: number): number {
+export function recommendedCardCount(
+  stepCount: number,
+  maxCards: number,
+): number {
   const perBlock = Math.ceil(stepCount / 2.5);
   return Math.max(3, Math.min(maxCards, perBlock));
 }
@@ -205,13 +210,22 @@ function resolveAllowedTypes(
   const selected =
     options.types && options.types.length > 0 ? new Set(options.types) : null;
   const baseCore = hasAssets
-    ? ["matching", "picture_choice", "free_text", "word_tiles", "cloze", "multiple_choice"]
+    ? [
+        "matching",
+        "picture_choice",
+        "free_text",
+        "word_tiles",
+        "cloze",
+        "multiple_choice",
+      ]
     : ["matching", "free_text", "word_tiles", "cloze", "multiple_choice"];
-  const allowedCore = selected ? baseCore.filter((t) => selected.has(t)) : baseCore;
+  const allowedCore = selected
+    ? baseCore.filter((t) => selected.has(t))
+    : baseCore;
   const allowedExt = selected
     ? TEXT_EXTENSION_TYPES.filter((t) => selected.has(t))
     : [...TEXT_EXTENSION_TYPES];
-  return {selected, allowedCore, allowedExt};
+  return { selected, allowedCore, allowedExt };
 }
 
 /** The RULES enumeration lines derived from the allowed types. */
@@ -260,7 +274,7 @@ function buildSelectionRuleLines(
           "  forcing an unfitting one (suitability beats variety; see TYPE",
           "  SELECTION below).",
         ];
-  return {selectionLine, varietyLines, coreLines, extIntroLines};
+  return { selectionLine, varietyLines, coreLines, extIntroLines };
 }
 
 /** TYPE SELECTION extension-routing hints, one block per selectable ext type,
@@ -372,8 +386,11 @@ export function buildExerciseGenerationPrompt(
   // #2510 — the user's type selection restricts the offered types to a hard
   // allow-list (absent -> today's full mix). The line assembly is split into
   // helpers so this builder stays under the complexity gate.
-  const {selected, allowedCore, allowedExt} = resolveAllowedTypes(options, hasAssets);
-  const {selectionLine, varietyLines, coreLines, extIntroLines} =
+  const { selected, allowedCore, allowedExt } = resolveAllowedTypes(
+    options,
+    hasAssets,
+  );
+  const { selectionLine, varietyLines, coreLines, extIntroLines } =
     buildSelectionRuleLines(selected, allowedCore, allowedExt);
   const extRouting = buildExtRoutingLines(allowedExt);
   const extBlock = buildExtShapeBlock(allowedExt);
@@ -457,7 +474,9 @@ function regenerationBlock(options: ExercisePromptOptions): string[] {
     .filter(Boolean);
   if (!feedback && avoid.length === 0) return [];
   const lines = ["", "REGENERATION"];
-  lines.push("- The previous attempt was unsatisfactory. Generate a DIFFERENT set.");
+  lines.push(
+    "- The previous attempt was unsatisfactory. Generate a DIFFERENT set.",
+  );
   if (feedback) lines.push(`- Address this feedback: ${feedback}`);
   if (avoid.length > 0) {
     lines.push("- Do NOT repeat any of these previous questions:");
@@ -498,7 +517,10 @@ function exampleJson(withExplanation = false): string {
         {
           type: "free_text",
           question: "Explain what idempotence means here.",
-          accepts: ["running it again changes nothing", "same result every run"],
+          accepts: [
+            "running it again changes nothing",
+            "same result every run",
+          ],
           distractors: ["it runs faster each time"],
         },
         {

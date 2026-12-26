@@ -13,8 +13,8 @@ import type { ComponentType } from "react";
 
 /** ``React.lazy`` that survives a stale deploy with a single guarded reload. */
 export function lazyWithReload<
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the canonical React.lazy generic
-    T extends ComponentType<any>,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the canonical React.lazy generic
+  T extends ComponentType<any>,
 >(factory: () => Promise<{ default: T }>) {
-    return kitLazyWithReload(factory, { storageNamespace: "adaptive-learner" });
+  return kitLazyWithReload(factory, { storageNamespace: "adaptive-learner" });
 }

@@ -22,11 +22,11 @@ type Translate = (key: string, fallback?: string) => string;
  * Mirrors the keys generated for ``backend/config/i18n/*.yaml``.
  */
 export function subjectNameKey(name: string): string {
-    return name
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "_")
-        .replace(/^_+|_+$/g, "");
+  return name
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "");
 }
 
 /**
@@ -34,9 +34,9 @@ export function subjectNameKey(name: string): string {
  * no catalog entry exists (proper nouns, custom subjects).
  */
 export function translateSubjectName(name: string, t: Translate): string {
-    const key = subjectNameKey(name);
-    if (!key) return name;
-    return t(`subjects.${key}`, name);
+  const key = subjectNameKey(name);
+  if (!key) return name;
+  return t(`subjects.${key}`, name);
 }
 
 /**
@@ -45,8 +45,8 @@ export function translateSubjectName(name: string, t: Translate): string {
  * contain ``" > "``, so the split is unambiguous.
  */
 export function translateSubjectPath(path: string, t: Translate): string {
-    return path
-        .split(" > ")
-        .map((segment) => translateSubjectName(segment, t))
-        .join(" > ");
+  return path
+    .split(" > ")
+    .map((segment) => translateSubjectName(segment, t))
+    .join(" > ");
 }

@@ -39,7 +39,9 @@ function read(storage: Storage): Set<string> {
     if (!raw) return new Set();
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return new Set();
-    return new Set(parsed.filter((key): key is string => typeof key === "string"));
+    return new Set(
+      parsed.filter((key): key is string => typeof key === "string"),
+    );
   } catch {
     return new Set();
   }
@@ -62,7 +64,10 @@ export function readRetiredSetsNoticed(storage?: Storage): Set<string> {
  * @param storage - Override of ``localStorage`` (tests); without it the
  *   record is mirrored into the Dexie ``userData`` store.
  */
-export function recordRetiredSetsNoticed(keys: Iterable<string>, storage?: Storage): void {
+export function recordRetiredSetsNoticed(
+  keys: Iterable<string>,
+  storage?: Storage,
+): void {
   const store = resolveStorage(storage);
   if (!store) return;
   const noticed = read(store);
@@ -72,7 +77,8 @@ export function recordRetiredSetsNoticed(keys: Iterable<string>, storage?: Stora
   try {
     const raw = JSON.stringify([...noticed].sort());
     store.setItem(RETIRED_SETS_NOTICED_KEY, raw);
-    if (storage === undefined) void mirrorUserData(RETIRED_SETS_NOTICED_KEY, raw);
+    if (storage === undefined)
+      void mirrorUserData(RETIRED_SETS_NOTICED_KEY, raw);
   } catch {
     /* quota / disabled storage: the notice may show once more */
   }

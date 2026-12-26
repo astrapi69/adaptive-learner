@@ -2,5 +2,5 @@
 export * from "./ExerciseDispatcher";
 export * from "./exercise-control";
 export * from "./exercise-sandbox";
-export {default as ExerciseFooter} from "./ExerciseFooter";
-export {default as ExercisePromptRow} from "./ExercisePromptRow";
+export { default as ExerciseFooter } from "./ExerciseFooter";
+export { default as ExercisePromptRow } from "./ExercisePromptRow";

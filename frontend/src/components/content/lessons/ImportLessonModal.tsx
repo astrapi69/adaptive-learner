@@ -10,7 +10,10 @@ import {
   type ImportedSet,
   type SkippedLesson,
 } from "../../../lib/content/lesson/fork/lesson-import";
-import { buildForkAttribution, stampVariationOf } from "../../../lib/content/lesson/fork/fork-provenance";
+import {
+  buildForkAttribution,
+  stampVariationOf,
+} from "../../../lib/content/lesson/fork/fork-provenance";
 import { prepareOverwriteCarryOver } from "../../../lib/content/lesson/import-remap";
 import { getStorage } from "../../../storage";
 import { USER_GENERATED_SOURCE } from "../../../storage/types";
@@ -246,10 +249,7 @@ export default function ImportLessonModal({
             </FormHint>
           )}
           {skipped.length > 0 && (
-            <FormHint
-              variant="warning"
-              data-testid="import-lesson-skipped"
-            >
+            <FormHint variant="warning" data-testid="import-lesson-skipped">
               {t(
                 "content.import_lesson.skipped",
                 "{n} lesson(s) were skipped because they failed validation.",

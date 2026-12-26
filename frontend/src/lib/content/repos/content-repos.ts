@@ -26,7 +26,10 @@ import { archiveDeclaredRetirements } from "../update/archive-declared-retiremen
 import { assessSetUpdate } from "../update/assess-set-update";
 import { migrateSetExerciseIds } from "../update/stable-id-migration";
 import { migrateSetElementKeys } from "../update/element-key-migration";
-import { listRepoManifestSets, validateUserRepo } from "./content-repo-validate";
+import {
+  listRepoManifestSets,
+  validateUserRepo,
+} from "./content-repo-validate";
 import { resolveRepoToken } from "./repo-token";
 import {
   BUNDLED_PREFIX,
@@ -228,7 +231,9 @@ export async function writeUserRepos(repos: UserContentRepo[]): Promise<void> {
   const next: Record<string, unknown> = { ...(settings ?? {}) };
   next.user_repos = repos;
   delete next.user_repo;
-  await storage.pluginSettings.update(CONTENT_LOADER_PLUGIN, { settings: next });
+  await storage.pluginSettings.update(CONTENT_LOADER_PLUGIN, {
+    settings: next,
+  });
 }
 
 /** Find a connected repo by its ``owner/repo`` source, or null. */
@@ -346,13 +351,22 @@ export function syncPhaseI18n(phase: SyncPhase): {
 } {
   switch (phase) {
     case "manifest":
-      return { key: "content_repo.progress.manifest", fallback: "Loading manifest…" };
+      return {
+        key: "content_repo.progress.manifest",
+        fallback: "Loading manifest…",
+      };
     case "sets":
       return { key: "content_repo.progress.sets", fallback: "Loading sets…" };
     case "lessons":
-      return { key: "content_repo.progress.lessons", fallback: "Caching lessons…" };
+      return {
+        key: "content_repo.progress.lessons",
+        fallback: "Caching lessons…",
+      };
     case "validate":
-      return { key: "content_repo.progress.validate", fallback: "Verifying content…" };
+      return {
+        key: "content_repo.progress.validate",
+        fallback: "Verifying content…",
+      };
   }
 }
 

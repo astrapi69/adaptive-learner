@@ -17,9 +17,14 @@ vi.mock("../../../storage", () => ({
   }),
 }));
 vi.mock("../../../hooks/ui/useI18n", () => ({
-  useI18n: () => ({ t: (_key: string, fallback?: string) => fallback ?? _key, lang: "de" }),
+  useI18n: () => ({
+    t: (_key: string, fallback?: string) => fallback ?? _key,
+    lang: "de",
+  }),
 }));
-vi.mock("../../../utils/notify", () => ({ notify: { success: vi.fn(), error: vi.fn() } }));
+vi.mock("../../../utils/notify", () => ({
+  notify: { success: vi.fn(), error: vi.fn() },
+}));
 vi.mock("../../../lib/content/lesson/card-image", async (orig) => ({
   ...(await orig<typeof import("../../../lib/content/lesson/card-image")>()),
   processCardImageFile: (file: File) => processImage(file),
@@ -53,7 +58,9 @@ describe("ImportTableModal", () => {
   it("imports a pasted table once it has a title", async () => {
     const onImported = open();
     type("import-table-text", ROWS);
-    expect(screen.getByTestId("import-table-summary")).toHaveTextContent("Cards: 4 · Lessons: 1");
+    expect(screen.getByTestId("import-table-summary")).toHaveTextContent(
+      "Cards: 4 · Lessons: 1",
+    );
     expect(screen.getByTestId("import-table-confirm")).toBeDisabled();
     type("import-table-title", "Test");
     type("import-table-target", "fr");
@@ -94,13 +101,20 @@ describe("ImportTableModal", () => {
   it("matches picked images to the names in the table", async () => {
     processImage.mockResolvedValue("data:image/png;base64,iVBORw0KGgo=");
     open();
-    type("import-table-text", "front;back;image\na;A;a.png\nb;B;b.png\nc;C;\nd;D;");
-    expect(screen.getByTestId("import-table-missing-images")).toHaveTextContent("2");
+    type(
+      "import-table-text",
+      "front;back;image\na;A;a.png\nb;B;b.png\nc;C;\nd;D;",
+    );
+    expect(screen.getByTestId("import-table-missing-images")).toHaveTextContent(
+      "2",
+    );
     fireEvent.change(screen.getByTestId("import-table-images"), {
       target: { files: [new File(["x"], "A.png", { type: "image/png" })] },
     });
     await waitFor(() =>
-      expect(screen.getByTestId("import-table-missing-images")).toHaveTextContent("1"),
+      expect(
+        screen.getByTestId("import-table-missing-images"),
+      ).toHaveTextContent("1"),
     );
   });
 
@@ -112,7 +126,9 @@ describe("ImportTableModal", () => {
       target: { files: [new File(["x"], "a.png", { type: "image/png" })] },
     });
     await waitFor(() =>
-      expect(notify.error).toHaveBeenCalledWith(expect.stringContaining("a.png")),
+      expect(notify.error).toHaveBeenCalledWith(
+        expect.stringContaining("a.png"),
+      ),
     );
   });
 
@@ -121,7 +137,9 @@ describe("ImportTableModal", () => {
     fireEvent.change(screen.getByTestId("import-table-file"), {
       target: { files: [new File([ROWS], "Kapitel 1.csv")] },
     });
-    await waitFor(() => expect(screen.getByTestId("import-table-title")).toHaveValue("Kapitel 1"));
+    await waitFor(() =>
+      expect(screen.getByTestId("import-table-title")).toHaveValue("Kapitel 1"),
+    );
     expect(screen.getByTestId("import-table-confirm")).toBeEnabled();
   });
 
@@ -133,7 +151,9 @@ describe("ImportTableModal", () => {
     type("import-table-title", "Test");
     fireEvent.click(screen.getByTestId("import-table-confirm"));
     await waitFor(() =>
-      expect(notify.error).toHaveBeenCalledWith(expect.any(String), { error: failure }),
+      expect(notify.error).toHaveBeenCalledWith(expect.any(String), {
+        error: failure,
+      }),
     );
     expect(onImported).not.toHaveBeenCalled();
     expect(screen.getByTestId("import-table-text")).toHaveValue(ROWS);

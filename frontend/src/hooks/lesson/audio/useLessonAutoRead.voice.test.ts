@@ -28,8 +28,18 @@ let spoken: RecordedUtterance[];
 let offered: SpeechSynthesisVoice[];
 let voicesChangedListeners: Array<() => void>;
 
-function voice(name: string, lang: string, localService: boolean): SpeechSynthesisVoice {
-  return { name, lang, localService, default: false, voiceURI: name } as SpeechSynthesisVoice;
+function voice(
+  name: string,
+  lang: string,
+  localService: boolean,
+): SpeechSynthesisVoice {
+  return {
+    name,
+    lang,
+    localService,
+    default: false,
+    voiceURI: name,
+  } as SpeechSynthesisVoice;
 }
 
 const googleDeutsch = voice("Google Deutsch", "de-DE", false);
@@ -41,21 +51,24 @@ function mountSynth(initial: SpeechSynthesisVoice[]): void {
   spoken = [];
   offered = [...initial];
   voicesChangedListeners = [];
-  (window as unknown as { speechSynthesis: SpeechSynthesis }).speechSynthesis = {
-    getVoices: () => [...offered],
-    speak: (u: RecordedUtterance) => spoken.push(u),
-    cancel: vi.fn(),
-    pause: vi.fn(),
-    resume: vi.fn(),
-    speaking: false,
-    pending: false,
-    addEventListener: (event: string, listener: () => void) => {
-      if (event === "voiceschanged") voicesChangedListeners.push(listener);
-    },
-    removeEventListener: (event: string, listener: () => void) => {
-      voicesChangedListeners = voicesChangedListeners.filter((l) => l !== listener);
-    },
-  } as unknown as SpeechSynthesis;
+  (window as unknown as { speechSynthesis: SpeechSynthesis }).speechSynthesis =
+    {
+      getVoices: () => [...offered],
+      speak: (u: RecordedUtterance) => spoken.push(u),
+      cancel: vi.fn(),
+      pause: vi.fn(),
+      resume: vi.fn(),
+      speaking: false,
+      pending: false,
+      addEventListener: (event: string, listener: () => void) => {
+        if (event === "voiceschanged") voicesChangedListeners.push(listener);
+      },
+      removeEventListener: (event: string, listener: () => void) => {
+        voicesChangedListeners = voicesChangedListeners.filter(
+          (l) => l !== listener,
+        );
+      },
+    } as unknown as SpeechSynthesis;
   class FakeUtterance {
     text: string;
     lang = "";
@@ -66,10 +79,12 @@ function mountSynth(initial: SpeechSynthesisVoice[]): void {
       this.text = text;
     }
   }
-  (globalThis as unknown as { SpeechSynthesisUtterance: unknown }).SpeechSynthesisUtterance =
-    FakeUtterance;
-  (window as unknown as { SpeechSynthesisUtterance: unknown }).SpeechSynthesisUtterance =
-    FakeUtterance;
+  (
+    globalThis as unknown as { SpeechSynthesisUtterance: unknown }
+  ).SpeechSynthesisUtterance = FakeUtterance;
+  (
+    window as unknown as { SpeechSynthesisUtterance: unknown }
+  ).SpeechSynthesisUtterance = FakeUtterance;
 }
 
 const LESSON = {

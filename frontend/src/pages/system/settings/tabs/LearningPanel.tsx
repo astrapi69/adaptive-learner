@@ -91,7 +91,9 @@ export default function LearningPanel({ active }: LearningPanelProps) {
       role="tabpanel"
       hidden={!active}
       data-testid="settings-panel-learning"
-      style={{ "--settings-anchor-offset": `${anchorOffset}px` } as CSSProperties}
+      style={
+        { "--settings-anchor-offset": `${anchorOffset}px` } as CSSProperties
+      }
     >
       <SettingsSubNav
         ref={subNavRef}

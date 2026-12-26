@@ -80,7 +80,9 @@ export default function LessonTtsControls({
           disabled={readAllOff}
           title={readAllOff ? noVoice : undefined}
           aria-label={
-            readAllOff ? `${t("lesson.tts.read_all", "Read all")} - ${noVoice}` : undefined
+            readAllOff
+              ? `${t("lesson.tts.read_all", "Read all")} - ${noVoice}`
+              : undefined
           }
           onClick={() => (isContinuous ? tts.stop() : startContinuous())}
         >

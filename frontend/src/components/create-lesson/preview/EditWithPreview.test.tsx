@@ -9,46 +9,64 @@
  */
 
 import "@testing-library/jest-dom/vitest";
-import {fireEvent, render, screen} from "@testing-library/react";
-import {describe, expect, it} from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 
 import EditWithPreview from "./EditWithPreview";
 
 function renderLayout() {
-    return render(
-        <EditWithPreview
-            idPrefix="ex-1"
-            editor={<div data-testid="editor-pane">editor</div>}
-            preview={<div data-testid="preview-pane">preview</div>}
-        />,
-    );
+  return render(
+    <EditWithPreview
+      idPrefix="ex-1"
+      editor={<div data-testid="editor-pane">editor</div>}
+      preview={<div data-testid="preview-pane">preview</div>}
+    />,
+  );
 }
 
 describe("EditWithPreview (#4141)", () => {
-    it("mounts both panes and shows the editor first on a narrow screen", () => {
-        renderLayout();
-        const root = screen.getByTestId("ex-1-with-preview");
-        expect(root).toHaveAttribute("data-view", "editor");
-        expect(screen.getByTestId("editor-pane")).toBeInTheDocument();
-        expect(screen.getByTestId("preview-pane")).toBeInTheDocument();
-        expect(screen.getByTestId("ex-1-view-editor")).toHaveAttribute("aria-pressed", "true");
-        expect(screen.getByTestId("ex-1-view-preview")).toHaveAttribute("aria-pressed", "false");
-        expect(screen.getByTestId("ex-1-pane-preview")).toHaveClass("max-lg:hidden");
-        expect(screen.getByTestId("ex-1-pane-editor")).not.toHaveClass("max-lg:hidden");
-    });
+  it("mounts both panes and shows the editor first on a narrow screen", () => {
+    renderLayout();
+    const root = screen.getByTestId("ex-1-with-preview");
+    expect(root).toHaveAttribute("data-view", "editor");
+    expect(screen.getByTestId("editor-pane")).toBeInTheDocument();
+    expect(screen.getByTestId("preview-pane")).toBeInTheDocument();
+    expect(screen.getByTestId("ex-1-view-editor")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByTestId("ex-1-view-preview")).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    expect(screen.getByTestId("ex-1-pane-preview")).toHaveClass(
+      "max-lg:hidden",
+    );
+    expect(screen.getByTestId("ex-1-pane-editor")).not.toHaveClass(
+      "max-lg:hidden",
+    );
+  });
 
-    it("the switch shows the preview and keeps the editor mounted", () => {
-        renderLayout();
-        fireEvent.click(screen.getByTestId("ex-1-view-preview"));
-        expect(screen.getByTestId("ex-1-with-preview")).toHaveAttribute("data-view", "preview");
-        expect(screen.getByTestId("ex-1-view-preview")).toHaveAttribute("aria-pressed", "true");
-        expect(screen.getByTestId("ex-1-pane-editor")).toHaveClass("max-lg:hidden");
-        expect(screen.getByTestId("ex-1-pane-preview")).not.toHaveClass("max-lg:hidden");
-        expect(screen.getByTestId("editor-pane")).toBeInTheDocument();
-    });
+  it("the switch shows the preview and keeps the editor mounted", () => {
+    renderLayout();
+    fireEvent.click(screen.getByTestId("ex-1-view-preview"));
+    expect(screen.getByTestId("ex-1-with-preview")).toHaveAttribute(
+      "data-view",
+      "preview",
+    );
+    expect(screen.getByTestId("ex-1-view-preview")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByTestId("ex-1-pane-editor")).toHaveClass("max-lg:hidden");
+    expect(screen.getByTestId("ex-1-pane-preview")).not.toHaveClass(
+      "max-lg:hidden",
+    );
+    expect(screen.getByTestId("editor-pane")).toBeInTheDocument();
+  });
 
-    it("hides the switch from the lg breakpoint, where both panes show", () => {
-        renderLayout();
-        expect(screen.getByTestId("ex-1-view-switch")).toHaveClass("lg:hidden");
-    });
+  it("hides the switch from the lg breakpoint, where both panes show", () => {
+    renderLayout();
+    expect(screen.getByTestId("ex-1-view-switch")).toHaveClass("lg:hidden");
+  });
 });

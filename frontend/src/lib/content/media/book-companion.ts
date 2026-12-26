@@ -105,7 +105,8 @@ function readCache(source: string): BookMetadata | null {
 
 function writeCache(source: string, value: BookMetadata | null): void {
   try {
-    if (value) localStorage.setItem(CACHE_PREFIX + source, JSON.stringify(value));
+    if (value)
+      localStorage.setItem(CACHE_PREFIX + source, JSON.stringify(value));
     else localStorage.removeItem(CACHE_PREFIX + source);
   } catch {
     /* localStorage unavailable — the live fetch still works */

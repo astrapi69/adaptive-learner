@@ -24,50 +24,50 @@
  * (#1614 / #1620).
  */
 
-import {readFileSync} from "node:fs";
-import {join} from "node:path";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
 const INDEX_HTML = join(__dirname, "..", "..", "index.html");
 
 /** Every ``href=""`` / ``src=""`` value in the document, in order. */
 export function extractUrls(html: string): string[] {
-    return [...html.matchAll(/(?:href|src)="([^"]*)"/g)].map((m) => m[1]);
+  return [...html.matchAll(/(?:href|src)="([^"]*)"/g)].map((m) => m[1]);
 }
 
 /** True when a URL resolves independently of the path it is served at. */
 export function isDepthSafe(url: string): boolean {
-    return (
-        url.startsWith("http://") ||
-        url.startsWith("https://") ||
-        url.startsWith("//") ||
-        url.startsWith("/") ||
-        url.startsWith("%BASE_URL%") ||
-        url.startsWith("#") ||
-        url.startsWith("data:") ||
-        url.startsWith("mailto:")
-    );
+  return (
+    url.startsWith("http://") ||
+    url.startsWith("https://") ||
+    url.startsWith("//") ||
+    url.startsWith("/") ||
+    url.startsWith("%BASE_URL%") ||
+    url.startsWith("#") ||
+    url.startsWith("data:") ||
+    url.startsWith("mailto:")
+  );
 }
 
 describe("index.html URLs survive being served at any depth", () => {
-    it("contains no relative href/src (404.html is served at every path)", () => {
-        const urls = extractUrls(readFileSync(INDEX_HTML, "utf-8"));
-        // Report WHAT was measured: an empty scan must not read as a clean one.
-        expect(urls.length).toBeGreaterThan(5);
-        expect(urls.filter((url) => !isDepthSafe(url))).toEqual([]);
-    });
+  it("contains no relative href/src (404.html is served at every path)", () => {
+    const urls = extractUrls(readFileSync(INDEX_HTML, "utf-8"));
+    // Report WHAT was measured: an empty scan must not read as a clean one.
+    expect(urls.length).toBeGreaterThan(5);
+    expect(urls.filter((url) => !isDepthSafe(url))).toEqual([]);
+  });
 
-    it("still points at the static landing page in both languages", () => {
-        const html = readFileSync(INDEX_HTML, "utf-8");
-        expect(html).toContain('href="%BASE_URL%start/"');
-        expect(html).toContain('href="%BASE_URL%start/en/"');
-    });
+  it("still points at the static landing page in both languages", () => {
+    const html = readFileSync(INDEX_HTML, "utf-8");
+    expect(html).toContain('href="%BASE_URL%start/"');
+    expect(html).toContain('href="%BASE_URL%start/en/"');
+  });
 
-    it("classifies the relative form this pin exists for as unsafe", () => {
-        expect(isDepthSafe("start/")).toBe(false);
-        expect(isDepthSafe("start/en/")).toBe(false);
-        expect(isDepthSafe("%BASE_URL%start/")).toBe(true);
-        expect(isDepthSafe("/favicon.ico")).toBe(true);
-    });
+  it("classifies the relative form this pin exists for as unsafe", () => {
+    expect(isDepthSafe("start/")).toBe(false);
+    expect(isDepthSafe("start/en/")).toBe(false);
+    expect(isDepthSafe("%BASE_URL%start/")).toBe(true);
+    expect(isDepthSafe("/favicon.ico")).toBe(true);
+  });
 });

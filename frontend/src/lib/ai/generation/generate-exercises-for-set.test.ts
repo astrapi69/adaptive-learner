@@ -23,7 +23,14 @@ function lesson(id: string, exerciseCount: number): BatchLesson {
 }
 
 function fakeExercise(id: string): ContentLessonExercise {
-  return { id, type: "free_text", prompt: "Q", card_ids: [], accept: ["a"], distractors: [] };
+  return {
+    id,
+    type: "free_text",
+    prompt: "Q",
+    card_ids: [],
+    accept: ["a"],
+    distractors: [],
+  };
 }
 
 function deps(

@@ -13,7 +13,8 @@ describe("APP_EXTENSION_REGISTRY", () => {
   it("registers exactly the adopted extensions, each at the pinned major", () => {
     const registered = APP_EXTENSION_REGISTRY.map((ext) => ext.type).sort();
     expect(registered).toEqual([...SUPPORTED_EXTENSIONS].sort());
-    for (const ext of APP_EXTENSION_REGISTRY) expect(ext.major).toBe(EXTENSION_MAJOR);
+    for (const ext of APP_EXTENSION_REGISTRY)
+      expect(ext.major).toBe(EXTENSION_MAJOR);
   });
 
   it("turns a payload validator's messages into engine issues at the exercise path", () => {

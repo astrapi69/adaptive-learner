@@ -24,9 +24,8 @@ vi.mock("./recommended-repos", async () => {
 });
 
 vi.mock("./content-repos", async () => {
-  const actual = await vi.importActual<typeof import("./content-repos")>(
-    "./content-repos",
-  );
+  const actual =
+    await vi.importActual<typeof import("./content-repos")>("./content-repos");
   return { ...actual, readUserRepos };
 });
 
@@ -62,7 +61,10 @@ describe("collectDiscoveryRepos", () => {
         title: "Jane",
         commit,
         trust_level: 1,
-        validation: { status: "validated", validated_at: "2026-07-09T00:00:00Z" },
+        validation: {
+          status: "validated",
+          validated_at: "2026-07-09T00:00:00Z",
+        },
       },
     ]);
     const repos = await collectDiscoveryRepos();
@@ -82,13 +84,19 @@ describe("collectDiscoveryRepos", () => {
         url: "https://github.com/rejected/y",
         branch: "main",
         commit: "c".repeat(40),
-        validation: { status: "rejected", validated_at: "2026-07-09T00:00:00Z" },
+        validation: {
+          status: "rejected",
+          validated_at: "2026-07-09T00:00:00Z",
+        },
       },
       {
         // validated but missing the mandatory pinned commit
         url: "https://github.com/nopin/z",
         branch: "main",
-        validation: { status: "validated", validated_at: "2026-07-09T00:00:00Z" },
+        validation: {
+          status: "validated",
+          validated_at: "2026-07-09T00:00:00Z",
+        },
       },
     ]);
     const repos = await collectDiscoveryRepos();
@@ -140,7 +148,10 @@ describe("collectDiscoveryRepos", () => {
         title: "Jane",
         commit,
         trust_level: 1,
-        validation: { status: "validated", validated_at: "2026-07-09T00:00:00Z" },
+        validation: {
+          status: "validated",
+          validated_at: "2026-07-09T00:00:00Z",
+        },
       },
     ]);
     readUserRepos.mockResolvedValue([]);
@@ -158,14 +169,22 @@ describe("collectRegistryRepos (#3819)", () => {
   it("holds only the validated, pinned external registry repos", async () => {
     const commit = "a".repeat(40);
     fetchRecommendedRepos.mockResolvedValue([
-      { url: `https://github.com/${OFFICIAL}`, branch: "main", self: true, trust_level: 3 },
+      {
+        url: `https://github.com/${OFFICIAL}`,
+        branch: "main",
+        self: true,
+        trust_level: 3,
+      },
       {
         url: "https://github.com/jane/content",
         branch: "main",
         title: "Jane",
         commit,
         trust_level: 1,
-        validation: { status: "validated", validated_at: "2026-07-09T00:00:00Z" },
+        validation: {
+          status: "validated",
+          validated_at: "2026-07-09T00:00:00Z",
+        },
       },
       {
         url: "https://github.com/pending/x",
@@ -176,10 +195,18 @@ describe("collectRegistryRepos (#3819)", () => {
     ]);
     // A connected user repo is the sharer's own; a recipient's lookup
     // never sees it, so it is no registry repo.
-    readUserRepos.mockResolvedValue([{ owner: "me", repo: "sets", branch: "dev" }]);
+    readUserRepos.mockResolvedValue([
+      { owner: "me", repo: "sets", branch: "dev" },
+    ]);
     const repos = await collectRegistryRepos();
-    expect(repos.map((r) => r.url)).toEqual(["https://github.com/jane/content"]);
-    expect(repos[0]).toMatchObject({ ref: commit, trustLevel: 1, name: "Jane" });
+    expect(repos.map((r) => r.url)).toEqual([
+      "https://github.com/jane/content",
+    ]);
+    expect(repos[0]).toMatchObject({
+      ref: commit,
+      trustLevel: 1,
+      name: "Jane",
+    });
   });
 
   it("is empty when the registry cannot be read", async () => {

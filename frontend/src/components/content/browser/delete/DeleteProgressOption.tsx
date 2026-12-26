@@ -16,48 +16,48 @@ import { useI18n } from "../../../../hooks/ui/useI18n";
 import type { DeletionPlan } from "../../../../lib/content/browse/lifecycle/orphan-cleanup";
 
 export interface DeleteProgressOptionProps {
-    plan: DeletionPlan | null;
-    checked: boolean;
-    disabled?: boolean;
-    onChange: (checked: boolean) => void;
-    testId: string;
-    /** Override the with-counts label i18n key (default: set-delete copy).
-     *  #2064 — the single-lesson delete passes lesson-oriented copy. */
-    labelKey?: string;
-    labelFallback?: string;
-    /** Override the number-free label i18n key (default: set-delete copy). */
-    noCountsKey?: string;
-    noCountsFallback?: string;
+  plan: DeletionPlan | null;
+  checked: boolean;
+  disabled?: boolean;
+  onChange: (checked: boolean) => void;
+  testId: string;
+  /** Override the with-counts label i18n key (default: set-delete copy).
+   *  #2064 — the single-lesson delete passes lesson-oriented copy. */
+  labelKey?: string;
+  labelFallback?: string;
+  /** Override the number-free label i18n key (default: set-delete copy). */
+  noCountsKey?: string;
+  noCountsFallback?: string;
 }
 
 export default function DeleteProgressOption({
-    plan,
-    checked,
-    disabled = false,
-    onChange,
-    testId,
-    labelKey = "content.set_status.delete_progress_option",
-    labelFallback = "Also delete my learning progress and review cards ({lessons} lessons, {cards} cards)",
-    noCountsKey = "content.set_status.delete_progress_option_nocounts",
-    noCountsFallback = "Also delete my learning progress and review cards",
+  plan,
+  checked,
+  disabled = false,
+  onChange,
+  testId,
+  labelKey = "content.set_status.delete_progress_option",
+  labelFallback = "Also delete my learning progress and review cards ({lessons} lessons, {cards} cards)",
+  noCountsKey = "content.set_status.delete_progress_option_nocounts",
+  noCountsFallback = "Also delete my learning progress and review cards",
 }: DeleteProgressOptionProps) {
-    const {t} = useI18n();
-    const label = plan
-        ? t(labelKey, labelFallback)
-              .replace("{lessons}", String(plan.lessonCount))
-              .replace("{cards}", String(plan.cardCount))
-        : t(noCountsKey, noCountsFallback);
-    return (
-        <label className="flex items-start gap-2 text-sm text-fg-secondary">
-            <input
-                type="checkbox"
-                className="mt-1"
-                checked={checked}
-                disabled={disabled}
-                onChange={(event) => onChange(event.target.checked)}
-                data-testid={testId}
-            />
-            <span>{label}</span>
-        </label>
-    );
+  const { t } = useI18n();
+  const label = plan
+    ? t(labelKey, labelFallback)
+        .replace("{lessons}", String(plan.lessonCount))
+        .replace("{cards}", String(plan.cardCount))
+    : t(noCountsKey, noCountsFallback);
+  return (
+    <label className="flex items-start gap-2 text-sm text-fg-secondary">
+      <input
+        type="checkbox"
+        className="mt-1"
+        checked={checked}
+        disabled={disabled}
+        onChange={(event) => onChange(event.target.checked)}
+        data-testid={testId}
+      />
+      <span>{label}</span>
+    </label>
+  );
 }

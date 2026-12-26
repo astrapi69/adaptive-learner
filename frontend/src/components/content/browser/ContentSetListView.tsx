@@ -59,10 +59,7 @@ interface ContentSetListViewProps extends SelectionProps {
 }
 
 /** Stable selection key for a set (source + id). */
-export function setSelectionKey(entry: {
-  source: string;
-  id: string;
-}): string {
+export function setSelectionKey(entry: { source: string; id: string }): string {
   return `${entry.source}#${entry.id}`;
 }
 
@@ -127,7 +124,11 @@ function ContentSetListRow({
   onUpdate?: (entry: ContentSetEntry) => void;
 } & SelectionProps) {
   const { t } = useI18n();
-  const knowledge = isKnowledgeDomain(entry.domain, entry.source_language, entry.target_language);
+  const knowledge = isKnowledgeDomain(
+    entry.domain,
+    entry.source_language,
+    entry.target_language,
+  );
   return (
     <li>
       {/* #3092 — flex-wrap lets the update group (marker + button) drop to
@@ -146,10 +147,10 @@ function ContentSetListRow({
             <Checkbox
               checked={selectedKeys?.has(setSelectionKey(entry)) ?? false}
               onCheckedChange={() => onToggleSelect?.(entry)}
-              aria-label={t("content.set_status.select_set", "Select {title}").replace(
-                "{title}",
-                entry.title,
-              )}
+              aria-label={t(
+                "content.set_status.select_set",
+                "Select {title}",
+              ).replace("{title}", entry.title)}
               data-testid={`content-select-${entry.id}`}
             />
           </label>
@@ -162,7 +163,10 @@ function ContentSetListRow({
           className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-fg-primary hover:bg-[var(--bg-elevated)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           data-testid={`content-list-set-${entry.id}`}
         >
-          <span className="min-w-0 flex-1 truncate font-medium" title={entry.title}>
+          <span
+            className="min-w-0 flex-1 truncate font-medium"
+            title={entry.title}
+          >
             {entry.title}
           </span>
           {!knowledge && (

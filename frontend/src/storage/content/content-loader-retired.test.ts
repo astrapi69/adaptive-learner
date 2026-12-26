@@ -72,14 +72,20 @@ async function cache(source: string, setId: string): Promise<void> {
 /** Every listed set's retired flag, keyed ``source#id``. */
 function retiredOf(list: ContentSetsList): Record<string, boolean> {
   return Object.fromEntries(
-    list.sets.map((entry) => [`${entry.source}#${entry.id}`, entry.retired === true]),
+    list.sets.map((entry) => [
+      `${entry.source}#${entry.id}`,
+      entry.retired === true,
+    ]),
   );
 }
 
 /** Every listed set's offered flag, keyed ``source#id``. */
 function offeredOf(list: ContentSetsList): Record<string, boolean> {
   return Object.fromEntries(
-    list.sets.map((entry) => [`${entry.source}#${entry.id}`, entry.offered === true]),
+    list.sets.map((entry) => [
+      `${entry.source}#${entry.id}`,
+      entry.offered === true,
+    ]),
   );
 }
 
@@ -110,7 +116,10 @@ describe("listSetsDexie and sets their source no longer offers (#4148)", () => {
 
     const list = await listSetsDexie(SOURCES);
 
-    expect(retiredOf(list)).toEqual({ [`${SOURCE}#kept`]: false, [`${SOURCE}#gone`]: true });
+    expect(retiredOf(list)).toEqual({
+      [`${SOURCE}#kept`]: false,
+      [`${SOURCE}#gone`]: true,
+    });
   });
 
   it.each([
@@ -121,10 +130,14 @@ describe("listSetsDexie and sets their source no longer offers (#4148)", () => {
         throw new TypeError("Failed to fetch");
       },
     ],
-    ["serves an unreadable manifest", async () => new Response("sets: [", { status: 200 })],
+    [
+      "serves an unreadable manifest",
+      async () => new Response("sets: [", { status: 200 }),
+    ],
     [
       "serves a manifest without a set list",
-      async () => new Response("schema_version: '1.0'\nname: Test\n", { status: 200 }),
+      async () =>
+        new Response("schema_version: '1.0'\nname: Test\n", { status: 200 }),
     ],
   ])("retires nothing while the source %s", async (_label, respond) => {
     await cache(SOURCE, "gone");
@@ -180,7 +193,10 @@ describe("listSetsDexie and the sets an answering source offers (#4145)", () => 
         throw new TypeError("Failed to fetch");
       },
     ],
-    ["serves an unreadable manifest", async () => new Response("sets: [", { status: 200 })],
+    [
+      "serves an unreadable manifest",
+      async () => new Response("sets: [", { status: 200 }),
+    ],
   ])("offers nothing while the source %s", async (_label, respond) => {
     await cache(SOURCE, "kept");
     serve(respond);

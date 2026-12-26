@@ -76,7 +76,9 @@ describe("LevelProgressCard (#727)", () => {
     expect(
       screen.getByTestId("level-detail-history-empty"),
     ).toBeInTheDocument();
-    expect(screen.queryByTestId("level-detail-history")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("level-detail-history"),
+    ).not.toBeInTheDocument();
   });
 
   it("renders a bar per day when there is activity", () => {

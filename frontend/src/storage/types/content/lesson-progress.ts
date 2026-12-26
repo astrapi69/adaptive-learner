@@ -4,7 +4,6 @@
  * Split out of the former ``storage/types.ts`` god-file (#354).
  */
 
-
 export type RawAnswer = (
   | { kind: "matching"; matches: [number, number][] }
   | { kind: "picture_choice"; selected: number }
@@ -261,7 +260,10 @@ export interface ILessonProgressNamespace {
     setId: string,
     lessonFilename: string,
   ): Promise<LessonProgress | null>;
-  upsert(userId: string, body: LessonProgressUpsertBody): Promise<LessonProgress>;
+  upsert(
+    userId: string,
+    body: LessonProgressUpsertBody,
+  ): Promise<LessonProgress>;
 }
 
 /**

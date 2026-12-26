@@ -12,7 +12,11 @@
  */
 
 /** Routes that hide the navigation: Landing, Onboarding, Assessment. */
-export const FUNNEL_ROUTES: readonly string[] = ["/", "/onboarding", "/assessment"];
+export const FUNNEL_ROUTES: readonly string[] = [
+  "/",
+  "/onboarding",
+  "/assessment",
+];
 
 /**
  * True when ``pathname`` is a funnel route, with or without a trailing

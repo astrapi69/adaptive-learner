@@ -15,7 +15,12 @@ import TabBar from "../../shared/layout/TabBar";
 import { useI18n } from "../../hooks/ui/useI18n";
 import { readLearnerState } from "../../lib/learning/learnerState";
 import { getStorage } from "../../storage";
-import type { BadgeWithProgress, HeatmapEntryOut, StreakStateOut, XPState } from "../../storage/types";
+import type {
+  BadgeWithProgress,
+  HeatmapEntryOut,
+  StreakStateOut,
+  XPState,
+} from "../../storage/types";
 import type {
   LearningProfile,
   SpacedRecommendation,
@@ -30,7 +35,11 @@ const DashboardActivityTab = lazy(() => import("./DashboardActivityTab"));
 const DashboardMissionsTab = lazy(() => import("./DashboardMissionsTab"));
 
 type DashboardTabId = "overview" | "activity" | "missions";
-const DASHBOARD_TAB_ORDER: DashboardTabId[] = ["overview", "activity", "missions"];
+const DASHBOARD_TAB_ORDER: DashboardTabId[] = [
+  "overview",
+  "activity",
+  "missions",
+];
 function normalizeDashboardTab(raw: string | null): DashboardTabId {
   return DASHBOARD_TAB_ORDER.includes(raw as DashboardTabId)
     ? (raw as DashboardTabId)
@@ -73,7 +82,9 @@ export default function Dashboard() {
   const [profile, setProfile] = useState<LearningProfile | null>(null);
   // #106 — when no profile yet, offer to resume an abandoned
   // assessment (active invitation), else to start one.
-  const incompleteAssessment = useHasIncompleteAssessment(readLearnerState().projectId);
+  const incompleteAssessment = useHasIncompleteAssessment(
+    readLearnerState().projectId,
+  );
   const [summary, setSummary] = useState<TrackingSummary | null>(null);
   const [tools, setTools] = useState<ToolRecommendation[]>([]);
   const [spaced, setSpaced] = useState<SpacedRecommendation[]>([]);
@@ -134,7 +145,17 @@ export default function Dashboard() {
       eligibilityPromise,
     ]).then((results) => {
       if (cancelled) return;
-      const [profileR, summaryR, toolsR, spacedR, xpR, badgesR, streakR, heatmapR, eligR] = results;
+      const [
+        profileR,
+        summaryR,
+        toolsR,
+        spacedR,
+        xpR,
+        badgesR,
+        streakR,
+        heatmapR,
+        eligR,
+      ] = results;
       if (eligR.status === "fulfilled" && eligR.value) {
         setPronunciationEligible(eligR.value.eligible);
       }
@@ -153,7 +174,10 @@ export default function Dashboard() {
 
       if (profileR.status === "fulfilled") {
         setProfile(profileR.value);
-      } else if (profileR.reason instanceof ApiError && !profileR.reason.isNotFound) {
+      } else if (
+        profileR.reason instanceof ApiError &&
+        !profileR.reason.isNotFound
+      ) {
         // 404 is benign — means the user never finished
         // the assessment. Anything else is a real error.
         setError(profileR.reason.detail);
@@ -181,7 +205,11 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <main id="main" data-testid="dashboard-loading" className="dashboard-page">
+      <main
+        id="main"
+        data-testid="dashboard-loading"
+        className="dashboard-page"
+      >
         <p className="muted" role="status">
           {t("common.loading", "Loading…")}
         </p>
@@ -277,13 +305,22 @@ export default function Dashboard() {
               variant="secondary"
               className="dashboard-pronunciation-quick-start"
               onClick={() => navigate("/pronunciation")}
-              title={t("dashboard.pronunciation_quick_start", "Pronunciation Practice")}
-              aria-label={t("dashboard.pronunciation_quick_start", "Pronunciation Practice")}
+              title={t(
+                "dashboard.pronunciation_quick_start",
+                "Pronunciation Practice",
+              )}
+              aria-label={t(
+                "dashboard.pronunciation_quick_start",
+                "Pronunciation Practice",
+              )}
               data-testid="dashboard-pronunciation-button"
             >
               <Mic className="h-5 w-5" aria-hidden="true" />
               <span className="hidden md:inline">
-                {t("dashboard.pronunciation_quick_start", "Pronunciation Practice")}
+                {t(
+                  "dashboard.pronunciation_quick_start",
+                  "Pronunciation Practice",
+                )}
               </span>
             </Button>
           )}
@@ -313,7 +350,9 @@ export default function Dashboard() {
             data-testid="dashboard-learning-path"
           >
             <MapIcon className="h-5 w-5" aria-hidden="true" />
-            <span className="hidden md:inline">{t("nav.learning_path", "Learning Path")}</span>
+            <span className="hidden md:inline">
+              {t("nav.learning_path", "Learning Path")}
+            </span>
           </Button>
         </div>
       </section>

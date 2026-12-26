@@ -56,7 +56,8 @@ export function buildAddRepoLink(
   basePath: string = defaultBase(),
 ): string {
   const params: string[] = [`repo=${queryValue(input.url)}`];
-  if (input.branch && input.branch !== "main") params.push(`branch=${queryValue(input.branch)}`);
+  if (input.branch && input.branch !== "main")
+    params.push(`branch=${queryValue(input.branch)}`);
   if (input.set) params.push(`set=${queryValue(input.set)}`);
   return `${appRoot(origin, basePath)}add-repo?${params.join("&")}`;
 }
@@ -138,7 +139,10 @@ export function parseAddRepoQr(decoded: string): ParsedAddRepo | null {
   const repoParam = (params: URLSearchParams): string | null =>
     params.get("repo") || params.get("url");
   const withSet = (url: string, params: URLSearchParams): ParsedAddRepo => {
-    const parsed: ParsedAddRepo = { url, branch: params.get("branch") || "main" };
+    const parsed: ParsedAddRepo = {
+      url,
+      branch: params.get("branch") || "main",
+    };
     const set = params.get("set");
     if (set) parsed.set = set;
     return parsed;
@@ -164,7 +168,10 @@ export function parseAddRepoQr(decoded: string): ParsedAddRepo | null {
   }
 
   // 3) A plain GitHub repo URL or an ``owner/repo`` slug.
-  if (/github\.com\/[\w.-]+\/[\w.-]+/i.test(raw) || /^[\w.-]+\/[\w.-]+$/.test(raw)) {
+  if (
+    /github\.com\/[\w.-]+\/[\w.-]+/i.test(raw) ||
+    /^[\w.-]+\/[\w.-]+$/.test(raw)
+  ) {
     return { url: raw, branch: "main" };
   }
 

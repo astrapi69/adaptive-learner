@@ -143,12 +143,18 @@ export default function ContentPage() {
   // EXP-033 / AIV-02 — set-wide AI content check. The trigger is gated to
   // Dexie mode (browser-direct provider call; no server route) + a
   // configured key; the button stays visible-but-disabled otherwise.
-  const [aiCheckTarget, setAiCheckTarget] = useState<ContentSetEntry | null>(null);
+  const [aiCheckTarget, setAiCheckTarget] = useState<ContentSetEntry | null>(
+    null,
+  );
   // EXP-032 — deterministic, offline content-quality check (no key/mode gate).
   const [qualityCheckTarget, setQualityCheckTarget] =
     useState<ContentSetEntry | null>(null);
   const aiCheckIsDexie = resolveStorageMode() === "dexie";
-  const aiCheckDisabledReason = resolveAiCheckDisabledReason(t, aiCheckIsDexie, hasKey);
+  const aiCheckDisabledReason = resolveAiCheckDisabledReason(
+    t,
+    aiCheckIsDexie,
+    hasKey,
+  );
 
   // --- Content Browser search (#354 — extracted to useContentSearch) ---
   const {
@@ -214,7 +220,11 @@ export default function ContentPage() {
   // Phase 60 — community-share + opt-in AI validation (extracted to
   // useContentSharing). The page keeps the contribution history.
   const share = useContentSharing({ sets, fetchSetLessons });
-  useShareDeepLink({ loading, sets, onShare: (e) => void share.handleShare(e) });
+  useShareDeepLink({
+    loading,
+    sets,
+    onShare: (e) => void share.handleShare(e),
+  });
 
   const recordShare = (url: string, title: string) => {
     if (!share.shareTarget) return;
@@ -284,7 +294,9 @@ export default function ContentPage() {
 
       {/* EXP-025 / AUTH-02 — book-companion headers for connected repos
           that accompany a published book. Hidden while searching. */}
-      {!searchResult.active && <ContentBookCompanions companions={bookCompanions} />}
+      {!searchResult.active && (
+        <ContentBookCompanions companions={bookCompanions} />
+      )}
 
       {/* #1253 — search bar only. The import/creation action buttons
           moved to the Import tab (ImportActionsPanel). */}
@@ -325,8 +337,14 @@ export default function ContentPage() {
           downloaded sets. Discovering new (not-downloaded) content happens on
           /discover; a persistent hint points there while browsing. */}
       {!searchResult.active && (
-        <p className="mb-4 text-sm text-muted-foreground" data-testid="content-discover-hint">
-          <Link to="/content?tab=discover" className="text-accent hover:underline">
+        <p
+          className="mb-4 text-sm text-muted-foreground"
+          data-testid="content-discover-hint"
+        >
+          <Link
+            to="/content?tab=discover"
+            className="text-accent hover:underline"
+          >
             {t("content.discover_more", "Find more content")} →
           </Link>
         </p>
@@ -453,7 +471,9 @@ export default function ContentPage() {
         deleting={deletingSet}
         plan={deleteSetPlan}
         onCancel={() => setDeleteSetTarget(null)}
-        onConfirm={(deleteProgress) => void handleConfirmDeleteSet(deleteProgress)}
+        onConfirm={(deleteProgress) =>
+          void handleConfirmDeleteSet(deleteProgress)
+        }
       />
 
       {/* #1351 — destructive confirmation for removing several sets at once. */}
@@ -463,7 +483,9 @@ export default function ContentPage() {
         plan={bulkDeletePlan}
         onCancel={() => setBulkDeleteTargets(null)}
         onConfirm={(deleteProgress) =>
-          void handleConfirmBulkDelete(deleteProgress).then(() => selection.clear())
+          void handleConfirmBulkDelete(deleteProgress).then(() =>
+            selection.clear(),
+          )
         }
       />
 
@@ -483,7 +505,10 @@ export default function ContentPage() {
                 "content.update_guard.message",
                 'Updating "{title}" changes content you are already learning. {cards} review card(s) and {lessons} lesson(s) with saved progress no longer match this new version and would be reset. Your completed lessons stay; only the changed review items are affected.',
               )
-                .replace("{title}", updateGuard.entry.title ?? updateGuard.entry.id)
+                .replace(
+                  "{title}",
+                  updateGuard.entry.title ?? updateGuard.entry.id,
+                )
                 .replace("{cards}", String(updateGuard.impact.lostCards.length))
                 .replace(
                   "{lessons}",
@@ -521,10 +546,16 @@ export default function ContentPage() {
             ? t(
                 "content.set_status.restart_confirm.message",
                 'A new run of "{title}" starts from scratch. Your previous run is kept for your history; nothing is deleted.',
-              ).replace("{title}", restartSetTarget.title ?? restartSetTarget.id)
+              ).replace(
+                "{title}",
+                restartSetTarget.title ?? restartSetTarget.id,
+              )
             : ""
         }
-        confirmLabel={t("content.set_status.restart_confirm.confirm", "Start new run")}
+        confirmLabel={t(
+          "content.set_status.restart_confirm.confirm",
+          "Start new run",
+        )}
         cancelLabel={t("content.set_status.restart_confirm.cancel", "Cancel")}
         confirmDisabled={restarting}
         testId="restart-set-confirm"
@@ -538,7 +569,10 @@ export default function ContentPage() {
           catalogs); the inline text is the fallback of record. */}
       <ConfirmDialog
         open={editAsCopyTarget !== null}
-        title={t("content.edit_as_copy.confirm_title", "Edit as your own copy?")}
+        title={t(
+          "content.edit_as_copy.confirm_title",
+          "Edit as your own copy?",
+        )}
         message={
           editAsCopyTarget
             ? t(

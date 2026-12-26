@@ -21,72 +21,73 @@
  * <button onClick={() => void purchase.buy(frame.id, cost)} />
  */
 
-import {useState} from "react";
+import { useState } from "react";
 
-import {useI18n} from "../ui/useI18n";
-import {emitXpSpent} from "../../lib/gamification/xp-spent-event";
-import {getStorage} from "../../storage";
+import { useI18n } from "../ui/useI18n";
+import { emitXpSpent } from "../../lib/gamification/xp-spent-event";
+import { getStorage } from "../../storage";
 import type {
-    XPState,
-    XpPurchaseKind,
+  XPState,
+  XpPurchaseKind,
 } from "../../storage/types/learning/gamification";
-import {notify} from "../../utils/notify";
+import { notify } from "../../utils/notify";
 
 export interface XpPurchaseArgs {
-    userId: string;
-    /** The user's current XP balance - the affordability oracle. */
-    totalXp: number;
-    /** Ledger kind of the items this surface sells. */
-    kind: XpPurchaseKind;
-    /** Localized error toast for a failed spend. */
-    failedText: string;
-    /** Persist ownership + refresh caller state after a spend. */
-    onPurchased: (id: string, next: XPState) => void;
+  userId: string;
+  /** The user's current XP balance - the affordability oracle. */
+  totalXp: number;
+  /** Ledger kind of the items this surface sells. */
+  kind: XpPurchaseKind;
+  /** Localized error toast for a failed spend. */
+  failedText: string;
+  /** Persist ownership + refresh caller state after a spend. */
+  onPurchased: (id: string, next: XPState) => void;
 }
 
 export interface XpPurchase {
-    /** Item id currently armed for the confirm step, or ``null``. */
-    confirmId: string | null;
-    /** Whether a spend is in flight (disable the gallery). */
-    busy: boolean;
-    /** Arm the confirm step, then execute the purchase of ``id``. */
-    buy: (id: string, cost: number) => Promise<void>;
+  /** Item id currently armed for the confirm step, or ``null``. */
+  confirmId: string | null;
+  /** Whether a spend is in flight (disable the gallery). */
+  busy: boolean;
+  /** Arm the confirm step, then execute the purchase of ``id``. */
+  buy: (id: string, cost: number) => Promise<void>;
 }
 
 export function useXpPurchase({
-    userId,
-    totalXp,
-    kind,
-    failedText,
-    onPurchased,
+  userId,
+  totalXp,
+  kind,
+  failedText,
+  onPurchased,
 }: XpPurchaseArgs): XpPurchase {
-    const {t} = useI18n();
-    const [confirmId, setConfirmId] = useState<string | null>(null);
-    const [busy, setBusy] = useState(false);
+  const { t } = useI18n();
+  const [confirmId, setConfirmId] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
-    const buy = async (id: string, cost: number): Promise<void> => {
-        if (busy) return;
-        if (totalXp < cost) return;
-        if (confirmId !== id) {
-            setConfirmId(id);
-            return;
-        }
-        setConfirmId(null);
-        setBusy(true);
-        try {
-            const result = await getStorage().gamification.purchaseItem(
-                userId,
-                {item_kind: kind, item_id: id, cost},
-            );
-            onPurchased(id, result.xp);
-            emitXpSpent(cost, kind);
-            notify.success(t("settings.saved", "Saved."));
-        } catch {
-            notify.error(failedText);
-        } finally {
-            setBusy(false);
-        }
-    };
+  const buy = async (id: string, cost: number): Promise<void> => {
+    if (busy) return;
+    if (totalXp < cost) return;
+    if (confirmId !== id) {
+      setConfirmId(id);
+      return;
+    }
+    setConfirmId(null);
+    setBusy(true);
+    try {
+      const result = await getStorage().gamification.purchaseItem(userId, {
+        item_kind: kind,
+        item_id: id,
+        cost,
+      });
+      onPurchased(id, result.xp);
+      emitXpSpent(cost, kind);
+      notify.success(t("settings.saved", "Saved."));
+    } catch {
+      notify.error(failedText);
+    } finally {
+      setBusy(false);
+    }
+  };
 
-    return {confirmId, busy, buy};
+  return { confirmId, busy, buy };
 }

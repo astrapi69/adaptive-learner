@@ -7,13 +7,13 @@
  * target method so the banner doesn't reappear this session).
  */
 
-import {useCallback, useEffect, useState} from "react";
-import type {Dispatch, SetStateAction} from "react";
+import { useCallback, useEffect, useState } from "react";
+import type { Dispatch, SetStateAction } from "react";
 
-import {getStorage} from "../../storage";
-import {notify} from "../../utils/notify";
-import type {LearningMethod} from "../../lib/constants";
-import type {LearningSession, SwitchRecommendation} from "../../types";
+import { getStorage } from "../../storage";
+import { notify } from "../../utils/notify";
+import type { LearningMethod } from "../../lib/constants";
+import type { LearningSession, SwitchRecommendation } from "../../types";
 
 /** i18n translate signature (key + optional fallback). */
 type Translate = (key: string, fallback?: string) => string;
@@ -28,75 +28,82 @@ type Translate = (key: string, fallback?: string) => string;
  *     handleDismissSwitch} = useMethodSwitch({session, setSession, t});
  */
 export function useMethodSwitch({
-    session,
-    setSession,
-    t,
+  session,
+  setSession,
+  t,
 }: {
-    session: LearningSession | null;
-    setSession: Dispatch<SetStateAction<LearningSession | null>>;
-    t: Translate;
+  session: LearningSession | null;
+  setSession: Dispatch<SetStateAction<LearningSession | null>>;
+  t: Translate;
 }) {
-    const [switchRec, setSwitchRec] = useState<SwitchRecommendation | null>(null);
-    const [switchDismissed, setSwitchDismissed] = useState<LearningMethod | null>(null);
-    const [accepting, setAccepting] = useState(false);
+  const [switchRec, setSwitchRec] = useState<SwitchRecommendation | null>(null);
+  const [switchDismissed, setSwitchDismissed] = useState<LearningMethod | null>(
+    null,
+  );
+  const [accepting, setAccepting] = useState(false);
 
-    const fetchSwitchRecommendation = useCallback(async (sessionId: string) => {
-        try {
-            const rec = await getStorage().session.switchRecommendation(sessionId);
-            setSwitchRec(rec);
-        } catch {
-            // Recommendations are advisory; silently swallow the
-            // error rather than blocking the session UI.
-            setSwitchRec({recommended: false});
-        }
-    }, []);
+  const fetchSwitchRecommendation = useCallback(async (sessionId: string) => {
+    try {
+      const rec = await getStorage().session.switchRecommendation(sessionId);
+      setSwitchRec(rec);
+    } catch {
+      // Recommendations are advisory; silently swallow the
+      // error rather than blocking the session UI.
+      setSwitchRec({ recommended: false });
+    }
+  }, []);
 
-    // Fetch once the session id is known (start or resume resolved).
-    // The recommendation is computed from prior cross-session
-    // ratings; for a brand-new project the result is
-    // ``recommended:false`` and the banner stays hidden.
-    const sessionId = session?.id ?? null;
-    useEffect(() => {
-        if (!sessionId) return;
-        void fetchSwitchRecommendation(sessionId);
-    }, [sessionId, fetchSwitchRecommendation]);
+  // Fetch once the session id is known (start or resume resolved).
+  // The recommendation is computed from prior cross-session
+  // ratings; for a brand-new project the result is
+  // ``recommended:false`` and the banner stays hidden.
+  const sessionId = session?.id ?? null;
+  useEffect(() => {
+    if (!sessionId) return;
+    void fetchSwitchRecommendation(sessionId);
+  }, [sessionId, fetchSwitchRecommendation]);
 
-    const handleAcceptSwitch = async () => {
-        if (!session || !switchRec?.recommended || !switchRec.to_method || accepting) {
-            return;
-        }
-        setAccepting(true);
-        try {
-            const updated = await getStorage().session.acceptSwitch(session.id, {
-                to_method: switchRec.to_method,
-                reason: switchRec.reason ?? "User accepted method-switch suggestion.",
-            });
-            setSession(updated);
-            setSwitchRec({recommended: false});
-            notify.success(t("toast.method_switched", "Method switched."));
-        } catch (err) {
-            notify.error(t("common.error"), {error: err});
-        } finally {
-            setAccepting(false);
-        }
-    };
+  const handleAcceptSwitch = async () => {
+    if (
+      !session ||
+      !switchRec?.recommended ||
+      !switchRec.to_method ||
+      accepting
+    ) {
+      return;
+    }
+    setAccepting(true);
+    try {
+      const updated = await getStorage().session.acceptSwitch(session.id, {
+        to_method: switchRec.to_method,
+        reason: switchRec.reason ?? "User accepted method-switch suggestion.",
+      });
+      setSession(updated);
+      setSwitchRec({ recommended: false });
+      notify.success(t("toast.method_switched", "Method switched."));
+    } catch (err) {
+      notify.error(t("common.error"), { error: err });
+    } finally {
+      setAccepting(false);
+    }
+  };
 
-    const handleDismissSwitch = () => {
-        // Remember which suggestion was dismissed so the banner
-        // doesn't reappear during this session for the same target
-        // method. The next session (or a different to_method)
-        // surfaces a fresh banner.
-        if (switchRec?.recommended && switchRec.to_method) {
-            setSwitchDismissed(switchRec.to_method);
-        }
-        setSwitchRec({recommended: false});
-    };
+  const handleDismissSwitch = () => {
+    // Remember which suggestion was dismissed so the banner
+    // doesn't reappear during this session for the same target
+    // method. The next session (or a different to_method)
+    // surfaces a fresh banner.
+    if (switchRec?.recommended && switchRec.to_method) {
+      setSwitchDismissed(switchRec.to_method);
+    }
+    setSwitchRec({ recommended: false });
+  };
 
-    return {
-        switchRec,
-        switchDismissed,
-        accepting,
-        handleAcceptSwitch,
-        handleDismissSwitch,
-    };
+  return {
+    switchRec,
+    switchDismissed,
+    accepting,
+    handleAcceptSwitch,
+    handleDismissSwitch,
+  };
 }

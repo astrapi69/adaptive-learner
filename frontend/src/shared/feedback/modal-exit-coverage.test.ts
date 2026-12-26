@@ -153,8 +153,7 @@ function walk(dir: string, acc: string[] = []): string[] {
  * #2266 ratchet cannot be hollowed out by a rename. Migrating a dialog to
  * ModalShell (which DOES provide the exits) is what lowers the baseline.
  */
-const RAW_CLASS =
-  /className=\{?["'`][^"'`]*\bmodal-overlay\b|<ModalOverlay\b/;
+const RAW_CLASS = /className=\{?["'`][^"'`]*\bmodal-overlay\b|<ModalOverlay\b/;
 
 /** Any marker that makes a file a modal surface. */
 const MODAL_MARKERS: RegExp[] = [
@@ -190,7 +189,9 @@ describe("modal exit coverage (#2266)", () => {
 
   it("scanned a non-empty modal set", () => {
     // Fail closed: an empty scan is a broken gate, not a clean tree.
-    expect(modals.length).toBeGreaterThanOrEqual(Object.keys(MODAL_REGISTRY).length);
+    expect(modals.length).toBeGreaterThanOrEqual(
+      Object.keys(MODAL_REGISTRY).length,
+    );
   });
 
   it("enumerates every modal-bearing component (a new modal must be listed)", () => {
