@@ -1,122 +1,203 @@
-"""Pins the scripts/ and plugins/ test selection outside testmon (#3250).
+"""Pins the selection of the backend tests testmon cannot select (#3250, #4291).
 
-testmon tracks backend/app and backend/tests only, so a change under
-scripts/ or plugins/ selected nothing on a PR. The selector names the
-tests by their source; the CI step runs them on such PRs.
+testmon tracks backend/app and backend/tests only, so a change anywhere else
+selected nothing on a pull request: not the tests of a script or a plugin, and
+not the 96 test files that read other files of the repository. The selector
+names them by their source; the CI step runs them.
+
+``external_reads.json`` is the inventory of #4291 (table 1, read by hand from
+``backend/tests`` on 2026-12-26): which test reads which path. It states what
+the selection has to find, independently of how the selector finds it.
 """
 
 from __future__ import annotations
 
+import functools
 import json
+import re
 import subprocess
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
+import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = REPO_ROOT / "scripts" / "select_impacted_tests.py"
 TESTS_DIR = REPO_ROOT / "backend" / "tests"
 
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-def _run(*areas: str, tests_dir: Path = TESTS_DIR) -> subprocess.CompletedProcess[str]:
+from impacted_test_paths import PathIndex, python_names  # noqa: E402
+from select_impacted_tests import select_for_pull_request  # noqa: E402
+
+INVENTORY: list[tuple[str, list[str]]] = json.loads(
+    (TESTS_DIR / "external_reads.json").read_text(encoding="utf-8")
+)
+
+
+def _run(tmp_path: Path, *changed: str, root: Path = REPO_ROOT) -> subprocess.CompletedProcess[str]:
+    """Run the selector on the tree under ``root``.
+
+    ``-S`` hides the installed packages: it runs before the install.
+    """
+    listing = tmp_path / "changed"
+    listing.write_text("".join(f"{path}\0" for path in changed), encoding="utf-8")
     return subprocess.run(
-        [sys.executable, str(SCRIPT), *areas, "--tests-dir", str(tests_dir)],
+        [sys.executable, "-S", str(SCRIPT), "--changed-files", str(listing)],
+        cwd=root,
         capture_output=True,
         text=True,
     )
 
 
-def test_scripts_selection_names_the_script_gate_tests() -> None:
-    result = _run("scripts")
-    assert result.returncode == 0, result.stderr
-    files = result.stdout.split()
-    assert str(TESTS_DIR / "test_docker_context.py") in files
-    assert str(TESTS_DIR / "test_verify_docs_feature_shots.py") in files
-    assert str(TESTS_DIR / "test_select_impacted_tests.py") in files
-    assert "files name scripts/" in result.stderr
+# --- the inventory of #4291 -------------------------------------------------
 
 
-def test_plugins_selection_names_a_plugin_loading_test() -> None:
-    result = _run("plugins")
-    assert result.returncode == 0, result.stderr
-    files = result.stdout.split()
-    assert files
-    assert any("adaptive_learner_" in Path(f).read_text(encoding="utf-8") for f in files)
+@pytest.fixture(scope="module")
+def index() -> PathIndex:
+    return PathIndex.build(TESTS_DIR, REPO_ROOT / "scripts")
 
 
-def test_two_areas_list_each_file_once() -> None:
-    result = _run("scripts", "plugins", "scripts")
-    assert result.returncode == 0, result.stderr
-    files = result.stdout.split()
-    assert len(files) == len(set(files))
-    assert set(_run("scripts").stdout.split()) <= set(files)
-
-
-def test_a_test_naming_neither_area_is_not_selected(tmp_path: Path) -> None:
-    (tmp_path / "test_plain.py").write_text("def test_x():\n    assert True\n", encoding="utf-8")
-    (tmp_path / "test_script_user.py").write_text(
-        'SCRIPT = REPO / "scripts" / "x.py"\n', encoding="utf-8"
+@pytest.fixture(scope="module")
+def tracked() -> list[str]:
+    listing = subprocess.run(
+        ["git", "ls-files", "-z"], cwd=REPO_ROOT, capture_output=True, text=True, check=True
     )
-    result = _run("scripts", tests_dir=tmp_path)
-    assert result.returncode == 0, result.stderr
-    assert result.stdout.split() == [(tmp_path / "test_script_user.py").as_posix()]
+    return [path for path in listing.stdout.split("\0") if path]
 
 
-def _scripts_step() -> dict:
-    yaml = pytest.importorskip("yaml")
-    workflow = yaml.safe_load(
-        (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-    )
-    steps = [
-        step
-        for job in workflow["jobs"].values()
-        for step in job.get("steps", [])
-        if step.get("name", "").startswith("Backend tests exercising changed scripts/")
-    ]
-    assert len(steps) == 1, "the #3250 step is missing or duplicated"
-    return steps[0]
+@pytest.fixture(scope="module")
+def selected(index: PathIndex) -> Callable[[str], set[str]]:
+    """The tests selected when one path is all that changed, computed once.
+
+    A script goes through the full selection; for it alone the areas matter.
+    """
+
+    @functools.cache
+    def tests(path: str) -> set[str]:
+        if not path.startswith("scripts/"):
+            return index.tests_for([path])
+        with pytest.MonkeyPatch.context() as patch:
+            patch.setattr(PathIndex, "build", lambda *_: index)
+            return set(select_for_pull_request(TESTS_DIR, REPO_ROOT / "scripts", [path]))
+
+    return tests
 
 
-@pytest.mark.parametrize("changed_json", [None, "", "  "], ids=["absent", "empty", "blank"])
-def test_without_changed_paths_every_script_test_runs(
-    tmp_path: Path, changed_json: str | None
+def _files(pattern: str, tracked: list[str]) -> list[str]:
+    body = re.escape(pattern).replace(r"\*\*/", "(?:.*/)?").replace(r"\*\*", ".*")
+    return [path for path in tracked if re.fullmatch(body.replace(r"\*", "[^/]*"), path)]
+
+
+def test_the_inventory_is_complete() -> None:
+    assert len(INVENTORY) == 183
+
+
+@pytest.mark.parametrize(
+    ("test", "patterns"), INVENTORY, ids=[f"{row}-{t[:-3]}" for row, (t, _) in enumerate(INVENTORY)]
+)
+def test_a_change_to_a_file_a_test_reads_selects_the_test(
+    test: str, patterns: list[str], selected: Callable[[str], set[str]], tracked: list[str]
 ) -> None:
-    """No changed paths to narrow by (a plugins-only change hands an empty
-    list output): the whole scripts area runs, as before #3922."""
-    for name in ("a", "b"):
-        (tmp_path / f"test_{name}.py").write_text(
-            f'SCRIPT = REPO / "scripts" / "{name}.py"\n', encoding="utf-8"
-        )
-    extra = [] if changed_json is None else ["--changed-json", changed_json]
-    result = subprocess.run(
-        [sys.executable, str(SCRIPT), "scripts", "--tests-dir", str(tmp_path), *extra],
-        capture_output=True,
-        text=True,
-    )
+    """Every tracked file of the row, each as the only changed file."""
+    for pattern in patterns:
+        files = _files(pattern, tracked)
+        assert files, f"{pattern} matches no tracked file: the row is out of date"
+        missed = [path for path in files if test not in selected(path)]
+        assert not missed, f"{test} reads {missed[:5]} and is not selected for them"
+
+
+def test_the_change_that_turned_develop_red_selects_its_test(tmp_path: Path) -> None:
+    """#4280 re-indented db-rows.ts; the pull request was green, develop red."""
+    result = _run(tmp_path, "frontend/src/storage/dexie/db-rows.ts")
     assert result.returncode == 0, result.stderr
-    assert result.stdout.split() == [
-        (tmp_path / "test_a.py").as_posix(),
-        (tmp_path / "test_b.py").as_posix(),
-    ]
-    assert "SCRIPTS_FILES" in str(_scripts_step()), "the step passes no changed paths"
+    assert "test_generate_er_diagrams.py" in result.stdout.split()
 
 
-def test_fails_closed_when_an_area_selects_nothing(tmp_path: Path) -> None:
-    (tmp_path / "test_plain.py").write_text("def test_x():\n    assert True\n", encoding="utf-8")
-    result = _run("plugins", tests_dir=tmp_path)
-    assert result.returncode == 1
-    assert "refusing to run nothing" in result.stderr
+def test_a_change_no_test_reads_selects_nothing_and_says_so(tmp_path: Path) -> None:
+    result = _run(tmp_path, "backend/app/main.py")
+    assert result.returncode == 0, result.stderr
     assert result.stdout == ""
-    missing = _run("scripts", tests_dir=tmp_path / "absent")
-    assert missing.returncode == 1
+    assert "1 changed paths, 0 test files read them" in result.stderr
 
 
-def _tree(tmp_path: Path) -> tuple[Path, Path]:
-    """A scripts/ tree with a module two scripts import, and its tests."""
-    tests = tmp_path / "backend" / "tests"
+def test_the_selection_narrows(index: PathIndex) -> None:
+    """A selector that returns every test would pass the inventory."""
+    everything = len(list(TESTS_DIR.glob("test_*.py")))
+    for path in ("docker-compose.prod.yml", "frontend/src/App.tsx", "docs/journal/x.md"):
+        assert 0 < len(index.tests_for([path])) < everything // 5, path
+
+
+# --- which paths a source names ---------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("source", "expected"),
+    [
+        ('X = ROOT / "a" / "b.yml"', {"a/b.yml"}),
+        ('X = Path("a") / "b" / "c.md"', {"a/b/c.md"}),
+        ('D = ROOT / "a"\nX = D / "b.md"', {"a/b.md"}),
+        ('D = ROOT / "a"\nfor p in D.iterdir(): pass', {"a"}),
+        ('def f(n):\n    return ROOT / "docs" / f"{n}.yml"', {"docs/*.yml"}),
+        ('def f(n):\n    return ROOT / "wf" / n', {"wf/*"}),
+        ('run(["make", "-n"])', {"Makefile", "-n"}),
+        ('"""Reads docs/x.md."""\nX = ROOT / "a.md"', {"a.md"}),
+        ('X = "two words"\nY = "*"', set()),
+    ],
+    ids=[
+        "chain",
+        "path-call",
+        "constant-as-base",
+        "constant-read-itself",
+        "f-string",
+        "name-as-last-part",
+        "make-reads-the-makefile",
+        "docstring-is-no-read",
+        "prose-and-bare-star",
+    ],
+)
+def test_the_paths_a_source_names(source: str, expected: set[str]) -> None:
+    assert python_names(source) == expected
+
+
+@pytest.mark.parametrize(
+    ("name", "path", "matches"),
+    [
+        ("docs/help", "docs/help/de/index.md", True),
+        ("docs/help", "docs/helper.md", False),
+        ("help/x.md", "docs/help/x.md", True),
+        ("src", "frontend/src/a.ts", False),
+        ("docs/help/*/index.md", "docs/help/de/index.md", True),
+        ("docs/help/*/index.md", "docs/help/de/ai.md", False),
+        ("*.md", "README.md", True),
+        ("*.md", "docs/x.md", False),
+    ],
+    ids=[
+        "directory",
+        "directory-is-no-prefix",
+        "file-below-a-given-directory",
+        "bare-directory-only-at-the-root",
+        "glob",
+        "glob-other-file",
+        "root-glob",
+        "root-glob-stays-at-the-root",
+    ],
+)
+def test_when_a_name_matches_a_changed_path(name: str, path: str, matches: bool) -> None:
+    assert (PathIndex({name: {"t"}}).tests_for([path]) == {"t"}) is matches
+
+
+# --- scripts/ and plugins/ (#3250, #3922) -----------------------------------
+
+
+def _tree(tmp_path: Path) -> Path:
+    """A repository whose scripts/ has a module two scripts import."""
+    root = tmp_path / "repo"
+    tests = root / "backend" / "tests"
+    scripts = root / "scripts"
     tests.mkdir(parents=True)
-    scripts = tmp_path / "scripts"
     scripts.mkdir()
     (scripts / "a.py").write_text("A = 1\n", encoding="utf-8")
     (scripts / "shared.py").write_text("SHARED = 2\n", encoding="utf-8")
@@ -124,30 +205,9 @@ def _tree(tmp_path: Path) -> tuple[Path, Path]:
     (scripts / "c.sh").write_text("echo c\n", encoding="utf-8")
     (tests / "test_a.py").write_text('SCRIPT = REPO / "scripts" / "a.py"\n', encoding="utf-8")
     (tests / "test_b.py").write_text('SCRIPT = REPO / "scripts" / "b.py"\n', encoding="utf-8")
-    (tests / "test_dir.py").write_text('SCRIPTS = REPO / "scripts"\n', encoding="utf-8")
-    return tests, scripts
-
-
-def _changed(tests: Path, scripts: Path, changed: str) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
-        [
-            sys.executable,
-            str(SCRIPT),
-            "scripts",
-            "--tests-dir",
-            str(tests),
-            "--scripts-dir",
-            str(scripts),
-            "--changed-json",
-            changed,
-        ],
-        capture_output=True,
-        text=True,
-    )
-
-
-def _names(result: subprocess.CompletedProcess[str]) -> list[str]:
-    return [Path(line).name for line in result.stdout.split()]
+    (tests / "test_dir.py").write_text('SCRIPTS = REPO / "scripts"\nSCRIPTS.iterdir()\n')
+    (tests / "test_plain.py").write_text("def test_x():\n    assert True\n", encoding="utf-8")
+    return root
 
 
 @pytest.mark.parametrize(
@@ -164,60 +224,130 @@ def test_a_change_selects_the_tests_of_the_changed_scripts(
 ) -> None:
     """#3922: the tests naming a changed script or a script importing it,
     plus the tests that name only the directory."""
-    tests, scripts = _tree(tmp_path)
-    result = _changed(tests, scripts, json.dumps(changed))
+    result = _run(tmp_path, *changed, root=_tree(tmp_path))
     assert result.returncode == 0, result.stderr
-    assert _names(result) == expected
+    assert result.stdout.split() == expected
     assert "1 of them name only the scripts/ directory" in result.stderr
 
 
 def test_a_script_no_test_names_falls_back_to_every_script_test(tmp_path: Path) -> None:
     """Over-selection stays the safe side: a change no test can be matched
-    to runs what ran before #3922, and the log says why."""
-    tests, scripts = _tree(tmp_path)
-    result = _changed(tests, scripts, json.dumps(["scripts/c.sh"]))
+    to runs every script test, and the log says why."""
+    result = _run(tmp_path, "scripts/c.sh", root=_tree(tmp_path))
     assert result.returncode == 0, result.stderr
-    assert _names(result) == ["test_a.py", "test_b.py", "test_dir.py"]
+    assert result.stdout.split() == ["test_a.py", "test_b.py", "test_dir.py"]
     assert "no test names scripts/c.sh or a script importing it" in result.stderr
 
 
-@pytest.mark.parametrize(
-    "changed", ["scripts/a.py", '{"scripts": ["scripts/a.py"]}'], ids=["not-json", "not-a-list"]
-)
-def test_a_malformed_change_list_is_refused(tmp_path: Path, changed: str) -> None:
-    tests, scripts = _tree(tmp_path)
-    result = _changed(tests, scripts, changed)
+def test_the_real_tree_narrows_to_the_tests_of_the_changed_script(tmp_path: Path) -> None:
+    """A change to status_movement.py reaches test_status_board.py through
+    status_board.py, which imports it, and leaves out unrelated scripts."""
+    result = _run(tmp_path, "scripts/status_movement.py")
+    assert result.returncode == 0, result.stderr
+    selected = result.stdout.split()
+    assert "test_status_board.py" in selected
+    assert "test_docker_context.py" not in selected
+    naming_scripts = [t for t in TESTS_DIR.glob("test_*.py") if "scripts" in t.read_text("utf-8")]
+    assert len(selected) < len(naming_scripts) // 4, (len(selected), len(naming_scripts))
+
+
+def test_a_plugins_change_selects_the_plugin_loading_tests(tmp_path: Path) -> None:
+    result = _run(tmp_path, "plugins/adaptive-learner-plugin-anki/pyproject.toml")
+    assert result.returncode == 0, result.stderr
+    files = result.stdout.split()
+    assert len(files) == len(set(files))
+    assert any("adaptive_learner_" in (TESTS_DIR / f).read_text(encoding="utf-8") for f in files)
+
+
+# --- fail closed ------------------------------------------------------------
+
+
+def test_fails_closed_when_an_area_selects_nothing(tmp_path: Path) -> None:
+    result = _run(tmp_path, "plugins/x/plugin.py", root=_tree(tmp_path))
     assert result.returncode == 1
-    assert "refusing to guess" in result.stderr
+    assert "no test names plugins/ - refusing to run nothing" in result.stderr
     assert result.stdout == ""
 
 
-def test_the_real_tree_narrows_to_the_tests_of_the_changed_script() -> None:
-    """On this repository: a change to status_movement.py reaches
-    test_status_board.py through status_board.py, which imports it, and
-    leaves out the tests of unrelated scripts."""
-    broad = _run("scripts").stdout.split()
-    result = _changed(TESTS_DIR, REPO_ROOT / "scripts", json.dumps(["scripts/status_movement.py"]))
-    assert result.returncode == 0, result.stderr
-    selected = result.stdout.split()
-    assert str(TESTS_DIR / "test_status_board.py") in selected
-    assert str(TESTS_DIR / "test_docker_context.py") not in selected
-    assert len(selected) < len(broad) // 4, (len(selected), len(broad))
+def test_an_empty_change_list_is_refused(tmp_path: Path) -> None:
+    result = _run(tmp_path)
+    assert result.returncode == 1
+    assert "names no changed path - refusing to guess" in result.stderr
 
 
-def test_the_ci_step_hands_the_selector_the_changed_paths() -> None:
-    """The changed paths come from paths-filter as JSON, through env: a
-    file name is attacker-controlled on a pull request and never goes into
-    the run text (paths-filter README, "Security")."""
-    yaml = pytest.importorskip("yaml")
-    workflow = yaml.safe_load(
-        (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+def test_a_missing_tests_directory_is_refused(tmp_path: Path) -> None:
+    result = _run(tmp_path, "README.md", root=tmp_path)
+    assert result.returncode == 1
+    assert "nothing to select from" in result.stderr
+
+
+def test_a_test_file_that_does_not_parse_is_refused(tmp_path: Path) -> None:
+    root = _tree(tmp_path)
+    (root / "backend" / "tests" / "test_broken.py").write_text("def (:\n", encoding="utf-8")
+    result = _run(tmp_path, "README.md", root=root)
+    assert result.returncode == 1
+    assert "selection not computed" in result.stderr
+
+
+# --- the CI wiring ----------------------------------------------------------
+
+
+@pytest.fixture(scope="module")
+def jobs() -> dict:
+    workflow = REPO_ROOT / ".github" / "workflows" / "ci.yml"
+    return yaml.safe_load(workflow.read_text(encoding="utf-8"))["jobs"]
+
+
+def _step(job: dict, name: str) -> dict:
+    steps = [step for step in job["steps"] if step.get("name", "").startswith(name)]
+    assert len(steps) == 1, f"{name!r}: {len(steps)} steps"
+    return steps[0]
+
+
+@pytest.mark.parametrize(
+    ("base", "expected"),
+    [("HEAD~1", "reads=test_a.py test_dir.py "), ("no-such-ref", "reads=ALL")],
+    ids=["computed", "unresolvable-base-runs-everything"],
+)
+def test_the_selection_step_answers_or_asks_for_the_full_suite(
+    tmp_path: Path, jobs: dict, base: str, expected: str
+) -> None:
+    """Runs the step's own script in a real repository."""
+    root = _tree(tmp_path)
+    for name in ("select_impacted_tests.py", "impacted_test_paths.py"):
+        (root / "scripts" / name).write_text((REPO_ROOT / "scripts" / name).read_text("utf-8"))
+    git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+    for args in (["init", "-q"], ["add", "."], ["commit", "-qm", "one"]):
+        subprocess.run([*git, *args], cwd=root, check=True)
+    (root / "scripts" / "a.py").write_text("A = 2\n", encoding="utf-8")
+    subprocess.run([*git, "commit", "-qam", "two"], cwd=root, check=True)
+    output = tmp_path / "output"
+    step = _step(jobs["changes"], "Select the backend tests that read")
+    subprocess.run(
+        ["bash", "-e", "-c", step["run"]],
+        cwd=root,
+        check=True,
+        env={
+            "PATH": f"{Path(sys.executable).parent}:/usr/bin:/bin",
+            "BASE": base,
+            "RUNNER_TEMP": str(tmp_path),
+            "GITHUB_OUTPUT": str(output),
+        },
     )
-    changes = workflow["jobs"]["changes"]
-    assert changes["outputs"]["scripts_files"] == "${{ steps.filter.outputs.scripts_files }}"
-    filter_step = next(step for step in changes["steps"] if step.get("id") == "filter")
-    assert filter_step["with"]["list-files"] == "json"
-    step = _scripts_step()
-    assert step["env"]["SCRIPTS_FILES"] == "${{ needs.changes.outputs.scripts_files }}"
-    assert '--changed-json "$SCRIPTS_FILES"' in step["run"]
-    assert "scripts_files" not in step["run"]
+    assert output.read_text(encoding="utf-8").strip() == expected.strip()
+
+
+def test_the_backend_job_installs_and_runs_what_was_selected(jobs: dict) -> None:
+    """`reads` starts the install, the selected run, and on ALL the full suite."""
+    assert jobs["changes"]["outputs"]["reads"] == "${{ steps.reads.outputs.reads }}"
+    backend = jobs["backend-tests"]
+    for name in ("Install Poetry", "Install backend dependencies"):
+        assert "needs.changes.outputs.reads != ''" in _step(backend, name)["if"], name
+    suite = _step(backend, "Run backend tests")
+    assert "needs.changes.outputs.reads == 'ALL'" in suite["if"]
+    assert "FULL backend suite" in suite["run"].split("outputs.reads == 'ALL'")[1]
+    selected = _step(backend, "Backend tests that read the changed files")
+    assert "needs.changes.outputs.reads != 'ALL'" in selected["if"]
+    assert selected["env"]["READS"] == "${{ needs.changes.outputs.reads }}"
+    assert "$READS" in selected["run"]
+    assert "${{" not in selected["run"], "a value goes through env:, never into the run text"
