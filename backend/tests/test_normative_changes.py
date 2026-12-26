@@ -169,5 +169,9 @@ class TestSizeDrop:
         """A normal edit must not trip the threshold - no alarm fatigue."""
         path = repo / ".claude" / "rules" / "quality-checks.md"
         text = path.read_text(encoding="utf-8")
-        path.write_text(text.replace("## Test Pyramid", "## Test pyramid"), encoding="utf-8")
+        edited = text.replace("## Test Pyramid", "## Test pyramid")
+        # Without the hit check a renamed heading would leave the file as it
+        # was, and the test would pass without making an edit (#4291).
+        assert edited != text, "the edit anchor is gone from quality-checks.md"
+        path.write_text(edited, encoding="utf-8")
         assert _run(repo).returncode == 0
