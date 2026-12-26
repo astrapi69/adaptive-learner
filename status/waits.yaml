@@ -16,19 +16,18 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
-  adaptive-learner#4291:
-    summary: "CI: backend tests that read frontend files do not run on a pull request that changes only those files"
+  adaptive-learner#4304:
+    summary: "audit: find pinned tests that fix the form instead of the behaviour"
     waits: nothing
-    detail: "The first two parts (#4292, #4296) are merged and proven; the selection by the paths a test names is built in #4299, its run time is being measured."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4299
+    detail: "Read-only audit any session can take; the issue names the classes, the places to read and the report."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4304
     checked: 2026-12-26
   adaptive-learner#4294:
     summary: "CI: record which files each backend test really opens"
-    waits: issue
-    detail: "Not to be built before #4291 is done, by the owner's decision of 2026-12-26."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4294
+    waits: nothing
+    detail: "It was held back until #4291 was done; that merged in #4299 on 2026-12-26."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4299
     checked: 2026-12-26
-    blocked_by: [adaptive-learner#4291]
   adaptive-learner#4233:
     summary: "the application layer between the UI and getStorage(), one use case at a time"
     waits: nothing
