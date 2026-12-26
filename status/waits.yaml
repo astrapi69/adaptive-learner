@@ -16,11 +16,11 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
-  adaptive-learner#4304:
-    summary: "audit: find pinned tests that fix the form instead of the behaviour"
+  adaptive-learner#4307:
+    summary: "seven tests stay green over the fault they are named after"
     waits: nothing
-    detail: "Read-only audit any session can take; the issue names the classes, the places to read and the report."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4304
+    detail: "Follow-up of the audit #4304; the issue names each test, its seeded fault and the fix."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4307
     checked: 2026-12-26
   adaptive-learner#4294:
     summary: "CI: record which files each backend test really opens"
