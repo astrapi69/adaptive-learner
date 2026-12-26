@@ -2765,6 +2765,8 @@ content:
     bulk_action_delete: "레슨 삭제"
     bulk_deleted: "레슨 {n}개를 삭제했습니다."
     bulk_delete_failed: "레슨을 삭제하지 못했습니다."
+    lesson_load_failed: "이 레슨을 불러올 수 없습니다."
+    list_load_failed: "이 세트의 레슨을 불러올 수 없습니다."
   lesson_order:
     move_up: "{title} 레슨을 위로 이동"
     move_down: "{title} 레슨을 아래로 이동"

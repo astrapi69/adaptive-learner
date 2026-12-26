@@ -2754,6 +2754,8 @@ content:
     bulk_action_delete: "Excluir lições"
     bulk_deleted: "{n} lições excluídas."
     bulk_delete_failed: "Não foi possível excluir as lições."
+    lesson_load_failed: "Não foi possível carregar esta lição."
+    list_load_failed: "Não foi possível carregar as lições deste conjunto."
   lesson_order:
     move_up: "Mover a lição {title} para cima"
     move_down: "Mover a lição {title} para baixo"

@@ -2970,7 +2970,9 @@
       "bulk_delete_progress_option_nocounts": "これらのレッスンの学習進捗も削除する",
       "bulk_action_delete": "レッスンを削除",
       "bulk_deleted": "{n} 件のレッスンを削除しました。",
-      "bulk_delete_failed": "レッスンを削除できませんでした。"
+      "bulk_delete_failed": "レッスンを削除できませんでした。",
+      "lesson_load_failed": "このレッスンを読み込めませんでした。",
+      "list_load_failed": "このセットのレッスンを読み込めませんでした。"
     },
     "lesson_order": {
       "move_up": "レッスン{title}を上に移動",

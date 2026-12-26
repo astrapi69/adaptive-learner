@@ -2749,6 +2749,8 @@ content:
     bulk_action_delete: "पाठ हटाएँ"
     bulk_deleted: "{n} पाठ हटाए गए।"
     bulk_delete_failed: "पाठ हटाए नहीं जा सके।"
+    lesson_load_failed: "यह पाठ लोड नहीं हो सका।"
+    list_load_failed: "इस सेट के पाठ लोड नहीं हो सके।"
   lesson_order:
     move_up: "पाठ {title} को ऊपर ले जाएँ"
     move_down: "पाठ {title} को नीचे ले जाएँ"
