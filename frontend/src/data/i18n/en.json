@@ -2970,7 +2970,9 @@
       "bulk_delete_progress_option_nocounts": "Also delete my learning progress for these lessons",
       "bulk_action_delete": "Delete lessons",
       "bulk_deleted": "{n} lessons deleted.",
-      "bulk_delete_failed": "Could not delete the lessons."
+      "bulk_delete_failed": "Could not delete the lessons.",
+      "lesson_load_failed": "This lesson could not be loaded.",
+      "list_load_failed": "The lessons of this set could not be loaded."
     },
     "lesson_order": {
       "move_up": "Move lesson {title} up",
