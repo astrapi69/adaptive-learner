@@ -243,6 +243,24 @@ describe("renderStats — method-switch table", () => {
         expect(md).toContain("Reason \\| with pipe");
     });
 
+    it("keeps a backslash before a pipe inside the reason column", () => {
+        const ctx = buildCtx(
+            [makeSession()],
+            [],
+            [
+                {
+                    id: "sw-1",
+                    project_id: "p-1",
+                    from_method: "deductive",
+                    to_method: "inductive",
+                    reason: "x\\|y",
+                    switched_at: "2026-01-02T10:00:00Z",
+                },
+            ],
+        );
+        expect(renderStats(ctx, DEFAULT_LABELS)).toContain("| x\\\\\\|y |");
+    });
+
     it("flattens newlines in the reason column", () => {
         const ctx = buildCtx(
             [makeSession()],
