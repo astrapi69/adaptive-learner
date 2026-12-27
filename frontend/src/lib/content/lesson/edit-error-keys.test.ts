@@ -21,6 +21,7 @@ const EXERCISE_CODES: ExerciseEditCode[] = [
   "matching_from_cards",
   "cloze",
   "cloze_distractors",
+  "cloze_tiles_disjoint",
   "cloze_multiselect",
   "word_tiles",
   "word_tiles_ordering",
