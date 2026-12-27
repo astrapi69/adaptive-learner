@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import functools
 import json
+import os
 import re
 import subprocess
 import sys
@@ -312,7 +313,11 @@ def _step(job: dict, name: str) -> dict:
 def test_the_selection_step_answers_or_asks_for_the_full_suite(
     tmp_path: Path, jobs: dict, base: str, expected: str
 ) -> None:
-    """Runs the step's own script in a real repository."""
+    """Runs the step's own script in a real repository.
+
+    ``LD_LIBRARY_PATH`` goes along: in the release gate's container the
+    Python of setup-python finds its shared library only through it.
+    """
     root = _tree(tmp_path)
     for name in ("select_impacted_tests.py", "impacted_test_paths.py"):
         (root / "scripts" / name).write_text((REPO_ROOT / "scripts" / name).read_text("utf-8"))
@@ -329,6 +334,7 @@ def test_the_selection_step_answers_or_asks_for_the_full_suite(
         check=True,
         env={
             "PATH": f"{Path(sys.executable).parent}:/usr/bin:/bin",
+            "LD_LIBRARY_PATH": os.environ.get("LD_LIBRARY_PATH", ""),
             "BASE": base,
             "RUNNER_TEMP": str(tmp_path),
             "GITHUB_OUTPUT": str(output),
