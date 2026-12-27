@@ -20,11 +20,7 @@ import { dirname, resolve } from "node:path";
 import ts from "typescript";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
-import {
-  AdaptiveLearnerDB,
-  _resetDbForTests,
-  LATEST_DB_VERSION,
-} from "./db";
+import { AdaptiveLearnerDB, _resetDbForTests, LATEST_DB_VERSION } from "./db";
 import { BUNDLED_BADGES } from "./badges-data";
 
 const NAME = "adaptive-learner";

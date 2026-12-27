@@ -30,7 +30,8 @@ const SRC = join(process.cwd(), "src");
 const ALLOWLIST: Record<string, { count: number; reason: string }> = {
   "components/settings/backup/BackupCompare.tsx": {
     count: 2,
-    reason: "two ``<ul>`` lists inside ``.backup-compare-section`` are reset by a descendant rule the scan cannot see",
+    reason:
+      "two ``<ul>`` lists inside ``.backup-compare-section`` are reset by a descendant rule the scan cannot see",
   },
 };
 
@@ -120,8 +121,7 @@ function scan(): { files: number; tags: ListTag[]; offenders: string[] } {
   const fileOf = (loc: string) => loc.split(":")[0];
   const offenders = tags
     .filter(
-      (t) =>
-        !isDeclared(t.tag, cssClasses) && !(fileOf(t.loc) in ALLOWLIST),
+      (t) => !isDeclared(t.tag, cssClasses) && !(fileOf(t.loc) in ALLOWLIST),
     )
     .map((t) => `${t.loc}  ${t.tag.replace(/\s+/g, " ").slice(0, 120)}`);
   return { files: files.length, tags, offenders };
