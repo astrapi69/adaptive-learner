@@ -46,18 +46,6 @@ issues:
     detail: "The word bank (#4314) and the choice of the answer form in the lesson wizard (#4319) are in. Left: one pilot drill in real content."
     evidence: https://github.com/astrapi69/adaptive-learner/pull/4319
     checked: 2026-12-27
-  adaptive-learner#4311:
-    summary: "tests turn red for harmless changes: numbers that move with normal work"
-    waits: nothing
-    detail: "opencode works on it, pull request #4322 is open."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4322
-    checked: 2026-12-27
-  adaptive-learner#4312:
-    summary: "gate tests cut real files at headings and step names"
-    waits: nothing
-    detail: "opencode works on it, pull request #4321 is open."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4321
-    checked: 2026-12-27
   adaptive-learner#4313:
     summary: "pinned tests, the rest: class strings, tuning values, ids that are gone"
     waits: nothing
