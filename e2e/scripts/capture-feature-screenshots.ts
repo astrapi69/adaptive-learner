@@ -650,6 +650,29 @@ async function gotoMatchingLongWordResolved(page: Page): Promise<boolean> {
     return true;
 }
 
+/** The cloze editor of the lesson wizard, set to the word bank (#3927). */
+async function gotoClozeAnswerMode(page: Page): Promise<boolean> {
+    await openFirstExerciseEditor(page);
+    await page.locator('[data-testid^="exercise-edit-cancel-"]').first().click();
+    await page.getByTestId("exercise-add").click();
+    await page.getByTestId("exercise-add-type-cloze").click();
+    const field = (name: string) => page.locator(`[data-testid^="exercise-edit-${name}-"]`).first();
+    await field("prompt").fill("Setze das passende Wort ein.");
+    await field("sentence").fill("Wir ___ am Samstag ins Kino.");
+    const addWord = async (list: string, word: string) => {
+        const input = page.locator(`input[data-testid^="exercise-edit-${list}-"][data-testid$="-input"]`);
+        await input.fill(word);
+        await input.press("Enter");
+    };
+    await addWord("blank", "gehen");
+    const tiles = page.locator('input[data-testid^="exercise-edit-cloze-mode-tiles-"]');
+    await tiles.locator("xpath=..").click();
+    await expect(tiles).toBeChecked();
+    await addWord("cloze-wrong", "geht");
+    await addWord("cloze-wrong", "gehst");
+    return true;
+}
+
 /** The pattern drill with its first blank filled from the word bank (#3927). */
 async function gotoClozeWordBank(page: Page): Promise<boolean> {
     await openFixtureLesson(page, CLOZE_TILES_FIXTURE);
@@ -2164,6 +2187,7 @@ const FEATURES: FeatureShot[] = [
     {path: "matching-animation/matching-resolved", setup: gotoLessonMatchingResolved, pinTo: "matching-exercise"},
     // #3174: a word wider than the tile hyphenates / wraps INSIDE the tile
     // (fixture lesson; the bundled set has no long matching word).
+    {path: "cloze-word-bank/antwortform-im-assistenten", setup: gotoClozeAnswerMode},
     {path: "cloze-word-bank/muster-drill", setup: gotoClozeWordBank, pinTo: "lesson-page"},
     {path: "matching-animation/matching-long-word", setup: gotoMatchingLongWord, pinTo: "matching-exercise"},
     {path: "matching-animation/matching-long-word-resolved", setup: gotoMatchingLongWordResolved, pinTo: "matching-exercise"},
