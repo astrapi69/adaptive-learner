@@ -33,6 +33,13 @@ def _run(root: Path) -> subprocess.CompletedProcess[str]:
     )
 
 
+def _next_section(text: str, start: int) -> int:
+    """Return the start of the next level-two section after start."""
+    end = text.find("\n## ", start + 1)
+    assert end != -1, "the section has no following level-two heading"
+    return end + 1
+
+
 @pytest.fixture
 def tree(tmp_path: Path) -> Path:
     """A faithful copy of the rule + workflow surface the checker reads."""
@@ -64,7 +71,7 @@ def test_red_when_the_enforced_rule_section_is_deleted(tree: Path) -> None:
     path = tree / ".claude" / "rules" / "quality-checks.md"
     text = path.read_text(encoding="utf-8")
     start = text.index("## Visual-Baseline duty for visually critical PRs (#1640)")
-    end = text.index("## Mutation Testing")
+    end = _next_section(text, start)
     path.write_text(text[:start] + text[end:], encoding="utf-8")
 
     result = _run(tree)
@@ -95,7 +102,7 @@ def test_green_again_once_the_section_is_restored(tree: Path) -> None:
     path = tree / ".claude" / "rules" / "quality-checks.md"
     original = path.read_text(encoding="utf-8")
     start = original.index("## Visual-Baseline duty for visually critical PRs (#1640)")
-    end = original.index("## Mutation Testing")
+    end = _next_section(original, start)
     path.write_text(original[:start] + original[end:], encoding="utf-8")
     assert _run(tree).returncode == 1
     path.write_text(original, encoding="utf-8")
@@ -109,7 +116,7 @@ class TestBodyHash:
         path = tree / ".claude" / "rules" / "quality-checks.md"
         text = path.read_text(encoding="utf-8")
         start = text.index("## Visual-Baseline duty for visually critical PRs (#1640)")
-        end = text.index("## Mutation Testing")
+        end = _next_section(text, start)
         gutted = "## Visual-Baseline duty for visually critical PRs (#1640)\n\nSee the CI gate.\n\n"
         path.write_text(text[:start] + gutted + text[end:], encoding="utf-8")
 

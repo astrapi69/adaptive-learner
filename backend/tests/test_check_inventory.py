@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 from tests.repo_mirror import mirror_repo
 
@@ -133,15 +134,12 @@ def test_red_when_the_no_warn_probe_cannot_run(mirror: Path) -> None:
 def test_red_when_a_check_is_disabled_without_a_reason(mirror: Path) -> None:
     """Turning a check off is allowed - silently is not."""
     inventory = mirror / ".claude" / "rules" / "checks.yaml"
-    text = inventory.read_text(encoding="utf-8")
-    marker = """  - id: gate-rule-links
-    verifies: no gate without its rule section, no rule citing a dead gate, no unclassified workflow
-    rule: quality-checks.md#gate-and-rule-stay-coupled-2075
-    status: active"""
-    assert marker in text
-    inventory.write_text(
-        text.replace(marker, marker.replace("status: active", "status: disabled")), encoding="utf-8"
-    )
+    contents = yaml.safe_load(inventory.read_text(encoding="utf-8"))
+    entries = [entry for entry in contents["checks"] if entry.get("id") == "gate-rule-links"]
+    assert len(entries) == 1, "the gate-rule-links inventory entry is missing or duplicated"
+    assert entries[0]["status"] == "active"
+    entries[0]["status"] = "disabled"
+    inventory.write_text(yaml.safe_dump(contents, sort_keys=False), encoding="utf-8")
     result = _run(mirror)
     assert result.returncode == 1
     assert "gate-rule-links" in result.stderr

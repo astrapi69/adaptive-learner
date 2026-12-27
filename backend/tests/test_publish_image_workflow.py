@@ -227,9 +227,9 @@ def test_the_walker_asserts_the_steps_it_used_to_swallow() -> None:
     assert 'await click("migration-start-fresh");' in walker
     assert "await click(`dashboard-tab-${tab}`);" in walker
     assert 'await click("learning-path-view-map");' in walker
-    swallowed = [line for line in walker.splitlines() if ".catch(() => {})" in line]
+    swallowed = [line.strip() for line in walker.splitlines() if ".catch(() => {})" in line]
     assert swallowed == [
-        '        page.waitForLoadState("networkidle", {timeout: 5000}).catch(() => {});'
+        'page.waitForLoadState("networkidle", {timeout: 5000}).catch(() => {});'
     ], "a swallowed step is a step that never fails: " + repr(swallowed)
 
 
