@@ -16,7 +16,13 @@ import "fake-indexeddb/auto";
 import Dexie from "dexie";
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { AdaptiveLearnerDB, _resetDbForTests, getDb, nowIso } from "./db";
+import {
+  AdaptiveLearnerDB,
+  _resetDbForTests,
+  getDb,
+  LATEST_DB_VERSION,
+  nowIso,
+} from "./db";
 import { ensureSettings } from "./dexie-rows";
 import { BUNDLED_BADGES, listBadgesWithProgress } from "../gamification/badges";
 
@@ -188,7 +194,7 @@ describe("#390 Class C — v26 dedup lets a dup-laden DB open clean", () => {
     await seedDuplicatesAtV25();
     const db = new AdaptiveLearnerDB(MIGRATION_DB);
     await db.open();
-    expect(db.verno).toBe(36);
+    expect(db.verno).toBe(LATEST_DB_VERSION);
     expect(await db.userSettings.where("user_id").equals("u1").count()).toBe(1);
     const xp = await db.userXp.where("user_id").equals("u1").toArray();
     expect(xp).toHaveLength(1);

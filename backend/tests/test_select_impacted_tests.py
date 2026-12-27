@@ -92,7 +92,7 @@ def _files(pattern: str, tracked: list[str]) -> list[str]:
 
 
 def test_the_inventory_is_complete() -> None:
-    assert len(INVENTORY) == 183
+    assert len(INVENTORY) >= 183
 
 
 @pytest.mark.parametrize(

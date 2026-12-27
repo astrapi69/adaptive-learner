@@ -71,6 +71,15 @@ export type * from "./db-rows";
 
 // ---- Dexie database ---------------------------------------------------
 
+/**
+ * The latest schema version declared in the constructor below.
+ * Raise it together with every new version declaration.
+ *
+ * @example
+ * expect(db.verno).toBe(LATEST_DB_VERSION);
+ */
+export const LATEST_DB_VERSION = 36;
+
 export class AdaptiveLearnerDB extends Dexie {
   users!: EntityTable<UserRow, "id">;
   userSettings!: EntityTable<UserSettingsRow, "id">;

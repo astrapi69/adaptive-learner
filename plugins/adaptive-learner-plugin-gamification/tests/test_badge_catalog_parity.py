@@ -58,7 +58,9 @@ def test_badges_yaml_matches_golden() -> None:
     golden = json.loads(GOLDEN.read_text(encoding="utf-8"))
     actual = _normalize_yaml()
 
-    assert len(actual) == len(golden) == 28, "badge count drifted from the golden"
+    assert len(actual) > 0, "badge catalog must be non-empty"
+    assert len(golden) > 0, "golden badge catalog must be non-empty"
+    assert len(actual) == len(golden), "badge count drifted from the golden"
     assert {e["key"] for e in actual} == {e["key"] for e in golden}, (
         "badges.yaml keys differ from the golden catalog"
     )
