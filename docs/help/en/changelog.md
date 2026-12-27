@@ -8,7 +8,7 @@ technical notes per version are under
 
 ## v2.20.0 - Tables become lessons, knowledge that stays
 
-- **Import a table**: under My content > Import, paste cells from Excel,
+- **Import a table**: under Content > Import, paste cells from Excel,
   LibreOffice or Google Sheets, or choose a CSV file. Say what each column
   holds, and the app builds the lessons.
 - **Send a set**: "Send" on a set of your own opens the share menu of your

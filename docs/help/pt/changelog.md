@@ -8,7 +8,7 @@ v1.61.0. As notas técnicas completas por versão estão em
 
 ## v2.20.0 - Tabelas tornam-se lições, saber que fica
 
-- **Importar uma tabela**: em Meu conteúdo > Importar, cola células do Excel,
+- **Importar uma tabela**: em Conteúdo > Importar, cola células do Excel,
   do LibreOffice ou do Google Sheets, ou escolhe um ficheiro CSV. Indica o
   que está em cada coluna, e a aplicação cria as lições.
 - **Enviar um set**: «Enviar» num set teu abre o menu de partilha do teu

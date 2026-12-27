@@ -8,7 +8,7 @@ v1.61.0. Las notas técnicas completas por versión están en
 
 ## v2.20.0 - Las tablas se convierten en lecciones, saber que permanece
 
-- **Importar una tabla**: en Mi contenido > Importar, pega celdas de Excel,
+- **Importar una tabla**: en Contenido > Importar, pega celdas de Excel,
   LibreOffice o Google Sheets, o elige un archivo CSV. Indica qué hay en
   cada columna y la aplicación crea las lecciones.
 - **Enviar un set**: «Enviar» en un set tuyo abre el menú de compartir de

@@ -8,7 +8,7 @@ notes techniques complètes par version se trouvent sous
 
 ## v2.20.0 - Des tableaux deviennent des leçons, un savoir qui reste
 
-- **Importer un tableau** : sous Mon contenu > Importer, colle des cellules
+- **Importer un tableau** : sous Contenu > Importer, colle des cellules
   d'Excel, de LibreOffice ou de Google Sheets, ou choisis un fichier CSV.
   Indique ce que contient chaque colonne, et l'application crée les leçons.
 - **Envoyer un set** : « Envoyer » sur un de tes sets ouvre le menu de

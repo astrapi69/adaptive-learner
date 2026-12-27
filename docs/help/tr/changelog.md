@@ -9,7 +9,7 @@ altında bulunur.
 
 ## v2.20.0 - Tablolar derse dönüşüyor, kalıcı bilgi
 
-- **Tablo içe aktar**: İçeriğim > İçe aktar altında Excel, LibreOffice ya da
+- **Tablo içe aktar**: İçerik > İçe aktar altında Excel, LibreOffice ya da
   Google Sheets hücrelerini yapıştır veya bir CSV dosyası seç. Sütunlarda
   ne olduğunu belirt, uygulama dersleri oluşturur.
 - **Set gönder**: Kendi setindeki „Gönder“, cihazının paylaşım menüsünü seti

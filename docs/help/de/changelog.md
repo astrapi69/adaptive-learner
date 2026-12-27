@@ -8,7 +8,7 @@ Die vollständigen, technischen Notizen pro Version stehen unter
 
 ## v2.20.0 - Aus Tabellen werden Lektionen, Wissen, das bleibt
 
-- **Tabelle importieren**: Füge unter Meine Inhalte > Importieren Zellen aus
+- **Tabelle importieren**: Füge unter Inhalte > Importieren Zellen aus
   Excel, LibreOffice oder Google Sheets ein oder wähle eine CSV-Datei. Du
   sagst, was in den Spalten steht, und die App baut daraus Lektionen.
 - **Set senden**: „Senden“ bei einem eigenen Set öffnet das Teilen-Menü
