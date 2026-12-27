@@ -42,9 +42,9 @@ issues:
     checked: 2026-12-25
   adaptive-learner#3927:
     summary: "pattern drill: a cloze with worked examples, answered by typing or word tiles"
-    waits: nothing
-    detail: "The word bank (#4314) and the choice of the answer form in the lesson wizard (#4319) are in. Left: one pilot drill in real content."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4319
+    waits: external
+    detail: "The word bank (#4314) and the answer-form choice (#4319) are in; the pilot drill is a draft in the content repository (#269 there). It waits for the app release after 2.19.0: the server version of 2.19.0 rejects the whole lesson."
+    evidence: https://github.com/astrapi69/adaptive-learner-content/pull/269
     checked: 2026-12-27
   adaptive-learner#4313:
     summary: "pinned tests, the rest: class strings, tuning values, ids that are gone"
