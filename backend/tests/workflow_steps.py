@@ -4,14 +4,10 @@ from pathlib import Path
 
 import yaml
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
 
-
-def ci_step_running(script: str) -> dict:
-    """Return the single CI step running script, failing when absent or duplicated."""
-    workflow = yaml.safe_load(
-        (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-    )
+def ci_step_running(workflow_file: Path, script: str) -> dict:
+    """Return the single CI step running script in workflow_file."""
+    workflow = yaml.safe_load(workflow_file.read_text(encoding="utf-8"))
     steps = [
         step
         for job in workflow["jobs"].values()

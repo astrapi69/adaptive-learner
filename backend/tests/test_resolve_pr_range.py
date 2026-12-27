@@ -20,6 +20,7 @@ import pytest
 from tests.workflow_steps import ci_step_running
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+CI_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "ci.yml"
 SCRIPT = REPO_ROOT / "scripts" / "resolve_pr_range.py"
 DEPTH = "3"
 
@@ -158,7 +159,7 @@ def test_a_range_still_cut_after_the_full_fetch_fails_closed(
 def test_the_ci_step_resolves_its_pull_request_range_with_the_resolver() -> None:
     """The step's own depth-200 fetch was the cut; it must not come back
     beside the resolver, and a resolver failure must stop the step."""
-    step = ci_step_running("append_rule_change_log.py")
+    step = ci_step_running(CI_WORKFLOW, "append_rule_change_log.py")
     run = str(step["run"])
     pr_branch = "\n".join(
         line
