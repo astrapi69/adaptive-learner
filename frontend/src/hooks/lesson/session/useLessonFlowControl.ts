@@ -178,14 +178,17 @@ export function useLessonFlowControl({
   // this very listener (``isInProgress`` turned false), so the return
   // never resumed, the resume dialog opened mid-lesson and the row stayed
   // ``paused`` while the learner played on. ``pagehide`` covers iOS,
-  // which never fires ``beforeunload``. Closing the tab still pauses.
+  // which never fires ``beforeunload``. Closing the tab still pauses,
+  // except on the summary: that run is finished (#4324).
   useEffect(() => {
     if (!isInProgress) return;
     const flush = () => void autosave();
     const onVisibility = () => {
       if (document.visibilityState === "hidden") flush();
     };
-    const onUnload = () => void markPaused("exit");
+    const onUnload = () => {
+      if (!atSummary) void markPaused("exit");
+    };
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("pagehide", flush);
     window.addEventListener("beforeunload", onUnload);
@@ -194,7 +197,7 @@ export function useLessonFlowControl({
       window.removeEventListener("pagehide", flush);
       window.removeEventListener("beforeunload", onUnload);
     };
-  }, [isInProgress, autosave, markPaused]);
+  }, [isInProgress, autosave, markPaused, atSummary]);
 
   // Phase 63E — 30-second autosave interval. Flushes accumulated
   // time to storage without changing lesson status so the

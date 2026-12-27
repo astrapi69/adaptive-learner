@@ -200,6 +200,19 @@ describe("a hidden tab or app switch only flushes, it never pauses (#3361)", () 
     });
     expect(markPaused).toHaveBeenCalledWith("exit");
   });
+
+  it("closing the tab on the summary does not pause a finished run (#4324)", () => {
+    const markPaused = vi.fn().mockResolvedValue(undefined);
+    renderFlow({
+      progress: progress("in_progress"),
+      markPaused,
+      atSummary: true,
+    });
+    act(() => {
+      window.dispatchEvent(new Event("beforeunload"));
+    });
+    expect(markPaused).not.toHaveBeenCalled();
+  });
 });
 
 describe("the resume choice belongs to one lesson (#3361)", () => {
