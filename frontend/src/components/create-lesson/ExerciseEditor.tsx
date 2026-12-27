@@ -26,10 +26,14 @@ import { Input } from "@/components/ui/input";
 import { useI18n } from "../../hooks/ui/useI18n";
 import FormHint from "../../shared/forms/FormHint";
 import StringListEditor from "../../shared/forms/StringListEditor";
-import { AiSuggestButton, CardImageField, ExplanationField } from "./fields";
+import {
+  AiSuggestButton,
+  CardImageField,
+  ClozeFields,
+  ExplanationField,
+} from "./fields";
 import EditWithPreview from "./preview/EditWithPreview";
 import {
-  suggestClozeSentence,
   suggestDistractors,
   TARGET_DISTRACTOR_COUNT,
 } from "../../lib/ai/suggest/exercise-suggest";
@@ -37,7 +41,6 @@ import {
   conversionPreservesElementKeys,
   convertExercise,
   coreConversionTargets,
-  countClozeMarkers,
   normalizeExerciseEdit,
   type ConversionTargetType,
 } from "../../lib/exercises";
@@ -47,10 +50,7 @@ import {
   exerciseTypeLabelKey,
 } from "../../lib/content/lesson/edit-error-keys";
 import { useConfirm } from "../../contexts/ConfirmContext";
-import type {
-  ContentLessonExercise,
-  ContentLessonClozeBlank,
-} from "../../storage/types";
+import type { ContentLessonExercise } from "../../storage/types";
 
 export interface ExerciseEditorProps {
   exercise: ContentLessonExercise;
@@ -343,95 +343,6 @@ function FreeTextFields({ draft, onPatch }: TypeFieldsProps) {
       )}
       testIdPrefix={`exercise-edit-accept-${draft.id}`}
     />
-  );
-}
-
-function ClozeFields({ draft, onPatch }: TypeFieldsProps) {
-  const { t } = useI18n();
-  const id = draft.id;
-  const markers = countClozeMarkers(draft.sentence);
-  const blanks = draft.blanks ?? [];
-
-  // Offer an AI sentence only while the sentence is still the conversion's
-  // bare placeholder (a single ``___`` and nothing else) and there is an
-  // answer to build around — never over a sentence the author already wrote.
-  const clozeAnswer = blanks[0]?.accept?.[0]?.trim() ?? "";
-  const sentenceIsPlaceholder = (draft.sentence ?? "").trim() === "___";
-  const canSuggestSentence = clozeAnswer.length > 0 && sentenceIsPlaceholder;
-
-  function setBlankAccept(index: number, accept: string[]) {
-    const next: ContentLessonClozeBlank[] = [];
-    for (let i = 0; i < markers; i++) {
-      const source = blanks[i] ?? { accept: [] };
-      next.push(i === index ? { ...source, accept } : source);
-    }
-    onPatch({ blanks: next });
-  }
-
-  return (
-    <div className="flex flex-col gap-3">
-      <label className="form-field flex flex-col gap-1.5">
-        <span className="text-sm font-medium text-fg-primary">
-          {t(
-            "create_lesson.exercises.edit.sentence_label",
-            "Sentence (use ___ for each blank)",
-          )}
-        </span>
-        <textarea
-          rows={2}
-          maxLength={1000}
-          value={draft.sentence ?? ""}
-          className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-base shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-          data-testid={`exercise-edit-sentence-${id}`}
-          onChange={(e) => onPatch({ sentence: e.target.value })}
-        />
-        <FormHint as="span">
-          {t(
-            "create_lesson.exercises.edit.sentence_hint",
-            "Mark each blank with ___ (three underscores).",
-          )}
-        </FormHint>
-      </label>
-      {canSuggestSentence && (
-        <AiSuggestButton
-          run={(provider) => suggestClozeSentence(draft, provider)}
-          isEmpty={(sentence) => sentence === null}
-          onResult={(sentence) => {
-            if (sentence) onPatch({ sentence });
-          }}
-          label={t(
-            "create_lesson.suggest.cloze_sentence",
-            "Suggest a sentence with AI",
-          )}
-          emptyLabel={t(
-            "create_lesson.suggest.cloze_sentence_empty",
-            "No usable sentence — write one by hand.",
-          )}
-          testId={`exercise-edit-cloze-suggest-${id}`}
-        />
-      )}
-      {Array.from({ length: markers }, (_v, i) => (
-        <StringListEditor
-          key={i}
-          values={blanks[i]?.accept ?? []}
-          onChange={(next) => setBlankAccept(i, next)}
-          label={t(
-            "create_lesson.exercises.edit.blank_label",
-            "Blank {n}: accepted answers",
-          ).replace("{n}", String(i + 1))}
-          addButtonLabel={t("create_lesson.exercises.edit.accept_add", "Add")}
-          removeItemLabel={t(
-            "create_lesson.exercises.edit.accept_remove",
-            "Remove accepted answer",
-          )}
-          placeholder={t(
-            "create_lesson.exercises.edit.accept_placeholder",
-            "Accepted answer",
-          )}
-          testIdPrefix={`exercise-edit-blank-${id}-${i}`}
-        />
-      ))}
-    </div>
   );
 }
 

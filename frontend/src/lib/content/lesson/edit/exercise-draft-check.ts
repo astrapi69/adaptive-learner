@@ -56,6 +56,7 @@ const CODE_BY_RULE: Readonly<Record<string, ExerciseEditCode>> =
     "E-MATCH-FROMCARDS-CARDS": "matching_from_cards",
     "E-MATCH-FROMCARDS-PAIRS": "matching_from_cards",
     "E-CLOZE-SELECT-DISTRACTORS": "cloze_distractors",
+    "E-CLOZE-TILES-DISJOINT": "cloze_tiles_disjoint",
     "E-TILES-ORDERING": "word_tiles_ordering",
     "E-CARD-REF": "card_ref",
   });

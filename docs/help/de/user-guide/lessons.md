@@ -150,6 +150,9 @@ ankreuzt - nicht mehr und nicht weniger). Mit der
 Mehrfach-Antwort-Variante können Autoren Fragen wie *„Welche davon
 sind Primzahlen? 2, 4, 5, 9"* schreiben, ohne einen eigenen
 „Multiple-Choice"-Übungstyp.
+Wenn du selbst eine Lektion baust, wählst du im Übungs-Editor zwischen
+Eintippen, Option auswählen und Wortbank und trägst dort auch die
+falschen Antworten ein.
 
 Eine Fortschrittsanzeige oben verfolgt, wie weit du in der
 Lektion bist. Du kannst jederzeit aufhören - dein

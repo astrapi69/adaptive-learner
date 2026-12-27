@@ -47,6 +47,7 @@ export type ExerciseEditCode =
   | "matching_from_cards"
   | "cloze"
   | "cloze_distractors"
+  | "cloze_tiles_disjoint"
   | "cloze_multiselect"
   | "word_tiles"
   | "word_tiles_ordering"
@@ -165,7 +166,7 @@ function normalizeTypeFields(ex: ContentLessonExercise): ContentLessonExercise {
 
 /** Trim per-blank accepts and pad/trim the blanks array to the sentence's
  *  ``___`` marker count so ``len(blanks) == markers`` holds for the
- *  blank-based ``type`` / ``select`` modes (never called for
+ *  blank-based ``type`` / ``select`` / ``tiles`` modes (never called for
  *  ``multiselect``, which has no blanks, #3246). */
 function normalizeClozeBlanks(
   ex: ContentLessonExercise,

@@ -124,6 +124,9 @@ gap that is only marked right when you pick exactly the correct
 set, no more and no fewer). The multi-answer variant lets authors
 write questions like *"Which of these are prime? 2, 4, 5, 9"*
 without a separate "multiple choice" exercise type.
+When you build a lesson yourself, you choose between typing, picking
+an option and the word bank in the exercise editor, and enter the
+wrong answers there.
 
 A progress bar at the top tracks how far you are in the lesson.
 You can stop at any time - your progress is saved per step and
