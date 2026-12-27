@@ -353,3 +353,11 @@ entries:
       バックアップは新しいインストールや別のプロフィールにインポートできます。
       復元時に内部参照がきれいに解決し直されます。
       インポート時にはテーブルごとの概要が表示されます。
+  - key: feature_probe
+    title: Probe 4311
+    short: "Probe 4311."
+    docs_slug: features/backup
+    long: |
+      ## Probe
+
+      Probe 4311.

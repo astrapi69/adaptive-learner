@@ -369,3 +369,11 @@ entries:
       nueva o bajo un perfil diferente; la restauración vuelve a
       resolver las referencias internas de forma limpia. Al
       importar ves un resumen por tabla.
+  - key: feature_probe
+    title: Probe 4311
+    short: "Probe 4311."
+    docs_slug: features/backup
+    long: |
+      ## Probe
+
+      Probe 4311.

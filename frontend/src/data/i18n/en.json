@@ -1682,6 +1682,10 @@
       "review_master": {
         "name": "Review Master",
         "description": "Master 50 elements through spaced repetition."
+      },
+      "first_mastery": {
+        "name": "First element",
+        "description": "Master one element."
       }
     },
     "card_streak": "Streak",

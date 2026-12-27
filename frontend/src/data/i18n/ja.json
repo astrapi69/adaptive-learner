@@ -1682,6 +1682,10 @@
       "review_master": {
         "name": "復習マスター",
         "description": "分散学習で50要素を習得する。"
+      },
+      "first_mastery": {
+        "name": "最初の要素",
+        "description": "要素を1つ習得する。"
       }
     },
     "card_streak": "連続記録",

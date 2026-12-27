@@ -361,3 +361,11 @@ entries:
       You can import a backup into a fresh installation or under
       a different profile; the restore re-resolves internal
       references cleanly. On import you see a per-table summary.
+  - key: feature_probe
+    title: Probe 4311
+    short: "Probe 4311."
+    docs_slug: features/backup
+    long: |
+      ## Probe
+
+      Probe 4311.

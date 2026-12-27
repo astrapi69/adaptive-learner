@@ -56,6 +56,7 @@ import type {
   SetRunRow,
   DueReviewRow,
   ReviewRunRow,
+  ProbeNoteRow,
   ContentSetFileRow,
   UserStreakRow,
   StepEvaluationRow,
@@ -78,7 +79,7 @@ export type * from "./db-rows";
  * @example
  * expect(db.verno).toBe(LATEST_DB_VERSION);
  */
-export const LATEST_DB_VERSION = 36;
+export const LATEST_DB_VERSION = 37;
 
 export class AdaptiveLearnerDB extends Dexie {
   users!: EntityTable<UserRow, "id">;
@@ -139,6 +140,7 @@ export class AdaptiveLearnerDB extends Dexie {
   // time of each review run.
   dueReviews!: EntityTable<DueReviewRow, "id">;
   reviewRuns!: EntityTable<ReviewRunRow, "id">;
+  probeNotes!: EntityTable<ProbeNoteRow, "id">;
   // Phase 49 / v1.32.0 (PHASE-42-STORAGE-ABSTRACTION-01) —
   // per-plugin settings round-trip. One row per plugin
   // name; lazy-created on first ``update``. Reads against
@@ -712,6 +714,9 @@ export class AdaptiveLearnerDB extends Dexie {
       dueReviews: "id, user_id, [user_id+answered_at]",
       reviewRuns: "id, user_id",
     });
+
+    // Probe for #4311: an additive store.
+    this.version(37).stores({ probeNotes: "id" });
   }
 }
 

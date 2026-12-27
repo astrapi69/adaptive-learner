@@ -4,7 +4,7 @@
 
 L'application conserve ses données dans l'une de deux bases : la base du serveur (SQLAlchemy sur SQLite) ou, en mode navigateur, la base du navigateur (Dexie sur IndexedDB). La [couche de stockage](storage-layer.md) décide à laquelle une page s'adresse. Chaque domaine ci-dessous montre les deux.
 
-Base du serveur : 35 tables, 47 clés étrangères. Base du navigateur : 40 magasins, version 36 du schéma Dexie.
+Base du serveur : 35 tables, 47 clés étrangères. Base du navigateur : 41 magasins, version 37 du schéma Dexie.
 
 ## Lire les diagrammes
 
@@ -84,7 +84,7 @@ flowchart TB
 | [Compte et paramètres](#area-account) | 3 | 5 |
 | [Projets d'apprentissage](#area-projects) | 6 | 6 |
 | [Sessions](#area-sessions) | 5 | 5 |
-| [Progression](#area-progress) | 8 | 8 |
+| [Progression](#area-progress) | 8 | 9 |
 | [Contenu](#area-content) | 3 | 5 |
 | [Ludification](#area-gamification) | 6 | 6 |
 | [Importation](#area-import) | 2 | 2 |
@@ -744,7 +744,7 @@ config:
 ---
 erDiagram
     accTitle: Modèle de données, Progression : base du navigateur
-    accDescr: Magasins du domaine Progression : progressCommits, methodSwitches, lessonProgress, elementErrors, setRuns, speechRecordings, dueReviews, reviewRuns. Relations : progressCommits.project_id → learningProjects, progressCommits.session_id → learningSessions, methodSwitches.project_id → learningProjects, methodSwitches.session_id → learningSessions, lessonProgress.user_id → users, elementErrors.user_id → users, elementErrors.run_id → setRuns, setRuns.user_id → users, speechRecordings.user_id → users, dueReviews.user_id → users, dueReviews.run_id → setRuns, dueReviews.review_run_id → reviewRuns, reviewRuns.user_id → users.
+    accDescr: Magasins du domaine Progression : progressCommits, methodSwitches, lessonProgress, elementErrors, setRuns, speechRecordings, dueReviews, reviewRuns, probeNotes. Relations : progressCommits.project_id → learningProjects, progressCommits.session_id → learningSessions, methodSwitches.project_id → learningProjects, methodSwitches.session_id → learningSessions, lessonProgress.user_id → users, elementErrors.user_id → users, elementErrors.run_id → setRuns, setRuns.user_id → users, speechRecordings.user_id → users, dueReviews.user_id → users, dueReviews.run_id → setRuns, dueReviews.review_run_id → reviewRuns, reviewRuns.user_id → users.
     progressCommits {
         string id PK
         string project_id "project_id"
@@ -878,6 +878,10 @@ erDiagram
         number seconds
         string updated_at
     }
+    probeNotes {
+        string id PK
+        string text
+    }
     learningProjects ||..o{ progressCommits : "project_id"
     learningSessions ||..o{ progressCommits : "session_id"
     learningProjects ||..o{ methodSwitches : "project_id"
@@ -903,6 +907,7 @@ erDiagram
 | `speech_recordings` | `speechRecordings` |
 | `due_reviews` | `dueReviews` |
 | `review_runs` | `reviewRuns` |
+| - | `probeNotes` |
 
 ## Contenu {#area-content}
 

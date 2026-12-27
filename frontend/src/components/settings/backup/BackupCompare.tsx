@@ -1,3 +1,4 @@
+// One more comment line at the top (probe for #4311).
 /**
  * Backup compare view (v1.12.0 / Phase 25B).
  *

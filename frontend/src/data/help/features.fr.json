@@ -68,6 +68,13 @@
       "short": "Un instantané complet de votre état d'apprentissage que vous pouvez enregistrer et restaurer ailleurs.",
       "docs_slug": "features/backup",
       "long": "## Qu'est-ce qu'une sauvegarde ?\n\nUne sauvegarde est un instantané complet : toutes les\ntables de données (projets, sessions, progression des\nleçons, erreurs, gamification, missions ...), vos jeux de\ncontenu téléchargés et vos préférences locales, regroupés\ndans un seul fichier ``.alb`` (une archive ZIP). Les\nanciennes sauvegardes en un seul fichier JSON s'importent\ntoujours.\n\n## Inter-identité\n\nVous pouvez importer une sauvegarde dans une nouvelle\ninstallation ou sous un profil différent ; la restauration\nréétablit proprement les références internes. À l'import,\nvous voyez un résumé table par table.\n"
+    },
+    {
+      "key": "feature_probe",
+      "title": "Probe 4311",
+      "short": "Probe 4311.",
+      "docs_slug": "features/backup",
+      "long": "## Probe\n\nProbe 4311.\n"
     }
   ]
 }

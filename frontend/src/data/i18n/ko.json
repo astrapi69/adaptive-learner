@@ -1682,6 +1682,10 @@
       "review_master": {
         "name": "복습 마스터",
         "description": "분산 반복을 통해 요소 50개를 숙달하세요."
+      },
+      "first_mastery": {
+        "name": "첫 번째 요소",
+        "description": "요소 하나를 숙달하세요."
       }
     },
     "card_streak": "연속 기록",

@@ -1570,6 +1570,9 @@ gamification:
     review_master:
       name: Μάστερ Επανάληψης
       description: Κατάκτησε 50 στοιχεία μέσω χρονικά κατανεμημένης επανάληψης.
+    first_mastery:
+      name: Πρώτο στοιχείο
+      description: Κατάκτησε ένα στοιχείο.
   card_streak: Σερί
   current_streak: Τρέχον σερί
   longest_streak: Μεγαλύτερο σερί

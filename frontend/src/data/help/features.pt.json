@@ -68,6 +68,13 @@
       "short": "Um instantâneo completo do seu estado de aprendizagem que pode guardar e restaurar noutro lugar.",
       "docs_slug": "features/backup",
       "long": "## O que é uma cópia de segurança?\n\nUma cópia de segurança é um instantâneo completo: todas as\ntabelas de dados (projetos, sessões, progresso das lições,\nerros, gamificação, missões ...), os seus conjuntos de\nconteúdo transferidos e as suas preferências locais,\nreunidos num único ficheiro ``.alb`` (um arquivo ZIP). As\ncópias antigas num único JSON continuam a poder ser\nimportadas.\n\n## Entre identidades\n\nPode importar uma cópia de segurança numa instalação nova\nou noutro perfil; o restauro volta a resolver as\nreferências internas de forma limpa. Na importação vê um\nresumo por tabela.\n"
+    },
+    {
+      "key": "feature_probe",
+      "title": "Probe 4311",
+      "short": "Probe 4311.",
+      "docs_slug": "features/backup",
+      "long": "## Probe\n\nProbe 4311.\n"
     }
   ]
 }

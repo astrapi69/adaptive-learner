@@ -1682,6 +1682,10 @@
       "review_master": {
         "name": "Maître de la Révision",
         "description": "Maîtrise 50 éléments grâce à la répétition espacée."
+      },
+      "first_mastery": {
+        "name": "Premier élément",
+        "description": "Maîtrise un élément."
       }
     },
     "card_streak": "Série",

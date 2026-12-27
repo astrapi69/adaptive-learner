@@ -376,3 +376,11 @@ entries:
       σε διαφορετικό προφίλ· η επαναφορά επιλύει ξανά τις
       εσωτερικές αναφορές καθαρά. Κατά την εισαγωγή βλέπεις μια
       σύνοψη ανά πίνακα.
+  - key: feature_probe
+    title: Probe 4311
+    short: "Probe 4311."
+    docs_slug: features/backup
+    long: |
+      ## Probe
+
+      Probe 4311.

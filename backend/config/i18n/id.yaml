@@ -1570,6 +1570,9 @@ gamification:
     review_master:
       name: Master Ulasan
       description: Kuasai 50 elemen melalui pengulangan berjarak.
+    first_mastery:
+      name: Elemen pertama
+      description: Kuasai satu elemen.
   card_streak: Rentetan
   current_streak: Rentetan saat ini
   longest_streak: Rentetan terpanjang

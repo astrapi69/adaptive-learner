@@ -68,6 +68,13 @@
       "short": "Öğrenme durumunuzun, kaydedip başka bir yerde geri yükleyebileceğiniz eksiksiz bir anlık görüntüsü.",
       "docs_slug": "features/backup",
       "long": "## Yedekleme nedir?\n\nBir yedek, eksiksiz bir anlık görüntüdür: tüm veri\ntabloları (projeler, oturumlar, ders ilerlemesi, hatalar,\noyunlaştırma, görevler ...), indirdiğiniz içerik setleri\nve yerel tercihleriniz tek bir ``.alb`` dosyasında (bir\nZIP arşivi) toplanır. Eski tek JSON dosyalı yedekler hâlâ\niçe aktarılabilir.\n\n## Kimlikler arası\n\nBir yedeği yeni bir kuruluma veya farklı bir profil altına\niçe aktarabilirsiniz; geri yükleme, dahili referansları\ntemiz biçimde yeniden çözer. İçe aktarımda tablo bazında\nbir özet görürsünüz.\n"
+    },
+    {
+      "key": "feature_probe",
+      "title": "Probe 4311",
+      "short": "Probe 4311.",
+      "docs_slug": "features/backup",
+      "long": "## Probe\n\nProbe 4311.\n"
     }
   ]
 }

@@ -6,7 +6,7 @@
 
 Uygulama verilerini iki veritabanından birinde tutar: sunucu veritabanında (SQLite üzerinde SQLAlchemy) ya da tarayıcı modunda tarayıcı veritabanında (IndexedDB üzerinde Dexie). Bir sayfanın hangisiyle konuşacağına [depolama katmanı](storage-layer.md) karar verir. Aşağıdaki her bölüm ikisini de gösterir.
 
-Sunucu veritabanı: 35 tablo, 47 yabancı anahtar. Tarayıcı veritabanı: 40 store, Dexie şema sürümü 36.
+Sunucu veritabanı: 35 tablo, 47 yabancı anahtar. Tarayıcı veritabanı: 41 store, Dexie şema sürümü 37.
 
 ## Diyagramları okuma
 
@@ -86,7 +86,7 @@ flowchart TB
 | [Hesap ve ayarlar](#area-account) | 3 | 5 |
 | [Öğrenme projeleri](#area-projects) | 6 | 6 |
 | [Oturumlar](#area-sessions) | 5 | 5 |
-| [İlerleme](#area-progress) | 8 | 8 |
+| [İlerleme](#area-progress) | 8 | 9 |
 | [İçerik](#area-content) | 3 | 5 |
 | [Oyunlaştırma](#area-gamification) | 6 | 6 |
 | [İçe aktarma](#area-import) | 2 | 2 |
@@ -746,7 +746,7 @@ config:
 ---
 erDiagram
     accTitle: Veri modeli, İlerleme: tarayıcı veritabanı
-    accDescr: İlerleme bölümünün store'ları: progressCommits, methodSwitches, lessonProgress, elementErrors, setRuns, speechRecordings, dueReviews, reviewRuns. İlişkiler: progressCommits.project_id → learningProjects, progressCommits.session_id → learningSessions, methodSwitches.project_id → learningProjects, methodSwitches.session_id → learningSessions, lessonProgress.user_id → users, elementErrors.user_id → users, elementErrors.run_id → setRuns, setRuns.user_id → users, speechRecordings.user_id → users, dueReviews.user_id → users, dueReviews.run_id → setRuns, dueReviews.review_run_id → reviewRuns, reviewRuns.user_id → users.
+    accDescr: İlerleme bölümünün store'ları: progressCommits, methodSwitches, lessonProgress, elementErrors, setRuns, speechRecordings, dueReviews, reviewRuns, probeNotes. İlişkiler: progressCommits.project_id → learningProjects, progressCommits.session_id → learningSessions, methodSwitches.project_id → learningProjects, methodSwitches.session_id → learningSessions, lessonProgress.user_id → users, elementErrors.user_id → users, elementErrors.run_id → setRuns, setRuns.user_id → users, speechRecordings.user_id → users, dueReviews.user_id → users, dueReviews.run_id → setRuns, dueReviews.review_run_id → reviewRuns, reviewRuns.user_id → users.
     progressCommits {
         string id PK
         string project_id "project_id"
@@ -880,6 +880,10 @@ erDiagram
         number seconds
         string updated_at
     }
+    probeNotes {
+        string id PK
+        string text
+    }
     learningProjects ||..o{ progressCommits : "project_id"
     learningSessions ||..o{ progressCommits : "session_id"
     learningProjects ||..o{ methodSwitches : "project_id"
@@ -905,6 +909,7 @@ erDiagram
 | `speech_recordings` | `speechRecordings` |
 | `due_reviews` | `dueReviews` |
 | `review_runs` | `reviewRuns` |
+| - | `probeNotes` |
 
 ## İçerik {#area-content}
 

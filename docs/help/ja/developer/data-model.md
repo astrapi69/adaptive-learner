@@ -6,7 +6,7 @@
 
 アプリはデータを2つのデータベースのどちらかに保存します。サーバーデータベース（SQLite上のSQLAlchemy）か、ブラウザモードではブラウザデータベース（IndexedDB上のDexie）です。ページがどちらと通信するかは[ストレージレイヤー](storage-layer.md)が決めます。以下の各領域は両方を示します。
 
-サーバーデータベース: 35テーブル、外部キー47個。ブラウザデータベース: 40ストア、Dexieスキーマバージョン36。
+サーバーデータベース: 35テーブル、外部キー47個。ブラウザデータベース: 41ストア、Dexieスキーマバージョン37。
 
 ## 図の読み方
 
@@ -86,7 +86,7 @@ flowchart TB
 | [アカウントと設定](#area-account) | 3 | 5 |
 | [学習プロジェクト](#area-projects) | 6 | 6 |
 | [セッション](#area-sessions) | 5 | 5 |
-| [進捗](#area-progress) | 8 | 8 |
+| [進捗](#area-progress) | 8 | 9 |
 | [コンテンツ](#area-content) | 3 | 5 |
 | [ゲーミフィケーション](#area-gamification) | 6 | 6 |
 | [インポート](#area-import) | 2 | 2 |
@@ -746,7 +746,7 @@ config:
 ---
 erDiagram
     accTitle: データモデル、進捗: ブラウザデータベース
-    accDescr: 領域「進捗」のストア: progressCommits, methodSwitches, lessonProgress, elementErrors, setRuns, speechRecordings, dueReviews, reviewRuns。 関係: progressCommits.project_id → learningProjects, progressCommits.session_id → learningSessions, methodSwitches.project_id → learningProjects, methodSwitches.session_id → learningSessions, lessonProgress.user_id → users, elementErrors.user_id → users, elementErrors.run_id → setRuns, setRuns.user_id → users, speechRecordings.user_id → users, dueReviews.user_id → users, dueReviews.run_id → setRuns, dueReviews.review_run_id → reviewRuns, reviewRuns.user_id → users。
+    accDescr: 領域「進捗」のストア: progressCommits, methodSwitches, lessonProgress, elementErrors, setRuns, speechRecordings, dueReviews, reviewRuns, probeNotes。 関係: progressCommits.project_id → learningProjects, progressCommits.session_id → learningSessions, methodSwitches.project_id → learningProjects, methodSwitches.session_id → learningSessions, lessonProgress.user_id → users, elementErrors.user_id → users, elementErrors.run_id → setRuns, setRuns.user_id → users, speechRecordings.user_id → users, dueReviews.user_id → users, dueReviews.run_id → setRuns, dueReviews.review_run_id → reviewRuns, reviewRuns.user_id → users。
     progressCommits {
         string id PK
         string project_id "project_id"
@@ -880,6 +880,10 @@ erDiagram
         number seconds
         string updated_at
     }
+    probeNotes {
+        string id PK
+        string text
+    }
     learningProjects ||..o{ progressCommits : "project_id"
     learningSessions ||..o{ progressCommits : "session_id"
     learningProjects ||..o{ methodSwitches : "project_id"
@@ -905,6 +909,7 @@ erDiagram
 | `speech_recordings` | `speechRecordings` |
 | `due_reviews` | `dueReviews` |
 | `review_runs` | `reviewRuns` |
+| - | `probeNotes` |
 
 ## コンテンツ {#area-content}
 

@@ -4,7 +4,7 @@
 
 Η εφαρμογή κρατά τα δεδομένα της σε μία από δύο βάσεις δεδομένων: στη βάση του διακομιστή (SQLAlchemy σε SQLite) ή, σε λειτουργία προγράμματος περιήγησης, στη βάση του προγράμματος περιήγησης (Dexie σε IndexedDB). Το [επίπεδο αποθήκευσης](storage-layer.md) αποφασίζει με ποια επικοινωνεί μια σελίδα. Κάθε περιοχή παρακάτω δείχνει και τις δύο.
 
-Βάση του διακομιστή: 35 πίνακες, 47 ξένα κλειδιά. Βάση του προγράμματος περιήγησης: 40 stores, έκδοση σχήματος Dexie 36.
+Βάση του διακομιστή: 35 πίνακες, 47 ξένα κλειδιά. Βάση του προγράμματος περιήγησης: 41 stores, έκδοση σχήματος Dexie 37.
 
 ## Πώς διαβάζονται τα διαγράμματα
 
@@ -84,7 +84,7 @@ flowchart TB
 | [Λογαριασμός και ρυθμίσεις](#area-account) | 3 | 5 |
 | [Έργα μάθησης](#area-projects) | 6 | 6 |
 | [Συνεδρίες](#area-sessions) | 5 | 5 |
-| [Πρόοδος](#area-progress) | 8 | 8 |
+| [Πρόοδος](#area-progress) | 8 | 9 |
 | [Περιεχόμενο](#area-content) | 3 | 5 |
 | [Παιχνιδοποίηση](#area-gamification) | 6 | 6 |
 | [Εισαγωγή](#area-import) | 2 | 2 |
@@ -744,7 +744,7 @@ config:
 ---
 erDiagram
     accTitle: Μοντέλο δεδομένων, Πρόοδος: βάση του προγράμματος περιήγησης
-    accDescr: Stores της περιοχής Πρόοδος: progressCommits, methodSwitches, lessonProgress, elementErrors, setRuns, speechRecordings, dueReviews, reviewRuns. Σχέσεις: progressCommits.project_id → learningProjects, progressCommits.session_id → learningSessions, methodSwitches.project_id → learningProjects, methodSwitches.session_id → learningSessions, lessonProgress.user_id → users, elementErrors.user_id → users, elementErrors.run_id → setRuns, setRuns.user_id → users, speechRecordings.user_id → users, dueReviews.user_id → users, dueReviews.run_id → setRuns, dueReviews.review_run_id → reviewRuns, reviewRuns.user_id → users.
+    accDescr: Stores της περιοχής Πρόοδος: progressCommits, methodSwitches, lessonProgress, elementErrors, setRuns, speechRecordings, dueReviews, reviewRuns, probeNotes. Σχέσεις: progressCommits.project_id → learningProjects, progressCommits.session_id → learningSessions, methodSwitches.project_id → learningProjects, methodSwitches.session_id → learningSessions, lessonProgress.user_id → users, elementErrors.user_id → users, elementErrors.run_id → setRuns, setRuns.user_id → users, speechRecordings.user_id → users, dueReviews.user_id → users, dueReviews.run_id → setRuns, dueReviews.review_run_id → reviewRuns, reviewRuns.user_id → users.
     progressCommits {
         string id PK
         string project_id "project_id"
@@ -878,6 +878,10 @@ erDiagram
         number seconds
         string updated_at
     }
+    probeNotes {
+        string id PK
+        string text
+    }
     learningProjects ||..o{ progressCommits : "project_id"
     learningSessions ||..o{ progressCommits : "session_id"
     learningProjects ||..o{ methodSwitches : "project_id"
@@ -903,6 +907,7 @@ erDiagram
 | `speech_recordings` | `speechRecordings` |
 | `due_reviews` | `dueReviews` |
 | `review_runs` | `reviewRuns` |
+| - | `probeNotes` |
 
 ## Περιεχόμενο {#area-content}
 

@@ -701,6 +701,11 @@ export interface DueReviewRow {
 }
 
 /** The time of one review run (#4255); ``seconds`` grows per answer. */
+export interface ProbeNoteRow {
+  id: string;
+  text: string;
+}
+
 export interface ReviewRunRow {
   id: string;
   user_id: string;

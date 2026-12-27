@@ -25,6 +25,7 @@ const EXCLUDED_FROM_BACKUP_TABLES: Record<string, string> = {
   contentSets:
     "content cache; carried by the backup's content_sets segment " +
     "(backup-export.ts, restored by backup-content-sets.ts), not as table rows",
+  probeNotes: "probe store, holds no user data",
   contentSetFiles:
     "content cache files; same content_sets segment as contentSets",
   userData:

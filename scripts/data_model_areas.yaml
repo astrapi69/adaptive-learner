@@ -135,6 +135,7 @@ areas:
       speechRecordings: speech_recordings
       dueReviews: due_reviews
       reviewRuns: review_runs
+      probeNotes: null
 
   - key: content
     title:

@@ -82,6 +82,7 @@ export const KEY_TO_SHAPE: Record<string, BadgeShape> = {
   streak_100_days: "flame",
   // SRS review mastery -> target.
   review_master: "target",
+  first_mastery: "target",
   // Languages -> globe.
   two_languages: "globe",
   // Providers -> sparkles.

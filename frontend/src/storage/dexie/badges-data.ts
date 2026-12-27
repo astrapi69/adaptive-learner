@@ -249,4 +249,11 @@ export const BUNDLED_BADGES: ReadonlyArray<{
       gold: { threshold: 500, xp_bonus: 300 },
     },
   },
+  {
+    key: "first_mastery",
+    name_key: "gamification.badges.first_mastery.name",
+    description_key: "gamification.badges.first_mastery.description",
+    icon: "repeat",
+    category: "getting_started",
+  },
 ];

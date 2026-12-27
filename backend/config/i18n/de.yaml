@@ -1570,6 +1570,9 @@ gamification:
     review_master:
       name: Wiederholungsmeister
       description: Beherrsche 50 Elemente durch verteilte Wiederholung.
+    first_mastery:
+      name: Erstes Element gemeistert
+      description: Beherrsche ein Element.
   card_streak: Serie
   current_streak: Aktuelle Serie
   longest_streak: Längste Serie

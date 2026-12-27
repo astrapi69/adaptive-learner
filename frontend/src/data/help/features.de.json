@@ -68,6 +68,13 @@
       "short": "Ein vollständiger Snapshot deines Lernzustands, den du speichern und woanders wiederherstellen kannst.",
       "docs_slug": "features/backup",
       "long": "## Was ist ein Backup?\n\nEin Backup ist ein vollständiger Snapshot: jede\nDatentabelle (Projekte, Sitzungen, Lektionsfortschritt,\nFehler, Gamification, Missionen ...), deine\nheruntergeladenen Content-Sets und deine lokalen\nEinstellungen - gebündelt in eine ``.alb``-Datei (ein\nZIP-Archiv). Ältere Backups im JSON-Format lassen sich\nweiterhin importieren.\n\n## Cross-Identity\n\nDu kannst ein Backup in eine frische Installation oder\nunter einem anderen Profil einspielen; die\nWiederherstellung löst interne Verweise sauber neu auf.\nBeim Import siehst du eine Zusammenfassung pro Tabelle.\n"
+    },
+    {
+      "key": "feature_probe",
+      "title": "Probe 4311",
+      "short": "Probe 4311.",
+      "docs_slug": "features/backup",
+      "long": "## Probe\n\nProbe 4311.\n"
     }
   ]
 }

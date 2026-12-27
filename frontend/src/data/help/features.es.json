@@ -68,6 +68,13 @@
       "short": "Una instantánea completa de tu estado de aprendizaje que puedes guardar y restaurar en otro lugar.",
       "docs_slug": "features/backup",
       "long": "## ¿Qué es una copia de seguridad?\n\nUna copia de seguridad es una instantánea completa: todas\nlas tablas de datos (proyectos, sesiones, progreso de\nlecciones, errores, gamificación, misiones ...), tus\nconjuntos de contenido descargados y tus preferencias\nlocales, reunidos en un único archivo ``.alb`` (un archivo\nZIP). Las copias antiguas en un solo JSON se siguen\npudiendo importar.\n\n## Entre identidades\n\nPuedes importar una copia de seguridad en una instalación\nnueva o bajo un perfil diferente; la restauración vuelve a\nresolver las referencias internas de forma limpia. Al\nimportar ves un resumen por tabla.\n"
+    },
+    {
+      "key": "feature_probe",
+      "title": "Probe 4311",
+      "short": "Probe 4311.",
+      "docs_slug": "features/backup",
+      "long": "## Probe\n\nProbe 4311.\n"
     }
   ]
 }

@@ -375,3 +375,11 @@ entries:
       unter einem anderen Profil einspielen; die
       Wiederherstellung löst interne Verweise sauber neu auf.
       Beim Import siehst du eine Zusammenfassung pro Tabelle.
+  - key: feature_probe
+    title: Probe 4311
+    short: "Probe 4311."
+    docs_slug: features/backup
+    long: |
+      ## Probe
+
+      Probe 4311.

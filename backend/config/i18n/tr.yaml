@@ -1570,6 +1570,9 @@ gamification:
     review_master:
       name: Tekrar Ustası
       description: Aralıklı tekrarla 50 öğeyi öğren.
+    first_mastery:
+      name: İlk öğe
+      description: Bir öğede ustalaş.
   card_streak: Seri
   current_streak: Mevcut seri
   longest_streak: En uzun seri

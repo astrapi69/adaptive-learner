@@ -320,6 +320,7 @@ _EVALUATORS: dict[str, Callable[[Any, str], bool]] = {
     "lessons_10": lambda db, uid: _completed_lesson_count(db, uid) >= 10,
     "three_star_streak": lambda db, uid: _last_n_lessons_all_three_star(db, uid, n=3),
     "review_master": lambda db, uid: _mastered_elements_count(db, uid) >= 50,
+    "first_mastery": lambda db, uid: _mastered_elements_count(db, uid) >= 1,
 }
 
 

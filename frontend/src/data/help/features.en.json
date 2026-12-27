@@ -68,6 +68,13 @@
       "short": "A complete snapshot of your learning state that you can save and restore elsewhere.",
       "docs_slug": "features/backup",
       "long": "## What is a backup?\n\nA backup is a complete snapshot: every data table\n(projects, sessions, lesson progress, errors,\ngamification, missions ...), your downloaded content\nsets and your local preferences - bundled into one\n``.alb`` file (a ZIP archive). Older single-JSON backups\nstill import.\n\n## Cross-identity\n\nYou can import a backup into a fresh installation or under\na different profile; the restore re-resolves internal\nreferences cleanly. On import you see a per-table summary.\n"
+    },
+    {
+      "key": "feature_probe",
+      "title": "Probe 4311",
+      "short": "Probe 4311.",
+      "docs_slug": "features/backup",
+      "long": "## Probe\n\nProbe 4311.\n"
     }
   ]
 }

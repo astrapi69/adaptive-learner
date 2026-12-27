@@ -1682,6 +1682,10 @@
       "review_master": {
         "name": "Maestro del Repaso",
         "description": "Domina 50 elementos mediante repetición espaciada."
+      },
+      "first_mastery": {
+        "name": "Primer elemento",
+        "description": "Domina un elemento."
       }
     },
     "card_streak": "Racha",

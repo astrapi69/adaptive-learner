@@ -1570,6 +1570,9 @@ gamification:
     review_master:
       name: Maestro del Repaso
       description: Domina 50 elementos mediante repetición espaciada.
+    first_mastery:
+      name: Primer elemento
+      description: Domina un elemento.
   card_streak: Racha
   current_streak: Racha actual
   longest_streak: Racha más larga

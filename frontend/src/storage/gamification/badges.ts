@@ -288,6 +288,7 @@ const EVALUATORS: Record<string, Evaluator> = {
   lessons_10: async (uid) => (await completedLessonCount(uid)) >= 10,
   three_star_streak: async (uid) => await lastNLessonsAllThreeStar(uid, 3),
   review_master: async (uid) => (await masteredElementsCount(uid)) >= 50,
+  first_mastery: async (uid) => (await masteredElementsCount(uid)) >= 1,
 };
 
 // --- Tier evaluation (Phase 57 / v1.40.0) ---------------------------------

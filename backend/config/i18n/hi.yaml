@@ -1571,6 +1571,9 @@ gamification:
     review_master:
       name: समीक्षा मास्टर
       description: स्पेस्ड रिपीटिशन के माध्यम से 50 तत्वों में महारत हासिल करें।
+    first_mastery:
+      name: पहला तत्व
+      description: एक तत्व में महारत हासिल करें।
   card_streak: श्रृंखला
   current_streak: वर्तमान स्ट्रीक
   longest_streak: सबसे लंबी स्ट्रीक

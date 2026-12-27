@@ -1682,6 +1682,10 @@
       "review_master": {
         "name": "Mestre da Revisão",
         "description": "Domina 50 elementos através de repetição espaçada."
+      },
+      "first_mastery": {
+        "name": "Primeiro elemento",
+        "description": "Domine um elemento."
       }
     },
     "card_streak": "Sequência",

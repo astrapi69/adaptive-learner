@@ -364,3 +364,11 @@ entries:
       içe aktarabilirsiniz; geri yükleme, dahili referansları
       temiz biçimde yeniden çözer. İçe aktarımda tablo bazında
       bir özet görürsünüz.
+  - key: feature_probe
+    title: Probe 4311
+    short: "Probe 4311."
+    docs_slug: features/backup
+    long: |
+      ## Probe
+
+      Probe 4311.
