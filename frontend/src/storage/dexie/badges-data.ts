@@ -111,13 +111,6 @@ export const BUNDLED_BADGES: ReadonlyArray<{
     category: "method_explorer",
   },
   {
-    key: "dialogic_10",
-    name_key: "gamification.badges.dialogic_10.name",
-    description_key: "gamification.badges.dialogic_10.description",
-    icon: "brain",
-    category: "method_explorer",
-  },
-  {
     key: "contextual_10",
     name_key: "gamification.badges.contextual_10.name",
     description_key: "gamification.badges.contextual_10.description",

@@ -123,3 +123,11 @@ export default function StrangBadge({ t, info }: Props) {
     </article>
   );
 }
+
+export function ProbeList() {
+  return (
+    <ul>
+      <li>probe</li>
+    </ul>
+  );
+}

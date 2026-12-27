@@ -61,13 +61,6 @@
       "short": "Todo lo que puedes cambiar sin código ni YAML: idioma, IA, aprendizaje, datos, apariencia.",
       "docs_slug": "user-guide/settings",
       "long": "## ¿Qué puedo configurar?\n\nLos ajustes agrupan el idioma, el proveedor de IA y las claves,\nel modo de almacenamiento, las opciones de aprendizaje (p. ej.,\natajo de Enter, dirección de ejercicio preferida), los datos\n(copia de seguridad, repositorios de contenido), la apariencia\n(12 temas) y la gamificación.\n\n## Tus datos en tus manos\n\nEn «Datos» creas e importas copias de seguridad y conectas tus\npropios repositorios de contenido. Nada de ello sale de tu\ndispositivo sin que lo pidas.\n"
-    },
-    {
-      "key": "feature_backup",
-      "title": "Copia de seguridad y restauración",
-      "short": "Una instantánea completa de tu estado de aprendizaje que puedes guardar y restaurar en otro lugar.",
-      "docs_slug": "features/backup",
-      "long": "## ¿Qué es una copia de seguridad?\n\nUna copia de seguridad es una instantánea completa: todas\nlas tablas de datos (proyectos, sesiones, progreso de\nlecciones, errores, gamificación, misiones ...), tus\nconjuntos de contenido descargados y tus preferencias\nlocales, reunidos en un único archivo ``.alb`` (un archivo\nZIP). Las copias antiguas en un solo JSON se siguen\npudiendo importar.\n\n## Entre identidades\n\nPuedes importar una copia de seguridad en una instalación\nnueva o bajo un perfil diferente; la restauración vuelve a\nresolver las referencias internas de forma limpia. Al\nimportar ves un resumen por tabla.\n"
     }
   ]
 }

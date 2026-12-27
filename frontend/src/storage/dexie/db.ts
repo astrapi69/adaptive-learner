@@ -712,6 +712,9 @@ export class AdaptiveLearnerDB extends Dexie {
       dueReviews: "id, user_id, [user_id+answered_at]",
       reviewRuns: "id, user_id",
     });
+
+    // Probe for #4311: declared, the constant stays behind.
+    this.version(37).stores({});
   }
 }
 

@@ -4,7 +4,7 @@
 
 L'application conserve ses données dans l'une de deux bases : la base du serveur (SQLAlchemy sur SQLite) ou, en mode navigateur, la base du navigateur (Dexie sur IndexedDB). La [couche de stockage](storage-layer.md) décide à laquelle une page s'adresse. Chaque domaine ci-dessous montre les deux.
 
-Base du serveur : 35 tables, 47 clés étrangères. Base du navigateur : 40 magasins, version 36 du schéma Dexie.
+Base du serveur : 35 tables, 47 clés étrangères. Base du navigateur : 40 magasins, version 37 du schéma Dexie.
 
 ## Lire les diagrammes
 

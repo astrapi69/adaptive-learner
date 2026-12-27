@@ -4,7 +4,7 @@
 
 The app keeps its data in one of two databases: the server database (SQLAlchemy on SQLite) or, in browser mode, the browser database (Dexie on IndexedDB). The [storage layer](storage-layer.md) decides which one a page talks to. Every area below shows both.
 
-Server database: 35 tables, 47 foreign keys. Browser database: 40 stores, Dexie schema version 36.
+Server database: 35 tables, 47 foreign keys. Browser database: 40 stores, Dexie schema version 37.
 
 ## Reading the diagrams
 

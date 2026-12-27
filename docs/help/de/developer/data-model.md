@@ -4,7 +4,7 @@
 
 Die App hält ihre Daten in einer von zwei Datenbanken: der Server-Datenbank (SQLAlchemy auf SQLite) oder, im Browser-Modus, der Browser-Datenbank (Dexie auf IndexedDB). Der [Storage-Layer](storage-layer.md) entscheidet, mit welcher eine Seite spricht. Jeder Bereich unten zeigt beide.
 
-Server-Datenbank: 35 Tabellen, 47 Fremdschlüssel. Browser-Datenbank: 40 Stores, Dexie-Schemaversion 36.
+Server-Datenbank: 35 Tabellen, 47 Fremdschlüssel. Browser-Datenbank: 40 Stores, Dexie-Schemaversion 37.
 
 ## Die Diagramme lesen
 

@@ -179,7 +179,6 @@
   ["test_version_display_sync.py", ["frontend/package.json", "launcher/pyproject.toml", "launcher/adaptive-learner-launcher.spec", "launcher/launcher.json"]],
   ["test_version_display_sync.py", ["launcher/adaptive_learner_launcher/__init__.py"]],
   ["test_version_display_sync.py", ["scripts/sync_versions.py"]],
-  ["test_version_display_sync.py", ["scripts/verify_docs.py"]],
   ["test_version_display_sync.py", ["scripts/version_display_sites.py"]],
   ["test_visual_specs_never_skip_a_baselined_surface.py", ["e2e/visual/*.spec.ts"]]
 ]

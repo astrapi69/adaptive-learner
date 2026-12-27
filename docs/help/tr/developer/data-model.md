@@ -6,7 +6,7 @@
 
 Uygulama verilerini iki veritabanından birinde tutar: sunucu veritabanında (SQLite üzerinde SQLAlchemy) ya da tarayıcı modunda tarayıcı veritabanında (IndexedDB üzerinde Dexie). Bir sayfanın hangisiyle konuşacağına [depolama katmanı](storage-layer.md) karar verir. Aşağıdaki her bölüm ikisini de gösterir.
 
-Sunucu veritabanı: 35 tablo, 47 yabancı anahtar. Tarayıcı veritabanı: 40 store, Dexie şema sürümü 36.
+Sunucu veritabanı: 35 tablo, 47 yabancı anahtar. Tarayıcı veritabanı: 40 store, Dexie şema sürümü 37.
 
 ## Diyagramları okuma
 

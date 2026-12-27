@@ -6,7 +6,7 @@
 
 O app guarda seus dados em um de dois bancos de dados: o banco do servidor (SQLAlchemy sobre SQLite) ou, no modo navegador, o banco do navegador (Dexie sobre IndexedDB). A [camada de armazenamento](storage-layer.md) decide com qual deles uma página fala. Cada área abaixo mostra os dois.
 
-Banco do servidor: 35 tabelas, 47 chaves estrangeiras. Banco do navegador: 40 stores, versão 36 do esquema Dexie.
+Banco do servidor: 35 tabelas, 47 chaves estrangeiras. Banco do navegador: 40 stores, versão 37 do esquema Dexie.
 
 ## Como ler os diagramas
 

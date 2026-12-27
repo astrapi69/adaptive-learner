@@ -4,7 +4,7 @@
 
 La app guarda sus datos en una de dos bases de datos: la del servidor (SQLAlchemy sobre SQLite) o, en modo navegador, la del navegador (Dexie sobre IndexedDB). La [capa de almacenamiento](storage-layer.md) decide con cuál habla una página. Cada área de abajo muestra ambas.
 
-Base de datos del servidor: 35 tablas, 47 claves foráneas. Base de datos del navegador: 40 almacenes, versión 36 del esquema Dexie.
+Base de datos del servidor: 35 tablas, 47 claves foráneas. Base de datos del navegador: 40 almacenes, versión 37 del esquema Dexie.
 
 ## Cómo leer los diagramas
 

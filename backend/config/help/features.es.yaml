@@ -347,25 +347,3 @@ entries:
       En «Datos» creas e importas copias de seguridad y conectas tus
       propios repositorios de contenido. Nada de ello sale de tu
       dispositivo sin que lo pidas.
-
-  - key: feature_backup
-    title: Copia de seguridad y restauración
-    short: "Una instantánea completa de tu estado de aprendizaje que puedes guardar y restaurar en otro lugar."
-    docs_slug: features/backup
-    long: |
-      ## ¿Qué es una copia de seguridad?
-
-      Una copia de seguridad es una instantánea completa: todas
-      las tablas de datos (proyectos, sesiones, progreso de
-      lecciones, errores, gamificación, misiones ...), tus
-      conjuntos de contenido descargados y tus preferencias
-      locales, reunidos en un único archivo ``.alb`` (un archivo
-      ZIP). Las copias antiguas en un solo JSON se siguen
-      pudiendo importar.
-
-      ## Entre identidades
-
-      Puedes importar una copia de seguridad en una instalación
-      nueva o bajo un perfil diferente; la restauración vuelve a
-      resolver las referencias internas de forma limpia. Al
-      importar ves un resumen por tabla.
