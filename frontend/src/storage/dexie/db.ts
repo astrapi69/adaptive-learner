@@ -71,6 +71,12 @@ export type * from "./db-rows";
 
 // ---- Dexie database ---------------------------------------------------
 
+/** Current schema version. Bump on every breaking schema change and add
+ * a matching ``this.version(N).stores(...)`` chain in the constructor.
+ * Tests assert against this constant instead of a literal, so a schema
+ * bump moves exactly one place. */
+export const LATEST_DB_VERSION = 36;
+
 export class AdaptiveLearnerDB extends Dexie {
   users!: EntityTable<UserRow, "id">;
   userSettings!: EntityTable<UserSettingsRow, "id">;
