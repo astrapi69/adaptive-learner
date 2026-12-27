@@ -19,7 +19,10 @@ from pathlib import Path
 
 import pytest
 
+from tests.workflow_steps import ci_step_running
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
+CI_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "ci.yml"
 SCRIPT = REPO_ROOT / "scripts" / "append_rule_change_log.py"
 LOG = Path("docs") / "rule-change-log.md"
 
@@ -272,17 +275,7 @@ def test_merge_commit_without_a_pr_fails_closed(repo: Path) -> None:
 def test_the_ci_step_names_the_merge_method_from_the_head_branch() -> None:
     """#3763: only a back-merge lands as a merge commit. The step reads that
     from the PR's head branch, which a fork names, so via env only."""
-    import yaml
-
-    workflow = yaml.safe_load(
-        (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-    )
-    step = next(
-        step
-        for job in workflow["jobs"].values()
-        for step in job.get("steps", [])
-        if step.get("name") == "Check the rule change log is current"
-    )
+    step = ci_step_running(CI_WORKFLOW, "append_rule_change_log.py")
     assert step["env"]["PR_HEAD_REF"] == "${{ github.event.pull_request.head.ref }}"
     assert "head.ref" not in step["run"]
     assert "release/*|hotfix/*|main) MERGE_COMMIT=1" in step["run"]
@@ -338,19 +331,7 @@ def test_the_ci_step_fails_instead_of_warning() -> None:
     """#3252 fault 1: the step turned its failure into a ::warning::, so
     nothing below it was ever noticed. It now fails, and it runs on
     pull requests too, passing the PR number the event knows."""
-    import yaml
-
-    workflow = yaml.safe_load(
-        (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-    )
-    steps = [
-        step
-        for job in workflow["jobs"].values()
-        for step in job.get("steps", [])
-        if step.get("name") == "Check the rule change log is current"
-    ]
-    assert len(steps) == 1, "the rule-change-log step is missing or duplicated"
-    step = steps[0]
+    step = ci_step_running(CI_WORKFLOW, "append_rule_change_log.py")
     assert "::warning::" not in step["run"]
     script_lines = [line for line in step["run"].splitlines() if "append_rule_change_log" in line]
     assert script_lines and all("||" not in line for line in script_lines)
@@ -365,13 +346,12 @@ def test_pull_request_check_walks_the_pr_head_not_the_shallow_merge_commit() -> 
     never saw a declaring commit (#3480 and #3333 merged without a row). The
     step must fetch the PR head and walk base..head, and fail closed on an
     empty range."""
-    ci = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "ci.yml").read_text(
-        encoding="utf-8"
-    )
-    step = ci[ci.index("- name: Check the rule change log is current") :]
-    step = step[: step.index("      - name:", 10)]
+    step = ci_step_running(CI_WORKFLOW, "append_rule_change_log.py")
+    run = str(step["run"])
     pr_branch = "\n".join(
-        line for line in step[: step.index("else")].splitlines() if not line.strip().startswith("#")
+        line
+        for line in run[: run.index("else")].splitlines()
+        if not line.strip().startswith("#")
     )
     assert "github.event.pull_request.head.sha" in pr_branch
     assert "..HEAD" not in pr_branch

@@ -217,6 +217,96 @@ describe("ExerciseEditor — cloze", () => {
   });
 });
 
+describe("ExerciseEditor - how a cloze is answered (#3927)", () => {
+  const ex = (over: Partial<ContentLessonExercise> = {}) =>
+    ({
+      id: "c1",
+      type: "cloze",
+      prompt: "Fill in",
+      card_ids: [],
+      distractors: [],
+      sentence: "Je ___ un livre.",
+      blanks: [{ accept: ["lis"] }],
+      cloze_mode: "type",
+      ...over,
+    }) as ContentLessonExercise;
+  const mode = (value: string) =>
+    screen.getByTestId(`exercise-edit-cloze-mode-${value}-c1`);
+  const addWrong = (word: string) => {
+    fireEvent.change(screen.getByTestId("exercise-edit-cloze-wrong-c1-input"), {
+      target: { value: word },
+    });
+    fireEvent.click(screen.getByTestId("exercise-edit-cloze-wrong-c1-add"));
+  };
+
+  it("saves a word bank with its wrong answers", () => {
+    const onSaved = vi.fn();
+    render(<Harness exercise={ex()} onSaved={onSaved} />);
+    expect(mode("type")).toBeChecked();
+    expect(
+      screen.queryByTestId("exercise-edit-cloze-wrong-c1"),
+    ).not.toBeInTheDocument();
+    fireEvent.click(mode("tiles"));
+    addWrong("lit");
+    fireEvent.click(saveButton("c1"));
+    expect(onSaved.mock.calls[0][0]).toMatchObject({
+      cloze_mode: "tiles",
+      distractors: ["lit"],
+      blanks: [{ accept: ["lis"] }],
+    });
+  });
+
+  it("lets a word bank do without wrong answers, picking an option not", () => {
+    render(<Harness exercise={ex()} />);
+    fireEvent.click(mode("tiles"));
+    expect(saveButton("c1")).toBeEnabled();
+    fireEvent.click(mode("select"));
+    expect(saveButton("c1")).toBeDisabled();
+    addWrong("lit");
+    expect(saveButton("c1")).toBeEnabled();
+  });
+
+  it("refuses a word-bank word that is both wrong and accepted", () => {
+    render(<Harness exercise={ex({ cloze_mode: "tiles" })} />);
+    addWrong("lis");
+    expect(saveButton("c1")).toBeDisabled();
+    expect(screen.getByTestId("exercise-edit-error-c1")).toBeInTheDocument();
+  });
+
+  it("keeps the wrong answers when the author switches back and forth", () => {
+    render(
+      <Harness exercise={ex({ cloze_mode: "select", distractors: ["lit"] })} />,
+    );
+    fireEvent.click(mode("type"));
+    fireEvent.click(mode("tiles"));
+    expect(
+      screen.getByTestId("exercise-edit-cloze-wrong-c1-item-0"),
+    ).toHaveTextContent("lit");
+  });
+
+  it("treats a missing mode as typing", () => {
+    render(<Harness exercise={ex({ cloze_mode: undefined })} />);
+    expect(mode("type")).toBeChecked();
+  });
+
+  it("offers no switch for a select-all-that-apply cloze", () => {
+    render(
+      <Harness
+        exercise={ex({
+          cloze_mode: "multiselect",
+          blanks: undefined,
+          sentence: "Which?",
+          accept: ["a"],
+          distractors: ["b"],
+        })}
+      />,
+    );
+    expect(
+      screen.queryByTestId("exercise-edit-cloze-mode-c1"),
+    ).not.toBeInTheDocument();
+  });
+});
+
 describe("ExerciseEditor — word_tiles", () => {
   const ex = (): ContentLessonExercise =>
     ({

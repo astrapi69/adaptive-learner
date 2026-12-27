@@ -107,6 +107,18 @@ describe("checkExerciseDraft - where the app copy and the engine disagreed (#338
       "cloze_distractors",
     ],
     [
+      "a word bank whose wrong answer is accepted by a blank",
+      base({
+        type: "cloze",
+        prompt: "Fill in",
+        cloze_mode: "tiles",
+        sentence: "Je ___ un livre.",
+        blanks: [{ accept: ["lis"] }],
+        distractors: ["lis"],
+      }),
+      "cloze_tiles_disjoint",
+    ],
+    [
       "an accepted tile order that is not a permutation",
       base({
         type: "word_tiles",
