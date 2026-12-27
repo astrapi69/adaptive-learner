@@ -61,8 +61,7 @@ describe("Dexie v21 upgrade (badge tiers)", () => {
     // (incl. the v21 badge-tier backfill). Must NOT throw.
     const db = new AdaptiveLearnerDB(NAME);
     await db.open();
-    // verno tracks the latest declared schema version; bump
-    // this when a new this.version(N) is added to db.ts.
+    // A migration must end at the latest declared schema version.
     expect(db.verno).toBe(LATEST_DB_VERSION);
 
     const badge = (await db.table("badges").get("b1")) as Record<

@@ -155,7 +155,7 @@ describe("list reset (#3371)", () => {
       const undeclared = fileTags.filter((t) => !isDeclared(t.tag, cssClasses));
       expect(
         undeclared.length,
-        `${file}: expected ${entry.count} undeclared list(s) — ${entry.reason}; found ${undeclared.length} (first: ${undeclared[0]?.loc})`,
+        `${file}: expected ${entry.count} undeclared list(s): ${entry.reason}; found ${undeclared.length} (first: ${undeclared[0]?.loc})`,
       ).toBe(entry.count);
     }
   });
