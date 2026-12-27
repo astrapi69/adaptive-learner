@@ -32,6 +32,9 @@ body,
      (which would also kill the vertical scroll #root provides;
      see lessons-learned "viewport containers vs app container"). */
   overflow-x: hidden;
+  /* #4320 - contains hidden absolute elements; else focusing one scrolls
+     the locked document. */
+  position: relative;
 }
 
 /* Viewport lock: the viewport elements never scroll; ``#root`` is the

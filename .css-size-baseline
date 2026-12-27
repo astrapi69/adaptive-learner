@@ -388,4 +388,7 @@
 # 2026-12-26 (#3270): -39 Zeilen - der einmalige Prettier-Reformat von
 # frontend/src bricht und fasst Deklarationen neu; kein Selektor, keine
 # Regel geändert. Ratchet folgt nach unten.
-7465
+# 2026-12-27 (#4320): +3 Zeilen - #root ist der Bezugsrahmen (position:
+# relative) aller absolut gesetzten Elemente. Ohne ihn lagen versteckte
+# Elemente ausserhalb des Scrollers und verschoben beim Fokus das Dokument.
+7468
