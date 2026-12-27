@@ -136,6 +136,34 @@ describe("LessonSummaryScreen completion flow (#3792)", () => {
     });
   });
 
+  it.each(["beforeunload", "pagehide"])(
+    "%s before the completion was sent writes it at once, and only once (#4324)",
+    async (eventName) => {
+      let release: (value: never) => void = () => undefined;
+      vi.mocked(captureCelebrationSnapshot).mockImplementationOnce(
+        () => new Promise((resolve) => (release = resolve)),
+      );
+      const markCompleted = vi.fn(async () => undefined);
+      render(screenElement(markCompleted));
+      expect(markCompleted).not.toHaveBeenCalled();
+      window.dispatchEvent(new Event(eventName));
+      window.dispatchEvent(new Event(eventName));
+      expect(markCompleted).toHaveBeenCalledTimes(1);
+      release({ snapshot: true } as never);
+      await waitFor(() => {
+        expect(celebrateProgressSince).toHaveBeenCalledTimes(1);
+      });
+      expect(markCompleted).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it("leaving the page on a revisited, completed lesson writes nothing (#4324)", () => {
+    const markCompleted = vi.fn(async () => undefined);
+    render(screenElement(markCompleted, { status: "completed" }));
+    window.dispatchEvent(new Event("beforeunload"));
+    expect(markCompleted).not.toHaveBeenCalled();
+  });
+
   it("does not complete an already completed lesson again (a revisit)", async () => {
     const markCompleted = vi.fn(async () => undefined);
     render(screenElement(markCompleted, { status: "completed" }));
