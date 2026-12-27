@@ -1,10 +1,33 @@
-# What's new (v1.61 – v2.19)
+# What's new (v1.61 – v2.20)
 
 A user-oriented overview of the releases since v1.61.0. The full,
 technical notes per version are under
 [GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases).
 
 ---
+
+## v2.20.0 - Tables become lessons, knowledge that stays
+
+- **Import a table**: under My content > Import, paste cells from Excel,
+  LibreOffice or Google Sheets, or choose a CSV file. Say what each column
+  holds, and the app builds the lessons.
+- **Send a set**: "Send" on a set of your own opens the share menu of your
+  device with the set as a file.
+- **Preview while writing**: the Lesson Creator shows the exercise as the
+  learner will see it, beside the editor or, on a phone, behind a switch.
+- **Word bank**: a cloze can be answered with words from a bank instead of
+  typing. In the Lesson Creator you choose how it is answered.
+- **What stays**: the statistics page shows how many due reviews you
+  answered correctly without a hint, and how many that is per hour of
+  learning.
+- **Smaller backups**: sets you downloaded go into the backup as a
+  reference and are downloaded again when you restore it. With "Include
+  downloaded content" they go in in full. The backup format is now 1.12.0;
+  older backups can still be restored.
+- **Fixed**: a finished lesson no longer comes back as paused. Choosing an
+  option no longer moves the page away. Read-aloud no longer reads a text
+  with a voice of another language. One broken lesson no longer hides the
+  other lessons of its set.
 
 ## v2.19.0 - A daily plan, review with context
 

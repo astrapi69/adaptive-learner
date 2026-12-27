@@ -1,10 +1,35 @@
-# Novedades (v1.61 – v2.19)
+# Novedades (v1.61 – v2.20)
 
 Una visión general orientada al usuario de las versiones desde
 v1.61.0. Las notas técnicas completas por versión están en
 [GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases).
 
 ---
+
+## v2.20.0 - Las tablas se convierten en lecciones, saber que permanece
+
+- **Importar una tabla**: en Mi contenido > Importar, pega celdas de Excel,
+  LibreOffice o Google Sheets, o elige un archivo CSV. Indica qué hay en
+  cada columna y la aplicación crea las lecciones.
+- **Enviar un set**: «Enviar» en un set tuyo abre el menú de compartir de
+  tu dispositivo con el set como archivo.
+- **Vista previa al escribir**: el creador de lecciones muestra el
+  ejercicio tal como lo verá quien aprende, junto al editor o, en el
+  teléfono, con un conmutador.
+- **Banco de palabras**: un ejercicio de huecos se puede responder con
+  palabras de un banco, sin escribir. En el creador de lecciones eliges
+  cómo se responde.
+- **Lo que permanece**: la página de estadísticas muestra cuántos repasos
+  pendientes respondiste bien sin pista y cuántos son por hora de
+  aprendizaje.
+- **Copias de seguridad más pequeñas**: los sets descargados entran en la
+  copia como referencia y se descargan de nuevo al restaurarla. Con
+  «Incluir el contenido descargado» entran completos. El formato de copia es
+  ahora 1.12.0; las copias anteriores se pueden seguir restaurando.
+- **Corregido**: una lección terminada ya no reaparece como pausada. Al
+  elegir una opción la página ya no se desplaza. La lectura en voz alta ya
+  no usa una voz de otro idioma. Una lección dañada ya no oculta las demás
+  lecciones de su set.
 
 ## v2.19.0 - Un plan diario, repaso con contexto
 
