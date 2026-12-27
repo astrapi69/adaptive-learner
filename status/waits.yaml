@@ -52,12 +52,6 @@ issues:
     detail: "Follow-up of the audit #4304; the issue lists each finding with its fix. Fix a finding when its file is touched anyway."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4313
     checked: 2026-12-26
-  adaptive-learner#4324:
-    summary: "a lesson left right after its last step can be saved as paused instead of completed"
-    waits: nothing
-    detail: "Reproduced in 6 of 12 runs in the browser build; the server mode is not measured. It makes retention.spec.ts flaky."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4324
-    checked: 2026-12-27
   adaptive-learner#3875:
     summary: "ER diagrams need a zoom and pan viewer instead of horizontal scroll"
     waits: decision
