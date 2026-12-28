@@ -91,6 +91,7 @@ export function BackupAutoBackups({
       <label className="backup-auto-toggle flex items-center gap-2">
         <input
           type="checkbox"
+          className="shrink-0"
           checked={autoEnabled}
           data-testid="backup-auto-toggle"
           onChange={(event) => {

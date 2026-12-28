@@ -127,6 +127,12 @@ jobs:
         working-directory: docs
         run: poetry install --no-interaction --no-ansi
 
+      - name: PyYAML for the bare python3 (#2604)
+        # verify-docs-discipline runs scripts/verify_docs.py under the
+        # setup-python interpreter, not a poetry venv, and its
+        # privacy-statement check imports yaml. Same step as in release.yml.
+        run: python -m pip install pyyaml
+
       - name: Install frontend deps
         working-directory: frontend
         run: bun install --frozen-lockfile

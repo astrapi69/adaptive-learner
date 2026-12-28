@@ -1,10 +1,34 @@
-# Novidades (v1.61 – v2.19)
+# Novidades (v1.61 – v2.20)
 
 Uma visão geral orientada ao utilizador dos lançamentos desde a
 v1.61.0. As notas técnicas completas por versão estão em
 [GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases).
 
 ---
+
+## v2.20.0 - Tabelas tornam-se lições, saber que fica
+
+- **Importar uma tabela**: em Conteúdo > Importar, cola células do Excel,
+  do LibreOffice ou do Google Sheets, ou escolhe um ficheiro CSV. Indica o
+  que está em cada coluna, e a aplicação cria as lições.
+- **Enviar um set**: «Enviar» num set teu abre o menu de partilha do teu
+  dispositivo com o set como ficheiro.
+- **Pré-visualização ao escrever**: o criador de lições mostra o exercício
+  como quem aprende o verá, ao lado do editor ou, no telemóvel, atrás de um
+  comutador.
+- **Banco de palavras**: um exercício de lacunas pode ser respondido com
+  palavras de um banco, sem escrever. No criador de lições escolhes como se
+  responde.
+- **O que fica**: a página de estatísticas mostra quantas revisões pendentes
+  respondeste bem sem dica e quantas são por hora de estudo.
+- **Cópias de segurança mais pequenas**: os sets descarregados entram na
+  cópia como referência e são descarregados de novo ao restaurá-la. Com
+  «Incluir o conteúdo baixado» entram completos. O formato da cópia é agora
+  1.12.0; as cópias mais antigas continuam a poder ser restauradas.
+- **Corrigido**: uma lição terminada já não reaparece como pausada. Ao
+  escolher uma opção, a página já não salta. A leitura em voz alta já não usa
+  uma voz de outra língua. Uma lição danificada já não esconde as outras
+  lições do seu set.
 
 ## v2.19.0 - Um plano diário, revisão com contexto
 

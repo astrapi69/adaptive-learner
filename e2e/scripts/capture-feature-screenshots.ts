@@ -2187,8 +2187,18 @@ const FEATURES: FeatureShot[] = [
     {path: "matching-animation/matching-resolved", setup: gotoLessonMatchingResolved, pinTo: "matching-exercise"},
     // #3174: a word wider than the tile hyphenates / wraps INSIDE the tile
     // (fixture lesson; the bundled set has no long matching word).
-    {path: "cloze-word-bank/antwortform-im-assistenten", setup: gotoClozeAnswerMode},
-    {path: "cloze-word-bank/muster-drill", setup: gotoClozeWordBank, pinTo: "lesson-page"},
+    {
+        path: "cloze-word-bank/antwortform-im-assistenten",
+        setup: gotoClozeAnswerMode,
+        pinToSelector: '[data-testid^="exercise-edit-sentence-"]',
+        pinBelowHeader: true,
+    },
+    {
+        path: "cloze-word-bank/muster-drill",
+        setup: gotoClozeWordBank,
+        pinTo: "cloze-tiles",
+        pinBelow: "lesson-progress-options-row",
+    },
     {path: "matching-animation/matching-long-word", setup: gotoMatchingLongWord, pinTo: "matching-exercise"},
     {path: "matching-animation/matching-long-word-resolved", setup: gotoMatchingLongWordResolved, pinTo: "matching-exercise"},
 

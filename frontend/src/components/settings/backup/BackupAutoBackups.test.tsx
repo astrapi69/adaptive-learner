@@ -49,6 +49,18 @@ describe("BackupAutoBackups spacing", () => {
     expect(row?.className).toMatch(/\bmt-\d/);
   });
 
+  it("keeps the checkbox at its size beside the long label on a phone (#4330)", async () => {
+    render(
+      <BackupAutoBackups
+        userId="u-1"
+        onRestored={() => {}}
+        onLoadIntoCompare={() => {}}
+      />,
+    );
+    const toggle = await screen.findByTestId("backup-auto-toggle");
+    expect(toggle.classList).toContain("shrink-0");
+  });
+
   it("tells the user when deleting an automatic backup fails (#3384)", async () => {
     vi.mocked(autoBackup.listAutoBackups).mockResolvedValue([
       {

@@ -1,10 +1,36 @@
-# Was ist neu (v1.61 – v2.19)
+# Was ist neu (v1.61 – v2.20)
 
 Ein nutzerorientierter Überblick über die Releases seit v1.61.0.
 Die vollständigen, technischen Notizen pro Version stehen unter
 [GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases).
 
 ---
+
+## v2.20.0 - Aus Tabellen werden Lektionen, Wissen, das bleibt
+
+- **Tabelle importieren**: Füge unter Inhalte > Importieren Zellen aus
+  Excel, LibreOffice oder Google Sheets ein oder wähle eine CSV-Datei. Du
+  sagst, was in den Spalten steht, und die App baut daraus Lektionen.
+- **Set senden**: „Senden“ bei einem eigenen Set öffnet das Teilen-Menü
+  deines Geräts mit dem Set als Datei.
+- **Vorschau beim Schreiben**: Der Lektions-Assistent zeigt die Aufgabe so,
+  wie Lernende sie sehen, neben dem Editor oder auf dem Telefon hinter einem
+  Umschalter.
+- **Wortbank**: Ein Lückentext lässt sich mit Wörtern aus einer Wortbank
+  beantworten, ohne zu tippen. Im Lektions-Assistenten legst du fest, wie
+  geantwortet wird.
+- **Was bleibt**: Die Statistikseite zeigt, wie viele fällige
+  Wiederholungen du ohne Tipp richtig beantwortet hast und wie viele das pro
+  Lernstunde sind.
+- **Kleinere Backups**: Heruntergeladene Sets kommen als Verweis in das
+  Backup und werden beim Wiederherstellen neu heruntergeladen. Mit
+  „Heruntergeladene Inhalte einschließen“ kommen sie vollständig hinein. Das
+  Backup-Format ist jetzt 1.12.0; ältere Backups lassen sich weiterhin
+  wiederherstellen.
+- **Behoben**: Eine beendete Lektion erscheint nicht mehr als pausiert. Beim
+  Auswählen einer Option springt die Seite nicht mehr weg. Vorlesen benutzt
+  keine Stimme einer anderen Sprache mehr. Eine defekte Lektion verdeckt
+  nicht mehr die übrigen Lektionen ihres Sets.
 
 ## v2.19.0 - Ein Tagesplan, Wiederholung mit Kontext
 
