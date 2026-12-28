@@ -122,8 +122,8 @@ jede Karte und Übung:
    - **Freitext** - tippe die Antwort.
    - **Wort-Kacheln** - setze einen Satz aus Kacheln
      zusammen.
-   - **Lückentext** - fülle eine Lücke im Satz (entsteht
-     gezielt aus deinen Fehlern, siehe unten).
+   - **Lückentext** - fülle die Lücken in einem Satz (auch
+     gezielt aus deinen Fehlern erzeugt, siehe unten).
    - **Multiple Choice** - wähle eine oder (je nach Aufgabe)
      mehrere richtige Antworten.
 
@@ -141,8 +141,7 @@ Badge nichts.
 
 Eine **Lückentext**-Lücke gibt es in vier Spielarten: Antwort
 *eintippen*, eine Option aus einer Liste *auswählen*, die Lücken
-aus einer *Wortbank* füllen (Wort antippen setzt es ein, gefüllte
-Lücke antippen legt es zurück), oder - wenn
+aus einer [Wortbank](#word-bank) füllen, oder - wenn
 mehrere Antworten richtig sind - **„Alle zutreffenden
 auswählen"** (eine Mehrfachauswahl-/Checkbox-Lücke, die nur dann
 als richtig gewertet wird, wenn du genau die korrekte Menge
@@ -164,6 +163,37 @@ einem anderen Modus begonnen wurde, setzt nicht als Prüfung
 fort, und eine Prüfungsrunde nicht als Übung; die Lektion
 beginnt dann neu. Den Modus kannst du bis zur ersten Antwort
 einer Runde noch wechseln.
+
+### Lückentext mit Wortbank {#word-bank}
+
+Eine **Wortbank** ist eine Auswahl fertiger Wörter unter einem Satz mit
+Lücken. Statt die Antwort zu tippen, setzt du in jede Lücke das passende
+Wort. Oft stehen mehr Wörter da, als der Satz Lücken hat: Die übrigen
+sind falsch und bleiben liegen.
+
+| Teil | Beispiel |
+|---|---|
+| Satz | `Wir ___ am Samstag ___ Kino.` |
+| Wortbank | `geht`, `ins`, `gehen`, `in die` |
+| Richtig | Wir **gehen** am Samstag **ins** Kino. |
+
+So löst du die Übung:
+
+1. Tippe ein Wort an. Es füllt die nächste leere Lücke und wird in der
+   Wortbank blass.
+2. Passt es nicht, tippe die gefüllte Lücke an: Das Wort geht zurück in
+   die Wortbank.
+3. Sind alle Lücken gefüllt, tippe auf **Prüfen**. Richtige Lücken
+   werden grün, falsche rot.
+
+Mit der Tastatur gehst du mit **Tab** zu einem Wort und setzt es mit
+**Enter** ein.
+
+Bei den **Wort-Kacheln** baust du den ganzen Satz aus Kacheln. Bei der
+Wortbank steht der Satz schon da, nur die Lücken sind offen.
+
+Wie du selbst eine solche Übung baust, steht unter
+[Einen Lückentext mit Wortbank anlegen](../content-creation/overview.md#word-bank-exercise).
 
 ### Enter-Shortcut
 

@@ -67,8 +67,10 @@ te guide pas à pas à travers chaque carte et chaque exercice :
      l'indice.
    - **Texte libre** - tape la réponse.
    - **Tuiles de mots** - assemble une phrase à partir de tuiles.
-   - **Texte à trous** - remplis un trou dans la phrase (généré de
-     manière ciblée à partir de tes erreurs, voir ci-dessous).
+   - **Texte à trous** - remplis les trous d'une phrase, au clavier,
+     en choisissant une option ou avec une
+     [banque de mots](#word-bank) (aussi généré de manière ciblée à
+     partir de tes erreurs, voir ci-dessous).
    - **Choix multiple** - choisis une ou (selon la tâche)
      plusieurs bonnes réponses.
 
@@ -92,6 +94,36 @@ commencée dans un autre mode ne se poursuit pas non plus en examen,
 ni une session d'examen en entraînement ; la leçon recommence alors.
 Tu peux encore changer de mode jusqu'à la première réponse de la
 session.
+
+### Texte à trous avec banque de mots {#word-bank}
+
+Une **banque de mots** est un choix de mots tout prêts sous une phrase à
+trous. Au lieu de taper la réponse, tu places le bon mot dans chaque
+trou. Il y a souvent plus de mots que de trous : ceux qui restent sont
+faux et ne servent pas.
+
+| Partie | Exemple |
+|---|---|
+| Phrase | `Nous ___ samedi ___ cinéma.` |
+| Banque de mots | `va`, `au`, `allons`, `à la` |
+| Correct | Nous **allons** samedi **au** cinéma. |
+
+Pour répondre :
+
+1. Touche un mot. Il remplit le prochain trou vide et s'estompe dans la
+   banque de mots.
+2. S'il ne convient pas, touche le trou rempli : le mot retourne dans la
+   banque de mots.
+3. Quand tous les trous sont remplis, touche **Vérifier**. Les trous
+   justes deviennent verts, les autres rouges.
+
+Au clavier, **Tab** t'amène à un mot et **Entrée** le place.
+
+Avec les **tuiles de mots**, tu assembles toute la phrase. Avec la banque
+de mots, la phrase est déjà là et seuls les trous restent à remplir.
+
+Pour créer toi-même un tel exercice, voir
+[Créer un texte à trous avec banque de mots](../content-creation/overview.md#word-bank-exercise).
 
 ### Raccourci Entrée
 

@@ -264,7 +264,7 @@ veya tam cümlelik `free_text`'e koyma - onun için adil bir tam-eşleşme
 puanlaması yoktur. Tam analiz: EXP-041'e bak
 (`docs/explorations/EXP-041-aufgabentyp-eignung-und-faire-bewertung.md`).
 
-## Alıştırma türü kataloğu (durum)
+## Alıştırma türü kataloğu (durum) {#exercise-type-catalog-status}
 
 Her alıştırma türünün tek referansı: ne gönderiliyor, yeni bir tür
 olmadan neler ifade edilebilir, ne aday ve ne kasıtlı olarak dışlanmış.

@@ -56,6 +56,63 @@ O **Criador de Lições** em `/create-lesson` é um assistente de
 
 Existem pontos de entrada no Navegador de Conteúdo e no Dashboard.
 
+#### Criar um texto com lacunas com banco de palavras {#word-bank-exercise}
+
+Num texto com lacunas com **banco de palavras**, os alunos colocam
+palavras já escritas nas lacunas de uma frase em vez de as escreverem
+([é assim que o exercício aparece na lição](../user-guide/lessons.md#word-bank)).
+É indicado para padrões de frase, por exemplo a forma do verbo e a
+preposição. Os passos criam este exemplo:
+
+| Parte | Exemplo |
+|---|---|
+| Frase | `Nós ___ no sábado ___ cinema.` |
+| Respostas certas | Lacuna 1 `vamos`, lacuna 2 `ao` |
+| Respostas erradas | `vai`, `à` |
+
+1. **Começar uma lição:** abre **Conteúdo > Criar**. Escreve um título no
+   passo 1, adiciona pelo menos 4 cartões de vocabulário no passo 2 e
+   segue de cada vez com **Avançar**.
+2. **Adicionar o exercício:** no passo 3, toca em **Adicionar exercício**
+   e depois em **Cloze** (texto com lacunas).
+3. **Tarefa e frase:** em **Pergunta / enunciado** escreve o que é para
+   fazer, por exemplo `Coloca as palavras certas.` No campo **Frase** fica
+   a frase inteira. Onde deve faltar uma palavra, escreve três traços
+   inferiores: `Nós ___ no sábado ___ cinema.`
+4. **Respostas certas:** aparece um campo para cada lacuna. Escreve
+   `vamos` em **Lacuna 1** e toca em **Adicionar**; depois, `ao` em
+   **Lacuna 2** e de novo **Adicionar**.
+5. **Escolher o banco de palavras:** em **Como se responde?**, toca em
+   **Banco de palavras**.
+6. **Respostas erradas:** por baixo, adiciona as palavras que não servem:
+   `vai` e `à`.
+7. **Experimentar e guardar:** na **Pré-visualização** já podes resolver o
+   exercício. Depois toca em **Salvar** e em **Avançar**. No último passo
+   guardas a lição inteira; **Reproduzir lição** inicia-a de imediato.
+
+É bom saber:
+
+- **O que está no banco de palavras:** a primeira resposta certa de cada
+  lacuna e todas as respostas erradas, misturadas. Se duas lacunas tiverem
+  a mesma primeira resposta, a palavra aparece duas vezes.
+- **As respostas erradas são opcionais.** Sem elas só falta encontrar a
+  ordem das palavras, e o exercício fica fácil.
+- **Nenhuma palavra pode ser as duas coisas.** Se uma resposta errada
+  também estiver indicada como certa numa lacuna, o editor avisa e
+  **Salvar** fica desativado.
+- **Duas palavras que podem trocar de lugar:** em
+  `Gosto de ___ e de ___.` escreve as duas palavras em ambas as lacunas,
+  mas de cada vez uma diferente em primeiro lugar: na lacuna 1, `maçãs` e
+  depois `peras`; na lacuna 2, `peras` e depois `maçãs`. Assim estão as
+  duas no banco de palavras, e as duas ordens contam como certas.
+- **Alterar um texto com lacunas existente:** abre-o no passo 3 com o
+  lápis (**Editar exercício**) e escolhe **Banco de palavras**. Os que são
+  gerados automaticamente começam com **Escrever**.
+
+Se escreves lições como ficheiro, o banco de palavras é aí
+`cloze_mode: "tiles"`, vê
+[Criar conteúdos de lições (programador)](../developer/authoring-content.md).
+
 #### Importar uma tabela
 
 Se já tens o teu vocabulário no Excel, no LibreOffice ou no Google
