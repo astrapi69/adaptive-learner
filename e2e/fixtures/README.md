@@ -22,6 +22,26 @@ separated with CRLF line ends, the way a German Excel writes a CSV.
 | `zahlen-1-bis-25.csv` | the numbers 1 to 25 | a long table becomes three lessons in table order |
 | `haus.png`, `fenster.png` | two drawn pictures, 240 x 240 | the image column of the `wohnen` tables |
 
+## backup/
+
+Sample backups of an invented learner, Bea, loaded by hand in the backup
+module of the test plan. `bea.alb` is a real export of the app in the
+browser (format 1.12.0, #4145): one lesson of her own, "Wohnen", made from
+`import-table/wohnen.csv` with its two pictures and played to the end. Her
+language is taken out, so that a restore keeps the language of the tester's
+app. The files hold no key and no address. The other files are `bea.alb`
+with one change in its `data.json`:
+
+| File | Change | What it shows |
+|---|---|---|
+| `bea-neueres-format.alb` | `version` 1.99.0 and a block `zukunft` | a newer format with a part this version skips (#3827) |
+| `bea-neueres-format-ohne-zusatz.alb` | `version` 1.99.0 | a newer format this version reads completely |
+| `bea-zu-neues-format.alb` | `version` 2.0.0 | refused, the format is too new |
+| `bea-unlesbares-format.alb` | `version` `abc` | refused, the format cannot be read |
+| `bea-set-geaendert.alb` | progress in a lesson that French A1 no longer has, and French A1 by name | a set held back because its new version would hit progress |
+| `bea-quelle-nicht-verbunden.alb` | a set of `astrapi69/alc-psychology` by name | a set whose source is not connected |
+| `bea-japanisch.alb` | three review cards with the old answers of Japanese A1, lesson 1 | the note about corrected lessons (#2171) |
+
 ## explanation-post-answer.lesson.json
 
 Reference lesson for the post-answer `explanation` field (engine schema
