@@ -78,7 +78,7 @@ async function sendFirstSet(page: Page): Promise<SharedFile> {
 }
 
 test.describe("Send an own set (#4249)", () => {
-    test("Chromium: shares a .txt that imports as the same set", async ({page}) => {
+    test("TC-1066: Chromium shares a .txt that imports as the same set", async ({page}) => {
         await stubShareSheet(page);
         await saveLesson(page, "E2E Senden");
         const file = await sendFirstSet(page);
@@ -103,7 +103,7 @@ test.describe("Send an own set (#4249)", () => {
                 "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
         });
 
-        test("shares the set ZIP", async ({page}) => {
+        test("TC-1057: shares the set ZIP", async ({page}) => {
             await stubShareSheet(page);
             await saveLesson(page, "E2E Senden");
             const file = await sendFirstSet(page);
@@ -113,7 +113,7 @@ test.describe("Send an own set (#4249)", () => {
         });
     });
 
-    test("stays visible but disabled where files cannot be shared", async ({page}) => {
+    test("TC-1058: stays visible but disabled where files cannot be shared", async ({page}) => {
         await page.addInitScript(() => {
             Object.defineProperty(navigator, "share", {configurable: true, value: undefined});
             Object.defineProperty(navigator, "canShare", {configurable: true, value: undefined});

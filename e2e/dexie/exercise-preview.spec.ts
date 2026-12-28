@@ -57,7 +57,7 @@ async function openFreeTextEditor(page: Page): Promise<Locator> {
 test.describe("Exercise preview beside the editor (#4141), desktop", () => {
     test.use({viewport: {width: 1280, height: 900}});
 
-    test("side by side, follows the draft, answers without a record", async ({page}) => {
+    test("TC-1064: side by side, follows the draft, answers without a record", async ({page}) => {
         const errors: string[] = [];
         page.on("pageerror", (e) => errors.push(e.message));
 
@@ -94,7 +94,7 @@ test.describe("Exercise preview beside the editor (#4141), desktop", () => {
 test.describe("Exercise preview beside the editor (#4141), phone", () => {
     test.use({viewport: {width: 375, height: 720}});
 
-    test("the switch shows one pane at a time and keeps the draft", async ({page}) => {
+    test("TC-1065: the switch shows one pane at a time and keeps the draft", async ({page}) => {
         const row = await openFreeTextEditor(page);
         const prompt = row.locator('[data-testid^="exercise-edit-prompt-"]');
         const preview = row.getByTestId("create-lesson-preview");

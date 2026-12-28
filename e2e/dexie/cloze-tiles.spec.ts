@@ -72,7 +72,7 @@ const tile = (page: Page, word: string) =>
   page.getByTestId("cloze-bank").getByRole("button", { name: word, exact: true });
 
 for (const width of [600, 800, 1080]) {
-  test(`#3927 - the word bank fills the blanks at ${width} px`, async ({
+  test(`TC-1067: the word bank fills the blanks at ${width} px (#3927)`, async ({
     page,
   }) => {
     const errors: string[] = [];
