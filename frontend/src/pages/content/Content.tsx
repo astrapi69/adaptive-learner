@@ -75,7 +75,7 @@ import type { AiCheckBadgeStatus } from "../../shared/status/AiCheckedBadge";
 import { USER_GENERATED_SOURCE } from "../../storage/types";
 import { type StatusFilter } from "../../lib/content/browse/lifecycle/set-status-filter";
 import type { ContentSetEntry, SetStatus } from "../../storage/types";
-import UpdateGuardPlanPanel from "../../components/content/UpdateGuardPlanPanel";
+import UpdateGuardDialog from "../../components/content/UpdateGuardDialog";
 
 /** Community contribution target repo (manual maintainer review). */
 const COMMUNITY_REPO = "astrapi69/adaptive-learner-content";
@@ -128,7 +128,6 @@ export default function ContentPage() {
   // #2308 — the learner's decision on the proposed re-keying. Defaults to on
   // BECAUSE the pairs are listed right above it: an inference shown in full
   // and accepted is a decision, an inference applied unseen is not.
-  const [carryOver, setCarryOver] = useState(true);
   // #1240 — grid (rich tree) ⇄ list (compact) view. Default grid;
   // persisted across navigation/reload.
   const [viewMode, setViewMode] = useContentViewMode();
@@ -493,44 +492,12 @@ export default function ContentPage() {
           is held behind this quantified confirmation instead of overwriting
           silently. Strings live in content.update_guard.* (all 11 catalogs,
           #2160); the inline text is the fallback of record. */}
-      <ConfirmDialog
-        open={updateGuard !== null}
-        title={t(
-          "content.update_guard.title",
-          "Update may reset some review progress",
-        )}
-        message={
-          updateGuard
-            ? t(
-                "content.update_guard.message",
-                'Updating "{title}" changes content you are already learning. {cards} review card(s) and {lessons} lesson(s) with saved progress no longer match this new version and would be reset. Your completed lessons stay; only the changed review items are affected.',
-              )
-                .replace(
-                  "{title}",
-                  updateGuard.entry.title ?? updateGuard.entry.id,
-                )
-                .replace("{cards}", String(updateGuard.impact.lostCards.length))
-                .replace(
-                  "{lessons}",
-                  String(updateGuard.impact.lostLessons.length),
-                )
-            : ""
-        }
-        confirmLabel={t("content.update_guard.confirm", "Update anyway")}
-        cancelLabel={t("content.update_guard.cancel", "Keep current version")}
-        onConfirm={() => void confirmUpdate(carryOver)}
+      <UpdateGuardDialog
+        title={updateGuard?.entry.title ?? updateGuard?.entry.id ?? ""}
+        held={updateGuard}
+        onConfirm={(carryOver) => void confirmUpdate(carryOver)}
         onCancel={dismissUpdateGuard}
-      >
-        {/* #2308 — the proposed re-keying, shown as a proposal. The checkbox
-            is the decision; nothing is applied without confirming here. */}
-        {updateGuard ? (
-          <UpdateGuardPlanPanel
-            plan={updateGuard.plan}
-            carryOver={carryOver}
-            onCarryOverChange={setCarryOver}
-          />
-        ) : null}
-      </ConfirmDialog>
+      />
 
       {/* EXP-051 / #2125 — "Set erneut durcharbeiten": a simple, un-quantified
           confirmation (no counted deletion — nothing is lost). Strings live in

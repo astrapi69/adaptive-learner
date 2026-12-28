@@ -39,8 +39,10 @@ import { Button } from "@/components/ui/button";
 import FlashRoundCard from "../../components/content/FlashRoundCard";
 import RegistrySetCard from "../../components/content/RegistrySetCard";
 import SetLinkUpdateHint from "../../components/content/SetLinkUpdateHint";
+import UpdateGuardDialog from "../../components/content/UpdateGuardDialog";
 import SetShareButton from "../../components/content/share/SetShareButton";
 import DownloadProgress from "../../shared/feedback/DownloadProgress";
+import { useGuardedSetDownload } from "../../hooks/content/set-actions/useGuardedSetDownload";
 import { useI18n } from "../../hooks/ui/useI18n";
 import PageContainer from "../../shared/layout/PageContainer";
 import {
@@ -249,6 +251,7 @@ export default function SetDeepLink() {
     [navigate, t, lessonList],
   );
 
+  const { download: guardedDownload, guardDialog } = useGuardedSetDownload();
   const startSet = useCallback(
     async (set: ContentSetEntry) => {
       setBusy(true);
@@ -256,11 +259,11 @@ export default function SetDeepLink() {
         const downloaded = set.cached_version != null;
         if (!downloaded) {
           setProgress({ current: 0, total: 0 });
-          await getStorage().contentLoader.downloadSet(
-            set.source,
-            set.id,
+          const ready = await guardedDownload(
+            { source: set.source, setId: set.id, title: set.title },
             (p) => setProgress(p),
           );
+          if (!ready) return;
           // #1709 — an explicit deep-link download revives a previously
           // deleted set; clear any stale dismissal record.
           undismissSet(set.source, set.id);
@@ -276,7 +279,7 @@ export default function SetDeepLink() {
         setProgress(null);
       }
     },
-    [openFirstLesson, t],
+    [guardedDownload, openFirstLesson, t],
   );
 
   const handleStart = useCallback(() => {
@@ -570,6 +573,7 @@ export default function SetDeepLink() {
           </div>
         )}
       </div>
+      <UpdateGuardDialog {...guardDialog} />
     </PageContainer>
   );
 }
