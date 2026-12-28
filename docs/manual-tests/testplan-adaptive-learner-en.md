@@ -19,7 +19,7 @@ First time here? Read the next section first. You need no knowledge of the app.
 Preview and live app run entirely in the browser. The test cases call that
 "browser mode" or "Dexie". With a server of its own, the data is in a database on
 the computer, which is called "server mode" or "API". If a test case asks for
-both, run it twice.
+both, run it twice. If it names none, the preview is enough.
 
 > **For testing, open preview and live app only in a private window** (Chrome
 > calls it Incognito). Both use the same storage in the browser: what you change
@@ -60,7 +60,8 @@ part of the test case. Close them with the X or with "Later".
   list only appears once there is a lesson of your own.
 - On a phone the buttons under "Import" show pictures only: an arrow up for
   "Import Lesson", a table for "Import table", a speech bubble for "Import Chat",
-  a stack for "Anki export", a map for "Learning Path".
+  a stack for "Anki export", a map for "Learning Path". In the list "My Lessons"
+  the buttons have names on a phone too.
 - In "Settings" the list of areas stands on the left. On a phone the button
   "Settings navigation" opens it. Backups and connected content repositories are
   under "Data", the AI providers under "AI".
@@ -85,8 +86,12 @@ yellow note above a CSV file ("No commas found") is harmless.
 - If everything is as described, the test case is OK. Otherwise it is a BUG: note
   the number of the test case and of the step, what you see instead, your device
   and your browser, and take a screenshot.
-- Write the result as a comment into the GitHub issue whose number stands in
-  brackets in the test case.
+- Press the number in brackets behind the title: it opens the issue on GitHub.
+  Write the result there as a comment, with several numbers into the first one.
+  You need a free account for that. In older test cases the number is no link:
+  open the [list of all
+  issues](https://github.com/astrapi69/adaptive-learner/issues?q=is%3Aissue) and
+  search for it there.
 - "Automated" names the test that already checks the same without a person.
   "Manual only" names what only a person can check. If time is short, start with
   that.

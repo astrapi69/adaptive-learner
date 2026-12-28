@@ -21,7 +21,7 @@ brauchst du nicht.
 Vorschau und Live-App laufen ganz im Browser. Die Testfälle nennen das
 „Browser-Modus“ oder „Dexie“. Mit eigenem Server liegen die Daten in einer
 Datenbank auf dem Rechner, das heißt „Server-Modus“ oder „API“. Verlangt ein
-Testfall beide, führe ihn zweimal aus.
+Testfall beide, führe ihn zweimal aus. Nennt er keinen, genügt die Vorschau.
 
 > **Öffne Vorschau und Live-App zum Testen nur in einem privaten Fenster** (in
 > Chrome heißt es Inkognito). Beide benutzen im Browser denselben Speicher: Was
@@ -65,7 +65,8 @@ KI-Anbieter, gehören nicht zum Testfall. Schließe sie mit dem X oder mit
   Lektionen“. Die Liste erscheint erst, wenn es eine eigene Lektion gibt.
 - Am Handy zeigen die Knöpfe unter „Importieren“ nur Bilder: Pfeil nach oben für
   „Lektion importieren“, Tabelle für „Tabelle importieren“, Sprechblase für
-  „Chat importieren“, Stapel für „Anki-Export“, Landkarte für „Lernpfad“.
+  „Chat importieren“, Stapel für „Anki-Export“, Landkarte für „Lernpfad“. In der
+  Liste „Meine Lektionen“ haben die Knöpfe auch am Handy Namen.
 - In den „Einstellungen“ steht die Liste der Bereiche links. Am Handy öffnet sie
   der Knopf „Einstellungs-Navigation“. Sicherungen und verbundene
   Content-Repositories liegen unter „Daten“, die KI-Anbieter unter „KI“.
@@ -91,8 +92,12 @@ harmlos.
 - Ist alles wie beschrieben, ist der Testfall OK. Sonst ist er ein BUG: Notiere
   die Nummer des Testfalls und des Schritts, was du stattdessen siehst, dein
   Gerät und deinen Browser, und mach einen Screenshot.
-- Schreib das Ergebnis als Kommentar in das GitHub-Issue, dessen Nummer in
-  Klammern beim Testfall steht.
+- Drück auf die Nummer in Klammern hinter dem Titel: Sie öffnet das Issue auf
+  GitHub. Schreib das Ergebnis dort als Kommentar, bei mehreren Nummern in das
+  erste. Dafür brauchst du ein kostenloses Konto. Bei älteren Testfällen ist die
+  Nummer kein Link: Öffne die [Liste aller
+  Issues](https://github.com/astrapi69/adaptive-learner/issues?q=is%3Aissue) und
+  such dort nach ihr.
 - „Automatisiert“ nennt den Test, der dasselbe schon ohne Menschen prüft. „Nur
   von Hand“ nennt, was nur ein Mensch prüfen kann. Ist die Zeit knapp, beginne
   damit.

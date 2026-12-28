@@ -16,11 +16,12 @@ die Zeilen.
 
 Die Spalte „Schritt“:
 
-1. Der Titel in Fettschrift, dahinter das Issue in Klammern. Gilt der Fall nur
-   am Handy, steht `[MOBILE]` davor.
+1. Der Titel in Fettschrift, dahinter in Klammern das Issue als Link. Gilt der
+   Fall nur am Handy, steht `[MOBILE]` davor.
 2. „Du brauchst:“ nennt Gerät, Dateien und Vorbedingungen. Eine Datei liegt
-   unter `e2e/fixtures/` und ist verlinkt, nie nur beschrieben. Braucht der Fall
-   nichts, fällt die Zeile weg.
+   unter `e2e/fixtures/` und ist verlinkt, nie nur beschrieben. Ohne Angabe gilt
+   die Vorschau im Browser: Braucht der Fall den eigenen Server oder beides,
+   steht es hier. Braucht der Fall nichts, fällt die Zeile weg.
 3. Die Schritte, nummeriert, je Schritt eine Handlung mit ihrem Ziel. Knöpfe und
    Felder heißen wie in der App und stehen in „Anführungszeichen“. Was
    einzutippen ist, steht wörtlich als `Code`. Wörter aus dem Quelltext wie
@@ -28,8 +29,10 @@ Die Spalte „Schritt“:
 
 Die Spalte „Erwartetes Ergebnis“:
 
-1. „zu 3:“ sagt, was nach Schritt 3 zu sehen ist, Meldungen im Wortlaut. Ein
-   Schritt, nach dem nichts zu prüfen ist, fällt weg.
+1. „zu 3:“ sagt, was nach Schritt 3 zu sehen ist, Meldungen im Wortlaut. „Wie
+   gewohnt“ oder „richtig“ hilft niemandem, der die App nicht kennt. Soll etwas
+   gleich bleiben, lässt ein Schritt davor den alten Wert notieren. Ein Schritt,
+   nach dem nichts zu prüfen ist, fällt weg.
 2. „Automatisiert:“ nennt den Pfad des Tests und in Klammern, was er abdeckt. Der
    Test trägt umgekehrt die Nummer des Falls im Titel, zum Beispiel
    `TC-1067: the word bank fills the blanks`. Gibt es keinen, steht da „noch
@@ -46,7 +49,7 @@ Beispiel:
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-XXXX | **Farbschema wählen (#4320)**<br>Du brauchst: ein Handy.<br>1. „Einstellungen“ öffnen und bis „Farbschema“ scrollen.<br>2. „Graphite“ antippen. | zu 2: Die Farben der App ändern sich sofort, und die Seite springt nicht.<br>Automatisiert: `e2e/dexie/document-scroll.spec.ts` (die Seite bleibt an ihrer Stelle).<br>Nur von Hand: das Wischen auf einem echten Handy. | | |
+| TC-XXXX | **Farbschema wählen ([#4320](https://github.com/astrapi69/adaptive-learner/issues/4320))**<br>Du brauchst: ein Handy.<br>1. „Einstellungen“ öffnen und bis „Farbschema“ scrollen.<br>2. „Graphite“ antippen. | zu 2: Die Farben der App ändern sich sofort, und die Seite springt nicht.<br>Automatisiert: `e2e/dexie/document-scroll.spec.ts` (die Seite bleibt an ihrer Stelle).<br>Nur von Hand: das Wischen auf einem echten Handy. | | |
 
 ## Nummern
 
