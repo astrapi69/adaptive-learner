@@ -4471,6 +4471,7 @@ set_summary:
   no_errors: "Nenhum erro registrado - excelente!"
   lesson_errors: "{count} erros"
   practice_errors: "Treinar erros"
+  practice_none_open: "Não há erros em aberto no momento."
   back_to_set: "Voltar ao conjunto"
   element_type:
     vocabulary: "Vocabulário"

@@ -4862,6 +4862,7 @@
     "no_errors": "No mistakes recorded - excellent!",
     "lesson_errors": "{count} mistakes",
     "practice_errors": "Practise mistakes",
+    "practice_none_open": "No open mistakes right now.",
     "back_to_set": "Back to the set",
     "element_type": {
       "vocabulary": "Vocabulary",
