@@ -273,7 +273,7 @@ engine-parity-check` により強制）。したがって「エンジンに対�
 （`docs/explorations/EXP-041-aufgabentyp-eignung-und-faire-bewertung.md`）を
 参照。
 
-## 演習タイプカタログ（状態）
+## 演習タイプカタログ（状態） {#exercise-type-catalog-status}
 
 すべての演習タイプの 1 つのリファレンス：何が出荷されているか、
 新しいタイプなしで何が表現可能か、何が候補か、何が意図的に除外
