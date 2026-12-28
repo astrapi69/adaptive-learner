@@ -1,5 +1,7 @@
 # Testplan: Launcher (Desktop) — PRIO 2
 
+New here? First read [Before the first test case](../testplan-adaptive-learner-en.md#before-the-first-test-case).
+
 - **PRIO**: 2
 - **Issues**: #2069, #2167, #31, #3270, #3169
 - **Status**: open

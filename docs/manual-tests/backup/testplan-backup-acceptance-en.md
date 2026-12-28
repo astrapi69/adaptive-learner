@@ -1,5 +1,7 @@
 # Testplan: Backup Acceptance Test (Launch Gate)
 
+New here? First read [Before the first test case](../testplan-adaptive-learner-en.md#before-the-first-test-case).
+
 - **PRIO**: 1
 - **Issues**: #1087, #2050, #2171, #2064, #3787, #3827
 - **Status**: open (never fully executed)
@@ -17,6 +19,8 @@
 | Backup storage | Files app / AirDrop (iPhone) or local filesystem (Ubuntu) |
 
 > **Important**: Before each session, create a backup export of the current app data and store it safely outside the app.
+
+> **Careful when you delete**: in the browser, preview and live app share one storage. TC-0066 and TC-1050 delete the data of both there. Run them only in a private window or in a separate browser profile, never in the window in which you learn yourself. TC-0003 deletes the real data of the app on the phone: only start once the file from TC-0002 is outside the app.
 
 ## 2. Setup Before the First Test Case
 

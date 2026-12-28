@@ -1,5 +1,7 @@
 # Testplan: Backup-Akzeptanztest (Launch-Gate)
 
+Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vor-dem-ersten-testfall).
+
 - **PRIO**: 1
 - **Issues**: #1087, #2050, #2171, #2064, #3787, #3827
 - **Stand**: offen (noch nie vollständig durchgeführt)
@@ -17,6 +19,8 @@
 | Backup-Speicher | Dateien-App / AirDrop (iPhone) oder lokales Dateisystem (Ubuntu) |
 
 > **Wichtig**: Vor jeder Session ein Backup-Export der aktuellen App-Daten anfertigen und sicher außerhalb der App verwahren.
+
+> **Vorsicht beim Löschen**: Im Browser teilen sich Vorschau und Live-App einen Speicher. TC-0066 und TC-1050 löschen dort die Daten beider. Führe sie nur in einem privaten Fenster oder in einem eigenen Browserprofil aus, nie in dem Fenster, in dem du selbst lernst. TC-0003 löscht die echten Daten der App auf dem Handy: Beginne erst, wenn die Datei aus TC-0002 außerhalb der App liegt.
 
 ## 2. Setup vor dem ersten Testfall
 
