@@ -42,7 +42,7 @@ async function readRow(page: Page, store: string, key: string): Promise<Record<s
 }
 
 test.describe("Backup - API-mode file restored in browser mode (Dexie, #3362)", () => {
-    test("restored lesson progress and element errors sit under the keys the app reads", async ({page}) => {
+    test("TC-0071: restored lesson progress and element errors sit under the keys the app reads", async ({page}) => {
         const errors: string[] = [];
         page.on("pageerror", (e) => errors.push(e.message));
 

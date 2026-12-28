@@ -70,6 +70,9 @@ KI-Anbieter, gehören nicht zum Testfall. Schließe sie mit dem X oder mit
 - In den „Einstellungen“ steht die Liste der Bereiche links. Am Handy öffnet sie
   der Knopf „Einstellungs-Navigation“. Sicherungen und verbundene
   Content-Repositories liegen unter „Daten“, die KI-Anbieter unter „KI“.
+- Auch die beiden Knöpfe unter „Sichern und Exportieren“ zeigen am Handy nur
+  Bilder: Pfeil nach unten für „Sicherung erstellen“, Pfeil nach oben für „Aus
+  Sicherung wiederherstellen“.
 
 ### 4. Testdateien holen
 
@@ -98,6 +101,10 @@ harmlos.
   Nummer kein Link: Öffne die [Liste aller
   Issues](https://github.com/astrapi69/adaptive-learner/issues?q=is%3Aissue) und
   such dort nach ihr.
+- Hat ein Testfall keine Nummer in Klammern, meldest du nur einen BUG: Öffne
+  dafür ein [neues
+  Issue](https://github.com/astrapi69/adaptive-learner/issues/new) und nenne die
+  Nummer des Testfalls.
 - „Automatisiert“ nennt den Test, der dasselbe schon ohne Menschen prüft. „Nur
   von Hand“ nennt, was nur ein Mensch prüfen kann. Ist die Zeit knapp, beginne
   damit.

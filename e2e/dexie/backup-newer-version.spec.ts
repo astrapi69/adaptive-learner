@@ -50,7 +50,7 @@ async function pickInSettings(page: Page, buffer: Buffer): Promise<void> {
 }
 
 test.describe("Backup from a newer app version (Dexie, #3827)", () => {
-    test("a newer minor format restores and names what it skipped", async ({page}) => {
+    test("TC-1003: a newer minor format restores and names what it skipped", async ({page}) => {
         const errors: string[] = [];
         page.on("pageerror", (e) => errors.push(e.message));
         await createTestUser(page);
@@ -69,7 +69,7 @@ test.describe("Backup from a newer app version (Dexie, #3827)", () => {
         expect(errors, `page errors: ${errors.join("; ")}`).toEqual([]);
     });
 
-    test("a newer major format is rejected in Settings before the restore dialog", async ({page}) => {
+    test("TC-1004: a newer major format is rejected in Settings before the restore dialog", async ({page}) => {
         await createTestUser(page);
         const userId = await userIdOf(page);
 
@@ -80,7 +80,7 @@ test.describe("Backup from a newer app version (Dexie, #3827)", () => {
         await expect(page.getByTestId("backup-comparison")).toHaveCount(0);
     });
 
-    test("a newer major format is rejected in onboarding", async ({page}) => {
+    test("TC-1004: a newer major format is rejected in onboarding", async ({page}) => {
         await page.goto("/onboarding");
         await expect(page.getByTestId("onboarding-restore-backup")).toBeVisible({timeout: 15000});
         await page.getByTestId("onboarding-restore-input").setInputFiles({

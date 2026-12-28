@@ -65,6 +65,8 @@ part of the test case. Close them with the X or with "Later".
 - In "Settings" the list of areas stands on the left. On a phone the button
   "Settings navigation" opens it. Backups and connected content repositories are
   under "Data", the AI providers under "AI".
+- The two buttons under "Backup and export" show pictures only on a phone too: an
+  arrow down for "Create Backup", an arrow up for "Restore from Backup".
 
 ### 4. Get the test files
 
@@ -92,6 +94,9 @@ yellow note above a CSV file ("No commas found") is harmless.
   open the [list of all
   issues](https://github.com/astrapi69/adaptive-learner/issues?q=is%3Aissue) and
   search for it there.
+- If a test case has no number in brackets, only report a BUG: open a [new
+  issue](https://github.com/astrapi69/adaptive-learner/issues/new) for it and
+  name the number of the test case.
 - "Automated" names the test that already checks the same without a person.
   "Manual only" names what only a person can check. If time is short, start with
   that.

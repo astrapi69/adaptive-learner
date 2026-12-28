@@ -84,7 +84,7 @@ async function readSettings(page: Page, names: string[]): Promise<SettingsRows> 
 }
 
 test.describe("Backup - plugin settings round trip (Dexie, #3412)", () => {
-    test("connected repos, invites and the git switch come back; the repos folder does not", async ({page}) => {
+    test("TC-0953: connected repos, invites and the git switch come back; the repos folder does not", async ({page}) => {
         const errors: string[] = [];
         page.on("pageerror", (e) => errors.push(e.message));
         await page.addInitScript(() => {

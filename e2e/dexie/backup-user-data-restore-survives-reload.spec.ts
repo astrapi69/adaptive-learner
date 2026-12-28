@@ -63,7 +63,7 @@ async function readUserDataRow(page: Page): Promise<string | null> {
 }
 
 test.describe("Backup - restored user data survives a reload (Dexie, #3369)", () => {
-    test("a restored set status is still there after the next app start", async ({page}) => {
+    test("TC-0006, TC-0070: a restored set status is still there after the next app start", async ({page}) => {
         const errors: string[] = [];
         page.on("pageerror", (e) => errors.push(e.message));
         await page.addInitScript(() => {
