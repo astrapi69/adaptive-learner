@@ -1,22 +1,26 @@
 # E2E fixtures
 
-Binary/text fixtures consumed by the Playwright smoke specs.
-Keep this directory small; reviewers need to understand each
-byte on disk.
+Binary/text fixtures consumed by the Playwright specs. Some of them are
+also the sample files a tester loads by hand: the test plan names them
+(`docs/manual-tests/`). Keep this directory small; reviewers need to
+understand each byte on disk.
 
-## minimal-book.bgb
+## import-table/
 
-Minimum valid AdaptiveLearner backup archive: one book with one
-chapter, no assets. Used by `smoke/import-wizard-bgb.spec.ts`.
+Sample tables for "Import a table" (#4251), used by
+`dexie/import-table.spec.ts` and by the test plan cases for the table
+import. English words for German speakers, hand-written, semicolon
+separated with CRLF line ends, the way a German Excel writes a CSV.
+`.gitattributes` keeps their bytes: the encoding is what they test.
 
-Regenerate with:
-
-```bash
-python3 e2e/fixtures/regen_minimal_bgb.py
-```
-
-The generator script is committed alongside so the fixture is
-reproducible without a AdaptiveLearner backend running.
+| File | Content | What it shows |
+|---|---|---|
+| `wohnen.csv` | 5 cards, columns in mixed order (image, back, front, example, notes), UTF-8 with BOM | mapping by header, all six exercise types |
+| `wohnen-windows.csv` | the same table in Windows-1252 | umlauts of a CSV saved by Excel on Windows |
+| `grenzen.csv` | a front twice (`house`), a row without a back (`window`) | merged and left out rows |
+| `drei-karten.csv` | 3 cards | too few cards for a lesson |
+| `zahlen-1-bis-25.csv` | the numbers 1 to 25 | a long table becomes three lessons in table order |
+| `haus.png`, `fenster.png` | two drawn pictures, 240 x 240 | the image column of the `wohnen` tables |
 
 ## explanation-post-answer.lesson.json
 
@@ -72,3 +76,30 @@ in `adaptive-learner-content-test`: ten capitals, six multiple_choice and
 four select clozes. e7 (Sweden) and e8 (Norway) carry each other's answer
 as a distractor, the case of #3752. Served through a page.route-mocked
 content repo by `webkit/select-cloze-tap.spec.ts`.
+
+## cloze-tiles.lesson.json
+
+Reference lesson for a cloze with a word bank (`cloze_mode: "tiles"`,
+#3927): a pattern drill with two worked examples, then a sentence whose
+two blanks take the same word in different case. Hand-written, German.
+Served through a page.route-mocked content repo by
+`dexie/cloze-tiles.spec.ts` and the feature screenshots, and imported by
+hand in test plan case TC-1067.
+
+## multiple-choice-device-check.lesson.json
+
+Reference lesson for the native `multiple_choice` type: two theory steps,
+two single choice questions, one with several right answers, two select
+clozes. Own wording in the style of a driving test, German. Played by
+`dexie/multiple-choice-device-check.spec.ts`.
+
+## theory-only-batch.lesson.json
+
+A lesson without exercises, so that the batch generation button stays
+active (#1896). Used by `dexie/batch-generate-disabled.spec.ts`.
+
+## mixed-set.zip
+
+A set with one valid lesson and one broken lesson file: the import keeps
+the valid one and reports the other as skipped. Used by
+`dexie/lesson-import-export.spec.ts`.
