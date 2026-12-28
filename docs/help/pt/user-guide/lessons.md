@@ -64,8 +64,10 @@ conduz-te passo a passo por cada cartão e exercício:
      pista.
    - **Texto livre** - escreve a resposta.
    - **Peças de palavras** - monta uma frase a partir de peças.
-   - **Texto com lacunas** - preenche uma lacuna na frase (surge
-     deliberadamente dos teus erros, ver abaixo).
+   - **Texto com lacunas** - preenche as lacunas de uma frase, a
+     escrever, a escolher uma opção ou com um
+     [banco de palavras](#word-bank) (surge também deliberadamente
+     dos teus erros, ver abaixo).
    - **Escolha múltipla** - escolhe uma ou (conforme a tarefa)
      várias respostas corretas.
 
@@ -88,6 +90,37 @@ início quando o voltas a abrir. Uma tentativa iniciada noutro modo
 também não continua como exame, nem uma tentativa de exame como
 prática; a lição recomeça nesse caso. Podes ainda mudar de modo até
 à primeira resposta da tentativa.
+
+### Texto com lacunas com banco de palavras {#word-bank}
+
+Um **banco de palavras** é uma seleção de palavras já escritas por baixo
+de uma frase com lacunas. Em vez de escreveres a resposta, colocas em
+cada lacuna a palavra certa. Muitas vezes há mais palavras do que
+lacunas: as que sobram estão erradas e ficam no banco.
+
+| Parte | Exemplo |
+|---|---|
+| Frase | `Nós ___ no sábado ___ cinema.` |
+| Banco de palavras | `vai`, `ao`, `vamos`, `à` |
+| Correto | Nós **vamos** no sábado **ao** cinema. |
+
+É assim que resolves o exercício:
+
+1. Toca numa palavra. Ela preenche a próxima lacuna vazia e fica esbatida
+   no banco de palavras.
+2. Se não servir, toca na lacuna preenchida: a palavra volta para o banco
+   de palavras.
+3. Quando todas as lacunas estiverem preenchidas, toca em **Verificar**.
+   As lacunas certas ficam verdes e as erradas, vermelhas.
+
+Com o teclado, usa **Tab** para chegar a uma palavra e **Enter** para a
+colocar.
+
+Com as **peças de palavras** montas a frase inteira. Com o banco de
+palavras a frase já lá está e só faltam as lacunas.
+
+Para criares tu mesmo um exercício destes, vê
+[Criar um texto com lacunas com banco de palavras](../content-creation/overview.md#word-bank-exercise).
 
 ### Atalho Enter
 

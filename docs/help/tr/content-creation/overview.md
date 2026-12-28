@@ -51,6 +51,64 @@ Kaydet/Paylaş) ve **bir yapay zeka anahtarına ihtiyaç duymaz**:
 
 İçerik Tarayıcısı'nda ve Dashboard'da giriş noktaları bulunur.
 
+#### Kelime bankalı boşluk doldurma oluşturma {#word-bank-exercise}
+
+**Kelime bankası** olan bir boşluk doldurmada öğrenciler kelimeleri
+yazmaz, hazır kelimeleri cümledeki boşluklara yerleştirir
+([alıştırma derste böyle görünür](../user-guide/lessons.md#word-bank)).
+Cümle kalıplarına uygundur, örneğin hâl eki ve fiil çekimi. Adımlar şu
+örneği oluşturur:
+
+| Bölüm | Örnek |
+|---|---|
+| Cümle | `Biz cumartesi günü ___ birlikte ___.` |
+| Doğru yanıtlar | Boşluk 1 `sinemaya`, Boşluk 2 `gidiyoruz` |
+| Yanlış yanıtlar | `sinemada`, `gidiyor` |
+
+1. **Derse başla:** **İçerik > Oluştur** sayfasını aç. 1. adımda bir
+   başlık gir, 2. adımda en az 4 kelime kartı ekle ve her seferinde
+   **İleri** ile devam et.
+2. **Alıştırmayı ekle:** 3. adımda önce **Alıştırma ekle**, sonra
+   **Boşluk doldurma** düğmesine dokun.
+3. **Yönerge ve cümle:** **Soru / yönerge** alanına ne yapılacağını yaz,
+   örneğin `Uygun kelimeleri yerleştir.` **Cümle** alanına cümlenin
+   tamamını yaz. Kelimenin eksik olacağı yere üç alt çizgi koy:
+   `Biz cumartesi günü ___ birlikte ___.`
+4. **Doğru yanıtlar:** Her boşluk için ayrı bir alan görünür. **Boşluk 1**
+   alanına `sinemaya` yaz ve **Ekle** düğmesine dokun, sonra **Boşluk 2**
+   alanına `gidiyoruz` yaz ve yeniden **Ekle** düğmesine dokun.
+5. **Kelime bankasını seç:** **Nasıl yanıtlanır?** altında **Kelime
+   bankası** seçeneğine dokun.
+6. **Yanlış yanıtlar:** Bunun altına uymayan kelimeleri ekle: `sinemada`
+   ve `gidiyor`.
+7. **Dene ve kaydet:** Alıştırmayı **Önizleme** içinde hemen
+   çözebilirsin. Ardından **Kaydet** ve **İleri** düğmesine dokun. Son
+   adımda dersin tamamını kaydedersin; **Dersi oynat** dersi hemen
+   başlatır.
+
+Bilmekte fayda var:
+
+- **Kelime bankasında ne var:** her boşluğun ilk doğru yanıtı ve tüm
+  yanlış yanıtlar, karışık sırayla. İki boşluğun ilk yanıtı aynıysa o
+  kelime iki kez görünür.
+- **Yanlış yanıtlar isteğe bağlıdır.** Onlar olmadan geriye yalnızca
+  kelimelerin sırasını bulmak kalır ve alıştırma kolaylaşır.
+- **Bir kelime aynı anda ikisi olamaz.** Yanlış bir yanıt bir boşlukta
+  doğru olarak da girilmişse düzenleyici bunu bildirir ve **Kaydet** devre
+  dışı kalır.
+- **Yer değiştirebilen iki kelime:** `Ben ___ ve ___ severim.` cümlesinde
+  her iki boşluğa da iki kelimeyi gir, ama her seferinde farklı olanı ilk
+  sıraya yaz: 1. boşluğa `elma`, sonra `armut`; 2. boşluğa `armut`, sonra
+  `elma`. Böylece ikisi de kelime bankasında olur ve iki sıra da doğru
+  sayılır.
+- **Var olan bir boşluk doldurmayı değiştirme:** Onu 3. adımda kalemle
+  (**Alıştırmayı düzenle**) aç ve **Kelime bankası** seçeneğini seç.
+  Otomatik oluşturulanlar önce **Yazarak** ile başlar.
+
+Dersleri dosya olarak yazıyorsan kelime bankası orada
+`cloze_mode: "tiles"` olur, bkz.
+[Ders içeriği oluşturma (Geliştirici)](../developer/authoring-content.md).
+
 #### Bir tablo içe aktarma
 
 Kelimelerin zaten Excel, LibreOffice veya Google Sheets'te duruyorsa
