@@ -77,6 +77,8 @@ const MODAL_REGISTRY: Record<string, ExitKind> = {
   "components/create-lesson/book/BookFileUpload.tsx": "confirm",
   // #3171 — "Alles wiederholen" confirmation on the learning-path set panel.
   "components/learning-path/ResetSetResultsDialog.tsx": "confirm",
+  // #4336 — the question before a download that would cost progress.
+  "components/content/UpdateGuardDialog.tsx": "confirm",
   // #3787 — confirmation before the restore's reset mode.
   "components/settings/backup/BackupSection.tsx": "confirm",
   // #2862 — photo-replace guard around the preset gallery.
