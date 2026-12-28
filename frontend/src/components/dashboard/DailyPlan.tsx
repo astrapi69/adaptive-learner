@@ -41,7 +41,10 @@ export default function DailyPlan({ userId }: DailyPlanProps) {
 
   // Extracted once so the effect depends on stable strings, not the t
   // identity (fresh per render under i18n test mocks).
-  const lessonFallback = t("content.continue_learning.lesson_fallback", "Lesson");
+  const lessonFallback = t(
+    "content.continue_learning.lesson_fallback",
+    "Lesson",
+  );
 
   useEffect(() => {
     if (!enabled || !userId) {
@@ -73,7 +76,9 @@ export default function DailyPlan({ userId }: DailyPlanProps) {
 
   const pct =
     plan.budgetMinutes > 0
-      ? Math.round(((plan.spentMinutes + plan.packedMinutes) / plan.budgetMinutes) * 100)
+      ? Math.round(
+          ((plan.spentMinutes + plan.packedMinutes) / plan.budgetMinutes) * 100,
+        )
       : 0;
   const next = nextPlanItem(plan);
 
@@ -146,7 +151,10 @@ export default function DailyPlan({ userId }: DailyPlanProps) {
             ))}
           </ul>
           <p className="mt-1 text-xs text-fg-muted">
-            {t("dashboard.daily_plan.overflow_help", "Moves to tomorrow. The budget resets daily.")}
+            {t(
+              "dashboard.daily_plan.overflow_help",
+              "Moves to tomorrow. The budget resets daily.",
+            )}
           </p>
         </section>
       )}

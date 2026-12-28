@@ -74,7 +74,10 @@ export default function LearningRepoPage() {
         navigate("/dashboard");
         return;
       }
-      notify.error(t("repo.error.render_failed", "Could not render repository"), { error: err });
+      notify.error(
+        t("repo.error.render_failed", "Could not render repository"),
+        { error: err },
+      );
     } finally {
       setLoading(false);
     }
@@ -97,7 +100,9 @@ export default function LearningRepoPage() {
       triggerDownload(blob, `${projectId}-learning-repo.zip`);
       notify.success(t("repo.toast.zip_downloaded", "ZIP downloaded"));
     } catch (err) {
-      notify.error(t("repo.error.zip_failed", "Could not export ZIP"), { error: err });
+      notify.error(t("repo.error.zip_failed", "Could not export ZIP"), {
+        error: err,
+      });
     }
   };
 
@@ -113,7 +118,9 @@ export default function LearningRepoPage() {
       );
       await loadRepo();
     } catch (err) {
-      notify.error(t("repo.error.persist_failed", "Could not persist to git"), { error: err });
+      notify.error(t("repo.error.persist_failed", "Could not persist to git"), {
+        error: err,
+      });
     } finally {
       setPersisting(false);
     }
@@ -140,7 +147,9 @@ export default function LearningRepoPage() {
   return (
     <PageContainer testId="learning-repo-page">
       <header className="learning-repo-header mb-2 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-xl font-semibold">{t("repo.page.title", "Learning Repository")}</h1>
+        <h1 className="text-xl font-semibold">
+          {t("repo.page.title", "Learning Repository")}
+        </h1>
         <div className="learning-repo-actions flex flex-wrap items-center gap-2">
           <Button
             type="button"
@@ -151,7 +160,9 @@ export default function LearningRepoPage() {
             title={t("repo.action.rerender", "Re-render")}
           >
             <RefreshCw size={16} />
-            <span className="hidden md:inline">{t("repo.action.rerender", "Re-render")}</span>
+            <span className="hidden md:inline">
+              {t("repo.action.rerender", "Re-render")}
+            </span>
           </Button>
           <Button
             type="button"
@@ -177,7 +188,10 @@ export default function LearningRepoPage() {
                 variant="secondary"
                 disabled
                 aria-label={t("repo.action.persist", "Persist to git")}
-                title={t("feature.desktop_only", "Only available with the desktop app.")}
+                title={t(
+                  "feature.desktop_only",
+                  "Only available with the desktop app.",
+                )}
                 data-testid="repo-persist-btn-desktop-only"
               >
                 <GitCommit size={16} />
@@ -207,8 +221,9 @@ export default function LearningRepoPage() {
         </div>
       </header>
       <p className="learning-repo-meta mb-4 text-sm text-fg-secondary">
-        {t("repo.page.rendered_at", "Rendered at")}: {new Date(state.rendered_at).toLocaleString()}{" "}
-        · {t("repo.page.language", "Language")}: <code>{state.language}</code>
+        {t("repo.page.rendered_at", "Rendered at")}:{" "}
+        {new Date(state.rendered_at).toLocaleString()} ·{" "}
+        {t("repo.page.language", "Language")}: <code>{state.language}</code>
       </p>
 
       <div className="learning-repo-body grid gap-4 md:grid-cols-[220px_minmax(0,1fr)]">
@@ -225,7 +240,11 @@ export default function LearningRepoPage() {
             />
           ))}
           {fileGroups.topics.map(({ folder, paths }) => (
-            <details key={folder} className="learning-repo-topic-group mt-1" open>
+            <details
+              key={folder}
+              className="learning-repo-topic-group mt-1"
+              open
+            >
               <summary>{folder}</summary>
               {paths.map((path) => (
                 <FileButton
@@ -239,7 +258,10 @@ export default function LearningRepoPage() {
             </details>
           ))}
         </aside>
-        <article className="learning-repo-content markdown-body" data-testid="repo-content">
+        <article
+          className="learning-repo-content markdown-body"
+          data-testid="repo-content"
+        >
           <Markdown
             remarkPlugins={[remarkGfm]}
             rehypePlugins={[rehypeSlug, rehypeAutolinkHeadings]}
@@ -293,7 +315,12 @@ interface FileGroups {
  *  surfaced in numbered order so ``01_…`` always sits above
  *  ``02_…``. */
 function groupFiles(files: Record<string, string>): FileGroups {
-  const rootOrder = ["README.md", "LEARNING_STATS.md", "CHEATSHEET.md", "ROADMAP.md"];
+  const rootOrder = [
+    "README.md",
+    "LEARNING_STATS.md",
+    "CHEATSHEET.md",
+    "ROADMAP.md",
+  ];
   const root = rootOrder.filter((name) => name in files);
   const topicMap = new Map<string, string[]>();
   for (const path of Object.keys(files)) {

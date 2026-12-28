@@ -157,6 +157,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 # verifier stays under the cohesion file-size gate; re-exported here so the
 # CHECKS registry and the tests keep importing it from ``verify_docs``.
 from generate_api_reference import check_api_reference  # noqa: E402
+from privacy_statements import check_privacy_statements  # noqa: E402
 from testplan_ids import check as testplan_id_check  # noqa: E402
 from verify_docs_feature_completeness import changelog_versions  # noqa: E402
 from verify_docs_feature_completeness import (  # noqa: E402
@@ -796,6 +797,7 @@ CHECKS = {
     "help-strong-emphasis": lambda r, o: check_strong_emphasis(r, REPO / "docs" / "help"),
     "help-terms": lambda r, o: check_help_terms(r, REPO),
     "privacy-promises": lambda r, o: check_privacy_promises(r, REPO),
+    "privacy-statements": lambda r, o: check_privacy_statements(r, REPO),
     "testplan-parity": lambda r, o: check_testplan_parity(r),
     "testplan-ids": lambda r, o: check_testplan_ids(r),
     "feature-shots": lambda r, o: check_feature_shots(r),

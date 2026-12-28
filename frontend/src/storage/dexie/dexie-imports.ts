@@ -13,10 +13,7 @@ import { ApiError } from "../../api/client";
 import { computeContentHash } from "../../chat_import/content-hash";
 import { getDb, newId, nowIso } from "./db";
 import type { ImportedConversationRow, ImportedMessageRow } from "./db";
-import {
-  rowToImportedConversation,
-  rowToImportedMessage,
-} from "./dexie-rows";
+import { rowToImportedConversation, rowToImportedMessage } from "./dexie-rows";
 import type {
   ImportedConversation,
   ImportedConversationAnalysis,
@@ -129,17 +126,15 @@ export const dexieImports: IStorageService["imports"] = {
     // message of a single import shares the same wall-
     // clock moment (matches the backend's Alembic 0007
     // back-fill).
-    const messageRows: ImportedMessageRow[] = body.messages.map(
-      (msg, idx) => ({
-        id: newId(),
-        conversation_id: conversationId,
-        role: msg.role,
-        content: msg.content,
-        timestamp: msg.timestamp ?? null,
-        order_index: idx,
-        created_at: conv.imported_at,
-      }),
-    );
+    const messageRows: ImportedMessageRow[] = body.messages.map((msg, idx) => ({
+      id: newId(),
+      conversation_id: conversationId,
+      role: msg.role,
+      content: msg.content,
+      timestamp: msg.timestamp ?? null,
+      order_index: idx,
+      created_at: conv.imported_at,
+    }));
     await db.importedMessages.bulkPut(messageRows);
     return rowToImportedConversation(conv);
   },
@@ -222,7 +217,9 @@ export const dexieImports: IStorageService["imports"] = {
         await db.importedConversations.put(updated);
       },
     );
-    return rowToImportedConversation(updated as unknown as ImportedConversationRow);
+    return rowToImportedConversation(
+      updated as unknown as ImportedConversationRow,
+    );
   },
   async remove(conversationId: string): Promise<void> {
     const db = getDb();
@@ -261,7 +258,9 @@ export const dexieImports: IStorageService["imports"] = {
       .equals(conversationId)
       .sortBy("order_index");
     return {
-      ...rowToImportedConversation(updated as unknown as ImportedConversationRow),
+      ...rowToImportedConversation(
+        updated as unknown as ImportedConversationRow,
+      ),
       messages: messages.map(rowToImportedMessage),
     };
   },

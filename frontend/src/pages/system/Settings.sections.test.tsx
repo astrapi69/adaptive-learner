@@ -11,7 +11,14 @@
 
 import "fake-indexeddb/auto";
 
-import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import { MemoryRouter, useLocation, useNavigationType } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -22,7 +29,8 @@ import type { UserSettings } from "../../types";
 
 const mockNavigate = vi.fn();
 vi.mock("react-router", async () => {
-  const actual = await vi.importActual<typeof import("react-router")>("react-router");
+  const actual =
+    await vi.importActual<typeof import("react-router")>("react-router");
   return { ...actual, useNavigate: () => mockNavigate };
 });
 
@@ -30,7 +38,10 @@ const apiGet = vi.fn();
 const apiUsersGet = vi.fn();
 const apiListPurchases = vi.fn(async (..._args: unknown[]) => []);
 vi.mock("../../api/client", async () => {
-  const actual = await vi.importActual<typeof import("../../api/client")>("../../api/client");
+  const actual =
+    await vi.importActual<typeof import("../../api/client")>(
+      "../../api/client",
+    );
   return {
     ...actual,
     api: {
@@ -57,7 +68,8 @@ vi.mock("../../api/client", async () => {
 });
 
 vi.mock("../../storage", async () => {
-  const actual = await vi.importActual<typeof import("../../storage")>("../../storage");
+  const actual =
+    await vi.importActual<typeof import("../../storage")>("../../storage");
   return { ...actual, resolveStorageMode: () => "api" };
 });
 
@@ -92,7 +104,11 @@ function LocationProbe() {
   const { search } = useLocation();
   const navigationType = useNavigationType();
   return (
-    <div data-testid="location-probe" data-search={search} data-navigation-type={navigationType} />
+    <div
+      data-testid="location-probe"
+      data-search={search}
+      data-navigation-type={navigationType}
+    />
   );
 }
 
@@ -133,7 +149,10 @@ function stubIntersectionObserver(): void {
   }
   vi.stubGlobal("IntersectionObserver", FakeIntersectionObserver);
 }
-function fireSpy(intersecting: Record<string, boolean>, prefix = "learning"): void {
+function fireSpy(
+  intersecting: Record<string, boolean>,
+  prefix = "learning",
+): void {
   const entries = Object.entries(intersecting).map(
     ([id, isIntersecting]) =>
       ({
@@ -142,7 +161,8 @@ function fireSpy(intersecting: Record<string, boolean>, prefix = "learning"): vo
       }) as unknown as IntersectionObserverEntry,
   );
   act(() => {
-    for (const callback of spyCallbacks) callback(entries, {} as IntersectionObserver);
+    for (const callback of spyCallbacks)
+      callback(entries, {} as IntersectionObserver);
   });
 }
 
@@ -151,7 +171,11 @@ beforeEach(() => {
   apiGet.mockReset();
   apiGet.mockResolvedValue(BASE);
   apiUsersGet.mockReset();
-  apiUsersGet.mockResolvedValue({ id: "u-1", name: "Ada Lovelace", language: "de" });
+  apiUsersGet.mockResolvedValue({
+    id: "u-1",
+    name: "Ada Lovelace",
+    language: "de",
+  });
   apiListPurchases.mockReset();
   apiListPurchases.mockResolvedValue([]);
   localStorage.setItem("adaptive-learner.user_id", "u-1");
@@ -174,7 +198,9 @@ describe("Settings > Learning section bar (#2961)", () => {
     await screen.findByTestId("settings");
     const panel = screen.getByTestId("settings-panel-learning");
     const nav = within(panel).getByTestId("settings-subnav");
-    expect(nav.getAttribute("aria-label")).toMatch(/^(Learning sections|Lernbereiche)$/);
+    expect(nav.getAttribute("aria-label")).toMatch(
+      /^(Learning sections|Lernbereiche)$/,
+    );
     expect(
       within(nav)
         .getAllByRole("button")
@@ -187,7 +213,9 @@ describe("Settings > Learning section bar (#2961)", () => {
     ]);
     // The bar precedes the first cluster inside the panel.
     expect(panel.firstElementChild).toBe(nav);
-    expect(within(nav).queryByRole("button", { current: "location" })).toBeNull();
+    expect(
+      within(nav).queryByRole("button", { current: "location" }),
+    ).toBeNull();
   });
 
   it("opens a section from the ?section= deep link: chip active + anchor scrolled", async () => {
@@ -197,10 +225,12 @@ describe("Settings > Learning section bar (#2961)", () => {
       "aria-current",
       "location",
     );
-    await waitFor(() => expect(scrolledIds(scrollSpy)).toContain("learning-review"));
-    expect(scrolledIds(scrollSpy).filter((id) => id.startsWith("learning-"))).not.toContain(
-      "learning-basics",
+    await waitFor(() =>
+      expect(scrolledIds(scrollSpy)).toContain("learning-review"),
     );
+    expect(
+      scrolledIds(scrollSpy).filter((id) => id.startsWith("learning-")),
+    ).not.toContain("learning-basics");
   });
 
   it("ignores an unknown ?section= value", async () => {
@@ -210,15 +240,17 @@ describe("Settings > Learning section bar (#2961)", () => {
     expect(document.querySelector("[aria-current='location']")).toBeNull();
     // Give the deferred loop a few frames: nothing may be scrolled.
     await new Promise((resolve) => setTimeout(resolve, 50));
-    expect(scrolledIds(scrollSpy).filter((id) => id.startsWith("learning-"))).toEqual([]);
+    expect(
+      scrolledIds(scrollSpy).filter((id) => id.startsWith("learning-")),
+    ).toEqual([]);
   });
 
   it("drops ?section= when the tab changes", async () => {
     renderSettings("/settings?tab=learning&section=motivation");
     await screen.findByTestId("settings");
-    expect(screen.getByTestId("location-probe").getAttribute("data-search")).toContain(
-      "section=motivation",
-    );
+    expect(
+      screen.getByTestId("location-probe").getAttribute("data-search"),
+    ).toContain("section=motivation");
     fireEvent.click(screen.getByTestId("settings-tab-data"));
     const probe = screen.getByTestId("location-probe");
     expect(probe.getAttribute("data-search")).toBe("?tab=data");
@@ -230,26 +262,32 @@ describe("Settings > Learning section bar (#2961)", () => {
     await screen.findByTestId("settings");
     fireEvent.click(screen.getByTestId("settings-subnav-motivation"));
     const probe = screen.getByTestId("location-probe");
-    expect(probe.getAttribute("data-search")).toBe("?tab=learning&section=motivation");
+    expect(probe.getAttribute("data-search")).toBe(
+      "?tab=learning&section=motivation",
+    );
     expect(probe.getAttribute("data-navigation-type")).toBe("REPLACE");
     expect(screen.getByTestId("settings-subnav-motivation")).toHaveAttribute(
       "aria-current",
       "location",
     );
-    await waitFor(() => expect(scrolledIds(scrollSpy)).toContain("learning-motivation"));
+    await waitFor(() =>
+      expect(scrolledIds(scrollSpy)).toContain("learning-motivation"),
+    );
   });
 
   it("does not scroll while the Learning tab is hidden, then scrolls once it opens", async () => {
     renderSettings("/settings?tab=general&section=review");
     await screen.findByTestId("settings");
     await new Promise((resolve) => setTimeout(resolve, 50));
-    expect(scrolledIds(scrollSpy).filter((id) => id.startsWith("learning-"))).toEqual([]);
+    expect(
+      scrolledIds(scrollSpy).filter((id) => id.startsWith("learning-")),
+    ).toEqual([]);
     // The general tab drops the param on its own switch, so open Learning
     // via the sidebar: no section is requested any more.
     fireEvent.click(screen.getByTestId("settings-tab-learning"));
-    expect(screen.getByTestId("location-probe").getAttribute("data-search")).toBe(
-      "?tab=learning",
-    );
+    expect(
+      screen.getByTestId("location-probe").getAttribute("data-search"),
+    ).toBe("?tab=learning");
   });
 
   // #2966 - scroll-spy: without a section request the chip follows the
@@ -270,7 +308,9 @@ describe("Settings > Learning section bar (#2961)", () => {
       "aria-current",
       "location",
     );
-    expect(screen.getByTestId("settings-subnav-lessons")).not.toHaveAttribute("aria-current");
+    expect(screen.getByTestId("settings-subnav-lessons")).not.toHaveAttribute(
+      "aria-current",
+    );
   });
 
   it("lets the ?section= request win until its deferred scroll settles (#2966)", async () => {
@@ -285,7 +325,9 @@ describe("Settings > Learning section bar (#2961)", () => {
       "aria-current",
       "location",
     );
-    expect(screen.getByTestId("settings-subnav-basics")).not.toHaveAttribute("aria-current");
+    expect(screen.getByTestId("settings-subnav-basics")).not.toHaveAttribute(
+      "aria-current",
+    );
   });
 
   it("hands the active chip to the scroll-spy once the requested cluster is in view (#2966)", async () => {
@@ -313,7 +355,9 @@ describe("Settings > Learning section bar (#2961)", () => {
         "aria-current",
         "location",
       );
-      expect(screen.getByTestId("settings-subnav-review")).not.toHaveAttribute("aria-current");
+      expect(screen.getByTestId("settings-subnav-review")).not.toHaveAttribute(
+        "aria-current",
+      );
     } finally {
       Element.prototype.getBoundingClientRect = original;
     }
@@ -330,7 +374,9 @@ describe("Settings > Data section bar (#3122)", () => {
     await screen.findByTestId("settings");
     const panel = screen.getByTestId("settings-panel-data");
     const nav = within(panel).getByTestId("settings-subnav");
-    expect(nav.getAttribute("aria-label")).toMatch(/^(Data sections|Datenbereiche)$/);
+    expect(nav.getAttribute("aria-label")).toMatch(
+      /^(Data sections|Datenbereiche)$/,
+    );
     expect(
       within(nav)
         .getAllByRole("button")
@@ -344,25 +390,40 @@ describe("Settings > Data section bar (#3122)", () => {
       "settings-subnav-danger",
     ]);
     expect(panel.firstElementChild).toBe(nav);
-    expect(within(nav).queryByRole("button", { current: "location" })).toBeNull();
+    expect(
+      within(nav).queryByRole("button", { current: "location" }),
+    ).toBeNull();
     // The clusters carry the ``data-`` anchors, in the same order.
     expect(
-      Array.from(panel.querySelectorAll("section[id^='data-']")).map((el) => el.id),
-    ).toEqual(["data-sources", "data-sync", "data-offline", "data-backup", "data-cleanup", "data-danger"]);
+      Array.from(panel.querySelectorAll("section[id^='data-']")).map(
+        (el) => el.id,
+      ),
+    ).toEqual([
+      "data-sources",
+      "data-sync",
+      "data-offline",
+      "data-backup",
+      "data-cleanup",
+      "data-danger",
+    ]);
   });
 
   it("keeps every card inside the cluster the #1451 order assigns it", async () => {
     renderSettings("/settings?tab=data");
     await screen.findByTestId("settings");
     const inCluster = (cluster: string, testid: string) =>
-      within(screen.getByTestId(`settings-cluster-data-${cluster}`)).queryByTestId(testid) !== null;
+      within(
+        screen.getByTestId(`settings-cluster-data-${cluster}`),
+      ).queryByTestId(testid) !== null;
     expect(inCluster("sources", "content-repo-section")).toBe(true);
     expect(inCluster("offline", "settings-section-cache")).toBe(true);
     expect(inCluster("offline", "settings-section-max-lesson-size")).toBe(true);
     expect(inCluster("backup", "settings-backup")).toBe(true);
     expect(inCluster("backup", "key-vault-section")).toBe(true);
     expect(inCluster("backup", "export-section")).toBe(true);
-    expect(inCluster("cleanup", "settings-section-paused-retention")).toBe(true);
+    expect(inCluster("cleanup", "settings-section-paused-retention")).toBe(
+      true,
+    );
     expect(inCluster("danger", "settings-danger-zone")).toBe(true);
   });
 
@@ -373,8 +434,12 @@ describe("Settings > Data section bar (#3122)", () => {
       "aria-current",
       "location",
     );
-    await waitFor(() => expect(scrolledIds(scrollSpy)).toContain("data-backup"));
-    expect(scrolledIds(scrollSpy).filter((id) => id.startsWith("learning-"))).toEqual([]);
+    await waitFor(() =>
+      expect(scrolledIds(scrollSpy)).toContain("data-backup"),
+    );
+    expect(
+      scrolledIds(scrollSpy).filter((id) => id.startsWith("learning-")),
+    ).toEqual([]);
   });
 
   it("ignores a Learning section id on the Data tab: no Data chip, no scroll", async () => {
@@ -385,7 +450,9 @@ describe("Settings > Data section bar (#3122)", () => {
     await new Promise((resolve) => setTimeout(resolve, 50));
     // Neither bar scrolls: the Data bar rejects the id, the Learning bar
     // accepts it but its panel is hidden (the scroll waits for the tab).
-    expect(scrolledIds(scrollSpy).filter((id) => /^(data|learning)-/.test(id))).toEqual([]);
+    expect(
+      scrolledIds(scrollSpy).filter((id) => /^(data|learning)-/.test(id)),
+    ).toEqual([]);
   });
 
   it("writes ?section= with replace-state on a chip click and scrolls there", async () => {
@@ -395,16 +462,18 @@ describe("Settings > Data section bar (#3122)", () => {
     const probe = screen.getByTestId("location-probe");
     expect(probe.getAttribute("data-search")).toBe("?tab=data&section=danger");
     expect(probe.getAttribute("data-navigation-type")).toBe("REPLACE");
-    await waitFor(() => expect(scrolledIds(scrollSpy)).toContain("data-danger"));
+    await waitFor(() =>
+      expect(scrolledIds(scrollSpy)).toContain("data-danger"),
+    );
   });
 
   it("drops ?section= when leaving the Data tab", async () => {
     renderSettings("/settings?tab=data&section=cleanup");
     await screen.findByTestId("settings");
     fireEvent.click(screen.getByTestId("settings-tab-learning"));
-    expect(screen.getByTestId("location-probe").getAttribute("data-search")).toBe(
-      "?tab=learning",
-    );
+    expect(
+      screen.getByTestId("location-probe").getAttribute("data-search"),
+    ).toBe("?tab=learning");
   });
 
   it("follows the visible Data cluster when no section is requested (#2966)", async () => {

@@ -35,7 +35,7 @@ Reglas:
 - Al menos un paso de teoría con un `body` en Markdown y al menos cinco ejercicios de al menos dos tipos distintos.
 - Cada entrada de `card_ids` nombra una tarjeta que existe en `cards`.
 - `free_text` tiene al menos dos respuestas aceptadas, `matching` al menos tres pares, `multiple_choice` al menos dos opciones con exactamente una correcta.
-- No añadas campos `stable_id`.
+- No añadas campos `stable_id` ni una clave `$schema`.
 - Escribe caracteres reales (ä, é, ñ, ß), nunca sustitutos ASCII.
 - En una lección de idiomas, el idioma que se aprende y el idioma de las explicaciones deben ser distintos.
 - Indica solo hechos de los que estés seguro. Si dudas, omite el elemento.
@@ -44,12 +44,22 @@ Reglas:
 ## Comprobar el resultado antes de usarlo
 
 - Lee la lección tú mismo. Una IA puede inventar datos o aceptar solo una de varias respuestas correctas; el contenido es responsabilidad tuya.
-- Copia la [plantilla de contenido](https://github.com/astrapi69/adaptive-learner-content-template), pon el archivo en un set y ejecuta `make validate` (estructura y esquema) y `make lint` (las reglas del motor y los mínimos de calidad). Ambos se describen en su [guía de inicio](https://github.com/astrapi69/adaptive-learner-content-template/blob/main/docs/GETTING-STARTED.md). <!-- doc-ref-exempt: make targets of the content template repository, not of this repo -->
+- La app comprueba el formato cuando importas la lección (véase abajo). Antes de publicar lecciones como set, copia además la [plantilla de contenido](https://github.com/astrapi69/adaptive-learner-content-template), pon el archivo en un set y ejecuta `make validate` (estructura y esquema) y `make lint` (las reglas del motor y los mínimos de calidad). Ambos se describen en su [guía de inicio](https://github.com/astrapi69/adaptive-learner-content-template/blob/main/docs/GETTING-STARTED.md). <!-- doc-ref-exempt: make targets of the content template repository, not of this repo -->
 - Opcionalmente, deja que una segunda IA revise la lección con el [prompt de revisión](https://github.com/astrapi69/adaptive-learner-content-template/blob/main/docs/ai-review-prompt-template.md) de la plantilla; comprueba contenido y redacción, no solo la estructura.
-- Para usar la lección en la app, ponla en tu propio repositorio de contenido, véase [Varios repositorios de contenido](../features/content-repos.md).
+
+## Usar la lección en la app
+
+1. Copia el contenido del bloque de código de la respuesta de la IA, sin los tres acentos graves de antes y después, y guárdalo como un archivo cuyo nombre termine en `.json`, por ejemplo `leccion.json`.
+2. En la app, abre **Importar** (`/import`) y haz clic en **Importar lección**. Elige el archivo.
+3. La app comprueba el archivo con el formato de lección antes de guardar nada. Si el archivo encaja, una vista previa muestra el título, el idioma y el número de ejercicios; haz clic en **Importar**. La lección aparece en la misma página bajo **Mis lecciones**, lista para jugarla y para editarla en el creador de lecciones.
+
+Si el archivo no encaja con el formato, la app muestra **Archivo no válido** con una descripción técnica del primer problema que encontró, por ejemplo un campo que falta o un ejercicio que nombra una tarjeta que la lección no tiene. Pega ese mensaje en el chat y pide a la IA que corrija el archivo. Cuando importas el archivo corregido, la app ve que ya existe una lección con ese título y pregunta si quieres **Sobrescribir** o **Importar como copia**.
+
+Un archivo `.json` contiene una lección. En **Mis lecciones** puedes combinar varias de tus lecciones en un set, véase [Mis lecciones](../user-guide/my-lessons.md). Para ofrecer lecciones a otros como set para descargar, ponlas en tu propio repositorio de contenido, véase [Varios repositorios de contenido](../features/content-repos.md).
 
 ## Páginas relacionadas
 
+- [Mis lecciones](../user-guide/my-lessons.md) - importar, jugar, editar y combinar tus propias lecciones
 - [Crear lecciones - visión general](overview.md)
 - [Crear contenido de lecciones (desarrolladores)](../developer/authoring-content.md) - detalles del esquema, assets, tarjetas de código/fórmula
 - [Varios repositorios de contenido](../features/content-repos.md) - conectar un repo propio

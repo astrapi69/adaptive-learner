@@ -41,7 +41,10 @@ export interface BadgeWithProgress {
   // drives the next-tier progress bar for DYNAMIC badges.
   base_tier: string;
   tier: string;
-  tier_thresholds: Record<string, { threshold: number; xp_bonus: number }> | null;
+  tier_thresholds: Record<
+    string,
+    { threshold: number; xp_bonus: number }
+  > | null;
   earned: boolean;
   earned_at: string | null;
   progress: string | null;
@@ -117,7 +120,10 @@ export interface IGamificationNamespace {
   /** #3445 — buy an item: the deduction and the purchase record land in
    *  one transaction. A recorded purchase charges nothing again. Rejects
    *  with ``ApiError(400)`` when the balance is below ``cost``. */
-  purchaseItem(userId: string, input: XpPurchaseInput): Promise<XpPurchaseResult>;
+  purchaseItem(
+    userId: string,
+    input: XpPurchaseInput,
+  ): Promise<XpPurchaseResult>;
   /** #3445 — every recorded purchase of ``userId``, the ownership source. */
   listPurchases(userId: string): Promise<XpPurchaseRecord[]>;
   listBadges(userId: string): Promise<BadgeWithProgress[]>;

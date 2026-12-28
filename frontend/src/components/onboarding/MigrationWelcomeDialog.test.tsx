@@ -17,7 +17,9 @@ const labels: MigrationWelcomeLabels = {
   close: "Close",
 };
 
-function setup(over: Partial<React.ComponentProps<typeof MigrationWelcomeDialog>> = {}) {
+function setup(
+  over: Partial<React.ComponentProps<typeof MigrationWelcomeDialog>> = {},
+) {
   const onImport = vi.fn();
   const onOpenOnline = vi.fn();
   const onStartFresh = vi.fn();

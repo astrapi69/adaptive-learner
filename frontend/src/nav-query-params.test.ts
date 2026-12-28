@@ -86,13 +86,17 @@ function matchRoute(path: string, routes: AppRoute[]): AppRoute | null {
 function readKeys(sources: string[]): Set<string> {
   const constants = new Map<string, string>();
   for (const s of sources) {
-    for (const m of s.matchAll(/\bconst\s+([A-Z][A-Z0-9_]*)\s*=\s*["'`]([a-z_]+)["'`]/g)) {
+    for (const m of s.matchAll(
+      /\bconst\s+([A-Z][A-Z0-9_]*)\s*=\s*["'`]([a-z_]+)["'`]/g,
+    )) {
       constants.set(m[1], m[2]);
     }
   }
   const keys = new Set<string>();
   for (const s of sources) {
-    for (const m of s.matchAll(/\.(?:get|has|getAll)\(\s*(?:["'`]([a-z_]+)["'`]|([A-Z][A-Z0-9_]*))\s*\)/g)) {
+    for (const m of s.matchAll(
+      /\.(?:get|has|getAll)\(\s*(?:["'`]([a-z_]+)["'`]|([A-Z][A-Z0-9_]*))\s*\)/g,
+    )) {
       const key = m[1] ?? constants.get(m[2]);
       if (key) keys.add(key);
     }
@@ -101,14 +105,20 @@ function readKeys(sources: string[]): Set<string> {
 }
 
 /** Every unread or dropped parameter, as ``file: /path?key (reason)``. */
-function findings(written: WrittenParam[], routes: AppRoute[], sources: string[]): string[] {
+function findings(
+  written: WrittenParam[],
+  routes: AppRoute[],
+  sources: string[],
+): string[] {
   const read = readKeys(sources);
   const out: string[] = [];
   for (const w of written) {
     const route = matchRoute(w.path, routes);
     if (!route) continue;
-    if (route.redirect) out.push(`${w.file}: ${w.path}?${w.key} (redirect drops the query)`);
-    else if (!read.has(w.key)) out.push(`${w.file}: ${w.path}?${w.key} (never read)`);
+    if (route.redirect)
+      out.push(`${w.file}: ${w.path}?${w.key} (redirect drops the query)`);
+    else if (!read.has(w.key))
+      out.push(`${w.file}: ${w.path}?${w.key} (never read)`);
   }
   return out;
 }
@@ -118,7 +128,8 @@ function sourceFiles(dir: string): string[] {
   for (const name of readdirSync(dir)) {
     const full = join(dir, name);
     if (statSync(full).isDirectory()) files.push(...sourceFiles(full));
-    else if (/\.tsx?$/.test(name) && !/\.test\.tsx?$/.test(name)) files.push(full);
+    else if (/\.tsx?$/.test(name) && !/\.test\.tsx?$/.test(name))
+      files.push(full);
   }
   return files;
 }
@@ -142,15 +153,19 @@ describe("nav query-param helpers", () => {
   });
 
   it("collects every key of a template target", () => {
-    const src = "go(`/progress?tab=paths&curriculum=${encodeURIComponent(id)}`);";
-    expect(writtenParams("a.ts", src).map((w) => `${w.path}?${w.key}`)).toEqual([
-      "/progress?tab",
-      "/progress?curriculum",
-    ]);
+    const src =
+      "go(`/progress?tab=paths&curriculum=${encodeURIComponent(id)}`);";
+    expect(writtenParams("a.ts", src).map((w) => `${w.path}?${w.key}`)).toEqual(
+      ["/progress?tab", "/progress?curriculum"],
+    );
   });
 
   it.each([
-    ["a redirect target (#3659)", "go(`/curriculum?id=${id}`)", "redirect drops the query"],
+    [
+      "a redirect target (#3659)",
+      "go(`/curriculum?id=${id}`)",
+      "redirect drops the query",
+    ],
     ["an unread key (#3660)", 'navigate("/progress?share=1")', "never read"],
   ])("reports %s", (_label, src, reason) => {
     const out = findings(writtenParams("a.ts", src), routes, ['p.get("tab")']);
@@ -161,7 +176,10 @@ describe("nav query-param helpers", () => {
   it.each([
     ["a read key", 'navigate("/progress?tab=stats")'],
     ["a dynamic route segment", "navigate(`/review/${id}?quick=1`)"],
-    ["an API path that is no app route", "fetch(`/backup/export?user_id=${u}`)"],
+    [
+      "an API path that is no app route",
+      "fetch(`/backup/export?user_id=${u}`)",
+    ],
     ["a key read through a constant", 'navigate("/progress?section=a")'],
   ])("passes %s", (_label, src) => {
     const sources = [
@@ -178,7 +196,9 @@ describe("internal links only write parameters that are read (#3660)", () => {
   const files = sourceFiles(SRC);
   const sources = files.map((f) => readFileSync(f, "utf8"));
   const routes = parseRoutes(readFileSync(join(SRC, "App.tsx"), "utf8"));
-  const written = files.flatMap((f, i) => writtenParams(relative(SRC, f), sources[i]));
+  const written = files.flatMap((f, i) =>
+    writtenParams(relative(SRC, f), sources[i]),
+  );
   const checked = written.filter((w) => matchRoute(w.path, routes) !== null);
 
   it("found the routes and the written parameters it checks", () => {

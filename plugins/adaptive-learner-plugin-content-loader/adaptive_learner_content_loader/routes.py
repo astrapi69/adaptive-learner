@@ -239,6 +239,12 @@ class SetEntryResponse(BaseModel):
     # without them reads ``authored`` with no evaluation, as there.
     review_status: str = "authored"
     evaluation: dict[str, object] | None = None
+    # #4148 - the set is cached, and its source answered without listing it.
+    # Listing state, not a manifest field; the set stays listed and playable.
+    retired: bool = False
+    # #4145 - the set's source answered and lists it, cached or not. Listing
+    # state like ``retired``; the backup references only such a set.
+    offered: bool = False
 
     @classmethod
     def from_entry(cls, entry: SetEntry) -> SetEntryResponse:
@@ -274,6 +280,8 @@ class SetEntryResponse(BaseModel):
                 if entry.set.evaluation
                 else None
             ),
+            retired=entry.retired,
+            offered=entry.offered,
         )
 
 

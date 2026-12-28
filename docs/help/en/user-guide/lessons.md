@@ -22,6 +22,12 @@ available set; click one to download it. The set is cached locally
 browser-only mode), so you can learn offline after the first
 download.
 
+If a source stops offering a set you have downloaded, the set stays
+in your content with your progress, and you can keep learning with
+it; the app tells you once. Only a source that answered counts: while
+a source is offline or cannot be reached, nothing changes. A backup
+keeps such a set in full, because it can no longer be downloaded.
+
 The bundled library keeps growing across multiple content
 languages and domains; the set browser shows the current
 inventory. Every release adds more - see the
@@ -93,7 +99,7 @@ step by step through each card and exercise:
    - **Picture choice** - pick the image that matches the prompt.
    - **Free text** - type the answer.
    - **Word tiles** - assemble a sentence from tiles.
-   - **Cloze** - fill a gap in the sentence (generated
+   - **Cloze** - fill the gaps in a sentence (also generated
      specifically from your mistakes, see below).
    - **Multiple choice** - pick one or (depending on the task)
      several correct answers.
@@ -109,13 +115,17 @@ transparency: you can see why the adaptive generator may surface
 a card earlier or more often - the badge never changes scoring or
 ordering.
 
-A **cloze** gap comes in three flavours: *type* the answer,
-*select* one option from a list, or - when several answers are
+A **cloze** gap comes in four flavours: *type* the answer,
+*select* one option from a list, fill the gaps from a
+[word bank](#word-bank), or - when several answers are
 correct - **"select all that apply"** (a multi-select / checkbox
 gap that is only marked right when you pick exactly the correct
 set, no more and no fewer). The multi-answer variant lets authors
 write questions like *"Which of these are prime? 2, 4, 5, 9"*
 without a separate "multiple choice" exercise type.
+When you build a lesson yourself, you choose between typing, picking
+an option and the word bank in the exercise editor, and enter the
+wrong answers there.
 
 A progress bar at the top tracks how far you are in the lesson.
 You can stop at any time - your progress is saved per step and
@@ -125,6 +135,36 @@ it over. A run started in another mode does not continue as an
 exam either, and an exam run does not continue as practice; the
 lesson starts over instead. You can still change the mode until
 the run's first answer.
+
+### Cloze with a word bank {#word-bank}
+
+A **word bank** is a choice of ready-made words below a sentence with
+blanks. Instead of typing the answer, you place the right word in each
+blank. There are often more words than blanks: the rest are wrong and
+stay where they are.
+
+| Part | Example |
+|---|---|
+| Sentence | `We ___ to the cinema ___ Saturday.` |
+| Word bank | `goes`, `on`, `go`, `in` |
+| Correct | We **go** to the cinema **on** Saturday. |
+
+How to answer:
+
+1. Tap a word. It fills the next empty blank and fades in the word bank.
+2. If it does not fit, tap the filled blank: the word goes back to the
+   word bank.
+3. When every blank is filled, tap **Check**. Correct blanks turn green,
+   wrong ones red.
+
+With the keyboard, press **Tab** to reach a word and **Enter** to place
+it.
+
+With **word tiles** you build the whole sentence from tiles. With a word
+bank the sentence is already there and only the blanks are open.
+
+To build such an exercise yourself, see
+[Create a cloze with a word bank](../content-creation/overview.md#word-bank-exercise).
 
 ### Enter shortcut
 

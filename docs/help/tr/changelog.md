@@ -1,4 +1,4 @@
-# Yenilikler (v1.61 – v2.19)
+# Yenilikler (v1.61 – v2.20)
 
 v1.61.0'dan bu yana çıkan sürümlere kullanıcı odaklı bir genel bakış.
 Sürüm başına eksiksiz, teknik notlar
@@ -6,6 +6,30 @@ Sürüm başına eksiksiz, teknik notlar
 altında bulunur.
 
 ---
+
+## v2.20.0 - Tablolar derse dönüşüyor, kalıcı bilgi
+
+- **Tablo içe aktar**: İçerik > İçe aktar altında Excel, LibreOffice ya da
+  Google Sheets hücrelerini yapıştır veya bir CSV dosyası seç. Sütunlarda
+  ne olduğunu belirt, uygulama dersleri oluşturur.
+- **Set gönder**: Kendi setindeki „Gönder“, cihazının paylaşım menüsünü seti
+  dosya olarak ekleyip açar.
+- **Yazarken önizleme**: Ders oluşturucu, alıştırmayı öğrenenin göreceği
+  gibi gösterir; düzenleyicinin yanında ya da telefonda bir geçiş düğmesinin
+  arkasında.
+- **Kelime bankası**: Boşluk doldurma alıştırması, yazmadan, bir bankadaki
+  kelimelerle yanıtlanabilir. Nasıl yanıtlanacağını ders oluşturucuda
+  seçersin.
+- **Kalıcı olan**: İstatistik sayfası, zamanı gelen tekrarlardan kaçını
+  ipucu olmadan doğru yanıtladığını ve bunun öğrenme saati başına kaç
+  ettiğini gösterir.
+- **Daha küçük yedekler**: İndirilen setler yedeğe başvuru olarak girer ve
+  geri yüklerken yeniden indirilir. „İndirilen içeriği dahil et“ ile
+  tamamı girer. Yedek biçimi artık 1.12.0; eski yedekler yine geri
+  yüklenebilir.
+- **Düzeltildi**: Biten bir ders artık duraklatılmış görünmez. Bir seçenek
+  seçince sayfa artık kaymaz. Sesli okuma artık başka bir dilin sesini
+  kullanmaz. Bozuk bir ders artık setindeki diğer dersleri gizlemez.
 
 ## v2.19.0 - Günlük plan, bağlamıyla tekrar
 

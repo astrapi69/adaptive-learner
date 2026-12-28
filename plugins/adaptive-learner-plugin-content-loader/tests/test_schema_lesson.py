@@ -1193,3 +1193,32 @@ class TestExerciseVariables:
         node = schema["$defs"]["ExerciseVariable"]
         assert "name" in node["properties"]
         assert node.get("required") == ["name"]
+
+
+def test_cloze_tiles_lesson_keeps_its_word_bank_through_the_api_model() -> None:
+    """#3927: API mode serves the fields the word bank is built from."""
+    exercise = {
+        "id": "ex-drill",
+        "type": "cloze",
+        "cloze_mode": "tiles",
+        "prompt": "Same pattern",
+        "sentence": "Wir ___ ___ Kino.",
+        "blanks": [{"accept": ["gehen"]}, {"accept": ["ins"]}],
+        "distractors": ["geht"],
+        "case_sensitive": True,
+        "examples": [{"content": "Ich gehe ins Museum."}],
+    }
+    lesson = dict_to_lesson(
+        {
+            "id": "drill",
+            "title": "Drill",
+            "target_language": "de",
+            "source_language": "en",
+            "steps": [{"id": "s1", "type": "exercise", "exercise": exercise}],
+        }
+    )
+    served = lesson_to_dict(lesson)["steps"][0]["exercise"]
+    assert served["cloze_mode"] == "tiles"
+    assert [blank["accept"] for blank in served["blanks"]] == [["gehen"], ["ins"]]
+    assert served["distractors"] == ["geht"]
+    assert served["case_sensitive"] is True

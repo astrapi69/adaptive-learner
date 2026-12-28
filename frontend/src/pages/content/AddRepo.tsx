@@ -96,23 +96,28 @@ export default function AddRepo() {
       total: 0,
     });
     try {
-      const result = await connectPublicRepo({ url, branch }, (p: SyncProgress) => {
-        const { key, fallback } = syncPhaseI18n(p.phase);
-        setProgress({ label: t(key, fallback), current: p.current, total: p.total });
-      });
+      const result = await connectPublicRepo(
+        { url, branch },
+        (p: SyncProgress) => {
+          const { key, fallback } = syncPhaseI18n(p.phase);
+          setProgress({
+            label: t(key, fallback),
+            current: p.current,
+            total: p.total,
+          });
+        },
+      );
       if (!result.ok) {
         setError(
-          t("content_repo.validation.failed", "Validation failed: {reason}").replace(
-            "{reason}",
-            repoValidationReasonText(result.validation, t),
-          ),
+          t(
+            "content_repo.validation.failed",
+            "Validation failed: {reason}",
+          ).replace("{reason}", repoValidationReasonText(result.validation, t)),
         );
         return;
       }
       const { source } = result;
-      notify.success(
-        t("content_repo.added", "Repository added."),
-      );
+      notify.success(t("content_repo.added", "Repository added."));
       if (set) {
         // #1572 — verify the shared set actually exists in the freshly
         // connected repo before navigating; a stale/renamed slug gets a clear
@@ -167,7 +172,10 @@ export default function AddRepo() {
       <div className="mx-auto mt-10 max-w-md rounded-md border border-[var(--border)] bg-[var(--surface)] p-6">
         <h1 className="m-0 text-xl font-semibold">
           {hasSet
-            ? t("content_repo.add_link.title_set", "Connect repository and open set?")
+            ? t(
+                "content_repo.add_link.title_set",
+                "Connect repository and open set?",
+              )
             : t("content_repo.add_link.title", "Add this content repository?")}
         </h1>
         {parsed ? (
@@ -181,7 +189,10 @@ export default function AddRepo() {
                     "content_repo.add_link.body_set",
                     "Connect the repository '{repo}' and open the set '{set}'.",
                   )
-                    .replace("{repo}", userRepoSource(parsed.owner, parsed.repo))
+                    .replace(
+                      "{repo}",
+                      userRepoSource(parsed.owner, parsed.repo),
+                    )
                     .replace("{set}", set)
                 : t(
                     "content_repo.add_link.body",
@@ -209,7 +220,10 @@ export default function AddRepo() {
                 data-testid="add-repo-progress"
               >
                 <span className="flex items-center gap-2 text-sm text-[var(--fg-muted)]">
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  <Loader2
+                    className="h-4 w-4 animate-spin"
+                    aria-hidden="true"
+                  />
                   {progress.total > 0
                     ? `${progress.label} (${progress.current}/${progress.total})`
                     : progress.label}
@@ -233,7 +247,10 @@ export default function AddRepo() {
                 data-testid="add-repo-connect"
               >
                 {hasSet
-                  ? t("content_repo.action.connect_and_open", "Connect and open")
+                  ? t(
+                      "content_repo.action.connect_and_open",
+                      "Connect and open",
+                    )
                   : t("content_repo.action.connect", "Connect repository")}
               </Button>
               <Button

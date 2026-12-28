@@ -1,7 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 
 import type { InviteCodeFile } from "./invite-codes";
-import { redeemInvite, redeemInviteInput, type RedeemDeps } from "./redeem-invite";
+import {
+  redeemInvite,
+  redeemInviteInput,
+  type RedeemDeps,
+} from "./redeem-invite";
 
 function makeFile(overrides: Partial<InviteCodeFile> = {}): InviteCodeFile {
   return {
@@ -20,9 +24,18 @@ function makeFile(overrides: Partial<InviteCodeFile> = {}): InviteCodeFile {
 function makeDeps(overrides: Partial<RedeemDeps> = {}): RedeemDeps {
   return {
     fetchInviteCode: vi.fn(async () => makeFile()),
-    validateUserRepo: vi.fn(async () => ({ ok: true, setCount: 3, lessonCount: 30 })),
+    validateUserRepo: vi.fn(async () => ({
+      ok: true,
+      setCount: 3,
+      lessonCount: 30,
+    })),
     addUserRepo: vi.fn(async () => []),
-    syncUserRepo: vi.fn(async () => ({ setCount: 3, lessonCount: 30, trust: 1 as const, retiredArchived: 0 })),
+    syncUserRepo: vi.fn(async () => ({
+      setCount: 3,
+      lessonCount: 30,
+      trust: 1 as const,
+      retiredArchived: 0,
+    })),
     recordRedemption: vi.fn(async () => undefined),
     resolveRepoToken: vi.fn(() => ""),
     writeRepoToken: vi.fn(() => undefined),
@@ -45,14 +58,18 @@ describe("redeemInvite", () => {
       setCount: 3,
       lessonCount: 30,
     });
-    const added = (deps.addUserRepo as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    const added = (deps.addUserRepo as ReturnType<typeof vi.fn>).mock
+      .calls[0][0];
     expect(added).toMatchObject({
       owner: "coach",
       repo: "deutsch-b1",
       shared_via_invite: true,
       trust: 1,
     });
-    expect(deps.syncUserRepo).toHaveBeenCalledWith("coach/deutsch-b1", undefined);
+    expect(deps.syncUserRepo).toHaveBeenCalledWith(
+      "coach/deutsch-b1",
+      undefined,
+    );
     expect(deps.recordRedemption).toHaveBeenCalledWith({
       code: "DEUTSCH-8X4K",
       repo: "coach/deutsch-b1",
@@ -62,7 +79,9 @@ describe("redeemInvite", () => {
 
   it("fails with no_repo when the code carries no repo", async () => {
     const deps = makeDeps();
-    expect(await redeemInvite({ code: "DEUTSCH-8X4K" }, undefined, deps)).toEqual({
+    expect(
+      await redeemInvite({ code: "DEUTSCH-8X4K" }, undefined, deps),
+    ).toEqual({
       ok: false,
       reason: "no_repo",
     });
@@ -82,7 +101,11 @@ describe("redeemInvite", () => {
       fetchInviteCode: vi.fn(async () => makeFile({ deactivated: true })),
     });
     expect(
-      await redeemInvite({ code: "DEUTSCH-8X4K", repo: "coach/deutsch-b1" }, undefined, deps),
+      await redeemInvite(
+        { code: "DEUTSCH-8X4K", repo: "coach/deutsch-b1" },
+        undefined,
+        deps,
+      ),
     ).toEqual({ ok: false, reason: "inactive" });
     expect(deps.addUserRepo).not.toHaveBeenCalled();
   });
@@ -91,9 +114,17 @@ describe("redeemInvite", () => {
     const deps = makeDeps({
       fetchInviteCode: vi.fn(async () => makeFile({ token: "ghp_embedded" })),
     });
-    await redeemInvite({ code: "DEUTSCH-8X4K", repo: "coach/deutsch-b1" }, undefined, deps);
-    expect(deps.writeRepoToken).toHaveBeenCalledWith("coach/deutsch-b1", "ghp_embedded");
-    const added = (deps.addUserRepo as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    await redeemInvite(
+      { code: "DEUTSCH-8X4K", repo: "coach/deutsch-b1" },
+      undefined,
+      deps,
+    );
+    expect(deps.writeRepoToken).toHaveBeenCalledWith(
+      "coach/deutsch-b1",
+      "ghp_embedded",
+    );
+    const added = (deps.addUserRepo as ReturnType<typeof vi.fn>).mock
+      .calls[0][0];
     expect(added.coach).toBe(true);
   });
 
@@ -115,7 +146,12 @@ describe("redeemInvite", () => {
       ok: false,
       reason: "validate_failed",
       detail: "Repository unreachable.",
-      validation: {ok: false, setCount: 0, lessonCount: 0, reason: "Repository unreachable."},
+      validation: {
+        ok: false,
+        setCount: 0,
+        lessonCount: 0,
+        reason: "Repository unreachable.",
+      },
     });
     expect(deps.addUserRepo).not.toHaveBeenCalled();
   });
@@ -127,7 +163,11 @@ describe("redeemInvite", () => {
       }),
     });
     expect(
-      await redeemInvite({ code: "DEUTSCH-8X4K", repo: "coach/deutsch-b1" }, undefined, deps),
+      await redeemInvite(
+        { code: "DEUTSCH-8X4K", repo: "coach/deutsch-b1" },
+        undefined,
+        deps,
+      ),
     ).toEqual({ ok: false, reason: "error", detail: "network down" });
   });
 });

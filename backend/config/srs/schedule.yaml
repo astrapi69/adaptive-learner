@@ -1,0 +1,25 @@
+# The spaced-repetition schedule: the one source (#4176).
+#
+# The backend reads this file (app/services/srs_schedule.py). The frontend
+# reads its generated copy frontend/src/data/srs/schedule.json, written by
+# `make sync-srs` and checked by `make sync-srs-check`: edit here, then run
+# the sync and commit both. The shared cases in
+# tests/fixtures/srs-parity/cases.json state the contract; a change here
+# changes them too.
+
+# Review interval in days, indexed by the correct streak. The last band is
+# open-ended: every streak at or above its index takes it. Bands for 14
+# and 30 days are reserved for a future mastery-relapse track.
+interval_days_by_streak: [1, 3, 7]
+
+# #594 Hint Economy: a hint-assisted answer is weaker, so the next review
+# comes sooner. The interval is multiplied by this factor.
+hint_interval_factor: 0.5
+
+# #1040 Exam mode: a correct exam answer is stronger evidence, so the next
+# review comes later. The inverse of the hint factor.
+exam_interval_factor: 2.0
+
+# Consecutive correct answers at which an element counts as mastered and
+# leaves the review queue.
+mastery_threshold: 3

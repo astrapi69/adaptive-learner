@@ -7,7 +7,10 @@
  * No token is involved; a private repo is added in Settings with its token.
  */
 
-import { validateUserRepo, type RepoValidationResult } from "../content-repo-validate";
+import {
+  validateUserRepo,
+  type RepoValidationResult,
+} from "../content-repo-validate";
 import {
   addUserRepo,
   parseGitHubRepoUrl,
@@ -45,7 +48,10 @@ export async function connectPublicRepo(
 ): Promise<ConnectRepoResult> {
   const parsed = parseGitHubRepoUrl(input.url);
   if (!parsed) throw new Error(`"${input.url}" is not a GitHub repository.`);
-  const validation = await validateUserRepo({ ...parsed, branch: input.branch });
+  const validation = await validateUserRepo({
+    ...parsed,
+    branch: input.branch,
+  });
   if (!validation.ok) return { ok: false, validation };
   await addUserRepo({
     url: input.url,

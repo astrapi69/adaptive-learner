@@ -79,7 +79,7 @@ function secureRandomInt(maxExclusive: number): number {
     return value % maxExclusive;
   }
   // crypto unavailable (very old/locked-down runtime): best-effort fallback.
-  return Math.floor((Date.now() % 1000) / 1000 * maxExclusive) % maxExclusive;
+  return Math.floor(((Date.now() % 1000) / 1000) * maxExclusive) % maxExclusive;
 }
 
 /**
@@ -220,14 +220,20 @@ export function redeemStatusI18n(status: Exclude<RedeemStatus, "ok">): {
 } {
   switch (status) {
     case "expired":
-      return { key: "invitation_code.error.expired", fallback: "This invitation code has expired." };
+      return {
+        key: "invitation_code.error.expired",
+        fallback: "This invitation code has expired.",
+      };
     case "inactive":
       return {
         key: "invitation_code.error.inactive",
         fallback: "This invitation code is no longer active.",
       };
     case "full":
-      return { key: "invitation_code.error.full", fallback: "This invitation code is full." };
+      return {
+        key: "invitation_code.error.full",
+        fallback: "This invitation code is full.",
+      };
   }
 }
 
@@ -255,7 +261,8 @@ export function buildInviteLink(
     code: normalizeInviteCode(parts.code),
     repo: parts.repo,
   });
-  if (parts.branch && parts.branch !== "main") query.set("branch", parts.branch);
+  if (parts.branch && parts.branch !== "main")
+    query.set("branch", parts.branch);
   return `${base}/invite?${query.toString()}`;
 }
 

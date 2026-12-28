@@ -1,6 +1,6 @@
 /** Tests for the persistent viewport/tap diagnostics log (#2782). */
 
-import {afterEach, beforeEach, describe, expect, it} from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import {
   appendVvLogEntry,
@@ -14,7 +14,7 @@ import {
 const LOG_KEY = "adaptive-learner.vv_diag_log";
 
 function tap(deltaY: number): Parameters<typeof appendVvLogEntry>[0] {
-  return {kind: "tap", ts: 1735689600000, fix: "off", deltaY, tag: "button"};
+  return { kind: "tap", ts: 1735689600000, fix: "off", deltaY, tag: "button" };
 }
 
 describe("vv-log", () => {

@@ -37,7 +37,9 @@ function review(overrides: Partial<SetReview> = {}): SetReview {
   };
 }
 
-function renderReport(props: Partial<React.ComponentProps<typeof ReviewReport>> = {}) {
+function renderReport(
+  props: Partial<React.ComponentProps<typeof ReviewReport>> = {},
+) {
   return render(
     <MemoryRouter>
       <ReviewReport review={review()} t={t} testIdPrefix="rr" {...props} />
@@ -91,9 +93,18 @@ describe("ReviewReport (#3124)", () => {
   });
 
   it("renders the action links only when their routes are given", () => {
-    const { unmount } = renderReport({ practiceHref: "/review/s1", backHref: "/content/set/s1" });
-    expect(screen.getByTestId("rr-practice")).toHaveAttribute("href", "/review/s1");
-    expect(screen.getByTestId("rr-back")).toHaveAttribute("href", "/content/set/s1");
+    const { unmount } = renderReport({
+      practiceHref: "/review/s1",
+      backHref: "/content/set/s1",
+    });
+    expect(screen.getByTestId("rr-practice")).toHaveAttribute(
+      "href",
+      "/review/s1",
+    );
+    expect(screen.getByTestId("rr-back")).toHaveAttribute(
+      "href",
+      "/content/set/s1",
+    );
     unmount();
     renderReport();
     expect(screen.queryByTestId("rr-practice")).toBeNull();
@@ -105,7 +116,9 @@ describe("ReviewReport (#3124)", () => {
     ["no review at all", null],
   ])("renders the empty state for %s", (_name, value) => {
     renderReport({ review: value });
-    expect(screen.getByTestId("rr-empty")).toHaveTextContent("No mistakes recorded");
+    expect(screen.getByTestId("rr-empty")).toHaveTextContent(
+      "No mistakes recorded",
+    );
     expect(screen.queryByTestId("rr-report")).toBeNull();
   });
 });
@@ -146,12 +159,16 @@ describe("ReviewReport element label (#4138)", () => {
 
   it("falls back to the correct answer when no label was resolved", () => {
     renderReport({ review: review({ weakAreas: [weak()] }) });
-    expect(screen.getByTestId("rr-weak-area-label")).toHaveTextContent("la maison");
+    expect(screen.getByTestId("rr-weak-area-label")).toHaveTextContent(
+      "la maison",
+    );
     expect(screen.queryByText("opt-mxach1i604pqc")).toBeNull();
   });
 
   it("falls back to the element key when there is no label and no answer", () => {
-    renderReport({ review: review({ weakAreas: [weak({ correctAnswer: "" })] }) });
+    renderReport({
+      review: review({ weakAreas: [weak({ correctAnswer: "" })] }),
+    });
     expect(screen.getByTestId("rr-weak-area-label")).toHaveTextContent(
       "opt-mxach1i604pqc",
     );

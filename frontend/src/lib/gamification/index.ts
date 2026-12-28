@@ -1,8 +1,17 @@
 export { isFirstAttempt } from "./first-attempt";
-export { GAMIFICATION_PREF_KEYS, readGamificationPrefs, setBadgeNotifications, setXpNotifications } from "./gamificationPref";
+export {
+  GAMIFICATION_PREF_KEYS,
+  readGamificationPrefs,
+  setBadgeNotifications,
+  setXpNotifications,
+} from "./gamificationPref";
 export type { GamificationPrefs } from "./gamificationPref";
 export { calculateLessonSessionXp, computeStars } from "./lesson-xp";
-export type { CalculateLessonSessionXpInput, XPAward, XPBreakdown } from "./lesson-xp";
+export type {
+  CalculateLessonSessionXpInput,
+  XPAward,
+  XPBreakdown,
+} from "./lesson-xp";
 export { buildLevelMilestones } from "./levelMilestones";
 export type { LevelMilestone } from "./levelMilestones";
 export { createSelectionStore } from "./selection-store";

@@ -19,63 +19,66 @@
  * instead of the core ``exercise.tiles`` field.
  */
 
-import type {ContentLessonExercise} from "../../../storage/types";
+import type { ContentLessonExercise } from "../../../storage/types";
 
 /** The adopted extension type; declared as ``ext:al-audio-tiles@<major>``. */
 export const AUDIO_TILES_EXT_TYPE = "ext:al-audio-tiles";
 
 /** The ``ext_payload`` shape ``ext:al-audio-tiles`` expects. */
 export interface AudioTilesPayload {
-    /** Relative ``assets/`` path or embedded ``data:audio/…`` URI of the
-     *  source-language sentence. */
-    audio: string;
-    /** Target-language words to arrange, in canonical order. */
-    tiles: string[];
-    /** Alternative accepted orderings, each a permutation of
-     *  ``[0..tiles.length - 1]``. Omitted = only the canonical order. */
-    accept_orderings?: number[][];
+  /** Relative ``assets/`` path or embedded ``data:audio/…`` URI of the
+   *  source-language sentence. */
+  audio: string;
+  /** Target-language words to arrange, in canonical order. */
+  tiles: string[];
+  /** Alternative accepted orderings, each a permutation of
+   *  ``[0..tiles.length - 1]``. Omitted = only the canonical order. */
+  accept_orderings?: number[][];
 }
 
 /** Whether ``ordering`` is a permutation of ``[0..tileCount - 1]``. */
 function isPermutation(ordering: number[], tileCount: number): boolean {
-    const expected = Array.from({length: tileCount}, (_unused, index) => index);
-    const sorted = [...ordering].sort((a, b) => a - b);
-    return (
-        sorted.length === expected.length &&
-        sorted.every((value, index) => value === expected[index])
-    );
+  const expected = Array.from({ length: tileCount }, (_unused, index) => index);
+  const sorted = [...ordering].sort((a, b) => a - b);
+  return (
+    sorted.length === expected.length &&
+    sorted.every((value, index) => value === expected[index])
+  );
 }
 
 /** Read the payload, or null when it is not shaped right (``audio`` string +
  *  ``tiles`` string[], with an optional ``accept_orderings`` number[][]). */
 export function asAudioTilesPayload(
-    exercise: ContentLessonExercise,
+  exercise: ContentLessonExercise,
 ): AudioTilesPayload | null {
-    const payload = exercise.ext_payload;
-    if (!payload) return null;
-    if (typeof payload.audio !== "string") return null;
-    const rawTiles = payload.tiles;
-    if (!Array.isArray(rawTiles) || !rawTiles.every((tile) => typeof tile === "string")) {
-        return null;
+  const payload = exercise.ext_payload;
+  if (!payload) return null;
+  if (typeof payload.audio !== "string") return null;
+  const rawTiles = payload.tiles;
+  if (
+    !Array.isArray(rawTiles) ||
+    !rawTiles.every((tile) => typeof tile === "string")
+  ) {
+    return null;
+  }
+  const rawOrderings = payload.accept_orderings;
+  if (rawOrderings !== undefined) {
+    if (
+      !Array.isArray(rawOrderings) ||
+      !rawOrderings.every(
+        (ordering) =>
+          Array.isArray(ordering) &&
+          ordering.every((index) => typeof index === "number"),
+      )
+    ) {
+      return null;
     }
-    const rawOrderings = payload.accept_orderings;
-    if (rawOrderings !== undefined) {
-        if (
-            !Array.isArray(rawOrderings) ||
-            !rawOrderings.every(
-                (ordering) =>
-                    Array.isArray(ordering) &&
-                    ordering.every((index) => typeof index === "number"),
-            )
-        ) {
-            return null;
-        }
-    }
-    return {
-        audio: payload.audio,
-        tiles: rawTiles as string[],
-        accept_orderings: rawOrderings as number[][] | undefined,
-    };
+  }
+  return {
+    audio: payload.audio,
+    tiles: rawTiles as string[],
+    accept_orderings: rawOrderings as number[][] | undefined,
+  };
 }
 
 /** ENGINE half: validate one ``ext:al-audio-tiles`` payload. Mirrors the
@@ -83,27 +86,27 @@ export function asAudioTilesPayload(
  *  ``-TILES`` / ``-ORDERINGS``. Returns human-readable messages; empty when
  *  valid. */
 export function audioTilesPayloadErrors(
-    exercise: ContentLessonExercise,
+  exercise: ContentLessonExercise,
 ): string[] {
-    const payload = asAudioTilesPayload(exercise);
-    if (!payload) {
-        return [
-            `'${exercise.id}' needs 'ext_payload' with audio (string) and tiles (string[])`,
-        ];
+  const payload = asAudioTilesPayload(exercise);
+  if (!payload) {
+    return [
+      `'${exercise.id}' needs 'ext_payload' with audio (string) and tiles (string[])`,
+    ];
+  }
+  const payloadErrors: string[] = [];
+  if (payload.audio.trim() === "") {
+    payloadErrors.push(`'${exercise.id}' needs a non-empty audio reference`);
+  }
+  if (payload.tiles.length < 2) {
+    payloadErrors.push(`'${exercise.id}' needs at least 2 tiles`);
+  }
+  for (const ordering of payload.accept_orderings ?? []) {
+    if (!isPermutation(ordering, payload.tiles.length)) {
+      payloadErrors.push(
+        `'${exercise.id}' accept_orderings entry ${JSON.stringify(ordering)} must be a permutation of [0..${payload.tiles.length - 1}]`,
+      );
     }
-    const payloadErrors: string[] = [];
-    if (payload.audio.trim() === "") {
-        payloadErrors.push(`'${exercise.id}' needs a non-empty audio reference`);
-    }
-    if (payload.tiles.length < 2) {
-        payloadErrors.push(`'${exercise.id}' needs at least 2 tiles`);
-    }
-    for (const ordering of payload.accept_orderings ?? []) {
-        if (!isPermutation(ordering, payload.tiles.length)) {
-            payloadErrors.push(
-                `'${exercise.id}' accept_orderings entry ${JSON.stringify(ordering)} must be a permutation of [0..${payload.tiles.length - 1}]`,
-            );
-        }
-    }
-    return payloadErrors;
+  }
+  return payloadErrors;
 }

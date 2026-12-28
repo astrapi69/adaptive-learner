@@ -1,4 +1,4 @@
-import {useLocation} from "react-router";
+import { useLocation } from "react-router";
 
 /**
  * True while the user is inside an active learning surface — a
@@ -16,19 +16,19 @@ import {useLocation} from "react-router";
  * Prefix-matched (not exact) so the dynamic params don't matter.
  */
 export const LESSON_ROUTE_PREFIXES: readonly string[] = [
-    "/lesson/",
-    "/review/",
-    "/adaptive-lesson/",
-    "/shuffle-lesson/",
-    "/endless-lesson/",
-    "/error-replay/",
+  "/lesson/",
+  "/review/",
+  "/adaptive-lesson/",
+  "/shuffle-lesson/",
+  "/endless-lesson/",
+  "/error-replay/",
 ];
 
 export function isLessonRoute(pathname: string): boolean {
-    return LESSON_ROUTE_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+  return LESSON_ROUTE_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 }
 
 export function useIsLessonActive(): boolean {
-    const {pathname} = useLocation();
-    return isLessonRoute(pathname);
+  const { pathname } = useLocation();
+  return isLessonRoute(pathname);
 }

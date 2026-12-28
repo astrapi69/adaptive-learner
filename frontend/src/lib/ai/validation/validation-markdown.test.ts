@@ -30,7 +30,9 @@ describe("buildValidationMarkdown", () => {
     expect(md).toContain("# AI content check: Spanisch A1");
     expect(md).toContain("Checked 120 cards, 1 with issues.");
     expect(md).toContain("| Lesson | Card | Field | Problem | Suggestion |");
-    expect(md).toContain("| Lektion 3 | libro | front | Artikel falsch | el libro |");
+    expect(md).toContain(
+      "| Lektion 3 | libro | front | Artikel falsch | el libro |",
+    );
   });
 
   it("escapes pipes and collapses newlines in cells", () => {
@@ -73,14 +75,19 @@ describe("buildValidationMarkdown", () => {
       headers: HEADERS,
       allOkLine: "All cards passed.",
       rows: [],
-      metaLines: ["Checked with: Anthropic Claude (claude-x)", "Date: 2026-06-21"],
+      metaLines: [
+        "Checked with: Anthropic Claude (claude-x)",
+        "Date: 2026-06-21",
+      ],
     });
     const lines = md.split("\n");
     expect(lines[0]).toBe("# AI content check: Set");
     expect(md).toContain("Checked with: Anthropic Claude (claude-x)");
     expect(md).toContain("Date: 2026-06-21");
     // Meta lines come before the summary.
-    expect(md.indexOf("Checked with")).toBeLessThan(md.indexOf("Checked 5 cards."));
+    expect(md.indexOf("Checked with")).toBeLessThan(
+      md.indexOf("Checked 5 cards."),
+    );
   });
 
   it("all-empty meta lines produce identical output to omitting them", () => {

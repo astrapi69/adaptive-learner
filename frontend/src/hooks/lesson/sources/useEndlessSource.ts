@@ -26,80 +26,84 @@
  *     elapsedSec={tallies.elapsedSec ?? 0} onExit={exit} />} />
  */
 
-import {useCallback, useEffect, useMemo, useState} from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
-import type {RunnerSource} from "../../../components/lesson/runner/types";
-import {useI18n} from "../../ui/useI18n";
-import {useEndlessLesson} from "../modes/useEndlessLesson";
+import type { RunnerSource } from "../../../components/lesson/runner/types";
+import { useI18n } from "../../ui/useI18n";
+import { useEndlessLesson } from "../modes/useEndlessLesson";
 
 export interface UseEndlessSourceOptions {
-    setId: string;
+  setId: string;
 }
 
 /** Active seconds of the run: ticks once a second while ready, not paused, not ended. */
 function useActiveSeconds(running: boolean): number {
-    const [elapsedSec, setElapsedSec] = useState(0);
-    useEffect(() => {
-        if (!running) return;
-        const id = setInterval(() => setElapsedSec((s) => s + 1), 1000);
-        return () => clearInterval(id);
-    }, [running]);
-    return elapsedSec;
+  const [elapsedSec, setElapsedSec] = useState(0);
+  useEffect(() => {
+    if (!running) return;
+    const id = setInterval(() => setElapsedSec((s) => s + 1), 1000);
+    return () => clearInterval(id);
+  }, [running]);
+  return elapsedSec;
 }
 
 /** The Endless stream as a ``RunnerSource`` (no position, own step counter, pause, end). */
-export function useEndlessSource({setId}: UseEndlessSourceOptions): RunnerSource {
-    const {t} = useI18n();
-    const endless = useEndlessLesson({
-        setId,
-        title: t("endless.session_title", "Endless practice"),
-    });
-    const [paused, setPaused] = useState(false);
-    const [ended, setEnded] = useState(false);
-    const [streamStep, setStreamStep] = useState(0);
-    const elapsedSec = useActiveSeconds(endless.status === "ready" && !paused && !ended);
+export function useEndlessSource({
+  setId,
+}: UseEndlessSourceOptions): RunnerSource {
+  const { t } = useI18n();
+  const endless = useEndlessLesson({
+    setId,
+    title: t("endless.session_title", "Endless practice"),
+  });
+  const [paused, setPaused] = useState(false);
+  const [ended, setEnded] = useState(false);
+  const [streamStep, setStreamStep] = useState(0);
+  const elapsedSec = useActiveSeconds(
+    endless.status === "ready" && !paused && !ended,
+  );
 
-    const {advance} = endless;
-    const goNext = useCallback(() => {
-        advance();
-        setStreamStep((n) => n + 1);
-    }, [advance]);
-    const pause = useMemo(
-        () => ({
-            paused,
-            onToggle: () => setPaused((p) => !p),
-            onEnd: () => {
-                setPaused(false);
-                setEnded(true);
-            },
-        }),
-        [paused],
-    );
+  const { advance } = endless;
+  const goNext = useCallback(() => {
+    advance();
+    setStreamStep((n) => n + 1);
+  }, [advance]);
+  const pause = useMemo(
+    () => ({
+      paused,
+      onToggle: () => setPaused((p) => !p),
+      onEnd: () => {
+        setPaused(false);
+        setEnded(true);
+      },
+    }),
+    [paused],
+  );
 
-    const isSummary = endless.status === "ready" && ended;
-    const step = endless.status === "ready" && !ended ? endless.step : null;
+  const isSummary = endless.status === "ready" && ended;
+  const step = endless.status === "ready" && !ended ? endless.step : null;
 
-    return {
-        status: endless.status,
-        error: endless.error,
-        title: t("endless.page_title", "Endless practice"),
-        step,
-        cards: endless.cards,
-        setId,
-        lessonId: step?.review_lesson_id ?? "",
-        runKey: setId,
-        position: null,
-        streamStep,
-        pause,
-        isSummary,
-        tallies: {
-            correct: endless.stats.correct,
-            total: endless.stats.cards,
-            stats: endless.stats,
-            elapsedSec,
-        },
-        goNext,
-        recordStepAttempts: endless.recordStepAttempts,
-        lessonContext: endless.lessonContext,
-    };
+  return {
+    status: endless.status,
+    error: endless.error,
+    title: t("endless.page_title", "Endless practice"),
+    step,
+    cards: endless.cards,
+    setId,
+    lessonId: step?.review_lesson_id ?? "",
+    runKey: setId,
+    position: null,
+    streamStep,
+    pause,
+    isSummary,
+    tallies: {
+      correct: endless.stats.correct,
+      total: endless.stats.cards,
+      stats: endless.stats,
+      elapsedSec,
+    },
+    goNext,
+    recordStepAttempts: endless.recordStepAttempts,
+    lessonContext: endless.lessonContext,
+  };
 }

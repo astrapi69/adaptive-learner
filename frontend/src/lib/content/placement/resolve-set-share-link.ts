@@ -43,7 +43,9 @@ async function registryResolves(
 ): Promise<boolean> {
   try {
     const result = await lookup(set.id);
-    return result.status === "found" && sourceOf(result.repo.url) === set.source;
+    return (
+      result.status === "found" && sourceOf(result.repo.url) === set.source
+    );
   } catch {
     return false;
   }
@@ -58,8 +60,13 @@ async function registryResolves(
  */
 export async function resolveSetShareLink(
   set: ShareableSet,
-  { lookup = findSetInRegistry, origin, basePath }: ResolveSetShareLinkOptions = {},
+  {
+    lookup = findSetInRegistry,
+    origin,
+    basePath,
+  }: ResolveSetShareLinkOptions = {},
 ): Promise<SetShareLink> {
-  const short = isOfficialSource(set.source) || (await registryResolves(set, lookup));
+  const short =
+    isOfficialSource(set.source) || (await registryResolves(set, lookup));
   return { url: buildSetShareLink(set, { short }, origin, basePath), short };
 }

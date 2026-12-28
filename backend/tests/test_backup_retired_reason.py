@@ -71,7 +71,8 @@ def _exported_row(db: Session, user_id: str) -> dict[str, Any]:
 
 
 def test_the_format_version_names_the_new_field() -> None:
-    assert BACKUP_VERSION == "1.10.0"
+    # The field arrived with 1.10.0; a later format carries it too (#4145: 1.11.0).
+    assert tuple(int(part) for part in BACKUP_VERSION.split(".")) >= (1, 10, 0)
 
 
 @pytest.mark.parametrize(

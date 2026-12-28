@@ -17,37 +17,37 @@ export const DEFAULT_LESSON_SHORTCUTS_ENABLED = true;
 /** Window event so hooks re-read live within the same tab (the
  *  native ``storage`` event only fires in OTHER tabs). */
 export const LESSON_SHORTCUTS_CHANGE_EVENT =
-    "adaptive-learner:lesson-shortcuts-pref";
+  "adaptive-learner:lesson-shortcuts-pref";
 
 /** Read whether the lesson Enter-key shortcut is enabled. Falls back to
  *  {@link DEFAULT_LESSON_SHORTCUTS_ENABLED} when unset or unreadable. */
 export function readLessonShortcutsEnabled(): boolean {
-    try {
-        const raw = localStorage.getItem(KEY_ENABLED);
-        if (raw === "true") return true;
-        if (raw === "false") return false;
-    } catch {
-        /* no-op */
-    }
-    return DEFAULT_LESSON_SHORTCUTS_ENABLED;
+  try {
+    const raw = localStorage.getItem(KEY_ENABLED);
+    if (raw === "true") return true;
+    if (raw === "false") return false;
+  } catch {
+    /* no-op */
+  }
+  return DEFAULT_LESSON_SHORTCUTS_ENABLED;
 }
 
 /** Persist the lesson Enter-key shortcut preference and dispatch
  *  {@link LESSON_SHORTCUTS_CHANGE_EVENT} so hooks re-read live in the
  *  same tab. Storage / dispatch failures are swallowed. */
 export function setLessonShortcutsEnabled(enabled: boolean): void {
-    try {
-        localStorage.setItem(KEY_ENABLED, enabled ? "true" : "false");
-    } catch {
-        /* no-op */
+  try {
+    localStorage.setItem(KEY_ENABLED, enabled ? "true" : "false");
+  } catch {
+    /* no-op */
+  }
+  try {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event(LESSON_SHORTCUTS_CHANGE_EVENT));
     }
-    try {
-        if (typeof window !== "undefined") {
-            window.dispatchEvent(new Event(LESSON_SHORTCUTS_CHANGE_EVENT));
-        }
-    } catch {
-        /* no-op */
-    }
+  } catch {
+    /* no-op */
+  }
 }
 
 /**
@@ -55,20 +55,20 @@ export function setLessonShortcutsEnabled(enabled: boolean): void {
  * two-phase button state in ``Lesson.tsx``.
  */
 export interface LessonEnterState {
-    /** The summary screen (no Check/Next in the step footer). */
-    isSummary: boolean;
-    /** A gradable exercise step (vs theory / unsupported). */
-    isExerciseStep: boolean;
-    /** The answer has been graded; the button shows "Next". */
-    checked: boolean;
-    /** Entered on an already-completed step (locked / reviewed). */
-    enteredReviewed: boolean;
-    /** The exercise reports a checkable answer ("Check" enabled). */
-    answerable: boolean;
-    /** #1007 Phase 2 — exam delayed-feedback flow: Enter submits AND
-     *  advances in one keystroke (no graded review), matching the
-     *  single-button footer. */
-    delayedFeedback?: boolean;
+  /** The summary screen (no Check/Next in the step footer). */
+  isSummary: boolean;
+  /** A gradable exercise step (vs theory / unsupported). */
+  isExerciseStep: boolean;
+  /** The answer has been graded; the button shows "Next". */
+  checked: boolean;
+  /** Entered on an already-completed step (locked / reviewed). */
+  enteredReviewed: boolean;
+  /** The exercise reports a checkable answer ("Check" enabled). */
+  answerable: boolean;
+  /** #1007 Phase 2 — exam delayed-feedback flow: Enter submits AND
+   *  advances in one keystroke (no graded review), matching the
+   *  single-button footer. */
+  delayedFeedback?: boolean;
 }
 
 export type LessonEnterAction = "check" | "next" | "none" | "submit-next";
@@ -84,12 +84,12 @@ export type LessonEnterAction = "check" | "next" | "none" | "submit-next";
  * - summary screen -> ``"none"`` (it has its own actions)
  */
 export function decideLessonEnterAction(
-    state: LessonEnterState,
+  state: LessonEnterState,
 ): LessonEnterAction {
-    if (state.isSummary) return "none";
-    if (state.isExerciseStep && !state.checked && !state.enteredReviewed) {
-        if (!state.answerable) return "none";
-        return state.delayedFeedback ? "submit-next" : "check";
-    }
-    return "next";
+  if (state.isSummary) return "none";
+  if (state.isExerciseStep && !state.checked && !state.enteredReviewed) {
+    if (!state.answerable) return "none";
+    return state.delayedFeedback ? "submit-next" : "check";
+  }
+  return "next";
 }

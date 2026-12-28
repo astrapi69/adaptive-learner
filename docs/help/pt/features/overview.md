@@ -109,6 +109,10 @@ Ver [Revisão de conclusão de set](set-summary.md).
 
 ## Criação de lições (Create-Lesson)
 
+- **Importar uma tabela**: uma tabela colada ou um ficheiro CSV com
+  frente e verso, frases de exemplo e imagens transforma-se diretamente
+  em lições, sem assistente e sem chave de API
+  ([guia](../content-creation/overview.md)).
 - **Um assistente sem chave de API** constrói uma lição completa e
   partilhável: editor de cartões com arrastar e largar e importação
   CSV, carregamento de imagem por cartão, modelos, gravação

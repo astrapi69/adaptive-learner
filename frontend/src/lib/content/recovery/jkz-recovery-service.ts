@@ -11,20 +11,20 @@
  */
 
 import incidentData from "../../../data/recovery/jkz-2026-07-transliteration.json";
-import {getStorage} from "../../../storage";
-import {OFFICIAL_SOURCE} from "../../../storage/content/content-loader-sources";
-import {readLearnerState} from "../../learning/learnerState";
-import {exerciseElementKeys} from "../update/update-impact";
+import { getStorage } from "../../../storage";
+import { OFFICIAL_SOURCE } from "../../../storage/content/content-loader-sources";
+import { readLearnerState } from "../../learning/learnerState";
+import { exerciseElementKeys } from "../update/update-impact";
 import {
-    detectRecoverable,
-    partitionByCurrentContent,
-    type AuthoredIdAlias,
-    type CurrentKeyLookup,
-    type IncidentMapping,
-    type Remap,
-    type SrsKeyRow,
+  detectRecoverable,
+  partitionByCurrentContent,
+  type AuthoredIdAlias,
+  type CurrentKeyLookup,
+  type IncidentMapping,
+  type Remap,
+  type SrsKeyRow,
 } from "./jkz-recovery";
-import type {ContentLesson} from "../../../storage/types";
+import type { ContentLesson } from "../../../storage/types";
 
 const MAPPINGS = incidentData.mappings as IncidentMapping[];
 /** The set ids this incident touched (ja/ko/zh A1). */
@@ -43,88 +43,94 @@ export const INCIDENT_MAPPING_COUNT = MAPPINGS.length;
  * @example
  * if (isRecoverableRow(row, lesson)) return; // leave it to the notice
  */
-export function isRecoverableRow(row: SrsKeyRow, lesson: ContentLesson): boolean {
-    if (!RECOVERY_SET_IDS.includes(row.set_id)) return false;
-    const inLesson = MAPPINGS.filter(
-        (mapping) => mapping.set_id === row.set_id && mapping.lesson_id === row.lesson_id,
-    );
-    if (inLesson.length === 0) return false;
-    const aliasOf: AuthoredIdAlias = (_setId, _lessonId, exerciseId) =>
-        (lesson.steps ?? []).find((step) => step.exercise?.id === exerciseId)?.exercise
-            ?.stable_id ?? undefined;
-    return detectRecoverable([row], inLesson, aliasOf).count > 0;
+export function isRecoverableRow(
+  row: SrsKeyRow,
+  lesson: ContentLesson,
+): boolean {
+  if (!RECOVERY_SET_IDS.includes(row.set_id)) return false;
+  const inLesson = MAPPINGS.filter(
+    (mapping) =>
+      mapping.set_id === row.set_id && mapping.lesson_id === row.lesson_id,
+  );
+  if (inLesson.length === 0) return false;
+  const aliasOf: AuthoredIdAlias = (_setId, _lessonId, exerciseId) =>
+    (lesson.steps ?? []).find((step) => step.exercise?.id === exerciseId)
+      ?.exercise?.stable_id ?? undefined;
+  return detectRecoverable([row], inLesson, aliasOf).count > 0;
 }
 
 export interface RecoveryAssessment {
-    /** Sets with at least one applicable (content-verified) remap, sorted. */
-    affectedSets: string[];
-    /** Total applicable re-keys across all affected sets. */
-    applicableCount: number;
-    /** Re-keys whose target no longer exists in the cached content (a set
-     *  updated again since the snapshot) — reported, never written. */
-    unmappableCount: number;
-    /** Applicable remaps grouped by set id. */
-    remapsBySet: Record<string, Remap[]>;
+  /** Sets with at least one applicable (content-verified) remap, sorted. */
+  affectedSets: string[];
+  /** Total applicable re-keys across all affected sets. */
+  applicableCount: number;
+  /** Re-keys whose target no longer exists in the cached content (a set
+   *  updated again since the snapshot) — reported, never written. */
+  unmappableCount: number;
+  /** Applicable remaps grouped by set id. */
+  remapsBySet: Record<string, Remap[]>;
 }
 
 async function safe<T>(fn: () => Promise<T>): Promise<T | null> {
-    try {
-        return await fn();
-    } catch {
-        return null;
-    }
+  try {
+    return await fn();
+  } catch {
+    return null;
+  }
 }
 
 /** The cached-content view the recovery needs: element_keys per exercise
  *  (reachable under BOTH of its ids, #2467) plus the authored-id -> stable_id
  *  alias the #2130 migration introduced. */
 interface ContentIndex {
-    lookup: CurrentKeyLookup;
-    aliasOf: AuthoredIdAlias;
+  lookup: CurrentKeyLookup;
+  aliasOf: AuthoredIdAlias;
 }
 
 /** Read the current cached content for every (set, lesson) the incident
  *  table references. Official-source sets only (ja/ko/zh are official). */
 async function buildContentIndex(
-    mappings: readonly (IncidentMapping | Remap)[],
+  mappings: readonly (IncidentMapping | Remap)[],
 ): Promise<ContentIndex> {
-    const storage = getStorage();
-    const cache = new Map<string, ReadonlySet<string>>();
-    const aliases = new Map<string, string>();
-    const lessons = new Set(mappings.map((r) => `${r.set_id}\u0000${r.lesson_id}`));
-    for (const composite of lessons) {
-        const [setId, lessonId] = composite.split("\u0000");
-        const lesson = await safe(() =>
-            storage.contentLoader.getLesson(OFFICIAL_SOURCE, setId, lessonId),
-        );
-        if (!lesson) continue;
-        for (const step of lesson.steps ?? []) {
-            const ex = step.exercise;
-            if (!ex?.id) continue;
-            // #2303: null means the key rule does not know this exercise
-            // type, so the target CANNOT be verified. Leave it out of the
-            // cache - the lookup then reports "not found" and the mapping is
-            // counted unmappable (reported, never written) instead of guessed.
-            const keys = exerciseElementKeys(ex);
-            if (keys) {
-                // #2467: reachable under both ids - a row may be keyed by the
-                // authored slug (pre-#2130) or the stable_id (post-migration).
-                cache.set(`${setId}\u0000${lessonId}\u0000${ex.id}`, keys);
-                if (ex.stable_id) {
-                    cache.set(`${setId}\u0000${lessonId}\u0000${ex.stable_id}`, keys);
-                }
-            }
-            if (ex.stable_id && ex.stable_id !== ex.id) {
-                aliases.set(`${setId}\u0000${lessonId}\u0000${ex.id}`, ex.stable_id);
-            }
+  const storage = getStorage();
+  const cache = new Map<string, ReadonlySet<string>>();
+  const aliases = new Map<string, string>();
+  const lessons = new Set(
+    mappings.map((r) => `${r.set_id}\u0000${r.lesson_id}`),
+  );
+  for (const composite of lessons) {
+    const [setId, lessonId] = composite.split("\u0000");
+    const lesson = await safe(() =>
+      storage.contentLoader.getLesson(OFFICIAL_SOURCE, setId, lessonId),
+    );
+    if (!lesson) continue;
+    for (const step of lesson.steps ?? []) {
+      const ex = step.exercise;
+      if (!ex?.id) continue;
+      // #2303: null means the key rule does not know this exercise
+      // type, so the target CANNOT be verified. Leave it out of the
+      // cache - the lookup then reports "not found" and the mapping is
+      // counted unmappable (reported, never written) instead of guessed.
+      const keys = exerciseElementKeys(ex);
+      if (keys) {
+        // #2467: reachable under both ids - a row may be keyed by the
+        // authored slug (pre-#2130) or the stable_id (post-migration).
+        cache.set(`${setId}\u0000${lessonId}\u0000${ex.id}`, keys);
+        if (ex.stable_id) {
+          cache.set(`${setId}\u0000${lessonId}\u0000${ex.stable_id}`, keys);
         }
+      }
+      if (ex.stable_id && ex.stable_id !== ex.id) {
+        aliases.set(`${setId}\u0000${lessonId}\u0000${ex.id}`, ex.stable_id);
+      }
     }
-    return {
-        lookup: (setId, lessonId, exerciseId) =>
-            cache.get(`${setId}\u0000${lessonId}\u0000${exerciseId}`),
-        aliasOf: (setId, lessonId, exerciseId) =>
-            aliases.get(`${setId}\u0000${lessonId}\u0000${exerciseId}`),
-    };
+  }
+  return {
+    lookup: (setId, lessonId, exerciseId) =>
+      cache.get(`${setId}\u0000${lessonId}\u0000${exerciseId}`),
+    aliasOf: (setId, lessonId, exerciseId) =>
+      aliases.get(`${setId}\u0000${lessonId}\u0000${exerciseId}`),
+  };
 }
 
 /**
@@ -134,43 +140,43 @@ async function buildContentIndex(
  * it reflects the current state after a restore/restart (state-driven notice).
  */
 export async function assessJkzRecovery(): Promise<RecoveryAssessment | null> {
-    const userId = readLearnerState().userId;
-    if (!userId) return null;
-    const rows = await safe(() =>
-        getStorage().elementErrors.list(userId, {includeMastered: true}),
-    );
-    if (!rows) return null;
-    // Cheap guard before any content read: only learners with rows in the
-    // incident sets can be affected at all.
-    if (!rows.some((row) => RECOVERY_SET_IDS.includes(row.set_id))) return null;
-    // #2467: the index must exist BEFORE detection - a row the #2130
-    // migration re-keyed to stable_id only matches the (authored-id) incident
-    // table through the alias derived from the cached lessons.
-    const index = await buildContentIndex(MAPPINGS);
-    const detected = detectRecoverable(rows, MAPPINGS, index.aliasOf);
-    if (detected.count === 0) return null;
-    const {applicable, unmappable} = partitionByCurrentContent(
-        detected.remaps,
-        index.lookup,
-    );
-    if (applicable.length === 0 && unmappable.length === 0) return null;
-    const remapsBySet: Record<string, Remap[]> = {};
-    for (const remap of applicable) {
-        (remapsBySet[remap.set_id] ??= []).push(remap);
-    }
-    return {
-        affectedSets: Object.keys(remapsBySet).sort(),
-        applicableCount: applicable.length,
-        unmappableCount: unmappable.length,
-        remapsBySet,
-    };
+  const userId = readLearnerState().userId;
+  if (!userId) return null;
+  const rows = await safe(() =>
+    getStorage().elementErrors.list(userId, { includeMastered: true }),
+  );
+  if (!rows) return null;
+  // Cheap guard before any content read: only learners with rows in the
+  // incident sets can be affected at all.
+  if (!rows.some((row) => RECOVERY_SET_IDS.includes(row.set_id))) return null;
+  // #2467: the index must exist BEFORE detection - a row the #2130
+  // migration re-keyed to stable_id only matches the (authored-id) incident
+  // table through the alias derived from the cached lessons.
+  const index = await buildContentIndex(MAPPINGS);
+  const detected = detectRecoverable(rows, MAPPINGS, index.aliasOf);
+  if (detected.count === 0) return null;
+  const { applicable, unmappable } = partitionByCurrentContent(
+    detected.remaps,
+    index.lookup,
+  );
+  if (applicable.length === 0 && unmappable.length === 0) return null;
+  const remapsBySet: Record<string, Remap[]> = {};
+  for (const remap of applicable) {
+    (remapsBySet[remap.set_id] ??= []).push(remap);
+  }
+  return {
+    affectedSets: Object.keys(remapsBySet).sort(),
+    applicableCount: applicable.length,
+    unmappableCount: unmappable.length,
+    remapsBySet,
+  };
 }
 
 export interface RecoveryOutcome {
-    applied: number;
-    skipped: number;
-    /** Entries that could not be mapped (target absent in current content). */
-    unmapped: number;
+  applied: number;
+  skipped: number;
+  /** Entries that could not be mapped (target absent in current content). */
+  unmapped: number;
 }
 
 /**
@@ -179,24 +185,26 @@ export interface RecoveryOutcome {
  * second call finds nothing left to do). Returns the counts to show the
  * learner (a partial result is valid and must be visible).
  */
-export async function restoreRecoverySet(setId: string): Promise<RecoveryOutcome> {
-    const userId = readLearnerState().userId;
-    if (!userId) return {applied: 0, skipped: 0, unmapped: 0};
-    const assessment = await assessJkzRecovery();
-    const remaps = assessment?.remapsBySet[setId] ?? [];
-    const unmapped = assessment?.unmappableCount ?? 0;
-    if (remaps.length === 0) return {applied: 0, skipped: 0, unmapped};
-    const {applied, skipped} = await getStorage().elementErrors.remapKeys(
-        userId,
-        remaps.map((r) => ({
-            set_id: r.set_id,
-            lesson_id: r.lesson_id,
-            exercise_id: r.exercise_id,
-            old: r.oldKey,
-            new: r.newKey,
-        })),
-    );
-    return {applied, skipped, unmapped};
+export async function restoreRecoverySet(
+  setId: string,
+): Promise<RecoveryOutcome> {
+  const userId = readLearnerState().userId;
+  if (!userId) return { applied: 0, skipped: 0, unmapped: 0 };
+  const assessment = await assessJkzRecovery();
+  const remaps = assessment?.remapsBySet[setId] ?? [];
+  const unmapped = assessment?.unmappableCount ?? 0;
+  if (remaps.length === 0) return { applied: 0, skipped: 0, unmapped };
+  const { applied, skipped } = await getStorage().elementErrors.remapKeys(
+    userId,
+    remaps.map((r) => ({
+      set_id: r.set_id,
+      lesson_id: r.lesson_id,
+      exercise_id: r.exercise_id,
+      old: r.oldKey,
+      new: r.newKey,
+    })),
+  );
+  return { applied, skipped, unmapped };
 }
 
 /**
@@ -204,15 +212,15 @@ export async function restoreRecoverySet(setId: string): Promise<RecoveryOutcome
  * learner begins fresh. Uses the existing both-mode learner-data delete.
  */
 export async function restartRecoverySet(setId: string): Promise<void> {
-    const userId = readLearnerState().userId;
-    if (!userId) return;
-    const storage = getStorage();
-    const progress = await safe(() => storage.lessonProgress.list(userId));
-    const lessonProgressIds = (progress ?? [])
-        .filter((row) => row.source === OFFICIAL_SOURCE && row.set_id === setId)
-        .map((row) => row.id);
-    await storage.learningData.deleteLearningData(userId, {
-        lessonProgressIds,
-        setIds: [setId],
-    });
+  const userId = readLearnerState().userId;
+  if (!userId) return;
+  const storage = getStorage();
+  const progress = await safe(() => storage.lessonProgress.list(userId));
+  const lessonProgressIds = (progress ?? [])
+    .filter((row) => row.source === OFFICIAL_SOURCE && row.set_id === setId)
+    .map((row) => row.id);
+  await storage.learningData.deleteLearningData(userId, {
+    lessonProgressIds,
+    setIds: [setId],
+  });
 }

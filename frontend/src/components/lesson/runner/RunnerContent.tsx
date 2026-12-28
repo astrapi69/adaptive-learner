@@ -18,7 +18,11 @@
 import { useI18n } from "../../../hooks/ui/useI18n";
 import RunnerNotice from "./RunnerNotice";
 import RunnerStep, { type RunnerStepProps } from "./RunnerStep";
-import type { RunnerPolicy, RunnerSource, RunnerSummaryRenderer } from "./types";
+import type {
+  RunnerPolicy,
+  RunnerSource,
+  RunnerSummaryRenderer,
+} from "./types";
 import type { ReactNode } from "react";
 
 interface RunnerContentProps {
@@ -27,7 +31,10 @@ interface RunnerContentProps {
   summary: RunnerSummaryRenderer;
   stepIndex: number;
   /** Everything ``RunnerStep`` needs beyond the step, the source and the keys. */
-  stepProps: Omit<RunnerStepProps, "testIdPrefix" | "step" | "source" | "hidden" | "stream">;
+  stepProps: Omit<
+    RunnerStepProps,
+    "testIdPrefix" | "step" | "source" | "hidden" | "stream"
+  >;
   /** Optional step-content override (used by Lesson for locked-step UI via
    *  LessonStepView). When set, renders this instead of RunnerStep. */
   stepContent?: ReactNode;

@@ -16,7 +16,12 @@
 
 import { describe, expect, it } from "vitest";
 
-import { HELP_TARGET, NAV_GROUPS, NAV_TARGETS, navTargetsByGroup } from "./nav-targets";
+import {
+  HELP_TARGET,
+  NAV_GROUPS,
+  NAV_TARGETS,
+  navTargetsByGroup,
+} from "./nav-targets";
 
 /**
  * The full expected model, written by hand (NOT derived from NAV_TARGETS).
@@ -25,21 +30,49 @@ import { HELP_TARGET, NAV_GROUPS, NAV_TARGETS, navTargetsByGroup } from "./nav-t
  * point — the divergence must surface as a failing test, not as silent green.
  */
 const EXPECTED_MODEL = [
-  { to: "/dashboard", group: "learn", testId: "nav-dashboard", labelKey: "nav.dashboard" },
+  {
+    to: "/dashboard",
+    group: "learn",
+    testId: "nav-dashboard",
+    labelKey: "nav.dashboard",
+  },
   {
     to: "/learning-path",
     group: "learn",
     testId: "nav-learning-path",
     labelKey: "nav.learning_path",
   },
-  { to: "/session", group: "learn", testId: "nav-session", labelKey: "nav.session" },
-  { to: "/content", group: "content", testId: "nav-content", labelKey: "nav.tab.content" },
-  { to: "/progress", group: "progress", testId: "nav-progress", labelKey: "nav.progress" },
-  { to: "/settings", group: "utility", testId: "nav-settings", labelKey: "nav.settings" },
+  {
+    to: "/session",
+    group: "learn",
+    testId: "nav-session",
+    labelKey: "nav.session",
+  },
+  {
+    to: "/content",
+    group: "content",
+    testId: "nav-content",
+    labelKey: "nav.tab.content",
+  },
+  {
+    to: "/progress",
+    group: "progress",
+    testId: "nav-progress",
+    labelKey: "nav.progress",
+  },
+  {
+    to: "/settings",
+    group: "utility",
+    testId: "nav-settings",
+    labelKey: "nav.settings",
+  },
 ] as const;
 
 /** The declared group ids a target may belong to (``utility`` renders flat). */
-const VALID_GROUP_IDS = new Set<string>([...NAV_GROUPS.map((group) => group.id), "utility"]);
+const VALID_GROUP_IDS = new Set<string>([
+  ...NAV_GROUPS.map((group) => group.id),
+  "utility",
+]);
 
 describe("#2343 NAV_TARGETS model shape (non-vacuity + integrity)", () => {
   it("is non-empty (an empty model must never read as valid)", () => {
@@ -69,7 +102,10 @@ describe("#2343 NAV_TARGETS model shape (non-vacuity + integrity)", () => {
   });
 
   it("has unique test ids (no duplicate `testId`, Help included)", () => {
-    const testIds = [...NAV_TARGETS.map((target) => target.testId), HELP_TARGET.testId];
+    const testIds = [
+      ...NAV_TARGETS.map((target) => target.testId),
+      HELP_TARGET.testId,
+    ];
     expect(new Set(testIds).size).toBe(testIds.length);
   });
 
@@ -89,8 +125,12 @@ describe("#2343 NAV_TARGETS model shape (non-vacuity + integrity)", () => {
 
   it("navTargetsByGroup partitions the model without loss", () => {
     const grouped = [...VALID_GROUP_IDS].flatMap((id) =>
-      navTargetsByGroup(id as (typeof NAV_TARGETS)[number]["group"]).map((target) => target.to),
+      navTargetsByGroup(id as (typeof NAV_TARGETS)[number]["group"]).map(
+        (target) => target.to,
+      ),
     );
-    expect(grouped.sort()).toEqual(NAV_TARGETS.map((target) => target.to).sort());
+    expect(grouped.sort()).toEqual(
+      NAV_TARGETS.map((target) => target.to).sort(),
+    );
   });
 });

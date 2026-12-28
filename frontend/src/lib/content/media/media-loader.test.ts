@@ -134,9 +134,9 @@ language:
 
 describe("isAffiliateUrl", () => {
   it("flags Amazon affiliate and generic referral params", () => {
-    expect(isAffiliateUrl("https://www.amazon.de/dp/3868943234/?tag=aff-21")).toBe(
-      true,
-    );
+    expect(
+      isAffiliateUrl("https://www.amazon.de/dp/3868943234/?tag=aff-21"),
+    ).toBe(true);
     expect(isAffiliateUrl("https://shop.example/x?affiliate_id=42")).toBe(true);
     expect(isAffiliateUrl("https://partner.example/?partner_id=7")).toBe(true);
   });
@@ -254,7 +254,11 @@ describe("media priority (#769)", () => {
 describe("bookToMediaResource (#769)", () => {
   it("builds a priority-0 book resource from a url", () => {
     const book = bookToMediaResource(
-      { title: "Psychologie", author: "Zimbardo", url: "https://www.amazon.de/dp/3868943234/" },
+      {
+        title: "Psychologie",
+        author: "Zimbardo",
+        url: "https://www.amazon.de/dp/3868943234/",
+      },
       "psychology",
     );
     expect(book).toMatchObject({

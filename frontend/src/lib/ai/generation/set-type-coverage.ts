@@ -21,7 +21,9 @@ export const SET_TYPE_TARGET = 4;
 /** Distinct exercise types across a flat list of exercises, in first-seen
  *  order. Works on anything carrying a ``type`` string (generated cards or
  *  mapped ``ContentLessonExercise``). */
-export function distinctExerciseTypes(exercises: ReadonlyArray<{ type: string }>): string[] {
+export function distinctExerciseTypes(
+  exercises: ReadonlyArray<{ type: string }>,
+): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
   for (const exercise of exercises) {

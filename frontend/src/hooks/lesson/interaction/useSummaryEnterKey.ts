@@ -25,38 +25,38 @@
  * does nothing, so it never triggers a wrong or missing action.
  */
 
-import {useEffect, type RefObject} from "react";
+import { useEffect, type RefObject } from "react";
 
-import {focusOwnsEnter, isPlainEnter} from "./enterKeyGuards";
+import { focusOwnsEnter, isPlainEnter } from "./enterKeyGuards";
 
 export interface UseSummaryEnterKeyOptions {
-    /** Gated by the Settings > Learning "Enter shortcut" toggle, the
-     *  same preference that governs the step-level shortcut. */
-    enabled: boolean;
-    /** The primary next-step CTA anchor. Null when the summary surfaces
-     *  no primary card, in which case Enter is a no-op. */
-    ctaRef: RefObject<HTMLAnchorElement | null>;
+  /** Gated by the Settings > Learning "Enter shortcut" toggle, the
+   *  same preference that governs the step-level shortcut. */
+  enabled: boolean;
+  /** The primary next-step CTA anchor. Null when the summary surfaces
+   *  no primary card, in which case Enter is a no-op. */
+  ctaRef: RefObject<HTMLAnchorElement | null>;
 }
 
 export function useSummaryEnterKey({
-    enabled,
-    ctaRef,
+  enabled,
+  ctaRef,
 }: UseSummaryEnterKeyOptions): void {
-    useEffect(() => {
-        if (!enabled) return;
-        const onKey = (e: KeyboardEvent) => {
-            if (!isPlainEnter(e)) return;
-            if (focusOwnsEnter(document.activeElement as HTMLElement | null)) {
-                return;
-            }
-            const cta = ctaRef.current;
-            if (!cta) return;
-            e.preventDefault();
-            cta.click();
-        };
-        window.addEventListener("keydown", onKey);
-        return () => window.removeEventListener("keydown", onKey);
-        // ``ctaRef`` is a stable ref object; only ``enabled`` re-subscribes.
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [enabled]);
+  useEffect(() => {
+    if (!enabled) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (!isPlainEnter(e)) return;
+      if (focusOwnsEnter(document.activeElement as HTMLElement | null)) {
+        return;
+      }
+      const cta = ctaRef.current;
+      if (!cta) return;
+      e.preventDefault();
+      cta.click();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // ``ctaRef`` is a stable ref object; only ``enabled`` re-subscribes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [enabled]);
 }

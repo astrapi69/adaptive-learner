@@ -30,9 +30,15 @@ import { useEffect, useState } from "react";
 import { DashboardCardTitle } from "@/shared/layout";
 
 import { useI18n } from "../../hooks/ui/useI18n";
-import { allowsConfetti, effectiveIntensity } from "../../lib/feedback/feedbackPref";
+import {
+  allowsConfetti,
+  effectiveIntensity,
+} from "../../lib/feedback/feedbackPref";
 import { loadTodaysMissions } from "../../lib/missions/load-todays-missions";
-import { MISSION_PREF_CHANGE_EVENT, readMissionPrefs } from "../../lib/missions/missionPref";
+import {
+  MISSION_PREF_CHANGE_EVENT,
+  readMissionPrefs,
+} from "../../lib/missions/missionPref";
 import { localTodayIso } from "../../lib/missions/schedule";
 import type { DailyMission } from "../../lib/missions/types";
 import { celebrateMissions } from "../../lib/praise/celebration-bus";
@@ -59,7 +65,9 @@ export interface DailyMissionsCardProps {
 export default function DailyMissionsCard({ userId }: DailyMissionsCardProps) {
   const { t, lang } = useI18n();
   const [missions, setMissions] = useState<DailyMission[] | null>(null);
-  const [enabled, setEnabled] = useState<boolean>(() => readMissionPrefs().enabled);
+  const [enabled, setEnabled] = useState<boolean>(
+    () => readMissionPrefs().enabled,
+  );
   const [burst, setBurst] = useState(false);
 
   useEffect(() => {
@@ -81,7 +89,9 @@ export default function DailyMissionsCard({ userId }: DailyMissionsCardProps) {
         setMissions(result.missions);
         // Celebrate missions that newly completed since the
         // last evaluation: sound + praise + all-clear burst.
-        const allComplete = result.missions.length > 0 && result.missions.every((m) => m.completed);
+        const allComplete =
+          result.missions.length > 0 &&
+          result.missions.every((m) => m.completed);
         const { praise, allClear } = celebrateMissions({
           newlyCompletedCount: result.newlyCompleted.length,
           allComplete,
@@ -105,12 +115,17 @@ export default function DailyMissionsCard({ userId }: DailyMissionsCardProps) {
 
   if (!enabled) return null;
 
-  const allDone = missions !== null && missions.length > 0 && missions.every((m) => m.completed);
+  const allDone =
+    missions !== null &&
+    missions.length > 0 &&
+    missions.every((m) => m.completed);
 
   return (
     <div className="daily-missions" data-testid="daily-missions">
       {burst && <Confetti onDone={() => setBurst(false)} />}
-      <DashboardCardTitle>{t("missions.card_title", "Today's missions")}</DashboardCardTitle>
+      <DashboardCardTitle>
+        {t("missions.card_title", "Today's missions")}
+      </DashboardCardTitle>
 
       {missions === null ? (
         <p className="muted" role="status">
@@ -125,7 +140,8 @@ export default function DailyMissionsCard({ userId }: DailyMissionsCardProps) {
           {missions.map((m) => {
             const Icon = ICONS[m.template.icon] ?? Target;
             const missionTitle = t(m.template.title_key, m.template_id);
-            const pct = m.target > 0 ? Math.round((m.progress / m.target) * 100) : 0;
+            const pct =
+              m.target > 0 ? Math.round((m.progress / m.target) * 100) : 0;
             return (
               <li
                 key={m.id}
@@ -146,7 +162,10 @@ export default function DailyMissionsCard({ userId }: DailyMissionsCardProps) {
                     aria-valuemin={0}
                     aria-valuemax={m.target}
                   >
-                    <div className="mission-progressfill" style={{ width: `${pct}%` }} />
+                    <div
+                      className="mission-progressfill"
+                      style={{ width: `${pct}%` }}
+                    />
                     <span
                       className="mission-progresslabel"
                       data-testid={`mission-progress-${m.template_id}`}
@@ -157,7 +176,11 @@ export default function DailyMissionsCard({ userId }: DailyMissionsCardProps) {
                 </div>
                 <span className="mission-xp">+{m.template.xp_reward} XP</span>
                 {m.completed && (
-                  <CheckCircle2 className="mission-done-icon" size={18} aria-hidden="true" />
+                  <CheckCircle2
+                    className="mission-done-icon"
+                    size={18}
+                    aria-hidden="true"
+                  />
                 )}
               </li>
             );
@@ -166,7 +189,10 @@ export default function DailyMissionsCard({ userId }: DailyMissionsCardProps) {
       )}
 
       {allDone && (
-        <p className="daily-missions-alldone" data-testid="daily-missions-alldone">
+        <p
+          className="daily-missions-alldone"
+          data-testid="daily-missions-alldone"
+        >
           {t("missions.card_all_done", "All missions done!")}
         </p>
       )}

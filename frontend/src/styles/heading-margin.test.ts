@@ -39,7 +39,8 @@ function extractHeadingTags(source: string, file: string): HeadingTag[] {
     const lineStart = source.lastIndexOf("\n", start) + 1;
     const prefix = source.slice(lineStart, start);
     if (/\/\/|^\s*\*|`/.test(prefix)) continue;
-    if (source.lastIndexOf("/*", start) > source.lastIndexOf("*/", start)) continue;
+    if (source.lastIndexOf("/*", start) > source.lastIndexOf("*/", start))
+      continue;
     let depth = 0;
     let end = start;
     for (; end < source.length; end += 1) {
@@ -59,7 +60,9 @@ function classTokens(tag: string): string[] {
   const attr = tag.match(/className=("[^"]*"|\{[\s\S]*\})/);
   if (!attr) return [];
   const literals = [...attr[1].matchAll(/"([^"]*)"|`([^`$]*)`|'([^']*)'/g)];
-  return literals.flatMap((m) => (m[1] ?? m[2] ?? m[3] ?? "").split(/\s+/)).filter(Boolean);
+  return literals
+    .flatMap((m) => (m[1] ?? m[2] ?? m[3] ?? "").split(/\s+/))
+    .filter(Boolean);
 }
 
 function decidesTopMargin(tag: string): boolean {
@@ -71,7 +74,9 @@ function decidesTopMargin(tag: string): boolean {
 
 function scan(): { files: number; tags: HeadingTag[]; offenders: string[] } {
   const files = listFiles(SRC);
-  const tags = files.flatMap((f) => extractHeadingTags(readFileSync(f, "utf-8"), relative(SRC, f)));
+  const tags = files.flatMap((f) =>
+    extractHeadingTags(readFileSync(f, "utf-8"), relative(SRC, f)),
+  );
   const offenders = tags
     .filter((t) => !decidesTopMargin(t.tag))
     .map((t) => `${t.loc}  ${t.tag.replace(/\s+/g, " ").slice(0, 120)}`);

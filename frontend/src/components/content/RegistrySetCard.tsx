@@ -16,7 +16,10 @@ import { Button } from "@/components/ui/button";
 import { useI18n } from "../../hooks/ui/useI18n";
 import { connectPublicRepo } from "../../lib/content/repos/shared-link/connect-repo";
 import { repoValidationReasonText } from "../../lib/content/repos/content-repo-validate";
-import { syncPhaseI18n, type SyncProgress } from "../../lib/content/repos/content-repos";
+import {
+  syncPhaseI18n,
+  type SyncProgress,
+} from "../../lib/content/repos/content-repos";
 import type { RegistryRepoRef } from "../../lib/content/repos/shared-link/registry-set-lookup";
 import type { SearchableSet } from "../../lib/content/repos/search-index-loader";
 import DownloadProgress from "../../shared/feedback/DownloadProgress";
@@ -66,19 +69,25 @@ export default function RegistrySetCard({
     try {
       const result = await connectPublicRepo(repo, (p: SyncProgress) => {
         const { key, fallback } = syncPhaseI18n(p.phase);
-        setProgress({ label: t(key, fallback), current: p.current, total: p.total });
+        setProgress({
+          label: t(key, fallback),
+          current: p.current,
+          total: p.total,
+        });
       });
       if (!result.ok) {
         setError(
-          t("content_repo.validation.failed", "Validation failed: {reason}").replace(
-            "{reason}",
-            repoValidationReasonText(result.validation, t),
-          ),
+          t(
+            "content_repo.validation.failed",
+            "Validation failed: {reason}",
+          ).replace("{reason}", repoValidationReasonText(result.validation, t)),
         );
         return;
       }
       const { sets } = await getStorage().contentLoader.listSets();
-      const entry = sets.find((s) => s.id === set.id && s.source === result.source);
+      const entry = sets.find(
+        (s) => s.id === set.id && s.source === result.source,
+      );
       if (!entry) {
         setError(
           t(
@@ -90,9 +99,12 @@ export default function RegistrySetCard({
       }
       onConnected(entry);
     } catch (err) {
-      notify.error(t("content_repo.error.save_failed", "Could not add the repository."), {
-        error: err,
-      });
+      notify.error(
+        t("content_repo.error.save_failed", "Could not add the repository."),
+        {
+          error: err,
+        },
+      );
     } finally {
       setBusy(false);
       setProgress(null);
@@ -101,16 +113,25 @@ export default function RegistrySetCard({
 
   return (
     <div data-testid="registry-set">
-      <h1 className="m-0 wrap-anywhere text-xl font-semibold" data-testid="set-deep-link-title">
+      <h1
+        className="m-0 wrap-anywhere text-xl font-semibold"
+        data-testid="set-deep-link-title"
+      >
         {set.name}
       </h1>
       <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm text-[var(--fg-muted)]">
         <span>{set.level}</span>
         <span data-testid="set-deep-link-lessons">
-          {t("content.set_link.lessons", "{n} lessons").replace("{n}", String(set.lesson_count))}
+          {t("content.set_link.lessons", "{n} lessons").replace(
+            "{n}",
+            String(set.lesson_count),
+          )}
         </span>
       </p>
-      <p className="mt-1 text-sm text-[var(--fg-muted)]" data-testid="registry-set-repo">
+      <p
+        className="mt-1 text-sm text-[var(--fg-muted)]"
+        data-testid="registry-set-repo"
+      >
         {t("content.set_link.from_repo", "From the repository {repo}").replace(
           "{repo}",
           set.repo_name,

@@ -20,7 +20,6 @@
  * same domain types from ``types/domain.ts``.
  */
 
-
 export * from "./core/users";
 export * from "./core/settings";
 export * from "./integrations/github";

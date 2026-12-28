@@ -4,7 +4,7 @@
 
 > 正準の`learn-content-engine`スキーマミラー（`schema/lesson.schema.json`、固定されたエンジンリリースのバイトミラー）から`make sync-schema`（EXP-039）によって**生成**されています。アプリの構造的なPydanticレイヤーはこのミラーから再生成され、手書きなのはセマンティックバリデーターのみです。手動で編集しないでください。形式の変更はエンジンから始まり、その後ピンが引き上げられ、ジェネレーターが再実行されます。
 
-スキーマバージョン: **1.20**（JSON Schema 2020-12）。機械可読なスキーマは`schema/lesson.schema.json`にあります。IDEの自動補完と検証のために、レッスンの`.json`から`"$schema"`で参照してください。
+スキーマバージョン: **1.25**（JSON Schema 2020-12）。機械可読なスキーマは`schema/lesson.schema.json`にあります。入力中の自動補完と検証には、エディターでスキーマを関連付けてください（VS Codeでは`json.schemas`）。レッスンの`.json`に`"$schema"`キーを書かないでください。スキーマは定義していないキーを許可しない（`additionalProperties: false`）ため、バリデーターとアプリのレッスンインポートはそのようなファイルを拒否します。
 
 以下のフィールド説明は、モデル定義から原文（英語）のまま引用しています。
 
@@ -24,6 +24,7 @@ One lesson in a content set (Phase 43 / 2B-lesson).
 | `domain` | `string | null` | no | - |
 | `estimated_minutes` | `number` | no | min=1, max=240 |
 | `id` | `SlugId` | yes | - |
+| `length_justification` | `string | null` | no | - |
 | `purpose` | `"practice" | "bridge" | "quiz"` | no | - |
 | `requires_extensions` | `string[]` | no | - |
 | `resources` | `LessonResource[] | null` | no | - |
@@ -91,7 +92,7 @@ One exercise step. Type-tagged via ``type``.
 | `blanks` | `ClozeBlank[] | null` | no | - |
 | `card_ids` | `string[]` | no | maxItems=50 |
 | `case_sensitive` | `boolean` | no | - |
-| `cloze_mode` | `"type" | "select" | "multiselect" | null` | no | - |
+| `cloze_mode` | `"type" | "select" | "multiselect" | "tiles" | null` | no | - |
 | `direction` | `"source_to_target" | "target_to_source" | "both" | "random"` | no | - |
 | `distractors` | `string[]` | no | maxItems=20 |
 | `examples` | `InlineExample[] | null` | no | - |

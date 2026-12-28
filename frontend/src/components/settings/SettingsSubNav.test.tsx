@@ -17,35 +17,63 @@ afterEach(() => {
 describe("SettingsSubNav (#2961)", () => {
   it("renders a labelled nav with one chip per item", () => {
     render(
-      <SettingsSubNav items={items} activeId={null} onSelect={vi.fn()} ariaLabel="Learning sections" />,
+      <SettingsSubNav
+        items={items}
+        activeId={null}
+        onSelect={vi.fn()}
+        ariaLabel="Learning sections"
+      />,
     );
     const nav = screen.getByTestId("settings-subnav");
     expect(nav.tagName).toBe("NAV");
     expect(nav).toHaveAttribute("aria-label", "Learning sections");
-    expect(screen.getByTestId("settings-subnav-basics")).toHaveTextContent("Basics");
-    expect(screen.getByTestId("settings-subnav-review")).toHaveTextContent("After the lesson");
+    expect(screen.getByTestId("settings-subnav-basics")).toHaveTextContent(
+      "Basics",
+    );
+    expect(screen.getByTestId("settings-subnav-review")).toHaveTextContent(
+      "After the lesson",
+    );
     expect(screen.getAllByRole("button")).toHaveLength(3);
   });
 
   it("marks the active chip with aria-current=location and nothing else", () => {
     render(
-      <SettingsSubNav items={items} activeId="lessons" onSelect={vi.fn()} ariaLabel="Learning sections" />,
+      <SettingsSubNav
+        items={items}
+        activeId="lessons"
+        onSelect={vi.fn()}
+        ariaLabel="Learning sections"
+      />,
     );
     expect(screen.getByTestId("settings-subnav-lessons")).toHaveAttribute(
       "aria-current",
       "location",
     );
-    expect(screen.getByTestId("settings-subnav-basics")).not.toHaveAttribute("aria-current");
-    expect(screen.getByTestId("settings-subnav-review")).not.toHaveAttribute("aria-current");
+    expect(screen.getByTestId("settings-subnav-basics")).not.toHaveAttribute(
+      "aria-current",
+    );
+    expect(screen.getByTestId("settings-subnav-review")).not.toHaveAttribute(
+      "aria-current",
+    );
   });
 
   it("renders no active chip when activeId is null or unknown", () => {
     const { rerender } = render(
-      <SettingsSubNav items={items} activeId={null} onSelect={vi.fn()} ariaLabel="Learning sections" />,
+      <SettingsSubNav
+        items={items}
+        activeId={null}
+        onSelect={vi.fn()}
+        ariaLabel="Learning sections"
+      />,
     );
     expect(document.querySelector("[aria-current]")).toBeNull();
     rerender(
-      <SettingsSubNav items={items} activeId="bogus" onSelect={vi.fn()} ariaLabel="Learning sections" />,
+      <SettingsSubNav
+        items={items}
+        activeId="bogus"
+        onSelect={vi.fn()}
+        ariaLabel="Learning sections"
+      />,
     );
     expect(document.querySelector("[aria-current]")).toBeNull();
   });
@@ -53,7 +81,12 @@ describe("SettingsSubNav (#2961)", () => {
   it("reports the clicked item id through onSelect", () => {
     const onSelect = vi.fn();
     render(
-      <SettingsSubNav items={items} activeId="basics" onSelect={onSelect} ariaLabel="Learning sections" />,
+      <SettingsSubNav
+        items={items}
+        activeId="basics"
+        onSelect={onSelect}
+        ariaLabel="Learning sections"
+      />,
     );
     fireEvent.click(screen.getByTestId("settings-subnav-review"));
     expect(onSelect).toHaveBeenCalledTimes(1);
@@ -88,11 +121,21 @@ describe("SettingsSubNav (#2961)", () => {
       value: scrollTo,
     });
     const { rerender } = render(
-      <SettingsSubNav items={items} activeId={null} onSelect={vi.fn()} ariaLabel="Learning sections" />,
+      <SettingsSubNav
+        items={items}
+        activeId={null}
+        onSelect={vi.fn()}
+        ariaLabel="Learning sections"
+      />,
     );
     expect(scrollTo).not.toHaveBeenCalled();
     rerender(
-      <SettingsSubNav items={items} activeId="review" onSelect={vi.fn()} ariaLabel="Learning sections" />,
+      <SettingsSubNav
+        items={items}
+        activeId="review"
+        onSelect={vi.fn()}
+        ariaLabel="Learning sections"
+      />,
     );
     expect(scrollTo).toHaveBeenCalledTimes(1);
   });

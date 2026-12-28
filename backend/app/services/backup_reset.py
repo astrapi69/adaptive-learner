@@ -18,9 +18,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
 
+from adaptive_learner_content_loader.cache import cache_path_for_set, list_cached_versions
+from adaptive_learner_content_loader.exceptions import ContentSchemaError
+
 from app.exceptions import ValidationError
 from app.repositories.backup_repo import BackupRepository
-from app.services.content_backup import _cache_root, _write_set
+from app.services.content_backup import OWN_SET_SOURCE, _cache_root, _write_set
 from app.services.sync_service import TABLES
 from app.services.sync_tables import SYNC_SECRET_TABLES
 
@@ -171,7 +174,9 @@ class StagedContentReset:
     commit fails.
 
     Example:
-        staged = stage_content_reset(payload.get("content_sets"))
+        staged = stage_content_reset(
+            payload.get("content_sets"), payload.get("content_set_refs")
+        )
         ...  # prune and write the rows
         if staged is not None:
             staged.swap_in()
@@ -222,14 +227,47 @@ class StagedContentReset:
         shutil.rmtree(self.staging, ignore_errors=True)
 
 
-def stage_content_reset(entries: Any) -> StagedContentReset | None:
+def _keep_named_sets(root: Path, staging: Path, refs: Any) -> None:
+    """Copy the cached sets the backup names (#4145) into the staging directory.
+
+    Copied, not moved: when the reset fails, the cache it puts back is whole.
+    A reference to an own set keeps nothing, and one whose name is not one
+    directory is skipped: a reference only spares a download, it never
+    writes outside the cache.
+    """
+    if not isinstance(refs, list):
+        return
+    for ref in refs:
+        if not isinstance(ref, dict) or ref.get("source") == OWN_SET_SOURCE:
+            continue
+        source, set_id = ref.get("source"), ref.get("set_id")
+        if not isinstance(source, str) or not isinstance(set_id, str):
+            continue
+        try:
+            versions = list_cached_versions(root, source, set_id)
+        except ContentSchemaError as exc:
+            logger.warning("Reset: the reference %s/%s is skipped: %s", source, set_id, exc)
+            continue
+        for version in versions:
+            shutil.copytree(
+                cache_path_for_set(root, source, set_id, version),
+                cache_path_for_set(staging, source, set_id, version),
+                dirs_exist_ok=True,
+            )
+
+
+def stage_content_reset(entries: Any, refs: Any = None) -> StagedContentReset | None:
     """Write the backup's sets to a staging directory beside the cache.
 
     Own and downloaded sets alike: after the swap the cache holds exactly
-    the backup's sets (owner decision on #3787, 2026-11-26).
+    the backup's sets (owner decision on #3787, 2026-11-26). A downloaded set
+    the backup names instead of carrying (#4145) is copied over from the
+    cache when the installation holds it, every cached version, so it need
+    not be downloaded again.
 
     Args:
         entries: The backup's ``content_sets`` block.
+        refs: The backup's ``content_set_refs`` block, if any.
 
     Returns:
         The staged sets, or None when the backup has no such block: it then
@@ -251,6 +289,12 @@ def stage_content_reset(entries: Any) -> StagedContentReset | None:
         replaced.rename(root)
     shutil.rmtree(replaced, ignore_errors=True)
     staging.mkdir(parents=True)
+    try:
+        _keep_named_sets(root, staging, refs)
+    except OSError as exc:
+        shutil.rmtree(staging, ignore_errors=True)
+        logger.error("Reset: a cached set the backup names cannot be kept: %s", exc, exc_info=True)
+        raise ValidationError(f"The reset was not applied and nothing was changed: {exc}") from exc
     count = 0
     for entry in entries:
         if not isinstance(entry, dict):

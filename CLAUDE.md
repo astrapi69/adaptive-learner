@@ -2,6 +2,7 @@
 
 Adaptive learning platform implementing the six-method learning model.
 Repository: https://github.com/astrapi69/adaptive-learner
+Goals (binding, ranked): docs/reference/GOALS.md
 Version: see backend/pyproject.toml (canonical source)
 Changelog: changelog/releases/vX.Y.Z.md per release
 Where the project stands: STATUS.md (generated, the one entry; every open issue: BOARD.md)
@@ -64,7 +65,7 @@ SessionRating, SessionNote, ProgressCommit, StepEvaluation, MethodSwitch,
 ImportedConversation, ImportedMessage, Subject, Tag, ProjectSubject,
 ProjectTag, UserXP, XpPurchase, Badge, UserBadge, UserStreak, AnkiCardSuggestion,
 StudyQuestion, LessonProgress, ElementError, SetRun, UserMission,
-SpeechRecording
+SpeechRecording, DueReview, ReviewRun
 Full spec: docs/adaptive-learner-project-reference.md
 
 ## Plugins (14 shipped)
@@ -110,7 +111,7 @@ scripts/               sync_versions, sync_i18n, verify_docs, ...
 - No --amend + force-push on open PRs
 
 ## Tests
-v2.15.0: backend 1858 + plugins 1137 + Vitest 10438 = 13433 tests
+v2.19.0: backend 2981 + plugins 1161 + Vitest 13027 = 17169 tests
 E2E: cd e2e && npx playwright test (separate from make test)
 Dexie-mode gate: make test-dexie-smoke (aggregated in make release-test)
 Current counts: docs/audits/current-coverage.md (canonical, do not duplicate)

@@ -15,49 +15,50 @@
  * (``SpeechButton``) of ``sentence``.
  */
 
-import type {ContentLessonExercise} from "../../../storage/types";
+import type { ContentLessonExercise } from "../../../storage/types";
 
 /** The adopted extension type; declared as ``ext:al-speak-and-record@<major>``. */
 export const SPEAK_AND_RECORD_EXT_TYPE = "ext:al-speak-and-record";
 
 /** The ``ext_payload`` shape ``ext:al-speak-and-record`` expects. */
 export interface SpeakAndRecordPayload {
-    /** The sentence read aloud and revealed by the "show" button. */
-    sentence: string;
-    /** Optional pre-authored reference clip (relative ``assets/`` path,
-     *  resolved by ``useAsset``). Absent falls back to on-device TTS. */
-    audio?: string;
+  /** The sentence read aloud and revealed by the "show" button. */
+  sentence: string;
+  /** Optional pre-authored reference clip (relative ``assets/`` path,
+   *  resolved by ``useAsset``). Absent falls back to on-device TTS. */
+  audio?: string;
 }
 
 /** Read the payload, or null when it is not shaped right (``sentence``
  *  string, optional ``audio`` string). */
 export function asSpeakAndRecordPayload(
-    exercise: ContentLessonExercise,
+  exercise: ContentLessonExercise,
 ): SpeakAndRecordPayload | null {
-    const payload = exercise.ext_payload;
-    if (!payload) return null;
-    if (typeof payload.sentence !== "string") return null;
-    if (payload.audio !== undefined && typeof payload.audio !== "string") return null;
-    return {
-        sentence: payload.sentence,
-        audio: typeof payload.audio === "string" ? payload.audio : undefined,
-    };
+  const payload = exercise.ext_payload;
+  if (!payload) return null;
+  if (typeof payload.sentence !== "string") return null;
+  if (payload.audio !== undefined && typeof payload.audio !== "string")
+    return null;
+  return {
+    sentence: payload.sentence,
+    audio: typeof payload.audio === "string" ? payload.audio : undefined,
+  };
 }
 
 /** ENGINE half: validate one ``ext:al-speak-and-record`` payload. Mirrors
  *  the engine reference rules ``E-EXT-REFSPEAKRECORD-SHAPE`` /
  *  ``-SENTENCE``. Returns human-readable messages; empty when valid. */
 export function speakAndRecordPayloadErrors(
-    exercise: ContentLessonExercise,
+  exercise: ContentLessonExercise,
 ): string[] {
-    const payload = asSpeakAndRecordPayload(exercise);
-    if (!payload) {
-        return [
-            `'${exercise.id}' needs 'ext_payload' with sentence (string) and an optional audio (string)`,
-        ];
-    }
-    if (payload.sentence.trim() === "") {
-        return [`'${exercise.id}' needs a non-empty sentence`];
-    }
-    return [];
+  const payload = asSpeakAndRecordPayload(exercise);
+  if (!payload) {
+    return [
+      `'${exercise.id}' needs 'ext_payload' with sentence (string) and an optional audio (string)`,
+    ];
+  }
+  if (payload.sentence.trim() === "") {
+    return [`'${exercise.id}' needs a non-empty sentence`];
+  }
+  return [];
 }

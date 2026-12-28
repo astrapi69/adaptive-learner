@@ -58,27 +58,27 @@
  * ```
  */
 
-import type {ContentLessonExercise} from "../../../storage/types";
-import {elementKeysOf} from "../../srs/element-keys";
-import {normalizeExerciseEdit} from "./exercise-edit";
-import {DICTATION_EXT_TYPE, asDictationPayload} from "../payload/dictation";
+import type { ContentLessonExercise } from "../../../storage/types";
+import { elementKeysOf } from "../../srs/element-keys";
+import { normalizeExerciseEdit } from "./exercise-edit";
+import { DICTATION_EXT_TYPE, asDictationPayload } from "../payload/dictation";
 import {
-    IMAGE_DESCRIPTION_EXT_TYPE,
-    asImageDescriptionPayload,
+  IMAGE_DESCRIPTION_EXT_TYPE,
+  asImageDescriptionPayload,
 } from "../payload/image-description";
 import {
-    ERROR_CORRECTION_EXT_TYPE,
-    asErrorCorrectionPayload,
+  ERROR_CORRECTION_EXT_TYPE,
+  asErrorCorrectionPayload,
 } from "../payload/error-correction";
 import {
-    READING_COMPREHENSION_EXT_TYPE,
-    asReadingComprehensionPayload,
-    type RcQuestion,
+  READING_COMPREHENSION_EXT_TYPE,
+  asReadingComprehensionPayload,
+  type RcQuestion,
 } from "../payload/reading-comprehension";
 import {
-    GRADED_QUIZ_EXT_TYPE,
-    asGradedQuizPayload,
-    type GqQuestion,
+  GRADED_QUIZ_EXT_TYPE,
+  asGradedQuizPayload,
+  type GqQuestion,
 } from "../payload/graded-quiz";
 
 /** The core exercise types whose content a conversion can carry into
@@ -92,9 +92,9 @@ export type ConvertibleCoreType = "word_tiles" | "multiple_choice" | "cloze";
  *  stimulus (Stage 1); error-correction is key-preserving too — its element
  *  key IS ``accept[0]`` (Stage 2). */
 export type ConvertibleExtensionType =
-    | typeof DICTATION_EXT_TYPE
-    | typeof IMAGE_DESCRIPTION_EXT_TYPE
-    | typeof ERROR_CORRECTION_EXT_TYPE;
+  | typeof DICTATION_EXT_TYPE
+  | typeof IMAGE_DESCRIPTION_EXT_TYPE
+  | typeof ERROR_CORRECTION_EXT_TYPE;
 
 /** The exercise types a conversion can produce. ``free_text`` is the
  *  key-preserving target (Stage 1/2); ``multiple_choice`` / ``cloze`` and the
@@ -102,31 +102,31 @@ export type ConvertibleExtensionType =
  *  — they build a draft with a field the author fills (empty ``passage``, empty
  *  MC option), gated by the existing validator. */
 export type ConversionTargetType =
-    | "free_text"
-    | "multiple_choice"
-    | "cloze"
-    | typeof READING_COMPREHENSION_EXT_TYPE
-    | typeof GRADED_QUIZ_EXT_TYPE;
+  | "free_text"
+  | "multiple_choice"
+  | "cloze"
+  | typeof READING_COMPREHENSION_EXT_TYPE
+  | typeof GRADED_QUIZ_EXT_TYPE;
 
 /** Per-source core conversion targets. The ``-> free_text`` sources carry a
  *  single answer out; ``free_text`` converts INTO the richer types (Stage 3),
  *  seeding what it can and leaving the rest for the author. */
 const CORE_CONVERSION_TARGETS: Record<string, ConversionTargetType[]> = {
-    word_tiles: ["free_text"],
-    multiple_choice: ["free_text"],
-    cloze: ["free_text"],
-    free_text: ["multiple_choice", "cloze"],
+  word_tiles: ["free_text"],
+  multiple_choice: ["free_text"],
+  cloze: ["free_text"],
+  free_text: ["multiple_choice", "cloze"],
 };
 
 /** Per-source extension conversion targets. The media/correction sources carry
  *  a single answer out to ``free_text``; the passage-quiz pair converts between
  *  each other (Stage 3b), completing the field the target needs. */
 const EXTENSION_CONVERSION_TARGETS: Record<string, ConversionTargetType[]> = {
-    [DICTATION_EXT_TYPE]: ["free_text"],
-    [IMAGE_DESCRIPTION_EXT_TYPE]: ["free_text"],
-    [ERROR_CORRECTION_EXT_TYPE]: ["free_text"],
-    [GRADED_QUIZ_EXT_TYPE]: [READING_COMPREHENSION_EXT_TYPE],
-    [READING_COMPREHENSION_EXT_TYPE]: [GRADED_QUIZ_EXT_TYPE],
+  [DICTATION_EXT_TYPE]: ["free_text"],
+  [IMAGE_DESCRIPTION_EXT_TYPE]: ["free_text"],
+  [ERROR_CORRECTION_EXT_TYPE]: ["free_text"],
+  [GRADED_QUIZ_EXT_TYPE]: [READING_COMPREHENSION_EXT_TYPE],
+  [READING_COMPREHENSION_EXT_TYPE]: [GRADED_QUIZ_EXT_TYPE],
 };
 
 /**
@@ -141,17 +141,17 @@ const EXTENSION_CONVERSION_TARGETS: Record<string, ConversionTargetType[]> = {
  * ``examples``) are shared and pass through untouched.
  */
 const TYPE_SPECIFIC_FIELDS = [
-    "accept",
-    "accept_orderings",
-    "blanks",
-    "cloze_mode",
-    "ext_payload",
-    "images",
-    "multiple",
-    "options",
-    "pairs",
-    "sentence",
-    "tiles",
+  "accept",
+  "accept_orderings",
+  "blanks",
+  "cloze_mode",
+  "ext_payload",
+  "images",
+  "multiple",
+  "options",
+  "pairs",
+  "sentence",
+  "tiles",
 ] as const;
 
 /**
@@ -164,12 +164,12 @@ const TYPE_SPECIFIC_FIELDS = [
  * blank-based ``type`` / ``select`` cloze this covers — deferred.
  */
 export function coreConversionTargets(
-    exercise: ContentLessonExercise,
+  exercise: ContentLessonExercise,
 ): ConversionTargetType[] {
-    if (exercise.type === "cloze" && exercise.cloze_mode === "multiselect") {
-        return [];
-    }
-    return CORE_CONVERSION_TARGETS[exercise.type] ?? [];
+  if (exercise.type === "cloze" && exercise.cloze_mode === "multiselect") {
+    return [];
+  }
+  return CORE_CONVERSION_TARGETS[exercise.type] ?? [];
 }
 
 /**
@@ -180,28 +180,28 @@ export function coreConversionTargets(
  * ``ExtensionSteps`` flow does not offer it.
  */
 export function extensionConversionTargets(
-    exercise: ContentLessonExercise,
+  exercise: ContentLessonExercise,
 ): ConversionTargetType[] {
-    return EXTENSION_CONVERSION_TARGETS[exercise.type] ?? [];
+  return EXTENSION_CONVERSION_TARGETS[exercise.type] ?? [];
 }
 
 /** Drop every type-specific field from a shallow copy, leaving the shared
  *  identity/metadata fields for the target type to build on. */
 function stripTypeSpecificFields(
-    exercise: ContentLessonExercise,
+  exercise: ContentLessonExercise,
 ): ContentLessonExercise {
-    const base: Record<string, unknown> = {...exercise};
-    for (const field of TYPE_SPECIFIC_FIELDS) {
-        delete base[field];
-    }
-    return base as unknown as ContentLessonExercise;
+  const base: Record<string, unknown> = { ...exercise };
+  for (const field of TYPE_SPECIFIC_FIELDS) {
+    delete base[field];
+  }
+  return base as unknown as ContentLessonExercise;
 }
 
 /** The single canonical ``free_text`` answer for a ``word_tiles`` source:
  *  the tiles joined by a space, matching the ``word_tiles`` element-key rule
  *  (``tiles.join(" ")``). */
 function wordTilesAnswer(exercise: ContentLessonExercise): string {
-    return (exercise.tiles ?? []).join(" ");
+  return (exercise.tiles ?? []).join(" ");
 }
 
 /** The correct/incorrect option split for a ``multiple_choice`` source. The
@@ -209,19 +209,19 @@ function wordTilesAnswer(exercise: ContentLessonExercise): string {
  *  ``multiple_choice`` element-key rule); the incorrect texts become the
  *  ``distractors`` pool. */
 function multipleChoiceAnswer(exercise: ContentLessonExercise): {
-    accept: string;
-    distractors: string[];
+  accept: string;
+  distractors: string[];
 } {
-    const options = exercise.options ?? [];
-    const correct = options
-        .filter((option) => option.correct === true)
-        .map((option) => option.text)
-        .sort()
-        .join(", ");
-    const distractors = options
-        .filter((option) => option.correct !== true)
-        .map((option) => option.text);
-    return {accept: correct, distractors};
+  const options = exercise.options ?? [];
+  const correct = options
+    .filter((option) => option.correct === true)
+    .map((option) => option.text)
+    .sort()
+    .join(", ");
+  const distractors = options
+    .filter((option) => option.correct !== true)
+    .map((option) => option.text);
+  return { accept: correct, distractors };
 }
 
 /** The tolerated answers of an extension source, read from ``ext_payload`` and
@@ -230,15 +230,15 @@ function multipleChoiceAnswer(exercise: ContentLessonExercise): {
  *  ``accept[0]`` is the source's canonical answer (its element key), so the
  *  resulting ``free_text.accept`` preserves it. */
 function extensionAcceptAnswers(exercise: ContentLessonExercise): string[] {
-    const accept =
-        exercise.type === DICTATION_EXT_TYPE
-            ? asDictationPayload(exercise)?.accept
-            : exercise.type === IMAGE_DESCRIPTION_EXT_TYPE
-              ? asImageDescriptionPayload(exercise)?.accept
-              : asErrorCorrectionPayload(exercise)?.accept;
-    return (accept ?? [])
-        .map((entry) => entry.trim())
-        .filter((entry) => entry.length > 0);
+  const accept =
+    exercise.type === DICTATION_EXT_TYPE
+      ? asDictationPayload(exercise)?.accept
+      : exercise.type === IMAGE_DESCRIPTION_EXT_TYPE
+        ? asImageDescriptionPayload(exercise)?.accept
+        : asErrorCorrectionPayload(exercise)?.accept;
+  return (accept ?? [])
+    .map((entry) => entry.trim())
+    .filter((entry) => entry.length > 0);
 }
 
 /** The accepted answers a ``cloze`` carries into ``free_text``: the FIRST
@@ -246,9 +246,9 @@ function extensionAcceptAnswers(exercise: ContentLessonExercise): string[] {
  *  blank preserves the key; several blanks drop to one and MOVE it (the
  *  announcement covers that — see {@link conversionPreservesElementKeys}). */
 function clozeAcceptAnswers(exercise: ContentLessonExercise): string[] {
-    return (exercise.blanks?.[0]?.accept ?? [])
-        .map((entry) => entry.trim())
-        .filter((entry) => entry.length > 0);
+  return (exercise.blanks?.[0]?.accept ?? [])
+    .map((entry) => entry.trim())
+    .filter((entry) => entry.length > 0);
 }
 
 /**
@@ -259,21 +259,22 @@ function clozeAcceptAnswers(exercise: ContentLessonExercise): string[] {
  * the author adds a real alternative. Key-preserving: the one correct option
  * text equals ``accept[0]``.
  */
-function freeTextToMultipleChoice(
-    source: ContentLessonExercise,
-): {multiple: boolean; options: {text: string; correct: boolean}[]} {
-    const correctText = source.accept?.[0]?.trim() ?? "";
-    const wrong = (source.distractors ?? [])
-        .map((entry) => entry.trim())
-        .filter((entry) => entry.length > 0)
-        .map((text) => ({text, correct: false}));
-    return {
-        multiple: false,
-        options: [
-            {text: correctText, correct: true},
-            ...(wrong.length > 0 ? wrong : [{text: "", correct: false}]),
-        ],
-    };
+function freeTextToMultipleChoice(source: ContentLessonExercise): {
+  multiple: boolean;
+  options: { text: string; correct: boolean }[];
+} {
+  const correctText = source.accept?.[0]?.trim() ?? "";
+  const wrong = (source.distractors ?? [])
+    .map((entry) => entry.trim())
+    .filter((entry) => entry.length > 0)
+    .map((text) => ({ text, correct: false }));
+  return {
+    multiple: false,
+    options: [
+      { text: correctText, correct: true },
+      ...(wrong.length > 0 ? wrong : [{ text: "", correct: false }]),
+    ],
+  };
 }
 
 /**
@@ -283,15 +284,15 @@ function freeTextToMultipleChoice(
  * (``blanks[0].accept[0]``) equals ``accept[0]``, so it is preserved.
  */
 function freeTextToCloze(source: ContentLessonExercise): {
-    sentence: string;
-    cloze_mode: "type";
-    blanks: {accept: string[]}[];
+  sentence: string;
+  cloze_mode: "type";
+  blanks: { accept: string[] }[];
 } {
-    return {
-        sentence: "___",
-        cloze_mode: "type",
-        blanks: [{accept: source.accept ?? []}],
-    };
+  return {
+    sentence: "___",
+    cloze_mode: "type",
+    blanks: [{ accept: source.accept ?? [] }],
+  };
 }
 
 /** A sub-question kept as-is minus its grading fields — the reading-comprehension
@@ -299,20 +300,24 @@ function freeTextToCloze(source: ContentLessonExercise): {
  *  ``partial_credit`` matters: the flat ``extra="forbid"`` schema rejects them
  *  on an RC question. */
 function toRcQuestion(question: GqQuestion): RcQuestion {
-    const rc: RcQuestion = {prompt: question.prompt, type: question.type};
-    if (question.options !== undefined) rc.options = question.options;
-    if (question.accept !== undefined) rc.accept = question.accept;
-    return rc;
+  const rc: RcQuestion = { prompt: question.prompt, type: question.type };
+  if (question.options !== undefined) rc.options = question.options;
+  if (question.accept !== undefined) rc.accept = question.accept;
+  return rc;
 }
 
 /** A sub-question given a default weight — the graded-quiz shape. Reading
  *  comprehension carries no ``points``; a graded quiz requires positive points,
  *  so a default of 1 makes each carried question immediately valid. */
 function toGqQuestion(question: RcQuestion): GqQuestion {
-    const gq: GqQuestion = {prompt: question.prompt, type: question.type, points: 1};
-    if (question.options !== undefined) gq.options = question.options;
-    if (question.accept !== undefined) gq.accept = question.accept;
-    return gq;
+  const gq: GqQuestion = {
+    prompt: question.prompt,
+    type: question.type,
+    points: 1,
+  };
+  if (question.options !== undefined) gq.options = question.options;
+  if (question.accept !== undefined) gq.accept = question.accept;
+  return gq;
 }
 
 /** Build the ``reading-comprehension`` draft a ``graded-quiz`` converts into
@@ -320,22 +325,22 @@ function toGqQuestion(question: RcQuestion): GqQuestion {
  *  is REQUIRED and the quiz has none, so it starts empty — the RC validator
  *  blocks Save until the author writes it. */
 function gradedQuizToReadingComprehension(exercise: ContentLessonExercise): {
-    passage: string;
-    questions: RcQuestion[];
+  passage: string;
+  questions: RcQuestion[];
 } {
-    const questions = asGradedQuizPayload(exercise)?.questions ?? [];
-    return {passage: "", questions: questions.map(toRcQuestion)};
+  const questions = asGradedQuizPayload(exercise)?.questions ?? [];
+  return { passage: "", questions: questions.map(toRcQuestion) };
 }
 
 /** Build the ``graded-quiz`` draft a ``reading-comprehension`` converts into
  *  (Stage 3b). The passage is dropped; each question gets a default weight, so
  *  the draft is immediately valid. */
 function readingComprehensionToGradedQuiz(exercise: ContentLessonExercise): {
-    pass_threshold: number;
-    questions: GqQuestion[];
+  pass_threshold: number;
+  questions: GqQuestion[];
 } {
-    const questions = asReadingComprehensionPayload(exercise)?.questions ?? [];
-    return {pass_threshold: 60, questions: questions.map(toGqQuestion)};
+  const questions = asReadingComprehensionPayload(exercise)?.questions ?? [];
+  return { pass_threshold: 60, questions: questions.map(toGqQuestion) };
 }
 
 /**
@@ -355,104 +360,104 @@ function readingComprehensionToGradedQuiz(exercise: ContentLessonExercise): {
  * Save until the author completes it.
  */
 export function convertExercise(
-    exercise: ContentLessonExercise,
-    target: ConversionTargetType,
+  exercise: ContentLessonExercise,
+  target: ConversionTargetType,
 ): ContentLessonExercise {
-    // Derive from the NORMALIZED source (trimmed + empties dropped) so the
-    // carried answer matches the element key the source contributes after its
-    // own normalization — the equality {@link conversionPreservesElementKeys}
-    // relies on, robust against an un-normalized in-editor draft.
-    const source = normalizeExerciseEdit(exercise);
-    const base = stripTypeSpecificFields(source);
-    if (target === "free_text") {
-        return toFreeText(source, base) ?? exercise;
-    }
-    if (target === "multiple_choice" && source.type === "free_text") {
-        return {
-            ...base,
-            type: "multiple_choice",
-            distractors: [],
-            ...freeTextToMultipleChoice(source),
-        } as ContentLessonExercise;
-    }
-    if (target === "cloze" && source.type === "free_text") {
-        return {
-            ...base,
-            type: "cloze",
-            distractors: [],
-            ...freeTextToCloze(source),
-        } as ContentLessonExercise;
-    }
-    if (
-        target === READING_COMPREHENSION_EXT_TYPE &&
-        source.type === GRADED_QUIZ_EXT_TYPE
-    ) {
-        return {
-            ...base,
-            type: READING_COMPREHENSION_EXT_TYPE,
-            ext_payload: gradedQuizToReadingComprehension(source),
-        } as ContentLessonExercise;
-    }
-    if (
-        target === GRADED_QUIZ_EXT_TYPE &&
-        source.type === READING_COMPREHENSION_EXT_TYPE
-    ) {
-        return {
-            ...base,
-            type: GRADED_QUIZ_EXT_TYPE,
-            ext_payload: readingComprehensionToGradedQuiz(source),
-        } as ContentLessonExercise;
-    }
-    return exercise;
+  // Derive from the NORMALIZED source (trimmed + empties dropped) so the
+  // carried answer matches the element key the source contributes after its
+  // own normalization — the equality {@link conversionPreservesElementKeys}
+  // relies on, robust against an un-normalized in-editor draft.
+  const source = normalizeExerciseEdit(exercise);
+  const base = stripTypeSpecificFields(source);
+  if (target === "free_text") {
+    return toFreeText(source, base) ?? exercise;
+  }
+  if (target === "multiple_choice" && source.type === "free_text") {
+    return {
+      ...base,
+      type: "multiple_choice",
+      distractors: [],
+      ...freeTextToMultipleChoice(source),
+    } as ContentLessonExercise;
+  }
+  if (target === "cloze" && source.type === "free_text") {
+    return {
+      ...base,
+      type: "cloze",
+      distractors: [],
+      ...freeTextToCloze(source),
+    } as ContentLessonExercise;
+  }
+  if (
+    target === READING_COMPREHENSION_EXT_TYPE &&
+    source.type === GRADED_QUIZ_EXT_TYPE
+  ) {
+    return {
+      ...base,
+      type: READING_COMPREHENSION_EXT_TYPE,
+      ext_payload: gradedQuizToReadingComprehension(source),
+    } as ContentLessonExercise;
+  }
+  if (
+    target === GRADED_QUIZ_EXT_TYPE &&
+    source.type === READING_COMPREHENSION_EXT_TYPE
+  ) {
+    return {
+      ...base,
+      type: GRADED_QUIZ_EXT_TYPE,
+      ext_payload: readingComprehensionToGradedQuiz(source),
+    } as ContentLessonExercise;
+  }
+  return exercise;
 }
 
 /** The ``-> free_text`` mapping (Stage 1/2): one canonical answer carried out
  *  of the source, source-type fields dropped. Returns ``null`` for a source
  *  with no free-text conversion so the caller can pass the exercise through. */
 function toFreeText(
-    source: ContentLessonExercise,
-    base: ContentLessonExercise,
+  source: ContentLessonExercise,
+  base: ContentLessonExercise,
 ): ContentLessonExercise | null {
-    if (source.type === "word_tiles") {
-        return {
-            ...base,
-            type: "free_text",
-            accept: [wordTilesAnswer(source)],
-        } as ContentLessonExercise;
-    }
-    if (source.type === "multiple_choice") {
-        const {accept, distractors} = multipleChoiceAnswer(source);
-        return {
-            ...base,
-            type: "free_text",
-            accept: [accept],
-            distractors,
-        } as ContentLessonExercise;
-    }
-    if (source.type === "cloze") {
-        return {
-            ...base,
-            type: "free_text",
-            accept: clozeAcceptAnswers(source),
-        } as ContentLessonExercise;
-    }
-    if (
-        source.type === DICTATION_EXT_TYPE ||
-        source.type === IMAGE_DESCRIPTION_EXT_TYPE ||
-        source.type === ERROR_CORRECTION_EXT_TYPE
-    ) {
-        return {
-            ...base,
-            type: "free_text",
-            accept: extensionAcceptAnswers(source),
-        } as ContentLessonExercise;
-    }
-    return null;
+  if (source.type === "word_tiles") {
+    return {
+      ...base,
+      type: "free_text",
+      accept: [wordTilesAnswer(source)],
+    } as ContentLessonExercise;
+  }
+  if (source.type === "multiple_choice") {
+    const { accept, distractors } = multipleChoiceAnswer(source);
+    return {
+      ...base,
+      type: "free_text",
+      accept: [accept],
+      distractors,
+    } as ContentLessonExercise;
+  }
+  if (source.type === "cloze") {
+    return {
+      ...base,
+      type: "free_text",
+      accept: clozeAcceptAnswers(source),
+    } as ContentLessonExercise;
+  }
+  if (
+    source.type === DICTATION_EXT_TYPE ||
+    source.type === IMAGE_DESCRIPTION_EXT_TYPE ||
+    source.type === ERROR_CORRECTION_EXT_TYPE
+  ) {
+    return {
+      ...base,
+      type: "free_text",
+      accept: extensionAcceptAnswers(source),
+    } as ContentLessonExercise;
+  }
+  return null;
 }
 
 /** Compare two element-key lists for exact, order-sensitive equality. */
 function sameKeys(a: string[], b: string[]): boolean {
-    return a.length === b.length && a.every((key, index) => key === b[index]);
+  return a.length === b.length && a.every((key, index) => key === b[index]);
 }
 
 /**
@@ -467,11 +472,11 @@ function sameKeys(a: string[], b: string[]): boolean {
  * the later (key-moving) stages will branch on.
  */
 export function conversionPreservesElementKeys(
-    source: ContentLessonExercise,
-    converted: ContentLessonExercise,
+  source: ContentLessonExercise,
+  converted: ContentLessonExercise,
 ): boolean {
-    const before = elementKeysOf(normalizeExerciseEdit(source));
-    const after = elementKeysOf(normalizeExerciseEdit(converted));
-    if (before === null || after === null) return false;
-    return sameKeys(before, after);
+  const before = elementKeysOf(normalizeExerciseEdit(source));
+  const after = elementKeysOf(normalizeExerciseEdit(converted));
+  if (before === null || after === null) return false;
+  return sameKeys(before, after);
 }

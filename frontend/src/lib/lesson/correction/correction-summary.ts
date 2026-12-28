@@ -30,7 +30,11 @@ import type {
   ElementError,
   LessonProgress,
 } from "../../../storage/types";
-import type { FirstTryTally, RunMistake, RunMistakes } from "./correction-summary.types";
+import type {
+  FirstTryTally,
+  RunMistake,
+  RunMistakes,
+} from "./correction-summary.types";
 import { collectFailedExercises, openFailedExercises } from "../error-replay";
 
 export type { RunMistakes } from "./correction-summary.types";
@@ -72,7 +76,9 @@ export function collectRunMistakes(
       correctAnswer: entry.canonicalAnswer,
     });
   }
-  const answered = breakdown.filter((entry) => entry.attempted && entry.total > 0);
+  const answered = breakdown.filter(
+    (entry) => entry.attempted && entry.total > 0,
+  );
   return {
     mistakes,
     firstTry: {

@@ -1,0 +1,25 @@
+{
+  "_comment": "Spaced-repetition schedule, shared by the backend (app.services.element_srs, app.services.element_errors) and the frontend (storage/lessons/element-errors-dexie, lib/srs/status). Written from the contract, never regenerated from an implementation (#4176). Read by backend/tests/test_srs_parity.py and frontend/src/storage/lessons/srs.parity.test.ts.",
+  "interval_days_by_streak": [
+    {"name": "negative streak counts as none", "correct_streak": -1, "days": 1},
+    {"name": "last answer wrong", "correct_streak": 0, "days": 1},
+    {"name": "one correct in a row", "correct_streak": 1, "days": 3},
+    {"name": "two correct in a row", "correct_streak": 2, "days": 7},
+    {"name": "mastered, safe upper bound", "correct_streak": 3, "days": 7},
+    {"name": "far beyond mastery", "correct_streak": 10, "days": 7}
+  ],
+  "schedule": [
+    {"streak": 0, "open_ended": false, "days": 1},
+    {"streak": 1, "open_ended": false, "days": 3},
+    {"streak": 2, "open_ended": true, "days": 7}
+  ],
+  "hint_interval_factor": 0.5,
+  "exam_interval_factor": 2.0,
+  "mastery_threshold": 3,
+  "weakness_tier": [
+    {"name": "wrong: last answer wrong", "correct_streak": 0, "error_count": 2, "tier": 2},
+    {"name": "wrong even without a counted error", "correct_streak": 0, "error_count": 0, "tier": 2},
+    {"name": "almost right: recovered after errors", "correct_streak": 1, "error_count": 1, "tier": 1},
+    {"name": "clean so far", "correct_streak": 2, "error_count": 0, "tier": 0}
+  ]
+}

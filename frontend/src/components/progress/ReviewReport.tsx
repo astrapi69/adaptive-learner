@@ -94,7 +94,10 @@ export default function ReviewReport({
 
   if (!review?.hasData) {
     return (
-      <p className="mt-6 text-fg-secondary" data-testid={`${testIdPrefix}-empty`}>
+      <p
+        className="mt-6 text-fg-secondary"
+        data-testid={`${testIdPrefix}-empty`}
+      >
         {t("set_summary.no_errors", "No mistakes recorded - excellent!")}
       </p>
     );
@@ -136,8 +139,12 @@ export default function ReviewReport({
                 key={lesson.lessonId}
                 className="flex items-center justify-between gap-3 rounded-app border border-border px-3 py-2 text-sm"
               >
-                <span className="truncate text-fg-primary">{lesson.lessonId}</span>
-                <span className="flex-none text-fg-muted">{mistakes(lesson.errors)}</span>
+                <span className="truncate text-fg-primary">
+                  {lesson.lessonId}
+                </span>
+                <span className="flex-none text-fg-muted">
+                  {mistakes(lesson.errors)}
+                </span>
               </li>
             ))}
           </ul>
@@ -190,12 +197,16 @@ export default function ReviewReport({
                       area.correctAnswer ||
                       area.elementKey}
                   </span>
-                  <span className="flex-none text-fg-muted">{mistakes(area.errorCount)}</span>
+                  <span className="flex-none text-fg-muted">
+                    {mistakes(area.errorCount)}
+                  </span>
                 </div>
                 {area.correctAnswer && (
                   <div className="mt-1 text-fg-muted">
                     <span className="line-through">{area.lastAnswer}</span>{" "}
-                    <span className="text-fg-secondary">{area.correctAnswer}</span>
+                    <span className="text-fg-secondary">
+                      {area.correctAnswer}
+                    </span>
                   </div>
                 )}
               </li>

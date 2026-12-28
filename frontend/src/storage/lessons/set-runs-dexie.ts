@@ -10,33 +10,34 @@
  * never overwrites the first.
  */
 
-import {getDb} from "../dexie/db";
-import type {SetRunRow} from "../dexie/db";
-import type {SetRun} from "../types";
+import { getDb } from "../dexie/db";
+import type { SetRunRow } from "../dexie/db";
+import type { SetRun } from "../types";
 
 /** The id the store writes for run ``runId`` of ``(user, set)``. */
-export function setRunKey(userId: string, setId: string, runId: number): string {
-    return `${userId}#${setId}#${runId}`;
+export function setRunKey(
+  userId: string,
+  setId: string,
+  runId: number,
+): string {
+  return `${userId}#${setId}#${runId}`;
 }
 
 function rowToWire(row: SetRunRow): SetRun {
-    return {
-        id: row.id,
-        user_id: row.user_id,
-        set_id: row.set_id,
-        run_id: row.run_id,
-        content_version_at_start: row.content_version_at_start ?? null,
-        started_at: row.started_at,
-        closed_at: row.closed_at,
-    };
+  return {
+    id: row.id,
+    user_id: row.user_id,
+    set_id: row.set_id,
+    run_id: row.run_id,
+    content_version_at_start: row.content_version_at_start ?? null,
+    started_at: row.started_at,
+    closed_at: row.closed_at,
+  };
 }
 
 async function rowsForSet(userId: string, setId: string): Promise<SetRunRow[]> {
-    const db = getDb();
-    return db.setRuns
-        .where("[user_id+set_id]")
-        .equals([userId, setId])
-        .toArray();
+  const db = getDb();
+  return db.setRuns.where("[user_id+set_id]").equals([userId, setId]).toArray();
 }
 
 /**
@@ -49,30 +50,30 @@ async function rowsForSet(userId: string, setId: string): Promise<SetRunRow[]> {
  * lazy row and the attempt rows commit atomically.
  */
 export async function ensureActiveRunDexie(
-    userId: string,
-    setId: string,
-    nowIso: string,
+  userId: string,
+  setId: string,
+  nowIso: string,
 ): Promise<number> {
-    const db = getDb();
-    const rows = await rowsForSet(userId, setId);
-    const open = rows.find((r) => r.closed_at === null);
-    if (open) return open.run_id;
-    // No open run. Normally the set has never been touched under the run
-    // model — open run 1. Defensively, if only CLOSED runs exist, open the
-    // run after the highest.
-    const maxRun = rows.reduce((m, r) => Math.max(m, r.run_id), 0);
-    const runId = maxRun === 0 ? 1 : maxRun + 1;
-    await db.setRuns.put({
-        id: setRunKey(userId, setId, runId),
-        user_id: userId,
-        set_id: setId,
-        run_id: runId,
-        content_version_at_start: null,
-        started_at: nowIso,
-        closed_at: null,
-        updated_at: nowIso,
-    });
-    return runId;
+  const db = getDb();
+  const rows = await rowsForSet(userId, setId);
+  const open = rows.find((r) => r.closed_at === null);
+  if (open) return open.run_id;
+  // No open run. Normally the set has never been touched under the run
+  // model — open run 1. Defensively, if only CLOSED runs exist, open the
+  // run after the highest.
+  const maxRun = rows.reduce((m, r) => Math.max(m, r.run_id), 0);
+  const runId = maxRun === 0 ? 1 : maxRun + 1;
+  await db.setRuns.put({
+    id: setRunKey(userId, setId, runId),
+    user_id: userId,
+    set_id: setId,
+    run_id: runId,
+    content_version_at_start: null,
+    started_at: nowIso,
+    closed_at: null,
+    updated_at: nowIso,
+  });
+  return runId;
 }
 
 /**
@@ -84,66 +85,66 @@ export async function ensureActiveRunDexie(
  * under their ``run_id``; new attempts write fresh rows under the new run.
  */
 export async function startRunDexie(
-    userId: string,
-    setId: string,
-    opts: {contentVersion?: string} = {},
+  userId: string,
+  setId: string,
+  opts: { contentVersion?: string } = {},
 ): Promise<SetRun> {
-    const db = getDb();
-    let created: SetRunRow | null = null;
-    await db.transaction("rw", db.setRuns, async () => {
-        const nowIso = new Date().toISOString();
-        const rows = await rowsForSet(userId, setId);
-        const open = rows.find((r) => r.closed_at === null);
-        let nextRunId: number;
-        if (open) {
-            await db.setRuns.put({...open, closed_at: nowIso, updated_at: nowIso});
-            nextRunId = open.run_id + 1;
-        } else if (rows.length === 0) {
-            // No run row at all: materialise the implicit run 1 as CLOSED,
-            // then open run 2. Its start time predates the feature and is
-            // not recoverable, so it is stamped at close time (best effort).
-            await db.setRuns.put({
-                id: setRunKey(userId, setId, 1),
-                user_id: userId,
-                set_id: setId,
-                run_id: 1,
-                content_version_at_start: null,
-                started_at: nowIso,
-                closed_at: nowIso,
-                updated_at: nowIso,
-            });
-            nextRunId = 2;
-        } else {
-            // Runs exist but none is open (abnormal). Do NOT re-materialise
-            // the highest run; just open the next.
-            const maxRun = rows.reduce((m, r) => Math.max(m, r.run_id), 0);
-            nextRunId = maxRun + 1;
-        }
-        const newRow: SetRunRow = {
-            id: setRunKey(userId, setId, nextRunId),
-            user_id: userId,
-            set_id: setId,
-            run_id: nextRunId,
-            content_version_at_start: opts.contentVersion ?? null,
-            started_at: nowIso,
-            closed_at: null,
-            updated_at: nowIso,
-        };
-        await db.setRuns.put(newRow);
-        created = newRow;
-    });
-    // created is always assigned inside the transaction above.
-    return rowToWire(created as unknown as SetRunRow);
+  const db = getDb();
+  let created: SetRunRow | null = null;
+  await db.transaction("rw", db.setRuns, async () => {
+    const nowIso = new Date().toISOString();
+    const rows = await rowsForSet(userId, setId);
+    const open = rows.find((r) => r.closed_at === null);
+    let nextRunId: number;
+    if (open) {
+      await db.setRuns.put({ ...open, closed_at: nowIso, updated_at: nowIso });
+      nextRunId = open.run_id + 1;
+    } else if (rows.length === 0) {
+      // No run row at all: materialise the implicit run 1 as CLOSED,
+      // then open run 2. Its start time predates the feature and is
+      // not recoverable, so it is stamped at close time (best effort).
+      await db.setRuns.put({
+        id: setRunKey(userId, setId, 1),
+        user_id: userId,
+        set_id: setId,
+        run_id: 1,
+        content_version_at_start: null,
+        started_at: nowIso,
+        closed_at: nowIso,
+        updated_at: nowIso,
+      });
+      nextRunId = 2;
+    } else {
+      // Runs exist but none is open (abnormal). Do NOT re-materialise
+      // the highest run; just open the next.
+      const maxRun = rows.reduce((m, r) => Math.max(m, r.run_id), 0);
+      nextRunId = maxRun + 1;
+    }
+    const newRow: SetRunRow = {
+      id: setRunKey(userId, setId, nextRunId),
+      user_id: userId,
+      set_id: setId,
+      run_id: nextRunId,
+      content_version_at_start: opts.contentVersion ?? null,
+      started_at: nowIso,
+      closed_at: null,
+      updated_at: nowIso,
+    };
+    await db.setRuns.put(newRow);
+    created = newRow;
+  });
+  // created is always assigned inside the transaction above.
+  return rowToWire(created as unknown as SetRunRow);
 }
 
 /** List every Durchgang of a set, oldest run first (EXP-051). */
 export async function listRunsDexie(
-    userId: string,
-    setId: string,
+  userId: string,
+  setId: string,
 ): Promise<SetRun[]> {
-    const rows = await rowsForSet(userId, setId);
-    rows.sort((a, b) => a.run_id - b.run_id);
-    return rows.map(rowToWire);
+  const rows = await rowsForSet(userId, setId);
+  rows.sort((a, b) => a.run_id - b.run_id);
+  return rows.map(rowToWire);
 }
 
 /**
@@ -153,19 +154,19 @@ export async function listRunsDexie(
  * by the migration) stay visible — backward-compatible.
  */
 export async function openRunBySetDexie(
-    userId: string,
-    setId?: string,
+  userId: string,
+  setId?: string,
 ): Promise<Map<string, number>> {
-    const db = getDb();
-    const rows =
-        setId !== undefined
-            ? await rowsForSet(userId, setId)
-            : await db.setRuns.where("user_id").equals(userId).toArray();
-    const map = new Map<string, number>();
-    for (const r of rows) {
-        if (r.closed_at === null) map.set(r.set_id, r.run_id);
-    }
-    return map;
+  const db = getDb();
+  const rows =
+    setId !== undefined
+      ? await rowsForSet(userId, setId)
+      : await db.setRuns.where("user_id").equals(userId).toArray();
+  const map = new Map<string, number>();
+  for (const r of rows) {
+    if (r.closed_at === null) map.set(r.set_id, r.run_id);
+  }
+  return map;
 }
 
 /**
@@ -174,11 +175,11 @@ export async function openRunBySetDexie(
  * backend ``_active_run_only`` SQL predicate.
  */
 export function isActiveRunRow(
-    row: {set_id: string; run_id?: number},
-    openBySet: Map<string, number>,
+  row: { set_id: string; run_id?: number },
+  openBySet: Map<string, number>,
 ): boolean {
-    const open = openBySet.get(row.set_id);
-    return open === undefined || open === (row.run_id ?? 1);
+  const open = openBySet.get(row.set_id);
+  return open === undefined || open === (row.run_id ?? 1);
 }
 
 /**
@@ -186,19 +187,19 @@ export function isActiveRunRow(
  * given set ids across ALL runs. Returns the count deleted.
  */
 export async function deleteRunsBySetIdsDexie(
-    userId: string,
-    setIds: readonly string[],
+  userId: string,
+  setIds: readonly string[],
 ): Promise<number> {
-    if (setIds.length === 0) return 0;
-    const db = getDb();
-    let deleted = 0;
-    await db.transaction("rw", db.setRuns, async () => {
-        for (const setId of setIds) {
-            deleted += await db.setRuns
-                .where("[user_id+set_id]")
-                .equals([userId, setId])
-                .delete();
-        }
-    });
-    return deleted;
+  if (setIds.length === 0) return 0;
+  const db = getDb();
+  let deleted = 0;
+  await db.transaction("rw", db.setRuns, async () => {
+    for (const setId of setIds) {
+      deleted += await db.setRuns
+        .where("[user_id+set_id]")
+        .equals([userId, setId])
+        .delete();
+    }
+  });
+  return deleted;
 }

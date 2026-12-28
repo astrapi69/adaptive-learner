@@ -29,21 +29,25 @@
  * const report = agedUnusedKeys(unused, catalogKeysAgeDaysAgo);
  */
 
-import {anyKeyMatchesPattern, splitDynamicTemplate, type DynamicKeyPattern} from "./full-tree-key-coverage";
+import {
+  anyKeyMatchesPattern,
+  splitDynamicTemplate,
+  type DynamicKeyPattern,
+} from "./full-tree-key-coverage";
 
 /** Days a key may sit in the catalogs without a consumer (pre-staging window). */
 export const AGE_DAYS = 14;
 
 /** What the source scan found, channel by channel. */
 export interface ConsumerScan {
-    /** Static and data-held keys (``t("a.b")``, ``key: "a.b"``). */
-    namedKeys: ReadonlySet<string>;
-    /** Dynamic ``t(`a.${x}.b`)`` shapes. */
-    dynamicPatterns: readonly DynamicKeyPattern[];
-    /** Text of every non-catalog source file (comments kept: a key named in
-     *  a YAML comment or docstring is rare, and keeping it only errs towards
-     *  "used", the safe side for a deletion report). */
-    texts: readonly string[];
+  /** Static and data-held keys (``t("a.b")``, ``key: "a.b"``). */
+  namedKeys: ReadonlySet<string>;
+  /** Dynamic ``t(`a.${x}.b`)`` shapes. */
+  dynamicPatterns: readonly DynamicKeyPattern[];
+  /** Text of every non-catalog source file (comments kept: a key named in
+   *  a YAML comment or docstring is rare, and keeping it only errs towards
+   *  "used", the safe side for a deletion report). */
+  texts: readonly string[];
 }
 
 /** A template literal that opens with a dotted key path and interpolates. */
@@ -59,12 +63,12 @@ const KEY_TEMPLATE = /`([a-z0-9_]+\.[a-z0-9_.]*\$\{[^`]*)`/g;
  * plain labels stay out.
  */
 export function extractKeyTemplates(source: string): DynamicKeyPattern[] {
-    const seen = new Map<string, DynamicKeyPattern>();
-    for (const match of source.matchAll(KEY_TEMPLATE)) {
-        const split = splitDynamicTemplate(match[1]);
-        if (split) seen.set(`${split.prefix} ${split.suffix}`, split);
-    }
-    return [...seen.values()];
+  const seen = new Map<string, DynamicKeyPattern>();
+  for (const match of source.matchAll(KEY_TEMPLATE)) {
+    const split = splitDynamicTemplate(match[1]);
+    if (split) seen.set(`${split.prefix} ${split.suffix}`, split);
+  }
+  return [...seen.values()];
 }
 
 /**
@@ -74,30 +78,36 @@ export function extractKeyTemplates(source: string): DynamicKeyPattern[] {
  * text after the LAST interpolation is a fixed suffix (#3709).
  */
 function widenSuffix(pattern: DynamicKeyPattern): DynamicKeyPattern {
-    const last = pattern.suffix.lastIndexOf("}");
-    return pattern.suffix.includes("${") ? {...pattern, suffix: pattern.suffix.slice(last + 1)} : pattern;
+  const last = pattern.suffix.lastIndexOf("}");
+  return pattern.suffix.includes("${")
+    ? { ...pattern, suffix: pattern.suffix.slice(last + 1) }
+    : pattern;
 }
 
 /** Thrown when the report's basis is missing; it must never read as clean. */
 export class ReportBasisError extends Error {}
 
-const BLOCK_ACCESS = /(?:\bcatalog\.([a-z0-9_]+)\b|\.get\(\s*["']([a-z0-9_]+)["']|\[\s*["']([a-z0-9_]+)["']\s*\])/g;
+const BLOCK_ACCESS =
+  /(?:\bcatalog\.([a-z0-9_]+)\b|\.get\(\s*["']([a-z0-9_]+)["']|\[\s*["']([a-z0-9_]+)["']\s*\])/g;
 
 /** Top-level block -> the words of every text that reads that block whole. */
-function blockConsumers(texts: readonly string[], blocks: ReadonlySet<string>): Map<string, Set<string>[]> {
-    const consumers = new Map<string, Set<string>[]>();
-    for (const text of texts) {
-        let words: Set<string> | null = null;
-        const seen = new Set<string>();
-        for (const match of text.matchAll(BLOCK_ACCESS)) {
-            const block = match[1] ?? match[2] ?? match[3];
-            if (!blocks.has(block) || seen.has(block)) continue;
-            seen.add(block);
-            words ??= new Set(text.match(/\w+/g) ?? []);
-            consumers.set(block, [...(consumers.get(block) ?? []), words]);
-        }
+function blockConsumers(
+  texts: readonly string[],
+  blocks: ReadonlySet<string>,
+): Map<string, Set<string>[]> {
+  const consumers = new Map<string, Set<string>[]>();
+  for (const text of texts) {
+    let words: Set<string> | null = null;
+    const seen = new Set<string>();
+    for (const match of text.matchAll(BLOCK_ACCESS)) {
+      const block = match[1] ?? match[2] ?? match[3];
+      if (!blocks.has(block) || seen.has(block)) continue;
+      seen.add(block);
+      words ??= new Set(text.match(/\w+/g) ?? []);
+      consumers.set(block, [...(consumers.get(block) ?? []), words]);
     }
-    return consumers;
+  }
+  return consumers;
 }
 
 const WORD_CHAR = /\w/;
@@ -105,20 +115,28 @@ const WORD_CHAR = /\w/;
 /** ``key`` occurs in ``text`` on its own: not inside a longer word or a
  *  longer dotted path (``nav.homepage`` and ``x.nav.home`` do not count). */
 function namedLiterally(key: string, texts: readonly string[]): boolean {
-    return texts.some((text) => {
-        for (let at = text.indexOf(key); at !== -1; at = text.indexOf(key, at + 1)) {
-            const before = at > 0 ? text[at - 1] : "";
-            const after = text[at + key.length] ?? "";
-            if (!WORD_CHAR.test(before) && before !== "." && !WORD_CHAR.test(after)) return true;
-        }
-        return false;
-    });
+  return texts.some((text) => {
+    for (
+      let at = text.indexOf(key);
+      at !== -1;
+      at = text.indexOf(key, at + 1)
+    ) {
+      const before = at > 0 ? text[at - 1] : "";
+      const after = text[at + key.length] ?? "";
+      if (!WORD_CHAR.test(before) && before !== "." && !WORD_CHAR.test(after))
+        return true;
+    }
+    return false;
+  });
 }
 
-function readByBlockConsumer(key: string, consumers: Map<string, Set<string>[]>): boolean {
-    const [block, ...rest] = key.split(".");
-    if (rest.length !== 1) return false;
-    return (consumers.get(block) ?? []).some((words) => words.has(rest[0]));
+function readByBlockConsumer(
+  key: string,
+  consumers: Map<string, Set<string>[]>,
+): boolean {
+  const [block, ...rest] = key.split(".");
+  if (rest.length !== 1) return false;
+  return (consumers.get(block) ?? []).some((words) => words.has(rest[0]));
 }
 
 /**
@@ -127,21 +145,26 @@ function readByBlockConsumer(key: string, consumers: Map<string, Set<string>[]>)
  * @throws ReportBasisError when there are no catalog keys or no sources: an
  *   empty basis would report "nothing unused" and read as clean.
  */
-export function findUnusedKeys(catalogKeys: readonly string[], scan: ConsumerScan): string[] {
-    if (catalogKeys.length === 0) throw new ReportBasisError("no catalog keys to check");
-    if (scan.texts.length === 0) throw new ReportBasisError("no source files scanned");
-    const blocks = new Set(catalogKeys.map((key) => key.split(".")[0]));
-    const consumers = blockConsumers(scan.texts, blocks);
-    const patterns = scan.dynamicPatterns.map(widenSuffix);
-    return catalogKeys
-        .filter(
-            (key) =>
-                !scan.namedKeys.has(key) &&
-                !patterns.some((pattern) => anyKeyMatchesPattern([key], pattern)) &&
-                !namedLiterally(key, scan.texts) &&
-                !readByBlockConsumer(key, consumers),
-        )
-        .sort();
+export function findUnusedKeys(
+  catalogKeys: readonly string[],
+  scan: ConsumerScan,
+): string[] {
+  if (catalogKeys.length === 0)
+    throw new ReportBasisError("no catalog keys to check");
+  if (scan.texts.length === 0)
+    throw new ReportBasisError("no source files scanned");
+  const blocks = new Set(catalogKeys.map((key) => key.split(".")[0]));
+  const consumers = blockConsumers(scan.texts, blocks);
+  const patterns = scan.dynamicPatterns.map(widenSuffix);
+  return catalogKeys
+    .filter(
+      (key) =>
+        !scan.namedKeys.has(key) &&
+        !patterns.some((pattern) => anyKeyMatchesPattern([key], pattern)) &&
+        !namedLiterally(key, scan.texts) &&
+        !readByBlockConsumer(key, consumers),
+    )
+    .sort();
 }
 
 /**
@@ -150,45 +173,56 @@ export function findUnusedKeys(catalogKeys: readonly string[], scan: ConsumerSca
  * @throws ReportBasisError when the old catalog is empty (a shallow clone or a
  *   wrong ref would otherwise age every key out and report nothing).
  */
-export function agedUnusedKeys(unused: readonly string[], keysAgeDaysAgo: ReadonlySet<string>): string[] {
-    if (keysAgeDaysAgo.size === 0) throw new ReportBasisError(`no catalog from ${AGE_DAYS} days ago`);
-    return unused.filter((key) => keysAgeDaysAgo.has(key));
+export function agedUnusedKeys(
+  unused: readonly string[],
+  keysAgeDaysAgo: ReadonlySet<string>,
+): string[] {
+  if (keysAgeDaysAgo.size === 0)
+    throw new ReportBasisError(`no catalog from ${AGE_DAYS} days ago`);
+  return unused.filter((key) => keysAgeDaysAgo.has(key));
 }
 
 /** Counts that say what the report looked at (gate contract point 4, #2083). */
 export interface ReportCounts {
-    keysChecked: number;
-    filesScanned: number;
-    unused: number;
-    aged: number;
+  keysChecked: number;
+  filesScanned: number;
+  unused: number;
+  aged: number;
 }
 
 /** The issue body: counts first, then the aged keys grouped by top-level block. */
-export function renderReport(aged: readonly string[], counts: ReportCounts, measuredAt: string): string {
-    const byBlock = new Map<string, string[]>();
-    for (const key of aged) {
-        const block = key.split(".")[0];
-        byBlock.set(block, [...(byBlock.get(block) ?? []), key]);
-    }
-    const lines = [
-        `Catalog keys without a consumer that are older than ${AGE_DAYS} days (#3444), measured on develop at ${measuredAt}.`,
-        "",
-        `Checked ${counts.keysChecked} keys of the English catalog against ${counts.filesScanned} source files: ` +
-            `${counts.unused} without a consumer, ${counts.aged} of them older than ${AGE_DAYS} days.`,
-        "",
-        "**Every key below is a candidate, not a finding.** Remove a key only after checking that one key " +
-            "by hand: keys composed at run time (a helper that builds the key, a template with several " +
-            "interpolations), error codes the backend returns, packages, Python, YAML, keys held as data or " +
-            "read as a whole block (#3636, #3676, #2486). The reason is the dangerous direction: a consumer " +
-            "shape the detector does not read reports a used key as unused; #3714 found 27 such keys before " +
-            "anything was removed.",
-        "",
-    ];
-    for (const block of [...byBlock.keys()].sort()) {
-        const keys = byBlock.get(block) ?? [];
-        lines.push(`<details><summary><code>${block}</code> (${keys.length})</summary>`, "");
-        for (const key of keys) lines.push(`- \`${key}\``);
-        lines.push("", "</details>", "");
-    }
-    return lines.join("\n");
+export function renderReport(
+  aged: readonly string[],
+  counts: ReportCounts,
+  measuredAt: string,
+): string {
+  const byBlock = new Map<string, string[]>();
+  for (const key of aged) {
+    const block = key.split(".")[0];
+    byBlock.set(block, [...(byBlock.get(block) ?? []), key]);
+  }
+  const lines = [
+    `Catalog keys without a consumer that are older than ${AGE_DAYS} days (#3444), measured on develop at ${measuredAt}.`,
+    "",
+    `Checked ${counts.keysChecked} keys of the English catalog against ${counts.filesScanned} source files: ` +
+      `${counts.unused} without a consumer, ${counts.aged} of them older than ${AGE_DAYS} days.`,
+    "",
+    "**Every key below is a candidate, not a finding.** Remove a key only after checking that one key " +
+      "by hand: keys composed at run time (a helper that builds the key, a template with several " +
+      "interpolations), error codes the backend returns, packages, Python, YAML, keys held as data or " +
+      "read as a whole block (#3636, #3676, #2486). The reason is the dangerous direction: a consumer " +
+      "shape the detector does not read reports a used key as unused; #3714 found 27 such keys before " +
+      "anything was removed.",
+    "",
+  ];
+  for (const block of [...byBlock.keys()].sort()) {
+    const keys = byBlock.get(block) ?? [];
+    lines.push(
+      `<details><summary><code>${block}</code> (${keys.length})</summary>`,
+      "",
+    );
+    for (const key of keys) lines.push(`- \`${key}\``);
+    lines.push("", "</details>", "");
+  }
+  return lines.join("\n");
 }

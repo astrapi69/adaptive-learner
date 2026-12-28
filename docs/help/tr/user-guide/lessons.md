@@ -22,6 +22,13 @@ tıkla. Set yerel olarak önbelleğe alınır (arka uçla çalışırken dosya
 sisteminde, yalnızca tarayıcı modunda IndexedDB'de), böylece ilk
 indirmeden sonra çevrimdışı öğrenebilirsin.
 
+Bir kaynak indirdiğin bir seti artık sunmazsa set, ilerlemenle
+birlikte içeriğinde kalır ve onunla öğrenmeye devam edebilirsin;
+uygulama bunu sana bir kez bildirir. Yalnızca yanıt veren bir kaynak
+sayılır: Bir kaynak çevrimdışıyken ya da ulaşılamazken hiçbir şey
+değişmez. Yedek, böyle bir seti tam olarak saklar, çünkü artık
+yeniden indirilemez.
+
 Yerleşik kitaplık, farklı diller ve alanlarda birden çok içerik
 seti içerir. Her sürüm yenilerini ekler - güncel katalog için
 [Set reposuna](https://github.com/astrapi69/adaptive-learner-content)
@@ -50,9 +57,10 @@ alıştırmadan adım adım geçirir:
      **Ctrl/Cmd+Z** oluşturduğun son çifti geri alır.
    - **Resim seçimi** - ipucuna uyan resmi seç.
    - **Serbest metin** - yanıtı yaz.
-   - **Kelime karoları** - karolardan bir cümle oluştur.
-   - **Boşluk doldurma** - cümledeki bir boşluğu doldur (hatalarından
-     hedefli olarak oluşur, aşağıya bak).
+   - **Kelime parçaları** - parçalardan bir cümle oluştur.
+   - **Boşluk doldurma** - cümledeki boşlukları yazarak, bir seçenek
+     seçerek ya da bir [kelime bankasından](#word-bank) doldur
+     (hatalarından hedefli olarak da oluşur, aşağıya bak).
    - **Çoktan seçmeli** - bir ya da (göreve bağlı olarak) birden çok
      doğru yanıtı seç.
 
@@ -74,6 +82,35 @@ açtığında baştan başlar. Başka bir modda başlatılmış bir tur da sına
 olarak devam etmez, bir sınav turu da alıştırma olarak devam etmez; o
 zaman ders baştan başlar. Modu bir turun ilk cevabına kadar hâlâ
 değiştirebilirsin.
+
+### Kelime bankalı boşluk doldurma {#word-bank}
+
+**Kelime bankası**, boşluklu bir cümlenin altında duran hazır
+kelimelerdir. Yanıtı yazmak yerine her boşluğa uygun kelimeyi
+yerleştirirsin. Çoğu zaman boşluktan fazla kelime vardır: Artanlar
+yanlıştır ve bankada kalır.
+
+| Bölüm | Örnek |
+|---|---|
+| Cümle | `Biz cumartesi günü ___ birlikte ___.` |
+| Kelime bankası | `gidiyor`, `sinemaya`, `gidiyoruz`, `sinemada` |
+| Doğru | Biz cumartesi günü **sinemaya** birlikte **gidiyoruz**. |
+
+Alıştırmayı şöyle çözersin:
+
+1. Bir kelimeye dokun. Sıradaki boş yeri doldurur ve kelime bankasında
+   soluklaşır.
+2. Uymuyorsa dolu boşluğa dokun: Kelime, kelime bankasına geri döner.
+3. Tüm boşluklar dolunca **Kontrol et** düğmesine dokun. Doğru boşluklar
+   yeşil, yanlışlar kırmızı olur.
+
+Klavyede **Tab** ile bir kelimeye gider, **Enter** ile yerleştirirsin.
+
+**Kelime parçaları** alıştırmasında cümlenin tamamını sen kurarsın.
+Kelime bankasında cümle zaten hazırdır, yalnızca boşluklar eksiktir.
+
+Böyle bir alıştırmayı kendin hazırlamak için bkz.
+[Kelime bankalı boşluk doldurma oluşturma](../content-creation/overview.md#word-bank-exercise).
 
 ### Enter kısayolu
 
@@ -189,7 +226,7 @@ strateji:
 - Bir kelimeyi başlangıçta bir **eşleştirme** ya da **resim seçimi**
   alıştırmasında kaçırdıysan, tam olarak bu alıştırmayı yeniden
   yaparsın (taze karıştırmayla - saf kas hafızası değil).
-- Bir şeyi **serbest metin** ya da **kelime karolarında**
+- Bir şeyi **serbest metin** ya da **kelime parçalarında**
   kaçırdıysan, tekrar tam olarak kaçırılan kelimeyi hedefleyen bir
   **boşluk doldurma** alıştırması üretmeye çalışır. Aynı bilgi farklı
   biçimde - yalnızca belirli bir alıştırma formatının tekrarı değil,
@@ -249,7 +286,7 @@ listelenmeye devam eder.
 
 ## Görsel diff geri bildirimi
 
-Yanlış serbest metin ve kelime karosu
+Yanlış serbest metin ve kelime parçaları
 yanıtları artık girdin ile kanonik yanıt arasında **Token düzeyinde
 bir diff** gösterir. Üç renk, asla yalnızca renk değil:
 
@@ -265,7 +302,7 @@ Ekran okuyucular her işareti arayüz dilinde bir cümle olarak okur,
 görünen simgeleri atlarlar.
 
 Aynı diff, ders özetinde her alıştırmanın dökümünde görünür - kullanıcı
-girdisi deposunun bildiği her serbest metin veya kelime karosu
+girdisi deposunun bildiği her serbest metin veya kelime parçaları
 yanıtı için.
 
 ---

@@ -20,7 +20,10 @@ import {
   markCatalogSeen,
   newKeysAgainstSeen,
 } from "../../../lib/content/browse/prefs/seen-catalog";
-import { discoverSetKey, isSetDownloaded } from "../../../lib/content/repos/discover-index";
+import {
+  discoverSetKey,
+  isSetDownloaded,
+} from "../../../lib/content/repos/discover-index";
 import { collectDiscoveryRepos } from "../../../lib/content/repos/discover-repos";
 import {
   fetchAllIndices,
@@ -87,7 +90,10 @@ export function useDiscoverCatalogue(): DiscoverCatalogue {
       } catch (err) {
         if (!cancelled) {
           notify.error(
-            t("discover.error.load_failed", "Could not load available content."),
+            t(
+              "discover.error.load_failed",
+              "Could not load available content.",
+            ),
             { apiError: err instanceof ApiError ? err : undefined },
           );
         }

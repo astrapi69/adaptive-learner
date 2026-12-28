@@ -106,7 +106,9 @@ export function parseRecommendedRepos(data: unknown): RecommendedRepo[] {
   return repos
     .filter(
       (r): r is RecommendedRepo =>
-        !!r && typeof r === "object" && typeof (r as RecommendedRepo).url === "string",
+        !!r &&
+        typeof r === "object" &&
+        typeof (r as RecommendedRepo).url === "string",
     )
     .map((r) => ({ ...r, branch: r.branch || "main" }));
 }

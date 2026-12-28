@@ -103,6 +103,10 @@ Bkz. [Set tamamlama incelemesi](set-summary.md).
 
 ## Ders oluşturma (Create-Lesson)
 
+- **Tablo içe aktarma**: ön ve arka yüz, örnek cümleler ve görseller
+  içeren yapıştırılmış bir tablo ya da CSV dosyası, sihirbaz ve API
+  anahtarı olmadan doğrudan derslere dönüşür
+  ([kılavuz](../content-creation/overview.md)).
 - **API anahtarı gerektirmeyen bir sihirbaz**, eksiksiz ve
   paylaşılabilir bir ders kurar: sürükle-bırak ve CSV içe aktarma
   destekli kart düzenleyici, kart başına görsel yükleme, şablonlar,

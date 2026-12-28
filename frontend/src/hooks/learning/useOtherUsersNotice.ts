@@ -10,27 +10,27 @@
  * device holds only the current user.
  */
 
-import {useCallback, useState, useEffect} from "react";
+import { useCallback, useState, useEffect } from "react";
 
-import {getDb} from "../../storage/dexie/db";
-import {otherUserIdsOnDevice} from "../../storage/backup/backup-scope";
+import { getDb } from "../../storage/dexie/db";
+import { otherUserIdsOnDevice } from "../../storage/backup/backup-scope";
 
 export function useOtherUsersNotice(currentUserId: string): string[] {
-    const [others, setOthers] = useState<string[]>([]);
+  const [others, setOthers] = useState<string[]>([]);
 
-    const load = useCallback(async () => {
-        if (!currentUserId) {
-            setOthers([]);
-            return;
-        }
-        const db = getDb();
-        const ids = await otherUserIdsOnDevice(db, currentUserId);
-        setOthers(ids);
-    }, [currentUserId]);
+  const load = useCallback(async () => {
+    if (!currentUserId) {
+      setOthers([]);
+      return;
+    }
+    const db = getDb();
+    const ids = await otherUserIdsOnDevice(db, currentUserId);
+    setOthers(ids);
+  }, [currentUserId]);
 
-    useEffect(() => {
-        void load();
-    }, [load]);
+  useEffect(() => {
+    void load();
+  }, [load]);
 
-    return others;
+  return others;
 }

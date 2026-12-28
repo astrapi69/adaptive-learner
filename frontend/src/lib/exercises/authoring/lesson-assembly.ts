@@ -19,16 +19,16 @@
  */
 
 import {
-    slugify,
-    validateGeneratedLesson,
+  slugify,
+  validateGeneratedLesson,
 } from "../../content/analysis/analysis-to-lesson";
-import {contentDomainToStamp} from "../../content/content-domains";
-import {isExtensionType} from "./extension-edit";
-import type {LessonMeta} from "../../content/lesson/lesson-draft";
+import { contentDomainToStamp } from "../../content/content-domains";
+import { isExtensionType } from "./extension-edit";
+import type { LessonMeta } from "../../content/lesson/lesson-draft";
 import type {
-    ContentLesson,
-    ContentLessonExercise,
-    ContentLessonStep,
+  ContentLesson,
+  ContentLessonExercise,
+  ContentLessonStep,
 } from "../../../storage/types";
 
 /** Major version every wizard-authored extension is pinned to today. The
@@ -37,19 +37,19 @@ import type {
 const EXTENSION_VERSION = 1;
 
 export interface ExtensionLessonInput {
-    meta: LessonMeta;
-    exercises: ContentLessonExercise[];
+  meta: LessonMeta;
+  exercises: ContentLessonExercise[];
 }
 
 /** Wrap an exercise as a slug-safe ``exercise`` step. */
 function exerciseStep(exercise: ContentLessonExercise): ContentLessonStep {
-    return {
-        id: `step-${exercise.id}`,
-        type: "exercise",
-        title: null,
-        body: null,
-        exercise,
-    };
+  return {
+    id: `step-${exercise.id}`,
+    type: "exercise",
+    title: null,
+    body: null,
+    exercise,
+  };
 }
 
 /**
@@ -63,27 +63,27 @@ function exerciseStep(exercise: ContentLessonExercise): ContentLessonStep {
  * @returns A new, validated lesson.
  */
 export function appendExercisesToLesson(
-    lesson: ContentLesson,
-    exercises: ContentLessonExercise[],
+  lesson: ContentLesson,
+  exercises: ContentLessonExercise[],
 ): ContentLesson {
-    if (exercises.length === 0) return lesson;
-    // #2355 — appended exercises may be ``ext:al-*`` text extensions; union the
-    // lesson's existing declaration with the ones the new exercises need, or
-    // the load guard refuses the merged lesson.
-    const declared = [
-        ...(lesson.requires_extensions ?? []),
-        ...requiredExtensionsFor(exercises),
-    ];
-    const requiredExtensions = [...new Set(declared)];
-    const merged: ContentLesson = {
-        ...lesson,
-        steps: [...lesson.steps, ...exercises.map(exerciseStep)],
-        ...(requiredExtensions.length > 0
-            ? {requires_extensions: requiredExtensions}
-            : {}),
-    };
-    validateGeneratedLesson(merged);
-    return merged;
+  if (exercises.length === 0) return lesson;
+  // #2355 — appended exercises may be ``ext:al-*`` text extensions; union the
+  // lesson's existing declaration with the ones the new exercises need, or
+  // the load guard refuses the merged lesson.
+  const declared = [
+    ...(lesson.requires_extensions ?? []),
+    ...requiredExtensionsFor(exercises),
+  ];
+  const requiredExtensions = [...new Set(declared)];
+  const merged: ContentLesson = {
+    ...lesson,
+    steps: [...lesson.steps, ...exercises.map(exerciseStep)],
+    ...(requiredExtensions.length > 0
+      ? { requires_extensions: requiredExtensions }
+      : {}),
+  };
+  validateGeneratedLesson(merged);
+  return merged;
 }
 
 /** Distinct ``requires_extensions`` entries (versioned) for the EXTENSION
@@ -91,23 +91,23 @@ export function appendExercisesToLesson(
  *  mixed core+extension list reaching this helper via the main wizard path
  *  must declare only the extensions, never a core type like ``matching``. */
 export function requiredExtensionsFor(
-    exercises: ContentLessonExercise[],
+  exercises: ContentLessonExercise[],
 ): string[] {
-    const seen = new Set<string>();
-    const out: string[] = [];
-    for (const ex of exercises) {
-        if (!isExtensionType(ex.type)) continue;
-        const entry = `${ex.type}@${EXTENSION_VERSION}`;
-        if (!seen.has(entry)) {
-            seen.add(entry);
-            out.push(entry);
-        }
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const ex of exercises) {
+    if (!isExtensionType(ex.type)) continue;
+    const entry = `${ex.type}@${EXTENSION_VERSION}`;
+    if (!seen.has(entry)) {
+      seen.add(entry);
+      out.push(entry);
     }
-    return out;
+  }
+  return out;
 }
 
 function estimateMinutes(exercises: number): number {
-    return Math.max(1, Math.round(1 + exercises * 1.5));
+  return Math.max(1, Math.round(1 + exercises * 1.5));
 }
 
 /**
@@ -119,40 +119,40 @@ function estimateMinutes(exercises: number): number {
  * const lesson = buildExtensionLesson({meta, exercises});
  */
 export function buildExtensionLesson(
-    input: ExtensionLessonInput,
+  input: ExtensionLessonInput,
 ): ContentLesson {
-    const {meta, exercises} = input;
-    const introBody = meta.description.trim() || meta.title.trim();
-    const steps: ContentLessonStep[] = [
-        {id: "theory-intro", type: "theory", title: null, body: introBody},
-    ];
-    exercises.forEach((exercise, i) => {
-        steps.push({
-            id: `step-ex-${i + 1}-${exercise.id}`,
-            type: "exercise",
-            title: null,
-            body: null,
-            exercise,
-        });
+  const { meta, exercises } = input;
+  const introBody = meta.description.trim() || meta.title.trim();
+  const steps: ContentLessonStep[] = [
+    { id: "theory-intro", type: "theory", title: null, body: introBody },
+  ];
+  exercises.forEach((exercise, i) => {
+    steps.push({
+      id: `step-ex-${i + 1}-${exercise.id}`,
+      type: "exercise",
+      title: null,
+      body: null,
+      exercise,
     });
+  });
 
-    // #1716 — carry the chosen NON-language content domain onto the lesson.
-    const contentDomain = contentDomainToStamp(meta.domain);
-    const lesson: ContentLesson = {
-        id: slugify(meta.title) || "lesson",
-        title: meta.title.trim(),
-        description: meta.description.trim() || null,
-        target_language: meta.targetLanguage,
-        source_language: meta.sourceLanguage,
-        estimated_minutes: estimateMinutes(exercises.length),
-        cards: [],
-        steps,
-        requires_extensions: requiredExtensionsFor(exercises),
-        ...(contentDomain ? {domain: contentDomain} : {}),
-        contributed_by: meta.author.trim() || null,
-        contributed_at: meta.author.trim() ? new Date().toISOString() : null,
-    };
+  // #1716 — carry the chosen NON-language content domain onto the lesson.
+  const contentDomain = contentDomainToStamp(meta.domain);
+  const lesson: ContentLesson = {
+    id: slugify(meta.title) || "lesson",
+    title: meta.title.trim(),
+    description: meta.description.trim() || null,
+    target_language: meta.targetLanguage,
+    source_language: meta.sourceLanguage,
+    estimated_minutes: estimateMinutes(exercises.length),
+    cards: [],
+    steps,
+    requires_extensions: requiredExtensionsFor(exercises),
+    ...(contentDomain ? { domain: contentDomain } : {}),
+    contributed_by: meta.author.trim() || null,
+    contributed_at: meta.author.trim() ? new Date().toISOString() : null,
+  };
 
-    validateGeneratedLesson(lesson);
-    return lesson;
+  validateGeneratedLesson(lesson);
+  return lesson;
 }

@@ -54,6 +54,10 @@ from app.repositories.reset_repo import (
     ResetRepository,
     SqlAlchemyResetRepository,
 )
+from app.repositories.retention_repo import (
+    RetentionRepository,
+    SqlAlchemyRetentionRepository,
+)
 from app.repositories.set_runs_repo import (
     SetRunsRepository,
     SqlAlchemySetRunsRepository,
@@ -138,6 +142,11 @@ def get_element_errors_repo(db: Session = Depends(get_db)) -> ElementErrorsRepos
 def get_set_runs_repo(db: Session = Depends(get_db)) -> SetRunsRepository:
     """Provide a :class:`SetRunsRepository` bound to the request session."""
     return SqlAlchemySetRunsRepository(db)
+
+
+def get_retention_repo(db: Session = Depends(get_db)) -> RetentionRepository:
+    """Provide a :class:`RetentionRepository` bound to the request session (#4255)."""
+    return SqlAlchemyRetentionRepository(db)
 
 
 def get_speech_recording_repo(

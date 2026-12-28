@@ -26,10 +26,10 @@
  *   shown. When nothing survives the caller tells the author to add one by hand.
  */
 
-import type {ContentLessonExercise} from "../../../storage/types";
-import type {AiProvider} from "../generation/generate-exercises";
-import {asGradedQuizPayload} from "../../exercises/payload/graded-quiz";
-import {asReadingComprehensionPayload} from "../../exercises/payload/reading-comprehension";
+import type { ContentLessonExercise } from "../../../storage/types";
+import type { AiProvider } from "../generation/generate-exercises";
+import { asGradedQuizPayload } from "../../exercises/payload/graded-quiz";
+import { asReadingComprehensionPayload } from "../../exercises/payload/reading-comprehension";
 
 /** How many wrong options a multiple-choice question aims for (one correct +
  *  three distractors = four options, the common quiz shape). */
@@ -45,7 +45,7 @@ const PASSAGE_MAX_TOKENS = 500;
 
 /** Case- and whitespace-insensitive equality for answer texts. */
 function sameText(a: string, b: string): boolean {
-    return a.trim().toLocaleLowerCase() === b.trim().toLocaleLowerCase();
+  return a.trim().toLocaleLowerCase() === b.trim().toLocaleLowerCase();
 }
 
 /**
@@ -54,24 +54,27 @@ function sameText(a: string, b: string): boolean {
  * that ignores the format instruction still yields usable candidates.
  */
 export function parseSuggestionList(reply: string): string[] {
-    const trimmed = reply.trim();
-    const fenced = trimmed.replace(/^```(?:json)?/i, "").replace(/```$/, "").trim();
-    try {
-        const parsed = JSON.parse(fenced);
-        if (Array.isArray(parsed)) {
-            return parsed
-                .filter((entry): entry is string => typeof entry === "string")
-                .map((entry) => entry.trim())
-                .filter((entry) => entry.length > 0);
-        }
-    } catch {
-        // Not JSON — fall through to line splitting.
+  const trimmed = reply.trim();
+  const fenced = trimmed
+    .replace(/^```(?:json)?/i, "")
+    .replace(/```$/, "")
+    .trim();
+  try {
+    const parsed = JSON.parse(fenced);
+    if (Array.isArray(parsed)) {
+      return parsed
+        .filter((entry): entry is string => typeof entry === "string")
+        .map((entry) => entry.trim())
+        .filter((entry) => entry.length > 0);
     }
-    return fenced
-        .split(/\r?\n/)
-        .map((line) => line.replace(/^\s*(?:[-*\d.)\]]+\s*)+/, "").trim())
-        .map((line) => line.replace(/^["'`]|["'`]$/g, "").trim())
-        .filter((line) => line.length > 0);
+  } catch {
+    // Not JSON — fall through to line splitting.
+  }
+  return fenced
+    .split(/\r?\n/)
+    .map((line) => line.replace(/^\s*(?:[-*\d.)\]]+\s*)+/, "").trim())
+    .map((line) => line.replace(/^["'`]|["'`]$/g, "").trim())
+    .filter((line) => line.length > 0);
 }
 
 /**
@@ -81,36 +84,36 @@ export function parseSuggestionList(reply: string): string[] {
  * quality gate (``exercise-quality-gate.ts``) reduced to the distractor case.
  */
 export function keepUsableDistractors(
-    candidates: readonly string[],
-    accepted: readonly string[],
-    existing: readonly string[],
+  candidates: readonly string[],
+  accepted: readonly string[],
+  existing: readonly string[],
 ): string[] {
-    const taken = [...accepted, ...existing].map((entry) => entry.trim());
-    const kept: string[] = [];
-    for (const raw of candidates) {
-        const text = raw.trim();
-        if (text.length < MIN_ANSWER_LENGTH) continue;
-        if (taken.some((entry) => sameText(entry, text))) continue;
-        if (kept.some((entry) => sameText(entry, text))) continue;
-        kept.push(text);
-    }
-    return kept;
+  const taken = [...accepted, ...existing].map((entry) => entry.trim());
+  const kept: string[] = [];
+  for (const raw of candidates) {
+    const text = raw.trim();
+    if (text.length < MIN_ANSWER_LENGTH) continue;
+    if (taken.some((entry) => sameText(entry, text))) continue;
+    if (kept.some((entry) => sameText(entry, text))) continue;
+    kept.push(text);
+  }
+  return kept;
 }
 
 function buildDistractorPrompt(
-    prompt: string,
-    correctAnswer: string,
-    count: number,
+  prompt: string,
+  correctAnswer: string,
+  count: number,
 ): string {
-    return [
-        "You help an author build a quiz question.",
-        `Question: ${prompt}`,
-        `Correct answer: ${correctAnswer}`,
-        `Give exactly ${count} plausible but INCORRECT answer options for this question.`,
-        "Use the SAME language and register as the question and answer.",
-        "They must be clearly wrong, distinct from each other and from the correct answer, and not trivially silly.",
-        'Return ONLY a JSON array of strings, e.g. ["...", "..."]. No explanation.',
-    ].join("\n");
+  return [
+    "You help an author build a quiz question.",
+    `Question: ${prompt}`,
+    `Correct answer: ${correctAnswer}`,
+    `Give exactly ${count} plausible but INCORRECT answer options for this question.`,
+    "Use the SAME language and register as the question and answer.",
+    "They must be clearly wrong, distinct from each other and from the correct answer, and not trivially silly.",
+    'Return ONLY a JSON array of strings, e.g. ["...", "..."]. No explanation.',
+  ].join("\n");
 }
 
 /**
@@ -120,10 +123,10 @@ function buildDistractorPrompt(
  * correct option, fall back to ``accept[0]``.
  */
 function multipleChoiceAnswer(exercise: ContentLessonExercise): string {
-    const correctOption = (exercise.options ?? []).find(
-        (option) => option.correct === true,
-    );
-    return (correctOption?.text ?? exercise.accept?.[0] ?? "").trim();
+  const correctOption = (exercise.options ?? []).find(
+    (option) => option.correct === true,
+  );
+  return (correctOption?.text ?? exercise.accept?.[0] ?? "").trim();
 }
 
 /**
@@ -136,49 +139,59 @@ function multipleChoiceAnswer(exercise: ContentLessonExercise): string {
  * prompts a manual add).
  */
 export async function suggestDistractors(
-    exercise: ContentLessonExercise,
-    provider: AiProvider,
-    options?: {signal?: AbortSignal},
+  exercise: ContentLessonExercise,
+  provider: AiProvider,
+  options?: { signal?: AbortSignal },
 ): Promise<string[]> {
-    const correctAnswer = multipleChoiceAnswer(exercise);
-    if (!correctAnswer) return [];
-    const existingWrong = (exercise.options ?? [])
-        .filter((option) => option.correct !== true)
-        .map((option) => option.text.trim())
-        .filter((text) => text.length > 0);
-    const needed = Math.max(0, TARGET_DISTRACTOR_COUNT - existingWrong.length);
-    if (needed === 0) return [];
-    const reply = await provider.complete(
-        buildDistractorPrompt(exercise.prompt, correctAnswer, needed),
-        {signal: options?.signal, maxTokens: DISTRACTOR_MAX_TOKENS},
-    );
-    const accepted = [correctAnswer, ...(exercise.accept ?? []).map((entry) => entry.trim())];
-    return keepUsableDistractors(
-        parseSuggestionList(reply),
-        accepted,
-        existingWrong,
-    ).slice(0, needed);
+  const correctAnswer = multipleChoiceAnswer(exercise);
+  if (!correctAnswer) return [];
+  const existingWrong = (exercise.options ?? [])
+    .filter((option) => option.correct !== true)
+    .map((option) => option.text.trim())
+    .filter((text) => text.length > 0);
+  const needed = Math.max(0, TARGET_DISTRACTOR_COUNT - existingWrong.length);
+  if (needed === 0) return [];
+  const reply = await provider.complete(
+    buildDistractorPrompt(exercise.prompt, correctAnswer, needed),
+    { signal: options?.signal, maxTokens: DISTRACTOR_MAX_TOKENS },
+  );
+  const accepted = [
+    correctAnswer,
+    ...(exercise.accept ?? []).map((entry) => entry.trim()),
+  ];
+  return keepUsableDistractors(
+    parseSuggestionList(reply),
+    accepted,
+    existingWrong,
+  ).slice(0, needed);
 }
 
 /** Replace the FIRST case-insensitive occurrence of ``answer`` in ``sentence``
  *  with the cloze blank marker ``___``. Returns null when the answer does not
  *  appear (so a suggestion that ignored the word is rejected). */
-export function blankOutAnswer(sentence: string, answer: string): string | null {
-    const trimmed = sentence.trim();
-    const index = trimmed.toLocaleLowerCase().indexOf(answer.trim().toLocaleLowerCase());
-    if (index < 0) return null;
-    return (
-        trimmed.slice(0, index) + "___" + trimmed.slice(index + answer.trim().length)
-    );
+export function blankOutAnswer(
+  sentence: string,
+  answer: string,
+): string | null {
+  const trimmed = sentence.trim();
+  const index = trimmed
+    .toLocaleLowerCase()
+    .indexOf(answer.trim().toLocaleLowerCase());
+  if (index < 0) return null;
+  return (
+    trimmed.slice(0, index) +
+    "___" +
+    trimmed.slice(index + answer.trim().length)
+  );
 }
 
 function buildSentencePrompt(answer: string): string {
-    return [
-        "You help an author build a fill-in-the-blank exercise.",
-        `Write ONE natural example sentence that uses the word or phrase "${answer}" exactly once,`,
-        "in the SAME language as that word, giving enough context to make it guessable.",
-        "Return ONLY the sentence, with no quotes and no explanation.",
-    ].join("\n");
+  return [
+    "You help an author build a fill-in-the-blank exercise.",
+    `Write ONE natural example sentence that uses the word or phrase "${answer}" exactly once,`,
+    "in the SAME language as that word, giving enough context to make it guessable.",
+    "Return ONLY the sentence, with no quotes and no explanation.",
+  ].join("\n");
 }
 
 /**
@@ -188,28 +201,32 @@ function buildSentencePrompt(answer: string): string {
  * or null when there is no answer or the model's sentence omitted it.
  */
 export async function suggestClozeSentence(
-    exercise: ContentLessonExercise,
-    provider: AiProvider,
-    options?: {signal?: AbortSignal},
+  exercise: ContentLessonExercise,
+  provider: AiProvider,
+  options?: { signal?: AbortSignal },
 ): Promise<string | null> {
-    const answer = (exercise.blanks?.[0]?.accept?.[0] ?? "").trim();
-    if (answer.length < MIN_ANSWER_LENGTH) return null;
-    const reply = await provider.complete(buildSentencePrompt(answer), {
-        signal: options?.signal,
-        maxTokens: SENTENCE_MAX_TOKENS,
-    });
-    // A model may wrap the sentence in quotes or add a trailing period line.
-    const sentence = reply.trim().split(/\r?\n/)[0]?.replace(/^["'`]|["'`]$/g, "") ?? "";
-    return blankOutAnswer(sentence, answer);
+  const answer = (exercise.blanks?.[0]?.accept?.[0] ?? "").trim();
+  if (answer.length < MIN_ANSWER_LENGTH) return null;
+  const reply = await provider.complete(buildSentencePrompt(answer), {
+    signal: options?.signal,
+    maxTokens: SENTENCE_MAX_TOKENS,
+  });
+  // A model may wrap the sentence in quotes or add a trailing period line.
+  const sentence =
+    reply
+      .trim()
+      .split(/\r?\n/)[0]
+      ?.replace(/^["'`]|["'`]$/g, "") ?? "";
+  return blankOutAnswer(sentence, answer);
 }
 
 function buildPassagePrompt(questionPrompts: readonly string[]): string {
-    return [
-        "You help an author build a reading-comprehension exercise.",
-        "Write a short passage (about 3 to 6 sentences) that a reader can use to answer these questions:",
-        ...questionPrompts.map((prompt, index) => `${index + 1}. ${prompt}`),
-        "Use the SAME language as the questions. Return ONLY the passage text, no title and no explanation.",
-    ].join("\n");
+  return [
+    "You help an author build a reading-comprehension exercise.",
+    "Write a short passage (about 3 to 6 sentences) that a reader can use to answer these questions:",
+    ...questionPrompts.map((prompt, index) => `${index + 1}. ${prompt}`),
+    "Use the SAME language as the questions. Return ONLY the passage text, no title and no explanation.",
+  ].join("\n");
 }
 
 /** The shortest passage worth accepting (a couple of sentences). */
@@ -223,20 +240,20 @@ const MIN_PASSAGE_LENGTH = 40;
  * to be a real passage.
  */
 export async function suggestPassageForQuestions(
-    questionPrompts: readonly string[],
-    provider: AiProvider,
-    options?: {signal?: AbortSignal},
+  questionPrompts: readonly string[],
+  provider: AiProvider,
+  options?: { signal?: AbortSignal },
 ): Promise<string | null> {
-    const prompts = questionPrompts
-        .map((prompt) => prompt.trim())
-        .filter((prompt) => prompt.length > 0);
-    if (prompts.length === 0) return null;
-    const reply = await provider.complete(buildPassagePrompt(prompts), {
-        signal: options?.signal,
-        maxTokens: PASSAGE_MAX_TOKENS,
-    });
-    const passage = reply.trim();
-    return passage.length >= MIN_PASSAGE_LENGTH ? passage : null;
+  const prompts = questionPrompts
+    .map((prompt) => prompt.trim())
+    .filter((prompt) => prompt.length > 0);
+  if (prompts.length === 0) return null;
+  const reply = await provider.complete(buildPassagePrompt(prompts), {
+    signal: options?.signal,
+    maxTokens: PASSAGE_MAX_TOKENS,
+  });
+  const passage = reply.trim();
+  return passage.length >= MIN_PASSAGE_LENGTH ? passage : null;
 }
 
 /**
@@ -246,12 +263,12 @@ export async function suggestPassageForQuestions(
  * is too short to be a real passage.
  */
 export async function suggestPassage(
-    exercise: ContentLessonExercise,
-    provider: AiProvider,
-    options?: {signal?: AbortSignal},
+  exercise: ContentLessonExercise,
+  provider: AiProvider,
+  options?: { signal?: AbortSignal },
 ): Promise<string | null> {
-    const payload =
-        asReadingComprehensionPayload(exercise) ?? asGradedQuizPayload(exercise);
-    const prompts = (payload?.questions ?? []).map((question) => question.prompt);
-    return suggestPassageForQuestions(prompts, provider, options);
+  const payload =
+    asReadingComprehensionPayload(exercise) ?? asGradedQuizPayload(exercise);
+  const prompts = (payload?.questions ?? []).map((question) => question.prompt);
+  return suggestPassageForQuestions(prompts, provider, options);
 }

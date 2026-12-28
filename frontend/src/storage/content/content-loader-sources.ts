@@ -167,7 +167,10 @@ export async function fetchText(
   if (source.startsWith(BUNDLED_PREFIX)) {
     const response = await fetchWithRetry(rawUrl(source, branch, path));
     if (!response.ok) {
-      throw new ApiError(response.status, `Upstream HTTP ${response.status} for ${path}`);
+      throw new ApiError(
+        response.status,
+        `Upstream HTTP ${response.status} for ${path}`,
+      );
     }
     return response.text();
   }
@@ -187,7 +190,10 @@ export async function fetchBytesOptional(
     const response = await fetchWithRetry(rawUrl(source, branch, path));
     if (response.status === 404) return null;
     if (!response.ok) {
-      throw new ApiError(response.status, `Upstream HTTP ${response.status} for ${path}`);
+      throw new ApiError(
+        response.status,
+        `Upstream HTTP ${response.status} for ${path}`,
+      );
     }
     return response.arrayBuffer();
   }

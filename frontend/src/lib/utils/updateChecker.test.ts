@@ -30,12 +30,16 @@ describe("checkForUpdate (GitHub)", () => {
     const fetchImpl = vi.fn(async () =>
       jsonResponse({
         tag_name: "v1.90.0",
-        html_url: "https://github.com/astrapi69/adaptive-learner/releases/tag/v1.90.0",
+        html_url:
+          "https://github.com/astrapi69/adaptive-learner/releases/tag/v1.90.0",
         body: "## What's new\n- Stuff",
         published_at: "2026-06-20T00:00:00Z",
       }),
     );
-    const result = await checkForUpdate("1.89.0", fetchImpl as unknown as typeof fetch);
+    const result = await checkForUpdate(
+      "1.89.0",
+      fetchImpl as unknown as typeof fetch,
+    );
     expect(result.status).toBe("update-available");
     expect(result.latestVersion).toBe("1.90.0");
     expect(result.releaseUrl).toContain("/releases/tag/v1.90.0");
@@ -44,20 +48,29 @@ describe("checkForUpdate (GitHub)", () => {
 
   it("reports up-to-date when the tag matches", async () => {
     const fetchImpl = vi.fn(async () => jsonResponse({ tag_name: "v1.89.0" }));
-    const result = await checkForUpdate("1.89.0", fetchImpl as unknown as typeof fetch);
+    const result = await checkForUpdate(
+      "1.89.0",
+      fetchImpl as unknown as typeof fetch,
+    );
     expect(result.status).toBe("up-to-date");
     expect(result.latestVersion).toBe("1.89.0");
   });
 
   it("reports up-to-date when the running build is newer (pre-release dev)", async () => {
     const fetchImpl = vi.fn(async () => jsonResponse({ tag_name: "v1.88.0" }));
-    const result = await checkForUpdate("1.89.0", fetchImpl as unknown as typeof fetch);
+    const result = await checkForUpdate(
+      "1.89.0",
+      fetchImpl as unknown as typeof fetch,
+    );
     expect(result.status).toBe("up-to-date");
   });
 
   it("returns error on a non-ok response", async () => {
     const fetchImpl = vi.fn(async () => jsonResponse({}, false));
-    const result = await checkForUpdate("1.89.0", fetchImpl as unknown as typeof fetch);
+    const result = await checkForUpdate(
+      "1.89.0",
+      fetchImpl as unknown as typeof fetch,
+    );
     expect(result.status).toBe("error");
   });
 
@@ -65,14 +78,20 @@ describe("checkForUpdate (GitHub)", () => {
     const fetchImpl = vi.fn(async () => {
       throw new Error("offline");
     });
-    const result = await checkForUpdate("1.89.0", fetchImpl as unknown as typeof fetch);
+    const result = await checkForUpdate(
+      "1.89.0",
+      fetchImpl as unknown as typeof fetch,
+    );
     expect(result.status).toBe("error");
     expect(result.currentVersion).toBe("1.89.0");
   });
 
   it("returns error when the payload has no tag", async () => {
     const fetchImpl = vi.fn(async () => jsonResponse({ html_url: "x" }));
-    const result = await checkForUpdate("1.89.0", fetchImpl as unknown as typeof fetch);
+    const result = await checkForUpdate(
+      "1.89.0",
+      fetchImpl as unknown as typeof fetch,
+    );
     expect(result.status).toBe("error");
   });
 });
@@ -101,7 +120,9 @@ describe("checkForUpdateUnified (mode dispatch)", () => {
     }));
     const fetchImpl = vi.fn();
     const { checkForUpdateUnified } = await import("./updateChecker");
-    const result = await checkForUpdateUnified(fetchImpl as unknown as typeof fetch);
+    const result = await checkForUpdateUnified(
+      fetchImpl as unknown as typeof fetch,
+    );
     expect(swCheck).toHaveBeenCalledOnce();
     expect(fetchImpl).not.toHaveBeenCalled();
     expect(result.status).toBe("up-to-date");
@@ -118,9 +139,13 @@ describe("checkForUpdateUnified (mode dispatch)", () => {
       CURRENT_BUILD: { version: "1.89.0", buildHash: "x" },
       versionJsonUrl: () => "/version.json",
     }));
-    const fetchImpl = vi.fn(async () => jsonResponse({ tag_name: "v1.90.0", html_url: "u" }));
+    const fetchImpl = vi.fn(async () =>
+      jsonResponse({ tag_name: "v1.90.0", html_url: "u" }),
+    );
     const { checkForUpdateUnified } = await import("./updateChecker");
-    const result = await checkForUpdateUnified(fetchImpl as unknown as typeof fetch);
+    const result = await checkForUpdateUnified(
+      fetchImpl as unknown as typeof fetch,
+    );
     expect(fetchImpl).toHaveBeenCalledOnce();
     expect(swCheck).not.toHaveBeenCalled();
     expect(result.status).toBe("update-available");

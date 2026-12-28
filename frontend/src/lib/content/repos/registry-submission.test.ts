@@ -86,7 +86,9 @@ describe("buildRegistryEntry", () => {
     // description sits after title in JSON order (schema-doc order).
     const keys = Object.keys(entry);
     expect(keys.indexOf("description")).toBeGreaterThan(keys.indexOf("title"));
-    expect(keys.indexOf("description")).toBeLessThan(keys.indexOf("trust_level"));
+    expect(keys.indexOf("description")).toBeLessThan(
+      keys.indexOf("trust_level"),
+    );
   });
 
   it("omits an empty index schema version + description", () => {
@@ -131,7 +133,12 @@ describe("upsertRegistryEntry", () => {
 
   it("appends a new entry to an existing array", () => {
     const current = JSON.stringify({
-      repos: [{ url: "https://github.com/astrapi69/adaptive-learner-content", self: true }],
+      repos: [
+        {
+          url: "https://github.com/astrapi69/adaptive-learner-content",
+          self: true,
+        },
+      ],
     });
     const out = JSON.parse(upsertRegistryEntry(current, entry));
     expect(out.repos).toHaveLength(2);

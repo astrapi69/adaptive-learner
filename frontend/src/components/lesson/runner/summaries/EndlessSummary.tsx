@@ -25,7 +25,10 @@ import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { EndlessStats } from "../../../../hooks/lesson/modes/useEndlessLesson";
 import { useI18n } from "../../../../hooks/ui/useI18n";
-import { formatDuration, hitRatePercent } from "../../../../lib/endless/endless-format";
+import {
+  formatDuration,
+  hitRatePercent,
+} from "../../../../lib/endless/endless-format";
 
 export interface EndlessSummaryProps {
   stats: EndlessStats;
@@ -34,19 +37,35 @@ export interface EndlessSummaryProps {
 }
 
 /** End-of-session recap: duration + the running counters + exit. */
-export default function EndlessSummary({ stats, elapsedSec, onExit }: EndlessSummaryProps) {
+export default function EndlessSummary({
+  stats,
+  elapsedSec,
+  onExit,
+}: EndlessSummaryProps) {
   const { t } = useI18n();
   const rows: Array<[string, string, string]> = [
-    ["duration", t("endless.summary.duration", "Duration"), formatDuration(elapsedSec)],
+    [
+      "duration",
+      t("endless.summary.duration", "Duration"),
+      formatDuration(elapsedSec),
+    ],
     ["cards", t("endless.summary.cards", "Cards"), `${stats.cards}`],
     [
       "correct",
       t("endless.summary.correct", "Correct"),
       `${stats.correct} (${hitRatePercent(stats)}%)`,
     ],
-    ["reviews", t("endless.summary.reviews", "Reviews done"), `${stats.reviewsDone}`],
+    [
+      "reviews",
+      t("endless.summary.reviews", "Reviews done"),
+      `${stats.reviewsDone}`,
+    ],
     ["new", t("endless.summary.new", "New learned"), `${stats.newLearned}`],
-    ["errors", t("endless.summary.errors", "Errors practised"), `${stats.errorsPracticed}`],
+    [
+      "errors",
+      t("endless.summary.errors", "Errors practised"),
+      `${stats.errorsPracticed}`,
+    ],
     ["xp", t("endless.summary.xp", "Practice XP"), `${stats.xp}`],
   ];
   return (

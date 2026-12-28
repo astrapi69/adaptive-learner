@@ -34,6 +34,7 @@ interface MyLessonsSectionProps {
   onEdit: (entry: ContentSetEntry) => void;
   onExportJson: (entry: ContentSetEntry) => void;
   onExportSet: (entry: ContentSetEntry) => void;
+  onSendSet: (entry: ContentSetEntry) => void;
   onShare: (entry: ContentSetEntry) => void;
   onDelete: (entry: ContentSetEntry) => void;
   // #2064 — per-lesson list actions for a multi-lesson user set.
@@ -67,6 +68,7 @@ export default function MyLessonsSection({
   onEdit,
   onExportJson,
   onExportSet,
+  onSendSet,
   onShare,
   onDelete,
   onPlayLessonFile,
@@ -85,11 +87,13 @@ export default function MyLessonsSection({
 }: MyLessonsSectionProps) {
   const { t } = useI18n();
 
-  const setKey = (entry: ContentSetEntry): string => `${entry.source}#${entry.id}`;
+  const setKey = (entry: ContentSetEntry): string =>
+    `${entry.source}#${entry.id}`;
   const originLabel = (entry: ContentSetEntry): string => {
     if (entry.domain === "adaptive")
       return t("content.my_lessons.from_adaptive", "from adaptive lesson");
-    if (entry.domain === "imported") return t("content.my_lessons.from_imported", "imported");
+    if (entry.domain === "imported")
+      return t("content.my_lessons.from_imported", "imported");
     return t("content.my_lessons.from_analysis", "from analysis");
   };
 
@@ -200,13 +204,15 @@ export default function MyLessonsSection({
                         label={t("content.tree.own_edit", "Your edit")}
                         testId={`my-lesson-${entry.id}-badge`}
                       />
-                    ) : isSelfAuthored && (
-                      <IconBadge
-                        variant="primary"
-                        icon={<User size={12} aria-hidden="true" />}
-                        label={t("content.tree.own_lesson", "Your lesson")}
-                        testId={`my-lesson-${entry.id}-badge`}
-                      />
+                    ) : (
+                      isSelfAuthored && (
+                        <IconBadge
+                          variant="primary"
+                          icon={<User size={12} aria-hidden="true" />}
+                          label={t("content.tree.own_lesson", "Your lesson")}
+                          testId={`my-lesson-${entry.id}-badge`}
+                        />
+                      )
                     )}
                   </h3>
                   <p className="content-set-tags">
@@ -248,6 +254,7 @@ export default function MyLessonsSection({
                   onEdit={onEdit}
                   onExportJson={onExportJson}
                   onExportSet={onExportSet}
+                  onSendSet={onSendSet}
                   onShare={onShare}
                   onDelete={onDelete}
                   showEdit={entry.lesson_count <= 1}

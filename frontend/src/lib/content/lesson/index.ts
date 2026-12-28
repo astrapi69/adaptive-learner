@@ -1,5 +1,5 @@
 export * from "./adaptive-snapshot";
-export * from "./csv-cards";
+export * from "./table/csv-cards";
 export * from "./draft-to-lesson";
 export * from "./exercise";
 export * from "./fork";

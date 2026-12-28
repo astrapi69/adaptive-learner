@@ -47,8 +47,12 @@ describe("useDeferredScroll (#2961)", () => {
   it("does nothing while inactive or without a target", () => {
     const findTarget = vi.fn();
     const onSettled = vi.fn();
-    renderHook(() => useDeferredScroll({ active: false, target: "a", findTarget, onSettled }));
-    renderHook(() => useDeferredScroll({ active: true, target: null, findTarget, onSettled }));
+    renderHook(() =>
+      useDeferredScroll({ active: false, target: "a", findTarget, onSettled }),
+    );
+    renderHook(() =>
+      useDeferredScroll({ active: true, target: null, findTarget, onSettled }),
+    );
     flushFrames(5);
     expect(findTarget).not.toHaveBeenCalled();
     expect(onSettled).not.toHaveBeenCalled();
@@ -58,13 +62,25 @@ describe("useDeferredScroll (#2961)", () => {
     const onSettled = vi.fn();
     const offscreen = fakeTarget(false);
     const onscreen = fakeTarget(true);
-    const findTarget = vi.fn().mockReturnValueOnce(offscreen).mockReturnValue(onscreen);
+    const findTarget = vi
+      .fn()
+      .mockReturnValueOnce(offscreen)
+      .mockReturnValue(onscreen);
     renderHook(() =>
-      useDeferredScroll({ active: true, target: "a", findTarget, onSettled, behavior: "smooth" }),
+      useDeferredScroll({
+        active: true,
+        target: "a",
+        findTarget,
+        onSettled,
+        behavior: "smooth",
+      }),
     );
     flushFrames(1);
     expect(findTarget).toHaveBeenCalledWith("a");
-    expect(offscreen.scrollIntoView).toHaveBeenCalledWith({ block: "start", behavior: "smooth" });
+    expect(offscreen.scrollIntoView).toHaveBeenCalledWith({
+      block: "start",
+      behavior: "smooth",
+    });
     expect(onSettled).not.toHaveBeenCalled();
     flushFrames(1);
     expect(onscreen.scrollIntoView).not.toHaveBeenCalled();
@@ -81,7 +97,9 @@ describe("useDeferredScroll (#2961)", () => {
       .mockReturnValueOnce(null)
       .mockReturnValueOnce(null)
       .mockReturnValue(onscreen);
-    renderHook(() => useDeferredScroll({ active: true, target: "a", findTarget, onSettled }));
+    renderHook(() =>
+      useDeferredScroll({ active: true, target: "a", findTarget, onSettled }),
+    );
     flushFrames(3);
     expect(findTarget).toHaveBeenCalledTimes(3);
     expect(onSettled).toHaveBeenCalledWith(true);
@@ -92,9 +110,16 @@ describe("useDeferredScroll (#2961)", () => {
     const el = document.createElement("div");
     el.scrollIntoView = vi.fn();
     let top = 2000;
-    el.getBoundingClientRect = () => ({ height: 40, top, bottom: top + 40 }) as DOMRect;
+    el.getBoundingClientRect = () =>
+      ({ height: 40, top, bottom: top + 40 }) as DOMRect;
     renderHook(() =>
-      useDeferredScroll({ active: true, target: "a", findTarget: () => el, onSettled, behavior: "smooth" }),
+      useDeferredScroll({
+        active: true,
+        target: "a",
+        findTarget: () => el,
+        onSettled,
+        behavior: "smooth",
+      }),
     );
     flushFrames(1);
     expect(el.scrollIntoView).toHaveBeenCalledTimes(1);

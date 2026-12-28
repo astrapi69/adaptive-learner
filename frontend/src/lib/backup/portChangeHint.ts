@@ -19,14 +19,14 @@
  * in both storage modes without a DOM (rule #2053).
  */
 
-import type {StorageMode} from "../../storage/types";
+import type { StorageMode } from "../../storage/types";
 
 /** Inputs for the port-change-hint decision. */
 export interface PortChangeHintInput {
-    /** The active storage mode (``resolveStorageMode()``). */
-    mode: StorageMode;
-    /** ``window.location.port`` - "" for the default 80/443. */
-    port: string;
+  /** The active storage mode (``resolveStorageMode()``). */
+  mode: StorageMode;
+  /** ``window.location.port`` - "" for the default 80/443. */
+  port: string;
 }
 
 /**
@@ -51,7 +51,10 @@ export interface PortChangeHintInput {
  * @param input - Storage mode + current URL port.
  * @returns ``true`` when the conditional hint should be shown.
  */
-export function shouldShowPortChangeHint({mode, port}: PortChangeHintInput): boolean {
-    if (mode !== "dexie") return false;
-    return port.trim() !== "";
+export function shouldShowPortChangeHint({
+  mode,
+  port,
+}: PortChangeHintInput): boolean {
+  if (mode !== "dexie") return false;
+  return port.trim() !== "";
 }

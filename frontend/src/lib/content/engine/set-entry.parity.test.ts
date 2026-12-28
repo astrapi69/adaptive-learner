@@ -40,7 +40,9 @@ interface ParityCase {
   name: string;
   entry: Record<string, unknown>;
   expected: Record<string, unknown>;
-  ts?: { outcome: "rejected" } | { outcome: "projected"; overrides: Record<string, unknown> };
+  ts?:
+    | { outcome: "rejected" }
+    | { outcome: "projected"; overrides: Record<string, unknown> };
 }
 
 interface CaseFile {
@@ -90,6 +92,8 @@ describe("set-entry projection parity, engine side (#3711)", () => {
     }
     // toStrictEqual: an absent field and an undefined one differ, and so do
     // an extra field and a missing one.
-    expect(JSON.parse(JSON.stringify(project()))).toStrictEqual(expectedForTs(c));
+    expect(JSON.parse(JSON.stringify(project()))).toStrictEqual(
+      expectedForTs(c),
+    );
   });
 });

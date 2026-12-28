@@ -12,42 +12,45 @@
  * the main lesson player wraps its content in {@link LessonModeProvider}.
  */
 
-import {createContext, useContext, useMemo, type ReactNode} from "react";
+import { createContext, useContext, useMemo, type ReactNode } from "react";
 
 import {
-    configForMode,
-    MODE_CONFIGS,
-    type LessonModeConfig,
+  configForMode,
+  MODE_CONFIGS,
+  type LessonModeConfig,
 } from "../../../lib/learning/lessonModeConfig";
-import type {LessonMode} from "../../../lib/learning/lessonModePref";
-import {usePlayfulMode} from "../../settings/usePlayfulMode";
+import type { LessonMode } from "../../../lib/learning/lessonModePref";
+import { usePlayfulMode } from "../../settings/usePlayfulMode";
 
 const LessonModeContext = createContext<LessonModeConfig>(
-    MODE_CONFIGS.practice,
+  MODE_CONFIGS.practice,
 );
 
 export interface LessonModeProviderProps {
-    mode: LessonMode;
-    children: ReactNode;
+  mode: LessonMode;
+  children: ReactNode;
 }
 
 /** Provide the active mode's config to the subtree, overlaid with the
  *  live playful-mode flag (#2844) — orthogonal to the mode itself. */
-export function LessonModeProvider({mode, children}: LessonModeProviderProps) {
-    const playful = usePlayfulMode();
-    const value = useMemo(
-        () => ({...configForMode(mode), playful}),
-        [mode, playful],
-    );
-    return (
-        <LessonModeContext.Provider value={value}>
-            {children}
-        </LessonModeContext.Provider>
-    );
+export function LessonModeProvider({
+  mode,
+  children,
+}: LessonModeProviderProps) {
+  const playful = usePlayfulMode();
+  const value = useMemo(
+    () => ({ ...configForMode(mode), playful }),
+    [mode, playful],
+  );
+  return (
+    <LessonModeContext.Provider value={value}>
+      {children}
+    </LessonModeContext.Provider>
+  );
 }
 
 /** The active lesson-mode config. The ``practice`` config when no provider
  *  is present (all aids on, immediate feedback). */
 export function useLessonMode(): LessonModeConfig {
-    return useContext(LessonModeContext);
+  return useContext(LessonModeContext);
 }

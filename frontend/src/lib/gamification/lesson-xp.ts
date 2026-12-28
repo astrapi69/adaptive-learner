@@ -34,15 +34,15 @@ const STAR_BAND_1 = 0.5;
  * only when the helper computed a positive value).
  */
 export interface XPBreakdown {
-    base: number;
-    star_bonus?: number;
-    first_attempt_3star_bonus?: number;
-    streak_multiplier_pct?: number;
-    /** Lesson-mode reward weight as a percent bonus (#1007 Phase 2),
-     *  emitted only when the mode multiplier is not 1.0 (e.g. exam = 50). */
-    mode_multiplier_pct?: number;
-    /** #2893 - game-mode combo bonus actually credited (post-clamp). */
-    combo_bonus?: number;
+  base: number;
+  star_bonus?: number;
+  first_attempt_3star_bonus?: number;
+  streak_multiplier_pct?: number;
+  /** Lesson-mode reward weight as a percent bonus (#1007 Phase 2),
+   *  emitted only when the mode multiplier is not 1.0 (e.g. exam = 50). */
+  mode_multiplier_pct?: number;
+  /** #2893 - game-mode combo bonus actually credited (post-clamp). */
+  combo_bonus?: number;
 }
 
 /**
@@ -54,21 +54,21 @@ export interface XPBreakdown {
  * equivalent lives in Phase 50D's Dexie wiring).
  */
 export interface XPAward {
-    xp_earned: number;
-    multiplier: number;
-    breakdown: XPBreakdown;
-    reason: string;
+  xp_earned: number;
+  multiplier: number;
+  breakdown: XPBreakdown;
+  reason: string;
 }
 
 export interface CalculateLessonSessionXpInput {
-    stars: number;
-    first_attempt: boolean;
-    streak_days: number;
-    /** Lesson-mode reward weight (#1007 Phase 2). Default 1.0; the
-     *  caller passes ``MODE_CONFIGS[mode].xpMultiplier`` (exam = 1.5). */
-    xp_multiplier?: number;
-    /** #2893 - game-mode combo bonus, clamped to [0, 20] in here. */
-    combo_bonus?: number;
+  stars: number;
+  first_attempt: boolean;
+  streak_days: number;
+  /** Lesson-mode reward weight (#1007 Phase 2). Default 1.0; the
+   *  caller passes ``MODE_CONFIGS[mode].xpMultiplier`` (exam = 1.5). */
+  xp_multiplier?: number;
+  /** #2893 - game-mode combo bonus, clamped to [0, 20] in here. */
+  combo_bonus?: number;
 }
 
 /**
@@ -78,14 +78,14 @@ export interface CalculateLessonSessionXpInput {
  * lesson behaviour and the zero-division guard).
  */
 export function computeStars(correct: number, total: number): number {
-    if (total <= 0) {
-        return 0;
-    }
-    const pct = correct / total;
-    if (pct >= STAR_BAND_3) return 3;
-    if (pct >= STAR_BAND_2) return 2;
-    if (pct >= STAR_BAND_1) return 1;
+  if (total <= 0) {
     return 0;
+  }
+  const pct = correct / total;
+  if (pct >= STAR_BAND_3) return 3;
+  if (pct >= STAR_BAND_2) return 2;
+  if (pct >= STAR_BAND_1) return 1;
+  return 0;
 }
 
 /**
@@ -106,15 +106,15 @@ export function computeStars(correct: number, total: number): number {
 export const LESSON_COMBO_BONUS_HARD_CAP = 20;
 
 function pythonRound(x: number): number {
-    const floor = Math.floor(x);
-    const diff = x - floor;
-    if (diff < 0.5) {
-        return floor;
-    }
-    if (diff > 0.5) {
-        return floor + 1;
-    }
-    return floor % 2 === 0 ? floor : floor + 1;
+  const floor = Math.floor(x);
+  const diff = x - floor;
+  if (diff < 0.5) {
+    return floor;
+  }
+  if (diff > 0.5) {
+    return floor + 1;
+  }
+  return floor % 2 === 0 ? floor : floor + 1;
 }
 
 /**
@@ -135,56 +135,56 @@ function pythonRound(x: number): number {
  * DexieStorage on the lesson-completion path.
  */
 export function calculateLessonSessionXp(
-    input: CalculateLessonSessionXpInput,
+  input: CalculateLessonSessionXpInput,
 ): XPAward {
-    const base = 30;
-    const breakdown: XPBreakdown = {base};
+  const base = 30;
+  const breakdown: XPBreakdown = { base };
 
-    const clamped_stars = Math.max(0, Math.min(3, input.stars));
-    const star_bonus = 10 * clamped_stars;
-    if (star_bonus > 0) {
-        breakdown.star_bonus = star_bonus;
-    }
+  const clamped_stars = Math.max(0, Math.min(3, input.stars));
+  const star_bonus = 10 * clamped_stars;
+  if (star_bonus > 0) {
+    breakdown.star_bonus = star_bonus;
+  }
 
-    if (clamped_stars === 3 && input.first_attempt) {
-        breakdown.first_attempt_3star_bonus = 20;
-    }
+  if (clamped_stars === 3 && input.first_attempt) {
+    breakdown.first_attempt_3star_bonus = 20;
+  }
 
-    // pre_multiplier = sum(breakdown.values()) in Python.
-    const pre_multiplier =
-        (breakdown.base ?? 0) +
-        (breakdown.star_bonus ?? 0) +
-        (breakdown.first_attempt_3star_bonus ?? 0);
+  // pre_multiplier = sum(breakdown.values()) in Python.
+  const pre_multiplier =
+    (breakdown.base ?? 0) +
+    (breakdown.star_bonus ?? 0) +
+    (breakdown.first_attempt_3star_bonus ?? 0);
 
-    const xp_multiplier = input.xp_multiplier ?? 1.0;
-    const capped_days = Math.min(input.streak_days, 7);
-    const streak_multiplier = 1.0 + 0.25 * capped_days;
-    // SAME expression + order as the Python source
-    // (``streak_multiplier * xp_multiplier``, then ``round(pre * eff)``)
-    // so the float product and banker's-rounded result stay
-    // byte-identical for the parity goldens.
-    const multiplier = streak_multiplier * xp_multiplier;
-    const clamped_bonus = Math.max(
-        0,
-        Math.min(LESSON_COMBO_BONUS_HARD_CAP, Math.trunc(input.combo_bonus ?? 0)),
+  const xp_multiplier = input.xp_multiplier ?? 1.0;
+  const capped_days = Math.min(input.streak_days, 7);
+  const streak_multiplier = 1.0 + 0.25 * capped_days;
+  // SAME expression + order as the Python source
+  // (``streak_multiplier * xp_multiplier``, then ``round(pre * eff)``)
+  // so the float product and banker's-rounded result stay
+  // byte-identical for the parity goldens.
+  const multiplier = streak_multiplier * xp_multiplier;
+  const clamped_bonus = Math.max(
+    0,
+    Math.min(LESSON_COMBO_BONUS_HARD_CAP, Math.trunc(input.combo_bonus ?? 0)),
+  );
+  const xp_earned = pythonRound(pre_multiplier * multiplier) + clamped_bonus;
+  if (clamped_bonus > 0) {
+    breakdown.combo_bonus = clamped_bonus;
+  }
+  if (input.streak_days > 0) {
+    breakdown.streak_multiplier_pct = pythonRound(
+      (streak_multiplier - 1.0) * 100,
     );
-    const xp_earned = pythonRound(pre_multiplier * multiplier) + clamped_bonus;
-    if (clamped_bonus > 0) {
-        breakdown.combo_bonus = clamped_bonus;
-    }
-    if (input.streak_days > 0) {
-        breakdown.streak_multiplier_pct = pythonRound(
-            (streak_multiplier - 1.0) * 100,
-        );
-    }
-    if (xp_multiplier !== 1.0) {
-        breakdown.mode_multiplier_pct = pythonRound((xp_multiplier - 1.0) * 100);
-    }
+  }
+  if (xp_multiplier !== 1.0) {
+    breakdown.mode_multiplier_pct = pythonRound((xp_multiplier - 1.0) * 100);
+  }
 
-    return {
-        xp_earned,
-        multiplier,
-        breakdown,
-        reason: "lesson_complete",
-    };
+  return {
+    xp_earned,
+    multiplier,
+    breakdown,
+    reason: "lesson_complete",
+  };
 }

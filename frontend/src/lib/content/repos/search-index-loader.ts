@@ -33,9 +33,16 @@
  */
 
 import { parseGitHubRepoUrl } from "./content-repos";
-import { buildFileRequest, fetchGitHubFileText, fetchWithRetry } from "./github-fetch";
+import {
+  buildFileRequest,
+  fetchGitHubFileText,
+  fetchWithRetry,
+} from "./github-fetch";
 import { deriveSearchIndexFromManifest } from "./search-index/manifest-search-index";
-import type { SearchableSet, SearchIndexBook } from "./search-index/searchable-set";
+import type {
+  SearchableSet,
+  SearchIndexBook,
+} from "./search-index/searchable-set";
 import type { SetReviewStatus, SetVisibility } from "../../../storage/types";
 
 /** The conventional index filename at a content repo's root. */
@@ -246,7 +253,10 @@ export function readSearchIndexCache(
     ) {
       return null;
     }
-    return { sets: parsed.sets, stale: now - parsed.cachedAt > SEARCH_INDEX_TTL_MS };
+    return {
+      sets: parsed.sets,
+      stale: now - parsed.cachedAt > SEARCH_INDEX_TTL_MS,
+    };
   } catch {
     return null;
   }
@@ -325,10 +335,17 @@ export async function fetchSearchIndexFromNetwork(
   const response = await fetchWithRetry(url, init);
   if (!response.ok) {
     if (repo.allowManifestFallback) return fetchManifestFallbackSets(resolved);
-    throw new Error(`search-index.json HTTP ${response.status} for ${resolved.source}`);
+    throw new Error(
+      `search-index.json HTTP ${response.status} for ${resolved.source}`,
+    );
   }
   const data = await response.json();
-  return parseSearchIndex(data, resolved.source, resolved.name, resolved.trustFloor);
+  return parseSearchIndex(
+    data,
+    resolved.source,
+    resolved.name,
+    resolved.trustFloor,
+  );
 }
 
 /** Options for {@link fetchSearchIndex} / {@link fetchAllIndices}. */

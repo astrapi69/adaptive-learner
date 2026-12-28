@@ -72,7 +72,10 @@ interface CallOptions {
  * typed result shape; the helper handles URL building, body
  * serialisation, and error wrapping.
  */
-export async function apiCall<T>(path: string, opts: CallOptions = {}): Promise<T> {
+export async function apiCall<T>(
+  path: string,
+  opts: CallOptions = {},
+): Promise<T> {
   const method = opts.method ?? "GET";
   const url = buildUrl(path, opts.query);
   const init: RequestInit = { method };
@@ -155,7 +158,12 @@ export async function networkApiError(
   } catch {
     /* recorder not available */
   }
-  return new ApiError(0, cause instanceof Error ? cause.message : String(cause), path, method);
+  return new ApiError(
+    0,
+    cause instanceof Error ? cause.message : String(cause),
+    path,
+    method,
+  );
 }
 
 /**
@@ -201,12 +209,17 @@ export async function buildApiError(
   return new ApiError(response.status, detail, path, method, stacktrace, extra);
 }
 
-function buildUrl(path: string, query?: Record<string, string | number | undefined>): string {
+function buildUrl(
+  path: string,
+  query?: Record<string, string | number | undefined>,
+): string {
   const base = `${API_BASE}${path}`;
   if (!query) return base;
   const qs = Object.entries(query)
     .filter(([, v]) => v !== undefined && v !== null)
-    .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`)
+    .map(
+      ([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`,
+    )
     .join("&");
   return qs ? `${base}?${qs}` : base;
 }

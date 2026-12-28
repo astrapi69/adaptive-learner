@@ -12,7 +12,10 @@ import {
   type DownloadPriorityItem,
 } from "./download-priority";
 
-const started = (title: string, lastActivity: string): DownloadPriorityItem => ({
+const started = (
+  title: string,
+  lastActivity: string,
+): DownloadPriorityItem => ({
   downloaded: true,
   lastActivity,
   title,
@@ -62,12 +65,10 @@ describe("compareByDownloadPriority", () => {
       untouched("B untouched"),
       started("A started", "2026-06-01T00:00:00Z"),
     ];
-    const titles = [...items].sort(compareByDownloadPriority).map((i) => i.title);
-    expect(titles).toEqual([
-      "A started",
-      "B untouched",
-      "Z not downloaded",
-    ]);
+    const titles = [...items]
+      .sort(compareByDownloadPriority)
+      .map((i) => i.title);
+    expect(titles).toEqual(["A started", "B untouched", "Z not downloaded"]);
   });
 
   it("sorts started sets by most-recent activity first", () => {
@@ -75,35 +76,31 @@ describe("compareByDownloadPriority", () => {
       started("older", "2026-06-01T00:00:00Z"),
       started("newer", "2026-06-10T00:00:00Z"),
     ];
-    expect([...items].sort(compareByDownloadPriority).map((i) => i.title)).toEqual([
-      "newer",
-      "older",
-    ]);
+    expect(
+      [...items].sort(compareByDownloadPriority).map((i) => i.title),
+    ).toEqual(["newer", "older"]);
   });
 
   it("keeps a started set ahead of an untouched one regardless of title", () => {
     const items = [untouched("AAA"), started("ZZZ", "2026-06-01T00:00:00Z")];
-    expect([...items].sort(compareByDownloadPriority).map((i) => i.title)).toEqual([
-      "ZZZ",
-      "AAA",
-    ]);
+    expect(
+      [...items].sort(compareByDownloadPriority).map((i) => i.title),
+    ).toEqual(["ZZZ", "AAA"]);
   });
 
   it("falls back to a title sort within the untouched tier", () => {
     const items = [untouched("Beta"), untouched("Alpha")];
-    expect([...items].sort(compareByDownloadPriority).map((i) => i.title)).toEqual([
-      "Alpha",
-      "Beta",
-    ]);
+    expect(
+      [...items].sort(compareByDownloadPriority).map((i) => i.title),
+    ).toEqual(["Alpha", "Beta"]);
   });
 
   it("breaks an equal-timestamp tie by title (deterministic)", () => {
     const ts = "2026-06-05T00:00:00Z";
     const items = [started("Beta", ts), started("Alpha", ts)];
-    expect([...items].sort(compareByDownloadPriority).map((i) => i.title)).toEqual([
-      "Alpha",
-      "Beta",
-    ]);
+    expect(
+      [...items].sort(compareByDownloadPriority).map((i) => i.title),
+    ).toEqual(["Alpha", "Beta"]);
   });
 
   // #1211 — within the untouched-downloaded tier, the most recently
@@ -161,8 +158,18 @@ describe("compareByDownloadPriority", () => {
   it("uses download recency as a secondary tiebreaker within the started tier", () => {
     const act = "2026-06-05T00:00:00Z";
     const items: DownloadPriorityItem[] = [
-      {downloaded: true, lastActivity: act, downloadedAt: "2026-06-01T00:00:00Z", title: "B older dl"},
-      {downloaded: true, lastActivity: act, downloadedAt: "2026-06-04T00:00:00Z", title: "A newer dl"},
+      {
+        downloaded: true,
+        lastActivity: act,
+        downloadedAt: "2026-06-01T00:00:00Z",
+        title: "B older dl",
+      },
+      {
+        downloaded: true,
+        lastActivity: act,
+        downloadedAt: "2026-06-04T00:00:00Z",
+        title: "A newer dl",
+      },
     ];
     expect(
       [...items].sort(compareByDownloadPriority).map((i) => i.title),

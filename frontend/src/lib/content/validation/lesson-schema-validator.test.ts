@@ -20,7 +20,10 @@ import type { ContentLesson } from "../../../storage/types";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const INCEPTION = JSON.parse(
-  readFileSync(join(HERE, "..", "__fixtures__", "inception-lesson.json"), "utf-8"),
+  readFileSync(
+    join(HERE, "..", "__fixtures__", "inception-lesson.json"),
+    "utf-8",
+  ),
 ) as ContentLesson;
 
 /** A minimal schema-valid lesson: one card + one exercise that drills it. */
@@ -95,7 +98,9 @@ describe("#1205 fixture 2 — additionalProperties:false (foreign field)", () =>
     const bad = { ...makeLesson(), bogus: 1 } as unknown as ContentLesson;
     const result = validateLessonShape(bad);
     expect(result.ok).toBe(false);
-    expect(() => validateGeneratedLesson(bad)).toThrow(/generated lesson invalid/);
+    expect(() => validateGeneratedLesson(bad)).toThrow(
+      /generated lesson invalid/,
+    );
   });
 
   it("rejects an unknown field nested inside an exercise", () => {
@@ -124,7 +129,9 @@ describe("#1205 fixture 3 — referential integrity (imperative)", () => {
     // Shape alone is fine (card_ids is just an array of strings)...
     expect(validateLessonShape(lesson).ok).toBe(true);
     // ...the imperative check catches it.
-    expect(() => validateGeneratedLesson(lesson)).toThrow(/exercise references unknown card/);
+    expect(() => validateGeneratedLesson(lesson)).toThrow(
+      /exercise references unknown card/,
+    );
   });
 });
 
@@ -210,7 +217,8 @@ describe("#1205 fixture 5 — picture_choice single correct (imperative)", () =>
   // with its own 250000-char cap (sized for the 150-KiB upload
   // compression from #1763). RED before the 0.13.0 re-pin.
   describe("src formats (schema 1.8, engine 0.13.0)", () => {
-    const dataUriSrc = (base64Length: number): string => `data:image/jpeg;base64,${"A".repeat(base64Length)}`;
+    const dataUriSrc = (base64Length: number): string =>
+      `data:image/jpeg;base64,${"A".repeat(base64Length)}`;
 
     it("accepts a base64 data-URI src longer than the 500-char path cap", () => {
       const lesson = pictureLesson([
@@ -231,7 +239,11 @@ describe("#1205 fixture 5 — picture_choice single correct (imperative)", () =>
 
     it("still rejects a non-data-URI src longer than 500 chars", () => {
       const lesson = pictureLesson([
-        { src: `assets/img/${"x".repeat(600)}.png`, label: "A", is_correct: "true" },
+        {
+          src: `assets/img/${"x".repeat(600)}.png`,
+          label: "A",
+          is_correct: "true",
+        },
         { src: "assets/img/b.png", label: "B" },
       ]);
       expect(validateLessonShape(lesson).ok).toBe(false);
@@ -274,12 +286,16 @@ describe("#1205 fixture 6 — accept_orderings permutation (imperative)", () => 
 
   it("rejects an ordering that is not a permutation of [0..len-1]", () => {
     const lesson = tilesLesson([[0, 1, 1]]);
-    expect(() => validateGeneratedLesson(lesson)).toThrow(/permutation|ordering/i);
+    expect(() => validateGeneratedLesson(lesson)).toThrow(
+      /permutation|ordering/i,
+    );
   });
 
   it("rejects an ordering of the wrong length", () => {
     const lesson = tilesLesson([[0, 1]]);
-    expect(() => validateGeneratedLesson(lesson)).toThrow(/permutation|ordering/i);
+    expect(() => validateGeneratedLesson(lesson)).toThrow(
+      /permutation|ordering/i,
+    );
   });
 
   it("accepts a valid permutation", () => {
@@ -311,13 +327,17 @@ describe("#1205 fixture 7 — slug-safe + uniqueness (imperative)", () => {
         { id: "card-01", front: "c", back: "d", tags: [] },
       ],
     });
-    expect(() => validateGeneratedLesson(lesson)).toThrow(/card id '.*' is used at positions/);
+    expect(() => validateGeneratedLesson(lesson)).toThrow(
+      /card id '.*' is used at positions/,
+    );
   });
 
   it("rejects a duplicate step id", () => {
     const lesson = makeLesson();
     lesson.steps[1].id = "theory-intro";
-    expect(() => validateGeneratedLesson(lesson)).toThrow(/step id '.*' is used at positions/);
+    expect(() => validateGeneratedLesson(lesson)).toThrow(
+      /step id '.*' is used at positions/,
+    );
   });
 
   it("accepts unicode-lowercase card ids and tags (#1808)", () => {
@@ -404,10 +424,22 @@ const PATTERN_ERROR = "must match pattern";
 const LENGTH_ERROR = "must NOT have more than 120 characters";
 
 const REFUSED_VALUES = [
-  { label: '"Bad Id" (uppercase and a space)', value: "Bad Id", schemaError: PATTERN_ERROR },
-  { label: '"a--b" (double hyphen)', value: "a--b", schemaError: PATTERN_ERROR },
+  {
+    label: '"Bad Id" (uppercase and a space)',
+    value: "Bad Id",
+    schemaError: PATTERN_ERROR,
+  },
+  {
+    label: '"a--b" (double hyphen)',
+    value: "a--b",
+    schemaError: PATTERN_ERROR,
+  },
   { label: '"a_b" (underscore)', value: "a_b", schemaError: PATTERN_ERROR },
-  { label: "a 121-character slug", value: "a".repeat(121), schemaError: LENGTH_ERROR },
+  {
+    label: "a 121-character slug",
+    value: "a".repeat(121),
+    schemaError: LENGTH_ERROR,
+  },
 ];
 
 const ACCEPTED_VALUES = [
@@ -438,11 +470,14 @@ describe("#3222 slug ids - the schema shape layer is the only slug check", () =>
     },
   );
 
-  it.each(ACCEPTED_CASES)("accepts $label as the $place", ({ setValue, value }) => {
-    const lesson = makeLesson();
-    setValue(lesson, value);
-    expect(() => validateGeneratedLesson(lesson)).not.toThrow();
-  });
+  it.each(ACCEPTED_CASES)(
+    "accepts $label as the $place",
+    ({ setValue, value }) => {
+      const lesson = makeLesson();
+      setValue(lesson, value);
+      expect(() => validateGeneratedLesson(lesson)).not.toThrow();
+    },
+  );
 });
 
 // ---------------------------------------------------------------------------
@@ -451,11 +486,12 @@ describe("#3222 slug ids - the schema shape layer is the only slug check", () =>
 describe("#1205 fixture 8 — closed exercise.type enum (ajv)", () => {
   it("rejects an unknown exercise type (e.g. ordering)", () => {
     const lesson = makeLesson();
-    (lesson.steps[1].exercise as Record<string, unknown>).type =
-      "ordering";
+    (lesson.steps[1].exercise as Record<string, unknown>).type = "ordering";
     const result = validateLessonShape(lesson);
     expect(result.ok).toBe(false);
-    expect(() => validateGeneratedLesson(lesson)).toThrow(/generated lesson invalid/);
+    expect(() => validateGeneratedLesson(lesson)).toThrow(
+      /generated lesson invalid/,
+    );
   });
 
   it("rejects an unknown step type", () => {
@@ -466,8 +502,7 @@ describe("#1205 fixture 8 — closed exercise.type enum (ajv)", () => {
 
   it("names the field path of the bad enum value", () => {
     const lesson = makeLesson();
-    (lesson.steps[1].exercise as Record<string, unknown>).type =
-      "ordering";
+    (lesson.steps[1].exercise as Record<string, unknown>).type = "ordering";
     const [first] = validateLessonShape(lesson).errors;
     // The instancePath points at the offending field, not the whole object.
     expect(first).toMatch(/steps\/1\/exercise\/type/);
@@ -535,7 +570,10 @@ interface ParityCase {
   lesson: unknown;
 }
 const PARITY = JSON.parse(
-  readFileSync(join(HERE, "..", "__fixtures__", "lesson-shape-parity.json"), "utf-8"),
+  readFileSync(
+    join(HERE, "..", "__fixtures__", "lesson-shape-parity.json"),
+    "utf-8",
+  ),
 ) as { cases: ParityCase[] };
 
 describe("#1205 fixture 9 — shared shape-parity fixture (app-side)", () => {
@@ -555,7 +593,6 @@ describe("#1205 fixture 9 — shared shape-parity fixture (app-side)", () => {
     },
   );
 });
-
 
 describe("extension tier load guard (#1565, schema 1.7)", () => {
   // The loud-refusal contract (engine E-EXT-UNSUPPORTED) must hold at the
@@ -582,7 +619,9 @@ describe("extension tier load guard (#1565, schema 1.7)", () => {
   });
 
   it("an explicitly empty requires_extensions stays loadable (boundary)", () => {
-    const empty = makeLesson({ requires_extensions: [] } as Partial<ContentLesson>);
+    const empty = makeLesson({
+      requires_extensions: [],
+    } as Partial<ContentLesson>);
     expect(validateLessonShape(empty).ok).toBe(true);
   });
 
@@ -590,7 +629,6 @@ describe("extension tier load guard (#1565, schema 1.7)", () => {
     expect(validateLessonShape(makeLesson()).ok).toBe(true);
   });
 });
-
 
 describe("adopted extension ext:al-categorization (#1579)", () => {
   // First real adoption of the schema-1.7 extension tier: the load guard
@@ -660,11 +698,10 @@ describe("adopted extension ext:al-categorization (#1579)", () => {
   it("validateGeneratedLesson refuses a malformed ext_payload shape", () => {
     // A non-object ext_payload is already refused by the ajv layer; the
     // semantic layer owns everything INSIDE the opaque object.
-    const malformed = categorizationLesson({categories: "nope"});
+    const malformed = categorizationLesson({ categories: "nope" });
     expect(() => validateGeneratedLesson(malformed)).toThrow(/categories/);
   });
 });
-
 
 describe("adopted extension ext:al-error-correction (#1579, second adoption)", () => {
   const errorCorrectionLesson = (payloadOverride?: unknown) =>
@@ -710,7 +747,9 @@ describe("adopted extension ext:al-error-correction (#1579, second adoption)", (
   });
 
   it("validateGeneratedLesson passes a well-formed error-correction exercise", () => {
-    expect(() => validateGeneratedLesson(errorCorrectionLesson())).not.toThrow();
+    expect(() =>
+      validateGeneratedLesson(errorCorrectionLesson()),
+    ).not.toThrow();
   });
 
   it("validateGeneratedLesson refuses a no-op accept entry", () => {
@@ -725,11 +764,10 @@ describe("adopted extension ext:al-error-correction (#1579, second adoption)", (
   });
 
   it("validateGeneratedLesson refuses a malformed ext_payload shape", () => {
-    const malformed = errorCorrectionLesson({tokens: ["a", "b"]});
+    const malformed = errorCorrectionLesson({ tokens: ["a", "b"] });
     expect(() => validateGeneratedLesson(malformed)).toThrow(/accept/);
   });
 });
-
 
 describe("adopted extension ext:al-reading-comprehension (#1579, third adoption)", () => {
   const rcLesson = (payloadOverride?: unknown) =>
@@ -748,7 +786,8 @@ describe("adopted extension ext:al-reading-comprehension (#1579, third adoption)
             ext_payload:
               payloadOverride === undefined
                 ? {
-                    passage: "Rex lief in den Garten und kam auf 'Hier' zurueck.",
+                    passage:
+                      "Rex lief in den Garten und kam auf 'Hier' zurueck.",
                     questions: [
                       {
                         prompt: "Wohin lief Rex?",
@@ -758,7 +797,11 @@ describe("adopted extension ext:al-reading-comprehension (#1579, third adoption)
                           { text: "Auf die Strasse" },
                         ],
                       },
-                      { prompt: "Wie hiess der Hund?", type: "free_text", accept: ["Rex"] },
+                      {
+                        prompt: "Wie hiess der Hund?",
+                        type: "free_text",
+                        accept: ["Rex"],
+                      },
                     ],
                   }
                 : payloadOverride,
@@ -790,7 +833,9 @@ describe("adopted extension ext:al-reading-comprehension (#1579, third adoption)
 
   it("validateGeneratedLesson refuses a payload with no questions", () => {
     const noQuestions = rcLesson({ passage: "Ein Text.", questions: [] });
-    expect(() => validateGeneratedLesson(noQuestions)).toThrow(/at least 1 question/);
+    expect(() => validateGeneratedLesson(noQuestions)).toThrow(
+      /at least 1 question/,
+    );
   });
 
   it("validateGeneratedLesson refuses a malformed ext_payload shape", () => {
@@ -798,7 +843,6 @@ describe("adopted extension ext:al-reading-comprehension (#1579, third adoption)
     expect(() => validateGeneratedLesson(malformed)).toThrow(/questions/);
   });
 });
-
 
 describe("adopted extension ext:al-graded-quiz (#1579, fourth adoption)", () => {
   const gqLesson = (payloadOverride?: unknown) =>
@@ -819,8 +863,18 @@ describe("adopted extension ext:al-graded-quiz (#1579, fourth adoption)", () => 
                 ? {
                     pass_threshold: 60,
                     questions: [
-                      { prompt: "2+2?", type: "multiple_choice", options: [{ text: "4", correct: true }, { text: "5" }], points: 2 },
-                      { prompt: "Synonym?", type: "free_text", accept: ["rasch"], points: 3 },
+                      {
+                        prompt: "2+2?",
+                        type: "multiple_choice",
+                        options: [{ text: "4", correct: true }, { text: "5" }],
+                        points: 2,
+                      },
+                      {
+                        prompt: "Synonym?",
+                        type: "free_text",
+                        accept: ["rasch"],
+                        points: 3,
+                      },
                     ],
                   }
                 : payloadOverride,
@@ -852,11 +906,15 @@ describe("adopted extension ext:al-graded-quiz (#1579, fourth adoption)", () => 
   });
 
   it("validateGeneratedLesson refuses a quiz with no questions", () => {
-    expect(() => validateGeneratedLesson(gqLesson({ questions: [] }))).toThrow(/at least 1 question/);
+    expect(() => validateGeneratedLesson(gqLesson({ questions: [] }))).toThrow(
+      /at least 1 question/,
+    );
   });
 
   it("validateGeneratedLesson refuses a non-positive points value", () => {
-    const badPoints = gqLesson({ questions: [{ prompt: "x", type: "free_text", accept: ["a"], points: 0 }] });
+    const badPoints = gqLesson({
+      questions: [{ prompt: "x", type: "free_text", accept: ["a"], points: 0 }],
+    });
     expect(() => validateGeneratedLesson(badPoints)).toThrow(/positive points/);
   });
 });
@@ -974,7 +1032,10 @@ describe("adopted extension ext:al-image-description (#2095, sixth adoption)", (
   });
 
   it("validateGeneratedLesson refuses an accept list with no non-empty entry", () => {
-    const noAccept = imageLesson({ image: "assets/img/cat.png", accept: ["", "  "] });
+    const noAccept = imageLesson({
+      image: "assets/img/cat.png",
+      accept: ["", "  "],
+    });
     expect(() => validateGeneratedLesson(noAccept)).toThrow(/accept/);
   });
 });
@@ -1036,7 +1097,9 @@ describe("undeclared extension usage is refused (#1895)", () => {
     const undeclared = makeLesson({
       steps: [dictationStep],
     } as unknown as Partial<ContentLesson>);
-    expect(() => validateGeneratedLesson(undeclared)).toThrow(/ext:al-dictation/);
+    expect(() => validateGeneratedLesson(undeclared)).toThrow(
+      /ext:al-dictation/,
+    );
   });
 });
 
@@ -1083,7 +1146,8 @@ describe("exercise.variables is accepted, schema 1.14 (#3108)", () => {
     } as unknown as Partial<ContentLesson>);
     const shape = validateLessonShape(lesson);
     expect(shape.ok).toBe(true);
-    const exercise = (lesson.steps[0] as { exercise: { prompt: string } }).exercise;
+    const exercise = (lesson.steps[0] as { exercise: { prompt: string } })
+      .exercise;
     expect(exercise.prompt).toBe("Was ist {{a}} + {{b}}?");
   });
 

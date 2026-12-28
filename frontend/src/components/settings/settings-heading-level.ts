@@ -15,4 +15,5 @@ import { createContext } from "react";
 export type SettingsHeadingLevel = 2 | 3;
 
 /** Default heading level for a card: `<h2>` outside any cluster. */
-export const SettingsHeadingLevelContext = createContext<SettingsHeadingLevel>(2);
+export const SettingsHeadingLevelContext =
+  createContext<SettingsHeadingLevel>(2);

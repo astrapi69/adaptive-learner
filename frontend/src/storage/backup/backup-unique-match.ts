@@ -22,9 +22,9 @@
  * const existing = (await store.get(id)) ?? (await findByUniqueIndex(store, record));
  */
 
-import type {EntityTable} from "dexie";
+import type { EntityTable } from "dexie";
 
-import type {RowDict} from "./backup-scope";
+import type { RowDict } from "./backup-scope";
 
 /** ``{table: {backup_id: local_id}}`` for rows matched under another id. */
 export type IdRemap = Map<string, Map<string, string>>;
@@ -36,7 +36,7 @@ export type IdRemap = Map<string, Map<string, string>>;
  * that children reference by id.
  */
 const FK_PARENTS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
-    user_badges: {badge_id: "badges"},
+  user_badges: { badge_id: "badges" },
 };
 
 /**
@@ -48,42 +48,49 @@ const FK_PARENTS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
  *   matches (or the record lacks a value for it).
  */
 export async function findByUniqueIndex(
-    store: EntityTable<RowDict, "id">,
-    record: RowDict,
+  store: EntityTable<RowDict, "id">,
+  record: RowDict,
 ): Promise<RowDict | undefined> {
-    for (const index of store.schema.indexes) {
-        if (!index.unique || index.keyPath == null) continue;
-        const paths = Array.isArray(index.keyPath) ? index.keyPath : [index.keyPath];
-        const values = paths.map((path) => record[path]);
-        if (values.some((value) => value === undefined || value === null)) continue;
-        const key = (index.compound ? values : values[0]) as string | string[];
-        const hit = await store.where(index.name).equals(key).first();
-        if (hit) return hit;
-    }
-    return undefined;
+  for (const index of store.schema.indexes) {
+    if (!index.unique || index.keyPath == null) continue;
+    const paths = Array.isArray(index.keyPath)
+      ? index.keyPath
+      : [index.keyPath];
+    const values = paths.map((path) => record[path]);
+    if (values.some((value) => value === undefined || value === null)) continue;
+    const key = (index.compound ? values : values[0]) as string | string[];
+    const hit = await store.where(index.name).equals(key).first();
+    if (hit) return hit;
+  }
+  return undefined;
 }
 
 /** Record that ``table``'s backup row ``backupId`` lives here as ``localId``. */
 export function rememberRemap(
-    idRemap: IdRemap,
-    table: string,
-    backupId: string,
-    localId: string,
+  idRemap: IdRemap,
+  table: string,
+  backupId: string,
+  localId: string,
 ): void {
-    const forTable = idRemap.get(table) ?? new Map<string, string>();
-    forTable.set(backupId, localId);
-    idRemap.set(table, forTable);
+  const forTable = idRemap.get(table) ?? new Map<string, string>();
+  forTable.set(backupId, localId);
+  idRemap.set(table, forTable);
 }
 
 /** ``record`` with its parent references redirected to local ids. */
-export function redirectFks(table: string, record: RowDict, idRemap: IdRemap): RowDict {
-    const parents = FK_PARENTS[table];
-    if (!parents) return record;
-    const out = {...record};
-    for (const [column, parent] of Object.entries(parents)) {
-        const value = out[column];
-        const mapped = typeof value === "string" ? idRemap.get(parent)?.get(value) : undefined;
-        if (mapped) out[column] = mapped;
-    }
-    return out;
+export function redirectFks(
+  table: string,
+  record: RowDict,
+  idRemap: IdRemap,
+): RowDict {
+  const parents = FK_PARENTS[table];
+  if (!parents) return record;
+  const out = { ...record };
+  for (const [column, parent] of Object.entries(parents)) {
+    const value = out[column];
+    const mapped =
+      typeof value === "string" ? idRemap.get(parent)?.get(value) : undefined;
+    if (mapped) out[column] = mapped;
+  }
+  return out;
 }

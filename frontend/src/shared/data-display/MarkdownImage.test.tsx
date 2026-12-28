@@ -5,7 +5,9 @@ import { describe, expect, it } from "vitest";
 import MarkdownImage from "./MarkdownImage";
 
 function renderMarkdown(source: string) {
-  return render(<Markdown components={{ img: MarkdownImage }}>{source}</Markdown>);
+  return render(
+    <Markdown components={{ img: MarkdownImage }}>{source}</Markdown>,
+  );
 }
 
 describe("MarkdownImage (#3803)", () => {
@@ -15,7 +17,10 @@ describe("MarkdownImage (#3803)", () => {
     );
     const link = screen.getByTestId("markdown-remote-image");
     expect(link).toHaveTextContent("Probebild");
-    expect(link).toHaveAttribute("href", "https://probe-image.example/pixel.png");
+    expect(link).toHaveAttribute(
+      "href",
+      "https://probe-image.example/pixel.png",
+    );
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
     expect(container.querySelector("img")).toBeNull();

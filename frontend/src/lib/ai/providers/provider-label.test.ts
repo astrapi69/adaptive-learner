@@ -12,7 +12,8 @@ const LABELS: Record<string, string> = {
   "settings.provider_openai": "OpenAI GPT",
 };
 
-const t = (key: string, fallback?: string): string => LABELS[key] ?? fallback ?? key;
+const t = (key: string, fallback?: string): string =>
+  LABELS[key] ?? fallback ?? key;
 
 describe("aiProviderLabel", () => {
   it.each([

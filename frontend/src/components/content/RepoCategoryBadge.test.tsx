@@ -20,16 +20,23 @@ describe("RepoCategoryBadge", () => {
     ["unverified", "Unverified"],
   ];
 
-  it.each(cases)("renders the %s category label + marker", (category, label) => {
-    render(<RepoCategoryBadge category={category} t={t} />);
-    const badge = screen.getByTestId("repo-category-badge");
-    expect(badge).toHaveTextContent(label);
-    expect(badge).toHaveAttribute("data-category", category);
-  });
+  it.each(cases)(
+    "renders the %s category label + marker",
+    (category, label) => {
+      render(<RepoCategoryBadge category={category} t={t} />);
+      const badge = screen.getByTestId("repo-category-badge");
+      expect(badge).toHaveTextContent(label);
+      expect(badge).toHaveAttribute("data-category", category);
+    },
+  );
 
   it("honours a custom testId", () => {
     render(
-      <RepoCategoryBadge category="private" t={t} testId="content-repo-category-a-b" />,
+      <RepoCategoryBadge
+        category="private"
+        t={t}
+        testId="content-repo-category-a-b"
+      />,
     );
     expect(screen.getByTestId("content-repo-category-a-b")).toBeInTheDocument();
   });

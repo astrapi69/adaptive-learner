@@ -11,46 +11,44 @@
  * failures degrade to an empty list rather than throwing.
  */
 
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
-import {REVIEWS_CHANGED_EVENT} from "../../lib/review/reviewsChanged";
-import {getStorage} from "../../storage";
-import type {ElementError} from "../../storage/types";
+import { REVIEWS_CHANGED_EVENT } from "../../lib/review/reviewsChanged";
+import { getStorage } from "../../storage";
+import type { ElementError } from "../../storage/types";
 
 export function useLessonSessionErrors(
-    userId: string,
-    setId: string,
-    lessonFilename: string,
+  userId: string,
+  setId: string,
+  lessonFilename: string,
 ): ElementError[] {
-    const [sessionErrors, setSessionErrors] = useState<ElementError[]>([]);
+  const [sessionErrors, setSessionErrors] = useState<ElementError[]>([]);
 
-    useEffect(() => {
-        if (!userId) {
-            setSessionErrors([]);
-            return;
-        }
-        let cancelled = false;
-        const refresh = async () => {
-            try {
-                const errs = await getStorage().elementErrors.list(userId, {
-                    setId,
-                });
-                if (cancelled) return;
-                setSessionErrors(
-                    errs.filter((e) => e.lesson_id === lessonFilename),
-                );
-            } catch {
-                if (!cancelled) setSessionErrors([]);
-            }
-        };
-        void refresh();
-        const onReviewsChanged = () => void refresh();
-        window.addEventListener(REVIEWS_CHANGED_EVENT, onReviewsChanged);
-        return () => {
-            cancelled = true;
-            window.removeEventListener(REVIEWS_CHANGED_EVENT, onReviewsChanged);
-        };
-    }, [userId, setId, lessonFilename]);
+  useEffect(() => {
+    if (!userId) {
+      setSessionErrors([]);
+      return;
+    }
+    let cancelled = false;
+    const refresh = async () => {
+      try {
+        const errs = await getStorage().elementErrors.list(userId, {
+          setId,
+        });
+        if (cancelled) return;
+        setSessionErrors(errs.filter((e) => e.lesson_id === lessonFilename));
+      } catch {
+        if (!cancelled) setSessionErrors([]);
+      }
+    };
+    void refresh();
+    const onReviewsChanged = () => void refresh();
+    window.addEventListener(REVIEWS_CHANGED_EVENT, onReviewsChanged);
+    return () => {
+      cancelled = true;
+      window.removeEventListener(REVIEWS_CHANGED_EVENT, onReviewsChanged);
+    };
+  }, [userId, setId, lessonFilename]);
 
-    return sessionErrors;
+  return sessionErrors;
 }

@@ -25,7 +25,10 @@ const { validateUserRepo, listRepoManifestSets, assessSetUpdate } = vi.hoisted(
     assessSetUpdate: vi.fn(),
   }),
 );
-vi.mock("./content-repo-validate", () => ({ validateUserRepo, listRepoManifestSets }));
+vi.mock("./content-repo-validate", () => ({
+  validateUserRepo,
+  listRepoManifestSets,
+}));
 vi.mock("./repo-token", () => ({ resolveRepoToken: () => "" }));
 // #2128 — the auto-sync guard; default to "safe" (null) so the existing sync
 // tests still exercise the download path.
@@ -133,7 +136,10 @@ describe("writeUserRepos — preserves sources, drops legacy key", () => {
   it("writes user_repos and removes user_repo", async () => {
     get.mockResolvedValue({
       plugin: "content-loader",
-      settings: { default_sources: [{ source: "x" }], user_repo: repo("a", "b") },
+      settings: {
+        default_sources: [{ source: "x" }],
+        user_repo: repo("a", "b"),
+      },
     });
     await writeUserRepos([repo("jane", "a")]);
     const [, body] = update.mock.calls[0];
@@ -190,7 +196,12 @@ describe("syncUserRepo(source)", () => {
     downloadSet.mockResolvedValue({});
 
     const res = await syncUserRepo("jane/a");
-    expect(res).toEqual({ setCount: 2, lessonCount: 12, trust: 1, retiredArchived: 0 });
+    expect(res).toEqual({
+      setCount: 2,
+      lessonCount: 12,
+      trust: 1,
+      retiredArchived: 0,
+    });
     expect(listRepoManifestSets).toHaveBeenCalledWith(
       { owner: "jane", repo: "a", branch: "main" },
       "",
@@ -217,10 +228,11 @@ describe("syncUserRepo(source)", () => {
       { id: "breaks", lessonCount: 4 },
     ]);
     downloadSet.mockResolvedValue({});
-    assessSetUpdate.mockImplementation(async (_source: string, setId: string) =>
-      setId === "breaks"
-        ? { lostLessons: [], lostCards: [{}], breaking: true }
-        : null,
+    assessSetUpdate.mockImplementation(
+      async (_source: string, setId: string) =>
+        setId === "breaks"
+          ? { lostLessons: [], lostCards: [{}], breaking: true }
+          : null,
     );
 
     const res = await syncUserRepo("jane/a");

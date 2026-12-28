@@ -121,7 +121,9 @@ describe("FilterMenuButton (#1386)", () => {
     const first = screen.getByTestId("status-menu-all");
     first.focus();
     fireEvent.keyDown(first, { key: "ArrowDown" });
-    expect(document.activeElement).toBe(screen.getByTestId("status-menu-active"));
+    expect(document.activeElement).toBe(
+      screen.getByTestId("status-menu-active"),
+    );
     fireEvent.keyDown(document.activeElement as HTMLElement, {
       key: "ArrowUp",
     });

@@ -23,119 +23,119 @@
  * Vitest's node environment with no extra setup.
  */
 
-import {readFileSync, readdirSync, statSync} from "node:fs";
-import {join, relative, sep} from "node:path";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join, relative, sep } from "node:path";
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
-import {buildRenderContext} from "./render-context";
+import { buildRenderContext } from "./render-context";
 import type {
-    MethodSwitchData,
-    ProjectData,
-    RatingData,
-    SessionData,
-    SessionNoteData,
-    StepEvaluationData,
+  MethodSwitchData,
+  ProjectData,
+  RatingData,
+  SessionData,
+  SessionNoteData,
+  StepEvaluationData,
 } from "./render-context";
-import {renderRepository} from "./renderer";
+import { renderRepository } from "./renderer";
 
 // Walk up: __dirname = frontend/src/lib/learning-repo
 // repo root = ../../../..
 const REPO_ROOT = join(__dirname, "..", "..", "..", "..");
 const FIXTURE_DIR = join(
-    REPO_ROOT,
-    "tests",
-    "fixtures",
-    "learning-repo-parity",
+  REPO_ROOT,
+  "tests",
+  "fixtures",
+  "learning-repo-parity",
 );
 const INPUT_PATH = join(FIXTURE_DIR, "input.json");
 const EXPECTED_DIR = join(FIXTURE_DIR, "expected");
 
 interface ParityFixture {
-    rendered_at: string;
-    project: ProjectData;
-    sessions: SessionData[];
-    ratings: RatingData[];
-    step_evaluations: StepEvaluationData[];
-    method_switches: MethodSwitchData[];
-    notes: SessionNoteData[];
+  rendered_at: string;
+  project: ProjectData;
+  sessions: SessionData[];
+  ratings: RatingData[];
+  step_evaluations: StepEvaluationData[];
+  method_switches: MethodSwitchData[];
+  notes: SessionNoteData[];
 }
 
 function loadFixture(): ParityFixture {
-    return JSON.parse(readFileSync(INPUT_PATH, "utf-8"));
+  return JSON.parse(readFileSync(INPUT_PATH, "utf-8"));
 }
 
 function listMarkdownGoldens(root: string): string[] {
-    const out: string[] = [];
-    function walk(dir: string): void {
-        for (const entry of readdirSync(dir)) {
-            const full = join(dir, entry);
-            const stat = statSync(full);
-            if (stat.isDirectory()) {
-                walk(full);
-            } else if (entry.endsWith(".md")) {
-                // Use forward slashes on every platform so
-                // the comparison matches the renderer's
-                // ``{folder}/README.md`` shape on Windows
-                // too.
-                out.push(relative(root, full).split(sep).join("/"));
-            }
-        }
+  const out: string[] = [];
+  function walk(dir: string): void {
+    for (const entry of readdirSync(dir)) {
+      const full = join(dir, entry);
+      const stat = statSync(full);
+      if (stat.isDirectory()) {
+        walk(full);
+      } else if (entry.endsWith(".md")) {
+        // Use forward slashes on every platform so
+        // the comparison matches the renderer's
+        // ``{folder}/README.md`` shape on Windows
+        // too.
+        out.push(relative(root, full).split(sep).join("/"));
+      }
     }
-    walk(root);
-    return out.sort();
+  }
+  walk(root);
+  return out.sort();
 }
 
 describe("learning-repo cross-renderer parity", () => {
-    it("TS renderer matches every golden file", async () => {
-        const data = loadFixture();
-        const ctx = buildRenderContext({
-            project: data.project,
-            sessions: data.sessions,
-            ratings: data.ratings,
-            step_evaluations: data.step_evaluations,
-            method_switches: data.method_switches,
-            notes: data.notes,
-            rendered_at: data.rendered_at,
-        });
-        const tree = await renderRepository(ctx, "en");
-
-        for (const [path, content] of Object.entries(tree)) {
-            const goldenPath = join(EXPECTED_DIR, path);
-            const expected = readFileSync(goldenPath, "utf-8");
-            // The error message names the path so a single
-            // failed file is identifiable without grepping
-            // through the whole tree.
-            if (content !== expected) {
-                throw new Error(
-                    `Parity drift in ${path}:\n` +
-                        `--- expected (golden, from Python renderer) ---\n` +
-                        expected +
-                        `--- got (TS renderer) ---\n` +
-                        content,
-                );
-            }
-            expect(content).toBe(expected);
-        }
+  it("TS renderer matches every golden file", async () => {
+    const data = loadFixture();
+    const ctx = buildRenderContext({
+      project: data.project,
+      sessions: data.sessions,
+      ratings: data.ratings,
+      step_evaluations: data.step_evaluations,
+      method_switches: data.method_switches,
+      notes: data.notes,
+      rendered_at: data.rendered_at,
     });
+    const tree = await renderRepository(ctx, "en");
 
-    it("the golden file set matches the renderer output keys", async () => {
-        const data = loadFixture();
-        const ctx = buildRenderContext({
-            project: data.project,
-            sessions: data.sessions,
-            ratings: data.ratings,
-            step_evaluations: data.step_evaluations,
-            method_switches: data.method_switches,
-            notes: data.notes,
-            rendered_at: data.rendered_at,
-        });
-        const tree = await renderRepository(ctx, "en");
-        const renderedPaths = Object.keys(tree).sort();
-        const goldenPaths = listMarkdownGoldens(EXPECTED_DIR);
-        // If this asserts, either a renderer added a new
-        // file without a matching golden, or a golden
-        // exists that the renderer no longer produces.
-        expect(goldenPaths).toEqual(renderedPaths);
+    for (const [path, content] of Object.entries(tree)) {
+      const goldenPath = join(EXPECTED_DIR, path);
+      const expected = readFileSync(goldenPath, "utf-8");
+      // The error message names the path so a single
+      // failed file is identifiable without grepping
+      // through the whole tree.
+      if (content !== expected) {
+        throw new Error(
+          `Parity drift in ${path}:\n` +
+            `--- expected (golden, from Python renderer) ---\n` +
+            expected +
+            `--- got (TS renderer) ---\n` +
+            content,
+        );
+      }
+      expect(content).toBe(expected);
+    }
+  });
+
+  it("the golden file set matches the renderer output keys", async () => {
+    const data = loadFixture();
+    const ctx = buildRenderContext({
+      project: data.project,
+      sessions: data.sessions,
+      ratings: data.ratings,
+      step_evaluations: data.step_evaluations,
+      method_switches: data.method_switches,
+      notes: data.notes,
+      rendered_at: data.rendered_at,
     });
+    const tree = await renderRepository(ctx, "en");
+    const renderedPaths = Object.keys(tree).sort();
+    const goldenPaths = listMarkdownGoldens(EXPECTED_DIR);
+    // If this asserts, either a renderer added a new
+    // file without a matching golden, or a golden
+    // exists that the renderer no longer produces.
+    expect(goldenPaths).toEqual(renderedPaths);
+  });
 });

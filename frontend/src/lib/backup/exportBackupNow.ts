@@ -9,12 +9,12 @@
  * one endpoint, one local-storage snapshot wrap, one save helper.
  */
 
-import {exportPortableBackup} from "./portableBackup";
-import {backupFilename, saveBackupToDisk} from "../../utils/backup-download";
+import { exportPortableBackup } from "./portableBackup";
+import { backupFilename, saveBackupToDisk } from "../../utils/backup-download";
 
 export type ExportBackupResult =
-    | {status: "saved"; filename: string; records: number}
-    | {status: "cancelled"};
+  | { status: "saved"; filename: string; records: number }
+  | { status: "cancelled" };
 
 /**
  * Export the given user's full backup and save it to disk.
@@ -24,13 +24,15 @@ export type ExportBackupResult =
  *   when the user dismisses the OS save dialog. Throws on a real export/write
  *   failure so the caller can surface it.
  */
-export async function exportBackupNow(userId: string): Promise<ExportBackupResult> {
-    const payload = await exportPortableBackup(userId);
-    const outcome = await saveBackupToDisk(payload, backupFilename(userId));
-    if (outcome.method === "cancelled") return {status: "cancelled"};
-    return {
-        status: "saved",
-        filename: outcome.filename,
-        records: payload.stats.total_records,
-    };
+export async function exportBackupNow(
+  userId: string,
+): Promise<ExportBackupResult> {
+  const payload = await exportPortableBackup(userId);
+  const outcome = await saveBackupToDisk(payload, backupFilename(userId));
+  if (outcome.method === "cancelled") return { status: "cancelled" };
+  return {
+    status: "saved",
+    filename: outcome.filename,
+    records: payload.stats.total_records,
+  };
 }

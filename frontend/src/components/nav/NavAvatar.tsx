@@ -17,7 +17,9 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router";
 
-import InitialsAvatar, { nameLeadingWithInitials } from "../../shared/media/InitialsAvatar";
+import InitialsAvatar, {
+  nameLeadingWithInitials,
+} from "../../shared/media/InitialsAvatar";
 import { useI18n } from "../../hooks/ui/useI18n";
 import { avatarFrameById } from "../../lib/avatar/avatar-frames";
 import { readAvatarFrameState } from "../../lib/avatar/avatar-frame-store";
@@ -97,7 +99,11 @@ export default function NavAvatar() {
             data-testid="nav-avatar-image"
           />
         ) : (
-          <InitialsAvatar name={name} size={SIZE} testId="nav-avatar-initials" />
+          <InitialsAvatar
+            name={name}
+            size={SIZE}
+            testId="nav-avatar-initials"
+          />
         )}
       </span>
     </NavLink>

@@ -11,18 +11,18 @@
  */
 
 import "fake-indexeddb/auto";
-import {beforeEach, describe, expect, it, vi, type Mock} from "vitest";
+import { beforeEach, describe, expect, it, vi, type Mock } from "vitest";
 
 import {
   downloadSetDexie,
   listSetsDexie,
 } from "../../storage/content/content-loader-dexie";
-import {_resetDbForTests, getDb} from "../../storage/dexie/db";
+import { _resetDbForTests, getDb } from "../../storage/dexie/db";
 import {
   buildPersonalPath,
   type PersonalSetInput,
 } from "../../lib/learning-path/personal-path";
-import type {ContentSetEntry} from "../../storage/types";
+import type { ContentSetEntry } from "../../storage/types";
 
 const SOURCE = "astrapi69/adaptive-learner-content";
 const BRANCH = "main";
@@ -68,7 +68,7 @@ const lessonJson = (id: string) =>
     id,
     title: "Lesson 1",
     cards: [],
-    steps: [{id: "t", type: "theory", body: "x"}],
+    steps: [{ id: "t", type: "theory", body: "x" }],
   });
 
 function installFetchMock(): Mock {
@@ -90,9 +90,9 @@ function installFetchMock(): Mock {
   const mock = vi.fn(async (input: RequestInfo | URL) => {
     const url = String(input);
     for (const [path, body] of Object.entries(routes)) {
-      if (url.endsWith(path)) return new Response(body, {status: 200});
+      if (url.endsWith(path)) return new Response(body, { status: 200 });
     }
-    return new Response(`unmocked: ${url}`, {status: 404});
+    return new Response(`unmocked: ${url}`, { status: 404 });
   });
   globalThis.fetch = mock as unknown as typeof fetch;
   return mock;
@@ -115,7 +115,7 @@ beforeEach(async () => {
 function toPersonalInput(entry: ContentSetEntry): PersonalSetInput {
   return {
     entry,
-    lessons: [{filename: "01.json", number: 1, title: "Lesson 1"}],
+    lessons: [{ filename: "01.json", number: 1, title: "Lesson 1" }],
   };
 }
 
@@ -128,33 +128,33 @@ describe("Personal path download-order — real Dexie chain (#1211 regression)",
   async function downloadBothAndList(): Promise<ContentSetEntry[]> {
     installFetchMock();
     await downloadSetDexie(SOURCE, "alpha-set", [
-      {source: SOURCE, branch: BRANCH},
+      { source: SOURCE, branch: BRANCH },
     ]);
     await downloadSetDexie(SOURCE, "zulu-set", [
-      {source: SOURCE, branch: BRANCH},
+      { source: SOURCE, branch: BRANCH },
     ]);
     const db = getDb();
     await db.contentSets
       .where("set_id")
       .equals("alpha-set")
-      .modify({downloaded_at: "2026-06-01T00:00:00.000Z"});
+      .modify({ downloaded_at: "2026-06-01T00:00:00.000Z" });
     await db.contentSets
       .where("set_id")
       .equals("zulu-set")
-      .modify({downloaded_at: "2026-06-20T00:00:00.000Z"});
-    const list = await listSetsDexie([{source: SOURCE, branch: BRANCH}]);
+      .modify({ downloaded_at: "2026-06-20T00:00:00.000Z" });
+    const list = await listSetsDexie([{ source: SOURCE, branch: BRANCH }]);
     return list.sets.filter((s) => s.cached_version);
   }
 
   it("downloadSetDexie writes a real downloaded_at, listSetsDexie reads it back", async () => {
     installFetchMock();
     const entry = await downloadSetDexie(SOURCE, "alpha-set", [
-      {source: SOURCE, branch: BRANCH},
+      { source: SOURCE, branch: BRANCH },
     ]);
     // The write path stamps a real ISO timestamp...
     expect(entry.downloaded_at).toMatch(/^\d{4}-\d{2}-\d{2}T/);
     // ...and the load path surfaces it (the #1211 wiring through listSets).
-    const list = await listSetsDexie([{source: SOURCE, branch: BRANCH}]);
+    const list = await listSetsDexie([{ source: SOURCE, branch: BRANCH }]);
     const alpha = list.sets.find((s) => s.id === "alpha-set");
     expect(alpha?.downloaded_at).toBe(entry.downloaded_at);
   });

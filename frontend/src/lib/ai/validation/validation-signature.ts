@@ -42,7 +42,9 @@ export interface BuildSignatureArgs {
 }
 
 /** Build a signature object from a completed run. */
-export function buildSignature(args: BuildSignatureArgs): AiValidationSignature {
+export function buildSignature(
+  args: BuildSignatureArgs,
+): AiValidationSignature {
   return {
     content_hash: args.contentHash,
     result: args.issuesFound === 0 ? "passed" : "review_needed",
@@ -76,7 +78,9 @@ export function responseIdMatchesProvider(
 }
 
 /** Structural completeness check (Stufe 1). */
-export function isCompleteSignature(sig: unknown): sig is AiValidationSignature {
+export function isCompleteSignature(
+  sig: unknown,
+): sig is AiValidationSignature {
   if (!sig || typeof sig !== "object") return false;
   const s = sig as Record<string, unknown>;
   return (
@@ -116,7 +120,8 @@ export function verifySignature(
   const ts = Date.parse(sig.timestamp);
   if (Number.isNaN(ts) || ts > now.getTime() + 60_000) return "invalid";
   // Stufe 2: response-id format must match the provider.
-  if (!responseIdMatchesProvider(sig.provider, sig.response_id)) return "invalid";
+  if (!responseIdMatchesProvider(sig.provider, sig.response_id))
+    return "invalid";
   // Stufe 1: the content must be unchanged since the check.
   return sig.content_hash === currentHash ? "verified" : "stale";
 }

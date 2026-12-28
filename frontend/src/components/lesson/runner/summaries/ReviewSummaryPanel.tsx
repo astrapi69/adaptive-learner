@@ -86,14 +86,21 @@ export default function ReviewSummaryPanel({
         )}
       </p>
       {remaining > 0 && (
-        <div className="mt-2 flex flex-col items-start gap-2" data-testid="review-summary-another">
+        <div
+          className="mt-2 flex flex-col items-start gap-2"
+          data-testid="review-summary-another"
+        >
           <p className="review-summary-note text-sm text-fg-muted">
-            {t("review.summary_remaining", "Still {n} due. Keep going?").replace(
-              "{n}",
-              String(remaining),
-            )}
+            {t(
+              "review.summary_remaining",
+              "Still {n} due. Keep going?",
+            ).replace("{n}", String(remaining))}
           </p>
-          <Button type="button" onClick={onAnotherRound} data-testid="review-another-round">
+          <Button
+            type="button"
+            onClick={onAnotherRound}
+            data-testid="review-another-round"
+          >
             <RotateCcw size={14} aria-hidden="true" />
             {t("review.another_round", "Another round")}
           </Button>
@@ -111,8 +118,14 @@ export default function ReviewSummaryPanel({
           {t("review.back_to_lesson", "Back to lesson")}
         </Button>
       )}
-      <p className="review-summary-note text-sm text-fg-muted" data-testid="review-summary-repeat">
-        {t("review.summary_repeat", "Come back in about 2 days to keep these fresh.")}
+      <p
+        className="review-summary-note text-sm text-fg-muted"
+        data-testid="review-summary-repeat"
+      >
+        {t(
+          "review.summary_repeat",
+          "Come back in about 2 days to keep these fresh.",
+        )}
       </p>
     </ReviewSummaryView>
   );

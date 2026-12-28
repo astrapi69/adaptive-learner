@@ -41,7 +41,8 @@ export function useInfoHint(storageId: string): UseInfoHintResult {
   // when nothing changed -> no write).
   const [snapshot] = useState(() => {
     const current = readInfoHint(storageId);
-    if (current.seen) return { seen: true, blink: false, record: null as number | null };
+    if (current.seen)
+      return { seen: true, blink: false, record: null as number | null };
     const recorded = Math.min(current.visits + 1, INFO_BLINK_MAX_VISITS + 1);
     return {
       seen: false,
@@ -67,7 +68,10 @@ export function useInfoHint(storageId: string): UseInfoHintResult {
     setExpanded((prev) => !prev);
     if (!seen) {
       setSeen(true);
-      writeInfoHint(storageId, { seen: true, visits: INFO_BLINK_MAX_VISITS + 1 });
+      writeInfoHint(storageId, {
+        seen: true,
+        visits: INFO_BLINK_MAX_VISITS + 1,
+      });
     }
   }, [seen, storageId]);
 

@@ -29,25 +29,21 @@
  *  text exercise compares short authored answers (typically
  *  under 30 chars), so the matrix stays small. */
 function _levenshtein(a: string, b: string): number {
-    if (a === b) return 0;
-    if (a.length === 0) return b.length;
-    if (b.length === 0) return a.length;
-    let prev = new Array<number>(b.length + 1);
-    let curr = new Array<number>(b.length + 1);
-    for (let j = 0; j <= b.length; j++) prev[j] = j;
-    for (let i = 1; i <= a.length; i++) {
-        curr[0] = i;
-        for (let j = 1; j <= b.length; j++) {
-            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-            curr[j] = Math.min(
-                prev[j] + 1,
-                curr[j - 1] + 1,
-                prev[j - 1] + cost,
-            );
-        }
-        [prev, curr] = [curr, prev];
+  if (a === b) return 0;
+  if (a.length === 0) return b.length;
+  if (b.length === 0) return a.length;
+  let prev = new Array<number>(b.length + 1);
+  let curr = new Array<number>(b.length + 1);
+  for (let j = 0; j <= b.length; j++) prev[j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    curr[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
     }
-    return prev[b.length];
+    [prev, curr] = [curr, prev];
+  }
+  return prev[b.length];
 }
 
 /** Plain-text grading normalization (#1580). NFC + locale-aware lowercase
@@ -57,26 +53,29 @@ function _levenshtein(a: string, b: string): number {
  *  terminal sentence punctuation (``.!?…``) is stripped on both sides
  *  of the comparison. Inner punctuation stays significant. */
 function _normalize(s: string): string {
-    return _normalizeKeepCase(s).toLocaleLowerCase();
+  return _normalizeKeepCase(s).toLocaleLowerCase();
 }
 
 /** The same surface normalization with case kept, for an exercise that
  *  declares ``case_sensitive`` (learn-content-engine#242, schema 1.19). */
 function _normalizeKeepCase(s: string): string {
-    return s
-        .normalize("NFC")
-        .replace(/[‘’‚ʼ´`]/g, "'")
-        .replace(/[“”„«»]/g, '"')
-        .trim()
-        .replace(/\s+/g, " ")
-        .replace(/[.!?…]+$/, "")
-        .trim();
+  return s
+    .normalize("NFC")
+    .replace(/[‘’‚ʼ´`]/g, "'")
+    .replace(/[“”„«»]/g, '"')
+    .trim()
+    .replace(/\s+/g, " ")
+    .replace(/[.!?…]+$/, "")
+    .trim();
 }
 
 /** The plain-text normalizer for a grading mode. */
-function _normalizerFor(codeMode: boolean, caseSensitive: boolean): (s: string) => string {
-    if (codeMode) return _normalizeCode;
-    return caseSensitive ? _normalizeKeepCase : _normalize;
+function _normalizerFor(
+  codeMode: boolean,
+  caseSensitive: boolean,
+): (s: string) => string {
+  if (codeMode) return _normalizeCode;
+  return caseSensitive ? _normalizeKeepCase : _normalize;
 }
 
 /** Edit budget for the fuzzy fallback (#1580). Short answers keep the
@@ -86,7 +85,7 @@ function _normalizerFor(codeMode: boolean, caseSensitive: boolean): (s: string) 
  *  Measured against the AUTHORED candidate, so the learner cannot widen
  *  the budget by padding the input. */
 function _editTolerance(normalizedCandidate: string): number {
-    return normalizedCandidate.length >= 16 ? 2 : 1;
+  return normalizedCandidate.length >= 16 ? 2 : 1;
 }
 
 /** Code-answer normalization (schema v1.3). Code is CASE-sensitive,
@@ -96,7 +95,7 @@ function _editTolerance(normalizedCandidate: string): number {
  *  still add explicit ``accept`` entries for cases where spacing is
  *  semantically meaningful. */
 function _normalizeCode(s: string): string {
-    return s.replace(/\s+/g, "").replace(/['"`]/g, '"');
+  return s.replace(/\s+/g, "").replace(/['"`]/g, '"');
 }
 
 /** True iff ``input`` matches any entry of ``accept``: normalized exact
@@ -122,44 +121,52 @@ function _normalizeCode(s: string): string {
  *  typo in the right case keeps its tolerance. Without it, case is not an
  *  error. */
 export function isFreeTextCorrect(
-    input: string,
-    accept: readonly string[],
-    codeMode = false,
-    tolerances?: ReadonlyMap<string, number>,
-    caseSensitive = false,
+  input: string,
+  accept: readonly string[],
+  codeMode = false,
+  tolerances?: ReadonlyMap<string, number>,
+  caseSensitive = false,
 ): boolean {
-    if (tolerances && tolerances.size > 0) {
-        const numericInput = Number(input.trim());
-        if (input.trim() !== "" && Number.isFinite(numericInput)) {
-            for (const candidate of accept) {
-                const tolerance = tolerances.get(candidate);
-                if (tolerance === undefined) continue;
-                const numericCandidate = Number(candidate);
-                if (!Number.isFinite(numericCandidate)) continue;
-                if (Math.abs(numericInput - numericCandidate) <= tolerance) return true;
-            }
-        }
+  if (tolerances && tolerances.size > 0) {
+    const numericInput = Number(input.trim());
+    if (input.trim() !== "" && Number.isFinite(numericInput)) {
+      for (const candidate of accept) {
+        const tolerance = tolerances.get(candidate);
+        if (tolerance === undefined) continue;
+        const numericCandidate = Number(candidate);
+        if (!Number.isFinite(numericCandidate)) continue;
+        if (Math.abs(numericInput - numericCandidate) <= tolerance) return true;
+      }
     }
-    const norm = _normalizerFor(codeMode, caseSensitive);
-    const normInput = norm(input);
-    if (normInput === "") return false;
-    const normCandidates = accept.map(norm);
-    if (normCandidates.includes(normInput)) return true;
-    for (const cand of normCandidates) {
-        const tolerance = codeMode ? 1 : _editTolerance(cand);
-        const distance = _levenshtein(normInput, cand);
-        if (distance > tolerance) continue;
-        if (caseSensitive && !codeMode && _hasCaseError(normInput, cand, distance)) continue;
-        return true;
-    }
-    return false;
+  }
+  const norm = _normalizerFor(codeMode, caseSensitive);
+  const normInput = norm(input);
+  if (normInput === "") return false;
+  const normCandidates = accept.map(norm);
+  if (normCandidates.includes(normInput)) return true;
+  for (const cand of normCandidates) {
+    const tolerance = codeMode ? 1 : _editTolerance(cand);
+    const distance = _levenshtein(normInput, cand);
+    if (distance > tolerance) continue;
+    if (caseSensitive && !codeMode && _hasCaseError(normInput, cand, distance))
+      continue;
+    return true;
+  }
+  return false;
 }
 
 /** True when ``distance`` (counted in case) exceeds the distance without
  *  case: a declared case is never absorbed as a tolerated typo
  *  (learn-content-engine#242). */
-function _hasCaseError(input: string, candidate: string, distance: number): boolean {
-    return distance !== _levenshtein(input.toLocaleLowerCase(), candidate.toLocaleLowerCase());
+function _hasCaseError(
+  input: string,
+  candidate: string,
+  distance: number,
+): boolean {
+  return (
+    distance !==
+    _levenshtein(input.toLocaleLowerCase(), candidate.toLocaleLowerCase())
+  );
 }
 
 /** True iff a WRONG answer is a *near miss* — a small typo within 2 edits
@@ -169,19 +176,20 @@ function _hasCaseError(input: string, candidate: string, distance: number): bool
  *  near miss. With ``caseSensitive`` a case error counts as an edit, so
  *  ``i am Anna`` for ``I am Anna`` is a near miss. */
 export function isFreeTextNearMiss(
-    input: string,
-    accept: readonly string[],
-    codeMode = false,
-    caseSensitive = false,
+  input: string,
+  accept: readonly string[],
+  codeMode = false,
+  caseSensitive = false,
 ): boolean {
-    if (isFreeTextCorrect(input, accept, codeMode, undefined, caseSensitive)) return false;
-    const norm = _normalizerFor(codeMode, caseSensitive);
-    const normInput = norm(input);
-    if (normInput === "") return false;
-    return accept.some((cand) => {
-        const normCandidate = norm(cand);
-        const tolerance = codeMode ? 1 : _editTolerance(normCandidate);
-        const distance = _levenshtein(normInput, normCandidate);
-        return distance > 0 && distance <= tolerance + 1;
-    });
+  if (isFreeTextCorrect(input, accept, codeMode, undefined, caseSensitive))
+    return false;
+  const norm = _normalizerFor(codeMode, caseSensitive);
+  const normInput = norm(input);
+  if (normInput === "") return false;
+  return accept.some((cand) => {
+    const normCandidate = norm(cand);
+    const tolerance = codeMode ? 1 : _editTolerance(normCandidate);
+    const distance = _levenshtein(normInput, normCandidate);
+    return distance > 0 && distance <= tolerance + 1;
+  });
 }

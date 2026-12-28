@@ -31,7 +31,9 @@ export default function AnalysisLoadingSection({
   t,
 }: AnalysisLoadingSectionProps) {
   if (!analyzing) return null;
-  const progressNow = analysisDone ? 100 : ANALYSIS_PHASE_PROGRESS[analysisPhase];
+  const progressNow = analysisDone
+    ? 100
+    : ANALYSIS_PHASE_PROGRESS[analysisPhase];
 
   return (
     <section
@@ -62,7 +64,10 @@ export default function AnalysisLoadingSection({
       </div>
       {!analysisDone && (
         <p className="analysis-loading-estimate">
-          {t("import.analysis_estimate", "Longer chats take longer to analyze.")}
+          {t(
+            "import.analysis_estimate",
+            "Longer chats take longer to analyze.",
+          )}
         </p>
       )}
       {!analysisDone && (

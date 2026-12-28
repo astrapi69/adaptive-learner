@@ -40,8 +40,9 @@ offline parity pin
 ``frontend/src/lib/content/validation/engine-schema-parity.test.ts``.
 Red there means the mirror was hand-edited or the pin bump is stale. The
 ``$id`` points at the engine's schema URL; together with ``$schema`` +
-``x-schema-version`` it makes the artefact self-describing for IDE
-autocomplete (``$schema`` reference in a lesson .json) and for
+``x-schema-version`` it makes the artefact self-describing for an editor
+that binds it (never a ``$schema`` key inside a lesson .json: the root is
+``additionalProperties: false`` and the import refuses it, #4196) and for
 ``jsonschema``/``ajv`` validation.
 """
 
@@ -189,8 +190,11 @@ _INTROS = {
         "generator re-runs.\n\n"
         "Schema version: **{version}** "
         "(JSON Schema 2020-12). The machine-readable schema lives at "
-        "`schema/lesson.schema.json`; reference it from a lesson `.json` via "
-        '`"$schema"` for IDE autocomplete + validation.\n\n'
+        "`schema/lesson.schema.json`. For autocomplete and validation while "
+        "you type, bind it in your editor (in VS Code through `json.schemas`). "
+        'Do not put a `"$schema"` key into a lesson `.json`: the schema allows '
+        "no key it does not define (`additionalProperties: false`), so the "
+        "validator and the app's lesson import refuse such a file.\n\n"
         "Field descriptions below come verbatim from the model definitions.\n"
     ),
     "de": (
@@ -204,8 +208,12 @@ _INTROS = {
         "Engine, dann wird der Pin erhöht und der Generator läuft erneut.\n\n"
         "Schema-Version: **{version}** "
         "(JSON Schema 2020-12). Das maschinenlesbare Schema liegt unter "
-        "`schema/lesson.schema.json`; referenziere es aus einer Lektions-"
-        '`.json` via `"$schema"` für IDE-Autocomplete + Validierung.\n\n'
+        "`schema/lesson.schema.json`. Für Autovervollständigung und Prüfung "
+        "beim Tippen bindest du es in deinem Editor ein (in VS Code über "
+        '`json.schemas`). Schreibe keinen Schlüssel `"$schema"` in eine '
+        "Lektions-`.json`: Das Schema erlaubt keinen Schlüssel, den es nicht "
+        "definiert (`additionalProperties: false`), deshalb lehnen der "
+        "Validator und der Lektionsimport der App eine solche Datei ab.\n\n"
         "Die Feldbeschreibungen stammen wörtlich aus den Modelldefinitionen "
         "(englisch).\n"
     ),
@@ -219,9 +227,12 @@ _INTROS = {
         "a mano; un cambio de formato empieza en el engine, después se sube el "
         "pin y el generador se vuelve a ejecutar.\n\n"
         "Versión del esquema: **{version}** (JSON Schema 2020-12). El esquema "
-        "legible por máquina está en `schema/lesson.schema.json`; referéncialo "
-        'desde un `.json` de lección mediante `"$schema"` para tener '
-        "autocompletado + validación en el IDE.\n\n"
+        "legible por máquina está en `schema/lesson.schema.json`. Para tener "
+        "autocompletado y validación mientras escribes, vincúlalo en tu editor "
+        '(en VS Code mediante `json.schemas`). No pongas una clave `"$schema"` '
+        "en un `.json` de lección: el esquema no admite ninguna clave que no "
+        "defina (`additionalProperties: false`), así que el validador y la "
+        "importación de lecciones de la app rechazan ese archivo.\n\n"
         "Las descripciones de campos de abajo proceden literalmente de las "
         "definiciones de los modelos (en inglés).\n"
     ),
@@ -236,9 +247,13 @@ _INTROS = {
         "commence dans le moteur, puis l'épinglage est relevé et le générateur "
         "est relancé.\n\n"
         "Version du schéma : **{version}** (JSON Schema 2020-12). Le schéma "
-        "lisible par machine se trouve dans `schema/lesson.schema.json` ; "
-        'référencez-le depuis un `.json` de leçon via `"$schema"` pour '
-        "l'autocomplétion et la validation dans l'IDE.\n\n"
+        "lisible par machine se trouve dans `schema/lesson.schema.json`. Pour "
+        "l'autocomplétion et la validation pendant la saisie, associez-le dans "
+        "votre éditeur (dans VS Code via `json.schemas`). N'ajoutez pas de clé "
+        '`"$schema"` dans un `.json` de leçon : le schéma n\'accepte aucune clé '
+        "qu'il ne définit pas (`additionalProperties: false`), donc le "
+        "validateur et l'import de leçons de l'application refusent un tel "
+        "fichier.\n\n"
         "Les descriptions de champs ci-dessous proviennent mot pour mot des "
         "définitions des modèles (en anglais).\n"
     ),
@@ -252,9 +267,13 @@ _INTROS = {
         "επεξεργάζεσαι με το χέρι· μια αλλαγή μορφής ξεκινά στο engine, μετά "
         "ανεβαίνει το pin και ο generator τρέχει ξανά.\n\n"
         "Έκδοση σχήματος: **{version}** (JSON Schema 2020-12). Το μηχανικά "
-        "αναγνώσιμο σχήμα βρίσκεται στο `schema/lesson.schema.json`· αναφέρσου "
-        'σε αυτό από ένα `.json` μαθήματος μέσω `"$schema"` για αυτόματη '
-        "συμπλήρωση IDE + επικύρωση.\n\n"
+        "αναγνώσιμο σχήμα βρίσκεται στο `schema/lesson.schema.json`. Για "
+        "αυτόματη συμπλήρωση και επικύρωση κατά την πληκτρολόγηση, σύνδεσέ το "
+        "στον editor σου (στο VS Code μέσω `json.schemas`). Μην προσθέτεις "
+        'κλειδί `"$schema"` σε ένα `.json` μαθήματος: το σχήμα δεν δέχεται '
+        "κανένα κλειδί που δεν ορίζει (`additionalProperties: false`), οπότε ο "
+        "validator και η εισαγωγή μαθημάτων της εφαρμογής απορρίπτουν ένα "
+        "τέτοιο αρχείο.\n\n"
         "Οι περιγραφές πεδίων παρακάτω προέρχονται αυτούσιες από τους "
         "ορισμούς των μοντέλων (στα αγγλικά).\n"
     ),
@@ -268,9 +287,12 @@ _INTROS = {
         "Não editar à mão; uma alteração de formato começa no motor, depois a "
         "fixação é subida e o gerador volta a correr.\n\n"
         "Versão do esquema: **{version}** (JSON Schema 2020-12). O esquema "
-        "legível por máquina está em `schema/lesson.schema.json`; referencie-o "
-        'a partir de um `.json` de lição através de `"$schema"` para '
-        "autocompletar + validação no IDE.\n\n"
+        "legível por máquina está em `schema/lesson.schema.json`. Para "
+        "autocompletar e validar enquanto escreve, associe-o no seu editor "
+        '(no VS Code através de `json.schemas`). Não coloque uma chave `"$schema"` '
+        "num `.json` de lição: o esquema não aceita nenhuma chave que não "
+        "defina (`additionalProperties: false`), por isso o validador e a "
+        "importação de lições da app recusam esse ficheiro.\n\n"
         "As descrições de campos abaixo vêm literalmente das definições dos "
         "modelos (em inglês).\n"
     ),
@@ -284,9 +306,12 @@ _INTROS = {
         "format değişikliği engine'de başlar, ardından pin yükseltilir ve "
         "üreteç yeniden çalışır.\n\n"
         "Şema sürümü: **{version}** (JSON Schema 2020-12). Makine tarafından "
-        "okunabilir şema `schema/lesson.schema.json` konumundadır; IDE otomatik "
-        'tamamlama + doğrulama için bir ders `.json`\'ından `"$schema"` '
-        "üzerinden ona referans ver.\n\n"
+        "okunabilir şema `schema/lesson.schema.json` konumundadır. Yazarken "
+        "otomatik tamamlama ve doğrulama için onu editörüne bağla (VS Code'da "
+        "`json.schemas` üzerinden). Bir ders `.json`'ına `\"$schema\"` anahtarı "
+        "ekleme: şema tanımlamadığı hiçbir anahtara izin vermez "
+        "(`additionalProperties: false`), bu yüzden doğrulayıcı ve uygulamanın "
+        "ders içe aktarması böyle bir dosyayı reddeder.\n\n"
         "Aşağıdaki alan açıklamaları, model tanımlarından olduğu gibi "
         "(İngilizce) alınmıştır.\n"
     ),
@@ -300,8 +325,12 @@ _INTROS = {
         "エンジンから始まり、その後ピンが引き上げられ、ジェネレーターが"
         "再実行されます。\n\n"
         "スキーマバージョン: **{version}**（JSON Schema 2020-12）。機械可読な"
-        "スキーマは`schema/lesson.schema.json`にあります。IDEの自動補完と検証の"
-        'ために、レッスンの`.json`から`"$schema"`で参照してください。\n\n'
+        "スキーマは`schema/lesson.schema.json`にあります。入力中の自動補完と"
+        "検証には、エディターでスキーマを関連付けてください（VS Codeでは"
+        '`json.schemas`）。レッスンの`.json`に`"$schema"`キーを書かないで'
+        "ください。スキーマは定義していないキーを許可しない"
+        "（`additionalProperties: false`）ため、バリデーターとアプリの"
+        "レッスンインポートはそのようなファイルを拒否します。\n\n"
         "以下のフィールド説明は、モデル定義から原文（英語）のまま引用しています。\n"
     ),
 }

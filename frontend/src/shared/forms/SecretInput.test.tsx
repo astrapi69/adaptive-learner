@@ -64,9 +64,10 @@ describe("SecretInput", () => {
 
     // Click reveals: the toggle flips and the masking class is gone.
     fireEvent.click(toggle);
-    expect(
-      screen.getByRole("button", { name: "Hide value" }),
-    ).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Hide value" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     expect(screen.getByTestId("secret").className).not.toContain(
       "[-webkit-text-security:disc]",
     );

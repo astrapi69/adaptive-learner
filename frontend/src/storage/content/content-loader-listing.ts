@@ -5,7 +5,8 @@
  * Owns the Set-Browser read path: cached-row projection, the
  * per-source latest-version lookup, cross-source dedupe, and
  * ``listSetsDexie`` (manifest sweep + cached fallback + the #1731
- * cached-only sweep).
+ * cached-only sweep, which flags a set its answering source no longer
+ * lists as retired, #4148).
  */
 
 import { asContentSetEntry, parseManifest } from "../../lib/content/engine";
@@ -16,7 +17,7 @@ import type {
   ContentSetSource,
   ContentSetsList,
 } from "../types";
-import { isDevMode } from "../../hooks/settings/useDevMode";
+import { isDevMode } from "../../lib/settings/dev-mode";
 import { getDb } from "../dexie/db";
 import type { ContentSetRow } from "../dexie/db";
 import {
@@ -121,9 +122,7 @@ function rowAsParsedSet(row: ContentSetRow, tags: string[]): ParsedSet {
 
 /** A cached row as a listing entry, through the engine's
  *  ``asContentSetEntry`` like every other set (#3395). */
-async function rowToCachedEntry(
-  row: ContentSetRow,
-): Promise<ContentSetEntry> {
+async function rowToCachedEntry(row: ContentSetRow): Promise<ContentSetEntry> {
   let tags: string[] = [];
   try {
     const parsed: unknown = JSON.parse(row.tags || "[]");
@@ -194,59 +193,113 @@ export async function latestCachedRow(
   return rows[rows.length - 1];
 }
 
+/** What one source contributed to the listing. */
+interface SourceListing {
+  entries: ContentSetEntry[];
+  /** The set ids the source's manifest lists, or ``null`` when the source
+   *  did not answer with a readable manifest (#4148). */
+  listedIds: Set<string> | null;
+}
+
+/** The rows ``source`` has cached, as listing entries. */
+async function cachedEntriesOf(source: string): Promise<ContentSetEntry[]> {
+  const cached = await getDb()
+    .contentSets.where("source")
+    .equals(source)
+    .toArray();
+  return Promise.all(cached.map(rowToCachedEntry));
+}
+
+/**
+ * The listing entries of one source: its manifest's sets with their cached
+ * version, or, when the manifest cannot be fetched or parsed, the rows the
+ * source has cached.
+ *
+ * @param src - The source to ask.
+ */
+async function entriesForSource(src: ContentSetSource): Promise<SourceListing> {
+  let manifest: ParsedManifest | null;
+  try {
+    const text = await fetchText(
+      src.source,
+      src.branch,
+      "manifest.yaml",
+      tokenForSource(src.source),
+    );
+    manifest = parseManifest(text);
+  } catch (err) {
+    // Upstream offline / 404 / network failure: fall back to whatever this
+    // source has cached so the Set Browser stays usable on a flaky
+    // connection. Expected for a not-yet-published content repo, so the
+    // diagnostic shows only in Developer Mode.
+    if (isDevMode()) {
+      console.warn(
+        `content-loader: upstream ${src.source}@${src.branch} unreachable, surfacing cached only`,
+        err,
+      );
+    }
+    return { entries: await cachedEntriesOf(src.source), listedIds: null };
+  }
+  // A manifest without a set list is no answer either (#4148): it must not
+  // retire every cached set of the source.
+  if (!manifest || !Array.isArray(manifest.sets)) {
+    return { entries: [], listedIds: null };
+  }
+  // Every set of an answering source is offered (#4145): it can be
+  // downloaded again, so the backup references it instead of carrying it.
+  const entries = await Promise.all(
+    manifest.sets.map(async (parsed) => {
+      const cached = await latestCachedRow(src.source, parsed.id);
+      const entry = asContentSetEntry(
+        src,
+        parsed,
+        cached ? cached.version : null,
+        cached ? (cached.downloaded_at ?? null) : null,
+        cached?.status ?? "active",
+      );
+      return { ...entry, offered: true };
+    }),
+  );
+  return {
+    entries,
+    listedIds: new Set(manifest.sets.map((parsed) => parsed.id)),
+  };
+}
+
+/**
+ * Whether a cached set is retired (#4148): its source answered with a
+ * readable manifest that does not list it. Owner decision of 2026-12-23:
+ * only a source that answered counts, so a source missing from
+ * ``listedBySource`` (offline, failing, or not asked at all) retires
+ * nothing.
+ *
+ * @param row - A cached set from the cached-only sweep.
+ * @param listedBySource - The ids each answering source lists.
+ */
+function isRetired(
+  row: ContentSetRow,
+  listedBySource: ReadonlyMap<string, ReadonlySet<string>>,
+): boolean {
+  const listed = listedBySource.get(row.source);
+  return listed !== undefined && !listed.has(row.set_id);
+}
+
 export async function listSetsDexie(
   sources: ContentSetSource[] = DEFAULT_SOURCES,
 ): Promise<ContentSetsList> {
-  const entries: ContentSetEntry[] = [];
-  for (const src of sources) {
-    const token = tokenForSource(src.source);
-    let manifest: ParsedManifest | null;
-    try {
-      const text = await fetchText(
-        src.source,
-        src.branch,
-        "manifest.yaml",
-        token,
-      );
-      manifest = parseManifest(text);
-    } catch (err) {
-      // Upstream offline / 404 / network failure: fall
-      // back to whatever this source has cached so the
-      // Set Browser stays usable on a flaky connection.
-      const db = getDb();
-      const cached = await db.contentSets
-        .where("source")
-        .equals(src.source)
-        .toArray();
-      for (const row of cached) {
-        entries.push(await rowToCachedEntry(row));
-      }
-      // Expected for the not-yet-published upstream content repo
-      // (the bundled pilots already loaded above). Only surface
-      // the diagnostic in Developer Mode so production users don't
-      // see repeated warnings for a graceful, by-design fallback.
-      if (isDevMode()) {
-        console.warn(
-          `content-loader: upstream ${src.source}@${src.branch} unreachable, surfacing cached only`,
-          err,
-        );
-      }
-      continue;
-    }
-    if (!manifest || !Array.isArray(manifest.sets)) continue;
-    for (const parsed of manifest.sets) {
-      const cached = await latestCachedRow(src.source, parsed.id);
-      entries.push(
-        asContentSetEntry(
-          src,
-          parsed,
-          cached ? cached.version : null,
-          cached ? (cached.downloaded_at ?? null) : null,
-          cached?.status ?? "active",
-        ),
-      );
-    }
-  }
+  // The sources do not depend on each other, so they are asked at once
+  // (#3773); ``Promise.all`` keeps the source order, which decides a
+  // same-id collision in ``dedupeContentEntries``.
+  const listings = await Promise.all(sources.map(entriesForSource));
+  const entries = listings.flatMap((listing) => listing.entries);
+  const listedBySource = new Map<string, Set<string>>();
+  listings.forEach((listing, index) => {
+    if (listing.listedIds === null) return;
+    const source = sources[index].source;
+    const listed = listedBySource.get(source) ?? new Set<string>();
+    listing.listedIds.forEach((id) => listed.add(id));
+    listedBySource.set(source, listed);
+  });
   // Collapse same-id sets advertised by more than one source
   // (bundled pilot + external repo) to a single row before the
   // cached-only sets are appended.
@@ -271,7 +324,10 @@ export async function listSetsDexie(
     }
   }
   for (const row of latestBySet.values()) {
-    deduped.push(await rowToCachedEntry(row));
+    const entry = await rowToCachedEntry(row);
+    deduped.push(
+      isRetired(row, listedBySource) ? { ...entry, retired: true } : entry,
+    );
   }
   return { sets: deduped, sources };
 }

@@ -24,10 +24,15 @@ import { readLegacyCssSum } from "./legacy-css-sum";
 
 const SRC = join(process.cwd(), "src");
 
-/** Lists covered by a descendant rule, path:line of the opening tag. */
-const ALLOWLIST: Record<string, string> = {
-  "components/settings/backup/BackupCompare.tsx:429": ".backup-compare-section ul sets list-style",
-  "components/settings/backup/BackupCompare.tsx:463": ".backup-compare-section ul sets list-style",
+/** Files whose undeclared ``<ul>``/``<ol>`` lists are covered by a
+ * descendant CSS rule the static scan cannot see, keyed by file with
+ * the exact number of allowed lists and the reason. */
+const ALLOWLIST: Record<string, { count: number; reason: string }> = {
+  "components/settings/backup/BackupCompare.tsx": {
+    count: 2,
+    reason:
+      "two ``<ul>`` lists inside ``.backup-compare-section`` are reset by a descendant rule the scan cannot see",
+  },
 };
 
 interface ListTag {
@@ -51,7 +56,8 @@ function extractListTags(source: string, file: string): ListTag[] {
     const lineStart = source.lastIndexOf("\n", start) + 1;
     const prefix = source.slice(lineStart, start);
     if (/\/\/|^\s*\*|`/.test(prefix)) continue;
-    if (source.lastIndexOf("/*", start) > source.lastIndexOf("*/", start)) continue;
+    if (source.lastIndexOf("/*", start) > source.lastIndexOf("*/", start))
+      continue;
     let depth = 0;
     let end = start;
     for (; end < source.length; end += 1) {
@@ -100,15 +106,23 @@ function allStyleCss(): string {
     }
   };
   walk(SRC);
-  return [readLegacyCssSum(), ...cssFiles.map((f) => readFileSync(f, "utf-8"))].join("\n");
+  return [
+    readLegacyCssSum(),
+    ...cssFiles.map((f) => readFileSync(f, "utf-8")),
+  ].join("\n");
 }
 
 function scan(): { files: number; tags: ListTag[]; offenders: string[] } {
   const cssClasses = listStyleClasses(allStyleCss());
   const files = listFiles(SRC);
-  const tags = files.flatMap((f) => extractListTags(readFileSync(f, "utf-8"), relative(SRC, f)));
+  const tags = files.flatMap((f) =>
+    extractListTags(readFileSync(f, "utf-8"), relative(SRC, f)),
+  );
+  const fileOf = (loc: string) => loc.split(":")[0];
   const offenders = tags
-    .filter((t) => !isDeclared(t.tag, cssClasses) && !(t.loc in ALLOWLIST))
+    .filter(
+      (t) => !isDeclared(t.tag, cssClasses) && !(fileOf(t.loc) in ALLOWLIST),
+    )
     .map((t) => `${t.loc}  ${t.tag.replace(/\s+/g, " ").slice(0, 120)}`);
   return { files: files.length, tags, offenders };
 }
@@ -133,14 +147,17 @@ describe("list reset (#3371)", () => {
     expect(offenders, `${tags.length} lists in ${files} files`).toEqual([]);
   });
 
-  it("every allowlist entry is still needed", () => {
+  it("every allowlisted file has exactly the allowed number of undeclared lists", () => {
     const { tags } = scan();
     const cssClasses = listStyleClasses(allStyleCss());
-    const byLoc = new Map(tags.map((t) => [t.loc, t.tag]));
-    const stale = Object.keys(ALLOWLIST).filter(
-      (loc) => !byLoc.has(loc) || isDeclared(byLoc.get(loc)!, cssClasses),
-    );
-    expect(stale).toEqual([]);
+    for (const [file, entry] of Object.entries(ALLOWLIST)) {
+      const fileTags = tags.filter((t) => t.loc.startsWith(file + ":"));
+      const undeclared = fileTags.filter((t) => !isDeclared(t.tag, cssClasses));
+      expect(
+        undeclared.length,
+        `${file}: expected ${entry.count} undeclared list(s): ${entry.reason}; found ${undeclared.length} (first: ${undeclared[0]?.loc})`,
+      ).toBe(entry.count);
+    }
   });
 
   it.each([

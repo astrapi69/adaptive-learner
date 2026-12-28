@@ -25,17 +25,17 @@
  *  nothing else. Case, inner whitespace and punctuation stay significant
  *  because the learner chose the string, they did not type it. */
 export function normalizeClozeChoice(value: string): string {
-    return value.normalize("NFC").trim();
+  return value.normalize("NFC").trim();
 }
 
 /** True iff the picked ``choice`` is one of the ``accept`` entries after
  *  {@link normalizeClozeChoice}. An empty pick never matches, even against
  *  a blank accept entry. */
 export function isClozeSelectCorrect(
-    choice: string,
-    accept: readonly string[],
+  choice: string,
+  accept: readonly string[],
 ): boolean {
-    const picked = normalizeClozeChoice(choice);
-    if (picked === "") return false;
-    return accept.some((entry) => normalizeClozeChoice(entry) === picked);
+  const picked = normalizeClozeChoice(choice);
+  if (picked === "") return false;
+  return accept.some((entry) => normalizeClozeChoice(entry) === picked);
 }

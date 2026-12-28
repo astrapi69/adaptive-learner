@@ -26,25 +26,23 @@
 /** The two id fields any exercise-shaped object may carry. ``stable_id``
  *  admits ``null`` because the engine's generated type does. */
 export interface IdentityBearingExercise {
-    id?: string;
-    stable_id?: string | null;
+  id?: string;
+  stable_id?: string | null;
 }
 
 /** The identity new learner rows are keyed by: ``stable_id`` when the
  *  content ships one, else the authored ``id``. */
 export function exerciseIdentityOf(
-    exercise: IdentityBearingExercise,
+  exercise: IdentityBearingExercise,
 ): string | undefined {
-    return exercise.stable_id ?? exercise.id;
+  return exercise.stable_id ?? exercise.id;
 }
 
 /** Whether a learner row's ``exercise_id`` names this exercise — under
  *  EITHER of its ids, so pre-switch rows keep resolving. */
 export function matchesExerciseIdentity(
-    exercise: IdentityBearingExercise,
-    rowExerciseId: string,
+  exercise: IdentityBearingExercise,
+  rowExerciseId: string,
 ): boolean {
-    return (
-        rowExerciseId === exercise.stable_id || rowExerciseId === exercise.id
-    );
+  return rowExerciseId === exercise.stable_id || rowExerciseId === exercise.id;
 }

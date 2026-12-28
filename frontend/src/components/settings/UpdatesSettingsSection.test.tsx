@@ -28,7 +28,9 @@ describe("UpdatesSettingsSection", () => {
 
   it("persists the auto-check toggle and disables the interval when off", () => {
     renderSection();
-    const toggle = screen.getByTestId("update-auto-check-toggle") as HTMLInputElement;
+    const toggle = screen.getByTestId(
+      "update-auto-check-toggle",
+    ) as HTMLInputElement;
     expect(toggle.checked).toBe(true);
     fireEvent.click(toggle);
     expect(readUpdatePrefs().auto_check).toBe(false);

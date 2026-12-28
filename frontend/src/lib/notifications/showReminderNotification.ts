@@ -11,10 +11,10 @@
  */
 
 export interface ReminderNotificationOptions {
-    title: string;
-    body: string;
-    /** Invoked when the user clicks the notification. */
-    onClick: () => void;
+  title: string;
+  body: string;
+  /** Invoked when the user clicks the notification. */
+  onClick: () => void;
 }
 
 /**
@@ -23,31 +23,34 @@ export interface ReminderNotificationOptions {
  * Notification API is unavailable or permission is not granted.
  */
 export function showReminderNotification(
-    options: ReminderNotificationOptions,
+  options: ReminderNotificationOptions,
 ): boolean {
-    if (typeof window === "undefined" || typeof window.Notification === "undefined") {
-        return false;
-    }
-    if (window.Notification.permission !== "granted") return false;
+  if (
+    typeof window === "undefined" ||
+    typeof window.Notification === "undefined"
+  ) {
+    return false;
+  }
+  if (window.Notification.permission !== "granted") return false;
 
-    try {
-        const notification = new window.Notification(options.title, {
-            body: options.body,
-            // Stable tag: a second reminder the same day replaces rather
-            // than stacks (defensive — the scheduler already fires once/day).
-            tag: "adaptive-learner-daily-reminder",
-        });
-        notification.onclick = () => {
-            try {
-                window.focus();
-            } catch {
-                /* no-op */
-            }
-            notification.close();
-            options.onClick();
-        };
-        return true;
-    } catch {
-        return false;
-    }
+  try {
+    const notification = new window.Notification(options.title, {
+      body: options.body,
+      // Stable tag: a second reminder the same day replaces rather
+      // than stacks (defensive — the scheduler already fires once/day).
+      tag: "adaptive-learner-daily-reminder",
+    });
+    notification.onclick = () => {
+      try {
+        window.focus();
+      } catch {
+        /* no-op */
+      }
+      notification.close();
+      options.onClick();
+    };
+    return true;
+  } catch {
+    return false;
+  }
 }

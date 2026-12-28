@@ -52,22 +52,35 @@ export function planMissionTemplateIds(
     largestTargetAtMost(REVIEWS_CHECK, reviews),
     exactTarget(MINUTES_CHECK, plan.budgetMinutes),
   ].filter((id): id is string => id !== undefined);
-  const count = Math.max(1, Math.min(MAX_MISSIONS_PER_DAY, options.count ?? MAX_MISSIONS_PER_DAY));
+  const count = Math.max(
+    1,
+    Math.min(MAX_MISSIONS_PER_DAY, options.count ?? MAX_MISSIONS_PER_DAY),
+  );
   return ids.slice(0, count);
 }
 
 function supportedTemplates(checkFunction: string): MissionTemplate[] {
   if (!isSupportedCheck(checkFunction)) return [];
-  return getTemplates().filter((template) => template.check_function === checkFunction);
+  return getTemplates().filter(
+    (template) => template.check_function === checkFunction,
+  );
 }
 
-function largestTargetAtMost(checkFunction: string, amount: number): string | undefined {
+function largestTargetAtMost(
+  checkFunction: string,
+  amount: number,
+): string | undefined {
   const fitting = supportedTemplates(checkFunction)
     .filter((template) => template.target_value <= amount)
     .sort((a, b) => b.target_value - a.target_value);
   return fitting[0]?.id;
 }
 
-function exactTarget(checkFunction: string, amount: number): string | undefined {
-  return supportedTemplates(checkFunction).find((template) => template.target_value === amount)?.id;
+function exactTarget(
+  checkFunction: string,
+  amount: number,
+): string | undefined {
+  return supportedTemplates(checkFunction).find(
+    (template) => template.target_value === amount,
+  )?.id;
 }

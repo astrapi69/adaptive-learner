@@ -285,7 +285,7 @@ evaluación justa por coincidencia exacta para ella. Análisis completo:
 ver EXP-041
 (`docs/explorations/EXP-041-aufgabentyp-eignung-und-faire-bewertung.md`).
 
-## Catálogo de tipos de ejercicio (estado)
+## Catálogo de tipos de ejercicio (estado) {#exercise-type-catalog-status}
 
 Una referencia de cada tipo de ejercicio: lo que se incluye, lo que es
 expresable sin un tipo nuevo, lo que es candidato y lo que se excluye

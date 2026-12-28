@@ -26,7 +26,12 @@ function card(type: ExerciseType, n: number): ExerciseCard {
         ],
       };
     case "cloze":
-      return { type, question: `c${n} ___`, answer: `ans${n}`, distractors: [] };
+      return {
+        type,
+        question: `c${n} ___`,
+        answer: `ans${n}`,
+        distractors: [],
+      };
     case "free_text":
       return { type, question: `f${n}`, accepts: [`ans${n}`], distractors: [] };
     case "word_tiles":
@@ -60,7 +65,10 @@ function many(type: ExerciseType, count: number): ExerciseCard[] {
 
 function noTripleRun(cards: ExerciseCard[]): boolean {
   for (let i = 0; i + 2 < cards.length; i++) {
-    if (cards[i].type === cards[i + 1].type && cards[i].type === cards[i + 2].type) {
+    if (
+      cards[i].type === cards[i + 1].type &&
+      cards[i].type === cards[i + 2].type
+    ) {
       return false;
     }
   }
@@ -99,7 +107,9 @@ describe("balanceExercises", () => {
     // 2 matching + 2 cloze stay in the balanced front; the 4 surplus
     // matching are moved to the tail.
     expect(result.slice(-4).every((c) => c.type === "matching")).toBe(true);
-    expect(result.slice(0, 4).filter((c) => c.type === "matching")).toHaveLength(2);
+    expect(
+      result.slice(0, 4).filter((c) => c.type === "matching"),
+    ).toHaveLength(2);
   });
 
   it("interleaves mixed types with no three-in-a-row", () => {

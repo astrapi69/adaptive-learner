@@ -37,7 +37,10 @@ describe("elementIdentityKeysOf — matching", () => {
         { left: "bonjour", right: "guten Tag" },
       ],
     });
-    expect(elementIdentityKeysOf(matching)).toEqual(["pair-aaaa0001", "bonjour"]);
+    expect(elementIdentityKeysOf(matching)).toEqual([
+      "pair-aaaa0001",
+      "bonjour",
+    ]);
   });
 
   it("falls back to elementKeysOf's canonical text when stable_id is absent on every pair", () => {
@@ -54,7 +57,10 @@ describe("elementIdentityKeysOf — cloze", () => {
     const cloze = ex({
       type: "cloze",
       sentence: "Je ___ ici et ___ content.",
-      blanks: [{ accept: ["suis"], stable_id: "blank-aaaa0001" }, { accept: ["tres"] }],
+      blanks: [
+        { accept: ["suis"], stable_id: "blank-aaaa0001" },
+        { accept: ["tres"] },
+      ],
     });
     expect(elementIdentityKeysOf(cloze)).toEqual(["blank-aaaa0001", "tres"]);
   });
@@ -67,7 +73,9 @@ describe("elementIdentityKeysOf — cloze", () => {
       accept: ["laufen", "essen"],
       blanks: [{ accept: ["laufen"], stable_id: "blank-aaaa0001" }],
     });
-    expect(elementIdentityKeysOf(multiselect)).toEqual(elementKeysOf(multiselect));
+    expect(elementIdentityKeysOf(multiselect)).toEqual(
+      elementKeysOf(multiselect),
+    );
   });
 });
 
@@ -82,7 +90,9 @@ describe("elementIdentityKeysOf — multiple_choice", () => {
       ],
     });
     // sorted join of the two correct options' identities: "opt-aaaa0001" then "trois"
-    expect(elementIdentityKeysOf(mc)).toEqual([["opt-aaaa0001", "trois"].sort().join(", ")]);
+    expect(elementIdentityKeysOf(mc)).toEqual([
+      ["opt-aaaa0001", "trois"].sort().join(", "),
+    ]);
     expect(elementIdentityKeysOf(mc)).toHaveLength(1);
   });
 
@@ -130,7 +140,10 @@ describe("elementIdentityKeysOf — multiple_choice", () => {
 
 describe("elementIdentityKeysOf — pass-through for types with no element-level identity", () => {
   it("free_text: identical to elementKeysOf", () => {
-    const freeText = ex({ type: "free_text", accept: ["Merci", "merci beaucoup"] });
+    const freeText = ex({
+      type: "free_text",
+      accept: ["Merci", "merci beaucoup"],
+    });
     expect(elementIdentityKeysOf(freeText)).toEqual(elementKeysOf(freeText));
   });
 
@@ -144,7 +157,9 @@ describe("elementIdentityKeysOf — pass-through for types with no element-level
       type: "picture_choice",
       images: [{ label: "le chat", is_correct: "true", src: "a.png" }],
     });
-    expect(elementIdentityKeysOf(pictureChoice)).toEqual(elementKeysOf(pictureChoice));
+    expect(elementIdentityKeysOf(pictureChoice)).toEqual(
+      elementKeysOf(pictureChoice),
+    );
   });
 });
 
@@ -159,7 +174,8 @@ describe("elementIdentityKeysOf fails closed on an unknown type, same as element
 });
 
 describe("elementFormerKeysOf - the keys an element was stored under before (#3962)", () => {
-  const former = (exercise: unknown) => elementFormerKeysOf(exercise as ContentLessonExercise);
+  const former = (exercise: unknown) =>
+    elementFormerKeysOf(exercise as ContentLessonExercise);
 
   it("names a minted pair's text, and nothing for a pair without an id", () => {
     expect(
@@ -175,7 +191,11 @@ describe("elementFormerKeysOf - the keys an element was stored under before (#39
 
   it("names a minted cloze blank's text", () => {
     expect(
-      former({ type: "cloze", cloze_mode: "type", blanks: [{ accept: ["soy"], stable_id: "blank-b1" }] }),
+      former({
+        type: "cloze",
+        cloze_mode: "type",
+        blanks: [{ accept: ["soy"], stable_id: "blank-b1" }],
+      }),
     ).toEqual([["soy"]]);
   });
 
@@ -189,7 +209,11 @@ describe("elementFormerKeysOf - the keys an element was stored under before (#39
       ],
     });
     expect(keys).toHaveLength(1);
-    expect([...keys![0]].sort()).toEqual(["claro, opt-2", "claro, si", "opt-1, si"]);
+    expect([...keys![0]].sort()).toEqual([
+      "claro, opt-2",
+      "claro, si",
+      "opt-1, si",
+    ]);
   });
 
   it("mixes only the options that carry an id", () => {
@@ -205,7 +229,12 @@ describe("elementFormerKeysOf - the keys an element was stored under before (#39
   });
 
   it("names nothing for a multiple choice without ids", () => {
-    expect(former({ type: "multiple_choice", options: [{ text: "si", correct: true }] })).toEqual([[]]);
+    expect(
+      former({
+        type: "multiple_choice",
+        options: [{ text: "si", correct: true }],
+      }),
+    ).toEqual([[]]);
   });
 
   it("names only the all-text key when more correct options are minted than it enumerates", () => {
@@ -214,7 +243,9 @@ describe("elementFormerKeysOf - the keys an element was stored under before (#39
       correct: true,
       stable_id: `o${i}`,
     }));
-    expect(former({ type: "multiple_choice", options })).toEqual([["t0, t1, t2, t3, t4, t5, t6"]]);
+    expect(former({ type: "multiple_choice", options })).toEqual([
+      ["t0, t1, t2, t3, t4, t5, t6"],
+    ]);
   });
 
   it("names nothing for a type without an element-level id", () => {

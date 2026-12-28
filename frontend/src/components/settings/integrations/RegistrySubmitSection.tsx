@@ -121,7 +121,12 @@ async function readIndexMeta(
   token: string,
 ): Promise<{ languages: string[]; schemaVersion?: string }> {
   try {
-    const raw = await fetchGitHubFileText(source, ref, SEARCH_INDEX_FILE, token);
+    const raw = await fetchGitHubFileText(
+      source,
+      ref,
+      SEARCH_INDEX_FILE,
+      token,
+    );
     const data: unknown = JSON.parse(raw);
     return {
       languages: languagePairs(parseSearchIndex(data, source, source)),
@@ -168,11 +173,15 @@ export default function RegistrySubmitSection() {
   /** Fill the form from a connected repo when the user picks one. */
   const pickRepo = useCallback(
     (source: string) => {
-      const repo = repos.find((r) => userRepoSource(r.owner, r.repo) === source);
+      const repo = repos.find(
+        (r) => userRepoSource(r.owner, r.repo) === source,
+      );
       if (!repo) return;
       setUrl(repo.url || userRepoSource(repo.owner, repo.repo));
       setBranch(repo.branch || "main");
-      setTitle((prev) => prev || repo.url || userRepoSource(repo.owner, repo.repo));
+      setTitle(
+        (prev) => prev || repo.url || userRepoSource(repo.owner, repo.repo),
+      );
       setPrepared(null);
       setPrUrl(null);
     },
@@ -191,7 +200,9 @@ export default function RegistrySubmitSection() {
       return;
     }
     if (!title.trim()) {
-      notify.error(t("registry.error.no_title", "Add a short title for your repository."));
+      notify.error(
+        t("registry.error.no_title", "Add a short title for your repository."),
+      );
       return;
     }
     setBusy(true);
@@ -248,7 +259,9 @@ export default function RegistrySubmitSection() {
         prBody: buildRegistryPrBody(entry),
         editUrl: registryEditUrl(),
         status,
-        reason: validation.ok ? undefined : repoValidationReasonText(validation, t),
+        reason: validation.ok
+          ? undefined
+          : repoValidationReasonText(validation, t),
       });
     } catch {
       notify.error(
@@ -267,7 +280,9 @@ export default function RegistrySubmitSection() {
       notify.success(t("registry.copied", "Entry copied to the clipboard."));
     } catch {
       setCopied(false);
-      notify.error(t("registry.copy_failed", "Could not copy - select the text manually."));
+      notify.error(
+        t("registry.copy_failed", "Could not copy - select the text manually."),
+      );
     }
   }, [prepared, t]);
 
@@ -336,7 +351,10 @@ export default function RegistrySubmitSection() {
               data-testid="registry-repo-select"
             >
               <option value="">
-                {t("registry.field.pick_placeholder", "- choose or enter below -")}
+                {t(
+                  "registry.field.pick_placeholder",
+                  "- choose or enter below -",
+                )}
               </option>
               {repos.map((r) => {
                 const source = userRepoSource(r.owner, r.repo);
@@ -388,7 +406,10 @@ export default function RegistrySubmitSection() {
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder={t("registry.field.title_ph", "Your set collection")}
+                placeholder={t(
+                  "registry.field.title_ph",
+                  "Your set collection",
+                )}
                 data-testid="registry-title"
                 autoComplete="off"
               />
@@ -430,118 +451,135 @@ export default function RegistrySubmitSection() {
         </div>
       </div>
 
-      {prepared && (() => {
-        // Hoist the status comparison out of any className expression: the
-        // dead-classname detector scrapes string literals from className={…},
-        // so a bare "validated" literal inside it reads as a phantom class.
-        const isValidated = prepared.status === "validated";
-        return (
-        <div
-          className="mt-4 rounded-md border border-[var(--border)] bg-[var(--surface)] p-4"
-          data-testid="registry-result"
-        >
-          <div className="mb-2 flex flex-wrap items-center gap-2">
-            <h3 className="m-0 text-base font-semibold">
-              {t("registry.result.title", "Your registry entry")}
-            </h3>
-            <span
-              className={
-                isValidated
-                  ? "rounded-sm bg-[var(--success-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--success)]"
-                  : "rounded-sm bg-[var(--warning-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--warning)]"
-              }
-              data-testid="registry-status"
+      {prepared &&
+        (() => {
+          // Hoist the status comparison out of any className expression: the
+          // dead-classname detector scrapes string literals from className={…},
+          // so a bare "validated" literal inside it reads as a phantom class.
+          const isValidated = prepared.status === "validated";
+          return (
+            <div
+              className="mt-4 rounded-md border border-[var(--border)] bg-[var(--surface)] p-4"
+              data-testid="registry-result"
             >
-              {isValidated
-                ? t("registry.status.validated", "Validated locally")
-                : t("registry.status.pending", "Pending - CI will validate")}
-            </span>
-          </div>
-          {!isValidated && prepared.reason && (
-            <p
-              className="m-0 mb-2 text-sm text-[var(--warning)]"
-              data-testid="registry-reason"
-            >
-              {t("registry.result.reason", "Local check: {reason}").replace(
-                "{reason}",
-                prepared.reason,
+              <div className="mb-2 flex flex-wrap items-center gap-2">
+                <h3 className="m-0 text-base font-semibold">
+                  {t("registry.result.title", "Your registry entry")}
+                </h3>
+                <span
+                  className={
+                    isValidated
+                      ? "rounded-sm bg-[var(--success-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--success)]"
+                      : "rounded-sm bg-[var(--warning-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--warning)]"
+                  }
+                  data-testid="registry-status"
+                >
+                  {isValidated
+                    ? t("registry.status.validated", "Validated locally")
+                    : t(
+                        "registry.status.pending",
+                        "Pending - CI will validate",
+                      )}
+                </span>
+              </div>
+              {!isValidated && prepared.reason && (
+                <p
+                  className="m-0 mb-2 text-sm text-[var(--warning)]"
+                  data-testid="registry-reason"
+                >
+                  {t("registry.result.reason", "Local check: {reason}").replace(
+                    "{reason}",
+                    prepared.reason,
+                  )}
+                </p>
               )}
-            </p>
-          )}
-          <p className="m-0 mb-2 text-sm text-[var(--fg-muted)]">
-            {t(
-              "registry.result.instructions",
-              "Add this entry to the {file} array of the official content directory:",
-            ).replace("{file}", REGISTRY_FILE)}
-          </p>
-          <textarea
-            readOnly
-            className="min-h-[14rem] w-full rounded-md border border-[var(--border)] bg-[var(--bg-primary)] p-3 font-mono text-xs"
-            value={prepared.json}
-            data-testid="registry-json"
-            aria-label={t("registry.result.title", "Your registry entry")}
-          />
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              className="min-h-11 gap-2"
-              onClick={handleCopy}
-              data-testid="registry-copy"
-            >
-              <Copy className="h-4 w-4" aria-hidden="true" />
-              {copied
-                ? t("registry.action.copied", "Copied")
-                : t("registry.action.copy", "Copy entry")}
-            </Button>
-            <a
-              href={prepared.editUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="registry-edit-link"
-            >
-              <Button type="button" variant="outline" className="min-h-11 gap-2">
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                {t("registry.action.propose", "Open the directory to propose")}
-              </Button>
-            </a>
-            {showPrButton && (
-              <Button
-                type="button"
-                className="min-h-11 gap-2"
-                onClick={handleCreatePr}
-                disabled={busy || prFeature.isDisabled}
-                title={
-                  prFeature.isDisabled
-                    ? t(`feature.${prFeature.reason}`, "Only available in the browser version of the app.")
-                    : undefined
-                }
-                data-testid="registry-create-pr"
-              >
-                {busy ? (
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                ) : (
-                  <Send className="h-4 w-4" aria-hidden="true" />
+              <p className="m-0 mb-2 text-sm text-[var(--fg-muted)]">
+                {t(
+                  "registry.result.instructions",
+                  "Add this entry to the {file} array of the official content directory:",
+                ).replace("{file}", REGISTRY_FILE)}
+              </p>
+              <textarea
+                readOnly
+                className="min-h-[14rem] w-full rounded-md border border-[var(--border)] bg-[var(--bg-primary)] p-3 font-mono text-xs"
+                value={prepared.json}
+                data-testid="registry-json"
+                aria-label={t("registry.result.title", "Your registry entry")}
+              />
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="min-h-11 gap-2"
+                  onClick={handleCopy}
+                  data-testid="registry-copy"
+                >
+                  <Copy className="h-4 w-4" aria-hidden="true" />
+                  {copied
+                    ? t("registry.action.copied", "Copied")
+                    : t("registry.action.copy", "Copy entry")}
+                </Button>
+                <a
+                  href={prepared.editUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="registry-edit-link"
+                >
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="min-h-11 gap-2"
+                  >
+                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    {t(
+                      "registry.action.propose",
+                      "Open the directory to propose",
+                    )}
+                  </Button>
+                </a>
+                {showPrButton && (
+                  <Button
+                    type="button"
+                    className="min-h-11 gap-2"
+                    onClick={handleCreatePr}
+                    disabled={busy || prFeature.isDisabled}
+                    title={
+                      prFeature.isDisabled
+                        ? t(
+                            `feature.${prFeature.reason}`,
+                            "Only available in the browser version of the app.",
+                          )
+                        : undefined
+                    }
+                    data-testid="registry-create-pr"
+                  >
+                    {busy ? (
+                      <Loader2
+                        className="h-4 w-4 animate-spin"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                    )}
+                    {t("registry.action.create_pr", "Create pull request")}
+                  </Button>
                 )}
-                {t("registry.action.create_pr", "Create pull request")}
-              </Button>
-            )}
-          </div>
-          {prUrl && (
-            <p className="m-0 mt-3 text-sm" data-testid="registry-pr-url">
-              <a
-                href={prUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent hover:underline"
-              >
-                {t("registry.pr.view", "View your pull request")} →
-              </a>
-            </p>
-          )}
-        </div>
-        );
-      })()}
+              </div>
+              {prUrl && (
+                <p className="m-0 mt-3 text-sm" data-testid="registry-pr-url">
+                  <a
+                    href={prUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-accent hover:underline"
+                  >
+                    {t("registry.pr.view", "View your pull request")} →
+                  </a>
+                </p>
+              )}
+            </div>
+          );
+        })()}
     </SettingsSection>
   );
 }

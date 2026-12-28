@@ -17,8 +17,16 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TestFeatureProvider } from "../../features/testFeatureProvider";
 import { I18nProvider } from "../../hooks/ui/useI18n";
-import { setLanguage, setProjectId, setUserId } from "../../lib/learning/learnerState";
-import { _resetStorageCacheForTests, getStorage, setPersistedStorageMode } from "../../storage";
+import {
+  setLanguage,
+  setProjectId,
+  setUserId,
+} from "../../lib/learning/learnerState";
+import {
+  _resetStorageCacheForTests,
+  getStorage,
+  setPersistedStorageMode,
+} from "../../storage";
 import { _resetDbForTests } from "../../storage/dexie/db";
 import AnkiPage from "./Anki";
 
@@ -51,7 +59,8 @@ async function seedUser() {
 beforeEach(async () => {
   await _resetDbForTests();
   const { IDBFactory } = await import("fake-indexeddb");
-  (globalThis as unknown as { indexedDB: IDBFactory }).indexedDB = new IDBFactory();
+  (globalThis as unknown as { indexedDB: IDBFactory }).indexedDB =
+    new IDBFactory();
   localStorage.clear();
 });
 
@@ -154,13 +163,19 @@ describe("AnkiPage", () => {
       </MemoryRouter>,
     );
     await waitFor(() => {
-      expect(screen.getAllByTestId(/^anki-card-[0-9a-f-]{36}$/)).toHaveLength(2);
+      expect(screen.getAllByTestId(/^anki-card-[0-9a-f-]{36}$/)).toHaveLength(
+        2,
+      );
     });
     // Toggle accepted-only.
-    const filter = screen.getByTestId("anki-filter-accepted") as HTMLInputElement;
+    const filter = screen.getByTestId(
+      "anki-filter-accepted",
+    ) as HTMLInputElement;
     fireEvent.click(filter);
     await waitFor(() => {
-      expect(screen.getAllByTestId(/^anki-card-[0-9a-f-]{36}$/)).toHaveLength(1);
+      expect(screen.getAllByTestId(/^anki-card-[0-9a-f-]{36}$/)).toHaveLength(
+        1,
+      );
     });
   });
 });

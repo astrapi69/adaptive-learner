@@ -59,7 +59,9 @@ describe("cardsToExercises", () => {
         distractors: ["localhost", "webservers"],
       },
     ];
-    const { exercises } = cardsToExercises(cards, { clozePrompt: "Fill in the blank." });
+    const { exercises } = cardsToExercises(cards, {
+      clozePrompt: "Fill in the blank.",
+    });
     expect(exercises[0]).toMatchObject({
       type: "cloze",
       prompt: "Fill in the blank.",
@@ -72,7 +74,12 @@ describe("cardsToExercises", () => {
 
   it("uses type mode for a cloze without distractors", () => {
     const cards: ValidCard[] = [
-      { type: "cloze", question: "state: ___", answer: "stopped", distractors: [] },
+      {
+        type: "cloze",
+        question: "state: ___",
+        answer: "stopped",
+        distractors: [],
+      },
     ];
     const { exercises } = cardsToExercises(cards);
     expect(exercises[0].cloze_mode).toBe("type");
@@ -89,10 +96,17 @@ describe("cardsToExercises", () => {
 
   it("splits a word_tiles answer into tiles", () => {
     const cards: ValidCard[] = [
-      { type: "word_tiles", question: "Arrange the words.", answer: "the cat sat" },
+      {
+        type: "word_tiles",
+        question: "Arrange the words.",
+        answer: "the cat sat",
+      },
     ];
     const { exercises } = cardsToExercises(cards);
-    expect(exercises[0]).toMatchObject({ type: "word_tiles", tiles: ["the", "cat", "sat"] });
+    expect(exercises[0]).toMatchObject({
+      type: "word_tiles",
+      tiles: ["the", "cat", "sat"],
+    });
   });
 
   it("maps a multiple_choice card to a renderable MC exercise (#2353)", () => {
@@ -186,7 +200,10 @@ describe("cardsToExercises", () => {
     ];
     const { exercises, skipped } = cardsToExercises(cards);
     expect(skipped).toBe(1);
-    expect(exercises.map((e) => e.id)).toEqual(["ai-ex-1-free-text", "ai-ex-2-word-tiles"]);
+    expect(exercises.map((e) => e.id)).toEqual([
+      "ai-ex-1-free-text",
+      "ai-ex-2-word-tiles",
+    ]);
   });
 
   it("carries a card's explanation onto the exercise and omits the key otherwise (#2992)", () => {

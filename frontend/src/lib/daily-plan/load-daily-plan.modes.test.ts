@@ -11,9 +11,20 @@
  */
 
 import "fake-indexeddb/auto";
-import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+  type Mock,
+} from "vitest";
 
-import { _resetStorageCacheForTests, setPersistedStorageMode } from "../../storage";
+import {
+  _resetStorageCacheForTests,
+  setPersistedStorageMode,
+} from "../../storage";
 import { _resetSetContextCacheForTests } from "../../storage/api-storage";
 import { downloadSetDexie } from "../../storage/content/content-loader-dexie";
 import { _resetDbForTests, getDb } from "../../storage/dexie/db";
@@ -87,17 +98,26 @@ function installFetchMock(routes: Record<string, unknown>): Mock {
         const text = typeof body === "string" ? body : JSON.stringify(body);
         return new Response(text, {
           status: 200,
-          headers: { "Content-Type": typeof body === "string" ? "text/plain" : "application/json" },
+          headers: {
+            "Content-Type":
+              typeof body === "string" ? "text/plain" : "application/json",
+          },
         });
       }
     }
-    return new Response(JSON.stringify({ detail: `unmocked: ${path}` }), { status: 404 });
+    return new Response(JSON.stringify({ detail: `unmocked: ${path}` }), {
+      status: 404,
+    });
   });
   globalThis.fetch = mock as unknown as typeof fetch;
   return mock;
 }
 
-const OPTIONS = { budgetMinutes: 30, lessonFallback: "Lesson", today: "2026-12-10" };
+const OPTIONS = {
+  budgetMinutes: 30,
+  lessonFallback: "Lesson",
+  today: "2026-12-10",
+};
 const SECOND_ROUTE = lessonRoute(SOURCE, SET_ID, SECOND);
 
 const realFetch = globalThis.fetch;
@@ -130,10 +150,14 @@ describe("loadDailyPlan in Dexie mode", () => {
     installFetchMock({
       [`/${SOURCE}/${BRANCH}/manifest.yaml`]: REPO_MANIFEST,
       [`/${SOURCE}/${BRANCH}/sets/${SET_ID}/manifest.yaml`]: SET_MANIFEST,
-      [`/${SOURCE}/${BRANCH}/sets/${SET_ID}/lessons/${FIRST}`]: JSON.stringify(LESSON_FIRST),
-      [`/${SOURCE}/${BRANCH}/sets/${SET_ID}/lessons/${SECOND}`]: JSON.stringify(LESSON_SECOND),
+      [`/${SOURCE}/${BRANCH}/sets/${SET_ID}/lessons/${FIRST}`]:
+        JSON.stringify(LESSON_FIRST),
+      [`/${SOURCE}/${BRANCH}/sets/${SET_ID}/lessons/${SECOND}`]:
+        JSON.stringify(LESSON_SECOND),
     });
-    await downloadSetDexie(SOURCE, SET_ID, [{ source: SOURCE, branch: BRANCH }]);
+    await downloadSetDexie(SOURCE, SET_ID, [
+      { source: SOURCE, branch: BRANCH },
+    ]);
     await upsertLessonProgressDexie(USER, {
       source: SOURCE,
       set_id: SET_ID,
@@ -166,7 +190,9 @@ describe("loadDailyPlan in Dexie mode", () => {
   it("plans the next lesson of the started set and the due review", async () => {
     const plan = await loadDailyPlan(USER, OPTIONS);
 
-    expect(plan.packed.map((c) => [c.kind, c.title, c.estimatedMinutes])).toEqual([
+    expect(
+      plan.packed.map((c) => [c.kind, c.title, c.estimatedMinutes]),
+    ).toEqual([
       ["review", ELEMENT, 1],
       ["lesson", "Numbers", 8],
     ]);
@@ -208,9 +234,19 @@ describe("loadDailyPlan in API mode", () => {
     installFetchMock({
       [`/api/users/${USER}/lesson-progress`]: [completedRow],
       [`/api/users/${USER}/element-errors/review-queue`]: [
-        { set_id: SET_ID, element_key: ELEMENT, lesson_id: FIRST, overdue: true },
+        {
+          set_id: SET_ID,
+          element_key: ELEMENT,
+          lesson_id: FIRST,
+          overdue: true,
+        },
       ],
-      [`${setPath}/lessons`]: { set_id: SET_ID, source: SOURCE, version: "1.0.0", lessons: [FIRST, SECOND] },
+      [`${setPath}/lessons`]: {
+        set_id: SET_ID,
+        source: SOURCE,
+        version: "1.0.0",
+        lessons: [FIRST, SECOND],
+      },
       [`${setPath}/lessons/${FIRST}`]: LESSON_FIRST,
       [`${setPath}/lessons/${SECOND}`]: LESSON_SECOND,
     });
@@ -219,7 +255,9 @@ describe("loadDailyPlan in API mode", () => {
   it("plans the next lesson of the started set and the due review", async () => {
     const plan = await loadDailyPlan(USER, OPTIONS);
 
-    expect(plan.packed.map((c) => [c.kind, c.title, c.estimatedMinutes])).toEqual([
+    expect(
+      plan.packed.map((c) => [c.kind, c.title, c.estimatedMinutes]),
+    ).toEqual([
       ["review", ELEMENT, 1],
       ["lesson", "Numbers", 8],
     ]);

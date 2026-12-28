@@ -64,7 +64,9 @@ function resolveStorage(override?: Storage): Storage | null {
 }
 
 function isSetStatus(value: unknown): value is SetStatus {
-  return typeof value === "string" && (VALID as readonly string[]).includes(value);
+  return (
+    typeof value === "string" && (VALID as readonly string[]).includes(value)
+  );
 }
 
 function read(storage: Storage): Record<string, SetStatus> {
@@ -72,9 +74,12 @@ function read(storage: Storage): Record<string, SetStatus> {
     const raw = storage.getItem(STORAGE_KEY);
     if (!raw) return {};
     const parsed: unknown = JSON.parse(raw);
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed))
+      return {};
     const out: Record<string, SetStatus> = {};
-    for (const [key, val] of Object.entries(parsed as Record<string, unknown>)) {
+    for (const [key, val] of Object.entries(
+      parsed as Record<string, unknown>,
+    )) {
       if (isSetStatus(val)) out[key] = val;
     }
     return out;
@@ -83,7 +88,11 @@ function read(storage: Storage): Record<string, SetStatus> {
   }
 }
 
-function write(storage: Storage, map: Record<string, SetStatus>, mirror: boolean): void {
+function write(
+  storage: Storage,
+  map: Record<string, SetStatus>,
+  mirror: boolean,
+): void {
   try {
     const raw = JSON.stringify(map);
     storage.setItem(STORAGE_KEY, raw);

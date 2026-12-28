@@ -21,7 +21,11 @@ vi.mock("../../utils/notify", () => ({
 const mockNotify = vi.mocked(notify);
 
 const THEORY: TheoryStep[] = [
-  { id: "theory-overview", title: "Ansible", body: "Ansible automates configuration." },
+  {
+    id: "theory-overview",
+    title: "Ansible",
+    body: "Ansible automates configuration.",
+  },
 ];
 
 const CONFIG: ResolvedAiProvider = {
@@ -42,7 +46,12 @@ function twoGoodCards(): ExerciseGenerationResult {
           { left: "service", right: "manage services" },
         ],
       },
-      { type: "free_text", question: "What is idempotence?", accepts: ["no change"], distractors: [] },
+      {
+        type: "free_text",
+        question: "What is idempotence?",
+        accepts: ["no change"],
+        distractors: [],
+      },
     ],
     skipped: 0,
     errors: [],
@@ -51,7 +60,9 @@ function twoGoodCards(): ExerciseGenerationResult {
   };
 }
 
-function renderButton(props: Partial<Parameters<typeof GenerateExercisesButton>[0]> = {}) {
+function renderButton(
+  props: Partial<Parameters<typeof GenerateExercisesButton>[0]> = {},
+) {
   const onGenerated = vi.fn();
   const t = (_k: string, fallback?: string) => fallback ?? _k;
   render(
@@ -104,7 +115,12 @@ describe("GenerateExercisesButton", () => {
         return {
           ...good,
           rejected: [
-            { type: "free_text" as const, question: "bad", accepts: ["x"], distractors: [] },
+            {
+              type: "free_text" as const,
+              question: "bad",
+              accepts: ["x"],
+              distractors: [],
+            },
           ],
         };
       }),
@@ -118,7 +134,9 @@ describe("GenerateExercisesButton", () => {
     const { onGenerated } = renderButton({ resolveProvider: async () => null });
     fireEvent.click(screen.getByTestId("generate-exercises-button"));
     await waitFor(() =>
-      expect(screen.getByTestId("generate-exercises-no-key")).toBeInTheDocument(),
+      expect(
+        screen.getByTestId("generate-exercises-no-key"),
+      ).toBeInTheDocument(),
     );
     expect(onGenerated).not.toHaveBeenCalled();
   });
@@ -157,7 +175,9 @@ describe("GenerateExercisesButton", () => {
     expect(button).toHaveTextContent("Regenerate");
     fireEvent.click(button);
     // The feedback dialog opens instead of generating immediately.
-    expect(screen.getByTestId("regenerate-feedback-dialog")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("regenerate-feedback-dialog"),
+    ).toBeInTheDocument();
     expect(onGenerated).not.toHaveBeenCalled();
     // Submitting the dialog runs the regeneration.
     fireEvent.click(screen.getByTestId("regenerate-feedback-submit"));
@@ -176,8 +196,7 @@ describe("GenerateExercisesButton", () => {
     fireEvent.click(screen.getByTestId("regenerate-feedback-submit"));
     await waitFor(() => expect(generate).toHaveBeenCalledTimes(1));
     const opts = (generate.mock.calls[0] as unknown[])[2] as
-      | { feedback?: string; avoidQuestions?: string[] }
-      | undefined;
+      { feedback?: string; avoidQuestions?: string[] } | undefined;
     expect(opts?.feedback).toContain("harder");
     expect(opts?.avoidQuestions).toEqual(["Old question?"]);
   });
@@ -198,7 +217,9 @@ describe("GenerateExercisesButton", () => {
       await waitFor(() => expect(generate).toHaveBeenCalledTimes(i + 1));
     }
     await waitFor(() =>
-      expect(screen.getByTestId("generate-exercises-max-reached")).toBeInTheDocument(),
+      expect(
+        screen.getByTestId("generate-exercises-max-reached"),
+      ).toBeInTheDocument(),
     );
     expect(screen.getByTestId("generate-exercises-button")).toBeDisabled();
   });

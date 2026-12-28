@@ -20,45 +20,42 @@
  * pool.
  */
 
-import {isPlayableExerciseStep} from "../lesson/lesson-step-state";
-import type {
-    ContentLesson,
-    ContentLessonStep,
-} from "../../storage/types";
+import { isPlayableExerciseStep } from "../lesson/lesson-step-state";
+import type { ContentLesson, ContentLessonStep } from "../../storage/types";
 
 /** One source lesson feeding the endless pool. */
 export interface EndlessSourceLesson {
-    /** The id the SRS layer addresses (the lesson's storage filename),
-     *  stamped on each step as ``review_lesson_id``. */
-    lessonId: string;
-    /** Display label (kept for parity with the shuffle source shape). */
-    title: string;
-    /** The cached lesson payload to draw exercises from. */
-    lesson: ContentLesson;
+  /** The id the SRS layer addresses (the lesson's storage filename),
+   *  stamped on each step as ``review_lesson_id``. */
+  lessonId: string;
+  /** Display label (kept for parity with the shuffle source shape). */
+  title: string;
+  /** The cached lesson payload to draw exercises from. */
+  lesson: ContentLesson;
 }
 
 export interface BuildEndlessPlanInput {
-    /** Every downloaded lesson of the set that has exercises. */
-    sources: readonly EndlessSourceLesson[];
-    /** Exercise ids that are due for review, in priority order (deduped by
-     *  the caller from the element review queue). Drives tier 1. */
-    dueExerciseIds: readonly string[];
-    /** Exercise ids with at least one prior attempt. Their pool steps are
-     *  NOT "new"; tier 2 is the complement of this set. */
-    seenExerciseIds: ReadonlySet<string>;
+  /** Every downloaded lesson of the set that has exercises. */
+  sources: readonly EndlessSourceLesson[];
+  /** Exercise ids that are due for review, in priority order (deduped by
+   *  the caller from the element review queue). Drives tier 1. */
+  dueExerciseIds: readonly string[];
+  /** Exercise ids with at least one prior attempt. Their pool steps are
+   *  NOT "new"; tier 2 is the complement of this set. */
+  seenExerciseIds: ReadonlySet<string>;
 }
 
 /** The opening queue + the repetition pool the session draws from. */
 export interface EndlessPlan {
-    /** Ordered opening queue: due/error exercises first, then new ones. */
-    queue: ContentLessonStep[];
-    /** Full candidate pool (every supported exercise) for random
-     *  repetition once {@link EndlessPlan.queue} is exhausted. */
-    pool: ContentLessonStep[];
-    /** How many opening-queue steps came from the due/error tier. */
-    dueCount: number;
-    /** How many opening-queue steps are new (no prior attempt). */
-    newCount: number;
+  /** Ordered opening queue: due/error exercises first, then new ones. */
+  queue: ContentLessonStep[];
+  /** Full candidate pool (every supported exercise) for random
+   *  repetition once {@link EndlessPlan.queue} is exhausted. */
+  pool: ContentLessonStep[];
+  /** How many opening-queue steps came from the due/error tier. */
+  dueCount: number;
+  /** How many opening-queue steps are new (no prior attempt). */
+  newCount: number;
 }
 
 /**
@@ -69,25 +66,25 @@ export interface EndlessPlan {
  * plus the adopted ``ext:al-*`` extensions, EXP-052 slice 2).
  */
 function poolFromLesson(source: EndlessSourceLesson): ContentLessonStep[] {
-    const out: ContentLessonStep[] = [];
-    for (const step of source.lesson.steps) {
-        if (!isPlayableExerciseStep(step) || step.exercise == null) {
-            continue;
-        }
-        out.push({
-            id: `endless-${source.lessonId}-${step.exercise.id}`,
-            type: "exercise",
-            title: null,
-            review_lesson_id: source.lessonId,
-            exercise: {...step.exercise},
-        });
+  const out: ContentLessonStep[] = [];
+  for (const step of source.lesson.steps) {
+    if (!isPlayableExerciseStep(step) || step.exercise == null) {
+      continue;
     }
-    return out;
+    out.push({
+      id: `endless-${source.lessonId}-${step.exercise.id}`,
+      type: "exercise",
+      title: null,
+      review_lesson_id: source.lessonId,
+      exercise: { ...step.exercise },
+    });
+  }
+  return out;
 }
 
 /** The exercise id a pooled step records under (falls back to the step id). */
 function exerciseIdOf(step: ContentLessonStep): string {
-    return step.exercise?.id ?? step.id;
+  return step.exercise?.id ?? step.id;
 }
 
 /**
@@ -97,37 +94,37 @@ function exerciseIdOf(step: ContentLessonStep): string {
  * @returns The opening queue + repetition pool (see {@link EndlessPlan}).
  */
 export function buildEndlessPlan(input: BuildEndlessPlanInput): EndlessPlan {
-    const pool = input.sources.flatMap(poolFromLesson);
-    const byExerciseId = new Map<string, ContentLessonStep>();
-    for (const step of pool) {
-        const key = exerciseIdOf(step);
-        if (!byExerciseId.has(key)) byExerciseId.set(key, step);
+  const pool = input.sources.flatMap(poolFromLesson);
+  const byExerciseId = new Map<string, ContentLessonStep>();
+  for (const step of pool) {
+    const key = exerciseIdOf(step);
+    if (!byExerciseId.has(key)) byExerciseId.set(key, step);
+  }
+
+  // Tier 1: due/error exercises, in the queue's priority order.
+  const dueSteps: ContentLessonStep[] = [];
+  const dueIds = new Set<string>();
+  for (const exId of input.dueExerciseIds) {
+    const step = byExerciseId.get(exId);
+    if (step && !dueIds.has(exId)) {
+      dueIds.add(exId);
+      dueSteps.push(step);
     }
+  }
 
-    // Tier 1: due/error exercises, in the queue's priority order.
-    const dueSteps: ContentLessonStep[] = [];
-    const dueIds = new Set<string>();
-    for (const exId of input.dueExerciseIds) {
-        const step = byExerciseId.get(exId);
-        if (step && !dueIds.has(exId)) {
-            dueIds.add(exId);
-            dueSteps.push(step);
-        }
-    }
+  // Tier 2: new exercises (no prior attempt), in lesson order.
+  const newSteps = pool.filter((step) => {
+    const exId = exerciseIdOf(step);
+    return !input.seenExerciseIds.has(exId) && !dueIds.has(exId);
+  });
 
-    // Tier 2: new exercises (no prior attempt), in lesson order.
-    const newSteps = pool.filter((step) => {
-        const exId = exerciseIdOf(step);
-        return !input.seenExerciseIds.has(exId) && !dueIds.has(exId);
-    });
-
-    const queue = [...dueSteps, ...newSteps];
-    return {
-        queue,
-        pool,
-        dueCount: dueSteps.length,
-        newCount: newSteps.length,
-    };
+  const queue = [...dueSteps, ...newSteps];
+  return {
+    queue,
+    pool,
+    dueCount: dueSteps.length,
+    newCount: newSteps.length,
+  };
 }
 
 /**
@@ -146,18 +143,18 @@ export function buildEndlessPlan(input: BuildEndlessPlanInput): EndlessPlan {
  *     that is ``undefined`` and the default applies per call.
  */
 export function endlessStepAt(
-    plan: EndlessPlan,
-    index: number,
-    lastStepId: string | null,
-    rng: () => number = Math.random,
+  plan: EndlessPlan,
+  index: number,
+  lastStepId: string | null,
+  rng: () => number = Math.random,
 ): ContentLessonStep | null {
-    if (index < plan.queue.length) return plan.queue[index];
-    const repeatPool = plan.pool.length > 0 ? plan.pool : plan.queue;
-    if (repeatPool.length === 0) return null;
-    if (repeatPool.length === 1) return repeatPool[0];
-    let pick = Math.floor(rng() * repeatPool.length);
-    if (repeatPool[pick].id === lastStepId) {
-        pick = (pick + 1) % repeatPool.length;
-    }
-    return repeatPool[pick];
+  if (index < plan.queue.length) return plan.queue[index];
+  const repeatPool = plan.pool.length > 0 ? plan.pool : plan.queue;
+  if (repeatPool.length === 0) return null;
+  if (repeatPool.length === 1) return repeatPool[0];
+  let pick = Math.floor(rng() * repeatPool.length);
+  if (repeatPool[pick].id === lastStepId) {
+    pick = (pick + 1) % repeatPool.length;
+  }
+  return repeatPool[pick];
 }

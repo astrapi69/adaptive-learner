@@ -2,7 +2,7 @@
 
 > **Παράγεται** από τον κανονικό καθρέφτη σχήματος του `learn-content-engine` (`schema/lesson.schema.json`, καθρέφτης byte του καρφιτσωμένου release του engine) μέσω `make sync-schema` (EXP-039). Το δομικό στρώμα Pydantic της εφαρμογής αναγεννάται από αυτόν τον καθρέφτη· μόνο οι σημασιολογικοί validators γράφονται στο χέρι. Μην το επεξεργάζεσαι με το χέρι· μια αλλαγή μορφής ξεκινά στο engine, μετά ανεβαίνει το pin και ο generator τρέχει ξανά.
 
-Έκδοση σχήματος: **1.20** (JSON Schema 2020-12). Το μηχανικά αναγνώσιμο σχήμα βρίσκεται στο `schema/lesson.schema.json`· αναφέρσου σε αυτό από ένα `.json` μαθήματος μέσω `"$schema"` για αυτόματη συμπλήρωση IDE + επικύρωση.
+Έκδοση σχήματος: **1.25** (JSON Schema 2020-12). Το μηχανικά αναγνώσιμο σχήμα βρίσκεται στο `schema/lesson.schema.json`. Για αυτόματη συμπλήρωση και επικύρωση κατά την πληκτρολόγηση, σύνδεσέ το στον editor σου (στο VS Code μέσω `json.schemas`). Μην προσθέτεις κλειδί `"$schema"` σε ένα `.json` μαθήματος: το σχήμα δεν δέχεται κανένα κλειδί που δεν ορίζει (`additionalProperties: false`), οπότε ο validator και η εισαγωγή μαθημάτων της εφαρμογής απορρίπτουν ένα τέτοιο αρχείο.
 
 Οι περιγραφές πεδίων παρακάτω προέρχονται αυτούσιες από τους ορισμούς των μοντέλων (στα αγγλικά).
 
@@ -22,6 +22,7 @@ One lesson in a content set (Phase 43 / 2B-lesson).
 | `domain` | `string | null` | no | - |
 | `estimated_minutes` | `number` | no | min=1, max=240 |
 | `id` | `SlugId` | yes | - |
+| `length_justification` | `string | null` | no | - |
 | `purpose` | `"practice" | "bridge" | "quiz"` | no | - |
 | `requires_extensions` | `string[]` | no | - |
 | `resources` | `LessonResource[] | null` | no | - |
@@ -89,7 +90,7 @@ One exercise step. Type-tagged via ``type``.
 | `blanks` | `ClozeBlank[] | null` | no | - |
 | `card_ids` | `string[]` | no | maxItems=50 |
 | `case_sensitive` | `boolean` | no | - |
-| `cloze_mode` | `"type" | "select" | "multiselect" | null` | no | - |
+| `cloze_mode` | `"type" | "select" | "multiselect" | "tiles" | null` | no | - |
 | `direction` | `"source_to_target" | "target_to_source" | "both" | "random"` | no | - |
 | `distractors` | `string[]` | no | maxItems=20 |
 | `examples` | `InlineExample[] | null` | no | - |

@@ -280,7 +280,10 @@ ve [Eklenti endpoint'leri](plugin-endpoints.md).
 | `POST` | `/api/users` | Create User |
 | `GET` | `/api/users/{user_id}` | Get User |
 | `PATCH` | `/api/users/{user_id}` | Update User |
+| `GET` | `/api/users/{user_id}/due-reviews` | List Due Reviews |
 | `POST` | `/api/users/{user_id}/learning-data/delete` | Delete Learning Data |
+| `GET` | `/api/users/{user_id}/review-runs` | List Review Runs |
+| `POST` | `/api/users/{user_id}/review-runs/{run_id}/time` | Add Review Time |
 | `GET` | `/api/users/{user_id}/set-runs` | List Set Runs |
 | `POST` | `/api/users/{user_id}/set-runs` | Start Set Run |
 | `PUT` | `/api/users/{user_id}/speech-recordings` | Upsert Speech Recording |

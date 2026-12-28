@@ -2,7 +2,7 @@
 
 > **Généré** à partir du miroir canonique du schéma `learn-content-engine` (`schema/lesson.schema.json`, un miroir octet par octet de la version épinglée du moteur) via `make sync-schema` (EXP-039). La couche structurelle Pydantic de l'application est régénérée depuis ce miroir ; seuls les validateurs sémantiques sont écrits à la main. Ne pas modifier à la main ; un changement de format commence dans le moteur, puis l'épinglage est relevé et le générateur est relancé.
 
-Version du schéma : **1.20** (JSON Schema 2020-12). Le schéma lisible par machine se trouve dans `schema/lesson.schema.json` ; référencez-le depuis un `.json` de leçon via `"$schema"` pour l'autocomplétion et la validation dans l'IDE.
+Version du schéma : **1.25** (JSON Schema 2020-12). Le schéma lisible par machine se trouve dans `schema/lesson.schema.json`. Pour l'autocomplétion et la validation pendant la saisie, associez-le dans votre éditeur (dans VS Code via `json.schemas`). N'ajoutez pas de clé `"$schema"` dans un `.json` de leçon : le schéma n'accepte aucune clé qu'il ne définit pas (`additionalProperties: false`), donc le validateur et l'import de leçons de l'application refusent un tel fichier.
 
 Les descriptions de champs ci-dessous proviennent mot pour mot des définitions des modèles (en anglais).
 
@@ -22,6 +22,7 @@ One lesson in a content set (Phase 43 / 2B-lesson).
 | `domain` | `string | null` | no | - |
 | `estimated_minutes` | `number` | no | min=1, max=240 |
 | `id` | `SlugId` | yes | - |
+| `length_justification` | `string | null` | no | - |
 | `purpose` | `"practice" | "bridge" | "quiz"` | no | - |
 | `requires_extensions` | `string[]` | no | - |
 | `resources` | `LessonResource[] | null` | no | - |
@@ -89,7 +90,7 @@ One exercise step. Type-tagged via ``type``.
 | `blanks` | `ClozeBlank[] | null` | no | - |
 | `card_ids` | `string[]` | no | maxItems=50 |
 | `case_sensitive` | `boolean` | no | - |
-| `cloze_mode` | `"type" | "select" | "multiselect" | null` | no | - |
+| `cloze_mode` | `"type" | "select" | "multiselect" | "tiles" | null` | no | - |
 | `direction` | `"source_to_target" | "target_to_source" | "both" | "random"` | no | - |
 | `distractors` | `string[]` | no | maxItems=20 |
 | `examples` | `InlineExample[] | null` | no | - |

@@ -238,6 +238,15 @@ def test_stats_method_switch_reason_escapes_pipe_and_newline():
     assert "over newline" in out
 
 
+def test_stats_method_switch_reason_keeps_a_backslash_before_a_pipe_in_its_cell():
+    when = datetime(2026, 5, 20, 9, 0, 0)
+    out = render_stats(
+        _ctx(method_switches=[_switch("a", "b", "x\\|y", when)]),
+        Labels(),
+    )
+    assert "| x\\\\\\|y |" in out
+
+
 # --- CHEATSHEET.md ------------------------------------------------------
 
 

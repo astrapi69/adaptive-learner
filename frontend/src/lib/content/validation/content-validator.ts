@@ -180,15 +180,25 @@ function manifestFindingIssue(finding: EngineFinding): ValidationIssue {
         params: { code: param("tag") },
       };
     case "W-LANG-PAIR-SAME":
-      return { code: "same_source_target", params: { code: param("language") } };
+      return {
+        code: "same_source_target",
+        params: { code: param("language") },
+      };
     case "W-SET-TITLE-NATIVE":
       return { code: "missing_title_native" };
     case "W-LEVEL-UNKNOWN":
       return { code: "non_cefr_level", params: { level: param("level") } };
     default:
       return {
-        code: finding.severity === "error" ? "engine_set_rule" : "engine_set_warning",
-        params: { rule: finding.id, path: finding.path, message: finding.message },
+        code:
+          finding.severity === "error"
+            ? "engine_set_rule"
+            : "engine_set_warning",
+        params: {
+          rule: finding.id,
+          path: finding.path,
+          message: finding.message,
+        },
       };
   }
 }
@@ -294,8 +304,7 @@ function checkLevelComplexity(
     lesson.cards.reduce((n, c) => n + wordsOf(c.front), 0) /
     lesson.cards.length;
   const backAvg =
-    lesson.cards.reduce((n, c) => n + wordsOf(c.back), 0) /
-    lesson.cards.length;
+    lesson.cards.reduce((n, c) => n + wordsOf(c.back), 0) / lesson.cards.length;
   const avg = Math.max(frontAvg, backAvg);
   if (avg > cap)
     warnings.push({
@@ -362,7 +371,9 @@ function cardBackScriptIssues(
   warning: { params?: Record<string, unknown> },
   id: string,
 ): ValidationIssue[] {
-  const cardIds = Array.isArray(warning.params?.cardIds) ? warning.params.cardIds : [];
+  const cardIds = Array.isArray(warning.params?.cardIds)
+    ? warning.params.cardIds
+    : [];
   const source = base(String(warning.params?.sourceLanguage ?? ""));
   return cardIds.map((card) => ({
     code: "back_language_mismatch",
@@ -419,7 +430,12 @@ function checkEngineRules(
     }
     issues.push({
       code: "engine_rule",
-      params: { lesson: id, rule: error.id, path: error.path, message: error.message },
+      params: {
+        lesson: id,
+        rule: error.id,
+        path: error.path,
+        message: error.message,
+      },
     });
   }
   for (const warning of verdict.warnings) {
@@ -430,19 +446,25 @@ function checkEngineRules(
     if (ENGINE_WARNINGS_COVERED_BY_APP.has(warning.id)) continue;
     warnings.push({
       code: "engine_warning",
-      params: { lesson: id, rule: warning.id, path: warning.path, message: warning.message },
+      params: {
+        lesson: id,
+        rule: warning.id,
+        path: warning.path,
+        message: warning.message,
+      },
     });
   }
 }
 
 /** Engine quality rule id -> the app's ``content.validation.{code}`` key. */
-const QUALITY_CODE_BY_RULE: Readonly<Record<string, string>> = keyedByCurrentRuleId({
-  "E-QUALITY-EXERCISES": "lesson_too_few_exercises",
-  "E-QUALITY-TYPES": "lesson_too_few_types",
-  "E-QUALITY-THEORY": "lesson_no_theory",
-  "E-QUALITY-FREETEXT-ACCEPTS": "free_text_too_few_accepts",
-  "E-QUALITY-MATCHING-PAIRS": "matching_too_few_pairs",
-});
+const QUALITY_CODE_BY_RULE: Readonly<Record<string, string>> =
+  keyedByCurrentRuleId({
+    "E-QUALITY-EXERCISES": "lesson_too_few_exercises",
+    "E-QUALITY-TYPES": "lesson_too_few_types",
+    "E-QUALITY-THEORY": "lesson_no_theory",
+    "E-QUALITY-FREETEXT-ACCEPTS": "free_text_too_few_accepts",
+    "E-QUALITY-MATCHING-PAIRS": "matching_too_few_pairs",
+  });
 
 /**
  * #3345 - the quality minimums are the engine's ``validateLessonQuality``,
@@ -468,7 +490,12 @@ function checkQualityMinimums(
     if (!code) {
       issues.push({
         code: "engine_rule",
-        params: { lesson: id, rule: error.id, path: error.path, message: error.message },
+        params: {
+          lesson: id,
+          rule: error.id,
+          path: error.path,
+          message: error.message,
+        },
       });
       continue;
     }

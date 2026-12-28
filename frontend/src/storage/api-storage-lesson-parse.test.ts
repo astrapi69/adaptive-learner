@@ -34,12 +34,39 @@ function servedLesson(over: Record<string, unknown> = {}) {
     domain: null,
     estimated_minutes: 5,
     cards: [
-      { id: "card-ethos", front: "Ethos", back: "Glaubwürdigkeit", notes: null, image: null, tags: [] },
-      { id: "card-pathos", front: "Pathos", back: "Emotion", notes: null, image: null, tags: [] },
-      { id: "card-logos", front: "Logos", back: "Argument", notes: null, image: null, tags: [] },
+      {
+        id: "card-ethos",
+        front: "Ethos",
+        back: "Glaubwürdigkeit",
+        notes: null,
+        image: null,
+        tags: [],
+      },
+      {
+        id: "card-pathos",
+        front: "Pathos",
+        back: "Emotion",
+        notes: null,
+        image: null,
+        tags: [],
+      },
+      {
+        id: "card-logos",
+        front: "Logos",
+        back: "Argument",
+        notes: null,
+        image: null,
+        tags: [],
+      },
     ],
     steps: [
-      { id: "theory-1", type: "theory", title: null, body: "Drei Überzeugungsmittel.", exercise: null },
+      {
+        id: "theory-1",
+        type: "theory",
+        title: null,
+        body: "Drei Überzeugungsmittel.",
+        exercise: null,
+      },
       {
         id: "ex-match",
         type: "exercise",
@@ -90,7 +117,11 @@ describe("ApiStorage.contentLoader.getLesson parses like Dexie mode (#3393)", ()
   it("resolves a from_cards matching into the pairs its cards derive", async () => {
     getLesson.mockResolvedValue(servedLesson());
     listSets.mockResolvedValue(listing([setEntry()]));
-    const lesson = await apiStorage.contentLoader.getLesson(SOURCE, SET_ID, "01.json");
+    const lesson = await apiStorage.contentLoader.getLesson(
+      SOURCE,
+      SET_ID,
+      "01.json",
+    );
     const matching = lesson.steps[1].exercise;
     expect(matching?.pairs).toEqual([
       { left: "Ethos", right: "Glaubwürdigkeit" },
@@ -104,32 +135,62 @@ describe("ApiStorage.contentLoader.getLesson parses like Dexie mode (#3393)", ()
     listSets.mockResolvedValue(
       listing([
         setEntry({ id: "other", target_language: "fr", language: "fr" }),
-        setEntry({ target_language: "es", language: "es", source_language: "de", domain: "language" }),
+        setEntry({
+          target_language: "es",
+          language: "es",
+          source_language: "de",
+          domain: "language",
+        }),
       ]),
     );
-    const lesson = await apiStorage.contentLoader.getLesson(SOURCE, SET_ID, "01.json");
-    expect([lesson.target_language, lesson.source_language, lesson.domain]).toEqual([
-      "es",
-      "de",
-      "language",
-    ]);
+    const lesson = await apiStorage.contentLoader.getLesson(
+      SOURCE,
+      SET_ID,
+      "01.json",
+    );
+    expect([
+      lesson.target_language,
+      lesson.source_language,
+      lesson.domain,
+    ]).toEqual(["es", "de", "language"]);
   });
 
   it("falls back to the lesson's own pair when its set is not listed", async () => {
     getLesson.mockResolvedValue(
-      servedLesson({ target_language: "en", source_language: "de", domain: "psychology" }),
+      servedLesson({
+        target_language: "en",
+        source_language: "de",
+        domain: "psychology",
+      }),
     );
     listSets.mockResolvedValue(listing([setEntry({ id: "other" })]));
-    const lesson = await apiStorage.contentLoader.getLesson(SOURCE, SET_ID, "01.json");
-    expect([lesson.target_language, lesson.steps[1].exercise?.pairs?.length]).toEqual(["en", 3]);
+    const lesson = await apiStorage.contentLoader.getLesson(
+      SOURCE,
+      SET_ID,
+      "01.json",
+    );
+    expect([
+      lesson.target_language,
+      lesson.steps[1].exercise?.pairs?.length,
+    ]).toEqual(["en", 3]);
   });
 
   it("keeps a lesson's own language pair over the set's", async () => {
     getLesson.mockResolvedValue(
-      servedLesson({ target_language: "en", source_language: "de", domain: "psychology" }),
+      servedLesson({
+        target_language: "en",
+        source_language: "de",
+        domain: "psychology",
+      }),
     );
-    listSets.mockResolvedValue(listing([setEntry({ target_language: "es", language: "es" })]));
-    const lesson = await apiStorage.contentLoader.getLesson(SOURCE, SET_ID, "01.json");
+    listSets.mockResolvedValue(
+      listing([setEntry({ target_language: "es", language: "es" })]),
+    );
+    const lesson = await apiStorage.contentLoader.getLesson(
+      SOURCE,
+      SET_ID,
+      "01.json",
+    );
     expect(lesson.target_language).toBe("en");
   });
 
@@ -154,19 +215,36 @@ describe("the set context costs no extra request per lesson (#3393)", () => {
 
   it("reuses the listing the set browser already loaded", async () => {
     getLesson.mockResolvedValue(servedLesson());
-    listSets.mockResolvedValue(listing([setEntry({ target_language: "es", language: "es" })]));
+    listSets.mockResolvedValue(
+      listing([setEntry({ target_language: "es", language: "es" })]),
+    );
     await apiStorage.contentLoader.listSets();
-    const lesson = await apiStorage.contentLoader.getLesson(SOURCE, SET_ID, "01.json");
+    const lesson = await apiStorage.contentLoader.getLesson(
+      SOURCE,
+      SET_ID,
+      "01.json",
+    );
     expect(listSets).toHaveBeenCalledTimes(1);
     expect(lesson.target_language).toBe("es");
   });
 
   it("still serves a parsed lesson when the listing fails (offline)", async () => {
     getLesson.mockResolvedValue(
-      servedLesson({ target_language: "de", source_language: "de", domain: "psychology" }),
+      servedLesson({
+        target_language: "de",
+        source_language: "de",
+        domain: "psychology",
+      }),
     );
     listSets.mockRejectedValue(new Error("network down"));
-    const lesson = await apiStorage.contentLoader.getLesson(SOURCE, SET_ID, "01.json");
-    expect([lesson.target_language, lesson.steps[1].exercise?.pairs?.length]).toEqual(["de", 3]);
+    const lesson = await apiStorage.contentLoader.getLesson(
+      SOURCE,
+      SET_ID,
+      "01.json",
+    );
+    expect([
+      lesson.target_language,
+      lesson.steps[1].exercise?.pairs?.length,
+    ]).toEqual(["de", 3]);
   });
 });

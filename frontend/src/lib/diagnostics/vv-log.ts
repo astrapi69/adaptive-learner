@@ -109,7 +109,7 @@ export function vvLogAsText(): string {
   const ua = typeof navigator === "undefined" ? "?" : navigator.userAgent;
   const head = `[vvdiag-log] entries=${entries.length} ua=${ua}`;
   const lines = entries.map((entry) => {
-    const {kind, ts, ...rest} = entry;
+    const { kind, ts, ...rest } = entry;
     const fields = Object.entries(rest)
       .map(([k, v]) => `${k}=${v}`)
       .join(" ");

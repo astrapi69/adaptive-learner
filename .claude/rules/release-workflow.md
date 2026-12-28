@@ -134,11 +134,12 @@ The publisher workflows carry no `release:` trigger: the verified artifact must 
 
 1. The tag commit's own `main` CI is fully green (pending counts as not green, #2178).
 2. `gh workflow run publish-image.yml --ref vX.Y.Z -f dry_run=false -f version=X.Y.Z`: the green gate runs inside it, then the per-arch anonymous pull, the arm64 start, the size gates and the version agreement.
+   A red page walk after the tag: first show from the run's log that the walker is wrong, not the image; an exemption weakens the check (RL-003). The fix lands on develop by PR, in the freeze only as a release blocker on the owner's grant (AG-078). Then re-run on the same tag (RL-084): the command above plus `-f verify_ref=<the fix commit's full 40-character SHA>`, with `--ref develop` when the tag predates #4165 or the fix is in `publish-image.yml`. The image stays the tag's and is only re-verified; the verify job uses the whole tree of `verify_ref` (walker, exemptions, `.image-size-baseline.json`), and the gate wants that commit green. The release evidence names the run, the commit and `git diff vX.Y.Z..<SHA> -- e2e/ scripts/ .image-size-baseline.json` (`docs/development/release-automation.md`).
 3. Launcher binaries: the artifacts of the GREEN `main`-push builds of the tag commit (never rebuild: bit drift), attached with their `.sha256` files via `gh release upload`.
 4. COMPLETENESS CHECKPOINT: the draft's assets equal 3 binaries + 3 `.sha256` + `image-digest.txt`. Per-arch image archives are not in the set (#2938): no workflow builds them; when one does, they come back here and the install docs flip to "available" in the same PR. Anything missing: do not publish.
 5. Only then `gh release edit vX.Y.Z --draft=false`.
 
-The docs site deploys from the `main` push (`deploy-gh-pages.yml`); verify the run and https://astrapi69.github.io/adaptive-learner/.
+The site deploys from the `main` push (`deploy-gh-pages.yml`): the Dexie app at the root, the help under `/docs/`, both from one run. Verify that run is on `main` with the tag commit as its head SHA (a later dispatch from another ref overwrites the site), then that the site serves it: `curl -s https://astrapi69.github.io/adaptive-learner/ | grep softwareVersion` prints a line with `"softwareVersion": "X.Y.Z"` (the JSON-LD of `frontend/index.html`, filled at build from `frontend/package.json`, which `make sync-versions` sets, Step 4), and `/docs/` answers 200. Pages caches for up to 10 minutes: an older version right after the deploy is retried once after that; a second miss is a finding.
 
 ## Hotfix: the one path by hand
 
@@ -179,7 +180,7 @@ Missing items block the release. A tick for work a workflow did carries its RUN 
 - [ ] Back-merge PR merged (not squashed), release branch deleted
 - [ ] `publish-image.yml` green, RUN ID: it proves the anonymous pull, the arm64 start, the per-arch size gates and the version agreement
 - [ ] Completeness checkpoint passed; release published
-- [ ] Docs site deployed and verified
+- [ ] Site deployed and verified: the deploy RUN ID (on `main`, head SHA the tag commit), the root's `softwareVersion` line showing X.Y.Z, `/docs/` 200
 - [ ] Journal entry, docs checklist worked off, `make status` run and `make status-check` matching GitHub, `waits: external` entries read
 - [ ] `CLAUDE.md` updated (if needed)
 

@@ -51,7 +51,10 @@ export default function SourceLanguagesControl() {
 
   return (
     <SettingsSection
-      title={t("settings.source_languages.title", "Additional source languages")}
+      title={t(
+        "settings.source_languages.title",
+        "Additional source languages",
+      )}
       testid="settings-section-source-languages"
     >
       <FormHint>
@@ -65,13 +68,21 @@ export default function SourceLanguagesControl() {
           const isPrimary = code === primary;
           const checked = isPrimary || selected.includes(code);
           return (
-            <label key={code} className="flex items-center justify-between gap-2">
+            <label
+              key={code}
+              className="flex items-center justify-between gap-2"
+            >
               <span className="text-[0.95rem] font-medium">
                 {languageDisplayName(code, lang)}
                 {isPrimary && (
                   <FormHint as="span">
                     {" "}
-                    ({t("settings.source_languages.app_language", "app language")})
+                    (
+                    {t(
+                      "settings.source_languages.app_language",
+                      "app language",
+                    )}
+                    )
                   </FormHint>
                 )}
               </span>

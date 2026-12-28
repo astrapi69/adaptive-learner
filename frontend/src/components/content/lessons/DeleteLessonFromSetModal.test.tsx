@@ -29,14 +29,24 @@ function target(): LessonDeleteTarget {
 describe("DeleteLessonFromSetModal", () => {
   it("renders nothing when target is null", () => {
     render(
-      <DeleteLessonFromSetModal target={null} deleting={false} onCancel={vi.fn()} onConfirm={vi.fn()} />,
+      <DeleteLessonFromSetModal
+        target={null}
+        deleting={false}
+        onCancel={vi.fn()}
+        onConfirm={vi.fn()}
+      />,
     );
     expect(screen.queryByTestId("delete-lesson-from-set-modal")).toBeNull();
   });
 
   it("names the lesson + honest copy + a focused confirm button (a11y)", () => {
     render(
-      <DeleteLessonFromSetModal target={target()} deleting={false} onCancel={vi.fn()} onConfirm={vi.fn()} />,
+      <DeleteLessonFromSetModal
+        target={target()}
+        deleting={false}
+        onCancel={vi.fn()}
+        onConfirm={vi.fn()}
+      />,
     );
     const dialog = screen.getByTestId("delete-lesson-from-set-modal");
     expect(dialog).toHaveTextContent("Chapter 2");
@@ -63,15 +73,20 @@ describe("DeleteLessonFromSetModal", () => {
         onConfirm={vi.fn()}
       />,
     );
-    expect(screen.getByTestId("delete-lesson-progress-option").parentElement).toHaveTextContent(
-      "3 review cards",
-    );
+    expect(
+      screen.getByTestId("delete-lesson-progress-option").parentElement,
+    ).toHaveTextContent("3 review cards");
   });
 
   it("passes the opt-in choice to onConfirm", () => {
     const onConfirm = vi.fn();
     render(
-      <DeleteLessonFromSetModal target={target()} deleting={false} onCancel={vi.fn()} onConfirm={onConfirm} />,
+      <DeleteLessonFromSetModal
+        target={target()}
+        deleting={false}
+        onCancel={vi.fn()}
+        onConfirm={onConfirm}
+      />,
     );
     fireEvent.click(screen.getByTestId("delete-lesson-progress-option"));
     fireEvent.click(screen.getByTestId("delete-lesson-from-set-confirm"));

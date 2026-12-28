@@ -16,19 +16,19 @@
  * JSON string.
  */
 
-import type {JSONContent} from "@tiptap/core";
+import type { JSONContent } from "@tiptap/core";
 
 /** Minimal shape we accept as a TipTap document at the top
  *  level. We do not validate the full ProseMirror schema —
  *  TipTap's setContent does that and silently drops nodes
  *  it does not recognise. */
 function looksLikeTipTapDoc(value: unknown): value is JSONContent {
-    return (
-        typeof value === "object" &&
-        value !== null &&
-        "type" in value &&
-        (value as {type: unknown}).type === "doc"
-    );
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "type" in value &&
+    (value as { type: unknown }).type === "doc"
+  );
 }
 
 /**
@@ -40,19 +40,21 @@ function looksLikeTipTapDoc(value: unknown): value is JSONContent {
  * - any other string -> wrapped as a single paragraph node
  *   (legacy plain-text rows from before Phase 27)
  */
-export function parseEditorContent(stored: string | null | undefined): JSONContent | null {
-    if (stored == null) return null;
-    const trimmed = stored.trim();
-    if (trimmed.length === 0) return null;
-    if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
-        try {
-            const candidate = JSON.parse(trimmed);
-            if (looksLikeTipTapDoc(candidate)) return candidate;
-        } catch {
-            // Fall through to plain-text wrapping.
-        }
+export function parseEditorContent(
+  stored: string | null | undefined,
+): JSONContent | null {
+  if (stored == null) return null;
+  const trimmed = stored.trim();
+  if (trimmed.length === 0) return null;
+  if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+    try {
+      const candidate = JSON.parse(trimmed);
+      if (looksLikeTipTapDoc(candidate)) return candidate;
+    } catch {
+      // Fall through to plain-text wrapping.
     }
-    return wrapAsParagraphs(stored);
+  }
+  return wrapAsParagraphs(stored);
 }
 
 /**
@@ -67,30 +69,30 @@ export function parseEditorContent(stored: string | null | undefined): JSONConte
  * with no user input from persisting a placeholder node.
  */
 export function serializeEditorContent(doc: JSONContent | null): string | null {
-    if (doc == null) return null;
-    if (isEmptyDoc(doc)) return null;
-    return JSON.stringify(doc);
+  if (doc == null) return null;
+  if (isEmptyDoc(doc)) return null;
+  return JSON.stringify(doc);
 }
 
 /** Whether the doc is the editor's default empty state
  *  (one paragraph, no inline content). */
 export function isEmptyDoc(doc: JSONContent): boolean {
-    if (doc.type !== "doc") return false;
-    const content = doc.content ?? [];
-    if (content.length === 0) return true;
-    if (content.length === 1) {
-        const only = content[0];
-        if (only.type !== "paragraph") return false;
-        const inline = only.content ?? [];
-        if (inline.length === 0) return true;
-        return inline.every(
-            (node) =>
-                node.type === "text" &&
-                typeof node.text === "string" &&
-                node.text.trim().length === 0,
-        );
-    }
-    return false;
+  if (doc.type !== "doc") return false;
+  const content = doc.content ?? [];
+  if (content.length === 0) return true;
+  if (content.length === 1) {
+    const only = content[0];
+    if (only.type !== "paragraph") return false;
+    const inline = only.content ?? [];
+    if (inline.length === 0) return true;
+    return inline.every(
+      (node) =>
+        node.type === "text" &&
+        typeof node.text === "string" &&
+        node.text.trim().length === 0,
+    );
+  }
+  return false;
 }
 
 /** Wrap legacy plain text as a TipTap doc with one paragraph
@@ -98,19 +100,19 @@ export function isEmptyDoc(doc: JSONContent): boolean {
  *  paragraphs (no inline content) which TipTap renders as
  *  vertical spacing. */
 function wrapAsParagraphs(text: string): JSONContent {
-    const lines = text.split(/\r?\n/);
-    return {
-        type: "doc",
-        content: lines.map((line) => {
-            if (line.length === 0) {
-                return {type: "paragraph"};
-            }
-            return {
-                type: "paragraph",
-                content: [{type: "text", text: line}],
-            };
-        }),
-    };
+  const lines = text.split(/\r?\n/);
+  return {
+    type: "doc",
+    content: lines.map((line) => {
+      if (line.length === 0) {
+        return { type: "paragraph" };
+      }
+      return {
+        type: "paragraph",
+        content: [{ type: "text", text: line }],
+      };
+    }),
+  };
 }
 
 /**
@@ -120,14 +122,14 @@ function wrapAsParagraphs(text: string): JSONContent {
  * legacy rows.
  */
 export function isLegacyPlainText(stored: string | null | undefined): boolean {
-    if (stored == null) return false;
-    const trimmed = stored.trim();
-    if (trimmed.length === 0) return false;
-    if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) return true;
-    try {
-        const candidate = JSON.parse(trimmed);
-        return !looksLikeTipTapDoc(candidate);
-    } catch {
-        return true;
-    }
+  if (stored == null) return false;
+  const trimmed = stored.trim();
+  if (trimmed.length === 0) return false;
+  if (!trimmed.startsWith("{") && !trimmed.startsWith("[")) return true;
+  try {
+    const candidate = JSON.parse(trimmed);
+    return !looksLikeTipTapDoc(candidate);
+  } catch {
+    return true;
+  }
 }

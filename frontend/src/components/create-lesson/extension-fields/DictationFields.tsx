@@ -12,59 +12,59 @@
  */
 
 import StringListEditor from "../../../shared/forms/StringListEditor";
-import {DictationAudioField} from "../fields";
+import { DictationAudioField } from "../fields";
 
 type Translate = (key: string, fallback?: string) => string;
 
 interface DictationPayload {
-    audio: string;
-    accept: string[];
+  audio: string;
+  accept: string[];
 }
 
 export default function DictationFields({
-    id,
-    payload,
-    onChange,
-    t,
+  id,
+  payload,
+  onChange,
+  t,
 }: {
-    id: string;
-    payload: DictationPayload;
-    onChange: (payload: DictationPayload) => void;
-    t: Translate;
+  id: string;
+  payload: DictationPayload;
+  onChange: (payload: DictationPayload) => void;
+  t: Translate;
 }) {
-    const audio = payload?.audio ?? "";
-    const accept = payload?.accept ?? [];
+  const audio = payload?.audio ?? "";
+  const accept = payload?.accept ?? [];
 
-    return (
-        <div className="flex flex-col gap-3">
-            <DictationAudioField
-                id={id}
-                value={audio}
-                onChange={(next) => onChange({audio: next, accept})}
-                t={t}
-            />
+  return (
+    <div className="flex flex-col gap-3">
+      <DictationAudioField
+        id={id}
+        value={audio}
+        onChange={(next) => onChange({ audio: next, accept })}
+        t={t}
+      />
 
-            <StringListEditor
-                values={accept}
-                onChange={(next) => onChange({audio, accept: next})}
-                label={t(
-                    "create_lesson.extensions.edit.dict_accept_label",
-                    "Accepted transcriptions",
-                )}
-                addButtonLabel={t(
-                    "create_lesson.extensions.edit.dict_accept_add",
-                    "Add",
-                )}
-                removeItemLabel={t(
-                    "create_lesson.extensions.edit.dict_accept_remove",
-                    "Remove transcription",
-                )}
-                placeholder={t(
-                    "create_lesson.extensions.edit.dict_accept_placeholder",
-                    "What the learner should type",
-                )}
-                testIdPrefix={`exercise-ext-dict-accept-${id}`}
-            />
-        </div>
-    );
+      <StringListEditor
+        values={accept}
+        onChange={(next) => onChange({ audio, accept: next })}
+        label={t(
+          "create_lesson.extensions.edit.dict_accept_label",
+          "Accepted transcriptions",
+        )}
+        addButtonLabel={t(
+          "create_lesson.extensions.edit.dict_accept_add",
+          "Add",
+        )}
+        removeItemLabel={t(
+          "create_lesson.extensions.edit.dict_accept_remove",
+          "Remove transcription",
+        )}
+        placeholder={t(
+          "create_lesson.extensions.edit.dict_accept_placeholder",
+          "What the learner should type",
+        )}
+        testIdPrefix={`exercise-ext-dict-accept-${id}`}
+      />
+    </div>
+  );
 }

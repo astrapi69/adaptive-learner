@@ -182,7 +182,10 @@ export default function LessonResources({
   useEffect(() => {
     if (!hasContent) return;
     if (window.location.hash === "#lesson-resources") {
-      sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      sectionRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
     }
   }, [hasContent]);
 

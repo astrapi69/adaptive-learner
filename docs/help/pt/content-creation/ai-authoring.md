@@ -35,7 +35,7 @@ Regras:
 - Pelo menos um passo de teoria com um `body` em Markdown e pelo menos cinco exercícios de pelo menos dois tipos diferentes.
 - Cada entrada de `card_ids` nomeia um cartão que existe em `cards`.
 - `free_text` tem pelo menos duas respostas aceites, `matching` pelo menos três pares, `multiple_choice` pelo menos duas opções com exatamente uma correta.
-- Não acrescentes campos `stable_id`.
+- Não acrescentes campos `stable_id` nem uma chave `$schema`.
 - Escreve carateres reais (ä, é, ñ, ß), nunca substitutos ASCII.
 - Numa lição de línguas, a língua aprendida e a língua das explicações têm de ser diferentes.
 - Indica só factos de que tenhas a certeza. Em caso de dúvida, omite o elemento.
@@ -44,12 +44,22 @@ Regras:
 ## Verificar o resultado antes de o usar
 
 - Lê a lição tu mesmo. Uma IA pode inventar factos ou aceitar só uma de várias respostas corretas; o conteúdo é da tua responsabilidade.
-- Copia o [modelo de conteúdo](https://github.com/astrapi69/adaptive-learner-content-template), coloca o ficheiro num set e executa `make validate` (estrutura e esquema) e `make lint` (as regras do motor e os mínimos de qualidade). Ambos estão descritos no seu [guia de início](https://github.com/astrapi69/adaptive-learner-content-template/blob/main/docs/GETTING-STARTED.md). <!-- doc-ref-exempt: make targets of the content template repository, not of this repo -->
+- A aplicação verifica o formato quando importas a lição (ver abaixo). Antes de publicares lições como set, copia também o [modelo de conteúdo](https://github.com/astrapi69/adaptive-learner-content-template), coloca o ficheiro num set e executa `make validate` (estrutura e esquema) e `make lint` (as regras do motor e os mínimos de qualidade). Ambos estão descritos no seu [guia de início](https://github.com/astrapi69/adaptive-learner-content-template/blob/main/docs/GETTING-STARTED.md). <!-- doc-ref-exempt: make targets of the content template repository, not of this repo -->
 - Opcionalmente, pede a uma segunda IA que reveja a lição com o [prompt de revisão](https://github.com/astrapi69/adaptive-learner-content-template/blob/main/docs/ai-review-prompt-template.md) do modelo; verifica conteúdo e redação, não só a estrutura.
-- Para usar a lição na aplicação, coloca-a no teu próprio repositório de conteúdo, ver [Múltiplos repositórios de conteúdo](../features/content-repos.md).
+
+## Usar a lição na aplicação
+
+1. Copia o conteúdo do bloco de código da resposta da IA, sem os três acentos graves antes e depois, e guarda-o como um ficheiro cujo nome termine em `.json`, por exemplo `licao.json`.
+2. Na aplicação, abre **Importar** (`/import`) e clica em **Importar lição**. Escolhe o ficheiro.
+3. A aplicação verifica o ficheiro face ao formato de lição antes de guardar o que quer que seja. Se o ficheiro estiver certo, uma pré-visualização mostra o título, a língua e o número de exercícios; clica em **Importar**. A lição aparece na mesma página em **Minhas lições**, pronta a jogar e a editar no Criador de Lições.
+
+Se o ficheiro não corresponder ao formato, a aplicação mostra **Arquivo inválido** com uma descrição técnica do primeiro problema encontrado, por exemplo um campo em falta ou um exercício que nomeia um cartão que a lição não tem. Cola essa mensagem no chat e pede à IA que corrija o ficheiro. Quando importas o ficheiro corrigido, a aplicação vê que já existe uma lição com esse título e pergunta se queres **Substituir** ou **Importar como cópia**.
+
+Um ficheiro `.json` contém uma lição. Em **Minhas lições** podes juntar várias das tuas lições num set, ver [Minhas lições](../user-guide/my-lessons.md). Para ofereceres lições a outros como set para descarregar, coloca-as no teu próprio repositório de conteúdo, ver [Múltiplos repositórios de conteúdo](../features/content-repos.md).
 
 ## Páginas relacionadas
 
+- [Minhas lições](../user-guide/my-lessons.md) - importar, jogar, editar e juntar as tuas próprias lições
 - [Criar lições - visão geral](overview.md)
 - [Criar conteúdos de lições (programador)](../developer/authoring-content.md) - detalhes do esquema, assets, cartões de código/fórmula
 - [Múltiplos repositórios de conteúdo](../features/content-repos.md) - ligar repo próprio

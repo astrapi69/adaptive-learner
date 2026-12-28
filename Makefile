@@ -27,14 +27,14 @@ ADAPTIVE_LEARNER_DEV_SECRET_FILE ?= .adaptive-learner/dev-secret.env
        test-one test-watch tdd-help \
        stryker stryker-quick \
        verify-theme verify-theme-baseline-update \
-       check-types check-types-backend check-types-frontend check-file-sizes check-css-size css-identity-ref css-identity-check check-dead-classnames check-testid-refs audit-legacy-conflicts check-complexity check-complexity-gate check-complexity-gate-update \
+       check-types check-types-backend check-types-frontend check-file-sizes check-duplicate-packages check-css-size css-identity-ref css-identity-check check-dead-classnames check-testid-refs audit-legacy-conflicts check-complexity check-complexity-gate check-complexity-gate-update \
        check-directory-size check-directory-size-gate \
        check-folder-size check-folder-size-update \
        check-blockers install-hooks status status-check \
        sync-versions sync-versions-dry sync-versions-check \
        docs-install docs-build docs-serve sync-mkdocs-nav verify-mkdocs-nav verify-docs-external-hosts \
        ci ci-full pre-push rule-change-log rule-change-log-check verify-docs check-privacy-date verify-mermaid verify-docs-fix verify-docs-hygiene verify-docs-hygiene-raise verify-doc-refs verify-doc-refs-bank verify-gate-rule-links verify-lessons-inventory verify-check-inventory verify-normative-changes verify-rule-corpus-size verify-rule-corpus-size-raise verify-docker-context verify-image-size verify-image-size-raise check-mkdocs-orphans verify-docs-discipline docs-checklist \
-       sync-i18n sync-plugin-config sync-praise sync-missions \
+       sync-i18n sync-plugin-config sync-praise sync-srs sync-srs-check sync-missions \
        i18n-quality-check i18n-quality-check-dry i18n-csv-export \
        verify-i18n-scripts \
        sync-schema sync-schema-check sync-schema-mirror engine-parity-check \
@@ -506,6 +506,9 @@ install-hooks: ## Install scripts/git-hooks/* into .git/hooks and point git blam
 check-file-sizes: ## Cohesion watcher: warn >500, error >1000 lines (ratchet via .filesize-baseline)
 	bash scripts/check-file-sizes.sh
 
+check-duplicate-packages: ## No package in frontend/bun.lock installed twice beyond .duplicate-packages-baseline.json (#3776)
+	@python3 scripts/check_duplicate_packages.py
+
 check-css-size: ## CSS inflow-stop: global.css may only shrink (ratchet via .css-size-baseline, #1467)
 	bash scripts/check-css-size.sh
 
@@ -761,6 +764,12 @@ sync-help: ## Regenerate frontend/src/data/help/*.json from backend/config/help 
 sync-praise: ## Regenerate frontend/src/data/praise/*.json from backend/config/praise/*.yaml (EXP-008 / Phase 55A)
 	@python3 scripts/sync_praise_to_frontend.py
 
+sync-srs: ## Write frontend/src/data/srs/schedule.json from the one source backend/config/srs/schedule.yaml (#4176)
+	@python3 scripts/sync_srs_to_frontend.py
+
+sync-srs-check: ## Exit non-zero if the frontend SRS schedule copy drifts from backend/config/srs/schedule.yaml (#4176)
+	@python3 scripts/sync_srs_to_frontend.py --check
+
 sync-missions: ## Regenerate frontend/src/data/missions/templates.json from the missions plugin catalog (EXP-010 / Phase 56)
 	@python3 scripts/sync_missions_to_frontend.py
 
@@ -914,6 +923,7 @@ ci: ## Run every gate locally, in the CI order (#2083). BASE=<ref> for the diff-
 	@echo "== testid references"   && $(MAKE) --no-print-directory check-testid-refs
 	@echo "== docker context"      && $(MAKE) --no-print-directory verify-docker-context
 	@echo "== file sizes"          && $(MAKE) --no-print-directory check-file-sizes
+	@echo "== duplicate packages"  && $(MAKE) --no-print-directory check-duplicate-packages
 	@echo "== openapi snapshot"    && $(MAKE) --no-print-directory sync-openapi-check
 	@echo "== data model diagrams" && $(MAKE) --no-print-directory sync-data-model-check
 	@echo ""

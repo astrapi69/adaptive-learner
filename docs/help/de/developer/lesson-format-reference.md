@@ -2,7 +2,7 @@
 
 > **Generiert** aus dem kanonischen `learn-content-engine`-Schemaspiegel (`schema/lesson.schema.json`, ein Byte-Spiegel des gepinnten Engine-Release) via `make sync-schema` (EXP-039). Die strukturelle Pydantic-Schicht der App wird aus diesem Spiegel regeneriert; nur die semantischen Validatoren sind handgeschrieben. Nicht von Hand editieren; eine Formatänderung beginnt in der Engine, dann wird der Pin erhöht und der Generator läuft erneut.
 
-Schema-Version: **1.20** (JSON Schema 2020-12). Das maschinenlesbare Schema liegt unter `schema/lesson.schema.json`; referenziere es aus einer Lektions-`.json` via `"$schema"` für IDE-Autocomplete + Validierung.
+Schema-Version: **1.25** (JSON Schema 2020-12). Das maschinenlesbare Schema liegt unter `schema/lesson.schema.json`. Für Autovervollständigung und Prüfung beim Tippen bindest du es in deinem Editor ein (in VS Code über `json.schemas`). Schreibe keinen Schlüssel `"$schema"` in eine Lektions-`.json`: Das Schema erlaubt keinen Schlüssel, den es nicht definiert (`additionalProperties: false`), deshalb lehnen der Validator und der Lektionsimport der App eine solche Datei ab.
 
 Die Feldbeschreibungen stammen wörtlich aus den Modelldefinitionen (englisch).
 
@@ -22,6 +22,7 @@ One lesson in a content set (Phase 43 / 2B-lesson).
 | `domain` | `string | null` | no | - |
 | `estimated_minutes` | `number` | no | min=1, max=240 |
 | `id` | `SlugId` | yes | - |
+| `length_justification` | `string | null` | no | - |
 | `purpose` | `"practice" | "bridge" | "quiz"` | no | - |
 | `requires_extensions` | `string[]` | no | - |
 | `resources` | `LessonResource[] | null` | no | - |
@@ -89,7 +90,7 @@ One exercise step. Type-tagged via ``type``.
 | `blanks` | `ClozeBlank[] | null` | no | - |
 | `card_ids` | `string[]` | no | maxItems=50 |
 | `case_sensitive` | `boolean` | no | - |
-| `cloze_mode` | `"type" | "select" | "multiselect" | null` | no | - |
+| `cloze_mode` | `"type" | "select" | "multiselect" | "tiles" | null` | no | - |
 | `direction` | `"source_to_target" | "target_to_source" | "both" | "random"` | no | - |
 | `distractors` | `string[]` | no | maxItems=20 |
 | `examples` | `InlineExample[] | null` | no | - |

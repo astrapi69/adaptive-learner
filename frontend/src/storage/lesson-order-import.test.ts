@@ -47,11 +47,7 @@ function bookLesson(id: string): ContentLesson {
   return { id, title: id } as unknown as ContentLesson;
 }
 
-const SOURCE_ORDER_IDS = [
-  "kapitel-1",
-  "kapitel-2",
-  "epilog",
-];
+const SOURCE_ORDER_IDS = ["kapitel-1", "kapitel-2", "epilog"];
 /** The order store keys BY the cache filename, ``<lesson.id>.json``. */
 const SOURCE_ORDER_FILES = SOURCE_ORDER_IDS.map((id) => `${id}.json`);
 
@@ -73,7 +69,9 @@ beforeEach(() => {
 describe("Dexie mode: saveUserSet records the source order (#2173)", () => {
   it("prepopulates the order overlay with the import order", async () => {
     await dexieStorage.contentLoader.saveUserSet(input());
-    expect(getLessonOrder(USER_GENERATED_SOURCE, SET)).toEqual(SOURCE_ORDER_FILES);
+    expect(getLessonOrder(USER_GENERATED_SOURCE, SET)).toEqual(
+      SOURCE_ORDER_FILES,
+    );
   });
 
   it("does NOT overwrite an order the user already arranged (user wins)", async () => {
@@ -87,8 +85,7 @@ describe("Dexie mode: saveUserSet records the source order (#2173)", () => {
 describe("API mode: saveUserSet records the source order (#2173)", () => {
   beforeEach(() => {
     global.fetch = vi.fn(
-      async () =>
-        new Response(JSON.stringify({ id: SET }), { status: 200 }),
+      async () => new Response(JSON.stringify({ id: SET }), { status: 200 }),
     ) as unknown as typeof fetch;
   });
   afterEach(() => {
@@ -97,7 +94,9 @@ describe("API mode: saveUserSet records the source order (#2173)", () => {
 
   it("prepopulates the order overlay with the import order", async () => {
     await apiStorage.contentLoader.saveUserSet(input());
-    expect(getLessonOrder(USER_GENERATED_SOURCE, SET)).toEqual(SOURCE_ORDER_FILES);
+    expect(getLessonOrder(USER_GENERATED_SOURCE, SET)).toEqual(
+      SOURCE_ORDER_FILES,
+    );
   });
 
   it("does NOT overwrite an order the user already arranged (user wins)", async () => {

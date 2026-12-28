@@ -17,5 +17,9 @@ export function useLessonWakeLock(
   lesson: { steps: readonly unknown[] } | null | undefined,
 ): void {
   const keepScreenOn = useMemo(() => readKeepScreenOn(), []);
-  useScreenWakeLock(keepScreenOn && statusKind === null && currentStepIndex < (lesson?.steps.length ?? 0));
+  useScreenWakeLock(
+    keepScreenOn &&
+      statusKind === null &&
+      currentStepIndex < (lesson?.steps.length ?? 0),
+  );
 }

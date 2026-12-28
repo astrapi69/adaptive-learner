@@ -33,25 +33,36 @@ const {
   listRepoManifestSets,
   computeRepoDeletionPlan,
 } = vi.hoisted(() => ({
-    notifyError: vi.fn(),
-    notifySuccess: vi.fn(),
-    notifyWarning: vi.fn(),
-    computeRepoDeletionPlan: vi.fn(),
-    validateUserRepo: vi.fn(),
-    listRepoManifestSets: vi.fn(),
-  }));
+  notifyError: vi.fn(),
+  notifySuccess: vi.fn(),
+  notifyWarning: vi.fn(),
+  computeRepoDeletionPlan: vi.fn(),
+  validateUserRepo: vi.fn(),
+  listRepoManifestSets: vi.fn(),
+}));
 vi.mock("../../../utils/notify", () => ({
-  notify: { error: notifyError, success: notifySuccess, warning: notifyWarning },
+  notify: {
+    error: notifyError,
+    success: notifySuccess,
+    warning: notifyWarning,
+  },
 }));
 vi.mock("../../../hooks/content/set-actions/deletion-plans", async (orig) => ({
-  ...(await orig<typeof import("../../../hooks/content/set-actions/deletion-plans")>()),
+  ...(await orig<
+    typeof import("../../../hooks/content/set-actions/deletion-plans")
+  >()),
   computeRepoDeletionPlan,
 }));
-vi.mock("../../../lib/content/repos/content-repo-validate", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("../../../lib/content/repos/content-repo-validate")>()),
-  validateUserRepo,
-  listRepoManifestSets,
-}));
+vi.mock(
+  "../../../lib/content/repos/content-repo-validate",
+  async (importOriginal) => ({
+    ...(await importOriginal<
+      typeof import("../../../lib/content/repos/content-repo-validate")
+    >()),
+    validateUserRepo,
+    listRepoManifestSets,
+  }),
+);
 vi.mock("qrcode", () => ({
   default: { toDataURL: vi.fn(async () => "data:image/png;base64,QR") },
 }));
@@ -59,7 +70,9 @@ const { fetchRecommendedRepos } = vi.hoisted(() => ({
   fetchRecommendedRepos: vi.fn(),
 }));
 vi.mock("../../../lib/content/repos/recommended-repos", async (orig) => ({
-  ...(await orig<typeof import("../../../lib/content/repos/recommended-repos")>()),
+  ...(await orig<
+    typeof import("../../../lib/content/repos/recommended-repos")
+  >()),
   fetchRecommendedRepos,
 }));
 vi.mock("../../../lib/content/repos/repo-token", () => ({
@@ -290,7 +303,11 @@ describe("ContentRepoSettingsSection (multi-repo)", () => {
     });
     listSets.mockResolvedValue({
       sets: [
-        { source: "astrapi69/adaptive-learner-content", id: "fr-a1", lesson_count: 10 },
+        {
+          source: "astrapi69/adaptive-learner-content",
+          id: "fr-a1",
+          lesson_count: 10,
+        },
         { source: "jane/deck", id: "d1", lesson_count: 4 },
         { source: "jane/deck", id: "d2", lesson_count: 3 },
         { source: "other/repo", id: "x1", lesson_count: 2 },
@@ -298,7 +315,9 @@ describe("ContentRepoSettingsSection (multi-repo)", () => {
     });
     render(<ContentRepoSettingsSection />);
     fireEvent.click(await screen.findByTestId("content-repo-remove-jane-deck"));
-    fireEvent.click(await screen.findByTestId("content-repo-remove-dialog-confirm"));
+    fireEvent.click(
+      await screen.findByTestId("content-repo-remove-dialog-confirm"),
+    );
     await waitFor(() => expect(pluginUpdate).toHaveBeenCalled());
     expect(deleteSets).toHaveBeenCalledTimes(1);
     expect(deleteSets).toHaveBeenCalledWith([
@@ -324,7 +343,9 @@ describe("ContentRepoSettingsSection (multi-repo)", () => {
     });
     render(<ContentRepoSettingsSection />);
     fireEvent.click(await screen.findByTestId("content-repo-remove-jane-deck"));
-    fireEvent.click(await screen.findByTestId("content-repo-remove-dialog-confirm"));
+    fireEvent.click(
+      await screen.findByTestId("content-repo-remove-dialog-confirm"),
+    );
     await waitFor(() => expect(pluginUpdate).toHaveBeenCalled());
     expect(deleteSets).not.toHaveBeenCalled();
     expect(purgeSetFromLessonCache).not.toHaveBeenCalled();
@@ -338,7 +359,9 @@ describe("ContentRepoSettingsSection (multi-repo)", () => {
     deleteSets.mockRejectedValue(new Error("quota exceeded"));
     render(<ContentRepoSettingsSection />);
     fireEvent.click(await screen.findByTestId("content-repo-remove-jane-deck"));
-    fireEvent.click(await screen.findByTestId("content-repo-remove-dialog-confirm"));
+    fireEvent.click(
+      await screen.findByTestId("content-repo-remove-dialog-confirm"),
+    );
     await waitFor(() => expect(notifyError).toHaveBeenCalled());
     expect(notifyError.mock.calls[0][1]).toMatchObject({
       error: { message: "quota exceeded" },
@@ -361,8 +384,12 @@ describe("ContentRepoSettingsSection (multi-repo)", () => {
     deleteLearningData.mockRejectedValue(new Error("quota exceeded"));
     render(<ContentRepoSettingsSection />);
     fireEvent.click(await screen.findByTestId("content-repo-remove-jane-deck"));
-    fireEvent.click(await screen.findByTestId("content-repo-remove-delete-progress"));
-    fireEvent.click(await screen.findByTestId("content-repo-remove-dialog-confirm"));
+    fireEvent.click(
+      await screen.findByTestId("content-repo-remove-delete-progress"),
+    );
+    fireEvent.click(
+      await screen.findByTestId("content-repo-remove-dialog-confirm"),
+    );
     await waitFor(() => expect(notifyWarning).toHaveBeenCalled());
     expect(String(notifyWarning.mock.calls[0][0])).toContain("quota exceeded");
     expect(notifySuccess).not.toHaveBeenCalled();
@@ -381,23 +408,32 @@ describe("ContentRepoSettingsSection (multi-repo)", () => {
     pluginUpdate.mockRejectedValue(new Error("disk full"));
     render(<ContentRepoSettingsSection />);
     fireEvent.click(await screen.findByTestId("content-repo-remove-jane-deck"));
-    fireEvent.click(await screen.findByTestId("content-repo-remove-dialog-confirm"));
+    fireEvent.click(
+      await screen.findByTestId("content-repo-remove-dialog-confirm"),
+    );
     await waitFor(() => expect(notifyError).toHaveBeenCalled());
-    expect(notifyError.mock.calls[0][1]).toMatchObject({ error: { message: "disk full" } });
+    expect(notifyError.mock.calls[0][1]).toMatchObject({
+      error: { message: "disk full" },
+    });
   });
 
   it("tells the user when reordering repos fails (#3384)", async () => {
     pluginGet.mockResolvedValue({
       plugin: "content-loader",
       settings: {
-        user_repos: [REPO, { ...REPO, url: "https://github.com/jane/other", repo: "other" }],
+        user_repos: [
+          REPO,
+          { ...REPO, url: "https://github.com/jane/other", repo: "other" },
+        ],
       },
     });
     pluginUpdate.mockRejectedValue(new Error("quota"));
     render(<ContentRepoSettingsSection />);
     fireEvent.click(await screen.findByTestId("content-repo-down-jane-deck"));
     await waitFor(() => expect(notifyError).toHaveBeenCalled());
-    expect(notifyError.mock.calls[0][1]).toMatchObject({ error: { message: "quota" } });
+    expect(notifyError.mock.calls[0][1]).toMatchObject({
+      error: { message: "quota" },
+    });
   });
 
   it("hints to set a token when none is configured", async () => {
@@ -524,9 +560,13 @@ describe("ContentRepoSettingsSection (multi-repo)", () => {
       "content-repo-share-panel-jane-deck",
     );
     expect(panel).toBeInTheDocument();
-    const link = screen.getByTestId("content-repo-share-link") as HTMLInputElement;
+    const link = screen.getByTestId(
+      "content-repo-share-link",
+    ) as HTMLInputElement;
     expect(link.value).toContain("/add-repo?repo=jane/deck");
-    expect(await screen.findByTestId("content-repo-share-qr")).toBeInTheDocument();
+    expect(
+      await screen.findByTestId("content-repo-share-qr"),
+    ).toBeInTheDocument();
   });
 });
 
@@ -558,8 +598,12 @@ describe("per-repo sync + sync-all with error isolation (#1388)", () => {
     render(<ContentRepoSettingsSection />);
     const all = await screen.findByTestId("content-repo-sync-all");
     expect(all).toHaveTextContent("Sync all");
-    expect(screen.getByTestId("content-repo-sync-jane-deck")).toBeInTheDocument();
-    expect(screen.getByTestId("content-repo-sync-bob-deck2")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("content-repo-sync-jane-deck"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("content-repo-sync-bob-deck2"),
+    ).toBeInTheDocument();
   });
 
   it("a failing single sync shows feedback at ITS row and leaves the other repo untouched", async () => {
@@ -570,7 +614,9 @@ describe("per-repo sync + sync-all with error isolation (#1388)", () => {
     });
     render(<ContentRepoSettingsSection />);
     fireEvent.click(await screen.findByTestId("content-repo-sync-jane-deck"));
-    const rowError = await screen.findByTestId("content-repo-sync-error-jane-deck");
+    const rowError = await screen.findByTestId(
+      "content-repo-sync-error-jane-deck",
+    );
     expect(rowError).toBeInTheDocument();
     // The sibling row carries no error and was not synced.
     expect(

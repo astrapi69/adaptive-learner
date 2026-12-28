@@ -16,10 +16,12 @@ describe("SettingsSection", () => {
     expect(section.tagName).toBe("SECTION");
     expect(section).toHaveClass("settings-section");
     // #2961 - clears the Learning tab's sticky section bar on scrollIntoView.
-    expect(section).toHaveClass("scroll-mt-[var(--settings-anchor-offset,0px)]");
-    expect(screen.getByRole("heading", { level: 2, name: "Profile" })).toHaveClass(
-      "settings-section-title",
+    expect(section).toHaveClass(
+      "scroll-mt-[var(--settings-anchor-offset,0px)]",
     );
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Profile" }),
+    ).toHaveClass("settings-section-title");
     expect(screen.getByText("body")).toBeInTheDocument();
   });
 
@@ -50,8 +52,14 @@ describe("SettingsSection", () => {
     const section = screen.getByTestId("settings-danger-zone");
     expect(section).toHaveClass("settings-section", "mt-8");
     expect(section.style.borderColor).toBe("var(--danger)");
-    const heading = screen.getByRole("heading", { level: 2, name: "Danger Zone" });
-    expect(heading).toHaveClass("settings-section-title", "text-[var(--danger)]");
+    const heading = screen.getByRole("heading", {
+      level: 2,
+      name: "Danger Zone",
+    });
+    expect(heading).toHaveClass(
+      "settings-section-title",
+      "text-[var(--danger)]",
+    );
     expect(heading.style.color).toBe("var(--danger)");
   });
 
@@ -76,7 +84,11 @@ describe("SettingsSection", () => {
   // unchanged whatever the level.
   it("renders an h3 title when headingLevel is 3", () => {
     render(
-      <SettingsSection title="Hints" testid="settings-section-hints" headingLevel={3}>
+      <SettingsSection
+        title="Hints"
+        testid="settings-section-hints"
+        headingLevel={3}
+      >
         <p>body</p>
       </SettingsSection>,
     );
@@ -89,24 +101,44 @@ describe("SettingsSection", () => {
     render(
       <>
         <SettingsSection title="Outside" testid="settings-section-outside" />
-        <SettingsCluster id="lessons" testid="settings-cluster-lessons" title="In the lesson">
+        <SettingsCluster
+          id="lessons"
+          testid="settings-cluster-lessons"
+          title="In the lesson"
+        >
           <SettingsSection title="Inside" testid="settings-section-inside" />
-          <SettingsSection title="Forced" testid="settings-section-forced" headingLevel={2} />
+          <SettingsSection
+            title="Forced"
+            testid="settings-section-forced"
+            headingLevel={2}
+          />
         </SettingsCluster>
       </>,
     );
-    expect(screen.getByRole("heading", { level: 2, name: "Outside" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "In the lesson" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 3, name: "Inside" })).toHaveClass(
-      "settings-section-title",
-    );
-    expect(screen.getByRole("heading", { level: 2, name: "Forced" })).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { level: 3, name: "Outside" })).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Outside" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "In the lesson" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Inside" }),
+    ).toHaveClass("settings-section-title");
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Forced" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { level: 3, name: "Outside" }),
+    ).not.toBeInTheDocument();
   });
 
   it("respects the hidden prop", () => {
     render(
-      <SettingsSection title="Storage mode" testid="settings-storage-mode" hidden>
+      <SettingsSection
+        title="Storage mode"
+        testid="settings-storage-mode"
+        hidden
+      >
         <p>body</p>
       </SettingsSection>,
     );

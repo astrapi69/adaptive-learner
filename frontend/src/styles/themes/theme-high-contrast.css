@@ -55,7 +55,11 @@
   --exercise-selected: #ffff00;
   --matching-side-a-bg: color-mix(in srgb, var(--info) 16%, var(--bg-surface));
   --matching-side-a-fg: var(--fg-primary);
-  --matching-side-b-bg: color-mix(in srgb, var(--success) 16%, var(--bg-surface));
+  --matching-side-b-bg: color-mix(
+    in srgb,
+    var(--success) 16%,
+    var(--bg-surface)
+  );
   --matching-side-b-fg: var(--fg-primary);
 
   /* Achievement gold */

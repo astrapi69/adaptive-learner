@@ -4,7 +4,12 @@
 
 import { describe, expect, it } from "vitest";
 
-import { buildAddRepoLink, buildSetLink, buildSetShareLink, parseAddRepoQr } from "./share-link";
+import {
+  buildAddRepoLink,
+  buildSetLink,
+  buildSetShareLink,
+  parseAddRepoQr,
+} from "./share-link";
 import { OFFICIAL_SOURCE } from "../repos/source-identity";
 
 describe("buildAddRepoLink", () => {
@@ -14,19 +19,29 @@ describe("buildAddRepoLink", () => {
       "https://astrapi69.github.io",
       "/adaptive-learner/",
     );
-    expect(link).toBe("https://astrapi69.github.io/adaptive-learner/add-repo?repo=jane/deck&branch=dev");
+    expect(link).toBe(
+      "https://astrapi69.github.io/adaptive-learner/add-repo?repo=jane/deck&branch=dev",
+    );
   });
 
   it.each([
     ["main", "main"],
     ["an empty branch", ""],
   ])("leaves out the branch when it is %s", (_label, branch) => {
-    const link = buildAddRepoLink({ url: "jane/deck", branch }, "https://x.dev", "/app");
+    const link = buildAddRepoLink(
+      { url: "jane/deck", branch },
+      "https://x.dev",
+      "/app",
+    );
     expect(link).toBe("https://x.dev/app/add-repo?repo=jane/deck");
   });
 
   it("carries no token (only repo + branch params)", () => {
-    const link = buildAddRepoLink({ url: "jane/deck", branch: "dev" }, "https://x.dev", "/");
+    const link = buildAddRepoLink(
+      { url: "jane/deck", branch: "dev" },
+      "https://x.dev",
+      "/",
+    );
     const qs = new URL(link).searchParams;
     expect([...qs.keys()].sort()).toEqual(["branch", "repo"]);
   });
@@ -54,7 +69,13 @@ describe("buildAddRepoLink", () => {
 
 describe("buildSetLink (#3819)", () => {
   it("builds the short set link", () => {
-    expect(buildSetLink("ki-einsteiger-from-de", "https://astrapi69.github.io", "/adaptive-learner/")).toBe(
+    expect(
+      buildSetLink(
+        "ki-einsteiger-from-de",
+        "https://astrapi69.github.io",
+        "/adaptive-learner/",
+      ),
+    ).toBe(
       "https://astrapi69.github.io/adaptive-learner/content/set/ki-einsteiger-from-de",
     );
   });
@@ -69,7 +90,11 @@ describe("buildSetLink (#3819)", () => {
 describe("buildSetShareLink (#1572, #3819)", () => {
   it("gives a short link when the recipient can resolve the set", () => {
     const link = buildSetShareLink(
-      { source: "astrapi69/alc-ai", branch: "main", id: "ki-einsteiger-from-de" },
+      {
+        source: "astrapi69/alc-ai",
+        branch: "main",
+        id: "ki-einsteiger-from-de",
+      },
       { short: true },
       "https://x.dev",
       "/app/",
@@ -78,7 +103,10 @@ describe("buildSetShareLink (#1572, #3819)", () => {
   });
 
   it("maps an official or bundled set onto the official repo in an add-repo link", () => {
-    for (const source of [OFFICIAL_SOURCE, "bundled:adaptive-learner-content"]) {
+    for (const source of [
+      OFFICIAL_SOURCE,
+      "bundled:adaptive-learner-content",
+    ]) {
       const link = buildSetShareLink(
         { source, branch: "main", id: "psychologie-a1" },
         { short: false },
@@ -125,9 +153,16 @@ describe("parseAddRepoQr (#1317)", () => {
 
   it.each([
     ["the repo param", "https://x.dev/app/add-repo?repo=jane/deck&set=fr-a1"],
-    ["the url param of links shared before #3819", "https://x.dev/app/add-repo?url=jane%2Fdeck&branch=main&set=fr-a1"],
+    [
+      "the url param of links shared before #3819",
+      "https://x.dev/app/add-repo?url=jane%2Fdeck&branch=main&set=fr-a1",
+    ],
   ])("reads %s", (_label, link) => {
-    expect(parseAddRepoQr(link)).toEqual({ url: "jane/deck", branch: "main", set: "fr-a1" });
+    expect(parseAddRepoQr(link)).toEqual({
+      url: "jane/deck",
+      branch: "main",
+      set: "fr-a1",
+    });
   });
 
   it("defaults the branch to main when the deep link omits it", () => {

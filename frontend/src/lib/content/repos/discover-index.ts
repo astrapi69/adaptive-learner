@@ -106,7 +106,10 @@ export type LanguageNameResolver = (code: string) => string;
  *  the UI-language names of the source + target language when a resolver is
  *  given (EXP-048 #2329) — so an English-UI learner typing "Spanish" finds a
  *  German-authored "Spanisch A1" set whose visible name is in German. */
-function setHaystack(set: SearchableSet, languageNames?: LanguageNameResolver): string {
+function setHaystack(
+  set: SearchableSet,
+  languageNames?: LanguageNameResolver,
+): string {
   const parts = [set.name, set.description, ...set.tags];
   if (languageNames) {
     if (set.source_language) parts.push(languageNames(set.source_language));
@@ -159,7 +162,9 @@ function tokenMatches(haystackToken: string, queryToken: string): boolean {
 function fuzzyMatches(haystack: string, normalizedQuery: string): boolean {
   const haystackTokens = haystack.split(/\s+/).filter(Boolean);
   const queryTokens = normalizedQuery.split(/\s+/).filter(Boolean);
-  return queryTokens.every((qt) => haystackTokens.some((ht) => tokenMatches(ht, qt)));
+  return queryTokens.every((qt) =>
+    haystackTokens.some((ht) => tokenMatches(ht, qt)),
+  );
 }
 
 /** True when the set matches the normalized free-text query (empty = match).
@@ -194,12 +199,21 @@ function passesEntry(set: SearchableSet, entry: string): boolean {
 }
 
 /** True when the set passes every active (non-empty) facet of ``filters``. */
-export function passesFilters(set: SearchableSet, filters: DiscoverFilters): boolean {
+export function passesFilters(
+  set: SearchableSet,
+  filters: DiscoverFilters,
+): boolean {
   if (!passesEntry(set, filters.entry)) return false;
-  if (filters.sourceLanguage && set.source_language !== filters.sourceLanguage) {
+  if (
+    filters.sourceLanguage &&
+    set.source_language !== filters.sourceLanguage
+  ) {
     return false;
   }
-  if (filters.targetLanguage && set.target_language !== filters.targetLanguage) {
+  if (
+    filters.targetLanguage &&
+    set.target_language !== filters.targetLanguage
+  ) {
     return false;
   }
   if (filters.level && set.level !== filters.level) return false;
@@ -220,8 +234,10 @@ function relevanceScore(set: SearchableSet, normalizedQuery: string): number {
   if (!normalizedQuery) return set.trust_level;
   let score = 0;
   if (normalizeSearchText(set.name).includes(normalizedQuery)) score += 4;
-  if (set.tags.some((t) => normalizeSearchText(t).includes(normalizedQuery))) score += 2;
-  if (normalizeSearchText(set.description).includes(normalizedQuery)) score += 1;
+  if (set.tags.some((t) => normalizeSearchText(t).includes(normalizedQuery)))
+    score += 2;
+  if (normalizeSearchText(set.description).includes(normalizedQuery))
+    score += 1;
   return score;
 }
 
@@ -283,7 +299,8 @@ export function queryDiscoverSets(
  *  Drives the visible source-language facet (#1343). */
 export function availableSourceLanguages(sets: SearchableSet[]): string[] {
   const codes = new Set<string>();
-  for (const set of sets) if (set.source_language) codes.add(set.source_language);
+  for (const set of sets)
+    if (set.source_language) codes.add(set.source_language);
   return [...codes].sort();
 }
 
@@ -303,7 +320,8 @@ export function sourceLanguageCounts(
  *  Drives the target-language facet (EXP-048 #2322). */
 export function availableTargetLanguages(sets: SearchableSet[]): string[] {
   const codes = new Set<string>();
-  for (const set of sets) if (set.target_language) codes.add(set.target_language);
+  for (const set of sets)
+    if (set.target_language) codes.add(set.target_language);
   return [...codes].sort();
 }
 
@@ -351,7 +369,11 @@ export function availableSources(sets: SearchableSet[]): DiscoverSource[] {
     if (!set.repo_url) continue;
     const existing = byUrl.get(set.repo_url);
     if (existing) existing.count += 1;
-    else byUrl.set(set.repo_url, { name: set.repo_name || set.repo_url, count: 1 });
+    else
+      byUrl.set(set.repo_url, {
+        name: set.repo_name || set.repo_url,
+        count: 1,
+      });
   }
   return [...byUrl.entries()]
     .map(([url, v]) => ({ url, name: v.name, count: v.count }))
@@ -373,7 +395,9 @@ export interface DiscoverLanguagePair {
  *  entry that sets BOTH language axes at once, so a learner can jump straight to
  *  "German → Spanish" instead of picking the two facets separately. Same-language
  *  pairs (knowledge sets) are excluded: they are not a language-learning pair. */
-export function availableLanguagePairs(sets: SearchableSet[]): DiscoverLanguagePair[] {
+export function availableLanguagePairs(
+  sets: SearchableSet[],
+): DiscoverLanguagePair[] {
   const byKey = new Map<string, DiscoverLanguagePair>();
   for (const set of sets) {
     const source = set.source_language;

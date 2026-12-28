@@ -59,7 +59,10 @@ vi.mock("../../../hooks/learning/useLessonSessionErrors", () => ({
 vi.mock("../../exercises", async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   CorrectionBlock: ({ initiallyExpanded }: { initiallyExpanded?: boolean }) => (
-    <div data-testid="lesson-correction-block" data-initially-expanded={String(Boolean(initiallyExpanded))} />
+    <div
+      data-testid="lesson-correction-block"
+      data-initially-expanded={String(Boolean(initiallyExpanded))}
+    />
   ),
 }));
 
@@ -168,14 +171,22 @@ function renderSummary() {
 
 describe("compact summary: fix mistakes (#3575)", () => {
   it("offers to fix the open mistakes without changing Settings", () => {
-    sessionErrorsMock.mockReturnValue([row("ex-s1", false), row("ex-s2", false)]);
+    sessionErrorsMock.mockReturnValue([
+      row("ex-s1", false),
+      row("ex-s2", false),
+    ]);
     renderSummary();
     expect(screen.queryByTestId("lesson-correction-block")).toBeNull();
-    expect(screen.getByTestId("lesson-summary-fix-mistakes")).toHaveTextContent("Fix mistakes (2)");
+    expect(screen.getByTestId("lesson-summary-fix-mistakes")).toHaveTextContent(
+      "Fix mistakes (2)",
+    );
   });
 
   it("opens the correction round expanded on click and hides the button", () => {
-    sessionErrorsMock.mockReturnValue([row("ex-s1", false), row("ex-s2", false)]);
+    sessionErrorsMock.mockReturnValue([
+      row("ex-s1", false),
+      row("ex-s2", false),
+    ]);
     renderSummary();
     fireEvent.click(screen.getByTestId("lesson-summary-fix-mistakes"));
     expect(screen.getByTestId("lesson-correction-block")).toHaveAttribute(
@@ -186,17 +197,26 @@ describe("compact summary: fix mistakes (#3575)", () => {
   });
 
   it("counts only the still-open mistakes and says how many are corrected", () => {
-    sessionErrorsMock.mockReturnValue([row("ex-s1", true), row("ex-s2", false)]);
+    sessionErrorsMock.mockReturnValue([
+      row("ex-s1", true),
+      row("ex-s2", false),
+    ]);
     renderSummary();
-    expect(screen.getByTestId("lesson-summary-fix-mistakes")).toHaveTextContent("Fix mistakes (1)");
-    expect(screen.getByTestId("lesson-summary-corrected-count")).toHaveTextContent("1 of 2 corrected");
+    expect(screen.getByTestId("lesson-summary-fix-mistakes")).toHaveTextContent(
+      "Fix mistakes (1)",
+    );
+    expect(
+      screen.getByTestId("lesson-summary-corrected-count"),
+    ).toHaveTextContent("1 of 2 corrected");
   });
 
   it("shows no button once every mistake is corrected, only the count", () => {
     sessionErrorsMock.mockReturnValue([row("ex-s1", true), row("ex-s2", true)]);
     renderSummary();
     expect(screen.queryByTestId("lesson-summary-fix-mistakes")).toBeNull();
-    expect(screen.getByTestId("lesson-summary-corrected-count")).toHaveTextContent("2 of 2 corrected");
+    expect(
+      screen.getByTestId("lesson-summary-corrected-count"),
+    ).toHaveTextContent("2 of 2 corrected");
   });
 
   it("shows neither when the run had no mistakes", () => {
@@ -205,15 +225,17 @@ describe("compact summary: fix mistakes (#3575)", () => {
       <MemoryRouter>
         <LessonSummary
           lesson={LESSON}
-          progress={{
-            ...makeProgress(),
-            step_results: {
-              s1: { correct: 1, total: 1, attempts: 1 },
-              s2: { correct: 1, total: 1, attempts: 1 },
-              s3: { correct: 1, total: 1, attempts: 1 },
-            },
-            score_correct: 3,
-          } as unknown as LessonProgress}
+          progress={
+            {
+              ...makeProgress(),
+              step_results: {
+                s1: { correct: 1, total: 1, attempts: 1 },
+                s2: { correct: 1, total: 1, attempts: 1 },
+                s3: { correct: 1, total: 1, attempts: 1 },
+              },
+              score_correct: 3,
+            } as unknown as LessonProgress
+          }
           lessonMode="practice"
           nextLessonFilename={null}
           userId="u1"

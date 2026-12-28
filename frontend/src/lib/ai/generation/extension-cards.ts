@@ -61,7 +61,9 @@ export const TEXT_EXTENSION_TYPES = [
 
 export type TextExtensionType = (typeof TEXT_EXTENSION_TYPES)[number];
 
-const TEXT_EXTENSION_TYPE_SET: ReadonlySet<string> = new Set(TEXT_EXTENSION_TYPES);
+const TEXT_EXTENSION_TYPE_SET: ReadonlySet<string> = new Set(
+  TEXT_EXTENSION_TYPES,
+);
 
 /** True when ``type`` is one of the four generatable text extensions. */
 export function isTextExtensionType(type: string): type is TextExtensionType {
@@ -92,10 +94,17 @@ export function isExtensionCard(card: { type: string }): card is ExtensionCard {
 /** Build one reading-comprehension / graded-quiz sub-question from raw JSON.
  *  ``withPoints`` adds the graded-quiz ``points`` (+ optional partial credit);
  *  the correctness flag reads ``correct`` OR the lenient ``is_correct`` alias. */
-function buildSubQuestion(raw: unknown, withPoints: boolean): RcQuestion | GqQuestion {
-  const bag = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+function buildSubQuestion(
+  raw: unknown,
+  withPoints: boolean,
+): RcQuestion | GqQuestion {
+  const bag = (raw && typeof raw === "object" ? raw : {}) as Record<
+    string,
+    unknown
+  >;
   const prompt = cleanString(bag.prompt) ?? "";
-  const type = cleanString(bag.type) === "free_text" ? "free_text" : "multiple_choice";
+  const type =
+    cleanString(bag.type) === "free_text" ? "free_text" : "multiple_choice";
   const base: RcQuestion =
     type === "multiple_choice"
       ? {
@@ -103,23 +112,27 @@ function buildSubQuestion(raw: unknown, withPoints: boolean): RcQuestion | GqQue
           type,
           options: (Array.isArray(bag.options) ? bag.options : [])
             .map((entry) => {
-              const opt = (entry && typeof entry === "object" ? entry : {}) as Record<
-                string,
-                unknown
-              >;
+              const opt = (
+                entry && typeof entry === "object" ? entry : {}
+              ) as Record<string, unknown>;
               const text = cleanString(opt.text);
               const correct =
-                opt.correct !== undefined ? asBool(opt.correct) : asBool(opt.is_correct);
+                opt.correct !== undefined
+                  ? asBool(opt.correct)
+                  : asBool(opt.is_correct);
               return text ? { text, correct } : null;
             })
-            .filter((opt): opt is { text: string; correct: boolean } => opt !== null),
+            .filter(
+              (opt): opt is { text: string; correct: boolean } => opt !== null,
+            ),
         }
       : { prompt, type, accept: cleanStringArray(bag.accept) };
   if (!withPoints) return base;
   const rawPoints = bag.points;
   const points = typeof rawPoints === "number" && rawPoints > 0 ? rawPoints : 1;
   const gq: GqQuestion = { ...base, points };
-  if (type === "multiple_choice" && asBool(bag.partial_credit)) gq.partial_credit = true;
+  if (type === "multiple_choice" && asBool(bag.partial_credit))
+    gq.partial_credit = true;
   return gq;
 }
 
@@ -158,13 +171,17 @@ const EXT_PAYLOAD_BUILDERS: Record<
           string,
           unknown
         >;
-        return { name: cleanString(bag.name) ?? "", items: cleanStringArray(bag.items) };
+        return {
+          name: cleanString(bag.name) ?? "",
+          items: cleanStringArray(bag.items),
+        };
       })
       .filter((bucket) => bucket.name.length > 0 || bucket.items.length > 0),
   }),
   [ERROR_CORRECTION_EXT_TYPE]: (raw) => ({
     tokens: cleanStringArray(raw.tokens),
-    error_index: typeof raw.error_index === "number" ? Math.trunc(raw.error_index) : 0,
+    error_index:
+      typeof raw.error_index === "number" ? Math.trunc(raw.error_index) : 0,
     accept: cleanStringArray(raw.accept),
   }),
 };

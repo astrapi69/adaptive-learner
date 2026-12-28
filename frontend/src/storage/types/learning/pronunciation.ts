@@ -36,12 +36,17 @@ export interface IPronunciationNamespace {
 }
 
 export interface IAnkiNamespace {
-  list(userId: string, filters?: AnkiCardListFilters): Promise<AnkiCardSuggestion[]>;
+  list(
+    userId: string,
+    filters?: AnkiCardListFilters,
+  ): Promise<AnkiCardSuggestion[]>;
   create(userId: string, body: AnkiCardCreateBody): Promise<AnkiCardSuggestion>;
   update(cardId: string, body: AnkiCardUpdateBody): Promise<AnkiCardSuggestion>;
   remove(cardId: string): Promise<void>;
   extractFromSession(sessionId: string): Promise<AnkiCardSuggestion[]>;
-  extractFromConversation(conversationId: string): Promise<AnkiCardSuggestion[]>;
+  extractFromConversation(
+    conversationId: string,
+  ): Promise<AnkiCardSuggestion[]>;
   markExported(cardIds: string[]): Promise<{ updated: number }>;
 }
 

@@ -1,10 +1,10 @@
 # Adaptive Learner
 
-[![Version](https://img.shields.io/badge/version-v2.19.0-blue)](https://github.com/astrapi69/adaptive-learner/releases/latest)
+[![Version](https://img.shields.io/badge/version-v2.20.0-blue)](https://github.com/astrapi69/adaptive-learner/releases/latest)
 [![CI (develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml?query=branch%3Adevelop)
 [![Nachtschicht](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml/badge.svg)](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml)
 [![Image](https://img.shields.io/github/v/release/astrapi69/adaptive-learner?label=image)](https://github.com/astrapi69/adaptive-learner/pkgs/container/adaptive-learner)
-[![Tests](https://img.shields.io/badge/tests-13433%20grün-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-17169%20grün-brightgreen)](#tests)
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-yellow.svg)](LICENSE)
 [![Doku](https://img.shields.io/badge/doku-online-blue)](https://astrapi69.github.io/adaptive-learner/docs/)
 
@@ -35,6 +35,8 @@ Englisch unter `/docs/en/`):
   — Architektur, Plugins, Mitwirken
 - [API-Referenz](https://astrapi69.github.io/adaptive-learner/docs/api/overview/)
   — alle Endpunkte und Modelle
+- [Projektziele](docs/reference/GOALS.md): der Zweck, die Grenzen,
+  die nicht verhandelt werden, und die Mittel (Englisch)
 - [Konfiguration](docs/configuration.md) — Drei-Schichten-Config-
   Kette (env > `secrets.yaml` > DB)
 - [App-Ablauf](docs/reference/APP-FLOW.md): jeder Bildschirm, wie man
@@ -254,14 +256,14 @@ Tests. Wie viel die Suite tatsächlich fängt, prüft das Mutationstesten
 dessen Berichte sind CI-Artefakte je Shard, keine einzelne Rate -
 darum trägt die Mutationsrate kein Abzeichen (#2257).
 
-Verifiziert am 2026-09-17 (v2.15.0):
+Verifiziert am 2026-12-18 (v2.19.0):
 
 | Suite | Anzahl |
 |---|---|
-| Backend (pytest) | 1858 |
-| Plugins (14 × pytest) | 1137 |
-| Frontend (Vitest) | 10438 |
-| **Gesamt** | **13433** |
+| Backend (pytest) | 2981 |
+| Plugins (14 × pytest) | 1161 |
+| Frontend (Vitest) | 13027 |
+| **Gesamt** | **17169** |
 
 Plus die Playwright-Smoke-Specs unter `e2e/smoke/`, die unter
 anderem abdecken: Landing,
@@ -294,7 +296,7 @@ Aktive Entwicklung. Wo das Projekt gerade steht, woran gearbeitet wird, was
 worauf wartet und der Plan, steht in [`STATUS.md`](STATUS.md); jedes offene
 Issue steht in [`BOARD.md`](BOARD.md).
 
-Das aktuelle Release ist **v2.19.0**. Ein Backup kann das Gerät jetzt **auf
+Das aktuelle Release ist **v2.20.0**. Ein Backup kann das Gerät jetzt **auf
 seinen Stand zurücksetzen**: „Zusammenführen" bleibt die Wahl, wenn du nichts
 tust, und löscht nichts; „Auf die Sicherung zurücksetzen" bringt deinen
 Fortschritt, deine eigenen Lektionen und deine heruntergeladenen Sets auf den

@@ -64,8 +64,12 @@ function userSetAsParsedSet(input: SaveUserSetInput): ParsedSet {
     title: input.title,
     ...(input.title_native ? { title_native: input.title_native } : {}),
     language: input.language,
-    ...(input.target_language ? { target_language: input.target_language } : {}),
-    ...(input.source_language ? { source_language: input.source_language } : {}),
+    ...(input.target_language
+      ? { target_language: input.target_language }
+      : {}),
+    ...(input.source_language
+      ? { source_language: input.source_language }
+      : {}),
     level: input.level,
     version: USER_SET_VERSION,
     lesson_count: input.lessons.length,

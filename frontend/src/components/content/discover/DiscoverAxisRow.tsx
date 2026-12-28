@@ -20,7 +20,9 @@
  */
 
 import { useI18n } from "../../../hooks/ui/useI18n";
-import FilterMenuButton, { type FilterMenuOption } from "../../../shared/forms/FilterMenuButton";
+import FilterMenuButton, {
+  type FilterMenuOption,
+} from "../../../shared/forms/FilterMenuButton";
 
 interface DiscoverAxisRowProps {
   entryOptions: FilterMenuOption[];

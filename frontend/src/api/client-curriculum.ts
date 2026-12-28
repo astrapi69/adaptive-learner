@@ -16,7 +16,7 @@ import type {
   SubjectCreateBody,
   SubjectUpdateBody,
   TagCreateBody,
-  TagUpdateBody
+  TagUpdateBody,
 } from "./request-types";
 
 export const curriculumApi = {
@@ -68,12 +68,17 @@ export const curriculumApi = {
 
   topics: {
     get: (topicId: string) =>
-      apiCall<import("../types/domain").LearningTopic>(`/topics/${encodeURIComponent(topicId)}`),
+      apiCall<import("../types/domain").LearningTopic>(
+        `/topics/${encodeURIComponent(topicId)}`,
+      ),
     update: (topicId: string, body: TopicUpdateBody) =>
-      apiCall<import("../types/domain").LearningTopic>(`/topics/${encodeURIComponent(topicId)}`, {
-        method: "PATCH",
-        body,
-      }),
+      apiCall<import("../types/domain").LearningTopic>(
+        `/topics/${encodeURIComponent(topicId)}`,
+        {
+          method: "PATCH",
+          body,
+        },
+      ),
     remove: (topicId: string) =>
       apiCall<void>(`/topics/${encodeURIComponent(topicId)}`, {
         method: "DELETE",
@@ -82,12 +87,17 @@ export const curriculumApi = {
 
   lessons: {
     get: (lessonId: string) =>
-      apiCall<import("../types/domain").Lesson>(`/lessons/${encodeURIComponent(lessonId)}`),
+      apiCall<import("../types/domain").Lesson>(
+        `/lessons/${encodeURIComponent(lessonId)}`,
+      ),
     update: (lessonId: string, body: LessonUpdateBody) =>
-      apiCall<import("../types/domain").Lesson>(`/lessons/${encodeURIComponent(lessonId)}`, {
-        method: "PATCH",
-        body,
-      }),
+      apiCall<import("../types/domain").Lesson>(
+        `/lessons/${encodeURIComponent(lessonId)}`,
+        {
+          method: "PATCH",
+          body,
+        },
+      ),
     remove: (lessonId: string) =>
       apiCall<void>(`/lessons/${encodeURIComponent(lessonId)}`, {
         method: "DELETE",
@@ -99,17 +109,22 @@ export const curriculumApi = {
   subjects: {
     list: () => apiCall<import("../types/domain").Subject[]>("/subjects"),
     get: (subjectId: string) =>
-      apiCall<import("../types/domain").Subject>(`/subjects/${encodeURIComponent(subjectId)}`),
+      apiCall<import("../types/domain").Subject>(
+        `/subjects/${encodeURIComponent(subjectId)}`,
+      ),
     create: (body: SubjectCreateBody) =>
       apiCall<import("../types/domain").Subject>("/subjects", {
         method: "POST",
         body,
       }),
     update: (subjectId: string, body: SubjectUpdateBody) =>
-      apiCall<import("../types/domain").Subject>(`/subjects/${encodeURIComponent(subjectId)}`, {
-        method: "PATCH",
-        body,
-      }),
+      apiCall<import("../types/domain").Subject>(
+        `/subjects/${encodeURIComponent(subjectId)}`,
+        {
+          method: "PATCH",
+          body,
+        },
+      ),
     remove: (subjectId: string) =>
       apiCall<void>(`/subjects/${encodeURIComponent(subjectId)}`, {
         method: "DELETE",
@@ -118,17 +133,25 @@ export const curriculumApi = {
 
   tags: {
     list: (userId: string) =>
-      apiCall<import("../types/domain").Tag[]>(`/users/${encodeURIComponent(userId)}/tags`),
+      apiCall<import("../types/domain").Tag[]>(
+        `/users/${encodeURIComponent(userId)}/tags`,
+      ),
     create: (userId: string, body: TagCreateBody) =>
-      apiCall<import("../types/domain").Tag>(`/users/${encodeURIComponent(userId)}/tags`, {
-        method: "POST",
-        body,
-      }),
+      apiCall<import("../types/domain").Tag>(
+        `/users/${encodeURIComponent(userId)}/tags`,
+        {
+          method: "POST",
+          body,
+        },
+      ),
     update: (tagId: string, body: TagUpdateBody) =>
-      apiCall<import("../types/domain").Tag>(`/tags/${encodeURIComponent(tagId)}`, {
-        method: "PATCH",
-        body,
-      }),
+      apiCall<import("../types/domain").Tag>(
+        `/tags/${encodeURIComponent(tagId)}`,
+        {
+          method: "PATCH",
+          body,
+        },
+      ),
     remove: (tagId: string) =>
       apiCall<void>(`/tags/${encodeURIComponent(tagId)}`, {
         method: "DELETE",
@@ -147,19 +170,26 @@ export const curriculumApi = {
       ),
     unassignSubject: (projectId: string, subjectId: string) =>
       apiCall<void>(
-        `/projects/${encodeURIComponent(projectId)}/subjects/` + encodeURIComponent(subjectId),
+        `/projects/${encodeURIComponent(projectId)}/subjects/` +
+          encodeURIComponent(subjectId),
         { method: "DELETE" },
       ),
     listTags: (projectId: string) =>
-      apiCall<import("../types/domain").Tag[]>(`/projects/${encodeURIComponent(projectId)}/tags`),
+      apiCall<import("../types/domain").Tag[]>(
+        `/projects/${encodeURIComponent(projectId)}/tags`,
+      ),
     assignTag: (projectId: string, tagId: string) =>
-      apiCall<import("../types/domain").Tag>(`/projects/${encodeURIComponent(projectId)}/tags`, {
-        method: "POST",
-        body: { tag_id: tagId },
-      }),
+      apiCall<import("../types/domain").Tag>(
+        `/projects/${encodeURIComponent(projectId)}/tags`,
+        {
+          method: "POST",
+          body: { tag_id: tagId },
+        },
+      ),
     unassignTag: (projectId: string, tagId: string) =>
       apiCall<void>(
-        `/projects/${encodeURIComponent(projectId)}/tags/` + encodeURIComponent(tagId),
+        `/projects/${encodeURIComponent(projectId)}/tags/` +
+          encodeURIComponent(tagId),
         { method: "DELETE" },
       ),
   },

@@ -10,10 +10,7 @@ import type {
   UserCreateBody,
   UserUpdateBody,
 } from "../../../api/request-types";
-import type {
-  LearningProject,
-  User,
-} from "../../../types/domain";
+import type { LearningProject, User } from "../../../types/domain";
 
 export interface IUsersNamespace {
   create(body: UserCreateBody): Promise<User>;
@@ -21,7 +18,10 @@ export interface IUsersNamespace {
   update(userId: string, body: UserUpdateBody): Promise<User>;
   projects: {
     list(userId: string): Promise<LearningProject[]>;
-    create(userId: string, body: LearningProjectCreateBody): Promise<LearningProject>;
+    create(
+      userId: string,
+      body: LearningProjectCreateBody,
+    ): Promise<LearningProject>;
   };
   /**
    * Recover the most recent locally-known user identity, or null
@@ -55,5 +55,8 @@ export interface RecoveryHint {
 
 export interface IProjectsNamespace {
   get(projectId: string): Promise<LearningProject>;
-  update(projectId: string, body: LearningProjectUpdateBody): Promise<LearningProject>;
+  update(
+    projectId: string,
+    body: LearningProjectUpdateBody,
+  ): Promise<LearningProject>;
 }

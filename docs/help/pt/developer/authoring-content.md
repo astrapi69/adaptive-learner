@@ -277,7 +277,7 @@ justa por correspondência exata para isso. Análise completa: ver
 EXP-041
 (`docs/explorations/EXP-041-aufgabentyp-eignung-und-faire-bewertung.md`).
 
-## Catálogo de tipos de exercício (estado)
+## Catálogo de tipos de exercício (estado) {#exercise-type-catalog-status}
 
 Uma referência de cada tipo de exercício: o que existe, o que é
 exprimível sem um tipo novo, o que é candidato e o que é

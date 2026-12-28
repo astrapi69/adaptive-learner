@@ -23,6 +23,8 @@ import subprocess
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+import pytest
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = REPO_ROOT / "scripts" / "verify_workflow_health.py"
 
@@ -60,8 +62,27 @@ case "$endpoint" in
     wf_id=$(printf '%s' "$endpoint" | sed -E 's|.*/workflows/([0-9]+)/runs.*|\\1|')
     cat "$GH_STUB_DIR/success_${wf_id}.json" ;;
   *"/actions/workflows/"*)
+    # Applies `event` and `per_page` as the API does (#4240): runs of other
+    # events are left out, and a page holds at most per_page runs (default
+    # 30), newest first as the fixture lists them. GH_STUB_IGNORE_EVENT=1
+    # plays an API that does not apply the event filter.
     wf_id=$(printf '%s' "$endpoint" | sed -E 's|.*/workflows/([0-9]+)/runs.*|\\1|')
-    cat "$GH_STUB_DIR/runs_${wf_id}.json" ;;
+    python3 - "$GH_STUB_DIR/runs_${wf_id}.json" "$endpoint" <<'PY'
+import json
+import os
+import sys
+import urllib.parse
+
+path, endpoint = sys.argv[1], sys.argv[2]
+query = urllib.parse.parse_qs(endpoint.partition("?")[2])
+with open(path) as handle:
+    runs = json.load(handle)["workflow_runs"]
+if "event" in query and os.environ.get("GH_STUB_IGNORE_EVENT") != "1":
+    runs = [run for run in runs if run.get("event") == query["event"][0]]
+per_page = int(query.get("per_page", ["30"])[0])
+print(json.dumps({"workflow_runs": runs[:per_page]}))
+PY
+    ;;
   *) exit 1 ;;
 esac
 """
@@ -123,6 +144,7 @@ def _invoke(tmp_path: Path, workflows: list[dict], runs: dict[int, list[dict]],
             nodispatch_ids: list[int] | None = None,
             event_name: str | None = None,
             extra_args: list[str] | None = None,
+            ignore_event: bool = False,
             ) -> subprocess.CompletedProcess:
     stub_dir = tmp_path / "stub"
     stub_dir.mkdir(exist_ok=True)
@@ -168,6 +190,9 @@ def _invoke(tmp_path: Path, workflows: list[dict], runs: dict[int, list[dict]],
         env["GITHUB_EVENT_NAME"] = event_name
     if gh_fail:
         env["GH_STUB_FAIL"] = "1"
+    env.pop("GH_STUB_IGNORE_EVENT", None)
+    if ignore_event:
+        env["GH_STUB_IGNORE_EVENT"] = "1"
     return subprocess.run(
         ["python3", str(SCRIPT), *(extra_args or [])],
         capture_output=True,
@@ -241,6 +266,128 @@ def test_rollup_ignores_red_runs_older_than_the_window(tmp_path: Path) -> None:
         },
     )
     assert result.returncode == 0, result.stdout
+
+
+def _behind_pull_request_runs(counted: dict) -> list[dict]:
+    """Thirty pull_request runs newer than ``counted``, as on a gate that runs on every PR.
+
+    complexity-check on 2026-12-23: its newest 30 completed runs were all
+    pull_request runs, its scheduled run of that morning came after them (#4240).
+    """
+    return [_run("pull_request", "success", hours_ago=1) for _ in range(30)] + [counted]
+
+
+def _verdict_line(stdout: str, filename: str) -> str:
+    """The one verdict line the rollup printed for a workflow file.
+
+    Attribution blocks name the path too, so only verdict lines count.
+    """
+    lines = [
+        line
+        for line in stdout.splitlines()
+        if f".github/workflows/{filename}" in line and line.startswith(("  RED ", "  ok ", "  -- "))
+    ]
+    assert len(lines) == 1, stdout
+    return lines[0]
+
+
+def test_rollup_sees_a_red_scheduled_run_behind_thirty_pull_request_runs(
+    tmp_path: Path,
+) -> None:
+    """The reproduction of #4240: the red nightly is reported, the rollup fails."""
+    result = _invoke(
+        tmp_path,
+        [_workflow(1, "Complexity", "complexity.yml"), _workflow(2, "Nightly", "nightly.yml")],
+        {
+            1: _behind_pull_request_runs(_run("schedule", "failure", hours_ago=20)),
+            2: [_run("schedule", "success")],
+        },
+    )
+    assert result.returncode == 1, result.stdout
+    assert _verdict_line(result.stdout, "complexity.yml").startswith("  RED  failure")
+    assert "no schedule/push run in window" not in result.stdout
+
+
+@pytest.mark.parametrize("event", ["schedule", "push"], ids=["scheduled-run", "push-run"])
+def test_rollup_counts_a_green_run_of_each_counted_event_behind_pull_request_runs(
+    tmp_path: Path, event: str
+) -> None:
+    result = _invoke(
+        tmp_path,
+        [_workflow(1, "Gate", "gate.yml")],
+        {1: _behind_pull_request_runs(_run(event, "success", hours_ago=20))},
+    )
+    assert result.returncode == 0, result.stdout
+    line = _verdict_line(result.stdout, "gate.yml")
+    assert line.startswith("  ok   success")
+    assert f" {event} " in line
+
+
+@pytest.mark.parametrize(
+    ("schedule_conclusion", "push_conclusion", "expected_code", "expected_event"),
+    [
+        ("failure", "success", 1, "schedule"),
+        ("success", "failure", 0, "schedule"),
+    ],
+    ids=["newer-schedule-red", "newer-schedule-green-over-older-red-push"],
+)
+def test_rollup_judges_the_newer_of_the_schedule_and_push_runs(
+    tmp_path: Path,
+    schedule_conclusion: str,
+    push_conclusion: str,
+    expected_code: int,
+    expected_event: str,
+) -> None:
+    result = _invoke(
+        tmp_path,
+        [_workflow(1, "Both", "both.yml")],
+        {
+            1: [
+                _run("schedule", schedule_conclusion, hours_ago=2),
+                _run("push", push_conclusion, hours_ago=10),
+            ]
+        },
+    )
+    assert result.returncode == expected_code, result.stdout
+    assert f" {expected_event} " in _verdict_line(result.stdout, "both.yml")
+
+
+def test_rollup_still_reports_a_workflow_with_only_pull_request_runs_as_quiet(
+    tmp_path: Path,
+) -> None:
+    result = _invoke(
+        tmp_path,
+        [_workflow(1, "PR gate", "pr-gate.yml"), _workflow(2, "Nightly", "nightly.yml")],
+        {
+            1: [_run("pull_request", "failure", hours_ago=1) for _ in range(31)],
+            2: [_run("schedule", "success")],
+        },
+    )
+    assert result.returncode == 0, result.stdout
+    assert "no schedule/push run in window       .github/workflows/pr-gate.yml" in result.stdout
+
+
+def test_rollup_asks_the_api_for_each_counted_event(tmp_path: Path) -> None:
+    _invoke(
+        tmp_path,
+        [_workflow(1, "Nightly", "nightly.yml")],
+        {1: [_run("schedule", "success")]},
+    )
+    calls = _calls(tmp_path)
+    assert "workflows/1/runs?event=schedule&status=completed&per_page=1" in calls
+    assert "workflows/1/runs?event=push&status=completed&per_page=1" in calls
+
+
+def test_rollup_fails_closed_when_the_api_ignores_the_event_filter(tmp_path: Path) -> None:
+    result = _invoke(
+        tmp_path,
+        [_workflow(1, "PR gate", "pr-gate.yml")],
+        {1: [_run("pull_request", "success", hours_ago=1)]},
+        ignore_event=True,
+    )
+    assert result.returncode == 1, result.stdout
+    assert "fail closed" in result.stdout
+    assert "got a pull_request run" in result.stdout
 
 
 def test_rollup_fails_closed_when_the_api_errors(tmp_path: Path) -> None:

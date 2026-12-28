@@ -59,7 +59,9 @@ describe("parseValidationResponse", () => {
       {
         card_id: "c2",
         ok: false,
-        issues: [{ field: "front", problem: "Artikel falsch", suggestion: "el libro" }],
+        issues: [
+          { field: "front", problem: "Artikel falsch", suggestion: "el libro" },
+        ],
       },
     ]);
     const out = parseValidationResponse(raw);
@@ -124,7 +126,8 @@ describe("parseValidationResponse", () => {
   });
 
   it("drops rows without a usable card_id", () => {
-    const raw = '[{"ok":true,"issues":[]},{"card_id":"c2","ok":true,"issues":[]}]';
+    const raw =
+      '[{"ok":true,"issues":[]},{"card_id":"c2","ok":true,"issues":[]}]';
     const out = parseValidationResponse(raw);
     expect(out).toHaveLength(1);
     expect(out[0].card_id).toBe("c2");

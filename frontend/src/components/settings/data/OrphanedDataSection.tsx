@@ -123,7 +123,10 @@ export default function OrphanedDataSection() {
 
       <ConfirmDialog
         open={confirming}
-        title={t("settings.orphaned.confirm_title", "Delete disconnected progress")}
+        title={t(
+          "settings.orphaned.confirm_title",
+          "Delete disconnected progress",
+        )}
         message={t(
           "settings.orphaned.confirm_message",
           "{lessons} lessons and {cards} review cards will be permanently deleted. This cannot be undone.",
@@ -131,7 +134,10 @@ export default function OrphanedDataSection() {
           .replace("{lessons}", String(plan.lessonCount))
           .replace("{cards}", String(plan.cardCount))}
         variant="danger"
-        confirmLabel={t("settings.orphaned.delete", "Delete disconnected progress")}
+        confirmLabel={t(
+          "settings.orphaned.delete",
+          "Delete disconnected progress",
+        )}
         cancelLabel={t("content_repo.action.cancel", "Cancel")}
         confirmDisabled={busy}
         onConfirm={handleDelete}

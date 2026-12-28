@@ -42,9 +42,15 @@ describe("matchesStatusFilter", () => {
 
   it("narrows to the chosen status", () => {
     expect(matchesStatusFilter(set({ status: "active" }), "active")).toBe(true);
-    expect(matchesStatusFilter(set({ status: "deferred" }), "active")).toBe(false);
-    expect(matchesStatusFilter(set({ status: "completed" }), "completed")).toBe(true);
-    expect(matchesStatusFilter(set({ status: "active" }), "completed")).toBe(false);
+    expect(matchesStatusFilter(set({ status: "deferred" }), "active")).toBe(
+      false,
+    );
+    expect(matchesStatusFilter(set({ status: "completed" }), "completed")).toBe(
+      true,
+    );
+    expect(matchesStatusFilter(set({ status: "active" }), "completed")).toBe(
+      false,
+    );
   });
 
   it("treats a set with no status as 'active' (migration default)", () => {
@@ -62,13 +68,12 @@ describe("matchesStatusFilter", () => {
       set({ id: "c", status: "completed" }),
       set({ id: "d" }), // no status → active
     ];
-    expect(sets.filter((s) => matchesStatusFilter(s, "active")).map((s) => s.id)).toEqual([
-      "a",
-      "d",
-    ]);
-    expect(sets.filter((s) => matchesStatusFilter(s, "completed")).map((s) => s.id)).toEqual([
-      "c",
-    ]);
+    expect(
+      sets.filter((s) => matchesStatusFilter(s, "active")).map((s) => s.id),
+    ).toEqual(["a", "d"]);
+    expect(
+      sets.filter((s) => matchesStatusFilter(s, "completed")).map((s) => s.id),
+    ).toEqual(["c"]);
     expect(sets.filter((s) => matchesStatusFilter(s, "all"))).toHaveLength(4);
   });
 });

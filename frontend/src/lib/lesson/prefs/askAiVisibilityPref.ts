@@ -20,35 +20,35 @@ export const DEFAULT_ASK_AI_VISIBLE = true;
 /** Window event so hooks re-read live within the same tab (the
  *  native ``storage`` event only fires in OTHER tabs). */
 export const ASK_AI_VISIBILITY_CHANGE_EVENT =
-    "adaptive-learner:ask-ai-visibility-pref";
+  "adaptive-learner:ask-ai-visibility-pref";
 
 /** Read whether the "Ask AI" button is shown in lessons. Falls back to
  *  {@link DEFAULT_ASK_AI_VISIBLE} when unset or unreadable. */
 export function readAskAiVisible(): boolean {
-    try {
-        const raw = localStorage.getItem(KEY_VISIBLE);
-        if (raw === "true") return true;
-        if (raw === "false") return false;
-    } catch {
-        /* no-op */
-    }
-    return DEFAULT_ASK_AI_VISIBLE;
+  try {
+    const raw = localStorage.getItem(KEY_VISIBLE);
+    if (raw === "true") return true;
+    if (raw === "false") return false;
+  } catch {
+    /* no-op */
+  }
+  return DEFAULT_ASK_AI_VISIBLE;
 }
 
 /** Persist the "Ask AI" visibility preference and dispatch
  *  {@link ASK_AI_VISIBILITY_CHANGE_EVENT} so hooks re-read live in the
  *  same tab. Storage / dispatch failures are swallowed. */
 export function setAskAiVisible(visible: boolean): void {
-    try {
-        localStorage.setItem(KEY_VISIBLE, visible ? "true" : "false");
-    } catch {
-        /* no-op */
+  try {
+    localStorage.setItem(KEY_VISIBLE, visible ? "true" : "false");
+  } catch {
+    /* no-op */
+  }
+  try {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event(ASK_AI_VISIBILITY_CHANGE_EVENT));
     }
-    try {
-        if (typeof window !== "undefined") {
-            window.dispatchEvent(new Event(ASK_AI_VISIBILITY_CHANGE_EVENT));
-        }
-    } catch {
-        /* no-op */
-    }
+  } catch {
+    /* no-op */
+  }
 }

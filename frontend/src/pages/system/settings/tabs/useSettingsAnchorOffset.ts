@@ -38,7 +38,8 @@ function measureHeight(el: Element | null): number {
 
 function barIsSticky(): boolean {
   return (
-    typeof window.matchMedia === "function" && window.matchMedia(STICKY_MEDIA_QUERY).matches
+    typeof window.matchMedia === "function" &&
+    window.matchMedia(STICKY_MEDIA_QUERY).matches
   );
 }
 

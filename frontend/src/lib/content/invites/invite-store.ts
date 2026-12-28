@@ -217,5 +217,7 @@ export async function recordRedemption(
   );
   deduped.push({ ...redemption, code: normalizeInviteCode(redemption.code) });
   next[REDEMPTIONS_KEY] = deduped;
-  await storage.pluginSettings.update(CONTENT_LOADER_PLUGIN, { settings: next });
+  await storage.pluginSettings.update(CONTENT_LOADER_PLUGIN, {
+    settings: next,
+  });
 }

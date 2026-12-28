@@ -25,12 +25,11 @@ from typing import Any
 
 from fastapi import APIRouter, Depends, status
 from pydantic import BaseModel, Field
-from sqlalchemy.orm import Session
 
-from app.database import get_db
-from app.deps import get_sync_repo
-from app.exceptions import NotFoundError, ValidationError
+from app.deps import get_sync_repo, get_users_repo
+from app.exceptions import ValidationError
 from app.repositories.sync_repo import SyncRepository
+from app.repositories.users_repo import UsersRepository
 from app.schemas import UserOut
 from app.services import pairing as pairing_service
 from app.services import sync_service
@@ -196,19 +195,17 @@ def sync_resolve(
     response_model=PairGenerateResponse,
     status_code=status.HTTP_201_CREATED,
 )
-def pair_generate(payload: PairGenerateBody, db: Session = Depends(get_db)) -> PairGenerateResponse:
+def pair_generate(
+    payload: PairGenerateBody,
+    users: UsersRepository = Depends(get_users_repo),
+) -> PairGenerateResponse:
     """Mint a one-time pairing token for the desktop side.
 
     The desktop calls this when the user clicks "Pair device".
     Token + IP + port get rendered into a QR code (and shown as
     a paste-the-link string) for the phone to consume.
     """
-    from app.models import User as UserModel
-
-    user = db.get(UserModel, payload.user_id)
-    if user is None:
-        raise NotFoundError(f"User {payload.user_id!r} not found.")
-    token = pairing_service.generate_token(user.id, user.name)
+    token = pairing_service.pair_user(users, payload.user_id)
     return PairGenerateResponse(
         token=token.token,
         user_id=token.user_id,
@@ -218,23 +215,17 @@ def pair_generate(payload: PairGenerateBody, db: Session = Depends(get_db)) -> P
 
 
 @router.post("/pair/verify", response_model=PairVerifyResponse)
-def pair_verify(payload: PairVerifyBody, db: Session = Depends(get_db)) -> PairVerifyResponse:
+def pair_verify(
+    payload: PairVerifyBody,
+    users: UsersRepository = Depends(get_users_repo),
+) -> PairVerifyResponse:
     """Consume the pairing token from the phone side.
 
     Returns the user object so the phone can mirror the
     desktop's identity locally — the next sync calls use this
     same user_id.
     """
-    from app.models import User as UserModel
-
-    token = pairing_service.verify_token(payload.token)
-    if token is None:
-        raise NotFoundError("Pairing token is invalid, expired, or already used.")
-    user = db.get(UserModel, token.user_id)
-    if user is None:
-        # The user was deleted between token-mint and verify.
-        # Defensive — should not happen in practice.
-        raise NotFoundError(f"User {token.user_id!r} not found.")
+    user = pairing_service.redeem_pairing(users, payload.token)
     return PairVerifyResponse(
         user_id=user.id,
         user=UserOut.model_validate(user),

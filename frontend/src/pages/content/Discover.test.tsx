@@ -26,7 +26,10 @@ const deleteSetMock = vi.fn();
 const i18n = vi.hoisted(() => ({ lang: "de" }));
 
 vi.mock("../../hooks/ui/useI18n", () => ({
-  useI18n: () => ({ t: (_k: string, fallback: string) => fallback, lang: i18n.lang }),
+  useI18n: () => ({
+    t: (_k: string, fallback: string) => fallback,
+    lang: i18n.lang,
+  }),
 }));
 
 vi.mock("../../lib/content/language/language-names", () => ({
@@ -37,11 +40,15 @@ vi.mock("../../lib/content/language/language-names", () => ({
 }));
 
 vi.mock("../../lib/content/repos/discover-repos", () => ({
-  collectDiscoveryRepos: vi.fn(async () => [{ url: "owner/repo", branch: "main" }]),
+  collectDiscoveryRepos: vi.fn(async () => [
+    { url: "owner/repo", branch: "main" },
+  ]),
 }));
 
 vi.mock("../../lib/content/repos/search-index-loader", async (orig) => ({
-  ...(await orig<typeof import("../../lib/content/repos/search-index-loader")>()),
+  ...(await orig<
+    typeof import("../../lib/content/repos/search-index-loader")
+  >()),
   fetchAllIndices: (...args: unknown[]) => fetchAllIndicesMock(...args),
 }));
 
@@ -97,7 +104,12 @@ beforeEach(() => {
   localStorage.setItem("adaptive-learner.discover_entry", "");
   fetchAllIndicesMock.mockResolvedValue([
     makeSet({ id: "es-a1", name: "Spanish A1", target_language: "es" }),
-    makeSet({ id: "fr-a1", name: "French A1", target_language: "fr", lesson_count: 10 }),
+    makeSet({
+      id: "fr-a1",
+      name: "French A1",
+      target_language: "fr",
+      lesson_count: 10,
+    }),
   ]);
   listSetsMock.mockResolvedValue({ sets: [], sources: [] });
 });
@@ -113,7 +125,9 @@ function renderDiscover() {
 describe("Discover page", () => {
   it("loads indices and renders one card per set", async () => {
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-page")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-page")).toBeInTheDocument(),
+    );
     expect(screen.getByText("Spanish A1")).toBeInTheDocument();
     expect(screen.getByText("French A1")).toBeInTheDocument();
     expect(screen.getByTestId("discover-count")).toHaveTextContent("2 sets");
@@ -125,16 +139,24 @@ describe("Discover page", () => {
       sources: [],
     });
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-page")).toBeInTheDocument());
-    expect(screen.getByTestId("discover-card-es-a1-downloaded")).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-page")).toBeInTheDocument(),
+    );
+    expect(
+      screen.getByTestId("discover-card-es-a1-downloaded"),
+    ).toBeInTheDocument();
     // The other set is still downloadable.
-    expect(screen.getByTestId("discover-card-fr-a1-download")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("discover-card-fr-a1-download"),
+    ).toBeInTheDocument();
   });
 
   it("downloads a set via contentLoader.downloadSet(repo_url, id)", async () => {
     downloadSetMock.mockResolvedValue({});
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-page")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-page")).toBeInTheDocument(),
+    );
     fireEvent.click(screen.getByTestId("discover-card-fr-a1-download"));
     await waitFor(() =>
       expect(downloadSetMock).toHaveBeenCalledWith(
@@ -145,7 +167,9 @@ describe("Discover page", () => {
     );
     // After success the card flips to the present badge.
     await waitFor(() =>
-      expect(screen.getByTestId("discover-card-fr-a1-downloaded")).toBeInTheDocument(),
+      expect(
+        screen.getByTestId("discover-card-fr-a1-downloaded"),
+      ).toBeInTheDocument(),
     );
     // A per-lesson progress callback was threaded into downloadSet (DIS-06).
     expect(typeof downloadSetMock.mock.calls[0][2]).toBe("function");
@@ -154,17 +178,18 @@ describe("Discover page", () => {
   it("shows a 'Go to Content Browser' link only after a download (#772)", async () => {
     downloadSetMock.mockResolvedValue({});
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-page")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-page")).toBeInTheDocument(),
+    );
     // No back-link before any download.
     expect(screen.queryByTestId("discover-to-content")).toBeNull();
     fireEvent.click(screen.getByTestId("discover-card-fr-a1-download"));
     await waitFor(() =>
       expect(screen.getByTestId("discover-to-content")).toBeInTheDocument(),
     );
-    expect(screen.getByTestId("discover-to-content").querySelector("a")).toHaveAttribute(
-      "href",
-      "/content?tab=my",
-    );
+    expect(
+      screen.getByTestId("discover-to-content").querySelector("a"),
+    ).toHaveAttribute("href", "/content?tab=my");
   });
 
   it("removes a downloaded set via deleteSet, keeping it re-downloadable", async () => {
@@ -174,34 +199,54 @@ describe("Discover page", () => {
       sources: [],
     });
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-page")).toBeInTheDocument());
-    expect(screen.getByTestId("discover-card-es-a1-downloaded")).toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-page")).toBeInTheDocument(),
+    );
+    expect(
+      screen.getByTestId("discover-card-es-a1-downloaded"),
+    ).toBeInTheDocument();
     fireEvent.click(screen.getByTestId("discover-card-es-a1-remove"));
-    await waitFor(() => expect(deleteSetMock).toHaveBeenCalledWith("owner/repo", "es-a1"));
+    await waitFor(() =>
+      expect(deleteSetMock).toHaveBeenCalledWith("owner/repo", "es-a1"),
+    );
     // The set returns to a downloadable state (index entry stays).
     await waitFor(() =>
-      expect(screen.getByTestId("discover-card-es-a1-download")).toBeInTheDocument(),
+      expect(
+        screen.getByTestId("discover-card-es-a1-download"),
+      ).toBeInTheDocument(),
     );
   });
 
   it("filters by the search field (debounced) and shows the no-results state", async () => {
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-page")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-page")).toBeInTheDocument(),
+    );
     fireEvent.change(screen.getByTestId("discover-search"), {
       target: { value: "zzzznomatch" },
     });
     await waitFor(
-      () => expect(screen.getByTestId("discover-empty-results")).toBeInTheDocument(),
+      () =>
+        expect(
+          screen.getByTestId("discover-empty-results"),
+        ).toBeInTheDocument(),
       { timeout: 1000 },
     );
   });
 
   it("filters down to a single set on a matching query", async () => {
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-page")).toBeInTheDocument());
-    fireEvent.change(screen.getByTestId("discover-search"), { target: { value: "French" } });
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-page")).toBeInTheDocument(),
+    );
+    fireEvent.change(screen.getByTestId("discover-search"), {
+      target: { value: "French" },
+    });
     await waitFor(
-      () => expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"),
+      () =>
+        expect(screen.getByTestId("discover-count")).toHaveTextContent(
+          "1 sets",
+        ),
       { timeout: 1000 },
     );
     expect(screen.getByText("French A1")).toBeInTheDocument();
@@ -211,29 +256,38 @@ describe("Discover page", () => {
   it("shows the no-content empty state when no indices return sets", async () => {
     fetchAllIndicesMock.mockResolvedValue([]);
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-empty-none")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-empty-none")).toBeInTheDocument(),
+    );
   });
 
   // --- #1246: compact Search/Filter toggle bar ---
 
   it("keeps the filters collapsed by default, showing only the search field", async () => {
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-page")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-page")).toBeInTheDocument(),
+    );
     // Both toggle buttons + the search field are present.
-    expect(screen.getByTestId("discover-search-filter-search-btn")).toBeInTheDocument();
-    expect(screen.getByTestId("discover-search-filter-filter-btn")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("discover-search-filter-search-btn"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("discover-search-filter-filter-btn"),
+    ).toBeInTheDocument();
     expect(screen.getByTestId("discover-search")).toBeInTheDocument();
     // The filter dropdowns take no space until requested.
     expect(screen.queryByTestId("discover-filters")).toBeNull();
-    expect(screen.getByTestId("discover-search-filter-filter-btn")).toHaveAttribute(
-      "aria-expanded",
-      "false",
-    );
+    expect(
+      screen.getByTestId("discover-search-filter-filter-btn"),
+    ).toHaveAttribute("aria-expanded", "false");
   });
 
   it("opens the secondary filters when 'Filter' is clicked", async () => {
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-page")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-page")).toBeInTheDocument(),
+    );
     fireEvent.click(screen.getByTestId("discover-search-filter-filter-btn"));
     // Filters now visible. The source-language facet no longer lives inside the
     // collapsible panel (#1699 — it is an always-visible chip); the secondary
@@ -247,64 +301,120 @@ describe("Discover page", () => {
 
   it("narrows by the always-visible source-language chip (#1699)", async () => {
     fetchAllIndicesMock.mockResolvedValue([
-      makeSet({ id: "de-es", name: "Spanish A1", source_language: "de", target_language: "es" }),
-      makeSet({ id: "en-fr", name: "French A1", source_language: "en", target_language: "fr" }),
+      makeSet({
+        id: "de-es",
+        name: "Spanish A1",
+        source_language: "de",
+        target_language: "es",
+      }),
+      makeSet({
+        id: "en-fr",
+        name: "French A1",
+        source_language: "en",
+        target_language: "fr",
+      }),
     ]);
     renderDiscover();
     // Default = UI locale "de" → only the de-source set is shown.
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"),
+    );
     expect(screen.getByText("Spanish A1")).toBeInTheDocument();
     expect(screen.queryByText("French A1")).toBeNull();
     // Switch the language via the ALWAYS-VISIBLE chip — no panel to open.
     fireEvent.click(screen.getByTestId("discover-language-filter"));
     fireEvent.click(screen.getByTestId("discover-language-filter-en"));
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"),
+    );
     expect(screen.getByText("French A1")).toBeInTheDocument();
     expect(screen.queryByText("Spanish A1")).toBeNull();
-    expect(localStorage.getItem("adaptive-learner.discover_source_language")).toBe("en");
+    expect(
+      localStorage.getItem("adaptive-learner.discover_source_language"),
+    ).toBe("en");
   });
 
   // --- EXP-048 #2324: empty state with exits ---
 
   it("offers a computed relaxation hint that clears just the blocking facet", async () => {
     fetchAllIndicesMock.mockResolvedValue([
-      makeSet({ id: "es-a1", name: "Spanisch A1", source_language: "de", target_language: "es", level: "a1" }),
-      makeSet({ id: "es-a2", name: "Spanisch A2", source_language: "de", target_language: "es", level: "a2" }),
+      makeSet({
+        id: "es-a1",
+        name: "Spanisch A1",
+        source_language: "de",
+        target_language: "es",
+        level: "a1",
+      }),
+      makeSet({
+        id: "es-a2",
+        name: "Spanisch A2",
+        source_language: "de",
+        target_language: "es",
+        level: "a2",
+      }),
     ]);
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("2 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("2 sets"),
+    );
     fireEvent.click(screen.getByTestId("discover-search-filter-filter-btn"));
     // Restrict to a target that has no set under de -> impossible via menu, so
     // restrict level to a1 AND search a non-matching string instead.
-    fireEvent.change(screen.getByTestId("discover-filters-level"), { target: { value: "a1" } });
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"));
+    fireEvent.change(screen.getByTestId("discover-filters-level"), {
+      target: { value: "a1" },
+    });
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"),
+    );
     fireEvent.click(screen.getByTestId("discover-search-filter-search-btn"));
-    fireEvent.change(screen.getByTestId("discover-search"), { target: { value: "zzznope" } });
+    fireEvent.change(screen.getByTestId("discover-search"), {
+      target: { value: "zzznope" },
+    });
     await waitFor(
-      () => expect(screen.getByTestId("discover-empty-results")).toBeInTheDocument(),
+      () =>
+        expect(
+          screen.getByTestId("discover-empty-results"),
+        ).toBeInTheDocument(),
       { timeout: 1000 },
     );
     // Clearing the query alone restores the one a1 set.
     const hint = screen.getByTestId("discover-empty-hint-query");
     expect(hint).toHaveTextContent("1");
     fireEvent.click(hint);
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"),
+    );
   });
 
   it("resets every added filter from the empty state, keeping the source language", async () => {
     fetchAllIndicesMock.mockResolvedValue([
-      makeSet({ id: "es", name: "Spanisch", source_language: "de", target_language: "es", level: "a1" }),
+      makeSet({
+        id: "es",
+        name: "Spanisch",
+        source_language: "de",
+        target_language: "es",
+        level: "a1",
+      }),
     ]);
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"),
+    );
     fireEvent.click(screen.getByTestId("discover-search-filter-search-btn"));
-    fireEvent.change(screen.getByTestId("discover-search"), { target: { value: "zzznope" } });
+    fireEvent.change(screen.getByTestId("discover-search"), {
+      target: { value: "zzznope" },
+    });
     await waitFor(
-      () => expect(screen.getByTestId("discover-empty-results")).toBeInTheDocument(),
+      () =>
+        expect(
+          screen.getByTestId("discover-empty-results"),
+        ).toBeInTheDocument(),
       { timeout: 1000 },
     );
     fireEvent.click(screen.getByTestId("discover-empty-reset"));
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"),
+    );
     // Source language stayed de (its own axis), so the de set is still shown.
     expect(screen.getByText("Spanisch")).toBeInTheDocument();
   });
@@ -312,7 +422,9 @@ describe("Discover page", () => {
   it("points to adding a source / creating a lesson when the library is empty", async () => {
     fetchAllIndicesMock.mockResolvedValue([]);
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-empty-none")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-empty-none")).toBeInTheDocument(),
+    );
     const pointer = screen.getByTestId("discover-empty-add-source");
     expect(pointer.querySelector('a[href="/add-repo"]')).not.toBeNull();
     expect(pointer.querySelector('a[href="/create-lesson"]')).not.toBeNull();
@@ -326,7 +438,9 @@ describe("Discover page", () => {
     );
     fetchAllIndicesMock.mockResolvedValue(many);
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("30 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("30 sets"),
+    );
     // Only the first batch renders; the count above the list stays the full 30.
     expect(screen.getByTestId("discover-results").children).toHaveLength(24);
     fireEvent.click(screen.getByTestId("discover-show-more"));
@@ -339,11 +453,17 @@ describe("Discover page", () => {
 
   it("resets to the first batch when the filter changes", async () => {
     const many = Array.from({ length: 30 }, (_, i) =>
-      makeSet({ id: `s-${i}`, name: `Set ${i}`, target_language: i < 20 ? "es" : "fr" }),
+      makeSet({
+        id: `s-${i}`,
+        name: `Set ${i}`,
+        target_language: i < 20 ? "es" : "fr",
+      }),
     );
     fetchAllIndicesMock.mockResolvedValue(many);
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("30 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("30 sets"),
+    );
     fireEvent.click(screen.getByTestId("discover-show-more"));
     await waitFor(() =>
       expect(screen.getByTestId("discover-results").children).toHaveLength(30),
@@ -351,7 +471,9 @@ describe("Discover page", () => {
     // Narrowing to the 20 es sets starts over from one batch (all 20 fit, no more).
     fireEvent.click(screen.getByTestId("discover-target-filter"));
     fireEvent.click(screen.getByTestId("discover-target-filter-es"));
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("20 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("20 sets"),
+    );
     expect(screen.getByTestId("discover-results").children).toHaveLength(20);
     expect(screen.queryByTestId("discover-show-more")).toBeNull();
   });
@@ -360,8 +482,21 @@ describe("Discover page", () => {
 
   function seedLanguageAndKnowledge() {
     fetchAllIndicesMock.mockResolvedValue([
-      makeSet({ id: "es", name: "Spanisch", source_language: "de", target_language: "es", domain: "language", level: "a1" }),
-      makeSet({ id: "psy", name: "Psychologie", source_language: "de", target_language: "de", domain: "psychology" }),
+      makeSet({
+        id: "es",
+        name: "Spanisch",
+        source_language: "de",
+        target_language: "es",
+        domain: "language",
+        level: "a1",
+      }),
+      makeSet({
+        id: "psy",
+        name: "Psychologie",
+        source_language: "de",
+        target_language: "de",
+        domain: "psychology",
+      }),
     ]);
   }
 
@@ -369,7 +504,9 @@ describe("Discover page", () => {
     localStorage.removeItem("adaptive-learner.discover_entry"); // the real default
     seedLanguageAndKnowledge();
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"),
+    );
     expect(screen.getByText("Spanisch")).toBeInTheDocument();
     expect(screen.queryByText("Psychologie")).toBeNull();
     expect(screen.getByTestId("discover-entry-filter")).toBeInTheDocument();
@@ -382,12 +519,18 @@ describe("Discover page", () => {
     localStorage.removeItem("adaptive-learner.discover_entry");
     seedLanguageAndKnowledge();
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"),
+    );
     fireEvent.click(screen.getByTestId("discover-entry-filter"));
     fireEvent.click(screen.getByTestId("discover-entry-filter-knowledge"));
-    await waitFor(() => expect(screen.getByText("Psychologie")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByText("Psychologie")).toBeInTheDocument(),
+    );
     expect(screen.queryByText("Spanisch")).toBeNull();
-    expect(localStorage.getItem("adaptive-learner.discover_entry")).toBe("knowledge");
+    expect(localStorage.getItem("adaptive-learner.discover_entry")).toBe(
+      "knowledge",
+    );
     // The target facet is meaningless for knowledge sets, so it is hidden.
     expect(screen.queryByTestId("discover-target-filter")).toBeNull();
     fireEvent.click(screen.getByTestId("discover-search-filter-filter-btn"));
@@ -399,10 +542,14 @@ describe("Discover page", () => {
     localStorage.removeItem("adaptive-learner.discover_entry");
     seedLanguageAndKnowledge();
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"),
+    );
     fireEvent.click(screen.getByTestId("discover-entry-filter"));
     fireEvent.click(screen.getByTestId("discover-entry-filter-"));
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("2 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("2 sets"),
+    );
     expect(screen.getByText("Spanisch")).toBeInTheDocument();
     expect(screen.getByText("Psychologie")).toBeInTheDocument();
   });
@@ -411,16 +558,34 @@ describe("Discover page", () => {
 
   it("filters by the source facet, shown when more than one source is present", async () => {
     fetchAllIndicesMock.mockResolvedValue([
-      makeSet({ id: "a", name: "SetA", target_language: "de", domain: "psychology", repo_url: "owner/repo", repo_name: "Official" }),
-      makeSet({ id: "b", name: "SetB", target_language: "de", domain: "psychology", repo_url: "other/repo", repo_name: "Community" }),
+      makeSet({
+        id: "a",
+        name: "SetA",
+        target_language: "de",
+        domain: "psychology",
+        repo_url: "owner/repo",
+        repo_name: "Official",
+      }),
+      makeSet({
+        id: "b",
+        name: "SetB",
+        target_language: "de",
+        domain: "psychology",
+        repo_url: "other/repo",
+        repo_name: "Community",
+      }),
     ]);
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("2 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("2 sets"),
+    );
     fireEvent.click(screen.getByTestId("discover-search-filter-filter-btn"));
     fireEvent.change(screen.getByTestId("discover-filters-source"), {
       target: { value: "owner/repo" },
     });
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"),
+    );
     expect(screen.getByText("SetA")).toBeInTheDocument();
     expect(screen.queryByText("SetB")).toBeNull();
   });
@@ -428,7 +593,9 @@ describe("Discover page", () => {
   it("hides the source facet when only one source is present", async () => {
     // beforeEach seeds two sets, both from owner/repo.
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-page")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-page")).toBeInTheDocument(),
+    );
     fireEvent.click(screen.getByTestId("discover-search-filter-filter-btn"));
     expect(screen.queryByTestId("discover-filters-source")).toBeNull();
   });
@@ -439,14 +606,31 @@ describe("Discover page", () => {
     // languageDisplayName is mocked to uppercase the code, so target "es"
     // becomes the searchable token "ES".
     fetchAllIndicesMock.mockResolvedValue([
-      makeSet({ id: "x", name: "Foobar", source_language: "de", target_language: "es" }),
-      makeSet({ id: "y", name: "Bazqux", source_language: "de", target_language: "fr" }),
+      makeSet({
+        id: "x",
+        name: "Foobar",
+        source_language: "de",
+        target_language: "es",
+      }),
+      makeSet({
+        id: "y",
+        name: "Bazqux",
+        source_language: "de",
+        target_language: "fr",
+      }),
     ]);
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("2 sets"));
-    fireEvent.change(screen.getByTestId("discover-search"), { target: { value: "es" } });
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("2 sets"),
+    );
+    fireEvent.change(screen.getByTestId("discover-search"), {
+      target: { value: "es" },
+    });
     await waitFor(
-      () => expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"),
+      () =>
+        expect(screen.getByTestId("discover-count")).toHaveTextContent(
+          "1 sets",
+        ),
       { timeout: 1000 },
     );
     expect(screen.getByText("Foobar")).toBeInTheDocument();
@@ -457,43 +641,78 @@ describe("Discover page", () => {
 
   it("shows an active panel facet as a permanently-visible removable mark", async () => {
     fetchAllIndicesMock.mockResolvedValue([
-      makeSet({ id: "py", name: "Python", source_language: "de", target_language: "de", domain: "programming", level: "b1" }),
-      makeSet({ id: "es", name: "Spanisch", source_language: "de", target_language: "es", domain: "language", level: "a1" }),
+      makeSet({
+        id: "py",
+        name: "Python",
+        source_language: "de",
+        target_language: "de",
+        domain: "programming",
+        level: "b1",
+      }),
+      makeSet({
+        id: "es",
+        name: "Spanisch",
+        source_language: "de",
+        target_language: "es",
+        domain: "language",
+        level: "a1",
+      }),
     ]);
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("2 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("2 sets"),
+    );
     // Restrict domain via the collapsible panel...
     fireEvent.click(screen.getByTestId("discover-search-filter-filter-btn"));
     fireEvent.change(screen.getByTestId("discover-filters-domain"), {
       target: { value: "programming" },
     });
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"),
+    );
     // ...and it appears as a removable mark, visible without the panel — the
     // fallback `t` returns the raw domain id here.
     const mark = screen.getByTestId("discover-active-filters-domain");
     expect(mark).toHaveTextContent("Domain: programming");
     // Removing the mark clears just that restriction.
-    fireEvent.click(screen.getByTestId("discover-active-filters-remove-domain"));
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("2 sets"));
+    fireEvent.click(
+      screen.getByTestId("discover-active-filters-remove-domain"),
+    );
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("2 sets"),
+    );
     expect(screen.queryByTestId("discover-active-filters-domain")).toBeNull();
   });
 
   it("marks an active search query and clears it via its mark", async () => {
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-page")).toBeInTheDocument());
-    fireEvent.change(screen.getByTestId("discover-search"), { target: { value: "French" } });
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-page")).toBeInTheDocument(),
+    );
+    fireEvent.change(screen.getByTestId("discover-search"), {
+      target: { value: "French" },
+    });
     await waitFor(
-      () => expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"),
+      () =>
+        expect(screen.getByTestId("discover-count")).toHaveTextContent(
+          "1 sets",
+        ),
       { timeout: 1000 },
     );
-    expect(screen.getByTestId("discover-active-filters-query")).toHaveTextContent("French");
+    expect(
+      screen.getByTestId("discover-active-filters-query"),
+    ).toHaveTextContent("French");
     fireEvent.click(screen.getByTestId("discover-active-filters-remove-query"));
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("2 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("2 sets"),
+    );
   });
 
   it("shows no active-filter marks when only the source-language default is set", async () => {
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-page")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-page")).toBeInTheDocument(),
+    );
     // The source-language default is its own always-visible control (#1699),
     // not a mark; with nothing else set, the marks row is absent.
     expect(screen.queryByTestId("discover-active-filters")).toBeNull();
@@ -503,17 +722,31 @@ describe("Discover page", () => {
 
   it("filters by the always-visible target-language facet with counts", async () => {
     fetchAllIndicesMock.mockResolvedValue([
-      makeSet({ id: "de-es", name: "Spanisch", source_language: "de", target_language: "es" }),
-      makeSet({ id: "de-fr", name: "Franzoesisch", source_language: "de", target_language: "fr" }),
+      makeSet({
+        id: "de-es",
+        name: "Spanisch",
+        source_language: "de",
+        target_language: "es",
+      }),
+      makeSet({
+        id: "de-fr",
+        name: "Franzoesisch",
+        source_language: "de",
+        target_language: "fr",
+      }),
     ]);
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("2 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("2 sets"),
+    );
     // The target facet is ALWAYS visible (never behind the collapsible panel).
     expect(screen.getByTestId("discover-target-filter")).toBeInTheDocument();
     expect(screen.queryByTestId("discover-filters")).toBeNull();
     fireEvent.click(screen.getByTestId("discover-target-filter"));
     fireEvent.click(screen.getByTestId("discover-target-filter-es"));
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"),
+    );
     expect(screen.getByText("Spanisch")).toBeInTheDocument();
     expect(screen.queryByText("Franzoesisch")).toBeNull();
   });
@@ -526,7 +759,9 @@ describe("Discover page", () => {
       makeSet({ id: "en-ja", source_language: "en", target_language: "ja" }),
     ]);
     renderDiscover(); // de source default
-    await waitFor(() => expect(screen.getByTestId("discover-target-filter")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-target-filter")).toBeInTheDocument(),
+    );
     fireEvent.click(screen.getByTestId("discover-target-filter"));
     // ja belongs to an en-source set only, so it is NOT offered under de.
     expect(screen.queryByTestId("discover-target-filter-ja")).toBeNull();
@@ -535,17 +770,26 @@ describe("Discover page", () => {
     const fr = screen.getByTestId("discover-target-filter-fr");
     expect(es).toHaveTextContent("ES (2)");
     expect(fr).toHaveTextContent("FR (1)");
-    expect(es.compareDocumentPosition(fr) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(
+      es.compareDocumentPosition(fr) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 
   // --- EXP-048 #2321: Durchsichtsstand reaches the end of the chain ---
 
   it("surfaces review_status at the END of the chain: badge on a generated card + the Durchsicht facet", async () => {
     fetchAllIndicesMock.mockResolvedValue([
-      makeSet({ id: "ja-a1", name: "Japanisch A1", target_language: "ja", review_status: "generated" }),
+      makeSet({
+        id: "ja-a1",
+        name: "Japanisch A1",
+        target_language: "ja",
+        review_status: "generated",
+      }),
     ]);
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-page")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-page")).toBeInTheDocument(),
+    );
     // The field survives loader → queryDiscoverSets → page → card and is READ
     // by the UI (not merely present on props): the badge renders.
     expect(screen.getByTestId("discover-card-ja-a1-review")).toHaveAttribute(
@@ -555,13 +799,17 @@ describe("Discover page", () => {
     // The Durchsicht facet is data-driven: it appears because the catalogue
     // carries a machine-origin set.
     fireEvent.click(screen.getByTestId("discover-search-filter-filter-btn"));
-    expect(screen.getByTestId("discover-filters-reviewStatus")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("discover-filters-reviewStatus"),
+    ).toBeInTheDocument();
   });
 
   it("hides the Durchsicht facet when every set is authored (no dead options)", async () => {
     // beforeEach seeds two authored sets.
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-page")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-page")).toBeInTheDocument(),
+    );
     fireEvent.click(screen.getByTestId("discover-search-filter-filter-btn"));
     expect(screen.queryByTestId("discover-filters-reviewStatus")).toBeNull();
     // ...and there is no review badge on an authored card.
@@ -570,16 +818,30 @@ describe("Discover page", () => {
 
   it("filters to only reviewed machine sets via the Durchsicht facet", async () => {
     fetchAllIndicesMock.mockResolvedValue([
-      makeSet({ id: "auth", name: "Handgeschrieben", target_language: "es", review_status: "authored" }),
-      makeSet({ id: "rev", name: "Durchgesehen", target_language: "ja", review_status: "reviewed" }),
+      makeSet({
+        id: "auth",
+        name: "Handgeschrieben",
+        target_language: "es",
+        review_status: "authored",
+      }),
+      makeSet({
+        id: "rev",
+        name: "Durchgesehen",
+        target_language: "ja",
+        review_status: "reviewed",
+      }),
     ]);
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("2 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("2 sets"),
+    );
     fireEvent.click(screen.getByTestId("discover-search-filter-filter-btn"));
     fireEvent.change(screen.getByTestId("discover-filters-reviewStatus"), {
       target: { value: "reviewed" },
     });
-    await waitFor(() => expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"));
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets"),
+    );
     expect(screen.getByText("Durchgesehen")).toBeInTheDocument();
     expect(screen.queryByText("Handgeschrieben")).toBeNull();
   });
@@ -589,7 +851,9 @@ describe("Discover page", () => {
   it("hides the subtitle behind an info button and reveals the Discover-specific text on click", async () => {
     localStorage.clear();
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-page")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-page")).toBeInTheDocument(),
+    );
     // The explanatory subtitle is NOT permanently shown.
     expect(screen.queryByTestId("discover-info-text")).toBeNull();
     const button = screen.getByTestId("discover-info-button");
@@ -610,37 +874,55 @@ describe("Discover page", () => {
 
   it("renders the grid/list toggle and switches between grid and list", async () => {
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-page")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-page")).toBeInTheDocument(),
+    );
     // Seeded grid (beforeEach): the card grid is shown.
     expect(screen.getByTestId("discover-results")).toBeInTheDocument();
     expect(screen.getByTestId("content-view-toggle")).toBeInTheDocument();
 
     // Switch to the list view.
     fireEvent.click(screen.getByTestId("content-view-list"));
-    await waitFor(() => expect(screen.getByTestId("discover-list-view")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-list-view")).toBeInTheDocument(),
+    );
     expect(screen.queryByTestId("discover-results")).toBeNull();
     // The toggle writes the shared global preference.
-    expect(localStorage.getItem("adaptive-learner.content_view_mode")).toBe("list");
+    expect(localStorage.getItem("adaptive-learner.content_view_mode")).toBe(
+      "list",
+    );
 
     // ...and back to grid.
     fireEvent.click(screen.getByTestId("content-view-grid"));
-    await waitFor(() => expect(screen.getByTestId("discover-results")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-results")).toBeInTheDocument(),
+    );
     expect(screen.queryByTestId("discover-list-view")).toBeNull();
   });
 
   it("defaults to the list view for a fresh user (#1257)", async () => {
     localStorage.clear();
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-page")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-page")).toBeInTheDocument(),
+    );
     expect(screen.getByTestId("discover-list-view")).toBeInTheDocument();
     expect(screen.queryByTestId("discover-results")).toBeNull();
-    expect(screen.getByTestId("content-view-list")).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByTestId("content-view-list")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
   });
 
   it("list rows show the language code for a language set, only the title for a knowledge set", async () => {
     localStorage.setItem("adaptive-learner.content_view_mode", "list");
     fetchAllIndicesMock.mockResolvedValue([
-      makeSet({ id: "es-a1", name: "Spanish A1", source_language: "de", target_language: "es" }),
+      makeSet({
+        id: "es-a1",
+        name: "Spanish A1",
+        source_language: "de",
+        target_language: "es",
+      }),
       makeSet({
         id: "psy-1",
         name: "Psychology 101",
@@ -650,9 +932,13 @@ describe("Discover page", () => {
       }),
     ]);
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-list-view")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-list-view")).toBeInTheDocument(),
+    );
     // Language set: shows the de→es code.
-    expect(screen.getByTestId("discover-list-es-a1-langs")).toHaveTextContent("de→es");
+    expect(screen.getByTestId("discover-list-es-a1-langs")).toHaveTextContent(
+      "de→es",
+    );
     // Knowledge set: title only, no language code.
     expect(screen.getByText("Psychology 101")).toBeInTheDocument();
     expect(screen.queryByTestId("discover-list-psy-1-langs")).toBeNull();
@@ -662,13 +948,21 @@ describe("Discover page", () => {
     localStorage.setItem("adaptive-learner.content_view_mode", "list");
     downloadSetMock.mockResolvedValue({});
     renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-list-view")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-list-view")).toBeInTheDocument(),
+    );
     fireEvent.click(screen.getByTestId("discover-list-fr-a1-download"));
     await waitFor(() =>
-      expect(downloadSetMock).toHaveBeenCalledWith("owner/repo", "fr-a1", expect.any(Function)),
+      expect(downloadSetMock).toHaveBeenCalledWith(
+        "owner/repo",
+        "fr-a1",
+        expect.any(Function),
+      ),
     );
     await waitFor(() =>
-      expect(screen.getByTestId("discover-list-fr-a1-downloaded")).toBeInTheDocument(),
+      expect(
+        screen.getByTestId("discover-list-fr-a1-downloaded"),
+      ).toBeInTheDocument(),
     );
   });
 });
@@ -688,8 +982,18 @@ describe("Discover source-language filter (#1343)", () => {
 
   function seedTwoSourceLanguages() {
     fetchAllIndicesMock.mockResolvedValue([
-      makeSet({ id: "de-es", name: "Spanisch (de)", source_language: "de", target_language: "es" }),
-      makeSet({ id: "en-fr", name: "French (en)", source_language: "en", target_language: "fr" }),
+      makeSet({
+        id: "de-es",
+        name: "Spanisch (de)",
+        source_language: "de",
+        target_language: "es",
+      }),
+      makeSet({
+        id: "en-fr",
+        name: "French (en)",
+        source_language: "en",
+        target_language: "fr",
+      }),
     ]);
   }
 
@@ -700,12 +1004,14 @@ describe("Discover source-language filter (#1343)", () => {
     // The always-visible chip is present on first paint — the learner sees
     // THAT the list is filtered and WHAT to, never silently (#1343 / #1699).
     await waitFor(() =>
-      expect(screen.getByTestId("discover-language-filter")).toBeInTheDocument(),
+      expect(
+        screen.getByTestId("discover-language-filter"),
+      ).toBeInTheDocument(),
     );
     // Its label reflects the active language (the UI-locale default "de").
-    expect(screen.getByTestId("discover-language-filter-label")).toHaveTextContent(
-      "DE",
-    );
+    expect(
+      screen.getByTestId("discover-language-filter-label"),
+    ).toHaveTextContent("DE");
     // ...and it does NOT depend on the collapsible filter panel being open.
     expect(screen.queryByTestId("discover-filters")).toBeNull();
   });
@@ -727,10 +1033,14 @@ describe("Discover source-language filter (#1343)", () => {
     i18n.lang = "de";
     seedTwoSourceLanguages();
     const first = renderDiscover();
-    await waitFor(() => expect(screen.getByTestId("discover-page")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("discover-page")).toBeInTheDocument(),
+    );
     fireEvent.click(screen.getByTestId("discover-language-filter"));
     fireEvent.click(screen.getByTestId("discover-language-filter-en"));
-    await waitFor(() => expect(screen.getByText("French (en)")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByText("French (en)")).toBeInTheDocument(),
+    );
     expect(localStorage.getItem(KEY)).toBe("en");
     first.unmount();
 
@@ -799,7 +1109,9 @@ describe("Discover source-language filter (#1343)", () => {
     localStorage.removeItem(KEY);
     i18n.lang = "en";
     renderDiscover();
-    await waitFor(() => expect(screen.getByText("French (en)")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByText("French (en)")).toBeInTheDocument(),
+    );
     expect(screen.queryByText("Spanisch (de)")).toBeNull();
     // The override was cleared, so nothing is persisted until a new choice.
     expect(localStorage.getItem(KEY)).toBeNull();
@@ -810,12 +1122,16 @@ describe("Discover source-language filter (#1343)", () => {
     localStorage.setItem(KEY, "de");
     i18n.lang = "de";
     const first = renderDiscover();
-    await waitFor(() => expect(screen.getByText("Spanisch (de)")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByText("Spanisch (de)")).toBeInTheDocument(),
+    );
     expect(screen.queryByText("French (en)")).toBeNull();
     first.unmount();
     // Reload (no language change): the stored choice still applies.
     renderDiscover();
-    await waitFor(() => expect(screen.getByText("Spanisch (de)")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByText("Spanisch (de)")).toBeInTheDocument(),
+    );
     expect(localStorage.getItem(KEY)).toBe("de");
   });
 });

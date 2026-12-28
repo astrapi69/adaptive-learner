@@ -62,12 +62,11 @@ test.describe("#3752 - a tapped select-cloze option is the recorded one (WebKit,
         // First pass: e7 and e8 wrong, as in the report's exam, the rest right.
         await playRun(page, {...ALL_CORRECT, e7: ["Oslo", "Stockholm"], e8: ["Stockholm", "Oslo"]}, false);
         await expect(page.getByTestId("lesson-summary")).toBeVisible();
-        // "Fehler korrigieren", then "Alle Übungen erneut": the ErrorReplay
-        // page, as in the report.
+        // "Fehler korrigieren": the ErrorReplay page, as in the report. e7
+        // and e8 yield no correction drill, so the tap starts the replay
+        // itself (#4173).
         await page.getByTestId("lesson-summary-fix-mistakes").tap();
-        const replay = page.getByTestId("lesson-correction-replay");
-        await expect(replay).toBeVisible({timeout: 10_000});
-        await replay.tap();
+        await expect(page.getByTestId("error-replay-page")).toBeVisible({timeout: 15_000});
         await expect(page.getByRole("radiogroup")).toBeVisible({timeout: 15_000});
         const tapped = await playRun(page, {e7: ["Stockholm"], e8: ["Oslo"]}, false);
         expect(tapped).toEqual(["e7:Stockholm", "e8:Oslo"]);

@@ -19,24 +19,24 @@ export const DEFAULT_REVIEW_LIMIT_PREF = 10;
 /** Read the configured review-session length, clamped to an allowed
  *  option (falls back to the default for missing / invalid values). */
 export function readReviewLimit(): number {
-    try {
-        const raw = localStorage.getItem(REVIEW_LIMIT_PREF_KEY);
-        if (raw === null) return DEFAULT_REVIEW_LIMIT_PREF;
-        const parsed = parseInt(raw, 10);
-        return (REVIEW_LIMIT_OPTIONS as readonly number[]).includes(parsed)
-            ? parsed
-            : DEFAULT_REVIEW_LIMIT_PREF;
-    } catch {
-        return DEFAULT_REVIEW_LIMIT_PREF;
-    }
+  try {
+    const raw = localStorage.getItem(REVIEW_LIMIT_PREF_KEY);
+    if (raw === null) return DEFAULT_REVIEW_LIMIT_PREF;
+    const parsed = parseInt(raw, 10);
+    return (REVIEW_LIMIT_OPTIONS as readonly number[]).includes(parsed)
+      ? parsed
+      : DEFAULT_REVIEW_LIMIT_PREF;
+  } catch {
+    return DEFAULT_REVIEW_LIMIT_PREF;
+  }
 }
 
 /** Persist the review-session length (ignored when not an allowed option). */
 export function writeReviewLimit(limit: number): void {
-    if (!(REVIEW_LIMIT_OPTIONS as readonly number[]).includes(limit)) return;
-    try {
-        localStorage.setItem(REVIEW_LIMIT_PREF_KEY, String(limit));
-    } catch {
-        /* localStorage unavailable */
-    }
+  if (!(REVIEW_LIMIT_OPTIONS as readonly number[]).includes(limit)) return;
+  try {
+    localStorage.setItem(REVIEW_LIMIT_PREF_KEY, String(limit));
+  } catch {
+    /* localStorage unavailable */
+  }
 }

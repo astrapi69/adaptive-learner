@@ -58,6 +58,7 @@ const MODAL_REGISTRY: Record<string, ExitKind> = {
   "components/content/lessons/BulkDeleteLessonsModal.tsx": "modalshell",
   "components/content/quality/AiValidationDialog.tsx": "modalshell",
   "components/content/quality/QualityCheckDialog.tsx": "modalshell",
+  "components/content/lessons/ImportTableModal.tsx": "modalshell",
   "components/content/share/ShareAsRepoButton.tsx": "modalshell",
   "components/onboarding/MigrationWelcomeDialog.tsx": "modalshell",
   "components/pwa/DesktopUpdateHost.tsx": "modalshell", // #2266 fix
@@ -76,6 +77,8 @@ const MODAL_REGISTRY: Record<string, ExitKind> = {
   "components/create-lesson/book/BookFileUpload.tsx": "confirm",
   // #3171 — "Alles wiederholen" confirmation on the learning-path set panel.
   "components/learning-path/ResetSetResultsDialog.tsx": "confirm",
+  // #4336 — the question before a download that would cost progress.
+  "components/content/UpdateGuardDialog.tsx": "confirm",
   // #3787 — confirmation before the restore's reset mode.
   "components/settings/backup/BackupSection.tsx": "confirm",
   // #2862 — photo-replace guard around the preset gallery.
@@ -152,8 +155,7 @@ function walk(dir: string, acc: string[] = []): string[] {
  * #2266 ratchet cannot be hollowed out by a rename. Migrating a dialog to
  * ModalShell (which DOES provide the exits) is what lowers the baseline.
  */
-const RAW_CLASS =
-  /className=\{?["'`][^"'`]*\bmodal-overlay\b|<ModalOverlay\b/;
+const RAW_CLASS = /className=\{?["'`][^"'`]*\bmodal-overlay\b|<ModalOverlay\b/;
 
 /** Any marker that makes a file a modal surface. */
 const MODAL_MARKERS: RegExp[] = [
@@ -189,7 +191,9 @@ describe("modal exit coverage (#2266)", () => {
 
   it("scanned a non-empty modal set", () => {
     // Fail closed: an empty scan is a broken gate, not a clean tree.
-    expect(modals.length).toBeGreaterThanOrEqual(Object.keys(MODAL_REGISTRY).length);
+    expect(modals.length).toBeGreaterThanOrEqual(
+      Object.keys(MODAL_REGISTRY).length,
+    );
   });
 
   it("enumerates every modal-bearing component (a new modal must be listed)", () => {

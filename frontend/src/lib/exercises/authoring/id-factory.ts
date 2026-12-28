@@ -20,17 +20,17 @@
 /** A sequential id source: each {@link IdFactory.next} call yields the next
  *  ``<prefix>-<n>`` id in this factory's own sequence (``n`` starts at 1). */
 export interface IdFactory {
-    next(): string;
+  next(): string;
 }
 
 /** Build an {@link IdFactory} that stamps ids as ``<prefix>-<n>``, counting
  *  from 1 in its own private, injectable sequence. */
 export function createIdFactory(prefix: string): IdFactory {
-    let seq = 0;
-    return {
-        next(): string {
-            seq += 1;
-            return `${prefix}-${seq}`;
-        },
-    };
+  let seq = 0;
+  return {
+    next(): string {
+      seq += 1;
+      return `${prefix}-${seq}`;
+    },
+  };
 }

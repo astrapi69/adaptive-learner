@@ -112,7 +112,8 @@ export default function LevelProgressCard({
           >
             {history.map((d) => {
               const h = Math.round((d.count / maxCount) * 100);
-              const weekday = WEEKDAY[new Date(`${d.date}T00:00:00Z`).getUTCDay()];
+              const weekday =
+                WEEKDAY[new Date(`${d.date}T00:00:00Z`).getUTCDay()];
               return (
                 <div
                   key={d.date}
@@ -125,7 +126,10 @@ export default function LevelProgressCard({
                     role="img"
                     data-testid="level-detail-history-bar"
                   />
-                  <span className="text-[0.6rem] text-fg-muted" aria-hidden="true">
+                  <span
+                    className="text-[0.6rem] text-fg-muted"
+                    aria-hidden="true"
+                  >
                     {weekday}
                   </span>
                 </div>
@@ -147,7 +151,10 @@ export default function LevelProgressCard({
         <h4 className="text-xs font-semibold text-fg-primary">
           {labels.milestonesTitle}
         </h4>
-        <ul className="flex flex-col gap-1" data-testid="level-detail-milestones">
+        <ul
+          className="flex flex-col gap-1"
+          data-testid="level-detail-milestones"
+        >
           {milestones.map((m) => {
             const isCurrent = m.level === level;
             return (
@@ -175,7 +182,10 @@ export default function LevelProgressCard({
             );
           })}
         </ul>
-        <p className="text-[0.65rem] text-fg-muted" data-testid="level-detail-how">
+        <p
+          className="text-[0.65rem] text-fg-muted"
+          data-testid="level-detail-how"
+        >
           {labels.howItWorks}
         </p>
       </div>

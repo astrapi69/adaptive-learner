@@ -107,7 +107,6 @@ Never add a hardcoded version constant "for convenience" (e.g. for use in a GitH
 When a release tag fails CI for a mechanical reason (chmod bit missing, formatter nit, type-check escape, build-time spec error) and a fix lands quickly via point-release bumps, the failed tag stays in the repository as historical record - it does not get deleted. Reasons:
 
 - The v0.26.0 release-gate run, even though it failed, is part of the release audit trail (run ID `25328065614`).
-- Deleting a published tag is a force-push class operation per CLAUDE.md security rules; allowed only when nobody pulled the tag and no GitHub Release was published. The latter is satisfied for failed-gate tags but the former requires asserting nobody fetched in the meantime.
 - Each tag's commit reflects the state at the moment of the bump. Future bisects can use them.
 - The shipped tag's `changelog/releases/v0.X.Y.md` file documents the hotfix history (see v0.26.3.md "Hotfix history" section as the template).
 

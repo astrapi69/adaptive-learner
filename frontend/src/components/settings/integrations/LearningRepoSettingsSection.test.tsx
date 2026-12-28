@@ -16,7 +16,13 @@
 
 import "fake-indexeddb/auto";
 
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TestFeatureProvider } from "../../../features/testFeatureProvider";
@@ -41,7 +47,8 @@ beforeEach(async () => {
   _resetStorageCacheForTests();
   await _resetDbForTests();
   const { IDBFactory } = await import("fake-indexeddb");
-  (globalThis as unknown as { indexedDB: IDBFactory }).indexedDB = new IDBFactory();
+  (globalThis as unknown as { indexedDB: IDBFactory }).indexedDB =
+    new IDBFactory();
 });
 
 afterEach(async () => {
@@ -72,12 +79,22 @@ describe("LearningRepoSettingsSection — Dexie mode", () => {
     await waitFor(() => {
       expect(screen.getByTestId("learning-repo-settings")).toBeInTheDocument();
     });
-    expect(screen.queryByTestId("learning-repo-settings-dexie-unavailable")).toBeNull();
-    const toggle = screen.getByTestId("learning-repo-settings-enable-git") as HTMLInputElement;
+    expect(
+      screen.queryByTestId("learning-repo-settings-dexie-unavailable"),
+    ).toBeNull();
+    const toggle = screen.getByTestId(
+      "learning-repo-settings-enable-git",
+    ) as HTMLInputElement;
     expect(toggle.disabled).toBe(true);
-    expect(screen.getByTestId("learning-repo-git-desktop-only")).toBeInTheDocument();
-    expect(screen.getByTestId("learning-repo-settings-repos-dir")).toBeInTheDocument();
-    expect(screen.getByTestId("learning-repo-settings-save")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("learning-repo-git-desktop-only"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("learning-repo-settings-repos-dir"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("learning-repo-settings-save"),
+    ).toBeInTheDocument();
   });
 
   it("loads the bundled repos-dir default and persists an edit to Dexie", async () => {
@@ -85,7 +102,9 @@ describe("LearningRepoSettingsSection — Dexie mode", () => {
     await waitFor(() => {
       expect(screen.getByTestId("learning-repo-settings")).toBeInTheDocument();
     });
-    const reposDir = screen.getByTestId("learning-repo-settings-repos-dir") as HTMLInputElement;
+    const reposDir = screen.getByTestId(
+      "learning-repo-settings-repos-dir",
+    ) as HTMLInputElement;
     // #3451: the bundled default is empty (the server resolves its data
     // directory); the helper text names the rule, never a fixed path.
     expect(reposDir.value).toBe("");
@@ -114,25 +133,32 @@ describe("LearningRepoSettingsSection — empty repos dir (#3451)", () => {
   it.each([
     ["an empty field", ""],
     ["a whitespace-only field", "   "],
-  ])("saves %s as empty, so the server default applies", async (_label, typed) => {
-    renderSection();
-    await waitFor(() => {
-      expect(screen.getByTestId("learning-repo-settings")).toBeInTheDocument();
-    });
-    const reposDir = screen.getByTestId("learning-repo-settings-repos-dir") as HTMLInputElement;
-    await act(async () => {
-      fireEvent.change(reposDir, { target: { value: "/tmp/first" } });
-    });
-    await act(async () => {
-      fireEvent.change(reposDir, { target: { value: typed } });
-    });
-    await act(async () => {
-      fireEvent.click(screen.getByTestId("learning-repo-settings-save"));
-    });
+  ])(
+    "saves %s as empty, so the server default applies",
+    async (_label, typed) => {
+      renderSection();
+      await waitFor(() => {
+        expect(
+          screen.getByTestId("learning-repo-settings"),
+        ).toBeInTheDocument();
+      });
+      const reposDir = screen.getByTestId(
+        "learning-repo-settings-repos-dir",
+      ) as HTMLInputElement;
+      await act(async () => {
+        fireEvent.change(reposDir, { target: { value: "/tmp/first" } });
+      });
+      await act(async () => {
+        fireEvent.change(reposDir, { target: { value: typed } });
+      });
+      await act(async () => {
+        fireEvent.click(screen.getByTestId("learning-repo-settings-save"));
+      });
 
-    const fresh = await getStorage().pluginSettings.get("learning-repo");
-    expect(fresh.settings.repos_dir).toBe("");
-  });
+      const fresh = await getStorage().pluginSettings.get("learning-repo");
+      expect(fresh.settings.repos_dir).toBe("");
+    },
+  );
 });
 
 /** Test-only control: flips the UI language so the provider's ``t``
@@ -165,7 +191,9 @@ describe("LearningRepoSettingsSection — edit survives a t identity change (#14
     await waitFor(() => {
       expect(screen.getByTestId("learning-repo-settings")).toBeInTheDocument();
     });
-    const reposDir = screen.getByTestId("learning-repo-settings-repos-dir") as HTMLInputElement;
+    const reposDir = screen.getByTestId(
+      "learning-repo-settings-repos-dir",
+    ) as HTMLInputElement;
     await act(async () => {
       fireEvent.change(reposDir, { target: { value: "/my/custom/dir" } });
     });
@@ -198,7 +226,9 @@ describe("LearningRepoSettingsSection — git toggle (API mode)", () => {
     await waitFor(() => {
       expect(screen.getByTestId("learning-repo-settings")).toBeInTheDocument();
     });
-    const checkbox = screen.getByTestId("learning-repo-settings-enable-git") as HTMLInputElement;
+    const checkbox = screen.getByTestId(
+      "learning-repo-settings-enable-git",
+    ) as HTMLInputElement;
     expect(checkbox.checked).toBe(false);
     expect(checkbox.disabled).toBe(false);
     expect(screen.queryByTestId("learning-repo-git-desktop-only")).toBeNull();
@@ -209,7 +239,9 @@ describe("LearningRepoSettingsSection — git toggle (API mode)", () => {
     await waitFor(() => {
       expect(screen.getByTestId("learning-repo-settings")).toBeInTheDocument();
     });
-    const checkbox = screen.getByTestId("learning-repo-settings-enable-git") as HTMLInputElement;
+    const checkbox = screen.getByTestId(
+      "learning-repo-settings-enable-git",
+    ) as HTMLInputElement;
 
     await act(async () => {
       fireEvent.click(checkbox);

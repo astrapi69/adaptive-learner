@@ -9,7 +9,9 @@ import "@testing-library/jest-dom/vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import DiscoverSetListView, { type DiscoverListLabels } from "./DiscoverSetListView";
+import DiscoverSetListView, {
+  type DiscoverListLabels,
+} from "./DiscoverSetListView";
 import type { SearchableSet } from "../../lib/content/repos/search-index-loader";
 import type { SetDiscoveryDownloadState } from "./SetDiscoveryCard";
 
@@ -96,7 +98,9 @@ describe("DiscoverSetListView", () => {
         target_language: "de",
       }),
     ]);
-    expect(screen.getByTestId("discover-list-es-a1-langs")).toHaveTextContent("de→es");
+    expect(screen.getByTestId("discover-list-es-a1-langs")).toHaveTextContent(
+      "de→es",
+    );
     expect(screen.queryByTestId("discover-list-psy-1-langs")).toBeNull();
   });
 
@@ -113,14 +117,18 @@ describe("DiscoverSetListView", () => {
 
   it("shows Retry on error", () => {
     renderList([makeSet({ id: "fr-a1" })], { stateFor: () => "error" });
-    expect(screen.getByTestId("discover-list-fr-a1-download")).toHaveTextContent("Retry");
+    expect(
+      screen.getByTestId("discover-list-fr-a1-download"),
+    ).toHaveTextContent("Retry");
   });
 
   it("shows the present badge + a Remove button for a downloaded, removable set", () => {
     const { onRemove } = renderList([makeSet({ id: "es-a1" })], {
       isDownloaded: () => true,
     });
-    expect(screen.getByTestId("discover-list-es-a1-downloaded")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("discover-list-es-a1-downloaded"),
+    ).toBeInTheDocument();
     fireEvent.click(screen.getByTestId("discover-list-es-a1-remove"));
     expect(onRemove).toHaveBeenCalledTimes(1);
   });
@@ -130,7 +138,9 @@ describe("DiscoverSetListView", () => {
       isDownloaded: () => true,
       canRemove: () => false,
     });
-    expect(screen.getByTestId("discover-list-es-a1-downloaded")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("discover-list-es-a1-downloaded"),
+    ).toBeInTheDocument();
     expect(screen.queryByTestId("discover-list-es-a1-remove")).toBeNull();
   });
 

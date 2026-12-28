@@ -23,7 +23,8 @@ const KEY = "adaptive-learner.discover_entry";
 
 export const DISCOVER_ENTRY_KEY = KEY;
 
-export const DISCOVER_ENTRY_CHANGE_EVENT = "adaptive-learner:discover-entry-change";
+export const DISCOVER_ENTRY_CHANGE_EVENT =
+  "adaptive-learner:discover-entry-change";
 
 /** The stored explicit choice, or ``null`` when the learner has not chosen one
  *  yet (→ caller uses the default entry). An empty string is a real "Alles"

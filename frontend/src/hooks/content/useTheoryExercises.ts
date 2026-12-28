@@ -44,10 +44,13 @@ export function useTheoryExercises(
   analysis: ConversationAnalysisResult | null,
   t: Translate,
 ): TheoryExercisesState {
-  const [generatedExercises, setGeneratedExercises] = useState<ContentLessonExercise[]>([]);
+  const [generatedExercises, setGeneratedExercises] = useState<
+    ContentLessonExercise[]
+  >([]);
 
   const { isTheoryOnly, theorySteps } = useMemo(() => {
-    if (!analysis) return { isTheoryOnly: false, theorySteps: [] as TheoryStep[] };
+    if (!analysis)
+      return { isTheoryOnly: false, theorySteps: [] as TheoryStep[] };
     try {
       const baseLesson = generateLessonFromAnalysis(analysis, {
         id: "analysis-preview",
@@ -67,7 +70,10 @@ export function useTheoryExercises(
   }, [analysis, t]);
 
   const previousQuestions = useMemo(
-    () => generatedExercises.map((exercise) => exercise.sentence ?? exercise.prompt),
+    () =>
+      generatedExercises.map(
+        (exercise) => exercise.sentence ?? exercise.prompt,
+      ),
     [generatedExercises],
   );
 

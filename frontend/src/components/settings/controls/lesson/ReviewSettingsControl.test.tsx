@@ -37,8 +37,11 @@ describe("ReviewSettingsControl — also review error-free elements (#3170)", ()
     writeReviewIncludeNeverWrong(true);
     render(<ReviewSettingsControl />);
     expect(
-      (screen.getByTestId("settings-review-include-never-wrong") as HTMLInputElement)
-        .checked,
+      (
+        screen.getByTestId(
+          "settings-review-include-never-wrong",
+        ) as HTMLInputElement
+      ).checked,
     ).toBe(true);
   });
 });
@@ -46,7 +49,9 @@ describe("ReviewSettingsControl — also review error-free elements (#3170)", ()
 describe("ReviewSettingsControl — review length (#718)", () => {
   it("shows the configured length (default 10) and the 5/10/15/20 options", () => {
     render(<ReviewSettingsControl />);
-    const select = screen.getByTestId("settings-review-limit") as HTMLSelectElement;
+    const select = screen.getByTestId(
+      "settings-review-limit",
+    ) as HTMLSelectElement;
     expect(select.value).toBe("10");
     const values = Array.from(select.options).map((o) => o.value);
     expect(values).toEqual(["5", "10", "15", "20"]);

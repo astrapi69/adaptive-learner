@@ -31,7 +31,10 @@ describe("StepExamples (#1326)", () => {
 
   it("renders a code example via the shared CodeBlock", () => {
     const examples: ContentLessonExample[] = [
-      { content: "function App() {\n  return <h1>Hi</h1>;\n}", language: "jsx" },
+      {
+        content: "function App() {\n  return <h1>Hi</h1>;\n}",
+        language: "jsx",
+      },
     ];
     render(<StepExamples examples={examples} context="exercise" />);
     expect(screen.getByTestId("code-block")).toBeInTheDocument();
@@ -46,9 +49,7 @@ describe("StepExamples (#1326)", () => {
   });
 
   it("carries a context-specific test id", () => {
-    render(
-      <StepExamples examples={[{ content: "x" }]} context="theory" />,
-    );
+    render(<StepExamples examples={[{ content: "x" }]} context="theory" />);
     expect(screen.getByTestId("step-examples-theory")).toBeInTheDocument();
   });
 });

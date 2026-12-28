@@ -47,7 +47,10 @@ export function useSetSelection(): SetSelection {
 
   const clear = useCallback(() => setSelected(new Set()), []);
 
-  const isSelected = useCallback((key: string) => selected.has(key), [selected]);
+  const isSelected = useCallback(
+    (key: string) => selected.has(key),
+    [selected],
+  );
 
   const masterState = useCallback(
     (keys: string[]): MasterState => {
@@ -60,7 +63,15 @@ export function useSetSelection(): SetSelection {
   );
 
   return useMemo(
-    () => ({ selected, count: selected.size, isSelected, toggle, selectAll, clear, masterState }),
+    () => ({
+      selected,
+      count: selected.size,
+      isSelected,
+      toggle,
+      selectAll,
+      clear,
+      masterState,
+    }),
     [selected, isSelected, toggle, selectAll, clear, masterState],
   );
 }

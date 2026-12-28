@@ -100,15 +100,24 @@ describe("LessonOptionsPanel", () => {
         <span />
       </LessonOptionsPanel>,
     );
-    expect(screen.getByTestId("review-compact-options-panel")).toBeInTheDocument();
-    expect(screen.getByTestId("review-compact-options-toggle")).toBeInTheDocument();
-    expect(screen.getByTestId("review-compact-options-body")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("review-compact-options-panel"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("review-compact-options-toggle"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("review-compact-options-body"),
+    ).toBeInTheDocument();
     expect(screen.queryByTestId("lesson-options-panel")).toBeNull();
   });
 
   it("puts a leading node on the trigger's line, outside the collapsible body", () => {
     render(
-      <LessonOptionsPanel summary="" leading={<button data-testid="lead">Back</button>}>
+      <LessonOptionsPanel
+        summary=""
+        leading={<button data-testid="lead">Back</button>}
+      >
         <span data-testid="child" />
       </LessonOptionsPanel>,
     );
@@ -127,6 +136,8 @@ describe("LessonOptionsPanel", () => {
         <span />
       </LessonOptionsPanel>,
     );
-    expect(screen.getByTestId("lesson-options-toggle")).not.toHaveTextContent("·");
+    expect(screen.getByTestId("lesson-options-toggle")).not.toHaveTextContent(
+      "·",
+    );
   });
 });

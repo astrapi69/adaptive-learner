@@ -35,7 +35,9 @@ export function useShareDeepLink({
     next.delete("share");
     if (!next.has("tab")) next.set("tab", "my");
     setParams(next, { replace: true });
-    const entry = sets.find((s) => s.id === requested && s.source === USER_GENERATED_SOURCE);
+    const entry = sets.find(
+      (s) => s.id === requested && s.source === USER_GENERATED_SOURCE,
+    );
     if (entry) onShare(entry);
     // Runs once per requested id after loading; sets / onShare change
     // identity on every render of the page.

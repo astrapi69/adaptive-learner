@@ -21,10 +21,14 @@
  * has the imported context via #1122).
  */
 
-import type {ChatModelAdapter, ChatModelRunOptions, ThreadMessage} from "@assistant-ui/react";
+import type {
+  ChatModelAdapter,
+  ChatModelRunOptions,
+  ThreadMessage,
+} from "@assistant-ui/react";
 
-import {getStorage} from "../../../storage";
-import type {SessionMessageExchangeResult} from "../../../types";
+import { getStorage } from "../../../storage";
+import type { SessionMessageExchangeResult } from "../../../types";
 
 /**
  * Domain-side callbacks the thread wires into the adapter (#1126 Phase 4a).
@@ -36,16 +40,16 @@ import type {SessionMessageExchangeResult} from "../../../types";
  * stream text but silently drop the learning mechanics.
  */
 export interface SessionChatAdapterCallbacks {
-    onExchange?: (result: SessionMessageExchangeResult) => void;
-    /** #3377 - a turn that failed (transport, HTTP, storage), with the
-     *  error itself so the thread can toast it through the error-object
-     *  notify path. A user abort is not a failure and is not reported.
-     *  The error is still rethrown, so the runtime marks the message. */
-    onError?: (error: unknown) => void;
+  onExchange?: (result: SessionMessageExchangeResult) => void;
+  /** #3377 - a turn that failed (transport, HTTP, storage), with the
+   *  error itself so the thread can toast it through the error-object
+   *  notify path. A user abort is not a failure and is not reported.
+   *  The error is still rethrown, so the runtime marks the message. */
+  onError?: (error: unknown) => void;
 }
 
 function isAbort(error: unknown): boolean {
-    return error instanceof DOMException && error.name === "AbortError";
+  return error instanceof DOMException && error.name === "AbortError";
 }
 
 /**
@@ -67,24 +71,24 @@ export const OPENING_RUN_FLAG = "sessionOpening";
  * sessions with the old text, which a resumed thread would then show.
  */
 export const OPENING_TRIGGER =
-    "Begin this learning session now: ask the learner your first question " +
-    "based on the lesson and imported-chat context. Do not summarize; open " +
-    "with the next question.";
+  "Begin this learning session now: ask the learner your first question " +
+  "based on the lesson and imported-chat context. Do not summarize; open " +
+  "with the next question.";
 
 /** Concatenate the text parts of the most recent user message. */
 function lastUserText(messages: readonly ThreadMessage[]): string {
-    for (let i = messages.length - 1; i >= 0; i--) {
-        const message = messages[i];
-        if (message.role !== "user") continue;
-        return message.content
-            .map((part) =>
-                (part as {type: string; text?: string}).type === "text"
-                    ? ((part as {text?: string}).text ?? "")
-                    : "",
-            )
-            .join("");
-    }
-    return "";
+  for (let i = messages.length - 1; i >= 0; i--) {
+    const message = messages[i];
+    if (message.role !== "user") continue;
+    return message.content
+      .map((part) =>
+        (part as { type: string; text?: string }).type === "text"
+          ? ((part as { text?: string }).text ?? "")
+          : "",
+      )
+      .join("");
+  }
+  return "";
 }
 
 /**
@@ -103,79 +107,80 @@ function lastUserText(messages: readonly ThreadMessage[]): string {
  * );
  */
 export function createSessionChatAdapter(
-    sessionId: string,
-    callbacks?: SessionChatAdapterCallbacks,
+  sessionId: string,
+  callbacks?: SessionChatAdapterCallbacks,
 ): ChatModelAdapter {
-    return {
-        async *run({messages, runConfig, abortSignal}: ChatModelRunOptions) {
-            // Normal turn: the latest user message. Opening turn: no user
-            // message (startRun with parentId null), so fall back to the hidden
-            // opening trigger when the thread flagged this run as the opening.
-            const isOpening = runConfig?.custom?.[OPENING_RUN_FLAG] === true;
-            const content = lastUserText(messages) || (isOpening ? OPENING_TRIGGER : "");
-            if (!content) return;
+  return {
+    async *run({ messages, runConfig, abortSignal }: ChatModelRunOptions) {
+      // Normal turn: the latest user message. Opening turn: no user
+      // message (startRun with parentId null), so fall back to the hidden
+      // opening trigger when the thread flagged this run as the opening.
+      const isOpening = runConfig?.custom?.[OPENING_RUN_FLAG] === true;
+      const content =
+        lastUserText(messages) || (isOpening ? OPENING_TRIGGER : "");
+      if (!content) return;
 
-            // Bridge the callback-based streamMessage into an async generator:
-            // chunks land in a queue; the loop yields them as they arrive.
-            const queue: string[] = [];
-            let notify: (() => void) | null = null;
-            let finished = false;
-            let failure: unknown = null;
-            let exchange: SessionMessageExchangeResult | null = null;
-            const waitForNext = () =>
-                new Promise<void>((resolve) => {
-                    notify = resolve;
-                });
-            const wake = () => {
-                const resolve = notify;
-                notify = null;
-                resolve?.();
-            };
+      // Bridge the callback-based streamMessage into an async generator:
+      // chunks land in a queue; the loop yields them as they arrive.
+      const queue: string[] = [];
+      let notify: (() => void) | null = null;
+      let finished = false;
+      let failure: unknown = null;
+      let exchange: SessionMessageExchangeResult | null = null;
+      const waitForNext = () =>
+        new Promise<void>((resolve) => {
+          notify = resolve;
+        });
+      const wake = () => {
+        const resolve = notify;
+        notify = null;
+        resolve?.();
+      };
 
-            const streamed = getStorage()
-                .session.streamMessage(
-                    sessionId,
-                    {role: "user", content},
-                    {
-                        onChunk: (delta) => {
-                            queue.push(delta);
-                            wake();
-                        },
-                        onDone: (result) => {
-                            exchange = result;
-                            finished = true;
-                            wake();
-                        },
-                        signal: abortSignal,
-                    },
-                )
-                .catch((error) => {
-                    failure = error;
-                    finished = true;
-                    wake();
-                });
+      const streamed = getStorage()
+        .session.streamMessage(
+          sessionId,
+          { role: "user", content },
+          {
+            onChunk: (delta) => {
+              queue.push(delta);
+              wake();
+            },
+            onDone: (result) => {
+              exchange = result;
+              finished = true;
+              wake();
+            },
+            signal: abortSignal,
+          },
+        )
+        .catch((error) => {
+          failure = error;
+          finished = true;
+          wake();
+        });
 
-            let accumulated = "";
-            while (true) {
-                if (queue.length > 0) {
-                    accumulated += queue.shift();
-                    yield {content: [{type: "text" as const, text: accumulated}]};
-                    continue;
-                }
-                if (finished) break;
-                await waitForNext();
-            }
+      let accumulated = "";
+      while (true) {
+        if (queue.length > 0) {
+          accumulated += queue.shift();
+          yield { content: [{ type: "text" as const, text: accumulated }] };
+          continue;
+        }
+        if (finished) break;
+        await waitForNext();
+      }
 
-            await streamed;
-            if (failure) {
-                if (!isAbort(failure)) callbacks?.onError?.(failure);
-                throw failure;
-            }
+      await streamed;
+      if (failure) {
+        if (!isAbort(failure)) callbacks?.onError?.(failure);
+        throw failure;
+      }
 
-            // Feed the completed turn to the session shell so it advances the
-            // cycle step, surfaces the step-evaluation verdict, and fires the
-            // auto-loop / step-advance toasts, parity with the legacy path.
-            if (exchange) callbacks?.onExchange?.(exchange);
-        },
-    };
+      // Feed the completed turn to the session shell so it advances the
+      // cycle step, surfaces the step-evaluation verdict, and fires the
+      // auto-loop / step-advance toasts, parity with the legacy path.
+      if (exchange) callbacks?.onExchange?.(exchange);
+    },
+  };
 }

@@ -58,7 +58,9 @@ function indexedSet(id: string, repo: string): SearchableSet {
 }
 
 function deps(indices: Record<string, SearchableSet[]>, online = true) {
-  const fetchIndex = vi.fn(async (repo: SearchIndexRepo) => indices[repo.url] ?? []);
+  const fetchIndex = vi.fn(
+    async (repo: SearchIndexRepo) => indices[repo.url] ?? [],
+  );
   return {
     collectRepos: async () => [OFFICIAL, AI, BOOKS],
     fetchIndex,
@@ -106,7 +108,10 @@ describe("findSetInRegistry", () => {
       "buch-1",
       deps({ [BOOKS.url]: [indexedSet("buch-1", "astrapi69/alc-books")] }),
     );
-    expect(result).toMatchObject({ status: "found", repo: { branch: "release" } });
+    expect(result).toMatchObject({
+      status: "found",
+      repo: { branch: "release" },
+    });
   });
 
   it("does not read the official repo, whose sets the app lists already", async () => {
@@ -140,20 +145,28 @@ describe("findSetInRegistry", () => {
   ])("reports absent for %s while online", async (_label, setId) => {
     const result = await findSetInRegistry(
       setId,
-      deps({ [AI.url]: [indexedSet("ki-einsteiger-from-de", "astrapi69/alc-ai")] }),
+      deps({
+        [AI.url]: [indexedSet("ki-einsteiger-from-de", "astrapi69/alc-ai")],
+      }),
     );
     expect(result).toEqual({ status: "absent" });
   });
 
   it("reports unreachable when nothing matched and the browser is offline", async () => {
-    const result = await findSetInRegistry("ki-einsteiger-from-de", deps({}, false));
+    const result = await findSetInRegistry(
+      "ki-einsteiger-from-de",
+      deps({}, false),
+    );
     expect(result).toEqual({ status: "unreachable" });
   });
 
   it("still returns a set from a cached index while offline", async () => {
     const result = await findSetInRegistry(
       "ki-einsteiger-from-de",
-      deps({ [AI.url]: [indexedSet("ki-einsteiger-from-de", "astrapi69/alc-ai")] }, false),
+      deps(
+        { [AI.url]: [indexedSet("ki-einsteiger-from-de", "astrapi69/alc-ai")] },
+        false,
+      ),
     );
     expect(result).toMatchObject({ status: "found" });
   });
@@ -183,8 +196,13 @@ describe("findSetInRegistry", () => {
         repo: { url: BOOKS.url, branch: "release" },
       });
       // The second round is the one forced reload, not a background refresh.
-      const refreshCalls = d.fetchIndex.mock.calls.filter(([, opts]) => opts?.forceRefresh);
-      expect(refreshCalls.map(([repo]) => repo.url)).toEqual([AI.url, BOOKS.url]);
+      const refreshCalls = d.fetchIndex.mock.calls.filter(
+        ([, opts]) => opts?.forceRefresh,
+      );
+      expect(refreshCalls.map(([repo]) => repo.url)).toEqual([
+        AI.url,
+        BOOKS.url,
+      ]);
     });
 
     it("does not force a reload when the cached index already carries the set", async () => {
@@ -195,7 +213,9 @@ describe("findSetInRegistry", () => {
       const result = await findSetInRegistry("ki-einsteiger-from-de", d);
       expect(result).toMatchObject({ status: "found" });
       expect(d.fetchIndex).toHaveBeenCalledTimes(2);
-      expect(d.fetchIndex.mock.calls.every(([, opts]) => !opts?.forceRefresh)).toBe(true);
+      expect(
+        d.fetchIndex.mock.calls.every(([, opts]) => !opts?.forceRefresh),
+      ).toBe(true);
     });
 
     it("reports absent after one forced reload when no repo carries the id", async () => {
@@ -204,14 +224,22 @@ describe("findSetInRegistry", () => {
       expect(result).toEqual({ status: "absent" });
       // Exactly one reload: two rounds over the two registry repos.
       expect(d.fetchIndex).toHaveBeenCalledTimes(4);
-      expect(d.fetchIndex.mock.calls.filter(([, opts]) => opts?.forceRefresh)).toHaveLength(2);
+      expect(
+        d.fetchIndex.mock.calls.filter(([, opts]) => opts?.forceRefresh),
+      ).toHaveLength(2);
     });
 
     it("reports unreachable offline without attempting a forced reload", async () => {
-      const d = depsWithNetwork({}, { [AI.url]: [indexedSet("x", "astrapi69/alc-ai")] }, false);
+      const d = depsWithNetwork(
+        {},
+        { [AI.url]: [indexedSet("x", "astrapi69/alc-ai")] },
+        false,
+      );
       const result = await findSetInRegistry("x", d);
       expect(result).toEqual({ status: "unreachable" });
-      expect(d.fetchIndex.mock.calls.every(([, opts]) => !opts?.forceRefresh)).toBe(true);
+      expect(
+        d.fetchIndex.mock.calls.every(([, opts]) => !opts?.forceRefresh),
+      ).toBe(true);
     });
   });
 });

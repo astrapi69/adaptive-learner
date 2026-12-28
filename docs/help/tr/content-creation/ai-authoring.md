@@ -35,7 +35,7 @@ Kurallar:
 - Markdown `body` içeren en az bir kuram adımı ve en az iki farklı türden en az beş alıştırma.
 - Her `card_ids` girdisi `cards` içinde var olan bir kartı gösterir.
 - `free_text` en az iki kabul edilen yanıt, `matching` en az üç çift, `multiple_choice` tam olarak biri doğru olan en az iki seçenek içerir.
-- `stable_id` alanları ekleme.
+- `stable_id` alanları ve `$schema` anahtarı ekleme.
 - Gerçek karakterler yaz (ä, é, ñ, ß), asla ASCII karşılıkları değil.
 - Bir dil dersinde öğrenilen dil ile açıklama dili farklı olmalı.
 - Yalnızca emin olduğun bilgileri yaz. Emin değilsen öğeyi çıkar.
@@ -44,12 +44,22 @@ Kurallar:
 ## Sonucu kullanmadan önce denetle
 
 - Dersi kendin oku. Bir yapay zeka bilgi uydurabilir ya da birden çok doğru yanıttan yalnızca birini kabul edebilir; içerikten sen sorumlusun.
-- [İçerik şablonunu](https://github.com/astrapi69/adaptive-learner-content-template) kopyala, dosyayı bir sete koy ve `make validate` (yapı ve şema) ile `make lint` (motorun kuralları ve kalite alt sınırları) çalıştır. İkisi de şablonun [başlangıç kılavuzunda](https://github.com/astrapi69/adaptive-learner-content-template/blob/main/docs/GETTING-STARTED.md) anlatılır. <!-- doc-ref-exempt: make targets of the content template repository, not of this repo -->
+- Uygulama, dersi içe aktardığında biçimi denetler (aşağıya bkz.). Dersleri bir set olarak yayımlamadan önce ayrıca [içerik şablonunu](https://github.com/astrapi69/adaptive-learner-content-template) kopyala, dosyayı bir sete koy ve `make validate` (yapı ve şema) ile `make lint` (motorun kuralları ve kalite alt sınırları) çalıştır. İkisi de şablonun [başlangıç kılavuzunda](https://github.com/astrapi69/adaptive-learner-content-template/blob/main/docs/GETTING-STARTED.md) anlatılır. <!-- doc-ref-exempt: make targets of the content template repository, not of this repo -->
 - İsteğe bağlı olarak ikinci bir yapay zekanın dersi şablonun [inceleme istemiyle](https://github.com/astrapi69/adaptive-learner-content-template/blob/main/docs/ai-review-prompt-template.md) denetlemesini sağla; yalnızca yapıyı değil, içeriği ve ifadeyi de denetler.
-- Dersi uygulamada kullanmak için kendi içerik reposuna koy, bkz. [Birden Çok İçerik Repository'si](../features/content-repos.md).
+
+## Dersi uygulamada kullan
+
+1. Yapay zekanın yanıtındaki kod bloğunun içeriğini, önündeki ve arkasındaki üç ters tırnak olmadan kopyala ve adı `.json` ile biten bir dosya olarak kaydet, örneğin `ders.json`.
+2. Uygulamada **İçe aktar** (`/import`) sayfasını aç ve **Ders içe aktar** düğmesine tıkla. Dosyayı seç.
+3. Uygulama, herhangi bir şey kaydetmeden önce dosyayı ders biçimine göre denetler. Dosya uyuyorsa bir önizleme başlığı, dili ve alıştırma sayısını gösterir; **İçe aktar** düğmesine tıkla. Ders aynı sayfada **Derslerim** altında görünür; oynatmaya ve ders oluşturma sihirbazında düzenlemeye hazırdır.
+
+Dosya biçime uymuyorsa uygulama **Geçersiz dosya** gösterir ve bulduğu ilk sorunun teknik bir açıklamasını verir, örneğin eksik bir alan ya da derste olmayan bir kartı gösteren bir alıştırma. Bu mesajı sohbete yapıştır ve yapay zekadan dosyayı düzeltmesini iste. Düzeltilmiş dosyayı içe aktardığında uygulama bu başlıkta bir dersin zaten var olduğunu görür ve **Üzerine yaz** mı yoksa **Kopya olarak içe aktar** mı istediğini sorar.
+
+Bir `.json` dosyası bir ders içerir. **Derslerim** altında birden çok dersini tek bir sette birleştirebilirsin, bkz. [Derslerim](../user-guide/my-lessons.md). Dersleri başkalarına indirilecek bir set olarak sunmak için kendi içerik reposuna koy, bkz. [Birden Çok İçerik Repository'si](../features/content-repos.md).
 
 ## İlgili sayfalar
 
+- [Derslerim](../user-guide/my-lessons.md) - kendi derslerini içe aktar, oynat, düzenle ve birleştir
 - [Ders oluşturma - genel bakış](overview.md)
 - [Ders içeriği oluşturma (Geliştirici)](../developer/authoring-content.md) - şema ayrıntıları, asset'ler, kod/formül kartları
 - [Birden Çok İçerik Repository'si](../features/content-repos.md) - kendi repoyu bağla

@@ -35,7 +35,7 @@ Rules:
 - At least one theory step with a Markdown `body`, and at least five exercises of at least two different types.
 - Every `card_ids` entry names a card that exists in `cards`.
 - `free_text` has at least two accepted answers, `matching` at least three pairs, `multiple_choice` at least two options with exactly one correct option.
-- Do not add `stable_id` fields.
+- Do not add `stable_id` fields and no `$schema` key.
 - Write real characters (ä, é, ñ, ß), never ASCII substitutes.
 - For a language lesson, the learned language and the explanation language must differ.
 - State only facts you are sure of. If you are unsure, leave the item out.
@@ -44,12 +44,22 @@ Rules:
 ## Check the result before you use it
 
 - Read the lesson yourself. An AI can invent facts or accept only one of several correct answers; you are responsible for the content.
-- Copy the [content template](https://github.com/astrapi69/adaptive-learner-content-template), put the file into a set and run `make validate` (structure and schema) and `make lint` (the engine's rules and quality minimums). Both are described in its [getting started guide](https://github.com/astrapi69/adaptive-learner-content-template/blob/main/docs/GETTING-STARTED.md). <!-- doc-ref-exempt: make targets of the content template repository, not of this repo -->
+- The app checks the format when you import the lesson (see below). Before you publish lessons as a set, also copy the [content template](https://github.com/astrapi69/adaptive-learner-content-template), put the file into a set and run `make validate` (structure and schema) and `make lint` (the engine's rules and quality minimums). Both are described in its [getting started guide](https://github.com/astrapi69/adaptive-learner-content-template/blob/main/docs/GETTING-STARTED.md). <!-- doc-ref-exempt: make targets of the content template repository, not of this repo -->
 - Optionally let a second AI review the lesson with the template's [review prompt](https://github.com/astrapi69/adaptive-learner-content-template/blob/main/docs/ai-review-prompt-template.md); it checks content and wording, not only structure.
-- To use the lesson in the app, put it into your own content repository, see [Multiple content repositories](../features/content-repos.md).
+
+## Use the lesson in the app
+
+1. Copy the content of the AI's code block, without the three backticks around it, and save it as a file whose name ends in `.json`, for example `lesson.json`.
+2. In the app, open **Import** (`/import`) and click **Import Lesson**. Choose the file.
+3. The app checks the file against the lesson format before it saves anything. If the file fits, a preview shows the title, the language and the number of exercises; click **Import**. The lesson appears under **My Lessons** on the same page, ready to play and to edit in the Lesson Creator.
+
+If the file does not fit the format, the app shows **Invalid file** with a technical description of the first problem it found, for example a missing field or an exercise that names a card the lesson does not have. Paste that message into the chat and ask the AI to correct the file. When you import the corrected file, the app sees that a lesson with this title already exists and asks whether to **Overwrite** it or **Import as copy**.
+
+A `.json` file holds one lesson. Under **My Lessons** you can combine several of your lessons into one set, see [My Lessons](../user-guide/my-lessons.md). To offer lessons to others as a set to download, put them into your own content repository, see [Multiple content repositories](../features/content-repos.md).
 
 ## Related pages
 
+- [My Lessons](../user-guide/my-lessons.md) - import, play, edit and combine your own lessons
 - [Creating lessons - overview](overview.md)
 - [Authoring lesson content (developer)](../developer/authoring-content.md) - schema details, assets, code and formula cards
 - [Multiple content repositories](../features/content-repos.md) - connect your own repository

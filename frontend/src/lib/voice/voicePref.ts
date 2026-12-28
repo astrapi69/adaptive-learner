@@ -45,67 +45,68 @@ export const VOICE_PREF_BLOCK_KEY = "adaptive-learner.voice.prefs";
  * backwards compatibility with callers/tests that seed a legacy value.
  */
 const LEGACY_KEYS = {
-    ttsEnabled: "adaptive-learner.voice.tts_enabled",
-    sttEnabled: "adaptive-learner.voice.stt_enabled",
-    // #3872: the switch behind this key is gone, since no code ever spoke an
-    // AI answer. The key stays listed so the migration still removes it.
-    autoPlay: "adaptive-learner.voice.auto_play_ai",
-    rate: "adaptive-learner.voice.tts_rate",
-    pitch: "adaptive-learner.voice.tts_pitch",
-    voiceName: "adaptive-learner.voice.tts_voice_name",
-    sttLang: "adaptive-learner.voice.stt_lang_override",
-    pronunciation: "adaptive-learner.voice.pronunciation_enabled",
-    lessonSpeed: "adaptive-learner.voice.lesson_speed",
-    lessonAutoRead: "adaptive-learner.voice.lesson_autoread",
+  ttsEnabled: "adaptive-learner.voice.tts_enabled",
+  sttEnabled: "adaptive-learner.voice.stt_enabled",
+  // #3872: the switch behind this key is gone, since no code ever spoke an
+  // AI answer. The key stays listed so the migration still removes it.
+  autoPlay: "adaptive-learner.voice.auto_play_ai",
+  rate: "adaptive-learner.voice.tts_rate",
+  pitch: "adaptive-learner.voice.tts_pitch",
+  voiceName: "adaptive-learner.voice.tts_voice_name",
+  sttLang: "adaptive-learner.voice.stt_lang_override",
+  pronunciation: "adaptive-learner.voice.pronunciation_enabled",
+  lessonSpeed: "adaptive-learner.voice.lesson_speed",
+  lessonAutoRead: "adaptive-learner.voice.lesson_autoread",
 } as const;
 
 export interface VoicePrefs {
-    ttsEnabled: boolean;
-    sttEnabled: boolean;
-    ttsRate: number;
-    ttsPitch: number;
-    ttsVoiceName: string;
-    sttLangOverride: string;
-    pronunciationEnabled: boolean;
-    lessonSpeed: number;
-    lessonAutoRead: boolean;
+  ttsEnabled: boolean;
+  sttEnabled: boolean;
+  ttsRate: number;
+  ttsPitch: number;
+  ttsVoiceName: string;
+  sttLangOverride: string;
+  pronunciationEnabled: boolean;
+  lessonSpeed: number;
+  lessonAutoRead: boolean;
 }
 
 function defaults(): VoicePrefs {
-    return {
-        ttsEnabled: true,
-        sttEnabled: true,
-        ttsRate: 1.0,
-        ttsPitch: 1.0,
-        ttsVoiceName: "",
-        sttLangOverride: "",
-        pronunciationEnabled: true,
-        lessonSpeed: 1.0,
-        lessonAutoRead: false,
-    };
+  return {
+    ttsEnabled: true,
+    sttEnabled: true,
+    ttsRate: 1.0,
+    ttsPitch: 1.0,
+    ttsVoiceName: "",
+    sttLangOverride: "",
+    pronunciationEnabled: true,
+    lessonSpeed: 1.0,
+    lessonAutoRead: false,
+  };
 }
 
 function coerceBool(value: unknown, fallback: boolean): boolean {
-    if (value === true || value === "true") return true;
-    if (value === false || value === "false") return false;
-    return fallback;
+  if (value === true || value === "true") return true;
+  if (value === false || value === "false") return false;
+  return fallback;
 }
 
 function coerceNumber(
-    value: unknown,
-    fallback: number,
-    min: number,
-    max: number,
+  value: unknown,
+  fallback: number,
+  min: number,
+  max: number,
 ): number {
-    const parsed = typeof value === "number" ? value : Number.parseFloat(String(value));
-    if (Number.isFinite(parsed) && parsed >= min && parsed <= max) {
-        return parsed;
-    }
-    return fallback;
+  const parsed =
+    typeof value === "number" ? value : Number.parseFloat(String(value));
+  if (Number.isFinite(parsed) && parsed >= min && parsed <= max) {
+    return parsed;
+  }
+  return fallback;
 }
 
 function coerceString(value: unknown, fallback: string): string {
-    return typeof value === "string" ? value : fallback;
+  return typeof value === "string" ? value : fallback;
 }
 
 /**
@@ -115,21 +116,21 @@ function coerceString(value: unknown, fallback: string): string {
  * identical validation.
  */
 function coercePrefs(raw: Record<string, unknown>): VoicePrefs {
-    const base = defaults();
-    return {
-        ttsEnabled: coerceBool(raw.ttsEnabled, base.ttsEnabled),
-        sttEnabled: coerceBool(raw.sttEnabled, base.sttEnabled),
-        ttsRate: coerceNumber(raw.ttsRate, base.ttsRate, 0.5, 2.0),
-        ttsPitch: coerceNumber(raw.ttsPitch, base.ttsPitch, 0.5, 2.0),
-        ttsVoiceName: coerceString(raw.ttsVoiceName, base.ttsVoiceName),
-        sttLangOverride: coerceString(raw.sttLangOverride, base.sttLangOverride),
-        pronunciationEnabled: coerceBool(
-            raw.pronunciationEnabled,
-            base.pronunciationEnabled,
-        ),
-        lessonSpeed: coerceNumber(raw.lessonSpeed, base.lessonSpeed, 0.1, 4.0),
-        lessonAutoRead: coerceBool(raw.lessonAutoRead, base.lessonAutoRead),
-    };
+  const base = defaults();
+  return {
+    ttsEnabled: coerceBool(raw.ttsEnabled, base.ttsEnabled),
+    sttEnabled: coerceBool(raw.sttEnabled, base.sttEnabled),
+    ttsRate: coerceNumber(raw.ttsRate, base.ttsRate, 0.5, 2.0),
+    ttsPitch: coerceNumber(raw.ttsPitch, base.ttsPitch, 0.5, 2.0),
+    ttsVoiceName: coerceString(raw.ttsVoiceName, base.ttsVoiceName),
+    sttLangOverride: coerceString(raw.sttLangOverride, base.sttLangOverride),
+    pronunciationEnabled: coerceBool(
+      raw.pronunciationEnabled,
+      base.pronunciationEnabled,
+    ),
+    lessonSpeed: coerceNumber(raw.lessonSpeed, base.lessonSpeed, 0.1, 4.0),
+    lessonAutoRead: coerceBool(raw.lessonAutoRead, base.lessonAutoRead),
+  };
 }
 
 /**
@@ -137,43 +138,43 @@ function coercePrefs(raw: Record<string, unknown>): VoicePrefs {
  * built prefs plus whether ANY legacy key was present (so the caller knows
  * if there is something to migrate + clean up).
  */
-function readLegacyPrefs(): {prefs: VoicePrefs; found: boolean} {
-    let found = false;
-    const raw: Record<string, unknown> = {};
-    const pick = (field: keyof VoicePrefs, key: string) => {
-        const value = localStorage.getItem(key);
-        if (value !== null) {
-            found = true;
-            raw[field] = value;
-        }
-    };
-    pick("ttsEnabled", LEGACY_KEYS.ttsEnabled);
-    pick("sttEnabled", LEGACY_KEYS.sttEnabled);
-    pick("ttsRate", LEGACY_KEYS.rate);
-    pick("ttsPitch", LEGACY_KEYS.pitch);
-    pick("ttsVoiceName", LEGACY_KEYS.voiceName);
-    pick("sttLangOverride", LEGACY_KEYS.sttLang);
-    pick("pronunciationEnabled", LEGACY_KEYS.pronunciation);
-    pick("lessonSpeed", LEGACY_KEYS.lessonSpeed);
-    pick("lessonAutoRead", LEGACY_KEYS.lessonAutoRead);
-    // Read by nothing any more (#3872), but its presence still starts the
-    // cleanup, or a browser holding only this key would keep it for good.
-    if (localStorage.getItem(LEGACY_KEYS.autoPlay) !== null) found = true;
-    return {prefs: coercePrefs(raw), found};
+function readLegacyPrefs(): { prefs: VoicePrefs; found: boolean } {
+  let found = false;
+  const raw: Record<string, unknown> = {};
+  const pick = (field: keyof VoicePrefs, key: string) => {
+    const value = localStorage.getItem(key);
+    if (value !== null) {
+      found = true;
+      raw[field] = value;
+    }
+  };
+  pick("ttsEnabled", LEGACY_KEYS.ttsEnabled);
+  pick("sttEnabled", LEGACY_KEYS.sttEnabled);
+  pick("ttsRate", LEGACY_KEYS.rate);
+  pick("ttsPitch", LEGACY_KEYS.pitch);
+  pick("ttsVoiceName", LEGACY_KEYS.voiceName);
+  pick("sttLangOverride", LEGACY_KEYS.sttLang);
+  pick("pronunciationEnabled", LEGACY_KEYS.pronunciation);
+  pick("lessonSpeed", LEGACY_KEYS.lessonSpeed);
+  pick("lessonAutoRead", LEGACY_KEYS.lessonAutoRead);
+  // Read by nothing any more (#3872), but its presence still starts the
+  // cleanup, or a browser holding only this key would keep it for good.
+  if (localStorage.getItem(LEGACY_KEYS.autoPlay) !== null) found = true;
+  return { prefs: coercePrefs(raw), found };
 }
 
 function removeLegacyKeys(): void {
-    for (const key of Object.values(LEGACY_KEYS)) {
-        localStorage.removeItem(key);
-    }
+  for (const key of Object.values(LEGACY_KEYS)) {
+    localStorage.removeItem(key);
+  }
 }
 
 function persistBlock(prefs: VoicePrefs): void {
-    try {
-        localStorage.setItem(VOICE_PREF_BLOCK_KEY, JSON.stringify(prefs));
-    } catch {
-        /* localStorage unavailable — best effort */
-    }
+  try {
+    localStorage.setItem(VOICE_PREF_BLOCK_KEY, JSON.stringify(prefs));
+  } catch {
+    /* localStorage unavailable — best effort */
+  }
 }
 
 /**
@@ -183,21 +184,21 @@ function persistBlock(prefs: VoicePrefs): void {
  * no legacy keys) returns the defaults WITHOUT writing. Never throws.
  */
 function loadBlock(): VoicePrefs {
-    try {
-        const rawBlock = localStorage.getItem(VOICE_PREF_BLOCK_KEY);
-        if (rawBlock !== null) {
-            const parsed = JSON.parse(rawBlock) as Record<string, unknown>;
-            return coercePrefs(parsed ?? {});
-        }
-        const {prefs, found} = readLegacyPrefs();
-        if (found) {
-            persistBlock(prefs);
-            removeLegacyKeys();
-        }
-        return prefs;
-    } catch {
-        return defaults();
+  try {
+    const rawBlock = localStorage.getItem(VOICE_PREF_BLOCK_KEY);
+    if (rawBlock !== null) {
+      const parsed = JSON.parse(rawBlock) as Record<string, unknown>;
+      return coercePrefs(parsed ?? {});
     }
+    const { prefs, found } = readLegacyPrefs();
+    if (found) {
+      persistBlock(prefs);
+      removeLegacyKeys();
+    }
+    return prefs;
+  } catch {
+    return defaults();
+  }
 }
 
 /**
@@ -206,51 +207,54 @@ function loadBlock(): VoicePrefs {
  * consolidated block on first access.
  */
 export function readVoicePrefs(): VoicePrefs {
-    return loadBlock();
+  return loadBlock();
 }
 
 /** Update a single field in the consolidated block (read-merge-write). */
-function patch<K extends keyof VoicePrefs>(field: K, value: VoicePrefs[K]): void {
-    const block = loadBlock();
-    block[field] = value;
-    persistBlock(block);
+function patch<K extends keyof VoicePrefs>(
+  field: K,
+  value: VoicePrefs[K],
+): void {
+  const block = loadBlock();
+  block[field] = value;
+  persistBlock(block);
 }
 
 export function writeTtsEnabled(v: boolean): void {
-    patch("ttsEnabled", v);
+  patch("ttsEnabled", v);
 }
 /** Persist whether STT (voice dictation) is enabled. */
 export function writeSttEnabled(v: boolean): void {
-    patch("sttEnabled", v);
+  patch("sttEnabled", v);
 }
 /** Persist the TTS speaking rate (clamped to 0.5..2.0). */
 export function writeTtsRate(v: number): void {
-    patch("ttsRate", Math.max(0.5, Math.min(2.0, v)));
+  patch("ttsRate", Math.max(0.5, Math.min(2.0, v)));
 }
 /** Persist the TTS pitch (clamped to 0.5..2.0). */
 export function writeTtsPitch(v: number): void {
-    patch("ttsPitch", Math.max(0.5, Math.min(2.0, v)));
+  patch("ttsPitch", Math.max(0.5, Math.min(2.0, v)));
 }
 /** Persist the preferred TTS voice name ("" = the local-first pick by lang). */
 export function writeTtsVoiceName(v: string): void {
-    patch("ttsVoiceName", v);
+  patch("ttsVoiceName", v);
 }
 /** Persist the STT language override ("" = use the project / user lang). */
 export function writeSttLangOverride(v: string): void {
-    patch("sttLangOverride", v);
+  patch("sttLangOverride", v);
 }
 /** Persist whether the pronunciation page is enabled. */
 export function writePronunciationEnabled(v: boolean): void {
-    patch("pronunciationEnabled", v);
+  patch("pronunciationEnabled", v);
 }
 /** Persist the inline lesson read-aloud speed multiplier. The read-aloud
  *  engine clamps the value to its offered set; this stores it verbatim. */
 export function writeLessonSpeed(v: number): void {
-    patch("lessonSpeed", v);
+  patch("lessonSpeed", v);
 }
 /** Persist whether the lesson auto-reads each step on display. */
 export function writeLessonAutoRead(v: boolean): void {
-    patch("lessonAutoRead", v);
+  patch("lessonAutoRead", v);
 }
 
 /**

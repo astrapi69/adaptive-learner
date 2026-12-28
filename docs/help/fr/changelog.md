@@ -1,10 +1,36 @@
-# Quoi de neuf (v1.61 – v2.19)
+# Quoi de neuf (v1.61 – v2.20)
 
 Un aperçu orienté utilisateur des versions depuis la v1.61.0. Les
 notes techniques complètes par version se trouvent sous
 [GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases).
 
 ---
+
+## v2.20.0 - Des tableaux deviennent des leçons, un savoir qui reste
+
+- **Importer un tableau** : sous Contenu > Importer, colle des cellules
+  d'Excel, de LibreOffice ou de Google Sheets, ou choisis un fichier CSV.
+  Indique ce que contient chaque colonne, et l'application crée les leçons.
+- **Envoyer un set** : « Envoyer » sur un de tes sets ouvre le menu de
+  partage de ton appareil avec le set en fichier.
+- **Aperçu pendant l'écriture** : le créateur de leçons montre l'exercice
+  tel que l'apprenant le verra, à côté de l'éditeur ou, sur un téléphone,
+  derrière un bouton de bascule.
+- **Banque de mots** : on peut répondre à un texte à trous avec les mots
+  d'une banque, sans taper. Dans le créateur de leçons, tu choisis comment
+  on répond.
+- **Ce qui reste** : la page des statistiques montre combien de révisions
+  dues tu as réussies sans indice, et combien cela fait par heure
+  d'apprentissage.
+- **Sauvegardes plus petites** : les sets téléchargés entrent dans la
+  sauvegarde comme référence et sont téléchargés à nouveau lors de la
+  restauration. Avec « Inclure le contenu téléchargé », ils y entrent en
+  entier. Le format de sauvegarde est maintenant 1.12.0 ; les sauvegardes
+  plus anciennes peuvent toujours être restaurées.
+- **Corrigé** : une leçon terminée ne réapparaît plus comme en pause. Choisir
+  une option ne fait plus défiler la page. La lecture à voix haute n'utilise
+  plus une voix d'une autre langue. Une leçon défectueuse ne cache plus les
+  autres leçons de son set.
 
 ## v2.19.0 - Un plan du jour, une révision avec contexte
 

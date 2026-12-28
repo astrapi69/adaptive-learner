@@ -92,7 +92,10 @@ export const dexiePronunciation: IStorageService["pronunciation"] = {
       language: args.language,
     });
     if (!verdict) {
-      throw new ApiError(502, "Could not score that attempt. Please try again.");
+      throw new ApiError(
+        502,
+        "Could not score that attempt. Please try again.",
+      );
     }
     return verdict;
   },

@@ -90,9 +90,13 @@ describe("CacheManagementSection", () => {
       bytes: 2 * 1024 * 1024,
       lessonCount: 3,
     });
-    vi.spyOn(cacheInfo, "clearLessonCache").mockRejectedValue(new Error("SecurityError"));
+    vi.spyOn(cacheInfo, "clearLessonCache").mockRejectedValue(
+      new Error("SecurityError"),
+    );
     render(<CacheManagementSection />);
-    await waitFor(() => expect(screen.getByTestId("cache-clear-button")).toBeEnabled());
+    await waitFor(() =>
+      expect(screen.getByTestId("cache-clear-button")).toBeEnabled(),
+    );
     act(() => {
       screen.getByTestId("cache-clear-button").click();
     });

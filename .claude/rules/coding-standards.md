@@ -62,7 +62,7 @@ text is written, not only in code - see `text-formatting.md`.
 
 - Indentation: 4 spaces (Python), 2 spaces (TypeScript/CSS).
 - Pre-commit hooks run ruff lint + format on `backend/app/` and ESLint on `frontend/src/`, see code-hygiene.md.
-- Prettier (TypeScript) is a non-blocking CI step until the #3270 reformat.
+- Prettier (TypeScript/CSS) is a blocking CI step since the #3270 reformat; run `bun run format` before pushing.
 
 ## Git
 

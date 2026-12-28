@@ -1,6 +1,6 @@
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
-import {canInstall, subscribeInstall} from "../../lib/pwa/install";
+import { canInstall, subscribeInstall } from "../../lib/pwa/install";
 
 /**
  * Reactive "can the app be installed right now?" flag (#604), backed by
@@ -8,7 +8,7 @@ import {canInstall, subscribeInstall} from "../../lib/pwa/install";
  * ``beforeinstallprompt`` / ``appinstalled``.
  */
 export function useInstallAvailable(): boolean {
-    const [available, setAvailable] = useState<boolean>(() => canInstall());
-    useEffect(() => subscribeInstall(() => setAvailable(canInstall())), []);
-    return available;
+  const [available, setAvailable] = useState<boolean>(() => canInstall());
+  useEffect(() => subscribeInstall(() => setAvailable(canInstall())), []);
+  return available;
 }

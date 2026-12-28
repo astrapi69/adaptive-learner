@@ -54,8 +54,8 @@ describe("deleteLearningDataDexie (#1445)", () => {
     const p1 = await seedProgress("jane/repo", "waehrung", "01.json");
     const p2 = await seedProgress("jane/repo", "waehrung", "02.json");
     await recordElementAttemptsDexie(USER, [
-      attempt({set_id: "waehrung", element_key: "geld"}),
-      attempt({set_id: "waehrung", element_key: "wert"}),
+      attempt({ set_id: "waehrung", element_key: "geld" }),
+      attempt({ set_id: "waehrung", element_key: "wert" }),
     ]);
 
     const result = await deleteLearningDataDexie(USER, {
@@ -74,8 +74,8 @@ describe("deleteLearningDataDexie (#1445)", () => {
     const gone = await seedProgress("jane/repo", "waehrung", "01.json");
     await seedProgress("bob/keep", "other-set", "01.json");
     await recordElementAttemptsDexie(USER, [
-      attempt({set_id: "waehrung", element_key: "geld"}),
-      attempt({set_id: "other-set", element_key: "keep-me"}),
+      attempt({ set_id: "waehrung", element_key: "geld" }),
+      attempt({ set_id: "other-set", element_key: "keep-me" }),
     ]);
 
     await deleteLearningDataDexie(USER, {
@@ -100,7 +100,7 @@ describe("deleteLearningDataDexie (#1445)", () => {
       mark_paused: true,
     });
     await recordElementAttemptsDexie("user-2", [
-      attempt({set_id: "waehrung", element_key: "geld"}),
+      attempt({ set_id: "waehrung", element_key: "geld" }),
     ]);
 
     await deleteLearningDataDexie(USER, {
@@ -127,7 +127,7 @@ describe("deleteLearningDataDexie (#1445)", () => {
       lessonProgressIds: [],
       setIds: [],
     });
-    expect(result).toEqual({lessonsDeleted: 0, cardsDeleted: 0});
+    expect(result).toEqual({ lessonsDeleted: 0, cardsDeleted: 0 });
   });
 });
 
@@ -136,15 +136,27 @@ describe("deleteLearningDataDexie lessonCards (#2064 single-lesson delete)", () 
     const p1 = await seedProgress("user-generated", "book42", "01-intro.json");
     await seedProgress("user-generated", "book42", "02-body.json");
     await recordElementAttemptsDexie(USER, [
-      attempt({set_id: "book42", lesson_id: "01-intro.json", element_key: "a"}),
-      attempt({set_id: "book42", lesson_id: "01-intro.json", element_key: "b"}),
-      attempt({set_id: "book42", lesson_id: "02-body.json", element_key: "c"}),
+      attempt({
+        set_id: "book42",
+        lesson_id: "01-intro.json",
+        element_key: "a",
+      }),
+      attempt({
+        set_id: "book42",
+        lesson_id: "01-intro.json",
+        element_key: "b",
+      }),
+      attempt({
+        set_id: "book42",
+        lesson_id: "02-body.json",
+        element_key: "c",
+      }),
     ]);
 
     const result = await deleteLearningDataDexie(USER, {
       lessonProgressIds: [p1.id],
       setIds: [],
-      lessonCards: [{set_id: "book42", lesson_id: "01-intro.json"}],
+      lessonCards: [{ set_id: "book42", lesson_id: "01-intro.json" }],
     });
 
     expect(result.lessonsDeleted).toBe(1);
@@ -160,21 +172,32 @@ describe("deleteLearningDataDexie lessonCards (#2064 single-lesson delete)", () 
 
   it("never touches another user's cards for the same set+lesson", async () => {
     await recordElementAttemptsDexie(USER, [
-      attempt({set_id: "book42", lesson_id: "01-intro.json", element_key: "a"}),
+      attempt({
+        set_id: "book42",
+        lesson_id: "01-intro.json",
+        element_key: "a",
+      }),
     ]);
     await recordElementAttemptsDexie("user-2", [
-      attempt({set_id: "book42", lesson_id: "01-intro.json", element_key: "a"}),
+      attempt({
+        set_id: "book42",
+        lesson_id: "01-intro.json",
+        element_key: "a",
+      }),
     ]);
 
     await deleteLearningDataDexie(USER, {
       lessonProgressIds: [],
       setIds: [],
-      lessonCards: [{set_id: "book42", lesson_id: "01-intro.json"}],
+      lessonCards: [{ set_id: "book42", lesson_id: "01-intro.json" }],
     });
 
     const db = getDb();
     const mine = await db.elementErrors.where("user_id").equals(USER).count();
-    const theirs = await db.elementErrors.where("user_id").equals("user-2").count();
+    const theirs = await db.elementErrors
+      .where("user_id")
+      .equals("user-2")
+      .count();
     expect(mine).toBe(0);
     expect(theirs).toBe(1);
   });
@@ -186,10 +209,26 @@ describe("deleteLearningDataDexie lessonCards (#2065 bulk multi-lesson delete)",
     const p2 = await seedProgress("user-generated", "book42", "02-body.json");
     await seedProgress("user-generated", "book42", "03-keep.json");
     await recordElementAttemptsDexie(USER, [
-      attempt({set_id: "book42", lesson_id: "01-intro.json", element_key: "a"}),
-      attempt({set_id: "book42", lesson_id: "02-body.json", element_key: "b"}),
-      attempt({set_id: "book42", lesson_id: "02-body.json", element_key: "c"}),
-      attempt({set_id: "book42", lesson_id: "03-keep.json", element_key: "d"}),
+      attempt({
+        set_id: "book42",
+        lesson_id: "01-intro.json",
+        element_key: "a",
+      }),
+      attempt({
+        set_id: "book42",
+        lesson_id: "02-body.json",
+        element_key: "b",
+      }),
+      attempt({
+        set_id: "book42",
+        lesson_id: "02-body.json",
+        element_key: "c",
+      }),
+      attempt({
+        set_id: "book42",
+        lesson_id: "03-keep.json",
+        element_key: "d",
+      }),
     ]);
 
     // One call carrying the whole selection (two lessons) — mirrors the
@@ -198,8 +237,8 @@ describe("deleteLearningDataDexie lessonCards (#2065 bulk multi-lesson delete)",
       lessonProgressIds: [p1.id, p2.id],
       setIds: [],
       lessonCards: [
-        {set_id: "book42", lesson_id: "01-intro.json"},
-        {set_id: "book42", lesson_id: "02-body.json"},
+        { set_id: "book42", lesson_id: "01-intro.json" },
+        { set_id: "book42", lesson_id: "02-body.json" },
       ],
     });
 

@@ -17,94 +17,97 @@
  * 65B-65D. Storage-mode-agnostic (works in API + Dexie modes).
  */
 
-import {useCallback, useEffect, useMemo, useRef, useState} from "react";
-import {useNavigate, useParams, useSearchParams} from "react-router";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useNavigate, useParams, useSearchParams } from "react-router";
 
-import {useI18n} from "../../hooks/ui/useI18n";
+import { useI18n } from "../../hooks/ui/useI18n";
 import PageContainer from "../../shared/layout/PageContainer";
-import {LANGUAGE_OPTIONS} from "../../lib/content/language/language-options";
-import {readContributorName} from "../../lib/content/placement/contribution-history";
+import { LANGUAGE_OPTIONS } from "../../lib/content/language/language-options";
+import { readContributorName } from "../../lib/content/placement/contribution-history";
 import CreateLessonHeader from "../../components/create-lesson/CreateLessonHeader";
 import MentorNotesEditPanel from "../../components/create-lesson/MentorNotesEditPanel";
 import MetadataStep from "../../components/create-lesson/MetadataStep";
 import WizardSteps from "../../components/create-lesson/WizardSteps";
 import EditLoadState, {
-    LessonPicker,
+  LessonPicker,
 } from "../../components/create-lesson/EditLoadState";
-import {MIN_CARDS} from "../../components/create-lesson/CardEditor";
+import { MIN_CARDS } from "../../components/create-lesson/CardEditor";
 import {
-    decideNextStep,
-    wizardFlowOf,
-    type WizardFlow,
+  decideNextStep,
+  wizardFlowOf,
+  type WizardFlow,
 } from "../../lib/lesson/wizard/advance";
 import {
-    hasIncompleteExercise,
-    minExercisesToAdvance,
+  hasIncompleteExercise,
+  minExercisesToAdvance,
 } from "../../components/create-lesson/ExerciseGenerator";
 import {
-    DEFAULT_EXERCISE_GEN_CONFIG,
-    generateExercises,
-    validateExtensionExercise,
-    type ExerciseGenConfig,
+  DEFAULT_EXERCISE_GEN_CONFIG,
+  generateExercises,
+  validateExtensionExercise,
+  type ExerciseGenConfig,
 } from "../../lib/exercises";
-import {localizedExercisePrompts} from "../../lib/content/lesson/exercise/exercise-prompts";
+import { localizedExercisePrompts } from "../../lib/content/lesson/exercise/exercise-prompts";
 import ExtensionSteps from "../../components/create-lesson/ExtensionSteps";
 import ExerciseEditSteps from "../../components/create-lesson/ExerciseEditSteps";
 import {
-    SavedLessonActions,
-    WizardNav,
+  SavedLessonActions,
+  WizardNav,
 } from "../../components/create-lesson/CreateLessonFooter";
 import CreateLessonDialogs from "../../components/create-lesson/CreateLessonDialogs";
 import PromptMigrationNotice from "../../components/create-lesson/PromptMigrationNotice";
 import {
-    clearLessonDraft,
-    draftHasContent,
-    loadLessonDraft,
-    newCardId,
-    saveLessonDraft,
-    updateMetaField,
-    type LessonCardDraft,
-    type LessonDraft,
-    type LessonMeta,
+  clearLessonDraft,
+  draftHasContent,
+  loadLessonDraft,
+  newCardId,
+  saveLessonDraft,
+  updateMetaField,
+  type LessonCardDraft,
+  type LessonDraft,
+  type LessonMeta,
 } from "../../lib/content/lesson/lesson-draft";
 import {
-    checkDraft,
-    draftCardsToGeneratorCards,
-    draftSetId,
-    type DraftValidationChecks,
+  checkDraft,
+  draftCardsToGeneratorCards,
+  draftSetId,
+  type DraftValidationChecks,
 } from "../../lib/content/lesson/draft-to-lesson";
 import {
-    buildSaveCopyInput,
-    editSnapshot,
+  buildSaveCopyInput,
+  editSnapshot,
 } from "../../lib/content/lesson/edit/edit-session";
-import {carryOverReviewProgress} from "../../lib/content/lesson/edit/edit-remap";
+import { carryOverReviewProgress } from "../../lib/content/lesson/edit/edit-remap";
 import {
-    checkDraftForSharing,
-    type DraftShareChecks,
+  checkDraftForSharing,
+  type DraftShareChecks,
 } from "../../lib/content/lesson/edit/draft-share-check";
-import {useEditLessonSession} from "../../hooks/content/edit/useEditLessonSession";
+import { useEditLessonSession } from "../../hooks/content/edit/useEditLessonSession";
 import {
-    buildWizardSaveInput,
-    listExistingUserSetIds,
+  buildWizardSaveInput,
+  listExistingUserSetIds,
 } from "../../hooks/content/edit/wizard-save-input";
-import type {GeneratedBookLesson} from "../../lib/ai/generation/generate-book-lessons";
-import {downloadLessonJson} from "../../lib/content/lesson/lesson-export";
-import {resolveCreateSetId} from "../../lib/content/lesson/draft-to-lesson";
-import {nextCopySetId} from "../../lib/content/lesson/fork/lesson-import";
-import {BookSteps, type BookFields} from "../../components/create-lesson/book";
-import {resolveActiveAiProvider} from "../../lib/ai/providers/resolve-provider";
-import {readLearnerState} from "../../lib/learning/learnerState";
-import type {TheoryStep} from "../../lib/ai/generation/exercise-generation-prompt";
-import {getStorage} from "../../storage";
-import {notify} from "../../utils/notify";
+import type { GeneratedBookLesson } from "../../lib/ai/generation/generate-book-lessons";
+import { downloadLessonJson } from "../../lib/content/lesson/lesson-export";
+import { resolveCreateSetId } from "../../lib/content/lesson/draft-to-lesson";
+import { nextCopySetId } from "../../lib/content/lesson/fork/lesson-import";
 import {
-    applyTemplate,
-    type LessonTemplateKey,
+  BookSteps,
+  type BookFields,
+} from "../../components/create-lesson/book";
+import { resolveActiveAiProvider } from "../../lib/ai/providers/resolve-provider";
+import { readLearnerState } from "../../lib/learning/learnerState";
+import type { TheoryStep } from "../../lib/ai/generation/exercise-generation-prompt";
+import { getStorage } from "../../storage";
+import { notify } from "../../utils/notify";
+import {
+  applyTemplate,
+  type LessonTemplateKey,
 } from "../../lib/content/lesson/lesson-templates";
 import type {
-    ContentLesson,
-    ContentLessonExercise,
-    ContentSetEntry,
+  ContentLesson,
+  ContentLessonExercise,
+  ContentSetEntry,
 } from "../../storage/types";
 
 const TOTAL_STEPS = 4;
@@ -115,757 +118,777 @@ const TOTAL_STEPS_BOOK = 3;
 const TOTAL_STEPS_EXT = 3;
 const DRAFT_AUTOSAVE_MS = 10_000;
 
-const EMPTY_BOOK_FIELDS: BookFields = {title: "", author: "", url: "", asin: ""};
+const EMPTY_BOOK_FIELDS: BookFields = {
+  title: "",
+  author: "",
+  url: "",
+  asin: "",
+};
 
 /** Total wizard steps for the active path. Every compact branch — book-text
  *  (#1743), extension (#1852) and cardless-edit (#1967) — is a 3-step
  *  Metadata -> content -> Review flow; the card-driven path has 4. */
 function stepCountFor(compactFlow: boolean): number {
-    return compactFlow ? TOTAL_STEPS_BOOK : TOTAL_STEPS;
+  return compactFlow ? TOTAL_STEPS_BOOK : TOTAL_STEPS;
 }
 
 /** Build the default metadata, seeding source language from the
  *  app language and target from the first differing option. */
 function defaultMeta(appLang: string): LessonMeta {
-    const source = LANGUAGE_OPTIONS.some((o) => o.code === appLang)
-        ? appLang
-        : "en";
-    const target =
-        LANGUAGE_OPTIONS.find((o) => o.code !== source)?.code ?? "en";
-    return {
-        title: "",
-        titleNative: "",
-        sourceLanguage: source,
-        targetLanguage: target,
-        level: "A1",
-        description: "",
-        author: readContributorName(),
-        domain: "language",
-    };
+  const source = LANGUAGE_OPTIONS.some((o) => o.code === appLang)
+    ? appLang
+    : "en";
+  const target = LANGUAGE_OPTIONS.find((o) => o.code !== source)?.code ?? "en";
+  return {
+    title: "",
+    titleNative: "",
+    sourceLanguage: source,
+    targetLanguage: target,
+    level: "A1",
+    description: "",
+    author: readContributorName(),
+    domain: "language",
+  };
 }
 
 export default function CreateLesson() {
-    const {t, lang} = useI18n();
-    const navigate = useNavigate();
-    const params = useParams();
-    const [searchParams] = useSearchParams();
-    // #1740 — /create-lesson/edit/:source/:setId opens the wizard
-    // pre-filled to edit an existing own lesson.
-    const editMode = Boolean(params.source && params.setId);
-    // #2210 — ?lesson={id}.json aims the wizard at one specific lesson of a
-    // multi-lesson set (the per-row Edit target); absent -> the first lesson.
-    const editLessonParam = searchParams.get("lesson");
-    // #1967 — editing a cardless (theory/exercise) lesson, e.g. one authored
-    // via the book-text path (#1743): the wizard skips the vocabulary-card step
-    // and opens straight on the generated exercises. Set by the edit session
-    // once the reconstructed draft is known to carry no cards.
-    const [cardlessEdit, setCardlessEdit] = useState(false);
+  const { t, lang } = useI18n();
+  const navigate = useNavigate();
+  const params = useParams();
+  const [searchParams] = useSearchParams();
+  // #1740 — /create-lesson/edit/:source/:setId opens the wizard
+  // pre-filled to edit an existing own lesson.
+  const editMode = Boolean(params.source && params.setId);
+  // #2210 — ?lesson={id}.json aims the wizard at one specific lesson of a
+  // multi-lesson set (the per-row Edit target); absent -> the first lesson.
+  const editLessonParam = searchParams.get("lesson");
+  // #1967 — editing a cardless (theory/exercise) lesson, e.g. one authored
+  // via the book-text path (#1743): the wizard skips the vocabulary-card step
+  // and opens straight on the generated exercises. Set by the edit session
+  // once the reconstructed draft is known to carry no cards.
+  const [cardlessEdit, setCardlessEdit] = useState(false);
 
-    const [step, setStep] = useState(1);
-    const [meta, setMeta] = useState<LessonMeta>(() =>
-        defaultMeta((lang || "en").split("-")[0]),
-    );
-    const [cards, setCards] = useState<LessonCardDraft[]>([]);
-    const [exercises, setExercises] = useState<ContentLessonExercise[]>([]);
-    const [genConfig, setGenConfig] = useState<ExerciseGenConfig>(
-        DEFAULT_EXERCISE_GEN_CONFIG,
-    );
-    const [showError, setShowError] = useState(false);
-    // #2036 — ref to the required title input so an invalid step-1 submit can
-    // bring it into view and focus it. The inline title error otherwise renders
-    // at the top of the form while the Next/entry buttons sit below the fold,
-    // so on a narrow mobile viewport the click reads as a dead end.
-    const titleInputRef = useRef<HTMLInputElement>(null);
-    const [cardError, setCardError] = useState(false);
-    const [exerciseError, setExerciseError] = useState(false);
-    const [saving, setSaving] = useState(false);
-    const [savedEntry, setSavedEntry] = useState<ContentSetEntry | null>(null);
-    const [savedLessonId, setSavedLessonId] = useState("");
-    // #1672 — the built lesson, kept so "Save as file" can export the exact
-    // canonical JSON without rebuilding from the (already-cleared) draft.
-    const [savedLesson, setSavedLesson] = useState<ContentLesson | null>(null);
-    const [confirmCancel, setConfirmCancel] = useState(false);
-    // Draft restore: a saved draft with content prompts continue-or-fresh
-    // before any edits. Held until the user chooses.
-    const [pendingDraft, setPendingDraft] = useState<LessonDraft | null>(null);
+  const [step, setStep] = useState(1);
+  const [meta, setMeta] = useState<LessonMeta>(() =>
+    defaultMeta((lang || "en").split("-")[0]),
+  );
+  const [cards, setCards] = useState<LessonCardDraft[]>([]);
+  const [exercises, setExercises] = useState<ContentLessonExercise[]>([]);
+  const [genConfig, setGenConfig] = useState<ExerciseGenConfig>(
+    DEFAULT_EXERCISE_GEN_CONFIG,
+  );
+  const [showError, setShowError] = useState(false);
+  // #2036 — ref to the required title input so an invalid step-1 submit can
+  // bring it into view and focus it. The inline title error otherwise renders
+  // at the top of the form while the Next/entry buttons sit below the fold,
+  // so on a narrow mobile viewport the click reads as a dead end.
+  const titleInputRef = useRef<HTMLInputElement>(null);
+  const [cardError, setCardError] = useState(false);
+  const [exerciseError, setExerciseError] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [savedEntry, setSavedEntry] = useState<ContentSetEntry | null>(null);
+  const [savedLessonId, setSavedLessonId] = useState("");
+  // #1672 — the built lesson, kept so "Save as file" can export the exact
+  // canonical JSON without rebuilding from the (already-cleared) draft.
+  const [savedLesson, setSavedLesson] = useState<ContentLesson | null>(null);
+  const [confirmCancel, setConfirmCancel] = useState(false);
+  // Draft restore: a saved draft with content prompts continue-or-fresh
+  // before any edits. Held until the user chooses.
+  const [pendingDraft, setPendingDraft] = useState<LessonDraft | null>(null);
 
-    // #1756 — which card-based template was applied. Pure feedback state:
-    // the templates fill cards/genConfig silently (visible only on step 2),
-    // so the clicked card renders a pressed state.
-    // #2755 - "blank" starts PRESELECTED: applyTemplate("blank") yields
-    // exactly the initial wizard state (no cards, default gen config), so
-    // seeding the pressed state needs no template application - and the
-    // collapsed template disclosure can honestly summarise the pick.
-    const [selectedTemplate, setSelectedTemplate] = useState<LessonTemplateKey | null>("blank");
+  // #1756 — which card-based template was applied. Pure feedback state:
+  // the templates fill cards/genConfig silently (visible only on step 2),
+  // so the clicked card renders a pressed state.
+  // #2755 - "blank" starts PRESELECTED: applyTemplate("blank") yields
+  // exactly the initial wizard state (no cards, default gen config), so
+  // seeding the pressed state needs no template application - and the
+  // collapsed template disclosure can honestly summarise the pick.
+  const [selectedTemplate, setSelectedTemplate] =
+    useState<LessonTemplateKey | null>("blank");
 
-    // #1743 — book-text path state. ``bookMode`` switches the wizard to the
-    // 3-step Metadata -> BookText -> Review flow; the AI produces the theory
-    // steps + exercises from the pasted chunk.
-    const [bookMode, setBookMode] = useState(false);
-    // #1852 — the extension-authoring branch (mutually exclusive with
-    // bookMode). Reuses the shared ``exercises`` state for its ext exercises.
-    const [extMode, setExtMode] = useState(false);
-    const [bookText, setBookText] = useState("");
-    const [bookFields, setBookFields] = useState<BookFields>(EMPTY_BOOK_FIELDS);
-    // #1949 — the generated book lessons: the single paste path yields a
-    // one-element list (title "" -> follows meta.title), the multi-select
-    // upload path yields one entry per selected section.
-    const [bookLessons, setBookLessons] = useState<GeneratedBookLesson[]>([]);
+  // #1743 — book-text path state. ``bookMode`` switches the wizard to the
+  // 3-step Metadata -> BookText -> Review flow; the AI produces the theory
+  // steps + exercises from the pasted chunk.
+  const [bookMode, setBookMode] = useState(false);
+  // #1852 — the extension-authoring branch (mutually exclusive with
+  // bookMode). Reuses the shared ``exercises`` state for its ext exercises.
+  const [extMode, setExtMode] = useState(false);
+  const [bookText, setBookText] = useState("");
+  const [bookFields, setBookFields] = useState<BookFields>(EMPTY_BOOK_FIELDS);
+  // #1949 — the generated book lessons: the single paste path yields a
+  // one-element list (title "" -> follows meta.title), the multi-select
+  // upload path yields one entry per selected section.
+  const [bookLessons, setBookLessons] = useState<GeneratedBookLesson[]>([]);
 
-    // An alternative authoring branch (book-text #1743 / extension #1852)
-    // runs the compact 3-step flow instead of the card-driven one. The
-    // cardless-edit branch (#1967 — Metadata -> Exercises -> Review) is a third
-    // compact flow, entered only when editing a card-free lesson.
-    const flow: WizardFlow = wizardFlowOf(bookMode, extMode, cardlessEdit);
-    const compactFlow = flow !== "standard";
-    const totalSteps = stepCountFor(compactFlow);
+  // An alternative authoring branch (book-text #1743 / extension #1852)
+  // runs the compact 3-step flow instead of the card-driven one. The
+  // cardless-edit branch (#1967 — Metadata -> Exercises -> Review) is a third
+  // compact flow, entered only when editing a card-free lesson.
+  const flow: WizardFlow = wizardFlowOf(bookMode, extMode, cardlessEdit);
+  const compactFlow = flow !== "standard";
+  const totalSteps = stepCountFor(compactFlow);
 
-    /** Resolve the active AI provider seam, or ``null`` when no key /
-     *  learner is set (the "no key" signal the BookTextStep gates on). */
-    const resolveProvider = useCallback(async () => {
-        const {userId} = readLearnerState();
-        if (!userId) return null;
-        return resolveActiveAiProvider(userId);
-    }, []);
+  /** Resolve the active AI provider seam, or ``null`` when no key /
+   *  learner is set (the "no key" signal the BookTextStep gates on). */
+  const resolveProvider = useCallback(async () => {
+    const { userId } = readLearnerState();
+    if (!userId) return null;
+    return resolveActiveAiProvider(userId);
+  }, []);
 
-    // On mount: surface a restorable draft (don't auto-apply). Skipped in
-    // edit mode — editing loads the existing lesson, not the draft slot,
-    // and must never clobber an unrelated new-lesson draft (#1740).
-    useEffect(() => {
-        if (editMode) return;
-        const draft = loadLessonDraft();
-        if (draftHasContent(draft)) setPendingDraft(draft);
-    }, [editMode]);
+  // On mount: surface a restorable draft (don't auto-apply). Skipped in
+  // edit mode — editing loads the existing lesson, not the draft slot,
+  // and must never clobber an unrelated new-lesson draft (#1740).
+  useEffect(() => {
+    if (editMode) return;
+    const draft = loadLessonDraft();
+    if (draftHasContent(draft)) setPendingDraft(draft);
+  }, [editMode]);
 
-    // #1971 — live snapshot of the editable draft, read by the edit session to
-    // detect unsaved edits before switching lessons in a multi-lesson set.
-    const draftSnapshotRef = useRef<string>("");
-    draftSnapshotRef.current = editSnapshot(meta, cards, exercises);
+  // #1971 — live snapshot of the editable draft, read by the edit session to
+  // detect unsaved edits before switching lessons in a multi-lesson set.
+  const draftSnapshotRef = useRef<string>("");
+  draftSnapshotRef.current = editSnapshot(meta, cards, exercises);
 
-    // #1740 / #1971 — edit-mode load + multi-lesson switch live in a hook so
-    // this page stays under the cohesion + complexity gates.
-    const {
-        editContext,
-        editLoading,
-        editError,
-        promptsMigrated,
-        dismissPromptsNotice,
-        pendingLessonSwitch,
-        requestLessonSwitch,
-        confirmLessonSwitch,
-        cancelLessonSwitch,
-    } = useEditLessonSession({
-        editMode,
-        source: params.source,
-        setId: params.setId,
-        lessonParam: editLessonParam,
-        t,
-        draftSnapshotRef,
-        setMeta,
-        setCards,
-        setExercises,
-        setCardlessEdit,
-        setStep,
-        setExerciseError,
-        setCardError,
+  // #1740 / #1971 — edit-mode load + multi-lesson switch live in a hook so
+  // this page stays under the cohesion + complexity gates.
+  const {
+    editContext,
+    editLoading,
+    editError,
+    promptsMigrated,
+    dismissPromptsNotice,
+    pendingLessonSwitch,
+    requestLessonSwitch,
+    confirmLessonSwitch,
+    cancelLessonSwitch,
+  } = useEditLessonSession({
+    editMode,
+    source: params.source,
+    setId: params.setId,
+    lessonParam: editLessonParam,
+    t,
+    draftSnapshotRef,
+    setMeta,
+    setCards,
+    setExercises,
+    setCardlessEdit,
+    setStep,
+    setExerciseError,
+    setCardError,
+  });
+
+  // Phase 65B — autosave the draft every 10s while editing. Skipped
+  // while the restore prompt is open (we haven't applied a choice yet),
+  // in edit mode (which never writes the shared draft slot, #1740) and
+  // once the lesson is saved (#3284: the interval used to outlive the
+  // save and write the saved lesson back into the slot, so the next
+  // visit offered to "continue" it). The tick re-checks the saved flag
+  // through the ref so a tick already queued when the save lands is
+  // a no-op too.
+  const saved = savedLessonId !== "";
+  const stateRef = useRef({ step, meta, cards, saved });
+  stateRef.current = { step, meta, cards, saved };
+  useEffect(() => {
+    if (pendingDraft || editMode || saved) return;
+    const id = setInterval(() => {
+      const { step: s, meta: m, cards: c, saved: done } = stateRef.current;
+      if (done) return;
+      saveLessonDraft({ schema: 1, step: s, meta: m, cards: c, updatedAt: "" });
+    }, DRAFT_AUTOSAVE_MS);
+    return () => clearInterval(id);
+  }, [pendingDraft, editMode, saved]);
+
+  // #3284 — the last tick can land between the save's clearLessonDraft()
+  // and this render; clear the slot once more after the interval is gone.
+  useEffect(() => {
+    if (saved && !editMode) clearLessonDraft();
+  }, [saved, editMode]);
+
+  const titleMissing = meta.title.trim().length === 0;
+  // #1715 — a same-language pair (source === target) is legitimate
+  // knowledge-domain content (e.g. the ki-einsteiger set: de -> de),
+  // so it does NOT block advancing. It only drives a non-blocking hint
+  // in Step 1, mirroring SaveOfflineLessonModal.
+  const sameLanguage = meta.sourceLanguage === meta.targetLanguage;
+  const metaValid = !titleMissing;
+
+  // Dirty = anything the user could lose. Title/description/native
+  // are the free-text fields; language/level have sensible defaults.
+  const dirty = useMemo(
+    () =>
+      meta.title.trim().length > 0 ||
+      meta.titleNative.trim().length > 0 ||
+      meta.description.trim().length > 0 ||
+      bookText.trim().length > 0 ||
+      bookLessons.length > 0,
+    [meta.title, meta.titleNative, meta.description, bookText, bookLessons],
+  );
+
+  function update(key: keyof LessonMeta, value: string) {
+    // #1716 — the pair/level sync for the content domain lives in a pure,
+    // unit-tested helper so both modes stay coherent (knowledge content =
+    // single content language + optional level-less shape).
+    setMeta((prev) => updateMetaField(prev, key, value));
+  }
+
+  /** #2036 — flag the missing-title error AND scroll the required title
+   *  field into view with focus. On a narrow (mobile) viewport the inline
+   *  error renders at the top of the form while the Next/entry buttons sit
+   *  below the fold, so without this the invalid submit reads as a dead end.
+   *  Scrolls only when the field is not already fully visible, so a desktop
+   *  submit (title already on screen) never jumps. Shared by all three
+   *  step-1 triggers (Next, book entry, extension entry). */
+  function flagTitleError() {
+    setShowError(true);
+    requestAnimationFrame(() => {
+      const el = titleInputRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const fullyVisible = rect.top >= 0 && rect.bottom <= window.innerHeight;
+      if (!fullyVisible) {
+        el.scrollIntoView?.({ behavior: "smooth", block: "center" });
+      }
+      el.focus?.({ preventScroll: true });
     });
+  }
 
-    // Phase 65B — autosave the draft every 10s while editing. Skipped
-    // while the restore prompt is open (we haven't applied a choice yet),
-    // in edit mode (which never writes the shared draft slot, #1740) and
-    // once the lesson is saved (#3284: the interval used to outlive the
-    // save and write the saved lesson back into the slot, so the next
-    // visit offered to "continue" it). The tick re-checks the saved flag
-    // through the ref so a tick already queued when the save lands is
-    // a no-op too.
-    const saved = savedLessonId !== "";
-    const stateRef = useRef({step, meta, cards, saved});
-    stateRef.current = {step, meta, cards, saved};
-    useEffect(() => {
-        if (pendingDraft || editMode || saved) return;
-        const id = setInterval(() => {
-            const {step: s, meta: m, cards: c, saved: done} = stateRef.current;
-            if (done) return;
-            saveLessonDraft({schema: 1, step: s, meta: m, cards: c, updatedAt: ""});
-        }, DRAFT_AUTOSAVE_MS);
-        return () => clearInterval(id);
-    }, [pendingDraft, editMode, saved]);
-
-    // #3284 — the last tick can land between the save's clearLessonDraft()
-    // and this render; clear the slot once more after the interval is gone.
-    useEffect(() => {
-        if (saved && !editMode) clearLessonDraft();
-    }, [saved, editMode]);
-
-    const titleMissing = meta.title.trim().length === 0;
-    // #1715 — a same-language pair (source === target) is legitimate
-    // knowledge-domain content (e.g. the ki-einsteiger set: de -> de),
-    // so it does NOT block advancing. It only drives a non-blocking hint
-    // in Step 1, mirroring SaveOfflineLessonModal.
-    const sameLanguage = meta.sourceLanguage === meta.targetLanguage;
-    const metaValid = !titleMissing;
-
-    // Dirty = anything the user could lose. Title/description/native
-    // are the free-text fields; language/level have sensible defaults.
-    const dirty = useMemo(
-        () =>
-            meta.title.trim().length > 0 ||
-            meta.titleNative.trim().length > 0 ||
-            meta.description.trim().length > 0 ||
-            bookText.trim().length > 0 ||
-            bookLessons.length > 0,
-        [meta.title, meta.titleNative, meta.description, bookText, bookLessons],
+  function handleNext() {
+    if (step === 1 && metaValid) setShowError(false);
+    const decision = decideNextStep(
+      {
+        step,
+        flow,
+        metaValid,
+        editMode,
+        bookLessonCount: bookLessons.length,
+        cardCount: cards.length,
+        minCards: MIN_CARDS,
+        exerciseCount: exercises.length,
+        totalSteps:
+          flow === "standard"
+            ? TOTAL_STEPS
+            : flow === "extension"
+              ? TOTAL_STEPS_EXT
+              : TOTAL_STEPS_BOOK,
+      },
+      {
+        minExercisesToAdvance,
+        hasIncompleteExercise: () =>
+          hasIncompleteExercise(
+            exercises,
+            cards.map((card) => card.id),
+          ),
+        hasInvalidExtensionExercise: () =>
+          exercises.some((ex) => !validateExtensionExercise(ex).valid),
+      },
     );
-
-    function update(key: keyof LessonMeta, value: string) {
-        // #1716 — the pair/level sync for the content domain lives in a pure,
-        // unit-tested helper so both modes stay coherent (knowledge content =
-        // single content language + optional level-less shape).
-        setMeta((prev) => updateMetaField(prev, key, value));
+    if (decision.kind === "flag-title") {
+      flagTitleError();
+      return;
     }
-
-    /** #2036 — flag the missing-title error AND scroll the required title
-     *  field into view with focus. On a narrow (mobile) viewport the inline
-     *  error renders at the top of the form while the Next/entry buttons sit
-     *  below the fold, so without this the invalid submit reads as a dead end.
-     *  Scrolls only when the field is not already fully visible, so a desktop
-     *  submit (title already on screen) never jumps. Shared by all three
-     *  step-1 triggers (Next, book entry, extension entry). */
-    function flagTitleError() {
-        setShowError(true);
-        requestAnimationFrame(() => {
-            const el = titleInputRef.current;
-            if (!el) return;
-            const rect = el.getBoundingClientRect();
-            const fullyVisible = rect.top >= 0 && rect.bottom <= window.innerHeight;
-            if (!fullyVisible) {
-                el.scrollIntoView?.({behavior: "smooth", block: "center"});
-            }
-            el.focus?.({preventScroll: true});
-        });
+    if (decision.kind === "card-error") {
+      setCardError(true);
+      return;
     }
-
-    function handleNext() {
-        if (step === 1 && metaValid) setShowError(false);
-        const decision = decideNextStep(
-            {
-                step,
-                flow,
-                metaValid,
-                editMode,
-                bookLessonCount: bookLessons.length,
-                cardCount: cards.length,
-                minCards: MIN_CARDS,
-                exerciseCount: exercises.length,
-                totalSteps:
-                    flow === "standard"
-                        ? TOTAL_STEPS
-                        : flow === "extension"
-                          ? TOTAL_STEPS_EXT
-                          : TOTAL_STEPS_BOOK,
-            },
-            {
-                minExercisesToAdvance,
-                hasIncompleteExercise: () =>
-                    hasIncompleteExercise(
-                        exercises,
-                        cards.map((card) => card.id),
-                    ),
-                hasInvalidExtensionExercise: () =>
-                    exercises.some((ex) => !validateExtensionExercise(ex).valid),
-            },
-        );
-        if (decision.kind === "flag-title") {
-            flagTitleError();
-            return;
-        }
-        if (decision.kind === "card-error") {
-            setCardError(true);
-            return;
-        }
-        if (decision.kind === "exercise-error") {
-            setExerciseError(true);
-            return;
-        }
-        // Mirror the original per-step gate clears on a successful pass.
-        if (step === 2 && flow !== "standard") setExerciseError(false);
-        if (flow === "standard" && step === 2) setCardError(false);
-        if (flow === "standard" && step === 3) setExerciseError(false);
-        setStep(decision.nextStep);
+    if (decision.kind === "exercise-error") {
+      setExerciseError(true);
+      return;
     }
+    // Mirror the original per-step gate clears on a successful pass.
+    if (step === 2 && flow !== "standard") setExerciseError(false);
+    if (flow === "standard" && step === 2) setCardError(false);
+    if (flow === "standard" && step === 3) setExerciseError(false);
+    setStep(decision.nextStep);
+  }
 
-    function applyLessonTemplate(key: LessonTemplateKey) {
-        const {cards: tplCards, config} = applyTemplate(key);
-        setCards(tplCards);
-        setGenConfig(config);
-        setSelectedTemplate(key);
+  function applyLessonTemplate(key: LessonTemplateKey) {
+    const { cards: tplCards, config } = applyTemplate(key);
+    setCards(tplCards);
+    setGenConfig(config);
+    setSelectedTemplate(key);
+  }
+
+  /** #1743 — enter the book-text path from Step 1 and advance to the
+   *  BookText step. #1946 — gated on a title, exactly like the main
+   *  wizard's step-1 ``handleNext`` guard: without it the user could reach
+   *  the save step title-less and hit the raw ajv error. */
+  function startBookMode() {
+    if (!metaValid) {
+      flagTitleError();
+      return;
     }
+    setShowError(false);
+    // #1967 — entering an alternative authoring mode exits the cardless
+    // edit flow so the two never render side by side.
+    setCardlessEdit(false);
+    setBookMode(true);
+    setStep(2);
+  }
 
-    /** #1743 — enter the book-text path from Step 1 and advance to the
-     *  BookText step. #1946 — gated on a title, exactly like the main
-     *  wizard's step-1 ``handleNext`` guard: without it the user could reach
-     *  the save step title-less and hit the raw ajv error. */
-    function startBookMode() {
-        if (!metaValid) {
-            flagTitleError();
-            return;
-        }
-        setShowError(false);
-        // #1967 — entering an alternative authoring mode exits the cardless
-        // edit flow so the two never render side by side.
-        setCardlessEdit(false);
-        setBookMode(true);
-        setStep(2);
+  /** #1852 — enter the extension-authoring path from Step 1. #1946 — same
+   *  title guard as the book path (the extension flow shares the identical
+   *  bypass of the step-1 title validation). */
+  function startExtMode() {
+    if (!metaValid) {
+      flagTitleError();
+      return;
     }
+    setShowError(false);
+    setCardlessEdit(false);
+    setExtMode(true);
+    setStep(2);
+  }
 
-    /** #1852 — enter the extension-authoring path from Step 1. #1946 — same
-     *  title guard as the book path (the extension flow shares the identical
-     *  bypass of the step-1 title validation). */
-    function startExtMode() {
-        if (!metaValid) {
-            flagTitleError();
-            return;
-        }
-        setShowError(false);
-        setCardlessEdit(false);
-        setExtMode(true);
-        setStep(2);
-    }
+  /** Single paste path: one lesson from the pasted chunk. Title "" so the
+   *  lesson tracks ``meta.title`` at save time (regression-preserving). */
+  function handleBookGenerated(
+    steps: TheoryStep[],
+    generated: ContentLessonExercise[],
+  ) {
+    setBookLessons([{ title: "", theorySteps: steps, exercises: generated }]);
+    setExerciseError(false);
+  }
 
-    /** Single paste path: one lesson from the pasted chunk. Title "" so the
-     *  lesson tracks ``meta.title`` at save time (regression-preserving). */
-    function handleBookGenerated(
-        steps: TheoryStep[],
-        generated: ContentLessonExercise[],
-    ) {
-        setBookLessons([{title: "", theorySteps: steps, exercises: generated}]);
-        setExerciseError(false);
-    }
+  /** #1949 — batch path: one lesson per selected section (titles carried). */
+  function handleBookBatchGenerated(lessons: GeneratedBookLesson[]) {
+    setBookLessons(lessons);
+    setExerciseError(false);
+  }
 
-    /** #1949 — batch path: one lesson per selected section (titles carried). */
-    function handleBookBatchGenerated(lessons: GeneratedBookLesson[]) {
-        setBookLessons(lessons);
-        setExerciseError(false);
-    }
-
-    function generateLessonExercises() {
-        setExercises(
-            generateExercises(draftCardsToGeneratorCards(cards), genConfig, {
-                prompts: localizedExercisePrompts(t),
-            }),
-        );
-        setExerciseError(false);
-    }
-
-    // --- Step 4: save + share ---
-    const draftChecks = useMemo<DraftValidationChecks>(
-        () => checkDraft({meta, cards, exercises}),
-        [meta, cards, exercises],
+  function generateLessonExercises() {
+    setExercises(
+      generateExercises(draftCardsToGeneratorCards(cards), genConfig, {
+        prompts: localizedExercisePrompts(t),
+      }),
     );
-    const shareChecks = useMemo<DraftShareChecks>(
-        () => checkDraftForSharing({meta, cards, exercises}),
-        [meta, cards, exercises],
+    setExerciseError(false);
+  }
+
+  // --- Step 4: save + share ---
+  const draftChecks = useMemo<DraftValidationChecks>(
+    () => checkDraft({ meta, cards, exercises }),
+    [meta, cards, exercises],
+  );
+  const shareChecks = useMemo<DraftShareChecks>(
+    () => checkDraftForSharing({ meta, cards, exercises }),
+    [meta, cards, exercises],
+  );
+
+  async function saveLocally(): Promise<ContentSetEntry | null> {
+    if (saving) return null;
+    // #1946 — defense-in-depth: every save path (book / extension / core)
+    // ends in ``validateGeneratedLesson``, which throws the raw ajv
+    // ``/title must NOT have fewer than 1 characters`` on an empty title.
+    // Surface the same friendly message the metadata step uses instead of
+    // leaking that path-based schema error to the user.
+    if (meta.title.trim().length === 0) {
+      notify.error(
+        t("create_lesson.meta.title_required", "A title is required."),
+      );
+      return null;
+    }
+    setSaving(true);
+    try {
+      const { lesson, input } = buildWizardSaveInput(
+        { meta, cards, exercises, bookMode, extMode, bookLessons, bookFields },
+        editContext,
+      );
+      // #4023 — never replace an existing user set on create.
+      if (!editContext)
+        input.set_id = resolveCreateSetId(
+          meta,
+          { bookMode, extMode },
+          await listExistingUserSetIds(),
+        );
+      const entry = await getStorage().contentLoader.saveUserSet(input);
+      if (editContext) {
+        await carryOverReviewProgress(
+          editContext.setId,
+          editContext.lessonId,
+          editContext.lessons[editContext.editIndex],
+          lesson,
+          t,
+        );
+      }
+      if (!editMode) clearLessonDraft();
+      setSavedLessonId(lesson.id);
+      setSavedLesson(lesson);
+      setSavedEntry(entry);
+      notify.success(
+        editMode
+          ? t("create_lesson.save.updated", "Lesson updated!")
+          : t("create_lesson.save.saved", "Lesson saved!"),
+      );
+      return entry;
+    } catch (err) {
+      notify.error(
+        t("create_lesson.save.failed", "Could not save the lesson."),
+        {
+          error: err,
+        },
+      );
+      return null;
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  /** #1740 — save the edited lesson as a NEW copy, leaving the original
+   *  untouched (the deliberate alternative to overwriting). */
+  async function saveCopy(): Promise<ContentSetEntry | null> {
+    if (saving || !editContext) return null;
+    setSaving(true);
+    try {
+      const copyMeta: LessonMeta = {
+        ...meta,
+        title: `${meta.title.trim()} ${t(
+          "create_lesson.save.copy_suffix",
+          "(copy)",
+        )}`,
+      };
+      const copyInput = { meta: copyMeta, cards, exercises };
+      const existing = await listExistingUserSetIds();
+      const setId = nextCopySetId(draftSetId(copyMeta), existing);
+      // #1740 / #2655 — the copy's derivation (variation_of + carried
+      // attribution) + the preserved book reference (#1989).
+      const { lesson, input } = buildSaveCopyInput(
+        copyInput,
+        editContext,
+        setId,
+      );
+      const entry = await getStorage().contentLoader.saveUserSet(input);
+      setSavedLessonId(lesson.id);
+      setSavedLesson(lesson);
+      setSavedEntry(entry);
+      notify.success(t("create_lesson.save.copied", "Saved as a copy!"));
+      return entry;
+    } catch (err) {
+      notify.error(
+        t("create_lesson.save.failed", "Could not save the lesson."),
+        {
+          error: err,
+        },
+      );
+      return null;
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function saveAndShare() {
+    const entry = await saveLocally();
+    if (entry) navigate(`/content?share=${encodeURIComponent(entry.id)}`);
+  }
+
+  function createAnother() {
+    clearLessonDraft();
+    setMeta(defaultMeta((lang || "en").split("-")[0]));
+    setCards([]);
+    setExercises([]);
+    setGenConfig(DEFAULT_EXERCISE_GEN_CONFIG);
+    setBookMode(false);
+    setExtMode(false);
+    setCardlessEdit(false);
+    setBookText("");
+    setBookFields(EMPTY_BOOK_FIELDS);
+    setBookLessons([]);
+    setSavedEntry(null);
+    setSavedLessonId("");
+    setSavedLesson(null);
+    setStep(1);
+  }
+
+  /** #1672 — download the just-created lesson as canonical JSON, an
+   *  independent alternative to the PR share path (backup / move to
+   *  another device). */
+  function exportSavedLesson() {
+    if (!savedLesson) return;
+    downloadLessonJson(savedLesson);
+    notify.success(
+      t("create_lesson.save.file_saved", "Lesson saved as a file."),
     );
+  }
 
-    async function saveLocally(): Promise<ContentSetEntry | null> {
-        if (saving) return null;
-        // #1946 — defense-in-depth: every save path (book / extension / core)
-        // ends in ``validateGeneratedLesson``, which throws the raw ajv
-        // ``/title must NOT have fewer than 1 characters`` on an empty title.
-        // Surface the same friendly message the metadata step uses instead of
-        // leaking that path-based schema error to the user.
-        if (meta.title.trim().length === 0) {
-            notify.error(
-                t("create_lesson.meta.title_required", "A title is required."),
-            );
-            return null;
-        }
-        setSaving(true);
-        try {
-            const {lesson, input} = buildWizardSaveInput(
-                {meta, cards, exercises, bookMode, extMode, bookLessons, bookFields},
-                editContext,
-            );
-            // #4023 — never replace an existing user set on create.
-            if (!editContext) input.set_id = resolveCreateSetId(meta, { bookMode, extMode }, await listExistingUserSetIds());
-            const entry = await getStorage().contentLoader.saveUserSet(input);
-            if (editContext) {
-                await carryOverReviewProgress(
-                    editContext.setId,
-                    editContext.lessonId,
-                    editContext.lessons[editContext.editIndex],
-                    lesson,
-                    t,
-                );
-            }
-            if (!editMode) clearLessonDraft();
-            setSavedLessonId(lesson.id);
-            setSavedLesson(lesson);
-            setSavedEntry(entry);
-            notify.success(
-                editMode
-                    ? t("create_lesson.save.updated", "Lesson updated!")
-                    : t("create_lesson.save.saved", "Lesson saved!"),
-            );
-            return entry;
-        } catch (err) {
-            notify.error(t("create_lesson.save.failed", "Could not save the lesson."), {
-                error: err,
-            });
-            return null;
-        } finally {
-            setSaving(false);
-        }
+  function playSaved() {
+    if (!savedEntry) return;
+    const slug = savedEntry.source.replace(/\//g, "--");
+    navigate(
+      `/lesson/${encodeURIComponent(slug)}/${encodeURIComponent(
+        savedEntry.id,
+      )}/${encodeURIComponent(`${savedLessonId}.json`)}`,
+    );
+  }
+
+  // --- card handlers (Step 2) ---
+  function addCard(c: {
+    front: string;
+    back: string;
+    notes: string;
+    image: string;
+    example: string;
+    altAnswers: string[];
+  }) {
+    setCards((prev) => [...prev, { id: newCardId(), ...c }]);
+  }
+  function updateCard(id: string, patch: Partial<LessonCardDraft>) {
+    setCards((prev) =>
+      prev.map((card) => (card.id === id ? { ...card, ...patch } : card)),
+    );
+  }
+  function deleteCard(id: string) {
+    setCards((prev) => prev.filter((card) => card.id !== id));
+  }
+  function importCards(rows: { front: string; back: string; notes: string }[]) {
+    setCards((prev) => [
+      ...prev,
+      ...rows.map((r) => ({ id: newCardId(), image: "", ...r })),
+    ]);
+  }
+
+  // --- exercise handlers (shared by every authoring flow) ---
+  function deleteExercise(id: string) {
+    setExercises((prev) => prev.filter((e) => e.id !== id));
+  }
+  function updateExercise(id: string, updated: ContentLessonExercise) {
+    setExercises((prev) => prev.map((e) => (e.id === id ? updated : e)));
+  }
+  function addExercise(exercise: ContentLessonExercise) {
+    setExercises((prev) => [...prev, exercise]);
+  }
+
+  function discard() {
+    // #1740 — in edit mode the shared new-lesson draft slot is not
+    // ours to clear (it may hold an unrelated unfinished lesson).
+    if (!editMode) clearLessonDraft();
+    navigate("/content?tab=my");
+  }
+
+  function applyDraft(draft: LessonDraft) {
+    setMeta(draft.meta);
+    setCards(draft.cards);
+    setStep(draft.step >= 1 && draft.step <= TOTAL_STEPS ? draft.step : 1);
+    setPendingDraft(null);
+  }
+
+  function startFresh() {
+    clearLessonDraft();
+    setPendingDraft(null);
+  }
+
+  function handleBack() {
+    setStep((s) => Math.max(1, s - 1));
+  }
+
+  function handleCancel() {
+    if (dirty) {
+      setConfirmCancel(true);
+    } else {
+      navigate("/content?tab=my");
     }
+  }
 
-    /** #1740 — save the edited lesson as a NEW copy, leaving the original
-     *  untouched (the deliberate alternative to overwriting). */
-    async function saveCopy(): Promise<ContentSetEntry | null> {
-        if (saving || !editContext) return null;
-        setSaving(true);
-        try {
-            const copyMeta: LessonMeta = {
-                ...meta,
-                title: `${meta.title.trim()} ${t(
-                    "create_lesson.save.copy_suffix",
-                    "(copy)",
-                )}`,
-            };
-            const copyInput = {meta: copyMeta, cards, exercises};
-            const existing = await listExistingUserSetIds();
-            const setId = nextCopySetId(draftSetId(copyMeta), existing);
-            // #1740 / #2655 — the copy's derivation (variation_of + carried
-            // attribution) + the preserved book reference (#1989).
-            const {lesson, input} = buildSaveCopyInput(copyInput, editContext, setId);
-            const entry = await getStorage().contentLoader.saveUserSet(input);
-            setSavedLessonId(lesson.id);
-            setSavedLesson(lesson);
-            setSavedEntry(entry);
-            notify.success(t("create_lesson.save.copied", "Saved as a copy!"));
-            return entry;
-        } catch (err) {
-            notify.error(t("create_lesson.save.failed", "Could not save the lesson."), {
-                error: err,
-            });
-            return null;
-        } finally {
-            setSaving(false);
-        }
-    }
+  // #1740 — "Save as a copy" is only offered in edit mode; shared by the
+  // card-driven and cardless-edit flows so the ternary lives in one place.
+  const onSaveCopyHandler = editMode ? () => void saveCopy() : undefined;
+  // #2773 - one readiness flag instead of repeating the two-part chain in
+  // every JSX gate below (each && repetition feeds the component's cc).
+  const contentReady = !editLoading && !editError;
 
-    async function saveAndShare() {
-        const entry = await saveLocally();
-        if (entry) navigate(`/content?share=${encodeURIComponent(entry.id)}`);
-    }
+  return (
+    <PageContainer testId="create-lesson-page">
+      <CreateLessonHeader
+        editMode={editMode}
+        showStep={contentReady}
+        step={step}
+        totalSteps={totalSteps}
+      />
 
-    function createAnother() {
-        clearLessonDraft();
-        setMeta(defaultMeta((lang || "en").split("-")[0]));
-        setCards([]);
-        setExercises([]);
-        setGenConfig(DEFAULT_EXERCISE_GEN_CONFIG);
-        setBookMode(false);
-        setExtMode(false);
-        setCardlessEdit(false);
-        setBookText("");
-        setBookFields(EMPTY_BOOK_FIELDS);
-        setBookLessons([]);
-        setSavedEntry(null);
-        setSavedLessonId("");
-        setSavedLesson(null);
-        setStep(1);
-    }
+      <EditLoadState
+        loading={editLoading}
+        error={Boolean(editError)}
+        onBack={() => navigate("/content?tab=my")}
+        t={t}
+      />
 
-    /** #1672 — download the just-created lesson as canonical JSON, an
-     *  independent alternative to the PR share path (backup / move to
-     *  another device). */
-    function exportSavedLesson() {
-        if (!savedLesson) return;
-        downloadLessonJson(savedLesson);
-        notify.success(
-            t("create_lesson.save.file_saved", "Lesson saved as a file."),
-        );
-    }
+      <PromptMigrationNotice
+        count={promptsMigrated}
+        onDismiss={dismissPromptsNotice}
+        t={t}
+      />
 
-    function playSaved() {
-        if (!savedEntry) return;
-        const slug = savedEntry.source.replace(/\//g, "--");
-        navigate(
-            `/lesson/${encodeURIComponent(slug)}/${encodeURIComponent(
-                savedEntry.id,
-            )}/${encodeURIComponent(`${savedLessonId}.json`)}`,
-        );
-    }
+      <LessonPicker
+        editContext={editContext}
+        loading={editLoading}
+        error={Boolean(editError)}
+        saved={Boolean(savedEntry)}
+        onSelect={requestLessonSwitch}
+        t={t}
+      />
 
-    // --- card handlers (Step 2) ---
-    function addCard(c: {
-        front: string;
-        back: string;
-        notes: string;
-        image: string;
-        example: string;
-        altAnswers: string[];
-    }) {
-        setCards((prev) => [...prev, {id: newCardId(), ...c}]);
-    }
-    function updateCard(id: string, patch: Partial<LessonCardDraft>) {
-        setCards((prev) =>
-            prev.map((card) => (card.id === id ? {...card, ...patch} : card)),
-        );
-    }
-    function deleteCard(id: string) {
-        setCards((prev) => prev.filter((card) => card.id !== id));
-    }
-    function importCards(rows: {front: string; back: string; notes: string}[]) {
-        setCards((prev) => [
-            ...prev,
-            ...rows.map((r) => ({id: newCardId(), image: "", ...r})),
-        ]);
-    }
-
-    // --- exercise handlers (shared by every authoring flow) ---
-    function deleteExercise(id: string) {
-        setExercises((prev) => prev.filter((e) => e.id !== id));
-    }
-    function updateExercise(id: string, updated: ContentLessonExercise) {
-        setExercises((prev) => prev.map((e) => (e.id === id ? updated : e)));
-    }
-    function addExercise(exercise: ContentLessonExercise) {
-        setExercises((prev) => [...prev, exercise]);
-    }
-
-    function discard() {
-        // #1740 — in edit mode the shared new-lesson draft slot is not
-        // ours to clear (it may hold an unrelated unfinished lesson).
-        if (!editMode) clearLessonDraft();
-        navigate("/content?tab=my");
-    }
-
-    function applyDraft(draft: LessonDraft) {
-        setMeta(draft.meta);
-        setCards(draft.cards);
-        setStep(draft.step >= 1 && draft.step <= TOTAL_STEPS ? draft.step : 1);
-        setPendingDraft(null);
-    }
-
-    function startFresh() {
-        clearLessonDraft();
-        setPendingDraft(null);
-    }
-
-    function handleBack() {
-        setStep((s) => Math.max(1, s - 1));
-    }
-
-    function handleCancel() {
-        if (dirty) {
-            setConfirmCancel(true);
-        } else {
-            navigate("/content?tab=my");
-        }
-    }
-
-    // #1740 — "Save as a copy" is only offered in edit mode; shared by the
-    // card-driven and cardless-edit flows so the ternary lives in one place.
-    const onSaveCopyHandler = editMode ? () => void saveCopy() : undefined;
-    // #2773 - one readiness flag instead of repeating the two-part chain in
-    // every JSX gate below (each && repetition feeds the component's cc).
-    const contentReady = !editLoading && !editError;
-
-    return (
-        <PageContainer testId="create-lesson-page">
-            <CreateLessonHeader
-                editMode={editMode}
-                showStep={contentReady}
-                step={step}
-                totalSteps={totalSteps}
-            />
-
-            <EditLoadState
-                loading={editLoading}
-                error={Boolean(editError)}
-                onBack={() => navigate("/content?tab=my")}
-                t={t}
-            />
-
-            <PromptMigrationNotice
-                count={promptsMigrated}
-                onDismiss={dismissPromptsNotice}
-                t={t}
-            />
-
-            <LessonPicker
-                editContext={editContext}
-                loading={editLoading}
-                error={Boolean(editError)}
-                saved={Boolean(savedEntry)}
-                onSelect={requestLessonSwitch}
-                t={t}
-            />
-
-            {/* #2769 — mentor-mode Phase 3: the author's punch list from
+      {/* #2769 — mentor-mode Phase 3: the author's punch list from
                 playing this lesson (#2768), listed where they fix it.
                 Self-gating (own set + notes present); keyed by the lesson
                 so a multi-lesson switch re-reads the store. */}
-            {editContext && contentReady && !savedEntry && (
-                <MentorNotesEditPanel
-                    key={editContext.lessonId}
-                    source={editContext.source}
-                    setId={editContext.setId}
-                    filename={
-                        editContext.lessonId.endsWith(".json")
-                            ? editContext.lessonId
-                            : `${editContext.lessonId}.json`
-                    }
-                    lessonTitle={meta.title}
-                    exercises={exercises}
-                />
-            )}
+      {editContext && contentReady && !savedEntry && (
+        <MentorNotesEditPanel
+          key={editContext.lessonId}
+          source={editContext.source}
+          setId={editContext.setId}
+          filename={
+            editContext.lessonId.endsWith(".json")
+              ? editContext.lessonId
+              : `${editContext.lessonId}.json`
+          }
+          lessonTitle={meta.title}
+          exercises={exercises}
+        />
+      )}
 
-            {contentReady && step === 1 && (
-                <MetadataStep
-                    meta={meta}
-                    titleInputRef={titleInputRef}
-                    showError={showError}
-                    titleMissing={titleMissing}
-                    sameLanguage={sameLanguage}
-                    onUpdate={update}
-                    onApplyTemplate={applyLessonTemplate}
-                    selectedTemplate={selectedTemplate}
-                    onStartBookMode={startBookMode}
-                    onStartExtensions={startExtMode}
-                    t={t}
-                />
-            )}
+      {contentReady && step === 1 && (
+        <MetadataStep
+          meta={meta}
+          titleInputRef={titleInputRef}
+          showError={showError}
+          titleMissing={titleMissing}
+          sameLanguage={sameLanguage}
+          onUpdate={update}
+          onApplyTemplate={applyLessonTemplate}
+          selectedTemplate={selectedTemplate}
+          onStartBookMode={startBookMode}
+          onStartExtensions={startExtMode}
+          t={t}
+        />
+      )}
 
-            {extMode && (
-                <ExtensionSteps
-                    step={step}
-                    saved={Boolean(savedEntry)}
-                    meta={meta}
-                    exercises={exercises}
-                    advanceBlocked={exerciseError}
-                    saving={saving}
-                    onAddExercise={addExercise}
-                    onUpdateExercise={updateExercise}
-                    onDeleteExercise={deleteExercise}
-                    onSaveLocal={() => void saveLocally()}
-                    t={t}
-                />
-            )}
+      {extMode && (
+        <ExtensionSteps
+          step={step}
+          saved={Boolean(savedEntry)}
+          meta={meta}
+          exercises={exercises}
+          advanceBlocked={exerciseError}
+          saving={saving}
+          onAddExercise={addExercise}
+          onUpdateExercise={updateExercise}
+          onDeleteExercise={deleteExercise}
+          onSaveLocal={() => void saveLocally()}
+          t={t}
+        />
+      )}
 
-            {bookMode && (
-                <BookSteps
-                    step={step}
-                    saved={Boolean(savedEntry)}
-                    bookText={bookText}
-                    onBookTextChange={setBookText}
-                    book={bookFields}
-                    onBookChange={(patch) =>
-                        setBookFields((prev) => ({...prev, ...patch}))
-                    }
-                    language={meta.targetLanguage}
-                    resolveProvider={resolveProvider}
-                    onGenerated={handleBookGenerated}
-                    onBatchGenerated={handleBookBatchGenerated}
-                    bookLessons={bookLessons}
-                    advanceBlocked={exerciseError}
-                    saving={saving}
-                    onSaveLocal={() => void saveLocally()}
-                    onSaveShare={() => void saveAndShare()}
-                    t={t}
-                />
-            )}
+      {bookMode && (
+        <BookSteps
+          step={step}
+          saved={Boolean(savedEntry)}
+          bookText={bookText}
+          onBookTextChange={setBookText}
+          book={bookFields}
+          onBookChange={(patch) =>
+            setBookFields((prev) => ({ ...prev, ...patch }))
+          }
+          language={meta.targetLanguage}
+          resolveProvider={resolveProvider}
+          onGenerated={handleBookGenerated}
+          onBatchGenerated={handleBookBatchGenerated}
+          bookLessons={bookLessons}
+          advanceBlocked={exerciseError}
+          saving={saving}
+          onSaveLocal={() => void saveLocally()}
+          onSaveShare={() => void saveAndShare()}
+          t={t}
+        />
+      )}
 
-            {cardlessEdit && (
-                <ExerciseEditSteps
-                    step={step}
-                    saved={Boolean(savedEntry)}
-                    meta={meta}
-                    cards={cards}
-                    exercises={exercises}
-                    genConfig={genConfig}
-                    exerciseError={exerciseError}
-                    draftChecks={draftChecks}
-                    saving={saving}
-                    onGenerate={generateLessonExercises}
-                    onConfigChange={setGenConfig}
-                    onReorderExercises={setExercises}
-                    onDeleteExercise={deleteExercise}
-                    onUpdateExercise={updateExercise}
-                    onAddExercise={addExercise}
-                    onSaveLocal={() => void saveLocally()}
-                    onSaveShare={() => void saveAndShare()}
-                    onSaveCopy={onSaveCopyHandler}
-                    t={t}
-                />
-            )}
+      {cardlessEdit && (
+        <ExerciseEditSteps
+          step={step}
+          saved={Boolean(savedEntry)}
+          meta={meta}
+          cards={cards}
+          exercises={exercises}
+          genConfig={genConfig}
+          exerciseError={exerciseError}
+          draftChecks={draftChecks}
+          saving={saving}
+          onGenerate={generateLessonExercises}
+          onConfigChange={setGenConfig}
+          onReorderExercises={setExercises}
+          onDeleteExercise={deleteExercise}
+          onUpdateExercise={updateExercise}
+          onAddExercise={addExercise}
+          onSaveLocal={() => void saveLocally()}
+          onSaveShare={() => void saveAndShare()}
+          onSaveCopy={onSaveCopyHandler}
+          t={t}
+        />
+      )}
 
-            {!compactFlow && (
-                <WizardSteps
-                    step={step}
-                    saved={Boolean(savedEntry)}
-                    meta={meta}
-                    cards={cards}
-                    exercises={exercises}
-                    genConfig={genConfig}
-                    cardError={cardError}
-                    exerciseError={exerciseError}
-                    draftChecks={draftChecks}
-                    shareChecks={shareChecks}
-                    saving={saving}
-                    editMode={editMode}
-                    onAddCard={addCard}
-                    onUpdateCard={updateCard}
-                    onDeleteCard={deleteCard}
-                    onReorderCards={setCards}
-                    onImportCards={importCards}
-                    onGenerate={generateLessonExercises}
-                    onConfigChange={setGenConfig}
-                    onReorderExercises={setExercises}
-                    onDeleteExercise={deleteExercise}
-                    onUpdateExercise={updateExercise}
-                    onAddExercise={addExercise}
-                    onSaveLocal={() => void saveLocally()}
-                    onSaveShare={() => void saveAndShare()}
-                    onSaveCopy={onSaveCopyHandler}
-                    t={t}
-                />
-            )}
+      {!compactFlow && (
+        <WizardSteps
+          step={step}
+          saved={Boolean(savedEntry)}
+          meta={meta}
+          cards={cards}
+          exercises={exercises}
+          genConfig={genConfig}
+          cardError={cardError}
+          exerciseError={exerciseError}
+          draftChecks={draftChecks}
+          shareChecks={shareChecks}
+          saving={saving}
+          editMode={editMode}
+          onAddCard={addCard}
+          onUpdateCard={updateCard}
+          onDeleteCard={deleteCard}
+          onReorderCards={setCards}
+          onImportCards={importCards}
+          onGenerate={generateLessonExercises}
+          onConfigChange={setGenConfig}
+          onReorderExercises={setExercises}
+          onDeleteExercise={deleteExercise}
+          onUpdateExercise={updateExercise}
+          onAddExercise={addExercise}
+          onSaveLocal={() => void saveLocally()}
+          onSaveShare={() => void saveAndShare()}
+          onSaveCopy={onSaveCopyHandler}
+          t={t}
+        />
+      )}
 
-            {savedEntry && (
-                <SavedLessonActions
-                    onPlay={playSaved}
-                    onExport={exportSavedLesson}
-                    onCreateAnother={createAnother}
-                    onToBrowser={() => navigate("/content?tab=import")}
-                    t={t}
-                />
-            )}
+      {savedEntry && (
+        <SavedLessonActions
+          onPlay={playSaved}
+          onExport={exportSavedLesson}
+          onCreateAnother={createAnother}
+          onToBrowser={() => navigate("/content?tab=import")}
+          t={t}
+        />
+      )}
 
-            {!savedEntry && contentReady && (
-                <WizardNav
-                    step={step}
-                    totalSteps={totalSteps}
-                    onCancel={handleCancel}
-                    onBack={handleBack}
-                    onNext={handleNext}
-                    t={t}
-                />
-            )}
+      {!savedEntry && contentReady && (
+        <WizardNav
+          step={step}
+          totalSteps={totalSteps}
+          onCancel={handleCancel}
+          onBack={handleBack}
+          onNext={handleNext}
+          t={t}
+        />
+      )}
 
-            <CreateLessonDialogs
-                confirmCancel={confirmCancel}
-                pendingDraft={pendingDraft}
-                pendingLessonSwitch={pendingLessonSwitch}
-                onKeepEditing={() => setConfirmCancel(false)}
-                onDiscard={discard}
-                onStartFresh={startFresh}
-                onContinueDraft={applyDraft}
-                onConfirmLessonSwitch={confirmLessonSwitch}
-                onCancelLessonSwitch={cancelLessonSwitch}
-                t={t}
-            />
-        </PageContainer>
-    );
+      <CreateLessonDialogs
+        confirmCancel={confirmCancel}
+        pendingDraft={pendingDraft}
+        pendingLessonSwitch={pendingLessonSwitch}
+        onKeepEditing={() => setConfirmCancel(false)}
+        onDiscard={discard}
+        onStartFresh={startFresh}
+        onContinueDraft={applyDraft}
+        onConfirmLessonSwitch={confirmLessonSwitch}
+        onCancelLessonSwitch={cancelLessonSwitch}
+        t={t}
+      />
+    </PageContainer>
+  );
 }

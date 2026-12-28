@@ -35,7 +35,7 @@ Règles :
 - Au moins une étape de théorie avec un `body` en Markdown et au moins cinq exercices d'au moins deux types différents.
 - Chaque entrée de `card_ids` désigne une carte qui existe dans `cards`.
 - `free_text` a au moins deux réponses acceptées, `matching` au moins trois paires, `multiple_choice` au moins deux options dont exactement une correcte.
-- N'ajoute pas de champs `stable_id`.
+- N'ajoute ni champs `stable_id` ni clé `$schema`.
 - Écris de vrais caractères (ä, é, ñ, ß), jamais de substituts ASCII.
 - Pour une leçon de langue, la langue apprise et la langue des explications doivent être différentes.
 - N'énonce que des faits dont tu es sûr. En cas de doute, omets l'élément.
@@ -44,12 +44,22 @@ Règles :
 ## Vérifier le résultat avant de l'utiliser
 
 - Lisez la leçon vous-même. Une IA peut inventer des faits ou n'accepter qu'une seule de plusieurs réponses correctes ; le contenu relève de votre responsabilité.
-- Copiez le [modèle de contenu](https://github.com/astrapi69/adaptive-learner-content-template), placez le fichier dans un set et lancez `make validate` (structure et schéma) et `make lint` (les règles du moteur et les seuils de qualité). Les deux sont décrits dans son [guide de démarrage](https://github.com/astrapi69/adaptive-learner-content-template/blob/main/docs/GETTING-STARTED.md). <!-- doc-ref-exempt: make targets of the content template repository, not of this repo -->
+- L'application vérifie le format quand vous importez la leçon (voir plus bas). Avant de publier des leçons sous forme de set, copiez en plus le [modèle de contenu](https://github.com/astrapi69/adaptive-learner-content-template), placez le fichier dans un set et lancez `make validate` (structure et schéma) et `make lint` (les règles du moteur et les seuils de qualité). Les deux sont décrits dans son [guide de démarrage](https://github.com/astrapi69/adaptive-learner-content-template/blob/main/docs/GETTING-STARTED.md). <!-- doc-ref-exempt: make targets of the content template repository, not of this repo -->
 - Faites éventuellement relire la leçon par une seconde IA avec le [prompt de relecture](https://github.com/astrapi69/adaptive-learner-content-template/blob/main/docs/ai-review-prompt-template.md) du modèle ; il contrôle le contenu et la formulation, pas seulement la structure.
-- Pour utiliser la leçon dans l'application, placez-la dans votre propre dépôt de contenu, voir [Plusieurs dépôts de contenu](../features/content-repos.md).
+
+## Utiliser la leçon dans l'application
+
+1. Copiez le contenu du bloc de code de la réponse de l'IA, sans les trois accents graves avant et après, et enregistrez-le dans un fichier dont le nom se termine par `.json`, par exemple `lecon.json`.
+2. Dans l'application, ouvrez **Importer** (`/import`) et cliquez sur **Importer une leçon**. Choisissez le fichier.
+3. L'application vérifie le fichier par rapport au format de leçon avant d'enregistrer quoi que ce soit. Si le fichier convient, un aperçu affiche le titre, la langue et le nombre d'exercices ; cliquez sur **Importer**. La leçon apparaît sur la même page sous **Mes leçons**, prête à être jouée et modifiée dans le créateur de leçons.
+
+Si le fichier ne correspond pas au format, l'application affiche **Fichier non valide** avec une description technique du premier problème trouvé, par exemple un champ manquant ou un exercice qui désigne une carte absente de la leçon. Collez ce message dans le chat et demandez à l'IA de corriger le fichier. Quand vous importez le fichier corrigé, l'application voit qu'une leçon avec ce titre existe déjà et demande si vous voulez **Écraser** ou **Importer comme copie**.
+
+Un fichier `.json` contient une leçon. Sous **Mes leçons**, vous pouvez réunir plusieurs de vos leçons en un set, voir [Mes leçons](../user-guide/my-lessons.md). Pour proposer des leçons à d'autres sous forme de set à télécharger, placez-les dans votre propre dépôt de contenu, voir [Plusieurs dépôts de contenu](../features/content-repos.md).
 
 ## Pages connexes
 
+- [Mes leçons](../user-guide/my-lessons.md) - importer, jouer, modifier et réunir vos propres leçons
 - [Créer des leçons - vue d'ensemble](overview.md)
 - [Créer des contenus de leçon (développeur)](../developer/authoring-content.md) - détails du schéma, ressources, cartes code/formule
 - [Plusieurs dépôts de contenu](../features/content-repos.md) - connecter son propre dépôt

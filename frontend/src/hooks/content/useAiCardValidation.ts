@@ -117,7 +117,10 @@ interface FlattenResult {
  *  limit). Returns the cards + a per-card lesson/front lookup. */
 async function flattenSetCards(entry: ContentSetEntry): Promise<FlattenResult> {
   const storage = getStorage();
-  const listing = await storage.contentLoader.listLessons(entry.source, entry.id);
+  const listing = await storage.contentLoader.listLessons(
+    entry.source,
+    entry.id,
+  );
   const cards: ValidationCard[] = [];
   const meta = new Map<string, { front: string; lessonTitle: string }>();
   let lessonCount = 0;
@@ -127,14 +130,23 @@ async function flattenSetCards(entry: ContentSetEntry): Promise<FlattenResult> {
       truncated = true;
       break;
     }
-    const lesson = await storage.contentLoader.getLesson(entry.source, entry.id, filename);
+    const lesson = await storage.contentLoader.getLesson(
+      entry.source,
+      entry.id,
+      filename,
+    );
     lessonCount++;
     for (const card of lesson.cards) {
       if (cards.length >= MAX_CARDS_PER_RUN) {
         truncated = true;
         break;
       }
-      cards.push({ id: card.id, front: card.front, back: card.back, notes: card.notes });
+      cards.push({
+        id: card.id,
+        front: card.front,
+        back: card.back,
+        notes: card.notes,
+      });
       meta.set(card.id, { front: card.front, lessonTitle: lesson.title });
     }
   }
@@ -147,7 +159,10 @@ export interface UseAiCardValidation {
   rateLimited: boolean;
   /** Load the set, estimate cost, and move to the confirm step (or show a
    *  still-valid cached report). */
-  begin: (entry: ContentSetEntry, activeProvider: AIProvider | null) => Promise<void>;
+  begin: (
+    entry: ContentSetEntry,
+    activeProvider: AIProvider | null,
+  ) => Promise<void>;
   /** Discard the cached report and move to the confirm step for a fresh run. */
   recheck: () => void;
   /** Run the check (after the user confirms). */
@@ -162,7 +177,9 @@ export function useAiCardValidation(): UseAiCardValidation {
   const [state, setState] = useState<AiCheckState>(INITIAL);
   const [rateLimited, setRateLimited] = useState(false);
   const cardsRef = useRef<ValidationCard[]>([]);
-  const metaRef = useRef<Map<string, { front: string; lessonTitle: string }>>(new Map());
+  const metaRef = useRef<Map<string, { front: string; lessonTitle: string }>>(
+    new Map(),
+  );
   const abortRef = useRef<AbortController | null>(null);
 
   const reset = useCallback(() => {
@@ -209,7 +226,13 @@ export function useAiCardValidation(): UseAiCardValidation {
           });
           return;
         }
-        setState({ ...INITIAL, phase: "confirm", entry, estimate, lessonCount });
+        setState({
+          ...INITIAL,
+          phase: "confirm",
+          entry,
+          estimate,
+          lessonCount,
+        });
       } catch (err) {
         setState({
           ...INITIAL,
@@ -237,7 +260,11 @@ export function useAiCardValidation(): UseAiCardValidation {
     if (!entry) return;
     const userId = readLearnerState().userId;
     if (!userId) {
-      setState((prev) => ({ ...prev, phase: "error", error: "No active user" }));
+      setState((prev) => ({
+        ...prev,
+        phase: "error",
+        error: "No active user",
+      }));
       return;
     }
     const now = Date.now();
@@ -248,7 +275,12 @@ export function useAiCardValidation(): UseAiCardValidation {
     lastRunAt = now;
     const controller = new AbortController();
     abortRef.current = controller;
-    setState((prev) => ({ ...prev, phase: "running", progress: null, error: null }));
+    setState((prev) => ({
+      ...prev,
+      phase: "running",
+      progress: null,
+      error: null,
+    }));
     try {
       const result = await getStorage().contentLoader.aiValidateCards({
         user_id: userId,
@@ -257,8 +289,7 @@ export function useAiCardValidation(): UseAiCardValidation {
         level: entry.level,
         cards: cardsRef.current,
         signal: controller.signal,
-        onProgress: (progress) =>
-          setState((prev) => ({ ...prev, progress })),
+        onProgress: (progress) => setState((prev) => ({ ...prev, progress })),
       });
       const meta = metaRef.current;
       const issueRows = buildIssueRows(result.results, meta);

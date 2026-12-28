@@ -1,7 +1,7 @@
 # Testplan: Learning — Devices, Themes, Server, Avatar, Runner Shell, AI — PRIO 4
 
 - **PRIO**: 4 (internally contains PRIO 5–11 for device-specific and optional sections)
-- **Issues**: #3377, #3806, #3436, #3812, #3840, #1896, #2693, #1765, #1769, #2512, #1569, #1928, #2666, #3760, #3805, #3765, #3782, #1357, #1873, #2266, #2409, #3113, #3807, #3139, #3878, #3802, #3843, #3854, #3858, #2840, #2848, #2862, #2850, #3170, #3169, #3499, #3196, #3224, #2761, #2039, #2050, #2061, #2064, #2172, #2173, #2210, #2212, #2367, #2573, #3244, #3803
+- **Issues**: #3377, #3806, #3436, #3812, #3840, #1896, #2693, #1765, #1769, #2512, #1569, #1928, #2666, #3760, #3805, #3765, #3782, #1357, #1873, #2266, #2409, #3113, #3807, #3139, #3878, #3802, #3843, #3854, #3858, #2840, #2848, #2862, #2850, #3170, #3169, #3499, #3196, #3224, #2761, #2039, #2050, #2061, #2064, #2172, #2173, #2210, #2212, #2367, #2573, #3244, #3803, #4169, #4170
 - **Status**: open
 - **Last verified**: –
 
@@ -170,6 +170,18 @@
 | TC-0996 | "Auto read-aloud" on: close the browser completely, reopen it, open the lesson straight from the dashboard, without visiting Settings first: the very first step is read by a system voice, not "Google Deutsch", and R then reads with it as well | | | |
 | TC-0997 | Pick "Google Deutsch" in the list: button, R key and "Read all" read with "Google Deutsch" (your own choice applies, also for an online voice) | | | |
 | TC-0998 | Chrome on Linux (offers only online voices on its own): with "Default (auto-pick)" the app still reads aloud, then with "Google Deutsch" | | | |
+
+#### TS-0145 Reading Aloud Without a Voice for the Language (#4169, #4170)
+
+> The voice chosen in Settings reads only texts in its own language. When the
+> device offers no voice for the language that would be read, "Read all" and
+> the read-aloud buttons are greyed out; their tooltip and the notice in the
+> read-aloud bar give the reason.
+
+| TC | Step | Expected Result | OK | BUG |
+|----|------|-----------------|----|-----|
+| TC-1042 | Settings > Learning > Reading aloud and dictation: pick a German voice, then open an English lesson and have the theory step read with the read-aloud button: an English voice reads, not the chosen German one | | | |
+| TC-1043 | Open a lesson in a language the device has no voice for (for example Greek on Windows without the Greek language pack): the theory step's read-aloud button, the read-aloud buttons in the exercises and "Read all" are greyed out, their tooltip says "No voice available for el", and the notice in the read-aloud bar is there before the first read | | | |
 
 #### TS-0133 "Install as App" Hint as Card on Dashboard (#3765)
 

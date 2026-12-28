@@ -79,7 +79,10 @@ interface ProfileRadarProps {
  * the bar chart in Phase 4D's MethodDistribution uses the per-
  * method palette.
  */
-export default function ProfileRadar({ profile, height = 320 }: ProfileRadarProps) {
+export default function ProfileRadar({
+  profile,
+  height = 320,
+}: ProfileRadarProps) {
   const { t } = useI18n();
   const chart = useChartTheme();
   const layout = useMediaQuery("(min-width: 640px)") ? WIDE : NARROW;
@@ -88,7 +91,10 @@ export default function ProfileRadar({ profile, height = 320 }: ProfileRadarProp
     label: t(`methods.${method}.label`, method),
     value: profile[method],
   }));
-  const dominantLabel = t(`methods.${profile.dominant_method}.label`, profile.dominant_method);
+  const dominantLabel = t(
+    `methods.${profile.dominant_method}.label`,
+    profile.dominant_method,
+  );
   const dominantValue = profile[profile.dominant_method];
   const summary = t(
     "ui.a11y.chart_radar_summary",
@@ -96,7 +102,10 @@ export default function ProfileRadar({ profile, height = 320 }: ProfileRadarProp
   )
     .replace("{method}", dominantLabel)
     .replace("{value}", String(round2(dominantValue)));
-  const chartLabel = t("ui.a11y.chart_radar_label", "Learning profile radar chart");
+  const chartLabel = t(
+    "ui.a11y.chart_radar_label",
+    "Learning profile radar chart",
+  );
   return (
     <div
       className="profile-radar flex w-full min-w-0 flex-col gap-3"
@@ -139,7 +148,12 @@ export default function ProfileRadar({ profile, height = 320 }: ProfileRadarProp
           // over on the next frame.
           initialDimension={{ width: 100, height: 100 }}
         >
-          <RadarChart cx="50%" cy="50%" outerRadius={layout.outerRadius} data={data}>
+          <RadarChart
+            cx="50%"
+            cy="50%"
+            outerRadius={layout.outerRadius}
+            data={data}
+          >
             <PolarGrid stroke={chart.grid} />
             <PolarAngleAxis
               dataKey="label"

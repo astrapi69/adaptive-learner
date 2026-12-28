@@ -35,7 +35,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import DownloadProgress from "../feedback/DownloadProgress";
 
-export type SetDiscoveryDownloadState = "idle" | "downloading" | "done" | "error";
+export type SetDiscoveryDownloadState =
+  "idle" | "downloading" | "done" | "error";
 
 /** The minimal structural shape this card renders (#1021). Kept local so
  *  the component stays app-agnostic — the app's richer ``SearchableSet`` is
@@ -83,7 +84,9 @@ export interface SetDiscoveryCardLabels {
   reviewReviewed: string;
 }
 
-export interface SetDiscoveryCardProps<T extends DiscoverableSet = DiscoverableSet> {
+export interface SetDiscoveryCardProps<
+  T extends DiscoverableSet = DiscoverableSet,
+> {
   set: T;
   isDownloaded: boolean;
   /** Download progress state for this card (defaults to "idle"). */
@@ -120,15 +123,27 @@ export default function SetDiscoveryCard<T extends DiscoverableSet>({
 }: SetDiscoveryCardProps<T>) {
   const downloading = state === "downloading";
   const buttonLabel =
-    state === "error" ? labels.retry : downloading ? labels.downloading : labels.download;
+    state === "error"
+      ? labels.retry
+      : downloading
+        ? labels.downloading
+        : labels.download;
 
   return (
-    <Card className="flex flex-col gap-2 p-3" data-testid={testId} data-set-id={set.id}>
+    <Card
+      className="flex flex-col gap-2 p-3"
+      data-testid={testId}
+      data-set-id={set.id}
+    >
       <div className="flex items-start gap-2">
         <p className="grow font-medium leading-snug">{set.name}</p>
         <CardNewBadge isNew={isNew} label={newLabel} testId={`${testId}-new`} />
         {set.trust_level > 0 && labels.trust ? (
-          <Badge variant="secondary" className="shrink-0" data-testid={`${testId}-trust`}>
+          <Badge
+            variant="secondary"
+            className="shrink-0"
+            data-testid={`${testId}-trust`}
+          >
             <ShieldCheck className="mr-1 size-3" aria-hidden="true" />
             {labels.trust}
           </Badge>
@@ -136,7 +151,9 @@ export default function SetDiscoveryCard<T extends DiscoverableSet>({
       </div>
 
       {set.description ? (
-        <p className="line-clamp-2 text-sm text-muted-foreground">{set.description}</p>
+        <p className="line-clamp-2 text-sm text-muted-foreground">
+          {set.description}
+        </p>
       ) : null}
 
       <div className="flex flex-wrap items-center gap-1.5">
@@ -156,10 +173,16 @@ export default function SetDiscoveryCard<T extends DiscoverableSet>({
           reviewedLabel={labels.reviewReviewed}
           testId={`${testId}-review`}
         />
-        <span className="text-xs text-muted-foreground" data-testid={`${testId}-lessons`}>
+        <span
+          className="text-xs text-muted-foreground"
+          data-testid={`${testId}-lessons`}
+        >
           {labels.lessons}
         </span>
-        <span className="text-xs text-muted-foreground" data-testid={`${testId}-cards`}>
+        <span
+          className="text-xs text-muted-foreground"
+          data-testid={`${testId}-cards`}
+        >
           {labels.cards}
         </span>
         {set.ai_validated && labels.aiChecked ? (
@@ -217,7 +240,10 @@ export default function SetDiscoveryCard<T extends DiscoverableSet>({
             data-testid={`${testId}-download`}
           >
             {downloading ? (
-              <Loader2 className="mr-1 size-4 animate-spin" aria-hidden="true" />
+              <Loader2
+                className="mr-1 size-4 animate-spin"
+                aria-hidden="true"
+              />
             ) : (
               <Download className="mr-1 size-4" aria-hidden="true" />
             )}

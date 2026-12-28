@@ -27,6 +27,11 @@ IA** :
   d'exercice de base peut être créé, modifié et ajouté
   manuellement - y compris le **choix multiple** natif avec un
   commutateur bien visible **sélection simple/multiple**.
+- Pendant que tu modifies un exercice, un **Aperçu** s'affiche à
+  côté : l'exercice tel que les apprenants le voient, et tu peux
+  l'essayer. Sur les écrans étroits, comme un téléphone, **Éditeur** et
+  **Aperçu** permettent de passer de l'un à l'autre. L'aperçu
+  n'enregistre rien et ne rapporte pas d'XP.
 - La **dictée** (dictée audio) est disponible directement dans le
   sélecteur de type d'exercice ; téléverse le clip audio comme
   fichier (intégré dans la leçon) ou saisis un chemin d'asset. La
@@ -52,6 +57,87 @@ IA** :
 
 Des points d'entrée existent dans le navigateur de contenu et dans
 le tableau de bord.
+
+#### Créer un texte à trous avec banque de mots {#word-bank-exercise}
+
+Dans un texte à trous avec **banque de mots**, les apprenants placent des
+mots tout prêts dans les trous d'une phrase au lieu de les taper
+([voici l'exercice dans la leçon](../user-guide/lessons.md#word-bank)).
+Cela convient aux structures de phrase, par exemple une forme verbale et
+une préposition. Les étapes créent cet exemple :
+
+| Partie | Exemple |
+|---|---|
+| Phrase | `Nous ___ samedi ___ cinéma.` |
+| Bonnes réponses | Blanc 1 `allons`, blanc 2 `au` |
+| Mauvaises réponses | `va`, `à la` |
+
+1. **Commencer une leçon :** ouvre **Contenu > Créer**. Saisis un titre à
+   l'étape 1, ajoute au moins 4 cartes de vocabulaire à l'étape 2 et
+   avance chaque fois avec **Suivant**.
+2. **Ajouter l'exercice :** à l'étape 3, touche **Ajouter un exercice**,
+   puis **Texte à trous**.
+3. **Consigne et phrase :** sous **Question / consigne**, écris ce qu'il
+   faut faire, par exemple `Place les mots qui conviennent.` Le champ
+   **Phrase** reçoit la phrase entière. Là où un mot doit manquer, tape
+   trois tirets bas : `Nous ___ samedi ___ cinéma.`
+4. **Bonnes réponses :** un champ apparaît pour chaque trou, appelé
+   « Blanc » dans l'application. Saisis `allons` pour **Blanc 1** et
+   touche **Ajouter**, puis `au` pour **Blanc 2** et de nouveau
+   **Ajouter**.
+5. **Choisir la banque de mots :** sous **Comment répond-on ?**, touche
+   **Banque de mots**.
+6. **Mauvaises réponses :** ajoute en dessous les mots qui ne conviennent
+   pas : `va` et `à la`.
+7. **Essayer et enregistrer :** dans l'**Aperçu**, tu peux déjà résoudre
+   l'exercice. Touche ensuite **Enregistrer** et **Suivant**. À la
+   dernière étape, tu enregistres toute la leçon ; **Lancer la leçon** la
+   démarre aussitôt.
+
+Bon à savoir :
+
+- **Ce que contient la banque de mots :** la première bonne réponse de
+  chaque trou et toutes les mauvaises réponses, mélangées. Si deux trous
+  ont la même première réponse, le mot y figure deux fois.
+- **Les mauvaises réponses sont facultatives.** Sans elles, il ne reste
+  que l'ordre des mots à trouver, et l'exercice devient facile.
+- **Aucun mot ne peut être les deux.** Si une mauvaise réponse est aussi
+  saisie comme bonne pour un trou, l'éditeur le signale et **Enregistrer**
+  reste désactivé.
+- **Deux mots interchangeables :** pour `J'aime les ___ et les ___.`,
+  saisis les deux mots pour les deux trous, mais chaque fois un autre en
+  premier : `pommes`, puis `poires` pour le blanc 1 ; `poires`, puis
+  `pommes` pour le blanc 2. Les deux sont alors dans la banque de mots, et
+  les deux ordres sont justes.
+- **Modifier un texte à trous existant :** ouvre-le à l'étape 3 avec le
+  crayon (**Modifier l'exercice**) et choisis **Banque de mots**. Ceux qui
+  sont générés automatiquement commencent par **Saisir**.
+
+Si tu écris tes leçons sous forme de fichier, la banque de mots y est
+`cloze_mode: "tiles"`, voir
+[Créer des contenus de leçon (développeur)](../developer/authoring-content.md).
+
+#### Importer un tableau
+
+Si ton vocabulaire est déjà dans Excel, LibreOffice ou Google Sheets, tu
+n'as pas besoin de l'assistant : **Contenu > Importer > Importer un
+tableau** transforme un tableau collé ou un fichier CSV/TSV directement
+en leçons prêtes dans **Mes leçons**, sans clé IA.
+
+- Une carte par ligne. Les colonnes peuvent être dans n'importe quel
+  ordre : **Recto, Verso, Phrase d'exemple, Image, Notes**. Si la
+  première ligne porte ces noms, l'application les attribue elle-même ;
+  tu peux modifier chaque attribution.
+- Les **phrases d'exemple** donnent des textes à trous et des exercices
+  d'ordre des mots lorsque le mot appris figure dans la phrase ; les
+  **images** donnent des exercices de choix d'image.
+- La colonne des images contient des **noms de fichier** (`maison.png`).
+  Tu choisis les fichiers image dans la même fenêtre ; les adresses web
+  ne sont pas chargées.
+- Les lignes ayant le même recto deviennent **une seule carte** qui
+  accepte toutes ses traductions.
+- Un tableau a besoin d'au moins 4 cartes. Les longs tableaux sont
+  répartis en plusieurs leçons de 10 cartes au maximum.
 
 #### Leçon de savoir à partir d'un texte (mode livre)
 

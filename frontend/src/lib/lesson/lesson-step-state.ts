@@ -6,7 +6,7 @@
 import {
   SUPPORTED_EXERCISE_TYPES,
   SUPPORTED_EXT_EXERCISE_TYPES,
-} from "../../components/exercises";
+} from "../exercises/supported-types";
 import type {
   ContentLesson,
   ContentLessonStep,

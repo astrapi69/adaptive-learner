@@ -54,7 +54,12 @@ export default function TrainErrorsButton({
       // button-styled link (else the label inherits var(--accent)).
       data-slot="button"
       className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-app bg-accent px-3 py-2 text-sm font-medium text-accent-fg ${className}`}
-      data-testid={testId ?? (lessonId ? `lesson-train-errors-${lessonId}` : `set-train-errors-${setId}`)}
+      data-testid={
+        testId ??
+        (lessonId
+          ? `lesson-train-errors-${lessonId}`
+          : `set-train-errors-${setId}`)
+      }
     >
       <Sparkles size={16} aria-hidden="true" />
       {t("learning_path.train_errors", "Train errors")} ({errorCount})

@@ -282,6 +282,24 @@ const REMOTE_MEDIA_FIXTURE: FixtureRepo = {
     lessonFile: "01-mitose.json",
 };
 
+/**
+ * Pattern drill (#3927): a cloze with worked examples and a word bank, as
+ * ``e2e/fixtures/cloze-tiles.lesson.json``. The bundled set has no cloze in
+ * ``tiles`` mode.
+ */
+const CLOZE_TILES_FIXTURE: FixtureRepo = {
+    repo: "e2e/cloze-tiles",
+    setId: "wohin-from-de",
+    manifest: {
+        title: "Wohin gehst du?",
+        targetLanguage: "de",
+        sourceLanguage: "de",
+        domain: "language",
+    },
+    setPath: "sets/de/wohin",
+    lessonFile: "01-ich-gehe-ins-kino.json",
+};
+
 /** The fixture file on disk is named after its purpose, the served copy
  *  after the lesson (the set manifest lists the served name). */
 const FIXTURE_FILES: Record<string, string> = {
@@ -289,6 +307,7 @@ const FIXTURE_FILES: Record<string, string> = {
     [LONG_WORD_FIXTURE.lessonFile]: "matching-long-word.lesson.json",
     [ORDERING_FIXTURE.lessonFile]: "ordering-review.lesson.json",
     [REMOTE_MEDIA_FIXTURE.lessonFile]: "remote-media.lesson.json",
+    [CLOZE_TILES_FIXTURE.lessonFile]: "cloze-tiles.lesson.json",
 };
 
 /**
@@ -462,12 +481,10 @@ async function gotoBookExplanationsOptIn(page: Page): Promise<boolean> {
 }
 
 /**
- * The explanation field in the inline exercise editor (#2992): builds a
- * four-card lesson, generates the exercises, opens the first row's editor
- * and pastes the convention template, so the Markdown textarea, the counter
- * and the (now consumed) template action are on screen.
+ * Builds a four-card lesson in the Lesson Creator, generates the exercises
+ * and opens the first row's inline editor (#2992, #4141).
  */
-async function gotoExerciseEditorExplanation(page: Page): Promise<boolean> {
+async function openFirstExerciseEditor(page: Page): Promise<void> {
     await seedLearner(page);
     await page.goto("/create-lesson");
     await expect(page.getByTestId("create-lesson-page")).toBeVisible({
@@ -494,12 +511,39 @@ async function gotoExerciseEditorExplanation(page: Page): Promise<boolean> {
     const row = page.locator('[data-testid^="exercise-row-"]').first();
     await expect(row).toBeVisible();
     await row.locator('[data-testid^="exercise-edit-"]').first().click();
+}
+
+/**
+ * The explanation field in the inline exercise editor (#2992): opens the
+ * first row's editor and pastes the convention template, so the Markdown
+ * textarea, the counter and the (now consumed) template action are on
+ * screen.
+ */
+async function gotoExerciseEditorExplanation(page: Page): Promise<boolean> {
+    await openFirstExerciseEditor(page);
     const template = page.locator('[data-testid$="-explanation-template"]').first();
     await expect(template).toBeVisible({timeout: 10_000});
     await template.click();
     await expect(page.locator('[data-testid$="-explanation"]').first()).toHaveValue(
         /Regel|Rule/,
     );
+    return true;
+}
+
+/**
+ * The live preview beside the inline exercise editor (#4141): side by side
+ * on the desktop viewport; below ``lg`` the switch is set to the preview,
+ * so the mobile shot shows the exercise under the Editor/Preview buttons.
+ */
+async function gotoExercisePreview(page: Page): Promise<boolean> {
+    await openFirstExerciseEditor(page);
+    const preview = page.getByTestId("create-lesson-preview");
+    const width = page.viewportSize()?.width ?? 1280;
+    if (width < 1024) {
+        await page.locator('[data-testid$="-view-preview"]').first().click();
+    }
+    await expect(preview).toBeVisible({timeout: 10_000});
+    await expect(page.getByTestId("create-lesson-preview-incomplete")).toHaveCount(0);
     return true;
 }
 
@@ -603,6 +647,40 @@ async function gotoMatchingLongWordResolved(page: Page): Promise<boolean> {
     if (!(await gotoMatchingLongWord(page))) return false;
     if (!(await resolveOpenMatching(page))) return false;
     await openMatchingCorrections(page);
+    return true;
+}
+
+/** The cloze editor of the lesson wizard, set to the word bank (#3927). */
+async function gotoClozeAnswerMode(page: Page): Promise<boolean> {
+    await openFirstExerciseEditor(page);
+    await page.locator('[data-testid^="exercise-edit-cancel-"]').first().click();
+    await page.getByTestId("exercise-add").click();
+    await page.getByTestId("exercise-add-type-cloze").click();
+    const field = (name: string) => page.locator(`[data-testid^="exercise-edit-${name}-"]`).first();
+    await field("prompt").fill("Setze das passende Wort ein.");
+    await field("sentence").fill("Wir ___ am Samstag ins Kino.");
+    const addWord = async (list: string, word: string) => {
+        const input = page.locator(`input[data-testid^="exercise-edit-${list}-"][data-testid$="-input"]`);
+        await input.fill(word);
+        await input.press("Enter");
+    };
+    await addWord("blank", "gehen");
+    const tiles = page.locator('input[data-testid^="exercise-edit-cloze-mode-tiles-"]');
+    await tiles.locator("xpath=..").click();
+    await expect(tiles).toBeChecked();
+    await addWord("cloze-wrong", "geht");
+    await addWord("cloze-wrong", "gehst");
+    return true;
+}
+
+/** The pattern drill with its first blank filled from the word bank (#3927). */
+async function gotoClozeWordBank(page: Page): Promise<boolean> {
+    await openFixtureLesson(page, CLOZE_TILES_FIXTURE);
+    await page
+        .getByTestId("cloze-bank")
+        .getByRole("button", {name: "gehen", exact: true})
+        .click();
+    await expect(page.getByTestId("cloze-slot-0")).toHaveText("gehen");
     return true;
 }
 
@@ -1888,6 +1966,13 @@ const FEATURES: FeatureShot[] = [
         setup: gotoDataSubNav,
         pinTo: "settings-cluster-data-backup",
     },
+    // --- Backup: the option "Include downloaded content" (#4145) ---------
+    {
+        path: "backup-export/include-content",
+        setup: gotoDataSubNav,
+        pinTo: "backup-include-content",
+        pinBelowStuck: "settings-subnav",
+    },
     // --- Restore: merge or reset, and the reset's confirmation (#3787) ---
     {
         path: "backup-restore/mode-choice",
@@ -2102,6 +2187,18 @@ const FEATURES: FeatureShot[] = [
     {path: "matching-animation/matching-resolved", setup: gotoLessonMatchingResolved, pinTo: "matching-exercise"},
     // #3174: a word wider than the tile hyphenates / wraps INSIDE the tile
     // (fixture lesson; the bundled set has no long matching word).
+    {
+        path: "cloze-word-bank/antwortform-im-assistenten",
+        setup: gotoClozeAnswerMode,
+        pinToSelector: '[data-testid^="exercise-edit-sentence-"]',
+        pinBelowHeader: true,
+    },
+    {
+        path: "cloze-word-bank/muster-drill",
+        setup: gotoClozeWordBank,
+        pinTo: "cloze-tiles",
+        pinBelow: "lesson-progress-options-row",
+    },
     {path: "matching-animation/matching-long-word", setup: gotoMatchingLongWord, pinTo: "matching-exercise"},
     {path: "matching-animation/matching-long-word-resolved", setup: gotoMatchingLongWordResolved, pinTo: "matching-exercise"},
 
@@ -2144,6 +2241,13 @@ const FEATURES: FeatureShot[] = [
         path: "exercise-explanation/editor-feld",
         setup: gotoExerciseEditorExplanation,
         pinToSelector: 'label:has(> textarea[data-testid$="-explanation"])',
+        pinBelowHeader: true,
+    },
+    // --- Live exercise preview beside the editor (#4141) ----------------
+    {
+        path: "create-lesson/uebungs-vorschau",
+        setup: gotoExercisePreview,
+        pinToSelector: '[data-testid$="-with-preview"]',
         pinBelowHeader: true,
     },
 

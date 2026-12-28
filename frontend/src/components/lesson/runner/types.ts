@@ -22,15 +22,16 @@ import type {
   LessonProgress,
   RawAnswer,
 } from "../../../storage/types";
-import type {SetPosition} from "../../../lib/lesson/set-position";
-import type {LessonContext} from "../../../lib/lesson/lesson-context";
+import type { SetPosition } from "../../../lib/lesson/set-position";
+import type { LessonContext } from "../../../lib/lesson/lesson-context";
 
 /**
  * The load status every mode hook already reports: the identical union
  * of ``useReviewLesson`` / ``useShuffleLesson`` / ``useEndlessLesson`` /
  * ``useAdaptiveLesson`` (``useLesson`` never reports ``empty``).
  */
-export type RunnerSourceStatus = "loading" | "empty" | "not-cached" | "ready" | "error";
+export type RunnerSourceStatus =
+  "loading" | "empty" | "not-cached" | "ready" | "error";
 
 /**
  * The normalised step source of a run. A page calls its mode hook as
@@ -133,6 +134,12 @@ export interface RunnerSource {
    */
   tallies: RunnerSummaryTallies;
   goNext: () => void;
+  /**
+   * #4168 - the forward button's label when ``goNext`` does not lead to
+   * the next step (a theory opened from an exercise leads back to it).
+   * Absent: "Next", or "Finish lesson" on the last step.
+   */
+  nextLabel?: string;
   /** Absent when the run cannot go back (Endless: no previous step exists). */
   goPrev?: () => void;
   recordStepAttempts: (attempts: readonly ElementAttempt[]) => Promise<void>;
@@ -205,7 +212,12 @@ interface RunnerPauseDialog {
 
 /** The six testid prefixes the pages already carry; they stay (policy). */
 export type RunnerTestIdPrefix =
-  "lesson" | "review" | "shuffle" | "endless" | "adaptive-lesson" | "error-replay";
+  | "lesson"
+  | "review"
+  | "shuffle"
+  | "endless"
+  | "adaptive-lesson"
+  | "error-replay";
 
 /**
  * How the header lets the learner leave the run.
@@ -337,7 +349,9 @@ interface RunnerSummaryTallies {
  * @example
  * summary={(tallies) => <ReviewSummary {...tallies} onAnotherRound={reload} />}
  */
-export type RunnerSummaryRenderer = (tallies: RunnerSummaryTallies) => ReactNode;
+export type RunnerSummaryRenderer = (
+  tallies: RunnerSummaryTallies,
+) => ReactNode;
 
 /**
  * Render prop for a header extension under the title: the adaptive
@@ -384,4 +398,6 @@ export interface RunnerStepState {
  * stepContent={(s) => <LessonStepView exerciseRef={s.exerciseRef}
  *   onInteraction={s.setAnswerable} onChecked={() => s.setChecked(true)} ... />}
  */
-export type RunnerStepContentRenderer = (stepState: RunnerStepState) => ReactNode;
+export type RunnerStepContentRenderer = (
+  stepState: RunnerStepState,
+) => ReactNode;

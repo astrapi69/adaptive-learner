@@ -27,7 +27,10 @@ export function analysisLessonLabels(t: Translate): AnalysisLessonLabels {
       "Match each word with its translation.",
     ),
     freeTextPrompt: t("content.lesson_gen.free_prompt", "Translate: {word}"),
-    clozePrompt: t("content.lesson_gen.cloze_prompt", "Fill in the missing word."),
+    clozePrompt: t(
+      "content.lesson_gen.cloze_prompt",
+      "Fill in the missing word.",
+    ),
     wordTilesPrompt: t(
       "content.lesson_gen.tiles_prompt",
       "Arrange the words into the sentence ({word}).",

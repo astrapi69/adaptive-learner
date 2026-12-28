@@ -58,16 +58,17 @@ describe("Dexie mode: listLessons follows the stored order (#2212)", () => {
 
 describe("API mode: listLessons follows the stored order (#2212)", () => {
   beforeEach(() => {
-    global.fetch = vi.fn(async () =>
-      new Response(
-        JSON.stringify({
-          set_id: SET,
-          source: SRC,
-          version: "1.0.0",
-          lessons: NATURAL,
-        }),
-        { status: 200 },
-      ),
+    global.fetch = vi.fn(
+      async () =>
+        new Response(
+          JSON.stringify({
+            set_id: SET,
+            source: SRC,
+            version: "1.0.0",
+            lessons: NATURAL,
+          }),
+          { status: 200 },
+        ),
     ) as unknown as typeof fetch;
   });
   afterEach(() => {

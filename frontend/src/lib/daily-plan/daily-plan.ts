@@ -80,11 +80,23 @@ function fillWithShare(
   newShare: number,
 ): { packed: DailyPlanCandidate[]; rest: DailyPlanCandidate[] } {
   const newBudget = Math.round((remaining * newShare) / 100);
-  const lessons = fill(sorted.filter((c) => c.kind === "lesson"), newBudget);
-  const reviews = fill(sorted.filter((c) => c.kind !== "lesson"), remaining - newBudget);
+  const lessons = fill(
+    sorted.filter((c) => c.kind === "lesson"),
+    newBudget,
+  );
+  const reviews = fill(
+    sorted.filter((c) => c.kind !== "lesson"),
+    remaining - newBudget,
+  );
   const first = [...lessons.packed, ...reviews.packed];
-  const spill = fill(shortestFirst([...lessons.rest, ...reviews.rest]), remaining - minutesOf(first));
-  return { packed: shortestFirst([...first, ...spill.packed]), rest: spill.rest };
+  const spill = fill(
+    shortestFirst([...lessons.rest, ...reviews.rest]),
+    remaining - minutesOf(first),
+  );
+  return {
+    packed: shortestFirst([...first, ...spill.packed]),
+    rest: spill.rest,
+  };
 }
 
 /**
@@ -109,7 +121,9 @@ export function packDailyPlan(
   const remaining = Math.max(0, budgetMinutes - spentMinutes);
   const sorted = shortestFirst(candidates);
   const { packed, rest } =
-    newShare === null ? fill(sorted, remaining) : fillWithShare(sorted, remaining, newShare);
+    newShare === null
+      ? fill(sorted, remaining)
+      : fillWithShare(sorted, remaining, newShare);
   const packedMinutes = minutesOf(packed);
 
   return {

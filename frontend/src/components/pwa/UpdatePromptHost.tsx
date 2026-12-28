@@ -21,8 +21,8 @@ import { UpdateBanner } from "@astrapi69/pwa-update-react";
 import { resolveStorageMode } from "../../storage";
 
 export default function UpdatePromptHost() {
-    // #840 — SW banner is Dexie/PWA only; API/desktop uses DesktopUpdateHost.
-    if (resolveStorageMode() === "api") return null;
+  // #840 — SW banner is Dexie/PWA only; API/desktop uses DesktopUpdateHost.
+  if (resolveStorageMode() === "api") return null;
 
-    return <UpdateBanner icon={<RefreshCw size={16} />} />;
+  return <UpdateBanner icon={<RefreshCw size={16} />} />;
 }

@@ -174,7 +174,7 @@ ejecuta en el job de pre-commit de la CI sobre todos los archivos.
 En ese job se omite el hook `eslint` (el job de pruebas del frontend
 ejecuta ESLint con las dependencias instaladas). Prettier no es un
 hook: `bun run format:check` se ejecuta en el job de pruebas del
-frontend, sin bloquear hasta el reformateo único de #3270.
+frontend y bloquea desde el reformateo único de #3270.
 
 ## CI
 

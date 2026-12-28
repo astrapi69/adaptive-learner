@@ -103,5 +103,39 @@ for (const vp of VIEWPORTS) {
                 overflow.clientWidth + 1,
             );
         });
+
+        test.describe("in German", () => {
+            // The labels decide whether the row fits: the English ones
+            // fit at 768px, the German ones of the visual baselines
+            // (locale de-DE there too) did not.
+            test.use({locale: "de-DE"});
+
+            test("Settings > Data: the backup buttons stay inside their row", async ({page}) => {
+                // At 768px the row turned horizontal and the restore button
+                // ran past the card's edge (seen in the settings-data-tablet
+                // baseline, 2026-12-24); the page itself did not overflow, so
+                // the page-level check above could not see it.
+                await completeOnboarding(page, {name: `${vp.name} User`});
+                await completeAssessment(page);
+                await page.waitForURL("**/dashboard");
+                await page.goto("/settings?tab=data");
+                const exportButton = page.getByTestId("backup-export");
+                await exportButton.scrollIntoViewIfNeeded();
+                await expect(exportButton).toBeVisible();
+                const excess = await page.evaluate(() => {
+                    const row = document.querySelector('[data-testid="backup-export"]')?.parentElement;
+                    if (!row) return [];
+                    const rowRight = row.getBoundingClientRect().right;
+                    return [...row.querySelectorAll("button")].map(
+                        (button) => button.getBoundingClientRect().right - rowRight,
+                    );
+                });
+                // Both buttons measured: an empty list would pass any bound.
+                expect(excess).toHaveLength(2);
+                for (const pixels of excess) {
+                    expect(pixels).toBeLessThanOrEqual(1);
+                }
+            });
+        });
     });
 }

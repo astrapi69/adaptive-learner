@@ -250,6 +250,8 @@ Tel formu, küçük harf dize değeridir (örn. `"deductive"`,
 | ProjectTag | project_tags | v1.9.0 | M:N (LearningProject, Tag) |
 | UserXP | user_xp | v1.16.0 | Kullanıcı başına XP + seviye tekil |
 | XpPurchase | xp_purchases | v2.17.0 | XP ile tek bir satın alma (avatar çerçevesi, maskot varyantı, arcade oyunu); sahiplik buradan türetilir |
+| DueReview | due_reviews | v2.20.0 | Öğesinin zamanı gelmişken verilen tek bir cevap; hatırlama oranı buradan hesaplanır |
+| ReviewRun | review_runs | v2.20.0 | Bir tekrar turunun süresi; öğrenme süresi ders süresi artı tekrar süresidir |
 | Badge | badges | v1.16.0 | Rozet kataloğu (YAML'dan tohumlanmış) |
 | UserBadge | user_badges | v1.16.0 | Kazanılmış rozet kaydı (yalnızca ekleme) |
 | UserStreak | user_streaks | v1.16.0 | Seri durumu + dondurma + hafta sonu modu |

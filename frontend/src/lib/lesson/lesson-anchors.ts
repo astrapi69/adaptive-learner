@@ -14,7 +14,7 @@
  * react-markdown.
  */
 
-import type {ContentLesson, ContentLessonStep} from "../../storage/types";
+import type { ContentLesson, ContentLessonStep } from "../../storage/types";
 
 /**
  * In-app step-anchor prefix the viewer recognises. A link
@@ -28,8 +28,7 @@ export const LESSON_STEP_ANCHOR_PREFIX = "#lesson-step-";
  * (with optional ``./`` / ``/`` prefixes). The capture group
  * is the step id.
  */
-const THEORY_ANCHOR_RE =
-    /\(\s*\.?\/?theory\.md#([A-Za-z0-9_-]+)\s*\)/g;
+const THEORY_ANCHOR_RE = /\(\s*\.?\/?theory\.md#([A-Za-z0-9_-]+)\s*\)/g;
 
 /**
  * Bare ``#step-id`` references inside a theory body. These
@@ -47,7 +46,7 @@ const BARE_HASH_RE = /\(#([A-Za-z0-9_-]+)\)/g;
  * 404 visibly instead of silently jumping to nothing.
  */
 function _stepIdSet(lesson: ContentLesson): Set<string> {
-    return new Set(lesson.steps.map((s) => s.id));
+  return new Set(lesson.steps.map((s) => s.id));
 }
 
 /**
@@ -58,26 +57,17 @@ function _stepIdSet(lesson: ContentLesson): Set<string> {
  * Bare ``#step-id`` references are also rewritten when the id
  * matches a known step. Unknown ids stay verbatim.
  */
-export function rewriteAnchors(
-    body: string,
-    lesson: ContentLesson,
-): string {
-    const known = _stepIdSet(lesson);
-    let rewritten = body.replace(
-        THEORY_ANCHOR_RE,
-        (_match, stepId: string) => {
-            if (!known.has(stepId)) return `(theory.md#${stepId})`;
-            return `(${LESSON_STEP_ANCHOR_PREFIX}${stepId})`;
-        },
-    );
-    rewritten = rewritten.replace(
-        BARE_HASH_RE,
-        (match, stepId: string) => {
-            if (!known.has(stepId)) return match;
-            return `(${LESSON_STEP_ANCHOR_PREFIX}${stepId})`;
-        },
-    );
-    return rewritten;
+export function rewriteAnchors(body: string, lesson: ContentLesson): string {
+  const known = _stepIdSet(lesson);
+  let rewritten = body.replace(THEORY_ANCHOR_RE, (_match, stepId: string) => {
+    if (!known.has(stepId)) return `(theory.md#${stepId})`;
+    return `(${LESSON_STEP_ANCHOR_PREFIX}${stepId})`;
+  });
+  rewritten = rewritten.replace(BARE_HASH_RE, (match, stepId: string) => {
+    if (!known.has(stepId)) return match;
+    return `(${LESSON_STEP_ANCHOR_PREFIX}${stepId})`;
+  });
+  return rewritten;
 }
 
 /**
@@ -88,10 +78,10 @@ export function rewriteAnchors(
  * browser's default handler (open in new tab / external nav).
  */
 export function parseStepAnchor(href: string): string | null {
-    const idx = href.indexOf(LESSON_STEP_ANCHOR_PREFIX);
-    if (idx === -1) return null;
-    const stepId = href.slice(idx + LESSON_STEP_ANCHOR_PREFIX.length);
-    return stepId || null;
+  const idx = href.indexOf(LESSON_STEP_ANCHOR_PREFIX);
+  if (idx === -1) return null;
+  const stepId = href.slice(idx + LESSON_STEP_ANCHOR_PREFIX.length);
+  return stepId || null;
 }
 
 /**
@@ -100,13 +90,13 @@ export function parseStepAnchor(href: string): string | null {
  * the step content and update its current-step state.
  */
 export function findStepById(
-    lesson: ContentLesson,
-    stepId: string,
-): {step: ContentLessonStep; index: number} | null {
-    for (let i = 0; i < lesson.steps.length; i++) {
-        if (lesson.steps[i].id === stepId) {
-            return {step: lesson.steps[i], index: i};
-        }
+  lesson: ContentLesson,
+  stepId: string,
+): { step: ContentLessonStep; index: number } | null {
+  for (let i = 0; i < lesson.steps.length; i++) {
+    if (lesson.steps[i].id === stepId) {
+      return { step: lesson.steps[i], index: i };
     }
-    return null;
+  }
+  return null;
 }

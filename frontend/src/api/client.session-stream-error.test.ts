@@ -5,67 +5,75 @@
  * and the call recorded for the report dialog.
  */
 
-import {afterEach, beforeEach, describe, expect, it, vi} from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const {recorded} = vi.hoisted(() => ({recorded: [] as Array<Record<string, unknown>>}));
-
-vi.mock("../utils/eventRecorder", () => ({
-    eventRecorder: {add: (entry: Record<string, unknown>) => recorded.push(entry)},
+const { recorded } = vi.hoisted(() => ({
+  recorded: [] as Array<Record<string, unknown>>,
 }));
 
-import {ApiError, api} from "./client";
+vi.mock("../utils/eventRecorder", () => ({
+  eventRecorder: {
+    add: (entry: Record<string, unknown>) => recorded.push(entry),
+  },
+}));
+
+import { ApiError, api } from "./client";
 
 const ENDPOINT = "/plugins/session/s1/message/stream";
 
 function stream() {
-    return api.session.streamMessage(
-        "s1",
-        {role: "user", content: "Hola"},
-        {onChunk: () => {}, onDone: () => {}},
-    );
+  return api.session.streamMessage(
+    "s1",
+    { role: "user", content: "Hola" },
+    { onChunk: () => {}, onDone: () => {} },
+  );
 }
 
 beforeEach(() => {
-    recorded.length = 0;
+  recorded.length = 0;
 });
 
 afterEach(() => {
-    vi.restoreAllMocks();
+  vi.restoreAllMocks();
 });
 
 describe("session.streamMessage failures (#3377)", () => {
-    it("rejects a non-2xx response with an ApiError carrying the backend detail", async () => {
-        vi.spyOn(globalThis, "fetch").mockResolvedValue(
-            new Response(JSON.stringify({detail: "Session s1 not found"}), {status: 404}),
-        );
-        const failure = await stream().catch((err: unknown) => err);
-        expect(failure).toBeInstanceOf(ApiError);
-        expect([
-            (failure as ApiError).status,
-            (failure as ApiError).detail,
-            (failure as ApiError).endpoint,
-        ]).toEqual([404, "Session s1 not found", ENDPOINT]);
-    });
+  it("rejects a non-2xx response with an ApiError carrying the backend detail", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(JSON.stringify({ detail: "Session s1 not found" }), {
+        status: 404,
+      }),
+    );
+    const failure = await stream().catch((err: unknown) => err);
+    expect(failure).toBeInstanceOf(ApiError);
+    expect([
+      (failure as ApiError).status,
+      (failure as ApiError).detail,
+      (failure as ApiError).endpoint,
+    ]).toEqual([404, "Session s1 not found", ENDPOINT]);
+  });
 
-    it("rejects a request that gets no response with an ApiError of status 0", async () => {
-        vi.spyOn(globalThis, "fetch").mockRejectedValue(new TypeError("Failed to fetch"));
-        const failure = await stream().catch((err: unknown) => err);
-        expect(failure).toBeInstanceOf(ApiError);
-        expect((failure as ApiError).status).toBe(0);
-    });
+  it("rejects a request that gets no response with an ApiError of status 0", async () => {
+    vi.spyOn(globalThis, "fetch").mockRejectedValue(
+      new TypeError("Failed to fetch"),
+    );
+    const failure = await stream().catch((err: unknown) => err);
+    expect(failure).toBeInstanceOf(ApiError);
+    expect((failure as ApiError).status).toBe(0);
+  });
 
-    it("records the call like apiCall does", async () => {
-        vi.spyOn(globalThis, "fetch").mockResolvedValue(
-            new Response(JSON.stringify({detail: "boom"}), {status: 500}),
-        );
-        await stream().catch(() => undefined);
-        expect(recorded).toContainEqual(
-            expect.objectContaining({
-                type: "api_call",
-                method: "POST",
-                endpoint: ENDPOINT,
-                status: 500,
-            }),
-        );
-    });
+  it("records the call like apiCall does", async () => {
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(JSON.stringify({ detail: "boom" }), { status: 500 }),
+    );
+    await stream().catch(() => undefined);
+    expect(recorded).toContainEqual(
+      expect.objectContaining({
+        type: "api_call",
+        method: "POST",
+        endpoint: ENDPOINT,
+        status: 500,
+      }),
+    );
+  });
 });

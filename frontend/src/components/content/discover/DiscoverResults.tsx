@@ -79,7 +79,8 @@ export default function DiscoverResults({
   const newBadgeLabel = t("discover.badge.new", "New");
 
   function trustLabel(level: number): string {
-    if (level >= 3) return t("discover.trust.official", "Officially recommended");
+    if (level >= 3)
+      return t("discover.trust.official", "Officially recommended");
     if (level >= 2) return t("discover.trust.verified", "Verified");
     if (level >= 1) return t("discover.trust.validated", "Validated");
     return "";
@@ -103,7 +104,10 @@ export default function DiscoverResults({
           downloaded: cardLabels.downloaded,
           remove: cardLabels.remove,
           lessons: (count) =>
-            t("discover.card.lessons", "{n} lessons").replace("{n}", String(count)),
+            t("discover.card.lessons", "{n} lessons").replace(
+              "{n}",
+              String(count),
+            ),
           newBadge: newBadgeLabel,
           reviewGenerated: cardLabels.reviewGenerated,
           reviewReviewed: cardLabels.reviewReviewed,

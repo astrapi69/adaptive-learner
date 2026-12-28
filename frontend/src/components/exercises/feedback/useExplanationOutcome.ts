@@ -16,23 +16,23 @@
  * <ExerciseExplanation explanation={exercise.explanation} outcome={outcome} />
  */
 
-import {useCallback, useEffect, useState} from "react";
+import { useCallback, useEffect, useState } from "react";
 
-import type {ExplanationOutcome} from "./ExerciseExplanation";
+import type { ExplanationOutcome } from "./ExerciseExplanation";
 
 /** The slice of ``ExerciseScored`` the fold state depends on. */
 export interface ScoredCounts {
-    correct: number;
-    total: number;
+  correct: number;
+  total: number;
 }
 
 function initialOutcome(reviewed: unknown): ExplanationOutcome | null {
-    return reviewed != null ? "reviewed" : null;
+  return reviewed != null ? "reviewed" : null;
 }
 
 /** True when every scored element was correct (a fully correct answer). */
 function isFullyCorrect(scored: ScoredCounts): boolean {
-    return scored.total > 0 && scored.correct >= scored.total;
+  return scored.total > 0 && scored.correct >= scored.total;
 }
 
 /**
@@ -44,21 +44,21 @@ function isFullyCorrect(scored: ScoredCounts): boolean {
  * @returns The current outcome plus the recorder the shell calls on check.
  */
 export function useExplanationOutcome(
-    exercise: {id: string} | null,
-    reviewed: unknown,
+  exercise: { id: string } | null,
+  reviewed: unknown,
 ): {
-    outcome: ExplanationOutcome | null;
-    recordScored: (scored: ScoredCounts) => void;
+  outcome: ExplanationOutcome | null;
+  recordScored: (scored: ScoredCounts) => void;
 } {
-    const [outcome, setOutcome] = useState<ExplanationOutcome | null>(() =>
-        initialOutcome(reviewed),
-    );
-    const exerciseId = exercise?.id ?? null;
-    useEffect(() => {
-        setOutcome(initialOutcome(reviewed));
-    }, [exerciseId, reviewed]);
-    const recordScored = useCallback((scored: ScoredCounts) => {
-        setOutcome(isFullyCorrect(scored) ? "correct" : "incorrect");
-    }, []);
-    return {outcome, recordScored};
+  const [outcome, setOutcome] = useState<ExplanationOutcome | null>(() =>
+    initialOutcome(reviewed),
+  );
+  const exerciseId = exercise?.id ?? null;
+  useEffect(() => {
+    setOutcome(initialOutcome(reviewed));
+  }, [exerciseId, reviewed]);
+  const recordScored = useCallback((scored: ScoredCounts) => {
+    setOutcome(isFullyCorrect(scored) ? "correct" : "incorrect");
+  }, []);
+  return { outcome, recordScored };
 }

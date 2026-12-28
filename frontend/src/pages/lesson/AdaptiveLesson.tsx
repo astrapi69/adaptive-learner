@@ -23,46 +23,46 @@
  * Dexie-mode-friendly: every storage call routes through ``getStorage()``.
  */
 
-import {useNavigate, useParams, useSearchParams} from "react-router";
+import { useNavigate, useParams, useSearchParams } from "react-router";
 
-import {ADAPTIVE_POLICY, LessonRunner} from "../../components/lesson/runner";
+import { ADAPTIVE_POLICY, LessonRunner } from "../../components/lesson/runner";
 import AdaptiveTransparencyDisplay from "../../components/lesson/runner/header-extras/AdaptiveTransparencyDisplay";
 import AdaptiveSummary from "../../components/lesson/runner/summaries/AdaptiveSummary";
-import {useAdaptiveSource} from "../../hooks/lesson/sources";
+import { useAdaptiveSource } from "../../hooks/lesson/sources";
 
 interface UrlParams {
-    setId: string;
-    [key: string]: string | undefined;
+  setId: string;
+  [key: string]: string | undefined;
 }
 
 export default function AdaptiveLessonPage() {
-    const params = useParams<UrlParams>();
-    const [searchParams] = useSearchParams();
-    const navigate = useNavigate();
-    const setId = params.setId ?? "";
-    // #1012 - optional ?lesson= scope: train only this lesson's failed cards.
-    const lessonId = searchParams.get("lesson") ?? undefined;
+  const params = useParams<UrlParams>();
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const setId = params.setId ?? "";
+  // #1012 - optional ?lesson= scope: train only this lesson's failed cards.
+  const lessonId = searchParams.get("lesson") ?? undefined;
 
-    const source = useAdaptiveSource({setId, lessonId});
+  const source = useAdaptiveSource({ setId, lessonId });
 
-    return (
-        <LessonRunner
-            source={source}
-            policy={ADAPTIVE_POLICY}
-            headerExtra={() =>
-                source.transparency && (
-                    <AdaptiveTransparencyDisplay transparency={source.transparency} />
-                )
-            }
-            summary={(tallies) => (
-                <AdaptiveSummary
-                    correct={tallies.correct}
-                    total={tallies.total}
-                    masteredDelta={tallies.masteredDelta ?? null}
-                    lesson={source.lesson}
-                    onExit={() => navigate("/dashboard")}
-                />
-            )}
+  return (
+    <LessonRunner
+      source={source}
+      policy={ADAPTIVE_POLICY}
+      headerExtra={() =>
+        source.transparency && (
+          <AdaptiveTransparencyDisplay transparency={source.transparency} />
+        )
+      }
+      summary={(tallies) => (
+        <AdaptiveSummary
+          correct={tallies.correct}
+          total={tallies.total}
+          masteredDelta={tallies.masteredDelta ?? null}
+          lesson={source.lesson}
+          onExit={() => navigate("/dashboard")}
         />
-    );
+      )}
+    />
+  );
 }

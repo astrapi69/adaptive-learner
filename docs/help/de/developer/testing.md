@@ -409,7 +409,7 @@ auch im CI-Pre-Commit-Job über alle Dateien. Dort
 wird der Hook `eslint` übersprungen (der Frontend-Tests-Job
 führt ESLint stattdessen mit installierten Abhängigkeiten
 aus). Prettier ist kein Hook: `bun run format:check` läuft im
-Frontend-Tests-Job, nicht blockierend bis zur einmaligen
+Frontend-Tests-Job und blockiert seit der einmaligen
 Neuformatierung aus #3270.
 
 ## CI

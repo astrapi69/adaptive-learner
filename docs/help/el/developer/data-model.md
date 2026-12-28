@@ -4,7 +4,7 @@
 
 Η εφαρμογή κρατά τα δεδομένα της σε μία από δύο βάσεις δεδομένων: στη βάση του διακομιστή (SQLAlchemy σε SQLite) ή, σε λειτουργία προγράμματος περιήγησης, στη βάση του προγράμματος περιήγησης (Dexie σε IndexedDB). Το [επίπεδο αποθήκευσης](storage-layer.md) αποφασίζει με ποια επικοινωνεί μια σελίδα. Κάθε περιοχή παρακάτω δείχνει και τις δύο.
 
-Βάση του διακομιστή: 33 πίνακες, 45 ξένα κλειδιά. Βάση του προγράμματος περιήγησης: 38 stores, έκδοση σχήματος Dexie 35.
+Βάση του διακομιστή: 35 πίνακες, 47 ξένα κλειδιά. Βάση του προγράμματος περιήγησης: 40 stores, έκδοση σχήματος Dexie 36.
 
 ## Πώς διαβάζονται τα διαγράμματα
 
@@ -15,18 +15,82 @@
 
 ## Περιοχές
 
+Οι δύο χάρτες δείχνουν πώς συνδέονται οι περιοχές. Ένα βέλος δείχνει από μια περιοχή, της οποίας οι οντότητες αναφέρονται σε άλλη περιοχή, προς εκείνη την περιοχή· ο αριθμός του μετρά τις σχέσεις μεταξύ των δύο. Μια σχέση μέσα σε μία περιοχή εμφανίζεται μόνο στο διάγραμμα εκείνης της περιοχής. Στον παρακάτω πίνακα κάθε περιοχή συνδέεται με την ενότητά της.
+
+### Βάση του διακομιστή
+
+```mermaid
+flowchart TB
+    accTitle: Μοντέλο δεδομένων, χάρτης περιοχών: βάση του διακομιστή
+    accDescr: Περιοχές: Λογαριασμός και ρυθμίσεις, Έργα μάθησης, Συνεδρίες, Πρόοδος, Περιεχόμενο, Παιχνιδοποίηση, Εισαγωγή, AI. Σχέσεις: Έργα μάθησης → Λογαριασμός και ρυθμίσεις (3), Συνεδρίες → Έργα μάθησης (1), Συνεδρίες → Εισαγωγή (1), Πρόοδος → Λογαριασμός και ρυθμίσεις (6), Πρόοδος → Έργα μάθησης (2), Πρόοδος → Συνεδρίες (1), Περιεχόμενο → Λογαριασμός και ρυθμίσεις (1), Περιεχόμενο → Εισαγωγή (1), Παιχνιδοποίηση → Λογαριασμός και ρυθμίσεις (5), Εισαγωγή → Λογαριασμός και ρυθμίσεις (1), Εισαγωγή → Έργα μάθησης (1), AI → Λογαριασμός και ρυθμίσεις (2), AI → Έργα μάθησης (2), AI → Συνεδρίες (2), AI → Εισαγωγή (1).
+    area_account["Λογαριασμός και ρυθμίσεις"]
+    area_projects["Έργα μάθησης"]
+    area_sessions["Συνεδρίες"]
+    area_progress["Πρόοδος"]
+    area_content["Περιεχόμενο"]
+    area_gamification["Παιχνιδοποίηση"]
+    area_import["Εισαγωγή"]
+    area_ai["AI"]
+    area_projects -->|3| area_account
+    area_sessions -->|1| area_projects
+    area_sessions -->|1| area_import
+    area_progress -->|6| area_account
+    area_progress -->|2| area_projects
+    area_progress -->|1| area_sessions
+    area_content -->|1| area_account
+    area_content -->|1| area_import
+    area_gamification -->|5| area_account
+    area_import -->|1| area_account
+    area_import -->|1| area_projects
+    area_ai -->|2| area_account
+    area_ai -->|2| area_projects
+    area_ai -->|2| area_sessions
+    area_ai -->|1| area_import
+```
+
+### Βάση του προγράμματος περιήγησης
+
+```mermaid
+flowchart TB
+    accTitle: Μοντέλο δεδομένων, χάρτης περιοχών: βάση του προγράμματος περιήγησης
+    accDescr: Περιοχές: Λογαριασμός και ρυθμίσεις, Έργα μάθησης, Συνεδρίες, Πρόοδος, Περιεχόμενο, Παιχνιδοποίηση, Εισαγωγή, AI. Σχέσεις: Έργα μάθησης → Λογαριασμός και ρυθμίσεις (3), Συνεδρίες → Έργα μάθησης (1), Συνεδρίες → Εισαγωγή (1), Πρόοδος → Λογαριασμός και ρυθμίσεις (6), Πρόοδος → Έργα μάθησης (2), Πρόοδος → Συνεδρίες (2), Περιεχόμενο → Λογαριασμός και ρυθμίσεις (1), Περιεχόμενο → Εισαγωγή (1), Παιχνιδοποίηση → Λογαριασμός και ρυθμίσεις (5), Εισαγωγή → Λογαριασμός και ρυθμίσεις (1), Εισαγωγή → Έργα μάθησης (1), AI → Λογαριασμός και ρυθμίσεις (2), AI → Έργα μάθησης (2), AI → Συνεδρίες (2), AI → Εισαγωγή (1).
+    area_account["Λογαριασμός και ρυθμίσεις"]
+    area_projects["Έργα μάθησης"]
+    area_sessions["Συνεδρίες"]
+    area_progress["Πρόοδος"]
+    area_content["Περιεχόμενο"]
+    area_gamification["Παιχνιδοποίηση"]
+    area_import["Εισαγωγή"]
+    area_ai["AI"]
+    area_projects -->|3| area_account
+    area_sessions -->|1| area_projects
+    area_sessions -->|1| area_import
+    area_progress -->|6| area_account
+    area_progress -->|2| area_projects
+    area_progress -->|2| area_sessions
+    area_content -->|1| area_account
+    area_content -->|1| area_import
+    area_gamification -->|5| area_account
+    area_import -->|1| area_account
+    area_import -->|1| area_projects
+    area_ai -->|2| area_account
+    area_ai -->|2| area_projects
+    area_ai -->|2| area_sessions
+    area_ai -->|1| area_import
+```
+
 | Περιοχή | Πίνακες διακομιστή | Stores προγράμματος περιήγησης |
 |---|---|---|
-| Λογαριασμός και ρυθμίσεις | 3 | 5 |
-| Έργα μάθησης | 6 | 6 |
-| Συνεδρίες | 5 | 5 |
-| Πρόοδος | 6 | 6 |
-| Περιεχόμενο | 3 | 5 |
-| Παιχνιδοποίηση | 6 | 6 |
-| Εισαγωγή | 2 | 2 |
-| AI | 2 | 3 |
+| [Λογαριασμός και ρυθμίσεις](#area-account) | 3 | 5 |
+| [Έργα μάθησης](#area-projects) | 6 | 6 |
+| [Συνεδρίες](#area-sessions) | 5 | 5 |
+| [Πρόοδος](#area-progress) | 8 | 8 |
+| [Περιεχόμενο](#area-content) | 3 | 5 |
+| [Παιχνιδοποίηση](#area-gamification) | 6 | 6 |
+| [Εισαγωγή](#area-import) | 2 | 2 |
+| [AI](#area-ai) | 2 | 3 |
 
-## Λογαριασμός και ρυθμίσεις
+## Λογαριασμός και ρυθμίσεις {#area-account}
 
 Ο χρήστης, οι ρυθμίσεις του με τα κλειδιά API και η κρυφή μνήμη επαναφοράς των κλειδιών API που λειτουργούν· στο πρόγραμμα περιήγησης επιπλέον οι ρυθμίσεις των προσθέτων και τα τοπικά δεδομένα χρήστη της συσκευής.
 
@@ -40,7 +104,7 @@ config:
 ---
 erDiagram
     accTitle: Μοντέλο δεδομένων, Λογαριασμός και ρυθμίσεις: βάση του διακομιστή
-    accDescr: Πίνακες της περιοχής Λογαριασμός και ρυθμίσεις: users, user_settings, api_key_backups. Σχέσεις: anki_card_suggestions.user_id → users, api_key_backups.user_id → users, curriculums.user_id → users, element_errors.user_id → users, imported_conversations.user_id → users, learning_profiles.user_id → users, learning_projects.user_id → users, lesson_progress.user_id → users, set_runs.user_id → users, speech_recordings.user_id → users, study_questions.user_id → users, tags.user_id → users, user_badges.user_id → users, user_missions.user_id → users, user_settings.user_id → users, user_streaks.user_id → users, user_xp.user_id → users, xp_purchases.user_id → users.
+    accDescr: Πίνακες της περιοχής Λογαριασμός και ρυθμίσεις: users, user_settings, api_key_backups. Σχέσεις: anki_card_suggestions.user_id → users, api_key_backups.user_id → users, curriculums.user_id → users, due_reviews.user_id → users, element_errors.user_id → users, imported_conversations.user_id → users, learning_profiles.user_id → users, learning_projects.user_id → users, lesson_progress.user_id → users, review_runs.user_id → users, set_runs.user_id → users, speech_recordings.user_id → users, study_questions.user_id → users, tags.user_id → users, user_badges.user_id → users, user_missions.user_id → users, user_settings.user_id → users, user_streaks.user_id → users, user_xp.user_id → users, xp_purchases.user_id → users.
     users {
         String id PK
         String name
@@ -78,11 +142,13 @@ erDiagram
     users ||--o{ anki_card_suggestions : "user_id"
     users ||--o{ api_key_backups : "user_id"
     users ||--o{ curriculums : "user_id"
+    users ||--o{ due_reviews : "user_id"
     users ||--o{ element_errors : "user_id"
     users ||--o{ imported_conversations : "user_id"
     users ||--o{ learning_profiles : "user_id"
     users ||--o{ learning_projects : "user_id"
     users ||--o{ lesson_progress : "user_id"
+    users ||--o{ review_runs : "user_id"
     users ||--o{ set_runs : "user_id"
     users ||--o{ speech_recordings : "user_id"
     users ||--o{ study_questions : "user_id"
@@ -105,7 +171,7 @@ config:
 ---
 erDiagram
     accTitle: Μοντέλο δεδομένων, Λογαριασμός και ρυθμίσεις: βάση του προγράμματος περιήγησης
-    accDescr: Stores της περιοχής Λογαριασμός και ρυθμίσεις: users, userSettings, apiKeyBackups, pluginSettings, userData. Σχέσεις: userSettings.user_id → users, apiKeyBackups.user_id → users, learningProjects.user_id → users, learningProfiles.user_id → users, tags.user_id → users, lessonProgress.user_id → users, elementErrors.user_id → users, setRuns.user_id → users, speechRecordings.user_id → users, curricula.user_id → users, userXp.user_id → users, xpPurchases.user_id → users, userBadges.user_id → users, userStreaks.user_id → users, userMissions.user_id → users, importedConversations.user_id → users, ankiCards.user_id → users, studyQuestions.user_id → users.
+    accDescr: Stores της περιοχής Λογαριασμός και ρυθμίσεις: users, userSettings, apiKeyBackups, pluginSettings, userData. Σχέσεις: userSettings.user_id → users, apiKeyBackups.user_id → users, learningProjects.user_id → users, learningProfiles.user_id → users, tags.user_id → users, lessonProgress.user_id → users, elementErrors.user_id → users, setRuns.user_id → users, speechRecordings.user_id → users, dueReviews.user_id → users, reviewRuns.user_id → users, curricula.user_id → users, userXp.user_id → users, xpPurchases.user_id → users, userBadges.user_id → users, userStreaks.user_id → users, userMissions.user_id → users, importedConversations.user_id → users, ankiCards.user_id → users, studyQuestions.user_id → users.
     users {
         string id PK
         string name
@@ -157,6 +223,8 @@ erDiagram
     users ||..o{ elementErrors : "user_id"
     users ||..o{ setRuns : "user_id"
     users ||..o{ speechRecordings : "user_id"
+    users ||..o{ dueReviews : "user_id"
+    users ||..o{ reviewRuns : "user_id"
     users ||..o{ curricula : "user_id"
     users ||..o| userXp : "user_id"
     users ||..o{ xpPurchases : "user_id"
@@ -176,7 +244,7 @@ erDiagram
 | - | `pluginSettings` |
 | - | `userData` |
 
-## Έργα μάθησης
+## Έργα μάθησης {#area-projects}
 
 Ένα έργο μάθησης με το προφίλ μάθησης από την αξιολόγηση, καθώς και τα γνωστικά αντικείμενα και οι ετικέτες που κατατάσσουν τα έργα.
 
@@ -353,7 +421,7 @@ erDiagram
 | `project_subjects` | `projectSubjects` |
 | `project_tags` | `projectTags` |
 
-## Συνεδρίες
+## Συνεδρίες {#area-sessions}
 
 Μια συνεδρία μάθησης με τα μηνύματα, τις βαθμολογίες, τις σημειώσεις και τις αξιολογήσεις βημάτων της.
 
@@ -505,9 +573,9 @@ erDiagram
 | `session_notes` | `sessionNotes` |
 | `step_evaluations` | `stepEvaluations` |
 
-## Πρόοδος
+## Πρόοδος {#area-progress}
 
-Commits προόδου και αλλαγές μεθόδου ενός έργου, πρόοδος μαθημάτων σε σετ περιεχομένου, σφάλματα ανά στοιχείο για την επανάληψη σε διαστήματα, διελεύσεις σετ και ηχογραφήσεις ομιλίας.
+Commits προόδου και αλλαγές μεθόδου ενός έργου, πρόοδος μαθημάτων σε σετ περιεχομένου, σφάλματα ανά στοιχείο για την επανάληψη σε διαστήματα, διελεύσεις σετ, ηχογραφήσεις ομιλίας και το αρχείο των οφειλόμενων επαναλήψεων με τον χρόνο επανάληψης πίσω από το ποσοστό διατήρησης.
 
 ### Βάση του διακομιστή
 
@@ -519,7 +587,7 @@ config:
 ---
 erDiagram
     accTitle: Μοντέλο δεδομένων, Πρόοδος: βάση του διακομιστή
-    accDescr: Πίνακες της περιοχής Πρόοδος: progress_commits, method_switches, lesson_progress, element_errors, set_runs, speech_recordings. Σχέσεις: element_errors.user_id → users, lesson_progress.user_id → users, method_switches.project_id → learning_projects, progress_commits.project_id → learning_projects, progress_commits.session_id → learning_sessions, set_runs.user_id → users, speech_recordings.user_id → users, element_errors.run_id → set_runs.
+    accDescr: Πίνακες της περιοχής Πρόοδος: progress_commits, method_switches, lesson_progress, element_errors, set_runs, speech_recordings, due_reviews, review_runs. Σχέσεις: due_reviews.user_id → users, element_errors.user_id → users, lesson_progress.user_id → users, method_switches.project_id → learning_projects, progress_commits.project_id → learning_projects, progress_commits.session_id → learning_sessions, review_runs.user_id → users, set_runs.user_id → users, speech_recordings.user_id → users, element_errors.run_id → set_runs, due_reviews.run_id → set_runs, due_reviews.review_run_id → review_runs.
     progress_commits {
         String id PK
         String project_id FK
@@ -615,14 +683,55 @@ erDiagram
         DateTime recorded_at
         DateTime updated_at
     }
+    due_reviews {
+        String id PK
+        String user_id FK
+        String set_id
+        String set_version
+        Integer run_id
+        String lesson_id
+        String exercise_id
+        String exercise_type
+        String element_key
+        String direction
+        String element_type
+        String context
+        String review_run_id
+        DateTime answered_at
+        DateTime due_at
+        Float interval_days
+        Float overdue_days
+        Boolean correct
+        Boolean hint_used
+        Boolean exam
+        Boolean prev_hint_used
+        Boolean prev_exam
+        Integer streak_before
+        Integer error_count_before
+        Integer attempt_count_before
+        Integer lesson_seconds_before
+        String app_version
+    }
+    review_runs {
+        String id PK
+        String user_id FK
+        String set_id
+        DateTime started_at
+        Integer seconds
+        DateTime updated_at
+    }
+    users ||--o{ due_reviews : "user_id"
     users ||--o{ element_errors : "user_id"
     users ||--o{ lesson_progress : "user_id"
     learning_projects ||--o{ method_switches : "project_id"
     learning_projects ||--o{ progress_commits : "project_id"
     learning_sessions ||--o{ progress_commits : "session_id"
+    users ||--o{ review_runs : "user_id"
     users ||--o{ set_runs : "user_id"
     users ||--o{ speech_recordings : "user_id"
     set_runs ||..o{ element_errors : "run_id"
+    set_runs ||..o{ due_reviews : "run_id"
+    review_runs |o..o{ due_reviews : "review_run_id"
 ```
 
 ### Βάση του προγράμματος περιήγησης
@@ -635,7 +744,7 @@ config:
 ---
 erDiagram
     accTitle: Μοντέλο δεδομένων, Πρόοδος: βάση του προγράμματος περιήγησης
-    accDescr: Stores της περιοχής Πρόοδος: progressCommits, methodSwitches, lessonProgress, elementErrors, setRuns, speechRecordings. Σχέσεις: progressCommits.project_id → learningProjects, progressCommits.session_id → learningSessions, methodSwitches.project_id → learningProjects, methodSwitches.session_id → learningSessions, lessonProgress.user_id → users, elementErrors.user_id → users, elementErrors.run_id → setRuns, setRuns.user_id → users, speechRecordings.user_id → users.
+    accDescr: Stores της περιοχής Πρόοδος: progressCommits, methodSwitches, lessonProgress, elementErrors, setRuns, speechRecordings, dueReviews, reviewRuns. Σχέσεις: progressCommits.project_id → learningProjects, progressCommits.session_id → learningSessions, methodSwitches.project_id → learningProjects, methodSwitches.session_id → learningSessions, lessonProgress.user_id → users, elementErrors.user_id → users, elementErrors.run_id → setRuns, setRuns.user_id → users, speechRecordings.user_id → users, dueReviews.user_id → users, dueReviews.run_id → setRuns, dueReviews.review_run_id → reviewRuns, reviewRuns.user_id → users.
     progressCommits {
         string id PK
         string project_id "project_id"
@@ -732,6 +841,43 @@ erDiagram
         string recorded_at "recorded_at"
         string updated_at
     }
+    dueReviews {
+        string id PK
+        string user_id "user_id, [user_id+answered_at]"
+        string set_id
+        string set_version
+        number run_id
+        string lesson_id
+        string exercise_id
+        string exercise_type
+        string element_key
+        string direction
+        string element_type
+        string context
+        string review_run_id
+        string answered_at "[user_id+answered_at]"
+        string due_at
+        number interval_days
+        number overdue_days
+        boolean correct
+        boolean hint_used
+        boolean exam
+        boolean prev_hint_used
+        boolean prev_exam
+        number streak_before
+        number error_count_before
+        number attempt_count_before
+        number lesson_seconds_before
+        string app_version
+    }
+    reviewRuns {
+        string id PK
+        string user_id "user_id"
+        string set_id
+        string started_at
+        number seconds
+        string updated_at
+    }
     learningProjects ||..o{ progressCommits : "project_id"
     learningSessions ||..o{ progressCommits : "session_id"
     learningProjects ||..o{ methodSwitches : "project_id"
@@ -741,6 +887,10 @@ erDiagram
     setRuns |o..o{ elementErrors : "run_id"
     users ||..o{ setRuns : "user_id"
     users ||..o{ speechRecordings : "user_id"
+    users ||..o{ dueReviews : "user_id"
+    setRuns ||..o{ dueReviews : "run_id"
+    reviewRuns |o..o{ dueReviews : "review_run_id"
+    users ||..o{ reviewRuns : "user_id"
 ```
 
 | Πίνακας διακομιστή | Store προγράμματος περιήγησης |
@@ -751,8 +901,10 @@ erDiagram
 | `element_errors` | `elementErrors` |
 | `set_runs` | `setRuns` |
 | `speech_recordings` | `speechRecordings` |
+| `due_reviews` | `dueReviews` |
+| `review_runs` | `reviewRuns` |
 
-## Περιεχόμενο
+## Περιεχόμενο {#area-content}
 
 Προγράμματα σπουδών με τις ενότητες και τα μαθήματά τους· στο πρόγραμμα περιήγησης επιπλέον η κρυφή μνήμη των σετ περιεχομένου που έχουν ληφθεί και των αρχείων τους.
 
@@ -892,7 +1044,7 @@ erDiagram
 | - | `contentSets` |
 | - | `contentSetFiles` |
 
-## Παιχνιδοποίηση
+## Παιχνιδοποίηση {#area-gamification}
 
 XP και αγορές με XP, ο κατάλογος σημάτων με τα σήματα που κερδήθηκαν, σερί και καθημερινές αποστολές.
 
@@ -1059,7 +1211,7 @@ erDiagram
 | `user_streaks` | `userStreaks` |
 | `user_missions` | `userMissions` |
 
-## Εισαγωγή
+## Εισαγωγή {#area-import}
 
 Εισαγόμενες συνομιλίες chat και τα μηνύματά τους.
 
@@ -1158,7 +1310,7 @@ erDiagram
 | `imported_conversations` | `importedConversations` |
 | `imported_messages` | `importedMessages` |
 
-## AI
+## AI {#area-ai}
 
 Προτάσεις καρτών Anki και ερωτήσεις μελέτης που δημιουργεί το AI· στο πρόγραμμα περιήγησης επιπλέον οι αποθηκευμένες αναφορές του ελέγχου περιεχομένου με AI.
 
@@ -1289,11 +1441,17 @@ erDiagram
 
 | Βάση | Πεδίο | Επιλύεται ως | Αιτιολογία |
 |---|---|---|---|
+| διακομιστής | `due_reviews.exercise_id` | εκτός της βάσης | id of an exercise inside a lesson of a content set |
+| διακομιστής | `due_reviews.lesson_id` | εκτός της βάσης | id of a lesson inside a content set, referenced by its string id |
+| διακομιστής | `due_reviews.review_run_id` | αναφορά σε `review_runs` | names the review run the answer was given in; null outside the review page; no foreign key because the log row is written while the run's time is still being sent |
+| διακομιστής | `due_reviews.run_id` | αναφορά σε `set_runs` | with user_id and set_id names the run the answer belonged to; copied, not keyed, so the log outlives the run's learning data |
+| διακομιστής | `due_reviews.set_id` | εκτός της βάσης | id of a content set from a content repository; the set lives in the content cache on disk, not in the database |
 | διακομιστής | `element_errors.exercise_id` | εκτός της βάσης | id of an exercise inside a lesson of a content set |
 | διακομιστής | `element_errors.lesson_id` | εκτός της βάσης | id of a lesson inside a content set, referenced by its string id |
 | διακομιστής | `element_errors.run_id` | αναφορά σε `set_runs` | with user_id and set_id names a run in set_runs (unique per user, set and run); no foreign key because rows from before set runs existed get their set_runs row only when the run is first read or written |
 | διακομιστής | `element_errors.set_id` | εκτός της βάσης | id of a content set from a content repository; the set lives in the content cache on disk, not in the database |
 | διακομιστής | `lesson_progress.set_id` | εκτός της βάσης | id of a content set from a content repository; the set lives in the content cache on disk, not in the database |
+| διακομιστής | `review_runs.set_id` | εκτός της βάσης | id of a content set from a content repository; the set lives in the content cache on disk, not in the database |
 | διακομιστής | `set_runs.run_id` | όχι αναφορά | the run's own number within its user and set (1, 2, ...) |
 | διακομιστής | `set_runs.set_id` | εκτός της βάσης | id of a content set from a content repository; the set lives in the content cache on disk, not in the database |
 | διακομιστής | `speech_recordings.exercise_id` | εκτός της βάσης | id of an exercise inside a lesson of a content set |
@@ -1302,11 +1460,17 @@ erDiagram
 | διακομιστής | `xp_purchases.item_id` | εκτός της βάσης | id of an avatar frame, mascot variant or arcade game from the frontend shop catalogs; item_kind says which |
 | πρόγραμμα περιήγησης | `aiValidationResults.set_id` | εκτός της βάσης | id of the checked content set; the report's id is source#set_id |
 | πρόγραμμα περιήγησης | `contentSets.set_id` | εκτός της βάσης | the set's own id from the content repository manifest; with source and version it forms the cache key id |
+| πρόγραμμα περιήγησης | `dueReviews.exercise_id` | εκτός της βάσης | id of an exercise inside a lesson of a content set |
+| πρόγραμμα περιήγησης | `dueReviews.lesson_id` | εκτός της βάσης | id of a lesson inside a content set, referenced by its string id |
+| πρόγραμμα περιήγησης | `dueReviews.review_run_id` | αναφορά σε `reviewRuns` | names the review run the answer was given in; null outside the review page |
+| πρόγραμμα περιήγησης | `dueReviews.run_id` | αναφορά σε `setRuns` | with user_id and set_id names the run the answer belonged to; copied, not keyed, so the log outlives the run's learning data |
+| πρόγραμμα περιήγησης | `dueReviews.set_id` | εκτός της βάσης | id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row |
 | πρόγραμμα περιήγησης | `elementErrors.exercise_id` | εκτός της βάσης | id of an exercise inside a lesson of a content set |
 | πρόγραμμα περιήγησης | `elementErrors.lesson_id` | εκτός της βάσης | id of a lesson inside a content set, referenced by its string id |
 | πρόγραμμα περιήγησης | `elementErrors.run_id` | αναφορά σε `setRuns` | with user_id and set_id names a run in setRuns; the run of a row from before set runs existed is created only when it is first read or written |
 | πρόγραμμα περιήγησης | `elementErrors.set_id` | εκτός της βάσης | id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row |
 | πρόγραμμα περιήγησης | `lessonProgress.set_id` | εκτός της βάσης | id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row |
+| πρόγραμμα περιήγησης | `reviewRuns.set_id` | εκτός της βάσης | id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row |
 | πρόγραμμα περιήγησης | `setRuns.run_id` | όχι αναφορά | the run's own number within its user and set (1, 2, ...) |
 | πρόγραμμα περιήγησης | `setRuns.set_id` | εκτός της βάσης | id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row |
 | πρόγραμμα περιήγησης | `speechRecordings.exercise_id` | εκτός της βάσης | id of an exercise inside a lesson of a content set |

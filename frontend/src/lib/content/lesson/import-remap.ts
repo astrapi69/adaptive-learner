@@ -36,32 +36,32 @@
  * ``import-remap.modes.test.ts`` (#2053).
  */
 
-import {getStorage} from "../../../storage";
-import {notify} from "../../../utils/notify";
-import {readLearnerState} from "../../learning/learnerState";
+import { getStorage } from "../../../storage";
+import { notify } from "../../../utils/notify";
+import { readLearnerState } from "../../learning/learnerState";
 import {
-    cachedLessonToPeek,
-    lessonFileName,
-    planRemapsForVersions,
-    type SetUpdatePlan,
+  cachedLessonToPeek,
+  lessonFileName,
+  planRemapsForVersions,
+  type SetUpdatePlan,
 } from "../update/plan-set-update";
-import type {PeekLesson, SrsIdentity} from "../update/update-impact";
-import type {ContentLesson} from "../../../storage/types";
-import {USER_GENERATED_SOURCE} from "../../../storage/types";
+import type { PeekLesson, SrsIdentity } from "../update/update-impact";
+import type { ContentLesson } from "../../../storage/types";
+import { USER_GENERATED_SOURCE } from "../../../storage/types";
 
 type Translate = (key: string, fallback?: string) => string;
 
 const EMPTY_PLAN: SetUpdatePlan = {
-    exercise: {certain: [], uncertain: []},
-    element: {certain: [], uncertain: []},
+  exercise: { certain: [], uncertain: [] },
+  element: { certain: [], uncertain: [] },
 };
 
 export interface ImportOverwriteCarryOverResult {
-    /** Rows successfully carried over onto their new identity. */
-    applied: number;
-    /** Rows the plan could not confidently resolve — left under their old
-     *  identity, and REPORTED, never silently dropped (#2592's whole point). */
-    uncertain: number;
+  /** Rows successfully carried over onto their new identity. */
+  applied: number;
+  /** Rows the plan could not confidently resolve — left under their old
+   *  identity, and REPORTED, never silently dropped (#2592's whole point). */
+  uncertain: number;
 }
 
 /**
@@ -75,11 +75,11 @@ export type OverwriteCarryOver = () => Promise<void>;
  * lesson version, naming each one by the filename its rows are keyed on.
  */
 export function incomingLessonsToPeek(
-    lessons: readonly ContentLesson[],
+  lessons: readonly ContentLesson[],
 ): PeekLesson[] {
-    return lessons.map((lesson) =>
-        cachedLessonToPeek(lessonFileName(lesson.id), lesson),
-    );
+  return lessons.map((lesson) =>
+    cachedLessonToPeek(lessonFileName(lesson.id), lesson),
+  );
 }
 
 /**
@@ -96,44 +96,46 @@ export function incomingLessonsToPeek(
  * quietly stop carrying the rows that hold the most history.
  */
 export async function planImportOverwrite(
-    userId: string,
-    setId: string,
-    incomingLessons: readonly ContentLesson[],
+  userId: string,
+  setId: string,
+  incomingLessons: readonly ContentLesson[],
 ): Promise<SetUpdatePlan> {
-    const storage = getStorage();
-    const rows = await storage.elementErrors.list(userId, {
-        setId,
-        includeMastered: true,
-    });
-    const identities: SrsIdentity[] = rows.map((row) => ({
-        lesson_id: row.lesson_id,
-        exercise_id: row.exercise_id,
-        element_key: row.element_key,
-    }));
-    if (identities.length === 0) return EMPTY_PLAN;
+  const storage = getStorage();
+  const rows = await storage.elementErrors.list(userId, {
+    setId,
+    includeMastered: true,
+  });
+  const identities: SrsIdentity[] = rows.map((row) => ({
+    lesson_id: row.lesson_id,
+    exercise_id: row.exercise_id,
+    element_key: row.element_key,
+  }));
+  if (identities.length === 0) return EMPTY_PLAN;
 
-    const filenames = [...new Set(identities.map((identity) => identity.lesson_id))];
-    const cached: PeekLesson[] = [];
-    for (const filename of filenames) {
-        try {
-            const lesson = await storage.contentLoader.getLesson(
-                USER_GENERATED_SOURCE,
-                setId,
-                filename,
-            );
-            cached.push(cachedLessonToPeek(filename, lesson));
-        } catch {
-            // Unreadable -> its rows stay uncertain. Never inferred from a
-            // version we could not see.
-        }
+  const filenames = [
+    ...new Set(identities.map((identity) => identity.lesson_id)),
+  ];
+  const cached: PeekLesson[] = [];
+  for (const filename of filenames) {
+    try {
+      const lesson = await storage.contentLoader.getLesson(
+        USER_GENERATED_SOURCE,
+        setId,
+        filename,
+      );
+      cached.push(cachedLessonToPeek(filename, lesson));
+    } catch {
+      // Unreadable -> its rows stay uncertain. Never inferred from a
+      // version we could not see.
     }
+  }
 
-    return planRemapsForVersions(
-        identities,
-        cached,
-        incomingLessonsToPeek(incomingLessons),
-        setId,
-    );
+  return planRemapsForVersions(
+    identities,
+    cached,
+    incomingLessonsToPeek(incomingLessons),
+    setId,
+  );
 }
 
 /**
@@ -142,24 +144,28 @@ export async function planImportOverwrite(
  * The uncertain half is never written — it is counted so the caller can say so.
  */
 export async function applyImportOverwritePlan(
-    userId: string,
-    plan: SetUpdatePlan,
+  userId: string,
+  plan: SetUpdatePlan,
 ): Promise<ImportOverwriteCarryOverResult> {
-    const uncertain = plan.exercise.uncertain.length + plan.element.uncertain.length;
-    const storage = getStorage();
-    let applied = 0;
-    if (plan.exercise.certain.length > 0) {
-        const result = await storage.elementErrors.remapExerciseIds(
-            userId,
-            plan.exercise.certain,
-        );
-        applied += result.applied;
-    }
-    if (plan.element.certain.length > 0) {
-        const result = await storage.elementErrors.remapKeys(userId, plan.element.certain);
-        applied += result.applied;
-    }
-    return {applied, uncertain};
+  const uncertain =
+    plan.exercise.uncertain.length + plan.element.uncertain.length;
+  const storage = getStorage();
+  let applied = 0;
+  if (plan.exercise.certain.length > 0) {
+    const result = await storage.elementErrors.remapExerciseIds(
+      userId,
+      plan.exercise.certain,
+    );
+    applied += result.applied;
+  }
+  if (plan.element.certain.length > 0) {
+    const result = await storage.elementErrors.remapKeys(
+      userId,
+      plan.element.certain,
+    );
+    applied += result.applied;
+  }
+  return { applied, uncertain };
 }
 
 /**
@@ -176,60 +182,63 @@ export async function applyImportOverwritePlan(
  * to a silent no-op — there is nothing to say.
  */
 export async function prepareOverwriteCarryOver(
-    setId: string,
-    incomingLessons: readonly ContentLesson[],
-    t: Translate,
+  setId: string,
+  incomingLessons: readonly ContentLesson[],
+  t: Translate,
 ): Promise<OverwriteCarryOver> {
-    const userId = readLearnerState().userId;
-    if (!userId) return async () => {};
+  const userId = readLearnerState().userId;
+  if (!userId) return async () => {};
 
-    let plan: SetUpdatePlan;
-    try {
-        plan = await planImportOverwrite(userId, setId, incomingLessons);
-    } catch {
-        return async () => {
-            notify.error(
-                t(
-                    "content.update_guard.carry_over_failed",
-                    "The update was applied, but the progress could not be carried over.",
-                ),
-            );
-        };
-    }
-
-    const nothingToDo =
-        plan.exercise.certain.length === 0 &&
-        plan.element.certain.length === 0 &&
-        plan.exercise.uncertain.length === 0 &&
-        plan.element.uncertain.length === 0;
-    if (nothingToDo) return async () => {};
-
+  let plan: SetUpdatePlan;
+  try {
+    plan = await planImportOverwrite(userId, setId, incomingLessons);
+  } catch {
     return async () => {
-        try {
-            const {applied, uncertain} = await applyImportOverwritePlan(userId, plan);
-            if (applied > 0) {
-                notify.success(
-                    t(
-                        "create_lesson.save.progress_carried_over",
-                        "Carried over {count} review card(s) for the changed answer.",
-                    ).replace("{count}", String(applied)),
-                );
-            }
-            if (uncertain > 0) {
-                notify.info(
-                    t(
-                        "create_lesson.save.progress_not_carried_over",
-                        "{count} review card(s) could not be confidently matched to the changed answer and will be recreated on next practice.",
-                    ).replace("{count}", String(uncertain)),
-                );
-            }
-        } catch {
-            notify.error(
-                t(
-                    "content.update_guard.carry_over_failed",
-                    "The update was applied, but the progress could not be carried over.",
-                ),
-            );
-        }
+      notify.error(
+        t(
+          "content.update_guard.carry_over_failed",
+          "The update was applied, but the progress could not be carried over.",
+        ),
+      );
     };
+  }
+
+  const nothingToDo =
+    plan.exercise.certain.length === 0 &&
+    plan.element.certain.length === 0 &&
+    plan.exercise.uncertain.length === 0 &&
+    plan.element.uncertain.length === 0;
+  if (nothingToDo) return async () => {};
+
+  return async () => {
+    try {
+      const { applied, uncertain } = await applyImportOverwritePlan(
+        userId,
+        plan,
+      );
+      if (applied > 0) {
+        notify.success(
+          t(
+            "create_lesson.save.progress_carried_over",
+            "Carried over {count} review card(s) for the changed answer.",
+          ).replace("{count}", String(applied)),
+        );
+      }
+      if (uncertain > 0) {
+        notify.info(
+          t(
+            "create_lesson.save.progress_not_carried_over",
+            "{count} review card(s) could not be confidently matched to the changed answer and will be recreated on next practice.",
+          ).replace("{count}", String(uncertain)),
+        );
+      }
+    } catch {
+      notify.error(
+        t(
+          "content.update_guard.carry_over_failed",
+          "The update was applied, but the progress could not be carried over.",
+        ),
+      );
+    }
+  };
 }

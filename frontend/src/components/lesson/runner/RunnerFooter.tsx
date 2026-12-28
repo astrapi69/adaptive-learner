@@ -62,7 +62,10 @@ import type { RunnerPolicy } from "./types";
 
 export interface RunnerFooterProps {
   /** The footer slice of the runner policy. */
-  policy: Pick<RunnerPolicy, "testIdPrefix" | "i18nNamespace" | "prevStep" | "pause" | "endRun">;
+  policy: Pick<
+    RunnerPolicy,
+    "testIdPrefix" | "i18nNamespace" | "prevStep" | "pause" | "endRun"
+  >;
   isSummary: boolean;
   isExerciseStep: boolean;
   checked: boolean;
@@ -77,6 +80,8 @@ export interface RunnerFooterProps {
   /** Required in practice whenever ``policy.prevStep`` is set. */
   goPrev?: () => void;
   goNext: () => void;
+  /** #4168 - the forward button's label when it does not lead to the next step. */
+  nextLabel?: string;
   onCheck: () => void;
   /** Open the pause / exit dialog; required whenever ``policy.pause`` is set.
    *  With ``paused`` given it toggles pause and resume instead. */
@@ -145,7 +150,8 @@ interface FooterActionProps {
 
 /** The two-phase action: Check while the answer is open, then Next. */
 function FooterAction({ props, testId, className }: FooterActionProps) {
-  const { isExerciseStep, checked, enteredReviewed, answerable, isLastStep } = props;
+  const { isExerciseStep, checked, enteredReviewed, answerable, isLastStep } =
+    props;
   if (isExerciseStep && !checked && !enteredReviewed) {
     return (
       <CheckButton
@@ -162,28 +168,40 @@ function FooterAction({ props, testId, className }: FooterActionProps) {
       className={className}
       isLastStep={isLastStep}
       onClick={props.goNext}
+      label={props.nextLabel}
     />
   );
 }
 
 /** #1007 Phase 2 exam flow: one forward button that submits and advances. */
-function ExamFooter({ props, testId }: { props: RunnerFooterProps; testId: TestIdOf }) {
+function ExamFooter({
+  props,
+  testId,
+}: {
+  props: RunnerFooterProps;
+  testId: TestIdOf;
+}) {
   const { t } = useI18n();
-  const { policy, isExerciseStep, answerable, onSubmitAndAdvance, goNext } = props;
-  const advanceExam = isExerciseStep && onSubmitAndAdvance ? onSubmitAndAdvance : goNext;
+  const { policy, isExerciseStep, answerable, onSubmitAndAdvance, goNext } =
+    props;
+  const advanceExam =
+    isExerciseStep && onSubmitAndAdvance ? onSubmitAndAdvance : goNext;
   return (
     <nav
       className={NAV_CLASS}
       data-testid={testId("footer")}
       aria-label={t("lesson.nav.aria_label", "Step navigation")}
     >
-      {policy.pause && <FooterPause props={props} testId={testId} marginClass="mr-auto" />}
+      {policy.pause && (
+        <FooterPause props={props} testId={testId} marginClass="mr-auto" />
+      )}
       <NextButton
         testId={testId("next")}
         className={actionClass(policy.pause)}
         isLastStep={props.isLastStep}
         onClick={advanceExam}
         gated={isExerciseStep && !answerable}
+        label={isExerciseStep ? undefined : props.nextLabel}
       />
     </nav>
   );
@@ -195,7 +213,8 @@ export default function RunnerFooter(props: RunnerFooterProps) {
   const { policy, isSummary, paused } = props;
   const testId: TestIdOf = (suffix) => `${policy.testIdPrefix}-${suffix}`;
 
-  if (props.delayedFeedback && !isSummary) return <ExamFooter props={props} testId={testId} />;
+  if (props.delayedFeedback && !isSummary)
+    return <ExamFooter props={props} testId={testId} />;
 
   // A toggle pause and End operate a RUNNING stream; the summary has neither.
   const showPause = policy.pause && !(paused !== undefined && isSummary);
@@ -218,7 +237,11 @@ export default function RunnerFooter(props: RunnerFooterProps) {
         />
       )}
       {showPause && (
-        <FooterPause props={props} testId={testId} marginClass={showEnd ? "" : "mx-auto"} />
+        <FooterPause
+          props={props}
+          testId={testId}
+          marginClass={showEnd ? "" : "mx-auto"}
+        />
       )}
       {showEnd && (
         <EndButton

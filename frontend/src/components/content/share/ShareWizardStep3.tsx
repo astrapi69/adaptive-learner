@@ -8,7 +8,11 @@
 import { useI18n } from "../../../hooks/ui/useI18n";
 import type { UseShareWizardResult } from "../../../hooks/content/useShareWizard";
 
-export default function ShareWizardStep3({ wiz }: { wiz: UseShareWizardResult }) {
+export default function ShareWizardStep3({
+  wiz,
+}: {
+  wiz: UseShareWizardResult;
+}) {
   const { t } = useI18n();
   const { checking, liveValidation, validationMessage, aiSection } = wiz;
 
@@ -21,7 +25,10 @@ export default function ShareWizardStep3({ wiz }: { wiz: UseShareWizardResult })
           className="content-share-passed"
           data-testid="share-wizard-quality-ok"
         >
-          {t("content.validation.passed", "Quality check passed. Ready to share with the community.")}
+          {t(
+            "content.validation.passed",
+            "Quality check passed. Ready to share with the community.",
+          )}
         </p>
       ) : (
         <>
@@ -29,7 +36,10 @@ export default function ShareWizardStep3({ wiz }: { wiz: UseShareWizardResult })
             className="content-share-failed"
             data-testid="share-wizard-quality-issues"
           >
-            {t("content.validation.failed_share_anyway", "Quality check found issues. You can share anyway - reviewers will see the findings noted in the pull request.")}
+            {t(
+              "content.validation.failed_share_anyway",
+              "Quality check found issues. You can share anyway - reviewers will see the findings noted in the pull request.",
+            )}
           </p>
           <ul className="content-share-issues list-disc">
             {liveValidation.issues.map((issue, i) => (

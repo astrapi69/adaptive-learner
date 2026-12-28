@@ -15,31 +15,31 @@
  */
 
 export const REVIEW_INCLUDE_NEVER_WRONG_PREF_KEY =
-    "adaptive-learner.review_include_never_wrong";
+  "adaptive-learner.review_include_never_wrong";
 
 export const DEFAULT_REVIEW_INCLUDE_NEVER_WRONG = false;
 
 /** Read whether never-wrong elements join the review queue (falls back to
  *  the default for a missing / invalid value). */
 export function readReviewIncludeNeverWrong(): boolean {
-    try {
-        const raw = localStorage.getItem(REVIEW_INCLUDE_NEVER_WRONG_PREF_KEY);
-        if (raw === "true") return true;
-        if (raw === "false") return false;
-        return DEFAULT_REVIEW_INCLUDE_NEVER_WRONG;
-    } catch {
-        return DEFAULT_REVIEW_INCLUDE_NEVER_WRONG;
-    }
+  try {
+    const raw = localStorage.getItem(REVIEW_INCLUDE_NEVER_WRONG_PREF_KEY);
+    if (raw === "true") return true;
+    if (raw === "false") return false;
+    return DEFAULT_REVIEW_INCLUDE_NEVER_WRONG;
+  } catch {
+    return DEFAULT_REVIEW_INCLUDE_NEVER_WRONG;
+  }
 }
 
 /** Persist the preference. Storage failures are swallowed. */
 export function writeReviewIncludeNeverWrong(enabled: boolean): void {
-    try {
-        localStorage.setItem(
-            REVIEW_INCLUDE_NEVER_WRONG_PREF_KEY,
-            enabled ? "true" : "false",
-        );
-    } catch {
-        /* localStorage unavailable */
-    }
+  try {
+    localStorage.setItem(
+      REVIEW_INCLUDE_NEVER_WRONG_PREF_KEY,
+      enabled ? "true" : "false",
+    );
+  } catch {
+    /* localStorage unavailable */
+  }
 }

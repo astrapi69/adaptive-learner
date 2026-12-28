@@ -64,8 +64,18 @@ function seedOrphans() {
     { id: "p2", source: "owner/keep", set_id: "fr-a1" },
   ]);
   listErrors.mockResolvedValue([
-    { set_id: "waehrung", lesson_id: "01", exercise_id: "e1", element_key: "geld" },
-    { set_id: "fr-a1", lesson_id: "01", exercise_id: "e1", element_key: "merci" },
+    {
+      set_id: "waehrung",
+      lesson_id: "01",
+      exercise_id: "e1",
+      element_key: "geld",
+    },
+    {
+      set_id: "fr-a1",
+      lesson_id: "01",
+      exercise_id: "e1",
+      element_key: "merci",
+    },
   ]);
   listSets.mockResolvedValue({
     sets: [{ source: "owner/keep", id: "fr-a1" }],
@@ -78,7 +88,9 @@ describe("OrphanedDataSection", () => {
       { id: "p2", source: "owner/keep", set_id: "fr-a1" },
     ]);
     listErrors.mockResolvedValue([]);
-    listSets.mockResolvedValue({ sets: [{ source: "owner/keep", id: "fr-a1" }] });
+    listSets.mockResolvedValue({
+      sets: [{ source: "owner/keep", id: "fr-a1" }],
+    });
     const { container } = render(<OrphanedDataSection />);
     await waitFor(() => expect(listProgress).toHaveBeenCalled());
     expect(container.firstChild).toBeNull();
@@ -122,9 +134,13 @@ describe("OrphanedDataSection", () => {
     deleteLearningData.mockReset().mockRejectedValue(new Error("locked"));
     render(<OrphanedDataSection />);
     fireEvent.click(await screen.findByTestId("orphaned-delete-button"));
-    fireEvent.click(await screen.findByTestId("orphaned-confirm-dialog-confirm"));
+    fireEvent.click(
+      await screen.findByTestId("orphaned-confirm-dialog-confirm"),
+    );
     await waitFor(() => expect(notifyError).toHaveBeenCalled());
-    expect(notifyError.mock.calls[0][1]).toMatchObject({ error: { message: "locked" } });
+    expect(notifyError.mock.calls[0][1]).toMatchObject({
+      error: { message: "locked" },
+    });
     expect(notifySuccess).not.toHaveBeenCalled();
   });
 });

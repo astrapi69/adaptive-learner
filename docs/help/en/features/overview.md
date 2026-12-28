@@ -98,6 +98,10 @@ See [Set-completion review](set-summary.md).
 
 ## Lesson authoring (Create-Lesson)
 
+- **Import a table**: a pasted table or CSV file with front and back,
+  example sentences and images becomes lessons directly, without the
+  wizard and without an API key
+  ([guide](../content-creation/overview.md)).
 - **A no-API-key wizard** builds a complete, shareable lesson: card
   editor with drag-and-drop and CSV import, image upload per card,
   templates, draft autosave, and preview in the real lesson player.

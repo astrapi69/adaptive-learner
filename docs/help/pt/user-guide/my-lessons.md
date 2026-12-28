@@ -14,8 +14,10 @@ transmita, por exemplo uma contribuição para a comunidade
 lição para o GitHub, ou uma verificação por IA, que envia o respetivo
 conteúdo ao seu fornecedor de IA.
 
-Encontrará As Minhas Lições no topo do **Navegador de Conjuntos**
-(`/content`), acima dos conjuntos descarregados.
+Encontrará **Minhas lições** na página **Importar** (`/import`),
+por baixo dos botões para importar e criar lições. Algumas das suas
+lições aparecem também no **Navegador de Conjuntos** (`/content`),
+dentro do conteúdo descarregado correspondente.
 
 ---
 
@@ -144,11 +146,16 @@ padrões de erro frequentes.
 
 ## Importar uma lição
 
-Clique em **Importar Lição**, escolha uma lição `.json` ou um
-conjunto `.zip`, e a aplicação valida-o e mostra uma pré-visualização.
-Confirme para adicioná-lo a As Minhas Lições. Se o ficheiro for
-inválido, verá uma razão específica em vez de uma importação
-quebrada.
+Na página **Importar**, clique em **Importar lição**, escolha uma
+lição `.json` ou um conjunto `.zip`, e a aplicação valida-o e mostra
+uma pré-visualização. Confirme para adicioná-lo a Minhas lições. Se o
+ficheiro for inválido, verá uma razão específica em vez de uma
+importação quebrada.
 
 Isto fecha o ciclo: um aprendente exporta uma lição, outro importa
 e joga - completamente offline.
+
+Uma lição escrita por uma IA de chat importa-se da mesma forma, como
+ficheiro `.json`. [Criar lições com uma IA](../content-creation/ai-authoring.md)
+contém o prompt para copiar e os passos desde a resposta da IA até à
+lição importada.

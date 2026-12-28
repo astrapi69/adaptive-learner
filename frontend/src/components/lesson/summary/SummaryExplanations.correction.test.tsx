@@ -12,7 +12,10 @@ import { describe, expect, it } from "vitest";
 
 import { SummaryExplanations } from "./LessonSummarySections";
 import type { CorrectionSummary } from "../../../lib/lesson/correction/correction-summary";
-import type { ContentLessonExercise, ElementError } from "../../../storage/types";
+import type {
+  ContentLessonExercise,
+  ElementError,
+} from "../../../storage/types";
 
 const t = (_key: string, fallback?: string) => fallback ?? _key;
 
@@ -61,7 +64,12 @@ const CORRECTION: CorrectionSummary = {
 describe("SummaryExplanations correction marks (#3575)", () => {
   it("marks a still-wrong entry as still open", () => {
     render(
-      <SummaryExplanations sessionErrors={[openError()]} detailed correction={CORRECTION} t={t} />,
+      <SummaryExplanations
+        sessionErrors={[openError()]}
+        detailed
+        correction={CORRECTION}
+        t={t}
+      />,
     );
     const mark = screen.getByTestId("lesson-summary-explain-status-e-open");
     expect(mark).toHaveAttribute("data-corrected", "false");
@@ -70,25 +78,49 @@ describe("SummaryExplanations correction marks (#3575)", () => {
 
   it("keeps a corrected exercise in the list, marked, with its first answer", () => {
     render(
-      <SummaryExplanations sessionErrors={[openError()]} detailed correction={CORRECTION} t={t} />,
+      <SummaryExplanations
+        sessionErrors={[openError()]}
+        detailed
+        correction={CORRECTION}
+        t={t}
+      />,
     );
     const row = screen.getByTestId("lesson-summary-explain-corrected-fixed");
     expect(row).toHaveTextContent("Corrected");
     expect(row).toHaveTextContent("Translate fixed");
     expect(row).toHaveTextContent("ola");
     expect(row).toHaveTextContent("hola");
-    expect(screen.queryByTestId("lesson-summary-explain-corrected-open")).toBeNull();
+    expect(
+      screen.queryByTestId("lesson-summary-explain-corrected-open"),
+    ).toBeNull();
   });
 
   it("still renders when every mistake is corrected", () => {
-    render(<SummaryExplanations sessionErrors={[]} detailed correction={CORRECTION} t={t} />);
-    expect(screen.getByTestId("lesson-summary-explanations")).toBeInTheDocument();
-    expect(screen.getByTestId("lesson-summary-explain-corrected-fixed")).toBeInTheDocument();
+    render(
+      <SummaryExplanations
+        sessionErrors={[]}
+        detailed
+        correction={CORRECTION}
+        t={t}
+      />,
+    );
+    expect(
+      screen.getByTestId("lesson-summary-explanations"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("lesson-summary-explain-corrected-fixed"),
+    ).toBeInTheDocument();
   });
 
   it("adds no marks without correction data", () => {
-    render(<SummaryExplanations sessionErrors={[openError()]} detailed t={t} />);
-    expect(screen.getByTestId("lesson-summary-explain-e-open")).toBeInTheDocument();
-    expect(screen.queryByTestId("lesson-summary-explain-status-e-open")).toBeNull();
+    render(
+      <SummaryExplanations sessionErrors={[openError()]} detailed t={t} />,
+    );
+    expect(
+      screen.getByTestId("lesson-summary-explain-e-open"),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByTestId("lesson-summary-explain-status-e-open"),
+    ).toBeNull();
   });
 });

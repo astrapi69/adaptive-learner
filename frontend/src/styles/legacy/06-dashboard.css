@@ -1,233 +1,233 @@
 /* --- Dashboard page ------------------------------------------- */
-@layer legacy { /* EXP-044 Tranche 2 (#1485): utilities must win over this block */
+@layer legacy {
+  /* EXP-044 Tranche 2 (#1485): utilities must win over this block */
 
-.dashboard-page {
-  max-width: 76rem;
-  margin: 0 auto;
-  padding: var(--space-6) var(--space-5);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-}
+  .dashboard-page {
+    max-width: 76rem;
+    margin: 0 auto;
+    padding: var(--space-6) var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
 
-.dashboard-header h1 {
-  margin: 0;
-  font-size: 1.75rem;
-}
+  .dashboard-header h1 {
+    margin: 0;
+    font-size: 1.75rem;
+  }
 
-/* The dashboard grid migrated to Tailwind utilities (grid grid-cols-1
+  /* The dashboard grid migrated to Tailwind utilities (grid grid-cols-1
    gap-4 sm:grid-cols-2) on its two consumers (Dashboard, Progress) —
    Phase B / B3. The widget-card rules (card / wide / title) moved into
    the shared DashboardCard components (src/shared/layout/DashboardCard,
    Option C, #1485) and were deleted with that extraction. */
 
-.quick-start-btn {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-4) var(--space-5);
-  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
-  color: var(--accent-fg);
-  border: none;
-  border-radius: var(--radius-lg);
-  text-align: left;
-  font-size: 1rem;
-  box-shadow: var(--shadow-card);
-  width: 100%;
-}
+  .quick-start-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+    color: var(--accent-fg);
+    border: none;
+    border-radius: var(--radius-lg);
+    text-align: left;
+    font-size: 1rem;
+    box-shadow: var(--shadow-card);
+    width: 100%;
+  }
 
-.quick-start-title {
-  flex: 1;
-  font-size: 1.25rem;
-  font-weight: 600;
-  display: block;
-}
+  .quick-start-title {
+    flex: 1;
+    font-size: 1.25rem;
+    font-weight: 600;
+    display: block;
+  }
 
-.quick-start-subtitle {
-  flex: 1;
-  font-size: 0.875rem;
-  opacity: 0.85;
-  display: block;
-}
+  .quick-start-subtitle {
+    flex: 1;
+    font-size: 0.875rem;
+    opacity: 0.85;
+    display: block;
+  }
 
-.quick-start-btn .method-badge {
-  margin-left: auto;
-}
+  .quick-start-btn .method-badge {
+    margin-left: auto;
+  }
 
-.metric-tile {
-  display: flex;
-  align-items: center;
-  flex: 1;
-}
+  .metric-tile {
+    display: flex;
+    align-items: center;
+    flex: 1;
+  }
 
-/* v0.4.0: 5-cell metric tile (streak + total / minutes /
+  /* v0.4.0: 5-cell metric tile (streak + total / minutes /
  * understanding / stress). #238 — steps 5 -> 3 -> 2 columns so a
  * cell is never too narrow for its label between the desktop and
  * mobile widths (the old 5->2 jump left the 5-col layout cramped on
  * tablets). */
-.metric-grid-5 {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-3);
-}
-
-@media (max-width: 900px) {
   .metric-grid-5 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-3);
   }
-}
 
-@media (max-width: 560px) {
-  .metric-grid-5 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (max-width: 900px) {
+    .metric-grid-5 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
-}
 
-.metric-cell {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
+  @media (max-width: 560px) {
+    .metric-grid-5 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
 
-.metric-label {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--fg-muted);
-  /* #238 — a long label wraps within its cell instead of widening
+  .metric-cell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .metric-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--fg-muted);
+    /* #238 — a long label wraps within its cell instead of widening
      it; break a too-long single word rather than overflow. */
-  overflow-wrap: anywhere;
-}
+    overflow-wrap: anywhere;
+  }
 
-.metric-value {
-  font-size: 1.5rem;
-  font-weight: 700;
-}
+  .metric-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
 
-.chart-tile {
-  width: 100%;
-}
+  .chart-tile {
+    width: 100%;
+  }
 
-/* --- Phase 39 C4 — chart text alternatives (WCAG 1.1.1) ---- */
+  /* --- Phase 39 C4 — chart text alternatives (WCAG 1.1.1) ---- */
 
-.chart-summary {
-  margin-top: var(--space-2);
-  font-size: 0.85rem;
-}
+  .chart-summary {
+    margin-top: var(--space-2);
+    font-size: 0.85rem;
+  }
 
-.chart-summary-caption {
-  /* Token-based top gap toward the chart above. NEVER a negative margin
+  .chart-summary-caption {
+    /* Token-based top gap toward the chart above. NEVER a negative margin
      (e.g. margin-top: -10px): it pulls the caption up onto the chart and
      lets the "Daten als Tabelle anzeigen" <summary> below overlap it, both
      collapsed and once the table is open. */
-  margin: var(--space-1) 0 var(--space-2);
-  color: var(--fg-muted);
-  font-style: italic;
-}
+    margin: var(--space-1) 0 var(--space-2);
+    color: var(--fg-muted);
+    font-style: italic;
+  }
 
-.chart-summary-details {
-  margin-top: var(--space-2);
-}
+  .chart-summary-details {
+    margin-top: var(--space-2);
+  }
 
-.chart-summary-details > summary {
-  cursor: pointer;
-  /* #218 — fg-primary, not accent: accent-as-text is only pinned >=3:1 on
+  .chart-summary-details > summary {
+    cursor: pointer;
+    /* #218 — fg-primary, not accent: accent-as-text is only pinned >=3:1 on
      bg-elevated (where the chart cards live), below the 4.5:1 normal-text
      AA, so the trigger was barely visible in dark themes. Accent is the
      hover affordance instead. */
-  color: var(--fg-primary);
-  font-weight: 500;
-  user-select: none;
-  padding: var(--space-1) 0;
-}
+    color: var(--fg-primary);
+    font-weight: 500;
+    user-select: none;
+    padding: var(--space-1) 0;
+  }
 
-.chart-summary-details > summary:hover {
-  color: var(--accent);
-}
+  .chart-summary-details > summary:hover {
+    color: var(--accent);
+  }
 
-.chart-summary-details > summary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: var(--radius-sm);
-}
+  .chart-summary-details > summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
 
-/* --- v0.5.0 / 8D step-evaluation insights ------------------- */
+  /* --- v0.5.0 / 8D step-evaluation insights ------------------- */
 
-.step-eval-insights {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
+  .step-eval-insights {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
 
-.step-eval-metrics {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: var(--space-3);
-}
+  .step-eval-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: var(--space-3);
+  }
 
-.step-eval-metric {
-  background: var(--surface-2);
-  border-radius: var(--radius-md);
-  padding: var(--space-3) var(--space-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  align-items: flex-start;
-}
+  .step-eval-metric {
+    background: var(--surface-2);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    align-items: flex-start;
+  }
 
-.step-eval-metric-value {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: var(--accent);
-  line-height: 1.1;
-}
+  .step-eval-metric-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.1;
+  }
 
-.step-eval-metric-label {
-  font-size: 0.85rem;
-  color: var(--fg-muted);
-  line-height: 1.3;
-}
+  .step-eval-metric-label {
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+    line-height: 1.3;
+  }
 
-.step-eval-stickiest {
-  margin: 0;
-  font-size: 0.95rem;
-}
+  .step-eval-stickiest {
+    margin: 0;
+    font-size: 0.95rem;
+  }
 
-.tool-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
+  .tool-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
 
-.tool-card {
-  background: var(--surface-2);
-  border-radius: var(--radius-md);
-  padding: var(--space-3) var(--space-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
+  .tool-card {
+    background: var(--surface-2);
+    border-radius: var(--radius-md);
+    padding: var(--space-3) var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
 
-.tool-name {
-  font-weight: 600;
-  font-size: 1rem;
-}
+  .tool-name {
+    font-weight: 600;
+    font-size: 1rem;
+  }
 
-.tool-why {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--fg-muted);
-  line-height: 1.4;
-}
+  .tool-why {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--fg-muted);
+    line-height: 1.4;
+  }
 
-.tool-methods {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
+  .tool-methods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
 } /* @layer legacy */

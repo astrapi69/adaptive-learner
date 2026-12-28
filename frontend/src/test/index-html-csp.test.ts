@@ -18,69 +18,86 @@
  * the selective PR runner re-runs this file when index.html changes.
  */
 
-import {readFileSync} from "node:fs";
-import {join} from "node:path";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
-const INDEX_HTML = readFileSync(join(__dirname, "..", "..", "index.html"), "utf-8");
+const INDEX_HTML = readFileSync(
+  join(__dirname, "..", "..", "index.html"),
+  "utf-8",
+);
 
 /** Every source an image or a media element may load from, with the reason. */
 const ALLOWED_SOURCES: [source: string, reason: string][] = [
-    ["'self'", "the app's own files (icons, badges, avatars, fonts)"],
-    ["data:", "embedded images, generated QR codes and uploaded audio clips"],
-    ["blob:", "downloaded set assets, which useAsset hands out as object URLs, and recordings"],
-    ["https://raw.githubusercontent.com", "files of the content repositories, e.g. book covers"],
+  ["'self'", "the app's own files (icons, badges, avatars, fonts)"],
+  ["data:", "embedded images, generated QR codes and uploaded audio clips"],
+  [
+    "blob:",
+    "downloaded set assets, which useAsset hands out as object URLs, and recordings",
+  ],
+  [
+    "https://raw.githubusercontent.com",
+    "files of the content repositories, e.g. book covers",
+  ],
 ];
 
-const CSP_META = /<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]*)"\s*\/?>/gi;
+const CSP_META =
+  /<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]*)"\s*\/?>/gi;
 const REFERRER_META = /<meta\s+name="referrer"\s+content="([^"]*)"\s*\/?>/gi;
 
 /** The ``content`` of every meta tag ``tag`` matches. */
 function metaContents(tag: RegExp): string[] {
-    return [...INDEX_HTML.matchAll(tag)].map((match) => match[1]);
+  return [...INDEX_HTML.matchAll(tag)].map((match) => match[1]);
 }
 
 /** A policy as directive name -> sources. */
 function directives(policy: string): Map<string, string[]> {
-    const parsed = new Map<string, string[]>();
-    for (const part of policy.split(";")) {
-        const [name, ...sources] = part.trim().split(/\s+/);
-        if (name) parsed.set(name, sources);
-    }
-    return parsed;
+  const parsed = new Map<string, string[]>();
+  for (const part of policy.split(";")) {
+    const [name, ...sources] = part.trim().split(/\s+/);
+    if (name) parsed.set(name, sources);
+  }
+  return parsed;
 }
 
 const policies = metaContents(CSP_META);
 const policy = directives(policies[0] ?? "");
 
 describe("index.html Content-Security-Policy (#3803)", () => {
-    it("reproduction: carries exactly one policy", () => {
-        expect(policies).toHaveLength(1);
-    });
+  it("reproduction: carries exactly one policy", () => {
+    expect(policies).toHaveLength(1);
+  });
 
-    it.each(["img-src", "media-src"])("limits %s to the allowed sources", (directive) => {
-        expect(policy.get(directive)).toEqual(ALLOWED_SOURCES.map(([source]) => source));
-    });
+  it.each(["img-src", "media-src"])(
+    "limits %s to the allowed sources",
+    (directive) => {
+      expect(policy.get(directive)).toEqual(
+        ALLOWED_SOURCES.map(([source]) => source),
+      );
+    },
+  );
 
-    it.each(ALLOWED_SOURCES)("allows %s for images, because of %s", (source) => {
-        expect(policy.get("img-src")).toContain(source);
-    });
+  it.each(ALLOWED_SOURCES)("allows %s for images, because of %s", (source) => {
+    expect(policy.get("img-src")).toContain(source);
+  });
 
-    it("restricts nothing else, so AI providers, GitHub content and the service worker keep working", () => {
-        expect([...policy.keys()]).toEqual(["img-src", "media-src"]);
-    });
+  it("restricts nothing else, so AI providers, GitHub content and the service worker keep working", () => {
+    expect([...policy.keys()]).toEqual(["img-src", "media-src"]);
+  });
 
-    it("comes before anything the page loads, or it would not govern it", () => {
-        const policyAt = INDEX_HTML.search(/<meta\s+http-equiv="Content-Security-Policy"/i);
-        const firstLoad = INDEX_HTML.search(/<link\s|<script[\s>]/i);
-        expect(policyAt).toBeGreaterThan(-1);
-        expect(policyAt).toBeLessThan(firstLoad);
-    });
+  it("comes before anything the page loads, or it would not govern it", () => {
+    const policyAt = INDEX_HTML.search(
+      /<meta\s+http-equiv="Content-Security-Policy"/i,
+    );
+    const firstLoad = INDEX_HTML.search(/<link\s|<script[\s>]/i);
+    expect(policyAt).toBeGreaterThan(-1);
+    expect(policyAt).toBeLessThan(firstLoad);
+  });
 });
 
 describe("index.html referrer policy (#3803)", () => {
-    it("sends no Referer to any host, like the API mode's header", () => {
-        expect(metaContents(REFERRER_META)).toEqual(["no-referrer"]);
-    });
+  it("sends no Referer to any host, like the API mode's header", () => {
+    expect(metaContents(REFERRER_META)).toEqual(["no-referrer"]);
+  });
 });

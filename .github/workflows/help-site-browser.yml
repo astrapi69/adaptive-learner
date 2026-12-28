@@ -1,0 +1,97 @@
+# The help site in a browser (#3875) - dispatch only, NOT a merge gate.
+#
+# Builds the MkDocs site from docs/help as ci.yml's docs-verification job
+# builds it, serves it, and runs e2e/help-site/ in Chromium at 1280 px and on
+# a phone viewport. ci.yml scans the built files; what mkdocs-material does at
+# run time, such as rendering the Mermaid diagrams into closed shadow roots,
+# only a browser shows. The data-model spec writes its measurement (every
+# diagram's size against the content column) into the run summary.
+#
+# Dispatch it on the branch of a change to the help site's scripts, styles or
+# diagrams before the merge: gh workflow run help-site-browser.yml --ref <branch>
+
+name: Help site in a browser
+
+on:
+  workflow_dispatch:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+permissions:
+  contents: read
+
+jobs:
+  help-site:
+    name: Help site pages in Chromium
+    # #3971: ubuntu-24.04, not ubuntu-latest. setup-python hands the HOST's
+    # Python build into the noble (24.04) container below; on the 26.04 host
+    # that build has no usable ssl module there and pip cannot reach PyPI.
+    runs-on: ubuntu-24.04
+    # Official Playwright image so Chromium is pre-baked (no CDN download,
+    # #317). Pin the tag to the @playwright/test version in e2e/bun.lock
+    # (1.61.1); bump both together.
+    container:
+      image: mcr.microsoft.com/playwright:v1.61.1-noble
+      options: --user 1001
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      # The npm distribution of Bun: setup-bun needs `unzip`, which the image
+      # lacks, and --user 1001 cannot apt-get it (#1530).
+      - name: Install Bun 1.4.2 (npm; image lacks unzip for setup-bun)
+        run: |
+          npm install --global --prefix "$HOME/.bun-npm" bun@1.4.2
+          echo "$HOME/.bun-npm/bin" >> "$GITHUB_PATH"
+
+      # Python builds the site (MkDocs) and serves it (http.server).
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      # setup-python puts the HOST path of the tool cache on PATH; inside the
+      # container the same tree is mounted at /__t. $pythonLocation carries
+      # the container path (smoke-nightly.yml, run 37966123906).
+      - name: Put the container path of Python on PATH
+        run: echo "$pythonLocation/bin" >> "$GITHUB_PATH"
+
+      - name: Install the docs build environment
+        working-directory: docs
+        run: |
+          python -m pip install poetry
+          poetry install --no-interaction --no-ansi
+
+      # Same command as ci.yml's docs-verification job: site/ at the root.
+      - name: Build the help site
+        working-directory: docs
+        run: poetry run mkdocs build -f ../mkdocs.yml
+
+      - name: Install e2e deps
+        working-directory: e2e
+        run: bun install --frozen-lockfile
+
+      - name: Help site specs
+        working-directory: e2e
+        shell: bash
+        run: |
+          set -euo pipefail
+          count=$(ls help-site/*.spec.ts | wc -l)
+          echo "::notice::running ${count} help-site specs"
+          test "$count" -ge 1
+          npx playwright test --config=playwright.help-site.config.ts
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: help-site-browser-report
+          path: |
+            e2e/playwright-report
+            e2e/test-results
+          if-no-files-found: ignore
+          retention-days: 14

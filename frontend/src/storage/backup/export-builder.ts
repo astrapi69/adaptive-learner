@@ -108,7 +108,9 @@ function durationMinutes(startIso: string, endIso: string | null): number {
   return Math.max(0, Math.floor((end - start) / 60000));
 }
 
-function ratingDict(r: SessionRatingRow | undefined): SessionRatingSummary | null {
+function ratingDict(
+  r: SessionRatingRow | undefined,
+): SessionRatingSummary | null {
   if (!r) return null;
   return {
     understanding: r.understanding,
@@ -133,7 +135,9 @@ function dominantMethod(profile: LearningProfileRow): string {
     .reduce((best, key) => (weights[key] > weights[best] ? key : best));
 }
 
-function profileToOut(p: LearningProfileRow | undefined): ProgressProfile | null {
+function profileToOut(
+  p: LearningProfileRow | undefined,
+): ProgressProfile | null {
   if (!p) return null;
   return {
     deductive: p.deductive,
@@ -152,13 +156,18 @@ async function latestProfile(
   db: AdaptiveLearnerDB,
   userId: string,
 ): Promise<LearningProfileRow | undefined> {
-  const rows = await db.learningProfiles.where("user_id").equals(userId).toArray();
+  const rows = await db.learningProfiles
+    .where("user_id")
+    .equals(userId)
+    .toArray();
   if (rows.length === 0) return undefined;
   rows.sort((a, b) => b.assessed_at.localeCompare(a.assessed_at));
   return rows[0];
 }
 
-function methodDistribution(commits: ProgressCommitRow[]): MethodDistributionEntry[] {
+function methodDistribution(
+  commits: ProgressCommitRow[],
+): MethodDistributionEntry[] {
   const counts: Record<string, number> = {};
   for (const m of METHODS) counts[m] = 0;
   for (const c of commits) {
@@ -182,8 +191,12 @@ function summariseProject(
   const meanUnderstanding = sessionCount
     ? commits.reduce((s, c) => s + c.understanding, 0) / sessionCount
     : 0;
-  const meanStress = sessionCount ? commits.reduce((s, c) => s + c.stress, 0) / sessionCount : 0;
-  const sortedSwitches = [...switches].sort((a, b) => a.switched_at.localeCompare(b.switched_at));
+  const meanStress = sessionCount
+    ? commits.reduce((s, c) => s + c.stress, 0) / sessionCount
+    : 0;
+  const sortedSwitches = [...switches].sort((a, b) =>
+    a.switched_at.localeCompare(b.switched_at),
+  );
   return {
     id: project.id,
     topic: project.topic,
@@ -221,7 +234,10 @@ async function recentSessions(
   const sliced = filtered.slice(0, limit);
   const out: ProgressRecentSession[] = [];
   for (const s of sliced) {
-    const ratings = await db.sessionRatings.where("session_id").equals(s.id).toArray();
+    const ratings = await db.sessionRatings
+      .where("session_id")
+      .equals(s.id)
+      .toArray();
     ratings.sort((a, b) => b.created_at.localeCompare(a.created_at));
     out.push({
       id: s.id,
@@ -267,7 +283,9 @@ async function stepEvaluationInsights(
   if (projects.length === 0) return null;
   const projectIds = new Set(projects.map((p) => p.id));
   const sessions = await db.learningSessions.toArray();
-  const sessionIds = new Set(sessions.filter((s) => projectIds.has(s.project_id)).map((s) => s.id));
+  const sessionIds = new Set(
+    sessions.filter((s) => projectIds.has(s.project_id)).map((s) => s.id),
+  );
   if (sessionIds.size === 0) return null;
   const evaluations = await db.stepEvaluations.toArray();
   const relevant = evaluations.filter((e) => sessionIds.has(e.session_id));
@@ -282,8 +300,12 @@ async function stepEvaluationInsights(
     .sort((a, b) => a - b)) {
     const entries = perStep[stepKey];
     const count = entries.length;
-    const advances = entries.filter((e) => e.applied && e.to_step > e.from_step).length;
-    const repeats = entries.filter((e) => e.applied && e.to_step <= e.from_step).length;
+    const advances = entries.filter(
+      (e) => e.applied && e.to_step > e.from_step,
+    ).length;
+    const repeats = entries.filter(
+      (e) => e.applied && e.to_step <= e.from_step,
+    ).length;
     const deferred = entries.filter((e) => !e.applied).length;
     const meanConf = entries.reduce((s, e) => s + e.confidence, 0) / count;
     result.push({
@@ -303,7 +325,10 @@ async function extractionSummaries(
   db: AdaptiveLearnerDB,
   userId: string,
 ): Promise<ExtractionSummary[]> {
-  const rows = await db.importedConversations.where("user_id").equals(userId).toArray();
+  const rows = await db.importedConversations
+    .where("user_id")
+    .equals(userId)
+    .toArray();
   const analyzed = rows.filter((r: ImportedConversationRow) => r.analyzed);
   analyzed.sort((a, b) => b.imported_at.localeCompare(a.imported_at));
   return analyzed.map((r) => ({
@@ -330,14 +355,23 @@ export async function buildProgressReport(
   if (!user) {
     throw new Error(`User ${userId} not found`);
   }
-  const projects = await db.learningProjects.where("user_id").equals(userId).toArray();
+  const projects = await db.learningProjects
+    .where("user_id")
+    .equals(userId)
+    .toArray();
   projects.sort((a, b) => a.created_at.localeCompare(b.created_at));
 
   const projectsData: ProgressProject[] = [];
   for (const p of projects) {
-    const commits = await db.progressCommits.where("project_id").equals(p.id).toArray();
+    const commits = await db.progressCommits
+      .where("project_id")
+      .equals(p.id)
+      .toArray();
     commits.sort((a, b) => a.committed_at.localeCompare(b.committed_at));
-    const switches = await db.methodSwitches.where("project_id").equals(p.id).toArray();
+    const switches = await db.methodSwitches
+      .where("project_id")
+      .equals(p.id)
+      .toArray();
     projectsData.push(summariseProject(p, commits, switches));
   }
 
@@ -364,16 +398,26 @@ export async function buildSessionDetail(
   sessionId: string,
   lang = "de",
 ): Promise<SessionDetail> {
-  const session: LearningSessionRow | undefined = await db.learningSessions.get(sessionId);
+  const session: LearningSessionRow | undefined =
+    await db.learningSessions.get(sessionId);
   if (!session) {
     throw new Error(`Session ${sessionId} not found`);
   }
   const project = await db.learningProjects.get(session.project_id);
-  const messages = await db.sessionMessages.where("session_id").equals(sessionId).toArray();
+  const messages = await db.sessionMessages
+    .where("session_id")
+    .equals(sessionId)
+    .toArray();
   messages.sort((a, b) => a.created_at.localeCompare(b.created_at));
-  const ratings = await db.sessionRatings.where("session_id").equals(sessionId).toArray();
+  const ratings = await db.sessionRatings
+    .where("session_id")
+    .equals(sessionId)
+    .toArray();
   ratings.sort((a, b) => b.created_at.localeCompare(a.created_at));
-  const evaluations = await db.stepEvaluations.where("session_id").equals(sessionId).toArray();
+  const evaluations = await db.stepEvaluations
+    .where("session_id")
+    .equals(sessionId)
+    .toArray();
   evaluations.sort((a, b) => a.evaluated_at.localeCompare(b.evaluated_at));
 
   return {
@@ -412,13 +456,18 @@ function flattenTopicTree(topics: LearningTopicRow[]): CurriculumTopic[] {
   const byId = new Map(topics.map((t) => [t.id, t]));
   const childrenOf = new Map<string | null, LearningTopicRow[]>();
   for (const t of topics) {
-    const parentKey: string | null = t.parent_id && byId.has(t.parent_id) ? t.parent_id : null;
+    const parentKey: string | null =
+      t.parent_id && byId.has(t.parent_id) ? t.parent_id : null;
     const list = childrenOf.get(parentKey) ?? [];
     list.push(t);
     childrenOf.set(parentKey, list);
   }
   for (const list of childrenOf.values()) {
-    list.sort((a, b) => a.order_index - b.order_index || a.created_at.localeCompare(b.created_at));
+    list.sort(
+      (a, b) =>
+        a.order_index - b.order_index ||
+        a.created_at.localeCompare(b.created_at),
+    );
   }
   const out: CurriculumTopic[] = [];
   const walk = (parentId: string | null, depth: number): void => {
@@ -447,9 +496,18 @@ export async function buildCurriculumOverview(
   if (!curriculum) {
     throw new Error(`Curriculum ${curriculumId} not found`);
   }
-  const topics = await db.learningTopics.where("curriculum_id").equals(curriculumId).toArray();
-  const lessons = await db.lessons.where("curriculum_id").equals(curriculumId).toArray();
-  lessons.sort((a, b) => a.order_index - b.order_index || a.created_at.localeCompare(b.created_at));
+  const topics = await db.learningTopics
+    .where("curriculum_id")
+    .equals(curriculumId)
+    .toArray();
+  const lessons = await db.lessons
+    .where("curriculum_id")
+    .equals(curriculumId)
+    .toArray();
+  lessons.sort(
+    (a, b) =>
+      a.order_index - b.order_index || a.created_at.localeCompare(b.created_at),
+  );
 
   return {
     ...envelope("curriculum_overview"),

@@ -13,63 +13,63 @@
  * flag through every page.
  */
 
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
-import {useI18n} from "../../hooks/ui/useI18n";
-import type {XPAwardResult} from "../../storage/types";
+import { useI18n } from "../../hooks/ui/useI18n";
+import type { XPAwardResult } from "../../storage/types";
 
 interface XPNotificationProps {
-    award: XPAwardResult | null;
-    durationMs?: number;
-    onDismiss?: () => void;
+  award: XPAwardResult | null;
+  durationMs?: number;
+  onDismiss?: () => void;
 }
 
 export default function XPNotification({
-    award,
-    durationMs = 2000,
-    onDismiss,
+  award,
+  durationMs = 2000,
+  onDismiss,
 }: XPNotificationProps) {
-    const {t} = useI18n();
-    const [visible, setVisible] = useState(false);
+  const { t } = useI18n();
+  const [visible, setVisible] = useState(false);
 
-    useEffect(() => {
-        if (!award) {
-            setVisible(false);
-            return;
-        }
-        setVisible(true);
-        const id = setTimeout(() => {
-            setVisible(false);
-            if (onDismiss) onDismiss();
-        }, durationMs);
-        return () => clearTimeout(id);
-    }, [award, durationMs, onDismiss]);
-
-    if (!award || !visible) {
-        return null;
+  useEffect(() => {
+    if (!award) {
+      setVisible(false);
+      return;
     }
-    return (
-        <div
-            className="xp-notification"
-            role="status"
-            aria-live="polite"
-            data-testid="xp-notification"
+    setVisible(true);
+    const id = setTimeout(() => {
+      setVisible(false);
+      if (onDismiss) onDismiss();
+    }, durationMs);
+    return () => clearTimeout(id);
+  }, [award, durationMs, onDismiss]);
+
+  if (!award || !visible) {
+    return null;
+  }
+  return (
+    <div
+      className="xp-notification"
+      role="status"
+      aria-live="polite"
+      data-testid="xp-notification"
+    >
+      <span
+        className="xp-notification__amount"
+        data-testid="xp-notification-amount"
+      >
+        +{award.xp_earned} {t("gamification.xp", "XP")}
+      </span>
+      {award.level_up && (
+        <span
+          className="xp-notification__level-up"
+          data-testid="xp-notification-level-up"
         >
-            <span
-                className="xp-notification__amount"
-                data-testid="xp-notification-amount"
-            >
-                +{award.xp_earned} {t("gamification.xp", "XP")}
-            </span>
-            {award.level_up && (
-                <span
-                    className="xp-notification__level-up"
-                    data-testid="xp-notification-level-up"
-                >
-                    {t("gamification.level_up", "Level up!")}{" "}
-                    {t("gamification.level", "Level")} {award.level}
-                </span>
-            )}
-        </div>
-    );
+          {t("gamification.level_up", "Level up!")}{" "}
+          {t("gamification.level", "Level")} {award.level}
+        </span>
+      )}
+    </div>
+  );
 }

@@ -112,7 +112,8 @@ function CurriculumButton({
   existingCurriculum,
   onCurriculum,
 }: ImportActionBarProps) {
-  const hasCurriculum = !!analysis && (analysis.suggested_curriculum?.length ?? 0) > 0;
+  const hasCurriculum =
+    !!analysis && (analysis.suggested_curriculum?.length ?? 0) > 0;
   if (!hasCurriculum) return null;
   return (
     <Button
@@ -126,7 +127,9 @@ function CurriculumButton({
       onClick={onCurriculum}
       disabled={creatingCurriculum}
       data-testid={
-        existingCurriculum ? "goto-curriculum-button" : "create-curriculum-button"
+        existingCurriculum
+          ? "goto-curriculum-button"
+          : "create-curriculum-button"
       }
     >
       {creatingCurriculum
@@ -186,7 +189,9 @@ function SessionButton({
           ? t(`feature.${sessionFeature.reason}`, "API key required.")
           : undefined
       }
-      data-testid={activeSession ? "continue-session-button" : "start-session-button"}
+      data-testid={
+        activeSession ? "continue-session-button" : "start-session-button"
+      }
     >
       {startingSession
         ? t("common.loading", "Loading…")

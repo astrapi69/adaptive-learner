@@ -79,7 +79,9 @@ export function buildManifestYaml(
         // versions that read only ``language``.
         language: meta.language,
         target_language: meta.target_language ?? meta.language,
-        ...(meta.source_language ? { source_language: meta.source_language } : {}),
+        ...(meta.source_language
+          ? { source_language: meta.source_language }
+          : {}),
         level: normalizeLevel(meta.level),
         version: "1.0.0",
         lesson_count: lessonCount,
@@ -108,6 +110,39 @@ export async function buildContentSetZip(
     lessonsDir?.file(`${lesson.id}.json`, lessonJson(lesson));
   }
   return zip.generateAsync({ type: "blob" });
+}
+
+/** Marks a ``.txt`` as a content set; the importer looks for it. */
+export const SET_TEXT_FORMAT = "adaptive-learner-set";
+
+/** A content set as one JSON document: the parts of the ZIP. */
+export interface SetTextFile {
+  format: typeof SET_TEXT_FORMAT;
+  /** For a person who opens the file; the importer ignores it. */
+  note: string;
+  /** The ``manifest.yaml`` text, the same as in the ZIP. */
+  manifest: string;
+  lessons: ContentLesson[];
+}
+
+/** The content set as text, for browsers that share ``.txt`` but not
+ *  ZIP files (#4276). Carries what {@link buildContentSetZip} carries. */
+export function buildContentSetText(
+  meta: ExportSetMeta,
+  lessons: ContentLesson[],
+): string {
+  const setFile: SetTextFile = {
+    format: SET_TEXT_FORMAT,
+    note: "Adaptive Learner lesson set. Open it in the app with Content > Import > Import a lesson.",
+    manifest: buildManifestYaml(meta, lessons.length),
+    lessons,
+  };
+  return JSON.stringify(setFile);
+}
+
+/** Text filename for a sent content set: ``{set-slug}-set.txt``. */
+export function contentSetTextFileName(title: string): string {
+  return contentSetFileName(title).replace(/\.zip$/, ".txt");
 }
 
 /** ZIP filename for a content-set export: ``{set-slug}-set.zip``. */

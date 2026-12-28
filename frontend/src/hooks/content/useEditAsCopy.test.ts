@@ -95,7 +95,11 @@ describe("requestEditAsCopy / handleConfirmEditAsCopy (#2654)", () => {
   });
 
   it("forks the set (origin imported, id suffixed -copy like the other fork paths) and hands off to onForked", async () => {
-    const forked = entry({ source: "user-generated", id: "psych-copy", domain: "imported" });
+    const forked = entry({
+      source: "user-generated",
+      id: "psych-copy",
+      domain: "imported",
+    });
     saveUserSetMock.mockResolvedValue(forked);
     const { hook, onForked, fetchSetLessons } = setup();
     const target = entry({ id: "psych" });
@@ -130,12 +134,19 @@ describe("requestEditAsCopy / handleConfirmEditAsCopy (#2654)", () => {
   });
 
   it("#2655 — carries the source set's attribution forward unchanged on fork", async () => {
-    const forked = entry({ source: "user-generated", id: "psych-copy", domain: "imported" });
+    const forked = entry({
+      source: "user-generated",
+      id: "psych-copy",
+      domain: "imported",
+    });
     saveUserSetMock.mockResolvedValue(forked);
     const { hook, fetchSetLessons } = setup();
     const target = entry({
       id: "psych",
-      attribution: { author: "Original Author", derived_from: [{ author: "Earlier Author" }] },
+      attribution: {
+        author: "Original Author",
+        derived_from: [{ author: "Earlier Author" }],
+      },
     });
     act(() => hook.result.current.requestEditAsCopy(target));
 
@@ -155,12 +166,16 @@ describe("requestEditAsCopy / handleConfirmEditAsCopy (#2654)", () => {
   });
 
   it("#2655 — synthesizes attribution from a lesson's contributed_by when the source set has none", async () => {
-    const forked = entry({ source: "user-generated", id: "psych-copy", domain: "imported" });
+    const forked = entry({
+      source: "user-generated",
+      id: "psych-copy",
+      domain: "imported",
+    });
     saveUserSetMock.mockResolvedValue(forked);
     const onForked = vi.fn();
-    const fetchSetLessons = vi.fn().mockResolvedValue([
-      { ...lesson("01"), contributed_by: "Jane Doe" },
-    ]);
+    const fetchSetLessons = vi
+      .fn()
+      .mockResolvedValue([{ ...lesson("01"), contributed_by: "Jane Doe" }]);
     const hook = renderHook(() => useEditAsCopy({ fetchSetLessons, onForked }));
     const target = entry({ id: "psych" });
     act(() => hook.result.current.requestEditAsCopy(target));
@@ -181,7 +196,11 @@ describe("requestEditAsCopy / handleConfirmEditAsCopy (#2654)", () => {
       sets: [entry({ source: "user-generated", id: "psych-copy" })],
     });
     saveUserSetMock.mockResolvedValue(
-      entry({ source: "user-generated", id: "psych-copy-2", domain: "imported" }),
+      entry({
+        source: "user-generated",
+        id: "psych-copy-2",
+        domain: "imported",
+      }),
     );
     const { hook } = setup();
     act(() => hook.result.current.requestEditAsCopy(entry({ id: "psych" })));

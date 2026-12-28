@@ -9,7 +9,10 @@
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { purgeLessonFromLessonCache, purgeSetFromLessonCache } from "./sw-lesson-cache";
+import {
+  purgeLessonFromLessonCache,
+  purgeSetFromLessonCache,
+} from "./sw-lesson-cache";
 
 function fakeCacheStorage(urls: string[]) {
   const requests = urls.map((url) => ({ url }) as Request);
@@ -90,7 +93,11 @@ describe("purgeLessonFromLessonCache (#2064)", () => {
   it("is a safe no-op when the Cache API is unavailable", async () => {
     vi.stubGlobal("caches", undefined);
     expect(
-      await purgeLessonFromLessonCache("user-generated", "book42", "01-intro.json"),
+      await purgeLessonFromLessonCache(
+        "user-generated",
+        "book42",
+        "01-intro.json",
+      ),
     ).toBe(0);
   });
 });

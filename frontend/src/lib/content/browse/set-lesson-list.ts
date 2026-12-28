@@ -18,15 +18,12 @@
  * list.currentFilename;  // "02.json" - where "continue" should land
  */
 
-import {isBonusLesson} from "./bonus-lessons";
-import type {LessonProgress} from "../../../storage/types";
+import { isBonusLesson } from "./bonus-lessons";
+import type { LessonProgress } from "../../../storage/types";
 
 /** How far the learner got with one lesson of the set. */
 export type SetLessonStatus =
-  | "not_started"
-  | "in_progress"
-  | "paused"
-  | "completed";
+  "not_started" | "in_progress" | "paused" | "completed";
 
 /** One row of the set's lesson list. */
 export interface SetLessonEntry {
@@ -88,7 +85,10 @@ export function buildSetLessonList(input: SetLessonListInput): SetLessonList {
     if (row.set_id !== input.setId) continue;
     const existing = rows.get(row.lesson_filename);
     // Keep the most advanced row per lesson: a completed run wins.
-    if (!existing || (existing.status !== "completed" && row.status === "completed")) {
+    if (
+      !existing ||
+      (existing.status !== "completed" && row.status === "completed")
+    ) {
       rows.set(row.lesson_filename, row);
     }
   }
@@ -105,7 +105,8 @@ export function buildSetLessonList(input: SetLessonListInput): SetLessonList {
       filename,
       title: input.titles?.get(filename) ?? filename,
       status,
-      scoreCorrect: status === "completed" ? (row?.score_correct ?? null) : null,
+      scoreCorrect:
+        status === "completed" ? (row?.score_correct ?? null) : null,
       scoreTotal: status === "completed" ? (row?.score_total ?? null) : null,
       isCurrent: filename === firstUnfinished,
       isBonus: isBonusLesson(filename),

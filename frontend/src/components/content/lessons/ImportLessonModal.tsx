@@ -10,7 +10,10 @@ import {
   type ImportedSet,
   type SkippedLesson,
 } from "../../../lib/content/lesson/fork/lesson-import";
-import { buildForkAttribution, stampVariationOf } from "../../../lib/content/lesson/fork/fork-provenance";
+import {
+  buildForkAttribution,
+  stampVariationOf,
+} from "../../../lib/content/lesson/fork/fork-provenance";
 import { prepareOverwriteCarryOver } from "../../../lib/content/lesson/import-remap";
 import { getStorage } from "../../../storage";
 import { USER_GENERATED_SOURCE } from "../../../storage/types";
@@ -30,7 +33,7 @@ interface ImportLessonModalProps {
 
 /**
  * Phase 59E / v1.42.0 — import a shared lesson from a ``.json``
- * (single lesson) or ``.zip`` (content set) file. Validates against
+ * (single lesson), ``.zip`` or ``.txt`` (content set) file. Validates against
  * the schema BEFORE import and shows a preview; on confirm it saves
  * the set under "My Lessons" with origin "imported". Closes the
  * sharing loop with 59D — no server, no account, fully offline.
@@ -218,12 +221,12 @@ export default function ImportLessonModal({
           <span className="text-[0.95rem] font-medium">
             {t(
               "content.import_lesson.choose_file",
-              "Choose a .json or .zip file",
+              "Choose a .json, .zip or .txt file",
             )}
           </span>
           <input
             type="file"
-            accept=".json,.zip"
+            accept=".json,.zip,.txt"
             data-testid="import-lesson-file"
             onChange={onFile}
             disabled={importing}
@@ -246,10 +249,7 @@ export default function ImportLessonModal({
             </FormHint>
           )}
           {skipped.length > 0 && (
-            <FormHint
-              variant="warning"
-              data-testid="import-lesson-skipped"
-            >
+            <FormHint variant="warning" data-testid="import-lesson-skipped">
               {t(
                 "content.import_lesson.skipped",
                 "{n} lesson(s) were skipped because they failed validation.",

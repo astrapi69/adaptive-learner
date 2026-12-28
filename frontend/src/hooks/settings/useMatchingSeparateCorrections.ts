@@ -8,36 +8,36 @@
  * Settings toggle takes effect without a reload.
  */
 
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
 import {
-    MATCHING_REVIEW_VIEWS_PREF_CHANGE_EVENT,
-    readMatchingSeparateCorrections,
+  MATCHING_REVIEW_VIEWS_PREF_CHANGE_EVENT,
+  readMatchingSeparateCorrections,
 } from "../../lib/lesson/prefs/matchingReviewViewsPref";
 
 export function useMatchingSeparateCorrections(): boolean {
-    const [separate, setSeparate] = useState<boolean>(() =>
-        readMatchingSeparateCorrections(),
-    );
+  const [separate, setSeparate] = useState<boolean>(() =>
+    readMatchingSeparateCorrections(),
+  );
 
-    useEffect(() => {
-        const refresh = () => setSeparate(readMatchingSeparateCorrections());
+  useEffect(() => {
+    const refresh = () => setSeparate(readMatchingSeparateCorrections());
 
-        window.addEventListener(MATCHING_REVIEW_VIEWS_PREF_CHANGE_EVENT, refresh);
-        window.addEventListener("storage", refresh);
+    window.addEventListener(MATCHING_REVIEW_VIEWS_PREF_CHANGE_EVENT, refresh);
+    window.addEventListener("storage", refresh);
 
-        // Pick up any change that happened between the initial
-        // useState and the effect mount.
-        refresh();
+    // Pick up any change that happened between the initial
+    // useState and the effect mount.
+    refresh();
 
-        return () => {
-            window.removeEventListener(
-                MATCHING_REVIEW_VIEWS_PREF_CHANGE_EVENT,
-                refresh,
-            );
-            window.removeEventListener("storage", refresh);
-        };
-    }, []);
+    return () => {
+      window.removeEventListener(
+        MATCHING_REVIEW_VIEWS_PREF_CHANGE_EVENT,
+        refresh,
+      );
+      window.removeEventListener("storage", refresh);
+    };
+  }, []);
 
-    return separate;
+  return separate;
 }

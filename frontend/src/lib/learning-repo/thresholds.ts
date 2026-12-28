@@ -16,8 +16,8 @@
  * renderer scales x2 to /10 for display.
  */
 
-import {latestRating} from "./render-context";
-import type {RenderContext} from "./render-context";
+import { latestRating } from "./render-context";
+import type { RenderContext } from "./render-context";
 
 /** Per-session bar — must hold for THIS session AND the
  *  immediately preceding session for the row to be pinned. */
@@ -29,19 +29,19 @@ export const TRANSFER_OUT_OF_TEN_MIN = 8;
  * per-session understanding + transfer bar.
  */
 export function meetsPerSessionBar(
-    sessionId: string,
-    ctx: RenderContext,
+  sessionId: string,
+  ctx: RenderContext,
 ): boolean {
-    const rating = latestRating(ctx, sessionId);
-    if (rating === null) {
-        return false;
-    }
-    const understandingTen = rating.understanding * 2;
-    const transferTen = rating.method_fit * 2;
-    return (
-        understandingTen >= UNDERSTANDING_OUT_OF_TEN_MIN &&
-        transferTen >= TRANSFER_OUT_OF_TEN_MIN
-    );
+  const rating = latestRating(ctx, sessionId);
+  if (rating === null) {
+    return false;
+  }
+  const understandingTen = rating.understanding * 2;
+  const transferTen = rating.method_fit * 2;
+  return (
+    understandingTen >= UNDERSTANDING_OUT_OF_TEN_MIN &&
+    transferTen >= TRANSFER_OUT_OF_TEN_MIN
+  );
 }
 
 /**
@@ -52,22 +52,22 @@ export function meetsPerSessionBar(
  * cycles" rule needs a predecessor.
  */
 export function exitThresholdIndices(ctx: RenderContext): Set<number> {
-    const sorted = [...ctx.sessions].sort((a, b) =>
-        a.started_at.localeCompare(b.started_at),
-    );
-    const pinned = new Set<number>();
-    for (let i = 0; i < sorted.length; i++) {
-        if (i === 0) continue;
-        const session = sorted[i];
-        const prev = sorted[i - 1];
-        if (
-            meetsPerSessionBar(session.id, ctx) &&
-            meetsPerSessionBar(prev.id, ctx)
-        ) {
-            pinned.add(i);
-        }
+  const sorted = [...ctx.sessions].sort((a, b) =>
+    a.started_at.localeCompare(b.started_at),
+  );
+  const pinned = new Set<number>();
+  for (let i = 0; i < sorted.length; i++) {
+    if (i === 0) continue;
+    const session = sorted[i];
+    const prev = sorted[i - 1];
+    if (
+      meetsPerSessionBar(session.id, ctx) &&
+      meetsPerSessionBar(prev.id, ctx)
+    ) {
+      pinned.add(i);
     }
-    return pinned;
+  }
+  return pinned;
 }
 
 /**
@@ -77,12 +77,10 @@ export function exitThresholdIndices(ctx: RenderContext): Set<number> {
  * doesn't currently surface it but the helper exists for
  * future parity work + the parity test.
  */
-export function latestExitThresholdCycle(
-    ctx: RenderContext,
-): number | null {
-    const indices = exitThresholdIndices(ctx);
-    if (indices.size === 0) {
-        return null;
-    }
-    return Math.max(...indices) + 1;
+export function latestExitThresholdCycle(ctx: RenderContext): number | null {
+  const indices = exitThresholdIndices(ctx);
+  if (indices.size === 0) {
+    return null;
+  }
+  return Math.max(...indices) + 1;
 }

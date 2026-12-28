@@ -1,0 +1,10 @@
+{
+  "interval_days_by_streak": [
+    1,
+    3,
+    7
+  ],
+  "hint_interval_factor": 0.5,
+  "exam_interval_factor": 2.0,
+  "mastery_threshold": 3
+}

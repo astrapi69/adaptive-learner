@@ -24,8 +24,8 @@
  * ```
  */
 
-import type {SetUpdatePlan} from "../../lib/content/update/plan-set-update";
-import {useI18n} from "../../hooks/ui/useI18n";
+import type { SetUpdatePlan } from "../../lib/content/update/plan-set-update";
+import { useI18n } from "../../hooks/ui/useI18n";
 
 /** How many pairs to show before collapsing into a count. Enough to judge the
  *  KIND of change (a transliteration sweep looks different from a rewrite)
@@ -33,77 +33,81 @@ import {useI18n} from "../../hooks/ui/useI18n";
 const PREVIEW_LIMIT = 3;
 
 export interface UpdateGuardPlanPanelProps {
-    plan: SetUpdatePlan;
-    carryOver: boolean;
-    onCarryOverChange: (next: boolean) => void;
+  plan: SetUpdatePlan;
+  carryOver: boolean;
+  onCarryOverChange: (next: boolean) => void;
 }
 
 export default function UpdateGuardPlanPanel({
-    plan,
-    carryOver,
-    onCarryOverChange,
+  plan,
+  carryOver,
+  onCarryOverChange,
 }: UpdateGuardPlanPanelProps) {
-    const {t} = useI18n();
-    const elementCertain = plan.element.certain;
-    const totalCertain = plan.exercise.certain.length + elementCertain.length;
-    const totalUncertain = plan.exercise.uncertain.length + plan.element.uncertain.length;
-    if (totalCertain === 0 && totalUncertain === 0) return null;
+  const { t } = useI18n();
+  const elementCertain = plan.element.certain;
+  const totalCertain = plan.exercise.certain.length + elementCertain.length;
+  const totalUncertain =
+    plan.exercise.uncertain.length + plan.element.uncertain.length;
+  if (totalCertain === 0 && totalUncertain === 0) return null;
 
-    const preview = elementCertain.slice(0, PREVIEW_LIMIT);
-    const hidden = elementCertain.length - preview.length;
+  const preview = elementCertain.slice(0, PREVIEW_LIMIT);
+  const hidden = elementCertain.length - preview.length;
 
-    return (
-        <div className="mt-3 flex flex-col gap-2 text-sm" data-testid="update-guard-plan">
-            {totalCertain > 0 ? (
-                <>
-                    <label className="flex items-start gap-2">
-                        <input
-                            type="checkbox"
-                            checked={carryOver}
-                            onChange={(event) => onCarryOverChange(event.target.checked)}
-                            data-testid="update-guard-carry-over"
-                        />
-                        <span>
-                            {t(
-                                "content.update_guard.carry_over_label",
-                                "Carry over what still matches",
-                            )}{" "}
-                            <span className="text-fg-muted">({totalCertain})</span>
-                        </span>
-                    </label>
-                    {elementCertain.length > 0 ? (
-                        <ul
-                            className="ml-6 flex flex-col gap-1 text-fg-muted"
-                            data-testid="update-guard-plan-preview"
-                        >
-                            {preview.map((remap) => (
-                                <li key={`${remap.exercise_id}-${remap.old}`}>
-                                    <span className="line-through">{remap.old}</span>
-                                    {" → "}
-                                    <span>{remap.new}</span>
-                                </li>
-                            ))}
-                            {hidden > 0 ? (
-                                <li>
-                                    {t(
-                                        "content.update_guard.preview_more",
-                                        "and {count} more",
-                                    ).replace("{count}", String(hidden))}
-                                </li>
-                            ) : null}
-                        </ul>
-                    ) : null}
-                </>
-            ) : null}
+  return (
+    <div
+      className="mt-3 flex flex-col gap-2 text-sm"
+      data-testid="update-guard-plan"
+    >
+      {totalCertain > 0 ? (
+        <>
+          <label className="flex items-start gap-2">
+            <input
+              type="checkbox"
+              checked={carryOver}
+              onChange={(event) => onCarryOverChange(event.target.checked)}
+              data-testid="update-guard-carry-over"
+            />
+            <span>
+              {t(
+                "content.update_guard.carry_over_label",
+                "Carry over what still matches",
+              )}{" "}
+              <span className="text-fg-muted">({totalCertain})</span>
+            </span>
+          </label>
+          {elementCertain.length > 0 ? (
+            <ul
+              className="ml-6 flex flex-col gap-1 text-fg-muted"
+              data-testid="update-guard-plan-preview"
+            >
+              {preview.map((remap) => (
+                <li key={`${remap.exercise_id}-${remap.old}`}>
+                  <span className="line-through">{remap.old}</span>
+                  {" → "}
+                  <span>{remap.new}</span>
+                </li>
+              ))}
+              {hidden > 0 ? (
+                <li>
+                  {t(
+                    "content.update_guard.preview_more",
+                    "and {count} more",
+                  ).replace("{count}", String(hidden))}
+                </li>
+              ) : null}
+            </ul>
+          ) : null}
+        </>
+      ) : null}
 
-            {totalUncertain > 0 ? (
-                <p className="text-fg-muted" data-testid="update-guard-unmappable">
-                    {t(
-                        "content.update_guard.unmappable",
-                        "{count} cannot be assigned with confidence and will be reset. Their order or number changed, so nothing is guessed.",
-                    ).replace("{count}", String(totalUncertain))}
-                </p>
-            ) : null}
-        </div>
-    );
+      {totalUncertain > 0 ? (
+        <p className="text-fg-muted" data-testid="update-guard-unmappable">
+          {t(
+            "content.update_guard.unmappable",
+            "{count} cannot be assigned with confidence and will be reset. Their order or number changed, so nothing is guessed.",
+          ).replace("{count}", String(totalUncertain))}
+        </p>
+      ) : null}
+    </div>
+  );
 }

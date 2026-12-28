@@ -24,6 +24,13 @@ almacena en caché localmente (en el sistema de archivos en modo
 backend, en IndexedDB en modo navegador puro), de modo que tras la
 primera descarga puedas aprender sin conexión.
 
+Si una fuente deja de ofrecer un conjunto que descargaste, el
+conjunto sigue en tu contenido con tu progreso y puedes seguir
+aprendiendo con él; la app te avisa una vez. Solo cuenta una fuente
+que respondió: mientras una fuente está sin conexión o no se puede
+alcanzar, no cambia nada. Una copia de seguridad guarda ese conjunto
+completo, porque ya no se puede volver a descargar.
+
 La biblioteca incluida abarca varios conjuntos de contenido en
 distintos idiomas y dominios. Cada versión añade más: consulta
 el
@@ -59,9 +66,10 @@ guía paso a paso por cada tarjeta y ejercicio:
      pista.
    - **Texto libre** - escribe la respuesta.
    - **Fichas de palabras** - compón una frase a partir de fichas.
-   - **Texto con huecos** - completa un hueco en la frase (se
-     genera específicamente a partir de tus errores, ver más
-     abajo).
+   - **Texto con huecos** - completa los huecos de una frase,
+     escribiendo, eligiendo una opción o con un
+     [banco de palabras](#word-bank) (también se genera
+     específicamente a partir de tus errores, ver más abajo).
    - **Opción múltiple** - elige una o (según la tarea) varias
      respuestas correctas.
 
@@ -84,6 +92,37 @@ una vez, así que al volver a abrirlo empieza de nuevo. Una ronda
 empezada en otro modo tampoco continúa como examen, ni una ronda de
 examen como práctica; en ese caso la lección empieza de nuevo. Puedes
 cambiar el modo hasta la primera respuesta de la ronda.
+
+### Texto con huecos con banco de palabras {#word-bank}
+
+Un **banco de palabras** es una selección de palabras ya escritas debajo
+de una frase con huecos. En lugar de escribir la respuesta, colocas la
+palabra adecuada en cada hueco. A menudo hay más palabras que huecos: las
+que sobran son incorrectas y se quedan en el banco.
+
+| Parte | Ejemplo |
+|---|---|
+| Frase | `Nosotros ___ el sábado ___ cine.` |
+| Banco de palabras | `va`, `al`, `vamos`, `a la` |
+| Correcto | Nosotros **vamos** el sábado **al** cine. |
+
+Así resuelves el ejercicio:
+
+1. Toca una palabra. Ocupa el siguiente hueco vacío y queda atenuada en
+   el banco de palabras.
+2. Si no encaja, toca el hueco lleno: la palabra vuelve al banco de
+   palabras.
+3. Cuando todos los huecos estén llenos, toca **Comprobar**. Los huecos
+   correctos se ponen en verde y los incorrectos, en rojo.
+
+Con el teclado, llegas a una palabra con **Tab** y la colocas con
+**Enter**.
+
+Con las **fichas de palabras** compones la frase entera. Con el banco de
+palabras la frase ya está escrita y solo faltan los huecos.
+
+Para crear tú mismo un ejercicio así, consulta
+[Crear un texto con huecos con banco de palabras](../content-creation/overview.md#word-bank-exercise).
 
 ### Atajo Enter
 

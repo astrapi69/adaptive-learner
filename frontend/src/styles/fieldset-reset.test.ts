@@ -44,7 +44,8 @@ function extractFieldsetTags(source: string, file: string): FieldsetTag[] {
     const lineStart = source.lastIndexOf("\n", start) + 1;
     const prefix = source.slice(lineStart, start);
     if (/\/\/|^\s*\*|`/.test(prefix)) continue;
-    if (source.lastIndexOf("/*", start) > source.lastIndexOf("*/", start)) continue;
+    if (source.lastIndexOf("/*", start) > source.lastIndexOf("*/", start))
+      continue;
     let depth = 0;
     let end = start;
     for (; end < source.length; end += 1) {
@@ -92,7 +93,10 @@ function allStyleCss(): string {
     }
   };
   walk(SRC);
-  return [readLegacyCssSum(), ...cssFiles.map((f) => readFileSync(f, "utf-8"))].join("\n");
+  return [
+    readLegacyCssSum(),
+    ...cssFiles.map((f) => readFileSync(f, "utf-8")),
+  ].join("\n");
 }
 
 function scan(): { files: number; tags: FieldsetTag[]; offenders: string[] } {
@@ -114,7 +118,9 @@ function scan(): { files: number; tags: FieldsetTag[]; offenders: string[] } {
  */
 function fieldsetTag(classValue: string | null): string {
   const attribute = "class" + "Name";
-  return classValue === null ? "<fieldset>" : `<fieldset ${attribute}="${classValue}">`;
+  return classValue === null
+    ? "<fieldset>"
+    : `<fieldset ${attribute}="${classValue}">`;
 }
 
 describe("fieldset reset (#3450)", () => {
@@ -136,11 +142,15 @@ describe("fieldset reset (#3450)", () => {
     ["a component class with border", "storage-mode-fieldset", true],
     ["a word that only contains border", "has-border-x", false],
   ])("classifies %s", (_name, classValue, declared) => {
-    expect(isDeclared(fieldsetTag(classValue), new Set(["storage-mode-fieldset"]))).toBe(declared);
+    expect(
+      isDeclared(fieldsetTag(classValue), new Set(["storage-mode-fieldset"])),
+    ).toBe(declared);
   });
 
   it("finds a component class through its CSS border rule", () => {
-    const classes = borderClasses(".a-box { display: flex; border: 0; }\n.b { color: red; }");
+    const classes = borderClasses(
+      ".a-box { display: flex; border: 0; }\n.b { color: red; }",
+    );
     expect([...classes]).toEqual(["a-box"]);
   });
 

@@ -58,15 +58,15 @@
  */
 
 import type {
-    ContentLessonCard,
-    ContentLessonExercise,
-    ElementError,
+  ContentLessonCard,
+  ContentLessonExercise,
+  ElementError,
 } from "../../../storage/types";
 
 export interface GenerateClozeArgs {
-    error: ElementError;
-    sourceExercise: ContentLessonExercise;
-    sourceCard: ContentLessonCard | null;
+  error: ElementError;
+  sourceExercise: ContentLessonExercise;
+  sourceCard: ContentLessonCard | null;
 }
 
 /**
@@ -80,83 +80,75 @@ export interface GenerateClozeArgs {
  * @returns The generated cloze exercise, or ``null`` (graceful fallback).
  */
 export function generateClozeFromError({
-    error,
-    sourceExercise,
-    sourceCard,
+  error,
+  sourceExercise,
+  sourceCard,
 }: GenerateClozeArgs): ContentLessonExercise | null {
-    const correct = error.correct_answer;
-    if (!correct) return null;
+  const correct = error.correct_answer;
+  if (!correct) return null;
 
-    // Path 1: card-based with token_roles match.
-    if (sourceCard) {
-        const fromTokenRole = _tryCardTokenRoles(
-            error,
-            sourceExercise,
-            sourceCard,
-        );
-        if (fromTokenRole) return fromTokenRole;
+  // Path 1: card-based with token_roles match.
+  if (sourceCard) {
+    const fromTokenRole = _tryCardTokenRoles(error, sourceExercise, sourceCard);
+    if (fromTokenRole) return fromTokenRole;
 
-        // Path 2: card-based literal match in `front`.
-        const fromCardFront = _tryCardFront(
-            error,
-            sourceExercise,
-            sourceCard,
-        );
-        if (fromCardFront) return fromCardFront;
-    }
+    // Path 2: card-based literal match in `front`.
+    const fromCardFront = _tryCardFront(error, sourceExercise, sourceCard);
+    if (fromCardFront) return fromCardFront;
+  }
 
-    // Path 3: free_text prompt fallback.
-    if (sourceExercise.type === "free_text") {
-        const fromPrompt = _tryFreeTextPrompt(error, sourceExercise);
-        if (fromPrompt) return fromPrompt;
-    }
+  // Path 3: free_text prompt fallback.
+  if (sourceExercise.type === "free_text") {
+    const fromPrompt = _tryFreeTextPrompt(error, sourceExercise);
+    if (fromPrompt) return fromPrompt;
+  }
 
-    return null;
+  return null;
 }
 
 function _tryCardTokenRoles(
-    error: ElementError,
-    sourceExercise: ContentLessonExercise,
-    sourceCard: ContentLessonCard,
+  error: ElementError,
+  sourceExercise: ContentLessonExercise,
+  sourceCard: ContentLessonCard,
 ): ContentLessonExercise | null {
-    const roles = sourceCard.token_roles ?? [];
-    if (roles.length === 0) return null;
-    const match = roles.find((tr) => tr.token === error.correct_answer);
-    if (!match) return null;
-    return _blankWithSingleMarker(
-        error,
-        sourceExercise,
-        sourceCard,
-        sourceCard.front,
-        match.token,
-    );
+  const roles = sourceCard.token_roles ?? [];
+  if (roles.length === 0) return null;
+  const match = roles.find((tr) => tr.token === error.correct_answer);
+  if (!match) return null;
+  return _blankWithSingleMarker(
+    error,
+    sourceExercise,
+    sourceCard,
+    sourceCard.front,
+    match.token,
+  );
 }
 
 function _tryCardFront(
-    error: ElementError,
-    sourceExercise: ContentLessonExercise,
-    sourceCard: ContentLessonCard,
+  error: ElementError,
+  sourceExercise: ContentLessonExercise,
+  sourceCard: ContentLessonCard,
 ): ContentLessonExercise | null {
-    return _blankWithSingleMarker(
-        error,
-        sourceExercise,
-        sourceCard,
-        sourceCard.front,
-        error.correct_answer,
-    );
+  return _blankWithSingleMarker(
+    error,
+    sourceExercise,
+    sourceCard,
+    sourceCard.front,
+    error.correct_answer,
+  );
 }
 
 function _tryFreeTextPrompt(
-    error: ElementError,
-    sourceExercise: ContentLessonExercise,
+  error: ElementError,
+  sourceExercise: ContentLessonExercise,
 ): ContentLessonExercise | null {
-    return _blankWithSingleMarker(
-        error,
-        sourceExercise,
-        null,
-        sourceExercise.prompt,
-        error.correct_answer,
-    );
+  return _blankWithSingleMarker(
+    error,
+    sourceExercise,
+    null,
+    sourceExercise.prompt,
+    error.correct_answer,
+  );
 }
 
 /** Replace the first occurrence of ``target`` in ``haystack`` with
@@ -165,37 +157,37 @@ function _tryFreeTextPrompt(
  *  (the cloze schema requires ``blanks.length === sentence
  *  .count("___")``). */
 function _blankWithSingleMarker(
-    error: ElementError,
-    sourceExercise: ContentLessonExercise,
-    sourceCard: ContentLessonCard | null,
-    haystack: string,
-    target: string,
+  error: ElementError,
+  sourceExercise: ContentLessonExercise,
+  sourceCard: ContentLessonCard | null,
+  haystack: string,
+  target: string,
 ): ContentLessonExercise | null {
-    if (!haystack || !target) return null;
-    const firstIdx = haystack.indexOf(target);
-    if (firstIdx === -1) return null;
-    // Reject if the target also appears AFTER the first occurrence —
-    // multi-instance haystacks confuse the i↔i blank mapping.
-    if (haystack.indexOf(target, firstIdx + target.length) !== -1) {
-        return null;
-    }
-    const sentence =
-        haystack.slice(0, firstIdx) +
-        "___" +
-        haystack.slice(firstIdx + target.length);
-    // Reject a context-free blank: when the target spans the ENTIRE haystack
-    // (a card whose ``front`` IS the answer, or a prompt that IS the answer),
-    // removing the marker leaves no real text and the cloze collapses to a bare
-    // "___". Rendered, that is an unsolvable input whose only scaffolding is the
-    // app's auto length/first-letter hints ("The answer has N letters", "It
-    // starts with X") — the "unlösbare" adaptive-lesson shape. Decline so the
-    // caller replays the original exercise instead (the documented graceful
-    // degradation, same as the no-match path). A single letter/digit of
-    // surrounding context is enough to keep a genuine cloze ("yo ___", "___ chat").
-    if (!/[\p{L}\p{N}]/u.test(sentence.replace("___", ""))) {
-        return null;
-    }
-    return _buildCloze(error, sourceExercise, sourceCard, sentence);
+  if (!haystack || !target) return null;
+  const firstIdx = haystack.indexOf(target);
+  if (firstIdx === -1) return null;
+  // Reject if the target also appears AFTER the first occurrence —
+  // multi-instance haystacks confuse the i↔i blank mapping.
+  if (haystack.indexOf(target, firstIdx + target.length) !== -1) {
+    return null;
+  }
+  const sentence =
+    haystack.slice(0, firstIdx) +
+    "___" +
+    haystack.slice(firstIdx + target.length);
+  // Reject a context-free blank: when the target spans the ENTIRE haystack
+  // (a card whose ``front`` IS the answer, or a prompt that IS the answer),
+  // removing the marker leaves no real text and the cloze collapses to a bare
+  // "___". Rendered, that is an unsolvable input whose only scaffolding is the
+  // app's auto length/first-letter hints ("The answer has N letters", "It
+  // starts with X") — the "unlösbare" adaptive-lesson shape. Decline so the
+  // caller replays the original exercise instead (the documented graceful
+  // degradation, same as the no-match path). A single letter/digit of
+  // surrounding context is enough to keep a genuine cloze ("yo ___", "___ chat").
+  if (!/[\p{L}\p{N}]/u.test(sentence.replace("___", ""))) {
+    return null;
+  }
+  return _buildCloze(error, sourceExercise, sourceCard, sentence);
 }
 
 /** ``ElementError.direction`` is typed as a plain ``string`` (loose, so
@@ -205,56 +197,56 @@ function _blankWithSingleMarker(
  *  (including ``undefined``) is left unset, which ``resolveConcreteDirection``
  *  already defaults to the same receptive fallback. */
 function _asConcreteDirection(
-    value: string | undefined,
+  value: string | undefined,
 ): "source_to_target" | "target_to_source" | undefined {
-    return value === "source_to_target" || value === "target_to_source"
-        ? value
-        : undefined;
+  return value === "source_to_target" || value === "target_to_source"
+    ? value
+    : undefined;
 }
 
 function _buildCloze(
-    error: ElementError,
-    sourceExercise: ContentLessonExercise,
-    sourceCard: ContentLessonCard | null,
-    sentence: string,
+  error: ElementError,
+  sourceExercise: ContentLessonExercise,
+  sourceCard: ContentLessonCard | null,
+  sentence: string,
 ): ContentLessonExercise {
-    const correct = error.correct_answer;
-    const distractors = _buildDistractors(error, sourceExercise);
-    return {
-        // The generated id is synthetic (readable, deterministic, unique
-        // per call site) but must never be what SRS attempts are keyed by -
-        // ``stable_id`` below carries the ORIGINAL exercise's identity so
-        // ``exerciseIdentityOf`` (lib/srs/exercise-identity) resolves a
-        // completed cloze back onto the SAME ElementError row the error
-        // came from, instead of orphaning a fresh row under this synthetic
-        // id (#2663: the correction round silently never resolved the
-        // original error - the summary's correction-adjusted score and the
-        // "still open" replay check both match on exercise identity).
-        id: `gen-cloze-${error.exercise_id}-${error.element_key}`,
-        stable_id: error.exercise_id,
-        type: "cloze",
-        prompt: sourceExercise.prompt,
-        card_ids: sourceCard ? [sourceCard.id] : [],
-        sentence,
-        // #2663 - the concrete direction the original error was recorded
-        // under. Without it, a productive (source_to_target) error's
-        // correction was attributed to the receptive direction's row (the
-        // deriver's default), leaving the productive row's original error
-        // untouched.
-        direction: _asConcreteDirection(error.direction),
-        blanks: [
-            {
-                accept: [correct],
-                // #2663 - same reasoning as ``stable_id`` above, one level
-                // down: the blank's own identity, so the derived attempt's
-                // ``element_key`` matches the original error's even when it
-                // isn't literally equal to the display text.
-                stable_id: error.element_key,
-            },
-        ],
-        cloze_mode: "type",
-        distractors,
-    };
+  const correct = error.correct_answer;
+  const distractors = _buildDistractors(error, sourceExercise);
+  return {
+    // The generated id is synthetic (readable, deterministic, unique
+    // per call site) but must never be what SRS attempts are keyed by -
+    // ``stable_id`` below carries the ORIGINAL exercise's identity so
+    // ``exerciseIdentityOf`` (lib/srs/exercise-identity) resolves a
+    // completed cloze back onto the SAME ElementError row the error
+    // came from, instead of orphaning a fresh row under this synthetic
+    // id (#2663: the correction round silently never resolved the
+    // original error - the summary's correction-adjusted score and the
+    // "still open" replay check both match on exercise identity).
+    id: `gen-cloze-${error.exercise_id}-${error.element_key}`,
+    stable_id: error.exercise_id,
+    type: "cloze",
+    prompt: sourceExercise.prompt,
+    card_ids: sourceCard ? [sourceCard.id] : [],
+    sentence,
+    // #2663 - the concrete direction the original error was recorded
+    // under. Without it, a productive (source_to_target) error's
+    // correction was attributed to the receptive direction's row (the
+    // deriver's default), leaving the productive row's original error
+    // untouched.
+    direction: _asConcreteDirection(error.direction),
+    blanks: [
+      {
+        accept: [correct],
+        // #2663 - same reasoning as ``stable_id`` above, one level
+        // down: the blank's own identity, so the derived attempt's
+        // ``element_key`` matches the original error's even when it
+        // isn't literally equal to the display text.
+        stable_id: error.element_key,
+      },
+    ],
+    cloze_mode: "type",
+    distractors,
+  };
 }
 
 /** Deterministic distractor pool:
@@ -263,21 +255,21 @@ function _buildCloze(
  *    the correct answer)
  *  - de-duplicated, order preserved. */
 function _buildDistractors(
-    error: ElementError,
-    sourceExercise: ContentLessonExercise,
+  error: ElementError,
+  sourceExercise: ContentLessonExercise,
 ): string[] {
-    const correct = error.correct_answer;
-    const seen = new Set<string>();
-    const out: string[] = [];
-    if (error.user_answer && error.user_answer !== correct) {
-        seen.add(error.user_answer);
-        out.push(error.user_answer);
-    }
-    for (const distractor of sourceExercise.distractors ?? []) {
-        if (distractor === correct) continue;
-        if (seen.has(distractor)) continue;
-        seen.add(distractor);
-        out.push(distractor);
-    }
-    return out;
+  const correct = error.correct_answer;
+  const seen = new Set<string>();
+  const out: string[] = [];
+  if (error.user_answer && error.user_answer !== correct) {
+    seen.add(error.user_answer);
+    out.push(error.user_answer);
+  }
+  for (const distractor of sourceExercise.distractors ?? []) {
+    if (distractor === correct) continue;
+    if (seen.has(distractor)) continue;
+    seen.add(distractor);
+    out.push(distractor);
+  }
+  return out;
 }

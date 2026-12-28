@@ -14,45 +14,42 @@
  * const {hearts, depleted, resetHearts} = useLessonHearts(active, 3);
  */
 
-import {useCallback, useEffect, useState} from "react";
+import { useCallback, useEffect, useState } from "react";
 
-import {subscribeCelebration} from "../../lib/praise/celebration-bus";
+import { subscribeCelebration } from "../../lib/praise/celebration-bus";
 
 export interface LessonHearts {
-    /** Remaining lives, 0..maxHearts. */
-    hearts: number;
-    /** The configured maximum this run started with. */
-    maxHearts: number;
-    /** True once the run is out of hearts. */
-    depleted: boolean;
-    /** Refill for a restart, to the CURRENT max. */
-    resetHearts: () => void;
+  /** Remaining lives, 0..maxHearts. */
+  hearts: number;
+  /** The configured maximum this run started with. */
+  maxHearts: number;
+  /** True once the run is out of hearts. */
+  depleted: boolean;
+  /** Refill for a restart, to the CURRENT max. */
+  resetHearts: () => void;
 }
 
 export function useLessonHearts(
-    enabled: boolean,
-    maxHearts: number,
+  enabled: boolean,
+  maxHearts: number,
 ): LessonHearts {
-    const [hearts, setHearts] = useState<number>(maxHearts);
+  const [hearts, setHearts] = useState<number>(maxHearts);
 
-    useEffect(() => {
-        if (!enabled) return;
-        return subscribeCelebration((event) => {
-            if (event.type === "answer_wrong") {
-                setHearts((prev) => Math.max(0, prev - 1));
-            }
-        });
-    }, [enabled]);
+  useEffect(() => {
+    if (!enabled) return;
+    return subscribeCelebration((event) => {
+      if (event.type === "answer_wrong") {
+        setHearts((prev) => Math.max(0, prev - 1));
+      }
+    });
+  }, [enabled]);
 
-    const resetHearts = useCallback(
-        () => setHearts(maxHearts),
-        [maxHearts],
-    );
+  const resetHearts = useCallback(() => setHearts(maxHearts), [maxHearts]);
 
-    return {
-        hearts,
-        maxHearts,
-        depleted: enabled && hearts === 0,
-        resetHearts,
-    };
+  return {
+    hearts,
+    maxHearts,
+    depleted: enabled && hearts === 0,
+    resetHearts,
+  };
 }

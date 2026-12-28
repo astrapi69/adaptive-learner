@@ -172,8 +172,8 @@ ruff check (auto-fix) και ruff format, έλεγχοι για κενά, YAML, 
 job του CI σε όλα τα αρχεία. Σε αυτό το job το hook `eslint`
 παραλείπεται (το job των frontend tests τρέχει το ESLint με
 εγκατεστημένες εξαρτήσεις). Το Prettier δεν είναι hook: το
-`bun run format:check` τρέχει στο job των frontend tests, χωρίς να
-μπλοκάρει μέχρι την εφάπαξ αναμορφοποίηση του #3270.
+`bun run format:check` τρέχει στο job των frontend tests και
+μπλοκάρει από την εφάπαξ αναμορφοποίηση του #3270.
 
 ## CI
 

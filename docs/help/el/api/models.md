@@ -250,6 +250,8 @@ class ImportedConversationSource(str, Enum):
 | ProjectTag | project_tags | v1.9.0 | M:N (LearningProject, Tag) |
 | UserXP | user_xp | v1.16.0 | XP + singleton επιπέδου ανά χρήστη |
 | XpPurchase | xp_purchases | v2.17.0 | Μία αγορά με XP (πλαίσιο άβαταρ, παραλλαγή μασκότ, παιχνίδι arcade)· η κατοχή προκύπτει από αυτήν |
+| DueReview | due_reviews | v2.20.0 | Μία απάντηση που δόθηκε όταν το στοιχείο της εκκρεμούσε· από αυτήν υπολογίζεται το ποσοστό διατήρησης |
+| ReviewRun | review_runs | v2.20.0 | Ο χρόνος μίας διέλευσης επανάληψης· χρόνος μάθησης είναι ο χρόνος μαθημάτων συν τον χρόνο επανάληψης |
 | Badge | badges | v1.16.0 | Κατάλογος badge (σπαρμένος από YAML) |
 | UserBadge | user_badges | v1.16.0 | Εγγραφή κερδισμένου badge (μόνο προσθήκη) |
 | UserStreak | user_streaks | v1.16.0 | Κατάσταση streak + παγώματα + λειτουργία Σαββατοκύριακου |

@@ -1,7 +1,8 @@
 {
-  "$schema-version": "1.20",
-  "_comment": "Shared quality minimums, canonical in learn-content-engine and applied by its validateLessonQuality (engine#185). A lesson's purpose lifts some of them: bridge the exercise and exercise-type minimums, quiz the exercise-type minimum. Consumers read these numbers from the pinned engine release instead of keeping a copy.",
+  "$schema-version": "1.25",
+  "_comment": "Shared quality rules, canonical in learn-content-engine and applied by its validateLessonQuality (engine#185) and, for maxEstimatedMinutes, by the W-LESSON-LENGTH lint of validateLesson (engine#285). The min* numbers are minimums; a lesson's purpose lifts some of them: bridge the exercise and exercise-type minimums, quiz the exercise-type minimum. maxEstimatedMinutes is a maximum for every purpose; a lesson above it carries a length_justification, or validateLesson warns W-LESSON-LENGTH. Consumers read these numbers from the pinned engine release instead of keeping a copy.",
   "rules": {
+    "maxEstimatedMinutes": 18,
     "minExerciseTypes": 2,
     "minExercisesPerLesson": 5,
     "minFreeTextAccepts": 2,

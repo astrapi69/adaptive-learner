@@ -33,7 +33,12 @@ afterEach(() => {
 
 describe("buildFileRequest — host selection (bug 1)", () => {
   it("uses raw.githubusercontent.com with NO custom headers when no token", () => {
-    const { url, init } = buildFileRequest("jane/content", "main", "manifest.yaml", "");
+    const { url, init } = buildFileRequest(
+      "jane/content",
+      "main",
+      "manifest.yaml",
+      "",
+    );
     expect(url).toBe(
       "https://raw.githubusercontent.com/jane/content/main/manifest.yaml",
     );
@@ -42,7 +47,12 @@ describe("buildFileRequest — host selection (bug 1)", () => {
   });
 
   it("trims leading slashes from the path", () => {
-    const { url } = buildFileRequest("jane/content", "main", "/sets/a/01.json", "");
+    const { url } = buildFileRequest(
+      "jane/content",
+      "main",
+      "/sets/a/01.json",
+      "",
+    );
     expect(url).toBe(
       "https://raw.githubusercontent.com/jane/content/main/sets/a/01.json",
     );
@@ -124,7 +134,9 @@ describe("fetchWithRetry — retry policy (bug 3)", () => {
 
   it("stops retrying as soon as a 5xx recovers to 200", async () => {
     let call = 0;
-    const fetchMock = vi.fn(async () => (++call < 2 ? res(500) : res(200, "ok")));
+    const fetchMock = vi.fn(async () =>
+      ++call < 2 ? res(500) : res(200, "ok"),
+    );
     vi.stubGlobal("fetch", fetchMock);
     const response = await fetchWithRetry("https://x/y", undefined, {
       baseDelayMs: 0,
@@ -176,8 +188,8 @@ describe("isFullCommitSha", () => {
 describe("fetchLatestCommitSha", () => {
   it("resolves the commit SHA from the api.github.com commits endpoint", async () => {
     const sha = "c".repeat(40);
-    const fetchSpy = vi.fn(
-      (_url: string, _init?: RequestInit) => Promise.resolve(jsonRes(200, { sha })),
+    const fetchSpy = vi.fn((_url: string, _init?: RequestInit) =>
+      Promise.resolve(jsonRes(200, { sha })),
     );
     vi.stubGlobal("fetch", fetchSpy);
     await expect(fetchLatestCommitSha("jane/x", "main")).resolves.toBe(sha);
@@ -189,9 +201,8 @@ describe("fetchLatestCommitSha", () => {
   });
 
   it("sends the Authorization header when a token is given", async () => {
-    const fetchSpy = vi.fn(
-      (_url: string, _init?: RequestInit) =>
-        Promise.resolve(jsonRes(200, { sha: "d".repeat(40) })),
+    const fetchSpy = vi.fn((_url: string, _init?: RequestInit) =>
+      Promise.resolve(jsonRes(200, { sha: "d".repeat(40) })),
     );
     vi.stubGlobal("fetch", fetchSpy);
     await fetchLatestCommitSha("jane/x", "main", "ghp_secret");
@@ -202,11 +213,22 @@ describe("fetchLatestCommitSha", () => {
   });
 
   it("returns null on a non-OK response, a bad SHA, or a network error", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => jsonRes(404, {})));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => jsonRes(404, {})),
+    );
     expect(await fetchLatestCommitSha("jane/x", "main")).toBeNull();
-    vi.stubGlobal("fetch", vi.fn(async () => jsonRes(200, { sha: "nope" })));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => jsonRes(200, { sha: "nope" })),
+    );
     expect(await fetchLatestCommitSha("jane/x", "main")).toBeNull();
-    vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("offline"); }));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw new Error("offline");
+      }),
+    );
     expect(await fetchLatestCommitSha("jane/x", "main")).toBeNull();
   });
 });

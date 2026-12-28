@@ -14,9 +14,24 @@ under **Settings → Data**.
 A backup is a **complete snapshot**: all data tables (learning
 projects, sessions, lesson progress, element-level errors,
 gamification with XP/streak/badges, missions, Anki cards, notes
-and more), **your downloaded content sets**, and a **localStorage
-snapshot** (your contributions, custom learning paths and local
-preferences).
+and more), **your own and your downloaded content sets**, and a
+**localStorage snapshot** (your contributions, custom learning paths
+and local preferences).
+
+### Downloaded sets: in full or as a reference
+
+Your own sets always go into the backup in full. A set you downloaded
+goes in as a **reference** (its source, its name and its version) when
+its source answers at the moment of the backup and still offers the
+set; restoring the backup downloads it again. Every other downloaded
+set goes in full: one its source no longer offers, and one whose
+source does not answer, for example because you are offline. The file
+stays small, and nothing goes missing that could not be downloaded
+again.
+
+To put every downloaded set into the backup in full, for example
+before you move to a device that has no internet connection, switch
+on **Include downloaded content** before you create the backup.
 
 **Also included:** connected content repositories, redeemed invites
 and whether the Learning Repository is switched on.
@@ -52,8 +67,10 @@ backed up before saving.
 ## Creating a backup
 
 1. Open **Settings → Data**.
-2. Press **Create backup**.
-3. In browser-only mode you can choose a save location directly
+2. Switch on **Include downloaded content** if the backup should
+   carry every downloaded set in full (off by default, see above).
+3. Press **Create backup**.
+4. In browser-only mode you can choose a save location directly
    via the File System Access API ("Save to disk"); if the browser
    does not support it, the app downloads the file instead.
 
@@ -74,6 +91,20 @@ If something goes wrong during the import, a **persistent error
 notice** (toast) appears that does not disappear on its own - so
 you never miss an error. In Developer Mode (Settings > Diagnostics & Support)
 the message contains the technical details for a GitHub issue.
+
+If the backup holds downloaded sets as references, the restore
+finishes first and then downloads them while the device is online. A
+set this device already has is not downloaded again. A notice names
+the sets that could not be downloaded; download them later, once you
+are online. A reference brings the set's current version, not the one
+that was backed up, and your progress carries over as after an update
+of the set.
+
+If the set's current version changes exercises you have progress in, it
+is not downloaded: download it in My content, where the app shows what
+would change and offers to carry over what still matches. A set whose
+source is not connected on this device is named with its source; connect
+the source under **Settings > Data > Content repositories**.
 
 If the same lesson is on this device and in the backup, the two
 are merged: a completed lesson stays completed, unless it was
@@ -99,7 +130,9 @@ A reset leaves alone: your AI keys, the other learner profiles on this
 device, and the lists every profile shares (subjects, badge catalog).
 
 The sets are shared by all profiles on a device, so a reset changes them
-for every profile.
+for every profile. A reset does not delete a downloaded set the
+backup refers to if the device has it already, so it need not be
+downloaded again.
 
 A reset happens completely or not at all. If the backup cannot be applied
 in full, nothing is changed, and the app tells you so.
@@ -117,7 +150,8 @@ profile this device is signed in as, and the device's own diagnostic log and
 diagnostics switch. A backup carries the diagnostic log so it can be read
 from the file, but restoring it leaves the log of the restoring device alone.
 The one-click full backup in **Settings → Data → Data export** contains the
-same content as the backup under **Create backup**.
+same content as the backup under **Create backup** with **Include
+downloaded content** switched off.
 
 ---
 
@@ -154,9 +188,11 @@ learning flow.
 Backup and restore work in **both** storage modes - server (API)
 and browser-only (Dexie/IndexedDB). The backup is an **`.alb`
 file** - a ZIP archive that bundles the data tables, the
-localStorage snapshot and the content sets. `.alb` files are
-accepted at every backup-import surface (Settings → Data and the
-Danger Zone). Older single-JSON backups still import cleanly.
+localStorage snapshot, the content sets it carries in full and the
+references to the others. `.alb` files are accepted at every
+backup-import surface (Settings → Data and the Danger Zone). Older
+single-JSON backups still import cleanly, and so do older backups
+that carry every downloaded set in full.
 
 A backup from a newer version of the app is restored with
 everything this version knows, and a note afterwards names what it

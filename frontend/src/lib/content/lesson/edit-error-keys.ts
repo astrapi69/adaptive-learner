@@ -18,12 +18,12 @@
  * ```
  */
 
-import {isExtensionType} from "../../exercises";
-import type {ExerciseEditCode, ExtensionEditCode} from "../../exercises";
+import { isExtensionType } from "../../exercises";
+import type { ExerciseEditCode, ExtensionEditCode } from "../../exercises";
 
 /** i18n key for a core-exercise edit failure (``create_lesson.exercises.edit.err_<code>``). */
 export function exerciseEditErrorKey(code: ExerciseEditCode): string {
-    return `create_lesson.exercises.edit.err_${code}`;
+  return `create_lesson.exercises.edit.err_${code}`;
 }
 
 /**
@@ -41,14 +41,14 @@ export function exerciseEditErrorKey(code: ExerciseEditCode): string {
  * t(exerciseTypeLabelKey("ext:al-dictation")); // create_lesson.extensions.type.dictation
  */
 export function exerciseTypeLabelKey(type: string): string {
-    if (isExtensionType(type)) {
-        const slug = type.replace("ext:al-", "");
-        return `create_lesson.extensions.type.${slug}`;
-    }
-    return `create_lesson.exercises.type.${type}`;
+  if (isExtensionType(type)) {
+    const slug = type.replace("ext:al-", "");
+    return `create_lesson.extensions.type.${slug}`;
+  }
+  return `create_lesson.exercises.type.${type}`;
 }
 
 /** i18n key for an extension-exercise edit failure (``create_lesson.extensions.edit.err_<code>``). */
 export function extensionEditErrorKey(code: ExtensionEditCode): string {
-    return `create_lesson.extensions.edit.err_${code}`;
+  return `create_lesson.extensions.edit.err_${code}`;
 }

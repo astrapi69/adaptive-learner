@@ -72,6 +72,16 @@ on:
         description: "Version to tag when NOT a dry run (X.Y.Z, no leading v)"
         required: false
         type: string
+      # #4165: what is verified and what verifies are two choices. A sharp
+      # run always builds and verifies the tag v<version>; this input names
+      # the commit whose scripts (page walker, size gate) run the verify
+      # stations. Empty: the image's own source. A walker fix after the
+      # tag lands on develop by PR, then the publish is dispatched again
+      # with verify_ref=<that develop commit>, named in the release evidence.
+      verify_ref:
+        description: "Full commit SHA whose verify scripts run (default: the image's source)"
+        required: false
+        type: string
 
 permissions:
   # contents: write (NOT read) is real: the sharp run ATTACHES the pushed
@@ -108,8 +118,72 @@ jobs:
       digest: ${{ steps.push.outputs.digest || steps.state.outputs.digest }}
       reused: ${{ steps.state.outputs.exists }}
       pushed: ${{ steps.resolve.outputs.pushed }}
+      # #4165: the commit the image is built from, and the commit whose
+      # scripts verify it. Equal unless verify_ref names another commit.
+      source_sha: ${{ steps.resolve.outputs.source_sha }}
+      verify_sha: ${{ steps.resolve.outputs.verify_sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Resolve version and push mode
+        id: resolve
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          VERIFY_REF: ${{ inputs.verify_ref }}
+        run: |
+          set -euo pipefail
+          read_version() {
+            python3 -c "import sys,tomllib; print(tomllib.loads(sys.stdin.read())['tool']['poetry']['version'])"
+          }
+          if [ "${{ github.event_name }}" = "release" ]; then
+            version="${GITHUB_REF_NAME#v}"
+            pushed=true
+          else
+            version="${INPUT_VERSION:-}"
+            # Same guard as the green gate below: the schedule has no
+            # inputs, and `null == false` is true in expressions (#3159).
+            pushed=${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == false }}
+            if [ -z "$version" ]; then
+              version="$(read_version < backend/pyproject.toml)"
+            fi
+          fi
+          # #4165: a sharp run publishes the TAG, wherever it was dispatched
+          # from, so the version check and the build read the tag's tree.
+          # A dry run builds the dispatched commit, which is checked out.
+          if [ "$pushed" = "true" ]; then
+            tag="v${version}"
+            git fetch --no-tags --depth=1 origin "refs/tags/${tag}:refs/tags/${tag}"
+            source_sha="$(git rev-parse "${tag}^{commit}")"
+            canonical="$(git show "${tag}:backend/pyproject.toml" | read_version)"
+          else
+            source_sha="$GITHUB_SHA"
+            canonical="$(read_version < backend/pyproject.toml)"
+          fi
+          # The canonical version lives in backend/pyproject.toml; everything
+          # else derives from it (make sync-versions). A tag that disagrees
+          # with it means the release was cut wrong - fail here, not later.
+          if [ "$version" != "$canonical" ]; then
+            echo "::error::tag version $version != backend/pyproject.toml $canonical"
+            exit 1
+          fi
+          # A branch name moves; the evidence names a commit. Fail closed on
+          # anything but a full SHA.
+          if [ -n "${VERIFY_REF:-}" ]; then
+            if ! [[ "$VERIFY_REF" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "::error::verify_ref must be a full 40-character commit SHA, got '$VERIFY_REF'"
+              exit 1
+            fi
+            verify_sha="$VERIFY_REF"
+          else
+            verify_sha="$source_sha"
+          fi
+          image="${REGISTRY}/${GITHUB_REPOSITORY,,}"
+          echo "version=$version"       >> "$GITHUB_OUTPUT"
+          echo "image=$image"           >> "$GITHUB_OUTPUT"
+          echo "pushed=$pushed"         >> "$GITHUB_OUTPUT"
+          echo "source_sha=$source_sha" >> "$GITHUB_OUTPUT"
+          echo "verify_sha=$verify_sha" >> "$GITHUB_OUTPUT"
+          echo "Publishing $image:$version (push=$pushed) from $source_sha, verified with $verify_sha"
 
       # #2145 / #2149: `release: created` fires whether or not this commit's checks
       # ran, let alone passed. Inferring "CI was green" from the existence of
@@ -127,43 +201,21 @@ jobs:
         # (#3159) `inputs.dry_run` is null, and the expression engine
         # coerces `null == false` to TRUE, so the event name must be part
         # of the test or the schedule would publish.
+        # #4165: it checks the commit the image comes from (the tag's), and
+        # the commit of the verify scripts as well when that is another one.
         if: github.event_name == 'workflow_dispatch' && inputs.dry_run == false
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python3 scripts/verify_release_commit_green.py \
-            --sha "${{ github.sha }}" --exclude-release-jobs
-
-
-      - name: Resolve version and push mode
-        id: resolve
+          SOURCE_SHA: ${{ steps.resolve.outputs.source_sha }}
+          VERIFY_SHA: ${{ steps.resolve.outputs.verify_sha }}
         run: |
           set -euo pipefail
-          if [ "${{ github.event_name }}" = "release" ]; then
-            version="${GITHUB_REF_NAME#v}"
-            pushed=true
-          else
-            version="${{ inputs.version }}"
-            # Same guard as the green gate above: the schedule has no
-            # inputs, and `null == false` is true in expressions (#3159).
-            pushed=${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == false }}
-            if [ -z "$version" ]; then
-              version="$(python3 -c "import tomllib,pathlib; print(tomllib.loads(pathlib.Path('backend/pyproject.toml').read_text())['tool']['poetry']['version'])")"
-            fi
+          python3 scripts/verify_release_commit_green.py \
+            --sha "$SOURCE_SHA" --exclude-release-jobs
+          if [ "$VERIFY_SHA" != "$SOURCE_SHA" ]; then
+            python3 scripts/verify_release_commit_green.py \
+              --sha "$VERIFY_SHA" --exclude-release-jobs
           fi
-          # The canonical version lives in backend/pyproject.toml; everything
-          # else derives from it (make sync-versions). A tag that disagrees
-          # with it means the release was cut wrong - fail here, not later.
-          canonical="$(python3 -c "import tomllib,pathlib; print(tomllib.loads(pathlib.Path('backend/pyproject.toml').read_text())['tool']['poetry']['version'])")"
-          if [ "$version" != "$canonical" ]; then
-            echo "::error::tag version $version != backend/pyproject.toml $canonical"
-            exit 1
-          fi
-          image="${REGISTRY}/${GITHUB_REPOSITORY,,}"
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "image=$image"     >> "$GITHUB_OUTPUT"
-          echo "pushed=$pushed"   >> "$GITHUB_OUTPUT"
-          echo "Publishing $image:$version (push=$pushed)"
 
       - name: Is this tag already published? (idempotent re-run, #2187)
         # A sharp re-run must not re-build: a rebuild is not bit-identical
@@ -250,6 +302,15 @@ jobs:
           else
             echo "::warning::release v${version} predates the digest cutoff ${since} - no recorded digest expected, skipping the match (#2187)"
           fi
+
+      - name: Check out the tag the image is built from (#4165)
+        # A sharp run that has to build builds the TAG, not the commit the
+        # run was dispatched on. A dry run builds the dispatched commit,
+        # which the first checkout already holds.
+        if: steps.resolve.outputs.pushed == 'true' && steps.state.outputs.exists != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.resolve.outputs.source_sha }}
 
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
         if: steps.state.outputs.exists != 'true'
@@ -344,7 +405,19 @@ jobs:
           - arch: arm64
             runner: ubuntu-24.04-arm
     steps:
+      # #4165: this checkout holds the SCRIPTS that verify (page walker,
+      # size gate), from verify_sha. The image under test is the tag's on
+      # a sharp run, or built below from the image's source on a dry run.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.build-and-push.outputs.verify_sha }}
+
+      - name: Check out the image's source for the dry-run build (#4165)
+        if: needs.build-and-push.outputs.pushed != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.build-and-push.outputs.source_sha }}
+          path: image-source
 
       - name: Build this architecture locally (dry run only, #3159)
         # A dry run pushes nothing, so there is nothing to pull. Build under
@@ -359,7 +432,7 @@ jobs:
         run: |
           set -euo pipefail
           image="${{ needs.build-and-push.outputs.image }}:${{ needs.build-and-push.outputs.version }}"
-          docker buildx build --load -f backend/Dockerfile -t "$image" .
+          docker buildx build --load -f image-source/backend/Dockerfile -t "$image" image-source
           got="$(docker image inspect "$image" --format '{{.Architecture}}')"
           if [ "$got" != "${{ matrix.arch }}" ]; then
             echo "::error::built $got on a ${{ matrix.arch }} runner"
@@ -472,6 +545,8 @@ jobs:
             echo "| image | \`${{ needs.build-and-push.outputs.image }}\` |"
             echo "| tag | \`${{ needs.build-and-push.outputs.version }}\` |"
             echo "| digest | \`${{ needs.build-and-push.outputs.digest }}\` |"
+            echo "| image source | \`${{ needs.build-and-push.outputs.source_sha }}\` |"
+            echo "| verify scripts | \`${{ needs.build-and-push.outputs.verify_sha }}\` |"
             echo "| platforms | linux/amd64, linux/arm64 |"
             echo "| mode | ${{ needs.build-and-push.outputs.pushed != 'true' && 'dry run: built natively per architecture, nothing pushed (#3159)' || needs.build-and-push.outputs.reused == 'true' && 're-verified an already-published tag (build skipped, #2187)' || 'freshly built and pushed' }} |"
             echo ""

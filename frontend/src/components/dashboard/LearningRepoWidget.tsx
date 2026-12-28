@@ -9,37 +9,39 @@
  * point + a short reminder of what the feature is.
  */
 
-import {GitBranch} from "lucide-react";
-import {Link} from "react-router";
-import {DashboardCard} from "@/shared/layout";
+import { GitBranch } from "lucide-react";
+import { Link } from "react-router";
+import { DashboardCard } from "@/shared/layout";
 
-import {useI18n} from "../../hooks/ui/useI18n";
+import { useI18n } from "../../hooks/ui/useI18n";
 
 interface LearningRepoWidgetProps {
-    projectId: string;
+  projectId: string;
 }
 
-export default function LearningRepoWidget({projectId}: LearningRepoWidgetProps) {
-    const {t} = useI18n();
-    return (
-        <DashboardCard as="div" data-testid="learning-repo-widget">
-            <h3>
-                <GitBranch size={18} />
-                {t("repo.widget.title", "Learning Repository")}
-            </h3>
-            <p>
-                {t(
-                    "repo.widget.subtitle",
-                    "Versioned snapshot of this project's progress, notes, and roadmap.",
-                )}
-            </p>
-            <Link
-                to={`/projects/${encodeURIComponent(projectId)}/learning-repo`}
-                className="text-sm text-accent hover:underline"
-                data-testid="learning-repo-widget-link"
-            >
-                {t("repo.widget.open", "Open repository")}
-            </Link>
-        </DashboardCard>
-    );
+export default function LearningRepoWidget({
+  projectId,
+}: LearningRepoWidgetProps) {
+  const { t } = useI18n();
+  return (
+    <DashboardCard as="div" data-testid="learning-repo-widget">
+      <h3>
+        <GitBranch size={18} />
+        {t("repo.widget.title", "Learning Repository")}
+      </h3>
+      <p>
+        {t(
+          "repo.widget.subtitle",
+          "Versioned snapshot of this project's progress, notes, and roadmap.",
+        )}
+      </p>
+      <Link
+        to={`/projects/${encodeURIComponent(projectId)}/learning-repo`}
+        className="text-sm text-accent hover:underline"
+        data-testid="learning-repo-widget-link"
+      >
+        {t("repo.widget.open", "Open repository")}
+      </Link>
+    </DashboardCard>
+  );
 }

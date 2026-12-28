@@ -35,8 +35,7 @@ vi.mock("../../exercises", async (importOriginal) => {
 });
 
 vi.mock("./NextStepSuggestions", async (importOriginal) => {
-  const actual =
-    await importOriginal<typeof import("./NextStepSuggestions")>();
+  const actual = await importOriginal<typeof import("./NextStepSuggestions")>();
   return {
     ...actual,
     default: () => <div data-testid="next-steps-stub" />,

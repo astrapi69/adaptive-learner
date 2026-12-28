@@ -17,7 +17,10 @@ from pathlib import Path
 
 import pytest
 
+from tests.workflow_steps import ci_step_running
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
+CI_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "ci.yml"
 SCRIPT = REPO_ROOT / "scripts" / "resolve_pr_range.py"
 DEPTH = "3"
 
@@ -156,12 +159,13 @@ def test_a_range_still_cut_after_the_full_fetch_fails_closed(
 def test_the_ci_step_resolves_its_pull_request_range_with_the_resolver() -> None:
     """The step's own depth-200 fetch was the cut; it must not come back
     beside the resolver, and a resolver failure must stop the step."""
-    ci = (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-    step = ci[ci.index("- name: Check the rule change log is current") :]
-    step = step[: step.index("      - name:", 10)]
+    step = ci_step_running(CI_WORKFLOW, "append_rule_change_log.py")
+    run = str(step["run"])
     pr_branch = "\n".join(
-        line for line in step[: step.index("else")].splitlines() if not line.strip().startswith("#")
+        line
+        for line in run[: run.index("else")].splitlines()
+        if not line.strip().startswith("#")
     )
     assert 'RANGE="$(python3 scripts/resolve_pr_range.py' in pr_branch
     assert "--depth" not in pr_branch
-    assert "set -euo pipefail" in step
+    assert "set -euo pipefail" in run

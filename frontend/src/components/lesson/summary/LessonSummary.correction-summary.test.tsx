@@ -72,9 +72,15 @@ vi.mock("../../exercises", async (importOriginal) => ({
   }) => (
     <div
       data-testid="lesson-correction-block"
-      data-first-pass-mistakes={String(replayState?.firstPass?.mistakes.length ?? "none")}
+      data-first-pass-mistakes={String(
+        replayState?.firstPass?.mistakes.length ?? "none",
+      )}
     >
-      <button type="button" data-testid="stub-finish-correction" onClick={() => onComplete(1)} />
+      <button
+        type="button"
+        data-testid="stub-finish-correction"
+        onClick={() => onComplete(1)}
+      />
     </div>
   ),
 }));
@@ -188,32 +194,50 @@ function openCorrection() {
 
 describe("lesson summary: correction summary (#3575)", () => {
   it("shows no correction summary before anything is corrected", () => {
-    sessionErrorsMock.mockReturnValue([row("ex-s1", false), row("ex-s2", false)]);
+    sessionErrorsMock.mockReturnValue([
+      row("ex-s1", false),
+      row("ex-s2", false),
+    ]);
     renderSummary();
     openCorrection();
     expect(screen.queryByTestId("correction-summary")).toBeNull();
   });
 
   it("shows the correction summary under the round once it is finished", () => {
-    sessionErrorsMock.mockReturnValue([row("ex-s1", true), row("ex-s2", false)]);
+    sessionErrorsMock.mockReturnValue([
+      row("ex-s1", true),
+      row("ex-s2", false),
+    ]);
     renderSummary();
     openCorrection();
     fireEvent.click(screen.getByTestId("stub-finish-correction"));
     const panel = screen.getByTestId("correction-summary");
     expect(panel).toHaveTextContent("1 of 2 corrected");
-    expect(screen.getByTestId("correction-summary-entry-s1")).toHaveAttribute("data-corrected", "true");
-    expect(screen.getByTestId("correction-summary-entry-s2")).toHaveAttribute("data-corrected", "false");
+    expect(screen.getByTestId("correction-summary-entry-s1")).toHaveAttribute(
+      "data-corrected",
+      "true",
+    );
+    expect(screen.getByTestId("correction-summary-entry-s2")).toHaveAttribute(
+      "data-corrected",
+      "false",
+    );
   });
 
   it("shows the record whenever the correction section is open and something is corrected", () => {
-    sessionErrorsMock.mockReturnValue([row("ex-s1", true), row("ex-s2", false)]);
+    sessionErrorsMock.mockReturnValue([
+      row("ex-s1", true),
+      row("ex-s2", false),
+    ]);
     renderSummary();
     openCorrection();
     expect(screen.getByTestId("correction-summary")).toBeInTheDocument();
   });
 
   it("hands the run's first pass to Retry errors", () => {
-    sessionErrorsMock.mockReturnValue([row("ex-s1", false), row("ex-s2", false)]);
+    sessionErrorsMock.mockReturnValue([
+      row("ex-s1", false),
+      row("ex-s2", false),
+    ]);
     renderSummary();
     openCorrection();
     expect(screen.getByTestId("lesson-correction-block")).toHaveAttribute(
@@ -223,29 +247,40 @@ describe("lesson summary: correction summary (#3575)", () => {
   });
 
   it("marks each mistake corrected or open in the detailed view", () => {
-    sessionErrorsMock.mockReturnValue([row("ex-s1", true), row("ex-s2", false)]);
+    sessionErrorsMock.mockReturnValue([
+      row("ex-s1", true),
+      row("ex-s2", false),
+    ]);
     renderSummary();
     fireEvent.click(screen.getByTestId("lesson-summary-detailed-toggle"));
-    expect(screen.getByTestId("lesson-summary-breakdown-correction-s1")).toHaveAttribute(
-      "data-corrected",
-      "true",
-    );
-    expect(screen.getByTestId("lesson-summary-breakdown-correction-s2")).toHaveAttribute(
-      "data-corrected",
-      "false",
-    );
-    expect(screen.queryByTestId("lesson-summary-breakdown-correction-s3")).toBeNull();
-    expect(screen.getByTestId("lesson-summary-explain-corrected-s1")).toBeInTheDocument();
-    expect(screen.getByTestId("lesson-summary-explain-status-ex-s2")).toHaveAttribute(
-      "data-corrected",
-      "false",
-    );
+    expect(
+      screen.getByTestId("lesson-summary-breakdown-correction-s1"),
+    ).toHaveAttribute("data-corrected", "true");
+    expect(
+      screen.getByTestId("lesson-summary-breakdown-correction-s2"),
+    ).toHaveAttribute("data-corrected", "false");
+    expect(
+      screen.queryByTestId("lesson-summary-breakdown-correction-s3"),
+    ).toBeNull();
+    expect(
+      screen.getByTestId("lesson-summary-explain-corrected-s1"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTestId("lesson-summary-explain-status-ex-s2"),
+    ).toHaveAttribute("data-corrected", "false");
   });
 
   it("marks nothing in the compact view", () => {
-    sessionErrorsMock.mockReturnValue([row("ex-s1", true), row("ex-s2", false)]);
+    sessionErrorsMock.mockReturnValue([
+      row("ex-s1", true),
+      row("ex-s2", false),
+    ]);
     renderSummary();
-    expect(screen.queryByTestId("lesson-summary-breakdown-correction-s1")).toBeNull();
-    expect(screen.queryByTestId("lesson-summary-explain-corrected-s1")).toBeNull();
+    expect(
+      screen.queryByTestId("lesson-summary-breakdown-correction-s1"),
+    ).toBeNull();
+    expect(
+      screen.queryByTestId("lesson-summary-explain-corrected-s1"),
+    ).toBeNull();
   });
 });

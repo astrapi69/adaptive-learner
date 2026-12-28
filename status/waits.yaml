@@ -2,7 +2,7 @@
 #
 # One entry per open issue in a repository of status/repos.yaml, keyed repo#N.
 # Read by scripts/status_board.py into BOARD.md and STATUS.md; `make status-check`
-# fails when an open issue has no entry, an entry belongs to a closed issue, or an
+# fails when an open issue has no entry or no P0..P5 label, an entry belongs to a closed issue, or an
 # issue moved after `checked` (check the classification again).
 #
 #   summary     the title as half a sentence
@@ -16,111 +16,163 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
-  adaptive-learner#4148:
-    summary: "a set its source no longer offers comes back after a restore: no retired-set state"
+  adaptive-learner#4352:
+    summary: "make dev prints 'Backend ready' whether or not its backend started"
     waits: nothing
-    detail: "Split off #3788 on 2026-12-17; the owner placed it after the v2.19.0 release."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4148
-    checked: 2026-12-17
-  adaptive-learner#4145:
-    summary: "backup format: carry only content that cannot be re-downloaded"
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4352
+    checked: 2026-12-28
+  adaptive-learner#4351:
+    summary: "the dashboard still offers a set after 'Restart set'"
     waits: nothing
-    detail: "Split off #3788 on 2026-12-17; the owner placed it after the v2.19.0 release; a backup-format change, so it goes to the owner before it is built."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4145
-    checked: 2026-12-17
-  adaptive-learner#4141:
-    summary: "lesson creator: a live preview of the edited exercise beside the editor"
+    detail: "Nothing blocks it; #4349 has the same cause."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4351
+    checked: 2026-12-28
+  adaptive-learner#4350:
+    summary: "comparing backups of two servers lists differences although the content is the same"
     waits: nothing
-    detail: "The owner asked for it on 2026-12-17; the recommendation is in the issue."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4141
-    checked: 2026-12-17
-  learn-content-engine#284:
-    summary: "quality check for development provenance in text learners see"
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4350
+    checked: 2026-12-28
+  adaptive-learner#4349:
+    summary: "the dashboard does not notice sets downloaded in the background"
     waits: nothing
-    detail: "Measured 2026-12-15 across 10 content repositories: no development provenance left after adaptive-learner-content#258; a rule for \"(Phase\" in learner-visible text with an exemption marker is being built (option A in the issue)."
-    evidence: https://github.com/astrapi69/learn-content-engine/issues/284
-    checked: 2026-12-15
-  learn-content-engine#285:
-    summary: "quality rule: a maximum lesson length of 18 minutes, lifted by a per-lesson justification"
+    detail: "Nothing blocks it; #4351 has the same cause."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4349
+    checked: 2026-12-28
+  adaptive-learner#4348:
+    summary: "the notice about corrected lessons names the set in English"
     waits: nothing
-    detail: "The rule, the field, the issue id and the tests are written in the issue; the 35 lessons above 18 minutes are listed for the re-pin round."
-    evidence: https://github.com/astrapi69/learn-content-engine/issues/285
-    checked: 2026-12-10
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4348
+    checked: 2026-12-28
+  adaptive-learner#4347:
+    summary: "an offline restore on the first visit reloads the page and loses its messages"
+    waits: nothing
+    detail: "Nothing blocks it; the cause of the reload has to be found first."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4347
+    checked: 2026-12-28
+  adaptive-learner#4346:
+    summary: "after a restore on the first screen the restored theme shows only later"
+    waits: nothing
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4346
+    checked: 2026-12-28
+  adaptive-learner#4345:
+    summary: "the theme button is announced in English in every language"
+    waits: nothing
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4345
+    checked: 2026-12-28
+  adaptive-learner#4344:
+    summary: "'Downloaded sets' in the list view also lists sets never downloaded"
+    waits: nothing
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4344
+    checked: 2026-12-28
+  adaptive-learner#4343:
+    summary: "small wording and colour slips in the lesson editor and player"
+    waits: nothing
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4343
+    checked: 2026-12-28
+  adaptive-learner#4342:
+    summary: "cards in My lessons have about 200 px of empty space on a phone"
+    waits: nothing
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4342
+    checked: 2026-12-28
+  adaptive-learner#4341:
+    summary: "the lesson wizard asks for more cards although there are enough"
+    waits: nothing
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4341
+    checked: 2026-12-28
+  adaptive-learner#4340:
+    summary: "My lessons calls every own lesson 'from analysis' and counts '1 lessons'"
+    waits: nothing
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4340
+    checked: 2026-12-28
+  adaptive-learner#4339:
+    summary: "a disabled button never shows its reason"
+    waits: nothing
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4339
+    checked: 2026-12-28
+  adaptive-learner#4338:
+    summary: "the topic field on the first form has no accessible name"
+    waits: nothing
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4338
+    checked: 2026-12-28
+  adaptive-learner#4332:
+    summary: "'Practise mistakes' is active although no mistake is open"
+    waits: external
+    detail: "The fix is ready in #4333 and is merged once v2.20.0 is published."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4332#issuecomment-8146553362
+    checked: 2026-12-28
+  adaptive-learner#4294:
+    summary: "CI: record which files each backend test really opens"
+    waits: nothing
+    detail: "It was held back until #4291 was done; that merged in #4299 on 2026-12-26."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4299
+    checked: 2026-12-26
+  adaptive-learner#4233:
+    summary: "the application layer between the UI and getStorage(), one use case at a time"
+    waits: nothing
+    detail: "The first use case (the restore) merged in #4237 on 2026-12-24; each further flow moves when a change touches it, as architecture.md 'Use cases and layer direction' says."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4237
+    checked: 2026-12-24
+  adaptive-learner#4252:
+    summary: "content: verify the set ZIP round trip with images across two devices"
+    waits: external
+    detail: "Needs two real devices for the export on one and the import on the other; the open points (5 MiB cap, URL images, relative asset paths) are listed in the issue."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4252
+    checked: 2026-12-25
+  adaptive-learner#4253:
+    summary: "content: import Anki .apkg decks (basic and cloze notes, images)"
+    waits: decision
+    detail: "Deliberately deferred (P4); reading the current Anki export format needs a zstd decoder, a new dependency that is the owner's call."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4253
+    checked: 2026-12-25
   adaptive-learner#3927:
     summary: "pattern drill: a cloze with worked examples, answered by typing or word tiles"
-    waits: issue
-    detail: "The inline examples are in every lesson runner since #3926 closed (2026-12-17); still needs the engine's tiles mode (engine#283); the pilot condition stays in the issue."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3927
-    checked: 2026-12-17
-    blocked_by: [learn-content-engine#283]
-  learn-content-engine#283:
-    summary: "cloze_mode tiles: blanks filled from a word bank"
+    waits: external
+    detail: "The word bank (#4314) and the answer-form choice (#4319) are in; the pilot drill is a draft in the content repository (#269 there). It waits for the app release after 2.19.0: the server version of 2.19.0 rejects the whole lesson."
+    evidence: https://github.com/astrapi69/adaptive-learner-content/pull/269
+    checked: 2026-12-27
+  adaptive-learner#4313:
+    summary: "pinned tests, the rest: class strings, tuning values, ids that are gone"
     waits: nothing
-    detail: "Built in learn-content-engine#288 (open): cloze_mode tiles, schema 1.21, rules E-CLOZE-TILES-DISJOINT and W-CLOZE-TILES-NO-DISTRACTORS; the author picks the form through cloze_mode."
-    evidence: https://github.com/astrapi69/learn-content-engine/pull/288
-    checked: 2026-12-15
-  adaptive-learner#3876:
-    summary: "data-model help gets an area map as overview"
-    waits: nothing
-    detail: "The solution and acceptance are stated in the issue."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3876
-    checked: 2026-10-29
+    detail: "Follow-up of the audit #4304; the issue lists each finding with its fix. Fix a finding when its file is touched anyway."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4313
+    checked: 2026-12-26
   adaptive-learner#3875:
     summary: "ER diagrams need a zoom and pan viewer instead of horizontal scroll"
-    waits: nothing
-    detail: "The acceptance asks for a viewer that shows every diagram whole."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3875
-    checked: 2026-10-29
+    waits: decision
+    detail: "Built and green as draft PR #4213 (16 of 18 diagrams in a viewer, all whole in the 16 measurements); it waits for the owner's check on a device and his word on one deviation: the viewer moves Material's rendered diagram into its stage instead of rendering the source itself."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3875#issuecomment-7993310453
+    checked: 2026-12-23
   adaptive-learner#3853:
     summary: "maximum lesson length rule with a justified exception, in the engine"
-    waits: issue
-    detail: "The owner set the cap to 18 minutes; the rule and the justification field come with the engine release (engine#285), then the re-pin here with make sync-schema."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3853#issuecomment-7588061806
-    checked: 2026-12-10
-    blocked_by: [learn-content-engine#285]
+    waits: nothing
+    detail: "The 18-minute rule and its justification field are in the app since the re-pin to 0.43.0 (#4284); how the app shows the justification is left."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4284
+    checked: 2026-12-26
   adaptive-learner#3849:
     summary: "daily goal and today plan (umbrella)"
     waits: issue
-    detail: "Closes when its four sub-issues are done; #3850, #3851 and #3852 are merged (the daily plan closed with its missions part in #4096), #3853 waits for the engine release."
+    detail: "Closes when its four sub-issues are done; #3850, #3851 and #3852 are merged (the daily plan closed with its missions part in #4096), #3853 is open."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3849
-    checked: 2026-12-16
+    checked: 2026-12-26
     blocked_by: [adaptive-learner#3853]
-  adaptive-learner#3830:
-    summary: "privacy-promises gate checks phrasings, not statements"
-    waits: nothing
-    detail: "Decided 2026-11-26: regular P3 work, the allowlist check is built in queue order."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3830#issuecomment-7200996680
-    checked: 2026-11-27
   adaptive-learner#3783:
     summary: "the visual suite has no phone"
-    waits: nothing
-    detail: "Decided 2026-11-26: a touch project in the visual config for the critical surfaces."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3783#issuecomment-7200996393
-    checked: 2026-12-08
-  adaptive-learner#3780:
-    summary: "Bun lockfile guard reads a format table instead of asking Bun"
-    waits: nothing
-    detail: "The acceptance is stated in the issue."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3780
-    checked: 2026-10-29
-  adaptive-learner#3777:
-    summary: "two Radix lines in the frontend lock"
-    waits: external
-    detail: "radix-ui 1.8.4 (2026-12-07) pins exactly the app's Radix line; by the two-week rule the lock refresh is possible from 2026-12-21."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3777#issuecomment-7801876191
-    checked: 2026-12-17
-  adaptive-learner#3776:
-    summary: "no gate reports a package installed twice"
-    waits: nothing
-    detail: "The issue describes a shrink-only duplicate baseline."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3776
-    checked: 2026-10-29
-  adaptive-learner#3773:
-    summary: "listSetsDexie fetches manifests one after another"
-    waits: nothing
-    detail: "The fix (concurrent fetches) is written in the issue."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3773
-    checked: 2026-10-29
+    waits: decision
+    detail: "#4013 gave three surfaces their touch images; whether the assessment swipe hint and a Mac profile get images, and the rest moves to the device checklist, is the owner's call."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3783#issuecomment-7239142200
+    checked: 2026-12-23
 
   adaptive-learner#3733:
     summary: "image-size runners move to ubuntu-26.04 once it is GA"
@@ -140,19 +192,13 @@ issues:
     detail: "The direction (stable ids on export and share first) is stated in the issue."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3407
     checked: 2026-10-29
-  adaptive-learner#3270:
-    summary: "frontend Prettier reformat and blocking check"
-    waits: decision
-    detail: "The reformat is PR #4136; it re-fingerprints 11 CodeQL alerts, so its merge needs the owner's call on the CodeQL check, and with v2.19.0 being cut it lands after the release."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4136
-    checked: 2026-12-17
 
   adaptive-learner#3151:
     summary: "websockets 17, isort 9 and filelock 4 bumps"
     waits: external
-    detail: "websockets and isort wait for their upstream caps, filelock for its 4.x line to settle."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3151#issuecomment-6098113008
-    checked: 2026-10-29
+    detail: "filelock 4.6.1, datamodel-code-generator 0.112.0 and ast-serialize 0.13.1 are in; isort 9 waits for datamodel-code-generator to lift isort<9, and websockets 17 comes only with the google-genai 3.x major (live-call proof as #3148/#3149)."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3151#issuecomment-7843690254
+    checked: 2026-12-18
   adaptive-learner#3150:
     summary: "TypeScript 7"
     waits: external
@@ -172,118 +218,43 @@ issues:
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3148
     checked: 2026-10-29
 
-  learn-content-engine#281:
-    summary: "manifest schema_version description makes two false claims"
-    waits: nothing
-    detail: "Ships with the next engine release."
-    evidence: https://github.com/astrapi69/learn-content-engine/issues/281
-    checked: 2026-10-29
   learn-content-engine#232:
     summary: "sung and chanted lessons with audio provenance"
     waits: nothing
     detail: "Deferred by the owner on 2026-11-26 (P4); the five open questions are answered when the work starts."
     evidence: https://github.com/astrapi69/learn-content-engine/issues/232#issuecomment-7200997753
     checked: 2026-11-27
-  adaptive-learner-content-test#117:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
+  learn-content-engine#298:
+    summary: "dev dependency updates, the vitest major as its own pull request"
     waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-test/issues/117
-    checked: 2026-10-29
-  alc-ai#47:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
+    detail: "Filed on 2026-12-26 after the 0.43.0 release."
+    evidence: https://github.com/astrapi69/learn-content-engine/issues/298
+    checked: 2026-12-26
+
+  adaptive-learner-content-template#118:
+    summary: "schema lock for the content repositories (option A)"
+    waits: decision
+    detail: "The lock would let content use the tiles mode after the next app release, before the app shows its word bank (#3927); whether tiles stays held back until then is the owner's call."
+    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/118
+    checked: 2026-12-26
+
+  adaptive-learner-content#268:
+    summary: "lessons above 18 minutes: check the estimate, then shorten"
     waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-ai/issues/47
-    checked: 2026-10-29
-  alc-books#46:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
+    detail: "Check the estimate first, then shorten; split only once the learners' progress is settled; a justification only after an app release that knows the field."
+    evidence: https://github.com/astrapi69/adaptive-learner-content/issues/268
+    checked: 2026-12-26
+
+  alc-books#65:
+    summary: "lessons above 18 minutes: check the estimate, then shorten"
     waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-books/issues/46
-    checked: 2026-10-29
-  alc-die-waehrung-des-geistes#75:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
+    detail: "Check the estimate first, then shorten; split only once the learners' progress is settled; a justification only after an app release that knows the field."
+    evidence: https://github.com/astrapi69/alc-books/issues/65
+    checked: 2026-12-26
+
+  alc-programming#66:
+    summary: "lessons above 18 minutes: check the estimate, then shorten"
     waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-die-waehrung-des-geistes/issues/75
-    checked: 2026-10-29
-  alc-dog-training#54:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-dog-training/issues/54
-    checked: 2026-10-29
-  alc-programming#58:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-programming/issues/58
-    checked: 2026-10-29
-  alc-psychology#86:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-psychology/issues/86
-    checked: 2026-10-29
-  alc-technology#47:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-technology/issues/47
-    checked: 2026-10-29
-  alc-traffic-knowledge#47:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-traffic-knowledge/issues/47
-    checked: 2026-10-29
-  adaptive-learner-content-template#109:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/109
-    checked: 2026-10-29
-  adaptive-learner-content-template#91:
-    summary: "validate_content.py takes quality minimums and language rules from the engine"
-    waits: issue
-    detail: "Decided to ship only with or after the blocking-warnings switch in #83."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/91
-    checked: 2026-10-29
-    blocked_by: [adaptive-learner-content-template#83]
-  adaptive-learner-content-template#83:
-    summary: "a quality-state switch that makes selected warning ids blocking"
-    waits: nothing
-    detail: "The gap and the proposal are written in the issue."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/83
-    checked: 2026-10-29
-  adaptive-learner-content-template#64:
-    summary: "mirror the corrected prose lines into the nine content repositories"
-    waits: nothing
-    detail: "Replace lines, not files; best together with each repository's re-pin."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/64
-    checked: 2026-10-29
-  adaptive-learner-content#257:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/adaptive-learner-content/issues/257
-    checked: 2026-10-29
-  adaptive-learner-content#222:
-    summary: "author lint findings after the engine re-pin"
-    waits: nothing
-    detail: "Point 2 waited for learn-content-engine#254, which is closed, so the cloze conversion can be rebuilt without retirement."
-    evidence: https://github.com/astrapi69/adaptive-learner-content/issues/222#issuecomment-6098055490
-    checked: 2026-10-29
-  adaptive-learner#4034:
-    summary: "the release gate is the only run where two Playwright suites share a container"
-    waits: nothing
-    detail: "The flaky gate is fixed by #4032 (--bypass-lock); the open part is the ci-gates.md rule the issue proposes."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4034
-    checked: 2026-12-08
-  alc-books#50:
-    summary: "copies differ from their owners"
-    waits: nothing
-    detail: "Bring scripts/check_prose.py and tests/test_check_prose.py in line with .github/ownership.json; the ownership workflow closes the issue once they agree."
-    evidence: https://github.com/astrapi69/alc-books/issues/50
-    checked: 2026-12-08
+    detail: "Check the estimate first, then shorten; split only once the learners' progress is settled; a justification only after an app release that knows the field."
+    evidence: https://github.com/astrapi69/alc-programming/issues/66
+    checked: 2026-12-26

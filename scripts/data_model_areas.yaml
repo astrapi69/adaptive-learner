@@ -117,15 +117,15 @@ areas:
       tr: İlerleme
       ja: 進捗
     summary:
-      en: Progress commits and method switches of a project, lesson progress in content sets, element-level errors for spaced repetition, set runs and speech recordings.
-      de: Fortschritts-Commits und Methodenwechsel eines Projekts, Lektionsfortschritt in Content-Sets, Fehler auf Element-Ebene für die verteilte Wiederholung, Set-Durchgänge und Sprachaufnahmen.
-      es: Commits de progreso y cambios de método de un proyecto, progreso de lecciones en sets de contenido, errores por elemento para la repetición espaciada, pasadas por set y grabaciones de voz.
-      fr: Les commits de progression et les changements de méthode d'un projet, la progression des leçons dans les sets de contenu, les erreurs par élément pour la répétition espacée, les passages d'un set et les enregistrements vocaux.
-      el: Commits προόδου και αλλαγές μεθόδου ενός έργου, πρόοδος μαθημάτων σε σετ περιεχομένου, σφάλματα ανά στοιχείο για την επανάληψη σε διαστήματα, διελεύσεις σετ και ηχογραφήσεις ομιλίας.
-      pt: Commits de progresso e trocas de método de um projeto, progresso de lições em sets de conteúdo, erros por elemento para a repetição espaçada, passagens por set e gravações de voz.
-      tr: Bir projenin ilerleme kayıtları ve yöntem değişiklikleri, içerik setlerindeki ders ilerlemesi, aralıklı tekrar için öğe düzeyindeki hatalar, set turları ve ses kayıtları.
-      ja: プロジェクトの進捗コミットとメソッド切り替え、コンテンツセット内のレッスン進捗、間隔反復のための要素単位のエラー、セットの周回、音声録音。
-    tables: [progress_commits, method_switches, lesson_progress, element_errors, set_runs, speech_recordings]
+      en: Progress commits and method switches of a project, lesson progress in content sets, element-level errors for spaced repetition, set runs, speech recordings, and the due-review log with the review time behind the retention figure.
+      de: Fortschritts-Commits und Methodenwechsel eines Projekts, Lektionsfortschritt in Content-Sets, Fehler auf Element-Ebene für die verteilte Wiederholung, Set-Durchgänge, Sprachaufnahmen sowie das Protokoll fälliger Wiederholungen mit der Wiederholungszeit hinter der Behaltensquote.
+      es: Commits de progreso y cambios de método de un proyecto, progreso de lecciones en sets de contenido, errores por elemento para la repetición espaciada, pasadas por set, grabaciones de voz y el registro de repasos pendientes con el tiempo de repaso detrás de la cifra de retención.
+      fr: Les commits de progression et les changements de méthode d'un projet, la progression des leçons dans les sets de contenu, les erreurs par élément pour la répétition espacée, les passages d'un set, les enregistrements vocaux, ainsi que le journal des révisions dues avec le temps de révision derrière le taux de rétention.
+      el: Commits προόδου και αλλαγές μεθόδου ενός έργου, πρόοδος μαθημάτων σε σετ περιεχομένου, σφάλματα ανά στοιχείο για την επανάληψη σε διαστήματα, διελεύσεις σετ, ηχογραφήσεις ομιλίας και το αρχείο των οφειλόμενων επαναλήψεων με τον χρόνο επανάληψης πίσω από το ποσοστό διατήρησης.
+      pt: Commits de progresso e trocas de método de um projeto, progresso de lições em sets de conteúdo, erros por elemento para a repetição espaçada, passagens por set, gravações de voz e o registro de revisões pendentes com o tempo de revisão por trás da taxa de retenção.
+      tr: Bir projenin ilerleme kayıtları ve yöntem değişiklikleri, içerik setlerindeki ders ilerlemesi, aralıklı tekrar için öğe düzeyindeki hatalar, set turları, ses kayıtları ve hatırlama oranının dayandığı, tekrar süresiyle birlikte vadesi gelmiş tekrarların kaydı.
+      ja: プロジェクトの進捗コミットとメソッド切り替え、コンテンツセット内のレッスン進捗、間隔反復のための要素単位のエラー、セットの周回、音声録音、そして定着率の元になる復習時間付きの期限到来復習ログ。
+    tables: [progress_commits, method_switches, lesson_progress, element_errors, set_runs, speech_recordings, due_reviews, review_runs]
     stores:
       progressCommits: progress_commits
       methodSwitches: method_switches
@@ -133,6 +133,8 @@ areas:
       elementErrors: element_errors
       setRuns: set_runs
       speechRecordings: speech_recordings
+      dueReviews: due_reviews
+      reviewRuns: review_runs
 
   - key: content
     title:
@@ -250,6 +252,16 @@ server_fields:
   set_runs.run_id: {unrelated: "the run's own number within its user and set (1, 2, ...)"}
   speech_recordings.set_id: {external: "id of a content set from a content repository; the set lives in the content cache on disk, not in the database"}
   speech_recordings.exercise_id: {external: "id of an exercise inside a lesson of a content set"}
+  due_reviews.run_id:
+    table: set_runs
+    reason: with user_id and set_id names the run the answer belonged to; copied, not keyed, so the log outlives the run's learning data
+  due_reviews.set_id: {external: "id of a content set from a content repository; the set lives in the content cache on disk, not in the database"}
+  due_reviews.lesson_id: {external: "id of a lesson inside a content set, referenced by its string id"}
+  due_reviews.exercise_id: {external: "id of an exercise inside a lesson of a content set"}
+  due_reviews.review_run_id:
+    table: review_runs
+    reason: names the review run the answer was given in; null outside the review page; no foreign key because the log row is written while the run's time is still being sent
+  review_runs.set_id: {external: "id of a content set from a content repository; the set lives in the content cache on disk, not in the database"}
   user_missions.template_id: {external: "id of a mission template in the missions plugin's catalog (templates.yaml)"}
   xp_purchases.item_id: {external: "id of an avatar frame, mascot variant or arcade game from the frontend shop catalogs; item_kind says which"}
 
@@ -294,6 +306,18 @@ browser_fields:
   speechRecordings.user_id: {store: users}
   speechRecordings.set_id: {external: "id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row"}
   speechRecordings.exercise_id: {external: "id of an exercise inside a lesson of a content set"}
+  dueReviews.user_id: {store: users}
+  dueReviews.run_id:
+    store: setRuns
+    reason: with user_id and set_id names the run the answer belonged to; copied, not keyed, so the log outlives the run's learning data
+  dueReviews.set_id: {external: "id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row"}
+  dueReviews.lesson_id: {external: "id of a lesson inside a content set, referenced by its string id"}
+  dueReviews.exercise_id: {external: "id of an exercise inside a lesson of a content set"}
+  dueReviews.review_run_id:
+    store: reviewRuns
+    reason: names the review run the answer was given in; null outside the review page
+  reviewRuns.user_id: {store: users}
+  reviewRuns.set_id: {external: "id of a content set from a content repository; contentSets keys a cached set by source, set_id and version, so set_id alone names no single row"}
   # content
   curricula.user_id: {store: users}
   curricula.imported_conversation_id: {store: importedConversations}

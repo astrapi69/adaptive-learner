@@ -49,7 +49,9 @@ describe("LessonStatusView — error branch", () => {
     setDevModeEnabled(true);
     renderError(RAW_ERROR);
     expect(screen.getByText(/Could not load lesson/i)).toBeInTheDocument();
-    expect(screen.getByText(/validation errors for Lesson/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/validation errors for Lesson/i),
+    ).toBeInTheDocument();
   });
 
   it("still shows the friendly message when there is no error detail", () => {

@@ -173,7 +173,11 @@ Repository-Ordner reisen nicht mit) und `ai_validation_results`
 (zwischengespeicherte KI-Prüfberichte, im API-Modus leer). Alle
 Voll-Backup-Pfade laufen über `exportPortableBackup` /
 `restoreClientSnapshots`; die Tabellen-Logik liegt unter
-`storage/backup/`.
+`storage/backup/`. Ein heruntergeladenes Set, das seine Quelle noch
+anbietet, reist in `content_set_refs` (Quelle, Set-ID, Version) statt in
+`content_sets`, und das Wiederherstellen lädt es neu herunter; eigene Sets
+und Sets, die sonst nichts zurückbringen könnte, bleiben in `content_sets`
+(`frontend/src/lib/backup/references/contentReferences.ts`).
 
 ## Drittes Storage-Backend hinzufügen
 

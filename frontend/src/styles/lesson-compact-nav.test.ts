@@ -10,58 +10,58 @@
  * query — both pinned here directly.
  */
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
-import {readLegacyCssSum} from "./legacy-css-sum";
+import { readLegacyCssSum } from "./legacy-css-sum";
 
 const RAW = readLegacyCssSum();
 const CSS = RAW.replace(/\/\*[\s\S]*?\*\//g, "");
 
 describe("lesson-mode compact nav (.is-lesson-compact)", () => {
-    it("forces the hamburger visible at any width during a lesson", () => {
-        expect(CSS).toMatch(
-            /\.app-nav\.is-lesson-compact\s+\.nav-hamburger\s*\{[^}]*display:\s*inline-flex/,
-        );
-    });
+  it("forces the hamburger visible at any width during a lesson", () => {
+    expect(CSS).toMatch(
+      /\.app-nav\.is-lesson-compact\s+\.nav-hamburger\s*\{[^}]*display:\s*inline-flex/,
+    );
+  });
 
-    it("drawers the links (hidden until .is-open) during a lesson", () => {
-        const drawer = CSS.match(
-            /\.app-nav\.is-lesson-compact\s+\.nav-links\s*\{([^}]*)\}/,
-        );
-        expect(drawer).not.toBeNull();
-        expect(drawer![1]).toMatch(/display:\s*none/);
-        expect(drawer![1]).toMatch(/position:\s*absolute/);
-        expect(CSS).toMatch(
-            /\.app-nav\.is-lesson-compact\s+\.nav-links\.is-open\s*\{[^}]*display:\s*flex/,
-        );
-    });
+  it("drawers the links (hidden until .is-open) during a lesson", () => {
+    const drawer = CSS.match(
+      /\.app-nav\.is-lesson-compact\s+\.nav-links\s*\{([^}]*)\}/,
+    );
+    expect(drawer).not.toBeNull();
+    expect(drawer![1]).toMatch(/display:\s*none/);
+    expect(drawer![1]).toMatch(/position:\s*absolute/);
+    expect(CSS).toMatch(
+      /\.app-nav\.is-lesson-compact\s+\.nav-links\.is-open\s*\{[^}]*display:\s*flex/,
+    );
+  });
 
-    it("keeps the compact bar short (min-height 48px)", () => {
-        const bar = CSS.match(/\.app-nav\.is-lesson-compact\s*\{([^}]*)\}/);
-        expect(bar).not.toBeNull();
-        expect(bar![1]).toMatch(/min-height:\s*48px/);
-    });
+  it("keeps the compact bar short (min-height 48px)", () => {
+    const bar = CSS.match(/\.app-nav\.is-lesson-compact\s*\{([^}]*)\}/);
+    expect(bar).not.toBeNull();
+    expect(bar![1]).toMatch(/min-height:\s*48px/);
+  });
 });
 
 describe("landscape-mobile compact nav", () => {
-    it("declares an orientation:landscape + short-height media query", () => {
-        expect(CSS).toMatch(
-            /@media\s*\(orientation:\s*landscape\)\s*and\s*\(max-height:\s*600px\)/,
-        );
-    });
+  it("declares an orientation:landscape + short-height media query", () => {
+    expect(CSS).toMatch(
+      /@media\s*\(orientation:\s*landscape\)\s*and\s*\(max-height:\s*600px\)/,
+    );
+  });
 
-    it("forces the hamburger + drawer inside that query", () => {
-        // Grab the landscape media block body and assert it collapses
-        // the nav. Brace-balanced extraction would be overkill; a
-        // forward slice from the query opener to the next @media is
-        // enough to scope the assertions.
-        const start = CSS.search(
-            /@media\s*\(orientation:\s*landscape\)\s*and\s*\(max-height:\s*600px\)/,
-        );
-        expect(start).toBeGreaterThan(-1);
-        const rest = CSS.slice(start);
-        const block = rest.slice(0, rest.indexOf("@media", 1));
-        expect(block).toMatch(/\.nav-hamburger\s*\{[^}]*display:\s*inline-flex/);
-        expect(block).toMatch(/\.nav-links\.is-open\s*\{[^}]*display:\s*flex/);
-    });
+  it("forces the hamburger + drawer inside that query", () => {
+    // Grab the landscape media block body and assert it collapses
+    // the nav. Brace-balanced extraction would be overkill; a
+    // forward slice from the query opener to the next @media is
+    // enough to scope the assertions.
+    const start = CSS.search(
+      /@media\s*\(orientation:\s*landscape\)\s*and\s*\(max-height:\s*600px\)/,
+    );
+    expect(start).toBeGreaterThan(-1);
+    const rest = CSS.slice(start);
+    const block = rest.slice(0, rest.indexOf("@media", 1));
+    expect(block).toMatch(/\.nav-hamburger\s*\{[^}]*display:\s*inline-flex/);
+    expect(block).toMatch(/\.nav-links\.is-open\s*\{[^}]*display:\s*flex/);
+  });
 });

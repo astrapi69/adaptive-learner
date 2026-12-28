@@ -35,7 +35,7 @@ const PLAIN_FENCE = /```/g;
  * end). Handles both ``` and ```json variants.
  */
 export function stripFences(input: string): string {
-    return input.replace(FENCE_PATTERN, "").replace(PLAIN_FENCE, "");
+  return input.replace(FENCE_PATTERN, "").replace(PLAIN_FENCE, "");
 }
 
 /**
@@ -49,40 +49,40 @@ export function stripFences(input: string): string {
  * want, not a prose ``{like this}`` mention.
  */
 export function findBalancedObjects(input: string): string[] {
-    const results: string[] = [];
-    for (let i = 0; i < input.length; i++) {
-        if (input[i] !== "{") continue;
-        let depth = 0;
-        let inString = false;
-        let escape = false;
-        for (let j = i; j < input.length; j++) {
-            const ch = input[j];
-            if (escape) {
-                escape = false;
-                continue;
-            }
-            if (ch === "\\") {
-                escape = true;
-                continue;
-            }
-            if (ch === '"') {
-                inString = !inString;
-                continue;
-            }
-            if (inString) continue;
-            if (ch === "{") {
-                depth++;
-            } else if (ch === "}") {
-                depth--;
-                if (depth === 0) {
-                    results.push(input.slice(i, j + 1));
-                    break;
-                }
-            }
+  const results: string[] = [];
+  for (let i = 0; i < input.length; i++) {
+    if (input[i] !== "{") continue;
+    let depth = 0;
+    let inString = false;
+    let escape = false;
+    for (let j = i; j < input.length; j++) {
+      const ch = input[j];
+      if (escape) {
+        escape = false;
+        continue;
+      }
+      if (ch === "\\") {
+        escape = true;
+        continue;
+      }
+      if (ch === '"') {
+        inString = !inString;
+        continue;
+      }
+      if (inString) continue;
+      if (ch === "{") {
+        depth++;
+      } else if (ch === "}") {
+        depth--;
+        if (depth === 0) {
+          results.push(input.slice(i, j + 1));
+          break;
         }
+      }
     }
-    results.sort((a, b) => b.length - a.length);
-    return results;
+  }
+  results.sort((a, b) => b.length - a.length);
+  return results;
 }
 
 /**
@@ -97,45 +97,43 @@ export function findBalancedObjects(input: string): string[] {
  *   - Prose containing other braces                               ``The user said {placeholder}. Result: {...}``
  *   - Multiple JSON objects                                       (picks the largest)
  */
-export function extractJsonObject(
-    raw: string,
-): Record<string, unknown> | null {
-    const stripped = stripFences(raw.trim());
-    // Fast path: the whole stripped string is valid JSON.
-    const direct = tryParse(stripped);
-    if (direct !== null) return direct;
-    // Slow path: find every balanced ``{...}`` candidate and try
-    // each in decreasing-length order until one parses cleanly.
-    const candidates = findBalancedObjects(stripped);
-    for (const candidate of candidates) {
-        const parsed = tryParse(candidate);
-        if (parsed !== null) return parsed;
-    }
-    return null;
+export function extractJsonObject(raw: string): Record<string, unknown> | null {
+  const stripped = stripFences(raw.trim());
+  // Fast path: the whole stripped string is valid JSON.
+  const direct = tryParse(stripped);
+  if (direct !== null) return direct;
+  // Slow path: find every balanced ``{...}`` candidate and try
+  // each in decreasing-length order until one parses cleanly.
+  const candidates = findBalancedObjects(stripped);
+  for (const candidate of candidates) {
+    const parsed = tryParse(candidate);
+    if (parsed !== null) return parsed;
+  }
+  return null;
 }
 
 function tryParse(candidate: string): Record<string, unknown> | null {
-    const direct = parseObject(candidate);
-    if (direct !== null) return direct;
-    // Strict parse failed. Retry once on a lightly-repaired copy that fixes
-    // the two most common BYOK-model deviations from strict JSON — smart
-    // quotes and trailing commas. This runs ONLY after the strict parse
-    // fails, so valid JSON always takes the fast path unchanged and its
-    // string contents are never touched by the repair.
-    const repaired = repairAlmostJson(candidate);
-    return repaired === candidate ? null : parseObject(repaired);
+  const direct = parseObject(candidate);
+  if (direct !== null) return direct;
+  // Strict parse failed. Retry once on a lightly-repaired copy that fixes
+  // the two most common BYOK-model deviations from strict JSON — smart
+  // quotes and trailing commas. This runs ONLY after the strict parse
+  // fails, so valid JSON always takes the fast path unchanged and its
+  // string contents are never touched by the repair.
+  const repaired = repairAlmostJson(candidate);
+  return repaired === candidate ? null : parseObject(repaired);
 }
 
 function parseObject(candidate: string): Record<string, unknown> | null {
-    try {
-        const data: unknown = JSON.parse(candidate);
-        if (data && typeof data === "object" && !Array.isArray(data)) {
-            return data as Record<string, unknown>;
-        }
-    } catch {
-        /* fall through */
+  try {
+    const data: unknown = JSON.parse(candidate);
+    if (data && typeof data === "object" && !Array.isArray(data)) {
+      return data as Record<string, unknown>;
     }
-    return null;
+  } catch {
+    /* fall through */
+  }
+  return null;
 }
 
 /**
@@ -146,7 +144,5 @@ function parseObject(candidate: string): Record<string, unknown> | null {
  * fallback after strict parsing has already failed.
  */
 function repairAlmostJson(candidate: string): string {
-    return candidate
-        .replace(/[“”]/g, '"')
-        .replace(/,(\s*[}\]])/g, "$1");
+  return candidate.replace(/[“”]/g, '"').replace(/,(\s*[}\]])/g, "$1");
 }

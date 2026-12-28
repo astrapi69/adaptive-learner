@@ -27,77 +27,77 @@ import { shouldShowIosInstallHint } from "../../lib/pwa/ios-install";
 const STORAGE_KEY = "adaptive-learner.ios_install_dismissed";
 
 function readDismissed(): boolean {
-    try {
-        return localStorage.getItem(STORAGE_KEY) === "1";
-    } catch {
-        return false;
-    }
+  try {
+    return localStorage.getItem(STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
 }
 
 function writeDismissed(): void {
-    try {
-        localStorage.setItem(STORAGE_KEY, "1");
-    } catch {
-        /* private mode: non-load-bearing flag, ignore */
-    }
+  try {
+    localStorage.setItem(STORAGE_KEY, "1");
+  } catch {
+    /* private mode: non-load-bearing flag, ignore */
+  }
 }
 
 /** Resolve the initial visibility from the real platform + dismissal state. */
 function computeInitialVisible(): boolean {
-    if (typeof navigator === "undefined") return false;
-    const nav = navigator as Navigator & { maxTouchPoints?: number };
-    return shouldShowIosInstallHint({
-        userAgent: nav.userAgent ?? "",
-        platform: nav.platform ?? "",
-        maxTouchPoints: nav.maxTouchPoints ?? 0,
-        standalone: isStandalone(),
-        dismissed: readDismissed(),
-    });
+  if (typeof navigator === "undefined") return false;
+  const nav = navigator as Navigator & { maxTouchPoints?: number };
+  return shouldShowIosInstallHint({
+    userAgent: nav.userAgent ?? "",
+    platform: nav.platform ?? "",
+    maxTouchPoints: nav.maxTouchPoints ?? 0,
+    standalone: isStandalone(),
+    dismissed: readDismissed(),
+  });
 }
 
 export default function IosInstallHint() {
-    const { t } = useI18n();
-    const [visible, setVisible] = useState<boolean>(computeInitialVisible);
+  const { t } = useI18n();
+  const [visible, setVisible] = useState<boolean>(computeInitialVisible);
 
-    if (!visible) return null;
+  if (!visible) return null;
 
-    const dismiss = () => {
-        writeDismissed();
-        setVisible(false);
-    };
+  const dismiss = () => {
+    writeDismissed();
+    setVisible(false);
+  };
 
-    return (
-        <div
-            className="mb-4 flex items-start gap-3 rounded-app border border-border bg-card p-3 text-sm"
-            role="region"
-            aria-label={t("install.ios.aria_label", "Install on your iPhone")}
-            data-testid="ios-install-hint"
-        >
-            <Share
-                size={20}
-                className="mt-0.5 shrink-0 text-accent"
-                aria-hidden="true"
-            />
-            <div className="min-w-0 flex-1">
-                <strong className="block text-foreground">
-                    {t("install.ios.title", "Install as an app")}
-                </strong>
-                <span className="text-muted-foreground">
-                    {t(
-                        "install.ios.steps",
-                        "Tap the Share icon, then “Add to Home Screen” - it opens without the Safari bar.",
-                    )}
-                </span>
-            </div>
-            <button
-                type="button"
-                onClick={dismiss}
-                aria-label={t("install.ios.dismiss", "Dismiss")}
-                className="shrink-0 rounded-app p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
-                data-testid="ios-install-hint-dismiss"
-            >
-                <X size={18} aria-hidden="true" />
-            </button>
-        </div>
-    );
+  return (
+    <div
+      className="mb-4 flex items-start gap-3 rounded-app border border-border bg-card p-3 text-sm"
+      role="region"
+      aria-label={t("install.ios.aria_label", "Install on your iPhone")}
+      data-testid="ios-install-hint"
+    >
+      <Share
+        size={20}
+        className="mt-0.5 shrink-0 text-accent"
+        aria-hidden="true"
+      />
+      <div className="min-w-0 flex-1">
+        <strong className="block text-foreground">
+          {t("install.ios.title", "Install as an app")}
+        </strong>
+        <span className="text-muted-foreground">
+          {t(
+            "install.ios.steps",
+            "Tap the Share icon, then “Add to Home Screen” - it opens without the Safari bar.",
+          )}
+        </span>
+      </div>
+      <button
+        type="button"
+        onClick={dismiss}
+        aria-label={t("install.ios.dismiss", "Dismiss")}
+        className="shrink-0 rounded-app p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+        data-testid="ios-install-hint-dismiss"
+      >
+        <X size={18} aria-hidden="true" />
+      </button>
+    </div>
+  );
 }

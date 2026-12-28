@@ -4,7 +4,7 @@
 
 > Kanonik `learn-content-engine` şema aynasından (`schema/lesson.schema.json`, sabitlenmiş engine release'inin byte aynası) `make sync-schema` üzerinden **üretilmiştir** (EXP-039). Uygulamanın yapısal Pydantic katmanı bu aynadan yeniden üretilir; yalnızca anlamsal doğrulayıcılar elle yazılır. Elle düzenleme; bir format değişikliği engine'de başlar, ardından pin yükseltilir ve üreteç yeniden çalışır.
 
-Şema sürümü: **1.20** (JSON Schema 2020-12). Makine tarafından okunabilir şema `schema/lesson.schema.json` konumundadır; IDE otomatik tamamlama + doğrulama için bir ders `.json`'ından `"$schema"` üzerinden ona referans ver.
+Şema sürümü: **1.25** (JSON Schema 2020-12). Makine tarafından okunabilir şema `schema/lesson.schema.json` konumundadır. Yazarken otomatik tamamlama ve doğrulama için onu editörüne bağla (VS Code'da `json.schemas` üzerinden). Bir ders `.json`'ına `"$schema"` anahtarı ekleme: şema tanımlamadığı hiçbir anahtara izin vermez (`additionalProperties: false`), bu yüzden doğrulayıcı ve uygulamanın ders içe aktarması böyle bir dosyayı reddeder.
 
 Aşağıdaki alan açıklamaları, model tanımlarından olduğu gibi (İngilizce) alınmıştır.
 
@@ -24,6 +24,7 @@ One lesson in a content set (Phase 43 / 2B-lesson).
 | `domain` | `string | null` | no | - |
 | `estimated_minutes` | `number` | no | min=1, max=240 |
 | `id` | `SlugId` | yes | - |
+| `length_justification` | `string | null` | no | - |
 | `purpose` | `"practice" | "bridge" | "quiz"` | no | - |
 | `requires_extensions` | `string[]` | no | - |
 | `resources` | `LessonResource[] | null` | no | - |
@@ -91,7 +92,7 @@ One exercise step. Type-tagged via ``type``.
 | `blanks` | `ClozeBlank[] | null` | no | - |
 | `card_ids` | `string[]` | no | maxItems=50 |
 | `case_sensitive` | `boolean` | no | - |
-| `cloze_mode` | `"type" | "select" | "multiselect" | null` | no | - |
+| `cloze_mode` | `"type" | "select" | "multiselect" | "tiles" | null` | no | - |
 | `direction` | `"source_to_target" | "target_to_source" | "both" | "random"` | no | - |
 | `distractors` | `string[]` | no | maxItems=20 |
 | `examples` | `InlineExample[] | null` | no | - |

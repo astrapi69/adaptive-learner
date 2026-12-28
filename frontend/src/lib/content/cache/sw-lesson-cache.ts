@@ -25,27 +25,27 @@ const LESSON_CACHE_NAME = "adaptive-learner-lessons";
  * await purgeSetFromLessonCache("jane/repo", "fr-a1");
  */
 export async function purgeSetFromLessonCache(
-    source: string,
-    setId: string,
+  source: string,
+  setId: string,
 ): Promise<number> {
-    if (typeof caches === "undefined" || !caches?.open) return 0;
-    const slug = source.replace(/\//g, "--");
-    const marker = `/sets/${slug}/${setId}/`;
-    const markerBare = `/sets/${slug}/${setId}`;
-    try {
-        const cache = await caches.open(LESSON_CACHE_NAME);
-        const requests = await cache.keys();
-        let removed = 0;
-        for (const request of requests) {
-            const {pathname} = new URL(request.url);
-            if (pathname.includes(marker) || pathname.endsWith(markerBare)) {
-                if (await cache.delete(request)) removed += 1;
-            }
-        }
-        return removed;
-    } catch {
-        return 0;
+  if (typeof caches === "undefined" || !caches?.open) return 0;
+  const slug = source.replace(/\//g, "--");
+  const marker = `/sets/${slug}/${setId}/`;
+  const markerBare = `/sets/${slug}/${setId}`;
+  try {
+    const cache = await caches.open(LESSON_CACHE_NAME);
+    const requests = await cache.keys();
+    let removed = 0;
+    for (const request of requests) {
+      const { pathname } = new URL(request.url);
+      if (pathname.includes(marker) || pathname.endsWith(markerBare)) {
+        if (await cache.delete(request)) removed += 1;
+      }
     }
+    return removed;
+  } catch {
+    return 0;
+  }
 }
 
 /**
@@ -63,24 +63,24 @@ export async function purgeSetFromLessonCache(
  * await purgeLessonFromLessonCache("user-generated", "book42", "01-intro.json");
  */
 export async function purgeLessonFromLessonCache(
-    source: string,
-    setId: string,
-    filename: string,
+  source: string,
+  setId: string,
+  filename: string,
 ): Promise<number> {
-    if (typeof caches === "undefined" || !caches?.open) return 0;
-    const slug = source.replace(/\//g, "--");
-    const marker = `/sets/${slug}/${setId}/lessons/${filename}`;
-    try {
-        const cache = await caches.open(LESSON_CACHE_NAME);
-        const requests = await cache.keys();
-        let removed = 0;
-        for (const request of requests) {
-            if (new URL(request.url).pathname.endsWith(marker)) {
-                if (await cache.delete(request)) removed += 1;
-            }
-        }
-        return removed;
-    } catch {
-        return 0;
+  if (typeof caches === "undefined" || !caches?.open) return 0;
+  const slug = source.replace(/\//g, "--");
+  const marker = `/sets/${slug}/${setId}/lessons/${filename}`;
+  try {
+    const cache = await caches.open(LESSON_CACHE_NAME);
+    const requests = await cache.keys();
+    let removed = 0;
+    for (const request of requests) {
+      if (new URL(request.url).pathname.endsWith(marker)) {
+        if (await cache.delete(request)) removed += 1;
+      }
     }
+    return removed;
+  } catch {
+    return 0;
+  }
 }

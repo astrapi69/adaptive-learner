@@ -49,8 +49,12 @@ const { findSetInRegistry, connectPublicRepo } = vi.hoisted(() => ({
   findSetInRegistry: vi.fn(),
   connectPublicRepo: vi.fn(),
 }));
-vi.mock("../../lib/content/repos/shared-link/registry-set-lookup", () => ({ findSetInRegistry }));
-vi.mock("../../lib/content/repos/shared-link/connect-repo", () => ({ connectPublicRepo }));
+vi.mock("../../lib/content/repos/shared-link/registry-set-lookup", () => ({
+  findSetInRegistry,
+}));
+vi.mock("../../lib/content/repos/shared-link/connect-repo", () => ({
+  connectPublicRepo,
+}));
 vi.mock("../../components/content/SetLinkUpdateHint", () => ({
   default: () => <div data-testid="set-link-update-hint-stub" />,
 }));
@@ -58,13 +62,18 @@ vi.mock("../../components/content/SetLinkUpdateHint", () => ({
 const notifyError = vi.fn();
 const notifyWarning = vi.fn();
 vi.mock("../../utils/notify", () => ({
-  notify: { error: (...a: unknown[]) => notifyError(...a), warning: (...a: unknown[]) => notifyWarning(...a) },
+  notify: {
+    error: (...a: unknown[]) => notifyError(...a),
+    warning: (...a: unknown[]) => notifyWarning(...a),
+  },
 }));
 
 import SetDeepLink from "./SetDeepLink";
 import { PAGE_CONTAINER_CLASSES } from "../../shared/layout/PageContainer";
 
-function makeEntry(over: Partial<ContentSetEntry> & { id: string }): ContentSetEntry {
+function makeEntry(
+  over: Partial<ContentSetEntry> & { id: string },
+): ContentSetEntry {
   return {
     source: "owner/repo",
     branch: "main",
@@ -100,7 +109,10 @@ function renderAt(setId: string) {
       <Routes>
         <Route path="/content/set/:setId" element={<SetDeepLink />} />
         <Route path="/content" element={<div data-testid="content-page" />} />
-        <Route path="/lesson/:setSlug/:setId/:filename" element={<LessonPageProbe />} />
+        <Route
+          path="/lesson/:setSlug/:setId/:filename"
+          element={<LessonPageProbe />}
+        />
       </Routes>
     </MemoryRouter>,
   );
@@ -148,13 +160,21 @@ describe("SetDeepLink (#892)", () => {
     renderAt("fr-a1");
 
     await screen.findByTestId("set-deep-link-found");
-    expect(screen.getByTestId("set-deep-link-title")).toHaveTextContent("French A1");
+    expect(screen.getByTestId("set-deep-link-title")).toHaveTextContent(
+      "French A1",
+    );
     // #3406 - a set title can hold one long word; it breaks instead of widening the page.
-    expect(screen.getByTestId("set-deep-link-title")).toHaveClass("wrap-anywhere");
-    expect(screen.getByTestId("set-deep-link-start")).toHaveTextContent("Start learning");
+    expect(screen.getByTestId("set-deep-link-title")).toHaveClass(
+      "wrap-anywhere",
+    );
+    expect(screen.getByTestId("set-deep-link-start")).toHaveTextContent(
+      "Start learning",
+    );
 
     fireEvent.click(screen.getByTestId("set-deep-link-start"));
-    await waitFor(() => expect(screen.getByTestId("lesson-page")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("lesson-page")).toBeInTheDocument(),
+    );
     expect(downloadSetMock).not.toHaveBeenCalled();
     expect(listLessonsMock).toHaveBeenCalledWith("owner/repo", "fr-a1");
   });
@@ -165,14 +185,18 @@ describe("SetDeepLink (#892)", () => {
     listSetsMock.mockResolvedValue({
       sets: [makeEntry({ id: "fr-a1", cached_version: "1.0.0" })],
     });
-    listLessonsMock.mockResolvedValue({ lessons: ["01.json", "02.json", "03.json"] });
+    listLessonsMock.mockResolvedValue({
+      lessons: ["01.json", "02.json", "03.json"],
+    });
     localStorage.setItem("adaptive-learner.user_id", "u1");
     listProgressMock.mockResolvedValue([progressRow("01.json", "completed")]);
     renderAt("fr-a1");
 
     await screen.findByTestId("set-lesson-list");
     fireEvent.click(screen.getByTestId("set-deep-link-start"));
-    await waitFor(() => expect(screen.getByTestId("lesson-page")).toHaveTextContent("02.json"));
+    await waitFor(() =>
+      expect(screen.getByTestId("lesson-page")).toHaveTextContent("02.json"),
+    );
   });
 
   it("still opens lesson 1 on Start when the set has no progress yet", async () => {
@@ -184,7 +208,9 @@ describe("SetDeepLink (#892)", () => {
 
     await screen.findByTestId("set-lesson-list");
     fireEvent.click(screen.getByTestId("set-deep-link-start"));
-    await waitFor(() => expect(screen.getByTestId("lesson-page")).toHaveTextContent("01.json"));
+    await waitFor(() =>
+      expect(screen.getByTestId("lesson-page")).toHaveTextContent("01.json"),
+    );
   });
 
   it("falls back to lesson 1 on Start once every lesson is completed", async () => {
@@ -200,7 +226,9 @@ describe("SetDeepLink (#892)", () => {
 
     await screen.findByTestId("set-lesson-list");
     fireEvent.click(screen.getByTestId("set-deep-link-start"));
-    await waitFor(() => expect(screen.getByTestId("lesson-page")).toHaveTextContent("01.json"));
+    await waitFor(() =>
+      expect(screen.getByTestId("lesson-page")).toHaveTextContent("01.json"),
+    );
   });
 
   // #2935 — a completed row showed only a muted score number, easy to
@@ -215,7 +243,9 @@ describe("SetDeepLink (#892)", () => {
 
     await screen.findByTestId("set-lesson-list");
     expect(screen.getByTestId("set-lesson-done-01.json")).toBeInTheDocument();
-    expect(screen.queryByTestId("set-lesson-done-02.json")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("set-lesson-done-02.json"),
+    ).not.toBeInTheDocument();
   });
 
   // #2835 — the list previously rendered the raw filename.
@@ -223,10 +253,12 @@ describe("SetDeepLink (#892)", () => {
     listSetsMock.mockResolvedValue({
       sets: [makeEntry({ id: "fr-a1", cached_version: "1.0.0" })],
     });
-    getLessonMock.mockImplementation(async (_source: string, _setId: string, filename: string) => {
-      if (filename === "01.json") return { title: "Greetings" };
-      throw new Error("upstream unreachable");
-    });
+    getLessonMock.mockImplementation(
+      async (_source: string, _setId: string, filename: string) => {
+        if (filename === "01.json") return { title: "Greetings" };
+        throw new Error("upstream unreachable");
+      },
+    );
     renderAt("fr-a1");
 
     await screen.findByTestId("set-lesson-list");
@@ -238,15 +270,25 @@ describe("SetDeepLink (#892)", () => {
     listSetsMock.mockResolvedValue({
       sets: [makeEntry({ id: "es-a1", cached_version: null })],
     });
-    downloadSetMock.mockResolvedValue(makeEntry({ id: "es-a1", cached_version: "1.0.0" }));
+    downloadSetMock.mockResolvedValue(
+      makeEntry({ id: "es-a1", cached_version: "1.0.0" }),
+    );
     renderAt("es-a1");
 
     await screen.findByTestId("set-deep-link-found");
-    expect(screen.getByTestId("set-deep-link-start")).toHaveTextContent("Download & start");
+    expect(screen.getByTestId("set-deep-link-start")).toHaveTextContent(
+      "Download & start",
+    );
 
     fireEvent.click(screen.getByTestId("set-deep-link-start"));
-    await waitFor(() => expect(screen.getByTestId("lesson-page")).toBeInTheDocument());
-    expect(downloadSetMock).toHaveBeenCalledWith("owner/repo", "es-a1", expect.any(Function));
+    await waitFor(() =>
+      expect(screen.getByTestId("lesson-page")).toBeInTheDocument(),
+    );
+    expect(downloadSetMock).toHaveBeenCalledWith(
+      "owner/repo",
+      "es-a1",
+      expect.any(Function),
+    );
   });
 
   it("shows a clean not-found state for an unknown set id (no crash, no toast)", async () => {
@@ -260,7 +302,9 @@ describe("SetDeepLink (#892)", () => {
     expect(notifyError).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByTestId("set-deep-link-discover"));
-    await waitFor(() => expect(screen.getByTestId("content-page")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("content-page")).toBeInTheDocument(),
+    );
   });
 
   it("falls back to not-found when the set listing is empty", async () => {
@@ -304,14 +348,22 @@ describe("SetDeepLink: a set of a repo not added yet (#3819)", () => {
 
   it("shows the registry card when only a registry repo carries the set", async () => {
     listSetsMock.mockResolvedValue({ sets: [makeEntry({ id: "fr-a1" })] });
-    findSetInRegistry.mockResolvedValue({ status: "found", set: registrySet, repo });
+    findSetInRegistry.mockResolvedValue({
+      status: "found",
+      set: registrySet,
+      repo,
+    });
     renderAt("ki-einsteiger-from-de");
 
     await screen.findByTestId("registry-set");
     expect(findSetInRegistry).toHaveBeenCalledWith("ki-einsteiger-from-de");
     expect(screen.getByTestId("registry-set-repo")).toHaveTextContent("KI");
-    expect(screen.queryByTestId("set-deep-link-not-found")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("set-link-update-hint-stub")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("set-deep-link-not-found"),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("set-link-update-hint-stub"),
+    ).not.toBeInTheDocument();
   });
 
   it("does not ask the registry for a set the app lists already", async () => {
@@ -324,24 +376,40 @@ describe("SetDeepLink: a set of a repo not added yet (#3819)", () => {
 
   it("asks the registry when the app's own listing cannot be read", async () => {
     listSetsMock.mockRejectedValue(new Error("offline"));
-    findSetInRegistry.mockResolvedValue({ status: "found", set: registrySet, repo });
+    findSetInRegistry.mockResolvedValue({
+      status: "found",
+      set: registrySet,
+      repo,
+    });
     renderAt("ki-einsteiger-from-de");
 
     await screen.findByTestId("registry-set");
   });
 
   it("downloads and opens the set once its repo is connected", async () => {
-    const connected = makeEntry({ id: "ki-einsteiger-from-de", source: "astrapi69/alc-ai" });
+    const connected = makeEntry({
+      id: "ki-einsteiger-from-de",
+      source: "astrapi69/alc-ai",
+    });
     listSetsMock
       .mockResolvedValueOnce({ sets: [] })
       .mockResolvedValue({ sets: [connected] });
-    findSetInRegistry.mockResolvedValue({ status: "found", set: registrySet, repo });
-    connectPublicRepo.mockResolvedValue({ ok: true, source: "astrapi69/alc-ai" });
+    findSetInRegistry.mockResolvedValue({
+      status: "found",
+      set: registrySet,
+      repo,
+    });
+    connectPublicRepo.mockResolvedValue({
+      ok: true,
+      source: "astrapi69/alc-ai",
+    });
     downloadSetMock.mockResolvedValue(undefined);
     renderAt("ki-einsteiger-from-de");
 
     fireEvent.click(await screen.findByTestId("set-deep-link-start"));
-    expect(await screen.findByTestId("lesson-page")).toHaveTextContent("01.json");
+    expect(await screen.findByTestId("lesson-page")).toHaveTextContent(
+      "01.json",
+    );
     expect(connectPublicRepo).toHaveBeenCalledWith(repo, expect.any(Function));
     expect(downloadSetMock).toHaveBeenCalledWith(
       "astrapi69/alc-ai",
@@ -353,15 +421,20 @@ describe("SetDeepLink: a set of a repo not added yet (#3819)", () => {
   it.each([
     ["absent", false],
     ["unreachable", true],
-  ])("shows not-found for a registry miss (%s), with the offline hint only offline", async (status, offline) => {
-    listSetsMock.mockResolvedValue({ sets: [] });
-    findSetInRegistry.mockResolvedValue({ status });
-    renderAt("ki-einsteiger-from-de");
+  ])(
+    "shows not-found for a registry miss (%s), with the offline hint only offline",
+    async (status, offline) => {
+      listSetsMock.mockResolvedValue({ sets: [] });
+      findSetInRegistry.mockResolvedValue({ status });
+      renderAt("ki-einsteiger-from-de");
 
-    await screen.findByTestId("set-deep-link-not-found");
-    expect(screen.queryByTestId("set-deep-link-offline") !== null).toBe(offline);
-    expect(notifyError).not.toHaveBeenCalled();
-  });
+      await screen.findByTestId("set-deep-link-not-found");
+      expect(screen.queryByTestId("set-deep-link-offline") !== null).toBe(
+        offline,
+      );
+      expect(notifyError).not.toHaveBeenCalled();
+    },
+  );
 });
 
 describe("shared page container (#1384)", () => {

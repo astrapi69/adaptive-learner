@@ -35,7 +35,11 @@ function entry(over: Partial<ContentSetEntry> = {}): ContentSetEntry {
   };
 }
 
-function renderMenu(status: SetStatus, onSetStatus = vi.fn(), onDelete = vi.fn()) {
+function renderMenu(
+  status: SetStatus,
+  onSetStatus = vi.fn(),
+  onDelete = vi.fn(),
+) {
   render(
     <SetActionsMenu
       entry={entry()}
@@ -59,7 +63,10 @@ describe("SetActionsMenu", () => {
   it("opens the menu on click with aria-expanded true", () => {
     renderMenu("active");
     fireEvent.click(screen.getByTestId("set-actions-psych"));
-    expect(screen.getByTestId("set-actions-psych")).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByTestId("set-actions-psych")).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
     expect(screen.getByTestId("set-actions-menu-psych")).toBeInTheDocument();
   });
 
@@ -67,7 +74,9 @@ describe("SetActionsMenu", () => {
     renderMenu("active");
     fireEvent.click(screen.getByTestId("set-actions-psych"));
     expect(screen.getByTestId("set-action-psych-deferred")).toBeInTheDocument();
-    expect(screen.getByTestId("set-action-psych-completed")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("set-action-psych-completed"),
+    ).toBeInTheDocument();
     expect(screen.getByTestId("set-action-psych-delete")).toBeInTheDocument();
     // active is the current status — never offered as a no-op action.
     expect(screen.queryByTestId("set-action-psych-active")).toBeNull();
@@ -77,7 +86,9 @@ describe("SetActionsMenu", () => {
     renderMenu("deferred");
     fireEvent.click(screen.getByTestId("set-actions-psych"));
     expect(screen.getByTestId("set-action-psych-active")).toBeInTheDocument();
-    expect(screen.getByTestId("set-action-psych-completed")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("set-action-psych-completed"),
+    ).toBeInTheDocument();
     expect(screen.queryByTestId("set-action-psych-deferred")).toBeNull();
   });
 
@@ -122,7 +133,12 @@ describe("SetActionsMenu", () => {
     wrapper.setAttribute("data-testid", "row-wrapper");
     document.body.appendChild(wrapper);
     render(
-      <SetActionsMenu entry={entry()} status="active" onSetStatus={vi.fn()} onDelete={vi.fn()} />,
+      <SetActionsMenu
+        entry={entry()}
+        status="active"
+        onSetStatus={vi.fn()}
+        onDelete={vi.fn()}
+      />,
       { container: wrapper },
     );
     fireEvent.click(screen.getByTestId("set-actions-psych"));

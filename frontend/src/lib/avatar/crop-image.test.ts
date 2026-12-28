@@ -144,9 +144,8 @@ function fakeCanvas(withToBlob: boolean): {
     getContext: vi.fn(() => ({ drawImage })),
   };
   if (withToBlob) {
-    canvas.toBlob = vi.fn(
-      (cb: (b: Blob | null) => void, type: string) =>
-        cb(new Blob(["jpeg-bytes"], { type })),
+    canvas.toBlob = vi.fn((cb: (b: Blob | null) => void, type: string) =>
+      cb(new Blob(["jpeg-bytes"], { type })),
     );
   }
   return { canvas, drawImage };
@@ -165,7 +164,17 @@ describe("crop-image rendering", () => {
     );
     expect(result.width).toBe(256);
     expect(result.height).toBe(256);
-    expect(drawImage).toHaveBeenCalledWith(image, 10, 20, 100, 100, 0, 0, 256, 256);
+    expect(drawImage).toHaveBeenCalledWith(
+      image,
+      10,
+      20,
+      100,
+      100,
+      0,
+      0,
+      256,
+      256,
+    );
   });
 
   it("cropToBlob produces a JPEG blob at the output size", async () => {
@@ -187,6 +196,8 @@ describe("crop-image rendering", () => {
       height: 256,
       toBlob: (cb: (b: Blob | null) => void) => cb(null),
     } as unknown as HTMLCanvasElement;
-    await expect(canvasToBlob(canvas)).rejects.toThrow("avatar.error.too_large");
+    await expect(canvasToBlob(canvas)).rejects.toThrow(
+      "avatar.error.too_large",
+    );
   });
 });

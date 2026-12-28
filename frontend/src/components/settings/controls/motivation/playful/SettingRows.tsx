@@ -30,85 +30,85 @@
  * />
  */
 
-import type {ReactNode} from "react";
+import type { ReactNode } from "react";
 
 import FormHint from "@/shared/forms/FormHint";
 
 export interface SettingSwitchRowProps {
-    /** Row label (already translated). */
-    label: ReactNode;
-    /** Optional muted description under the label. */
-    hint?: ReactNode;
-    checked: boolean;
-    disabled?: boolean;
-    onChange: (next: boolean) => void;
-    /** ``data-testid`` of the checkbox. */
-    "data-testid": string;
+  /** Row label (already translated). */
+  label: ReactNode;
+  /** Optional muted description under the label. */
+  hint?: ReactNode;
+  checked: boolean;
+  disabled?: boolean;
+  onChange: (next: boolean) => void;
+  /** ``data-testid`` of the checkbox. */
+  "data-testid": string;
 }
 
 /** A labelled checkbox row with an optional hint line. */
 export function SettingSwitchRow({
-    label,
-    hint,
-    checked,
-    disabled = false,
-    onChange,
-    "data-testid": testid,
+  label,
+  hint,
+  checked,
+  disabled = false,
+  onChange,
+  "data-testid": testid,
 }: SettingSwitchRowProps) {
-    return (
-        <label className="flex items-center justify-between gap-2">
-            <span className="flex flex-col gap-0.5">
-                <span className="text-[0.95rem] font-medium">{label}</span>
-                {hint !== undefined && <FormHint as="span">{hint}</FormHint>}
-            </span>
-            <input
-                type="checkbox"
-                className="m-0 size-4 flex-none p-0"
-                data-testid={testid}
-                checked={checked}
-                disabled={disabled}
-                onChange={(e) => onChange(e.target.checked)}
-            />
-        </label>
-    );
+  return (
+    <label className="flex items-center justify-between gap-2">
+      <span className="flex flex-col gap-0.5">
+        <span className="text-[0.95rem] font-medium">{label}</span>
+        {hint !== undefined && <FormHint as="span">{hint}</FormHint>}
+      </span>
+      <input
+        type="checkbox"
+        className="m-0 size-4 flex-none p-0"
+        data-testid={testid}
+        checked={checked}
+        disabled={disabled}
+        onChange={(e) => onChange(e.target.checked)}
+      />
+    </label>
+  );
 }
 
 export interface SettingNumberRowProps {
-    /** Row label (already translated). */
-    label: ReactNode;
-    value: number;
-    min: number;
-    max: number;
-    disabled?: boolean;
-    /** Receives the raw input string; the caller clamps + persists. */
-    onChange: (raw: string) => void;
-    /** ``data-testid`` of the number input. */
-    "data-testid": string;
+  /** Row label (already translated). */
+  label: ReactNode;
+  value: number;
+  min: number;
+  max: number;
+  disabled?: boolean;
+  /** Receives the raw input string; the caller clamps + persists. */
+  onChange: (raw: string) => void;
+  /** ``data-testid`` of the number input. */
+  "data-testid": string;
 }
 
 /** A labelled, bounded number-input row. */
 export function SettingNumberRow({
-    label,
-    value,
-    min,
-    max,
-    disabled = false,
-    onChange,
-    "data-testid": testid,
+  label,
+  value,
+  min,
+  max,
+  disabled = false,
+  onChange,
+  "data-testid": testid,
 }: SettingNumberRowProps) {
-    return (
-        <label className="flex items-center justify-between gap-2">
-            <span className="text-sm">{label}</span>
-            <input
-                type="number"
-                className="w-20"
-                min={min}
-                max={max}
-                value={value}
-                disabled={disabled}
-                onChange={(e) => onChange(e.target.value)}
-                data-testid={testid}
-            />
-        </label>
-    );
+  return (
+    <label className="flex items-center justify-between gap-2">
+      <span className="text-sm">{label}</span>
+      <input
+        type="number"
+        className="w-20"
+        min={min}
+        max={max}
+        value={value}
+        disabled={disabled}
+        onChange={(e) => onChange(e.target.value)}
+        data-testid={testid}
+      />
+    </label>
+  );
 }

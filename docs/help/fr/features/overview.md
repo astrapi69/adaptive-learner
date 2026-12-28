@@ -110,6 +110,10 @@ Voir [Bilan de fin de set](set-summary.md).
 
 ## Création de leçons (Create-Lesson)
 
+- **Importer un tableau** : un tableau collé ou un fichier CSV avec
+  recto et verso, phrases d'exemple et images devient directement des
+  leçons, sans assistant et sans clé d'API
+  ([guide](../content-creation/overview.md)).
 - **Un assistant sans clé d'API** construit une leçon complète et
   partageable : éditeur de cartes avec glisser-déposer et import CSV,
   téléversement d'image par carte, modèles, enregistrement

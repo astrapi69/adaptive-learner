@@ -7,26 +7,26 @@
 // ----- Conflict + resolution shapes -----------------------------------
 
 export interface ConflictBundle {
-    table: string;
-    id: string;
-    local: Record<string, unknown>;
-    remote: Record<string, unknown>;
+  table: string;
+  id: string;
+  local: Record<string, unknown>;
+  remote: Record<string, unknown>;
 }
 
 export type ConflictChoice = "local" | "remote" | "merged";
 
 export interface ConflictResolution {
-    table: string;
-    id: string;
-    chosen: ConflictChoice;
-    merged_data?: Record<string, unknown>;
+  table: string;
+  id: string;
+  chosen: ConflictChoice;
+  merged_data?: Record<string, unknown>;
 }
 
 export interface SyncOutcome {
-    pushed: number;
-    pulled: number;
-    conflictsResolved: number;
-    summary: string;
+  pushed: number;
+  pulled: number;
+  conflictsResolved: number;
+  summary: string;
 }
 
 /**
@@ -36,5 +36,5 @@ export interface SyncOutcome {
  * conflict.
  */
 export type ConflictResolver = (
-    conflicts: ConflictBundle[],
+  conflicts: ConflictBundle[],
 ) => Promise<ConflictResolution[]>;

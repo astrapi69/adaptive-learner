@@ -286,14 +286,13 @@ export async function sampleNextStepMotion(page: Page, durationMs = 400): Promis
 
 /** Bring a practice run of the control lesson to the error replay's first
  *  step (Schweden), after a first pass with e7 and e8 answered wrong, the
- *  report's sequence (#3752). */
+ *  report's sequence (#3752). e7 and e8 yield no correction drill (their
+ *  cards carry no token roles and the answer is not in the front), so
+ *  "Fix mistakes" starts the replay itself (#4173). */
 export async function openErrorReplayAtSchweden(page: Page): Promise<void> {
     await openLesson(page, "practice");
     await playRun(page, {...ALL_CORRECT, e7: ["Oslo", "Stockholm"], e8: ["Stockholm", "Oslo"]}, false);
     await expect(page.getByTestId("lesson-summary")).toBeVisible();
     await page.getByTestId("lesson-summary-fix-mistakes").click();
-    const replay = page.getByTestId("lesson-correction-replay");
-    await expect(replay).toBeVisible({timeout: 10_000});
-    await replay.click();
     await expect(page.getByTestId("error-replay-step-e7")).toBeVisible({timeout: 15_000});
 }

@@ -76,6 +76,9 @@ EXPECTED_TABLES = {
     "speech_recordings",
     # #3445 - XP purchase ledger.
     "xp_purchases",
+    # #4255 - due-review log + review-run time.
+    "due_reviews",
+    "review_runs",
 }
 
 

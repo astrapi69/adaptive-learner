@@ -11,7 +11,13 @@
  */
 
 import "@testing-library/jest-dom/vitest";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -106,7 +112,10 @@ describe("Content page view-mode switch", () => {
     await screen.findByTestId("content-page");
     expect(screen.getByTestId("content-list-view")).toBeInTheDocument();
     expect(screen.queryByTestId("content-tree")).not.toBeInTheDocument();
-    expect(screen.getByTestId("content-view-list")).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByTestId("content-view-list")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
   });
 
   it("renders the tree when grid is selected, and back to list", async () => {

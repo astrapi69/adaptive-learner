@@ -19,49 +19,52 @@
  *     steps={lesson.steps} currentStepIndex={currentStepIndex} />
  */
 
-import {GraduationCap} from "lucide-react";
+import { GraduationCap } from "lucide-react";
 
-import {useI18n} from "../../hooks/ui/useI18n";
-import type {LessonMode} from "../../lib/learning/lessonModePref";
-import type {LessonProgress} from "../../storage/types";
-import {runHasAnswer} from "../../lib/lesson/progress/resume-mode";
+import { useI18n } from "../../hooks/ui/useI18n";
+import type { LessonMode } from "../../lib/learning/lessonModePref";
+import type { LessonProgress } from "../../storage/types";
+import { runHasAnswer } from "../../lib/lesson/progress/resume-mode";
 
 export interface LessonExamNoticeProps {
-    lessonMode: LessonMode;
-    /** The stored run; a completed one is a finished run, not this one. */
-    progress: LessonProgress | null;
-    /** The lesson's steps; with ``currentStepIndex`` it tells whether the
-     *  learner is past the first exercise. */
-    steps?: readonly {type: string}[];
-    currentStepIndex?: number;
+  lessonMode: LessonMode;
+  /** The stored run; a completed one is a finished run, not this one. */
+  progress: LessonProgress | null;
+  /** The lesson's steps; with ``currentStepIndex`` it tells whether the
+   *  learner is past the first exercise. */
+  steps?: readonly { type: string }[];
+  currentStepIndex?: number;
 }
 
 /** Whether the learner is past the run's first exercise step. */
-function pastFirstExercise(steps: readonly {type: string}[], currentStepIndex: number): boolean {
-    const first = steps.findIndex((step) => step.type === "exercise");
-    return first >= 0 && currentStepIndex > first;
+function pastFirstExercise(
+  steps: readonly { type: string }[],
+  currentStepIndex: number,
+): boolean {
+  const first = steps.findIndex((step) => step.type === "exercise");
+  return first >= 0 && currentStepIndex > first;
 }
 
 export default function LessonExamNotice({
-    lessonMode,
-    progress,
-    steps = [],
-    currentStepIndex = 0,
+  lessonMode,
+  progress,
+  steps = [],
+  currentStepIndex = 0,
 }: LessonExamNoticeProps) {
-    const {t} = useI18n();
-    if (lessonMode !== "exam" || runHasAnswer(progress)) return null;
-    if (pastFirstExercise(steps, currentStepIndex)) return null;
-    return (
-        <p
-            role="note"
-            data-testid="lesson-exam-notice"
-            className="m-0 flex items-center gap-2 px-2 text-sm text-[var(--fg-secondary)]"
-        >
-            <GraduationCap size={16} aria-hidden="true" />
-            {t(
-                "lesson.exam.start_notice",
-                "Exam: you only see at the end whether an answer was right, and you cannot go back.",
-            )}
-        </p>
-    );
+  const { t } = useI18n();
+  if (lessonMode !== "exam" || runHasAnswer(progress)) return null;
+  if (pastFirstExercise(steps, currentStepIndex)) return null;
+  return (
+    <p
+      role="note"
+      data-testid="lesson-exam-notice"
+      className="m-0 flex items-center gap-2 px-2 text-sm text-[var(--fg-secondary)]"
+    >
+      <GraduationCap size={16} aria-hidden="true" />
+      {t(
+        "lesson.exam.start_notice",
+        "Exam: you only see at the end whether an answer was right, and you cannot go back.",
+      )}
+    </p>
+  );
 }

@@ -57,7 +57,10 @@ describe("matchesQuery", () => {
   });
 
   it("matches tags and description", () => {
-    const set = makeSet({ description: "Künstliche Intelligenz", tags: ["llm"] });
+    const set = makeSet({
+      description: "Künstliche Intelligenz",
+      tags: ["llm"],
+    });
     expect(matchesQuery(set, normalizeSearchText("intelligenz"))).toBe(true);
     expect(matchesQuery(set, normalizeSearchText("llm"))).toBe(true);
   });
@@ -68,7 +71,11 @@ describe("matchesQuery", () => {
 
   it("includes the UI-language names of the pair in the haystack (EXP-048 #2329)", () => {
     // A German-authored Spanish set: the visible name is "Spanisch A1".
-    const set = makeSet({ name: "Spanisch A1", source_language: "de", target_language: "es" });
+    const set = makeSet({
+      name: "Spanisch A1",
+      source_language: "de",
+      target_language: "es",
+    });
     const names = (code: string): string =>
       ({ de: "German", es: "Spanish" })[code] ?? code;
     // Without the resolver, the English SOURCE-language name "German" is not in
@@ -104,15 +111,23 @@ describe("matchesQuery — typo tolerance (EXP-048 #2336, Schwelle bewusst über
   it("still requires EVERY query token to match (precision kept)", () => {
     const set = makeSet({ name: "Spanisch A1", description: "", tags: [] });
     // First token fuzzy-matches, second is unrelated: no overall match.
-    expect(matchesQuery(set, normalizeSearchText("spanissch python"))).toBe(false);
+    expect(matchesQuery(set, normalizeSearchText("spanissch python"))).toBe(
+      false,
+    );
   });
 
   it("fuzzy-matches against the resolved UI-language names too (EXP-048 #2329 + #2336)", () => {
-    const set = makeSet({ name: "Spanisch A1", source_language: "de", target_language: "es" });
+    const set = makeSet({
+      name: "Spanisch A1",
+      source_language: "de",
+      target_language: "es",
+    });
     const names = (code: string): string =>
       ({ de: "German", es: "Spanish" })[code] ?? code;
     // "spanicsh" -> "spanish" (delete one char, distance 1) via the resolved name.
-    expect(matchesQuery(set, normalizeSearchText("spanicsh"), names)).toBe(true);
+    expect(matchesQuery(set, normalizeSearchText("spanicsh"), names)).toBe(
+      true,
+    );
   });
 });
 
@@ -133,28 +148,48 @@ describe("queryDiscoverSets — typo ranking (EXP-048 #2336, Schwelle bewusst ü
 describe("passesFilters", () => {
   it("sourceLanguage matches the source (instruction) language only", () => {
     const set = makeSet({ source_language: "de", target_language: "es" });
-    expect(passesFilters(set, { ...EMPTY_FILTERS, sourceLanguage: "de" })).toBe(true);
+    expect(passesFilters(set, { ...EMPTY_FILTERS, sourceLanguage: "de" })).toBe(
+      true,
+    );
     // The target language must NOT satisfy the source-language facet.
-    expect(passesFilters(set, { ...EMPTY_FILTERS, sourceLanguage: "es" })).toBe(false);
-    expect(passesFilters(set, { ...EMPTY_FILTERS, sourceLanguage: "fr" })).toBe(false);
+    expect(passesFilters(set, { ...EMPTY_FILTERS, sourceLanguage: "es" })).toBe(
+      false,
+    );
+    expect(passesFilters(set, { ...EMPTY_FILTERS, sourceLanguage: "fr" })).toBe(
+      false,
+    );
     // Empty = all languages.
-    expect(passesFilters(set, { ...EMPTY_FILTERS, sourceLanguage: "" })).toBe(true);
+    expect(passesFilters(set, { ...EMPTY_FILTERS, sourceLanguage: "" })).toBe(
+      true,
+    );
   });
 
   it("targetLanguage matches the target (learned) language only (EXP-048 #2322)", () => {
     const set = makeSet({ source_language: "de", target_language: "es" });
-    expect(passesFilters(set, { ...EMPTY_FILTERS, targetLanguage: "es" })).toBe(true);
+    expect(passesFilters(set, { ...EMPTY_FILTERS, targetLanguage: "es" })).toBe(
+      true,
+    );
     // The source language must NOT satisfy the target-language facet.
-    expect(passesFilters(set, { ...EMPTY_FILTERS, targetLanguage: "de" })).toBe(false);
-    expect(passesFilters(set, { ...EMPTY_FILTERS, targetLanguage: "fr" })).toBe(false);
+    expect(passesFilters(set, { ...EMPTY_FILTERS, targetLanguage: "de" })).toBe(
+      false,
+    );
+    expect(passesFilters(set, { ...EMPTY_FILTERS, targetLanguage: "fr" })).toBe(
+      false,
+    );
     // Empty = every target.
-    expect(passesFilters(set, { ...EMPTY_FILTERS, targetLanguage: "" })).toBe(true);
+    expect(passesFilters(set, { ...EMPTY_FILTERS, targetLanguage: "" })).toBe(
+      true,
+    );
   });
 
   it("source matches the set's repo_url exactly (EXP-048 #2330)", () => {
     const set = makeSet({ repo_url: "owner/repo" });
-    expect(passesFilters(set, { ...EMPTY_FILTERS, source: "owner/repo" })).toBe(true);
-    expect(passesFilters(set, { ...EMPTY_FILTERS, source: "other/repo" })).toBe(false);
+    expect(passesFilters(set, { ...EMPTY_FILTERS, source: "owner/repo" })).toBe(
+      true,
+    );
+    expect(passesFilters(set, { ...EMPTY_FILTERS, source: "other/repo" })).toBe(
+      false,
+    );
     expect(passesFilters(set, { ...EMPTY_FILTERS, source: "" })).toBe(true);
   });
 
@@ -163,13 +198,30 @@ describe("passesFilters", () => {
     expect(passesFilters(set, { ...EMPTY_FILTERS, level: "b1" })).toBe(true);
     expect(passesFilters(set, { ...EMPTY_FILTERS, level: "a1" })).toBe(false);
     expect(passesFilters(set, { ...EMPTY_FILTERS, domain: "ai" })).toBe(true);
-    expect(passesFilters(set, { ...EMPTY_FILTERS, domain: "language" })).toBe(false);
+    expect(passesFilters(set, { ...EMPTY_FILTERS, domain: "language" })).toBe(
+      false,
+    );
   });
 
   it("trust is a minimum level", () => {
-    expect(passesFilters(makeSet({ trust_level: 3 }), { ...EMPTY_FILTERS, trust: "1" })).toBe(true);
-    expect(passesFilters(makeSet({ trust_level: 1 }), { ...EMPTY_FILTERS, trust: "3" })).toBe(false);
-    expect(passesFilters(makeSet({ trust_level: 2 }), { ...EMPTY_FILTERS, trust: "2" })).toBe(true);
+    expect(
+      passesFilters(makeSet({ trust_level: 3 }), {
+        ...EMPTY_FILTERS,
+        trust: "1",
+      }),
+    ).toBe(true);
+    expect(
+      passesFilters(makeSet({ trust_level: 1 }), {
+        ...EMPTY_FILTERS,
+        trust: "3",
+      }),
+    ).toBe(false);
+    expect(
+      passesFilters(makeSet({ trust_level: 2 }), {
+        ...EMPTY_FILTERS,
+        trust: "2",
+      }),
+    ).toBe(true);
   });
 
   it("review status is an exact match; empty = all (EXP-048 #2321)", () => {
@@ -177,45 +229,105 @@ describe("passesFilters", () => {
     const generated = makeSet({ review_status: "generated" });
     const reviewed = makeSet({ review_status: "reviewed" });
     // "Ohne Maschinen-Sets" keeps only hand-written sets (generated + reviewed out).
-    expect(passesFilters(authored, { ...EMPTY_FILTERS, reviewStatus: "authored" })).toBe(true);
-    expect(passesFilters(generated, { ...EMPTY_FILTERS, reviewStatus: "authored" })).toBe(false);
-    expect(passesFilters(reviewed, { ...EMPTY_FILTERS, reviewStatus: "authored" })).toBe(false);
+    expect(
+      passesFilters(authored, { ...EMPTY_FILTERS, reviewStatus: "authored" }),
+    ).toBe(true);
+    expect(
+      passesFilters(generated, { ...EMPTY_FILTERS, reviewStatus: "authored" }),
+    ).toBe(false);
+    expect(
+      passesFilters(reviewed, { ...EMPTY_FILTERS, reviewStatus: "authored" }),
+    ).toBe(false);
     // "Nur durchgesehen" keeps only reviewed machine sets.
-    expect(passesFilters(reviewed, { ...EMPTY_FILTERS, reviewStatus: "reviewed" })).toBe(true);
-    expect(passesFilters(generated, { ...EMPTY_FILTERS, reviewStatus: "reviewed" })).toBe(false);
+    expect(
+      passesFilters(reviewed, { ...EMPTY_FILTERS, reviewStatus: "reviewed" }),
+    ).toBe(true);
+    expect(
+      passesFilters(generated, { ...EMPTY_FILTERS, reviewStatus: "reviewed" }),
+    ).toBe(false);
     // Empty = every review standing.
-    expect(passesFilters(generated, { ...EMPTY_FILTERS, reviewStatus: "" })).toBe(true);
+    expect(
+      passesFilters(generated, { ...EMPTY_FILTERS, reviewStatus: "" }),
+    ).toBe(true);
   });
 
   it("entry 'language' keeps language sets, 'knowledge' the inverse, '' both (#2331)", () => {
-    const lang = makeSet({ id: "es", domain: "language", source_language: "de", target_language: "es" });
-    const knowSameLang = makeSet({ id: "psy", domain: "psychology", source_language: "de", target_language: "de" });
-    const knowDomainPair = makeSet({ id: "prog", domain: "programming", source_language: "de", target_language: "es" });
+    const lang = makeSet({
+      id: "es",
+      domain: "language",
+      source_language: "de",
+      target_language: "es",
+    });
+    const knowSameLang = makeSet({
+      id: "psy",
+      domain: "psychology",
+      source_language: "de",
+      target_language: "de",
+    });
+    const knowDomainPair = makeSet({
+      id: "prog",
+      domain: "programming",
+      source_language: "de",
+      target_language: "es",
+    });
     // "Sprache lernen": only the clean language pair.
-    expect(passesFilters(lang, { ...EMPTY_FILTERS, entry: "language" })).toBe(true);
-    expect(passesFilters(knowSameLang, { ...EMPTY_FILTERS, entry: "language" })).toBe(false);
-    expect(passesFilters(knowDomainPair, { ...EMPTY_FILTERS, entry: "language" })).toBe(false);
+    expect(passesFilters(lang, { ...EMPTY_FILTERS, entry: "language" })).toBe(
+      true,
+    );
+    expect(
+      passesFilters(knowSameLang, { ...EMPTY_FILTERS, entry: "language" }),
+    ).toBe(false);
+    expect(
+      passesFilters(knowDomainPair, { ...EMPTY_FILTERS, entry: "language" }),
+    ).toBe(false);
     // "Fachgebiet": the inverse (non-language domain OR same-language pair).
-    expect(passesFilters(knowSameLang, { ...EMPTY_FILTERS, entry: "knowledge" })).toBe(true);
-    expect(passesFilters(knowDomainPair, { ...EMPTY_FILTERS, entry: "knowledge" })).toBe(true);
-    expect(passesFilters(lang, { ...EMPTY_FILTERS, entry: "knowledge" })).toBe(false);
+    expect(
+      passesFilters(knowSameLang, { ...EMPTY_FILTERS, entry: "knowledge" }),
+    ).toBe(true);
+    expect(
+      passesFilters(knowDomainPair, { ...EMPTY_FILTERS, entry: "knowledge" }),
+    ).toBe(true);
+    expect(passesFilters(lang, { ...EMPTY_FILTERS, entry: "knowledge" })).toBe(
+      false,
+    );
     // "Alles": no entry filter.
     expect(passesFilters(lang, { ...EMPTY_FILTERS, entry: "" })).toBe(true);
-    expect(passesFilters(knowSameLang, { ...EMPTY_FILTERS, entry: "" })).toBe(true);
+    expect(passesFilters(knowSameLang, { ...EMPTY_FILTERS, entry: "" })).toBe(
+      true,
+    );
   });
 
   it("surfaces a Mischfall: a language-domain set with source==target is not a clean language set (#2331)", () => {
     // The convention (domain=="language" <=> source!=target) is pinned by the
     // entry filter: a broken "language" set (source==target) is caught by the
     // knowledge rule, so it cannot hide silently in the language entry.
-    const mischfall = makeSet({ domain: "language", source_language: "de", target_language: "de" });
-    expect(passesFilters(mischfall, { ...EMPTY_FILTERS, entry: "language" })).toBe(false);
-    expect(passesFilters(mischfall, { ...EMPTY_FILTERS, entry: "knowledge" })).toBe(true);
+    const mischfall = makeSet({
+      domain: "language",
+      source_language: "de",
+      target_language: "de",
+    });
+    expect(
+      passesFilters(mischfall, { ...EMPTY_FILTERS, entry: "language" }),
+    ).toBe(false);
+    expect(
+      passesFilters(mischfall, { ...EMPTY_FILTERS, entry: "knowledge" }),
+    ).toBe(true);
   });
 
   it("combines facets with AND", () => {
-    const set = makeSet({ level: "a1", domain: "language", trust_level: 3, review_status: "reviewed" });
-    const f: DiscoverFilters = { ...EMPTY_FILTERS, level: "a1", domain: "language", trust: "2", reviewStatus: "reviewed" };
+    const set = makeSet({
+      level: "a1",
+      domain: "language",
+      trust_level: 3,
+      review_status: "reviewed",
+    });
+    const f: DiscoverFilters = {
+      ...EMPTY_FILTERS,
+      level: "a1",
+      domain: "language",
+      trust: "2",
+      reviewStatus: "reviewed",
+    };
     expect(passesFilters(set, f)).toBe(true);
     expect(passesFilters({ ...set, level: "a2" }, f)).toBe(false);
   });
@@ -223,9 +335,15 @@ describe("passesFilters", () => {
 
 describe("hasReviewableSets", () => {
   it("true only when the catalogue carries a generated or reviewed set", () => {
-    expect(hasReviewableSets([makeSet({ review_status: "authored" })])).toBe(false);
-    expect(hasReviewableSets([makeSet({ review_status: "generated" })])).toBe(true);
-    expect(hasReviewableSets([makeSet({ review_status: "reviewed" })])).toBe(true);
+    expect(hasReviewableSets([makeSet({ review_status: "authored" })])).toBe(
+      false,
+    );
+    expect(hasReviewableSets([makeSet({ review_status: "generated" })])).toBe(
+      true,
+    );
+    expect(hasReviewableSets([makeSet({ review_status: "reviewed" })])).toBe(
+      true,
+    );
     expect(hasReviewableSets([])).toBe(false);
   });
 });
@@ -251,15 +369,25 @@ describe("availableLanguagePairs (EXP-048 #2337, Schwelle bewusst überschritten
 
   it("returns an empty list when no cross-language pairs exist", () => {
     expect(
-      availableLanguagePairs([makeSet({ source_language: "de", target_language: "de" })]),
+      availableLanguagePairs([
+        makeSet({ source_language: "de", target_language: "de" }),
+      ]),
     ).toEqual([]);
   });
 });
 
 describe("sortDiscoverSets", () => {
   it("newest: updated_at desc, nulls last", () => {
-    const a = makeSet({ id: "a", name: "A", updated_at: "2026-01-01T00:00:00Z" });
-    const b = makeSet({ id: "b", name: "B", updated_at: "2026-06-01T00:00:00Z" });
+    const a = makeSet({
+      id: "a",
+      name: "A",
+      updated_at: "2026-01-01T00:00:00Z",
+    });
+    const b = makeSet({
+      id: "b",
+      name: "B",
+      updated_at: "2026-06-01T00:00:00Z",
+    });
     const c = makeSet({ id: "c", name: "C", updated_at: null });
     const sorted = sortDiscoverSets([a, b, c], "newest", "");
     expect(sorted.map((s) => s.id)).toEqual(["b", "a", "c"]);
@@ -268,24 +396,40 @@ describe("sortDiscoverSets", () => {
   it("lessons: lesson_count desc", () => {
     const a = makeSet({ id: "a", lesson_count: 5 });
     const b = makeSet({ id: "b", lesson_count: 20 });
-    expect(sortDiscoverSets([a, b], "lessons", "").map((s) => s.id)).toEqual(["b", "a"]);
+    expect(sortDiscoverSets([a, b], "lessons", "").map((s) => s.id)).toEqual([
+      "b",
+      "a",
+    ]);
   });
 
   it("relevance with a query ranks name match above description", () => {
     const nameHit = makeSet({ id: "n", name: "Spanisch A1", description: "x" });
-    const descHit = makeSet({ id: "d", name: "Kurs", description: "Spanisch lernen" });
-    const sorted = sortDiscoverSets([descHit, nameHit], "relevance", "spanisch");
+    const descHit = makeSet({
+      id: "d",
+      name: "Kurs",
+      description: "Spanisch lernen",
+    });
+    const sorted = sortDiscoverSets(
+      [descHit, nameHit],
+      "relevance",
+      "spanisch",
+    );
     expect(sorted[0].id).toBe("n");
   });
 
   it("relevance without a query falls back to trust then name", () => {
     const lowTrust = makeSet({ id: "l", name: "A", trust_level: 0 });
     const highTrust = makeSet({ id: "h", name: "B", trust_level: 3 });
-    expect(sortDiscoverSets([lowTrust, highTrust], "relevance", "").map((s) => s.id)).toEqual(["h", "l"]);
+    expect(
+      sortDiscoverSets([lowTrust, highTrust], "relevance", "").map((s) => s.id),
+    ).toEqual(["h", "l"]);
   });
 
   it("does not mutate the input array", () => {
-    const input = [makeSet({ id: "a", lesson_count: 1 }), makeSet({ id: "b", lesson_count: 2 })];
+    const input = [
+      makeSet({ id: "a", lesson_count: 1 }),
+      makeSet({ id: "b", lesson_count: 2 }),
+    ];
     const snapshot = input.map((s) => s.id);
     sortDiscoverSets(input, "lessons", "");
     expect(input.map((s) => s.id)).toEqual(snapshot);
@@ -295,9 +439,24 @@ describe("sortDiscoverSets", () => {
 describe("queryDiscoverSets", () => {
   it("filters then sorts", () => {
     const sets = [
-      makeSet({ id: "es", name: "Spanisch", target_language: "es", lesson_count: 5 }),
-      makeSet({ id: "fr", name: "Französisch", target_language: "fr", lesson_count: 20 }),
-      makeSet({ id: "py", name: "Python", domain: "programming", lesson_count: 9 }),
+      makeSet({
+        id: "es",
+        name: "Spanisch",
+        target_language: "es",
+        lesson_count: 5,
+      }),
+      makeSet({
+        id: "fr",
+        name: "Französisch",
+        target_language: "fr",
+        lesson_count: 20,
+      }),
+      makeSet({
+        id: "py",
+        name: "Python",
+        domain: "programming",
+        lesson_count: 9,
+      }),
     ];
     const result = queryDiscoverSets(
       sets,
@@ -325,17 +484,26 @@ describe("queryDiscoverSets", () => {
 
 describe("available* option helpers", () => {
   const sets = [
-    makeSet({ source_language: "de", target_language: "es", level: "a1", domain: "language" }),
-    makeSet({ source_language: "en", target_language: "es", level: "b1", domain: "ai" }),
+    makeSet({
+      source_language: "de",
+      target_language: "es",
+      level: "a1",
+      domain: "language",
+    }),
+    makeSet({
+      source_language: "en",
+      target_language: "es",
+      level: "b1",
+      domain: "ai",
+    }),
   ];
   it("source languages: distinct SOURCE codes only, sorted (target ignored)", () => {
     expect(availableSourceLanguages(sets)).toEqual(["de", "en"]);
   });
   it("ignores sets with an empty source language", () => {
-    expect(availableSourceLanguages([...sets, makeSet({ source_language: "" })])).toEqual([
-      "de",
-      "en",
-    ]);
+    expect(
+      availableSourceLanguages([...sets, makeSet({ source_language: "" })]),
+    ).toEqual(["de", "en"]);
   });
   it("counts sets per source language", () => {
     const counted = [
@@ -386,17 +554,38 @@ describe("available* option helpers", () => {
 
 describe("relaxationHints (EXP-048 #2324)", () => {
   const sets = [
-    makeSet({ id: "es-a1", target_language: "es", level: "a1", domain: "language" }),
-    makeSet({ id: "es-a2", target_language: "es", level: "a2", domain: "language" }),
-    makeSet({ id: "fr-a1", target_language: "fr", level: "a1", domain: "language" }),
+    makeSet({
+      id: "es-a1",
+      target_language: "es",
+      level: "a1",
+      domain: "language",
+    }),
+    makeSet({
+      id: "es-a2",
+      target_language: "es",
+      level: "a2",
+      domain: "language",
+    }),
+    makeSet({
+      id: "fr-a1",
+      target_language: "fr",
+      level: "a1",
+      domain: "language",
+    }),
   ];
 
   it("offers each active facet whose removal yields results, most first", () => {
     // Active target=ja (no match) + level=a1 -> zero results.
-    const filters: DiscoverFilters = { ...EMPTY_FILTERS, targetLanguage: "ja", level: "a1" };
+    const filters: DiscoverFilters = {
+      ...EMPTY_FILTERS,
+      targetLanguage: "ja",
+      level: "a1",
+    };
     expect(queryDiscoverSets(sets, filters, "relevance")).toHaveLength(0);
     // Clearing target keeps the two a1 sets; clearing level keeps 0 (still ja).
-    expect(relaxationHints(sets, filters)).toEqual([{ facet: "targetLanguage", count: 2 }]);
+    expect(relaxationHints(sets, filters)).toEqual([
+      { facet: "targetLanguage", count: 2 },
+    ]);
   });
 
   it("sorts multiple viable relaxations by their yield (most first)", () => {
@@ -406,7 +595,11 @@ describe("relaxationHints (EXP-048 #2324)", () => {
       makeSet({ id: "fr-2", target_language: "fr", level: "a2" }),
     ];
     // target=es AND level=a2 -> 0 (es sets are a1, the a2 set is fr).
-    const filters: DiscoverFilters = { ...EMPTY_FILTERS, targetLanguage: "es", level: "a2" };
+    const filters: DiscoverFilters = {
+      ...EMPTY_FILTERS,
+      targetLanguage: "es",
+      level: "a2",
+    };
     expect(queryDiscoverSets(twoWay, filters, "relevance")).toHaveLength(0);
     // Clear level -> target es keeps 2; clear target -> level a2 keeps 1.
     expect(relaxationHints(twoWay, filters)).toEqual([
@@ -416,7 +609,11 @@ describe("relaxationHints (EXP-048 #2324)", () => {
   });
 
   it("returns nothing when no single relaxation helps", () => {
-    const filters: DiscoverFilters = { ...EMPTY_FILTERS, targetLanguage: "ja", level: "b2" };
+    const filters: DiscoverFilters = {
+      ...EMPTY_FILTERS,
+      targetLanguage: "ja",
+      level: "b2",
+    };
     expect(relaxationHints(sets, filters)).toEqual([]);
   });
 
@@ -433,7 +630,9 @@ describe("relaxationHints (EXP-048 #2324)", () => {
 
 describe("discoverSetKey", () => {
   it("combines repo source and set id", () => {
-    expect(discoverSetKey({ repo_url: "owner/repo", id: "es-a1" })).toBe("owner/repo::es-a1");
+    expect(discoverSetKey({ repo_url: "owner/repo", id: "es-a1" })).toBe(
+      "owner/repo::es-a1",
+    );
   });
 });
 
@@ -441,22 +640,33 @@ describe("isSetDownloaded", () => {
   it("matches a cached set by source + id", () => {
     const set = makeSet({ id: "es-a1", repo_url: "owner/repo" });
     expect(
-      isSetDownloaded(set, [{ source: "owner/repo", id: "es-a1", cached_version: "1.0.0" }]),
+      isSetDownloaded(set, [
+        { source: "owner/repo", id: "es-a1", cached_version: "1.0.0" },
+      ]),
     ).toBe(true);
   });
 
   it("does not match an uncached (cached_version null) row", () => {
     const set = makeSet({ id: "es-a1", repo_url: "owner/repo" });
     expect(
-      isSetDownloaded(set, [{ source: "owner/repo", id: "es-a1", cached_version: null }]),
+      isSetDownloaded(set, [
+        { source: "owner/repo", id: "es-a1", cached_version: null },
+      ]),
     ).toBe(false);
   });
 
   it("matches official content cached under a bundled source", () => {
-    const set = makeSet({ id: "fr-a1", repo_url: "astrapi69/adaptive-learner-content" });
+    const set = makeSet({
+      id: "fr-a1",
+      repo_url: "astrapi69/adaptive-learner-content",
+    });
     expect(
       isSetDownloaded(set, [
-        { source: "bundled:adaptive-learner-content", id: "fr-a1", cached_version: "1.0.0" },
+        {
+          source: "bundled:adaptive-learner-content",
+          id: "fr-a1",
+          cached_version: "1.0.0",
+        },
       ]),
     ).toBe(true);
   });
@@ -464,7 +674,9 @@ describe("isSetDownloaded", () => {
   it("does not cross-match different user repos with the same id", () => {
     const set = makeSet({ id: "x", repo_url: "alice/repo" });
     expect(
-      isSetDownloaded(set, [{ source: "bob/repo", id: "x", cached_version: "1.0.0" }]),
+      isSetDownloaded(set, [
+        { source: "bob/repo", id: "x", cached_version: "1.0.0" },
+      ]),
     ).toBe(false);
   });
 });

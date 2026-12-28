@@ -42,18 +42,21 @@ describe("TabBar (#3012)", () => {
     const bar = screen.getByTestId("content-hub-tabs");
     expect(bar).toHaveAttribute("role", "tablist");
     expect(bar).toHaveAttribute("aria-label", "Inhalte");
-    expect(screen.getAllByRole("tab").map((t) => t.getAttribute("data-testid"))).toEqual([
-      "content-tab-a",
-      "content-tab-b",
-      "content-tab-c",
-    ]);
+    expect(
+      screen.getAllByRole("tab").map((t) => t.getAttribute("data-testid")),
+    ).toEqual(["content-tab-a", "content-tab-b", "content-tab-c"]);
   });
 
   it("marks exactly the active tab as selected", () => {
     renderBar({ active: "b" });
-    expect(screen.getByTestId("content-tab-b")).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByTestId("content-tab-b")).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
     expect(
-      screen.getAllByRole("tab").filter((t) => t.getAttribute("aria-selected") === "true"),
+      screen
+        .getAllByRole("tab")
+        .filter((t) => t.getAttribute("aria-selected") === "true"),
     ).toHaveLength(1);
   });
 

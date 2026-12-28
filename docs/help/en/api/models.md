@@ -250,6 +250,8 @@ The wire form is the lowercase string value (e.g.
 | ProjectTag | project_tags | v1.9.0 | M:N (LearningProject, Tag) |
 | UserXP | user_xp | v1.16.0 | XP + level singleton per user |
 | XpPurchase | xp_purchases | v2.17.0 | One XP purchase (avatar frame, mascot variant, arcade game); ownership derives from it |
+| DueReview | due_reviews | v2.20.0 | One answer given while its element was due; the retention figure is computed from it |
+| ReviewRun | review_runs | v2.20.0 | The time of one review run; learning time is lesson time plus review time |
 | Badge | badges | v1.16.0 | Badge catalog (seeded from YAML) |
 | UserBadge | user_badges | v1.16.0 | Earned-badge record (append-only) |
 | UserStreak | user_streaks | v1.16.0 | Streak state + freezes + weekend mode |

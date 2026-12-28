@@ -18,7 +18,7 @@
  * when the iframe is torn down mid-dialog.
  */
 
-import {markdownToHtml} from "./markdown-to-html";
+import { markdownToHtml } from "./markdown-to-html";
 
 const PRINT_CSS = `
 * { box-sizing: border-box; }
@@ -108,10 +108,7 @@ em { color: #4b5563; }
 `;
 
 function escapeForTitle(s: string): string {
-    return s
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 /**
@@ -119,19 +116,19 @@ function escapeForTitle(s: string): string {
  * title is read by the browser when the user saves to PDF.
  */
 export function buildPrintHtml(htmlBody: string, title: string): string {
-    return [
-        "<!DOCTYPE html>",
-        `<html lang="en">`,
-        "<head>",
-        `<meta charset="utf-8">`,
-        `<title>${escapeForTitle(title)}</title>`,
-        `<style>${PRINT_CSS}</style>`,
-        "</head>",
-        "<body>",
-        htmlBody,
-        "</body>",
-        "</html>",
-    ].join("\n");
+  return [
+    "<!DOCTYPE html>",
+    `<html lang="en">`,
+    "<head>",
+    `<meta charset="utf-8">`,
+    `<title>${escapeForTitle(title)}</title>`,
+    `<style>${PRINT_CSS}</style>`,
+    "</head>",
+    "<body>",
+    htmlBody,
+    "</body>",
+    "</html>",
+  ].join("\n");
 }
 
 /**
@@ -139,7 +136,7 @@ export function buildPrintHtml(htmlBody: string, title: string): string {
  * document. Exposed for tests + iframe injection.
  */
 export function markdownToPrintHtml(markdown: string, title: string): string {
-    return buildPrintHtml(markdownToHtml(markdown), title);
+  return buildPrintHtml(markdownToHtml(markdown), title);
 }
 
 /**
@@ -153,40 +150,40 @@ export function markdownToPrintHtml(markdown: string, title: string): string {
  * dialog to capture the document.
  */
 export async function openPrintWindow(
-    markdown: string,
-    title: string,
+  markdown: string,
+  title: string,
 ): Promise<void> {
-    const html = markdownToPrintHtml(markdown, title);
-    const iframe = document.createElement("iframe");
-    iframe.style.position = "fixed";
-    iframe.style.right = "0";
-    iframe.style.bottom = "0";
-    iframe.style.width = "0";
-    iframe.style.height = "0";
-    iframe.style.border = "0";
-    iframe.setAttribute("aria-hidden", "true");
-    iframe.title = title;
-    document.body.appendChild(iframe);
+  const html = markdownToPrintHtml(markdown, title);
+  const iframe = document.createElement("iframe");
+  iframe.style.position = "fixed";
+  iframe.style.right = "0";
+  iframe.style.bottom = "0";
+  iframe.style.width = "0";
+  iframe.style.height = "0";
+  iframe.style.border = "0";
+  iframe.setAttribute("aria-hidden", "true");
+  iframe.title = title;
+  document.body.appendChild(iframe);
 
-    const win = iframe.contentWindow;
-    const doc = iframe.contentDocument;
-    if (!win || !doc) {
-        document.body.removeChild(iframe);
-        throw new Error("Could not open print window");
+  const win = iframe.contentWindow;
+  const doc = iframe.contentDocument;
+  if (!win || !doc) {
+    document.body.removeChild(iframe);
+    throw new Error("Could not open print window");
+  }
+  doc.open();
+  doc.write(html);
+  doc.close();
+  // Wait one tick so the document parses + applies styles before
+  // print() snapshots it.
+  await new Promise<void>((resolve) => setTimeout(resolve, 50));
+  win.focus();
+  win.print();
+  // Leave the iframe attached long enough for the print dialog
+  // to render the document, then clean up.
+  setTimeout(() => {
+    if (iframe.parentNode) {
+      iframe.parentNode.removeChild(iframe);
     }
-    doc.open();
-    doc.write(html);
-    doc.close();
-    // Wait one tick so the document parses + applies styles before
-    // print() snapshots it.
-    await new Promise<void>((resolve) => setTimeout(resolve, 50));
-    win.focus();
-    win.print();
-    // Leave the iframe attached long enough for the print dialog
-    // to render the document, then clean up.
-    setTimeout(() => {
-        if (iframe.parentNode) {
-            iframe.parentNode.removeChild(iframe);
-        }
-    }, 2000);
+  }, 2000);
 }

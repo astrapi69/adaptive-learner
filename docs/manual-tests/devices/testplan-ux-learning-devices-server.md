@@ -1,7 +1,7 @@
 # Testplan: Lernen — Geräte, Themes, Server, Avatar, Runner-Hülle, AI — PRIO 4
 
 - **PRIO**: 4 (enthält intern PRIO 5–11 für Geräte-spezifische und optionale Abschnitte)
-- **Issues**: #3377, #3806, #3436, #3812, #3840, #1896, #2693, #1765, #1769, #2512, #2320-#2324, #1569, #1928, #2666, #3760, #3805, #3765, #3782, #1357, #1873, #2266, #2409, #3113, #3807, #3139, #3878, #3802, #3843, #3854, #3858, #2840, #2848, #2862, #2850, #3170, #3169, #3499, #3196, #3224, #2761, #2039, #2050, #2061, #2064, #2172, #2173, #2210, #2212, #2367, #2573, #3244, #3803
+- **Issues**: #3377, #3806, #3436, #3812, #3840, #1896, #2693, #1765, #1769, #2512, #2320-#2324, #1569, #1928, #2666, #3760, #3805, #3765, #3782, #1357, #1873, #2266, #2409, #3113, #3807, #3139, #3878, #3802, #3843, #3854, #3858, #2840, #2848, #2862, #2850, #3170, #3169, #3499, #3196, #3224, #2761, #2039, #2050, #2061, #2064, #2172, #2173, #2210, #2212, #2367, #2573, #3244, #3803, #4169, #4170
 - **Stand**: offen
 - **Zuletzt geprüft**: –
 
@@ -165,6 +165,15 @@
 | TC-0996 | „Automatisch vorlesen" eingeschaltet: Browser ganz schließen, neu öffnen, die Lektion direkt vom Dashboard aus öffnen, ohne vorher die Einstellungen zu besuchen: schon den ersten Schritt liest die Systemstimme, nicht „Google Deutsch", und R liest danach ebenso mit ihr | | | |
 | TC-0997 | In der Liste „Google Deutsch" wählen: Knopf, Taste R und „Alle vorlesen" lesen mit „Google Deutsch" (die eigene Wahl gilt, auch für eine Online-Stimme) | | | |
 | TC-0998 | Chrome unter Linux (bietet von sich aus nur Online-Stimmen an): mit „Standard (auto)" liest die App weiterhin vor, dann mit „Google Deutsch" | | | |
+
+#### TS-0145 Vorlesen ohne Stimme für die Sprache (#4169, #4170)
+
+> Die in den Einstellungen gewählte Stimme liest nur Texte ihrer eigenen Sprache. Bietet das Gerät für die Sprache, die vorgelesen würde, keine Stimme an, sind „Alle vorlesen" und die Vorlese-Knöpfe ausgegraut; ihr Tooltip und der Hinweis in der Vorleseleiste nennen den Grund.
+
+| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
+|----|---------|---------------------|----|-----|
+| TC-1042 | Einstellungen > Lernen > Vorlesen und Diktieren: eine deutsche Stimme wählen, dann eine englische Lektion öffnen und den Theorieschritt mit dem Vorlese-Knopf vorlesen lassen: es liest eine englische Stimme, nicht die gewählte deutsche | | | |
+| TC-1043 | Eine Lektion in einer Sprache öffnen, für die das Gerät keine Stimme hat (zum Beispiel Griechisch unter Windows ohne griechisches Sprachpaket): der Vorlese-Knopf des Theorieschritts, die Vorlese-Knöpfe in den Übungen und „Alle vorlesen" sind ausgegraut, ihr Tooltip nennt „Keine Stimme für el verfügbar", und der Hinweis in der Vorleseleiste steht schon vor dem ersten Vorlesen da | | | |
 
 #### TS-0133 Hinweis „Als App installieren" als Karte im Dashboard (#3765)
 

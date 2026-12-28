@@ -97,11 +97,18 @@ function mountHook() {
 beforeEach(() => {
   deleteSetMock.mockReset().mockResolvedValue(undefined);
   deleteSetsMock.mockReset().mockResolvedValue(undefined);
-  listProgressMock.mockReset().mockResolvedValue([
-    { id: "lp-1", source: "jane/repo", set_id: "waehrung" },
-  ]);
+  listProgressMock
+    .mockReset()
+    .mockResolvedValue([
+      { id: "lp-1", source: "jane/repo", set_id: "waehrung" },
+    ]);
   listErrorsMock.mockReset().mockResolvedValue([
-    { set_id: "waehrung", lesson_id: "01", exercise_id: "e1", element_key: "geld" },
+    {
+      set_id: "waehrung",
+      lesson_id: "01",
+      exercise_id: "e1",
+      element_key: "geld",
+    },
   ]);
   listSetsMock.mockReset().mockResolvedValue({
     sets: [{ source: "jane/repo", id: "waehrung", cached_version: "1.0.0" }],
@@ -116,14 +123,14 @@ beforeEach(() => {
   listLessonsMock.mockReset().mockResolvedValue({
     lessons: ["01-intro.json", "02-body.json"],
   });
-  getLessonMock.mockReset().mockImplementation(
-    async (_s: string, _i: string, f: string) => ({
+  getLessonMock
+    .mockReset()
+    .mockImplementation(async (_s: string, _i: string, f: string) => ({
       id: f.replace(/\.json$/, ""),
       title: f,
       cards: [],
       steps: [],
-    }),
-  );
+    }));
   localStorage.clear();
 });
 
@@ -189,7 +196,9 @@ describe("single-lesson delete (#2064)", () => {
   const userSet = () =>
     entry({ source: "user-generated", id: "book42", lesson_count: 2 });
 
-  function openLessonTarget(result: { current: ReturnType<typeof useContentSetActions> }) {
+  function openLessonTarget(result: {
+    current: ReturnType<typeof useContentSetActions>;
+  }) {
     act(() =>
       result.current.setDeleteLessonTarget({
         entry: userSet(),
@@ -215,8 +224,18 @@ describe("single-lesson delete (#2064)", () => {
       },
     ]);
     listErrorsMock.mockResolvedValue([
-      { set_id: "book42", lesson_id: "01-intro.json", exercise_id: "e1", element_key: "a" },
-      { set_id: "book42", lesson_id: "02-body.json", exercise_id: "e1", element_key: "b" },
+      {
+        set_id: "book42",
+        lesson_id: "01-intro.json",
+        exercise_id: "e1",
+        element_key: "a",
+      },
+      {
+        set_id: "book42",
+        lesson_id: "02-body.json",
+        exercise_id: "e1",
+        element_key: "b",
+      },
     ]);
   });
 
@@ -245,7 +264,11 @@ describe("single-lesson delete (#2064)", () => {
     const saved = saveUserSetMock.mock.calls[0][0];
     expect(saved.set_id).toBe("book42");
     expect(saved.lessons.map((l: { id: string }) => l.id)).toEqual(["02-body"]);
-    expect(purgeLessonMock).toHaveBeenCalledWith("user-generated", "book42", "01-intro.json");
+    expect(purgeLessonMock).toHaveBeenCalledWith(
+      "user-generated",
+      "book42",
+      "01-intro.json",
+    );
     expect(deleteSetMock).not.toHaveBeenCalled();
     expect(deleteLearningDataMock).not.toHaveBeenCalled();
   });
@@ -287,7 +310,10 @@ describe("bulk multi-lesson delete (#2065)", () => {
     filenames: string[],
   ) {
     act(() =>
-      result.current.setBulkDeleteLessonsTarget({ entry: userSet(), filenames }),
+      result.current.setBulkDeleteLessonsTarget({
+        entry: userSet(),
+        filenames,
+      }),
     );
   }
 
@@ -296,14 +322,44 @@ describe("bulk multi-lesson delete (#2065)", () => {
       lessons: ["01-intro.json", "02-body.json", "03-end.json"],
     });
     listProgressMock.mockResolvedValue([
-      { id: "lp-1", source: "user-generated", set_id: "book42", lesson_filename: "01-intro.json" },
-      { id: "lp-2", source: "user-generated", set_id: "book42", lesson_filename: "02-body.json" },
-      { id: "lp-3", source: "user-generated", set_id: "book42", lesson_filename: "03-end.json" },
+      {
+        id: "lp-1",
+        source: "user-generated",
+        set_id: "book42",
+        lesson_filename: "01-intro.json",
+      },
+      {
+        id: "lp-2",
+        source: "user-generated",
+        set_id: "book42",
+        lesson_filename: "02-body.json",
+      },
+      {
+        id: "lp-3",
+        source: "user-generated",
+        set_id: "book42",
+        lesson_filename: "03-end.json",
+      },
     ]);
     listErrorsMock.mockResolvedValue([
-      { set_id: "book42", lesson_id: "01-intro.json", exercise_id: "e1", element_key: "a" },
-      { set_id: "book42", lesson_id: "02-body.json", exercise_id: "e1", element_key: "b" },
-      { set_id: "book42", lesson_id: "03-end.json", exercise_id: "e1", element_key: "c" },
+      {
+        set_id: "book42",
+        lesson_id: "01-intro.json",
+        exercise_id: "e1",
+        element_key: "a",
+      },
+      {
+        set_id: "book42",
+        lesson_id: "02-body.json",
+        exercise_id: "e1",
+        element_key: "b",
+      },
+      {
+        set_id: "book42",
+        lesson_id: "03-end.json",
+        exercise_id: "e1",
+        element_key: "c",
+      },
     ]);
   });
 
@@ -327,15 +383,25 @@ describe("bulk multi-lesson delete (#2065)", () => {
   it("re-saves the set once without the whole selection, keeping the order of survivors", async () => {
     const { result } = mountHook();
     openBulkTarget(result, ["01-intro.json", "03-end.json"]);
-    await waitFor(() => expect(result.current.bulkDeleteLessonsPlan).not.toBeNull());
+    await waitFor(() =>
+      expect(result.current.bulkDeleteLessonsPlan).not.toBeNull(),
+    );
     await act(async () => {
       await result.current.handleConfirmBulkDeleteLessons(false);
     });
     expect(saveUserSetMock).toHaveBeenCalledTimes(1);
     const saved = saveUserSetMock.mock.calls[0][0];
     expect(saved.lessons.map((l: { id: string }) => l.id)).toEqual(["02-body"]);
-    expect(purgeLessonMock).toHaveBeenCalledWith("user-generated", "book42", "01-intro.json");
-    expect(purgeLessonMock).toHaveBeenCalledWith("user-generated", "book42", "03-end.json");
+    expect(purgeLessonMock).toHaveBeenCalledWith(
+      "user-generated",
+      "book42",
+      "01-intro.json",
+    );
+    expect(purgeLessonMock).toHaveBeenCalledWith(
+      "user-generated",
+      "book42",
+      "03-end.json",
+    );
     expect(deleteSetMock).not.toHaveBeenCalled();
     expect(deleteLearningDataMock).not.toHaveBeenCalled();
   });
@@ -343,7 +409,9 @@ describe("bulk multi-lesson delete (#2065)", () => {
   it("opt-in deletes exactly the aggregated progress + cards in ONE call", async () => {
     const { result } = mountHook();
     openBulkTarget(result, ["01-intro.json", "02-body.json"]);
-    await waitFor(() => expect(result.current.bulkDeleteLessonsPlan).not.toBeNull());
+    await waitFor(() =>
+      expect(result.current.bulkDeleteLessonsPlan).not.toBeNull(),
+    );
     await act(async () => {
       await result.current.handleConfirmBulkDeleteLessons(true);
     });
@@ -361,7 +429,9 @@ describe("bulk multi-lesson delete (#2065)", () => {
   it("deletes the whole set when the selection covers EVERY lesson", async () => {
     const { result } = mountHook();
     openBulkTarget(result, ["01-intro.json", "02-body.json", "03-end.json"]);
-    await waitFor(() => expect(result.current.bulkDeleteLessonsPlan).not.toBeNull());
+    await waitFor(() =>
+      expect(result.current.bulkDeleteLessonsPlan).not.toBeNull(),
+    );
     await act(async () => {
       await result.current.handleConfirmBulkDeleteLessons(false);
     });
@@ -386,7 +456,9 @@ describe("bulk multi-lesson delete (#2065)", () => {
         filenames: ["01-intro.json", "02-body.json"],
       }),
     );
-    await waitFor(() => expect(result.current.bulkDeleteLessonsPlan).not.toBeNull());
+    await waitFor(() =>
+      expect(result.current.bulkDeleteLessonsPlan).not.toBeNull(),
+    );
     await act(async () => {
       await result.current.handleConfirmBulkDeleteLessons(true);
     });
@@ -412,7 +484,9 @@ describe("the opt-in progress delete is never skipped silently (#3382)", () => {
     listProgressMock
       .mockReset()
       .mockReturnValueOnce(new Promise(() => undefined))
-      .mockResolvedValue([{ id: "lp-1", source: "jane/repo", set_id: "waehrung" }]);
+      .mockResolvedValue([
+        { id: "lp-1", source: "jane/repo", set_id: "waehrung" },
+      ]);
     const { result } = mountHook();
     act(() => result.current.setDeleteSetTarget(entry()));
     expect(result.current.deleteSetPlan).toBeNull();
@@ -420,12 +494,16 @@ describe("the opt-in progress delete is never skipped silently (#3382)", () => {
       await result.current.handleConfirmDeleteSet(true);
     });
     expect(deleteLearningDataMock).toHaveBeenCalledTimes(1);
-    expect(deleteLearningDataMock.mock.calls[0][1].lessonProgressIds).toEqual(["lp-1"]);
+    expect(deleteLearningDataMock.mock.calls[0][1].lessonProgressIds).toEqual([
+      "lp-1",
+    ]);
     expect(notifySuccess).toHaveBeenCalled();
   });
 
   it("a plan that cannot be read warns instead of claiming success", async () => {
-    listProgressMock.mockReset().mockRejectedValue(new Error("IndexedDB closed"));
+    listProgressMock
+      .mockReset()
+      .mockRejectedValue(new Error("IndexedDB closed"));
     const { result } = mountHook();
     act(() => result.current.setDeleteSetTarget(entry()));
     await act(async () => {
@@ -435,7 +513,9 @@ describe("the opt-in progress delete is never skipped silently (#3382)", () => {
     expect(deleteLearningDataMock).not.toHaveBeenCalled();
     expect(notifySuccess).not.toHaveBeenCalled();
     expect(notifyWarning).toHaveBeenCalledTimes(1);
-    expect(String(notifyWarning.mock.calls[0][0])).toContain("IndexedDB closed");
+    expect(String(notifyWarning.mock.calls[0][0])).toContain(
+      "IndexedDB closed",
+    );
   });
 
   it("a failing progress delete warns after the set is gone", async () => {

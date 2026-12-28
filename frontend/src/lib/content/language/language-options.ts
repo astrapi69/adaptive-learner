@@ -8,27 +8,27 @@
  * on the content set.
  */
 
-import {ENGINE_CEFR_LEVELS} from "../engine";
+import { ENGINE_CEFR_LEVELS } from "../engine";
 
 export interface LanguageOption {
-    code: string;
-    name: string;
+  code: string;
+  name: string;
 }
 
 export const LANGUAGE_OPTIONS: ReadonlyArray<LanguageOption> = [
-    {code: "en", name: "English"},
-    {code: "de", name: "German"},
-    {code: "fr", name: "French"},
-    {code: "es", name: "Spanish"},
-    {code: "it", name: "Italian"},
-    {code: "pt", name: "Portuguese"},
-    {code: "el", name: "Greek"},
-    {code: "tr", name: "Turkish"},
-    {code: "ja", name: "Japanese"},
-    {code: "zh", name: "Chinese"},
-    {code: "ru", name: "Russian"},
-    {code: "nl", name: "Dutch"},
-    {code: "ar", name: "Arabic"},
+  { code: "en", name: "English" },
+  { code: "de", name: "German" },
+  { code: "fr", name: "French" },
+  { code: "es", name: "Spanish" },
+  { code: "it", name: "Italian" },
+  { code: "pt", name: "Portuguese" },
+  { code: "el", name: "Greek" },
+  { code: "tr", name: "Turkish" },
+  { code: "ja", name: "Japanese" },
+  { code: "zh", name: "Chinese" },
+  { code: "ru", name: "Russian" },
+  { code: "nl", name: "Dutch" },
+  { code: "ar", name: "Arabic" },
 ];
 
 /** The CEFR bands a language set can declare: the engine's list (#3399),

@@ -36,7 +36,8 @@ interface UseSetLifecycleDeps {
 export function useSetLifecycle({ setSets }: UseSetLifecycleDeps) {
   const { t } = useI18n();
   // EXP-051 / #2125 — "Set erneut durcharbeiten" confirm target + in-flight.
-  const [restartSetTarget, setRestartSetTarget] = useState<ContentSetEntry | null>(null);
+  const [restartSetTarget, setRestartSetTarget] =
+    useState<ContentSetEntry | null>(null);
   const [restarting, setRestarting] = useState(false);
 
   // #1300 — move a downloaded set between lifecycle statuses. Optimistic:
@@ -44,7 +45,9 @@ export function useSetLifecycle({ setSets }: UseSetLifecycleDeps) {
   const handleSetStatus = (entry: ContentSetEntry, status: SetStatus) => {
     setSets((prev) =>
       prev.map((row) =>
-        row.source === entry.source && row.id === entry.id ? { ...row, status } : row,
+        row.source === entry.source && row.id === entry.id
+          ? { ...row, status }
+          : row,
       ),
     );
     storeSetStatus(entry.source, entry.id, status);
@@ -68,10 +71,10 @@ export function useSetLifecycle({ setSets }: UseSetLifecycleDeps) {
       status,
     );
     notify.success(
-      t("content.set_status.bulk_changed", "Status updated for {n} sets.").replace(
-        "{n}",
-        String(entries.length),
-      ),
+      t(
+        "content.set_status.bulk_changed",
+        "Status updated for {n} sets.",
+      ).replace("{n}", String(entries.length)),
     );
   };
 

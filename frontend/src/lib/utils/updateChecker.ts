@@ -106,7 +106,11 @@ export async function checkForUpdate(
         publishedAt: release.published_at,
       };
     }
-    return { status: "up-to-date", currentVersion: current, latestVersion: latest };
+    return {
+      status: "up-to-date",
+      currentVersion: current,
+      latestVersion: latest,
+    };
   } catch {
     return { status: "error", currentVersion: current };
   }
@@ -154,7 +158,9 @@ export async function checkForUpdateUnified(
     return {
       status,
       currentVersion: bare(CURRENT_BUILD.version),
-      latestVersion: outcome.latestVersion ? bare(outcome.latestVersion) : undefined,
+      latestVersion: outcome.latestVersion
+        ? bare(outcome.latestVersion)
+        : undefined,
     };
   }
   return checkForUpdate(CURRENT_BUILD.version, fetchImpl);

@@ -25,7 +25,8 @@ const KEY = "adaptive-learner.content_view_mode";
 
 export const CONTENT_VIEW_MODE_KEY = KEY;
 
-export const CONTENT_VIEW_MODE_CHANGE_EVENT = "adaptive-learner:content-view-mode-change";
+export const CONTENT_VIEW_MODE_CHANGE_EVENT =
+  "adaptive-learner:content-view-mode-change";
 
 /** Read the stored view mode. Defaults to "list" (#1257) on a
  *  missing/unrecognised value or any storage error. An explicit "grid"

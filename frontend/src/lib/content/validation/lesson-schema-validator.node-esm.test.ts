@@ -16,47 +16,51 @@
  * uses).
  */
 
-import {execFileSync} from "node:child_process";
-import {dirname, join} from "node:path";
-import {fileURLToPath} from "node:url";
+import { execFileSync } from "node:child_process";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const standalonePath = join(here, "lesson-schema-validator.standalone.mjs");
 
-function runInNodeEsm(lesson: object): {ok: boolean; errors: number} {
-    const script = [
-        `import validate from ${JSON.stringify(standalonePath)};`,
-        `const ok = validate(${JSON.stringify(lesson)});`,
-        `console.log(JSON.stringify({ok, errors: (validate.errors ?? []).length}));`,
-    ].join("\n");
-    const stdout = execFileSync(process.execPath, ["--input-type=module", "-e", script], {
-        encoding: "utf-8",
-    });
-    return JSON.parse(stdout.trim()) as {ok: boolean; errors: number};
+function runInNodeEsm(lesson: object): { ok: boolean; errors: number } {
+  const script = [
+    `import validate from ${JSON.stringify(standalonePath)};`,
+    `const ok = validate(${JSON.stringify(lesson)});`,
+    `console.log(JSON.stringify({ok, errors: (validate.errors ?? []).length}));`,
+  ].join("\n");
+  const stdout = execFileSync(
+    process.execPath,
+    ["--input-type=module", "-e", script],
+    {
+      encoding: "utf-8",
+    },
+  );
+  return JSON.parse(stdout.trim()) as { ok: boolean; errors: number };
 }
 
 const minimalLesson = {
-    id: "interop-check",
-    title: "Titel",
-    cards: [{id: "c1", front: "Bonjour", back: "Hallo"}],
-    steps: [{id: "s1", type: "theory", body: "Ein kurzer Theorietext."}],
+  id: "interop-check",
+  title: "Titel",
+  cards: [{ id: "c1", front: "Bonjour", back: "Hallo" }],
+  steps: [{ id: "s1", type: "theory", body: "Ein kurzer Theorietext." }],
 };
 
 describe("standalone validator under native Node ESM (#2415)", () => {
-    it("validates a minimal lesson without throwing", () => {
-        const verdict = runInNodeEsm(minimalLesson);
-        expect(verdict.ok).toBe(true);
-        expect(verdict.errors).toBe(0);
-    });
+  it("validates a minimal lesson without throwing", () => {
+    const verdict = runInNodeEsm(minimalLesson);
+    expect(verdict.ok).toBe(true);
+    expect(verdict.errors).toBe(0);
+  });
 
-    it("still enforces the unicode length limits (the ucs2length path)", () => {
-        const verdict = runInNodeEsm({
-            ...minimalLesson,
-            title: "T".repeat(500),
-        });
-        expect(verdict.ok).toBe(false);
-        expect(verdict.errors).toBeGreaterThan(0);
+  it("still enforces the unicode length limits (the ucs2length path)", () => {
+    const verdict = runInNodeEsm({
+      ...minimalLesson,
+      title: "T".repeat(500),
     });
+    expect(verdict.ok).toBe(false);
+    expect(verdict.errors).toBeGreaterThan(0);
+  });
 });

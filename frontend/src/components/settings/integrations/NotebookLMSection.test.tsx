@@ -24,9 +24,17 @@ import {
 } from "../../../features/testFeatureProvider";
 import { I18nProvider } from "../../../hooks/ui/useI18n";
 import { _resetApiKeyStatusCacheForTests } from "../../../hooks/settings/useApiKeyStatus";
-import { setLanguage, setProjectId, setUserId } from "../../../lib/learning/learnerState";
+import {
+  setLanguage,
+  setProjectId,
+  setUserId,
+} from "../../../lib/learning/learnerState";
 import { emitSettingsRefresh } from "../../../lib/settings/settings-refresh-bus";
-import { _resetStorageCacheForTests, getStorage, setPersistedStorageMode } from "../../../storage";
+import {
+  _resetStorageCacheForTests,
+  getStorage,
+  setPersistedStorageMode,
+} from "../../../storage";
 import { _resetDbForTests, getDb } from "../../../storage/dexie/db";
 
 vi.mock("../../../utils/notify", () => ({
@@ -52,7 +60,10 @@ async function seedUser() {
 
 async function writeAnthropicKey(userId: string) {
   const db = getDb();
-  const settings = await db.userSettings.where("user_id").equals(userId).first();
+  const settings = await db.userSettings
+    .where("user_id")
+    .equals(userId)
+    .first();
   if (settings) {
     await db.userSettings.put({ ...settings, api_key_anthropic: "test-key" });
   }
@@ -61,7 +72,8 @@ async function writeAnthropicKey(userId: string) {
 beforeEach(async () => {
   await _resetDbForTests();
   const { IDBFactory } = await import("fake-indexeddb");
-  (globalThis as unknown as { indexedDB: IDBFactory }).indexedDB = new IDBFactory();
+  (globalThis as unknown as { indexedDB: IDBFactory }).indexedDB =
+    new IDBFactory();
   localStorage.clear();
   _resetApiKeyStatusCacheForTests();
 });

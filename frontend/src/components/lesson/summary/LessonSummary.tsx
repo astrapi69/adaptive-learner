@@ -39,7 +39,7 @@ import { CheckCircle2, ChevronRight, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 import FormHint from "../../../shared/forms/FormHint";
-import {CorrectionBlock} from "../../exercises";
+import { CorrectionBlock } from "../../exercises";
 import LessonAnswersDetail from "./LessonAnswersDetail";
 import LessonReviewReport from "./LessonReviewReport";
 import MentorNotesSummary from "./MentorNotesSummary";
@@ -358,7 +358,6 @@ export default function LessonSummary({
     (configForMode(lessonMode).xpMultiplier - 1) * 100,
   );
 
-
   // #1426 (generalises #1411 / #1376) — which summary sections are shown AND
   // in which order, from the Settings → Learning "Lesson summary" sub-area.
   // #3124 - the default is the compact set (result + XP); the essential
@@ -471,15 +470,7 @@ export default function LessonSummary({
       breakdown,
       labels,
     });
-  }, [
-    t,
-    lesson,
-    correct,
-    total,
-    scorePct,
-    breakdown,
-    sessionErrors,
-  ]);
+  }, [t, lesson, correct, total, scorePct, breakdown, sessionErrors]);
 
   const handleCopyResult = useCallback(async () => {
     const { markdown } = buildResultMarkdown();
@@ -607,7 +598,12 @@ export default function LessonSummary({
       </>
     ),
     xp: (
-      <SummaryXp enabled xpGain={xpGain} animate={intensity !== "subtle"} t={t} />
+      <SummaryXp
+        enabled
+        xpGain={xpGain}
+        animate={intensity !== "subtle"}
+        t={t}
+      />
     ),
     // #1073 — share the result (lesson title + score). #2479 — shares the
     // correction-adjusted final (correct/pct/stars all follow the same
@@ -804,7 +800,12 @@ export default function LessonSummary({
           only while the correction section itself is not on screen; it is
           navigation, so it ignores the section toggles like the actions
           below. */}
-      {offersFixMistakes({ hasRun: Boolean(progress && userId), correctionEnabled, detailed, fixOpen }) && (
+      {offersFixMistakes({
+        hasRun: Boolean(progress && userId),
+        correctionEnabled,
+        detailed,
+        fixOpen,
+      }) && (
         <SummaryFixMistakes
           openCount={openFailed.length}
           correctedCount={failedExercises.length - openFailed.length}

@@ -5,7 +5,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import NavAvatar from "./NavAvatar";
 
 let currentName = "Ada Lovelace";
-const usersGet = vi.fn(async () => ({ id: "u-1", name: currentName, language: "de" }));
+const usersGet = vi.fn(async () => ({
+  id: "u-1",
+  name: currentName,
+  language: "de",
+}));
 const settingsGet = vi.fn(async () => ({ avatar: null }));
 
 vi.mock("../../lib/learning/learnerState", () => ({

@@ -12,15 +12,13 @@ import { describe, expect, it, vi } from "vitest";
 
 import type { UseContentSharingResult } from "../../../hooks/content/useContentSharing";
 
-const catalog = vi.hoisted(
-  (): Record<string, string> => ({
-    "content.ai_validation.privacy":
-      "Für die Prüfung erhält {provider} die Lektionen, die du teilen willst (unter anderem Karten, Texte und Übungen), dazu Ausgangssprache, Zielsprache und Niveau des Sets, aber weder dein Profil noch deinen Lernfortschritt. Außerdem erhält {provider}, wie bei jeder KI-Anfrage, unter anderem deine IP-Adresse und deinen API-Schlüssel.",
-    "content.ai_validation.provider_fallback": "dein KI-Anbieter",
-    "settings.provider_anthropic": "Anthropic Claude",
-    "settings.provider_gemini": "Google Gemini",
-  }),
-);
+const catalog = vi.hoisted((): Record<string, string> => ({
+  "content.ai_validation.privacy":
+    "Für die Prüfung erhält {provider} die Lektionen, die du teilen willst (unter anderem Karten, Texte und Übungen), dazu Ausgangssprache, Zielsprache und Niveau des Sets, aber weder dein Profil noch deinen Lernfortschritt. Außerdem erhält {provider}, wie bei jeder KI-Anfrage, unter anderem deine IP-Adresse und deinen API-Schlüssel.",
+  "content.ai_validation.provider_fallback": "dein KI-Anbieter",
+  "settings.provider_anthropic": "Anthropic Claude",
+  "settings.provider_gemini": "Google Gemini",
+}));
 
 vi.mock("../../../hooks/ui/useI18n", () => ({
   useI18n: () => ({
@@ -67,7 +65,9 @@ function renderPrivacyNote(activeProvider: string | null): HTMLElement {
 describe("ContentShareDialog privacy note", () => {
   it("names the active provider by its label in the UI language", () => {
     const note = renderPrivacyNote("anthropic");
-    expect(note).toHaveTextContent("Für die Prüfung erhält Anthropic Claude die Lektionen");
+    expect(note).toHaveTextContent(
+      "Für die Prüfung erhält Anthropic Claude die Lektionen",
+    );
     expect(note).toHaveTextContent(
       "Außerdem erhält Anthropic Claude, wie bei jeder KI-Anfrage, unter anderem deine IP-Adresse",
     );
@@ -76,7 +76,9 @@ describe("ContentShareDialog privacy note", () => {
 
   it("uses the localized fallback when no provider is active", () => {
     const note = renderPrivacyNote(null);
-    expect(note).toHaveTextContent("Für die Prüfung erhält dein KI-Anbieter die Lektionen");
+    expect(note).toHaveTextContent(
+      "Für die Prüfung erhält dein KI-Anbieter die Lektionen",
+    );
     expect(note).toHaveTextContent(
       "Außerdem erhält dein KI-Anbieter, wie bei jeder KI-Anfrage, unter anderem deine IP-Adresse",
     );

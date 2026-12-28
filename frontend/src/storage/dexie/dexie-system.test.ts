@@ -8,24 +8,20 @@
  * dexie-storage.test.ts).
  */
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
-import {dexieSystem} from "./dexie-system";
+import { dexieSystem } from "./dexie-system";
 
 describe("dexieSystem.info", () => {
-    it("synthesises the SystemInfo shape with browser-safe fields", async () => {
-        const info = await dexieSystem.info();
-        expect(info.app.name).toBe("Adaptive Learner");
-        expect(info.app.version).toBeTruthy();
-        expect(info.app.license).toBe("MIT");
-        expect(info.runtime.python_version).toBeNull();
-        expect(info.dependencies.fastapi).toBeNull();
-        expect(info.dependencies.pluginforge).toBeNull();
-        expect(info.paths.database_path).toBe(
-            "Local Browser Storage (IndexedDB)",
-        );
-        expect(info.paths.data_directory).toBe(
-            "Local Browser Storage (IndexedDB)",
-        );
-    });
+  it("synthesises the SystemInfo shape with browser-safe fields", async () => {
+    const info = await dexieSystem.info();
+    expect(info.app.name).toBe("Adaptive Learner");
+    expect(info.app.version).toBeTruthy();
+    expect(info.app.license).toBe("MIT");
+    expect(info.runtime.python_version).toBeNull();
+    expect(info.dependencies.fastapi).toBeNull();
+    expect(info.dependencies.pluginforge).toBeNull();
+    expect(info.paths.database_path).toBe("Local Browser Storage (IndexedDB)");
+    expect(info.paths.data_directory).toBe("Local Browser Storage (IndexedDB)");
+  });
 });

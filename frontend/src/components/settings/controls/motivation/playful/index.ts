@@ -4,9 +4,9 @@
  * row primitives and the block prop contract.
  */
 
-export {default as PlayfulArcadeBlock} from "./PlayfulArcadeBlock";
-export {default as PlayfulTensionBlock} from "./PlayfulTensionBlock";
-export {default as PlayfulXpBlock} from "./PlayfulXpBlock";
+export { default as PlayfulArcadeBlock } from "./PlayfulArcadeBlock";
+export { default as PlayfulTensionBlock } from "./PlayfulTensionBlock";
+export { default as PlayfulXpBlock } from "./PlayfulXpBlock";
 export * from "./SettingRows";
-export type {PlayfulBlockProps} from "./types";
+export type { PlayfulBlockProps } from "./types";
 export * from "./usePlayfulExtras";

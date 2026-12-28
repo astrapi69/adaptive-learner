@@ -6,30 +6,27 @@
  * page mounts it unconditionally.
  */
 
-import type {LessonTension} from "../../../../hooks/lesson/useLessonTension";
+import type { LessonTension } from "../../../../hooks/lesson/useLessonTension";
 import LessonCountdownRing from "./LessonCountdownRing";
 import LessonHearts from "./LessonHearts";
 
 export default function LessonTensionChrome({
-    tension,
+  tension,
 }: {
-    tension: LessonTension;
+  tension: LessonTension;
 }) {
-    return (
-        <>
-            {tension.showHearts && (
-                <LessonHearts
-                    hearts={tension.hearts}
-                    maxHearts={tension.maxHearts}
-                />
-            )}
-            {tension.showRing && (
-                <LessonCountdownRing
-                    remaining={tension.countdown.remaining}
-                    total={tension.countdown.total}
-                    expired={tension.countdown.expired}
-                />
-            )}
-        </>
-    );
+  return (
+    <>
+      {tension.showHearts && (
+        <LessonHearts hearts={tension.hearts} maxHearts={tension.maxHearts} />
+      )}
+      {tension.showRing && (
+        <LessonCountdownRing
+          remaining={tension.countdown.remaining}
+          total={tension.countdown.total}
+          expired={tension.countdown.expired}
+        />
+      )}
+    </>
+  );
 }

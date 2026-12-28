@@ -135,7 +135,7 @@ gh run download --name frontend-coverage
 cd backend && poetry run pre-commit install
 ```
 
-フックは`.pre-commit-config.yaml`に一覧があります。たとえば ruff check（自動修正）と ruff format、空白・YAML・JSON・マージコンフリクトのチェック、フロントエンドの ESLint、ドキュメントのチェック（ウムラウト代替表記のラチェット、ドキュメント参照）、そして`plugin-lock-paired-with-pyproject`（ブロッキング）です。後者は`pyproject.toml`または`poetry.lock`が関係するプラグインごとに`poetry check --lock`を実行し、ロックの作成後に依存関係が変わっていれば失敗します。CIのpre-commitジョブでも全ファイルに対して実行されます。このジョブでは`eslint`フックはスキップされます（フロントエンドテストのジョブが依存関係をインストールした状態でESLintを実行します）。Prettierはフックではありません。`bun run format:check`はフロントエンドテストのジョブで実行され、#3270の一度きりの再フォーマットまではブロックしません。
+フックは`.pre-commit-config.yaml`に一覧があります。たとえば ruff check（自動修正）と ruff format、空白・YAML・JSON・マージコンフリクトのチェック、フロントエンドの ESLint、ドキュメントのチェック（ウムラウト代替表記のラチェット、ドキュメント参照）、そして`plugin-lock-paired-with-pyproject`（ブロッキング）です。後者は`pyproject.toml`または`poetry.lock`が関係するプラグインごとに`poetry check --lock`を実行し、ロックの作成後に依存関係が変わっていれば失敗します。CIのpre-commitジョブでも全ファイルに対して実行されます。このジョブでは`eslint`フックはスキップされます（フロントエンドテストのジョブが依存関係をインストールした状態でESLintを実行します）。Prettierはフックではありません。`bun run format:check`はフロントエンドテストのジョブで実行され、#3270の一度きりの再フォーマット以降はブロックします。
 
 ## CI
 
