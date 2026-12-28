@@ -101,8 +101,8 @@ yellow note above a CSV file ("No commas found") is harmless.
 | 2 | [Launcher (desktop)](launcher/testplan-launcher-desktop-en.md) | Basics, port, port migration, states, uninstall, cleanup, Windows |
 | 3 | [Content quality](content/testplan-content-quality-en.md) | Native speaker sample: translations, terminology, AI error correction |
 | 4 | [Exercise types and game mode](ux/testplan-ux-learning-exercises-games-en.md) | Exercise types, test mode, learning modes, game mode (mascot, sounds, tension, arcade, tickets, bonus lessons, juice) |
-| 4 | [Settings and creating lessons](ux/testplan-ux-learning-settings-create-en.md) | Settings tabs, area bar and deep link, summary, correction round, Create-Lesson wizard, card image upload, lesson player, diagnosis probe, AI check, plugins |
-| 4 | [Content and dashboard](ux/testplan-ux-learning-content-hub-en.md) | Content Hub, Discover, Dashboard, Diagnosis & Support, update protection, decommissioning, restore, download visibility, deletion, social sharing, table import, sending |
+| 4 | [Settings and creating lessons](ux/testplan-ux-learning-settings-create-en.md) | Settings tabs, area bar and deep link, summary, correction round, Create-Lesson wizard, exercise editor with preview, card image upload, lesson player, diagnosis probe, AI check, plugins |
+| 4 | [Content and dashboard](ux/testplan-ux-learning-content-hub-en.md) | Content Hub, Discover, Dashboard, Diagnosis & Support, update protection, decommissioning, restore, download visibility, deletion, social sharing, table import, sending, statistics |
 | 4 | [Devices, server and AI](devices/testplan-ux-learning-devices-server-en.md) | iPhone, Android, desktop PWA, themes, server mode, landing page, legal texts, docs site, selective data export, avatar gallery, runner shell (repeat/shuffle/endless/adaptive/repeat errors), AI features |
 
 The related issues stand at the start of each module.

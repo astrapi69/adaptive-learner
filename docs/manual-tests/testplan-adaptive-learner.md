@@ -107,8 +107,8 @@ harmlos.
 | 2 | [Launcher (Desktop)](launcher/testplan-launcher-desktop.md) | Grundfunktion, Port, Portwechsel, Zustände, Deinstallation, Cleanup, Windows |
 | 3 | [Content-Qualität](content/testplan-content-quality.md) | Native-Speaker-Stichprobe: Übersetzungen, Fachbegriffe, KI-Fehlerkorrektur |
 | 4 | [Übungstypen und Spielmodus](ux/testplan-ux-learning-exercises-games.md) | Übungstypen, Testmodus, Lern-Modi, Spielmodus (Maskottchen, Sounds, Spannung, Arcade, Tickets, Bonus-Lektionen, Juice) |
-| 4 | [Einstellungen und Lektionen erstellen](ux/testplan-ux-learning-settings-create.md) | Settings-Tabs, Bereichsleiste und Deep-Link, Zusammenfassung, Korrekturrunde, Create-Lesson-Wizard, Karten-Bild-Upload, Lesson-Player, Diagnose-Sonde, KI-Prüfung, Plugins |
-| 4 | [Inhalte und Dashboard](ux/testplan-ux-learning-content-hub.md) | Content Hub, Discover, Dashboard, Diagnose & Support, Update-Schutz, Ausmusterung, Wiederherstellung, Download-Sichtbarkeit, Löschen, Social Sharing, Tabellen-Import, Senden |
+| 4 | [Einstellungen und Lektionen erstellen](ux/testplan-ux-learning-settings-create.md) | Settings-Tabs, Bereichsleiste und Deep-Link, Zusammenfassung, Korrekturrunde, Create-Lesson-Wizard, Übungseditor mit Vorschau, Karten-Bild-Upload, Lesson-Player, Diagnose-Sonde, KI-Prüfung, Plugins |
+| 4 | [Inhalte und Dashboard](ux/testplan-ux-learning-content-hub.md) | Content Hub, Discover, Dashboard, Diagnose & Support, Update-Schutz, Ausmusterung, Wiederherstellung, Download-Sichtbarkeit, Löschen, Social Sharing, Tabellen-Import, Senden, Statistik |
 | 4 | [Geräte, Server und KI](devices/testplan-ux-learning-devices-server.md) | iPhone, Android, Desktop-PWA, Themes, Server-Modus, Landeseite, Rechtstexte, Docs-Site, Selektiver Datenexport, Avatar-Galerie, Runner-Hülle (Wiederholung/Zufall/Endlos/Adaptiv/Fehler wiederholen), AI Features |
 
 Die zugehörigen Issues stehen am Anfang jedes Moduls.
