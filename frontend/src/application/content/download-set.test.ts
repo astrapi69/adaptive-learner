@@ -77,7 +77,8 @@ let serverWrites: string[];
 /** GitHub's raw host for both modes; the app's own server for the API mode. */
 async function answer(input: RequestInfo | URL, init?: RequestInit) {
   const url = String(input instanceof Request ? input.url : input);
-  if (url.includes("raw.githubusercontent.com")) {
+  const { hostname } = new URL(url, "http://localhost");
+  if (hostname === "raw.githubusercontent.com") {
     const body = SOURCE_FILES[url.split("/main/")[1]];
     return new Response(body ?? "", { status: body ? 200 : 404 });
   }
