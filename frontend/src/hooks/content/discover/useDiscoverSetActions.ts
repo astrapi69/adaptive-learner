@@ -1,6 +1,7 @@
 /**
  * useDiscoverSetActions, split out of the Discover page (#3271): the
- * per-set "Download" (just that one set, with lesson progress) and "Remove"
+ * per-set "Download" (just that one set, with lesson progress; asks first when
+ * the new version would cost progress, #4336) and "Remove"
  * actions of a discovery card or list row, plus their per-set state.
  *
  * @example
@@ -21,6 +22,7 @@ import type { SetDiscoveryDownloadState } from "../../../shared/media/SetDiscove
 import { getStorage } from "../../../storage";
 import { notify } from "../../../utils/notify";
 import { useI18n } from "../../ui/useI18n";
+import { useGuardedSetDownload } from "../set-actions/useGuardedSetDownload";
 
 interface UseDiscoverSetActionsDeps {
   /** The catalogue's downloaded-key set, updated after a download/remove. */
@@ -32,6 +34,7 @@ export function useDiscoverSetActions({
   setDownloadedKeys,
 }: UseDiscoverSetActionsDeps) {
   const { t } = useI18n();
+  const { download, guardDialog } = useGuardedSetDownload();
   const [downloadState, setDownloadState] = useState<
     Record<string, SetDiscoveryDownloadState>
   >({});
@@ -54,12 +57,15 @@ export function useDiscoverSetActions({
       [key]: { current: 0, total: set.lesson_count },
     }));
     try {
-      await getStorage().contentLoader.downloadSet(
-        set.repo_url,
-        set.id,
+      const downloaded = await download(
+        { source: set.repo_url, setId: set.id, title: set.name },
         (progress) =>
           setDownloadProgress((prev) => ({ ...prev, [key]: progress })),
       );
+      if (!downloaded) {
+        setDownloadState((prev) => ({ ...prev, [key]: "idle" }));
+        return;
+      }
       // #1709 — an explicit (re-)download revives a previously deleted set in
       // "Meine Inhalte"; clear any stale dismissal record.
       undismissSet(set.repo_url, set.id);
@@ -119,5 +125,7 @@ export function useDiscoverSetActions({
     handleDownload,
     handleRemove,
     hasDownloaded,
+    /** Props of the {@link UpdateGuardDialog} the page renders. */
+    guardDialog,
   };
 }
