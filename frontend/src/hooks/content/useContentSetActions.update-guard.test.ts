@@ -75,7 +75,11 @@ const breakingImpact: UpdateImpact = {
 };
 /** #2308 — the assessment now carries the peeked lessons so the dialog can
  *  plan without fetching the set a second time. */
-const breaking = { impact: breakingImpact, incomingLessons: [] };
+const breaking = {
+  impact: breakingImpact,
+  incomingLessons: [],
+  retiredIds: [],
+};
 
 const REMAP = {
   set_id: "ja-a1",
