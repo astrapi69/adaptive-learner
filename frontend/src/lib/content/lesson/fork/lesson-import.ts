@@ -165,7 +165,11 @@ function describeOther(text: string, error: string | null): ImportParseResult {
     : text.length >= MIN_RUNNING_TEXT
       ? "text"
       : "unknown";
-  return { ok: false, problem, error: "invalid JSON: no lesson in the text" };
+  return {
+    ok: false,
+    problem,
+    error: "invalid JSON: the text is not a lesson",
+  };
 }
 
 /** The lessons in a value: itself, a list of them, or ``{lessons: [...]}``. */

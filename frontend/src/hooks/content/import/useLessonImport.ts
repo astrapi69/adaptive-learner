@@ -45,6 +45,7 @@ export function useLessonImport({
   const [step, setStep] = useState<LessonImportStep>("insert");
   const [text, setText] = useState("");
   const [result, setResult] = useState<ImportParseResult | null>(null);
+  const [fromText, setFromText] = useState(false);
   const [collision, setCollision] = useState(false);
   const [busy, setBusy] = useState(false);
   const [clipboardBlocked, setClipboardBlocked] = useState(false);
@@ -53,15 +54,16 @@ export function useLessonImport({
     title: string;
   } | null>(null);
 
-  function show(next: ImportParseResult) {
+  function show(next: ImportParseResult, isText: boolean) {
     setResult(next);
+    setFromText(isText);
     setCollision(false);
     setStep("check");
   }
 
   async function loadFile(file: File) {
     setText("");
-    show(await parseImportFile(file));
+    show(await parseImportFile(file), false);
   }
 
   /** Paste and check at once, so that the copied answer needs one tap. */
@@ -70,7 +72,7 @@ export function useLessonImport({
     setClipboardBlocked(pasted === null);
     if (!pasted) return;
     setText(pasted);
-    show(parseImportText(pasted));
+    show(parseImportText(pasted), true);
   }
 
   async function run(mode: LessonImportMode) {
@@ -106,11 +108,13 @@ export function useLessonImport({
     text,
     setText,
     /** Check the text in the field. */
-    check: () => show(parseImportText(text)),
+    check: () => show(parseImportText(text), true),
     loadFile,
     pasteFromClipboard,
     clipboardBlocked,
     result,
+    /** The result is about the text in the field, not about a file. */
+    fromText,
     collision,
     leaveCollision: () => setCollision(false),
     back: () => setStep("insert"),

@@ -48,7 +48,7 @@ export default function ImportLessonCheck({
           />
         )}
       </div>
-      {!result.ok && wizard.text && <ImportLessonText wizard={wizard} />}
+      {!result.ok && wizard.fromText && <ImportLessonText wizard={wizard} />}
       {collision ? <Collision wizard={wizard} /> : <Actions wizard={wizard} />}
     </>
   );
@@ -210,7 +210,7 @@ function Problem({
 
 function Actions({ wizard }: { wizard: LessonImport }) {
   const { t } = useI18n();
-  const correcting = !wizard.result?.ok && wizard.text !== "";
+  const correcting = !wizard.result?.ok && wizard.fromText;
   return (
     <div className={IMPORT_BUTTON_ROW}>
       <Button
