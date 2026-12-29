@@ -57,6 +57,63 @@ El **creador de lecciones** en `/create-lesson` es un asistente de
 Hay puntos de entrada en el explorador de contenido y en el
 Dashboard.
 
+#### Crear un texto con huecos con banco de palabras {#word-bank-exercise}
+
+En un texto con huecos con **banco de palabras**, los alumnos colocan
+palabras ya escritas en los huecos de una frase en lugar de escribirlas
+([así se ve el ejercicio en la lección](../user-guide/lessons.md#word-bank)).
+Va bien para patrones de frase, por ejemplo la forma del verbo y la
+preposición. Los pasos crean este ejemplo:
+
+| Parte | Ejemplo |
+|---|---|
+| Frase | `Nosotros ___ el sábado ___ cine.` |
+| Respuestas correctas | Hueco 1 `vamos`, hueco 2 `al` |
+| Respuestas incorrectas | `va`, `a la` |
+
+1. **Empezar una lección:** abre **Contenido > Crear**. Escribe un título
+   en el paso 1, añade al menos 4 tarjetas de vocabulario en el paso 2 y
+   avanza cada vez con **Siguiente**.
+2. **Añadir el ejercicio:** en el paso 3, toca **Añadir ejercicio** y
+   después **Cloze** (texto con huecos).
+3. **Tarea y frase:** en **Pregunta / enunciado** escribe qué hay que
+   hacer, por ejemplo `Coloca las palabras adecuadas.` En el campo
+   **Frase** va la frase entera. Donde deba faltar una palabra, escribe
+   tres guiones bajos: `Nosotros ___ el sábado ___ cine.`
+4. **Respuestas correctas:** aparece un campo para cada hueco. Escribe
+   `vamos` en **Hueco 1** y toca **Añadir**; después, `al` en **Hueco 2**
+   y de nuevo **Añadir**.
+5. **Elegir el banco de palabras:** en **¿Cómo se responde?**, toca
+   **Banco de palabras**.
+6. **Respuestas incorrectas:** debajo, añade las palabras que no encajan:
+   `va` y `a la`.
+7. **Probar y guardar:** en la **Vista previa** ya puedes resolver el
+   ejercicio. Toca después **Guardar** y **Siguiente**. En el último paso
+   guardas la lección entera; **Reproducir lección** la inicia al momento.
+
+Conviene saber:
+
+- **Qué contiene el banco de palabras:** la primera respuesta correcta de
+  cada hueco y todas las respuestas incorrectas, mezcladas. Si dos huecos
+  tienen la misma primera respuesta, la palabra aparece dos veces.
+- **Las respuestas incorrectas son opcionales.** Sin ellas solo queda
+  encontrar el orden de las palabras, y el ejercicio resulta fácil.
+- **Ninguna palabra puede ser las dos cosas.** Si una respuesta incorrecta
+  figura también como correcta en un hueco, el editor lo indica y
+  **Guardar** queda desactivado.
+- **Dos palabras que pueden intercambiarse:** en
+  `Me gustan las ___ y las ___.` escribe las dos palabras en ambos huecos,
+  pero cada vez una distinta en primer lugar: en el hueco 1, `manzanas` y
+  después `peras`; en el hueco 2, `peras` y después `manzanas`. Así las
+  dos están en el banco de palabras y los dos órdenes son correctos.
+- **Cambiar un texto con huecos existente:** ábrelo en el paso 3 con el
+  lápiz (**Editar ejercicio**) y elige **Banco de palabras**. Los que se
+  generan automáticamente empiezan con **Escribir**.
+
+Si escribes las lecciones como archivo, el banco de palabras es allí
+`cloze_mode: "tiles"`; consulta
+[Crear contenido de lecciones (desarrolladores)](../developer/authoring-content.md).
+
 #### Importar una tabla
 
 Si ya tienes tu vocabulario en Excel, LibreOffice o Google Sheets, no

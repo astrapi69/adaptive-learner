@@ -7,9 +7,9 @@
  * domain icon, lesson count and a download button. Intentionally
  * less prominent (muted, smaller) than the active sets above. Starts
  * collapsed in "Nur meine" mode, expanded in "Alle Sets" mode; the
- * header also toggles it manually. Downloading routes through
- * getStorage().contentLoader.downloadSet (both storage modes), then
- * asks the parent to reload so the set moves up into the active list.
+ * header also toggles it manually. A download asks first when the new
+ * version would cost progress (#4336), then the parent reloads so the
+ * set moves up into the active list.
  */
 
 import { useEffect, useState } from "react";
@@ -24,10 +24,11 @@ import {
   Loader2,
 } from "lucide-react";
 
+import { useGuardedSetDownload } from "../../hooks/content/set-actions/useGuardedSetDownload";
 import { useI18n } from "../../hooks/ui/useI18n";
+import UpdateGuardDialog from "../content/UpdateGuardDialog";
 import { Button } from "@/components/ui/button";
 import { cn } from "../../lib/utils";
-import { getStorage } from "../../storage";
 import { notify } from "../../utils/notify";
 import type { NotDownloadedSet } from "../../lib/learning-path/personal-path";
 
@@ -56,6 +57,7 @@ export default function NotDownloadedSection({
   const { t } = useI18n();
   const [open, setOpen] = useState(expanded);
   const [busy, setBusy] = useState<string | null>(null);
+  const guarded = useGuardedSetDownload();
 
   // Follow the filter toggle when it changes.
   useEffect(() => setOpen(expanded), [expanded]);
@@ -65,7 +67,7 @@ export default function NotDownloadedSection({
   const download = async (entry: NotDownloadedSet) => {
     setBusy(entry.setId);
     try {
-      await getStorage().contentLoader.downloadSet(entry.source, entry.setId);
+      if (!(await guarded.download(entry))) return;
       notify.success(
         t("content.toast.downloaded", "Set downloaded and ready to use."),
       );
@@ -150,6 +152,7 @@ export default function NotDownloadedSection({
           ))}
         </ul>
       )}
+      <UpdateGuardDialog {...guarded.guardDialog} />
     </section>
   );
 }
