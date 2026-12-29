@@ -2752,6 +2752,10 @@
       "restart_cancel": "Cancel",
       "restore_result": "Relinked {applied} review cards ({skipped} were already correct).",
       "restore_unmapped": "{unmapped} cards could not be relinked because the lesson changed again; they were left unchanged.",
+      "unmapped_title": "Review cards no longer match the corrected lessons",
+      "unmapped_message": "We corrected some Japanese, Korean and Chinese (A1) lessons more than once. The review cards counted below no longer match any exercise, so they are not being scheduled. Learn the lesson again to create new cards, or start the set fresh.",
+      "unmapped_cards": "Cards that can no longer be relinked: {count}",
+      "unmapped_dismiss": "Got it",
       "restart_result": "Set reset. You can start it from the beginning.",
       "working": "Working…",
       "failed": "Something went wrong. Nothing was changed; please try again."

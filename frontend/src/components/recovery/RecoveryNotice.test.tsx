@@ -17,6 +17,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import RecoveryNotice from "./RecoveryNotice";
 
 const assessJkzRecovery = vi.fn();
+const acknowledgeUnmapped = vi.fn();
 const restoreRecoverySet = vi.fn();
 const restartRecoverySet = vi.fn();
 const exportBackupNow = vi.fn();
@@ -26,6 +27,8 @@ const error = vi.fn();
 
 vi.mock("../../lib/content/recovery/jkz-recovery-service", () => ({
   assessJkzRecovery: () => assessJkzRecovery(),
+  acknowledgeUnmapped: (id: string, count: number) =>
+    acknowledgeUnmapped(id, count),
   restoreRecoverySet: (id: string) => restoreRecoverySet(id),
   restartRecoverySet: (id: string) => restartRecoverySet(id),
 }));
@@ -55,6 +58,8 @@ const assessment = (over: Record<string, unknown> = {}) => ({
   affectedSets: [SET],
   applicableCount: 3,
   unmappableCount: 0,
+  unmappableBySet: {},
+  unmappedSets: [],
   remapsBySet: { [SET]: [{}, {}, {}] },
   ...over,
 });
@@ -127,6 +132,40 @@ describe("RecoveryNotice (#2161)", () => {
         expect.stringMatching(/1 cards could not be relinked/),
       ),
     );
+  });
+
+  it("names the cards when none of them can be relinked (#4365)", async () => {
+    assessJkzRecovery
+      .mockResolvedValueOnce(
+        assessment({
+          affectedSets: [],
+          remapsBySet: {},
+          unmappableBySet: { [SET]: 2 },
+          unmappedSets: [SET],
+        }),
+      )
+      .mockResolvedValueOnce(null);
+    render(<RecoveryNotice />);
+    expect(
+      await screen.findByText("Cards that can no longer be relinked: 2"),
+    ).toBeTruthy();
+    expect(screen.queryByTestId(`recovery-restore-${SET}`)).toBeNull();
+    expect(screen.getByTestId(`recovery-restart-${SET}`)).toBeTruthy();
+
+    fireEvent.click(screen.getByTestId(`recovery-acknowledge-${SET}`));
+    expect(acknowledgeUnmapped).toHaveBeenCalledWith(SET, 2);
+    await waitFor(() =>
+      expect(screen.queryByTestId("recovery-notice")).toBeNull(),
+    );
+  });
+
+  it("renders nothing once those cards are acknowledged", async () => {
+    assessJkzRecovery.mockResolvedValue(
+      assessment({ affectedSets: [], unmappableBySet: { [SET]: 2 } }),
+    );
+    render(<RecoveryNotice />);
+    await waitFor(() => expect(assessJkzRecovery).toHaveBeenCalled());
+    expect(screen.queryByTestId("recovery-notice")).toBeNull();
   });
 
   it("restart asks for confirmation before deleting (destructive)", async () => {

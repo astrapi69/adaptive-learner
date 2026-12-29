@@ -468,6 +468,7 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0669 | „Sicherung erstellen" -> es wird dieselbe .alb-Datei wie unter Settings → Daten erzeugt (Toast mit Dateiname). | | | |
 | TC-0670 | „Wiederholungskarten neu verknuepfen" -> beziffertes Ergebnis („N neu verknuepft, N bereits korrekt"). Danach verschwindet der Hinweis für dieses Set (kein erneutes Nachfragen). | | | |
 | TC-0672 | Teil-Wiederherstellung: falls ein Set nach der Korrektur erneut geändert wurde, werden nicht zuordenbare Karten als Anzahl gemeldet und unverändert gelassen (nicht still verworfen). | | | |
+| Nach der Korrektur wurde die Lektion erneut geändert, KEINE Karte des Sets passt noch: Der Hinweis „Wiederholungskarten passen nicht mehr …" erscheint und nennt die Anzahl. „Verstanden" antippen und die App neu laden. | Der Hinweis bleibt weg; er kommt erst wieder, wenn weitere Karten betroffen sind. „Set neu beginnen" bleibt möglich. | | |
 | TC-0673 | „Set neu beginnen" -> Inline-Rückfrage, erst nach Bestätigung werden Fortschritt + Wiederholungskarten dieses Sets entfernt; danach ist der Hinweis für das Set weg. | | | |
 | TC-0674 | Kein Doppel-Mapping / keine verwaisten Zeilen: nach dem Neu-Verknuepfen keine Wiederholung auf einer falschen Karte, keine doppelten Karten. | | | |
 | TC-0675 | Backup-Verhalten: eine VOR der Wiederherstellung erstellte Sicherung importieren -> die alten (verwaisten) Keys sind wieder da, der Hinweis erscheint erneut und lässt sich erneut anwenden. | | | |

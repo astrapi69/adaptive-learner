@@ -24,6 +24,7 @@ import {
   type Remap,
   type SrsKeyRow,
 } from "./jkz-recovery";
+import { markUnmappedSeen, unmappedSeen } from "./unmapped-seen";
 import type { ContentLesson } from "../../../storage/types";
 
 const MAPPINGS = incidentData.mappings as IncidentMapping[];
@@ -65,8 +66,15 @@ export interface RecoveryAssessment {
   /** Total applicable re-keys across all affected sets. */
   applicableCount: number;
   /** Re-keys whose target no longer exists in the cached content (a set
-   *  updated again since the snapshot) — reported, never written. */
+   *  updated again since the snapshot) — reported, never written. Rows of a
+   *  lesson that is not in the cache are not counted: nothing can be said
+   *  about them. */
   unmappableCount: number;
+  /** The same count per set id. */
+  unmappableBySet: Record<string, number>;
+  /** Sets without any applicable remap whose unmappable cards the learner has
+   *  not been told about yet (#4365), sorted. */
+  unmappedSets: string[];
   /** Applicable remaps grouped by set id. */
   remapsBySet: Record<string, Remap[]>;
 }
@@ -83,6 +91,7 @@ async function safe<T>(fn: () => Promise<T>): Promise<T | null> {
  *  (reachable under BOTH of its ids, #2467) plus the authored-id -> stable_id
  *  alias the #2130 migration introduced. */
 interface ContentIndex {
+  hasLesson: (setId: string, lessonId: string) => boolean;
   lookup: CurrentKeyLookup;
   aliasOf: AuthoredIdAlias;
 }
@@ -95,6 +104,7 @@ async function buildContentIndex(
   const storage = getStorage();
   const cache = new Map<string, ReadonlySet<string>>();
   const aliases = new Map<string, string>();
+  const cachedLessons = new Set<string>();
   const lessons = new Set(
     mappings.map((r) => `${r.set_id}\u0000${r.lesson_id}`),
   );
@@ -104,6 +114,7 @@ async function buildContentIndex(
       storage.contentLoader.getLesson(OFFICIAL_SOURCE, setId, lessonId),
     );
     if (!lesson) continue;
+    cachedLessons.add(composite);
     for (const step of lesson.steps ?? []) {
       const ex = step.exercise;
       if (!ex?.id) continue;
@@ -126,6 +137,8 @@ async function buildContentIndex(
     }
   }
   return {
+    hasLesson: (setId, lessonId) =>
+      cachedLessons.has(`${setId}\u0000${lessonId}`),
     lookup: (setId, lessonId, exerciseId) =>
       cache.get(`${setId}\u0000${lessonId}\u0000${exerciseId}`),
     aliasOf: (setId, lessonId, exerciseId) =>
@@ -156,7 +169,7 @@ export async function assessJkzRecovery(): Promise<RecoveryAssessment | null> {
   const detected = detectRecoverable(rows, MAPPINGS, index.aliasOf);
   if (detected.count === 0) return null;
   const { applicable, unmappable } = partitionByCurrentContent(
-    detected.remaps,
+    detected.remaps.filter((r) => index.hasLesson(r.set_id, r.lesson_id)),
     index.lookup,
   );
   if (applicable.length === 0 && unmappable.length === 0) return null;
@@ -164,10 +177,22 @@ export async function assessJkzRecovery(): Promise<RecoveryAssessment | null> {
   for (const remap of applicable) {
     (remapsBySet[remap.set_id] ??= []).push(remap);
   }
+  const unmappableBySet: Record<string, number> = {};
+  for (const { set_id } of unmappable) {
+    unmappableBySet[set_id] = (unmappableBySet[set_id] ?? 0) + 1;
+  }
   return {
     affectedSets: Object.keys(remapsBySet).sort(),
     applicableCount: applicable.length,
     unmappableCount: unmappable.length,
+    unmappableBySet,
+    unmappedSets: Object.keys(unmappableBySet)
+      .filter(
+        (setId) =>
+          !remapsBySet[setId] &&
+          unmappableBySet[setId] > unmappedSeen(userId, setId),
+      )
+      .sort(),
     remapsBySet,
   };
 }
@@ -175,7 +200,8 @@ export async function assessJkzRecovery(): Promise<RecoveryAssessment | null> {
 export interface RecoveryOutcome {
   applied: number;
   skipped: number;
-  /** Entries that could not be mapped (target absent in current content). */
+  /** Entries of this set that could not be mapped (target absent in current
+   *  content). */
   unmapped: number;
 }
 
@@ -192,7 +218,7 @@ export async function restoreRecoverySet(
   if (!userId) return { applied: 0, skipped: 0, unmapped: 0 };
   const assessment = await assessJkzRecovery();
   const remaps = assessment?.remapsBySet[setId] ?? [];
-  const unmapped = assessment?.unmappableCount ?? 0;
+  const unmapped = assessment?.unmappableBySet[setId] ?? 0;
   if (remaps.length === 0) return { applied: 0, skipped: 0, unmapped };
   const { applied, skipped } = await getStorage().elementErrors.remapKeys(
     userId,
@@ -204,7 +230,15 @@ export async function restoreRecoverySet(
       new: r.newKey,
     })),
   );
+  // The result toast names the rest, so the notice does not ask again.
+  if (unmapped > 0) markUnmappedSeen(userId, setId, unmapped);
   return { applied, skipped, unmapped };
+}
+
+/** The learner has read that ``count`` cards of the set cannot be relinked. */
+export function acknowledgeUnmapped(setId: string, count: number): void {
+  const userId = readLearnerState().userId;
+  if (userId) markUnmappedSeen(userId, setId, count);
 }
 
 /**

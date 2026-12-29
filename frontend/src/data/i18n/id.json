@@ -2752,6 +2752,10 @@
       "restart_cancel": "Batal",
       "restore_result": "{applied} kartu ulasan ditautkan ulang ({skipped} sudah benar).",
       "restore_unmapped": "{unmapped} kartu tidak dapat ditautkan ulang karena pelajaran berubah lagi; kartu dibiarkan tak berubah.",
+      "unmapped_title": "Kartu ulasan tidak lagi cocok dengan pelajaran yang diperbaiki",
+      "unmapped_message": "Kami memperbaiki beberapa pelajaran bahasa Jepang, Korea, dan Tionghoa (A1) lebih dari sekali. Kartu ulasan yang dihitung di bawah ini tidak lagi cocok dengan latihan mana pun sehingga tidak dijadwalkan. Pelajari lagi pelajarannya untuk membuat kartu baru, atau mulai ulang setnya.",
+      "unmapped_cards": "Kartu yang tidak dapat ditautkan lagi: {count}",
+      "unmapped_dismiss": "Mengerti",
       "restart_result": "Set direset. Anda dapat memulai dari awal.",
       "working": "Memproses…",
       "failed": "Terjadi kesalahan. Tidak ada yang diubah; silakan coba lagi."
