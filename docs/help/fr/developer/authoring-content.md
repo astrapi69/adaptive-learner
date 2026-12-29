@@ -641,7 +641,6 @@ IA :
   afin qu'il puisse être masqué), et une image de carte permet le
   `picture_choice`. Sans eux, ces types sont silencieusement sautés,
   et l'étape 3 explique quel type sélectionné n'a rien produit (#1847, #1848).
-  
 
 ### Exprimable sans nouveau type (conventions, pas des types)
 
