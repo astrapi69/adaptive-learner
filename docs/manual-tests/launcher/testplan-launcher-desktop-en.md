@@ -36,7 +36,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0079 | Window NEVER disappears on its own | | | |
 | TC-0080 | Docker check as the first step (hint when Docker isn't running) | | | |
 | TC-0081 | Live progress during install in the log area (line by line) | | | |
-| TC-0082 | "Building image..." visible (not a silent background step) | | | |
 | TC-0083 | At the end | "App is ready." in green | | |
 
 ### TS-0014 Port
@@ -45,7 +44,7 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 |----|------|-----------------|----|-----|
 | TC-0084 | Port field visible | Default 8501 | | |
 | TC-0085 | Port editable | When stopped / not installed | | |
-| TC-0086 | Port read-only | When running | | |
+| TC-0086 | Change the port while the app runs: enter a new port, "Apply port" | The app is then reachable on the new port | | |
 | TC-0087 | CHANGE the port: 8501 → 9000 → app reachable on 9000 | | | |
 | TC-0088 | Port indicator | Green when running (not red) | | |
 
@@ -73,8 +72,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0098 | Verbose output | Each container/image individually with ✓/✗ | | |
-| TC-0099 | Image sizes shown | | | |
-| TC-0100 | Summary: "X artifacts removed, Y MB freed" | | | |
 | TC-0101 | State switches to "Not installed" | | | |
 
 ### TS-0018 Cleanup on start

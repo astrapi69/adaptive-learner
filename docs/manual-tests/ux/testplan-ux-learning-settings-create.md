@@ -29,23 +29,21 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0039 Lernen-Tab: fünf Bereiche (#2956)
 
-> TC-0269, TC-0270, TC-0271 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0269, TC-0270, TC-0271, TC-0274 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
 |----|---------|---------------------|----|----------------------------------|
 | TC-0268 | Einstellungen > Lernen: die Karten stehen in fünf beschrifteten Bereichen | Jeder mit einer kleinen Überschrift in Großbuchstaben und einer Beschreibungszeile darunter, in dieser Reihenfolge: „Grundlagen" (Wer lernt, und in welchen Sprachen.), „In der Lektion" (Wie sich Übungen beim Beantworten verhalten.), „Vorlesen und Diktieren" (Stimmen, Tempo, Mikrofon und Ausspracheübung.), „Nach der Lektion" (Wiederholungen, die Zusammenfassung und das Nachholen von Fehlern.), „Motivation und Routine" (Spielmodus, Feedback, tägliche Missionen und Erinnerungen.) | | |
 | TC-0272 | Nach der Lektion | Wiederholung, Zusammenfassung nach Lektionen, Fehler wiederholen. „Verteilte Wiederholung" ist keine eigene Karte mehr, sondern der letzte Block in der Karte „Wiederholung" (unter einer Trennlinie, mit kleinerer Überschrift): der Intervall-Plan (richtige Antworten in Folge gegen Tage bis zur nächsten Wiederholung), der Hinweis, ab wann ein Element als beherrscht gilt, und der Link zur Lernmethode | | |
-| TC-0273 | Motivation und Routine | Spielmodus, Feedback, Tägliche Missionen, Erinnerungen (letzte Karte des Tabs) | | |
-| TC-0274 | Handy (375 px breit) | Bereichs-Überschriften und Beschreibungen brechen um, nichts scrollt horizontal; Tab-Wechsel und der Deep-Link `?tab=learning` funktionieren wie zuvor | | |
+| TC-0273 | Motivation und Routine | Spielmodus, Feedback, Tägliche Missionen, Erinnerungen, Gamification (letzte Karte des Tabs) | | |
 
 ### TS-0040 Spielmodus: Zusammenfassungskarte + Details (#2959)
 
-> TC-0275, TC-0279, TC-0280 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0275, TC-0277, TC-0279, TC-0280 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0276 | „Details zum Spielmodus" ist standardmäßig eingeklappt | (Knopf mit Pfeil, darunter der Hinweistext „Herzen, Countdown, Arcade, Sonderrunden, Tickets, Bonus-Lektionen, Serien-XP und Maskottchen."); Aufklappen zeigt die drei Blöcke „Spannung", „Arcade und Belohnungen" und „XP und Maskottchen" | | |
-| TC-0277 | Aufgeklappt lassen und die Seite neu laden | Der Bereich bleibt aufgeklappt; eingeklappt lassen und neu laden: bleibt eingeklappt (beide Speicher-Modi, localStorage) | | |
 | TC-0278 | Spielmodus AUS, Details aufgeklappt | Jeder Schalter, jedes Zahlenfeld und die Maskottchen-Knöpfe sind ausgegraut; oben im Bereich steht der Hinweis „Schalte „Spielerische Lektionen" ein, um diese Optionen zu ändern." | | |
 | TC-0281 | Arcade-Hinweisseite (/arcade bei ausgeschalteter Arcade oder ausgeschaltetem Spielmodus) | Der Link in die Einstellungen landet auf dem Lernen-Tab im Bereich „Motivation und Routine" (Chip aktiv, Bereich im Bild, siehe #2961) | | |
 
@@ -61,22 +59,15 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0143 Tagesplan: Schalter und „Heutige Einheit starten" (#3852)
 
+> TC-1018, TC-1020, TC-1021, TC-1023, TC-1025, TC-1026, TC-1029, TC-1030, TC-1031 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-1018 | Neues Profil (Schalter nie benutzt), Dashboard öffnen; dann Einstellungen > Lernen > „Motivation und Routine" | Keine Karte „Tagesplan" auf dem Dashboard; der Schalter „Tagesplan auf dem Dashboard" steht auf aus | | |
 | TC-1019 | Schalter einschalten, zum Dashboard wechseln, Seite neu laden | Die Karte „Tagesplan" erscheint mit Tagesbudget und geplanten Lektionen und Wiederholungen und bleibt nach dem Neuladen da - in beiden Speicher-Modi | | |
-| TC-1020 | Eine längere Lektion mittendrin verlassen (sie steht dann unter „Weiterlernen"), eine kürzere angefangene Lektion offen lassen, auf dem Dashboard „Heutige Einheit starten" klicken | Die pausierte Lektion öffnet sich, nicht die kürzere | | |
-| TC-1021 | Tagesziel auf 5 Minuten, nur Lektionen über 5 Minuten angefangen | Kein Knopf „Heutige Einheit starten"; die Lektionen stehen unter „Passt heute nicht" | | |
 | TC-1022 | Schalter an, Backup exportieren, Browserdaten löschen, Backup importieren | Der Schalter steht wieder auf an, die Karte erscheint | | |
-| TC-1023 | Schalter an, Tagesziel 30 Minuten, in einem Set eine Lektion abschließen, zum Dashboard | Die nächste Lektion dieses Sets steht im Tagesplan (unter „Passt heute nicht", wenn sie länger ist als das Restbudget) | | |
 | TC-1024 | Das Set aus dem vorigen Schritt unter Inhalte „Zurückstellen", zum Dashboard | Keine Lektion dieses Sets mehr im Tagesplan; nach „Wieder aktivieren" ist sie wieder da | | |
-| TC-1025 | Schalter aus: unter dem Schalter keine Auswahl „Neuer Stoff im Plan"; Schalter an | Die Auswahl „Neuer Stoff im Plan" erscheint mit „Automatisch: kürzeste Einheiten zuerst" vorgewählt und den Stufen 25 %, 50 %, 75 % | | |
-| TC-1026 | Tagesziel 10 Minuten, viele fällige Wiederholungen und eine angefangene Lektion von etwa 5 Minuten; Auswahl erst „Automatisch", dann „50 % neuer Stoff", jeweils zum Dashboard | Bei „Automatisch" füllen die Wiederholungen den Plan und die Lektion steht unter „Passt heute nicht"; bei 50 % steht die Lektion im Plan neben weniger Wiederholungen | | |
 | TC-1027 | „75 % neuer Stoff" wählen, Backup exportieren, Browserdaten löschen, Backup importieren | Die Auswahl steht wieder auf 75 % | | |
 | TC-1028 | Tagesplan an, Tagesziel 15 Minuten, eine angefangene Lektion von etwa 5 Minuten; an einem neuen Tag zuerst das Dashboard öffnen | Die Tagesmissionen folgen dem Plan: „Eine Lektion abschließen" und „15 Minuten lernen" - in beiden Speicher-Modi | | |
-| TC-1029 | Wie im vorigen Schritt, aber unter Tägliche Missionen die Anzahl auf 1 | Nur „Eine Lektion abschließen" | | |
-| TC-1030 | Tagesplan aus, an einem neuen Tag das Dashboard öffnen | Die Missionen werden wie bisher ausgelost; der Plan spielt keine Rolle | | |
-| TC-1031 | Tagesplan aus, Dashboard öffnen (die Missionen des Tages stehen), dann Tagesplan einschalten und zum Dashboard | Die Missionen des Tages bleiben unverändert; erst am nächsten Tag folgen sie dem Plan | | |
 
 ### TS-0042 Daten-Tab: Bereichsleiste + Deep-Link (#3122)
 
@@ -122,16 +113,9 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0309 | Barrierefreiheit | Die beiden Balkenabschnitte sind auch ohne Farbe unterscheidbar (Schraffur + Legende) - in hellem UND dunklem Design prüfen. | | |
 | TC-0310 | iOS PWA/Standalone: dieselbe Prüfung auf dem zum Home-Bildschirm hinzugefügten Symbol (der Befund kam von dort). Balken, Sterne, Botschaft und XP zeigen den Endstand nach der Korrektur. | | | |
 
-### TS-0045 „Warum du diese verpasst hast" zeigt die Frage (#2757)
-
-> TC-0311 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0312 | Zuordnen-Übung mit einem falschen Paar | Als Frage erscheint der abgefragte Begriff (linke Seite des Paars), niemals eine interne ID. | | |
-| TC-0313 | Kann die Frage nicht ermittelt werden (z. B. Inhalt inzwischen aktualisiert) | Erscheint der Eintrag wie bisher ohne Frage-Zeile - kein Fehler, keine leere Zeile. | | |
-
 ### TS-0046 Ein Fehler-Bereich, zugeklappt (#2496)
+
+> TC-0320 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
@@ -141,7 +125,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0317 | In den „Nächste Schritte"-Karten gibt es KEINE eigene „Fehler wiederholen"-Karte mehr | In den einen Bereich zusammengeführt). Enter aktiviert weiterhin die primäre Vorwärts-Karte (Nächste Lektion / Adaptiv / Wiederholung), nie den zugeklappten Fehler-Bereich. | | |
 | TC-0318 | Sind bereits alle Fehler korrigiert, zeigt der Bereich eine kurze Erfolgsmeldung ("Alle Fehler korrigiert!") statt einer Übung. | | | |
 | TC-0319 | #2570: Nur nicht-lückentext-fähige Fehler (kein Cloze generierbar) | Der Bereich zeigt DIREKT „Wiederhole deine Fehler" mit dem Hinweis „Das lässt sich nicht als Schnellübung anzeigen - wiederhole stattdessen die Übungen." + dem Button „Alle Übungen erneut (N)". KEIN „Jetzt ausbessern"-Zwischenschritt mehr, der nur ins Leere aufklappen würde. | | |
-| TC-0320 | #2570 Platzierung | Der Fehler-Bereich steht in der Standard-Reihenfolge VOR den „Nächste Schritte"-Karten (Nächste Lektion / Adaptiv / ...), nicht danach - erst die eigenen Fehler ausbessern, dann entscheiden wie es weitergeht. Bleibt über Settings weiterhin frei umsortierbar. | | |
 
 ### TS-0047 Korrekturrunde: Ergebnis bleibt stehen, dann Weiter (#3125)
 
@@ -156,16 +139,14 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0048 Neue Übungstypen (seit v2.2.0, visuell + funktional)
 
-> TC-0329, TC-0330, TC-0333, TC-0337 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0327, TC-0329, TC-0330, TC-0333, TC-0335, TC-0337 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0327 | multiple_choice | Auswahl, Feedback, SRS-Attempt | | |
 | TC-0328 | matching Auflösen-Umschalter (#3140) | Nach einer nicht komplett richtigen Prüfung steht der Umschalter „Meine Antworten" / „Auflösen"; bei komplett richtiger Antwort erscheint KEIN Umschalter - in der Lektion nur „Weiter", in der Wiederholungs-Sitzung, Endlos-, Shuffle-, adaptiven und Fehler-Wiederholungs-Lektion nur die bewerteten Spalten | | |
 | TC-0331 | ext:al-categorization | Kategorien zuordnen, Auflösung lesbar; nach „Antwort prüfen" bleiben die Verdikt-Chips samt roter Korrektur-Kategorie INNERHALB ihrer Spalte (kein Überlaufen in die Nachbarspalte, #2771) - die Korrektur steht auf einer eigenen Zeile unter dem Element | | |
 | TC-0332 | ext:al-categorization Auflösen-Umschalter (#2772) | Nach einer nicht komplett richtigen Prüfung erscheint neben der Ergebniszeile der Umschalter „Meine Antworten" / „Auflösen" (wie bei den Paaren). „Auflösen" zeigt jede Kategorie mit ihren richtigen Elementen; selbst richtig zugeordnete Elemente sind grün getönt mit Häkchen. „Meine Antworten" kehrt zur bewerteten Ansicht zurück, „Nochmal versuchen" setzt auf die interaktive Ansicht zurück. Bei komplett richtiger Antwort erscheint KEIN Umschalter (nur „Weiter") | | |
 | TC-0334 | ext:al-error-correction Auflösung (#2803) | Nach einer falschen Prüfung erscheint neben der Ergebniszeile der Umschalter „Meine Antwort" / „Auflösung" (wie bei Paaren/Kategorien). „Auflösung" zeigt den Satz als Wortkacheln: das falsche Wort rot durchgestrichen mit X, direkt daneben die richtige Korrektur grün mit Häkchen - man sieht, WO im Satz der Fehler lag. „Meine Antwort" kehrt zur bewerteten Ansicht (inkl. Lösungszeile) zurück; „Nochmal versuchen" setzt auf die interaktive Ansicht zurück. Bei richtiger Antwort erscheint KEIN Umschalter | | |
-| TC-0335 | ext:al-reading-comprehension | Text + Fragen | | |
 | TC-0336 | ext:al-reading-comprehension Auflösung (#2633) | Nach „Antworten prüfen" wird die richtige Multiple-Choice-Option GRÜN hervorgehoben - mit Häkchen und Text-Badge, nicht durch Farbe allein. Hat man sie selbst gewählt, steht dort „Richtig"; hat man daneben gegriffen, trägt die richtige Option „Richtige Antwort" (grün, gestrichelter Rahmen) und die eigene Wahl „Falsch" (rot). Bei Freitext-Fragen erscheint die Lösungszeile grün getönt mit Häkchen statt als grauer Fließtext. Gleiche Farbsprache wie bei den Paaren (Matching). In allen 12 Themes prüfen: der Text bleibt auf der Tönung lesbar. | | |
 | TC-0338 | ext:al-dictation (#1881) | „Listen first" spielt den Clip, Transkription tippen; richtig / knapp daneben („Almost!") / falsch zeigt die Lösung; eine Lektion mit `requires_extensions: ["ext:al-dictation@1"]` lädt (wird nicht vom Guard abgelehnt) | | |
 | TC-0339 | ext:al-image-description (#2095): das Bild wird gezeigt, eine Freitext-Beschreibung tippen; richtig / knapp daneben ("Almost!") / falsch zeigt die Lösung; eine Lektion mit `requires_extensions: ["ext:al-image-description@1"]` lädt (nicht vom Guard abgelehnt). Ein eingebettetes Bild wird OHNE Netzverbindung angezeigt (Offline-First); eine Lektion mit einer entfernten `http(s)://`-Bild-URL wird vom Guard abgelehnt. Vorlesen: der Prompt hat einen Lautsprecher-Button (die Anweisung wird vorgelesen, nie die Antwort). a11y-Hinweis: dieser Typ ist bewusst visuell voraussetzungsbehaftet (die Antwort IST die Bildbeschreibung) - ein Screenreader hört ein neutrales Bild-Label, nicht die Lösung. | | | |
@@ -219,18 +200,16 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0051 Abstammung beim Fork - „Eigene Bearbeitung"-Badge + „basiert auf"-Credit (#2655, EXP-046)
 
+> TC-0367, TC-0369, TC-0371, TC-0372 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 > Ort: Import-Tab (`/content?tab=import`), Abschnitt "Meine Lektionen" - jede
 > geforkte Kopie (egal ob per "Als Kopie bearbeiten", "Lektion importieren"
 > oder "Als Kopie speichern" im Lektioneditor entstanden).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0367 | Ein heruntergeladenes Set (mit sichtbarem Autoren-Credit in einer Lektion, z. B. „Beigetragen von …") per „Als Kopie bearbeiten" forken | Die neue Kopie erscheint unter „Meine Lektionen" MIT dem Badge **„Eigene Bearbeitung"** neben dem Titel | | |
 | TC-0368 | Darunter steht eine kompakte Zeile **„Basierend auf {Autor}"** | Mauszeiger/Tooltip auf der Zeile zeigt den Hinweis, dass Angaben selbst deklariert und nicht überprüft sind (KEIN Häkchen, KEIN „verifiziert"-Badge) | | |
-| TC-0369 | Ein Set OHNE jeden Autoren-Credit forken | Badge „Eigene Bearbeitung" erscheint weiterhin, aber KEINE „Basierend auf"-Zeile (nichts zu creditieren) | | |
 | TC-0370 | Eine SELBST erstellte, nie geforkte Lektion („Meine Lektionen" ohne vorherigen Import/Kopie-Schritt) | Zeigt WEDER das Badge NOCH eine Credit-Zeile | | |
-| TC-0371 | Gleicher Ablauf über „Lektion importieren" (eine geteilte `.json` mit Autoren-Credit importieren) | Dieselben zwei Anzeigen | | |
-| TC-0372 | Gleicher Ablauf über „Als Kopie speichern" im Lektioneditor (eine bereits geforkte eigene Lektion erneut als Kopie speichern) | Die neue Kopie trägt weiterhin denselben „basiert auf"-Credit (die Kette wächst nicht unbegrenzt) | | |
 | TC-0373 | Beides prüfen: Desktop/Server (API-Modus) UND iOS-PWA/GitHub Pages (Dexie-Modus) | Badge + Credit-Zeile müssen in BEIDEN Modi erscheinen | | |
 
 ### TS-0052 Teilen-Assistent - Hinweis + Entfernen für mitgereiste Fremd-Credits (#2656, EXP-046)
@@ -288,7 +267,7 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0053 Import/Export von Lektionen/Sets (#1672 / #1681 / #1685-Haertung)
 
-> TC-0383, TC-0385, TC-0391 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0383, TC-0385, TC-0388, TC-0391 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 > Ort: Meine Inhalte (`/content?tab=my`) → "Lektion importieren"-Modal +
 > per-Karte "Exportieren" / "Als Set exportieren"; akzeptiert `.json` (eine
@@ -301,7 +280,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0384 | #2592 Überschreiben trägt den Lernfortschritt mit | Set mit eigener Lektion anlegen, eine Übung falsch beantworten (damit eine Fehler-/Wiederholungszeile entsteht), das Set exportieren, in der exportierten Datei EINEN Antworttext korrigieren (z. B. Tippfehler in `free_text.accept[0]`), re-importieren → Kollisionsdialog → „Überschreiben". Erwartung: Toast „N Wiederholungskarte(n) übertragen", und die Fehlerhistorie zeigt die Zeile weiterhin (mit dem alten Fehlerzähler) unter dem NEUEN Antworttext — nicht als frische Zeile und nicht verschwunden. Vorher verwaiste die Zeile still. | | |
 | TC-0386 | #2592 „Als Kopie" bleibt unberührt | Derselbe Ablauf, aber „Als Kopie importieren" → das Original behält Fortschritt UND Wiederholungskarten, die Kopie startet ohne beides | | |
 | TC-0387 | Teil-Import (ZIP mit kaputten Lektionen) | Gültige importieren, Warnung „N Lektion(en) übersprungen" wird angezeigt | | |
-| TC-0388 | Set mit NUR kaputten Lektionen | Sauberer Fehler, kein Crash | | |
 | TC-0389 | Größen-Guard | Datei > 5 MiB wird VOR dem Parsen freundlich abgelehnt; kaputtes JSON/ZIP nennt den Grund, kein Crash | | |
 | TC-0390 | Round-Trip | Lektion exportieren → re-importieren → identisch in Meine Inhalte | | |
 
@@ -385,7 +363,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0443 | Nur JPEG / PNG / WebP akzeptiert; anderer Typ → Inline-Fehler (role=alert), kein Crash | | | |
 | TC-0444 | Grosse Datei wird runterskaliert (≤512px Kante, ~150 KiB Kappe); undekodierbare Datei → Fehler statt Crash | | | |
 | TC-0446 | Round-Trip: Karte mit hochgeladenem Bild → exportieren → re-importieren → Bild erhalten | | | |
-| TC-0447 | Bekannte Grenze: hochgeladene data-URI-Bilder werden noch NICHT in einer gespielten picture_choice-Übung gerendert (Engine `src`-Kappe) | | | |
 
 ### TS-0056 Lesson-Player UX (v2.3.0)
 

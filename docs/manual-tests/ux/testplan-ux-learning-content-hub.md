@@ -42,7 +42,7 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0499 | Einstellungen > Daten: die Karte „Maximale Lektionsgröße" steht direkt unter „Offline-Cache"; die Karte „Pausierte Lektionen auf dem Dashboard" steht direkt über „Nicht verbundene Inhalte" (gibt es keine nicht verbundenen Inhalte, direkt über der Gefahrenzone) | | | |
-| TC-0500 | Einstellungen > Lernen endet mit „Erinnerungen"; beide Karten sind dort nicht mehr | | | |
+| TC-0500 | Einstellungen > Lernen endet mit „Gamification"; beide Karten sind dort nicht mehr | | | |
 | TC-0501 | „Schritte pro Teil" auf 15 setzen, Seite neu laden: der Wert bleibt 15; „Pausierte Lektionen ausblenden, wenn älter als" auf „60 Tage" stellen, neu laden: die Auswahl bleibt „60 Tage" | | | |
 | TC-0502 | Beides im Browser-Modus wiederholen (Einstellungen > Daten > Speichermodus): gleiches Verhalten | | | |
 | TC-0916 | Den Zeitraum auf „7 Tage" stellen: eine vor mehr als 7 Tagen pausierte Lektion fehlt auf der Dashboard-Karte der pausierten Lektionen, ist aber nicht aufgegeben: geöffnet, setzt sie an ihrer Position mit ihren Antworten fort (#3360; die Pause-Zeit per Gerätedatum oder Backup-Datei zurückdatieren) | | | |
@@ -192,16 +192,13 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0079 Discover + Registry (seit v2.2.0)
 
-> TC-0573, TC-0574, TC-0575, TC-0578 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0573, TC-0574, TC-1006, TC-1007, TC-1008, TC-0575, TC-0578 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0572 | Source-Language-Filter als sichtbarer Chip auf erster Ansicht (nicht mehr hinter „Filter" versteckt), „Alle Sprachen" persistiert über Reload (#1699/#1701) | | | |
 | TC-1005 | Kurzer Set-Link für ein Set aus einem empfohlenen Repository, das noch nicht hinzugefügt ist (#3819): `/content/set/ki-einsteiger-from-de` in einem frischen Profil öffnen - die Karte zeigt Titel, Niveau, Lektionsanzahl und „Aus dem Repository KI" sowie den Hinweis, dass Starten das Repository hinzufügt; „Hinzufügen & starten" verbindet das Repository, lädt das Set und öffnet die erste Lektion; danach steht das Repository unter Einstellungen → Daten | | | |
-| TC-1006 | Kurzer Set-Link offline (#3819): mit dem Gerät offline einen Set-Link eines nicht hinzugefügten Repositorys öffnen, dessen Register noch nie geladen wurde - „Set nicht gefunden" erscheint mit dem Hinweis, offline zu sein; online mit einer unbekannten Kennung erscheint der Hinweis nicht | | | |
 | TC-1009 | Kurzer Set-Link in einer veralteten App (#3819): in der installierten App (Browser-Modus) mit einem älteren Stand, während ein neuerer ausgeliefert ist, einen Set-Link öffnen, den dieser Stand nicht auflöst - unter „Set nicht gefunden" erscheint „Eine neue Version ist verfügbar" mit „Aktualisieren", auch wenn das Update-Banner zuvor mit „Später" geschlossen wurde; „Aktualisieren" lädt dieselbe Adresse neu und das Set erscheint; ist die App aktuell oder das Gerät offline, erscheint der Hinweis nicht | | | |
-| TC-1007 | Teilen gibt den kurzen Link, wo der Empfänger ihn auflösen kann (#3819): ein offizielles Set und ein Set eines hinzugefügten empfohlenen Repositorys teilen - der Dialog zeigt `…/content/set/<id>` und den Hinweis, dass der Link gültig bleibt, solange das Set seine Kennung behält; ein Set eines eigenen, nicht empfohlenen Repositorys zeigt `…/add-repo?repo=<owner>/<repo>&set=<id>` (ohne `branch=main`) und den Hinweis zu öffentlichen Repositorys | | | |
-| TC-1008 | Ein vor #3819 geteilter Link mit `url=` (`/add-repo?url=<owner>%2F<repo>&branch=main`) öffnet weiterhin den Dialog „Repository hinzufügen" mit dem richtigen Repository | | | |
 | TC-0576 | Manifest-Fallback für eigene Repos ohne search-index.json (#2562): eigenes Repo über Settings → Daten → „Repository hinzufügen" verbinden, das NIE mit dem Engine-Generator gebaut wurde (kein search-index.json an der Wurzel) - Sets erscheinen trotzdem in Entdecken; sobald mehr als eine Quelle beiträgt, erscheint der Filter „Quelle" (vorher fehlte er bei nur einer beitragenden Quelle) | | | |
 | TC-0577 | „Als Repository teilen" (#2376): ein Set mit Qualitätsmängeln (z. B. Zuordnungsübung mit doppeltem linkem Wert) wird beim ersten Klick NICHT gepusht - die Mängelliste erscheint, der Button wechselt auf „Trotzdem exportieren"; erst der zweite Klick exportiert | | | |
 | TC-0914 | „Als Repository teilen" (#3222): ein Set, dessen Lektion eine Engine-Regel ohne eigene App-Formulierung verletzt (z. B. eine Multiple-Choice-Übung mit ZWEI als richtig markierten Optionen), listet den Befund mit Regel-ID (E-MC-ONE-CORRECT), JSON-Pfad und Engine-Meldung; ein Hinweis (z. B. eine ungenutzte Karte, W-CARD-UNUSED) erscheint gelb und blockiert das Teilen nicht | | | |
@@ -392,7 +389,7 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0089 Update-Schutz: kein stiller Fortschrittsverlust beim Set-Update (#2128)
 
-> TC-0646, TC-0647, TC-0653 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0646, TC-0647, TC-0653, TC-0659 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 > Ort: Meine Inhalte, ein bereits GELERNTES Set (Fortschritt + Wiederholungskarten
 > vorhanden), für das ein Update verfügbar ist. In BEIDEN Speichermodi prüfen.
@@ -413,12 +410,12 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0654 | AUTH-05: Übungskennung selbst geändert (nicht nur die Antwort) - z. B. eine Übung ohne `stable_id` wird beim Update umbenannt (Slug-Wechsel). Die Zählung im Haken „Gelernten Fortschritt übernehmen" schließt diesen Fall mit ein (kombinierte Zahl aus Übungs- und Element-Ebene); die lesbare Vorschauliste zeigt weiterhin nur Antworttext-Paare, keine rohen Übungs-Slugs. Nach Bestätigen mit Haken: die Wiederholkarte bleibt unter der NEUEN Übungskennung erhalten, kein Neustart bei null. | | | |
 | TC-0655 | Auto-Sync (24h, verbundenes Nutzer-Repo): Es wird WEDER aktualisiert NOCH etwas übernommen. Die Zuordnung darf nur im manuellen Dialog entstehen. | | | |
 | TC-0656 | Zweimal hintereinander bestätigen (Update erneut anstossen): keine doppelte Übernahme, keine Fehlermeldung (idempotent). | | | |
-| TC-0657 | Sicherung vorher: Der Hinweis auf eine Sicherung ist ein Angebot, kein Zwang - das Update lässt sich auch ohne Sicherung bestätigen. | | | |
 | TC-0658 | iOS-Standalone (PWA): Dialog samt Paar-Liste und Haken ist vollständig lesbar und bedienbar (Liste läuft nicht aus dem Dialog, der Haken ist antippbar), Übernahme funktioniert im Dexie-Modus genauso. | | | |
-| TC-0659 | Sprache prüfen (#2160): der Bestätigungstext erscheint in der App-Sprache (nicht englisch), in mehreren Sprachen stichprobenartig (de/ja/ko/el/hi). | | | |
 | TC-0660 | Erst-Prägung (engine#91, Element-Ebene): Set, dessen Paare/Lücken/Optionen erstmals eine stable_id erhalten, Inhalt sonst unverändert oder im selben Update mitkorrigiert. Der Übergang wird wie eine normale, sicher zuordenbare Korrektur behandelt, nicht als „nicht zuordenbar" gemeldet. Fortschritt bleibt bei bestätigter Übernahme erhalten. | | | |
 
 ### TS-0090 Ausmusterung: archivierter Fortschritt bei retired_ids (#2188)
+
+> TC-0665 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 > Ort: Inhalte-Seite, Set mit Lernfortschritt, dessen Update im Set-Manifest
 > `retired_ids` deklariert (Autor hat Übungen bewusst ausgemustert). In BEIDEN
@@ -433,9 +430,10 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0662 | Nur-Ausmusterungs-Update (keine sonstigen Identitäts-Änderungen): KEIN Warndialog (#2128) - die Ausmusterung ist erklärt, nicht brechend; das Update läuft durch, nur der Hinweis-Toast erscheint. | | | |
 | TC-0663 | Nach dem Update: die ausgemusterten Elemente erscheinen NICHT mehr in der Wiederholungs-Warteschlange und zählen NICHT mehr in die „N fällig"-Zahl. | | | |
 | TC-0664 | Update erneut anstoßen: kein zweiter Toast, keine Doppel-Archivierung (idempotent; Zahl wäre 0, kein Hinweis). | | | |
-| TC-0665 | Sprache prüfen: der Hinweis erscheint in der App-Sprache (de/ja/ko stichprobenartig). | | | |
 
 ### TS-0146 Set, das seine Quelle nicht mehr anbietet (#4148)
+
+> TC-1044, TC-1046, TC-1047 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 > Ort: Inhalte-Seite, ein heruntergeladenes Set mit Lernfortschritt, das seine
 > Quelle aus ihrem Manifest entfernt hat (zum Beispiel ein eigenes Test-Repo,
@@ -446,16 +444,13 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-1044 | Inhalte-Seite öffnen, während die Quelle erreichbar ist: EIN Hinweis-Toast nennt das Set mit Titel („"…" wird von seiner Quelle nicht mehr angeboten. …"); bei mehreren Sets nennt er die Anzahl. | | | |
 | TC-1045 | Das Set steht weiter in der Liste, lässt sich öffnen und spielen; sein Lernfortschritt und seine Wiederholungskarten sind unverändert da. | | | |
-| TC-1046 | Seite neu laden und „Aktualisieren" drücken: kein zweiter Hinweis. | | | |
-| TC-1047 | Offline oder mit nicht erreichbarer Quelle (Netz aus): kein Hinweis, das Set bleibt unverändert in der Liste. | | | |
 | TC-1048 | Datensicherung exportieren, Daten löschen, Sicherung importieren: das Set ist wieder da, mit Lektionen und Fortschritt; der Hinweis kommt nicht erneut. | | | |
 | TC-1049 | Sprache prüfen: der Hinweis erscheint in der App-Sprache (de/ja/el stichprobenartig). | | | |
 
 ### TS-0091 Wiederherstellung: Wiederholungsfortschritt nach ja/ko/zh-Korrektur (#2161)
 
-> TC-0671 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0671, TC-0677 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 > Ort: Dashboard (Übersicht). Hintergrund: die drei A1-Sets Japanisch, Koreanisch
 > und Chinesisch wurden im Juli 2026 mit einer Umschrift-Korrektur neu
@@ -477,7 +472,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0674 | Kein Doppel-Mapping / keine verwaisten Zeilen: nach dem Neu-Verknuepfen keine Wiederholung auf einer falschen Karte, keine doppelten Karten. | | | |
 | TC-0675 | Backup-Verhalten: eine VOR der Wiederherstellung erstellte Sicherung importieren -> die alten (verwaisten) Keys sind wieder da, der Hinweis erscheint erneut und lässt sich erneut anwenden. | | | |
 | TC-0676 | iOS-Standalone (PWA): gleicher Ablauf, Hinweis + beide Aktionen funktionieren. | | | |
-| TC-0677 | Sprache prüfen: Hinweis- und Ergebnistexte erscheinen in der App-Sprache (nicht englisch), stichprobenartig in mehreren Sprachen (de/ja/ko/el/hi). | | | |
 
 #### TS-0092 Zustand herstellen (Voraussetzung für den Test)
 
