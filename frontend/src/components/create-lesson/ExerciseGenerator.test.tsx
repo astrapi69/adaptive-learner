@@ -259,7 +259,9 @@ describe("ExerciseGenerator — unmet-type hints (#1847, #4341)", () => {
       ["free_text", "cloze", "picture_choice"],
       ["c1", "c2", "c3", "c4"],
     );
-    expect(screen.queryByTestId("exercise-gen-missing")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("exercise-gen-missing"),
+    ).not.toBeInTheDocument();
   });
 
   it("names exactly the types a generation found nothing for (b)", () => {
@@ -285,10 +287,15 @@ describe("ExerciseGenerator — unmet-type hints (#1847, #4341)", () => {
 
   it("shows no box when a generation covered every selected type (c)", () => {
     render(
-      <GenerateHarness generateWith={[freeTextEx("f1")]} types={["free_text"]} />,
+      <GenerateHarness
+        generateWith={[freeTextEx("f1")]}
+        types={["free_text"]}
+      />,
     );
     fireEvent.click(screen.getByTestId("exercise-generate"));
-    expect(screen.queryByTestId("exercise-gen-missing")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("exercise-gen-missing"),
+    ).not.toBeInTheDocument();
   });
 
   it("shows no hint before any generation (empty list)", () => {
