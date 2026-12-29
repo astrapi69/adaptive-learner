@@ -16,17 +16,17 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
-  adaptive-learner#4365:
-    summary: "No notice when none of the review cards of a corrected lesson can be relinked"
-    waits: nothing
-    detail: "Reproduced in the browser on 2026-12-29; the fix is being written."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4365
-    checked: 2026-12-29
   adaptive-learner#4366:
     summary: "Diagnostics: the number of recorded events stands still while the page is open"
     waits: nothing
     detail: "Nothing blocks it; the issue names the cause and the fix."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4366
+    checked: 2026-12-29
+  adaptive-learner#4373:
+    summary: "The Dexie browser smoke is at its 20-minute limit, split it into two jobs"
+    waits: nothing
+    detail: "Nothing blocks it; the issue names the split and what the skip budget needs."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4373
     checked: 2026-12-29
   adaptive-learner#4357:
     summary: "manual test plan: keep only what needs a person"
