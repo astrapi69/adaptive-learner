@@ -31,7 +31,7 @@ issues:
   adaptive-learner#4357:
     summary: "manual test plan: keep only what needs a person"
     waits: nothing
-    detail: "Waves 1 to 3 of 5 are done: 232 cases moved to the page of cases checked by a test. Next: rewrite what needs a person, then automate."
+    detail: "Waves 1 to 3 are done, wave 4 has started: the launcher cases are rewritten, devices, server and the rest follow."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4357
     checked: 2026-12-29
   adaptive-learner#4352:
