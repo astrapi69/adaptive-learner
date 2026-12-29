@@ -124,5 +124,24 @@ test.describe("Send an own set (#4249)", () => {
         await expect(send).toBeVisible();
         await expect(send).toBeDisabled();
         await expect(send).toHaveAttribute("title", /.+/);
+
+        // A tooltip appears only for the element under the pointer (#4339).
+        const look = () =>
+            send.evaluate((button) => {
+                const {backgroundColor, color} = getComputedStyle(button);
+                return {backgroundColor, color};
+            });
+        await send.scrollIntoViewIfNeeded();
+        const atRest = await look();
+        const box = (await send.boundingBox())!;
+        const centre = {x: box.x + box.width / 2, y: box.y + box.height / 2};
+        await page.mouse.move(centre.x, centre.y);
+        const titleUnderPointer = await page.evaluate(
+            ({x, y}) => document.elementFromPoint(x, y)?.closest("[title]")?.getAttribute("title"),
+            centre,
+        );
+        expect(titleUnderPointer).toBe(await send.getAttribute("title"));
+        await page.waitForTimeout(300);
+        expect(await look()).toEqual(atRest);
     });
 });
