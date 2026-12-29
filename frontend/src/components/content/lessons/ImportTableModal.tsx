@@ -31,6 +31,8 @@ export interface ImportTableModalProps {
   onCancel: () => void;
   /** Called after the lessons are saved. */
   onImported: () => void;
+  /** A table to start with (#4370). */
+  initialText?: string;
 }
 
 /** The dialog; its state starts fresh each time it opens. */
@@ -38,6 +40,7 @@ export default function ImportTableModal({
   open,
   onCancel,
   onImported,
+  initialText,
 }: ImportTableModalProps) {
   const { t } = useI18n();
   return (
@@ -48,7 +51,11 @@ export default function ImportTableModal({
       onClose={onCancel}
       testId="import-table-modal"
     >
-      <ImportTableForm onCancel={onCancel} onImported={onImported} />
+      <ImportTableForm
+        onCancel={onCancel}
+        onImported={onImported}
+        initialText={initialText}
+      />
     </ModalShell>
   );
 }
@@ -56,9 +63,10 @@ export default function ImportTableModal({
 function ImportTableForm({
   onCancel,
   onImported,
+  initialText,
 }: Omit<ImportTableModalProps, "open">) {
   const { t } = useI18n();
-  const table = useTableImport({ onImported });
+  const table = useTableImport({ onImported, initialText });
   const hasTable = table.rows.length > 0;
   return (
     <form

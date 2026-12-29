@@ -4,7 +4,8 @@
  * Parses + validates a shared lesson file — a single ``.json`` lesson
  * or a content set, as ``.zip`` (manifest.yaml + lessons/) or as the
  * ``.txt`` a browser without ZIP sharing sends (#4276) — into a set
- * ready to save under "My Lessons" (origin = "imported"). Closes the
+ * ready to save under "My Lessons" (origin = "imported"). The same text can
+ * be pasted instead (#4370), with whatever a chat AI wrote around it. Closes the
  * sharing loop: User A exports (59D), User B imports here. No server,
  * no account, fully offline.
  *
@@ -21,11 +22,13 @@ import {
   validateGeneratedLesson,
 } from "../../analysis/analysis-to-lesson";
 import { SET_TEXT_FORMAT, type SetTextFile } from "../lesson-export";
+import { parseTable } from "../table/csv-cards";
 import {
   parseManifest,
   resolveLanguagePair,
   type ParsedManifest,
 } from "../../engine";
+import { findJson } from "./pasted-json";
 
 export interface ImportedSet {
   set_id: string;
@@ -51,9 +54,19 @@ export interface SkippedLesson {
   error: string;
 }
 
+/**
+ * What a text that is no importable lesson looks like (#4370):
+ * ``truncated`` JSON that ends too early, a ``table`` (Import table reads
+ * it), running ``text`` (the Lesson Creator can have an AI write a lesson
+ * from it), or ``unknown``.
+ */
+export type ImportProblem = "truncated" | "table" | "text" | "unknown";
+
 export interface ImportParseResult {
   ok: boolean;
   set?: ImportedSet;
+  /** Set when ``ok`` is false and the cause is not a fault in the lesson. */
+  problem?: ImportProblem;
   /** Specific, human-readable failure when ``ok`` is false. */
   error?: string;
   /** Non-empty on a PARTIAL set import: some lessons validated and were
@@ -126,42 +139,132 @@ function isSetTextFile(value: unknown): value is Partial<SetTextFile> {
   return (value as { format?: unknown } | null)?.format === SET_TEXT_FORMAT;
 }
 
-/** Parse a ``.json`` or ``.txt`` file: a content set as text, else a
- *  single lesson. */
-async function parseJsonFile(file: File): Promise<ImportParseResult> {
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(await file.text());
-  } catch (err) {
-    return { ok: false, error: `invalid JSON: ${(err as Error).message}` };
+/** Shorter than this is no text a lesson could be written from. */
+const MIN_RUNNING_TEXT = 100;
+
+/** As many rows as a lesson needs cards. */
+const MIN_TABLE_ROWS = 4;
+
+function looksLikeTable(text: string): boolean {
+  const rows = parseTable(text);
+  const widths = rows.map((row) => row.filter((cell) => cell.trim()).length);
+  return (
+    rows.length >= MIN_TABLE_ROWS &&
+    Math.min(...widths) >= 2 &&
+    Math.max(...widths) - Math.min(...widths) <= 1
+  );
+}
+
+/** Say what a text without a readable JSON value is. */
+function describeOther(text: string, error: string | null): ImportParseResult {
+  if (error !== null || text.startsWith("{")) {
+    return { ok: false, error: `invalid JSON: ${error ?? "not an object"}` };
   }
-  if (isSetTextFile(parsed)) return parseTextSet(parsed);
-  try {
-    const lesson = asValidLesson(parsed);
-    // #3395: the lesson's own pair, resolved like a manifest's; a lesson
-    // that names none keeps the en/en the ZIP path also falls back to.
-    // The lesson schema allows ``null`` here, the engine reads absent.
-    const pair = resolveLanguagePair({
-      target_language: lesson.target_language ?? undefined,
-      source_language: lesson.source_language ?? undefined,
-    });
-    const targetLanguage = pair.target || "en";
-    return {
-      ok: true,
-      set: {
-        set_id: importSetId(lesson.title || lesson.id),
-        title: lesson.title,
-        language: targetLanguage,
-        target_language: targetLanguage,
-        source_language: pair.source,
-        level: "imported",
-        description: lesson.description ?? null,
-        lessons: [lesson],
-      },
-    };
-  } catch (err) {
-    return { ok: false, error: (err as Error).message };
+  const problem = looksLikeTable(text)
+    ? "table"
+    : text.length >= MIN_RUNNING_TEXT
+      ? "text"
+      : "unknown";
+  return { ok: false, problem, error: "invalid JSON: no lesson in the text" };
+}
+
+/** The lessons in a value: itself, a list of them, or ``{lessons: [...]}``. */
+function lessonsIn(value: unknown): unknown[] {
+  if (Array.isArray(value)) return value;
+  const { lessons, steps } = value as { lessons?: unknown; steps?: unknown };
+  return Array.isArray(lessons) && steps === undefined ? lessons : [value];
+}
+
+/** A set around lessons that came without a manifest. */
+function setOf(lessons: ContentLesson[]): ImportedSet {
+  const [first] = lessons;
+  // #3395: the lesson's own pair, resolved like a manifest's; a lesson
+  // that names none keeps the en/en the ZIP path also falls back to.
+  // The lesson schema allows ``null`` here, the engine reads absent.
+  const pair = resolveLanguagePair({
+    target_language: first.target_language ?? undefined,
+    source_language: first.source_language ?? undefined,
+  });
+  const targetLanguage = pair.target || "en";
+  return {
+    set_id: importSetId(first.title || first.id),
+    title: first.title,
+    language: targetLanguage,
+    target_language: targetLanguage,
+    source_language: pair.source,
+    level: "imported",
+    description: lessons.length === 1 ? (first.description ?? null) : null,
+    lessons: withUniqueIds(lessons),
+  };
+}
+
+/** A lesson is stored under its id, so a repeated one gets a number. */
+function withUniqueIds(lessons: ContentLesson[]): ContentLesson[] {
+  const taken = new Set<string>();
+  return lessons.map((lesson) => {
+    let id = lesson.id;
+    for (let n = 2; taken.has(id); n += 1) id = `${lesson.id}-${n}`;
+    taken.add(id);
+    return id === lesson.id ? lesson : { ...lesson, id };
+  });
+}
+
+/** Validate each lesson; keep the valid ones and name the others. */
+function sortOut(sources: LessonSource[]): {
+  lessons: ContentLesson[];
+  skipped: SkippedLesson[];
+} {
+  const lessons: ContentLesson[] = [];
+  const skipped: SkippedLesson[] = [];
+  for (const source of sources) {
+    try {
+      lessons.push(asValidLesson(source.read()));
+    } catch (err) {
+      skipped.push({ file: source.file, error: (err as Error).message });
+    }
   }
+  return { lessons, skipped };
+}
+
+/**
+ * Parse a pasted or loaded text (#4370): a content set as text, one or
+ * several lessons as JSON, each with or without other text around it.
+ *
+ * @param text - What the learner pasted, or the content of a file.
+ * @returns The set to import, or what stands in its way.
+ *
+ * @example
+ * const result = parseImportText(answerOfTheAi);
+ * if (result.ok) save(result.set);
+ * else if (result.problem === "table") openTableImport(answerOfTheAi);
+ */
+export function parseImportText(text: string): ImportParseResult {
+  if (text.length > MAX_IMPORT_FILE_SIZE) return tooLarge();
+  const trimmed = text.trim();
+  const found = findJson(trimmed);
+  const setText = found.values.find(isSetTextFile);
+  if (setText) return parseTextSet(setText);
+  if (found.values.length === 0) {
+    return found.truncated
+      ? { ok: false, problem: "truncated", error: "the JSON ends too early" }
+      : describeOther(trimmed, found.error);
+  }
+  const { lessons, skipped } = sortOut(
+    found.values.flatMap(lessonsIn).map((lesson, index) => ({
+      file: (lesson as { title?: string } | null)?.title ?? `#${index + 1}`,
+      read: () => lesson,
+    })),
+  );
+  if (found.error) skipped.push({ file: "JSON", error: found.error });
+  if (found.truncated) {
+    skipped.push({ file: "JSON", error: "the JSON ends too early" });
+  }
+  if (lessons.length === 0) return { ok: false, error: skipped[0].error };
+  return {
+    ok: true,
+    set: setOf(lessons),
+    skipped: skipped.length > 0 ? skipped : undefined,
+  };
 }
 
 /** One lesson of a set before validation. */
@@ -243,15 +346,7 @@ function assembleSet(
   // Partial import (#1672): keep the lessons that validate, collect the
   // ones that don't with a specific reason. A set with SOME valid lessons
   // imports the valid ones + reports the skipped; a set with NONE fails.
-  const lessons: ContentLesson[] = [];
-  const skipped: SkippedLesson[] = [];
-  for (const source of sources) {
-    try {
-      lessons.push(asValidLesson(source.read()));
-    } catch (err) {
-      skipped.push({ file: source.file, error: (err as Error).message });
-    }
-  }
+  const { lessons, skipped } = sortOut(sources);
   if (lessons.length === 0) {
     return {
       ok: false,
@@ -280,17 +375,19 @@ function assembleSet(
   };
 }
 
+function tooLarge(): ImportParseResult {
+  const maxMiB = Math.round(MAX_IMPORT_FILE_SIZE / (1024 * 1024));
+  return { ok: false, error: `file too large (max ${maxMiB} MiB)` };
+}
+
 /** Parse + validate an import file by extension. Refuses an oversized file
  *  before parsing (memory-safety guard, #1672). */
 export async function parseImportFile(file: File): Promise<ImportParseResult> {
-  if (file.size > MAX_IMPORT_FILE_SIZE) {
-    const maxMiB = Math.round(MAX_IMPORT_FILE_SIZE / (1024 * 1024));
-    return { ok: false, error: `file too large (max ${maxMiB} MiB)` };
-  }
+  if (file.size > MAX_IMPORT_FILE_SIZE) return tooLarge();
   const name = file.name.toLowerCase();
   if (name.endsWith(".zip")) return parseZipSet(file);
   if (name.endsWith(".json") || name.endsWith(".txt"))
-    return parseJsonFile(file);
+    return parseImportText(await file.text());
   return {
     ok: false,
     error: "unsupported file type (expected .json, .zip or .txt)",

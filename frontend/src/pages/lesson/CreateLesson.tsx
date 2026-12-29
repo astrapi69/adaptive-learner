@@ -18,9 +18,15 @@
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router";
+import {
+  useLocation,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from "react-router";
 
 import { useI18n } from "../../hooks/ui/useI18n";
+import FormHint from "../../shared/forms/FormHint";
 import PageContainer from "../../shared/layout/PageContainer";
 import { LANGUAGE_OPTIONS } from "../../lib/content/language/language-options";
 import { readContributorName } from "../../lib/content/placement/contribution-history";
@@ -156,6 +162,7 @@ export default function CreateLesson() {
   const navigate = useNavigate();
   const params = useParams();
   const [searchParams] = useSearchParams();
+  const routeState = useLocation().state as { bookText?: string } | null;
   // #1740 — /create-lesson/edit/:source/:setId opens the wizard
   // pre-filled to edit an existing own lesson.
   const editMode = Boolean(params.source && params.setId);
@@ -213,7 +220,10 @@ export default function CreateLesson() {
   // #1852 — the extension-authoring branch (mutually exclusive with
   // bookMode). Reuses the shared ``exercises`` state for its ext exercises.
   const [extMode, setExtMode] = useState(false);
-  const [bookText, setBookText] = useState("");
+  // #4370 — a running text pasted into Import Lesson arrives in the route
+  // state: the title is still asked for, then "Next" opens the book path.
+  const [carriedText, setCarriedText] = useState(routeState?.bookText ?? "");
+  const [bookText, setBookText] = useState(carriedText);
   const [bookFields, setBookFields] = useState<BookFields>(EMPTY_BOOK_FIELDS);
   // #1949 — the generated book lessons: the single paste path yields a
   // one-element list (title "" -> follows meta.title), the multi-select
@@ -354,6 +364,10 @@ export default function CreateLesson() {
   }
 
   function handleNext() {
+    if (step === 1 && carriedText) {
+      startBookMode();
+      return;
+    }
     if (step === 1 && metaValid) setShowError(false);
     const decision = decideNextStep(
       {
@@ -591,6 +605,7 @@ export default function CreateLesson() {
     setExtMode(false);
     setCardlessEdit(false);
     setBookText("");
+    setCarriedText("");
     setBookFields(EMPTY_BOOK_FIELDS);
     setBookLessons([]);
     setSavedEntry(null);
@@ -665,6 +680,7 @@ export default function CreateLesson() {
   }
 
   function applyDraft(draft: LessonDraft) {
+    setCarriedText("");
     setMeta(draft.meta);
     setCards(draft.cards);
     setStep(draft.step >= 1 && draft.step <= TOTAL_STEPS ? draft.step : 1);
@@ -743,6 +759,15 @@ export default function CreateLesson() {
           lessonTitle={meta.title}
           exercises={exercises}
         />
+      )}
+
+      {contentReady && step === 1 && carriedText && (
+        <FormHint data-testid="create-lesson-carried-text">
+          {t(
+            "create_lesson.book.carried_text",
+            "Your pasted text is kept. Enter a title and continue; the next step has it in the text field.",
+          )}
+        </FormHint>
       )}
 
       {contentReady && step === 1 && (
