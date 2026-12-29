@@ -157,6 +157,25 @@ function defaultMeta(appLang: string): LessonMeta {
   };
 }
 
+/** Says that a text pasted into Import Lesson waits for the next step (#4370). */
+function CarriedTextHint({
+  text,
+  t,
+}: {
+  text: string;
+  t: (key: string, fallback?: string) => string;
+}) {
+  if (!text) return null;
+  return (
+    <FormHint data-testid="create-lesson-carried-text">
+      {t(
+        "create_lesson.book.carried_text",
+        "Your pasted text is kept. Enter a title and continue; the next step has it in the text field.",
+      )}
+    </FormHint>
+  );
+}
+
 export default function CreateLesson() {
   const { t, lang } = useI18n();
   const navigate = useNavigate();
@@ -761,29 +780,23 @@ export default function CreateLesson() {
         />
       )}
 
-      {contentReady && step === 1 && carriedText && (
-        <FormHint data-testid="create-lesson-carried-text">
-          {t(
-            "create_lesson.book.carried_text",
-            "Your pasted text is kept. Enter a title and continue; the next step has it in the text field.",
-          )}
-        </FormHint>
-      )}
-
       {contentReady && step === 1 && (
-        <MetadataStep
-          meta={meta}
-          titleInputRef={titleInputRef}
-          showError={showError}
-          titleMissing={titleMissing}
-          sameLanguage={sameLanguage}
-          onUpdate={update}
-          onApplyTemplate={applyLessonTemplate}
-          selectedTemplate={selectedTemplate}
-          onStartBookMode={startBookMode}
-          onStartExtensions={startExtMode}
-          t={t}
-        />
+        <>
+          <CarriedTextHint text={carriedText} t={t} />
+          <MetadataStep
+            meta={meta}
+            titleInputRef={titleInputRef}
+            showError={showError}
+            titleMissing={titleMissing}
+            sameLanguage={sameLanguage}
+            onUpdate={update}
+            onApplyTemplate={applyLessonTemplate}
+            selectedTemplate={selectedTemplate}
+            onStartBookMode={startBookMode}
+            onStartExtensions={startExtMode}
+            t={t}
+          />
+        </>
       )}
 
       {extMode && (

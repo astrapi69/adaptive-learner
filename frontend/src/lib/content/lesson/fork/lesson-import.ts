@@ -48,7 +48,7 @@ export interface ImportedSet {
 
 /** One lesson dropped from a partial set import, with the specific
  *  reason it failed validation (surfaced to the user). */
-export interface SkippedLesson {
+interface SkippedLesson {
   /** File name inside the ZIP (e.g. ``lessons/02-broken.json``). */
   file: string;
   error: string;
