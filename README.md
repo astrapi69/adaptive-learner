@@ -4,7 +4,7 @@
 [![CI (develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml?query=branch%3Adevelop)
 [![Night shift](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml/badge.svg)](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml)
 [![Image](https://img.shields.io/github/v/release/astrapi69/adaptive-learner?label=image)](https://github.com/astrapi69/adaptive-learner/pkgs/container/adaptive-learner)
-[![Tests](https://img.shields.io/badge/tests-17169%20green-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-18266%20green-brightgreen)](#tests)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Docs](https://img.shields.io/badge/docs-online-blue)](https://astrapi69.github.io/adaptive-learner/docs/en/)
 
@@ -327,14 +327,14 @@ testing (frontend logic layers, nightly interleaved shards via
 Stryker); its per-shard reports are CI artifacts, not a single rate,
 which is why no mutation-score badge exists (#2257).
 
-Verified 2026-12-18 (v2.19.0):
+Verified 2026-12-28 (v2.20.0):
 
 | Suite | Count |
 |---|---|
-| Backend (pytest) | 2981 |
-| Plugins (14 × pytest) | 1161 |
-| Frontend (Vitest) | 13027 |
-| **Total** | **17169** |
+| Backend (pytest) | 3543 |
+| Plugins (14 × pytest) | 1173 |
+| Frontend (Vitest) | 13550 |
+| **Total** | **18266** |
 
 Plus the Playwright smoke specs under `e2e/smoke/`, covering among
 others: landing,
@@ -366,22 +366,23 @@ Active development. Where the project stands right now, what is being
 worked on, what waits for whom and the plan, is in [`STATUS.md`](STATUS.md);
 every open issue is on [`BOARD.md`](BOARD.md).
 
-The current release is **v2.20.0**. Restoring a backup can now **reset the
-device to it**: "Merge" stays the choice you get without doing anything and
-deletes nothing; "Reset to the backup" brings your progress, your own
-lessons and your downloaded sets to the backup's state, after a
-confirmation that offers a backup of the current state first. **Review**
-no longer gets stuck on elements it cannot serve: elements a set update
-removed, and cards recorded before their content had a permanent id, are
-retired or moved onto the permanent id, and the dashboard, the header badge
-and the reminder stop counting them. A shared set gets a **short link**,
-`/content/set/<id>`, when the recipient's app can open it. Restore a backup
-made with v2.18.0 in v2.18.0 or newer. Full notes:
-[`changelog/releases/v2.18.0.md`](changelog/releases/v2.18.0.md).
+The current release is **v2.20.0**. **Lists you already have become
+lessons**: paste a table from Excel, LibreOffice or Google Sheets, or choose
+a CSV file, say what each column holds, and the app builds the lessons. A
+set of your own goes to another person through the system share menu, the
+Lesson Creator shows the exercise beside the editor as the learner will see
+it, and a cloze can be answered by typing, by picking an option or from a
+word bank. The statistics page shows how much you still know when a review
+comes due, and how much that is per hour of learning. Backups are smaller:
+a downloaded set goes in as a reference and is fetched again on restore.
+Full notes:
+[`changelog/releases/v2.20.0.md`](changelog/releases/v2.20.0.md).
 
 Earlier releases, newest first (full details in
 [`changelog/releases/`](changelog/releases/)):
 
+- **v2.19.0** - a daily plan fits due reviews and the next lessons into your daily time, every review step offers the theory of its lesson, a compact lesson header on phones, backups save only the current learner.
+- **v2.18.0** - "Reset to the backup" brings the device to the backup's state after a confirmation, Review retires or moves the elements it cannot serve, a shared set gets a short link.
 - **v2.17.1** - the legal notice and the privacy policy name the right contact address, in all eight help languages.
 - **v2.17.0** - privacy release: the privacy policy rewritten in all eight help languages, the documentation site loads nothing from servers other than GitHub Pages, an error report includes the environment info and the action history only when you tick them; the end of a lesson leads to fixing its mistakes, a set's own evaluation rules grade exam mode, backups carry connected repositories, redeemed invites and AI content-check reports.
 
