@@ -2719,7 +2719,7 @@ content:
     from_analysis: "分析から"
     from_adaptive: "適応レッスンから"
     from_imported: "インポート済み"
-    from_authored: "作成済み"
+    from_authored: "あなたが作成"
     play: "プレイ"
     edit: "編集"
     delete: "削除"

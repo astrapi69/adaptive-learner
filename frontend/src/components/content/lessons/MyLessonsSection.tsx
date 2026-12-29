@@ -95,7 +95,7 @@ export default function MyLessonsSection({
     if (entry.domain === "imported")
       return t("content.my_lessons.from_imported", "imported");
     if (entry.domain === "authored")
-      return t("content.my_lessons.from_authored", "written");
+      return t("content.my_lessons.from_authored", "created by you");
     return t("content.my_lessons.from_analysis", "from analysis");
   };
 

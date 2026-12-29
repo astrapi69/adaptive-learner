@@ -2724,7 +2724,7 @@ content:
     from_analysis: "aus Analyse"
     from_adaptive: "aus adaptiver Lektion"
     from_imported: "importiert"
-    from_authored: "selbst geschrieben"
+    from_authored: "selbst erstellt"
     play: "Spielen"
     edit: "Bearbeiten"
     delete: "Löschen"
