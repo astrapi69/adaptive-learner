@@ -49,8 +49,10 @@ Adaptive Learner に同梱されるセットは、別のコンテンツ
 このアプリの中では、コンテンツローダープラグインの**構造的な**
 Pydantic 層（`adaptive_learner_content_loader.schema`）は、その
 ミラーから**再生成**されます
-（`scripts/generate_pydantic_models.py`）。手書きされるのは、
-意味的なフィールド横断バリデーターだけです。`make sync-schema` は
+（`scripts/generate_pydantic_models.py`）。意味的なフィールド横断の
+規則は、アプリでは再実装されません。それはエンジンのもので
+（`learn-content-engine/rules`）、作成時と、ユーザーのセットを保存
+する前のフロントエンドで実行されます。`make sync-schema` は
 ミラーを更新して派生アーティファクトを再出力し、バイトパリティ
 ゲートが `schema/*.json` とピン留めされたエンジンリリースの一致を
 証明します。かつてドリフトしていた場所は、もうドリフトできません。
@@ -92,13 +94,14 @@ Pydantic 層（`adaptive_learner_content_loader.schema`）は、その
 されます。まずエンジンの PR + npm リリース。次にこのアプリが
 エンジンのピン（`frontend/package.json` +
 `schema/engine-version.txt`）を上げて `make sync-schema` を再実行
-し、これがミラーを更新して構造的な Pydantic 層を再生成します。
-手で書くのは新しい意味的バリデーターだけです。その後、コンテンツ
+し、これがミラーを更新して構造的な Pydantic 層を再生成します
+（新しい意味的規則はエンジンに入り、アプリはそれを複製しません）。
+その後、コンテンツ
 リポジトリが `engine-version.txt` のピンを更新します。ミラーへの
 手編集（や古いピン）はバイトパリティゲートを赤にします。忘れられた
 ステップは可視化され、サイレントなドリフトは起きません。
 
-## 言語ペア（v1.44.0）
+## 言語ペア（v1.44.0） {#language-pairs-v1440}
 
 すべてのコンテンツセットは、それが教える言語の**ペア**を宣言
 します。
@@ -171,6 +174,32 @@ my-content-repo/
 `updated_at` タイムスタンプを掲げます。セットマニフェストと同期を
 保ってください。公式リポジトリへの PR がこれを再生成します。
 
+## ボーナスレッスン（アプリの慣習）
+
+名前が `bonus-` で始まるレッスンファイル（例：
+`bonus-deep-dive.json`）は**ボーナスレッスン**です。これはアプリ側の
+命名の慣習です - レッスンファイル自体は通常のレッスンスキーマに
+従い、エンジンでもマニフェストでも何も変わりません。
+
+アプリはこれを次のように扱います。
+
+- セットのページは、ボーナスレッスンをレッスン一覧の最後に並べ、
+  「ボーナス」バッジを付けて表示します。
+- 学習者のゲームモード（とそのボーナスのスイッチ）がオンの間、
+  ボーナスレッスンは見えますがロックされています。セットの通常の
+  レッスンをすべて星 1 つ以上で完了すると開きます。解除の条件は
+  ツールチップに表示されます。
+- ゲームモードがオフのとき、ボーナスレッスンはほかのレッスンと
+  同じように振る舞います - この関門はゲームモードの演出であって、
+  コンテンツの壁ではありません。
+- ボーナスレッスン自体は、解除の条件には決して数えられません。
+  セットのフラッシュラウンドもボーナスの解除も、通常のレッスン
+  だけを見ます。
+
+作成の指針：ボーナスレッスンは本当に任意のもの（さらなる深掘り、
+豆知識、より難しい挑戦）にしてください - セットは、それがなくても
+完結していなければなりません。
+
 ## マニフェスト形式
 
 マニフェストのフィールドスキーマ（リポジトリのセットを列挙する
@@ -181,7 +210,7 @@ my-content-repo/
 スキーマ（未知のフィールドは拒否される）が各マニフェストを検証し、
 エンジンのリファレンスがその唯一の正式な記述です。言語ペアの
 フィールド（`target_language` / `source_language`）は
-「言語ペア」セクションで説明されているとおりに作成してください。
+[言語ペア](#language-pairs-v1440)で説明されているとおりに作成してください。
 v1.2 以前の `language` エイリアスも引き続き読み込まれますが、
 新しいセットでは推奨されません。
 
@@ -295,6 +324,7 @@ engine-parity-check` により強制）。したがって「エンジンに対�
 | `word_tiles` | 一意な語順（言語） | タイルはシャッフルされる。バリアントは `accept_orderings`。 |
 | `cloze`（`type`） | 答えが 1 つの事実 | 空欄ごとに 1 つの `<input>`。 |
 | `cloze`（`select`） | 単一の多肢選択（レガシーの手段） | タップ可能なボタンとして描画（#1342）。`accept[0]` が正解 + `distractors`。 |
+| `cloze`（`tiles`） | 文の型を練習し、空欄を語群から埋める | タップすると次の空欄が埋まる。語群：各空欄の `accept[0]` + `distractors`（#3927）。 |
 | `cloze`（`multiselect`） | 「当てはまるものをすべて選択」（レガシーの手段） | `accept`（すべて正解）+ `distractors` に対する完全一致セット（#1195）。 |
 | `multiple_choice` | **ネイティブなテキスト多肢選択**（スキーマ v1.6、#1525） | `options`（`{text, correct?}`、テキストは一意）+ `multiple`。単一 = 正解ちょうど 1 つ。複数 = 完全一致セット、部分点なし。 |
 
@@ -304,7 +334,7 @@ engine-parity-check` により強制）。したがって「エンジンに対�
 何も非推奨になりません。新しいテキスト MC のコンテンツには
 `multiple_choice` を優先してください。正解はオプションごとのフラグ
 なので、accept/distractors を重複なく保つという落とし穴は起こり
-得ません。「マルチプルチョイスの作成」の節を参照。
+得ません。[マルチプルチョイスの作成](#multiple-choice-authoring)を参照。
 
 ### 拡張ティア（`ext:` 名前空間）
 
@@ -314,7 +344,7 @@ engine-parity-check` により強制）。したがって「エンジンに対�
 ペイロードは登録された拡張によって検証され、コアスキーマによっては
 決して検証されません。この仕組みはエンジンのリファレンス
 [learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md) <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
-で説明されています。アプリは 5 つの拡張タイプを採用しています
+で説明されています。アプリは 12 の拡張タイプを採用しています
 （`ExerciseDispatcher` の `SUPPORTED_EXT_EXERCISE_TYPES`。パリティ
 ゲートがディスパッチャーとロードガードを同期させるので、読み込め
 るものはすべて描画できます）。
@@ -326,16 +356,28 @@ engine-parity-check` により強制）。したがって「エンジンに対�
 | `ext:al-reading-comprehension` | 読解（文章 + 設問） | `passage` + `questions[]`（各設問は `multiple_choice` / `free_text` のサブ設問） | #1603 |
 | `ext:al-graded-quiz` | 採点付きクイズ | `questions[]`（各設問に `points`）+ オプションの `pass_threshold` | #1616。デモのリファレンスセットは Discover / マイコンテンツから隠されている（#1702） |
 | `ext:al-dictation` | 音声のディクテーション（聞いてから書き取る） | `audio`（`assets/` のクリップ、またはエディタのアップロードで埋め込まれたデータ URI、#1911）+ `accept[]`（寛容な書き起こしマッチング） | #1881（5 番目の採用） |
+| `ext:al-image-description` | 画像を描写する（画像 + 自由記述の描写） | `image`（`assets/` のパス、または埋め込まれたデータ URI）+ `accept[]`（寛容な描写マッチング） | #2095（6 番目の採用） |
+| `ext:al-speak-and-record` | 話して録音する（文を聞き / 表示し、自分の声を録音する） | `sentence` + オプションの `audio`（参照クリップ。ない場合は音声合成にフォールバック） | engine#68 アイデア 3（7 番目の採用。意図的に**採点なし** - 正解/不正解も SRS の行もない） |
+| `ext:al-audio-choice` | 音声の選択肢を持つ穴あき文（聞いて、合う単語を選ぶ） | `sentence`（`___` の空欄付き）+ `options[]`（それぞれ `audio` + オプションの `is_correct: "true"`、正解はちょうど 1 つ） | engine#68 アイデア 1（8 番目の採用。選択肢に `label` がないのは意図的 - 単語が見えるとリスニングの演習が台無しになる） |
+| `ext:al-audio-tiles` | 耳で聞いて、単語タイルから訳文を組み立てる | `audio`（ソース言語）+ `tiles[]`（ターゲット言語）+ オプションの `accept_orderings[][]` | engine#68 アイデア 2（9 番目の採用。`word_tiles` と同じタイルの仕組みを使い、見えるソース文の代わりに音声を使うだけ） |
+| `ext:al-ordering` | 手順を正しい順序に並べる | 正しい順序の `items[]`（2 つ以上、重複なし） | #3110 |
+| `ext:al-parsons` | コードの行を正しい順序とインデントに並べる | 正しい順序の `lines[]`（それぞれ `code` + `indent`、0 始まり）+ ハイライト用のオプションの `language` | #3110。同じ行の繰り返しも可 |
+| `ext:al-hotspot` | 画像の正しい場所をタップする | `src`（`assets/` のパス）+ `zones[]`（`rect` または `circle`、座標は画像に対するパーセント。2 つ以上で、`is_correct: "true"` はちょうど 1 つ） | #3110 |
 
 **2 つの作成パス。** 拡張演習は、(a) コンテンツリポジトリの JSON
 として直接（正準的なパス。エンジンのリファレンスで説明）、または
 (b) アプリ内で作成できます。レッスンクリエイターは**拡張作成
 ウィザード**（#1852）を得ました。ステップ 1 の *Advanced exercise
-types* テンプレートから到達でき、5 つのタイプすべて（#1859
+types* テンプレートから到達でき、12 のタイプのうち 10（#1859
 categorization + error-correction、#1865 reading-comprehension +
-graded-quiz、#1887 dictation）をカバーします。ディクテーションは、
+graded-quiz、#1887 dictation、#2095 image
+description、#2817 speak-and-record、#3110 ordering、parsons、hotspot）を
+カバーします。ディクテーションは、
 一般化された `requires_extensions` ゲートの背後で、ステップ 3 の
-コア演習タイプピッカーからも到達できます（#1895）。どちらのパスも
+コア演習タイプピッカーからも到達できます（#1895）。
+**`ext:al-audio-choice` と `ext:al-audio-tiles` はウィザードにありません。**
+これらを作成できるのは、コンテンツリポジトリの JSON（パス a）だけです。
+どちらのパスも
 同じレッスン JSON を出力し、`requires_extensions` を設定します
 （バージョン付き、例：`ext:al-dictation@1`）。
 
@@ -424,6 +466,104 @@ graded-quiz、#1887 dictation）をカバーします。ディクテーション
 }
 ```
 
+```json
+{
+  "type": "ext:al-image-description",
+  "prompt": "Look at the image and describe it.",
+  "ext_payload": {
+    "image": "assets/images/mouse.jpg",
+    "accept": ["mouse", "a mouse"]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-speak-and-record",
+  "prompt": "Listen to the sentence, reveal it, then record yourself saying it.",
+  "ext_payload": {
+    "sentence": "Je suis ici.",
+    "audio": "assets/audio/je-suis-ici.mp3"
+  }
+}
+```
+
+`ext:al-speak-and-record` の `audio` はオプションです。ない場合、
+アプリは作成済みのクリップを再生する代わりに、`sentence` のテキストを
+音声合成で読み上げます。`accept` フィールドはありません - この演習は
+採点されず、録音を照合する対象がないからです。
+
+```json
+{
+  "type": "ext:al-audio-choice",
+  "prompt": "Listen to the words and pick the one that fits.",
+  "ext_payload": {
+    "sentence": "Je ___ ici.",
+    "options": [
+      {"audio": "assets/audio/suis.mp3", "is_correct": "true"},
+      {"audio": "assets/audio/es.mp3"},
+      {"audio": "assets/audio/sommes.mp3"}
+    ]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-audio-tiles",
+  "prompt": "Listen to the sentence, then build the translation.",
+  "ext_payload": {
+    "audio": "assets/audio/je-suis-ici.mp3",
+    "tiles": ["Je", "suis", "ici"]
+  }
+}
+```
+
+どちらのタイプも、意図的に、音声の横に見える単語を持ちません -
+`ext:al-audio-choice` の選択肢に `label` があると、代替テキストが
+`ext:al-image-description` を台無しにするのと同じように、演習が台無しに
+なります。それらの `assets/` のパスは、ほかの音声クリップと同じ
+`useAsset` のチェーンで解決されます。埋め込まれた `data:audio/…` URI も
+同じように機能します。
+
+```json
+{
+  "type": "ext:al-ordering",
+  "prompt": "Put the steps of making tea into the right order.",
+  "ext_payload": {
+    "items": ["Boil the water", "Pour it over the tea", "Let it steep", "Take the tea out"]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-parsons",
+  "prompt": "Arrange the code so that it prints 0, 1 and 2.",
+  "ext_payload": {
+    "language": "python",
+    "lines": [
+      {"code": "for n in range(3):", "indent": 0},
+      {"code": "print(n)", "indent": 1}
+    ]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-hotspot",
+  "prompt": "Tap Paris.",
+  "ext_payload": {
+    "src": "assets/images/europe.png",
+    "zones": [
+      {"shape": "circle", "coords": {"cx": 40, "cy": 55, "radius": 5}, "is_correct": "true"},
+      {"shape": "rect", "coords": {"x": 60, "y": 20, "width": 15, "height": 10}}
+    ]
+  }
+}
+```
+
 ### レッスンウィザードでの利用可否
 
 プレイ可能（レンダラーが存在する）、生成可能（AI ミックスが
@@ -447,10 +587,18 @@ graded-quiz、#1887 dictation）をカバーします。ディクテーション
 | `ext:al-error-correction` | はい | いいえ | 拡張ウィザードから（#1859） |
 | `ext:al-reading-comprehension` | はい | いいえ | 拡張ウィザードから（#1865） |
 | `ext:al-graded-quiz` | はい | いいえ | 拡張ウィザードから（#1865） |
+| `ext:al-image-description` | はい | いいえ | 拡張ウィザードから（#2095） |
+| `ext:al-speak-and-record` | はい | いいえ | 拡張ウィザードから（#2817） |
+| `ext:al-audio-choice` | はい | いいえ | いいえ - まだウィザードにない（adaptive-learner#2817）。コンテンツリポジトリの JSON のみ |
+| `ext:al-audio-tiles` | はい | いいえ | いいえ - まだウィザードにない（adaptive-learner#2817）。コンテンツリポジトリの JSON のみ |
+| `ext:al-ordering` | はい | いいえ | 拡張ウィザードから（#3110） |
+| `ext:al-parsons` | はい | いいえ | 拡張ウィザードから（#3110） |
+| `ext:al-hotspot` | はい | いいえ | 拡張ウィザードから（#3110） |
 
-ディクテーション以外の 4 つの拡張タイプは、拡張ウィザードで
-（またはコンテンツリポジトリの JSON として）作成され、コアの AI
-生成に混ぜられることはありません。
+拡張タイプは、拡張ウィザードで、またはコンテンツリポジトリの JSON として
+作成され、コアの AI 生成に混ぜられることはありません。
+`ext:al-audio-choice` と `ext:al-audio-tiles` は、コンテンツリポジトリの
+JSON としてしか作成できません。
 
 **リッスンファーストはモードであってタイプではありません。** #1687
 （決定 #1600、オプション A）以降、`free_text` と `matching` の演習は
@@ -479,12 +627,6 @@ graded-quiz、#1887 dictation）をカバーします。ディクテーション
   を可能にします。それらがない場合、それらのタイプは静かにスキップ
   され、ステップ 3 が、選ばれたどのタイプが何も生み出さなかったかを
   説明します（#1847、#1848）。
-- **生成されるプロンプトは UI 言語に従う。** 演習の指示テンプレートは
-  生成時にローカライズされるので（#1857）、ドイツ語 UI の著者は
-  英語のデフォルトではなくドイツ語のプロンプトを得ます。古い
-  レッスンを開いて編集すると、レガシーの英語デフォルトと依然として
-  バイト単位で同一の演習プロンプトは、機会的に UI 言語のテンプレート
-  に移行されます（編集状態のみ。保存した場合のみ永続化）（#1861）。
 
 ### 新しいタイプなしで表現可能（タイプではなく慣習）
 
@@ -505,10 +647,71 @@ graded-quiz、#1887 dictation）をカバーします。ディクテーション
 | 除外 | なぜ（1 行） |
 |----------|----------------|
 | 小論文 / 長文 / 描画 / 数式 / ピアレビュー / 自由な自己評価 | 二値の SRS 採点ができない。自己評価は延期（#1268）。 |
-| 音声 / 動画 / ファイルアップロード | ストレージ + インフラ。オフラインファーストと衝突する。唯一の例外：演習エディタがデータ URI としてレッスンに埋め込む、短いディクテーションの音声クリップ。 |
+| 音声 / 動画 / ファイルアップロード | ストレージ + インフラ。オフラインファーストと衝突する。名前を挙げた例外が 2 つある：短い作成済みの音声クリップ（ディクテーション、image-description、`ext:al-audio-choice` の選択肢 / `ext:al-audio-tiles` の文の音声）。演習エディタがデータ URI としてレッスンに埋め込むか、コンテンツリポジトリの `assets/` ファイルとして同梱される。もう 1 つは `ext:al-speak-and-record` の学習者自身の録音（`MediaRecorder`。ユーザーごとに Dexie またはバックエンドに保存され、レッスン自体には埋め込まれ**ない**）で、ストレージの使用量は明示的に測定されている（24kbps のビットレート上限。まだ未解決の総量の問題は adaptive-learner#2818 が追跡）。 |
 | ホットスポット / シミュレーション / 神経衰弱 / クロスワード | SRS 上の価値なしに構築コストがかかる（もしやるとしても後の別の決定）。 |
 | マトリクス / リッカート / スライダー | 学習タイプではなく調査タイプ。 |
 | 日付 / 時刻ピッカー | 学習タイプではなくフォームタイプ。 |
+
+### 動画コンテンツ：同梱せず、リンクする
+
+動画（と音声）のネイティブなアップロードは、意図的に除外されて
+います（上の表を参照）。メディアアセットをローカルに保存することは、
+オフラインファーストのストレージの制限と衝突します。推奨される
+パターンは、動画を 1 バイトも同梱せずに同じ学習価値を届けます -
+動画を外部リンクにし、その書き起こしで読解の演習を作ります。
+
+**1. 動画を補助メディアとしてリンクする。** レッスンの
+`resources[]`（`LessonResource`、EXP-029）に追加すると、レッスンの
+「さらに学ぶ」セクションに表示されます。YouTube のクリップには
+`type: "youtube"` を使います：
+
+```json
+"resources": [
+  {
+    "type": "youtube",
+    "title": "Se présenter en français (A1)",
+    "url": "https://www.youtube.com/watch?v=XXXXXXXXXXX",
+    "language": "fr",
+    "level": "A1",
+    "free": true
+  }
+]
+```
+
+**2. 書き起こしで理解を確かめる。** `passage` が動画の書き起こし
+（またはそれだけで完結する抜粋）である `ext:al-reading-comprehension`
+の演習を追加し、それについての理解の設問を付けます：
+
+```json
+{
+  "type": "ext:al-reading-comprehension",
+  "prompt": "Watch the video, then answer.",
+  "ext_payload": {
+    "passage": "Bonjour ! Je m'appelle Camille. J'ai vingt-cinq ans et j'habite à Lyon. Je suis étudiante et j'aime la musique.",
+    "questions": [
+      {
+        "prompt": "Où habite Camille ?",
+        "type": "multiple_choice",
+        "options": [
+          {"text": "À Lyon", "correct": true},
+          {"text": "À Paris"},
+          {"text": "À Marseille"}
+        ]
+      }
+    ]
+  }
+}
+```
+
+この演習は完全にオフラインで動き、ほかの演習と同じように SRS で
+採点されます。動画は「さらに学ぶ」から開く任意の補足なので、
+接続のない学習者も、書き起こしに基づく読解に取り組めます。
+
+**書き起こしは 2 度役に立ちます。** 書き起こし（または字幕）は、
+WCAG のためにどの動画も備えるべきアクセシビリティの基本です。ここでは
+その同じ書き起こしが、読解の演習の `passage` になります。1 つの成果物が
+2 つの用途を持ち、同じ素材からアクセシビリティへの準拠と採点できる
+演習が得られます。
 
 ## 演習タイプのリファレンス
 
@@ -524,7 +727,7 @@ JSON 例、意味的な規則（cloze の `___` マーカー == `blanks`、
 ので、リファレンスは腐りません。アプリ固有の作成慣習は以下に
 残します。
 
-### マルチプルチョイスの作成
+### マルチプルチョイスの作成 {#multiple-choice-authoring}
 
 **推奨（スキーマ v1.6+、#1525）：ネイティブな `multiple_choice`
 タイプ。** 各オプションが自分の `correct` フラグを持つため、互いに
@@ -593,6 +796,22 @@ JSON 例、意味的な規則（cloze の `___` マーカー == `blanks`、
   "sentence": "Which cities are in Germany?",
   "accept": ["Berlin", "Hamburg"],
   "distractors": ["Vienna", "Zurich"]
+}
+```
+
+**語群**（文型ドリル）は `cloze_mode: "tiles"` を使います。語群には、
+すべての空欄の最初の `accept` エントリと `distractors` が入ります。
+distractor は、どの空欄の正解であってもいけません。distractors が
+なければ、課題は順序だけになります：
+
+```json
+{
+  "type": "cloze",
+  "cloze_mode": "tiles",
+  "examples": [{"content": "Ich gehe heute ins Museum."}],
+  "sentence": "Wir ___ am Samstag ___ Kino.",
+  "blanks": [{"accept": ["gehen"]}, {"accept": ["ins"]}],
+  "distractors": ["geht", "in die"]
 }
 ```
 
@@ -673,7 +892,7 @@ cloze の文脈は、問われる要素については翻字**なし**のまま�
 가 だけを受け入れる cloze は、韓国語 IME なしでは解けませんでした -
 ローマ字の `ga` も受け入れる必要がありました。
 
-どのタイプがどの学習目標を担うか：上記の「演習タイプカタログ（状態）」を参照。
+どのタイプがどの学習目標を担うか：[演習タイプカタログ](#exercise-type-catalog-status)を参照。
 
 ## 演習の方向（v1.46.0 / EXP-018）
 
@@ -1056,7 +1275,8 @@ Adaptive Learner は、いくつかのドメインにまたがる相当なライ
    ツリーの正しいパスにコミットされ、`.zip` の添付は不要です。
    設定 > 連携 に GitHub トークンがあれば、単一レッスンの
    プルリクエストはアプリ自身が開きます。トークンがない場合は、
-   GitHub のエディターまたはアップロードページが案内します。
+   GitHub のエディターまたはアップロードページが案内します
+   （[マイレッスン](../user-guide/my-lessons.md#export-and-share)を参照）。
 4. リポジトリの CI が PR を自動的に検証します。メンテナーが
    レッスンを審査し、マニフェスト（id、title、language、level、
    tags）を上記の規則に合わせ、`sets/` の下にマージします。

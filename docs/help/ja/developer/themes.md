@@ -87,8 +87,8 @@ AA を検査します。完全なトークンリファレンスは
    （順序はライトに対する相対位置だけが重要です）。
 4. **プリペイントガードで許可**します。`index.html` のインライン
    `<script>` 内の `valid` 配列に id を加えます。
-5. **i18n**：`backend/config/i18n/*.yaml` の 8 つすべての
-   カタログに `ui.themes.midnight` を追加し、`make sync-i18n` を
+5. **i18n**：`backend/config/i18n/*.yaml` の
+   すべてのカタログに `ui.themes.midnight` を追加し、`make sync-i18n` を
    実行します。
 6. **検査**：`bunx vitest run src/styles/themes src/styles/contrast` -
    完全性とコントラストのピンがグリーンのままでなければなりません
