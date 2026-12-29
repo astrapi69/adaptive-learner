@@ -7,6 +7,13 @@ altında bulunur.
 
 ---
 
+## v2.20.1 - Launcher'daki temizlik artık öğrenme verilerini silmiyor
+
+- **Linux'ta launcher (güncelleme önerilir)**: Uygulama aynı bilgisayarda
+  kaynak koddan da çalışıyorsa "Şimdi temizle" veritabanını ve yapay zekâ
+  anahtarlarını siliyordu. Eski launcher'larda bu düğmeye basma. Launcher ile
+  yapılan bir kurulumun verileri etkilenmedi.
+
 ## v2.20.0 - Tablolar derse dönüşüyor, kalıcı bilgi
 
 - **Tablo içe aktar**: İçerik > İçe aktar altında Excel, LibreOffice ya da

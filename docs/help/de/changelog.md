@@ -6,6 +6,13 @@ Die vollständigen, technischen Notizen pro Version stehen unter
 
 ---
 
+## v2.20.1 - Aufräumen im Launcher löscht keine Lerndaten mehr
+
+- **Launcher unter Linux (Update empfohlen)**: „Jetzt aufräumen“ löschte
+  Datenbank und KI-Schlüssel, wenn die App auf demselben Rechner auch aus dem
+  Quellcode läuft. Drücke den Knopf in älteren Launchern nicht. Daten einer
+  Installation mit dem Launcher waren nicht betroffen.
+
 ## v2.20.0 - Aus Tabellen werden Lektionen, Wissen, das bleibt
 
 - **Tabelle importieren**: Füge unter Inhalte > Importieren Zellen aus

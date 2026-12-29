@@ -6,6 +6,14 @@ notes techniques complètes par version se trouvent sous
 
 ---
 
+## v2.20.1 - Le nettoyage du launcher n'efface plus les données d'apprentissage
+
+- **Launcher sous Linux (mise à jour recommandée)** : « Nettoyer maintenant »
+  effaçait la base de données et les clés d'IA si l'application tourne aussi
+  depuis le code source sur le même ordinateur. N'appuie pas sur ce bouton dans
+  les anciens launchers. Les données d'une installation faite avec le launcher
+  n'étaient pas concernées.
+
 ## v2.20.0 - Des tableaux deviennent des leçons, un savoir qui reste
 
 - **Importer un tableau** : sous Contenu > Importer, colle des cellules
