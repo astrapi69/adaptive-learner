@@ -89,7 +89,9 @@
       "settings": "Einstellungen",
       "tab": {
         "content": "Inhalte"
-      }
+      },
+      "theme_to_dark": "Zum dunklen Farbschema wechseln",
+      "theme_to_light": "Zum hellen Farbschema wechseln"
     },
     "pwa": {
       "offline_dismiss": "Schließen",
@@ -265,7 +267,9 @@
       "settings": "Ρυθμίσεις",
       "tab": {
         "content": "Περιεχόμενο"
-      }
+      },
+      "theme_to_dark": "Αλλαγή σε σκούρο θέμα",
+      "theme_to_light": "Αλλαγή σε φωτεινό θέμα"
     },
     "pwa": {
       "offline_dismiss": "Κλείσιμο",
@@ -441,7 +445,9 @@
       "settings": "Settings",
       "tab": {
         "content": "Content"
-      }
+      },
+      "theme_to_dark": "Switch to dark theme",
+      "theme_to_light": "Switch to light theme"
     },
     "pwa": {
       "offline_dismiss": "Dismiss",
@@ -617,7 +623,9 @@
       "settings": "Ajustes",
       "tab": {
         "content": "Contenido"
-      }
+      },
+      "theme_to_dark": "Cambiar al tema oscuro",
+      "theme_to_light": "Cambiar al tema claro"
     },
     "pwa": {
       "offline_dismiss": "Cerrar",
@@ -793,7 +801,9 @@
       "settings": "Paramètres",
       "tab": {
         "content": "Contenu"
-      }
+      },
+      "theme_to_dark": "Passer au thème sombre",
+      "theme_to_light": "Passer au thème clair"
     },
     "pwa": {
       "offline_dismiss": "Fermer",
@@ -969,7 +979,9 @@
       "settings": "सेटिंग्स",
       "tab": {
         "content": "सामग्री"
-      }
+      },
+      "theme_to_dark": "डार्क थीम पर जाएँ",
+      "theme_to_light": "लाइट थीम पर जाएँ"
     },
     "pwa": {
       "offline_dismiss": "खारिज करें",
@@ -1145,7 +1157,9 @@
       "settings": "Pengaturan",
       "tab": {
         "content": "Konten"
-      }
+      },
+      "theme_to_dark": "Beralih ke tema gelap",
+      "theme_to_light": "Beralih ke tema terang"
     },
     "pwa": {
       "offline_dismiss": "Tutup",
@@ -1321,7 +1335,9 @@
       "settings": "設定",
       "tab": {
         "content": "コンテンツ"
-      }
+      },
+      "theme_to_dark": "ダークテーマに切り替える",
+      "theme_to_light": "ライトテーマに切り替える"
     },
     "pwa": {
       "offline_dismiss": "閉じる",
@@ -1497,7 +1513,9 @@
       "settings": "설정",
       "tab": {
         "content": "콘텐츠"
-      }
+      },
+      "theme_to_dark": "다크 테마로 전환",
+      "theme_to_light": "라이트 테마로 전환"
     },
     "pwa": {
       "offline_dismiss": "닫기",
@@ -1673,7 +1691,9 @@
       "settings": "Configurações",
       "tab": {
         "content": "Conteúdo"
-      }
+      },
+      "theme_to_dark": "Mudar para o tema escuro",
+      "theme_to_light": "Mudar para o tema claro"
     },
     "pwa": {
       "offline_dismiss": "Fechar",
@@ -1849,7 +1869,9 @@
       "settings": "Ayarlar",
       "tab": {
         "content": "İçerik"
-      }
+      },
+      "theme_to_dark": "Koyu temaya geç",
+      "theme_to_light": "Açık temaya geç"
     },
     "pwa": {
       "offline_dismiss": "Kapat",
