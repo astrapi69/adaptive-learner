@@ -159,16 +159,17 @@ Schwächen und deine häufigen Fehlermuster.
 
 ## Eine Lektion importieren
 
-Klicke auf der Seite **Import** auf **Lektion importieren**, wähle
-eine `.json`-Lektion oder ein Set als `.zip` oder `.txt`, und die App
-validiert sie und zeigt eine Vorschau. Bestätige, um sie zu „Meine Lektionen"
-hinzuzufügen. Ist die Datei ungültig, siehst du einen konkreten Grund
-statt eines kaputten Imports.
+Klicke auf der Seite **Import** auf **Lektion importieren**. Füge die
+Lektion ein oder wähle eine `.json`-Lektion oder ein Set als `.zip`
+oder `.txt`. Die App validiert sie und zeigt eine Vorschau. Bestätige,
+um sie zu „Meine Lektionen" hinzuzufügen. Ist sie ungültig, siehst du
+einen konkreten Grund statt eines kaputten Imports.
 
 So schließt sich der Kreis: Eine lernende Person exportiert eine
 Lektion, eine andere importiert und spielt sie - vollständig offline.
 
-Eine Lektion, die eine Chat-KI geschrieben hat, importierst du genauso,
-als `.json`-Datei. [Lektionen mit einer KI erstellen](../content-creation/ai-authoring.md)
+Eine Lektion, die eine Chat-KI geschrieben hat, importierst du genauso:
+Kopiere die ganze Antwort und füge sie ein. [Lektionen mit einer KI erstellen](../content-creation/ai-authoring.md)
 enthält den Prompt zum Kopieren und die Schritte von der Antwort der
-KI bis zur importierten Lektion.
+KI bis zur importierten Lektion. Fügst du stattdessen eine Tabelle ein,
+bietet die App an, mit **Tabelle importieren** weiterzumachen.

@@ -268,9 +268,10 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 > TC-0383, TC-0385, TC-0388, TC-0391 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
-> Location: My Content (`/content?tab=my`) → "Import a lesson" modal +
+> Location: Import (`/content?tab=import`) → "Import Lesson" +
 > per-card "Export" / "Export as set"; accepts `.json` (a single lesson)
-> + `.zip` (a whole set = `manifest.yaml` + `lessons/`).
+> or `.zip` (a whole set = `manifest.yaml` + `lessons/`) or `.txt`, and
+> pasted text.
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
@@ -281,6 +282,7 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0387 | Partial import (ZIP with broken lessons): valid ones import, warning "N lesson(s) skipped" is shown | | | |
 | TC-0389 | Size guard: a file > 5 MiB is refused BEFORE parsing with a friendly message; malformed JSON/ZIP names the reason, no crash | | | |
 | TC-0390 | Round-trip: export a lesson → re-import → identical in My Content | | | |
+| TC-1080 | **[MOBILE] Paste an AI's answer from the phone ([#4370](https://github.com/astrapi69/adaptive-learner/issues/4370))**<br>You need: an iPhone with Safari or an Android phone with Chrome, and a chat AI on it. No access to an AI? Open the file [`cloze-tiles.lesson.json`](../../../e2e/fixtures/cloze-tiles.lesson.json) in the browser, copy its whole text and start at step 2.<br>1. Have the AI write a lesson with the prompt of the help page "Create lessons with an AI" and copy the whole answer.<br>2. In the app, open "Content" > "Import" > "Import Lesson" and tap "Paste from the clipboard". If the phone asks, allow pasting.<br>3. Press "Import".<br>4. Press "Open lesson".<br>5. Repeat step 2, but refuse the pasting. Then tap and hold in the field "Paste the lesson" and choose "Paste". | step 2: "Step 2 of 3: Check" stands at the top, below it the title, the language and the number of lessons and exercises.<br>step 3: "Step 3 of 3: Done" stands at the top, and below it that the lesson is under "My Lessons".<br>step 4: The lesson starts.<br>step 5: A note says that the browser does not allow reading the clipboard. After that the text stands in the field and "Check" can be pressed.<br>Automated: `e2e/dexie/lesson-paste-import.spec.ts` (clipboard, field, table).<br>Manual only: the phone's question, copying from the AI's app and the on-screen keyboard. | | |
 
 ### TS-0054 Create-Lesson Wizard (`/create-lesson`, v2.3.0)
 

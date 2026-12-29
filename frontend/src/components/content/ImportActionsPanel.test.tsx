@@ -21,7 +21,7 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react";
-import { MemoryRouter } from "react-router";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const listSetsMock = vi.fn();
@@ -179,6 +179,12 @@ const USER_ENTRY = {
   update_available: false,
 };
 
+/** Stands in for the Lesson Creator and shows the text it was given. */
+function CarriedText() {
+  const { bookText } = useLocation().state as { bookText: string };
+  return <p data-testid="carried">{bookText}</p>;
+}
+
 function renderPanel() {
   return render(
     <MemoryRouter>
@@ -236,6 +242,41 @@ describe("ImportActionsPanel — action buttons", () => {
     expect(screen.queryByTestId("import-lesson-modal")).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId("content-import-lesson"));
     expect(screen.getByTestId("import-lesson-modal")).toBeInTheDocument();
+  });
+
+  it("hands a table pasted into Import Lesson to Import table (#4370)", async () => {
+    listSetsMock.mockResolvedValue({ sets: [], sources: [] });
+    renderPanel();
+    fireEvent.click(await screen.findByTestId("content-import-lesson"));
+    const table = "a;A\nb;B\nc;C\nd;D";
+    fireEvent.change(screen.getByTestId("import-lesson-text"), {
+      target: { value: table },
+    });
+    fireEvent.click(screen.getByTestId("import-lesson-check"));
+    fireEvent.click(screen.getByTestId("import-lesson-continue-table"));
+    expect(screen.queryByTestId("import-lesson-modal")).toBeNull();
+    expect(screen.getByTestId("import-table-text")).toHaveValue(table);
+  });
+
+  it("hands a pasted running text to Create a lesson (#4370)", async () => {
+    listSetsMock.mockResolvedValue({ sets: [], sources: [] });
+    render(
+      <MemoryRouter initialEntries={["/content"]}>
+        <Routes>
+          <Route path="/content" element={<ImportActionsPanel />} />
+          <Route path="/create-lesson" element={<CarriedText />} />
+        </Routes>
+      </MemoryRouter>,
+      { wrapper: DexieFeatureWrapper },
+    );
+    fireEvent.click(await screen.findByTestId("content-import-lesson"));
+    const text = "A sentence about conditioning. ".repeat(5);
+    fireEvent.change(screen.getByTestId("import-lesson-text"), {
+      target: { value: text },
+    });
+    fireEvent.click(screen.getByTestId("import-lesson-check"));
+    fireEvent.click(screen.getByTestId("import-lesson-continue-text"));
+    expect((await screen.findByTestId("carried")).textContent).toBe(text);
   });
 
   it("renders action buttons icon-only on mobile (label hidden below md)", async () => {

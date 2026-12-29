@@ -51,14 +51,15 @@ Dans la section **Mes leçons**, chaque leçon possède des actions :
 
 Cliquez sur **Importer une leçon** sur la page **Importer** :
 
-1. Sélectionnez un fichier `.json` ou `.zip`
+1. Collez la leçon ou sélectionnez un fichier `.json`, `.zip` ou `.txt`
 2. Le système valide le schéma avant d'enregistrer
 3. La leçon apparaît dans Mes leçons et peut être lue immédiatement
 
-Une leçon écrite par une IA de chat s'importe de la même façon, sous
-forme de fichier `.json`. [Créer des leçons avec une IA](../content-creation/ai-authoring.md)
+Une leçon écrite par une IA de chat s'importe de la même façon : copiez
+la réponse entière et collez-la. [Créer des leçons avec une IA](../content-creation/ai-authoring.md)
 contient le prompt à copier et les étapes de la réponse de l'IA jusqu'à
-la leçon importée.
+la leçon importée. Si vous collez un tableau, l'application propose de
+continuer dans **Importer un tableau**.
 
 ---
 
