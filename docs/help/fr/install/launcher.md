@@ -10,7 +10,7 @@
 
 Le lanceur de bureau est le moyen le plus simple d'exécuter Adaptive
 Learner **avec son propre backend** sur ta propre machine. C'est une
-petite fenêtre qui s'occupe de tout le reste pour toi : elle vérifie
+petite fenêtre qui s'occupe de tout pour toi : elle vérifie
 que Docker est en cours d'exécution, télécharge au premier démarrage
 l'image prête à l'emploi de l'application depuis le registre de GitHub
 (environ 110-120 Mo, quelques minutes avec une connexion normale - rien
@@ -53,7 +53,7 @@ ou d'une conférence - pourrait tout simplement l'ouvrir et l'utiliser.
 Le lanceur téléchargé démarre toujours l'application ainsi et n'a aucun
 réglage pour le changer. Y accéder depuis un autre appareil, par exemple
 votre téléphone sur votre propre wifi, exige une installation depuis le
-code source (`install.sh` ou Docker Compose) et reste un choix délibéré :
+code source (`install.sh` ou Docker Compose) et relève d'un choix délibéré :
 définissez `ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0` dans son fichier
 `.env`. Ne le faites que sur un réseau de confiance, et gardez à
 l'esprit que toute personne s'y trouvant aura alors le même accès que

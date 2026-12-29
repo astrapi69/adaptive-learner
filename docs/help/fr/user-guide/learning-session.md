@@ -34,7 +34,7 @@ progression de l'application se met à jour en conséquence.
 
 ## Comment l'IA te guide
 
-Chaque message que tu envoies déclenche jusqu'à trois appels IA :
+Chacun de tes messages déclenche jusqu'à trois appels IA :
 
 1. **La réponse d'apprentissage** - diffusée token par token via SSE. Tu
    vois le curseur (▍) pendant que l'assistant réfléchit ; les tokens
@@ -62,7 +62,7 @@ qui débute par « Cycle N ».
 **Voix activée / désactivée** - un bouton de lecture (▶) à côté de chaque
 réponse de l'IA la lit à voix haute ; un bouton microphone (🎤) au champ de
 saisie te permet de dicter ; les transcriptions provisoires remplissent le
-champ de texte, pour que tu puisses les relire avant d'envoyer. Les deux
+champ de texte, pour que tu puisses d'abord les relire. Les deux
 utilisent la Web Speech API ; tu les actives sous Paramètres >
 Apprentissage > Lecture à voix haute et dictée.
 
@@ -91,8 +91,8 @@ d'apprentissage. Pour changer cela durablement, refais le profil
 d'apprentissage sous **Paramètres > Apprentissage**. La bannière peut
 revenir si la tendance continue.
 
-Les deux modes de stockage (serveur + local) prennent en charge les
-recommandations de changement de méthode.
+Les recommandations de changement de méthode fonctionnent dans les deux
+modes de stockage.
 
 ## Évaluer et terminer une session
 

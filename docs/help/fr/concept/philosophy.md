@@ -91,7 +91,7 @@ d'AdaptiveLearner - nous n'essayons pas de les réinventer :
    explications ponctuelles et des questions libres.
 
 La carte Recommandations d'outils du tableau de bord classe ces cinq
-outils (avec Excalidraw + Obsidian) selon ton profil : tu vois ainsi sur
+outils selon ton profil : tu vois ainsi sur
 lequel t'appuyer pour ta façon d'apprendre actuelle.
 
 [Outils](tools.md)

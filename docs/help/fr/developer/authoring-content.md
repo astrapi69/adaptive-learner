@@ -355,7 +355,7 @@ utilise les déclare dans `requires_extensions`, et la charge utile est
 validée par l'extension enregistrée, jamais par le schéma central. Le
 mécanisme est décrit dans la référence de l'engine
 [learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md). <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
-L'app a adopté neuf types d'extension (`SUPPORTED_EXT_EXERCISE_TYPES`
+L'app a adopté douze types d'extension (`SUPPORTED_EXT_EXERCISE_TYPES`
 dans l'`ExerciseDispatcher` ; une barrière de parité garde le
 dispatcher et la garde de chargement synchronisés, de sorte que tout
 ce qui est chargeable est affichable) :
@@ -371,25 +371,25 @@ ce qui est chargeable est affichable) :
 | `ext:al-speak-and-record` | Parler et s'enregistrer (écouter/révéler une phrase, s'enregistrer) | `sentence` + `audio` optionnel (clip de référence ; sans lui, repli sur la synthèse vocale) | engine#68 idée 3 (septième adoption ; délibérément NON NOTÉ - ni juste ni faux, aucune ligne SRS) |
 | `ext:al-audio-choice` | Phrase à trou avec options audio (écouter, choisir le mot qui convient) | `sentence` (avec un trou `___`) + `options[]` (chacune `audio` + `is_correct: "true"` optionnel, exactement une correcte) | engine#68 idée 1 (huitième adoption ; pas de `label` sur une option, à dessein - un mot visible gâcherait l'exercice d'écoute) |
 | `ext:al-audio-tiles` | Construire une traduction avec des tuiles de mots, à l'oreille | `audio` (langue source) + `tiles[]` (langue cible) + `accept_orderings[][]` optionnel | engine#68 idée 2 (neuvième adoption ; reprend la même mécanique de tuiles que `word_tiles`, mais avec de l'audio au lieu d'une phrase source visible) |
+| `ext:al-ordering` | Mettre des étapes dans le bon ordre | `items[]` dans l'ordre correct (au moins 2, sans doublons) | #3110 |
+| `ext:al-parsons` | Mettre des lignes de code dans le bon ordre et avec la bonne indentation | `lines[]` (chacune `code` + `indent`, à partir de 0) dans l'ordre correct + `language` optionnel pour la coloration | #3110 ; les lignes répétées sont permises |
+| `ext:al-hotspot` | Toucher le bon endroit dans une image | `src` (un chemin `assets/`) + `zones[]` (`rect` ou `circle`, coordonnées en pour cent de l'image ; au moins 2, exactement une avec `is_correct: "true"`) | #3110 |
 
 **Deux voies de rédaction.** Les exercices d'extension peuvent être
 rédigés (a) directement en JSON de dépôt de contenu (la voie
 canonique, décrite dans la référence de l'engine), ou (b) dans l'app.
 Le créateur de leçons a reçu un **assistant de rédaction d'extensions**
 (#1852), atteint depuis le modèle *Types d'exercices avancés* à
-l'étape 1, qui couvre six des neuf types (#1859 categorization +
+l'étape 1, qui couvre dix des douze types (#1859 categorization +
 error-correction, #1865 reading-comprehension + graded-quiz, #1887
-dictation, #2095 image description). La dictée est aussi accessible
+dictation, #2095 image description, #2817 speak-and-record, #3110
+ordering, parsons et hotspot). La dictée est aussi accessible
 depuis le sélecteur de type d'exercice central à l'étape 3, derrière une
 garde `requires_extensions` généralisée (#1895).
-**`ext:al-speak-and-record`, `ext:al-audio-choice` et `ext:al-audio-tiles`
-ne sont PAS encore dans l'assistant** - seul le JSON de dépôt de contenu
-(voie a) permet de les rédiger aujourd'hui ; leur intégration à
-l'assistant est un suivi nommé à part (adaptive-learner#2817 - désormais
-les trois types fondés sur l'audio, pas seulement speak-and-record), pas
-une lacune passée sous silence. L'une comme l'autre voie émet le même
-JSON de leçon et définit `requires_extensions` (versionné, p. ex.
-`ext:al-dictation@1`).
+**`ext:al-audio-choice` et `ext:al-audio-tiles` ne sont pas dans
+l'assistant** : seul le JSON de dépôt de contenu (voie a) permet de les
+rédiger. L'une comme l'autre voie émet le même JSON de leçon et définit
+`requires_extensions` (versionné, p. ex. `ext:al-dictation@1`).
 
 #### Exemple par type d'extension
 
@@ -536,6 +536,44 @@ l'exercice comme un texte alternatif gâcherait
 même chaîne `useAsset` que tout autre clip audio ; un URI
 `data:audio/…` intégré fonctionne de la même façon.
 
+```json
+{
+  "type": "ext:al-ordering",
+  "prompt": "Put the steps of making tea into the right order.",
+  "ext_payload": {
+    "items": ["Boil the water", "Pour it over the tea", "Let it steep", "Take the tea out"]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-parsons",
+  "prompt": "Arrange the code so that it prints 0, 1 and 2.",
+  "ext_payload": {
+    "language": "python",
+    "lines": [
+      {"code": "for n in range(3):", "indent": 0},
+      {"code": "print(n)", "indent": 1}
+    ]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-hotspot",
+  "prompt": "Tap Paris.",
+  "ext_payload": {
+    "src": "assets/images/europe.png",
+    "zones": [
+      {"shape": "circle", "coords": {"cx": 40, "cy": 55, "radius": 5}, "is_correct": "true"},
+      {"shape": "rect", "coords": {"x": 60, "y": 20, "width": 15, "height": 10}}
+    ]
+  }
+}
+```
+
 ### Disponibilité dans l'assistant de leçon
 
 Jouable (un moteur de rendu existe), générable (le mélange IA peut le
@@ -561,16 +599,17 @@ bouton manuel **+ Ajouter un exercice** (#1849, #1853).
 | `ext:al-reading-comprehension` | oui | non | via l'assistant d'extension (#1865) |
 | `ext:al-graded-quiz` | oui | non | via l'assistant d'extension (#1865) |
 | `ext:al-image-description` | oui | non | via l'assistant d'extension (#2095) |
-| `ext:al-speak-and-record` | oui | non | non - pas encore dans l'assistant (adaptive-learner#2817) ; JSON de dépôt de contenu uniquement |
+| `ext:al-speak-and-record` | oui | non | via l'assistant d'extension (#2817) |
 | `ext:al-audio-choice` | oui | non | non - pas encore dans l'assistant (adaptive-learner#2817) ; JSON de dépôt de contenu uniquement |
 | `ext:al-audio-tiles` | oui | non | non - pas encore dans l'assistant (adaptive-learner#2817) ; JSON de dépôt de contenu uniquement |
+| `ext:al-ordering` | oui | non | via l'assistant d'extension (#3110) |
+| `ext:al-parsons` | oui | non | via l'assistant d'extension (#3110) |
+| `ext:al-hotspot` | oui | non | via l'assistant d'extension (#3110) |
 
-Les six types d'extension autres que la dictée sont rédigés dans
-l'assistant d'extension (ou en JSON de dépôt de contenu), jamais
-mélangés dans la génération IA centrale - à l'exception des trois types
-fondés sur l'audio (`ext:al-speak-and-record`, `ext:al-audio-choice`,
-`ext:al-audio-tiles`), qui ne peuvent (à ce jour) être rédigés QU'EN JSON
-de dépôt de contenu.
+Les types d'extension sont rédigés dans l'assistant d'extension ou en JSON
+de dépôt de contenu, jamais mélangés dans la génération IA centrale.
+`ext:al-audio-choice` et `ext:al-audio-tiles` ne peuvent être rédigés
+qu'en JSON de dépôt de contenu.
 
 **« Écouter d'abord » est un mode, pas un type.** Depuis #1687
 (décision #1600, option A), les exercices `free_text` et `matching`

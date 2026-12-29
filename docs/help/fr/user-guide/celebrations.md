@@ -32,7 +32,7 @@ quel point les célébrations sont marquées :
   bonne réponse.
 
 Si ton appareil demande des animations réduites, les animations sont
-désactivées automatiquement et l'intensité reste discrète, quel que soit
+désactivées automatiquement et l'intensité est toujours discrète, quel que soit
 ce réglage.
 
 ## Sons
@@ -65,7 +65,7 @@ Quand le mode jeu est activé :
   l'interrupteur général des sons ; le volume suit le curseur.
 - Les bonnes réponses consécutives forment une **série** visible (une
   pastille avec une flamme à côté de la barre de progression) ; un
-  « +1 » s'envole à chaque bonne réponse, la barre de progression porte
+  « +1 » s'élève à chaque bonne réponse, la barre de progression porte
   des points de passage, et le résumé montre ta meilleure série. Rien
   de tout cela ne modifie le score ni la progression.
 - Les exercices ont une allure plus ludique : les réponses à choix

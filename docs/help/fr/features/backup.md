@@ -195,9 +195,9 @@ Tu n'as **pas** besoin d'être le même utilisateur sur le même appareil.
 
 ## Sauvegarde lors de la première connexion
 
-Tant que l'application est vide, par exemple au premier démarrage sur un
-appareil, la page d'accueil propose **Restaurer depuis une sauvegarde
-existante**. Ainsi, après un changement d'appareil ou de navigateur, tu
+Au premier démarrage sur un appareil, par exemple, l'application est vide.
+Tant qu'elle l'est, la page d'accueil propose **Restaurer depuis une
+sauvegarde existante**. Ainsi, après un changement d'appareil ou de navigateur, tu
 retrouves immédiatement ton flux d'apprentissage.
 
 ---

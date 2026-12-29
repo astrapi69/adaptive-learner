@@ -139,7 +139,7 @@ prendrait. La même étape, une texture complètement différente.
 
 La matrice est exportée telle quelle vers
 `frontend/src/data/session-prompts.json` pour la parité avec le mode
-Dexie - aucun écart possible entre les modes serveur et local.
+Dexie - aucun écart possible entre les deux modes de stockage.
 
 ## Choisir parmi elles
 

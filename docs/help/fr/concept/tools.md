@@ -124,7 +124,7 @@ recommandations externes :
 - **Export Anki .apkg** - relis les cartes mémoire extraites par l'IA sur
   la page `/anki`, accepte celles que tu veux, clique sur Exporter. Le
   `.apkg` est construit côté client via sql.js + JSZip et fonctionne
-  directement dans Anki pour ordinateur. Aucun transfert manuel.
+  directement dans Anki pour ordinateur. Aucune étape à la main.
 - **Paquet ZIP NotebookLM** -
   page Progrès → Télécharger le paquet NotebookLM. Le ZIP contient
   `summary.md`, `vocabulary.md`, `rules.md`, `errors.md`,

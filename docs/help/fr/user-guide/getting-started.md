@@ -110,7 +110,7 @@ stockées **localement** sur ton appareil.
 - [Leçons et révisions](lessons.md) - le déroulement d'une leçon en détail
 - [Navigateur de contenu](../features/content-browser.md) - trouver et filtrer des leçons
 - [Plusieurs dépôts de contenu](../features/content-repos.md) - connecter ses propres sources de contenu
-- [Sauvegarde et restauration](../features/backup.md)
+- [Sauvegarder tes données](../features/backup.md)
 - [Comprendre ton tableau de bord](dashboard.md) - progression, série, XP, badges
 - [FAQ - questions fréquentes](faq.md)
 - [L'idée pédagogique derrière l'application](../concept/philosophy.md)

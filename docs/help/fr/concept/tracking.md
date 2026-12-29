@@ -85,8 +85,6 @@ avec l'IA. L'agrégateur de suivi en tire :
   pauses de plus de 2 h). L'étape qui prend le plus de temps est celle où
   se fait le travail cognitif pour toi.
 
-La page Progrès affiche tout cela sous forme de graphiques à barres.
-
 ## Ce que nous ne suivons pas
 
 Volontairement :
@@ -98,8 +96,6 @@ Volontairement :
 - **Aucune comparaison avec d'autres utilisateurs** - tu es seul avec tes
   données (mode local) ou seul avec le backend (mode serveur). Pas de
   classements, pas de comparaison entre pairs.
-- **Pas de « leçons terminées »** - il n'y a pas de programme fixe à
-  terminer. Tu choisis ton propre sujet.
 - **Pas de « pourcentage de maîtrise »** - que voudrait seulement dire
   100 % pour un sujet d'apprentissage ? La maîtrise est une attitude, pas
   une ligne d'arrivée.

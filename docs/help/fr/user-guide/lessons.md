@@ -44,7 +44,7 @@ ensemble jusqu'à ce que tu confirmes avec le bouton **Mettre à jour** de
 l'ensemble.
 
 La bibliothèque intégrée continue de s'agrandir dans plusieurs langues
-et domaines ; le navigateur d'ensembles montre le stock actuel. Chaque
+et domaines ; le navigateur d'ensembles montre l'offre actuelle. Chaque
 version en ajoute - voir le
 [dépôt d'ensembles](https://github.com/astrapi69/adaptive-learner-content)
 pour le catalogue actuel.
@@ -333,7 +333,7 @@ souvenu sous pression, sans retour immédiat. Un élément réussi en examen
 obtient donc un **intervalle plus long jusqu'à la prochaine révision**
 que la même bonne réponse en mode entraînement. (C'est l'inverse de
 l'utilisation d'un indice, qui *raccourcit* l'intervalle.) Le bonus
-s'applique dans les deux modes de stockage : ceux qui apprennent
+s'applique dans les deux modes de stockage. Ceux qui apprennent
 seulement dans le navigateur obtiennent donc la même planification.
 
 ---

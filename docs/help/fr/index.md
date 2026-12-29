@@ -41,9 +41,10 @@ montage - un vrai rythme cognitif.
 
 ### Local d'abord, avec l'IA
 
-La PWA publique fonctionne en **mode local** : dans ton navigateur sont
-stockés, entre autres, ta progression, tes statistiques, tes paramètres et
-tes clés d'API. L'application de bureau a aussi un interrupteur pour le
+Une PWA publique est à ta disposition. Celle-ci fonctionne en
+**mode local** : dans ton navigateur sont stockés, entre autres, ta
+progression, tes statistiques, tes paramètres et tes clés d'API.
+L'application de bureau a aussi un interrupteur pour le
 [mode de stockage](user-guide/settings.md#mode-de-stockage). Utilise ta
 propre clé IA. Installe l'application comme PWA - elle fonctionne hors
 ligne pour les sessions passées et le tableau de bord.
@@ -106,8 +107,8 @@ l'historique complet est dans
   ludification, anki, notebooklm, learning-repo, content-loader et les
   missions, plus un par fournisseur d'IA (Anthropic, OpenAI, Gemini,
   Perplexity)
-- **Ensembles de contenu inclus** dans plusieurs langues et domaines - le
-  navigateur d'ensembles de l'application montre le stock actuel
+- **Ensembles de contenu inclus** dans plusieurs langues et domaines - la
+  page Contenu de l'application montre l'offre actuelle
 - **Un seul modèle de domaine SQLAlchemy** (`backend/app/models/__init__.py`),
   synchronisé table par table (`sync_service.ALL_SYNC_TABLES`)
 - **2 modes de stockage** (IndexedDB local / backend FastAPI), plus la
