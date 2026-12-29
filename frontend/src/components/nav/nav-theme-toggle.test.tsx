@@ -31,6 +31,9 @@ vi.mock("../../hooks/ui/useI18n", () => ({
   }),
 }));
 
+// It asks the storage for updates on mount, which is not this test's subject.
+vi.mock("./NavContentUpdatesBadge", () => ({ default: () => null }));
+
 import Navigation from "./Navigation";
 
 const TO_LIGHT = "Zum hellen Farbschema wechseln";
