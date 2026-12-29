@@ -60,7 +60,7 @@ export interface SkippedLesson {
  * it), running ``text`` (the Lesson Creator can have an AI write a lesson
  * from it), or ``unknown``.
  */
-export type ImportProblem = "truncated" | "table" | "text" | "unknown";
+type ImportProblem = "truncated" | "table" | "text" | "unknown";
 
 export interface ImportParseResult {
   ok: boolean;
