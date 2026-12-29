@@ -2863,7 +2863,7 @@
       "modal_title": "Εισαγωγή μαθήματος",
       "choose_file": "Ή επιλέξτε αρχείο .json, .zip ή .txt",
       "invalid": "Δεν είναι δυνατή η εισαγωγή",
-      "preview": "{title} · {lang} · {lessons} μαθήματα · {exercises} ασκήσεις",
+      "preview": "{title} · {lang} · Μαθήματα: {lessons} · Ασκήσεις: {exercises}",
       "import": "Εισαγωγή",
       "imported": "Το μάθημα εισήχθη.",
       "failed": "Δεν ήταν δυνατή η εισαγωγή του μαθήματος.",

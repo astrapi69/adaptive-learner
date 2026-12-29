@@ -66,7 +66,7 @@ function Preview({ set }: { set: ImportedSet }) {
       <FormHint data-testid="import-lesson-preview">
         {t(
           "content.import_lesson.preview",
-          "{title} · {lang} · {lessons} lessons · {exercises} exercises",
+          "{title} · {lang} · Lessons: {lessons} · Exercises: {exercises}",
         )
           .replace("{title}", () => set.title)
           .replace("{lang}", set.language.toUpperCase())
