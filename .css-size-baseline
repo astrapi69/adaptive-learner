@@ -391,4 +391,8 @@
 # 2026-12-27 (#4320): +3 Zeilen - #root ist der Bezugsrahmen (position:
 # relative) aller absolut gesetzten Elemente. Ohne ihn lagen versteckte
 # Elemente ausserhalb des Scrollers und verschoben beim Fokus das Dokument.
-7468
+# 2026-12-29 (#4342): +6 Zeilen in 12-navigation.css - .content-set-meta
+# flex: 1 1 auto in der max-width-600px-Media-Query: die 280px-Basis wurde
+# zur Hoehe, sobald die Reihe zur Spalte wird (~200px Leerraum pro Karte).
+# Kein neues CSS, nur ein Reset der Basis dort, wo die Richtung wechselt.
+7474
