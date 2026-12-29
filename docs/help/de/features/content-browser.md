@@ -161,7 +161,10 @@ mitbringen", mit denselben Aktionen zum Abspielen, Bearbeiten,
 Löschen, Exportieren und Teilen. Der *Meine-Inhalte*-Tab behält den
 Baum der heruntergeladenen Sätze (mit deinen eigenen Lektionen, in
 den passenden veröffentlichten Knoten eingefaltet, samt „(+N
-eigene)"-Zähler). Wie du eigene Lektionen baust, steht unter
+eigene)"-Zähler). Wie du Lektionen
+importierst, auch solche, die eine Chat-KI für dich geschrieben hat, zeigt
+mit Beispielen [Lektionen importieren](../content-creation/importing.md).
+Wie du eigene Lektionen baust, steht unter
 [Lektionen erstellen](../content-creation/overview.md).
 
 ---

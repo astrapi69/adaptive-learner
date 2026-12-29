@@ -59,6 +59,7 @@ A `.json` file holds one lesson. Under **My Lessons** you can combine several of
 
 ## Related pages
 
+- [Import lessons](importing.md) - the way from the AI to the app step by step, with a complete example
 - [My Lessons](../user-guide/my-lessons.md) - import, play, edit and combine your own lessons
 - [Creating lessons - overview](overview.md)
 - [Authoring lesson content (developer)](../developer/authoring-content.md) - schema details, assets, code and formula cards

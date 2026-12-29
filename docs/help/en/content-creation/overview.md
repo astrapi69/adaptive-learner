@@ -104,7 +104,7 @@ If you write lessons as a file, the word bank is `cloze_mode: "tiles"`
 there, see
 [Authoring lesson content (developer)](../developer/authoring-content.md).
 
-#### Import a table
+#### Import a table {#import-table}
 
 If your vocabulary is already in Excel, LibreOffice or Google Sheets,
 you do not need the wizard: **Content > Import > Import table** turns a
@@ -124,7 +124,7 @@ pasted table or a CSV/TSV file straight into finished lessons under
 - A table needs at least 4 cards. Long tables are split into several
   lessons of at most 10 cards.
 
-#### Knowledge lesson from text (book mode)
+#### Knowledge lesson from text (book mode) {#book-mode}
 
 The fifth template card, **"Knowledge lesson from text"**, starts a
 dedicated 3-step flow (Metadata → Book text → Review): paste one
@@ -214,6 +214,8 @@ AI-assisted content review; it never blocks sharing.
 
 ## Related pages
 
+- [Import lessons](importing.md) - every import way with examples: AI lesson,
+  vocabulary table, a received lesson
 - [Create lessons with an AI](ai-authoring.md) - public links and a prompt for briefing a chat AI
 - [Authoring lesson content (developer)](../developer/authoring-content.md) - schema details, assets, code/formula cards
 - [Book recommendations](books.md) - maintaining `books.yaml`

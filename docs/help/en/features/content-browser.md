@@ -153,8 +153,10 @@ the Content hub. There they sit next to chat import as one "bring
 your own content" surface, with the same actions to play, edit,
 delete, export and share. The *My content* tab keeps the
 downloaded-set tree (with your user lessons folded into the matching
-published node and a "(+N own)" count). How to build your own
-lessons is described under
+published node and a "(+N own)" count). How to import
+lessons, also ones a chat AI wrote for you, is shown with examples under
+[Import lessons](../content-creation/importing.md). How to build your
+own lessons is described under
 [Creating lessons](../content-creation/overview.md).
 
 ---

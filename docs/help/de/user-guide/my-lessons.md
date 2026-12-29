@@ -166,6 +166,10 @@ Schwächen und deine häufigen Fehlermuster.
 
 ## Eine Lektion importieren
 
+Jeden Import-Weg mit Beispielen zum Kopieren, auch für Lektionen und
+Vokabellisten von einer Chat-KI, zeigt
+[Lektionen importieren](../content-creation/importing.md). Kurz gesagt:
+
 Klicke auf der Seite **Import** auf **Lektion importieren**, wähle
 eine `.json`-Lektion oder ein Set als `.zip` oder `.txt`, und die App
 validiert sie und zeigt eine Vorschau. Bestätige, um sie zu „Meine Lektionen"
