@@ -5,9 +5,9 @@ import {
 } from "../../../hooks/content/import/useLessonImport";
 import { useI18n } from "../../../hooks/ui/useI18n";
 import type { ContentSetEntry } from "../../../storage/types";
-import ImportLessonCheck from "./ImportLessonCheck";
-import ImportLessonDone from "./ImportLessonDone";
-import ImportLessonInsert from "./ImportLessonInsert";
+import ImportLessonCheck from "./import-steps/ImportLessonCheck";
+import ImportLessonDone from "./import-steps/ImportLessonDone";
+import ImportLessonInsert from "./import-steps/ImportLessonInsert";
 
 export interface ImportLessonModalProps {
   open: boolean;

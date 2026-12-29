@@ -9,17 +9,17 @@
  */
 
 import { Button } from "@/components/ui/button";
-import type { LessonImport } from "../../../hooks/content/import/useLessonImport";
-import { useI18n } from "../../../hooks/ui/useI18n";
+import type { LessonImport } from "../../../../hooks/content/import/useLessonImport";
+import { useI18n } from "../../../../hooks/ui/useI18n";
 import type {
   ImportedSet,
   ImportParseResult,
-} from "../../../lib/content/lesson/fork/lesson-import";
-import FormHint from "../../../shared/forms/FormHint";
-import { copyToClipboard } from "../../../utils/clipboard";
-import { notify } from "../../../utils/notify";
+} from "../../../../lib/content/lesson/fork/lesson-import";
+import FormHint from "../../../../shared/forms/FormHint";
+import { copyToClipboard } from "../../../../utils/clipboard";
+import { notify } from "../../../../utils/notify";
 import ImportLessonText from "./ImportLessonText";
-import { IMPORT_BUTTON_ROW } from "./table-import-styles";
+import { IMPORT_BUTTON_ROW } from "../table-import-styles";
 
 export interface ImportLessonCheckProps {
   wizard: LessonImport;

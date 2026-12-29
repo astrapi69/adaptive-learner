@@ -8,12 +8,12 @@
 import { ClipboardPaste } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import type { LessonImport } from "../../../hooks/content/import/useLessonImport";
-import { useI18n } from "../../../hooks/ui/useI18n";
-import FormHint from "../../../shared/forms/FormHint";
-import { canReadClipboard } from "../../../utils/clipboard";
+import type { LessonImport } from "../../../../hooks/content/import/useLessonImport";
+import { useI18n } from "../../../../hooks/ui/useI18n";
+import FormHint from "../../../../shared/forms/FormHint";
+import { canReadClipboard } from "../../../../utils/clipboard";
 import ImportLessonText from "./ImportLessonText";
-import { IMPORT_BUTTON_ROW } from "./table-import-styles";
+import { IMPORT_BUTTON_ROW } from "../table-import-styles";
 
 export interface ImportLessonInsertProps {
   wizard: LessonImport;

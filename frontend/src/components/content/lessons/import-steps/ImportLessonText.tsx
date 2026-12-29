@@ -6,10 +6,10 @@
  * <ImportLessonText wizard={wizard} />
  */
 
-import type { LessonImport } from "../../../hooks/content/import/useLessonImport";
-import { useI18n } from "../../../hooks/ui/useI18n";
-import FormHint from "../../../shared/forms/FormHint";
-import { TABLE_IMPORT_FIELD } from "./table-import-styles";
+import type { LessonImport } from "../../../../hooks/content/import/useLessonImport";
+import { useI18n } from "../../../../hooks/ui/useI18n";
+import FormHint from "../../../../shared/forms/FormHint";
+import { TABLE_IMPORT_FIELD } from "../table-import-styles";
 
 export default function ImportLessonText({ wizard }: { wizard: LessonImport }) {
   const { t } = useI18n();

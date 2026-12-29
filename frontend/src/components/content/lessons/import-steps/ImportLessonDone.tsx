@@ -6,9 +6,9 @@
  */
 
 import { Button } from "@/components/ui/button";
-import { useI18n } from "../../../hooks/ui/useI18n";
-import type { ContentSetEntry } from "../../../storage/types";
-import { IMPORT_BUTTON_ROW } from "./table-import-styles";
+import { useI18n } from "../../../../hooks/ui/useI18n";
+import type { ContentSetEntry } from "../../../../storage/types";
+import { IMPORT_BUTTON_ROW } from "../table-import-styles";
 
 export interface ImportLessonDoneProps {
   entry: ContentSetEntry;
