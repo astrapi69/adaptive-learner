@@ -347,7 +347,7 @@ esquema do núcleo: uma lição que os usa declara-os em
 registada, nunca pelo esquema do núcleo. O mecanismo está descrito na
 referência da engine
 [learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md). <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
-A app adotou nove tipos de extensão (`SUPPORTED_EXT_EXERCISE_TYPES`
+A app adotou doze tipos de extensão (`SUPPORTED_EXT_EXERCISE_TYPES`
 no `ExerciseDispatcher`; um portão de paridade mantém o dispatcher e
 o load guard em sincronia, de forma que tudo o que é carregável é
 renderizável):
@@ -363,23 +363,24 @@ renderizável):
 | `ext:al-speak-and-record` | Falar e gravar (ouvir/revelar uma frase, gravar-se a si próprio) | `sentence` + `audio` opcional (clip de referência; sem ele recorre à síntese de voz) | engine#68 ideia 3 (sétima adoção; deliberadamente SEM AVALIAÇÃO - sem certo/errado, sem linha de SRS) |
 | `ext:al-audio-choice` | Frase com lacuna e opções em áudio (ouvir, escolher a palavra que encaixa) | `sentence` (com uma lacuna `___`) + `options[]` (cada uma com `audio` + `is_correct: "true"` opcional, exatamente uma correta) | engine#68 ideia 1 (oitava adoção; sem `label` nas opções de propósito - uma palavra visível estragaria o exercício de audição) |
 | `ext:al-audio-tiles` | Construir uma tradução com peças de palavras, de ouvido | `audio` (idioma de origem) + `tiles[]` (idioma de destino) + `accept_orderings[][]` opcional | engine#68 ideia 2 (nona adoção; reutiliza a mesma mecânica de peças de `word_tiles`, só que com áudio em vez de uma frase de origem visível) |
+| `ext:al-ordering` | Pôr passos na ordem certa | `items[]` na ordem correta (pelo menos 2, sem duplicados) | #3110 |
+| `ext:al-parsons` | Pôr linhas de código na ordem e com a indentação certas | `lines[]` (cada uma com `code` + `indent`, a partir de 0) na ordem correta + `language` opcional para o realce de sintaxe | #3110; são permitidas linhas repetidas |
+| `ext:al-hotspot` | Tocar no sítio certo de uma imagem | `src` (um caminho `assets/`) + `zones[]` (`rect` ou `circle`, coordenadas em percentagem da imagem; pelo menos 2, exatamente uma com `is_correct: "true"`) | #3110 |
 
 **Dois caminhos de autoria.** Os exercícios de extensão podem ser
 criados (a) diretamente como JSON no repo de conteúdo (o caminho
 canónico, descrito na referência da engine), ou (b) na aplicação. O
 Criador de Lições ganhou um **assistente de autoria de extensões**
 (#1852), acedido a partir do modelo *Tipos de exercício avançados* no
-passo 1, que cobre seis dos nove tipos (#1859 categorização + correção
+passo 1, que cobre dez dos doze tipos (#1859 categorização + correção
 de erros, #1865 compreensão de leitura + questionário avaliado, #1887
-ditado, #2095 descrição de imagem). O ditado também é acessível a partir
+ditado, #2095 descrição de imagem, #2817 falar e gravar, #3110 ordenação,
+Parsons e zonas). O ditado também é acessível a partir
 do seletor de tipos de exercício do núcleo no passo 3, atrás de um
 portão `requires_extensions` generalizado (#1895).
-**`ext:al-speak-and-record`, `ext:al-audio-choice` e
-`ext:al-audio-tiles` AINDA NÃO estão no assistente** - hoje só podem ser
-criados como JSON no repo de conteúdo (caminho a); a integração no
-assistente é um seguimento próprio e nomeado (adaptive-learner#2817 -
-agora para os três tipos baseados em áudio, não só para falar e gravar),
-não uma lacuna silenciosa. Qualquer caminho emite o mesmo JSON de lição
+**`ext:al-audio-choice` e `ext:al-audio-tiles` não estão no
+assistente**: só podem ser criados como JSON no repo de conteúdo
+(caminho a). Qualquer caminho emite o mesmo JSON de lição
 e define `requires_extensions` (versionado, p. ex.
 `ext:al-dictation@1`).
 
@@ -528,6 +529,44 @@ exercício da mesma forma que um texto alternativo estragaria
 pela mesma cadeia `useAsset` que qualquer outro clip de áudio; um URI
 `data:audio/…` incorporado funciona da mesma maneira.
 
+```json
+{
+  "type": "ext:al-ordering",
+  "prompt": "Put the steps of making tea into the right order.",
+  "ext_payload": {
+    "items": ["Boil the water", "Pour it over the tea", "Let it steep", "Take the tea out"]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-parsons",
+  "prompt": "Arrange the code so that it prints 0, 1 and 2.",
+  "ext_payload": {
+    "language": "python",
+    "lines": [
+      {"code": "for n in range(3):", "indent": 0},
+      {"code": "print(n)", "indent": 1}
+    ]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-hotspot",
+  "prompt": "Tap Paris.",
+  "ext_payload": {
+    "src": "assets/images/europe.png",
+    "zones": [
+      {"shape": "circle", "coords": {"cx": 40, "cy": 55, "radius": 5}, "is_correct": "true"},
+      {"shape": "rect", "coords": {"x": 60, "y": 20, "width": 15, "height": 10}}
+    ]
+  }
+}
+```
+
 ### Disponibilidade no assistente de lições
 
 Jogável (existe um renderizador), gerável (a mistura de IA consegue
@@ -553,15 +592,16 @@ reordenável, com um botão manual **+ Adicionar exercício**
 | `ext:al-reading-comprehension` | sim | não | via o assistente de extensões (#1865) |
 | `ext:al-graded-quiz` | sim | não | via o assistente de extensões (#1865) |
 | `ext:al-image-description` | sim | não | via o assistente de extensões (#2095) |
-| `ext:al-speak-and-record` | sim | não | não - ainda não está no assistente (adaptive-learner#2817); só JSON no repo de conteúdo |
+| `ext:al-speak-and-record` | sim | não | via o assistente de extensões (#2817) |
 | `ext:al-audio-choice` | sim | não | não - ainda não está no assistente (adaptive-learner#2817); só JSON no repo de conteúdo |
 | `ext:al-audio-tiles` | sim | não | não - ainda não está no assistente (adaptive-learner#2817); só JSON no repo de conteúdo |
+| `ext:al-ordering` | sim | não | via o assistente de extensões (#3110) |
+| `ext:al-parsons` | sim | não | via o assistente de extensões (#3110) |
+| `ext:al-hotspot` | sim | não | via o assistente de extensões (#3110) |
 
-Os seis tipos de extensão que não são ditado são criados no assistente
-de extensões (ou como JSON no repo de conteúdo), nunca misturados na
-geração de IA do núcleo - exceto os três tipos baseados em áudio
-(`ext:al-speak-and-record`, `ext:al-audio-choice`,
-`ext:al-audio-tiles`), que (à data de hoje) SÓ podem ser criados como
+Os tipos de extensão são criados no assistente de extensões ou como JSON
+no repo de conteúdo, nunca misturados na geração de IA do núcleo.
+`ext:al-audio-choice` e `ext:al-audio-tiles` só podem ser criados como
 JSON no repo de conteúdo.
 
 **Ouvir-primeiro é um modo, não um tipo.** Desde #1687

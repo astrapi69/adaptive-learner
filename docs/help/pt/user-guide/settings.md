@@ -667,7 +667,7 @@ O separador Sobre tem uma entrada **Compartilhar o app** com dois
 blocos: **Versão principal (estável)** e **Versão Latest (teste)**. Cada
 um tem os botões **Mostrar código QR** e **Abrir link**. O código QR é
 prático para levar a aplicação para um telemóvel; ao lado dele pode
-copiar o URL, transferir o código como imagem ou partilhá-lo.
+copiar o URL, descarregar o código como imagem ou partilhá-lo.
 
 A versão de teste não é estável e pode conter erros. O seu bloco di-lo:
 partilhe-a apenas com quem testa.

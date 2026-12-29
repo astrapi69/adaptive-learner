@@ -503,6 +503,12 @@ kaydın karşılaştırılacağı bir şey yoktur.
 }
 ```
 
+`ext:al-audio-choice` ve `ext:al-audio-tiles` sesin yanında bilerek görünür bir kelime taşımaz -
+`ext:al-audio-choice` içinde bir seçenekteki `label`, alt metnin
+`ext:al-image-description`'ı bozacağı gibi alıştırmayı bozardı. `assets/`
+yolları diğer her ses klibi gibi aynı `useAsset` zinciriyle çözümlenir;
+gömülü bir `data:audio/…` URI'si de aynı şekilde çalışır.
+
 ```json
 {
   "type": "ext:al-ordering",
@@ -540,12 +546,6 @@ kaydın karşılaştırılacağı bir şey yoktur.
   }
 }
 ```
-
-`ext:al-audio-choice` ve `ext:al-audio-tiles` sesin yanında bilerek görünür bir kelime taşımaz -
-`ext:al-audio-choice` içinde bir seçenekteki `label`, alt metnin
-`ext:al-image-description`'ı bozacağı gibi alıştırmayı bozardı. `assets/`
-yolları diğer her ses klibi gibi aynı `useAsset` zinciriyle çözümlenir;
-gömülü bir `data:audio/…` URI'si de aynı şekilde çalışır.
 
 ### Ders yardımcısı kullanılabilirliği
 

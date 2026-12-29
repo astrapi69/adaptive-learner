@@ -217,8 +217,8 @@ encerra a leitura para esta lição; com "Leitura automática" ativada, a
 lição seguinte volta a ser lida em voz alta. Para a desligar de vez,
 usa o interruptor **"Leitura automática"**.
 
-Se o teu dispositivo e o teu browser não tiverem nenhuma voz para o
-idioma da lição, os botões de leitura ficam desativados e dizem
+Se não houver nenhuma voz instalada para o idioma da lição, os botões
+de leitura ficam desativados e dizem
 **"Nenhuma voz disponível para ..."**. Instala uma voz para esse idioma
 nas definições do teu sistema operativo e depois recarrega a aplicação.
 

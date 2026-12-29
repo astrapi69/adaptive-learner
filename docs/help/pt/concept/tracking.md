@@ -90,9 +90,6 @@ por troca de IA. O agregador de rastreamento transforma-as em:
   excluir intervalos > 2h). O passo com mais tempo é onde o
   trabalho cognitivo está a acontecer para si.
 
-A página de Progresso renderiza tudo isto como gráficos de
-barras.
-
 ## O que não rastreamos
 
 Deliberadamente:
@@ -103,8 +100,6 @@ Deliberadamente:
 - **Sem comparação com outros utilizadores** - está sozinho nos
   seus dados (modo Local) ou sozinho com o backend (modo
   Servidor). Sem classificações, sem comparação entre pares.
-- **Sem "lições concluídas"** - não existe um currículo fixo
-  para completar. Você define o seu próprio tópico.
 - **Sem "percentagem de domínio"** - o que significaria 100%
   para um tópico de aprendizagem? O domínio é uma postura, não
   uma linha de chegada.

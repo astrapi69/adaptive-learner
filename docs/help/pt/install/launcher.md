@@ -23,7 +23,7 @@ desinstalar tudo.
 | Forma | Para quem | O que acontece |
 |-------|-----------|----------------|
 | **Launcher (padrão)** | Toda a gente | Descarrega a imagem publicada de `ghcr.io/astrapi69/adaptive-learner` e executa-a. Esta página. |
-| **Sem registo (arquivo)** | Computadores sem acesso ao registo | Previsto para uma versão futura: um arquivo de imagem por arquitetura, ao lado do launcher na página da release, que é carregado PARA a referência fixada em vez de ser descarregado do registo. Ainda não é disponibilizado - neste momento nenhuma página de release traz este arquivo. |
+| **Sem registo (arquivo)** | Computadores sem acesso ao registo | Previsto para uma versão futura: um arquivo de imagem por arquitetura, ao lado do launcher na página da release, que se instala sob a referência fixada, em vez de ser descarregado do registo. Ainda não é disponibilizado - neste momento nenhuma página de release traz este arquivo. |
 | **A partir do código-fonte (programadores)** | Quem constrói a aplicação | Clonar o repositório e depois `install.sh` ou a stack do Compose. Constrói localmente; esta release não muda nada aqui. |
 
 O **programa descarregado não tem, de propósito, ícone na área de

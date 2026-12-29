@@ -95,7 +95,7 @@ AdaptiveLearner - não tentamos reinventá-las:
    explicações pontuais e perguntas flexíveis.
 
 O cartão Recomendações de ferramentas do Painel ordena estas cinco
-ferramentas (mais Excalidraw + Obsidian) em função do seu perfil, para
+ferramentas em função do seu perfil, para
 que veja em qual se deve apoiar no seu momento de aprendizagem atual.
 
 [Ferramentas](tools.md)
