@@ -259,6 +259,10 @@ D'autres gates PR vivent dans leurs propres workflows :
   (`AGE_DAYS` dans `frontend/src/i18n/unused-catalog-keys.ts`), dans
   une seule issue de suivi ; chaque clé y est une candidate, vérifiée
   une par une avant suppression
+- `unknown-reads.yml` - rapport nocturne des fichiers du dépôt qu'un
+  test backend ouvre alors qu'une pull request qui les modifie
+  n'exécuterait pas ce test (`scripts/report_unknown_reads.py`), dans
+  une seule issue de suivi
 
 `.github/workflows/release-gate.yml` s'exécute au push d'un tag :
 il vérifie que les pins de version sont synchronisés dans tous les

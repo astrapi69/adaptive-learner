@@ -1,0 +1,102 @@
+# Unknown reads of the backend tests (#4294) - night shift (#575), NOT a merge gate.
+#
+# A pull request runs the backend tests whose source names a changed path
+# (scripts/select_impacted_tests.py, #4291). A test that builds a path in a
+# way the selector does not see is missed: the pull request merges green and
+# develop turns red. This runs the full backend suite with an audit hook that
+# records every file each test opens (scripts/read_recorder/) and compares the
+# recording with the selection (scripts/report_unknown_reads.py).
+#
+# Random order is off: a file read once per process counts for the first test
+# that reads it, so a shuffled run would name another test each night.
+#
+# The result is filed, not logged: on develop the run opens or updates ONE
+# issue (found by its marker) and closes it once nothing is left. A run that
+# cannot measure (a red suite, a test file missing from the recording) fails
+# red and leaves the issue alone (gate contract point 3, #2083).
+
+name: Unknown reads
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Nightly 04:52 UTC - inside the night-shift window (#575).
+    - cron: "52 4 * * *"
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    name: Files a backend test opens and the selection does not know
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Cache Poetry virtualenv (backend)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/pypoetry/virtualenvs
+          key: poetry-backend-${{ runner.os }}-py3.12-${{ hashFiles('backend/poetry.lock') }}
+          restore-keys: |
+            poetry-backend-${{ runner.os }}-py3.12-
+
+      - name: Install Poetry
+        run: pip install poetry
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: poetry install --no-interaction --no-ansi
+
+      - name: Run the backend suite with the read recorder
+        working-directory: backend
+        env:
+          EXTERNAL_READS_ROOT: ${{ github.workspace }}
+          EXTERNAL_READS_OUT: ${{ runner.temp }}/reads
+          PYTHONPATH: ${{ github.workspace }}/scripts/read_recorder
+        run: poetry run pytest tests/ -q -p read_recorder -p no:randomly
+
+      - name: Compare the recording with the selection
+        run: |
+          python3 scripts/report_unknown_reads.py --recording "$RUNNER_TEMP/reads" \
+            --body "$RUNNER_TEMP/body.md" --summary "$RUNNER_TEMP/summary.json"
+          cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"
+          jq . "$RUNNER_TEMP/summary.json"
+
+      - name: File the result in one issue (develop only)
+        if: github.ref == 'refs/heads/develop'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          marker='<!-- unknown-reads-report (#4294) -->'
+          unknown=$(jq '.unknown' "$RUNNER_TEMP/summary.json")
+          number=$(gh api "repos/$REPO/issues?state=open&labels=ci&per_page=100" \
+            --jq "[.[] | select(.body != null and (.body | contains(\"$marker\")))][0].number // empty")
+          if [ "$unknown" -gt 0 ]; then
+            if [ -n "$number" ]; then
+              gh api -X PATCH "repos/$REPO/issues/$number" -F body=@"$RUNNER_TEMP/body.md" --silent
+              echo "updated #$number ($unknown pairs)"
+            else
+              gh api -X POST "repos/$REPO/issues" \
+                -f title="Backend tests open files a pull request does not know (nightly report)" \
+                -F body=@"$RUNNER_TEMP/body.md" \
+                -f "labels[]=ci" -f "labels[]=tech-debt" -f "labels[]=P3" --jq '.html_url'
+            fi
+          elif [ -n "$number" ]; then
+            gh api -X POST "repos/$REPO/issues/$number/comments" \
+              -f body="The nightly report found no read the selection does not know. Closing." --silent
+            gh api -X PATCH "repos/$REPO/issues/$number" -f state=closed -f state_reason=completed --silent
+            echo "closed #$number"
+          else
+            echo "nothing to file"
+          fi
