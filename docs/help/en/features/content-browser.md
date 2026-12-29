@@ -1,19 +1,18 @@
 # Content Browser
 
-The **Content Browser** ("Meine Inhalte" / "My content") is the
-**My content tab of the Content hub** at `/content`. It shows only
-the lesson sets you have already downloaded, with the search field
-on top and your local catalog below. To find and download *new*
-sets, use the **Discover** tab - see
+The **Content Browser** ("My content") is the **My content tab of the
+Content hub** at `/content`. It shows only the lesson sets you have
+already downloaded, with the search field on top and your local catalog
+below. To find and download *new* sets, use the **Discover** tab - see
 [Discover content](discover.md). Discover is the **default tab**, so
-opening `/content` lands you on the catalog; switch to *My content*
-once you have downloaded something.
+opening `/content` lands you on the catalog; switch to *My content* once
+you have downloaded something.
 
-The page header carries the title **Meine Inhalte** and a small
-**info button** (the ⓘ icon). The intro text is no longer shown
-permanently - click the info button to read what this tab is for
-(your downloaded content, with its sources) without it taking up
-space the rest of the time.
+The page header carries the title **My content** and a small **info
+button** (the ⓘ icon). The intro text is no longer shown permanently -
+click the info button to read what this tab is for (your downloaded
+content, with its sources) without it taking up space the rest of the
+time.
 
 <!-- TODO: Screenshot - Content Browser with title, info button, view toggle and set tree -->
 
@@ -48,12 +47,12 @@ Appearance**. (If you
 had previously picked grid, that choice is kept; only new users
 start on list.)
 
-The downloaded sets are ordered by **download time** (most recently
-downloaded first), not alphabetically, so what you just pulled in is
-easy to find.
+The list view puts sets for your app language first. The grid view sorts
+by **download time** within each level, the most recently downloaded
+first, so what you just pulled in is easy to find.
 
-> **Continue Learning moved.** The "Weitermachen" (Continue
-> Learning) panel is no longer on this tab - it lives on the
+> **Continue Learning moved.** The "Continue
+> Learning" panel is no longer on this tab - it lives on the
 > **Dashboard**, which is the one place that owns it. See
 > [Dashboard](../user-guide/dashboard.md).
 
@@ -69,11 +68,11 @@ list, including **by source**, to narrow it down to what you want.
 
 ## Languages and Knowledge
 
-The catalog splits into two trees:
+In Grid view the catalog splits into two trees:
 
 - **Languages** - as a tree *source language → target language → level*,
-  filtered to your app language (you can enable additional source
-  languages in Settings → Learning).
+  starting with your app language. Sets for other source languages are
+  in the collapsed group **Other source languages**.
 - **Knowledge** - non-language domains (e.g. programming,
   psychology) with their own icons.
 
@@ -101,14 +100,16 @@ repositories could not be checked.
 
 ## Source badges and source filter
 
-Every downloaded set carries a **source badge** that shows where
-it came from:
+In Grid view every downloaded set carries a **source badge** that shows
+where it came from; the list view shows none:
 
-- **Official** / **Bundled** - from the official catalog or
-  built into the app.
-- **Own repo** - from a repository you connected yourself.
-- **Officially recommended** - from the curated recommendation
-  list.
+- **Bundled** - built into the app.
+- **GitHub** - from a GitHub repository.
+
+A set from a repository you connected yourself also shows how far that
+repository is trusted: **Official** (from the curated recommendation
+list), **Private**, **Validated** or **Unverified**. See [AI content
+check](../user-guide/ai-validation.md) for what they mean.
 
 A **source filter** lets you show only sets from a specific source
 when needed. More on this under

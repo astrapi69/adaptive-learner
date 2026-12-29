@@ -34,9 +34,11 @@ Nur die Installation aus dem Quellbaum kann das Tray-Symbol
 nachrüsten, dann minimiert das Schließen dorthin statt zu beenden.
 
 Der Port ist standardmäßig **8501** und im Launcher-Fenster änderbar;
-ist er belegt, weicht der Launcher auf einen freien Port aus. Wenn du
-den Browser-Speichermodus nutzt, ändert ein Portwechsel auch, wo deine
-Daten liegen - lies vorher [Den Port ändern](changing-the-port.md).
+ist er belegt, meldet der Launcher „Port 8501 ist belegt.“ und startet
+die App nicht: Gib einen anderen Port ein (1024 oder höher), klicke auf
+**Port übernehmen** und versuche es erneut. Wenn du den
+Browser-Speichermodus nutzt, ändert ein Portwechsel auch, wo deine Daten
+liegen - lies vorher [Den Port ändern](changing-the-port.md).
 
 ## Wer die App erreichen kann
 
@@ -46,11 +48,14 @@ liegen deine KI-Anbieterschlüssel. Wäre sie im Netz sichtbar, könnte
 jedes Gerät im selben Netz - Büro-LAN, Hotel- oder Konferenz-WLAN - sie
 ohne Weiteres öffnen und benutzen.
 
-Willst du die App von einem anderen Gerät aus erreichen, etwa vom Handy
-im eigenen WLAN, ist das weiterhin möglich, aber eine bewusste
-Entscheidung: setze `ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0` in der
-`.env`. Tu das nur in einem Netz, dem du vertraust, und denk daran, dass
-jeder in diesem Netz dann denselben Zugang hat wie du.
+Der heruntergeladene Launcher startet die App immer so und hat keine
+Einstellung, die das ändert. Willst du die App von einem anderen Gerät
+aus erreichen, etwa vom Handy im eigenen WLAN, brauchst du eine
+Installation aus dem Quellbaum (`install.sh` oder Docker Compose) und
+triffst eine bewusste Entscheidung: setze
+`ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0` in deren `.env`. Tu das nur in
+einem Netz, dem du vertraust, und denk daran, dass jeder in diesem Netz
+dann denselben Zugang hat wie du.
 
 ## Voraussetzung: Docker - der Launcher prüft es selbst
 
@@ -147,8 +152,9 @@ Bekannte Stolpersteine:
   automatisch, rufe `http://localhost:8501` von Hand auf (bzw. den im
   Launcher-Fenster angezeigten Port). Standardmäßig lauscht die App nur
   auf `127.0.0.1` und ist damit nur von diesem Rechner erreichbar;
-  andere Geräte erreichen sie erst, wenn du den Netzwerkzugriff bewusst
-  freischaltest - siehe "Wer die App erreichen kann" oben.
+  andere Geräte erreichen sie nur bei einer Installation aus dem
+  Quellbaum, in der du den Netzwerkzugriff freigeschaltet hast - siehe
+  "Wer die App erreichen kann" oben.
 
 ## macOS
 

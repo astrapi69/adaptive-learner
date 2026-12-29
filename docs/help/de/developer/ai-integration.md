@@ -21,8 +21,8 @@ def ai_complete(
     """Liefert den Assistant-Text oder None, wenn dieses Plugin ``model`` nicht behandelt."""
 ```
 
-`firstresult=True` heißt: pluggy stoppt beim ersten Nicht-None-
-Return. Jedes Anbieter-Plugin prüft den `model`-Präfix und
+`firstresult=True` heißt: pluggy stoppt beim ersten
+Nicht-None-Return. Jedes Anbieter-Plugin prüft den `model`-Präfix und
 liefert den Text, wenn ihm das Modell gehört:
 
 ```python
@@ -53,8 +53,8 @@ def ai_complete_stream(messages, model, api_key, max_tokens):
     """Liefert einen Async-Iterator von Text-Deltas. v1.6.0+."""
 ```
 
-`ai_complete_async` wird von der Session-Route an der Zyklus-
-Grenze Schritt 6→7 genutzt, damit Schritt-Bewertung und
+`ai_complete_async` wird von der Session-Route an der
+Zyklus-Grenze Schritt 6→7 genutzt, damit Schritt-Bewertung und
 Themen-Übergang gleichzeitig über `asyncio.gather` feuern
 (`async_evaluation: true` in `session.yaml`).
 
@@ -135,16 +135,16 @@ Die 42-Zellen-Matrix ist nur in zwei Sprachen (de / en)
 geschrieben, daher würde ein Lernender mit einer der anderen
 UI-Sprachen einen englischen Prompt bekommen und englisch
 beantwortet werden. Dagegen wird eine explizite "antworte in der
-Sprache des Lernenden"-Anweisung an den komponierten System-
-Prompt angehängt. Sie benennt die Sprache des Lernenden
+Sprache des Lernenden"-Anweisung an den komponierten
+System-Prompt angehängt. Sie benennt die Sprache des Lernenden
 (englischer Name + Endonym), damit die KI in ihr antwortet,
 unabhängig davon, in welcher Sprache der Prompt selbst
 geschrieben ist - über alle **11** UI-Sprachen.
 
 Das Backend baut sie in
 `plugins/adaptive-learner-plugin-session/.../prompts.py`
-(`LANGUAGE_NAMES` + `build_language_directive(lang)`); der Dexie-
-Port ist byte-identisch in
+(`LANGUAGE_NAMES` + `build_language_directive(lang)`); der
+Dexie-Port ist byte-identisch in
 `frontend/src/storage/ai/prompts.ts`
 (`buildLanguageDirective(lang)`), damit die zwei Modi nie
 auseinanderlaufen.
@@ -172,12 +172,12 @@ als Vorlage (der HTTP-Aufruf wird gemockt).
 
 ## Browser-Direkt-Aufrufe (Dexie-Modus)
 
-Im Dexie-Modus geht der KI-Aufruf nicht durch das Plugin-
-System. `storage/ai/ai-providers.ts` macht den HTTP-Request
+Im Dexie-Modus geht der KI-Aufruf nicht durch das
+Plugin-System. `storage/ai/ai-providers.ts` macht den HTTP-Request
 direkt. Anthropic erfordert den
 `anthropic-dangerous-direct-browser-access: true`-Header zur
-CORS-Freigabe; OpenAI und Gemini akzeptieren direkte Browser-
-Aufrufe standardmäßig.
+CORS-Freigabe; OpenAI und Gemini akzeptieren direkte
+Browser-Aufrufe standardmäßig.
 
 Die Dual-Prompt-Logik ist in beiden Modi identisch -
 `storage/ai/session-flow.ts` ruft `aiComplete()` zweimal und
@@ -308,8 +308,8 @@ gemäß der sichtbar-aber-deaktiviert-Feature-State-Policy (#335).
 
 ## Weitere KI-Oberflächen (Nur-Lese-Zusammenfassung)
 
-Mehrere Nicht-Session-Features nutzen dieselben KI-Anbieter-
-Plugins über `ai_complete*`:
+Mehrere Nicht-Session-Features nutzen dieselben
+KI-Anbieter-Plugins über `ai_complete*`:
 
 - **Konversationsanalysator** (Phase 12 / v0.9.0+) -
   `frontend/src/chat_import/analysis.ts` zerteilt importierte
@@ -317,8 +317,8 @@ Plugins über `ai_complete*`:
   feuert `ai_complete` pro Chunk, merged die Ergebnisse.
   Extrahiert topic / weaknesses / error_patterns /
   recommended_method / vocabulary (seit v1.20.0). Toleranter
-  JSON-Parser fängt Haiku-Klasse-Fehlverhalten ab (Fenced-
-  Output, Vorspann-Prosa).
+  JSON-Parser fängt Haiku-Klasse-Fehlverhalten ab
+  (Fenced-Output, Vorspann-Prosa).
 - **Anki-Extraktion** (Phase 30 / v1.17.0) - `plugins/.../
   anki/card_extraction.py` extrahiert Flashcard-Kandidaten aus
   einer Session oder Konversation; der Vokabel-Pfad läuft

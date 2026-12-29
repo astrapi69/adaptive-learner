@@ -201,11 +201,12 @@ Wie sich Übungen beim Beantworten verhalten.
 - **Bevorzugte Übungsrichtung** - in welcher Richtung Übungen mit
   Richtung starten.
 - **Zuordnungsübung** - **Korrektur als eigene Ansicht** (Standard AN):
-  nach dem Prüfen zeigt "Meine Antworten" nur deine eigenen Paare mit den
-  Fehlern, die richtigen Antworten stehen unter "Korrektur", die Lösung
-  unter "Auflösen". Aus: die richtige Antwort steht direkt unter jedem
-  Fehler in "Meine Antworten". Dazu der **Auflösungs-Effekt**, mit dem
-  eine gelöste Zuordnungs-Übung aufgelöst wird.
+  nach dem Prüfen zeigt "Meine Antworten" nur die Paare, die du gebildet
+  hast, ohne Bewertung; deine Fehler und die richtigen Antworten stehen
+  unter "Korrektur", die Lösung unter "Auflösen". Aus: die richtige
+  Antwort steht direkt unter jedem Fehler in "Meine Antworten". Dazu der
+  **Auflösungs-Effekt**, mit dem eine gelöste Zuordnungs-Übung aufgelöst
+  wird.
 
 ### Vorlesen und Diktieren
 
@@ -260,10 +261,10 @@ Wiederholungen, die Zusammenfassung und das Nachholen von Fehlern.
   Zusammenfassung am Lektionsende zeigt, und in welcher Reihenfolge.
   Voreingestellt sind nur *Ergebnis und Statistik* und *XP-Belohnung*,
   die kompakte Fassung, die am Telefon auf einen Bildschirm passt; alles
-  Weitere zeigt der Knopf *Ausführliche Auswertung* am Lektionsende, oder
-  du hakst es hier dauerhaft an. *Warum du diese verpasst hast* ist einer
-  dieser Abschnitte; sein Hauptschalter bleibt *Erklärungen nach der
-  Antwort* unter *Wiederholung*.
+  Weitere zeigt der Knopf *Ausführliche Auswertung* am Lektionsende,
+  oder du hakst es hier dauerhaft an. *Warum du diese verpasst hast* ist
+  einer dieser Abschnitte; sein Hauptschalter ist *Erklärungen anzeigen*
+  unter *Wiederholung*.
 - **Fehler wiederholen** - welche Fehler die Nachhol-Runde aufgreift.
 
 ### Motivation und Routine
@@ -279,9 +280,9 @@ Spielmodus, Feedback, tägliche Missionen und Erinnerungen.
 - **Tägliche Missionen** - ob Missionen laufen, wie viele pro Tag, die
   Schwierigkeits-Mischung und das Neumischen der heutigen Missionen.
 - **Erinnerungen** - die Erinnerungszeit und die Tage, an denen sie gilt.
-- **Gamification** - XP- und Abzeichen-Toasts, Wochenend-Modus, das
-  tägliche Lernziel, der Tagesplan und *Fortschritt zurücksetzen*; die letzte
-  Karte, siehe unten.
+- **Gamification** - Wochenend-Modus, das tägliche Lernziel, der
+  Tagesplan und *Fortschritt zurücksetzen*; die letzte Karte, siehe
+  unten.
 
 Die Spielmodus-Karte zeigt den Hauptschalter, die Spielmodus-Sounds und
 eine Statuszeile, wie viele der Extras an sind. **Details zum Spielmodus**
@@ -301,16 +302,13 @@ Inhalte-Tabs** liegen im **Allgemein**-Tab unter *Darstellung*.
 
 ### Gamification
 
-Toggles für XP- / Badge- / Level-Up-Benachrichtigungen
-(Aus stoppt Toasts, das System speichert den Zustand
-trotzdem), **Wochenend-Modus** (Sa/So-Lücken in der
-Serien-Heatmap überspringen), das **tägliche Lernziel** in
-Minuten (5 bis 600, Standard 30; ein Ring zeigt den heutigen
-Fortschritt), der **Tagesplan** auf dem Dashboard (standardmäßig
-aus; er packt Lektionen und Wiederholungen in das Ziel, der Anteil
-neuen Stoffs automatisch oder 25, 50 oder 75 Prozent) und
-**Fortschritt zurücksetzen** (doppelte Bestätigung; löscht
-`user_xp` + `user_badges` + `user_streaks`-Zeilen).
+**Wochenend-Modus** (Sa/So-Lücken in der Serien-Heatmap überspringen),
+das **tägliche Lernziel** in Minuten (5 bis 600, Standard 30; ein Ring
+zeigt den heutigen Fortschritt), der **Tagesplan** auf dem Dashboard
+(standardmäßig aus; er packt Lektionen und Wiederholungen in das Ziel,
+der Anteil neuen Stoffs automatisch oder 25, 50 oder 75 Prozent) und
+**Fortschritt zurücksetzen** (doppelte Bestätigung; löscht `user_xp` +
+`user_badges` + `user_streaks`-Zeilen).
 
 ## KI-Anbieter + Modell-Picker
 
@@ -319,22 +317,21 @@ UserSettings; der nächste KI-Aufruf geht durch das Plugin des
 neuen Anbieters (Server-Modus) oder den HTTP-Client des neuen
 Anbieters (Lokal-Modus).
 
-Der **Modell-Picker** ist ein durchsuchbares
-Dropdown, gruppiert in Empfohlen / Alle, gefüllt aus dem
-Live-`/v1/models`-Endpoint jedes Anbieters (1 h Cache). Jede
-Zeile zeigt den Klarnamen + die Roh-ID + ein Kontext-Fenster-
-Badge. Wenn die Liste nicht verfügbar ist (kein API-Key,
-kein Netz), fällt der Picker auf die statischen Defaults
-zurück und zeigt einen „Offline-Default"-Hinweis. Der Header
-der Sitzung liest `<Anbieter>: <Modellname>`; volle ID +
-Kontext-Fenster sitzen im Tooltip.
+Der **Modell-Picker** ist ein durchsuchbares Dropdown, gruppiert in
+Empfohlen / Alle, gefüllt aus dem Live-`/v1/models`-Endpoint jedes
+Anbieters (1 h Cache). Jede Zeile zeigt den Klarnamen + die Roh-ID + ein
+Kontext-Fenster- Badge. Ohne Schlüssel bittet dich der Picker, erst
+einen zu hinterlegen. Lässt sich die Liste nicht laden, sagt er das und
+bietet eine kurze Liste an, „Vorschläge (offline)“. Der Header der
+Sitzung liest `<Anbieter>: <Modellname>`; volle ID + Kontext-Fenster
+sitzen im Tooltip.
 
 ## API-Schlüssel
 
-Jeder Anbieter hat seine eigene Zeile: ein Schlüssel-
-Eingabefeld, einen Speichern-Knopf, einen Entfernen-Knopf,
-das Aktiv-Anbieter-Badge - plus das neue **Quellen-
-Attributions**-Badge:
+Jeder Anbieter hat seine eigene Zeile: ein
+Schlüssel-Eingabefeld, einen Speichern-Knopf, einen Entfernen-Knopf,
+das Aktiv-Anbieter-Badge - plus das neue
+**Quellen-Attributions**-Badge:
 
 - **Schlüssel aus: secrets.yaml** - der Schlüssel liegt
   Fernet-verschlüsselt in `~/.config/adaptive_learner/secrets.yaml`.
@@ -375,13 +372,14 @@ unter *Sichern und Exportieren*).
 
 ## Konfigurierte Anbieter
 
-Eine **Anbieter-Übersicht** listet die eingerichteten KI-Anbieter,
-jeweils mit einer **maskierten Schlüssel-Vorschau**, sodass du auf
-einen Blick siehst, welche Anbieter bereit sind. Jede Zeile hat
-einen **Test-Knopf**, der den Modell-Listen-Endpunkt des Anbieters
-aufruft und ok / ungültiger Schlüssel / Rate-Limit / Netzwerkfehler
-meldet - ein sicherer Check, der keine Generierungs-Tokens
-verbraucht.
+Die Übersicht **Konfigurierte KI-Anbieter** listet alle KI-Anbieter. Ein
+Anbieter mit Schlüssel zeigt eine **maskierte Schlüssel-Vorschau**,
+einer ohne steht auf **Leer** und hat den Knopf **Schlüssel
+hinzufügen**. So siehst du auf einen Blick, welche Anbieter bereit sind.
+Ein Anbieter mit Schlüssel hat einen **Test-Knopf**, der den
+Modell-Listen-Endpunkt des Anbieters aufruft und ok / ungültiger
+Schlüssel / Rate-Limit / Netzwerkfehler meldet - ein sicherer Check, der
+keine Generierungs-Tokens verbraucht.
 
 ## Plugins
 
@@ -430,19 +428,17 @@ Ein Gerät koppeln kannst du bisher nicht, und ohne Kopplung tauscht die
 Synchronisation keine Daten aus. Was der Bereich zeigt, hängt vom
 Speichermodus ab:
 
-- Im Speichermodus **Lokal (Browser)** bleibt der Bereich sichtbar,
-  zeigt aber keine Bedienelemente, sondern den Hinweis „Nur mit der
-  Desktop-App verfügbar.“ Diesen Speichermodus nutzt die öffentliche
-  Web-Version immer, auch als installierte Web-App; in der Desktop-App
-  erscheint derselbe Hinweis, solange sie auf **Lokal (Browser)**
-  gestellt ist. Die Desktop-App synchronisiert allerdings bisher
-  ebenfalls nicht (siehe den nächsten Punkt).
+- Bei **Lokal (Browser)** zeigt der Bereich keine Bedienelemente,
+  sondern nur den Hinweis „Sync ist noch nicht verfügbar“. Diese
+  Einstellung nutzt die öffentliche Web-Version immer, auch als
+  installierte Web-App; in der Desktop-App erscheint derselbe Hinweis,
+  solange sie auf **Lokal (Browser)** gestellt ist. Die Desktop-App
+  synchronisiert allerdings bisher ebenfalls nicht (siehe den nächsten
+  Punkt).
 - Im Speichermodus **Server** der Desktop-App zeigt der Bereich Felder
-  für Host und Port und die Schaltfläche „Kopplungscode erzeugen“. Ein
-  Klick darauf zeigt einen Kopplungslink, einen QR-Code und eine
-  Schaltfläche zum Kopieren des Links. Einlösen kann diesen Link aber
-  noch kein Gerät, auch nicht über den QR-Code; ein zweites Gerät lässt
-  sich damit also bisher nicht koppeln.
+  für Host und Port und die Schaltfläche „Kopplungscode erzeugen“. Alle
+  sind deaktiviert, mit dem Hinweis „Die Kopplung ist in Vorbereitung:
+  Noch kann kein Gerät einen Kopplungscode einlösen“.
 
 Solange die Synchronisation nicht verfügbar ist, bringst du deine Daten
 mit einem Backup auf ein anderes Gerät, allerdings nicht alle. Unter
@@ -468,20 +464,23 @@ wiederherstellen** (Wiederherstellen aus Datei) und **Vergleich**
 (Side-by-Side-Diff gegen aktuellen Zustand). API-Schlüssel werden aus
 jedem Export entfernt.
 
-Restore ist ein MERGE, kein Overwrite: neue Zeilen fügen
-ein, mutable Zeilen aktualisieren bei neuerem `updated_at`,
-History-Zeilen (Sitzungen / Commits / Ratings) deduplizieren
-über UUID. Die Vergleichs-Vorschau zeigt pro Tabelle
-hinzugefügt / entfernt / geändert, bevor du auf
-Wiederherstellen klickst; das Knopf-Label liest dann
-„Wiederherstellen (N hinzugefügt, M aktualisiert)".
+Beim Wiederherstellen wählst du, was mit deinem jetzigen Stand
+geschieht. **Zusammenführen** (vorausgewählt) löscht nichts: Neue Zeilen
+kommen dazu, änderbare Zeilen werden bei neuerem `updated_at`
+aktualisiert, History-Zeilen (Sitzungen / Commits / Ratings) werden über
+die UUID dedupliziert. **Auf die Sicherung zurücksetzen** bringt dich
+auf den Stand der Sicherung; siehe [Backup und
+Wiederherstellung](../features/backup.md). Die Vergleichs-Vorschau zeigt
+pro Tabelle hinzugefügt / entfernt / geändert, bevor du auf
+Wiederherstellen klickst; das Knopf-Label liest dann „Wiederherstellen
+(N hinzugefügt, M aktualisiert)".
 
 Im Lokal-Modus zeigt die Karte zusätzlich den
 **Auto-Backup**-Block: ein rollender Ring aus 3 Snapshots in
 einer separaten IndexedDB-DB, läuft alle 10 Sitzungen ODER
 alle 7 Tage (je nachdem, was zuerst eintritt). Jeder Snapshot
-hat eigene Wiederherstellen- + Löschen- + Vergleich-als-A/B-
-Knöpfe.
+hat eigene Wiederherstellen- + Löschen- +
+Vergleich-als-A/B-Knöpfe.
 
 Weitere Karten in diesem Bereich:
 
@@ -529,12 +528,13 @@ passphrasen-geschützten Datei:
 
 Dieser Export lebt im **Daten-Tab**, neben dem normalen Backup; der
 **KI-Tab** trägt nur einen Verweis-Knopf, der hierher führt. Im
-**Lokal-Modus (Browser)** liegen die Schlüssel in IndexedDB, der
-Export ist also voll verfügbar (und der Hauptanwendungsfall). Im
-**Server-Modus** liegen die Schlüssel serverseitig und der Client
-sieht den Klartext nie, daher ist der Eintrag **deaktiviert mit
-einem Hinweis**. Der Export ist außerdem deaktiviert, solange kein
-exportierbarer Schlüssel konfiguriert ist.
+**Lokal-Modus (Browser)** liegen die Schlüssel in IndexedDB, der Export
+ist also voll verfügbar (und der Hauptanwendungsfall). Im
+**Server-Modus** liegen die Schlüssel serverseitig und der Client sieht
+den Klartext nie, daher ist der Eintrag **deaktiviert mit einem
+Hinweis**. Eine Schlüsseldatei zu importieren geht dort trotzdem. Der
+Export ist außerdem deaktiviert, solange kein exportierbarer Schlüssel
+konfiguriert ist.
 
 ### Aufräumen
 
@@ -627,13 +627,14 @@ sehen, was auf deinem Gerät passiert ist:
 
 ## Über
 
-Fünf Read-Only-Blöcke: **Version** (kanonische Version aus
-`pyproject.toml`, Build-Hash, Build-Datum), **System**
-(Speichermodus, Daten-Verzeichnis, DB-Pfad im Server-Modus,
-Python + Plattform-Info), **Credits** (Autor, Abhängigkeits-
-Danksagungen), **Entwicklung unterstützen** (Liberapay /
-GitHub Sponsors / Ko-fi-Links), **Lizenz & Ressourcen**
-(MIT-Link, Repo, Doku, Issue-Tracker).
+Read-Only-Blöcke, darunter: **Version** (kanonische Version aus
+`pyproject.toml`, Build-Hash, Build-Datum), **System** (Speichermodus,
+Daten-Verzeichnis, DB-Pfad bei laufendem Backend, Python +
+Plattform-Info), **Credits** (Autor, Abhängigkeits- Danksagungen),
+**Entwicklung unterstützen** (Liberapay / GitHub Sponsors /
+Ko-fi-Links), **Lizenz & Ressourcen** (MIT-Link, Repo, Doku,
+Issue-Tracker). Auch **Inhalte beitragen** und **Die App teilen** stehen
+hier.
 
 Im Lokal-Modus blendet das Panel die Zeilen aus, die nur bei
 laufendem Backend Sinn ergeben (Python-Version,
@@ -661,17 +662,14 @@ raten.
 
 ### App teilen
 
-Der Über-Tab hat einen **App teilen**-Eintrag, der einen scannbaren
-**QR-Code** der öffentlichen App-URL zeigt, mit Kopieren- /
-PNG-Laden- / Nativ-Teilen-Aktionen - praktisch, um die App aufs
-Handy zu bringen.
+Der Über-Tab hat den Eintrag **Die App teilen** mit zwei Blöcken:
+**Hauptversion (stabil)** und **Latest-Version (Test)**. Jeder hat die
+Knöpfe **QR-Code anzeigen** und **Link öffnen**. Der QR-Code ist
+praktisch, um die App aufs Handy zu bringen; daneben kannst du die URL
+kopieren, den Code als Bild herunterladen oder teilen.
 
-Bist du auf dem **Latest**-Strang, bietet das Teilen die
-Preview-URL **nur als Link an - keinen QR-Code** - zusammen mit
-einer Instabilitäts-Warnung, damit ein gescannter Code niemand
-unbemerkt auf die instabile Testversion schicken kann. Auf
-**Haupt** funktioniert das Teilen wie bisher mit QR-Code für die
-Production-URL.
+Die Testversion ist nicht stabil und kann Fehler enthalten. Ihr Block
+sagt das: Teile sie nur mit Testern.
 
 ### Auf Updates prüfen
 

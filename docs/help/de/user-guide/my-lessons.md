@@ -13,8 +13,9 @@ eine KI-Prüfung, die ihren Inhalt an deinen KI-Anbieter schickt.
 
 Du findest **Meine Lektionen** auf der Seite **Import** (`/import`),
 unter den Knöpfen zum Importieren und Erstellen von Lektionen. Manche
-deiner Lektionen erscheinen außerdem im **Set-Browser** (`/content`),
-innerhalb der passenden heruntergeladenen Inhalte.
+deiner Lektionen erscheinen außerdem unter **Inhalte > Meine Inhalte**
+(`/content`) in der Kachelansicht, innerhalb der passenden
+heruntergeladenen Inhalte.
 
 ---
 
@@ -54,16 +55,16 @@ Jede eigene Lektion bietet:
 - **Spielen** - im Lektions-Viewer öffnen.
 - **Bearbeiten** - öffnet den **Lektions-Creator vorbefüllt** mit den
   Metadaten, Karten und Übungen der Lektion. Enthält ein eigenes Set
-  **mehrere Lektionen**, fragt zuerst ein **Lektions-Picker**, welche
-  du bearbeiten willst. Buchtext-Lektionen öffnen direkt den
-  Übungs-Editor; hinterlegte Buchangaben bleiben erhalten. Beim
-  Speichern wählst du: **Änderungen speichern** (überschreibt dieselbe
-  Lektion - dein Lernfortschritt bleibt für unveränderte Karten
-  erhalten, geänderte starten neu) oder **Als Kopie speichern** (legt
-  eine neue Lektion an, das Original bleibt unangetastet).
-  Analyse-basierte Lektionen öffnen weiterhin die zugrunde liegende
-  Chat-Analyse. Fremde (heruntergeladene) Lektionen bleiben
-  schreibgeschützt.
+  **mehrere Lektionen**, hat jede Lektion in der Liste ihr eigenes
+  **Bearbeiten**; im Editor wechselst du über **Lektion in diesem Set**
+  zu einer anderen. Buchtext-Lektionen öffnen direkt den Übungs-Editor;
+  hinterlegte Buchangaben bleiben erhalten. Beim Speichern wählst du:
+  **Änderungen speichern** (überschreibt dieselbe Lektion - dein
+  Lernfortschritt bleibt für unveränderte Karten erhalten, geänderte
+  starten neu) oder **Als Kopie speichern** (legt eine neue Lektion an,
+  das Original bleibt unangetastet). Analyse-basierte Lektionen öffnen
+  weiterhin die zugrunde liegende Chat-Analyse. Fremde
+  (heruntergeladene) Lektionen bleiben schreibgeschützt.
 - **Löschen** - entfernen (mit Bestätigung).
 
 ---

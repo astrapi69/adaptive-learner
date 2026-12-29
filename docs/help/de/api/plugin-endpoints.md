@@ -11,8 +11,8 @@ GET /api/plugins/assessment/questions?lang=de
 ```
 
 Liefert das 12-Fragen-Pack mit `text` aufgelöst in der
-angefragten Sprache. Jede Antwort trägt die per-Methode-
-Gewichte.
+angefragten Sprache. Jede Antwort trägt die
+per-Methode-Gewichte.
 
 ```json
 [
@@ -165,8 +165,8 @@ Persistiert eine SessionRating-Zeile. Liefert die Zeile zurück.
 POST /api/plugins/session/{session_id}/end
 ```
 
-Beendet die Session. Feuert `on_session_complete` (Tracking-
-Plugin schreibt einen ProgressCommit). Liefert:
+Beendet die Session. Feuert `on_session_complete`
+(Tracking-Plugin schreibt einen ProgressCommit). Liefert:
 
 ```json
 {"session": {"...": "die Session mit status='completed' und ended_at gesetzt"}}
@@ -198,8 +198,8 @@ Body:
 {"to_method": "dialogic", "reason": "Hat sich richtig angefühlt."}
 ```
 
-Aktualisiert `session.method`, schreibt eine MethodSwitch-
-Audit-Zeile, liefert die aktualisierte Session.
+Aktualisiert `session.method`, schreibt eine
+MethodSwitch-Audit-Zeile, liefert die aktualisierte Session.
 
 ## Tracking-Plugin
 

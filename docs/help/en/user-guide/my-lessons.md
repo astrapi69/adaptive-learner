@@ -10,10 +10,10 @@ community contribution (pull request) or "Share as repository", which
 upload the lesson to GitHub, or an AI check, which sends its content
 to your AI provider.
 
-You'll find **My Lessons** on the **Import** page (`/import`), below
-the buttons for importing and creating lessons. Some of your lessons
-also show up in the **Set Browser** (`/content`), inside the matching
-downloaded content.
+You'll find **My Lessons** on the **Import** page (`/import`), below the
+buttons for importing and creating lessons. Some of your lessons also
+show up under **Content > My content** (`/content`) in Grid view, inside
+the matching downloaded content.
 
 ---
 
@@ -48,16 +48,17 @@ exactly like a downloaded lesson.
 Each My Lesson has:
 
 - **Play** - open it in the lesson viewer.
-- **Edit** - opens the **Lesson Creator pre-filled** with the
-  lesson's metadata, cards, and exercises. If one of your sets holds
-  **several lessons**, a **lesson picker** first asks which one to
-  edit. Book-text lessons open the exercise editor directly;
-  attached book metadata is preserved. When saving you choose:
-  **Save changes** (overwrites the same lesson - your learning
-  progress survives for unchanged cards, changed ones start fresh)
-  or **Save as a copy** (creates a new lesson, the original stays
-  untouched). Analysis-based lessons still open the underlying chat
-  analysis. Foreign (downloaded) lessons remain read-only.
+- **Edit** - opens the **Lesson Creator pre-filled** with the lesson's
+  metadata, cards, and exercises. If one of your sets holds **several
+  lessons**, each lesson in its list has its own **Edit**; in the
+  editor, **Lesson in this set** switches to another one. Book-text
+  lessons open the exercise editor directly; attached book metadata is
+  preserved. When saving you choose: **Save changes** (overwrites the
+  same lesson - your learning progress survives for unchanged cards,
+  changed ones start fresh) or **Save as a copy** (creates a new lesson,
+  the original stays untouched). Analysis-based lessons still open the
+  underlying chat analysis. Foreign (downloaded) lessons remain
+  read-only.
 - **Delete** - remove it (with confirmation).
 
 ---

@@ -154,8 +154,8 @@ bezahlt:
 
 - Fünf aufeinanderfolgende "behobene" Backup-Releases (#49, #57,
   #64, #115, #117) erschienen jeweils mit grünen Unit-Tests, und
-  keines davon lieferte einen funktionierenden Export/Import-
-  Roundtrip in der echten App. Grün, und falsch: die Tests stellten
+  keines davon lieferte einen funktionierenden
+  Export/Import-Roundtrip in der echten App. Grün, und falsch: die Tests stellten
   eine Frage, die die echten Daten nie stellten. Diese Geschichte
   ist der Grund für das manuelle Backup-Roundtrip-Gate
   (BACKUP-AKZEPTANZTEST in `.claude/rules/quality-checks.md`).
@@ -242,8 +242,8 @@ cd backend && poetry run pytest --pdb  # bei erstem Fehler in Debugger
 
 Tests leben in `backend/tests/`. Fixtures in `conftest.py`
 liefern pro Test eine frische In-Memory-SQLite-DB, den
-`TestClient` und einen gemockten Plugin-Manager. Test-
-Isolation ist hart - `ADAPTIVE_LEARNER_TEST=1` wird vor jedem
+`TestClient` und einen gemockten Plugin-Manager.
+Test-Isolation ist hart - `ADAPTIVE_LEARNER_TEST=1` wird vor jedem
 `app.*`-Import gesetzt.
 
 ## Plugin-Tests

@@ -84,8 +84,8 @@ identischer Shape über beide Speichermodi:
   Methodenwechseln sowie die letzten Sitzungen, als Markdown oder PDF.
 - **Sitzungsdetail** - Transkript einer einzelnen Sitzung
   + Bewertung + Schritt-Evaluationen.
-- **Curriculum-Übersicht** - der Themenbaum + Lektions-
-  Zusammenfassungen eines einzelnen Curriculums.
+- **Curriculum-Übersicht** - der Themenbaum +
+  Lektions-Zusammenfassungen eines einzelnen Curriculums.
 
 Die Berichte erscheinen in deiner UI-Sprache, in jeder Sprache, die
 die App anbietet.

@@ -34,9 +34,11 @@ Der **Lektions-Creator** unter `/create-lesson` ist ein
   den Audio-Clip lädst du als Datei hoch (in der Lektion
   eingebettet) oder gibst einen Asset-Pfad an. Die Lektion wird
   dabei automatisch als erweiterungsabhängig markiert.
-- Der **Erweiterungs-Assistent** erstellt KI-gestützt alle fünf
+- Der **Erweiterungs-Assistent** erstellt alle zehn
   Extension-Übungstypen (Kategorisierung, Fehlerkorrektur,
-  Leseverständnis, benoteter Quiz, Diktat).
+  Leseverständnis, benotetes Quiz, Diktat, Bildbeschreibung, Sprechen &
+  aufnehmen, Sortieren, Parsons, Hotspot). Beim Leseverständnis kann die
+  KI einen Text vorschlagen: **Lesetext per KI vorschlagen**.
 - **Vorlagen** (Leer / Vokabeln / Grammatik / Konversation) und
   **Entwurfs-Autospeicherung**.
 - **Vorschau** im echten Lektions-Viewer vor dem Speichern.
@@ -157,8 +159,8 @@ abgewählt**, bleiben aber sichtbar und wählbar:
   zusammen als Mehrfach-Lektions-Set.
 
 Beim **Bearbeiten** eines Mehrfach-Lektions-Sets fragt ein
-**Lektions-Picker**, welche Lektion du öffnen willst; Buchtext-
-Lektionen öffnen direkt den Übungs-Editor.
+**Lektions-Picker**, welche Lektion du öffnen willst;
+Buchtext-Lektionen öffnen direkt den Übungs-Editor.
 
 Anders als der Karten-Weg braucht dieser Modus einen
 **konfigurierten KI-Schlüssel**. Füge nur Texte ein, an denen du die

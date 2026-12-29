@@ -1,7 +1,7 @@
 # API-Übersicht
 
-Das Backend von AdaptiveLearner exponiert eine FastAPI-REST-
-API. Im Server-Modus spricht das Frontend mit ihr; im Lokal-
+Das Backend von AdaptiveLearner exponiert eine
+FastAPI-REST-API. Im Server-Modus spricht das Frontend mit ihr; im Lokal-
 (Dexie-)Modus ist die API nicht erreichbar - die gleichen
 Operationen laufen im Browser.
 
@@ -16,8 +16,8 @@ aus dem eingecheckten OpenAPI-Snapshot.
 - **GH Pages**: nicht anwendbar (Dexie-Modus)
 
 Das Frontend löst die Basis-URL aus `VITE_API_BASE` zur
-Build-Zeit auf; Standard ist `/api`, sodass der Vite-Dev-
-Server-Proxy transparent weiterleitet.
+Build-Zeit auf; Standard ist `/api`, sodass der
+Vite-Dev-Server-Proxy transparent weiterleitet.
 
 ## Authentifizierung
 
@@ -108,8 +108,8 @@ Pydantic-Validierungsfehler kommen als strukturierte Liste:
 ```
 
 Im Debug-Modus (`ADAPTIVE_LEARNER_DEBUG=true`) enthält die
-Response zusätzlich ein `traceback`-Feld. Produktions-
-Deployments sollten Debug ausgeschaltet lassen.
+Response zusätzlich ein `traceback`-Feld.
+Produktions-Deployments sollten Debug ausgeschaltet lassen.
 
 Die `ApiError`-Klasse des Frontends konsumiert beide Formen -
 siehe `frontend/src/api/client.ts` für den exakten Parser.

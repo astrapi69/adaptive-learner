@@ -189,11 +189,11 @@ How exercises behave while you answer.
 - **Preferred exercise direction** - which direction directional
   exercises open with.
 - **Matching exercise** - **Corrections as a separate view** (default
-  ON): after checking, "My answers" shows only your own pairs with your
-  mistakes, the correct answers are under "Corrections", the solution
-  under "Solve". Off: the correct answer sits directly under each mistake
-  in "My answers". Plus the **Solve animation**, the effect a solved
-  matching exercise plays.
+  ON): after checking, "My answers" shows only the pairs you made,
+  without marking them; your mistakes and the correct answers are under
+  "Corrections", the solution under "Solve". Off: the correct answer
+  sits directly under each mistake in "My answers". Plus the **Solve
+  animation**, the effect a solved matching exercise plays.
 
 ### Reading aloud and dictation
 
@@ -241,12 +241,12 @@ Review sessions, the lesson summary and retrying mistakes.
   in a row against the days until the next review), when an item
   counts as mastered, and a link to the learning method.
 - **Lesson summary** - which sections the end-of-lesson summary shows,
-  and in which order. Only *Result and statistics* and *XP reward* are on
-  by default, the compact view that fits one phone screen; everything
+  and in which order. Only *Result and statistics* and *XP reward* are
+  on by default, the compact view that fits one phone screen; everything
   else is shown by the *Detailed evaluation* button at the end of a
   lesson, or you tick it here for good. *Why you missed these* is one of
-  these sections; its master switch stays *Explanations after the answer*
-  under *Review*.
+  these sections; its master switch is *Show explanations* under
+  *Review*.
 - **Retry errors** - which mistakes the retry round picks up.
 
 ### Motivation and routine
@@ -262,8 +262,8 @@ Game mode, feedback, daily missions and reminders.
 - **Daily Missions** - whether missions run, how many per day, the
   difficulty mix, and a reshuffle of today's missions.
 - **Reminders** - the reminder time and the days it applies to.
-- **Gamification** - XP / badge toasts, weekend mode, the daily learning
-  goal, the daily plan and *Reset progress*; the last card, see below.
+- **Gamification** - weekend mode, the daily learning goal, the daily
+  plan and *Reset progress*; the last card, see below.
 
 The game mode card shows the master switch, the game mode sounds and a
 status line counting how many of the extras are on. **Game mode details**
@@ -282,15 +282,12 @@ tabs** are on the **General** tab under *Appearance*.
 
 ### Gamification
 
-Toggles for XP / badge / level-up notifications (off
-silences toasts but the system still records state),
-**weekend mode** (skip Sat/Sun gaps in the streak heatmap),
-the **daily learning goal** in minutes (5 to 600, default 30;
-a ring shows today's progress), the **daily plan** on the
-dashboard (off by default; it packs lessons and reviews into
-the goal, with the share of new material automatic or 25, 50
-or 75 percent), and **Reset progress** (double-confirm; wipes
-`user_xp` + `user_badges` + `user_streaks` rows).
+**Weekend mode** (skip Sat/Sun gaps in the streak heatmap), the **daily
+learning goal** in minutes (5 to 600, default 30; a ring shows today's
+progress), the **daily plan** on the dashboard (off by default; it packs
+lessons and reviews into the goal, with the share of new material
+automatic or 25, 50 or 75 percent), and **Reset progress**
+(double-confirm; wipes `user_xp` + `user_badges` + `user_streaks` rows).
 
 ## AI provider + model picker
 
@@ -299,15 +296,13 @@ UserSettings; the next AI call goes through the new
 provider's plugin (Server mode) or the new provider's HTTP
 client (Local mode).
 
-The **Model picker** is a searchable
-dropdown grouped Recommended / All, populated from each
-provider's live `/v1/models` endpoint (1h cache). Each row
-shows the human name + raw id + context-window badge. When
-the discovered list is unavailable (no API key, no network),
-the picker falls back to the static defaults and surfaces a
-"using offline default" hint. The Session header reads
-`<Provider>: <Model name>`; the full id + context window
-sit in the tooltip.
+The **Model picker** is a searchable dropdown grouped Recommended / All,
+populated from each provider's live `/v1/models` endpoint (1h cache).
+Each row shows the human name + raw id + context-window badge. Without a
+key, the picker asks you to save one first. If the list cannot be
+loaded, the picker says so and offers a short list, "Suggested
+(offline)". The Session header reads `<Provider>: <Model name>`; the
+full id + context window sit in the tooltip.
 
 ## API keys
 
@@ -348,12 +343,13 @@ on the **Data tab** (see [Encrypted key export](#encrypted-key-export-alk)).
 
 ## Configured providers
 
-A **configured-providers overview** lists the AI providers you
-have set up, each with a **masked key preview** so you can see at
-a glance which providers are ready. Every row has a **Test button**
-that calls the provider's models-list endpoint and reports back
-ok / invalid key / rate-limited / network error - a safe check
-that does not spend generation tokens.
+The overview **Configured AI providers** lists every AI provider. A
+provider with a key shows a **masked key preview**, one without reads
+**Empty** and has an **Add key** button, so you can see at a glance
+which providers are ready. A provider with a key has a **Test button**
+that calls the provider's models-list endpoint and reports back ok /
+invalid key / rate-limited / network error - a safe check that does not
+spend generation tokens.
 
 ## Plugins
 
@@ -396,17 +392,16 @@ The app cannot sync your data between devices yet: so far you cannot
 pair a device, and without pairing, sync exchanges no data. What the
 area shows depends on the storage mode:
 
-- In the **Local (Browser)** storage mode the area stays visible, but
-  shows no controls, instead the notice "Only available with the
-  desktop app." The public web version always uses this storage mode,
-  also as an installed web app; in the desktop app the same notice
-  appears as long as it is set to **Local (Browser)**. However, the
-  desktop app does not sync yet either (see the next point).
-- In the desktop app's **Server** storage mode the area shows fields
-  for host and port and the button "Generate pairing code". Clicking
-  it shows a pairing link, a QR code and a button for copying the
-  link. But no device can redeem this link yet, not even through the
-  QR code; so a second device cannot be paired with it so far.
+- With **Local (Browser)** the area shows no controls, only the notice
+  "Sync is not available yet". The public web version always uses this
+  storage mode, also as an installed web app; in the desktop app the
+  same notice appears as long as it is set to **Local (Browser)**.
+  However, the desktop app does not sync yet either (see the next
+  point).
+- In the desktop app's **Server** storage mode the area shows fields for
+  host and port and the button "Generate pairing code". All of them are
+  disabled, with the notice "Pairing is in preparation: no device can
+  redeem a pairing code yet".
 
 As long as sync is not available, you move your data to another
 device with a backup, though not all of it. Among other things, a
@@ -430,12 +425,14 @@ examples of what a backup does not contain are on the
 and **Compare** (side-by-side diff against current state).
 API keys are stripped from every export.
 
-Restore is a MERGE, not an overwrite: new rows insert,
-mutable rows update on newer `updated_at`, history rows
-(sessions / commits / ratings) dedupe on UUID. The compare
-preview shows per-table added / removed / changed before you
-click Restore; the Restore button label reads "Restore
-(N added, M updated)" once the diff settles.
+When you restore, you choose what happens to your current state.
+**Merge** (preselected) deletes nothing: new rows insert, mutable rows
+update on newer `updated_at`, history rows (sessions / commits /
+ratings) dedupe on UUID. **Reset to the backup** makes your state the
+one of the backup; see [Backup and restore](../features/backup.md). The
+compare preview shows per-table added / removed / changed before you
+click Restore; the Restore button label reads "Restore (N added, M
+updated)" once the diff settles.
 
 In Local mode the card also shows the **Auto-backup**
 block: rolling ring of 3 snapshots in a separate IndexedDB
@@ -486,13 +483,14 @@ separate, passphrase-protected file:
   passphrase fields do **not** trigger the browser's password
   manager.
 
-This export lives on the **Data tab**, next to the normal backup;
-the **AI tab** only carries a reference button that brings you
-here. In **Local (browser) mode** the keys live in IndexedDB, so
-the export is fully available (and is the main use case). In
-**Server mode** the keys are held server-side and the client never
-sees the plaintext, so the entry is **disabled with a hint**. The
-export is also disabled when no exportable key is configured yet.
+This export lives on the **Data tab**, next to the normal backup; the
+**AI tab** only carries a reference button that brings you here. In
+**Local (browser) mode** the keys live in IndexedDB, so the export is
+fully available (and is the main use case). In **Server mode** the keys
+are held server-side and the client never sees the plaintext, so the
+entry is **disabled with a hint**. Importing a key file still works
+there. The export is also disabled when no exportable key is configured
+yet.
 
 ### Housekeeping
 
@@ -581,13 +579,13 @@ what happened on your device:
 
 ## About
 
-Five read-only blocks: **Version** (canonical version from
-`pyproject.toml`, build hash, build date), **System**
-(storage mode, data dir, DB path in Server mode, Python +
-platform info), **Credits** (author, dependency
-acknowledgements), **Support development** (Liberapay /
-GitHub Sponsors / Ko-fi links), **License & resources** (MIT
-link, repository, docs, issue tracker).
+Read-only blocks, among them: **Version** (canonical version from
+`pyproject.toml`, build hash, build date), **System** (storage mode,
+data dir, DB path with a running backend, Python + platform info),
+**Credits** (author, dependency acknowledgements), **Support
+development** (Liberapay / GitHub Sponsors / Ko-fi links), **License &
+resources** (MIT link, repository, docs, issue tracker). **Contribute
+content** and **Share the app** are here too.
 
 In Local mode the panel hides the rows that only make sense
 for a running backend (Python version, FastAPI /
@@ -613,15 +611,14 @@ info reads as "unknown" rather than guessing.
 
 ### Share the app
 
-The About tab has a **Share the app** entry that shows a scannable
-**QR code** of the public app URL, with copy / download-PNG /
-native-share actions - handy for getting the app onto a phone.
+The About tab has a **Share the app** entry with two blocks: **Main
+version (stable)** and **Latest version (test)**. Each has the buttons
+**Show QR code** and **Open link**. The QR code is handy for getting the
+app onto a phone; next to it you can copy the URL, download the code as
+an image or share it.
 
-When you are on the **Latest** strand, sharing offers the preview
-URL as a **link only - no QR code** - together with an
-instability warning, so a scanned code can never silently send
-someone to the unstable test version. On **Main**, sharing works
-as before with the QR code for the production URL.
+The test version is not stable and may contain errors. Its block says
+so: share it only with testers.
 
 ### Check for updates
 

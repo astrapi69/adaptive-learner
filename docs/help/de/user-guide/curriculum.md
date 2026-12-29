@@ -57,8 +57,8 @@ typescript / yaml), Links, Textausrichtung, Highlight,
 Undo / Redo, Zeichenzähler. Die Toolbar ist mobilfreundlich
 mit horizontalem Scroll + 40-px-Touch-Zielen.
 
-Curriculum-Beschreibungen, Sitzungsnotizen und Lektions-
-Inhalte nutzen denselben Editor. Markdown- / PDF-Exporte
+Curriculum-Beschreibungen, Sitzungsnotizen und
+Lektions-Inhalte nutzen denselben Editor. Markdown- / PDF-Exporte
 gehen durch `renderStoredContent`, das den TipTap-Doc-Baum
 durchläuft und GFM-Markdown erzeugt; ältere Plain-Text-Inhalte
 werden unverändert durchgereicht.

@@ -15,9 +15,9 @@ und kuratierte empfehlen (EXP-023).
 Das offizielle Repo
 [`astrapi69/adaptive-learner-content`](https://github.com/astrapi69/adaptive-learner-content)
 ist immer geladen und lässt sich nicht entfernen. Es liefert den
-gepflegten Standard-Katalog (Sprachkurse, Python-Grundlagen,
-Psychologie und mehr). Jeder Satz daraus trägt im Content Browser
-das Quell-Badge **Offiziell**.
+gepflegten Standard-Katalog (Sprachkurse, Python-Grundlagen, Psychologie
+und mehr). In der Kachelansicht von **Meine Inhalte** tragen Sätze
+daraus das Quell-Badge **GitHub**.
 
 Zusätzlich ist eine Auswahl an Lektionen direkt in die App
 **eingebaut** (Bundled), damit die öffentliche GitHub-Pages-Seite
@@ -35,12 +35,13 @@ eine GitHub-Repo-URL hinzu. Die App prüft das Repo automatisch
 und legt ihn lokal im selben Cache ab wie offizielle Inhalte
 (Dateisystem im Server-Modus, IndexedDB im reinen Browser-Modus).
 
-- **Manuelle und automatische Synchronisierung.** Du kannst
-  jederzeit „Jetzt synchronisieren" drücken; zusätzlich
-  aktualisiert sich jedes Repo automatisch alle 24 Stunden.
-- **Quell-Badge.** Sätze aus deinem Repo tragen im Content
-  Browser ein eigenes Quell-Badge, sodass du jederzeit siehst,
-  woher eine Lektion stammt.
+- **Manuelle und automatische Synchronisierung.** Du kannst jederzeit
+  „Jetzt synchronisieren" drücken; zusätzlich aktualisiert sich jedes
+  Repo von selbst, wenn du die App mit Verbindung öffnest und die letzte
+  Synchronisierung mehr als 24 Stunden her ist.
+- **Trust-Badge.** In der Kachelansicht von **Meine Inhalte** tragen
+  Sätze aus deinem Repo ein Badge, das zeigt, wie weit es geprüft ist
+  (siehe *Trust-Stufen* unten).
 
 ---
 
@@ -51,9 +52,12 @@ Du kannst beliebig viele Repos verbinden. In der Liste unter
 
 - **Hinzufügen** über die Repo-URL,
 - **Entfernen** (das offizielle Repo bleibt geschützt),
-- **Neu anordnen** - die Reihenfolge bestimmt die **Priorität**.
-  Tragen zwei Repos denselben Satz, gewinnt das weiter oben
-  stehende.
+- **Neu anordnen** mit **Nach oben** und **Nach unten** - die
+  Reihenfolge bestimmt die **Priorität**. Tragen zwei deiner Repos
+  denselben Satz, gewinnt in der Browser-Version das weiter unten
+  stehende, und dein eigenes Repo gewinnt immer gegen das offizielle. In
+  der Desktop-App mit eigenem Backend gewinnt die höhere Set-Version;
+  die Reihenfolge zählt nur bei Gleichstand.
 
 Ältere Installationen mit nur einem verbundenen Repo werden
 automatisch in die neue Listendarstellung übernommen.
@@ -102,10 +106,10 @@ gemeinsamen Backend-Dienst und ist derzeit zurückgestellt.
 ## Empfohlene Repositories
 
 Das offizielle Repo pflegt eine kuratierte Liste
-(`recommended-repos.json`). Unter **Einstellungen → Daten** gibt
-es daraus einen Entdecken-Bereich, in dem du empfohlene
-Repositories mit **einem Klick** hinzufügst. Sie erscheinen mit
-dem Badge **Offiziell empfohlen** (Trust 3).
+(`recommended-repos.json`). Unter **Einstellungen → Daten** gibt es
+daraus einen Entdecken-Bereich, in dem du empfohlene Repositories mit
+**einem Klick** hinzufügst. Sie erscheinen mit dem Badge **Offiziell**
+(Trust 3).
 
 
 ---

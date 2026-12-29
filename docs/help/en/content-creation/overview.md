@@ -32,9 +32,11 @@ needs **no AI key**:
   exercise-type picker; upload the audio clip as a file (embedded
   in the lesson) or type an asset path. The lesson is
   automatically marked as extension-dependent.
-- The **extension-authoring wizard** builds all five extension
-  exercise types with AI assistance (categorization, error
-  correction, reading comprehension, graded quiz, dictation).
+- The **extension-authoring wizard** builds all ten extension exercise
+  types (categorization, error correction, reading comprehension, graded
+  quiz, dictation, image description, speak & record, ordering, Parsons,
+  hotspot). For reading comprehension the AI can suggest a text:
+  **Suggest a passage with AI**.
 - **Templates** (Blank / Vocabulary / Grammar / Conversation) and
   **draft auto-save**.
 - **Preview** in the real lesson viewer before saving.

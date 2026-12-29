@@ -104,8 +104,8 @@ def ai_complete(
 ```
 
 Jedes Anbieter-Plugin prüft den `model`-Präfix
-(`claude-*`, `gpt-*`, `gemini-*`) und liefert den Assistant-
-Text, wenn ihm das Modell gehört. Nicht-passende Plugins
+(`claude-*`, `gpt-*`, `gemini-*`) und liefert den
+Assistant-Text, wenn ihm das Modell gehört. Nicht-passende Plugins
 liefern None, sodass firstresult zum nächsten durchfällt.
 
 `messages`-Form (OpenAI-Stil):
@@ -288,6 +288,6 @@ Return-Form:
 | get_tool_recommendations | Liste (effektiv firstresult) | Aktuell eine Quelle |
 
 Die `Liste`-Modi, die sich aktuell wie firstresult verhalten,
-sind bewusst so: der Vertrag ist offen für Multi-Plugin-
-Erweiterung, aber die v0.7.0-Implementierung nutzt nur das
+sind bewusst so: der Vertrag ist offen für
+Multi-Plugin-Erweiterung, aber die v0.7.0-Implementierung nutzt nur das
 erste.

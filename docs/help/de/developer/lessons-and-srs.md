@@ -104,8 +104,8 @@ class ElementError(Base):
 Entkoppelt von ``learning_sessions`` (kein FK) - Inhalts-
 lektionen referenzieren Content-Set- / Lektions-IDs als
 String, nicht über einen relationalen Join. Damit überlebt
-die Tabelle Cache-Räumungen unabhängig von jeder Session-
-Zeile.
+die Tabelle Cache-Räumungen unabhängig von jeder
+Session-Zeile.
 
 ### Upsert-Übergangsmatrix
 
@@ -128,9 +128,9 @@ sie intrinsisch zur SRS-Semantik, kein Config-Knopf.
 
 ``frontend/src/storage/lessons/element-errors-dexie.ts`` spiegelt
 den Backend-Service 1:1 gegen IndexedDB. Der Vertrag auf
-``IElementErrorsNamespace`` ist über beide Storage-
-Implementierungen identisch, sodass das Dexie-Mode-Release-
-Gate (``make test-dexie-smoke``) jede Drift abfängt.
+``IElementErrorsNamespace`` ist über beide
+Storage-Implementierungen identisch, sodass das
+Dexie-Mode-Release-Gate (``make test-dexie-smoke``) jede Drift abfängt.
 
 ---
 
@@ -199,8 +199,8 @@ Drei Entscheidungen treiben die Form:
   gültigen ``LearningSession.method``-Werte spezifisch
   für den Vereinheitlichungspfad hinzugefügt. Die anderen
   sechs Methoden (deductive / inductive / error_based /
-  dialogic / contextual / ai_adaptive) decken Chat-
-  Sessions unverändert ab.
+  dialogic / contextual / ai_adaptive) decken
+  Chat-Sessions unverändert ab.
 - **D5 (wiederverwenden, nicht erweitern)**: keine neue
   Hookspec. ``record_lesson_completion_session`` feuert
   den bestehenden ``on_session_complete``-Hook via
@@ -297,8 +297,8 @@ Der Dispatch passiert in
 ``GamificationPlugin.on_session_complete`` basierend auf
 ``session["method"]``. Chat-Methoden bleiben bei
 ``award_xp_for_session``. Content-Methode geht zur
-Lektionsformel. Die Session-Payload des Vereinheitlichungs-
-Helfers trägt die lektions-spezifischen Schlüssel
+Lektionsformel. Die Session-Payload des
+Vereinheitlichungs-Helfers trägt die lektions-spezifischen Schlüssel
 (``lesson_progress_id``, ``score_correct``,
 ``score_total``); Chat-Session-Payloads nicht, sodass der
 Lektions-XP-Wrapper graziös degradieren würde, falls der
@@ -352,8 +352,8 @@ Abzeichen-Vergaben über den Chat-Session-Pfad
 funktionieren weiterhin, aber Lektionsabschlüsse tragen
 noch nicht zu dieser Summe bei.
 
-Eine zukünftige Vereinheitlichung der Gamification-
-Seiteneffekte in ``DexieStorage`` (sodass der
+Eine zukünftige Vereinheitlichung der
+Gamification-Seiteneffekte in ``DexieStorage`` (sodass der
 Lektionsabschluss eines Dexie-Modus-Nutzers auch lokal XP
 vergibt) ist ein bewusstes Nicht-Ziel für v1.31.0 - sie
 würde entweder die Formel-Implementierung in TypeScript

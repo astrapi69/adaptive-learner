@@ -78,8 +78,10 @@ Speichern siehst, was gesichert wird.
    („Auf Datenträger speichern"); unterstützt der Browser das
    nicht, lädt die App die Datei stattdessen herunter.
 
-**Auto-Backup:** Optional hält die App einen rollenden Ring aus
-den letzten Snapshots, damit du nie ganz ohne Sicherung dastehst.
+**Auto-Backup:** Im Lokal-Modus legt die App von selbst Snapshots an:
+alle 10 Sitzungen oder alle 7 Tage, je nachdem, was zuerst eintritt. Sie
+hält die drei neuesten vor. Das ist von Anfang an eingeschaltet, und du
+kannst es ausschalten. Ein heruntergeladenes Backup ersetzt es nicht.
 
 ---
 
@@ -190,25 +192,24 @@ Du musst **nicht** derselbe Nutzer auf demselben Gerät sein.
 
 ## Backup beim ersten Login
 
-Startest du die App neu (oder zum ersten Mal auf einem Gerät),
-bietet dir Adaptive Learner aktiv an, ein vorhandenes Backup
-einzuspielen, statt mit leerem Zustand zu beginnen. So findest du
-nach einem Geräte- oder Browser-Wechsel sofort zurück in deinen
-Lernfluss.
+Solange die App leer ist, etwa beim ersten Start auf einem Gerät, bietet
+die Willkommensseite **Aus bestehendem Backup wiederherstellen** an. So
+findest du nach einem Geräte- oder Browser-Wechsel sofort zurück in
+deinen Lernfluss.
 
 ---
 
 ## Beide Speichermodi
 
-Backup und Wiederherstellung funktionieren in **beiden**
-Speichermodi - Server (API) und reiner Browser (Dexie/IndexedDB).
-Das Backup ist eine **`.alb`-Datei** - ein ZIP-Archiv, das die
-Datentabellen, den localStorage-Snapshot, die vollständig getragenen
-Content-Sets und die Verweise auf die übrigen bündelt.
-`.alb`-Dateien werden an jeder Backup-Import-Stelle akzeptiert
-(Einstellungen → Daten und die Danger Zone). Ältere reine
-JSON-Backups lassen sich weiterhin sauber importieren, ebenso ältere
-Backups, die alle heruntergeladenen Sets vollständig tragen.
+Backup und Wiederherstellung funktionieren in **beiden** Speichermodi -
+Server (API) und reiner Browser (Dexie/IndexedDB). Das Backup ist eine
+**`.alb`-Datei** - ein ZIP-Archiv, das die Datentabellen, den
+localStorage-Snapshot, die vollständig getragenen Content-Sets und die
+Verweise auf die übrigen bündelt. `.alb`-Dateien nimmt die App unter
+Einstellungen → Daten und auf der Willkommensseite einer leeren App an.
+Ältere reine JSON-Backups lassen sich weiterhin sauber importieren,
+ebenso ältere Backups, die alle heruntergeladenen Sets vollständig
+tragen.
 
 Ein Backup aus einer neueren Version der App wird mit allem
 wiederhergestellt, was diese Version kennt; ein Hinweis nennt

@@ -62,8 +62,8 @@ und während einer Lektion, damit nichts den Inhalt verdeckt.
 Zwei Seiten sind **getabbte Hubs**, die nur den aktiven Tab
 einhängen:
 
-- **ProgressHub** (`/progress`) bettet Fortschritt + Lern-
-  Statistik + Curriculum ein.
+- **ProgressHub** (`/progress`) bettet Fortschritt +
+  Lern-Statistik + Curriculum ein.
 - **Content-Hub** (`/content`) bettet Entdecken + Meine Inhalte +
   Importieren + Erstellen ein.
 

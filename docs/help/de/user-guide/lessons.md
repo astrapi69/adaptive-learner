@@ -21,8 +21,8 @@ Lektionen leben in **Inhaltssätzen** - kleinen Bündeln, die
 in öffentlichen GitHub-Repos veröffentlicht sind. Der
 **Set-Browser** unter `/content` listet jeden verfügbaren
 Satz auf; klicke einen an, um ihn herunterzuladen. Der Satz
-wird lokal zwischengespeichert (im Dateisystem bei Backend-
-Betrieb, in IndexedDB im reinen Browser-Modus), sodass du
+wird lokal zwischengespeichert (im Dateisystem bei
+Backend-Betrieb, in IndexedDB im reinen Browser-Modus), sodass du
 nach dem ersten Download offline lernen kannst.
 
 Bietet eine Quelle einen Satz, den du heruntergeladen hast, nicht
@@ -387,8 +387,8 @@ bist du wieder am selben Schritt, deine Eingabe und dein
 Fortschritt bleiben erhalten.
 
 Wenn du eine Wiederholungssitzung abschließt, läuft
-dieselbe Bewertungs- + Sterne- + Element-Verfolgungs-
-Maschinerie. Meistere 50 Elemente durch Wiederholungen und
+dieselbe Bewertungs- + Sterne- +
+Element-Verfolgungs-Maschinerie. Meistere 50 Elemente durch Wiederholungen und
 du verdienst das Abzeichen **Wiederholungsmeister**.
 
 ## Korrektur-Runde am Lektionsende

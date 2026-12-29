@@ -148,8 +148,8 @@ Vier Dinge sind in Produktion wichtig:
    erlaubter Origins. Standard ist permissiv; in Produktion
    enger schnallen.
 3. **`ADAPTIVE_LEARNER_DEBUG`**: in Produktion ungesetzt /
-   false lassen. Debug-Modus legt Stacktraces in Fehler-
-   Antworten offen.
+   false lassen. Debug-Modus legt Stacktraces in
+   Fehler-Antworten offen.
 4. **`ADAPTIVE_LEARNER_BIND_ADDRESS`**: Standard `127.0.0.1`,
    der veröffentlichte Port ist damit nur vom Host selbst
    erreichbar. Die App hat keine Authentifizierung - `0.0.0.0`
@@ -166,8 +166,8 @@ als mehrere Umgebungsvariablen.
 
 ## Desktop-Launcher (Cross-OS, Docker-basiert)
 
-`launcher/` ist ein PyInstaller-basierter One-Binary-Desktop-
-Launcher. Er ist **kein** eingebetteter Server - er ist ein
+`launcher/` ist ein PyInstaller-basierter
+One-Binary-Desktop-Launcher. Er ist **kein** eingebetteter Server - er ist ein
 dünner Wrapper um die veröffentlichte
 `docker-app-launcher`-Engine, konfiguriert über
 `launcher/launcher.json`. Die ausgelieferte Konfiguration läuft

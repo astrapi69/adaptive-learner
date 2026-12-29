@@ -39,8 +39,8 @@ genutzt. Releases sind immer stabil.
 
 ## Plugin-Versionen
 
-Plugins laufen im Gleichschritt mit der kanonischen App-
-Version: dieselbe Nummer in jeder
+Plugins laufen im Gleichschritt mit der kanonischen
+App-Version: dieselbe Nummer in jeder
 Plugin-`pyproject.toml` plus den Plugin-
 `__init__.py`-`__version__`-Literalen. Eine spätere „Core
 vs Third-Party-Plugin"-Entscheidung könnte das entkoppeln;

@@ -87,8 +87,8 @@ werden.
 
 ## Die drei Säulen
 
-Drei externe Werkzeug-Kategorien stehen neben AdaptiveLearner-
-Sitzungen - wir versuchen nicht, sie neu zu erfinden:
+Drei externe Werkzeug-Kategorien stehen neben
+AdaptiveLearner-Sitzungen - wir versuchen nicht, sie neu zu erfinden:
 
 1. **Spaced Repetition** (Anki) - für langfristiges
    Behalten von Regeln + Fehlerkorrekturen.

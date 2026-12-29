@@ -44,8 +44,8 @@ Das Lektions-/Übungsformat hat **eine kanonische Definition**: das
 Lektions-JSON-Schema, das das npm-Paket
 [learn-content-engine](https://github.com/astrapi69/learn-content-engine)
 ausliefert (unveränderlich pro veröffentlichtem Release). Innerhalb
-dieser App wird die **strukturelle** Pydantic-Schicht im Content-Loader-
-Plugin (`adaptive_learner_content_loader.schema`) aus diesem Spiegel
+dieser App wird die **strukturelle** Pydantic-Schicht im
+Content-Loader-Plugin (`adaptive_learner_content_loader.schema`) aus diesem Spiegel
 **regeneriert** (`scripts/generate_pydantic_models.py`); die semantischen
 feldübergreifenden Regeln werden in der App nicht nachgebaut, sie gehören
 der Engine (`learn-content-engine/rules`) und laufen beim Autorieren und im
@@ -58,8 +58,8 @@ auseinanderdrifteten, können das nicht mehr:
 - `schema/lesson.schema.json` (+ Geschwisterdateien) - das
   maschinenlesbare JSON-Schema (Draft 2020-12). Referenziere es aus
   einer Lektions-`.json` über einen `"$schema"`-Schlüssel auf
-  oberster Ebene, um IDE-Autovervollständigung und Inline-
-  Validierung zu bekommen.
+  oberster Ebene, um IDE-Autovervollständigung und
+  Inline-Validierung zu bekommen.
   Öffentliche Adresse (für eine KI, die dieses Repository nicht lesen kann): <https://raw.githubusercontent.com/astrapi69/adaptive-learner-content-template/main/schema/lesson.schema.json>
 - `schema/quality-rules.json` - die geteilten Qualitäts-Minima
   (z. B. Übungsanzahl, Anzahl akzeptierter Freitext-Antworten) als
@@ -77,9 +77,9 @@ Ein Drift-Gate (`make sync-schema-check`, Teil von `release-test`,
 plus `backend/tests/test_lesson_schema_drift.py` in `make test`; die
 Pydantic-Schicht prüft die Backend-CI zusätzlich bei jedem PR, der
 Backend oder Plugins ändert, mit `generate_pydantic_models.py --check`)
-schlägt fehl, wenn ein generiertes Artefakt vom gepinnten Engine-
-Spiegel abweicht. Den Kettenschluss bildet das App-vs-Engine-Byte-Paritäts-
-Gate: `make engine-parity-check`
+schlägt fehl, wenn ein generiertes Artefakt vom gepinnten
+Engine-Spiegel abweicht. Den Kettenschluss bildet das
+App-vs-Engine-Byte-Paritäts-Gate: `make engine-parity-check`
 (`scripts/check_engine_schema_parity.py`), der Offline-Pin
 `engine-schema-parity.test.ts` und der Pin-Kohärenz-Test
 `engine-pin.test.ts` (`frontend/package.json`-Dependency ==
@@ -327,8 +327,8 @@ kommen bei konkretem Content-Bedarf über das Rezept
 
 Seit Schema v1.6 gibt es einen nativen `multiple_choice`-Typ. Er **koexistiert**
 mit dem `cloze`-`select`/`multiselect`-Mittel (EXP-036 §4.3, #890) - bestehender
-cloze-basierter MC bleibt gültig, nichts ist deprecated. Für neuen Text-MC-
-Content ist `multiple_choice` zu bevorzugen: Korrektheit ist ein Flag pro
+cloze-basierter MC bleibt gültig, nichts ist deprecated. Für neuen
+Text-MC-Content ist `multiple_choice` zu bevorzugen: Korrektheit ist ein Flag pro
 Option, die accept/distractor-Disjunktheits-Falle kann nicht passieren. Siehe
 [Multiple Choice erstellen](#multiple-choice-erstellen).
 
@@ -771,8 +771,8 @@ Satz wird der Reihe nach auf den nächsten Eintrag in `blanks`
 abgebildet. Jede Lücke kann eigenen Hint + Placeholder +
 Accept-Liste haben. Das Element-SRS fächert pro Lücke einen
 ElementAttempt auf - wer Lücke A fließend füllt, aber Lücke B
-ständig verfehlt, bekommt eine lückengranulare Mastery-
-Verfolgung.
+ständig verfehlt, bekommt eine lückengranulare
+Mastery-Verfolgung.
 
 **Token-Rollen auf Cards (Phase 52I / v1.35.0)** - optionale
 Card-Metadaten, mit denen der Cloze-Generator zur Laufzeit
@@ -1031,8 +1031,8 @@ für Autoren intuitiven Form bleibt.
 
 Picture-Choice-Kacheln werden bis maximal 150x150 px auf dem
 Desktop und 100x100 px auf Mobile gerendert (`object-fit:
-contain`). Quellbilder mit 300x300 px liefern auf Retina-
-Bildschirmen das beste Ergebnis ohne unnötigen Datenbedarf.
+contain`). Quellbilder mit 300x300 px liefern auf
+Retina-Bildschirmen das beste Ergebnis ohne unnötigen Datenbedarf.
 PNGs über 150 KiB sehen selten besser aus als ein gut
 komprimiertes WebP halber Größe.
 
@@ -1184,8 +1184,8 @@ keine Apostrophe, keine Großbuchstaben, keine führenden/abschließenden
 Bindestriche.
 
 **`is_correct: "true"`**: Es ist ein String, kein JSON-Boolean.
-Das Schema verlangt explizit `"true"`, weil die picture_choice-
-Felder intern als dict[str, str] modelliert sind.
+Das Schema verlangt explizit `"true"`, weil die
+picture_choice-Felder intern als dict[str, str] modelliert sind.
 
 **Zusätzliche Felder**: Jedes Modell hat `extra="forbid"`. Ein
 nicht-dokumentiertes Feld führt zur Ablehnung der gesamten
@@ -1282,8 +1282,8 @@ vierstufigen Assistenten, statt direkt zu GitHub zu springen:
      `variation_of: "{original_id}"` plus einer optionalen
      `variation_note` markiert ("Wie unterscheidet sich deine
      Version?").
-   - **Nur die neuen Übungen vorschlagen** (bei Beinahe-
-     Duplikaten) - der Assistent extrahiert genau die Übungen,
+   - **Nur die neuen Übungen vorschlagen** (bei
+     Beinahe-Duplikaten) - der Assistent extrahiert genau die Übungen,
      die dem Original fehlen, samt der zugehörigen Karten, als
      Ergänzungs-Variation.
 3. **Qualitäts-Zusammenfassung.** Die Befunde des regelbasierten

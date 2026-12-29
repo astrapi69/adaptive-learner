@@ -48,8 +48,8 @@ Dokumenten verankert sind.
 **Auch nützlich**:
 [Excalidraw](https://excalidraw.com/) zum Skizzieren der
 Struktur deines Wissens,
-[Obsidian](https://obsidian.md/) für verlinkte-Notizen-
-Wissensgraphen, die über Monate wachsen.
+[Obsidian](https://obsidian.md/) für
+verlinkte-Notizen-Wissensgraphen, die über Monate wachsen.
 
 **Wofür**: domain-spezifisches Lernen, wo du bereits
 Material hast (Forschungspapiere, interne Docs, Kurs-Slides)

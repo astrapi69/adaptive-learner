@@ -131,8 +131,8 @@ Motivationsschichten:
   jeder Sitzung ausgewertet.
 - **Serien-Heatmap** - 365 Tage, GitHub-Stil,
   Wochenspalten. Freezes: 1 pro 7 Serientage, max. 3
-  stockpiled, Pause-statt-Reset-Semantik. Wochenend-
-  Modus-Toggle überspringt Sa/So-Lücken.
+  stockpiled, Pause-statt-Reset-Semantik.
+  Wochenend-Modus-Toggle überspringt Sa/So-Lücken.
 
 Die Gamification ist **optional**: Der
 **Spielmodus** (Einstellungen > Lernen) ist standardmäßig aus, und

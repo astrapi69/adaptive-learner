@@ -133,8 +133,8 @@ UI (React) → IStorageService
                             → Anthropic / OpenAI / Gemini / Perplexity SDK
 ```
 
-Einbahnstraße. Kein direkter DB-Zugriff aus Routern. Kern-
-Request-Services erreichen die DB nur über ein
+Einbahnstraße. Kein direkter DB-Zugriff aus Routern.
+Kern-Request-Services erreichen die DB nur über ein
 **Repository**-Interface (`backend/app/repositories/`,
 zusammengesetzt in `deps.py`); das Repository-Paket ist HTTP-frei
 und liefert Domänen-Entitäten zurück. Plugins nutzen weiterhin
