@@ -71,7 +71,7 @@ Jeder KI-Aufruf läuft die Kette über
 `services/settings.resolve_api_key` ab:
 
 1. `ADAPTIVE_LEARNER_<PROVIDER>_API_KEY`-Umgebungsvariable.
-2. `ai.<provider>.api_key` in
+2. `ai.<provider>.api_key_encrypted` / `ai.<provider>.api_key` in
    `~/.config/adaptive_learner/secrets.yaml`.
 3. Fernet-entschlüsselte DB-Spalte.
 4. `None` - der KI-Aufruf zeigt einen Fehler in der UI.

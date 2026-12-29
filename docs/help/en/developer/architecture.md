@@ -70,7 +70,7 @@ Every AI call walks the chain via
 `services/settings.resolve_api_key`:
 
 1. `ADAPTIVE_LEARNER_<PROVIDER>_API_KEY` env var.
-2. `ai.<provider>.api_key` in
+2. `ai.<provider>.api_key_encrypted` / `ai.<provider>.api_key` in
    `~/.config/adaptive_learner/secrets.yaml`.
 3. Fernet-decrypted DB column.
 4. `None` - the AI call surfaces an error to the UI.

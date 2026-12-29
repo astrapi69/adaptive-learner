@@ -92,7 +92,8 @@ The Progress page renders all of this as bar charts.
 Deliberately:
 
 - **No engagement metrics** - no "minutes per day" guilt,
-  no notifications, no daily reminders. Adaptive Learner
+  no notifications, no daily reminders unless you switch
+  them on. Adaptive Learner
   doesn't fight for your attention.
 - **No comparison to other users** - you're alone in your
   data (Local mode) or alone with the backend (Server

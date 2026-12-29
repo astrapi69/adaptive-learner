@@ -152,8 +152,8 @@ falsche Frage stellt, weil er den Code nie erreicht oder weil seine
 Vorrichtung nichts enthält. Dieses Repository hat dafür mehrfach
 bezahlt:
 
-- Fünf aufeinanderfolgende "behobene" Backup-Releases (#49, #57, #64, #115,
-  #117) erschienen jeweils mit grünen Unit-Tests, und
+- Fünf aufeinanderfolgende "behobene" Backup-Releases (#49, #57, #64, #115, #117)
+  erschienen jeweils mit grünen Unit-Tests, und
   keines davon lieferte einen funktionierenden
   Export/Import-Roundtrip in der echten App. Grün, und falsch: die Tests stellten
   eine Frage, die die echten Daten nie stellten. Diese Geschichte

@@ -69,7 +69,7 @@ Die `_resolve_active_key()` der Session-Route ruft
 das die Drei-Schichten-Kette durchläuft:
 
 1. `ADAPTIVE_LEARNER_<PROVIDER>_API_KEY`-Umgebungsvariable.
-2. `ai.<provider>.api_key` in
+2. `ai.<provider>.api_key_encrypted` / `ai.<provider>.api_key` in
    `~/.config/adaptive_learner/secrets.yaml`.
 3. Fernet-entschlüsseltes `UserSettings.api_key_<provider>`.
 4. `None` - der Aufruf reicht `ai_error` an die UI durch.

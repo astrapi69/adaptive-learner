@@ -121,8 +121,8 @@ See [Set-completion review](set-summary.md).
 - **AI exercise generation** (bring your own key) with a deterministic
   quality gate, regenerate-with-feedback, and batch generation for a
   whole set.
-- **Manage your own lessons**: edit any lesson of a multi-lesson set via
-  a lesson picker, combine own lessons into a set, and pick a content
+- **Manage your own lessons**: edit any lesson of a multi-lesson set,
+  combine own lessons into a set, and pick a content
   domain (languages plus knowledge domains).
 - **Mentor mode**: while playing one of your own lessons, note what is
   wrong where it happens; the notes become a punch list on the summary

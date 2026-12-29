@@ -98,7 +98,7 @@ Mit Absicht:
 
 - **Keine Engagement-Metriken** - keine "Minuten pro
   Tag"-Schuld, keine Notifications, keine täglichen
-  Erinnerungen. AdaptiveLearner kämpft nicht um deine
+  Erinnerungen, solange du sie nicht einschaltest. AdaptiveLearner kämpft nicht um deine
   Aufmerksamkeit.
 - **Kein Vergleich mit anderen Usern** - du bist allein in
   deinen Daten (Lokal-Modus) oder allein mit dem Backend
