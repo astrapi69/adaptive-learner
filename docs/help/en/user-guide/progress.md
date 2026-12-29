@@ -67,6 +67,22 @@ with syntax highlighting / links - exactly what was typed
 in the end-of-session rating dialog. Legacy plain-text notes
 pass through unchanged.
 
+## Remembered at due reviews
+
+The **Statistics** tab shows whether you still know something when its
+review falls due:
+
+- **Remembered at due reviews** - the share of due answers that were
+  correct without a hint, for example "18 of 24 due answers correct".
+- **Remembered answers per hour of learning** - the same answers divided
+  by the time you spent in lessons and reviews. It shows what your
+  learning time brings, not only how much time it took.
+
+Every answer to a due review counts, also the one after a mistake. Until
+the first due review is answered, the card shows an approximation from
+your earlier answers, or says that there is none yet. The note below the
+figure tells you which of the two you see.
+
 ## Exports
 
 Three export types via Settings > Data > Backup and export >

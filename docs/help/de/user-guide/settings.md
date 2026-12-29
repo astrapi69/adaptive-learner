@@ -222,8 +222,9 @@ Karte **Sprachausgabe**:
   dein Gerät seine eigenen Stimmen dann noch nicht bereitgestellt hat.
   Eine Online-Stimme schickt den vorgelesenen Text an ihren Anbieter (die
   Google-Stimmen in Chrome an Google). Eine Stimme, die du hier selbst
-  wählst, gilt immer, solange dein Browser sie anbietet, auch eine
-  Online-Stimme.
+  wählst, auch eine Online-Stimme, liest Texte in ihrer eigenen Sprache,
+  solange dein Browser sie anbietet. Für einen Text in einer anderen
+  Sprache nimmt die App eine passende Stimme.
 - **Tempo** und **Tonhöhe** - Schieberegler von 0,5 bis 2.
 - **Mikrofon-Schaltfläche anzeigen** - fügt dem Sitzungs-Eingabefeld
   einen Mikrofon-Knopf hinzu, der Sprache aufnimmt und das Textfeld mit

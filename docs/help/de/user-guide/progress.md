@@ -73,6 +73,23 @@ Bewertungsdialog am Sitzungsende getippt wurde.
 Ältere Plain-Text-Notizen werden unverändert
 durchgereicht.
 
+## Behalten bei fälliger Wiederholung
+
+Der Tab **Statistik** zeigt, ob du etwas noch weißt, wenn seine
+Wiederholung fällig wird:
+
+- **Behalten bei fälliger Wiederholung** - der Anteil der fälligen
+  Antworten, die ohne Tipp richtig waren, zum Beispiel „18 von 24
+  fälligen Antworten richtig".
+- **Behaltene Antworten je Lernstunde** - dieselben Antworten, geteilt
+  durch die Zeit in Lektionen und Wiederholungen. Das zeigt, was deine
+  Lernzeit bringt, nicht nur, wie lang sie war.
+
+Jede Antwort auf eine fällige Wiederholung zählt, auch die nach einem
+Fehler. Bis zur ersten beantworteten fälligen Wiederholung zeigt die
+Karte eine Näherung aus deinen früheren Antworten oder sagt, dass es noch
+keine gibt. Welche der beiden Zahlen du siehst, steht unter dem Wert.
+
 ## Exporte
 
 Drei Export-Typen über Einstellungen > Daten > Sichern und

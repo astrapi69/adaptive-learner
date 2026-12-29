@@ -203,6 +203,21 @@ Bekannte Stolpersteine:
    warnt SmartScreen ("Der Computer wurde durch Windows geschützt"):
    **Weitere Informationen** anklicken, dann **Trotzdem ausführen**.
 
+## Aufräumen
+
+Findet der Launcher Container oder Images einer älteren Installation,
+bietet er **Jetzt aufräumen** an. Das schafft Speicherplatz. Dein
+Lernstand bleibt: Die vom Launcher installierte App bewahrt ihn in einem
+Docker-Volume auf, und das löscht das Aufräumen nicht.
+
+!!! warning "Linux: Launcher 2.20.0 und älter neben einer Installation aus dem Quellcode"
+    Diese Launcher boten auch die Ordner einer Installation aus dem
+    Quellcode als Überreste an. **Jetzt aufräumen** löschte dann
+    `~/.local/share/adaptive_learner` (die Datenbank),
+    `~/.config/adaptive_learner` (die KI-Schlüssel) und
+    `~/adaptive_learner`. Betreibst du die App auch aus dem Quellcode,
+    nimm einen neueren Launcher, bevor du aufräumst.
+
 ## Wenn etwas hakt
 
 - Der Launcher zeigt selbst einen Hinweis-Dialog, wenn Docker nicht

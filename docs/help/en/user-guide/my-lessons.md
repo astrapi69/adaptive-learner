@@ -94,6 +94,11 @@ request and is needed for sharing a whole set as your own repository:
 - **Export** - download the lesson as a single `.json` file.
 - **Export as set** - download a content-set `.zip` (manifest +
   lessons).
+- **Send** - opens the system's share menu. There you choose who gets
+  the set, for example by messenger or e-mail. The recipient reads it in
+  with **Import Lesson**. If the browser cannot share a `.zip`, the file
+  is a `.txt`; the import reads both. In a browser without a share menu for files the button is disabled and says
+  so; use **Export** there.
 - **Share with Community** - leads to a **pull request** in the
   official content repository. The lesson JSON lands at the right path
   in the content tree, and the repository's validation runs

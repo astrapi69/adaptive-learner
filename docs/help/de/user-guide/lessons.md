@@ -33,6 +33,15 @@ offline oder nicht erreichbar ist, ändert sich nichts. Eine
 Datensicherung enthält einen solchen Satz vollständig, weil er sich
 nicht mehr herunterladen lässt.
 
+Lädst du eine neue Version eines Satzes herunter, kann der Autor Übungen
+geändert haben, die du schon lernst. Würde dich das Fortschritt kosten,
+fragt die App vorher: Sie nennt, wie viele Wiederholungskarten und
+gespeicherte Lektionen nicht mehr passen. **Gelernten Fortschritt
+übernehmen** behält, was sich sicher zuordnen lässt, **Aktuelle Version
+behalten** lässt alles, wie es ist, und **Trotzdem aktualisieren** lädt
+die neue Version. Automatische Aktualisierungen halten einen solchen Satz
+zurück, bis du ihn über seinen Knopf **Aktualisieren** bestätigst.
+
 Die gebündelte Bibliothek wächst über mehrere Content-Sprachen
 und Domänen; den aktuellen Bestand zeigt der Set-Browser.
 Jedes Release bringt neue Sets hinzu - siehe
@@ -225,6 +234,11 @@ vorherigen und den nächsten Schritt. Das **X** beendet das Vorlesen für
 diese Lektion; ist „Automatisch vorlesen" an, liest die App in der
 nächsten Lektion wieder vor. Dauerhaft schaltest du es mit dem Schalter
 **„Automatisch vorlesen"** aus.
+
+Haben dein Gerät und dein Browser keine Stimme für die Sprache der
+Lektion, sind die Vorlesen-Knöpfe gesperrt und melden **„Keine Stimme
+für ... verfügbar"**. Installiere in den Einstellungen deines
+Betriebssystems eine Stimme für diese Sprache und lade die App neu.
 
 ### Die Zusammenfassung
 

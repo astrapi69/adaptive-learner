@@ -208,8 +208,9 @@ the **Voice** card:
   and in the first moments after a page loads, because your device has
   not yet made its own voices available at that point. An online voice
   sends the text being read to its provider (Chrome's Google voices send
-  it to Google). A voice you choose here is always used while your
-  browser offers it, online voices included.
+  it to Google). A voice you choose here, online voices included, reads
+  texts in its own language while your browser offers it. For a text in
+  another language the app picks a matching voice instead.
 - **Rate** and **Pitch** - sliders from 0.5 to 2.
 - **Show microphone button** - adds a microphone button to the Session
   input that captures speech and fills the textarea with interim

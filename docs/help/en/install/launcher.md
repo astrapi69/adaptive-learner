@@ -196,6 +196,21 @@ Known pitfalls:
    SmartScreen warns ("Windows protected your PC"): click **More
    info**, then **Run anyway**.
 
+## Cleaning up
+
+When the launcher finds containers or images left over from an older
+installation, it offers **Clean up now**. That frees disk space. Your
+progress stays: the app installed by the launcher keeps it in a Docker
+volume, which the cleanup does not remove.
+
+!!! warning "Linux: launcher 2.20.0 and older, with an installation from source"
+    These launchers also offered the folders of an installation from
+    source as leftovers. **Clean up now** then deleted
+    `~/.local/share/adaptive_learner` (the database),
+    `~/.config/adaptive_learner` (the AI keys) and `~/adaptive_learner`.
+    If you also run the app from source, use a newer launcher before you
+    clean up.
+
 ## If something goes wrong
 
 - The launcher itself shows a notice dialog when Docker is not running

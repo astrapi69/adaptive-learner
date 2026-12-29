@@ -28,6 +28,15 @@ it; the app tells you once. Only a source that answered counts: while
 a source is offline or cannot be reached, nothing changes. A backup
 keeps such a set in full, because it can no longer be downloaded.
 
+When you download a new version of a set, the author may have changed
+exercises you are already learning. If that would cost you progress, the
+app asks first: it says how many review cards and saved lessons no
+longer match. **Carry over what still matches** keeps the progress that
+can be assigned with confidence, **Keep current version** leaves
+everything as it is, and **Update anyway** downloads the new version.
+Automatic updates hold such a set back until you confirm it with the
+set's **Update** button.
+
 The bundled library keeps growing across multiple content
 languages and domains; the set browser shows the current
 inventory. Every release adds more - see the
@@ -192,6 +201,11 @@ every step by itself. While it speaks, a small player offers pause/play
 and the previous and next step. The **X** ends read-aloud for this
 lesson; with "Auto read-aloud" on, the next lesson reads aloud again. To
 switch it off for good, use the **"Auto read-aloud"** toggle.
+
+If your device and browser have no voice for the lesson's language, the
+read-aloud buttons are disabled and say **"No voice available for ..."**.
+Install a voice for that language in your operating system's settings,
+then reload the app.
 
 ### The summary
 
