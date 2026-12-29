@@ -40,8 +40,7 @@ Cada sessão que termina com uma avaliação produz uma linha
 | project_id | Qual projeto de aprendizagem |
 | session_id | Qual sessão |
 
-É isso. Sete campos, sem NULLs (os valores de avaliação são
-obrigatórios para terminar). Um punhado de bytes por sessão.
+É isso. Um punhado de bytes por sessão.
 
 ## O que pode fazer com isto
 
@@ -70,8 +69,7 @@ nunca experimentam os outros. O gráfico de barras no Painel
 ### Sequência
 
 Dias de calendário consecutivos com pelo menos uma sessão.
-Reinicia no momento em que um dia passa sem sessão. Esta é a
-única métrica de "gamificação" no AdaptiveLearner e é
+Reinicia no momento em que um dia passa sem sessão. É
 deliberadamente discreta. O outro lado do gráfico é mais
 importante.
 
@@ -100,8 +98,8 @@ barras.
 Deliberadamente:
 
 - **Sem métricas de envolvimento** - sem culpa de "minutos por
-  dia", sem notificações, sem lembretes diários. O Adaptive
-  Learner não luta pela sua atenção.
+  dia", sem notificações, sem lembretes diários, a não ser que os
+  ative. O Adaptive Learner não luta pela sua atenção.
 - **Sem comparação com outros utilizadores** - está sozinho nos
   seus dados (modo Local) ou sozinho com o backend (modo
   Servidor). Sem classificações, sem comparação entre pares.

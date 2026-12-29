@@ -58,10 +58,12 @@ os `theme-*.css`; se for igual em todo o lado, em `global.css :root`.
 
 ## Imposição
 
-Três guards correm em `make test`
-(`no-hardcoded-colors.test.ts`): literais de cor em `.tsx` (através
-de uma allowlist que só encolhe), literais de cor em CSS não-tema e
-utilitários Tailwind de paleta fixa (têm de ser zero). Adicionalmente
+Quatro guards correm em `make test`
+(`no-hardcoded-colors.test.ts`, `legacy-alias-ratchet.test.ts`):
+literais de cor em `.tsx` (através de uma allowlist que só encolhe),
+literais de cor em CSS não-tema, utilitários Tailwind de paleta fixa
+(têm de ser zero) e o número de referências a aliases antigos (só pode
+descer). Adicionalmente
 `themes.test.ts` (paridade de tokens) e `contrast.test.ts` (AA em
 todos os temas).
 

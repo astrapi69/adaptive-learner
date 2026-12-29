@@ -136,7 +136,7 @@ Ver [Revisão de conclusão de set](set-summary.md).
   gate de qualidade determinístico, regenerar com feedback e geração
   em lote para um conjunto inteiro.
 - **Gerir as suas próprias lições**: editar qualquer lição de um
-  conjunto com várias lições através de um seletor de lições,
+  conjunto com várias lições,
   combinar lições próprias num conjunto e escolher um domínio de
   conteúdo (idiomas mais domínios de conhecimento).
 - **Modo mentor**: ao jogar uma lição própria, anota-se o que está mal

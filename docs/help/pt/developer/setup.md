@@ -114,11 +114,11 @@ cd frontend && bun run lint                 # ESLint
 cd frontend && bun run format               # Prettier
 ```
 
-Até a reformatação única de #3270, `bun run format`
-reescreve quase toda a árvore `src/`; não o execute como
-passo de rotina.
+Execute `bun run format` antes do push: a CI bloqueia quando o código
+não está formatado com o Prettier, e nenhum gancho pré-commit executa o
+Prettier.
 
-Os ganchos pré-commit impõem verificações de ruff + formatador em
+Os ganchos pré-commit executam o ruff (lint e formatação) e o ESLint em
 cada commit:
 
 ```bash
