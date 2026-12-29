@@ -50,8 +50,6 @@ describe(".content-set-meta in the narrow-column media query (#4342)", () => {
       b.includes(".content-set-row"),
     );
     expect(body).toBeDefined();
-    expect(body).toMatch(
-      /\.content-set-meta\s*\{[^}]*flex:\s*1\s+1\s+auto/,
-    );
+    expect(body).toMatch(/\.content-set-meta\s*\{[^}]*flex:\s*1\s+1\s+auto/);
   });
 });
