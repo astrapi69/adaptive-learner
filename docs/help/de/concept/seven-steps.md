@@ -145,21 +145,35 @@ Zyklus-Schritt beschreibt.
 
 > In der Browser-Version bleibt die Sitzung bei Schritt 7 stehen: Der Auto-Loop läuft nur in der Desktop-App. Die Sitzungsseite weist bei Schritt 7 darauf hin.
 
-Schritt 7 ist keine Sackgasse mehr. Sobald der Schritt-
-Bewerter dich mit `advance=true` auf Schritt 7 bringt,
-feuert ein dritter KI-Aufruf - der Thema-Übergangs-
-Bewerter - und entscheidet, ob das Thema integriert ist
+Schritt 7 ist keine Sackgasse mehr. Sobald der
+Schritt-Bewerter dich mit `advance=true` auf Schritt 7 bringt,
+feuert ein dritter KI-Aufruf - der
+Thema-Übergangs-Bewerter - und entscheidet, ob das Thema integriert ist
 und ob ein neuer Zyklus starten soll.
 
-Bei `integrated=true ∧ continue_recommended=true`:
-`cycle_step` springt auf 1, `cycle_count` erhöht sich um 1,
-ein neues Unterthema wird gewählt. Hartcap `max_cycles=5`
-pro Sitzung verhindert Endlosschleifen. Ein deterministischer
-Fallback erhält das Cap-bei-7-Verhalten bei jedem
-KI- / Parse-Fehler.
+```
+       Schritt 1..7 (normaler Zyklus)
+                ↓
+         Schritt 7 erreicht
+                ↓
+   KI-Aufruf zum Thema-Übergang:
+       integrated?  continue_recommended?
+                ↓                    ↓
+              ja ∧ ja              sonst
+                ↓                    ↓
+   cycle_step ← 1                cycle_step bleibt bei 7
+   cycle_count += 1              (Sitzung kann beendet werden)
+   cycle_topics ← [..., Zusammenfassung]
+   neues Unterthema gewählt
+```
 
-Der Chat rendert Zyklus-Übergänge als „Zyklus N"-Karten
-mit gestricheltem Rand im Sitzungsverlauf. Der
+Die feste Obergrenze `max_cycles=5` pro Sitzung verhindert
+Endlosschleifen. Ein deterministischer Fallback erhält bei
+jedem KI- / Parse-Fehler das Verhalten, bei Schritt 7 stehen
+zu bleiben.
+
+Bei einem neuen Zyklus zeigt der Chat die Zusammenfassung und das
+nächste Thema als Nachricht des Assistenten. Der
 Bewertungsdialog fasst die Multi-Cycle-Reise zusammen, wenn
 `cycle_count > 1`.
 

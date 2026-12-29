@@ -157,11 +157,11 @@ method is what new sessions start in. But:
   cycle step.
 - The **method-switch heuristic** detects stagnation
   (three sessions of flat understanding + high stress) and
-  surfaces a "want to try [other method]?" banner in both
+  surfaces the banner "Method switch recommended" in both
   storage modes.
-- You can **manually pick** a method on the Session page's
-  start button. Useful when you know the topic calls for
-  one specific method.
+- To start in one specific method, use **Start** on a card under
+  **Spaced practice** on the Dashboard: the session then runs in the
+  method the card names.
 
 Method-switching is the goal, not method-loyalty. A learner
 who has used five of the six methods across their

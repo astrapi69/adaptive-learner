@@ -16,6 +16,8 @@ données (projets d'apprentissage, sessions, progression des
 leçons, erreurs au niveau des éléments, gamification avec
 XP/série/badges, missions, cartes Anki, notes et plus encore)
 **plus tes propres ensembles de contenu et ceux que tu as téléchargés**.
+S'y ajoute un **instantané du localStorage** (tes contributions, tes
+parcours d'apprentissage personnalisés et tes préférences locales).
 
 ### Ensembles téléchargés : en entier ou comme référence
 
@@ -77,9 +79,11 @@ que tu voies avant d'enregistrer ce qui sera sauvegardé.
    disque ») ; si le navigateur ne le prend pas en charge,
    l'application télécharge le fichier à la place.
 
-**Sauvegarde automatique :** en option, l'application conserve un
-anneau glissant des derniers instantanés, afin que tu ne te
-retrouves jamais totalement sans sauvegarde.
+**Sauvegarde automatique :** en mode Local, l'application crée
+d'elle-même des instantanés : toutes les 10 sessions ou tous les 7
+jours, selon ce qui arrive en premier. Elle garde les trois plus
+récents. Elle est activée par défaut et tu peux la désactiver. Elle ne
+remplace pas une sauvegarde téléchargée.
 
 ---
 
@@ -191,11 +195,10 @@ Tu n'as **pas** besoin d'être le même utilisateur sur le même appareil.
 
 ## Sauvegarde lors de la première connexion
 
-Si tu relances l'application (ou la lances pour la première fois
-sur un appareil), Adaptive Learner te propose activement
-d'importer une sauvegarde existante au lieu de commencer avec un
-état vide. Ainsi, après un changement d'appareil ou de navigateur,
-tu retrouves immédiatement ton flux d'apprentissage.
+Au premier démarrage sur un appareil, par exemple, l'application est vide.
+Tant qu'elle l'est, la page d'accueil propose **Restaurer depuis une
+sauvegarde existante**. Ainsi, après un changement d'appareil ou de navigateur, tu
+retrouves immédiatement ton flux d'apprentissage.
 
 ---
 
@@ -207,8 +210,8 @@ modes de stockage - serveur (API) et purement navigateur
 archive ZIP qui regroupe les tables de données, l'instantané du
 localStorage, les ensembles de contenu qu'elle contient en entier et les
 références aux autres. Les fichiers `.alb` sont
-acceptés partout où l'on importe une sauvegarde (Paramètres > Données
-et la Zone de danger). Les anciennes sauvegardes en un seul fichier
+acceptés sous Paramètres > Données et sur la page d'accueil d'une
+application vide. Les anciennes sauvegardes en un seul fichier
 JSON s'importent toujours sans problème, tout comme les anciennes
 sauvegardes qui contiennent tous les ensembles téléchargés en entier.
 

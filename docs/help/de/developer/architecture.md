@@ -71,7 +71,7 @@ Jeder KI-Aufruf läuft die Kette über
 `services/settings.resolve_api_key` ab:
 
 1. `ADAPTIVE_LEARNER_<PROVIDER>_API_KEY`-Umgebungsvariable.
-2. `ai.<provider>.api_key` in
+2. `ai.<provider>.api_key_encrypted` / `ai.<provider>.api_key` in
    `~/.config/adaptive_learner/secrets.yaml`.
 3. Fernet-entschlüsselte DB-Spalte.
 4. `None` - der KI-Aufruf zeigt einen Fehler in der UI.
@@ -110,13 +110,13 @@ plugins/adaptive-learner-plugin-<name>/
 
 | Hook | Wann | First-result? |
 |---|---|---|
-| `get_assessment_questions(lang)` | Laden der Assessment-Seite | ja |
-| `calculate_profile(answers)` | Assessment absenden | ja |
+| `get_assessment_questions(lang)` | Laden der Assessment-Seite | Liste |
+| `calculate_profile(answers)` | Assessment absenden | Liste |
 | `create_session_prompt(...)` | Jeder Chat-Turn | ja |
 | `ai_complete(messages, model, api_key, max_tokens)` | Standard-KI-Aufruf | ja (Provider routet per Modell-Präfix) |
 | `ai_complete_async(...)` | Parallele Auswertung an der Cycle-Grenze (v1.5.0) | ja |
 | `ai_complete_stream(...)` | Streaming-Session-Antwort (v1.6.0) | ja |
-| `recommend_method_switch(...)` | Dashboard + Session | ja |
+| `recommend_method_switch(...)` | Dashboard + Session | Liste |
 | `on_session_complete(session, rating)` | Session-Ende | broadcast |
 | `get_progress_summary(project_id)` | Dashboard-Widgets | broadcast |
 | `get_tool_recommendations(profile, lang)` | Dashboard-Tools | broadcast |
@@ -133,8 +133,8 @@ UI (React) → IStorageService
                             → Anthropic / OpenAI / Gemini / Perplexity SDK
 ```
 
-Einbahnstraße. Kein direkter DB-Zugriff aus Routern. Kern-
-Request-Services erreichen die DB nur über ein
+Einbahnstraße. Kein direkter DB-Zugriff aus Routern.
+Kern-Request-Services erreichen die DB nur über ein
 **Repository**-Interface (`backend/app/repositories/`,
 zusammengesetzt in `deps.py`); das Repository-Paket ist HTTP-frei
 und liefert Domänen-Entitäten zurück. Plugins nutzen weiterhin

@@ -1,104 +1,114 @@
 <!-- Translation: AI-generated, pending native review -->
 
-# Filosofia de aprendizagem
+# Filosofia
 
-O Adaptive Learner é construído sobre uma premissa simples: **não
-existe um único método ótimo de aprendizagem**. Pessoas diferentes
-aprendem de formas diferentes; o mesmo aprendente aprende de forma
-diferente consoante o tópico, o contexto e o estado de espírito.
+> O melhor método de aprendizagem é não ter um método fixo.
 
----
+Esta é a tese no coração do AdaptiveLearner. A maioria das
+"aplicações de aprendizagem" escolhe uma única abordagem - cartões,
+aulas em vídeo, sequências gamificadas - e parte do princípio de que
+todos aprendem da mesma maneira. Não aprendem.
 
-## O modelo dos seis métodos
+## Porque um só método não chega
 
-Asterios Raptis, na sua série *Von Theorie zur Praxis* (Medium,
-2024), identifica seis métodos fundamentais de aprendizagem que
-cobrem a maior parte de como as pessoas realmente adquirem novos
-conhecimentos:
+Temas diferentes pedem métodos diferentes. Até o *mesmo* tema, em
+*fases diferentes de domínio*, pede métodos diferentes:
 
-| Método | Núcleo |
+- Não aborda a aprendizagem de uma nova regra gramatical da mesma
+  forma que o aperfeiçoamento do seu sotaque.
+- Não revê para um exame importante da mesma forma que explora um
+  tema por curiosidade.
+- Não recupera de um contratempo da mesma forma que mantém uma
+  sequência.
+
+Quem consegue alternar com fluidez entre métodos aprende mais
+depressa, retém durante mais tempo e esgota-se menos. O objetivo do
+AdaptiveLearner não é encontrar o seu Único Método Verdadeiro - é
+tornar a mudança de método barata, natural e pedagogicamente
+justificada.
+
+## Os seis métodos
+
+Escolhemos seis métodos que cobrem os eixos principais de como as
+pessoas realmente aprendem:
+
+| Método | Postura central |
 |---|---|
-| Dedutivo | Regra → aplicação |
-| Indutivo | Exemplos → regra |
-| Baseado em erros | Erro → compreensão |
-| Dialógico | Conversa → clareza |
-| Contextual | Situação → transferência |
-| Adaptativo por IA | Histórico → seleção dinâmica |
+| Dedutivo | Teoria primeiro - regras, depois exemplos |
+| Indutivo | Exemplos primeiro - derivar regras a partir de padrões |
+| Baseado em erros | Provocar erros e aprender com eles |
+| Dialógico | Troca em forma de conversa, pouca pressão |
+| Contextual | Cenários do mundo real, prática situada |
+| Adaptativo por IA | Deixar a IA escolher em cada turno |
 
-Nenhum deles é superior. Cada um tem condições sob as quais
-supera os outros. O sistema mede as suas condições e alinha-se
-com elas.
+Os primeiros cinco são pedagogicamente clássicos. O sexto é o
+reconhecimento honesto de que a IA consegue fazer algo que os humanos
+não conseguiam: escolher um método *por cada troca individual*, com
+base no que o aprendente acabou de fazer.
 
----
+[Os métodos em profundidade](six-methods.md)
 
-## Porquê a adaptação importa
+## O ciclo de sete passos
 
-As abordagens tradicionais de e-learning escolhem um método (na
-maioria das vezes: repetição flash + questionários) e aplicam-no
-a todos os utilizadores e tópicos. Isso produz resultados médios
-para utilizadores médios.
+Cada sessão percorre um ciclo de aprendizagem de 7 passos: Input,
+Tentativa, Erro, Feedback, Adaptação, Repetição, Integração. A maior
+parte da aprendizagem acontece entre Erro e Feedback (passos 3-4) - é
+aí que está o verdadeiro trabalho cognitivo. Os outros passos existem
+para dar aos erros algo contra que embater e um sítio onde assentar.
 
-O Adaptive Learner traça o seguinte:
+O ciclo não é uma linha de montagem. Os passos repetem-se, saltam-se
+ou recuam consoante tenha realmente compreendido a matéria ou não. A
+arquitetura de IA de duplo prompt (ver
+[O ciclo de sete passos](seven-steps.md)) decide em cada troca.
 
-1. **O seu perfil de aprendizagem** - quais métodos correspondem
-   ao seu estilo cognitivo (medido pelo teste de avaliação).
-2. **O seu estado de sessão** - stress, compreensão, adequação
-   do método (medidos em tempo real pelo avaliador de duplo
-   prompt).
-3. **A trajetória do tópico** - quais métodos produziram
-   progresso *para este tópico* nas últimas sessões.
+## Git para aprendizagem
 
-A confluência destas três fontes de dados orienta o método, a
-dificuldade e o passo do ciclo de cada sessão.
+Tomamos de empréstimo o modelo mental do Git para acompanhar o
+progresso:
 
----
+- **Commit** = o instantâneo de uma sessão (método, avaliações,
+  duração).
+- **Diff** = a diferença em relação à última sessão no mesmo tema.
+- **Branch** = uma mudança de método (passou de dedutivo para
+  dialógico na sessão 7).
+- **Histórico** = todo o seu rasto de aprendizagem, consultável e
+  visualizável.
 
-## O ciclo de 7 passos
+Não usamos o Git literalmente; usamos a sua disciplina de estado
+versionado, recuperável e comparável. O ChatGPT esquece a sua conversa
+no momento em que fecha o separador. O AdaptiveLearner guarda um
+instantâneo estruturado de cada sessão, para que as tendências surjam
+ao longo de semanas e meses.
 
-Cada sessão de aprendizagem segue um ciclo estruturado:
+[Rastreamento](tracking.md)
 
-```
-1. Input       ← o aprendente recebe material
-2. Tentativa   ← o aprendente aplica
-3. Erro        ← o equívoco torna-se visível
-4. Feedback    ← o princípio é explicado
-5. Adaptação   ← o aprendente ajusta
-6. Repetição   ← variações reforçam
-7. Integração  ← a ligação torna-se estável
-```
+## Os três pilares
 
-O avaliador de duplo prompt corre paralelamente. Após cada passo,
-uma segunda instância da IA pesa a compreensão do aprendente e
-sinaliza se o ciclo deve avançar, repetir ou mudar de método.
+Três categorias de ferramentas externas acompanham as sessões do
+AdaptiveLearner - não tentamos reinventá-las:
 
-→ [Ciclo de 7 passos em detalhe](seven-steps.md)
+1. **Repetição espaçada** (Anki) - para reter a longo prazo regras e
+   correções de erros.
+2. **Recordação ativa** (NotebookLM) - para construir conhecimento a
+   partir das suas próprias fontes.
+3. **Prompts de IA adaptativos** (Claude / ChatGPT / Gemini) - para
+   explicações pontuais e perguntas flexíveis.
 
----
+O cartão Recomendações de ferramentas do Painel ordena estas cinco
+ferramentas em função do seu perfil, para
+que veja em qual se deve apoiar no seu momento de aprendizagem atual.
 
-## O que isto não é
+[Ferramentas](tools.md)
 
-- **Não é um chatbot**. O prompt do sistema é diferente para cada
-  método × passo × idioma (42 células numa grelha). A IA age como
-  um professor, não como um assistente genérico.
-- **Não é um LMS**. Não há cursos, créditos ou certificados. É uma
-  ferramenta de aprendizagem, não um sistema de gestão.
-- **Não é um substituto do empenho**. O sistema adapta o caminho;
-  percorrê-lo é com o aprendente.
+## Porque isto importa
 
----
+A série de artigos *Von Theorie zur Praxis* no Medium é a base
+intelectual. O AdaptiveLearner é a tradução em engenharia: uma
+ferramenta que transforma os argumentos dos artigos numa prática
+diária. Os artigos explicam PORQUÊ seis métodos, PORQUÊ sete passos,
+PORQUÊ a mudança adaptativa. Esta aplicação dá-lhe um lugar para o
+fazer de facto.
 
-## A tensão que o sistema gere
-
-Cada par de métodos tem uma tensão produtiva:
-
-- **Dedutivo vs. indutivo** - clareza imediata vs. compreensão
-  mais profunda
-- **Baseado em erros vs. dialógico** - desafio vs. segurança
-- **Contextual vs. baseado em regras** - transferência vs.
-  solidez
-
-O sistema não elimina estas tensões - navega-as. Quando o stress
-é alto, muda para métodos mais seguros. Quando a confiança está
-sólida, aumenta a exigência. O objetivo é manter o aprendente na
-zona de desenvolvimento proximal: desafiado mas não
-sobrecarregado.
+Os artigos não são leitura obrigatória para usar a aplicação. Mas se
+quiser perceber porque a construímos assim, a fonte é essa. As ligações
+estão no README.

@@ -4,8 +4,8 @@
 
 ## Pré-requisitos
 
-- **Python 3.12+** (3.11 também funciona para o backend, mas os
-  plugins são testados com 3.12).
+- **Python 3.12** (a restrição do backend é `~3.12`; os pacotes dos
+  plugins ainda declaram `^3.11`).
 - **Node 24+** (exigido pelo Vite 8). Versões mais antigas do Node
   falharão no passo de compilação com `crypto.hash is not a function`.
 - **Poetry** para gestão de dependências Python. Instale com:
@@ -48,9 +48,10 @@ camadas (maior prioridade ganha):
 3. **Padrões** em `backend/config/app.yaml`.
 
 Mais a resolução de chave de IA por fornecedor por cima:
-**env > secrets.yaml > coluna DB encriptada com Fernet** (definida
-via a interface de Definições), exposta à interface como o campo
-`key_source_*` em `UserSettingsOut`.
+**env > secrets.yaml > coluna DB antiga encriptada com Fernet**. A
+interface de Configurações escreve em `secrets.yaml`; a coluna só é
+lida para chaves mais antigas. A origem é exposta à interface como o
+campo `key_source_*` em `UserSettingsOut`.
 
 O único segredo obrigatório é `ADAPTIVE_LEARNER_SECRET_KEY` -
 utilizado para encriptar as chaves de API do utilizador em repouso
@@ -97,8 +98,8 @@ Testes E2E:
 cd e2e && npx playwright test
 ```
 
-16 ficheiros de especificação smoke na v1.20.0: landing, integração
-+ avaliação, sessão (SSE em 3 partes), currículo, definições,
+Os ficheiros de especificação smoke cobrem: landing, integração +
+avaliação, sessão (SSE em 3 partes), currículo, configurações,
 viewports mobile, emparelhamento de sincronização, ciclo de backup,
 auto-loop multi-ciclo, importação + análise, exportação MD,
 filtro de assuntos/etiquetas, notas em rich-text, seletor de modelo.
@@ -113,11 +114,11 @@ cd frontend && bun run lint                 # ESLint
 cd frontend && bun run format               # Prettier
 ```
 
-Até a reformatação única de #3270, `bun run format`
-reescreve quase toda a árvore `src/`; não o execute como
-passo de rotina.
+Execute `bun run format` antes do push: a CI bloqueia quando o código
+não está formatado com o Prettier, e nenhum gancho pré-commit executa o
+Prettier.
 
-Os ganchos pré-commit impõem verificações de ruff + formatador em
+Os ganchos pré-commit executam o ruff (lint e formatação) e o ESLint em
 cada commit:
 
 ```bash

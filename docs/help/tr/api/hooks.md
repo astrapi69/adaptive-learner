@@ -43,12 +43,12 @@ Dönüş şekli:
 ## calculate_profile
 
 ```python
-@hookspec(firstresult=True)
+@hookspec
 def calculate_profile(answers: list[dict]) -> dict[str, float]:
     """Ham cevapları 6 yöntemli profile topla.
 
     Uygulayan: değerlendirme eklentisi.
-    firstresult: tam olarak bir eklenti profili hesaplar.
+    Bugün profili tam olarak bir eklenti hesaplar.
     """
 ```
 
@@ -276,9 +276,11 @@ Dönüş şekli:
 | Hookspec | Mod | Neden |
 |---|---|---|
 | get_assessment_questions | liste (etkin firstresult) | Şu anda bir paket; gelecekte adlandırılmış paketler kaydedilebilir |
-| calculate_profile | firstresult | Tam olarak bir algoritma |
+| calculate_profile | liste (etkin firstresult) | Şu anda bir algoritma |
 | create_session_prompt | firstresult | Tam olarak bir istem oluşturucu |
 | ai_complete | firstresult | Eşleşen sağlayıcı çağrıya sahip |
+| ai_complete_async | firstresult | Aynısı, olay döngüsünü engellemeden |
+| ai_complete_stream | firstresult | Aynısı, token token |
 | recommend_method_switch | liste | Birden fazla eklenti önerebilir |
 | on_session_complete | liste | Yan etkiler yayılır |
 | get_progress_summary | liste | Ad alanı dilimleri birleşir |

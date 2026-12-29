@@ -1,8 +1,8 @@
 # Datenmodelle
 
 Die **SQLAlchemy-Models** in
-`backend/app/models/__init__.py`, mit ihren Wire-Shape-
-Pydantic-Schemas. Die Sync-Oberfläche umfasst jede Tabelle in
+`backend/app/models/__init__.py`, mit ihren
+Wire-Shape-Pydantic-Schemas. Die Sync-Oberfläche umfasst jede Tabelle in
 `sync_service.ALL_SYNC_TABLES`.
 
 Die ursprünglichen 14 Models von v0.7.0 sind unten im Detail
@@ -42,7 +42,11 @@ Beziehungen: `projects`, `curriculums`, `profiles`,
 
 Das Wire-Schema (`UserSettingsOut`) ersetzt die drei
 `api_key_*`-Felder mit `has_<provider>_key: bool`-Booleans -
-Klartext fließt nie zurück zum Client.
+Klartext fließt nie zurück zum Client. Seit v1.20.0 /
+Phase 34 trägt das Wire-Schema zusätzlich
+`key_source_<provider>: ApiKeySource` (Enum:
+`env | secrets_yaml | settings | none`) und meldet damit,
+welche Schicht der Resolver gewählt hat.
 
 ## LearningProject
 
@@ -138,8 +142,8 @@ Inline-Notizblock-Feature in einer späteren Phase.
 | duration_minutes | integer | aus ended_at - started_at berechnet |
 | committed_at | datetime | |
 
-Geschrieben vom `on_session_complete`-Hookimpl des Tracking-
-Plugins, wenn eine Session mit Bewertung beendet wird.
+Geschrieben vom `on_session_complete`-Hookimpl des
+Tracking-Plugins, wenn eine Session mit Bewertung beendet wird.
 
 ## StepEvaluation
 

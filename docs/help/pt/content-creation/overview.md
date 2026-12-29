@@ -35,10 +35,12 @@ O **Criador de Lições** em `/create-lesson` é um assistente de
   seletor de tipos de exercício; carregas o clip de áudio como
   ficheiro (incorporado na lição) ou indicas um caminho de asset.
   A lição é automaticamente marcada como dependente de extensões.
-- O **assistente de autoria de extensões** cria com apoio de IA
-  todos os cinco tipos de exercício de extensão (categorização,
-  correção de erros, compreensão de leitura, questionário
-  avaliado, ditado).
+- O **assistente de autoria de extensões** cria dez dos doze tipos de
+  exercício de extensão (categorização, correção de erros,
+  compreensão de leitura, questionário avaliado, ditado, descrição de
+  imagem, falar e gravar, ordenação, Parsons, zonas). Para a
+  compreensão de leitura, a IA pode sugerir um texto: **Sugerir um
+  texto com IA**.
 - **Modelos** (Vazio / Vocabulário / Gramática / Conversação) e
   **autoguardar de rascunhos**.
 - **Pré-visualização** no visualizador de lições real antes de
@@ -54,7 +56,7 @@ O **Criador de Lições** em `/create-lesson` é um assistente de
   salvar"** lista-os com os valores atuais em **"Necessário para
   compartilhar"**.
 
-Existem pontos de entrada no Navegador de Conteúdo e no Dashboard.
+Existem pontos de entrada no Navegador de Conteúdo e no Painel.
 
 #### Criar um texto com lacunas com banco de palavras {#word-bank-exercise}
 
@@ -113,7 +115,7 @@ Se escreves lições como ficheiro, o banco de palavras é aí
 `cloze_mode: "tiles"`, vê
 [Criar conteúdos de lições (programador)](../developer/authoring-content.md).
 
-#### Importar uma tabela
+#### Importar uma tabela {#import-table}
 
 Se já tens o teu vocabulário no Excel, no LibreOffice ou no Google
 Sheets, não precisas do assistente: **Conteúdo > Importar > Importar
@@ -135,7 +137,7 @@ em lições prontas em **Minhas lições**, sem chave de IA.
 - Uma tabela precisa de pelo menos 4 cartões. As tabelas longas são
   distribuídas por várias lições com 10 cartões no máximo.
 
-#### Lição de conhecimento a partir de texto (modo livro)
+#### Lição de conhecimento a partir de texto (modo livro) {#book-mode}
 
 O quinto cartão de modelo, **«Lição de conhecimento a partir de
 texto»**, inicia um fluxo próprio de 3 passos (Metadados → Texto do
@@ -185,6 +187,36 @@ Um **kit inicial** pronto para observar e copiar é
 
 ---
 
+## Funções das palavras: melhores textos com lacunas
+
+Ao editares um cartão, podes marcar palavras concretas da frente com a
+sua função gramatical: artigo, substantivo, verbo, adjetivo, preposição,
+marca de género ou marca de tempo.
+
+A vantagem nota-se nos exercícios. Sem anotações, um exercício de lacunas
+escolhe a lacuna pela posição; com elas, escolhe uma palavra cuja função
+corresponde ao erro e vai buscar as respostas erradas a essa mesma
+função. Uma lacuna qualquer passa a ser uma que treina o que realmente
+correu mal.
+
+Aplicam-se duas regras:
+
+- A palavra tem de aparecer **exatamente** assim na frente, com as mesmas
+  maiúsculas e minúsculas. Caso contrário, o exercício não a encontraria
+  mais tarde e a anotação não teria efeito; por isso, o editor recusa uma
+  entrada dessas.
+- Um cartão tem no máximo dez funções.
+
+**Sugerir funções** preenche a lista por ti, mas só com artigos e
+preposições. Estas classes de palavras são contáveis, por isso uma
+correspondência é uma consulta e não um palpite. Substantivos, verbos e
+adjetivos não são sugeridos de propósito: uma função mal atribuída seria
+pior do que nenhuma, porque o exercício iria então buscar as respostas
+erradas à classe de palavras errada. Essas acrescentas tu, e podes
+alterar ou remover cada sugestão.
+
+---
+
 ## Partilhar por Pull Request
 
 Partilhar uma lição cria um verdadeiro **Pull Request** (Fork →
@@ -200,6 +232,8 @@ ela nunca bloqueia a partilha.
 
 ## Páginas relacionadas
 
+- [Importar lições](importing.md) - cada forma de importar com exemplos: lição de IA,
+  tabela de vocabulário, uma lição recebida
 - [Criar lições com uma IA](ai-authoring.md) - ligações públicas e um prompt para instruir uma IA de chat
 - [Criar conteúdos de lições (programador)](../developer/authoring-content.md) - detalhes do esquema, assets, cartões de código/fórmula
 - [Recomendações de livros](books.md) - manter `books.yaml`

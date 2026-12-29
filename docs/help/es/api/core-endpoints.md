@@ -152,8 +152,8 @@ de vuelta):
 ```
 
 Valores de `key_source_*`: `env` (var de entorno establecida y valor
-diferente del yaml), `secrets_yaml` (valor coincide con yaml O
-hidratado-desde-env-a-yaml), `settings` (columna Fernet en BD), `none`.
+diferente del yaml), `secrets_yaml` (el valor coincide con el yaml O
+se cargó en el entorno desde el yaml), `settings` (columna Fernet en BD), `none`.
 
 ```
 PATCH /api/settings/{user_id}

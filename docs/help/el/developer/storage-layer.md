@@ -1,10 +1,23 @@
 # Επίπεδο αποθήκευσης
 
-Το επίπεδο αποθήκευσης v0.7.0 (`frontend/src/storage/`) δίνει στο
+Το επίπεδο αποθήκευσης (`frontend/src/storage/`) δίνει στο
 frontend δύο εναλλάξιμα backends πίσω από ένα ενιαίο συμβόλαιο.
 Το συμβόλαιο βρίσκεται στο
 `frontend/src/storage/types/core/service.ts`· η λίστα namespaces εκεί
 είναι η αναφορά.
+
+## Διάταξη φακέλων
+
+Το `storage/` έχει στη ρίζα του τις δύο υλοποιήσεις του
+`IStorageService` και το factory, ενώ η μεταφερμένη λογική είναι
+ομαδοποιημένη σε δέκα υποφακέλους ανά αρμοδιότητα:
+
+- Ρίζα: `api-storage.ts` (ApiStorage), `dexie-storage.ts`
+  (DexieStorage), `index.ts` (το factory `getStorage()`).
+- Υποφάκελοι: `ai/`, `anki/`, `backup/`, `content/`, `dexie/`,
+  `gamification/`, `lessons/`, `services/`, `sync/`, `types/`
+  (και το ίδιο το `types/` χωρίζεται σε `content/`, `core/`,
+  `integrations/`, `learning/`).
 
 ## IStorageService
 
@@ -15,7 +28,7 @@ frontend δύο εναλλάξιμα backends πίσω από ένα ενιαί�
 ```typescript
 export interface IStorageService {
   readonly mode: StorageMode;
-  health(): Promise<HealthInfo>;
+  health(): Promise<{ status: string; version: string; debug: boolean }>;
   // Core
   i18n: II18nNamespace;
   users: IUsersNamespace;
@@ -29,20 +42,29 @@ export interface IStorageService {
   topics: ITopicsNamespace;
   lessons: ILessonsNamespace;
   plugins: IPluginsNamespace;
+  imports: IImportsNamespace;
   system: ISystemNamespace;
-  // Phase 12+
+  // Backup + export
   backup: IBackupNamespace;
   export: IExportNamespace;
-  imports: IImportsNamespace;
-  // Phase 22 - taxonomy
+  // Taxonomy
   subjects: ISubjectsNamespace;
   tags: ITagsNamespace;
   projectTaxonomy: IProjectTaxonomyNamespace;
-  // Phase 29-32 - gamification + exports
+  // Gamification + exports
   gamification: IGamificationNamespace;
   anki: IAnkiNamespace;
-  notebooklm: INotebookLmNamespace;
   pronunciation: IPronunciationNamespace;
+  notebooklm: INotebookLmNamespace;
+  // Content + learning
+  contentLoader: IContentLoaderNamespace;
+  lessonProgress: ILessonProgressNamespace;
+  elementErrors: IElementErrorsNamespace;
+  pluginSettings: IPluginSettingsNamespace;
+  learningRepo: ILearningRepoNamespace;
+  missions: IMissionsNamespace;
+  github: IGitHubNamespace;
+  reset(confirmation: string): Promise<{ reset: true; tables_cleared: number }>;
 }
 ```
 
@@ -53,36 +75,112 @@ export interface IStorageService {
 ## ApiStorage
 
 Το `storage/api-storage.ts` είναι λεπτό pass-through στο `api.*`.
-Κάθε μέθοδος αναθέτει 1:1. Η συμπεριφορά είναι πανομοιότυπη με
-αυτή του v0.6.0.
+Κάθε μέθοδος αναθέτει 1:1.
 
 ## DexieStorage
 
 Το `storage/dexie-storage.ts` αποθηκεύει τα πάντα στο IndexedDB
-μέσω Dexie 4.4.2. Το σχήμα στο `storage/dexie/db.ts`
+μέσω Dexie 4. Το σχήμα στο `storage/dexie/db.ts`
 αντικατοπτρίζει τα μοντέλα SQLAlchemy και προσθέτει stores που
 υπάρχουν μόνο στο πρόγραμμα περιήγησης· ποιο store αντιστοιχεί σε
 ποιον πίνακα, ανά περιοχή, το δείχνει η σελίδα
 [Μοντέλο δεδομένων](data-model.md).
 
-Υπο-modules στο `storage/` φέρουν τη μεταφερμένη λογική:
+Το `DexieStorage` ΔΕΝ είναι ένα τεράστιο αρχείο. Χωρίζεται σε modules
+namespace ανά τομέα, ομαδοποιημένα ανά αρμοδιότητα. Η μηχανή Dexie, τα
+γενικά namespaces CRUD και οι μεταναστεύσεις σχήματος βρίσκονται στο
+`storage/dexie/`:
 
 | Module | Αρμοδιότητα |
 |---|---|
-| `assessment.ts` | Πακέτο 12 ερωτήσεων + υπολογιστής προφίλ |
-| `prompts.ts` | Πίνακας system-prompt 42 κελιών |
-| `step-evaluator.ts` | Θύρα αξιολόγησης βήματος διπλής προτροπής |
-| `session-flow.ts` | Ενορχήστρωση έναρξης + μηνύματος |
-| `tracking.ts` | Αθροιστής + buildCommitFromSession |
-| `tools.ts` | rankTools + buildSpacedRecommendations |
-| `ai-providers.ts` | HTTP clients Anthropic/OpenAI/Gemini |
+| `dexie/db.ts` | Μηχανή βάσης δεδομένων Dexie + εκδόσεις σχήματος |
+| `dexie/db-migrations.ts` | προσθετικές μεταναστεύσεις προς τα εμπρός |
+| `dexie/db-rows.ts` / `dexie/dexie-rows.ts` | μορφές γραμμών + γενικό CRUD |
+| `dexie/dexie-users.ts` | namespaces users + projects |
+| `dexie/dexie-settings.ts` | namespace settings |
+| `dexie/dexie-session.ts` | ενορχήστρωση συνεδρίας |
+| `dexie/dexie-curricula.ts` | curricula + topics |
+| `dexie/dexie-taxonomy.ts` | subjects + tags + projectTaxonomy |
+| `dexie/dexie-imports.ts` | namespace imports |
+| `dexie/dexie-user-data.ts` | συνεισφορές, δικές σου διαδρομές μάθησης, κατάσταση πλεονασμού γλωσσών |
+| `dexie/badges-data.ts` | ενσωματωμένος κατάλογος αρχικών σημάτων |
+
+Τα namespaces Dexie που αφορούν έναν τομέα βρίσκονται μαζί με τη λογική
+του τομέα τους αντί στο `dexie/`:
+
+| Module | Αρμοδιότητα |
+|---|---|
+| `gamification/dexie-gamification.ts` | XP / σήματα / σερί |
+| `gamification/lesson-xp-dexie.ts` | κανόνας XP μαθημάτων |
+| `gamification/missions-dexie.ts` | ημερήσιες αποστολές |
+| `lessons/lesson-progress-dexie.ts` | πρόοδος μαθημάτων |
+| `lessons/element-errors-dexie.ts` | παρακολούθηση λαθών ανά στοιχείο (SRS) |
+| `content/content-loader-dexie.ts` | σύνολα περιεχομένου |
+
+Η μεταφερμένη λογική ΤΝ + συνεδρίας βρίσκεται στο `storage/ai/`:
+
+| Module | Αρμοδιότητα |
+|---|---|
+| `ai/prompts.ts` | Πίνακας system-prompt 42 κελιών |
+| `ai/step-evaluator.ts` | Θύρα αξιολόγησης βήματος διπλής προτροπής |
+| `ai/session-flow.ts` | Ενορχήστρωση έναρξης + μηνύματος |
+| `ai/ai-providers.ts` | HTTP clients Anthropic/OpenAI/Gemini |
+
+Η λογική assessment / tracking / tools βρίσκεται στο
+`storage/services/`:
+
+| Module | Αρμοδιότητα |
+|---|---|
+| `services/assessment.ts` | Πακέτο 12 ερωτήσεων + υπολογιστής προφίλ |
+| `services/tracking.ts` | Αθροιστής + buildCommitFromSession |
+| `services/tools.ts` | rankTools + buildSpacedRecommendations |
 
 Δεδομένα bundle βρίσκονται στο `frontend/src/data/`:
 
 - `assessment-questions.json` - εξαγόμενο αυτούσιο από τη λίστα
-  `QUESTIONS` του backend (12 ερωτήσεις × 4 απαντήσεις × 5 γλώσσες).
+  `QUESTIONS` του backend (12 ερωτήσεις, πολύγλωσσες).
 - `session-prompts.json` - εξαγόμενο αυτούσιο από το dict `_PROMPTS`
-  του backend (6 μέθοδοι × 7 βήματα × 2 γλώσσες).
+  του backend (6 μέθοδοι × 7 βήματα).
+
+## Ακεραιότητα δεδομένων στο Dexie
+
+Το IndexedDB είναι ασύγχρονο και μοιράζεται σε πολλές καρτέλες, οπότε
+ένα απλοϊκό get-spread-put χάνει ταυτόχρονες ενημερώσεις. Το DexieStorage
+χρησιμοποιεί:
+
+- **Ατομική μεταβολή, ποτέ αφύλακτο read-modify-write.**
+  `table.modify(...)` για επιτόπου ενημερώσεις πεδίων και
+  `db.transaction("rw", ...)` γύρω από ένα `update` πλήρους
+  αντικατάστασης.
+- **Μοναδικά ευρετήρια ως δίχτυ ασφαλείας στο επίπεδο της βάσης** (π.χ.
+  `&user_id` στα singletons, `&key` στα σήματα, το σύνθετο
+  `&[user_id+badge_id]` στο `userBadges`).
+- **Προσθετικές μεταναστεύσεις προς τα εμπρός.** Ένα νέο ευρετήριο ή
+  ένας νέος πίνακας ανεβάζει την έκδοση σχήματος του Dexie· η αναβάθμιση
+  συμπληρώνει τις υπάρχουσες γραμμές / αφαιρεί τα διπλότυπα. Τα stores
+  μιας υπάρχουσας έκδοσης δεν αλλάζουν ποτέ επιτόπου - προστίθεται μια
+  νέα `version(n)`.
+
+## Μορφή αντιγράφου ασφαλείας
+
+Το αντίγραφο ασφαλείας είναι ένα αρχείο `.alb` - ένα ZIP, όχι ένα
+μοναδικό dump JSON. Δίπλα στα δεδομένα των πινάκων φέρει μπλοκ που το
+frontend συλλέγει και εφαρμόζει το ίδιο και στις δύο λειτουργίες
+αποθήκευσης (η λίστα είναι στο
+`frontend/src/lib/backup/portableBackup.ts`), για παράδειγμα το
+στιγμιότυπο του localStorage, το `plugin_settings` (όπως συνδεδεμένα
+αποθετήρια περιεχομένου, εξαργυρωμένες προσκλήσεις, ο διακόπτης του
+Αποθετηρίου μάθησης· το token ενός αποθετηρίου και ο φάκελος
+αποθετηρίου δεν ταξιδεύουν) και το `ai_validation_results`
+(αποθηκευμένες αναφορές ελέγχου περιεχομένου με ΤΝ, κενό στη λειτουργία
+API). Κάθε διαδρομή πλήρους αντιγράφου περνά από το
+`exportPortableBackup` / `restoreClientSnapshots`· η λογική των πινάκων
+βρίσκεται στο `storage/backup/`. Ένα κατεβασμένο σύνολο που η πηγή του
+το προσφέρει ακόμη ταξιδεύει στο `content_set_refs` (πηγή, id συνόλου,
+έκδοση) αντί στο `content_sets`, και η επαναφορά το κατεβάζει ξανά· τα
+δικά σου σύνολα και τα σύνολα που τίποτα άλλο δεν θα μπορούσε να φέρει
+πίσω μένουν στο `content_sets`
+(`frontend/src/lib/backup/references/contentReferences.ts`).
 
 ## Προσθήκη τρίτου storage backend
 
@@ -96,7 +194,8 @@ if (mode === "supabase") {
 }
 ```
 
-Πρόσθεσε τη λειτουργία στον τύπο `StorageMode`:
+Πρόσθεσε τη λειτουργία στον τύπο `StorageMode` στο
+`storage/types/core/service.ts`:
 
 ```typescript
 export type StorageMode = "api" | "dexie" | "supabase";
@@ -144,7 +243,7 @@ export type StorageMode = "api" | "dexie" | "supabase";
 από κρυπτογράφηση Fernet σε ηρεμία (`ADAPTIVE_LEARNER_SECRET_KEY`).
 Το ApiStorage δεν βλέπει ποτέ το cleartext.
 
-Από v1.20.0 / Phase 34, και οι δύο λειτουργίες εκθέτουν επίσης
+Και οι δύο λειτουργίες εκθέτουν επίσης
 μια απόδοση πηγής ανά πάροχο
 (`UserSettings.key_source_anthropic | openai | gemini`) ώστε το UI
 να αποδίδει "Key from: secrets.yaml" / "environment" / "Settings".
@@ -156,11 +255,16 @@ export type StorageMode = "api" | "dexie" | "supabase";
 
 Το `storage/index.ts` επιλύει τη λειτουργία με αυτή τη σειρά:
 
-1. `localStorage["adaptive-learner.storage_mode"]` - επιλογή
-   χρήστη από Ρυθμίσεις.
-2. `VITE_STORAGE_MODE` - προεπιλογή χρόνου build (το GH Pages
-   το ορίζει σε `"dexie"`).
-3. Εναλλακτική: `"api"`.
+1. `VITE_STORAGE_MODE === "dexie"` κατά το build - μια ανάπτυξη μόνο με
+   Dexie (GH Pages / εγκατεστημένη PWA) δεν έχει backend, οπότε αυτό
+   είναι δεσμευτικό και υπερισχύει κάθε αποθηκευμένης προτίμησης. Μια
+   παλιά αποθηκευμένη επιλογή `"api"` δεν θα μπορούσε ποτέ να
+   ικανοποιηθεί εκεί και θα έδινε 404 σε κάθε αίτημα.
+2. `localStorage["adaptive-learner.storage_mode"]` - η επιλογή του
+   χρήστη από τις Ρυθμίσεις, που εξετάζεται μόνο όταν το build ΔΕΝ είναι
+   build μόνο με Dexie.
+3. `VITE_STORAGE_MODE` (οποιαδήποτε άλλη τιμή) - προεπιλογή χρόνου build.
+4. Εναλλακτική: `"api"` (προεπιλογή τοπικής ανάπτυξης).
 
 Το αποτέλεσμα αποθηκεύεται για τη διάρκεια ζωής της σελίδας.
 Ο κώδικας τεστ μπορεί να επαναφέρει μέσω `_resetStorageCacheForTests()`.

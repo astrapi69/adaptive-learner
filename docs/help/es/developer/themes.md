@@ -47,7 +47,7 @@ permanecen sin cambios.
   tema guardado **antes del primer paint** (sin parpadeo). Refleja
   la resolución del hook; mantenlos sincronizados.
 - Los gráficos (Recharts) no pueden leer variables CSS en
-  atributos SVG, por lo que `lib/chartTheme.ts` + `useChartTheme`
+  atributos SVG, por lo que `lib/theme/chartTheme.ts` + `useChartTheme`
   leen los valores computados de los tokens y vuelven a leerlos al
   cambiar `data-theme`.
 
@@ -76,7 +76,7 @@ de tokens está en
    `cp theme-dark.css theme-midnight.css`, y cambia el selector a
    `[data-theme="midnight"]`. Conserva **cada** token; cambia solo
    los valores. Nada de estilos de componentes aquí.
-2. **Regístralo** en `lib/themes.ts`: añade a `THEMES` una entrada
+2. **Regístralo** en `lib/theme/themes.ts`: añade a `THEMES` una entrada
    `ThemeMeta` (id, `label` en inglés, `family` light|dark y un
    `swatch` para la vista previa de Ajustes) y agrega la id a la
    unión `ThemeId`.
@@ -84,10 +84,10 @@ de tokens está en
    orden solo cuenta en relación con el claro).
 4. **Permítelo en el guard de pre-paint**: agrega la id al array
    `valid` en el `<script>` en línea de `index.html`.
-5. **i18n**: añade `ui.themes.midnight` en los ocho catálogos bajo
+5. **i18n**: añade `ui.themes.midnight` en cada catálogo bajo
    `backend/config/i18n/*.yaml` y ejecuta `make sync-i18n`.
-6. **Comprueba**: `bunx vitest run src/styles/themes src/styles/contrast`
-   - los pins de completitud y de contraste deben seguir en verde
+6. **Comprueba**: `bunx vitest run src/styles/themes src/styles/contrast`.
+   Los pins de completitud y de contraste deben seguir en verde
    (ajusta los valores hasta que el contraste cumpla AA en el tema
    nuevo).
 

@@ -147,8 +147,8 @@ the wrong question, because it never reaches the code, or because its
 fixture contains nothing. This repository has paid for that lesson
 more than once:
 
-- Five consecutive "fixed" backup releases (#49, #57, #64, #115,
-  #117) each shipped with passing unit tests, and none of them
+- Five consecutive "fixed" backup releases (#49, #57, #64, #115, #117)
+  each shipped with passing unit tests, and none of them
   produced a working export/import round-trip in the real app.
   Green, and wrong: the tests asked a question the real data never
   asked. That history is why the manual backup round-trip gate
@@ -222,8 +222,8 @@ make test                                                     # the full gate be
 
 The frontend equivalent of the tight loop is
 `cd frontend && bunx vitest run src/path/to/file.test.tsx`. The
-pre-commit hook runs the backend smoke suite on every commit either
-way, and `make test` must be green after every change.
+pre-commit hooks run no tests, so run `make test` yourself: it must
+be green after every change.
 
 ## Backend pytest
 

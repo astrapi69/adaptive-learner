@@ -11,8 +11,7 @@ O Adaptive Learner segue o Versionamento Semântico 2.0.0:
 - **Maior (X.0.0)** - alterações incompatíveis na API ou
   arquitetura. Reservado para grandes mudanças futuras.
 - **Menor (X.Y.0)** - novas funcionalidades, compatíveis com
-  versões anteriores. Padrão para cada conclusão de fase (estamos
-  na v1.20.0 / 34 fases lançadas).
+  versões anteriores. Padrão para cada conclusão de fase.
 - **Correção (X.Y.Z)** - correções de bugs, compatíveis com
   versões anteriores. Cadeias de hotfix.
 
@@ -21,16 +20,16 @@ utilizadas. Os lançamentos são sempre estáveis.
 
 ## O caminho
 
-1. **Em develop, por pull request**: as notas `changelog/releases/vX.Y.Z.md`, a seção "Novidades" das páginas de ajuda e as atualizações de dependências. Sem o arquivo de notas o workflow não inicia.
+1. **Em develop, por pull request**: as notas `changelog/releases/vX.Y.Z.md`, a secção "Novidades" das páginas de ajuda e as atualizações de dependências. Sem o ficheiro de notas o workflow não arranca.
 2. **Ensaiar**: `gh workflow run release.yml -f version=X.Y.Z -f stage=prepare` corta, define a versão e verifica no runner, e não envia nada.
 3. **Cortar**: `gh workflow run release.yml -f version=X.Y.Z -f stage=prepare -f push_branch=true`. Com a verificação verde, o branch `release/X.Y.Z` é enviado; a partir daí develop fica congelado.
 4. **Verificar o branch**: a construção da imagem, a análise de segurança, a verificação WebKit, a comparação visual e as três construções do launcher são disparadas no branch de lançamento. Um branch enviado por um workflow não inicia nenhuma delas sozinho.
 5. **Finalizar**: `gh workflow run release-finish.yml --ref release/X.Y.Z -f version=X.Y.Z` faz o merge em `main` sem fast-forward, cria a tag no commit de merge, abre o pull request que devolve o lançamento a develop e cria o lançamento do GitHub como rascunho.
 6. **Publicar**: `publish-image.yml` publica e verifica a imagem, os binários do launcher das construções verdes de `main` são anexados, e só então o rascunho fica visível.
 
-### A versão é definida em um só lugar
+### A versão é definida num só lugar
 
-`backend/pyproject.toml` é a única fonte. O corte a define e `make sync-versions` escreve todos os outros arquivos com campo de versão (o conjunto completo é `collect_targets()` em `scripts/sync_versions.py`). Ninguém edita um campo de versão à mão. `release-gate.yml` verifica os pins de novo na tag.
+`backend/pyproject.toml` é a única fonte. O corte define-a e `make sync-versions` escreve todos os outros ficheiros com campo de versão (o conjunto completo é `collect_targets()` em `scripts/sync_versions.py`). Ninguém edita um campo de versão à mão. `release-gate.yml` verifica os pins de novo na tag.
 
 ### O que inicia o quê
 
@@ -38,7 +37,7 @@ utilizadas. Os lançamentos são sempre estáveis.
 - a tag: `release-gate.yml`
 - o rascunho do lançamento: nada; a imagem e os binários vêm do passo de publicação
 
-`coverage.yml` não roda no push; roda toda noite e sob demanda (`gh workflow run coverage.yml --ref main`).
+`coverage.yml` não é executado no push; é executado todas as noites e a pedido (`gh workflow run coverage.yml --ref main`).
 
 ## Versões de plugins
 

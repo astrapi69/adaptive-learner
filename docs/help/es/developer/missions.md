@@ -21,7 +21,7 @@ seguimiento.
 
 ## Flujo
 
-1. El widget del dashboard (o la finalización de una lección) llama a
+1. El widget del panel (o la finalización de una lección) llama a
    `getStorage().missions.getDaily(userId, {todayIso})`.
 2. Si no existen filas para ese día local, el generador asigna un
    conjunto nuevo (con semilla `userId + date`, excluyendo el del día anterior).

@@ -24,10 +24,218 @@ assessment, os fornecedores de IA (anthropic / openai / gemini /
 perplexity), session, tracking, tools, gamification, anki,
 notebooklm, learning-repo, content-loader e missions.
 
+## Desenvolvimento guiado por testes: o fluxo de trabalho
+
+Tudo o que vem depois desta secção descreve a infraestrutura: que
+runner chamar, como simular, onde o CI corre o quê. Esta secção
+descreve a ordem do trabalho. A norma vinculativa está no catálogo de
+regras do repositório (`.claude/rules/tdd.md` e a secção Tests de
+`.claude/rules/coding-standards.md`); esta página explica o fluxo e
+percorre um ciclo real. Onde os dois divergem, vale o catálogo de
+regras.
+
+O ciclo é Red-Green-Refactor:
+
+1. **RED** - escreva um teste que descreve o comportamento pretendido e
+   execute-o. Tem de falhar, e tem de falhar pela razão esperada.
+2. **GREEN** - escreva o código mínimo que o faz passar. Nada "para
+   mais tarde".
+3. **REFACTOR** - arrume nomes, duplicação, formatação. Os testes
+   continuam verdes e não são tocados.
+
+### Quando se aplica a obrigação
+
+Em toda a alteração com comportamento: um novo caminho de código, uma
+condição, um cálculo, uma validação, um mapeamento. As correções de
+bugs são o caso mais rigoroso: uma correção sem um teste que primeiro
+falhou não é uma correção provada. O teste de reprodução é escrito
+antes da correção e fica depois no repositório como pino de regressão.
+
+Não se aplica a simples mudanças de nome, a refatorações mecânicas já
+cobertas por testes existentes (a prova é a suíte continuar verde), a
+formatação, a configuração sem lógica nem a documentação.
+
+### Um ciclo real deste repositório
+
+O exemplo é o auxiliar de release `scripts/bump_roadmap_header.py` <!-- doc-ref-exempt: retired 2026-12-15, kept as a worked TDD example -->
+com a sua suíte `backend/tests/test_bump_roadmap_header.py`. Foi <!-- doc-ref-exempt: retired 2026-12-15, kept as a worked TDD example -->
+escolhido porque o seu estado vermelho é inequívoco e não exige
+conhecimento do domínio: o módulo a testar ainda não existia, e o caso
+de erro decisivo é um ficheiro em falta.
+
+O auxiliar e a sua suíte foram removidos em 2026-12-15, quando o
+`STATUS.md` passou a ser o único sítio para o estado do projeto e os
+cabeçalhos datados do roadmap desapareceram. O ciclo abaixo fica como
+estava: mostra os passos, que não dependem de a ferramenta ainda
+existir.
+
+**O que se ia construir**, em duas frases: `docs/ROADMAP.md` e
+`docs/backlog.md` abrem com uma entrada datada em prosa "Current state"
+que tinha ficado desatualizada em cinco releases seguidas. O auxiliar
+põe à frente a versão publicada como nova entrada (com o resumo tirado
+das notas de release), passa a entrada anterior para a cadeia das
+anteriores, e tem de recusar com um erro claro quando falta o ficheiro
+das notas de release ou a âncora do cabeçalho.
+
+**Primeiro o teste.** A fixture constrói a forma real do repositório em
+`tmp_path` (um `backend/pyproject.toml` com a versão canónica, os dois
+ficheiros com cabeçalho, um ficheiro de notas de release), e os testes
+usam o ponto de entrada da CLI, não funções internas:
+
+```python
+@pytest.fixture()
+def fake_repo(tmp_path: Path) -> Path:
+    """Build a minimal repo layout the script operates on."""
+    (tmp_path / "backend").mkdir()
+    (tmp_path / "backend" / "pyproject.toml").write_text(
+        '[tool.poetry]\nname = "adaptive_learner"\nversion = "2.7.0"\n',
+        encoding="utf-8",
+    )
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    (docs / "ROADMAP.md").write_text(ROADMAP_TEMPLATE, encoding="utf-8")
+    (docs / "backlog.md").write_text(BACKLOG_TEMPLATE, encoding="utf-8")
+    releases = tmp_path / "changelog" / "releases"
+    releases.mkdir(parents=True)
+    (releases / "v2.7.0.md").write_text(CHANGELOG_BODY, encoding="utf-8")
+    return tmp_path
+
+
+def test_bump_prepends_current_state_and_demotes_prior_when_stale(
+    fake_repo: Path,
+) -> None:
+    exit_code = bump_roadmap_header.main(["--repo-root", str(fake_repo), "--date", "2026-07-30"])
+    assert exit_code == 0
+
+    roadmap = (fake_repo / "docs" / "ROADMAP.md").read_text(encoding="utf-8")
+    assert roadmap.count("Current state:") == 1
+    assert "Current state: **v2.7.0 (released 2026-07-30 - " in roadmap
+    assert (
+        "see changelog/releases/v2.7.0.md).** Recent prior: **v2.6.1 (released 2026-07-24"
+        in roadmap
+    )
+    assert "Recent prior: **v2.6.0" in roadmap
+```
+
+O caso de erro para o qual o auxiliar existe: falta o ficheiro das
+notas de release, por isso a execução tem de falhar em vez de escrever
+uma meia verdade nos cabeçalhos.
+
+```python
+def test_bump_fails_when_changelog_missing(fake_repo: Path) -> None:
+    (fake_repo / "changelog" / "releases" / "v2.7.0.md").unlink()
+    exit_code = bump_roadmap_header.main(["--repo-root", str(fake_repo), "--date", "2026-07-30"])
+    assert exit_code == 1
+```
+
+O ficheiro contém seis testes no total; os outros quatro cobrem a
+idempotência na versão canónica, uma âncora de cabeçalho em falta, a
+extração do resumo inicial e o facto de `--dry-run` não escrever nada.
+Leia o próprio ficheiro para ter o quadro completo.
+
+**A execução vermelha.** Antes de existir uma única linha de
+implementação:
+
+```text
+$ poetry run pytest tests/test_bump_roadmap_header.py -q
+ERROR tests/test_bump_roadmap_header.py - FileNotFoundError: [Errno 2] No suc...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.09s
+```
+
+(A linha cortada é a saída do próprio pytest com `-q`, sem edição.)
+
+**Porque este é o passo mais importante.** Um teste que nunca esteve
+vermelho não prova nada sobre aquilo que verifica. Pode estar verde
+porque faz a pergunta errada, porque nunca chega ao código, ou porque a
+sua fixture não contém nada. Este repositório pagou por essa lição mais
+do que uma vez:
+
+- Cinco releases seguidas com a cópia de segurança "corrigida"
+  (#49, #57, #64, #115, #117) saíram com testes unitários a passar, e nenhuma
+  delas produziu uma ida e volta de exportação/importação que
+  funcionasse na aplicação real. Verde, e errado: os testes faziam uma
+  pergunta que os dados reais nunca fizeram. É por causa dessa história
+  que existe o gate manual de ida e volta da cópia de segurança
+  (BACKUP-AKZEPTANZTEST em `.claude/rules/quality-checks.md`).
+- O oráculo da disponibilidade de conteúdo (#1816 / #1818) estava verde
+  contra fixtures `{source, id}` feitas à mão, que codificavam a
+  suposição do próprio autor sobre o que `listSets` devolve. Contra a
+  forma real de `ContentSetEntry`, a suposição era falsa no modo API;
+  módulo e testes estavam verdes e errados em conjunto. É a armadilha
+  mais comum: construir a fixture à medida do teste em vez de copiar
+  para ela a forma real dos dados.
+
+Uma nota sobre a qualidade de um vermelho: o erro de recolha acima só é
+aceitável porque o módulo a testar ainda não existia de todo. Para um
+ficheiro completamente novo, "não é possível importar" é a razão
+esperada. A partir do momento em que o módulo existe, cada teste tem de
+falhar pela sua própria razão: o teste das notas de release em falta
+fica vermelho por causa de `exit_code == 1`, não por um erro de
+importação. Um teste que está vermelho por causa de uma gralha num
+import não provou nada.
+
+**O código que o torna verde**, na sua primeira versão. O núcleo é uma
+substituição ancorada mais uma proteção que falha com clareza no ponto
+de entrada:
+
+```python
+ROADMAP_ANCHOR = re.compile(r"Current state: \*\*v(\d+\.\d+\.\d+) \(released ")
+
+
+def bump_roadmap(text: str, version: str, date: str, summary: str) -> str | None:
+    """Prepend the new Current-state entry; None when already current."""
+    match = ROADMAP_ANCHOR.search(text)
+    if match is None:
+        raise ValueError("ROADMAP.md: 'Current state: **vX.Y.Z (released' anchor not found")
+    if match.group(1) == version:
+        return None
+    new_entry = (
+        f"Current state: **v{version} (released {date} - {summary} "
+        f"see changelog/releases/v{version}.md).** "
+        f"Recent prior: **v{match.group(1)} (released "
+    )
+    return text.replace(match.group(0), new_entry, 1)
+```
+
+```python
+    changelog_path = repo_root / "changelog" / "releases" / f"v{version}.md"
+    if not changelog_path.exists():
+        print(f"ERROR: {changelog_path} not found - draft the release notes first")
+        return 1
+```
+
+**A execução verde:**
+
+```text
+$ poetry run pytest tests/test_bump_roadmap_header.py -q
+......                                                                   [100%]
+6 passed in 0.16s
+```
+
+**A arrumação depois.** Neste ciclo foi puramente mecânica: `ruff
+format` reformatou o novo ficheiro de teste antes do commit ("1 file
+reformatted"), sem mudança de lógica, e a suíte continuou verde. Quando
+é precisa uma refatoração a sério (nomes, extração, eliminação de
+duplicados), vale o mesmo contrato: os testes não são tocados e estão
+verdes antes e depois.
+
+### Executar o ciclo neste projeto
+
+```bash
+cd backend && poetry run pytest tests/test_<yourfile>.py -q   # o ciclo curto
+make test                                                     # o gate completo antes do commit
+```
+
+O equivalente do ciclo curto no frontend é
+`cd frontend && bunx vitest run src/path/to/file.test.tsx`. Os hooks de
+pré-commit não correm testes, por isso execute você mesmo `make test`:
+tem de estar verde depois de cada alteração.
+
 ## Backend pytest
 
 ```bash
-make test-backend      # todos os testes do backend
+make test-backend
 cd backend && poetry run pytest -k "test_session" -v
 cd backend && poetry run pytest --pdb
 ```
@@ -43,7 +251,7 @@ qualquer importação de `app.*`.
 Cada plugin tem o seu próprio diretório `tests/`:
 
 ```bash
-make test-plugins              # todos os 7
+make test-plugins              # todos os plugins
 make test-plugin-session       # apenas um
 cd plugins/adaptive-learner-plugin-session && poetry run pytest
 ```
@@ -60,8 +268,17 @@ cd frontend && bunx vitest         # modo de observação
 cd frontend && bunx vitest run src/storage/  # um diretório
 ```
 
+Execute o Vitest a partir de `frontend/` (a sua configuração está em
+`frontend/vite.config.ts`) ou com `make test-frontend`. A partir da raiz
+do repositório a configuração não é encontrada, é usado o ambiente
+`node`, e os testes que tocam no DOM falham com
+`ReferenceError: document is not defined`.
+
 Os testes vivem ao lado da fonte: `Component.test.tsx` ao lado de
 `Component.tsx`. happy-dom é o ambiente; React 19 + RTL.
+A verificação de paridade i18n (11 idiomas), a verificação de paridade
+dos tokens de tema e a verificação "sem cores fixas no código" dos
+design tokens correm como testes Vitest nesta mesma suíte.
 
 ## Padrões de simulação
 
@@ -117,7 +334,7 @@ As especificações smoke cobrem os caminhos críticos do utilizador:
 - Seletor de idioma na landing + formulário de integração
 - Avaliação de 12 perguntas + renderização do radar
 - Início + fim + classificação de sessão
-- Definições idioma + chave de API
+- Configurações: idioma + chave de API
 - Criação de currículo
 - Viewports mobile (iPhone SE, iPhone 14, Pixel 7, iPad)
 
@@ -126,6 +343,20 @@ seletores CSS frágeis. As especificações smoke NÃO estão no
 caminho `make test`; iniciam os seus próprios servidores em
 portas próprias e não precisam de uma aplicação em execução. Um
 `make dev` em execução não é afetado.
+
+Além de `e2e/smoke/`, a árvore `e2e/` contém mais três famílias de
+especificações:
+
+- `e2e/dexie/` - o gate de release do modo Dexie. Compila o frontend com
+  `VITE_STORAGE_MODE=dexie` (a forma do GitHub Pages, sem backend) e
+  percorre todas as rotas acessíveis pela navegação; qualquer toast de
+  erro ou falha de página fá-lo falhar, e também mais testes saltados do
+  que `e2e/.runtime-skip-budget.json` permite à suíte (uma especificação
+  que não consegue chegar à sua superfície salta em tempo de execução).
+  Execute com `make test-dexie-smoke`.
+- `e2e/visual/` - especificações de regressão com baselines visuais.
+- `e2e/manual-automation/` - automatização com Playwright do plano de
+  testes manual.
 
 ## Cobertura
 
@@ -294,3 +525,10 @@ Mais alguns gates de PR vivem em workflows próprios:
 verifica se os pins de versão estão sincronizados em todos os
 ficheiros com versão (sem deriva), se os lockfiles dos plugins
 correspondem e se os artefactos regenerados estão atualizados.
+
+## Plano de testes manual
+
+O que a automatização não consegue cobrir (layout, legibilidade,
+interação tátil, contraste dos temas) é verificado com uma lista manual
+antes de cada release maior:
+[MANUAL-TESTPLAN.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/reference/MANUAL-TESTPLAN.md).

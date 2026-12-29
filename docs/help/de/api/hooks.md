@@ -41,7 +41,7 @@ Return-Form:
 ## calculate_profile
 
 ```python
-@hookspec(firstresult=True)
+@hookspec
 def calculate_profile(answers: list[dict]) -> dict[str, float]:
     """Rohantworten zu einem 6-Methoden-Profil aggregieren.
 
@@ -104,8 +104,8 @@ def ai_complete(
 ```
 
 Jedes Anbieter-Plugin prüft den `model`-Präfix
-(`claude-*`, `gpt-*`, `gemini-*`) und liefert den Assistant-
-Text, wenn ihm das Modell gehört. Nicht-passende Plugins
+(`claude-*`, `gpt-*`, `gemini-*`) und liefert den
+Assistant-Text, wenn ihm das Modell gehört. Nicht-passende Plugins
 liefern None, sodass firstresult zum nächsten durchfällt.
 
 `messages`-Form (OpenAI-Stil):
@@ -121,6 +121,48 @@ liefern None, sodass firstresult zum nächsten durchfällt.
 
 Anbieter-Plugins normalisieren diese Form zu ihrer eigenen API
 (Anthropic trennt `system` raus; Gemini faltet es ein).
+
+## ai_complete_async (v1.5.0+)
+
+```python
+@hookspec(firstresult=True)
+async def ai_complete_async(
+    messages: list[dict[str, Any]],
+    model: str,
+    api_key: str,
+    max_tokens: int = 1024,
+) -> str:
+    """Awaitable-Variante von ai_complete.
+
+    Implementiert von: ai-anthropic, ai-openai, ai-gemini.
+    Genutzt an der Zyklus-Grenze Schritt 6 -> 7, damit
+    Schritt-Bewertung + Thema-Übergang gleichzeitig über
+    asyncio.gather feuern (spart ~T_2 an Latenz).
+    """
+```
+
+Der Orchestrator-Helfer `call_ai_complete_async` bevorzugt
+diesen Hook; ist er nicht implementiert, fällt er auf
+`ai_complete` zurück, verpackt in `asyncio.to_thread`.
+
+## ai_complete_stream (v1.6.0+)
+
+```python
+@hookspec(firstresult=True)
+def ai_complete_stream(
+    messages: list[dict[str, Any]],
+    model: str,
+    api_key: str,
+    max_tokens: int = 1024,
+) -> AsyncIterator[str]:
+    """Async-Iterator über Text-Deltas zurückgeben.
+
+    Implementiert von: ai-anthropic, ai-openai, ai-gemini,
+    jeweils mit dem nativen Async-Streaming des Anbieter-SDK.
+    Treibt ``POST /api/plugins/session/{id}/message/stream``
+    an (SSE: sendet ``start``- / ``chunk``- / ``done``-Events).
+    """
+```
 
 ## recommend_method_switch
 
@@ -235,15 +277,17 @@ Return-Form:
 | Hookspec | Modus | Warum |
 |---|---|---|
 | get_assessment_questions | Liste (effektiv firstresult) | Aktuell ein Pack; künftig benannte Packs |
-| calculate_profile | firstresult | Genau ein Algorithmus |
+| calculate_profile | Liste (effektiv firstresult) | Aktuell ein Algorithmus |
 | create_session_prompt | firstresult | Genau ein Prompt-Komponist |
 | ai_complete | firstresult | Der passende Anbieter besitzt den Aufruf |
+| ai_complete_async | firstresult | Dasselbe, ohne die Event-Loop zu blockieren |
+| ai_complete_stream | firstresult | Dasselbe, Token für Token |
 | recommend_method_switch | Liste | Mehrere Plugins können vorschlagen |
 | on_session_complete | Liste | Seiteneffekte fächern auf |
 | get_progress_summary | Liste | Namespace-Slices mergen |
 | get_tool_recommendations | Liste (effektiv firstresult) | Aktuell eine Quelle |
 
 Die `Liste`-Modi, die sich aktuell wie firstresult verhalten,
-sind bewusst so: der Vertrag ist offen für Multi-Plugin-
-Erweiterung, aber die v0.7.0-Implementierung nutzt nur das
+sind bewusst so: der Vertrag ist offen für
+Multi-Plugin-Erweiterung, aber die v0.7.0-Implementierung nutzt nur das
 erste.

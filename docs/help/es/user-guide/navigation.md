@@ -12,8 +12,7 @@ mediante redirecciones.
 
 ## Escritorio: entradas agrupadas
 
-La navegación de escritorio está organizada en grupos con etiqueta
-mediante un componente reutilizable `NavGroup`:
+La navegación de escritorio muestra estas entradas, en este orden:
 
 - **Aprender** - Panel, Ruta de aprendizaje y Sesión.
 - **Contenido** - el **hub de contenido** (`/content`) con cuatro
@@ -21,7 +20,7 @@ mediante un componente reutilizable `NavGroup`:
   descargaste), *Importar* y *Crear* (una lección nueva propia). El
   hub se abre en la primera pestaña de tu orden; por defecto es
   Descubrir. Puedes cambiar el orden en *Ajustes > General >
-  Apariencia*.
+  Orden de las pestañas de Contenido*.
 - **Progreso** - el **ProgressHub** (`/progress`), con Resumen,
   Estadísticas y Mis rutas como pestañas.
 - **Ajustes** y **Ayuda** completan la barra.
@@ -31,15 +30,15 @@ su ruta `/anki` sigue funcionando.
 
 ### Una navegación principal por viewport
 
-En anchuras de escritorio, la barra superior horizontal es la
-**única** navegación principal: no hay botón de hamburguesa ni cajón.
-En anchuras estrechas o de móvil, las mismas entradas agrupadas pasan
-a un **cajón hamburguesa**. Ambas presentaciones se generan a partir
-de una única lista compartida de destinos, así que siempre llevan a
-las mismas páginas. El elemento activo lleva `aria-current`, cada
-objetivo mide al menos 44px y funciona con todos los temas. (La
-página de Ajustes tiene su propia barra lateral de secciones para sus
-pestañas, que no tiene relación con la navegación principal.)
+En pantallas anchas (a partir de 1280 px), la barra superior horizontal
+es la navegación principal. En pantallas más estrechas, y mientras estás
+en una lección, las mismas entradas pasan a un **menú hamburguesa**.
+Ambas presentaciones se generan a partir de una única lista compartida
+de destinos, así que siempre llevan a las mismas páginas. El elemento
+activo lleva `aria-current`, cada objetivo mide al menos 44px y funciona
+con todos los temas. (La página de Ajustes tiene su propia barra lateral
+de secciones para sus pestañas, que no tiene relación con la navegación
+principal.)
 
 ---
 

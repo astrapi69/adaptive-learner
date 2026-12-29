@@ -74,8 +74,10 @@ backed up before saving.
    via the File System Access API ("Save to disk"); if the browser
    does not support it, the app downloads the file instead.
 
-**Auto-backup:** Optionally, the app keeps a rolling ring of the
-most recent snapshots, so you are never left without a backup.
+**Auto-backup:** In Local mode the app creates snapshots on its own:
+every 10 sessions or every 7 days, whichever comes first. It holds the
+three newest ones. It is on by default and you can turn it off. It does
+not replace a downloaded backup.
 
 ---
 
@@ -175,24 +177,22 @@ You do **not** have to be the same user on the same device.
 
 ## Backup at first login
 
-When you restart the app (or start it for the first time on a
-device), Adaptive Learner actively offers to import an existing
-backup instead of starting from an empty state. This way, after a
-device or browser switch, you immediately get back into your
+As long as the app is empty, for example at its first start on a device,
+the welcome page offers **Restore from existing backup**. This way,
+after a device or browser switch, you immediately get back into your
 learning flow.
 
 ---
 
 ## Both storage modes
 
-Backup and restore work in **both** storage modes - server (API)
-and browser-only (Dexie/IndexedDB). The backup is an **`.alb`
-file** - a ZIP archive that bundles the data tables, the
-localStorage snapshot, the content sets it carries in full and the
-references to the others. `.alb` files are accepted at every
-backup-import surface (Settings → Data and the Danger Zone). Older
-single-JSON backups still import cleanly, and so do older backups
-that carry every downloaded set in full.
+Backup and restore work in **both** storage modes - server (API) and
+browser-only (Dexie/IndexedDB). The backup is an **`.alb` file** - a ZIP
+archive that bundles the data tables, the localStorage snapshot, the
+content sets it carries in full and the references to the others. `.alb`
+files are accepted under Settings → Data and on the welcome page of an
+empty app. Older single-JSON backups still import cleanly, and so do
+older backups that carry every downloaded set in full.
 
 A backup from a newer version of the app is restored with
 everything this version knows, and a note afterwards names what it

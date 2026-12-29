@@ -104,8 +104,8 @@ class ElementError(Base):
 Entkoppelt von ``learning_sessions`` (kein FK) - Inhalts-
 lektionen referenzieren Content-Set- / Lektions-IDs als
 String, nicht über einen relationalen Join. Damit überlebt
-die Tabelle Cache-Räumungen unabhängig von jeder Session-
-Zeile.
+die Tabelle Cache-Räumungen unabhängig von jeder
+Session-Zeile.
 
 ### Upsert-Übergangsmatrix
 
@@ -128,9 +128,9 @@ sie intrinsisch zur SRS-Semantik, kein Config-Knopf.
 
 ``frontend/src/storage/lessons/element-errors-dexie.ts`` spiegelt
 den Backend-Service 1:1 gegen IndexedDB. Der Vertrag auf
-``IElementErrorsNamespace`` ist über beide Storage-
-Implementierungen identisch, sodass das Dexie-Mode-Release-
-Gate (``make test-dexie-smoke``) jede Drift abfängt.
+``IElementErrorsNamespace`` ist über beide
+Storage-Implementierungen identisch, sodass das
+Dexie-Mode-Release-Gate (``make test-dexie-smoke``) jede Drift abfängt.
 
 ---
 
@@ -199,8 +199,8 @@ Drei Entscheidungen treiben die Form:
   gültigen ``LearningSession.method``-Werte spezifisch
   für den Vereinheitlichungspfad hinzugefügt. Die anderen
   sechs Methoden (deductive / inductive / error_based /
-  dialogic / contextual / ai_adaptive) decken Chat-
-  Sessions unverändert ab.
+  dialogic / contextual / ai_adaptive) decken
+  Chat-Sessions unverändert ab.
 - **D5 (wiederverwenden, nicht erweitern)**: keine neue
   Hookspec. ``record_lesson_completion_session`` feuert
   den bestehenden ``on_session_complete``-Hook via
@@ -279,7 +279,7 @@ UI-Policy-Entscheidung, kein Daten-Verstecken.
 
 - ``compute_stars(correct, total)`` - 0-3 aus einem Ergebnis,
   mit Banden bei 50 % / 75 % / 90 %. Spiegelt das
-  ``computeStars`` des Frontends in ``lib/lesson-summary.ts``,
+  ``computeStars`` des Frontends in ``lib/lesson/lesson-summary.ts``,
   sodass beide Seiten dieselbe Sterne-Bewertung projizieren.
 - ``calculate_lesson_session_xp(*, stars, first_attempt,
   streak_days)`` - reiner Rechner. 30 Basis + 10/Stern +
@@ -297,8 +297,8 @@ Der Dispatch passiert in
 ``GamificationPlugin.on_session_complete`` basierend auf
 ``session["method"]``. Chat-Methoden bleiben bei
 ``award_xp_for_session``. Content-Methode geht zur
-Lektionsformel. Die Session-Payload des Vereinheitlichungs-
-Helfers trägt die lektions-spezifischen Schlüssel
+Lektionsformel. Die Session-Payload des
+Vereinheitlichungs-Helfers trägt die lektions-spezifischen Schlüssel
 (``lesson_progress_id``, ``score_correct``,
 ``score_total``); Chat-Session-Payloads nicht, sodass der
 Lektions-XP-Wrapper graziös degradieren würde, falls der
@@ -352,8 +352,8 @@ Abzeichen-Vergaben über den Chat-Session-Pfad
 funktionieren weiterhin, aber Lektionsabschlüsse tragen
 noch nicht zu dieser Summe bei.
 
-Eine zukünftige Vereinheitlichung der Gamification-
-Seiteneffekte in ``DexieStorage`` (sodass der
+Eine zukünftige Vereinheitlichung der
+Gamification-Seiteneffekte in ``DexieStorage`` (sodass der
 Lektionsabschluss eines Dexie-Modus-Nutzers auch lokal XP
 vergibt) ist ein bewusstes Nicht-Ziel für v1.31.0 - sie
 würde entweder die Formel-Implementierung in TypeScript
@@ -381,3 +381,91 @@ Refactors als der v1.31.0-Umfang zulässt.
 - ``e2e/dexie/dexie-mode.spec.ts`` - das Release-Gate, das
   Dexie-Modus-Regressionen verhindert (Lektions-Spec unter
   ``/lesson/...``, Review-Spec unter ``/review/...``).
+
+---
+
+## Token-Diff + Cloze + Korrektur-Runde (v1.35.0 / Phase 52)
+
+Drei aufeinander aufbauende Ergänzungen, die passives
+Wiederholen in aktives Lernen verwandeln:
+
+**Token-Diff + DiffHighlight** - falsche Antworten bei
+Free-Text und Word-Tiles rendern jetzt
+`<DiffHighlight tokens={tokenDiff(input, canonical)} />` direkt
+unter dem Ergebnis-Absatz. Die Aufschlüsselung pro Übung in der
+Lektions-Zusammenfassung zeigt für Free-Text + Word-Tiles
+denselben Diff, wenn die ab v1.35.0 gespeicherte `user_answer`
+vorliegt (ältere Zeilen fallen auf die Zeile zurück, die nur die
+richtige Antwort nennt). Algorithmus in
+`frontend/src/lib/exercises/grading/token-diff.ts` - reine LCS
+auf Wort-Ebene, NFC-normalisiert, Groß-/Kleinschreibung und
+Akzente zählen.
+
+**Übungstyp Cloze (Schema 1.1)** - der fünfte ExerciseType:
+Lückentext mit sichtbaren `___`-Markern. Zwei Render-Modi:
+`type` (Standard, `<input>`) und `select` (`<select>` mit
+Optionen aus `distractors`). SRS-Auffächerung pro Lücke über
+`deriveClozeAttempts` - ein ElementAttempt pro Lücke, sodass die
+Mastery-Verfolgung pro Lücke sauber greift. Renderer unter
+`frontend/src/components/exercises/renderers/cloze/ClozeExercise.tsx`;
+Schema in
+`plugins/adaptive-learner-plugin-content-loader/
+adaptive_learner_content_loader/schema.py`.
+
+**Cloze-Generator** - `generateClozeFromError(error,
+sourceExercise, sourceCard)` erzeugt aus einem ElementError
+einen Cloze-Step. Algorithmus:
+
+1. Hat `sourceCard.token_roles` einen Eintrag mit
+   `token === error.correct_answer`, wird dieses Token in
+   `sourceCard.front` zur Lücke.
+2. Sonst, wenn `sourceCard.front` den Text von
+   `error.correct_answer` genau einmal wörtlich enthält, wird
+   er zur Lücke.
+3. Sonst, wenn die Quelle free_text ist und ihr Prompt die
+   Antwort genau einmal enthält, wird sie zur Lücke.
+4. Sonst null zurückgeben - der Aufrufer fällt auf das
+   Wiederholen der Originalübung zurück.
+
+Deterministisch: gleiche Eingaben → byte-identische Ausgabe.
+Keine KI, kein Zufall, kein async. Die Distraktoren enthalten
+zuerst `error.user_answer` (wenn sie sich von der richtigen
+Antwort unterscheidet), dann `sourceExercise.distractors`,
+gefiltert + ohne Duplikate. Code unter
+`frontend/src/lib/exercises/grading/cloze-generator.ts`.
+
+**Korrektur-Runde am Lektionsende** -
+`<CorrectionBlock />` sitzt in `LessonSummary` zwischen
+Punktzahl / Aufschlüsselung und den Aktionsknöpfen. Beim
+Mounten liest er die ElementError-Zeilen der gerade beendeten
+Lektion, erzeugt für jeden noch nicht gemeisterten Fehler einen
+Cloze (höchstens 5) und führt den Nutzer hindurch. Jeder
+abgeschlossene Cloze schreibt neue ElementAttempt-Zeilen gegen
+denselben element_key, unter dem der ursprüngliche Fehler
+erfasst wurde, sodass SRS-Serie + Mastery weiterlaufen. Er
+blendet sich selbst aus bei voller Punktzahl / ohne Fehler /
+wenn sich kein Cloze bilden lässt. Code unter
+`frontend/src/components/exercises/feedback/CorrectionBlock.tsx`.
+
+**Cloze in Review-Sessions (Phase 52G)** - der Zweig pro
+Element in `synthesizeReviewLesson` (`_buildReviewStep`) wählt
+jetzt:
+
+- Quelle free_text oder word_tiles → Cloze versuchen, sonst
+  die Originalübung wiederholen
+- matching, picture_choice, cloze → immer die Originalübung
+  wiederholen
+
+Die Entscheidungskriterien stehen in
+`frontend/src/lib/review/review-lesson.ts`. Step-Ids
+wiederholter Übungen beginnen mit `review-`, Step-Ids erzeugter
+Clozes mit `review-cloze-`, damit sie nachvollziehbar bleiben.
+
+**Token-Rollen auf Karten (Phase 52I)** - optionale Annotation
+`token_roles: list[{token, role}]` auf Card mit einem
+geschlossenen Enum grammatischer Rollen (article / verb / noun
+/ adjective / preposition / gender_marker / tense_marker). Der
+Generator wählt damit eine semantisch bedeutsame Lücke, statt
+sich auf Teilstring-Abgleich zu verlassen. Eine Rolle
+hinzuzufügen ist ein Minor-Bump der schema_version - halte das
+Enum geschlossen.

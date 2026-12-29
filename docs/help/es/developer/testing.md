@@ -23,10 +23,218 @@ assessment, los proveedores de IA (anthropic / openai / gemini /
 perplexity), session, tracking, tools, gamification, anki,
 notebooklm, learning-repo, content-loader y missions.
 
+## Desarrollo guiado por pruebas: el flujo de trabajo
+
+Todo lo que viene después de esta sección describe la infraestructura:
+qué ejecutor usar, cómo simular, qué ejecuta la CI y dónde. Esta sección
+describe el orden del trabajo. La norma vinculante está en el catálogo de
+reglas del repositorio (`.claude/rules/tdd.md` y la sección Tests de
+`.claude/rules/coding-standards.md`); esta página explica el flujo y
+recorre un ciclo real. Donde las dos difieran, manda el catálogo de
+reglas.
+
+El ciclo es Red-Green-Refactor:
+
+1. **RED** - escribe una prueba que describa el comportamiento deseado y
+   ejecútala. Debe fallar, y debe fallar por el motivo esperado.
+2. **GREEN** - escribe el código mínimo que la hace pasar. Nada "para más
+   adelante".
+3. **REFACTOR** - limpia nombres, duplicación y formato. Las pruebas
+   siguen en verde y no se tocan.
+
+### Cuándo se aplica la obligación
+
+A todo cambio con comportamiento: una ruta de código nueva, una condición,
+un cálculo, una validación, un mapeo. Las correcciones de errores son el
+caso más estricto: una corrección sin una prueba que falle primero no es
+una corrección demostrada. La prueba de reproducción se escribe antes de
+la corrección y después se queda en el repositorio como protección contra
+regresiones.
+
+No se aplica a simples cambios de nombre, refactorizaciones mecánicas que
+ya cubren pruebas existentes (que la suite siga en verde es la prueba),
+formato, configuración sin lógica o documentación.
+
+### Un ciclo real de este repositorio
+
+El ejemplo es el script auxiliar de lanzamiento `scripts/bump_roadmap_header.py` <!-- doc-ref-exempt: retired 2026-12-15, kept as a worked TDD example -->
+con su suite `backend/tests/test_bump_roadmap_header.py`. Se <!-- doc-ref-exempt: retired 2026-12-15, kept as a worked TDD example -->
+eligió porque su estado rojo es inequívoco y no exige conocer el dominio:
+el módulo bajo prueba todavía no existía, y el caso de error decisivo es
+un archivo que falta.
+
+El script y su suite se eliminaron el 2026-12-15, cuando `STATUS.md` pasó
+a ser el único lugar para el estado del proyecto y desaparecieron las
+cabeceras con fecha de la hoja de ruta. El ciclo de abajo se queda como
+estaba: muestra los pasos, que no dependen de que la herramienta siga
+existiendo.
+
+**Qué había que construir**, en dos frases: `docs/ROADMAP.md` y
+`docs/backlog.md` empiezan con una entrada en prosa "Current state" con
+fecha, que llevaba cinco versiones seguidas desactualizada. El script
+antepone la versión publicada como entrada nueva (con el resumen tomado de
+las notas de la versión), pasa la entrada anterior a la cadena de
+anteriores y debe negarse de forma visible cuando falta el archivo de
+notas de la versión o el ancla de la cabecera.
+
+**Primero la prueba.** El fixture construye la forma real del repositorio
+en `tmp_path` (un `backend/pyproject.toml` con la versión canónica, los
+dos archivos con cabecera, un archivo de notas de la versión), y las
+pruebas usan el punto de entrada de la CLI, no funciones internas:
+
+```python
+@pytest.fixture()
+def fake_repo(tmp_path: Path) -> Path:
+    """Build a minimal repo layout the script operates on."""
+    (tmp_path / "backend").mkdir()
+    (tmp_path / "backend" / "pyproject.toml").write_text(
+        '[tool.poetry]\nname = "adaptive_learner"\nversion = "2.7.0"\n',
+        encoding="utf-8",
+    )
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    (docs / "ROADMAP.md").write_text(ROADMAP_TEMPLATE, encoding="utf-8")
+    (docs / "backlog.md").write_text(BACKLOG_TEMPLATE, encoding="utf-8")
+    releases = tmp_path / "changelog" / "releases"
+    releases.mkdir(parents=True)
+    (releases / "v2.7.0.md").write_text(CHANGELOG_BODY, encoding="utf-8")
+    return tmp_path
+
+
+def test_bump_prepends_current_state_and_demotes_prior_when_stale(
+    fake_repo: Path,
+) -> None:
+    exit_code = bump_roadmap_header.main(["--repo-root", str(fake_repo), "--date", "2026-07-30"])
+    assert exit_code == 0
+
+    roadmap = (fake_repo / "docs" / "ROADMAP.md").read_text(encoding="utf-8")
+    assert roadmap.count("Current state:") == 1
+    assert "Current state: **v2.7.0 (released 2026-07-30 - " in roadmap
+    assert (
+        "see changelog/releases/v2.7.0.md).** Recent prior: **v2.6.1 (released 2026-07-24"
+        in roadmap
+    )
+    assert "Recent prior: **v2.6.0" in roadmap
+```
+
+El caso de error por el que existe el script: falta el archivo de notas de
+la versión, así que la ejecución debe fallar en lugar de escribir una
+verdad a medias en las cabeceras.
+
+```python
+def test_bump_fails_when_changelog_missing(fake_repo: Path) -> None:
+    (fake_repo / "changelog" / "releases" / "v2.7.0.md").unlink()
+    exit_code = bump_roadmap_header.main(["--repo-root", str(fake_repo), "--date", "2026-07-30"])
+    assert exit_code == 1
+```
+
+El archivo contiene seis pruebas en total; las otras cuatro cubren la
+idempotencia en la versión canónica, un ancla de cabecera ausente, la
+extracción del resumen inicial y que `--dry-run` no escriba nada. Lee el
+propio archivo para ver el cuadro completo.
+
+**La ejecución en rojo.** Antes de que existiera una sola línea de
+implementación:
+
+```text
+$ poetry run pytest tests/test_bump_roadmap_header.py -q
+ERROR tests/test_bump_roadmap_header.py - FileNotFoundError: [Errno 2] No suc...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.09s
+```
+
+(La línea cortada es la propia salida `-q` de pytest, sin editar.)
+
+**Por qué este es el paso más importante.** Una prueba que nunca estuvo en
+rojo no demuestra nada sobre lo que comprueba. Puede estar en verde porque
+hace la pregunta equivocada, porque nunca llega al código o porque su
+fixture no contiene nada. Este repositorio ha pagado esa lección más de
+una vez:
+
+- Cinco versiones consecutivas con la copia de seguridad "corregida"
+  (#49, #57, #64, #115, #117) salieron con las pruebas unitarias en verde, y
+  ninguna logró un viaje de ida y vuelta de exportación/importación que
+  funcionara en la app real. Verde y equivocado: las pruebas hacían una
+  pregunta que los datos reales nunca hacían. Por esa historia existe el
+  gate del viaje de ida y vuelta manual de la copia de seguridad
+  (BACKUP-AKZEPTANZTEST en `.claude/rules/quality-checks.md`).
+- El oráculo de disponibilidad de contenido (#1816 / #1818) estaba en verde
+  frente a fixtures `{source, id}` hechos a mano que codificaban la propia
+  suposición del autor sobre lo que devuelve `listSets`. Frente a la forma
+  real de `ContentSetEntry` la suposición era falsa en modo API; módulo y
+  pruebas estaban en verde y equivocados a la vez. Es la trampa más común:
+  construir el fixture para que encaje con la prueba en lugar de copiar en
+  él la forma real de los datos.
+
+Una nota sobre la calidad de un rojo: el error de recolección de arriba
+solo es aceptable porque el módulo bajo prueba no existía en absoluto. En
+un archivo totalmente nuevo, "no se puede importar" es el motivo esperado.
+En cuanto el módulo existe, cada prueba debe fallar por su propio motivo:
+la prueba del changelog ausente de arriba se pone en rojo por
+`exit_code == 1`, no por un error de importación. Una prueba en rojo por
+una errata en un import no ha demostrado nada.
+
+**El código que la pone en verde**, en su primera versión. El núcleo es un
+reemplazo anclado más una protección que falla de forma visible en el
+punto de entrada:
+
+```python
+ROADMAP_ANCHOR = re.compile(r"Current state: \*\*v(\d+\.\d+\.\d+) \(released ")
+
+
+def bump_roadmap(text: str, version: str, date: str, summary: str) -> str | None:
+    """Prepend the new Current-state entry; None when already current."""
+    match = ROADMAP_ANCHOR.search(text)
+    if match is None:
+        raise ValueError("ROADMAP.md: 'Current state: **vX.Y.Z (released' anchor not found")
+    if match.group(1) == version:
+        return None
+    new_entry = (
+        f"Current state: **v{version} (released {date} - {summary} "
+        f"see changelog/releases/v{version}.md).** "
+        f"Recent prior: **v{match.group(1)} (released "
+    )
+    return text.replace(match.group(0), new_entry, 1)
+```
+
+```python
+    changelog_path = repo_root / "changelog" / "releases" / f"v{version}.md"
+    if not changelog_path.exists():
+        print(f"ERROR: {changelog_path} not found - draft the release notes first")
+        return 1
+```
+
+**La ejecución en verde:**
+
+```text
+$ poetry run pytest tests/test_bump_roadmap_header.py -q
+......                                                                   [100%]
+6 passed in 0.16s
+```
+
+**La limpieza posterior.** En este ciclo fue puramente mecánica: `ruff format`
+reformateó el nuevo archivo de pruebas antes del commit ("1 file
+reformatted"), sin cambios de lógica, y la suite siguió en verde. Cuando
+hace falta una refactorización de verdad (nombres, extracción,
+deduplicación), rige el mismo contrato: las pruebas no se tocan y están en
+verde antes y después.
+
+### Ejecutar el ciclo en este proyecto
+
+```bash
+cd backend && poetry run pytest tests/test_<yourfile>.py -q   # el bucle corto
+make test                                                     # el gate completo antes del commit
+```
+
+El equivalente del bucle corto en el frontend es
+`cd frontend && bunx vitest run src/path/to/file.test.tsx`. Los hooks
+de pre-commit no ejecutan pruebas, así que ejecuta `make test` tú mismo:
+debe estar en verde después de cada cambio.
+
 ## pytest del backend
 
 ```bash
-make test-backend      # todas las pruebas del backend
+make test-backend
 cd backend && poetry run pytest -k "test_session" -v
 cd backend && poetry run pytest --pdb
 ```
@@ -42,7 +250,7 @@ se establece antes de cualquier importación de `app.*`.
 Cada plugin tiene su propio directorio `tests/`:
 
 ```bash
-make test-plugins              # todos los 7
+make test-plugins              # todos los plugins
 make test-plugin-session       # solo uno
 cd plugins/adaptive-learner-plugin-session && poetry run pytest
 ```
@@ -59,8 +267,17 @@ cd frontend && bunx vitest         # modo vigilancia
 cd frontend && bunx vitest run src/storage/  # un directorio
 ```
 
-Las pruebas viven junto al código fuente: `Componente.test.tsx`
-junto a `Componente.tsx`. happy-dom es el entorno; React 19 + RTL.
+Ejecuta Vitest desde `frontend/` (su configuración está en
+`frontend/vite.config.ts`) o con `make test-frontend`. Desde la raíz del
+repositorio no se encuentra la configuración, se usa el entorno `node` y
+las pruebas que tocan el DOM fallan con
+`ReferenceError: document is not defined`.
+
+Las pruebas viven junto al código fuente: `Component.test.tsx`
+junto a `Component.tsx`. happy-dom es el entorno; React 19 + RTL.
+El guard de paridad de i18n (11 idiomas), el guard de paridad de tokens
+de tema y el guard de tokens de diseño "sin colores fijos" se ejecutan
+como pruebas de Vitest dentro de esta misma suite.
 
 ## Patrones de simulación
 
@@ -118,7 +335,7 @@ Las especificaciones de humo cubren las rutas críticas del usuario:
 - Evaluación con 12 preguntas + renderizado del radar
 - Inicio de sesión + finalización + calificación
 - Ajustes de idioma + clave API
-- Creación del plan de estudios
+- Creación de un currículo
 - Ventanas gráficas móviles (iPhone SE, iPhone 14, Pixel 7, iPad)
 
 Las especificaciones usan solo selectores `data-testid` - sin
@@ -126,6 +343,20 @@ selectores CSS frágiles. Las especificaciones de humo NO están en
 la ruta de `make test`; arrancan sus propios servidores en sus
 propios puertos y no necesitan una aplicación en ejecución. Un
 `make dev` en marcha no se toca.
+
+Además de `e2e/smoke/`, el árbol `e2e/` contiene tres familias más de
+specs:
+
+- `e2e/dexie/` - el gate de release del modo Dexie. Compila el frontend
+  con `VITE_STORAGE_MODE=dexie` (la forma de GitHub Pages, sin backend) y
+  recorre cada ruta accesible desde la navegación; cualquier toast de
+  error o caída de página lo hace fallar, y también más pruebas omitidas
+  de las que `e2e/.runtime-skip-budget.json` permite para la suite (una
+  spec que no puede llegar a su superficie se omite en tiempo de
+  ejecución). Ejecútalo con `make test-dexie-smoke`.
+- `e2e/visual/` - specs de regresión con baselines visuales.
+- `e2e/manual-automation/` - automatización con Playwright del plan de
+  pruebas manual.
 
 ## Cobertura
 
@@ -142,7 +373,7 @@ gh run download --name backend-coverage
 gh run download --name frontend-coverage
 ```
 
-Cada plugin tiene su propio artefacto `<directorio-del-plugin>-coverage`,
+Cada plugin tiene su propio artefacto `<plugin-dir>-coverage`,
 por ejemplo
 `gh run download --name adaptive-learner-plugin-session-coverage`; un
 plugin nuevo queda cubierto sin editar el flujo de trabajo.
@@ -296,3 +527,10 @@ etiquetas: verifica que los pins de versión estén sincronizados en
 todos los archivos que llevan versión (sin deriva), que los
 lockfiles de plugins coincidan y que los artefactos regenerados
 estén actualizados.
+
+## Plan de pruebas manual
+
+Lo que la automatización no puede cubrir (diseño, legibilidad,
+interacción táctil, contraste de los temas) se comprueba con una lista
+manual antes de cada versión importante:
+[MANUAL-TESTPLAN.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/reference/MANUAL-TESTPLAN.md).

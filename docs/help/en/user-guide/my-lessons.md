@@ -10,10 +10,10 @@ community contribution (pull request) or "Share as repository", which
 upload the lesson to GitHub, or an AI check, which sends its content
 to your AI provider.
 
-You'll find **My Lessons** on the **Import** page (`/import`), below
-the buttons for importing and creating lessons. Some of your lessons
-also show up in the **Set Browser** (`/content`), inside the matching
-downloaded content.
+You'll find **My Lessons** on the **Import** page (`/import`), below the
+buttons for importing and creating lessons. Some of your lessons also
+show up under **Content > My content** (`/content`) in Grid view, inside
+the matching downloaded content.
 
 ---
 
@@ -48,16 +48,17 @@ exactly like a downloaded lesson.
 Each My Lesson has:
 
 - **Play** - open it in the lesson viewer.
-- **Edit** - opens the **Lesson Creator pre-filled** with the
-  lesson's metadata, cards, and exercises. If one of your sets holds
-  **several lessons**, a **lesson picker** first asks which one to
-  edit. Book-text lessons open the exercise editor directly;
-  attached book metadata is preserved. When saving you choose:
-  **Save changes** (overwrites the same lesson - your learning
-  progress survives for unchanged cards, changed ones start fresh)
-  or **Save as a copy** (creates a new lesson, the original stays
-  untouched). Analysis-based lessons still open the underlying chat
-  analysis. Foreign (downloaded) lessons remain read-only.
+- **Edit** - opens the **Lesson Creator pre-filled** with the lesson's
+  metadata, cards, and exercises. If one of your sets holds **several
+  lessons**, each lesson in its list has its own **Edit**; in the
+  editor, **Lesson in this set** switches to another one. Book-text
+  lessons open the exercise editor directly; attached book metadata is
+  preserved. When saving you choose: **Save changes** (overwrites the
+  same lesson - your learning progress survives for unchanged cards,
+  changed ones start fresh) or **Save as a copy** (creates a new lesson,
+  the original stays untouched). Analysis-based lessons still open the
+  underlying chat analysis. Foreign (downloaded) lessons remain
+  read-only.
 - **Delete** - remove it (with confirmation).
 
 ---
@@ -94,6 +95,11 @@ request and is needed for sharing a whole set as your own repository:
 - **Export** - download the lesson as a single `.json` file.
 - **Export as set** - download a content-set `.zip` (manifest +
   lessons).
+- **Send** - opens the system's share menu. There you choose who gets
+  the set, for example by messenger or e-mail. The recipient reads it in
+  with **Import Lesson**. If the browser cannot share a `.zip`, the file
+  is a `.txt`; the import reads both. In a browser without a share menu for files the button is disabled and says
+  so; use **Export** there.
 - **Share with Community** - leads to a **pull request** in the
   official content repository. The lesson JSON lands at the right path
   in the content tree, and the repository's validation runs
@@ -144,6 +150,10 @@ chat, your strengths and weaknesses and your frequent error patterns.
 ---
 
 ## Import a lesson
+
+Every import way with examples to copy, also for lessons and vocabulary
+lists from a chat AI, is under
+[Import lessons](../content-creation/importing.md). In short:
 
 On the **Import** page, click **Import Lesson**, choose a `.json`
 lesson or a set as `.zip` or `.txt`, and the app validates it and shows a preview.
