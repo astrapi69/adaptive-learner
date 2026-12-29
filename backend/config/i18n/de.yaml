@@ -4475,6 +4475,7 @@ set_summary:
   no_errors: "Keine Fehler aufgezeichnet - stark!"
   lesson_errors: "{count} Fehler"
   practice_errors: "Fehler trainieren"
+  practice_none_open: "Zurzeit sind keine Fehler offen."
   back_to_set: "Zurück zum Set"
   element_type:
     vocabulary: "Wortschatz"

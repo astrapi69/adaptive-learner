@@ -44,7 +44,7 @@ interface LessonReviewReportProps {
   /** This lesson's SRS rows (``useLessonSessionErrors``). */
   sessionErrors: ElementError[];
   progress: LessonProgress | null;
-  /** Empty for an anonymous run: no practise link, the SRS has no rows. */
+  /** Empty for an anonymous run: no practise action, the SRS has no rows. */
   userId: string;
   t: TFn;
 }
@@ -97,9 +97,7 @@ export default function LessonReviewReport({
         testIdPrefix="lesson-summary-review"
         headingLevel={4}
         elementLabels={elementLabels}
-        practiceHref={
-          userId && review.hasData ? reviewHref(setId, pathname) : undefined
-        }
+        practiceHref={userId ? reviewHref(setId, pathname) : undefined}
       />
     </section>
   );
