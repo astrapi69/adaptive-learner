@@ -4862,6 +4862,7 @@
     "no_errors": "Kayıtlı hata yok - harika!",
     "lesson_errors": "{count} hata",
     "practice_errors": "Hataları çalış",
+    "practice_none_open": "Şu anda açık hata yok.",
     "back_to_set": "Sete dön",
     "element_type": {
       "vocabulary": "Kelime bilgisi",

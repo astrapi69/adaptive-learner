@@ -4862,6 +4862,7 @@
     "no_errors": "Aucune erreur enregistrée - excellent !",
     "lesson_errors": "{count} erreurs",
     "practice_errors": "Travailler les erreurs",
+    "practice_none_open": "Aucune erreur en suspens pour le moment.",
     "back_to_set": "Retour au set",
     "element_type": {
       "vocabulary": "Vocabulaire",

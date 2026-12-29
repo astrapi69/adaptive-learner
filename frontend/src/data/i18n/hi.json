@@ -4862,6 +4862,7 @@
     "no_errors": "कोई गलती दर्ज नहीं - बढ़िया!",
     "lesson_errors": "{count} गलतियाँ",
     "practice_errors": "गलतियों का अभ्यास करें",
+    "practice_none_open": "अभी कोई गलती बाकी नहीं है।",
     "back_to_set": "सेट पर वापस",
     "element_type": {
       "vocabulary": "शब्दावली",

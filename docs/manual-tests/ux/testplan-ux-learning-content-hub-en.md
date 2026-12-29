@@ -73,7 +73,7 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0512 | The review shows four headline figures (total mistakes, mastered percentage, still open, time spent) and below them mistakes per lesson, per exercise type, and the biggest weak spots with your own wrong answer next to the correct one | | | |
 | TC-0513 | The two middle figures follow the mistakes, not the review flag (#3166): "Still open" counts the elements with at least one mistake that the review has not marked mastered yet; "Mastered" is the share of all played elements that were never wrong or have cleared their mistake since. A set with 12 played elements, 3 of them wrong once: "3 Total mistakes", "75% Mastered", "3 Still open" - not "0%" and "12" | | | |
 | TC-0514 | "Practise mistakes" leads into the set's review session, "Back to the set" to the set page | | | |
-| TC-0515 | A set with no recorded mistakes shows the friendly message instead of empty sections | | | |
+| TC-0515 | **Set without a mistake (#4332):** finish every lesson of a set without a mistake (pick a short set), then press "View review" on the completion card. "Total mistakes" and "Still open" read 0. "Practise mistakes" is visible but greyed out and cannot be pressed; next to it stands "No open mistakes right now.". "Back to the set" works. Automated: `e2e/dexie/practice-action.spec.ts`; a screen reader reading out the reason is manual only | | | |
 | TC-0516 | Check both in browser mode (no server) - the figures come from the local database there | | | |
 
 ### TS-0070 Learning Path Set: "Repeat All" Resets Results (#3170)
@@ -133,7 +133,7 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0547 | First run of a lesson, e.g. 12 elements, 9 right, 3 wrong: "3 Total mistakes", "75% Mastered", "3 Still open" - the same 75% as the run's score (#3166). "Mastered" counts the elements that were never wrong or whose mistake the review has cleared since, "Still open" those with a mistake and no mastery; not "0%" and "12" for 3 mistakes | | | |
 | TC-0548 | The numbers match the set review (Content > set > "Open review") for the same lesson | | | |
 | TC-0549 | "Practise mistakes" opens the set's review session | | | |
-| TC-0550 | With no mistakes in the run: "No mistakes recorded - excellent!" instead of the figures | | | |
+| TC-0550 | **Lesson without a mistake (#4332):** finish a lesson in which no mistake was ever made, answering everything correctly; then press "Detailed evaluation". "Total mistakes" and "Still open" read 0. "Practise mistakes" is visible but greyed out and cannot be pressed; next to it stands "No open mistakes right now.". Cross-check: repeat the same lesson and answer one exercise wrongly, the button is active again. Automated: `e2e/dexie/practice-action.spec.ts` (no mistake), `LessonSummary.detailed.test.tsx` (open mistake) | | | |
 | TC-0551 | "Compact evaluation": the review disappears again; the #3031 items (sections, answers, explanations) still hold | | | |
 | TC-0552 | The button's tooltip names key figures, exercise types and weak spots | | | |
 

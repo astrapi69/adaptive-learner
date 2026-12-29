@@ -4473,6 +4473,7 @@ set_summary:
   no_errors: "Δεν καταγράφηκαν λάθη - εξαιρετικά!"
   lesson_errors: "{count} λάθη"
   practice_errors: "Εξάσκηση στα λάθη"
+  practice_none_open: "Δεν υπάρχουν ανοιχτά λάθη αυτή τη στιγμή."
   back_to_set: "Πίσω στο σετ"
   element_type:
     vocabulary: "Λεξιλόγιο"

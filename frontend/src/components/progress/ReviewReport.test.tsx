@@ -112,6 +112,38 @@ describe("ReviewReport (#3124)", () => {
   });
 
   it.each([
+    ["nothing was ever wrong", { totalErrors: 0, weakAreas: [] }],
+    ["every mistake is mastered", { totalErrors: 7 }],
+  ])("disables the practise action when %s", (_name, overrides) => {
+    renderReport({
+      review: review({ ...overrides, elementsOpen: 0 }),
+      practiceHref: "/review/s1",
+      backHref: "/content/set/s1",
+    });
+    const practice = screen.getByRole("button", { name: "Practise mistakes" });
+    expect(practice).toBeDisabled();
+    expect(practice).toHaveAccessibleDescription("No open mistakes right now.");
+    expect(
+      screen.queryByRole("link", { name: "Practise mistakes" }),
+    ).toBeNull();
+    expect(screen.getByTestId("rr-back")).toHaveAttribute(
+      "href",
+      "/content/set/s1",
+    );
+  });
+
+  it("keeps the practise action a link without a reason from one open mistake on", () => {
+    renderReport({
+      review: review({ elementsOpen: 1 }),
+      practiceHref: "/review/s1",
+    });
+    expect(
+      screen.getByRole("link", { name: "Practise mistakes" }),
+    ).toHaveAttribute("href", "/review/s1");
+    expect(screen.queryByText("No open mistakes right now.")).toBeNull();
+  });
+
+  it.each([
     ["a review without data", review({ hasData: false })],
     ["no review at all", null],
   ])("renders the empty state for %s", (_name, value) => {

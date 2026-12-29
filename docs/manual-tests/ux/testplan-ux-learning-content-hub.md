@@ -73,7 +73,7 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0512 | Die Auswertung zeigt vier Kennzahlen (Fehler insgesamt, gemeistert in Prozent, noch offen, Lernzeit) und darunter Fehler nach Lektion, nach Aufgabentyp und die größten Schwachstellen mit eigener falscher Antwort neben der richtigen | | | |
 | TC-0513 | Die zwei mittleren Kennzahlen folgen den Fehlern, nicht der Wiederholungs-Marke (#3166): „Noch offen" zählt die Elemente mit mindestens einem Fehler, die die Wiederholung noch nicht als gemeistert führt; „Gemeistert" ist der Anteil aller gespielten Elemente, die nie falsch waren oder ihren Fehler seither abgetragen haben. Ein Set mit 12 gespielten Elementen, 3 davon einmal falsch: „3 Fehler insgesamt", „75 % Gemeistert", „3 Noch offen" - nicht „0 %" und „12" | | | |
 | TC-0514 | „Fehler trainieren" führt in die Wiederholung des Sets, „Zurück zum Set" auf die Set-Seite | | | |
-| TC-0515 | Ein Set ohne aufgezeichnete Fehler zeigt die freundliche Meldung statt leerer Abschnitte | | | |
+| TC-0515 | **Set ohne Fehler (#4332):** alle Lektionen eines Sets ohne Fehler beenden (kurzes Set wählen), dann auf der Abschluss-Karte „Auswertung ansehen" drücken. „Fehler insgesamt" und „Noch offen" stehen auf 0. „Fehler trainieren" ist sichtbar, aber ausgegraut und lässt sich nicht drücken; daneben steht „Zurzeit sind keine Fehler offen.". „Zurück zum Set" funktioniert. Automatisiert: `e2e/dexie/practice-action.spec.ts`; das Vorlesen des Grundes durch einen Screenreader nur von Hand | | | |
 | TC-0516 | Beides im Browser-Modus (ohne Server) prüfen - die Zahlen kommen dort aus der lokalen Datenbank | | | |
 
 ### TS-0070 Lernpfad-Set: „Alles wiederholen" setzt die Ergebnisse zurück (#3170)
@@ -133,7 +133,7 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0547 | Erster Durchlauf einer Lektion, z. B. 12 Elemente, 9 richtig, 3 falsch: „3 Fehler insgesamt", „75 % Gemeistert", „3 Noch offen" - dieselben 75 % wie die Punktzahl des Durchlaufs (#3166). „Gemeistert" zählt die Elemente, die nie falsch waren oder deren Fehler die Wiederholung seither abgetragen hat, „Noch offen" die mit Fehler und ohne Meisterung; nicht „0 %" und „12" bei 3 Fehlern | | | |
 | TC-0548 | Die Zahlen stimmen mit der Set-Auswertung (Inhalte > Set > „Auswertung ansehen") für dieselbe Lektion überein | | | |
 | TC-0549 | „Fehler trainieren" führt in die Wiederholungs-Sitzung des Sets | | | |
-| TC-0550 | Ohne Fehler im Durchgang: „Keine Fehler aufgezeichnet - stark!" statt der Kennzahlen | | | |
+| TC-0550 | **Lektion ohne Fehler (#4332):** eine Lektion beenden, in der noch nie ein Fehler gemacht wurde, und alles richtig beantworten; dann „Ausführliche Auswertung" drücken. „Fehler insgesamt" und „Noch offen" stehen auf 0. „Fehler trainieren" ist sichtbar, aber ausgegraut und lässt sich nicht drücken; daneben steht „Zurzeit sind keine Fehler offen.". Gegenprobe: dieselbe Lektion wiederholen und eine Aufgabe falsch beantworten, der Knopf ist wieder aktiv. Automatisiert: `e2e/dexie/practice-action.spec.ts` (fehlerfrei), `LessonSummary.detailed.test.tsx` (offener Fehler) | | | |
 | TC-0551 | „Kompakte Auswertung": die Auswertung verschwindet wieder; die #3031-Punkte (Abschnitte, Antworten, Erklärungen) gelten weiterhin | | | |
 | TC-0552 | Tooltip des Knopfs nennt Kennzahlen, Aufgabentypen und Schwachstellen | | | |
 

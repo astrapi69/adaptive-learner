@@ -4862,6 +4862,7 @@
     "no_errors": "기록된 오답이 없습니다. 훌륭해요!",
     "lesson_errors": "오답 {count}개",
     "practice_errors": "오답 연습",
+    "practice_none_open": "지금은 남은 오답이 없습니다.",
     "back_to_set": "세트로 돌아가기",
     "element_type": {
       "vocabulary": "어휘",
