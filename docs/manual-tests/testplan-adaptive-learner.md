@@ -136,6 +136,12 @@ nie von Hand.
 Wie ein Testfall geschrieben wird, steht in der
 [Vorlage](templates/testplan-template.md).
 
+## Automatisch geprüfte Fälle
+
+Fehlt in einem Modul eine Nummer, prüft diesen Fall schon ein Test. Welcher das
+ist, steht unter [Automatisch geprüfte
+Fälle](automated/testplan-automated-cases.md). Du musst dort nichts tun.
+
 ## Automatisierte Tests
 
 Sie laufen in der CI und mit `make test`. Was sie abdecken und wie man sie

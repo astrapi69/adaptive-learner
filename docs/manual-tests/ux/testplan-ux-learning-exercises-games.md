@@ -29,11 +29,12 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0021 Übungstypen (visuell prüfen)
 
+> TC-0119 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
 |----|---------|---------------------|----|----------------------------------|
 | TC-0117 | Matching: Paare GLEICHE Höhe | Kein visueller Versatz | | |
 | TC-0118 | Matching: "Auflösen" Animation sieht gut aus (4 Effekte testen) | | | |
-| TC-0119 | Matching: linke Spalte IMMER in Lektions-Reihenfolge (#2882), nur die rechte Spalte ist gemischt; beim "Auflösen" behält die linke Spalte ihre Reihenfolge (kein Springen, #2872), rechts steht zeilenweise der korrekte Partner, Nummern-Badges laufen 1..n | | | |
 | TC-0120 | Word Tiles: Korrektur LESBAR | Leerzeichen, kein „DasGehirnvergisst..." | | |
 | TC-0121 | Word Tiles: bei RICHTIGER Lösung bleibt der gebaute Satz sichtbar (#2494): einen Satz korrekt zusammensetzen und prüfen. Der zusammengesetzte Satz wird danach weiterhin (grün) angezeigt und verschwindet NICHT; darunter erscheinen die Erfolgsmeldung ("Richtig!") und der Weiter-Knopf. iOS PWA/ Standalone: dieselbe Prüfung auf dem zum Home-Bildschirm hinzugefügten Web-App-Icon durchführen. | | | |
 | TC-0122 | Free Text: Korrektur LESBAR | Token-Diff verständlich | | |
@@ -56,6 +57,8 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0022 Testmodus (Vorschau-Build, #2319)
 
+> TC-0138 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 > Nur relevant, wenn der Build mit `VITE_TEST_MODE=true` gebaut wurde (Vorschau-Auslieferung). Im regulären Build ist der Modus nicht vorhanden.
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
@@ -64,18 +67,16 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0135 | Nicht versehentlich auslösbar: einzelne oder langsame Tipps auf die Fortschrittsanzeige aktivieren den Modus NICHT. | | | |
 | TC-0136 | Jede Antwort gilt als richtig: eine bewusst FALSCHE Wahl/Eingabe (Auswahl, Freitext, Zuordnung) wird als richtig angezeigt, die Lektion lässt sich komplett durchklicken, ohne die Inhalte zu kennen. | | | |
 | TC-0137 | Kein Fortschritt: nach dem Durchklicken im Testmodus zeigt die Lektion KEINEN Fortschritt, es entstehen keine Wiederholungskarten und keine Fehlerzähler (Dashboard/Wiederholung prüfen). | | | |
-| TC-0138 | Beenden: "Testmodus beenden" im Banner schaltet zurück; das Verlassen der Lektion setzt den Modus zurück (erneutes Betreten startet ohne Testmodus). | | | |
 | TC-0139 | iOS PWA/Standalone: dieselbe Prüfung auf dem zum Home-Bildschirm hinzugefügten Web-App-Icon (Geste per Fingertipp, Banner sichtbar, Durchklicken möglich). | | | |
 
 ### TS-0023 Lern-Modi (jeden einmal durchspielen)
 
+> TC-0140, TC-0142, TC-0144, TC-0154, TC-0156, TC-0157, TC-0159 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0140 | Modus-Toggle im aufklappbaren Options-Panel erreichbar (seit #1628 hinter dem Panel, nicht mehr direkt sichtbar) | | | |
 | TC-0141 | Options-Panel einer EIGENEN Lektion (erstellt, importiert oder "Als Kopie bearbeiten"-Fork): Eintrag "Diese Lektion im Editor bearbeiten" sichtbar; Klick landet im Editor mit genau diesem Set und dieser Lektion vorgeladen (#2766) | | | |
-| TC-0142 | Options-Panel einer HERUNTERGELADENEN Lektion und einer Analyse-Lektion | KEIN Editor-Eintrag (#2766) | | |
 | TC-0143 | Mentor-Notiz (eigene Lektion): unter jedem Schritt der Button "Mentor-Notiz"; Kategorie + Text speichern, erneutes Öffnen zeigt die Notiz vorausgefüllt, Entfernen löscht sie (#2768) | | | |
-| TC-0144 | Mentor-Notizen überleben Reload und erneutes Betreten der Lektion (LocalStorage-Store, in beiden Speicher-Modi identisch) (#2768) | | | |
 | TC-0145 | Zusammenfassung einer eigenen Lektion mit Notizen: Block "Mentor-Notizen (n)" mit Kategorie, Text, Entfernen je Zeile und dem Editor-Link; ohne Notizen und bei fremden Lektionen erscheint der Block nicht (#2768) | | | |
 | TC-0146 | Heruntergeladene/Analyse-Lektion | Nirgends Mentor-Notiz-UI (#2768) | | |
 | TC-0147 | Editor einer eigenen Lektion mit Mentor-Notizen | Panel „Mentor-Notizen zu dieser Lektion (n)" über dem Wizard; Entfernen einer Notiz aktualisiert Panel, Runner und Zusammenfassung (#2769) | | |
@@ -86,29 +87,23 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0151 | Zeitmodus: Countdown-Balken sichtbar, Farb-Übergang | | | |
 | TC-0152 | Fehler-Modus: nur Fehlerkarten (nach min. 1 Fehler) | | | |
 | TC-0153 | Rückwärts: Matching-Spalten getauscht | | | |
-| TC-0154 | Zufall: Karten aus verschiedenen Lektionen gemischt | | | |
 | TC-0155 | Endlos: kein Session-Ende, Statistik läuft | | | |
-| TC-0156 | Endlos-Abschluss („Übung beendet") | Enter (ohne Klick) löst „Zurück zum Dashboard" aus (#1864, Button auto-fokussiert) | | |
-| TC-0157 | Fehler-wiederholen-Abschluss („Alle Fehler korrigiert!") | Enter (ohne Klick) löst „Zurück zur Lektion" aus (#1864); Klick auf den Button funktioniert weiterhin | | |
 | TC-0158 | Lektions-Zusammenfassung ("Geschafft: ..."): mit verfügbarer nächster Lektion löst Enter (ohne Klick) die primäre Karte "Nächste Lektion -> Starten" aus - nicht eine sekundäre Karte (z. B. "Wiederholung"); Klick auf die Buttons funktioniert weiterhin (#1943) | | | |
 | TC-0963 | Zeit in der Zusammenfassung (#3747): eine Lektion einige Minuten spielen, verlassen, wieder öffnen, "Neu starten" wählen und zügig zu Ende spielen: die Zusammenfassung nennt nur die Minuten dieser Runde, nicht die Summe aller Besuche. Die Statistik zählt weiter die gesamte Lernzeit | | | |
-| TC-0159 | Letzte Lektion eines Sets (keine „Nächste Lektion") | Auf der Zusammenfassung passiert bei Enter nichts Falsches - kein Fehler, keine Navigation zu einer nicht vorhandenen Lektion (#1943) | | |
 | TC-0160 | Fehler wiederholen bei Zuordnung (#1874): Zuordnungs-Übung mit gemischt richtigen/falschen Paaren spielen, "Fehler wiederholen" öffnen -> nur die falschen Paare erscheinen (nicht alle). Bei nur einem falschen Paar werden korrekte Paare als Distraktoren aufgefüllt (mind. 2 Paare, damit überhaupt zugeordnet werden kann) | | | |
 | TC-0161 | Einstellung „Fehler wiederholen" (Settings -> Lernen) | Umschalten auf „Ganzes Set wiederholen" -> beim nächsten „Fehler wiederholen" erscheinen tatsächlich ALLE Paare; zurück auf „Nur Fehler zeigen" (Standard) -> wieder nur die falschen | | |
 | TC-0162 | Regression andere Typen | Freitext/Lückentext bei „Fehler wiederholen" weiterhin nur die falschen Elemente | | |
 
 ### TS-0024 Spielmodus (#2844)
 
+> TC-0163, TC-0165, TC-0169, TC-0170 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0163 | Settings -> Lernen: Sektion „Spielmodus" mit Schalter „Spielerische Lektionen" vorhanden, Standard: aus | | | |
 | TC-0164 | Vorbereitung für alle Detail-Schritte in diesem Abschnitt (#2959): Einstellungen > Lernen > Spielmodus > "Details zum Spielmodus" aufklappen (Standard: eingeklappt); die Detail-Schalter sind nur bei eingeschaltetem Spielmodus bedienbar, also vorher "Spielerische Lektionen" einschalten | | | |
-| TC-0165 | Lektionsstart (erster Schritt, Spielmodus aus, Hinweis nie ausgeblendet) | Banner „Spielmodus ausprobieren" mit „Einschalten" und Schließen-Knopf sichtbar | | |
 | TC-0166 | "Einschalten" im Banner: Erfolgs-Toast, Banner verschwindet, der Schalter in den Einstellungen steht danach auf an | | | |
 | TC-0167 | Banner schließen („Nicht mehr anzeigen") | Banner verschwindet und erscheint auch bei der nächsten Lektion nicht wieder; Spielmodus bleibt aus | | |
 | TC-0168 | Spielmodus an | Lob-Phrase bei JEDER richtigen Antwort (nicht nur periodisch), Konfetti/Meilenstein-Overlays erlaubt, unabhängig von der eingestellten Feedback-Intensität | | |
-| TC-0169 | Spielmodus an + reduzierte Bewegung im System | Feedback bleibt dezent (reduced motion gewinnt) | | |
-| TC-0170 | Spielmodus aus | Verhalten wie bisher (Feedback-Intensität greift unverändert) | | |
 | TC-0171 | Umschalten wirkt ohne Reload (Change-Event) und verhält sich in beiden Speicher-Modi identisch (localStorage) | | | |
 
 #### TS-0025 Lernfunke-Maskottchen (#2849, nur bei aktivem Spielmodus)
@@ -126,22 +121,23 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 #### TS-0026 Maskottchen-Varianten (#2861, Farbwelten des Lernfunke)
 
+> TC-0183 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0180 | Settings -> Lernen -> Spielmodus -> Details (aufgeklappt, siehe Vorbereitungsschritt #2959), Block "XP und Maskottchen": die Zeile "Maskottchen-Variante" mit fünf Mini-Figuren (Funke, Ozean, Wald, Geist, Gold) samt Hinweistext | | | |
 | TC-0181 | Frischer Account (Level 1, keine Abzeichen, 0 XP) | Nur Funke wählbar; Ozean „Ab Level 3", Wald „Ab Level 7", Geist „Benötigt das Abzeichen: Erste Sitzung", Gold mit „250 XP"-Knopf (deaktiviert, solange die XP nicht reichen) | | |
 | TC-0182 | Mit Level 3+ | Ozean anklickbar; Auswahl bleibt nach Reload erhalten (Markierungsring an der gewählten Variante) | | |
-| TC-0183 | Bei geöffneter Lektion (Spielmodus an) die Variante wechseln | Die Flammen-Figur neben der Fortschrittsleiste färbt sofort um, ohne Reload | | |
 | TC-0184 | Gold-Kauf mit ausreichend XP | Erster Klick zeigt „Bestätigen", zweiter Klick zieht 250 XP ab (XP-Anzeige oben aktualisiert sich), Variante ist gewählt und dauerhaft freigeschaltet | | |
 | TC-0185 | Backup-Roundtrip | Export -> Wipe -> Import stellt gewählte und gekaufte Varianten wieder her (beide Speicher-Modi) | | |
 
 #### TS-0027 Spielmodus-Sounds (#2875)
 
+> TC-0187, TC-0188 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0186 | Settings -> Lernen -> Spielmodus: unter dem Modus-Schalter der Schalter „Spielmodus-Sounds" (Standard aus) mit Hinweistext | | | |
-| TC-0187 | Spielmodus einschalten, ohne die Sound-Frage je beantwortet zu haben | Angebot „Mit Sound spielen?" mit „Ja, Sounds an" / „Später"; „Ja" aktiviert die Sounds, „Später" nicht - beides lässt das Angebot dauerhaft verschwinden | | |
-| TC-0188 | Lektionsstart-Banner (Spielmodus aus, nie ausgeblendet) | Neben „Einschalten" der Knopf „Mit Sound einschalten" - aktiviert Modus UND Sounds in einem Klick | | |
 | TC-0189 | Sounds an, globale Töne AUS | Richtige Antwort klingt (Ton steigt mit der Serie hörbar an), falsche Antwort dumpfer Ton, Checkpoint-Jingle beim Überschreiten, Fanfare beim Lektionsabschluss; Lautstärke folgt dem bestehenden Regler | | |
 | TC-0190 | Spielmodus-Sounds AUS und globale Töne AUS | Alles still; globale Töne AN verhalten sich wie bisher (keine Spielmodus-Fanfare, kein Serien-Anstieg außerhalb des Spielmodus) | | |
 | TC-0191 | Prüfungsmodus + Spielmodus + Sounds | Kein Ton pro Antwort (kein Sofort-Feedback); die Abschluss-Fanfare bleibt erlaubt | | |
@@ -202,36 +198,35 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 #### TS-0033 Arcade: Simon (#2907, 300-XP-Freischaltung)
 
+> TC-0222, TC-0223, TC-0226 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0221 | Arcade-Spieleliste | Simon erscheint nach Snake, gesperrt mit „Für 300 XP freischalten" (zweistufige Bestätigung); ein Ticket spielt eine Runde ohne Kauf | | |
-| TC-0222 | Runde | Die App zeigt die Farbfolge Feld für Feld (Status „Schau dir die Folge an"), danach sind die vier Felder aktiv („Du bist dran"); während der Wiedergabe sind sie gesperrt | | |
-| TC-0223 | Richtige Eingabe | Verlängert die Folge um ein Feld und spielt sie erneut ab; das Runden-Label zählt „Folge {n} von {m}" hoch | | |
 | TC-0224 | Falsche Eingabe | Endet freundlich mit der erreichten Länge und „Neu starten"; das Erreichen der Ziellänge gewinnt die Runde; keine XP-Vergabe durch das Spiel | | |
 | TC-0225 | Töne | Mit aktiviertem Töne- oder Spielmodus-Sounds-Schalter klingt jedes Feld mit eigenem Ton (Wiedergabe und Eingabe); ohne Opt-in bleibt das Spiel stumm und voll spielbar | | |
-| TC-0226 | Einstellungen > Lernen > Spielmodus > Details (Block „Arcade und Belohnungen", Vorbereitungsschritt #2959) | Das Zahlenfeld „Simon-Ziellänge" klemmt auf 5-15 (Standard 8) und ist bei ausgeschalteter Arcade gesperrt | | |
 | TC-0227 | Reduzierte Bewegung im System | Felder wechseln nur den Zustand (Ring/Helligkeit), kein Aufblink-/Skalier-Effekt | | |
 
 #### TS-0034 Blitzrunden (#2888, Standard an, nur im Spielmodus)
 
+> TC-0229, TC-0232, TC-0234 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0228 | Einstellungen > Lernen > Spielmodus > Details (Block „Arcade und Belohnungen", Vorbereitungsschritt #2959): der Schalter „Sonderrunden" ist standardmäßig AN; das Zahlenfeld „Blitzrunden-Karten" klemmt auf 5-20 (Standard 10) und ist bei ausgeschaltetem Schalter gesperrt | | | |
-| TC-0229 | Set-Übersicht (/content/set/...) bei aktivem Spielmodus | Die Blitzrunden-Karte erscheint; solange nicht jede Lektion des Sets mit mindestens einem Stern abgeschlossen ist, ist der Start-Knopf gesperrt mit Tooltip (Freischalt-Bedingung) | | |
 | TC-0230 | Set komplett (jede Lektion mit mindestens einem Stern) und Fehlerkarten vorhanden | Der Start öffnet die Blitzrunde - Titel „Blitzrunde: {Set}", pro Übung läuft der Countdown-Ring (Ablauf reißt die Serie, nichts wird automatisch abgeschickt), die Übungen stammen aus den fehlerträchtigsten Karten des Sets | | |
 | TC-0231 | Der Zurück-Knopf der Blitzrunde führt zur Set-Übersicht zurück (nicht zu einer Lektion) | | | |
-| TC-0232 | Perfektes Set (keine Fehlerkarten) | Der Start-Knopf bleibt gesperrt mit dem Perfekt-Tooltip | | |
 | TC-0233 | Sonderrunden-Schalter aus ODER Spielmodus aus | Die Blitzrunden-Karte verschwindet komplett | | |
-| TC-0234 | Gewöhnliches „Fehler wiederholen" aus der Zusammenfassung | Unverändert, KEIN Countdown-Ring | | |
 | TC-0235 | Scoring/SRS | Die Blitzrunde schreibt keine Lektions-Fortschritte; korrigierte Fehlerkarten verbessern wie beim Fehler-Wiederholen nur den SRS-Stand | | |
 
 #### TS-0035 Spiel-Tickets (#2889, Standard an, nur im Spielmodus)
+
+> TC-0238, TC-0246 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0236 | Einstellungen > Lernen > Spielmodus > Details (Block „Arcade und Belohnungen", Vorbereitungsschritt #2959): der Schalter „Spiel-Tickets" ist standardmäßig AN; das Zahlenfeld „Maximale Tickets" klemmt auf 1-10 (Standard 5) und ist bei ausgeschaltetem Schalter gesperrt | | | |
 | TC-0237 | Lektion mit voller Punktzahl abschließen | Die Zusammenfassung zeigt das Ticket-Banner („Belohnung freigeschaltet ...") mit dem Knopf „Jetzt spielen", der zur Arcade führt | | |
-| TC-0238 | Arcade-Schalter aus (#3029) | Dieselbe Lektion mit voller Punktzahl zeigt in der Zusammenfassung WEDER Banner noch „Jetzt spielen", und es wird kein Ticket gutgeschrieben; Arcade-Schalter wieder an und eine weitere neue Lektion perfekt abgeschlossen: Banner und Knopf sind wieder da | | |
 | TC-0239 | Herzen aktiv (#2878) und Durchlauf ohne Herzverlust beendet | Ein weiteres Ticket (volle Punktzahl + alle Herzen = 2 Tickets) | | |
 | TC-0240 | Streak-Meilensteine (3/7/14/30 Tage) | Beim Erreichen gibt es je ein Bonus-Ticket, jeder Meilenstein nur einmal | | |
 | TC-0241 | Obergrenze | Mehr Tickets als das Maximum lassen sich nicht ansparen; ein durch die Obergrenze blockierter Meilenstein wird nachgereicht, sobald wieder Platz ist | | |
@@ -240,21 +235,19 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0243 | Korrektur-Runde und Fehler-Wiederholen vergeben keine Tickets | Eine nachträglich korrigierte Lektion wird dadurch nicht „voll bepunktet" | | |
 | TC-0244 | Prüfungsmodus | Volle Punktzahl verdient das Ticket nach derselben Regel | | |
 | TC-0245 | Arcade-Seite und Dashboard-Arcade-Karte zeigen den Ticket-Stand („Tickets: N") | Die Anzeige verschwindet bei ausgeschaltetem Ticket-Schalter | | |
-| TC-0246 | Gesperrtes Spiel (Snake ohne XP-Kauf) mit Ticket-Guthaben | Der Knopf „Eine Runde mit Ticket spielen" startet eine Runde und zieht genau ein Ticket ab; ohne Guthaben fehlt der Knopf | | |
 | TC-0247 | Ticket-Schalter aus | Die Arcade bietet nur den XP-Kauf bzw. bestehende Freischaltungen an | | |
 | TC-0248 | Backup-Export > Wipe > Import | Der Ticket-Stand übersteht die Runde (localStorage-Snapshot) | | |
 
 #### TS-0036 Bonus-Lektionen (#2890, Standard an, nur im Spielmodus)
 
+> TC-0249, TC-0250, TC-0255 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0249 | Einstellungen > Lernen > Spielmodus > Details (Block „Arcade und Belohnungen", Vorbereitungsschritt #2959): der Schalter „Bonus-Lektionen" ist standardmäßig AN | | | |
-| TC-0250 | Set mit einer bonus--Lektionsdatei (Dateiname beginnt mit „bonus-") | Auf der Set-Seite erscheint die Bonus-Lektion am ENDE der Liste mit „Bonus"-Abzeichen, auch wenn die Datei alphabetisch zuerst käme | | |
 | TC-0251 | Spielmodus an, Set unfertig | Die Bonus-Zeile ist gesperrt (Schloss, kein Link); der Tooltip nennt die Bedingung (jede reguläre Lektion mit mindestens einem Stern) | | |
 | TC-0252 | Jede reguläre Lektion mit mindestens einem Stern abgeschlossen | Die Bonus-Zeile wird ein normaler Link und öffnet die Lektion | | |
 | TC-0253 | Bonus-Schalter aus ODER Spielmodus aus | Die Bonus-Lektion ist ein normaler Link (nur das Abzeichen bleibt) - kein Inhalt wird vorenthalten | | |
 | TC-0254 | „Lernen starten" auf der Set-Seite | Öffnet die erste REGULÄRE Lektion, nie die Bonus-Datei | | |
-| TC-0255 | Blitzrunde (#2888): eine noch gesperrte Bonus-Lektion blockiert die Blitzrunden-Freischaltung NICHT | Nur reguläre Lektionen zählen | | |
 
 #### TS-0037 Spielerische Übungs-Renderer (#2876, nur bei aktivem Spielmodus)
 

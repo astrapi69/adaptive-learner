@@ -29,26 +29,24 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0039 Lernen-Tab: fünf Bereiche (#2956)
 
+> TC-0269, TC-0270, TC-0271 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
 |----|---------|---------------------|----|----------------------------------|
 | TC-0268 | Einstellungen > Lernen: die Karten stehen in fünf beschrifteten Bereichen | Jeder mit einer kleinen Überschrift in Großbuchstaben und einer Beschreibungszeile darunter, in dieser Reihenfolge: „Grundlagen" (Wer lernt, und in welchen Sprachen.), „In der Lektion" (Wie sich Übungen beim Beantworten verhalten.), „Vorlesen und Diktieren" (Stimmen, Tempo, Mikrofon und Ausspracheübung.), „Nach der Lektion" (Wiederholungen, die Zusammenfassung und das Nachholen von Fehlern.), „Motivation und Routine" (Spielmodus, Feedback, tägliche Missionen und Erinnerungen.) | | |
-| TC-0269 | Grundlagen | Lernprofil, dann Weitere Ausgangssprachen | | |
-| TC-0270 | In der Lektion | Lektionsmodus, Tipps, Interaktion, dann Bevorzugte Übungsrichtung und Zuordnungsübung (Tipps und Interaktion stehen VOR Richtung und Auflösung) | | |
-| TC-0271 | Vorlesen und Diktieren | Nur die Karte „Sprachausgabe"; in einem Browser ohne Web-Speech-Unterstützung (weder Vorlesen noch Spracherkennung) fehlt der ganze Bereich samt Überschrift, und „Nach der Lektion" folgt direkt auf „In der Lektion" | | |
 | TC-0272 | Nach der Lektion | Wiederholung, Zusammenfassung nach Lektionen, Fehler wiederholen. „Verteilte Wiederholung" ist keine eigene Karte mehr, sondern der letzte Block in der Karte „Wiederholung" (unter einer Trennlinie, mit kleinerer Überschrift): der Intervall-Plan (richtige Antworten in Folge gegen Tage bis zur nächsten Wiederholung), der Hinweis, ab wann ein Element als beherrscht gilt, und der Link zur Lernmethode | | |
 | TC-0273 | Motivation und Routine | Spielmodus, Feedback, Tägliche Missionen, Erinnerungen (letzte Karte des Tabs) | | |
 | TC-0274 | Handy (375 px breit) | Bereichs-Überschriften und Beschreibungen brechen um, nichts scrollt horizontal; Tab-Wechsel und der Deep-Link `?tab=learning` funktionieren wie zuvor | | |
 
 ### TS-0040 Spielmodus: Zusammenfassungskarte + Details (#2959)
 
+> TC-0275, TC-0279, TC-0280 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0275 | Einstellungen > Lernen > Spielmodus | Die Karte zeigt den Schalter „Spielerische Lektionen", die Spielmodus-Sounds und darunter die Statuszeile „N von 7 Extras an" (frischer Stand: „5 von 7") | | |
 | TC-0276 | „Details zum Spielmodus" ist standardmäßig eingeklappt | (Knopf mit Pfeil, darunter der Hinweistext „Herzen, Countdown, Arcade, Sonderrunden, Tickets, Bonus-Lektionen, Serien-XP und Maskottchen."); Aufklappen zeigt die drei Blöcke „Spannung", „Arcade und Belohnungen" und „XP und Maskottchen" | | |
 | TC-0277 | Aufgeklappt lassen und die Seite neu laden | Der Bereich bleibt aufgeklappt; eingeklappt lassen und neu laden: bleibt eingeklappt (beide Speicher-Modi, localStorage) | | |
 | TC-0278 | Spielmodus AUS, Details aufgeklappt | Jeder Schalter, jedes Zahlenfeld und die Maskottchen-Knöpfe sind ausgegraut; oben im Bereich steht der Hinweis „Schalte „Spielerische Lektionen" ein, um diese Optionen zu ändern." | | |
-| TC-0279 | „Spielerische Lektionen" einschalten | Der Hinweis verschwindet und die Detail-Schalter werden ohne Reload bedienbar; Zahlenfelder folgen weiterhin ihrem eigenen Schalter (z. B. „Herzen pro Lektion" bleibt gesperrt, solange „Herzen (Leben)" aus ist); wieder ausschalten sperrt alles erneut ohne Reload | | |
-| TC-0280 | Einen Detail-Schalter umschalten (z. B. Herzen an) | Die Statuszeile zählt sofort mit („6 von 7 Extras an") | | |
 | TC-0281 | Arcade-Hinweisseite (/arcade bei ausgeschalteter Arcade oder ausgeschaltetem Spielmodus) | Der Link in die Einstellungen landet auf dem Lernen-Tab im Bereich „Motivation und Routine" (Chip aktiv, Bereich im Bild, siehe #2961) | | |
 
 ### TS-0041 Gamification im Bereich „Motivation und Routine" (#2962)
@@ -82,6 +80,8 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0042 Daten-Tab: Bereichsleiste + Deep-Link (#3122)
 
+> TC-0291 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 > Dieselbe Mechanik wie im Lernen-Tab (#2961, #2966), über den sechs Bereichen des Daten-Tabs in der festen #1451-Reihenfolge.
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
@@ -90,12 +90,13 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0288 | Chip „Sichern und Exportieren" anklicken | Die Seite scrollt zum Bereich, die Überschrift liegt frei unter der Kopfzeile (Desktop: unter Kopfzeile UND Leiste), der Chip ist hervorgehoben, die Adresse endet auf `?tab=data&section=backup`, der Zurück-Knopf führt NICHT zum vorherigen Chip zurück | | |
 | TC-0289 | Handy (375 px) | Die Chip-Zeile lässt sich seitlich wischen, kein horizontales Scrollen der Seite; die Sicherung ist mit einem Tipp erreichbar statt durch mehrere Bildschirmhöhen Scrollen | | |
 | TC-0290 | Deep-Link `/settings?tab=data&section=danger` in einem neuen Tab | Der Daten-Tab ist offen, die Gefahrenzone im Bild, der Chip hervorgehoben | | |
-| TC-0291 | `/settings?tab=data&section=review` (ein Lernen-Bereich) öffnen | Der Daten-Tab öffnet oben, kein Daten-Chip hervorgehoben, kein Fehler | | |
 | TC-0292 | Sprung aus KI-Tab „Schlüssel exportieren" / „importieren" (#1183, #1765) | Landet weiterhin auf dem Schlüsseltresor im Bereich „Sichern und Exportieren"; die Leiste stört den Sprung nicht | | |
 | TC-0293 | Ohne Auswahl langsam scrollen | Der hervorgehobene Chip folgt dem Bereich, dessen Überschrift oben im Bild steht; die Adresse ändert sich dabei NICHT | | |
 | TC-0294 | Beide Speichermodi (API + Dexie) | Leiste und Deep-Link gleich; im Dexie-Modus zeigt der Bereich „Synchronisation" den Hinweis „Sync ist noch nicht verfügbar." | | |
 
 ### TS-0043 Lernen-Tab: Bereichsleiste + Deep-Link (#2961)
+
+> TC-0299 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
@@ -103,7 +104,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0296 | Chip „Nach der Lektion" anklicken | Die Seite scrollt zum Bereich „Nach der Lektion", die Bereichs-Überschrift liegt frei unter der Kopfzeile (Desktop: unter Kopfzeile UND Leiste), der Chip ist hervorgehoben, die Adresse endet auf `?tab=learning&section=review` und der Browser-Zurück-Knopf führt NICHT zum vorherigen Chip zurück (kein neuer Verlaufseintrag) | | |
 | TC-0297 | Desktop (>= 768 px): weiter nach unten scrollen | Die Leiste bleibt direkt unter der App-Kopfzeile sichtbar und überdeckt keinen Text. Handy (375 px): die Leiste scrollt mit der Seite weg, die Chip-Zeile lässt sich seitlich wischen, nichts scrollt horizontal auf Seitenebene | | |
 | TC-0298 | Deep-Link `/settings?tab=learning&section=motivation` in einem neuen Tab öffnen | Der Lernen-Tab ist offen, der Bereich „Motivation und Routine" im Bild, der Chip hervorgehoben; am Handy ist der aktive Chip in der Zeile sichtbar (die Zeile wurde dorthin gescrollt) | | |
-| TC-0299 | `/settings?tab=learning&section=unsinn` öffnen | Der Tab öffnet oben, kein Chip hervorgehoben, kein Fehler | | |
 | TC-0300 | Mit aktivem Bereich in einen anderen Tab wechseln (z. B. Daten) | Die Adresse trägt nur noch `?tab=data`; zurück auf Lernen: kein Chip hervorgehoben, keine Scrollbewegung | | |
 | TC-0301 | Systemeinstellung „Bewegung reduzieren" aktiv | Der Sprung erfolgt ohne Animation (sofort), sonst weich | | |
 | TC-0302 | Ohne Auswahl langsam durch den Tab scrollen (#2966) | Der hervorgehobene Chip folgt dem Bereich, dessen Überschrift gerade oben im Bild steht (Grundlagen -> In der Lektion -> ... -> Motivation und Routine); nach einem Chip-Klick bleibt der geklickte Chip hervorgehoben, bis der Bereich im Bild ist, und folgt danach wieder dem Scrollen. Die Adresse ändert sich beim Scrollen NICHT | | |
@@ -112,20 +112,22 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0044 Zusammenfassung zählt Korrekturen mit (#2479)
 
+> TC-0307 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0305 | Eine Lektion mit mehreren falschen Antworten spielen, dann in der Korrektur-Runde am Ende die Fehler beheben | Der Punktzahl-Balken zeigt zwei Abschnitte: was auf Anhieb saß (voll gefüllt) und was nach Korrektur dazukam (schraffiert), mit Legende „N auf Anhieb" / „N nach Korrektur" | | |
 | TC-0306 | Sterne, Botschaft und die „+N XP" richten sich nach dem Endstand | Wer alle Fehler behebt, bekommt volle Sterne und „Volle Punktzahl!", nicht mehr „1 von 3 Sternen" / „Guter Anfang". Die gutgeschriebene XP entspricht der angezeigten Zahl. | | |
-| TC-0307 | Ohne Korrektur-Runde bleibt der Balken einfarbig | Kein leerer zweiter Abschnitt, keine Legende), Sterne + Botschaft wie gehabt. | | |
 | TC-0308 | Prüfungsmodus (Exam) | Der Endstand richtet sich NICHT nach der Korrektur - ein Prüfungsergebnis ist der erste Durchgang (Balken einfarbig, Sterne + XP unverändert). | | |
 | TC-0309 | Barrierefreiheit | Die beiden Balkenabschnitte sind auch ohne Farbe unterscheidbar (Schraffur + Legende) - in hellem UND dunklem Design prüfen. | | |
 | TC-0310 | iOS PWA/Standalone: dieselbe Prüfung auf dem zum Home-Bildschirm hinzugefügten Symbol (der Befund kam von dort). Balken, Sterne, Botschaft und XP zeigen den Endstand nach der Korrektur. | | | |
 
 ### TS-0045 „Warum du diese verpasst hast" zeigt die Frage (#2757)
 
+> TC-0311 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0311 | Eine Lektion mit mindestens einem falsch beantworteten Element spielen (Erklärungen in Einstellungen > Lernen aktiv) | Im Bereich „Warum du diese verpasst hast" steht über jedem Antwort-Vergleich die Zeile „Frage:" mit dem, was gefragt war (Aufgabentext, bei Lückentext der Satz mit „___", bei Zuordnen der abgefragte Begriff) - nicht nur „Deine Antwort" / „Richtig". | | |
 | TC-0312 | Zuordnen-Übung mit einem falschen Paar | Als Frage erscheint der abgefragte Begriff (linke Seite des Paars), niemals eine interne ID. | | |
 | TC-0313 | Kann die Frage nicht ermittelt werden (z. B. Inhalt inzwischen aktualisiert) | Erscheint der Eintrag wie bisher ohne Frage-Zeile - kein Fehler, keine leere Zeile. | | |
 
@@ -143,30 +145,28 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0047 Korrekturrunde: Ergebnis bleibt stehen, dann Weiter (#3125)
 
+> TC-0324, TC-0325 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0321 | Lektion mit mindestens zwei Fehlern beenden, „Jetzt ausbessern" drücken, die erste Lücke RICHTIG füllen und prüfen | Die Lücke wird grün, „Alles richtig!" erscheint, darunter der grüne Erfolgsbalken mit „Weiter". Die Runde springt NICHT von selbst weiter (Auto-Weiter in Einstellungen > Lernen aus) | | |
 | TC-0322 | „Weiter" drücken (oder Enter) | Jetzt kommt die nächste Übung (Zähler „2 / N") | | |
 | TC-0323 | Eine Lücke FALSCH füllen und prüfen | Die Lücke wird rot, „0 von 1 richtig", Meine Antwort / Lösung bleiben sichtbar, darunter ein schlichter „Weiter"-Knopf; kein Auto-Weiter, auch nicht mit eingeschaltetem Auto-Weiter | | |
-| TC-0324 | Einstellungen > Lernen > Auto-Weiter einschalten, Runde erneut | Nach einer RICHTIGEN Antwort bleibt der Erfolgsbalken kurz stehen (wie in der Lektion) und die Runde geht von allein weiter | | |
-| TC-0325 | Nach der letzten Übung führt „Weiter" zur Abschlussmeldung („Korrekturrunde abgeschlossen", N Elemente verbessert) | Die Zahl stimmt mit den richtigen Antworten überein | | |
 | TC-0326 | Überspringen bleibt jederzeit möglich | Die Gegenüberstellung mit dem vorigen Durchgang (#983) ist unverändert | | |
 
 ### TS-0048 Neue Übungstypen (seit v2.2.0, visuell + funktional)
+
+> TC-0329, TC-0330, TC-0333, TC-0337 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0327 | multiple_choice | Auswahl, Feedback, SRS-Attempt | | |
 | TC-0328 | matching Auflösen-Umschalter (#3140) | Nach einer nicht komplett richtigen Prüfung steht der Umschalter „Meine Antworten" / „Auflösen"; bei komplett richtiger Antwort erscheint KEIN Umschalter - in der Lektion nur „Weiter", in der Wiederholungs-Sitzung, Endlos-, Shuffle-, adaptiven und Fehler-Wiederholungs-Lektion nur die bewerteten Spalten | | |
-| TC-0329 | matching Korrektur-Ansicht (#3186) | Nach einer nicht komplett richtigen Prüfung stehen drei Knöpfe „Meine Antworten" / „Korrektur" / „Auflösen". „Korrektur" ist aktiv (#3505). „Meine Antworten" zeigt die Paare genau so, wie du sie gebildet hast (nummerierte, farbige Paar-Markierungen), OHNE Bewertung: kein Grün/Rot, auch keine grüne Paarfarbe (#3261), keine Zeile „Deine Antwort" oder „Richtige Antwort" (#3233). „Korrektur" zeigt das bewertete Raster (grün/rot, „Deine Antwort") plus unter jedem Fehler die richtige Antwort, „Auflösen" die Lösung. „Nochmal versuchen" und erneutes Prüfen startet wieder in „Korrektur" | | |
-| TC-0330 | matching Korrektur-Einstellung (#3186) | Einstellungen > Lernen > Karte „Zuordnungsübung" > „Korrektur als eigene Ansicht" ist standardmäßig an. Aus: nur zwei Knöpfe „Meine Antworten" / „Auflösen", die richtige Antwort steht direkt unter jedem Fehler. Umschalten wirkt sofort auf eine offene Übung. Im Prüfungsmodus (kein Umschalter) steht die richtige Antwort immer direkt unter dem Fehler | | |
 | TC-0331 | ext:al-categorization | Kategorien zuordnen, Auflösung lesbar; nach „Antwort prüfen" bleiben die Verdikt-Chips samt roter Korrektur-Kategorie INNERHALB ihrer Spalte (kein Überlaufen in die Nachbarspalte, #2771) - die Korrektur steht auf einer eigenen Zeile unter dem Element | | |
 | TC-0332 | ext:al-categorization Auflösen-Umschalter (#2772) | Nach einer nicht komplett richtigen Prüfung erscheint neben der Ergebniszeile der Umschalter „Meine Antworten" / „Auflösen" (wie bei den Paaren). „Auflösen" zeigt jede Kategorie mit ihren richtigen Elementen; selbst richtig zugeordnete Elemente sind grün getönt mit Häkchen. „Meine Antworten" kehrt zur bewerteten Ansicht zurück, „Nochmal versuchen" setzt auf die interaktive Ansicht zurück. Bei komplett richtiger Antwort erscheint KEIN Umschalter (nur „Weiter") | | |
-| TC-0333 | ext:al-error-correction | Fehler finden + korrigieren | | |
 | TC-0334 | ext:al-error-correction Auflösung (#2803) | Nach einer falschen Prüfung erscheint neben der Ergebniszeile der Umschalter „Meine Antwort" / „Auflösung" (wie bei Paaren/Kategorien). „Auflösung" zeigt den Satz als Wortkacheln: das falsche Wort rot durchgestrichen mit X, direkt daneben die richtige Korrektur grün mit Häkchen - man sieht, WO im Satz der Fehler lag. „Meine Antwort" kehrt zur bewerteten Ansicht (inkl. Lösungszeile) zurück; „Nochmal versuchen" setzt auf die interaktive Ansicht zurück. Bei richtiger Antwort erscheint KEIN Umschalter | | |
 | TC-0335 | ext:al-reading-comprehension | Text + Fragen | | |
 | TC-0336 | ext:al-reading-comprehension Auflösung (#2633) | Nach „Antworten prüfen" wird die richtige Multiple-Choice-Option GRÜN hervorgehoben - mit Häkchen und Text-Badge, nicht durch Farbe allein. Hat man sie selbst gewählt, steht dort „Richtig"; hat man daneben gegriffen, trägt die richtige Option „Richtige Antwort" (grün, gestrichelter Rahmen) und die eigene Wahl „Falsch" (rot). Bei Freitext-Fragen erscheint die Lösungszeile grün getönt mit Häkchen statt als grauer Fließtext. Gleiche Farbsprache wie bei den Paaren (Matching). In allen 12 Themes prüfen: der Text bleibt auf der Tönung lesbar. | | |
-| TC-0337 | ext:al-graded-quiz | Bewertung + Ergebnisanzeige | | |
 | TC-0338 | ext:al-dictation (#1881) | „Listen first" spielt den Clip, Transkription tippen; richtig / knapp daneben („Almost!") / falsch zeigt die Lösung; eine Lektion mit `requires_extensions: ["ext:al-dictation@1"]` lädt (wird nicht vom Guard abgelehnt) | | |
 | TC-0339 | ext:al-image-description (#2095): das Bild wird gezeigt, eine Freitext-Beschreibung tippen; richtig / knapp daneben ("Almost!") / falsch zeigt die Lösung; eine Lektion mit `requires_extensions: ["ext:al-image-description@1"]` lädt (nicht vom Guard abgelehnt). Ein eingebettetes Bild wird OHNE Netzverbindung angezeigt (Offline-First); eine Lektion mit einer entfernten `http(s)://`-Bild-URL wird vom Guard abgelehnt. Vorlesen: der Prompt hat einen Lautsprecher-Button (die Anweisung wird vorgelesen, nie die Antwort). a11y-Hinweis: dieser Typ ist bewusst visuell voraussetzungsbehaftet (die Antwort IST die Bildbeschreibung) - ein Screenreader hört ein neutrales Bild-Label, nicht die Lösung. | | | |
 | TC-0340 | ext:al-speak-and-record (engine#68 Idee 3) | Der Satz wird per TTS vorgelesen (ohne autorisiertes `audio` fällt es auf die Sprachsynthese zurück, mit `audio` spielt der authentische Clip ab); „Text anzeigen" deckt den Satz erst nach Klick auf; „Aufnahme" fordert das Mikrofon an - ECHTE Aufnahme auf einem Gerät mit Mikrofon testen, die automatisierte Suite kann MediaRecorder nur mocken. Nach der Aufnahme: Wiedergabe-Player erscheint, „Fertig" wird klickbar. Erneut aufnehmen überschreibt den vorherigen Clip (keine Historie). Schritt erneut besuchen -> der zuletzt gespeicherte Clip spielt automatisch nach; eine Lektion mit `requires_extensions: ["ext:al-speak-and-record@1"]` lädt (nicht vom Guard abgelehnt). Bewusst UNGEWERTET: kein „richtig/falsch", keine SRS-Zeile nach Abschluss (im Gegensatz zu jedem anderen Aufgabentyp). Mikrofon-Zugriff verweigert -> freundliche Fehlermeldung, kein Absturz. Kein Mikrofon vorhanden -> Aufnahme-Button entsprechend deaktiviert/verborgen, kein Absturz. | | |
@@ -184,6 +184,8 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0049 Set erneut durcharbeiten - zweiter Durchgang (#2125, EXP-051)
 
+> TC-0357 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 > Ort: Meine Inhalte (`/content?tab=my`), Drei-Punkte-Menü eines Sets im
 > Status **Abgeschlossen**. Ein neuer Durchgang hebt den ersten für die
 > spätere Auswertung auf, statt ihn zu überschreiben oder zurückzusetzen.
@@ -195,11 +197,12 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0354 | Bestätigen | Toast „Ein neuer Durchgang wurde gestartet …", das Set steht wieder auf **Aktiv**, KEINE Fehlermeldung, kein Datenverlust | | |
 | TC-0355 | Abbrechen | Nichts passiert, Status bleibt Abgeschlossen | | |
 | TC-0356 | Nach dem Neustart eine zuvor gelernte Übung falsch beantworten | Die Wiederholungswarteschlange füllt sich **frisch** (kalte Planung; die Karten des ersten Durchgangs tauchen NICHT als überfällig auf) | | |
-| TC-0357 | Set löschen (mit „Fortschritt löschen") | ALLE Durchgänge des Sets verschwinden, keine verwaisten Zeilen | | |
 | TC-0358 | Beides prüfen: Desktop/Server (API-Modus) UND iOS-PWA/GitHub Pages (Dexie-Modus) | Der Ablauf muss in BEIDEN Modi funktionieren | | |
 | TC-0359 | Backup-Rundlauf: Export -> Wipe -> Import | Die Durchgänge (inkl. des abgeschlossenen ersten) überstehen den Import. Eine ältere Sicherung ohne Durchgangsdaten importiert als impliziter Durchgang 1 (kein Crash) | | |
 
 ### TS-0050 Als Kopie bearbeiten - heruntergeladene Sets forken (#2654, EXP-046)
+
+> TC-0365 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 > Ort: Meine Inhalte (`/content`), Drei-Punkte-Menü eines HERUNTERGELADENEN
 > (fremden) Sets - nicht bei eigenen "Meine Lektionen"-Sets, die haben direkt
@@ -212,7 +215,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0362 | Abbrechen im Dialog | Nichts passiert, kein neues Set wird angelegt | | |
 | TC-0363 | Bestätigen | Toast „Als eigene Kopie gespeichert", die App wechselt automatisch in den Lektionseditor, VORBEFÜLLT mit dem Inhalt des Originals | | |
 | TC-0364 | Die neue Kopie erscheint danach unter „Meine Lektionen" | Das Original bleibt unverändert unter den heruntergeladenen Sets mit unverändertem Status und bleibt weiterhin herunterladbar | | |
-| TC-0365 | Dieselbe Quelle ein zweites Mal als Kopie bearbeiten | Die zweite Kopie bekommt eine EIGENE, kollisionsfreie ID (z. B. `...-copy-2`), keine Überschreibung der ersten Kopie | | |
 | TC-0366 | Beides prüfen: Desktop/Server (API-Modus) UND iOS-PWA/GitHub Pages (Dexie-Modus) | Der Fork muss in BEIDEN Modi funktionieren | | |
 
 ### TS-0051 Abstammung beim Fork - „Eigene Bearbeitung"-Badge + „basiert auf"-Credit (#2655, EXP-046)
@@ -233,6 +235,8 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0052 Teilen-Assistent - Hinweis + Entfernen für mitgereiste Fremd-Credits (#2656, EXP-046)
 
+> TC-0374, TC-0375, TC-0376, TC-0377 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 > Ort: Teilen-Assistent (`ShareWizard`) Schritt 1, direkt unter dem
 > bestehenden "Dein Name (optional)"-Block. Voraussetzung für einen
 > sichtbaren Fremd-Credit: eine geforkte Lektion mit "basiert auf"-Credit
@@ -241,24 +245,9 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0374 | Eine eigene, nie geforkte Lektion teilen | KEIN Fremd-Credit-Hinweis erscheint (nichts zu melden) | | |
-| TC-0375 | Eine geforkte Lektion mit Set-Attribution (#2655) teilen | Der Hinweis „Dieser Inhalt nennt {Autor} als Urheber. Der Name reist beim Teilen mit, du kannst ihn entfernen." erscheint, MIT dem Namen aus der Attribution | | |
-| TC-0376 | Eine importierte Lektion mit gesetztem `contributed_by`, aber ohne Set-Attribution teilen | Derselbe Hinweis, mit dem Namen aus `contributed_by` | | |
-| TC-0377 | OHNE Klick auf „Credits entfernen" teilen | Der Fremd-Credit reist im geteilten Inhalt mit (Standardverhalten, jetzt sichtbar statt still) | | |
 | TC-0378 | Klick auf „Credits entfernen" | Button verschwindet, Bestätigung „Credits entfernt." erscheint; danach geteilt -> der Name taucht NICHT mehr im geteilten Inhalt auf (das strukturelle `variation_of` bleibt unberührt) | | |
 | TC-0379 | Eigenen Namen eintragen UND „Namen anzeigen" aktivieren, OHNE Fremd-Credits zu entfernen | Der EIGENE Name gewinnt im geteilten Inhalt, der Fremd-Credit-Hinweis bleibt sichtbar, aber wird beim Teilen überschrieben (kein doppeltes Credit) | | |
 | TC-0380 | Beides prüfen: Desktop/Server (API-Modus) UND iOS-PWA/GitHub Pages (Dexie-Modus) | Hinweis + Entfernen-Knopf müssen in BEIDEN Modi funktionieren | | |
-
-### TS-0128 Teilen-Assistent - Niveau für Sets, die keine Sprache lehren (#3356)
-
-> Ort: Teilen-Assistent Schritt 1, Auswahl "Niveau". Ein Wissens-Set ist
-> eines mit gleicher Ausgangs- und Zielsprache oder mit einer
-> Wissensdomain (etwa `knowledge`, `psychology`).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0934 | Ein Wissens-Set mit gespeichertem Niveau „none" teilen | Die Auswahl zeigt „Kein Niveau (kein Sprachkurs)", kein Fehler, „Weiter" ist aktiv (vorher: ein geschätztes CEFR-Niveau) | | |
-| TC-0935 | Bei einem Wissens-Set „Kein Niveau (kein Sprachkurs)" wählen | Kein Fehler, „Weiter" bleibt aktiv; bei einem Sprach-Set heißt derselbe Eintrag weiter „Niveau wählen…" und blockiert „Weiter" mit „Bitte ein CEFR-Niveau wählen (A1-C2)." | | |
 
 ### TS-0141 Teilen-Assistent - der Lektionsinhalt steht nie in der GitHub-Adresse (#3839)
 
@@ -272,11 +261,12 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0129 Fortschrittsbericht als Markdown/PDF in der UI-Sprache (#3426)
 
+> TC-0940 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
 |----|----|----|----|----|
 | TC-0938 | UI-Sprache Französisch (oder Japanisch), Einstellungen > Daten > Export, Fortschrittsbericht als Markdown herunterladen: Titel, Abschnitte und Tabellenköpfe sind französisch (z. B. "Progression", "Projets"), nicht englisch | | | |
 | TC-0939 | Dasselbe mit Sitzungs-Detail und PDF (Druckdialog): Rollen, Bewertung und Schritt-Auswertung in der UI-Sprache | | | |
-| TC-0940 | UI-Sprache Deutsch: die Schritt-Namen im Bericht entsprechen denen in der App (z. B. "Eingabe" statt "Input") | | | |
 
 ### TS-0130 Übersetzte Bedientexte und Vorlesetexte (#3425)
 
@@ -298,6 +288,8 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0053 Import/Export von Lektionen/Sets (#1672 / #1681 / #1685-Haertung)
 
+> TC-0383, TC-0385, TC-0391 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 > Ort: Meine Inhalte (`/content?tab=my`) → "Lektion importieren"-Modal +
 > per-Karte "Exportieren" / "Als Set exportieren"; akzeptiert `.json` (eine
 > Lektion) + `.zip` (ganzes Set = `manifest.yaml` + `lessons/`).
@@ -306,17 +298,16 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 |----|---------|---------------------|----|-----|
 | TC-0381 | Import einer `.json`-Lektion | Vorschau zeigt Titel · Sprache · N Lektionen · M Übungen VOR dem Bestätigen. Die Sprache ist die der Lektion (eine es/de-Lektion zeigt ES), nicht pauschal EN (#3395). | | |
 | TC-0382 | Import eines `.zip`-Sets | Vorschau + korrekte Lektionszahl | | |
-| TC-0383 | Namenskollision | Drei-Wege-Dialog erscheint (Überschreiben / Als Kopie importieren / Abbrechen), KEIN stilles Überschreiben; „Als Kopie" erzeugt neue id + „(Kopie)"-Titel | | |
 | TC-0384 | #2592 Überschreiben trägt den Lernfortschritt mit | Set mit eigener Lektion anlegen, eine Übung falsch beantworten (damit eine Fehler-/Wiederholungszeile entsteht), das Set exportieren, in der exportierten Datei EINEN Antworttext korrigieren (z. B. Tippfehler in `free_text.accept[0]`), re-importieren → Kollisionsdialog → „Überschreiben". Erwartung: Toast „N Wiederholungskarte(n) übertragen", und die Fehlerhistorie zeigt die Zeile weiterhin (mit dem alten Fehlerzähler) unter dem NEUEN Antworttext — nicht als frische Zeile und nicht verschwunden. Vorher verwaiste die Zeile still. | | |
-| TC-0385 | #2592 unsicherer Fall meldet statt zu schweigen | Dieselbe Übung, aber in der Datei eine Übung LÖSCHEN (Positionen verschieben sich) → „Überschreiben". Erwartung: Hinweis-Toast „… konnte(n) nicht zweifelsfrei zugeordnet werden", kein stiller Verlust | | |
 | TC-0386 | #2592 „Als Kopie" bleibt unberührt | Derselbe Ablauf, aber „Als Kopie importieren" → das Original behält Fortschritt UND Wiederholungskarten, die Kopie startet ohne beides | | |
 | TC-0387 | Teil-Import (ZIP mit kaputten Lektionen) | Gültige importieren, Warnung „N Lektion(en) übersprungen" wird angezeigt | | |
 | TC-0388 | Set mit NUR kaputten Lektionen | Sauberer Fehler, kein Crash | | |
 | TC-0389 | Größen-Guard | Datei > 5 MiB wird VOR dem Parsen freundlich abgelehnt; kaputtes JSON/ZIP nennt den Grund, kein Crash | | |
 | TC-0390 | Round-Trip | Lektion exportieren → re-importieren → identisch in Meine Inhalte | | |
-| TC-0391 | Create-Lesson „Als Datei speichern" | Speichern-Schritt bietet Datei-Download der eben erstellten Lektion (kanonisches JSON) | | |
 
 ### TS-0054 Create-Lesson-Wizard (`/create-lesson`, v2.3.0)
+
+> TC-0415, TC-0417, TC-0418, TC-0419, TC-0420, TC-0435, TC-0441 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
@@ -343,12 +334,7 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0412 | Buchangabe bleibt beim Bearbeiten erhalten (#1989) | Eine Lektion über den Buchtext-Wizard MIT ausgefüllter „Buchangabe (optional)" (Titel, Autor, URL, ISBN/ASIN) erstellen + speichern → in der Lektion erscheint unter „Vertiefe das Thema" die Buchreferenz. Dann über „Lektion bearbeiten" öffnen, etwas ändern, speichern → die Buchangabe ist WEITERHIN vorhanden (vorher: verschwand nach dem ersten Bearbeiten). Über MEHRERE Bearbeitungszyklen bleibt sie erhalten; auch „Als Kopie speichern" übernimmt die Buchangabe. Regression: eine Lektion OHNE Buchangabe bekommt beim Bearbeiten KEIN leeres Buch-Objekt aufgezwungen | | |
 | TC-0413 | Alte englische Prompts migrieren beim Bearbeiten (#1860) | Eine VOR #1855 erzeugte Alt-Lektion (Übungsanweisungen fest englisch, z. B. „Match each word with its translation.") über „Lektion bearbeiten" öffnen → die betroffenen Anweisungen erscheinen automatisch in der UI-Sprache + ein dezenter, schließbarer Hinweis oben („… automatisch in deine Sprache übertragen"). NUR bei EXAKT dem alten Default: ein vom Nutzer bewusst abweichend gesetzter Prompt (auch zufällig englisch) bleibt unverändert. Editor ohne Speichern verlassen → Original in Dexie unverändert (kein stiller Schreibvorgang); erst Speichern (Überschreiben/Als Kopie) schreibt die migrierte Fassung dauerhaft | | |
 | TC-0414 | Lektionen kombinieren (#1741) | [E2E: `combine-lessons.spec.ts`] Meine Inhalte → „Zu Set kombinieren"-Umschalter → Checkbox-Auswahl (nur eigene Sets) → „Kombinieren"-Dialog: Neues Set (Titel Pflicht) vs. zu bestehendem Set; Originale bleiben erhalten; gemischte Sprachen/Level → nicht-blockierende Warnung | | |
-| TC-0415 | Gleiche-Sprache-Hinweis (#1721/#1730) | Quelle == Ziel zeigt neutralen Hinweis, blockiert „Weiter" NICHT; Save wird aktiv sobald die Checkliste passt | | |
 | TC-0416 | Inhaltsdomain-Auswahl in Schritt 1 (#1716) | Schritt 1 zeigt ein Feld „Bereich" (Domain). Default „Sprache" → Quell-/Zielsprache + GER-Level werden angezeigt (wie bisher). Eine Wissensdomain wählen (z. B. „Psychologie", „Programmierung", „Wissen") → das Sprachpaar klappt auf EINE „Inhaltssprache" zusammen (Quelle == Ziel), das Level bietet zusätzlich „Kein Niveau", und ein Hinweis erklärt die Wissensinhalte. Inhaltssprache ändern → Quelle und Ziel bleiben gleich. Zurück auf „Sprache" → das Paar ist wieder getrennt und das Level fällt auf A1 zurück (sofern es „Kein Niveau" war). Speichern → die Lektion trägt die gewählte Domain (`domain: psychology` …); eine Sprachlektion trägt KEIN `domain`-Feld. Bearbeiten einer gespeicherten Wissenslektion öffnet wieder mit der richtigen Domain + Inhaltssprache | | |
-| TC-0417 | Sprachpaar-Prüfpunkt (#1929) | Review zeigt VIER Checklisten-Punkte fürs lokale Speichern (Titel, „Sprachpaar ist gültig", ≥4 Karten, gültige Struktur; die Übungs- und Typen-Minima stehen seit #3389 unter „Nötig zum Teilen"). „Sprachpaar ist gültig" ist grün, sobald Quell- UND Zielsprache unterstützte Codes sind — ein Gleiche-Sprache-Paar (de → de) ist GÜLTIG (kein „Quelle != Ziel"-Gate) | | |
-| TC-0418 | Struktur-Check-Grund (#1724) | Fehlgeschlagener „Gültige Lektionsstruktur"-Check nennt einen konkreten Grund, nicht nur ✗ | | |
-| TC-0419 | Interner Struktur-Fehler (#2384) | Schlägt der „Gültige Lektionsstruktur"-Check mit einem INTERNEN Fehler fehl (z. B. `(0 , T.default) is not a function`), erklärt die Meldung, dass es ein Problem der App und NICHT der Lektion ist, nennt einen Neuladen/Erneut-versuchen-Weg und bietet einen „Problem melden"-Link — statt den technischen String als ungültige Nutzer-Struktur zu präsentieren | | |
-| TC-0420 | Template-Titel (#1674/#1756) | Template-Karten zeigen lesbare Titel (auch offline) + einen gedrückten/ausgewählten Zustand | | |
 | TC-0421 | Erweiterte Übungstypen / Extension-Wizard (#1852, #1887, #2817) | Schritt 1 → Karte „Erweiterte Übungstypen" startet einen eigenen 3-Schritt-Flow (Autoren → Review → Speichern) mit einem nicht-blockierenden Hinweis, dass diese Typen fortgeschritten sind. Schritt 2: „Erweiterungsübung hinzufügen" bietet sieben Typen — **Kategorisierung**, **Fehlerkorrektur**, **Leseverständnis**, **Benotetes Quiz**, **Diktat**, **Bildbeschreibung**, **Sprechen & Aufnehmen**. Je Typ öffnet der Inline-Editor mit den passenden Feldern; Speichern ist deaktiviert bis der shipped Validator erfüllt ist (Kategorisierung: ≥2 benannte Buckets mit Items; Fehlerkorrektur: ≥2 Wörter + markierter Fehler + Korrektur; Leseverständnis: Text + ≥1 vollständige Frage; Benotetes Quiz: ≥1 Frage mit positiven Punkten; Diktat: nicht-leerer Audio-Pfad + ≥1 akzeptierte Transkription; Bildbeschreibung: nicht-leeres Bild + ≥1 akzeptierte Antwort; Sprechen & Aufnehmen: nicht-leerer Satz, Audio-Referenz optional — ungewertet, kein „Übernehmen in Freitext"-Pfad). Leseverständnis + Benotetes Quiz: pro Frage Umschalten Multiple-Choice ⇄ Freitext, MC-Optionen mit Richtig-Haken, Benotetes Quiz zusätzlich Punkte + Teilpunkte + Bestehensgrenze. Diktat (#1887): ein getippter `assets/audio/...`-Pfad (kein Upload in v1) + die Liste der akzeptierten Transkriptionen. Review zeigt die Anzahl; „Lokal speichern" → gespeicherte Lektion **abspielbar** (jeder Typ rendert + ist beantwortbar); die Set-JSON trägt `requires_extensions: ["ext:al-...@1"]` | | |
 | TC-0422 | Diktat im Core-Typ-Picker (#1895) | Haupt-Wizard (kartenbasiert), Schritt 3 „Übung generieren" → „Übung hinzufügen" öffnet den Picker „Übungstyp wählen". Neben den sechs Core-Typen (Zuordnung, Freitext, Lückentext, Wort-Kacheln, Bildauswahl, Multiple Choice) erscheint als **siebte Option „Diktat"**. Klick → eine Diktat-Übung wird angehängt und öffnet direkt im **gleichen** Editor wie im Extension-Wizard (Audio-Pfad + akzeptierte Transkriptionen), gegatet durch **denselben** Validator (leerer Audio-Pfad / keine Transkription → Speichern deaktiviert; unvollständige Diktat-Übung blockiert auch „Weiter" nach Schritt 4). Nach dem Speichern: die gespeicherte Lektion **trägt `requires_extensions: ["ext:al-dictation@1"]`** (egal ob über den Core-Picker ODER den Extension-Wizard angelegt) und ist abspielbar. **Regression:** der bestehende Extension-Wizard-Weg für Diktat funktioniert unverändert | | |
 | TC-0423 | Erweiterungstypen im Core-Picker (#2508) | Haupt-Wizard (kartenbasiert), Schritt 3 „Übung generieren" → „Übung hinzufügen" öffnet „Übungstyp wählen". Unter den Standardtypen (sechs Core-Typen + Diktat) erscheint jetzt eine zweite, beschriftete Gruppe **„Erweiterungstypen"** mit Kategorisierung, Fehlerkorrektur, Leseverständnis, Benotetes Quiz, Bildbeschreibung und **Sprechen & Aufnehmen** (#2817; Diktat erscheint **nicht** doppelt). Klick auf einen dieser Knöpfe → eine Erweiterungsübung wird angehängt und öffnet direkt im Extension-Editor. Bildbeschreibung ist hier **wählbar** (das Bild wird im Editor ergänzt). „Lokal speichern" → die gespeicherte Lektion trägt `requires_extensions: ["ext:al-...@1"]` und ist abspielbar. **iOS-Standalone (zum Home-Bildschirm hinzugefügte PWA, Dexie-Modus):** Picker öffnet, beide Gruppen sind sichtbar und antippbar, die gewählte Erweiterungsübung wird gespeichert und rendert nach einem Reload. **Regression:** der separate Erweiterungs-Wizard funktioniert unverändert | | |
@@ -365,13 +351,11 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0926 | Inline-Editor folgt den Regeln der Engine (#3387) | Im Inline-Editor (Schritt 3) eine Zuordnung auf **ein** vollständiges Paar reduzieren → Speichern ist aktiv und die Übung wird mit diesem einen Paar gespeichert. Ohne vollständiges Paar bleibt Speichern gesperrt mit „Füge mindestens ein vollständiges Paar hinzu". Einen linken Begriff in anderer Schreibung wiederholen (`un` / `UN`) → gesperrt mit dem Hinweis, dass jeder Begriff nur einmal vorkommen darf. Einen Lückentext im Modus „Auswahl" ohne Distraktor → gesperrt mit „Eine Auswahllücke braucht mindestens einen Distraktor". Ein geforktes Set mit einer `from_cards`-Zuordnung (z. B. `psych-rhetorik`, Lektion 1) öffnen und deren Übung bearbeiten → Speichern ist aktiv (früher dauerhaft gesperrt). In jedem Fall gilt: Was der Editor speichern lässt, lässt sich auch als Lektion speichern. | | |
 | TC-0928 | Lokal speichern prüft Gültigkeit, Teilen die Minima der Engine (#3389) | Neue Lektion mit 5 Karten, in Schritt 3 nur **eine** Zuordnung erzeugen oder behalten → der Hinweis lautet „Zum Teilen sind mindestens 5 Übungen nötig", und „Weiter" ist aktiv. Mit null Übungen blockiert „Weiter" mit „Erstelle mindestens eine Übung, um fortzufahren." In Schritt 4 stehen unter „Nötig zum Teilen" drei Zeilen (mindestens 5 Übungen, mindestens 2 Übungstypen, jede Übung hat genug Antworten oder Paare). „Lokal speichern" ist aktiv, „Speichern und teilen" gesperrt. Mit dem Generator (Zuordnung + Freitext, 10 Übungen) ist die dritte Zeile rot, solange eine Freitext-Übung nur eine akzeptierte Antwort hat; nach einer zweiten Antwort für jede wird sie grün und „Speichern und teilen" aktiv. Ein Klick darauf öffnet „Meine Inhalte" mit dem Teilen-Assistenten für genau diese Lektion (#3660); er meldet keinen Mindestwert-Fehler. Beim Bearbeiten einer gespeicherten Lektion gibt es keine Teilen-Zeilen. | | |
 | TC-0434 | Aufgabentyp umwandeln -> Freitext (EXP-050 Stufe 1, #2511) | Im Inline-Editor (Schritt 3, `ExerciseEditor`) einer **Wortkacheln**- oder **Multiple-Choice**-Übung steht oben ein Auswahlfeld **„Aufgabentyp"** mit dem aktuellen Typ und der Alternative **„Freitext"**. Auf „Freitext" umstellen: die Felder wechseln zum Freitext-Editor, die **akzeptierte Antwort ist vorbefüllt** (Wortkacheln: die zusammengesetzte Kachel-Reihe; MC: die richtige Option, falsche Optionen wandern in die Distraktoren). Speichern und die Übung als Freitext abspielen. Bei anderen Übungstypen (Freitext, Matching, Cloze, Bildauswahl) erscheint **kein** Auswahlfeld. Erwartung: der Lernfortschritt der umgewandelten Übung bleibt erhalten (gleicher Antwort-Schlüssel), Abbrechen verwirft die Umwandlung. | | |
-| TC-0435 | Extension-Aufgabe umwandeln -> Freitext (EXP-050 Stufe 1, #2511) | Eine **bestehende Lektion mit einer Diktat- oder Bildbeschreibungs-Übung bearbeiten** (nicht der reine „Extension hinzufügen"-Flow). Im Inline-Editor der Diktat-/Bildbeschreibungs-Zeile steht dasselbe Auswahlfeld **„Aufgabentyp"** mit der Alternative **„Freitext"**. Auf „Freitext" umstellen: der Editor **wechselt zum Freitext-Editor**, die akzeptierten Transkriptionen/Antworten sind als akzeptierte Antworten **vorbefüllt** (das Audio/Bild entfällt). Speichern -> die Lektion enthält jetzt eine Freitext-Übung. **Abbrechen** nach dem Umschalten stellt die **ursprüngliche Diktat-/Bildbeschreibungs-Übung wieder her**. Wichtig: Im reinen „Extension-Aufgaben hinzufügen"-Flow (`ExtensionSteps`) erscheint das Auswahlfeld **nicht** (dort ist ein Kern-Typ nicht gültig). | | |
 | TC-0436 | Fehlerkorrektur + Lückentext umwandeln -> Freitext (EXP-050 Stufe 2, #2511) | Beim Bearbeiten einer bestehenden Lektion: - Eine **Fehlerkorrektur**-Übung (`ext:al-error-correction`) trägt dasselbe „Aufgabentyp"-Auswahlfeld; „Freitext" wählen -> die akzeptierte Korrektur ist als Antwort vorbefüllt, **keine Rückfrage** (schlüsselerhaltend). - Ein **Lückentext** (Cloze, Modus Auswahl/Tippen) mit **genau einer Lücke**: „Freitext" wählen -> vorbefüllt, **keine Rückfrage**. - Ein **Lückentext mit mehreren Lücken**: „Freitext" wählen -> **es erscheint ein Bestätigungsdialog** („Aufgabentyp umwandeln?", rot), weil nur die erste Antwort erhalten bleibt und der Lernfortschritt der übrigen nicht mitgenommen wird. **Bestätigen** wandelt um (erste Lücke als Freitext-Antwort), **Abbrechen** lässt den Lückentext unverändert. - Ein **Multiselect-Lückentext** trägt **kein** Auswahlfeld (nicht angeboten). | | |
 | TC-0437 | Freitext umwandeln -> Multiple-Choice / Lückentext (EXP-050 Stufe 3, #2511) | Beim Bearbeiten einer bestehenden Lektion eine **Freitext**-Übung öffnen. Das „Aufgabentyp"-Auswahlfeld bietet jetzt **„Multiple Choice"** und **„Cloze"** an. - **-> Multiple Choice:** die akzeptierte Antwort wird die **richtige Option**; sind im Freitext Distraktoren hinterlegt, füllen sie die falschen Optionen (dann direkt gültig). Ohne Distraktoren steht **eine leere Option** da und **„Speichern" ist gesperrt**, bis eine zweite, andere Option eingetragen ist (der Validator-Hinweis erscheint). Keine Rückfrage (schlüsselerhaltend). - **-> Cloze:** es entsteht ein Ein-Lücken-Cloze (`___`) mit der Antwort in der Lücke, direkt gültig; den Satz um die Lücke herum ergänzen und speichern. - Erwartung: `id`/`stable_id` unverändert, Lernfortschritt bleibt (gleicher Antwort-Schlüssel). | | |
 | TC-0438 | Benotetes Quiz <-> Leseverständnis umwandeln (EXP-050 Stufe 3b, #2511) | Beim Bearbeiten einer bestehenden Lektion (Zeile im `ExerciseGenerator`, nicht der reine „Extension hinzufügen"-Flow): - **Benotetes Quiz -> Leseverständnis:** im „Aufgabentyp"-Feld „Leseverständnis" wählen -> der Editor **bleibt der Extension-Editor**, die Fragen bleiben, aber die **Passage ist leer** und **„Speichern" ist gesperrt**, bis ein Text eingegeben ist. (Die Punkte pro Frage entfallen.) - **Leseverständnis -> Benotetes Quiz:** „Benotetes Quiz" wählen -> die Passage entfällt, jede Frage bekommt **1 Punkt** (direkt gültig), Bestehensschwelle 60 %. - Randfall: hat eine Multiple-Choice-Frage **mehrere richtige** Optionen, erscheint der rote Bestätigungsdialog (Schlüssel wandert); sonst keine Rückfrage. | | |
 | TC-0439 | Leere Felder nach Umwandlung per KI vorschlagen (EXP-050 Stufe 4, #2511) | Nach einer Umwandlung (Stufe 3) das jeweils leere Zielfeld füllen lassen. Der Knopf erscheint **nur solange das Feld leer** ist (bei Multiple Choice: solange weniger als drei falsche Optionen vorhanden sind). - **Multiple Choice -> „Falsche Antworten per KI vorschlagen":** die richtige Antwort bleibt unberührt; die KI ergänzt die fehlenden falschen Optionen. Bereits eingetippte Optionen und die richtige Antwort werden **nie überschrieben**. Vorschläge, die der Antwort gleichen, zu kurz oder Dubletten sind, werden verworfen („lieber einer weniger"); bleibt nichts übrig, erscheint der Hinweis, eine falsche Antwort von Hand zu ergänzen. - **Lückentext -> „Satz per KI vorschlagen":** nur wenn der Satz noch der blosse Platzhalter `___` ist -> die KI liefert einen Beispielsatz, in dem die Antwort als `___` erscheint. Danach ist der Knopf weg. - **Leseverständnis -> „Lesetext per KI vorschlagen":** nur bei leerer Passage und mindestens einer Frage -> die KI schreibt einen Lesetext zu den Fragen. - **Ohne eigenen KI-Schlüssel (BYOK):** der Knopf ist ausgegraut, aber antippbar; Tippen/Fokus zeigt einen Hinweis mit Link zu **AI-Einstellungen** und löst **keine** KI-Anfrage aus. - Unter jedem Knopf steht der Hinweis, dass es KI-Entwürfe sind, die vor dem Speichern zu prüfen und anzupassen sind. (Sichtprüfung: Desktop + Mobil.) | | |
 | TC-0440 | Token-Rollen annotieren (#3072) | Schritt 2, eine Karte anlegen (z. B. Vorderseite „der Hund in dem Garten", Rückseite „the dog in the garden"), dann auf der Zeile „Bearbeiten" öffnen. Unter dem Bildfeld steht „Token-Rollen (optional)". Prüfe der Reihe nach: (a) Ein Wort eintippen, das NICHT genau so in der Vorderseite steht (z. B. „Katze") -> „Hinzufügen" bleibt grau und darunter erscheint die Meldung, dass das Wort so nicht vorkommt. Gleiches bei falscher Groß-/Kleinschreibung („der" statt „Der", wenn die Vorderseite groß beginnt). (b) Das Wort exakt wie in der Vorderseite eintippen, Rolle im Auswahlfeld wählen, „Hinzufügen" -> die Zeile erscheint mit Wort und Rollenname. (c) Dasselbe Wort noch einmal -> Meldung, dass es schon annotiert ist. (d) Das Auswahlfeld bietet GENAU sieben Rollen (Artikel, Substantiv, Verb, Adjektiv, Präposition, Genus-Marker, Tempus-Marker) und kein Freitextfeld. (e) Speichern, die Karte erneut zum Bearbeiten öffnen -> die Annotationen stehen noch da. (f) Telefon-Breite (unter 769 px, #3087): die Eingabezeile steht untereinander (Wortfeld volle Breite, Auswahlfeld volle Breite, „Hinzufügen" darunter), nichts ragt aus der Karte; ab Tablet-Breite bleibt sie einzeilig und das Wortfeld füllt den Restplatz. | | |
-| TC-0441 | Rollen vorschlagen (#3072) | In derselben Zeile „Rollen vorschlagen" klicken. Bei einer deutschen Vorderseite mit Artikeln und Präpositionen füllt sich die Liste (bei „der Hund in dem Garten": der = Artikel, in = Präposition, dem = Artikel). Substantive und Verben werden NICHT vorgeschlagen, das ist Absicht. Bei einer Vorderseite ohne solche Wörter (z. B. „Hund läuft") erscheint stattdessen der Hinweis, dass kein Wort erkannt wurde, und die Liste bleibt leer. Unter der Liste steht der Hinweis, dass Vorschläge geraten sind und jede Zeile geprüft gehört. | | |
 | TC-1017 | Neue Lektion mit kollidierender Set-ID (#4023) | Meine Inhalte → „Neue Lektion erstellen": Titel wählen, dessen titelgebundene Set-ID ein eigenes Set bereits trägt (z. B. zwei nicht-lateinische Titel, die früher dieselbe ID ergaben) → „Lokal speichern". Erwartung: Eine frische, nicht-kollidierende ID wird vergeben (z. B. „…-copy"); das bestehende Set wird NICHT ersetzt und bleibt unverändert. Gilt für beide Speichermodi (API + Dexie). | | |
 
 ### TS-0150 Übungseditor: Vorschau und Lückentext mit Wortbank (#4141, #4278, #3927)
@@ -390,6 +374,8 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0055 Karten-Bild-Upload (#1763 / #1764) [E2E: `card-image-upload.spec.ts`]
 
+> TC-0445 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 > Ort: Create-Lesson Schritt 2 (Karten-Editor), im Hinzufügen-Formular +
 > jeder Karten-Zeile (`CardImageField`).
 
@@ -398,35 +384,30 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0442 | Feld „Bild (optional)" mit „Bild hochladen"-Button; nach Upload 64x64-Vorschau + „Entfernen" | | | |
 | TC-0443 | Nur JPEG / PNG / WebP akzeptiert; anderer Typ → Inline-Fehler (role=alert), kein Crash | | | |
 | TC-0444 | Grosse Datei wird runterskaliert (≤512px Kante, ~150 KiB Kappe); undekodierbare Datei → Fehler statt Crash | | | |
-| TC-0445 | „Erweitert: Asset-Pfad verwenden" behält das manuelle `img/…png`-Feld (für repo-publizierte Sets) | | | |
 | TC-0446 | Round-Trip: Karte mit hochgeladenem Bild → exportieren → re-importieren → Bild erhalten | | | |
 | TC-0447 | Bekannte Grenze: hochgeladene data-URI-Bilder werden noch NICHT in einer gespielten picture_choice-Übung gerendert (Engine `src`-Kappe) | | | |
 
 ### TS-0056 Lesson-Player UX (v2.3.0)
 
+> TC-0448, TC-0450, TC-0451, TC-0918, TC-0454, TC-0455 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0448 | Pause-Button liegt jetzt im Sticky-Footer (#1644), Pausieren funktioniert von dort | | | |
 | TC-0449 | Position vor der ersten Übung (#3075): Lektion öffnen, nur durch zwei Theorieschritte blättern, KEINE Übung beantworten, Seite neu laden -> Resume-Dialog erscheint, „Fortsetzen" landet auf dem zuletzt offenen Schritt (vorher: Neustart bei Schritt 1 ohne Dialog) | | | |
-| TC-0450 | Pause-Knopf vor der ersten Übung (#3075): wie oben, dann den Pause-Knopf im Footer drücken -> der Dialog Weiter/Pausieren/Abbrechen erscheint (vorher: verliess die Lektion stumm); „Pausieren" -> die Lektion steht auf dem Dashboard unter „Pausierte Lektionen" | | | |
 | TC-0919 | Ohne Lernprofil (#3364): in einem privaten Fenster ohne Onboarding eine Lektion öffnen -> oben steht „Lege ein Lernprofil an, um deinen Fortschritt zu speichern" mit dem Link „Lernprofil anlegen", der zum Onboarding führt; mit Profil fehlt der Hinweis | | | |
-| TC-0451 | Verlassen über die App-Navigation (#3075): eine Übung beantworten, dann zwei Theorieschritte weiter, dann über das Menü (Hamburger -> „Einstellungen"), das Logo oder den Zurück-Knopf des Browsers weggehen -> die Lektion steht unter „Pausierte Lektionen"; „Fortsetzen" dort öffnet den Resume-Dialog und landet auf dem Theorieschritt, auf dem du warst (nicht auf der Übung davor); auf dem Handy dasselbe über die Menü-Schublade [E2E: `lesson-pause-position.spec.ts`] | | | |
 | TC-0917 | App-Wechsel mitten in der Lektion (#3361): eine Übung beantworten, das Handy sperren oder in eine andere App oder einen anderen Tab wechseln und zurückkommen -> KEIN Dialog „Lektion fortsetzen?", die Lektion läuft am selben Schritt weiter; auf dem Dashboard steht sie danach nicht unter „Pausierte Lektionen" | | | |
-| TC-0918 | „Neu starten" im Resume-Dialog (#3361): eine pausierte Lektion öffnen, „Neu starten" -> die Rückfrage „Von vorne beginnen?" erscheint; „Zurück zu den Optionen" führt zur Auswahl zurück, nichts ist zurückgesetzt; erneut „Neu starten" und in der Rückfrage „Neu starten" -> die Lektion beginnt bei Schritt 1 | | | |
 | TC-0930 | Zurückblättern hinter eine Übung (#3365): eine Lektion bis hinter die zweite Übung spielen, dann mit „Zurück" auf einen Theorieschritt davor gehen und die Lektion über das Logo verlassen -> auf dem Dashboard in der Karte „Weiterlernen" auf „Fortsetzen", im Dialog „Fortsetzen" -> die Lektion öffnet genau diesen Theorieschritt (vorher: den Schritt nach der letzten Übung) | | | |
 | TC-0452 | Auto-Weiter + „Zurück" (#1921): Einstellung „Automatisch weiter" (Settings -> Lernen) AN -> eine Übung richtig beantworten, die App springt automatisch zur nächsten Aufgabe -> dann „Zurück" klicken: die vorherige (bereits gelöste) Aufgabe bleibt stehen und springt NICHT sofort wieder vor; der „Weiter"-Button ist weiter klickbar | | | |
 | TC-0453 | Titelbereich schlanker, keine In-Lektion-Beschreibung mehr (#1635) | | | |
-| TC-0454 | Lektions-Zusammenfassung zeigt nur EINEN Favoriten-Button (#1649) [E2E: `lesson-summary-favorite.spec.ts`] | | | |
-| TC-0455 | Skip-to-Content-Link beim Tabben von oben sichtbar (#1727, a11y) | | | |
 | TC-0456 | **[MOBILE/VoiceOver, nicht blockierend] Auswahlfelder werden benannt angesagt (#2037)** | iOS VoiceOver einschalten, `/create-lesson` Schritt 1 öffnen und über die Auswahlfelder (Domain, Sprache(n), Niveau) wischen: VoiceOver sagt jeweils das SICHTBARE Label plus den gewählten Wert an (z. B. „Niveau, A1, Auswahlfeld") - NICHT nur den Wert und nicht „Button" ohne Namen. Gleiches im Teilen-Assistenten und bei den Chat-Import-Sprachwählern. Automatisiert abgedeckt via axe (`select-a11y.spec.ts`); dieser Punkt ist die Gegenprobe mit echtem Screenreader in der nächsten iOS-Session | | |
 
 ### TS-0057 Ungültige Lektion: freundliche Fehlermeldung (#1808 / #1824)
 
+> TC-0458, TC-0459 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0457 | Deutsche Umlaut-Karten (`währung`, `präsenz`) laden korrekt | App akzeptiert Unicode-Kleinbuchstaben in Karten-ids/-tags, #1808 | | |
-| TC-0458 | Eine tatsächlich kaputte Lektion zeigt AUSSERHALB des Entwicklermodus eine freundliche Meldung („… ungültige oder beschädigte Daten … Autor kontaktieren"), NICHT den rohen Fehler-Dump (#1824) | | | |
-| TC-0459 | Mit Entwicklermodus AN (Settings): der technische Detail-Text erscheint wieder angehängt | | | |
 
 ### TS-0058 Diagnose-Sonde: Settings-Schalter + Protokoll (#2782)
 
@@ -440,6 +421,8 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0059 KI-Prüfung: Vorschläge übernehmen (AIV-07, #3060)
 
+> TC-0470 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0465 | Browser-Modus mit konfiguriertem KI-Schlüssel, eigene Lektion (Inhalte > Meine Inhalte) mit einem absichtlichen Fehler auf einer Karte (z. B. „casa" statt „la casa"); „Mit KI prüfen" ausführen | der Bericht listet die Karte, die Fußzeile trägt den Knopf „Vorschläge übernehmen" | | |
@@ -447,29 +430,32 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0467 | Eine Zeile abhaken, bestätigen | nur die angehakten Felder ändern sich (Lektion öffnen oder im Editor nachsehen), Titel, Sprachen, Niveau und Beschreibung des Sets bleiben; Toast „N Felder übernommen"; der Lernfortschritt der Lektion bleibt erhalten | | |
 | TC-0468 | Im Ergebnis „Letzte Übernahme rückgängig machen" | die Felder tragen wieder den alten Wert, Toast „Übernahme rückgängig gemacht."; der Undo-Knopf verschwindet | | |
 | TC-0469 | Dialog schließen und „Mit KI prüfen" erneut öffnen | kein gecachter Bericht mehr, die Kostenschätzung erscheint (der Bericht wurde nach der Übernahme verworfen) | | |
-| TC-0470 | Heruntergeladenes Set (nicht eigenes): „Vorschläge übernehmen" ist deaktiviert mit dem Tooltip „Nur für eigene Lektionen." | | | |
 
 ### TS-0060 Einstellungen > Plugins: Installierte Plugins (#3055)
+
+> TC-0474 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0471 | Desktop-App (API-Modus), Einstellungen > Plugins: oben die Karte „Installierte Plugins" mit einer Zeile je geladenem Plugin, alphabetisch: Name, Version, Quelle („Paket") und der Aktivierungszeitpunkt in der App-Sprache formatiert; darunter unverändert die Karte „Lern-Repository" | | | |
 | TC-0472 | Direkt nach dem Öffnen steht kurz „Plugins werden gelesen…", dann die Liste | bei laufendem Backend kein Fehler, kein Toast | | |
 | TC-0473 | Backend stoppen, Tab neu laden | die Karte zeigt die Zeile „Plugin-Status konnte nicht gelesen werden: …" und ein Toast trägt dieselbe Meldung; die Karte „Lern-Repository" bleibt sichtbar | | |
-| TC-0474 | Browser-Modus (GitHub Pages / Dexie): die Karte bleibt sichtbar mit dem Hinweis „Nur mit der Desktop-App verfügbar." | DevTools > Netzwerk zeigt keinen Aufruf von /api/plugins/health | | |
 | TC-0936 | Karte „Lern-Repository", frische Installation: das Feld „Repository-Verzeichnis" ist leer, darunter steht „Leer lassen für den Standard: repos im Datenverzeichnis (siehe Über)", kein fester Linux-Pfad; bei 375 px bricht der Hinweis um statt abgeschnitten zu werden (#3451) | | | |
 | TC-0937 | Desktop-App, Git-Persistenz an, Feld leer lassen, speichern, auf der Lern-Repository-Seite „In Git speichern" | Toast „In Git gespeichert: <Commit>"; auf der Platte liegt der Ordner „repos/<Projekt-ID>/" mit README.md unterhalb des Datenverzeichnisses, das Einstellungen > Über zeigt; ein eingetragener eigener Pfad gewinnt weiterhin | | |
 
 ### TS-0061 Diagnose-Sonde: Fehltipp-Markierung + Aktionen (#3043)
 
+> TC-0476 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0475 | Sonde AN, Mess-Leiste sichtbar: die Leiste zeigt neben „Werte kopieren" und „Details" den Knopf „Daneben!" | | | |
-| TC-0476 | Irgendwo tippen, dann „Daneben!" antippen, dann „Details" | der Bericht hat eine Sektion `actions (newest first)` mit einer `mark`-Zeile, deren `target=` das eben getippte Element nennt; der Tipp-Zähler („N Tipps") ist durch den Knopf NICHT gestiegen | | |
 | TC-0477 | Auf einer Lektionsseite eine Antwort-Kachel antippen | die `actions`-Sektion bekommt eine `click`-Zeile mit `target=`, `downTarget=` und `mismatch=0`; ein Textfeld antippen ergibt zusätzlich eine `focus`-Zeile mit `top=`/`bottom=`/`vis=` | | |
 | TC-0478 | Die letzte Tipp-Zeile der Leiste trägt zusätzlich `hit=`, `above1=`, `above2=`, `pageY=`, `screenY=`, `hdrTop=`, `ftrBot=`, `room=` und `focusTop=`/`focusBot=`/`focusVis=` | in den Einstellungen „Protokoll kopieren" liefert dieselben Felder plus die `click`-/`focus`-/`mark`-Einträge | | |
 
 ### TS-0062 Sticky-Knopf für die Mess-Leiste (#2799)
+
+> TC-0484 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
@@ -478,16 +464,16 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0481 | Unter dem Schalter erscheint die Positionswahl (4 Ecken) | „Oben rechts" wählen - der Knopf springt sofort in die Ecke; Standard ist „Unten links" | | |
 | TC-0482 | Tipps AUF den Knopf tauchen NICHT im Diagnose-Protokoll auf | der Zähler in den Einstellungen bleibt beim Umschalten stehen | | |
 | TC-0483 | Mit aktiver unterer Tab-Leiste (#2786): der Knopf in einer unteren Ecke schwebt ÜBER der Tab-Leiste | verdeckt keine Tabs | | |
-| TC-0484 | Sonde AUS | der Knopf verschwindet mit (ohne Sonde gibt es keine Leiste zum Umschalten) | | |
 
 ### TS-0063 Menüposition mobil: untere Tab-Leiste als Option (#2786)
+
+> TC-0488 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0485 | Einstellungen > Allgemein > Oberfläche: „Menüposition (mobil)" steht auf „Oben (Menü-Knopf)" (Standard) | KEINE untere Leiste | | |
 | TC-0486 | „Unten (Tab-Leiste)" wählen | die Leiste erscheint SOFORT unten (Lernen/Inhalte/Lernpfad/Fortschritt/Mehr); Inhalt wird nicht von ihr verdeckt (Scroll-Reserve unten) | | |
 | TC-0487 | Mit unterer Leiste: Hamburger-Menü oben funktioniert weiterhin | | | |
-| TC-0488 | In einer laufenden Lektion und auf Landing/Onboarding/Assessment bleibt die Leiste verborgen | Lektions-Footer behält die Unterkante | | |
 | TC-0489 | Zurück auf „Oben": Leiste verschwindet sofort | Einstellung übersteht einen Reload | | |
 
 ### TS-0064 Kopfzeile am Telefon: Menü-Knopf und Logo bleiben bei vielen Abzeichen (#3123)

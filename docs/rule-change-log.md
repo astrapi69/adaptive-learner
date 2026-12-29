@@ -102,3 +102,4 @@ predates the PR-only channel to develop and is keyed by its commit.
 | 2026-12-25 | `9efc13ab6` | #4256 | `.claude/rules/architecture.md` drops the stale offline license validation line; the same file already declares licensing removed. |
 | 2026-12-26 | `e5028329f` | #4299 | pr-policy.md and quality-checks.md say that a pull request, a documentation-only one included, runs the backend tests that read what it changes. |
 | 2026-12-29 | `5a0204cc7` | #4359 | implementation-workflow.md, "Interpreting continue / next item": an agent takes the top issue of "Doable now", checks on the issue itself that it is not taken, sets status:in-progress and agent:<name> before the first change and removes both when it stops without finishing. |
+| 2026-12-29 | `d5e7fd0e6` | #4358 | testplan-policy.md, a case that running tests cover in full goes to docs/manual-tests/automated/ and names them; the plan for people takes only what needs a person. |
