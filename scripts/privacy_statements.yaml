@@ -215,7 +215,13 @@ statements:
     - wie bei jeder Anfrage unter anderem deine IP-Adresse und deinen API-Schlüssel.
     - '{n} Übungsanweisung(en) wurden automatisch in deine Sprache übertragen.'
   el:
-    approved: []
+    approved:
+    - text: Αν χρησιμοποιείς την αποθήκευση στο πρόγραμμα περιήγησης, η αλλαγή της θύρας αλλάζει και το πού βρίσκονται τα δεδομένα σου - δες Αλλαγή της θύρας πριν το κάνεις.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The browser keeps its storage per address, and the port is part of the address.
+    - text: 'Δύο λειτουργίες αποθήκευσης: τοπικά πρώτα (όλα στο IndexedDB του προγράμματος περιήγησης, οι κλήσεις ΤΝ πηγαίνουν απευθείας στον πάροχο) ή μέσω του backend της εφαρμογής υπολογιστή (FastAPI με SQLite).'
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The two storage modes, see architecture.md, dual storage; in the browser the AI calls go to the chosen provider.
+    - text: Τα κλειδιά σου αποθηκεύονται τοπικά στη συσκευή σου.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Privacy policy, data in your browser; with the desktop app the keys are in secrets.yaml on the machine that runs the backend.
     unreviewed:
     - 'Learning Repository: αρχεία markdown ανά έργο (README, στατιστικά, σκονάκι, χάρτης πορείας), με λήψη ως ZIP ή commit μέσω git στη λειτουργία διακομιστή.'
     - Ένα αντίγραφο μεταφέρει το αρχείο καταγραφής διαγνωστικών ώστε να διαβάζεται από το αρχείο, αλλά η επαναφορά δεν αγγίζει το αρχείο της συσκευής που επαναφέρει.
@@ -636,10 +642,18 @@ statements:
     - when you send it, it goes to your AI provider.
   es:
     approved:
+    - text: (Es el reflejo de usar una pista, que acorta el intervalo.) La bonificación vale en ambos modos de almacenamiento, así que quienes aprenden solo en el navegador tienen la misma programación.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Describes the review schedule, which is the same in both storage modes; nothing leaves the device through it.
+    - text: 'Dos modos de almacenamiento: local primero (todo en el IndexedDB del navegador, las llamadas de IA van directas al proveedor) o el backend de la app de escritorio (FastAPI con SQLite).'
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The two storage modes, see architecture.md, dual storage; in the browser the AI calls go to the chosen provider.
     - text: Enviar - abre el menú para compartir del sistema.
       basis: Owner's word 2026-12-29 (#3830). The app hands the file to the device's own share menu, and only on the click; it sends nothing itself.
     - text: Otra persona que aprende pasa una lección con Exportar, Exportar como conjunto o Enviar (consulta Mis lecciones).
       basis: Owner's word 2026-12-29 (#3830). Describes the three buttons that make a file the learner passes on themselves; the app sends nothing itself.
+    - text: Si usas el modo de almacenamiento del navegador, cambiar el puerto también cambia dónde están tus datos;
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The browser keeps its storage per address, and the port is part of the address.
+    - text: Tus claves se guardan localmente en tu dispositivo.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Privacy policy, data in your browser; with the desktop app the keys are in secrets.yaml on the machine that runs the backend.
     unreviewed:
     - 'Actualizaciones (solo en modo Servidor): Comprobación automática de actualizaciones y el Intervalo de comprobación (diario, semanal, mensual o nunca), además de la hora de la última comprobación y la versión actual.'
     - Adaptive Learner mismo solo guarda lo que escribes, localmente o en el backend de FastAPI, según el modo de almacenamiento configurado.
@@ -845,12 +859,34 @@ statements:
     - «Preparar envío» (Ajustes > Datos > Registra tu repositorio) consulta en el último estado del repositorio que usted indique, con el token de ese repositorio si lo ha guardado.
   fr:
     approved:
+    - text: Adaptive Learner n'en envoie rien à un service tiers d'analyse ou de télémétrie.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The app holds no analytics or telemetry service.
+    - text: Aucune comparaison avec d'autres utilisateurs - tu es seul avec tes données (mode local) ou seul avec le backend (mode serveur).
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The app has no comparison between learners; the data stays in the browser or with the backend.
+    - text: Ces étapes fonctionnent hors ligne, et vos leçons restent sur votre appareil jusqu'à ce que vous utilisiez une fonction qui les transmet, par exemple une contribution à la communauté (pull request) ou « Partager comme dépôt », qui envoient la leçon à GitHub, ou une vérification IA, qui envoie son contenu à votre fournisseur d'IA.
+      basis: 'Owner''s word 2026-12-29 (#3830). Same statement as in the English help. Privacy policy: a contribution goes to GitHub, an AI check to the chosen provider, each only on the learner''s click.'
     - text: Colle la conversation sous Analyse rapide et clique sur Analyser, ou envoie un chat exporté sous Téléverser un fichier et analyse-le sur la page qui s'ouvre.
       basis: 'Owner''s word 2026-12-29 (#3830). Privacy policy, AI features with your own key: analyzing imported conversations.'
+    - text: Dans les deux cas, rien de ce qui se trouve ici n'est jamais envoyé à un service d'analyse tiers.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The app holds no analytics or telemetry service.
+    - text: 'Deux modes de stockage : local d''abord (tout dans l''IndexedDB du navigateur, les appels IA vont directement au fournisseur) ou le backend de l''application de bureau (FastAPI avec SQLite).'
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The two storage modes, see architecture.md, dual storage; in the browser the AI calls go to the chosen provider.
+    - text: En mode local, la page Progrès lit IndexedDB et te montre ce que tu as enregistré dans ce navigateur.
+      basis: 'Owner''s word 2026-12-29 (#3830). Same statement as in the English help. Describes which local store the page reads: IndexedDB in Local mode, the backend''s SQLite in Server mode.'
+    - text: En mode serveur, elle lit la base de données SQLite du backend FastAPI.
+      basis: 'Owner''s word 2026-12-29 (#3830). Same statement as in the English help. Describes which local store the page reads: IndexedDB in Local mode, the backend''s SQLite in Server mode.'
+    - text: En mode serveur, les données se trouvent dans SQLite sur la machine du backend.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Server mode keeps the data in the backend's SQLite database.
+    - text: En mode serveur, les données se trouvent dans la base de données SQLite du backend FastAPI.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Server mode keeps the data in the backend's SQLite database.
     - text: Envoyer - ouvre le menu de partage du système.
       basis: Owner's word 2026-12-29 (#3830). The app hands the file to the device's own share menu, and only on the click; it sends nothing itself.
     - text: L'analyse envoie la conversation à ton fournisseur d'IA.
       basis: 'Owner''s word 2026-12-29 (#3830). Privacy policy, AI features with your own key: the conversation goes to the chosen provider.'
+    - text: Si tu utilises le mode de stockage dans le navigateur, changer le port change aussi l'endroit où se trouvent tes données - lis Changer le port avant de le faire.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The browser keeps its storage per address, and the port is part of the address.
+    - text: Tes clés sont stockées localement sur ton appareil.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Privacy policy, data in your browser; with the desktop app the keys are in secrets.yaml on the machine that runs the backend.
     - text: Un autre apprenant transmet une leçon avec Exporter, Exporter comme ensemble ou Envoyer (voir Mes leçons).
       basis: Owner's word 2026-12-29 (#3830). Describes the three buttons that make a file the learner passes on themselves; the app sends nothing itself.
     unreviewed:
@@ -1153,8 +1189,18 @@ statements:
     - mode Server berkomunikasi dengan backend AdaptiveLearner.
   ja:
     approved:
+    - text: 2 つのストレージモード：ローカルファースト（すべてブラウザの IndexedDB に保存、AI 呼び出しはプロバイダーへ直接）または デスクトップアプリのバックエンド（SQLite を使う FastAPI）。
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The two storage modes, see architecture.md, dual storage; in the browser the AI calls go to the chosen provider.
+    - text: Adaptive Learner は、そのどれも、第三者の分析サービスやテレメトリーサービスに 送りません。
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The app holds no analytics or telemetry service.
+    - text: どちらの場合も、ここにあるものが 第三者の分析サービスに送られることは決してありません。
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The app holds no analytics or telemetry service.
     - text: ほかの学習者は、エクスポート、セットとしてエクスポート、または送信でレッスンを渡せます（マイレッスンを参照）。
       basis: Owner's word 2026-12-29 (#3830). Describes the three buttons that make a file the learner passes on themselves; the app sends nothing itself.
+    - text: またはバックエンドと一対一です （サーバーモード）。
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The app has no comparison between learners; the data stays in the browser or with the backend.
+    - text: キーはあなたのデバイスにローカルで保存されます。
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Privacy policy, data in your browser; with the desktop app the keys are in secrets.yaml on the machine that runs the backend.
     - text: クイック分析に会話を貼り付けて分析をクリックするか、エクスポートしたチャットをファイルをアップロードから読み込み、開いたページで分析します。
       basis: 'Owner''s word 2026-12-29 (#3830). Privacy policy, AI features with your own key: analyzing imported conversations.'
     - text: 分析では、会話があなたの AI プロバイダーに送信されます。
@@ -1392,14 +1438,26 @@ statements:
     - 프로젝트 내용, 비밀번호, API 키는 절대 전송되지 않습니다.
   pt:
     approved:
+    - text: (É a imagem inversa de usar uma dica, que encurta o intervalo.) Este bónus aplica-se em ambos os modos de armazenamento, por isso quem usa apenas o browser recebe o mesmo agendamento.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Describes the review schedule, which is the same in both storage modes; nothing leaves the device through it.
+    - text: 'A PWA pública corre no modo Local: no seu browser são armazenados, entre outras coisas, o seu progresso, as suas estatísticas, as suas definições e as suas chaves de API.'
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Privacy policy, data in your browser.
     - text: A análise envia a conversa ao teu fornecedor de IA.
       basis: 'Owner''s word 2026-12-29 (#3830). Privacy policy, AI features with your own key: the conversation goes to the chosen provider.'
+    - text: As tuas chaves ficam guardadas localmente no teu dispositivo.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Privacy policy, data in your browser; with the desktop app the keys are in secrets.yaml on the machine that runs the backend.
     - text: Cola a conversa em Análise rápida e clica em Analisar, ou carrega um chat exportado em Enviar um arquivo e analisa-o na página que se abre.
       basis: 'Owner''s word 2026-12-29 (#3830). Privacy policy, AI features with your own key: analyzing imported conversations.'
+    - text: 'Dois modos de armazenamento: local-first (tudo no IndexedDB do browser, as chamadas de IA vão diretas ao fornecedor) ou o backend da aplicação de ambiente de trabalho (FastAPI com SQLite).'
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The two storage modes, see architecture.md, dual storage; in the browser the AI calls go to the chosen provider.
     - text: Enviar - abre o menu de partilha do sistema.
       basis: Owner's word 2026-12-29 (#3830). The app hands the file to the device's own share menu, and only on the click; it sends nothing itself.
+    - text: Milhares de testes automatizados no backend, nos plugins e no frontend (Vitest), além de uma suite Playwright de smoke e de verificação de lançamento em modo Dexie 11 idiomas de interface, todos totalmente traduzidos (DE / EL / EN / ES / FR / HI / ID / JA / KO / PT / TR) Plugins para assessment, session, tracking, tools, gamification, anki, notebooklm, learning-repo, content-loader e missions, além de um por fornecedor de IA (Anthropic, OpenAI, Gemini, Perplexity) Conjuntos de conteúdo incluídos em vários idiomas de conteúdo e domínios - o navegador de conjuntos na aplicação mostra o inventário atual Um único modelo de domínio SQLAlchemy ( ), sincronizado tabela a tabela ( ) 2 modos de armazenamento (IndexedDB local / backend FastAPI), além da camada do launcher de desktop Licença MIT
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Feature list; it names the two storage modes.
     - text: Outra pessoa passa-te uma lição com Exportar, Exportar como conjunto ou Enviar (ver Minhas lições).
       basis: Owner's word 2026-12-29 (#3830). Describes the three buttons that make a file the learner passes on themselves; the app sends nothing itself.
+    - text: Se usas o modo de armazenamento no browser, mudar a porta muda também o sítio onde estão os teus dados - vê Mudar a porta antes de o fazeres.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The browser keeps its storage per address, and the port is part of the address.
     unreviewed:
     - '"Preparar envio" (Configurações > Dados > Registe o seu repositório) consulta em o estado mais recente do repositório que indicar, com o token desse repositório, se o tiver guardado.'
     - A Anthropic, segundo as próprias condições contratuais, baseia as transferências para países terceiros nas cláusulas-tipo de proteção de dados adotadas pela Comissão Europeia (artigo 46.º, n.º 2, alínea c), do RGPD), e a OpenAI em cláusulas-tipo de proteção de dados ou numa decisão de adequação;
@@ -1652,12 +1710,22 @@ statements:
     - É guardado apenas onde o colocares - nada é enviado para um servidor.
   tr:
     approved:
+    - text: Anahtarların cihazında yerel olarak saklanır.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Privacy policy, data in your browser; with the desktop app the keys are in secrets.yaml on the machine that runs the backend.
     - text: Analiz, konuşmayı yapay zeka sağlayıcına gönderir.
       basis: 'Owner''s word 2026-12-29 (#3830). Privacy policy, AI features with your own key: the conversation goes to the chosen provider.'
     - text: Başka bir öğrenen bir dersi Dışa aktar, Set olarak dışa aktar ya da Gönder ile iletir (bkz.
       basis: Owner's word 2026-12-29 (#3830). Describes the three buttons that make a file the learner passes on themselves; the app sends nothing itself.
+    - text: 'Binlerce otomatik test: arka uç, eklentiler ve ön uç (Vitest), ayrıca Playwright duman testi ve Dexie modu sürüm kapısı paketi 11 arayüz dili, tamamı çevrilmiş (DE / EL / EN / ES / FR / HI / ID / JA / KO / PT / TR) Eklentiler: değerlendirme, oturum, izleme, araçlar, oyunlaştırma, anki, notebooklm, learning-repo, content-loader ve görevler, ayrıca her yapay zeka sağlayıcısı için bir tane (Anthropic, OpenAI, Gemini, Perplexity) Birden çok içerik dili ve alanında uygulamayla gelen içerik setleri - güncel içeriği uygulamadaki Set Tarayıcısı gösterir Tek bir SQLAlchemy alan modeli ( ), tablo tablo senkronize edilir ( ) 2 depolama modu (Yerel IndexedDB / FastAPI arka ucu), ayrıca masaüstü başlatıcının katmanı MIT lisanslı'
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Feature list; it names the two storage modes.
     - text: Gönder - sistemin paylaşım menüsünü açar.
       basis: Owner's word 2026-12-29 (#3830). The app hands the file to the device's own share menu, and only on the click; it sends nothing itself.
+    - text: 'Herkese açık PWA Yerel modda çalışır: Tarayıcınızda başka şeylerin yanı sıra öğrenme ilerlemeniz, istatistikleriniz, ayarlarınız ve API anahtarlarınız saklanır.'
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Privacy policy, data in your browser.
+    - text: Tarayıcı depolama modunu kullanıyorsan, portu değiştirmek verilerinin nerede durduğunu da değiştirir - bunu yapmadan önce Portu değiştirme sayfasına bak.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The browser keeps its storage per address, and the port is part of the address.
+    - text: 'İki depolama modu: önce yerel (her şey tarayıcı IndexedDB''sinde, yapay zeka çağrıları doğrudan sağlayıcıya gider) ya da masaüstü uygulamasının arka ucu (SQLite''lı FastAPI).'
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The two storage modes, see architecture.md, dual storage; in the browser the AI calls go to the chosen provider.
     unreviewed:
     - '"Gönderimi hazırla" (Ayarlar > Veri > Deponuzu kaydedin), belirttiğiniz deponun son durumunu, kaydettiyseniz o deponun belirteciyle üzerinden sorgular.'
     - (3.) ile birlikte bir düzeltme, aktarılabilir bir kurala dönüşür.
