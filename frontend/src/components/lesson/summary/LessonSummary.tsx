@@ -84,6 +84,7 @@ import { buildExerciseBreakdown } from "../../../lib/lesson/lesson-summary";
 import {
   deriveSummaryStats,
   detailedCorrectionMarks,
+  enterStartsNextLesson,
   isSectionShown,
   offersFixMistakes,
 } from "../../../lib/lesson/summary/summary-view";
@@ -442,19 +443,17 @@ export default function LessonSummary({
   });
 
   // #4360 - without the next-steps card, which binds Enter to its own
-  // primary link, Enter activates the plain "Next lesson" button. Not while
-  // the correction round is open: Enter belongs to its drills then.
+  // primary link, Enter activates the plain "Next lesson" button.
   const shortcutsEnabled = useLessonShortcuts();
   const nextButtonRef = useRef<HTMLButtonElement>(null);
-  const nextStepsShown = isSectionShown(
-    "next_steps",
-    nextStepsEnabled,
-    detailed,
-    fixOpen,
-  );
   useSummaryEnterKey({
-    enabled:
-      shortcutsEnabled && !nextStepsShown && (!fixOpen || correctionDone),
+    enabled: enterStartsNextLesson({
+      shortcutsEnabled,
+      nextStepsEnabled,
+      detailed,
+      fixOpen,
+      correctionDone,
+    }),
     ctaRef: nextButtonRef,
   });
 
