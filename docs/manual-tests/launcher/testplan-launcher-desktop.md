@@ -36,7 +36,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0079 | Fenster verschwindet NIE von selbst | | | |
 | TC-0080 | Docker-Check als erster Schritt | Hinweis wenn Docker nicht läuft | | |
 | TC-0081 | Live-Fortschritt bei Install im Log-Bereich (Zeile für Zeile) | | | |
-| TC-0082 | „Image bauen..." sichtbar | Nicht stiller Hintergrund | | |
 | TC-0083 | Am Ende | „App ist bereit." in grün | | |
 
 ### TS-0014 Port
@@ -45,7 +44,7 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 |----|---------|---------------------|----|-----|
 | TC-0084 | Port-Feld sichtbar | Default 8501 | | |
 | TC-0085 | Port editierbar | Wenn gestoppt/nicht installiert | | |
-| TC-0086 | Port read-only | Wenn läuft | | |
+| TC-0086 | Port ändern, während die App läuft: neuen Port eintragen, „Port übernehmen“ | Die App ist danach auf dem neuen Port erreichbar | | |
 | TC-0087 | Port WECHSELN: 8501 → 9000 | App erreichbar auf 9000 | | |
 | TC-0088 | Port-Indikator | Grün wenn läuft (nicht rot) | | |
 
@@ -73,8 +72,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0098 | Verbose Output: jeden Container/Image einzeln mit ✓/✗ | | | |
-| TC-0099 | Image-Größen | Angezeigt | | |
-| TC-0100 | Summary | „X Artefakte entfernt, Y MB freigegeben" | | |
 | TC-0101 | Zustand | Wechselt zu „Nicht installiert" | | |
 
 ### TS-0018 Cleanup beim Start

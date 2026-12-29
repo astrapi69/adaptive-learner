@@ -16,10 +16,22 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
+  adaptive-learner#4365:
+    summary: "No notice when none of the review cards of a corrected lesson can be relinked"
+    waits: nothing
+    detail: "Reproduced in the browser on 2026-12-29; the fix is being written."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4365
+    checked: 2026-12-29
+  adaptive-learner#4366:
+    summary: "Diagnostics: the number of recorded events stands still while the page is open"
+    waits: nothing
+    detail: "Nothing blocks it; the issue names the cause and the fix."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4366
+    checked: 2026-12-29
   adaptive-learner#4357:
     summary: "manual test plan: keep only what needs a person"
     waits: nothing
-    detail: "Wave 1 of 5 is merged (#4358): 180 cases moved to the page of cases checked by a test."
+    detail: "Waves 1 to 3 of 5 are done: 232 cases moved to the page of cases checked by a test. Next: rewrite what needs a person, then automate."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4357
     checked: 2026-12-29
   adaptive-learner#4352:
@@ -93,12 +105,6 @@ issues:
     waits: nothing
     detail: "Nothing blocks it; v2.20.0 is published."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4341
-    checked: 2026-12-28
-  adaptive-learner#4340:
-    summary: "My lessons calls every own lesson 'from analysis' and counts '1 lessons'"
-    waits: nothing
-    detail: "Nothing blocks it; v2.20.0 is published."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4340
     checked: 2026-12-28
   adaptive-learner#4294:
     summary: "CI: record which files each backend test really opens"

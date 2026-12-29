@@ -345,6 +345,8 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0116 PRIO 10: Selective Data Export – Voice Recordings Category (#2840)
 
+> TC-1039, TC-1040 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 > Location: Settings > Data > "Export selected data".
 
 | TC | Step | Expected Result | OK | BUG |
@@ -352,8 +354,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0809 | The "Media" group with the "Speech recordings" category is visible, NOT checked by default (unlike Learning projects/Curricula/ Progress/Subjects, which are pre-selected) | | | |
 | TC-0810 | Without checking it: the exported file contains NO `speech_recordings` rows, even when some exist | | | |
 | TC-0811 | Checking it + export: the file contains the user's `speech_recordings` rows | | | |
-| TC-1039 | Restore a backup after changing a setting (e.g. the theme) following the backup: the setting returns to the value saved in the backup | | | |
-| TC-1040 | Restore a backup made on another device that had Developer Mode and the diagnostics log on: this device keeps its own diagnostics log and switch (the log of the backup is only in the file) | | | |
 | TC-1041 | Settings > Data > "Full backup" file and the "Create backup" file hold the same blocks: both contain `local_storage`, `plugin_settings` and `ai_validation_results` | | | |
 
 ### TS-0117 PRIO 11: Preset Avatar Gallery (#2848)
@@ -430,13 +430,12 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0122 Shuffle Mode on Runner Shell (EXP-052 Slice 2, #3169)
 
-> TC-0852, TC-0854 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0852, TC-0854, TC-0855 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0851 | Open `/shuffle-lesson/<set>` for a downloaded set with at least two lessons: header with "Back to Dashboard", the title and the subtitle "Mixing N questions from M lessons"; the progress bar "Step 1 of N" below; the footer looks like a lesson's (chevron "Previous" on the left, "Check" with a check icon on the right), no pause, no options bar | | | |
 | TC-0853 | NEW: going back to an already answered step: the answer is locked (solution visible, no input), the footer shows "Next" instead of "Check", Enter advances; in Statistics / Train errors the element then counts EXACTLY ONCE for this round (answering again no longer records a second attempt, unlike before) | | | |
-| TC-0855 | Enter: the first Enter checks an answered task, the second Enter advances; without an answer Enter does nothing; with the Enter shortcut switched off (Settings > Learning) Enter does nothing | | | |
 | TC-0856 | NEW, on the phone: after "Next" (or Enter) the view jumps to the top of the new step; rotate the device: task and footer are back in view | | | |
 | TC-0857 | Hints from an earlier run do not count (#3196): reveal a hint in a lesson, then open shuffle mode for the same set and answer the element without a hint: NOT marked "with hint" in Statistics; a hint revealed IN the session counts; "Shuffle again" starts without hint marks and without locked steps | | | |
 | TC-0858 | NEW: extension exercises (e.g. speak and record, categorization, error correction, reading comprehension, graded quiz) and multiple choice from the set are shuffled in and played with "Check" (previously only the core exercise types) | | | |
@@ -446,7 +445,7 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0123 Endless Mode on Runner Shell (EXP-052 Slice 2, #3169)
 
-> TC-0868 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0866, TC-0868 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
@@ -454,7 +453,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0863 | NEW: the stat line is display only (no buttons in it any more); "Pause" and "End" sit in the footer on the left, "Check" with a check icon on the right; there is NO "Previous" (a stream has no previous step) | | | |
 | TC-0864 | NEW: "Pause" in the footer: the task disappears behind "Paused - take a breather.", the clock stops, "Check" is gone, Enter does nothing; the same button (now "Resume") continues, a half-typed answer is still there, the clock runs again | | | |
 | TC-0865 | "End" (also while paused) shows the recap: duration, cards, correct with percentage, reviews done, new learned, errors practised, practice XP; the only button "Back to Dashboard" has focus, Enter goes to the dashboard; the recap has no footer | | | |
-| TC-0866 | Enter: the first Enter checks, the second Enter fetches the next card; without an answer Enter does nothing | | | |
 | TC-0867 | NEW, on the phone: after "Next" the view jumps to the top of the new card; rotate the device: card and footer are back in view | | | |
 | TC-0869 | Hints from an earlier run do not count (#3196): reveal a hint in a lesson, then open endless mode and answer the element without a hint: NOT marked "with hint" in Statistics | | | |
 | TC-0870 | NEW: extension exercises and multiple choice from the set appear in the stream. With a set that contains "speak and record" (e.g. adaptive-learner-content or alc-dog-training): the card appears, the browser asks for the microphone, start and stop a recording, "Check", then "Next": the stream continues with the next card (Visual Device Check on a real phone) | | | |
@@ -463,12 +461,11 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0124 Adaptive Lesson on Runner Shell (EXP-052 Slice 3, #3169)
 
-> TC-0874, TC-0875, TC-0877, TC-0878, TC-0882 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0874, TC-0875, TC-0876, TC-0877, TC-0878, TC-0882 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0873 | Open `/adaptive-lesson/<set>` for a set with active errors: header with "Back to Dashboard" and the lesson title; right under the title the transparency block ("This lesson focuses on: ..." and "Based on N active error(s)"); below it the progress bar "Step 1 of N"; the footer looks like a lesson's (chevron "Previous" on the left, on an exercise "Check" with a check mark on the right), no pause, no options bar | | | |
-| TC-0876 | NEW: Enter (the adaptive lesson had no Enter shortcut before): the first Enter checks an answered exercise, the second Enter moves on; without an answer Enter does nothing; with the Enter shortcut switched off (Settings > Learning) Enter does nothing | | | |
 | TC-0879 | NEW, on a phone: after "Next" (or Enter) the view jumps to the start of the new step; rotate the device: exercise and footer are back in view | | | |
 | TC-0880 | Hints from an earlier run do not count (#3196): reveal a hint in a lesson, then open the same set's adaptive lesson and answer that element without a hint: NOT marked "with hint" in the statistics; a hint revealed IN the session counts | | | |
 | TC-0881 | Summary unchanged: score with percentage, the line "Improvement: +N element(s) mastered this session!" when elements were mastered in the session, the SRS note, "Back to Dashboard", below it "Save as Offline Lesson"; the footer there shows only "Previous" | | | |
@@ -489,13 +486,14 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0144 Compact Runner Header on a Phone (#3173, #4098)
 
+> TC-1036 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-1032 | On a phone (or a browser window narrower than 640 px) open a review session | The header is one line: "Back to Dashboard" on the left, "Options" on the right. No "Lesson 0 of N", no step in the header; the step count appears only in the progress bar below ("Step 1 of N") | | | |
 | TC-1033 | Tap "Options", then tap it again | The panel opens and shows the session's title and the subtitle that counts the elements; the second tap closes it. The arrow on the button shows the state | | | |
 | TC-1034 | Open an adaptive lesson on a phone, tap "Options" | The panel holds the transparency block (why these elements were picked); while closed it is not shown | | | |
 | TC-1035 | Open Retry Errors on a phone, tap a text exercise so the keyboard opens | "Back to lesson" on the left, "Options" on the right holding the title "Retry errors: <lesson>"; with the keyboard open the header stays one line and the input stays in view | | | |
-| TC-1036 | The same pages on a desktop (wider than 640 px) | The full header as before: back button, title as heading, subtitle, the transparency block on the adaptive lesson; no "Options" in the header | | | |
 | TC-1037 | With VoiceOver on a phone, step through the page's headings, with "Options" closed and open | The page has a heading with the title even while the panel is closed; when open, the title is not read a second time | | | |
 
 ### Session A: iPhone (iOS PWA/standalone)
