@@ -1,76 +1,75 @@
-# Test d'évaluation
+# L'évaluation du type d'apprentissage
 
-Le test d'évaluation produit votre **profil d'apprentissage** - un vecteur
-pondéré sur les six méthodes qui guide les recommandations de session.
+L'évaluation se compose de 12 questions sur la façon dont tu abordes
+d'habitude une nouvelle matière. Chaque question demande 5 à 10 secondes ;
+le test entier dure moins de deux minutes.
 
----
+## Comment ça marche
 
-## Les 12 questions
+Chaque question propose 4 réponses. Certaines questions sont à
+**choix unique** (tu en choisis une), d'autres à **choix multiple** (tu
+choisis tout ce qui convient). L'application t'indique le type de chaque
+question.
 
-Le test comporte 12 questions portant sur vos préférences d'apprentissage,
-votre comportement face aux erreurs, votre niveau de confort dans différents
-types de tâches et votre style d'interaction préféré avec l'IA.
+Sur mobile et sur les appareils tactiles, **balaie vers la gauche ou la
+droite** pour passer d'une question à l'autre. Les flèches du clavier font
+la même chose sur ordinateur. Une indication affichée une seule fois, à la
+première question, te le signale.
 
-Les questions sont du type :
+Derrière chaque réponse se trouve un poids : à quel point ce choix te
+rapproche de l'une des six méthodes d'apprentissage (déductive, inductive,
+basée sur l'erreur, dialogique, contextuelle, adaptative par IA). Le
+calculateur additionne ces poids, les normalise selon le nombre de
+questions et en tire un profil à 6 méthodes.
 
-- Choix multiple (sélection unique)
-- Choix multiple (sélection multiple)
+## Les six méthodes en un coup d'œil
 
-Il n'y a pas de « bonnes » ou « mauvaises » réponses. Le test mesure votre
-profil, non vos connaissances.
+| Méthode | Force |
+|---|---|
+| Déductive | Les règles d'abord, les exemples ensuite - guidée par la théorie |
+| Inductive | Les exemples d'abord, puis tu en déduis la règle - guidée par les schémas |
+| Basée sur l'erreur | Provoquer des erreurs et en tirer des leçons - guidée par la friction |
+| Dialogique | Une conversation sans stress - guidée par l'échange |
+| Contextuelle | Des scénarios du monde réel - guidée par la situation |
+| Adaptative par IA | L'IA choisit à chaque tour - guidée au niveau méta |
 
-**Durée estimée :** 3-5 minutes.
+[Les six méthodes en détail](../concept/six-methods.md)
 
----
+## Ton profil
 
-## Calcul du profil
+Après la dernière question, tu vois un **diagramme radar** : six axes, et
+le poids de chaque méthode comme point sur son axe. La forme t'apprend
+beaucoup :
 
-Chaque réponse porte des pondérations pour une ou plusieurs méthodes.
-Le calcul final normalise les sommes de sorte que les six pondérations
-donnent ensemble 1,0.
+- **Une pointe nette** qui dépasse largement = une méthode dominante.
+  L'application s'appuiera par défaut sur cette méthode.
+- **Une forme ronde** = apprenant équilibré. L'application commence avec
+  la méthode qui a le poids le plus élevé, même si l'avance est faible.
+- **Une forme plate** avec des valeurs basses = tu n'as pas exprimé de
+  préférence marquée. Ce n'est pas un problème ; la méthode adaptative par
+  IA fonctionne particulièrement bien dans ce cas.
 
-Exemple de résultat :
+La méthode au poids le plus élevé (en cas d'égalité, l'ordre alphabétique
+décide) figure sous le diagramme comme ta **Méthode préférée**. Le bouton
+**Lire le résumé** lit le résultat à voix haute (Web Speech API ;
+fonctionne dans les navigateurs modernes).
 
-```json
-{
-  "deductive": 0.42,
-  "inductive": 0.18,
-  "error_based": 0.08,
-  "dialogic": 0.08,
-  "contextual": 0.08,
-  "ai_adaptive": 0.15,
-  "dominant_method": "deductive"
-}
-```
+## Questions à choix multiple
 
----
+Quand une question accepte plusieurs réponses, le poids de chaque choix est
+divisé par le nombre de réponses choisies. Deux réponses apportent le même
+poids total qu'une seule - tu ne peux donc pas fausser le test en cochant
+toujours tout.
 
-## Diagramme radar
+## Refaire l'évaluation
 
-Après le test, votre profil est affiché sous forme de **diagramme radar**
-sur le tableau de bord. Chaque axe représente une méthode ; la surface
-couverte montre visuellement votre répartition.
+Ta façon de voir ton apprentissage évolue avec le temps. Refais
+l'évaluation avec **« Refaire le profil d'apprentissage »** sous
+**Paramètres > Apprentissage > Profil d'apprentissage**. C'est le résultat
+le plus récent qui compte, à partir de ta prochaine session.
 
----
+## Sauter l'évaluation
 
-## Repasser le test
-
-Vous pouvez repasser le test à tout moment depuis **Paramètres → Apprentissage**.
-Un nouveau profil remplace l'ancien - les sessions passées ne sont pas
-affectées.
-
-**Quand repasser le test :**
-
-- Après un changement majeur de sujet d'apprentissage
-- Si vous constatez que le profil actuel ne reflète plus vos préférences
-- Tous les 3 à 6 mois environ pour tenir compte de votre évolution
-
----
-
-## Profil vs. sélection manuelle
-
-Le profil est une **recommandation**, pas une contrainte. Vous pouvez
-choisir n'importe quelle méthode manuellement lors du démarrage de chaque
-session, quelle que soit votre pondération. Si vous choisissez souvent
-une méthode différente de celle recommandée, c'est un signal pour repasser
-le test.
+Si tu sautes le test, l'application utilise la méthode **déductive** par
+défaut et tu auras quand même des sessions utiles. Fais l'évaluation quand
+tu es prêt - attendre n'a aucun inconvénient.

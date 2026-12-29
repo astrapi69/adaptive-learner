@@ -14,8 +14,9 @@ revisión con IA, que envía su contenido a tu proveedor de IA.
 
 Encontrarás **Mis lecciones** en la página **Importar** (`/import`),
 debajo de los botones para importar y crear lecciones. Algunas de tus
-lecciones aparecen además en el **Navegador de conjuntos**
-(`/content`), dentro del contenido descargado correspondiente.
+lecciones aparecen además en **Contenido > Mi contenido** (`/content`),
+en la vista de cuadrícula, dentro del contenido descargado
+correspondiente.
 
 ---
 
@@ -33,8 +34,8 @@ lecciones aparecen además en el **Navegador de conjuntos**
 La lección se construye a partir de lo que encontró el análisis:
 
 - **Teoría** del tema, resumen, subtemas, tus fortalezas y
-  debilidades, patrones de errores comunes y cualquier plan de
-  estudios sugerido.
+  debilidades, patrones de errores comunes y cualquier currículo
+  sugerido.
 - **Ejercicios** del vocabulario extraído - emparejamiento y
   escribir-la-traducción de cada palabra, más relleno de huecos
   y ejercicios de orden de palabras a partir de cualquier oración
@@ -56,11 +57,12 @@ descargada.
 
 Cada lección en Mis lecciones tiene:
 
-- **Reproducir** - ábrela en el visor de lecciones.
+- **Jugar** - ábrela en el visor de lecciones.
 - **Editar** - abre el **creador de lecciones prerrellenado** con
   los metadatos, las tarjetas y los ejercicios de la lección. Si
-  uno de tus conjuntos contiene **varias lecciones**, un
-  **selector de lecciones** pregunta primero cuál quieres editar.
+  uno de tus conjuntos contiene **varias lecciones**, cada
+  lección de su lista tiene su propio **Editar**; en el editor,
+  **Lección de este conjunto** cambia a otra.
   Las lecciones de texto de libro abren directamente el editor de
   ejercicios; los metadatos del libro adjuntos se conservan. Al
   guardar eliges entre **Guardar cambios** (sobrescribe la misma
@@ -71,6 +73,19 @@ Cada lección en Mis lecciones tiene:
   abriendo el análisis de chat subyacente. Las lecciones ajenas
   (descargadas) permanecen de solo lectura.
 - **Eliminar** - elimínala (con confirmación).
+
+---
+
+## Combinar varias lecciones en un conjunto
+
+Con **"Combinar en un conjunto"**, en Mis lecciones, marcas varias de tus
+propias lecciones y las unes, ya sea en un **nuevo conjunto** (título,
+descripción opcional, nivel) o en un **conjunto propio existente**. Si la
+selección mezcla idiomas o niveles, un aviso que no bloquea lo indica (el
+conjunto toma la combinación más común). Los archivos de lección que
+coinciden en el nombre reciben automáticamente un sufijo numérico en lugar
+de sobrescribirse. El conjunto combinado es un conjunto propio normal: lo
+reproduces, exportas y compartes como siempre.
 
 ---
 
@@ -95,6 +110,12 @@ compartir un conjunto entero como repositorio propio:
 - **Exportar** - descarga la lección como un único archivo `.json`.
 - **Exportar como conjunto** - descarga un `.zip` de conjunto de
   contenido (manifiesto + lecciones).
+- **Enviar** - abre el menú para compartir del sistema. Allí eliges
+  quién recibe el conjunto, por ejemplo por mensajería o por correo
+  electrónico. La otra persona lo abre con **Importar lección**. Si el
+  navegador no puede compartir un `.zip`, el archivo es un `.txt`; la
+  importación lee ambos. En un navegador sin menú para compartir archivos,
+  el botón está desactivado y lo indica; usa allí **Exportar**.
 - **Compartir con la comunidad** - conduce a un **pull request** en el
   repositorio oficial de contenido. El JSON de la lección queda en la
   ruta correcta del árbol de contenido, y la validación del repositorio
@@ -115,7 +136,7 @@ compartir un conjunto entero como repositorio propio:
       arrastras. En todos estos casos, GitHub crea el fork y el pull
       request solo cuando tú confirmas en GitHub.
     - **Con un token de GitHub** (Ajustes > Integraciones, consulta
-      [Ajustes](settings.md)) - compartes una sola lección sin salir de
+      [Ajustes](settings.md#integraciones)) - compartes una sola lección sin salir de
       la app: la app hace un fork del repositorio, confirma la lección
       con un commit, abre el pull request y luego te muestra el enlace.
       Un conjunto con varias lecciones sigue el camino sin token. Si
@@ -147,6 +168,10 @@ fuertes y débiles y tus patrones de error frecuentes.
 ---
 
 ## Importar una lección
+
+Todos los caminos de importación, con ejemplos para copiar y también para
+lecciones y listas de vocabulario de una IA de chat, están en
+[Importar lecciones](../content-creation/importing.md). En resumen:
 
 En la página **Importar**, haz clic en **Importar lección**. Pega la
 lección o elige una lección `.json` o un conjunto `.zip` o `.txt`. La

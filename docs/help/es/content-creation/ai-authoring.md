@@ -59,6 +59,7 @@ Si la respuesta contiene varias lecciones, la app las importa juntas como un set
 
 ## Páginas relacionadas
 
+- [Importar lecciones](importing.md) - el camino de la IA a la app paso a paso, con un ejemplo completo
 - [Mis lecciones](../user-guide/my-lessons.md) - importar, jugar, editar y combinar tus propias lecciones
 - [Crear lecciones - visión general](overview.md)
 - [Crear contenido de lecciones (desarrolladores)](../developer/authoring-content.md) - detalles del esquema, assets, tarjetas de código/fórmula

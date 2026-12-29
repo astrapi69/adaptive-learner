@@ -25,10 +25,10 @@ loud the celebrations are:
 
 - **Subtle** - only the correct/wrong colour. No phrases, no
   confetti, no milestone banners.
-- **Normal** (default) - animations, praise phrases, and confetti
-  on a perfect score.
-- **Enthusiastic** - everything, plus milestone banners and a
-  praise phrase on every correct answer.
+- **Normal** (default) - animations, confetti on a perfect score,
+  milestone banners and a praise phrase now and then.
+- **Enthusiastic** - everything, plus a praise phrase on every
+  correct answer.
 
 If your device requests reduced motion, animations are switched
 off automatically and the intensity is kept subtle, regardless of
@@ -78,7 +78,7 @@ With game mode on:
   heart is lost - the exercise stays open). Both stay off in exam
   and timed lessons, and the correction round never costs hearts.
 - **Streak bonus XP** (on by default): from the third correct
-  answer in a row, every further one earns +1 bonus XP, capped per
+  answer in a row, each one earns +1 bonus XP, capped per
   lesson (configurable 5-20, default 10). The summary shows the
   bonus as "+N XP" next to your best streak; exam mode and a
   disabled switch earn no bonus.
@@ -112,7 +112,7 @@ With game mode on:
   encourages after wrong ones, celebrates milestones, and sends
   you off with a praise phrase when the lesson completes. In exam
   mode it stays quiet until the end.
-- Below the game-mode switch you pick the **mascot variant** -
+- Under **Game mode details** you pick the **mascot variant** -
   color schemes for Lernfunke that unlock with levels and badges
   or in exchange for XP. Details in [Settings](settings.md).
 

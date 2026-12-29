@@ -3,7 +3,7 @@
 # Endpoints principais
 
 Exemplos detalhados de endpoints não registados por um plugin:
-utilizadores, projetos, definições, i18n, saúde. Todos os endpoints,
+utilizadores, projetos, configurações, i18n, saúde. Todos os endpoints,
 do núcleo e de plugins, estão listados em
 [Todos os endpoints](endpoints.md).
 
@@ -124,7 +124,7 @@ Corpo PATCH: qualquer subconjunto de `{topic, goal, timeframe,
 daily_minutes, current_problem, active}`. Retorna a linha
 atualizada.
 
-## Definições
+## Configurações
 
 ```
 GET /api/settings/{user_id}

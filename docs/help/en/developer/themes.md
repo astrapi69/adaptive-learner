@@ -44,7 +44,7 @@ across all 12 themes). The classic six (`light`, `dark`, `ocean`,
   stored theme **before the first paint** (no flicker). It mirrors
   the hook's resolution; keep both in sync.
 - Charts (Recharts) cannot read CSS variables in SVG attributes,
-  so `lib/chartTheme.ts` + `useChartTheme` read the computed token
+  so `lib/theme/chartTheme.ts` + `useChartTheme` read the computed token
   values and re-read on a `data-theme` change.
 
 ## Token set (defined by every theme)
@@ -71,7 +71,7 @@ The full token reference is in
    `cp theme-dark.css theme-midnight.css`, and change the selector
    to `[data-theme="midnight"]`. Keep **every** token - change
    only the values. No component styles here.
-2. **Register** it in `lib/themes.ts`: add a `ThemeMeta` entry to
+2. **Register** it in `lib/theme/themes.ts`: add a `ThemeMeta` entry to
    `THEMES` (id, English `label`, `family` light|dark and a
    `swatch` for the settings preview) and add the id to the
    `ThemeId` union.
@@ -81,8 +81,8 @@ The full token reference is in
    array in the inline `<script>` in `index.html`.
 5. **i18n**: add `ui.themes.midnight` to every catalog under
    `backend/config/i18n/*.yaml` and run `make sync-i18n`.
-6. **Check**: `bunx vitest run src/styles/themes src/styles/contrast`
-   - the completeness and contrast pins must stay green (adjust
+6. **Check**: `bunx vitest run src/styles/themes src/styles/contrast`.
+   The completeness and contrast pins must stay green (adjust
    the values until the contrast in the new theme meets AA).
 
 That's it - the ThemePicker, the pre-paint script, the charts and

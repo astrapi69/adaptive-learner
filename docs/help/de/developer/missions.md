@@ -2,8 +2,8 @@
 
 Tägliche Missionen (EXP-010, Phase 56) ergänzen die passiven XP-/
 Abzeichen-/Serien-Belohnungen um aktive, optionale Motivation. Sie
-laufen in beiden Speicher-Modi und fügen genau eine Tracking-
-Tabelle hinzu.
+laufen in beiden Speicher-Modi und fügen genau eine
+Tracking-Tabelle hinzu.
 
 ## Bausteine
 

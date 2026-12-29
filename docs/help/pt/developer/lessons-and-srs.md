@@ -170,7 +170,7 @@ inteiros).
 `GET /api/users/{user_id}/element-errors/review-queue`
 retorna a fila priorizada. Equivalente Dexie:
 `computeReviewQueueDexie` em `element-errors-dexie.ts`. O widget
-`<ReviewQueueCard>` do Dashboard chama um ou outro dependendo do
+`<ReviewQueueCard>` do Painel chama um ou outro dependendo do
 modo de armazenamento configurado e renderiza a contagem + emblema
 de em atraso + um CTA para a sessão de revisão.
 
@@ -255,7 +255,7 @@ o utilizador já viu no ecrã de resumo.
 `isStandardProject` + `filterStandardProjects`. Três consumidores
 aplicam o filtro:
 
-- `DashboardFilterBar.tsx` (o seletor de projetos do dashboard)
+- `DashboardFilterBar.tsx` (o seletor de projetos do Painel)
 - `ExportSection.tsx` (seletor de exportação)
 - `Anki.tsx` (dropdown de projeto Anki)
 
@@ -272,7 +272,7 @@ política de UI, não ocultamento de dados.
 
 - `compute_stars(correct, total)` - 0 a 3 a partir de uma
   pontuação, com bandas em 50% / 75% / 90%. Espelha o
-  `computeStars` do frontend em `lib/lesson-summary.ts` para que
+  `computeStars` do frontend em `lib/lesson/lesson-summary.ts` para que
   ambos os lados projetem a mesma classificação em estrelas.
 - `calculate_lesson_session_xp(*, stars, first_attempt,
   streak_days)` - calculadora pura. 30 base + 10/estrela + 20
@@ -326,8 +326,8 @@ deriva entre as duas listas.
 A cadeia de rastreamento de elementos + SRS funciona identicamente
 em **ambos** os modos de armazenamento - o contrato
 `IElementErrorsNamespace` é agnóstico ao modo e o portão de
-lançamento do modo Dexie (18 especificações incl. a rota
-`/review`) bloqueia qualquer regressão.
+lançamento do modo Dexie (que cobre as rotas acessíveis pela
+navegação, incl. `/review`) bloqueia qualquer regressão.
 
 A unificação de sessão de lição + efeitos secundários de
 gamificação são **apenas para o modo API**. No modo Dexie, a

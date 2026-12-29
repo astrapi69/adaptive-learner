@@ -6,7 +6,7 @@ katalogla sınırlı değilsin: Adaptive Learner aynı anda birden çok
 Repository yükleyebilir, kendi Repository'lerini bağlayabilir ve
 küratörlü olanları önerebilir (EXP-023).
 
-<!-- TODO: Ekran görüntüsü - Ayarlar > Veri > İçerik Repository'leri bölümü; resmî repo + bir kendi repo -->
+<!-- TODO: Ekran görüntüsü - Ayarlar > Veri > İçerik depoları bölümü; resmî repo + bir kendi repo -->
 
 ---
 
@@ -16,8 +16,8 @@ Resmî repo
 [`astrapi69/adaptive-learner-content`](https://github.com/astrapi69/adaptive-learner-content)
 her zaman yüklüdür ve kaldırılamaz. Bakımı yapılan standart kataloğu
 (dil kursları, Python temelleri, psikoloji ve daha fazlası) sunar.
-Buradan gelen her set, İçerik Tarayıcısı'nda **Resmî** kaynak
-rozetini taşır.
+**İçeriğim** sekmesinin Izgara görünümünde buradan gelen setler
+**GitHub** kaynak rozetini taşır.
 
 Ayrıca bir dizi ders doğrudan uygulamaya **gömülüdür** (Bundled),
 böylece herkese açık GitHub Pages sayfası ağ bağlantısı olmadan da
@@ -29,18 +29,19 @@ tercih edilir.
 
 ## Kendi Repository'ni bağlama
 
-**Ayarlar > Veri > İçerik Repository'leri** altında bir GitHub
+**Ayarlar > Veri > İçerik depoları** altında bir GitHub
 repo URL'si eklersin. Uygulama repoyu otomatik denetler (aşağıdaki
 *Trust seviyeleri*'ne bakın), ders kataloğunu senkronize eder ve
 resmî içerikle aynı önbelleğe yerel olarak depolar (sunucu modunda
 dosya sistemi, yalnızca tarayıcı modunda IndexedDB).
 
 - **Manuel ve otomatik senkronizasyon.** İstediğin zaman "Şimdi
-  senkronize et" düğmesine basabilirsin; ayrıca her repo her 24
-  saatte bir otomatik olarak güncellenir.
-- **Kaynak rozeti.** Reponun setleri İçerik Tarayıcısı'nda kendi
-  kaynak rozetini taşır, böylece bir dersin nereden geldiğini her
-  zaman görürsün.
+  eşitle" düğmesine basabilirsin; ayrıca uygulamayı çevrimiçi açtığında
+  ve son eşitlemesi 24 saatten eskiyse her repo kendiliğinden
+  güncellenir.
+- **Güven rozeti.** **İçeriğim** sekmesinin Izgara görünümünde reponun
+  setleri, ona ne kadar güvenildiğini gösteren bir rozet taşır (aşağıdaki
+  *Trust seviyeleri*'ne bak).
 
 ---
 
@@ -51,8 +52,11 @@ listede onları şöyle yapabilirsin:
 
 - Repo URL'si üzerinden **ekleme**,
 - **Kaldırma** (resmî repo korumalı kalır),
-- **Yeniden sıralama** - sıra **önceliği** belirler. İki repo aynı
-  seti taşıyorsa, daha üstte olan kazanır.
+- **Yukarı taşı** ve **Aşağı taşı** ile **yeniden sıralama** - sıra
+  **önceliği** belirler. Kendi repolarından ikisi aynı seti taşıyorsa,
+  tarayıcı sürümünde daha altta olan kazanır ve kendi repon her zaman
+  resmî repodan önce gelir. Kendi arka ucu olan masaüstü uygulamasında
+  daha yüksek set sürümü kazanır ve sıra yalnızca eşitlikte önemlidir.
 
 Yalnızca bir bağlı repoya sahip eski kurulumlar, otomatik olarak yeni
 liste gösterimine aktarılır.
@@ -63,7 +67,7 @@ liste gösterimine aktarılır.
 
 Bir repoyu **derin bağlantı** ve **QR kod** ile paylaşabilirsin.
 `/add-repo?...` biçimindeki bir bağlantı, alıcıda doğrudan URL'si
-önceden doldurulmuş "Repository ekle" iletişim kutusunu açar; QR kod
+önceden doldurulmuş "Depo ekle" iletişim kutusunu açar; QR kod
 aynısını akıllı telefonda yapar. Böylece bir kursu, manuel yazma
 gerekmeden öğrenme grubunla paylaşırsın.
 
@@ -88,7 +92,7 @@ teknik doğrulamadan** geçer. Bundan bir Trust seviyesi doğar:
 |---|---|
 | **0** | Henüz doğrulanmadı ya da denetim başarısız oldu. |
 | **1** | Teknik olarak geçerli: en az bir ders, çalıştırılabilir içerik yok. |
-| **3** | **Resmî olarak önerilen** - küratörlü öneri listesinden. |
+| **3** | **Resmi olarak önerilen** - küratörlü öneri listesinden. |
 
 Doğrulama tamamen tekniktir (yapı + güvenlik). İçeriğe/topluluğa
 dayalı bir değerlendirme (Trust 2), ortak bir arka uç hizmeti
@@ -100,8 +104,8 @@ gerektirir ve şu anda ertelenmiştir.
 
 Resmî repo küratörlü bir liste (`recommended-repos.json`) tutar.
 **Ayarlar > Veri** altında buradan, önerilen Repository'leri **tek
-tıkla** eklediğin bir keşfetme bölümü bulunur. Bunlar **Resmî olarak
-önerilen** (Trust 3) rozetiyle görünür.
+tıkla** eklediğin bir keşfetme bölümü bulunur. Bunlar **Resmî**
+(Trust 3) rozetiyle görünür.
 
 ---
 

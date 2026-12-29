@@ -161,7 +161,7 @@ Dexie (``make test-dexie-smoke``) εντοπίζει οποιαδήποτε
 
 Η πλειάδα δεικτοδοτείται από ``_sort_key`` που επιστρέφει
 ``tuple[int, int, int]`` (η επείγουσα επιδιόρθωση v1.30.0 CI
-``9275841`` καρφίτσωσε την αρπαγή mypy μετά από αναδιαμόρφωση
+``9275841`` καρφίτσωσε τη σημείωση τύπου mypy μετά από αναδιαμόρφωση
 από datetime σε ακέραια microseconds).
 
 ### Endpoint
@@ -170,7 +170,7 @@ Dexie (``make test-dexie-smoke``) εντοπίζει οποιαδήποτε
 επιστρέφει την ταξινομημένη ουρά. Ισοδύναμο στη μεριά Dexie:
 ``computeReviewQueueDexie`` στο
 ``element-errors-dexie.ts``. Το widget
-``<ReviewQueueCard>`` του Dashboard καλεί το ένα ή το άλλο
+``<ReviewQueueCard>`` του Πίνακα καλεί το ένα ή το άλλο
 ανάλογα με τη ρυθμισμένη λειτουργία αποθήκευσης και αποδίδει
 τον αριθμό + το badge ληξιπρόθεσμων + μια CTA στη συνεδρία
 επανεξέτασης.
@@ -236,7 +236,7 @@ class LearningProject(Base):
 δημόσιες συναρτήσεις:
 
 - ``find_or_create_content_pseudo_project(db, user_id)`` -
-  ιδεμποτής αναζήτηση· δημιουργεί μόνο σε απόκρυψη.
+  ιδεμποτική αναζήτηση· δημιουργεί μόνο όταν δεν βρεθεί.
 - ``record_lesson_completion_session(db, *, user_id,
   lesson_progress_id, score_correct, score_total)`` -
   γράφει την εγγραφή ``LearningSession``, υποβάλλει και στη
@@ -258,7 +258,7 @@ plugin - μια κατάρρευση gamification δεν μπορεί να αν�
 ``isStandardProject`` + ``filterStandardProjects``. Τρεις
 καταναλωτές εφαρμόζουν το φίλτρο:
 
-- ``DashboardFilterBar.tsx`` (η επιλογή project του dashboard)
+- ``DashboardFilterBar.tsx`` (η επιλογή project στον Πίνακα)
 - ``ExportSection.tsx`` (επιλογέας export)
 - ``Anki.tsx`` (αναπτυσσόμενο project Anki)
 
@@ -275,7 +275,7 @@ plugin - μια κατάρρευση gamification δεν μπορεί να αν�
 
 - ``compute_stars(correct, total)`` - 0-3 από βαθμολογία, με
   ζώνες στο 50% / 75% / 90%. Αντικατοπτρίζει το ``computeStars``
-  του frontend στο ``lib/lesson-summary.ts`` ώστε και οι δύο
+  του frontend στο ``lib/lesson/lesson-summary.ts`` ώστε και οι δύο
   πλευρές να προβάλλουν την ίδια αξιολόγηση αστεριών.
 - ``calculate_lesson_session_xp(*, stars, first_attempt,
   streak_days)`` - αμιγής υπολογιστής. Βάση 30 + 10/αστέρι +
@@ -295,7 +295,7 @@ plugin - μια κατάρρευση gamification δεν μπορεί να αν�
 ενοποίησης φέρει τα ειδικά κλειδιά μαθήματος
 (``lesson_progress_id``, ``score_correct``,
 ``score_total``)· τα ωφέλιμα φορτία συνεδρίας chat δεν τα φέρουν,
-οπότε ο συντελεστής XP μαθήματος θα υποβαθμιζόταν ομαλά αν
+οπότε το περιτύλιγμα XP μαθήματος θα υποβαθμιζόταν ομαλά αν
 η αποστολή διέρρεε - αλλά η δοκιμή pin παλινδρόμησης στο
 ``backend/tests/test_lesson_session_unification.py``
 βεβαιώνει την ακριβή απονομή μαθήματος (100 XP για 4/4
@@ -329,8 +329,8 @@ consistency + 2 depth). Η υπάρχουσα δοκιμή συμμετρίας
 Η αλυσίδα παρακολούθησης στοιχείων + SRS λειτουργεί πανομοιότυπα
 και στις **δύο** λειτουργίες αποθήκευσης - το συμβόλαιο
 ``IElementErrorsNamespace`` είναι ανεξάρτητο λειτουργίας και
-η πύλη έκδοσης λειτουργίας Dexie (18 προδιαγραφές συμπεριλαμβανομένης
-της διαδρομής ``/review``) αποκλείει οποιαδήποτε παλινδρόμηση.
+η πύλη έκδοσης λειτουργίας Dexie (καλύπτει τις διαδρομές της
+πλοήγησης, μαζί με το ``/review``) αποκλείει οποιαδήποτε παλινδρόμηση.
 
 Η ενοποίηση lesson-session + οι παρενέργειες gamification
 είναι **μόνο για λειτουργία API**. Σε λειτουργία Dexie η
@@ -354,7 +354,7 @@ Dexie να απονέμει επίσης XP τοπικά) είναι σκόπι�
 
 ---
 
-## Πού να κοιτάξετε στη συνέχεια
+## Πού να κοιτάξεις στη συνέχεια
 
 - ``backend/app/services/element_errors.py`` - ο πίνακας
   μεταβάσεων upsert.
@@ -418,7 +418,7 @@ sourceExercise, sourceCard)` συνθέτει ένα βήμα cloze από
 4. Διαφορετικά επιστρέφει null - ο καλών υποβαθμίζεται σε
    αναπαραγωγή.
 
-Ντετερμινιστική: ίδιες εισόδους → byte-ταυτόσημη έξοδος. Χωρίς
+Ντετερμινιστική: ίδιες είσοδοι → byte-ταυτόσημη έξοδος. Χωρίς
 ΤΝ, χωρίς τυχαιότητα, χωρίς async. Τα distractors φέρουν
 πρώτα το `error.user_answer` (όταν διαφέρει από το σωστό), μετά
 το `sourceExercise.distractors` φιλτραρισμένο + αφαιρούμενο
@@ -452,9 +452,9 @@ ElementAttempt έναντι του ίδιου element_key κατά του οπο
 με `review-cloze-` για ανιχνευσιμότητα.
 
 **Token-roles σε κάρτες (Phase 52I)** - προαιρετική
-αρπαγή `token_roles: list[{token, role}]` σε Card με κλειστό
+σημείωση `token_roles: list[{token, role}]` σε Card με κλειστό
 enum γραμματικών ρόλων (article / verb / noun / adjective /
 preposition / gender_marker / tense_marker). Η γεννήτρια τα
 χρησιμοποιεί για να επιλέξει ένα σημαντικό κενό αντί να
 βασιστεί σε αντιστοίχιση υποσυμβολοσειράς. Η προσθήκη ρόλου
-είναι αύξηση ελάσσονος schema_version - κρατήστε το enum κλειστό.
+είναι αύξηση ελάσσονος schema_version - κράτα το enum κλειστό.

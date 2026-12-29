@@ -160,8 +160,8 @@ O limite máximo `max_cycles=5` por sessão impede loops
 descontrolados. Um fallback determinístico mantém o comportamento
 de limite em 7 em caso de falha da IA ou de análise.
 
-O chat renderiza as transições de ciclo como cartões com borda
-tracejada "Ciclo N" no historial da sessão. O diálogo de
+Num novo ciclo, o chat mostra o resumo e o tópico seguinte como
+mensagem do assistente. O diálogo de
 avaliação resume a jornada de múltiplos ciclos quando
 `cycle_count > 1`.
 

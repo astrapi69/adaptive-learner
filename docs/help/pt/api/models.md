@@ -243,7 +243,7 @@ class ImportedConversationSource(str, Enum):
 A forma de transferência é o valor de string em minúsculas
 (por exemplo, `"deductive"`, não `"DEDUCTIVE"`).
 
-## Modelos adicionados desde a linha de base v0.7.0 (11)
+## Modelos adicionados desde a linha de base v0.7.0
 
 | Modelo | Tabela | Desde | Finalidade |
 |---|---|---|---|

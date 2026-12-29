@@ -49,7 +49,7 @@ klassischen sechs (`light`, `dark`, `ocean`, `forest`,
   Theme **vor dem ersten Paint** anwendet (kein Flackern). Es spiegelt
   die Auflösung des Hooks; halte beide synchron.
 - Diagramme (Recharts) können CSS-Variablen nicht in SVG-Attributen
-  lesen, daher lesen `lib/chartTheme.ts` + `useChartTheme` die
+  lesen, daher lesen `lib/theme/chartTheme.ts` + `useChartTheme` die
   berechneten Token-Werte und lesen bei `data-theme`-Wechsel neu.
 
 ## Token-Set (von jedem Theme definiert)
@@ -76,7 +76,7 @@ Die vollständige Token-Referenz steht in
    `cp theme-dark.css theme-midnight.css`, und ändere den Selektor auf
    `[data-theme="midnight"]`. Behalte **jedes** Token - ändere nur die
    Werte. Keine Komponenten-Styles hier.
-2. **Registriere** es in `lib/themes.ts`: füge `THEMES` einen
+2. **Registriere** es in `lib/theme/themes.ts`: füge `THEMES` einen
    `ThemeMeta`-Eintrag hinzu (id, englisches `label`, `family`
    light|dark und ein `swatch` für die Settings-Vorschau) und ergänze
    die id in der `ThemeId`-Union.

@@ -194,13 +194,13 @@ Cómo se comportan los ejercicios mientras respondes.
 - **Modo de lección** - el **Modo predeterminado** (Práctica / Examen /
   Con tiempo), el **Umbral para aprobar** el examen (los conjuntos con
   su propio umbral de aprobado usan ese umbral en el examen) y la
-  **Dificultad del
-  modo con tiempo** (Rápido, Normal, Relajado); ver
+  **Dificultad
+  del modo con tiempo** (Rápido, Normal, Relajado); ver
   [Lecciones y repasos](lessons.md).
 - **Pistas** - si aparece un botón de pista por etapas en cada ejercicio,
   y el **Coste de XP por pista** (0 para pistas gratuitas).
 - **Interacción** - los **Gestos de deslizamiento** (deslizar para navegar
-  en la Evaluación, la Sesión y el Plan de estudios; predeterminado
+  en la Evaluación, la Sesión y el Currículo; predeterminado
   ACTIVADO en dispositivos táctiles), los **Atajos de teclado en las
   lecciones** (Intro comprueba la respuesta, Intro de nuevo pasa a la
   siguiente), **Avanzar automáticamente al acertar** y si se muestra el
@@ -209,8 +209,9 @@ Cómo se comportan los ejercicios mientras respondes.
   ejercicios direccionales.
 - **Ejercicio de emparejamiento** - **Corrección como vista aparte**
   (predeterminado ACTIVADO): tras comprobar, «Mis respuestas» muestra
-  solo tus propias parejas con tus errores, las respuestas correctas
-  están en «Correcciones» y la solución en «Resolver». Desactivado: la
+  solo las parejas que has formado, sin marcarlas; tus errores y las
+  respuestas correctas están en «Corrección» y la solución en
+  «Resolver». Desactivado: la
   respuesta correcta aparece directamente bajo cada error en «Mis
   respuestas». Además, la **Animación al resolver**, el efecto que
   reproduce un ejercicio de emparejamiento resuelto.
@@ -230,8 +231,10 @@ contiene la tarjeta **Voz**:
   instantes tras la carga de una página, porque en ese momento tu
   dispositivo aún no ha puesto a disposición sus propias voces. Una voz
   en línea envía el texto que se lee a su proveedor (las voces de Google
-  en Chrome, a Google). Una voz que elijas aquí se usa siempre mientras
-  tu navegador la ofrezca, incluso si es una voz en línea.
+  en Chrome, a Google). Una voz que elijas aquí, también una voz en línea,
+  lee los textos en su propio idioma mientras tu navegador la ofrezca.
+  Para un texto en otro idioma, la app elige en su lugar una voz que
+  encaje.
 - **Velocidad** y **Tono** - deslizadores de 0,5 a 2.
 - **Mostrar botón de micrófono** - añade un botón de micrófono a la
   entrada de la Sesión que captura el habla y rellena el área de texto
@@ -271,19 +274,19 @@ Sesiones de repaso, el resumen de la lección y la repetición de errores.
   cabe en una pantalla de móvil; todo lo demás lo muestra el botón
   *Evaluación detallada* al final de una lección, o lo marcas aquí de
   forma permanente. *Por qué fallaste estas* es una de estas secciones;
-  su interruptor principal sigue siendo *Mostrar explicaciones* en
+  su interruptor principal es *Mostrar explicaciones* en
   *Repaso*.
 - **Repetir errores** - qué errores recoge la ronda de repetición.
 
 ### Motivación y rutina
 
-Modo de juego, comentarios, misiones diarias y recordatorios.
+Modo juego, comentarios, misiones diarias y recordatorios.
 
 - **Modo juego** - lecciones lúdicas, incluida la **Variante de la
   mascota**, los esquemas de color de Lernfunke que se desbloquean con
   niveles e insignias o a cambio de XP (las variantes bloqueadas muestran
   su condición, las compras piden una confirmación en dos pasos). Lo que
-  cambia el modo de juego en detalle se explica en
+  cambia el modo juego en detalle se explica en
   [Elogios y celebraciones](celebrations.md).
 - **Comentarios** - intensidad de los comentarios y sonidos (volumen,
   botón de prueba).
@@ -291,13 +294,13 @@ Modo de juego, comentarios, misiones diarias y recordatorios.
   la mezcla de dificultad y un reordenamiento de las misiones de hoy.
 - **Recordatorios** - la hora del recordatorio y los días en que se
   aplica.
-- **Gamificación** - avisos de XP / insignias, modo fin de semana, la
+- **Gamificación** - modo fin de semana, la
   meta de aprendizaje diaria, el plan diario y *Reiniciar progreso*; la última tarjeta, ver
   más abajo.
 
-La tarjeta del modo de juego muestra el interruptor principal, los sonidos
-del modo de juego y una línea de estado que cuenta cuántos extras están
-activados. **Detalles del modo de juego** (corazones, cuenta atrás,
+La tarjeta del modo juego muestra el interruptor principal, los sonidos
+del modo juego y una línea de estado que cuenta cuántos extras están
+activados. **Detalles del modo juego** (corazones, cuenta atrás,
 arcade, rondas especiales, tickets, lecciones extra, XP de racha y
 mascota) está plegado y recuerda tu elección; mientras **Lecciones
 lúdicas** está desactivado, las opciones de dentro aparecen atenuadas.
@@ -306,7 +309,7 @@ La pestaña termina con **Gamificación** (bajo una línea separadora,
 porque esa tarjeta contiene *Reiniciar progreso*). Los dos ajustes de
 limpieza, *Lecciones pausadas en el Panel* y el *Tamaño máximo de
 lección*, son ajustes del ciclo de vida de los datos y viven en la
-pestaña **Datos** (ver *Contenido sin conexión* y [Limpieza](#limpieza)).
+pestaña **Datos** (ver [Contenido sin conexión](#contenido-sin-conexion) y [Limpieza](#limpieza)).
 
 La **Vista de contenidos** (lista / cuadrícula) y el **Orden de las
 pestañas de Contenido** están en la pestaña **General** bajo
@@ -314,9 +317,7 @@ pestañas de Contenido** están en la pestaña **General** bajo
 
 ### Gamificación
 
-Alternadores para notificaciones de XP / insignias / subida de
-nivel (desactivar silencia los toasts pero el sistema sigue
-registrando el estado), **Modo fin de semana** (omitir los huecos
+**Modo fin de semana** (omitir los huecos
 de sáb./dom. en el mapa de calor de racha), la **meta de aprendizaje
 diaria** en minutos (de 5 a 600, 30 por defecto; un anillo muestra el
 progreso de hoy), el **plan diario** en el panel (desactivado por
@@ -335,10 +336,10 @@ nuevo proveedor (modo Local).
 El **selector de modelo** es un desplegable con búsqueda agrupado en
 Recomendado / Todo, poblado desde el endpoint `/v1/models` en vivo de
 cada proveedor (caché de 1h). Cada fila muestra el nombre legible + id
-bruto + distintivo de ventana de contexto. Cuando la lista descubierta
-no está disponible (sin clave API, sin red), el selector vuelve a los
-predeterminados estáticos y muestra un aviso de «usando predeterminado
-sin conexión». El encabezado de Sesión muestra
+bruto + distintivo de ventana de contexto. Sin una clave, el
+selector te pide primero que guardes una. Si la lista no se puede
+cargar, el selector lo dice y ofrece una lista corta, «Sugeridos (sin
+conexión)». El encabezado de Sesión muestra
 `<Proveedor>: <Nombre del modelo>`; el id completo + la ventana de
 contexto están en el tooltip.
 
@@ -378,15 +379,16 @@ Las claves API se **excluyen** deliberadamente de la copia de seguridad
 normal (`.alb`). Para llevar tus claves a otro dispositivo o navegador,
 usa la **exportación cifrada de claves (`.alk`)** dedicada: aquí, en la
 pestaña IA, hay un **botón de referencia** que te lleva directamente a
-ella en la **pestaña Datos** (ver *Claves de IA - exportación cifrada*
-más abajo).
+ella en la **pestaña Datos** (ver [Exportación cifrada de
+claves](#exportacion-cifrada-de-claves-alk)).
 
 ## Proveedores configurados
 
-La vista general **Proveedores de IA configurados** enumera los
-proveedores de IA que has configurado, cada uno con una **vista previa
-enmascarada de la clave** para que veas de un vistazo qué proveedores
-están listos. Cada fila tiene un botón **Probar** que llama al endpoint
+La vista general **Proveedores de IA configurados** enumera todos los
+proveedores de IA. Un proveedor con clave muestra una **vista previa
+enmascarada de la clave**; uno sin clave indica **Vacío** y tiene un
+botón **Añadir clave**, para que veas de un vistazo qué proveedores
+están listos. Un proveedor con clave tiene un botón **Probar** que llama al endpoint
 de lista de modelos del proveedor e informa de ok / clave no válida /
 límite de peticiones / error de red: una comprobación segura que no
 gasta tokens de generación.
@@ -439,9 +441,8 @@ no puedes emparejar un dispositivo, y sin emparejamiento la
 sincronización no intercambia datos. Lo que muestra el área depende del
 modo de almacenamiento:
 
-- En el modo de almacenamiento **Local (Navegador)** el área sigue
-  visible, pero no muestra controles, sino el aviso
-  «Solo disponible con la aplicación de escritorio.» La versión web
+- Con **Local (Navegador)** el área no muestra controles, solo el aviso
+  «La sincronización aún no está disponible». La versión web
   pública usa siempre este modo de almacenamiento, también como
   aplicación web instalada; en la aplicación de escritorio aparece el
   mismo aviso mientras esté configurada en **Local (Navegador)**. Sin
@@ -449,11 +450,9 @@ modo de almacenamiento:
   (ver el punto siguiente).
 - En el modo de almacenamiento **Servidor** de la aplicación de
   escritorio, el área muestra campos para el host y el puerto y el
-  botón «Generar código de emparejamiento». Un clic en él muestra un
-  enlace de emparejamiento, un código QR y un botón para copiar el
-  enlace. Pero ningún dispositivo puede canjear todavía este enlace,
-  tampoco a través del código QR; por tanto, por ahora no se puede
-  emparejar un segundo dispositivo con él.
+  botón «Generar código de emparejamiento». Todos ellos están desactivados,
+  con el aviso «El emparejamiento está en preparación: ningún
+  dispositivo puede usar todavía un código de emparejamiento».
 
 Mientras la sincronización no esté disponible, llevas tus datos a otro
 dispositivo con una copia de seguridad, aunque no todos. Entre otras
@@ -481,10 +480,12 @@ seguridad** (descarga un archivo de copia de seguridad `.alb`),
 **Comparar** (diferencia lado a lado con el estado actual). Las claves
 API se eliminan de cada exportación.
 
-La restauración es una FUSIÓN, no una sobrescritura: las filas
-nuevas se insertan, las filas mutables se actualizan con el
+Al restaurar eliges qué ocurre con tu estado actual. **Combinar**
+(preseleccionado) no elimina nada: las filas nuevas se insertan, las filas mutables se actualizan con el
 `updated_at` más reciente, las filas de historial (sesiones /
-commits / calificaciones) se deduplican por UUID. La vista previa
+commits / calificaciones) se deduplican por UUID. **Restablecer a la
+copia** convierte tu estado en el de la copia; consulta
+[Copia de seguridad y restauración](../features/backup.md). La vista previa
 de comparación muestra las filas añadidas / eliminadas / cambiadas
 por tabla antes de hacer clic en Restaurar; la etiqueta del botón
 Restaurar muestra «Restaurar (N añadidos, M actualizados)» una vez
@@ -548,7 +549,8 @@ que te trae aquí. En el **modo Local (navegador)** las claves viven en
 IndexedDB, así que la exportación está plenamente disponible (y es el
 caso de uso principal). En el **modo Servidor** las claves se guardan en
 el servidor y el cliente nunca ve el texto claro, así que la entrada
-está **desactivada con una indicación**. La exportación también está
+está **desactivada con una indicación**. Importar un archivo de claves
+también funciona allí. La exportación también está
 desactivada cuando todavía no hay ninguna clave exportable configurada.
 
 ### Limpieza
@@ -592,7 +594,7 @@ El token se usa en tres lugares:
 
 - **Compartir con la comunidad** en Mis lecciones abre directamente el
   pull request de una sola lección, sin pasar por el editor de GitHub
-  (consulta [Mis lecciones](my-lessons.md)).
+  (consulta [Mis lecciones](my-lessons.md#exportar-y-compartir)).
 - **Compartir como repositorio** sube un conjunto entero a un
   repositorio tuyo; el botón sigue desactivado hasta que guardes un
   token.
@@ -626,7 +628,7 @@ a ver qué ocurrió en tu dispositivo:
 - **Modo Desarrollador** - muestra el detalle técnico completo (código
   de estado, endpoint, traza de pila) en los toasts de error y en los
   mensajes de error que aparecen en la propia página (por ejemplo cuando
-  el plan de estudios, el progreso, los ajustes o una sesión no cargan),
+  el currículo, el progreso, los ajustes o una sesión no cargan),
   y una insignia «DEV» en la barra de navegación mientras está activado.
   Si está desactivado, esos lugares muestran un mensaje comprensible en
   vez de la respuesta técnica del servidor. Su
@@ -648,14 +650,15 @@ a ver qué ocurrió en tu dispositivo:
 
 ## Acerca de
 
-Cinco bloques de solo lectura: **Versión** (versión canónica de
+Bloques de solo lectura, entre ellos: **Versión** (versión canónica de
 `pyproject.toml`, hash de compilación, fecha de compilación),
-**Sistema** (modo de almacenamiento, directorio de datos, ruta de
-BD en modo Servidor, información de Python + plataforma),
+**Sistema** (modo de almacenamiento, directorio de datos, ruta de BD con
+un backend en ejecución, información de Python + plataforma),
 **Créditos** (autor, reconocimientos de dependencias), **Apoya el
 desarrollo** (enlaces a Liberapay / GitHub Sponsors / Ko-fi),
 **Licencia y recursos** (enlace MIT, repositorio, documentación,
-rastreador de problemas).
+rastreador de problemas). **Contribuir con contenido** y **Compartir la
+app** también están aquí.
 
 En el modo Local el panel oculta las filas que solo tienen sentido
 para un backend en ejecución (versión de Python, versiones de
@@ -683,16 +686,14 @@ muestra como «desconocida» en lugar de adivinarse.
 
 ### Compartir la app
 
-La pestaña Acerca de tiene una entrada **Compartir la app** que muestra
-un **código QR** escaneable de la URL pública de la app, con acciones
-para copiar / descargar como PNG / compartir de forma nativa: práctico
-para llevar la app a un móvil.
+La pestaña Acerca de tiene una entrada **Compartir la app** con dos
+bloques: **Versión principal (estable)** y **Versión Latest (prueba)**.
+Cada uno tiene los botones **Mostrar código QR** y **Abrir enlace**. El
+código QR es práctico para llevar la app a un móvil; junto a él puedes
+copiar la URL, descargar el código como imagen o compartirlo.
 
-Cuando estás en la rama **Latest**, compartir ofrece la URL de la vista
-previa **solo como enlace, sin código QR**, junto con una advertencia de
-inestabilidad, para que un código escaneado nunca envíe a nadie sin
-saberlo a la versión de prueba inestable. En **Main**, compartir
-funciona como siempre con el código QR de la URL de producción.
+La versión de prueba no es estable y puede contener errores. Su bloque lo
+dice: compártela solo con probadores.
 
 ### Buscar actualizaciones
 

@@ -44,8 +44,8 @@ Das Lektions-/Übungsformat hat **eine kanonische Definition**: das
 Lektions-JSON-Schema, das das npm-Paket
 [learn-content-engine](https://github.com/astrapi69/learn-content-engine)
 ausliefert (unveränderlich pro veröffentlichtem Release). Innerhalb
-dieser App wird die **strukturelle** Pydantic-Schicht im Content-Loader-
-Plugin (`adaptive_learner_content_loader.schema`) aus diesem Spiegel
+dieser App wird die **strukturelle** Pydantic-Schicht im
+Content-Loader-Plugin (`adaptive_learner_content_loader.schema`) aus diesem Spiegel
 **regeneriert** (`scripts/generate_pydantic_models.py`); die semantischen
 feldübergreifenden Regeln werden in der App nicht nachgebaut, sie gehören
 der Engine (`learn-content-engine/rules`) und laufen beim Autorieren und im
@@ -58,8 +58,8 @@ auseinanderdrifteten, können das nicht mehr:
 - `schema/lesson.schema.json` (+ Geschwisterdateien) - das
   maschinenlesbare JSON-Schema (Draft 2020-12). Referenziere es aus
   einer Lektions-`.json` über einen `"$schema"`-Schlüssel auf
-  oberster Ebene, um IDE-Autovervollständigung und Inline-
-  Validierung zu bekommen.
+  oberster Ebene, um IDE-Autovervollständigung und
+  Inline-Validierung zu bekommen.
   Öffentliche Adresse (für eine KI, die dieses Repository nicht lesen kann): <https://raw.githubusercontent.com/astrapi69/adaptive-learner-content-template/main/schema/lesson.schema.json>
 - `schema/quality-rules.json` - die geteilten Qualitäts-Minima
   (z. B. Übungsanzahl, Anzahl akzeptierter Freitext-Antworten) als
@@ -77,9 +77,9 @@ Ein Drift-Gate (`make sync-schema-check`, Teil von `release-test`,
 plus `backend/tests/test_lesson_schema_drift.py` in `make test`; die
 Pydantic-Schicht prüft die Backend-CI zusätzlich bei jedem PR, der
 Backend oder Plugins ändert, mit `generate_pydantic_models.py --check`)
-schlägt fehl, wenn ein generiertes Artefakt vom gepinnten Engine-
-Spiegel abweicht. Den Kettenschluss bildet das App-vs-Engine-Byte-Paritäts-
-Gate: `make engine-parity-check`
+schlägt fehl, wenn ein generiertes Artefakt vom gepinnten
+Engine-Spiegel abweicht. Den Kettenschluss bildet das
+App-vs-Engine-Byte-Paritäts-Gate: `make engine-parity-check`
 (`scripts/check_engine_schema_parity.py`), der Offline-Pin
 `engine-schema-parity.test.ts` und der Pin-Kohärenz-Test
 `engine-pin.test.ts` (`frontend/package.json`-Dependency ==
@@ -327,8 +327,8 @@ kommen bei konkretem Content-Bedarf über das Rezept
 
 Seit Schema v1.6 gibt es einen nativen `multiple_choice`-Typ. Er **koexistiert**
 mit dem `cloze`-`select`/`multiselect`-Mittel (EXP-036 §4.3, #890) - bestehender
-cloze-basierter MC bleibt gültig, nichts ist deprecated. Für neuen Text-MC-
-Content ist `multiple_choice` zu bevorzugen: Korrektheit ist ein Flag pro
+cloze-basierter MC bleibt gültig, nichts ist deprecated. Für neuen
+Text-MC-Content ist `multiple_choice` zu bevorzugen: Korrektheit ist ein Flag pro
 Option, die accept/distractor-Disjunktheits-Falle kann nicht passieren. Siehe
 [Multiple Choice erstellen](#multiple-choice-erstellen).
 
@@ -340,7 +340,7 @@ Lektion, die sie nutzt, deklariert sie in `requires_extensions`, und die
 Payload validiert die registrierte Extension, nie das Core-Schema. Der
 Mechanismus ist in der Engine-Referenz
 [learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md) <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
-beschrieben. Die App hat neun Extension-Typen adoptiert
+beschrieben. Die App hat zwölf Extension-Typen adoptiert
 (`SUPPORTED_EXT_EXERCISE_TYPES` im `ExerciseDispatcher`; ein
 Paritäts-Gate hält Dispatcher und Load-Guard synchron, sodass alles
 Ladbare renderbar ist):
@@ -356,21 +356,22 @@ Ladbare renderbar ist):
 | `ext:al-speak-and-record` | Nachsprechen (Satz hören/anzeigen, eigene Aufnahme) | `sentence` + optionale `audio` (Referenz-Clip; ohne Clip Sprachsynthese) | engine#68 Idee 3 (siebte Adoption; bewusst UNGEWERTET - kein richtig/falsch, keine SRS-Zeile) |
 | `ext:al-audio-choice` | Lückensatz mit Audio-Optionen (hören, welches Wort passt) | `sentence` (mit `___`-Lücke) + `options[]` (je `audio` + optional `is_correct: "true"`, genau eine korrekte Option) | engine#68 Idee 1 (achte Adoption; kein `label` auf den Optionen - ein sichtbares Wort würde die Hörübung verraten) |
 | `ext:al-audio-tiles` | Übersetzung aus Wort-Kacheln bauen, nach Gehör | `audio` (Ausgangssprache) + `tiles[]` (Zielsprache) + optionale `accept_orderings[][]` | engine#68 Idee 2 (neunte Adoption; nutzt dieselbe Kachel-Mechanik wie `word_tiles`, nur mit Audio statt sichtbarem Ausgangssatz) |
+| `ext:al-ordering` | Schritte in die richtige Reihenfolge bringen | `items[]` in der richtigen Reihenfolge (mindestens 2, keine Doppelten) | #3110 |
+| `ext:al-parsons` | Codezeilen in die richtige Reihenfolge und Einrückung bringen | `lines[]` (je `code` + `indent`, ab 0) in der richtigen Reihenfolge + optionale `language` für die Hervorhebung | #3110; gleiche Zeilen sind erlaubt |
+| `ext:al-hotspot` | Die richtige Stelle in einem Bild antippen | `src` (ein `assets/`-Pfad) + `zones[]` (`rect` oder `circle`, Koordinaten in Prozent des Bildes; mindestens 2, genau eine mit `is_correct: "true"`) | #3110 |
 
 **Zwei Autorenwege.** Extension-Aufgaben lassen sich (a) direkt als
 Content-Repo-JSON schreiben (der kanonische Weg, in der Engine-Referenz
 beschrieben) oder (b) in der App. Der Lektions-Creator hat einen
 **Extension-Autoren-Wizard** bekommen (#1852), erreichbar über die Vorlage
-*Erweiterte Aufgabentypen* in Schritt 1, der sechs der neun Typen abdeckt
+*Erweiterte Aufgabentypen* in Schritt 1, der zehn der zwölf Typen abdeckt
 (#1859 Kategorisierung + Fehlerkorrektur, #1865 Leseverständnis +
-Graded-Quiz, #1887 Diktat, #2095 Bildbeschreibung). Diktat ist außerdem über
+Graded-Quiz, #1887 Diktat, #2095 Bildbeschreibung, #2817 Nachsprechen, #3110
+Sortieren, Parsons und Hotspot). Diktat ist außerdem über
 den Core-Aufgabentyp-Picker in Schritt 3 erreichbar, hinter einem
-verallgemeinerten `requires_extensions`-Gate (#1895). **`ext:al-speak-and-record`,
-`ext:al-audio-choice` und `ext:al-audio-tiles` sind noch NICHT im Wizard** -
-nur Content-Repo-JSON (Weg a) kann sie heute anlegen; die Wizard-Anbindung
-ist ein eigener, benannter Vorgang (adaptive-learner#2817 - inzwischen alle
-drei audio-basierten Typen, nicht mehr nur Nachsprechen), keine
-stillschweigende Lücke. Beide Wege erzeugen dasselbe Lektions-JSON und
+verallgemeinerten `requires_extensions`-Gate (#1895). **`ext:al-audio-choice`
+und `ext:al-audio-tiles` sind nicht im Wizard**: Nur Content-Repo-JSON
+(Weg a) kann sie anlegen. Beide Wege erzeugen dasselbe Lektions-JSON und
 setzen `requires_extensions` (versioniert, z. B. `ext:al-dictation@1`).
 
 #### Beispiel je Extension-Typ
@@ -517,6 +518,44 @@ Verräter-Wirkung wie ein Alt-Text bei `ext:al-image-description`. Ihre
 `assets/`-Pfade lösen über dieselbe `useAsset`-Kette wie jeder andere
 Audio-Clip auf; ein eingebetteter `data:audio/…`-URI funktioniert genauso.
 
+```json
+{
+  "type": "ext:al-ordering",
+  "prompt": "Bringe die Schritte beim Teekochen in die richtige Reihenfolge.",
+  "ext_payload": {
+    "items": ["Wasser kochen", "Tee aufgießen", "Ziehen lassen", "Tee herausnehmen"]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-parsons",
+  "prompt": "Ordne den Code so, dass er 0, 1 und 2 ausgibt.",
+  "ext_payload": {
+    "language": "python",
+    "lines": [
+      {"code": "for n in range(3):", "indent": 0},
+      {"code": "print(n)", "indent": 1}
+    ]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-hotspot",
+  "prompt": "Tippe auf Paris.",
+  "ext_payload": {
+    "src": "assets/images/europe.png",
+    "zones": [
+      {"shape": "circle", "coords": {"cx": 40, "cy": 55, "radius": 5}, "is_correct": "true"},
+      {"shape": "rect", "coords": {"x": 60, "y": 20, "width": 15, "height": 10}}
+    ]
+  }
+}
+```
+
 ### Verfügbarkeit im Lektions-Wizard
 
 Spielbar (ein Renderer existiert), generierbar (der KI-Mix kann den Typ
@@ -541,18 +580,19 @@ hinzufügen**-Button (#1849, #1853).
 | `ext:al-reading-comprehension` | ja | nein | über den Extension-Wizard (#1865) |
 | `ext:al-graded-quiz` | ja | nein | über den Extension-Wizard (#1865) |
 | `ext:al-image-description` | ja | nein | über den Extension-Wizard (#2095) |
-| `ext:al-speak-and-record` | ja | nein | nein - noch nicht im Wizard (adaptive-learner#2817); nur Content-Repo-JSON |
+| `ext:al-speak-and-record` | ja | nein | über den Extension-Wizard (#2817) |
 | `ext:al-audio-choice` | ja | nein | nein - noch nicht im Wizard (adaptive-learner#2817); nur Content-Repo-JSON |
 | `ext:al-audio-tiles` | ja | nein | nein - noch nicht im Wizard (adaptive-learner#2817); nur Content-Repo-JSON |
+| `ext:al-ordering` | ja | nein | über den Extension-Wizard (#3110) |
+| `ext:al-parsons` | ja | nein | über den Extension-Wizard (#3110) |
+| `ext:al-hotspot` | ja | nein | über den Extension-Wizard (#3110) |
 
-Die sechs Nicht-Diktat-Extension-Typen werden im Extension-Wizard (oder als
-Content-Repo-JSON) angelegt, nie in die Core-KI-Generierung gemischt - bis
-auf die drei audio-basierten Typen (`ext:al-speak-and-record`,
-`ext:al-audio-choice`, `ext:al-audio-tiles`), die (Stand heute) NUR als
-Content-Repo-JSON anlegbar sind.
+Extension-Typen werden im Extension-Wizard oder als Content-Repo-JSON
+angelegt, nie in die Core-KI-Generierung gemischt. `ext:al-audio-choice`
+und `ext:al-audio-tiles` sind nur als Content-Repo-JSON anlegbar.
 
-**Listen-First ist ein Modus, kein Typ.** Seit #1687 (Entscheidung
-#1600, Option A) können `free_text`- und `matching`-Aufgaben ein
+**Listen-First ist ein Modus, kein Typ.** Seit #1687 (Entscheidung #1600,
+Option A) können `free_text`- und `matching`-Aufgaben ein
 Audio-Vorschalt-Element erhalten (erst hören, dann antworten). Der
 Aufgabentyp der Übung ändert sich dabei nicht. Option B derselben
 Entscheidung, ein Diktattyp, ist als Extension `ext:al-dictation`
@@ -771,8 +811,8 @@ Satz wird der Reihe nach auf den nächsten Eintrag in `blanks`
 abgebildet. Jede Lücke kann eigenen Hint + Placeholder +
 Accept-Liste haben. Das Element-SRS fächert pro Lücke einen
 ElementAttempt auf - wer Lücke A fließend füllt, aber Lücke B
-ständig verfehlt, bekommt eine lückengranulare Mastery-
-Verfolgung.
+ständig verfehlt, bekommt eine lückengranulare
+Mastery-Verfolgung.
 
 **Token-Rollen auf Cards (Phase 52I / v1.35.0)** - optionale
 Card-Metadaten, mit denen der Cloze-Generator zur Laufzeit
@@ -899,7 +939,7 @@ deutlich smarter:
      Variations-Logik - findet Kandidaten, deren Karte einen
      passenden `token_roles`-Eintrag hat)
 
-   Füge JEDEN Karten, die eine eigene grammatische Einheit
+   Füge JEDER Karte, die eine eigene grammatische Einheit
    lehrt (Artikel, konjugierte Verbformen, geschlechtsbezogene
    Substantive), einen `token_roles`-Eintrag hinzu. Kosten:
    ein zusätzlicher JSON-Eintrag pro Karte; Nutzen: deutlich
@@ -1031,8 +1071,8 @@ für Autoren intuitiven Form bleibt.
 
 Picture-Choice-Kacheln werden bis maximal 150x150 px auf dem
 Desktop und 100x100 px auf Mobile gerendert (`object-fit:
-contain`). Quellbilder mit 300x300 px liefern auf Retina-
-Bildschirmen das beste Ergebnis ohne unnötigen Datenbedarf.
+contain`). Quellbilder mit 300x300 px liefern auf
+Retina-Bildschirmen das beste Ergebnis ohne unnötigen Datenbedarf.
 PNGs über 150 KiB sehen selten besser aus als ein gut
 komprimiertes WebP halber Größe.
 
@@ -1184,8 +1224,8 @@ keine Apostrophe, keine Großbuchstaben, keine führenden/abschließenden
 Bindestriche.
 
 **`is_correct: "true"`**: Es ist ein String, kein JSON-Boolean.
-Das Schema verlangt explizit `"true"`, weil die picture_choice-
-Felder intern als dict[str, str] modelliert sind.
+Das Schema verlangt explizit `"true"`, weil die
+picture_choice-Felder intern als dict[str, str] modelliert sind.
 
 **Zusätzliche Felder**: Jedes Modell hat `extra="forbid"`. Ein
 nicht-dokumentiertes Feld führt zur Ablehnung der gesamten
@@ -1240,8 +1280,8 @@ zu erstellen und zu teilen**:
    Persönliches wie ein angegebener Autorenname (siehe
    [Meine Lektionen](../user-guide/my-lessons.md)).
 3. Klicke auf **Für die Community bereitstellen**, um einen
-   vorausgefüllten **Pull Request** im Inhalts-Repository zu öffnen
-   - die Lektions-JSON wird am richtigen Pfad im Baum committet,
+   vorausgefüllten **Pull Request** im Inhalts-Repository zu öffnen -
+   die Lektions-JSON wird am richtigen Pfad im Baum committet,
    kein `.zip`-Anhang nötig. Mit einem GitHub-Token unter
    Einstellungen > Integrationen öffnet die App den Pull Request für
    eine einzelne Lektion selbst; ohne Token führen dich der Editor
@@ -1282,8 +1322,8 @@ vierstufigen Assistenten, statt direkt zu GitHub zu springen:
      `variation_of: "{original_id}"` plus einer optionalen
      `variation_note` markiert ("Wie unterscheidet sich deine
      Version?").
-   - **Nur die neuen Übungen vorschlagen** (bei Beinahe-
-     Duplikaten) - der Assistent extrahiert genau die Übungen,
+   - **Nur die neuen Übungen vorschlagen** (bei
+     Beinahe-Duplikaten) - der Assistent extrahiert genau die Übungen,
      die dem Original fehlen, samt der zugehörigen Karten, als
      Ergänzungs-Variation.
 3. **Qualitäts-Zusammenfassung.** Die Befunde des regelbasierten

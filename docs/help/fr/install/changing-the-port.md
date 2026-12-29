@@ -62,7 +62,8 @@ Quel que soit le port choisi, l'application continue d'écouter
 uniquement sur `127.0.0.1` - accessible depuis cet ordinateur, pas
 depuis d'autres appareils. Elle n'a pas d'écran de connexion, donc y
 accéder depuis ton téléphone ou une autre machine est une étape
-séparée et délibérée (`ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0`), qui
-n'a de sens que dans un réseau de confiance - voir
+séparée et délibérée (`ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0`). Elle ne
+fonctionne qu'avec une installation depuis le code source, pas avec le
+lanceur téléchargé, et n'a de sens que dans un réseau de confiance - voir
 [Démarrer le lanceur de bureau](launcher.md) (« Qui peut accéder à
 l'application »).

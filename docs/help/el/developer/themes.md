@@ -25,8 +25,8 @@ themes). Τα κλασικά έξι (`light`, `dark`, `ocean`, `forest`,
 - Τα **κανονικά χρωματικά tokens** βρίσκονται στο
   `frontend/src/styles/themes/theme-<id>.css`, ένα μπλοκ ανά τιμή
   `data-theme` (`light`, `dark`, `ocean`, `forest`, `high-contrast`,
-  `sepia`). Κάθε αρχείο ορίζει το **πλήρες** σημασιολογικό σύνολο token
-  - δεν υπάρχει πέρασμα στο φωτεινό.
+  `sepia`). Κάθε αρχείο ορίζει το **πλήρες** σημασιολογικό σύνολο
+  token - δεν υπάρχει πέρασμα στο φωτεινό.
 - Τα **tokens ανεξάρτητα από theme** (αποστάσεις, ακτίνα, γραμματοσειρές,
   η παλέτα μεθόδων της μάρκας) και τα **Legacy-Aliase** (`--bg`,
   `--surface`, `--fg`, `--danger`, ...) βρίσκονται στο
@@ -44,7 +44,7 @@ themes). Τα κλασικά έξι (`light`, `dark`, `ocean`, `forest`,
   αποθηκευμένο theme **πριν το πρώτο paint** (χωρίς τρεμόπαιγμα).
   Αντικατοπτρίζει την επίλυση του hook· κράτα τα δύο συγχρονισμένα.
 - Τα διαγράμματα (Recharts) δεν μπορούν να διαβάσουν μεταβλητές CSS σε
-  attributes SVG, γι' αυτό τα `lib/chartTheme.ts` + `useChartTheme`
+  attributes SVG, γι' αυτό τα `lib/theme/chartTheme.ts` + `useChartTheme`
   διαβάζουν τις υπολογισμένες τιμές token και τις ξαναδιαβάζουν σε αλλαγή
   `data-theme`.
 
@@ -72,7 +72,7 @@ themes). Τα κλασικά έξι (`light`, `dark`, `ocean`, `forest`,
    `cp theme-dark.css theme-midnight.css`, και άλλαξε τον selector σε
    `[data-theme="midnight"]`. Κράτα **κάθε** token - άλλαξε μόνο τις
    τιμές. Κανένα στυλ component εδώ.
-2. **Καταχώρισέ** το στο `lib/themes.ts`: πρόσθεσε στο `THEMES` μια
+2. **Καταχώρισέ** το στο `lib/theme/themes.ts`: πρόσθεσε στο `THEMES` μια
    καταχώρηση `ThemeMeta` (id, αγγλικό `label`, `family` light|dark και
    ένα `swatch` για την προεπισκόπηση των Ρυθμίσεων) και πρόσθεσε το id
    στην ένωση `ThemeId`.
@@ -80,15 +80,15 @@ themes). Τα κλασικά έξι (`light`, `dark`, `ocean`, `forest`,
    μετρά μόνο σε σχέση με το φωτεινό).
 4. **Επίτρεψέ το στον Pre-Paint-Guard**: πρόσθεσε το id στον πίνακα
    `valid` στο inline `<script>` του `index.html`.
-5. **i18n**: πρόσθεσε το `ui.themes.midnight` σε όλους τους οκτώ
-   καταλόγους στο `backend/config/i18n/*.yaml` και εκτέλεσε
+5. **i18n**: πρόσθεσε το `ui.themes.midnight` σε κάθε
+   κατάλογο στο `backend/config/i18n/*.yaml` και εκτέλεσε
    `make sync-i18n`.
-6. **Έλεγξε**: `bunx vitest run src/styles/themes src/styles/contrast` -
-   τα pins πληρότητας και αντίθεσης πρέπει να παραμείνουν πράσινα
+6. **Έλεγξε**: `bunx vitest run src/styles/themes src/styles/contrast`.
+   Τα pins πληρότητας και αντίθεσης πρέπει να παραμείνουν πράσινα
    (προσάρμοσε τις τιμές, μέχρι η αντίθεση στο νέο theme να πληροί το
    AA).
 
-Αυτό ήταν - ο ThemePicker, το Pre-Paint-Skript, τα διαγράμματα και κάθε
+Αυτό ήταν - ο ThemePicker, το script pre-paint, τα διαγράμματα και κάθε
 component αναλαμβάνουν το νέο theme αυτόματα, επειδή όλα διαβάζουν τα
 κανονικά tokens.
 

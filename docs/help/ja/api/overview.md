@@ -16,13 +16,13 @@ AdaptiveLearnerのバックエンドはFastAPI REST APIを公開しています�
 
 ## 認証
 
-v1.20.0にはリクエストごとの認証はありません。システムはブラウザごとのシングルユーザーです。`user_id`は`localStorage`に格納され、URLパス（`/users/{user_id}/...`）で渡されます。
+APIにはリクエストごとの認証はありません。システムはブラウザごとのシングルユーザーです。`user_id`は`localStorage`に格納され、URLパス（`/users/{user_id}/...`）で渡されます。
 
 AIプロバイダーキーは3層のチェーンを通じて解決されます（`services.settings.resolve_api_key`）。
 
 1. `ADAPTIVE_LEARNER_<PROVIDER>_API_KEY`環境変数。
-2. `~/.config/adaptive_learner/secrets.yaml`内の`ai.<provider>.api_key`。
-3. Fernet暗号化された`UserSettings.api_key_<provider>`カラム（Settings UIで設定; 平文でフロントエンドに返されることはない）。
+2. `~/.config/adaptive_learner/secrets.yaml`: Settings UIが書き込む、Fernet暗号化された`ai.<provider>.api_key_encrypted`、または手で編集した平文の`ai.<provider>.api_key`。平文でフロントエンドに返されることはありません。
+3. 旧来のFernet暗号化された`UserSettings.api_key_<provider>`カラム: `secrets.yaml`への移行前に保存されたキーのための、読み取り専用のフォールバック。起動時にファイルへ移行され、もう書き込まれません。
 4. `None` - AIコールはUIにエラーを表示します。
 
 `UserSettingsOut.key_source_*`（列挙型`env | secrets_yaml | settings | none`）は、Settings UIのソースバッジのために、プロバイダーごとにアクティブキーを解決したレイヤーを報告します。
@@ -126,7 +126,7 @@ FastAPIはPydanticスキーマからOpenAPI 3.1スペックを自動生成しま
 
 ## ページネーション
 
-v1.20.0ではエンドポイントはページネーションを行いません。データセットはシングルユーザーで小さく、最大のリスト（プロジェクトごとのセッション）は数百件であり、数千件ではありません。データシェイプが成長した場合、将来のフェーズでカーソルベースのページネーションが追加されます。
+エンドポイントはページネーションを行いません。データセットはシングルユーザーで小さく、最大のリスト（プロジェクトごとのセッション）は数百件であり、数千件ではありません。データシェイプが成長した場合、将来のフェーズでカーソルベースのページネーションが追加されます。
 
 ## バージョニング
 

@@ -54,6 +54,7 @@ learning between devices.
 Whatever port you pick, the app keeps listening only on `127.0.0.1` -
 reachable from this computer, not from other devices. It has no login,
 so reaching it from your phone or another machine is a separate,
-deliberate step (`ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0`), and only
-sensible in a network you trust - see
-[Start the desktop launcher](launcher.md) ("Who can reach the app").
+deliberate step (`ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0`). It works only
+with an installation from source, not with the downloaded launcher, and
+is only sensible in a network you trust - see [Start the desktop
+launcher](launcher.md) ("Who can reach the app").

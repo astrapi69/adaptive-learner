@@ -1,11 +1,10 @@
 # KI-Übungsgenerierung
 
-Eine Lektion, die nur aus Theorie besteht (ohne Übungen), lässt
-sich in eine übbare Lektion verwandeln, indem die KI aus ihren
-Karten **Übungen generiert**. Das ist die EXP-036-Pipeline.
-Sie braucht einen konfigurierten KI-Schlüssel
-(Einstellungen → KI); ohne einen ist der Knopf sichtbar, aber
-deaktiviert, mit dem Grund im Tooltip.
+Eine Lektion, die nur aus Theorie besteht (ohne Übungen), lässt sich in
+eine übbare Lektion verwandeln, indem die KI aus ihrem Text **Übungen
+generiert**. Das ist die EXP-036-Pipeline. Sie braucht einen
+konfigurierten KI-Schlüssel (Einstellungen → KI); fehlt er, sagt dir das
+ein Klick auf den Knopf.
 
 <!-- TODO: Screenshot - der „Übungen generieren"-Knopf an einer reinen Theorie-Lektion -->
 
@@ -25,18 +24,21 @@ Die Generierung ist kein einzelner KI-Aufruf - sie ist eine
 3. **Balancieren.** Die erzeugten Übungen werden über die
    Übungstypen balanciert, damit eine Lektion nicht nur aus einer
    Form besteht.
-4. **Regenerieren mit Feedback.** Stimmt das Ergebnis nicht,
-   kannst du mit Feedback regenerieren und den nächsten Versuch
-   steuern.
+4. **Regenerieren mit Feedback.** Stimmt das Ergebnis nicht, kannst du
+   bis zu dreimal neu generieren. Unter **Warum neu generieren?** sagst
+   du, was der nächste Versuch besser machen soll.
 
 ---
 
 ## Pro Lektion und pro Set
 
-- **Einzelne Lektion:** ein **„Übungen generieren"**-Knopf
-  erscheint an reinen Theorie-Lektionen.
-- **Ganzes Set:** die Batch-Generierung füllt Übungen über jede
-  reine Theorie-Lektion eines Sets in einem Durchlauf nach.
+- **Einzelne Lektion:** der Knopf **Übungen generieren** erscheint auf
+  der Seite eines analysierten importierten Chats, solange die Lektion
+  Theorie, aber keine Übungen hat.
+- **Ganzes Set:** der Knopf **Übungen für alle Lektionen generieren**
+  unter **Meine Lektionen** füllt in einem Durchlauf jede reine
+  Theorie-Lektion eines eigenen Sets auf. Er zeigt vorher eine Schätzung
+  der Tokens und startet erst, wenn du bestätigst.
 
 ---
 

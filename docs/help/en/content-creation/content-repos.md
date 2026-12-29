@@ -74,14 +74,14 @@ non-empty card fields, and so on).
 
 ## How is it listed in the app?
 
-Once your repo validates, a learner connects it under
-**Settings > Data > Content repositories**: paste the URL, the app
-fetches the root manifest, validates technically, syncs and caches the
-sets. They then appear in the **Content Browser** with a source badge.
-Repos can also be shared via an `/add-repo` link plus a QR code.
+Once your repo validates, a learner connects it under **Settings > Data
+> Content repositories**: paste the URL, the app fetches the root
+manifest, validates technically, syncs and caches the sets. They then
+appear under **Content > My content**, in Grid view with a badge. Repos
+can also be shared via an `/add-repo` link plus a QR code.
 
 A repo reaches the in-app **Recommended repositories** section only
-through the project team's curated `recommended-repos.json` -- the
+through the project team's curated `recommended-repos.json` - the
 channel for official endorsement (Trust 3).
 
 ---
@@ -93,8 +93,8 @@ It is about provenance and review, not a quality verdict.
 
 | Level | Name | Meaning |
 |-------|------|---------|
-| **1** | Validated | Schema correct, quality minimums pass -- automatically on sync. Content not individually reviewed. |
-| **2** | Verified | Contributed by the community and reviewed by a maintainer for content correctness. |
+| **1** | Validated | Valid manifest, at least one lesson, first lesson loads and holds no executable code. Checked again on every sync. Content not individually reviewed. |
+| **2** | Verified | Planned: contributed by the community and reviewed by a maintainer for content correctness. No repository has this level yet. |
 | **3** | Official | Curated and quality-assured by the project team. |
 
 Trust 2+ expects more than the technical minimums: accurate

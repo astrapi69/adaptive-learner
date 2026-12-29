@@ -37,8 +37,7 @@ Every session that ends with a rating produces one
 | project_id | Which learning project |
 | session_id | Which session |
 
-That's it. Seven fields, no NULLs (rating values are
-required to end with). A handful of bytes per session.
+That's it. A handful of bytes per session.
 
 ## What you can do with this
 
@@ -67,8 +66,7 @@ a competition.
 ### Streak
 
 Consecutive calendar days with at least one session. Resets
-the moment a day passes with no session. This is the only
-"gamification" metric in AdaptiveLearner and it's deliberately
+the moment a day passes with no session. It is deliberately
 low-key. The other side of the chart is more important.
 
 ### Step-evaluation aggregates
@@ -87,20 +85,17 @@ AI round-trip. The tracking aggregator turns these into:
   exclude > 2h gaps). The step with the most time is
   where the cognitive work is happening for you.
 
-The Progress page renders all of this as bar charts.
-
 ## What we don't track
 
 Deliberately:
 
 - **No engagement metrics** - no "minutes per day" guilt,
-  no notifications, no daily reminders. Adaptive Learner
+  no notifications, no daily reminders unless you switch
+  them on. Adaptive Learner
   doesn't fight for your attention.
 - **No comparison to other users** - you're alone in your
   data (Local mode) or alone with the backend (Server
   mode). No leaderboards, no peer comparison.
-- **No "lessons completed"** - there's no fixed curriculum
-  to complete. You set your own topic.
 - **No "mastery percent"** - what would 100% even mean
   for a learning topic? Mastery is a posture, not a
   finish line.
@@ -116,19 +111,17 @@ motivational layers ship:
   multiplier (up to 2.75× at a 7-day streak). Levels
   follow `threshold(n) = 50 * n * (n - 1)`; levels 1-5
   sit at 0 / 100 / 300 / 600 / 1000 XP.
-- **24 badges** across 5 categories (getting_started 3 /
-  consistency 4 / method_explorer 7 / depth 7 /
-  polyglot 3), seeded from `badges.yaml` on first start.
+- **Badges** in 5 categories (getting_started,
+  consistency, method_explorer, depth, polyglot), seeded from `badges.yaml` on first start.
   Predicates evaluate after every session.
 - **Streak heatmap** - 365 days, GitHub-style, weekly
   columns. Freezes: 1 per 7 streak days, max 3 stockpiled,
   pause-not-reset semantics. Weekend mode toggle skips
   Sat/Sun gaps.
 
-The gamification is **optional**. Disabling toast
-notifications in Settings > Learning > Motivation and routine >
-Gamification silences the
-prompts; the system still records state. Step-evaluation
+The gamification is **optional**: **Game Mode**
+(Settings > Learning) is off by default, and scoring and progress
+are the same without it. Step-evaluation
 insights + Git-style commit history remain the load-bearing
 analytic.
 
@@ -160,5 +153,4 @@ you learned. The Git model gives you patterns:
 
 These are the questions a serious learner asks themselves.
 Adaptive Learner gives you the substrate to ask them; the
-gamification layer is sugar on top, off by default
-in spirit.
+gamification layer is sugar on top.

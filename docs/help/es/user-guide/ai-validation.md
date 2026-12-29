@@ -13,17 +13,22 @@ confianza** que puedes leer de un vistazo.
 
 ## Niveles de confianza de los repositorios
 
-Cada conjunto de lecciones muestra en el Explorador de contenido una
-insignia de origen con un nivel de confianza. Se refiere a la
+En **Contenido > Mi contenido**, en la vista de cuadrícula, un conjunto
+de un repositorio que has conectado lleva una insignia con su confianza.
+La insignia no nombra ningún número de nivel. Se refiere a la
 **procedencia**, no a la calidad del contenido:
 
-- **Confianza 0 - sin validar.** Un repo recién conectado cuya
+- **No verificado** (confianza 0). Un repo recién conectado cuya
   comprobación automática no se ha superado (todavía).
-- **Confianza 1 - validado técnicamente.** El repo contiene al menos
-  una lección y ningún código ejecutable. La comprobación se repite
-  en cada sincronización.
-- **Confianza 3 - recomendado oficialmente.** Un repo curado de la
-  lista oficial de recomendaciones.
+- **Validado** (confianza 1). El repo contiene al menos una lección y
+  ningún código ejecutable. La comprobación se repite en cada
+  sincronización.
+- **Oficial** (confianza 3). Un repo curado de la lista oficial de
+  recomendaciones.
+- **Privado**. Un repo que has añadido con su propio token de acceso.
+
+Los conjuntos del repositorio oficial no llevan esta insignia, solo
+**Incluido** o **GitHub**.
 
 Las valoraciones de la comunidad (Confianza 2) y un índice central
 todavía no están implementados.
@@ -42,8 +47,8 @@ navegador. Necesitas:
 - un **conjunto descargado** (la revisión trabaja sobre las tarjetas
   almacenadas en caché localmente).
 
-Sin clave, el botón está visible pero desactivado; un aviso enlaza a
-Ajustes.
+Sin clave, el botón está visible pero desactivado; su tooltip dice que
+tienes que configurar un proveedor en Ajustes.
 
 **Qué se envía:** La revisión envía a tu proveedor de IA las tarjetas
 del conjunto (de cada tarjeta, su identificador, anverso, reverso y
@@ -63,8 +68,9 @@ diálogo lo indica antes de empezar y enlaza la
 
 ## Revisar un conjunto paso a paso
 
-1. Abre el **Explorador de contenido** y elige un conjunto descargado.
-2. Haz clic en **"Revisar con IA"**.
+1. Abre **Contenido > Mi contenido** y cambia a la **Vista de
+   cuadrícula**; la vista de lista no tiene botón de revisión.
+2. En un conjunto descargado, haz clic en **"Revisar con IA"**.
 3. El diálogo muestra una **estimación de coste**. Confírmala para
    iniciar la revisión.
 4. Las tarjetas se revisan por **lotes**; una barra de progreso
@@ -80,8 +86,8 @@ un minuto) para que no se te cobre dos veces por accidente.
 
 ## Aplicar sugerencias (tus propios conjuntos)
 
-Tus propios conjuntos los revisas en **Contenido > Mi contenido**:
-cada fila de conjunto lleva allí el mismo botón **Revisar con IA**. En
+Tus propios conjuntos los revisas en **Contenido > Importar**, en **Mis
+lecciones**: cada conjunto lleva allí el mismo botón **Revisar con IA**. En
 un conjunto que creaste tú, el informe incluye el botón **Aplicar
 sugerencias**. Abre una tabla con una fila por cada sugerencia que
 nombra un campo de tarjeta (anverso, reverso, notas): lección,
@@ -109,8 +115,8 @@ solo se aplica a tus propias lecciones.
   sugiere una revisión nueva.
 - **Exportable.** Puedes descargar el informe como **Markdown**,
   práctico para pegarlo en una revisión de una lección o en un issue.
-- **Insignia.** Un conjunto revisado muestra una insignia **"Revisado
-  por IA"** en el Explorador de contenido, para que veas que existe una
+- **Insignia.** Un conjunto revisado muestra una insignia **Revisado por
+  IA** en la vista de cuadrícula, para que veas que existe una
   revisión.
 
 La IA es **orientativa**: señala posibles problemas, pero nunca te

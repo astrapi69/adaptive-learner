@@ -60,11 +60,12 @@ no un literal. Si varía según el tema, agrégalo en todos los
 
 ## Aplicación
 
-Tres guards se ejecutan en `make test`
-(`no-hardcoded-colors.test.ts`): literales de color en `.tsx`
+Cuatro guards se ejecutan en `make test`
+(`no-hardcoded-colors.test.ts`, `legacy-alias-ratchet.test.ts`): literales de color en `.tsx`
 (mediante una lista de permitidos que solo puede encogerse),
-literales de color en CSS que no es de tema, y utilidades de
-Tailwind con paleta fija (deben ser cero). Además,
+literales de color en CSS que no es de tema, utilidades de
+Tailwind con paleta fija (deben ser cero) y el número de referencias a
+alias heredados (solo puede bajar). Además,
 `themes.test.ts` (paridad de tokens) y `contrast.test.ts` (AA en
 todos los temas).
 

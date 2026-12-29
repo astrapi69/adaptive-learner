@@ -23,8 +23,11 @@ Descubrir se apoya en un **índice de búsqueda** sobre el catálogo.
 En la parte superior hay una **barra compacta para alternar entre
 Buscar y Filtrar**: toca **Buscar** para escribir una consulta, o
 **Filtrar** para acotar el catálogo con **filtros combinables** -
-**idioma**, **nivel**, **área**, nivel de **confianza** y
-**verificado por IA**. La búsqueda y los filtros funcionan juntos,
+**Nivel** (idiomas), **Área** (materias), **Confianza**, **Fuente** (con
+varias fuentes) y **Revisión** (cuando hay conjuntos hechos por
+máquina) - y para elegir cómo **Ordenar**. Siempre visibles están
+**Quiero** (*Aprender un idioma*, *Una materia* o *Todo*) y los idiomas.
+La búsqueda y los filtros funcionan juntos,
 y la barra se mantiene compacta (solo despliega la parte que estás
 usando), para que no ocupe el espacio de los resultados en
 pantallas pequeñas.
@@ -57,10 +60,10 @@ navegador, la caché del sistema de archivos en modo servidor),
 tras lo cual aparece en **Mi contenido** y se puede practicar sin
 conexión.
 
-Cada conjunto muestra una **insignia de origen** - Oficial /
-Incluido, tu propio repo conectado o Recomendado oficialmente. El
-filtro de **confianza** (ver arriba) acota el catálogo a un único
-origen o nivel de confianza. Consulta
+En la vista de cuadrícula, una tarjeta muestra **Recomendado
+oficialmente** o **Validado** cuando corresponde a su repositorio. El
+filtro **Confianza** (ver arriba) acota el catálogo a un nivel de
+confianza, y el filtro **Fuente**, a un repositorio. Consulta
 [Varios repositorios de contenido](content-repos.md) para conectar
 y gestionar tus propios orígenes.
 

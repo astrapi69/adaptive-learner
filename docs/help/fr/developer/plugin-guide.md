@@ -1,195 +1,169 @@
-# Guide des plugins
+# Écrire un plugin
 
-Ce guide vous accompagne dans la création d'un plugin Adaptive Learner
-de bout en bout.
+Les plugins étendent AdaptiveLearner sans toucher au cœur. Le système de
+plugins utilise [PluginForge](https://github.com/astrapi69/pluginforge)
+(une surcouche de [pluggy](https://pluggy.readthedocs.io/)). Chaque plugin
+est un paquet Poetry autonome, enregistré via un point d'entrée.
 
----
+Ce tutoriel montre comment créer un plugin « hello-world » qui ajoute une
+route et écoute un hook.
 
-## Structure du plugin
+## 1. Créer l'arborescence
 
-```
-plugins/adaptive-learner-plugin-monplugin/
-  adaptive_learner_monplugin/
-    __init__.py
-    plugin.py
-    routes.py
-    service.py
-  tests/
-    test_monplugin.py
-  pyproject.toml
+```bash
+mkdir -p plugins/adaptive-learner-plugin-hello/adaptive_learner_hello
+mkdir -p plugins/adaptive-learner-plugin-hello/tests
+cd plugins/adaptive-learner-plugin-hello
 ```
 
----
-
-## 1. pyproject.toml
+## 2. pyproject.toml
 
 ```toml
 [tool.poetry]
-name = "adaptive-learner-plugin-monplugin"
+name = "adaptive-learner-plugin-hello"
 version = "1.0.0"
-description = "Mon plugin Adaptive Learner"
-packages = [{include = "adaptive_learner_monplugin"}]
+description = "Adaptive Learner: hello-world plugin"
+authors = ["Your Name"]
+license = "MIT"
 
 [tool.poetry.dependencies]
 python = "^3.11"
 pluginforge = "^0.10.0"
-fastapi = "^0.136"
+fastapi = "^0.136.0"
 
 [project.entry-points."adaptive_learner.plugins"]
-monplugin = "adaptive_learner_monplugin.plugin:MonpluginPlugin"
+hello = "adaptive_learner_hello.plugin:HelloPlugin"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
 ```
 
----
+Le nom du point d'entrée (`hello` ici) est celui sous lequel le registre
+des plugins suit le plugin. Le chemin de classe
+(`adaptive_learner_hello.plugin:HelloPlugin`) est le chemin d'import
+Python de la classe du plugin.
 
-## 2. plugin.py
+## 3. plugin.py
 
 ```python
 from pluginforge import BasePlugin, hookimpl
-from fastapi import FastAPI
+from typing import Any
 
-class MonpluginPlugin(BasePlugin):
-    name = "monplugin"
+class HelloPlugin(BasePlugin):
+    name = "hello"
     version = "1.0.0"
+    # pluginforge ^0.10.0 identity gating. Set this to
+    # "adaptive_learner" so the host's PluginManager (which
+    # passes ``app_id="adaptive_learner"``) recognises the
+    # plugin as targeted at this app. The v0.9.0 transition
+    # made this a HARD filter - plugins without it are
+    # rejected at discovery time.
     target_application = "adaptive_learner"
-    license_tier = "core"
-
-    def register_routes(self, app: FastAPI) -> None:
-        from .routes import router
-        app.include_router(router, prefix="/api/plugins/monplugin", tags=["monplugin"])
+    depends_on: list[str] = []
 
     @hookimpl
-    def on_session_complete(self, session: dict, db) -> None:
-        """Appelé par le plugin session lorsqu'une session se termine."""
-        # Votre logique ici
-        pass
+    def on_session_complete(
+        self, session: dict[str, Any], rating: dict[str, Any]
+    ) -> None:
+        print(f"Hello! Session {session['id']} ended.")
 ```
 
----
+`BasePlugin` est la classe de base de PluginForge. Le décorateur
+`@hookimpl` indique qu'une méthode implémente un hook spécifié dans
+`backend/app/hookspecs.py`.
 
-## 3. routes.py
+## 4. routes.py
 
 ```python
-from fastapi import APIRouter, Depends
-from sqlalchemy.orm import Session
-from app.database import get_db
-from . import service
+from fastapi import APIRouter
 
-router = APIRouter()
+router = APIRouter(prefix="/api/plugins/hello", tags=["hello"])
 
-@router.get("/items/{user_id}")
-def list_items(user_id: str, db: Session = Depends(get_db)):
-    return service.get_items(user_id, db)
-
-@router.post("/items")
-def create_item(body: service.ItemCreate, db: Session = Depends(get_db)):
-    return service.create_item(body, db)
+@router.get("/greet")
+def greet() -> dict:
+    return {"message": "Hello from the hello plugin!"}
 ```
 
----
-
-## 4. service.py
+## 5. Enregistrer les routes dans plugin.py
 
 ```python
-from pydantic import BaseModel
-from sqlalchemy.orm import Session
-from app.exceptions import NotFoundError
+from fastapi import FastAPI
+from .routes import router
 
-class ItemCreate(BaseModel):
-    user_id: str
-    content: str
+class HelloPlugin(BasePlugin):
+    ...
 
-def get_items(user_id: str, db: Session) -> list:
-    # Pas d'HTTPException ici - utilisez des sous-classes AdaptiveLearnerError
-    return db.query(...).filter_by(user_id=user_id).all()
-
-def create_item(body: ItemCreate, db: Session):
-    item = Item(user_id=body.user_id, content=body.content)
-    db.add(item)
-    db.commit()
-    return item
+    def mount_routes(self, app: FastAPI) -> None:
+        app.include_router(router)
 ```
 
----
+Le gestionnaire de plugins appelle `mount_routes()` pour chaque plugin qui
+la définit, une fois l'application centrale initialisée.
 
-## 5. Tests
+## 6. Tests
 
 ```python
-# tests/test_monplugin.py
-import pytest
-from fastapi.testclient import TestClient
-from app.main import app
+# tests/test_plugin.py
+from adaptive_learner_hello.plugin import HelloPlugin
 
-client = TestClient(app)
-
-def test_list_items_empty(test_user):
-    resp = client.get(f"/api/plugins/monplugin/items/{test_user.id}")
-    assert resp.status_code == 200
-    assert resp.json() == []
-
-def test_create_item(test_user):
-    resp = client.post("/api/plugins/monplugin/items", json={
-        "user_id": test_user.id,
-        "content": "Test"
-    })
-    assert resp.status_code == 200
-    assert resp.json()["content"] == "Test"
+def test_hello_plugin_has_name():
+    plugin = HelloPlugin()
+    assert plugin.name == "hello"
 ```
 
----
+## 7. Installer + activer
 
-## 6. Installer et activer
+Ajoute le plugin comme dépendance de chemin dans `backend/pyproject.toml` :
+
+```toml
+[tool.poetry.dependencies]
+...
+adaptive-learner-plugin-hello = {path = "../plugins/adaptive-learner-plugin-hello", develop = true}
+```
+
+Ensuite :
 
 ```bash
-# Depuis le répertoire backend
-poetry add --editable ../plugins/adaptive-learner-plugin-monplugin
-
-# Activer dans backend/config/app.yaml
-# plugins:
-#   enabled:
-#     - monplugin
+cd backend && poetry lock && poetry install
+make dev
+curl http://localhost:18001/api/plugins/hello/greet
 ```
-
-Redémarrez le backend - votre plugin sera découvert via les entry points.
-
----
 
 ## Les 10 hookspecs
 
-| Hook | Signature |
-|------|-----------|
-| `get_assessment_questions` | `(lang: str) -> list[dict]` |
-| `calculate_profile` | `(answers: list[dict]) -> dict` |
-| `create_session_prompt` | `(profile: dict, step: int, method: str, lang: str) -> str` |
-| `ai_complete` | `(prompt: str, model: str, messages: list) -> str` |
-| `ai_complete_async` | `async (prompt, model, messages) -> str` |
-| `ai_complete_stream` | `async (prompt, model, messages) -> AsyncIterator[str]` |
-| `recommend_method_switch` | `(session: dict, history: list) -> dict|None` |
-| `on_session_complete` | `(session: dict, db: Session) -> None` |
-| `get_progress_summary` | `(project_id: str, db: Session) -> dict` |
-| `get_tool_recommendations` | `(profile: dict, lang: str) -> list[dict]` |
+Toutes les spécifications de hooks se trouvent dans
+`backend/app/hookspecs.py` :
 
-Utilisez `@hookimpl` sur vos implémentations. Un seul plugin peut implémenter
-`ai_complete` (firstresult). Tous peuvent implémenter `on_session_complete`.
+1. `get_assessment_questions(lang: str)` - renvoie le lot de questions.
+2. `calculate_profile(answers: list)` - calcule les poids des méthodes.
+3. `create_session_prompt(...)` - compose le prompt système
+   (firstresult).
+4. `ai_complete(messages, model, api_key, max_tokens)` - appelle l'IA de
+   façon synchrone (firstresult, le fournisseur est choisi selon le
+   préfixe du modèle).
+5. `ai_complete_async(...)` - variante asynchrone pour l'évaluation
+   parallèle à la frontière du cycle (v1.5.0+, firstresult).
+6. `ai_complete_stream(...)` - variante en streaming qui livre des deltas
+   de texte via SSE (v1.6.0+, firstresult).
+7. `recommend_method_switch(history, profile)` - renvoie une
+   recommandation de changement ou None.
+8. `on_session_complete(session, rating)` - effet de bord diffusé à tous ;
+   gamification + tracking l'écoutent.
+9. `get_progress_summary(project_id, db)` - renvoie une tranche du résumé
+   du tableau de bord, sous un seul espace de noms.
+10. `get_tool_recommendations(profile, lang)` - renvoie les outils
+    classés.
 
----
+[Référence complète des hookspecs](../api/hooks.md)
 
-## Configuration du plugin
+## Sémantique de firstresult
 
-Ajoutez un fichier `backend/config/plugins/monplugin.yaml` : <!-- doc-ref-exempt: the file the reader creates -->
+Les hooks marqués `firstresult=True` s'arrêtent au premier plugin qui
+renvoie une valeur autre que None. Utile pour les cas où « exactement un
+plugin doit s'en charger » - comme `ai_complete`, où le plugin du
+fournisseur concerné renvoie le texte et les autres renvoient None.
 
-```yaml
-enabled: true
-max_items: 50      # paramètre configurable par l'utilisateur
-debug_mode: false  # INTERNE - pas de contrôle UI
-```
-
-Lisez-le depuis votre plugin :
-
-```python
-def activate(self) -> None:
-    self._settings = self.config.get("settings", {})
-    self._max_items = self._settings.get("max_items", 50)
-```
-
-**Règle :** tout paramètre influençant le comportement visible par l'utilisateur
-doit soit apparaître dans l'UI des Paramètres, soit être marqué `# INTERNE`.
+Les hooks sans `firstresult=True` s'exécutent sur chaque plugin (mode
+liste). L'appelant reçoit une liste de résultats et décide quoi en faire
+(fusionner, préférer, etc.).

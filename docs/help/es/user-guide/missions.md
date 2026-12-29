@@ -9,16 +9,15 @@ simplemente trae un conjunto nuevo.
 
 ## Cómo funcionan
 
-- Recibes hasta **3 misiones** al día, mostradas en el Panel
-  principal entre tu racha y tus insignias.
+- Recibes hasta **3 misiones** al día, mostradas en la pestaña
+  **Misiones** del Panel, encima de tus insignias.
 - Las misiones son **alcanzables** para cualquiera que use la
   aplicación entre 15 y 30 minutos, y la dificultad **se adapta**
   a ti: un aprendiz nuevo recibe objetivos suaves de «aprendizaje»
   y «exploración»; una vez que tienes algo de historial de errores,
   se suman misiones de «repaso» y «dominio».
-- Son **deterministas**: el mismo día te muestra las mismas
-  misiones en todos tus dispositivos, y la misma misión nunca se
-  asigna dos días seguidos.
+- Son **deterministas**: durante el mismo día ves siempre las mismas
+  misiones, y la misma misión nunca se asigna dos días seguidos.
 - Con el **plan diario** activado (**Ajustes > Aprendizaje >
   Motivación y rutina**, «Plan diario en el panel»), las misiones
   de un día nuevo siguen el plan: completar las lecciones
@@ -40,12 +39,12 @@ simplemente trae un conjunto nuevo.
 - elegir **cuántas** al día (1-3),
 - seleccionar una **mezcla de dificultad** - Equilibrada (por
   defecto), Fácil o Desafiante,
-- **reiniciar** las misiones de hoy para obtener un conjunto nuevo.
+- **restablecer** las misiones de hoy, para que un número o una mezcla
+  de dificultad nuevos valgan ya hoy. Si no cambias los ajustes, por lo
+  general vuelves a recibir las mismas misiones.
 
-## Comodín de racha
+## Las misiones y tu racha
 
-Si mantienes una racha de misiones activa y luego te saltas un
-día, una congelación de racha (acumulada con el tiempo) puede
-cubrir ese único hueco para que tu racha sobreviva. Un segundo
-día perdido la termina - pero, de nuevo, nunca hay penalización,
-solo un comienzo nuevo.
+Las misiones no tienen una racha propia. Tu **racha de aprendizaje** está
+protegida por congelaciones de racha: ganas una por cada 7 días de racha
+y puedes acumular hasta 3. Una congelación cubre un día perdido.

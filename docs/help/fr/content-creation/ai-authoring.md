@@ -59,6 +59,7 @@ Si la réponse contient plusieurs leçons, l'application les importe ensemble en
 
 ## Pages connexes
 
+- [Importer des leçons](importing.md) - de l'IA à l'application, étape par étape, avec un exemple complet
 - [Mes leçons](../user-guide/my-lessons.md) - importer, jouer, modifier et réunir vos propres leçons
 - [Créer des leçons - vue d'ensemble](overview.md)
 - [Créer des contenus de leçon (développeur)](../developer/authoring-content.md) - détails du schéma, ressources, cartes code/formule

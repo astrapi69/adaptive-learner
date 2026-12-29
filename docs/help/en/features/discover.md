@@ -18,13 +18,16 @@ instead of an empty "My content" page.
 
 ## Search and filters
 
-Discover is backed by a **search index** over the catalog. A
-**compact Search/Filter toggle bar** sits at the top: tap **Search**
-to type a query, or **Filter** to narrow the catalog with
-**combinable filters** - **language**, **level**, **domain**,
-**trust** level, and **AI-checked**. Search and filters work
-together, and the bar stays compact (it expands only the part you
-are using) so it does not crowd the results on small screens.
+Discover is backed by a **search index** over the catalog. A **compact
+Search/Filter toggle bar** sits at the top: tap **Search** to type a
+query, or **Filter** to narrow the catalog with **combinable filters** -
+**Level** (languages), **Domain** (subjects), **Trust**, **Source**
+(with several sources) and **Review** (when there are machine-made
+sets) - and to choose the **Sort** order. Always visible are **I want
+to** (*Learn a language*, *A subject* or *Everything*) and the
+languages. Search and filters work together, and the bar stays compact
+(it expands only the part you are using) so it does not crowd the
+results on small screens.
 
 Typing filters instantly across set titles, descriptions, domains,
 lesson titles, card fronts and backs, and tags. The search is
@@ -52,11 +55,11 @@ set into your local cache (IndexedDB in browser-only mode, the
 filesystem cache in server mode), after which it appears under
 **My content** and can be played offline.
 
-Every set shows a **source badge** - Official / Bundled, your own
-connected repo, or Officially recommended. The **trust** filter (see
-above) narrows the catalog to a single source or trust level. See
-[Multiple content repositories](content-repos.md) for connecting
-and managing your own sources.
+In Grid view a card shows **Officially recommended** or **Validated**
+when that applies to its repository. The **Trust** filter (see above)
+narrows the catalog to a trust level, the **Source** filter to one
+repository. See [Multiple content repositories](content-repos.md) for
+connecting and managing your own sources.
 
 ---
 

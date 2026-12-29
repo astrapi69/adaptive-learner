@@ -2,8 +2,8 @@
 
 ## Requisitos previos
 
-- **Python 3.12+** (3.11 también funciona para el backend, pero
-  los plugins se prueban con 3.12).
+- **Python 3.12** (la restricción del backend es `~3.12`; los
+  paquetes de plugins todavía declaran `^3.11`).
 - **Node 24+** (requerido por Vite 8). Las versiones más antiguas
   de Node fallarán en el paso de compilación con
   `crypto.hash is not a function`.
@@ -50,8 +50,9 @@ El backend lee su configuración de una cadena de tres capas
 3. **Valores por defecto** en `backend/config/app.yaml`.
 
 Más la resolución de claves de IA por proveedor:
-**env > secrets.yaml > columna BD cifrada con Fernet** (configurada
-mediante la interfaz de Ajustes), expuesta en la interfaz como el
+**env > secrets.yaml > columna BD heredada cifrada con Fernet**. La
+interfaz de Ajustes escribe en `secrets.yaml`; la columna solo se lee
+para claves antiguas. El origen se expone en la interfaz como el
 campo `key_source_*` en `UserSettingsOut`.
 
 El único secreto obligatorio es `ADAPTIVE_LEARNER_SECRET_KEY` -
@@ -98,12 +99,12 @@ Pruebas E2E:
 cd e2e && npx playwright test
 ```
 
-16 archivos de especificación de humo en v1.20.0: página de
+Los archivos de especificación de humo cubren: página de
 inicio, incorporación + evaluación, sesión (SSE de 3 partes),
-plan de estudios, ajustes, ventanas gráficas móviles, emparejamiento
+currículo, ajustes, ventanas gráficas móviles, emparejamiento
 de sincronización, ciclo completo de copia de seguridad,
 auto-bucle de varios ciclos, importación + análisis, exportación
-Markdown, filtro de asignaturas/etiquetas, notas de texto
+Markdown, filtro de materias/etiquetas, notas de texto
 enriquecido, selector de modelos.
 
 ## Linting + formato
@@ -116,12 +117,12 @@ cd frontend && bun run lint                 # ESLint
 cd frontend && bun run format               # Prettier
 ```
 
-Hasta el reformateo único de #3270, `bun run format`
-reescribe casi todo el árbol `src/`; no lo ejecutes como
-paso rutinario.
+Ejecuta `bun run format` antes de hacer push: la CI bloquea cuando el
+formato se desvía de Prettier, y ningún hook de pre-commit ejecuta
+Prettier.
 
-Los hooks de pre-commit aplican las comprobaciones de ruff y
-formato en cada confirmación:
+Los hooks de pre-commit ejecutan ruff (lint y formato) y ESLint en
+cada commit:
 
 ```bash
 cd backend && poetry run pre-commit install
@@ -141,7 +142,7 @@ y mkdocs-static-i18n.
 
 ## Problemas comunes
 
-- **`make dev` falla con "puerto ya en uso"**: hay otra instancia
+- **`make dev` falla con "port already in use"**: hay otra instancia
   de AdaptiveLearner en ejecución. Usa `make dev-down` o
   `pkill -f uvicorn`.
 - **`bun run build` falla con Node 18**: actualiza a Node 24.

@@ -96,7 +96,7 @@ sessions - we don't try to reinvent them:
    for one-off explanations + flexible inquiry.
 
 The Dashboard's Tool Recommendations card ranks these five
-tools (plus Excalidraw + Obsidian) against your profile, so
+tools against your profile, so
 you see which one to lean on for your current learning
 shape.
 

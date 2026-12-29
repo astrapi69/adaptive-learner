@@ -43,7 +43,9 @@ Sürümler her zaman kararlıdır.
 
 Eklentiler, kanonik uygulama sürümüyle kilit adımı takip eder.
 Her eklentinin `pyproject.toml` dosyasında ve eklentilerin
-`__init__.py` `__version__` değişmezlerinde aynı sayı.
+`__init__.py` `__version__` değişmezlerinde aynı sayı. Gelecekteki
+bir "çekirdek mi üçüncü taraf eklenti mi" kararı bu bağı çözebilir,
+ama bugünkü kurulum, yayılan tüm dosyalarda aynıdır.
 
 ## Hotfix akışı
 
@@ -63,3 +65,5 @@ her artışı kendi commit'i olarak tutun. Nedenler:
 - **Geri alma** - kötü bir artış bağımsız olarak geri alınabilir.
 
 Tam desen `.claude/rules/release-workflow.md`'de belgelenmiştir.
+Kuralları doküman sayma disiplini, insanın okuduğu dokümanı (bu
+sayfa) ve makinenin okuduğu kuralları eşit tutar.

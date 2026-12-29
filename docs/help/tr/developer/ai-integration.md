@@ -5,8 +5,9 @@
 Adaptive Learner, her öğrenme konuşmasını gidiş-dönüş başına
 en fazla **üç** yapay zeka çağrısından geçirir - akışa alınan
 yanıt, adım değerlendiricisi ve (7. adımda) konu geçiş
-değerlendiricisi. Üç sağlayıcı hazır olarak gelir; yeni
-sağlayıcılar `ai_complete*` kanca ailesi aracılığıyla eklenir.
+değerlendiricisi. Dört sağlayıcı hazır olarak gelir (biri, Perplexity,
+yalnızca arka uçta çalışır); yeni sağlayıcılar `ai_complete*` kanca
+ailesi aracılığıyla eklenir.
 
 ## ai_complete kancası
 
@@ -36,8 +37,11 @@ def ai_complete(
     # ... call Anthropic API, return the text ...
 ```
 
-Üç eklenti mevcuttur: `ai-anthropic` (claude-*), `ai-openai`
-(gpt-*), `ai-gemini` (gemini-*).
+Dört eklenti mevcuttur: `ai-anthropic` (claude-*), `ai-openai`
+(gpt-*), `ai-gemini` (gemini-*) ve `ai-perplexity` (sonar-*).
+Perplexity eklentisi yalnızca arka uçta çalışır (doğrudan tarayıcıdan
+çağrı yapan bir istemcisi yoktur); bu yüzden API modunda kullanılabilir,
+Dexie modu derlemesinde kullanılamaz.
 
 ## Async + akış varyantları
 
@@ -68,7 +72,7 @@ işlevini çağırır:
 
 1. `ADAPTIVE_LEARNER_<PROVIDER>_API_KEY` env değişkeni.
 2. `~/.config/adaptive_learner/secrets.yaml` içinde
-   `ai.<provider>.api_key`.
+   `ai.<provider>.api_key_encrypted` / `ai.<provider>.api_key`.
 3. Fernet ile şifresi çözülmüş `UserSettings.api_key_<provider>`.
 4. `None` - çağrı arayüze `ai_error` gösterir.
 
@@ -87,7 +91,9 @@ en fazla üç yapay zeka çağrısı yapar:
 
 1. **Öğrenme yanıtı** - `ai_complete_stream` aracılığıyla akışa
    alınır. Sistem istemi `build_prompt(project, profile, method,
-   cycle_step, lang)` tarafından 42 hücreli matriksten oluşturulur.
+   cycle_step, lang)` tarafından 42 hücreli matriksten oluşturulur;
+   sonuna açık bir "öğrenenin dilinde yanıt ver" yönergesi eklenir
+   (`build_language_directive(lang)`, #827 - aşağıya bakın).
    `max_tokens=1024`. SSE `start` / `chunk` / `done` olayları
    yayar.
 2. **Adım değerlendiricisi** - yapay zekadan alışverişi okuyup
@@ -125,6 +131,24 @@ Dexie modu için istemler olduğu gibi
 `frontend/src/storage/ai/prompts.ts` tarafından yüklenir. Aynı metin,
 aynı bağlam bloğu biçimi - hiçbir kayma mümkün değildir.
 
+## Çıktı dili yönergesi (#827)
+
+42 hücreli matris yalnızca iki dilde (de / en) yazılmıştır; diğer
+arayüz dillerinden birini kullanan bir öğrenen İngilizce bir istem ve
+dolayısıyla İngilizce bir yanıt alırdı. Bunu düzeltmek için, oluşturulan
+sistem isteminin sonuna açık bir "öğrenenin dilinde yanıt ver" talimatı
+eklenir. Talimat, öğrenenin dilini adıyla belirtir (İngilizce ad + dilin
+kendi adı); böylece yapay zeka, istemin hangi dilde yazıldığından
+bağımsız olarak o dilde yanıt verir. **11** arayüz dilinin tamamı
+kapsanır.
+
+Arka uç bunu
+`plugins/adaptive-learner-plugin-session/.../prompts.py` içinde oluşturur
+(`LANGUAGE_NAMES` + `build_language_directive(lang)`); Dexie portu
+`frontend/src/storage/ai/prompts.ts` içinde bayt bayt aynıdır
+(`buildLanguageDirective(lang)`), bu yüzden iki mod birbirinden asla
+ayrılmaz.
+
 ## Yeni sağlayıcı ekleme
 
 1. `plugins/adaptive-learner-plugin-ai-newprovider/` oluşturun. <!-- doc-ref-exempt: the directory the reader creates -->
@@ -156,6 +180,10 @@ true` başlığını gerektirir; OpenAI ve Gemini doğrudan tarayıcı
 Çift istemli mantık her iki modda da aynıdır -
 `storage/ai/session-flow.ts`, `aiComplete()` işlevini iki kez çağırır ve
 değerlendiricinin JSON'ını arka ucun yaptığıyla aynı şekilde ayrıştırır.
+Doğrudan tarayıcıdan çalışan her yapay zeka özelliği
+`frontend/src/lib/ai/` (saf motorlar) ve `frontend/src/storage/ai/`
+(sağlayıcı istemcileri) altında yaşar; böylece GitHub Pages dağıtımı tüm
+yapay zeka yüzeyini arka uç olmadan çalıştırır.
 
 ## Güven eşiği
 
@@ -173,6 +201,98 @@ ikisi birbirinden ayrılırsa başarısız olur. Arayüzde bilerek bir ayar
 yoktur: anahtarlar `# INTERNAL` olarak işaretlidir ve yalnızca
 YAML'da değiştirilir (#3436).
 
+## Yapay zeka alıştırma üretim hattı (EXP-036 / AIX-01..06)
+
+Yalnızca teori içeren bir dersin alıştırmalarını yapay zeka yazabilir.
+Hat `generate -> quality-gate -> balance -> feedback` şeklindedir ve
+tamamı `frontend/src/lib/ai/` altındadır. Motorlar kitaplık
+niteliğindedir (uygulama durumunu içe aktarmaz) ve bir sağlayıcı DİKİŞİ
+(seam) alır; böylece Dexie (doğrudan tarayıcıdan) ve API yolları kendi
+tamamlama işlevlerini verir:
+
+1. **Üretme (AIX-01)** -
+   `exercise-generation-prompt.ts`, istemi dersin teori adımlarından
+   oluşturur; `generate-exercises.ts` yapay zekayı çağırır ve
+   `exercise-generation-parser.ts` yanıtı savunmacı biçimde yapısal
+   olarak geçerli kartlara ayrıştırır (kod çitli çıktıya ve giriş
+   cümlelerine tolerans gösterir).
+2. **Kalite kapısı (AIX-03)** -
+   `exercise-quality-gate.ts` deterministik (yapay zekasız) bir
+   filtredir: tekrarları, tek karakterlik cevapları, doğru cevaba eşit
+   bir çeldiriciyi, üçten az çifti olan bir eşleştirme kartını vb.
+   reddeder ve hafif sorunları uyarı olarak işaretler.
+3. **Dengeleme (AIX-04)** -
+   `exercise-distribution.ts` kartları yeniden sıralar (asla silmez);
+   böylece hiçbir alıştırma türü başta aşırı yer tutmaz ve başka bir tür
+   varken aynı tür art arda üç kez gelmez. `distributionGaps()` eksik
+   türleri bildirir; yeniden üretme istemi bunlardan söz edebilir.
+4. **Geri bildirimle yeniden üretme (AIX-05)** - kullanıcının geri
+   bildirimi, bir tur daha için isteme katılır.
+
+Yalnızca teori içeren derslerde bir **"Alıştırma oluştur" düğmesi**
+görünür (AIX-02); **toplu üretim (AIX-06)** ise ders başına hattı, bir
+setteki yalnızca teori içeren tüm dersler üzerinde sırayla çalıştırır
+(`generate-exercises-for-set.ts` + `set-batch-deps.ts`): token bütçesi ve
+hız sınırları nedeniyle sırayla; ilerlemeyi bildirir, hata veren bir
+dersi atlar ve bir `AbortSignal`'a uyar (o ana kadar üretilen dersler
+korunur).
+
+## Yapay zeka içerik doğrulaması (EXP-033)
+
+Yazılmış içerik için set genelinde yapay zeka kalite denetimleri.
+Kullanıcı bir sağlayıcı + model seçer ve bir **"Yapay zekâ ile denetle"**
+raporu çalıştırır:
+
+- `content-validator.ts` **toplu** bir istem oluşturur (çağrı başına
+  `VALIDATION_BATCH_SIZE` kart) ve JSON yanıtını ayrıştırır;
+  `validation-runner.ts` grupları yönetir ve kart başına sonuçları aynı
+  sağlayıcı dikişinin arkasında toplar. Maliyet korumaları, çalıştırma
+  başına kart sayısını sınırlar; çağrı yeri bir hız sınırı uygular.
+- Rapor IndexedDB'de önbelleğe alınır ve Markdown olarak dışa
+  aktarılabilir (`validation-markdown.ts`); içinde "Checked with:
+  <provider> <model>" biçiminde bir kaynak satırı bulunur
+  (`validation-provenance.ts`).
+- Bir **içerik hash'i + imza** (`content-hash.ts`,
+  `validation-signature.ts`), **"Yapay zekâ denetimli" rozetinin**
+  temelidir; böylece içeriği denetimden sonra değişen bir set artık
+  doğrulanmış olarak gösterilmez.
+
+## Yapılandırılmış sağlayıcılar tablosu + sağlayıcı başına Test (#810)
+
+Ayarlar'daki yapay zeka sekmesi bir `ConfiguredProvidersTable` gösterir:
+sağlayıcı başına bir satır; modeli, **maskelenmiş anahtar önizlemesi**
+(ilk 4 + üç nokta + son 4, `lib/providers/maskSecret.ts` ile), etkin
+sağlayıcı radyo düğmesi ve **sağlayıcı başına bir Test düğmesi**. Test,
+bir üretim çağrısı **değil**, sağlayıcının **model listesi** uç noktasını
+çağırır (OpenAI `/v1/models`, Gemini `/v1beta/models`, Anthropic
+`/v1/models`); bu yüzden başarılı bir test hiçbir şeye mal olmaz (#800).
+
+Maskelenmiş önizleme ayarlar yüküyle gelir (`key_preview_<provider>`):
+API modunda sunucu tarafında, Dexie modunda istemci tarafında hesaplanır;
+böylece tablo her iki modda da çalışır.
+
+Model seçimi, canlı model listesini **Önerilen** + **Tüm modeller**
+olarak gruplar (`lib/ai/model-recommendations.ts`): önerilen model
+AİLELERİNİN küçük, statik bir listesi (kimlik öneki olarak eşleştirilir,
+en yeni tarihli varyant kazanır), her sağlayıcı için aynı 2-3 iyi modeli
+en üste taşır. Canlı liste aynı model listesi uç noktasıyla bulunur
+(Dexie modunda `storage/ai/model-discovery.ts`; API modunda
+`backend/app/services/model_discovery.py`) ve sekme başına
+sessionStorage'da önbelleğe alınır.
+
+## Özellik geçitleri (active / disabled / hidden)
+
+Yapay zeka özellikleri merkezi bir kayıt defteri
+(`frontend/src/features/featureConfig.ts`) ve `useFeatureAvailable`
+hook'u (`features/useFeatureAvailable.ts`) üzerinden geçitlenir; durum,
+memoize edilmiş bir `{mode, hasAiKey}` bağlamından çözümlenir. Yapay zeka
+destekli her özellik (oturum başlatma/sürdürme, konuşma analizi, Anki
+çıkarma, NotebookLM soruları/kılavuzu, yapay zeka ile ders üretimi,
+telaffuz) `NEEDS_AI_KEY` içindedir: kullanılabilir bir anahtarla
+**active**, anahtar yoksa **disabled** (neden: `api_key_required`)
+görünür, asla sessizce **hidden** olmaz - bu, görünür ama devre dışı
+özellik durumu politikasına uyar (#335).
+
 ## Diğer yapay zeka yüzeyleri (salt okunur özet)
 
 Aynı yapay zeka sağlayıcı eklentilerini `ai_complete*` aracılığıyla
@@ -184,14 +304,14 @@ kullanan çeşitli oturum dışı özellikler:
   `ai_complete` tetikler, sonuçları birleştirir. Konu / zayıflıklar /
   error_patterns / recommended_method / vocabulary çıkarır
   (v1.20.0'dan beri). Toleranslı JSON ayrıştırıcı Haiku sınıfı
-  davranış bozukluklarını işler.
+  davranış bozukluklarını (kod çitli çıktı, giriş cümleleri) işler.
 - **Anki çıkarma** (Aşama 30 / v1.17.0) - `plugins/.../anki/
   card_extraction.py`, bir oturumdan veya konuşmadan flash kart
   adaylarını çıkarır; `analysis_result.vocabulary` doldurulduğunda
   kelime hazinesi yolu ek yapay zeka çağrısı olmadan istemci
   tarafında çalışır.
-- **NotebookLM çalışma soruları + kılavuzu** (Aşama 32 / v1.19.0)
-  - `plugins/.../notebooklm/question_generator.py` + `study_guide.py`;
+- **NotebookLM çalışma soruları + kılavuzu** (Aşama 32 / v1.19.0) -
+  `plugins/.../notebooklm/question_generator.py` + `study_guide.py`;
   toleranslı JSON ayrıştırıcı; kullanıcı tarafından düzenlenen
   sorular yeniden oluşturmayı atlar.
 - **Telaffuz yargıcı** (Aşama 31 / v1.18.0) -

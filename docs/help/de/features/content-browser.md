@@ -1,7 +1,7 @@
 # Content Browser
 
-Der **Content Browser** („Meine Inhalte") ist der **Meine-Inhalte-
-Tab des Content-Hubs** unter `/content`. Er zeigt nur die
+Der **Content Browser** („Meine Inhalte") ist der
+**Meine-Inhalte-Tab des Content-Hubs** unter `/content`. Er zeigt nur die
 Lektionssätze, die du bereits heruntergeladen hast, mit dem Suchfeld
 oben und deinem lokalen Katalog darunter. Um *neue* Sätze zu finden
 und herunterzuladen, nutze den **Entdecken**-Tab - siehe
@@ -51,9 +51,10 @@ hinweg gemerkt. Du kannst sie auch unter **Einstellungen >
 Allgemein > Darstellung** setzen. (Hattest du zuvor Kacheln gewählt, bleibt diese Wahl
 erhalten; nur neue Nutzer starten in der Liste.)
 
-Die heruntergeladenen Sätze sind nach **Download-Zeit** sortiert
-(zuletzt heruntergeladen zuerst), nicht alphabetisch - so findest du
-das gerade Geladene leicht wieder.
+Die Listenansicht zeigt Sätze für deine App-Sprache zuerst. Die
+Kachelansicht sortiert innerhalb jedes Niveaus nach **Download-Zeit**,
+zuletzt heruntergeladen zuerst - so findest du das gerade Geladene
+leicht wieder.
 
 > **Weitermachen ist umgezogen.** Das „Weitermachen"-Panel
 > (Continue Learning) ist nicht mehr in diesem Tab - es lebt jetzt
@@ -73,11 +74,11 @@ Gewünschte einzugrenzen.
 
 ## Sprachen und Wissen
 
-Der Katalog teilt sich in zwei Bäume:
+In der Kachelansicht teilt sich der Katalog in zwei Bäume:
 
 - **Sprachen** - als Baum *Quellsprache → Zielsprache → Niveau*,
-  gefiltert auf deine App-Sprache (zusätzliche Quellsprachen
-  kannst du in Einstellungen → Lernen aktivieren).
+  beginnend mit deiner App-Sprache. Sätze für andere Quellsprachen
+  stehen in der eingeklappten Gruppe **Andere Ausgangssprachen**.
 - **Wissen** - Nicht-Sprach-Domänen (z. B. Programmierung,
   Psychologie) mit eigenen Symbolen.
 
@@ -108,13 +109,18 @@ Repositories ließen sich nicht prüfen.
 
 ## Quell-Badges und Quell-Filter
 
-Jeder heruntergeladene Satz trägt ein **Quell-Badge**, das zeigt,
-woher er stammt:
+In der Kachelansicht trägt jeder heruntergeladene Satz ein
+**Quell-Badge**, das zeigt, woher er stammt; die Listenansicht zeigt
+keines:
 
-- **Offiziell** / **Bundled** - aus dem offiziellen Katalog bzw.
-  in die App eingebaut.
-- **Eigenes Repo** - aus einem von dir verbundenen Repository.
-- **Offiziell empfohlen** - aus der kuratierten Empfehlungsliste.
+- **Mitgeliefert** - in die App eingebaut.
+- **GitHub** - aus einem GitHub-Repository.
+
+Ein Satz aus einem von dir verbundenen Repository zeigt außerdem, wie
+weit er geprüft ist: **Offiziell** (aus der kuratierten
+Empfehlungsliste), **Privat**, **Validiert** oder **Nicht verifiziert**.
+Was sie bedeuten, steht unter
+[KI-Inhaltsprüfung](../user-guide/ai-validation.md).
 
 Ein **Quell-Filter** blendet bei Bedarf nur Sätze einer
 bestimmten Quelle ein. Mehr dazu unter
@@ -163,7 +169,10 @@ mitbringen", mit denselben Aktionen zum Abspielen, Bearbeiten,
 Löschen, Exportieren und Teilen. Der *Meine-Inhalte*-Tab behält den
 Baum der heruntergeladenen Sätze (mit deinen eigenen Lektionen, in
 den passenden veröffentlichten Knoten eingefaltet, samt „(+N
-eigene)"-Zähler). Wie du eigene Lektionen baust, steht unter
+eigene)"-Zähler). Wie du Lektionen
+importierst, auch solche, die eine Chat-KI für dich geschrieben hat, zeigt
+mit Beispielen [Lektionen importieren](../content-creation/importing.md).
+Wie du eigene Lektionen baust, steht unter
 [Lektionen erstellen](../content-creation/overview.md).
 
 ---
