@@ -97,7 +97,9 @@
     "mode_badge_ai": "AI+Konten",
     "mode_badge_tooltip_content": "Tidak ada kunci API yang dikonfigurasi - hanya menggunakan konten siap pakai. Tambahkan kunci di Pengaturan untuk mengaktifkan fitur AI.",
     "mode_badge_tooltip_ai": "Penyedia AI dikonfigurasi - latihan menggunakan AI untuk pengecoh + petunjuk. Ketuk untuk menjelajahi set konten.",
-    "mode_badge_action": "jelajahi konten"
+    "mode_badge_action": "jelajahi konten",
+    "theme_to_light": "Beralih ke tema terang",
+    "theme_to_dark": "Beralih ke tema gelap"
   },
   "import": {
     "title": "Impor percakapan",
@@ -2752,6 +2754,10 @@
       "restart_cancel": "Batal",
       "restore_result": "{applied} kartu ulasan ditautkan ulang ({skipped} sudah benar).",
       "restore_unmapped": "{unmapped} kartu tidak dapat ditautkan ulang karena pelajaran berubah lagi; kartu dibiarkan tak berubah.",
+      "unmapped_title": "Kartu ulasan tidak lagi cocok dengan pelajaran yang diperbaiki",
+      "unmapped_message": "Kami memperbaiki beberapa pelajaran bahasa Jepang, Korea, dan Tionghoa (A1) lebih dari sekali. Kartu ulasan yang dihitung di bawah ini tidak lagi cocok dengan latihan mana pun sehingga tidak dijadwalkan. Pelajari lagi pelajarannya untuk membuat kartu baru, atau mulai ulang setnya.",
+      "unmapped_cards": "Kartu yang tidak dapat ditautkan lagi: {count}",
+      "unmapped_dismiss": "Mengerti",
       "restart_result": "Set direset. Anda dapat memulai dari awal.",
       "working": "Memproses…",
       "failed": "Terjadi kesalahan. Tidak ada yang diubah; silakan coba lagi."
@@ -2770,6 +2776,7 @@
       "status": "Status",
       "source": "Sumber"
     },
+    "none_downloaded": "Kamu belum mengunduh set apa pun.",
     "filter_empty": "Tidak ada set yang cocok dengan filter aktif.",
     "filter_reset": "Atur ulang filter",
     "view": {
@@ -2861,8 +2868,8 @@
     "import_lesson": {
       "button": "Impor Pelajaran",
       "modal_title": "Impor sebuah pelajaran",
-      "choose_file": "Pilih berkas .json, .zip atau .txt",
-      "invalid": "Berkas tidak valid",
+      "choose_file": "Atau pilih berkas .json, .zip atau .txt",
+      "invalid": "Tidak dapat diimpor",
       "preview": "{title} · {lang} · {lessons} pelajaran · {exercises} latihan",
       "import": "Impor",
       "imported": "Pelajaran diimpor.",
@@ -2872,7 +2879,27 @@
       "overwrite": "Timpa",
       "copy": "Impor sebagai salinan",
       "copy_suffix": "salinan",
-      "skipped": "{n} pelajaran dilewati karena gagal validasi."
+      "skipped": "{n} pelajaran dilewati karena gagal validasi.",
+      "step": "Langkah {n} dari 3: {name}",
+      "step_insert": "Tempel",
+      "step_check": "Periksa",
+      "step_done": "Selesai",
+      "paste_label": "Tempel pelajaran",
+      "paste_hint": "Salin seluruh jawaban AI lalu tempel di sini. Teks sebelum dan sesudah kode tidak mengganggu.",
+      "paste_button": "Tempel dari papan klip",
+      "paste_blocked": "Browser tidak mengizinkan pembacaan papan klip. Ketuk kolomnya lalu tempel teks di sana.",
+      "check": "Periksa",
+      "truncated": "Jawabannya tidak lengkap. Minta seluruh pelajaran kepada AI.",
+      "looks_like_table": "Ini terlihat seperti tabel, bukan pelajaran yang sudah jadi.",
+      "continue_table": "Lanjutkan di Impor tabel",
+      "looks_like_text": "Ini teks biasa, bukan pelajaran yang sudah jadi. Di \"Buat pelajaran\", AI dapat mengubahnya menjadi pelajaran; untuk itu diperlukan kunci AI.",
+      "continue_text": "Lanjutkan di Buat pelajaran",
+      "unknown": "Tidak ada pelajaran yang ditemukan. Yang dapat ditempel: pelajaran sebagai JSON, set dalam bentuk teks, tabel, atau teks yang lebih panjang.",
+      "copy_message": "Salin pesan untuk AI",
+      "message_copied": "Pesan disalin.",
+      "message_for_ai": "Adaptive Learner tidak dapat mengimpor pelajaran: {error} Perbaiki ini lalu jawab dengan JSON yang lengkap.",
+      "done_body": "\"{title}\" sekarang ada di Pelajaran Saya.",
+      "open": "Buka pelajaran"
     },
     "import_table": {
       "button": "Impor tabel",
@@ -2935,6 +2962,7 @@
       "from_analysis": "dari analisis",
       "from_adaptive": "dari pelajaran adaptif",
       "from_imported": "diimpor",
+      "from_authored": "dibuat oleh Anda",
       "play": "Mainkan",
       "edit": "Edit",
       "delete": "Hapus",
@@ -3109,6 +3137,7 @@
     "updates_badge_action": "lihat konten",
     "intro": "Set pelajaran siap pakai yang dapat kamu gunakan tanpa kunci API. Unduhan disimpan secara lokal dan dapat digunakan secara luring setelah pengambilan pertama.",
     "sources": "Sumber",
+    "lesson": "pelajaran",
     "lessons": "pelajaran",
     "loading": "Memuat set konten…",
     "empty": "Belum ada set konten yang tersedia. Periksa koneksi jaringanmu dan segarkan, atau konfigurasikan sebuah sumber di Pengaturan.",
@@ -3474,6 +3503,7 @@
   },
   "create_lesson": {
     "book": {
+      "carried_text": "Teks yang ditempel tersimpan. Isi judul lalu lanjutkan; di langkah berikutnya teks sudah ada di kolom teks.",
       "rights_hint": "Tempel atau unggah hanya teks yang Anda miliki haknya atau yang ditujukan untuk penggunaan pribadi.",
       "heading": "Buat pelajaran dari teks",
       "intro": "Tempel satu bagian (mis. satu bab) dari buku teks Anda. AI menuliskannya kembali dengan kata-katanya sendiri sebagai teori dan membuat latihan. Tambahkan bagian lain dengan menjalankan wizard lagi.",
@@ -4862,6 +4892,7 @@
     "no_errors": "Tidak ada kesalahan tercatat - luar biasa!",
     "lesson_errors": "{count} kesalahan",
     "practice_errors": "Latih kesalahan",
+    "practice_none_open": "Saat ini tidak ada kesalahan yang terbuka.",
     "back_to_set": "Kembali ke set",
     "element_type": {
       "vocabulary": "Kosakata",

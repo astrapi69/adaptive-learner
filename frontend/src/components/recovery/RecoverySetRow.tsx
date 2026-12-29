@@ -2,7 +2,9 @@
  * One affected set inside {@link RecoveryNotice} (#2161). Owns the two
  * user-triggered choices for its set and shows the NUMERIC result (a partial
  * relink is a valid, visible outcome). Restart is destructive, so it asks for
- * an inline confirm first. After either action completes it calls ``onDone`` so
+ * an inline confirm first. A set whose cards cannot be relinked any more
+ * (#4365) gets ``onAcknowledge`` instead of ``onRestore``: it says how many
+ * cards that are and offers to confirm. After either action completes it calls ``onDone`` so
  * the parent re-assesses and the notice reflects the new state.
  */
 
@@ -16,7 +18,10 @@ type Translate = (key: string, fallback?: string) => string;
 interface RecoverySetRowProps {
   setId: string;
   cardCount: number;
-  onRestore: () => Promise<RecoveryOutcome>;
+  /** Relink the cards; absent when none of them can be relinked. */
+  onRestore?: () => Promise<RecoveryOutcome>;
+  /** The learner has read that the cards cannot be relinked. */
+  onAcknowledge?: () => void;
   onRestart: () => Promise<void>;
   onDone: () => void | Promise<void>;
   t: Translate;
@@ -34,6 +39,7 @@ export default function RecoverySetRow({
   setId,
   cardCount,
   onRestore,
+  onAcknowledge,
   onRestart,
   onDone,
   t,
@@ -41,7 +47,7 @@ export default function RecoverySetRow({
   const [busy, setBusy] = useState(false);
   const [confirmRestart, setConfirmRestart] = useState(false);
 
-  async function runRestore() {
+  async function runRestore(onRestore: () => Promise<RecoveryOutcome>) {
     setBusy(true);
     try {
       const outcome = await onRestore();
@@ -101,9 +107,12 @@ export default function RecoverySetRow({
     >
       <span className="font-medium text-fg-primary">{label}</span>
       <span className="text-fg-muted">
-        {t(
-          "content.recovery.set_cards",
-          "{count} affected review cards",
+        {(onRestore
+          ? t("content.recovery.set_cards", "{count} affected review cards")
+          : t(
+              "content.recovery.unmapped_cards",
+              "Cards that can no longer be relinked: {count}",
+            )
         ).replace("{count}", String(cardCount))}
       </span>
       <span className="flex-1" />
@@ -136,17 +145,33 @@ export default function RecoverySetRow({
         </>
       ) : (
         <>
-          <button
-            type="button"
-            className="rounded-md bg-accent px-3 py-1 font-medium text-accent-fg transition-colors hover:opacity-90 disabled:opacity-60"
-            onClick={runRestore}
-            disabled={busy}
-            data-testid={`recovery-restore-${setId}`}
-          >
-            {busy
-              ? t("content.recovery.working", "Working…")
-              : t("content.recovery.restore", "Relink review cards")}
-          </button>
+          {onRestore && (
+            <button
+              type="button"
+              className="rounded-md bg-accent px-3 py-1 font-medium text-accent-fg transition-colors hover:opacity-90 disabled:opacity-60"
+              onClick={() => runRestore(onRestore)}
+              disabled={busy}
+              data-testid={`recovery-restore-${setId}`}
+            >
+              {busy
+                ? t("content.recovery.working", "Working…")
+                : t("content.recovery.restore", "Relink review cards")}
+            </button>
+          )}
+          {onAcknowledge && (
+            <button
+              type="button"
+              className="rounded-md bg-accent px-3 py-1 font-medium text-accent-fg transition-colors hover:opacity-90 disabled:opacity-60"
+              onClick={() => {
+                onAcknowledge();
+                void onDone();
+              }}
+              disabled={busy}
+              data-testid={`recovery-acknowledge-${setId}`}
+            >
+              {t("content.recovery.unmapped_dismiss", "Got it")}
+            </button>
+          )}
           <button
             type="button"
             className="rounded-md border border-border px-3 py-1 text-fg-primary transition-colors hover:bg-bg-elevated disabled:opacity-60"

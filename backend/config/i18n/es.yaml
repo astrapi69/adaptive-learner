@@ -90,6 +90,8 @@ nav:
   mode_badge_tooltip_content: "Sin clave API configurada - solo contenido predefinido. Añade una clave en Ajustes para activar funciones de IA."
   mode_badge_tooltip_ai: "Proveedor de IA configurado - los ejercicios usan IA para distractores y pistas. Pulsa para explorar los sets."
   mode_badge_action: "explorar contenido"
+  theme_to_light: "Cambiar al tema claro"
+  theme_to_dark: "Cambiar al tema oscuro"
 import:
   title: Importar una conversación
   subtitle: Pega o sube una conversación con ChatGPT, Claude o Gemini y obtén al instante ideas de aprendizaje.
@@ -2556,6 +2558,10 @@ content:
     restart_cancel: 'Cancelar'
     restore_result: 'Se volvieron a vincular {applied} tarjetas de repaso ({skipped} ya eran correctas).'
     restore_unmapped: 'No se pudieron volver a vincular {unmapped} tarjetas porque la lección volvió a cambiar; se dejaron sin cambios.'
+    unmapped_title: 'Las tarjetas de repaso ya no coinciden con las lecciones corregidas'
+    unmapped_message: 'Corregimos algunas lecciones de japonés, coreano y chino (A1) más de una vez. Las tarjetas de repaso contadas abajo ya no coinciden con ningún ejercicio, por lo que no se programan. Vuelve a estudiar la lección para crear tarjetas nuevas o empieza el conjunto de nuevo.'
+    unmapped_cards: 'Tarjetas que ya no se pueden vincular: {count}'
+    unmapped_dismiss: 'Entendido'
     restart_result: 'Conjunto reiniciado. Puedes empezar desde el principio.'
     working: 'Procesando…'
     failed: 'Algo salió mal. No se cambió nada; inténtalo de nuevo.'
@@ -2570,6 +2576,7 @@ content:
   filter_menu:
     status: "Estado"
     source: "Fuente"
+  none_downloaded: "Aún no has descargado ningún set."
   filter_empty: "Ningún set coincide con los filtros activos."
   filter_reset: "Restablecer filtros"
   view:
@@ -2650,9 +2657,9 @@ content:
   import_lesson:
     button: "Importar lección"
     modal_title: "Importar una lección"
-    choose_file: "Elige un archivo .json, .zip o .txt"
-    invalid: "Archivo no válido"
-    preview: "{title} · {lang} · {lessons} lecciones · {exercises} ejercicios"
+    choose_file: "O elige un archivo .json, .zip o .txt"
+    invalid: "No se puede importar"
+    preview: "{title} · {lang} · Lecciones: {lessons} · Ejercicios: {exercises}"
     import: "Importar"
     imported: "Lección importada."
     failed: "No se pudo importar la lección."
@@ -2662,6 +2669,26 @@ content:
     copy: "Importar como copia"
     copy_suffix: "copia"
     skipped: "{n} lección(es) omitida(s) porque no superaron la validación."
+    step: "Paso {n} de 3: {name}"
+    step_insert: "Pegar"
+    step_check: "Comprobar"
+    step_done: "Listo"
+    paste_label: "Pega la lección"
+    paste_hint: "Copia la respuesta completa de la IA y pégala aquí. El texto antes y después del código no molesta."
+    paste_button: "Pegar desde el portapapeles"
+    paste_blocked: "El navegador no permite leer el portapapeles. Toca el campo y pega el texto allí."
+    check: "Comprobar"
+    truncated: "La respuesta está incompleta. Pide a la IA la lección entera."
+    looks_like_table: "Esto parece una tabla, no una lección terminada."
+    continue_table: "Continuar en Importar tabla"
+    looks_like_text: "Esto es texto corrido, no una lección terminada. En «Crear una lección» la IA puede convertirlo en una; para eso necesitas una clave de IA."
+    continue_text: "Continuar en Crear una lección"
+    unknown: "No se encontró ninguna lección. Puedes pegar una lección como JSON, un conjunto en forma de texto, una tabla o un texto más largo."
+    copy_message: "Copiar el mensaje para la IA"
+    message_copied: "Mensaje copiado."
+    message_for_ai: "Adaptive Learner no pudo importar la lección: {error} Corrígelo y responde con el JSON completo."
+    done_body: "«{title}» está ahora en Mis lecciones."
+    open: "Abrir la lección"
   import_table:
     button: "Importar tabla"
     modal_title: "Importar una tabla"
@@ -2721,6 +2748,7 @@ content:
     from_analysis: "de análisis"
     from_adaptive: "de lección adaptativa"
     from_imported: "importada"
+    from_authored: "creada por ti"
     play: "Jugar"
     edit: "Editar"
     delete: "Eliminar"
@@ -2882,6 +2910,7 @@ content:
   updates_badge_action: "ver contenido"
   intro: "Sets de lecciones prediseñados que puedes usar sin clave API. Las descargas se almacenan localmente y funcionan sin conexión tras la primera descarga."
   sources: "Fuentes"
+  lesson: "lección"
   lessons: "lecciones"
   loading: "Cargando sets de contenido…"
   empty: "Aún no hay sets disponibles. Comprueba tu conexión y refresca, o configura una fuente en Ajustes."
@@ -3202,6 +3231,7 @@ missions:
 
 create_lesson:
   book:
+    carried_text: "Tu texto pegado se conserva. Escribe un título y continúa; en el siguiente paso estará en el campo de texto."
     rights_hint: "Pega o sube solo textos sobre los que tengas derechos o que sean para uso personal."
     heading: "Crear una lección a partir de texto"
     intro: "Pega una sección (p. ej. un capítulo) de tu libro de texto. La IA lo reescribe con sus propias palabras como teoría y genera ejercicios. Añade otra sección ejecutando el asistente de nuevo."
@@ -4473,6 +4503,7 @@ set_summary:
   no_errors: "Sin errores registrados. ¡Excelente!"
   lesson_errors: "{count} errores"
   practice_errors: "Practicar errores"
+  practice_none_open: "Ahora no hay errores pendientes."
   back_to_set: "Volver al set"
   element_type:
     vocabulary: "Vocabulario"

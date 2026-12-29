@@ -197,6 +197,79 @@ describe("MyLessonsSection origin badges (#3933)", () => {
   });
 });
 
+describe("MyLessonsSection origin label + lesson count (#4340)", () => {
+  it("labels a self-authored lesson 'created by you' and uses singular 'lesson'", () => {
+    render(
+      <MyLessonsSection
+        userSets={[entry({ domain: "authored", lesson_count: 1 })]}
+        communitySharingEnabled={false}
+        onOpen={vi.fn()}
+        onEdit={vi.fn()}
+        onExportJson={vi.fn()}
+        onExportSet={vi.fn()}
+        onSendSet={vi.fn()}
+        onShare={vi.fn()}
+        onDelete={vi.fn()}
+        onPlayLessonFile={vi.fn()}
+        onEditLessonFile={vi.fn()}
+        onRequestDeleteLesson={vi.fn()}
+        onRequestBulkDeleteLesson={vi.fn()}
+        onCreateLesson={vi.fn()}
+        selectMode={false}
+        selectedCount={0}
+        isSelected={() => false}
+        onToggleSelectMode={vi.fn()}
+        onToggleSelect={vi.fn()}
+        onOpenCombine={vi.fn()}
+      />,
+      { wrapper: DexieFeatureWrapper },
+    );
+    expect(
+      screen.getByText(/FR · 1 lesson · created by you/),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/from analysis/)).toBeNull();
+    expect(screen.queryByText(/1 lessons/)).toBeNull();
+  });
+
+  it("shows plural 'lessons' for a two-lesson self-authored set", () => {
+    render(
+      <MyLessonsSection
+        userSets={[entry({ domain: "authored", lesson_count: 2 })]}
+        communitySharingEnabled={false}
+        onOpen={vi.fn()}
+        onEdit={vi.fn()}
+        onExportJson={vi.fn()}
+        onExportSet={vi.fn()}
+        onSendSet={vi.fn()}
+        onShare={vi.fn()}
+        onDelete={vi.fn()}
+        onPlayLessonFile={vi.fn()}
+        onEditLessonFile={vi.fn()}
+        onRequestDeleteLesson={vi.fn()}
+        onRequestBulkDeleteLesson={vi.fn()}
+        onCreateLesson={vi.fn()}
+        selectMode={false}
+        selectedCount={0}
+        isSelected={() => false}
+        onToggleSelectMode={vi.fn()}
+        onToggleSelect={vi.fn()}
+        onOpenCombine={vi.fn()}
+      />,
+      { wrapper: DexieFeatureWrapper },
+    );
+    expect(
+      screen.getByText(/FR · 2 lessons · created by you/),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps 'from analysis' and singular 'lesson' for an analysis-origin lesson", () => {
+    renderSection();
+    expect(
+      screen.getByText(/FR · 1 lesson · from analysis/),
+    ).toBeInTheDocument();
+  });
+});
+
 describe("MyLessonsSection AI check (AIV-07, #3060)", () => {
   function renderWithAiCheck(over: {
     onAiCheck?: (e: ReturnType<typeof entry>) => void;

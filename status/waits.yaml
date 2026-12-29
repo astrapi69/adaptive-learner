@@ -16,10 +16,28 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
+  adaptive-learner#4373:
+    summary: "CI: the Dexie smoke is at its 20-minute limit, split it into two jobs"
+    waits: nothing
+    detail: "Run 52551950379 on 2026-12-29 passed all 249 tests and was still cancelled at the limit while uploading its report."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4373
+    checked: 2026-12-29
+  adaptive-learner#4366:
+    summary: "Diagnostics: the number of recorded events stands still while the page is open"
+    waits: nothing
+    detail: "Nothing blocks it; the issue names the cause and the fix."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4366
+    checked: 2026-12-29
+  adaptive-learner#4357:
+    summary: "manual test plan: keep only what needs a person"
+    waits: nothing
+    detail: "Waves 1 to 3 of 5 are done: 232 cases moved to the page of cases checked by a test. Next: rewrite what needs a person, then automate."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4357
+    checked: 2026-12-29
   adaptive-learner#4352:
     summary: "make dev prints 'Backend ready' whether or not its backend started"
     waits: nothing
-    detail: "Nothing blocks it; planned for after v2.20.0."
+    detail: "Nothing blocks it; v2.20.0 is published."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4352
     checked: 2026-12-28
   adaptive-learner#4351:
@@ -31,7 +49,7 @@ issues:
   adaptive-learner#4350:
     summary: "comparing backups of two servers lists differences although the content is the same"
     waits: nothing
-    detail: "Nothing blocks it; planned for after v2.20.0."
+    detail: "Nothing blocks it; v2.20.0 is published."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4350
     checked: 2026-12-28
   adaptive-learner#4349:
@@ -43,7 +61,7 @@ issues:
   adaptive-learner#4348:
     summary: "the notice about corrected lessons names the set in English"
     waits: nothing
-    detail: "Nothing blocks it; planned for after v2.20.0."
+    detail: "Nothing blocks it; v2.20.0 is published."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4348
     checked: 2026-12-28
   adaptive-learner#4347:
@@ -55,75 +73,33 @@ issues:
   adaptive-learner#4346:
     summary: "after a restore on the first screen the restored theme shows only later"
     waits: nothing
-    detail: "Nothing blocks it; planned for after v2.20.0."
+    detail: "Nothing blocks it; v2.20.0 is published."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4346
-    checked: 2026-12-28
-  adaptive-learner#4345:
-    summary: "the theme button is announced in English in every language"
-    waits: nothing
-    detail: "Nothing blocks it; planned for after v2.20.0."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4345
-    checked: 2026-12-28
-  adaptive-learner#4344:
-    summary: "'Downloaded sets' in the list view also lists sets never downloaded"
-    waits: nothing
-    detail: "Nothing blocks it; planned for after v2.20.0."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4344
     checked: 2026-12-28
   adaptive-learner#4343:
     summary: "small wording and colour slips in the lesson editor and player"
     waits: nothing
-    detail: "Nothing blocks it; planned for after v2.20.0."
+    detail: "Nothing blocks it; v2.20.0 is published."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4343
     checked: 2026-12-28
   adaptive-learner#4342:
     summary: "cards in My lessons have about 200 px of empty space on a phone"
     waits: nothing
-    detail: "Nothing blocks it; planned for after v2.20.0."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4342
-    checked: 2026-12-28
+    detail: "The fix is in #4378, not merged yet."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4378
+    checked: 2026-12-29
   adaptive-learner#4341:
     summary: "the lesson wizard asks for more cards although there are enough"
     waits: nothing
-    detail: "Nothing blocks it; planned for after v2.20.0."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4341
-    checked: 2026-12-28
-  adaptive-learner#4340:
-    summary: "My lessons calls every own lesson 'from analysis' and counts '1 lessons'"
-    waits: nothing
-    detail: "Nothing blocks it; planned for after v2.20.0."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4340
-    checked: 2026-12-28
-  adaptive-learner#4339:
-    summary: "a disabled button never shows its reason"
-    waits: nothing
-    detail: "Nothing blocks it; planned for after v2.20.0."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4339
-    checked: 2026-12-28
-  adaptive-learner#4338:
-    summary: "the topic field on the first form has no accessible name"
-    waits: nothing
-    detail: "Nothing blocks it; planned for after v2.20.0."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4338
-    checked: 2026-12-28
-  adaptive-learner#4332:
-    summary: "'Practise mistakes' is active although no mistake is open"
-    waits: external
-    detail: "The fix is ready in #4333 and is merged once v2.20.0 is published."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4332#issuecomment-8146553362
-    checked: 2026-12-28
-  adaptive-learner#4294:
-    summary: "CI: record which files each backend test really opens"
-    waits: nothing
-    detail: "It was held back until #4291 was done; that merged in #4299 on 2026-12-26."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4299
-    checked: 2026-12-26
+    detail: "The fix is in #4369; one change asked for in its review is still missing."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4369
+    checked: 2026-12-29
   adaptive-learner#4233:
     summary: "the application layer between the UI and getStorage(), one use case at a time"
     waits: nothing
-    detail: "The first use case (the restore) merged in #4237 on 2026-12-24; each further flow moves when a change touches it, as architecture.md 'Use cases and layer direction' says."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4237
-    checked: 2026-12-24
+    detail: "Four flows have moved: the restore (#4237), the table import and the set download (#4337), and the lesson import (#4374); each further flow moves when a change touches it, as architecture.md 'Use cases and layer direction' says."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4374
+    checked: 2026-12-29
   adaptive-learner#4252:
     summary: "content: verify the set ZIP round trip with images across two devices"
     waits: external
@@ -139,9 +115,9 @@ issues:
   adaptive-learner#3927:
     summary: "pattern drill: a cloze with worked examples, answered by typing or word tiles"
     waits: external
-    detail: "The word bank (#4314) and the answer-form choice (#4319) are in; the pilot drill is a draft in the content repository (#269 there). It waits for the app release after 2.19.0: the server version of 2.19.0 rejects the whole lesson."
+    detail: "The word bank (#4314) and the answer-form choice (#4319) are in; the pilot drill is a draft in the content repository (#269 there). The app release it needed is out (v2.20.0, 2026-12-29); left are the owner's merge there and a check on a real device."
     evidence: https://github.com/astrapi69/adaptive-learner-content/pull/269
-    checked: 2026-12-27
+    checked: 2026-12-29
   adaptive-learner#4313:
     summary: "pinned tests, the rest: class strings, tuning values, ids that are gone"
     waits: nothing

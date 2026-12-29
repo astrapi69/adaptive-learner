@@ -1,7 +1,7 @@
 /**
  * EXP-046 item 4 / #2655 — derivation recording on fork.
  *
- * Every "save as a copy" path (``ImportLessonModal``,
+ * Every "save as a copy" path (``importLessonSet``,
  * ``CreateLesson.saveCopy``, ``useEditAsCopy``) forks a set — foreign or
  * the learner's own — into a new user-generated copy. This module is the
  * single place that decides what provenance the fork carries forward, so
@@ -42,7 +42,7 @@ export function withVariationOf(
 
 /** Stamp ``variation_of`` on every forked lesson, pointing at the
  *  lesson's own id. Use this when the fork path does NOT remap lesson
- *  ids (``ImportLessonModal``, ``useEditAsCopy`` — #1740 / #2654), so
+ *  ids (``importLessonSet``, ``useEditAsCopy`` — #1740 / #2654), so
  *  the unchanged id IS the original lesson's id within its (now former)
  *  parent set — exactly what the schema field documents ("holds the
  *  original lesson's id"). Returns new lesson objects; the input array

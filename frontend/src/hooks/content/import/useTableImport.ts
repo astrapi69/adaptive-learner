@@ -31,6 +31,8 @@ import { useI18n } from "../../ui/useI18n";
 export interface UseTableImportOptions {
   /** Called after the set is saved. */
   onImported: () => void;
+  /** A table the dialog starts with, for example one pasted elsewhere. */
+  initialText?: string;
 }
 
 /** The learner's language and the first other one. */
@@ -62,11 +64,15 @@ async function readImages(files: readonly File[]): Promise<{
 }
 
 /** Drive the table import dialog. */
-export function useTableImport({ onImported }: UseTableImportOptions) {
+export function useTableImport({
+  onImported,
+  initialText = "",
+}: UseTableImportOptions) {
   const { t, lang } = useI18n();
-  const [text, setTextState] = useState("");
-  const [hasHeader, setHasHeader] = useState(false);
-  const [roles, setRoles] = useState<ColumnRole[]>([]);
+  const [text, setTextState] = useState(initialText);
+  const [initial] = useState(() => detectColumns(parseTable(initialText)));
+  const [hasHeader, setHasHeader] = useState(initial.hasHeader);
+  const [roles, setRoles] = useState<ColumnRole[]>(initial.roles);
   const [images, setImages] = useState<Map<string, string>>(new Map());
   const [title, setTitle] = useState("");
   const [pair, setPair] = useState(() => defaultPair(lang));

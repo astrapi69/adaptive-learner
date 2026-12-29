@@ -1,5 +1,7 @@
 # Testplan: Content Quality (Native Speaker Sample) — PRIO 3
 
+New here? First read [Before the first test case](../testplan-adaptive-learner-en.md#before-the-first-test-case).
+
 - **PRIO**: 3
 - **Issues**: #2355, #2364
 - **Status**: open

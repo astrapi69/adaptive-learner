@@ -37,7 +37,7 @@ async function openClozeEditor(page: Page) {
 }
 
 for (const width of [375, 1080]) {
-  test(`#3927 - a word bank made in the wizard is played with tiles at ${width} px`, async ({
+  test(`TC-1068: a word bank made in the wizard is played with tiles at ${width} px (#3927)`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });

@@ -1,5 +1,7 @@
 # Testplan: Content-Qualität (Native-Speaker Stichprobe) — PRIO 3
 
+Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vor-dem-ersten-testfall).
+
 - **PRIO**: 3
 - **Issues**: #2355, #2364
 - **Stand**: offen

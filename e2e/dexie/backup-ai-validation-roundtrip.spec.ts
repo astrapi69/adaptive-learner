@@ -70,7 +70,7 @@ async function reportStore(page: Page, action: "put" | "clear" | "get"): Promise
 }
 
 test.describe("Backup - AI content-check reports round trip (Dexie, #3412)", () => {
-    test("a cached report and its signature fields come back after a wipe", async ({page}) => {
+    test("TC-0954: a cached report and its signature fields come back after a wipe", async ({page}) => {
         const errors: string[] = [];
         page.on("pageerror", (e) => errors.push(e.message));
         await page.addInitScript(() => {

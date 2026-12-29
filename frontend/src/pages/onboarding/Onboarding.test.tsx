@@ -115,6 +115,22 @@ describe("Onboarding page", () => {
     expect(screen.queryByTestId("onboarding-daily-minutes")).toBeNull();
   });
 
+  it.each([
+    ["the name field", /^Your name/, "onboarding-name"],
+    ["the topic field", /^Topic/, "onboarding-topic"],
+  ])("finds %s by its label (#4338)", (_field, label, testId) => {
+    renderOnboarding();
+    expect(screen.getByLabelText(label)).toBe(screen.getByTestId(testId));
+  });
+
+  it("ties the topic label to the field, not to the help icon (#4338)", () => {
+    renderOnboarding();
+    const topicField = screen.getByTestId("onboarding-topic");
+    const [label] = (topicField as HTMLInputElement).labels ?? [];
+    expect(label?.control).toBe(topicField);
+    expect(label?.querySelector("button")).toBeNull();
+  });
+
   it("keeps the Topic help icon out of the tab order so Tab flows Name -> Topic (#175)", () => {
     renderOnboarding();
     // The help icon sits between the Name and Topic inputs in the

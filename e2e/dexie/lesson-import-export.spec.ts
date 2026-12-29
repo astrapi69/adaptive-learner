@@ -141,6 +141,7 @@ test.describe("Lesson file import/export (#1672)", () => {
         await openModalAndUpload(page, savedPath);
         await expect(page.getByTestId("import-lesson-collision")).toHaveCount(0);
         await page.getByTestId("import-lesson-confirm").click();
+        await page.getByTestId("import-lesson-close").click();
         await expect(page.getByTestId("import-lesson-modal")).toHaveCount(0, {
             timeout: 15000,
         });
@@ -163,6 +164,7 @@ test.describe("Lesson file import/export (#1672)", () => {
         // 3a. "Import as copy" → a NEW My-Lessons entry (distinct ``…-copy``
         //     set id), so the list settles at three.
         await page.getByTestId("import-lesson-copy").click();
+        await page.getByTestId("import-lesson-close").click();
         await expect(page.getByTestId("import-lesson-modal")).toHaveCount(0, {
             timeout: 15000,
         });
@@ -179,6 +181,7 @@ test.describe("Lesson file import/export (#1672)", () => {
             timeout: 10000,
         });
         await page.getByTestId("import-lesson-overwrite").click();
+        await page.getByTestId("import-lesson-close").click();
         await expect(page.getByTestId("import-lesson-modal")).toHaveCount(0, {
             timeout: 15000,
         });
@@ -200,6 +203,7 @@ test.describe("Lesson file import/export (#1672)", () => {
         // The valid lesson previews; the skipped-report announces the invalid one.
         await expect(page.getByTestId("import-lesson-skipped")).toBeVisible();
         await page.getByTestId("import-lesson-confirm").click();
+        await page.getByTestId("import-lesson-close").click();
         await expect(page.getByTestId("import-lesson-modal")).toHaveCount(0, {
             timeout: 15000,
         });

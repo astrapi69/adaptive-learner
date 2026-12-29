@@ -77,7 +77,7 @@ function renderPanel(
   props: Partial<ComponentProps<typeof ContentBrowsePanel>> = {},
 ) {
   const defaults: ComponentProps<typeof ContentBrowsePanel> = {
-    hasDownloadedSets: true,
+    hasSets: true,
     visibleSets: [entry("a"), entry("b")],
     viewMode: "grid",
     onViewModeChange: vi.fn(),
@@ -96,10 +96,18 @@ function renderPanel(
 }
 
 describe("ContentBrowsePanel", () => {
-  it("shows the empty state when nothing is downloaded", () => {
-    renderPanel({ hasDownloadedSets: false, visibleSets: [] });
+  it("shows the empty state when no source offers a set", () => {
+    renderPanel({ hasSets: false, visibleSets: [] });
     expect(screen.getByTestId("content-empty")).toBeInTheDocument();
     expect(screen.queryByTestId("content-select-all-row")).toBeNull();
+  });
+
+  it("says that nothing is downloaded, not that a filter hides it (#4344)", () => {
+    renderPanel({ visibleSets: [], noneDownloaded: true, viewMode: "list" });
+    expect(screen.getByTestId("content-none-downloaded")).toBeInTheDocument();
+    expect(screen.queryByTestId("content-filter-empty")).toBeNull();
+    // The way to the grid, where the sets can be downloaded, stays open.
+    expect(screen.getByTestId("content-view-grid")).toBeInTheDocument();
   });
 
   it("shows the filter-empty state with a working reset (#1386)", () => {

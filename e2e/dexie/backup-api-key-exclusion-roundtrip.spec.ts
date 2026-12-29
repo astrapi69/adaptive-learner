@@ -128,7 +128,7 @@ async function importFile(page: Page, name: string, bytes: Uint8Array): Promise<
 }
 
 test.describe("Backup - API keys never travel, content-verified (Dexie, #3367)", () => {
-    test("the exported .alb carries no stored key; importing a key-carrying file changes no key", async ({
+    test("TC-0076: the exported .alb carries no stored key; importing a key-carrying file changes no key", async ({
         page,
     }) => {
         const errors: string[] = [];
