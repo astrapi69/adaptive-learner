@@ -48,9 +48,9 @@ for the current catalog.
 ## Lesson modes
 
 You can play a single lesson - or a whole set - in different
-**modes**. The chosen mode is remembered as your default and is
-stored on the attempt, so progress and statistics know how you
-practised:
+**modes**. A mode you pick in a lesson applies to that lesson; your
+default mode is set in the settings (see below). The mode is stored on
+the attempt, so progress and statistics know how you practised:
 
 - **Practice** - the relaxed default. Every learning aid stays on:
   hints, the theory recap, auto-read, and the solution reveal.
@@ -58,30 +58,31 @@ practised:
   recap, auto-read, and the solution reveal are hidden; feedback is
   delayed to the end, where you get a dedicated **result view** with
   a **pass/fail verdict** against a configurable **pass threshold**
-  and a **bonus XP** reward for passing. If the set brings its own
-  evaluation rules, the exam uses them instead of your pass
-  threshold: pass/fail at the set's mark, a grade, or a percent
-  with a recommended mark. The result view then says that the
-  set's rules were applied. Before the first answer a notice
-  reminds you that you only see at the end whether an answer was
-  right, and that you cannot go back.
-- **Timed ("Auf Zeit")** - a countdown per exercise. Difficulty is
+  and **50% more XP** than in practice, whether you pass or not. If
+  the set brings its own evaluation rules, the exam uses them
+  instead of your pass threshold: pass/fail at the set's mark, a
+  grade, or a percent with a recommended mark. The result view then
+  says that the set's rules were applied. Before the first answer a
+  notice reminds you that you only see at the end whether an answer
+  was right, and that you cannot go back.
+- **Timed** - a countdown per exercise. Difficulty is
   selectable: **Relaxed** (2× time), **Normal**, or **Fast**
   (0.7× time). When time runs out the answer locks; at the end you
   get timing stats (answered in time, average / fastest / slowest).
-- **Train errors ("Fehler trainieren")** - replays only the
+- **Train errors** - replays only the
   exercises you previously got wrong. The entry point is gated and
   appears once you have mistakes to train.
 - **Reverse** - flips the exercise direction (e.g. produce instead
   of recognise). Exercise types that cannot be reversed are shown in
   their original format.
-- **Shuffle ("Zufall")** - interleaves and shuffles the order so you
+- **Shuffle** - interleaves and shuffles the order so you
   cannot rely on pure muscle memory.
 - **Endless** - keeps serving exercises continuously for an
   open-ended practice run.
 
-You can set a **default mode** (and the exam pass threshold and
-timed difficulty) under **Settings → Learning**.
+Under **Settings > Learning > Lesson mode** you set the **default
+mode** (Practice, Exam or Timed), the exam pass threshold and the
+timed difficulty.
 
 ---
 
@@ -246,12 +247,12 @@ button directly under the heading, without changing the setting. The
 
 ### Exporting the result
 
-The summary offers **"Copy result"** and **"Save as file"**. Both
-produce a **Markdown report** with your score, a mistake-by-mistake
-breakdown (your answer + the correct answer) and the still-weak
-areas. The report is suitable for pasting into an AI assistant
-that can help you specifically. The export is a pure builder with
-no backend and works in both storage modes.
+In the **Detailed evaluation** the summary offers **"Copy result"**
+and **"Save as file"**. Both produce a **Markdown report** with your
+score, a mistake-by-mistake breakdown (your answer + the correct
+answer) and the still-weak areas. The report is suitable for pasting
+into an AI assistant that can help you specifically. The export is a
+pure builder with no backend and works in both storage modes.
 
 ---
 

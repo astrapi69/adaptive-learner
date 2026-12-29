@@ -20,34 +20,28 @@ Boot for Java devs", "Lead guitar fundamentals").
 
 ## Creating a curriculum
 
-The Curriculum page lists every curriculum you own. The
-"Create curriculum" form takes a title + optional description
-+ optional language; pressing Create opens the new curriculum
-view immediately.
+Type a title and press **Create curriculum**. You can add a
+description afterwards with **Add description**. If you have
+several curricula, choose one under **Active curriculum**.
 
 ## The topic tree
 
-The left side of the curriculum view shows the topic tree,
-drag-and-drop reorderable (touch-friendly on mobile too).
-Click a topic to drill in; the breadcrumb under the heading
-shows the path back to the root.
+The first card shows the topic tree. Click the triangle next to
+a topic to open or close its subtopics.
 
-- **Add topic** at the root level - sibling of every existing
-  top-level topic.
-- **Add subtopic** under the currently-focused topic.
-- **Rename** by clicking the title in edit mode.
-- **Delete** removes the topic AND its descendants (Dexie
-  mode handles the cascade in a single transaction; API mode
-  delegates to the backend).
+- **Add root topic** adds a topic at the top level.
+- **+** on a topic adds a subtopic to it.
+- The pencil renames a topic.
+- **Delete** (the ✕ on a topic) removes only this topic. Its
+  subtopics stay and become top-level topics.
 
 The tree is just metadata; topics don't have content of their
 own. Content lives in lessons.
 
 ## Lessons
 
-The right side of the curriculum view is the lesson list,
-ordered by `order_index`. Each row shows the lesson title and
-a snippet of its content; clicking opens the lesson editor.
+Below the tree is the lesson list. Each lesson shows its title
+and its content; the pencil opens the editor.
 
 The lesson editor is **TipTap rich text**:
 bold / italic / underline / strike, headings (H1-H3), bullet
@@ -67,11 +61,9 @@ passes through verbatim.
 
 ## How curricula connect to sessions
 
-Sessions can be seeded from a chat-history import or from
-scratch. The conversation analyzer (`/api/imports`) extracts
-a `suggested_curriculum` field; one click on the analyzed
-import seeds a Curriculum with topics + lessons matching the
-gaps the AI identified.
+After the analysis of an imported chat, **Create curriculum**
+makes a curriculum with one topic for each suggestion. You add
+the lessons yourself.
 
 The session AI does not (yet) auto-pull individual lesson
 content into the system prompt - that's a deliberate hold

@@ -58,10 +58,11 @@ KI-Anbieter außerhalb des Browsers sitzt.
 - **Einen modernen Browser** (Chrome 100+, Firefox 100+, Safari
   17+, Edge 100+). Die App nutzt IndexedDB, Service-Worker und
   modernes JavaScript.
-- **Einen KI-API-Schlüssel** für mindestens einen Anbieter:
-  Anthropic, OpenAI oder Google Gemini in der Browser-Version; die
-  Desktop-App bietet zusätzlich Perplexity. Die kostenlosen Kontingente reichen meist zum Einstieg; siehe
-  [Einstellungen](settings.md) für die Schlüssel-Einrichtung.
+- **Optional: ein KI-API-Schlüssel.** Lektionen funktionieren ohne.
+  Du brauchst einen Schlüssel nur für KI-Funktionen wie die
+  Tutorsitzung: Anthropic, OpenAI oder Google Gemini in der
+  Browser-Version; die Desktop-App bietet zusätzlich Perplexity.
+  Siehe [Einstellungen](settings.md) für die Einrichtung.
 
 ## Die ersten fünf Minuten
 
@@ -90,20 +91,21 @@ KI-Anbieter außerhalb des Browsers sitzt.
    `~/.config/adaptive_learner/secrets.yaml`), mach den
    optionalen [Lerntyp-Test](assessment.md) und starte eine
    [Lernsitzung](learning-session.md).
-5. **Dein Ergebnis sichern.** Aus der Lektions-Zusammenfassung
-   kannst du das Ergebnis als Markdown kopieren oder als Datei
-   speichern, und unter **Einstellungen → Daten** ein
-   [Backup](../features/backup.md) erstellen.
+5. **Dein Ergebnis sichern.** Öffne in der Lektions-Zusammenfassung
+   die **Ausführliche Auswertung**. Dort kannst du das Ergebnis als
+   Markdown kopieren oder als Datei speichern. Unter
+   **Einstellungen > Daten** erstellst du ein
+   [Backup](../features/backup.md).
 
 ## Eigenen KI-Schlüssel mitbringen
 
 Adaptive Learner ist **Bring-your-own-Key (BYOK)**. Ist kein
-Schlüssel gesetzt, zeigt das Dashboard eine einzelne einladende
-**„KI-Schlüssel hinzufügen"**-Karte, die zu den KI-Einstellungen
-führt. Hinterlege einen Schlüssel für Claude, OpenAI oder Gemini, um
-die KI-Funktionen freizuschalten (Tutorsitzung, Chat-Analyse,
-Übungsgenerierung). Deine Schlüssel werden **lokal** auf deinem
-Gerät gespeichert.
+Schlüssel gesetzt, zeigt das Dashboard die Karte **„KI-Hilfe
+freischalten (optional)"**; ihr Button **„Jetzt verbinden"** führt
+zu den KI-Einstellungen. Hinterlege einen Schlüssel für Claude,
+OpenAI oder Gemini, um die KI-Funktionen freizuschalten
+(Tutorsitzung, Chat-Analyse, Übungsgenerierung). Deine Schlüssel
+werden **lokal** auf deinem Gerät gespeichert.
 
 ## Wie es weitergeht
 

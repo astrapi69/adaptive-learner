@@ -54,29 +54,29 @@ für den aktuellen Katalog.
 ## Lernmodi
 
 Du kannst eine einzelne Lektion - oder einen ganzen Satz -
-in verschiedenen **Modi** spielen. Der gewählte Modus wird
-als deine Voreinstellung gemerkt und auf dem Versuch
-gespeichert, sodass Fortschritt und Statistik wissen, wie
-du geübt hast:
+in verschiedenen **Modi** spielen. Ein Modus, den du in einer
+Lektion wählst, gilt für diese Lektion; deinen Standardmodus
+legst du in den Einstellungen fest (siehe unten). Der Modus wird
+am Versuch gespeichert, sodass Fortschritt und Statistik wissen,
+wie du geübt hast:
 
-- **Üben (Practice)** - der entspannte Standardmodus. Alle
+- **Üben** - der entspannte Standardmodus. Alle
   Lernhilfen bleiben an: Hinweise, die Theorie-Wiederholung,
   das Vorlesen und das Aufdecken der Lösung.
-- **Prüfung (Exam)** - Abruf unter realistischen
-  Bedingungen. Hinweise, Theorie-Wiederholung, Vorlesen und
-  das Aufdecken der Lösung sind ausgeblendet; das Feedback
-  kommt gebündelt am Ende, mit einer eigenen
-  **Ergebnisansicht**, einem **Bestanden/Nicht-bestanden-
-  Urteil** gegen eine konfigurierbare **Bestehensschwelle**
-  und einem **Bonus-XP** für das Bestehen. Bringt das Set
-  eigene Bewertungsregeln mit, gelten in der Prüfung diese
-  statt deiner Bestehensschwelle: ein Bestanden/Nicht-bestanden
-  mit der Grenze des Sets, eine Note oder ein Prozentwert mit
-  empfohlener Grenze. Die Ergebnisansicht sagt dann, dass die
-  Regeln des Sets angewendet wurden. Vor der ersten Antwort
-  erinnert ein Hinweis daran, dass du erst am Ende siehst, ob
-  eine Antwort richtig war, und nicht zurückblättern kannst.
-- **Auf Zeit (Timed)** - ein Countdown pro Übung. Die
+- **Prüfen** - Abruf unter realistischen Bedingungen. Hinweise,
+  Theorie-Wiederholung, Vorlesen und das Aufdecken der Lösung sind
+  ausgeblendet; das Feedback kommt gebündelt am Ende, mit einer
+  eigenen **Ergebnisansicht**, einem
+  **Bestanden/Nicht-bestanden-Urteil** gegen eine konfigurierbare
+  **Bestehensschwelle** und **50 % mehr XP** als beim Üben, ob du
+  bestehst oder nicht. Bringt das Set eigene Bewertungsregeln mit,
+  gelten in der Prüfung diese statt deiner Bestehensschwelle: ein
+  Bestanden/Nicht-bestanden mit der Grenze des Sets, eine Note oder
+  ein Prozentwert mit empfohlener Grenze. Die Ergebnisansicht sagt
+  dann, dass die Regeln des Sets angewendet wurden. Vor der ersten
+  Antwort erinnert ein Hinweis daran, dass du erst am Ende siehst,
+  ob eine Antwort richtig war, und nicht zurückblättern kannst.
+- **Auf Zeit** - ein Countdown pro Übung. Die
   Schwierigkeit ist wählbar: **Entspannt** (2× Zeit),
   **Normal** oder **Schnell** (0,7× Zeit). Läuft die Zeit
   ab, wird die Antwort gesperrt; am Ende erhältst du
@@ -85,19 +85,20 @@ du geübt hast:
 - **Fehler trainieren** - wiederholt nur die Übungen, die
   du zuvor falsch hattest. Der Einstieg ist gesperrt und
   erscheint, sobald du Fehler zum Trainieren hast.
-- **Reverse (Umgekehrt)** - dreht die Übungsrichtung um
+- **Rückwärts** - dreht die Übungsrichtung um
   (z. B. produzieren statt erkennen). Übungstypen, die sich
   nicht umkehren lassen, werden in ihrem Originalformat
   gezeigt.
-- **Zufall (Shuffle)** - mischt und verschachtelt die
+- **Zufall** - mischt und verschachtelt die
   Reihenfolge, damit du dich nicht auf reines
   Muskelgedächtnis verlassen kannst.
-- **Endlos (Endless)** - liefert fortlaufend Übungen für
+- **Endlos** - liefert fortlaufend Übungen für
   einen offenen Übungslauf.
 
-Einen **Standardmodus** (samt Bestehensschwelle der Prüfung
-und Zeit-Schwierigkeit) kannst du unter
-**Einstellungen → Lernen** festlegen.
+Unter **Einstellungen > Lernen > Lektionsmodus** legst du den
+**Standardmodus** (Üben, Prüfen oder Auf Zeit), die
+Bestehens-Grenze der Prüfung und die Zeitmodus-Schwierigkeit
+fest.
 
 ---
 
@@ -285,15 +286,14 @@ bleiben stets sichtbar.
 
 ### Ergebnis exportieren
 
-Die Zusammenfassung bietet **„Ergebnis kopieren"** und
-**„Als Datei speichern"**. Beide erzeugen einen
-**Markdown-Report** mit deinem Punktestand, einer
-Fehler-für-Fehler-Aufschlüsselung (deine Antwort + die
-richtige Antwort) und den noch schwachen Bereichen. Der
-Report eignet sich zum Einfügen in einen KI-Assistenten, der
-dir gezielt weiterhelfen soll. Der Export ist ein reiner
-Erzeuger ohne Backend und funktioniert in beiden
-Speichermodi.
+In der **Ausführlichen Auswertung** bietet die Zusammenfassung
+**„Ergebnis kopieren"** und **„Als Datei speichern"**. Beide
+erzeugen einen **Markdown-Report** mit deinem Punktestand, einer
+Fehler-für-Fehler-Aufschlüsselung (deine Antwort + die richtige
+Antwort) und den noch schwachen Bereichen. Der Report eignet sich
+zum Einfügen in einen KI-Assistenten, der dir gezielt weiterhelfen
+soll. Der Export ist ein reiner Erzeuger ohne Backend und
+funktioniert in beiden Speichermodi.
 
 ---
 

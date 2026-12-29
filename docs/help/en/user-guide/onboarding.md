@@ -9,7 +9,8 @@ The entry point is deliberately short: the
    Be specific; this is the anchor for your project.
 
 Everything else (goal, timeframe, minutes per day, language) takes
-sensible **defaults** that you can change at any time.
+sensible **defaults**. You can set goal, timeframe and minutes right
+after the quick start with "Set up profile".
 
 ## Jump right in or set up profile
 
@@ -19,12 +20,14 @@ After submitting, the app offers you two paths:
   start a lesson or session.
 - **Set up profile** - opens the **onboarding wizard**: one
   question per screen (goal → timeframe → minutes per day →
-  current problem → optional learning-style assessment), each
-  pre-filled so "Next" always works, plus a progress bar and
-  "Back". The answers are saved in both storage modes.
+  current problem → optional learning-style assessment), plus a
+  progress bar and "Back". You can press "Next" on every screen,
+  also when a field is empty. The answers are saved in both storage
+  modes.
 
-The **learning-style assessment is no longer mandatory** - it is
-only reachable via the wizard's final step. More on this under
+The **learning-style assessment is optional**. You find it at the end
+of the wizard, on the Dashboard's **Activity** tab and under
+**Settings > Learning > Learning profile**. More on this under
 [Learning-style assessment](assessment.md).
 
 ## Resumable assessment
@@ -32,9 +35,9 @@ only reachable via the wizard's final step. More on this under
 If you abandon the learning-style assessment partway, the app
 remembers the in-flight progress (current question, answers so
 far, start time) per project, so you **continue where you left
-off**. The Dashboard and Settings actively invite you to
-**continue, create or retake** your learning profile. Once the
-profile is computed, the in-flight progress is discarded.
+off**. The Dashboard and Settings offer to **continue** or
+**create** your learning profile; you **retake** it in Settings. Once
+the profile is computed, the in-flight progress is discarded.
 
 ## Optional: current problem
 
@@ -43,19 +46,18 @@ straight into the project. If you fill it in, the first AI session
 starts with this specific obstacle instead of an open "what do you
 want to work on?" prompt.
 
-## Subjects and tags
+## Subjects
 
-You can optionally assign a **subject** (a field from the seeded
-taxonomy tree) and **tags** (comma-separated free-text labels) to
-your project. Both appear later in the Dashboard filter bar; the
-subject filter lists only your own subjects, sorted by most-used.
-Choosing a language subject unlocks the pronunciation exercise.
+While you type your topic, the quick start may suggest matching
+**subjects**. Tap one to assign it to your project. A language subject
+unlocks the pronunciation exercise.
 
-## Editing the project
+## Changing things later
 
-Project details are not set in stone. On the Curriculum page you
-can adjust the topic and goal once you figure out what you really
-want to learn. You change the language in the settings.
+You can change the language at any time under **Settings > General >
+Language**. Topic, goal, timeframe and minutes per day cannot be
+edited after onboarding, so take the wizard right after the quick
+start if you want to set them.
 
 ## What is not stored
 

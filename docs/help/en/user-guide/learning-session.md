@@ -2,7 +2,7 @@
 
 A session is one focused conversation with the AI through the
 seven-step learning cycle. Sessions are short - 15-45 minutes
-is typical. The Dashboard's "Start session" button creates a
+is typical. The Dashboard's "Start a new session" button creates a
 new one; the app picks the learning method (your dominant from
 the assessment) and the cycle's starting step (usually 1 = Input).
 
@@ -52,10 +52,9 @@ Every message you send triggers up to three AI calls:
    max 5 cycles per session).
    Desktop app only: in the browser version the session stays at step 7.
 
-The verdict is shown discreetly above the chat as a "Step
-moved from X to Y because…" notification when it actually
-applies. Cycle-transition cards render as dashed-border
-"Cycle N" cards in the chat history.
+When you move on, a short message says "Moving to: ...", and the
+AI's reason stands under the step name at the top. In the desktop app
+a new cycle starts with an AI message that begins with "Cycle N".
 
 **Voice on / off** - a TTS button (▶) next to each AI reply
 reads it aloud; a microphone button (🎤) on the input lets you
@@ -65,28 +64,28 @@ Settings > Learning > Reading aloud and dictation.
 
 ## Cycle-progress indicator
 
-Across the top of the Session page sits a 7-circle progress
-strip. The current step is filled in your project's accent
-color; passed steps are filled more faintly; future steps are
-empty. When the evaluator moves you forward (or backward!),
-the strip animates to make the transition visible.
+Across the top of the Session page sits a strip with seven steps.
+The current step is highlighted in the accent color of your theme;
+passed steps are tinted more faintly; future steps have no fill.
+When the evaluator moves you forward (or backward!), the strip
+animates to make the transition visible.
 
 On mobile (≤768px) the strip becomes a single horizontal row
-of small circles to save vertical space.
+of small steps to save vertical space.
 
 ## Method-switch recommendations
 
 Sometimes the active method just doesn't land. After three
 sessions where your "understanding" rating doesn't grow and
-your "stress" rating stays high, the app surfaces a
-**MethodSwitchBanner**: "Want to try [other method] for the
-next session?". Accept and the next session starts with the
-new method active.
+your "stress" rating stays high, the app shows the banner
+**"Method switch recommended"** with another method. **Switch
+method** records the new method for the current session; **Keep
+current method** closes the banner.
 
-The recommendation reads your profile and prefers your
-second-strongest method that you haven't used recently. You
-can dismiss the banner; it'll come back if the stagnation
-pattern continues.
+A new session starts again with the strongest method of your
+learning profile. To change that for good, retake the learning
+profile under **Settings > Learning**. The banner can come back if
+the pattern continues.
 
 Both storage modes (Server + Local) support method-switch
 recommendations.

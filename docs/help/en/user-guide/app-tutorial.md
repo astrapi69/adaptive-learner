@@ -43,7 +43,7 @@ Alternatively, via the Content Browser:
    `/content` (or **Discover** at `/discover`).
 2. Search for **"App-Tutorial"** or **"Adaptive Learner"**. The set is
    named **Adaptive Learner - App-Tutorial** (source German, target
-   German, level "Einsteiger", 12 lessons).
+   German, 12 lessons).
 3. Click the set to download it - it is cached locally (filesystem in
    backend mode, IndexedDB in browser-only mode).
 4. Start **lesson 1** and work through it. Each lesson is short; you
@@ -55,7 +55,9 @@ Alternatively, via the Content Browser:
 !!! tip "Jump right in"
     You do not have to finish onboarding to play the app tutorial.
     Just open the Content Browser, download the set and begin - this is
-    the quickest way to get to know the app by doing.
+    the quickest way to get to know the app by doing. Without a learner
+    profile your progress is not saved and no reviews are scheduled. The
+    quick start (name and topic) creates one.
 
 ## Where to go next
 

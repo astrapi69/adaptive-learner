@@ -48,7 +48,7 @@ oben. Alternativ über den Content Browser:
    `/content` (oder **Entdecken** unter `/discover`).
 2. Suche nach **„App-Tutorial"** oder **„Adaptive Learner"**. Der Satz
    heißt **Adaptive Learner - App-Tutorial** (Quelle Deutsch, Ziel
-   Deutsch, Stufe „Einsteiger", 12 Lektionen).
+   Deutsch, 12 Lektionen).
 3. Klicke den Satz an, um ihn herunterzuladen - er wird lokal
    zwischengespeichert (Dateisystem im Backend-Betrieb, IndexedDB im
    reinen Browser-Modus).
@@ -62,7 +62,9 @@ oben. Alternativ über den Content Browser:
     Du musst das Onboarding nicht vollständig abschließen, um das
     App-Tutorial zu spielen. Öffne einfach den Content Browser, lade
     den Satz und beginne - so lernst du die App am schnellsten durch
-    Ausprobieren kennen.
+    Ausprobieren kennen. Ohne Lernprofil wird dein Fortschritt nicht
+    gespeichert, und es werden keine Wiederholungen geplant. Der
+    Schnellstart (Name und Thema) legt eines an.
 
 ## Wie es weitergeht
 
