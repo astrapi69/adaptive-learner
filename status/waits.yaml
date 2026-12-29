@@ -19,7 +19,7 @@ issues:
   adaptive-learner#4365:
     summary: "No notice when none of the review cards of a corrected lesson can be relinked"
     waits: nothing
-    detail: "Nothing blocks it; the issue names the cause and the fix."
+    detail: "Reproduced in the browser on 2026-12-29; the fix is being written."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4365
     checked: 2026-12-29
   adaptive-learner#4366:
