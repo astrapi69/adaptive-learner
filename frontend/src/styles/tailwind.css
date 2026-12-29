@@ -77,6 +77,19 @@
 @source "../../node_modules/@astrapi69/pwa-update-react/dist/**/*.js";
 
 /*
+ * Tailwind's ``hover`` variant, without disabled elements (#4339): a disabled
+ * button takes the pointer so that its reason can show as a tooltip, and must
+ * not light up as if it could be pressed. ``:where`` adds no specificity.
+ */
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover:where(:not(:disabled)) {
+      @slot;
+    }
+  }
+}
+
+/*
  * Theme integration (Phase A / commit C2).
  *
  * Tailwind v4 is configured CSS-first via @theme, not via a v3-style
