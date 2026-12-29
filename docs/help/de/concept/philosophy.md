@@ -98,7 +98,7 @@ AdaptiveLearner-Sitzungen - wir versuchen nicht, sie neu zu erfinden:
    für einmalige Erklärungen + flexible Befragung.
 
 Die Tool-Empfehlungs-Karte im Dashboard rankt diese fünf
-Tools (plus Excalidraw + Obsidian) gegen dein Profil, sodass
+Tools gegen dein Profil, sodass
 du siehst, worauf du dich für deine aktuelle Lernform stützen
 solltest.
 

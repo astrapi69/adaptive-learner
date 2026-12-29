@@ -90,8 +90,6 @@ daraus:
   für Lücken > 2h). Der Schritt mit der meisten Zeit ist,
   wo bei dir gerade die kognitive Arbeit passiert.
 
-Die Fortschritts-Seite rendert all das als Balkendiagramme.
-
 ## Was wir bewusst nicht tracken
 
 Mit Absicht:
@@ -104,9 +102,6 @@ Mit Absicht:
   deinen Daten (Lokal-Modus) oder allein mit dem Backend
   (Server-Modus). Keine Bestenlisten, kein
   Peer-Vergleich.
-- **Keine "abgeschlossenen Lektionen"** - es gibt kein
-  fixes Curriculum zum Abschließen. Du setzt dein eigenes
-  Thema.
 - **Keine "Meisterungs-Prozent"** - was würde 100% bei
   einem Lernthema überhaupt heißen? Meisterschaft ist
   eine Haltung, keine Ziellinie.

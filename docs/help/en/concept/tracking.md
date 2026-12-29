@@ -85,8 +85,6 @@ AI round-trip. The tracking aggregator turns these into:
   exclude > 2h gaps). The step with the most time is
   where the cognitive work is happening for you.
 
-The Progress page renders all of this as bar charts.
-
 ## What we don't track
 
 Deliberately:
@@ -98,8 +96,6 @@ Deliberately:
 - **No comparison to other users** - you're alone in your
   data (Local mode) or alone with the backend (Server
   mode). No leaderboards, no peer comparison.
-- **No "lessons completed"** - there's no fixed curriculum
-  to complete. You set your own topic.
 - **No "mastery percent"** - what would 100% even mean
   for a learning topic? Mastery is a posture, not a
   finish line.
