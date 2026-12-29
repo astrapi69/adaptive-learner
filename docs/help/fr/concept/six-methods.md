@@ -150,11 +150,11 @@ méthode dominante que commencent les nouvelles sessions. Mais :
   d'avancer ou - rarement - de reculer, pour chaque étape du cycle.
 - L'**heuristique de changement de méthode** détecte la stagnation (trois
   sessions de compréhension stable + stress élevé) et affiche une
-  bannière « veux-tu essayer [une autre méthode] ? » dans les deux modes
+  bannière « Changement de méthode recommandé » dans les deux modes
   de stockage.
-- Tu peux **choisir une méthode à la main** au bouton de démarrage de la
-  page Session. Utile quand tu sais que le sujet demande une méthode
-  précise.
+- Pour commencer avec une méthode précise, clique sur **Démarrer** sur une
+  carte sous **Pratique espacée** dans le tableau de bord : la session suit
+  alors la méthode indiquée sur la carte.
 
 Le but est de changer de méthode, pas de lui être fidèle. Un apprenant
 qui a utilisé cinq des six méthodes au fil de son histoire avec Adaptive

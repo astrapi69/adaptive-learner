@@ -147,9 +147,10 @@ oturumların başladığı yöntemdir. Ama:
   kalmayı, ilerlemeyi ya da - nadiren - geri adım atmayı önerebilir.
 - **Yöntem değiştirme buluşsal yöntemi**, durgunluğu tespit eder (düz
   anlayış + yüksek stres ile üç oturum) ve her iki depolama modunda da
-  "Şunu denemek ister misiniz [diğer yöntem]?" başlığını yüzeye çıkarır.
-- Oturum sayfasının başlat düğmesinden bir yöntemi **elle seçebilirsiniz**.
-  Konunun belirli bir yöntem gerektirdiğini bildiğinizde kullanışlıdır.
+  "Yöntem değişikliği öneriliyor" başlığını yüzeye çıkarır.
+- Belirli bir yöntemle başlamak için panodaki **Aralıklı pratik**
+  bölümünde bir karttaki **Başla** düğmesini kullan: oturum, kartta
+  yazan yöntemle yürür.
 
 Yöntem değiştirmek hedeftir, yönteme sadakat değil. AdaptiveLearner
 geçmişinde altı yöntemin beşini kullanan bir öğrenci, sonsuza kadar

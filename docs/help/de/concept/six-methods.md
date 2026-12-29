@@ -162,11 +162,11 @@ Methode ist, womit neue Sitzungen starten. Aber:
   zurückzugehen.
 - Die **Methodenwechsel-Heuristik** erkennt Stagnation (drei
   Sitzungen flaches Verständnis + hoher Stress) und blendet
-  ein "willst du [andere Methode] probieren?"-Banner in beiden
+  das Banner "Methodenwechsel empfohlen" in beiden
   Speicher-Modi ein.
-- Du kannst auf der Sitzungsseite über den Start-Button
-  **manuell** eine Methode wählen. Sinnvoll, wenn du weißt,
-  dass das Thema eine bestimmte Methode verlangt.
+- Mit einer bestimmten Methode startest du über **Starten** auf einer
+  Karte unter **Geplante Übung** auf dem Dashboard: Die Sitzung läuft
+  dann in der Methode, die die Karte nennt.
 
 Methodenwechsel ist das Ziel, nicht Methodentreue. Ein
 Lerner, der in seiner AdaptiveLearner-Historie fünf der

@@ -150,8 +150,8 @@ pose la mauvaise question, parce qu'il n'atteint jamais le code ou parce
 que sa fixture ne contient rien. Ce dépôt a payé cette leçon plus d'une
 fois :
 
-- Cinq releases de sauvegarde « corrigées » d'affilée (#49, #57, #64, #115,
-  #117) sont sorties avec des tests unitaires au vert, et aucune n'a
+- Cinq releases de sauvegarde « corrigées »
+  d'affilée (#49, #57, #64, #115, #117) sont sorties avec des tests unitaires au vert, et aucune n'a
   produit un aller-retour export/import qui fonctionne dans la vraie
   application. Vert, et faux : les tests posaient une question que les
   vraies données ne posaient jamais. C'est à cause de cette histoire

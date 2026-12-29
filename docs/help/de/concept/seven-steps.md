@@ -172,8 +172,8 @@ Endlosschleifen. Ein deterministischer Fallback erhält bei
 jedem KI- / Parse-Fehler das Verhalten, bei Schritt 7 stehen
 zu bleiben.
 
-Der Chat rendert Zyklus-Übergänge als „Zyklus N"-Karten
-mit gestricheltem Rand im Sitzungsverlauf. Der
+Bei einem neuen Zyklus zeigt der Chat die Zusammenfassung und das
+nächste Thema als Nachricht des Assistenten. Der
 Bewertungsdialog fasst die Multi-Cycle-Reise zusammen, wenn
 `cycle_count > 1`.
 

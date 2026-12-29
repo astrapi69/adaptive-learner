@@ -528,6 +528,44 @@ speak-and-record, #3110 ordering, parsons και hotspot). Η υπαγόρευσ
 από την ίδια αλυσίδα `useAsset` όπως κάθε άλλο ηχητικό κλιπ· ένα
 ενσωματωμένο URI `data:audio/…` λειτουργεί με τον ίδιο τρόπο.
 
+```json
+{
+  "type": "ext:al-ordering",
+  "prompt": "Put the steps of making tea into the right order.",
+  "ext_payload": {
+    "items": ["Boil the water", "Pour it over the tea", "Let it steep", "Take the tea out"]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-parsons",
+  "prompt": "Arrange the code so that it prints 0, 1 and 2.",
+  "ext_payload": {
+    "language": "python",
+    "lines": [
+      {"code": "for n in range(3):", "indent": 0},
+      {"code": "print(n)", "indent": 1}
+    ]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-hotspot",
+  "prompt": "Tap Paris.",
+  "ext_payload": {
+    "src": "assets/images/europe.png",
+    "zones": [
+      {"shape": "circle", "coords": {"cx": 40, "cy": 55, "radius": 5}, "is_correct": "true"},
+      {"shape": "rect", "coords": {"x": 60, "y": 20, "width": 15, "height": 10}}
+    ]
+  }
+}
+```
+
 ### Διαθεσιμότητα στον οδηγό μαθήματος
 
 Το αν παίζεται (υπάρχει renderer), το αν δημιουργείται με AI (το μείγμα AI μπορεί να
@@ -571,44 +609,6 @@ JSON στο repo περιεχομένου.
 άσκησης δεν αλλάζει. Η επιλογή B της ίδιας απόφασης, ένας τύπος
 υπαγόρευσης, κυκλοφόρησε ως η επέκταση `ext:al-dictation` (#1881),
 τεκμηριωμένη στο tier επεκτάσεων παραπάνω.
-
-```json
-{
-  "type": "ext:al-ordering",
-  "prompt": "Put the steps of making tea into the right order.",
-  "ext_payload": {
-    "items": ["Boil the water", "Pour it over the tea", "Let it steep", "Take the tea out"]
-  }
-}
-```
-
-```json
-{
-  "type": "ext:al-parsons",
-  "prompt": "Arrange the code so that it prints 0, 1 and 2.",
-  "ext_payload": {
-    "language": "python",
-    "lines": [
-      {"code": "for n in range(3):", "indent": 0},
-      {"code": "print(n)", "indent": 1}
-    ]
-  }
-}
-```
-
-```json
-{
-  "type": "ext:al-hotspot",
-  "prompt": "Tap Paris.",
-  "ext_payload": {
-    "src": "assets/images/europe.png",
-    "zones": [
-      {"shape": "circle", "coords": {"cx": 40, "cy": 55, "radius": 5}, "is_correct": "true"},
-      {"shape": "rect", "coords": {"x": 60, "y": 20, "width": 15, "height": 10}}
-    ]
-  }
-}
-```
 
 ### Ο Lesson Creator ως εργαλείο δημιουργίας
 

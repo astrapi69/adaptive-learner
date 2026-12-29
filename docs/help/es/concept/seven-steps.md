@@ -162,8 +162,8 @@ sin fin. Un respaldo determinista mantiene el comportamiento del
 límite en el paso 7 ante cualquier fallo de la IA o
 del parsing.
 
-El chat renderiza las transiciones de ciclo como tarjetas con
-borde discontinuo «Ciclo N» en el historial de la sesión. El
+Al empezar un ciclo nuevo, el chat muestra el resumen y el tema
+siguiente como mensaje del asistente. El
 diálogo de calificación resume el viaje de varios ciclos cuando
 `cycle_count > 1`.
 

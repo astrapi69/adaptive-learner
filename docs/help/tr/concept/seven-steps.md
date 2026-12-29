@@ -152,8 +152,8 @@ Oturum başına `max_cycles=5` sabit sınırı sonsuz döngüleri önler.
 Deterministik bir yedek, yapay zeka / ayrıştırma hatasında
 7'de-sınırla davranışını korur.
 
-Sohbet, döngü geçişlerini oturum geçmişinde kesik kenarlı "Döngü N"
-kartları olarak gösterir. Derecelendirme iletişim kutusu, `cycle_count > 1`
+Yeni bir döngüde sohbet, özeti ve sonraki konuyu asistanın bir mesajı
+olarak gösterir. Derecelendirme iletişim kutusu, `cycle_count > 1`
 olduğunda çok döngülü yolculuğu özetler.
 
 ## Paralel döngü sınırı değerlendirmesi

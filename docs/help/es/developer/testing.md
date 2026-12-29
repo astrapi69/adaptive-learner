@@ -151,8 +151,8 @@ hace la pregunta equivocada, porque nunca llega al código o porque su
 fixture no contiene nada. Este repositorio ha pagado esa lección más de
 una vez:
 
-- Cinco versiones consecutivas con la copia de seguridad "corregida" (#49, #57,
-  #64, #115, #117) salieron con las pruebas unitarias en verde, y
+- Cinco versiones consecutivas con la copia de seguridad "corregida"
+  (#49, #57, #64, #115, #117) salieron con las pruebas unitarias en verde, y
   ninguna logró un viaje de ida y vuelta de exportación/importación que
   funcionara en la app real. Verde y equivocado: las pruebas hacían una
   pregunta que los datos reales nunca hacían. Por esa historia existe el

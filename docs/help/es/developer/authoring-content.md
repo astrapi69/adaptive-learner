@@ -384,8 +384,8 @@ lecciones incorporó un **asistente de autoría de extensiones**
 (#1852), al que se llega desde la plantilla *Tipos de ejercicio
 avanzados* en el paso 1, que cubre diez de los doce tipos (#1859
 categorización + corrección de errores, #1865 comprensión lectora +
-cuestionario calificado, #1887 dictado, #2095 descripción de imagen,
-#2817 hablar y grabar, #3110 ordenar, Parsons y zonas). El dictado
+cuestionario calificado, #1887 dictado, #2095 descripción de
+imagen, #2817 hablar y grabar, #3110 ordenar, Parsons y zonas). El dictado
 también es accesible desde el selector de tipos de ejercicio core en el
 paso 3, tras una barrera `requires_extensions` generalizada (#1895).
 **`ext:al-audio-choice` y `ext:al-audio-tiles` no están en el

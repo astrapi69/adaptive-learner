@@ -329,8 +329,8 @@ engine-parity-check` により強制）。したがって「エンジンに対�
 | `multiple_choice` | **ネイティブなテキスト多肢選択**（スキーマ v1.6、#1525） | `options`（`{text, correct?}`、テキストは一意）+ `multiple`。単一 = 正解ちょうど 1 つ。複数 = 完全一致セット、部分点なし。 |
 
 スキーマ v1.6 以降、ネイティブな `multiple_choice` タイプがあります。
-これは `cloze` の `select`/`multiselect` という手段（EXP-036 §4.3、
-#890）と**共存**します - 既存の cloze ベースの MC は有効なまま、
+これは `cloze` の `select`/`multiselect` という手段（EXP-036
+§4.3、 #890）と**共存**します - 既存の cloze ベースの MC は有効なまま、
 何も非推奨になりません。新しいテキスト MC のコンテンツには
 `multiple_choice` を優先してください。正解はオプションごとのフラグ
 なので、accept/distractors を重複なく保つという落とし穴は起こり

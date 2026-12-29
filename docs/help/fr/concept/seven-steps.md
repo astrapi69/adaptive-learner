@@ -153,8 +153,8 @@ Le plafond strict `max_cycles=5` par session empêche les boucles sans
 fin. Un repli déterministe conserve le plafonnement à l'étape 7 en cas
 d'échec de l'IA ou de l'analyse.
 
-Le chat affiche les transitions de cycle dans l'historique de la session
-comme des cartes « Cycle N » à bordure pointillée. La fenêtre
+À chaque nouveau cycle, le chat affiche le résumé et le thème suivant
+comme message de l'assistant. La fenêtre
 d'évaluation résume le parcours sur plusieurs cycles quand
 `cycle_count > 1`.
 
