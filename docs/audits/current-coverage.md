@@ -12,12 +12,12 @@ is opt-in only). Re-measure with the commands in the last section.
 
 ## Test counts
 
-| Level | Suite | Count | How measured (v2.19.0, CI develop push run 50312805560 on b10613c2d, 2026-12-18) |
+| Level | Suite | Count | How measured (v2.20.0, CI develop push run 52366131311 on c249a5c37, 2026-12-28) |
 |---|---|---|---|
-| Unit + integration | Backend (`backend/tests`) | 2981 | full `pytest tests/`: 2980 passed + 1 skipped |
-| Unit + integration | Plugins (14 packages, sum below) | 1161 | per-plugin `pytest tests/`, backend's shared venv |
-| Unit + component | Frontend (Vitest) | 13027 (1159 files) | `bunx vitest run`, "Tests 13027 passed" |
-| **Grand total** | measured in that run | 17169 | 2981 + 1161 + 13027 |
+| Unit + integration | Backend (`backend/tests`) | 3543 | full `pytest tests/`: 3542 passed + 1 skipped |
+| Unit + integration | Plugins (14 packages, sum below) | 1173 | per-plugin `pytest tests/`, backend's shared venv |
+| Unit + component | Frontend (Vitest) | 13550 (1194 files) | `bunx vitest run`, "Tests 13550 passed" |
+| **Grand total** | measured in that run | 18266 | 3543 + 1173 + 13550 |
 
 E2E (Playwright smoke + Dexie-mode + visual) is separate from
 `make test` and is not counted here; run `cd e2e && npx playwright
@@ -32,29 +32,27 @@ test`.
 | tracking | 65 |
 | tools | 58 |
 | gamification | 69 |
-| content-loader | 353 |
+| content-loader | 364 |
 | anki | 29 |
 | notebooklm | 27 |
-| learning-repo | 53 |
+| learning-repo | 54 |
 | missions | 41 |
 | ai-anthropic | 35 |
 | ai-openai | 32 |
 | ai-gemini | 34 |
 | ai-perplexity | 18 |
-| **Total** | **1161** |
+| **Total** | **1173** |
 
 ## Delta since the last recorded baseline
 
-The previous recorded baseline is the v2.15.0 snapshot
-(`history/2026-12-18-coverage.md`). The counts were not refreshed for
-v2.16.0 to v2.18.0, so the delta spans four releases (v2.16.0 to
-v2.19.0).
+The previous recorded baseline is the v2.19.0 snapshot
+(`history/2026-12-29-coverage.md`).
 
-| Suite | Baseline (v2.15.0) | Current (v2.19.0) | Delta |
+| Suite | Baseline (v2.19.0) | Current (v2.20.0) | Delta |
 |---|---|---|---|
-| Backend | 1858 | 2981 | +1123 |
-| Plugins | 1137 | 1161 | +24 |
-| Frontend (Vitest) | 10438 | 13027 | +2589 |
+| Backend | 2981 | 3543 | +562 |
+| Plugins | 1161 | 1173 | +12 |
+| Frontend (Vitest) | 13027 | 13550 | +523 |
 
 ## Coverage percentages
 

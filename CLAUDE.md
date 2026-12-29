@@ -111,7 +111,7 @@ scripts/               sync_versions, sync_i18n, verify_docs, ...
 - No --amend + force-push on open PRs
 
 ## Tests
-v2.19.0: backend 2981 + plugins 1161 + Vitest 13027 = 17169 tests
+v2.20.0: backend 3543 + plugins 1173 + Vitest 13550 = 18266 tests
 E2E: cd e2e && npx playwright test (separate from make test)
 Dexie-mode gate: make test-dexie-smoke (aggregated in make release-test)
 Current counts: docs/audits/current-coverage.md (canonical, do not duplicate)

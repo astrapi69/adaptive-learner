@@ -14,7 +14,7 @@
 # Keys are the sentence with Markdown markup, link targets and whitespace
 # normalised: rewrapping keeps an entry, any change of wording does not.
 
-unreviewed_ceiling: 1828
+unreviewed_ceiling: 1826
 statements:
   de:
     approved: []
@@ -85,7 +85,6 @@ statements:
     - 'Du brauchst keinen eigenen Server: ein Content-Repo besteht nur aus Dateien in einem Git-Repository.'
     - Du prüfst alles, bevor es deinen Browser verlässt.
     - Du siehst genau, was er enthält, bevor irgendetwas deinen Browser verlässt.
-    - 'Ein Backup kann das Gerät jetzt auf seinen Stand zurücksetzen: „Zusammenführen" bleibt die Wahl, wenn du nichts tust, und löscht nichts;'
     - 'Ein Beispiel ist die KI-Chat-Sitzung: Lektionen selbst nutzen keine KI, aber eine KI-Chat-Sitzung schickt deinem KI-Anbieter unter anderem deine abgeschlossenen Lektionen mit ihren Ergebnissen sowie deine letzten Fehler, jeder mit deiner Antwort, der richtigen Antwort und der Zahl, wie oft du ihn gemacht hast.'
     - 'Ein Beispiel sind auch KI-Aufrufe: Sie gehen direkt aus deinem Browser an deinen KI-Anbieter, etwa Anthropic, OpenAI oder Google Gemini, mit deinem eigenen API-Schlüssel und ohne Umweg über einen Server des Betreibers.'
     - Eine Online-Stimme schickt den vorgelesenen Text an ihren Anbieter (die Google-Stimmen in Chrome an Google).
@@ -526,7 +525,6 @@ statements:
     - Provider freedom - Anthropic, OpenAI, or Gemini, plus Perplexity in server mode.
     - Research on situated cognition shows that knowledge learned in context transfers better to practice.
     - Reset layout - restore the automatic layout and clear your dragged positions (saved per user in browser storage).
-    - 'Restoring a backup can now reset the device to it: "Merge" stays the choice you get without doing anything and deletes nothing;'
     - Save locally
     - Save locally or Save and share.
     - Saving locally only needs a valid lesson (title, valid language pair, at least 4 cards for a new card lesson, valid structure);
