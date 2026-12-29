@@ -36,7 +36,7 @@ IA** :
   sélecteur de type d'exercice ; téléverse le clip audio comme
   fichier (intégré dans la leçon) ou saisis un chemin d'asset. La
   leçon est automatiquement marquée comme dépendante d'extensions.
-- L'**assistant de rédaction d'extensions** construit les dix types
+- L'**assistant de rédaction d'extensions** construit dix des douze types
   d'exercices d'extension (catégorisation, correction d'erreurs,
   compréhension écrite, quiz noté, dictée, description d'image, parler et
   enregistrer, mise en ordre, Parsons, repérage). Pour la compréhension

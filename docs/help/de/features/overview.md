@@ -48,7 +48,7 @@ Siehe [Lernsitzungen](../user-guide/learning-session.md) und
 
 ## Übungstypen
 
-Sechs Kern-Typen, die jedes Set nutzen kann, plus zehn Extension-Typen,
+Sechs Kern-Typen, die jedes Set nutzen kann, plus zwölf Extension-Typen,
 die ein Set mitbringen kann:
 
 | Kern-Typ | Was der Lernende tut |
@@ -72,6 +72,8 @@ die ein Set mitbringen kann:
 | Sortieren | Elemente in die richtige Reihenfolge bringen |
 | Parsons (Code sortieren) | Codezeilen in die richtige Reihenfolge bringen |
 | Hotspot | Die richtige Stelle in einem Bild antippen |
+| Hörauswahl | Mehrere Wörter hören und das passende für die Lücke wählen |
+| Hörkacheln | Zuhören und die Übersetzung aus Wortkacheln bauen |
 
 - Übungen sind **richtungsbewusst** (erkennen vs. produzieren), zeigen
   einen **Schwierigkeits-Indikator pro Übung**, unterstützen **Code-
@@ -122,7 +124,7 @@ Siehe [Set-Abschluss-Übersicht](set-summary.md).
   Lektions-Player.
 - **Jede Übung ist bearbeitbar**: alle Kern-Typen lassen sich nach der
   Generierung editieren, von Hand ergänzen und ausbalancieren; ein
-  **Extension-Authoring-Assistent** deckt alle zehn Extension-Typen ab,
+  **Extension-Authoring-Assistent** deckt zehn der zwölf Extension-Typen ab,
   inklusive Audio-Datei-Upload für das Diktat.
 - **Buchtext-Ingestion**: Lehrbuchtext einfügen oder eine Buchdatei
   hochladen (EPUB, DOCX, TXT, Markdown) mit Kapitel-Auswahl,

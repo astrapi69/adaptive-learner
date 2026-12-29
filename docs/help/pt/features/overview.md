@@ -51,7 +51,7 @@ Ver [Sessões de aprendizagem](../user-guide/learning-session.md) e
 
 ## Tipos de exercício
 
-Seis tipos do núcleo que qualquer conjunto pode usar, mais dez
+Seis tipos do núcleo que qualquer conjunto pode usar, mais doze
 tipos de extensão que um conjunto pode trazer:
 
 | Tipo do núcleo | O que o aprendente faz |
@@ -75,6 +75,8 @@ tipos de extensão que um conjunto pode trazer:
 | Ordenação | Pôr elementos na ordem certa |
 | Parsons (ordenar código) | Pôr linhas de código na ordem certa |
 | Zonas | Tocar no sítio certo de uma imagem |
+| Escolha por áudio | Ouvir várias palavras e escolher a que cabe na lacuna |
+| Peças de áudio | Ouvir e construir a tradução com peças de palavras |
 
 - Os exercícios são **sensíveis à direção** (reconhecer vs.
   produzir), mostram um **indicador de dificuldade por exercício**,
@@ -125,7 +127,7 @@ Ver [Revisão de conclusão de set](set-summary.md).
   real.
 - **Todos os exercícios são editáveis**: todos os tipos do núcleo
   podem ser editados após a geração, adicionados à mão e
-  equilibrados; um **assistente de autoria de extensões** cobre os dez
+  equilibrados; um **assistente de autoria de extensões** cobre dez dos doze
   tipos de extensão, incluindo um ficheiro de áudio para o ditado.
 - **Ingestão de texto de livro**: cole texto de um manual ou carregue
   um ficheiro de livro (EPUB, DOCX, TXT, Markdown) com seletor de

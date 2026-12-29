@@ -51,7 +51,7 @@ Voir [Sessions d'apprentissage](../user-guide/learning-session.md) et
 
 ## Types d'exercices
 
-Six types de base que chaque ensemble peut utiliser, plus dix types
+Six types de base que chaque ensemble peut utiliser, plus douze types
 d'extension qu'un ensemble peut apporter :
 
 | Type de base | Ce que fait l'apprenant |
@@ -75,6 +75,8 @@ d'extension qu'un ensemble peut apporter :
 | Mise en ordre | Mettre des éléments dans le bon ordre |
 | Parsons (ordre du code) | Mettre des lignes de code dans le bon ordre |
 | Repérage | Toucher le bon endroit dans une image |
+| Choix audio | Écouter plusieurs mots et choisir celui qui convient au trou |
+| Tuiles audio | Écouter, puis construire la traduction avec des tuiles de mots |
 
 - Les exercices sont **sensibles à la direction** (reconnaître vs
   produire), affichent un **indicateur de difficulté par exercice**,
@@ -127,7 +129,7 @@ Voir [Bilan de fin de set](set-summary.md).
 - **Chaque exercice est modifiable** : tous les types de base
   peuvent être édités après la génération, ajoutés à la main et
   équilibrés ; un **assistant de rédaction d'extensions** couvre les
-  dix types d'extension, y compris un fichier audio pour la dictée.
+  dix des douze types d'extension, y compris un fichier audio pour la dictée.
 - **Ingestion de texte de livre** : coller du texte de manuel, ou
   téléverser un fichier de livre (EPUB, DOCX, TXT, Markdown) avec un
   sélecteur de chapitres, la sélection multiple des sections

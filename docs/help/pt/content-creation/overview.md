@@ -35,7 +35,7 @@ O **Criador de Lições** em `/create-lesson` é um assistente de
   seletor de tipos de exercício; carregas o clip de áudio como
   ficheiro (incorporado na lição) ou indicas um caminho de asset.
   A lição é automaticamente marcada como dependente de extensões.
-- O **assistente de autoria de extensões** cria todos os dez tipos de
+- O **assistente de autoria de extensões** cria dez dos doze tipos de
   exercício de extensão (categorização, correção de erros,
   compreensão de leitura, questionário avaliado, ditado, descrição de
   imagem, falar e gravar, ordenação, Parsons, zonas). Para a

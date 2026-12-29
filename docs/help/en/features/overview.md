@@ -43,7 +43,7 @@ See [Learning sessions](../user-guide/learning-session.md) and
 
 ## Exercise types
 
-Six core types every set can use, plus ten extension types a set can
+Six core types every set can use, plus twelve extension types a set can
 ship:
 
 | Core type | What the learner does |
@@ -67,6 +67,8 @@ ship:
 | Ordering | Put items into the right order |
 | Parsons (code ordering) | Put lines of code into the right order |
 | Hotspot | Tap the right spot in a picture |
+| Audio choice | Hear several words and pick the one that fits the gap |
+| Audio tiles | Listen, then build the translation from word tiles |
 
 - Exercises are **direction-aware** (recognize vs. produce), show a
   **per-exercise difficulty indicator**, support **code and formula
@@ -112,7 +114,7 @@ See [Set-completion review](set-summary.md).
   templates, draft autosave, and preview in the real lesson player.
 - **Every exercise is editable**: all core types can be edited after
   generation, added by hand, and balanced; an **extension-authoring
-  wizard** covers all ten extension types, including an audio file for
+  wizard** covers ten of the twelve extension types, including an audio file for
   dictation.
 - **Book-text ingestion**: paste textbook text, or upload a book file
   (EPUB, DOCX, TXT, Markdown) with a chapter picker, multi-select of

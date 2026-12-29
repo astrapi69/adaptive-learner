@@ -48,7 +48,7 @@ Bkz. [Öğrenme oturumları](../user-guide/learning-session.md) ve
 ## Alıştırma türleri
 
 Her setin kullanabileceği altı çekirdek tür, artı bir setin
-beraberinde getirebileceği on uzantı türü:
+beraberinde getirebileceği on iki uzantı türü:
 
 | Çekirdek tür | Öğrenen ne yapar |
 |---|---|
@@ -71,6 +71,8 @@ beraberinde getirebileceği on uzantı türü:
 | Sıralama | Öğeleri doğru sıraya koyar |
 | Parsons (kod sıralama) | Kod satırlarını doğru sıraya koyar |
 | Hotspot | Bir resimde doğru noktaya dokunur |
+| Sesli seçim | Birkaç kelimeyi dinler ve boşluğa uyanı seçer |
+| Sesli karolar | Dinler, sonra çeviriyi kelime karolarından kurar |
 
 - Alıştırmalar **yön bilinçlidir** (tanıma - üretme), **alıştırma
   başına bir zorluk göstergesi** gösterir, sözdizimi vurgulamalı
@@ -118,8 +120,8 @@ Bkz. [Set tamamlama incelemesi](set-summary.md).
   taslak otomatik kaydı ve gerçek ders oynatıcısında önizleme.
 - **Her alıştırma düzenlenebilir**: tüm çekirdek türler üretimden
   sonra düzenlenebilir, elle eklenebilir ve dengelenebilir; bir
-  **uzantı hazırlama sihirbazı**, dikte için bir ses dosyası dahil on
-  uzantı türünün tümünü kapsar.
+  **uzantı hazırlama sihirbazı**, dikte için bir ses dosyası dahil on iki
+  uzantı türünün onunu kapsar.
 - **Kitap metni alma**: ders kitabı metni yapıştır ya da bir kitap
   dosyası yükle (EPUB, DOCX, TXT, Markdown); bölüm seçici, algılanan
   bölümlerin çoklu seçimi, ön ve arka bölümleri otomatik dışarıda

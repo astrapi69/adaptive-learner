@@ -32,7 +32,7 @@ needs **no AI key**:
   exercise-type picker; upload the audio clip as a file (embedded
   in the lesson) or type an asset path. The lesson is
   automatically marked as extension-dependent.
-- The **extension-authoring wizard** builds all ten extension exercise
+- The **extension-authoring wizard** builds ten of the twelve extension exercise
   types (categorization, error correction, reading comprehension, graded
   quiz, dictation, image description, speak & record, ordering, Parsons,
   hotspot). For reading comprehension the AI can suggest a text:

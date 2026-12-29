@@ -526,6 +526,44 @@ description、#2817 speak-and-record、#3110 ordering、parsons、hotspot）を
 `useAsset` のチェーンで解決されます。埋め込まれた `data:audio/…` URI も
 同じように機能します。
 
+```json
+{
+  "type": "ext:al-ordering",
+  "prompt": "Put the steps of making tea into the right order.",
+  "ext_payload": {
+    "items": ["Boil the water", "Pour it over the tea", "Let it steep", "Take the tea out"]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-parsons",
+  "prompt": "Arrange the code so that it prints 0, 1 and 2.",
+  "ext_payload": {
+    "language": "python",
+    "lines": [
+      {"code": "for n in range(3):", "indent": 0},
+      {"code": "print(n)", "indent": 1}
+    ]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-hotspot",
+  "prompt": "Tap Paris.",
+  "ext_payload": {
+    "src": "assets/images/europe.png",
+    "zones": [
+      {"shape": "circle", "coords": {"cx": 40, "cy": 55, "radius": 5}, "is_correct": "true"},
+      {"shape": "rect", "coords": {"x": 60, "y": 20, "width": 15, "height": 10}}
+    ]
+  }
+}
+```
+
 ### レッスンウィザードでの利用可否
 
 プレイ可能（レンダラーが存在する）、生成可能（AI ミックスが
@@ -568,44 +606,6 @@ JSON としてしか作成できません。
 変わりません。同じ決定のオプション B、ディクテーションタイプは、
 `ext:al-dictation` 拡張として出荷されました（#1881）。上記の拡張
 ティアで文書化されています。
-
-```json
-{
-  "type": "ext:al-ordering",
-  "prompt": "Put the steps of making tea into the right order.",
-  "ext_payload": {
-    "items": ["Boil the water", "Pour it over the tea", "Let it steep", "Take the tea out"]
-  }
-}
-```
-
-```json
-{
-  "type": "ext:al-parsons",
-  "prompt": "Arrange the code so that it prints 0, 1 and 2.",
-  "ext_payload": {
-    "language": "python",
-    "lines": [
-      {"code": "for n in range(3):", "indent": 0},
-      {"code": "print(n)", "indent": 1}
-    ]
-  }
-}
-```
-
-```json
-{
-  "type": "ext:al-hotspot",
-  "prompt": "Tap Paris.",
-  "ext_payload": {
-    "src": "assets/images/europe.png",
-    "zones": [
-      {"shape": "circle", "coords": {"cx": 40, "cy": 55, "radius": 5}, "is_correct": "true"},
-      {"shape": "rect", "coords": {"x": 60, "y": 20, "width": 15, "height": 10}}
-    ]
-  }
-}
-```
 
 ### 作成ツールとしてのレッスンクリエイター
 

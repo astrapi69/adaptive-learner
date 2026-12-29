@@ -34,7 +34,7 @@ Der **Lektions-Creator** unter `/create-lesson` ist ein
   den Audio-Clip lädst du als Datei hoch (in der Lektion
   eingebettet) oder gibst einen Asset-Pfad an. Die Lektion wird
   dabei automatisch als erweiterungsabhängig markiert.
-- Der **Erweiterungs-Assistent** erstellt alle zehn
+- Der **Erweiterungs-Assistent** erstellt zehn der zwölf
   Extension-Übungstypen (Kategorisierung, Fehlerkorrektur,
   Leseverständnis, benotetes Quiz, Diktat, Bildbeschreibung, Sprechen &
   aufnehmen, Sortieren, Parsons, Hotspot). Beim Leseverständnis kann die

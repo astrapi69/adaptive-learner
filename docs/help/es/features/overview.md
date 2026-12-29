@@ -50,7 +50,7 @@ y [El método de aprendizaje](../concept/philosophy.md).
 
 ## Tipos de ejercicio
 
-Seis tipos principales que todo conjunto puede usar, más diez tipos
+Seis tipos principales que todo conjunto puede usar, más doce tipos
 de extensión que un conjunto puede incluir:
 
 | Tipo principal | Qué hace el aprendiz |
@@ -74,6 +74,8 @@ de extensión que un conjunto puede incluir:
 | Ordenar | Poner elementos en el orden correcto |
 | Parsons (ordenar código) | Poner líneas de código en el orden correcto |
 | Zonas | Tocar el lugar correcto de una imagen |
+| Elección por audio | Escuchar varias palabras y elegir la que encaja en el hueco |
+| Fichas de audio | Escuchar y construir la traducción con fichas de palabras |
 
 - Los ejercicios son **conscientes de la dirección** (reconocer
   frente a producir), muestran un **indicador de dificultad por
@@ -127,7 +129,7 @@ Consulta [Resumen de finalización de set](set-summary.md).
   lecciones real.
 - **Todos los ejercicios son editables**: todos los tipos principales
   se pueden editar tras la generación, añadir a mano y equilibrar; un
-  **asistente de creación de extensiones** cubre los diez tipos de
+  **asistente de creación de extensiones** cubre diez de los doce tipos de
   extensión, incluido un archivo de audio para el dictado.
 - **Ingestión de texto de libro**: pega texto de un manual o sube un
   archivo de libro (EPUB, DOCX, TXT, Markdown) con selector de
