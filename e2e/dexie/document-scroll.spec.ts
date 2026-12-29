@@ -25,7 +25,7 @@ for (const width of [375, 1080]) {
   test.describe(`#4320 at ${width} px`, () => {
     test.use({ viewport: { width, height: 700 } });
 
-    test("picking a theme leaves the page in place", async ({ page }) => {
+    test("TC-1069: picking a theme leaves the page in place", async ({ page }) => {
       await createTestUser(page);
       await page.goto("/settings?tab=general");
       const theme = page.getByTestId("settings-theme-graphite");
@@ -34,7 +34,7 @@ for (const width of [375, 1080]) {
       expect(await documentOffset(page)).toEqual(FIXED);
     });
 
-    test("switching the multiple-choice mode leaves the page in place", async ({
+    test("TC-1069: switching the multiple-choice mode leaves the page in place", async ({
       page,
     }) => {
       await page.goto("/create-lesson");

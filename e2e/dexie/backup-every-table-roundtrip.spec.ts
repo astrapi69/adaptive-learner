@@ -134,7 +134,7 @@ function comparable(name: string, data: Rows): string {
 }
 
 test.describe("Backup — every BACKUP_TABLES table round-trips (Dexie)", () => {
-    test("export, wipe, import and a second export agree on every table", async ({page}) => {
+    test("TC-0074, TC-1073, TC-1074: export, wipe, import and a second export agree on every table", async ({page}) => {
         test.setTimeout(120_000);
         const errors: string[] = [];
         page.on("pageerror", (e) => errors.push(e.message));

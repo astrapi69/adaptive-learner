@@ -17,7 +17,9 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app import __version__
+from app.database import SessionLocal
 from app.main import app
+from app.models import User
 from app.services import element_errors as element_errors_service
 from app.services.srs_schedule import SRS_SCHEDULE
 
@@ -193,6 +195,37 @@ def test_review_time_grows_per_run(client: TestClient, user_id: str) -> None:
         ("run-1", 42),
         ("run-2", 5),
     ]
+
+
+def test_log_and_review_time_survive_a_backup_into_a_fresh_install(
+    client: TestClient, user_id: str, clock: list[datetime]
+) -> None:
+    """Test plan case TC-1061 in server mode: after export, wipe and import
+    under a new identity the statistics page reads the same log and time."""
+    _record(client, user_id, correct=True)
+    clock[0] = T0 + timedelta(days=SRS_SCHEDULE.interval_days(1))
+    _record(client, user_id, correct=True, context="review", review_run_id="run-1")
+    r = client.post(
+        f"/api/users/{user_id}/review-runs/run-1/time",
+        json={"set_id": "language-fr-a1", "seconds": 42},
+    )
+    assert r.status_code == 200, r.text
+    (logged,) = _due_reviews(client, user_id)
+
+    backup = client.get("/api/backup/export", params={"user_id": user_id})
+    assert backup.status_code == 200, backup.text
+    with SessionLocal() as db:
+        db.delete(db.get(User, user_id))
+        db.commit()
+    fresh = client.post("/api/users", json={"name": "Fresh", "language": "en"}).json()["id"]
+    r = client.post("/api/backup/import", params={"user_id": fresh}, json=backup.json())
+    assert r.status_code == 200, r.text
+    assert r.json()["errors"] == []
+
+    (restored,) = _due_reviews(client, fresh)
+    assert restored == {**logged, "user_id": fresh}
+    (run,) = client.get(f"/api/users/{fresh}/review-runs").json()
+    assert (run["id"], run["seconds"]) == ("run-1", 42)
 
 
 @pytest.mark.parametrize("seconds", [-1, 86_401], ids=["negative", "over-a-day"])

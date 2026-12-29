@@ -17,7 +17,7 @@ import {expect, test} from "@playwright/test";
 import {createTestUser} from "../helpers/onboarding";
 
 test.describe("Backup — save to disk (Dexie)", () => {
-    test("Data tab exposes Create Backup and it triggers a download", async ({
+    test("TC-0060, TC-0064: Data tab exposes Create Backup and it triggers a download", async ({
         page,
     }) => {
         const errors: string[] = [];
@@ -64,7 +64,7 @@ test.describe("Backup — save to disk (Dexie)", () => {
         expect(errors, `page errors: ${errors.join("; ")}`).toEqual([]);
     });
 
-    test("Create Backup button is present at 375px (mobile)", async ({page}) => {
+    test("TC-0002: Create Backup button is present at 375px (mobile)", async ({page}) => {
         await page.setViewportSize({width: 375, height: 720});
         await createTestUser(page);
         await page.goto("/settings?tab=data");

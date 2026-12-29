@@ -4862,6 +4862,7 @@
     "no_errors": "Tidak ada kesalahan tercatat - luar biasa!",
     "lesson_errors": "{count} kesalahan",
     "practice_errors": "Latih kesalahan",
+    "practice_none_open": "Saat ini tidak ada kesalahan yang terbuka.",
     "back_to_set": "Kembali ke set",
     "element_type": {
       "vocabulary": "Kosakata",

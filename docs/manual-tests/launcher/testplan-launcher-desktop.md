@@ -1,5 +1,7 @@
 # Testplan: Launcher (Desktop) — PRIO 2
 
+Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vor-dem-ersten-testfall).
+
 - **PRIO**: 2
 - **Issues**: #2069, #2167, #31, #3270, #3169
 - **Stand**: offen
