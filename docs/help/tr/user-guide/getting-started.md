@@ -29,8 +29,8 @@ dahil, [Gizlilik politikası](../legal/privacy.md) açıklar.
 Adaptive Learner kurulabilir; nasıl kurduğun platformuna bağlıdır:
 
 - **Android ve masaüstü (Chrome / Edge):** tarayıcı kurulum istemini
-  tetikler; uygulama bunu göze batmayan, kapatılabilir bir **"Uygulamayı
-  yükle"** bandına dönüştürür (kapatırsan 7 gün sonra yeniden önerilir).
+  tetikler; uygulama bunu göze batmayan, kapatılabilir bir **"Ana
+  ekrana ekle"** bandına dönüştürür (kapatırsan 7 gün sonra yeniden önerilir).
   Ayrıca istediğin zaman **Ayarlar > Genel > Uygulamayı yükle**
   üzerinden kurabilirsin.
 - **iPhone / iPad (Safari):** iOS'ta otomatik kurulum istemi yoktur; bu
@@ -53,10 +53,10 @@ tarayıcının dışında bulunur.
 - **Modern bir tarayıcı** (Chrome 100+, Firefox 100+, Safari 17+,
   Edge 100+). Uygulama IndexedDB, Service Worker ve modern JavaScript
   kullanır.
-- En az bir sağlayıcı için bir **yapay zeka API anahtarı**: tarayıcı
-  sürümünde Anthropic, OpenAI ya da Google Gemini; masaüstü uygulaması
-  ayrıca Perplexity sunar. Ücretsiz
-  kontenjanlar genellikle başlamak için yeterlidir; anahtar
+- **İsteğe bağlı: bir yapay zeka API anahtarı.** Dersler onsuz çalışır.
+  Anahtara yalnızca eğitmen oturumu gibi yapay zeka özellikleri için
+  ihtiyacın var: tarayıcı sürümünde Anthropic, OpenAI ya da Google
+  Gemini; masaüstü uygulaması ayrıca Perplexity sunar. Anahtar
   ayarlaması için [Ayarlar](settings.md)'a bak.
 
 ## İlk beş dakika
@@ -83,18 +83,19 @@ tarayıcının dışında bulunur.
    `~/.config/adaptive_learner/secrets.yaml`), isteğe bağlı
    [öğrenme türü testini](assessment.md) yap ve bir
    [öğrenme oturumu](learning-session.md) başlat.
-5. **Sonucunu yedekle.** Ders özetinden sonucu Markdown olarak
-   kopyalayabilir ya da dosya olarak kaydedebilir ve **Ayarlar >
-   Veri** altında bir [yedek](../features/backup.md)
-   oluşturabilirsin.
+5. **Sonucunu yedekle.** Sonucu Markdown olarak kopyalamak ya da dosya
+   olarak kaydetmek için ders özetinde **Ayrıntılı değerlendirme**'yi
+   aç; **Ayarlar > Veri** altında ise bir
+   [yedek](../features/backup.md) oluştur.
 
 ## Kendi yapay zeka anahtarını getir
 
 Adaptive Learner **kendi anahtarını getir (BYOK)** ilkesiyle çalışır.
-Anahtar ayarlanmamışsa Pano, yapay zeka ayarlarına götüren tek bir
-davetkâr **"yapay zeka anahtarını ekle"** kartı gösterir. Yapay zeka
-destekli özellikleri (eğitmen oturumu, sohbet analizi, alıştırma
-üretimi) açmak için Claude, OpenAI ya da Gemini için bir anahtar ekle.
+Anahtar ayarlanmamışsa Pano, **"Yapay zeka yardımını etkinleştir
+(isteğe bağlı)"** kartını gösterir; karttaki **"Şimdi bağlan"** düğmesi
+yapay zeka ayarlarına götürür. Yapay zeka destekli özellikleri (eğitmen
+oturumu, sohbet analizi, alıştırma üretimi) açmak için Claude, OpenAI
+ya da Gemini için bir anahtar ekle.
 Anahtarların cihazında **yerel olarak** saklanır.
 
 ## Nasıl devam edilir

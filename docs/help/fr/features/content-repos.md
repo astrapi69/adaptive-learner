@@ -16,9 +16,8 @@ Le dépôt officiel
 [`astrapi69/adaptive-learner-content`](https://github.com/astrapi69/adaptive-learner-content)
 est toujours chargé et ne peut pas être retiré. Il fournit le
 catalogue standard maintenu (cours de langues, bases de Python,
-psychologie et plus encore). Chaque ensemble qui en provient
-porte dans le navigateur de contenu le badge de source
-**Officiel**.
+psychologie et plus encore). Dans la Vue en grille de **Mon contenu**,
+les ensembles qui en proviennent portent le badge de source **GitHub**.
 
 De plus, une sélection de leçons est directement **intégrée** à
 l'application (Intégré), afin que le site public GitHub Pages
@@ -40,10 +39,11 @@ IndexedDB en mode purement navigateur).
 
 - **Synchronisation manuelle et automatique.** Tu peux à tout
   moment appuyer sur « Synchroniser maintenant » ; de plus, chaque
-  dépôt se met à jour automatiquement toutes les 24 heures.
-- **Badge de source.** Les ensembles issus de ton dépôt portent
-  dans le navigateur de contenu un badge de source propre, de
-  sorte que tu vois à tout moment d'où provient une leçon.
+  dépôt se met à jour de lui-même quand tu ouvres l'application en ligne
+  et que sa dernière synchronisation date de plus de 24 heures.
+- **Badge de confiance.** Dans la Vue en grille de **Mon contenu**, les
+  ensembles issus de ton dépôt portent un badge qui indique son degré de
+  confiance (voir *Niveaux de confiance* ci-dessous).
 
 ---
 
@@ -54,9 +54,13 @@ Tu peux connecter autant de dépôts que tu veux. Dans la liste sous
 
 - **Ajouter** via l'URL du dépôt,
 - **Retirer** (le dépôt officiel reste protégé),
-- **Réorganiser** - l'ordre détermine la **priorité**. Si deux
-  dépôts contiennent le même ensemble, celui placé plus haut
-  l'emporte.
+- **Réorganiser** avec **Monter** et **Descendre** - l'ordre détermine
+  la **priorité**. Si deux de tes dépôts contiennent le même ensemble,
+  celui placé plus bas l'emporte dans la version navigateur, et ton
+  propre dépôt l'emporte toujours sur le dépôt officiel. Dans
+  l'application de bureau avec son propre backend, la version la plus
+  élevée de l'ensemble l'emporte, et l'ordre ne compte qu'en cas
+  d'égalité.
 
 Les installations plus anciennes avec un seul dépôt connecté sont
 automatiquement reprises dans le nouvel affichage en liste.
@@ -108,8 +112,8 @@ service backend partagé et est actuellement reportée.
 Le dépôt officiel gère une liste curatée
 (`recommended-repos.json`). Sous **Paramètres → Données**, il en
 résulte une section Découvrir où tu ajoutes des dépôts recommandés
-en **un clic**. Ils apparaissent avec le badge **Officiellement
-recommandé** (confiance 3).
+en **un clic**. Ils apparaissent avec le badge **Officiel**
+(confiance 3).
 
 ---
 

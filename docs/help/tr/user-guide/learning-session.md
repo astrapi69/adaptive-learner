@@ -4,7 +4,7 @@
 
 Oturum, yapay zeka ile yedi adımlı öğrenme döngüsü boyunca
 sürdürülen, odaklı bir konuşmadır. Oturumlar kısadır - tipik olarak
-15-45 dakika sürer. Pano'daki "Oturum başlat" düğmesi yeni
+15-45 dakika sürer. Pano'daki "Yeni bir oturum başlat" düğmesi yeni
 bir tane oluşturur; uygulama öğrenme yöntemini (değerlendirmenizdeki
 baskın yöntem) ve döngünün başlangıç adımını (genellikle 1 = Girdi)
 seçer.
@@ -55,10 +55,9 @@ Gönderdiğiniz her mesaj en fazla üç yapay zeka çağrısı tetikler:
    (otomatik döngü, oturum başına en fazla 5 döngü).
    Yalnızca masaüstü uygulamasında: tarayıcı sürümünde oturum 7. adımda kalır.
 
-Karar, gerçekten geçerli olduğunda sohbetin üzerinde ayrık
-biçimde "Adım X'ten Y'ye taşındı çünkü…" bildirimi olarak
-gösterilir. Döngü geçiş kartları, sohbet geçmişinde kesik kenarlı
-"Döngü N" kartları olarak işlenir.
+İlerlediğinizde kısa bir bildirim "Geçiliyor: ..." der ve yapay zekanın
+gerekçesi üstte adım adının altında durur. Masaüstü uygulamasında yeni
+bir döngü, "Döngü N" ile başlayan bir yapay zeka mesajıyla başlar.
 
 **Ses açık / kapalı** - her yapay zeka yanıtının yanındaki TTS
 düğmesi (▶) onu yüksek sesle okur; giriş alanındaki bir mikrofon
@@ -69,26 +68,27 @@ kapatılabilir.
 
 ## Döngü ilerleme göstergesi
 
-Oturum sayfasının üstünde 7 daireli bir ilerleme şeridi bulunur.
-Mevcut adım projenizin vurgu rengiyle doldurulur; geçilen adımlar
-daha soluk renkte doldurulur; gelecekteki adımlar boştur.
-Değerlendirici sizi ileri (veya geri!) taşıdığında şerit geçişi
-görünür kılmak için animasyon yapar.
+Oturum sayfasının üstünde yedi adımlı bir şerit bulunur. Mevcut adım
+temanızın vurgu rengiyle öne çıkarılır; geçilen adımlar daha soluk
+renktedir; gelecekteki adımların dolgusu yoktur. Değerlendirici sizi
+ileri (veya geri!) taşıdığında şerit geçişi görünür kılmak için
+animasyon yapar.
 
-Mobilde (≤768 piksel) şerit, dikey alanı korumak için küçük
-dairelerin tek yatay satırına dönüşür.
+Mobilde (≤768 piksel) şerit, dikey alanı korumak için küçük adımların
+tek yatay satırına dönüşür.
 
 ## Yöntem değişikliği önerileri
 
 Bazen etkin yöntem tutmaz. Anlama puanınızın artmadığı ve stres
-puanınızın yüksek kaldığı üç oturumun ardından uygulama bir
-**MethodSwitchBanner** gösterir: "Bir sonraki oturum için [diğer
-yöntem]'i denemek ister misiniz?". Kabul edin ve bir sonraki oturum
-yeni yöntemle etkin biçimde başlar.
+puanınızın yüksek kaldığı üç oturumun ardından uygulama, başka bir
+yöntemle **"Yöntem değişikliği öneriliyor"** bandını gösterir.
+**Yöntemi değiştir** yeni yöntemi geçerli oturum için kaydeder;
+**Mevcut yöntemi koru** bandı kapatır.
 
-Öneri profilinizi okur ve yakın zamanda kullanmadığınız ikinci en
-güçlü yönteminizi tercih eder. Başlığı kapatabilirsiniz; durağanlık
-örüntüsü devam ederse geri döner.
+Yeni bir oturum yine öğrenme profilinizdeki en güçlü yöntemle başlar.
+Bunu kalıcı olarak değiştirmek için **Ayarlar > Öğrenme** altında
+öğrenme profilini yeniden yapın. Örüntü devam ederse bant geri
+gelebilir.
 
 Her iki depolama modu da (Sunucu + Yerel) yöntem değiştirme
 önerilerini destekler.

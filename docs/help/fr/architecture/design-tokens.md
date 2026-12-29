@@ -63,11 +63,12 @@ partout, dans `global.css :root`.
 
 ## Application
 
-Trois gardes s'exécutent dans `make test`
-(`no-hardcoded-colors.test.ts`) : littéraux de couleur dans
-`.tsx` (via une allowlist qui ne fait que rétrécir), littéraux de
-couleur dans le CSS hors thème et utilitaires Tailwind à palette
-fixe (doivent être nuls). À cela s'ajoutent `themes.test.ts`
+Quatre gardes s'exécutent dans `make test`
+(`no-hardcoded-colors.test.ts`, `legacy-alias-ratchet.test.ts`) :
+littéraux de couleur dans `.tsx` (via une allowlist qui ne fait que
+rétrécir), littéraux de couleur dans le CSS hors thème, utilitaires
+Tailwind à palette fixe (doivent être nuls) et nombre de références aux
+anciens alias (ne peut que baisser). À cela s'ajoutent `themes.test.ts`
 (parité des jetons) et `contrast.test.ts` (AA sur tous les
 thèmes).
 

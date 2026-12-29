@@ -100,17 +100,16 @@ línea en lugar de fallar silenciosamente.
 
 ## ¿Qué significa el cambio de método?
 
-Cuando tres sesiones seguidas muestran tu comprensión estancada
-Y tu estrés alto, la aplicación muestra un banner: «¿Quieres
-probar [otro método] en la siguiente sesión?». La recomendación
-prefiere tu segundo método más fuerte de la evaluación que no
-hayas usado recientemente.
+Cuando tres sesiones seguidas muestran tu comprensión estancada Y tu
+estrés alto, la aplicación muestra el banner «Se recomienda cambiar de
+método». **Cambiar método** acepta la sugerencia. Nombra un método que
+no has usado recientemente.
 
-Es una *sugerencia*, no una orden. Puedes descartar el banner y
-continuar con tu método actual; el banner reaparece si el patrón
-de estancamiento persiste. Los cambios de método se registran en
-la tabla `method_switches` y aparecen en la distribución de la
-página de Progreso.
+Es una *sugerencia*, no una orden. **Mantener el método actual** cierra
+el banner y continúas como antes; el banner reaparece si el patrón de
+estancamiento persiste. Los cambios de método se registran en la tabla
+`method_switches` y aparecen en la distribución de la página de
+Progreso.
 
 ## ¿Qué es el auto-bucle?
 
@@ -190,8 +189,8 @@ dispositivos: por ahora no puedes emparejar un dispositivo, y sin
 emparejamiento la sincronización no intercambia datos. Lo que ves en
 Ajustes > Datos > Sincronización depende del modo de almacenamiento:
 
-- En el modo Local esta área no muestra controles, sino el aviso
-  «Solo disponible con la aplicación de escritorio.» La versión de
+- En el modo Local esta área no muestra controles, solo el aviso «La
+  sincronización aún no está disponible». La versión de
   navegador usa siempre el modo Local, también como aplicación web
   instalada; en la app de escritorio aparece el mismo aviso mientras
   esté configurada en el modo Local (Ajustes > General > Modo de
@@ -199,11 +198,10 @@ Ajustes > Datos > Sincronización depende del modo de almacenamiento:
   escritorio tampoco sincroniza por ahora (ver el punto siguiente).
 - En el modo Servidor de la app de escritorio (Ajustes > General >
   Modo de almacenamiento: «Servidor») esta área muestra campos para el
-  host y el puerto y el botón «Generar código de emparejamiento». Un
-  clic en él muestra un enlace de emparejamiento, un código QR y un
-  botón para copiar el enlace. Pero ningún dispositivo puede canjear
-  todavía este enlace, tampoco a través del código QR; por tanto, por
-  ahora no se puede emparejar un segundo dispositivo con él.
+  host y el puerto y el botón «Generar código de emparejamiento». Todos
+  ellos están desactivados, con el aviso «El emparejamiento está en
+  preparación: ningún dispositivo puede usar todavía un código de
+  emparejamiento».
 
 Mientras la sincronización no esté disponible, llevas tus datos a otro
 dispositivo con una copia de seguridad, aunque no todos. Entre otras

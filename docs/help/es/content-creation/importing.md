@@ -1,6 +1,6 @@
 # Importar lecciones
 
-No tienes que construir las lecciones tarjeta por tarjeta. En **Contenido > Importar** traes lecciones terminadas: escritas por una IA de chat, enviadas por otra persona o hechas a partir de una lista de vocabulario. Esta página muestra cada camino con un ejemplo que puedes probar enseguida.
+No tienes que construir las lecciones tarjeta por tarjeta. En **Contenido > Importar** traes lecciones terminadas: escritas por una IA de chat, recibidas de otra persona o hechas a partir de una lista de vocabulario. Esta página muestra cada camino con un ejemplo que puedes probar enseguida.
 
 ---
 
@@ -10,7 +10,7 @@ No tienes que construir las lecciones tarjeta por tarjeta. En **Contenido > Impo
 |---|---|---|
 | Una lección de una IA de chat (ChatGPT, Claude, Gemini ...) | [Importar lección](#ai-lesson) | No |
 | Una lista de vocabulario, también de una IA de chat | [Importar tabla](#ai-table) | No |
-| Una lección o un conjunto que alguien te envió | [Importar lección](#received-lesson) | No |
+| Una lección o un conjunto que has recibido | [Importar lección](#received-lesson) | No |
 | Una conversación con una IA de chat | [Análisis rápido](#conversation) | Sí |
 | Un texto más largo, como un capítulo de un libro | [Lección de conocimiento a partir de texto](overview.md#book-mode) | Sí |
 | Un código de invitación de tu coach | **Canjear un código de invitación** en la misma página | No |
@@ -218,7 +218,7 @@ Las tablas de Excel, LibreOffice y Google Sheets funcionan igual: selecciona las
 
 ---
 
-## Ejemplo 3: una lección que alguien te envió {#received-lesson}
+## Ejemplo 3: una lección que has recibido {#received-lesson}
 
 Otra persona que aprende pasa una lección con **Exportar**, **Exportar como conjunto** o **Enviar** (consulta [Mis lecciones](../user-guide/my-lessons.md)). Recibes un archivo `.json`, `.zip` o `.txt`.
 
@@ -245,4 +245,4 @@ Más sobre esto en [Mis lecciones](../user-guide/my-lessons.md).
 
 - [Crear lecciones con una IA](ai-authoring.md) - el prompt detallado y cómo comprobar el resultado
 - [Crear lecciones - visión general](overview.md) - el creador de lecciones y la importación de tablas en detalle
-- [Mis lecciones](../user-guide/my-lessons.md) - jugar, editar, combinar, enviar y exportar
+- [Mis lecciones](../user-guide/my-lessons.md) - jugar, editar, combinar, pasar a otros y exportar

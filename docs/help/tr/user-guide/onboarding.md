@@ -9,7 +9,8 @@ başlangıç** yalnızca iki alan ister.
    projenin çapasıdır.
 
 Geri kalan her şey (hedef, zaman çerçevesi, gün başına dakika, dil)
-istediğin zaman değiştirebileceğin makul **varsayılanları** alır.
+makul **varsayılanları** alır. Hedefi, zaman çerçevesini ve dakikaları
+hızlı başlangıçtan hemen sonra "Profili ayarla" ile belirleyebilirsin.
 
 ## Hemen başla ya da profili ayarla
 
@@ -19,21 +20,23 @@ Gönderdikten sonra uygulama sana iki yol sunar:
   oturum başlatabilirsin.
 - **Profili ayarla** - **Onboarding yardımcısını** açar: ekran başına bir
   soru (hedef → zaman çerçevesi → gün başına dakika → güncel sorun →
-  isteğe bağlı öğrenme türü testi), her biri önceden doldurulmuş,
-  böylece "İleri" her zaman çalışır, ayrıca ilerleme çubuğu ve "Geri".
-  Yanıtlar her iki depolama modunda da kaydedilir.
+  isteğe bağlı öğrenme türü testi), ayrıca ilerleme çubuğu ve "Geri".
+  Bir alan boş olsa bile her ekranda "İleri"ye basabilirsin. Yanıtlar
+  her iki depolama modunda da kaydedilir.
 
-**Öğrenme türü testi artık zorunlu değildir** - yalnızca yardımcının
-son adımı üzerinden erişilebilir. Daha fazlası için
+**Öğrenme türü testi isteğe bağlıdır.** Onu yardımcının sonunda,
+Pano'nun **Etkinlik** sekmesinde ve **Ayarlar > Öğrenme > Öğrenme
+profili** altında bulursun. Daha fazlası için
 [Öğrenme türü testi](assessment.md).
 
 ## Sürdürülebilir Assessment
 
 Öğrenme türü testini yarıda bırakırsan, uygulama ara durumu (güncel
 soru, önceki yanıtlar, başlangıç zamanı) projeye bağlı olarak hatırlar,
-böylece **kaldığın yerden devam edersin**. Pano ve Ayarlar, seni
-öğrenme profilini **sürdürmeye, oluşturmaya ya da yeniden yapmaya**
-aktif olarak davet eder. Profil hesaplanır hesaplanmaz ara durum atılır.
+böylece **kaldığın yerden devam edersin**. Pano ve Ayarlar, öğrenme
+profilini **sürdürmeyi** ya da **oluşturmayı** önerir; **yeniden
+yapmak** için Ayarlar'ı kullanırsın. Profil hesaplanır hesaplanmaz ara
+durum atılır.
 
 ## İsteğe bağlı: güncel sorun
 
@@ -41,20 +44,18 @@ aktif olarak davet eder. Profil hesaplanır hesaplanmaz ara durum atılır.
 Bunu doldurursan, ilk yapay zeka oturumu, açık bir "ne üzerinde
 çalışmak istiyorsun?" prompt'u yerine bu somut engelle başlar.
 
-## Konular ve etiketler
+## Konular
 
-Projene isteğe bağlı olarak bir **Konu** (seed edilmiş taksonomi
-ağacından bir uzmanlık alanı) ve **Etiketler** (virgülle ayrılmış serbest
-metin etiketleri) atayabilirsin. Her ikisi de daha sonra Pano'nun
-filtre çubuğunda ortaya çıkar; konu filtresi yalnızca kendi konularını,
-en sık kullanıma göre sıralanmış olarak listeler. Bir dil konusu seçen,
-telaffuz alıştırmasının kilidini açar.
+Konunu yazarken hızlı başlangıç, uygun **konu alanları** önerebilir.
+Birine dokunarak onu projene ata. Bir dil alanı, telaffuz
+alıştırmasının kilidini açar.
 
-## Projeyi düzenleme
+## Sonradan değiştirme
 
-Proje ayrıntıları taşa kazınmış değildir. Müfredat sayfasında, gerçekte
-ne öğrenmek istediğini keşfettikçe konuyu ve hedefi
-uyarlayabilirsin. Dili Ayarlar'da değiştirirsin.
+Dili istediğin zaman **Ayarlar > Genel > Dil** altında
+değiştirebilirsin. Konu, hedef, zaman çerçevesi ve gün başına dakika
+onboarding'den sonra düzenlenemez; bunları belirlemek istiyorsan
+yardımcıyı hızlı başlangıçtan hemen sonra kullan.
 
 ## Neyin kaydedilmediği
 

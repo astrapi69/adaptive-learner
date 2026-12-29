@@ -38,20 +38,19 @@ Derecelendirmeyle biten her oturum bir `ProgressCommit` satırı üretir:
 | project_id | Hangi öğrenme projesi |
 | session_id | Hangi oturum |
 
-Bu kadar. Yedi alan, NULL yok (derecelendirme değerleri bitiş için
-zorunlu). Oturum başına yalnızca birkaç bayt.
+Bu kadar. Oturum başına yalnızca birkaç bayt.
 
 ## Bununla neler yapabilirsiniz
 
 ### Eğilim çizgileri
 
-Gösterge Tablosunun İlerleme Zaman Çizelgesi, son 5 anlayış + stres
+Pano'daki İlerleme Zaman Çizelgesi, son 5 anlayış + stres
 derecelendirmesini çizer. Beş nokta yönü anlamak için yeterlidir:
 
-- Her ikisi de yükselse: ilerleme + güven ikisi de artıyor. Devam edin.
+- Her ikisi de yükseliyorsa: ilerleme + güven ikisi de artıyor. Devam edin.
 - Anlayış yükseliyor, stres yükseliyor: kendinizi zorluyorsunuz.
   Bu iyidir ama yalnızca belirli bir süre sürdürülebilir.
-- Anlayış düz, stres yüksek: durgunluk. Yöntem değiştirme buluşsal
+- Anlayış düz, stres yükseliyor: durgunluk. Yöntem değiştirme buluşsal
   yöntemi burada tetiklenir.
 - Anlayış düşüyor: bir şey değişti. Konu mu zorlaştı? Yöntem mi
   uymuyor? Geçmişe bakma zamanı.
@@ -60,14 +59,13 @@ derecelendirmesini çizer. Beş nokta yönü anlamak için yeterlidir:
 
 Gerçekte hangi yöntemleri kullandınız? Pek çok öğrenci kendisini
 varsayılan olarak tek bir yönteme (çoğunlukla tümdengelimli) kilitlediğini
-ve diğerlerini hiç denemediğini keşfeder. Gösterge Tablosundaki çubuk
+ve diğerlerini hiç denemediğini keşfeder. Pano'daki çubuk
 grafik bir aynadır - bir yarışma değil.
 
 ### Seri
 
 En az bir oturumla arka arkaya takvim günleri. Bir gün oturum olmadan
-geçtiğinde sıfırlanır. Bu, AdaptiveLearner'daki tek "oyunlaştırma"
-metriğidir ve kasıtlı olarak göze çarpmaz. Grafiğin diğer tarafı
+geçtiğinde sıfırlanır. Kasıtlı olarak göze çarpmaz. Grafiğin diğer tarafı
 daha önemlidir.
 
 ### Adım değerlendirme toplamları
@@ -93,8 +91,8 @@ daha önemlidir.
 Kasıtlı olarak:
 
 - **Katılım metrikleri yok** - "günde kaç dakika" suçlaması yok,
-  bildirim yok, günlük hatırlatma yok. Adaptive Learner dikkatiniz
-  için savaşmaz.
+  bildirim yok, siz açmadıkça günlük hatırlatma da yok. Adaptive
+  Learner dikkatiniz için savaşmaz.
 - **Diğer kullanıcılarla karşılaştırma yok** - Yerel modda verilerinizle
   tek başınıza, Sunucu modunda arka uçla tek başınıza. Lider tahtası
   yok, eş karşılaştırması yok.
@@ -110,20 +108,19 @@ ProgressCommit-as-Git altyapısının üzerine üç motivasyonel katman gelir:
 - **XP + Seviyeler** - sona eren oturum başına temel 50 XP, artı
   tamamlanan döngü başına +10, döngü adım-7 başına +25, ilk-yöntem
   bonusu +50, tümü seri çarpanıyla çarpılır (7 günlük seride en fazla
-  2,75×). Seviyeler `eşik(n) = 50 * n * (n - 1)` formülünü izler;
+  2,75×). Seviyeler `threshold(n) = 50 * n * (n - 1)` formülünü izler;
   1-5 seviyeleri 0 / 100 / 300 / 600 / 1000 XP'dedir.
-- `badges.yaml`'dan ilk başlatmada tohumlanan 5 kategoride
-  **24 rozet** (getting_started 3 / consistency 4 / method_explorer 7 /
-  depth 7 / polyglot 3). Tahminler her oturumdan sonra değerlendirilir.
+- 5 kategoride **rozetler** (getting_started, consistency,
+  method_explorer, depth, polyglot), ilk başlatmada `badges.yaml`'dan
+  tohumlanır. Koşullar her oturumdan sonra değerlendirilir.
 - **Seri ısı haritası** - 365 gün, GitHub tarzı, haftalık sütunlar.
-  Dondurma: her 7 seri günü için 1, en fazla 3 stoklanmış, duraklatma-değil-sıfırlama
-  semantiği. Hafta sonu modu değişkeni Cmt/Paz boşluklarını atlar.
+  Dondurma: her 7 seri günü için 1, en fazla 3 stoklanmış, sıfırlamak yerine
+  duraklatma semantiği. Hafta sonu modu değişkeni Cmt/Paz boşluklarını atlar.
 
-Oyunlaştırma **isteğe bağlıdır**. Ayarlar > Öğrenme > Motivasyon ve rutin >
-Oyunlaştırma bölümünde bildirim
-toast'larını devre dışı bırakmak istemleri susturur; sistem yine de
-durumu kaydeder. Adım değerlendirme içgörüleri + Git tarzı commit
-geçmişi yükü taşıyan analitiği olmaya devam eder.
+Oyunlaştırma **isteğe bağlıdır**: **Oyun modu**
+(Ayarlar > Öğrenme) varsayılan olarak kapalıdır ve puanlama ile
+ilerleme onsuz da aynıdır. Adım değerlendirme içgörüleri + Git tarzı
+commit geçmişi, asıl yükü taşıyan analiz olmaya devam eder.
 
 ## Gizlilik
 
@@ -153,4 +150,4 @@ göndermez.
 
 Bunlar ciddi bir öğrenicinin kendine sorduğu sorulardır. Adaptive Learner
 size bunları sorabilmeniz için altyapıyı sunar; oyunlaştırma katmanı
-bunun üzerinde, ruhta varsayılan olarak kapalı, şekerdir.
+bunun üzerindeki şekerdir.

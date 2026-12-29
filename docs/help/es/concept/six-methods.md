@@ -76,7 +76,7 @@ tentadora.»
 **Postura**: intercambio conversacional sin presión. Enmarcar las
 tareas como invitaciones, no como pruebas. Afirmar explícitamente
 lo que está bien antes de hacer correcciones. Dejar que el aprendiz
-codirigea.
+codirija.
 
 **Fortaleza cuando**: el aprendiz tiene ansiedad, confianza frágil
 o ha chocado contra un muro. El tono relajado devuelve la agencia.

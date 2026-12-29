@@ -8,10 +8,9 @@ olduğunuzla ilgili 12 sorudan oluşur. Her soru yanıtlamak için
 
 ## Nasıl çalışır
 
-Her soru 3-4 olası yanıt gösterir. Soruların çoğu **tek seçimli**
-(radyo düğmeleri - birini seçin). Birkaçı **çok seçimli** (onay
-kutuları - geçerlilerin hepsini seçin). Uygulama her sorunun
-hangi türde olduğunu gösterir.
+Her soru 4 olası yanıt gösterir. Bazı sorular **tek seçimlidir**
+(birini seçin), diğerleri **çok seçimlidir** (geçerli olanların
+hepsini seçin). Uygulama her sorunun hangi türde olduğunu gösterir.
 
 Mobil ve dokunmatik ekranlarda sorular arasında gezinmek için
 **sola veya sağa kaydırın**. Masaüstünde klavye ok tuşları da
@@ -44,17 +43,16 @@ her yöntemin ağırlığı ilgili eksende bir nokta olarak. Şekil size
 
 - **Uzağa çıkan belirgin bir nokta** = baskın bir yöntem.
   Uygulama varsayılan olarak bu yönteme ağırlık verir.
-- **Yuvarlak bir şekil** = dengeli öğrenci. Uygulama
-  "tümdengelimli" varsayılanıyla başlar ancak oturumlar
-  arasında yöntem değiştirmeye daha isteklidir.
+- **Yuvarlak bir şekil** = dengeli öğrenci. Uygulama, farkı küçük
+  olsa bile en yüksek ağırlığa sahip yöntemle başlar.
 - **Düşük değerlerde düz bir şekil** = güçlü tercihler
   seçmediniz. Bu sorun değildir; yapay zeka uyumlu yöntem
   burada özellikle iyi çalışır.
 
-**Baskın yöntem** (en yüksek ağırlık, alfabetik eşitlik çözümü)
-grafiğin üzerinde açıkça gösterilir. Sonucun yanındaki **Metinden
-Konuşmaya** düğmesi özeti yüksek sesle okur (Web Speech API;
-modern tarayıcılarda çalışır).
+En yüksek ağırlığa sahip yöntem (eşitlikte alfabetik sıra), grafiğin
+altında **Tercih edilen yöntem** olarak durur. **Özeti oku** düğmesi
+sonucu yüksek sesle okur (Web Speech API; modern tarayıcılarda
+çalışır).
 
 ## Çok seçimli sorular
 
@@ -65,12 +63,10 @@ her şeyi seçerek testi manipüle edemezsiniz.
 
 ## Değerlendirmeyi yeniden yapmak
 
-Nasıl öğrendiğinize dair görüşünüz zamanla değişir.
-Değerlendirme sayfasına her zaman Pano'daki "Değerlendirmeyi
-yeniden yap" bağlantısından ulaşabilirsiniz. Yeniden değerlendirme,
-profilinizin `version` alanını artırır ve önceki ağırlıkların
-üzerine yazar; yapay zekanın davranışı bir sonraki oturumdan
-itibaren değişir.
+Nasıl öğrendiğinize dair görüşünüz zamanla değişir. Değerlendirmeyi
+**Ayarlar > Öğrenme > Öğrenme profili** altındaki **"Öğrenme profilini
+yeniden yap"** ile yeniden yapın. En yeni sonuç, bir sonraki
+oturumunuzdan itibaren geçerlidir.
 
 ## Değerlendirmeyi atlamak
 

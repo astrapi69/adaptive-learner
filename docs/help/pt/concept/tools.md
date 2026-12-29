@@ -131,7 +131,7 @@ de recomendação externa:
   cliente via sql.js + JSZip e funciona diretamente no Anki
   desktop. Sem transferência manual.
 - **Pacote ZIP NotebookLM** - Página de
-  Progresso → Transferir pacote de estudo. O ZIP contém
+  Progresso → **Baixar pacote NotebookLM**. O ZIP contém
   `summary.md`, `vocabulary.md`, `rules.md`, `errors.md`,
   `flashcards.md` e `sessions/*.md` formatados para o upload
   de fontes do NotebookLM. O NotebookLM não tem API pública,

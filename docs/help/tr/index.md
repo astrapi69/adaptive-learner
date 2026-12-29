@@ -44,11 +44,12 @@ bilişsel tempolu ilerleme.
 
 ### Yerel öncelikli, yapay zeka destekli
 
-**Yerel mod** (her şey tarayıcınızda, Anthropic / OpenAI / Gemini'ye
-doğrudan yapay zeka çağrıları) ile **Sunucu modu** (FastAPI arka
-ucu) arasında geçiş yapın. Kendi yapay zeka anahtarınızı getirin.
-PWA olarak yükleyin - geçmiş oturumlar ve Pano için
-çevrimdışı çalışır.
+Herkese açık PWA **Yerel modda** çalışır: Tarayıcınızda başka
+şeylerin yanı sıra öğrenme ilerlemeniz, istatistikleriniz,
+ayarlarınız ve API anahtarlarınız saklanır. Masaüstü uygulamasında
+ayrıca [depolama modu](user-guide/settings.md#depolama-modu) için bir
+anahtar vardır. Kendi yapay zeka anahtarınızı getirin. PWA olarak
+yükleyin - geçmiş oturumlar ve Pano için çevrimdışı çalışır.
 
 [Başlarken →](user-guide/getting-started.md)
 
@@ -68,13 +69,13 @@ ilerlemeyi açığa çıkardığı.
 
 1. **Canlı uygulamayı açın**:
    [astrapi69.github.io/adaptive-learner](https://astrapi69.github.io/adaptive-learner/).
-2. **Dilinizi seçin** + **öğrenme projenizi oluşturun**
-   (konu, hedef, zaman çerçevesi).
-3. **12 soruluk değerlendirmeyi yapın** (~2 dakika).
-4. **Yapay zeka API anahtarınızı ekleyin** (Anthropic, OpenAI
-   veya Gemini - ücretsiz katmanlar çalışır; masaüstü uygulaması
-   ayrıca Perplexity sunar).
-5. **Pano'dan ilk oturumunuzu başlatın**.
+2. **Dilinizi seçin** ve **adınızı ve konunuzu** girin.
+3. İçerik sayfasından **ilk dersinizi başlatın** - yapay zeka
+   anahtarı gerekmez.
+4. **İsteğe bağlı: 12 soruluk değerlendirmeyi yapın** (~2 dakika).
+5. **İsteğe bağlı: yapay zeka API anahtarınızı ekleyin** (Anthropic,
+   OpenAI veya Gemini; masaüstü uygulaması ayrıca Perplexity sunar)
+   ve Pano'dan bir yapay zeka oturumu başlatın.
 
 [Tam başlangıç kılavuzu →](user-guide/getting-started.md)
 

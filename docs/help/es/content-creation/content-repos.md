@@ -82,8 +82,8 @@ de tarjeta no vacíos, etc.).
 Una vez que tu repo se valida, quien aprende lo conecta en
 **Ajustes > Datos > Repositorios de contenido**: pega la URL, la app
 obtiene el manifiesto raíz, lo valida técnicamente, sincroniza los
-conjuntos y los almacena en caché. Después aparecen en el
-**Explorador de contenido** con una insignia de origen. Los repos
+conjuntos y los almacena en caché. Después aparecen en **Contenido > Mi
+contenido**, en la vista de cuadrícula con una insignia. Los repos
 también se pueden compartir mediante un enlace `/add-repo` y un
 código QR.
 
@@ -101,8 +101,8 @@ veredicto sobre la calidad.
 
 | Nivel | Nombre | Significado |
 |-------|------|---------|
-| **1** | Validado | Esquema correcto, se cumplen los mínimos de calidad - automáticamente al sincronizar. El contenido no se revisa individualmente. |
-| **2** | Verificado | Aportado por la comunidad y revisado por un mantenedor en cuanto a la corrección del contenido. |
+| **1** | Validado | Manifiesto válido, al menos una lección, la primera lección se carga y no contiene código ejecutable. Se comprueba de nuevo en cada sincronización. El contenido no se revisa individualmente. |
+| **2** | Verificado | Previsto: aportado por la comunidad y revisado por un mantenedor en cuanto a la corrección del contenido. Ningún repositorio tiene todavía este nivel. |
 | **3** | Oficial | Curado y con calidad asegurada por el equipo del proyecto. |
 
 La confianza 2+ exige más que los mínimos técnicos: traducciones

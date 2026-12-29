@@ -37,9 +37,11 @@ El **creador de lecciones** en `/create-lesson` es un asistente de
   La lección se marca automáticamente como dependiente de
   extensiones.
 - El **asistente de autoría de extensiones** crea con ayuda de la
-  IA los cinco tipos de ejercicio de extensión (categorización,
+  IA los diez tipos de ejercicio de extensión (categorización,
   corrección de errores, comprensión lectora, cuestionario
-  calificado, dictado).
+  calificado, dictado, descripción de imagen, hablar y grabar,
+  ordenar, Parsons, zonas). Para la comprensión lectora, la IA puede
+  proponer un texto: **Sugerir un texto con IA**.
 - **Plantillas** (En blanco / Vocabulario / Gramática / Conversación)
   y **autoguardado de borradores**.
 - **Vista previa** en el visor real de lecciones antes de guardar.

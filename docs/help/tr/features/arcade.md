@@ -3,11 +3,11 @@
 **Arcade**, **Oyun modu** açıldığında (Ayarlar → Öğrenme → Oyun modu)
 ve **Arcade** anahtarı etkinleştirildiğinde Panodaki bir karttan
 ulaşılabilen, kısa ve kazanılabilir birkaç mini oyundan oluşan küçük
-bir koleksiyondur. Anahtar kapalıyken sayfaya doğrudan gidilirse,
-ölü bir sayfa yerine dostça bir bildirim gösterilir - özellik asla
-gizlenmez, yalnızca bir nedenle devre dışı bırakılır.
-Bildirimdeki **Ayarları aç** bağlantısı, oyun modu kartının bulunduğu
-yere, Öğrenme sekmesinin *Motivasyon ve rutin* alanına götürür.
+bir koleksiyondur. Arcade anahtarı kapalıyken kart ve sayfa, oyunlar
+yerine nedenini belirten bir bildirim gösterir. Oyun modu kapalıyken
+Pano'da Arcade kartı görünmez. Bildirimdeki **Ayarları aç** bağlantısı,
+oyun modu kartının bulunduğu yere, Öğrenme sekmesinin *Motivasyon ve
+rutin* alanına götürür.
 
 Arcade oyunları **kendileri XP vermez** - bunlar bir mola, bir
 çalışma turu daha değil. Dört oyundan üçü, öğrenerek zaten kazanılan
@@ -34,11 +34,15 @@ alır.
 
 ## Biletler (isteğe bağlı)
 
-Ayarlarınız **bilet ekonomisini** etkinleştirirse, Arcade'de oynamak
-sınırsız olmak yerine tur başına bir bilete mal olur. Biletler
-öğrenme performansı ve seriler yoluyla kazanılır; Arcade açıkken
-başka bir sekmede veya Ayarlar'da değiştirilirse bakiye ve açma/
-kapama anahtarı canlı olarak güncellenir.
+**Oyun biletleri** açıkken (Ayarlar → Öğrenme → Oyun modu ayrıntıları)
+henüz kilidini açmadığınız oyunları da oynayabilirsiniz: **Bir biletle
+bir tur oyna** ile bir bilet bir turdur. Ücretsiz ve kilidi açılmış
+oyunlar sınırsız kalır ve bilet gerektirmez.
+
+Kusursuz bir dersle, tüm kalplerle tamamlanan bir turla ve 3, 7, 14 ve
+30 günlük seri kilometre taşlarında bir bilet kazanırsınız. Arcade
+açıkken başka bir sekmede veya Ayarlar'da değiştirilirse bakiye ve
+açma/kapama anahtarı canlı olarak güncellenir.
 
 ---
 

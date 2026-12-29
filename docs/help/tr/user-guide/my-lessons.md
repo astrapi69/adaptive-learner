@@ -15,8 +15,9 @@ denetimi ise içeriğini yapay zekâ sağlayıcınıza gönderir.
 
 **Derslerim** bölümünü **İçe aktar** sayfasında (`/import`), ders
 içe aktarma ve oluşturma düğmelerinin altında bulabilirsiniz.
-Derslerinizden bazıları ayrıca **Set Tarayıcısı**'nda (`/content`),
-eşleşen indirilmiş içeriğin içinde görünür.
+Derslerinizden bazıları ayrıca **İçerik > İçeriğim** altında
+(`/content`) Izgara görünümünde, eşleşen indirilmiş içeriğin içinde
+görünür.
 
 ---
 
@@ -53,8 +54,9 @@ Her Dersim şunlara sahiptir:
 - **Oyna** - ders görüntüleyicide açın.
 - **Düzenle** - dersin meta verileri, kartları ve alıştırmalarıyla
   **önceden doldurulmuş ders oluşturma sihirbazını** açar. Kendi
-  setlerinizden biri **birden çok ders** içeriyorsa, önce bir
-  **ders seçici** hangisini düzenlemek istediğinizi sorar. Kitap
+  setlerinizden biri **birden çok ders** içeriyorsa, listesindeki her
+  dersin kendi **Düzenle** düğmesi vardır; düzenleyicide **Bu setteki
+  ders** ile başka birine geçersiniz. Kitap
   metni dersleri doğrudan alıştırma düzenleyicisini açar; eklenmiş
   kitap bilgileri korunur. Kaydederken seçim yaparsınız:
   **Değişiklikleri kaydet** (aynı dersin üzerine yazar; değişmeyen

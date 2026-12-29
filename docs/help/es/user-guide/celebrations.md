@@ -27,10 +27,10 @@ permite elegir qué tan vistosas son las celebraciones:
 
 - **Discreto** - solo el color de correcto/incorrecto. Sin frases,
   sin confeti, sin banners de hitos.
-- **Normal** (por defecto) - animaciones, frases de elogio y
-  confeti en una puntuación perfecta.
-- **Entusiasta** - todo, más banners de hitos y una frase de
-  elogio con cada respuesta correcta.
+- **Normal** (por defecto) - animaciones, confeti en una puntuación
+  perfecta, banners de hitos y de vez en cuando una frase de elogio.
+- **Entusiasta** - todo, más una frase de elogio con cada respuesta
+  correcta.
 
 Si tu dispositivo solicita movimiento reducido, las animaciones
 se desactivan automáticamente y la intensidad se mantiene discreta,
@@ -84,7 +84,7 @@ Con el modo juego activado:
   sigue abierto). Ambos permanecen desactivados en las lecciones de
   examen y con tiempo, y la ronda de corrección nunca cuesta corazones.
 - **XP extra por racha** (activado por defecto): a partir de la tercera
-  respuesta correcta seguida, cada una más da +1 XP extra, con un límite
+  respuesta correcta seguida, cada una da +1 XP extra, con un límite
   por lección (configurable entre 5 y 20, 10 por defecto). El resumen
   muestra los XP extra como "+N XP" junto a tu mejor racha; el modo
   examen y el interruptor desactivado no dan XP extra.
@@ -121,7 +121,7 @@ Con el modo juego activado:
   correctas, anima tras las incorrectas, festeja los hitos y se despide
   con una frase de elogio cuando terminas la lección. En el modo examen
   guarda silencio hasta el final.
-- Debajo del interruptor del modo juego eliges la **variante de la
+- En **Detalles del modo de juego** eliges la **variante de la
   mascota**: combinaciones de colores para Lernfunke que se desbloquean
   con niveles e insignias o a cambio de XP. Más detalles en
   [Ajustes](settings.md).

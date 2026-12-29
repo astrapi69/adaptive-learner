@@ -34,8 +34,9 @@ fuente puede añadir el icono de la bandeja, y entonces cerrar la ventana
 la minimiza a la bandeja en lugar de salir.
 
 El puerto es **8501** de forma predeterminada y se puede cambiar en la
-ventana del lanzador; si está ocupado, el lanzador recurre a un puerto
-libre. Si usas el modo de almacenamiento del navegador, cambiar el puerto
+ventana del lanzador. Si está ocupado, el lanzador dice "El puerto 8501
+está ocupado." y no inicia la app: introduce otro puerto (1024 o
+superior), haz clic en **Aplicar puerto** e inténtalo de nuevo. Si usas el modo de almacenamiento del navegador, cambiar el puerto
 también cambia dónde están tus datos; lee [Cambiar el
 puerto](changing-the-port.md) antes de hacerlo.
 
@@ -47,9 +48,12 @@ guarda tus claves de proveedores de IA. Si estuviera visible en la red,
 cualquier dispositivo de esa misma red - una LAN de oficina, el wifi de
 un hotel o de un congreso - podría abrirla y usarla sin más.
 
-Acceder desde otro dispositivo, por ejemplo desde el móvil en tu propia
-wifi, sigue siendo posible, pero es una decisión consciente: define
-`ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0` en el archivo `.env`. Hazlo solo
+El lanzador descargado siempre inicia la app así y no tiene ningún
+ajuste para cambiarlo. Acceder desde otro dispositivo, por ejemplo desde
+el móvil en tu propia wifi, requiere una instalación desde el código
+fuente (`install.sh` o Docker Compose) y es una decisión consciente:
+define `ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0` en su archivo `.env`.
+Hazlo solo
 en una red de confianza y ten presente que entonces todos los que estén
 en ella tendrán el mismo acceso que tú.
 
@@ -152,8 +156,8 @@ Errores frecuentes:
   automáticamente, abre `http://localhost:8501` manualmente (o el puerto
   que se muestre en la ventana del lanzador). Por defecto la app escucha
   solo en `127.0.0.1`, así que solo es accesible desde este equipo;
-  otros dispositivos solo llegan a ella si activas deliberadamente el
-  acceso por red - ver "Quién puede acceder a la aplicación" más arriba.
+  otros dispositivos solo llegan a ella con una instalación desde el
+  código fuente y el acceso por red que hayas activado allí - ver "Quién puede acceder a la aplicación" más arriba.
 
 ## macOS
 

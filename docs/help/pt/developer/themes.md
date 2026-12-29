@@ -45,7 +45,7 @@ em todos os 12 temas). Os seis clássicos (`light`, `dark`, `ocean`,
   guardado **antes do primeiro paint** (sem flicker). Espelha a
   resolução do hook; mantém ambos sincronizados.
 - Os gráficos (Recharts) não conseguem ler variáveis CSS em
-  atributos SVG, por isso `lib/chartTheme.ts` + `useChartTheme` leem
+  atributos SVG, por isso `lib/theme/chartTheme.ts` + `useChartTheme` leem
   os valores de tokens calculados e voltam a ler em cada mudança de
   `data-theme`.
 
@@ -73,7 +73,7 @@ está em
    `cp theme-dark.css theme-midnight.css`, e muda o seletor para
    `[data-theme="midnight"]`. Mantém **cada** token - muda apenas os
    valores. Sem estilos de componentes aqui.
-2. **Regista-o** em `lib/themes.ts`: adiciona a `THEMES` uma
+2. **Regista-o** em `lib/theme/themes.ts`: adiciona a `THEMES` uma
    entrada `ThemeMeta` (id, `label` em inglês, `family`
    light|dark e um `swatch` para a pré-visualização nas Configurações) e
    acrescenta o id na união `ThemeId`.

@@ -39,10 +39,13 @@ cinta transportadora: un ritmo cognitivo real.
 
 ### Primero local, con IA
 
-Cambia entre el **modo Local** (todo en tu navegador, llamadas de IA
-directas a Anthropic / OpenAI / Gemini) y el **modo Servidor**
-(backend FastAPI). Trae tu propia clave de IA. Instálala como PWA:
-funciona sin conexión para las sesiones pasadas y el Panel.
+La app pública en línea es una PWA. Esta se ejecuta en **modo local**:
+en tu navegador se almacenan, entre otras cosas, tu progreso, tus
+estadísticas, tus ajustes y tus claves de API. La app de escritorio
+tiene además un interruptor para el
+[modo de almacenamiento](user-guide/settings.md#modo-de-almacenamiento).
+Trae tu propia clave de IA. Instálala como PWA: funciona sin conexión
+para las sesiones pasadas y el Panel.
 
 [Primeros pasos →](user-guide/getting-started.md)
 
@@ -61,13 +64,13 @@ tiempo cognitivo, qué cambio de método desbloqueó el progreso.
 
 1. **Abre la app en vivo** en
    [astrapi69.github.io/adaptive-learner](https://astrapi69.github.io/adaptive-learner/).
-2. **Elige tu idioma** y **configura tu proyecto de aprendizaje**
-   (tema, objetivo, plazo).
-3. **Haz la evaluación de 12 preguntas** (~2 minutos).
-4. **Añade tu clave de API de IA** (Anthropic, OpenAI o Gemini; los
-   niveles gratuitos bastan; la app de escritorio ofrece además
-   Perplexity).
-5. **Empieza tu primera sesión** desde el Panel.
+2. **Elige tu idioma** e introduce tu **nombre y tema**.
+3. **Empieza tu primera lección** desde la página Contenido, sin
+   clave de IA.
+4. **Opcional: haz la evaluación de 12 preguntas** (~2 minutos).
+5. **Opcional: añade tu clave de API de IA** (Anthropic, OpenAI o
+   Gemini; la app de escritorio ofrece además Perplexity) y empieza una
+   sesión de IA desde el Panel.
 
 [Guía completa de primeros pasos →](user-guide/getting-started.md)
 

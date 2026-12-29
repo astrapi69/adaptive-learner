@@ -71,7 +71,7 @@ O `_resolve_active_key()` da rota de sessão chama
 percorre a cadeia de três camadas:
 
 1. Variável de ambiente `ADAPTIVE_LEARNER_<PROVIDER>_API_KEY`.
-2. `ai.<provider>.api_key` em
+2. `ai.<provider>.api_key_encrypted` / `ai.<provider>.api_key` em
    `~/.config/adaptive_learner/secrets.yaml`.
 3. `UserSettings.api_key_<provider>` desencriptado com Fernet.
 4. `None` - a chamada apresenta `ai_error` na interface.

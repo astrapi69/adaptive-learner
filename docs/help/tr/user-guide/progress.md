@@ -2,80 +2,66 @@
 
 # İlerleme
 
-İlerleme sayfası, öğrenme verilerinizin ayrıntılı görünümüdür -
-Pano'nun özetlediği her şey, daha derine inebilmek
-için grafikler ve tablolarla.
+İlerleme sayfası, öğrenme verilerinizin ayrıntılı görünümüdür ve üç
+sekmeye ayrılır:
 
-## Ne görürsünüz
+- **Genel bakış** - yapay zeka ile yaptığınız oturumlar: grafikler ve
+  oturum geçmişi.
+- **İstatistikler** - dersleriniz ve tekrarlarınız: süre, doğruluk,
+  zayıf noktalar.
+- **Yollarım** - müfredatlarınız, bkz. [Müfredat](curriculum.md).
 
-Dört bölüm, yukarıdan aşağıya:
+## Genel bakış: oturumlarınız
 
-1. **Eğilim bilgileri** - ortalama anlayış, ortalama stres,
-   toplam dakika, seri günleri. Pano'nun kompakt
-   bir kutucukta gösterdiği sayılar burada etiketlenmiş satırlar
-   haline gelir.
-2. **Yöntem dağılımı** - Pano'dakiyle aynı yatay çubuk
-   grafik; her yöntem için tam oturum sayısını gösteren fareyle
-   üzerine gelme ipuçları ile.
-3. **Adım değerlendirme bilgileri** - oturum rotasının
-   ürettiği StepEvaluation satırlarından okur.
-4. **Commit geçmişi** - her ProgressCommit satırı kronolojik sırada,
-   en yenisi önde.
+Bu sekme dersleri değil, yapay zeka ile yapılan öğrenme oturumlarını
+gösterir. Henüz bir oturumu bitirmediyseniz bölümleri boştur.
 
-## Adım değerlendirme bilgileri
+1. **Zaman içinde anlayış ve stres** - her oturumun sonunda verdiğiniz
+   iki puanın çizgi grafiği.
+2. **Yöntem dağılımı** - yöntem başına oturum sayısını gösteren çubuk
+   grafik.
+3. **YZ adım değerlendirmesi** - bir sonraki bölüme bakın.
+4. **Oturum geçmişi** - bitirilen her oturum için bir satır, en yenisi
+   önde: tarih, yöntem, anlayış, stres ve süre. Oturum notunuz satırın
+   altında, yazdığınız biçimlendirmeyle durur.
 
-Çift istemli mimari, değerlendiricinin kararını
-(`advance`, `confidence`, `suggested_step`, `fallback_used`,
-`reason`) içeren her yapay zeka gidiş-dönüşü başına bir
-`StepEvaluation` satırı yazar. Takip toplayıcı bunları okur
-ve bakılmaya değer dört sayı üretir:
+Bunların altındaki **Çalışma materyalleri (NotebookLM uyumlu)** bölümü,
+oturumlarınızdan çalışma soruları ve bir çalışma kılavuzu hazırlar ve
+bunları NotebookLM için paketler.
 
-- **Toplam değerlendirme** - her yapay zeka gidiş-dönüşü her zaman
-  bir tane üretir. Uzun süreli bir projede yüzlerce olacaktır.
-- **Ortalama güven** - tüm değerlendirmeler genelinde. Düşük bir
-  ortalama (< 0,5), yapay zekanın sizi ilerlemeye hazır olduğunuza
-  nadiren emin olduğu anlamına gelir; bu genellikle materyalin
-  sizin için gerçekten zor olduğunun sinyalidir. Kötü değil -
-  bu bir bilgidir.
-- **Tekrar sayısı** - değerlendiricinin sizi aynı adımda tutmayı
-  ne sıklıkla seçtiği. Materyal yoğun olduğunda yoğun tekrar
-  aşamaları normaldir.
-- **Geri dönüş sayısı** - yapay zekanın JSON çıktısının
-  ayrıştırılamadığı ve deterministik +1 ilerlemenin kullanıldığı
-  kaç kez olduğu. Yüksek sayılar (değerlendirmelerin > %10'u)
-  yapay zekanın JSON-çıktı biçimiyle mücadele ettiğini gösterir;
-  genellikle bir model sorunu, sizin hatanız değil.
+### YZ adım değerlendirmesi
 
-## Adım başına süre
+Oturum sırasında yapay zeka, cevaplarınızdan sonra bir sonraki adıma
+hazır olup olmadığınızı değerlendirir. Bu bölüm bunu özetler:
 
-Proje genelinde her döngü adımında geçirilen toplam saniyeleri
-gösteren çubuk grafik. Toplayıcı 2 saatin üzerindeki boşlukları
-sınırlandırır (ekrandan uzaklaştınız - gerçek öğrenme süresi
-değil), böylece tek bir gece boyunca süren oturumlar baskın olmaz.
+- **Ortalama YZ güveni** - yapay zekanın kendi değerlendirmesinden ne
+  kadar emin olduğu.
+- **YZ'nin 'henüz hazır değil' dediği kez sayısı** - aynı adımda ne
+  sıklıkla kaldığınız. Materyal yoğunsa bu normaldir.
+- **Adım ilerlemeleri** - ne sıklıkla ilerlediğiniz.
+- **Geri geçişler** - yapay zekanın sizi ne sıklıkla bir adım geri
+  götürdüğü. Yalnızca böyle bir şey olduysa gösterilir.
+- **En çok zaman harcanan** - en çok zaman harcadığınız adım. 3. adımda
+  (Hata) çok zaman, materyalin çok sayıda tuzak içerdiği anlamına
+  gelebilir; 1. adımda (Girdi) çok zaman ise yoğun materyali yavaş
+  okuduğunuz anlamına.
 
-Hangi adımda en çok zaman harcadığınız çok şey anlatır. 3.
-adımda (Hata) çok zaman, materyalin çok sayıda tuzağa sahip
-olduğu anlamına gelir - bunu bilerek seçmiş olabilirsiniz. 1.
-adımda (Girdi) çok zaman, materyalin yoğun olduğu ve yavaş
-okuduğunuz anlamına gelir.
+## İstatistikler: dersleriniz ve tekrarlarınız
 
-## Commit geçmişi
+En üstte **Öğrenme süresi**, **Tamamlanan dersler**, **Ortalama
+doğruluk** ve **Güncel seri** bulunur. Bunların altında:
 
-Her satır bir ProgressCommit'tir: yöntem, anlayış derecelendirmesi,
-stres derecelendirmesi, dakika cinsinden süre, committed_at zaman
-damgası, artı oturum sonu derecelendirme iletişim kutusunda yazılan
-zengin metin oturum notu satır içinde işlenmiş (salt okunur TipTap).
-Liste tarihe veya anlayışa göre sıralanabilir.
+- **Zamanı gelen tekrarlarda hatırlanan** - bir sonraki bölüme bakın.
+- **Geliştirilecek alanlar** - en sık yanlış yaptıklarınız, son
+  cevabınızla birlikte. **Alıştırma yap**, o setin tekrarını açar.
+- **Etkinlik (son 90 gün)** - her gün kaç ders tamamladığınız.
+- **Dil çiftine göre ilerleme** - indirdiğiniz setlerin ne kadarını
+  tamamladığınız, dil çifti ve seviye başına.
 
-İşlenen notlar kalın / italik / listeler / sözdizimi vurgulu kod
-blokları / bağlantılar gösterir - oturum sonu derecelendirme
-iletişim kutusuna tam olarak yazıldığı şekilde. Eski düz metin
-notlar değiştirilmeden aktarılır.
+### Zamanı gelen tekrarlarda hatırlanan
 
-## Zamanı gelen tekrarlarda hatırlanan
-
-**İstatistikler** sekmesi, tekrar zamanı geldiğinde bir şeyi hâlâ bilip
-bilmediğinizi gösterir:
+Bu kart, tekrar zamanı geldiğinde bir şeyi hâlâ bilip bilmediğinizi
+gösterir:
 
 - **Zamanı gelen tekrarlarda hatırlanan** - zamanı gelen cevaplardan
   ipucu olmadan doğru olanların payı, örneğin "Zamanı gelen 24 cevaptan
@@ -96,31 +82,19 @@ Ayarlar > Veri > Yedekleme ve dışa aktarma > Dışa aktar üzerinden
 üç dışa aktarma türü; depolama
 modları arasında tümü aynı biçimde:
 
-- **İlerleme Raporu** - tam İlerleme sayfası Markdown veya PDF
-  belgesine paketlenmiş.
-- **Oturum Detayı** - tek bir oturumun dökümü + derecelendirme +
+- **İlerleme raporu (tüm yolculuk)** - yöntem profiliniz, ortalamaları,
+  yöntem dağılımı ve yöntem değişiklikleriyle projeleriniz ve son
+  oturumlar; Markdown veya PDF olarak.
+- **Oturum detayı** - tek bir oturumun dökümü + derecelendirme +
   adım değerlendirmeleri.
-- **Müfredat Genel Bakışı** - tek bir müfredatın konu ağacı +
+- **Müfredat özeti** - tek bir müfredatın konu ağacı +
   ders özetleri.
 
 Raporlar, uygulamanın sunduğu dillerden hangisi olursa olsun arayüz
 dilinde yazılır.
 
-Markdown istemci tarafında oluşturulur; PDF tarayıcının yazdırma-PDF
-özelliğini kullanır (yazdırma için optimize edilmiş stil sayfasıyla
-gizli bir iframe açılır, ardından `contentWindow.print()`). Harici
-PDF kitaplığı yok, arka uca gidiş-dönüş yok.
-
-## Filtreleme
-
-Basit bir filtre şeridi şunlara göre daraltmanıza olanak tanır:
-
-- **Yöntem** - yalnızca tümdengelimli (veya başka herhangi bir
-  yöntem) kullanan commitler.
-- **Tarih aralığı** - son 7 / 30 / 90 gün veya tüm zamanlar.
-
-Filtreler dört bölümün tamamına uygulanır (eğilim bilgileri,
-dağılım, adım değerlendirme toplamları, geçmiş).
+PDF, tarayıcınızın yazdırma penceresini açar; orada "PDF olarak
+kaydet"i seçin.
 
 ## Gizlilik hatırlatması
 

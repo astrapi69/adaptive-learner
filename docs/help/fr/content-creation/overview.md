@@ -36,10 +36,11 @@ IA** :
   sélecteur de type d'exercice ; téléverse le clip audio comme
   fichier (intégré dans la leçon) ou saisis un chemin d'asset. La
   leçon est automatiquement marquée comme dépendante d'extensions.
-- L'**assistant de rédaction d'extensions** construit avec
-  l'assistance de l'IA les cinq types d'exercices d'extension
-  (catégorisation, correction d'erreurs, compréhension écrite,
-  quiz noté, dictée).
+- L'**assistant de rédaction d'extensions** construit les dix types
+  d'exercices d'extension (catégorisation, correction d'erreurs,
+  compréhension écrite, quiz noté, dictée, description d'image, parler et
+  enregistrer, mise en ordre, Parsons, repérage). Pour la compréhension
+  écrite, l'IA peut proposer un texte : **Proposer un texte avec l'IA**.
 - **Modèles** (Vierge / Vocabulaire / Grammaire / Conversation) et
   **enregistrement automatique du brouillon**.
 - **Aperçu** dans le véritable lecteur de leçons avant

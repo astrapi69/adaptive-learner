@@ -51,7 +51,7 @@ Voir [Sessions d'apprentissage](../user-guide/learning-session.md) et
 
 ## Types d'exercices
 
-Six types de base que chaque ensemble peut utiliser, plus cinq types
+Six types de base que chaque ensemble peut utiliser, plus dix types
 d'extension qu'un ensemble peut apporter :
 
 | Type de base | Ce que fait l'apprenant |
@@ -69,7 +69,12 @@ d'extension qu'un ensemble peut apporter :
 | Correction d'erreurs | Trouver et corriger l'erreur dans une phrase |
 | Compréhension écrite | Lire un texte, répondre à des questions |
 | Quiz noté | Un mini-quiz avec score |
-| Dictée audio | Écouter et taper ce qui a été dit |
+| Dictée | Écouter et taper ce qui a été dit |
+| Description d'image | Décrire ce que montre une image |
+| Parler et enregistrer | Dire quelque chose à voix haute et l'enregistrer |
+| Mise en ordre | Mettre des éléments dans le bon ordre |
+| Parsons (ordre du code) | Mettre des lignes de code dans le bon ordre |
+| Repérage | Toucher le bon endroit dans une image |
 
 - Les exercices sont **sensibles à la direction** (reconnaître vs
   produire), affichent un **indicateur de difficulté par exercice**,
@@ -99,8 +104,8 @@ Voir [Leçons](../user-guide/lessons.md) pour la vue de l'apprenant.
   l'étape exacte, sauvegarde automatique et un widget des leçons en
   pause sur le tableau de bord.
 - **Bilan de fin de set** : après la dernière leçon d'un set, toutes
-  les erreurs du set dans une seule vue : totaux, par leçon, par type
-  d'exercice et les éléments que tu rates encore, avec ta dernière
+  les erreurs du set dans une seule vue : totaux, par leçon, par
+  vocabulaire et grammaire, et les éléments que tu rates encore, avec ta dernière
   réponse fausse à côté de la bonne.
 - Notes en étoiles de 0 à 3, favoris, suggestions d'étapes
   suivantes, découpage automatique des leçons trop grandes et liens
@@ -122,8 +127,7 @@ Voir [Bilan de fin de set](set-summary.md).
 - **Chaque exercice est modifiable** : tous les types de base
   peuvent être édités après la génération, ajoutés à la main et
   équilibrés ; un **assistant de rédaction d'extensions** couvre les
-  cinq types d'extension, y compris le téléversement d'un fichier
-  audio pour la dictée.
+  dix types d'extension, y compris un fichier audio pour la dictée.
 - **Ingestion de texte de livre** : coller du texte de manuel, ou
   téléverser un fichier de livre (EPUB, DOCX, TXT, Markdown) avec un
   sélecteur de chapitres, la sélection multiple des sections
@@ -134,7 +138,7 @@ Voir [Bilan de fin de set](set-summary.md).
   quality gate déterministe, la régénération avec feedback et la
   génération par lot pour un ensemble entier.
 - **Gérer tes propres leçons** : modifier chaque leçon d'un ensemble
-  multi-leçons via un sélecteur de leçon, regrouper tes leçons dans
+  multi-leçons, regrouper tes leçons dans
   un ensemble et choisir un domaine de contenu (langues plus domaines
   de connaissances).
 - **Mode mentor** : pendant que tu joues l'une de tes propres leçons,
@@ -159,7 +163,7 @@ Voir [Créer des leçons](../content-creation/overview.md) et
 
 - **Hub de contenu** avec les onglets Découvrir / Mon contenu /
   Importer / Créer, vue liste ou grille et une barre de recherche et de
-  filtres (langue, niveau, domaine, confiance, Vérifié par IA).
+  filtres (langue, niveau, domaine, confiance, source).
 - **Ensembles de leçons téléchargeables** depuis des dépôts de
   contenu GitHub publics, mis en cache pour l'usage hors ligne ; des
   ensembles peuvent être masqués via un drapeau de visibilité du
@@ -209,7 +213,8 @@ Voir [Célébrations et encouragements](../user-guide/celebrations.md) et
 ## Exports et sauvegarde
 
 - **Anki** : flashcards extraites par IA, relues dans l'app,
-  exportées en `.apkg` ou `.txt`.
+  exportées en `.apkg` ; les cartes d'une leçon en `.txt` depuis le
+  résumé de la leçon.
 - **NotebookLM** : un ZIP avec résumé, vocabulaire, règles, erreurs,
   flashcards et sessions, plus des questions de rappel actif et un
   guide d'étude.
@@ -232,9 +237,8 @@ Voir [Sauvegarde et restauration](backup.md).
   à jour par service worker avec bannière de mise à jour, fonctionne
   entièrement dans le navigateur.
 - **Deux modes de stockage** : local d'abord (tout dans l'IndexedDB
-  du navigateur, les appels IA vont directement au fournisseur, aucun
-  serveur nécessaire) ou mode serveur (backend FastAPI avec SQLite,
-  multi-appareils).
+  du navigateur, les appels IA vont directement au fournisseur) ou le
+  backend de l'application de bureau (FastAPI avec SQLite).
 - **Lanceur de bureau** pour Linux, macOS et Windows : un
   auto-hébergement en un clic basé sur Docker, avec détection de
   Docker contextuelle et autodiagnostic.

@@ -33,9 +33,11 @@ Kaydet/Paylaş) ve **bir yapay zeka anahtarına ihtiyaç duymaz**:
   alır; ses klibini dosya olarak yükle (derse gömülür) ya da bir
   asset yolu gir. Ders bu sırada otomatik olarak uzantıya bağımlı
   olarak işaretlenir.
-- **Uzantı-yazma yardımcısı**, beş uzantı alıştırma türünün tümünü
-  yapay zeka desteğiyle oluşturur (kategorilere ayırma, hata
-  düzeltme, okuduğunu anlama, puanlı sınav, dikte).
+- **Uzantı-yazma yardımcısı**, on uzantı alıştırma türünün tümünü
+  oluşturur (kategorilere ayırma, hata düzeltme, okuduğunu anlama,
+  puanlı sınav, dikte, görsel açıklaması, konuş & kaydet, sıralama,
+  Parsons, hotspot). Okuduğunu anlama için yapay zeka bir metin
+  önerebilir: **Yapay zekâ ile bir metin öner**.
 - **Şablonlar** (Boş / Kelime / Gramer / Konuşma) ve **taslak
   otomatik kaydetme**.
 - Kaydetmeden önce gerçek ders görüntüleyicide **önizleme**.

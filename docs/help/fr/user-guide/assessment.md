@@ -6,10 +6,10 @@ le test entier dure moins de deux minutes.
 
 ## Comment ça marche
 
-Chaque question propose 3 à 4 réponses. La plupart des questions sont à
-**choix unique** (boutons radio - tu en choisis une). Quelques-unes sont à
-**choix multiple** (cases à cocher - tu choisis tout ce qui convient).
-L'application t'indique le type de chaque question.
+Chaque question propose 4 réponses. Certaines questions sont à
+**choix unique** (tu en choisis une), d'autres à **choix multiple** (tu
+choisis tout ce qui convient). L'application t'indique le type de chaque
+question.
 
 Sur mobile et sur les appareils tactiles, **balaie vers la gauche ou la
 droite** pour passer d'une question à l'autre. Les flèches du clavier font
@@ -44,16 +44,15 @@ beaucoup :
 - **Une pointe nette** qui dépasse largement = une méthode dominante.
   L'application s'appuiera par défaut sur cette méthode.
 - **Une forme ronde** = apprenant équilibré. L'application commence avec
-  la méthode « déductive » par défaut, mais change plus volontiers de
-  méthode entre les sessions.
+  la méthode qui a le poids le plus élevé, même si l'avance est faible.
 - **Une forme plate** avec des valeurs basses = tu n'as pas exprimé de
   préférence marquée. Ce n'est pas un problème ; la méthode adaptative par
   IA fonctionne particulièrement bien dans ce cas.
 
-La **méthode dominante** (le poids le plus élevé ; en cas d'égalité,
-l'ordre alphabétique décide) est indiquée au-dessus du diagramme. Le
-bouton **Lire le résumé**, à côté du résultat, lit le résumé à voix haute
-(Web Speech API ; fonctionne dans les navigateurs modernes).
+La méthode au poids le plus élevé (en cas d'égalité, l'ordre alphabétique
+décide) figure sous le diagramme comme ta **Méthode préférée**. Le bouton
+**Lire le résumé** lit le résultat à voix haute (Web Speech API ;
+fonctionne dans les navigateurs modernes).
 
 ## Questions à choix multiple
 
@@ -64,11 +63,10 @@ toujours tout.
 
 ## Refaire l'évaluation
 
-Ta façon de voir ton apprentissage évolue avec le temps. La page
-d'évaluation reste accessible à tout moment par le lien pour refaire
-l'évaluation sur le tableau de bord. Une nouvelle évaluation augmente le
-champ `version` de ton profil et remplace les poids précédents ; le
-comportement de l'IA change à partir de la session suivante.
+Ta façon de voir ton apprentissage évolue avec le temps. Refais
+l'évaluation avec **« Refaire le profil d'apprentissage »** sous
+**Paramètres > Apprentissage > Profil d'apprentissage**. C'est le résultat
+le plus récent qui compte, à partir de ta prochaine session.
 
 ## Sauter l'évaluation
 

@@ -56,10 +56,10 @@ proveedor de IA reside fuera del navegador.
 - **Un navegador moderno** (Chrome 100+, Firefox 100+, Safari
   17+, Edge 100+). La app usa IndexedDB, service workers y
   JavaScript moderno.
-- **Una clave de API de IA** para al menos un proveedor: Anthropic,
-  OpenAI o Google Gemini en la versión de navegador; la app de
-  escritorio ofrece además Perplexity. Los
-  cupos gratuitos suelen bastar para empezar; consulta
+- **Opcional: una clave de API de IA.** Las lecciones funcionan sin
+  ella. Solo necesitas una clave para funciones de IA como la sesión con
+  tutor: Anthropic, OpenAI o Google Gemini en la versión de navegador; la
+  app de escritorio ofrece además Perplexity. Consulta
   [Ajustes](settings.md) para la configuración de claves.
 
 ## Los primeros cinco minutos
@@ -89,17 +89,17 @@ proveedor de IA reside fuera del navegador.
    `~/.config/adaptive_learner/secrets.yaml`), haz la
    [prueba de tipo de aprendizaje](assessment.md) opcional e
    inicia una [sesión de aprendizaje](learning-session.md).
-5. **Asegura tu resultado.** Desde el resumen de la lección puedes
-   copiar el resultado como Markdown o guardarlo como archivo, y
-   crear una [copia de seguridad](../features/backup.md) en
-   **Ajustes → Datos**.
+5. **Asegura tu resultado.** En el resumen de la lección, abre
+   **Evaluación detallada** para copiar el resultado como Markdown o
+   guardarlo como archivo, y crea una
+   [copia de seguridad](../features/backup.md) en **Ajustes > Datos**.
 
 ## Trae tu propia clave de IA
 
 Adaptive Learner funciona con **tu propia clave (BYOK)**. Mientras no
-hay ninguna clave configurada, el Panel muestra una sola tarjeta de
-invitación para **añadir tu clave de IA**, que lleva a los ajustes de
-IA. Añade una clave de Claude, OpenAI o Gemini para desbloquear las
+hay ninguna clave configurada, el Panel muestra la tarjeta **"Activa la
+ayuda de IA (opcional)"**; su botón **"Conectar ahora"** lleva a los
+ajustes de IA. Añade una clave de Claude, OpenAI o Gemini para desbloquear las
 funciones con IA (sesión con tutor, análisis de chats, generación de
 ejercicios). Tus claves se guardan **localmente** en tu dispositivo.
 

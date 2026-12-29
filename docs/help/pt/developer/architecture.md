@@ -72,7 +72,7 @@ Cada chamada de IA percorre a cadeia via
 `services/settings.resolve_api_key`:
 
 1. Variável de ambiente `ADAPTIVE_LEARNER_<PROVIDER>_API_KEY`.
-2. `ai.<provider>.api_key` em
+2. `ai.<provider>.api_key_encrypted` / `ai.<provider>.api_key` em
    `~/.config/adaptive_learner/secrets.yaml`.
 3. Coluna DB desencriptada com Fernet.
 4. `None` - a chamada de IA apresenta um erro na interface.
@@ -112,13 +112,13 @@ plugins/adaptive-learner-plugin-<name>/
 
 | Hook | Quando | Primeiro resultado? |
 |---|---|---|
-| `get_assessment_questions(lang)` | Carregamento da página de Avaliação | sim |
-| `calculate_profile(answers)` | Submissão da Avaliação | sim |
+| `get_assessment_questions(lang)` | Carregamento da página de Avaliação | lista |
+| `calculate_profile(answers)` | Submissão da Avaliação | lista |
 | `create_session_prompt(...)` | Cada turno de chat | sim |
 | `ai_complete(messages, model, api_key, max_tokens)` | Chamada de IA padrão | sim (rotas por prefixo de modelo) |
 | `ai_complete_async(...)` | Avaliação paralela em limite de ciclo (v1.5.0) | sim |
 | `ai_complete_stream(...)` | Resposta de sessão em streaming (v1.6.0) | sim |
-| `recommend_method_switch(...)` | Painel + Sessão | sim |
+| `recommend_method_switch(...)` | Painel + Sessão | lista |
 | `on_session_complete(session, rating)` | Fim de sessão | broadcast |
 | `get_progress_summary(project_id)` | Widgets do Painel | broadcast |
 | `get_tool_recommendations(profile, lang)` | Ferramentas do Painel | broadcast |

@@ -46,9 +46,9 @@ Seçimin **genel bir içerik görünümü tercihidir**: hem *İçeriğim* hem de
 ızgarayı seçtiysen bu seçim korunur; yalnızca yeni kullanıcılar listeyle
 başlar.)
 
-İndirilen setler alfabetik değil, **indirme zamanına** göre sıralanır
-(en son indirilen önce); böylece az önce getirdiğin şeyi kolayca
-bulursun.
+Liste görünümü, uygulama dilin için olan setleri başa koyar. Izgara
+görünümü her seviyenin içinde **indirme zamanına** göre sıralar, en son
+indirilen önce; böylece az önce getirdiğin şeyi kolayca bulursun.
 
 > **Öğrenmeye devam et taşındı.** "Öğrenmeye devam et" paneli artık bu
 > sekmede değil - tek yeri olan **Pano**'da bulunur. Bkz.
@@ -67,11 +67,11 @@ istediğine daraltmak için, **kaynağa göre** de dahil,
 
 ## Diller ve Bilgi
 
-Katalog iki ağaca ayrılır:
+Izgara görünümünde katalog iki ağaca ayrılır:
 
 - **Diller** - *kaynak dil → hedef dil → seviye* ağacı olarak,
-  uygulama diline göre filtrelenir (ek kaynak dilleri Ayarlar →
-  Öğrenme altında etkinleştirebilirsin).
+  uygulama dilinle başlayarak. Diğer kaynak dillerin setleri, daraltılmış
+  **Diğer kaynak diller** grubundadır.
 - **Bilgi** - kendi simgeleriyle dil dışı alanlar (örn.
   programlama, psikoloji).
 
@@ -99,12 +99,17 @@ bunu da söyler: önerilen repository'ler denetlenememiştir.
 
 ## Kaynak rozetleri ve kaynak filtresi
 
-İndirilen her set, nereden geldiğini gösteren bir **kaynak rozeti**
-taşır:
+Izgara görünümünde indirilen her set, nereden geldiğini gösteren bir
+**kaynak rozeti** taşır; liste görünümü rozet göstermez:
 
-- **Resmî** / **Dahili** - resmî katalogdan ya da uygulamaya gömülü.
-- **Kendi repom** - kendin bağladığın bir repository'den.
-- **Resmi olarak önerilen** - küratörlü öneri listesinden.
+- **Dahili** - uygulamaya gömülü.
+- **GitHub** - bir GitHub repository'sinden.
+
+Kendin bağladığın bir repository'den gelen set, o repository'ye ne kadar
+güvenildiğini de gösterir: **Resmî** (küratörlü öneri listesinden),
+**Özel**, **Doğrulandı** ya da **Doğrulanmamış**. Anlamları için
+[Yapay zekâ içerik denetimi](../user-guide/ai-validation.md) sayfasına
+bak.
 
 Bir **kaynak filtresi**, gerektiğinde yalnızca belirli bir kaynaktan
 gelen setleri gösterir. Daha fazlası için

@@ -21,7 +21,7 @@ du serveur de développement Vite transfère de manière transparente.
 
 ## Authentification
 
-v1.20.0 n'a pas d'authentification par requête. Le système est
+L'API n'a pas d'authentification par requête. Le système est
 mono-utilisateur-par-navigateur : un `user_id` est stocké dans
 `localStorage` et passé dans les chemins URL
 (`/users/{user_id}/...`).
@@ -30,11 +30,14 @@ Les clés des fournisseurs d'IA sont résolues via une chaîne à
 trois niveaux (`services.settings.resolve_api_key`) :
 
 1. Variable d'environnement `ADAPTIVE_LEARNER_<PROVIDER>_API_KEY`.
-2. `ai.<provider>.api_key` dans
-   `~/.config/adaptive_learner/secrets.yaml`.
-3. Colonne `UserSettings.api_key_<provider>` chiffrée avec Fernet
-   (définie via l'interface Paramètres ; jamais renvoyée en clair
-   vers le frontend).
+2. `~/.config/adaptive_learner/secrets.yaml` : la valeur
+   `ai.<provider>.api_key_encrypted` chiffrée avec Fernet que
+   l'interface Paramètres écrit, ou un `ai.<provider>.api_key` en
+   clair saisi à la main. Jamais renvoyée en clair vers le frontend.
+3. Ancienne colonne `UserSettings.api_key_<provider>` chiffrée avec
+   Fernet : repli en lecture seule pour les clés enregistrées avant
+   le passage à `secrets.yaml` ; migrée dans le fichier au démarrage
+   et plus jamais écrite.
 4. `None` - l'appel IA renvoie une erreur à l'interface.
 
 `UserSettingsOut.key_source_*` (enum

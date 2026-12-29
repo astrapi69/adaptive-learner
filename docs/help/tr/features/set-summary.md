@@ -7,8 +7,8 @@ yanlış cevabınızı zaten kaydediyordu. **Set tamamlama incelemesi**,
 eksik olan resimdir: yeni bitirdiğiniz setteki her hata, tek bir
 yerde.
 
-Bir setin son dersinin sonundaki **Sonraki adım** önerilerinden veya
-setin kendi sayfasından ulaşılabilir.
+Bir setin son dersinin sonundaki **Sonraki adım** kartında
+**Değerlendirmeyi gör** ile ulaşılır.
 
 ---
 
@@ -16,11 +16,10 @@ setin kendi sayfasından ulaşılabilir.
 
 - **Toplamlar** - yalnızca son oynanan ders değil, tüm setteki
   hatalar ve harcanan süre.
-- **Derse göre** - setteki hangi derslerin en çok hataya yol açtığı.
-- **Alıştırma türüne göre** - belirli bir türün (eşleştirme, boşluk
-  doldurma, serbest metin, ...) hataların yoğunlaştığı yer olup
-  olmadığı.
-- **Zayıf noktalar** - sürekli yanlış yaptığınız tek tek öğeler,
+- **Derse göre hatalar** - setteki hangi derslerin en çok hataya yol açtığı.
+- **Alıştırma türüne göre hatalar** - hataların **Kelime bilgisi** ile
+  **Dil bilgisi kuralı** arasında nasıl dağıldığı.
+- **En büyük zayıf noktalar** - sürekli yanlış yaptığınız tek tek öğeler,
   her biri son yanlış cevabınızı doğru cevabın yanında göstererek -
   böylece yalnızca bir şeyin düzeltilmesi gerektiğini değil, tam
   olarak neyin düzeltileceğini görürsünüz.

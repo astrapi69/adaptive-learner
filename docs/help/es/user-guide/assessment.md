@@ -7,11 +7,10 @@ dos minutos.
 
 ## Cómo funciona
 
-Cada pregunta muestra 3-4 posibles respuestas. La mayoría de las
-preguntas son de **selección única** (botones de opción - elige una).
-Algunas son de **selección múltiple** (casillas de verificación -
-elige todo lo que corresponda). La aplicación te indica de qué tipo
-es cada pregunta.
+Cada pregunta muestra 4 posibles respuestas. Algunas preguntas son de
+**selección única** (elige una), otras de **selección múltiple** (elige
+todo lo que corresponda). La aplicación te indica de qué tipo es cada
+pregunta.
 
 En dispositivos móviles y táctiles, **desliza a izquierda o derecha**
 para navegar entre preguntas. Las teclas de flecha del teclado hacen
@@ -46,16 +45,16 @@ mucho:
 - **Un punto claro** que sobresale mucho = un método dominante.
   La aplicación se apoyará en ese método por defecto.
 - **Una forma redonda** = aprendiz equilibrado. La aplicación
-  comienza con el predeterminado «deductivo» pero está más
-  dispuesta a cambiar de método entre sesiones.
+  comienza con el método de mayor peso, aunque la ventaja sea
+  pequeña.
 - **Una forma plana** con valores bajos = no elegiste preferencias
   fuertes. No hay problema; el método adaptativo con IA funciona
   especialmente bien en este caso.
 
-El **método dominante** (peso más alto, desempate alfabético) se
-muestra explícitamente encima del gráfico. Un botón de
-**Texto a voz** junto al resultado lee el resumen en voz alta
-(Web Speech API; funciona en navegadores modernos).
+El método de mayor peso (desempate alfabético) aparece debajo del
+gráfico como tu **Método preferido**. El botón **Leer resumen** lee
+el resultado en voz alta (Web Speech API; funciona en navegadores
+modernos).
 
 ## Preguntas de selección múltiple
 
@@ -66,11 +65,10 @@ prueba eligiendo siempre todo.
 
 ## Repetir la evaluación
 
-Tu visión de cómo aprendes cambia con el tiempo. La página de
-Evaluación es siempre accesible desde el enlace «Repetir
-evaluación» del Panel. Volver a evaluarte aumenta el
-campo `version` de tu perfil y sobrescribe los pesos anteriores;
-el comportamiento de la IA cambia a partir de la siguiente sesión.
+Tu visión de cómo aprendes cambia con el tiempo. Repite la
+evaluación con **«Rehacer perfil de aprendizaje»** en **Ajustes >
+Aprendizaje > Perfil de aprendizaje**. Cuenta el resultado más
+reciente, a partir de tu próxima sesión.
 
 ## Omitir la evaluación
 

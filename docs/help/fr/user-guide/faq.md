@@ -100,14 +100,14 @@ la page au lieu d'échouer en silence.
 ## Que signifie le changement de méthode ?
 
 Lorsque trois sessions de suite montrent que votre compréhension stagne
-et que votre stress est élevé, l'application affiche une bannière :
-« Voulez-vous essayer [autre méthode] pour la prochaine session ? ». La
-recommandation privilégie votre deuxième méthode la plus forte du test,
-que vous n'avez pas utilisée récemment.
+et que votre stress est élevé, l'application affiche la bannière
+« Changement de méthode recommandé ». **Changer de méthode** accepte la
+suggestion. Elle nomme une méthode que vous n'avez pas utilisée
+récemment.
 
-C'est une *suggestion*, pas un ordre. Vous pouvez fermer la bannière et
-continuer avec votre méthode actuelle ; la bannière revient si la
-stagnation persiste. Les changements de méthode sont enregistrés dans
+C'est une *suggestion*, pas un ordre. **Garder la méthode actuelle**
+ferme la bannière et vous continuez comme avant ; la bannière revient si
+la stagnation persiste. Les changements de méthode sont enregistrés dans
 la table `method_switches` et apparaissent dans la répartition des
 méthodes de la page Progrès.
 
@@ -188,8 +188,8 @@ et sans association, la synchronisation n'échange aucune donnée. Ce que
 vous voyez sous Paramètres > Données > Synchronisation dépend du mode de
 stockage :
 
-- En mode Local, cette zone affiche, au lieu de commandes, l'avis
-  « Disponible uniquement avec l'application de bureau. » La version
+- En mode Local, cette zone n'affiche aucune commande, seulement l'avis
+  « La synchronisation n’est pas encore disponible ». La version
   navigateur utilise toujours le mode Local, y compris comme application
   web installée ; dans l'application de bureau, le même avis apparaît
   tant qu'elle est réglée sur le mode Local (Paramètres > Général >
@@ -197,11 +197,9 @@ stockage :
   synchronise toutefois pas encore non plus (voir le point suivant).
 - En mode Serveur de l'application de bureau (Paramètres > Général >
   Mode de stockage : « Serveur »), cette zone affiche des champs pour
-  l'hôte et le port et le bouton « Générer un code d’association ». Un
-  clic sur ce bouton affiche un lien d'association, un QR code et un
-  bouton pour copier le lien. Mais aucun appareil ne peut encore
-  utiliser ce lien, pas même via le QR code ; il n'est donc pas encore
-  possible d'associer ainsi un deuxième appareil.
+  l'hôte et le port et le bouton « Générer un code d’association ». Tous
+  sont désactivés, avec l'avis « L’association est en préparation : aucun
+  appareil ne peut encore utiliser un code d’association ».
 
 Tant que la synchronisation n'est pas disponible, vous transférez vos
 données vers un autre appareil avec une sauvegarde, mais pas toutes.

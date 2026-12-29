@@ -54,10 +54,10 @@ Chaque message que tu envoies déclenche jusqu'à trois appels IA :
    Application de bureau seulement. Dans la version navigateur, la session
    reste à l'étape 7.
 
-Le verdict s'affiche discrètement au-dessus du chat sous forme de
-notification « Passage de l'étape X à l'étape Y parce que… » quand il est
-réellement appliqué. Les changements de cycle apparaissent dans
-l'historique du chat comme des cartes « Cycle N » à bordure pointillée.
+Quand tu passes à la suite, un court message indique « Passage à : ... »,
+et la raison donnée par l'IA figure sous le nom de l'étape, en haut. Dans
+l'application de bureau, un nouveau cycle commence par un message de l'IA
+qui débute par « Cycle N ».
 
 **Voix activée / désactivée** - un bouton de lecture (▶) à côté de chaque
 réponse de l'IA la lit à voix haute ; un bouton microphone (🎤) au champ de
@@ -68,26 +68,28 @@ Apprentissage > Lecture à voix haute et dictée.
 
 ## Indicateur de progression du cycle
 
-En haut de la page Session se trouve une bande de progression à 7 cercles.
-L'étape actuelle est remplie avec la couleur d'accent de ton projet ; les
-étapes passées sont remplies plus légèrement ; les étapes à venir sont
-vides. Quand l'évaluateur te fait avancer (ou reculer !), la bande s'anime
-pour rendre le passage visible.
+En haut de la page Session se trouve une bande à sept étapes. L'étape
+actuelle est mise en évidence dans la couleur d'accent de ton thème ; les
+étapes passées sont teintées plus légèrement ; les étapes à venir n'ont pas
+de remplissage. Quand l'évaluateur te fait avancer (ou reculer !), la bande
+s'anime pour rendre le passage visible.
 
 Sur mobile (≤ 768 px), la bande devient une seule ligne horizontale de
-petits cercles pour gagner de la place en hauteur.
+petites étapes pour gagner de la place en hauteur.
 
 ## Recommandations de changement de méthode
 
 Parfois, la méthode active ne prend tout simplement pas. Après trois
 sessions où ta note de « compréhension » ne progresse pas et où ta note de
-« stress » reste élevée, l'application affiche une
-**MethodSwitchBanner** : « Changement de méthode recommandé ». Accepte, et
-la session suivante commence avec la nouvelle méthode.
+« stress » reste élevée, l'application affiche la bannière **« Changement
+de méthode recommandé »** avec une autre méthode. **Changer de méthode**
+enregistre la nouvelle méthode pour la session en cours ; **Garder la
+méthode actuelle** ferme la bannière.
 
-La recommandation lit ton profil et préfère ta deuxième méthode la plus
-forte que tu n'as pas utilisée récemment. Tu peux fermer la bannière ; elle
-revient si la stagnation continue.
+Une nouvelle session recommence avec la méthode la plus forte de ton profil
+d'apprentissage. Pour changer cela durablement, refais le profil
+d'apprentissage sous **Paramètres > Apprentissage**. La bannière peut
+revenir si la tendance continue.
 
 Les deux modes de stockage (serveur + local) prennent en charge les
 recommandations de changement de méthode.

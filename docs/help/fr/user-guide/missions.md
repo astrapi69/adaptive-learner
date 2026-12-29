@@ -9,15 +9,15 @@ simplement de nouvelles missions.
 
 ## Comment elles fonctionnent
 
-- Tu reçois jusqu'à **3 missions** par jour, affichées sur le tableau de
-  bord entre ta série et tes badges.
+- Tu reçois jusqu'à **3 missions** par jour, affichées dans l'onglet
+  **Missions** du tableau de bord, au-dessus de tes badges.
 - Les missions sont **atteignables** pour toute personne qui utilise
   l'application 15 à 30 minutes, et la difficulté **s'adapte** à toi : au
   début, tu reçois des objectifs doux d'« apprentissage » et
   d'« exploration » ; dès que tu as un certain historique d'erreurs, des
   missions de « révision » et de « maîtrise » s'y ajoutent.
-- Elles sont **déterministes** : le même jour te montre les mêmes missions
-  sur tous tes appareils, et la même mission n'est jamais donnée deux jours
+- Elles sont **déterministes** : un même jour te montre toujours les mêmes
+  missions, et la même mission n'est jamais donnée deux jours
   de suite.
 - Avec le **plan du jour** activé (**Paramètres > Apprentissage >
   Motivation et routine**, « Plan du jour sur le tableau de bord »), les
@@ -41,11 +41,12 @@ simplement de nouvelles missions.
 - de choisir **combien** tu en veux par jour (1 à 3),
 - de choisir un **mélange de difficulté** - Équilibré (par défaut), Facile
   ou Exigeant,
-- de **réinitialiser** les missions du jour pour en recevoir de nouvelles.
+- de **réinitialiser** les missions du jour, pour qu'un nouveau nombre ou
+  un nouveau mélange de difficulté vaille déjà aujourd'hui. Sans changement
+  de réglage, tu reçois en général de nouveau les mêmes missions.
 
-## Joker de série
+## Les missions et ta série
 
-Si tu tiens une série de missions et que tu manques un seul jour, un gel de
-série (gagné au fil du temps) peut combler ce trou, et ta série survit. Un
-deuxième jour manqué y met fin - mais là encore, il n'y a jamais de
-pénalité, juste un nouveau départ.
+Les missions n'ont pas de série à elles. Ta **série d'apprentissage** est
+protégée par des gels de série : tu en gagnes un tous les 7 jours de série
+et tu peux en garder 3 au maximum. Un gel couvre un jour manqué.

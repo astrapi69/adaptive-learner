@@ -35,7 +35,9 @@ depuis le code source peut ajouter l'icône ; fermer la fenêtre la réduit
 alors dans la zone de notification au lieu de quitter.
 
 Le port est **8501** par défaut et peut être changé dans la fenêtre du
-lanceur ; s'il est occupé, le lanceur se rabat sur un port libre. Si tu
+lanceur. S'il est occupé, le lanceur affiche « Le port 8501 est occupé. »
+et ne démarre pas l'application : saisis un autre port (1024 ou plus),
+clique sur **Appliquer le port** et réessaie. Si tu
 utilises le mode de stockage dans le navigateur, changer le port change
 aussi l'endroit où se trouvent tes données - lis
 [Changer le port](changing-the-port.md) avant de le faire.
@@ -48,9 +50,11 @@ contient vos clés de fournisseurs d'IA. Visible sur le réseau, n'importe
 quel appareil du même réseau - un LAN d'entreprise, le wifi d'un hôtel
 ou d'une conférence - pourrait tout simplement l'ouvrir et l'utiliser.
 
-Y accéder depuis un autre appareil, par exemple votre téléphone sur
-votre propre wifi, reste possible mais devient un choix délibéré :
-définissez `ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0` dans le fichier
+Le lanceur téléchargé démarre toujours l'application ainsi et n'a aucun
+réglage pour le changer. Y accéder depuis un autre appareil, par exemple
+votre téléphone sur votre propre wifi, exige une installation depuis le
+code source (`install.sh` ou Docker Compose) et reste un choix délibéré :
+définissez `ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0` dans son fichier
 `.env`. Ne le faites que sur un réseau de confiance, et gardez à
 l'esprit que toute personne s'y trouvant aura alors le même accès que
 vous.
@@ -156,8 +160,9 @@ Pièges connus :
   s'ouvre pas automatiquement, ouvre `http://localhost:8501` manuellement
   (ou le port affiché dans la fenêtre du lanceur). Par défaut,
   l'application n'écoute que sur `127.0.0.1` et n'est donc accessible
-  que depuis cet ordinateur ; d'autres appareils ne l'atteignent que si
-  tu actives délibérément l'accès réseau - voir « Qui peut accéder à
+  que depuis cet ordinateur ; d'autres appareils ne l'atteignent qu'avec
+  une installation depuis le code source où tu as activé l'accès réseau -
+  voir « Qui peut accéder à
   l'application » plus haut.
 
 ## macOS

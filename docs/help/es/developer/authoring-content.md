@@ -22,8 +22,8 @@ Un conjunto tiene tres niveles:
 2. **Manifiesto del conjunto** (`sets/{set-id}/manifest.yaml`) -
    hermano del manifiesto raíz, enumera los archivos de lección
    del conjunto concreto.
-3. **Archivos de lección** (`sets/{set-id}/lessons/NN-slug.json`)
-   - un archivo JSON por lección, validado contra el esquema de
+3. **Archivos de lección** (`sets/{set-id}/lessons/NN-slug.json`) -
+   un archivo JSON por lección, validado contra el esquema de
    lección en cada descarga (ver *El esquema es la única fuente de
    verdad* más abajo).
 
@@ -48,8 +48,10 @@ JSON Schema de lección que publica el paquete npm
 (inmutable por release publicada). Dentro de esta app, la capa
 Pydantic **estructural** del plugin del cargador de contenido
 (`adaptive_learner_content_loader.schema`) se **regenera** a partir
-de ese espejo (`scripts/generate_pydantic_models.py`); solo los
-validadores semánticos entre campos se escriben a mano.
+de ese espejo (`scripts/generate_pydantic_models.py`); las reglas
+semánticas entre campos no se vuelven a implementar en la app, son las
+del engine (`learn-content-engine/rules`), que se ejecutan al crear el
+contenido y en el frontend antes de guardar un set propio del usuario.
 `make sync-schema` refresca el espejo y vuelve a emitir los
 artefactos derivados, y las barreras de paridad de bytes demuestran
 que `schema/*.json` es igual a la release fijada del engine. Los
@@ -93,9 +95,9 @@ engine):** un cambio en el formato de lección empieza en el engine, o
 se ratifica allí: primero PR en el engine + release npm; después esta
 app sube el pin del engine (`frontend/package.json` +
 `schema/engine-version.txt`) y vuelve a ejecutar `make sync-schema`,
-que refresca el espejo y regenera la capa Pydantic estructural; solo
-los nuevos validadores semánticos se escriben a mano; después los
-repos de contenido actualizan su pin `engine-version.txt`. Una
+que refresca el espejo y regenera la capa Pydantic estructural (una
+regla semántica nueva se publica en el engine, la app no la copia);
+después los repos de contenido actualizan su pin `engine-version.txt`. Una
 edición manual del espejo (o un pin obsoleto) pone en rojo las
 barreras de paridad de bytes; el paso olvidado se hace visible, nunca
 hay deriva silenciosa.
@@ -120,7 +122,7 @@ que habla (el idioma de la app más los idiomas adicionales
 opcionales en Ajustes → Aprendizaje).
 
 Las IDs de conjunto codifican el par como
-`{destino}-{nivel}-from-{origen}` (p. ej. `fr-a1-from-de`), y cada
+`{target}-{level}-from-{source}` (p. ej. `fr-a1-from-de`), y cada
 conjunto declara un **`path`** que apunta a su directorio de
 idioma de origen (`sets/de/fr-a1`). Un conjunto lleva además
 **`title`** (en el idioma de origen, lo que lee el aprendiz) y
@@ -177,6 +179,32 @@ descargarlo. Cada entrada anuncia el `id`, `name`, `description`,
 marca de tiempo `updated_at`. Mantenlo sincronizado con los
 manifiestos de los conjuntos; un PR al repo oficial lo regenera.
 
+## Lecciones extra (convención de la app)
+
+Un archivo de lección cuyo nombre empieza por `bonus-` (por ejemplo
+`bonus-deep-dive.json`) es una **lección extra**. Es una convención de
+nombres del lado de la app: el propio archivo sigue el esquema de lección
+normal, nada cambia en el engine ni en el manifiesto.
+
+Qué hace la app con ella:
+
+- La página del set ordena las lecciones extra al final de la lista de
+  lecciones y las muestra con una insignia "Bonus".
+- Mientras el modo juego del estudiante (y su interruptor de lecciones
+  extra) está activado, una lección extra es visible pero está bloqueada
+  hasta que cada lección normal del set se haya completado con al menos
+  una estrella; la condición de desbloqueo aparece como tooltip.
+- Con el modo juego desactivado, una lección extra se comporta como
+  cualquier otra: el bloqueo es dramaturgia del modo juego, nunca un muro
+  de contenido.
+- Las lecciones extra nunca cuentan para las propias condiciones de
+  desbloqueo: tanto la ronda relámpago del set como el desbloqueo de las
+  lecciones extra miran solo las lecciones normales.
+
+Recomendación al crear: haz que las lecciones extra sean de verdad
+opcionales (más profundidad, curiosidades, un reto más difícil); el set
+debe seguir estando completo sin ellas.
+
 ## Formato del manifiesto
 
 El esquema de campos del manifiesto (el `manifest.yaml` raíz que
@@ -201,7 +229,7 @@ referencia/conformidad que deben permanecer en el repo para la
 validación del engine pero que no son contenido de aprendizaje. La
 app filtra los conjuntos ocultos de las superficies de exploración
 y de Descubrir (incluso si ya están en caché); el engine los sigue
-validando. Ya no existe una lista de conjuntos ocultos que
+validando. No hay ninguna lista de conjuntos ocultos que
 mantener en el lado de la app.
 
 Comportamiento del cargador específico de la app a tener en cuenta:
@@ -307,6 +335,7 @@ demanda concreta de contenido mediante la receta
 | `word_tiles` | Un único orden de palabras no ambiguo (idioma) | Fichas barajadas; `accept_orderings` para variantes. |
 | `cloze` (`type`) | Un hecho con una sola respuesta | Un `<input>` por hueco. |
 | `cloze` (`select`) | Opción múltiple única (mecanismo legacy) | Se renderiza como botones pulsables (#1342). `accept[0]` correcto + `distractors`. |
+| `cloze` (`tiles`) | Practicar un patrón de frase, huecos a partir de un banco de palabras | Un toque rellena el hueco siguiente. Banco: el `accept[0]` de cada hueco + `distractors` (#3927). |
 | `cloze` (`multiselect`) | "Selecciona todo lo que aplique" (mecanismo legacy) | Coincidencia de conjunto exacto sobre `accept` (todas correctas) + `distractors` (#1195). |
 | `multiple_choice` | **Opción múltiple de texto nativa** (esquema v1.6, #1525) | `options` (`{text, correct?}`, textos únicos) + `multiple`. Única = exactamente una correcta; múltiple = coincidencia de conjunto exacto, sin puntos parciales. |
 
@@ -328,7 +357,7 @@ esquema core: una lección que los use los declara en
 nunca el esquema core. El mecanismo se describe en la referencia del
 engine
 [learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md). <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
-La app ha adoptado cinco tipos de extensión (`SUPPORTED_EXT_EXERCISE_TYPES`
+La app ha adoptado nueve tipos de extensión (`SUPPORTED_EXT_EXERCISE_TYPES`
 en el `ExerciseDispatcher`; una barrera de paridad mantiene el
 dispatcher y el guard de carga sincronizados, de modo que todo lo
 cargable es renderizable):
@@ -340,17 +369,27 @@ cargable es renderizable):
 | `ext:al-reading-comprehension` | Comprensión lectora (pasaje + preguntas) | `passage` + `questions[]` (cada una una subpregunta `multiple_choice` / `free_text`) | #1603 |
 | `ext:al-graded-quiz` | Cuestionario calificado | `questions[]` (cada una con `points`) + `pass_threshold` opcional | #1616; el conjunto de referencia de demostración está oculto en Descubrir / Mi contenido (#1702) |
 | `ext:al-dictation` | Dictado de audio (escuchar y luego transcribir) | `audio` (un clip de `assets/` o un URI de datos incrustado mediante la subida del editor, #1911) + `accept[]` (coincidencia de transcripción tolerante) | #1881 (quinta adopción) |
+| `ext:al-image-description` | Describir una imagen (imagen + descripción en texto libre) | `image` (una ruta de `assets/` o un URI de datos incrustado) + `accept[]` (coincidencia de descripción tolerante) | #2095 (sexta adopción) |
+| `ext:al-speak-and-record` | Hablar y grabar (escuchar/mostrar una frase, grabarse) | `sentence` + `audio` opcional (clip de referencia; sin él se recurre a la síntesis de voz) | engine#68 idea 3 (séptima adopción; SIN CALIFICAR a propósito: sin correcto/incorrecto, sin fila SRS) |
+| `ext:al-audio-choice` | Frase con hueco y opciones de audio (escuchar, elegir la palabra que encaja) | `sentence` (con un hueco `___`) + `options[]` (cada una `audio` + `is_correct: "true"` opcional, exactamente una correcta) | engine#68 idea 1 (octava adopción; sin `label` en las opciones por diseño: una palabra visible estropearía el ejercicio de escucha) |
+| `ext:al-audio-tiles` | Construir una traducción con fichas de palabras, de oído | `audio` (idioma de origen) + `tiles[]` (idioma de destino) + `accept_orderings[][]` opcional | engine#68 idea 2 (novena adopción; reutiliza la misma mecánica de fichas que `word_tiles`, solo que con audio en lugar de una frase de origen visible) |
 
 **Dos vías de autoría.** Los ejercicios de extensión pueden crearse
 (a) directamente como JSON del repo de contenido (la vía canónica,
 descrita en la referencia del engine) o (b) en la app. El Creador de
 lecciones incorporó un **asistente de autoría de extensiones**
 (#1852), al que se llega desde la plantilla *Tipos de ejercicio
-avanzados* en el paso 1, que cubre los cinco tipos (#1859
+avanzados* en el paso 1, que cubre seis de los nueve tipos (#1859
 categorización + corrección de errores, #1865 comprensión lectora +
-cuestionario calificado, #1887 dictado). El dictado también es
-accesible desde el selector de tipos de ejercicio core en el paso 3,
-tras una barrera `requires_extensions` generalizada (#1895). Cualquiera
+cuestionario calificado, #1887 dictado, #2095 descripción de imagen). El
+dictado también es accesible desde el selector de tipos de ejercicio core
+en el paso 3, tras una barrera `requires_extensions` generalizada (#1895).
+**`ext:al-speak-and-record`, `ext:al-audio-choice` y `ext:al-audio-tiles`
+TODAVÍA no están en el asistente** - hoy solo se pueden crear como JSON del
+repo de contenido (vía a); la integración en el asistente es una tarea
+posterior propia y con nombre (adaptive-learner#2817, ya para los tres
+tipos basados en audio y no solo speak-and-record), no una laguna
+silenciosa. Cualquiera
 de las dos vías emite el mismo JSON de lección y define
 `requires_extensions` (versionado, p. ej. `ext:al-dictation@1`).
 
@@ -439,6 +478,66 @@ La referencia canónica de campos es el `docs/extensions.md` del engine. <!-- do
 }
 ```
 
+```json
+{
+  "type": "ext:al-image-description",
+  "prompt": "Look at the image and describe it.",
+  "ext_payload": {
+    "image": "assets/images/mouse.jpg",
+    "accept": ["mouse", "a mouse"]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-speak-and-record",
+  "prompt": "Listen to the sentence, reveal it, then record yourself saying it.",
+  "ext_payload": {
+    "sentence": "Je suis ici.",
+    "audio": "assets/audio/je-suis-ici.mp3"
+  }
+}
+```
+
+`audio` es opcional en `ext:al-speak-and-record`: si falta, la app lee el
+texto de `sentence` en voz alta con síntesis de voz en lugar de reproducir
+un clip de autoría. No hay campo `accept`: el ejercicio no se califica, no
+hay nada con lo que comparar la grabación.
+
+```json
+{
+  "type": "ext:al-audio-choice",
+  "prompt": "Listen to the words and pick the one that fits.",
+  "ext_payload": {
+    "sentence": "Je ___ ici.",
+    "options": [
+      {"audio": "assets/audio/suis.mp3", "is_correct": "true"},
+      {"audio": "assets/audio/es.mp3"},
+      {"audio": "assets/audio/sommes.mp3"}
+    ]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-audio-tiles",
+  "prompt": "Listen to the sentence, then build the translation.",
+  "ext_payload": {
+    "audio": "assets/audio/je-suis-ici.mp3",
+    "tiles": ["Je", "suis", "ici"]
+  }
+}
+```
+
+Por diseño, ninguno de los dos tipos lleva una palabra visible junto al
+audio: en `ext:al-audio-choice`, un `label` en una opción estropearía el
+ejercicio igual que un texto alternativo estropearía
+`ext:al-image-description`. Sus rutas `assets/` se resuelven por la misma
+cadena `useAsset` que cualquier otro clip de audio; un URI
+`data:audio/…` incrustado funciona igual.
+
 ### Disponibilidad en el asistente de lecciones
 
 Jugable (existe un renderizador), generable (la mezcla de IA puede
@@ -462,13 +561,19 @@ con un botón manual **+ Añadir ejercicio** (#1849, #1853).
 | `ext:al-error-correction` | sí | no | mediante el asistente de extensiones (#1859) |
 | `ext:al-reading-comprehension` | sí | no | mediante el asistente de extensiones (#1865) |
 | `ext:al-graded-quiz` | sí | no | mediante el asistente de extensiones (#1865) |
+| `ext:al-image-description` | sí | no | mediante el asistente de extensiones (#2095) |
+| `ext:al-speak-and-record` | sí | no | no - todavía no está en el asistente (adaptive-learner#2817); solo JSON del repo de contenido |
+| `ext:al-audio-choice` | sí | no | no - todavía no está en el asistente (adaptive-learner#2817); solo JSON del repo de contenido |
+| `ext:al-audio-tiles` | sí | no | no - todavía no está en el asistente (adaptive-learner#2817); solo JSON del repo de contenido |
 
-Los cuatro tipos de extensión que no son dictado se crean en el
-asistente de extensiones (o como JSON del repo de contenido), nunca se
-mezclan en la generación core de IA.
+Los seis tipos de extensión que no son dictado se crean en el asistente de
+extensiones (o como JSON del repo de contenido), nunca se mezclan en la
+generación core de IA, salvo los tres tipos basados en audio
+(`ext:al-speak-and-record`, `ext:al-audio-choice`, `ext:al-audio-tiles`),
+que (a día de hoy) SOLO se pueden crear como JSON del repo de contenido.
 
-**Escuchar primero es un modo, no un tipo.** Desde #1687 (decisión
-#1600, opción A) los ejercicios `free_text` y `matching` pueden llevar
+**Escuchar primero es un modo, no un tipo.** Desde #1687
+(decisión #1600, opción A) los ejercicios `free_text` y `matching` pueden llevar
 un elemento de audio primero (escuchar primero, luego responder). El
 tipo del ejercicio no cambia. La opción B de la misma decisión, un
 tipo de dictado, se incluyó como la extensión `ext:al-dictation`
@@ -485,8 +590,8 @@ superficie de autoría completa, no solo un botón de generación por IA:
   elimina o regenera toda la mezcla (#1845).
 - **Añade un ejercicio a mano.** El botón **+ Añadir ejercicio**
   elige un tipo y añade un ejercicio vacío directamente al editor en
-  línea, para que puedas crear sin ninguna generación de IA (#1849,
-  #1853). El selector enumera los seis tipos core más el dictado
+  línea, para que puedas crear sin ninguna generación de IA (#1849, #1853).
+  El selector enumera los seis tipos core más el dictado
   (#1895).
 - **La frase de ejemplo impulsa la generación.** Una tarjeta (paso 2)
   puede llevar una **frase de ejemplo** opcional. Es lo que habilita
@@ -495,15 +600,6 @@ superficie de autoría completa, no solo un botón de generación por IA:
   poder ocultarlo), y una imagen de tarjeta habilita `picture_choice`.
   Sin ellas, esos tipos se omiten en silencio, y el paso 3 explica qué
   tipo seleccionado no produjo nada (#1847, #1848).
-- **Los prompts generados siguen el idioma de la interfaz.** Las
-  plantillas de instrucción de los ejercicios se localizan en el
-  momento de la generación (#1857), de modo que una autora en una
-  interfaz en alemán obtiene prompts en alemán, no valores por defecto
-  en inglés. Cuando abres una lección más antigua para editarla,
-  cualquier prompt de ejercicio que siga siendo idéntico byte a byte a
-  un valor por defecto en inglés legacy se migra de forma oportunista
-  a la plantilla del idioma de la interfaz (solo estado de edición,
-  persistido solo si guardas) (#1861).
 
 ### Expresable sin un tipo nuevo (convenciones, no tipos)
 
@@ -524,10 +620,75 @@ superficie de autoría completa, no solo un botón de generación por IA:
 | Excluido | Por qué (una línea) |
 |----------|----------------|
 | Ensayo / texto largo / dibujo / fórmula / revisión por pares / autoevaluación libre | No evaluable de forma binaria por el SRS; autoevaluación aplazada (#1268). |
-| Audio / vídeo / subida de archivos | Almacenamiento + infraestructura; entra en conflicto con offline-first. Única excepción: los clips cortos de audio de dictado que el editor de ejercicios incrusta en la lección como URI de datos. |
+| Audio / vídeo / subida de archivos | Almacenamiento + infraestructura; entra en conflicto con offline-first. Dos excepciones con nombre: los clips cortos de audio de autoría (dictado, descripción de imagen y las opciones de `ext:al-audio-choice` / el audio de la frase de `ext:al-audio-tiles`) que el editor de ejercicios incrusta en la lección como URI de datos o que van como archivo de `assets/` en el repo de contenido, y la propia grabación del estudiante en `ext:al-speak-and-record` (`MediaRecorder`, guardada por usuario en Dexie o en el backend, NO incrustada en la propia lección), con una huella de almacenamiento medida expresamente (límite de 24kbps; adaptive-learner#2818 sigue la cuestión aún abierta del volumen total). |
 | Hotspot / simulación / memoria / crucigrama | Esfuerzo de desarrollo sin valor para el SRS (una decisión posterior y separada, si acaso). |
 | Matriz / Likert / deslizador | Tipos de encuesta, no tipos de aprendizaje. |
 | Selectores de fecha / hora | Tipos de formulario, no tipos de aprendizaje. |
+
+### Contenido en vídeo: enlázalo, no lo incluyas
+
+La subida nativa de vídeo (y audio) está excluida a propósito (ver la
+tabla de arriba): guardar archivos multimedia localmente choca con los
+límites de almacenamiento offline-first. El patrón recomendado da el mismo
+valor de aprendizaje sin incluir un solo byte de vídeo: enlaza el vídeo
+externamente y crea un ejercicio de comprensión lectora sobre su
+transcripción.
+
+**1. Enlaza el vídeo como material complementario.** Añádelo a los
+`resources[]` de la lección (un `LessonResource`, EXP-029) para que
+aparezca en la sección *Profundiza en el tema* de la lección. Un clip de
+YouTube usa `type: "youtube"`:
+
+```json
+"resources": [
+  {
+    "type": "youtube",
+    "title": "Se présenter en français (A1)",
+    "url": "https://www.youtube.com/watch?v=XXXXXXXXXXX",
+    "language": "fr",
+    "level": "A1",
+    "free": true
+  }
+]
+```
+
+**2. Evalúa la comprensión con la transcripción.** Añade un ejercicio
+`ext:al-reading-comprehension` cuyo `passage` sea la transcripción del
+vídeo (o un fragmento que se entienda por sí solo), con las preguntas de
+comprensión sobre ella:
+
+```json
+{
+  "type": "ext:al-reading-comprehension",
+  "prompt": "Watch the video, then answer.",
+  "ext_payload": {
+    "passage": "Bonjour ! Je m'appelle Camille. J'ai vingt-cinq ans et j'habite à Lyon. Je suis étudiante et j'aime la musique.",
+    "questions": [
+      {
+        "prompt": "Où habite Camille ?",
+        "type": "multiple_choice",
+        "options": [
+          {"text": "À Lyon", "correct": true},
+          {"text": "À Paris"},
+          {"text": "À Marseille"}
+        ]
+      }
+    ]
+  }
+}
+```
+
+El ejercicio funciona totalmente sin conexión y se califica para el SRS
+como cualquier otro; el vídeo es un enriquecimiento opcional al que se
+llega por *Profundiza en el tema*, así que un estudiante sin conexión
+sigue teniendo la comprensión basada en la transcripción.
+
+**La transcripción se amortiza dos veces.** Una transcripción (o
+subtítulos) ya es el mínimo de accesibilidad que cualquier vídeo debería
+llevar según WCAG. Aquí esa misma transcripción se convierte en el
+`passage` del ejercicio de comprensión: un artefacto, dos usos,
+cumplimiento de accesibilidad y un ejercicio calificable de la misma
+fuente.
 
 ## Referencia de tipos de ejercicio
 
@@ -616,6 +777,23 @@ p. ej. una pregunta de examen de conducir) usa
 }
 ```
 
+**Banco de palabras** (un ejercicio de patrones) usa
+`cloze_mode: "tiles"`: el banco contiene la primera entrada `accept` de
+cada hueco más los `distractors`. Un distractor no debe ser una respuesta
+aceptada de ningún hueco; sin distractores, la tarea trata solo del
+orden:
+
+```json
+{
+  "type": "cloze",
+  "cloze_mode": "tiles",
+  "examples": [{"content": "Ich gehe heute ins Museum."}],
+  "sentence": "Wir ___ am Samstag ___ Kino.",
+  "blanks": [{"accept": ["gehen"]}, {"accept": ["ins"]}],
+  "distractors": ["geht", "in die"]
+}
+```
+
 **Se admiten varios huecos por cloze**: cada `___` de la frase se
 asigna por orden a la siguiente entrada de `blanks`. Cada hueco puede
 tener su propio hint + placeholder + lista accept. El SRS de elementos
@@ -696,7 +874,7 @@ content#107): un cloze que solo aceptaba 가 era irresoluble sin un IME
 coreano - la forma romanizada `ga` tenía que aceptarse también.
 
 Qué tipo lleva qué objetivo de aprendizaje: ver el
-[catálogo de tipos de ejercicio](#catalogo-de-tipos-de-ejercicio-estado).
+[catálogo de tipos de ejercicio](#exercise-type-catalog-status).
 
 ## Dirección del ejercicio (v1.46.0 / EXP-018)
 
@@ -742,7 +920,7 @@ dos campos lo hacen claramente más inteligente:
    - Elegir huecos semánticamente sensatos cuando se generan variantes
      de cloze a partir de errores (ya en v1.35.0)
    - Clasificar errores como `article_gender` / `verb_conjugation`,
-     para los chips de "foco de práctica" en el Dashboard (53E)
+     para los chips de "áreas de enfoque" en el Panel (53E)
    - Encontrar ejercicios ALTERNATIVOS que prueban el mismo elemento
      cuando el ejercicio original fue erróneo (lógica de variaciones
      53D - encuentra candidatos cuya tarjeta tiene una entrada
@@ -925,7 +1103,7 @@ El contenido se asegura mediante dos niveles de validación con las
 MISMAS comprobaciones:
 
 1. **En la app, antes de compartir.** Al compartir mediante *Mis
-   lecciones → Poner a disposición de la comunidad* se ejecuta primero
+   lecciones → Compartir con la comunidad* se ejecuta primero
    una comprobación basada en reglas (siempre, sin IA). Impone los
    **valores mínimos** de abajo; un conjunto por debajo no se puede
    compartir. Si los supera y hay una clave de IA configurada, el
@@ -1074,7 +1252,7 @@ No tienes que crear las lecciones a mano desde cero. La forma más
 rápida de aportar algo es **crear una lección en la app y
 compartirla**:
 
-1. Importa un chat y analízalo, luego **Guardar como lección offline**
+1. Importa un chat y analízalo, luego **Guardar como lección sin conexión**
    (o termina una lección adaptativa y **¿Guardar esta lección?**). La
    lección aparece bajo **Mis lecciones** en el explorador de
    conjuntos.
@@ -1085,13 +1263,14 @@ compartirla**:
    que figura en la lección va incluido, también datos personales como
    un nombre de autor que hayas indicado (consulta
    [Mis lecciones](../user-guide/my-lessons.md)).
-3. Haz clic en **Poner a disposición de la comunidad** para abrir un
+3. Haz clic en **Compartir con la comunidad** para abrir un
    **pull request** precargado en el repositorio de contenido - el
    JSON de la lección se hace commit en la ruta correcta del árbol,
    sin necesidad de un adjunto `.zip`. Con un token de GitHub en
    Ajustes > Integraciones, la app abre ella misma el pull request de
    una sola lección; sin token, el editor o la página de subida de
-   GitHub te guían.
+   GitHub te guían (consulta
+   [Mis lecciones](../user-guide/my-lessons.md#exportar-y-compartir)).
 4. La CI del repo valida el PR automáticamente; un maintainer revisa
    la lección, ajusta el manifiesto (id, title, language, level, tags)
    a las convenciones de arriba y lo fusiona bajo `sets/`. Tras el
@@ -1114,7 +1293,11 @@ cuatro pasos, en lugar de saltar directamente a GitHub:
    (`sets/{source}/{target}-{level}/`) y un nombre de archivo numerado
    automáticamente (`{nn}-{slug}.json`, el siguiente número tras las
    lecciones existentes). Un par + nivel completamente nuevo muestra
-   *"¡Nuevo conjunto! Eres el primero."*
+   *"¡Set nuevo! Eres la primera persona en contribuir aquí."* Este paso
+   también confirma el título, los idiomas y el nivel. Un set de idioma
+   necesita un nivel CEFR (A1-C2). Un set que no enseña un idioma puede
+   elegir *"Sin nivel (no es un curso de idiomas)"* y se comparte sin
+   nivel.
 2. **Comprobación de duplicados.** La lección se compara con las
    lecciones ya existentes en esa ruta (superposición de tarjetas y
    ejercicios - orientativo, nunca bloqueante). Si existe algo
@@ -1148,14 +1331,14 @@ Los cuatro son aditivos y opcionales; las lecciones sin ellos se
 comportan exactamente como antes. `contributed_by` se define si el
 autor activa el crédito al compartir (un campo *"Tu nombre
 (opcional)"* que se recuerda localmente para la próxima vez). Si está
-presente, el visor muestra una línea discreta *"Aportado por {name}"*
+presente, el visor muestra una línea discreta *"Contribuido por {name}"*
 bajo el título, y el texto del pull request enumera al autor en su
 tabla de metadatos.
 
 ### Historial de aportaciones y lagunas
 
 Las lecciones compartidas se recuerdan localmente (sin necesidad de
-cuenta) bajo **Mis aportaciones**, con un contador y una distinción
+cuenta) bajo **Mis contribuciones**, con un contador y una distinción
 *Colaborador de la comunidad* a partir de cinco lecciones compartidas.
 El explorador de conjuntos muestra además **Lecciones que faltan** -
 sugerencias alentadoras para el siguiente nivel CEFR de un par

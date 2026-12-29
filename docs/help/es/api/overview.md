@@ -22,7 +22,7 @@ servidor de desarrollo de Vite reenvíe de forma transparente.
 
 ## Autenticación
 
-v1.20.0 no tiene autenticación por petición. El sistema es de un solo
+La API no tiene autenticación por petición. El sistema es de un solo
 usuario por navegador: un `user_id` se almacena en
 `localStorage` y se pasa en las rutas de URL
 (`/users/{user_id}/...`).
@@ -31,11 +31,13 @@ Las claves de los proveedores de IA se resuelven mediante una cadena
 de tres capas (`services.settings.resolve_api_key`):
 
 1. Variable de entorno `ADAPTIVE_LEARNER_<PROVIDER>_API_KEY`.
-2. `ai.<provider>.api_key` en
-   `~/.config/adaptive_learner/secrets.yaml`.
-3. Columna `UserSettings.api_key_<provider>` cifrada con Fernet
-   (configurada desde la UI de Ajustes; nunca se devuelve al frontend
-   en texto plano).
+2. `~/.config/adaptive_learner/secrets.yaml`: el valor
+   `ai.<provider>.api_key_encrypted`, cifrado con Fernet, que escribe la
+   UI de Ajustes, o un `ai.<provider>.api_key` en texto plano editado a
+   mano. Nunca se devuelve al frontend en texto plano.
+3. Columna antigua `UserSettings.api_key_<provider>`, cifrada con
+   Fernet: reserva de solo lectura para claves guardadas antes del paso
+   a `secrets.yaml`; se migra al archivo al arrancar y ya no se escribe.
 4. `None`: la llamada de IA muestra un error en la UI.
 
 `UserSettingsOut.key_source_*` (enum
@@ -156,7 +158,7 @@ para mayor legibilidad.
 
 ## Paginación
 
-Los endpoints no paginan en v1.20.0. El conjunto de datos es de un
+Los endpoints no paginan. El conjunto de datos es de un
 solo usuario y pequeño; la lista más larga (sesiones por proyecto) llega
 a cientos, no a miles. Una futura fase añadirá paginación basada en
 cursores si el volumen de datos crece.

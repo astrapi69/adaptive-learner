@@ -13,8 +13,8 @@ vérification IA, qui envoie son contenu à votre fournisseur d'IA.
 
 Vous trouvez **Mes leçons** sur la page **Importer** (`/import`), sous
 les boutons d'import et de création de leçons. Certaines de vos leçons
-apparaissent aussi dans le **navigateur d'ensembles** (`/content`), dans
-le contenu téléchargé correspondant.
+apparaissent aussi sous **Contenu > Mon contenu** (`/content`) dans la
+Vue en grille, dans le contenu téléchargé correspondant.
 
 ---
 
@@ -54,8 +54,9 @@ Chacune de vos leçons propose :
 - **Jouer** - l'ouvre dans le lecteur de leçons.
 - **Modifier** - ouvre le **créateur de leçons pré-rempli** avec les
   métadonnées, les cartes et les exercices de la leçon. Si un de vos
-  ensembles contient **plusieurs leçons**, un **sélecteur de leçon**
-  demande d'abord laquelle modifier. Les leçons de texte de livre
+  ensembles contient **plusieurs leçons**, chaque leçon de sa liste a son
+  propre **Modifier** ; dans l'éditeur, **Leçon de cet ensemble** permet
+  de passer à une autre. Les leçons de texte de livre
   ouvrent directement l'éditeur d'exercices ; les métadonnées de livre
   jointes sont conservées. À l'enregistrement, vous choisissez :
   **Enregistrer les modifications** (écrase la même leçon - votre

@@ -25,10 +25,11 @@ quel point les célébrations sont marquées :
 
 - **Discret** - seulement la couleur correct/incorrect. Pas de phrases,
   pas de confettis, pas de bandeaux de jalon.
-- **Normale** (par défaut) - animations, phrases d'encouragement et
-  confettis pour un score parfait.
-- **Enthousiaste** - tout, plus les bandeaux de jalon et une phrase
-  d'encouragement à chaque bonne réponse.
+- **Normale** (par défaut) - animations, confettis pour un score
+  parfait, bandeaux de jalon et une phrase d'encouragement de temps en
+  temps.
+- **Enthousiaste** - tout, plus une phrase d'encouragement à chaque
+  bonne réponse.
 
 Si ton appareil demande des animations réduites, les animations sont
 désactivées automatiquement et l'intensité reste discrète, quel que soit
@@ -80,7 +81,7 @@ Quand le mode jeu est activé :
   deux restent désactivés dans les leçons en mode examen et chronométré,
   et le tour de correction ne coûte jamais de cœurs.
 - **XP bonus de série** (activé par défaut) : à partir de la troisième
-  bonne réponse d'affilée, chaque suivante rapporte +1 XP bonus, avec un
+  bonne réponse d'affilée, chacune rapporte +1 XP bonus, avec un
   plafond par leçon (réglable de 5 à 20, 10 par défaut). Le résumé
   affiche le bonus sous la forme « +N XP » à côté de ta meilleure
   série ; le mode examen et un interrupteur désactivé ne donnent pas de
@@ -119,7 +120,7 @@ Quand le mode jeu est activé :
   t'encourage après les mauvaises, célèbre les jalons et te quitte sur
   une phrase d'encouragement à la fin de la leçon. En mode examen, il
   reste discret jusqu'à la fin.
-- Sous l'interrupteur du mode jeu, tu choisis la **variante de la
+- Sous **Détails du mode jeu**, tu choisis la **variante de la
   mascotte** - des jeux de couleurs pour Lernfunke qui se débloquent
   avec des niveaux et des badges ou en échange d'XP. Détails dans
   [Paramètres](settings.md).

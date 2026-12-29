@@ -49,9 +49,10 @@ visitas. También puedes ajustarla en **Ajustes > General >
 Apariencia**. (Si antes habías elegido la cuadrícula, esa elección se
 conserva; solo los usuarios nuevos empiezan con la lista.)
 
-Los conjuntos descargados se ordenan por **fecha de descarga** (los
-descargados más recientemente primero), no alfabéticamente, así que lo
-que acabas de descargar es fácil de encontrar.
+La vista de lista pone primero los conjuntos para el idioma de tu app.
+La vista de cuadrícula ordena dentro de cada nivel por **fecha de
+descarga**, los descargados más recientemente primero, así que lo que
+acabas de descargar es fácil de encontrar.
 
 > **Continuar aprendiendo se ha movido.** El panel "Continuar
 > aprendiendo" ya no está en esta pestaña: vive en el **Panel**, que es
@@ -70,11 +71,12 @@ buscas.
 
 ## Idiomas y conocimiento
 
-El catálogo se divide en dos árboles:
+En la vista de cuadrícula, el catálogo se divide en dos árboles:
 
 - **Idiomas** - como árbol *idioma de origen → idioma de destino →
-  nivel*, filtrado según el idioma de tu app (puedes activar idiomas
-  de origen adicionales en Ajustes → Aprendizaje).
+  nivel*, que empieza por el idioma de tu app. Los conjuntos para
+  otros idiomas de origen están en el grupo plegado **Otros idiomas de
+  origen**.
 - **Conocimiento** - dominios no lingüísticos (p. ej. programación,
   psicología) con sus propios iconos.
 
@@ -103,14 +105,18 @@ dice: no se pudieron consultar los repositorios recomendados.
 
 ## Insignias de origen y filtro de origen
 
-Cada conjunto descargado lleva una **insignia de origen** que muestra
-de dónde procede:
+En la vista de cuadrícula, cada conjunto descargado lleva una **insignia
+de origen** que muestra de dónde procede; la vista de lista no muestra
+ninguna:
 
-- **Oficial** / **Incluido** - del catálogo oficial o integrado en la
-  app.
-- **Repositorio propio** - de un repositorio que has conectado tú.
-- **Recomendado oficialmente** - de la lista curada de
-  recomendaciones.
+- **Incluido** - integrado en la app.
+- **GitHub** - de un repositorio de GitHub.
+
+Un conjunto de un repositorio que has conectado tú muestra además cuánta
+confianza tiene ese repositorio: **Oficial** (de la lista curada de
+recomendaciones), **Privado**, **Validado** o **No verificado**. Consulta
+[Revisión de contenido con IA](../user-guide/ai-validation.md) para saber
+qué significan.
 
 Un **filtro de origen** te permite mostrar solo los conjuntos de una
 fuente determinada cuando lo necesites. Más información en

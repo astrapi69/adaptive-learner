@@ -1,77 +1,67 @@
 # Progrès
 
-La page Progrès est la vue détaillée de tes données d'apprentissage -
-tout ce que le tableau de bord résume, avec des graphiques et des
-tableaux pour aller plus loin.
+La page Progrès est la vue détaillée de tes données d'apprentissage,
+répartie sur trois onglets :
 
-## Ce que tu vois
+- **Aperçu** - tes sessions avec l'IA : des graphiques et l'historique
+  des sessions.
+- **Statistiques** - tes leçons et tes révisions : temps, précision,
+  points faibles.
+- **Mes parcours** - tes programmes, voir [Programme](curriculum.md).
 
-Quatre sections, de haut en bas :
+## Aperçu : tes sessions
 
-1. **Aperçu des tendances** - compréhension moyenne, stress moyen,
-   minutes totales, jours de série. Les chiffres que le tableau de bord
-   montre dans une tuile compacte deviennent ici des lignes avec leur
-   libellé.
-2. **Distribution des méthodes** - le même graphique à barres
-   horizontales que sur le tableau de bord, avec des info-bulles qui
-   montrent le nombre exact de sessions par méthode.
-3. **Analyses d'évaluation IA par étape** - elles s'appuient sur les
-   lignes StepEvaluation que la route de session produit.
-4. **Historique des sessions** - chaque ligne ProgressCommit dans
-   l'ordre chronologique, la plus récente en premier.
+Cet onglet montre les sessions d'apprentissage avec l'IA, pas les leçons.
+Tant que tu n'as pas terminé de session, ses sections sont vides.
 
-## Analyses d'évaluation IA par étape
+1. **Compréhension et stress au fil du temps** - une courbe des deux
+   notes que tu donnes à la fin de chaque session.
+2. **Distribution des méthodes** - un graphique à barres avec le nombre
+   de sessions par méthode.
+3. **Analyses d'évaluation IA par étape** - voir la section suivante.
+4. **Historique des sessions** - une ligne par session terminée, la plus
+   récente en premier : date, méthode, compréhension, stress et durée. Ta
+   note de session figure sous la ligne, avec la mise en forme que tu lui
+   as donnée.
 
-L'architecture à double prompt écrit une ligne `StepEvaluation` par
-échange avec l'IA, avec le verdict de l'évaluateur (advance, confidence,
-suggested_step, fallback_used, reason). L'agrégateur de suivi les lit et
-en tire quatre chiffres qui valent le coup d'œil :
+En dessous, **Matériel d'étude (prêt pour NotebookLM)** tire de tes
+sessions des questions d'étude et un guide d'étude, et les met en paquet
+pour NotebookLM.
 
-- **Nombre total d'évaluations** - chaque échange avec l'IA en produit
-  une. Un projet de longue durée en compte des centaines.
-- **Confiance moyenne** - sur toutes les évaluations. Une moyenne basse
-  (< 0,5) signifie que l'IA est rarement sûre que tu es prêt à avancer,
-  ce qui indique en général que la matière est vraiment difficile pour
-  toi. Ce n'est pas grave - c'est une information.
-- **Nombre de répétitions** - combien de fois l'évaluateur a choisi de
-  te garder à la même étape. Les phases riches en répétitions sont
-  normales quand la matière est dense.
-- **Nombre de replis** - combien de fois la sortie JSON de l'IA n'a pas
-  pu être analysée et a été remplacée par l'avance déterministe de +1.
-  Des valeurs élevées (> 10 % des évaluations) laissent penser que l'IA
-  a du mal avec le format de sortie JSON ; c'est en général un problème
-  de modèle, pas ta faute.
+### Analyses d'évaluation IA par étape
 
-## Temps par étape
+Pendant une session, l'IA juge après tes réponses si tu es prêt pour
+l'étape suivante. Cette section en fait le résumé :
 
-Un graphique à barres montre le nombre total de secondes passées à
-chaque étape du cycle dans tout le projet. L'agrégateur plafonne les
-pauses de plus de 2 heures (tu t'es éloigné de l'écran - ce n'est pas
-du vrai temps d'apprentissage), afin qu'une seule session laissée
-ouverte la nuit ne domine pas.
+- **Confiance IA moyenne** - à quel point l'IA était sûre de son
+  jugement.
+- **Fois où l'IA a dit 'pas encore'** - combien de fois tu es resté à la
+  même étape. C'est normal quand la matière est dense.
+- **Progressions d'étape** - combien de fois tu as avancé.
+- **Retours en arrière** - combien de fois l'IA t'a ramené d'une étape en
+  arrière. N'apparaît que si c'est arrivé.
+- **Plus de temps sur** - l'étape à laquelle tu as passé le plus de
+  temps. Beaucoup de temps à l'étape 3 (Erreur) peut signifier que la
+  matière a beaucoup de pièges ; beaucoup de temps à l'étape 1 (Entrée),
+  que tu lis lentement une matière dense.
 
-L'étape à laquelle tu passes le plus de temps en dit long. Beaucoup de
-temps à l'étape 3 (Erreur) signifie que la matière a beaucoup de pièges -
-c'est peut-être justement ce que tu cherchais. Beaucoup de temps à
-l'étape 1 (Entrée) signifie que la matière est dense et que tu lis
-lentement.
+## Statistiques : tes leçons et tes révisions
 
-## Historique des sessions
+En haut se trouvent **Temps d'apprentissage**, **Leçons terminées**,
+**Précision moyenne** et **Série actuelle**. En dessous :
 
-Chaque ligne est un ProgressCommit : méthode, note de compréhension,
-note de stress, durée en minutes, horodatage committed_at, plus la note
-de session en texte enrichi, affichée dans la ligne (TipTap en lecture
-seule). La liste peut être triée par date ou par compréhension.
+- **Retenu aux révisions à faire** - voir la section suivante.
+- **Points à améliorer** - ce que tu rates le plus souvent, avec ta
+  dernière réponse. **S'entraîner** ouvre une révision de cet ensemble.
+- **Activité (90 derniers jours)** - combien de leçons tu as terminées
+  chaque jour.
+- **Progression par paire de langues** - quelle part de tes ensembles
+  téléchargés tu as terminée, par paire de langues et par niveau.
 
-Les notes affichées montrent le gras / l'italique / les listes / les
-blocs de code avec coloration syntaxique / les liens - exactement ce qui
-a été saisi dans la fenêtre d'évaluation de fin de session. Les anciennes
-notes en texte brut sont reprises telles quelles.
+### Retenu aux révisions à faire
 
-## Retenu aux révisions à faire
-
-L'onglet **Statistiques** montre si tu sais encore quelque chose au
-moment où sa révision est à faire :
+Cette carte montre si tu sais encore quelque chose au moment où sa
+révision est à faire :
 
 - **Retenu aux révisions à faire** - la part des réponses dues qui
   étaient justes sans indice, par exemple « 18 réponses justes sur 24
@@ -92,8 +82,9 @@ des deux tu vois.
 Trois types d'export sous Paramètres > Données > Sauvegarde et export >
 Exporter, tous de forme identique dans les deux modes de stockage :
 
-- **Rapport de progression** - toute la page Progrès dans un document
-  Markdown ou PDF.
+- **Rapport de progression (parcours complet)** - ton profil de méthodes,
+  tes projets avec leurs moyennes, la répartition et les changements de
+  méthode, ainsi que les sessions récentes, en Markdown ou en PDF.
 - **Détail de la session** - la transcription d'une session +
   l'évaluation + les évaluations des étapes.
 - **Aperçu du programme** - l'arborescence des sujets + les résumés des
@@ -102,21 +93,8 @@ Exporter, tous de forme identique dans les deux modes de stockage :
 Les rapports sont rédigés dans la langue de ton interface, dans chaque
 langue que propose l'application.
 
-Le Markdown est généré côté client ; le PDF utilise l'impression en PDF
-du navigateur (ouvrir une iframe masquée avec une feuille de style
-optimisée pour l'impression, puis `contentWindow.print()`). Aucune
-bibliothèque PDF externe, aucun aller-retour vers le backend.
-
-## Filtrer
-
-Une simple barre de filtres te permet de restreindre par :
-
-- **Méthode** - seulement les commits de la méthode déductive (ou d'une
-  autre).
-- **Période** - les 7 / 30 / 90 derniers jours, ou tout l'historique.
-
-Les filtres s'appliquent aux quatre sections (tendances, distribution,
-agrégats des évaluations par étape, historique).
+Le PDF ouvre la boîte de dialogue d'impression de ton navigateur ;
+choisis-y « Enregistrer au format PDF ».
 
 ## Rappel sur la protection des données
 

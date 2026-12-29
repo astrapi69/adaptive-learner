@@ -57,10 +57,10 @@ car le fournisseur d'IA se trouve en dehors du navigateur.
 - **Un navigateur moderne** (Chrome 100+, Firefox 100+, Safari
   17+, Edge 100+). L'application utilise IndexedDB, les service
   workers et du JavaScript moderne.
-- **Une clé d'API IA** pour au moins un fournisseur : Anthropic,
-  OpenAI ou Google Gemini dans la version navigateur ; l'application
-  de bureau propose aussi Perplexity. Les quotas
-  gratuits suffisent généralement pour débuter ; voir
+- **Facultatif : une clé d'API IA.** Les leçons fonctionnent sans. Tu
+  n'as besoin d'une clé que pour les fonctions IA comme la session avec
+  le tuteur : Anthropic, OpenAI ou Google Gemini dans la version
+  navigateur ; l'application de bureau propose aussi Perplexity. Voir
   [Paramètres](settings.md) pour la configuration de la clé.
 
 ## Les cinq premières minutes
@@ -90,16 +90,16 @@ car le fournisseur d'IA se trouve en dehors du navigateur.
    passe le [test de style d'apprentissage](assessment.md)
    optionnel et démarre une [session d'apprentissage](learning-session.md).
 5. **Sauvegarder ton résultat.** Depuis le récapitulatif de la
-   leçon, tu peux copier le résultat en Markdown ou l'enregistrer
-   comme fichier, et créer une [sauvegarde](../features/backup.md)
-   sous **Paramètres → Données**.
+   leçon, ouvre **Évaluation détaillée** pour copier le résultat en
+   Markdown ou l'enregistrer comme fichier, et crée une
+   [sauvegarde](../features/backup.md) sous **Paramètres > Données**.
 
 ## Utilise ta propre clé IA
 
 Adaptive Learner fonctionne selon le principe **bring-your-own-key
 (BYOK)** : tu apportes ta propre clé. Quand aucune clé n'est définie, le
-tableau de bord affiche une seule carte, **« Activer l'aide IA
-(optionnel) »**, qui mène aux paramètres IA. Ajoute une clé pour Claude,
+tableau de bord affiche la carte **« Activer l'aide IA (optionnel) »** ;
+son bouton **« Connecter maintenant »** mène aux paramètres IA. Ajoute une clé pour Claude,
 OpenAI ou Gemini pour débloquer les fonctions qui utilisent l'IA (session
 avec le tuteur, analyse de chat, génération d'exercices). Tes clés sont
 stockées **localement** sur ton appareil.

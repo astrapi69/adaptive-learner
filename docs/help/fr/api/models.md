@@ -19,7 +19,7 @@ chaque modèle.
 | id | string (UUID) | Clé primaire |
 | name | string | Requis |
 | email | string \| null | Unique si défini, optionnel |
-| language | string | Défaut `"fr"` |
+| language | string | Défaut `"de"` |
 | created_at | datetime (ISO 8601) | Défini automatiquement |
 | updated_at | datetime (ISO 8601) | Mis à jour automatiquement |
 
@@ -32,7 +32,7 @@ Relations : `projects`, `curriculums`, `profiles`,
 |---|---|---|
 | id | string (UUID) | Clé primaire |
 | user_id | string (UUID) | FK → User, unique |
-| language | string | Défaut `"fr"` |
+| language | string | Défaut `"de"` |
 | active_provider | enum `AIProvider` | `anthropic` / `openai` / `gemini`, défaut `anthropic` |
 | api_key_anthropic | string \| null | Chiffré Fernet ; backend uniquement |
 | api_key_openai | string \| null | Chiffré Fernet ; backend uniquement |

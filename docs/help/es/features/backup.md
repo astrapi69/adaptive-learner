@@ -78,9 +78,10 @@ que veas antes de guardar qué se está respaldando.
    ("Guardar en disco"); si el navegador no lo admite, la app
    descarga el archivo en su lugar.
 
-**Copia de seguridad automática:** opcionalmente, la app mantiene
-un anillo rotativo con los últimos snapshots, para que nunca te
-quedes sin respaldo.
+**Copia de seguridad automática:** en el modo Local la app crea
+instantáneas por sí sola: cada 10 sesiones o cada 7 días, lo que ocurra
+primero. Guarda las tres más recientes. Está activada por defecto y
+puedes desactivarla. No sustituye a una copia de seguridad descargada.
 
 ---
 
@@ -186,10 +187,9 @@ contenido descargado** desactivado.
 
 ## Copia de seguridad al primer inicio de sesión
 
-Cuando reinicias la app (o la abres por primera vez en un
-dispositivo), Adaptive Learner te ofrece activamente cargar una
-copia de seguridad existente en lugar de empezar con un estado
-vacío. Así, tras cambiar de dispositivo o de navegador, vuelves de
+Mientras la app esté vacía, por ejemplo al abrirla por primera vez en un
+dispositivo, la página de bienvenida ofrece **Restaurar desde una copia
+de seguridad existente**. Así, tras cambiar de dispositivo o de navegador, vuelves de
 inmediato a tu flujo de aprendizaje.
 
 ---
@@ -202,8 +202,8 @@ modos de almacenamiento: servidor (API) y navegador puro
 archivo ZIP que reúne las tablas de datos, la instantánea de
 localStorage, los conjuntos de contenido que lleva completos y las
 referencias a los demás. Los archivos `.alb` se
-aceptan en todos los puntos de importación de copias de seguridad
-(Ajustes > Datos y la Zona de peligro). Las copias antiguas en un
+aceptan en Ajustes > Datos y en la página de bienvenida de una app
+vacía. Las copias antiguas en un
 único archivo JSON se siguen importando sin problemas, igual que las
 copias antiguas que llevan todos los sets descargados completos.
 

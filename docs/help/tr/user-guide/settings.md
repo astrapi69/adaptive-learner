@@ -196,9 +196,9 @@ Sen yanıtlarken alıştırmaların nasıl davrandığı.
 - **Tercih edilen alıştırma yönü** - yönlü alıştırmaların hangi yönle
   açılacağı.
 - **Eşleştirme alıştırması** - **Düzeltmeyi ayrı görünümde göster**
-  (varsayılan AÇIK): kontrol ettikten sonra "Cevaplarım" yalnızca kendi
-  çiftlerini hatalarınla gösterir, doğru cevaplar "Düzeltme" altında,
-  çözüm ise "Çöz" altında bulunur. Kapalıyken doğru cevap "Cevaplarım"
+  (varsayılan AÇIK): kontrol ettikten sonra "Cevaplarım" yalnızca kurduğun
+  çiftleri işaretlemeden gösterir; hataların ve doğru cevaplar
+  "Düzeltme" altında, çözüm ise "Çöz" altında bulunur. Kapalıyken doğru cevap "Cevaplarım"
   içinde her hatanın hemen altında durur. Ayrıca **Çözme animasyonu**:
   çözülen bir eşleştirme alıştırmasının oynattığı efekt.
 
@@ -255,7 +255,7 @@ Tekrar oturumları, ders özeti ve hataların yeniden denenmesi.
   sığan kompakt görünümdür. Geri kalan her şeyi bir dersin sonundaki
   *Ayrıntılı değerlendirme* düğmesi gösterir ya da burada kalıcı olarak
   işaretlersin. *Bunları neden kaçırdın* bu bölümlerden biridir; ana
-  anahtarı *Tekrar* altındaki *Açıklamaları göster* olarak kalır.
+  anahtarı *Tekrar* altındaki *Açıklamaları göster* seçeneğidir.
 - **Hataları tekrar et** - tekrar turunun hangi hataları alacağı.
 
 ### Motivasyon ve rutin
@@ -273,8 +273,8 @@ Oyun modu, geri bildirim, günlük görevler ve hatırlatıcılar.
 - **Günlük görevler** - görevlerin çalışıp çalışmadığı, günde kaç
   tane, zorluk karışımı ve bugünün görevlerinin yeniden karıştırılması.
 - **Hatırlatıcılar** - hatırlatma saati ve geçerli olduğu günler.
-- **Oyunlaştırma** - XP / rozet bildirimleri, hafta sonu modu, günlük
-  öğrenme hedefi, günlük plan ve *İlerlemeyi sıfırla*; son kart, aşağıya bak.
+- **Oyunlaştırma** - hafta sonu modu, günlük öğrenme hedefi, günlük
+  plan ve *İlerlemeyi sıfırla*; son kart, aşağıya bak.
 
 Oyun modu kartı ana anahtarı, oyun modu seslerini ve ekstralardan
 kaçının açık olduğunu sayan bir durum satırını gösterir. **Oyun modu
@@ -294,9 +294,7 @@ döngüsü ayarlarıdır ve **Veri** sekmesinde yer alır (bkz. aşağıda
 
 ### Oyunlaştırma
 
-XP / rozet / seviye atlama bildirimleri için anahtarlar (kapalıyken
-bildirimler susar ama sistem durumu kaydetmeye devam eder), **Hafta
-sonu modu** (seri ısı haritasında Cmt/Paz boşluklarını atlar),
+**Hafta sonu modu** (seri ısı haritasında Cmt/Paz boşluklarını atlar),
 dakika cinsinden **Günlük öğrenme hedefi** (5 ile 600 arası, varsayılan
 30; bir halka bugünkü ilerlemeyi gösterir), panoda **Günlük plan**
 (varsayılan olarak kapalı; dersleri ve tekrarları hedefe sığdırır, yeni
@@ -314,11 +312,11 @@ eklentisinden (Sunucu modu) veya yeni sağlayıcının HTTP istemcisinden
 **Model seçici**, Önerilen / Tümü olarak gruplandırılmış, her
 sağlayıcının canlı `/v1/models` uç noktasından (1 saatlik önbellek)
 doldurulan aranabilir bir açılır menüdür. Her satır okunabilir adı +
-ham kimliği + bağlam penceresi rozetini gösterir. Keşfedilen liste
-mevcut değilse (API anahtarı yok, ağ yok), seçici statik varsayılanlara
-geri döner ve bir "çevrimdışı varsayılan kullanılıyor" ipucu gösterir.
-Oturum başlığında `<Sağlayıcı>: <Model adı>` yazar; tam kimlik + bağlam
-penceresi araç ipucunda yer alır.
+ham kimliği + bağlam penceresi rozetini gösterir. Anahtar yoksa seçici
+önce bir anahtar kaydetmeni ister. Liste yüklenemezse seçici bunu söyler
+ve "Önerilen (çevrimdışı)" adlı kısa bir liste sunar. Oturum başlığında
+`<Sağlayıcı>: <Model adı>` yazar; tam kimlik + bağlam penceresi araç
+ipucunda yer alır.
 
 ## API anahtarları
 
@@ -362,13 +360,14 @@ anahtar dışa aktarma](#sifreli-anahtar-dsa-aktarma-alk)).
 
 ## Yapılandırılmış sağlayıcılar
 
-**Yapılandırılmış sağlayıcılara genel bakış**, kurduğun yapay zeka
-sağlayıcılarını her biri **maskelenmiş bir anahtar önizlemesiyle**
-listeler; böylece hangi sağlayıcıların hazır olduğunu bir bakışta
-görürsün. Her satırda, sağlayıcının model listesi uç noktasını çağıran
-ve tamam / geçersiz anahtar / hız sınırı / ağ hatası olarak sonuç
-bildiren bir **Test düğmesi** vardır; bu, üretim token'ı harcamayan
-güvenli bir denetimdir.
+**Yapılandırılmış yapay zekâ sağlayıcıları** genel bakışı her yapay zeka
+sağlayıcısını listeler. Anahtarı olan bir sağlayıcı **maskelenmiş bir
+anahtar önizlemesi** gösterir; anahtarı olmayanda **Boş** yazar ve bir
+**Anahtar ekle** düğmesi bulunur; böylece hangi sağlayıcıların hazır
+olduğunu bir bakışta görürsün. Anahtarı olan bir sağlayıcıda, model
+listesi uç noktasını çağıran ve tamam / geçersiz anahtar / hız sınırı /
+ağ hatası olarak sonuç bildiren bir **Test düğmesi** vardır; bu, üretim
+token'ı harcamayan güvenli bir denetimdir.
 
 ## Eklentiler
 
@@ -413,20 +412,17 @@ Uygulama, verilerini henüz cihazlar arasında eşitleyemez: Bir cihazı
 şu ana kadar eşleştiremezsin ve eşleştirme olmadan eşitleme hiçbir
 veri alışverişi yapmaz. Alanın ne gösterdiği depolama moduna bağlıdır:
 
-- **Yerel (Tarayıcı)** depolama modunda alan görünür kalır, ancak
-  denetimler yerine "Yalnızca masaüstü uygulamasıyla kullanılabilir."
-  bildirimini gösterir. Herkese açık web sürümü, yüklenmiş web
-  uygulaması olarak da, bu depolama modunu her zaman kullanır;
-  masaüstü uygulamasında, **Yerel (Tarayıcı)** olarak ayarlandığı
-  sürece aynı bildirim görünür. Ancak masaüstü uygulaması da şu ana
-  kadar eşitleme yapmaz (bir sonraki maddeye bak).
+- **Yerel (Tarayıcı)** modunda alan hiçbir denetim göstermez, yalnızca
+  "Eşitleme henüz kullanılamıyor" bildirimini gösterir. Herkese açık web
+  sürümü, yüklenmiş web uygulaması olarak da, bu depolama modunu her
+  zaman kullanır; masaüstü uygulamasında, **Yerel (Tarayıcı)** olarak
+  ayarlandığı sürece aynı bildirim görünür. Ancak masaüstü uygulaması da
+  şu ana kadar eşitleme yapmaz (bir sonraki maddeye bak).
 - Masaüstü uygulamasının **Sunucu** depolama modunda alan, host ve port
   için giriş alanlarını ve "Eşleştirme kodu oluştur" düğmesini
-  gösterir. Düğmeye tıklayınca bir eşleştirme bağlantısı, bir QR kodu
-  ve bağlantıyı kopyalamaya yarayan bir düğme görünür. Ancak bu
-  bağlantıyı henüz hiçbir cihaz kullanamaz, QR kodu üzerinden de
-  kullanamaz; yani bununla şu ana kadar ikinci bir cihaz
-  eşleştirilemez.
+  gösterir. Hepsi devre dışıdır; yanlarında "Eşleştirme hazırlık
+  aşamasında: henüz hiçbir cihaz eşleştirme kodunu kullanamıyor"
+  bildirimi durur.
 
 Eşitleme kullanılamadığı sürece verilerini bir yedekle başka bir
 cihaza taşırsın, ancak hepsini değil. Bir yedek, başka şeylerin yanı
@@ -451,13 +447,15 @@ indirir), **Yedekten geri yükle** (bir dosyadan geri yükler) ve
 **Yedekleri karşılaştır** (mevcut durumla yan yana fark). API
 anahtarları her dışa aktarmadan çıkarılır.
 
-Geri yükleme bir ÜZERİNE YAZMA değil, BİRLEŞTİRMEDİR: yeni satırlar
-eklenir, değiştirilebilir satırlar daha yeni bir `updated_at` ile
-güncellenir, geçmiş satırları (oturumlar / commit'ler /
-değerlendirmeler) UUID'ye göre tekilleştirilir. Karşılaştırma
-önizlemesi, Geri yükle'ye tıklamadan önce tablo başına eklenen /
-kaldırılan / değişen öğeleri gösterir; fark oluştuktan sonra Geri yükle
-düğmesinde "Geri yükle (N eklendi, M güncellendi)" yazar.
+Geri yüklerken şu anki durumuna ne olacağını seçersin. **Birleştir**
+(önceden seçili) hiçbir şeyi silmez: yeni satırlar eklenir,
+değiştirilebilir satırlar daha yeni bir `updated_at` ile güncellenir,
+geçmiş satırları (oturumlar / commit'ler / değerlendirmeler) UUID'ye
+göre tekilleştirilir. **Yedeğe sıfırla** durumunu yedekteki duruma
+getirir; bkz. [Yedekleme ve geri yükleme](../features/backup.md).
+Karşılaştırma önizlemesi, Geri yükle'ye tıklamadan önce tablo başına
+eklenen / kaldırılan / değişen öğeleri gösterir; fark oluştuktan sonra
+Geri yükle düğmesinde "Geri yükle (N eklendi, M güncellendi)" yazar.
 
 Yerel modda kart ayrıca **Otomatik yedek** bloğunu da gösterir: ayrı
 bir IndexedDB veritabanında 3 anlık görüntüden oluşan dönen bir halka;
@@ -513,7 +511,8 @@ düğmesi taşır. **Yerel (tarayıcı) modda** anahtarlar IndexedDB'de
 durur; bu yüzden dışa aktarma tamamen kullanılabilir (ve asıl kullanım
 durumu budur). **Sunucu modunda** anahtarlar sunucu tarafında tutulur
 ve istemci açık metni hiç görmez; bu yüzden giriş **bir ipucuyla
-devre dışıdır**. Henüz dışa aktarılabilir bir anahtar yapılandırılmamışsa
+devre dışıdır**. Bir anahtar dosyasını içe aktarmak orada yine de
+çalışır. Henüz dışa aktarılabilir bir anahtar yapılandırılmamışsa
 da dışa aktarma devre dışıdır.
 
 ### Temizlik
@@ -602,13 +601,14 @@ görmesine yardımcı olan şeyleri bir araya getirir:
 
 ## Hakkında
 
-Beş salt okunur blok: **Sürüm** (`pyproject.toml`'dan kanonik sürüm,
+Salt okunur bloklar, aralarında şunlar var: **Sürüm** (`pyproject.toml`'dan kanonik sürüm,
 derleme karması, derleme tarihi), **Sistem** (depolama modu, veri
-dizini, Sunucu modunda veritabanı yolu, Python + platform bilgisi),
+dizini, çalışan bir arka uçta veritabanı yolu, Python + platform bilgisi),
 **Katkılar** (yazar, bağımlılıklara teşekkür), **Geliştirmeyi
 destekle** (Liberapay / GitHub Sponsors / Ko-fi bağlantıları),
 **Lisans ve kaynaklar** (MIT bağlantısı, depo, belgeler, sorun
-takipçisi).
+takipçisi). **İçeriğe katkıda bulun** ve **Uygulamayı paylaş** da
+buradadır.
 
 Yerel modda panel yalnızca çalışan bir arka uç için anlamlı olan
 satırları gizler (Python sürümü, FastAPI / SQLAlchemy / Pydantic /
@@ -634,16 +634,14 @@ yerine "bilinmiyor" olarak okunur.
 
 ### Uygulamayı paylaş
 
-Hakkında sekmesinde, herkese açık uygulama URL'sinin taranabilir bir
-**QR kodunu** kopyalama / PNG indirme / yerel paylaşım eylemleriyle
-gösteren bir **Uygulamayı paylaş** girdisi vardır; uygulamayı bir
-telefona almak için kullanışlıdır.
+Hakkında sekmesinde iki bloklu bir **Uygulamayı paylaş** girdisi
+vardır: **Ana sürüm (kararlı)** ve **Latest sürüm (test)**. Her birinde
+**QR kodunu göster** ve **Bağlantıyı aç** düğmeleri bulunur. QR kodu,
+uygulamayı bir telefona almak için kullanışlıdır; yanında URL'yi
+kopyalayabilir, kodu resim olarak indirebilir ya da paylaşabilirsin.
 
-**Latest** kolundayken paylaşım, önizleme URL'sini bir kararsızlık
-uyarısıyla birlikte **yalnızca bağlantı olarak, QR kodu olmadan**
-sunar; böylece taranan bir kod hiç kimseyi sessizce kararsız test
-sürümüne göndermez. **Main** kolunda paylaşım, üretim URL'si için QR
-koduyla eskisi gibi çalışır.
+Test sürümü kararlı değildir ve hata içerebilir. Bloğu bunu söyler: onu
+yalnızca test edenlerle paylaş.
 
 ### Güncellemeleri denetle
 

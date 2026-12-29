@@ -95,14 +95,14 @@ gösterir.
 ## Yöntem değişikliği ne anlama gelir?
 
 Arka arkaya üç oturumda anlayışınız durağan VE stresiniz yüksekse,
-uygulama bir pankart gösterir: "Sonraki oturum için [diğer yöntem]i
-denemek ister misiniz?". Öneri, son zamanlarda kullanmadığınız
-değerlendirmedeki ikinci en güçlü yönteminizi tercih eder.
+uygulama **"Yöntem değişikliği öneriliyor"** bandını gösterir.
+**Yöntemi değiştir** öneriyi uygular. Bant, son zamanlarda
+kullanmadığınız bir yöntemin adını verir.
 
-Bu bir *öneri*, emir değil. Pankartı kapatıp mevcut yönteminize devam
-edebilirsiniz; durgunluk kalıbı devam ederse pankart yeniden görünür.
-Yöntem değişiklikleri `method_switches` tablosuna kaydedilir ve İlerleme
-sayfası dağılımında görünür.
+Bu bir *öneri*, emir değil. **Mevcut yöntemi koru** bandı kapatır ve
+eskisi gibi devam edersiniz; durgunluk kalıbı devam ederse bant yeniden
+görünür. Yöntem değişiklikleri `method_switches` tablosuna kaydedilir ve
+İlerleme sayfası dağılımında görünür.
 
 ## Otomatik döngü nedir?
 
@@ -177,20 +177,18 @@ edemez: Bir cihazı şu ana kadar eşleştiremezsiniz ve eşleştirme
 olmadan senkronizasyon hiçbir veri alışverişi yapmaz. Ayarlar > Veri >
 Eşitleme altında ne gördüğünüz depolama moduna bağlıdır:
 
-- Yerel modda bu bölüm denetimler yerine "Yalnızca masaüstü
-  uygulamasıyla kullanılabilir." bildirimini gösterir. Tarayıcı sürümü,
-  yüklenmiş web uygulaması olarak da, her zaman Yerel modu kullanır;
-  masaüstü uygulamasında, Yerel moda ayarlı olduğu sürece aynı bildirim
-  görünür (Ayarlar > Genel > Depolama modu: "Yerel (Tarayıcı)"). Ancak
-  masaüstü uygulaması da şu ana kadar senkronizasyon yapmaz (bir sonraki
-  maddeye bakın).
+- Yerel modda bu bölüm hiçbir denetim göstermez, yalnızca "Eşitleme
+  henüz kullanılamıyor" bildirimini gösterir. Tarayıcı sürümü, yüklenmiş
+  web uygulaması olarak da, her zaman Yerel modu kullanır; masaüstü
+  uygulamasında, Yerel moda ayarlı olduğu sürece aynı bildirim görünür
+  (Ayarlar > Genel > Depolama modu: "Yerel (Tarayıcı)"). Ancak masaüstü
+  uygulaması da şu ana kadar senkronizasyon yapmaz (bir sonraki maddeye
+  bakın).
 - Masaüstü uygulamasının Sunucu modunda (Ayarlar > Genel > Depolama
   modu: "Sunucu") bu bölüm, host ve port için giriş alanlarını ve
-  "Eşleştirme kodu oluştur" düğmesini gösterir. Düğmeye tıklandığında
-  bir eşleştirme bağlantısı, bir QR kodu ve bağlantıyı kopyalamaya
-  yarayan bir düğme görünür. Ancak bu bağlantıyı henüz hiçbir cihaz
-  kullanamaz, QR kodu üzerinden de kullanamaz; yani bununla şu ana
-  kadar ikinci bir cihaz eşleştirilemez.
+  "Eşleştirme kodu oluştur" düğmesini gösterir. Hepsi devre dışıdır;
+  yanlarında "Eşleştirme hazırlık aşamasında: henüz hiçbir cihaz
+  eşleştirme kodunu kullanamıyor" bildirimi durur.
 
 Senkronizasyon kullanılamadığı sürece verilerinizi bir yedekle başka
 bir cihaza taşırsınız, ancak hepsini değil. Bir yedek, başka şeylerin

@@ -13,15 +13,14 @@ yönlendirmeler sayesinde çalışmaya devam eder.
 
 ## Masaüstü: gruplanmış girdiler
 
-Masaüstü gezinmesi, yeniden kullanılabilir bir `NavGroup` bileşeni
-aracılığıyla etiketli gruplar halinde düzenlenmiştir:
+Masaüstü gezinmesi şu girdileri bu sırayla gösterir:
 
 - **Öğren** - Pano, Öğrenme yolu ve Oturum.
 - **İçerik** - dört sekmeli **İçerik merkezi** (`/content`):
   *Keşfet* (katalog), *İçeriğim* (indirdiklerin), *İçe aktar* ve
   *Oluştur* (kendine ait yeni bir ders). Merkez, sıralamandaki ilk
   sekmede açılır; varsayılan olarak bu Keşfet'tir. Sırayı
-  *Ayarlar > Genel > Görünüm* altında değiştirebilirsin.
+  *Ayarlar > Genel > İçerik sekmeleri sırası* altında değiştirebilirsin.
 - **İlerleme** - Genel bakış, İstatistikler ve Yollarım sekmeleriyle
   **ProgressHub** (`/progress`).
 - **Ayarlar** ve **Yardım** çubuğu tamamlar.
@@ -31,14 +30,14 @@ Anki kendi başına bir girdi değildir; İçerik sayfasında bir eylemdir ve
 
 ### Görüntü alanı başına tek ana gezinme
 
-Masaüstü genişliklerinde yatay üst çubuk **tek** ana gezinmedir -
-hamburger düğmesi ve çekmece yoktur. Dar / mobil genişliklerde aynı
-gruplanmış girdiler bir **hamburger çekmecesinin** arkasına taşınır.
-Her iki sunum da tek bir ortak hedef listesinden oluşturulur; bu yüzden
-her zaman aynı sayfalara götürür. Etkin öğe `aria-current` taşır, her
-hedef en az 44px'tir ve tüm temalarda çalışır. (Ayarlar sayfasının
-kendi sekmeleri için ayrı bir bölüm kenar çubuğu vardır - bunun ana
-gezinmeyle ilgisi yoktur.)
+Geniş ekranlarda (1280 px'den itibaren) yatay üst çubuk ana
+gezinmedir. Daha dar ekranlarda ve bir dersteyken aynı girdiler bir
+**hamburger menüsünün** arkasına taşınır. Her iki sunum da tek bir
+ortak hedef listesinden oluşturulur; bu yüzden her zaman aynı
+sayfalara götürür. Etkin öğe `aria-current` taşır, her hedef en az
+44px'tir ve tüm temalarda çalışır. (Ayarlar sayfasının kendi sekmeleri
+için ayrı bir bölüm kenar çubuğu vardır - bunun ana gezinmeyle ilgisi
+yoktur.)
 
 ---
 

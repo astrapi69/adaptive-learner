@@ -54,9 +54,10 @@ pour le catalogue actuel.
 ## Modes de leçon
 
 Tu peux jouer une seule leçon - ou tout un ensemble - dans différents
-**modes**. Le mode choisi est retenu comme mode par défaut et enregistré
-avec le passage, pour que la progression et les statistiques sachent
-comment tu t'es entraîné :
+**modes**. Un mode que tu choisis dans une leçon vaut pour cette leçon ;
+ton mode par défaut se règle dans les paramètres (voir plus bas). Le mode
+est enregistré avec le passage, pour que la progression et les
+statistiques sachent comment tu t'es entraîné :
 
 - **Entraînement** - le mode par défaut, détendu. Toutes les aides
   restent actives : indices, rappel de théorie, lecture automatique et
@@ -65,7 +66,8 @@ comment tu t'es entraîné :
   rappel de théorie, la lecture automatique et l'affichage de la solution
   sont masqués ; le retour n'arrive qu'à la fin, dans une **vue de
   résultat** dédiée avec un **verdict réussi/échoué** selon un **seuil de
-  réussite** réglable et des **XP bonus** en cas de réussite. Si
+  réussite** réglable et **50 % d'XP de plus** qu'à l'entraînement, que
+  tu réussisses ou non. Si
   l'ensemble apporte ses propres règles d'évaluation, l'examen les
   utilise à la place de ton seuil : réussi/échoué selon le seuil de
   l'ensemble, une note, ou un pourcentage avec un seuil recommandé. La
@@ -89,9 +91,9 @@ comment tu t'es entraîné :
 - **Infini** - enchaîne les exercices sans s'arrêter, pour un
   entraînement sans fin fixée.
 
-Tu peux définir un **mode par défaut** (ainsi que le seuil de réussite de
-l'examen et la difficulté du mode chronométré) sous **Paramètres →
-Apprentissage**.
+Sous **Paramètres > Apprentissage > Mode de leçon**, tu règles le **mode
+par défaut** (Entraînement, Examen ou Chronométré), le seuil de réussite
+de l'examen et la difficulté du mode chronométré.
 
 ---
 
@@ -271,8 +273,8 @@ toujours visibles.
 
 ### Exporter le résultat
 
-Le récapitulatif propose **« Copier le résultat »** et
-**« Enregistrer comme fichier »**. Les deux génèrent un **rapport
+Dans l'**évaluation détaillée**, le récapitulatif propose
+**« Copier le résultat »** et **« Enregistrer comme fichier »**. Les deux génèrent un **rapport
 Markdown** avec ton score, une décomposition erreur par erreur (ta
 réponse + la bonne réponse) et les domaines encore faibles. Le
 rapport convient pour être collé dans un assistant IA qui doit

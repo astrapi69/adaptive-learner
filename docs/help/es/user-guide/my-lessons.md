@@ -14,8 +14,9 @@ revisión con IA, que envía su contenido a tu proveedor de IA.
 
 Encontrarás **Mis lecciones** en la página **Importar** (`/import`),
 debajo de los botones para importar y crear lecciones. Algunas de tus
-lecciones aparecen además en el **Navegador de conjuntos**
-(`/content`), dentro del contenido descargado correspondiente.
+lecciones aparecen además en **Contenido > Mi contenido** (`/content`),
+en la vista de cuadrícula, dentro del contenido descargado
+correspondiente.
 
 ---
 
@@ -59,8 +60,9 @@ Cada lección en Mis lecciones tiene:
 - **Jugar** - ábrela en el visor de lecciones.
 - **Editar** - abre el **creador de lecciones prerrellenado** con
   los metadatos, las tarjetas y los ejercicios de la lección. Si
-  uno de tus conjuntos contiene **varias lecciones**, un
-  **selector de lecciones** pregunta primero cuál quieres editar.
+  uno de tus conjuntos contiene **varias lecciones**, cada
+  lección de su lista tiene su propio **Editar**; en el editor,
+  **Lección de este conjunto** cambia a otra.
   Las lecciones de texto de libro abren directamente el editor de
   ejercicios; los metadatos del libro adjuntos se conservan. Al
   guardar eliges entre **Guardar cambios** (sobrescribe la misma

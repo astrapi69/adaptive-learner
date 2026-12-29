@@ -34,7 +34,9 @@ oradadır. Tepsi simgesini yalnızca kaynaktan kurulum ekleyebilir; o zaman
 pencereyi kapatmak programı sonlandırmaz, simgeye küçültür.
 
 Port varsayılan olarak **8501**'dir ve başlatıcı penceresinden
-değiştirilebilir; port kullanımdaysa başlatıcı boş bir porta geçer.
+değiştirilebilir. Port kullanımdaysa başlatıcı "8501 bağlantı noktası
+dolu." der ve uygulamayı başlatmaz: başka bir port gir (1024 ya da
+üstü), **Bağlantı noktasını uygula** düğmesine tıkla ve yeniden dene.
 Tarayıcı depolama modunu kullanıyorsan, portu değiştirmek verilerinin
 nerede durduğunu da değiştirir - bunu yapmadan önce
 [Portu değiştirme](changing-the-port.md) sayfasına bak.
@@ -47,9 +49,12 @@ ve yapay zekâ sağlayıcı anahtarların onun içinde durur. Ağda görünür
 olsaydı, aynı ağdaki her cihaz - bir ofis yerel ağı, otel veya konferans
 kablosuz ağı - onu kolayca açıp kullanabilirdi.
 
-Uygulamaya başka bir cihazdan, örneğin kendi kablosuz ağındaki
-telefonundan erişmek hâlâ mümkün, ama artık bilinçli bir karar: `.env`
-dosyasında `ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0` ayarla. Bunu yalnızca
+İndirilen başlatıcı uygulamayı her zaman böyle başlatır ve bunu
+değiştirecek bir ayarı yoktur. Uygulamaya başka bir cihazdan, örneğin
+kendi kablosuz ağındaki telefonundan erişmek, kaynaktan bir kurulum
+(`install.sh` ya da Docker Compose) gerektirir ve bilinçli bir karardır:
+onun `.env` dosyasında `ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0` ayarla.
+Bunu yalnızca
 güvendiğin bir ağda yap ve unutma ki o ağdaki herkes o andan itibaren
 seninle aynı erişime sahip olur.
 
@@ -151,7 +156,8 @@ Bilinen tuzaklar:
   açılmazsa, `http://localhost:8501` adresini elle aç (ya da başlatıcı
   penceresinde gösterilen portu). Varsayılan olarak uygulama yalnızca
   `127.0.0.1` üzerinde dinler, yani yalnızca bu bilgisayardan erişilebilir;
-  başka cihazlar ancak ağ erişimini bilerek açarsan ulaşabilir - yukarıdaki
+  başka cihazlar ancak kaynaktan bir kurulumla ve orada açtığın ağ
+  erişimiyle ulaşabilir - yukarıdaki
   "Uygulamaya kimler erişebilir" bölümüne bak.
 
 ## macOS

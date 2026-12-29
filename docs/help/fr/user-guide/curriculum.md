@@ -20,34 +20,28 @@ pour développeurs Java », « Bases de la guitare solo »).
 
 ## Créer un programme
 
-La page Programme liste tous les programmes qui t'appartiennent. Le
-formulaire « Créer le programme » demande un titre + une description
-facultative + une langue facultative ; dès que tu crées, la vue du nouveau
-programme s'ouvre.
+Saisis un titre et clique sur **Créer le programme**. Tu peux ajouter une
+description ensuite avec **Ajouter une description**. Si tu as plusieurs
+programmes, choisis-en un sous **Programme actif**.
 
 ## L'arbre des sujets
 
-Le côté gauche de la vue du programme montre l'arbre des sujets, que tu
-peux réordonner par glisser-déposer (adapté au tactile sur mobile aussi).
-Clique sur un sujet pour l'ouvrir ; le fil d'Ariane sous le titre montre
-le chemin de retour vers la racine.
+La première carte montre l'arbre des sujets. Clique sur le triangle à côté
+d'un sujet pour ouvrir ou fermer ses sous-sujets.
 
-- **Ajouter un sujet** au niveau racine - au même niveau que tous les
-  sujets principaux existants.
-- **Ajouter un sous-sujet** sous le sujet actuellement ouvert.
-- **Renommer** en cliquant sur le titre en mode édition.
-- **Supprimer** retire le sujet ET ses descendants (le mode Dexie traite
-  la cascade dans une seule transaction ; le mode API la délègue au
-  backend).
+- **Ajouter un sujet racine** ajoute un sujet au premier niveau.
+- **+** sur un sujet lui ajoute un sous-sujet.
+- Le crayon renomme un sujet.
+- **Supprimer** (le ✕ sur un sujet) ne retire que ce sujet. Ses sous-sujets
+  restent et deviennent des sujets de premier niveau.
 
 L'arbre ne contient que des métadonnées ; les sujets n'ont pas de contenu
 propre. Le contenu se trouve dans les leçons.
 
 ## Leçons
 
-Le côté droit de la vue du programme est la liste des leçons, triée par
-`order_index`. Chaque ligne montre le titre de la leçon et un extrait de
-son contenu ; un clic ouvre l'éditeur de leçon.
+Sous l'arbre se trouve la liste des leçons. Chaque leçon montre son titre
+et son contenu ; le crayon ouvre l'éditeur.
 
 L'éditeur de leçon est un éditeur de **texte enrichi TipTap** : gras /
 italique / souligné / barré, titres (H1-H3), listes à puces + numérotées +
@@ -66,11 +60,8 @@ tels quels.
 
 ## Le lien entre les programmes et les sessions
 
-Les sessions peuvent partir de l'import d'un historique de chat ou de
-zéro. L'analyseur de conversations (`/api/imports`) extrait un champ
-`suggested_curriculum` ; un clic sur l'import analysé crée un programme
-avec des sujets + des leçons qui correspondent aux lacunes trouvées par
-l'IA.
+Après l'analyse d'un chat importé, **Créer un programme** crée un programme
+avec un sujet par suggestion. Tu ajoutes toi-même les leçons.
 
 L'IA de session n'intègre pas (encore) d'elle-même le contenu des leçons
 dans le prompt système - c'est une retenue volontaire, jusqu'à ce que la

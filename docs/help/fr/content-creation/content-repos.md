@@ -83,8 +83,8 @@ Une fois ton dépôt validé, un apprenant le connecte sous
 **Paramètres > Données > Dépôts de contenu** : il colle l'URL,
 l'application récupère le manifeste racine, effectue la validation
 technique, synchronise et met en cache les ensembles. Ceux-ci
-apparaissent ensuite dans le **Navigateur de contenu** avec un badge
-de source. Les dépôts peuvent aussi être partagés via un lien
+apparaissent ensuite sous **Contenu > Mon contenu**, dans la Vue en
+grille avec un badge. Les dépôts peuvent aussi être partagés via un lien
 `/add-repo` accompagné d'un code QR.
 
 Un dépôt n'atteint la section **Dépôts recommandés** de l'application
@@ -101,8 +101,8 @@ relecture, pas sur un jugement de qualité.
 
 | Niveau | Nom | Signification |
 |-------|------|---------|
-| **1** | Validé | Schéma correct, seuils de qualité minimaux atteints - automatiquement lors de la synchronisation. Contenu non vérifié individuellement. |
-| **2** | Vérifié | Proposé par la communauté et relu par un mainteneur pour l'exactitude du contenu. |
+| **1** | Validé | Manifeste valide, au moins une leçon, la première leçon se charge et ne contient aucun code exécutable. Revérifié à chaque synchronisation. Contenu non vérifié individuellement. |
+| **2** | Vérifié | Prévu : proposé par la communauté et relu par un mainteneur pour l'exactitude du contenu. Aucun dépôt n'a encore ce niveau. |
 | **3** | Officiel | Sélectionné et dont la qualité est garantie par l'équipe du projet. |
 
 La confiance 2+ exige plus que les minimums techniques : des

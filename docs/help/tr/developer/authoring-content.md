@@ -43,8 +43,10 @@ npm paketinin gönderdiği ders JSON Schema'sı (yayımlanan release
 başına değişmez). Bu uygulamanın içinde, içerik yükleyici eklentideki
 **yapısal** Pydantic katmanı
 (`adaptive_learner_content_loader.schema`) bu aynadan **yeniden
-üretilir** (`scripts/generate_pydantic_models.py`); yalnızca anlamsal,
-alanlar arası doğrulayıcılar elle yazılır. `make sync-schema` aynayı
+üretilir** (`scripts/generate_pydantic_models.py`); anlamsal, alanlar
+arası kurallar uygulamada yeniden yazılmaz, engine'indir
+(`learn-content-engine/rules`) ve yazım sırasında ve kullanıcının bir
+seti kaydedilmeden önce frontend'de çalışır. `make sync-schema` aynayı
 tazeler ve türetilmiş artefact'ları yeniden üretir; byte parite
 kapıları da `schema/*.json`'ın sabitlenmiş engine release'ine eşit
 olduğunu kanıtlar. Eskiden sapabilen yerler artık sapamaz:
@@ -86,8 +88,8 @@ formatındaki bir değişiklik engine'de başlar veya orada onaylanır:
 önce engine PR'ı + npm release; sonra bu uygulama engine pin'ini
 (`frontend/package.json` + `schema/engine-version.txt`) yükseltir ve
 `make sync-schema`'yı yeniden çalıştırır; bu, aynayı tazeler ve
-yapısal Pydantic katmanını yeniden üretir; yalnızca yeni anlamsal
-doğrulayıcılar elle yazılır; ardından içerik repoları
+yapısal Pydantic katmanını yeniden üretir (yeni bir anlamsal kural
+engine'de gelir, uygulama onu kopyalamaz); ardından içerik repoları
 `engine-version.txt` pin'lerini günceller. Aynada yapılan bir el
 düzenlemesi (veya bayat bir pin) byte parite kapılarını kırmızıya
 çevirir; unutulan adım görünür olur, asla sessiz sapma olmaz.
@@ -163,6 +165,29 @@ BULABİLİR. Her giriş, setin `id`, `name`, `description`,
 `trust_level`, isteğe bağlı bir eşlik eden `book` ve bir `updated_at`
 zaman damgasını duyurur. Onu set manifest'leriyle senkronize tut;
 resmi repoya bir PR onu yeniden üretir.
+
+## Bonus dersler (uygulama kuralı)
+
+Adı `bonus-` ile başlayan bir ders dosyası (örneğin
+`bonus-deep-dive.json`) bir **bonus derstir**. Bu, uygulama tarafındaki
+bir adlandırma kuralıdır - ders dosyasının kendisi normal ders şemasına
+uyar, engine'de ya da manifest'te hiçbir şey değişmez.
+
+Uygulama bununla şunları yapar:
+
+- Set sayfası bonus dersleri ders listesinin sonuna sıralar ve bir
+  "Bonus" rozetiyle gösterir.
+- Öğrenenin oyun modu (ve onun bonus anahtarı) açıkken bir bonus ders
+  görünür, ama setin her normal dersi en az bir yıldızla tamamlanana
+  kadar kilitlidir; kilidi açma koşulu ipucu olarak gösterilir.
+- Oyun modu kapalıyken bir bonus ders diğer her ders gibi davranır -
+  kilit oyun modunun dramaturjisidir, asla bir içerik duvarı değildir.
+- Bonus dersler kilit açma koşullarına kendileri asla sayılmaz: setin
+  hızlı turu da bonus kilidi de yalnızca normal derslere bakar.
+
+Yazım önerisi: bonus dersleri gerçekten isteğe bağlı tut (ek derinlik,
+ilginç bilgiler, daha zor bir meydan okuma) - set onlar olmadan da eksiksiz
+olmalıdır.
 
 ## Manifest formatı
 
@@ -285,6 +310,7 @@ reçetesi üzerinden somut içerik talebiyle eklenir.
 | `word_tiles` | Tek, belirsizliği olmayan kelime sırası (dil) | Karolar karıştırılır; varyantlar için `accept_orderings`. |
 | `cloze` (`type`) | Tek yanıtlı bir olgu | Boşluk başına bir `<input>`. |
 | `cloze` (`select`) | Tekli çoktan seçmeli (legacy araç) | Dokunulabilir düğmeler olarak render edilir (#1342). `accept[0]` doğru + `distractors`. |
+| `cloze` (`tiles`) | Bir cümle kalıbını çalışma, boşluklar bir kelime bankasından | Bir dokunuş sıradaki boşluğu doldurur. Banka: her boşluğun `accept[0]` değeri + `distractors` (#3927). |
 | `cloze` (`multiselect`) | "Uyanların hepsini seç" (legacy araç) | `accept` (tümü doğru) + `distractors` üzerinde tam küme eşleşmesi (#1195). |
 | `multiple_choice` | **Yerleşik metin çoktan seçmeli** (şema v1.6, #1525) | `options` (`{text, correct?}`, benzersiz metinler) + `multiple`. Tekli = tam olarak bir doğru; çoklu = tam küme eşleşmesi, kısmi puan yok. |
 
@@ -304,7 +330,7 @@ opaktır: bunları kullanan bir ders onları `requires_extensions`
 içinde bildirir ve yük, çekirdek şema tarafından değil, kayıtlı uzantı
 tarafından doğrulanır. Mekanizma engine referansında açıklanmıştır
 [learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md). <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
-Uygulama beş uzantı türünü benimsemiştir (`ExerciseDispatcher`'daki
+Uygulama dokuz uzantı türünü benimsemiştir (`ExerciseDispatcher`'daki
 `SUPPORTED_EXT_EXERCISE_TYPES`; bir parite kapısı dispatcher ve yükleme
 korumasını senkronize tutar, böylece yüklenebilen her şey render
 edilebilir):
@@ -316,18 +342,27 @@ edilebilir):
 | `ext:al-reading-comprehension` | Okuduğunu anlama (metin + sorular) | `passage` + `questions[]` (her biri bir `multiple_choice` / `free_text` alt sorusu) | #1603 |
 | `ext:al-graded-quiz` | Puanlı sınav | `questions[]` (her biri `points` ile) + isteğe bağlı `pass_threshold` | #1616; demo referans seti Keşfet / İçeriğim'den gizlidir (#1702) |
 | `ext:al-dictation` | Sesli dikte (dinle, sonra yazıya dök) | `audio` (bir `assets/` klibi ya da editör yüklemesiyle gömülmüş bir data URI'si, #1911) + `accept[]` (toleranslı yazıya döküm eşleşmesi) | #1881 (beşinci benimseme) |
+| `ext:al-image-description` | Bir resmi betimle (resim + serbest metin betimleme) | `image` (bir `assets/` yolu ya da gömülü bir data URI'si) + `accept[]` (toleranslı betimleme eşleşmesi) | #2095 (altıncı benimseme) |
+| `ext:al-speak-and-record` | Konuş ve kaydet (bir cümleyi dinle/göster, kendini kaydet) | `sentence` + isteğe bağlı `audio` (referans klibi; yoksa konuşma sentezine geri döner) | engine#68 fikir 3 (yedinci benimseme; bilerek PUANSIZ - doğru/yanlış yok, SRS satırı yok) |
+| `ext:al-audio-choice` | Sesli seçenekleri olan boşluklu cümle (dinle, uyan kelimeyi seç) | `sentence` (bir `___` boşluğuyla) + `options[]` (her biri `audio` + isteğe bağlı `is_correct: "true"`, tam olarak biri doğru) | engine#68 fikir 1 (sekizinci benimseme; bir seçenekte bilerek `label` yok - görünen bir kelime dinleme alıştırmasını bozardı) |
+| `ext:al-audio-tiles` | Duyduğundan yola çıkarak kelime karolarıyla çeviri kur | `audio` (kaynak dil) + `tiles[]` (hedef dil) + isteğe bağlı `accept_orderings[][]` | engine#68 fikir 2 (dokuzuncu benimseme; `word_tiles` ile aynı karo mekaniğini kullanır, yalnızca görünen kaynak cümle yerine sesle) |
 
 **İki yazım yolu.** Uzantı alıştırmaları (a) doğrudan içerik-repo JSON'ı
 olarak (kanonik yol, engine referansında açıklanmıştır) veya (b)
 uygulamada yazılabilir. Ders Oluşturucu, adım 1'deki *Gelişmiş alıştırma
-türleri* şablonundan erişilen ve beş türün tümünü kapsayan bir
+türleri* şablonundan erişilen ve dokuz türün altısını kapsayan bir
 **uzantı-yazma yardımcısı** (#1852) kazandı (#1859 categorization +
 error-correction, #1865 reading-comprehension + graded-quiz, #1887
-dictation). Dictation ayrıca, genelleştirilmiş bir
-`requires_extensions` kapısının arkasında, adım 3'teki çekirdek
-alıştırma-türü seçicisinden de erişilebilir (#1895). Her iki yol da
-aynı ders JSON'ını üretir ve `requires_extensions`'ı ayarlar
-(sürümlenmiş, örn. `ext:al-dictation@1`).
+dictation, #2095 image description). Dictation ayrıca, genelleştirilmiş
+bir `requires_extensions` kapısının arkasında, adım 3'teki çekirdek
+alıştırma-türü seçicisinden de erişilebilir (#1895).
+**`ext:al-speak-and-record`, `ext:al-audio-choice` ve `ext:al-audio-tiles`
+henüz yardımcıda DEĞİLDİR** - bugün yalnızca içerik-repo JSON'ı (yol a)
+ile yazılabilirler; yardımcıya eklenmeleri kendi adıyla kayıtlı bir devam
+işidir (adaptive-learner#2817 - artık yalnızca speak-and-record değil, üç
+ses tabanlı türün tümü), sessiz bir eksik değildir. Her iki yol da aynı
+ders JSON'ını üretir ve `requires_extensions`'ı ayarlar (sürümlenmiş, örn.
+`ext:al-dictation@1`).
 
 #### Uzantı türü başına örnek
 
@@ -414,6 +449,65 @@ engine'in `docs/extensions.md`'sidir. <!-- doc-ref-exempt: a learn-content-engin
 }
 ```
 
+```json
+{
+  "type": "ext:al-image-description",
+  "prompt": "Look at the image and describe it.",
+  "ext_payload": {
+    "image": "assets/images/mouse.jpg",
+    "accept": ["mouse", "a mouse"]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-speak-and-record",
+  "prompt": "Listen to the sentence, reveal it, then record yourself saying it.",
+  "ext_payload": {
+    "sentence": "Je suis ici.",
+    "audio": "assets/audio/je-suis-ici.mp3"
+  }
+}
+```
+
+`ext:al-speak-and-record` içinde `audio` isteğe bağlıdır: yoksa uygulama,
+yazarın verdiği bir klibi çalmak yerine `sentence` metnini konuşma
+senteziyle sesli okur. `accept` alanı yoktur - alıştırma puansızdır,
+kaydın karşılaştırılacağı bir şey yoktur.
+
+```json
+{
+  "type": "ext:al-audio-choice",
+  "prompt": "Listen to the words and pick the one that fits.",
+  "ext_payload": {
+    "sentence": "Je ___ ici.",
+    "options": [
+      {"audio": "assets/audio/suis.mp3", "is_correct": "true"},
+      {"audio": "assets/audio/es.mp3"},
+      {"audio": "assets/audio/sommes.mp3"}
+    ]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-audio-tiles",
+  "prompt": "Listen to the sentence, then build the translation.",
+  "ext_payload": {
+    "audio": "assets/audio/je-suis-ici.mp3",
+    "tiles": ["Je", "suis", "ici"]
+  }
+}
+```
+
+İki tür de sesin yanında bilerek görünür bir kelime taşımaz -
+`ext:al-audio-choice` içinde bir seçenekteki `label`, alt metnin
+`ext:al-image-description`'ı bozacağı gibi alıştırmayı bozardı. `assets/`
+yolları diğer her ses klibi gibi aynı `useAsset` zinciriyle çözümlenir;
+gömülü bir `data:audio/…` URI'si de aynı şekilde çalışır.
+
 ### Ders yardımcısı kullanılabilirliği
 
 Oynanabilir (bir render eden var), üretilebilir (AI karışımı onu
@@ -438,10 +532,16 @@ sıralanabilir, bir de manuel bir **+ Alıştırma ekle** düğmesiyle
 | `ext:al-error-correction` | evet | hayır | uzantı yardımcısı üzerinden (#1859) |
 | `ext:al-reading-comprehension` | evet | hayır | uzantı yardımcısı üzerinden (#1865) |
 | `ext:al-graded-quiz` | evet | hayır | uzantı yardımcısı üzerinden (#1865) |
+| `ext:al-image-description` | evet | hayır | uzantı yardımcısı üzerinden (#2095) |
+| `ext:al-speak-and-record` | evet | hayır | hayır - henüz yardımcıda değil (adaptive-learner#2817); yalnızca içerik-repo JSON'ı |
+| `ext:al-audio-choice` | evet | hayır | hayır - henüz yardımcıda değil (adaptive-learner#2817); yalnızca içerik-repo JSON'ı |
+| `ext:al-audio-tiles` | evet | hayır | hayır - henüz yardımcıda değil (adaptive-learner#2817); yalnızca içerik-repo JSON'ı |
 
-Dictation dışındaki dört uzantı türü, uzantı yardımcısında (veya
+Dictation dışındaki altı uzantı türü, uzantı yardımcısında (veya
 içerik-repo JSON'ı olarak) yazılır, asla çekirdek AI üretimine
-karıştırılmaz.
+karıştırılmaz - istisna, (bugün itibarıyla) YALNIZCA içerik-repo JSON'ı
+olarak yazılabilen üç ses tabanlı türdür (`ext:al-speak-and-record`,
+`ext:al-audio-choice`, `ext:al-audio-tiles`).
 
 **Önce-dinle bir moddur, bir tür değil.** #1687'den beri (karar #1600,
 seçenek A) `free_text` ve `matching` alıştırmaları ses-öncelikli bir
@@ -470,13 +570,6 @@ AI-üret düğmesi değil, tam bir yazım yüzeyidir:
   resmi `picture_choice`'u mümkün kılar. Onlar olmadan bu türler sessizce
   atlanır ve adım 3, seçilen hangi türün hiçbir şey üretmediğini açıklar
   (#1847, #1848).
-- **Üretilen prompt'lar UI diline uyar.** Alıştırma talimatı şablonları
-  üretim zamanında yerelleştirilir (#1857), böylece Almanca bir UI'daki
-  bir yazar İngilizce varsayılanlar değil Almanca prompt'lar alır. Bir
-  dersi düzenlemek için açtığında, bir legacy İngilizce varsayılanına
-  hala byte-özdeş olan herhangi bir alıştırma prompt'u, fırsatçı biçimde
-  UI-dili şablonuna taşınır (yalnızca düzenleme durumu, yalnızca
-  kaydedersen kalıcı olur) (#1861).
 
 ### Yeni bir tür olmadan ifade edilebilir (türler değil, konvansiyonlar)
 
@@ -497,10 +590,73 @@ AI-üret düğmesi değil, tam bir yazım yüzeyidir:
 | Hariç tutulan | Neden (tek satır) |
 |----------|----------------|
 | Makale / uzun metin / çizim / formül / akran değerlendirmesi / serbest öz değerlendirme | İkili olarak SRS-puanlanabilir değil; öz değerlendirme ertelendi (#1268). |
-| Ses / video / dosya yükleme | Depolama + altyapı; çevrimdışı-öncelikli ile çelişir. Tek istisna: alıştırma düzenleyicisinin data URI'si olarak derse gömdüğü kısa dikte ses klipleri. |
-| Hotspot / simülasyon / hafıza / bulmaca | SRS değeri olmadan yapım eforu (varsa daha sonra ayrı bir karar). |
+| Ses / video / dosya yükleme | Depolama + altyapı; çevrimdışı-öncelikli ile çelişir. İki adı konmuş istisna: alıştırma düzenleyicisinin data URI'si olarak derse gömdüğü ya da içerik reposunda bir `assets/` dosyası olarak gelen kısa, yazar tarafından hazırlanmış ses klipleri (dictation, image-description ve `ext:al-audio-choice`'un seçenekleri / `ext:al-audio-tiles`'ın cümle sesi) ve `ext:al-speak-and-record`'da öğrenenin kendi kaydı (`MediaRecorder`, kullanıcı başına Dexie'de ya da arka uçta saklanır, dersin kendisine GÖMÜLMEZ) - açıkça ölçülmüş bir depolama ayak iziyle (24kbps bit hızı sınırı; hâlâ açık olan toplam hacim sorusunu adaptive-learner#2818 izler). |
+| Hotspot / simülasyon / hafıza oyunu / bulmaca | SRS değeri olmadan yapım eforu (varsa daha sonra ayrı bir karar). |
 | Matris / Likert / kaydırıcı | Anket türleri, öğrenme türleri değil. |
 | Tarih / saat seçicileri | Form türleri, öğrenme türleri değil. |
+
+### Video içeriği: gönderme, bağlantı ver
+
+Yerleşik video (ve ses) yüklemesi bilerek dışlanmıştır (yukarıdaki
+tabloya bak): medya asset'lerini yerelde saklamak, çevrimdışı-öncelikli
+depolama sınırlarıyla çelişir. Önerilen desen, tek bir bayt video
+göndermeden aynı öğrenme değerini sağlar - videoya dışarıdan bağlantı ver
+ve transkripti üzerine bir okuduğunu anlama alıştırması kur.
+
+**1. Videoya eşlik eden medya olarak bağlantı ver.** Onu dersin
+`resources[]` listesine ekle (bir `LessonResource`, EXP-029); böylece
+dersin *Konuyu derinleştir* bölümünde görünür. Bir YouTube klibi
+`type: "youtube"` kullanır:
+
+```json
+"resources": [
+  {
+    "type": "youtube",
+    "title": "Se présenter en français (A1)",
+    "url": "https://www.youtube.com/watch?v=XXXXXXXXXXX",
+    "language": "fr",
+    "level": "A1",
+    "free": true
+  }
+]
+```
+
+**2. Anlamayı transkriptle ölç.** `passage` alanı videonun transkripti (ya
+da ondan kendi içinde bütün bir kesit) olan bir
+`ext:al-reading-comprehension` alıştırması ekle ve anlama sorularını bunun
+üzerine kur:
+
+```json
+{
+  "type": "ext:al-reading-comprehension",
+  "prompt": "Watch the video, then answer.",
+  "ext_payload": {
+    "passage": "Bonjour ! Je m'appelle Camille. J'ai vingt-cinq ans et j'habite à Lyon. Je suis étudiante et j'aime la musique.",
+    "questions": [
+      {
+        "prompt": "Où habite Camille ?",
+        "type": "multiple_choice",
+        "options": [
+          {"text": "À Lyon", "correct": true},
+          {"text": "À Paris"},
+          {"text": "À Marseille"}
+        ]
+      }
+    ]
+  }
+}
+```
+
+Alıştırma tamamen çevrimdışıdır ve diğerleri gibi SRS ile puanlanır; video,
+*Konuyu derinleştir* üzerinden ulaşılan isteğe bağlı bir zenginleştirmedir;
+bağlantısı olmayan bir öğrenen de transkripte dayalı anlama alıştırmasını
+alır.
+
+**Transkript iki kez işe yarar.** Transkript (ya da altyazı), WCAG için her
+videonun zaten taşıması gereken erişilebilirlik temelidir. Burada aynı
+transkript, anlama alıştırmasının `passage` alanı olur: tek artefakt, iki
+kullanım; aynı kaynaktan hem erişilebilirlik uyumu hem puanlanabilir bir
+alıştırma.
 
 ## Alıştırma türü referansı
 
@@ -586,6 +742,22 @@ ehliyet sınavı sorusu) `cloze_mode: "multiselect"` kullanır:
 }
 ```
 
+**Kelime bankası** (kalıp alıştırması) `cloze_mode: "tiles"` kullanır:
+banka, her boşluğun ilk `accept` girişini ve `distractors`'ı içerir. Bir
+çeldirici, hiçbir boşluğun kabul edilen yanıtı olmamalıdır; çeldirici
+yoksa görev yalnızca sırayla ilgilidir:
+
+```json
+{
+  "type": "cloze",
+  "cloze_mode": "tiles",
+  "examples": [{"content": "Ich gehe heute ins Museum."}],
+  "sentence": "Wir ___ am Samstag ___ Kino.",
+  "blanks": [{"accept": ["gehen"]}, {"accept": ["ins"]}],
+  "distractors": ["geht", "in die"]
+}
+```
+
 **Cloze başına birden çok boşluk** desteklenir: cümledeki her `___`,
 sırayla `blanks` içindeki bir sonraki girişe eşlenir. Her boşluğun
 kendi ipucu + yer tutucu + accept listesi olabilir. Öğe-SRS, boşluk
@@ -661,7 +833,7 @@ engeli, content#107): yalnızca 가'yı kabul eden bir cloze, Korece bir
 IME olmadan çözülemezdi - romanize `ga`'nın da kabul edilmesi gerekti.
 
 Hangi türün hangi öğrenme hedefini taşıdığı: bkz.
-[alıştırma türü kataloğu](#alstrma-turu-katalogu-durum).
+[alıştırma türü kataloğu](#exercise-type-catalog-status).
 
 ## Alıştırma yönü (v1.46.0 / EXP-018)
 
@@ -703,7 +875,7 @@ olmadan çalışır, ancak iki alan onu belirgin biçimde daha akıllı yapar:
    `token_roles`'u şunlar için kullanır:
    - Hatalardan cloze varyantları üretilirken anlamsal olarak anlamlı
      boşluklar seçmek (zaten v1.35.0'da)
-   - Dashboard'daki "alıştırma odağı" çipleri için hataları
+   - Pano'daki "alıştırma odağı" çipleri için hataları
      `article_gender` / `verb_conjugation` olarak sınıflandırmak (53E)
    - Orijinal alıştırma yanlışsa, aynı öğeyi test eden ALTERNATİF
      alıştırmalar bulmak (53D varyasyon mantığı - kartı uygun bir
@@ -880,7 +1052,7 @@ Yeni bir ders için PR'dan önce kontrol et:
 İçerikler, AYNI denetimlere sahip iki doğrulama katmanıyla güvence
 altına alınır:
 
-1. **Uygulamada, paylaşmadan önce.** *Derslerim → Topluluğa sun*
+1. **Uygulamada, paylaşmadan önce.** *Derslerim → Toplulukla paylaş*
    üzerinden paylaşırken, önce kural tabanlı bir denetim çalışır
    (her zaman, yapay zekasız). Aşağıdaki **alt sınırları** zorunlu
    kılar; bunun altındaki bir set paylaşılamaz. Geçerse ve bir yapay
@@ -906,7 +1078,7 @@ değil - yukarıdaki kontrol listesi daha fazlasını ister.
 
 ### Set genelinde AI içerik denetimi (isteğe bağlı)
 
-Paylaşma zamanı denetiminin yanı sıra, indirilen bir set *Yapay zeka
+Paylaşma zamanı denetiminin yanı sıra, indirilen bir set *Yapay zekâ
 ile denetle* üzerinden set genelinde incelenebilir. Bu tamamen isteğe
 bağlıdır ve öğrenenin yapılandırdığı **sağlayıcı + modeli** kullanır
 (Anthropic / OpenAI / Gemini); kartlar inceleme için o sağlayıcıya
@@ -915,7 +1087,7 @@ ilerleme çubuğu + iptal ile çalışır ve tarayıcıda önbelleklenen ve
 **Markdown** olarak dışa aktarılabilen (hangi sağlayıcı + modelin
 denetimi çalıştırdığını kaydeden bir satırla) bir **kart başına rapor**
 üretir. Rapor geçtiğinde, set bir içerik hash'i + bir imza ile
-desteklenen bir **"AI-Checked" rozeti** kazanır, böylece kartlara
+desteklenen bir **"Yapay zekâ denetimli" rozeti** kazanır, böylece kartlara
 sonradan yapılan bir düzenleme, set yeniden denetlenene kadar rozeti
 geçersiz kılar. AI denetimi asla bir kapı değildir - bir yayımlama
 gereksinimi değil, danışmanlık niteliğinde bir köken bilgisidir.
@@ -1022,18 +1194,19 @@ hızlı yolu, **uygulamada bir ders oluşturmak ve paylaşmaktır**:
 1. Bir sohbeti içe aktar ve analiz et, ardından **Çevrimdışı ders
    olarak kaydet** (ya da adaptif bir dersi bitir ve **Bu dersi
    kaydet?**). Ders, Set Tarayıcısı'nda **Derslerim** altında görünür.
-2. "Derslerim"de **İçerik Seti olarak dışa aktar**'a tıklayarak bir
+2. "Derslerim"de **Set olarak dışa aktar**'a tıklayarak bir
    içerik setini `.zip` olarak indir (manifest + dersler).
    Dışa aktarmalar ders içeriğini içerir, ancak ilerlemeyi ve hata
    geçmişini içermez; derste yazan her şey, girdiğin bir yazar adı
    gibi kişisel bilgiler de dahil, dışa aktarmaya girer (bkz.
    [Derslerim](../user-guide/my-lessons.md)).
-3. **Topluluğa sun**'a tıklayarak içerik repository'sinde önceden
+3. **Toplulukla paylaş**'a tıklayarak içerik repository'sinde önceden
    doldurulmuş bir **Pull Request** aç - ders JSON'ı ağaçtaki doğru
    yola commit edilir, `.zip` eki gerekmez. Ayarlar > Entegrasyonlar
    altında bir GitHub token'ı varsa, tek bir dersin Pull Request'ini
    uygulama kendisi açar; token yoksa GitHub'ın düzenleyicisi ya da
-   yükleme sayfası sana yol gösterir.
+   yükleme sayfası sana yol gösterir (bkz.
+   [Derslerim](../user-guide/my-lessons.md#dsa-aktarma-ve-paylasma)).
 4. Reponun CI'sı PR'ı otomatik doğrular; bir maintainer dersi
    inceler, manifest'i (id, title, language, level, tags) yukarıdaki
    konvansiyonlarla uyumlu hale getirir ve onu `sets/` altında
@@ -1055,13 +1228,16 @@ yerine dört adımlı bir yardımcı açar:
    nereye düşeceğini (`sets/{kaynak}/{hedef}-{seviye}/`) ve otomatik
    numaralandırılmış bir dosya adını (`{nn}-{slug}.json`, mevcut
    derslerden sonraki numara) hesaplar. Tamamen yeni bir çift + seviye,
-   *"Yeni set! İlk sensin."* gösterir.
+   *"Yeni set! Buraya katkıda bulunan ilk kişi sizsiniz."* gösterir. Bu
+   adım başlığı, dilleri ve seviyeyi de onaylatır. Bir dil setinin CEFR
+   seviyesine (A1-C2) ihtiyacı vardır. Dil öğretmeyen bir set *"Seviye yok
+   (dil kursu değil)"* seçeneğini alabilir ve seviyesiz paylaşılır.
 2. **Yineleme denetimi.** Ders, bu yolda zaten var olan derslerle
    karşılaştırılır (kart ve alıştırma örtüşmesi - danışmanlık niteliğinde,
    asla engelleyici değil). Benzer bir şey varsa şunları yapabilirsin:
-   - **Varyasyon olarak paylaş** - ders, `variation_of:
-     "{original_id}"` artı isteğe bağlı bir `variation_note` ("Senin
-     sürümün nasıl farklı?") ile işaretlenir.
+   - **Yine de paylaş - bir varyasyon olarak** - ders, `variation_of:
+     "{original_id}"` artı isteğe bağlı bir `variation_note` ("Sizin
+     sürümünüz nasıl farklı?") ile işaretlenir.
    - **Yalnızca yeni alıştırmaları öner** (neredeyse yinelemelerde) -
      yardımcı, orijinalin eksik olduğu alıştırmaları, ilgili kartlarıyla
      birlikte bir tamamlama varyasyonu olarak çıkarır.
@@ -1087,7 +1263,7 @@ Dördü de additif ve isteğe bağlıdır; onlar olmadan dersler tam olarak
 öncekisi gibi davranır. `contributed_by`, yazar paylaşırken Credit'i
 etkinleştirdiğinde ayarlanır (bir sonraki sefer için yerel olarak
 hatırlanan *"Adın (isteğe bağlı)"* alanı). Varsa, görüntüleyici başlığın
-altında ölçülü bir *"{name} tarafından sağlandı"* satırı gösterir ve
+altında ölçülü bir *"{name} tarafından katkıda bulunuldu"* satırı gösterir ve
 Pull Request metni yazarı üst veri tablosunda listeler.
 
 ### Katkı geçmişi ve eksikler

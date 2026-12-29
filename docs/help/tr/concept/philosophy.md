@@ -17,7 +17,7 @@ Farklı konular, farklı yöntemleri gerektirir. *Aynı* konu bile,
   cilalamaya yaklaşımınızla aynı değildir.
 - Yüksek riskli bir sınav için tekrar yapma biçiminiz, meraktan bir
   konuyu keşfetme biçiminizle aynı değildir.
-- Bir aksiliktenten sonra toparlanma biçiminiz, sürdürdüğünüz bir seriyi
+- Bir aksilikten sonra toparlanma biçiminiz, sürdürdüğünüz bir seriyi
   devam ettirme biçiminizle aynı değildir.
 
 Yöntemler arasında akıcı biçimde geçiş yapabilen bir öğrenci daha hızlı
@@ -41,7 +41,7 @@ altı yöntem seçtik:
 
 İlk beş yöntem pedagojik açıdan klasiktir. Altıncısı ise yapay zekanın
 insanların yapamadığı bir şeyi yapabildiğinin dürüst bir kabulüdür:
-öğrenicinin yeni ne yaptığına göre *her bir alışveriş başına* yöntem seçmek.
+öğrencinin az önce ne yaptığına göre *her bir alışveriş başına* yöntem seçmek.
 
 [Yöntemlerin ayrıntısı](six-methods.md)
 
@@ -50,11 +50,10 @@ insanların yapamadığı bir şeyi yapabildiğinin dürüst bir kabulüdür:
 Her oturum 7 adımlık bir öğrenme döngüsünden geçer: Girdi, Deneme,
 Hata, Geri Bildirim, Uyum, Tekrar, Bütünleştirme. Öğrenmenin büyük
 kısmı Hata ve Geri Bildirim arasında gerçekleşir (3-4. adımlar) -
-gerçek bilişsel çalışma orada yaşar. Diğer adımlar, hatalara karşı
-durabilecekleri bir zemin ve düşebilecekleri bir yer sağlamak için
-vardır.
+gerçek bilişsel çalışma orada yaşar. Diğer adımlar, hatalara
+dayanacakları bir zemin ve varacakları bir yer sağlamak için vardır.
 
-Döngü bir taşıyıcı bant değildir. Adımlar, materyali gerçekten kavrayıp
+Döngü bir yürüyen bant değildir. Adımlar, materyali gerçekten kavrayıp
 kavramadığınıza bağlı olarak tekrarlar, atlar ya da geri döner. Çift
 istemli yapay zeka mimarisi (bkz.
 [Yedi adımlı döngü](seven-steps.md)) her gidiş-dönüşte karar verir.
@@ -70,8 +69,8 @@ istemli yapay zeka mimarisi (bkz.
 - **Geçmiş** = sorgulanabilir ve görselleştirilebilir tam öğrenme iziniz.
 
 Git'i gerçek anlamda kullanmıyoruz; onun sürümlü, kurtarılabilir,
-karşılaştırılabilir durum disiplinini kullanıyoruz. ChatGPT, sizi
-sekmesi kapandığında anında unutur. AdaptiveLearner, haftalar ve aylar
+karşılaştırılabilir durum disiplinini kullanıyoruz. ChatGPT, sekmeyi
+kapattığınız anda konuşmanızı unutur. AdaptiveLearner, haftalar ve aylar
 içinde örüntülerin ortaya çıkması için her oturumun yapılandırılmış
 bir anlık görüntüsünü saklar.
 
@@ -89,7 +88,7 @@ onları yeniden icat etmeye çalışmıyoruz:
 3. **Uyumlu yapay zeka istemleri** (Claude / ChatGPT / Gemini) -
    tek seferlik açıklamalar ve esnek araştırma için.
 
-Gösterge Tablosunun Araç Önerileri kartı bu beş aracı (artı Excalidraw
+Pano'daki Araç Önerileri kartı bu beş aracı (artı Excalidraw
 ve Obsidian) profilinize göre sıralar, böylece mevcut öğrenme şekliniz
 için hangisine yaslanmanız gerektiğini görürsünüz.
 

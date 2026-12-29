@@ -3,10 +3,10 @@
 **Arcade** est un petit ensemble de mini-jeux courts et gagnables,
 accessible depuis une carte du tableau de bord une fois le **Mode
 jeu** activé (Paramètres → Apprentissage → Mode jeu) et
-l'interrupteur **Arcade** activé. Visiter la page directement avec
-l'interrupteur désactivé affiche un message convivial plutôt qu'une
-page morte - la fonctionnalité n'est jamais cachée, seulement
-désactivée avec une raison. Son lien **Ouvrir les paramètres** mène à la
+l'interrupteur **Arcade** activé. Quand l'interrupteur Arcade est
+désactivé, la carte et la page affichent un message avec la raison à la
+place des jeux. Quand le Mode jeu est désactivé, le tableau de bord
+n'affiche pas de carte Arcade. Son lien **Ouvrir les paramètres** mène à la
 zone *Motivation et routine* de l'onglet Apprentissage, où se trouve la
 carte du mode jeu.
 
@@ -35,12 +35,17 @@ au-dessus du gratuit, Simon tout en haut.
 
 ## Tickets (facultatif)
 
-Si vos paramètres activent l'**économie de tickets**, jouer dans
-l'Arcade coûte un ticket par partie au lieu d'être illimité. Les
-tickets se gagnent par la performance d'apprentissage et les séries ;
-le solde et l'interrupteur marche/arrêt se mettent à jour en direct
-s'ils sont modifiés dans un autre onglet ou dans les Paramètres
-pendant que l'Arcade est ouverte.
+Avec les **Tickets de jeu** activés (Paramètres → Apprentissage →
+Détails du mode jeu), vous pouvez aussi jouer aux jeux que vous n'avez
+pas encore débloqués : un ticket vaut une manche, via **Jouer une manche
+avec un ticket**. Les jeux gratuits et débloqués restent illimités et ne
+demandent pas de ticket.
+
+Vous gagnez un ticket avec une leçon parfaite, avec un passage terminé
+avec tous les cœurs, et aux jalons de série de 3, 7, 14 et 30 jours. Le
+solde et l'interrupteur marche/arrêt se mettent à jour en direct s'ils
+sont modifiés dans un autre onglet ou dans les Paramètres pendant que
+l'Arcade est ouverte.
 
 ---
 

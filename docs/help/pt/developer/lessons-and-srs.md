@@ -272,7 +272,7 @@ política de UI, não ocultamento de dados.
 
 - `compute_stars(correct, total)` - 0 a 3 a partir de uma
   pontuação, com bandas em 50% / 75% / 90%. Espelha o
-  `computeStars` do frontend em `lib/lesson-summary.ts` para que
+  `computeStars` do frontend em `lib/lesson/lesson-summary.ts` para que
   ambos os lados projetem a mesma classificação em estrelas.
 - `calculate_lesson_session_xp(*, stars, first_attempt,
   streak_days)` - calculadora pura. 30 base + 10/estrela + 20

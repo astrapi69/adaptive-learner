@@ -49,7 +49,8 @@ bak.
 ## Ders modları
 
 Tek bir dersi - ya da bütün bir seti - farklı **modlarda**
-oynayabilirsin. Seçtiğin mod varsayılanın olarak hatırlanır ve denemeyle
+oynayabilirsin. Bir derste seçtiğin mod o ders için geçerlidir;
+varsayılan modunu ayarlarda belirlersin (aşağıya bak). Mod denemeyle
 birlikte kaydedilir; böylece ilerleme ve istatistikler nasıl
 çalıştığını bilir:
 
@@ -58,8 +59,8 @@ birlikte kaydedilir; böylece ilerleme ve istatistikler nasıl
 - **Sınav** - gerçekçi koşullarda hatırlama. İpuçları, teori özeti,
   otomatik okuma ve çözümü gösterme gizlidir; geri bildirim sona
   bırakılır. Orada, ayarlanabilir bir **geçme eşiğine** göre **geçti /
-  kaldı kararı** ve geçtiğinde bir **bonus XP** ödülü içeren ayrı bir
-  **sonuç görünümü** alırsın. Set kendi değerlendirme kurallarını
+  kaldı kararı** ve geçsen de geçmesen de alıştırma modundakinden
+  **%50 daha fazla XP** içeren ayrı bir **sonuç görünümü** alırsın. Set kendi değerlendirme kurallarını
   getiriyorsa sınav, senin geçme eşiğin yerine onları kullanır: setin
   eşiğine göre geçti/kaldı, bir not ya da önerilen bir eşikle birlikte
   bir yüzde. Sonuç görünümü o zaman setin kurallarının uygulandığını
@@ -78,8 +79,9 @@ birlikte kaydedilir; böylece ilerleme ve istatistikler nasıl
   alışkanlığa güvenemezsin.
 - **Sonsuz** - ucu açık bir çalışma için sürekli yeni alıştırma sunar.
 
-**Varsayılan modu** (ayrıca sınavın geçme eşiğini ve süreli modun
-zorluğunu) **Ayarlar → Öğrenme** altında belirleyebilirsin.
+**Ayarlar > Öğrenme > Ders modu** altında **varsayılan modu**
+(Alıştırma, Sınav ya da Süreli), sınavın geçme eşiğini ve süreli modun
+zorluğunu belirlersin.
 
 ---
 
@@ -241,8 +243,8 @@ kalır.
 
 ### Sonucu dışa aktarma
 
-Özet, **"Sonucu kopyala"** ve **"Dosya olarak kaydet"** sunar. Her
-ikisi de puanını, hata-hata bir döküm (senin yanıtın + doğru yanıt)
+Özet, **Ayrıntılı değerlendirme** içinde **"Sonucu kopyala"** ve
+**"Dosya olarak kaydet"** sunar. Her ikisi de puanını, hata-hata bir döküm (senin yanıtın + doğru yanıt)
 ve hâlâ zayıf olan alanları içeren bir **Markdown raporu** üretir.
 Rapor, sana hedefli olarak yardımcı olacak bir yapay zeka asistanına
 yapıştırmak için uygundur. Dışa aktarma, arka uç olmadan saf bir
@@ -272,8 +274,8 @@ Tekrar gerektiren bir veya daha çok öğen varsa, Pano'da
 - Kaç öğenin vakti geldiğini
 - Kaç tanesinin **gecikmiş** olduğunu (planlanan tekrar tarihinden
   sonra)
-- `/review/:setId` altında odaklı bir mini-oturum açan bir **Şimdi
-  tekrarla** düğmesi
+- Odaklı bir mini-oturum açan **Tekrar oturumu aç** ve aynısını en
+  fazla 5 öğeyle yapan **Hızlı tekrar**
 
 Planlama, öğeyi arka arkaya kaç kez doğru yanıtladığına dayalı üç
 seviye kullanır:

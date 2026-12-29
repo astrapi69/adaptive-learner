@@ -74,9 +74,10 @@ görmen için bölüm başına veri kümesi sayılarıyla bir **"Yedeğiniz
    doğrudan bir kayıt konumu seçebilirsin ("Diske kaydet"); tarayıcı
    bunu desteklemiyorsa uygulama dosyayı bunun yerine indirir.
 
-**Otomatik yedek:** İsteğe bağlı olarak uygulama, hiçbir zaman
-yedeksiz kalmaman için son snapshot'lardan oluşan döngüsel bir halka
-tutar.
+**Otomatik yedek:** Yerel modda uygulama kendiliğinden anlık görüntüler
+oluşturur: her 10 oturumda ya da her 7 günde bir, hangisi önce gelirse.
+En yeni üç tanesini tutar. Varsayılan olarak açıktır ve kapatabilirsin.
+İndirilmiş bir yedeğin yerini tutmaz.
 
 ---
 
@@ -172,10 +173,10 @@ Aynı cihazda aynı kullanıcı olmana **gerek yoktur**.
 
 ## İlk girişte yedek
 
-Uygulamayı yeniden başlattığında (ya da bir cihazda ilk kez)
-Adaptive Learner, boş bir durumla başlamak yerine mevcut bir yedeği
-yüklemeyi aktif olarak önerir. Böylece bir cihaz veya tarayıcı
-değişikliğinden sonra öğrenme akışına hemen geri dönersin.
+Uygulama boş olduğu sürece, örneğin bir cihazdaki ilk başlatmada,
+karşılama sayfası **Mevcut yedekten geri yükle** seçeneğini sunar.
+Böylece bir cihaz veya tarayıcı değişikliğinden sonra öğrenme akışına
+hemen geri dönersin.
 
 ---
 
@@ -186,8 +187,8 @@ sunucu (API) ve yalnızca tarayıcı (Dexie/IndexedDB). Yedek bir
 **`.alb` dosyasıdır** - veri tablolarını, localStorage anlık
 görüntüsünü, eksiksiz taşıdığı içerik setlerini ve diğerlerine
 referansları bir araya getiren bir ZIP arşivi.
-`.alb` dosyaları tüm yedek içe aktarma noktalarında kabul edilir
-(Ayarlar > Veri ve Tehlike bölgesi). Tek bir JSON dosyasından oluşan
+`.alb` dosyaları Ayarlar > Veri altında ve boş bir uygulamanın
+karşılama sayfasında kabul edilir. Tek bir JSON dosyasından oluşan
 eski yedekler de sorunsuz içe aktarılır, indirilen tüm setleri eksiksiz
 taşıyan eski yedekler de.
 

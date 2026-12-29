@@ -7,8 +7,8 @@ l'indicateur de maîtrise et votre propre réponse erronée. Le **bilan
 de fin de set** est l'image manquante : chaque erreur du set que vous
 venez de terminer, au même endroit.
 
-Accessible depuis les suggestions **Étape suivante** à la fin de la
-dernière leçon d'un set, ou depuis la page du set elle-même.
+Accessible avec **Voir le bilan** dans la carte **Étape suivante** à la
+fin de la dernière leçon d'un set.
 
 ---
 
@@ -16,13 +16,13 @@ dernière leçon d'un set, ou depuis la page du set elle-même.
 
 - **Totaux** - erreurs et temps passé sur l'ensemble du set, pas
   seulement la dernière leçon jouée.
-- **Par leçon** - quelles leçons du set ont produit le plus d'erreurs.
-- **Par type d'exercice** - si un type précis (association, texte à
-  trous, texte libre, ...) concentre les erreurs.
-- **Points faibles** - les éléments individuels que vous ratez sans
-  cesse, chacun affichant votre dernière réponse erronée à côté de la
-  bonne, pour voir exactement quoi corriger, pas seulement qu'il faut
-  corriger quelque chose.
+- **Erreurs par leçon** - quelles leçons du set ont produit le plus d'erreurs.
+- **Erreurs par type d'exercice** - comment les erreurs se répartissent
+  entre **Vocabulaire** et **Règle de grammaire**.
+- **Principaux points faibles** - les éléments individuels que vous
+  ratez sans cesse, chacun affichant votre dernière réponse erronée à
+  côté de la bonne, pour voir exactement quoi corriger, pas seulement
+  qu'il faut corriger quelque chose.
 
 ---
 

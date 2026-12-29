@@ -37,8 +37,7 @@ Cada sesión que termina con una calificación produce una fila
 | project_id | A qué proyecto de aprendizaje pertenece |
 | session_id | A qué sesión pertenece |
 
-Eso es todo. Siete campos, sin NULLs (los valores de calificación
-son obligatorios para terminar). Unos pocos bytes por sesión.
+Eso es todo. Unos pocos bytes por sesión.
 
 ## Qué puedes hacer con esto
 
@@ -66,8 +65,7 @@ no una competición.
 ### Racha
 
 Días de calendario consecutivos con al menos una sesión. Se
-reinicia en el momento en que pasa un día sin sesión. Esta es la
-única métrica de «gamificación» en Adaptive Learner, y es
+reinicia en el momento en que pasa un día sin sesión. Es
 deliberadamente discreta. El otro lado del gráfico es más
 importante.
 
@@ -95,8 +93,8 @@ La página de Progreso muestra todo esto como gráficos de barras.
 Deliberadamente:
 
 - **Sin métricas de participación** - sin culpa de «minutos al día»,
-  sin notificaciones, sin recordatorios diarios. Adaptive Learner
-  no lucha por tu atención.
+  sin notificaciones, sin recordatorios diarios, salvo que tú los
+  actives. Adaptive Learner no lucha por tu atención.
 - **Sin comparación con otros usuarios** - estás solo con tus datos
   (modo Local) o solo con el backend (modo Servidor). Sin
   clasificaciones, sin comparación entre pares.
@@ -117,8 +115,8 @@ motivacionales:
   (hasta 2,75× a los 7 días de racha). Los niveles siguen
   `threshold(n) = 50 * n * (n - 1)`; los niveles 1-5 están a
   0 / 100 / 300 / 600 / 1000 XP.
-- **24 insignias** en 5 categorías (getting_started 3 /
-  consistency 4 / method_explorer 7 / depth 7 / polyglot 3),
+- **Insignias** en 5 categorías (getting_started, consistency,
+  method_explorer, depth, polyglot),
   sembradas desde `badges.yaml` al primer inicio. Los predicados
   se evalúan después de cada sesión.
 - **Mapa de calor de racha** - 365 días, estilo GitHub, columnas
@@ -126,12 +124,11 @@ motivacionales:
   acumuladas, semántica de pausa-no-reinicio. Alternancia de modo
   fin de semana que omite los huecos de sáb./dom.
 
-La gamificación es **opcional**. Desactivar las notificaciones de
-toast en Ajustes > Aprendizaje > Motivación y rutina >
-Gamificación silencia los prompts; el sistema
-sigue registrando el estado. Las perspectivas de evaluación de
+La gamificación es **opcional**: el **Modo juego** (Ajustes >
+Aprendizaje) está desactivado por defecto, y la puntuación y el
+progreso son los mismos sin él. Las perspectivas de evaluación de
 pasos + el historial de commits al estilo Git siguen siendo el
-análisis de carga.
+análisis que cuenta.
 
 ## Privacidad
 
@@ -155,7 +152,7 @@ no te dice nada sobre *qué* aprendiste. El modelo Git te da
 patrones:
 
 - «Cambié de deductivo a dialógico el 10 de mayo y mi línea de
-  comprensión subió ese día.»
+  comprensión se disparó esa semana.»
 - «Pasé el 40% de mi tiempo en el paso 3 (Error). El tema tiene
   más trampas de las que esperaba.»
 - «No he hecho una sesión contextual en tres semanas; la tarjeta
@@ -163,4 +160,4 @@ patrones:
 
 Estas son las preguntas que se hace un aprendiz serio. Adaptive
 Learner te da el sustrato para hacerlas; la capa de gamificación
-es el azúcar encima, desactivada por defecto en espíritu.
+es el azúcar encima.

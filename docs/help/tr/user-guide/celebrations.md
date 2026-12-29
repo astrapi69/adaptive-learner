@@ -27,10 +27,9 @@ kadar gürültülü olduğunu seçmenize olanak tanır:
 
 - **Sade** - yalnızca doğru/yanlış rengi. Cümle yok, konfeti yok,
   kilometre taşı pankartları yok.
-- **Normal** (varsayılan) - animasyonlar, övgü cümleleri ve mükemmel
-  puanda konfeti.
-- **Coşkulu** - her şey, artı kilometre taşı pankartları ve her doğru
-  cevap için bir övgü cümlesi.
+- **Normal** (varsayılan) - animasyonlar, mükemmel puanda konfeti,
+  kilometre taşı pankartları ve ara sıra bir övgü cümlesi.
+- **Coşkulu** - her şey, artı her doğru cevap için bir övgü cümlesi.
 
 Cihazınız azaltılmış hareketi talep ederse animasyonlar otomatik olarak
 kapatılır ve yoğunluk bu ayardan bağımsız olarak sade tutulur.
@@ -77,7 +76,7 @@ Oyun modu açıkken:
   kalp gider - alıştırma açık kalır). İkisi de sınavda ve süreli
   derslerde kapalı kalır ve düzeltme turu asla kalp götürmez.
 - **Seri bonus XP** (varsayılan olarak açık): art arda üçüncü doğru
-  cevaptan itibaren her yeni doğru cevap +1 bonus XP kazandırır, ders
+  cevaptan itibaren her doğru cevap +1 bonus XP kazandırır, ders
   başına bir üst sınırla (5-20 arasında ayarlanabilir, varsayılan 10).
   Özet, bonusu en iyi serinizin yanında "+N XP" olarak gösterir; sınav
   modu ve kapalı bir anahtar bonus kazandırmaz.
@@ -109,7 +108,7 @@ Oyun modu açıkken:
   alev figürü olarak durur: doğru cevaplarda sevinir, yanlışlardan sonra
   cesaretlendirir, kilometre taşlarını kutlar ve ders bittiğinde sizi bir
   övgü cümlesiyle uğurlar. Sınav modunda sona kadar sessiz kalır.
-- Oyun modu anahtarının altında **maskot çeşidini** seçersiniz -
+- **Oyun modu ayrıntıları** altında **maskot çeşidini** seçersiniz -
   Lernfunke için seviye ve rozetlerle ya da XP karşılığında açılan renk
   şemaları. Ayrıntılar [Ayarlar](settings.md) sayfasında.
 

@@ -52,9 +52,10 @@ para ver el catálogo actual.
 ## Modos de lección
 
 Puedes hacer una sola lección, o un conjunto entero, en distintos
-**modos**. El modo elegido se recuerda como predeterminado y se guarda
-con el intento, de modo que el progreso y las estadísticas saben cómo
-has practicado:
+**modos**. Un modo que eliges en una lección vale para esa lección; tu
+modo predeterminado se fija en los ajustes (ver más abajo). El modo se
+guarda con el intento, de modo que el progreso y las estadísticas saben
+cómo has practicado:
 
 - **Práctica** - el modo relajado predeterminado. Todas las ayudas
   siguen activas: pistas, repaso de teoría, lectura automática y mostrar
@@ -63,8 +64,8 @@ has practicado:
   pistas, el repaso de teoría, la lectura automática y la solución quedan
   ocultos; los comentarios se aplazan hasta el final, donde obtienes una
   **vista de resultado** propia con un **veredicto de aprobado o
-  suspenso** según un **umbral para aprobar** configurable y una
-  recompensa de **XP extra** por aprobar. Si el conjunto trae sus propias
+  suspenso** según un **umbral para aprobar** configurable y un **50 %
+  más de XP** que en la práctica, apruebes o no. Si el conjunto trae sus propias
   reglas de evaluación, el examen las usa en lugar de tu umbral:
   aprobado/suspenso con la marca del conjunto, una nota o un porcentaje
   con una marca recomendada. La vista de resultado indica entonces que se
@@ -87,9 +88,9 @@ has practicado:
 - **Infinito** - sigue ofreciendo ejercicios de forma continua para una
   práctica sin final fijo.
 
-Puedes establecer un **modo predeterminado** (y el umbral para aprobar
-el examen y la dificultad del modo con tiempo) en **Ajustes →
-Aprendizaje**.
+En **Ajustes > Aprendizaje > Modo de lección** estableces el **modo
+predeterminado** (Práctica, Examen o Con tiempo), el umbral para aprobar
+el examen y la dificultad del modo con tiempo.
 
 ---
 
@@ -267,7 +268,7 @@ ajuste. Las acciones para continuar permanecen visibles en todo momento.
 
 ### Exportar el resultado
 
-El resumen ofrece **"Copiar resultado"** y **"Guardar como
+En la **Evaluación detallada**, el resumen ofrece **"Copiar resultado"** y **"Guardar como
 archivo"**. Ambos generan un **informe Markdown** con tu
 puntuación, un desglose error por error (tu respuesta + la
 respuesta correcta) y las áreas que aún son débiles. El informe se
@@ -299,8 +300,8 @@ Cuando tienes uno o más elementos que necesitan repaso, aparece la
 
 - Cuántos elementos están pendientes
 - Cuántos están **vencidos** (pasada la fecha de repaso prevista)
-- Un botón **Repasar ahora** que abre una mini sesión enfocada en
-  `/review/:setId`
+- **Abrir sesión de repaso**, que abre una mini sesión enfocada, y
+  **Repaso rápido**, lo mismo con 5 elementos como máximo
 
 La programación utiliza tres niveles, basados en cuántas veces
 seguidas has respondido bien el elemento:

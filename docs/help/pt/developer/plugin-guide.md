@@ -140,8 +140,7 @@ Todas as especificações de hooks vivem em
 `backend/app/hookspecs.py`:
 
 1. `get_assessment_questions(lang: str)` - retornar pacote de perguntas.
-2. `calculate_profile(answers: list)` - calcular pesos de método
-   (firstresult).
+2. `calculate_profile(answers: list)` - calcular pesos de método.
 3. `create_session_prompt(...)` - compor o prompt do sistema
    (firstresult).
 4. `ai_complete(messages, model, api_key, max_tokens)` - chamar

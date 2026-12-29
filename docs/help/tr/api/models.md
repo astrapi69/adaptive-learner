@@ -238,7 +238,7 @@ class ImportedConversationSource(str, Enum):
 Tel formu, küçük harf dize değeridir (örn. `"deductive"`,
 `"DEDUCTIVE"` değil).
 
-## v0.7.0 temelinden bu yana eklenen modeller (11)
+## v0.7.0 temelinden bu yana eklenen modeller
 
 | Model | Tablo | Sürümden itibaren | Amaç |
 |---|---|---|---|

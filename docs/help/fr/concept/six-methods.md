@@ -1,115 +1,162 @@
 # Les six méthodes d'apprentissage
 
-Adaptive Learner implémente six méthodes d'apprentissage issues de la
-recherche en sciences de l'éducation. Chacune a ses propres forces,
-faiblesses et cas d'usage optimaux.
+Chaque méthode a une posture, une force, une faiblesse et un style
+caractéristique que l'IA adopte pendant les sessions. La matrice de
+prompts à 42 cellules (6 méthodes × 7 étapes) met ces postures en œuvre
+pour chaque étape du cycle.
 
----
+## Déductive
 
-## 1. Déductive
+**Posture** : la théorie d'abord. Énoncer la règle en entier, la montrer
+sur des exemples, puis demander à l'apprenant de l'appliquer.
 
-**En une phrase :** apprendre la règle d'abord, puis l'appliquer.
+**Forte quand** : le sujet a des règles nettes et formulables (grammaire
+formelle, démonstrations mathématiques, systèmes de types). L'apprenant
+accepte déjà que des règles régissent le domaine et veut les assimiler
+efficacement.
 
-| Aspect | Détail |
-|--------|--------|
-| Posture | L'IA explique ; vous pratiquez |
-| Force | Clarté, structure, progression rapide sur des sujets bien définis |
-| Faiblesse | Peut devenir mécanique sans compréhension profonde |
-| Style d'invite IA | Clarté maximale, règle énoncée avant l'application |
+**Faible quand** : les règles sont floues, contestées ou dépendantes du
+contexte. Un enseignement purement déductif du « bon goût » ou de la
+« clarté » tombe à plat - l'apprenant doit voir beaucoup d'exemples avant
+que le schéma implicite se cristallise.
 
-**Idéale pour :** grammaire, formules mathématiques, syntaxe de programmation,
-tout sujet avec des règles explicites.
+**Style de l'IA** : précis, structuré, complet. Elle énonce la règle en
+langage simple, la montre sur des exemples types entièrement résolus,
+puis demande à l'apprenant de résoudre un nouveau cas.
 
----
+## Inductive
 
-## 2. Inductive
+**Posture** : les exemples d'abord. Montrer trois à quatre exemples bien
+choisis du même phénomène et laisser l'apprenant en tirer lui-même la
+règle. Ne révéler la règle qu'une fois que l'apprenant a formé une
+hypothèse.
 
-**En une phrase :** voir des exemples d'abord, découvrir la règle soi-même.
+**Forte quand** : la reconnaissance de schémas est justement la
+compétence cognitive que l'apprenant doit développer. L'apprentissage des
+langues, la théorie musicale, la tactique aux échecs, l'intuition en
+apprentissage automatique - tous profitent d'une pratique inductive.
 
-| Aspect | Détail |
-|--------|--------|
-| Posture | L'IA présente ; vous découvrez |
-| Force | Compréhension plus profonde, mémorisation à long terme |
-| Faiblesse | Plus lente ; peut frustrer si le contenu est trop complexe |
-| Style d'invite IA | Exemples avant l'explication, la règle vient en dernier |
+**Faible quand** : la vitesse compte. Le chemin inductif est plus lent
+que le déductif quand la règle est simple et sans ambiguïté. « Libère
+toujours ta mémoire » n'a pas besoin de trois exemples ; il suffit de le
+dire.
 
-**Idéale pour :** reconnaissance de schémas, grammaire en contexte, gammes
-musicales, concepts statistiques.
+**Style de l'IA** : elle présente les exemples côte à côte, se retient
+d'expliquer et demande « quel schéma vois-tu ? » ou « quel est l'élément
+suivant de cette série ? ».
 
----
+## Basée sur l'erreur
 
-## 3. Basée sur les erreurs
+**Posture** : provoquer des erreurs, puis en tirer des leçons. Poser des
+tâches conçues exprès pour faire tomber l'apprenant dans les pièges
+classiques du sujet. Expliquer ensuite *pourquoi* le piège est si
+tentant.
 
-**En une phrase :** faire des erreurs délibérément, puis comprendre pourquoi.
+**Forte quand** : le sujet a des pièges bien connus (accord du verbe avec
+le sujet dans les longues phrases, erreurs de décalage d'une unité dans
+les boucles, sophismes courants dans l'argumentation). L'apprenant gagne
+à sentir l'attrait du piège avant de comprendre le mécanisme correctif.
 
-| Aspect | Détail |
-|--------|--------|
-| Posture | L'IA guide vers les pièges ; vous les comprenez |
-| Force | Des modèles mentaux robustes, basés sur l'**échec productif** |
-| Faiblesse | Nécessite une sérénité face à l'erreur ; mal adaptée en cas de stress élevé |
-| Style d'invite IA | Problèmes avec pièges typiques, analyse d'erreur explicite |
+**Faible quand** : l'apprenant est fragile, anxieux ou débutant. Sans un
+cadre soigné, la « frustration productive » peut basculer en « je suis
+nul à ça ». Dans cette méthode, le prompt `step 3 (Error)` de l'IA dit
+explicitement « diagnostique avec précision, sans enrober » - c'est un
+choix pédagogique, pas un défaut de caractère.
 
-**Idéale pour :** faux amis dans les langues, erreurs de décalage en
-programmation, erreurs de signe en maths - tout ce qui a des sources
-d'erreurs classiques.
+**Style de l'IA** : elle affronte l'erreur de face, puis explique son
+mécanisme en profondeur. « C'est le piège classique X - tu y es tombé à
+cause de Y. Voici pourquoi il est si tentant. »
 
----
+## Dialogique
 
-## 4. Dialogique
+**Posture** : un échange en forme de conversation, avec peu de pression.
+Présenter les tâches comme des invitations, pas comme des tests.
+Confirmer explicitement ce qui est juste avant de corriger. Laisser
+l'apprenant coconduire.
 
-**En une phrase :** apprendre par une conversation ouverte avec l'IA.
+**Forte quand** : l'apprenant est anxieux, a une confiance fragile ou se
+heurte à un mur. Le ton détendu lui rend la main. Forte aussi quand le
+sujet lui-même relève de la conversation (rhétorique, débat, prise de
+parole).
 
-| Aspect | Détail |
-|--------|--------|
-| Posture | Dialogue ouvert, pas d'exercices rigides |
-| Force | Faible pression, idéale en cas de stress d'examen ou d'inhibition |
-| Faiblesse | Moins structurée ; peut manquer de rigueur |
-| Style d'invite IA | Ton conversationnel, motivant, adaptatif |
+**Faible quand** : l'apprenant veut des consignes directes et que la
+formule « tu veux essayer ? » le frustre. Certains apprenants perçoivent
+les prompts dialogiques comme évasifs.
 
-**Idéale pour :** consolidation après d'autres méthodes, situations de stress
-élevé, exploration de sujets complexes.
+**Style de l'IA** : chaleureux, curieux, peu dense. Elle demande
+« qu'est-ce qui t'a mené là ? » avant de corriger. Elle confirme
+explicitement ce qui est partiellement juste. Elle propose de changer de
+rythme ou de point d'attention.
 
----
+## Contextuelle
 
-## 5. Contextuelle
+**Posture** : les situations réelles d'abord. Installer une situation
+concrète où le sujet est immédiatement nécessaire ; la théorie ne vient
+qu'après que l'apprenant a essayé d'agir dans le scénario.
 
-**En une phrase :** apprendre dans des situations réelles simulées.
+**Forte quand** : le sujet est appliqué ou propre à un domaine
+(communication professionnelle, raisonnement clinique, compromis
+d'ingénierie). L'apprenant doit sentir la pression de la situation pour
+comprendre quel levier théorique compte vraiment.
 
-| Aspect | Détail |
-|--------|--------|
-| Posture | L'IA simule une situation ; vous résolvez la tâche |
-| Force | Résout le problème de transfert (savoir vs. pouvoir faire) |
-| Faiblesse | Nécessite des bases préalables ; moins adaptée à la mémorisation pure |
-| Style d'invite IA | Scénarios concrets (restaurant, entretien, revue de code) |
+**Faible quand** : le sujet est réellement abstrait (théorie des
+ensembles, logique formelle, théorie musicale hors contexte). Forcer un
+scénario rend la leçon artificielle.
 
-**Idéale pour :** langues appliquées, préparation à des situations spécifiques,
-après les premières bases.
+**Style de l'IA** : elle plante le décor. « Tu es à la porte d'une
+réunion avec un client et on te demande… ». Elle demande à l'apprenant sa
+prochaine action concrète. Elle montre les conséquences à l'intérieur du
+scénario.
 
----
+## Adaptative par IA
 
-## 6. IA adaptative
+**Posture** : l'IA choisit à chaque tour. Elle lit le profil et
+l'historique de la session, et sélectionne celle des cinq autres méthodes
+qui convient à *cet échange*. Elle justifie son choix en une phrase.
 
-**En une phrase :** le système choisit la méthode en fonction de votre historique.
+**Forte quand** : l'apprenant a un profil équilibré (sans méthode
+dominante) ou se trouve dans une session où plusieurs méthodes pourraient
+fonctionner. Forte aussi pour les apprenants avancés, capables de dire
+quand une méthode ne prend pas.
 
-| Aspect | Détail |
-|--------|--------|
-| Posture | Vous vous concentrez sur l'apprentissage ; l'IA gère la méthode |
-| Force | Optimal pour les débutants ou lors de changements fréquents de sujet |
-| Faiblesse | Moins prévisible ; peut surprendre si vous attendez de la régularité |
-| Style d'invite IA | Variable, piloté par l'évaluateur à double invite |
+**Faible quand** : l'apprenant veut un style d'enseignement stable et
+prévisible. Le changement constant de méthode peut sembler nerveux s'il
+n'est pas bien justifié à chaque tour.
 
-**Idéale pour :** apprenants débutants, sujets variés, quand vous faites
-confiance au système pour optimiser.
+**Style de l'IA** : conscient de sa propre démarche. Elle nomme la
+méthode qu'elle choisit (« Essayons de façon inductive... »), l'applique
+fidèlement et en change quand le signal indique que cela ne marche pas.
 
----
+## Comment l'application met chacune en œuvre
 
-## Choisir la bonne méthode
+Les six méthodes ne sont pas de simples étiquettes. Chacune commande une
+personnalité d'IA distincte via la **matrice de prompts à 42 cellules**
+dans `plugins/.../session/prompts.py` : un prompt par paire (méthode,
+étape), six méthodes × sept étapes. Un prompt d'Entrée déductif commence
+par la règle et demande des exemples ; un prompt d'Entrée contextuel
+commence par une situation réelle et demande comment l'apprenant s'y
+prendrait. La même étape, une texture complètement différente.
 
-Le test d'évaluation produit un **profil pondéré** sur les six méthodes.
-Vous pouvez suivre cette recommandation ou sélectionner n'importe quelle
-méthode manuellement au démarrage de la session.
+La matrice est exportée telle quelle vers
+`frontend/src/data/session-prompts.json` pour la parité avec le mode
+Dexie - aucun écart possible entre les modes serveur et local.
 
-Les profils ne sont pas figés : le système ajuste ses recommandations à
-chaque session complétée et chaque changement de méthode. Si une méthode
-génère du stress pendant plusieurs sessions, le recommandeur de changement
-de méthode se déclenche automatiquement.
+## Choisir parmi elles
+
+Ton évaluation te donne un profil sur les six méthodes. C'est avec la
+méthode dominante que commencent les nouvelles sessions. Mais :
+
+- L'**évaluateur d'étape** (double prompt) peut suggérer de rester,
+  d'avancer ou - rarement - de reculer, pour chaque étape du cycle.
+- L'**heuristique de changement de méthode** détecte la stagnation (trois
+  sessions de compréhension stable + stress élevé) et affiche une
+  bannière « veux-tu essayer [une autre méthode] ? » dans les deux modes
+  de stockage.
+- Tu peux **choisir une méthode à la main** au bouton de démarrage de la
+  page Session. Utile quand tu sais que le sujet demande une méthode
+  précise.
+
+Le but est de changer de méthode, pas de lui être fidèle. Un apprenant
+qui a utilisé cinq des six méthodes au fil de son histoire avec Adaptive
+Learner dispose d'une boîte à outils mentale plus riche que celui qui
+s'est enfermé à jamais dans la déductive.

@@ -51,8 +51,9 @@ l'autre. Tu peux aussi le régler sous **Paramètres > Général >
 Apparence**. (Si tu avais déjà choisi la grille, ce choix est
 conservé ; seuls les nouveaux utilisateurs commencent avec la liste.)
 
-Les ensembles téléchargés sont triés par **date de téléchargement** (le
-plus récent en premier), pas par ordre alphabétique : ce que tu viens de
+La vue en liste met en premier les ensembles pour la langue de ton
+application. La vue en grille trie par **date de téléchargement** au sein
+de chaque niveau, le plus récent en premier : ce que tu viens de
 télécharger est ainsi facile à retrouver.
 
 > **Continuer l'apprentissage a déménagé.** Le panneau « Continuer
@@ -73,12 +74,12 @@ ce que tu cherches.
 
 ## Langues et savoir
 
-Le catalogue se divise en deux arborescences :
+Dans la Vue en grille, le catalogue se divise en deux arborescences :
 
 - **Langues** - sous forme d'arbre *langue source → langue cible →
-  niveau*, filtré selon la langue de ton application (tu peux
-  activer des langues sources supplémentaires dans Paramètres →
-  Apprentissage).
+  niveau*, qui commence par la langue de ton application. Les ensembles
+  pour d'autres langues source se trouvent dans le groupe replié
+  **Autres langues source**.
 - **Savoir** - domaines non linguistiques (p. ex. programmation,
   psychologie) avec leurs propres icônes.
 
@@ -108,14 +109,17 @@ aussi : les dépôts recommandés n'ont pas pu être vérifiés.
 
 ## Badges de source et filtre de source
 
-Chaque ensemble téléchargé porte un **badge de source** qui
-indique sa provenance :
+Dans la Vue en grille, chaque ensemble téléchargé porte un **badge de
+source** qui indique sa provenance ; la vue en liste n'en affiche pas :
 
-- **Officiel** / **Inclus** - issu du catalogue officiel ou
-  intégré à l'application.
-- **Dépôt personnel** - issu d'un dépôt que tu as connecté toi-même.
-- **Officiellement recommandé** - issu de la liste de
-  recommandations sélectionnées.
+- **Inclus** - intégré à l'application.
+- **GitHub** - issu d'un dépôt GitHub.
+
+Un ensemble issu d'un dépôt que tu as connecté toi-même indique aussi le
+degré de confiance de ce dépôt : **Officiel** (issu de la liste de
+recommandations sélectionnées), **Privé**, **Validé** ou **Non
+vérifié**. Pour leur signification, voir [Vérification du contenu par
+l'IA](../user-guide/ai-validation.md).
 
 Un **filtre de source** n'affiche au besoin que les ensembles
 d'une source donnée. Pour en savoir plus :

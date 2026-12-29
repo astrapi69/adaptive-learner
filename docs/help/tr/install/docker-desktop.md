@@ -1,10 +1,9 @@
 # Docker Desktop'ı kurma
 
-Adaptive Learner, kendi bilgisayarında küçük bir konteyner grubu
-olarak çalışır. Masaüstü başlatıcısı bu konteynerleri senin için
-başlatır ve durdurur, ancak bunun için önce **Docker**'ın kurulu ve
-çalışıyor olması gerekir. Bu kılavuz, seni Docker Desktop kurulumunda
-adım adım yönlendirir.
+Adaptive Learner, kendi bilgisayarında bir Docker konteynerinde
+çalışır. Masaüstü başlatıcısı onu senin için başlatır ve durdurur, ancak
+bunun için önce **Docker**'ın kurulu ve çalışıyor olması gerekir. Bu
+kılavuz, seni Docker Desktop kurulumunda adım adım yönlendirir.
 
 ## Neye ihtiyacın var
 
@@ -37,8 +36,8 @@ Başlatıcıyı çalıştırdığında Docker henüz çalışmıyorsa, başlatı
 bulunan bir uyarı gösterir.
 
 Çalışan uygulamaya varsayılan olarak yalnızca bu bilgisayardan
-erişilebilir (`127.0.0.1`). Oturum açma yoktur; uygulamayı başka
-cihazlara açmak bilinçli bir adımdır - bunun ne zaman ve nasıl
+erişilebilir (`127.0.0.1`). Oturum açma yoktur, bu yüzden
+başlatıcı uygulamayı başka cihazlara açmaz - bunun ne zaman ve nasıl
 yapılacağını [Masaüstü başlatıcısını çalıştırma](launcher.md) anlatır.
 
 ## Docker'ı kurmak güvenli mi?
@@ -48,7 +47,7 @@ tarafından üretilir ve dünya çapında milyonlarca geliştirici
 tarafından kullanılır. Kişisel bir bilgisayarda konteynerleştirilmiş
 uygulamaları çalıştırmanın standart yoludur.
 
-Adaptive Learner, Docker'ı yalnızca kendi konteynerlerini senin
+Adaptive Learner, Docker'ı yalnızca kendi konteynerini senin
 bilgisayarında çalıştırmak için kullanır. Öğrenme verilerin yerel
 kalır; Docker'ı kurmakla verilerine ilişkin hiçbir şey Docker, Inc.
 şirketine gönderilmez. Docker Desktop'ı, tıpkı başka herhangi bir
@@ -59,12 +58,14 @@ uygulama gibi, dilediğin zaman işletim sisteminden kaldırabilirsin.
 - **Başlatıcı, Docker'ın çalışmadığını bildiriyor.** Docker
   Desktop'ı başlat, "running" durumunu bekle ve ardından
   "Tekrar kontrol et"ye tıkla.
-- **Port zaten kullanımda.** Başlatıcı bunu algılar ve alternatif bir
-  port önerir; öneriyi kabul et.
-- **Başka bir şey ters gitti.** Başlatıcıyı `--debug` bayrağıyla
-  yeniden çalıştır ve oluşturulan `launcher-debug.log` dosyasını
-  paylaş:
+- **Port zaten kullanımda.** Başlatıcı "8501 bağlantı noktası dolu."
+  der ve uygulamayı başlatmaz. Başka bir port gir (1024 ya da üstü),
+  **Bağlantı noktasını uygula** düğmesine tıkla ve yeniden dene.
+- **Başka bir şey ters gitti.** Başlatıcıyı `--debug` bayrağıyla yeniden
+  başlat (Windows'ta `adaptive-learner-launcher.exe --debug`). Ana
+  dizinindeki `.adaptive-learner` klasörüne `launcher-debug.log`
+  dosyasını yazar; bu dosyayı bildirimine ekle:
 
   ```bash
-  python3 -m adaptive_learner_launcher --debug
+  ./adaptive-learner-launcher --debug
   ```

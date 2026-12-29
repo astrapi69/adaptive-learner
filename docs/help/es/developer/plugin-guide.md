@@ -140,7 +140,7 @@ Todas las especificaciones de hooks viven en
 1. `get_assessment_questions(lang: str)` - devuelve el paquete de
    preguntas.
 2. `calculate_profile(answers: list)` - calcula los pesos de los
-   métodos (firstresult).
+   métodos.
 3. `create_session_prompt(...)` - compone el prompt del sistema
    (firstresult).
 4. `ai_complete(messages, model, api_key, max_tokens)` - llama a
