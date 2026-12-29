@@ -2658,7 +2658,7 @@ content:
     modal_title: "Importar una lección"
     choose_file: "O elige un archivo .json, .zip o .txt"
     invalid: "No se puede importar"
-    preview: "{title} · {lang} · {lessons} lecciones · {exercises} ejercicios"
+    preview: "{title} · {lang} · Lecciones: {lessons} · Ejercicios: {exercises}"
     import: "Importar"
     imported: "Lección importada."
     failed: "No se pudo importar la lección."

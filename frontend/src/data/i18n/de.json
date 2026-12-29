@@ -2869,7 +2869,7 @@
       "modal_title": "Lektion importieren",
       "choose_file": "Oder wähle eine .json-, .zip- oder .txt-Datei",
       "invalid": "Import nicht möglich",
-      "preview": "{title} · {lang} · {lessons} Lektionen · {exercises} Übungen",
+      "preview": "{title} · {lang} · Lektionen: {lessons} · Übungen: {exercises}",
       "import": "Importieren",
       "imported": "Lektion importiert.",
       "failed": "Die Lektion konnte nicht importiert werden.",

@@ -2666,7 +2666,7 @@ content:
     modal_title: "Import a lesson"
     choose_file: "Or choose a .json, .zip or .txt file"
     invalid: "Cannot be imported"
-    preview: "{title} · {lang} · {lessons} lessons · {exercises} exercises"
+    preview: "{title} · {lang} · Lessons: {lessons} · Exercises: {exercises}"
     import: "Import"
     imported: "Lesson imported."
     failed: "Could not import the lesson."
