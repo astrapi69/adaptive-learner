@@ -97,7 +97,9 @@
     "mode_badge_ai": "IA+Conteúdo",
     "mode_badge_tooltip_content": "Sem chave API configurada - apenas conteúdo pré-construído. Adicione uma chave em Configurações para ativar as funcionalidades IA.",
     "mode_badge_tooltip_ai": "Fornecedor de IA configurado - os exercícios usam IA para distratores e dicas. Toque para explorar os conjuntos.",
-    "mode_badge_action": "explorar conteúdo"
+    "mode_badge_action": "explorar conteúdo",
+    "theme_to_light": "Mudar para o tema claro",
+    "theme_to_dark": "Mudar para o tema escuro"
   },
   "import": {
     "title": "Importar uma conversa",
@@ -2867,7 +2869,7 @@
       "modal_title": "Importar uma lição",
       "choose_file": "Ou escolha um arquivo .json, .zip ou .txt",
       "invalid": "Não é possível importar",
-      "preview": "{title} · {lang} · {lessons} lições · {exercises} exercícios",
+      "preview": "{title} · {lang} · Lições: {lessons} · Exercícios: {exercises}",
       "import": "Importar",
       "imported": "Lição importada.",
       "failed": "Não foi possível importar a lição.",

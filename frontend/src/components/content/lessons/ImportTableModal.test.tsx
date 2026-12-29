@@ -74,6 +74,22 @@ describe("ImportTableModal", () => {
     });
   });
 
+  it("starts with a table pasted elsewhere, its columns recognised (#4370)", () => {
+    render(
+      <ImportTableModal
+        open
+        onCancel={vi.fn()}
+        onImported={vi.fn()}
+        initialText={`back;front\n${ROWS.replaceAll("\t", ";")}`}
+      />,
+    );
+    expect(screen.getByTestId("import-table-summary")).toHaveTextContent(
+      "Cards: 4 · Lessons: 1",
+    );
+    expect(screen.getByTestId("import-table-role-0")).toHaveValue("back");
+    expect(screen.getByTestId("import-table-role-1")).toHaveValue("front");
+  });
+
   it("follows a changed mapping and keeps it while the text is edited", async () => {
     open();
     type("import-table-text", ROWS);

@@ -93,6 +93,7 @@ test.describe("Send an own set (#4249)", () => {
         });
         await expect(page.getByTestId("import-lesson-preview")).toContainText("E2E Senden");
         await page.getByTestId("import-lesson-confirm").click();
+        await page.getByTestId("import-lesson-close").click();
         await expect(page.getByTestId("import-lesson-modal")).toHaveCount(0, {timeout: 15000});
         await expect(page.locator('[data-testid="content-my-lessons-list"] > li')).toHaveCount(2, {timeout: 15000});
     });

@@ -97,7 +97,9 @@
     "mode_badge_ai": "AI+Content",
     "mode_badge_tooltip_content": "No API key configured - using pre-built content only. Add a key in Settings to enable AI features.",
     "mode_badge_tooltip_ai": "AI provider configured - exercises use AI for distractors + hints. Tap to browse content sets.",
-    "mode_badge_action": "browse content"
+    "mode_badge_action": "browse content",
+    "theme_to_light": "Switch to light theme",
+    "theme_to_dark": "Switch to dark theme"
   },
   "import": {
     "title": "Import a conversation",
@@ -2867,7 +2869,7 @@
       "modal_title": "Import a lesson",
       "choose_file": "Or choose a .json, .zip or .txt file",
       "invalid": "Cannot be imported",
-      "preview": "{title} · {lang} · {lessons} lessons · {exercises} exercises",
+      "preview": "{title} · {lang} · Lessons: {lessons} · Exercises: {exercises}",
       "import": "Import",
       "imported": "Lesson imported.",
       "failed": "Could not import the lesson.",

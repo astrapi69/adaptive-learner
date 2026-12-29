@@ -146,16 +146,17 @@ padrões de erro frequentes.
 
 ## Importar uma lição
 
-Na página **Importar**, clique em **Importar lição**, escolha uma
-lição `.json` ou um conjunto `.zip`, e a aplicação valida-o e mostra
-uma pré-visualização. Confirme para adicioná-lo a Minhas lições. Se o
-ficheiro for inválido, verá uma razão específica em vez de uma
+Na página **Importar**, clique em **Importar lição**. Cole a lição ou
+escolha uma lição `.json` ou um conjunto `.zip` ou `.txt`. A aplicação
+valida-a e mostra uma pré-visualização. Confirme para adicioná-la a
+Minhas lições. Se for inválida, verá uma razão específica em vez de uma
 importação quebrada.
 
 Isto fecha o ciclo: um aprendente exporta uma lição, outro importa
 e joga - completamente offline.
 
-Uma lição escrita por uma IA de chat importa-se da mesma forma, como
-ficheiro `.json`. [Criar lições com uma IA](../content-creation/ai-authoring.md)
+Uma lição escrita por uma IA de chat importa-se da mesma forma: copie a
+resposta completa e cole-a. [Criar lições com uma IA](../content-creation/ai-authoring.md)
 contém o prompt para copiar e os passos desde a resposta da IA até à
-lição importada.
+lição importada. Se colar uma tabela, a aplicação oferece continuar em
+**Importar tabela**.

@@ -90,6 +90,8 @@ nav:
   mode_badge_tooltip_content: "Aucune clé API configurée - uniquement le contenu pré-construit. Ajoute une clé dans les Paramètres pour activer les fonctions IA."
   mode_badge_tooltip_ai: "Fournisseur IA configuré - les exercices utilisent l'IA pour les distracteurs et les indices. Touche pour parcourir les sets."
   mode_badge_action: "parcourir le contenu"
+  theme_to_light: "Passer au thème clair"
+  theme_to_dark: "Passer au thème sombre"
 import:
   title: Importer une conversation
   subtitle: Colle ou téléverse une conversation avec ChatGPT, Claude ou Gemini et obtiens des insights d'apprentissage immédiats.
@@ -2656,7 +2658,7 @@ content:
     modal_title: "Importer une leçon"
     choose_file: "Ou choisis un fichier .json, .zip ou .txt"
     invalid: "Importation impossible"
-    preview: "{title} · {lang} · {lessons} leçons · {exercises} exercices"
+    preview: "{title} · {lang} · Leçons : {lessons} · Exercices : {exercises}"
     import: "Importer"
     imported: "Leçon importée."
     failed: "Impossible d'importer la leçon."

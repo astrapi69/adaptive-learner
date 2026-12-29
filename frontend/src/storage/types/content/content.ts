@@ -514,7 +514,7 @@ export interface SaveUserSetInput {
    *  absent for a non-book lesson. */
   book?: ContentSetBook | null;
   /** #2655 — optional set-level attribution/derivation chain, carried
-   *  forward by the fork paths (``ImportLessonModal``,
+   *  forward by the fork paths (``importLessonSet``,
    *  ``CreateLesson.saveCopy``, ``useEditAsCopy``) via
    *  {@link buildForkAttribution}. ``null``/absent for a set with no
    *  known attribution. */

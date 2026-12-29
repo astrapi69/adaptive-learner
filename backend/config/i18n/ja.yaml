@@ -90,6 +90,8 @@ nav:
   mode_badge_tooltip_content: "API キーが設定されていません - 既製コンテンツのみを使用します。AI 機能を有効にするには設定でキーを追加してください。"
   mode_badge_tooltip_ai: "AI プロバイダー設定済み - 演習で AI による誤答候補とヒントを使用します。タップしてコンテンツを閲覧。"
   mode_badge_action: "コンテンツを見る"
+  theme_to_light: "ライトテーマに切り替える"
+  theme_to_dark: "ダークテーマに切り替える"
 import:
   title: 会話をインポート
   subtitle: ChatGPT、Claude、Gemini との会話を貼り付けるかアップロードすると、 学習のインサイトをすぐに得られます。

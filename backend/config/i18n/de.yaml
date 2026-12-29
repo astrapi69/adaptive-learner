@@ -90,6 +90,8 @@ nav:
   mode_badge_tooltip_content: "Kein API-Schlüssel konfiguriert - nur vorgefertigte Inhalte. Schlüssel in den Einstellungen hinterlegen, um KI-Funktionen zu aktivieren."
   mode_badge_tooltip_ai: "KI-Anbieter konfiguriert - Übungen nutzen KI für Distraktoren und Hinweise. Tippen, um Inhalte zu durchstöbern."
   mode_badge_action: "Inhalte durchsuchen"
+  theme_to_light: "Zum hellen Farbschema wechseln"
+  theme_to_dark: "Zum dunklen Farbschema wechseln"
 import:
   title: Konversation importieren
   subtitle: Füge eine ChatGPT-, Claude- oder Gemini-Konversation ein oder lade sie hoch und erhalte sofort Lern-Erkenntnisse.
@@ -2659,7 +2661,7 @@ content:
     modal_title: "Lektion importieren"
     choose_file: "Oder wähle eine .json-, .zip- oder .txt-Datei"
     invalid: "Import nicht möglich"
-    preview: "{title} · {lang} · {lessons} Lektionen · {exercises} Übungen"
+    preview: "{title} · {lang} · Lektionen: {lessons} · Übungen: {exercises}"
     import: "Importieren"
     imported: "Lektion importiert."
     failed: "Die Lektion konnte nicht importiert werden."
