@@ -115,9 +115,9 @@ issues:
   adaptive-learner#4233:
     summary: "the application layer between the UI and getStorage(), one use case at a time"
     waits: nothing
-    detail: "The first use case (the restore) merged in #4237 on 2026-12-24; each further flow moves when a change touches it, as architecture.md 'Use cases and layer direction' says."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4237
-    checked: 2026-12-24
+    detail: "Three flows have moved: the restore (#4237), the table import and the set download (#4337); each further flow moves when a change touches it, as architecture.md 'Use cases and layer direction' says."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4337
+    checked: 2026-12-29
   adaptive-learner#4252:
     summary: "content: verify the set ZIP round trip with images across two devices"
     waits: external
