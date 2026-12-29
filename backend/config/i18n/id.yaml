@@ -90,6 +90,8 @@ nav:
   mode_badge_tooltip_content: "Tidak ada kunci API yang dikonfigurasi - hanya menggunakan konten siap pakai. Tambahkan kunci di Pengaturan untuk mengaktifkan fitur AI."
   mode_badge_tooltip_ai: "Penyedia AI dikonfigurasi - latihan menggunakan AI untuk pengecoh + petunjuk. Ketuk untuk menjelajahi set konten."
   mode_badge_action: "jelajahi konten"
+  theme_to_light: "Beralih ke tema terang"
+  theme_to_dark: "Beralih ke tema gelap"
 import:
   title: Impor percakapan
   subtitle: Tempel atau unggah percakapan dengan ChatGPT, Claude, atau Gemini dan dapatkan wawasan pembelajaran secara instan.

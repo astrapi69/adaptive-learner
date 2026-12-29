@@ -90,6 +90,8 @@ nav:
   mode_badge_tooltip_content: "Sin clave API configurada - solo contenido predefinido. Añade una clave en Ajustes para activar funciones de IA."
   mode_badge_tooltip_ai: "Proveedor de IA configurado - los ejercicios usan IA para distractores y pistas. Pulsa para explorar los sets."
   mode_badge_action: "explorar contenido"
+  theme_to_light: "Cambiar al tema claro"
+  theme_to_dark: "Cambiar al tema oscuro"
 import:
   title: Importar una conversación
   subtitle: Pega o sube una conversación con ChatGPT, Claude o Gemini y obtén al instante ideas de aprendizaje.
