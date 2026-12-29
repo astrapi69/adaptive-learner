@@ -86,8 +86,6 @@ en:
   de > 2 h). El paso con más tiempo es donde ocurre el trabajo
   cognitivo para ti.
 
-La página de Progreso muestra todo esto como gráficos de barras.
-
 ## Qué no registramos
 
 Deliberadamente:
@@ -98,8 +96,6 @@ Deliberadamente:
 - **Sin comparación con otros usuarios** - estás solo con tus datos
   (modo Local) o solo con el backend (modo Servidor). Sin
   clasificaciones, sin comparación entre pares.
-- **Sin «lecciones completadas»** - no hay un plan de estudios fijo
-  que completar. Tú fijas tu propio tema.
 - **Sin «porcentaje de dominio»** - ¿qué significaría el 100% para
   un tema de aprendizaje? El dominio es una postura, no una línea
   de llegada.

@@ -90,7 +90,7 @@ AdaptiveLearner; no intentamos reinventarlas:
    explicaciones puntuales y preguntas flexibles.
 
 La tarjeta de recomendaciones de herramientas del Panel ordena estas
-cinco herramientas (junto con Excalidraw y Obsidian) según tu perfil,
+cinco herramientas según tu perfil,
 para que veas en cuál apoyarte con tu forma actual de aprender.
 
 [Herramientas](tools.md)
