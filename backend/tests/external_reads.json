@@ -136,6 +136,7 @@
   ["test_srs_schedule.py", ["frontend/src/data/srs/schedule.json"]],
   ["test_srs_schedule.py", ["scripts/sync_srs_to_frontend.py"]],
   ["test_status_board.py", ["scripts/status_board.py"]],
+  ["test_status_board.py", ["scripts/status_claims.py"]],
   ["test_status_board.py", ["scripts/status_github.py"]],
   ["test_status_board.py", ["scripts/status_movement.py"]],
   ["test_status_board.py", ["scripts/status_schedules.py"]],
