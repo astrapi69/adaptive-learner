@@ -229,9 +229,13 @@ export default function ExerciseGenerator({
   // #1847 — after a generation, explain any SELECTED type that produced
   // nothing (cloze/word-tiles need an example sentence; picture-choice
   // needs card images), so a requested type is never silently dropped.
+  // #4341 — only after a real generation: a hand-added exercise also makes
+  // exercises.length > 0, but no type was ever requested from the generator
+  // yet, so the hint must stay hidden until the Generate button ran once.
+  const [hasGenerated, setHasGenerated] = useState(false);
   const producedTypes = new Set(exercises.map((e) => e.type));
   const missingSelectedTypes =
-    exercises.length > 0
+    hasGenerated && exercises.length > 0
       ? config.types.filter((type) => !producedTypes.has(type))
       : [];
 
@@ -352,7 +356,10 @@ export default function ExerciseGenerator({
             <Button
               type="button"
               data-testid="exercise-generate"
-              onClick={onGenerate}
+              onClick={() => {
+                setHasGenerated(true);
+                onGenerate();
+              }}
               disabled={config.types.length === 0}
             >
               <Sparkles size={14} aria-hidden="true" />
