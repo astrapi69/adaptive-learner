@@ -71,7 +71,7 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0023 Lern-Modi (jeden einmal durchspielen)
 
-> TC-0140, TC-0142, TC-0144, TC-0154, TC-0156, TC-0157, TC-0159 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0140, TC-0142, TC-0144, TC-0154, TC-0156, TC-0157, TC-0158, TC-0159 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
@@ -88,7 +88,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0152 | Fehler-Modus: nur Fehlerkarten (nach min. 1 Fehler) | | | |
 | TC-0153 | Rückwärts: Matching-Spalten getauscht | | | |
 | TC-0155 | Endlos: kein Session-Ende, Statistik läuft | | | |
-| TC-0158 | Lektions-Zusammenfassung ("Geschafft: ..."): mit verfügbarer nächster Lektion löst Enter (ohne Klick) die primäre Karte "Nächste Lektion -> Starten" aus - nicht eine sekundäre Karte (z. B. "Wiederholung"); Klick auf die Buttons funktioniert weiterhin (#1943) | | | |
 | TC-0963 | Zeit in der Zusammenfassung (#3747): eine Lektion einige Minuten spielen, verlassen, wieder öffnen, "Neu starten" wählen und zügig zu Ende spielen: die Zusammenfassung nennt nur die Minuten dieser Runde, nicht die Summe aller Besuche. Die Statistik zählt weiter die gesamte Lernzeit | | | |
 | TC-0160 | Fehler wiederholen bei Zuordnung (#1874): Zuordnungs-Übung mit gemischt richtigen/falschen Paaren spielen, "Fehler wiederholen" öffnen -> nur die falschen Paare erscheinen (nicht alle). Bei nur einem falschen Paar werden korrekte Paare als Distraktoren aufgefüllt (mind. 2 Paare, damit überhaupt zugeordnet werden kann) | | | |
 | TC-0161 | Einstellung „Fehler wiederholen" (Settings -> Lernen) | Umschalten auf „Ganzes Set wiederholen" -> beim nächsten „Fehler wiederholen" erscheinen tatsächlich ALLE Paare; zurück auf „Nur Fehler zeigen" (Standard) -> wieder nur die falschen | | |

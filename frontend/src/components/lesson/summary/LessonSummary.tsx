@@ -31,6 +31,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -75,12 +76,15 @@ import {
   narrowReplayExercises,
   openFailedExercises,
 } from "../../../lib/lesson/error-replay";
+import { useLessonShortcuts } from "../../../hooks/lesson/interaction/useLessonShortcuts";
+import { useSummaryEnterKey } from "../../../hooks/lesson/interaction/useSummaryEnterKey";
 import { useErrorReplayScope } from "../../../hooks/lesson/interaction/useErrorReplayScope";
 import { useLessonSessionErrors } from "../../../hooks/learning/useLessonSessionErrors";
 import { buildExerciseBreakdown } from "../../../lib/lesson/lesson-summary";
 import {
   deriveSummaryStats,
   detailedCorrectionMarks,
+  enterStartsNextLesson,
   isSectionShown,
   offersFixMistakes,
 } from "../../../lib/lesson/summary/summary-view";
@@ -436,6 +440,21 @@ export default function LessonSummary({
     sessionErrors,
     failedExerciseCount: openFailed.length,
     correctedExerciseCount: failedExercises.length - openFailed.length,
+  });
+
+  // #4360 - without the next-steps card, which binds Enter to its own
+  // primary link, Enter activates the plain "Next lesson" button.
+  const shortcutsEnabled = useLessonShortcuts();
+  const nextButtonRef = useRef<HTMLButtonElement>(null);
+  useSummaryEnterKey({
+    enabled: enterStartsNextLesson({
+      shortcutsEnabled,
+      nextStepsEnabled,
+      detailed,
+      fixOpen,
+      correctionDone,
+    }),
+    ctaRef: nextButtonRef,
   });
 
   // #138 — export the result (score + mistakes + weak areas) as
@@ -853,6 +872,7 @@ export default function LessonSummary({
         {(!nextStepsEnabled || !suggestions.nextLesson.available) &&
           nextLessonFilename && (
             <Button
+              ref={nextButtonRef}
               type="button"
               variant="outline"
               size="sm"

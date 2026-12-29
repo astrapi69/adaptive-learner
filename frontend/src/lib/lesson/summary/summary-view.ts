@@ -84,3 +84,30 @@ export function detailedCorrectionMarks(
     summary,
   };
 }
+
+/**
+ * #4360 - whether Enter activates the summary's plain "Next lesson" button.
+ *
+ * Not while the next-steps card is shown, which binds Enter to its own
+ * primary link, and not while the correction round is open: Enter belongs to
+ * its drills then.
+ */
+export function enterStartsNextLesson(view: {
+  shortcutsEnabled: boolean;
+  nextStepsEnabled: boolean;
+  detailed: boolean;
+  fixOpen: boolean;
+  correctionDone: boolean;
+}): boolean {
+  if (!view.shortcutsEnabled) return false;
+  if (
+    isSectionShown(
+      "next_steps",
+      view.nextStepsEnabled,
+      view.detailed,
+      view.fixOpen,
+    )
+  )
+    return false;
+  return !view.fixOpen || view.correctionDone;
+}
