@@ -106,12 +106,6 @@ issues:
     detail: "Nothing blocks it; v2.20.0 is published."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4341
     checked: 2026-12-28
-  adaptive-learner#4340:
-    summary: "My lessons calls every own lesson 'from analysis' and counts '1 lessons'"
-    waits: nothing
-    detail: "Nothing blocks it; v2.20.0 is published."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4340
-    checked: 2026-12-28
   adaptive-learner#4294:
     summary: "CI: record which files each backend test really opens"
     waits: nothing
