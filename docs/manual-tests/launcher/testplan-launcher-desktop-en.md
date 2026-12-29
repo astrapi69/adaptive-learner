@@ -51,13 +51,13 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0015 Port migration: data retention (#2069)
 
+> TC-0091, TC-0093 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0089 | Server mode (default): populate data, change the port, reopen → sets + progress still there (backend data survives; auto-recovered on the Landing route via identity.yaml) | | | |
 | TC-0090 | Browser storage mode (Settings > Data > storage mode): populate data, change the port, reopen → empty app with the "Used Adaptive Learner before on a different port?" hint on the welcome screen (data NOT deleted, just tied to the old origin) | | | |
-| TC-0091 | The hint links to the "Changing the port" help page | | | |
 | TC-0092 | Recovery (browser mode): back to the old port → Settings > Data > Export backup (`.alb`) → new port → "Restore from backup" → sets, progress, exercises, settings all restored | | | |
-| TC-0093 | Canonical web version (astrapi69.github.io, browser mode, no explicit port) | The hint does NOT appear | | |
 
 ### TS-0016 States
 

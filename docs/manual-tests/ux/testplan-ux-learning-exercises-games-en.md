@@ -29,11 +29,12 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0021 Exercise Types (visual check)
 
+> TC-0119 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
 |----|------|-----------------|----|-----------------------------------|
 | TC-0117 | Matching: pairs SAME height (no visual offset) | | | |
 | TC-0118 | Matching: "Resolve" animation looks good (test all 4 effects) | | | |
-| TC-0119 | Matching: left column ALWAYS in lesson order (#2882), only the right column is shuffled; on "Resolve" the left column keeps its order (no jumping, #2872), each row shows the correct partner on the right, number badges run 1..n | | | |
 | TC-0120 | Word Tiles: correction READABLE (spaces, not "TheBrainforgets...") | | | |
 | TC-0121 | Word Tiles: on a CORRECT answer the built sentence stays visible (#2494): assemble a sentence correctly and check it. The composed sentence remains shown (all green) afterwards and does NOT disappear; the success message ("Correct!") and the Continue button appear below it. iOS PWA/Standalone: run the same check on the web app icon added to the home screen. | | | |
 | TC-0122 | Free Text: correction READABLE | Token diff understandable | | |
@@ -56,6 +57,8 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0022 Test Mode (preview build, #2319)
 
+> TC-0138 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 > Only relevant if build is made with `VITE_TEST_MODE=true` (preview delivery). In regular build the mode does not exist.
 
 | TC | Step | Expected Result | OK | BUG |
@@ -64,18 +67,16 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0135 | Not accidentally triggerable: single or slow taps on the progress bar do NOT activate the mode. | | | |
 | TC-0136 | Every answer counts as correct: a deliberately WRONG choice/input (choice, free text, matching) is shown as correct; the lesson can be clicked all the way through without knowing the content. | | | |
 | TC-0137 | No progress: after clicking through in test mode the lesson shows NO progress, and no review cards or error counters were created (check the dashboard / review). | | | |
-| TC-0138 | Exit: "Exit test mode" in the banner switches it off; leaving the lesson resets the mode (re-entering starts without test mode). | | | |
 | TC-0139 | iOS PWA/Standalone: repeat the check on the web-app icon added to the Home Screen (gesture by tap, banner visible, click-through works). | | | |
 
 ### TS-0023 Learning Modes (play each once)
 
+> TC-0140, TC-0142, TC-0144, TC-0154, TC-0156, TC-0157, TC-0159 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0140 | Mode toggle reachable in the collapsible options panel (since #1628 it lives behind the panel, no longer directly visible) | | | |
 | TC-0141 | Options panel of an OWN lesson (created, imported, or an "Edit as a copy" fork): entry "Edit this lesson in the editor" visible; clicking lands in the editor with exactly this set and lesson preloaded (#2766) | | | |
-| TC-0142 | Options panel of a DOWNLOADED lesson and of an analysis lesson: NO editor entry (#2766) | | | |
 | TC-0143 | Mentor note (own lesson): below every step the "Mentor note" button; save category + text, reopening shows the note prefilled, removing deletes it (#2768) | | | |
-| TC-0144 | Mentor notes survive a reload and re-entering the lesson (localStorage store, identical in both storage modes) (#2768) | | | |
 | TC-0145 | Summary of an own lesson with notes: "Mentor notes (n)" block with category, text, per-row removal, and the editor link; without notes and on non-own lessons the block does not appear (#2768) | | | |
 | TC-0146 | Downloaded/analysis lesson | No mentor note UI anywhere (#2768) | | |
 | TC-0147 | Editor of an own lesson with mentor notes: panel "Mentor notes for this lesson (n)" above the wizard; removing a note updates the panel, the runner and the summary (#2769) | | | |
@@ -86,29 +87,23 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0151 | Timed mode: countdown bar visible, color transition | | | |
 | TC-0152 | Error mode: only error cards (after at least 1 error) | | | |
 | TC-0153 | Reverse: matching columns swapped | | | |
-| TC-0154 | Shuffle: cards mixed from different lessons | | | |
 | TC-0155 | Endless: no session end, statistics keep running | | | |
-| TC-0156 | Endless completion ("Practice session complete!"): Enter (without a click) triggers "Back to Dashboard" (#1864, button auto-focused) | | | |
-| TC-0157 | Error-replay completion ("All errors corrected!"): Enter (without a click) triggers "Back to lesson" (#1864); clicking the button still works | | | |
 | TC-0158 | Lesson summary ("You finished: ..."): with a next lesson available, Enter (without a click) triggers the PRIMARY card "Next Lesson -> Start" - not a secondary card (e.g. "Review"); clicking the buttons still works (#1943) | | | |
 | TC-0963 | Time in the summary (#3747): play a lesson for a few minutes, leave, reopen it, choose "Start over" and finish quickly: the summary shows only the minutes of this run, not the sum of all visits. Statistics still count the whole study time | | | |
-| TC-0159 | Last lesson of a set (no "Next Lesson"): on the summary, Enter does nothing wrong - no error, no navigation to a non-existent lesson (#1943) | | | |
 | TC-0160 | Retry errors for matching (#1874): play a matching exercise with a mix of correct/wrong pairs, open "Retry errors" -> only the wrong pairs appear (not all). With a single wrong pair, correct pairs are added as distractors (min. 2 pairs so there is something to match) | | | |
 | TC-0161 | "Retry errors" setting (Settings -> Learning): switch to "Replay the whole set" -> the next "Retry errors" shows ALL pairs; switch back to "Only show errors" (default) -> only the wrong ones again | | | |
 | TC-0162 | Regression, other types: free-text/cloze in "Retry errors" still show only the wrong elements | | | |
 
 ### TS-0024 Game Mode (#2844)
 
+> TC-0163, TC-0165, TC-0169, TC-0170 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0163 | Settings -> Learning: "Game Mode" section with the "Playful lessons" switch, default off | | | |
 | TC-0164 | Preparation for every detail step in this section (#2959): Settings > Learning > Game Mode > unfold "Game mode details" (collapsed by default); the detail switches are only usable while game mode is on, so switch "Playful lessons" on first | | | |
-| TC-0165 | Lesson start (first step, game mode off, hint never dismissed): "Try game mode" banner with "Turn on" and a close control | | | |
 | TC-0166 | "Turn on" in the banner: success toast, banner disappears, the Settings switch is on afterwards | | | |
 | TC-0167 | Closing the banner ("Don't show again"): banner disappears and does not come back on the next lesson; game mode stays off | | | |
 | TC-0168 | Game mode on: praise phrase on EVERY correct answer (not just periodically), confetti/milestone overlays allowed, regardless of the configured feedback intensity | | | |
-| TC-0169 | Game mode on + reduced motion in the system: feedback stays subtle (reduced motion wins) | | | |
-| TC-0170 | Game mode off: behaviour unchanged (feedback intensity applies as before) | | | |
 | TC-0171 | Toggling takes effect without a reload (change event) and behaves identically in both storage modes (localStorage) | | | |
 
 #### TS-0025 Learning Spark Mascot (#2849, only with active game mode)
@@ -126,22 +121,23 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 #### TS-0026 Mascot Variants (#2861, color worlds of Learning Spark)
 
+> TC-0183 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0180 | Settings -> Learning -> Game mode -> details (unfolded, see the preparation step #2959), "XP and mascot" block: the "Mascot variant" row with five mini figures (Spark, Ocean, Forest, Ghost, Gold) plus a hint text | | | |
 | TC-0181 | Fresh account (level 1, no badges, 0 XP): only Spark selectable; Ocean "From level 3", Forest "From level 7", Ghost "Needs the badge: First session", Gold with a "250 XP" button (disabled while XP is insufficient) | | | |
 | TC-0182 | At level 3+: Ocean clickable; the choice survives a reload (highlight ring on the selected variant) | | | |
-| TC-0183 | With a lesson open (game mode on), switch the variant: the flame figure next to the progress bar recolors immediately, no reload | | | |
 | TC-0184 | Gold purchase with enough XP: first click shows "Confirm", the second deducts 250 XP (the header XP badge updates), the variant is selected and permanently unlocked | | | |
 | TC-0185 | Backup round-trip: export -> wipe -> import restores selected and purchased variants (both storage modes) | | | |
 
 #### TS-0027 Game Mode Sounds (#2875)
 
+> TC-0187, TC-0188 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0186 | Settings -> Learning -> Game mode: below the mode switch, the "Game mode sounds" switch (default off) with a hint text | | | |
-| TC-0187 | Turn game mode on without ever answering the sound question: the "Play with sound?" offer with "Yes, sounds on" / "Later"; "Yes" enables the sounds, "Later" does not - both make the offer disappear permanently | | | |
-| TC-0188 | Lesson-start banner (game mode off, never dismissed): next to "Turn on", the "Turn on with sound" button - enables mode AND sounds in one click | | | |
 | TC-0189 | Sounds on, global sounds OFF: a correct answer plays a tone (audibly rising with the streak), a wrong answer a low thud, a checkpoint jingle on crossing, a fanfare on lesson completion; volume follows the existing slider | | | |
 | TC-0190 | Game mode sounds OFF and global sounds OFF: everything silent; global sounds ON behave as before (no game-mode fanfare, no streak rise outside game mode) | | | |
 | TC-0191 | Exam mode + game mode + sounds: no per-answer tone (no immediate feedback); the completion fanfare stays allowed | | | |
@@ -202,36 +198,35 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 #### TS-0033 Arcade: Simon (#2907, 300-XP unlock)
 
+> TC-0222, TC-0223, TC-0226 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0221 | Arcade game list: Simon appears after Snake, locked behind "Unlock for 300 XP" (two-step confirm); a ticket plays one round without the purchase | | | |
-| TC-0222 | A round: the app shows the color sequence field by field (status "Watch the sequence"), then the four fields become active ("Your turn"); during playback they are disabled | | | |
-| TC-0223 | A correct input extends the sequence by one field and replays it; the round label counts "Sequence {n} of {m}" up | | | |
 | TC-0224 | A wrong input ends friendly with the reached length and "Restart"; reaching the target length wins the round; the game awards no XP | | | |
 | TC-0225 | Sounds: with the sounds or game-mode-sounds switch on, each field plays its own tone (playback and input); without the opt-in the game stays silent and fully playable | | | |
-| TC-0226 | Settings > Learning > Game Mode > details ("Arcade and rewards" block, preparation step #2959): the "Simon target length" number input clamps to 5-15 (default 8) and is disabled while the arcade is off | | | |
 | TC-0227 | Reduced motion in the system: fields only change state (ring/brightness), no flash/scale effect | | | |
 
 #### TS-0034 Blitz Rounds (#2888, default on, only in game mode)
 
+> TC-0229, TC-0232, TC-0234 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0228 | Settings > Learning > Game Mode > details ("Arcade and rewards" block, preparation step #2959): the "Special rounds" switch is ON by default; the "Flash-round cards" number input clamps to 5-20 (default 10) and is disabled while the switch is off | | | |
-| TC-0229 | Set overview (/content/set/...) with game mode on: the flash-round card appears; while not every lesson of the set is completed with at least one star, the start button is disabled with the unlock-condition tooltip | | | |
 | TC-0230 | Set finished (every lesson with at least one star) and error cards present: starting opens the flash round - title "Flash round: {set}", the countdown ring runs per exercise (expiry breaks the streak, nothing is auto-submitted), the exercises come from the set's most error-prone cards | | | |
 | TC-0231 | The flash round's back button returns to the set overview (not to a lesson) | | | |
-| TC-0232 | Perfect set (no error cards): the start button stays disabled with the perfect tooltip | | | |
 | TC-0233 | Special-rounds switch off OR game mode off: the flash-round card disappears entirely | | | |
-| TC-0234 | A plain "Retry errors" from a lesson summary: unchanged, NO countdown ring | | | |
 | TC-0235 | Scoring/SRS: the flash round writes no lesson progress; corrected error cards only advance the SRS state, as in retry errors | | | |
 
 #### TS-0035 Game Tickets (#2889, default on, only in game mode)
+
+> TC-0238, TC-0246 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0236 | Settings > Learning > Game Mode > details ("Arcade and rewards" block, preparation step #2959): the "Game tickets" switch is ON by default; the "Maximum tickets" number input clamps to 1-10 (default 5) and is disabled while the switch is off | | | |
 | TC-0237 | Finishing a lesson with a perfect score: the summary shows the ticket banner ("Reward unlocked ...") with a "Play now" button leading to the arcade | | | |
-| TC-0238 | Arcade switch off (#3029): the same lesson finished with a perfect score shows NEITHER the banner nor "Play now" in the summary, and no ticket is banked; arcade switch back on and another new lesson finished perfectly: banner and button are back | | | |
 | TC-0239 | Hearts active (#2878) and a run finished without losing one: one more ticket (perfect score + all hearts = 2 tickets) | | | |
 | TC-0240 | Streak milestones (3/7/14/30 days): reaching one grants a bonus ticket, each milestone only once | | | |
 | TC-0241 | Cap: no more tickets than the maximum can be saved up; a milestone blocked by the cap is granted later once a slot is free | | | |
@@ -240,21 +235,19 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0243 | The correction round and retry-errors award no tickets; a run corrected after the fact never counts as a perfect score | | | |
 | TC-0244 | Exam mode: a perfect score earns the ticket by the same rule | | | |
 | TC-0245 | The arcade page and the dashboard arcade card show the balance ("Tickets: N"); the line disappears while the ticket switch is off | | | |
-| TC-0246 | A locked game (snake without the XP purchase) with a balance: the "Play one round with a ticket" button starts one round and deducts exactly one ticket; without a balance the button is absent | | | |
 | TC-0247 | Ticket switch off: the arcade offers only the XP purchase / existing unlocks | | | |
 | TC-0248 | Backup export > wipe > import: the ticket balance survives the round-trip (localStorage snapshot) | | | |
 
 #### TS-0036 Bonus Lessons (#2890, default on, only in game mode)
 
+> TC-0249, TC-0250, TC-0255 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0249 | Settings > Learning > Game Mode > details ("Arcade and rewards" block, preparation step #2959): the "Bonus lessons" switch is ON by default | | | |
-| TC-0250 | A set with a bonus- lesson file (filename starts with "bonus-"): the set page shows the bonus lesson at the END of the list with a "Bonus" badge, even when the file would sort first alphabetically | | | |
 | TC-0251 | Game mode on, set unfinished: the bonus row is locked (lock icon, no link); the tooltip names the condition (every regular lesson with at least one star) | | | |
 | TC-0252 | Every regular lesson completed with at least one star: the bonus row becomes a normal link and opens the lesson | | | |
 | TC-0253 | Bonus switch off OR game mode off: the bonus lesson is a normal link (only the badge stays) - no content is withheld | | | |
 | TC-0254 | "Start learning" on the set page opens the first REGULAR lesson, never the bonus file | | | |
-| TC-0255 | Flash round (#2888): a still-locked bonus lesson does NOT block the flash-round unlock (only regular lessons count) | | | |
 
 #### TS-0037 Playful Exercise Renderers (#2876, only with active game mode)
 
