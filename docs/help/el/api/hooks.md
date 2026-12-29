@@ -40,12 +40,12 @@ def get_assessment_questions(lang: str) -> list[dict] | None:
 ## calculate_profile
 
 ```python
-@hookspec(firstresult=True)
+@hookspec
 def calculate_profile(answers: list[dict]) -> dict[str, float]:
     """Aggregate raw answers into a 6-method profile.
 
     Implemented by: assessment plugin.
-    firstresult: exactly one plugin computes the profile.
+    Exactly one plugin computes the profile today.
     """
 ```
 
@@ -272,9 +272,11 @@ def get_tool_recommendations(
 | Hookspec | Λειτουργία | Γιατί |
 |---|---|---|
 | get_assessment_questions | list (ουσιαστικά firstresult) | Προς το παρόν ένα πακέτο· στο μέλλον θα μπορούσαν να καταχωρηθούν ονομαστά πακέτα |
-| calculate_profile | firstresult | Ακριβώς ένας αλγόριθμος |
+| calculate_profile | list (ουσιαστικά firstresult) | Προς το παρόν ένας αλγόριθμος |
 | create_session_prompt | firstresult | Ακριβώς ένας συντάκτης prompt |
-| ai_complete | firstresult | Ο αντιστοιχούμενος πάροχος κατέχει την κλήση |
+| ai_complete | firstresult | Ο αντίστοιχος πάροχος αναλαμβάνει την κλήση |
+| ai_complete_async | firstresult | Το ίδιο, χωρίς να μπλοκάρει ο βρόχος συμβάντων |
+| ai_complete_stream | firstresult | Το ίδιο, token προς token |
 | recommend_method_switch | list | Πολλά plugins μπορούν να προτείνουν |
 | on_session_complete | list | Οι παρενέργειες εξαπλώνονται |
 | get_progress_summary | list | Τα τμήματα namespace συγχωνεύονται |

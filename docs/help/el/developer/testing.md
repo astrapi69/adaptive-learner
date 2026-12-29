@@ -22,6 +22,218 @@
 perplexity), session, tracking, tools, gamification, anki,
 notebooklm, learning-repo, content-loader και missions.
 
+## Ανάπτυξη οδηγούμενη από τεστ: η ροή εργασίας
+
+Ό,τι ακολουθεί μετά από αυτή την ενότητα περιγράφει την υποδομή: ποιον
+runner να καλέσεις, πώς να κάνεις mock, πού τρέχει τι στο CI. Αυτή η
+ενότητα περιγράφει τη σειρά της δουλειάς. Ο δεσμευτικός κανόνας
+βρίσκεται στον κατάλογο κανόνων του αποθετηρίου
+(`.claude/rules/tdd.md` και η ενότητα Tests του
+`.claude/rules/coding-standards.md`)· αυτή η σελίδα εξηγεί τη ροή και
+περπατά έναν πραγματικό κύκλο. Όπου τα δύο διαφέρουν, κερδίζει ο
+κατάλογος κανόνων.
+
+Ο κύκλος είναι Red-Green-Refactor:
+
+1. **RED** - γράψε ένα τεστ που περιγράφει την επιθυμητή συμπεριφορά και
+   εκτέλεσέ το. Πρέπει να αποτύχει, και μάλιστα για τον αναμενόμενο
+   λόγο.
+2. **GREEN** - γράψε τον ελάχιστο κώδικα που το κάνει να περάσει. Τίποτα
+   «για αργότερα».
+3. **REFACTOR** - τακτοποίησε ονόματα, επαναλήψεις, μορφοποίηση. Τα τεστ
+   μένουν πράσινα και δεν αλλάζουν.
+
+### Πότε ισχύει η υποχρέωση
+
+Σε κάθε αλλαγή με συμπεριφορά: μια νέα διαδρομή κώδικα, μια συνθήκη, ένας
+υπολογισμός, μια επικύρωση, μια αντιστοίχιση. Οι διορθώσεις σφαλμάτων
+είναι η αυστηρότερη περίπτωση: μια διόρθωση χωρίς ένα τεστ που πρώτα
+απέτυχε δεν είναι αποδεδειγμένη διόρθωση. Το τεστ αναπαραγωγής γράφεται
+πριν από τη διόρθωση και μένει μετά στο αποθετήριο ως προστασία από
+επανεμφάνιση.
+
+Δεν ισχύει για απλές μετονομασίες, για μηχανικά refactorings που
+καλύπτονται ήδη από υπάρχοντα τεστ (η απόδειξη είναι ότι η σουίτα μένει
+πράσινη), για μορφοποίηση, για διαμόρφωση χωρίς λογική ή για
+τεκμηρίωση.
+
+### Ένας πραγματικός κύκλος από αυτό το αποθετήριο
+
+Το παράδειγμα είναι το βοηθητικό εργαλείο εκδόσεων `scripts/bump_roadmap_header.py` <!-- doc-ref-exempt: retired 2026-12-15, kept as a worked TDD example -->
+με τη σουίτα του `backend/tests/test_bump_roadmap_header.py`. Επιλέχθηκε <!-- doc-ref-exempt: retired 2026-12-15, kept as a worked TDD example -->
+επειδή η κόκκινη κατάστασή του είναι σαφής και δεν χρειάζεται γνώση του
+τομέα: το module υπό δοκιμή δεν υπήρχε ακόμη, και η καθοριστική
+περίπτωση σφάλματος είναι ένα αρχείο που λείπει.
+
+Το εργαλείο και η σουίτα του αφαιρέθηκαν στις 2026-12-15, όταν το
+`STATUS.md` έγινε το ένα σημείο για την κατάσταση του έργου και οι
+χρονολογημένες κεφαλίδες του roadmap έφυγαν. Ο κύκλος παρακάτω μένει
+όπως ήταν: δείχνει τα βήματα, που δεν εξαρτώνται από το αν το εργαλείο
+υπάρχει ακόμη.
+
+**Τι έπρεπε να φτιαχτεί**, σε δύο προτάσεις: τα `docs/ROADMAP.md` και
+`docs/backlog.md` ξεκινούν με μια χρονολογημένη καταχώριση "Current
+state" σε πρόζα, που είχε μείνει παλιά για πέντε εκδόσεις στη σειρά. Το
+εργαλείο βάζει μπροστά την κυκλοφορημένη έκδοση ως νέα καταχώριση (με
+περίληψη από τις σημειώσεις έκδοσης), μεταφέρει την προηγούμενη
+καταχώριση στην αλυσίδα των παλαιότερων και πρέπει να αρνείται ηχηρά όταν
+λείπει το αρχείο σημειώσεων έκδοσης ή η άγκυρα της κεφαλίδας.
+
+**Πρώτα το τεστ.** Το fixture χτίζει την πραγματική μορφή του αποθετηρίου
+στο `tmp_path` (ένα `backend/pyproject.toml` με την κανονική έκδοση, τα
+δύο αρχεία με τις κεφαλίδες, ένα αρχείο σημειώσεων έκδοσης), και τα τεστ
+οδηγούν το σημείο εισόδου CLI, όχι εσωτερικές συναρτήσεις:
+
+```python
+@pytest.fixture()
+def fake_repo(tmp_path: Path) -> Path:
+    """Build a minimal repo layout the script operates on."""
+    (tmp_path / "backend").mkdir()
+    (tmp_path / "backend" / "pyproject.toml").write_text(
+        '[tool.poetry]\nname = "adaptive_learner"\nversion = "2.7.0"\n',
+        encoding="utf-8",
+    )
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    (docs / "ROADMAP.md").write_text(ROADMAP_TEMPLATE, encoding="utf-8")
+    (docs / "backlog.md").write_text(BACKLOG_TEMPLATE, encoding="utf-8")
+    releases = tmp_path / "changelog" / "releases"
+    releases.mkdir(parents=True)
+    (releases / "v2.7.0.md").write_text(CHANGELOG_BODY, encoding="utf-8")
+    return tmp_path
+
+
+def test_bump_prepends_current_state_and_demotes_prior_when_stale(
+    fake_repo: Path,
+) -> None:
+    exit_code = bump_roadmap_header.main(["--repo-root", str(fake_repo), "--date", "2026-07-30"])
+    assert exit_code == 0
+
+    roadmap = (fake_repo / "docs" / "ROADMAP.md").read_text(encoding="utf-8")
+    assert roadmap.count("Current state:") == 1
+    assert "Current state: **v2.7.0 (released 2026-07-30 - " in roadmap
+    assert (
+        "see changelog/releases/v2.7.0.md).** Recent prior: **v2.6.1 (released 2026-07-24"
+        in roadmap
+    )
+    assert "Recent prior: **v2.6.0" in roadmap
+```
+
+Η περίπτωση σφάλματος για την οποία υπάρχει το εργαλείο: το αρχείο
+σημειώσεων έκδοσης λείπει, οπότε η εκτέλεση πρέπει να αποτύχει αντί να
+γράψει μια μισή αλήθεια στις κεφαλίδες.
+
+```python
+def test_bump_fails_when_changelog_missing(fake_repo: Path) -> None:
+    (fake_repo / "changelog" / "releases" / "v2.7.0.md").unlink()
+    exit_code = bump_roadmap_header.main(["--repo-root", str(fake_repo), "--date", "2026-07-30"])
+    assert exit_code == 1
+```
+
+Το αρχείο έχει συνολικά έξι τεστ· τα άλλα τέσσερα καλύπτουν την
+επαναληψιμότητα στην κανονική έκδοση, μια άγκυρα κεφαλίδας που λείπει,
+την εξαγωγή της αρχικής περίληψης και το `--dry-run` που δεν γράφει
+τίποτα. Για την πλήρη εικόνα διάβασε το ίδιο το αρχείο.
+
+**Η κόκκινη εκτέλεση.** Πριν υπάρξει έστω και μία γραμμή υλοποίησης:
+
+```text
+$ poetry run pytest tests/test_bump_roadmap_header.py -q
+ERROR tests/test_bump_roadmap_header.py - FileNotFoundError: [Errno 2] No suc...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.09s
+```
+
+(Η κομμένη γραμμή είναι η ίδια η έξοδος `-q` του pytest, χωρίς
+επεξεργασία.)
+
+**Γιατί αυτό είναι το πιο σημαντικό βήμα.** Ένα τεστ που δεν ήταν ποτέ
+κόκκινο δεν αποδεικνύει τίποτα για αυτό που ελέγχει. Μπορεί να είναι
+πράσινο επειδή κάνει τη λάθος ερώτηση, επειδή δεν φτάνει ποτέ στον κώδικα
+ή επειδή το fixture του δεν περιέχει τίποτα. Αυτό το αποθετήριο έχει
+πληρώσει αυτό το μάθημα πάνω από μία φορά:
+
+- Πέντε συνεχόμενες «διορθωμένες» εκδόσεις του backup (#49, #57, #64, #115,
+  #117) κυκλοφόρησαν η καθεμία με unit tests που περνούσαν, και
+  καμία δεν έδωσε έναν λειτουργικό κύκλο εξαγωγής/εισαγωγής στην
+  πραγματική εφαρμογή. Πράσινα και λάθος: τα τεστ έκαναν μια ερώτηση που
+  τα πραγματικά δεδομένα δεν έκαναν ποτέ. Αυτή η ιστορία είναι ο λόγος
+  που υπάρχει η χειροκίνητη πύλη πλήρους κύκλου του backup
+  (BACKUP-AKZEPTANZTEST στο `.claude/rules/quality-checks.md`).
+- Το μαντείο διαθεσιμότητας περιεχομένου (#1816 / #1818) ήταν πράσινο με
+  χειροποίητα fixtures `{source, id}` που κωδικοποιούσαν την υπόθεση του
+  ίδιου του συγγραφέα για το τι επιστρέφει το `listSets`. Απέναντι στην
+  πραγματική μορφή `ContentSetEntry` η υπόθεση ήταν λάθος στη λειτουργία
+  API· module και τεστ ήταν μαζί πράσινα και λάθος. Αυτή είναι η πιο
+  συνηθισμένη παγίδα: να φτιάχνεις το fixture ώστε να ταιριάζει στο τεστ,
+  αντί να αντιγράφεις την πραγματική μορφή των δεδομένων στο fixture.
+
+Μια σημείωση για την ποιότητα ενός κόκκινου: το σφάλμα collection παραπάνω
+είναι αποδεκτό μόνο επειδή το module υπό δοκιμή δεν υπήρχε καθόλου. Για
+ένα ολοκαίνουργιο αρχείο, το «δεν γίνεται import» είναι ο αναμενόμενος
+λόγος. Από τη στιγμή που υπάρχει το module, κάθε τεστ πρέπει να
+αποτυγχάνει για τον δικό του λόγο: το τεστ με το changelog που λείπει
+γίνεται κόκκινο μέσω του `exit_code == 1`, όχι μέσω ενός σφάλματος import.
+Ένα τεστ που είναι κόκκινο εξαιτίας ενός τυπογραφικού λάθους σε import
+δεν έχει αποδείξει τίποτα.
+
+**Ο κώδικας που το κάνει πράσινο**, στην πρώτη του έκδοση. Ο πυρήνας είναι
+μια αντικατάσταση με άγκυρα και ένας έλεγχος στο σημείο εισόδου που
+αποτυγχάνει ηχηρά:
+
+```python
+ROADMAP_ANCHOR = re.compile(r"Current state: \*\*v(\d+\.\d+\.\d+) \(released ")
+
+
+def bump_roadmap(text: str, version: str, date: str, summary: str) -> str | None:
+    """Prepend the new Current-state entry; None when already current."""
+    match = ROADMAP_ANCHOR.search(text)
+    if match is None:
+        raise ValueError("ROADMAP.md: 'Current state: **vX.Y.Z (released' anchor not found")
+    if match.group(1) == version:
+        return None
+    new_entry = (
+        f"Current state: **v{version} (released {date} - {summary} "
+        f"see changelog/releases/v{version}.md).** "
+        f"Recent prior: **v{match.group(1)} (released "
+    )
+    return text.replace(match.group(0), new_entry, 1)
+```
+
+```python
+    changelog_path = repo_root / "changelog" / "releases" / f"v{version}.md"
+    if not changelog_path.exists():
+        print(f"ERROR: {changelog_path} not found - draft the release notes first")
+        return 1
+```
+
+**Η πράσινη εκτέλεση:**
+
+```text
+$ poetry run pytest tests/test_bump_roadmap_header.py -q
+......                                                                   [100%]
+6 passed in 0.16s
+```
+
+**Η τακτοποίηση μετά.** Σε αυτόν τον κύκλο ήταν καθαρά μηχανική: το
+`ruff format` αναμορφοποίησε το νέο αρχείο τεστ πριν από το commit
+("1 file reformatted"), χωρίς αλλαγή λογικής, και η σουίτα έμεινε
+πράσινη. Όταν χρειάζεται πραγματικό refactoring (ονόματα, εξαγωγή,
+αφαίρεση επαναλήψεων), ισχύει η ίδια συμφωνία: τα τεστ δεν αλλάζουν και
+είναι πράσινα πριν και μετά.
+
+### Εκτέλεση του κύκλου σε αυτό το έργο
+
+```bash
+cd backend && poetry run pytest tests/test_<yourfile>.py -q   # ο γρήγορος βρόχος
+make test                                                     # η πλήρης πύλη πριν από το commit
+```
+
+Το αντίστοιχο του γρήγορου βρόχου στο frontend είναι
+`cd frontend && bunx vitest run src/path/to/file.test.tsx`. Τα
+pre-commit hooks δεν τρέχουν τεστ, οπότε τρέξε εσύ το `make test`: πρέπει
+να είναι πράσινο μετά από κάθε αλλαγή.
+
 ## Backend pytest
 
 ```bash
@@ -41,7 +253,7 @@ cd backend && poetry run pytest --pdb
 Κάθε plugin έχει τον δικό του κατάλογο `tests/`:
 
 ```bash
-make test-plugins              # όλα τα 7
+make test-plugins              # κάθε plugin
 make test-plugin-session       # μόνο ένα
 cd plugins/adaptive-learner-plugin-session && poetry run pytest
 ```
@@ -58,9 +270,17 @@ cd frontend && bunx vitest         # watch mode
 cd frontend && bunx vitest run src/storage/  # ένας κατάλογος
 ```
 
+Τρέξε το Vitest από το `frontend/` (η διαμόρφωσή του βρίσκεται στο
+`frontend/vite.config.ts`) ή μέσω `make test-frontend`. Από τη ρίζα του
+αποθετηρίου η διαμόρφωση δεν βρίσκεται, χρησιμοποιείται το περιβάλλον
+`node` και τα τεστ που αγγίζουν το DOM αποτυγχάνουν με
+`ReferenceError: document is not defined`.
+
 Τα τεστ βρίσκονται δίπλα στον πηγαίο κώδικα: `Component.test.tsx`
 δίπλα στο `Component.tsx`. Το happy-dom είναι το περιβάλλον·
-React 19 + RTL.
+React 19 + RTL. Ο έλεγχος ισοτιμίας i18n (11 γλώσσες), ο έλεγχος
+ισοτιμίας των tokens θεμάτων και ο έλεγχος «κανένα καρφωτό χρώμα» των
+design tokens τρέχουν ως τεστ Vitest μέσα στην ίδια σουίτα.
 
 ## Πρότυπα mock
 
@@ -125,6 +345,21 @@ cd e2e && npx playwright test smoke/mobile-viewports.spec.ts
 διαδρομή `make test`· ξεκινούν δικούς τους servers σε δικές
 τους θύρες και δεν χρειάζονται τρέχουσα εφαρμογή. Ένα τρέχον
 `make dev` μένει ανέγγιχτο.
+
+Εκτός από το `e2e/smoke/`, το δέντρο `e2e/` έχει τρεις ακόμη οικογένειες
+specs:
+
+- `e2e/dexie/` - η πύλη έκδοσης της λειτουργίας Dexie. Χτίζει το
+  frontend με `VITE_STORAGE_MODE=dexie` (η μορφή του GitHub Pages, χωρίς
+  backend) και περνά από κάθε route που φτάνει η πλοήγηση· κάθε toast
+  σφάλματος ή κατάρρευση σελίδας την κάνει να αποτύχει, όπως και
+  περισσότερα παραλειφθέντα τεστ από όσα επιτρέπει το
+  `e2e/.runtime-skip-budget.json` για τη σουίτα (ένα spec που δεν φτάνει
+  στην επιφάνειά του παραλείπεται κατά την εκτέλεση). Τρέξε την με
+  `make test-dexie-smoke`.
+- `e2e/visual/` - specs οπτικής παλινδρόμησης με baselines.
+- `e2e/manual-automation/` - αυτοματοποίηση του χειροκίνητου πλάνου
+  δοκιμών με Playwright.
 
 ## Κάλυψη
 
@@ -294,3 +529,10 @@ PR (πρέπει να περάσουν για να γίνει merge), ενώ ο�
 επαληθεύει ότι τα version pins είναι συγχρονισμένα σε όλα τα αρχεία
 που φέρουν έκδοση (χωρίς απόκλιση), ότι τα lockfiles των plugins
 ταιριάζουν και ότι τα αναγεννώμενα artifacts είναι ενημερωμένα.
+
+## Χειροκίνητο πλάνο δοκιμών
+
+Ό,τι δεν καλύπτει η αυτοματοποίηση (διάταξη, αναγνωσιμότητα, χειρισμός
+αφής, αντίθεση θεμάτων) ελέγχεται με μια χειροκίνητη λίστα πριν από κάθε
+μεγαλύτερη έκδοση:
+[MANUAL-TESTPLAN.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/reference/MANUAL-TESTPLAN.md).

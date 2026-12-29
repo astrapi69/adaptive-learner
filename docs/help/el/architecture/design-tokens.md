@@ -58,10 +58,12 @@
 
 ## Επιβολή
 
-Τρεις guards εκτελούνται στο `make test`
-(`no-hardcoded-colors.test.ts`): χρωματικές τιμές σε `.tsx` (μέσω μιας
-μόνο συρρικνούμενης allowlist), χρωματικές τιμές σε μη-theme CSS και
-Tailwind-Utilities με σταθερή παλέτα (πρέπει να είναι μηδέν). Επιπλέον
+Τέσσερις guards εκτελούνται στο `make test`
+(`no-hardcoded-colors.test.ts`, `legacy-alias-ratchet.test.ts`):
+χρωματικές τιμές σε `.tsx` (μέσω μιας μόνο συρρικνούμενης allowlist),
+χρωματικές τιμές σε μη-theme CSS, Tailwind-Utilities με σταθερή παλέτα
+(πρέπει να είναι μηδέν) και ο αριθμός αναφορών σε παλιά aliases
+(επιτρέπεται μόνο να μειώνεται). Επιπλέον
 το `themes.test.ts` (ισοτιμία token) και το `contrast.test.ts` (AA σε
 όλα τα themes).
 
