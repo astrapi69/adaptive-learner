@@ -56,7 +56,7 @@ Ein gepushter Tag wird nie gelöscht oder verschoben. Ein falsches Release korri
 ## Diskrete Pre-Release-Dep-Sweep-Commits
 
 Wenn der Release-Zyklus Dependencies hochzieht (Vite, React,
-manuscripta etc.), jeden Bump als eigenen Commit halten.
+etc.), jeden Bump als eigenen Commit halten.
 Gründe:
 
 - **Bisect-Granularität** - eine Regression isoliert auf

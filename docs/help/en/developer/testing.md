@@ -147,8 +147,8 @@ the wrong question, because it never reaches the code, or because its
 fixture contains nothing. This repository has paid for that lesson
 more than once:
 
-- Five consecutive "fixed" backup releases (#49, #57, #64, #115,
-  #117) each shipped with passing unit tests, and none of them
+- Five consecutive "fixed" backup releases (#49, #57, #64, #115, #117)
+  each shipped with passing unit tests, and none of them
   produced a working export/import round-trip in the real app.
   Green, and wrong: the tests asked a question the real data never
   asked. That history is why the manual backup round-trip gate

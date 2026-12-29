@@ -37,8 +37,7 @@ Every session that ends with a rating produces one
 | project_id | Which learning project |
 | session_id | Which session |
 
-That's it. Seven fields, no NULLs (rating values are
-required to end with). A handful of bytes per session.
+That's it. A handful of bytes per session.
 
 ## What you can do with this
 
@@ -67,8 +66,7 @@ a competition.
 ### Streak
 
 Consecutive calendar days with at least one session. Resets
-the moment a day passes with no session. This is the only
-"gamification" metric in AdaptiveLearner and it's deliberately
+the moment a day passes with no session. It is deliberately
 low-key. The other side of the chart is more important.
 
 ### Step-evaluation aggregates

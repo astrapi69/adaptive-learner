@@ -273,7 +273,7 @@ hiding.
 
 - ``compute_stars(correct, total)`` - 0-3 from a score, with
   bands at 50 % / 75 % / 90 %. Mirrors the frontend's
-  ``computeStars`` in ``lib/lesson-summary.ts`` so both
+  ``computeStars`` in ``lib/lesson/lesson-summary.ts`` so both
   sides project the same star rating.
 - ``calculate_lesson_session_xp(*, stars, first_attempt,
   streak_days)`` - pure calculator. 30 base + 10/star +

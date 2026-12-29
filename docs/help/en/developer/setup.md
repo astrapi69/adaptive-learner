@@ -107,12 +107,11 @@ cd frontend && bun run lint                 # ESLint
 cd frontend && bun run format               # Prettier
 ```
 
-Until the one-time reformat of #3270, `bun run format`
-rewrites nearly the whole `src/` tree; do not run it as a
-routine step.
+Run `bun run format` before pushing: CI blocks on Prettier drift,
+and no pre-commit hook runs Prettier.
 
-Pre-commit hooks enforce ruff + formatter checks on every
-commit:
+The pre-commit hooks run ruff (lint and format) and ESLint on
+every commit:
 
 ```bash
 cd backend && poetry run pre-commit install

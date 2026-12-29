@@ -112,12 +112,11 @@ cd frontend && bun run lint                 # ESLint
 cd frontend && bun run format               # Prettier
 ```
 
-Bis zur einmaligen Neuformatierung aus #3270 schreibt
-`bun run format` fast den ganzen `src/`-Baum um; nicht als
-Routineschritt ausführen.
+Rufe `bun run format` vor dem Pushen auf: Die CI blockiert bei
+Prettier-Abweichungen, und kein Pre-Commit-Hook ruft Prettier auf.
 
-Pre-Commit-Hooks erzwingen ruff + Formatter-Checks bei jedem
-Commit:
+Die Pre-Commit-Hooks führen bei jedem Commit ruff (Lint und Format)
+und ESLint aus:
 
 ```bash
 cd backend && poetry run pre-commit install

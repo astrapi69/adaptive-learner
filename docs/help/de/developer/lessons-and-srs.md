@@ -279,7 +279,7 @@ UI-Policy-Entscheidung, kein Daten-Verstecken.
 
 - ``compute_stars(correct, total)`` - 0-3 aus einem Ergebnis,
   mit Banden bei 50 % / 75 % / 90 %. Spiegelt das
-  ``computeStars`` des Frontends in ``lib/lesson-summary.ts``,
+  ``computeStars`` des Frontends in ``lib/lesson/lesson-summary.ts``,
   sodass beide Seiten dieselbe Sterne-Bewertung projizieren.
 - ``calculate_lesson_session_xp(*, stars, first_attempt,
   streak_days)`` - reiner Rechner. 30 Basis + 10/Stern +

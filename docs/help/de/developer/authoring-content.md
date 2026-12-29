@@ -551,8 +551,8 @@ auf die drei audio-basierten Typen (`ext:al-speak-and-record`,
 `ext:al-audio-choice`, `ext:al-audio-tiles`), die (Stand heute) NUR als
 Content-Repo-JSON anlegbar sind.
 
-**Listen-First ist ein Modus, kein Typ.** Seit #1687 (Entscheidung
-#1600, Option A) können `free_text`- und `matching`-Aufgaben ein
+**Listen-First ist ein Modus, kein Typ.** Seit #1687 (Entscheidung #1600,
+Option A) können `free_text`- und `matching`-Aufgaben ein
 Audio-Vorschalt-Element erhalten (erst hören, dann antworten). Der
 Aufgabentyp der Übung ändert sich dabei nicht. Option B derselben
 Entscheidung, ein Diktattyp, ist als Extension `ext:al-dictation`

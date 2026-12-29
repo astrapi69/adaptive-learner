@@ -320,8 +320,8 @@ strategy:
   fresh shuffle - no pure muscle memory).
 - If you missed something in **free text** or **word tiles**, the
   review tries to generate a **cloze** exercise that targets
-  exactly the missed word. The same knowledge in a different form
-  - flexibility is trained, not just repeating a specific exercise
+  exactly the missed word. The same knowledge in a different form:
+  flexibility is trained, not just repeating a specific exercise
   format.
 - If no clean cloze can be built for an element (e.g. when the
   original prompt did not contain the answer in the sentence), the

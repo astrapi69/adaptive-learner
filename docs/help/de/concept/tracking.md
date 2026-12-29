@@ -38,8 +38,7 @@ Jede Sitzung, die mit einer Bewertung endet, erzeugt eine
 | project_id | Welches Lernprojekt |
 | session_id | Welche Sitzung |
 
-Das war's. Sieben Felder, keine NULLs (Rating-Werte sind
-Pflicht zum Beenden). Eine Handvoll Bytes pro Sitzung.
+Das war's. Eine Handvoll Bytes pro Sitzung.
 
 ## Was du damit machen kannst
 
@@ -70,8 +69,7 @@ im Dashboard ist ein Spiegel - kein Wettbewerb.
 
 Aufeinanderfolgende Kalendertage mit mindestens einer
 Sitzung. Setzt zurück, sobald ein Tag ohne Sitzung
-vergeht. Das ist die einzige "Gamification"-Kennzahl in
-AdaptiveLearner und sie ist bewusst zurückhaltend. Die
+vergeht. Sie ist bewusst zurückhaltend. Die
 andere Seite des Charts ist wichtiger.
 
 ### Schritt-Bewertungs-Aggregate

@@ -360,8 +360,8 @@ GET    /api/plugins/notebooklm/questions/{user_id}
 POST   /api/plugins/notebooklm/questions
 PATCH  /api/plugins/notebooklm/questions/{id}
 DELETE /api/plugins/notebooklm/questions/{id}
-POST   /api/plugins/notebooklm/generate-from-session/{id}
-POST   /api/plugins/notebooklm/generate-from-project/{id}
+POST   /api/plugins/notebooklm/questions/generate/session/{session_id}
+POST   /api/plugins/notebooklm/questions/generate/project/{project_id}
 POST   /api/plugins/notebooklm/study-guide/{project_id}
 ```
 
