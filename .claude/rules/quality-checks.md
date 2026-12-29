@@ -484,7 +484,8 @@ testmon knows imports, not files a test reads (#4291). So
 `scripts/select_impacted_tests.py` names, on every PR, the backend tests that
 spell a changed path, directly or through a script they run. A new test that
 builds such a path in a way the selector does not see gets its row in
-`backend/tests/external_reads.json`.
+`backend/tests/external_reads.json`; `unknown-reads.yml` files the ones it
+finds at night (#4294).
 
 Plugin tests stay full (too cheap to optimise). Fallback to the full suite is
 automatic (unresolvable base ref, or a testmon cache miss) - never a silent

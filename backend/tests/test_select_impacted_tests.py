@@ -80,9 +80,7 @@ def selected(index: PathIndex) -> Callable[[str], set[str]]:
     def tests(path: str) -> set[str]:
         if not path.startswith("scripts/"):
             return index.tests_for([path])
-        with pytest.MonkeyPatch.context() as patch:
-            patch.setattr(PathIndex, "build", lambda *_: index)
-            return set(select_for_pull_request(TESTS_DIR, REPO_ROOT / "scripts", [path]))
+        return set(select_for_pull_request(TESTS_DIR, REPO_ROOT / "scripts", [path], index))
 
     return tests
 

@@ -503,6 +503,9 @@ More PR gates live in their own workflows:
   a consumer that are older than the pre-staging window (`AGE_DAYS` in
   `frontend/src/i18n/unused-catalog-keys.ts`), in one tracking issue;
   every key in it is a candidate, checked one by one before removal
+- `unknown-reads.yml` - nightly report of repository files a backend
+  test opens although a pull request that changes them would not run
+  that test (`scripts/report_unknown_reads.py`), in one tracking issue
 
 `.github/workflows/release-gate.yml` runs on tag pushes:
 verifies version pins are synced across all version-bearing

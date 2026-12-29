@@ -325,6 +325,13 @@ checks:
     wired_in: scripts/select_impacted_tests.py; scripts/impacted_test_paths.py; .github/workflows/ci.yml; backend/tests/test_select_impacted_tests.py; backend/tests/external_reads.json
     probe: script_exists=backend/tests/test_select_impacted_tests.py | ci_step=.github/workflows/ci.yml::changes::Select the backend tests that read the changed files (#4291)::select_impacted_tests.py | ci_step=.github/workflows/ci.yml::backend-tests::Backend tests that read the changed files (#3250, #4291)::pytest
 
+  - id: unknown-reads
+    verifies: every tracked file outside backend/ and plugins/ that a backend test opens is one the #4291 selection knows - recorded nightly by an audit hook in the pytest process and its Python child processes, filed in one issue; fails closed on a red suite, a test file missing from the recording or a recording without such a read; reads by git, make, bash or node are not seen (#4294)
+    rule: none (night-shift report, not a merge gate)
+    status: active
+    wired_in: .github/workflows/unknown-reads.yml; scripts/read_recorder/; scripts/report_unknown_reads.py; backend/tests/test_report_unknown_reads.py
+    probe: script_exists=scripts/report_unknown_reads.py | ci_step=.github/workflows/unknown-reads.yml::report::Compare the recording with the selection::report_unknown_reads.py
+
   - id: docker-context
     verifies: no node_modules survives the .dockerignore rules (absolute symlinks dangle in the container) - probed with synthesized paths under every COPY root of backend/Dockerfile, so a checkout without node_modules cannot pass it blind (#3253), and on every PR
     rule: "-"
