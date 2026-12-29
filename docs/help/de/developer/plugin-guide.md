@@ -138,7 +138,7 @@ Alle Hookspecs leben in `backend/app/hookspecs.py`:
 
 1. `get_assessment_questions(lang: str)` - Fragepack zurückgeben.
 2. `calculate_profile(answers: list)` - Methodengewichte
-   berechnen (firstresult).
+   berechnen.
 3. `create_session_prompt(...)` - System-Prompt
    zusammensetzen (firstresult).
 4. `ai_complete(messages, model, api_key, max_tokens)` - KI

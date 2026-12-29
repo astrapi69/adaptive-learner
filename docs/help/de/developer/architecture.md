@@ -110,13 +110,13 @@ plugins/adaptive-learner-plugin-<name>/
 
 | Hook | Wann | First-result? |
 |---|---|---|
-| `get_assessment_questions(lang)` | Laden der Assessment-Seite | ja |
-| `calculate_profile(answers)` | Assessment absenden | ja |
+| `get_assessment_questions(lang)` | Laden der Assessment-Seite | Liste |
+| `calculate_profile(answers)` | Assessment absenden | Liste |
 | `create_session_prompt(...)` | Jeder Chat-Turn | ja |
 | `ai_complete(messages, model, api_key, max_tokens)` | Standard-KI-Aufruf | ja (Provider routet per Modell-Präfix) |
 | `ai_complete_async(...)` | Parallele Auswertung an der Cycle-Grenze (v1.5.0) | ja |
 | `ai_complete_stream(...)` | Streaming-Session-Antwort (v1.6.0) | ja |
-| `recommend_method_switch(...)` | Dashboard + Session | ja |
+| `recommend_method_switch(...)` | Dashboard + Session | Liste |
 | `on_session_complete(session, rating)` | Session-Ende | broadcast |
 | `get_progress_summary(project_id)` | Dashboard-Widgets | broadcast |
 | `get_tool_recommendations(profile, lang)` | Dashboard-Tools | broadcast |

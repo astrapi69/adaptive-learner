@@ -137,7 +137,7 @@ als externe Empfehlung:
   funktioniert direkt in Anki-Desktop. Kein manueller
   Übergang.
 - **NotebookLM-ZIP-Paket** - auf der
-  Fortschritts-Seite das Studien-Paket herunterladen. Das
+  Fortschritts-Seite **NotebookLM-Paket herunterladen**. Das
   ZIP enthält `summary.md`, `vocabulary.md`, `rules.md`,
   `errors.md`, `flashcards.md` und `sessions/*.md`,
   formatiert für den NotebookLM-Source-Upload. NotebookLM

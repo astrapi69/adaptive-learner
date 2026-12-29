@@ -129,7 +129,7 @@ recommendations:
   client-side via sql.js + JSZip and works directly in
   Anki desktop. No manual handoff.
 - **NotebookLM ZIP package** -
-  Progress page → Download study package. The ZIP contains
+  Progress page → **Download NotebookLM package**. The ZIP contains
   `summary.md`, `vocabulary.md`, `rules.md`, `errors.md`,
   `flashcards.md`, and `sessions/*.md` formatted for
   NotebookLM's source upload. NotebookLM has no public API,

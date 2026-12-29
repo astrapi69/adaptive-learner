@@ -322,7 +322,7 @@ schema: a lesson using them declares them in `requires_extensions`, and
 the payload is validated by the registered extension, never by the core
 schema. The mechanism is described in the engine reference
 [learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md). <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
-The app has adopted nine extension types (`SUPPORTED_EXT_EXERCISE_TYPES` in
+The app has adopted twelve extension types (`SUPPORTED_EXT_EXERCISE_TYPES` in
 the `ExerciseDispatcher`; a parity gate keeps dispatcher and load guard in
 sync, so everything loadable is renderable):
 
@@ -337,20 +337,20 @@ sync, so everything loadable is renderable):
 | `ext:al-speak-and-record` | Speak and record (listen/reveal a sentence, record yourself) | `sentence` + optional `audio` (reference clip; falls back to speech synthesis without one) | engine#68 idea 3 (seventh adoption; deliberately UNGRADED - no correct/incorrect, no SRS row) |
 | `ext:al-audio-choice` | Gapped sentence with audio options (listen, pick the word that fits) | `sentence` (with a `___` gap) + `options[]` (each `audio` + optional `is_correct: "true"`, exactly one correct) | engine#68 idea 1 (eighth adoption; no `label` on an option by design - a visible word would spoil the listening exercise) |
 | `ext:al-audio-tiles` | Build a translation from word tiles, by ear | `audio` (source language) + `tiles[]` (target language) + optional `accept_orderings[][]` | engine#68 idea 2 (ninth adoption; reuses the same tile mechanic as `word_tiles`, just with audio instead of a visible source sentence) |
+| `ext:al-ordering` | Put steps into the right order | `items[]` in the correct order (at least 2, no duplicates) | #3110 |
+| `ext:al-parsons` | Put code lines into the right order and indentation | `lines[]` (each `code` + `indent`, 0-based) in the correct order + optional `language` for highlighting | #3110; repeated lines are allowed |
+| `ext:al-hotspot` | Tap the right spot in an image | `src` (an `assets/` path) + `zones[]` (`rect` or `circle`, coordinates in percent of the image; at least 2, exactly one with `is_correct: "true"`) | #3110 |
 
 **Two authoring paths.** Extension exercises can be authored (a) directly as
 content-repo JSON (the canonical path, described in the engine reference), or
 (b) in the app. The Lesson Creator gained an **extension-authoring wizard**
 (#1852), reached from the *Advanced exercise types* template on step 1, that
-covers six of the nine types (#1859 categorization + error-correction, #1865
+covers ten of the twelve types (#1859 categorization + error-correction, #1865
 reading-comprehension + graded-quiz, #1887 dictation, #2095 image
-description). Dictation is also reachable from the core exercise-type picker
+description, #2817 speak-and-record, #3110 ordering, parsons and hotspot). Dictation is also reachable from the core exercise-type picker
 on step 3, behind a generalized `requires_extensions` gate (#1895).
-**`ext:al-speak-and-record`, `ext:al-audio-choice` and `ext:al-audio-tiles`
-are NOT yet in the wizard** - only content-repo JSON (path a) can author them
-today; the wizard integration is its own named follow-up
-(adaptive-learner#2817 - now all three audio-based types, not just speak-and-
-record), not a silent gap. Either path emits the same lesson JSON and sets
+**`ext:al-audio-choice` and `ext:al-audio-tiles` are not in the wizard**: only
+content-repo JSON (path a) can author them. Either path emits the same lesson JSON and sets
 `requires_extensions` (versioned, e.g. `ext:al-dictation@1`).
 
 #### Example per extension type
@@ -491,6 +491,44 @@ the recording against.
 }
 ```
 
+```json
+{
+  "type": "ext:al-ordering",
+  "prompt": "Put the steps of making tea into the right order.",
+  "ext_payload": {
+    "items": ["Boil the water", "Pour it over the tea", "Let it steep", "Take the tea out"]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-parsons",
+  "prompt": "Arrange the code so that it prints 0, 1 and 2.",
+  "ext_payload": {
+    "language": "python",
+    "lines": [
+      {"code": "for n in range(3):", "indent": 0},
+      {"code": "print(n)", "indent": 1}
+    ]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-hotspot",
+  "prompt": "Tap Paris.",
+  "ext_payload": {
+    "src": "assets/images/europe.png",
+    "zones": [
+      {"shape": "circle", "coords": {"cx": 40, "cy": 55, "radius": 5}, "is_correct": "true"},
+      {"shape": "rect", "coords": {"x": 60, "y": 20, "width": 15, "height": 10}}
+    ]
+  }
+}
+```
+
 Neither type carries a visible word next to the audio by design - on
 `ext:al-audio-choice` a `label` on an option would spoil the exercise the same
 way alt-text would spoil `ext:al-image-description`. Their `assets/` paths
@@ -520,15 +558,16 @@ a manual **+ Add exercise** button (#1849, #1853).
 | `ext:al-reading-comprehension` | yes | no | via the extension wizard (#1865) |
 | `ext:al-graded-quiz` | yes | no | via the extension wizard (#1865) |
 | `ext:al-image-description` | yes | no | via the extension wizard (#2095) |
-| `ext:al-speak-and-record` | yes | no | no - not yet in the wizard (adaptive-learner#2817); content-repo JSON only |
+| `ext:al-speak-and-record` | yes | no | via the extension wizard (#2817) |
 | `ext:al-audio-choice` | yes | no | no - not yet in the wizard (adaptive-learner#2817); content-repo JSON only |
 | `ext:al-audio-tiles` | yes | no | no - not yet in the wizard (adaptive-learner#2817); content-repo JSON only |
+| `ext:al-ordering` | yes | no | via the extension wizard (#3110) |
+| `ext:al-parsons` | yes | no | via the extension wizard (#3110) |
+| `ext:al-hotspot` | yes | no | via the extension wizard (#3110) |
 
-The six non-dictation extension types are authored in the extension wizard
-(or as content-repo JSON), never mixed into the core AI generation - except
-the three audio-based types (`ext:al-speak-and-record`, `ext:al-audio-choice`,
-`ext:al-audio-tiles`), which (as of today) can ONLY be authored as
-content-repo JSON.
+Extension types are authored in the extension wizard or as content-repo
+JSON, never mixed into the core AI generation. `ext:al-audio-choice` and
+`ext:al-audio-tiles` can only be authored as content-repo JSON.
 
 **Listen-first is a mode, not a type.** Since #1687 (decision #1600,
 option A) `free_text` and `matching` exercises can carry an audio-first
