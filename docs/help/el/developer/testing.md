@@ -289,6 +289,10 @@ PR (πρέπει να περάσουν για να γίνει merge), ενώ ο�
   `frontend/src/i18n/unused-catalog-keys.ts`), σε ένα συγκεντρωτικό
   issue· κάθε κλειδί εκεί είναι υποψήφιο και ελέγχεται ένα-ένα πριν
   διαγραφεί
+- `unknown-reads.yml` - νυχτερινή αναφορά για αρχεία του αποθετηρίου
+  που ανοίγει ένα backend test, ενώ ένα pull request που τα αλλάζει δεν
+  θα εκτελούσε αυτό το test (`scripts/report_unknown_reads.py`), σε ένα
+  συγκεντρωτικό issue
 
 Το `.github/workflows/release-gate.yml` τρέχει σε tag pushes:
 επαληθεύει ότι τα version pins είναι συγχρονισμένα σε όλα τα αρχεία
