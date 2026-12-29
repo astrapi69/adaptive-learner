@@ -31,6 +31,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -75,6 +76,8 @@ import {
   narrowReplayExercises,
   openFailedExercises,
 } from "../../../lib/lesson/error-replay";
+import { useLessonShortcuts } from "../../../hooks/lesson/interaction/useLessonShortcuts";
+import { useSummaryEnterKey } from "../../../hooks/lesson/interaction/useSummaryEnterKey";
 import { useErrorReplayScope } from "../../../hooks/lesson/interaction/useErrorReplayScope";
 import { useLessonSessionErrors } from "../../../hooks/learning/useLessonSessionErrors";
 import { buildExerciseBreakdown } from "../../../lib/lesson/lesson-summary";
@@ -436,6 +439,23 @@ export default function LessonSummary({
     sessionErrors,
     failedExerciseCount: openFailed.length,
     correctedExerciseCount: failedExercises.length - openFailed.length,
+  });
+
+  // #4360 - without the next-steps card, which binds Enter to its own
+  // primary link, Enter activates the plain "Next lesson" button. Not while
+  // the correction round is open: Enter belongs to its drills then.
+  const shortcutsEnabled = useLessonShortcuts();
+  const nextButtonRef = useRef<HTMLButtonElement>(null);
+  const nextStepsShown = isSectionShown(
+    "next_steps",
+    nextStepsEnabled,
+    detailed,
+    fixOpen,
+  );
+  useSummaryEnterKey({
+    enabled:
+      shortcutsEnabled && !nextStepsShown && (!fixOpen || correctionDone),
+    ctaRef: nextButtonRef,
   });
 
   // #138 — export the result (score + mistakes + weak areas) as
@@ -853,6 +873,7 @@ export default function LessonSummary({
         {(!nextStepsEnabled || !suggestions.nextLesson.available) &&
           nextLessonFilename && (
             <Button
+              ref={nextButtonRef}
               type="button"
               variant="outline"
               size="sm"

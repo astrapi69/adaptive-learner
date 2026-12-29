@@ -71,7 +71,7 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0023 Learning Modes (play each once)
 
-> TC-0140, TC-0142, TC-0144, TC-0154, TC-0156, TC-0157, TC-0159 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0140, TC-0142, TC-0144, TC-0154, TC-0156, TC-0157, TC-0158, TC-0159 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
@@ -88,7 +88,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0152 | Error mode: only error cards (after at least 1 error) | | | |
 | TC-0153 | Reverse: matching columns swapped | | | |
 | TC-0155 | Endless: no session end, statistics keep running | | | |
-| TC-0158 | Lesson summary ("You finished: ..."): with a next lesson available, Enter (without a click) triggers the PRIMARY card "Next Lesson -> Start" - not a secondary card (e.g. "Review"); clicking the buttons still works (#1943) | | | |
 | TC-0963 | Time in the summary (#3747): play a lesson for a few minutes, leave, reopen it, choose "Start over" and finish quickly: the summary shows only the minutes of this run, not the sum of all visits. Statistics still count the whole study time | | | |
 | TC-0160 | Retry errors for matching (#1874): play a matching exercise with a mix of correct/wrong pairs, open "Retry errors" -> only the wrong pairs appear (not all). With a single wrong pair, correct pairs are added as distractors (min. 2 pairs so there is something to match) | | | |
 | TC-0161 | "Retry errors" setting (Settings -> Learning): switch to "Replay the whole set" -> the next "Retry errors" shows ALL pairs; switch back to "Only show errors" (default) -> only the wrong ones again | | | |
