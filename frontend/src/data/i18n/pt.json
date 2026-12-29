@@ -2752,6 +2752,10 @@
       "restart_cancel": "Cancelar",
       "restore_result": "{applied} cartões de revisão revinculados ({skipped} já estavam corretos).",
       "restore_unmapped": "Não foi possível revincular {unmapped} cartões porque a lição mudou novamente; eles ficaram inalterados.",
+      "unmapped_title": "Os cartões de revisão não correspondem mais às lições corrigidas",
+      "unmapped_message": "Corrigimos algumas lições de japonês, coreano e chinês (A1) mais de uma vez. Os cartões de revisão contados abaixo não correspondem mais a nenhum exercício e, por isso, não são agendados. Estude a lição novamente para criar novos cartões ou recomece o conjunto.",
+      "unmapped_cards": "Cartões que não podem mais ser vinculados: {count}",
+      "unmapped_dismiss": "Entendi",
       "restart_result": "Conjunto reiniciado. Você pode começar do início.",
       "working": "Processando…",
       "failed": "Algo deu errado. Nada foi alterado; tente novamente."

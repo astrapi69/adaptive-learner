@@ -2752,6 +2752,10 @@
       "restart_cancel": "Abbrechen",
       "restore_result": "{applied} Wiederholungskarten neu verknüpft ({skipped} waren bereits korrekt).",
       "restore_unmapped": "{unmapped} Karten konnten nicht neu verknüpft werden, weil sich die Lektion erneut geändert hat; sie bleiben unverändert.",
+      "unmapped_title": "Wiederholungskarten passen nicht mehr zu den korrigierten Lektionen",
+      "unmapped_message": "Wir haben einige Lektionen für Japanisch, Koreanisch und Chinesisch (A1) mehrmals korrigiert. Die unten gezählten Wiederholungskarten passen zu keiner Aufgabe mehr und werden nicht mehr eingeplant. Lerne die Lektion noch einmal, dann entstehen neue Karten, oder beginne das Set neu.",
+      "unmapped_cards": "Nicht mehr zuordenbare Karten: {count}",
+      "unmapped_dismiss": "Verstanden",
       "restart_result": "Set zurückgesetzt. Du kannst von vorn beginnen.",
       "working": "Wird ausgeführt…",
       "failed": "Etwas ist schiefgelaufen. Es wurde nichts geändert; bitte versuche es erneut."
