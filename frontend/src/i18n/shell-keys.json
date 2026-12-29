@@ -68,6 +68,8 @@
   "nav.session",
   "nav.settings",
   "nav.tab.content",
+  "nav.theme_to_dark",
+  "nav.theme_to_light",
   "pwa.offline_dismiss",
   "pwa.offline_message",
   "pwa.online_message",

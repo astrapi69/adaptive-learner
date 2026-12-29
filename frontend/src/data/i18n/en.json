@@ -97,7 +97,9 @@
     "mode_badge_ai": "AI+Content",
     "mode_badge_tooltip_content": "No API key configured - using pre-built content only. Add a key in Settings to enable AI features.",
     "mode_badge_tooltip_ai": "AI provider configured - exercises use AI for distractors + hints. Tap to browse content sets.",
-    "mode_badge_action": "browse content"
+    "mode_badge_action": "browse content",
+    "theme_to_light": "Switch to light theme",
+    "theme_to_dark": "Switch to dark theme"
   },
   "import": {
     "title": "Import a conversation",

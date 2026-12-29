@@ -97,7 +97,9 @@
     "mode_badge_ai": "KI+Inhalte",
     "mode_badge_tooltip_content": "Kein API-Schlüssel konfiguriert - nur vorgefertigte Inhalte. Schlüssel in den Einstellungen hinterlegen, um KI-Funktionen zu aktivieren.",
     "mode_badge_tooltip_ai": "KI-Anbieter konfiguriert - Übungen nutzen KI für Distraktoren und Hinweise. Tippen, um Inhalte zu durchstöbern.",
-    "mode_badge_action": "Inhalte durchsuchen"
+    "mode_badge_action": "Inhalte durchsuchen",
+    "theme_to_light": "Zum hellen Farbschema wechseln",
+    "theme_to_dark": "Zum dunklen Farbschema wechseln"
   },
   "import": {
     "title": "Konversation importieren",
