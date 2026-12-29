@@ -330,7 +330,7 @@ opaktır: bunları kullanan bir ders onları `requires_extensions`
 içinde bildirir ve yük, çekirdek şema tarafından değil, kayıtlı uzantı
 tarafından doğrulanır. Mekanizma engine referansında açıklanmıştır
 [learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md). <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
-Uygulama dokuz uzantı türünü benimsemiştir (`ExerciseDispatcher`'daki
+Uygulama on iki uzantı türünü benimsemiştir (`ExerciseDispatcher`'daki
 `SUPPORTED_EXT_EXERCISE_TYPES`; bir parite kapısı dispatcher ve yükleme
 korumasını senkronize tutar, böylece yüklenebilen her şey render
 edilebilir):
@@ -346,21 +346,22 @@ edilebilir):
 | `ext:al-speak-and-record` | Konuş ve kaydet (bir cümleyi dinle/göster, kendini kaydet) | `sentence` + isteğe bağlı `audio` (referans klibi; yoksa konuşma sentezine geri döner) | engine#68 fikir 3 (yedinci benimseme; bilerek PUANSIZ - doğru/yanlış yok, SRS satırı yok) |
 | `ext:al-audio-choice` | Sesli seçenekleri olan boşluklu cümle (dinle, uyan kelimeyi seç) | `sentence` (bir `___` boşluğuyla) + `options[]` (her biri `audio` + isteğe bağlı `is_correct: "true"`, tam olarak biri doğru) | engine#68 fikir 1 (sekizinci benimseme; bir seçenekte bilerek `label` yok - görünen bir kelime dinleme alıştırmasını bozardı) |
 | `ext:al-audio-tiles` | Duyduğundan yola çıkarak kelime karolarıyla çeviri kur | `audio` (kaynak dil) + `tiles[]` (hedef dil) + isteğe bağlı `accept_orderings[][]` | engine#68 fikir 2 (dokuzuncu benimseme; `word_tiles` ile aynı karo mekaniğini kullanır, yalnızca görünen kaynak cümle yerine sesle) |
+| `ext:al-ordering` | Adımları doğru sıraya koy | `items[]` doğru sırada (en az 2, yinelenen yok) | #3110 |
+| `ext:al-parsons` | Kod satırlarını doğru sıraya ve girintiye koy | `lines[]` (her biri `code` + `indent`, 0'dan başlar) doğru sırada + vurgulama için isteğe bağlı `language` | #3110; tekrarlanan satırlara izin verilir |
+| `ext:al-hotspot` | Bir resimde doğru noktaya dokun | `src` (bir `assets/` yolu) + `zones[]` (`rect` ya da `circle`, koordinatlar resmin yüzdesi olarak; en az 2, tam olarak birinde `is_correct: "true"`) | #3110 |
 
 **İki yazım yolu.** Uzantı alıştırmaları (a) doğrudan içerik-repo JSON'ı
 olarak (kanonik yol, engine referansında açıklanmıştır) veya (b)
 uygulamada yazılabilir. Ders Oluşturucu, adım 1'deki *Gelişmiş alıştırma
-türleri* şablonundan erişilen ve dokuz türün altısını kapsayan bir
+türleri* şablonundan erişilen ve on iki türün onunu kapsayan bir
 **uzantı-yazma yardımcısı** (#1852) kazandı (#1859 categorization +
 error-correction, #1865 reading-comprehension + graded-quiz, #1887
-dictation, #2095 image description). Dictation ayrıca, genelleştirilmiş
+dictation, #2095 image description, #2817 speak-and-record, #3110
+ordering, parsons ve hotspot). Dictation ayrıca, genelleştirilmiş
 bir `requires_extensions` kapısının arkasında, adım 3'teki çekirdek
 alıştırma-türü seçicisinden de erişilebilir (#1895).
-**`ext:al-speak-and-record`, `ext:al-audio-choice` ve `ext:al-audio-tiles`
-henüz yardımcıda DEĞİLDİR** - bugün yalnızca içerik-repo JSON'ı (yol a)
-ile yazılabilirler; yardımcıya eklenmeleri kendi adıyla kayıtlı bir devam
-işidir (adaptive-learner#2817 - artık yalnızca speak-and-record değil, üç
-ses tabanlı türün tümü), sessiz bir eksik değildir. Her iki yol da aynı
+**`ext:al-audio-choice` ve `ext:al-audio-tiles` yardımcıda yoktur**:
+yalnızca içerik-repo JSON'ı (yol a) ile yazılabilirler. Her iki yol da aynı
 ders JSON'ını üretir ve `requires_extensions`'ı ayarlar (sürümlenmiş, örn.
 `ext:al-dictation@1`).
 
@@ -502,7 +503,45 @@ kaydın karşılaştırılacağı bir şey yoktur.
 }
 ```
 
-İki tür de sesin yanında bilerek görünür bir kelime taşımaz -
+```json
+{
+  "type": "ext:al-ordering",
+  "prompt": "Çay yapmanın adımlarını doğru sıraya koy.",
+  "ext_payload": {
+    "items": ["Suyu kaynat", "Çayın üzerine dök", "Demlenmeye bırak", "Çayı çıkar"]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-parsons",
+  "prompt": "Kodu 0, 1 ve 2 yazdıracak şekilde düzenle.",
+  "ext_payload": {
+    "language": "python",
+    "lines": [
+      {"code": "for n in range(3):", "indent": 0},
+      {"code": "print(n)", "indent": 1}
+    ]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-hotspot",
+  "prompt": "Paris'e dokun.",
+  "ext_payload": {
+    "src": "assets/images/europe.png",
+    "zones": [
+      {"shape": "circle", "coords": {"cx": 40, "cy": 55, "radius": 5}, "is_correct": "true"},
+      {"shape": "rect", "coords": {"x": 60, "y": 20, "width": 15, "height": 10}}
+    ]
+  }
+}
+```
+
+`ext:al-audio-choice` ve `ext:al-audio-tiles` sesin yanında bilerek görünür bir kelime taşımaz -
 `ext:al-audio-choice` içinde bir seçenekteki `label`, alt metnin
 `ext:al-image-description`'ı bozacağı gibi alıştırmayı bozardı. `assets/`
 yolları diğer her ses klibi gibi aynı `useAsset` zinciriyle çözümlenir;
@@ -533,15 +572,16 @@ sıralanabilir, bir de manuel bir **+ Alıştırma ekle** düğmesiyle
 | `ext:al-reading-comprehension` | evet | hayır | uzantı yardımcısı üzerinden (#1865) |
 | `ext:al-graded-quiz` | evet | hayır | uzantı yardımcısı üzerinden (#1865) |
 | `ext:al-image-description` | evet | hayır | uzantı yardımcısı üzerinden (#2095) |
-| `ext:al-speak-and-record` | evet | hayır | hayır - henüz yardımcıda değil (adaptive-learner#2817); yalnızca içerik-repo JSON'ı |
+| `ext:al-speak-and-record` | evet | hayır | uzantı yardımcısı üzerinden (#2817) |
 | `ext:al-audio-choice` | evet | hayır | hayır - henüz yardımcıda değil (adaptive-learner#2817); yalnızca içerik-repo JSON'ı |
 | `ext:al-audio-tiles` | evet | hayır | hayır - henüz yardımcıda değil (adaptive-learner#2817); yalnızca içerik-repo JSON'ı |
+| `ext:al-ordering` | evet | hayır | uzantı yardımcısı üzerinden (#3110) |
+| `ext:al-parsons` | evet | hayır | uzantı yardımcısı üzerinden (#3110) |
+| `ext:al-hotspot` | evet | hayır | uzantı yardımcısı üzerinden (#3110) |
 
-Dictation dışındaki altı uzantı türü, uzantı yardımcısında (veya
-içerik-repo JSON'ı olarak) yazılır, asla çekirdek AI üretimine
-karıştırılmaz - istisna, (bugün itibarıyla) YALNIZCA içerik-repo JSON'ı
-olarak yazılabilen üç ses tabanlı türdür (`ext:al-speak-and-record`,
-`ext:al-audio-choice`, `ext:al-audio-tiles`).
+Uzantı türleri uzantı yardımcısında ya da içerik-repo JSON'ı olarak
+yazılır, asla çekirdek AI üretimine karıştırılmaz. `ext:al-audio-choice`
+ve `ext:al-audio-tiles` yalnızca içerik-repo JSON'ı olarak yazılabilir.
 
 **Önce-dinle bir moddur, bir tür değil.** #1687'den beri (karar #1600,
 seçenek A) `free_text` ve `matching` alıştırmaları ses-öncelikli bir

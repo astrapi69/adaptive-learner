@@ -88,8 +88,7 @@ onları yeniden icat etmeye çalışmıyoruz:
 3. **Uyumlu yapay zeka istemleri** (Claude / ChatGPT / Gemini) -
    tek seferlik açıklamalar ve esnek araştırma için.
 
-Pano'daki Araç Önerileri kartı bu beş aracı (artı Excalidraw
-ve Obsidian) profilinize göre sıralar, böylece mevcut öğrenme şekliniz
+Pano'daki Araç Önerileri kartı bu beş aracı profilinize göre sıralar, böylece mevcut öğrenme şekliniz
 için hangisine yaslanmanız gerektiğini görürsünüz.
 
 [Araçlar](tools.md)

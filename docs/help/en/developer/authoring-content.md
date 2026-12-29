@@ -491,6 +491,12 @@ the recording against.
 }
 ```
 
+Neither type carries a visible word next to the audio by design - on
+`ext:al-audio-choice` a `label` on an option would spoil the exercise the same
+way alt-text would spoil `ext:al-image-description`. Their `assets/` paths
+resolve through the same `useAsset` chain as any other audio clip; an
+embedded `data:audio/…` URI works the same way.
+
 ```json
 {
   "type": "ext:al-ordering",
@@ -528,12 +534,6 @@ the recording against.
   }
 }
 ```
-
-Neither type carries a visible word next to the audio by design - on
-`ext:al-audio-choice` a `label` on an option would spoil the exercise the same
-way alt-text would spoil `ext:al-image-description`. Their `assets/` paths
-resolve through the same `useAsset` chain as any other audio clip; an
-embedded `data:audio/…` URI works the same way.
 
 ### Lesson-wizard availability
 

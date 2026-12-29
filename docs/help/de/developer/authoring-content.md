@@ -512,6 +512,12 @@ wogegen die Aufnahme geprüft würde.
 }
 ```
 
+Beide Typen tragen bewusst kein sichtbares Wort neben dem Audio - bei
+`ext:al-audio-choice` hätte ein `label` auf einer Option dieselbe
+Verräter-Wirkung wie ein Alt-Text bei `ext:al-image-description`. Ihre
+`assets/`-Pfade lösen über dieselbe `useAsset`-Kette wie jeder andere
+Audio-Clip auf; ein eingebetteter `data:audio/…`-URI funktioniert genauso.
+
 ```json
 {
   "type": "ext:al-ordering",
@@ -549,12 +555,6 @@ wogegen die Aufnahme geprüft würde.
   }
 }
 ```
-
-Beide Typen tragen bewusst kein sichtbares Wort neben dem Audio - bei
-`ext:al-audio-choice` hätte ein `label` auf einer Option dieselbe
-Verräter-Wirkung wie ein Alt-Text bei `ext:al-image-description`. Ihre
-`assets/`-Pfade lösen über dieselbe `useAsset`-Kette wie jeder andere
-Audio-Clip auf; ein eingebetteter `data:audio/…`-URI funktioniert genauso.
 
 ### Verfügbarkeit im Lektions-Wizard
 

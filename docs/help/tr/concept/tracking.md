@@ -84,8 +84,6 @@ daha önemlidir.
   En fazla zamanı alan adım, sizin için bilişsel çalışmanın gerçekleştiği
   yerdir.
 
-İlerleme sayfası tüm bunları çubuk grafikler olarak gösterir.
-
 ## Neyi takip ETMİYORUZ
 
 Kasıtlı olarak:
@@ -96,8 +94,6 @@ Kasıtlı olarak:
 - **Diğer kullanıcılarla karşılaştırma yok** - Yerel modda verilerinizle
   tek başınıza, Sunucu modunda arka uçla tek başınıza. Lider tahtası
   yok, eş karşılaştırması yok.
-- **"Tamamlanan dersler" yok** - tamamlanacak sabit bir müfredat
-  yoktur. Kendi konunuzu siz belirlersiniz.
 - **"Hakimiyet yüzdesi" yok** - bir öğrenme konusu için %100 ne
   anlama gelirdi ki? Hakimiyet bir duruştur, bir bitiş çizgisi değil.
 
