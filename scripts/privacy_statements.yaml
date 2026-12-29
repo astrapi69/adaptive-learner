@@ -17,7 +17,15 @@
 unreviewed_ceiling: 1828
 statements:
   de:
-    approved: []
+    approved:
+    - text: Andere Lernende geben eine Lektion mit Exportieren, Als Content-Set exportieren oder Senden weiter (siehe Meine Lektionen).
+      basis: Owner's word 2026-12-29 (#3830). Describes the three buttons that make a file the learner passes on themselves; the app sends nothing itself.
+    - text: Die Analyse schickt das Gespräch an deinen KI-Anbieter.
+      basis: 'Owner''s word 2026-12-29 (#3830). Privacy policy, AI features with your own key: the conversation goes to the chosen provider.'
+    - text: Füge das Gespräch unter Schnellanalyse ein und klicke auf Analysieren, oder lade einen exportierten Chat unter Datei hochladen hoch und analysiere ihn auf der Seite, die sich öffnet.
+      basis: 'Owner''s word 2026-12-29 (#3830). Privacy policy, AI features with your own key: analyzing imported conversations.'
+    - text: Senden - öffnet das Teilen-Menü des Systems.
+      basis: Owner's word 2026-12-29 (#3830). The app hands the file to the device's own share menu, and only on the click; it sends nothing itself.
     unreviewed:
     - (Das ist das Spiegelbild zur Hinweis- Nutzung, die das Intervall verkürzt.) Der Bonus greift in beiden Speichermodi, sodass auch reine Browser-Lernende dieselbe Planung bekommen.
     - Adaptive Learner hat keinen Server des Betreibers.
@@ -416,7 +424,15 @@ statements:
     - την οδηγία συστήματος, με το θέμα και τον στόχο του έργου μάθησής σου, μια ένδειξη προφίλ (την προτιμώμενη μέθοδο μάθησής σου και το βάρος της), τα ολοκληρωμένα μαθήματά σου με τα αποτελέσματά τους, το μάθημα και το βήμα όπου βρίσκεσαι, τα πρόσφατα λάθη σου (το καθένα με την απάντησή σου, τη σωστή απάντηση και πόσες φορές) και τη γλώσσα στην οποία πρέπει να απαντά η ΤΝ· μια συνεδρία που ξεκίνησε από εισαγόμενη συνομιλία περιέχει την ανάλυση και το κείμενο αυτής της συνομιλίας αντί για την πρόοδό σου· τα μηνύματά σου και τις προηγούμενες απαντήσεις της ΤΝ στη συνεδρία· όπως σε κάθε αίτημα, μεταξύ άλλων, τη διεύθυνση IP σου και το κλειδί API σου.
     - το διακριτικό πρόσβασης ενός ιδιωτικού repository (εισήγαγέ το ξανά μετά την επαναφορά)· ο φάκελος του Learning Repository, που ανήκει στη συσκευή· σε λειτουργία διακομιστή, η πρόοδος μαθημάτων και οι ηχογραφήσεις φωνής που έγιναν offline και δεν έχουν φτάσει ακόμα στον διακομιστή· τα αποθηκευμένα ευρετήρια αναζήτησης και οι λίστες πολυμέσων, ο μετρητής του αυτόματου backup και η θέση του συγχρονισμού LAN.
   en:
-    approved: []
+    approved:
+    - text: Another learner passes on a lesson with Export, Export as set or Send (see My Lessons).
+      basis: Owner's word 2026-12-29 (#3830). Describes the three buttons that make a file the learner passes on themselves; the app sends nothing itself.
+    - text: Paste the conversation under Quick Analysis and click Analyze, or upload an exported chat under Upload a file and analyze it on the page that opens.
+      basis: 'Owner''s word 2026-12-29 (#3830). Privacy policy, AI features with your own key: analyzing imported conversations.'
+    - text: Send - opens the system's share menu.
+      basis: Owner's word 2026-12-29 (#3830). The app hands the file to the device's own share menu, and only on the click; it sends nothing itself.
+    - text: The analysis sends the conversation to your AI provider.
+      basis: 'Owner''s word 2026-12-29 (#3830). Privacy policy, AI features with your own key: the conversation goes to the chosen provider.'
     unreviewed:
     - A backup carries the diagnostic log so it can be read from the file, but restoring it leaves the log of the restoring device alone.
     - 'A no-API-key wizard builds a complete, shareable lesson: card editor with drag-and-drop and CSV import, image upload per card, templates, draft autosave, and preview in the real lesson player.'
