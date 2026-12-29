@@ -51,13 +51,13 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0015 Portwechsel: Datenmitnahme (#2069)
 
+> TC-0091, TC-0093 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0089 | Servermodus (Default): Daten anlegen, Port wechseln, neu öffnen → Sets + Fortschritt weiter da (Backend-Daten überleben; auf der Landing-Seite via identity.yaml automatisch wiederhergestellt) | | | |
 | TC-0090 | Browser-Speichermodus (Einstellungen > Daten > Speichermodus): Daten anlegen, Port wechseln, neu öffnen → leere App mit Hinweis "Hast du Adaptive Learner schon einmal unter einem anderen Port genutzt?" auf dem Willkommensbildschirm (Daten NICHT gelöscht, nur an den alten Origin gebunden) | | | |
-| TC-0091 | Der Hinweis verlinkt auf die Hilfeseite "Den Port ändern" | | | |
 | TC-0092 | Wiederherstellung (Browser-Modus): zurück zum alten Port → Einstellungen > Daten > Backup exportieren (`.alb`) → neuer Port → "Aus Backup wiederherstellen" → Sets, Fortschritt, Übungen, Einstellungen wieder da | | | |
-| TC-0093 | Kanonische Web-Version (astrapi69.github.io, Browser-Modus, kein expliziter Port) | Der Hinweis erscheint NICHT | | |
 
 ### TS-0016 Zustände
 

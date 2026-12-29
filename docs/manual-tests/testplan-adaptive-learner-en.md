@@ -127,6 +127,12 @@ come from `python3 scripts/testplan_ids.py --assign`, never by hand.
 How a test case is written stands in the
 [template](templates/testplan-template.md) (in German).
 
+## Cases checked by a test
+
+If a number is missing in a module, a test checks that case already. [Cases
+checked by a test](automated/testplan-automated-cases-en.md) says which one.
+There is nothing for you to do there.
+
 ## Automated tests
 
 They run in CI and with `make test`. What they cover and how to start them is in

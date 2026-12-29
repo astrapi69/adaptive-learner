@@ -28,6 +28,8 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0099 PRIO 5: AI Features (requires real API key)
 
+> TC-0732 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
 |----|------|-----------------|----|-----------------------------------|
 | TC-0727 | Provider table: enter key → "Test" → "Connection ok" | | | |
@@ -36,7 +38,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0730 | "Continue session" after chat import: AI knows the context | | | |
 | TC-0731 | Tutor chat (assistant-ui, #1126): type → send (or Enter), the reply streams in; the 7-step cycle progress advances; read-aloud + dictation work; resuming a regular session shows the prior conversation | | | |
 | TC-0927 | Tutor chat on a connection failure (#3377, API mode): stop the backend (or go offline) while a reply streams → under the reply it says "The reply could not be loaded." with "Try again", plus an error toast; start the backend again, "Try again" → the reply arrives and the notice disappears. Cancelling a running reply yourself shows NO error. Resume a regular session with the backend stopped → instead of the welcome it says "The earlier conversation could not be loaded. Nothing was deleted." with "Try again"; once the backend runs, the click loads the history | | | |
-| TC-0732 | Imported session, first open: the AI asks the first question on its own (no user turn first), the chat starts clean | | | |
 | TC-0984 | Reload an imported session, reopen it via "Continue session" and open the session URL in a second tab (#3806): each time the stored conversation is there (the AI's first question, no user bubble before it), and the AI does not ask again. The developer tools (network) show no new chat request: in the browser version no POST to the AI provider (e.g. api.anthropic.com/v1/messages), in the desktop app no POST .../message/stream. A new tab may still load the model list with a GET; that is not a chat request | | | |
 | TC-0950 | Auto-loop in the browser version (#3436): in the Pages build (Dexie) take a session to step 7; below the chat a notice with a monitor icon appears: in the desktop app a new cycle starts automatically after that, the browser version cannot do it yet. No notice before step 7; in the desktop app no notice at step 7, the new cycle starts there | | | |
 | TC-0733 | AI content validation: report sensible? provider+model shown? | | | |
@@ -45,26 +46,29 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0100 Batch Generation "Exercises for All Lessons" (#1896)
 
+> TC-0735 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0735 | My Content → My Lessons, a set where ALL lessons already have exercises: the "Generate for all lessons" button is disabled RIGHT AWAY with the tooltip "All lessons already have exercises." (no click needed, no info toast) | | | |
 | TC-0736 | A set with at least ONE lesson without exercises: button active, cost confirm → progress → result toast as before | | | |
 | TC-0737 | After a successful full run: the button turns disabled without a reload | | | |
 
 ### TS-0101 "Ask AI" Button in Lessons (#2693)
+
+> TC-0741 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0738 | Shown by default: the "Ask AI" button appears under every theory block and exercise, even without an AI key (then greyed-out with a BYOK hint popover instead of being hidden) | | | |
 | TC-0739 | Settings → Learning → Interaction → turn off "Show 'Ask AI' button": the button disappears in the running lesson (theory and exercises), no reload needed | | | |
 | TC-0740 | Turn the toggle back on: the button reappears immediately | | | |
-| TC-0741 | The toggle state survives a reload (localStorage) | | | |
 
 ### TS-0102 AI Key Vault Import (#1765 / #1769)
 
+> TC-0742 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0742 | Settings → AI → "Configured providers" → "Import" jumps to Settings → Data and scrolls the KeyVault import block into view (#1765) | | | |
 | TC-0743 | Import via "Choose file" OR paste the raw envelope JSON into the textarea; passphrase always required | | | |
 | TC-0744 | Malformed/incomplete JSON → inline error (aria-live), Import stays disabled | | | |
 | TC-0745 | After a successful import (file OR paste): switching to Settings → AI shows the key IMMEDIATELY, without a reload (#1769) | | | |
@@ -72,12 +76,12 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0103 Cross-App Vault Import (Topos → Adaptive Learner) (#2512)
 
+> TC-0749, TC-0750 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0747 | An .alk file exported from Topos (format "topos-ai-keys") imports without a "foreign file" rejection; the FILE's passphrase is asked | | | |
 | TC-0748 | The Topos key stored under "google" lands on the "Gemini" provider after the import (Settings → AI shows it there) | | | |
-| TC-0749 | Wrong passphrase → warning, no key is written | | | |
-| TC-0750 | AL export unchanged: an exported file still carries the format "adaptive-learner-keys" | | | |
 
 ### TS-0104 Perplexity Provider (OpenAI-compatible, server mode only) (#2512)
 
@@ -144,6 +148,8 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 #### TS-0132 Stop Reading Aloud for This Lesson (#3760)
 
+> TC-0957 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 > The X in the read-aloud player ends read-aloud for the current lesson. The
 > saved "Auto read-aloud" setting is not touched; switching it off for good
 > is done with the toggle in the lesson options only.
@@ -151,7 +157,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0956 | Open a lesson, turn on "Auto read-aloud" in the lesson options: the player appears at the bottom with an X on the right ("End read-aloud"), no separate stop button | | | |
-| TC-0957 | Tap the X: playback ends, the player disappears, the "Auto read-aloud" toggle is off in this lesson | | | |
 | TC-0958 | "Next" to the following step: nothing is read, the player stays away | | | |
 | TC-0961 | Open another lesson: it is read aloud automatically again, the toggle is on | | | |
 | TC-0960 | Tap the X there again, then turn the toggle in the lesson options back on: the current step is read at once and the player reappears | | | |
@@ -200,15 +205,15 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 #### TS-0134 Banner "Add to Home Screen" as Card on Dashboard (#3782)
 
+> TC-0968, TC-0970 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 > In Chrome on Android or on the desktop (not installed) the banner appears as
 > a card at the top of the dashboard, no longer as a bar fixed at the bottom of
 > every page.
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0968 | Fresh profile in Chrome on Android: the start page, onboarding and assessment show no banner; "Next question" and "Continue later" can be tapped directly | | | |
 | TC-0969 | On the dashboard the "Add to home screen" card sits at the top in the page flow, also when the app only got there later; "Learning Path" and "Create a lesson" stay tappable | | | |
-| TC-0970 | Settings > Learning ("Reset progress") can be tapped down to the end of the page, on the phone and on the desktop | | | |
 | TC-0971 | "Not now": the card does not come back after a reload (only after 7 days); "Install" opens the browser's install dialog | | | |
 
 #### TS-0109 App Update as Installed iOS PWA (#1357 / #1873) – MANDATORY
@@ -226,6 +231,8 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 #### TS-0110 "What's New" Hint Window Remains Closable (#2266)
 
+> TC-0787 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 > The desktop/API-mode update banner's "What's new" modal
 > (`DesktopUpdateHost`) must never trap the user, however tall the release
 > and installation notes are. Viewport height is most critical on a short
@@ -236,7 +243,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0784 | In API/desktop mode with an update available, open the banner's "What's new?" - the modal appears with a title, a scrollable body, and an always-visible X in the header | | | |
 | TC-0785 | Long release notes: the body scrolls; the header X and the footer "Close" button stay reachable (the notes never push the actions off screen) | | | |
 | TC-0786 | Close it four ways, each works: the header X, the footer "Close" button, the Escape key, and a click on the backdrop outside the card | | | |
-| TC-0787 | A click INSIDE the card does NOT close it | | | |
 | TC-0788 | Short viewport / iOS-standalone: shrink the window to a phone-portrait height (or an installed iOS standalone window) - the X stays fixed in the header while the notes scroll; the modal is still closable with the X, Escape, and a backdrop tap. Repeat with the on-screen keyboard raised | | | |
 | TC-0789 | Keyboard/SR: focus moves into the modal on open, Tab stays inside it, and focus returns to the "What's new?" button on close (no axe regression) | | | |
 
@@ -308,24 +314,25 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0138 Content loads nothing from other servers (#3803)
 
+> TC-0989, TC-0993 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 > Preparation: import a lesson as `.json` through My content → "Import Lesson" whose `resources` carry an entry of type `youtube` with a `youtube.com/watch?v=` address and whose theory step contains an image `![Skizze](https://example.com/skizze.png)`. Keep the Network tab of the developer tools open.
 
 | TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
 |----|----|----|----|----|
-| TC-0989 | Play the lesson to the summary: the video card under "Explore further" ("Vertiefe das Thema") shows a video icon instead of a preview image, and the network shows no request to `img.youtube.com`. A click on the card opens the video on YouTube in a new tab | | | |
 | TC-0990 | Theory step: the image shows as a link with an image icon and the text "Skizze", not as an image; the network shows no request to `example.com` until the link is clicked (new tab). The same holds for an image in an explanation after an exercise and in an AI reply in the session chat | | | |
 | TC-0991 | In the text editor (e.g. Rate this session → note) paste an image from a web page: it is not loaded, the network shows no request to the other server | | | |
 | TC-0992 | Create lesson, hotspot exercise: under "Advanced: use an asset path" enter `https://example.com/karte.png`. Instead of the image and the drawing canvas a link with an image icon and the text "Stimulus image" appears; the network shows no request to `example.com` until the link is clicked. An uploaded image shows the canvas as before | | | |
-| TC-0993 | A set with its own images (a picture-choice exercise with images from `assets/`) shows its images as before | | | |
 | TC-0994 | GitHub Pages version in normal use: the console shows no Content-Security-Policy message, content loads from the repositories, AI replies with your own key arrive, and after a reload without network the app still starts (service worker) | | | |
 
 ### TS-0140 LAN sync carries no API keys (#3854)
+
+> TC-1000 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 > Preparation: the desktop app on the local network with a stored Anthropic key; the browser version with a different stored Anthropic key, paired with the desktop app under Settings > Synchronisation. In the browser, keep the developer tools open on the Network tab.
 
 | TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
 |----|----|----|----|----|
-| TC-1000 | Press "Sync Now": no request to `/api/sync/push` or `/api/sync/pull` and no response to one contains either key or an `api_key_` field, and no request pushes or asks for the `api_key_backups` table | | | |
 | TC-1001 | After the sync the AI in the browser still answers with the browser's key and the desktop app still with its own; Settings > AI shows each device's own key on both devices | | | |
 | TC-1002 | Change the profile picture on both devices, then sync: the conflict dialog appears, neither version of the entry contains an `api_key_` field, and "Smart Merge (AI)" sends the AI provider no key (Network tab: the request to the provider) | | | |
 
@@ -365,16 +372,18 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 #### TS-0118 Photo Buffer on Figure Switch (#2862)
 
+> TC-0819, TC-0822 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0819 | Upload and crop a photo, then tap a figure: a confirmation dialog appears ("Replace your photo?"); cancel leaves photo and selection unchanged | | | |
 | TC-0820 | Confirm ("Use figure"): the figure is active and a "Restore photo" button appears below the gallery | | | |
 | TC-0821 | "Restore photo": the photo is back (preview + header), the button disappears | | | |
-| TC-0822 | Figure-to-figure switch: NO dialog (only a real photo is guarded) | | | |
 | TC-0823 | Upload a NEW photo after picking a figure: the old stash is cleared (no restore button with a stale photo) | | | |
 | TC-0824 | Backup round-trip: with a filled stash export -> wipe -> import; "Restore photo" still works (both storage modes) | | | |
 
 #### TS-0119 Avatar Frame (#2850)
+
+> TC-0828 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 > Location: Settings > General > Profile, below the figure gallery.
 
@@ -383,7 +392,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0825 | "Avatar frame" row with 7 options (None, Bronze, Silver, Gold, Flame, Star, Accent); locked ones show a lock and the condition ("From level 5", "Needs the 3-day streak badge") | | | |
 | TC-0826 | Level unlock: with a sufficient level the frame is selectable; selecting puts the ring around the preview AND the header avatar immediately (no reload) | | | |
 | TC-0827 | XP purchase (Star 150 / Accent 300): the buy button shows the price, first click "Confirm", second click deducts the XP (header XP updates live); the frame is permanently unlocked and selected | | | |
-| TC-0828 | Insufficient XP: the buy button is disabled, no deduction possible | | | |
 | TC-0829 | Badge frame (Flame): selectable only after earning the 3-day streak badge | | | |
 | TC-0830 | The frame applies to photo avatars AND preset figures alike; "None" removes the ring | | | |
 | TC-0831 | Backup round-trip: pick a frame + buy one, export (`.alb`), wipe data, import - selection and purchase are back | | | |
@@ -393,12 +401,12 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0120 Repetition: Only Errors, No Endless Round (#3170)
 
+> TC-0835, TC-0836 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0833 | Play a lesson with NO mistakes: the learning path shows NO "Train errors (N)" for the set or the lesson, the header badge "N due" and the dashboard card "Due for review" do not count these elements; `/review/<set>` reports "All caught up" | | | |
 | TC-0834 | Play a lesson with some mistakes: "Train errors (N)" counts exactly the elements answered wrong (N), not every element played; never-wrong elements do not appear in the review session | | | |
-| TC-0835 | Review session with more due elements than "Questions per review": subtitle "{shown} of {due} elements"; after the round "Still N due. Keep going?" names EXACTLY the elements not played yet; "Another round" presents only those; then it ends ("All caught up"), no further "Another round", no endless loop | | | |
-| TC-0836 | A matching exercise covering several due elements (only ONE question in the flow): the subtitle counts the ELEMENTS covered (e.g. "3 elements", not "1 of 3"), the summary "N of N corrected" uses the same basis, and nothing lingers as "Still N due" after the round | | | |
 | TC-0837 | Settings > Learning > Review: the new toggle "Also review error-free elements" sits under "Questions per review", is OFF by default and survives a reload | | | |
 | TC-0838 | Toggle ON: never-wrong elements return for review after 3 and 7 days (badge, dashboard card, session). When the session holds such elements, the summary reads "N of N reinforced" with the neutral trend line (no "corrected", no "weak spots"); "Train errors (N)" still counts errors only | | | |
 | TC-0839 | Learning-path status: a lesson played without mistakes counts as mastered while OFF (both directions, SRS status "mastered", not "due" for ever); with ON the three-in-a-row rule applies again | | | |
@@ -406,29 +414,28 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0121 Repetition Session on Runner Shell (EXP-052 Slice 1, #3169)
 
+> TC-0842, TC-0846, TC-0849 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0841 | Open `/review/<set>` with due elements: header with "Back to Dashboard", the title "Review session" and the element subtitle; the progress bar "Step 1 of N" below; the footer looks like a lesson's (chevron "Previous" on the left, "Check" with a check icon on the right), no pause, no options bar | | | |
-| TC-0842 | "Previous" is disabled on the first step; after "Next" it goes one step back within the same run (not to the dashboard) | | | |
 | TC-0923 | Review from a lesson (#3499): finish a lesson, start the review from its summary (the "Next step" card or "Practise mistakes") and finish the round: the end screen offers "Back to lesson" next to "Back to Dashboard", and the button returns to exactly that lesson, also after a page reload. Started from the dashboard: only "Back to Dashboard" | | | |
 | TC-1038 | Theory in a review (#4137): on a step whose source lesson has a theory part before the exercise, "Re-read theory" is shown (for "Match pairs" in the top button row next to "How does it work?"); it opens a dialog with the source lesson's title and its theory; closing it (X or Escape) returns to the same step, an answer already started stays, counter and progress do not change. Without theory in the source lesson no button appears | | | |
 | TC-0843 | Enter in a cloze answer: the first Enter checks, the second Enter advances; without an answer Enter does nothing; with the Enter shortcut switched off (Settings > Learning) Enter does nothing | | | |
 | TC-0844 | On the phone after "Next" (or Enter): the view jumps to the top of the new step (the header slides away, bar and task are visible, no cut-off top); rotate the device: task and footer are back in view | | | |
 | TC-0845 | Going back to an already answered step: the answer is locked (solution visible, no input), the footer shows "Next" instead of "Check", Enter advances instead of checking; in Statistics / Train errors the element then counts EXACTLY ONCE for this round (no second attempt from answering again) | | | |
-| TC-0846 | Going back to a step NOT answered yet (e.g. after jumping forward and back): the step stays answerable, "Check" is there | | | |
 | TC-0847 | Hints from an earlier run do not count (#3196): reveal a hint in a lesson, then open `/review/<set>` and answer the same element without a hint: the attempt is NOT marked "with hint" in Statistics; a hint revealed IN the session still counts; "Another round" starts without hint marks again | | | |
 | TC-0848 | Summary: unchanged (recap, SRS note, "Another round" while elements remain, come-back line); the footer there shows only "Previous" (a look back at the last, locked step) | | | |
-| TC-0849 | Loading, "All caught up", "set not downloaded" and error show the same screens as before (Back to Dashboard or Open content browser) | | | |
 | TC-0850 | Check both in browser mode (no server) AND in server mode | | | |
 
 ### TS-0122 Shuffle Mode on Runner Shell (EXP-052 Slice 2, #3169)
 
+> TC-0852, TC-0854 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0851 | Open `/shuffle-lesson/<set>` for a downloaded set with at least two lessons: header with "Back to Dashboard", the title and the subtitle "Mixing N questions from M lessons"; the progress bar "Step 1 of N" below; the footer looks like a lesson's (chevron "Previous" on the left, "Check" with a check icon on the right), no pause, no options bar | | | |
-| TC-0852 | NEW: "Previous" is disabled on the first step; after "Next" it goes one step back within the same run | | | |
 | TC-0853 | NEW: going back to an already answered step: the answer is locked (solution visible, no input), the footer shows "Next" instead of "Check", Enter advances; in Statistics / Train errors the element then counts EXACTLY ONCE for this round (answering again no longer records a second attempt, unlike before) | | | |
-| TC-0854 | Going back to a step NOT answered yet: it stays answerable, "Check" is there | | | |
 | TC-0855 | Enter: the first Enter checks an answered task, the second Enter advances; without an answer Enter does nothing; with the Enter shortcut switched off (Settings > Learning) Enter does nothing | | | |
 | TC-0856 | NEW, on the phone: after "Next" (or Enter) the view jumps to the top of the new step; rotate the device: task and footer are back in view | | | |
 | TC-0857 | Hints from an earlier run do not count (#3196): reveal a hint in a lesson, then open shuffle mode for the same set and answer the element without a hint: NOT marked "with hint" in Statistics; a hint revealed IN the session counts; "Shuffle again" starts without hint marks and without locked steps | | | |
@@ -439,6 +446,8 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0123 Endless Mode on Runner Shell (EXP-052 Slice 2, #3169)
 
+> TC-0868 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0862 | Open `/endless-lesson/<set>` for a downloaded set: header with "Back to Dashboard" and the title "Endless practice"; below it the stat line "m:ss \| N cards \| K correct (P%)"; the clock runs | | | |
@@ -447,7 +456,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0865 | "End" (also while paused) shows the recap: duration, cards, correct with percentage, reviews done, new learned, errors practised, practice XP; the only button "Back to Dashboard" has focus, Enter goes to the dashboard; the recap has no footer | | | |
 | TC-0866 | Enter: the first Enter checks, the second Enter fetches the next card; without an answer Enter does nothing | | | |
 | TC-0867 | NEW, on the phone: after "Next" the view jumps to the top of the new card; rotate the device: card and footer are back in view | | | |
-| TC-0868 | When the stream brings the same card again, it is freshly answerable (no lock) and counts as a new attempt | | | |
 | TC-0869 | Hints from an earlier run do not count (#3196): reveal a hint in a lesson, then open endless mode and answer the element without a hint: NOT marked "with hint" in Statistics | | | |
 | TC-0870 | NEW: extension exercises and multiple choice from the set appear in the stream. With a set that contains "speak and record" (e.g. adaptive-learner-content or alc-dog-training): the card appears, the browser asks for the microphone, start and stop a recording, "Check", then "Next": the stream continues with the next card (Visual Device Check on a real phone) | | | |
 | TC-0871 | Loading, "no exercises", "set not downloaded" and error show the usual screens | | | |
@@ -455,35 +463,28 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0124 Adaptive Lesson on Runner Shell (EXP-052 Slice 3, #3169)
 
+> TC-0874, TC-0875, TC-0877, TC-0878, TC-0882 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0873 | Open `/adaptive-lesson/<set>` for a set with active errors: header with "Back to Dashboard" and the lesson title; right under the title the transparency block ("This lesson focuses on: ..." and "Based on N active error(s)"); below it the progress bar "Step 1 of N"; the footer looks like a lesson's (chevron "Previous" on the left, on an exercise "Check" with a check mark on the right), no pause, no options bar | | | |
-| TC-0874 | NEW (#3224): with at least 3 active errors from the same lesson the adaptive lesson opens on a theory page taken from that lesson: its text with headings and bold, NOT "This exercise is missing its type"; the footer shows only "Next", no "Check"; "Next" (or Enter) leads to the first exercise, where "Check" appears | | | |
-| TC-0875 | "Previous" is disabled on the first step; after "Next" it goes one step back in the same run | | | |
 | TC-0876 | NEW: Enter (the adaptive lesson had no Enter shortcut before): the first Enter checks an answered exercise, the second Enter moves on; without an answer Enter does nothing; with the Enter shortcut switched off (Settings > Learning) Enter does nothing | | | |
-| TC-0877 | NEW: back to an already answered step: the answer is locked (solution visible, no input), the footer shows "Next" instead of "Check", Enter moves on; in statistics / train errors the element then counts EXACTLY ONCE for this round (answering again no longer records a second attempt, unlike before) | | | |
-| TC-0878 | Back to a step NOT YET answered: stays answerable, "Check" is there | | | |
 | TC-0879 | NEW, on a phone: after "Next" (or Enter) the view jumps to the start of the new step; rotate the device: exercise and footer are back in view | | | |
 | TC-0880 | Hints from an earlier run do not count (#3196): reveal a hint in a lesson, then open the same set's adaptive lesson and answer that element without a hint: NOT marked "with hint" in the statistics; a hint revealed IN the session counts | | | |
 | TC-0881 | Summary unchanged: score with percentage, the line "Improvement: +N element(s) mastered this session!" when elements were mastered in the session, the SRS note, "Back to Dashboard", below it "Save as Offline Lesson"; the footer there shows only "Previous" | | | |
-| TC-0882 | Loading ("Analyzing your errors..."), "Nothing to adapt yet" and "set not downloaded" show the usual screens; NEW: the error screen is the shell's shared one (a friendly note, the raw error only in developer mode, button "Open content browser" instead of "Back to Dashboard") | | | |
 | TC-0883 | Check both in browser mode (no server) AND in server mode | | | |
 
 ### TS-0125 Repeat Errors on Runner Shell (EXP-052 Slice 3, #3169)
 
+> TC-0885, TC-0886, TC-0887, TC-0888, TC-0892, TC-0894 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0884 | Finish a lesson with at least two mistakes, open "Retry Errors" from the summary: header with "Back to lesson" and the title "Retry errors: <lesson>"; below it the progress bar "Step 1 of N" (N = the number of wrong exercises); the footer looks like a lesson's (chevron "Previous" on the left, "Check" with a check mark on the right), no pause | | | |
-| TC-0885 | NEW: "Previous" in the footer (there was none before). Disabled on the first step; after "Next" it goes one step back in the same run, as a read-only look back | | | |
-| TC-0886 | NEW: back to an already answered step: the answer is locked (solution visible, no input), the footer shows "Next" instead of "Check", Enter moves on; in statistics / train errors the element counts EXACTLY ONCE for this round (no second attempt by answering again) | | | |
-| TC-0887 | Back BEFORE the current step is answered, then forward again: that step stays answerable, "Check" is there | | | |
-| TC-0888 | Enter: the first Enter checks an answered exercise, the second Enter moves on; without an answer Enter does nothing | | | |
 | TC-0889 | NEW, on a phone: after "Next" (or Enter) the view jumps to the start of the new step; rotate the device: exercise and footer are back in view; a very long word in the lesson title wraps instead of widening the page sideways (#2761) | | | |
 | TC-0890 | Hints from an earlier run do not count (#3196): a hint revealed in the lesson does NOT mark the replay's attempt "with hint"; a hint revealed in round one still counts in the next round ("Try again?") | | | |
 | TC-0891 | Summary: "X/Y correct now!"; all correct: "All errors corrected!" with confetti, "Back to lesson" has the focus, Enter goes to the lesson; errors left: "Still N errors. Try again?" and "Back to lesson"; NEW: the footer there shows "Previous" (a look back at the last, locked step) | | | |
-| TC-0892 | "Try again?" replays ONLY the still-wrong exercises, and they are answerable again (not locked); "Previous" is disabled on their first step | | | |
 | TC-0893 | Flash round (#2888): title "Flash round: <set>", the countdown ring sits right under the title and runs per exercise; it stops after "Check"; on an answered step reopened through "Previous" it does not run; "Back to lesson" and the end of the round lead to the set overview; a plain replay shows no ring | | | |
-| TC-0894 | NEW: open the page directly (reload the address, no exercises): title "Retry Errors", "Nothing to retry - ...", button "Back to Dashboard" (before: "Open content browser") | | | |
 | TC-0895 | Check both in browser mode (no server) AND in server mode | | | |
 
 ### TS-0144 Compact Runner Header on a Phone (#3173, #4098)
@@ -503,10 +504,10 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 #### TS-0002 A2. Mobile scroll-to-error (#2039, visual device check before merge)
 
+> TC-0008, TC-0009 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
 |----|----|----|----|----|
-| TC-0008 | Provoke a validation error outside the viewport (long form, error at the top, submit from the bottom). | | | |
-| TC-0009 | Expected: automatic scroll to the first error field, error visible and focused. | | | |
 | TC-0010 | Once in portrait, once with the keyboard shown. | | | |
 
 #### TS-0003 A3. iOS backlog issues
@@ -539,20 +540,22 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 #### TS-0006 A5. Wizard step reset (#2061, merged) - short, doable on desktop too
 
+> TC-0021 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
 |----|----|----|----|----|
 | TC-0020 | Open a book set, "Edit lesson", navigate to step 2. | | | |
-| TC-0021 | Pick a different chapter in the dropdown: step 2 stays, the new lesson's exercises appear. | | | |
 | TC-0022 | Edge cases: switch to a lesson without exercises, switch backwards. | | | |
 
 #### TS-0007 A6. Reorder lessons (#2172, merged)
+
+> TC-0024 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 > Display order is its own field; moving a lesson changes the sort, never a lesson's identity. iOS-standalone is the trickier case (reordering on a phone).
 
 | TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
 |----|----|----|----|----|
 | TC-0023 | In "My Content" expand a multi-lesson (book) set -> "Manage lessons". | | | |
-| TC-0024 | Each lesson shows Up/Down controls. On the first row "Up" is disabled, on the last row "Down" is disabled (no dead clicking). | | | |
 | TC-0025 | Keyboard only: Tab to the Up/Down control, trigger with Space/Enter. The screen reader announces an understandable label ("Move lesson X up") and, after the move, the new position ("X is now at position n of m"). | | | |
 | TC-0026 | The order is saved IMMEDIATELY - there is no separate Save action. Reload the page (or collapse and re-expand the set): the changed order persists. | | | |
 | TC-0027 | Drives the LEARNING sequence (#2212), not just the list: after a move, opening the set starts on the new first lesson, and "next lesson" navigation follows the chosen order - in both storage modes. | | | |
