@@ -464,6 +464,7 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0669 | "Export backup" -> produces the same .alb file as Settings → Data (toast with the filename). | | | |
 | TC-0670 | "Relink review cards" -> a numeric result ("N relinked, N already correct"). The notice then disappears for that set (no re-asking). | | | |
 | TC-0672 | Partial recovery: if a set changed again after the fix, unmappable cards are reported by count and left unchanged (not silently dropped). | | | |
+| TC-1076 | After the fix the lesson changed again and NO card of the set matches any more: the notice "Review cards no longer match …" appears and names the number. Tap "Got it" and reload the app. | The notice stays away; it returns only when more cards are affected. "Start set fresh" stays possible. | | |
 | TC-0673 | "Start set fresh" -> inline confirm; only after confirming are the set's progress + review cards removed; the notice is then gone for that set. | | | |
 | TC-0674 | No double-map / no orphaned rows: after relinking, no review lands on the wrong card and there are no duplicate cards. | | | |
 | TC-0675 | Backup behavior: import a backup taken BEFORE recovery -> the old (orphaned) keys are back, the notice reappears and can be applied again. | | | |

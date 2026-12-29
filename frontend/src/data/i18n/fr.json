@@ -2752,6 +2752,10 @@
       "restart_cancel": "Annuler",
       "restore_result": "{applied} cartes de révision reliées ({skipped} étaient déjà correctes).",
       "restore_unmapped": "{unmapped} cartes n’ont pas pu être reliées car la leçon a de nouveau changé ; elles restent inchangées.",
+      "unmapped_title": "Des cartes de révision ne correspondent plus aux leçons corrigées",
+      "unmapped_message": "Nous avons corrigé certaines leçons de japonais, de coréen et de chinois (A1) à plusieurs reprises. Les cartes de révision comptées ci-dessous ne correspondent plus à aucun exercice et ne sont donc plus programmées. Refaites la leçon pour créer de nouvelles cartes, ou recommencez l’ensemble.",
+      "unmapped_cards": "Cartes qui ne peuvent plus être reliées : {count}",
+      "unmapped_dismiss": "Compris",
       "restart_result": "Ensemble réinitialisé. Vous pouvez recommencer depuis le début.",
       "working": "Traitement…",
       "failed": "Une erreur est survenue. Rien n’a été modifié ; veuillez réessayer."
