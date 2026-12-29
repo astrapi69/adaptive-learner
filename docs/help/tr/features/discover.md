@@ -55,7 +55,7 @@ sistemi önbelleği); ardından set **İçeriğim** altında görünür ve
 çevrimdışı oynatılabilir.
 
 Her set bir **kaynak rozeti** gösterir - Resmî / Dahili, bağladığın
-kendi repon ya da Resmî olarak önerilen. **Güven** filtresi (yukarıya
+kendi repon ya da Resmi olarak önerilen. **Güven** filtresi (yukarıya
 bak), kataloğu tek bir kaynağa ya da güven seviyesine daraltır. Kendi
 kaynaklarını bağlamak ve yönetmek için
 [Birden Çok İçerik Repository'si](content-repos.md) sayfasına bak.

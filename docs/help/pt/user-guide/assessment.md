@@ -69,7 +69,7 @@ por isso não pode enganar o teste escolhendo sempre tudo.
 
 A sua visão de como aprende muda ao longo do tempo. A página
 de Avaliação é sempre acessível a partir do link "Refazer
-avaliação" do Dashboard. A reavaliação incrementa o campo
+avaliação" do Painel. A reavaliação incrementa o campo
 `version` do seu perfil e substitui os pesos anteriores; o
 comportamento da IA muda a partir da próxima sessão em diante.
 

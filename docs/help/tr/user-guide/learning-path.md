@@ -40,7 +40,7 @@ seviye mevcut** seçeneğini sunar.
 ### Seviye 2 - ders ayrıntısı
 
 Bir set satırını yerinde genişletmek için ona tıkla (sayfa değişmez).
-Her ders numarasını ve başlığını, yıldızlarını (0–3 ya da hiç
+Her ders numarasını ve başlığını, yıldızlarını (0-3 ya da hiç
 denenmediyse -), yön başına ustalığını (**alımlayıcı** / **üretici**)
 ve son denemenin tarihini gösterir. ▶ işareti setin güncel dersini
 vurgular. Başlatmak ya da devam etmek için herhangi bir derse tıkla.

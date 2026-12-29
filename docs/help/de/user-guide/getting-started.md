@@ -32,7 +32,7 @@ deiner Plattform ab:
 
 - **Android & Desktop (Chrome / Edge):** Der Browser löst eine
   Installations-Aufforderung aus, die die App in ein dezentes,
-  schließbares **„App installieren"**-Banner umwandelt (nach dem
+  schließbares **„Zum Startbildschirm hinzufügen"**-Banner umwandelt (nach dem
   Schließen erneut nach 7 Tagen angeboten). Du kannst auch
   jederzeit über **Einstellungen > Allgemein > App installieren**
   installieren.

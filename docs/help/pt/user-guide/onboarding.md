@@ -11,13 +11,13 @@ rápido** exige apenas dois campos.
 Tudo o resto (objetivo, prazo, minutos por dia, idioma) assume
 **predefinições** sensatas, que podes alterar a qualquer momento.
 
-## Começar já ou configurar o perfil
+## Começar agora ou configurar o perfil
 
 Após a submissão, a aplicação oferece-te dois caminhos:
 
-- **Começar já** - aterras imediatamente no Dashboard e podes
+- **Começar agora** - aterras imediatamente no Painel e podes
   iniciar uma lição ou sessão.
-- **Configurar o perfil** - abre o **assistente de onboarding**:
+- **Configurar perfil** - abre o **assistente de onboarding**:
   uma pergunta por ecrã (objetivo → prazo → minutos por dia →
   problema atual → teste de tipo de aprendizagem opcional), cada
   uma com pré-preenchimento, de forma que "Continuar" funcione
@@ -33,7 +33,7 @@ acessível através do último passo do assistente. Mais sobre isto em
 Se interrompes o teste de tipo de aprendizagem a meio, a aplicação
 lembra-se do estado intermédio (pergunta atual, respostas
 anteriores, hora de início) por projeto, de forma que **continuas
-de onde paraste**. O Dashboard e as Definições convidam-te
+de onde paraste**. O Painel e as Configurações convidam-te
 ativamente a **continuar, criar ou refazer** o perfil de
 aprendizagem. Assim que o perfil é calculado, o estado intermédio é
 descartado.
@@ -50,7 +50,7 @@ queres trabalhar?".
 Podes atribuir opcionalmente ao teu projeto um **Subject** (área
 temática da árvore de taxonomia semeada) e **Tags** (etiquetas de
 texto livre separadas por vírgulas). Ambos aparecem mais tarde na
-barra de filtros do Dashboard; o filtro de Subject lista apenas os
+barra de filtros do Painel; o filtro de Subject lista apenas os
 teus próprios Subjects, ordenados pelo uso mais frequente. Quem
 escolhe um Subject de idiomas desbloqueia o exercício de pronúncia.
 
@@ -58,7 +58,7 @@ escolhe um Subject de idiomas desbloqueia o exercício de pronúncia.
 
 Os detalhes do projeto não estão gravados em pedra. Na página de
 currículo podes ajustar o tema e o objetivo assim que descobres o
-que realmente queres aprender. O idioma alteras nas Definições.
+que realmente queres aprender. O idioma alteras nas Configurações.
 
 ## O que não é guardado
 

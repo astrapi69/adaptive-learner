@@ -1,89 +1,115 @@
 <!-- Translation: AI-generated, pending native review -->
 
-# Adaptive Learner へようこそ
+# Adaptive Learner
 
-Adaptive Learner は、6 つの学習メソッドと 7 ステップの学習サイクルに基づいた
-適応型学習プラットフォームです。あなたが ChatGPT で学習してきたことを続けながら、
-より体系的かつ効果的に進めることができます。
+**あなたが実際に学ぶやり方で、学びましょう。**
 
-## 最初に読む
+Adaptive Learner は、研究に裏付けられた 6 メソッド・モデルに
+基づく、オープンソースの学習の相棒です。12 問の診断に答えると、
+アプリがあなたに合うメソッドを見つけ、その後、AI が支援する
+セッションが 7 ステップの学習サイクルを案内します。アプリは、
+あなたが実際にどう学ぶかに合わせて教え方を変えます。開発は
+継続中です。現在のバージョンは
+[リリースページ](https://github.com/astrapi69/adaptive-learner/releases)で確認できます。
 
-- 初めての方: [はじめに](user-guide/getting-started.md) から始めてください。
-- アプリの仕組みを理解したい方: [哲学と設計](concept/philosophy.md) を参照してください。
-- セッションをすぐ開始したい方: [学習セッション](user-guide/learning-session.md) をご覧ください。
-
----
-
-## ユーザーガイド
-
-| ドキュメント | 内容 |
-|---|---|
-| [はじめに](user-guide/getting-started.md) | インストール、前提条件、最初の 5 分間 |
-| [アセスメント](user-guide/assessment.md) | 12 の質問、レーダーチャート、学習プロフィール |
-| [オンボーディング](user-guide/onboarding.md) | プロジェクト作成、目標設定 |
-| [ダッシュボード](user-guide/dashboard.md) | XP・連続記録・バッジ、進捗タイムライン |
-| [学習セッション](user-guide/learning-session.md) | 7 ステップサイクル、AI ガイダンス、評価 |
-| [カリキュラム](user-guide/curriculum.md) | トピックツリー、レッスン、リッチテキスト編集 |
-| [進捗](user-guide/progress.md) | トレンド洞察、コミット履歴、エクスポート |
-| [レッスン](user-guide/lessons.md) | コンテンツレッスン、SRS、レビューキュー |
-| [ミッション](user-guide/missions.md) | 毎日のミッション、設定 |
-| [マイレッスン](user-guide/my-lessons.md) | レッスンの作成・保存・共有 |
-| [お祝い](user-guide/celebrations.md) | フィードバック強度、称賛フレーズ、サウンド |
-| [設定](user-guide/settings.md) | AI プロバイダー、ストレージ、音声、外観 |
-| [FAQ](user-guide/faq.md) | よくある質問と回答 |
+[今すぐ試す](https://astrapi69.github.io/adaptive-learner/){ .md-button .md-button--primary }
+[GitHub](https://github.com/astrapi69/adaptive-learner){ .md-button }
+[機能概要](features/overview.md){ .md-button }
 
 ---
 
-## コアコンセプト
+## ほかと違うところ
 
-| ドキュメント | 内容 |
-|---|---|
-| [哲学と設計](concept/philosophy.md) | なぜこのアプローチか |
-| [7 ステップサイクル](concept/seven-steps.md) | 各ステップの詳細 |
-| [6 つの学習メソッド](concept/six-methods.md) | メソッドの比較 |
-| [ツールとテクニック](concept/tools.md) | 間隔反復、能動的想起、AI プロンプト |
-| [進捗トラッキング](concept/tracking.md) | git に着想を得たモデル、ゲーミフィケーション |
+### 1 つではなく、6 つのメソッド
 
----
+多くの学習アプリは、単語カード、動画、ゲーム風の連続記録など、
+1 つのやり方だけを選び、誰もが同じように学ぶと考えています。
+Adaptive Learner には 6 つのメソッド（演繹的、帰納的、誤りベース、
+対話的、文脈的、AI 適応型）があり、成長に合わせて切り替えるのを
+助けます。
 
-## 開発者向け
+[6 つのメソッド →](concept/six-methods.md)
 
-| ドキュメント | 内容 |
-|---|---|
-| [セットアップ](developer/setup.md) | 前提条件、インストール、実行 |
-| [アーキテクチャ](developer/architecture.md) | 4 層構造、デュアルストレージ |
-| [プラグインガイド](developer/plugin-guide.md) | プラグインの作成 |
-| [ストレージ層](developer/storage-layer.md) | IStorageService、ApiStorage、DexieStorage |
-| [AI 統合](developer/ai-integration.md) | フック、プロバイダー追加 |
-| [デプロイメント](developer/deployment.md) | ローカル・Docker・GH Pages |
-| [テスト](developer/testing.md) | テストピラミッド、Vitest、Playwright |
-| [i18n](developer/i18n.md) | 8 言語、YAML カタログ |
-| [テーマ](developer/themes.md) | 6 テーマシステム、CSS トークン |
-| [リリース](developer/release.md) | バージョニング、リリースフロー |
-| [コンテンツ作成](developer/authoring-content.md) | レッスンセット、スキーマ、バリデーション |
-| [お祝い層](developer/celebrations.md) | EXP-008 実装詳細 |
-| [レッスンと SRS](developer/lessons-and-srs.md) | ElementError、SRS スケジューリング |
-| [ミッション](developer/missions.md) | EXP-010 実装詳細 |
+### 7 ステップの学習サイクル
 
----
+各セッションは、インプット → 試行 → エラー → フィードバック →
+適応 → 繰り返し → 統合の順に進みます。デュアルプロンプトの AI が
+ターンごとに、先へ進む、とどまる、戻るのどれがよいかを評価します。
+ベルトコンベヤーではなく、本当に理解に合わせたペースです。
 
-## API リファレンス
+[7 ステップサイクル →](concept/seven-steps.md)
 
-| ドキュメント | 内容 |
-|---|---|
-| [概要](api/overview.md) | ベース URL、認証、レスポンス形式 |
-| [コアエンドポイント](api/core-endpoints.md) | ユーザー、プロジェクト、設定 |
-| [プラグインエンドポイント](api/plugin-endpoints.md) | アセスメント、セッション、ゲーミフィケーション |
-| [フック](api/hooks.md) | 全 10 のフックスペック |
-| [データモデル](api/models.md) | SQLAlchemy モデル、Pydantic スキーマ |
+### ローカルファースト、AI 搭載
+
+**ローカルモード**（すべてがブラウザの中にあり、AI の呼び出しは
+Anthropic / OpenAI / Gemini へ直接送られます）と、
+**サーバーモード**（FastAPI バックエンド）を切り替えられます。
+AI キーは自分のものを使います。PWA としてインストールすると、
+過去のセッションとダッシュボードはオフラインでも使えます。
+
+[はじめに →](user-guide/getting-started.md)
+
+### 学習のための Git
+
+セッションはコミットです。数週間たつと傾向が見えてきます。連続記録も
+大切ですが、それが目的ではありません。目的はパターンです。どの
+メソッドがどのテーマに合うか、どこに頭を使う時間をかけているか、
+どのメソッドの切り替えが前進につながったか、ということです。
+
+[記録 →](concept/tracking.md)
 
 ---
 
-## 現在の状態
+## クイックスタート
 
-最新バージョンとその変更点は
-[GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases)
-を参照してください。履歴の詳細は
-[CHANGELOG](https://github.com/astrapi69/adaptive-learner/blob/main/docs/CHANGELOG.md) を参照してください。
+1. [astrapi69.github.io/adaptive-learner](https://astrapi69.github.io/adaptive-learner/)
+   で**公開版のアプリを開きます**。
+2. **言語を選び**、**学習プロジェクトを設定します**
+   （テーマ、目標、期間）。
+3. **12 問の診断に答えます**（約 2 分）。
+4. **AI の API キーを追加します**（Anthropic、OpenAI、または Gemini。
+   無料枠で使えます。デスクトップアプリでは Perplexity も使えます）。
+5. ダッシュボードから**最初のセッションを始めます**。
 
-[GitHub でフィードバックを送る](https://github.com/astrapi69/adaptive-learner/issues){ .md-button }
+[はじめにの全文 →](user-guide/getting-started.md)
+
+---
+
+## ドキュメント
+
+- [**ユーザーガイド**](user-guide/getting-started.md) - アプリを使う
+  学習者向け。
+- [**コンセプト**](concept/philosophy.md) - 教育的な考え方。
+- [**開発者向けドキュメント**](developer/architecture.md) - 貢献者と
+  プラグインの作者向け。
+- [**API リファレンス**](api/overview.md) - 連携する開発者向け。
+
+---
+
+## 状況
+
+活発に開発中です。現在のバージョンとその主な内容は
+[GitHub のリリースページ](https://github.com/astrapi69/adaptive-learner/releases)に、
+全履歴は
+[changelog/releases](https://github.com/astrapi69/adaptive-learner/tree/main/changelog/releases)
+にあります。
+
+- バックエンド、プラグイン、フロントエンド（Vitest）にわたる
+  **数千の自動テスト**。さらに、Playwright のスモークテストと
+  Dexie モードのリリースゲート
+- **11 の UI 言語、すべて完全に翻訳済み**（DE / EL / EN / ES /
+  FR / HI / ID / JA / KO / PT / TR）
+- 診断、セッション、記録、ツール、ゲーミフィケーション、anki、
+  notebooklm、learning-repo、content-loader、missions の**プラグイン**と、
+  AI プロバイダーごとのプラグイン（Anthropic、OpenAI、Gemini、
+  Perplexity）
+- 複数のコンテンツ言語と分野にわたる**同梱のコンテンツセット**。
+  現在の一覧は、アプリのセットブラウザに表示されます
+- **1 つの SQLAlchemy ドメインモデル**（`backend/app/models/__init__.py`）。
+  テーブルごとに同期されます（`sync_service.ALL_SYNC_TABLES`）
+- **2 つのストレージモード**（ローカルの IndexedDB / FastAPI
+  バックエンド）と、デスクトップランチャーの `secrets.yaml` による上書き
+- **MIT ライセンス**
+
+ソースコード、イシュー、貢献：
+[github.com/astrapi69/adaptive-learner](https://github.com/astrapi69/adaptive-learner)

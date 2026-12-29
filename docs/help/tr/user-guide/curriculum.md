@@ -11,7 +11,7 @@ oturumlarının üzerine eklenen isteğe bağlı ama güçlü bir katmandır.
 Müfredat, bir öğrenciye ait **konu** ağacı ve düz bir **ders**
 listesinden oluşur. Yan yana birden fazla müfredatınız olabilir
 ("İspanyolca dilbilgisi", "Java geliştiricileri için Spring Boot",
-"Ritim gitarı temelleri").
+"Solo gitar temelleri").
 
 - **Konular** bir ağaç oluşturur - bölümler ve alt bölümler. Her
   konunun bir başlığı, isteğe bağlı açıklaması ve üst referansı

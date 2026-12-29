@@ -9,11 +9,10 @@ l'installation de Docker Desktop.
 ## Ce dont tu as besoin
 
 - Environ 800 Mo de téléchargement pour Docker Desktop lui-même.
-- Environ 2 Go de disque pour l'image d'Adaptive Learner au premier
-  démarrage (cela n'arrive qu'une fois ; les démarrages suivants sont
-  rapides).
-- Quelques minutes pour la première construction (5-10 minutes, c'est
-  normal).
+- Environ 110-120 Mo de téléchargement plus à peu près 500 Mo de disque
+  pour l'image d'Adaptive Learner au premier démarrage (cela n'arrive
+  qu'une fois ; les démarrages suivants sont rapides et fonctionnent
+  hors ligne).
 
 ## Installer
 
@@ -29,9 +28,10 @@ l'installation de Docker Desktop.
 ## Démarrer le lanceur
 
 Une fois Docker Desktop en cours d'exécution, redémarre le lanceur
-d'Adaptive Learner. Il vérifie d'abord Docker, puis télécharge,
-construit et démarre l'application, et propose enfin un bouton
-"Ouvrir dans le navigateur".
+d'Adaptive Learner. Il vérifie d'abord Docker, puis télécharge et
+démarre l'application, et propose enfin un bouton "Ouvrir dans le
+navigateur". Rien n'est construit sur ta machine - le lanceur récupère
+une image prête à l'emploi et vérifiée.
 
 Si Docker n'est pas encore en cours d'exécution quand tu démarres le
 lanceur, celui-ci affiche un message avec un bouton "Démarrer Docker"
@@ -40,7 +40,8 @@ pour que tu puisses le lancer sans quitter le lanceur.
 Par défaut, l'application en cours d'exécution n'est accessible que
 depuis cet ordinateur (`127.0.0.1`). Elle n'a pas de connexion ;
 l'ouvrir à d'autres appareils est un choix délibéré - voir
-[Démarrer le lanceur de bureau](launcher.md).
+[Démarrer le lanceur de bureau](launcher.md) pour savoir comment et
+quand le faire.
 
 ## Docker est-il sûr à installer ?
 
@@ -59,7 +60,7 @@ ton système d'exploitation, comme n'importe quelle autre application.
 
 - **Le lanceur indique que Docker n'est pas en cours d'exécution.**
   Démarre Docker Desktop, attends l'état "running", puis clique sur
-  "Réessayer".
+  "Vérifier à nouveau".
 - **Le port est déjà utilisé.** Le lanceur le détecte et propose un
   autre port ; accepte la suggestion.
 - **Autre chose s'est mal passé.** Relance le lanceur avec le flag

@@ -98,13 +98,13 @@ Voir [Leçons](../user-guide/lessons.md) pour la vue de l'apprenant.
 - **Contrôle du flux de leçon** : mettre en pause, reprendre à
   l'étape exacte, sauvegarde automatique et un widget des leçons en
   pause sur le tableau de bord.
-- Notes en étoiles de 0 à 3, favoris, suggestions d'étapes
-  suivantes, découpage automatique des leçons trop grandes et liens
-  de retour vers la théorie depuis les exercices.
 - **Bilan de fin de set** : après la dernière leçon d'un set, toutes
   les erreurs du set dans une seule vue : totaux, par leçon, par type
   d'exercice et les éléments que tu rates encore, avec ta dernière
   réponse fausse à côté de la bonne.
+- Notes en étoiles de 0 à 3, favoris, suggestions d'étapes
+  suivantes, découpage automatique des leçons trop grandes et liens
+  de retour vers la théorie depuis les exercices.
 
 Voir [Bilan de fin de set](set-summary.md).
 
@@ -157,8 +157,8 @@ Voir [Créer des leçons](../content-creation/overview.md) et
 
 ## Gestion de contenu
 
-- **Hub de contenu** avec les onglets Découvrir / Mes contenus /
-  Importer, vue liste ou grille et une barre de recherche et de
+- **Hub de contenu** avec les onglets Découvrir / Mon contenu /
+  Importer / Créer, vue liste ou grille et une barre de recherche et de
   filtres (langue, niveau, domaine, confiance, Vérifié par IA).
 - **Ensembles de leçons téléchargeables** depuis des dépôts de
   contenu GitHub publics, mis en cache pour l'usage hors ligne ; des
@@ -196,8 +196,8 @@ Voir [Navigateur de contenu](content-browser.md),
   optionnels, de l'XP bonus de série et la mascotte Lernfunke avec des
   variantes de couleur débloquées par le niveau, les badges ou l'XP.
 - **Arcade** : quatre mini-jeux courts depuis une carte du tableau de
-  bord : Learn Memory avec des paires tirées de tes propres leçons
-  (gratuit), plus Tic-Tac-Toe, Snake et Simon, débloqués avec de l'XP.
+  bord : Memory d'apprentissage avec des paires tirées de tes propres
+  leçons (gratuit), plus Morpion, Snake et Simon, débloqués avec de l'XP.
   Les jeux eux-mêmes ne rapportent pas d'XP.
 - **Avatar** : téléverse une image ou choisis l'une des huit figures
   prédéfinies, avec des cadres décoratifs débloqués par le niveau, la

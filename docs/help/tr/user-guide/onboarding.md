@@ -11,13 +11,13 @@ başlangıç** yalnızca iki alan ister.
 Geri kalan her şey (hedef, zaman çerçevesi, gün başına dakika, dil)
 istediğin zaman değiştirebileceğin makul **varsayılanları** alır.
 
-## Hemen başla ya da profili kur
+## Hemen başla ya da profili ayarla
 
 Gönderdikten sonra uygulama sana iki yol sunar:
 
-- **Hemen başla** - anında Dashboard'a düşersin ve bir ders ya da
+- **Hemen başla** - anında Pano'ya düşersin ve bir ders ya da
   oturum başlatabilirsin.
-- **Profili kur** - **Onboarding yardımcısını** açar: ekran başına bir
+- **Profili ayarla** - **Onboarding yardımcısını** açar: ekran başına bir
   soru (hedef → zaman çerçevesi → gün başına dakika → güncel sorun →
   isteğe bağlı öğrenme türü testi), her biri önceden doldurulmuş,
   böylece "İleri" her zaman çalışır, ayrıca ilerleme çubuğu ve "Geri".
@@ -31,7 +31,7 @@ son adımı üzerinden erişilebilir. Daha fazlası için
 
 Öğrenme türü testini yarıda bırakırsan, uygulama ara durumu (güncel
 soru, önceki yanıtlar, başlangıç zamanı) projeye bağlı olarak hatırlar,
-böylece **kaldığın yerden devam edersin**. Dashboard ve Ayarlar, seni
+böylece **kaldığın yerden devam edersin**. Pano ve Ayarlar, seni
 öğrenme profilini **sürdürmeye, oluşturmaya ya da yeniden yapmaya**
 aktif olarak davet eder. Profil hesaplanır hesaplanmaz ara durum atılır.
 
@@ -41,14 +41,14 @@ aktif olarak davet eder. Profil hesaplanır hesaplanmaz ara durum atılır.
 Bunu doldurursan, ilk yapay zeka oturumu, açık bir "ne üzerinde
 çalışmak istiyorsun?" prompt'u yerine bu somut engelle başlar.
 
-## Subject'ler ve Tag'ler
+## Konular ve etiketler
 
-Projene isteğe bağlı olarak bir **Subject** (seed edilmiş taksonomi
-ağacından bir uzmanlık alanı) ve **Tag'ler** (virgülle ayrılmış serbest
-metin etiketleri) atayabilirsin. Her ikisi de daha sonra Dashboard
-filtre çubuğunda ortaya çıkar; Subject filtresi yalnızca kendi
-Subject'lerini, en sık kullanıma göre sıralanmış olarak listeler. Bir
-dil Subject'i seçen, telaffuz alıştırmasının kilidini açar.
+Projene isteğe bağlı olarak bir **Konu** (seed edilmiş taksonomi
+ağacından bir uzmanlık alanı) ve **Etiketler** (virgülle ayrılmış serbest
+metin etiketleri) atayabilirsin. Her ikisi de daha sonra Pano'nun
+filtre çubuğunda ortaya çıkar; konu filtresi yalnızca kendi konularını,
+en sık kullanıma göre sıralanmış olarak listeler. Bir dil konusu seçen,
+telaffuz alıştırmasının kilidini açar.
 
 ## Projeyi düzenleme
 

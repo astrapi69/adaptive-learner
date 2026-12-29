@@ -59,7 +59,7 @@ prononciation.
 ## Modifier le projet
 
 Les détails du projet ne sont pas gravés dans le marbre. Sur la
-page Curriculum, tu peux ajuster le sujet et l'objectif dès que tu
+page Programme, tu peux ajuster le sujet et l'objectif dès que tu
 découvres ce que tu veux vraiment apprendre. Tu changes la langue
 dans les paramètres.
 

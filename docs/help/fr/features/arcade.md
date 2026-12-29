@@ -20,13 +20,13 @@ dépensant l'XP déjà gagné en apprenant.
 
 | Jeu | Déblocage | Ce que c'est |
 |-----|-----------|---------------|
-| **Mémoire d'apprentissage** | Gratuit | Associez des paires terme/traduction issues de vos propres leçons - le seul jeu avec du vrai contenu d'apprentissage. |
+| **Memory d'apprentissage** | Gratuit | Associez des paires terme/traduction issues de vos propres leçons - le seul jeu avec du vrai contenu d'apprentissage. |
 | **Morpion** | 100 XP | Trois alignés contre l'appli - battable, pas un mur. |
 | **Snake** | 200 XP | Le classique : collecter de la nourriture, grandir, ne pas se mordre. |
 | **Simon** | 300 XP | Répéter une séquence de couleurs croissante ; la longueur cible est configurable. |
 
-L'échelle d'XP est délibérée : la Mémoire d'apprentissage est
-gratuite car elle continue d'enseigner, et les trois jeux purement
+L'échelle d'XP est délibérée : le Memory d'apprentissage est
+gratuit car il continue d'enseigner, et les trois jeux purement
 ludiques coûtent plus cher à mesure qu'ils apportent moins de valeur
 pédagogique - le jeu payant le moins cher (Morpion) se situe juste
 au-dessus du gratuit, Simon tout en haut.

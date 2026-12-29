@@ -3,7 +3,7 @@
 # Progresso
 
 A página de Progresso é a vista detalhada dos seus dados de
-aprendizagem - tudo o que o Dashboard resume, com gráficos e
+aprendizagem - tudo o que o Painel resume, com gráficos e
 tabelas para aprofundar.
 
 ## O que vê
@@ -11,10 +11,10 @@ tabelas para aprofundar.
 Quatro secções, de cima para baixo:
 
 1. **Insights de tendência** - compreensão média, stress médio,
-   total de minutos, dias de sequência. Números que o Dashboard
+   total de minutos, dias de sequência. Números que o Painel
    mostra num mosaico compacto tornam-se aqui linhas rotuladas.
 2. **Distribuição de métodos** - o mesmo gráfico de barras
-   horizontal que o Dashboard, com dicas de ferramentas ao
+   horizontal que o Painel, com dicas de ferramentas ao
    passar o rato mostrando a contagem exata de sessões por
    método.
 3. **Insights de avaliação de passo** - lê a partir das
@@ -75,15 +75,32 @@ exatamente o que foi escrito no diálogo de avaliação de fim
 de sessão. As notas de texto simples legadas
 passam inalteradas.
 
+## Lembrado nas revisões pendentes
+
+O separador **Estatísticas** mostra se ainda sabe algo quando chega a
+altura da revisão:
+
+- **Lembrado nas revisões pendentes** - a percentagem de respostas
+  pendentes que estavam certas sem dica, por exemplo "18 de 24
+  respostas pendentes corretas, sem dica".
+- **Respostas lembradas por hora de estudo** - as mesmas respostas
+  divididas pelo tempo que passou em lições e revisões. Mostra o que o
+  seu tempo de estudo rende, e não apenas quanto tempo gastou.
+
+Cada resposta a uma revisão pendente conta, também a que vem depois de
+um erro. Até responder à primeira revisão pendente, o cartão mostra uma
+aproximação a partir das suas respostas anteriores ou diz que ainda não
+há nenhuma. A nota por baixo do valor diz-lhe qual das duas está a ver.
+
 ## Exportações
 
-Três tipos de exportação via Definições > Dados > Cópia de
+Três tipos de exportação via Configurações > Dados > Cópia de
 segurança e exportação > Exportar, todos
 idênticos em forma nos modos de armazenamento:
 
-- **Relatório de Progresso** - a página de Progresso completa
+- **Relatório de progresso** - a página de Progresso completa
   empacotada num documento Markdown ou PDF.
-- **Detalhe de Sessão** - a transcrição + avaliação + avaliações
+- **Detalhes da sessão** - a transcrição + avaliação + avaliações
   de passo de uma única sessão.
 - **Visão Geral do Currículo** - a árvore de tópicos + resumos
   de lições de um único currículo.

@@ -15,7 +15,9 @@ Una copia de seguridad es un **snapshot completo**: todas las tablas
 de datos (proyectos de aprendizaje, sesiones, progreso de
 lecciones, errores a nivel de elemento, gamificación con
 XP/racha/insignias, misiones, tarjetas de Anki, notas y más)
-**más tus propios conjuntos de contenido y los que descargaste**.
+**más tus propios conjuntos de contenido y los que descargaste**, y
+además un **snapshot de localStorage** (tus contribuciones, rutas de
+aprendizaje propias y preferencias locales).
 
 ### Sets descargados: completos o como referencia
 

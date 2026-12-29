@@ -76,20 +76,20 @@ Três lugares para colocar a chave (maior prioridade ganha):
 uma variável de ambiente `ADAPTIVE_LEARNER_<PROVIDER>_API_KEY`,
 o campo `ai.<provider>.api_key` em
 `~/.config/adaptive_learner/secrets.yaml`, ou a interface de
-Definições. A interface mostra a fonte por fornecedor para que
+Configurações. A interface mostra a fonte por fornecedor para que
 saiba sempre de onde veio a sua chave.
 
 Pode navegar no Currículo, fazer a Avaliação, ver o seu
-Dashboard e até executar a Importação de historial de chat
-sem uma chave de API. A página de Sessão + o passo de análise
-+ as funcionalidades de extração por IA são as que precisam
+Painel e até executar a Importação de historial de chat
+sem uma chave de API. A página de Sessão + o passo de análise +
+as funcionalidades de extração por IA são as que precisam
 de uma chave.
 
 ## Posso usá-lo offline?
 
 Parcialmente. O service worker da PWA armazena em cache os
 ativos estáticos (HTML, JS, CSS, ícones) para que a aplicação
-inicie sem internet. Os dados de sessões passadas e do Dashboard
+inicie sem internet. Os dados de sessões passadas e do Painel
 também carregam do armazenamento local, por isso ler material
 antigo funciona bem.
 
@@ -131,7 +131,7 @@ sessão e inicie uma nova.
 
 Sim, entre outros, por estes caminhos:
 
-- **Backup**: Definições > Dados > Cópia de segurança e
+- **Backup**: Configurações > Dados > Cópia de segurança e
   exportação > Criar backup. Descarrega um ficheiro de cópia de
   segurança `.alb`; pode criar uma cópia de segurança em ambos os
   modos de armazenamento. As suas chaves de API não estão incluídas
@@ -139,7 +139,7 @@ Sim, entre outros, por estes caminhos:
   [Definições](settings.md), na secção "Exportação cifrada de chaves
   (.alk)". A página [Backup e restauro](../features/backup.md) indica
   outros exemplos do que uma cópia de segurança não contém.
-- **Relatórios de Progresso / Sessão / Currículo**: Definições >
+- **Relatórios de Progresso / Sessão / Currículo**: Configurações >
   Dados > Cópia de segurança e exportação > Exportar. Markdown +
   PDF (impressão para PDF do navegador).
 - **Anki .apkg**: reveja os flashcards extraídos pela IA na
@@ -164,7 +164,7 @@ Três integrações da Web Speech API:
   `/pronunciation`, a IA gera uma frase alvo, você fala, e
   uma IA juiz pontua a semelhança + sugere melhorias.
 
-As alternâncias de voz ficam em Definições > Aprendizagem >
+As alternâncias de voz ficam em Configurações > Aprendizagem >
 Leitura em voz alta e ditado. A área oculta-se nos navegadores que
 não suportam a API.
 
@@ -188,7 +188,7 @@ timestamps + preservação de limite de papel para esse formato.
 Ainda não. A aplicação ainda não consegue sincronizar os seus dados
 entre dispositivos: por enquanto não pode emparelhar um dispositivo, e
 sem emparelhamento a sincronização não troca dados. O que vê em
-Definições > Dados > Sincronização depende do modo de armazenamento:
+Configurações > Dados > Sincronização depende do modo de armazenamento:
 
 - No modo Local, esta área não mostra controlos, mas sim o aviso
   "Disponível apenas com o aplicativo para desktop." A versão de

@@ -10,15 +10,15 @@ olmadan da tamamen aynı şekilde çalışır ve bir günü kaçırmak için
 
 ## Nasıl çalışırlar
 
-- Günde en fazla **3 görev** alırsınız; bunlar Gösterge
-  Tablosunda seriniz ile rozetleriniz arasında gösterilir.
+- Günde en fazla **3 görev** alırsınız; bunlar Pano'da
+  seriniz ile rozetleriniz arasında gösterilir.
 - Görevler, uygulamayı 15-30 dakika kullanan herkes için
   **ulaşılabilir** olacak şekilde tasarlanmıştır ve zorluk
   **size uyum sağlar**: yeni bir öğrenci nazik "öğrenme" +
   "keşif" hedefleri alır; hata geçmişiniz oluştukça "inceleme"
   ve "ustalık" görevleri de eklenir.
 - **Deterministiktir**: aynı gün cihazlarınız genelinde size
-  aynı görevleri gösterir ve aynı görev arka arkaya iki kez
+  aynı görevleri gösterir ve aynı görev arka arkaya iki gün
   verilmez.
 - **Günlük plan** açıkken (**Ayarlar > Öğrenme > Motivasyon ve
   rutin**, "Panoda günlük plan"), yeni bir günün görevleri bunun
@@ -27,8 +27,8 @@ olmadan da tamamen aynı şekilde çalışır ve bir günü kaçırmak için
   dakika olduğunda bu süre kadar öğrenmek. Bu görevler ertesi gün
   yeniden gelebilir. Bir günün görevleri belirlendikten sonra o
   gün için değişmez.
-- İlerleme, zaten yaptığınız şeylerden otomatik olarak güncellenir
-  - dersleri tamamlamak, öğeleri incelemek, kelimelere ulaşmak.
+- İlerleme, zaten yaptığınız şeylerden otomatik olarak güncellenir:
+  dersleri tamamlamak, öğeleri tekrar etmek, kelimelerde ustalaşmak.
   Bir görev tamamlandığında bonus **XP** kazanırsınız.
 - Yerel gece yarısında tamamlanmamış görevler sessizce sona erer
   ve yenileri atanır.

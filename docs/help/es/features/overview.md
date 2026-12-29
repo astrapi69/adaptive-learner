@@ -99,13 +99,13 @@ aprendiz.
   la lección ejercitan exactamente las palabras que fallaste.
 - **Control del flujo de la lección**: pausar, reanudar en el paso
   exacto, autoguardado y un widget de lecciones pausadas en el panel.
-- Valoración de 0 a 3 estrellas, favoritos, sugerencias del siguiente
-  paso, división automática de lecciones demasiado grandes y enlaces
-  de vuelta a la teoría desde los ejercicios.
 - **Resumen de finalización de set**: tras la última lección de un set,
   todos los errores del set en una sola vista: totales, por lección,
   por tipo de ejercicio y los elementos que sigues fallando, con tu
   última respuesta incorrecta junto a la correcta.
+- Valoración de 0 a 3 estrellas, favoritos, sugerencias del siguiente
+  paso, división automática de lecciones demasiado grandes y enlaces
+  de vuelta a la teoría desde los ejercicios.
 
 Consulta [Resumen de finalización de set](set-summary.md).
 
@@ -151,14 +151,14 @@ Consulta [Crear lecciones](../content-creation/overview.md) y
   Gemini y Markdown arbitrario o texto pegado.
 - El **análisis con IA** extrae el tema, las debilidades, los
   patrones de error, el método recomendado, el vocabulario y una
-  propuesta de plan de estudios.
+  propuesta de currículo.
 - Un clic siembra un **currículo**, inicia una **sesión dirigida** o
   convierte el análisis en una **lección sin conexión reproducible**.
 
 ## Gestión de contenido
 
-- **Hub de contenido** con las pestañas Descubrir / Mis contenidos /
-  Importar, vista de lista o de cuadrícula y una barra de búsqueda y
+- **Hub de contenido** con las pestañas Descubrir / Mi contenido /
+  Importar / Crear, vista de lista o de cuadrícula y una barra de búsqueda y
   filtros (idioma, nivel, dominio, confianza, verificado por IA).
 - **Conjuntos de lecciones descargables** desde repositorios de
   contenido públicos de GitHub, almacenados en caché para uso sin
@@ -195,8 +195,8 @@ Consulta [Explorador de contenido](content-browser.md),
   racha y la mascota Lernfunke con variantes de color que se
   desbloquean con nivel, insignias o XP.
 - **Arcade**: cuatro minijuegos cortos desde una tarjeta del panel:
-  Learn Memory con parejas de tus propias lecciones (gratis), además de
-  Tic-Tac-Toe, Snake y Simon, que se desbloquean con XP. Los juegos no
+  Memory de aprendizaje con parejas de tus propias lecciones (gratis), además de
+  Tres en raya, Snake y Simon, que se desbloquean con XP. Los juegos no
   dan XP.
 - **Avatar**: sube una imagen o elige una de ocho figuras
   predefinidas, con marcos decorativos que se desbloquean con nivel,

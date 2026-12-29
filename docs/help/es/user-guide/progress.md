@@ -1,7 +1,7 @@
 # Progreso
 
 La página de Progreso es la vista detallada de tus datos de
-aprendizaje: todo lo que el Panel principal resume, con gráficos
+aprendizaje: todo lo que el Panel resume, con gráficos
 y tablas para profundizar.
 
 ## Lo que ves
@@ -10,10 +10,10 @@ Cuatro secciones, de arriba a abajo:
 
 1. **Perspectivas de tendencia** - comprensión media, estrés
    medio, minutos totales, días de racha. Los números que el
-   Panel principal muestra en una ficha compacta aquí se
+   Panel muestra en una ficha compacta aquí se
    convierten en filas etiquetadas.
 2. **Distribución de métodos** - el mismo gráfico de barras
-   horizontal que el Panel principal, con información sobre
+   horizontal que el Panel, con información sobre
    herramientas que muestra el recuento exacto de sesiones por
    método.
 3. **Perspectivas de evaluación de pasos** - lee de las
@@ -73,6 +73,25 @@ bloques de código con resaltado de sintaxis / enlaces: exactamente
 lo que se escribió en el diálogo de calificación al final de la
 sesión. Las notas de texto plano heredadas
 pasan sin cambios.
+
+## Recordado en los repasos pendientes
+
+La pestaña **Estadísticas** muestra si todavía sabes algo cuando le toca
+el repaso:
+
+- **Recordado en los repasos pendientes** - la proporción de respuestas
+  pendientes que fueron correctas sin pista, por ejemplo "18 de 24
+  respuestas pendientes correctas".
+- **Respuestas recordadas por hora de aprendizaje** - las mismas
+  respuestas divididas entre el tiempo que has pasado en lecciones y
+  repasos. Muestra qué aporta tu tiempo de aprendizaje, no solo cuánto
+  tiempo le has dedicado.
+
+Cuenta cada respuesta a un repaso pendiente, también la que sigue a un
+error. Hasta que se responda el primer repaso pendiente, la tarjeta
+muestra una aproximación a partir de tus respuestas anteriores o indica
+que aún no hay ninguna. La nota debajo de la cifra te dice cuál de las dos
+estás viendo.
 
 ## Exportaciones
 

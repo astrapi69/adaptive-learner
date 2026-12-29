@@ -32,10 +32,66 @@ compte une source qui a répondu : tant qu'une source est hors ligne
 ou injoignable, rien ne change. Une sauvegarde conserve un tel
 ensemble en entier, car il ne peut plus être téléchargé.
 
-La bibliothèque intégrée couvre plusieurs ensembles de contenu dans
-différentes langues et domaines. Chaque version en ajoute - voir le
+Quand tu télécharges une nouvelle version d'un ensemble, l'auteur peut
+avoir modifié des exercices que tu apprends déjà. Si cela te coûtait de
+la progression, l'application demande d'abord : elle indique combien de
+cartes de révision et de leçons enregistrées ne correspondent plus.
+**Conserver la progression qui correspond encore** garde la progression
+qui peut être attribuée de façon sûre, **Garder la version actuelle**
+laisse tout en l'état, et **Mettre à jour quand même** télécharge la
+nouvelle version. Les mises à jour automatiques retiennent un tel
+ensemble jusqu'à ce que tu confirmes avec le bouton **Mettre à jour** de
+l'ensemble.
+
+La bibliothèque intégrée continue de s'agrandir dans plusieurs langues
+et domaines ; le navigateur d'ensembles montre le stock actuel. Chaque
+version en ajoute - voir le
 [dépôt d'ensembles](https://github.com/astrapi69/adaptive-learner-content)
 pour le catalogue actuel.
+
+---
+
+## Modes de leçon
+
+Tu peux jouer une seule leçon - ou tout un ensemble - dans différents
+**modes**. Le mode choisi est retenu comme mode par défaut et enregistré
+avec le passage, pour que la progression et les statistiques sachent
+comment tu t'es entraîné :
+
+- **Entraînement** - le mode par défaut, détendu. Toutes les aides
+  restent actives : indices, rappel de théorie, lecture automatique et
+  affichage de la solution.
+- **Examen** - se souvenir dans des conditions réalistes. Les indices, le
+  rappel de théorie, la lecture automatique et l'affichage de la solution
+  sont masqués ; le retour n'arrive qu'à la fin, dans une **vue de
+  résultat** dédiée avec un **verdict réussi/échoué** selon un **seuil de
+  réussite** réglable et des **XP bonus** en cas de réussite. Si
+  l'ensemble apporte ses propres règles d'évaluation, l'examen les
+  utilise à la place de ton seuil : réussi/échoué selon le seuil de
+  l'ensemble, une note, ou un pourcentage avec un seuil recommandé. La
+  vue de résultat indique alors que les règles de l'ensemble ont été
+  appliquées. Avant la première réponse, un avis te rappelle que tu ne
+  vois qu'à la fin si une réponse était juste, et que tu ne peux pas
+  revenir en arrière.
+- **Chronométré** - un compte à rebours par exercice. La difficulté se
+  choisit : **Détendu** (2× temps), **Normal** ou **Rapide** (0,7×
+  temps). Quand le temps est écoulé, la réponse est verrouillée ; à la
+  fin, tu reçois des statistiques de temps (réponses à temps, moyenne /
+  la plus rapide / la plus lente).
+- **Entraîner les erreurs** - rejoue seulement les exercices que tu as
+  ratés auparavant. L'entrée n'apparaît que lorsque tu as des erreurs à
+  retravailler.
+- **Inversé** - inverse le sens de l'exercice (p. ex. produire au lieu de
+  reconnaître). Les types d'exercice qui ne peuvent pas être inversés
+  s'affichent dans leur format d'origine.
+- **Aléatoire** - mélange l'ordre, pour que tu ne puisses pas compter sur
+  la simple mémoire musculaire.
+- **Infini** - enchaîne les exercices sans s'arrêter, pour un
+  entraînement sans fin fixée.
+
+Tu peux définir un **mode par défaut** (ainsi que le seuil de réussite de
+l'examen et la difficulté du mode chronométré) sous **Paramètres →
+Apprentissage**.
 
 ---
 
@@ -48,7 +104,7 @@ te guide pas à pas à travers chaque carte et chaque exercice :
    « Suivant » quand tu es prêt.
 2. **Exercices** : vérifient ce que tu as retenu. Les types de
    base :
-   - **Associer** - touche une tuile, puis sa partenaire dans
+   - **Association** - touche une tuile, puis sa partenaire dans
      l'autre colonne (mot ↔ traduction) ; tu peux commencer d'un
      côté comme de l'autre.
      Les deux tuiles d'une paire trouvée partagent une **couleur
@@ -67,10 +123,8 @@ te guide pas à pas à travers chaque carte et chaque exercice :
      l'indice.
    - **Texte libre** - tape la réponse.
    - **Tuiles de mots** - assemble une phrase à partir de tuiles.
-   - **Texte à trous** - remplis les trous d'une phrase, au clavier,
-     en choisissant une option ou avec une
-     [banque de mots](#word-bank) (aussi généré de manière ciblée à
-     partir de tes erreurs, voir ci-dessous).
+   - **Texte à trous** - remplis les trous d'une phrase (aussi généré
+     de manière ciblée à partir de tes erreurs, voir ci-dessous).
    - **Choix multiple** - choisis une ou (selon la tâche)
      plusieurs bonnes réponses.
 
@@ -84,6 +138,18 @@ petit badge indique le niveau (**Facile / Moyen / Difficile**).
 C'est de la pure transparence : tu vois pourquoi le générateur
 adaptatif peut proposer une carte plus tôt ou plus souvent - le
 badge ne change ni la notation ni l'ordre.
+
+Un trou d'un **texte à trous** existe en quatre variantes : *saisir* la
+réponse, *choisir* une option dans une liste, remplir les trous avec une
+[banque de mots](#word-bank) ou - quand plusieurs réponses sont justes -
+**« sélectionner tout ce qui convient »** (un trou à choix multiple avec
+des cases à cocher, compté juste seulement si tu choisis exactement
+l'ensemble correct, ni plus ni moins). La variante à plusieurs réponses
+permet aux auteurs d'écrire des questions comme *« Lesquels sont
+premiers ? 2, 4, 5, 9 »* sans type d'exercice « choix multiple » séparé.
+Quand tu construis toi-même une leçon, tu choisis dans l'éditeur
+d'exercices entre la saisie, le choix d'une option et la banque de mots,
+et tu y saisis les mauvaises réponses.
 
 Une barre de progression en haut suit ta position dans la leçon.
 Tu peux t'arrêter à tout moment - ta progression est enregistrée
@@ -156,6 +222,12 @@ leçon ; si « Lecture automatique » est activée, la leçon suivante est de
 nouveau lue à voix haute. Pour la désactiver durablement, utilise
 l'interrupteur **« Lecture automatique »**.
 
+Si ton appareil et ton navigateur n'ont pas de voix pour la langue de la
+leçon, les boutons de lecture sont désactivés et indiquent **« Aucune
+voix disponible pour ... »**. Installe une voix pour cette langue dans
+les paramètres de ton système d'exploitation, puis recharge
+l'application.
+
 ### Le récapitulatif
 
 Lorsque le dernier exercice est terminé, le **récapitulatif de la
@@ -183,6 +255,19 @@ leçon** apparaît :
 Si tu obtiens 3 étoiles du premier coup, une petite animation de
 célébration se joue. (Si tu as activé le réglage du système
 « réduire les animations », l'animation le respecte.)
+
+### Configurer le récapitulatif
+
+Sous **Paramètres → Apprentissage**, tu choisis quelles sections le
+récapitulatif de fin de leçon affiche et dans quel ordre. Les sections
+sont : Résultat et statistiques, Récompense d'XP, Rappel des favoris,
+Partager le résultat, Aperçu des réponses, Export du résultat, « Pourquoi
+tu les as ratés », le tour de correction et Suggestions d'étapes
+suivantes. Seuls le résultat et la récompense d'XP sont activés par
+défaut : la vue compacte, qui tient sur un écran de téléphone. Tout le
+reste s'ouvre avec le bouton **« Évaluation détaillée »** juste sous le
+titre, sans modifier le réglage. Les actions pour continuer restent
+toujours visibles.
 
 ### Exporter le résultat
 
@@ -220,7 +305,7 @@ montre :
 
 - Combien d'éléments sont à échéance
 - Combien sont **en retard** (après la date de révision planifiée)
-- Un bouton **Réviser maintenant**, qui ouvre une mini-session
+- Un bouton **Ouvrir la session de révision**, qui ouvre une mini-session
   ciblée sous `/review/:setId`
 
 La planification utilise trois niveaux, en fonction du nombre de
@@ -237,6 +322,17 @@ Au sein de la file, les entrées se trient ainsi : **les en retard
 d'abord**, puis par **nombre d'erreurs décroissant**, puis par
 **erreur la plus récente d'abord**. Ainsi, les éléments avec
 lesquels tu luttes le plus remontent en haut.
+
+### Bonus du mode examen
+
+Répondre correctement à un élément en **mode examen** prouve mieux que tu
+l'as retenu que d'y répondre dans un entraînement détendu : tu t'en es
+souvenu sous pression, sans retour immédiat. Un élément réussi en examen
+obtient donc un **intervalle plus long jusqu'à la prochaine révision**
+que la même bonne réponse en mode entraînement. (C'est l'inverse de
+l'utilisation d'un indice, qui *raccourcit* l'intervalle.) Le bonus
+s'applique dans les deux modes de stockage : ceux qui apprennent
+seulement dans le navigateur obtiennent donc la même planification.
 
 ---
 
@@ -271,7 +367,7 @@ intactes.
 Lorsque tu termines une session de révision, la même machinerie
 d'évaluation + étoiles + suivi des éléments s'exécute. Maîtrise 50
 éléments par la révision et tu gagnes le badge **Maître de la
-révision**.
+Révision**.
 
 ## Tour de correction en fin de leçon
 
@@ -320,7 +416,7 @@ disparaît. Dans l'**évaluation détaillée**, l'aperçu des réponses et
 ## Retour visuel par diff
 
 Les réponses fausses de
-texte libre et de tuiles de mots affichent désormais une **diff au
+texte libre et de tuiles de mots affichent une **diff au
 niveau des jetons** entre ta saisie et la réponse canonique. Trois
 couleurs, jamais la couleur seule :
 
@@ -355,11 +451,11 @@ Chaque leçon terminée gagne des XP selon une formule en étoiles :
 
 Quatre nouveaux badges se débloquent autour des leçons :
 
-- **Première leçon** - termine ta première leçon de contenu.
-- **10 leçons terminées** - termine 10 leçons de contenu.
-- **Série de 3 étoiles** - obtiens trois leçons de suite avec 3
+- **Première Leçon** - termine ta première leçon de contenu.
+- **10 Leçons Terminées** - termine 10 leçons de contenu.
+- **Série de 3 Étoiles** - obtiens trois leçons de suite avec 3
   étoiles.
-- **Maître de la révision** - maîtrise 50 éléments par la
+- **Maître de la Révision** - maîtrise 50 éléments par la
   répétition espacée.
 
 Les achèvements de leçon comptent aussi pour ta **série

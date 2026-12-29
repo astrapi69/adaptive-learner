@@ -16,6 +16,8 @@ données (projets d'apprentissage, sessions, progression des
 leçons, erreurs au niveau des éléments, gamification avec
 XP/série/badges, missions, cartes Anki, notes et plus encore)
 **plus tes propres ensembles de contenu et ceux que tu as téléchargés**.
+S'y ajoute un **instantané du localStorage** (tes contributions, tes
+parcours d'apprentissage personnalisés et tes préférences locales).
 
 ### Ensembles téléchargés : en entier ou comme référence
 

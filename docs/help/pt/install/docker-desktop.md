@@ -8,10 +8,9 @@ em execução. Este guia acompanha-te na instalação do Docker Desktop.
 ## O que precisas
 
 - Cerca de 800 MB de download para o próprio Docker Desktop.
-- Cerca de 2 GB de disco para a imagem do Adaptive Learner na primeira
-  execução (isto acontece uma única vez; os arranques seguintes são
-  rápidos).
-- Alguns minutos para o primeiro build (5-10 minutos é normal).
+- Cerca de 110-120 MB de download e aproximadamente 500 MB de disco para
+  a imagem do Adaptive Learner na primeira execução (isto acontece uma
+  única vez; os arranques seguintes são rápidos e funcionam offline).
 
 ## Instalar
 
@@ -27,18 +26,20 @@ em execução. Este guia acompanha-te na instalação do Docker Desktop.
 ## Iniciar o launcher
 
 Assim que o Docker Desktop estiver a correr, inicia novamente o launcher
-do Adaptive Learner. Ele verifica primeiro o Docker, depois descarrega,
-constrói e inicia a aplicação e, por fim, oferece um botão
-"Abrir no browser".
+do Adaptive Learner. Ele verifica primeiro o Docker, depois descarrega e
+inicia a aplicação e, por fim, oferece um botão "Open in browser". Nada é
+construído no teu computador - o launcher obtém uma imagem já pronta e
+verificada.
 
 Se o Docker ainda não estiver a correr quando inicias o launcher, ele
-mostra um aviso com um botão "Iniciar o Docker" para que possas
+mostra um aviso com um botão "Start Docker" para que possas
 arrancá-lo sem sair do launcher.
 
 Por omissão, a aplicação em execução só é acessível a partir deste
 computador (`127.0.0.1`). Não tem início de sessão; abri-la a outros
 dispositivos é um passo deliberado - ver
-[Iniciar o launcher de desktop](launcher.md).
+[Iniciar o launcher de desktop](launcher.md) para saberes como e quando
+fazê-lo.
 
 ## É seguro instalar o Docker?
 
@@ -56,7 +57,7 @@ teu sistema operativo, tal como qualquer outra aplicação.
 
 - **O launcher diz que o Docker não está a correr.** Inicia o Docker
   Desktop e espera pelo estado "running", depois clica em
-  "Tentar novamente".
+  "Verificar novamente".
 - **A porta já está a ser usada.** O launcher deteta isto e oferece uma
   porta alternativa; aceita a sugestão.
 - **Algo mais correu mal.** Volta a executar o launcher com o flag

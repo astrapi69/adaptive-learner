@@ -11,15 +11,33 @@
 El lanzador de escritorio es la forma más sencilla de ejecutar Adaptive
 Learner **con su propio backend** en tu equipo. Es una pequeña ventana
 que se encarga de todo lo demás por ti: comprueba que Docker está en
-ejecución, descarga y compila la imagen de la app en el primer inicio
-(una sola vez, 5-10 minutos es normal), arranca los contenedores y luego
-abre la app en tu navegador en `http://localhost:8501`. Desde la misma
-ventana también puedes detener la app, cambiar el puerto o desinstalarlo
-todo.
+ejecución, descarga en el primer inicio la imagen ya preparada de la app
+desde el registro de GitHub (unos 110-120 MB, unos minutos con una
+conexión normal; no se compila nada en tu equipo), arranca el contenedor
+y luego abre la app en tu navegador en `http://localhost:8501`. Desde la
+misma ventana también puedes detener la app, cambiar el puerto,
+actualizar o desinstalarlo todo.
+
+## Las tres formas de instalar
+
+| Forma | Para quién | Qué ocurre |
+|-------|------------|------------|
+| **Lanzador (estándar)** | Todo el mundo | Descarga la imagen publicada de `ghcr.io/astrapi69/adaptive-learner` y la ejecuta. Esta página. |
+| **Sin registro (archivo)** | Equipos sin acceso al registro | Previsto para una versión futura: un archivo de imagen por arquitectura junto al lanzador en la página de la versión, que se carga EN la referencia fijada en lugar de descargarse del registro. Aún no se publica: por ahora ninguna página de versión contiene este archivo. |
+| **Desde el código fuente (desarrolladores)** | Quienes compilan por su cuenta | Clona el repositorio y usa después `install.sh` o el stack de Compose. Compila localmente; esta versión no cambia nada aquí. |
+
+El **programa descargado no tiene, a propósito, ningún icono en la
+bandeja del sistema**: al cerrar la ventana, allí el lanzador siempre se
+cierra. La app sigue ejecutándose en Docker y vuelve a estar disponible
+enseguida en el próximo inicio. Solo una instalación desde el código
+fuente puede añadir el icono de la bandeja, y entonces cerrar la ventana
+la minimiza a la bandeja en lugar de salir.
 
 El puerto es **8501** de forma predeterminada y se puede cambiar en la
 ventana del lanzador; si está ocupado, el lanzador recurre a un puerto
-libre.
+libre. Si usas el modo de almacenamiento del navegador, cambiar el puerto
+también cambia dónde están tus datos; lee [Cambiar el
+puerto](changing-the-port.md) antes de hacerlo.
 
 ## Quién puede acceder a la aplicación
 
@@ -38,7 +56,7 @@ en ella tendrán el mismo acceso que tú.
 ## Requisito previo: Docker - el lanzador lo comprueba por sí mismo
 
 El lanzador requiere un Docker en ejecución, porque la propia app se
-ejecuta como un grupo de contenedores. **No** necesitas verificar nada
+ejecuta en un contenedor. **No** necesitas verificar nada
 manualmente: al iniciarse, el lanzador comprueba por sí mismo si Docker
 está instalado y en ejecución, también encuentra un Docker que se
 ejecuta bajo un contexto de Docker distinto (como Docker Desktop para
@@ -51,11 +69,11 @@ Los mensajes del lanzador y lo que significan:
 | Mensaje | Significado | Solución |
 |---------|-------------|----------|
 | "Docker no está instalado (docker no está en el PATH)." | No se encontró el comando `docker`. | [Instalar Docker Desktop](docker-desktop.md). El lanzador muestra el enlace de instalación directamente. |
-| "Docker está instalado pero no iniciado." o "Docker no está en ejecución. Contexto comprobado '...' (...): ..." | El servicio de Docker no está en ejecución en este momento; la forma detallada nombra el contexto probado, el socket y el error original de Docker. | Haz clic en el botón **"Iniciar Docker"** del lanzador (Linux) o abre Docker Desktop (macOS/Windows), luego **"Reintentar"**. |
-| "Docker está instalado, pero no tienes permiso." | Tu usuario no está en el grupo `docker` (Linux). | El lanzador muestra el comando exacto; después cierra sesión y vuelve a iniciarla. |
-| "Docker no responde." | Lo más probable es que Docker aún se esté iniciando (típico justo después de abrir Docker Desktop). | Espera un momento y luego **"Reintentar"**. |
-| "Docker se ejecuta mediante el contexto '...' - el contexto activo no era accesible, el lanzador se conectó automáticamente." | Solo informativo: Docker se ejecutaba bajo un contexto distinto, el lanzador lo encontró y lo usa. | Nada que hacer. |
-| "Docker Desktop está instalado pero no en el PATH." | La app de Docker Desktop está presente, pero su herramienta de línea de comandos (todavía) no es accesible. | Inicia Docker Desktop mediante el botón del lanzador y espera un momento. |
+| "Docker está instalado pero no iniciado." o "Docker no está en ejecución. Contexto comprobado '...' (...): ..." | El servicio de Docker no está en ejecución en este momento; la forma detallada nombra el contexto probado, el socket y el error original de Docker. | Haz clic en el botón **"Iniciar Docker"** del lanzador (Linux) o abre Docker Desktop (macOS/Windows), luego **"Comprobar de nuevo"**. |
+| "Docker está en ejecución, pero tu usuario no tiene permiso ..." | Tu usuario no está en el grupo `docker` (Linux). | El lanzador muestra el comando exacto; después cierra sesión y vuelve a iniciarla. |
+| "Docker no responde." | Lo más probable es que Docker aún se esté iniciando (típico justo después de abrir Docker Desktop). | Espera un momento y luego **"Comprobar de nuevo"**. |
+| "Docker está en ejecución a través del contexto '...' - el contexto activo no era accesible, el lanzador se conectó automáticamente." | Solo informativo: Docker se ejecutaba bajo un contexto distinto, el lanzador lo encontró y lo usa. | Nada que hacer. |
+| "Docker Desktop está instalado pero no está en el PATH." | La app de Docker Desktop está presente, pero su herramienta de línea de comandos (todavía) no es accesible. | Inicia Docker Desktop mediante el botón del lanzador y espera un momento. |
 
 La detección de contextos con mensajes detallados se incluye a partir de
 la versión del lanzador posterior a docker-app-launcher#26; las
@@ -167,6 +185,14 @@ Errores frecuentes:
    garantía: el sistema no puede confirmarte de dónde viene el archivo;
    una suma que coincide, sí.
 
+
+> **Nota para usuarios técnicos.** `xattr -d com.apple.quarantine <archivo>`
+> también quita el bloqueo desde la línea de comandos. A propósito NO es
+> el camino de arriba: enseñar a la gente a eliminar un aviso de malware
+> con un comando de terminal es justo lo que un atacante pide a su
+> víctima. Úsalo solo si entiendes lo que hace y has verificado la suma
+> de comprobación.
+
 ## Windows
 
 1. Verifica la suma de comprobación (PowerShell, ambos archivos en la
@@ -183,14 +209,32 @@ Errores frecuentes:
    inicio, SmartScreen advierte ("Windows protegió su PC"): haz clic en
    **Más información** y luego en **Ejecutar de todas formas**.
 
+## Limpieza
+
+Cuando el lanzador encuentra contenedores o imágenes que quedaron de una
+instalación anterior, ofrece **Limpiar ahora**. Eso libera espacio en el
+disco. Tu progreso se conserva: la app instalada por el lanzador lo guarda
+en un volumen de Docker, que la limpieza no elimina.
+
+!!! warning "Linux: lanzador 2.20.0 y anteriores, con una instalación desde el código fuente"
+    Estos lanzadores ofrecían también como restos las carpetas de una
+    instalación desde el código fuente. **Limpiar ahora** borraba entonces
+    `~/.local/share/adaptive_learner` (la base de datos),
+    `~/.config/adaptive_learner` (las claves de IA) y
+    `~/adaptive_learner`. Si también ejecutas la app desde el código
+    fuente, usa un lanzador más reciente antes de limpiar.
+
 ## Si algo sale mal
 
 - El propio lanzador muestra un diálogo de aviso cuando Docker no está
   en ejecución y ofrece iniciar Docker Desktop.
-- El primer inicio descarga y compila la imagen de la app; la lista de
-  pasos en la ventana del lanzador (Check Docker / Download / Build /
-  Start / Ready) muestra el progreso. Los inicios posteriores son
-  rápidos.
+- El primer inicio descarga la imagen de la app; la lista de pasos en la
+  ventana del lanzador muestra el progreso y se ve cada megabyte
+  descargado, nunca una larga espera en silencio. Los inicios posteriores
+  son rápidos y funcionan sin conexión.
+- `--doctor` en la línea de comandos muestra un único informe de
+  preparación: configuración, Docker, herramientas, puerto y estado, todos
+  los requisitos de una sola pasada.
 - Mientras la app está en ejecución, siempre puedes acceder a ella en
   `http://localhost:8501` (o el puerto que hayas cambiado); el botón
   "Abrir en el navegador" del lanzador hace lo mismo.

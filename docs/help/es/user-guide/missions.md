@@ -10,7 +10,7 @@ simplemente trae un conjunto nuevo.
 ## Cómo funcionan
 
 - Recibes hasta **3 misiones** al día, mostradas en el Panel
-  principal entre tu racha y tus insignias.
+  entre tu racha y tus insignias.
 - Las misiones son **alcanzables** para cualquiera que use la
   aplicación entre 15 y 30 minutos, y la dificultad **se adapta**
   a ti: un aprendiz nuevo recibe objetivos suaves de «aprendizaje»

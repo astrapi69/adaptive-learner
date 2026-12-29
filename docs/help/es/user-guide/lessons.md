@@ -31,11 +31,65 @@ que respondió: mientras una fuente está sin conexión o no se puede
 alcanzar, no cambia nada. Una copia de seguridad guarda ese conjunto
 completo, porque ya no se puede volver a descargar.
 
-La biblioteca incluida abarca varios conjuntos de contenido en
-distintos idiomas y dominios. Cada versión añade más: consulta
-el
+Cuando descargas una nueva versión de un conjunto, es posible que el
+autor haya cambiado ejercicios que ya estás aprendiendo. Si eso te
+costara progreso, la app pregunta antes: indica cuántas tarjetas de
+repaso y lecciones guardadas dejan de coincidir. **Conservar el progreso
+que sigue coincidiendo** mantiene el progreso que se puede asignar con
+seguridad, **Conservar la versión actual** lo deja todo como está y
+**Actualizar de todos modos** descarga la nueva versión. Las
+actualizaciones automáticas retienen ese conjunto hasta que lo confirmes
+con el botón **Actualizar** del conjunto.
+
+La biblioteca incluida sigue creciendo en varios idiomas de contenido y
+dominios; el explorador de conjuntos muestra el inventario actual. Cada
+versión añade más: consulta el
 [repo de conjuntos](https://github.com/astrapi69/adaptive-learner-content)
 para ver el catálogo actual.
+
+---
+
+## Modos de lección
+
+Puedes hacer una sola lección, o un conjunto entero, en distintos
+**modos**. El modo elegido se recuerda como predeterminado y se guarda
+con el intento, de modo que el progreso y las estadísticas saben cómo
+has practicado:
+
+- **Práctica** - el modo relajado predeterminado. Todas las ayudas
+  siguen activas: pistas, repaso de teoría, lectura automática y mostrar
+  la solución.
+- **Examen** - recuperar lo aprendido en condiciones realistas. Las
+  pistas, el repaso de teoría, la lectura automática y la solución quedan
+  ocultos; los comentarios se aplazan hasta el final, donde obtienes una
+  **vista de resultado** propia con un **veredicto de aprobado o
+  suspenso** según un **umbral para aprobar** configurable y una
+  recompensa de **XP extra** por aprobar. Si el conjunto trae sus propias
+  reglas de evaluación, el examen las usa en lugar de tu umbral:
+  aprobado/suspenso con la marca del conjunto, una nota o un porcentaje
+  con una marca recomendada. La vista de resultado indica entonces que se
+  aplicaron las reglas del conjunto. Antes de la primera respuesta, un
+  aviso te recuerda que solo verás al final si una respuesta era correcta
+  y que no puedes volver atrás.
+- **Con tiempo** - una cuenta atrás por ejercicio. Puedes elegir la
+  dificultad: **Relajado** (2× tiempo), **Normal** o **Rápido** (0,7×
+  tiempo). Cuando se acaba el tiempo, la respuesta se bloquea; al final
+  obtienes estadísticas de tiempo (respondidos a tiempo, media / más
+  rápido / más lento).
+- **Entrenar errores** - repite solo los ejercicios que antes
+  respondiste mal. La entrada está condicionada y aparece cuando tienes
+  errores que entrenar.
+- **Inverso** - invierte la dirección del ejercicio (p. ej. producir en
+  lugar de reconocer). Los tipos de ejercicio que no se pueden invertir
+  se muestran en su formato original.
+- **Aleatorio** - intercala y mezcla el orden para que no puedas confiar
+  en la pura memoria muscular.
+- **Infinito** - sigue ofreciendo ejercicios de forma continua para una
+  práctica sin final fijo.
+
+Puedes establecer un **modo predeterminado** (y el umbral para aprobar
+el examen y la dificultad del modo con tiempo) en **Ajustes →
+Aprendizaje**.
 
 ---
 
@@ -48,7 +102,7 @@ guía paso a paso por cada tarjeta y ejercicio:
    "Siguiente" cuando estés listo.
 2. Los **ejercicios** comprueban lo que has recordado. Los tipos
    principales:
-   - **Asociar** - toca una ficha y luego su pareja en la otra
+   - **Emparejamiento** - toca una ficha y luego su pareja en la otra
      columna (palabra ↔ traducción); puedes empezar por
      cualquiera de los dos lados. Las
      dos fichas de una pareja encontrada comparten un **color
@@ -66,10 +120,9 @@ guía paso a paso por cada tarjeta y ejercicio:
      pista.
    - **Texto libre** - escribe la respuesta.
    - **Fichas de palabras** - compón una frase a partir de fichas.
-   - **Texto con huecos** - completa los huecos de una frase,
-     escribiendo, eligiendo una opción o con un
-     [banco de palabras](#word-bank) (también se genera
-     específicamente a partir de tus errores, ver más abajo).
+   - **Texto con huecos** - completa los huecos de una frase
+     (también se genera específicamente a partir de tus errores, ver
+     más abajo).
    - **Opción múltiple** - elige una o (según la tarea) varias
      respuestas correctas.
 
@@ -83,6 +136,18 @@ una pequeña insignia indica el nivel (**Fácil / Media /
 Difícil**). Es pura transparencia: puedes ver por qué el generador
 adaptativo puede proponer una tarjeta antes o con más frecuencia -
 la insignia no cambia ni la puntuación ni el orden.
+
+Un hueco de un **texto con huecos** puede ser de cuatro formas: *escribir*
+la respuesta, *elegir* una opción de una lista, llenar los huecos con un
+[banco de palabras](#word-bank) o, cuando hay varias respuestas correctas,
+**"selecciona todas las que correspondan"** (un hueco de selección
+múltiple con casillas que solo cuenta como correcto si eliges exactamente
+el conjunto correcto, ni más ni menos). La variante de varias respuestas
+permite a los autores escribir preguntas como *"¿Cuáles de estos son
+primos? 2, 4, 5, 9"* sin un tipo de ejercicio de "opción múltiple" aparte.
+Cuando construyes tú mismo una lección, eliges en el editor de ejercicios
+entre escribir, elegir una opción y el banco de palabras, e introduces
+allí las respuestas incorrectas.
 
 Una barra de progreso en la parte superior sigue cuánto has
 avanzado en la lección. Puedes parar en cualquier momento: tu
@@ -139,7 +204,7 @@ repetición de errores ("Repetir errores").
 - **Ver ejemplo:** un paso de teoría puede llevar un enlace
   opcional a un ejemplo detallado, que aparece como botón "Ver
   ejemplo".
-- **Volver a leer la teoría:** un ejercicio muestra un enlace
+- **Releer la teoría:** un ejercicio muestra un enlace
   discreto a la teoría precedente más cercana; desde ahí, "Volver
   al ejercicio" te lleva de nuevo a la tarea. Así consultas una
   regla sin perder el hilo.
@@ -154,6 +219,11 @@ siguiente. La **X** termina la lectura para esta lección; con "Lectura
 automática" activada, la siguiente lección vuelve a leerse en voz alta.
 Para desactivarla de forma permanente, usa el interruptor **"Lectura
 automática"**.
+
+Si tu dispositivo y tu navegador no tienen ninguna voz para el idioma de
+la lección, los botones de lectura están desactivados e indican **"No hay
+voz disponible para ..."**. Instala una voz para ese idioma en los ajustes
+de tu sistema operativo y luego vuelve a cargar la app.
 
 ### El resumen
 
@@ -182,6 +252,18 @@ lección**:
 Si logras 3 estrellas al primer intento, se reproduce una pequeña
 animación de celebración. (Si tienes activado el ajuste del SO
 "reducir movimiento", la animación lo respeta.)
+
+### Configurar el resumen
+
+Tú eliges qué secciones muestra el resumen al final de la lección y en
+qué orden, en **Ajustes → Aprendizaje**. Las secciones son: Resultado y
+estadísticas, Recompensa de XP, Aviso de favoritos, Compartir resultado,
+Resumen de respuestas, Exportar resultado, "Por qué fallaste estas", la
+ronda de corrección y Sugerencias de próximos pasos. Solo el resultado y
+la recompensa de XP están activados por defecto: la vista compacta que
+cabe en una pantalla de móvil. Todo lo demás se abre con el botón
+**"Evaluación detallada"**, justo debajo del título, sin cambiar el
+ajuste. Las acciones para continuar permanecen visibles en todo momento.
 
 ### Exportar el resultado
 
@@ -213,7 +295,7 @@ a bajar** a la cola. Un dominio fallado es un dominio olvidado.
 ## La cola de repaso
 
 Cuando tienes uno o más elementos que necesitan repaso, aparece la
-**tarjeta de repaso** en el Dashboard. Muestra:
+**tarjeta de repaso** en el Panel. Muestra:
 
 - Cuántos elementos están pendientes
 - Cuántos están **vencidos** (pasada la fecha de repaso prevista)
@@ -235,6 +317,17 @@ vencidas**, luego por **número de errores en orden descendente**,
 luego por **error más reciente primero**. Así suben los elementos
 con los que más te cuesta.
 
+### Bonificación del modo examen
+
+Responder correctamente un elemento en el **modo Examen** es una prueba
+más sólida de que lo recuerdas que acertarlo en la práctica relajada: lo
+recordaste bajo presión y sin comentarios inmediatos. Por eso, un
+elemento acertado en un examen obtiene un **intervalo más largo hasta el
+próximo repaso** que la misma respuesta correcta en el modo Práctica. (Es
+el reflejo de usar una pista, que *acorta* el intervalo.) La bonificación
+vale en ambos modos de almacenamiento, así que quienes aprenden solo en
+el navegador tienen la misma programación.
+
 ---
 
 ## Sesiones de repaso
@@ -244,7 +337,7 @@ Una sesión de repaso en `/review/:setId` sintetiza una
 superiores de tu cola. Estrategia mixta:
 
 - Si fallaste originalmente una palabra en un ejercicio de
-  **asociación** o de **elección de imagen**, haces exactamente ese
+  **emparejamiento** o de **elección de imagen**, haces exactamente ese
   ejercicio de nuevo (con una mezcla nueva, no solo memoria
   muscular).
 - Si fallaste algo en **texto libre** o **fichas de palabras**, el
@@ -259,14 +352,14 @@ superiores de tu cola. Estrategia mixta:
 
 Cada paso de un repaso procede de una de tus lecciones. Si esa
 lección tiene una parte de teoría antes del ejercicio, el paso
-muestra **«Releer la teoría»**: abre la teoría de esa lección, con
+muestra **"Releer la teoría"**: abre la teoría de esa lección, con
 su título, en una ventana. Al cerrarla vuelves al mismo paso, con
 tu respuesta y tu progreso intactos.
 
 Cuando completas una sesión de repaso, se ejecuta la misma
 maquinaria de valoración + estrellas + seguimiento de elementos.
 Domina 50 elementos mediante repasos y consigues la insignia
-**Maestro del repaso**.
+**Maestro del Repaso**.
 
 ## Ronda de corrección al final de la lección
 
@@ -313,7 +406,7 @@ error corregido sigue apareciendo ahí.
 ## Feedback visual de diferencias
 
 Las respuestas incorrectas de
-texto libre y de fichas de palabras muestran ahora una
+texto libre y de fichas de palabras muestran una
 **diferencia a nivel de token** entre tu entrada y la respuesta
 canónica. Tres colores, nunca solo color:
 
@@ -349,12 +442,12 @@ Cada lección completada otorga XP según una fórmula de estrellas:
 
 Cuatro insignias nuevas se desbloquean en torno a las lecciones:
 
-- **Primera lección** - completa tu primera lección de contenido.
+- **Primera Lección** - completa tu primera lección de contenido.
 - **10 lecciones completadas** - completa 10 lecciones de
   contenido.
-- **Racha de 3 estrellas** - logra tres lecciones seguidas con 3
+- **Racha de 3 Estrellas** - logra tres lecciones seguidas con 3
   estrellas.
-- **Maestro del repaso** - domina 50 elementos mediante repetición
+- **Maestro del Repaso** - domina 50 elementos mediante repetición
   espaciada.
 
 Las lecciones completadas también cuentan para tu **racha

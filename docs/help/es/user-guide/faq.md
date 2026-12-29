@@ -74,11 +74,13 @@ Hay tres lugares donde poner la clave (la prioridad más alta
 gana): una variable de entorno `ADAPTIVE_LEARNER_<PROVEEDOR>_API_KEY`,
 el campo `ai.<proveedor>.api_key` en
 `~/.config/adaptive_learner/secrets.yaml`, o la interfaz de
-Ajustes. La interfaz muestra la fuente por proveedor para que
+Ajustes (que guarda en ese mismo archivo, cifrada).
+
+La interfaz muestra la fuente por proveedor para que
 siempre sepas de dónde viene tu clave.
 
-Puedes navegar por el Plan de estudios, realizar la Evaluación,
-ver tu Panel principal e incluso ejecutar la Importación del
+Puedes navegar por el Currículo, realizar la Evaluación,
+ver tu Panel e incluso ejecutar la Importación del
 historial de chat sin una clave API. La página de Sesión, el paso
 de análisis y las funciones de extracción con IA son las que
 necesitan una clave.
@@ -88,7 +90,7 @@ necesitan una clave.
 Parcialmente. El service worker de la PWA almacena en caché los
 recursos estáticos (HTML, JS, CSS, iconos) para que la aplicación
 se inicie sin internet. Los datos de sesiones pasadas y del Panel
-principal también se cargan desde el almacenamiento local, por lo
+también se cargan desde el almacenamiento local, por lo
 que consultar material antiguo funciona bien.
 
 **Las sesiones en vivo siguen necesitando conexión** porque el
@@ -172,8 +174,8 @@ chat pegadas o subidas de ChatGPT, Claude.ai (tanto la exportación
 masiva en JSON como la exportación de una conversación individual
 en Markdown), Gemini y Markdown arbitrario. El analizador extrae
 tu tema, puntos débiles, patrones de errores, método recomendado,
-vocabulario (para conversaciones de idiomas) y un plan de estudios
-sugerido. Un clic inicia un Plan de estudios y comienza una sesión
+vocabulario (para conversaciones de idiomas) y un currículo
+sugerido. Un clic crea un Currículo y comienza una sesión
 dirigida a partir del análisis.
 
 La exportación Markdown por conversación de Claude.ai es un caso

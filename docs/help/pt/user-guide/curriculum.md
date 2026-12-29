@@ -76,8 +76,8 @@ simples legado passa verbatim.
 As sessões podem ser semeadas a partir de uma importação de
 historial de chat ou do zero. O analisador de conversa
 (`/api/imports`) extrai um campo `suggested_curriculum`; um
-clique na importação analisada semeia um Currículo com tópicos
-+ lições que correspondem às lacunas identificadas pela IA.
+clique na importação analisada semeia um Currículo com tópicos +
+lições que correspondem às lacunas identificadas pela IA.
 
 A IA de sessão não puxa ainda automaticamente o conteúdo de
 lições individuais para o prompt do sistema - é uma retenção

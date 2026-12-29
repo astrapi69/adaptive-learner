@@ -3,9 +3,9 @@
 O Adaptive Learner pode guardar todo o teu estado de aprendizagem
 num único ficheiro e restaurá-lo noutro dispositivo, numa
 instalação nova ou após uma mudança de browser. Encontras tudo em
-**Definições → Dados**.
+**Configurações → Dados**.
 
-<!-- TODO: Captura de ecrã - Definições → Dados com os botões "Criar backup" e "Restaurar" -->
+<!-- TODO: Captura de ecrã - Configurações → Dados com os botões "Criar backup" e "Restaurar" -->
 
 ---
 
@@ -14,8 +14,10 @@ instalação nova ou após uma mudança de browser. Encontras tudo em
 Um backup é um **snapshot completo**: todas as tabelas de dados
 (projetos de aprendizagem, sessões, progresso de lições, erros ao
 nível do elemento, gamificação com XP/Streak/Badges, missões,
-cartões Anki, notas e mais) **mais os teus próprios conjuntos de
-conteúdo e os que descarregaste**.
+cartões Anki, notas e mais), **os teus próprios conjuntos de
+conteúdo e os que descarregaste** e um **snapshot do localStorage**
+(as tuas contribuições, os percursos de aprendizagem próprios e as
+preferências locais).
 
 ### Conjuntos descarregados: completos ou como referência
 
@@ -59,14 +61,14 @@ aplicação tiver voltado a correr com ligação depois de aprenderes
 offline e tiver conseguido transferir as alterações.
 
 Antes da exportação, a aplicação mostra uma pré-visualização
-**"O teu backup contém …"** com contagens de registos por área,
+**"Seu backup contém:"** com contagens de registos por área,
 para que vejas antes de guardar o que será salvaguardado.
 
 ---
 
 ## Criar backup
 
-1. Abre **Definições → Dados**.
+1. Abre **Configurações → Dados**.
 2. Ativa **Incluir o conteúdo baixado** se o backup deve levar todos os
    conjuntos descarregados completos (desativado por predefinição, ver
    acima).
@@ -84,7 +86,7 @@ salvaguarda.
 
 ## Restaurar
 
-1. **Definições → Dados → Restaurar**.
+1. **Configurações → Dados → Restaurar**.
 2. Escolhe o ficheiro de backup.
 3. A aplicação importa cada tabela e desloca para o topo até um
    **resumo por tabela** (adicionado / atualizado / ignorado),
@@ -92,7 +94,7 @@ salvaguarda.
 
 Se algo correr mal durante a importação, aparece um **aviso de erro
 permanente** (toast) que não desaparece por si - assim não passas
-nenhum erro despercebido. No modo programador (Definições >
+nenhum erro despercebido. No Modo desenvolvedor (Configurações >
 Diagnóstico e suporte), a mensagem contém os detalhes técnicos para um issue no
 GitHub.
 
@@ -171,7 +173,7 @@ conteúdo baixado** desativado.
 - **Num dispositivo vazio**, o melhor é importar o backup logo no início
   (ver "Backup no primeiro login"). A app assume então o perfil do backup.
 - **Num dispositivo onde já criaste um perfil**, podes importar o backup em
-  Definições > Dados. Se pertencer a outro perfil, o diálogo de confirmação
+  Configurações > Dados. Se pertencer a outro perfil, o diálogo de confirmação
   diz-to antes da importação. O progresso do backup é então atribuído ao
   teu **perfil ativo** e combinado com o teu: o progresso das lições, os
   erros, as rodadas, as gravações, os projetos e o histórico são
@@ -199,7 +201,7 @@ O backup é um **ficheiro `.alb`** - um arquivo ZIP que reúne as
 tabelas de dados, o instantâneo do localStorage, os conjuntos de
 conteúdo que leva completos e as referências aos restantes. Os
 ficheiros `.alb` são aceites em todos os pontos de
-importação de backup (Definições > Dados e a Zona de perigo). Os
+importação de backup (Configurações > Dados e a Zona de perigo). Os
 backups antigos num único ficheiro JSON continuam a ser importados
 sem problemas, tal como os backups antigos que levam todos os
 conjuntos descarregados completos.
@@ -218,5 +220,5 @@ importada, e uma mensagem explica porquê.
 
 ## Páginas relacionadas
 
-- [Definições](../user-guide/settings.md) - todas as ações de dados num relance
+- [Configurações](../user-guide/settings.md) - todas as ações de dados num relance
 - [Múltiplos repositórios de conteúdo](content-repos.md) - os repos ligados e os convites utilizados viajam com o backup

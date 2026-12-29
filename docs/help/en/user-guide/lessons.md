@@ -277,8 +277,8 @@ When you have one or more elements that need a review, the
 
 - How many elements are due
 - How many are **overdue** (past the scheduled review date)
-- A **Review now** button that opens a focused mini session at
-  `/review/:setId`
+- **Open review session**, which opens a focused mini session, and
+  **Quick review**, the same with at most 5 elements
 
 The scheduling uses three bands, based on how often you answered
 the element correctly in a row:

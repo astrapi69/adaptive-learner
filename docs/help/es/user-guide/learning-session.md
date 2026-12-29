@@ -3,9 +3,15 @@
 Una sesión es una conversación enfocada con la IA a través del
 ciclo de aprendizaje de siete pasos. Las sesiones son cortas:
 entre 15 y 45 minutos es lo habitual. El botón «Iniciar sesión»
-del Panel principal crea una nueva; la aplicación elige el método
+del Panel crea una nueva; la aplicación elige el método
 de aprendizaje (tu dominante según la evaluación) y el paso inicial
 del ciclo (normalmente 1 = Entrada).
+
+Una *sesión* no es lo mismo que una *lección*: una sesión es esta
+conversación con la IA a través del ciclo de siete pasos, mientras que
+una lección es una serie de 8-12 ejercicios de un conjunto de contenido
+descargado, que se juega en su propio visor sin chat con la IA. Consulta
+[Lecciones y repasos](lessons.md).
 
 ## Los siete pasos
 
@@ -90,7 +96,7 @@ recomendaciones de cambio de método.
 
 ## Calificación + finalización de una sesión
 
-La página de Sesión tiene un botón «Finalizar sesión». Antes de
+La página de Sesión tiene un botón «Terminar sesión». Antes de
 que se cierre rellenas una breve calificación: comprensión, estrés
 y adecuación del método en una escala 1-5, más una **nota de texto
 enriquecido** opcional (TipTap: negrita, cursiva, listas, bloques
@@ -102,5 +108,5 @@ convierten en una fila `ProgressCommit`, la instantánea al estilo
 Git de una sesión. Completar una sesión otorga XP (50 base ×
 multiplicador de racha, más bonificaciones por ciclo), verifica las
 insignias recién ganadas y actualiza tu racha. Ver
-[Progreso](progress.md), [Panel principal](dashboard.md) y el
+[Progreso](progress.md), [Panel](dashboard.md) y el
 [concepto de Seguimiento](../concept/tracking.md).

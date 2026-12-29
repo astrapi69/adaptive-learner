@@ -97,13 +97,13 @@ aprendente.
   exatamente as palavras que errou.
 - **Controlo de fluxo da lição**: pausar, retomar no passo exato,
   gravação automática e um widget de lições pausadas no painel.
-- Classificação de 0 a 3 estrelas, favoritos, sugestões de próximo
-  passo, divisão automática de lições demasiado grandes e links de
-  regresso à teoria a partir dos exercícios.
 - **Revisão de conclusão de set**: depois da última lição de um set,
   todos os erros do set numa só vista: totais, por lição, por tipo de
   exercício e os elementos que continuam a falhar, com a última
   resposta errada ao lado da correta.
+- Classificação de 0 a 3 estrelas, favoritos, sugestões de próximo
+  passo, divisão automática de lições demasiado grandes e links de
+  regresso à teoria a partir dos exercícios.
 
 Ver [Revisão de conclusão de set](set-summary.md).
 
@@ -156,7 +156,7 @@ Ver [Criar lições](../content-creation/overview.md) e
 ## Gestão de conteúdo
 
 - **Hub de conteúdo** com os separadores Descobrir / Meu conteúdo /
-  Importar, vista em lista ou grelha e uma barra de pesquisa e
+  Importar / Criar, vista em lista ou grelha e uma barra de pesquisa e
   filtros (idioma, nível, domínio, confiança, verificado por IA).
 - **Conjuntos de lições descarregáveis** de repositórios de conteúdo
   públicos no GitHub, guardados em cache para uso offline; os
@@ -192,8 +192,8 @@ Ver [Navegador de conteúdo](content-browser.md),
   bónus de sequência e a mascote Lernfunke com variantes de cor
   desbloqueadas por nível, distintivos ou XP.
 - **Arcade**: quatro minijogos curtos a partir de um cartão do painel:
-  Learn Memory com pares das próprias lições (gratuito), mais
-  Tic-Tac-Toe, Snake e Simon, desbloqueados com XP. Os jogos em si não
+  Memory de aprendizagem com pares das próprias lições (gratuito), mais
+  Jogo do galo, Snake e Simon, desbloqueados com XP. Os jogos em si não
   dão XP.
 - **Avatar**: carregar uma imagem ou escolher uma de oito figuras
   predefinidas, com molduras decorativas desbloqueadas por nível,

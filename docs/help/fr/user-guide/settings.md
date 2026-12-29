@@ -235,8 +235,10 @@ contient la carte **Voix** :
   premiers instants après le chargement d'une page, parce que votre
   appareil n'a alors pas encore mis à disposition ses propres voix. Une
   voix en ligne envoie le texte lu à son fournisseur (les voix Google de
-  Chrome, à Google). Une voix que vous choisissez ici est toujours
-  utilisée tant que votre navigateur la propose, même une voix en ligne.
+  Chrome, à Google). Une voix que vous choisissez ici, y compris
+  une voix en ligne, lit les textes dans sa propre langue tant que votre
+  navigateur la propose. Pour un texte dans une autre langue,
+  l'application choisit à la place une voix qui convient.
 - **Vitesse** et **Hauteur** - curseurs de 0,5 à 2.
 - **Afficher le bouton micro** - ajoute un bouton microphone au champ
   de saisie de la Session, qui capte la parole et remplit la zone de
@@ -310,8 +312,8 @@ L'onglet se termine par **Ludification** (sous un séparateur, parce que
 cette carte contient *Réinitialiser la progression*). Les deux réglages
 de nettoyage, *Leçons en pause sur le tableau de bord* et *Taille
 maximale de leçon*, concernent le cycle de vie des données et se
-trouvent dans l'onglet **Données** (voir *Contenu hors
-ligne* et *Nettoyage* sous Données).
+trouvent dans l'onglet **Données** (voir [Contenu hors
+ligne](#contenu-hors-ligne) et [Nettoyage](#nettoyage)).
 
 L'**Affichage du contenu** (liste / grille) et l'**ordre des onglets du
 hub de contenu** se trouvent dans l'onglet **Général**, sous
@@ -385,7 +387,8 @@ Les clés API sont volontairement **exclues** de la sauvegarde normale
 (`.alb`). Pour emporter vos clés vers un autre appareil ou navigateur,
 utilisez l'**export chiffré des clés (`.alk`)** dédié : un **bouton de
 renvoi** dans l'onglet IA mène directement à lui dans l'**onglet
-Données** (voir *Export chiffré des clés (.alk)*).
+Données** (voir
+[Export chiffré des clés (.alk)](#export-chiffre-des-cles-alk)).
 
 ## Fournisseurs configurés
 
@@ -593,7 +596,7 @@ Le token sert à trois endroits :
 
 - **Partager avec la communauté** dans Mes leçons ouvre directement le
   pull request d'une leçon seule, sans passer par l'éditeur de GitHub
-  (voir [Mes leçons](my-lessons.md)).
+  (voir [Mes leçons](my-lessons.md#exporter-et-partager)).
 - **Partager comme dépôt** envoie un ensemble entier vers un dépôt à
   vous ; le bouton reste désactivé tant qu'aucun token n'est enregistré.
 - **Enregistrez votre dépôt** (Données > Sources) peut ouvrir son pull

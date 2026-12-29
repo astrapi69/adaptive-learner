@@ -1,8 +1,8 @@
 # Docker Desktop installieren
 
-Adaptive Learner läuft als kleine Gruppe von Containern auf deinem
-eigenen Rechner. Der Desktop-Launcher startet und stoppt diese
-Container für dich, aber dafür muss zuerst **Docker** installiert sein
+Adaptive Learner läuft in einem Docker-Container auf deinem
+eigenen Rechner. Der Desktop-Launcher startet und stoppt ihn
+für dich, aber dafür muss zuerst **Docker** installiert sein
 und laufen. Diese Anleitung führt dich durch die Installation von
 Docker Desktop.
 
@@ -59,7 +59,7 @@ deinstallieren, wie jede andere Anwendung auch.
 
 - **Der Launcher meldet, dass Docker nicht läuft.** Starte Docker
   Desktop, warte auf den Zustand "running" und klicke dann auf
-  "Erneut versuchen".
+  "Erneut prüfen".
 - **Der Port ist bereits belegt.** Der Launcher erkennt das und
   schlägt einen anderen Port vor; übernimm den Vorschlag.
 - **Etwas anderes ist schiefgegangen.** Starte den Launcher erneut

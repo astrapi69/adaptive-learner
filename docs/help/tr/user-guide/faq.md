@@ -71,11 +71,11 @@ başlamak için yeterlidir.
 Anahtarı koyabileceğiniz üç yer (en yüksek öncelik kazanır):
 `ADAPTIVE_LEARNER_<PROVIDER>_API_KEY` ortam değişkeni,
 `~/.config/adaptive_learner/secrets.yaml` içindeki
-`ai.<provider>.api_key` alanı ya da Ayarlar arayüzü. Arayüz her sağlayıcı
-için kaynağı gösterir, böylece anahtarınızın nereden geldiğini her zaman
-bilirsiniz.
+`ai.<provider>.api_key` alanı ya da Ayarlar arayüzü (aynı
+dosyaya, şifrelenmiş olarak kaydeder). Arayüz her sağlayıcı için kaynağı
+gösterir, böylece anahtarınızın nereden geldiğini her zaman bilirsiniz.
 
-Müfredatı gezebilir, Değerlendirmeyi yapabilir, Gösterge Tablonuzu
+Müfredatı gezebilir, Değerlendirmeyi yapabilir, Panonuzu
 görüntüleyebilir ve hatta API anahtarı olmadan sohbet geçmişi
 İçe Aktarma'yı çalıştırabilirsiniz. Oturum sayfası + analiz adımı +
 yapay zeka çıkarma özellikleri anahtar gerektiren olanlardır.
@@ -149,7 +149,7 @@ Evet, diğerlerinin yanı sıra şu yollarla:
   yüksek sesle okur.
 - **Oturum girişinde Sesten Metne** - 🎤 düğmesi sesinizi yakalar ve
   göndermeden önce alanı ara dökümlerle doldurur.
-- **Dil projeleri için Telaffuz Pratiği** - `/pronunciation` sayfasını
+- **Dil projeleri için Telaffuz Alıştırması** - `/pronunciation` sayfasını
   ziyaret edin, yapay zeka bir hedef cümle oluşturur, siz konuşun ve
   yargıç yapay zeka benzerliği puanlar + geliştirmeler önerir.
 
@@ -165,6 +165,10 @@ Analizci konunuzu, zayıf noktalarınızı, hata kalıplarınızı, önerilen
 yöntemi, kelime hazinesini (dil konuşmaları için) ve önerilen bir
 müfredatı çıkarır. Bir tıklamayla analizden Müfredat oluşturulur +
 hedefli bir oturum başlatılır.
+
+Claude.ai'nin tek konuşmalık Markdown dışa aktarması doğrulanmış bir içe
+aktarma durumudur - ayrıştırıcı bu biçimin zaman damgalarını eksiksiz
+okur ve kimin ne yazdığını korur.
 
 ## Cihazlar arasında senkronizasyon?
 

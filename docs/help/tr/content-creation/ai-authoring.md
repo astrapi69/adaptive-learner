@@ -59,6 +59,7 @@ Bir `.json` dosyası bir ders içerir. **Derslerim** altında birden çok dersin
 
 ## İlgili sayfalar
 
+- [Ders içe aktarma](importing.md) - yapay zekadan uygulamaya giden yol, adım adım ve eksiksiz bir örnekle
 - [Derslerim](../user-guide/my-lessons.md) - kendi derslerini içe aktar, oynat, düzenle ve birleştir
 - [Ders oluşturma - genel bakış](overview.md)
 - [Ders içeriği oluşturma (Geliştirici)](../developer/authoring-content.md) - şema ayrıntıları, asset'ler, kod/formül kartları

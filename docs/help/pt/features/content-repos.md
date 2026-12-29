@@ -6,7 +6,7 @@ estás limitado ao catálogo oficial: o Adaptive Learner pode
 carregar múltiplos repositórios em simultâneo, ligar os teus
 próprios e recomendar repositórios curados (EXP-023).
 
-<!-- TODO: Captura de ecrã - Definições → Dados → secção Repositórios de conteúdo com o repo oficial + um repo próprio -->
+<!-- TODO: Captura de ecrã - Configurações → Dados → secção Repositórios de conteúdo com o repo oficial + um repo próprio -->
 
 ---
 
@@ -29,7 +29,7 @@ versão mais alta; em caso de empate, prefere-se a variante do GitHub.
 
 ## Ligar um repositório próprio
 
-Em **Definições → Dados → Repositórios de conteúdo** adicionas um
+Em **Configurações → Dados → Repositórios de conteúdo** adicionas um
 URL de repo GitHub. A aplicação verifica o repo automaticamente
 (ver *Níveis de Trust* abaixo), sincroniza o catálogo de lições e
 armazena-o localmente na mesma cache que os conteúdos oficiais
@@ -48,7 +48,7 @@ browser).
 ## Gerir múltiplos repositórios
 
 Podes ligar quantos repos quiseres. Na lista em
-**Definições → Dados** podes:
+**Configurações → Dados** podes:
 
 - **Adicionar** através do URL do repo,
 - **Remover** (o repo oficial permanece protegido),
@@ -103,7 +103,7 @@ serviço de backend partilhado e está atualmente adiada.
 ## Repositórios recomendados
 
 O repo oficial mantém uma lista curada
-(`recommended-repos.json`). Em **Definições → Dados** existe a
+(`recommended-repos.json`). Em **Configurações → Dados** existe a
 partir dela uma secção de descoberta, na qual adicionas
 repositórios recomendados com **um clique**. Aparecem com o
 badge **Oficialmente recomendado** (Trust 3).

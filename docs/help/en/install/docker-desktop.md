@@ -1,8 +1,7 @@
 # Install Docker Desktop
 
-Adaptive Learner runs as a small set of containers on your own
-machine. The desktop launcher starts and stops those containers for
-you, but it needs **Docker** to be installed and running first. This
+Adaptive Learner runs in a Docker container on your own machine.
+The desktop launcher starts and stops it for you, but it needs **Docker** to be installed and running first. This
 guide walks you through installing Docker Desktop.
 
 ## What you need
@@ -54,7 +53,7 @@ application.
 ## Troubleshooting
 
 - **The launcher says Docker is not running.** Start Docker Desktop
-  and wait for the "running" state, then click "Retry".
+  and wait for the "running" state, then click "Check again".
 - **The port is already in use.** The launcher detects this and
   offers an alternative port; accept the suggestion.
 - **Something else went wrong.** Re-run the launcher with the

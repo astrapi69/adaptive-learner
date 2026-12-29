@@ -11,7 +11,7 @@ sigue disponible como alternativa.
 
 - Haz clic en **Ruta de aprendizaje** en la barra de navegación
   superior.
-- En el Panel, usa el botón de acción rápida **Ruta de aprendizaje**.
+- En el Panel, usa el botón de acción rápida **🗺️ Ruta de aprendizaje**.
 - En el Explorador de contenido (sección Mis lecciones), haz clic en
   **Ruta de aprendizaje**.
 

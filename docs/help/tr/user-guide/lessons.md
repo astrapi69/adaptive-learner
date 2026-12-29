@@ -1,7 +1,7 @@
 # İçerik dersleri ve tekrarlar
 
 Bir **içerik dersi**, herkese açık bir ders setinden indirilen küçük,
-elle hazırlanmış bir öğrenme birimidir (genellikle 5–10 dakika).
+elle hazırlanmış bir öğrenme birimidir (genellikle 5-10 dakika).
 Yapay zeka sohbet oturumunda değil, kendi görüntüleyicisinde çalışır.
 Dersten sonra uygulama, hangi kelimeleri, çiftleri ya da kalıpları
 yanlış yanıtladığını tam olarak hatırlar ve bunları daha sonra hedefli
@@ -29,10 +29,57 @@ sayılır: Bir kaynak çevrimdışıyken ya da ulaşılamazken hiçbir şey
 değişmez. Yedek, böyle bir seti tam olarak saklar, çünkü artık
 yeniden indirilemez.
 
-Yerleşik kitaplık, farklı diller ve alanlarda birden çok içerik
-seti içerir. Her sürüm yenilerini ekler - güncel katalog için
+Bir setin yeni sürümünü indirdiğinde, yazar zaten öğrenmekte olduğun
+alıştırmaları değiştirmiş olabilir. Bu sana ilerleme kaybettirecekse
+uygulama önce sorar: kaç tekrar kartının ve kayıtlı dersin artık
+eşleşmediğini söyler. **Hâlâ eşleşen ilerlemeyi koru**, güvenle
+eşleştirilebilen ilerlemeyi korur, **Mevcut sürümü koru** her şeyi
+olduğu gibi bırakır ve **Yine de güncelle** yeni sürümü indirir.
+Otomatik güncellemeler böyle bir seti, sen setin **Güncelle** düğmesiyle
+onaylayana kadar bekletir.
+
+Uygulamayla gelen kitaplık birden çok içerik dili ve alanda büyümeye
+devam eder; güncel içeriği Set Tarayıcısı gösterir. Her sürüm yenilerini
+ekler - güncel katalog için
 [Set reposuna](https://github.com/astrapi69/adaptive-learner-content)
 bak.
+
+---
+
+## Ders modları
+
+Tek bir dersi - ya da bütün bir seti - farklı **modlarda**
+oynayabilirsin. Seçtiğin mod varsayılanın olarak hatırlanır ve denemeyle
+birlikte kaydedilir; böylece ilerleme ve istatistikler nasıl
+çalıştığını bilir:
+
+- **Alıştırma** - rahat varsayılan. Tüm öğrenme yardımları açık kalır:
+  ipuçları, teori özeti, otomatik okuma ve çözümü gösterme.
+- **Sınav** - gerçekçi koşullarda hatırlama. İpuçları, teori özeti,
+  otomatik okuma ve çözümü gösterme gizlidir; geri bildirim sona
+  bırakılır. Orada, ayarlanabilir bir **geçme eşiğine** göre **geçti /
+  kaldı kararı** ve geçtiğinde bir **bonus XP** ödülü içeren ayrı bir
+  **sonuç görünümü** alırsın. Set kendi değerlendirme kurallarını
+  getiriyorsa sınav, senin geçme eşiğin yerine onları kullanır: setin
+  eşiğine göre geçti/kaldı, bir not ya da önerilen bir eşikle birlikte
+  bir yüzde. Sonuç görünümü o zaman setin kurallarının uygulandığını
+  söyler. İlk cevaptan önce bir bildirim, bir cevabın doğru olup
+  olmadığını ancak sonda göreceğini ve geri dönemeyeceğini hatırlatır.
+- **Süreli** - alıştırma başına bir geri sayım. Zorluk seçilebilir:
+  **Rahat** (2× süre), **Normal** ya da **Hızlı** (0,7× süre). Süre
+  bitince cevap kilitlenir; sonunda süre istatistikleri alırsın
+  (zamanında cevaplanan, ortalama / en hızlı / en yavaş).
+- **Hataları çalış** - yalnızca daha önce yanlış yaptığın alıştırmaları
+  yeniden oynatır. Girişi koşula bağlıdır ve çalışılacak hataların
+  olduğunda görünür.
+- **Ters** - alıştırmanın yönünü çevirir (örn. tanımak yerine üretmek).
+  Ters çevrilemeyen alıştırma türleri özgün biçimleriyle gösterilir.
+- **Karışık** - sırayı iç içe geçirir ve karıştırır; böylece yalnızca
+  alışkanlığa güvenemezsin.
+- **Sonsuz** - ucu açık bir çalışma için sürekli yeni alıştırma sunar.
+
+**Varsayılan modu** (ayrıca sınavın geçme eşiğini ve süreli modun
+zorluğunu) **Ayarlar → Öğrenme** altında belirleyebilirsin.
 
 ---
 
@@ -42,7 +89,7 @@ Bir set aç, bir ders seç ve **Ders Görüntüleyici** seni her kart ve
 alıştırmadan adım adım geçirir:
 
 1. **Kartlar** okumak için materyal sunar. Hazır olduğunda
-   "Devam"a tıkla.
+   "İleri"ye tıkla.
 2. **Alıştırmalar** neyi hatırladığını sınar. Çekirdek türler:
    - **Eşleştirme** - bir karoya, sonra diğer sütundaki eşine dokun
      (kelime ↔ çeviri); iki taraftan da başlayabilirsin. Bulunan bir
@@ -58,8 +105,7 @@ alıştırmadan adım adım geçirir:
    - **Resim seçimi** - ipucuna uyan resmi seç.
    - **Serbest metin** - yanıtı yaz.
    - **Kelime parçaları** - parçalardan bir cümle oluştur.
-   - **Boşluk doldurma** - cümledeki boşlukları yazarak, bir seçenek
-     seçerek ya da bir [kelime bankasından](#word-bank) doldur
+   - **Boşluk doldurma** - bir cümledeki boşlukları doldur
      (hatalarından hedefli olarak da oluşur, aşağıya bak).
    - **Çoktan seçmeli** - bir ya da (göreve bağlı olarak) birden çok
      doğru yanıtı seç.
@@ -73,6 +119,17 @@ küçük bir rozet kademeyi adlandırır (**Kolay / Orta / Zor**). Bu saf
 şeffaflıktır: uyarlamalı üretecin bir kartı neden daha erken ya da
 daha sık önerebildiğini görürsün - rozet, puanlamayı da sırayı da
 asla değiştirmez.
+
+**Boşluk doldurmadaki** bir boşluk dört biçimde gelir: yanıtı *yaz*,
+bir listeden bir seçenek *seç*, boşlukları bir
+[kelime bankasından](#word-bank) doldur ya da - birden çok yanıt
+doğruysa - **"Geçerli olanların tümünü seçin"** (yalnızca tam olarak doğru
+kümeyi, ne fazla ne eksik, seçtiğinde doğru sayılan çoklu seçimli bir
+boşluk). Çok yanıtlı biçim sayesinde yazarlar, ayrı bir "çoktan seçmeli"
+alıştırma türü olmadan *"Bunlardan hangileri asal sayıdır? 2, 4, 5, 9"*
+gibi sorular yazabilir. Kendin bir ders oluşturduğunda alıştırma
+düzenleyicisinde yazma, seçenek seçme ve kelime bankası arasında seçim
+yapar ve yanlış yanıtları da orada girersin.
 
 Üstteki bir ilerleme göstergesi, derste ne kadar ilerlediğini izler.
 İstediğin zaman durabilirsin - ilerlemen adım başına kaydedilir ve
@@ -119,7 +176,8 @@ alıştırmayı denetler ve ardından sonraki adıma geçer; serbest metin ve
 boşluk doldurma alanları Enter'da gönderir (satır sonu yok). Enter'ın
 kendisine ihtiyaç duyan kontrol öğeleri önceliklerini korur. Kısayol
 **Ayarlar → Öğrenme** altında değiştirilebilir (varsayılan olarak
-açık) ve Hata-Replay'inde de ("Hatayı tekrarla") geçerlidir.
+açık) ve hataları tekrar etme turunda da ("Hataları tekrar et")
+geçerlidir.
 
 ### Örnek ve teori bağlantıları
 
@@ -127,7 +185,7 @@ açık) ve Hata-Replay'inde de ("Hatayı tekrarla") geçerlidir.
   olarak görünen, ayrıntılı bir örneğe isteğe bağlı bir bağlantı
   taşıyabilir.
 - **Teoriyi tekrar oku:** Bir alıştırma, en yakın önceki teoriye
-  ölçülü bir bağlantı gösterir; oradan "Alıştırmaya geri dön" seni
+  ölçülü bir bağlantı gösterir; oradan "Alıştırmaya dön" seni
   tekrar göreve getirir. Böylece, ipi kaybetmeden bir kuralı ararsın.
 
 ### Derste sesli okuma
@@ -140,11 +198,15 @@ sesli okumayı bitirir; "Otomatik sesli okuma" açıksa sonraki ders yine
 sesli okunur. Kalıcı olarak kapatmak için **"Otomatik sesli okuma"**
 anahtarını kullan.
 
+Cihazında ve tarayıcında dersin dili için ses yoksa sesli okuma
+düğmeleri devre dışıdır ve **"... için ses yok"** der. İşletim sisteminin
+ayarlarından o dil için bir ses kur, ardından uygulamayı yeniden yükle.
+
 ### Özet
 
 Son alıştırma tamamlandığında **ders özeti** görünür:
 
-- Sonucuna dayalı **0–3 arası yıldız değerlendirmesi**:
+- Sonucuna dayalı **0-3 arası yıldız değerlendirmesi**:
   - **3 yıldız** ≥ %90 doğru
   - **2 yıldız** ≥ %75
   - **1 yıldız** ≥ %50
@@ -164,6 +226,18 @@ Son alıştırma tamamlandığında **ders özeti** görünür:
 İlk denemede 3 yıldız alırsan küçük bir kutlama animasyonu oynar.
 (İşletim sistemi ayarı "Hareketleri azalt" etkinleştirilmişse,
 animasyon buna saygı gösterir.)
+
+### Özeti ayarlama
+
+Ders sonu özetinin hangi bölümleri hangi sırayla göstereceğini
+**Ayarlar → Öğrenme** altında seçersin. Bölümler şunlardır: Sonuç ve
+istatistikler, XP ödülü, Favori hatırlatması, Sonucu paylaş, Cevaplara
+genel bakış, Sonucu dışa aktarma, "Bunları neden kaçırdın", düzeltme turu
+ve Sonraki adım önerileri. Varsayılan olarak yalnızca sonuç ve XP ödülü
+açıktır: tek bir telefon ekranına sığan kompakt görünüm. Geri kalan her
+şey, ayarı değiştirmeden, başlığın hemen altındaki **"Ayrıntılı
+değerlendirme"** düğmesiyle açılır. "Devam" eylemleri her zaman görünür
+kalır.
 
 ### Sonucu dışa aktarma
 
@@ -192,7 +266,7 @@ ustalık, unutulmuş bir ustalıktır.
 
 ## Tekrar kuyruğu
 
-Tekrar gerektiren bir veya daha çok öğen varsa, Dashboard'da
+Tekrar gerektiren bir veya daha çok öğen varsa, Pano'da
 **tekrar kartı** görünür. Şunları gösterir:
 
 - Kaç öğenin vakti geldiğini
@@ -214,6 +288,16 @@ seviye kullanır:
 Kuyruk içinde girişler kendiliğinden sıralanır: **gecikmiş olanlar
 önce**, ardından **hata sayısına göre azalan**, ardından **en son
 hata önce**. Böylece en çok zorlandığın öğeler yukarı çıkar.
+
+### Sınav modu bonusu
+
+Bir öğeyi **Sınav modunda** doğru yanıtlamak, rahat alıştırmada doğru
+yapmaktan daha güçlü bir kalıcılık kanıtıdır - onu baskı altında,
+anında geri bildirim olmadan hatırladın. Bu yüzden sınavda doğru yapılan
+bir öğe, aynı doğru yanıtın alıştırma modunda getireceğinden **daha uzun
+bir sonraki tekrar aralığı** kazanır. (Bu, aralığı *kısaltan* ipucu
+kullanımının tam tersidir.) Uzatma her iki depolama modunda da
+geçerlidir; yalnızca tarayıcıda öğrenenler de aynı planlamayı alır.
 
 ---
 

@@ -66,7 +66,7 @@ her şeyi seçerek testi manipüle edemezsiniz.
 ## Değerlendirmeyi yeniden yapmak
 
 Nasıl öğrendiğinize dair görüşünüz zamanla değişir.
-Değerlendirme sayfasına her zaman Kontrol Panelindeki "Değerlendirmeyi
+Değerlendirme sayfasına her zaman Pano'daki "Değerlendirmeyi
 yeniden yap" bağlantısından ulaşabilirsiniz. Yeniden değerlendirme,
 profilinizin `version` alanını artırır ve önceki ağırlıkların
 üzerine yazar; yapay zekanın davranışı bir sonraki oturumdan

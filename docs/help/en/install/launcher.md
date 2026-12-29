@@ -65,9 +65,9 @@ The launcher's messages and what they mean:
 | Message | Meaning | Fix |
 |---------|---------|-----|
 | "Docker is not installed (docker not in PATH)." | The `docker` command was not found. | [Install Docker Desktop](docker-desktop.md). The launcher shows the install link directly. |
-| "Docker is installed but not started." or "Docker is not running. Checked context '...' (...): ..." | The Docker service is not running right now; the detailed form names the probed context, the socket, and Docker's original error. | Click the **"Start Docker"** button in the launcher (Linux) or open Docker Desktop (macOS/Windows), then **"Retry"**. |
-| "Docker is installed, but you don't have permission." | Your user is not in the `docker` group (Linux). | The launcher shows the exact command; log out and back in afterwards. |
-| "Docker is not responding." | Docker is most likely still starting up (typical right after opening Docker Desktop). | Wait a moment, then **"Retry"**. |
+| "Docker is installed but not started." or "Docker is not running. Checked context '...' (...): ..." | The Docker service is not running right now; the detailed form names the probed context, the socket, and Docker's original error. | Click the **"Start Docker"** button in the launcher (Linux) or open Docker Desktop (macOS/Windows), then **"Check again"**. |
+| "Docker is running, but your user lacks permission ..." | Your user is not in the `docker` group (Linux). | The launcher shows the exact command; log out and back in afterwards. |
+| "Docker is not responding." | Docker is most likely still starting up (typical right after opening Docker Desktop). | Wait a moment, then **"Check again"**. |
 | "Docker is running via context '...' - the active context was unreachable, the launcher connected automatically." | Informational only: Docker ran under a different context, the launcher found it and uses it. | Nothing to do. |
 | "Docker Desktop is installed but not in PATH." | The Docker Desktop app is there, but its command-line tool is not (yet) reachable. | Start Docker Desktop via the launcher button and wait briefly. |
 

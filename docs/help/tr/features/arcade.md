@@ -6,6 +6,8 @@ ulaşılabilen, kısa ve kazanılabilir birkaç mini oyundan oluşan küçük
 bir koleksiyondur. Anahtar kapalıyken sayfaya doğrudan gidilirse,
 ölü bir sayfa yerine dostça bir bildirim gösterilir - özellik asla
 gizlenmez, yalnızca bir nedenle devre dışı bırakılır.
+Bildirimdeki **Ayarları aç** bağlantısı, oyun modu kartının bulunduğu
+yere, Öğrenme sekmesinin *Motivasyon ve rutin* alanına götürür.
 
 Arcade oyunları **kendileri XP vermez** - bunlar bir mola, bir
 çalışma turu daha değil. Dört oyundan üçü, öğrenerek zaten kazanılan
@@ -17,15 +19,15 @@ XP harcanarak kilidi açılır.
 
 | Oyun | Kilit açma | Ne olduğu |
 |------|-----------|-----------|
-| **Öğrenme Hafızası** | Ücretsiz | Kendi derslerinizden terim/çeviri çiftlerini eşleştirin - gerçek öğrenme içeriği taşıyan tek oyun. |
-| **XOX** | 100 XP | Uygulamaya karşı üç sırada - yenilebilir, aşılmaz bir duvar değil. |
-| **Snake (Yılan)** | 200 XP | Klasik: yiyecek toplayın, büyüyün, kendinizi ısırmayın. |
+| **Öğrenme Hafıza Oyunu** | Ücretsiz | Kendi derslerinizden terim/çeviri çiftlerini eşleştirin - gerçek öğrenme içeriği taşıyan tek oyun. |
+| **Tic-Tac-Toe** | 100 XP | Uygulamaya karşı üç sırada - yenilebilir, aşılmaz bir duvar değil. |
+| **Snake** | 200 XP | Klasik: yiyecek toplayın, büyüyün, kendinizi ısırmayın. |
 | **Simon** | 300 XP | Büyüyen bir renk dizisini tekrarlayın; hedef uzunluk yapılandırılabilir. |
 
-XP basamağı bilinçli olarak kurulmuştur: Öğrenme Hafızası ücretsizdir
-çünkü hâlâ öğretir, tamamen eğlence amaçlı üç oyun ise sağladıkları
+XP basamağı bilinçli olarak kurulmuştur: Öğrenme Hafıza Oyunu
+ücretsizdir çünkü hâlâ öğretir, tamamen eğlence amaçlı üç oyun ise sağladıkları
 eğitim değeri azaldıkça daha fazla maliyete sahiptir - en ucuz
-ücretli oyun (XOX) ücretsizin hemen üstünde, Simon ise en tepede yer
+ücretli oyun (Tic-Tac-Toe) ücretsizin hemen üstünde, Simon ise en tepede yer
 alır.
 
 ---

@@ -68,7 +68,7 @@ prueba eligiendo siempre todo.
 
 Tu visión de cómo aprendes cambia con el tiempo. La página de
 Evaluación es siempre accesible desde el enlace «Repetir
-evaluación» del Panel principal. Volver a evaluarte aumenta el
+evaluación» del Panel. Volver a evaluarte aumenta el
 campo `version` de tu perfil y sobrescribe los pesos anteriores;
 el comportamiento de la IA cambia a partir de la siguiente sesión.
 

@@ -91,13 +91,13 @@ beraberinde getirebileceği beş uzantı türü:
   kaçırdığın kelimeleri çalıştırır.
 - **Ders akış kontrolü**: duraklatma, tam adımdan devam etme,
   otomatik kayıt ve panoda duraklatılan dersler için bir bileşen.
-- 0-3 yıldız değerlendirme, favoriler, sonraki adım önerileri, aşırı
-  büyük derslerin otomatik bölünmesi ve alıştırmalardan teoriye geri
-  bağlantılar.
 - **Set tamamlama incelemesi**: bir setin son dersinden sonra setin
   tüm hataları tek bir görünümde: toplamlar, derse göre, alıştırma
   türüne göre ve sürekli yanlış yapılan öğeler, son yanlış cevap doğru
   cevabın yanında.
+- 0-3 yıldız değerlendirme, favoriler, sonraki adım önerileri, aşırı
+  büyük derslerin otomatik bölünmesi ve alıştırmalardan teoriye geri
+  bağlantılar.
 
 Bkz. [Set tamamlama incelemesi](set-summary.md).
 
@@ -145,7 +145,7 @@ Bkz. [Ders oluşturma](../content-creation/overview.md) ve
 
 ## İçerik yönetimi
 
-- Keşfet / İçerik / İçe aktar sekmeleri, liste ya da ızgara görünümü
+- Keşfet / İçeriğim / İçe aktar / Oluştur sekmeleri, liste ya da ızgara görünümü
   ve bir arama/filtre çubuğu (dil, düzey, alan, güven, yapay zekâ
   denetimi) olan bir **içerik merkezi**.
 - Herkese açık GitHub içerik repository'lerinden **indirilebilir
@@ -180,7 +180,7 @@ Bkz. [İçerik Tarayıcısı](content-browser.md),
   kalpler ve geri sayım, seri bonus XP'si ve seviye, rozet veya XP ile
   açılan renk varyantlarıyla maskot Lernfunke ile oyunlu dersler.
 - **Arcade**: bir pano kartından dört kısa mini oyun: kendi
-  derslerinden çiftlerle Learn Memory (ücretsiz), ayrıca XP ile açılan
+  derslerinden çiftlerle Öğrenme Hafıza Oyunu (ücretsiz), ayrıca XP ile açılan
   Tic-Tac-Toe, Snake ve Simon. Oyunların kendisi XP vermez.
 - **Avatar**: bir resim yükle ya da sekiz hazır figürden birini seç;
   seviye, seri veya XP ile açılan dekoratif çerçeveler.

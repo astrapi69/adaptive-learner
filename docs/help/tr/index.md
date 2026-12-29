@@ -15,6 +15,7 @@ geliştirilmektedir - güncel sürüm için
 
 [Şimdi deneyin](https://astrapi69.github.io/adaptive-learner/){ .md-button .md-button--primary }
 [GitHub](https://github.com/astrapi69/adaptive-learner){ .md-button }
+[Özelliklere genel bakış](features/overview.md){ .md-button }
 
 ---
 
@@ -46,7 +47,7 @@ bilişsel tempolu ilerleme.
 **Yerel mod** (her şey tarayıcınızda, Anthropic / OpenAI / Gemini'ye
 doğrudan yapay zeka çağrıları) ile **Sunucu modu** (FastAPI arka
 ucu) arasında geçiş yapın. Kendi yapay zeka anahtarınızı getirin.
-PWA olarak yükleyin - geçmiş oturumlar ve Kontrol Paneli için
+PWA olarak yükleyin - geçmiş oturumlar ve Pano için
 çevrimdışı çalışır.
 
 [Başlarken →](user-guide/getting-started.md)
@@ -73,7 +74,7 @@ ilerlemeyi açığa çıkardığı.
 4. **Yapay zeka API anahtarınızı ekleyin** (Anthropic, OpenAI
    veya Gemini - ücretsiz katmanlar çalışır; masaüstü uygulaması
    ayrıca Perplexity sunar).
-5. **Kontrol Panelinden ilk oturumunuzu başlatın**.
+5. **Pano'dan ilk oturumunuzu başlatın**.
 
 [Tam başlangıç kılavuzu →](user-guide/getting-started.md)
 
@@ -93,7 +94,10 @@ ilerlemeyi açığa çıkardığı.
 ## Durum
 
 Aktif geliştirme. Güncel sürüm ve öne çıkan yenilikler için
-[GitHub Releases sayfasına](https://github.com/astrapi69/adaptive-learner/releases) bakın.
+[GitHub Releases sayfasına](https://github.com/astrapi69/adaptive-learner/releases) bakın;
+tam geçmiş
+[changelog/releases](https://github.com/astrapi69/adaptive-learner/tree/main/changelog/releases)
+altındadır.
 
 - **Binlerce otomatik test**: arka uç, eklentiler ve ön uç
   (Vitest), ayrıca Playwright duman testi ve Dexie modu sürüm kapısı
@@ -104,6 +108,8 @@ Aktif geliştirme. Güncel sürüm ve öne çıkan yenilikler için
   oyunlaştırma, anki, notebooklm, learning-repo, content-loader ve
   görevler, ayrıca her yapay zeka sağlayıcısı için bir tane
   (Anthropic, OpenAI, Gemini, Perplexity)
+- Birden çok içerik dili ve alanında **uygulamayla gelen içerik
+  setleri** - güncel içeriği uygulamadaki Set Tarayıcısı gösterir
 - **Tek bir SQLAlchemy alan modeli** (`backend/app/models/__init__.py`),
   tablo tablo senkronize edilir (`sync_service.ALL_SYNC_TABLES`)
 - **2 depolama modu** (Yerel IndexedDB / FastAPI arka ucu),

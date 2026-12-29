@@ -2,112 +2,114 @@
 
 **Aprende de la forma en que realmente aprendes.**
 
-Adaptive Learner es una plataforma de aprendizaje adaptativo de código
-abierto que te acompaña a lo largo del ciclo de aprendizaje de siete
-pasos: desde la entrada inicial hasta la integración duradera del
-conocimiento. La IA se adapta a ti, y no al revés.
+Adaptive Learner es un compañero de aprendizaje de código abierto
+basado en un modelo de seis métodos respaldado por la investigación.
+Haces una evaluación de 12 preguntas, la app descubre qué métodos te
+convienen y luego unas sesiones con apoyo de IA te guían por un ciclo
+de aprendizaje de siete pasos. La app adapta su forma de enseñar a
+cómo aprendes de verdad. En desarrollo continuo: encontrarás la
+versión actual en la [página de Releases](https://github.com/astrapi69/adaptive-learner/releases).
 
-[Comenzar ahora](user-guide/getting-started.md){ .md-button .md-button--primary }
-[Ver en GitHub](https://github.com/astrapi69/adaptive-learner){ .md-button }
+[Pruébalo ahora](https://astrapi69.github.io/adaptive-learner/){ .md-button .md-button--primary }
+[GitHub](https://github.com/astrapi69/adaptive-learner){ .md-button }
+[Resumen de funciones](features/overview.md){ .md-button }
 
 ---
 
-## ¿Por qué Adaptive Learner?
+## Qué lo hace diferente
 
-La mayoría de las herramientas de IA para el aprendizaje son chatbots
-glorificados. Adaptive Learner es diferente: implementa seis métodos
-de aprendizaje respaldados por investigación, hace un seguimiento de
-tu progreso a nivel de elemento y adapta tanto el método como el
-contenido a tu perfil.
+### Seis métodos, no uno
 
-- **Seis métodos de aprendizaje** - deductivo, inductivo, basado en
-  errores, dialógico, contextual y adaptativo con IA.
-- **Ciclo de siete pasos** - entrada → intento → error →
-  retroalimentación → adaptación → repetición → integración.
-- **Evaluador de doble prompt** - un segundo agente de IA mide tu
-  comprensión y avanza el ciclo automáticamente.
-- **Funciona sin conexión** - el modo Dexie almacena todo en el
-  navegador; no necesitas servidor.
+La mayoría de las apps de aprendizaje eligen un solo enfoque -
+tarjetas, vídeo, rachas gamificadas - y suponen que todo el mundo
+aprende igual. Adaptive Learner trae seis métodos (deductivo,
+inductivo, basado en errores, dialógico, contextual, adaptativo con
+IA) y te ayuda a cambiar entre ellos a medida que avanzas.
+
+[Los seis métodos →](concept/six-methods.md)
+
+### Un ciclo de aprendizaje de siete pasos
+
+Cada sesión recorre Entrada → Intento → Error → Comentarios →
+Adaptar → Repetir → Integrar. Una IA de doble prompt evalúa en cada
+turno si estás listo para avanzar, quedarte o retroceder. Nada de
+cinta transportadora: un ritmo cognitivo real.
+
+[El ciclo de siete pasos →](concept/seven-steps.md)
+
+### Primero local, con IA
+
+Cambia entre el **modo Local** (todo en tu navegador, llamadas de IA
+directas a Anthropic / OpenAI / Gemini) y el **modo Servidor**
+(backend FastAPI). Trae tu propia clave de IA. Instálala como PWA:
+funciona sin conexión para las sesiones pasadas y el Panel.
+
+[Primeros pasos →](user-guide/getting-started.md)
+
+### Git para aprender
+
+Las sesiones son commits. Las tendencias surgen a lo largo de las
+semanas. Las rachas importan, pero no son lo esencial. Lo esencial son
+los patrones: qué método funciona para qué tema, dónde inviertes tu
+tiempo cognitivo, qué cambio de método desbloqueó el progreso.
+
+[Seguimiento →](concept/tracking.md)
 
 ---
 
 ## Inicio rápido
 
-1. **Crea un proyecto de aprendizaje** - tema, objetivo, plazo,
-   minutos al día.
-2. **Realiza la evaluación** - 12 preguntas te sitúan en el radar
-   de seis métodos.
-3. **Inicia una sesión** - la IA aplica tu método dominante.
-4. **Valora la sesión** - comprensión, estrés, adecuación del método.
-5. **Repasa** - el panel muestra qué repasar hoy.
+1. **Abre la app en vivo** en
+   [astrapi69.github.io/adaptive-learner](https://astrapi69.github.io/adaptive-learner/).
+2. **Elige tu idioma** y **configura tu proyecto de aprendizaje**
+   (tema, objetivo, plazo).
+3. **Haz la evaluación de 12 preguntas** (~2 minutos).
+4. **Añade tu clave de API de IA** (Anthropic, OpenAI o Gemini; los
+   niveles gratuitos bastan; la app de escritorio ofrece además
+   Perplexity).
+5. **Empieza tu primera sesión** desde el Panel.
+
+[Guía completa de primeros pasos →](user-guide/getting-started.md)
 
 ---
 
 ## Documentación
 
-### Guía de usuario
-
-| | |
-|---|---|
-| [Primeros pasos](user-guide/getting-started.md) | Instalación, requisitos, inicio rápido |
-| [Incorporación](user-guide/onboarding.md) | Primer proyecto y evaluación |
-| [Panel principal](user-guide/dashboard.md) | Radar de perfil, XP, racha, widgets |
-| [Sesión de aprendizaje](user-guide/learning-session.md) | El ciclo de siete pasos en acción |
-| [Plan de estudios](user-guide/curriculum.md) | Árbol de temas, editor de lecciones |
-| [Lecciones de contenido](user-guide/lessons.md) | Conjuntos de lecciones, tipos de ejercicios, SRS |
-| [Progreso](user-guide/progress.md) | Historial de commits, perspectivas por paso |
-| [Misiones](user-guide/missions.md) | Metas diarias, configuración, comodín de racha |
-| [Mis lecciones](user-guide/my-lessons.md) | Crear, guardar, exportar e importar lecciones |
-| [Celebraciones](user-guide/celebrations.md) | Retroalimentación por respuesta, intensidad |
-| [Ajustes](user-guide/settings.md) | Proveedor de IA, claves API, tema, copia de seguridad |
-| [Preguntas frecuentes](user-guide/faq.md) | Respuestas a las preguntas más comunes |
-
-### Conceptos
-
-| | |
-|---|---|
-| [Filosofía](concept/philosophy.md) | Por qué seis métodos y siete pasos |
-| [Los seis métodos](concept/six-methods.md) | Deductivo, inductivo, basado en errores, dialógico, contextual, adaptativo |
-| [Los siete pasos](concept/seven-steps.md) | El ciclo de aprendizaje en detalle |
-| [Herramientas](concept/tools.md) | Repetición espaciada, recuperación activa, IA adaptativa |
-| [Seguimiento](concept/tracking.md) | Commits de progreso, XP, insignias |
-
-### Para desarrolladores
-
-| | |
-|---|---|
-| [Arquitectura](developer/architecture.md) | 4 capas, almacenamiento dual, plugins |
-| [Configuración](developer/setup.md) | Prerrequisitos, instalación, comandos |
-| [Despliegue](developer/deployment.md) | Desarrollo local, GitHub Pages, Docker, launcher |
-| [Guía de plugins](developer/plugin-guide.md) | Tutorial completo de creación de plugins |
-| [Capa de almacenamiento](developer/storage-layer.md) | IStorageService, ApiStorage, DexieStorage |
-| [Integración de IA](developer/ai-integration.md) | Hook ai_complete, doble prompt, streaming |
-| [Internacionalización](developer/i18n.md) | Catálogos YAML, 8 idiomas, añadir uno nuevo |
-| [Pruebas](developer/testing.md) | Pirámide de pruebas, pytest, Vitest, Playwright |
-| [Versiones](developer/release.md) | SemVer, proceso de publicación, versiones de plugins |
-| [Temas](developer/themes.md) | Sistema de temas, tokens, añadir un tema nuevo |
-| [Creación de contenido](developer/authoring-content.md) | Esquema de lecciones, ejercicios, validación |
-| [Lecciones y SRS](developer/lessons-and-srs.md) | Seguimiento de errores por elemento, bandas de SRS |
-| [Misiones (dev)](developer/missions.md) | Arquitectura, catálogo de plantillas, flujo |
-| [Celebraciones (dev)](developer/celebrations.md) | Capa de celebración, bus, cola |
-
-### Referencia de la API
-
-| | |
-|---|---|
-| [Vista general](api/overview.md) | URL base, autenticación, códigos de respuesta |
-| [Endpoints del núcleo](api/core-endpoints.md) | Usuarios, proyectos, ajustes, currículum |
-| [Endpoints de plugins](api/plugin-endpoints.md) | Evaluación, sesión, seguimiento, gamificación |
-| [Especificaciones de hooks](api/hooks.md) | Los 10 hookspecs de PluginForge |
-| [Modelos de datos](api/models.md) | Modelos SQLAlchemy y sus esquemas Pydantic |
+- [**Guía de usuario**](user-guide/getting-started.md) - para quienes
+  aprenden con la app.
+- [**Concepto**](concept/philosophy.md) - el planteamiento
+  pedagógico.
+- [**Documentación para desarrolladores**](developer/architecture.md) -
+  para colaboradores y autores de plugins.
+- [**Referencia de la API**](api/overview.md) - para integradores.
 
 ---
 
 ## Estado
 
-```
-Almacenamiento : SQLite (ApiStorage) · IndexedDB (DexieStorage)
-Idiomas UI     : DE · EN · ES · FR · EL · PT · TR · JA
-Proveedores IA : Anthropic · OpenAI · Gemini · Perplexity (escritorio) (clave propia)
-Licencia       : MIT
-```
+En desarrollo activo. La versión actual y sus novedades están en la
+[página de Releases de GitHub](https://github.com/astrapi69/adaptive-learner/releases);
+el historial completo está en
+[changelog/releases](https://github.com/astrapi69/adaptive-learner/tree/main/changelog/releases).
+
+- **Miles de pruebas automatizadas** en backend, plugins y frontend
+  (Vitest), más una suite de Playwright con pruebas smoke y del modo
+  Dexie como control de cada versión
+- **11 idiomas de interfaz, todos completamente traducidos** (DE / EL /
+  EN / ES / FR / HI / ID / JA / KO / PT / TR)
+- **Plugins** para evaluación, sesión, seguimiento, herramientas,
+  gamificación, anki, notebooklm, learning-repo, content-loader y
+  misiones, más uno por proveedor de IA (Anthropic, OpenAI, Gemini,
+  Perplexity)
+- **Conjuntos de contenido incluidos** en varios idiomas de contenido y
+  dominios; el explorador de conjuntos de la app muestra el inventario
+  actual
+- **Un único modelo de dominio SQLAlchemy**
+  (`backend/app/models/__init__.py`), sincronizado tabla por tabla
+  (`sync_service.ALL_SYNC_TABLES`)
+- **2 modos de almacenamiento** (IndexedDB local / backend FastAPI),
+  más la capa `secrets.yaml` del lanzador de escritorio
+- **Licencia MIT**
+
+Código fuente, issues y contribuciones:
+[github.com/astrapi69/adaptive-learner](https://github.com/astrapi69/adaptive-learner).

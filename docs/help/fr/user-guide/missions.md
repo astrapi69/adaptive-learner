@@ -1,84 +1,51 @@
 # Missions quotidiennes
 
-Les missions quotidiennes offrent jusqu'à 3 objectifs d'apprentissage
-quotidiens adaptés à votre niveau et à votre activité récente.
+Les missions quotidiennes te donnent chaque jour quelques objectifs
+concrets et atteignables - une raison d'ouvrir l'application et un petit
+coup de pouce pour prendre l'habitude d'apprendre. Elles sont
+**facultatives** : l'application fonctionne exactement pareil sans elles,
+et il n'y a **aucune pénalité** si tu manques un jour. Demain apporte
+simplement de nouvelles missions.
 
----
+## Comment elles fonctionnent
 
-## Comment fonctionnent les missions
+- Tu reçois jusqu'à **3 missions** par jour, affichées sur le tableau de
+  bord entre ta série et tes badges.
+- Les missions sont **atteignables** pour toute personne qui utilise
+  l'application 15 à 30 minutes, et la difficulté **s'adapte** à toi : au
+  début, tu reçois des objectifs doux d'« apprentissage » et
+  d'« exploration » ; dès que tu as un certain historique d'erreurs, des
+  missions de « révision » et de « maîtrise » s'y ajoutent.
+- Elles sont **déterministes** : le même jour te montre les mêmes missions
+  sur tous tes appareils, et la même mission n'est jamais donnée deux jours
+  de suite.
+- Avec le **plan du jour** activé (**Paramètres > Apprentissage >
+  Motivation et routine**, « Plan du jour sur le tableau de bord »), les
+  missions d'un nouveau jour suivent le plan : terminer les leçons prévues
+  pour aujourd'hui, réviser les éléments prévus et apprendre ton objectif
+  quotidien lorsqu'il est de 15 ou 30 minutes. Ces missions peuvent revenir
+  le lendemain. Une fois qu'un jour a ses missions, elles restent les mêmes
+  pour ce jour.
+- La progression se met à jour d'elle-même à partir de ce que tu fais déjà :
+  terminer des leçons, réviser des éléments, maîtriser des mots. Quand une
+  mission est accomplie, tu reçois ses **XP** bonus.
+- À minuit, heure locale, les missions non terminées expirent sans bruit et
+  de nouvelles sont attribuées.
 
-Chaque jour à minuit local, le système génère un nouvel ensemble de missions
-basé sur :
+## Configurer les missions
 
-- Votre activité récente (sessions, leçons, révisions)
-- Votre statut d'éligibilité (nouveau/actif/vétéran)
-- La difficulté configurée (facile/moyen/difficile ou un mix)
+**Paramètres > Apprentissage > Missions quotidiennes** te permet :
 
-Avec le **plan du jour** activé (**Paramètres > Apprentissage >
-Motivation et routine**, « Plan du jour sur le tableau de bord »), les
-missions d'un nouveau jour suivent le plan : terminer les leçons prévues
-pour aujourd'hui, réviser les éléments prévus et apprendre votre objectif
-quotidien lorsqu'il est de 15 ou 30 minutes. Ces missions peuvent revenir
-le lendemain. Une fois qu'un jour a ses missions, elles restent les mêmes
-pour ce jour.
+- d'**activer ou désactiver** les missions quotidiennes (activées par
+  défaut),
+- de choisir **combien** tu en veux par jour (1 à 3),
+- de choisir un **mélange de difficulté** - Équilibré (par défaut), Facile
+  ou Exigeant,
+- de **réinitialiser** les missions du jour pour en recevoir de nouvelles.
 
-Les missions utilisent les **données existantes** - aucun nouveau suivi
-n'est requis au-delà du tableau `UserMission`.
+## Joker de série
 
----
-
-## Types de missions
-
-Les missions sont tirées d'un catalogue de 22 modèles dans 5 catégories :
-
-| Catégorie | Exemples |
-|-----------|---------|
-| Sessions | « Compléter 1 session » |
-| Leçons | « Terminer 2 leçons de contenu » |
-| Révisions | « Réviser 10 éléments SRS » |
-| Séries | « Maintenir votre série aujourd'hui » |
-| Maîtrise | « Maîtriser 3 éléments » |
-
----
-
-## Récompenses
-
-Chaque mission accomplie accorde un bonus de XP une seule fois. Les
-missions ne peuvent pas être gagnées plusieurs fois par jour.
-
-L'accomplissement de toutes les missions quotidiennes déclenche une
-célébration « toutes les missions accomplies » avec confettis et son.
-
----
-
-## Configuration
-
-Dans **Paramètres > Apprentissage > Missions quotidiennes**, vous pouvez :
-
-- **Activer/désactiver** les missions
-- **Nombre de missions** par jour (1-3)
-- **Difficulté** : facile uniquement, moyen uniquement, difficile uniquement,
-  ou mix
-- **Réinitialiser** les missions du jour (les régénère avec de nouveaux
-  objectifs)
-
----
-
-## Expiration et joker de série
-
-Les missions non accomplies **expirent à minuit** sans pénalité. Il n'y a
-pas de pénalité pour les missions manquées - elles disparaissent simplement
-le lendemain.
-
-Si vous êtes en série et que vous manquez un jour entier d'activité,
-le **joker de série** peut protéger automatiquement votre série (s'il reste
-des gels disponibles ce mois-ci).
-
----
-
-## Missions quotidiennes vs. progression à long terme
-
-Les missions sont des **objectifs quotidiens**, pas des jalons à long terme.
-Pour la progression à long terme, consultez la galerie des badges
-(**Paramètres > Apprentissage > Ludification > Voir tous les badges**) qui affiche tous les
-badges et leurs critères.
+Si tu tiens une série de missions et que tu manques un seul jour, un gel de
+série (gagné au fil du temps) peut combler ce trou, et ta série survit. Un
+deuxième jour manqué y met fin - mais là encore, il n'y a jamais de
+pénalité, juste un nouveau départ.

@@ -14,6 +14,7 @@
 
 [Δοκίμασέ το τώρα](https://astrapi69.github.io/adaptive-learner/){ .md-button .md-button--primary }
 [GitHub](https://github.com/astrapi69/adaptive-learner){ .md-button }
+[Επισκόπηση λειτουργιών](features/overview.md){ .md-button }
 
 ---
 
@@ -46,7 +47,7 @@
 browser, κλήσεις ΤΝ απευθείας στο Anthropic / OpenAI / Gemini)
 και **Λειτουργίας διακομιστή** (FastAPI backend). Φέρε το δικό
 σου κλειδί ΤΝ. Εγκατάσταση ως PWA - λειτουργεί offline για
-προηγούμενες συνεδρίες και το Ταμπλό.
+προηγούμενες συνεδρίες και τον Πίνακα.
 
 [Ξεκινώντας →](user-guide/getting-started.md)
 
@@ -72,7 +73,7 @@ browser, κλήσεις ΤΝ απευθείας στο Anthropic / OpenAI / Gemi
 4. **Πρόσθεσε το API key ΤΝ σου** (Anthropic, OpenAI ή Gemini -
    τα δωρεάν πλάνα λειτουργούν· η εφαρμογή επιφάνειας εργασίας
    προσφέρει επιπλέον Perplexity).
-5. **Ξεκίνα την πρώτη σου συνεδρία** από το Ταμπλό.
+5. **Ξεκίνα την πρώτη σου συνεδρία** από τον Πίνακα.
 
 [Πλήρης οδηγός εκκίνησης →](user-guide/getting-started.md)
 
@@ -92,7 +93,9 @@ browser, κλήσεις ΤΝ απευθείας στο Anthropic / OpenAI / Gemi
 ## Κατάσταση
 
 Ενεργή ανάπτυξη. Η τρέχουσα έκδοση και τα σημαντικότερα
-νέα της βρίσκονται στη [σελίδα GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases).
+νέα της βρίσκονται στη [σελίδα GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases)·
+το πλήρες ιστορικό βρίσκεται στο
+[changelog/releases](https://github.com/astrapi69/adaptive-learner/tree/main/changelog/releases).
 
 - **Χιλιάδες αυτοματοποιημένες δοκιμές** σε backend, plugins και
   frontend (Vitest), καθώς και μια σουίτα Playwright smoke και πύλης
@@ -103,6 +106,9 @@ browser, κλήσεις ΤΝ απευθείας στο Anthropic / OpenAI / Gemi
   gamification, anki, notebooklm, learning-repo, content-loader και
   αποστολές, καθώς και ένα ανά πάροχο ΤΝ (Anthropic, OpenAI, Gemini,
   Perplexity)
+- **Ενσωματωμένα σύνολα περιεχομένου** σε πολλές γλώσσες και τομείς
+  περιεχομένου - ο περιηγητής συνόλων στην εφαρμογή δείχνει τι
+  υπάρχει τώρα
 - **Ένα μοντέλο τομέα SQLAlchemy** (`backend/app/models/__init__.py`),
   συγχρονισμένο πίνακα προς πίνακα (`sync_service.ALL_SYNC_TABLES`)
 - **2 λειτουργίες αποθήκευσης** (Τοπικό IndexedDB / FastAPI backend),

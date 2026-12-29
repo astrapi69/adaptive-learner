@@ -1,8 +1,8 @@
 <!-- Translation: AI-generated, pending native review -->
 
-# Definições
+# Configurações
 
-A página de Definições reúne tudo o que pode ajustar sem
+A página de Configurações reúne tudo o que pode ajustar sem
 tocar em código ou YAML. Está organizada como uma **página com
 separadores**: escolha um separador e o respetivo painel abre-se, por
 isso não precisa de percorrer uma lista longa de cima a baixo. Num ecrã
@@ -94,10 +94,10 @@ legíveis em todos eles.
 
 Também neste cartão: a **Visualização de conteúdo** - a preferência
 global *lista / grelha* para o hub de Conteúdo (padrão **lista**). É a
-mesma preferência que o alternador de vista dentro de *Os meus
-conteúdos* / *Descobrir*, por isso alterá-la num dos sítios mantém
+mesma preferência que o alternador de vista dentro de *Meu
+conteúdo* / *Descobrir*, por isso alterá-la num dos sítios mantém
 ambos sincronizados. Logo abaixo do cartão define a **Ordem das abas de
-Conteúdo** (Descobrir / Os meus conteúdos / Importar / Criar), para que
+Conteúdo** (Descobrir / Meu conteúdo / Importar / Criar), para que
 o hub abra no separador que mais usa.
 
 ## Idioma
@@ -230,8 +230,9 @@ cartão **Voz**:
   carregamento de uma página, porque nessa altura o seu dispositivo
   ainda não disponibilizou as suas próprias vozes. Uma voz online envia
   o texto lido ao respetivo fornecedor (as vozes Google do Chrome, à
-  Google). Uma voz que escolha aqui é sempre usada enquanto o seu
-  navegador a oferecer, mesmo uma voz online.
+  Google). Uma voz que escolha aqui, também uma voz online, lê os
+  textos no idioma dela enquanto o seu navegador a oferecer. Para um
+  texto noutro idioma, a aplicação escolhe uma voz adequada.
 - **Velocidade** e **Tom** - controlos deslizantes de 0,5 a 2.
 - **Mostrar botão do microfone** - adiciona um botão de microfone à
   entrada da Sessão que capta a fala e preenche a área de texto com
@@ -299,7 +300,7 @@ O separador termina com a **Gamificação** (abaixo de uma linha divisória,
 porque esse cartão contém *Redefinir progresso*). As duas definições de
 arrumação - *Aulas pausadas no Painel* e *Tamanho máximo de aula* - são
 definições do ciclo de vida dos dados e vivem no separador **Dados**
-(consulte *Conteúdo offline* e *Limpeza* em Dados).
+(consulte [Conteúdo offline](#conteudo-offline) e [Limpeza](#limpeza)).
 
 A **Visualização de conteúdo** (lista / grelha) e a **Ordem das abas de
 Conteúdo** estão no separador **Geral** em *Aparência*.
@@ -314,8 +315,8 @@ aprendizagem diária** em minutos (de 5 a 600, 30 por omissão; um anel
 mostra o progresso de hoje), o **Plano diário** no painel (desligado por
 omissão; distribui lições e revisões dentro da meta, com a parte de
 material novo automática ou de 25, 50 ou 75 por cento) e **Redefinir
-progresso** (confirmação dupla; apaga linhas de `user_xp` + `user_badges`
-+ `user_streaks`).
+progresso** (confirmação dupla; apaga linhas de `user_xp` +
+`user_badges` + `user_streaks`).
 
 ## Fornecedor de IA + seletor de modelo
 
@@ -347,7 +348,7 @@ ativo, mais o novo emblema de **atribuição de fonte**:
   isso depois de Guardar a linha mostra este emblema. Guardar e Remover
   continuam disponíveis; guardar substitui a chave armazenada. Uma linha
   informativa por baixo da linha indica o caminho.
-- **Chave de: Definições** - uma chave mais antiga que ainda está na
+- **Chave de: Configurações** - uma chave mais antiga que ainda está na
   base de dados de antes de as chaves passarem para `secrets.yaml`; é
   movida para lá no próximo arranque. No modo Local (navegador) a chave
   vive no IndexedDB e mostra também este emblema. Pode Guardar /
@@ -372,8 +373,8 @@ segurança normal (`.alb`). Para levar as suas chaves para outro
 dispositivo ou navegador, use a **exportação cifrada de chaves
 (`.alk`)** dedicada - aqui no separador IA há um **botão de referência**,
 **Ir para a exportação de chaves (aba Dados)**, que salta diretamente
-para ela no **separador Dados** (consulte *Chaves de IA - exportação
-criptografada* em *Cópia de segurança e exportação*).
+para ela no **separador Dados** (consulte
+[Exportação cifrada de chaves](#exportacao-cifrada-de-chaves-alk)).
 
 ## Fornecedores configurados
 
@@ -574,9 +575,9 @@ não pode ser editado aqui.
 
 O token é usado em três sítios:
 
-- **Compartilhar com a comunidade** em As Minhas Lições abre
+- **Compartilhar com a comunidade** em Minhas lições abre
   diretamente o pull request de uma lição isolada, sem passar pelo
-  editor do GitHub (ver [As Minhas Lições](my-lessons.md)).
+  editor do GitHub (ver [Minhas lições](my-lessons.md#exportar-e-partilhar)).
 - **Compartilhar como repositório** envia um conjunto inteiro para um
   repositório seu; o botão fica desativado até guardar um token.
 - **Registe o seu repositório** (Dados > Fontes) pode abrir o seu pull

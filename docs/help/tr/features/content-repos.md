@@ -6,7 +6,7 @@ katalogla sınırlı değilsin: Adaptive Learner aynı anda birden çok
 Repository yükleyebilir, kendi Repository'lerini bağlayabilir ve
 küratörlü olanları önerebilir (EXP-023).
 
-<!-- TODO: Ekran görüntüsü - Ayarlar > Veri > İçerik Repository'leri bölümü; resmî repo + bir kendi repo -->
+<!-- TODO: Ekran görüntüsü - Ayarlar > Veri > İçerik depoları bölümü; resmî repo + bir kendi repo -->
 
 ---
 
@@ -29,14 +29,14 @@ tercih edilir.
 
 ## Kendi Repository'ni bağlama
 
-**Ayarlar > Veri > İçerik Repository'leri** altında bir GitHub
+**Ayarlar > Veri > İçerik depoları** altında bir GitHub
 repo URL'si eklersin. Uygulama repoyu otomatik denetler (aşağıdaki
 *Trust seviyeleri*'ne bakın), ders kataloğunu senkronize eder ve
 resmî içerikle aynı önbelleğe yerel olarak depolar (sunucu modunda
 dosya sistemi, yalnızca tarayıcı modunda IndexedDB).
 
 - **Manuel ve otomatik senkronizasyon.** İstediğin zaman "Şimdi
-  senkronize et" düğmesine basabilirsin; ayrıca her repo her 24
+  eşitle" düğmesine basabilirsin; ayrıca her repo her 24
   saatte bir otomatik olarak güncellenir.
 - **Kaynak rozeti.** Reponun setleri İçerik Tarayıcısı'nda kendi
   kaynak rozetini taşır, böylece bir dersin nereden geldiğini her
@@ -63,7 +63,7 @@ liste gösterimine aktarılır.
 
 Bir repoyu **derin bağlantı** ve **QR kod** ile paylaşabilirsin.
 `/add-repo?...` biçimindeki bir bağlantı, alıcıda doğrudan URL'si
-önceden doldurulmuş "Repository ekle" iletişim kutusunu açar; QR kod
+önceden doldurulmuş "Depo ekle" iletişim kutusunu açar; QR kod
 aynısını akıllı telefonda yapar. Böylece bir kursu, manuel yazma
 gerekmeden öğrenme grubunla paylaşırsın.
 
@@ -88,7 +88,7 @@ teknik doğrulamadan** geçer. Bundan bir Trust seviyesi doğar:
 |---|---|
 | **0** | Henüz doğrulanmadı ya da denetim başarısız oldu. |
 | **1** | Teknik olarak geçerli: en az bir ders, çalıştırılabilir içerik yok. |
-| **3** | **Resmî olarak önerilen** - küratörlü öneri listesinden. |
+| **3** | **Resmi olarak önerilen** - küratörlü öneri listesinden. |
 
 Doğrulama tamamen tekniktir (yapı + güvenlik). İçeriğe/topluluğa
 dayalı bir değerlendirme (Trust 2), ortak bir arka uç hizmeti
@@ -100,7 +100,7 @@ gerektirir ve şu anda ertelenmiştir.
 
 Resmî repo küratörlü bir liste (`recommended-repos.json`) tutar.
 **Ayarlar > Veri** altında buradan, önerilen Repository'leri **tek
-tıkla** eklediğin bir keşfetme bölümü bulunur. Bunlar **Resmî olarak
+tıkla** eklediğin bir keşfetme bölümü bulunur. Bunlar **Resmi olarak
 önerilen** (Trust 3) rozetiyle görünür.
 
 ---

@@ -69,7 +69,7 @@ Die Meldungen des Launchers und was sie bedeuten:
 |---------|-----------|--------|
 | "Docker ist nicht installiert (docker nicht im PATH)." | Der `docker`-Befehl wurde nicht gefunden. | [Docker Desktop installieren](docker-desktop.md). Der Launcher zeigt den Installations-Link direkt an. |
 | "Docker ist installiert, aber nicht gestartet." bzw. "Docker läuft nicht. Geprüfter Kontext '...' (...): ..." | Der Docker-Dienst läuft gerade nicht; die Detail-Form nennt den geprüften Kontext, den Socket und Dockers Original-Fehler. | Den Knopf **"Docker starten"** im Launcher anklicken (Linux) bzw. Docker Desktop öffnen (macOS/Windows), dann **"Erneut prüfen"**. |
-| "Docker ist installiert, aber du hast keine Berechtigung." | Dein Benutzer ist nicht in der `docker`-Gruppe (Linux). | Der Launcher zeigt den passenden Befehl direkt an; danach einmal ab- und wieder anmelden. |
+| "Docker läuft, aber dein Benutzer hat keine Berechtigung ..." | Dein Benutzer ist nicht in der `docker`-Gruppe (Linux). | Der Launcher zeigt den passenden Befehl direkt an; danach einmal ab- und wieder anmelden. |
 | "Docker antwortet nicht." | Docker startet vermutlich gerade noch (typisch direkt nach dem Öffnen von Docker Desktop). | Einen Moment warten, dann **"Erneut prüfen"**. |
 | "Docker läuft über Kontext '...' - der aktive Kontext war nicht erreichbar, der Launcher hat sich automatisch verbunden." | Nur eine Information: Docker lief unter einem anderen Kontext, der Launcher hat ihn gefunden und nutzt ihn. | Nichts zu tun. |
 | "Docker Desktop ist installiert, aber nicht im PATH." | Die Docker-Desktop-App ist da, aber ihr Kommandozeilen-Werkzeug (noch) nicht erreichbar. | Docker Desktop über den Launcher-Knopf starten und kurz warten. |

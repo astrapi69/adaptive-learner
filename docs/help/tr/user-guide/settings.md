@@ -217,8 +217,9 @@ içerir:
   anlarda, çünkü cihazın o sırada kendi seslerini henüz kullanıma
   sunmamıştır. Çevrimiçi bir ses, okunan metni sağlayıcısına gönderir
   (Chrome'daki Google sesleri Google'a). Burada kendin seçtiğin bir ses,
-  tarayıcın onu sunduğu sürece, çevrimiçi bir ses olsa bile her zaman
-  kullanılır.
+  çevrimiçi sesler dahil, tarayıcın onu sunduğu sürece kendi dilindeki
+  metinleri okur; başka dildeki bir metin için uygulama onun yerine uygun
+  bir ses seçer.
 - **Hız** ve **Perde** - 0,5 ile 2 arasında kaydırıcılar.
 - **Mikrofon düğmesini göster** - Oturum giriş alanına konuşmayı
   yakalayan ve sen göndermeden önce metin alanını ara dökümlerle
@@ -286,7 +287,7 @@ Sekme **Oyunlaştırma** ile biter (*İlerlemeyi sıfırla* o kartta olduğu
 için bir ayırıcı çizginin altında). İki temizlik ayarı -
 *Panodaki duraklatılmış dersler* ve *Maksimum ders boyutu* - veri yaşam
 döngüsü ayarlarıdır ve **Veri** sekmesinde yer alır (bkz. aşağıda
-*Çevrimdışı içerik* ve *Temizlik*).
+[Çevrimdışı içerik](#cevrimds-icerik) ve [Temizlik](#temizlik)).
 
 **İçerik görünümü** (liste / ızgara) ve **İçerik sekmeleri sırası**,
 **Genel** sekmesinde *Görünüm* altındadır.
@@ -356,8 +357,8 @@ API anahtarları normal yedekten (`.alb`) bilerek **çıkarılır**.
 Anahtarlarını başka bir cihaza veya tarayıcıya taşımak için ayrı
 **şifreli anahtar dışa aktarmayı (`.alk`)** kullan: burada, Yapay zeka
 sekmesinde, seni doğrudan **Veri sekmesindeki** bu dışa aktarmaya
-götüren bir **yönlendirme düğmesi** vardır (bkz. aşağıda *Şifreli
-anahtar dışa aktarma (.alk)*).
+götüren bir **yönlendirme düğmesi** vardır (bkz. aşağıda [Şifreli
+anahtar dışa aktarma](#sifreli-anahtar-dsa-aktarma-alk)).
 
 ## Yapılandırılmış sağlayıcılar
 
@@ -551,7 +552,7 @@ Token üç yerde kullanılır:
 
 - Derslerim'deki **Toplulukla paylaş**, tek bir dersin pull request'ini
   GitHub düzenleyicisine uğramadan doğrudan açar (bkz.
-  [Derslerim](my-lessons.md)).
+  [Derslerim](my-lessons.md#dsa-aktarma-ve-paylasma)).
 - **Depo olarak paylaş** bütün bir seti sana ait bir depoya gönderir;
   bir token kaydedilene kadar düğme devre dışı kalır.
 - **Deponuzu kaydedin** (Veri > Kaynaklar), girdiyi GitHub'a senin

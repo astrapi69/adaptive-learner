@@ -1,7 +1,7 @@
 # Set tamamlama incelemesi
 
-Eskiden, bir setteki her dersi bitirmek bir kupa kartıyla sonuçlanırdı
-- "N dersin tamamı bitti" - ve başka hiçbir şey, oysa uygulama her
+Eskiden, bir setteki her dersi bitirmek bir kupa kartıyla ("N dersin
+tamamı bitti") sonuçlanırdı ve başka hiçbir şey olmazdı, oysa uygulama her
 alıştırma için hata sayısını, seriyi, ustalık bayrağını ve kendi
 yanlış cevabınızı zaten kaydediyordu. **Set tamamlama incelemesi**,
 eksik olan resimdir: yeni bitirdiğiniz setteki her hata, tek bir

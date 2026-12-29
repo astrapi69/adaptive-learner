@@ -22,8 +22,8 @@ eşleşen indirilmiş içeriğin içinde görünür.
 
 ## Sohbet analizinden ders oluşturma
 
-1. Bir sohbet içe aktarın ve **Analiz Edin** (bkz. *İçe Aktarma*).
-2. Analiz sonucunda **Çevrimdışı Ders Olarak Kaydet**'e tıklayın.
+1. Bir sohbet içe aktarın ve **Analiz et**'e tıklayın (bkz. *İçe Aktarma*).
+2. Analiz sonucunda **Çevrimdışı ders olarak kaydet**'e tıklayın.
 3. Bir önizleme dersin yapısını gösterir - kaç alıştırma ve teori
    adımı olduğunu, tahmini süreyi. İsterseniz başlığı ayarlayın.
 4. **Kaydet**'e tıklayın. Ders **Derslerim** altında görünür.
@@ -46,11 +46,11 @@ ders görüntüleyicisinde oynatılır.
 
 ---
 
-## Oynat, düzenle, sil
+## Oyna, düzenle, sil
 
 Her Dersim şunlara sahiptir:
 
-- **Oynat** - ders görüntüleyicide açın.
+- **Oyna** - ders görüntüleyicide açın.
 - **Düzenle** - dersin meta verileri, kartları ve alıştırmalarıyla
   **önceden doldurulmuş ders oluşturma sihirbazını** açar. Kendi
   setlerinizden biri **birden çok ders** içeriyorsa, önce bir
@@ -64,6 +64,19 @@ Her Dersim şunlara sahiptir:
   sohbet analizini açar. İndirilen yabancı dersler salt okunur
   kalır.
 - **Sil** - kaldırın (onay ile birlikte).
+
+---
+
+## Birkaç dersi bir sette birleştirme
+
+Derslerim'deki **"Bir sette birleştir"** ile kendi derslerinizden
+birkaçını işaretler ve birleştirirsiniz - ya **yeni bir sette** (başlık,
+isteğe bağlı açıklama, seviye) ya da **var olan kendi setinizde**. Seçim
+farklı dilleri veya seviyeleri karıştırıyorsa, engellemeyen bir ipucu
+bunu söyler (set en sık görülen bileşimi alır). Adı çakışan ders
+dosyaları birbirinin üzerine yazmaz, otomatik olarak bir sayı eki alır.
+Birleştirilen set sıradan bir kendi setinizdir - her zamanki gibi
+oynayın, dışa aktarın ve paylaşın.
 
 ---
 
@@ -88,6 +101,12 @@ için gereklidir:
 - **Dışa aktar** - dersi tek bir `.json` dosyası olarak indirin.
 - **Set olarak dışa aktar** - bir içerik seti `.zip`'i
   (manifest + dersler) indirin.
+- **Gönder** - sistemin paylaşım menüsünü açar. Setin kime gideceğini
+  orada seçersiniz, örneğin mesajlaşma uygulamasıyla ya da e-postayla.
+  Alıcı onu **Ders içe aktar** ile okur. Tarayıcı `.zip` paylaşamıyorsa
+  dosya bir `.txt` olur; içe aktarma ikisini de okur. Dosyalar için
+  paylaşım menüsü olmayan bir tarayıcıda düğme devre dışıdır ve bunu
+  söyler; orada **Dışa aktar**'ı kullanın.
 - **Toplulukla paylaş** - resmi içerik deposunda bir **pull request**
   ile sonuçlanır. Dersin JSON'u içerik ağacında doğru yola yerleşir
   ve deponun doğrulaması otomatik olarak çalışır. Pull request,
@@ -107,7 +126,7 @@ için gereklidir:
       fork'u ve pull request'i ancak siz GitHub'da onayladığınızda
       oluşturur.
     - **GitHub token'ı ile** (Ayarlar > Entegrasyonlar, bkz.
-      [Ayarlar](settings.md)) - tek bir dersi uygulamadan çıkmadan
+      [Ayarlar](settings.md#entegrasyonlar)) - tek bir dersi uygulamadan çıkmadan
       paylaşırsınız: uygulama depoyu fork'lar, dersi commit eder, pull
       request'i açar ve ardından size bağlantısını gösterir. Birden çok
       dersli bir set yine token'sız yolu izler. GitHub token'ı
@@ -138,8 +157,12 @@ hata kalıpları vardır.
 
 ## Ders içe aktarma
 
+Bir sohbet yapay zekasından gelen dersler ve kelime listeleri dahil, her
+içe aktarma yolu kopyalanacak örneklerle
+[Ders içe aktarma](../content-creation/importing.md) altındadır. Kısaca:
+
 **İçe aktar** sayfasında **Ders içe aktar**'a tıklayın, bir `.json`
-dersi veya `.zip` seti seçin ve uygulama doğrulayıp bir önizleme
+dersi ya da `.zip` veya `.txt` olarak bir set seçin ve uygulama doğrulayıp bir önizleme
 gösterir. Derslerime eklemek için onaylayın. Dosya geçersizse bozuk
 bir içe aktarma yerine belirli bir neden göreceksiniz.
 

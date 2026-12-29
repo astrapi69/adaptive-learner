@@ -324,8 +324,8 @@ auf dem Dashboard. Sie zeigt:
 - Wie viele Elemente fällig sind
 - Wie viele **überfällig** sind (nach dem geplanten
   Wiederholungsdatum)
-- Eine Schaltfläche **Jetzt wiederholen**, die eine
-  fokussierte Mini-Sitzung unter `/review/:setId` öffnet
+- **Wiederholungssitzung öffnen** für eine fokussierte Mini-Sitzung und
+  **Schnell-Review** für dasselbe mit höchstens 5 Elementen
 
 Die Planung verwendet drei Stufen, basierend darauf, wie
 oft du das Element hintereinander richtig beantwortet hast:

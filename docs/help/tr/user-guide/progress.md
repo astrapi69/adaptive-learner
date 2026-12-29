@@ -3,7 +3,7 @@
 # İlerleme
 
 İlerleme sayfası, öğrenme verilerinizin ayrıntılı görünümüdür -
-Gösterge Tablosunun özetlediği her şey, daha derine inebilmek
+Pano'nun özetlediği her şey, daha derine inebilmek
 için grafikler ve tablolarla.
 
 ## Ne görürsünüz
@@ -11,10 +11,10 @@ için grafikler ve tablolarla.
 Dört bölüm, yukarıdan aşağıya:
 
 1. **Eğilim bilgileri** - ortalama anlayış, ortalama stres,
-   toplam dakika, seri günleri. Gösterge Tablosunun kompakt
+   toplam dakika, seri günleri. Pano'nun kompakt
    bir kutucukta gösterdiği sayılar burada etiketlenmiş satırlar
    haline gelir.
-2. **Yöntem dağılımı** - Gösterge Tablosuyla aynı yatay çubuk
+2. **Yöntem dağılımı** - Pano'dakiyle aynı yatay çubuk
    grafik; her yöntem için tam oturum sayısını gösteren fareyle
    üzerine gelme ipuçları ile.
 3. **Adım değerlendirme bilgileri** - oturum rotasının
@@ -71,6 +71,24 @@ Liste tarihe veya anlayışa göre sıralanabilir.
 blokları / bağlantılar gösterir - oturum sonu derecelendirme
 iletişim kutusuna tam olarak yazıldığı şekilde. Eski düz metin
 notlar değiştirilmeden aktarılır.
+
+## Zamanı gelen tekrarlarda hatırlanan
+
+**İstatistikler** sekmesi, tekrar zamanı geldiğinde bir şeyi hâlâ bilip
+bilmediğinizi gösterir:
+
+- **Zamanı gelen tekrarlarda hatırlanan** - zamanı gelen cevaplardan
+  ipucu olmadan doğru olanların payı, örneğin "Zamanı gelen 24 cevaptan
+  18 tanesi ipucu olmadan doğru".
+- **Öğrenme saati başına hatırlanan cevap** - aynı cevapların, derslerde
+  ve tekrarlarda geçirdiğiniz süreye bölümü. Öğrenmenin yalnızca ne kadar
+  sürdüğünü değil, size ne kazandırdığını gösterir.
+
+Zamanı gelmiş bir tekrara verilen her cevap sayılır, bir hatadan sonraki
+de. Zamanı gelmiş ilk tekrar cevaplanana kadar kart, önceki
+cevaplarınızdan bir yaklaşık değer gösterir ya da henüz bir değer
+olmadığını söyler. Sayının altındaki not, ikisinden hangisini gördüğünüzü
+belirtir.
 
 ## Dışa aktarmalar
 

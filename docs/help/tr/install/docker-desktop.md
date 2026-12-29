@@ -9,9 +9,9 @@ adım adım yönlendirir.
 ## Neye ihtiyacın var
 
 - Docker Desktop'ın kendisi için yaklaşık 800 MB indirme.
-- İlk çalıştırmada Adaptive Learner imajı için yaklaşık 2 GB disk
-  alanı (bu bir kez olur; sonraki başlatmalar hızlıdır).
-- İlk yapılandırma (build) için birkaç dakika (5-10 dakika normaldir).
+- İlk çalıştırmada Adaptive Learner imajı için yaklaşık 110-120 MB
+  indirme ve kabaca 500 MB disk alanı (bu bir kez olur; sonraki
+  başlatmalar hızlıdır ve çevrimdışı çalışır).
 
 ## Kurulum
 
@@ -28,8 +28,9 @@ adım adım yönlendirir.
 
 Docker Desktop çalışmaya başlar başlamaz, Adaptive Learner
 başlatıcısını yeniden çalıştır. Başlatıcı önce Docker'ı denetler,
-ardından uygulamayı indirir, yapılandırır ve başlatır, en sonunda da
-bir "Tarayıcıda aç" düğmesi sunar.
+ardından uygulamayı indirir ve başlatır, en sonunda da bir "Tarayıcıda
+aç" düğmesi sunar. Bilgisayarında hiçbir şey derlenmez - başlatıcı hazır
+derlenmiş, doğrulanmış bir imaj indirir.
 
 Başlatıcıyı çalıştırdığında Docker henüz çalışmıyorsa, başlatıcıdan
 çıkmadan Docker'ı açabilmen için bir "Docker'ı başlat" düğmesi
@@ -37,8 +38,8 @@ bulunan bir uyarı gösterir.
 
 Çalışan uygulamaya varsayılan olarak yalnızca bu bilgisayardan
 erişilebilir (`127.0.0.1`). Oturum açma yoktur; uygulamayı başka
-cihazlara açmak bilinçli bir adımdır - bkz.
-[Masaüstü başlatıcısını çalıştır](launcher.md).
+cihazlara açmak bilinçli bir adımdır - bunun ne zaman ve nasıl
+yapılacağını [Masaüstü başlatıcısını çalıştırma](launcher.md) anlatır.
 
 ## Docker'ı kurmak güvenli mi?
 
@@ -57,7 +58,7 @@ uygulama gibi, dilediğin zaman işletim sisteminden kaldırabilirsin.
 
 - **Başlatıcı, Docker'ın çalışmadığını bildiriyor.** Docker
   Desktop'ı başlat, "running" durumunu bekle ve ardından
-  "Yeniden dene"ye tıkla.
+  "Tekrar kontrol et"ye tıkla.
 - **Port zaten kullanımda.** Başlatıcı bunu algılar ve alternatif bir
   port önerir; öneriyi kabul et.
 - **Başka bir şey ters gitti.** Başlatıcıyı `--debug` bayrağıyla

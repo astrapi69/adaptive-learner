@@ -4,10 +4,16 @@
 
 Uma sessão é uma conversa focada com a IA através do ciclo de
 aprendizagem de sete passos. As sessões são curtas - 15-45
-minutos é típico. O botão "Iniciar sessão" do Dashboard cria
+minutos é típico. O botão "Iniciar sessão" do Painel cria
 uma nova; a aplicação escolhe o método de aprendizagem (o seu
 dominante da avaliação) e o passo inicial do ciclo
 (normalmente 1 = Input).
+
+Uma *sessão* não é o mesmo que uma *lição*: uma sessão é esta
+conversa com a IA através do ciclo de sete passos, enquanto uma
+lição é um conjunto de 8-12 exercícios de um conjunto de conteúdo
+descarregado, jogada no seu próprio visualizador, sem chat com a
+IA. Ver [Lições e revisões](lessons.md).
 
 ## Os sete passos
 
@@ -43,8 +49,8 @@ Cada mensagem que envia desencadeia até três chamadas de IA:
    troca e decide se está pronto para avançar. Emite `advance`,
    `confidence`, `reason`, `suggested_step`. A aplicação aplica
    a sugestão quando a confiança ≥ 0.7.
-3. **O avaliador de transição de tópico** (apenas no passo 7)
-   - uma terceira chamada de IA decide se o tópico foi
+3. **O avaliador de transição de tópico** (apenas no passo 7) -
+   uma terceira chamada de IA decide se o tópico foi
    integrado. Se sim E `continue_recommended`, um novo ciclo
    começa automaticamente com um novo subtópico (auto-loop,
    máx. 5 ciclos por sessão).
@@ -61,7 +67,7 @@ resposta da IA lê-a em voz alta; um botão de microfone (🎤)
 na entrada permite-lhe ditar; as transcrições provisórias
 preenchem a área de texto para que possa rever antes de enviar.
 Ambos são Web Speech API; alterne em
-Definições > Aprendizagem > Leitura em voz alta e ditado.
+Configurações > Aprendizagem > Leitura em voz alta e ditado.
 
 ## Indicador de progresso do ciclo
 
@@ -94,7 +100,7 @@ recomendações de mudança de método.
 
 ## Avaliação + terminar uma sessão
 
-A página de Sessão tem um botão "Terminar sessão". Antes de
+A página de Sessão tem um botão "Encerrar sessão". Antes de
 a sessão fechar, preenche uma breve avaliação: compreensão,
 stress e adequação do método numa escala de 1-5, mais uma
 **nota em rich-text** opcional (TipTap: negrito, itálico,
@@ -106,5 +112,5 @@ transformam-se numa linha `ProgressCommit` - o instantâneo
 ao estilo Git de uma sessão. Concluir uma sessão atribui XP
 (50 base × multiplicador de sequência, mais bónus por ciclo),
 verifica emblemas recém-ganhos e atualiza a sua sequência.
-Consulte [Progresso](progress.md), [Dashboard](dashboard.md)
+Consulte [Progresso](progress.md), [Painel](dashboard.md)
 e o [conceito de Rastreamento](../concept/tracking.md).

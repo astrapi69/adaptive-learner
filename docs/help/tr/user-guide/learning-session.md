@@ -4,10 +4,16 @@
 
 Oturum, yapay zeka ile yedi adımlı öğrenme döngüsü boyunca
 sürdürülen, odaklı bir konuşmadır. Oturumlar kısadır - tipik olarak
-15-45 dakika sürer. Kontrol Panelindeki "Oturum başlat" düğmesi yeni
+15-45 dakika sürer. Pano'daki "Oturum başlat" düğmesi yeni
 bir tane oluşturur; uygulama öğrenme yöntemini (değerlendirmenizdeki
 baskın yöntem) ve döngünün başlangıç adımını (genellikle 1 = Girdi)
 seçer.
+
+*Oturum* ile *ders* aynı şey değildir: oturum, yapay zeka ile yedi
+adımlı döngü boyunca süren bu konuşmadır; ders ise indirilmiş bir içerik
+setinden gelen, yapay zeka sohbeti olmadan kendi görüntüleyicisinde
+oynanan 8-12 alıştırmalık bir settir. Bkz.
+[Dersler ve tekrarlar](lessons.md).
 
 ## Yedi adım
 
@@ -101,4 +107,4 @@ satırına dönüşür - bir oturumun Git tarzı anlık görüntüsü. Bir
 oturumu tamamlamak XP kazandırır (50 taban × seri çarpanı, artı
 döngü başına bonuslar), yeni kazanılan rozetleri kontrol eder ve
 serinizi günceller. Bkz. [İlerleme](progress.md),
-[Kontrol Paneli](dashboard.md) ve [İzleme kavramı](../concept/tracking.md).
+[Pano](dashboard.md) ve [İzleme kavramı](../concept/tracking.md).

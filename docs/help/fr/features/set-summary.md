@@ -32,8 +32,8 @@ La page est en lecture seule et indépendante du stockage : elle lit
 les mêmes lignes que vos sessions de révision écrivent déjà (nombre
 d'erreurs, indicateurs de maîtrise) et les fait passer par une seule
 étape d'agrégation, les chiffres correspondent donc exactement à ce
-que la révision SRS et le parcours d'apprentissage enregistrent déjà
-- pas de comptabilité séparée qui pourrait diverger.
+que la révision SRS et le parcours d'apprentissage enregistrent déjà -
+pas de comptabilité séparée qui pourrait diverger.
 
 ---
 

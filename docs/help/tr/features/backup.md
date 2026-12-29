@@ -14,7 +14,9 @@ Veri** altında bulursun.
 Bir yedek, **eksiksiz bir snapshot'tır**: tüm veri tabloları
 (öğrenme projeleri, oturumlar, ders ilerlemesi, öğe düzeyinde
 hatalar, XP/Streak/Badge ile gamification, görevler, Anki kartları,
-notlar ve daha fazlası) **artı kendi ve indirdiğin içerik setlerin**.
+notlar ve daha fazlası), **kendi ve indirdiğin içerik setlerin** ve
+bir **localStorage snapshot'ı** (katkıların, özel öğrenme yolların ve
+yerel tercihlerin).
 
 ### İndirilen setler: eksiksiz veya referans olarak
 
@@ -30,7 +32,7 @@ bağlantısı olmayan bir cihaza geçmeden önce, yedeği oluşturmadan önce
 **İndirilen içeriği dahil et** seçeneğini aç.
 
 **Bunlar da dahil:** bağlı içerik repository'leri, kullanılan
-davetler ve Learning Repository'nin açık olup olmadığı.
+davetler ve Öğrenme deposunun açık olup olmadığı.
 Tarayıcı modunda yapay zekâ içerik denetimlerinin sonuçları da yedeğe
 girer, böylece "Yapay zekâ denetimli" rozeti korunur.
 
@@ -38,7 +40,7 @@ girer, böylece "Yapay zekâ denetimli" rozeti korunur.
 
 - özel bir repository'nin erişim token'ı (geri yüklemeden sonra yeniden
   gir);
-- cihaza ait olan Learning Repository klasörü;
+- cihaza ait olan Öğrenme deposu klasörü;
 - sunucu modunda, ders ilerlemesi ve ses kayıtlarından çevrimdışıyken
   oluşup henüz sunucuya ulaşmamış olanlar;
 - önbellekteki arama dizinleri ve medya listeleri, otomatik yedeğin
@@ -56,8 +58,8 @@ bağlantıyla çalışıp değişiklikleri aktarabildikten sonra oluştur, daha
 önce değil.
 
 Dışa aktarmadan önce uygulama, kaydetmeden önce neyin yedekleneceğini
-görmen için bölüm başına veri kümesi sayılarıyla bir **"Yedeğin
-şunları içeriyor…"** önizlemesi gösterir.
+görmen için bölüm başına veri kümesi sayılarıyla bir **"Yedeğiniz
+şunları içeriyor:"** önizlemesi gösterir.
 
 ---
 
