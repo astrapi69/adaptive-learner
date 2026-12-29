@@ -16,6 +16,12 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
+  adaptive-learner#4357:
+    summary: "manual test plan: keep only what needs a person"
+    waits: nothing
+    detail: "Wave 1 moved 179 cases to the page of cases checked by a test; four waves are left."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4357
+    checked: 2026-12-29
   adaptive-learner#4352:
     summary: "make dev prints 'Backend ready' whether or not its backend started"
     waits: nothing
@@ -93,18 +99,6 @@ issues:
     waits: nothing
     detail: "Nothing blocks it; v2.20.0 is published."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4340
-    checked: 2026-12-28
-  adaptive-learner#4339:
-    summary: "a disabled button never shows its reason"
-    waits: nothing
-    detail: "Nothing blocks it; v2.20.0 is published."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4339
-    checked: 2026-12-28
-  adaptive-learner#4338:
-    summary: "the topic field on the first form has no accessible name"
-    waits: nothing
-    detail: "Nothing blocks it; v2.20.0 is published."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4338
     checked: 2026-12-28
   adaptive-learner#4294:
     summary: "CI: record which files each backend test really opens"
