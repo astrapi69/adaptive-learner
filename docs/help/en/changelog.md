@@ -6,6 +6,13 @@ technical notes per version are under
 
 ---
 
+## v2.20.1 - Cleaning up in the launcher no longer deletes learning data
+
+- **Launcher on Linux (update recommended)**: "Clean up now" deleted the
+  database and AI keys if the app also runs from source on the same computer.
+  Do not press the button in older launchers. Data of an installation made
+  with the launcher was not affected.
+
 ## v2.20.0 - Tables become lessons, knowledge that stays
 
 - **Import a table**: under Content > Import, paste cells from Excel,

@@ -6,6 +6,14 @@ v1.61.0. Las notas técnicas completas por versión están en
 
 ---
 
+## v2.20.1 - La limpieza del launcher ya no borra datos de aprendizaje
+
+- **Launcher en Linux (actualización recomendada)**: «Limpiar ahora» borraba
+  la base de datos y las claves de IA si la aplicación también se ejecuta desde
+  el código fuente en el mismo ordenador. No pulses el botón en launchers
+  anteriores. Los datos de una instalación hecha con el launcher no se vieron
+  afectados.
+
 ## v2.20.0 - Las tablas se convierten en lecciones, saber que permanece
 
 - **Importar una tabla**: en Contenido > Importar, pega celdas de Excel,
