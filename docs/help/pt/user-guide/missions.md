@@ -11,16 +11,15 @@ conjunto de missões.
 
 ## Como funcionam
 
-- Recebe até **3 missões** por dia, mostradas no Painel entre
-  a sua sequência e os seus emblemas.
+- Recebe até **3 missões** por dia, mostradas no separador
+  **Missões** do Painel, acima dos seus emblemas.
 - As missões são **atingíveis** por qualquer pessoa que use a
   aplicação 15 a 30 minutos, e a dificuldade **adapta-se** a si:
   um novo aprendente recebe objetivos suaves de "aprendizagem" e
   "exploração"; assim que tiver um historial de erros, missões de
   "revisão" e "domínio" também surgem.
-- São **determinísticas**: o mesmo dia mostra-lhe as mesmas
-  missões em todos os seus dispositivos, e a mesma missão nunca
-  é atribuída dois dias seguidos.
+- São **determinísticas**: o mesmo dia mostra-lhe sempre as mesmas
+  missões, e a mesma missão nunca é atribuída dois dias seguidos.
 - Com o **plano diário** ativado (**Configurações > Aprendizagem >
   Motivação e rotina**, "Plano diário no painel"), as missões de
   um novo dia seguem o plano: concluir as lições planeadas para
@@ -42,12 +41,13 @@ conjunto de missões.
 - escolher **quantas** por dia (1 a 3),
 - escolher a **mistura de dificuldade** - Equilibrada (padrão),
   Fácil ou Desafiante,
-- **reiniciar** as missões de hoje para obter um novo conjunto.
+- **redefinir** as missões de hoje, para que um novo número ou uma
+  nova mistura de dificuldade já valham hoje. Sem alterar as
+  definições, recebe normalmente as mesmas missões outra vez.
 
-## Coringa de sequência
+## Missões e a sua sequência
 
-Se mantiver uma sequência de missões e depois perder um único dia,
-um congelamento de sequência (ganho ao longo do tempo) pode cobrir
-essa lacuna para que a sua sequência sobreviva. Um segundo dia
-perdido termina-a - mas, novamente, nunca há penalização, apenas
-um recomeço.
+As missões não têm uma sequência própria. A sua **sequência de
+aprendizagem** é protegida por congelamentos: ganha um por cada 7 dias
+de sequência e pode guardar até 3. Um congelamento cobre um dia
+perdido.

@@ -75,7 +75,7 @@ convergente focada.
 
 ## Como o AdaptiveLearner classifica as ferramentas
 
-O cartão de Recomendações de Ferramentas do Dashboard executa
+O cartão de Recomendações de ferramentas do Painel executa
 uma pontuação simples:
 
 ```
@@ -94,12 +94,12 @@ Cada ferramenta declara quais 1-2 eixos de método serve melhor:
 
 Os pesos do perfil da sua avaliação são somados pelas
 weight_keys de cada ferramenta, e a lista classificada é o que
-o Dashboard apresenta. A classificação atualiza-se sempre que
+o Painel apresenta. A classificação atualiza-se sempre que
 o seu perfil muda (reavaliando a avaliação).
 
 ## Recomendações espaçadas
 
-Uma segunda superfície de rastreamento no Dashboard: o cartão
+Uma segunda superfície de rastreamento no Painel: o cartão
 **Espaçado**. Isto NÃO são recomendações de ferramentas; são
 recomendações de ações. O sistema rastreia quanto tempo passou
 desde a última sessão em cada método, depois sugere:

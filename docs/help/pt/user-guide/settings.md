@@ -208,11 +208,11 @@ Como os exercícios se comportam enquanto responde.
 - **Direção de exercício preferida** - com que direção os exercícios
   direcionais abrem.
 - **Exercício de correspondência** - **Correção como visualização
-  separada** (padrão LIGADO): depois de verificar, "As minhas respostas"
-  mostra apenas os seus próprios pares com os seus erros, as respostas
-  corretas estão em "Correções" e a solução em "Resolver". Desligado: a
-  resposta correta fica diretamente por baixo de cada erro em "As minhas
-  respostas". Inclui ainda a **Animação de resolução**, o efeito que um
+  separada** (padrão LIGADO): depois de verificar, "Minhas respostas"
+  mostra apenas os pares que formou, sem os assinalar; os seus erros e as
+  respostas corretas estão em "Correção" e a solução em "Resolver".
+  Desligado: a resposta correta fica diretamente por baixo de cada erro
+  em "Minhas respostas". Inclui ainda a **Animação de resolução**, o efeito que um
   exercício de correspondência resolvido reproduz.
 
 ### Leitura em voz alta e ditado
@@ -268,8 +268,8 @@ Sessões de revisão, o resumo da lição e a repetição de erros.
   *Recompensa de XP* estão ativos, a vista compacta que cabe num ecrã de
   telemóvel; tudo o resto é mostrado pelo botão *Avaliação detalhada* no
   fim de uma lição, ou marca-o aqui de forma permanente. *Porque errou
-  estes* é uma destas secções; o seu interruptor principal continua a ser
-  *Mostrar explicações* em *Revisão*.
+  estes* é uma destas secções; o seu interruptor principal é *Mostrar
+  explicações* em *Revisão*.
 - **Repetir erros** - que erros a ronda de repetição recolhe.
 
 ### Motivação e rotina
@@ -285,9 +285,8 @@ Modo de jogo, feedback, missões diárias e lembretes.
 - **Missões diárias** - se as missões estão ativas, quantas por dia, a
   mistura de dificuldade e um baralhar das missões de hoje.
 - **Lembretes** - a hora do lembrete e os dias em que se aplica.
-- **Gamificação** - notificações de XP / emblemas, modo de fim de semana,
-  a meta de aprendizagem diária, o plano diário e *Redefinir progresso*; o último cartão, ver
-  abaixo.
+- **Gamificação** - modo de fim de semana, a meta de aprendizagem diária,
+  o plano diário e *Redefinir progresso*; o último cartão, ver abaixo.
 
 O cartão do modo de jogo mostra o interruptor principal, os sons do modo de
 jogo e uma linha de estado que conta quantos extras estão ativados.
@@ -307,10 +306,8 @@ Conteúdo** estão no separador **Geral** em *Aparência*.
 
 ### Gamificação
 
-Alternâncias para notificações de XP / emblemas / subida de
-nível (desligado silencia as notificações toast mas o sistema
-continua a registar o estado), **Modo fim de semana** (ignorar
-lacunas de Sáb/Dom no mapa de calor de sequência), a **Meta de
+**Modo fim de semana** (ignorar lacunas de Sáb/Dom no mapa de calor de
+sequência), a **Meta de
 aprendizagem diária** em minutos (de 5 a 600, 30 por omissão; um anel
 mostra o progresso de hoje), o **Plano diário** no painel (desligado por
 omissão; distribui lições e revisões dentro da meta, com a parte de
@@ -329,10 +326,10 @@ O **seletor de Modelo** é um menu suspenso
 pesquisável agrupado em Recomendados / Todos, preenchido a
 partir do endpoint `/v1/models` em tempo real de cada
 fornecedor (cache de 1h). Cada linha mostra o nome legível +
-id bruto + emblema de janela de contexto. Quando a lista
-descoberta não está disponível (sem chave de API, sem rede),
-o seletor usa os padrões estáticos e apresenta uma dica
-"usando padrão offline". O cabeçalho da Sessão lê
+id bruto + emblema de janela de contexto. Sem chave, o seletor
+pede-lhe que guarde primeiro uma. Se não for possível carregar
+a lista, o seletor di-lo e oferece uma lista curta, "Sugeridos
+(offline)". O cabeçalho da Sessão lê
 `<Fornecedor>: <Nome do modelo>`; o id completo + janela de
 contexto ficam na dica de ferramenta.
 
@@ -378,12 +375,13 @@ para ela no **separador Dados** (consulte
 
 ## Fornecedores configurados
 
-O cartão **Provedores de IA configurados** lista os fornecedores de IA
-que configurou, cada um com uma **pré-visualização mascarada da chave**
-para ver rapidamente quais estão prontos. Cada linha tem um botão
-**Testar** que chama o endpoint de lista de modelos do fornecedor e
-responde com ok / chave inválida / limite de pedidos / erro de rede -
-uma verificação segura que não gasta tokens de geração.
+O cartão **Provedores de IA configurados** lista todos os fornecedores
+de IA. Um fornecedor com chave mostra uma **pré-visualização mascarada
+da chave**, um sem chave mostra **Vazio** e tem um botão **Adicionar
+chave**, para ver rapidamente quais estão prontos. Um fornecedor com
+chave tem um botão **Testar** que chama o endpoint de lista de modelos
+do fornecedor e responde com ok / chave inválida / limite de pedidos /
+erro de rede - uma verificação segura que não gasta tokens de geração.
 
 ## Plugins
 
@@ -431,20 +429,17 @@ dispositivos: por enquanto não pode emparelhar um dispositivo, e sem
 emparelhamento a sincronização não troca dados. O que a área mostra
 depende do modo de armazenamento:
 
-- No modo de armazenamento **Local (Navegador)** a área continua
-  visível, mas, em vez de controlos, mostra o aviso "Disponível apenas
-  com o aplicativo para desktop." A versão web pública usa sempre este
-  modo de armazenamento, também como aplicação web instalada; na
+- Com **Local (Navegador)** a área não mostra controlos, só o aviso "A
+  sincronização ainda não está disponível". A versão web pública usa
+  sempre este modo de armazenamento, também como aplicação web instalada; na
   aplicação de desktop aparece o mesmo aviso enquanto estiver definida
   para **Local (Navegador)**. No entanto, a aplicação de desktop também
   ainda não sincroniza (ver o ponto seguinte).
 - No modo de armazenamento **Servidor** da aplicação de desktop, a área
   mostra campos para o host e a porta e o botão "Gerar código de
-  pareamento". Um clique nele mostra uma ligação de emparelhamento, um
-  código QR e um botão para copiar a ligação. Mas ainda nenhum
-  dispositivo consegue resgatar esta ligação, nem através do código QR;
-  por isso, por enquanto, não é possível emparelhar um segundo
-  dispositivo com ela.
+  pareamento". Estão todos desativados, com o aviso "O pareamento está
+  em preparação: nenhum dispositivo consegue usar um código de
+  pareamento ainda".
 
 Enquanto a sincronização não estiver disponível, leva os seus dados
 para outro dispositivo com uma cópia de segurança, mas não todos.
@@ -471,10 +466,13 @@ ficheiro de cópia de segurança `.alb`), **Restaurar a partir de backup**
 com o estado atual). As chaves de API são removidas de todas as
 exportações.
 
-Restaurar é uma FUSÃO, não uma substituição: novas linhas
+Ao restaurar, escolhe o que acontece ao seu estado atual.
+**Mesclar** (pré-selecionado) não apaga nada: novas linhas
 inserem, linhas mutáveis atualizam em `updated_at` mais
 recente, linhas de historial (sessões / commits / avaliações)
-deduplicam em UUID. A pré-visualização de comparação mostra
+deduplicam em UUID. **Redefinir para o backup** deixa o seu
+estado igual ao da cópia; ver
+[Backup e restauro](../features/backup.md). A pré-visualização de comparação mostra
 por tabela adicionado / removido / alterado antes de clicar
 em Restaurar; o rótulo do botão Restaurar lê "Restaurar
 (N adicionados, M atualizados)" assim que a diferença se
@@ -536,7 +534,8 @@ traz até aqui. No **modo Local (navegador)** as chaves vivem no
 IndexedDB, por isso a exportação está totalmente disponível (e é o caso
 de uso principal). No **modo Servidor** as chaves ficam do lado do
 servidor e o cliente nunca vê o texto simples, por isso a entrada está
-**desativada com uma indicação**. A exportação também está desativada
+**desativada com uma indicação**. Importar um ficheiro de chaves
+continua a funcionar aí. A exportação também está desativada
 quando ainda não há nenhuma chave exportável configurada.
 
 ### Limpeza
@@ -629,14 +628,15 @@ ver o que aconteceu no seu dispositivo:
 
 ## Sobre
 
-Cinco blocos só de leitura: **Versão** (versão canónica do
+Blocos só de leitura, entre eles: **Versão** (versão canónica do
 `pyproject.toml`, hash de construção, data de construção),
 **Sistema** (modo de armazenamento, diretório de dados, caminho
-da BD no modo Servidor, Python + informações da plataforma),
+da BD com um backend em execução, Python + informações da plataforma),
 **Créditos** (autor, reconhecimentos de dependências),
 **Apoie o desenvolvimento** (ligações para Liberapay /
 GitHub Sponsors / Ko-fi), **Licença e recursos** (ligação MIT,
-repositório, documentação, rastreador de problemas).
+repositório, documentação, rastreador de problemas). **Contribuir com
+conteúdo** e **Compartilhar o app** também estão aqui.
 
 No modo Local o painel oculta as linhas que apenas fazem
 sentido para um backend em execução (versão do Python, versões
@@ -663,17 +663,14 @@ claramente assinalado, e a informação em falta aparece como
 
 ### Partilhar a aplicação
 
-O separador Sobre tem uma entrada **Compartilhar o app** que mostra um
-**código QR** digitalizável do URL público da aplicação, com ações de
-copiar / transferir PNG / partilha nativa - prático para levar a
-aplicação para um telemóvel.
+O separador Sobre tem uma entrada **Compartilhar o app** com dois
+blocos: **Versão principal (estável)** e **Versão Latest (teste)**. Cada
+um tem os botões **Mostrar código QR** e **Abrir link**. O código QR é
+prático para levar a aplicação para um telemóvel; ao lado dele pode
+copiar o URL, transferir o código como imagem ou partilhá-lo.
 
-Quando está no ramo **Latest**, a partilha oferece o URL de
-pré-visualização **apenas como ligação - sem código QR** - juntamente
-com um aviso de instabilidade, para que um código digitalizado nunca
-envie alguém silenciosamente para a versão de teste instável. Em
-**Main**, a partilha funciona como antes, com o código QR do URL de
-produção.
+A versão de teste não é estável e pode conter erros. O seu bloco di-lo:
+partilhe-a apenas com quem testa.
 
 ### Procurar atualizações
 

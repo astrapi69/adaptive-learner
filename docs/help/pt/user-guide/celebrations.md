@@ -27,10 +27,10 @@ escolher o quão vistosas são as celebrações:
 
 - **Discreto** - apenas a cor de correto/errado. Sem frases, sem
   confetes, sem banners de marcos.
-- **Normal** (padrão) - animações, frases de elogio e confetes numa
-  pontuação perfeita.
-- **Entusiasmado** - tudo, mais banners de marcos e uma frase de elogio
-  em cada resposta correta.
+- **Normal** (padrão) - animações, confetes numa pontuação perfeita,
+  banners de marcos e, de vez em quando, uma frase de elogio.
+- **Entusiasmado** - tudo, mais uma frase de elogio em cada resposta
+  correta.
 
 Se o seu dispositivo solicitar movimento reduzido, as animações são
 desligadas automaticamente e a intensidade mantém-se discreta,
@@ -83,8 +83,7 @@ Com o modo jogo ligado:
   exercício continua aberto). Ambos ficam desligados nas lições de exame
   e cronometradas, e a ronda de correção nunca custa corações.
 - **XP de bónus por sequência** (ligado por predefinição): a partir da
-  terceira resposta correta seguida, cada resposta correta seguinte dá +1
-  XP de bónus, com um limite por lição (configurável de 5 a 20, 10 por
+  terceira resposta correta seguida, cada uma dá +1 XP de bónus, com um limite por lição (configurável de 5 a 20, 10 por
   predefinição). O resumo mostra o bónus como "+N XP" ao lado da sua
   melhor sequência; no modo de exame ou com o interruptor desligado não
   há bónus.
@@ -120,8 +119,7 @@ Com o modo jogo ligado:
   ao lado da barra de progresso: festeja as respostas corretas, anima
   depois das erradas, celebra os marcos e despede-se com um elogio quando
   a lição termina. No modo de exame fica em silêncio até ao fim.
-- Por baixo do interruptor do modo jogo escolhe a **Variante do
-  mascote** - esquemas de cores para o Lernfunke que se desbloqueiam com
+- Em **Detalhes do modo de jogo** escolhe a **Variante do mascote** - esquemas de cores para o Lernfunke que se desbloqueiam com
   níveis e emblemas ou em troca de XP. Detalhes em
   [Configurações](settings.md).
 

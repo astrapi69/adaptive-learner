@@ -51,7 +51,7 @@ Ver [Sessões de aprendizagem](../user-guide/learning-session.md) e
 
 ## Tipos de exercício
 
-Seis tipos do núcleo que qualquer conjunto pode usar, mais cinco
+Seis tipos do núcleo que qualquer conjunto pode usar, mais dez
 tipos de extensão que um conjunto pode trazer:
 
 | Tipo do núcleo | O que o aprendente faz |
@@ -69,7 +69,12 @@ tipos de extensão que um conjunto pode trazer:
 | Correção de erros | Encontrar e corrigir o erro numa frase |
 | Compreensão de leitura | Ler um texto e responder a perguntas |
 | Questionário avaliado | Um mini-questionário com pontuação |
-| Ditado de áudio | Ouvir e escrever o que foi dito |
+| Ditado | Ouvir e escrever o que foi dito |
+| Descrição de imagem | Descrever o que uma imagem mostra |
+| Falar e gravar | Dizer algo em voz alta e gravá-lo |
+| Ordenação | Pôr elementos na ordem certa |
+| Parsons (ordenar código) | Pôr linhas de código na ordem certa |
+| Zonas | Tocar no sítio certo de uma imagem |
 
 - Os exercícios são **sensíveis à direção** (reconhecer vs.
   produzir), mostram um **indicador de dificuldade por exercício**,
@@ -98,9 +103,9 @@ aprendente.
 - **Controlo de fluxo da lição**: pausar, retomar no passo exato,
   gravação automática e um widget de lições pausadas no painel.
 - **Revisão de conclusão de set**: depois da última lição de um set,
-  todos os erros do set numa só vista: totais, por lição, por tipo de
-  exercício e os elementos que continuam a falhar, com a última
-  resposta errada ao lado da correta.
+  todos os erros do set numa só vista: totais, por lição, por
+  vocabulário e gramática e os elementos que continuam a falhar, com a
+  última resposta errada ao lado da correta.
 - Classificação de 0 a 3 estrelas, favoritos, sugestões de próximo
   passo, divisão automática de lições demasiado grandes e links de
   regresso à teoria a partir dos exercícios.
@@ -120,9 +125,8 @@ Ver [Revisão de conclusão de set](set-summary.md).
   real.
 - **Todos os exercícios são editáveis**: todos os tipos do núcleo
   podem ser editados após a geração, adicionados à mão e
-  equilibrados; um **assistente de autoria de extensões** cobre os
-  cinco tipos de extensão, incluindo o carregamento de um ficheiro de
-  áudio para o ditado.
+  equilibrados; um **assistente de autoria de extensões** cobre os dez
+  tipos de extensão, incluindo um ficheiro de áudio para o ditado.
 - **Ingestão de texto de livro**: cole texto de um manual ou carregue
   um ficheiro de livro (EPUB, DOCX, TXT, Markdown) com seletor de
   capítulos, seleção múltipla das secções detetadas, uma heurística
@@ -157,7 +161,7 @@ Ver [Criar lições](../content-creation/overview.md) e
 
 - **Hub de conteúdo** com os separadores Descobrir / Meu conteúdo /
   Importar / Criar, vista em lista ou grelha e uma barra de pesquisa e
-  filtros (idioma, nível, domínio, confiança, verificado por IA).
+  filtros (idioma, nível, domínio, confiança, fonte).
 - **Conjuntos de lições descarregáveis** de repositórios de conteúdo
   públicos no GitHub, guardados em cache para uso offline; os
   conjuntos podem ser ocultados através de uma flag de visibilidade
@@ -205,7 +209,8 @@ Ver [Elogios e celebrações](../user-guide/celebrations.md) e
 ## Exportações e backup
 
 - **Anki**: cartões de memória extraídos por IA, revistos na
-  aplicação, exportados como `.apkg` ou `.txt`.
+  aplicação, exportados como `.apkg`; os cartões de uma lição como
+  `.txt` a partir do resumo da lição.
 - **NotebookLM**: um ZIP com resumo, vocabulário, regras, erros,
   cartões de memória e sessões, mais perguntas de recuperação ativa e
   um guia de estudo.
@@ -228,9 +233,8 @@ Ver [Backup e restauro](backup.md).
   atualizações via service worker com um banner de atualização, corre
   totalmente no browser.
 - **Dois modos de armazenamento**: local-first (tudo no IndexedDB do
-  browser, as chamadas de IA vão diretas ao fornecedor, sem
-  necessidade de servidor) ou modo servidor (backend FastAPI com
-  SQLite, vários dispositivos).
+  browser, as chamadas de IA vão diretas ao fornecedor) ou o backend da
+  aplicação de ambiente de trabalho (FastAPI com SQLite).
 - **Launcher de desktop** para Linux, macOS e Windows: auto-hospedagem
   com um clique baseada em Docker, com deteção de Docker sensível ao
   contexto e autodiagnóstico.

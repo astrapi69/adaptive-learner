@@ -48,9 +48,10 @@ entre visitas. Também a podes definir em **Configurações > Geral >
 Aparência**. (Se já tinhas escolhido a grelha, essa escolha mantém-se;
 só quem é novo começa com a lista.)
 
-Os conjuntos descarregados estão ordenados pelo **momento do download**
-(o mais recente primeiro) e não por ordem alfabética, para que
-encontres facilmente o que acabaste de descarregar.
+A vista de lista põe primeiro os conjuntos para o idioma da tua
+aplicação. A vista em grelha ordena, dentro de cada nível, pelo
+**momento do download**, o mais recente primeiro, para que encontres
+facilmente o que acabaste de descarregar.
 
 > **"Continuar a aprender" mudou de lugar.** O painel "Continuar a
 > aprender" já não está neste separador - vive no **Painel**, o único
@@ -69,11 +70,12 @@ lista, incluindo **por fonte**, para a reduzires ao que queres.
 
 ## Idiomas e Conhecimento
 
-O catálogo divide-se em duas árvores:
+Na Visão em grade, o catálogo divide-se em duas árvores:
 
 - **Idiomas** - como árvore *Idioma de origem → Idioma de destino → Nível*,
-  filtrada pelo idioma da tua aplicação (idiomas de origem
-  adicionais podem ser ativados em Configurações → Aprendizagem).
+  a começar pelo idioma da tua aplicação. Os conjuntos para outros
+  idiomas de origem estão no grupo recolhido **Outros idiomas de
+  origem**.
 - **Conhecimento** - domínios não linguísticos (p. ex. programação,
   psicologia) com os seus próprios ícones.
 
@@ -102,13 +104,17 @@ consultar os repositórios recomendados.
 
 ## Badges de origem e filtro de origem
 
-Cada conjunto descarregado traz um **badge de origem** que mostra
-de onde provém:
+Na Visão em grade, cada conjunto descarregado traz um **badge de
+origem** que mostra de onde provém; a vista de lista não mostra nenhum:
 
-- **Oficial** / **Incluído** - do catálogo oficial ou
-  incorporado na aplicação.
-- **Repositório próprio** - de um repositório que ligaste.
-- **Oficialmente recomendado** - da lista curada de recomendações.
+- **Incluído** - incorporado na aplicação.
+- **GitHub** - de um repositório GitHub.
+
+Um conjunto de um repositório que ligaste mostra também até que ponto
+esse repositório é de confiança: **Oficial** (da lista curada de
+recomendações), **Privado**, **Validado** ou **Não verificado**. O que
+significam está em
+[Verificação de conteúdo por IA](../user-guide/ai-validation.md).
 
 Um **filtro de origem** mostra, se necessário, apenas conjuntos de
 uma origem específica. Mais sobre isto em

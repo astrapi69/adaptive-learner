@@ -47,7 +47,7 @@ obrigatórios para terminar). Um punhado de bytes por sessão.
 
 ### Linhas de tendência
 
-A Linha do Tempo de Progresso do Dashboard traça as suas
+A Linha do Tempo de Progresso do Painel traça as suas
 últimas 5 avaliações de compreensão + stress. Cinco pontos são
 suficientes para detetar a direção:
 
@@ -64,7 +64,7 @@ suficientes para detetar a direção:
 
 Quais métodos usou realmente? Muitos aprendentes descobrem que
 recorrem por defeito a um método (muitas vezes dedutivo) e
-nunca experimentam os outros. O gráfico de barras no Dashboard
+nunca experimentam os outros. O gráfico de barras no Painel
 é um espelho - não uma competição.
 
 ### Sequência
@@ -122,8 +122,8 @@ motivacionais são incluídas:
   sequência (até 2.75× numa sequência de 7 dias). Os níveis
   seguem `threshold(n) = 50 * n * (n - 1)`; os níveis 1-5
   ficam em 0 / 100 / 300 / 600 / 1000 XP.
-- **24 emblemas** em 5 categorias (getting_started 3 /
-  consistency 4 / method_explorer 7 / depth 7 / polyglot 3),
+- **Emblemas** em 5 categorias (getting_started,
+  consistency, method_explorer, depth, polyglot),
   semeados a partir de `badges.yaml` no primeiro arranque.
   Os predicados avaliam após cada sessão.
 - **Mapa de calor de sequência** - 365 dias, estilo GitHub,
@@ -132,10 +132,9 @@ motivacionais são incluídas:
   pausa-não-reinício. Alternância de modo de fim de semana
   que ignora lacunas de Sáb/Dom.
 
-A gamificação é **opcional**. Desativar as notificações
-toast em Definições > Aprendizagem > Motivação e rotina >
-Gamificação silencia os prompts; o sistema
-continua a registar o estado. As informações de avaliação de
+A gamificação é **opcional**: o **Modo jogo**
+(Configurações > Aprendizagem) está desligado por predefinição, e a
+pontuação e o progresso são iguais sem ele. As informações de avaliação de
 passo + historial de commits ao estilo Git permanecem a análise
 de carga.
 
@@ -169,5 +168,4 @@ dá-lhe padrões:
 
 Estas são as perguntas que um aprendente sério faz a si mesmo.
 O Adaptive Learner dá-lhe o substrato para as fazer; a camada
-de gamificação é a cobertura, desativada por
-predisposição.
+de gamificação é a cobertura.

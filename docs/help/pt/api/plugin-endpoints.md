@@ -379,5 +379,5 @@ GET /api/plugins/errors
 ```
 
 Cada um retorna um mapa chaveado pelo nome do plugin. Usado pela
-interface de Definições > Plugins para estado de ativação +
+interface de Configurações > Plugins para estado de ativação +
 visibilidade de erros de carregamento.

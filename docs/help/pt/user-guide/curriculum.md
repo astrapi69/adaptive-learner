@@ -24,35 +24,30 @@ principal").
 
 ## Criar um currículo
 
-A página do Currículo lista todos os currículos que possui. O
-formulário "Criar currículo" recebe um título + descrição
-opcional + idioma opcional; premir Criar abre imediatamente a
-nova vista do currículo.
+Escreva um título e prima **Criar currículo**. Depois pode
+juntar uma descrição com **Adicionar descrição**. Se tiver
+vários currículos, escolha um em **Currículo ativo**.
 
 ## A árvore de tópicos
 
-O lado esquerdo da vista do currículo mostra a árvore de
-tópicos, reordenável por arraste e largar (compatível com toque
-também em dispositivos móveis). Clique num tópico para
-aprofundar; o fio de navegação abaixo do cabeçalho mostra o
-caminho de volta à raiz.
+O primeiro cartão mostra a árvore de tópicos. Clique no
+triângulo ao lado de um tópico para abrir ou fechar os seus
+subtópicos.
 
-- **Adicionar tópico** ao nível raiz - irmão de todos os
-  tópicos de nível superior existentes.
-- **Adicionar subtópico** sob o tópico atualmente focado.
-- **Renomear** clicando no título no modo de edição.
-- **Eliminar** remove o tópico E os seus descendentes (o modo
-  Dexie trata a cascata numa única transação; o modo API delega
-  para o backend).
+- **Adicionar tópico raiz** acrescenta um tópico no nível
+  superior.
+- **+** num tópico acrescenta-lhe um subtópico.
+- O lápis muda o nome de um tópico.
+- **Eliminar** (o ✕ num tópico) remove apenas esse tópico. Os
+  seus subtópicos ficam e passam a tópicos de nível superior.
 
 A árvore é apenas metadados; os tópicos não têm conteúdo
 próprio. O conteúdo vive nas lições.
 
 ## Lições
 
-O lado direito da vista do currículo é a lista de lições,
-ordenada por `order_index`. Cada linha mostra o título da lição
-e um excerto do seu conteúdo; clicar abre o editor de lições.
+Por baixo da árvore está a lista de lições. Cada lição mostra o
+seu título e o seu conteúdo; o lápis abre o editor.
 
 O editor de lições é **TipTap rich text**:
 negrito / itálico / sublinhado / tachado, cabeçalhos (H1-H3),
@@ -73,11 +68,9 @@ simples legado passa verbatim.
 
 ## Como os currículos se ligam às sessões
 
-As sessões podem ser semeadas a partir de uma importação de
-historial de chat ou do zero. O analisador de conversa
-(`/api/imports`) extrai um campo `suggested_curriculum`; um
-clique na importação analisada semeia um Currículo com tópicos +
-lições que correspondem às lacunas identificadas pela IA.
+Depois da análise de um chat importado, **Criar currículo** faz um
+currículo com um tópico para cada sugestão. As lições são
+acrescentadas por si.
 
 A IA de sessão não puxa ainda automaticamente o conteúdo de
 lições individuais para o prompt do sistema - é uma retenção

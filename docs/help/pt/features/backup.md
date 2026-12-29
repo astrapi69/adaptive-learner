@@ -78,9 +78,10 @@ para que vejas antes de guardar o que será salvaguardado.
    ("Guardar no disco"); se o browser não o suportar, a aplicação
    descarrega o ficheiro em vez disso.
 
-**Auto-backup:** Opcionalmente, a aplicação mantém um anel rolante
-dos últimos snapshots, para que nunca fiques totalmente sem
-salvaguarda.
+**Auto-backup:** No modo Local, a aplicação cria snapshots por si
+própria: a cada 10 sessões ou a cada 7 dias, o que ocorrer primeiro.
+Guarda os três mais recentes. Está ativado por predefinição e podes
+desativá-lo. Não substitui um backup descarregado.
 
 ---
 
@@ -185,10 +186,9 @@ conteúdo baixado** desativado.
 
 ## Backup no primeiro login
 
-Se reinicias a aplicação (ou a usas pela primeira vez num
-dispositivo), o Adaptive Learner oferece-te ativamente importar um
-backup existente em vez de começar com estado vazio. Assim
-regressas imediatamente ao teu fluxo de aprendizagem após uma
+Enquanto a aplicação estiver vazia, por exemplo no primeiro arranque
+num dispositivo, a página de boas-vindas oferece **Restaurar a partir
+de um backup existente**. Assim regressas imediatamente ao teu fluxo de aprendizagem após uma
 mudança de dispositivo ou browser.
 
 ---
@@ -200,9 +200,8 @@ armazenamento - servidor (API) e apenas browser (Dexie/IndexedDB).
 O backup é um **ficheiro `.alb`** - um arquivo ZIP que reúne as
 tabelas de dados, o instantâneo do localStorage, os conjuntos de
 conteúdo que leva completos e as referências aos restantes. Os
-ficheiros `.alb` são aceites em todos os pontos de
-importação de backup (Configurações > Dados e a Zona de perigo). Os
-backups antigos num único ficheiro JSON continuam a ser importados
+ficheiros `.alb` são aceites em Configurações > Dados e na página de
+boas-vindas de uma aplicação vazia. Os backups antigos num único ficheiro JSON continuam a ser importados
 sem problemas, tal como os backups antigos que levam todos os
 conjuntos descarregados completos.
 

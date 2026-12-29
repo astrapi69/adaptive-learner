@@ -4,10 +4,9 @@
 
 Uma lição feita apenas de teoria (sem exercícios) pode ser
 transformada numa lição praticável, deixando a IA **gerar
-exercícios** a partir dos seus cartões. Este é o pipeline EXP-036.
+exercícios** a partir do seu texto. Este é o pipeline EXP-036.
 Precisa de uma chave de IA configurada (Configurações → IA); sem
-ela, o botão está visível mas desativado, com o motivo indicado na
-dica.
+ela, um clique no botão avisa disso.
 
 <!-- TODO: Captura de ecrã - o botão "Gerar exercícios" numa lição só de teoria -->
 
@@ -28,17 +27,20 @@ A geração não é uma única chamada à IA - é um pipeline
    entre os tipos de exercício, para que uma lição não tenha toda
    a mesma forma.
 4. **Regenerar com feedback.** Se o resultado não estiver certo, é
-   possível regenerar com feedback para orientar a tentativa
-   seguinte.
+   possível regenerar até três vezes. **Porque regenerar?** permite
+   dizer o que a tentativa seguinte deve fazer melhor.
 
 ---
 
 ## Por lição e por conjunto
 
-- **Lição individual:** um botão **"Gerar exercícios"** aparece
-  nas lições só de teoria.
-- **Conjunto inteiro:** a geração em lote preenche exercícios em
-  todas as lições só de teoria de um conjunto numa única execução.
+- **Lição individual:** o botão **Gerar exercícios** aparece na página
+  de um chat importado e analisado, enquanto a lição tiver teoria mas
+  nenhum exercício.
+- **Conjunto inteiro:** o botão **Gerar para todas as lições**, em
+  **Minhas lições**, preenche exercícios em todas as lições só de teoria
+  de um dos conjuntos próprios numa única execução. Primeiro mostra uma
+  estimativa dos tokens e só começa depois da confirmação.
 
 ---
 

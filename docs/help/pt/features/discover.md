@@ -25,9 +25,11 @@ Descobrir assenta num **índice de pesquisa** sobre o catálogo. No
 topo está uma **barra compacta de alternância Pesquisar/Filtrar**:
 um toque em **Pesquisar** permite escrever uma consulta, um toque em
 **Filtrar** restringe o catálogo com **filtros combináveis** -
-**Idioma**, **Nível**, **Área**, nível de **Confiança** e
-**Verificado por IA**. A pesquisa e os filtros funcionam em
-conjunto, e a barra mantém-se compacta (só expande a parte em uso),
+**Nível** (idiomas), **Área** (matérias), **Confiança**, **Fonte** (com
+várias fontes) e **Revisão** (quando há conjuntos feitos por máquina) -
+e permite escolher a ordem em **Ordenar**. Sempre visíveis estão
+**Quero** (*Aprender um idioma*, *Uma matéria* ou *Tudo*) e os idiomas.
+A pesquisa e os filtros funcionam em conjunto, e a barra mantém-se compacta (só expande a parte em uso),
 para não sobrecarregar os resultados em ecrãs pequenos.
 
 A escrita filtra instantaneamente por títulos de conjuntos,
@@ -57,10 +59,10 @@ para a cache local (IndexedDB no modo apenas browser, a cache no
 sistema de ficheiros no modo servidor), após o que aparece em
 **Meu conteúdo** e pode ser usado offline.
 
-Cada conjunto mostra um **badge de origem** - Oficial / Incluído, um
-repo próprio ligado, ou Oficialmente recomendado. O filtro
-**Confiança** (ver acima) restringe o catálogo a uma única origem ou
-a um único nível de confiança. Ver
+Na Visão em grade, um cartão mostra **Oficialmente recomendado** ou
+**Validado** quando isso se aplica ao seu repositório. O filtro
+**Confiança** (ver acima) restringe o catálogo a um nível de confiança,
+o filtro **Fonte** a um repositório. Ver
 [Múltiplos repositórios de conteúdo](content-repos.md) para ligar e
 gerir fontes próprias.
 

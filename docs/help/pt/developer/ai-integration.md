@@ -5,9 +5,9 @@
 O Adaptive Learner executa cada conversa de aprendizagem através de
 até **três** chamadas de IA por ciclo de pedido-resposta - a
 resposta em streaming, o avaliador de passo e (no passo 7) o
-avaliador de transição de tópico. Três fornecedores são incluídos
-de série; novos fornecedores conectam-se via a família de hooks
-`ai_complete*`.
+avaliador de transição de tópico. Quatro fornecedores são incluídos
+de série (um deles, o Perplexity, só no backend); novos fornecedores
+conectam-se via a família de hooks `ai_complete*`.
 
 ## O hook ai_complete
 
@@ -37,8 +37,11 @@ def ai_complete(
     # ... chamar a API Anthropic, retornar o texto ...
 ```
 
-Três plugins são incluídos: `ai-anthropic` (claude-*), `ai-openai`
-(gpt-*), `ai-gemini` (gemini-*).
+Quatro plugins são incluídos: `ai-anthropic` (claude-*), `ai-openai`
+(gpt-*), `ai-gemini` (gemini-*) e `ai-perplexity` (sonar-*). O plugin
+Perplexity existe só no backend (não tem cliente direto no
+navegador), por isso serve o modo API, mas não a compilação em modo
+Dexie.
 
 ## Variantes async + streaming
 
@@ -88,7 +91,9 @@ Cada `POST /api/plugins/session/{id}/message` para um papel
 
 1. **Resposta de aprendizagem** - em streaming via `ai_complete_stream`.
    Prompt do sistema composto por `build_prompt(project, profile,
-   method, cycle_step, lang)` a partir da matriz de 42 células.
+   method, cycle_step, lang)` a partir da matriz de 42 células, com
+   uma diretiva explícita "responde no idioma do aprendente"
+   acrescentada (`build_language_directive(lang)`, #827 - ver abaixo).
    `max_tokens=1024`. SSE emite eventos `start` / `chunk` /
    `done`.
 2. **Avaliador de passo** - prompt de sistema separado
@@ -126,6 +131,24 @@ Para o modo Dexie, os prompts são exportados verbatim para
 `frontend/src/storage/ai/prompts.ts`. Mesmo texto, mesmo formato de
 bloco de contexto - sem possibilidade de divergência.
 
+## Diretiva do idioma da resposta (#827)
+
+A matriz de 42 células está escrita em apenas dois idiomas (de / en),
+por isso um aprendente que usa um dos outros idiomas da interface
+receberia um prompt em inglês e uma resposta em inglês. Para corrigir
+isso, é acrescentada ao prompt de sistema composto uma instrução
+explícita "responde no idioma do aprendente". Ela nomeia o idioma do
+aprendente (nome em inglês + endónimo), para que a IA responda nele
+seja qual for o idioma em que o próprio prompt está escrito, e cobre
+todos os **11** idiomas da interface.
+
+O backend constrói-a em
+`plugins/adaptive-learner-plugin-session/.../prompts.py`
+(`LANGUAGE_NAMES` + `build_language_directive(lang)`); a porta Dexie é
+idêntica byte a byte em `frontend/src/storage/ai/prompts.ts`
+(`buildLanguageDirective(lang)`), por isso os dois modos nunca
+divergem.
+
 ## Adicionar um novo fornecedor
 
 1. Criar `plugins/adaptive-learner-plugin-ai-newprovider/`. <!-- doc-ref-exempt: the directory the reader creates -->
@@ -159,7 +182,12 @@ navegador de série.
 
 A lógica de duplo prompt é a mesma em ambos os modos -
 `storage/ai/session-flow.ts` chama `aiComplete()` duas vezes e analisa
-o JSON do avaliador da mesma forma que o backend.
+o JSON do avaliador da mesma forma que o backend. Todas as
+funcionalidades de IA diretas do navegador vivem em
+`frontend/src/lib/ai/` (os motores puros) e
+`frontend/src/storage/ai/` (os clientes dos fornecedores), por isso a
+instalação no GitHub Pages oferece toda a superfície de IA sem
+backend.
 
 ## Limiar de confiança
 
@@ -175,6 +203,102 @@ A porta Dexie espelha isso com um 0.7 fixo em
 `session.yaml` e falha quando os dois divergem. De propósito, não há
 nenhuma definição na interface: as chaves são `# INTERNAL` e só se
 editam no YAML (#3436).
+
+## Pipeline de geração de exercícios com IA (EXP-036 / AIX-01..06)
+
+Uma lição só com teoria pode receber exercícios escritos pela IA. O
+pipeline é `generate -> quality-gate -> balance -> feedback`, todo em
+`frontend/src/lib/ai/`. Os motores têm qualidade de biblioteca (sem
+importações de estado da aplicação) e recebem o fornecedor por uma
+costura (SEAM), para que os caminhos Dexie (direto do navegador) e API
+injetem cada um a sua própria função de completação:
+
+1. **Gerar (AIX-01)** - `exercise-generation-prompt.ts` constrói o
+   prompt a partir dos passos de teoria da lição;
+   `generate-exercises.ts` chama a IA e
+   `exercise-generation-parser.ts` analisa a resposta de forma
+   defensiva e produz cartões estruturalmente válidos (tolera saída
+   delimitada e prosa de preâmbulo).
+2. **Gate de qualidade (AIX-03)** - `exercise-quality-gate.ts` é um
+   filtro determinístico (sem IA): rejeita duplicados, respostas de um
+   único caractere, um distrator igual à resposta certa, um cartão de
+   correspondência com menos de três pares, etc., e assinala problemas
+   ligeiros como avisos.
+3. **Equilibrar (AIX-04)** - `exercise-distribution.ts` reordena
+   (nunca apaga) os cartões, para que nenhum tipo de exercício fique
+   sobrerrepresentado no início e o mesmo tipo não se repita três vezes
+   seguidas enquanto houver outro tipo disponível.
+   `distributionGaps()` indica os tipos ausentes, para que um prompt de
+   regeneração os possa mencionar.
+4. **Regenerar com feedback (AIX-05)** - o feedback do utilizador é
+   incorporado no prompt para mais uma passagem.
+
+Nas lições só com teoria aparece um **botão "Gerar exercícios"**
+(AIX-02), e a **geração em lote (AIX-06)** executa o pipeline por
+lição, em sequência, sobre todas as lições só com teoria de um conjunto
+(`generate-exercises-for-set.ts` + `set-batch-deps.ts`): em sequência
+por causa do orçamento de tokens e dos limites de pedidos, com
+indicação do progresso, saltando uma lição que dê erro e respeitando um
+`AbortSignal` (as lições já geradas são mantidas).
+
+## Validação de conteúdo com IA (EXP-033)
+
+Verificações de qualidade com IA sobre um conjunto inteiro, para
+conteúdo de autoria própria. O utilizador escolhe um fornecedor + um
+modelo e executa um relatório **"Verificar com IA"**:
+
+- `content-validator.ts` constrói um prompt **em lotes**
+  (`VALIDATION_BATCH_SIZE` cartões por chamada) e analisa a resposta
+  JSON; `validation-runner.ts` orquestra os lotes e agrega os
+  resultados por cartão atrás da mesma costura de fornecedor. Proteções
+  de custo limitam os cartões por execução, e o local da chamada impõe
+  um limite de frequência.
+- O relatório fica em cache no IndexedDB e pode ser exportado para
+  Markdown (`validation-markdown.ts`), com uma linha de proveniência
+  "Checked with: <provider> <model>" (`validation-provenance.ts`).
+- Um **hash do conteúdo + assinatura** (`content-hash.ts`,
+  `validation-signature.ts`) sustenta um **emblema "Verificado por
+  IA"**, para que um conjunto cujo conteúdo mudou depois da verificação
+  deixe de aparecer como validado.
+
+## Vista geral dos fornecedores configurados + teste por fornecedor (#810)
+
+O separador IA das Configurações mostra uma
+`ConfiguredProvidersTable` - uma linha por fornecedor com o seu modelo,
+uma **pré-visualização mascarada da chave** (primeiros 4 +
+reticências + últimos 4 via `lib/providers/maskSecret.ts`), o botão de opção do
+fornecedor ativo e um **botão Testar por fornecedor**. O teste chama o
+endpoint da **lista de modelos** do fornecedor (OpenAI `/v1/models`,
+Gemini `/v1beta/models`, Anthropic `/v1/models`), **não** uma chamada
+de geração, por isso um teste bem-sucedido não custa nada (#800).
+
+A pré-visualização mascarada vem no payload das configurações
+(`key_preview_<provider>`): calculada do lado do servidor no modo API
+e do lado do cliente no modo Dexie, por isso a vista geral funciona em
+ambos os modos.
+
+O seletor de modelos agrupa a lista em tempo real em **Recomendados** +
+**Todos os modelos** (`lib/ai/model-recommendations.ts`): uma pequena
+lista estática de FAMÍLIAS de modelos recomendadas (comparadas como
+prefixos de id, ganha a variante com a data mais recente) põe os mesmos
+2-3 bons modelos no topo para cada fornecedor. A lista em tempo real é
+descoberta através do mesmo endpoint da lista de modelos
+(`storage/ai/model-discovery.ts` no modo Dexie;
+`backend/app/services/model_discovery.py` no modo API), com uma cache
+em sessionStorage por separador.
+
+## Controlo das funcionalidades (active / disabled / hidden)
+
+As funcionalidades de IA são controladas por um registo central
+(`frontend/src/features/featureConfig.ts`) e pelo hook
+`useFeatureAvailable` (`features/useFeatureAvailable.ts`), resolvidos a
+partir de um contexto memoizado `{mode, hasAiKey}`. Todas as
+funcionalidades apoiadas em IA (iniciar/retomar sessão, análise de
+conversas, extração de Anki, perguntas/guia NotebookLM, geração de
+lições com IA, pronúncia) estão em `NEEDS_AI_KEY`: aparecem como
+**active** com uma chave utilizável, **disabled** (motivo
+`api_key_required`) sem ela, e nunca **hidden** em silêncio - de acordo
+com a política de estados "visível mas desativado" (#335).
 
 ## Outras superfícies de IA (resumo apenas de leitura)
 

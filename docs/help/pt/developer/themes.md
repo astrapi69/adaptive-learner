@@ -8,7 +8,7 @@ de forma que o seletor passou a ter no total **12 temas**.
 
 ## Presets recomendados (Fase 63 / v1.63.0)
 
-O seletor em Definições > Geral > Aparência começa com um sub-separador
+O seletor em Configurações > Geral > Aparência começa com um sub-separador
 **Recomendado**:
 
 - **Claro:** `catppuccin-latte`, `supabase`, `graphite`
@@ -75,13 +75,13 @@ está em
    valores. Sem estilos de componentes aqui.
 2. **Regista-o** em `lib/themes.ts`: adiciona a `THEMES` uma
    entrada `ThemeMeta` (id, `label` em inglês, `family`
-   light|dark e um `swatch` para a pré-visualização nas Definições) e
+   light|dark e um `swatch` para a pré-visualização nas Configurações) e
    acrescenta o id na união `ThemeId`.
 3. **Importa-o** em `main.tsx` após `theme-light.css` (a ordem só
    conta em relação a claro).
 4. **Permite-o no guard de pré-paint**: acrescenta o id ao array
    `valid` no `<script>` inline em `index.html`.
-5. **i18n**: adiciona `ui.themes.midnight` em todos os oito
+5. **i18n**: adiciona `ui.themes.midnight` em todos os
    catálogos sob `backend/config/i18n/*.yaml` e executa
    `make sync-i18n`.
 6. **Verifica**: `bunx vitest run src/styles/themes src/styles/contrast` -

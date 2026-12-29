@@ -8,11 +8,10 @@ o teste completo corre em menos de dois minutos.
 
 ## Como funciona
 
-Cada pergunta mostra 3-4 respostas possíveis. A maioria das
-perguntas é de **seleção única** (botões de opção - escolha um).
-Algumas são de **seleção múltipla** (caixas de verificação -
-escolha tudo o que se aplica). A aplicação indica qual o tipo
-de cada pergunta.
+Cada pergunta mostra 4 respostas possíveis. Algumas perguntas
+são de **seleção única** (escolha uma), outras são de **seleção
+múltipla** (escolha tudo o que se aplica). A aplicação indica
+qual o tipo de cada pergunta.
 
 Em dispositivos móveis e de toque, **deslize para a esquerda
 ou direita** para navegar entre perguntas. As teclas de seta do
@@ -47,16 +46,16 @@ diz-lhe muito:
 - **Um ponto claro** que se destaca muito = um método dominante.
   A aplicação baseará nesse método por defeito.
 - **Uma forma redonda** = aprendente equilibrado. A aplicação
-  começa com o padrão "dedutivo" mas está mais disposta a mudar
-  de métodos entre sessões.
+  começa com o método de maior peso, mesmo que a vantagem seja
+  pequena.
 - **Uma forma plana** com valores baixos = não escolheu
   preferências fortes. Tudo bem; o método adaptativo por IA
   funciona especialmente bem aqui.
 
-O **método dominante** (peso mais alto, desempate alfabético)
-é mostrado explicitamente acima do gráfico. Um botão de
-**Texto para Fala** ao lado do resultado lê o resumo em voz
-alta (Web Speech API; funciona em navegadores modernos).
+O método com o peso mais alto (desempate alfabético) aparece por
+baixo do gráfico como o seu **Método preferido**. O botão **Ler
+resumo** lê o resultado em voz alta (Web Speech API; funciona em
+navegadores modernos).
 
 ## Perguntas de seleção múltipla
 
@@ -67,11 +66,10 @@ por isso não pode enganar o teste escolhendo sempre tudo.
 
 ## Refazer a avaliação
 
-A sua visão de como aprende muda ao longo do tempo. A página
-de Avaliação é sempre acessível a partir do link "Refazer
-avaliação" do Painel. A reavaliação incrementa o campo
-`version` do seu perfil e substitui os pesos anteriores; o
-comportamento da IA muda a partir da próxima sessão em diante.
+A sua visão de como aprende muda ao longo do tempo. Refaça a
+avaliação com **"Refazer perfil de aprendizagem"** em
+**Configurações > Aprendizagem > Perfil de aprendizagem**. Conta o
+resultado mais recente, a partir da sua próxima sessão.
 
 ## Saltar a avaliação
 

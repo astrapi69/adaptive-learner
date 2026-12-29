@@ -101,13 +101,12 @@ em vez de falhar silenciosamente.
 ## O que significa a mudança de método?
 
 Quando três sessões seguidas mostram a sua compreensão
-estagnada E o seu stress alto, a aplicação apresenta um banner:
-"Quer tentar [outro método] para a próxima sessão?". A
-recomendação prefere o seu segundo método mais forte da
-avaliação que não usou recentemente.
+estagnada E o seu stress alto, a aplicação mostra o banner
+"Troca de método recomendada". **Trocar método** aceita a
+sugestão. Ela indica um método que não usou recentemente.
 
-É uma *sugestão*, não uma ordem. Pode dispensar o banner e
-continuar com o seu método atual; o banner reaparece se o
+É uma *sugestão*, não uma ordem. **Manter método atual** fecha o
+banner e continua como até aí; o banner reaparece se o
 padrão de estagnação continuar. As mudanças de método são
 registadas na tabela `method_switches` e aparecem na
 distribuição da página de Progresso.
@@ -190,8 +189,8 @@ entre dispositivos: por enquanto não pode emparelhar um dispositivo, e
 sem emparelhamento a sincronização não troca dados. O que vê em
 Configurações > Dados > Sincronização depende do modo de armazenamento:
 
-- No modo Local, esta área não mostra controlos, mas sim o aviso
-  "Disponível apenas com o aplicativo para desktop." A versão de
+- No modo Local, esta área não mostra controlos, só o aviso "A
+  sincronização ainda não está disponível". A versão de
   navegador usa sempre o modo Local, também como aplicação web
   instalada; na aplicação de ambiente de trabalho aparece o mesmo
   aviso enquanto estiver definida para o modo Local (Definições >
@@ -200,11 +199,9 @@ Configurações > Dados > Sincronização depende do modo de armazenamento:
   ponto seguinte).
 - No modo Servidor da aplicação de ambiente de trabalho (Definições >
   Geral > Modo de armazenamento: "Servidor"), esta área mostra campos
-  para o host e a porta e o botão "Gerar código de pareamento". Um
-  clique nele mostra uma ligação de emparelhamento, um código QR e um
-  botão para copiar a ligação. Mas ainda nenhum dispositivo consegue
-  resgatar esta ligação, nem através do código QR; por isso, por
-  enquanto, não é possível emparelhar um segundo dispositivo com ela.
+  para o host e a porta e o botão "Gerar código de pareamento". Estão
+  todos desativados, com o aviso "O pareamento está em preparação:
+  nenhum dispositivo consegue usar um código de pareamento ainda".
 
 Enquanto a sincronização não estiver disponível, leva os seus dados
 para outro dispositivo com uma cópia de segurança, mas não todos.

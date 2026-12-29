@@ -16,8 +16,8 @@ conteúdo ao seu fornecedor de IA.
 
 Encontrará **Minhas lições** na página **Importar** (`/import`),
 por baixo dos botões para importar e criar lições. Algumas das suas
-lições aparecem também no **Navegador de Conjuntos** (`/content`),
-dentro do conteúdo descarregado correspondente.
+lições aparecem também em **Conteúdo > Meu conteúdo** (`/content`), na
+Visão em grade, dentro do conteúdo descarregado correspondente.
 
 ---
 
@@ -58,8 +58,9 @@ Cada uma das suas lições tem:
 - **Jogar** - abrir no visualizador de lições.
 - **Editar** - abre o **Criador de Lições pré-preenchido** com os
   metadados, os cartões e os exercícios da lição. Se um dos seus
-  conjuntos contiver **várias lições**, um **seletor de lições**
-  pergunta primeiro qual quer editar. As lições de texto de livro
+  conjuntos contiver **várias lições**, cada lição da sua lista tem o
+  seu próprio **Editar**; no editor, **Lição deste conjunto** muda para
+  outra. As lições de texto de livro
   abrem diretamente o editor de exercícios; os metadados do livro
   anexados são preservados. Ao guardar, escolha entre **Salvar
   alterações** (substitui a mesma lição - o seu progresso de

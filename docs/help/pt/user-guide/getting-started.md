@@ -57,10 +57,10 @@ fornecedor de IA fica fora do browser.
 - **Um browser moderno** (Chrome 100+, Firefox 100+, Safari 17+,
   Edge 100+). A aplicação usa IndexedDB, service workers e
   JavaScript moderno.
-- **Uma chave de API de IA** para pelo menos um fornecedor:
-  Anthropic, OpenAI ou Google Gemini na versão de navegador; a
-  aplicação de ambiente de trabalho oferece também Perplexity.
-  Os planos gratuitos costumam chegar para começar; vê
+- **Opcional: uma chave de API de IA.** As lições funcionam sem ela. Só
+  precisas de uma chave para as funcionalidades com IA, como a sessão
+  com tutor: Anthropic, OpenAI ou Google Gemini na versão de navegador;
+  a aplicação de ambiente de trabalho oferece também Perplexity. Vê
   [Configurações](settings.md) para a configuração da chave.
 
 ## Os primeiros cinco minutos
@@ -89,17 +89,17 @@ fornecedor de IA fica fora do browser.
    (Configurações ou `~/.config/adaptive_learner/secrets.yaml`), faz o
    [teste de tipo de aprendizagem](assessment.md) opcional e inicia
    uma [sessão de aprendizagem](learning-session.md).
-5. **Salvaguardar o teu resultado.** A partir do resumo da lição
-   podes copiar o resultado como Markdown ou guardá-lo como
-   ficheiro, e em **Configurações → Dados** criar um
+5. **Salvaguardar o teu resultado.** No resumo da lição, abre a
+   **Avaliação detalhada** para copiar o resultado como Markdown ou
+   guardá-lo como ficheiro, e em **Configurações > Dados** cria um
    [backup](../features/backup.md).
 
 ## Usar a tua própria chave de IA
 
 O Adaptive Learner funciona segundo o princípio **bring your own key
-(BYOK)**. Enquanto não houver nenhuma chave definida, o Painel mostra um
-único cartão convidativo, **"Ativar ajuda de IA (opcional)"**, que leva
-às configurações de IA. Adiciona uma chave para Claude, OpenAI ou Gemini
+(BYOK)**. Enquanto não houver nenhuma chave definida, o Painel mostra o
+cartão **"Ativar ajuda de IA (opcional)"**; o seu botão **"Conectar
+agora"** leva às configurações de IA. Adiciona uma chave para Claude, OpenAI ou Gemini
 para desbloqueares as funcionalidades com IA (sessão com tutor, análise
 de chats, geração de exercícios). As tuas chaves ficam guardadas
 **localmente** no teu dispositivo.

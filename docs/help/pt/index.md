@@ -41,10 +41,13 @@ um ritmo cognitivo real.
 
 ### Primeiro local, com o apoio da IA
 
-Alterne entre o **modo Local** (tudo no seu browser, chamadas de IA
-diretas à Anthropic / OpenAI / Gemini) e o **modo Servidor** (backend
-FastAPI). Traga a sua própria chave de IA. Instale como PWA - funciona
-offline para as sessões anteriores e o Painel.
+A PWA pública corre no **modo Local**: no seu browser são armazenados,
+entre outras coisas, o seu progresso, as suas estatísticas, as suas
+definições e as suas chaves de API. A aplicação de ambiente de trabalho
+tem também um seletor para o
+[modo de armazenamento](user-guide/settings.md#modo-de-armazenamento).
+Traga a sua própria chave de IA. Instale como PWA - funciona offline
+para as sessões anteriores e o Painel.
 
 [Primeiros passos →](user-guide/getting-started.md)
 
@@ -63,13 +66,13 @@ mudança de método desbloqueou o progresso.
 
 1. **Abra a aplicação** em
    [astrapi69.github.io/adaptive-learner](https://astrapi69.github.io/adaptive-learner/).
-2. **Escolha o seu idioma** e **configure o seu projeto de
-   aprendizagem** (tema, objetivo, prazo).
-3. **Faça a avaliação de 12 perguntas** (~2 minutos).
-4. **Adicione a sua chave de API de IA** (Anthropic, OpenAI ou Gemini -
-   os planos gratuitos funcionam; a aplicação de ambiente de trabalho
-   oferece também a Perplexity).
-5. **Inicie a sua primeira sessão** a partir do Painel.
+2. **Escolha o seu idioma** e indique o seu **nome e tema**.
+3. **Inicie a sua primeira lição** a partir da página Conteúdo - sem
+   chave de IA.
+4. **Opcional: faça a avaliação de 12 perguntas** (~2 minutos).
+5. **Opcional: adicione a sua chave de API de IA** (Anthropic, OpenAI ou
+   Gemini; a aplicação de ambiente de trabalho oferece também a
+   Perplexity) e inicie uma sessão de IA a partir do Painel.
 
 [Guia completo dos primeiros passos →](user-guide/getting-started.md)
 

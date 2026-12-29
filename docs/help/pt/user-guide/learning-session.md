@@ -4,8 +4,8 @@
 
 Uma sessão é uma conversa focada com a IA através do ciclo de
 aprendizagem de sete passos. As sessões são curtas - 15-45
-minutos é típico. O botão "Iniciar sessão" do Painel cria
-uma nova; a aplicação escolhe o método de aprendizagem (o seu
+minutos é típico. O botão "Iniciar uma nova sessão" do Painel
+cria uma nova; a aplicação escolhe o método de aprendizagem (o seu
 dominante da avaliação) e o passo inicial do ciclo
 (normalmente 1 = Input).
 
@@ -56,11 +56,10 @@ Cada mensagem que envia desencadeia até três chamadas de IA:
    máx. 5 ciclos por sessão).
    Só na aplicação de desktop: na versão do navegador a sessão fica no passo 7.
 
-O veredicto é mostrado discretamente acima do chat como uma
-notificação "Passo moveu de X para Y porque…" quando é
-realmente aplicado. Os cartões de transição de ciclo são
-renderizados como cartões com borda tracejada "Ciclo N" no
-historial do chat.
+Quando avança, uma mensagem breve diz "Avançando para: ...", e a
+justificação da IA aparece por baixo do nome do passo, no topo. Na
+aplicação de desktop, um novo ciclo começa com uma mensagem da IA que
+começa por "Ciclo N".
 
 **Voz ligada/desligada** - um botão TTS (▶) ao lado de cada
 resposta da IA lê-a em voz alta; um botão de microfone (🎤)
@@ -71,15 +70,15 @@ Configurações > Aprendizagem > Leitura em voz alta e ditado.
 
 ## Indicador de progresso do ciclo
 
-Ao longo do topo da página de Sessão fica uma faixa de
-progresso de 7 círculos. O passo atual está preenchido na cor
-de destaque do seu projeto; os passos passados estão
-preenchidos mais ténuemente; os passos futuros estão vazios.
+Ao longo do topo da página de Sessão fica uma faixa com sete
+passos. O passo atual está realçado na cor de destaque do seu
+tema; os passos passados têm um tom mais ténue; os passos
+futuros não têm preenchimento.
 Quando o avaliador o move para a frente (ou para trás!), a
 faixa anima para tornar a transição visível.
 
 Em dispositivos móveis (≤768px) a faixa torna-se uma única
-fila horizontal de círculos pequenos para poupar espaço
+fila horizontal de passos pequenos para poupar espaço
 vertical.
 
 ## Recomendações de mudança de método
@@ -87,13 +86,14 @@ vertical.
 Às vezes o método ativo simplesmente não resulta. Após três
 sessões em que a sua avaliação de "compreensão" não cresce e
 a sua avaliação de "stress" permanece alta, a aplicação
-apresenta um **MethodSwitchBanner**: "Quer tentar [outro
-método] para a próxima sessão?". Aceite e a próxima sessão
-começa com o novo método ativo.
+mostra o banner **"Troca de método recomendada"** com outro
+método. **Trocar método** regista o novo método para a sessão
+atual; **Manter método atual** fecha o banner.
 
-A recomendação lê o seu perfil e prefere o seu segundo método
-mais forte que não usou recentemente. Pode dispensar o banner;
-ele voltará se o padrão de estagnação continuar.
+Uma nova sessão começa outra vez com o método mais forte do seu
+perfil de aprendizagem. Para mudar isso de vez, refaça o perfil de
+aprendizagem em **Configurações > Aprendizagem**. O banner pode
+voltar se o padrão continuar.
 
 Ambos os modos de armazenamento (Servidor + Local) suportam
 recomendações de mudança de método.

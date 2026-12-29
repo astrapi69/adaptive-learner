@@ -4,7 +4,7 @@ O Adaptive Learner é local-first. No modo de armazenamento Servidor
 (internamente API), o backend da aplicação de desktop guarda os dados
 de aprendizagem; apenas pouca coisa fica no browser, por exemplo
 algumas definições e, até serem transferidas, as alterações guardadas
-offline (ver [Definições](../user-guide/settings.md)). No modo de
+offline (ver [Configurações](../user-guide/settings.md)). No modo de
 armazenamento Local (Navegador), internamente chamado Dexie, os dados
 de aprendizagem ficam no IndexedDB do browser em que a aplicação
 corre. A **sincronização** destina-se, no futuro, a ligar dispositivos
@@ -38,7 +38,7 @@ da aplicação de desktop; a vista que resgata o link noutro dispositivo
 orienta-se pelo modo de armazenamento:
 
 - No modo de armazenamento **Servidor** (internamente API), que só
-  existe na aplicação de desktop, a área *Definições > Dados > Sincronização*
+  existe na aplicação de desktop, a área *Configurações > Dados > Sincronização*
   oferece apenas a geração de um link de emparelhamento: mostra campos
   de introdução para o host e a porta e o botão "Gerar código de
   pareamento"; depois de um clique nele aparecem um código QR, o link

@@ -52,9 +52,10 @@ para o catálogo atual.
 ## Modos de lição
 
 Podes jogar uma única lição - ou um conjunto inteiro - em diferentes
-**modos**. O modo escolhido fica memorizado como o teu modo padrão e é
-guardado na tentativa, para que o progresso e as estatísticas saibam
-como praticaste:
+**modos**. Um modo que escolhes numa lição vale para essa lição; o teu
+modo padrão define-se nas configurações (ver abaixo). O modo é guardado
+na tentativa, para que o progresso e as estatísticas saibam como
+praticaste:
 
 - **Prática** - o modo padrão, descontraído. Todas as ajudas de
   aprendizagem ficam ativas: dicas, a revisão da teoria, a leitura
@@ -63,8 +64,8 @@ como praticaste:
   teoria, a leitura automática e a apresentação da solução ficam
   ocultas; o feedback só chega no fim, numa **vista de resultado**
   própria com um **veredicto de aprovação ou reprovação** segundo um
-  **limite de aprovação** configurável e uma recompensa de **XP de
-  bónus** se passares. Se o conjunto trouxer as suas próprias regras de
+  **limite de aprovação** configurável e **50% mais XP** do que na
+  prática, quer passes quer não. Se o conjunto trouxer as suas próprias regras de
   avaliação, o exame usa-as em vez do teu limite de aprovação:
   aprovação ou reprovação segundo o limite do conjunto, uma nota ou uma
   percentagem com um valor recomendado. A vista de resultado indica
@@ -86,9 +87,9 @@ como praticaste:
 - **Infinito** - continua a apresentar exercícios sem parar, para uma
   prática sem fim definido.
 
-Podes definir um **Modo padrão** (e também o limite de aprovação do
-exame e a dificuldade do modo cronometrado) em **Configurações →
-Aprendizagem**.
+Em **Configurações > Aprendizagem > Modo de lição** defines o **Modo
+padrão** (Prática, Exame ou Cronometrado), o limite de aprovação do
+exame e a dificuldade do modo cronometrado.
 
 ---
 
@@ -263,8 +264,8 @@ definição. As ações para continuar ficam sempre visíveis.
 
 ### Exportar o resultado
 
-O resumo oferece **"Copiar resultado"** e **"Salvar como
-arquivo"**. Ambos geram um **relatório Markdown** com a tua
+Na **Avaliação detalhada**, o resumo oferece **"Copiar resultado"** e
+**"Salvar como arquivo"**. Ambos geram um **relatório Markdown** com a tua
 pontuação, um detalhamento erro a erro (a tua resposta + a resposta
 correta) e as áreas ainda fracas. O relatório serve para colar num
 assistente de IA que te ajude de forma dirigida. A exportação é um
@@ -296,8 +297,8 @@ Quando tens um ou mais elementos que precisam de revisão, aparece o
 
 - Quantos elementos estão pendentes
 - Quantos estão **em atraso** (após a data de revisão agendada)
-- Um botão **Rever agora**, que abre uma mini-sessão focada em
-  `/review/:setId`
+- **Abrir sessão de revisão**, que abre uma mini-sessão focada, e
+  **Revisão rápida**, o mesmo com 5 elementos no máximo
 
 O agendamento usa três níveis, com base na frequência com que
 respondeste ao elemento corretamente em sequência:

@@ -47,7 +47,7 @@ não toca em nenhum componente. Esta regra é imposta por testes, não
 2. Define todos os 44 tokens canónicos (a paridade é obrigatória).
 3. Atenta ao **contraste WCAG AA** - `contrast.test.ts` verifica
    todos os temas computacionalmente.
-4. Regista o tema; o seletor em Definições > Geral > Aparência
+4. Regista o tema; o seletor em Configurações > Geral > Aparência
    adota-o.
 
 Se uma nova funcionalidade precisar de uma nova cor: **adiciona um

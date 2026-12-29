@@ -34,7 +34,9 @@ acrescentar o ícone, e nesse caso fechar a janela minimiza para o ícone
 em vez de terminar.
 
 A porta é por predefinição **8501** e pode ser alterada na janela do
-launcher; se estiver ocupada, o launcher recorre a uma porta livre. Se
+launcher. Se estiver ocupada, o launcher diz "A porta 8501 está
+ocupada." e não inicia a aplicação: introduz outra porta (1024 ou
+superior), clica em **Aplicar porta** e tenta de novo. Se
 usas o modo de armazenamento no browser, mudar a porta muda também o
 sítio onde estão os teus dados - vê [Mudar a porta](changing-the-port.md)
 antes de o fazeres.
@@ -47,10 +49,12 @@ as tuas chaves de fornecedores de IA. Visível na rede, qualquer
 dispositivo dessa mesma rede - uma LAN de escritório, o wi-fi de um
 hotel ou de uma conferência - poderia simplesmente abri-la e usá-la.
 
-Aceder a partir de outro dispositivo, por exemplo do telemóvel na tua
-própria rede, continua a ser possível, mas passa a ser uma decisão
+O launcher descarregado inicia sempre a aplicação desta forma e não tem
+nenhuma definição para o alterar. Aceder a partir de outro dispositivo,
+por exemplo do telemóvel na tua própria rede, exige uma instalação a
+partir do código-fonte (`install.sh` ou Docker Compose) e é uma decisão
 consciente: define `ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0` no ficheiro
-`.env`. Faz isso apenas numa rede em que confias e lembra-te de que
+`.env` dela. Faz isso apenas numa rede em que confias e lembra-te de que
 todos os que lá estiverem passam a ter o mesmo acesso que tu.
 
 ## Pré-requisito: Docker - o launcher verifica-o sozinho
@@ -69,10 +73,10 @@ As mensagens do launcher e o que significam:
 | Mensagem | Significado | Solução |
 |----------|-------------|---------|
 | "O Docker não está instalado (docker não está no PATH)." | O comando `docker` não foi encontrado. | [Instalar o Docker Desktop](docker-desktop.md). O launcher mostra o link de instalação diretamente. |
-| "O Docker está instalado mas não iniciado." ou "O Docker não está a correr. Contexto verificado '...' (...): ..." | O serviço do Docker não está a correr neste momento; a forma detalhada indica o contexto verificado, o socket e o erro original do Docker. | Clica no botão **"Start Docker"** no launcher (Linux) ou abre o Docker Desktop (macOS/Windows), depois **"Verificar novamente"**. |
+| "O Docker está instalado mas não iniciado." ou "O Docker não está em execução. Contexto verificado '...' (...): ..." | O serviço do Docker não está a correr neste momento; a forma detalhada indica o contexto verificado, o socket e o erro original do Docker. | Clica no botão **"Iniciar Docker"** no launcher (Linux) ou abre o Docker Desktop (macOS/Windows), depois **"Verificar novamente"**. |
 | "O Docker está em execução, mas o seu usuário não tem permissão ..." | O teu utilizador não está no grupo `docker` (Linux). | O launcher mostra o comando exato; termina e reinicia a sessão a seguir. |
-| "O Docker não está a responder." | O Docker está muito provavelmente ainda a arrancar (típico logo após abrir o Docker Desktop). | Espera um momento, depois **"Verificar novamente"**. |
-| "O Docker está a correr através do contexto '...' - o contexto ativo estava inacessível, o launcher ligou-se automaticamente." | Apenas informativo: o Docker corria sob um contexto diferente, o launcher encontrou-o e usa-o. | Nada a fazer. |
+| "O Docker não está respondendo." | O Docker está muito provavelmente ainda a arrancar (típico logo após abrir o Docker Desktop). | Espera um momento, depois **"Verificar novamente"**. |
+| "O Docker está em execução através do contexto '...' - o contexto ativo estava inacessível, o launcher conectou-se automaticamente." | Apenas informativo: o Docker corria sob um contexto diferente, o launcher encontrou-o e usa-o. | Nada a fazer. |
 | "O Docker Desktop está instalado mas não está no PATH." | A aplicação Docker Desktop está lá, mas a sua ferramenta de linha de comandos (ainda) não está acessível. | Inicia o Docker Desktop através do botão do launcher e espera um pouco. |
 
 A deteção de contexto com mensagens detalhadas vem incluída na versão do
@@ -149,8 +153,8 @@ Ciladas conhecidas:
   automaticamente, abre `http://localhost:8501` manualmente (ou a porta
   indicada na janela do launcher). Por omissão a aplicação escuta apenas
   em `127.0.0.1`, pelo que só é acessível a partir deste computador;
-  outros dispositivos só lhe acedem se ativares deliberadamente o acesso
-  pela rede - ver "Quem consegue aceder à aplicação" acima.
+  outros dispositivos só lhe acedem com uma instalação a partir do
+  código-fonte e com o acesso pela rede que tenhas ativado nela - ver "Quem consegue aceder à aplicação" acima.
 
 ## macOS
 
@@ -231,4 +235,4 @@ guarda-o num volume do Docker, que a limpeza não remove.
   as condições prévias de uma só vez.
 - Enquanto a aplicação está a correr podes sempre aceder a ela em
   `http://localhost:8501` (ou na tua porta alterada); o botão
-  "Open in browser" no launcher faz o mesmo.
+  "Abrir no navegador" no launcher faz o mesmo.
