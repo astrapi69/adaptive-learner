@@ -31,6 +31,7 @@ import {
   DiscoverNoSets,
   DiscoverResults,
 } from "../../components/content/discover";
+import UpdateGuardDialog from "../../components/content/UpdateGuardDialog";
 import ContentViewToggle from "../../components/content/browser/ContentViewToggle";
 import { useContentViewMode } from "../../hooks/content/useContentViewMode";
 
@@ -193,6 +194,7 @@ export default function Discover() {
           </Button>
         </div>
       )}
+      <UpdateGuardDialog {...actions.guardDialog} />
     </PageContainer>
   );
 }

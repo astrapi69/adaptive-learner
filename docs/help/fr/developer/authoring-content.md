@@ -284,7 +284,7 @@ pas de notation par correspondance exacte équitable pour cela. Analyse
 complète : voir EXP-041
 (`docs/explorations/EXP-041-aufgabentyp-eignung-und-faire-bewertung.md`).
 
-## Catalogue des types d'exercices (statut)
+## Catalogue des types d'exercices (statut) {#exercise-type-catalog-status}
 
 Une seule référence de chaque type d'exercice : ce qui est livré, ce
 qui est exprimable sans nouveau type, ce qui est candidat et ce qui

@@ -16,6 +16,102 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
+  adaptive-learner#4352:
+    summary: "make dev prints 'Backend ready' whether or not its backend started"
+    waits: nothing
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4352
+    checked: 2026-12-28
+  adaptive-learner#4351:
+    summary: "the dashboard still offers a set after 'Restart set'"
+    waits: nothing
+    detail: "Nothing blocks it; #4349 has the same cause."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4351
+    checked: 2026-12-28
+  adaptive-learner#4350:
+    summary: "comparing backups of two servers lists differences although the content is the same"
+    waits: nothing
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4350
+    checked: 2026-12-28
+  adaptive-learner#4349:
+    summary: "the dashboard does not notice sets downloaded in the background"
+    waits: nothing
+    detail: "Nothing blocks it; #4351 has the same cause."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4349
+    checked: 2026-12-28
+  adaptive-learner#4348:
+    summary: "the notice about corrected lessons names the set in English"
+    waits: nothing
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4348
+    checked: 2026-12-28
+  adaptive-learner#4347:
+    summary: "an offline restore on the first visit reloads the page and loses its messages"
+    waits: nothing
+    detail: "Nothing blocks it; the cause of the reload has to be found first."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4347
+    checked: 2026-12-28
+  adaptive-learner#4346:
+    summary: "after a restore on the first screen the restored theme shows only later"
+    waits: nothing
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4346
+    checked: 2026-12-28
+  adaptive-learner#4345:
+    summary: "the theme button is announced in English in every language"
+    waits: nothing
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4345
+    checked: 2026-12-28
+  adaptive-learner#4344:
+    summary: "'Downloaded sets' in the list view also lists sets never downloaded"
+    waits: nothing
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4344
+    checked: 2026-12-28
+  adaptive-learner#4343:
+    summary: "small wording and colour slips in the lesson editor and player"
+    waits: nothing
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4343
+    checked: 2026-12-28
+  adaptive-learner#4342:
+    summary: "cards in My lessons have about 200 px of empty space on a phone"
+    waits: nothing
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4342
+    checked: 2026-12-28
+  adaptive-learner#4341:
+    summary: "the lesson wizard asks for more cards although there are enough"
+    waits: nothing
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4341
+    checked: 2026-12-28
+  adaptive-learner#4340:
+    summary: "My lessons calls every own lesson 'from analysis' and counts '1 lessons'"
+    waits: nothing
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4340
+    checked: 2026-12-28
+  adaptive-learner#4339:
+    summary: "a disabled button never shows its reason"
+    waits: nothing
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4339
+    checked: 2026-12-28
+  adaptive-learner#4338:
+    summary: "the topic field on the first form has no accessible name"
+    waits: nothing
+    detail: "Nothing blocks it; planned for after v2.20.0."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4338
+    checked: 2026-12-28
+  adaptive-learner#4332:
+    summary: "'Practise mistakes' is active although no mistake is open"
+    waits: external
+    detail: "The fix is ready in #4333 and is merged once v2.20.0 is published."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4332#issuecomment-8146553362
+    checked: 2026-12-28
   adaptive-learner#4294:
     summary: "CI: record which files each backend test really opens"
     waits: nothing
