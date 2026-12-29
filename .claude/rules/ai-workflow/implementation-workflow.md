@@ -40,7 +40,7 @@ When the user says "continue", "next item", "go on" or similar:
 
 1. Read `BOARD.md` "Doable now" (open issues by `P` label) and `STATUS.md` "Plan".
 2. Take the first item by the working mode below: open PRs first, then the top issue of "Doable now". Look at the issue itself first: BOARD.md is a snapshot, and an issue that carries `status:in-progress` by now is taken, so go on to the next one.
-3. Before the first change set the labels `status:in-progress` and `agent:<name>` on the issue (a short name such as `agent:cc` or `agent:ccw`; create a label the repository lacks). BOARD.md "In progress" names the agent from it. If you stop without finishing, remove both.
+3. Before the first change set the labels `status:in-progress` and `agent:<name>` on the issue (a short name such as `agent:cc`, `agent:ccw` or `agent:oc`; create a label the repository lacks). BOARD.md "In progress" names the agent from it. If you stop without finishing, remove both.
 4. Name the item you take in your first reply; a new direction (an item of the plan without an issue) goes to the owner first.
 
 ## Order for new features
