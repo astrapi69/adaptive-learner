@@ -44,8 +44,9 @@ The backend reads its config from a three-layer chain
 3. **Defaults** in `backend/config/app.yaml`.
 
 Plus per-provider AI key resolution layered on top:
-**env > secrets.yaml > Fernet-encrypted DB column** (set via
-the Settings UI), surfaced to the UI as the `key_source_*`
+**env > secrets.yaml > legacy Fernet-encrypted DB column**. The
+Settings UI writes to `secrets.yaml`; the column is read only for
+older keys. The source is surfaced to the UI as the `key_source_*`
 field on `UserSettingsOut`.
 
 The one mandatory secret is `ADAPTIVE_LEARNER_SECRET_KEY` -

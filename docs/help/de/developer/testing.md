@@ -228,9 +228,9 @@ make test                                                      # das volle Gate 
 ```
 
 Das Frontend-Äquivalent der engen Schleife ist
-`cd frontend && bunx vitest run src/pfad/zur/datei.test.tsx`. Der
-Pre-Commit-Hook führt die Backend-Smoke-Suite ohnehin bei jedem
-Commit aus, und `make test` muss nach jeder Änderung grün sein.
+`cd frontend && bunx vitest run src/pfad/zur/datei.test.tsx`. Die
+Pre-Commit-Hooks führen keine Tests aus. Rufe `make test` deshalb
+selbst auf: Es muss nach jeder Änderung grün sein.
 
 ## Backend-pytest
 
@@ -500,7 +500,7 @@ Weitere PR-Gates leben in eigenen Workflows:
   (wöchentlich + auf `release/**` + Abruf; nur-warnend)
 - `content-stats.yml` - Content-Statistik-Drift gegen ein
   frisches Content-Checkout (täglich + Abruf)
-- `mutation-frontend.yml` - Stryker-Mutation-Testing (Nächtlich
+- `mutation-frontend.yml` - Stryker-Mutation-Testing (nächtlich
   hinter der Repo-Variable `ENABLE_NIGHTLY_MUTATION` + Abruf;
   mutiert pro Lauf eine Datei-Scheibe, damit der Lauf ins
   Job-Zeitlimit passt); Backend-Mutation-Testing nutzt mutmut

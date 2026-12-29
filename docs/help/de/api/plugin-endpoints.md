@@ -286,6 +286,90 @@ Recency:
 ]
 ```
 
+## Session-Plugin - Streaming + Aussprache (v1.6.0+, v1.18.0+)
+
+```
+POST /api/plugins/session/{id}/message/stream  (SSE)
+```
+
+Gleiche Body-Form wie `/message`; sendet drei SSE-Event-Typen:
+
+- `start` - Payload `{user_message}` (der jetzt
+  persistierte Nutzer-Beitrag).
+- `chunk` - Payload `{delta}` (ein oder mehrere Textstücke,
+  die aus dem Stream des KI-Anbieters ankommen).
+- `done` - Payload identisch mit der synchronen
+  `/message`-Response: Assistant-Nachricht + cycle_step +
+  timings + optionale Zyklus-Übergangs-Karte.
+
+```
+GET  /api/plugins/session/pronunciation/eligibility/{project_id}
+POST /api/plugins/session/pronunciation/phrase
+POST /api/plugins/session/pronunciation/judge
+```
+
+Ob Aussprache-Übungen verfügbar sind, entscheidet die
+Fachgebiets-Taxonomie des Projekts (der Check läuft die
+Vorfahren hoch und sucht eine Languages- / Sprachen-Wurzel).
+Der Judge-Endpoint liefert
+`{matches, score, feedback, missed_sounds}`.
+
+## Gamification-Plugin (v1.16.0+)
+
+```
+GET  /api/plugins/gamification/xp/{user_id}
+POST /api/plugins/gamification/xp/{user_id}/award
+POST /api/plugins/gamification/xp/{user_id}/award-assessment
+POST /api/plugins/gamification/xp/{user_id}/award-import
+GET  /api/plugins/gamification/badges
+GET  /api/plugins/gamification/badges/{user_id}
+POST /api/plugins/gamification/badges/{user_id}/evaluate
+GET  /api/plugins/gamification/streak/{user_id}
+GET  /api/plugins/gamification/streak/{user_id}/heatmap
+POST /api/plugins/gamification/streak/{user_id}/weekend-mode
+POST /api/plugins/gamification/reset/{user_id}
+```
+
+`/streak/{user_id}/heatmap` liefert
+`[{date, count}, ...]` für die letzten 365 Tage (begrenzt auf
+[7, 730]). Der Reset-Endpoint fragt doppelt nach und löscht
+dann die `user_xp`- + `user_badges`- + `user_streaks`-Zeilen.
+
+## Anki-Plugin (v1.17.0+)
+
+```
+GET    /api/plugins/anki/cards/{user_id}
+POST   /api/plugins/anki/cards
+PATCH  /api/plugins/anki/cards/{id}
+DELETE /api/plugins/anki/cards/{id}
+POST   /api/plugins/anki/cards/extract/session/{id}
+POST   /api/plugins/anki/cards/extract/conversation/{id}
+POST   /api/plugins/anki/cards/mark-exported
+```
+
+Die KI-Extraktion löst der Nutzer aus. Der Pfad für
+Unterhaltungen liest zusätzlich `analysis_result.vocabulary`
+(seit v1.20.0), um Lückentext-Karten ohne weiteren KI-Aufruf
+zu erzeugen, wenn die Analyse das Vokabel-Array schon gefüllt
+hat.
+
+## NotebookLM-Plugin (v1.19.0+)
+
+```
+GET    /api/plugins/notebooklm/questions/{user_id}
+POST   /api/plugins/notebooklm/questions
+PATCH  /api/plugins/notebooklm/questions/{id}
+DELETE /api/plugins/notebooklm/questions/{id}
+POST   /api/plugins/notebooklm/generate-from-session/{id}
+POST   /api/plugins/notebooklm/generate-from-project/{id}
+POST   /api/plugins/notebooklm/study-guide/{project_id}
+```
+
+`/study-guide/{project_id}` liefert `text/markdown` (ein
+großer KI-Aufruf, der Inhalt auf ~30K Zeichen gekürzt).
+Bearbeitungen des Nutzers setzen `edited=True`, damit ein
+erneuter KI-Lauf sie überspringt.
+
 ## Plugin-Discovery
 
 ```
@@ -295,4 +379,5 @@ GET /api/plugins/errors
 ```
 
 Jede liefert eine Map, gekeyt auf Plugin-Namen. Genutzt von
-der Settings > Plugins-UI (in v0.7.0 aufgeschoben).
+der UI unter Einstellungen > Plugins, um den
+Aktivierungsstatus und Ladefehler zu zeigen.

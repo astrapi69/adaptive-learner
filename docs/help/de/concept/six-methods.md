@@ -157,12 +157,13 @@ Server- und Lokal-Modus.
 Dein Test liefert dir ein 6-Methoden-Profil. Die dominante
 Methode ist, womit neue Sitzungen starten. Aber:
 
-- Der **Sitzungsbewerter** kann pro Zyklus-Schritt
+- Der **Schritt-Bewerter** (Dual-Prompt) kann pro Zyklus-Schritt
   vorschlagen, zu bleiben, vorzurücken oder - selten -
   zurückzugehen.
 - Die **Methodenwechsel-Heuristik** erkennt Stagnation (drei
   Sitzungen flaches Verständnis + hoher Stress) und blendet
-  ein "willst du [andere Methode] probieren?"-Banner ein.
+  ein "willst du [andere Methode] probieren?"-Banner in beiden
+  Speicher-Modi ein.
 - Du kannst auf der Sitzungsseite über den Start-Button
   **manuell** eine Methode wählen. Sinnvoll, wenn du weißt,
   dass das Thema eine bestimmte Methode verlangt.

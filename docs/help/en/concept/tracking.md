@@ -116,19 +116,17 @@ motivational layers ship:
   multiplier (up to 2.75× at a 7-day streak). Levels
   follow `threshold(n) = 50 * n * (n - 1)`; levels 1-5
   sit at 0 / 100 / 300 / 600 / 1000 XP.
-- **24 badges** across 5 categories (getting_started 3 /
-  consistency 4 / method_explorer 7 / depth 7 /
-  polyglot 3), seeded from `badges.yaml` on first start.
+- **Badges** in 5 categories (getting_started,
+  consistency, method_explorer, depth, polyglot), seeded from `badges.yaml` on first start.
   Predicates evaluate after every session.
 - **Streak heatmap** - 365 days, GitHub-style, weekly
   columns. Freezes: 1 per 7 streak days, max 3 stockpiled,
   pause-not-reset semantics. Weekend mode toggle skips
   Sat/Sun gaps.
 
-The gamification is **optional**. Disabling toast
-notifications in Settings > Learning > Motivation and routine >
-Gamification silences the
-prompts; the system still records state. Step-evaluation
+The gamification is **optional**: **Game Mode**
+(Settings > Learning) is off by default, and scoring and progress
+are the same without it. Step-evaluation
 insights + Git-style commit history remain the load-bearing
 analytic.
 
@@ -160,5 +158,4 @@ you learned. The Git model gives you patterns:
 
 These are the questions a serious learner asks themselves.
 Adaptive Learner gives you the substrate to ask them; the
-gamification layer is sugar on top, off by default
-in spirit.
+gamification layer is sugar on top.

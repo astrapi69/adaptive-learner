@@ -23,8 +23,8 @@ make install
 
 `make install` führt aus:
 
-1. `cd backend && poetry install` - Backend + Plugin-
-   Path-Deps.
+1. `cd backend && poetry install` - Backend +
+   Plugin-Path-Deps.
 2. `cd frontend && bun install` - Frontend-Dependencies (Node 24).
 3. Installiert jedes Plugin aus `plugins/` als Path-Dep ins
    Backend-Venv (`develop = true` - Änderungen wirken sofort).
@@ -36,20 +36,33 @@ neu installieren.
 
 ## Konfiguration
 
-Das Backend liest seine Konfig aus einer 3-Schichten-Kette:
+Das Backend liest seine Konfig aus einer 3-Schichten-Kette
+(die höchste Priorität gewinnt):
 
-1. **Defaults** in `backend/config/app.yaml`.
-2. **User-Overlay** unter
-   `~/.config/adaptive_learner/secrets.yaml` (gitignored,
-   optional).
-3. **Umgebungsvariablen** mit Präfix `ADAPTIVE_LEARNER_*` -
-   höchste Priorität.
+1. **Umgebungsvariablen** mit Präfix `ADAPTIVE_LEARNER_*`.
+2. **User-Secrets** unter
+   `~/.config/adaptive_learner/secrets.yaml` - beim ersten
+   Start automatisch als auskommentierte Vorlage erzeugt
+   (`chmod 0600` auf POSIX); nie in Git eingecheckt.
+3. **Defaults** in `backend/config/app.yaml`.
 
-Die einzige Pflicht-Variable ist `ADAPTIVE_LEARNER_SECRET_KEY` -
-wird genutzt, um User-API-Keys mit Fernet zu verschlüsseln.
+Darüber liegt die Auflösung der KI-Schlüssel pro Anbieter:
+**env > secrets.yaml > alte Fernet-verschlüsselte DB-Spalte**. Die
+Einstellungs-UI schreibt in `secrets.yaml`; die Spalte wird nur noch
+für ältere Schlüssel gelesen. Für die UI sichtbar ist die Quelle als Feld
+`key_source_*` auf `UserSettingsOut`.
+
+Das eine Pflicht-Secret ist `ADAPTIVE_LEARNER_SECRET_KEY` -
+wird genutzt, um gespeicherte User-API-Keys mit Fernet zu
+verschlüsseln.
 Erzeugen mit `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`.
-Wenn nicht gesetzt, generiert `start.sh` automatisch einen und
-schreibt ihn in `~/.config/adaptive_learner/secrets.yaml`.
+Drei Orte, an denen er stehen kann (die höchste Priorität
+gewinnt): die Umgebungsvariable `ADAPTIVE_LEARNER_SECRET_KEY`,
+`secret_key:` in `secrets.yaml` oder `make dev-secret` für einen
+einmaligen Dev-Key. Die App bricht beim Start hart ab, wenn der
+Key nicht gesetzt ist (kein still erzeugter Default als
+Stolperfalle - siehe
+[docs/configuration.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/configuration.md)).
 
 ## Starten
 
@@ -83,9 +96,11 @@ E2E-Tests:
 cd e2e && npx playwright test
 ```
 
-Nur Smoke-Specs - noch keine umfassende UI-Abdeckung. Smoke-
-Specs decken Landing, Onboarding, Session, Settings,
-Curriculum und mobile Viewports ab.
+Die Smoke-Spec-Dateien decken ab: Landing, Onboarding +
+Lerntyp-Test, Session (SSE in 3 Chunks), Curriculum, Settings,
+mobile Viewports, Sync-Kopplung, Backup-Roundtrip,
+Mehr-Zyklen-Auto-Loop, Import + Analyse, MD-Export,
+Fachgebiets- / Tag-Filter, Rich-Text-Notizen, Modell-Auswahl.
 
 ## Linting + Formatieren
 

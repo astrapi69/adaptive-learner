@@ -63,7 +63,7 @@ wirklich erfasst hast. Die Dual-Prompt-KI-Architektur (siehe
 [Der Sieben-Schritt-Zyklus](seven-steps.md)) entscheidet pro
 Roundtrip.
 
-## Git für's Lernen
+## Git fürs Lernen
 
 Wir leihen Gits mentales Modell fürs Tracking:
 

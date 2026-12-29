@@ -222,8 +222,8 @@ make test                                                     # the full gate be
 
 The frontend equivalent of the tight loop is
 `cd frontend && bunx vitest run src/path/to/file.test.tsx`. The
-pre-commit hook runs the backend smoke suite on every commit either
-way, and `make test` must be green after every change.
+pre-commit hooks run no tests, so run `make test` yourself: it must
+be green after every change.
 
 ## Backend pytest
 

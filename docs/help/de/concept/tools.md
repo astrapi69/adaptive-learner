@@ -140,7 +140,9 @@ als externe Empfehlung:
   Fortschritts-Seite das Studien-Paket herunterladen. Das
   ZIP enthält `summary.md`, `vocabulary.md`, `rules.md`,
   `errors.md`, `flashcards.md` und `sessions/*.md`,
-  formatiert für den NotebookLM-Source-Upload.
+  formatiert für den NotebookLM-Source-Upload. NotebookLM
+  hat keine öffentliche API, also ist das der nächstbeste
+  Weg.
 - **Sprache (TTS + STT + Aussprache-Übung)** -
   Web-Speech-API-Integrationen direkt in
   Sitzung + Assessment + eine eigene
@@ -156,9 +158,8 @@ Bewusst ausgelassen:
   zwar XP + Abzeichen + Serien, aber als
   Motivationsschicht über un-gamifiziertem Inhalt, nicht
   als primäre Schleife.
-- **Khan Academy / Coursera** - sie sind kurs-
-  abschluss-orientiert, nicht fertigkeits-erwerb-
-  orientiert. Anderer Problemraum.
+- **Khan Academy / Coursera** - sie zielen auf den
+  Kursabschluss, nicht auf den Erwerb von Fertigkeiten. Anderer Problemraum.
 - **Memrise** - zu nah an Anki; der Katalog behält ein
   Werkzeug pro Nische.
 - **Notion** - Overkill für die „verlinkte Notizen"-Nische;

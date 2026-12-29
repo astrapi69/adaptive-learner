@@ -157,6 +157,13 @@ Vier Dinge sind in Produktion wichtig:
    oder hinter einer eigenen Auth-Schicht (Reverse Proxy mit
    Basic Auth, VPN).
 
+Für Container sind Umgebungsvariablen der übliche Weg, Werte
+hineinzugeben. Das Overlay
+`~/.config/adaptive_learner/secrets.yaml` ist für Desktop /
+Launcher gedacht; du kannst es auch per Bind-Mount in einen
+Container geben, wenn dir eine Konfigurationsdatei lieber ist
+als mehrere Umgebungsvariablen.
+
 ## Desktop-Launcher (Cross-OS, Docker-basiert)
 
 `launcher/` ist ein PyInstaller-basierter One-Binary-Desktop-

@@ -899,7 +899,7 @@ deutlich smarter:
      Variations-Logik - findet Kandidaten, deren Karte einen
      passenden `token_roles`-Eintrag hat)
 
-   Füge JEDEN Karten, die eine eigene grammatische Einheit
+   Füge JEDER Karte, die eine eigene grammatische Einheit
    lehrt (Artikel, konjugierte Verbformen, geschlechtsbezogene
    Substantive), einen `token_roles`-Eintrag hinzu. Kosten:
    ein zusätzlicher JSON-Eintrag pro Karte; Nutzen: deutlich
@@ -1240,8 +1240,8 @@ zu erstellen und zu teilen**:
    Persönliches wie ein angegebener Autorenname (siehe
    [Meine Lektionen](../user-guide/my-lessons.md)).
 3. Klicke auf **Für die Community bereitstellen**, um einen
-   vorausgefüllten **Pull Request** im Inhalts-Repository zu öffnen
-   - die Lektions-JSON wird am richtigen Pfad im Baum committet,
+   vorausgefüllten **Pull Request** im Inhalts-Repository zu öffnen -
+   die Lektions-JSON wird am richtigen Pfad im Baum committet,
    kein `.zip`-Anhang nötig. Mit einem GitHub-Token unter
    Einstellungen > Integrationen öffnet die App den Pull Request für
    eine einzelne Lektion selbst; ohne Token führen dich der Editor

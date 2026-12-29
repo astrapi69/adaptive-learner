@@ -381,3 +381,91 @@ Refactors als der v1.31.0-Umfang zulässt.
 - ``e2e/dexie/dexie-mode.spec.ts`` - das Release-Gate, das
   Dexie-Modus-Regressionen verhindert (Lektions-Spec unter
   ``/lesson/...``, Review-Spec unter ``/review/...``).
+
+---
+
+## Token-Diff + Cloze + Korrektur-Runde (v1.35.0 / Phase 52)
+
+Drei aufeinander aufbauende Ergänzungen, die passives
+Wiederholen in aktives Lernen verwandeln:
+
+**Token-Diff + DiffHighlight** - falsche Antworten bei
+Free-Text und Word-Tiles rendern jetzt
+`<DiffHighlight tokens={tokenDiff(input, canonical)} />` direkt
+unter dem Ergebnis-Absatz. Die Aufschlüsselung pro Übung in der
+Lektions-Zusammenfassung zeigt für Free-Text + Word-Tiles
+denselben Diff, wenn die ab v1.35.0 gespeicherte `user_answer`
+vorliegt (ältere Zeilen fallen auf die Zeile zurück, die nur die
+richtige Antwort nennt). Algorithmus in
+`frontend/src/lib/exercises/grading/token-diff.ts` - reine LCS
+auf Wort-Ebene, NFC-normalisiert, Groß-/Kleinschreibung und
+Akzente zählen.
+
+**Übungstyp Cloze (Schema 1.1)** - der fünfte ExerciseType:
+Lückentext mit sichtbaren `___`-Markern. Zwei Render-Modi:
+`type` (Standard, `<input>`) und `select` (`<select>` mit
+Optionen aus `distractors`). SRS-Auffächerung pro Lücke über
+`deriveClozeAttempts` - ein ElementAttempt pro Lücke, sodass die
+Mastery-Verfolgung pro Lücke sauber greift. Renderer unter
+`frontend/src/components/exercises/renderers/cloze/ClozeExercise.tsx`;
+Schema in
+`plugins/adaptive-learner-plugin-content-loader/
+adaptive_learner_content_loader/schema.py`.
+
+**Cloze-Generator** - `generateClozeFromError(error,
+sourceExercise, sourceCard)` erzeugt aus einem ElementError
+einen Cloze-Step. Algorithmus:
+
+1. Hat `sourceCard.token_roles` einen Eintrag mit
+   `token === error.correct_answer`, wird dieses Token in
+   `sourceCard.front` zur Lücke.
+2. Sonst, wenn `sourceCard.front` den Text von
+   `error.correct_answer` genau einmal wörtlich enthält, wird
+   er zur Lücke.
+3. Sonst, wenn die Quelle free_text ist und ihr Prompt die
+   Antwort genau einmal enthält, wird sie zur Lücke.
+4. Sonst null zurückgeben - der Aufrufer fällt auf das
+   Wiederholen der Originalübung zurück.
+
+Deterministisch: gleiche Eingaben → byte-identische Ausgabe.
+Keine KI, kein Zufall, kein async. Die Distraktoren enthalten
+zuerst `error.user_answer` (wenn sie sich von der richtigen
+Antwort unterscheidet), dann `sourceExercise.distractors`,
+gefiltert + ohne Duplikate. Code unter
+`frontend/src/lib/exercises/grading/cloze-generator.ts`.
+
+**Korrektur-Runde am Lektionsende** -
+`<CorrectionBlock />` sitzt in `LessonSummary` zwischen
+Punktzahl / Aufschlüsselung und den Aktionsknöpfen. Beim
+Mounten liest er die ElementError-Zeilen der gerade beendeten
+Lektion, erzeugt für jeden noch nicht gemeisterten Fehler einen
+Cloze (höchstens 5) und führt den Nutzer hindurch. Jeder
+abgeschlossene Cloze schreibt neue ElementAttempt-Zeilen gegen
+denselben element_key, unter dem der ursprüngliche Fehler
+erfasst wurde, sodass SRS-Serie + Mastery weiterlaufen. Er
+blendet sich selbst aus bei voller Punktzahl / ohne Fehler /
+wenn sich kein Cloze bilden lässt. Code unter
+`frontend/src/components/exercises/feedback/CorrectionBlock.tsx`.
+
+**Cloze in Review-Sessions (Phase 52G)** - der Zweig pro
+Element in `synthesizeReviewLesson` (`_buildReviewStep`) wählt
+jetzt:
+
+- Quelle free_text oder word_tiles → Cloze versuchen, sonst
+  die Originalübung wiederholen
+- matching, picture_choice, cloze → immer die Originalübung
+  wiederholen
+
+Die Entscheidungskriterien stehen in
+`frontend/src/lib/review/review-lesson.ts`. Step-Ids
+wiederholter Übungen beginnen mit `review-`, Step-Ids erzeugter
+Clozes mit `review-cloze-`, damit sie nachvollziehbar bleiben.
+
+**Token-Rollen auf Karten (Phase 52I)** - optionale Annotation
+`token_roles: list[{token, role}]` auf Card mit einem
+geschlossenen Enum grammatischer Rollen (article / verb / noun
+/ adjective / preposition / gender_marker / tense_marker). Der
+Generator wählt damit eine semantisch bedeutsame Lücke, statt
+sich auf Teilstring-Abgleich zu verlassen. Eine Rolle
+hinzuzufügen ist ein Minor-Bump der schema_version - halte das
+Enum geschlossen.

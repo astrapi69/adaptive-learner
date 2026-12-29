@@ -7,10 +7,10 @@ Ein Release entsteht durch zwei Workflows, nicht von Hand. `release.yml` schneid
 AdaptiveLearner folgt Semantic Versioning 2.0.0:
 
 - **Major (X.0.0)** - Breaking Changes in API oder
-  Architektur. Selten in der 0.x-Phase.
-- **Minor (0.X.0)** - neue Features, rückwärtskompatibel.
-  Standard für jede Phasen-Abschluss.
-- **Patch (0.X.Y)** - Bugfixes, rückwärtskompatibel.
+  Architektur. Reserviert für künftige große Umbrüche.
+- **Minor (X.Y.0)** - neue Features, rückwärtskompatibel.
+  Standard für jeden Phasenabschluss.
+- **Patch (X.Y.Z)** - Bugfixes, rückwärtskompatibel.
   Hotfix-Ketten.
 
 Pre-Release-Tags (`-alpha`, `-beta`, `-rc`) werden nicht

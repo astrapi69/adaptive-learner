@@ -144,8 +144,6 @@ oben blockiert in derselben Form: eine Zeile, die nennt, was er gemessen
 hat, der aktuelle Wert gegen die Obergrenze und sein eigenes
 Anhebe-/Aktualisierungs-Ziel.
 
-## Fahre die Tore lokal, bevor du pushst
-
 Ein Tor, das erst nach dem Push beißt, kostet eine Runde. Fahre die
 bau-freien Tore in CI-Reihenfolge mit einem Befehl:
 

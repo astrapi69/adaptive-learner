@@ -96,6 +96,8 @@ Die Fortschritts-Seite rendert all das als Balkendiagramme.
 
 ## Was wir bewusst nicht tracken
 
+Mit Absicht:
+
 - **Keine Engagement-Metriken** - keine "Minuten pro
   Tag"-Schuld, keine Notifications, keine täglichen
   Erinnerungen. AdaptiveLearner kämpft nicht um deine
@@ -123,20 +125,18 @@ Motivationsschichten:
   bei 7-Tage-Serie). Levels folgen
   `threshold(n) = 50 * n * (n - 1)`; Level 1–5 liegen
   bei 0 / 100 / 300 / 600 / 1000 XP.
-- **24 Abzeichen** in 5 Kategorien
-  (getting_started 3 / consistency 4 /
-  method_explorer 7 / depth 7 / polyglot 3), beim ersten
+- **Abzeichen** in 5 Kategorien (getting_started,
+  consistency, method_explorer, depth, polyglot), beim ersten
   Start aus `badges.yaml` geseedet. Prädikate werden nach
   jeder Sitzung ausgewertet.
-- **Serien-Heatmap** - 365 Tage, GitHub-Stil, Wochen-
-  spalten. Freezes: 1 pro 7 Serientage, max. 3
+- **Serien-Heatmap** - 365 Tage, GitHub-Stil,
+  Wochenspalten. Freezes: 1 pro 7 Serientage, max. 3
   stockpiled, Pause-statt-Reset-Semantik. Wochenend-
   Modus-Toggle überspringt Sa/So-Lücken.
 
-Die Gamification ist **optional**. Toast-Benachrichtigungen
-in Einstellungen > Lernen > Motivation und Routine >
-Gamification ausschalten unterdrückt
-die Prompts; das System speichert den Zustand trotzdem.
+Die Gamification ist **optional**: Der
+**Spielmodus** (Einstellungen > Lernen) ist standardmäßig aus, und
+Bewertung und Fortschritt sind ohne ihn gleich.
 Schritt-Evaluations-Insights + Git-stil Commit-Historie
 bleiben die tragende Analytik.
 
@@ -172,4 +172,5 @@ Muster:
 
 Das sind die Fragen, die ein ernsthafter Lerner sich selbst
 stellt. AdaptiveLearner gibt dir das Substrat, sie zu
-stellen.
+stellen; die Gamification-Schicht ist der Zuckerguss
+obendrauf.

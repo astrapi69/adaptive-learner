@@ -151,12 +151,26 @@ feuert ein dritter KI-Aufruf - der Thema-Übergangs-
 Bewerter - und entscheidet, ob das Thema integriert ist
 und ob ein neuer Zyklus starten soll.
 
-Bei `integrated=true ∧ continue_recommended=true`:
-`cycle_step` springt auf 1, `cycle_count` erhöht sich um 1,
-ein neues Unterthema wird gewählt. Hartcap `max_cycles=5`
-pro Sitzung verhindert Endlosschleifen. Ein deterministischer
-Fallback erhält das Cap-bei-7-Verhalten bei jedem
-KI- / Parse-Fehler.
+```
+       Schritt 1..7 (normaler Zyklus)
+                ↓
+         Schritt 7 erreicht
+                ↓
+   KI-Aufruf zum Thema-Übergang:
+       integrated?  continue_recommended?
+                ↓                    ↓
+              ja ∧ ja              sonst
+                ↓                    ↓
+   cycle_step ← 1                cycle_step bleibt bei 7
+   cycle_count += 1              (Sitzung kann beendet werden)
+   cycle_topics ← [..., Zusammenfassung]
+   neues Unterthema gewählt
+```
+
+Die feste Obergrenze `max_cycles=5` pro Sitzung verhindert
+Endlosschleifen. Ein deterministischer Fallback erhält bei
+jedem KI- / Parse-Fehler das Verhalten, bei Schritt 7 stehen
+zu bleiben.
 
 Der Chat rendert Zyklus-Übergänge als „Zyklus N"-Karten
 mit gestricheltem Rand im Sitzungsverlauf. Der
