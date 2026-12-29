@@ -4,8 +4,9 @@
 Many backend tests read files outside ``backend/`` and ``plugins/`` (compose
 files, workflows, frontend sources, help pages), directly or through a script
 they run. This module reads those paths from the source: every path-like
-string and every ``ROOT / "a" / "b"`` chain of the test, of the test helper it
-uses, and of the scripts it runs or imports, transitively.
+string and every ``ROOT / "a" / "b"`` chain of the test, of the test modules it
+imports, and of the scripts they run or import, transitively. Where a script
+opens files that a page of the repository names, that page counts too.
 
 Static on purpose: the selection runs before the backend is installed, so it
 uses the standard library only. It names too many tests rather than too few: a
@@ -28,9 +29,10 @@ from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
 
-HELPERS = ("repo_mirror",)
 SCRIPT_SUFFIXES = (".py", ".sh", ".mjs")
 _DOCUMENTED = (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+_NAMED_TESTS = ("testplan_modules.py", "docs/manual-tests/automated", re.compile(r"`([^`]+)` :: `"))
+"""A script, the pages it reads, and how a page names the test files it opens (#4294)."""
 _ROOT_GLOB = re.compile(r"\*\.\w+")
 
 
@@ -167,6 +169,28 @@ def spellings(path: str) -> set[str]:
     return above | (endings if "." in parts[-1] else set())
 
 
+def _names_from_pages(repo: Path) -> dict[str, set[str]]:
+    """The paths a script opens because a page names them."""
+    script, pages, reference = _NAMED_TESTS
+    return {
+        script: {
+            path
+            for page in (repo / pages).glob("*.md")
+            for path in reference.findall(page.read_text(encoding="utf-8"))
+        }
+    }
+
+
+def _imported_test_modules(source: str, tests_dir: Path) -> list[Path]:
+    """The files of ``tests_dir`` a test imports: a helper or another test."""
+    modules = {
+        node.module.removeprefix("tests.")
+        for node in ast.walk(ast.parse(source))
+        if isinstance(node, ast.ImportFrom) and node.module
+    }
+    return [path for name in sorted(modules) if (path := tests_dir / f"{name}.py").is_file()]
+
+
 def _script_names(source: str, suffix: str) -> set[str]:
     """The words of a source that can name a script, comments left out."""
     if suffix != ".py":
@@ -207,14 +231,19 @@ class PathIndex:
             name: names_of(path) | {path.relative_to(scripts_dir.parent).as_posix()}
             for name, path in scripts.items()
         }
+        for name, paths in _names_from_pages(scripts_dir.parent).items():
+            if name in names:
+                names[name] |= paths
         by_name: dict[str, set[str]] = defaultdict(set)
         for test in sorted(tests_dir.glob("test_*.py")):
             source = test.read_text(encoding="utf-8")
-            found = python_names(source)
-            for helper in HELPERS:
-                if helper in source and (tests_dir / f"{helper}.py").is_file():
-                    found |= names_of(tests_dir / f"{helper}.py")
-            for script in _closure(_script_names(source, ".py") & scripts.keys(), edges):
+            found: set[str] = set()
+            run: set[str] = set()
+            for module in (test, *_imported_test_modules(source, tests_dir)):
+                text = module.read_text(encoding="utf-8")
+                found |= python_names(text)
+                run |= _script_names(text, ".py")
+            for script in _closure(run & scripts.keys(), edges):
                 found |= names[script]
             for name in found:
                 by_name[name].add(test.name)

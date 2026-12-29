@@ -143,16 +143,19 @@ def _of_area(area: str, files: list[str]) -> set[str]:
     return {Path(test).name for test in files}
 
 
-def select_for_pull_request(tests_dir: Path, scripts_dir: Path, changed: list[str]) -> list[str]:
+def select_for_pull_request(
+    tests_dir: Path, scripts_dir: Path, changed: list[str], index: PathIndex | None = None
+) -> list[str]:
     """File names of the tests testmon cannot select for these paths.
 
     A changed script counts by its exact path: a directory a script merely
     walks (``scripts/``) would pull in the tests of every script driving it.
+    A caller asking for many paths passes the ``index`` it built once.
 
     Raises:
         ValueError: when a changed area is named by no test at all.
     """
-    index = PathIndex.build(tests_dir, scripts_dir)
+    index = index or PathIndex.build(tests_dir, scripts_dir)
     tops = {Path(path).parts[0] for path in changed}
     outside = [path for path in changed if Path(path).parts[0] not in _AREAS_AND_BACKEND]
     selected = index.tests_for(outside)

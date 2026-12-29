@@ -287,6 +287,10 @@ Diğer PR kapıları kendi workflow'larında yaşar:
   `frontend/src/i18n/unused-catalog-keys.ts` içinde), tek bir takip
   issue'sunda; içindeki her anahtar bir adaydır ve silinmeden önce
   tek tek kontrol edilir
+- `unknown-reads.yml` - bir backend testinin açtığı, ancak onları
+  değiştiren bir pull request'in o testi çalıştırmayacağı depo
+  dosyalarının gece raporu (`scripts/report_unknown_reads.py`), tek bir
+  takip issue'sunda
 
 `.github/workflows/release-gate.yml`, etiket push'larında çalışır:
 sürüm pinlerinin sürüm taşıyan tüm dosyalarda eşitlendiğini (sapma
