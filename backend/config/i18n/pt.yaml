@@ -2574,6 +2574,7 @@ content:
   filter_menu:
     status: "Estado"
     source: "Fonte"
+  none_downloaded: "Você ainda não baixou nenhum conjunto."
   filter_empty: "Nenhum conjunto corresponde aos filtros ativos."
   filter_reset: "Repor filtros"
   view:

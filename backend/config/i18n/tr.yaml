@@ -2574,6 +2574,7 @@ content:
   filter_menu:
     status: "Durum"
     source: "Kaynak"
+  none_downloaded: "Henüz hiç set indirmedin."
   filter_empty: "Etkin filtrelerle eşleşen set yok."
   filter_reset: "Filtreleri sıfırla"
   view:

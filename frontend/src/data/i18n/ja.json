@@ -2776,6 +2776,7 @@
       "status": "ステータス",
       "source": "ソース"
     },
+    "none_downloaded": "まだセットをダウンロードしていません。",
     "filter_empty": "有効なフィルターに一致するセットはありません。",
     "filter_reset": "フィルターをリセット",
     "view": {

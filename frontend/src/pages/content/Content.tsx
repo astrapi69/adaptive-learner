@@ -61,6 +61,7 @@ import {
   buildContentTree,
   type FoldedUserLesson,
 } from "../../lib/content/browse/discovery/content-tree";
+import { setsForView } from "../../lib/content/browse/prefs/viewModePref";
 import { computeUserFold } from "../../lib/content/browse/user-fold";
 import { resolveAiCheckDisabledReason } from "../../lib/content/validation/ai-check-gate";
 import {
@@ -240,12 +241,18 @@ export default function ContentPage() {
   // Phase 59C — user-generated lessons ("My Lessons") render in
   // their own section, separate from downloaded content sets.
   const userSets = sets.filter((s) => s.source === USER_GENERATED_SOURCE);
-  const downloadedSets = sets.filter((s) => s.source !== USER_GENERATED_SOURCE);
+  const catalogSets = sets.filter((s) => s.source !== USER_GENERATED_SOURCE);
+  const shownSets = setsForView(catalogSets, viewMode);
 
   // Filter state + every derived projection (status/source menus,
   // visibleSets, the #1386 search-AND-filter) live in the extracted
   // hook (#1793).
-  const filters = useContentFilters({ t, sets, downloadedSets, searchResult });
+  const filters = useContentFilters({
+    t,
+    sets,
+    downloadedSets: shownSets,
+    searchResult,
+  });
   const { visibleSets, filteredSearchResult } = filters;
 
   if (loading) {
@@ -310,7 +317,7 @@ export default function ContentPage() {
           SetActionsMenu pattern; never a native select). Rendered above
           BOTH the browse tree and the search results, because the search
           combines with the filters as AND — never filter silently. */}
-      {downloadedSets.length > 0 && (
+      {catalogSets.length > 0 && (
         <div
           className="mb-3 flex flex-wrap items-center gap-2"
           data-testid="content-filter-bar"
@@ -371,12 +378,13 @@ export default function ContentPage() {
       {searchResult.active ? (
         <ContentSearchResults
           searchResult={filteredSearchResult}
-          downloadedSets={downloadedSets}
+          downloadedSets={catalogSets}
           openLessonFile={openLessonFile}
         />
       ) : (
         <ContentBrowsePanel
-          hasDownloadedSets={downloadedSets.length > 0}
+          hasSets={catalogSets.length > 0}
+          noneDownloaded={shownSets.length === 0}
           visibleSets={visibleSets}
           viewMode={viewMode}
           onViewModeChange={setViewMode}
@@ -447,7 +455,7 @@ export default function ContentPage() {
 
       <ContentShareDialog
         share={share}
-        knownSets={downloadedSets}
+        knownSets={catalogSets}
         repo={COMMUNITY_REPO}
         branch={COMMUNITY_BRANCH}
         hasKey={hasKey}

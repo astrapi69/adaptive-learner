@@ -2776,6 +2776,7 @@
       "status": "Status",
       "source": "Sumber"
     },
+    "none_downloaded": "Kamu belum mengunduh set apa pun.",
     "filter_empty": "Tidak ada set yang cocok dengan filter aktif.",
     "filter_reset": "Atur ulang filter",
     "view": {

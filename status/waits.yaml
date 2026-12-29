@@ -16,22 +16,22 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
+  adaptive-learner#4373:
+    summary: "CI: the Dexie smoke is at its 20-minute limit, split it into two jobs"
+    waits: nothing
+    detail: "Run 52551950379 on 2026-12-29 passed all 249 tests and was still cancelled at the limit while uploading its report."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4373
+    checked: 2026-12-29
   adaptive-learner#4366:
     summary: "Diagnostics: the number of recorded events stands still while the page is open"
     waits: nothing
     detail: "Nothing blocks it; the issue names the cause and the fix."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4366
     checked: 2026-12-29
-  adaptive-learner#4373:
-    summary: "The Dexie browser smoke is at its 20-minute limit, split it into two jobs"
-    waits: nothing
-    detail: "Nothing blocks it; the issue names the split and what the skip budget needs."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4373
-    checked: 2026-12-29
   adaptive-learner#4357:
     summary: "manual test plan: keep only what needs a person"
     waits: nothing
-    detail: "Waves 1 to 3 are done, wave 4 has started: the launcher cases are rewritten, devices, server and the rest follow."
+    detail: "Waves 1 to 3 of 5 are done: 232 cases moved to the page of cases checked by a test. Next: rewrite what needs a person, then automate."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4357
     checked: 2026-12-29
   adaptive-learner#4352:
@@ -76,18 +76,6 @@ issues:
     detail: "Nothing blocks it; v2.20.0 is published."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4346
     checked: 2026-12-28
-  adaptive-learner#4345:
-    summary: "the theme button is announced in English in every language"
-    waits: nothing
-    detail: "Nothing blocks it; v2.20.0 is published."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4345
-    checked: 2026-12-28
-  adaptive-learner#4344:
-    summary: "'Downloaded sets' in the list view also lists sets never downloaded"
-    waits: nothing
-    detail: "Nothing blocks it; v2.20.0 is published."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4344
-    checked: 2026-12-28
   adaptive-learner#4343:
     summary: "small wording and colour slips in the lesson editor and player"
     waits: nothing
@@ -97,26 +85,20 @@ issues:
   adaptive-learner#4342:
     summary: "cards in My lessons have about 200 px of empty space on a phone"
     waits: nothing
-    detail: "Nothing blocks it; v2.20.0 is published."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4342
-    checked: 2026-12-28
+    detail: "The fix is in #4378, not merged yet."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4378
+    checked: 2026-12-29
   adaptive-learner#4341:
     summary: "the lesson wizard asks for more cards although there are enough"
     waits: nothing
-    detail: "Nothing blocks it; v2.20.0 is published."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4341
-    checked: 2026-12-28
-  adaptive-learner#4294:
-    summary: "CI: record which files each backend test really opens"
-    waits: nothing
-    detail: "It was held back until #4291 was done; that merged in #4299 on 2026-12-26."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4299
-    checked: 2026-12-26
+    detail: "The fix is in #4369; one change asked for in its review is still missing."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4369
+    checked: 2026-12-29
   adaptive-learner#4233:
     summary: "the application layer between the UI and getStorage(), one use case at a time"
     waits: nothing
-    detail: "Three flows have moved: the restore (#4237), the table import and the set download (#4337); each further flow moves when a change touches it, as architecture.md 'Use cases and layer direction' says."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4337
+    detail: "Four flows have moved: the restore (#4237), the table import and the set download (#4337), and the lesson import (#4374); each further flow moves when a change touches it, as architecture.md 'Use cases and layer direction' says."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4374
     checked: 2026-12-29
   adaptive-learner#4252:
     summary: "content: verify the set ZIP round trip with images across two devices"

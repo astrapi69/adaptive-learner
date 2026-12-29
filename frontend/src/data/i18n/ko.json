@@ -2776,6 +2776,7 @@
       "status": "상태",
       "source": "소스"
     },
+    "none_downloaded": "아직 다운로드한 세트가 없습니다.",
     "filter_empty": "활성 필터와 일치하는 세트가 없습니다.",
     "filter_reset": "필터 초기화",
     "view": {

@@ -2576,6 +2576,7 @@ content:
   filter_menu:
     status: "Statut"
     source: "Source"
+  none_downloaded: "Tu n'as encore téléchargé aucun set."
   filter_empty: "Aucun set ne correspond aux filtres actifs."
   filter_reset: "Réinitialiser les filtres"
   view:
