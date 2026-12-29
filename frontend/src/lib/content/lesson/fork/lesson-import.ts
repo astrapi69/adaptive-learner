@@ -263,7 +263,12 @@ export function parseImportText(text: string): ImportParseResult {
   if (found.truncated) {
     skipped.push({ file: "JSON", error: "the JSON ends too early" });
   }
-  if (lessons.length === 0) return { ok: false, error: skipped[0].error };
+  if (lessons.length === 0) {
+    return {
+      ok: false,
+      error: skipped[0]?.error ?? "the text holds no lesson",
+    };
+  }
   return {
     ok: true,
     set: setOf(lessons),

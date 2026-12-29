@@ -121,6 +121,7 @@ describe("parseImportText - what is no lesson (#4370)", () => {
     ["running text", RUNNING_TEXT, "text"],
     ["a word", "Hello", "unknown"],
     ["nothing", "   ", "unknown"],
+    ["an empty list", "[]", "unknown"],
   ])("recognises %s", (_label, text, problem) => {
     const result = parseImportText(text);
     expect(result.ok).toBe(false);
@@ -131,7 +132,7 @@ describe("parseImportText - what is no lesson (#4370)", () => {
     ["broken JSON", '{"id": "x",}', /invalid JSON/i],
     ["a lesson with missing parts", '{"id": "x", "title": "X"}', /steps/i],
     ["a list of words", '["a", "b"]', /not a lesson/i],
-    ["an empty text set", '{"lessons": []}', /./],
+    ["an empty text set", '{"lessons": []}', /holds no lesson/i],
   ])("says what is wrong with %s", (_label, text, reason) => {
     const result = parseImportText(text);
     expect(result.ok).toBe(false);
