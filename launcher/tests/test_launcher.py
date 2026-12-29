@@ -19,8 +19,10 @@ import pytest
 from adaptive_learner_launcher import __main__, __version__
 from docker_app_launcher import actions
 from docker_app_launcher.config import LauncherConfig
+from docker_app_launcher.docker import cleanup
 
 LAUNCHER_JSON = Path(__file__).resolve().parent.parent / "launcher.json"
+REPO_ROOT = LAUNCHER_JSON.parent.parent
 
 
 class TestSmoke:
@@ -61,10 +63,9 @@ class TestConfigLoads:
         assert cfg.health_check_path == "/api/health"
         assert cfg.app_version == __version__
 
-    def test_launcher_json_locale_and_cleanup_search(self) -> None:
+    def test_launcher_json_locale(self) -> None:
         cfg = LauncherConfig.from_json(LAUNCHER_JSON)
         assert cfg.single_instance is True
-        assert cfg.cleanup_search_paths == ["~/.config/", "~/.local/share/", "~/"]
         # locale "auto" is resolved to a concrete code by from_json -> resolve().
         assert cfg.locale in ("de", "en", "el", "es", "fr", "hi", "ja", "ko", "pt", "tr", "id")
 
@@ -132,6 +133,53 @@ class TestConfigLoads:
         assert "adaptive-learner" in cfg.cleanup_patterns()
         assert "adaptive_learner" in cfg.cleanup_patterns()
         assert "bibliogon" not in cfg.cleanup_patterns()
+
+
+class TestCleanupKeepsSourceInstall:
+    """#4375: the cleanup must not touch an installation from source.
+
+    ``adaptive_learner`` is that installation's live name (``APP_NAME`` in
+    ``backend/app/paths.py``), so its directories are never leftovers. Runs the
+    package's real search and removal; only Docker is replaced.
+    """
+
+    @pytest.fixture
+    def source_install(self, isolate_home, monkeypatch) -> list[Path]:
+        """The files of an installation from source below the isolated HOME."""
+        paths_py = REPO_ROOT / "backend" / "app" / "paths.py"
+        app_name = re.search(r'^APP_NAME = "(\w+)"$', paths_py.read_text(encoding="utf-8"), re.M)
+        assert app_name, "APP_NAME moved out of backend/app/paths.py"
+        files = [
+            isolate_home / ".local" / "share" / app_name[1] / "adaptive_learner.db",
+            isolate_home / ".config" / app_name[1] / "secrets.yaml",
+            isolate_home / ".cache" / app_name[1] / "entry",
+            isolate_home / app_name[1] / "checkout.txt",
+        ]
+        for file in files:
+            file.parent.mkdir(parents=True)
+            file.write_text("live", encoding="utf-8")
+        monkeypatch.setattr(cleanup, "check_docker", lambda: (True, ""))
+        monkeypatch.setattr(cleanup, "_docker_names", lambda *_: [])
+        monkeypatch.setattr(cleanup, "_image_refs", lambda *_: [])
+        monkeypatch.setattr(cleanup, "_project_volumes", lambda *_: [])
+        monkeypatch.setattr(cleanup, "_running_container_names", lambda *_: [])
+        return files
+
+    @pytest.mark.parametrize("config_file", ["launcher.json", "launcher.example.json"])
+    def test_cleanup_offers_and_removes_none_of_it(self, source_install, config_file) -> None:
+        cfg = LauncherConfig.from_json(LAUNCHER_JSON.parent / config_file)
+        stale = actions.find_stale_artifacts(cfg)
+        ok, message = actions.cleanup_stale(cfg, stale)
+        assert ok, message
+        assert [file for file in source_install if not file.exists()] == []
+        assert stale["configs"] == []
+
+    def test_old_containers_are_still_offered(self, source_install, monkeypatch) -> None:
+        monkeypatch.setattr(
+            cleanup, "_docker_names", lambda _cfg, kind, _p: ["adaptive_learner_app"] if kind == "container" else []
+        )
+        stale = actions.find_stale_artifacts(LauncherConfig.from_json(LAUNCHER_JSON))
+        assert stale["containers"] == ["adaptive_learner_app"]
 
 
 class TestResolveAppDir:
