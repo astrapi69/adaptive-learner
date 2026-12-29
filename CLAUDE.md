@@ -56,6 +56,7 @@ Full reference: .claude/rules/architecture.md
 2. git log --oneline -10
 3. make test (establish green baseline)
 4. Read this file + relevant .claude/rules/ per task
+5. Taking an issue from BOARD.md: first check it is not taken, then label it `status:in-progress` + `agent:<name>` (cc, ccw, oc); stopping unfinished: remove both (.claude/rules/ai-workflow/implementation-workflow.md)
 
 ## Data Model
 SQLAlchemy models in backend/app/models/__init__.py:
