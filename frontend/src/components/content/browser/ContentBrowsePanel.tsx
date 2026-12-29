@@ -23,7 +23,11 @@ import type { ContentViewMode } from "../../../lib/content/browse/prefs/viewMode
 import type { ContentSetEntry, SetStatus } from "../../../storage/types";
 
 export interface ContentBrowsePanelProps {
-  hasDownloadedSets: boolean;
+  /** The connected sources offer at least one set. */
+  hasSets: boolean;
+  /** #4344 — none of them has anything to show in this view, because
+   *  nothing is downloaded yet. */
+  noneDownloaded?: boolean;
   visibleSets: ContentSetEntry[];
   viewMode: ContentViewMode;
   onViewModeChange: (mode: ContentViewMode) => void;
@@ -50,7 +54,8 @@ export interface ContentBrowsePanelProps {
  *     selection={selection} treeProps={{tree, ...}} ... />
  */
 export default function ContentBrowsePanel({
-  hasDownloadedSets,
+  hasSets,
+  noneDownloaded = false,
   visibleSets,
   viewMode,
   onViewModeChange,
@@ -72,15 +77,22 @@ export default function ContentBrowsePanel({
         <h2 className="content-section-title text-lg font-semibold">
           {t("content.my_lessons.downloaded_title", "Downloaded sets")}
         </h2>
-        {hasDownloadedSets && (
+        {hasSets && (
           <ContentViewToggle mode={viewMode} onChange={onViewModeChange} />
         )}
       </div>
-      {!hasDownloadedSets ? (
+      {!hasSets ? (
         <p className="content-empty" data-testid="content-empty">
           {t(
             "content.empty",
             "No content sets available yet. Check your network connection and refresh, or configure a source in Settings.",
+          )}
+        </p>
+      ) : noneDownloaded ? (
+        <p className="content-empty" data-testid="content-none-downloaded">
+          {t(
+            "content.none_downloaded",
+            "You have not downloaded any sets yet.",
           )}
         </p>
       ) : visibleSets.length === 0 ? (

@@ -2776,6 +2776,7 @@
       "status": "Estado",
       "source": "Fuente"
     },
+    "none_downloaded": "Aún no has descargado ningún set.",
     "filter_empty": "Ningún set coincide con los filtros activos.",
     "filter_reset": "Restablecer filtros",
     "view": {

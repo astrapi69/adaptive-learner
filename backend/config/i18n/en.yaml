@@ -2584,6 +2584,7 @@ content:
   filter_menu:
     status: "Status"
     source: "Source"
+  none_downloaded: "You have not downloaded any sets yet."
   filter_empty: "No sets match the active filters."
   filter_reset: "Reset filters"
   view:
