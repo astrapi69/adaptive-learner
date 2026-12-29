@@ -311,7 +311,7 @@ test.describe("Settings import of another learner's backup (#3785)", () => {
     // Two onboardings, two assessments, two set downloads, a full lesson.
     test.describe.configure({timeout: 300_000});
 
-    test("the active learner stays A and sees B's and A's progress", async ({
+    test("TC-0972: the active learner stays A and sees B's and A's progress", async ({
         browser,
         baseURL,
     }, testInfo) => {

@@ -12,7 +12,7 @@ import { openDrill, tile } from "./_cloze-tiles-lesson";
 import { currentStepTestId, waitForStepAdvance } from "./_step-flow";
 
 for (const width of [600, 800, 1080]) {
-  test(`#3927 - the word bank fills the blanks at ${width} px`, async ({
+  test(`TC-1067: the word bank fills the blanks at ${width} px (#3927)`, async ({
     page,
   }) => {
     const errors: string[] = [];
