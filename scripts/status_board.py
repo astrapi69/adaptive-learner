@@ -15,8 +15,10 @@ read from GitHub: the level (the ``P0``..``P5`` label), the last movement
 (the newest comment, commit or pull request that works on the issue, from
 the timeline API, never ``updated_at``: a label change is not movement, and
 neither is a mention in a PR or a commit, #3898, #3902), GitHub's own
-``dependencies/blocked_by``, and
-the open pull requests that work on an issue. ``Blocks`` is computed as the inverse of every ``blocked_by``.
+``dependencies/blocked_by``,
+the open pull requests that work on an issue, and who has taken it (the labels
+``status:in-progress`` and ``agent:<name>``; ``check`` accepts any change of
+these two, because an agent sets them without a pull request). ``Blocks`` is computed as the inverse of every ``blocked_by``.
 
 ``check`` fails (exit 1) when the files or the classification no longer
 match GitHub: an open issue without an entry or without a ``P0``..``P5``
@@ -54,12 +56,20 @@ import sys
 import urllib.error
 import urllib.request
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 import yaml
+from status_claims import (
+    IN_PROGRESS_LABEL,
+    UNKNOWN_AGENT,
+    agents_of,
+    label_only_note,
+    stated_claims,
+    without_claims,
+)
 from status_github import FetchError, GitHub, fmt_ts
 from status_movement import (
     REGENERATION_LABEL,
@@ -318,6 +328,11 @@ TABLE_HEAD = (
     "| Repo | # | Title | Level | Waits for | Blocks | Last movement |\n"
     "|---|---|---|---|---|---|---|"
 )
+#: The in-progress table also says which agent works on the issue.
+IN_PROGRESS_HEAD = (
+    "| Repo | # | Title | Agent | Level | Waits for | Blocks | Last movement |\n"
+    "|---|---|---|---|---|---|---|---|"
+)
 #: The waiting table also says what each entry waits for and by when, so the row
 #: answers it without opening the issue.
 WAITING_HEAD = (
@@ -332,24 +347,30 @@ def _waits_cell(row: Row) -> str:
     return row.entry.waits
 
 
-def _table(rows: list[Row], *, since: bool = False, what: bool = False) -> str:
+def _agent_cell(row: Row) -> str:
+    return ", ".join(agents_of(row.issue.labels)) or UNKNOWN_AGENT
+
+
+def _table(rows: list[Row], *, since: bool = False, what: bool = False, agent: bool = False) -> str:
     """Render ``rows`` as a board table.
 
     Args:
         rows: The rows of one section.
         since: Prefix the last movement with "since" (the Stale section).
         what: Add the entry's ``detail`` and ``needed_by`` (the waiting section).
+        agent: Add who works on the issue (the in-progress section).
     """
     if not rows:
         return "None."
-    lines = [WAITING_HEAD if what else TABLE_HEAD]
+    lines = [WAITING_HEAD if what else IN_PROGRESS_HEAD if agent else TABLE_HEAD]
     for row in rows:
         moved = row.issue.last_movement.strftime("%Y-%m-%d")
         extra = (
             f"| {_clean(row.entry.detail)} | {_clean(row.entry.needed_by or '-')} " if what else ""
         )
+        who = f"| {_clean(_agent_cell(row))} " if agent else ""
         lines.append(
-            f"| {row.issue.repo} | [#{row.issue.number}]({row.issue.url}) | {_clean(row.entry.summary)} "
+            f"| {row.issue.repo} | [#{row.issue.number}]({row.issue.url}) | {_clean(row.entry.summary)} {who}"
             f"| {row.level} | {_clean(_waits_cell(row))} {extra}| {', '.join(row.blocks) or '-'} "
             f"| {'since ' + moved if since else moved} |"
         )
@@ -380,7 +401,10 @@ BOARD_RULES = """\
   or body names it, a commit when its message does; a mention in the prose of a PR or a
   commit, or in another issue, is not movement.
   PRs labelled `status-board` and the nightly report issue never count.
-- In progress lists open issues that an open pull request works on; they leave Doable now.
+- In progress lists open issues that an open pull request works on or that carry the label
+  `status:in-progress`; they leave Doable now.
+- Agent is who works on the issue: the name in its `agent:<name>` label, every name if it
+  carries several, `unknown` if it carries none.
 - Stale lists issues that wait for nothing and have not moved for more than 14 days before
   the issue state above; they also stay in their own block, so a decision is made on them.
 - Sorting is level, then the repository order of `status/repos.yaml`, then number. It is not
@@ -389,13 +413,19 @@ BOARD_RULES = """\
   issue has no entry or no level, an entry belongs to a closed or unknown issue, an issue moved after
   its `checked` date, a `blocked_by` names a closed or unknown issue, this file is older
   than the newest issue movement or differs from a fresh run, or an ecosystem repository
-  is missing from `status/repos.yaml`."""
+  is missing from `status/repos.yaml`. A change of only `status:in-progress` or `agent:<name>`
+  is no difference."""
+
+
+def _claimed(issue: Issue) -> bool:
+    return bool(issue.open_pr_refs) or IN_PROGRESS_LABEL in issue.labels
 
 
 def render_board(snap: Snapshot, rows: list[Row]) -> str:
     """Render BOARD.md."""
-    in_progress = [r for r in rows if r.issue.open_pr_refs]
-    doable = [r for r in rows if r.entry.waits == "nothing" and not r.issue.open_pr_refs]
+    in_progress = [r for r in rows if _claimed(r.issue)]
+    by_label_only = [r.key for r in in_progress if not r.issue.open_pr_refs]
+    doable = [r for r in rows if r.entry.waits == "nothing" and not _claimed(r.issue)]
     decision = [r for r in rows if r.entry.waits == "decision"]
     waiting = [r for r in rows if r.entry.waits in ("external", "issue")]
     stale = stale_rows(rows, newest_movement(snap))
@@ -413,7 +443,9 @@ def render_board(snap: Snapshot, rows: list[Row]) -> str:
     )
     sections = [
         head,
-        f"## In progress\n\nOpen issues an open pull request works on (Closes, Fixes, Resolves or Refs).{warn}\n\n{_table(in_progress)}",
+        "## In progress\n\nOpen issues an open pull request works on (Closes, Fixes, Resolves or Refs) "
+        f"or that carry `{IN_PROGRESS_LABEL}`.{warn}\n\n{_table(in_progress, agent=True)}"
+        f"{label_only_note(by_label_only)}",
         f"## Doable now\n\nWaits for nothing.\n\n{_table(doable)}",
         "## Waiting only for a decision\n\nThe cheapest progress: each needs an answer, not work.\n\n"
         f"{_table(decision)}",
@@ -497,6 +529,24 @@ def normalize_for_compare(text: str) -> str:
 # --- the check ------------------------------------------------------------------
 
 
+def with_claims_of(snap: Snapshot, board: str) -> Snapshot:
+    """Return ``snap`` with the claim labels that ``board`` states.
+
+    An agent takes or gives back an issue by its labels, at any time and
+    without a pull request. Rendered with the board's own claims, a fresh
+    board differs only when something else changed.
+    """
+    claims = stated_claims(board)
+    issues = {
+        key: replace(
+            issue,
+            labels=without_claims(issue.labels) + claims.get(key, ()),
+        )
+        for key, issue in snap.issues.items()
+    }
+    return replace(snap, issues=issues)
+
+
 def _target_state(target: str, snap: Snapshot) -> str | None:
     if target in snap.issues:
         return None
@@ -571,7 +621,9 @@ def check(
             findings.append(f"{repo}: ecosystem repository is not listed in status/repos.yaml")
     rows = build_rows(snap, entries)
     newest = newest_movement(snap)
-    findings += _file_findings("BOARD.md", board, render_board(snap, rows), newest)
+    as_claimed = with_claims_of(snap, board)
+    fresh_board = render_board(as_claimed, build_rows(as_claimed, entries))
+    findings += _file_findings("BOARD.md", board, fresh_board, newest)
     findings += _file_findings("STATUS.md", status, render_status(snap, rows, plan), newest)
     findings += schedule_findings(snap.schedules, snap.generated_at)
     return findings

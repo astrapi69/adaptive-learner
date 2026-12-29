@@ -19,7 +19,7 @@ issues:
   adaptive-learner#4360:
     summary: "Enter does not start the next lesson on the compact lesson summary"
     waits: nothing
-    detail: "The fix is written; its pull request closes the issue."
+    detail: "Nothing blocks it; the issue names the cause and the fix."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4360
     checked: 2026-12-29
   adaptive-learner#4357:
