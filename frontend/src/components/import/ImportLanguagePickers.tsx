@@ -14,7 +14,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { LANGUAGE_OPTIONS } from "../../lib/content/language/language-options";
+import { useI18n } from "../../hooks/ui/useI18n";
+import { languageOptions } from "../../lib/content/language/language-options";
 
 interface ImportLanguagePickersProps {
   sourceLang: string;
@@ -32,6 +33,7 @@ export default function ImportLanguagePickers({
   onTargetChange,
   t,
 }: ImportLanguagePickersProps) {
+  const { lang } = useI18n();
   return (
     <div
       className="import-language-pickers flex flex-wrap gap-4 mt-4"
@@ -54,7 +56,7 @@ export default function ImportLanguagePickers({
             />
           </SelectTrigger>
           <SelectContent>
-            {LANGUAGE_OPTIONS.map((opt) => (
+            {languageOptions(lang).map((opt) => (
               <SelectItem key={opt.code} value={opt.code}>
                 {opt.name} ({opt.code})
               </SelectItem>
@@ -79,7 +81,7 @@ export default function ImportLanguagePickers({
             />
           </SelectTrigger>
           <SelectContent>
-            {LANGUAGE_OPTIONS.map((opt) => (
+            {languageOptions(lang).map((opt) => (
               <SelectItem key={opt.code} value={opt.code}>
                 {opt.name} ({opt.code})
               </SelectItem>

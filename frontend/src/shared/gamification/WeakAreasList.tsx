@@ -28,8 +28,11 @@ export interface WeakAreaListItem {
   element: string;
   /** How many times the element was answered wrong. */
   errors: number;
-  /** The learner's most recent wrong answer (may be empty). */
+  /** The learner's most recent answer (may be empty). */
   last: string;
+  /** Whether that answer was correct, for example with a hint after
+   *  earlier mistakes. Omit for a wrong one. */
+  lastCorrect?: boolean;
   /** Invoked when the row's Practice button is pressed. Omit to hide
    *  the button (e.g. when no practice target exists). */
   onPractice?: () => void;
@@ -41,7 +44,7 @@ export interface WeakAreasListProps {
   practiceLabel: string;
   /** Unit word after the error count, e.g. "errors". */
   errorsLabel: string;
-  /** Prefix before the last wrong answer, e.g. "Your last answer:". */
+  /** Prefix before the last answer, e.g. "Your last answer:". */
   lastAnswerLabel: string;
   /** Shown when there are no items. */
   emptyLabel: string;
@@ -85,7 +88,11 @@ export default function WeakAreasList({
             {item.last !== "" && (
               <p className="mt-0.5 truncate text-sm text-fg-muted">
                 {lastAnswerLabel}{" "}
-                <span className="text-error">{item.last}</span>
+                <span
+                  className={item.lastCorrect ? "text-success" : "text-error"}
+                >
+                  {item.last}
+                </span>
               </p>
             )}
           </div>

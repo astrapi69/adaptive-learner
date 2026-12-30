@@ -158,6 +158,23 @@ describe("buildSetReview", () => {
     expect(review.weakAreas[0].exerciseId).toBe("exercise-mc0001");
   });
 
+  it("tells whether the last answer was the correct one (#4343)", () => {
+    const review = buildSetReview({
+      setId: "s1",
+      errors: [
+        err({ element_key: "wrong", error_count: 2, correct_streak: 0 }),
+        err({ element_key: "right", error_count: 1, correct_streak: 1 }),
+      ],
+      progress: [],
+    });
+    expect(
+      review.weakAreas.map((area) => [area.elementKey, area.lastAnswerCorrect]),
+    ).toEqual([
+      ["wrong", false],
+      ["right", true],
+    ]);
+  });
+
   it("reports an empty, non-crashing review when nothing was recorded", () => {
     const review = buildSetReview({ setId: "s1", errors: [], progress: [] });
     expect(review.totalErrors).toBe(0);

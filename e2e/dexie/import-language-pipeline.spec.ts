@@ -99,7 +99,7 @@ test.describe("Language pipeline: import -> analyze -> save -> share", () => {
   // language pickers were migrated to shadcn (Radix) Select in Tailwind
   // Phase C4, so they are no longer <input> elements — toHaveValue() does
   // not apply. This spec now drives them Radix-aware: the SelectTrigger
-  // renders the selected option's text ("German (de)") via SelectValue, so
+  // renders the selected option's text ("Deutsch (de)") via SelectValue, so
   // we assert the trigger's text content contains the ISO code in parens
   // (e.g. "(fr)"). The save-as-offline modal is still a native <select>
   // (not migrated), so its toHaveValue() assertions stay unchanged.
@@ -194,16 +194,16 @@ test.describe("Language pipeline: import -> analyze -> save -> share", () => {
 
     // 3. Force BOTH languages to German (source == target == de) — domain
     // content. The pickers are shadcn (Radix) Selects: click the trigger,
-    // then the "German (de)" option in the portal-rendered list.
+    // then the "Deutsch (de)" option in the portal-rendered list.
     // This interaction doubles as the real-browser counter-proof for the
     // global focus patch in frontend/src/test/setup.ts (#1345/#2284): a
     // real Chromium opening a Radix Select without the RangeError is what
     // proves the recursion is a happy-dom artifact. Keep a portal Select
     // interaction alive here (or move the note) before refactoring it away.
     await page.getByTestId("import-source-language").click();
-    await page.getByRole("option", { name: "German (de)" }).click();
+    await page.getByRole("option", { name: "Deutsch (de)" }).click();
     await page.getByTestId("import-target-language").click();
-    await page.getByRole("option", { name: "German (de)" }).click();
+    await page.getByRole("option", { name: "Deutsch (de)" }).click();
     await expect(page.getByTestId("import-source-language")).toContainText(
       "(de)",
     );

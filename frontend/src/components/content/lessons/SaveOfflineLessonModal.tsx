@@ -19,7 +19,7 @@ import { appendExercisesToLesson } from "../../../lib/exercises";
 import { splitLesson } from "../../../lib/content/lesson/lesson-splitter";
 import {
   CEFR_LEVELS,
-  LANGUAGE_OPTIONS,
+  languageOptions,
 } from "../../../lib/content/language/language-options";
 import { readMaxLessonSize } from "../../../lib/learning/maxLessonSizePref";
 import { getStorage } from "../../../storage";
@@ -266,7 +266,7 @@ export default function SaveOfflineLessonModal({
               onChange={(e) => setTargetLang(e.target.value)}
               disabled={saving}
             >
-              {LANGUAGE_OPTIONS.map((o) => (
+              {languageOptions(lang).map((o) => (
                 <option key={o.code} value={o.code}>
                   {o.name}
                 </option>
@@ -283,7 +283,7 @@ export default function SaveOfflineLessonModal({
               onChange={(e) => setSourceLang(e.target.value)}
               disabled={saving}
             >
-              {LANGUAGE_OPTIONS.map((o) => (
+              {languageOptions(lang).map((o) => (
                 <option key={o.code} value={o.code}>
                   {o.name}
                 </option>

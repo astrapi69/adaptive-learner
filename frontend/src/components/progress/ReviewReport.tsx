@@ -253,7 +253,13 @@ export default function ReviewReport({
                 </div>
                 {area.correctAnswer && (
                   <div className="mt-1 text-fg-muted">
-                    <span className="line-through">{area.lastAnswer}</span>{" "}
+                    {!area.lastAnswerCorrect && (
+                      <>
+                        <span className="line-through">
+                          {area.lastAnswer}
+                        </span>{" "}
+                      </>
+                    )}
                     <span className="text-fg-secondary">
                       {area.correctAnswer}
                     </span>

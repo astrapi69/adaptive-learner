@@ -56,8 +56,10 @@ export interface SetReviewWeakArea {
   lessonId: string;
   errorCount: number;
   mastered: boolean;
-  /** The learner's last wrong answer, for "why did I miss this". */
+  /** The learner's last answer, for "why did I miss this". */
   lastAnswer: string;
+  /** Whether that answer was correct: a wrong one resets the streak. */
+  lastAnswerCorrect: boolean;
   correctAnswer: string;
 }
 
@@ -176,6 +178,7 @@ export function buildSetReview(input: SetReviewInput): SetReview {
         errorCount: row.error_count ?? 0,
         mastered: Boolean(row.mastered),
         lastAnswer: row.user_answer ?? "",
+        lastAnswerCorrect: row.correct_streak > 0,
         correctAnswer: row.correct_answer ?? "",
       })),
   };
