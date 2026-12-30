@@ -16,18 +16,6 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
-  adaptive-learner#4388:
-    summary: "after a restore the app names the wrong tab for the AI keys"
-    waits: nothing
-    detail: "Nothing blocks it; found by reading the code, reproduce it in the running app first."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4388
-    checked: 2026-12-30
-  adaptive-learner#4387:
-    summary: "the method switch recommendation ignores the learning profile"
-    waits: nothing
-    detail: "Nothing blocks it; found by reading the code, reproduce it in the running app first."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4387
-    checked: 2026-12-30
   adaptive-learner#4386:
     summary: "topic, goal, timeframe and minutes per day cannot be changed after onboarding"
     waits: nothing
@@ -39,18 +27,6 @@ issues:
     waits: nothing
     detail: "Nothing blocks it; found by reading the code, reproduce it in the running app first."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4385
-    checked: 2026-12-30
-  adaptive-learner#4384:
-    summary: "installer and start script print an address the app does not answer on"
-    waits: nothing
-    detail: "Nothing blocks it; found by reading the code, reproduce it in the running app first."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4384
-    checked: 2026-12-30
-  adaptive-learner#4382:
-    summary: "the release gate fails on a hotfix branch when develop has newer declared rule changes"
-    waits: nothing
-    detail: "Nothing blocks it; the issue names the place in the code."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4382
     checked: 2026-12-30
   adaptive-learner#4373:
     summary: "CI: the Dexie smoke is at its 20-minute limit, split it into two jobs"
@@ -67,7 +43,7 @@ issues:
   adaptive-learner#4357:
     summary: "manual test plan: keep only what needs a person"
     waits: nothing
-    detail: "Waves 1 to 3 of 5 are done, and of wave 4 the launcher cases. Next in wave 4: devices and server (54 cases), then 45 others."
+    detail: "Waves 1 to 3 of 5 are done, and of wave 4 the launcher, device and server cases. Next in wave 4: 45 others."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4357
     checked: 2026-12-30
   adaptive-learner#4352:
@@ -123,12 +99,6 @@ issues:
     waits: nothing
     detail: "The fix is in #4378, not merged yet."
     evidence: https://github.com/astrapi69/adaptive-learner/pull/4378
-    checked: 2026-12-29
-  adaptive-learner#4341:
-    summary: "the lesson wizard asks for more cards although there are enough"
-    waits: nothing
-    detail: "The fix is in #4369; one change asked for in its review is still missing."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4369
     checked: 2026-12-29
   adaptive-learner#4233:
     summary: "the application layer between the UI and getStorage(), one use case at a time"
