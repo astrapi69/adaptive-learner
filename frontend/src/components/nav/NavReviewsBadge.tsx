@@ -23,6 +23,7 @@ import { readLearnerState } from "../../lib/learning/learnerState";
 import { dedupeReviewQueueByElement } from "../../lib/review/review-lesson";
 import { subscribeCelebration } from "../../lib/praise/celebration-bus";
 import { loadReviewQueue } from "../../lib/review/review-queue";
+import { subscribeContentChanged } from "../../lib/content/browse/lifecycle/content-change-event";
 import { REVIEWS_CHANGED_EVENT } from "../../lib/review/reviewsChanged";
 import { getStorage } from "../../storage";
 import { splitAroundCount } from "./split-around-count";
@@ -85,6 +86,8 @@ export default function NavReviewsBadge() {
     // review page, so the route-change refresh hasn't fired yet).
     const onReviewsChanged = () => void refresh();
     window.addEventListener(REVIEWS_CHANGED_EVENT, onReviewsChanged);
+    // #4349 - a set that arrives in the background brings its reviews.
+    const offContent = subscribeContentChanged(onReviewsChanged);
     const unsubscribe = subscribeCelebration((event) => {
       if (REVIEW_AFFECTING.has(event.type)) void refresh();
     });
@@ -92,6 +95,7 @@ export default function NavReviewsBadge() {
       cancelled = true;
       window.removeEventListener("focus", onFocus);
       window.removeEventListener(REVIEWS_CHANGED_EVENT, onReviewsChanged);
+      offContent();
       unsubscribe();
     };
   }, [pathname]);
