@@ -71,12 +71,11 @@ test("TC-1045, TC-1048: a withdrawn set stays playable with its progress, and a 
   });
   await connectSource(page);
   await playAllWrong(page);
+  const progress = [{ lesson_filename: "01.json", status: "completed" }];
+  // The summary is on the screen a moment before the status is stored.
+  await expect.poll(() => lessonProgress(page)).toEqual(progress);
   const rows = await reviewRows(page);
-  const progress = await lessonProgress(page);
   expect(rows).toHaveLength(1);
-  expect(progress).toEqual([
-    { lesson_filename: "01.json", status: "completed" },
-  ]);
 
   publish({ version: "1.0.0", exercises: null });
   await openMyContent(page);
