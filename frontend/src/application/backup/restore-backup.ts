@@ -26,7 +26,6 @@ import {
   restoreClientSnapshots,
   type ClientSnapshotsApplied,
 } from "../../lib/backup/portableBackup";
-import { CLIENT_SNAPSHOTS_RESTORED } from "../../hooks/ui/useTheme";
 import type { Translate } from "../../lib/backup/backupVersionNotice";
 import {
   contentReferenceLoader,
@@ -105,7 +104,9 @@ export async function restoreBackup(
     typeof window !== "undefined" &&
     typeof window.dispatchEvent === "function"
   ) {
-    window.dispatchEvent(new CustomEvent(CLIENT_SNAPSHOTS_RESTORED));
+    window.dispatchEvent(
+      new CustomEvent("adaptive-learner:client-snapshots-restored"),
+    );
   }
   const references = restoreContentReferences(payload, {
     loader: ports.loader,
