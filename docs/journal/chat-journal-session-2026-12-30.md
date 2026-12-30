@@ -25,7 +25,7 @@
 | Site deploy from `main` | 52618423431 | green, head SHA is the tag commit |
 | Launcher Linux / Windows / macOS on `main` | 52580725272 / 52580725224 / 52580724879 | green, on `61d831784` |
 | Release Gate on the tag | 52712493429 | green |
-| `publish-image.yml` | 52713687898 | running when this was written |
+| `publish-image.yml` | 52713687898 | green, both architectures |
 | Back-merge | #4383 | merged, not squashed |
 
 ### Deviations from the checklist
