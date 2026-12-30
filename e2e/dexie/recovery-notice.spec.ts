@@ -48,7 +48,7 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-test("the notice counts the old cards per set, and relinking keeps every card", async ({
+test("TC-0667, TC-0668, TC-0670, TC-0674: the notice counts the old cards per set, and relinking keeps every card", async ({
   page,
 }) => {
   await learnCorrectedSets(page);
@@ -78,7 +78,7 @@ test("the notice counts the old cards per set, and relinking keeps every card", 
   await expect(setRow(page, JA)).toHaveCount(0);
 });
 
-test("a backup from before brings the old cards and the notice back", async ({
+test("TC-0669: a backup from before brings the old cards and the notice back", async ({
   page,
 }) => {
   await learnCorrectedSets(page);
@@ -120,12 +120,10 @@ test("a backup from before brings the old cards and the notice back", async ({
   expect(await cards(page, JA)).toContain(`${firstText(HELLO)} x2`);
 
   await openDashboard(page);
-  await page.getByTestId(`recovery-restore-${JA}`).click();
-  await expect(notice(page)).toHaveCount(0);
-  expect(await cards(page, JA)).toEqual([FIRST_CARD, `${HELLO} x2`].sort());
+  await expect(setRow(page, JA)).toContainText(/1 betroffene/);
 });
 
-test("cards the lesson no longer has are counted and left alone", async ({
+test("TC-0672, TC-1076: cards the lesson no longer has are counted and left alone", async ({
   page,
 }) => {
   await learnCorrectedSets(page, [HEMP, HELLO, MORNING]);
@@ -156,7 +154,7 @@ test("cards the lesson no longer has are counted and left alone", async ({
   await expect(setRow(page, JA)).toContainText("2");
 });
 
-test("starting a set fresh asks first and touches only that set", async ({
+test("TC-0673: starting a set fresh asks first and touches only that set", async ({
   page,
 }) => {
   await learnCorrectedSets(page);

@@ -384,7 +384,7 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0091 Restore: Repetition Progress After ja/ko/zh Correction (#2161)
 
-> TC-0671, TC-0677 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0667 to TC-0674, TC-0677, TC-1076 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 > Location: Dashboard (Overview). Background: the three A1 sets Japanese, Korean
 > and Chinese were re-published in July 2026 with a transliteration fix that
@@ -396,14 +396,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0666 | Setup: learn one of the sets (ja/ko/zh A1) in the OLD version and create a few review cards, then move it to the corrected version (or seed test data with the old answer keys). | | | |
-| TC-0667 | The notice appears on the Dashboard ONLY when affected cards are actually present in your own data. No notice when nothing is affected. | | | |
-| TC-0668 | The notice shows, per affected set, the number of affected cards and offers "Export backup" (recommended, not forced). | | | |
-| TC-0669 | "Export backup" -> produces the same .alb file as Settings → Data (toast with the filename). | | | |
-| TC-0670 | "Relink review cards" -> a numeric result ("N relinked, N already correct"). The notice then disappears for that set (no re-asking). | | | |
-| TC-0672 | Partial recovery: if a set changed again after the fix, unmappable cards are reported by count and left unchanged (not silently dropped). | | | |
-| TC-1076 | After the fix the lesson changed again and NO card of the set matches any more: the notice "Review cards no longer match …" appears and names the number. Tap "Got it" and reload the app. | The notice stays away; it returns only when more cards are affected. "Start set fresh" stays possible. | | |
-| TC-0673 | "Start set fresh" -> inline confirm; only after confirming are the set's progress + review cards removed; the notice is then gone for that set. | | | |
-| TC-0674 | No double-map / no orphaned rows: after relinking, no review lands on the wrong card and there are no duplicate cards. | | | |
 | TC-0675 | Backup behavior: import a backup taken BEFORE recovery -> the old (orphaned) keys are back, the notice reappears and can be applied again. | | | |
 | TC-0676 | iOS standalone (PWA): same flow, notice + both actions work. | | | |
 
@@ -433,14 +425,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0685 | [Developer tools] Or reverse the UPDATE (server) / set the test row back to the new key (Dexie). | | | |
 
 > Not covered: If state only generated and checked on desktop, hint behavior in iOS standalone remains UNPROVEN (creation there impossible without Mac Web Inspector). That's an acceptable result, but explicitly noted as open, not silently equated with desktop result.
-
-### TS-0093 Download Visibility (Dexie mode, #1709 / #1719 / #1731)
-
-> TC-0686, TC-0688 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0687 | A set from a no-longer-configured source stays visible in My Content (not silently hidden) (#1731/#1734) | | | |
 
 ### TS-0098 Social Sharing (visual + native)
 

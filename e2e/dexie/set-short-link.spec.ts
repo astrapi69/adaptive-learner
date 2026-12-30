@@ -143,6 +143,25 @@ test.describe("#3819 short set link for a registry repo", () => {
     expect(errors, `page errors: ${errors.join("; ")}`).toEqual([]);
   });
 
+  test("TC-0687: a set downloaded without adding its repo stays in My content (#1731)", async ({
+    page,
+  }) => {
+    await mockRoutes(page);
+    await createTestUser(page);
+    await page.goto("/content?tab=discover");
+    await page.getByTestId("discover-card-alpha-download").click();
+    await expect(page.getByTestId("discover-card-alpha-downloaded")).toBeVisible();
+
+    await page.goto("/content?tab=my");
+    await page.getByTestId("content-set-alpha-open").click();
+    await expect(page.getByTestId("lesson-page")).toBeVisible({ timeout: 20_000 });
+
+    // The learner never connected the repo.
+    await page.goto("/settings?tab=data");
+    await expect(page.getByTestId("content-repo-url")).toBeVisible();
+    await expect(page.getByTestId("content-repo-item-jane-alpha")).toHaveCount(0);
+  });
+
   test("an id no repo carries ends in the not-found state", async ({ page }) => {
     await mockRoutes(page);
     await createTestUser(page);

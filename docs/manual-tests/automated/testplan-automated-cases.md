@@ -529,14 +529,23 @@ Der Plan für Menschen beginnt [hier](../testplan-adaptive-learner.md).
 
 | TC | Was geprüft wird | Test |
 |----|----|----|
+| TC-0667 | Der Hinweis auf korrigierte Lektionen erscheint nur, wenn alte Wiederholungskarten da sind (#2161) | `e2e/dexie/recovery-notice.spec.ts` :: `TC-0667, TC-0668, TC-0670, TC-0674: the notice counts the old cards per set, and relinking keeps every card` |
+| TC-0668 | Der Hinweis nennt je Set die Zahl der betroffenen Karten und bietet eine Sicherung an (#2161) | `e2e/dexie/recovery-notice.spec.ts` :: `TC-0667, TC-0668, TC-0670, TC-0674: the notice counts the old cards per set, and relinking keeps every card`<br>`e2e/dexie/recovery-notice.spec.ts` :: `TC-0669: a backup from before brings the old cards and the notice back` |
+| TC-0669 | „Sicherung erstellen“ im Hinweis speichert die gleiche Art Datei wie die Einstellungen und nennt ihren Namen (#2161) | `e2e/dexie/recovery-notice.spec.ts` :: `TC-0669: a backup from before brings the old cards and the notice back` |
+| TC-0670 | Das Neu-Verknüpfen sagt, wie viele Karten es übernommen hat, und der Hinweis für das Set ist weg (#2161) | `e2e/dexie/recovery-notice.spec.ts` :: `TC-0667, TC-0668, TC-0670, TC-0674: the notice counts the old cards per set, and relinking keeps every card`<br>`backend/tests/test_element_errors_router.py` :: `test_remap_rewrites_orphaned_key` |
 | TC-0671 | Eine zweite Wiederherstellung ändert nichts mehr und der Hinweis bleibt weg | `frontend/src/lib/content/recovery/jkz-recovery-service.test.ts` :: `restore is a no-op when nothing is applicable (idempotent flow)`<br>`frontend/src/lib/content/recovery/jkz-recovery.test.ts` :: `ignores rows already on the NEW key (nothing to do) and unrelated rows`<br>`frontend/src/components/recovery/RecoveryNotice.test.tsx` :: `renders nothing when no recoverable state is detected` |
+| TC-0672 | Karten, die zu keiner Aufgabe mehr passen, werden mit ihrer Zahl genannt und bleiben unverändert (#2161) | `e2e/dexie/recovery-notice.spec.ts` :: `TC-0672, TC-1076: cards the lesson no longer has are counted and left alone` |
+| TC-0673 | „Set neu beginnen“ fragt erst nach und entfernt Fortschritt und Karten nur dieses Sets (#2161) | `e2e/dexie/recovery-notice.spec.ts` :: `TC-0673: starting a set fresh asks first and touches only that set` |
+| TC-0674 | Nach dem Neu-Verknüpfen behält jede Karte ihren eigenen Verlauf, und keine ist doppelt da (#2161) | `e2e/dexie/recovery-notice.spec.ts` :: `TC-0667, TC-0668, TC-0670, TC-0674: the notice counts the old cards per set, and relinking keeps every card`<br>`backend/tests/test_element_errors_router.py` :: `test_remap_skips_when_target_exists_no_double_map` |
 | TC-0677 | Hinweis und Ergebnis der Wiederherstellung erscheinen in der Sprache der App (#2161) | `frontend/src/data/i18n/recovery-parity.test.ts` :: `${lang} does not fall back to the English text`<br>`frontend/src/components/recovery/RecoveryNotice.test.tsx` :: `names in the %s app the set %s as %s (#4348)` |
+| TC-1076 | „Verstanden“ hält den Hinweis fern, bis weitere Karten betroffen sind (#4365) | `e2e/dexie/recovery-notice.spec.ts` :: `TC-0672, TC-1076: cards the lesson no longer has are counted and left alone` |
 
 ### Download-Sichtbarkeit (Dexie-Modus, #1709 / #1719 / #1731) (TS-0093)
 
 | TC | Was geprüft wird | Test |
 |----|----|----|
 | TC-0686 | Ein gelöschtes Set kommt nach dem Aktualisieren nicht zurück (#1719) | `e2e/dexie/content-delete-refresh.spec.ts` :: `download, delete, refresh: the set stays gone; control set stays` |
+| TC-0687 | Ein Set aus einer nicht verbundenen Quelle bleibt nach dem Herunterladen unter „Meine Inhalte“ (#1731) | `e2e/dexie/set-short-link.spec.ts` :: `TC-0687: a set downloaded without adding its repo stays in My content (#1731)`<br>`frontend/src/storage/content/content-loader-dexie.test.ts` :: `surfaces a cached set whose source is not configured (#1731)` |
 | TC-0688 | Buchempfehlungen kommen nur aus den Repositorys des gemeinsamen Verzeichnisses (#1717) | `frontend/src/lib/content/media/book-recommendations.test.ts` :: `never requests books.yaml from the official repo root (removed in content#149)`<br>`frontend/src/lib/content/media/book-recommendations.test.ts` :: `requests books.yaml ONLY from registry entries flagged books: true, at the pinned ref` |
 
 ### Einzelne Lektion löschen (#2064) (TS-0094)
