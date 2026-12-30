@@ -16,6 +16,7 @@ import "@testing-library/jest-dom/vitest";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { setDevModeEnabled } from "../settings/useDevMode";
 import { useContentSetsData } from "./useContentSetsData";
 import { dismissSet } from "../../lib/content/browse/lifecycle/dismissed-sets";
 import { storeSetStatus } from "../../lib/content/browse/lifecycle/set-status-store";
@@ -171,6 +172,21 @@ describe("useContentSetsData — dismissed sets stay deleted across Refresh (#17
       "es-a1-from-de",
       "fr-a1-from-de",
     ]);
+  });
+
+  it("lists a hidden set while Developer Mode is on, without a reload (#4419)", async () => {
+    const hidden = entry({ id: "test-set", visibility: "hidden" });
+    const visible = entry({ id: "fr-a1-from-de" });
+    listSetsMock.mockResolvedValue({ sets: [hidden, visible], sources: [] });
+    const { result } = renderHook(() => useContentSetsData());
+    const ids = () => result.current.sets.map((s) => s.id).sort();
+    await waitFor(() => expect(ids()).toEqual(["fr-a1-from-de"]));
+
+    act(() => setDevModeEnabled(true));
+    await waitFor(() => expect(ids()).toEqual(["fr-a1-from-de", "test-set"]));
+
+    act(() => setDevModeEnabled(false));
+    await waitFor(() => expect(ids()).toEqual(["fr-a1-from-de"]));
   });
 });
 

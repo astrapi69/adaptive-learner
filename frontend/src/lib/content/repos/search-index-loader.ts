@@ -157,14 +157,13 @@ function normalizeSet(
 ): SearchableSet | null {
   const id = asString(raw.id);
   if (!id) return null;
-  // #1707 — the index entry declares its own ``visibility`` (engine-normalised
-  // to "visible"/"hidden"). Drop a set the repo marks ``hidden`` (a
-  // conformance/reference fixture) at parse time, so it never enters the
-  // Discover catalogue, its facets/counts, or the written cache. Absent / any
-  // other value ⇒ visible. Replaces the app-side ``hidden-sets.ts`` blocklist.
+  // #1707 — the index entry declares its own ``visibility``; absent or any
+  // other value means visible. A hidden set stays in the result and in the
+  // cache (#4419): Developer Mode lists it, and turning the mode on must not
+  // wait for the next download of the index. Whoever lists or matches sets
+  // drops it (``hidden-sets.ts``).
   const visibility: SetVisibility =
     asString(raw.visibility) === "hidden" ? "hidden" : "visible";
-  if (visibility === "hidden") return null;
   return {
     id,
     name: asString(raw.name) || id,

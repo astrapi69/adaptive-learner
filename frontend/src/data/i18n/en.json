@@ -778,7 +778,7 @@
     "button_tooltips": "Show button tooltips",
     "button_tooltips_description": "Show a hover tooltip on icon buttons explaining what they do. Screen-reader labels stay on regardless.",
     "developer_mode": "Developer Mode",
-    "developer_mode_description": "Show full technical detail (status code, endpoint, stack trace) in error toasts. A 'DEV' badge appears in the navigation bar while this is on. Off by default; opt-in for debugging.",
+    "developer_mode_description": "Show full technical detail (status code, endpoint, stack trace) in error toasts. A 'DEV' badge appears in the navigation bar while this is on. Off by default; opt-in for debugging. Also lists test sets that content repos hide.",
     "section_diagnostics": "Diagnostics",
     "vvdiag_toggle": "Tap & viewport probe",
     "vvdiag_description": "Shows a measurement bar and keeps a persistent protocol of tap positions and viewport changes while the probe is on. Helps pin down hard-to-reproduce display bugs (e.g. taps landing below their target) after the fact. Can also be enabled via the ?vvdiag=1 URL parameter.",
@@ -2719,6 +2719,10 @@
     }
   },
   "content": {
+    "test_set": {
+      "badge": "Test",
+      "hint": "Test set: only listed in Developer Mode"
+    },
     "update_guard": {
       "title": "Update may reset some review progress",
       "message": "Updating \"{title}\" changes content you are already learning. About {cards} review cards and {lessons} lessons with saved progress no longer match the new version and would be reset. Your finished lessons stay; only the changed review items are affected.",

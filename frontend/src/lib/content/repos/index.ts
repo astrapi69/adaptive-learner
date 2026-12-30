@@ -1,6 +1,7 @@
 export * from "./content-repo-validate";
 export * from "./content-repos";
 export * from "./discover-index";
+export * from "./search-index/hidden-sets";
 export * from "./discover-repos";
 export * from "./github-fetch";
 export * from "./recommended-repos";

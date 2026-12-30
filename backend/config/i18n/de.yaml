@@ -736,7 +736,7 @@ settings:
   button_tooltips: Button-Tooltips anzeigen
   button_tooltips_description: "Zeigt beim Überfahren von Icon-Buttons einen Tooltip mit der Funktion. Screenreader-Beschriftungen bleiben unabhängig davon immer aktiv."
   developer_mode: Entwicklermodus
-  developer_mode_description: "Zeigt vollständige technische Details (Statuscode, Endpunkt, Stack-Trace) in Fehlermeldungen. Bei aktivem Modus erscheint ein 'DEV'-Hinweis in der Navigationsleiste. Standardmäßig aus; nur zum Debugging einschalten."
+  developer_mode_description: "Zeigt vollständige technische Details (Statuscode, Endpunkt, Stack-Trace) in Fehlermeldungen. Bei aktivem Modus erscheint ein 'DEV'-Hinweis in der Navigationsleiste. Standardmäßig aus; nur zum Debugging einschalten. Listet außerdem Test-Sets, die Content-Repos verstecken."
   section_diagnostics: "Diagnose"
   vvdiag_toggle: "Tipp- und Viewport-Sonde"
   vvdiag_description: "Blendet eine Mess-Leiste ein und protokolliert Tipp-Positionen und Viewport-Änderungen dauerhaft, solange die Sonde aktiv ist. Hilft, schwer reproduzierbare Anzeigefehler (z. B. daneben landende Tipps) im Nachhinein zu belegen. Alternativ per URL-Parameter ?vvdiag=1 aktivierbar."
@@ -2528,6 +2528,9 @@ lesson:
     restart_confirm_body: "Deine Position und deine Antworten in dieser Lektion werden zurückgesetzt. Was du bereits gelernt hast (Lernfortschritt), bleibt erhalten."
 # Content-Loader plugin (Phase 43 / EXP-002)
 content:
+  test_set:
+    badge: "Test"
+    hint: "Test-Set: nur im Entwicklermodus gelistet"
   update_guard:
     title: 'Aktualisierung könnte einige Wiederholungen zurücksetzen'
     message: 'Die Aktualisierung von „{title}“ ändert Inhalte, die du bereits lernst. Etwa {cards} Wiederholungskarten und {lessons} Lektionen mit gespeichertem Fortschritt passen nicht mehr zur neuen Version und würden zurückgesetzt. Deine abgeschlossenen Lektionen bleiben; betroffen sind nur die geänderten Wiederholungen.'

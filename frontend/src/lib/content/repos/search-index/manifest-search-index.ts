@@ -35,10 +35,9 @@ import type { SearchableSet } from "./searchable-set";
  * source ``en`` when absent), domain, book, visibility and review status
  * all come out of one place.
  *
- * Returns ``null`` for an entry missing its required ``id``, or one marked
- * ``visibility: "hidden"`` — same drop rule ``search-index-loader.ts``
- * applies to a ``search-index.json`` entry, so a manifest-derived and an
- * index-published set behave identically in the Discover catalogue.
+ * Returns ``null`` for an entry missing its required ``id``. A hidden set
+ * keeps its ``visibility`` like one ``search-index-loader.ts`` reads from
+ * ``search-index.json``, so both behave identically in Discover (#4419).
  */
 export function deriveSearchableSet(
   set: ParsedSet,
@@ -53,7 +52,6 @@ export function deriveSearchableSet(
     { ...set, id },
     null,
   );
-  if (entry.visibility === "hidden") return null;
   return {
     id,
     name: entry.title || id,
@@ -71,7 +69,7 @@ export function deriveSearchableSet(
     updated_at: null,
     repo_url: repoSource,
     repo_name: repoName,
-    visibility: "visible",
+    visibility: entry.visibility ?? "visible",
     review_status: entry.review_status ?? "authored",
   };
 }

@@ -638,6 +638,9 @@ a ver qué ocurrió en tu dispositivo:
   vean el detalle técnico completo de los errores mientras los usuarios
   de producción reciben mensajes amigables. Puedes cambiarlo en
   cualquier sentido.
+  Mientras está activado, las listas de contenido muestran también los
+  conjuntos de prueba que un repositorio ha ocultado. Llevan la etiqueta
+  «Prueba».
 - **Sonda de toques y viewport** - registra las posiciones de los toques
   y los cambios del viewport en un protocolo persistente mientras está
   activada, para acotar errores de visualización difíciles de

@@ -25,6 +25,7 @@ import ListRow from "../../../shared/layout/ListRow";
 import AiCheckedBadge, {
   type AiCheckBadgeStatus,
 } from "../../../shared/status/AiCheckedBadge";
+import TestSetBadge from "../../../shared/status/TestSetBadge";
 import { useI18n } from "../../../hooks/ui/useI18n";
 import {
   isOfficialSource,
@@ -153,6 +154,15 @@ function ContentSetHeading({
           ? t("content.source.bundled", "Bundled")
           : t("content.source.github", "GitHub")}
       </span>
+      <TestSetBadge
+        visibility={entry.visibility}
+        label={t("content.test_set.badge", "Test")}
+        hint={t(
+          "content.test_set.hint",
+          "Test set: only listed in Developer Mode",
+        )}
+        testId={`content-set-${entry.id}-test`}
+      />
       <ContentSetOriginBadges
         entry={entry}
         repoMeta={repoMeta}

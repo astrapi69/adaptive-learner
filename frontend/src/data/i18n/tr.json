@@ -778,7 +778,7 @@
     "button_tooltips": "Buton ipuçlarını göster",
     "button_tooltips_description": "Simge butonlarının üzerine gelindiğinde ne yaptıklarını açıklayan bir ipucu gösterir. Ekran okuyucu etiketleri ayardan bağımsız olarak her zaman açık kalır.",
     "developer_mode": "Geliştirici Modu",
-    "developer_mode_description": "Hata bildirimlerinde tüm teknik ayrıntıları (durum kodu, uç nokta, yığın izi) gösterir. Etkinken gezinme çubuğunda 'DEV' rozeti görünür. Varsayılan olarak kapalı; yalnızca hata ayıklama için açın.",
+    "developer_mode_description": "Hata bildirimlerinde tüm teknik ayrıntıları (durum kodu, uç nokta, yığın izi) gösterir. Etkinken gezinme çubuğunda 'DEV' rozeti görünür. Varsayılan olarak kapalı; yalnızca hata ayıklama için açın. İçerik depolarının gizlediği test setlerini de listeler.",
     "section_diagnostics": "Tanılama",
     "vvdiag_toggle": "Dokunma ve görüntü alanı sondası",
     "vvdiag_description": "Bir ölçüm çubuğu gösterir ve sonda açıkken dokunma konumlarını ve görüntü alanı değişikliklerini kalıcı bir protokole kaydeder. Yeniden üretilmesi zor görüntüleme hatalarını (örn. hedefin altına düşen dokunmalar) sonradan belgelemeye yardımcı olur. ?vvdiag=1 URL parametresiyle de etkinleştirilebilir.",
@@ -2719,6 +2719,10 @@
     }
   },
   "content": {
+    "test_set": {
+      "badge": "Test",
+      "hint": "Test seti: yalnızca Geliştirici Modunda listelenir"
+    },
     "update_guard": {
       "title": "Güncelleme bazı tekrar ilerlemesini sıfırlayabilir",
       "message": "\"{title}\" güncellemesi, zaten öğrenmekte olduğun içeriği değiştirir. Kayıtlı ilerlemesi olan yaklaşık {cards} tekrar kartı ve {lessons} ders yeni sürümle artık eşleşmez ve sıfırlanır. Tamamladığın dersler kalır; yalnızca değişen tekrarlar etkilenir.",

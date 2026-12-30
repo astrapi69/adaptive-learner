@@ -26,6 +26,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 
 import { useI18n } from "../../../hooks/ui/useI18n";
 import { isKnowledgeDomain } from "../../../lib/exercises/knowledge-domain";
+import TestSetBadge from "../../../shared/status/TestSetBadge";
 import DownloadedAtReadout from "../../dev/DownloadedAtReadout";
 import SetActionsMenu from "./SetActionsMenu";
 import SetShareButton from "../share/SetShareButton";
@@ -169,6 +170,15 @@ function ContentSetListRow({
           >
             {entry.title}
           </span>
+          <TestSetBadge
+            visibility={entry.visibility}
+            label={t("content.test_set.badge", "Test")}
+            hint={t(
+              "content.test_set.hint",
+              "Test set: only listed in Developer Mode",
+            )}
+            testId={`content-list-set-${entry.id}-test`}
+          />
           {!knowledge && (
             <span
               className="shrink-0 text-xs font-semibold uppercase text-muted-foreground"

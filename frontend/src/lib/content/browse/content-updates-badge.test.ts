@@ -38,6 +38,13 @@ describe("getContentUpdateCount", () => {
     expect(await getContentUpdateCount()).toBe(2);
   });
 
+  it("does not count a hidden set, which the list does not show either (#4419)", async () => {
+    listSetsMock.mockResolvedValueOnce({
+      sets: [set("a", true), { ...set("b", true), visibility: "hidden" }],
+    });
+    expect(await getContentUpdateCount()).toBe(1);
+  });
+
   it("returns 0 when nothing has an update", async () => {
     listSetsMock.mockResolvedValueOnce({ sets: [set("a", false)] });
     expect(await getContentUpdateCount()).toBe(0);

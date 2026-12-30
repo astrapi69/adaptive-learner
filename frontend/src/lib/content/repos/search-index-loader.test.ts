@@ -119,7 +119,7 @@ describe("parseSearchIndex", () => {
     expect(sets[0].book).toBeNull();
   });
 
-  it("drops sets marked visibility: hidden at parse time (#1707)", () => {
+  it("keeps a hidden set with its mark, so Developer Mode can list it (#4419)", () => {
     const sets = parseSearchIndex(
       {
         sets: [
@@ -130,9 +130,10 @@ describe("parseSearchIndex", () => {
       "astrapi69/adaptive-learner-content-test",
       "Content Test",
     );
-    // The hidden fixture is dropped; the visible set survives — and the hidden
-    // one never enters the written cache because it's gone before the return.
-    expect(sets.map((s) => s.id)).toEqual(["de-fr-a1"]);
+    expect(sets.map((s) => [s.id, s.visibility])).toEqual([
+      ["de-fr-a1", "visible"],
+      ["graded-quiz-demo-from-de", "hidden"],
+    ]);
   });
 
   it("treats a missing or non-hidden visibility as visible (#1707)", () => {
