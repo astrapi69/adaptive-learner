@@ -119,10 +119,9 @@ yok):
 
 `install.sh` ve `install.ps1`, son kullanıcılar için curl-pipe
 yükleyicileridir - etiketli sürümü klonlar (git yoksa yedek yol olarak
-tarball indirir), `ADAPTIVE_LEARNER_SECRET_KEY`'i ayarlar ve
+tarball indirir), `.env.example`'dan `.env` oluşturur ve
 `docker compose up` çalıştırır. `start.sh`, bunun yereldeki karşılığıdır:
-Docker'ı denetler, `.env` yoksa `.env.example`'dan rastgele bir gizli
-anahtarla `.env` oluşturur ve üretim yığınını başlatır.
+Docker'ı denetler, `.env` yoksa `.env.example`'dan oluşturur ve üretim yığınını başlatır.
 
 Yükleyiciler, sürüm zamanında `install.sh.template` /
 `install.ps1.template` artı `backend/pyproject.toml`'ın sürümünden
@@ -132,14 +131,11 @@ yeniden oluşturulur (bkz. `scripts/sync_versions.py`). Oluşturulan dosyaları 
 
 Üretim için dört şey önemlidir:
 
-1. **`ADAPTIVE_LEARNER_SECRET_KEY`**: sabit bir Fernet anahtarı
-   olmalıdır. Bir kez oluşturun, güvenli bir yerde saklayın
-   (HashiCorp Vault, AWS Secrets Manager, mühürlü bir `.env`).
-   Onu kaybetmek, tüm şifreli API anahtarlarını okunamaz hale
-   getirir. Uygulama, ayarlanmamışsa başlatmada sert biçimde
-   başarısız olur (sessiz varsayılan yok). Docker yığınında `start.sh` /
-   başlatıcı, `.env` yoksa ilk çalıştırmada ona rastgele bir anahtar
-   yazar.
+1. **`ADAPTIVE_LEARNER_SECRET_KEY`**: isteğe bağlıdır. Uygulama ilk
+   başlatmada bu Fernet anahtarını alır veya kendisi bir anahtar
+   oluşturur ve veri birimine `.config/adaptive_learner/secret.key`
+   olarak kaydeder; sonrasında dosya önceliklidir. Birimi yedekleyin:
+   bu dosya olmadan tüm şifreli API anahtarları okunamaz hale gelir.
 2. **`ADAPTIVE_LEARNER_CORS_ORIGINS`**: virgülle ayrılmış izin
    verilen kaynak listesi. Varsayılan izin vericidir; üretim için
    sıkılaştırın.

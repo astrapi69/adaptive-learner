@@ -150,7 +150,7 @@ when `%APPDATA%` is unset.
 | `ADAPTIVE_LEARNER_ANTHROPIC_DEFAULT_MODEL` | `ai.anthropic.default_model` | Beats secrets.yaml + UI override |
 | `ADAPTIVE_LEARNER_OPENAI_DEFAULT_MODEL` | `ai.openai.default_model` | Beats secrets.yaml + UI override |
 | `ADAPTIVE_LEARNER_GEMINI_DEFAULT_MODEL` | `ai.gemini.default_model` | Beats secrets.yaml + UI override |
-| `ADAPTIVE_LEARNER_SECRET_KEY` | Fernet encryption key for `api_key_*` DB columns | hydrated from `secret_key:` in `secrets.yaml` when env empty; fail-hard if neither is set |
+| `ADAPTIVE_LEARNER_SECRET_KEY` | Fernet encryption key for `api_key_*` DB columns | only seeds `secret.key` on first start (hydrated from `secret_key:` in `secrets.yaml` when env empty; generated if neither is set); an existing `secret.key` wins |
 | `ADAPTIVE_LEARNER_PORT` | backend listen port (default 18001) | uvicorn reads its own `--port` flag too |
 | `ADAPTIVE_LEARNER_CORS_ORIGINS` | CORS allowed origins | comma-separated |
 | `ADAPTIVE_LEARNER_DEBUG` | `DEBUG` constant in `main.py` | `true`/`1`/`yes` to enable |
@@ -225,16 +225,21 @@ rotate it, existing encrypted rows become unreadable —
 `CryptoDecryptionError` raised on read, and the user has to
 re-enter their keys via the Settings UI.
 
-Resolution order at startup:
+Resolution order on first start:
 
 1. `ADAPTIVE_LEARNER_SECRET_KEY` env var.
 2. `secret_key:` in `secrets.yaml` (hydrated into the env var
    by `_hydrate_env_from_config` so downstream readers see it
    too).
-3. **Fail-hard** with `CryptoConfigurationError`. No silent
-   default — generating one at startup would mean different
-   keys per dev machine and across container restarts, which
-   would silently corrupt the encrypted DB rows.
+3. Neither is set: the app generates a key.
+
+This runs once, on first start. The result is written to
+`secret.key` in the config directory (in the Docker image that lies
+in the data volume), and from then on the file wins over both
+sources, so a changed variable cannot make stored keys unreadable.
+The start stops with `CryptoConfigurationError` when the key is not a
+valid Fernet key, when `secret.key` cannot be read, or when it cannot
+be written and no key was given.
 
 Generate a fresh key for local dev:
 
@@ -245,7 +250,7 @@ python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().
 ```
 
 For dev convenience, `make dev-secret` writes a key into
-`~/.adaptive-learner/dev-secret.env` (gitignored) the first time
+`.adaptive-learner/dev-secret.env` in the repository (gitignored) the first time
 it's invoked, so subsequent runs of `make dev` Just Work.
 
 ---

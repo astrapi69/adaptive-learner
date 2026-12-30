@@ -52,17 +52,15 @@ Einstellungs-UI schreibt in `secrets.yaml`; die Spalte wird nur noch
 für ältere Schlüssel gelesen. Für die UI sichtbar ist die Quelle als Feld
 `key_source_*` auf `UserSettingsOut`.
 
-Das eine Pflicht-Secret ist `ADAPTIVE_LEARNER_SECRET_KEY` -
-wird genutzt, um gespeicherte User-API-Keys mit Fernet zu
-verschlüsseln.
-Erzeugen mit `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`.
-Drei Orte, an denen er stehen kann (die höchste Priorität
-gewinnt): die Umgebungsvariable `ADAPTIVE_LEARNER_SECRET_KEY`,
-`secret_key:` in `secrets.yaml` oder `make dev-secret` für einen
-einmaligen Dev-Key. Die App bricht beim Start hart ab, wenn der
-Key nicht gesetzt ist (kein still erzeugter Default als
-Stolperfalle - siehe
-[docs/configuration.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/configuration.md)).
+Der Schlüssel, der gespeicherte User-API-Keys verschlüsselt
+(Fernet), braucht keine Einrichtung: Die App erzeugt ihn beim
+ersten Start und legt ihn als `secret.key` im
+Konfigurationsverzeichnis ab. Um einen vorhandenen Schlüssel
+mitzubringen, vor dem ersten Start `ADAPTIVE_LEARNER_SECRET_KEY`
+oder `secret_key:` in `secrets.yaml` setzen; sobald `secret.key`
+existiert, hat die Datei Vorrang vor beiden. `make dev` übergibt
+einen eigenen Dev-Key, den `make dev-secret` schreibt. Siehe
+[docs/configuration.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/configuration.md).
 
 ## Starten
 

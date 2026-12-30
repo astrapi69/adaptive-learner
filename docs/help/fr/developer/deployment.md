@@ -115,11 +115,10 @@ créé dans `backend/Dockerfile`).
 
 `install.sh` et `install.ps1` sont les installateurs curl-pipe pour les
 utilisateurs finaux - ils clonent la release taguée (avec le téléchargement
-d'une archive tar comme repli sans git), configurent
-`ADAPTIVE_LEARNER_SECRET_KEY` et lancent `docker compose up`. `start.sh`
-est le point d'entrée local équivalent : il vérifie Docker, génère un
-secret aléatoire dans `.env` à partir de `.env.example` quand aucun `.env`
-n'existe, puis démarre la pile de production.
+d'une archive tar comme repli sans git), créent
+`.env` à partir de `.env.example` et lancent `docker compose up`. `start.sh`
+est le point d'entrée local équivalent : il vérifie Docker, crée
+`.env` à partir de `.env.example` quand il n'existe pas, puis démarre la pile de production.
 
 Les installateurs sont régénérés au moment de la release à partir de
 `install.sh.template` / `install.ps1.template` et de la version de
@@ -130,13 +129,12 @@ directement les fichiers générés.
 
 Quatre choses comptent en production :
 
-1. **`ADAPTIVE_LEARNER_SECRET_KEY`** : doit être une clé Fernet stable.
-   Génère-la une fois et garde-la en lieu sûr (HashiCorp Vault, AWS
-   Secrets Manager, un `.env` scellé). La perdre rend illisibles toutes
-   les clés API chiffrées. L'application s'arrête net au démarrage si elle
-   n'est pas définie (pas de valeur par défaut silencieuse). Pour la pile
-   Docker, `start.sh` / le lanceur génèrent automatiquement une clé
-   aléatoire dans `.env` au premier démarrage quand il n'en existe pas.
+1. **`ADAPTIVE_LEARNER_SECRET_KEY`** : facultatif. Au premier démarrage,
+   l'application prend cette clé Fernet, ou en génère une, et
+   l'enregistre sous `.config/adaptive_learner/secret.key` dans le volume
+   de données ; ensuite, c'est le fichier qui l'emporte. Sauvegarde le
+   volume : sans ce fichier, toutes les clés API chiffrées deviennent
+   illisibles.
 2. **`ADAPTIVE_LEARNER_CORS_ORIGINS`** : liste des origines autorisées,
    séparées par des virgules. La valeur par défaut est permissive ;
    resserre-la en production.
