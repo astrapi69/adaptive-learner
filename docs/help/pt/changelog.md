@@ -6,6 +6,16 @@ v1.61.0. As notas técnicas completas por versão estão em
 
 ---
 
+## v2.20.2 - As tuas próprias lições voltam a poder ser guardadas
+
+- **Aplicação de computador e servidor próprio (atualização recomendada)**:
+  desde a v2.19.0, as lições criadas por ti não podiam ser guardadas aí.
+  "Criar uma lição" e "Importar tabela" terminavam com uma mensagem de erro. A versão
+  online no navegador não foi afetada.
+- **Ligações diretas**: uma lição que abres pela sua ligação num navegador novo
+  conta agora como habitualmente. Até agora faltavam depois o progresso e as
+  revisões.
+
 ## v2.20.1 - A limpeza no launcher já não apaga dados de aprendizagem
 
 - **Launcher no Linux (atualização recomendada)**: "Limpar agora" apagava a
