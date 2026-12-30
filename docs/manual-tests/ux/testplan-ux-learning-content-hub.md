@@ -31,11 +31,9 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
 |----|---------|---------------------|----|----------------------------------|
-| TC-0494 | iPhone (Safari oder PWA): eine Lektion mit einem langen Theorie-Schritt öffnen, bis ganz nach unten scrollen, dann „Weiter" auf einen kurzen Schritt (z. B. eine Zuordnungsübung) | | | |
-| TC-0495 | Ohne Wischen: der Schritt beginnt oben (Fortschrittsbalken und Aufgabe sichtbar), die Fusszeile mit Zurück/Pause/Prüfen sitzt am unteren Rand, keine leere (schwarze) untere Hälfte | | | |
+| TC-0494 | **[MOBILE] Nach einem langen Text beginnt die Aufgabe oben ([#3126](https://github.com/astrapi69/adaptive-learner/issues/3126))**<br>Du brauchst: ein iPhone und das Set „Französisch B1 - Mittelstufe“ („Inhalte“ > „Entdecken“ > „Herunterladen“).<br>1. „Lernpfad“ öffnen, „Alle Sets“ und das Set antippen, dann die Lektion „Nachrichten und Medien“.<br>2. Jeden Text bis ganz nach unten scrollen und „Weiter“ antippen, bis „Medienbegriffe zuordnen“ kommt. Nicht wischen.<br>3. Das iPhone quer halten und wieder hochkant. | zu 2: Die Überschrift „Medienbegriffe zuordnen“ steht oben, „Prüfen“ am unteren Rand. Dazwischen ist keine leere Fläche.<br>zu 3: Nach jedem Drehen siehst du wieder den Anfang der Aufgabe und unten „Prüfen“.<br>Automatisiert: `e2e/dexie/lesson-step-reanchor.spec.ts` und `e2e/dexie/lesson-rotation.spec.ts` (beides in einem Browser am Computer).<br>Nur von Hand: Safari auf einem echten iPhone, wo der Fehler auftrat. | | |
 | TC-0496 | Dasselbe von einem kurzen auf einen langen Schritt: der Anker liegt oben, der Inhalt scrollt normal | | | |
 | TC-0497 | Mit „Bewegung reduzieren" im System: der Sprung erfolgt ohne Animation, Ergebnis gleich | | | |
-| TC-0498 | Gerät während eines Schritts drehen (#1422): der Schritt wird weiterhin neu verankert | | | |
 
 ### TS-0066 Einstellungen > Daten: Aufräum-Karten (#2955)
 
@@ -165,10 +163,8 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0562 | Nach einer Lektion neben „Teilen" den Knopf „Nur Bild teilen" drücken: die Teilen-Auswahl öffnet sich MIT der Ergebniskarte und OHNE Text/Link | | | |
-| TC-0563 | In Facebook auswählen: es entsteht ein Bild-Beitrag mit der Karte (nicht das allgemeine App-Bild) | | | |
-| TC-0564 | WhatsApp funktioniert weiterhin über den normalen „Teilen"-Knopf (Karte plus Text) | | | |
+| TC-0563 | **[MOBILE] Das Ergebnis als Bild auf Facebook teilen ([#2813](https://github.com/astrapi69/adaptive-learner/issues/2813))**<br>Du brauchst: ein Handy mit der Facebook-App und die Datei [`zahlen-1-bis-25.csv`](../../../e2e/fixtures/import-table/zahlen-1-bis-25.csv).<br>1. Unter „Einstellungen“ > „Lernen“ > „Zusammenfassung nach Lektionen“ den Eintrag „Ergebnis teilen“ einschalten. Er ist ab Werk aus.<br>2. „Inhalte“ > „Importieren“ > „Tabelle importieren“ öffnen, die Datei importieren und bei dem Set „Spielen“ antippen und die Lektion beenden.<br>3. „Nur Bild teilen“ antippen und die Auswahl des Handys schließen, ohne etwas zu wählen.<br>4. Noch einmal „Nur Bild teilen“ antippen, Facebook wählen und den Beitrag ansehen, bevor du ihn sendest oder verwirfst. | zu 3: Es passiert nichts weiter. Im Ordner für Downloads liegt kein neues Bild.<br>zu 4: Der Beitrag enthält ein Bild mit dem Namen der Lektion, den Sternen und der Prozentzahl, nicht das allgemeine Bild der App. Alles darauf ist gut zu lesen, nichts ist abgeschnitten.<br>Automatisiert: `frontend/src/lib/share/share-image.test.ts` (nur das Bild geht an das Handy, ein Abbruch speichert nichts).<br>Nur von Hand: was Facebook daraus macht und ob das Bild gut aussieht. | | |
 | TC-0565 | Am Desktop (ohne Teilen-Auswahl): das Bild wird heruntergeladen, Meldung „Bild gespeichert" | | | |
-| TC-0566 | Teilen-Auswahl abbrechen: keine Datei landet still im Download-Ordner | | | |
 
 ### TS-0078 Neuer Tab „Diagnose & Support" vereint Fehlerbericht + Sonde (#2789)
 
@@ -202,7 +198,7 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0576 | Manifest-Fallback für eigene Repos ohne search-index.json (#2562): eigenes Repo über Settings → Daten → „Repository hinzufügen" verbinden, das NIE mit dem Engine-Generator gebaut wurde (kein search-index.json an der Wurzel) - Sets erscheinen trotzdem in Entdecken; sobald mehr als eine Quelle beiträgt, erscheint der Filter „Quelle" (vorher fehlte er bei nur einer beitragenden Quelle) | | | |
 | TC-0577 | „Als Repository teilen" (#2376): ein Set mit Qualitätsmängeln (z. B. Zuordnungsübung mit doppeltem linkem Wert) wird beim ersten Klick NICHT gepusht - die Mängelliste erscheint, der Button wechselt auf „Trotzdem exportieren"; erst der zweite Klick exportiert | | | |
 | TC-0914 | „Als Repository teilen" (#3222): ein Set, dessen Lektion eine Engine-Regel ohne eigene App-Formulierung verletzt (z. B. eine Multiple-Choice-Übung mit ZWEI als richtig markierten Optionen), listet den Befund mit Regel-ID (E-MC-ONE-CORRECT), JSON-Pfad und Engine-Meldung; ein Hinweis (z. B. eine ungenutzte Karte, W-CARD-UNUSED) erscheint gelb und blockiert das Teilen nicht | | | |
-| TC-0929 | **„Als Repository teilen" ergibt ein ladbares Repo (#3403):** Nach dem Export enthält das GitHub-Repo eine `manifest.yaml` mit einer `sets`-Liste (Eintrag mit `path: sets/<set-id>`), unter `sets/<set-id>/` eine eigene `manifest.yaml` mit `metadata.lessons` und die Lektionen in `sets/<set-id>/lessons/`. Dieses Repo unter Einstellungen > Daten > Quellen als Repository hinzufügen: das Set erscheint im Content-Browser, lässt sich herunterladen, und alle Lektionen öffnen sich | | | |
+| TC-0929 | **Ein Set als eigenes GitHub-Repository teilen ([#3403](https://github.com/astrapi69/adaptive-learner/issues/3403))**<br>Du brauchst: ein GitHub-Konto, einen GitHub-Token mit der Berechtigung `repo` und die Datei [`zahlen-1-bis-25.csv`](../../../e2e/fixtures/import-table/zahlen-1-bis-25.csv). Das Repository wird bei GitHub neu angelegt, lösche es danach dort wieder.<br>1. Unter „Einstellungen“ > „Integrationen“ den Token eintragen, „Testen“ und „Speichern“ drücken.<br>2. „Inhalte“ > „Importieren“ > „Tabelle importieren“ öffnen und die Datei importieren.<br>3. Bei dem Set „Als Repository teilen“ drücken, `DEIN-NAME/test-zahlen` eintragen, „Öffentlich“ wählen und „Exportieren“ drücken.<br>4. In einem neuen privaten Fenster die App einrichten, unter „Einstellungen“ > „Daten“ > „Quellen“ die Adresse `https://github.com/DEIN-NAME/test-zahlen` eintragen und „Repository hinzufügen“ drücken.<br>5. „Inhalte“ > „Entdecken“ öffnen, bei „Ich möchte“ „Alles“ wählen, das Set suchen und herunterladen und jede Lektion öffnen. | zu 3: „Dein Set wurde ins Repository gepusht.“<br>zu 5: Das Set ist da, und jede Lektion öffnet sich ohne Fehlermeldung.<br>Automatisiert: `frontend/src/lib/content/repo-export.test.ts` (der Aufbau des Repositorys).<br>Nur von Hand: der ganze Weg über das echte GitHub. | | |
 
 ### TS-0147 Tabelle importieren (#4251)
 
@@ -242,7 +238,7 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0582 | Aktive Einschränkungen (Niveau, Bereich, Vertrauen, Durchsicht, Suche) stehen als entfernbare Marken über der Liste; ein Klick auf das X einer Marke löst genau diese Einschränkung (#2323) | | | |
 | TC-0583 | Bereichs-Namen sind übersetzt (Hundetraining, Technik, Software, Philosophie, Verkehrskunde statt roher Bezeichner) (#2320) | | | |
 | TC-0586 | Telefon (schmale Breite): die Markenzeile bleibt EINE waagerecht scrollbare Zeile, bricht nicht um und frisst nicht die halbe Höhe | | | |
-| TC-0587 | **iOS-Standalone (zum Home-Bildschirm hinzugefügt, Dexie-Modus):** gleicher Ablauf auf dem iPhone-PWA - die Facetten-Menüs öffnen über der Liste (Portal/Fixed, #1349), die Markenzeile scrollt waagerecht, und die Leerzustand-Auswege sind tippbar (>=44px Touch-Ziel) | | | |
+| TC-0587 | **[MOBILE] „Entdecken“ in der App auf dem Home-Bildschirm ([#2322](https://github.com/astrapi69/adaptive-learner/issues/2322))**<br>Du brauchst: ein iPhone mit der App auf dem Home-Bildschirm (TC-0762).<br>1. In der App „Inhalte“ > „Entdecken“ öffnen, „Ich möchte“ antippen und „Alles“ wählen.<br>2. „Sprache“ antippen, dann „Zielsprache“ und dort „Französisch“ wählen.<br>3. Den Knopf „Deutsch → Französisch“ darunter antippen und bei „Deutsch“ ein anderes Paar wählen.<br>4. „Zielsprache“ auf „Alle Zielsprachen“ stellen, ganz nach unten scrollen und „Weitere anzeigen“ antippen, falls es da ist.<br>5. Den Flugmodus einschalten und nach `Französich` suchen, mit diesem Tippfehler.<br>6. Die App ganz schließen und wieder öffnen. | zu 1 bis 3: Jede Auswahl öffnet sich über der Liste, und durch Scrollen erreichst du ihren letzten Eintrag. Jeder Knopf lässt sich beim ersten Versuch antippen.<br>zu 4: Es kommen weitere Sets dazu, und du bleibst an derselben Stelle.<br>zu 5: Die Sets für Französisch erscheinen auch ohne Netz.<br>zu 6: Bei „Ich möchte“ steht noch deine letzte Wahl.<br>Automatisiert: `frontend/src/lib/content/repos/discover-index.test.ts` (Suche, Tippfehler und Filter).<br>Nur von Hand: die installierte App auf einem echten iPhone. | | |
 
 ### TS-0081 Discover Stufe 2: Einstiege, Quellen-Facette, Sprachnamen-Suche (EXP-048, #2329-#2331)
 
@@ -258,7 +254,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0592 | Quellen-Facette: erscheint, sobald mehr als eine Quelle vorhanden ist; Auswahl schränkt auf diese Quelle ein, mit Trefferzahl je Quelle (#2330) | | | |
 | TC-0593 | Sprachnamen-Suche: die Oberfläche auf Englisch stellen und „Spanish" eingeben findet die deutschsprachigen Spanisch-Sets (Sprachnamen der UI-Sprache sind durchsuchbar) (#2329) | | | |
 | TC-0594 | Telefon (schmale Breite): die Einstieg-Marke reiht sich in die EINE waagerecht scrollbare Markenzeile ein, bricht nicht um | | | |
-| TC-0595 | **iOS-Standalone (zum Home-Bildschirm hinzugefügt, Dexie-Modus):** gleicher Ablauf auf dem iPhone-PWA - das Einstieg-Menü öffnet über der Liste (Portal/Fixed, #1349), die Vorbelegung bleibt nach dem Beenden der PWA gemerkt, und die Suche nach Sprachnamen funktioniert | | | |
 
 ### TS-0082 Discover Stufe 3: schubweises Rendern (EXP-048, #2333)
 
@@ -273,7 +268,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0597 | Kein Endlos-Scrollen; nach dem letzten Schub verschwindet der Knopf | | | |
 | TC-0598 | Eine Filter-, Such- oder Sortieränderung setzt auf den ersten Schub zurück | | | |
 | TC-0599 | Gilt in Karten- und Listenansicht | | | |
-| TC-0600 | **iOS-Standalone (zum Home-Bildschirm hinzugefügt, Dexie-Modus):** „Weitere anzeigen" ist tippbar (>=44px), und der Zurück-Weg (Geste / Navigation) bleibt nach dem Nachladen erhalten | | | |
 
 ### TS-0083 Discover Stufe 3: Tippfehler-Toleranz + Rangfolge in der Suche (EXP-048, #2336)
 
@@ -290,7 +284,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0602 | Zwei oder mehr Tippfehler im selben Wort finden das Set NICHT (die Toleranz bleibt eng) | | | |
 | TC-0603 | Sehr kurze Suchwörter (unter 4 Zeichen) bleiben exakt; ein 3-Zeichen-Tippfehler findet nichts Falsches | | | |
 | TC-0605 | Exakte Treffer stehen über reinen Tippfehler-Treffern, wenn nach „Relevanz" sortiert wird | | | |
-| TC-0606 | **iOS-Standalone (zum Home-Bildschirm hinzugefügt, Dexie-Modus):** die Tippfehler-Suche funktioniert ohne Netz genauso wie im Server-Modus | | | |
 
 ### TS-0084 Discover Stufe 3: Sprachpaar-Auswahl (alternativer Einstieg, aufklappbar) (EXP-048, #2337, #2359)
 
@@ -312,7 +305,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0613 | Fahnen-Icons: vor jedem Sprachnamen steht ein Flaggen-Emoji - in den Gruppen-Überschriften und Ziel-Knöpfen der Paar-Auswahl UND in den Quell-/Zielsprache-Menüs; der Sprachname bleibt daneben stehen, sodass auf Plattformen ohne Flaggen-Emoji (z. B. Windows) weiter der Name lesbar ist (#2359). Hinweis: eine Sprache ist kein Land, die Zuordnung ist eine bewusste Konvention (Englisch -> UK, Portugiesisch -> Portugal) | | | |
 | TC-0614 | Tastatur: der Knopf ist mit Tab erreichbar und mit Enter/Leertaste auf- und zuklappbar; im aufgeklappten Zustand sind die Ziel-Knöpfe per Tab erreichbar (#2359) | | | |
 | TC-0615 | Telefon (schmale Breite): eingeklappt kostet die Auswahl EINE Zeile; aufgeklappt bleibt der Inhalt scrollbar und frisst nicht die halbe Höhe (#2359) | | | |
-| TC-0616 | **iOS-Standalone (zum Home-Bildschirm hinzugefügt, Dexie-Modus):** der Aufklapp-Knopf und die Ziel-Knöpfe sind tippbar (>=44px), das Auf- und Zuklappen funktioniert, und die Auswahl wirkt ohne Netz genauso wie im Server-Modus (#2359) | | | |
 
 ### TS-0085 Set-Status bleibt erhalten (aktiv/zurückgestellt/abgeschlossen, beide Modi)
 
@@ -327,7 +319,7 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0618 | Rueckweg prüfen: einmal über das Menü/Navigation, einmal über den Browser-Zurück-Button | | | |
 | TC-0619 | Alle Übergänge testen: aktiv → zurückgestellt → abgeschlossen → wieder aktiv; jeder bleibt nach einem Maskenwechsel erhalten | | | |
 | TC-0620 | Zweite Stufe (echter Persistenz-Beweis): App komplett schliessen und neu öffnen → zurückgestellter Status ist noch da | | | |
-| TC-0621 | iPhone-PWA: gleicher Ablauf (dort ursprünglich beobachtet) | | | |
+| TC-0621 | **[MOBILE] Ein zurückgestelltes Set bleibt zurückgestellt ([#2038](https://github.com/astrapi69/adaptive-learner/issues/2038))**<br>Du brauchst: ein iPhone mit der App auf dem Home-Bildschirm (TC-0762) und ein heruntergeladenes Set.<br>1. „Inhalte“ > „Meine Inhalte“ öffnen, bei dem Set das Menü mit den drei Punkten antippen und „Zurückstellen“ wählen.<br>2. Zum „Dashboard“ und wieder zurück zu „Meine Inhalte“ gehen.<br>3. Die App ganz schließen, wieder öffnen und „Meine Inhalte“ ansehen.<br>4. Bei „Status“ statt „Aktiv“ den Eintrag „Zurückgestellt“ wählen. | zu 1 bis 3: Das Set ist aus der Liste verschwunden und kommt nicht von selbst wieder.<br>zu 4: Das Set steht da.<br>Automatisiert: `frontend/src/storage/content/set-status.test.ts` (der Status bleibt nach dem Neuladen).<br>Nur von Hand: das Schließen der App auf einem echten iPhone, wo der Fehler auftrat. | | |
 
 ### TS-0086 Weitermachen-Vorschlag: Rangfolge und sichtbarer Set-Abschluss (#2123, #3020)
 
@@ -387,66 +379,9 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0976 | Bis zur Zusammenfassung spielen und über das Logo weggehen: die Lektion steht nicht unter „Weitermachen" und nicht unter den pausierten Lektionen, sie ist abgeschlossen | | | |
 | TC-0978 | Ohne Lernprofil (z. B. über einen Teilen-Link) bis zur Zusammenfassung spielen: der Hinweis sagt, dass ohne Lernprofil nichts gespeichert wird | | | |
 
-### TS-0089 Update-Schutz: kein stiller Fortschrittsverlust beim Set-Update (#2128)
-
-> TC-0646, TC-0647, TC-0653, TC-0659 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-> Ort: Meine Inhalte, ein bereits GELERNTES Set (Fortschritt + Wiederholungskarten
-> vorhanden), für das ein Update verfügbar ist. In BEIDEN Speichermodi prüfen.
-> Hintergrund: ein Update, das Übungs-/Karten-Identitäten ändert (z. B. eine
-> Antwort-Korrektur), würde Wiederholungskarten verwaisen. Der Schutz hängt an
-> einem echten Alt-gegen-neu-Vergleich, nicht an einem pauschalen Abschalten.
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0643 | Vorbereitung: ein Set lernen (mind. eine Lektion, ein paar Fehler erzeugen -> Wiederholungskarten), für das eine geänderte Fassung mit GEAENDERTER Antwort/Kartenfront bereitsteht. | | | |
-| TC-0644 | Manuelles Update anstossen (Button „Update" am Set): Es erscheint eine Bestätigung mit bezifferter Angabe („N Wiederholungskarten / N Lektionen würden zurückgesetzt"), NICHT ein stilles Überschreiben. | | | |
-| TC-0645 | „Aktuelle Version behalten" -> nichts wird aktualisiert, Fortschritt bleibt, Set zeigt weiterhin „Update verfügbar" (sichtbar + erneut entscheidbar). | | | |
-| TC-0648 | Auto-Sync (nur bei verbundenem Nutzer-Repo, 24h): ein identitaets-aenderndes Update wird im Hintergrund NICHT still angewendet; das Set bleibt auf der bisherigen Fassung und zeigt „Update verfügbar" (kein Hintergrund-Dialog, kein Datenverlust). | | | |
-| TC-0649 | iOS-Standalone (PWA): gleicher manueller Ablauf, Bestätigung erscheint. | | | |
-| TC-0650 | Übernahme-Vorschlag (#2308): Im Bestätigungsdialog erscheint zusätzlich eine Liste „alt -> neu" der Wiederholungen, die übernommen werden könnten, plus ein Haken „Gelernten Fortschritt übernehmen" (standardmäßig gesetzt, WEIL die Paare darüber sichtbar sind). | | | |
-| TC-0651 | Mit gesetztem Haken bestätigen: Nach dem Update sind Fehlerzähler, Serie und Beherrschungs-Status an der KORRIGIERTEN Antwort vorhanden (die Wiederholung startet nicht bei null). Toast nennt die Anzahl. | | | |
-| TC-0652 | Haken ENTFERNEN und bestätigen: Update läuft, es wird NICHTS übernommen (Verhalten wie vor #2308). Der Haken ist die Entscheidung, nicht Deko. | | | |
-| TC-0654 | AUTH-05: Übungskennung selbst geändert (nicht nur die Antwort) - z. B. eine Übung ohne `stable_id` wird beim Update umbenannt (Slug-Wechsel). Die Zählung im Haken „Gelernten Fortschritt übernehmen" schließt diesen Fall mit ein (kombinierte Zahl aus Übungs- und Element-Ebene); die lesbare Vorschauliste zeigt weiterhin nur Antworttext-Paare, keine rohen Übungs-Slugs. Nach Bestätigen mit Haken: die Wiederholkarte bleibt unter der NEUEN Übungskennung erhalten, kein Neustart bei null. | | | |
-| TC-0655 | Auto-Sync (24h, verbundenes Nutzer-Repo): Es wird WEDER aktualisiert NOCH etwas übernommen. Die Zuordnung darf nur im manuellen Dialog entstehen. | | | |
-| TC-0656 | Zweimal hintereinander bestätigen (Update erneut anstossen): keine doppelte Übernahme, keine Fehlermeldung (idempotent). | | | |
-| TC-0658 | iOS-Standalone (PWA): Dialog samt Paar-Liste und Haken ist vollständig lesbar und bedienbar (Liste läuft nicht aus dem Dialog, der Haken ist antippbar), Übernahme funktioniert im Dexie-Modus genauso. | | | |
-| TC-0660 | Erst-Prägung (engine#91, Element-Ebene): Set, dessen Paare/Lücken/Optionen erstmals eine stable_id erhalten, Inhalt sonst unverändert oder im selben Update mitkorrigiert. Der Übergang wird wie eine normale, sicher zuordenbare Korrektur behandelt, nicht als „nicht zuordenbar" gemeldet. Fortschritt bleibt bei bestätigter Übernahme erhalten. | | | |
-
-### TS-0090 Ausmusterung: archivierter Fortschritt bei retired_ids (#2188)
-
-> TC-0665 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-> Ort: Inhalte-Seite, Set mit Lernfortschritt, dessen Update im Set-Manifest
-> `retired_ids` deklariert (Autor hat Übungen bewusst ausgemustert). In BEIDEN
-> Speichermodi prüfen. Hintergrund: eine erklärte Ausmusterung ist kein
-> Versehen - der zugehörige Fortschritt wird ARCHIVIERT (nicht gelöscht, nicht
-> verwaist), verlässt Wiederholungsplanung und Fälligkeitszahlen, und der
-> Nutzer erfährt es einmal, mit Zahl.
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0661 | Update eines Sets mit deklarierten Ausmusterungen anwenden (manuell oder Sync): Es erscheint EIN Hinweis-Toast mit der Anzahl („N Übungen wurden vom Autor ausgemustert; der zugehörige Lernfortschritt ist archiviert."). | | | |
-| TC-0662 | Nur-Ausmusterungs-Update (keine sonstigen Identitäts-Änderungen): KEIN Warndialog (#2128) - die Ausmusterung ist erklärt, nicht brechend; das Update läuft durch, nur der Hinweis-Toast erscheint. | | | |
-| TC-0663 | Nach dem Update: die ausgemusterten Elemente erscheinen NICHT mehr in der Wiederholungs-Warteschlange und zählen NICHT mehr in die „N fällig"-Zahl. | | | |
-| TC-0664 | Update erneut anstoßen: kein zweiter Toast, keine Doppel-Archivierung (idempotent; Zahl wäre 0, kein Hinweis). | | | |
-
-### TS-0146 Set, das seine Quelle nicht mehr anbietet (#4148)
-
-> TC-1044, TC-1046, TC-1047 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-> Ort: Inhalte-Seite, ein heruntergeladenes Set mit Lernfortschritt, das seine
-> Quelle aus ihrem Manifest entfernt hat (zum Beispiel ein eigenes Test-Repo,
-> aus dessen `manifest.yaml` ein Set gestrichen wurde). In BEIDEN Speichermodi
-> prüfen. Hintergrund: Entscheidung des Owners vom 2026-12-23 - das Set bleibt
-> spielbar, wo es ist, nichts wird archiviert, der Nutzer erfährt es einmal.
-> Es zählt nur eine Quelle, die geantwortet hat.
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-1045 | Das Set steht weiter in der Liste, lässt sich öffnen und spielen; sein Lernfortschritt und seine Wiederholungskarten sind unverändert da. | | | |
-| TC-1048 | Datensicherung exportieren, Daten löschen, Sicherung importieren: das Set ist wieder da, mit Lektionen und Fortschritt; der Hinweis kommt nicht erneut. | | | |
-| TC-1049 | Sprache prüfen: der Hinweis erscheint in der App-Sprache (de/ja/el stichprobenartig). | | | |
+> Update-Schutz (TS-0089), ausgemusterte Übungen (TS-0090) und Sets, die ihre Quelle
+> nicht mehr anbietet (TS-0146), prüfen Tests vollständig:
+> [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 ### TS-0091 Wiederherstellung: Wiederholungsfortschritt nach ja/ko/zh-Korrektur (#2161)
 
@@ -485,7 +420,7 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0678 | Auf dem Telefon das Dashboard öffnen. Erscheint der Hinweis von selbst, liegen ECHTE betroffene Daten vor -> dort testen. Dann gilt die Produktbedingung: VORHER „Sicherung erstellen" (Knopf im Hinweis). | | | |
+| TC-0678 | **[MOBILE] Alte Wiederholungskarten für Japanisch, Koreanisch oder Chinesisch**<br>Dieser Fall geht nur mit alten, echten Lerndaten. Hast du auf deinem Handy keine davon, lass ihn aus.<br>Du brauchst: ein Handy, auf dem du mit einem dieser drei Sets (A1) gelernt hast, bevor es korrigiert wurde.<br>1. Das „Dashboard“ öffnen. Steht dort kein Hinweis „Wiederholungsfortschritt für korrigierte Lektionen wiederherstellen“, ist der Fall zu Ende.<br>2. Im Hinweis „Sicherung erstellen“ antippen.<br>3. „Wiederholungskarten neu verknüpfen“ antippen. | zu 1: Der Hinweis nennt, wie viele Karten betroffen sind.<br>zu 2: „Sicherung gespeichert“ und der Name der Datei.<br>zu 3: Die App sagt, wie viele Karten neu verknüpft sind. Beim nächsten Öffnen ist der Hinweis weg.<br>Automatisiert: `frontend/src/lib/content/recovery/jkz-recovery.test.ts` (die Zuordnung alter Karten).<br>Nur von Hand: echte alte Daten auf einem Handy. | | |
 | TC-0679 | Erscheint auf dem Telefon kein Hinweis, wandert die Prüfung auf den DESKTOP; dort den Zustand herstellen. Ein verwaister Eintrag entsteht nicht mehr über die normale Bedienung (die korrigierte Fassung erzeugt bereits den neuen Key), daher braucht dieser Schritt Entwicklerwerkzeuge (so gekennzeichnet): | | | |
 | TC-0680 | Sicherung ziehen (Settings -> Daten -> Sicherung erstellen), damit der Ausgangszustand wiederherstellbar ist. | | | |
 | TC-0681 | Japanisch A1, Lektion „01-begruessungen", die Zuordnungs-Übung (ex-match-begruessung) einmal lernen und bei „こんにちは" absichtlich falsch antworten -> es entsteht eine Wiederholungskarte auf dem NEUEN Key „こんにちは (konnichiwa)". | | | |
@@ -576,9 +511,8 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0724 | Mobile: native Share-Sheet (WhatsApp/Telegram) | | | |
+| TC-0724 | **[MOBILE] Das Ergebnis mit Text in WhatsApp teilen ([#1073](https://github.com/astrapi69/adaptive-learner/issues/1073))**<br>Du brauchst: ein Handy mit WhatsApp oder Telegram und eine beendete Lektion wie bei TC-0563, Schritt 1 und 2.<br>1. In der Zusammenfassung „Ergebnis teilen“ antippen. Bei einem guten Ergebnis heißt der Knopf „Teile dein tolles Ergebnis!“.<br>2. In der Auswahl des Handys WhatsApp oder Telegram wählen und an dich selbst senden. | zu 1: Die Auswahl des Handys öffnet sich.<br>zu 2: Das Bild mit dem Ergebnis kommt an, dazu ein Text mit dem Namen der Lektion, der Prozentzahl und der Adresse der App. Dein Name steht nirgends.<br>Automatisiert: `frontend/src/components/share/ShareResultButton.test.tsx` (was die App an das Handy übergibt).<br>Nur von Hand: was in WhatsApp oder Telegram ankommt. | | |
 | TC-0725 | Desktop: kopiert in Zwischenablage + Toast | | | |
-| TC-0726 | PNG Share-Card: sieht gut aus (1200x630, Theme-Tokens) | | | |
 
 ## 4. Ergebnisse melden
 

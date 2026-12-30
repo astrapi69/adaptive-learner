@@ -190,7 +190,7 @@ checks:
     rule: none (reachability class of #2704; budget pattern of the smoke skip budget #2170)
     status: active
     wired_in: scripts/check_e2e_skip_budget.py; .github/workflows/dexie-smoke.yml; .github/workflows/manual-automation.yml; .github/workflows/visual-regression.yml; make test-dexie-smoke; make test-manual-automation; backend/tests/test_e2e_skip_budget.py
-    probe: script_exists=backend/tests/test_e2e_skip_budget.py | ci_step=.github/workflows/dexie-smoke.yml::dexie-smoke::Runtime skip budget (#3427)::check_e2e_skip_budget.py | ci_step=.github/workflows/manual-automation.yml::manual-automation::Runtime skip budget (#3427)::check_e2e_skip_budget.py | ci_step=.github/workflows/visual-regression.yml::visual::Runtime skip budget (#3427)::check_e2e_skip_budget.py
+    probe: script_exists=backend/tests/test_e2e_skip_budget.py | ci_step=.github/workflows/dexie-smoke.yml::skip-budget::Runtime skip budget (#3427)::check_e2e_skip_budget.py | ci_step=.github/workflows/manual-automation.yml::manual-automation::Runtime skip budget (#3427)::check_e2e_skip_budget.py | ci_step=.github/workflows/visual-regression.yml::visual::Runtime skip budget (#3427)::check_e2e_skip_budget.py
 
   - id: help-terms
     verifies: no help page (docs/help/<lang>/, excl. developer/, api/, changelog.md) and no help glossary (backend/config/help/*.<lang>.yaml) uses a term rejected in frontend/src/data/i18n-terms.json, outside code and comments; a missing table or a help tree with no scanned file FAILs (#3433)
