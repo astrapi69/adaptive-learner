@@ -27,6 +27,7 @@
 | Release Gate on the tag | 52712493429 | green |
 | `publish-image.yml` | 52713687898 | green, both architectures |
 | Back-merge | #4383 | merged, not squashed |
+| Published | - | 2026-12-30 at 08:54 UTC with all seven assets |
 
 ### Deviations from the checklist
 
