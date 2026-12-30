@@ -45,10 +45,11 @@ vi.mock("../../utils/notify", () => ({
     error: (m: string) => error(m),
   },
 }));
+const i18n = vi.hoisted(() => ({ lang: "en" }));
 vi.mock("../../hooks/ui/useI18n", () => ({
   useI18n: () => ({
     t: (_k: string, fb?: string) => fb ?? _k,
-    lang: "en",
+    lang: i18n.lang,
     setLang: () => {},
   }),
 }));
@@ -66,6 +67,7 @@ const assessment = (over: Record<string, unknown> = {}) => ({
 
 beforeEach(() => {
   vi.clearAllMocks();
+  i18n.lang = "en";
   restoreRecoverySet.mockResolvedValue({ applied: 3, skipped: 0, unmapped: 0 });
   restartRecoverySet.mockResolvedValue(undefined);
   exportBackupNow.mockResolvedValue({
@@ -92,6 +94,22 @@ describe("RecoveryNotice (#2161)", () => {
     expect(await screen.findByTestId("recovery-notice")).toBeTruthy();
     expect(screen.getByTestId(`recovery-set-${SET}`)).toBeTruthy();
     expect(screen.getByText(/3 affected review cards/)).toBeTruthy();
+  });
+
+  it.each([
+    ["de", "ja-a1-from-de", "Japanisch A1"],
+    ["de", "ko-a1-from-de", "Koreanisch A1"],
+    ["de", "zh-a1-from-de", "Chinesisch A1"],
+    ["en", "ja-a1-from-de", "Japanese A1"],
+    ["de", "another-set", "another-set"],
+  ])("names in the %s app the set %s as %s (#4348)", async (lang, id, name) => {
+    i18n.lang = lang;
+    assessJkzRecovery.mockResolvedValue(
+      assessment({ affectedSets: [id], remapsBySet: { [id]: [{}] } }),
+    );
+    render(<RecoveryNotice />);
+    const row = await screen.findByTestId(`recovery-set-${id}`);
+    expect(row.firstElementChild?.textContent).toBe(name);
   });
 
   it("offers a backup export (condition 4) without forcing it", async () => {
