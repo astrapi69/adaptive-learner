@@ -379,66 +379,9 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0976 | Bis zur Zusammenfassung spielen und über das Logo weggehen: die Lektion steht nicht unter „Weitermachen" und nicht unter den pausierten Lektionen, sie ist abgeschlossen | | | |
 | TC-0978 | Ohne Lernprofil (z. B. über einen Teilen-Link) bis zur Zusammenfassung spielen: der Hinweis sagt, dass ohne Lernprofil nichts gespeichert wird | | | |
 
-### TS-0089 Update-Schutz: kein stiller Fortschrittsverlust beim Set-Update (#2128)
-
-> TC-0646, TC-0647, TC-0653, TC-0659 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-> Ort: Meine Inhalte, ein bereits GELERNTES Set (Fortschritt + Wiederholungskarten
-> vorhanden), für das ein Update verfügbar ist. In BEIDEN Speichermodi prüfen.
-> Hintergrund: ein Update, das Übungs-/Karten-Identitäten ändert (z. B. eine
-> Antwort-Korrektur), würde Wiederholungskarten verwaisen. Der Schutz hängt an
-> einem echten Alt-gegen-neu-Vergleich, nicht an einem pauschalen Abschalten.
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0643 | Vorbereitung: ein Set lernen (mind. eine Lektion, ein paar Fehler erzeugen -> Wiederholungskarten), für das eine geänderte Fassung mit GEAENDERTER Antwort/Kartenfront bereitsteht. | | | |
-| TC-0644 | Manuelles Update anstossen (Button „Update" am Set): Es erscheint eine Bestätigung mit bezifferter Angabe („N Wiederholungskarten / N Lektionen würden zurückgesetzt"), NICHT ein stilles Überschreiben. | | | |
-| TC-0645 | „Aktuelle Version behalten" -> nichts wird aktualisiert, Fortschritt bleibt, Set zeigt weiterhin „Update verfügbar" (sichtbar + erneut entscheidbar). | | | |
-| TC-0648 | Auto-Sync (nur bei verbundenem Nutzer-Repo, 24h): ein identitaets-aenderndes Update wird im Hintergrund NICHT still angewendet; das Set bleibt auf der bisherigen Fassung und zeigt „Update verfügbar" (kein Hintergrund-Dialog, kein Datenverlust). | | | |
-| TC-0649 | iOS-Standalone (PWA): gleicher manueller Ablauf, Bestätigung erscheint. | | | |
-| TC-0650 | Übernahme-Vorschlag (#2308): Im Bestätigungsdialog erscheint zusätzlich eine Liste „alt -> neu" der Wiederholungen, die übernommen werden könnten, plus ein Haken „Gelernten Fortschritt übernehmen" (standardmäßig gesetzt, WEIL die Paare darüber sichtbar sind). | | | |
-| TC-0651 | Mit gesetztem Haken bestätigen: Nach dem Update sind Fehlerzähler, Serie und Beherrschungs-Status an der KORRIGIERTEN Antwort vorhanden (die Wiederholung startet nicht bei null). Toast nennt die Anzahl. | | | |
-| TC-0652 | Haken ENTFERNEN und bestätigen: Update läuft, es wird NICHTS übernommen (Verhalten wie vor #2308). Der Haken ist die Entscheidung, nicht Deko. | | | |
-| TC-0654 | AUTH-05: Übungskennung selbst geändert (nicht nur die Antwort) - z. B. eine Übung ohne `stable_id` wird beim Update umbenannt (Slug-Wechsel). Die Zählung im Haken „Gelernten Fortschritt übernehmen" schließt diesen Fall mit ein (kombinierte Zahl aus Übungs- und Element-Ebene); die lesbare Vorschauliste zeigt weiterhin nur Antworttext-Paare, keine rohen Übungs-Slugs. Nach Bestätigen mit Haken: die Wiederholkarte bleibt unter der NEUEN Übungskennung erhalten, kein Neustart bei null. | | | |
-| TC-0655 | Auto-Sync (24h, verbundenes Nutzer-Repo): Es wird WEDER aktualisiert NOCH etwas übernommen. Die Zuordnung darf nur im manuellen Dialog entstehen. | | | |
-| TC-0656 | Zweimal hintereinander bestätigen (Update erneut anstossen): keine doppelte Übernahme, keine Fehlermeldung (idempotent). | | | |
-| TC-0658 | iOS-Standalone (PWA): Dialog samt Paar-Liste und Haken ist vollständig lesbar und bedienbar (Liste läuft nicht aus dem Dialog, der Haken ist antippbar), Übernahme funktioniert im Dexie-Modus genauso. | | | |
-| TC-0660 | Erst-Prägung (engine#91, Element-Ebene): Set, dessen Paare/Lücken/Optionen erstmals eine stable_id erhalten, Inhalt sonst unverändert oder im selben Update mitkorrigiert. Der Übergang wird wie eine normale, sicher zuordenbare Korrektur behandelt, nicht als „nicht zuordenbar" gemeldet. Fortschritt bleibt bei bestätigter Übernahme erhalten. | | | |
-
-### TS-0090 Ausmusterung: archivierter Fortschritt bei retired_ids (#2188)
-
-> TC-0665 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-> Ort: Inhalte-Seite, Set mit Lernfortschritt, dessen Update im Set-Manifest
-> `retired_ids` deklariert (Autor hat Übungen bewusst ausgemustert). In BEIDEN
-> Speichermodi prüfen. Hintergrund: eine erklärte Ausmusterung ist kein
-> Versehen - der zugehörige Fortschritt wird ARCHIVIERT (nicht gelöscht, nicht
-> verwaist), verlässt Wiederholungsplanung und Fälligkeitszahlen, und der
-> Nutzer erfährt es einmal, mit Zahl.
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0661 | Update eines Sets mit deklarierten Ausmusterungen anwenden (manuell oder Sync): Es erscheint EIN Hinweis-Toast mit der Anzahl („N Übungen wurden vom Autor ausgemustert; der zugehörige Lernfortschritt ist archiviert."). | | | |
-| TC-0662 | Nur-Ausmusterungs-Update (keine sonstigen Identitäts-Änderungen): KEIN Warndialog (#2128) - die Ausmusterung ist erklärt, nicht brechend; das Update läuft durch, nur der Hinweis-Toast erscheint. | | | |
-| TC-0663 | Nach dem Update: die ausgemusterten Elemente erscheinen NICHT mehr in der Wiederholungs-Warteschlange und zählen NICHT mehr in die „N fällig"-Zahl. | | | |
-| TC-0664 | Update erneut anstoßen: kein zweiter Toast, keine Doppel-Archivierung (idempotent; Zahl wäre 0, kein Hinweis). | | | |
-
-### TS-0146 Set, das seine Quelle nicht mehr anbietet (#4148)
-
-> TC-1044, TC-1046, TC-1047 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-> Ort: Inhalte-Seite, ein heruntergeladenes Set mit Lernfortschritt, das seine
-> Quelle aus ihrem Manifest entfernt hat (zum Beispiel ein eigenes Test-Repo,
-> aus dessen `manifest.yaml` ein Set gestrichen wurde). In BEIDEN Speichermodi
-> prüfen. Hintergrund: Entscheidung des Owners vom 2026-12-23 - das Set bleibt
-> spielbar, wo es ist, nichts wird archiviert, der Nutzer erfährt es einmal.
-> Es zählt nur eine Quelle, die geantwortet hat.
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-1045 | Das Set steht weiter in der Liste, lässt sich öffnen und spielen; sein Lernfortschritt und seine Wiederholungskarten sind unverändert da. | | | |
-| TC-1048 | Datensicherung exportieren, Daten löschen, Sicherung importieren: das Set ist wieder da, mit Lektionen und Fortschritt; der Hinweis kommt nicht erneut. | | | |
-| TC-1049 | Sprache prüfen: der Hinweis erscheint in der App-Sprache (de/ja/el stichprobenartig). | | | |
+> Update-Schutz (TS-0089), ausgemusterte Übungen (TS-0090) und Sets, die ihre Quelle
+> nicht mehr anbietet (TS-0146), prüfen Tests vollständig:
+> [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 ### TS-0091 Wiederherstellung: Wiederholungsfortschritt nach ja/ko/zh-Korrektur (#2161)
 
