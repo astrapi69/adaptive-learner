@@ -15,8 +15,11 @@ Usage (in the workflow, after the test step)::
     python3 scripts/check_e2e_skip_budget.py --suite dexie-smoke \\
         --report e2e/test-results/dexie-smoke.json
 
+A suite split into shards has one report per shard; name them all, so the
+budget judges the whole suite (#4373).
+
 Gate contract (quality-checks.md "Gate test contract"): a missing or
-unreadable report, a report with no tests, or a suite without a budget exits
+unreadable report, one report with no tests, or a suite without a budget exits
 2; the output names the suite, the tests counted, the skipped ones with their
 reasons, and the budget. Growth fails; a drop is reported for a human to
 bank (#2140), never banked by the script.
@@ -92,25 +95,36 @@ def _load_json(path: Path, what: str) -> dict:
         raise ValueError(f"cannot read the {what} {path}: {exc}") from exc
 
 
-def check(suite: str, report_path: Path, budget_path: Path) -> int:
+def check(suite: str, report_paths: list[Path], budget_path: Path) -> int:
     """Compare one suite's skipped tests with its budget and print the result.
+
+    Args:
+        suite: The key in the budget file.
+        report_paths: Every report of the run, one per shard.
+        budget_path: The budget file.
 
     Returns:
         0 within budget, ``EXIT_OVER_BUDGET`` over it, ``EXIT_FAIL_CLOSED``
-        when the report or the budget cannot be used.
+        when a report or the budget cannot be used.
     """
     try:
-        outcome = read_outcome(_load_json(report_path, "report"))
+        outcomes = [read_outcome(_load_json(path, "report")) for path in report_paths]
         budgets = _load_json(budget_path, "budget file").get("budgets", {})
     except ValueError as exc:
         print(f"skip-budget: FAIL-CLOSED: {exc}")
         return EXIT_FAIL_CLOSED
-    if outcome.total == 0:
-        print(f"skip-budget: FAIL-CLOSED: {report_path} holds no test")
-        return EXIT_FAIL_CLOSED
+    for path, part in zip(report_paths, outcomes, strict=True):
+        if part.total == 0:
+            print(f"skip-budget: FAIL-CLOSED: {path} holds no test")
+            return EXIT_FAIL_CLOSED
+    outcome = Outcome(
+        total=sum(part.total for part in outcomes),
+        skipped=[line for part in outcomes for line in part.skipped],
+    )
 
     print(
-        f"skip-budget: {suite}: {outcome.total} tests, {len(outcome.skipped)} skipped"
+        f"skip-budget: {suite}: {outcome.total} tests in {len(outcomes)} report(s), "
+        f"{len(outcome.skipped)} skipped"
     )
     for line in outcome.skipped:
         print(f"  skipped: {line}")
@@ -138,7 +152,11 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--suite", required=True, help="key in the budget file")
     parser.add_argument(
-        "--report", required=True, type=Path, help="Playwright JSON report"
+        "--report",
+        required=True,
+        type=Path,
+        nargs="+",
+        help="Playwright JSON report, one per shard",
     )
     parser.add_argument("--budget", type=Path, default=BUDGET_FILE, help="budget file")
     opts = parser.parse_args(argv)
