@@ -112,7 +112,14 @@ EXPECTED_SIGNATURES: dict[str, list[str]] = {
     "ai_complete_async": ["self", "messages", "model", "api_key", "max_tokens"],
     # v1.6.0 (Phase 19): streaming variant; same signature, yields chunks.
     "ai_complete_stream": ["self", "messages", "model", "api_key", "max_tokens"],
-    "recommend_method_switch": ["self", "project_id", "current_method", "recent_ratings"],
+    # #4387: ``profile`` ranks the alternatives by the learner's weights.
+    "recommend_method_switch": [
+        "self",
+        "project_id",
+        "current_method",
+        "recent_ratings",
+        "profile",
+    ],
     "on_session_complete": ["self", "session", "rating"],
     "get_progress_summary": ["self", "project_id"],
     "get_tool_recommendations": ["self", "profile", "lang"],

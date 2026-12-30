@@ -322,7 +322,7 @@ class AdaptiveLearnerHookSpec:
     def ai_complete(self, messages, model, api_key) -> str
 
     @hookspec
-    def recommend_method_switch(self, project_id, current_method, recent_ratings) -> dict | None
+    def recommend_method_switch(self, project_id, current_method, recent_ratings, profile) -> dict | None
 
     @hookspec
     def on_session_complete(self, session, rating) -> None

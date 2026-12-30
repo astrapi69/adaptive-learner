@@ -170,7 +170,9 @@ def ai_complete_stream(
 ```python
 @hookspec
 def recommend_method_switch(
-    history: list[dict],
+    project_id: str,
+    current_method: str,
+    recent_ratings: list[dict],
     profile: dict,
 ) -> dict | None:
     """Retourne une recommandation de changement, ou None.

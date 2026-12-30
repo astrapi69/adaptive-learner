@@ -146,7 +146,7 @@ Toutes les spécifications de hooks se trouvent dans
    parallèle à la frontière du cycle (v1.5.0+, firstresult).
 6. `ai_complete_stream(...)` - variante en streaming qui livre des deltas
    de texte via SSE (v1.6.0+, firstresult).
-7. `recommend_method_switch(history, profile)` - renvoie une
+7. `recommend_method_switch(project_id, current_method, recent_ratings, profile)` - renvoie une
    recommandation de changement ou None.
 8. `on_session_complete(session, rating)` - effet de bord diffusé à tous ;
    gamification + tracking l'écoutent.
