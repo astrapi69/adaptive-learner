@@ -22,53 +22,11 @@ issues:
     detail: "The change is in #4398, not merged yet."
     evidence: https://github.com/astrapi69/adaptive-learner/pull/4398
     checked: 2026-12-30
-  adaptive-learner#4373:
-    summary: "CI: the Dexie smoke is at its 20-minute limit, split it into two jobs"
-    waits: nothing
-    detail: "Run 52551950379 on 2026-12-29 passed all 249 tests and was still cancelled at the limit while uploading its report."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4373
-    checked: 2026-12-29
-  adaptive-learner#4366:
-    summary: "Diagnostics: the number of recorded events stands still while the page is open"
-    waits: nothing
-    detail: "Nothing blocks it; the issue names the cause and the fix."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4366
-    checked: 2026-12-29
   adaptive-learner#4357:
     summary: "manual test plan: keep only what needs a person"
     waits: nothing
     detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection is done, the other groups follow."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4357
-    checked: 2026-12-30
-  adaptive-learner#4350:
-    summary: "comparing backups of two servers lists differences although the content is the same"
-    waits: nothing
-    detail: "Nothing blocks it; v2.20.0 is published."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4350
-    checked: 2026-12-28
-  adaptive-learner#4348:
-    summary: "the notice about corrected lessons names the set in English"
-    waits: nothing
-    detail: "Nothing blocks it; v2.20.0 is published."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4348
-    checked: 2026-12-28
-  adaptive-learner#4347:
-    summary: "an offline restore on the first visit reloads the page and loses its messages"
-    waits: nothing
-    detail: "Nothing blocks it; the cause of the reload has to be found first."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4347
-    checked: 2026-12-28
-  adaptive-learner#4346:
-    summary: "after a restore on the first screen the restored theme shows only later"
-    waits: nothing
-    detail: "Nothing blocks it; v2.20.0 is published."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4346
-    checked: 2026-12-28
-  adaptive-learner#4343:
-    summary: "small wording and colour slips in the lesson editor and player"
-    waits: nothing
-    detail: "Two of the four slips are clear; for the other two the cause has to be found first."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4343
     checked: 2026-12-30
   adaptive-learner#4342:
     summary: "cards in My lessons have about 200 px of empty space on a phone"
