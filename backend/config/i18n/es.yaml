@@ -736,7 +736,7 @@ settings:
   button_tooltips: "Mostrar descripciones de botones"
   button_tooltips_description: "Muestra una descripción al pasar el cursor sobre los botones de iconos. Las etiquetas para lectores de pantalla siguen activas igualmente."
   developer_mode: Modo Desarrollador
-  developer_mode_description: "Muestra todos los detalles técnicos (código de estado, endpoint, traza) en los avisos de error. Aparece una etiqueta 'DEV' en la barra de navegación mientras está activo. Desactivado por defecto; actívalo solo para depurar."
+  developer_mode_description: "Muestra todos los detalles técnicos (código de estado, endpoint, traza) en los avisos de error. Aparece una etiqueta 'DEV' en la barra de navegación mientras está activo. Desactivado por defecto; actívalo solo para depurar. También muestra los conjuntos de prueba que los repositorios de contenido ocultan."
   section_diagnostics: "Diagnóstico"
   vvdiag_toggle: "Sonda de toques y viewport"
   vvdiag_description: "Muestra una barra de medición y guarda un protocolo persistente de las posiciones de los toques y los cambios del viewport mientras la sonda está activa. Ayuda a documentar errores de visualización difíciles de reproducir (p. ej. toques que caen debajo de su objetivo). También puede activarse con el parámetro de URL ?vvdiag=1."
@@ -2525,6 +2525,9 @@ lesson:
     restart_confirm_body: "Tu posición y tus respuestas en esta lección se restablecerán. Lo que ya aprendiste (progreso de dominio) se conserva."
 # Content-Loader plugin (Phase 43 / EXP-002)
 content:
+  test_set:
+    badge: "Prueba"
+    hint: "Conjunto de prueba: solo aparece en el Modo Desarrollador"
   update_guard:
     title: 'La actualización puede restablecer parte del repaso'
     message: 'Actualizar «{title}» cambia contenido que ya estás aprendiendo. Unas {cards} tarjetas de repaso y {lessons} lecciones con progreso guardado ya no coinciden con la nueva versión y se restablecerían. Tus lecciones terminadas se mantienen; solo se ven afectados los repasos que cambiaron.'

@@ -786,7 +786,7 @@
     "button_tooltips": "Tampilkan tooltip tombol",
     "button_tooltips_description": "Tampilkan tooltip arahkan kursor pada tombol ikon yang menjelaskan fungsinya. Label pembaca layar tetap aktif terlepas dari ini.",
     "developer_mode": "Mode Pengembang",
-    "developer_mode_description": "Tampilkan detail teknis lengkap (kode status, titik akhir, jejak tumpukan) dalam toast kesalahan. Lencana 'DEV' muncul di bilah navigasi saat ini aktif. Nonaktif secara bawaan; ikut serta untuk debugging.",
+    "developer_mode_description": "Tampilkan detail teknis lengkap (kode status, titik akhir, jejak tumpukan) dalam toast kesalahan. Lencana 'DEV' muncul di bilah navigasi saat ini aktif. Nonaktif secara bawaan; ikut serta untuk debugging. Juga menampilkan set uji yang disembunyikan repositori konten.",
     "section_diagnostics": "Diagnostik",
     "vvdiag_toggle": "Probe ketukan & viewport",
     "vvdiag_description": "Menampilkan bilah pengukuran dan menyimpan protokol persisten dari posisi ketukan serta perubahan viewport selama probe aktif. Membantu membuktikan bug tampilan yang sulit direproduksi (mis. ketukan yang jatuh di bawah target) setelah kejadian. Bisa juga diaktifkan lewat parameter URL ?vvdiag=1.",
@@ -2719,6 +2719,10 @@
     }
   },
   "content": {
+    "test_set": {
+      "badge": "Uji",
+      "hint": "Set uji: hanya tampil dalam Mode Pengembang"
+    },
     "update_guard": {
       "title": "Pembaruan dapat mengatur ulang sebagian progres ulasan",
       "message": "Memperbarui \"{title}\" mengubah materi yang sedang kamu pelajari. Sekitar {cards} kartu ulasan dan {lessons} pelajaran dengan progres tersimpan tidak lagi cocok dengan versi baru dan akan diatur ulang. Pelajaran yang sudah selesai tetap ada; hanya ulasan yang berubah yang terpengaruh.",

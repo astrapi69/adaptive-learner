@@ -284,13 +284,7 @@ export function queryDiscoverSets(
   const nq = normalizeSearchText(filters.query);
   const filtered = sets.filter(
     (set) =>
-      // #1707 — render-time visibility gate. ``normalizeSet`` already drops
-      // ``visibility: "hidden"`` entries at parse (keeping facets/cache clean),
-      // so this guards any ``SearchableSet`` reaching the query by another path
-      // (a stale/injected cache entry). Absent ⇒ visible.
-      set.visibility !== "hidden" &&
-      matchesQuery(set, nq, languageNames) &&
-      passesFilters(set, filters),
+      matchesQuery(set, nq, languageNames) && passesFilters(set, filters),
   );
   return sortDiscoverSets(filtered, sort, filters.query);
 }

@@ -736,7 +736,7 @@ settings:
   button_tooltips: "Afficher les infobulles des boutons"
   button_tooltips_description: "Affiche une infobulle au survol des boutons à icône. Les libellés pour lecteurs d’écran restent actifs quoi qu’il arrive."
   developer_mode: Mode développeur
-  developer_mode_description: "Affiche tous les détails techniques (code d'état, point de terminaison, trace) dans les notifications d'erreur. Un badge 'DEV' apparaît dans la barre de navigation. Désactivé par défaut ; active-le uniquement pour le débogage."
+  developer_mode_description: "Affiche tous les détails techniques (code d'état, point de terminaison, trace) dans les notifications d'erreur. Un badge 'DEV' apparaît dans la barre de navigation. Désactivé par défaut ; active-le uniquement pour le débogage. Affiche aussi les ensembles de test que les dépôts de contenu masquent."
   section_diagnostics: "Diagnostic"
   vvdiag_toggle: "Sonde de touchers et de viewport"
   vvdiag_description: "Affiche une barre de mesure et conserve un protocole persistant des positions de toucher et des changements de viewport tant que la sonde est active. Aide à documenter a posteriori des bugs d'affichage difficiles à reproduire (p. ex. des touchers qui atterrissent sous leur cible). Activable aussi via le paramètre d'URL ?vvdiag=1."
@@ -2525,6 +2525,9 @@ lesson:
     restart_confirm_body: "Ta position et tes réponses dans cette leçon seront réinitialisées. Ce que tu as déjà appris (progression de maîtrise) est conservé."
 # Content-Loader plugin (Phase 43 / EXP-002)
 content:
+  test_set:
+    badge: "Test"
+    hint: "Ensemble de test : affiché uniquement en mode développeur"
   update_guard:
     title: 'La mise à jour peut réinitialiser une partie des révisions'
     message: 'Mettre à jour « {title} » modifie du contenu que tu apprends déjà. Environ {cards} cartes de révision et {lessons} leçons avec une progression enregistrée ne correspondent plus à la nouvelle version et seraient réinitialisées. Tes leçons terminées restent; seules les révisions modifiées sont concernées.'

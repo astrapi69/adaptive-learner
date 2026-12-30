@@ -590,6 +590,8 @@ görmesine yardımcı olan şeyleri bir araya getirir:
   KAPALI**; böylece önizleme test edenler tam teknik hata ayrıntılarını
   görürken üretim kullanıcıları anlaşılır mesajlar alır. İki yönde de
   değiştirebilirsin.
+  Açıkken içerik listeleri, bir deponun gizlediği test setlerini de
+  gösterir. Bunlar "Test" rozeti taşır.
 - **Dokunma ve görüntü alanı sondası** - açıkken dokunma konumlarını ve
   görüntü alanı değişikliklerini kalıcı bir protokole kaydeder; böylece
   yeniden üretilmesi zor görüntüleme hataları belirlenebilir. **Ölçüm

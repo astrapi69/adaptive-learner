@@ -14,6 +14,8 @@
  * it — see {@link ../../../components/nav/NavContentUpdatesBadge}.
  */
 
+import { isDevMode } from "../../settings/dev-mode";
+import { listableSets } from "../repos/hidden-sets";
 import { getStorage } from "../../../storage";
 
 /**
@@ -33,7 +35,8 @@ let generation = 0;
 
 async function fetchUpdateCount(): Promise<number> {
   const { sets } = await getStorage().contentLoader.listSets();
-  return sets.filter((s) => s.update_available).length;
+  return listableSets(sets, isDevMode()).filter((s) => s.update_available)
+    .length;
 }
 
 /**

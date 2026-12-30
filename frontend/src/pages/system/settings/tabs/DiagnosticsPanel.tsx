@@ -150,7 +150,7 @@ export default function DiagnosticsPanel({ active }: DiagnosticsPanelProps) {
             <FormHint as="span">
               {t(
                 "settings.developer_mode_description",
-                "Show full technical detail (status code, endpoint, stack trace) in error toasts. A 'DEV' badge appears in the navigation bar while this is on. Off by default; opt-in for debugging.",
+                "Show full technical detail (status code, endpoint, stack trace) in error toasts. A 'DEV' badge appears in the navigation bar while this is on. Off by default; opt-in for debugging. Also lists test sets that content repos hide.",
               )}
             </FormHint>
           </span>

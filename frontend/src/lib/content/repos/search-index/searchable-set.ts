@@ -43,9 +43,8 @@ export interface SearchableSet {
   /** Display name for the repo (a curated title, else ``owner/repo``). */
   repo_name: string;
   /** #1707 — consumer-display visibility advertised by the index entry.
-   *  ``"hidden"`` marks a conformance/reference fixture; such entries are
-   *  dropped at parse time so they never enter the catalogue. Absent ⇒
-   *  visible. */
+   *  ``"hidden"`` marks a test set, which only Developer Mode lists
+   *  (``hidden-sets.ts``, #4419). Absent ⇒ visible. */
   visibility?: SetVisibility;
   /** #2299 — review standing advertised by the index entry (engine schema
    *  1.9). ``"generated"`` is machine-generated with the review pending,

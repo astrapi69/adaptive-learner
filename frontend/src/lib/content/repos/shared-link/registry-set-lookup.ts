@@ -19,6 +19,7 @@
  */
 
 import { collectRegistryRepos } from "../discover-repos";
+import { isHiddenSet } from "../hidden-sets";
 import { OFFICIAL_SOURCE } from "../source-identity";
 import {
   fetchSearchIndex,
@@ -95,7 +96,9 @@ export async function findSetInRegistry(
       ),
     );
     for (const [i, sets] of indices.entries()) {
-      const set = sets.find((candidate) => candidate.id === setId);
+      const set = sets.find(
+        (candidate) => candidate.id === setId && !isHiddenSet(candidate),
+      );
       if (set) {
         const repo = repos[i];
         return {

@@ -736,7 +736,7 @@ settings:
   button_tooltips: Mostrar dicas dos botões
   button_tooltips_description: "Mostra uma dica ao passar o cursor sobre botões com ícones explicando o que fazem. As legendas para leitores de tela permanecem ativas independentemente."
   developer_mode: Modo desenvolvedor
-  developer_mode_description: "Mostra todos os detalhes técnicos (código de estado, endpoint, rastreio) nas notificações de erro. Aparece uma etiqueta 'DEV' na barra de navegação enquanto estiver ativo. Desativado por defeito; ativar apenas para depuração."
+  developer_mode_description: "Mostra todos os detalhes técnicos (código de estado, endpoint, rastreio) nas notificações de erro. Aparece uma etiqueta 'DEV' na barra de navegação enquanto estiver ativo. Desativado por defeito; ativar apenas para depuração. Mostra também os conjuntos de teste que os repositórios de conteúdo ocultam."
   section_diagnostics: "Diagnóstico"
   vvdiag_toggle: "Sonda de toques e viewport"
   vvdiag_description: "Mostra uma barra de medição e mantém um protocolo persistente das posições dos toques e das mudanças do viewport enquanto a sonda está ativa. Ajuda a documentar depois erros de exibição difíceis de reproduzir (por ex. toques que caem abaixo do alvo). Também pode ser ativada pelo parâmetro de URL ?vvdiag=1."
@@ -2523,6 +2523,9 @@ lesson:
     restart_confirm_body: "Sua posição e suas respostas nesta aula serão redefinidas. O que você já aprendeu (progresso de domínio) é mantido."
 # Content-Loader plugin (Phase 43 / EXP-002)
 content:
+  test_set:
+    badge: "Teste"
+    hint: "Conjunto de teste: só aparece no modo desenvolvedor"
   update_guard:
     title: 'A atualização pode redefinir parte da revisão'
     message: 'Atualizar «{title}» altera conteúdo que você já está aprendendo. Cerca de {cards} cartões de revisão e {lessons} lições com progresso salvo já não correspondem à nova versão e seriam redefinidos. Suas lições concluídas permanecem; apenas as revisões alteradas são afetadas.'
