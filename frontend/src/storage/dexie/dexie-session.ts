@@ -309,8 +309,9 @@ export const dexieSession: IStorageService["session"] = {
     };
   },
   async switchRecommendation(sessionId: string): Promise<SwitchRecommendation> {
-    // #3396 - the same rule and input as the API route: the project's
-    // latest five ratings (across its sessions), oldest first.
+    // #3396, #4387 - the same rule and input as the API route: the
+    // project's latest five ratings (across its sessions), oldest first,
+    // with the method of the rated session, and the learning profile.
     const none: SwitchRecommendation = {
       recommended: false,
       to_method: null,
@@ -319,19 +320,27 @@ export const dexieSession: IStorageService["session"] = {
     const db = getDb();
     const sess = await db.learningSessions.get(sessionId);
     if (!sess) throw new ApiError(404, `Session ${sessionId} not found`);
-    const sessionIds = (await db.learningSessions
+    const projectSessions = await db.learningSessions
       .where("project_id")
       .equals(sess.project_id)
-      .primaryKeys()) as string[];
+      .toArray();
+    const methodOf = new Map(projectSessions.map((s) => [s.id, s.method]));
     const ratings = await db.sessionRatings
       .where("session_id")
-      .anyOf(sessionIds)
+      .anyOf([...methodOf.keys()])
       .toArray();
     ratings.sort((a, b) => a.created_at.localeCompare(b.created_at));
+    const profile = await db.learningProfiles
+      .where("project_id")
+      .equals(sess.project_id)
+      .first();
     const rec = recommendMethodSwitch(
       sess.project_id,
       sess.method,
-      ratings.slice(-5),
+      ratings
+        .slice(-5)
+        .map((r) => ({ ...r, method: methodOf.get(r.session_id) })),
+      { profile: profile ? { ...profile } : null },
     );
     if (!rec || !LEARNING_METHODS.includes(rec.to_method as LearningMethod))
       return none;

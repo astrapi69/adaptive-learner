@@ -23,6 +23,8 @@ const STRESS_THRESHOLD = 3.0;
 export interface SwitchRatingInput {
   understanding?: number;
   stress?: number;
+  /** Method of the rated session; the next method avoids it. */
+  method?: string | null;
 }
 
 export interface MethodSwitchRecommendation {
@@ -46,18 +48,14 @@ function nextMethod(
   profile: Record<string, unknown> | null | undefined,
   recentlyUsed: readonly string[],
 ): string | null {
-  const skip = new Set([current, ...recentlyUsed]);
-  if (profile) {
-    const ranked = LEARNING_METHODS.filter(
-      (m) => typeof profile[m] === "number",
-    ).sort((a, b) => (profile[b] as number) - (profile[a] as number));
-    const pick = ranked.find((m) => !skip.has(m));
-    if (pick) return pick;
-  }
+  const ranked = LEARNING_METHODS.filter(
+    (m) => typeof profile?.[m] === "number",
+  ).sort((a, b) => (profile?.[b] as number) - (profile?.[a] as number));
+  const candidates = [...ranked, ...LEARNING_METHODS].filter(
+    (m) => m !== current,
+  );
   return (
-    LEARNING_METHODS.find((m) => !skip.has(m)) ??
-    LEARNING_METHODS.find((m) => m !== current) ??
-    null
+    candidates.find((m) => !recentlyUsed.includes(m)) ?? candidates[0] ?? null
   );
 }
 
@@ -75,7 +73,9 @@ export function recommendMethodSwitch(
     recentlyUsedMethods?: string[] | null;
   } = {},
 ): MethodSwitchRecommendation | null {
-  const recentlyUsed = options.recentlyUsedMethods ?? [currentMethod];
+  const recentlyUsed =
+    options.recentlyUsedMethods ??
+    ratings.flatMap((r) => (r.method ? [r.method] : []));
   const window = ratings.slice(-STAGNATION_WINDOW);
   if (window.length < STAGNATION_WINDOW) return null;
   const understanding = window

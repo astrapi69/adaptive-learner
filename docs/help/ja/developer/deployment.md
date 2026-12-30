@@ -66,7 +66,7 @@ make prod-down   # docker compose down
 
 イメージは**非rootユーザー**（`backend/Dockerfile`で作成される`adaptive_learner`）として動作します。
 
-`install.sh`と`install.ps1`は、エンドユーザー向けのcurl-pipeインストーラーです - タグ付きリリースをクローンし（gitがない場合はtarballのダウンロードにフォールバック）、`ADAPTIVE_LEARNER_SECRET_KEY`を設定し、`docker compose up`を実行します。`start.sh`は、ローカルでの同等の入り口です。Dockerを確認し、`.env`がなければ`.env.example`からランダムなシークレットを入れた`.env`を生成し、本番スタックを起動します。
+`install.sh`と`install.ps1`は、エンドユーザー向けのcurl-pipeインストーラーです - タグ付きリリースをクローンし（gitがない場合はtarballのダウンロードにフォールバック）、`.env.example`から`.env`を作成し、`docker compose up`を実行します。`start.sh`は、ローカルでの同等の入り口です。Dockerを確認し、`.env`がなければ`.env.example`から`.env`を作成し、本番スタックを起動します。
 
 インストーラーはリリース時に`install.sh.template` / `install.ps1.template`と`backend/pyproject.toml`のバージョン（`scripts/sync_versions.py`を参照）から再生成されます。生成されたファイルを直接編集しないでください。
 
@@ -74,7 +74,7 @@ make prod-down   # docker compose down
 
 本番環境で重要な4つのこと:
 
-1. **`ADAPTIVE_LEARNER_SECRET_KEY`**: 安定したFernetキーでなければなりません。一度生成して安全な場所に保管します（HashiCorp Vault、AWS Secrets Manager、シールされた`.env`）。これを失うと、暗号化されたすべてのAPIキーが読めなくなります。未設定の場合、アプリは起動時にハードフェイルします（サイレントデフォルトなし）。Dockerスタックでは、`.env`がない場合、初回実行時に`start.sh` / ランチャーがランダムなキーを`.env`に自動生成します。
+1. **`ADAPTIVE_LEARNER_SECRET_KEY`**: 任意です。初回起動時に、アプリはこのFernetキーを使うか、自分で生成し、データボリュームの`.config/adaptive_learner/secret.key`に保存します。それ以降はこのファイルが優先されます。ボリュームをバックアップしてください。このファイルがないと、暗号化されたすべてのAPIキーが読めなくなります。
 2. **`ADAPTIVE_LEARNER_CORS_ORIGINS`**: 許可されたオリジンのカンマ区切りリスト。デフォルトは寛容です; 本番環境では絞り込んでください。
 3. **`ADAPTIVE_LEARNER_DEBUG`**: 本番環境では未設定 / falseのままにしてください。デバッグモードはエラーレスポンスにスタックトレースを公開します。
 4. **`ADAPTIVE_LEARNER_BIND_ADDRESS`**: 既定は `127.0.0.1` で、公開ポートにはホスト自身からしか到達できません。アプリには認証がないため、`0.0.0.0` へのバインドは意図的な場合のみ、かつ信頼できるネットワーク内か独自の認証レイヤー（basic auth 付きリバースプロキシ、VPN）の背後でのみ行ってください。

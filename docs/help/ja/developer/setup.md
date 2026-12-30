@@ -36,7 +36,7 @@ make install
 
 さらにプロバイダーごとのAIキー解決が上乗せされます: **env > secrets.yaml > 旧来のFernet暗号化DBカラム**。Settings UIは`secrets.yaml`に書き込みます。カラムは古いキーのためにだけ読み取られます。どこから来たキーかは、`UserSettingsOut`の`key_source_*`フィールドとしてUIに公開されます。
 
-必須のシークレットは`ADAPTIVE_LEARNER_SECRET_KEY`です。FernetでユーザーのAPIキーを保存時に暗号化するために使用します。`python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`で生成します。設定できる場所は3つあります（優先度が高いものが優先）: `ADAPTIVE_LEARNER_SECRET_KEY`環境変数、`secrets.yaml`の`secret_key:`、または開発用の一時キーとして`make dev-secret`。キーが未設定の場合、アプリは起動時にハードフェイルします（サイレントデフォルト生成という落とし穴はありません）。詳細は[docs/configuration.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/configuration.md)を参照してください。
+ユーザーのAPIキーを保存時に暗号化するキー（Fernet）は、設定不要です。アプリが初回起動時に生成し、設定ディレクトリの`secret.key`に保存します。既存のキーを使う場合は、初回起動の前に`ADAPTIVE_LEARNER_SECRET_KEY`、または`secrets.yaml`の`secret_key:`を設定してください。`secret.key`ができた後は、このファイルが両方より優先されます。`make dev`は、`make dev-secret`が書き込む専用の開発用キーを渡します。詳細は[docs/configuration.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/configuration.md)を参照してください。
 
 ## 実行
 

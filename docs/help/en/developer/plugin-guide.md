@@ -146,7 +146,7 @@ All hook specifications live in `backend/app/hookspecs.py`:
    cycle-boundary evaluation (v1.5.0+, firstresult).
 6. `ai_complete_stream(...)` - streaming variant yielding text
    deltas via SSE (v1.6.0+, firstresult).
-7. `recommend_method_switch(history, profile)` - return a
+7. `recommend_method_switch(project_id, current_method, recent_ratings, profile)` - return a
    switch recommendation or None.
 8. `on_session_complete(session, rating)` - broadcast side
    effect; gamification + tracking listen.

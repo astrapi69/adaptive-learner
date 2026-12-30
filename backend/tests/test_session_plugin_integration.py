@@ -618,6 +618,7 @@ def test_recommend_method_switch_dispatches(client: TestClient):
         project_id="p1",
         current_method="deductive",
         recent_ratings=[{"understanding": 3, "stress": 5}] * 3,
+        profile={},
     )
     # List-mode: one plugin -> one entry (not None for stagnant+stressed).
     assert len(results) == 1
@@ -635,6 +636,7 @@ def test_recommend_method_switch_returns_none_on_improving(client: TestClient):
             {"understanding": 3, "stress": 5},
             {"understanding": 5, "stress": 5},
         ],
+        profile={},
     )
     # pluggy strips None from list-mode dispatch — a None-returning
     # plugin contributes nothing to the result list. With session
@@ -839,6 +841,55 @@ def test_switch_recommendation_recommends_after_stagnant_ratings(client: TestCli
     assert body["recommended"] is True
     assert body["to_method"] is not None
     assert isinstance(body["reason"], str)
+
+
+def _set_profile(user_id: str, project_id: str, **weights: float) -> None:
+    from app.database import SessionLocal
+    from app.models import LearningProfile
+
+    db = SessionLocal()
+    try:
+        db.add(LearningProfile(user_id=user_id, project_id=project_id, **weights))
+        db.commit()
+    finally:
+        db.close()
+
+
+@pytest.mark.parametrize(
+    ("weights", "rated_methods", "expected"),
+    [
+        ({"deductive": 0.9, "dialogic": 0.8, "contextual": 0.6}, ["deductive"] * 3, "dialogic"),
+        (
+            {"deductive": 0.9, "dialogic": 0.8, "contextual": 0.6},
+            ["dialogic", "deductive", "deductive"],
+            "contextual",
+        ),
+        (None, ["deductive"] * 3, "inductive"),
+        (None, ["inductive", "deductive", "deductive"], "error_based"),
+    ],
+    ids=["strongest", "strongest-not-recent", "no-profile", "no-profile-not-recent"],
+)
+def test_switch_recommendation_follows_the_profile(
+    client: TestClient,
+    weights: dict[str, float] | None,
+    rated_methods: list[str],
+    expected: str,
+):
+    """#4387 - the strongest method of the profile that is neither the current
+    one nor recently used; the fixed order only without a profile."""
+    user_id, project_id = _make_user_and_project(client)
+    if weights is not None:
+        _set_profile(user_id, project_id, **weights)
+    for method in rated_methods:
+        sess_id = client.post(
+            "/api/plugins/session/start", json={"project_id": project_id, "method": method}
+        ).json()["session"]["id"]
+        client.post(
+            f"/api/plugins/session/{sess_id}/rate",
+            json={"understanding": 2, "stress": 5, "method_fit": 2},
+        )
+    body = client.get(f"/api/plugins/session/switch-recommendation/{sess_id}").json()
+    assert body["to_method"] == expected
 
 
 def test_switch_recommendation_404_on_unknown_session(client: TestClient):

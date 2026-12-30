@@ -164,9 +164,8 @@ irm https://raw.githubusercontent.com/astrapi69/adaptive-learner/main/install.ps
 ```
 
 Beide Skripte klonen das getaggte Release nach
-`~/adaptive-learner/`, erzeugen einen
-`ADAPTIVE_LEARNER_SECRET_KEY` (Fernet-Verschlüsselung at
-rest), bauen die Docker-Images und starten den Stack unter
+`~/adaptive-learner/`, legen `.env` aus `.env.example` an,
+bauen die Docker-Images und starten den Stack unter
 `http://localhost:8501` (ein Port, ein Container; FastAPI
 liefert das statische Frontend und `/api/*` selbst).
 Standardmäßig ist der Port an `127.0.0.1` gebunden, die App

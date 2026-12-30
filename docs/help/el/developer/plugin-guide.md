@@ -147,7 +147,7 @@ curl http://localhost:18001/api/plugins/hello/greet
    αξιολόγηση ορίου κύκλου (v1.5.0+, firstresult).
 6. `ai_complete_stream(...)` - παραλλαγή streaming που παράγει
    τμήματα κειμένου μέσω SSE (v1.6.0+, firstresult).
-7. `recommend_method_switch(history, profile)` - επιστρέφει
+7. `recommend_method_switch(project_id, current_method, recent_ratings, profile)` - επιστρέφει
    σύσταση εναλλαγής ή None.
 8. `on_session_complete(session, rating)` - broadcast παρενέργεια·
    το gamification + tracking ακούνε.
