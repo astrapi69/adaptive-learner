@@ -22,7 +22,7 @@
 |---|---|---|
 | Release gate on `hotfix/v2.20.1` | 52572764894 | green; run 52569653676 failed first on the rule change log (#4382) |
 | `main` CI on the tag commit `77fc063a9` | 52618423427 | green |
-| Site deploy from `main` | 52618423431 | green, head SHA is the tag commit |
+| Site deploy from `main` | 52618423431 | green, head SHA is the tag commit; the site shows 2.20.1 and `/docs/` answers 200, checked from the owner's computer |
 | Launcher Linux / Windows / macOS on `main` | 52580725272 / 52580725224 / 52580724879 | green, on `61d831784` |
 | Release Gate on the tag | 52712493429 | green |
 | `publish-image.yml` | 52713687898 | green, both architectures |
