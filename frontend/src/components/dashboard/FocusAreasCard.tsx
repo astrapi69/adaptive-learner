@@ -48,6 +48,7 @@ import {
 } from "../../lib/srs/element-label-resolver";
 import { masteryCounts, type MasteryCounts } from "../../lib/srs/mastery";
 import type { PrioritizedElement } from "../../lib/adaptive/types";
+import { useLearnerDataTick } from "../../hooks/learning/useLearnerDataTick";
 import { useI18n } from "../../hooks/ui/useI18n";
 import { getStorage } from "../../storage";
 
@@ -92,6 +93,7 @@ export default function FocusAreasCard({ userId }: FocusAreasCardProps) {
   const [state, setState] = useState<ResolvedState | "loading" | "empty">(
     "loading",
   );
+  const dataTick = useLearnerDataTick();
 
   useEffect(() => {
     if (!userId) {
@@ -149,7 +151,7 @@ export default function FocusAreasCard({ userId }: FocusAreasCardProps) {
     return () => {
       cancelled = true;
     };
-  }, [userId]);
+  }, [userId, dataTick]);
 
   if (state === "loading") {
     return (

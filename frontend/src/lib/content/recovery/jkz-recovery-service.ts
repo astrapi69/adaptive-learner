@@ -24,6 +24,8 @@ import {
   type Remap,
   type SrsKeyRow,
 } from "./jkz-recovery";
+import { notifyLessonProgressChanged } from "../../lesson/progress/progress-change-event";
+import { notifyReviewsChanged } from "../../review/reviewsChanged";
 import { markUnmappedSeen, unmappedSeen } from "./unmapped-seen";
 import type { ContentLesson } from "../../../storage/types";
 
@@ -230,6 +232,7 @@ export async function restoreRecoverySet(
       new: r.newKey,
     })),
   );
+  notifyReviewsChanged();
   // The result toast names the rest, so the notice does not ask again.
   if (unmapped > 0) markUnmappedSeen(userId, setId, unmapped);
   return { applied, skipped, unmapped };
@@ -257,4 +260,6 @@ export async function restartRecoverySet(setId: string): Promise<void> {
     lessonProgressIds,
     setIds: [setId],
   });
+  notifyLessonProgressChanged();
+  notifyReviewsChanged();
 }
