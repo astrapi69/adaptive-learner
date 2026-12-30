@@ -510,7 +510,7 @@ Der Plan für Menschen beginnt [hier](../testplan-adaptive-learner.md).
 | TC | Was geprüft wird | Test |
 |----|----|----|
 | TC-0671 | Eine zweite Wiederherstellung ändert nichts mehr und der Hinweis bleibt weg | `frontend/src/lib/content/recovery/jkz-recovery-service.test.ts` :: `restore is a no-op when nothing is applicable (idempotent flow)`<br>`frontend/src/lib/content/recovery/jkz-recovery.test.ts` :: `ignores rows already on the NEW key (nothing to do) and unrelated rows`<br>`frontend/src/components/recovery/RecoveryNotice.test.tsx` :: `renders nothing when no recoverable state is detected` |
-| TC-0677 | Hinweis und Ergebnis der Wiederherstellung erscheinen in der Sprache der App (#2161) | `frontend/src/data/i18n/recovery-parity.test.ts` :: `${lang} does not fall back to the English text` |
+| TC-0677 | Hinweis und Ergebnis der Wiederherstellung erscheinen in der Sprache der App (#2161) | `frontend/src/data/i18n/recovery-parity.test.ts` :: `${lang} does not fall back to the English text`<br>`frontend/src/components/recovery/RecoveryNotice.test.tsx` :: `names in the %s app the set %s as %s (#4348)` |
 
 ### Download-Sichtbarkeit (Dexie-Modus, #1709 / #1719 / #1731) (TS-0093)
 
