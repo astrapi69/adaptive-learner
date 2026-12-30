@@ -119,11 +119,10 @@ La imagen se ejecuta con un **usuario sin privilegios de root**
 
 `install.sh` e `install.ps1` son los instaladores de curl-pipe
 para usuarios finales - clonan la versión etiquetada (sin git, con la
-descarga del tarball como alternativa), configuran
-`ADAPTIVE_LEARNER_SECRET_KEY` y ejecutan `docker compose up`.
+descarga del tarball como alternativa), crean
+`.env` a partir de `.env.example` y ejecutan `docker compose up`.
 `start.sh` es el punto de entrada local equivalente: comprueba Docker,
-genera un secreto aleatorio en `.env` a partir de `.env.example` cuando no
-existe ningún `.env` y después levanta la pila de producción.
+crea `.env` a partir de `.env.example` cuando no existe y después levanta la pila de producción.
 
 Los instaladores se regeneran en el momento del lanzamiento a
 partir de `install.sh.template` / `install.ps1.template` más la
@@ -134,15 +133,12 @@ No edites los archivos generados directamente.
 
 Cuatro cosas importan para prod:
 
-1. **`ADAPTIVE_LEARNER_SECRET_KEY`**: debe ser una clave Fernet
-   estable. Genérala una vez, guárdala en un lugar seguro
-   (HashiCorp Vault, AWS Secrets Manager, un `.env` protegido).
-   Perderla significa que todas las claves API cifradas dejan de
-   ser legibles. La aplicación falla de forma contundente al
-   inicio si no está configurada (sin valor por defecto silencioso).
-   En la pila Docker, `start.sh` / el lanzador generan automáticamente
-   una clave aleatoria en `.env` en el primer arranque si no existe
-   ninguna.
+1. **`ADAPTIVE_LEARNER_SECRET_KEY`**: opcional. En el primer inicio la
+   aplicación toma esta clave Fernet, o genera una, y la guarda como
+   `.config/adaptive_learner/secret.key` en el volumen de datos; a
+   partir de entonces manda el archivo. Haz copia de seguridad del
+   volumen: sin ese archivo, todas las claves API cifradas dejan de
+   ser legibles.
 2. **`ADAPTIVE_LEARNER_CORS_ORIGINS`**: lista separada por comas
    de orígenes permitidos. El valor por defecto es permisivo;
    restríngelo para producción.

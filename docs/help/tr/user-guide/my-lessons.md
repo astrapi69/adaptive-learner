@@ -163,15 +163,17 @@ Bir sohbet yapay zekasından gelen dersler ve kelime listeleri dahil, her
 içe aktarma yolu kopyalanacak örneklerle
 [Ders içe aktarma](../content-creation/importing.md) altındadır. Kısaca:
 
-**İçe aktar** sayfasında **Ders içe aktar**'a tıklayın, bir `.json`
-dersi ya da `.zip` veya `.txt` olarak bir set seçin ve uygulama doğrulayıp bir önizleme
-gösterir. Derslerime eklemek için onaylayın. Dosya geçersizse bozuk
-bir içe aktarma yerine belirli bir neden göreceksiniz.
+**İçe aktar** sayfasında **Ders içe aktar**'a tıklayın. Dersi yapıştırın
+veya bir `.json` dersi ya da `.zip` veya `.txt` seti seçin. Uygulama
+doğrulayıp bir önizleme gösterir. Derslerime eklemek için onaylayın.
+Ders geçersizse bozuk bir içe aktarma yerine belirli bir neden
+göreceksiniz.
 
 Bu döngüyü kapatır: bir öğrenci bir dersi dışa aktarır, bir diğeri
 içe aktarıp oynatır - tamamen çevrimdışı.
 
-Bir sohbet yapay zekâsının yazdığı ders de aynı şekilde, `.json`
-dosyası olarak içe aktarılır. [Yapay zeka ile ders oluşturma](../content-creation/ai-authoring.md)
+Bir sohbet yapay zekâsının yazdığı ders de aynı şekilde içe aktarılır:
+yanıtın tamamını kopyalayıp yapıştırın. [Yapay zeka ile ders oluşturma](../content-creation/ai-authoring.md)
 sayfasında kopyalanacak istem ve yapay zekânın yanıtından içe
-aktarılmış derse kadar olan adımlar yer alır.
+aktarılmış derse kadar olan adımlar yer alır. Bunun yerine bir tablo
+yapıştırırsanız uygulama **Tablo içe aktar** ile devam etmeyi önerir.

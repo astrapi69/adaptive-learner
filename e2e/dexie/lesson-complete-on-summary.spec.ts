@@ -218,6 +218,15 @@ test.describe("Reaching the summary completes the lesson (#3792)", () => {
         expect(consoleErrors).toEqual([]);
     });
 
+    test("Enter on the summary starts the next lesson with the default settings (#4360)", async ({page}) => {
+        await playToSummary(page);
+        await expect(page.getByTestId("lesson-summary-next")).toBeVisible();
+        await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+        await page.keyboard.press("Enter");
+        await expect(page).not.toHaveURL(new RegExp(`${LESSON.replace(".", "\\.")}$`), {timeout: 15_000});
+        await expect(page.getByTestId("lesson-page")).toBeVisible({timeout: 20_000});
+    });
+
     test("a revisited, already completed lesson is not completed a second time", async ({page}) => {
         await playToSummary(page);
         await page.getByTestId("lesson-summary-next").click();

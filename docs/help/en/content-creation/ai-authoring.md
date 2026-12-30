@@ -49,13 +49,13 @@ Rules:
 
 ## Use the lesson in the app
 
-1. Copy the content of the AI's code block, without the three backticks around it, and save it as a file whose name ends in `.json`, for example `lesson.json`.
-2. In the app, open **Import** (`/import`) and click **Import Lesson**. Choose the file.
-3. The app checks the file against the lesson format before it saves anything. If the file fits, a preview shows the title, the language and the number of exercises; click **Import**. The lesson appears under **My Lessons** on the same page, ready to play and to edit in the Lesson Creator.
+1. Copy the AI's whole answer. Text before and after the code block does not matter.
+2. In the app, open **Import** (`/import`), click **Import Lesson** and then **Paste from the clipboard**. If the browser does not allow that, tap into the field, paste the text there and click **Check**. A saved `.json` or `.txt` file can be chosen instead.
+3. The app checks the text against the lesson format before it saves anything. If it fits, a preview shows the title, the language and the number of exercises; click **Import**. **Open lesson** then starts it. It also stands under **My Lessons** on the same page, ready to play and to edit in the Lesson Creator.
 
-If the file does not fit the format, the app shows **Invalid file** with a technical description of the first problem it found, for example a missing field or an exercise that names a card the lesson does not have. Paste that message into the chat and ask the AI to correct the file. When you import the corrected file, the app sees that a lesson with this title already exists and asks whether to **Overwrite** it or **Import as copy**.
+If the text does not fit the format, the app shows **Cannot be imported** with a technical description of the first problem it found, for example a missing field or an exercise that names a card the lesson does not have. If the end of the answer is missing, it says that the answer is incomplete. Click **Copy the message for the AI**, paste the message into the chat, and put the corrected answer into the same field. If you already imported a lesson with this title, the app asks whether to **Overwrite** it or **Import as copy**.
 
-A `.json` file holds one lesson. Under **My Lessons** you can combine several of your lessons into one set, see [My Lessons](../user-guide/my-lessons.md). To offer lessons to others as a set to download, put them into your own content repository, see [Multiple content repositories](../features/content-repos.md).
+If the answer holds several lessons, the app imports them together as one set. Under **My Lessons** you can combine several of your lessons into one set, see [My Lessons](../user-guide/my-lessons.md). To offer lessons to others as a set to download, put them into your own content repository, see [Multiple content repositories](../features/content-repos.md).
 
 ## Related pages
 

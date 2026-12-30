@@ -155,15 +155,16 @@ Every import way with examples to copy, also for lessons and vocabulary
 lists from a chat AI, is under
 [Import lessons](../content-creation/importing.md). In short:
 
-On the **Import** page, click **Import Lesson**, choose a `.json`
-lesson or a set as `.zip` or `.txt`, and the app validates it and shows a preview.
-Confirm to add it to My Lessons. If the file is invalid you'll see a
-specific reason rather than a broken import.
+On the **Import** page, click **Import Lesson**. Paste the lesson, or
+choose a `.json` lesson or a set as `.zip` or `.txt`. The app validates
+it and shows a preview. Confirm to add it to My Lessons. If it is
+invalid you'll see a specific reason rather than a broken import.
 
 This closes the loop: one learner exports a lesson, another imports
 and plays it - completely offline.
 
-A lesson written by a chat AI is imported the same way, as a `.json`
-file. [Create lessons with an AI](../content-creation/ai-authoring.md)
+A lesson written by a chat AI is imported the same way: copy the whole
+answer and paste it. [Create lessons with an AI](../content-creation/ai-authoring.md)
 has the prompt to copy and the steps from the AI's answer to the
-imported lesson.
+imported lesson. If you paste a table instead, the app offers to
+continue in **Import table**.

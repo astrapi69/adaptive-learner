@@ -97,7 +97,9 @@
     "mode_badge_ai": "Yapay Zeka+İçerik",
     "mode_badge_tooltip_content": "Yapılandırılmış API anahtarı yok - yalnızca hazır içerik kullanılıyor. Yapay zeka özelliklerini etkinleştirmek için Ayarlar'dan anahtar ekleyin.",
     "mode_badge_tooltip_ai": "Yapay zeka sağlayıcısı yapılandırıldı - alıştırmalar dikkat dağıtıcılar ve ipuçları için yapay zeka kullanır. İçerik setlerine göz atmak için dokunun.",
-    "mode_badge_action": "içeriğe göz at"
+    "mode_badge_action": "içeriğe göz at",
+    "theme_to_light": "Açık temaya geç",
+    "theme_to_dark": "Koyu temaya geç"
   },
   "import": {
     "title": "Bir konuşmayı içe aktar",
@@ -1224,7 +1226,7 @@
     "restored_inserted": "Eklenen: {{n}}",
     "restored_updated": "Güncellenen: {{n}}",
     "restored_skipped": "Atlanan: {{n}}",
-    "api_keys_skipped": "API anahtarları içe aktarılamadı. Lütfen bunları Ayarlar > Entegrasyonlar bölümünden yeniden girin.",
+    "api_keys_skipped": "API anahtarları içe aktarılamadı. Lütfen bunları Ayarlar > Yapay zeka bölümünden yeniden girin.",
     "restored_errors": "Hatalar: {{n}}",
     "col_inserted": "Ekl.",
     "col_updated": "Günc.",
@@ -2752,6 +2754,10 @@
       "restart_cancel": "İptal",
       "restore_result": "{applied} tekrar kartı yeniden bağlandı ({skipped} zaten doğruydu).",
       "restore_unmapped": "Ders yeniden değiştiği için {unmapped} kart yeniden bağlanamadı; değiştirilmeden bırakıldı.",
+      "unmapped_title": "Tekrar kartları düzeltilen derslerle artık eşleşmiyor",
+      "unmapped_message": "Bazı Japonca, Korece ve Çince (A1) derslerini birden fazla kez düzelttik. Aşağıda sayılan tekrar kartları artık hiçbir alıştırmayla eşleşmiyor ve bu yüzden planlanmıyor. Yeni kartlar oluşturmak için dersi yeniden çalışın ya da seti baştan başlatın.",
+      "unmapped_cards": "Artık yeniden bağlanamayan kartlar: {count}",
+      "unmapped_dismiss": "Anladım",
       "restart_result": "Set sıfırlandı. Baştan başlayabilirsiniz.",
       "working": "İşleniyor…",
       "failed": "Bir şeyler ters gitti. Hiçbir şey değiştirilmedi; lütfen tekrar deneyin."
@@ -2770,6 +2776,7 @@
       "status": "Durum",
       "source": "Kaynak"
     },
+    "none_downloaded": "Henüz hiç set indirmedin.",
     "filter_empty": "Etkin filtrelerle eşleşen set yok.",
     "filter_reset": "Filtreleri sıfırla",
     "view": {
@@ -2861,8 +2868,8 @@
     "import_lesson": {
       "button": "Ders içe aktar",
       "modal_title": "Bir ders içe aktar",
-      "choose_file": ".json, .zip veya .txt dosyası seç",
-      "invalid": "Geçersiz dosya",
+      "choose_file": "Veya .json, .zip ya da .txt dosyası seç",
+      "invalid": "İçe aktarılamıyor",
       "preview": "{title} · {lang} · {lessons} ders · {exercises} alıştırma",
       "import": "İçe aktar",
       "imported": "Ders içe aktarıldı.",
@@ -2872,7 +2879,27 @@
       "overwrite": "Üzerine yaz",
       "copy": "Kopya olarak içe aktar",
       "copy_suffix": "kopya",
-      "skipped": "{n} ders doğrulamayı geçemediği için atlandı."
+      "skipped": "{n} ders doğrulamayı geçemediği için atlandı.",
+      "step": "Adım {n}/3: {name}",
+      "step_insert": "Yapıştır",
+      "step_check": "Kontrol et",
+      "step_done": "Bitti",
+      "paste_label": "Dersi yapıştır",
+      "paste_hint": "Yapay zekânın yanıtının tamamını kopyala ve buraya yapıştır. Koddan önceki ve sonraki metin sorun olmaz.",
+      "paste_button": "Panodan yapıştır",
+      "paste_blocked": "Tarayıcı panonun okunmasına izin vermiyor. Alana dokun ve metni oraya yapıştır.",
+      "check": "Kontrol et",
+      "truncated": "Yanıt eksik. Yapay zekâdan dersin tamamını iste.",
+      "looks_like_table": "Bu, tamamlanmış bir derse değil, bir tabloya benziyor.",
+      "continue_table": "Tablo içe aktarmada devam et",
+      "looks_like_text": "Bu düz metin, tamamlanmış bir ders değil. \"Ders oluştur\" bölümünde yapay zekâ bundan bir ders yapabilir; bunun için bir yapay zekâ anahtarı gerekir.",
+      "continue_text": "Ders oluştur bölümünde devam et",
+      "unknown": "Ders bulunamadı. JSON olarak bir ders, metin biçiminde bir set, bir tablo veya daha uzun bir metin yapıştırabilirsin.",
+      "copy_message": "Yapay zekâ için mesajı kopyala",
+      "message_copied": "Mesaj kopyalandı.",
+      "message_for_ai": "Adaptive Learner dersi içe aktaramadı: {error} Lütfen bunu düzelt ve JSON'un tamamıyla yanıt ver.",
+      "done_body": "\"{title}\" artık Derslerim bölümünde.",
+      "open": "Dersi aç"
     },
     "import_table": {
       "button": "Tablo içe aktar",
@@ -2935,6 +2962,7 @@
       "from_analysis": "analizden",
       "from_adaptive": "uyarlanabilir dersten",
       "from_imported": "içe aktarıldı",
+      "from_authored": "sizin tarafından oluşturuldu",
       "play": "Oyna",
       "edit": "Düzenle",
       "delete": "Sil",
@@ -3109,6 +3137,7 @@
     "updates_badge_action": "içeriği görüntüle",
     "intro": "API anahtarı olmadan kullanabileceğiniz hazır ders setleri. İndirmeler yerel olarak önbelleğe alınır ve ilk indirmeden sonra çevrimdışı çalışır.",
     "sources": "Kaynaklar",
+    "lesson": "ders",
     "lessons": "ders",
     "loading": "İçerik setleri yükleniyor…",
     "empty": "Henüz mevcut set yok. Bağlantınızı kontrol edip yenileyin veya Ayarlar'dan bir kaynak yapılandırın.",
@@ -3474,6 +3503,7 @@
   },
   "create_lesson": {
     "book": {
+      "carried_text": "Yapıştırdığın metin saklandı. Bir başlık gir ve devam et; sonraki adımda metin alanında olacak.",
       "rights_hint": "Yalnızca haklarına sahip olduğun veya kişisel kullanım için olan metinleri yapıştır ya da yükle.",
       "heading": "Metinden ders oluştur",
       "intro": "Ders kitabınızın bir bölümünü (örn. bir bölüm) yapıştırın. Yapay zeka bunu kendi kelimeleriyle teori olarak yeniden yazar ve alıştırmalar üretir. Başka bir bölüm eklemek için sihirbazı yeniden çalıştırın.",
@@ -4862,6 +4892,7 @@
     "no_errors": "Kayıtlı hata yok - harika!",
     "lesson_errors": "{count} hata",
     "practice_errors": "Hataları çalış",
+    "practice_none_open": "Şu anda açık hata yok.",
     "back_to_set": "Sete dön",
     "element_type": {
       "vocabulary": "Kelime bilgisi",

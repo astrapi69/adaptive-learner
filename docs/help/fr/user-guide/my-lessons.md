@@ -170,16 +170,17 @@ Toutes les voies d'import, avec des exemples à copier, aussi pour les
 leçons et les listes de vocabulaire d'une IA de chat, se trouvent sous
 [Importer des leçons](../content-creation/importing.md). En bref :
 
-Sur la page **Importer**, cliquez sur **Importer une leçon**, choisissez
-une leçon `.json` ou un ensemble en `.zip` ou `.txt` ; l'application le
-vérifie et affiche un aperçu. Confirmez pour l'ajouter à Mes leçons. Si le
-fichier n'est pas valide, vous voyez une raison précise plutôt qu'un
-import défectueux.
+Sur la page **Importer**, cliquez sur **Importer une leçon**. Collez la
+leçon, ou choisissez une leçon `.json` ou un ensemble en `.zip` ou `.txt`.
+L'application la vérifie et affiche un aperçu. Confirmez pour l'ajouter à
+Mes leçons. Si elle n'est pas valide, vous voyez une raison précise plutôt
+qu'un import défectueux.
 
 La boucle est ainsi bouclée : une personne exporte une leçon, une autre
 l'importe et la joue - entièrement hors ligne.
 
-Une leçon écrite par une IA de chat s'importe de la même façon, sous
-forme de fichier `.json`. [Créer des leçons avec une IA](../content-creation/ai-authoring.md)
+Une leçon écrite par une IA de chat s'importe de la même façon : copiez la
+réponse entière et collez-la. [Créer des leçons avec une IA](../content-creation/ai-authoring.md)
 contient le prompt à copier et les étapes de la réponse de l'IA jusqu'à
-la leçon importée.
+la leçon importée. Si vous collez un tableau, l'application propose de
+continuer dans **Importer un tableau**.

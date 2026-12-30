@@ -142,31 +142,31 @@ Die Beispiellektion. Du kannst sie auch unverändert importieren, um die Schritt
 
 Einen ausführlicheren Prompt mit Links zur vollständigen Formatbeschreibung findest du unter [Lektionen mit einer KI erstellen](ai-authoring.md).
 
-### Schritt 2: die Antwort als Datei speichern
+### Schritt 2: die Antwort kopieren
 
-1. Klicke im Chat auf den Kopieren-Knopf des Codeblocks.
-2. Füge den Text in einen einfachen Texteditor ein (Editor unter Windows, TextEdit im reinen Textmodus, Kate).
-3. Die Datei muss mit `{` beginnen und mit `}` enden. Lösche alles davor und danach, auch die drei Backticks.
-4. Speichere sie als `cafe.json`.
+Kopiere die ganze Antwort der KI. Text vor und nach dem Codeblock stört nicht.
 
 ### Schritt 3: importieren
 
 1. Öffne **Inhalte > Importieren** und klicke auf **Lektion importieren**.
-2. Wähle die Datei. Die App prüft sie, bevor sie etwas speichert. Beim Beispiel zeigt sie: `Im Café · ES · 1 Lektionen · 5 Übungen`.
-3. Klicke auf **Importieren**. Die Lektion steht jetzt auf derselben Seite unter **Meine Lektionen**. **Spielen** startet sie, **Bearbeiten** öffnet sie im Lektions-Creator.
+2. Klicke auf **Aus der Zwischenablage einfügen**, die App prüft den Text dann sofort. Gibt der Browser die Zwischenablage nicht frei, tippe in das Feld, füge den Text dort ein und klicke auf **Prüfen**. Stattdessen kannst du auch eine gespeicherte `.json`- oder `.txt`-Datei wählen.
+3. Die App prüft den Text, bevor sie etwas speichert. Beim Beispiel zeigt sie: `Im Café · ES · Lektionen: 1 · Übungen: 5`.
+4. Klicke auf **Importieren**. **Lektion öffnen** startet die Lektion. Die Lektion steht jetzt auf derselben Seite unter **Meine Lektionen**. **Spielen** startet sie, **Bearbeiten** öffnet sie im Lektions-Creator.
 
 Lies die Lektion einmal durch, bevor du damit lernst. Eine KI kann Fehler machen, und die App prüft nur das Format, nicht, ob der Inhalt stimmt.
 
-### Wenn die App „Ungültige Datei" meldet
+### Wenn die App „Import nicht möglich" meldet
 
-Die Meldung nennt das erste Problem, auf Englisch. Kopiere sie in denselben Chat und schreibe: „Die App meldet diesen Fehler. Korrigiere ihn und antworte mit dem vollständigen JSON."
+Die Meldung nennt das erste Problem, auf Englisch. Klicke auf **Meldung für die KI kopieren**, füge sie in denselben Chat ein und setze die korrigierte Antwort wieder in das Feld der App.
 
-| Die Meldung sagt | Bedeutung | Was du tust |
-|---|---|---|
-| `invalid JSON`, unerwartetes Zeichen gleich am Anfang | Vor dem `{` steht noch Text oder ein Backtick. | Lösche alles vor dem ersten `{` und nach dem letzten `}`. |
-| `invalid JSON`, nicht beendeter Text oder unerwartetes Ende | Die Antwort ist abgebrochen. | Bitte die KI um die vollständige Lektion oder um eine kürzere. |
-| `exercise references unknown card 'cuentas'` | Eine Übung nennt eine Karte, die nicht unter `cards` steht. | Gib der KI die Meldung. |
-| Einen anderen Feldnamen oder Pfad, etwa `/steps/1/exercise/...` | An dieser Stelle fehlt ein Feld oder ist falsch. `/steps/1` ist der zweite Schritt, gezählt wird ab 0. | Gib der KI die Meldung. |
+| Die Meldung sagt | Was du tust |
+|---|---|
+| Die Antwort ist unvollständig. | Die Antwort ist abgebrochen. Bitte die KI um die vollständige Lektion oder um eine kürzere. |
+| Das sieht nach einer Tabelle aus, nicht nach einer fertigen Lektion. | Du hast eine Tabelle eingefügt. Klicke auf **Weiter mit Tabelle importieren**. |
+| Das ist Fließtext, keine fertige Lektion. | Du hast Fließtext eingefügt. Mit **Weiter mit Lektion erstellen** macht die KI in der App daraus eine Lektion, dafür brauchst du einen KI-Schlüssel. Oder bitte die Chat-KI um das JSON. |
+| `invalid JSON: ...` | Der Text verletzt das Format an einer Stelle, zum Beispiel fehlt ein Komma. Gib der KI die Meldung. |
+| `exercise references unknown card 'cuentas'` | Eine Übung nennt eine Karte, die nicht unter `cards` steht. Gib der KI die Meldung. |
+| Einen anderen Feldnamen oder Pfad, etwa `/steps/1/exercise/...` | An dieser Stelle fehlt ein Feld oder ist falsch. `/steps/1` ist der zweite Schritt, gezählt wird ab 0. Gib der KI die Meldung. |
 
 Importierst du eine korrigierte Lektion mit demselben Titel, fragt die App: **Überschreiben** ersetzt die erste Fassung, **Als Kopie importieren** behält beide. Die Kopie beginnt ohne Lernfortschritt.
 
@@ -223,7 +223,7 @@ Tabellen aus Excel, LibreOffice und Google Sheets gehen genauso: Zellen markiere
 Andere Lernende geben eine Lektion mit **Exportieren**, **Als Content-Set exportieren** oder **Senden** weiter (siehe [Meine Lektionen](../user-guide/my-lessons.md)). Du bekommst eine Datei mit der Endung `.json`, `.zip` oder `.txt`.
 
 1. Speichere die Datei. Entpacke eine `.zip` nicht.
-2. Öffne **Inhalte > Importieren**, klicke auf **Lektion importieren** und wähle die Datei.
+2. Öffne **Inhalte > Importieren**, klicke auf **Lektion importieren** und wähle die Datei. Hast du die Lektion als Text bekommen, füge sie ein.
 3. Prüfe die Vorschau und klicke auf **Importieren**.
 
 Passen einzelne Lektionen eines Sets nicht zum Format, sagt die App, wie viele sie übersprungen hat, und importiert die anderen.

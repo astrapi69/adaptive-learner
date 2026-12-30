@@ -1,64 +1,139 @@
-# Manual Test Plan - Adaptive Learner — Modular Split
+# Manual Test Plan - Adaptive Learner
 
-This consolidated test plan has been split into modular files that can each be
-worked through individually by a tester. Each file carries its own PRIO, issues,
-prerequisites, setup, and numbered test cases with permanent TC-IDs.
+This is how to check the app by hand. The plan has seven modules, each a file of
+its own with numbered test cases. Start with PRIO 1 and work through a module
+from top to bottom, because many older test cases build on the one before.
 
-Navigation note: the Content area is a tab hub at `/content`
-(`?tab=discover` = Discover, `?tab=my` = My Content, `?tab=import` = Import).
-The old routes `/discover` + `/import` redirect. **My Lessons**, **Import a
-lesson**, **Edit**, **Save as file** and **Combine into a set** all live under
-the **My Content** tab (`?tab=my`). Backup + the AI key vault (KeyVault) are
-under **Settings → Data**; the provider overview under **Settings → AI**;
-content repos under **Settings → Data**.
+First time here? Read the next section first. You need no knowledge of the app.
 
-For each manual test case: OK / BUG (screenshot + browser + description).
+## Before the first test case
 
----
+### 1. Open the app
 
-## Modular Test Plan Files
+| What you check | Address |
+|----------------|---------|
+| The state before the next version (the normal case) | [Preview](https://astrapi69.github.io/adaptive-learner-content-test/) |
+| The published app | [Live app](https://astrapi69.github.io/adaptive-learner/) |
+| The app with a server of its own | The [launcher](../help/en/install/launcher.md) opens it, otherwise `http://localhost:8501` |
 
-Each module below can be worked through independently. The detailed test cases
-with steps, expected result and OK/BUG column live in the linked file.
+Preview and live app run entirely in the browser. The test cases call that
+"browser mode" or "Dexie". With a server of its own, the data is in a database on
+the computer, which is called "server mode" or "API". If a test case asks for
+both, run it twice. If it names none, the preview is enough.
 
-| File | PRIO | Content | Issues |
-|------|------|---------|--------|
-| `backup/testplan-backup-acceptance.md` | 1 | Backup acceptance test (launch gate), restore, merge/reset, version check | #1087, #2050, #2171, #2064, #3787, #3827 |
-| `docs/manual-tests/launcher/testplan-launcher-desktop.md` | 2 | Launcher Desktop: basics, port, port migration, states, uninstall, cleanup, Windows | #2069, #2167, #31, #3270, #3169 |
-| `docs/manual-tests/content/testplan-content-quality.md` | 3 | Content quality (native speaker sample): translations, terminology, AI error correction | #2355, #2364 |
-| `docs/manual-tests/ux/testplan-ux-learning-exercises-games.md` | 4 | Exercise types, test mode, learning modes, game mode (all subsections: mascot, sounds, tension, arcade, tickets, bonus lessons, juice) | #2882, #2872, #2494, #2317, #2371, #2372, #2443, #3168, #2991, #2392, #2391, #2444, #2453, #3237, #3174, #1693, #2319, #2844, #2849, #2861, #2875, #2957, #2878, #2893, #2887, #2906, #2907, #2888, #2889, #2890, #2876, #2874 |
-| `docs/manual-tests/ux/testplan-ux-learning-settings-create.md` | 4 | Settings tabs, area bar + deep link, summary, correction round, Create-Lesson wizard, card image upload, lesson player UX, diagnosis probe, AI check, plugins | #2956, #2959, #2962, #3122, #2961, #2479, #2757, #2496, #3125, #2125, #2654, #2655, #2656, #3356, #3839, #1672, #1681, #1685, #2755, #1745, #2510, #2522, #2992, #1946, #2036, #1927, #1949, #2353, #2355, #2356, #1740, #2519, #1919, #1967, #1970, #1971, #2061, #1989, #1860, #1741, #1721, #1730, #1716, #1929, #1724, #2384, #1674, #1756, #1852, #1887, #2817, #1895, #2508, #1911, #2095, #2817, #3002, #3012, #3007, #3006, #2904, #3001, #3081, #2985, #3092, #3339, #3355, #1888, #2992, #3387, #3389, #2511, #3072, #1763, #1764, #1644, #3075, #3364, #3361, #3365, #1921, #1635, #1649, #1727, #2037, #1808, #1824, #2782, #3060, #4141 |
-| `docs/manual-tests/ux/testplan-ux-learning-content-hub.md` | 4 | Content Hub, Discover, Dashboard, Diagnosis & Support, update protection, decommissioning, restore, download visibility, deletion, social sharing | #2793, #2796, #2792, #3171, #2807, #3031, #3124, #3575, #2811, #2813, #2789, #3804, #2320-#2324, #2329-#2331, #2333, #2336, #2337, #2359, #2123, #3020, #3023, #3076, #3792, #2128, #2188, #2161, #2160, #3451, #3403, #1709, #1719, #1731, #2064, #2065, #1651, #1652, #2558, #3075, #3361, #3365, #1921, #1635, #1649, #1727, #2037, #1808, #1824, #2782, #3060, #4148, #4249, #4276 |
-| `docs/manual-tests/devices/testplan-ux-learning-devices-server.md` | 4 | Device-specific (iPhone, Android, Desktop PWA), themes, server mode, landing page, legal texts, docs site, selective data export, avatar gallery, repetition, runner shell (repeat/shuffle/endless/adaptive/repeat errors), AI features | #3377, #3806, #3436, #3812, #3840, #1896, #2693, #1765, #1769, #2512, #1569, #1928, #2666, #3760, #3805, #3765, #3782, #1357, #1873, #2266, #2409, #3113, #3807, #3139, #3878, #3802, #3843, #3854, #3858, #2840, #2848, #2862, #2850, #3170, #3169, #3499, #3196, #3224, #2761, #4137, #4169, #4170 |
-| `docs/manual-tests/templates/testplan-template.md` | – | Template for new test plan files (structure, IDs, OK/BUG column) | – |
+> **For testing, open preview and live app only in a private window** (Chrome
+> calls it Incognito). Both use the same storage in the browser: what you change
+> or delete in the preview is changed or deleted in the live app too. So never
+> clear the website data of `astrapi69.github.io` in your normal window, or your
+> own learning progress is gone.
 
----
+- Everything from a private window is gone once you close all private windows.
+  Finish a test case before you close them.
+- If a test case asks you to clear the browser data ("Clear site data"), close
+  all private windows instead and open a new one.
+- If the app saves nothing in the private window, use a separate browser profile
+  or another device.
+- Some test cases need the app on the home screen of the phone. That does not
+  work from a private window. First create a backup in the app you learn with:
+  "Settings" > "Data" > "Create Backup".
 
-## Test Plan ID Rule
+### 2. Set it up once
 
-Every checkbox (`- [ ]`) carries a permanent case ID (`TC-XXXX`) and every suite
-heading carries a suite ID (`TS-XXXX`). New IDs are assigned with
-`python3 scripts/testplan_ids.py --assign`, never by hand. IDs are never reused
-or renumbered. The IDs live in the modular files, not in this overview.
+The app is empty in every new private window. This is how you set it up:
 
----
+1. Choose "English" and press "Start your learning journey".
+2. Enter `Test` at "Your name" and at "Topic", then press "Create project and
+   start assessment".
+3. Press "Jump right in". The "Dashboard" appears.
 
-## PART B: Automated Tests
+Notes that open in between, for example about game mode or an AI provider, are not
+part of the test case. Close them with the X or with "Later".
 
-See the subsection "PART B: AUTOMATED TESTS (Reference)" at the end of the
-original file (Vitest, Backend, Launcher, Accessibility, Visual Regression, CI
-Gates). These tests run in CI or via `make test` and are listed here for
-documentation only.
+### 3. Find your way
 
----
+- "Content" > "Import" means: press "Content" first, then "Import".
+- The menu with "Dashboard", "Content", "Progress" and "Settings" stands in the
+  top bar on a computer. In a narrow window and on a phone, the button with the
+  three lines at the top left opens it.
+- "Content" has four areas: "Discover", "My content", "Import" and "Create".
+- Your own lessons stand under "Content" > "Import" in the list "My Lessons". The
+  list only appears once there is a lesson of your own.
+- On a phone the buttons under "Import" show pictures only: an arrow up for
+  "Import Lesson", a table for "Import table", a speech bubble for "Import Chat",
+  a stack for "Anki export", a map for "Learning Path". In the list "My Lessons"
+  the buttons have names on a phone too.
+- In "Settings" the list of areas stands on the left. On a phone the button
+  "Settings navigation" opens it. Backups and connected content repositories are
+  under "Data", the AI providers under "AI".
+- The two buttons under "Backup and export" show pictures only on a phone too: an
+  arrow down for "Create Backup", an arrow up for "Restore from Backup".
 
-## Reporting Results
+### 4. Get the test files
 
-- Every test case: OK / BUG (screenshot + browser/device + description).
-- For every deviation: screenshot + which step, this becomes an issue with
-  forensics.
-- Report results as a comment in the corresponding GitHub issue.
+If a test case needs a file, it is linked there. The link opens it on GitHub; you
+need no account for that.
 
----
-*Note: This file is the consolidated overview entry. The detailed test cases live
-in the modular files above. The previous unsplit version is no longer active.*
+- On a computer: press the button with the arrow pointing down at the top right
+  of the content ("Download raw file").
+- On a phone: press the three dots at the top right of the content, then
+  "Download". If you only see text, scroll up first.
+
+The file is then in the folder "Downloads", on an iPhone in the app "Files". The
+yellow note above a CSV file ("No commas found") is harmless.
+
+### 5. Read a test case and report the result
+
+- "You need" names what to have ready. Numbered steps follow. Under "Expected
+  result", "step 3" belongs to step 3.
+- If everything is as described, the test case is OK. Otherwise it is a BUG: note
+  the number of the test case and of the step, what you see instead, your device
+  and your browser, and take a screenshot.
+- Press the number in brackets behind the title: it opens the issue on GitHub.
+  Write the result there as a comment, with several numbers into the first one.
+  You need a free account for that. In older test cases the number is no link:
+  open the [list of all
+  issues](https://github.com/astrapi69/adaptive-learner/issues?q=is%3Aissue) and
+  search for it there.
+- If a test case has no number in brackets, only report a BUG: open a [new
+  issue](https://github.com/astrapi69/adaptive-learner/issues/new) for it and
+  name the number of the test case.
+- "Automated" names the test that already checks the same without a person.
+  "Manual only" names what only a person can check. If time is short, start with
+  that.
+- Older test cases are still described more briefly and do not name their test.
+  Run them completely.
+
+## The modules
+
+| PRIO | Module | Content |
+|------|--------|---------|
+| 1 | [Backup acceptance test](backup/testplan-backup-acceptance-en.md) | Launch gate, restore, merge/reset, version check |
+| 2 | [Launcher (desktop)](launcher/testplan-launcher-desktop-en.md) | Basics, port, port migration, states, uninstall, cleanup, Windows |
+| 3 | [Content quality](content/testplan-content-quality-en.md) | Native speaker sample: translations, terminology, AI error correction |
+| 4 | [Exercise types and game mode](ux/testplan-ux-learning-exercises-games-en.md) | Exercise types, test mode, learning modes, game mode (mascot, sounds, tension, arcade, tickets, bonus lessons, juice) |
+| 4 | [Settings and creating lessons](ux/testplan-ux-learning-settings-create-en.md) | Settings tabs, area bar and deep link, summary, correction round, Create-Lesson wizard, exercise editor with preview, card image upload, lesson player, diagnosis probe, AI check, plugins |
+| 4 | [Content and dashboard](ux/testplan-ux-learning-content-hub-en.md) | Content Hub, Discover, Dashboard, Diagnosis & Support, update protection, decommissioning, restore, download visibility, deletion, social sharing, table import, sending, statistics |
+| 4 | [Devices, server and AI](devices/testplan-ux-learning-devices-server-en.md) | iPhone, Android, desktop PWA, themes, server mode, landing page, legal texts, docs site, selective data export, avatar gallery, runner shell (repeat/shuffle/endless/adaptive/repeat errors), AI features |
+
+The related issues stand at the start of each module.
+
+## Numbers of the test cases
+
+Every test case has a fixed number (`TC-XXXX`), and so does every group of test
+cases (`TS-XXXX`). A number never changes and is never used again, so you can cite
+it in issues and comments. The numbers live in the modules, not here. New ones
+come from `python3 scripts/testplan_ids.py --assign`, never by hand.
+
+How a test case is written stands in the
+[template](templates/testplan-template.md) (in German).
+
+## Cases checked by a test
+
+If a number is missing in a module, a test checks that case already. [Cases
+checked by a test](automated/testplan-automated-cases-en.md) says which one.
+There is nothing for you to do there.
+
+## Automated tests
+
+They run in CI and with `make test`. What they cover and how to start them is in
+[Testing](../developer/testing.md).

@@ -19,6 +19,7 @@
  *   showByLesson practiceHref={`/review/${setId}`} backHref={`/content/set/${setId}`} />
  */
 
+import { useId } from "react";
 import { Link } from "react-router";
 
 import { elementLabelKey } from "../../lib/srs/element-label-resolver";
@@ -38,7 +39,8 @@ interface ReviewReportProps {
   /** Heading level of the report sections: 2 on the set page (under its h1),
    *  4 inside the lesson summary (under the panel's h2 and the report's h3). */
   headingLevel?: 2 | 3 | 4;
-  /** Route of the "Practise mistakes" action; omitted renders no button. */
+  /** Route of the "Practise mistakes" action; omitted renders no button. While
+   *  the review has no open mistake the button is disabled (#4332). */
   practiceHref?: string;
   /** Route of the "Back to the set" action; omitted renders no button. */
   backHref?: string;
@@ -70,6 +72,54 @@ function Figure({
       <span className="text-2xl font-semibold text-fg-primary">{value}</span>
       <span className="text-sm text-fg-muted">{label}</span>
     </div>
+  );
+}
+
+/**
+ * The jump into targeted practice. The review page lists open mistakes only,
+ * so without one the action is a disabled button that says why (#4332).
+ */
+function PracticeAction({
+  href,
+  hasOpenMistakes,
+  t,
+  testId,
+}: {
+  href: string;
+  hasOpenMistakes: boolean;
+  t: TFn;
+  testId: string;
+}) {
+  const reasonId = useId();
+  const label = t("set_summary.practice_errors", "Practise mistakes");
+  const className =
+    "inline-flex min-h-11 items-center rounded-app bg-accent px-4 font-semibold text-accent-foreground";
+  if (hasOpenMistakes) {
+    return (
+      <Link to={href} className={className} data-testid={testId}>
+        {label}
+      </Link>
+    );
+  }
+  return (
+    <>
+      <button
+        type="button"
+        disabled
+        aria-describedby={reasonId}
+        className={`${className} border-0 disabled:cursor-not-allowed disabled:opacity-60`}
+        data-testid={testId}
+      >
+        {label}
+      </button>
+      <span
+        id={reasonId}
+        className="text-sm text-fg-muted"
+        data-testid={`${testId}-reason`}
+      >
+        {t("set_summary.practice_none_open", "No open mistakes right now.")}
+      </span>
+    </>
   );
 }
 
@@ -216,15 +266,14 @@ export default function ReviewReport({
       )}
 
       {(practiceHref || backHref) && (
-        <div className="mt-8 flex flex-wrap gap-2">
+        <div className="mt-8 flex flex-wrap items-center gap-2">
           {practiceHref && (
-            <Link
-              to={practiceHref}
-              className="inline-flex min-h-11 items-center rounded-app bg-accent px-4 font-semibold text-accent-foreground"
-              data-testid={`${testIdPrefix}-practice`}
-            >
-              {t("set_summary.practice_errors", "Practise mistakes")}
-            </Link>
+            <PracticeAction
+              href={practiceHref}
+              hasOpenMistakes={review.elementsOpen > 0}
+              t={t}
+              testId={`${testIdPrefix}-practice`}
+            />
           )}
           {backHref && (
             <Link

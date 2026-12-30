@@ -94,6 +94,8 @@ export default function MyLessonsSection({
       return t("content.my_lessons.from_adaptive", "from adaptive lesson");
     if (entry.domain === "imported")
       return t("content.my_lessons.from_imported", "imported");
+    if (entry.domain === "authored")
+      return t("content.my_lessons.from_authored", "created by you");
     return t("content.my_lessons.from_analysis", "from analysis");
   };
 
@@ -219,7 +221,13 @@ export default function MyLessonsSection({
                     <span>
                       {entry.language.toUpperCase()}
                       {" · "}
-                      {entry.lesson_count} {t("content.lessons", "lessons")}
+                      {entry.lesson_count}{" "}
+                      {t(
+                        entry.lesson_count === 1
+                          ? "content.lesson"
+                          : "content.lessons",
+                        entry.lesson_count === 1 ? "lesson" : "lessons",
+                      )}
                       {" · "}
                       {originLabel(entry)}
                     </span>

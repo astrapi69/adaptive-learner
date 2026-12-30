@@ -134,9 +134,9 @@ import CreateLesson from "./CreateLesson";
  *  per-run with a multi-section parse (#1949). */
 const parseBookFileMock = vi.mocked(parseBookFile);
 
-function renderPage() {
+function renderPage(state?: { bookText: string }) {
   return render(
-    <MemoryRouter initialEntries={["/create-lesson"]}>
+    <MemoryRouter initialEntries={[{ pathname: "/create-lesson", state }]}>
       <CreateLesson />
     </MemoryRouter>,
   );
@@ -174,6 +174,32 @@ describe("CreateLesson — book wizard title validation (#1946)", () => {
     expect(
       screen.queryByTestId("create-lesson-title-error"),
     ).not.toBeInTheDocument();
+  });
+
+  it("opens the book path with a text pasted into Import Lesson (#4370)", () => {
+    renderPage({ bookText: "Ein neutraler Reiz." });
+    expect(
+      screen.getByTestId("create-lesson-carried-text"),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("create-lesson-next"));
+    expect(screen.getByTestId("create-lesson-title-error")).toBeInTheDocument();
+    fireEvent.change(screen.getByTestId("create-lesson-title"), {
+      target: { value: "Konditionierung" },
+    });
+    fireEvent.click(screen.getByTestId("create-lesson-next"));
+    expect(screen.getByTestId("book-text-input")).toHaveValue(
+      "Ein neutraler Reiz.",
+    );
+  });
+
+  it("goes on to the cards when no text was carried over (#4370)", () => {
+    renderPage();
+    expect(screen.queryByTestId("create-lesson-carried-text")).toBeNull();
+    fireEvent.change(screen.getByTestId("create-lesson-title"), {
+      target: { value: "Konditionierung" },
+    });
+    fireEvent.click(screen.getByTestId("create-lesson-next"));
+    expect(screen.queryByTestId("create-lesson-book-step")).toBeNull();
   });
 
   it("runs the full book path with a title and saves successfully (regression)", async () => {

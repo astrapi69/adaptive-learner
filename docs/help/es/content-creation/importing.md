@@ -142,31 +142,31 @@ La lección de ejemplo. También puedes importarla tal cual, para probar los pas
 
 Un prompt más detallado, con enlaces a la descripción completa del formato, está en [Crear lecciones con una IA](ai-authoring.md).
 
-### Paso 2: guarda la respuesta como archivo
+### Paso 2: copia la respuesta
 
-1. Haz clic en el botón de copiar del bloque de código en el chat.
-2. Pega el texto en un editor de texto sin formato (Bloc de notas, TextEdit en modo de texto sin formato, Kate).
-3. El archivo debe empezar con `{` y terminar con `}`. Borra todo lo que haya antes o después, también los tres acentos graves.
-4. Guárdalo como `cafe.json`.
+Copia la respuesta completa de la IA. El texto antes y después del bloque de código no molesta.
 
 ### Paso 3: impórtala
 
 1. Abre **Contenido > Importar** y haz clic en **Importar lección**.
-2. Elige el archivo. La app lo comprueba antes de guardar nada. Con el ejemplo muestra: `En la cafetería · EN · 1 lecciones · 5 ejercicios`.
-3. Haz clic en **Importar**. La lección está ahora en la misma página, en **Mis lecciones**. **Jugar** la inicia, **Editar** la abre en el creador de lecciones.
+2. Haz clic en **Pegar desde el portapapeles**; la app comprueba el texto enseguida. Si el navegador no permite leer el portapapeles, toca el campo, pega el texto allí y haz clic en **Comprobar**. También puedes elegir un archivo `.json` o `.txt` guardado.
+3. La app comprueba el texto antes de guardar nada. Con el ejemplo muestra: `En la cafetería · EN · Lecciones: 1 · Ejercicios: 5`.
+4. Haz clic en **Importar**. **Abrir la lección** inicia la lección. La lección está ahora en la misma página, en **Mis lecciones**. **Jugar** la inicia, **Editar** la abre en el creador de lecciones.
 
 Lee la lección una vez antes de aprender con ella. Una IA puede cometer errores, y la app solo comprueba el formato, no si el contenido es correcto.
 
-### Cuando la app dice "Archivo no válido"
+### Cuando la app dice "No se puede importar"
 
-El mensaje nombra el primer problema, en inglés. Cópialo en el mismo chat y escribe: "La app informa de este error. Corrígelo y responde con el JSON completo."
+El mensaje nombra el primer problema, en inglés. Haz clic en **Copiar el mensaje para la IA**, pégalo en el mismo chat y pon la respuesta corregida otra vez en el campo de la app.
 
-| El mensaje dice | Significado | Qué hacer |
-|---|---|---|
-| `invalid JSON`, carácter inesperado justo al principio | Hay texto o un acento grave antes de la `{`. | Borra todo lo que haya antes de la primera `{` y después de la última `}`. |
-| `invalid JSON`, texto sin terminar o final inesperado | La respuesta se cortó. | Pide a la IA la lección completa, o una más corta. |
-| `exercise references unknown card 'bills'` | Un ejercicio nombra una tarjeta que no está en `cards`. | Dale el mensaje a la IA. |
-| Otro nombre de campo o una ruta, como `/steps/1/exercise/...` | En ese lugar falta un campo o es incorrecto. `/steps/1` es el segundo paso; se cuenta desde 0. | Dale el mensaje a la IA. |
+| El mensaje dice | Qué hacer |
+|---|---|
+| La respuesta está incompleta. | La respuesta se cortó. Pide a la IA la lección completa, o una más corta. |
+| Esto parece una tabla, no una lección terminada. | Pegaste una tabla. Haz clic en **Continuar en Importar tabla**. |
+| Esto es texto corrido, no una lección terminada. | Pegaste texto corrido. Con **Continuar en Crear una lección**, la IA de la app hace de él una lección; para eso necesitas una clave de IA. O pide el JSON a la IA del chat. |
+| `invalid JSON: ...` | El texto rompe el formato en un punto, por ejemplo falta una coma. Dale el mensaje a la IA. |
+| `exercise references unknown card 'bills'` | Un ejercicio nombra una tarjeta que no está en `cards`. Dale el mensaje a la IA. |
+| Otro nombre de campo o una ruta, como `/steps/1/exercise/...` | En ese lugar falta un campo o es incorrecto. `/steps/1` es el segundo paso; se cuenta desde 0. Dale el mensaje a la IA. |
 
 Si importas una lección corregida con el mismo título, la app pregunta: **Sobrescribir** sustituye la primera versión, **Importar como copia** conserva las dos. La copia empieza sin progreso de aprendizaje.
 
@@ -223,7 +223,7 @@ Las tablas de Excel, LibreOffice y Google Sheets funcionan igual: selecciona las
 Otra persona que aprende pasa una lección con **Exportar**, **Exportar como conjunto** o **Enviar** (consulta [Mis lecciones](../user-guide/my-lessons.md)). Recibes un archivo `.json`, `.zip` o `.txt`.
 
 1. Guarda el archivo. No descomprimas un `.zip`.
-2. Abre **Contenido > Importar**, haz clic en **Importar lección** y elige el archivo.
+2. Abre **Contenido > Importar**, haz clic en **Importar lección** y elige el archivo. Si recibiste la lección como texto, pégala.
 3. Revisa la vista previa y haz clic en **Importar**.
 
 Si algunas lecciones de un conjunto no encajan con el formato, la app dice cuántas omitió e importa las demás.

@@ -99,8 +99,11 @@ const SESSION_ERRORS = Array.from({ length: 6 }, (_, i) => ({
   updated_at: "2026-08-10T00:00:00Z",
 }));
 
+/** The rows the lesson reads; a test may replace them. */
+let sessionErrors = SESSION_ERRORS;
+
 vi.mock("../../../hooks/learning/useLessonSessionErrors", () => ({
-  useLessonSessionErrors: () => SESSION_ERRORS,
+  useLessonSessionErrors: () => sessionErrors,
 }));
 
 import LessonSummary from "./LessonSummary";
@@ -183,6 +186,7 @@ function toggleDetailed() {
 }
 
 afterEach(() => {
+  sessionErrors = SESSION_ERRORS;
   correctionProps.length = 0;
   localStorage.clear();
   vi.unstubAllGlobals();
@@ -400,6 +404,38 @@ describe("LessonSummary detailed view carries the lesson review (#3124)", () => 
     toggleDetailed();
     expect(screen.getByTestId("lesson-summary-review")).toBeInTheDocument();
     expect(screen.queryByTestId("lesson-summary-review-practice")).toBeNull();
+  });
+
+  it.each([
+    [
+      "a lesson without a mistake",
+      SESSION_ERRORS.map((row) => ({ ...row, error_count: 0 })),
+    ],
+    ["a lesson without a tracked element", []],
+    [
+      "a lesson whose mistakes are all mastered",
+      SESSION_ERRORS.map((row) => ({ ...row, mastered: true })),
+    ],
+  ])("disables the practice action after %s", (_name, rows) => {
+    sessionErrors = rows;
+    renderSummary();
+    toggleDetailed();
+    const practice = screen.getByTestId("lesson-summary-review-practice");
+    expect(practice.tagName).toBe("BUTTON");
+    expect(practice).toBeDisabled();
+  });
+
+  it("keeps the practice link for a mistake still open from an earlier run", () => {
+    sessionErrors = SESSION_ERRORS.map((row, index) =>
+      index === 0
+        ? { ...row, correct_streak: 1, last_error_at: "2026-07-01T00:00:00Z" }
+        : { ...row, error_count: 0 },
+    );
+    renderSummary();
+    toggleDetailed();
+    expect(
+      screen.getByTestId("lesson-summary-review-practice"),
+    ).toHaveAttribute("href", expect.stringMatching(/^\/review\/set1\?from=/));
   });
 
   it("disappears again with the compact view", () => {

@@ -487,12 +487,14 @@ export default function Onboarding() {
           />
         </label>
 
-        <label className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2">
           <span className="text-[0.95rem] font-medium">
-            {t("onboarding.field_topic", "Topic")}{" "}
-            <span className="ml-1 text-[var(--danger)]" aria-hidden="true">
-              *
-            </span>
+            <label htmlFor="onboarding-topic-field">
+              {t("onboarding.field_topic", "Topic")}{" "}
+              <span className="ml-1 text-[var(--danger)]" aria-hidden="true">
+                *
+              </span>
+            </label>
             {/* tabIndex=-1 so Tab flows Name -> Topic input
                             instead of catching focus on this icon, which
                             sits between the two inputs in the DOM (#175).
@@ -501,6 +503,7 @@ export default function Onboarding() {
             <HelpLink glossaryKey="learning_project" tabIndex={-1} />
           </span>
           <input
+            id="onboarding-topic-field"
             data-testid="onboarding-topic"
             type="text"
             required
@@ -509,7 +512,7 @@ export default function Onboarding() {
             disabled={submitting}
           />
           <FormHint as="span">{t("onboarding.field_topic_hint")}</FormHint>
-        </label>
+        </div>
 
         {suggestions.length > 0 && (
           <div

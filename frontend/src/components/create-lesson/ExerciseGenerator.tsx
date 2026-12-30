@@ -229,10 +229,15 @@ export default function ExerciseGenerator({
   // #1847 — after a generation, explain any SELECTED type that produced
   // nothing (cloze/word-tiles need an example sentence; picture-choice
   // needs card images), so a requested type is never silently dropped.
+  // #4341 — only the types the last generation was asked for: an exercise
+  // added by hand asks for none, and a type ticked afterwards was not in it.
+  const [requestedTypes, setRequestedTypes] = useState<GeneratableType[]>([]);
   const producedTypes = new Set(exercises.map((e) => e.type));
   const missingSelectedTypes =
     exercises.length > 0
-      ? config.types.filter((type) => !producedTypes.has(type))
+      ? config.types.filter(
+          (type) => requestedTypes.includes(type) && !producedTypes.has(type),
+        )
       : [];
 
   function handleDragEnd(event: DragEndEvent) {
@@ -352,7 +357,10 @@ export default function ExerciseGenerator({
             <Button
               type="button"
               data-testid="exercise-generate"
-              onClick={onGenerate}
+              onClick={() => {
+                setRequestedTypes(config.types);
+                onGenerate();
+              }}
               disabled={config.types.length === 0}
             >
               <Sparkles size={14} aria-hidden="true" />

@@ -522,6 +522,10 @@ Weitere PR-Gates leben in eigenen Workflows:
   sind (`AGE_DAYS` in `frontend/src/i18n/unused-catalog-keys.ts`), in
   einem Sammel-Issue; jeder Schlüssel darin ist ein Kandidat und wird
   vor dem Löschen einzeln geprüft
+- `unknown-reads.yml` - nächtlicher Bericht über Dateien des
+  Repositorys, die ein Backend-Test öffnet, obwohl ein Pull Request,
+  der sie ändert, diesen Test nicht ausführen würde
+  (`scripts/report_unknown_reads.py`), in einem Sammel-Issue
 
 `.github/workflows/release-gate.yml` läuft bei Tag-Pushes:
 verifiziert, dass alle versionstragenden Dateien im Gleichschritt

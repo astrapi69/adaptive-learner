@@ -142,31 +142,31 @@ The example lesson. You can also import it as it is, to try the steps:
 
 A more detailed prompt with links to the full format description is under [Create lessons with an AI](ai-authoring.md).
 
-### Step 2: save the answer as a file
+### Step 2: copy the answer
 
-1. Click the copy button of the code block in the chat.
-2. Paste the text into a plain text editor (Notepad, TextEdit in plain text mode, Kate).
-3. The file must begin with `{` and end with `}`. Delete anything before or after, also the three backticks.
-4. Save it as `cafe.json`.
+Copy the AI's whole answer. Text before and after the code block does not matter.
 
 ### Step 3: import it
 
 1. Open **Content > Import** and click **Import Lesson**.
-2. Choose the file. The app checks it before it saves anything. For the example it shows: `At the café · ES · 1 lessons · 5 exercises`.
-3. Click **Import**. The lesson now stands under **My Lessons** on the same page. **Play** starts it, **Edit** opens it in the Lesson Creator.
+2. Click **Paste from the clipboard**; the app checks the text right away. If the browser does not allow reading the clipboard, tap into the field, paste the text there and click **Check**. A saved `.json` or `.txt` file can be chosen instead.
+3. The app checks the text before it saves anything. For the example it shows: `At the café · ES · Lessons: 1 · Exercises: 5`.
+4. Click **Import**. **Open lesson** starts the lesson. The lesson now stands under **My Lessons** on the same page. **Play** starts it, **Edit** opens it in the Lesson Creator.
 
 Read the lesson once before you learn with it. An AI can make mistakes, and the app checks only the format, not whether the content is right.
 
-### When the app says "Invalid file"
+### When the app says "Cannot be imported"
 
-The message names the first problem. Copy it into the same chat and write: "The app reports this error. Correct it and answer with the complete JSON."
+The message names the first problem. Click **Copy the message for the AI**, paste it into the same chat, and put the corrected answer into the field in the app again.
 
-| The message says | Meaning | What to do |
-|---|---|---|
-| `invalid JSON`, unexpected character at the very start | There is text or a backtick before the `{`. | Delete everything before the first `{` and after the last `}`. |
-| `invalid JSON`, unterminated text or unexpected end | The answer broke off. | Ask the AI for the complete lesson, or for a shorter one. |
-| `exercise references unknown card 'cuentas'` | An exercise names a card that is not under `cards`. | Give the AI the message. |
-| Another field name or path, such as `/steps/1/exercise/...` | A field is missing or wrong at that place. `/steps/1` is the second step; counting starts at 0. | Give the AI the message. |
+| The message says | What to do |
+|---|---|
+| The answer is incomplete. | The answer broke off. Ask the AI for the complete lesson, or for a shorter one. |
+| This looks like a table, not a finished lesson. | You pasted a table. Click **Continue in Import table**. |
+| This is running text, not a finished lesson. | You pasted running text. **Continue in Create a lesson** has the AI in the app make a lesson of it, which needs an AI key. Or ask the chat AI for the JSON. |
+| `invalid JSON: ...` | The text breaks the format at one place, for example a missing comma. Give the AI the message. |
+| `exercise references unknown card 'cuentas'` | An exercise names a card that is not under `cards`. Give the AI the message. |
+| Another field name or path, such as `/steps/1/exercise/...` | A field is missing or wrong at that place. `/steps/1` is the second step; counting starts at 0. Give the AI the message. |
 
 If you import a corrected lesson under the same title, the app asks: **Overwrite** replaces the first version, **Import as copy** keeps both. The copy starts without learning progress.
 
@@ -223,7 +223,7 @@ Tables from Excel, LibreOffice and Google Sheets work the same way: select the c
 Another learner passes on a lesson with **Export**, **Export as set** or **Send** (see [My Lessons](../user-guide/my-lessons.md)). You get a `.json`, `.zip` or `.txt` file.
 
 1. Save the file. Do not unpack a `.zip`.
-2. Open **Content > Import**, click **Import Lesson** and choose the file.
+2. Open **Content > Import**, click **Import Lesson** and choose the file. If you got the lesson as text, paste it.
 3. Check the preview and click **Import**.
 
 If single lessons of a set do not fit the format, the app says how many it skipped and imports the others.

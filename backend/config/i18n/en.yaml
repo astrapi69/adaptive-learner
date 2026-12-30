@@ -90,6 +90,8 @@ nav:
   mode_badge_tooltip_content: "No API key configured - using pre-built content only. Add a key in Settings to enable AI features."
   mode_badge_tooltip_ai: "AI provider configured - exercises use AI for distractors + hints. Tap to browse content sets."
   mode_badge_action: "browse content"
+  theme_to_light: "Switch to light theme"
+  theme_to_dark: "Switch to dark theme"
 import:
   title: Import a conversation
   subtitle: Paste or upload a conversation with ChatGPT, Claude, or Gemini and get instant learning insights.
@@ -1147,7 +1149,7 @@ backup:
   restored_inserted: 'Inserted: {{n}}'
   restored_updated: 'Updated: {{n}}'
   restored_skipped: 'Skipped: {{n}}'
-  api_keys_skipped: "API keys could not be imported. Please re-enter them in Settings > Integrations."
+  api_keys_skipped: "API keys could not be imported. Please re-enter them in Settings > AI."
   restored_errors: 'Errors: {{n}}'
   col_inserted: 'Ins.'
   col_updated: 'Upd.'
@@ -2564,6 +2566,10 @@ content:
     restart_cancel: 'Cancel'
     restore_result: 'Relinked {applied} review cards ({skipped} were already correct).'
     restore_unmapped: '{unmapped} cards could not be relinked because the lesson changed again; they were left unchanged.'
+    unmapped_title: 'Review cards no longer match the corrected lessons'
+    unmapped_message: 'We corrected some Japanese, Korean and Chinese (A1) lessons more than once. The review cards counted below no longer match any exercise, so they are not being scheduled. Learn the lesson again to create new cards, or start the set fresh.'
+    unmapped_cards: 'Cards that can no longer be relinked: {count}'
+    unmapped_dismiss: 'Got it'
     restart_result: 'Set reset. You can start it from the beginning.'
     working: 'Working…'
     failed: 'Something went wrong. Nothing was changed; please try again.'
@@ -2578,6 +2584,7 @@ content:
   filter_menu:
     status: "Status"
     source: "Source"
+  none_downloaded: "You have not downloaded any sets yet."
   filter_empty: "No sets match the active filters."
   filter_reset: "Reset filters"
   view:
@@ -2658,9 +2665,9 @@ content:
   import_lesson:
     button: "Import Lesson"
     modal_title: "Import a lesson"
-    choose_file: "Choose a .json, .zip or .txt file"
-    invalid: "Invalid file"
-    preview: "{title} · {lang} · {lessons} lessons · {exercises} exercises"
+    choose_file: "Or choose a .json, .zip or .txt file"
+    invalid: "Cannot be imported"
+    preview: "{title} · {lang} · Lessons: {lessons} · Exercises: {exercises}"
     import: "Import"
     imported: "Lesson imported."
     failed: "Could not import the lesson."
@@ -2670,6 +2677,26 @@ content:
     copy: "Import as copy"
     copy_suffix: "copy"
     skipped: "{n} lesson(s) were skipped because they failed validation."
+    step: "Step {n} of 3: {name}"
+    step_insert: "Insert"
+    step_check: "Check"
+    step_done: "Done"
+    paste_label: "Paste the lesson"
+    paste_hint: "Copy the AI's whole answer and paste it here. Text before and after the code does not matter."
+    paste_button: "Paste from the clipboard"
+    paste_blocked: "The browser does not allow reading the clipboard. Tap into the field and paste the text there."
+    check: "Check"
+    truncated: "The answer is incomplete. Ask the AI for the whole lesson."
+    looks_like_table: "This looks like a table, not a finished lesson."
+    continue_table: "Continue in Import table"
+    looks_like_text: "This is running text, not a finished lesson. \"Create a lesson\" can have the AI turn it into one; that needs an AI key."
+    continue_text: "Continue in Create a lesson"
+    unknown: "No lesson found. You can paste a lesson as JSON, a set in text form, a table, or a longer text."
+    copy_message: "Copy the message for the AI"
+    message_copied: "Message copied."
+    message_for_ai: "Adaptive Learner could not import the lesson: {error} Please correct this and answer with the complete JSON."
+    done_body: "\"{title}\" is now under My Lessons."
+    open: "Open lesson"
   import_table:
     button: "Import table"
     modal_title: "Import a table"
@@ -2729,6 +2756,7 @@ content:
     from_analysis: "from analysis"
     from_adaptive: "from adaptive lesson"
     from_imported: "imported"
+    from_authored: "created by you"
     play: "Play"
     edit: "Edit"
     delete: "Delete"
@@ -2890,6 +2918,7 @@ content:
   updates_badge_action: "view content"
   intro: "Pre-built lesson sets you can use without an API key. Downloads are cached locally and work offline after the first fetch."
   sources: "Sources"
+  lesson: "lesson"
   lessons: "lessons"
   loading: "Loading content sets…"
   empty: "No content sets available yet. Check your network connection and refresh, or configure a source in Settings."
@@ -3209,6 +3238,7 @@ missions:
 
 create_lesson:
   book:
+    carried_text: "Your pasted text is kept. Enter a title and continue; the next step has it in the text field."
     rights_hint: "Only paste or upload text you have the rights to, or that is intended for personal use."
     heading: "Create a lesson from text"
     intro: "Paste one section (e.g. a chapter) of your textbook. The AI rewrites it in its own words as theory and generates exercises. Add another section by running the wizard again."
@@ -4480,6 +4510,7 @@ set_summary:
   no_errors: "No mistakes recorded - excellent!"
   lesson_errors: "{count} mistakes"
   practice_errors: "Practise mistakes"
+  practice_none_open: "No open mistakes right now."
   back_to_set: "Back to the set"
   element_type:
     vocabulary: "Vocabulary"

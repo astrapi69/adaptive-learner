@@ -38,7 +38,8 @@ shown:
 - **List** - a compact, flat list that is fast to scroll,
   especially on mobile. This is the **default**.
 - **Grid (tiles)** - the richer *source → target → level* tree
-  view.
+  view. It also shows the sets of your sources that you have not
+  downloaded yet, with a button to download them.
 
 Your choice is a **global content-view preference**: it applies to
 both the *My content* and *Discover* tabs and is remembered across

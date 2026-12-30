@@ -142,31 +142,31 @@ La leçon d'exemple. Tu peux aussi l'importer telle quelle, pour essayer les ét
 
 Tu trouves un prompt plus détaillé, avec des liens vers la description complète du format, sous [Créer des leçons avec une IA](ai-authoring.md).
 
-### Étape 2 : enregistrer la réponse dans un fichier
+### Étape 2 : copier la réponse
 
-1. Dans le chat, clique sur le bouton de copie du bloc de code.
-2. Colle le texte dans un éditeur de texte simple (Bloc-notes, TextEdit en mode texte brut, Kate).
-3. Le fichier doit commencer par `{` et finir par `}`. Supprime tout ce qui se trouve avant ou après, y compris les trois accents graves.
-4. Enregistre-le sous le nom `cafe.json`.
+Copie toute la réponse de l'IA. Le texte avant et après le bloc de code ne gêne pas.
 
 ### Étape 3 : importer
 
 1. Ouvre **Contenu > Importer** et clique sur **Importer une leçon**.
-2. Choisis le fichier. L'application le vérifie avant d'enregistrer quoi que ce soit. Pour l'exemple, elle affiche : `Au café · ES · 1 leçons · 5 exercices`.
-3. Clique sur **Importer**. La leçon se trouve maintenant sous **Mes leçons**, sur la même page. **Jouer** la lance, **Modifier** l'ouvre dans le créateur de leçons.
+2. Clique sur **Coller depuis le presse-papiers** ; l'application vérifie aussitôt le texte. Si le navigateur n'autorise pas la lecture du presse-papiers, touche le champ, colle le texte à cet endroit et clique sur **Vérifier**. Tu peux aussi choisir un fichier `.json` ou `.txt` enregistré.
+3. L'application vérifie le texte avant d'enregistrer quoi que ce soit. Pour l'exemple, elle affiche : `Au café · ES · Leçons : 1 · Exercices : 5`.
+4. Clique sur **Importer**. **Ouvrir la leçon** lance la leçon. La leçon se trouve maintenant sous **Mes leçons**, sur la même page. **Jouer** la lance, **Modifier** l'ouvre dans le créateur de leçons.
 
 Lis la leçon une fois avant de t'en servir pour apprendre. Une IA peut faire des erreurs, et l'application ne vérifie que le format, pas l'exactitude du contenu.
 
-### Quand l'application affiche « Fichier non valide »
+### Quand l'application affiche « Importation impossible »
 
-Le message nomme le premier problème, en anglais. Copie-le dans le même chat et écris : « L'application signale cette erreur. Corrige-la et réponds avec le JSON complet. »
+Le message nomme le premier problème, en anglais. Clique sur **Copier le message pour l'IA**, colle-le dans le même chat et remets la réponse corrigée dans le champ de l'application.
 
-| Le message dit | Signification | Ce que tu fais |
-|---|---|---|
-| `invalid JSON`, caractère inattendu dès le début | Il y a du texte ou un accent grave avant le `{`. | Supprime tout ce qui se trouve avant le premier `{` et après le dernier `}`. |
-| `invalid JSON`, texte non terminé ou fin inattendue | La réponse s'est interrompue. | Demande à l'IA la leçon complète, ou une leçon plus courte. |
-| `exercise references unknown card 'cuentas'` | Un exercice nomme une carte qui ne figure pas sous `cards`. | Donne le message à l'IA. |
-| Un autre nom de champ ou un chemin, par exemple `/steps/1/exercise/...` | À cet endroit, un champ manque ou est faux. `/steps/1` est la deuxième étape ; on compte à partir de 0. | Donne le message à l'IA. |
+| Le message dit | Ce que tu fais |
+|---|---|
+| La réponse est incomplète. | La réponse s'est interrompue. Demande à l'IA la leçon complète, ou une leçon plus courte. |
+| Cela ressemble à un tableau, pas à une leçon terminée. | Tu as collé un tableau. Clique sur **Continuer dans Importer un tableau**. |
+| C'est du texte suivi, pas une leçon terminée. | Tu as collé du texte suivi. Avec **Continuer dans Créer une leçon**, l'IA de l'application en fait une leçon ; il te faut pour cela une clé IA. Ou demande le JSON à l'IA du chat. |
+| `invalid JSON: ...` | Le texte ne respecte pas le format à un endroit, par exemple il manque une virgule. Donne le message à l'IA. |
+| `exercise references unknown card 'cuentas'` | Un exercice nomme une carte qui ne figure pas sous `cards`. Donne le message à l'IA. |
+| Un autre nom de champ ou un chemin, par exemple `/steps/1/exercise/...` | À cet endroit, un champ manque ou est faux. `/steps/1` est la deuxième étape ; on compte à partir de 0. Donne le message à l'IA. |
 
 Si tu importes une leçon corrigée sous le même titre, l'application demande : **Écraser** remplace la première version, **Importer comme copie** garde les deux. La copie commence sans progression.
 
@@ -223,7 +223,7 @@ Les tableaux d'Excel, de LibreOffice et de Google Sheets fonctionnent de la mêm
 Un autre apprenant transmet une leçon avec **Exporter**, **Exporter comme ensemble** ou **Envoyer** (voir [Mes leçons](../user-guide/my-lessons.md)). Tu reçois un fichier `.json`, `.zip` ou `.txt`.
 
 1. Enregistre le fichier. Ne décompresse pas un `.zip`.
-2. Ouvre **Contenu > Importer**, clique sur **Importer une leçon** et choisis le fichier.
+2. Ouvre **Contenu > Importer**, clique sur **Importer une leçon** et choisis le fichier. Si tu as reçu la leçon sous forme de texte, colle-la.
 3. Vérifie l'aperçu et clique sur **Importer**.
 
 Si certaines leçons d'un ensemble ne correspondent pas au format, l'application indique combien elle en a ignoré et importe les autres.

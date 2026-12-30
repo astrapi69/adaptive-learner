@@ -38,7 +38,7 @@ function storedStatus(page: Page): Promise<string | undefined> {
 
 test.use({serviceWorkers: "block", hasTouch: true});
 
-test("counts the due answers of a lesson played again four days later", async ({page}) => {
+test("TC-1059, TC-1060: counts the due answers of a lesson played again four days later", async ({page}) => {
     const start = Date.now();
     await page.clock.setSystemTime(start);
     await openLesson(page, "practice");

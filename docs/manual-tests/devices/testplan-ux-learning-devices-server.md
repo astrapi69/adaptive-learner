@@ -1,7 +1,9 @@
 # Testplan: Lernen — Geräte, Themes, Server, Avatar, Runner-Hülle, AI — PRIO 4
 
+Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vor-dem-ersten-testfall).
+
 - **PRIO**: 4 (enthält intern PRIO 5–11 für Geräte-spezifische und optionale Abschnitte)
-- **Issues**: #3377, #3806, #3436, #3812, #3840, #1896, #2693, #1765, #1769, #2512, #2320-#2324, #1569, #1928, #2666, #3760, #3805, #3765, #3782, #1357, #1873, #2266, #2409, #3113, #3807, #3139, #3878, #3802, #3843, #3854, #3858, #2840, #2848, #2862, #2850, #3170, #3169, #3499, #3196, #3224, #2761, #2039, #2050, #2061, #2064, #2172, #2173, #2210, #2212, #2367, #2573, #3244, #3803, #4169, #4170
+- **Issues**: #3377, #3806, #3436, #3812, #3840, #1896, #2693, #1765, #1769, #2512, #2320-#2324, #1569, #1928, #2666, #3760, #3805, #3765, #3782, #1357, #1873, #2266, #2409, #3113, #3807, #3139, #3878, #3802, #3843, #3854, #3858, #2840, #2848, #2862, #2850, #3170, #3169, #3499, #3196, #3224, #2761, #2039, #2050, #2061, #2064, #2172, #2173, #2210, #2212, #2367, #2573, #3244, #3803, #4169, #4170, #4137
 - **Stand**: offen
 - **Zuletzt geprüft**: –
 
@@ -26,6 +28,8 @@
 
 ### TS-0099 PRIO 5: AI FEATURES (braucht echten API-Key)
 
+> TC-0732 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
 |----|---------|---------------------|----|----------------------------------|
 | TC-0727 | Provider-Tabelle: Key eingeben → „Testen" → „Verbindung ok" | | | |
@@ -34,7 +38,6 @@
 | TC-0730 | „Sitzung fortsetzen" nach Chat-Import: AI kennt den Kontext | | | |
 | TC-0731 | Tutor-Chat (assistant-ui, #1126): tippen → senden (oder Enter), die Antwort streamt herein; die 7-Schritt-Cycle-Progress rückt vor; Vorlesen + Diktat funktionieren; das Fortsetzen einer regulären Sitzung zeigt den bisherigen Gesprächsverlauf | | | |
 | TC-0927 | Tutor-Chat bei Verbindungsfehler (#3377, API-Modus): während eine Antwort streamt, das Backend stoppen (oder offline gehen) → unter der Antwort steht „Die Antwort konnte nicht geladen werden." mit „Erneut versuchen", dazu ein Fehler-Toast; Backend wieder starten, „Erneut versuchen" → die Antwort kommt, der Hinweis verschwindet. Eine laufende Antwort selbst abbrechen zeigt KEINEN Fehler. Eine reguläre Sitzung bei gestopptem Backend fortsetzen → statt der Begrüßung steht „Der bisherige Verlauf konnte nicht geladen werden. Es wurde nichts gelöscht." mit „Erneut versuchen"; nach dem Start des Backends lädt der Klick den Verlauf | | | |
-| TC-0732 | Importierte Sitzung, erstes Öffnen: die KI beginnt von selbst mit der ersten Frage (kein User-Turn zuerst), der Chat startet leer | | | |
 | TC-0984 | Importierte Sitzung neu laden, über „Sitzung fortsetzen" wieder öffnen und die Sitzungs-URL in einem zweiten Tab öffnen (#3806): jedes Mal steht der gespeicherte Verlauf da (die erste Frage der KI, davor keine Nutzer-Blase), und die KI fragt nicht erneut. Die Entwicklertools (Netzwerk) zeigen keine neue Chat-Anfrage: in der Browser-Version kein POST an den KI-Anbieter (z. B. api.anthropic.com/v1/messages), in der Desktop-App kein POST .../message/stream. Ein neuer Tab darf die Modellliste per GET laden; das ist keine Chat-Anfrage | | | |
 | TC-0950 | Auto-Loop in der Browser-Version (#3436): im Pages-Build (Dexie) eine Sitzung bis Schritt 7 führen; unter dem Chat erscheint ein Hinweis mit Monitor-Symbol: in der Desktop-App beginnt danach automatisch ein neuer Zyklus, die Browser-Version kann das noch nicht. Vor Schritt 7 kein Hinweis; in der Desktop-App bei Schritt 7 kein Hinweis, dort startet der neue Zyklus | | | |
 | TC-0733 | AI Content Validation: Report sinnvoll? Provider+Modell angezeigt? | | | |
@@ -43,26 +46,29 @@
 
 ### TS-0100 Stapel-Generierung „Übungen für alle Lektionen" (#1896)
 
+> TC-0735 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0735 | Meine Inhalte → Meine Lektionen, Set in dem ALLE Lektionen bereits Übungen haben: Button „Übungen für alle Lektionen generieren" ist SOFORT deaktiviert, Tooltip „Alle Lektionen haben bereits Übungen." (kein Klick nötig, kein Info-Toast) | | | |
 | TC-0736 | Set mit mindestens EINER Lektion ohne Übungen: Button aktiv, Kosten-Bestätigung → Fortschritt → Ergebnis-Toast wie bisher | | | |
 | TC-0737 | Nach erfolgreichem Durchlauf (alle Lektionen fertig): Button wird ohne Reload deaktiviert | | | |
 
 ### TS-0101 „KI fragen"-Button in Lektionen (#2693)
+
+> TC-0741 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0738 | Standardmäßig sichtbar: unter jedem Theorie-Block und jeder Übung erscheint der „KI fragen"-Button, auch ohne AI-Key (dann ausgegraut mit BYOK-Hinweis-Popover statt versteckt) | | | |
 | TC-0739 | Einstellungen → Lernen → Interaktion → „'KI fragen'-Button anzeigen" ausschalten: der Button verschwindet in der laufenden Lektion (Theorie und Übungen), ohne Reload | | | |
 | TC-0740 | Toggle wieder einschalten: Button erscheint sofort wieder | | | |
-| TC-0741 | Der Toggle-Zustand bleibt nach einem Reload erhalten (localStorage) | | | |
 
 ### TS-0102 KI-Schlüssel-Tresor Import (#1765 / #1769)
 
+> TC-0742 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0742 | Settings → KI → „Konfigurierte Provider" → „Importieren" springt zu Settings → Daten und scrollt den KeyVault-Import-Block sichtbar (#1765) | | | |
 | TC-0743 | Import per „Datei wählen" ODER Einfügen des rohen Envelope-JSON in das Textfeld; Passphrase immer erforderlich | | | |
 | TC-0744 | Kaputtes/unvollständiges JSON → Inline-Fehler (aria-live), Import bleibt deaktiviert | | | |
 | TC-0745 | Nach erfolgreichem Import (Datei ODER Einfügen): Wechsel zu Settings → KI zeigt den Key SOFORT, ohne Reload (#1769) | | | |
@@ -70,12 +76,12 @@
 
 ### TS-0103 Cross-App-Tresor-Import (Topos → Adaptive Learner) (#2512)
 
+> TC-0749, TC-0750 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0747 | Eine in Topos exportierte .alk-Datei (Format „topos-ai-keys") importiert ohne „Fremd-Datei"-Ablehnung; die Passphrase der DATEI wird abgefragt | | | |
 | TC-0748 | Der Topos-Key unter „google" landet nach dem Import auf dem Provider „Gemini" (Settings → KI zeigt ihn dort) | | | |
-| TC-0749 | Falsche Passphrase → Warnung, kein Key wird geschrieben | | | |
-| TC-0750 | AL-Export unverändert: exportierte Datei trägt weiter das Format „adaptive-learner-keys" | | | |
 
 ### TS-0104 Perplexity-Provider (OpenAI-kompatibel, nur Server-Modus) (#2512)
 
@@ -142,6 +148,8 @@
 
 #### TS-0132 Vorlesen für diese Lektion beenden (#3760)
 
+> TC-0957 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 > Das X im Vorlese-Player beendet das Vorlesen für die laufende Lektion. Die
 > gespeicherte Einstellung "Automatisch vorlesen" bleibt unberührt; dauerhaft
 > abschalten geht nur über den Schalter in den Lektionsoptionen.
@@ -149,7 +157,6 @@
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0956 | Lektion öffnen, in den Lektionsoptionen „Automatisch vorlesen" einschalten: der Player erscheint unten, rechts steht ein X („Vorlesen beenden"), kein separater Stopp-Knopf | | | |
-| TC-0957 | X antippen: die Wiedergabe endet, der Player verschwindet, der Schalter „Automatisch vorlesen" steht in dieser Lektion auf aus | | | |
 | TC-0958 | „Weiter" zum nächsten Schritt: es wird nichts vorgelesen, der Player bleibt weg | | | |
 | TC-0961 | Eine andere Lektion öffnen: sie wird wieder automatisch vorgelesen, der Schalter steht auf an | | | |
 | TC-0960 | Dort erneut X antippen, dann den Schalter in den Lektionsoptionen wieder einschalten: der aktuelle Schritt wird sofort vorgelesen, der Player erscheint wieder | | | |
@@ -188,13 +195,13 @@
 
 #### TS-0134 Banner „Zum Startbildschirm hinzufügen" als Karte im Dashboard (#3782)
 
+> TC-0968, TC-0970 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 > In Chrome auf Android oder am Desktop (nicht installiert) erscheint der Banner als Karte oben im Dashboard, nicht mehr als feste Leiste unten auf jeder Seite.
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0968 | Neues Profil in Chrome auf Android: Startseite, Onboarding und Assessment zeigen keinen Banner; „Nächste Frage" und „Später fortsetzen" sind ohne Umweg antippbar | | | |
 | TC-0969 | Im Dashboard steht die Karte „Zum Startbildschirm hinzufügen" oben im Seitenfluss, auch wenn die App erst später dorthin gewechselt ist; „Lernpfad" und „Lektion erstellen" bleiben antippbar | | | |
-| TC-0970 | Einstellungen > Lernen („Fortschritt zurücksetzen") ist bis zum Seitenende antippbar, am Telefon und am Desktop | | | |
 | TC-0971 | „Nicht jetzt": die Karte kommt nach einem Neuladen nicht wieder (erst nach 7 Tagen); „Installieren" öffnet den Installationsdialog des Browsers | | | |
 
 #### TS-0109 App-Update als installierte iOS-PWA (#1357 / #1873) - PFLICHT
@@ -212,6 +219,8 @@
 
 #### TS-0110 „Was ist neu"-Hinweisfenster bleibt schließbar (#2266)
 
+> TC-0787 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 > Das "Was ist neu"-Fenster des Update-Banners im Desktop-/API-Modus
 > (`DesktopUpdateHost`) darf die Nutzerin nie einsperren, egal wie hoch die
 > Release- und Installationshinweise sind. Die Sichthöhe ist bei einem
@@ -223,7 +232,6 @@
 | TC-0784 | Im API-/Desktop-Modus mit verfügbarem Update im Banner „Was ist neu?" öffnen - das Fenster erscheint mit Titel, scrollbarem Inhalt und einem stets sichtbaren X in der Kopfzeile | | | |
 | TC-0785 | Lange Hinweise: der Inhalt scrollt; das X in der Kopfzeile und der „Schließen"-Knopf in der Fußzeile bleiben erreichbar (die Hinweise schieben die Aktionen nie aus dem Bild) | | | |
 | TC-0786 | Auf vier Wegen schließen, jeder wirkt: das X in der Kopfzeile, der „Schließen"-Knopf, die Escape-Taste und ein Klick auf den Hintergrund außerhalb der Karte | | | |
-| TC-0787 | Ein Klick INNERHALB der Karte schließt sie NICHT | | | |
 | TC-0788 | Kurzes Fenster / iOS-Standalone: das Fenster auf Hochformat-Höhe verkleinern (oder eine installierte iOS-Standalone-Ansicht) - das X bleibt fest in der Kopfzeile, während die Hinweise scrollen; das Fenster ist weiter über X, Escape und einen Hintergrund-Tipp schließbar. Mit eingeblendeter Bildschirmtastatur wiederholen | | | |
 | TC-0789 | Tastatur/Screenreader: der Fokus wandert beim Öffnen in das Fenster, Tab bleibt darin, und der Fokus kehrt beim Schließen zum „Was ist neu?"-Knopf zurück (keine Axe-Regression) | | | |
 
@@ -288,24 +296,25 @@
 
 ### TS-0138 Inhalte laden nichts von fremden Servern (#3803)
 
+> TC-0989, TC-0993 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 > Vorbereitung: eine Lektion als `.json` über Meine Inhalte → "Lektion importieren" einspielen, deren `resources` einen Eintrag vom Typ `youtube` mit einer `youtube.com/watch?v=`-Adresse tragen und deren Theorie-Schritt ein Bild `![Skizze](https://example.com/skizze.png)` enthält. In den Entwicklerwerkzeugen den Netzwerk-Reiter offen lassen.
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
 |----|----|----|----|----|
-| TC-0989 | Lektion bis zur Zusammenfassung spielen: die Video-Karte unter "Vertiefe das Thema" zeigt ein Video-Symbol statt eines Vorschaubilds, und das Netzwerk zeigt keine Anfrage an `img.youtube.com`. Ein Klick auf die Karte öffnet das Video auf YouTube in einem neuen Tab | | | |
 | TC-0990 | Theorie-Schritt: das Bild erscheint als Link mit Bild-Symbol und dem Text "Skizze", nicht als Bild; das Netzwerk zeigt keine Anfrage an `example.com`, bis der Link angeklickt wird (neuer Tab). Dasselbe gilt für ein Bild in einer Erklärung nach einer Übung und in einer KI-Antwort im Sitzungs-Chat | | | |
 | TC-0991 | Im Texteditor (z. B. Sitzung bewerten → Notiz) ein Bild von einer Webseite hineinkopieren: es wird nicht geladen, das Netzwerk zeigt keine Anfrage an den fremden Server | | | |
 | TC-0992 | Lektion erstellen, Hotspot-Übung: unter "Erweitert: Asset-Pfad verwenden" die Adresse `https://example.com/karte.png` eintragen. Statt des Bildes und der Zeichenfläche erscheint ein Link mit Bild-Symbol und dem Text "Stimulus-Bild"; das Netzwerk zeigt keine Anfrage an `example.com`, bis der Link angeklickt wird. Ein hochgeladenes Bild zeigt die Zeichenfläche wie bisher | | | |
-| TC-0993 | Ein Set mit eigenen Bildern (Bildauswahl-Übung mit Bildern aus `assets/`) zeigt seine Bilder wie bisher | | | |
 | TC-0994 | GitHub-Pages-Version im normalen Gebrauch: die Konsole zeigt keine Content-Security-Policy-Meldung, Inhalte laden aus den Repositories, KI-Antworten mit eigenem Schlüssel kommen an, und nach einem Neuladen ohne Netz startet die App weiterhin (Service Worker) | | | |
 
 ### TS-0140 LAN-Synchronisation trägt keine API-Schlüssel (#3854)
+
+> TC-1000 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 > Vorbereitung: Desktop-App im lokalen Netz mit einem gespeicherten Anthropic-Schlüssel; Browser-Version mit einem anderen gespeicherten Anthropic-Schlüssel, über Einstellungen > Synchronisation mit der Desktop-App gekoppelt. Im Browser die Entwicklerwerkzeuge mit dem Netzwerk-Reiter offen.
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
 |----|----|----|----|----|
-| TC-1000 | "Jetzt synchronisieren" drücken: keine Anfrage an `/api/sync/push` oder `/api/sync/pull` und keine Antwort darauf enthält einen der beiden Schlüssel oder ein Feld `api_key_`, und keine Anfrage pusht die Tabelle `api_key_backups` oder fragt sie an | | | |
 | TC-1001 | Nach dem Sync antwortet die KI im Browser weiterhin mit dem Browser-Schlüssel und in der Desktop-App weiterhin mit deren Schlüssel; Einstellungen > KI zeigt auf beiden Geräten den eigenen Schlüssel | | | |
 | TC-1002 | Auf beiden Geräten das Profilbild ändern, dann synchronisieren: der Konfliktdialog erscheint, beide Fassungen des Eintrags enthalten kein Feld `api_key_`, und "Intelligentes Zusammenführen (KI)" schickt dem KI-Anbieter keinen Schlüssel (Netzwerk-Reiter: Anfrage an den Anbieter) | | | |
 
@@ -318,6 +327,8 @@
 
 ### TS-0116 PRIO 10: Selektiver Datenexport - Sprachaufnahmen-Kategorie (#2840)
 
+> TC-1039, TC-1040 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 > Ort: Einstellungen > Daten > "Ausgewählte Daten exportieren".
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
@@ -325,8 +336,6 @@
 | TC-0809 | Gruppe „Medien" mit Kategorie „Sprachaufnahmen" ist sichtbar, standardmäßig NICHT angehakt (im Gegensatz zu Lernprojekte/Curricula/Fortschritt/Fächer, die vorausgewählt sind) | | | |
 | TC-0810 | Ohne Anhaken: exportierte Datei enthält KEINE `speech_recordings`-Zeilen, auch wenn welche vorhanden sind | | | |
 | TC-0811 | Anhaken + Export: die Datei enthält die `speech_recordings`-Zeilen des Nutzers | | | |
-| TC-1039 | Ein Backup zurückspielen, nachdem nach dem Backup eine Einstellung (z. B. das Theme) geändert wurde: die Einstellung kehrt auf den im Backup gespeicherten Wert zurück | | | |
-| TC-1040 | Ein Backup von einem anderen Gerät zurückspielen, auf dem Entwicklermodus und Diagnose-Protokoll aktiv waren: dieses Gerät behält sein eigenes Diagnose-Protokoll und seinen Schalter (das Protokoll des Backups steht nur in der Datei) | | | |
 | TC-1041 | Die Datei von Einstellungen > Daten > „Vollständiges Backup" und die Datei von „Backup erstellen" enthalten dieselben Blöcke: beide enthalten `local_storage`, `plugin_settings` und `ai_validation_results` | | | |
 
 ### TS-0117 PRIO 11: Preset-Avatar-Galerie (#2848)
@@ -345,16 +354,18 @@
 
 #### TS-0118 Foto-Zwischenspeicher beim Figuren-Wechsel (#2862)
 
+> TC-0819, TC-0822 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0819 | Foto hochladen und zuschneiden, dann eine Figur antippen: ein Bestätigungsdialog erscheint („Foto ersetzen?"); Abbrechen lässt Foto und Auswahl unverändert | | | |
 | TC-0820 | Bestätigen („Figur verwenden"): die Figur ist aktiv und unter der Galerie erscheint der Knopf „Foto wiederherstellen" | | | |
 | TC-0821 | „Foto wiederherstellen": das Foto ist zurück (Vorschau + Kopfleiste), der Knopf verschwindet | | | |
-| TC-0822 | Figur-zu-Figur-Wechsel: KEIN Dialog (nur ein echtes Foto wird geschützt) | | | |
 | TC-0823 | Nach Figur-Wahl ein NEUES Foto hochladen: der alte Zwischenspeicher ist geleert (kein Wiederherstellen-Knopf mit veraltetem Foto) | | | |
 | TC-0824 | Backup-Round-trip: mit gefülltem Zwischenspeicher Export → Wipe → Import; „Foto wiederherstellen" funktioniert weiterhin (beide Speicher-Modi) | | | |
 
 #### TS-0119 Avatar-Rahmen (#2850)
+
+> TC-0828 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 > Ort: Einstellungen > Allgemein > Profil, unter der Figuren-Galerie.
 
@@ -363,7 +374,6 @@
 | TC-0825 | Zeile „Avatar-Rahmen" mit 7 Optionen (Ohne, Bronze, Silber, Gold, Flamme, Stern, Akzent); gesperrte zeigen ein Schloss und die Bedingung („Ab Level 5", „Benötigt das 3-Tage-Serien-Abzeichen") | | | |
 | TC-0826 | Level-Freischaltung: mit ausreichendem Level ist der Rahmen wählbar; Auswahl legt den Ring sofort um die Vorschau UND den Avatar in der Kopfleiste (ohne Reload) | | | |
 | TC-0827 | XP-Kauf (Stern 150 / Akzent 300): Kauf-Knopf zeigt den Preis, erster Klick „Bestätigen", zweiter Klick zieht die XP ab (Kopfleisten-XP aktualisiert live), der Rahmen ist danach dauerhaft freigeschaltet und gewählt | | | |
-| TC-0828 | Zu wenig XP: der Kauf-Knopf ist deaktiviert, kein Abzug möglich | | | |
 | TC-0829 | Badge-Rahmen (Flamme): erst nach verdientem 3-Tage-Streak-Abzeichen wählbar | | | |
 | TC-0830 | Rahmen wirkt auf Foto-Avatare UND Preset-Figuren gleichermaßen; „Ohne" entfernt den Ring | | | |
 | TC-0831 | Backup-Round-trip: Rahmen wählen + einen kaufen, Export (`.alb`), Daten löschen, Import → Auswahl und Kauf sind wieder da | | | |
@@ -373,12 +383,12 @@
 
 ### TS-0120 Wiederholung: nur Fehler, keine Endlosrunde (#3170)
 
+> TC-0835, TC-0836 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0833 | Eine Lektion OHNE Fehler durchspielen: der Lernpfad zeigt für das Set und die Lektion KEIN „Fehler trainieren (N)", der Kopfzeilen-Badge „N fällig" und die Dashboard-Karte „Fällig zur Wiederholung" zählen diese Elemente nicht mit; `/review/<set>` meldet „Alles erledigt" | | | |
 | TC-0834 | Eine Lektion mit einigen Fehlern durchspielen: „Fehler trainieren (N)" zählt genau die falsch beantworteten Elemente (N), nicht alle gespielten; nie-falsche Elemente erscheinen in der Wiederholungssitzung nicht | | | |
-| TC-0835 | Wiederholungssitzung mit mehr fälligen Elementen als „Fragen pro Wiederholung": Untertitel „{gezeigt} von {fällig} Element(en)"; nach der Runde „Noch N fällig. Weitermachen?" nennt GENAU die noch nicht gespielten Elemente; „Weitere Runde" zeigt nur diese; danach ist Schluss („Alles erledigt"), kein „Weitere Runde" mehr, keine Endlosrunde | | | |
-| TC-0836 | Eine Zuordnungsübung, die mehrere fällige Elemente abdeckt (nur EINE Frage im Ablauf): der Untertitel zählt die abgedeckten ELEMENTE (also z. B. „3 Element(e)", nicht „1 von 3"), die Zusammenfassung „N von N korrigiert" rechnet auf derselben Basis, und nach der Runde bleibt nichts als „Noch N fällig" zurück | | | |
 | TC-0837 | Einstellungen > Lernen > Wiederholung: der neue Schalter „Auch fehlerfreie Elemente wiederholen" steht unter „Fragen pro Wiederholung", ist standardmäßig AUS und überlebt einen Reload | | | |
 | TC-0838 | Schalter EIN: nie-falsche Elemente kommen wieder nach 3 bzw. 7 Tagen in die Wiederholung (Badge, Dashboard-Karte, Sitzung). Enthält die Sitzung solche Elemente, sagt die Zusammenfassung „N von N gefestigt" mit der neutralen Trend-Zeile (kein „korrigiert", keine „Schwachstellen"); „Fehler trainieren (N)" zählt weiterhin nur Fehler | | | |
 | TC-0839 | Lernpfad-Status: eine fehlerfrei gespielte Lektion gilt bei AUS als gemeistert (beide Richtungen, SRS-Status „gemeistert", nicht ewig „fällig"); bei EIN gilt wieder die Drei-in-Folge-Regel | | | |
@@ -386,30 +396,28 @@
 
 ### TS-0121 Wiederholungssitzung auf der Runner-Hülle (EXP-052 Scheibe 1, #3169)
 
+> TC-0842, TC-0846, TC-0849 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0841 | `/review/<set>` mit fälligen Elementen öffnen: Kopf mit „Zurück zum Dashboard", Titel „Wiederholungssitzung" und dem Element-Untertitel; darunter der Fortschrittsbalken „Schritt 1 von N"; der Fuß sieht aus wie in einer Lektion (Chevron-Pfeil „Zurück" links, „Prüfen" mit Haken rechts), keine Pause, keine Optionen-Leiste | | | |
-| TC-0842 | „Zurück" ist auf dem ersten Schritt deaktiviert; nach „Weiter" führt es einen Schritt zurück im selben Durchlauf (nicht zum Dashboard) | | | |
 | TC-0923 | Wiederholung aus einer Lektion (#3499): eine Lektion abschließen, in der Zusammenfassung „Wiederholung" (Karte „Nächster Schritt" oder „Fehler üben") starten und die Runde beenden: der Endbildschirm bietet „Zurück zur Lektion" neben „Zurück zum Dashboard", und der Knopf führt zu genau dieser Lektion; auch nach einem Neuladen der Seite. Über das Dashboard gestartet: nur „Zurück zum Dashboard" | | | |
 | TC-1038 | Theorie in der Wiederholung (#4137): auf einem Schritt, dessen Herkunftslektion vor der Aufgabe einen Theorieteil hat, steht „Theorie nochmal lesen" (bei „Paare verbinden" in der oberen Knopfzeile neben „Wie funktioniert das?"); der Knopf öffnet einen Dialog mit dem Titel der Herkunftslektion und ihrer Theorie; Schließen (X oder Escape) führt zurück zum selben Schritt, eine schon begonnene Eingabe bleibt stehen, Zähler und Fortschritt ändern sich nicht. Ohne Theorie in der Herkunftslektion erscheint kein Knopf | | | |
 | TC-0843 | Enter in einer Lückentext-Antwort: erster Enter prüft, zweiter Enter geht weiter; ohne Antwort tut Enter nichts; mit ausgeschaltetem Enter-Kürzel (Einstellungen > Lernen) tut Enter nichts | | | |
 | TC-0844 | Am Telefon nach „Weiter" (oder Enter): die Ansicht springt an den Anfang des neuen Schritts (Kopf schiebt sich weg, Balken und Aufgabe sind sichtbar, kein abgeschnittener Anfang); Gerät drehen: die Aufgabe und der Fuß liegen wieder im Sichtfeld | | | |
 | TC-0845 | Zurück auf einen bereits beantworteten Schritt: die Antwort ist gesperrt (Lösung sichtbar, keine Eingabe), der Fuß zeigt „Weiter" statt „Prüfen", Enter geht weiter statt zu prüfen; in Statistik / Fehler trainieren zählt das Element danach GENAU EINMAL für diese Runde (kein zweiter Versuch durch erneutes Beantworten) | | | |
-| TC-0846 | Zurück auf einen NOCH NICHT beantworteten Schritt (z. B. nach einem Sprung nach vorn und wieder zurück): der Schritt bleibt beantwortbar, „Prüfen" ist da | | | |
 | TC-0847 | Hinweise aus einem früheren Durchlauf zählen nicht (#3196): in einer Lektion einen Tipp aufdecken, dann `/review/<set>` öffnen und dasselbe Element ohne Tipp beantworten: in der Statistik ist der Versuch NICHT als „mit Tipp" markiert; ein Tipp, der IN der Sitzung aufgedeckt wird, zählt weiterhin; „Weitere Runde" beginnt wieder ohne Tipp-Merker | | | |
 | TC-0848 | Zusammenfassung: unverändert (Auswertung, SRS-Hinweis, „Weitere Runde" bei Rest, Wiederkomm-Zeile); der Fuß zeigt dort nur „Zurück" (Rückblick auf den letzten, gesperrten Schritt) | | | |
-| TC-0849 | Ladezustand, „Alles erledigt", „Set nicht heruntergeladen" und Fehler zeigen dieselben Bildschirme wie zuvor (Zurück zum Dashboard bzw. Inhaltsbrowser öffnen) | | | |
 | TC-0850 | Beides im Browser-Modus (ohne Server) UND im Server-Modus prüfen | | | |
 
 ### TS-0122 Zufallsmodus auf der Runner-Hülle (EXP-052 Scheibe 2, #3169)
 
+> TC-0852, TC-0854, TC-0855 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0851 | `/shuffle-lesson/<set>` für ein heruntergeladenes Set mit mindestens zwei Lektionen öffnen: Kopf mit „Zurück zum Dashboard", Titel und Untertitel „N Fragen aus M Lektionen gemischt"; darunter der Fortschrittsbalken „Schritt 1 von N"; der Fuß sieht aus wie in einer Lektion (Chevron-Pfeil „Zurück" links, „Prüfen" mit Haken rechts), keine Pause, keine Optionen-Leiste | | | |
-| TC-0852 | NEU: „Zurück" ist auf dem ersten Schritt deaktiviert; nach „Weiter" führt es einen Schritt zurück im selben Durchlauf | | | |
 | TC-0853 | NEU: Zurück auf einen bereits beantworteten Schritt: die Antwort ist gesperrt (Lösung sichtbar, keine Eingabe), der Fuß zeigt „Weiter" statt „Prüfen", Enter geht weiter; in Statistik / Fehler trainieren zählt das Element danach GENAU EINMAL für diese Runde (erneutes Beantworten zeichnet keinen zweiten Versuch mehr auf, anders als bisher) | | | |
-| TC-0854 | Zurück auf einen NOCH NICHT beantworteten Schritt: bleibt beantwortbar, „Prüfen" ist da | | | |
-| TC-0855 | Enter: erster Enter prüft eine beantwortete Aufgabe, zweiter Enter geht weiter; ohne Antwort tut Enter nichts; mit ausgeschaltetem Enter-Kürzel (Einstellungen > Lernen) tut Enter nichts | | | |
 | TC-0856 | NEU, am Telefon: nach „Weiter" (oder Enter) springt die Ansicht an den Anfang des neuen Schritts; Gerät drehen: Aufgabe und Fuß liegen wieder im Sichtfeld | | | |
 | TC-0857 | Hinweise aus einem früheren Durchlauf zählen nicht (#3196): in einer Lektion einen Tipp aufdecken, dann den Zufallsmodus desselben Sets öffnen und das Element ohne Tipp beantworten: in der Statistik NICHT als „mit Tipp" markiert; ein Tipp IN der Sitzung zählt; „Nochmal mischen" beginnt wieder ohne Tipp-Merker und ohne gesperrte Schritte | | | |
 | TC-0858 | NEU: Erweiterungsaufgaben (z. B. Sprechen und Aufnehmen, Kategorisieren, Fehler korrigieren, Leseverständnis, Bewertetes Quiz) und Multiple Choice aus dem Set werden mitgemischt und mit „Prüfen" gespielt (bisher nur die Kernaufgaben) | | | |
@@ -419,15 +427,15 @@
 
 ### TS-0123 Endlosmodus auf der Runner-Hülle (EXP-052 Scheibe 2, #3169)
 
+> TC-0866, TC-0868 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0862 | `/endless-lesson/<set>` für ein heruntergeladenes Set öffnen: Kopf mit "Zurück zum Dashboard" und Titel "Endlos-Übung"; darunter die Statuszeile "m:ss \| N Karten \| K richtig (P%)"; die Uhr läuft | | | |
 | TC-0863 | NEU: die Statuszeile ist reine Anzeige (keine Knöpfe mehr darin); „Pause" und „Beenden" sitzen im Fuß links, „Prüfen" mit Haken rechts; es gibt KEIN „Zurück" (ein Strom hat keinen vorigen Schritt) | | | |
 | TC-0864 | NEU: „Pause" im Fuß: die Aufgabe verschwindet hinter „Pausiert - mach eine kurze Pause.", die Uhr steht, „Prüfen" ist weg, Enter tut nichts; derselbe Knopf (jetzt „Fortsetzen") setzt fort, eine halb eingegebene Antwort ist noch da, die Uhr läuft weiter | | | |
 | TC-0865 | „Beenden" (auch während der Pause) zeigt die Auswertung: Dauer, Karten, Richtig mit Prozent, erledigte Wiederholungen, neu gelernt, geübte Fehler, Übungs-XP; der einzige Knopf „Zurück zum Dashboard" hat den Fokus, Enter führt zum Dashboard; auf der Auswertung gibt es keinen Fuß | | | |
-| TC-0866 | Enter: erster Enter prüft, zweiter Enter holt die nächste Karte; ohne Antwort tut Enter nichts | | | |
 | TC-0867 | NEU, am Telefon: nach „Weiter" springt die Ansicht an den Anfang der neuen Karte; Gerät drehen: Karte und Fuß liegen wieder im Sichtfeld | | | |
-| TC-0868 | Kommt dieselbe Karte im Strom wieder, ist sie frisch beantwortbar (keine Sperre) und zählt als neuer Versuch | | | |
 | TC-0869 | Hinweise aus einem früheren Durchlauf zählen nicht (#3196): Tipp in einer Lektion aufdecken, dann den Endlosmodus öffnen und das Element ohne Tipp beantworten: in der Statistik NICHT als „mit Tipp" markiert | | | |
 | TC-0870 | NEU: Erweiterungsaufgaben und Multiple Choice aus dem Set kommen im Strom vor. Mit einem Set, das „Sprechen und Aufnehmen" enthält (z. B. adaptive-learner-content oder alc-dog-training): Karte erscheint, der Browser fragt nach dem Mikrofon, Aufnahme starten und stoppen, „Prüfen", dann „Weiter": der Strom läuft mit der nächsten Karte weiter (Visual Device Check auf einem echten Telefon) | | | |
 | TC-0871 | Ladezustand, „keine Aufgaben", „Set nicht heruntergeladen" und Fehler zeigen die gewohnten Bildschirme | | | |
@@ -435,38 +443,32 @@
 
 ### TS-0124 Adaptive Lektion auf der Runner-Hülle (EXP-052 Scheibe 3, #3169)
 
+> TC-0874, TC-0875, TC-0876, TC-0877, TC-0878, TC-0882 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0873 | `/adaptive-lesson/<set>` für ein Set mit aktiven Fehlern öffnen: Kopf mit „Zurück zum Dashboard" und dem Titel der Lektion; direkt unter dem Titel der Transparenzblock („Diese Lektion konzentriert sich auf: ..." und „Basierend auf N aktiven Fehler(n)"); darunter der Fortschrittsbalken „Schritt 1 von N"; der Fuß sieht aus wie in einer Lektion (Chevron-Pfeil „Zurück" links, bei einer Aufgabe „Prüfen" mit Haken rechts), keine Pause, keine Optionen-Leiste | | | |
-| TC-0874 | NEU (#3224): mit mindestens 3 aktiven Fehlern aus derselben Lektion beginnt die adaptive Lektion mit einer Theorieseite aus dieser Lektion: ihr Text mit Überschriften und Fettdruck, NICHT „Dieser Übung fehlt ein Übungstyp"; der Fuß zeigt nur „Weiter", kein „Prüfen"; „Weiter" (oder Enter) führt zur ersten Aufgabe, dort erscheint „Prüfen" | | | |
-| TC-0875 | „Zurück" ist auf dem ersten Schritt deaktiviert; nach „Weiter" führt es einen Schritt zurück im selben Durchlauf | | | |
-| TC-0876 | NEU: Enter (die adaptive Lektion hatte bisher kein Enter-Kürzel): erster Enter prüft eine beantwortete Aufgabe, zweiter Enter geht weiter; ohne Antwort tut Enter nichts; mit ausgeschaltetem Enter-Kürzel (Einstellungen > Lernen) tut Enter nichts | | | |
-| TC-0877 | NEU: Zurück auf einen bereits beantworteten Schritt: die Antwort ist gesperrt (Lösung sichtbar, keine Eingabe), der Fuß zeigt „Weiter" statt „Prüfen", Enter geht weiter; in Statistik / Fehler trainieren zählt das Element danach GENAU EINMAL für diese Runde (erneutes Beantworten zeichnet keinen zweiten Versuch mehr auf, anders als bisher) | | | |
-| TC-0878 | Zurück auf einen NOCH NICHT beantworteten Schritt: bleibt beantwortbar, „Prüfen" ist da | | | |
 | TC-0879 | NEU, am Telefon: nach „Weiter" (oder Enter) springt die Ansicht an den Anfang des neuen Schritts; Gerät drehen: Aufgabe und Fuß liegen wieder im Sichtfeld | | | |
 | TC-0880 | Hinweise aus einem früheren Durchlauf zählen nicht (#3196): in einer Lektion einen Tipp aufdecken, dann die adaptive Lektion desselben Sets öffnen und das Element ohne Tipp beantworten: in der Statistik NICHT als „mit Tipp" markiert; ein Tipp IN der Sitzung zählt | | | |
 | TC-0881 | Zusammenfassung unverändert: Punktzahl mit Prozent, die Zeile „Verbesserung: +N Element(e) in dieser Sitzung gemeistert!" wenn in der Sitzung Elemente gemeistert wurden, der SRS-Hinweis, „Zurück zum Dashboard", darunter „Als Offline-Lektion speichern"; der Fuß zeigt dort nur „Zurück" | | | |
-| TC-0882 | Ladezustand („Deine Fehler werden analysiert..."), „Noch nichts zum Anpassen" und „Set nicht heruntergeladen" zeigen die gewohnten Bildschirme; NEU: der Fehlerbildschirm ist der gemeinsame der Hülle (freundlicher Hinweis, den Rohfehler nur im Entwicklermodus, Knopf „Inhalts-Browser öffnen" statt „Zurück zum Dashboard") | | | |
 | TC-0883 | Beides im Browser-Modus (ohne Server) UND im Server-Modus prüfen | | | |
 
 ### TS-0125 Fehler wiederholen auf der Runner-Hülle (EXP-052 Scheibe 3, #3169)
 
+> TC-0885, TC-0886, TC-0887, TC-0888, TC-0892, TC-0894 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0884 | Eine Lektion mit mindestens zwei Fehlern beenden, in der Zusammenfassung „Fehler wiederholen" öffnen: Kopf mit „Zurück zur Lektion" und dem Titel „Fehler wiederholen: <Lektion>"; darunter der Fortschrittsbalken „Schritt 1 von N" (N = Zahl der falschen Aufgaben); der Fuß sieht aus wie in einer Lektion (Chevron-Pfeil „Zurück" links, „Prüfen" mit Haken rechts), keine Pause | | | |
-| TC-0885 | NEU: „Zurück" im Fuß (bisher gab es hier keins). Auf dem ersten Schritt deaktiviert; nach „Weiter" führt es einen Schritt zurück im selben Durchlauf, als reiner Rückblick | | | |
-| TC-0886 | NEU: Zurück auf einen bereits beantworteten Schritt: die Antwort ist gesperrt (Lösung sichtbar, keine Eingabe), der Fuß zeigt „Weiter" statt „Prüfen", Enter geht weiter; in Statistik / Fehler trainieren zählt das Element GENAU EINMAL für diese Runde (kein zweiter Versuch durch erneutes Beantworten) | | | |
-| TC-0887 | Zurück, BEVOR der aktuelle Schritt beantwortet ist, und wieder vor: dieser Schritt bleibt beantwortbar, „Prüfen" ist da | | | |
-| TC-0888 | Enter: erster Enter prüft eine beantwortete Aufgabe, zweiter Enter geht weiter; ohne Antwort tut Enter nichts | | | |
 | TC-0889 | NEU, am Telefon: nach „Weiter" (oder Enter) springt die Ansicht an den Anfang des neuen Schritts; Gerät drehen: Aufgabe und Fuß liegen wieder im Sichtfeld; ein sehr langes Wort im Lektionstitel bricht um, statt die Seite seitlich zu verbreitern (#2761) | | | |
 | TC-0890 | Hinweise aus einem früheren Durchlauf zählen nicht (#3196): einen in der Lektion aufgedeckten Tipp stempelt die Wiederholung NICHT als „mit Tipp"; ein Tipp, der in Runde eins aufgedeckt wird, zählt auch in der nächsten Runde („Nochmal?") noch | | | |
 | TC-0891 | Zusammenfassung: „X/Y jetzt richtig!"; alle richtig: „Alle Fehler korrigiert!" mit Konfetti, „Zurück zur Lektion" hat den Fokus, Enter führt zur Lektion; noch Fehler: „Noch N Fehler. Nochmal?" und „Zurück zur Lektion"; NEU: der Fuß zeigt dort „Zurück" (Rückblick auf den letzten, gesperrten Schritt) | | | |
-| TC-0892 | „Nochmal?" spielt NUR die noch falschen Aufgaben, und die sind wieder beantwortbar (nicht gesperrt), „Zurück" ist auf deren erstem Schritt deaktiviert | | | |
 | TC-0893 | Blitzrunde (#2888): Titel „Blitzrunde: <Set>", der Countdown-Ring steht direkt unter dem Titel und läuft pro Aufgabe; nach „Prüfen" hält er an; auf einem über „Zurück" wieder geöffneten, beantworteten Schritt läuft er nicht; „Zurück zur Lektion" und das Ende der Runde führen zur Set-Übersicht; eine gewöhnliche Wiederholung zeigt keinen Ring | | | |
-| TC-0894 | NEU: die Seite direkt aufrufen (Adresse neu laden, ohne Aufgaben): Titel „Fehler wiederholen", „Nichts zu wiederholen - ...", Knopf „Zurück zum Dashboard" (bisher „Inhalts-Browser öffnen") | | | |
 | TC-0895 | Beides im Browser-Modus (ohne Server) UND im Server-Modus prüfen | | | |
 
 ### TS-0144 Kompakter Kopf der Runner-Hülle am Telefon (#3173, #4098)
+
+> TC-1036 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
@@ -474,7 +476,6 @@
 | TC-1033 | „Optionen" antippen, dann noch einmal | Das Panel klappt auf und zeigt den Titel der Sitzung und den Untertitel, der die Elemente zählt; beim zweiten Tippen klappt es wieder zu. Der Pfeil am Knopf zeigt den Zustand | | | |
 | TC-1034 | Adaptive Lektion am Telefon öffnen, „Optionen" antippen | Im Panel steht der Transparenzblock (warum diese Elemente gewählt wurden); eingeklappt ist er nicht zu sehen | | | |
 | TC-1035 | Fehler wiederholen am Telefon öffnen, eine Textaufgabe antippen, so dass die Tastatur aufgeht | Links „Zurück zur Lektion", rechts „Optionen" mit dem Titel „Fehler wiederholen: <Lektion>"; mit offener Tastatur bleibt der Kopf einzeilig, das Eingabefeld bleibt sichtbar | | | |
-| TC-1036 | Dieselben Seiten am Desktop (breiter als 640 px) | Der volle Kopf wie bisher: Zurück-Knopf, Titel als Überschrift, Untertitel, bei der adaptiven Lektion der Transparenzblock; kein „Optionen" im Kopf | | | |
 | TC-1037 | Mit VoiceOver am Telefon die Überschriften der Seite durchgehen, „Optionen" zu und auf | Die Seite hat eine Überschrift mit dem Titel, auch bei zugeklapptem Panel; aufgeklappt wird der Titel nicht ein zweites Mal vorgelesen | | | |
 
 ### Session A: iPhone (iOS PWA/Standalone)
@@ -483,10 +484,10 @@
 
 #### TS-0002 A2. Mobile Scroll-to-Error (#2039, Visual-Device-Check vor Merge)
 
+> TC-0008, TC-0009 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
 |----|----|----|----|----|
-| TC-0008 | Formular mit Validierungsfehler ausserhalb des Viewports provozieren (langes Formular, Fehler oben, Abschicken von unten). | | | |
-| TC-0009 | Erwartet: automatischer Scroll zum ersten Fehlerfeld, Fehler sichtbar und fokussiert. | | | |
 | TC-0010 | Einmal Hochformat, einmal mit eingeblendeter Tastatur. | | | |
 
 #### TS-0003 A3. Rueckstands-Issues iOS
@@ -519,20 +520,22 @@
 
 #### TS-0006 A5. Wizard-Schritt-Reset (#2061, gemerged) - kurz, auch am Desktop möglich
 
+> TC-0021 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
 |----|----|----|----|----|
 | TC-0020 | Buch-Set öffnen, "Lektion bearbeiten", zu Schritt 2 navigieren. | | | |
-| TC-0021 | Im Dropdown ein anderes Kapitel wählen: Schritt 2 bleibt, Übungen der neuen Lektion erscheinen. | | | |
 | TC-0022 | Randfälle: Wechsel zu einer Lektion ohne Übungen, Rückwärtswechsel. | | | |
 
 #### TS-0007 A6. Lektionsreihenfolge verschieben (#2172, gemerged)
+
+> TC-0024 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 > Die Anzeigereihenfolge ist ein eigenes Feld; Verschieben ändert die Sortierung, nie die Identität einer Lektion. iOS-Standalone ist der heiklere Fall (Verschieben auf dem Telefon).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
 |----|----|----|----|----|
 | TC-0023 | In "Meine Inhalte" ein mehrlektionales (Buch-)Set aufklappen -> "Lektionen verwalten". | | | |
-| TC-0024 | Je Lektion sind Auf/Ab-Bedienelemente sichtbar. Beim ersten Eintrag ist "Auf" deaktiviert, beim letzten "Ab" deaktiviert (kein wirkungsloses Klicken). | | | |
 | TC-0025 | Nur mit der Tastatur bedienbar: mit Tab zum Auf/Ab-Element, mit Leertaste/Enter auslösen. Der Screenreader liest eine verstaendliche Bezeichnung ("Lektion X nach oben verschieben") und nach dem Verschieben die neue Position ("X ist jetzt an Position n von m"). | | | |
 | TC-0026 | Reihenfolge ist SOFORT gespeichert - keine gesonderte Speichern-Aktion. Seite neu laden (oder Set zu- und wieder aufklappen): die geänderte Reihenfolge bleibt. | | | |
 | TC-0027 | Wirkt auf die LERNFOLGE (#2212), nicht nur die Liste: nach dem Verschieben öffnet das Set mit der neuen ersten Lektion, und die Weiter-Navigation ("nächste Lektion") folgt der gewählten Reihenfolge - in beiden Speichermodi. | | | |

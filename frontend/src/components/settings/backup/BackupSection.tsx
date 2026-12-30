@@ -623,7 +623,7 @@ export default function BackupSection() {
         notify.warning(
           t(
             "backup.api_keys_skipped",
-            "API keys could not be imported. Please re-enter them in Settings > Integrations.",
+            "API keys could not be imported. Please re-enter them in Settings > AI.",
           ),
         );
       }

@@ -54,3 +54,20 @@ export function writeContentViewMode(mode: ContentViewMode): void {
     /* window unavailable (SSR / tests without jsdom) */
   }
 }
+
+/**
+ * The sets one view of "My content" lists (#4344).
+ *
+ * A source names every set it offers, downloaded or not. The list neither
+ * shows that state nor offers the download, so it holds only what is
+ * downloaded; the grid shows both and keeps the whole catalogue.
+ *
+ * @example
+ * setsForView(sets, "list"); // only sets with a cached version
+ */
+export function setsForView<T extends { cached_version: string | null }>(
+  sets: T[],
+  mode: ContentViewMode,
+): T[] {
+  return mode === "list" ? sets.filter((s) => s.cached_version !== null) : sets;
+}

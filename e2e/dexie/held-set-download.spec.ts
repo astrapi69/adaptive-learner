@@ -166,7 +166,7 @@ const PLACES = [
 ];
 
 for (const place of PLACES) {
-  test(`#4336: ${place.name} asks before it downloads a held set`, async ({
+  test(`TC-1055 (#4336): ${place.name} asks before it downloads a held set`, async ({
     page,
   }) => {
     const errors: string[] = [];

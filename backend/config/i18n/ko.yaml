@@ -90,6 +90,8 @@ nav:
   mode_badge_tooltip_content: "API 키가 설정되지 않았습니다 - 사전 제작된 콘텐츠만 사용합니다. AI 기능을 사용하려면 설정에서 키를 추가하세요."
   mode_badge_tooltip_ai: "AI 제공자가 설정되었습니다 - 연습 문제에 AI를 활용해 오답 보기와 힌트를 생성합니다. 콘텐츠 세트를 둘러보려면 누르세요."
   mode_badge_action: "콘텐츠 둘러보기"
+  theme_to_light: "라이트 테마로 전환"
+  theme_to_dark: "다크 테마로 전환"
 import:
   title: 대화 가져오기
   subtitle: ChatGPT, Claude 또는 Gemini와의 대화를 붙여넣거나 업로드하면 즉시 학습 인사이트를 얻을 수 있습니다.
@@ -1147,7 +1149,7 @@ backup:
   restored_inserted: '삽입: {{n}}'
   restored_updated: '업데이트: {{n}}'
   restored_skipped: '건너뜀: {{n}}'
-  api_keys_skipped: "API 키를 가져올 수 없습니다. 설정 > 통합에서 다시 입력하세요."
+  api_keys_skipped: "API 키를 가져올 수 없습니다. 설정 > AI에서 다시 입력하세요."
   restored_errors: '오류: {{n}}'
   col_inserted: '삽입'
   col_updated: '갱신'
@@ -2565,6 +2567,10 @@ content:
     restart_cancel: '취소'
     restore_result: '복습 카드 {applied}개를 다시 연결했습니다({skipped}개는 이미 올바른 상태였습니다).'
     restore_unmapped: '레슨이 다시 변경되어 {unmapped}개 카드는 다시 연결할 수 없었습니다. 변경하지 않고 그대로 두었습니다.'
+    unmapped_title: '복습 카드가 수정된 레슨과 더 이상 일치하지 않습니다'
+    unmapped_message: '일본어, 한국어, 중국어(A1) 일부 레슨을 여러 번 수정했습니다. 아래에 표시된 수의 복습 카드는 더 이상 어떤 연습 문제와도 일치하지 않아 예약되지 않습니다. 레슨을 다시 학습하면 새 카드가 만들어지며, 세트를 처음부터 다시 시작할 수도 있습니다.'
+    unmapped_cards: '더 이상 연결할 수 없는 카드: {count}'
+    unmapped_dismiss: '확인'
     restart_result: '세트가 초기화되었습니다. 처음부터 시작할 수 있습니다.'
     working: '처리 중…'
     failed: '문제가 발생했습니다. 아무것도 변경되지 않았습니다. 다시 시도해 주세요.'
@@ -2579,6 +2585,7 @@ content:
   filter_menu:
     status: "상태"
     source: "소스"
+  none_downloaded: "아직 다운로드한 세트가 없습니다."
   filter_empty: "활성 필터와 일치하는 세트가 없습니다."
   filter_reset: "필터 초기화"
   view:
@@ -2659,8 +2666,8 @@ content:
   import_lesson:
     button: "레슨 가져오기"
     modal_title: "레슨 가져오기"
-    choose_file: ".json, .zip 또는 .txt 파일 선택"
-    invalid: "잘못된 파일"
+    choose_file: "또는 .json, .zip, .txt 파일 선택"
+    invalid: "가져올 수 없음"
     preview: "{title} · {lang} · 레슨 {lessons}개 · 연습 {exercises}개"
     import: "가져오기"
     imported: "레슨을 가져왔습니다."
@@ -2671,6 +2678,26 @@ content:
     copy: "사본으로 가져오기"
     copy_suffix: "사본"
     skipped: "{n}개의 레슨이 검증에 실패하여 건너뛰었습니다."
+    step: "{n}/3단계: {name}"
+    step_insert: "붙여넣기"
+    step_check: "확인"
+    step_done: "완료"
+    paste_label: "레슨 붙여넣기"
+    paste_hint: "AI의 답변 전체를 복사해 여기에 붙여넣으세요. 코드 앞뒤에 다른 글이 있어도 괜찮습니다."
+    paste_button: "클립보드에서 붙여넣기"
+    paste_blocked: "브라우저가 클립보드 읽기를 허용하지 않습니다. 입력란을 탭하고 그곳에 붙여넣으세요."
+    check: "확인"
+    truncated: "답변이 중간에 끊겼습니다. AI에게 레슨 전체를 요청하세요."
+    looks_like_table: "완성된 레슨이 아니라 표로 보입니다."
+    continue_table: "표 가져오기에서 계속"
+    looks_like_text: "완성된 레슨이 아니라 일반 글입니다. \"레슨 만들기\"에서 AI가 레슨으로 바꿀 수 있으며, AI 키가 필요합니다."
+    continue_text: "레슨 만들기에서 계속"
+    unknown: "레슨을 찾지 못했습니다. JSON 형식의 레슨, 텍스트 형식의 세트, 표 또는 더 긴 글을 붙여넣을 수 있습니다."
+    copy_message: "AI에게 보낼 메시지 복사"
+    message_copied: "메시지를 복사했습니다."
+    message_for_ai: "Adaptive Learner가 레슨을 가져오지 못했습니다: {error} 이 문제를 고치고 전체 JSON으로 답해 주세요."
+    done_body: "\"{title}\"이(가) 이제 내 레슨에 있습니다."
+    open: "레슨 열기"
   import_table:
     button: "표 가져오기"
     modal_title: "표 하나 가져오기"
@@ -2730,6 +2757,7 @@ content:
     from_analysis: "분석에서"
     from_adaptive: "적응형 레슨에서"
     from_imported: "가져옴"
+    from_authored: "직접 만듦"
     play: "재생"
     edit: "편집"
     delete: "삭제"
@@ -2891,6 +2919,7 @@ content:
   updates_badge_action: "콘텐츠 보기"
   intro: "API 키 없이 사용할 수 있는 사전 제작 레슨 세트입니다. 다운로드한 항목은 로컬에 캐시되며 첫 다운로드 후에는 오프라인에서도 작동합니다."
   sources: "출처"
+  lesson: "레슨"
   lessons: "레슨"
   loading: "콘텐츠 세트를 불러오는 중…"
   empty: "아직 사용 가능한 콘텐츠 세트가 없습니다. 네트워크 연결을 확인하고 새로고침하거나, 설정에서 출처를 구성하세요."
@@ -3210,6 +3239,7 @@ missions:
 
 create_lesson:
   book:
+    carried_text: "붙여넣은 글은 그대로 보관되어 있습니다. 제목을 입력하고 계속하면 다음 단계의 입력란에 들어 있습니다."
     rights_hint: "권리를 보유한 텍스트 또는 개인적 용도의 텍스트만 붙여넣거나 업로드하세요."
     heading: "텍스트에서 레슨 만들기"
     intro: "교과서의 한 섹션(예: 한 장)을 붙여넣으세요. AI가 이를 자신의 말로 이론으로 다시 쓰고 연습문제를 생성합니다. 다른 섹션을 추가하려면 마법사를 다시 실행하세요."
@@ -4481,6 +4511,7 @@ set_summary:
   no_errors: "기록된 오답이 없습니다. 훌륭해요!"
   lesson_errors: "오답 {count}개"
   practice_errors: "오답 연습"
+  practice_none_open: "지금은 남은 오답이 없습니다."
   back_to_set: "세트로 돌아가기"
   element_type:
     vocabulary: "어휘"

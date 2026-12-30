@@ -50,16 +50,14 @@ make install
 παλαιότερα κλειδιά. Η πηγή εκτίθεται στο UI ως πεδίο `key_source_*` στο
 `UserSettingsOut`.
 
-Το ένα υποχρεωτικό μυστικό είναι το `ADAPTIVE_LEARNER_SECRET_KEY` -
-χρησιμοποιείται για κρυπτογράφηση API keys χρηστών κατά ανάπαυση με
-Fernet. Παράγαγέ ένα με
-`python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`.
-Τρία μέρη για να το τοποθετήσεις (υψηλότερη προτεραιότητα κερδίζει):
-μεταβλητή περιβάλλοντος `ADAPTIVE_LEARNER_SECRET_KEY`, `secret_key:`
-στο `secrets.yaml`, ή `make dev-secret` για εφάπαξ κλειδί ανάπτυξης.
-Η εφαρμογή αποτυγχάνει σκληρά κατά εκκίνηση αν το κλειδί δεν έχει οριστεί
-(χωρίς παγίδα σιωπηλά-δημιουργημένης-προεπιλογής - δες
-[docs/configuration.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/configuration.md)).
+Το κλειδί που κρυπτογραφεί τα API keys των χρηστών κατά ανάπαυση
+(Fernet) δεν χρειάζεται ρύθμιση: η εφαρμογή το δημιουργεί στην πρώτη
+εκκίνηση και το κρατά στο `secret.key`, στον κατάλογο ρυθμίσεων. Για να
+φέρεις ένα υπάρχον κλειδί, όρισε το `ADAPTIVE_LEARNER_SECRET_KEY` ή το
+`secret_key:` στο `secrets.yaml` πριν από την πρώτη εκκίνηση· μόλις
+υπάρχει το `secret.key`, υπερισχύει και των δύο. Το `make dev` περνά δικό
+του κλειδί ανάπτυξης, που το γράφει το `make dev-secret`. Δες
+[docs/configuration.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/configuration.md).
 
 ## Εκτέλεση
 

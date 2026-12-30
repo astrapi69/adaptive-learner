@@ -78,7 +78,7 @@ async function sendFirstSet(page: Page): Promise<SharedFile> {
 }
 
 test.describe("Send an own set (#4249)", () => {
-    test("Chromium: shares a .txt that imports as the same set", async ({page}) => {
+    test("TC-1066: Chromium shares a .txt that imports as the same set", async ({page}) => {
         await stubShareSheet(page);
         await saveLesson(page, "E2E Senden");
         const file = await sendFirstSet(page);
@@ -93,6 +93,7 @@ test.describe("Send an own set (#4249)", () => {
         });
         await expect(page.getByTestId("import-lesson-preview")).toContainText("E2E Senden");
         await page.getByTestId("import-lesson-confirm").click();
+        await page.getByTestId("import-lesson-close").click();
         await expect(page.getByTestId("import-lesson-modal")).toHaveCount(0, {timeout: 15000});
         await expect(page.locator('[data-testid="content-my-lessons-list"] > li')).toHaveCount(2, {timeout: 15000});
     });
@@ -103,7 +104,7 @@ test.describe("Send an own set (#4249)", () => {
                 "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
         });
 
-        test("shares the set ZIP", async ({page}) => {
+        test("TC-1057: shares the set ZIP", async ({page}) => {
             await stubShareSheet(page);
             await saveLesson(page, "E2E Senden");
             const file = await sendFirstSet(page);
@@ -113,7 +114,7 @@ test.describe("Send an own set (#4249)", () => {
         });
     });
 
-    test("stays visible but disabled where files cannot be shared", async ({page}) => {
+    test("TC-1058: stays visible but disabled where files cannot be shared", async ({page}) => {
         await page.addInitScript(() => {
             Object.defineProperty(navigator, "share", {configurable: true, value: undefined});
             Object.defineProperty(navigator, "canShare", {configurable: true, value: undefined});
@@ -124,5 +125,24 @@ test.describe("Send an own set (#4249)", () => {
         await expect(send).toBeVisible();
         await expect(send).toBeDisabled();
         await expect(send).toHaveAttribute("title", /.+/);
+
+        // A tooltip appears only for the element under the pointer (#4339).
+        const look = () =>
+            send.evaluate((button) => {
+                const {backgroundColor, color} = getComputedStyle(button);
+                return {backgroundColor, color};
+            });
+        await send.scrollIntoViewIfNeeded();
+        const atRest = await look();
+        const box = (await send.boundingBox())!;
+        const centre = {x: box.x + box.width / 2, y: box.y + box.height / 2};
+        await page.mouse.move(centre.x, centre.y);
+        const titleUnderPointer = await page.evaluate(
+            ({x, y}) => document.elementFromPoint(x, y)?.closest("[title]")?.getAttribute("title"),
+            centre,
+        );
+        expect(titleUnderPointer).toBe(await send.getAttribute("title"));
+        await page.waitForTimeout(300);
+        expect(await look()).toEqual(atRest);
     });
 });

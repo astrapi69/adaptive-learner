@@ -70,7 +70,7 @@ async function tagNames(page: Page): Promise<string[]> {
 }
 
 test.describe("Backup - reset to the backup through the dialog (Dexie, #3787)", () => {
-    test("choose, cancel, choose, confirm: the device ends up as the backup", async ({page}) => {
+    test("TC-1015: choose, cancel, choose, confirm: the device ends up as the backup", async ({page}) => {
         test.setTimeout(90_000);
         const errors: string[] = [];
         page.on("pageerror", (e) => errors.push(e.message));

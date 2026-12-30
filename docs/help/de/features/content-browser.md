@@ -41,7 +41,9 @@ Sätze dargestellt werden:
   scrollen lässt, besonders auf dem Handy. Das ist die
   **Voreinstellung**.
 - **Kacheln (Grid)** - die reichere Baumansicht
-  *Quellsprache → Zielsprache → Niveau*.
+  *Quellsprache → Zielsprache → Niveau*. Sie zeigt auch die Sätze
+  deiner Quellen, die du noch nicht heruntergeladen hast, mit einem
+  Knopf zum Herunterladen.
 
 Deine Wahl ist eine **globale Ansicht-Einstellung**: Sie gilt für
 *Meine Inhalte* und *Entdecken* gleichermaßen und wird über Besuche

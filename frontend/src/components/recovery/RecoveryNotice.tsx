@@ -5,6 +5,8 @@
  * learner's data, and it disappears on its own once a set is relinked or reset
  * (the assessment re-reads live data). No decision store is needed: undecided ->
  * the notice stays; decided -> the state it detected is gone, so it vanishes.
+ * The one exception are cards that cannot be relinked at all (#4365): nothing
+ * can remove that state, so the learner confirms having read it.
  *
  * Two user-triggered paths per affected set, never automatic (#2161):
  *   - Relink (restore): re-key the orphaned review cards to the corrected
@@ -21,6 +23,7 @@ import { useI18n } from "../../hooks/ui/useI18n";
 import { exportBackupNow } from "../../lib/backup/exportBackupNow";
 import { readLearnerState } from "../../lib/learning/learnerState";
 import {
+  acknowledgeUnmapped,
   assessJkzRecovery,
   restartRecoverySet,
   restoreRecoverySet,
@@ -65,7 +68,10 @@ export default function RecoveryNotice() {
     }
   }, [t]);
 
-  if (!assessment || assessment.affectedSets.length === 0) return null;
+  if (!assessment) return null;
+  const { affectedSets, unmappedSets, unmappableBySet } = assessment;
+  if (affectedSets.length + unmappedSets.length === 0) return null;
+  const canRelink = affectedSets.length > 0;
 
   return (
     <section
@@ -75,16 +81,26 @@ export default function RecoveryNotice() {
       data-testid="recovery-notice"
     >
       <h2 className="m-0 mb-1 text-base font-semibold text-fg-primary">
-        {t(
-          "content.recovery.title",
-          "Restore review progress for corrected lessons",
-        )}
+        {canRelink
+          ? t(
+              "content.recovery.title",
+              "Restore review progress for corrected lessons",
+            )
+          : t(
+              "content.recovery.unmapped_title",
+              "Review cards no longer match the corrected lessons",
+            )}
       </h2>
       <p className="m-0 mb-3">
-        {t(
-          "content.recovery.message",
-          "We corrected some lessons. Review cards for the changed items no longer match.",
-        )}
+        {canRelink
+          ? t(
+              "content.recovery.message",
+              "We corrected some lessons. Review cards for the changed items no longer match.",
+            )
+          : t(
+              "content.recovery.unmapped_message",
+              "We corrected some lessons more than once. The review cards counted below no longer match any exercise.",
+            )}
       </p>
 
       <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -108,12 +124,25 @@ export default function RecoveryNotice() {
       </div>
 
       <ul className="m-0 flex list-none flex-col gap-2 p-0">
-        {assessment.affectedSets.map((setId) => (
+        {affectedSets.map((setId) => (
           <RecoverySetRow
             key={setId}
             setId={setId}
             cardCount={assessment.remapsBySet[setId]?.length ?? 0}
             onRestore={() => restoreRecoverySet(setId)}
+            onRestart={() => restartRecoverySet(setId)}
+            onDone={refresh}
+            t={t}
+          />
+        ))}
+        {unmappedSets.map((setId) => (
+          <RecoverySetRow
+            key={setId}
+            setId={setId}
+            cardCount={unmappableBySet[setId]}
+            onAcknowledge={() =>
+              acknowledgeUnmapped(setId, unmappableBySet[setId])
+            }
             onRestart={() => restartRecoverySet(setId)}
             onDone={refresh}
             t={t}

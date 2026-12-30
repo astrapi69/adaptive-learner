@@ -507,6 +507,10 @@ D'autres gates de PR ont leur propre workflow :
   dans `frontend/src/i18n/unused-catalog-keys.ts`), dans un seul ticket de
   suivi ; chaque clé y est une candidate, vérifiée une par une avant
   suppression
+- `unknown-reads.yml` - rapport de nuit des fichiers du dépôt qu'un
+  test backend ouvre alors qu'une pull request qui les modifie
+  n'exécuterait pas ce test (`scripts/report_unknown_reads.py`), dans
+  un seul ticket de suivi
 
 `.github/workflows/release-gate.yml` s'exécute au push d'un tag : il
 vérifie que les versions épinglées sont synchronisées dans tous les

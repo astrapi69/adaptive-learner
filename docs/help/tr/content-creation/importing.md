@@ -142,31 +142,31 @@ Aşağıdaki örnek dersin biçimini tam olarak kullan: aynı alan adları, baş
 
 Biçimin tam açıklamasına bağlantılar içeren daha ayrıntılı bir istem [Yapay zeka ile ders oluşturma](ai-authoring.md) altındadır.
 
-### 2. adım: yanıtı dosya olarak kaydet
+### 2. adım: yanıtı kopyala
 
-1. Sohbette kod bloğunun kopyalama düğmesine tıkla.
-2. Metni düz bir metin düzenleyiciye yapıştır (Not Defteri, düz metin modunda TextEdit, Kate).
-3. Dosya `{` ile başlamalı ve `}` ile bitmelidir. Önündeki ve arkasındaki her şeyi sil, üç ters tırnağı da.
-4. Dosyayı `kafe.json` olarak kaydet.
+Yapay zekanın yanıtının tamamını kopyala. Kod bloğundan önceki ve sonraki metin sorun olmaz.
 
 ### 3. adım: içe aktar
 
 1. **İçerik > İçe aktar** sayfasını aç ve **Ders içe aktar** düğmesine tıkla.
-2. Dosyayı seç. Uygulama herhangi bir şey kaydetmeden önce onu denetler. Örnek için şunu gösterir: `Kafede · ES · 1 ders · 5 alıştırma`.
-3. **İçe aktar** düğmesine tıkla. Ders artık aynı sayfada **Derslerim** altında durur. **Oyna** onu başlatır, **Düzenle** onu Ders Oluşturucu'da açar.
+2. **Panodan yapıştır** düğmesine tıkla; uygulama metni hemen denetler. Tarayıcı panonun okunmasına izin vermiyorsa alana dokun, metni oraya yapıştır ve **Kontrol et** düğmesine tıkla. Bunun yerine kayıtlı bir `.json` ya da `.txt` dosyası da seçebilirsin.
+3. Uygulama herhangi bir şey kaydetmeden önce metni denetler. Örnek için şunu gösterir: `Kafede · ES · 1 ders · 5 alıştırma`.
+4. **İçe aktar** düğmesine tıkla. **Dersi aç** dersi başlatır. Ders artık aynı sayfada **Derslerim** altında durur. **Oyna** onu başlatır, **Düzenle** onu Ders Oluşturucu'da açar.
 
 Dersle öğrenmeden önce onu bir kez oku. Bir yapay zeka hata yapabilir ve uygulama yalnızca biçimi denetler, içeriğin doğru olup olmadığını değil.
 
-### Uygulama "Geçersiz dosya" derse
+### Uygulama "İçe aktarılamıyor" derse
 
-Mesaj ilk sorunu belirtir. Onu aynı sohbete kopyala ve şunu yaz: "Uygulama bu hatayı bildiriyor. Düzelt ve JSON'un tamamıyla yanıt ver."
+Mesaj ilk sorunu İngilizce olarak belirtir. **Yapay zekâ için mesajı kopyala** düğmesine tıkla, mesajı aynı sohbete yapıştır ve düzeltilmiş yanıtı yeniden uygulamadaki alana koy.
 
-| Mesajda yazan | Anlamı | Ne yapmalı |
-|---|---|---|
-| `invalid JSON`, en başta beklenmeyen bir karakter | `{` işaretinden önce metin ya da ters tırnak var. | İlk `{` işaretinden önceki ve son `}` işaretinden sonraki her şeyi sil. |
-| `invalid JSON`, kapanmamış metin ya da beklenmeyen son | Yanıt yarıda kesildi. | Yapay zekadan dersin tamamını ya da daha kısa bir ders iste. |
-| `exercise references unknown card 'cuentas'` | Bir alıştırma, `cards` altında olmayan bir kartı gösteriyor. | Mesajı yapay zekaya ver. |
-| Başka bir alan adı ya da yol, örneğin `/steps/1/exercise/...` | O yerde bir alan eksik ya da yanlış. `/steps/1` ikinci adımdır; sayma 0'dan başlar. | Mesajı yapay zekaya ver. |
+| Mesajda yazan | Ne yapmalı |
+|---|---|
+| Yanıt eksik. | Yanıt yarıda kesildi. Yapay zekadan dersin tamamını ya da daha kısa bir ders iste. |
+| Bu, tamamlanmış bir derse değil, bir tabloya benziyor. | Bir tablo yapıştırdın. **Tablo içe aktarmada devam et** düğmesine tıkla. |
+| Bu düz metin, tamamlanmış bir ders değil. | Düz metin yapıştırdın. **Ders oluştur bölümünde devam et** ile uygulamadaki yapay zeka bundan bir ders yapar; bunun için bir yapay zeka anahtarı gerekir. Ya da sohbet yapay zekasından JSON'u iste. |
+| `invalid JSON: ...` | Metin bir yerde biçimi bozuyor, örneğin bir virgül eksik. Mesajı yapay zekaya ver. |
+| `exercise references unknown card 'cuentas'` | Bir alıştırma, `cards` altında olmayan bir kartı gösteriyor. Mesajı yapay zekaya ver. |
+| Başka bir alan adı ya da yol, örneğin `/steps/1/exercise/...` | O yerde bir alan eksik ya da yanlış. `/steps/1` ikinci adımdır; sayma 0'dan başlar. Mesajı yapay zekaya ver. |
 
 Düzeltilmiş bir dersi aynı başlıkla içe aktarırsan uygulama sorar: **Üzerine yaz** ilk sürümün yerine geçer, **Kopya olarak içe aktar** ikisini de tutar. Kopya, öğrenme ilerlemesi olmadan başlar.
 
@@ -223,7 +223,7 @@ Excel, LibreOffice ve Google Sheets tabloları da aynı şekilde çalışır: h�
 Başka bir öğrenen bir dersi **Dışa aktar**, **Set olarak dışa aktar** ya da **Gönder** ile iletir (bkz. [Derslerim](../user-guide/my-lessons.md)). Sana bir `.json`, `.zip` ya da `.txt` dosyası gelir.
 
 1. Dosyayı kaydet. Bir `.zip` dosyasını açma.
-2. **İçerik > İçe aktar** sayfasını aç, **Ders içe aktar** düğmesine tıkla ve dosyayı seç.
+2. **İçerik > İçe aktar** sayfasını aç, **Ders içe aktar** düğmesine tıkla ve dosyayı seç. Dersi metin olarak aldıysan yapıştır.
 3. Önizlemeyi denetle ve **İçe aktar** düğmesine tıkla.
 
 Bir setin tek tek dersleri biçime uymuyorsa uygulama kaç tanesini atladığını söyler ve diğerlerini içe aktarır.

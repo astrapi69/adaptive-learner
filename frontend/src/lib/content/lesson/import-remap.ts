@@ -1,7 +1,7 @@
 /**
  * #2592 — carry per-element SRS/error history across an IMPORT-OVERWRITE.
  *
- * ``ImportLessonModal.overwrite()`` is the third entry point that replaces a
+ * The overwrite of ``importLessonSet`` is the third entry point that replaces a
  * set's content in place, and it was the last one still doing it blind. On a
  * set-id collision the learner confirms "Overwrite" and ``saveUserSet``
  * replaces the content directly — no peek-old-vs-new, no remap step. A
@@ -169,7 +169,7 @@ export async function applyImportOverwritePlan(
 }
 
 /**
- * ``ImportLessonModal.overwrite()``'s call site: plan the carry-over from the
+ * The overwrite step of ``importLessonSet``: plan the carry-over from the
  * still-stored version and return the step that applies it once the overwrite
  * has succeeded.
  *

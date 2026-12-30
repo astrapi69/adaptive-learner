@@ -49,13 +49,13 @@ Kurallar:
 
 ## Dersi uygulamada kullan
 
-1. Yapay zekanın yanıtındaki kod bloğunun içeriğini, önündeki ve arkasındaki üç ters tırnak olmadan kopyala ve adı `.json` ile biten bir dosya olarak kaydet, örneğin `ders.json`.
-2. Uygulamada **İçe aktar** (`/import`) sayfasını aç ve **Ders içe aktar** düğmesine tıkla. Dosyayı seç.
-3. Uygulama, herhangi bir şey kaydetmeden önce dosyayı ders biçimine göre denetler. Dosya uyuyorsa bir önizleme başlığı, dili ve alıştırma sayısını gösterir; **İçe aktar** düğmesine tıkla. Ders aynı sayfada **Derslerim** altında görünür; oynatmaya ve ders oluşturma sihirbazında düzenlemeye hazırdır.
+1. Yapay zekanın yanıtının tamamını kopyala. Kod bloğundan önceki ve sonraki metin sorun olmaz.
+2. Uygulamada **İçe aktar** (`/import`) sayfasını aç, **Ders içe aktar** düğmesine, ardından **Panodan yapıştır** düğmesine tıkla. Tarayıcı buna izin vermezse alana dokun, metni oraya yapıştır ve **Kontrol et** düğmesine tıkla. Bunun yerine kayıtlı bir `.json` veya `.txt` dosyası da seçebilirsin.
+3. Uygulama, herhangi bir şey kaydetmeden önce metni ders biçimine göre denetler. Metin uyuyorsa bir önizleme başlığı, dili ve alıştırma sayısını gösterir; **İçe aktar** düğmesine tıkla. Ardından **Dersi aç** dersi başlatır. Ders aynı sayfada **Derslerim** altında da durur; oynatmaya ve ders oluşturma sihirbazında düzenlemeye hazırdır.
 
-Dosya biçime uymuyorsa uygulama **Geçersiz dosya** gösterir ve bulduğu ilk sorunun teknik bir açıklamasını verir, örneğin eksik bir alan ya da derste olmayan bir kartı gösteren bir alıştırma. Bu mesajı sohbete yapıştır ve yapay zekadan dosyayı düzeltmesini iste. Düzeltilmiş dosyayı içe aktardığında uygulama bu başlıkta bir dersin zaten var olduğunu görür ve **Üzerine yaz** mı yoksa **Kopya olarak içe aktar** mı istediğini sorar.
+Metin biçime uymuyorsa uygulama **İçe aktarılamıyor** gösterir ve bulduğu ilk sorunun teknik bir açıklamasını verir, örneğin eksik bir alan ya da derste olmayan bir kartı gösteren bir alıştırma. Yanıtın sonu eksikse yanıtın tamamlanmamış olduğunu söyler. **Yapay zekâ için mesajı kopyala** düğmesine tıkla, mesajı sohbete yapıştır ve düzeltilmiş yanıtı aynı alana koy. Bu başlıkta bir dersi daha önce içe aktardıysan uygulama **Üzerine yaz** mı yoksa **Kopya olarak içe aktar** mı istediğini sorar.
 
-Bir `.json` dosyası bir ders içerir. **Derslerim** altında birden çok dersini tek bir sette birleştirebilirsin, bkz. [Derslerim](../user-guide/my-lessons.md). Dersleri başkalarına indirilecek bir set olarak sunmak için kendi içerik reposuna koy, bkz. [Birden Çok İçerik Repository'si](../features/content-repos.md).
+Yanıt birden çok ders içeriyorsa uygulama onları tek bir set olarak birlikte içe aktarır. **Derslerim** altında birden çok dersini tek bir sette birleştirebilirsin, bkz. [Derslerim](../user-guide/my-lessons.md). Dersleri başkalarına indirilecek bir set olarak sunmak için kendi içerik reposuna koy, bkz. [Birden Çok İçerik Repository'si](../features/content-repos.md).
 
 ## İlgili sayfalar
 

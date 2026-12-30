@@ -173,15 +173,17 @@ Todos los caminos de importación, con ejemplos para copiar y también para
 lecciones y listas de vocabulario de una IA de chat, están en
 [Importar lecciones](../content-creation/importing.md). En resumen:
 
-En la página **Importar**, haz clic en **Importar lección**, elige una
-lección `.json` o un conjunto en `.zip` o `.txt`, y la app lo valida y
-muestra una vista previa. Confirma para añadirlo a Mis lecciones. Si el archivo no es válido, verás un motivo específico en
-lugar de una importación rota.
+En la página **Importar**, haz clic en **Importar lección**. Pega la
+lección o elige una lección `.json` o un conjunto `.zip` o `.txt`. La
+aplicación la valida y muestra una vista previa. Confirma para añadirla
+a Mis lecciones. Si no es válida, verás un motivo específico en lugar de
+una importación rota.
 
 Esto cierra el ciclo: un aprendiz exporta una lección, otro la
 importa y la reproduce - completamente sin conexión.
 
-Una lección escrita por una IA de chat se importa de la misma forma,
-como archivo `.json`. [Crear lecciones con una IA](../content-creation/ai-authoring.md)
+Una lección escrita por una IA de chat se importa de la misma forma:
+copia la respuesta completa y pégala. [Crear lecciones con una IA](../content-creation/ai-authoring.md)
 contiene el prompt para copiar y los pasos desde la respuesta de la
-IA hasta la lección importada.
+IA hasta la lección importada. Si pegas una tabla, la aplicación ofrece
+continuar en **Importar tabla**.

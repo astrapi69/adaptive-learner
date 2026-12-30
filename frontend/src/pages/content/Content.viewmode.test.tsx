@@ -139,3 +139,50 @@ describe("Content page view-mode switch", () => {
     expect(screen.queryByTestId("content-tree")).not.toBeInTheDocument();
   });
 });
+
+/** A source lists it, the learner never downloaded it (both storage modes). */
+const NOT_DOWNLOADED = {
+  ...SAMPLE_ENTRY,
+  id: "language-es-a1",
+  title: "Spanish A1",
+  cached_version: null,
+};
+
+function offer(...sets: (typeof SAMPLE_ENTRY | typeof NOT_DOWNLOADED)[]) {
+  listSetsMock.mockResolvedValue({
+    sets,
+    sources: [{ source: SAMPLE_ENTRY.source, branch: "main" }],
+  });
+}
+
+describe("sets that were never downloaded (#4344)", () => {
+  it("are not in the list of downloaded sets", async () => {
+    offer(SAMPLE_ENTRY, NOT_DOWNLOADED);
+    renderPage();
+    expect(
+      await screen.findByTestId("content-list-set-language-fr-a1"),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByTestId("content-list-set-language-es-a1"),
+    ).not.toBeInTheDocument();
+  });
+
+  it("stay in the grid, which offers the download", async () => {
+    offer(SAMPLE_ENTRY, NOT_DOWNLOADED);
+    renderPage();
+    fireEvent.click(await screen.findByTestId("content-view-grid"));
+    expect(
+      await screen.findByTestId("content-set-language-es-a1"),
+    ).toBeInTheDocument();
+  });
+
+  it("leave a sentence when nothing is downloaded, and the way to the grid", async () => {
+    offer(NOT_DOWNLOADED);
+    renderPage();
+    expect(
+      await screen.findByTestId("content-none-downloaded"),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("content-view-grid"));
+    expect(await screen.findByTestId("content-tree")).toBeInTheDocument();
+  });
+});
