@@ -101,7 +101,10 @@ export async function restoreBackup(
   // Tell any mounted useTheme (and other listeners) that the stored
   // theme / language may have changed, so ``data-theme`` updates without
   // a page reload (#4346).
-  if (typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
+  if (
+    typeof window !== "undefined" &&
+    typeof window.dispatchEvent === "function"
+  ) {
     window.dispatchEvent(new CustomEvent(CLIENT_SNAPSHOTS_RESTORED));
   }
   const references = restoreContentReferences(payload, {
