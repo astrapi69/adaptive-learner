@@ -23,10 +23,13 @@ yönlendirilir.
 Keşfet, katalog üzerinde bir **arama dizinine** dayanır. En üstte
 **kompakt bir Ara/Filtrele geçiş çubuğu** bulunur: sorgu yazmak için
 **Ara**'ya, kataloğu **birleştirilebilir filtrelerle** daraltmak için
-**Filtrele**'ye dokun - **dil**, **seviye**, **alan**, **güven**
-seviyesi ve **yapay zeka kontrollü**. Arama ve filtreler birlikte
-çalışır ve çubuk kompakt kalır (yalnızca kullandığın kısmı
-genişletir), böylece küçük ekranlarda sonuçları sıkıştırmaz.
+**Filtrele**'ye dokun - **Seviye** (diller), **Alan** (konular),
+**Güven**, **Kaynak** (birden çok kaynak varsa) ve **İnceleme**
+(makineyle üretilmiş setler varsa) - ve **Sırala** ile sıralamayı seç.
+**Amacım** (*Dil öğrenmek*, *Bir konu* ya da *Her şey*) ve diller her
+zaman görünür. Arama ve filtreler birlikte çalışır ve çubuk kompakt
+kalır (yalnızca kullandığın kısmı genişletir), böylece küçük ekranlarda
+sonuçları sıkıştırmaz.
 
 Yazdıkça set başlıkları, açıklamalar, alanlar, ders başlıkları,
 kartların ön ve arka yüzleri ile etiketler üzerinde anında filtreleme
@@ -54,10 +57,10 @@ kopyalar (yalnızca tarayıcı modunda IndexedDB, sunucu modunda dosya
 sistemi önbelleği); ardından set **İçeriğim** altında görünür ve
 çevrimdışı oynatılabilir.
 
-Her set bir **kaynak rozeti** gösterir - Resmî / Dahili, bağladığın
-kendi repon ya da Resmî olarak önerilen. **Güven** filtresi (yukarıya
-bak), kataloğu tek bir kaynağa ya da güven seviyesine daraltır. Kendi
-kaynaklarını bağlamak ve yönetmek için
+Izgara görünümünde bir kart, reposu için geçerliyse **Resmi olarak
+önerilen** ya da **Onaylanmış** gösterir. **Güven** filtresi (yukarıya
+bak) kataloğu bir güven seviyesine, **Kaynak** filtresi tek bir
+repository'ye daraltır. Kendi kaynaklarını bağlamak ve yönetmek için
 [Birden Çok İçerik Repository'si](content-repos.md) sayfasına bak.
 
 ---

@@ -59,6 +59,7 @@ Se a resposta contiver várias lições, a aplicação importa-as juntas como um
 
 ## Páginas relacionadas
 
+- [Importar lições](importing.md) - o caminho da IA até à aplicação passo a passo, com um exemplo completo
 - [Minhas lições](../user-guide/my-lessons.md) - importar, jogar, editar e juntar as tuas próprias lições
 - [Criar lições - visão geral](overview.md)
 - [Criar conteúdos de lições (programador)](../developer/authoring-content.md) - detalhes do esquema, assets, cartões de código/fórmula

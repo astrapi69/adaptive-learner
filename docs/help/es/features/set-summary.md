@@ -7,8 +7,8 @@ indicador de dominio y tu propia respuesta incorrecta. El **resumen
 de finalización de set** es la imagen que faltaba: cada error del
 set que acabas de terminar, en un solo lugar.
 
-Accede desde las sugerencias de **Siguiente paso** al final de la
-última lección de un set, o desde la propia página del set.
+Accede con **Ver evaluación** en la tarjeta de **Siguiente paso** al
+final de la última lección de un set.
 
 ---
 
@@ -16,10 +16,10 @@ Accede desde las sugerencias de **Siguiente paso** al final de la
 
 - **Totales** - errores y tiempo dedicado en todo el set, no solo en
   la última lección jugada.
-- **Por lección** - qué lecciones del set produjeron más errores.
-- **Por tipo de ejercicio** - si un tipo específico (emparejar,
-  completar huecos, texto libre, ...) concentra los errores.
-- **Puntos débiles** - los elementos individuales que sigues fallando,
+- **Errores por lección** - qué lecciones del set produjeron más errores.
+- **Errores por tipo de ejercicio** - cómo se reparten los errores entre
+  **Vocabulario** y **Regla gramatical**.
+- **Mayores puntos débiles** - los elementos individuales que sigues fallando,
   cada uno mostrando tu última respuesta incorrecta junto a la
   correcta, para que veas exactamente qué corregir, no solo que algo
   necesita corregirse.

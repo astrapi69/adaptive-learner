@@ -9,7 +9,8 @@ Der Einstieg ist bewusst kurz: Der
    Gitarre". Sei konkret; das ist der Anker für dein Projekt.
 
 Alles Weitere (Ziel, Zeitrahmen, Minuten pro Tag, Sprache)
-nimmt sinnvolle **Vorgaben** an, die du jederzeit ändern kannst.
+nimmt sinnvolle **Vorgaben** an. Ziel, Zeitrahmen und Minuten kannst
+du direkt nach dem Schnellstart mit „Profil einrichten" festlegen.
 
 ## Direkt loslegen oder Profil einrichten
 
@@ -19,24 +20,25 @@ Nach dem Absenden bietet dir die App zwei Wege:
   kannst eine Lektion oder Sitzung starten.
 - **Profil einrichten** - öffnet den **Onboarding-Assistenten**:
   eine Frage pro Bildschirm (Ziel → Zeitrahmen → Minuten pro Tag
-  → aktuelles Problem → optionaler Lerntyp-Test), jede mit
-  Vorbelegung, sodass „Weiter" immer funktioniert, dazu
-  Fortschrittsbalken und „Zurück". Die Antworten werden in beiden
+  → aktuelles Problem → optionaler Lerntyp-Test), dazu
+  Fortschrittsbalken und „Zurück". „Weiter" geht auf jedem
+  Bildschirm, auch mit leerem Feld. Die Antworten werden in beiden
   Speichermodi gespeichert.
 
-Der **Lerntyp-Test ist nicht mehr verpflichtend** - er ist nur
-noch über den letzten Schritt des Assistenten erreichbar. Mehr
-dazu unter [Lerntyp-Test](assessment.md).
+Der **Lerntyp-Test ist freiwillig**. Du findest ihn am Ende des
+Assistenten, auf dem Dashboard im Tab **Aktivität** und unter
+**Einstellungen > Lernen > Lernprofil**. Mehr dazu unter
+[Lerntyp-Test](assessment.md).
 
 ## Fortsetzbares Assessment
 
 Brichst du den Lerntyp-Test mittendrin ab, merkt sich die App
 den Zwischenstand (aktuelle Frage, bisherige Antworten,
 Startzeit) projektbezogen, sodass du **dort weitermachst, wo du
-aufgehört hast**. Dashboard und Einstellungen laden dich aktiv
-ein, das Lernprofil **fortzusetzen, zu erstellen oder neu zu
-machen**. Sobald das Profil berechnet ist, wird der
-Zwischenstand verworfen.
+aufgehört hast**. Dashboard und Einstellungen bieten dir an, das
+Lernprofil **fortzusetzen** oder zu **erstellen**; **neu machen**
+kannst du es in den Einstellungen. Sobald das Profil berechnet ist,
+wird der Zwischenstand verworfen.
 
 ## Optional: aktuelles Problem
 
@@ -45,21 +47,19 @@ ins Projekt einbringen. Wenn du es ausfüllst, startet die erste
 KI-Sitzung mit diesem konkreten Hindernis statt mit einem offenen
 „woran willst du arbeiten?"-Prompt.
 
-## Subjects und Tags
+## Fächer
 
-Du kannst deinem Projekt optional ein **Subject** (Fachgebiet
-aus dem geseedeten Taxonomie-Baum) und **Tags** (komma-getrennte
-Freitext-Labels) zuordnen. Beide tauchen später in der
-Dashboard-Filter-Leiste auf; der Subject-Filter listet nur deine
-eigenen Subjects, nach häufigster Nutzung sortiert. Wer ein
-Sprachen-Subject wählt, schaltet die Aussprache-Übung frei.
+Während du dein Thema eintippst, schlägt der Schnellstart
+manchmal passende **Fächer** vor. Tippe auf eines, um es deinem
+Projekt zuzuordnen. Ein Sprachen-Fach schaltet die
+Aussprache-Übung frei.
 
-## Projekt bearbeiten
+## Später etwas ändern
 
-Projekt-Details sind nicht in Stein gemeißelt. Auf der
-Curriculum-Seite kannst du Thema und Ziel anpassen, sobald du
-herausfindest, was du wirklich lernen willst. Sprache änderst
-du in den Einstellungen.
+Die Sprache änderst du jederzeit unter **Einstellungen > Allgemein >
+Sprache**. Thema, Ziel, Zeitrahmen und Minuten pro Tag lassen sich
+nach dem Onboarding nicht mehr bearbeiten. Nimm also gleich nach dem
+Schnellstart den Assistenten, wenn du sie festlegen willst.
 
 ## Was nicht gespeichert wird
 

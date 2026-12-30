@@ -59,6 +59,7 @@ Enthält die Antwort mehrere Lektionen, importiert die App sie zusammen als ein 
 
 ## Verwandte Seiten
 
+- [Lektionen importieren](importing.md) - der Weg von der KI in die App Schritt für Schritt, mit vollständigem Beispiel
 - [Meine Lektionen](../user-guide/my-lessons.md) - eigene Lektionen importieren, spielen, bearbeiten und zusammenfassen
 - [Lektionen erstellen - Überblick](overview.md)
 - [Lektionsinhalte erstellen (Entwickler)](../developer/authoring-content.md) - Schemadetails, Assets, Code-/Formel-Karten

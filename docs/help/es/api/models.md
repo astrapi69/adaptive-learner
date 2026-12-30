@@ -237,7 +237,7 @@ class ImportedConversationSource(str, Enum):
 La forma wire es el valor de cadena en minúsculas (p. ej.
 `"deductive"`, no `"DEDUCTIVE"`).
 
-## Modelos añadidos desde el punto de referencia v0.7.0 (11)
+## Modelos añadidos desde el punto de referencia v0.7.0
 
 | Modelo | Tabla | Desde | Propósito |
 |---|---|---|---|

@@ -57,10 +57,11 @@ is the same everywhere, add it to `global.css :root`.
 
 ## Enforcement
 
-Three guards run in `make test`
-(`no-hardcoded-colors.test.ts`): color literals in `.tsx` (via an
-only-shrinking allowlist), color literals in non-theme CSS, and
-Tailwind utilities with a fixed palette (must be zero). In
+Four guards run in `make test`
+(`no-hardcoded-colors.test.ts`, `legacy-alias-ratchet.test.ts`): color literals in `.tsx` (via an
+only-shrinking allowlist), color literals in non-theme CSS,
+Tailwind utilities with a fixed palette (must be zero), and the number
+of references to legacy aliases (may only fall). In
 addition, `themes.test.ts` (token parity) and `contrast.test.ts`
 (AA across all themes).
 

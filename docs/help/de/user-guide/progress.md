@@ -1,77 +1,77 @@
 # Fortschritt
 
-Die Fortschritts-Seite ist die Detailansicht deiner Lerndaten -
-alles, was das Dashboard verdichtet, hier mit Charts und
-Tabellen zum Tiefer-Bohren.
+Die Fortschritts-Seite ist die Detailansicht deiner Lerndaten, aufgeteilt
+in drei Tabs:
 
-## Was du siehst
+- **Übersicht** - deine Sitzungen mit der KI: Diagramme und die
+  Sitzungshistorie.
+- **Statistik** - deine Lektionen und Wiederholungen: Zeit, Genauigkeit,
+  Schwachstellen.
+- **Meine Pfade** - deine Lehrpläne, siehe [Curriculum](curriculum.md).
 
-Vier Abschnitte, von oben nach unten:
+## Übersicht: deine Sitzungen
 
-1. **Trend-Insights** - mittleres Verständnis, mittlerer
-   Stress, Gesamt-Minuten, Serientage. Zahlen, die das
-   Dashboard kompakt anzeigt, werden hier zu beschrifteten
-   Zeilen.
-2. **Methodenverteilung** - dasselbe horizontale
-   Balkendiagramm wie im Dashboard, mit Hover-Tooltips für
-   die exakte Anzahl pro Methode.
-3. **Schritt-Auswertungs-Insights** - liest die
-   StepEvaluation-Zeilen, die während einer Sitzung
-   entstehen.
-4. **Commit-Historie** - jede ProgressCommit-Zeile
-   chronologisch, neueste oben.
+Dieser Tab zeigt Lernsitzungen mit der KI, nicht Lektionen. Solange du
+keine Sitzung abgeschlossen hast, sind seine Abschnitte leer.
 
-## Schritt-Auswertungs-Insights
+1. **Verstehen und Stress über Zeit** - ein Liniendiagramm der beiden
+   Bewertungen, die du am Ende jeder Sitzung abgibst.
+2. **Methodenverteilung** - ein Balkendiagramm mit der Anzahl der
+   Sitzungen pro Methode.
+3. **KI-Schritt-Bewertung** - siehe den nächsten Abschnitt.
+4. **Sitzungshistorie** - eine Zeile pro abgeschlossener Sitzung, die
+   neueste oben: Datum, Methode, Verstehen, Stress und Dauer. Deine
+   Sitzungsnotiz steht unter der Zeile, so formatiert, wie du sie
+   geschrieben hast.
 
-Die Dual-Prompt-Architektur schreibt eine `StepEvaluation`-
-Zeile pro KI-Roundtrip mit dem Urteil des Bewerters (advance,
-confidence, suggested_step, fallback_used, reason). Der
-Tracking-Aggregator liest sie und liefert vier Zahlen, die
-einen Blick wert sind:
+Darunter erstellt **Lernmaterialien (NotebookLM-ready)** aus deinen
+Sitzungen Lernfragen und einen Lernleitfaden und packt sie für NotebookLM.
 
-- **Bewertungen gesamt** - jeder Roundtrip produziert eine.
-  Ein länger laufendes Projekt hat schnell Hunderte.
-- **Mittlere Konfidenz** - über alle Bewertungen. Ein
-  niedriger Durchschnitt (< 0.5) heißt, die KI ist selten
-  sicher, dass du bereit für den nächsten Schritt bist - meist
-  ein Signal, dass der Stoff genuin schwer ist. Nicht
-  schlimm, sondern Information.
-- **Wiederholungen** - wie oft der Bewerter dich auf dem
-  Schritt belassen hat. Wiederholungs-lastige Phasen sind
-  normal, wenn der Stoff dicht ist.
-- **Fallback-Zahl** - wie oft das JSON der KI nicht parsbar
-  war und der deterministische +1-Advance einsprang. Hohe
-  Werte (> 10% der Bewertungen) heißen, die KI hat mit dem
-  JSON-Format zu kämpfen - meist ein Modell-Problem, nicht
-  deins.
+### KI-Schritt-Bewertung
 
-## Zeit-pro-Schritt
+Während einer Sitzung beurteilt die KI nach deinen Antworten, ob du für
+den nächsten Schritt bereit bist. Dieser Abschnitt fasst das zusammen:
 
-Ein Balkendiagramm mit der Gesamtzeit (Sekunden) pro
-Zyklusschritt für das Projekt. Der Aggregator schneidet
-Lücken über 2 Stunden ab (du warst weg vom Bildschirm - keine
-echte Lernzeit), damit einzelne Übernacht-Sitzungen die
-Durchschnitte nicht dominieren.
+- **Ø KI-Konfidenz** - wie sicher sich die KI bei ihrem Urteil war.
+- **Mal sagte die KI 'noch nicht bereit'** - wie oft du auf demselben
+  Schritt geblieben bist. Bei dichtem Stoff ist das normal.
+- **Schritt-Vorwärts** - wie oft du weitergegangen bist.
+- **Schritt-Rückwärts** - wie oft die KI dich einen Schritt zurückgeführt
+  hat. Das steht nur da, wenn es vorgekommen ist.
+- **Meiste Zeit bei** - der Schritt, auf dem du die meiste Zeit verbracht
+  hast. Viel Zeit auf Schritt 3 (Fehler) kann heißen, dass der Stoff viele
+  Fallen hat; viel Zeit auf Schritt 1 (Input), dass du dichten Stoff
+  langsam liest.
 
-Wo du am meisten Zeit verbringst, sagt viel. Viel Zeit auf
-Schritt 3 (Fehler) heißt, der Stoff hat viele Fallen - vielleicht
-genau das, wofür du dich entschieden hast. Viel Zeit auf
-Schritt 1 (Input) heißt, der Stoff ist dicht und du liest
-langsam.
+## Statistik: deine Lektionen und Wiederholungen
 
-## Commit-Historie
+Oben stehen **Lernzeit**, **Abgeschlossene Lektionen**,
+**Durchschnittliche Genauigkeit** und **Aktuelle Serie**. Darunter:
 
-Jede Zeile ist ein ProgressCommit: Methode, Verständnis-
-Rating, Stress-Rating, Dauer in Minuten, committed_at-
-Zeitstempel plus die Rich-Text-Sitzungsnotiz inline (Read-
-Only-TipTap). Die Liste ist nach Datum oder nach Verständnis
-sortierbar.
+- **Behalten bei fälliger Wiederholung** - siehe den nächsten Abschnitt.
+- **Bereiche zum Verbessern** - was du am häufigsten falsch machst, mit
+  deiner letzten Antwort. **Üben** öffnet eine Wiederholung dieses Sets.
+- **Aktivität (letzte 90 Tage)** - wie viele Lektionen du an jedem Tag
+  abgeschlossen hast.
+- **Fortschritt pro Sprachpaar** - wie viel deiner heruntergeladenen Sets
+  du abgeschlossen hast, pro Sprachpaar und Niveau.
 
-Gerenderte Notizen zeigen fett / kursiv / Listen / Code-
-Blöcke mit Syntax-Highlighting / Links - exakt das, was im
-Bewertungsdialog am Sitzungsende getippt wurde.
-Ältere Plain-Text-Notizen werden unverändert
-durchgereicht.
+### Behalten bei fälliger Wiederholung
+
+Diese Karte zeigt, ob du etwas noch weißt, wenn seine
+Wiederholung fällig wird:
+
+- **Behalten bei fälliger Wiederholung** - der Anteil der fälligen
+  Antworten, die ohne Tipp richtig waren, zum Beispiel „18 von 24
+  fälligen Antworten richtig".
+- **Behaltene Antworten je Lernstunde** - dieselben Antworten, geteilt
+  durch die Zeit in Lektionen und Wiederholungen. Das zeigt, was deine
+  Lernzeit bringt, nicht nur, wie lang sie war.
+
+Jede Antwort auf eine fällige Wiederholung zählt, auch die nach einem
+Fehler. Bis zur ersten beantworteten fälligen Wiederholung zeigt die
+Karte eine Näherung aus deinen früheren Antworten oder sagt, dass es noch
+keine gibt. Welche der beiden Zahlen du siehst, steht unter dem Wert.
 
 ## Exporte
 
@@ -79,29 +79,19 @@ Drei Export-Typen über Einstellungen > Daten > Sichern und
 Exportieren > Export, alle in
 identischer Shape über beide Speichermodi:
 
-- **Fortschrittsbericht** - die ganze Fortschritts-Seite
-  als Markdown- oder PDF-Dokument verpackt.
+- **Lernfortschritt (vollständige Übersicht)** - dein Methodenprofil,
+  deine Projekte mit Durchschnittswerten, Methodenverteilung und
+  Methodenwechseln sowie die letzten Sitzungen, als Markdown oder PDF.
 - **Sitzungsdetail** - Transkript einer einzelnen Sitzung
   + Bewertung + Schritt-Evaluationen.
-- **Curriculum-Übersicht** - der Themenbaum + Lektions-
-  Zusammenfassungen eines einzelnen Curriculums.
+- **Curriculum-Übersicht** - der Themenbaum +
+  Lektions-Zusammenfassungen eines einzelnen Curriculums.
 
 Die Berichte erscheinen in deiner UI-Sprache, in jeder Sprache, die
 die App anbietet.
 
-Markdown wird client-seitig erzeugt; PDF nutzt den Browser-
-Druck-zu-PDF (versteckter Iframe mit druckoptimiertem
-Stylesheet, dann `contentWindow.print()`). Keine externe
-PDF-Bibliothek, kein Roundtrip zum Backend.
-
-## Filter
-
-Ein einfacher Filter-Streifen erlaubt:
-
-- **Methode** - nur Commits einer Methode (z.B. deduktiv).
-- **Zeitraum** - letzte 7 / 30 / 90 Tage oder alles.
-
-Filter wirken auf alle vier Abschnitte.
+PDF öffnet den Druckdialog deines Browsers; wähle dort „Als PDF
+speichern".
 
 ## Datenschutz-Erinnerung
 

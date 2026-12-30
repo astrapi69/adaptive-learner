@@ -34,9 +34,11 @@ Der **Lektions-Creator** unter `/create-lesson` ist ein
   den Audio-Clip lädst du als Datei hoch (in der Lektion
   eingebettet) oder gibst einen Asset-Pfad an. Die Lektion wird
   dabei automatisch als erweiterungsabhängig markiert.
-- Der **Erweiterungs-Assistent** erstellt KI-gestützt alle fünf
+- Der **Erweiterungs-Assistent** erstellt zehn der zwölf
   Extension-Übungstypen (Kategorisierung, Fehlerkorrektur,
-  Leseverständnis, benoteter Quiz, Diktat).
+  Leseverständnis, benotetes Quiz, Diktat, Bildbeschreibung, Sprechen &
+  aufnehmen, Sortieren, Parsons, Hotspot). Beim Leseverständnis kann die
+  KI einen Text vorschlagen: **Lesetext per KI vorschlagen**.
 - **Vorlagen** (Leer / Vokabeln / Grammatik / Konversation) und
   **Entwurfs-Autospeicherung**.
 - **Vorschau** im echten Lektions-Viewer vor dem Speichern.
@@ -110,7 +112,7 @@ Schreibst du Lektionen als Datei, heißt die Wortbank dort
 `cloze_mode: "tiles"`, siehe
 [Lektionsinhalte erstellen (Entwickler)](../developer/authoring-content.md).
 
-#### Eine Tabelle importieren
+#### Eine Tabelle importieren {#import-table}
 
 Hast du deine Vokabeln schon in Excel, LibreOffice oder Google Sheets,
 brauchst du den Assistenten nicht: **Inhalte > Importieren > Tabelle
@@ -131,7 +133,7 @@ KI-Schlüssel.
 - Eine Tabelle braucht mindestens 4 Karten. Lange Tabellen werden auf
   mehrere Lektionen mit höchstens 10 Karten verteilt.
 
-#### Wissens-Lektion aus Text (Buch-Modus)
+#### Wissens-Lektion aus Text (Buch-Modus) {#book-mode}
 
 Die fünfte Vorlagen-Karte, **„Wissens-Lektion aus Text"**, startet
 einen eigenen 3-Schritt-Fluss (Metadaten → Buchtext → Überprüfen):
@@ -157,8 +159,8 @@ abgewählt**, bleiben aber sichtbar und wählbar:
   zusammen als Mehrfach-Lektions-Set.
 
 Beim **Bearbeiten** eines Mehrfach-Lektions-Sets fragt ein
-**Lektions-Picker**, welche Lektion du öffnen willst; Buchtext-
-Lektionen öffnen direkt den Übungs-Editor.
+**Lektions-Picker**, welche Lektion du öffnen willst;
+Buchtext-Lektionen öffnen direkt den Übungs-Editor.
 
 Anders als der Karten-Weg braucht dieser Modus einen
 **konfigurierten KI-Schlüssel**. Füge nur Texte ein, an denen du die
@@ -225,6 +227,8 @@ blockiert das Teilen nie.
 
 ## Verwandte Seiten
 
+- [Lektionen importieren](importing.md) - jeder Import-Weg mit Beispielen:
+  KI-Lektion, Vokabeltabelle, erhaltene Lektion
 - [Lektionen mit einer KI erstellen](ai-authoring.md) - öffentliche Links und ein Prompt, um eine Chat-KI einzuweisen
 - [Lektionsinhalte erstellen (Entwickler)](../developer/authoring-content.md) - Schemadetails, Assets, Code-/Formel-Karten
 - [Buchempfehlungen](books.md) - `books.yaml` pflegen

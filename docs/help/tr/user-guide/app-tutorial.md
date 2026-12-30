@@ -48,7 +48,7 @@ bağlantıdır. Alternatif olarak İçerik tarayıcısı üzerinden:
    aç (ya da `/discover` adresinde **Keşfet**'i).
 2. **"App-Tutorial"** ya da **"Adaptive Learner"** ara. Setin adı
    **Adaptive Learner - App-Tutorial**'dır (kaynak Almanca, hedef
-   Almanca, seviye "Einsteiger", 12 ders).
+   Almanca, 12 ders).
 3. İndirmek için sete tıkla - yerel olarak önbelleğe alınır (arka uç
    modunda dosya sisteminde, yalnızca tarayıcı modunda IndexedDB'de).
 4. **1. dersi** başlat ve üzerinden geç. Her ders kısadır; biraz teori
@@ -60,7 +60,9 @@ bağlantıdır. Alternatif olarak İçerik tarayıcısı üzerinden:
 !!! tip "Hemen başla"
     Uygulama eğitimini oynamak için onboarding'i bitirmen gerekmez.
     İçerik tarayıcısını aç, seti indir ve başla - bu, uygulamayı
-    yaparak tanımanın en hızlı yoludur.
+    yaparak tanımanın en hızlı yoludur. Öğrenen profili olmadan
+    ilerlemen kaydedilmez ve hiçbir tekrar planlanmaz. Hızlı başlangıç
+    (ad ve konu) bir profil oluşturur.
 
 ## Sonra nereye
 

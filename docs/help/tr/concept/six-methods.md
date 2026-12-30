@@ -37,8 +37,8 @@ gereken bilişsel beceridir. Dil öğrenimi, müzik teorisi, satranç
 taktikleri, makine öğrenimi sezgisi - hepsi tümevarımlı pratikten
 yararlanır.
 
-**Zayıf olduğu zaman**: hız önemlidir. Kural basit ve belirsiz
-olmadığında tümevarımlı yol tümdengelimli yoldan daha yavaştır.
+**Zayıf olduğu zaman**: hız önemlidir. Kural basit ve açık
+olduğunda tümevarımlı yol tümdengelimli yoldan daha yavaştır.
 "Belleğini her zaman boşalt" demek için üç örneğe gerek yok; sadece
 söyleyin.
 
@@ -59,8 +59,8 @@ tartışmada yaygın yanılgılar). Öğrenci, düzeltici mekanizmayı anlamadan
 
 **Zayıf olduğu zaman**: öğrenci kırılgan, kaygılı ya da yenidir.
 Dikkatli bir çerçeveleme olmadan "üretken hayal kırıklığı" "Bu konuda
-kötüyüm" duygusuna dönüşebilir. Bu yöntemdeki yapay zekanın `adım 3
-(Hata)` istemi açıkça "kesin biçimde tanıla, doldurmadan" der - bu bir
+kötüyüm" duygusuna dönüşebilir. Bu yöntemdeki yapay zekanın `step 3
+(Error)` istemi açıkça "kesin biçimde tanıla, doldurmadan" der - bu bir
 pedagojik tercih, kişilik kusuru değil.
 
 **Yapay zekanın üslubu**: hata konusunda yüzleştirici, ardından
@@ -78,8 +78,8 @@ bir duvara çarpmış. Rahat ton özerkliği geri kazandırır. Aynı zamanda
 konunun kendisi konuşmaya dayalıyken de güçlüdür (retorik, tartışma,
 sunum becerileri).
 
-**Zayıf olduğu zaman**: öğrenci doğrudan öğretim istiyor ve "Bir deneyin
-istermişsiniz?" çerçevelemesinden rahatsız oluyor. Bazı öğrenciler
+**Zayıf olduğu zaman**: öğrenci doğrudan öğretim istiyor ve "Bir denemek
+ister misiniz?" çerçevelemesinden rahatsız oluyor. Bazı öğrenciler
 diyalogsal istemleri kaçamak olarak okur.
 
 **Yapay zekanın üslubu**: sıcak, meraklı, az yoğun. Düzeltmeden önce
@@ -108,7 +108,7 @@ eylemini sorar. Senaryo içindeki sonuçları gösterir.
 ## Yapay zeka uyumlu
 
 **Tutum**: Yapay zeka her turda seçer. Profili ve oturum geçmişini
-okur; *bu alışveriş* için en uygun olan diğer beş yöntemi seçer. Seçimi
+okur; diğer beş yöntemden *bu alışverişe* uyanı seçer. Seçimi
 tek cümleyle gerekçelendirir.
 
 **Güçlü olduğu zaman**: öğrencinin dengeli bir profili vardır (baskın
@@ -128,8 +128,8 @@ işe yaramadığını gösterdiğinde değişir.
 
 Altı yöntem yalnızca etiket değildir. Her biri,
 `plugins/.../session/prompts.py` içindeki **42 hücreli istem matrisi**
-aracılığıyla ayrı bir yapay zeka kişiliği yönlendirir: altı yöntem
-× yedi adım başına bir istem. Tümdengelimli Girdi istemi kuralı
+aracılığıyla ayrı bir yapay zeka kişiliği yönlendirir: her (yöntem, adım)
+çifti için bir istem, altı yöntem × yedi adım. Tümdengelimli Girdi istemi kuralı
 açıklar ve örnekler ister; bağlamsal Girdi istemi gerçek yaşam senaryosuyla
 açılır ve öğrencinin bunu nasıl ele alacağını sorar. Aynı adım, tamamen
 farklı doku.
@@ -147,9 +147,10 @@ oturumların başladığı yöntemdir. Ama:
   kalmayı, ilerlemeyi ya da - nadiren - geri adım atmayı önerebilir.
 - **Yöntem değiştirme buluşsal yöntemi**, durgunluğu tespit eder (düz
   anlayış + yüksek stres ile üç oturum) ve her iki depolama modunda da
-  "Şunu denemek ister misiniz [diğer yöntem]?" başlığını yüzeye çıkarır.
-- Oturum sayfasının başlat düğmesinden bir yöntemi **elle seçebilirsiniz**.
-  Konunun belirli bir yöntem gerektirdiğini bildiğinizde kullanışlıdır.
+  "Yöntem değişikliği öneriliyor" başlığını yüzeye çıkarır.
+- Belirli bir yöntemle başlamak için panodaki **Aralıklı pratik**
+  bölümünde bir karttaki **Başla** düğmesini kullan: oturum, kartta
+  yazan yöntemle yürür.
 
 Yöntem değiştirmek hedeftir, yönteme sadakat değil. AdaptiveLearner
 geçmişinde altı yöntemin beşini kullanan bir öğrenci, sonsuza kadar

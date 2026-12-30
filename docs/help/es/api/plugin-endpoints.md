@@ -358,8 +358,8 @@ GET    /api/plugins/notebooklm/questions/{user_id}
 POST   /api/plugins/notebooklm/questions
 PATCH  /api/plugins/notebooklm/questions/{id}
 DELETE /api/plugins/notebooklm/questions/{id}
-POST   /api/plugins/notebooklm/generate-from-session/{id}
-POST   /api/plugins/notebooklm/generate-from-project/{id}
+POST   /api/plugins/notebooklm/questions/generate/session/{session_id}
+POST   /api/plugins/notebooklm/questions/generate/project/{project_id}
 POST   /api/plugins/notebooklm/study-guide/{project_id}
 ```
 
@@ -376,5 +376,5 @@ GET /api/plugins/errors
 ```
 
 Cada uno devuelve un mapa con clave por nombre de plugin. Utilizado por
-la UI de Ajustes > Plugins para el estado de activación + visibilidad
+la UI de Ajustes > Complementos para el estado de activación + visibilidad
 de errores de carga.

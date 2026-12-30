@@ -627,6 +627,16 @@ navigation:
           ja: 概要
         slug: content-creation/overview
       - title:
+          de: Lektionen importieren
+          en: Import lessons
+          es: Importar lecciones
+          fr: Importer des leçons
+          el: Εισαγωγή μαθημάτων
+          pt: Importar lições
+          tr: Ders içe aktarma
+          ja: レッスンのインポート
+        slug: content-creation/importing
+      - title:
           de: Lektionen mit einer KI erstellen
           en: Create lessons with an AI
           es: Crear lecciones con una IA

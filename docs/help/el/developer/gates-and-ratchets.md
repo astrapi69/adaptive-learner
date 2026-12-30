@@ -185,8 +185,8 @@ Tailwind class oracle), οπότε βρίσκονται στο `make ci-full`, �
 commit. Η δήλωση είναι περάσιμη σκόπιμα, ποτέ κατά λάθος, και συγκλίνει
 στο
 [`docs/rule-change-log.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/docs/rule-change-log.md)
-μηχανικά. Το πλήρες σκεπτικό: η σειρά #2075 / #2077 / #2079 / #2081 /
-#2087 στο
+μηχανικά. Το πλήρες σκεπτικό: η σειρά #2075 / #2077 / #2079 / #2081 / #2087
+στο
 [`quality-checks.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/.claude/rules/quality-checks.md).
 
 Το σώμα κανόνων έχει ανώτατο όριο για συγκεκριμένο λόγο: κάθε αρχείο

@@ -47,7 +47,7 @@ não toca em nenhum componente. Esta regra é imposta por testes, não
 2. Define todos os 44 tokens canónicos (a paridade é obrigatória).
 3. Atenta ao **contraste WCAG AA** - `contrast.test.ts` verifica
    todos os temas computacionalmente.
-4. Regista o tema; o seletor em Definições > Geral > Aparência
+4. Regista o tema; o seletor em Configurações > Geral > Aparência
    adota-o.
 
 Se uma nova funcionalidade precisar de uma nova cor: **adiciona um
@@ -58,10 +58,12 @@ os `theme-*.css`; se for igual em todo o lado, em `global.css :root`.
 
 ## Imposição
 
-Três guards correm em `make test`
-(`no-hardcoded-colors.test.ts`): literais de cor em `.tsx` (através
-de uma allowlist que só encolhe), literais de cor em CSS não-tema e
-utilitários Tailwind de paleta fixa (têm de ser zero). Adicionalmente
+Quatro guards correm em `make test`
+(`no-hardcoded-colors.test.ts`, `legacy-alias-ratchet.test.ts`):
+literais de cor em `.tsx` (através de uma allowlist que só encolhe),
+literais de cor em CSS não-tema, utilitários Tailwind de paleta fixa
+(têm de ser zero) e o número de referências a aliases antigos (só pode
+descer). Adicionalmente
 `themes.test.ts` (paridade de tokens) e `contrast.test.ts` (AA em
 todos os temas).
 

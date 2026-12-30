@@ -54,7 +54,7 @@ A pushed tag is never deleted or moved. A wrong release is corrected by the next
 ## Discrete pre-release dep-sweep commits
 
 When the release cycle bumps dependencies (Vite, React,
-manuscripta, etc.), keep each bump as its own commit. Reasons:
+etc.), keep each bump as its own commit. Reasons:
 
 - **Bisect granularity** - a regression isolates to one bump.
 - **CHANGELOG legibility** - readers see the actual

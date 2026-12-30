@@ -2,10 +2,16 @@
 
 Una sesión es una conversación enfocada con la IA a través del
 ciclo de aprendizaje de siete pasos. Las sesiones son cortas:
-entre 15 y 45 minutos es lo habitual. El botón «Iniciar sesión»
-del Panel principal crea una nueva; la aplicación elige el método
+entre 15 y 45 minutos es lo habitual. El botón «Empezar una nueva
+sesión» del Panel crea una nueva; la aplicación elige el método
 de aprendizaje (tu dominante según la evaluación) y el paso inicial
 del ciclo (normalmente 1 = Entrada).
+
+Una *sesión* no es lo mismo que una *lección*: una sesión es esta
+conversación con la IA a través del ciclo de siete pasos, mientras que
+una lección es una serie de 8-12 ejercicios de un conjunto de contenido
+descargado, que se juega en su propio visor sin chat con la IA. Consulta
+[Lecciones y repasos](lessons.md).
 
 ## Los siete pasos
 
@@ -48,10 +54,10 @@ Cada mensaje que envías activa hasta tres llamadas a la IA:
    ciclos por sesión).
    Solo en la aplicación de escritorio: en la versión del navegador la sesión se queda en el paso 7.
 
-El veredicto se muestra discretamente sobre el chat como una
-notificación «Paso movido de X a Y porque…» cuando realmente se
-aplica. Las tarjetas de transición de ciclo se muestran como
-tarjetas «Ciclo N» con borde discontinuo en el historial del chat.
+Cuando avanzas, un breve mensaje dice «Avanzando a: ...», y el motivo
+de la IA aparece debajo del nombre del paso, arriba. En la aplicación
+de escritorio, un ciclo nuevo empieza con un mensaje de la IA que
+comienza con «Cycle N».
 
 **Voz activada / desactivada** - un botón de TTS (▶) junto a cada
 respuesta de la IA la lee en voz alta; un botón de micrófono (🎤)
@@ -62,35 +68,36 @@ Lectura en voz alta y dictado.
 
 ## Indicador de progreso del ciclo
 
-En la parte superior de la página de Sesión hay una tira de
-progreso de 7 círculos. El paso actual está relleno con el color
-de acento de tu proyecto; los pasos pasados están rellenos más
-tenuemente; los futuros están vacíos. Cuando el evaluador te mueve
+En la parte superior de la página de Sesión hay una tira con siete
+pasos. El paso actual está resaltado con el color de acento de tu
+tema visual; los pasos pasados están teñidos más tenuemente; los
+futuros no tienen relleno. Cuando el evaluador te mueve
 hacia adelante (¡o hacia atrás!), la tira se anima para hacer
 visible la transición.
 
 En móvil (≤768px) la tira se convierte en una única fila
-horizontal de pequeños círculos para ahorrar espacio vertical.
+horizontal de pequeños pasos para ahorrar espacio vertical.
 
 ## Recomendaciones de cambio de método
 
 A veces el método activo sencillamente no funciona. Después de
 tres sesiones en las que tu calificación de «comprensión» no crece
 y tu calificación de «estrés» se mantiene alta, la aplicación
-muestra un **Banner de cambio de método**: «¿Quieres probar [otro
-método] para la siguiente sesión?». Acepta y la siguiente sesión
-comienza con el nuevo método activo.
+muestra el banner **«Se recomienda cambiar de método»** con otro
+método. **Cambiar método** registra el nuevo método para la sesión
+actual; **Mantener el método actual** cierra el banner.
 
-La recomendación lee tu perfil y prefiere tu segundo método más
-fuerte que no hayas usado recientemente. Puedes descartar el
-banner; volverá si el patrón de estancamiento continúa.
+Una sesión nueva vuelve a empezar con el método más fuerte de tu
+perfil de aprendizaje. Para cambiarlo de forma permanente, rehaz el
+perfil de aprendizaje en **Ajustes > Aprendizaje**. El banner puede
+volver si el patrón continúa.
 
 Ambos modos de almacenamiento (Servidor + Local) admiten
 recomendaciones de cambio de método.
 
 ## Calificación + finalización de una sesión
 
-La página de Sesión tiene un botón «Finalizar sesión». Antes de
+La página de Sesión tiene un botón «Terminar sesión». Antes de
 que se cierre rellenas una breve calificación: comprensión, estrés
 y adecuación del método en una escala 1-5, más una **nota de texto
 enriquecido** opcional (TipTap: negrita, cursiva, listas, bloques
@@ -102,5 +109,5 @@ convierten en una fila `ProgressCommit`, la instantánea al estilo
 Git de una sesión. Completar una sesión otorga XP (50 base ×
 multiplicador de racha, más bonificaciones por ciclo), verifica las
 insignias recién ganadas y actualiza tu racha. Ver
-[Progreso](progress.md), [Panel principal](dashboard.md) y el
+[Progreso](progress.md), [Panel](dashboard.md) y el
 [concepto de Seguimiento](../concept/tracking.md).

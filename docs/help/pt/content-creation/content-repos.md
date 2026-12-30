@@ -84,9 +84,9 @@ não vazios, etc.).
 Depois de o repo ser validado, quem aprende liga-o em
 **Configurações > Dados > Repositórios de conteúdo**: cola-se o URL,
 a aplicação obtém o manifesto da raiz, valida-o tecnicamente,
-sincroniza e guarda os conjuntos em cache. Estes aparecem depois no
-**Navegador de conteúdo** com um badge de origem. Os repos também
-podem ser partilhados através de um link `/add-repo` e de um código
+sincroniza e guarda os conjuntos em cache. Estes aparecem depois em
+**Conteúdo > Meu conteúdo**, na Visão em grade com um badge. Os repos
+também podem ser partilhados através de um link `/add-repo` e de um código
 QR.
 
 Um repo só chega à secção **Repositórios recomendados** da aplicação
@@ -103,8 +103,8 @@ de qualidade.
 
 | Nível | Nome | Significado |
 |-------|------|-------------|
-| **1** | Validado | Esquema correto, mínimos de qualidade cumpridos, automaticamente na sincronização. Conteúdo não revisto individualmente. |
-| **2** | Verificado | Contribuído pela comunidade e revisto quanto à correção do conteúdo por quem mantém o projeto. |
+| **1** | Validado | Manifesto válido, pelo menos uma lição, a primeira lição carrega e não contém código executável. Verificado de novo em cada sincronização. Conteúdo não revisto individualmente. |
+| **2** | Verificado | Previsto: contribuído pela comunidade e revisto quanto à correção do conteúdo por quem mantém o projeto. Ainda nenhum repositório tem este nível. |
 | **3** | Oficial | Curado e com qualidade assegurada pela equipa do projeto. |
 
 Trust 2+ pede mais do que os mínimos técnicos: traduções exatas,

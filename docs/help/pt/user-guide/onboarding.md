@@ -9,23 +9,25 @@ rápido** exige apenas dois campos.
    guitarra". Sê concreto; este é a âncora do teu projeto.
 
 Tudo o resto (objetivo, prazo, minutos por dia, idioma) assume
-**predefinições** sensatas, que podes alterar a qualquer momento.
+**predefinições** sensatas. Podes definir o objetivo, o prazo e os
+minutos logo a seguir ao início rápido, com "Configurar perfil".
 
-## Começar já ou configurar o perfil
+## Começar agora ou configurar o perfil
 
 Após a submissão, a aplicação oferece-te dois caminhos:
 
-- **Começar já** - aterras imediatamente no Dashboard e podes
+- **Começar agora** - aterras imediatamente no Painel e podes
   iniciar uma lição ou sessão.
-- **Configurar o perfil** - abre o **assistente de onboarding**:
+- **Configurar perfil** - abre o **assistente de onboarding**:
   uma pergunta por ecrã (objetivo → prazo → minutos por dia →
-  problema atual → teste de tipo de aprendizagem opcional), cada
-  uma com pré-preenchimento, de forma que "Continuar" funcione
-  sempre, além de barra de progresso e "Voltar". As respostas são
-  guardadas em ambos os modos de armazenamento.
+  problema atual → teste de tipo de aprendizagem opcional), além de
+  barra de progresso e "Voltar". Podes carregar em "Continuar" em
+  cada ecrã, também com um campo vazio. As respostas são guardadas em
+  ambos os modos de armazenamento.
 
-O **teste de tipo de aprendizagem já não é obrigatório** - só é
-acessível através do último passo do assistente. Mais sobre isto em
+O **teste de tipo de aprendizagem é opcional**. Encontra-lo no fim do
+assistente, no separador **Atividade** do Painel e em **Configurações >
+Aprendizagem > Perfil de aprendizagem**. Mais sobre isto em
 [Teste de tipo de aprendizagem](assessment.md).
 
 ## Avaliação retomável
@@ -33,9 +35,9 @@ acessível através do último passo do assistente. Mais sobre isto em
 Se interrompes o teste de tipo de aprendizagem a meio, a aplicação
 lembra-se do estado intermédio (pergunta atual, respostas
 anteriores, hora de início) por projeto, de forma que **continuas
-de onde paraste**. O Dashboard e as Definições convidam-te
-ativamente a **continuar, criar ou refazer** o perfil de
-aprendizagem. Assim que o perfil é calculado, o estado intermédio é
+de onde paraste**. O Painel e as Configurações permitem-te
+**continuar** ou **criar** o teu perfil de aprendizagem; para o
+**refazer** vais às Configurações. Assim que o perfil é calculado, o estado intermédio é
 descartado.
 
 ## Opcional: problema atual
@@ -45,20 +47,18 @@ para o projeto. Se o preencheres, a primeira sessão de IA arranca
 com esse obstáculo concreto em vez de uma pista aberta de "em que
 queres trabalhar?".
 
-## Subjects e Tags
+## Disciplinas
 
-Podes atribuir opcionalmente ao teu projeto um **Subject** (área
-temática da árvore de taxonomia semeada) e **Tags** (etiquetas de
-texto livre separadas por vírgulas). Ambos aparecem mais tarde na
-barra de filtros do Dashboard; o filtro de Subject lista apenas os
-teus próprios Subjects, ordenados pelo uso mais frequente. Quem
-escolhe um Subject de idiomas desbloqueia o exercício de pronúncia.
+Enquanto escreves o teu tema, o início rápido pode sugerir
+**disciplinas** adequadas. Toca numa para a atribuíres ao teu projeto. Uma
+disciplina de idiomas desbloqueia o exercício de pronúncia.
 
-## Editar o projeto
+## Alterar mais tarde
 
-Os detalhes do projeto não estão gravados em pedra. Na página de
-currículo podes ajustar o tema e o objetivo assim que descobres o
-que realmente queres aprender. O idioma alteras nas Definições.
+Podes alterar o idioma a qualquer momento em **Configurações > Geral >
+Idioma**. O tema, o objetivo, o prazo e os minutos por dia não se podem
+editar depois do onboarding, por isso faz o assistente logo a seguir ao
+início rápido se os quiseres definir.
 
 ## O que não é guardado
 

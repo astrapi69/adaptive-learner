@@ -21,9 +21,8 @@ Adaptive Learner, 4 katmanlı, eklenti güdümlü bir uygulamadır.
 └─────────────────────────────────────────────────────────────┘
                             ↑↓ entry_points
 ┌─────────────────────────────────────────────────────────────┐
-│ Plugins            plugins/ altında eklenti başına bir      │
-│                    Poetry paketi; katalog ve katmanlar      │
-│                    CLAUDE.md içinde                         │
+│ Plugins            one Poetry package each under plugins/;  │
+│                    the catalogue and tiers live in CLAUDE.md│
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -39,15 +38,20 @@ karşılar:
 
 - **`apiStorage`** (varsayılan): FastAPI arka ucuyla konuşan
   `api/client.ts` etrafında ince bir sarmalayıcı.
-- **`dexieStorage`** (yerel-öncelikli): `storage/ai/ai-providers.ts`
-  aracılığıyla tarayıcıdan doğrudan AI çağrıları yaparak
-  SQLAlchemy modellerini yansıtan tam IndexedDB yığını.
+- **`dexieStorage`** (yerel-öncelikli): SQLAlchemy modellerini
+  yansıtan tam IndexedDB yığını. AI çağrıları `storage/ai/` ad alanı
+  aracılığıyla doğrudan tarayıcıdan yapılır.
 
-`IStorageService`, ad alanlarını açığa çıkarır (users, projects,
-settings, assessment, session with streaming, tracking, tools,
-curricula, topics, lessons, plugins, system, backup, export,
-subjects, tags, projectTaxonomy, imports, gamification, anki,
-pronunciation, notebooklm). Her iki depo da her yöntemi uygular.
+`IStorageService` (`storage/types/core/service.ts`) ad alanlarını açığa
+çıkarır (users, projects, settings, assessment, session with streaming,
+tracking, tools, curricula, topics, lessons, plugins, imports, system,
+backup, export, subjects, tags, projectTaxonomy, gamification, anki,
+pronunciation, notebooklm, contentLoader, lessonProgress, elementErrors,
+pluginSettings, learningRepo, missions, github). Her iki depo da her
+yöntemi uygular. `DexieStorage`, `storage/dexie/`,
+`storage/gamification/`, `storage/lessons/`, `storage/content/` vb.
+altında alan başına ad alanı modüllerine bölünmüştür - tek bir dev dosya
+değildir.
 
 Factory, `localStorage["adaptive-learner.storage_mode"]`'u, ardından
 `VITE_STORAGE_MODE`'u (GH Pages derlemesi tarafından ayarlanan)
@@ -68,7 +72,7 @@ zinciri yürütür:
 
 1. `ADAPTIVE_LEARNER_<PROVIDER>_API_KEY` env değişkeni.
 2. `~/.config/adaptive_learner/secrets.yaml` içinde
-   `ai.<provider>.api_key`.
+   `ai.<provider>.api_key_encrypted` / `ai.<provider>.api_key`.
 3. Fernet ile şifresi çözülmüş DB sütunu.
 4. `None` - AI çağrısı arayüze bir hata gösterir.
 
@@ -103,20 +107,20 @@ plugins/adaptive-learner-plugin-<name>/
   ["session"]`.
 - Tüm eklentiler ücretsizdir (MIT). Lisanslama katmanı yoktur.
 
-## Hook'lar (`backend/app/hookspecs.py`'deki 8 spec)
+## Hook'lar (`backend/app/hookspecs.py`'deki 10 spec)
 
 | Hook | Ne Zaman | İlk sonuç? |
 |---|---|---|
-| `get_assessment_questions(lang)` | Değerlendirme sayfası yüklemesi | evet |
-| `calculate_profile(answers)` | Değerlendirme gönderme | evet |
+| `get_assessment_questions(lang)` | Değerlendirme sayfası yüklemesi | liste |
+| `calculate_profile(answers)` | Değerlendirme gönderme | liste |
 | `create_session_prompt(...)` | Her sohbet dönüşü | evet |
 | `ai_complete(messages, model, api_key, max_tokens)` | Standart AI çağrısı | evet (sağlayıcı, model önekine göre yönlendirir) |
 | `ai_complete_async(...)` | Paralel döngü sınırı değerlendirmesi (v1.5.0) | evet |
 | `ai_complete_stream(...)` | Akışlı oturum yanıtı (v1.6.0) | evet |
-| `recommend_method_switch(...)` | Gösterge Tablosu + Oturum | evet |
+| `recommend_method_switch(...)` | Pano + Oturum | liste |
 | `on_session_complete(session, rating)` | Oturum sonu | yayın |
-| `get_progress_summary(project_id)` | Gösterge Tablosu widget'ları | yayın |
-| `get_tool_recommendations(profile, lang)` | Gösterge Tablosu araçları | yayın |
+| `get_progress_summary(project_id)` | Pano widget'ları | yayın |
+| `get_tool_recommendations(profile, lang)` | Pano araçları | yayın |
 
 ## Veri akışı
 
@@ -127,11 +131,15 @@ UI (React) → IStorageService
             ↓
             AI orchestrator → resolve_api_key (env > yaml > DB)
                             → pluginforge → provider plugin's ai_complete*
-                            → Anthropic / OpenAI / Gemini SDK
+                            → Anthropic / OpenAI / Gemini / Perplexity SDK
 ```
 
-Tek yönlü. Yönlendiricilerden doğrudan DB erişimi yok (servisler
-SQLAlchemy işine sahiptir). Arka uçta frontend kodu yok.
+Tek yönlü. Yönlendiricilerden doğrudan DB erişimi yok. Çekirdek istek
+servisleri DB'ye yalnızca bir **repository** arayüzü üzerinden ulaşır
+(`backend/app/repositories/`, `deps.py` içinde bir araya getirilir);
+repository paketi HTTP içermez ve alan varlıkları döndürür. Eklentiler
+hâlâ doğrudan SQLAlchemy `Session` kullanır (repository geçişinin 2.
+aşaması beklemededir). Arka uçta frontend kodu yok.
 
 ## Hata yönetimi
 
@@ -170,12 +178,68 @@ hatalarını HTTP durum kodlarına eşler. Tam desen için
   `.adaptive-learner-production` işaretçisi taşır; bir test bunu
   görürse, çalıştırma `pytest.exit(returncode=2)` ile iptal edilir.
 
+## Frontend yapısı (dev klasörler bölündükten sonra)
+
+Klasörler konuya/alana göre gruplanır; her birinin bir barrel dosyası
+(`index.ts`) + üst klasörde yeniden dışa aktarımı vardır:
+
+```
+frontend/src/
+  api/          FastAPI client (the only place fetch() lives)
+  components/   UI, grouped by concern: dashboard/ lesson/ exercises/
+                content/ settings/ nav/ progress/ session/ import/ ...
+  features/     feature-strategy gating (useFeatureAvailable, featureConfig)
+  hooks/        React hooks
+  lib/          business logic, grouped by domain: lesson/ srs/ ai/
+                adaptive/ review/ gamification/ content/ learning-path/ ...
+  pages/        route components + content/ dashboard/ lesson/
+                learning-path/ onboarding/ system/ subdirs
+  shared/       app-independent reusable components
+  storage/      dual storage; see the Storage layer page. Subdirs:
+                dexie/ backup/ content/ gamification/ lessons/ ai/
+                anki/ sync/ services/ types/
+  styles/       design tokens + per-theme CSS
+```
+
+## Gezinme
+
+Ana gezinme tek bir tipli listedir (`components/nav/nav-targets.ts`) ve
+yeniden kullanılabilir bir `NavGroup` ile gruplanmış girdiler olarak
+gösterilir: **Öğren** (Pano, Öğrenme yolu, Oturum), **İçerik**
+(`/content`), **İlerleme** (`/progress`), ardından Ayarlar ve Yardım.
+Masaüstünde üst çubuk, dar genişliklerde hamburger çekmecesi olarak
+görünür - tek bir renderer, iki sunum. Mobil `BottomTabBar` (Öğren,
+İçerik, Öğrenme yolu, İlerleme, Daha fazla; Daha fazla, Ayarlar ve Yardım
+için bir alt sayfa açar) menü konumu ayarıyla (`useNavPosition`,
+varsayılan `"top"`) isteğe bağlı açılır; dersler sırasında ve giriş
+akışında gizlenir. Birkaç sayfa sekmeli merkezlerdir:
+
+- **Pano** - Genel Bakış / Etkinlik / Görevler sekmeleri
+  (`DashboardOverviewTab` / `DashboardActivityTab` /
+  `DashboardMissionsTab`; yalnızca etkin sekme mount edilir).
+- **ProgressHub** (`/progress`) - Genel bakış / İstatistikler / Yollarım.
+- **ContentHub** (`/content`) - Keşfet / İçeriğim / İçe aktar / Oluştur;
+  sırasını kullanıcı belirler (`contentTabOrderPref.ts`).
+
+Eski bağlantılar yönlendirmelerle çalışmaya devam eder (`/statistics` →
+`/progress?tab=stats`, `/curriculum` → `/progress?tab=paths`,
+`/discover` → `/content?tab=discover`, `/import` →
+`/content?tab=import`).
+
 ## Tema
 
-5 tema (Classic, Cool Modern, Nord, Notebook, Studio) ×
-açık/koyu = 10 varyant. Tamamen CSS değişkenleri; Tailwind yok.
-`frontend/src/styles/global.css`'de özel özellikler. Yeni UI
-öğeleri değişken setini KULLANMAK ZORUNDADIR.
+Her görsel özelliği CSS değişkeni olarak tanımlı tasarım token'ları
+belirler - 12 tema dosyası (`light`, `dark`, `ocean`, `forest`,
+`high-contrast`, `sepia` + önerilen WCAG-AA hazır temaları
+`catppuccin-latte/-mocha`, `supabase`, `graphite`, `soft-pop`,
+`amethyst-haze`) ve işletim sistemini izleyen bir `auto` modu. Kanonik
+token kümesi her tema için bir kez `frontend/src/styles/themes/theme-*.css`
+içinde yaşar; temadan bağımsız token'lar `global.css` içindedir.
+**Tailwind CSS v4 + shadcn/ui** benimsenmiştir (v1.54.0+, aşamalı geçiş):
+yardımcı sınıflar CSS değişkenlerini bir `@theme` köprüsüyle kullanır, bu
+yüzden her tema otomatik olarak yeniden renklenir. Yeni UI, Tailwind
+yardımcı sınıflarını (token tabanlı) kullanır; sabit kodlanmış renk
+yoktur, bunu `no-hardcoded-colors.test.ts` denetler.
 
 ## Mobil / PWA
 

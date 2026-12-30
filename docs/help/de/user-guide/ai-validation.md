@@ -13,17 +13,23 @@ nichts, sie berät nur. Davon getrennt zeigen Repositories eine
 
 ## Trust-Stufen von Repositories
 
-Jeder Lektionssatz trägt im Content Browser ein Quell-Badge mit
-einer Trust-Stufe. Sie sagt etwas über die **Herkunft**, nicht
-über die inhaltliche Qualität:
+Unter **Inhalte > Meine Inhalte** trägt in der Kachelansicht ein Satz
+aus einem Repository, das du verbunden hast, ein Badge mit seinem
+Vertrauen. Eine Stufennummer nennt das Badge nicht. Es sagt etwas über
+die **Herkunft**, nicht über die inhaltliche Qualität:
 
-- **Trust 0 - nicht geprüft.** Ein neu verbundenes Repo, dessen
+- **Nicht verifiziert** (Trust 0). Ein neu verbundenes Repo, dessen
   automatische Prüfung (noch) nicht bestanden ist.
-- **Trust 1 - technisch geprüft.** Das Repo enthält mindestens
-  eine Lektion und keinen ausführbaren Code. Die Prüfung läuft
-  bei jeder Synchronisierung erneut.
-- **Trust 3 - offiziell empfohlen.** Ein kuratiertes Repo aus der
-  offiziellen Empfehlungsliste.
+- **Validiert** (Trust 1). Das Repo enthält mindestens eine Lektion und
+  keinen ausführbaren Code. Die Prüfung läuft bei jeder Synchronisierung
+  erneut.
+- **Offiziell** (Trust 3). Ein kuratiertes Repo aus der offiziellen
+  Empfehlungsliste.
+- **Privat**. Ein Repo, das du mit eigenem Zugriffstoken hinzugefügt
+  hast.
+
+Sätze aus dem offiziellen Repository tragen kein solches Badge, nur
+**Mitgeliefert** oder **GitHub**.
 
 Gemeinschafts-Bewertungen (Trust 2) und ein zentraler Index sind
 noch nicht umgesetzt.
@@ -43,8 +49,8 @@ Du brauchst dafür:
 - einen **heruntergeladenen Satz** (die Prüfung arbeitet auf den
   lokal gespeicherten Karten).
 
-Ohne Schlüssel ist der Button sichtbar, aber deaktiviert; ein
-Hinweis führt zu den Einstellungen.
+Ohne Schlüssel ist der Button sichtbar, aber deaktiviert; sein Tooltip
+sagt, dass du einen Provider in den Einstellungen konfigurieren musst.
 
 **Was gesendet wird:** Die Prüfung schickt deinem KI-Anbieter die
 Karten des Sets (je Karte ihre Kennung, Vorderseite, Rückseite und
@@ -63,9 +69,9 @@ und verlinkt die [Datenschutzerklärung](../legal/privacy.md).
 
 ## Einen Satz prüfen - Schritt für Schritt
 
-1. Öffne den **Content Browser** und wähle einen
-   heruntergeladenen Satz.
-2. Klicke auf **„Mit KI prüfen"**.
+1. Öffne **Inhalte > Meine Inhalte** und wechsle in die
+   **Kachelansicht**; die Listenansicht hat keinen Prüf-Knopf.
+2. Klicke bei einem heruntergeladenen Satz auf **„Mit KI prüfen"**.
 3. Der Dialog zeigt eine **Kostenschätzung**. Bestätige sie, um
    den Lauf zu starten.
 4. Die Karten werden **gebündelt** geprüft; eine Fortschritts-
@@ -79,35 +85,18 @@ Minute), damit nicht versehentlich mehrfach abgerechnet wird.
 
 ---
 
-## Bericht, Cache und das „KI-geprüft"-Badge
-
-- **Zwischengespeichert.** Der Bericht wird lokal (IndexedDB)
-  gespeichert und beim nächsten Öffnen wieder angezeigt, ohne
-  erneut zu bezahlen. Er trägt einen Inhalts-Hash + eine
-  Signatur, sodass ein veränderter Satz eine neue Prüfung
-  nahelegt.
-- **Exportierbar.** Du kannst den Bericht als **Markdown**
-  herunterladen - praktisch, um ihn in eine Lektion-Überarbeitung
-  oder ein Issue einzufügen.
-- **Badge.** Ein geprüfter Satz zeigt im Content Browser ein
-  **„KI-geprüft"**-Badge, damit du siehst, dass eine Prüfung
-  vorliegt.
-
-Die KI ist **beratend**: Sie hebt mögliche Probleme hervor,
-verhindert aber nie, dass du einen Satz lernst, bearbeitest oder
-teilst. Die Entscheidung bleibt bei dir.
-
 ## Vorschläge übernehmen (eigene Sätze)
 
-Eigene Sätze prüfst du unter **Inhalte > Meine Inhalte**: jede Set-Zeile
-trägt dort denselben Knopf **Mit KI prüfen**. Bei einem Satz, den du
-selbst angelegt hast, trägt der Bericht den Knopf **Vorschläge
-übernehmen**. Er öffnet eine Tabelle mit einer Zeile je
-Vorschlag, der ein Kartenfeld (Vorderseite, Rückseite, Notizen) betrifft:
-Lektion, Karte, Feld, der aktuelle Wert und der vorgeschlagene Wert. Jede
-Zeile ist angehakt; hake ab, was eine Erklärung statt eines Werts ist.
-Hinweise ohne übernehmbaren Wert werden nur gezählt und nie geschrieben.
-Der Bestätigen-Knopf nennt die Zahl der Felder und Karten, die er ändert.
+Eigene Sätze prüfst du unter **Inhalte > Importieren**, in **Meine
+Lektionen**: Jedes Set trägt dort denselben Knopf **Mit KI prüfen**. Bei
+einem Satz, den du selbst angelegt hast, trägt der Bericht den Knopf
+**Vorschläge übernehmen**. Er öffnet eine Tabelle mit einer Zeile je
+Vorschlag, der ein Kartenfeld (Vorderseite, Rückseite, Notizen)
+betrifft: Lektion, Karte, Feld, der aktuelle Wert und der vorgeschlagene
+Wert. Jede Zeile ist angehakt; hake ab, was eine Erklärung statt eines
+Werts ist. Hinweise ohne übernehmbaren Wert werden nur gezählt und nie
+geschrieben. Der Bestätigen-Knopf nennt die Zahl der Felder und Karten,
+die er ändert.
 
 Geschrieben wird über denselben Pfad wie im Editor: der ganze Satz mit
 allen Lektionen, Titel, Sprachen, Niveau und Beschreibung bleiben, die
@@ -117,6 +106,22 @@ stellt sie wieder her. Nach einer Übernahme ist der gespeicherte Bericht
 veraltet und wird verworfen; prüfe den Satz erneut, wenn du ein frisches
 Ergebnis willst. Für heruntergeladene Sätze ist der Knopf deaktiviert,
 mit dem Hinweis, dass er nur für eigene Lektionen gilt.
+
+## Bericht, Cache und das „KI-geprüft"-Badge
+
+- **Zwischengespeichert.** Der Bericht wird lokal (IndexedDB)
+  gespeichert und beim nächsten Öffnen wieder angezeigt, ohne erneut zu
+  bezahlen. Er trägt einen Inhalts-Hash + eine Signatur, sodass ein
+  veränderter Satz eine neue Prüfung nahelegt.
+- **Exportierbar.** Du kannst den Bericht als **Markdown**
+  herunterladen - praktisch, um ihn in eine Lektion-Überarbeitung oder
+  ein Issue einzufügen.
+- **Badge.** Ein geprüfter Satz zeigt in der Kachelansicht ein
+  **„KI-geprüft"**-Badge, damit du siehst, dass eine Prüfung vorliegt.
+
+Die KI ist **beratend**: Sie hebt mögliche Probleme hervor, verhindert
+aber nie, dass du einen Satz lernst, bearbeitest oder teilst. Die
+Entscheidung bleibt bei dir.
 
 ---
 

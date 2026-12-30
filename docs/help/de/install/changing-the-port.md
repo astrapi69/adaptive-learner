@@ -59,8 +59,9 @@ kannst du dein Lernen auch zwischen Geräten mitnehmen.
 
 Egal welchen Port du wählst: Die App lauscht weiterhin nur auf
 `127.0.0.1` - erreichbar von diesem Rechner, nicht von anderen Geräten.
-Sie hat keine Anmeldung; sie vom Handy oder einem anderen Rechner aus
-zu erreichen ist ein eigener, bewusster Schritt
-(`ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0`) und nur in einem Netz
-sinnvoll, dem du vertraust - siehe
+Sie hat keine Anmeldung; sie vom Handy oder einem anderen Rechner aus zu
+erreichen ist ein eigener, bewusster Schritt
+(`ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0`). Er geht nur bei einer
+Installation aus dem Quellbaum, nicht mit dem heruntergeladenen
+Launcher, und ist nur in einem Netz sinnvoll, dem du vertraust - siehe
 [Desktop-Launcher starten](launcher.md) ("Wer die App erreichen kann").

@@ -11,14 +11,35 @@
 Masaüstü başlatıcısı, Adaptive Learner'ı kendi bilgisayarında **kendi
 arka ucuyla** çalıştırmanın en kolay yoludur. Diğer her şeyi senin
 için hallederek çalışan küçük bir penceredir: Docker'ın çalışıp
-çalışmadığını denetler, ilk başlatmada uygulama imajını indirir ve
-yapılandırır (bir kez, 5-10 dakika normaldir), konteynerleri başlatır
-ve ardından uygulamayı tarayıcında `http://localhost:8501` adresinde
-açar. Aynı pencereden uygulamayı durdurabilir, portu değiştirebilir ya
-da her şeyi kaldırabilirsin.
+çalışmadığını denetler, ilk başlatmada hazır derlenmiş uygulama imajını
+GitHub'ın kayıt defterinden indirir (yaklaşık 110-120 MB, normal bir
+bağlantıda birkaç dakika - bilgisayarında hiçbir şey derlenmez),
+konteyneri başlatır ve ardından uygulamayı tarayıcında
+`http://localhost:8501` adresinde açar. Aynı pencereden uygulamayı
+durdurabilir, portu değiştirebilir, güncelleyebilir ya da her şeyi
+kaldırabilirsin.
+
+## Kurmanın üç yolu
+
+| Yol | Kimin için | Ne olur |
+|-----|------------|---------|
+| **Başlatıcı (standart)** | Herkes | Yayımlanan imajı `ghcr.io/astrapi69/adaptive-learner` adresinden indirir ve çalıştırır. Bu sayfa. |
+| **Kayıt defteri olmadan (arşiv)** | Kayıt defterine erişimi olmayan bilgisayarlar | Gelecekteki bir sürüm için planlanıyor: sürüm sayfasında başlatıcının yanında mimari başına bir imaj arşivi; indirilmek yerine sabitlenmiş referansın İÇİNE yüklenir. Henüz sunulmuyor - şu anda hiçbir sürüm sayfasında bu arşiv yok. |
+| **Kaynaktan (geliştiriciler)** | Kendisi derleyenler | Repoyu klonla, ardından `install.sh` ya da Compose yığını. Yerel olarak derler; bu sürümle değişmedi. |
+
+**İndirilen programın bilerek bir tepsi simgesi yoktur**: pencereyi
+kapatmak orada başlatıcıyı her zaman sonlandırır. Uygulamanın kendisi
+Docker'da çalışmaya devam eder ve sonraki başlatmada hemen yeniden
+oradadır. Tepsi simgesini yalnızca kaynaktan kurulum ekleyebilir; o zaman
+pencereyi kapatmak programı sonlandırmaz, simgeye küçültür.
 
 Port varsayılan olarak **8501**'dir ve başlatıcı penceresinden
-değiştirilebilir; port kullanımdaysa başlatıcı boş bir porta geçer.
+değiştirilebilir. Port kullanımdaysa başlatıcı "8501 bağlantı noktası
+dolu." der ve uygulamayı başlatmaz: başka bir port gir (1024 ya da
+üstü), **Bağlantı noktasını uygula** düğmesine tıkla ve yeniden dene.
+Tarayıcı depolama modunu kullanıyorsan, portu değiştirmek verilerinin
+nerede durduğunu da değiştirir - bunu yapmadan önce
+[Portu değiştirme](changing-the-port.md) sayfasına bak.
 
 ## Uygulamaya kimler erişebilir
 
@@ -28,16 +49,19 @@ ve yapay zekâ sağlayıcı anahtarların onun içinde durur. Ağda görünür
 olsaydı, aynı ağdaki her cihaz - bir ofis yerel ağı, otel veya konferans
 kablosuz ağı - onu kolayca açıp kullanabilirdi.
 
-Uygulamaya başka bir cihazdan, örneğin kendi kablosuz ağındaki
-telefonundan erişmek hâlâ mümkün, ama artık bilinçli bir karar: `.env`
-dosyasında `ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0` ayarla. Bunu yalnızca
+İndirilen başlatıcı uygulamayı her zaman böyle başlatır ve bunu
+değiştirecek bir ayarı yoktur. Uygulamaya başka bir cihazdan, örneğin
+kendi kablosuz ağındaki telefonundan erişmek, kaynaktan bir kurulum
+(`install.sh` ya da Docker Compose) gerektirir ve bilinçli bir karardır:
+onun `.env` dosyasında `ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0` ayarla.
+Bunu yalnızca
 güvendiğin bir ağda yap ve unutma ki o ağdaki herkes o andan itibaren
 seninle aynı erişime sahip olur.
 
 ## Ön koşul: Docker - başlatıcı bunu kendisi denetler
 
 Başlatıcı, çalışan bir Docker gerektirir, çünkü uygulamanın kendisi bir
-konteyner grubu olarak çalışır. Bunun için elle hiçbir şeyi
+konteynerde çalışır. Bunun için elle hiçbir şeyi
 **denetlemene gerek yoktur**: başlatıcı çalıştığında Docker'ın kurulu
 olup olmadığını ve çalışıp çalışmadığını kendisi denetler, farklı bir
 Docker bağlamı altında çalışan bir Docker'ı da bulur (örneğin Linux
@@ -50,9 +74,9 @@ Başlatıcının mesajları ve anlamları:
 | Mesaj | Anlamı | Çözüm |
 |-------|--------|-------|
 | "Docker kurulu değil (docker PATH içinde yok)." | `docker` komutu bulunamadı. | [Docker Desktop'ı kurma](docker-desktop.md). Başlatıcı, kurulum bağlantısını doğrudan gösterir. |
-| "Docker kurulu ama başlatılmamış." ya da "Docker çalışmıyor. Denetlenen bağlam '...' (...): ..." | Docker hizmeti şu anda çalışmıyor; ayrıntılı biçim, denetlenen bağlamı, soketi ve Docker'ın özgün hatasını belirtir. | Başlatıcıdaki **"Docker'ı başlat"** düğmesine tıkla (Linux) ya da Docker Desktop'ı aç (macOS/Windows), ardından **"Yeniden dene"**. |
-| "Docker kurulu ama iznin yok." | Kullanıcın `docker` grubunda değil (Linux). | Başlatıcı, doğru komutu doğrudan gösterir; sonrasında bir kez oturumu kapatıp yeniden aç. |
-| "Docker yanıt vermiyor." | Docker büyük olasılıkla hâlâ başlıyor (Docker Desktop'ı açtıktan hemen sonra tipiktir). | Bir an bekle, ardından **"Yeniden dene"**. |
+| "Docker kurulu ama başlatılmamış." ya da "Docker çalışmıyor. Denetlenen bağlam '...' (...): ..." | Docker hizmeti şu anda çalışmıyor; ayrıntılı biçim, denetlenen bağlamı, soketi ve Docker'ın özgün hatasını belirtir. | Başlatıcıdaki **"Docker'ı başlat"** düğmesine tıkla (Linux) ya da Docker Desktop'ı aç (macOS/Windows), ardından **"Tekrar kontrol et"**. |
+| "Docker çalışıyor ama kullanıcının izni yok ..." | Kullanıcın `docker` grubunda değil (Linux). | Başlatıcı, doğru komutu doğrudan gösterir; sonrasında bir kez oturumu kapatıp yeniden aç. |
+| "Docker yanıt vermiyor." | Docker büyük olasılıkla hâlâ başlıyor (Docker Desktop'ı açtıktan hemen sonra tipiktir). | Bir an bekle, ardından **"Tekrar kontrol et"**. |
 | "Docker '...' bağlamı üzerinden çalışıyor - etkin bağlama erişilemedi, başlatıcı otomatik olarak bağlandı." | Yalnızca bilgilendirme: Docker farklı bir bağlam altında çalışıyordu, başlatıcı onu buldu ve kullanıyor. | Yapılacak bir şey yok. |
 | "Docker Desktop kurulu ama PATH içinde değil." | Docker Desktop uygulaması var, ancak komut satırı aracı (henüz) erişilebilir değil. | Docker Desktop'ı başlatıcı düğmesinden başlat ve kısa bir süre bekle. |
 
@@ -132,7 +156,8 @@ Bilinen tuzaklar:
   açılmazsa, `http://localhost:8501` adresini elle aç (ya da başlatıcı
   penceresinde gösterilen portu). Varsayılan olarak uygulama yalnızca
   `127.0.0.1` üzerinde dinler, yani yalnızca bu bilgisayardan erişilebilir;
-  başka cihazlar ancak ağ erişimini bilerek açarsan ulaşabilir - yukarıdaki
+  başka cihazlar ancak kaynaktan bir kurulumla ve orada açtığın ağ
+  erişimiyle ulaşabilir - yukarıdaki
   "Uygulamaya kimler erişebilir" bölümüne bak.
 
 ## macOS
@@ -163,6 +188,14 @@ Bilinen tuzaklar:
    dosyanın nereden geldiğini doğrulayamaz, eşleşen bir sağlama toplamı
    doğrulayabilir.
 
+
+> **Teknik kullanıcılar için dipnot.** `xattr -d com.apple.quarantine <file>`
+> engeli komut satırından da kaldırır. Bu bilerek yukarıdaki yol DEĞİLDİR:
+> insanlara bir kötü amaçlı yazılım uyarısını terminal komutuyla silmeyi
+> öğretmek, tam olarak bir saldırganın kurbanından istediği şeydir. Bunu
+> yalnızca ne yaptığını anlıyorsan ve sağlama toplamını doğruladıysan
+> kullan.
+
 ## Windows
 
 1. Sağlama toplamını doğrula (PowerShell, her iki dosya da aynı
@@ -179,13 +212,32 @@ Bilinen tuzaklar:
    SmartScreen bir uyarı verir ("Windows bilgisayarınızı korudu"):
    **Ek bilgi**'ye, ardından **Yine de çalıştır**'a tıkla.
 
+## Temizlik
+
+Başlatıcı, eski bir kurulumdan kalan konteynerler ya da imajlar bulduğunda
+**Şimdi temizle** düğmesini sunar. Bu, disk alanı açar. İlerlemen kalır:
+başlatıcının kurduğu uygulama onu bir Docker biriminde tutar ve temizlik
+bu birimi kaldırmaz.
+
+!!! warning "Linux: başlatıcı 2.20.0 ve daha eskisi, kaynaktan kurulumla birlikte"
+    Bu başlatıcılar, kaynaktan yapılmış bir kurulumun klasörlerini de
+    kalıntı olarak sunuyordu. **Şimdi temizle** o zaman
+    `~/.local/share/adaptive_learner` (veritabanı),
+    `~/.config/adaptive_learner` (yapay zeka anahtarları) ve
+    `~/adaptive_learner` klasörlerini siliyordu. Uygulamayı kaynaktan da
+    çalıştırıyorsan, temizlemeden önce daha yeni bir başlatıcı kullan.
+
 ## Bir şeyler ters giderse
 
 - Docker çalışmadığında başlatıcının kendisi bir uyarı iletişim kutusu
   gösterir ve Docker Desktop'ı başlatmayı önerir.
-- İlk başlatma, uygulama imajını indirir ve yapılandırır; başlatıcı
-  penceresindeki adım listesi (Check Docker / Download / Build /
-  Start / Ready) ilerlemeyi gösterir. Sonraki başlatmalar hızlıdır.
+- İlk başlatma, uygulama imajını indirir; başlatıcı penceresindeki adım
+  listesi ilerlemeyi gösterir ve indirilen her megabayt görünür - asla
+  sessiz, uzun bir bekleyiş olmaz. Sonraki başlatmalar hızlıdır ve
+  çevrimdışı çalışır.
+- Komut satırında `--doctor` tek bir hazırlık raporu yazdırır:
+  yapılandırma, Docker, araçlar, port ve durum - tüm ön koşullar tek
+  seferde.
 - Uygulama çalışırken ona her zaman `http://localhost:8501` adresinden
   (ya da değiştirdiğin porttan) erişebilirsin; başlatıcıdaki
   "Tarayıcıda aç" düğmesi de aynı işi yapar.

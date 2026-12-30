@@ -13,8 +13,9 @@ eine KI-Prüfung, die ihren Inhalt an deinen KI-Anbieter schickt.
 
 Du findest **Meine Lektionen** auf der Seite **Import** (`/import`),
 unter den Knöpfen zum Importieren und Erstellen von Lektionen. Manche
-deiner Lektionen erscheinen außerdem im **Set-Browser** (`/content`),
-innerhalb der passenden heruntergeladenen Inhalte.
+deiner Lektionen erscheinen außerdem unter **Inhalte > Meine Inhalte**
+(`/content`) in der Kachelansicht, innerhalb der passenden
+heruntergeladenen Inhalte.
 
 ---
 
@@ -54,16 +55,16 @@ Jede eigene Lektion bietet:
 - **Spielen** - im Lektions-Viewer öffnen.
 - **Bearbeiten** - öffnet den **Lektions-Creator vorbefüllt** mit den
   Metadaten, Karten und Übungen der Lektion. Enthält ein eigenes Set
-  **mehrere Lektionen**, fragt zuerst ein **Lektions-Picker**, welche
-  du bearbeiten willst. Buchtext-Lektionen öffnen direkt den
-  Übungs-Editor; hinterlegte Buchangaben bleiben erhalten. Beim
-  Speichern wählst du: **Änderungen speichern** (überschreibt dieselbe
-  Lektion - dein Lernfortschritt bleibt für unveränderte Karten
-  erhalten, geänderte starten neu) oder **Als Kopie speichern** (legt
-  eine neue Lektion an, das Original bleibt unangetastet).
-  Analyse-basierte Lektionen öffnen weiterhin die zugrunde liegende
-  Chat-Analyse. Fremde (heruntergeladene) Lektionen bleiben
-  schreibgeschützt.
+  **mehrere Lektionen**, hat jede Lektion in der Liste ihr eigenes
+  **Bearbeiten**; im Editor wechselst du über **Lektion in diesem Set**
+  zu einer anderen. Buchtext-Lektionen öffnen direkt den Übungs-Editor;
+  hinterlegte Buchangaben bleiben erhalten. Beim Speichern wählst du:
+  **Änderungen speichern** (überschreibt dieselbe Lektion - dein
+  Lernfortschritt bleibt für unveränderte Karten erhalten, geänderte
+  starten neu) oder **Als Kopie speichern** (legt eine neue Lektion an,
+  das Original bleibt unangetastet). Analyse-basierte Lektionen öffnen
+  weiterhin die zugrunde liegende Chat-Analyse. Fremde
+  (heruntergeladene) Lektionen bleiben schreibgeschützt.
 - **Löschen** - entfernen (mit Bestätigung).
 
 ---
@@ -105,6 +106,13 @@ Set als eigenes Repository zu teilen:
   herunterladen.
 - **Als Content-Set exportieren** - ein Content-Set als `.zip`
   herunterladen (Manifest + Lektionen).
+- **Senden** - öffnet das Teilen-Menü des Systems. Dort wählst du, wer
+  das Set bekommt, zum Beispiel per Messenger oder E-Mail. Die andere
+  Person liest es über **Lektion
+  importieren** ein. Kann der Browser keine `.zip` teilen, wird es eine
+  `.txt`; der Import liest beides. In einem Browser ohne Teilen-Menü für
+  Dateien ist der Knopf gesperrt und nennt den Grund; nutze dort
+  **Exportieren**.
 - **Für die Community bereitstellen** - führt zu einem **Pull Request**
   im offiziellen Inhalts-Repository. Die Lektions-JSON landet am
   richtigen Pfad im Inhaltsbaum, und die Validierung des Repositorys
@@ -158,6 +166,10 @@ Schwächen und deine häufigen Fehlermuster.
 ---
 
 ## Eine Lektion importieren
+
+Jeden Import-Weg mit Beispielen zum Kopieren, auch für Lektionen und
+Vokabellisten von einer Chat-KI, zeigt
+[Lektionen importieren](../content-creation/importing.md). Kurz gesagt:
 
 Klicke auf der Seite **Import** auf **Lektion importieren**. Füge die
 Lektion ein oder wähle eine `.json`-Lektion oder ein Set als `.zip`

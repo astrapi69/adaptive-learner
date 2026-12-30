@@ -3,23 +3,25 @@
 La página **Ruta de aprendizaje** (`/learning-path`) responde a dos
 preguntas de un vistazo: *¿dónde estoy y qué viene después?* De forma
 predeterminada muestra tu ruta **Personal**: una lista compacta de dos
-niveles con los conjuntos de lecciones que has descargado, ordenados
-por tu actividad más reciente. Una vista interactiva de **Gráfico**
-sigue disponible como alternativa.
+niveles con los conjuntos de lecciones que has empezado, ordenados por
+tu actividad más reciente. Otras dos vistas, **Mis rutas** y **Mapa**,
+están a un clic en la cabecera.
 
 ## Abrir la Ruta de aprendizaje
 
 - Haz clic en **Ruta de aprendizaje** en la barra de navegación
   superior.
-- En el Panel, usa el botón de acción rápida **Ruta de aprendizaje**.
-- En el Explorador de contenido (sección Mis lecciones), haz clic en
+- En el Panel, usa el botón de acción rápida **🗺️ Ruta de aprendizaje**.
+- En la página Contenido (pestaña **Mi contenido**), haz clic en
   **Ruta de aprendizaje**.
 
 ## Vista personal (predeterminada)
 
 ### Nivel 1 - vista general de los conjuntos
 
-Cada conjunto descargado es **una fila**:
+Cada conjunto es **una fila**. De forma predeterminada ves los conjuntos
+que has empezado; **Todos los sets** muestra también los conjuntos
+descargados que aún no has empezado:
 
 | Elemento | Significado |
 |---------|---------|
@@ -27,15 +29,14 @@ Cada conjunto descargado es **una fila**:
 | Mini pista de progreso | Un punto por lección: relleno = hecha, medio = en curso, vacío = sin empezar |
 | Porcentaje | Proporción de las lecciones del conjunto completadas |
 | Última actividad | Cuándo trabajaste por última vez en este conjunto ("ayer", "hace 3 días") |
-| Lección actual | La lección que deberías hacer a continuación |
+| Lección actual | La lección abierta en la que trabajaste por última vez, o la primera sin empezar |
 | Botón de acción | **Continuar** / **Empezar** / **Siguiente nivel disponible** / **Completado** |
 
 Los conjuntos se ordenan por última actividad (los más recientes
-primero). Los conjuntos descargados que aún no has tocado bajan al
-final y, entre ellos, **el conjunto descargado más recientemente va
-primero**, de modo que un conjunto que acabas de descargar queda
-arriba del todo en el grupo de los aún no empezados en lugar de quedar
-enterrado. Cuando terminas todas las lecciones de un curso y existe el
+primero). En **Todos los sets**, los conjuntos descargados que aún no
+has empezado están al final y, entre ellos, **el conjunto descargado
+más recientemente va primero**, de modo que un conjunto que acabas de
+descargar queda arriba en el grupo de los aún no empezados. Cuando terminas todas las lecciones de un curso y existe el
 siguiente nivel CEFR, la fila ofrece **Siguiente nivel disponible**.
 
 ### Nivel 2 - detalle de las lecciones
@@ -49,60 +50,35 @@ en cualquier lección para empezarla o continuarla.
 
 Al final del conjunto desplegado:
 
-- **Iniciar lección adaptativa** - una lección generada a partir de
-  tus errores en este conjunto.
-- **Repetir errores (N)** - repasa los errores pendientes del conjunto
-  (solo aparece cuando hay alguno).
+- **Entrenar errores (N)** - una lección generada a partir de tus
+  errores en este conjunto (solo aparece cuando hay alguno).
 
 Vuelve a hacer clic en la fila del conjunto para plegarla.
 
 ### Solo los míos / Todos los sets
 
-El conmutador **[Solo los míos] [Todos los sets]** controla lo visible
-que es la sección *No descargado* del final. **Solo los míos**
-(predeterminado) la mantiene plegada; **Todos los sets** la despliega
-para que puedas explorar y descargar más cursos. Tu elección se
-recuerda.
+**Solo los míos** (predeterminado) muestra los conjuntos que ya has
+empezado. **Todos los sets** muestra también los conjuntos descargados
+que aún no has empezado y abre la sección *No descargado* para que
+puedas descargar más. Tu elección se recuerda.
 
 ### No descargado
 
 Una sección plegable al final enumera los conjuntos de contenido que
-aún no has descargado, cada uno con un botón **Descargar**. Al
-descargar un conjunto, este sube a tu lista activa.
+aún no has descargado, cada uno con un botón **Descargar**. Tras
+la descarga, el conjunto aparece en tu lista en **Todos los sets**;
+empieza una lección y aparecerá también en **Solo los míos**.
 
-## Vista de gráfico (alternativa)
+## Otras vistas
 
-Usa el conmutador **Personal / Gráfico** de la cabecera para abrir el
-gráfico interactivo y ampliable. Representa cada conjunto y cada
-lección descargados como nodos que puedes arrastrar, filtrar, buscar e
-inspeccionar. El gráfico (y su biblioteca de dibujo, más pesada) solo
-se carga cuando cambias a él, de modo que la vista Personal
-predeterminada sigue siendo rápida.
+El conmutador de la cabecera tiene tres entradas: **Personal**, **Mis
+rutas** y **Mapa**. La página se abre siempre en Personal.
 
-### Nodos de lección y de conjunto
-
-Cada nodo de lección muestra su número y título, las estrellas, el
-dominio por dirección (**R ✓** / **P ✓**), los XP, un color de estado,
-un acento pulsante en la siguiente lección recomendada y un icono de
-candado cuando falta un requisito previo. Un nodo de grupo de conjunto
-agrupa las lecciones de un conjunto con una barra de progreso y un
-resumen del dominio; haz clic en su cabecera para plegarlo o
-desplegarlo.
-
-### Controles del gráfico
-
-- **Filtro de estado** - todos / no iniciado / en curso / dominado.
-- **Filtro de dirección** - todos, o solo las lecciones a las que les
-  falta el dominio receptivo o productivo.
-- **Buscar** - resalta las coincidencias; pulsa **Enter** para saltar
-  a la primera.
-- **Estadísticas** - lecciones completadas, receptivo dominado,
-  productivo dominado.
-- **Mostrar grupos de errores** - patrones de error compartidos
-  (p. ej. *género del artículo*) con una lección adaptativa a un clic.
-- **Restablecer diseño** - restaura la disposición automática y borra
-  las posiciones que arrastraste (guardadas por usuario en el
-  almacenamiento del navegador).
+- **Mis rutas** - tus propias rutas de aprendizaje. Crea una ruta,
+  añádele lecciones, cambia su orden y continúa donde lo dejaste.
+- **Mapa** - todos los conjuntos descargados, agrupados en idiomas y
+  conocimientos, cada uno con una barra de progreso y su porcentaje. Haz
+  clic en un conjunto para ver sus lecciones.
 
 ## Acceso con el teclado
 
@@ -113,10 +89,11 @@ limpiamente hasta 375 px de ancho.
 
 ## Consejos
 
-- La **lección actual** (▶) es siempre tu mejor siguiente paso, según
-  tu historial de errores y no solo según el orden de las lecciones.
-- Una lección pausada se puede seguir retomando desde su fila o desde
-  la tarjeta de lecciones pausadas del Panel. La excepción es un
+- La **lección actual** (▶) es la lección abierta en la que trabajaste
+  por última vez. Si no hay ninguna abierta, es la primera lección que
+  aún no has empezado.
+- Una lección pausada se puede retomar desde su fila o desde la tarjeta
+  **Continuar aprendiendo** del Panel. La excepción es un
   examen empezado: solo cuenta si se hace de una vez, así que empieza
   de nuevo.
 - Cuando se alcanzan tanto el dominio **receptivo** como el

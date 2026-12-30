@@ -22,7 +22,7 @@ sunucusu proxy şeffaf biçimde iletir.
 
 ## Kimlik doğrulama
 
-v1.20.0'da istek başına kimlik doğrulama yoktur. Sistem
+API'de istek başına kimlik doğrulama yoktur. Sistem
 tarayıcı başına tek kullanıcıdır: `user_id`,
 `localStorage`'da saklanır ve URL yollarında geçirilir
 (`/users/{user_id}/...`).
@@ -31,11 +31,15 @@ AI sağlayıcı anahtarları üç katmanlı bir zincir aracılığıyla
 çözümlenir (`services.settings.resolve_api_key`):
 
 1. `ADAPTIVE_LEARNER_<PROVIDER>_API_KEY` ortam değişkeni.
-2. `~/.config/adaptive_learner/secrets.yaml` içinde
-   `ai.<provider>.api_key`.
-3. Fernet şifreli `UserSettings.api_key_<provider>` sütunu
-   (Ayarlar arayüzü aracılığıyla ayarlanır; frontend'e hiçbir
-   zaman düz metin olarak döndürülmez).
+2. `~/.config/adaptive_learner/secrets.yaml`: Ayarlar
+   arayüzünün yazdığı Fernet şifreli
+   `ai.<provider>.api_key_encrypted` ya da elle düzenlenmiş düz
+   metin `ai.<provider>.api_key`. Frontend'e hiçbir zaman düz
+   metin olarak döndürülmez.
+3. Eski Fernet şifreli `UserSettings.api_key_<provider>` sütunu:
+   `secrets.yaml`'a geçişten önce kaydedilen anahtarlar için
+   salt okunur yedek; başlangıçta dosyaya taşınır ve artık
+   yazılmaz.
 4. `None` - AI çağrısı arayüze bir hata gösterir.
 
 `UserSettingsOut.key_source_*` (enum
@@ -156,12 +160,12 @@ alt kümedir.
 
 ## Sayfalandırma
 
-v1.20.0'da uç noktalar sayfalandırmaz. Veri kümesi tek
+Uç noktalar sayfalandırmaz. Veri kümesi tek
 kullanıcılıdır ve küçüktür; en büyük liste (proje başına
 oturumlar) yüzlere ulaşır, binlere değil. Gelecekteki bir
 aşama, veri şekli büyürse imleç tabanlı sayfalandırma ekleyecektir.
 
 ## Sürüm oluşturma
 
-API'nin URL'de sürüm öneki yoktur. Son değişiklikler semver-major
-sınırlarında yapılır; CHANGELOG neyin taşındığını belgeler.
+API'nin URL'de sürüm öneki yoktur. Uyumluluğu bozan
+değişiklikler semver-major sınırlarında yapılır; CHANGELOG neyin taşındığını belgeler.

@@ -28,10 +28,11 @@ du, wie ausgiebig gefeiert wird:
 
 - **Dezent** - nur die Richtig/Falsch-Farbe. Keine Phrasen, kein
   Konfetti, keine Meilenstein-Einblendungen.
-- **Normal** (Standard) - Animationen, Lob-Phrasen und Konfetti
-  bei voller Punktzahl.
-- **Ausführlich** - alles, plus Meilenstein-Einblendungen und eine
-  Lob-Phrase bei jeder richtigen Antwort.
+- **Normal** (Standard) - Animationen, Konfetti bei voller
+  Punktzahl, Meilenstein-Einblendungen und ab und zu eine
+  Lob-Phrase.
+- **Ausführlich** - alles, plus eine Lob-Phrase bei jeder richtigen
+  Antwort.
 
 Wenn dein Gerät "Bewegung reduzieren" anfordert, werden
 Animationen automatisch abgeschaltet und die Intensität bleibt
@@ -84,7 +85,7 @@ Mit aktivem Spielmodus:
   Beide sind in Prüfungs- und Auf-Zeit-Lektionen aus, und die
   Korrektur-Runde kostet nie Herzen.
 - **Serien-Bonus-XP** (Standard an): ab der dritten richtigen
-  Antwort in Folge bringt jede weitere +1 Bonus-XP, gedeckelt pro
+  Antwort in Folge bringt jede richtige Antwort +1 Bonus-XP, gedeckelt pro
   Lektion (einstellbar 5-20, Standard 10). Die Zusammenfassung
   zeigt den Bonus als "+N XP" neben der besten Serie; im
   Prüfungsmodus und mit ausgeschaltetem Schalter gibt es keinen
@@ -122,7 +123,7 @@ Mit aktivem Spielmodus:
   muntert bei falschen auf, feiert Meilensteine und verabschiedet
   dich am Lektionsende mit einer Lob-Phrase. Im Prüfungsmodus hält
   er sich bis zum Abschluss zurück.
-- Unter dem Spielmodus-Schalter wählst du die
+- Unter **Details zum Spielmodus** wählst du die
   **Maskottchen-Variante** - Farbwelten des Lernfunke, die du über
   Level und Abzeichen freischaltest oder gegen XP eintauschst.
   Details in den [Einstellungen](settings.md).

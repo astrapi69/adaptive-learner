@@ -11,8 +11,8 @@ erreichbar, und alte Links funktionieren über Redirects weiter.
 
 ## Desktop: gruppierte Einträge
 
-Die Desktop-Navigation ist über eine wiederverwendbare
-`NavGroup`-Komponente in beschriftete Gruppen gegliedert:
+Die Desktop-Navigation zeigt diese Einträge, in dieser
+Reihenfolge:
 
 - **Lernen** - Dashboard, Lernpfad und Sitzung.
 - **Inhalte** - der **Content-Hub** (`/content`) mit vier Tabs:
@@ -20,7 +20,8 @@ Die Desktop-Navigation ist über eine wiederverwendbare
   heruntergeladen hast), *Importieren* und *Erstellen* (eine eigene
   neue Lektion). Der Hub öffnet auf dem ersten Tab deiner
   Reihenfolge; standardmäßig ist das Entdecken. Die Reihenfolge
-  änderst du unter *Einstellungen > Allgemein > Darstellung*.
+  änderst du unter *Einstellungen > Allgemein > Reihenfolge der
+  Inhalte-Tabs*.
 - **Fortschritt** - der **ProgressHub** (`/progress`), mit
   Übersicht, Statistik und Meine Pfade als Tabs.
 - **Einstellungen** und **Hilfe** runden die Leiste ab.
@@ -30,16 +31,15 @@ Inhalte-Seite, und seine `/anki`-Route funktioniert weiter.
 
 ### Eine Hauptnavigation pro Viewport
 
-Auf Desktop-Breiten ist die horizontale obere Leiste die
-**einzige** Hauptnavigation - es gibt keinen Burger-Button und
-keinen Drawer. Auf schmalen / mobilen Breiten wandern dieselben
-gruppierten Einträge hinter einen **Hamburger-Drawer**. Beide
-Darstellungen rendern aus einer gemeinsamen Ziel-Liste und führen
-deshalb immer zu denselben Seiten. Der aktive Eintrag trägt
-`aria-current`, jedes Ziel ist mindestens 44px groß, und alles
-funktioniert über alle Themes hinweg. (Die Einstellungen-Seite hat
-ihre eigene, separate Sektions-Seitenleiste für ihre Tabs - sie
-gehört nicht zur Hauptnavigation.)
+Auf breiten Bildschirmen (ab 1280 px) ist die horizontale obere
+Leiste die Hauptnavigation. Auf schmaleren Bildschirmen, und während
+du in einer Lektion bist, wandern dieselben Einträge hinter ein
+**Hamburger-Menü**. Beide Darstellungen rendern aus einer
+gemeinsamen Ziel-Liste und führen deshalb immer zu denselben Seiten.
+Der aktive Eintrag trägt `aria-current`, jedes Ziel ist mindestens
+44px groß, und alles funktioniert über alle Themes hinweg. (Die
+Einstellungen-Seite hat ihre eigene, separate Sektions-Seitenleiste
+für ihre Tabs - sie gehört nicht zur Hauptnavigation.)
 
 ---
 
@@ -62,8 +62,8 @@ und während einer Lektion, damit nichts den Inhalt verdeckt.
 Zwei Seiten sind **getabbte Hubs**, die nur den aktiven Tab
 einhängen:
 
-- **ProgressHub** (`/progress`) bettet Fortschritt + Lern-
-  Statistik + Curriculum ein.
+- **ProgressHub** (`/progress`) bettet Fortschritt +
+  Lern-Statistik + Curriculum ein.
 - **Content-Hub** (`/content`) bettet Entdecken + Meine Inhalte +
   Importieren + Erstellen ein.
 

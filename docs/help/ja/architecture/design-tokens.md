@@ -62,10 +62,11 @@
 
 ## 強制
 
-`make test` では 3 つのガードが実行されます
-（`no-hardcoded-colors.test.ts`）。`.tsx` 内の色リテラル
+`make test` では 4 つのガードが実行されます
+（`no-hardcoded-colors.test.ts`、`legacy-alias-ratchet.test.ts`）。`.tsx` 内の色リテラル
 （縮小のみが許される許可リスト経由）、非テーマ CSS 内の色リテラル、
-固定パレットの Tailwind ユーティリティ（ゼロでなければなりません）。
+固定パレットの Tailwind ユーティリティ（ゼロでなければなりません）、
+レガシーエイリアスへの参照の数（減ることだけが許されます）。
 これに加えて、`themes.test.ts`（トークンの同一性）と
 `contrast.test.ts`（すべてのテーマにわたる AA）があります。
 

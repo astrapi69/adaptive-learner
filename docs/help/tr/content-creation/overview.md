@@ -33,9 +33,11 @@ Kaydet/Paylaş) ve **bir yapay zeka anahtarına ihtiyaç duymaz**:
   alır; ses klibini dosya olarak yükle (derse gömülür) ya da bir
   asset yolu gir. Ders bu sırada otomatik olarak uzantıya bağımlı
   olarak işaretlenir.
-- **Uzantı-yazma yardımcısı**, beş uzantı alıştırma türünün tümünü
-  yapay zeka desteğiyle oluşturur (kategorilere ayırma, hata
-  düzeltme, okuduğunu anlama, puanlı sınav, dikte).
+- **Uzantı-yazma yardımcısı**, on iki uzantı alıştırma türünün onunu
+  oluşturur (kategorilere ayırma, hata düzeltme, okuduğunu anlama,
+  puanlı sınav, dikte, görsel açıklaması, konuş & kaydet, sıralama,
+  Parsons, hotspot). Okuduğunu anlama için yapay zeka bir metin
+  önerebilir: **Yapay zekâ ile bir metin öner**.
 - **Şablonlar** (Boş / Kelime / Gramer / Konuşma) ve **taslak
   otomatik kaydetme**.
 - Kaydetmeden önce gerçek ders görüntüleyicide **önizleme**.
@@ -49,7 +51,7 @@ Kaydet/Paylaş) ve **bir yapay zeka anahtarına ihtiyaç duymaz**:
   ve kaydet"** adımı bunları güncel sayılarıyla **"Paylaşmak için
   gerekli"** altında listeler.
 
-İçerik Tarayıcısı'nda ve Dashboard'da giriş noktaları bulunur.
+İçerik Tarayıcısı'nda ve Pano'da giriş noktaları bulunur.
 
 #### Kelime bankalı boşluk doldurma oluşturma {#word-bank-exercise}
 
@@ -109,7 +111,7 @@ Dersleri dosya olarak yazıyorsan kelime bankası orada
 `cloze_mode: "tiles"` olur, bkz.
 [Ders içeriği oluşturma (Geliştirici)](../developer/authoring-content.md).
 
-#### Bir tablo içe aktarma
+#### Bir tablo içe aktarma {#import-table}
 
 Kelimelerin zaten Excel, LibreOffice veya Google Sheets'te duruyorsa
 yardımcıya ihtiyacın yok: **İçerik > İçe aktar > Tablo içe aktar**,
@@ -130,7 +132,7 @@ gerekmez.
 - Bir tablo için en az 4 kart gerekir. Uzun tablolar, en fazla 10
   kartlık birkaç derse bölünür.
 
-#### Metinden bilgi dersi (kitap modu)
+#### Metinden bilgi dersi (kitap modu) {#book-mode}
 
 Beşinci şablon kartı **"Metinden bilgi dersi"**, özel bir 3 adımlı
 akış başlatır (Üst veriler → Kitap metni → İnceleme): ders kitabının
@@ -180,6 +182,33 @@ Bakıp kopyalamak için hazır bir **Starter Kit**
 
 ---
 
+## Sözcük rolleri: daha iyi boşluk doldurma alıştırmaları
+
+Bir kartı düzenlerken ön yüzdeki tek tek sözcükleri dilbilgisel
+rolleriyle işaretleyebilirsin: Tanımlık, Ad, Fiil, Sıfat, İlgeç,
+Cinsiyet işareti ya da Zaman işareti.
+
+Yararı alıştırmalarda görünür. İşaretler olmadan bir boşluk doldurma,
+boşluğunu konuma göre seçer; işaretlerle, rolü hataya uyan bir sözcüğü
+seçer ve yanlış seçenekleri de aynı rolden alır. Rastgele bir boşluk,
+gerçekten yanlış gideni çalıştıran bir boşluğa dönüşür.
+
+İki kural geçerlidir:
+
+- Sözcük ön yüzde **tam olarak** öyle geçmelidir, büyük/küçük harf
+  dahil. Yoksa alıştırma onu sonradan bulamaz ve işaretin bir etkisi
+  olmaz; bu yüzden düzenleyici böyle bir girişi kabul etmez.
+- Bir kart en fazla on rol taşır.
+
+**Rol öner** listeyi senin için doldurur, ama yalnızca tanımlık ve
+ilgeçlerle. Bu sözcük türleri sayılabilir olduğundan, bir eşleşme tahmin
+değil, listeye bakmaktır. Adlar, fiiller ve sıfatlar bilerek önerilmez:
+yanlış atanmış bir rol hiç olmamasından kötü olurdu, çünkü alıştırma
+yanlış seçeneklerini o zaman yanlış sözcük türünden alırdı. Onları
+kendin eklersin; her öneri değiştirilebilir ya da kaldırılabilir.
+
+---
+
 ## Pull Request ile paylaşma
 
 Ders paylaşmak gerçek bir **Pull Request** üretir (Fork → Commit →
@@ -194,6 +223,8 @@ denetimi vardır; bu hiçbir zaman paylaşmayı engellemez.
 
 ## İlgili sayfalar
 
+- [Ders içe aktarma](importing.md) - örneklerle her içe aktarma yolu:
+  yapay zeka dersi, kelime tablosu, birinden alınan ders
 - [Yapay zeka ile ders oluşturma](ai-authoring.md) - herkese açık bağlantılar ve bir sohbet yapay zekasını yönlendirmek için istem
 - [Ders içeriği oluşturma (Geliştirici)](../developer/authoring-content.md) - şema ayrıntıları, asset'ler, kod/formül kartları
 - [Kitap önerileri](books.md) - `books.yaml` bakımı

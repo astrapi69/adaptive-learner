@@ -50,7 +50,7 @@ restent inchangés.
   scintillement). Il reflète la résolution du hook ; garde les deux
   synchronisés.
 - Les graphiques (Recharts) ne peuvent pas lire les variables CSS
-  dans les attributs SVG, c'est pourquoi `lib/chartTheme.ts` +
+  dans les attributs SVG, c'est pourquoi `lib/theme/chartTheme.ts` +
   `useChartTheme` lisent les valeurs de jetons calculées et les
   relisent lors d'un changement de `data-theme`.
 
@@ -78,7 +78,7 @@ jetons se trouve dans
    `cp theme-dark.css theme-midnight.css`, et change le sélecteur en
    `[data-theme="midnight"]`. Conserve **chaque** jeton - ne change
    que les valeurs. Aucun style de composant ici.
-2. **Enregistre**-le dans `lib/themes.ts` : ajoute à `THEMES` une
+2. **Enregistre**-le dans `lib/theme/themes.ts` : ajoute à `THEMES` une
    entrée `ThemeMeta` (id, `label` anglais, `family` light|dark et
    un `swatch` pour l'aperçu des paramètres) et complète l'id dans
    l'union `ThemeId`.
@@ -86,11 +86,11 @@ jetons se trouve dans
    ne compte que par rapport au clair).
 4. **Autorise-le dans la garde pré-rendu** : complète l'id dans le
    tableau `valid` dans le `<script>` en ligne de `index.html`.
-5. **i18n** : ajoute `ui.themes.midnight` dans tous les huit
-   catalogues sous `backend/config/i18n/*.yaml` et exécute
+5. **i18n** : ajoute `ui.themes.midnight` à chaque catalogue
+   sous `backend/config/i18n/*.yaml` et exécute
    `make sync-i18n`.
-6. **Vérifie** : `bunx vitest run src/styles/themes src/styles/contrast`
-   - les épingles de complétude et de contraste doivent rester
+6. **Vérifie** : `bunx vitest run src/styles/themes src/styles/contrast`.
+   Les épingles de complétude et de contraste doivent rester
    vertes (ajuste les valeurs jusqu'à ce que le contraste satisfasse
    AA dans le nouveau thème).
 
