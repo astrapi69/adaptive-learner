@@ -54,6 +54,8 @@ alıştırmasının kilidini açar.
 
 Dili istediğin zaman **Ayarlar > Genel > Dil** altında
 değiştirebilirsin. Konu, hedef, zaman çerçevesi ve gün başına dakika
+daha sonra **Ayarlar > Öğrenme > Öğrenme projesi** altında
+düzenlenebilir.
 onboarding'den sonra düzenlenemez; bunları belirlemek istiyorsan
 yardımcıyı hızlı başlangıçtan hemen sonra kullan.
 

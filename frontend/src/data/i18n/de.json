@@ -975,6 +975,16 @@
       "hint": "Sprachen, die du auch sprichst. Lektionen für diese Ausgangssprachen erscheinen in deiner Hauptliste.",
       "app_language": "App-Sprache"
     },
+    "project_fields": {
+      "title": "Lernprojekt",
+      "hint": "Bearbeite Thema, Ziel, Zeitrahmen und tägliche Minuten deines aktiven Lernprojekts.",
+      "topic": "Thema",
+      "goal": "Ziel",
+      "timeframe": "Zeitrahmen",
+      "daily_minutes": "Minuten pro Tag",
+      "current_problem": "Aktuelles Problem",
+      "saved": "Gespeichert."
+    },
     "direction": {
       "title": "Bevorzugte Übungsrichtung",
       "hint": "Wie adaptive Lektionen Erkennen (Zielsprache -> deine Sprache) und Produzieren (deine Sprache -> Zielsprache) ausbalancieren. Produzieren ist schwerer; Automatisch führt es ein, sobald das Erkennen sitzt.",

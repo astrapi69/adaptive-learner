@@ -930,6 +930,15 @@ settings:
     title: Additional source languages
     hint: Languages you also speak. Lessons written for these source languages appear in your main content list.
     app_language: app language
+  project_fields:
+    title: Learning project
+    hint: Edit the topic, goal, timeframe and daily minutes of your active learning project.
+    topic: Topic
+    goal: Goal
+    timeframe: Timeframe
+    daily_minutes: Minutes per day
+    current_problem: Current problem
+    saved: Saved.
   direction:
     title: Preferred exercise direction
     hint: How adaptive lessons balance recognising (target -> your language) vs producing (your language -> target). Producing is harder; Automatic introduces it once recognition is solid.

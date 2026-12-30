@@ -57,9 +57,9 @@ Une matière de langue débloque l'exercice de prononciation.
 ## Modifier plus tard
 
 Tu peux changer la langue à tout moment sous **Paramètres > Général >
-Langue**. Le sujet, l'objectif, l'échéance et les minutes par jour ne
-peuvent plus être modifiés après l'intégration ; suis donc l'assistant
-juste après le démarrage rapide si tu veux les définir.
+Langue**. Le sujet, l'objectif, l'échéance et les minutes par jour
+peuvent être modifiés plus tard sous **Paramètres > Apprentissage >
+Projet d'apprentissage**.
 
 ## Ce qui n'est pas enregistré
 
