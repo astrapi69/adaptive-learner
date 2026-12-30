@@ -85,6 +85,7 @@ from .route_helpers import (
     _is_language_project,
     _latest_profile,
     _pick_initial_method,
+    _profile_to_dict,
     compose_system_prompt,
 )
 from .route_schemas import (
@@ -474,7 +475,7 @@ def get_switch_recommendation(
         return _SwitchRecommendationOut(recommended=False)
 
     recent_rows = (
-        db.query(SessionRating)
+        db.query(SessionRating, LearningSession.method)
         .join(LearningSession, LearningSession.id == SessionRating.session_id)
         .filter(LearningSession.project_id == project.id)
         .order_by(SessionRating.created_at.desc())
@@ -486,11 +487,9 @@ def get_switch_recommendation(
             "understanding": r.understanding,
             "stress": r.stress,
             "method_fit": r.method_fit,
-            "method": db.get(LearningSession, r.session_id).method
-            if db.get(LearningSession, r.session_id) is not None
-            else None,
+            "method": method,
         }
-        for r in reversed(recent_rows)
+        for r, method in reversed(recent_rows)
     ]
 
     try:
@@ -500,6 +499,7 @@ def get_switch_recommendation(
             project_id=project.id,
             current_method=sess.method,
             recent_ratings=recent_ratings,
+            profile=_profile_to_dict(_latest_profile(db, project.id)),
         )
     except Exception:
         import logging
