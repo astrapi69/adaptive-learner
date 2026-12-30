@@ -1,6 +1,6 @@
 # Adaptive Learner
 
-[![Version](https://img.shields.io/badge/version-v2.20.1-blue)](https://github.com/astrapi69/adaptive-learner/releases/latest)
+[![Version](https://img.shields.io/badge/version-v2.20.2-blue)](https://github.com/astrapi69/adaptive-learner/releases/latest)
 [![CI (develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml?query=branch%3Adevelop)
 [![Nachtschicht](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml/badge.svg)](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml)
 [![Image](https://img.shields.io/github/v/release/astrapi69/adaptive-learner?label=image)](https://github.com/astrapi69/adaptive-learner/pkgs/container/adaptive-learner)
@@ -296,9 +296,9 @@ Aktive Entwicklung. Wo das Projekt gerade steht, woran gearbeitet wird, was
 worauf wartet und der Plan, steht in [`STATUS.md`](STATUS.md); jedes offene
 Issue steht in [`BOARD.md`](BOARD.md).
 
-Das aktuelle Release ist **v2.20.1**. Es behebt einen Fehler im Launcher unter
-Linux: Das Aufräumen löscht nicht mehr die Daten einer Installation aus dem
-Quellcode ([`changelog/releases/v2.20.1.md`](changelog/releases/v2.20.1.md)).
+Das aktuelle Release ist **v2.20.2**. Es behebt einen Fehler der
+Desktop-App: „Lektion erstellen“ und „Tabelle importieren“ funktionieren dort
+wieder ([`changelog/releases/v2.20.2.md`](changelog/releases/v2.20.2.md)).
 Neu in v2.20.0: **Aus Listen, die du schon hast,
 werden Lektionen**: Du fügst eine Tabelle aus Excel, LibreOffice oder Google
 Sheets ein oder wählst eine CSV-Datei, sagst, was in welcher Spalte steht,

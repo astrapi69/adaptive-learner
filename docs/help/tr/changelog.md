@@ -7,6 +7,16 @@ altında bulunur.
 
 ---
 
+## v2.20.2 - Kendi derslerin yeniden kaydedilebiliyor
+
+- **Masaüstü uygulaması ve kendi sunucun (güncelleme önerilir)**: v2.19.0'dan
+  beri kendi oluşturduğun dersler orada kaydedilemiyordu. "Ders oluştur" ve
+  "Tablo içe aktar" bir hata mesajıyla bitiyordu. Tarayıcıdaki çevrim içi
+  sürüm etkilenmedi.
+- **Doğrudan bağlantılar**: Yeni bir tarayıcıda bağlantısıyla açtığın ders artık
+  her zamanki gibi sayılıyor. Şimdiye kadar sonrasında ilerleme ve tekrarlar
+  eksikti.
+
 ## v2.20.1 - Launcher'daki temizlik artık öğrenme verilerini silmiyor
 
 - **Linux'ta launcher (güncelleme önerilir)**: Uygulama aynı bilgisayarda

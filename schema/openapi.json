@@ -5248,7 +5248,8 @@
             "enum": [
               "analysis",
               "adaptive",
-              "imported"
+              "imported",
+              "authored"
             ],
             "title": "Origin",
             "type": "string"
