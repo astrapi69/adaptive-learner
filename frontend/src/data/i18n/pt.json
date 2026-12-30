@@ -936,10 +936,6 @@
     "model_picker_all": "Todos os modelos",
     "model_picker_suggestions": "Sugeridos (offline)",
     "section_gamification": "Gamificação",
-    "xp_notifications": "Mostrar notificações de XP",
-    "xp_notifications_help": "Animação flutuante «+50 XP» ao ganhar.",
-    "badge_notifications": "Mostrar notificações de emblemas",
-    "badge_notifications_help": "Aviso quando um novo emblema é ganho.",
     "daily_goal_minutes": "Meta de aprendizagem diária",
     "daily_goal_minutes_help": "Minutos por dia. O anel mostra o progresso de hoje.",
     "daily_plan_enabled": "Plano diário no painel",
@@ -1541,7 +1537,6 @@
       "how": "Os níveis sobem numa curva de XP crescente: 0, 100, 300, 600, 1000 XP - cada passo precisa de mais 100 XP do que o anterior."
     },
     "level_detail_title": "Progresso de nível",
-    "level_up": "Subiu de nível!",
     "card_badges": "Emblemas",
     "badges_earned": "conquistados",
     "badges_empty": "Nenhum emblema disponível ainda.",

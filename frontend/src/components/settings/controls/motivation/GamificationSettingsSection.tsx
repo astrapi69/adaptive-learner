@@ -2,8 +2,6 @@
  * Settings > Gamification section (Phase 29D / v1.16.0).
  *
  * Controls:
- *   - XP notifications toggle (localStorage, presentation-only)
- *   - Badge notifications toggle (localStorage)
  *   - "View all badges" (opens the badge gallery)
  *   - Weekend mode toggle (persisted in ``user_streaks``)
  *   - Daily goal in minutes (5..600, localStorage) with today's ring (#3851)
@@ -13,8 +11,8 @@
  *
  * The weekend-mode toggle is the only control that round-trips
  * to the backend; everything else is client-local because the
- * preferences only gate which toasts render, which goal the
- * dashboard measures against and whether it shows the daily plan.
+ * preferences only gate which goal the dashboard measures against
+ * and whether it shows the daily plan.
  */
 
 import { useEffect, useState } from "react";
@@ -26,11 +24,9 @@ import { SettingsSection } from "../../SettingsSection";
 import {
   DAILY_PLAN_NEW_SHARES,
   readGamificationPrefs,
-  setBadgeNotifications,
   setDailyGoalMinutes,
   setDailyPlanEnabled,
   setDailyPlanNewShare,
-  setXpNotifications,
 } from "../../../../lib/gamification/gamificationPref";
 import { readLearnerState } from "../../../../lib/learning/learnerState";
 import { getStorage } from "../../../../storage";
@@ -106,14 +102,6 @@ export default function GamificationSettingsSection() {
     };
   }, [userId]);
 
-  const handleXpToggle = (enabled: boolean) => {
-    setPrefs((p) => ({ ...p, xpNotifications: enabled }));
-    setXpNotifications(enabled);
-  };
-  const handleBadgeToggle = (enabled: boolean) => {
-    setPrefs((p) => ({ ...p, badgeNotifications: enabled }));
-    setBadgeNotifications(enabled);
-  };
   const handleGoalChange = (value: number) => {
     setPrefs((p) => ({ ...p, dailyGoalMinutes: value }));
     setDailyGoalMinutes(value);
@@ -176,48 +164,6 @@ export default function GamificationSettingsSection() {
       title={t("settings.section_gamification", "Gamification")}
       testid="settings-section-gamification"
     >
-      <label className="flex items-center justify-between gap-2">
-        <span className="flex flex-col gap-0.5">
-          <span className="text-[0.95rem] font-medium">
-            {t("settings.xp_notifications", "Show XP notifications")}
-          </span>
-          <FormHint as="span">
-            {t(
-              "settings.xp_notifications_help",
-              "Floating ‘+50 XP’ animation when you earn XP.",
-            )}
-          </FormHint>
-        </span>
-        <input
-          type="checkbox"
-          className="m-0 size-4 flex-none p-0"
-          data-testid="settings-xp-notifications-toggle"
-          checked={prefs.xpNotifications}
-          onChange={(e) => handleXpToggle(e.target.checked)}
-        />
-      </label>
-
-      <label className="flex items-center justify-between gap-2">
-        <span className="flex flex-col gap-0.5">
-          <span className="text-[0.95rem] font-medium">
-            {t("settings.badge_notifications", "Show badge notifications")}
-          </span>
-          <FormHint as="span">
-            {t(
-              "settings.badge_notifications_help",
-              "Toast when a new badge is earned.",
-            )}
-          </FormHint>
-        </span>
-        <input
-          type="checkbox"
-          className="m-0 size-4 flex-none p-0"
-          data-testid="settings-badge-notifications-toggle"
-          checked={prefs.badgeNotifications}
-          onChange={(e) => handleBadgeToggle(e.target.checked)}
-        />
-      </label>
-
       <div className="flex flex-col gap-2">
         <span className="flex flex-col gap-0.5">
           <span className="text-[0.95rem] font-medium">
