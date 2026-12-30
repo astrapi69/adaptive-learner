@@ -12,6 +12,9 @@ v1.61.0. Las notas técnicas completas por versión están en
   desde la v2.19.0 no se podían guardar allí las lecciones creadas por ti.
   «Crear una lección» e «Importar tabla» terminaban con un mensaje de error. La
   versión en línea del navegador no se vio afectada.
+- **Enlaces directos**: una lección que abres por su enlace en un navegador
+  nuevo ahora cuenta como siempre. Hasta ahora faltaban después el progreso y
+  los repasos.
 
 ## v2.20.1 - La limpieza del launcher ya no borra datos de aprendizaje
 

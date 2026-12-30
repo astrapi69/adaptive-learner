@@ -13,6 +13,9 @@ notes techniques complètes par version se trouvent sous
   enregistrées. « Créer une leçon » et « Importer un tableau » se
   terminaient par un message d'erreur. La version en ligne dans le navigateur
   n'était pas concernée.
+- **Liens directs** : une leçon ouverte par son lien dans un nouveau navigateur
+  compte désormais comme d'habitude. Jusqu'ici, la progression et les révisions
+  manquaient ensuite.
 
 ## v2.20.1 - Le nettoyage du launcher n'efface plus les données d'apprentissage
 

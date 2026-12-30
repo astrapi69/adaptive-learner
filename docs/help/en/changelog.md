@@ -12,6 +12,8 @@ technical notes per version are under
   lessons you made yourself could not be saved there. "Create a lesson" and
   "Import table" ended with an error message. The online version in the browser
   was not affected.
+- **Direct links**: a lesson you open by its link in a new browser now counts
+  as usual. Until now, progress and reviews were missing afterwards.
 
 ## v2.20.1 - Cleaning up in the launcher no longer deletes learning data
 

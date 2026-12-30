@@ -13,6 +13,9 @@ altında bulunur.
   beri kendi oluşturduğun dersler orada kaydedilemiyordu. "Ders oluştur" ve
   "Tablo içe aktar" bir hata mesajıyla bitiyordu. Tarayıcıdaki çevrim içi
   sürüm etkilenmedi.
+- **Doğrudan bağlantılar**: Yeni bir tarayıcıda bağlantısıyla açtığın ders artık
+  her zamanki gibi sayılıyor. Şimdiye kadar sonrasında ilerleme ve tekrarlar
+  eksikti.
 
 ## v2.20.1 - Launcher'daki temizlik artık öğrenme verilerini silmiyor
 

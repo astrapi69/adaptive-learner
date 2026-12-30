@@ -12,6 +12,9 @@ Die vollständigen, technischen Notizen pro Version stehen unter
   sich dort selbst erstellte Lektionen nicht speichern. „Lektion erstellen“ und
   „Tabelle importieren“ endeten mit einer Fehlermeldung. Die Online-Version im
   Browser war nicht betroffen.
+- **Direkte Links**: Öffnest du eine Lektion in einem neuen Browser direkt über
+  ihren Link, zählt sie jetzt wie gewohnt. Bisher fehlten danach Fortschritt
+  und Wiederholungen.
 
 ## v2.20.1 - Aufräumen im Launcher löscht keine Lerndaten mehr
 
