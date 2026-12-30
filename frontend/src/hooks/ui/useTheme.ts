@@ -24,6 +24,12 @@ import {
 const STORAGE_KEY = "adaptive-learner.theme";
 const LEGACY_KEY = "adaptive-learner-theme";
 
+/** Dispatched by ``restoreClientSnapshots`` after it rewrites
+ *  ``localStorage`` (including the theme key) so any mounted
+ *  ``useTheme`` instance re-reads the stored choice instead of
+ *  showing the pre-restore theme until a reload (#4346). */
+export const CLIENT_SNAPSHOTS_RESTORED = "adaptive-learner:client-snapshots-restored";
+
 function getInitialChoice(): ThemeChoice {
   const stored = localStorage.getItem(STORAGE_KEY);
   if (stored && isThemeChoice(stored)) return stored;
@@ -62,6 +68,16 @@ export function useTheme() {
       setSystemDark(event.matches);
     mq.addEventListener("change", handler);
     return () => mq.removeEventListener("change", handler);
+  }, []);
+
+  // After a client-snapshot restore (Settings > Data > Restore, or the
+  // first-run restore on onboarding), the stored theme may have changed.
+  // Re-read it so ``data-theme`` updates without a page reload (#4346).
+  useEffect(() => {
+    const handler = () => setChoiceState(getInitialChoice());
+    window.addEventListener(CLIENT_SNAPSHOTS_RESTORED, handler);
+    return () =>
+      window.removeEventListener(CLIENT_SNAPSHOTS_RESTORED, handler);
   }, []);
 
   const resolved: ThemeId = resolveTheme(choice, systemDark);
