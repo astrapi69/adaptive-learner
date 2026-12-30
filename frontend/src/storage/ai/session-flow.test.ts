@@ -897,7 +897,7 @@ describe("session.rate / end / acceptSwitch / switchRecommendation", () => {
       const { userId, projectId } = await setupUserWithKey();
       if (withProfile) {
         await getDb().learningProfiles.add({
-          id: "profile-1",
+          id: crypto.randomUUID(),
           user_id: userId,
           project_id: projectId,
           deductive: 0.9,
