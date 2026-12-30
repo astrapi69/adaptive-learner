@@ -62,8 +62,9 @@ if [ ! -f .env ]; then
 fi
 
 # --- Read port from .env ---
-PORT=$(grep -E '^ADAPTIVE_LEARNER_PORT=' .env 2>/dev/null | cut -d= -f2 || echo "7880")
-PORT=${PORT:-7880}
+# The port docker-compose.prod.yml publishes; a value set in the shell wins there too.
+PORT=${ADAPTIVE_LEARNER_PUBLIC_PORT:-$(sed -nE "s/^ADAPTIVE_LEARNER_PUBLIC_PORT=[\"' ]*([0-9]+).*/\1/p" .env | tail -n 1)}
+PORT=${PORT:-8501}
 
 # --- Build and start ---
 echo ""

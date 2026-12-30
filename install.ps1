@@ -99,8 +99,12 @@ if (-not (Test-Path ".env")) {
 }
 
 # --- Read port from .env ---
-$port = (Select-String -Path ".env" -Pattern "^ADAPTIVE_LEARNER_PORT=" | Select-Object -First 1).Line -replace "^ADAPTIVE_LEARNER_PORT=", ""
-if (-not $port) { $port = "7880" }
+# The port docker-compose.prod.yml publishes; a value set in the shell wins there too.
+$port = $env:ADAPTIVE_LEARNER_PUBLIC_PORT
+if (-not $port) {
+    $entry = Select-String -Path ".env" -Pattern "^ADAPTIVE_LEARNER_PUBLIC_PORT=[`"' ]*(\d+)" | Select-Object -Last 1
+    $port = if ($entry) { $entry.Matches[0].Groups[1].Value } else { "8501" }
+}
 
 # --- Build and start ---
 Write-Host ""
