@@ -74,11 +74,24 @@ def test_recommend_method_switch_fires_on_stagnant_stressed():
             {"understanding": 3, "stress": 5},
             {"understanding": 3, "stress": 5},
         ],
+        profile={},
     )
     assert out is not None
     assert out["from_method"] == "deductive"
     assert out["to_method"] != "deductive"
     assert "confidence" in out
+
+
+def test_recommend_method_switch_follows_the_profile():
+    """#4387 - the hook passed no profile, so the fixed order always won."""
+    out = SessionPlugin().recommend_method_switch(
+        project_id="p1",
+        current_method="deductive",
+        recent_ratings=[{"understanding": 3, "stress": 5}] * 3,
+        profile={"deductive": 0.9, "inductive": 0.1, "dialogic": 0.8},
+    )
+    assert out is not None
+    assert out["to_method"] == "dialogic"
 
 
 def test_recommend_method_switch_returns_none_on_improving():
@@ -91,5 +104,6 @@ def test_recommend_method_switch_returns_none_on_improving():
             {"understanding": 3, "stress": 5},
             {"understanding": 5, "stress": 5},
         ],
+        profile={},
     )
     assert out is None

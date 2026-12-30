@@ -149,7 +149,7 @@ Tüm hook spesifikasyonları `backend/app/hookspecs.py`'de yaşar:
    için async varyant (v1.5.0+, firstresult).
 6. `ai_complete_stream(...)` - SSE aracılığıyla metin deltalarını
    verimleyen akış varyantı (v1.6.0+, firstresult).
-7. `recommend_method_switch(history, profile)` - bir geçiş
+7. `recommend_method_switch(project_id, current_method, recent_ratings, profile)` - bir geçiş
    önerisi veya None döndür.
 8. `on_session_complete(session, rating)` - yayın yan etkisi;
    oyunlaştırma + takip dinler.

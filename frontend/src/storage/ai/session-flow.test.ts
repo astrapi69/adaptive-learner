@@ -877,6 +877,57 @@ describe("session.rate / end / acceptSwitch / switchRecommendation", () => {
     },
   );
 
+  it.each([
+    ["strongest", true, ["deductive", "deductive", "deductive"], "dialogic"],
+    [
+      "strongest not used recently",
+      true,
+      ["dialogic", "deductive", "deductive"],
+      "contextual",
+    ],
+    [
+      "fixed order without a profile",
+      false,
+      ["inductive", "deductive", "deductive"],
+      "error_based",
+    ],
+  ] as const)(
+    "switchRecommendation follows the profile: %s (#4387)",
+    async (_name, withProfile, ratedMethods, expected) => {
+      const { userId, projectId } = await setupUserWithKey();
+      if (withProfile) {
+        await getDb().learningProfiles.add({
+          id: crypto.randomUUID(),
+          user_id: userId,
+          project_id: projectId,
+          deductive: 0.9,
+          inductive: 0.1,
+          error_based: 0.2,
+          dialogic: 0.8,
+          contextual: 0.6,
+          ai_adaptive: 0.3,
+          assessed_at: "2026-09-01T09:00:00Z",
+          version: 1,
+        });
+      }
+      let sessionId = "";
+      for (const method of ratedMethods) {
+        const { session } = await dexieStorage.session.start({
+          project_id: projectId,
+          method,
+        });
+        sessionId = session.id;
+        await dexieStorage.session.rate(sessionId, {
+          understanding: 2,
+          stress: 5,
+          method_fit: 2,
+        });
+      }
+      const rec = await dexieStorage.session.switchRecommendation(sessionId);
+      expect(rec.to_method).toBe(expected);
+    },
+  );
+
   it("end writes a ProgressCommit row when a rating exists", async () => {
     const { projectId } = await setupUserWithKey();
     const start = await dexieStorage.session.start({ project_id: projectId });

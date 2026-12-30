@@ -7,7 +7,7 @@ Owns two hookimpls + four routes:
   system prompt via :mod:`.prompts`. A future per-domain plugin
   can override by getting registered earlier.
 - ``recommend_method_switch(project_id, current_method,
-  recent_ratings)``: applies the v0.1.0 stagnation rule from
+  recent_ratings, profile)``: applies the v0.1.0 stagnation rule from
   :mod:`.switching`.
 - POST /api/plugins/session/{start, {id}/message, {id}/rate,
   {id}/end} (see :mod:`.routes`).
@@ -64,11 +64,13 @@ class SessionPlugin(BasePlugin):
         project_id: str,
         current_method: str,
         recent_ratings: list[dict[str, Any]],
+        profile: dict[str, Any],
     ) -> dict[str, Any] | None:
         return switching.recommend(
             project_id=project_id,
             current_method=current_method,
             recent_ratings=recent_ratings,
+            profile=profile,
         )
 
     def get_routes(self) -> list:

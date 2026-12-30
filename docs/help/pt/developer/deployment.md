@@ -120,10 +120,10 @@ A imagem corre com um **utilizador sem privilégios de root**
 
 `install.sh` e `install.ps1` são os instaladores curl-pipe para
 utilizadores finais - clonam a versão etiquetada (sem git, descarregam
-o tarball em alternativa), configuram `ADAPTIVE_LEARNER_SECRET_KEY` e
+o tarball em alternativa), criam `.env` a partir de `.env.example` e
 executam `docker compose up`. `start.sh` é o ponto de entrada local
-equivalente: verifica o Docker, gera um segredo aleatório em `.env` a
-partir de `.env.example` quando não existe `.env`, e depois arranca a
+equivalente: verifica o Docker, cria `.env` a partir de
+`.env.example` quando não existe, e depois arranca a
 pilha de produção.
 
 Os instaladores são regenerados no momento do lançamento a partir
@@ -135,14 +135,11 @@ edite os ficheiros gerados diretamente.
 
 Quatro coisas importam para produção:
 
-1. **`ADAPTIVE_LEARNER_SECRET_KEY`**: deve ser uma chave Fernet
-   estável. Gere uma vez, guarde-a num local seguro (HashiCorp
-   Vault, AWS Secrets Manager, um `.env` selado). Perdê-la
-   significa que todas as chaves de API encriptadas ficam
-   ilegíveis. A aplicação falha imediatamente no arranque se não
-   estiver definida (sem padrão silencioso). Na pilha Docker, o
-   `start.sh` / o launcher geram uma chave aleatória em `.env` no
-   primeiro arranque, quando não existe nenhuma.
+1. **`ADAPTIVE_LEARNER_SECRET_KEY`**: opcional. No primeiro arranque a
+   aplicação usa esta chave Fernet, ou gera uma, e guarda-a como
+   `.config/adaptive_learner/secret.key` no volume de dados; a partir
+   daí prevalece o ficheiro. Faça cópia de segurança do volume: sem
+   esse ficheiro, todas as chaves de API encriptadas ficam ilegíveis.
 2. **`ADAPTIVE_LEARNER_CORS_ORIGINS`**: lista separada por vírgulas
    de origens permitidas. O padrão é permissivo; restrinja para
    produção.

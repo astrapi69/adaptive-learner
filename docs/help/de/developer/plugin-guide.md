@@ -148,7 +148,7 @@ Alle Hookspecs leben in `backend/app/hookspecs.py`:
    Zyklus-Grenz-Bewertung (v1.5.0+, firstresult).
 6. `ai_complete_stream(...)` - Streaming-Variante mit
    Text-Deltas über SSE (v1.6.0+, firstresult).
-7. `recommend_method_switch(history, profile)` -
+7. `recommend_method_switch(project_id, current_method, recent_ratings, profile)` -
    Switch-Empfehlung oder None.
 8. `on_session_complete(session, rating)` -
    Broadcast-Seiteneffekt; Gamification + Tracking hören mit.

@@ -1,10 +1,24 @@
 {
+  "all_recent_falls_back_to_heaviest": {
+    "confidence": 1.0,
+    "from_method": "deductive",
+    "project_id": "p1",
+    "reason": "Understanding flat over the last 3 sessions ([2, 2, 2]) while mean stress is 5.0/5. Trying dialogic next.",
+    "to_method": "dialogic"
+  },
   "declining_very_stressed": {
     "confidence": 1.0,
     "from_method": "inductive",
     "project_id": "p1",
     "reason": "Understanding flat over the last 3 sessions ([4, 3, 2]) while mean stress is 5.0/5. Trying deductive next.",
     "to_method": "deductive"
+  },
+  "empty_profile_uses_the_fixed_order": {
+    "confidence": 1.0,
+    "from_method": "deductive",
+    "project_id": "p1",
+    "reason": "Understanding flat over the last 3 sessions ([2, 2, 2]) while mean stress is 5.0/5. Trying inductive next.",
+    "to_method": "inductive"
   },
   "flat_and_stressed": {
     "confidence": 0.75,
@@ -22,6 +36,20 @@
     "project_id": "p1",
     "reason": "Understanding flat over the last 3 sessions ([2, 2, 2]) while mean stress is 5.0/5. Trying dialogic next.",
     "to_method": "dialogic"
+  },
+  "recent_methods_come_from_the_ratings": {
+    "confidence": 1.0,
+    "from_method": "deductive",
+    "project_id": "p1",
+    "reason": "Understanding flat over the last 3 sessions ([2, 2, 2]) while mean stress is 5.0/5. Trying contextual next.",
+    "to_method": "contextual"
+  },
+  "recent_methods_without_profile": {
+    "confidence": 1.0,
+    "from_method": "deductive",
+    "project_id": "p1",
+    "reason": "Understanding flat over the last 3 sessions ([2, 2, 2]) while mean stress is 5.0/5. Trying error_based next.",
+    "to_method": "error_based"
   },
   "stress_exactly_four": {
     "confidence": 0.75,

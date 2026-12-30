@@ -54,36 +54,20 @@ def _next_method(
 ) -> str | None:
     """Pick the next-best method.
 
-    1. If a profile is supplied, prefer the highest-weighted method
-       that isn't ``current_method`` and wasn't used in the
-       ``recently_used`` window.
-    2. If no profile (or every option got filtered out), fall back
-       to the static method order, skipping the current one and
-       the recently-used ones.
-    3. If even that runs out, return any non-current method.
-    4. If all six methods are in ``recently_used`` AND the same as
-       ``current_method`` (impossible practically), return None.
+    Candidates come in the order of the profile's weights, heaviest first,
+    then in the static method order; without a profile only the latter. The
+    first one that is neither current nor recently used wins. When every
+    method was used recently, the first non-current candidate does.
     """
-    skip = {current_method, *recently_used}
-
-    if profile:
-        ranked = sorted(
-            (m for m in METHODS if isinstance(profile.get(m), (int, float))),
-            key=lambda m: -float(profile[m]),
-        )
-        for candidate in ranked:
-            if candidate not in skip:
-                return candidate
-
-    for candidate in METHODS:
-        if candidate not in skip:
-            return candidate
-
-    for candidate in METHODS:
-        if candidate != current_method:
-            return candidate
-
-    return None
+    weights = {
+        method: float(weight)
+        for method, weight in (profile or {}).items()
+        if isinstance(weight, (int, float))
+    }
+    ranked = sorted((m for m in METHODS if m in weights), key=lambda m: -weights[m])
+    candidates = [m for m in (*ranked, *METHODS) if m != current_method]
+    unused = [m for m in candidates if m not in recently_used]
+    return next(iter(unused or candidates), None)
 
 
 def recommend(
@@ -104,16 +88,18 @@ def recommend(
         current_method: The session method just rated.
         recent_ratings: Last N (typically 3+) SessionRating rows as
             dicts. Each carries at least ``understanding`` (int 1-5)
-            and ``stress`` (int 1-5). Order: oldest first.
+            and ``stress`` (int 1-5), and ``method``, the method of the
+            rated session, where known. Order: oldest first.
         profile: Optional LearningProfile (weight dict). Used to pick
             the highest-ranked alternative the user hasn't tried
             recently.
         recently_used_methods: Optional list of method keys the
             project has cycled through recently; the candidate
-            picker avoids them. Defaults to ``[current_method]``.
+            picker avoids them. Defaults to the methods named in
+            ``recent_ratings``.
     """
     if recently_used_methods is None:
-        recently_used_methods = [current_method]
+        recently_used_methods = [r["method"] for r in recent_ratings if r.get("method")]
 
     window = recent_ratings[-STAGNATION_WINDOW:]
     if len(window) < STAGNATION_WINDOW:
