@@ -143,6 +143,14 @@ export default defineConfig({
                 // hashed chunk this deploy removed (#113 — pairs with
                 // the lazyWithReload route wrapper).
                 cleanupOutdatedCaches: true,
+                // #4347 - the worker takes over the page of the very first
+                // visit as soon as it is active. Without this that page
+                // stays without a worker until the next load, so offline a
+                // route chunk is missing although it is precached, and
+                // lazyWithReload answers with a page reload. An update is
+                // untouched: the new worker still waits for the learner
+                // (registerType "prompt" above).
+                clientsClaim: true,
                 // navigateFallback must include the base prefix so it
                 // matches the precached index.html entry (which is
                 // resolved against the SW's directory). Same with the
