@@ -6,6 +6,14 @@ notes techniques complètes par version se trouvent sous
 
 ---
 
+## v2.20.2 - Tes propres leçons s'enregistrent de nouveau
+
+- **Application de bureau et serveur personnel (mise à jour recommandée)** :
+  depuis la v2.19.0, les leçons que tu créais toi-même ne pouvaient pas y être
+  enregistrées. « Créer une leçon » et « Importer un tableau » se
+  terminaient par un message d'erreur. La version en ligne dans le navigateur
+  n'était pas concernée.
+
 ## v2.20.1 - Le nettoyage du launcher n'efface plus les données d'apprentissage
 
 - **Launcher sous Linux (mise à jour recommandée)** : « Nettoyer maintenant »

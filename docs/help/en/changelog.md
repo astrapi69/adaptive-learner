@@ -6,6 +6,13 @@ technical notes per version are under
 
 ---
 
+## v2.20.2 - Your own lessons can be saved again
+
+- **Desktop app and your own server (update recommended)**: since v2.19.0,
+  lessons you made yourself could not be saved there. "Create a lesson" and
+  "Import table" ended with an error message. The online version in the browser
+  was not affected.
+
 ## v2.20.1 - Cleaning up in the launcher no longer deletes learning data
 
 - **Launcher on Linux (update recommended)**: "Clean up now" deleted the
