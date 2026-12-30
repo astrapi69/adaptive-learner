@@ -54,15 +54,14 @@ paramètres écrivent dans `secrets.yaml` ; la colonne n'est lue que pour
 d'anciennes clés. L'origine est transmise à l'interface dans le champ
 `key_source_*` de `UserSettingsOut`.
 
-Le seul secret obligatoire est `ADAPTIVE_LEARNER_SECRET_KEY` - il sert à
-chiffrer au repos les clés API des utilisateurs avec Fernet. Génères-en un
-avec `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`.
-Trois endroits où le mettre (la priorité la plus haute l'emporte) : la
-variable d'environnement `ADAPTIVE_LEARNER_SECRET_KEY`, `secret_key:` dans
-`secrets.yaml`, ou `make dev-secret` pour une clé de développement en une
-fois. L'application s'arrête net au démarrage si la clé n'est pas définie
-(pas de piège d'une valeur générée en silence - voir
-[docs/configuration.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/configuration.md)).
+La clé qui chiffre au repos les clés API des utilisateurs (Fernet) ne
+demande aucune configuration : l'application la génère au premier démarrage
+et la conserve dans `secret.key`, dans le répertoire de configuration. Pour
+reprendre une clé existante, définis `ADAPTIVE_LEARNER_SECRET_KEY` ou
+`secret_key:` dans `secrets.yaml` avant le premier démarrage ; dès que
+`secret.key` existe, il l'emporte sur les deux. `make dev` transmet sa
+propre clé de développement, écrite par `make dev-secret`. Voir
+[docs/configuration.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/configuration.md).
 
 ## Lancer
 
