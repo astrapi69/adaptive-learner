@@ -11,8 +11,7 @@ import { readVoicePrefs } from "../../lib/voice/voicePref";
 import VoiceSettingsSection from "./VoiceSettingsSection";
 
 function mountTtsOnly(): void {
-  (globalThis as unknown as { window: typeof window }).window = {
-    ...((globalThis as unknown as { window: typeof window }).window || {}),
+  Object.assign(window, {
     speechSynthesis: {
       getVoices: () => [],
       addEventListener: vi.fn(),
@@ -24,7 +23,7 @@ function mountTtsOnly(): void {
       speaking: false,
       pending: false,
     } as unknown as SpeechSynthesis,
-  } as unknown as Window & typeof globalThis;
+  });
 }
 
 function mountSttOnly(): void {
@@ -40,10 +39,9 @@ function mountSttOnly(): void {
     onerror = null;
     onend = null;
   }
-  (globalThis as unknown as { window: typeof window }).window = {
-    ...((globalThis as unknown as { window: typeof window }).window || {}),
+  Object.assign(window, {
     webkitSpeechRecognition: Ctor as unknown,
-  } as unknown as Window & typeof globalThis;
+  });
 }
 
 function unmountAll(): void {
