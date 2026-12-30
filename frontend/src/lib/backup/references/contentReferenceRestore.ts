@@ -29,6 +29,7 @@
 import { getStorage } from "../../../storage";
 import type { BackupPayload, ContentSetReference } from "../../../types/domain";
 import { invalidateContentUpdateCount } from "../../content/browse/content-updates-badge";
+import { notifyContentChanged } from "../../content/browse/lifecycle/content-change-event";
 import { undismissSet } from "../../content/browse/lifecycle/dismissed-sets";
 import { archiveDeclaredRetirements } from "../../content/update/archive-declared-retirements";
 import { assessSetUpdate } from "../../content/update/assess-set-update";
@@ -245,8 +246,10 @@ export async function restoreContentReferences(
     deps.online,
     (pending) => notify.info(downloadingNotice(pending, t)),
   );
-  if (result.downloaded.length > 0)
+  if (result.downloaded.length > 0) {
+    notifyContentChanged();
     notify.success(downloadedNotice(result.downloaded, t));
+  }
   const archived = loader.archived?.() ?? 0;
   if (archived > 0) notify.info(archivedNotice(archived, t));
   if (result.held.length > 0) notify.warning(heldNotice(result.held, t));
