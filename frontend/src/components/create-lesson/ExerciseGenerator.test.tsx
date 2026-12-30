@@ -188,8 +188,9 @@ function renderWith(
 
 /** Stateful harness that simulates a generation: on Generate click it
  *  replaces the exercise list with ``generateWith`` (as the parent would
- *  after the real generator ran). Lets the tests exercise the
- *  only-after-generation gating of the missing-type hint (#4341). */
+ *  after the real generator ran), and a ticked type changes the config.
+ *  Lets the tests tell the types a generation was asked for from the ones
+ *  that are only ticked (#4341). */
 function GenerateHarness({
   generateWith,
   types,
@@ -200,12 +201,16 @@ function GenerateHarness({
   cardIds?: readonly string[];
 }) {
   const [exercises, setExercises] = useState<ContentLessonExercise[]>([]);
+  const [config, setConfig] = useState<ExerciseGenConfig>({
+    ...DEFAULT_EXERCISE_GEN_CONFIG,
+    types,
+  });
   return (
     <ExerciseGenerator
       exercises={exercises}
       cardIds={cardIds}
-      config={{ ...DEFAULT_EXERCISE_GEN_CONFIG, types }}
-      onConfigChange={vi.fn()}
+      config={config}
+      onConfigChange={setConfig}
       onGenerate={() => setExercises(generateWith)}
       onReorder={vi.fn()}
       onDelete={vi.fn()}
@@ -296,6 +301,24 @@ describe("ExerciseGenerator — unmet-type hints (#1847, #4341)", () => {
     expect(
       screen.queryByTestId("exercise-gen-missing"),
     ).not.toBeInTheDocument();
+  });
+
+  it("names a type ticked after a generation only once it was generated (d)", () => {
+    render(
+      <GenerateHarness
+        generateWith={[freeTextEx("f1")]}
+        types={["free_text"]}
+      />,
+    );
+    fireEvent.click(screen.getByTestId("exercise-generate"));
+    fireEvent.click(screen.getByTestId("exercise-type-cloze"));
+    expect(
+      screen.queryByTestId("exercise-gen-missing"),
+    ).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("exercise-generate"));
+    expect(
+      screen.getByTestId("exercise-gen-missing-cloze"),
+    ).toBeInTheDocument();
   });
 
   it("shows no hint before any generation (empty list)", () => {
