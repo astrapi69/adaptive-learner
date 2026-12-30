@@ -893,10 +893,6 @@ settings:
   model_picker_all: All models
   model_picker_suggestions: Suggested (offline)
   section_gamification: Gamification
-  xp_notifications: Show XP notifications
-  xp_notifications_help: Floating ‘+50 XP’ animation when you earn XP.
-  badge_notifications: Show badge notifications
-  badge_notifications_help: Toast when a new badge is earned.
   daily_goal_minutes: Daily learning goal
   daily_goal_minutes_help: Minutes per day. The ring shows today's progress.
   daily_plan_enabled: "Daily plan on the dashboard"
@@ -1459,7 +1455,6 @@ gamification:
     locked: "locked"
     how: "Levels rise on a growing XP curve: 0, 100, 300, 600, 1000 XP - each step needs 100 XP more than the last."
   level_detail_title: "Level progress"
-  level_up: Level up!
   card_badges: Badges
   badges_earned: earned
   badges_empty: No badges available yet.

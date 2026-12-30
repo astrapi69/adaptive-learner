@@ -893,10 +893,6 @@ settings:
   model_picker_all: "Tous les modèles"
   model_picker_suggestions: "Suggérés (hors ligne)"
   section_gamification: "Ludification"
-  xp_notifications: Afficher les notifications XP
-  xp_notifications_help: Animation flottante « +50 XP » à chaque gain.
-  badge_notifications: Afficher les notifications de badge
-  badge_notifications_help: Notification lorsqu'un nouveau badge est gagné.
   daily_goal_minutes: Objectif d'apprentissage quotidien
   daily_goal_minutes_help: Minutes par jour. L'anneau montre la progression d'aujourd'hui.
   daily_plan_enabled: "Plan du jour sur le tableau de bord"
@@ -1459,7 +1455,6 @@ gamification:
     locked: "verrouillé"
     how: "Les niveaux suivent une courbe d'XP croissante : 0, 100, 300, 600, 1000 XP - chaque palier demande 100 XP de plus que le précédent."
   level_detail_title: "Progression du niveau"
-  level_up: Niveau supérieur !
   card_badges: Badges
   badges_earned: gagnés
   badges_empty: Aucun badge disponible pour le moment.

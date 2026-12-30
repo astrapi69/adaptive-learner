@@ -944,10 +944,6 @@
     "model_picker_all": "모든 모델",
     "model_picker_suggestions": "추천 (오프라인)",
     "section_gamification": "게이미피케이션",
-    "xp_notifications": "XP 알림 표시",
-    "xp_notifications_help": "XP를 얻을 때 떠오르는 '+50 XP' 애니메이션을 표시합니다.",
-    "badge_notifications": "배지 알림 표시",
-    "badge_notifications_help": "새 배지를 얻으면 알림을 표시합니다.",
     "daily_goal_minutes": "일일 학습 목표",
     "daily_goal_minutes_help": "하루에 분. 링은 오늘의 진행 상황을 표시합니다.",
     "daily_plan_enabled": "대시보드에 오늘의 계획 표시",
@@ -1541,7 +1537,6 @@
       "how": "레벨은 증가하는 XP 곡선으로 올라갑니다: 0, 100, 300, 600, 1000 XP - 각 단계는 이전보다 100 XP 더 필요합니다."
     },
     "level_detail_title": "레벨 진행도",
-    "level_up": "레벨 업!",
     "card_badges": "배지",
     "badges_earned": "획득",
     "badges_empty": "아직 사용 가능한 배지가 없습니다.",

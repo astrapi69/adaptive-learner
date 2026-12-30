@@ -32,43 +32,4 @@
     font-size: 0.8rem;
     color: var(--text-muted);
   }
-
-  .xp-notification {
-    position: fixed;
-    top: 80px;
-    right: 16px;
-    z-index: 1000;
-    background: var(--accent);
-    color: var(--accent-fg);
-    padding: 10px 16px;
-    border-radius: 8px;
-    box-shadow: var(--shadow-elevated);
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    animation: xp-rise 0.5s ease-out;
-  }
-  .xp-notification__amount {
-    font-weight: 700;
-    font-size: 1.05rem;
-  }
-  .xp-notification__level-up {
-    font-size: 0.85rem;
-    opacity: 0.9;
-  }
-  @keyframes xp-rise {
-    from {
-      transform: translateY(-20px);
-      opacity: 0;
-    }
-    to {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .xp-notification {
-      animation: none;
-    }
-  }
 } /* @layer legacy */
