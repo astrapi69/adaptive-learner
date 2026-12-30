@@ -543,7 +543,7 @@ class SaveUserSetRequest(BaseModel):
     target_language: str
     source_language: str = "en"
     level: str
-    origin: Literal["analysis", "adaptive", "imported"] = "analysis"
+    origin: Literal["analysis", "adaptive", "imported", "authored"] = "analysis"
     description: str | None = None
     # #1743 — optional set-level book block, written to ``sets[].book``.
     book: SetBookRequest | None = None
