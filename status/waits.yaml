@@ -140,12 +140,6 @@ issues:
     detail: "Deferred by the owner on 2026-11-26 (P4); the five open questions are answered when the work starts."
     evidence: https://github.com/astrapi69/learn-content-engine/issues/232#issuecomment-7200997753
     checked: 2026-11-27
-  learn-content-engine#298:
-    summary: "dev dependency updates, the vitest major as its own pull request"
-    waits: nothing
-    detail: "Filed on 2026-12-26 after the 0.43.0 release."
-    evidence: https://github.com/astrapi69/learn-content-engine/issues/298
-    checked: 2026-12-26
 
   adaptive-learner-content-template#118:
     summary: "schema lock for the content repositories (option A)"
@@ -168,9 +162,9 @@ issues:
     evidence: https://github.com/astrapi69/alc-books/issues/65
     checked: 2026-12-26
 
-  alc-programming#66:
-    summary: "lessons above 18 minutes: check the estimate, then shorten"
+  alc-programming#69:
+    summary: "a Rust basics set (German, B1, 10 lessons)"
     waits: nothing
-    detail: "Check the estimate first, then shorten; split only once the learners' progress is settled; a justification only after an app release that knows the field."
-    evidence: https://github.com/astrapi69/alc-programming/issues/66
-    checked: 2026-12-26
+    detail: "In progress since 2026-12-30 (cc). The programs are compiled once on a probe branch; the pull request goes to the owner."
+    evidence: https://github.com/astrapi69/alc-programming/issues/69
+    checked: 2026-12-30
