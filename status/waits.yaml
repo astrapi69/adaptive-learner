@@ -22,6 +22,12 @@ issues:
     detail: "The change is in #4398, not merged yet."
     evidence: https://github.com/astrapi69/adaptive-learner/pull/4398
     checked: 2026-12-30
+  adaptive-learner#4385:
+    summary: "the switches for XP and badge notifications have no effect"
+    waits: decision
+    detail: "Build the notifications for XP and badges, or remove the switches and the unused component."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4385
+    checked: 2026-12-30
   adaptive-learner#4373:
     summary: "CI: the Dexie smoke is at its 20-minute limit, split it into two jobs"
     waits: nothing
@@ -40,6 +46,12 @@ issues:
     detail: "Waves 1 to 4 of 5 are done. Next is wave 5: a test for each case that a program can check, module by module."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4357
     checked: 2026-12-30
+  adaptive-learner#4352:
+    summary: "make dev prints 'Backend ready' whether or not its backend started"
+    waits: nothing
+    detail: "Nothing blocks it; v2.20.0 is published."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4352
+    checked: 2026-12-28
   adaptive-learner#4351:
     summary: "the dashboard still offers a set after 'Restart set'"
     waits: nothing
