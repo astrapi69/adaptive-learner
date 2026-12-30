@@ -34,9 +34,11 @@ Nur die Installation aus dem Quellbaum kann das Tray-Symbol
 nachrüsten, dann minimiert das Schließen dorthin statt zu beenden.
 
 Der Port ist standardmäßig **8501** und im Launcher-Fenster änderbar;
-ist er belegt, weicht der Launcher auf einen freien Port aus. Wenn du
-den Browser-Speichermodus nutzt, ändert ein Portwechsel auch, wo deine
-Daten liegen - lies vorher [Den Port ändern](changing-the-port.md).
+ist er belegt, meldet der Launcher „Port 8501 ist belegt.“ und startet
+die App nicht: Gib einen anderen Port ein (1024 oder höher), klicke auf
+**Port übernehmen** und versuche es erneut. Wenn du den
+Browser-Speichermodus nutzt, ändert ein Portwechsel auch, wo deine Daten
+liegen - lies vorher [Den Port ändern](changing-the-port.md).
 
 ## Wer die App erreichen kann
 
@@ -46,11 +48,14 @@ liegen deine KI-Anbieterschlüssel. Wäre sie im Netz sichtbar, könnte
 jedes Gerät im selben Netz - Büro-LAN, Hotel- oder Konferenz-WLAN - sie
 ohne Weiteres öffnen und benutzen.
 
-Willst du die App von einem anderen Gerät aus erreichen, etwa vom Handy
-im eigenen WLAN, ist das weiterhin möglich, aber eine bewusste
-Entscheidung: setze `ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0` in der
-`.env`. Tu das nur in einem Netz, dem du vertraust, und denk daran, dass
-jeder in diesem Netz dann denselben Zugang hat wie du.
+Der heruntergeladene Launcher startet die App immer so und hat keine
+Einstellung, die das ändert. Willst du die App von einem anderen Gerät
+aus erreichen, etwa vom Handy im eigenen WLAN, brauchst du eine
+Installation aus dem Quellbaum (`install.sh` oder Docker Compose) und
+triffst eine bewusste Entscheidung: setze
+`ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0` in deren `.env`. Tu das nur in
+einem Netz, dem du vertraust, und denk daran, dass jeder in diesem Netz
+dann denselben Zugang hat wie du.
 
 ## Voraussetzung: Docker - der Launcher prüft es selbst
 
@@ -69,7 +74,7 @@ Die Meldungen des Launchers und was sie bedeuten:
 |---------|-----------|--------|
 | "Docker ist nicht installiert (docker nicht im PATH)." | Der `docker`-Befehl wurde nicht gefunden. | [Docker Desktop installieren](docker-desktop.md). Der Launcher zeigt den Installations-Link direkt an. |
 | "Docker ist installiert, aber nicht gestartet." bzw. "Docker läuft nicht. Geprüfter Kontext '...' (...): ..." | Der Docker-Dienst läuft gerade nicht; die Detail-Form nennt den geprüften Kontext, den Socket und Dockers Original-Fehler. | Den Knopf **"Docker starten"** im Launcher anklicken (Linux) bzw. Docker Desktop öffnen (macOS/Windows), dann **"Erneut prüfen"**. |
-| "Docker ist installiert, aber du hast keine Berechtigung." | Dein Benutzer ist nicht in der `docker`-Gruppe (Linux). | Der Launcher zeigt den passenden Befehl direkt an; danach einmal ab- und wieder anmelden. |
+| "Docker läuft, aber dein Benutzer hat keine Berechtigung ..." | Dein Benutzer ist nicht in der `docker`-Gruppe (Linux). | Der Launcher zeigt den passenden Befehl direkt an; danach einmal ab- und wieder anmelden. |
 | "Docker antwortet nicht." | Docker startet vermutlich gerade noch (typisch direkt nach dem Öffnen von Docker Desktop). | Einen Moment warten, dann **"Erneut prüfen"**. |
 | "Docker läuft über Kontext '...' - der aktive Kontext war nicht erreichbar, der Launcher hat sich automatisch verbunden." | Nur eine Information: Docker lief unter einem anderen Kontext, der Launcher hat ihn gefunden und nutzt ihn. | Nichts zu tun. |
 | "Docker Desktop ist installiert, aber nicht im PATH." | Die Docker-Desktop-App ist da, aber ihr Kommandozeilen-Werkzeug (noch) nicht erreichbar. | Docker Desktop über den Launcher-Knopf starten und kurz warten. |
@@ -147,8 +152,9 @@ Bekannte Stolpersteine:
   automatisch, rufe `http://localhost:8501` von Hand auf (bzw. den im
   Launcher-Fenster angezeigten Port). Standardmäßig lauscht die App nur
   auf `127.0.0.1` und ist damit nur von diesem Rechner erreichbar;
-  andere Geräte erreichen sie erst, wenn du den Netzwerkzugriff bewusst
-  freischaltest - siehe "Wer die App erreichen kann" oben.
+  andere Geräte erreichen sie nur bei einer Installation aus dem
+  Quellbaum, in der du den Netzwerkzugriff freigeschaltet hast - siehe
+  "Wer die App erreichen kann" oben.
 
 ## macOS
 
@@ -202,6 +208,21 @@ Bekannte Stolpersteine:
 2. `adaptive-learner-launcher.exe` doppelklicken. Beim ersten Start
    warnt SmartScreen ("Der Computer wurde durch Windows geschützt"):
    **Weitere Informationen** anklicken, dann **Trotzdem ausführen**.
+
+## Aufräumen
+
+Findet der Launcher Container oder Images einer älteren Installation,
+bietet er **Jetzt aufräumen** an. Das schafft Speicherplatz. Dein
+Lernstand bleibt: Die vom Launcher installierte App bewahrt ihn in einem
+Docker-Volume auf, und das löscht das Aufräumen nicht.
+
+!!! warning "Linux: Launcher 2.20.0 und älter neben einer Installation aus dem Quellcode"
+    Diese Launcher boten auch die Ordner einer Installation aus dem
+    Quellcode als Überreste an. **Jetzt aufräumen** löschte dann
+    `~/.local/share/adaptive_learner` (die Datenbank),
+    `~/.config/adaptive_learner` (die KI-Schlüssel) und
+    `~/adaptive_learner`. Betreibst du die App auch aus dem Quellcode,
+    nimm einen neueren Launcher, bevor du aufräumst.
 
 ## Wenn etwas hakt
 

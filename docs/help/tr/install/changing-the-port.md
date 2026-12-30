@@ -61,6 +61,7 @@ Hangi portu seçersen seç, uygulama yalnızca `127.0.0.1` üzerinde
 dinlemeye devam eder - bu bilgisayardan erişilebilir, diğer
 cihazlardan değil. Bir oturum açma özelliği yoktur, bu yüzden ona
 telefonundan ya da başka bir makineden erişmek ayrı, bilinçli bir
-adımdır (`ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0`) ve yalnızca
-güvendiğin bir ağda mantıklıdır - bkz.
+adımdır (`ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0`). Bu, indirilen
+başlatıcıyla değil, yalnızca kaynaktan yapılan bir kurulumla çalışır ve
+yalnızca güvendiğin bir ağda mantıklıdır - bkz.
 [Masaüstü başlatıcısını çalıştırma](launcher.md) ("Uygulamaya kimler erişebilir").

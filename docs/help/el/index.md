@@ -14,6 +14,7 @@
 
 [Δοκίμασέ το τώρα](https://astrapi69.github.io/adaptive-learner/){ .md-button .md-button--primary }
 [GitHub](https://github.com/astrapi69/adaptive-learner){ .md-button }
+[Επισκόπηση λειτουργιών](features/overview.md){ .md-button }
 
 ---
 
@@ -42,11 +43,14 @@
 
 ### Τοπικό-πρώτο, τροφοδοτούμενο από ΤΝ
 
-Εναλλάσσεις μεταξύ **Τοπικής λειτουργίας** (τα πάντα στον
-browser, κλήσεις ΤΝ απευθείας στο Anthropic / OpenAI / Gemini)
-και **Λειτουργίας διακομιστή** (FastAPI backend). Φέρε το δικό
+Η δημόσια PWA είναι η έκδοση στο πρόγραμμα περιήγησης. Αυτή τρέχει σε
+**τοπικό τρόπο**: στο πρόγραμμα περιήγησής σου
+αποθηκεύονται, μεταξύ άλλων, η πρόοδός σου, τα στατιστικά σου, οι
+ρυθμίσεις σου και τα κλειδιά API σου. Η εφαρμογή επιφάνειας εργασίας
+έχει επιπλέον έναν διακόπτη για τον
+[τρόπο αποθήκευσης](user-guide/settings.md#storage-mode). Φέρε το δικό
 σου κλειδί ΤΝ. Εγκατάσταση ως PWA - λειτουργεί offline για
-προηγούμενες συνεδρίες και το Ταμπλό.
+προηγούμενες συνεδρίες και τον Πίνακα.
 
 [Ξεκινώντας →](user-guide/getting-started.md)
 
@@ -66,13 +70,13 @@ browser, κλήσεις ΤΝ απευθείας στο Anthropic / OpenAI / Gemi
 
 1. **Άνοιξε τη live εφαρμογή** στο
    [astrapi69.github.io/adaptive-learner](https://astrapi69.github.io/adaptive-learner/).
-2. **Επέλεξε τη γλώσσα σου** + **δημιούργησε το έργο μάθησής σου**
-   (θέμα, στόχος, χρονοδιάγραμμα).
-3. **Κάνε την αξιολόγηση 12 ερωτήσεων** (~2 λεπτά).
-4. **Πρόσθεσε το API key ΤΝ σου** (Anthropic, OpenAI ή Gemini -
-   τα δωρεάν πλάνα λειτουργούν· η εφαρμογή επιφάνειας εργασίας
-   προσφέρει επιπλέον Perplexity).
-5. **Ξεκίνα την πρώτη σου συνεδρία** από το Ταμπλό.
+2. **Επέλεξε τη γλώσσα σου** και γράψε το **όνομα και το θέμα** σου.
+3. **Ξεκίνα το πρώτο σου μάθημα** από τη σελίδα Περιεχόμενο - δεν
+   χρειάζεται κλειδί ΤΝ.
+4. **Προαιρετικά: κάνε την αξιολόγηση 12 ερωτήσεων** (~2 λεπτά).
+5. **Προαιρετικά: πρόσθεσε το κλειδί API σου για ΤΝ** (Anthropic,
+   OpenAI ή Gemini· η εφαρμογή επιφάνειας εργασίας προσφέρει επιπλέον
+   Perplexity) και ξεκίνα μια συνεδρία ΤΝ από τον Πίνακα.
 
 [Πλήρης οδηγός εκκίνησης →](user-guide/getting-started.md)
 
@@ -92,7 +96,9 @@ browser, κλήσεις ΤΝ απευθείας στο Anthropic / OpenAI / Gemi
 ## Κατάσταση
 
 Ενεργή ανάπτυξη. Η τρέχουσα έκδοση και τα σημαντικότερα
-νέα της βρίσκονται στη [σελίδα GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases).
+νέα της βρίσκονται στη [σελίδα GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases)·
+το πλήρες ιστορικό βρίσκεται στο
+[changelog/releases](https://github.com/astrapi69/adaptive-learner/tree/main/changelog/releases).
 
 - **Χιλιάδες αυτοματοποιημένες δοκιμές** σε backend, plugins και
   frontend (Vitest), καθώς και μια σουίτα Playwright smoke και πύλης
@@ -103,9 +109,12 @@ browser, κλήσεις ΤΝ απευθείας στο Anthropic / OpenAI / Gemi
   gamification, anki, notebooklm, learning-repo, content-loader και
   αποστολές, καθώς και ένα ανά πάροχο ΤΝ (Anthropic, OpenAI, Gemini,
   Perplexity)
+- **Ενσωματωμένα σύνολα περιεχομένου** σε πολλές γλώσσες και τομείς
+  περιεχομένου - ο περιηγητής συνόλων στην εφαρμογή δείχνει τι
+  υπάρχει τώρα
 - **Ένα μοντέλο τομέα SQLAlchemy** (`backend/app/models/__init__.py`),
   συγχρονισμένο πίνακα προς πίνακα (`sync_service.ALL_SYNC_TABLES`)
-- **2 λειτουργίες αποθήκευσης** (Τοπικό IndexedDB / FastAPI backend),
+- **2 τρόποι λειτουργίας** (browser με IndexedDB / FastAPI backend),
   καθώς και το overlay `secrets.yaml` του desktop launcher
 - **Άδεια MIT**
 

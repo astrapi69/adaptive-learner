@@ -13,10 +13,9 @@ at once, connect your own, and recommend curated ones (EXP-023).
 
 The official repo
 [`astrapi69/adaptive-learner-content`](https://github.com/astrapi69/adaptive-learner-content)
-is always loaded and cannot be removed. It provides the curated
-default catalog (language courses, Python basics, psychology and
-more). Every set from it carries the **Official** source badge in
-the Content Browser.
+is always loaded and cannot be removed. It provides the curated default
+catalog (language courses, Python basics, psychology and more). In Grid
+view of **My content**, sets from it carry the source badge **GitHub**.
 
 In addition, a selection of lessons is **built into** the app
 (Bundled), so the public GitHub Pages site shows content
@@ -34,12 +33,12 @@ levels* below), syncs the lesson catalog and stores it locally in
 the same cache as official content (filesystem in server mode,
 IndexedDB in browser-only mode).
 
-- **Manual and automatic syncing.** You can press "Sync now" at
-  any time; in addition, every repo updates automatically every
-  24 hours.
-- **Source badge.** Sets from your repo carry their own source
-  badge in the Content Browser, so you can always see where a
-  lesson came from.
+- **Manual and automatic syncing.** You can press "Sync now" at any
+  time; in addition, every repo updates on its own when you open the app
+  online and its last sync is more than 24 hours old.
+- **Trust badge.** In Grid view of **My content**, sets from your repo
+  carry a badge that shows how far it is trusted (see *Trust levels*
+  below).
 
 ---
 
@@ -50,8 +49,12 @@ You can connect as many repos as you like. In the list under
 
 - **Add** one via its repo URL,
 - **Remove** one (the official repo stays protected),
-- **Reorder** them - the order determines the **priority**.
-  If two repos carry the same set, the one listed higher wins.
+- **Reorder** them with **Move up** and **Move down** - the order
+  determines the **priority**. If two of your repos carry the same set,
+  the one listed lower wins in the browser version, and your own repo
+  always wins over the official one. In the desktop app with its own
+  backend, the higher set version wins, and the order counts only on a
+  tie.
 
 Older installations with only a single connected repo are
 automatically migrated into the new list view.
@@ -98,11 +101,10 @@ service and is currently deferred.
 
 ## Recommended repositories
 
-The official repo maintains a curated list
-(`recommended-repos.json`). Under **Settings → Data** there is a
-discovery section based on it, where you add recommended
-repositories with **one click**. They appear with the
-**Officially recommended** badge (Trust 3).
+The official repo maintains a curated list (`recommended-repos.json`).
+Under **Settings → Data** there is a discovery section based on it,
+where you add recommended repositories with **one click**. They appear
+with the **Official** badge (Trust 3).
 
 
 ---

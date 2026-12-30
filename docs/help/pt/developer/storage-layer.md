@@ -2,11 +2,24 @@
 
 # Camada de armazenamento
 
-A camada de armazenamento v0.7.0 (`frontend/src/storage/`) dá ao
+A camada de armazenamento (`frontend/src/storage/`) dá ao
 frontend dois backends intercambiáveis por trás de um único
 contrato. O contrato está em
 `frontend/src/storage/types/core/service.ts`; a lista de espaços de nomes
 aí é a referência.
+
+## Estrutura de diretórios
+
+`storage/` contém na raiz as duas implementações de `IStorageService`
+e a fábrica; a lógica portada está agrupada em dez subdiretórios por
+assunto:
+
+- Raiz: `api-storage.ts` (ApiStorage), `dexie-storage.ts`
+  (DexieStorage), `index.ts` (a fábrica `getStorage()`).
+- Subdiretórios: `ai/`, `anki/`, `backup/`, `content/`, `dexie/`,
+  `gamification/`, `lessons/`, `services/`, `sync/`, `types/`
+  (e o próprio `types/` divide-se em `content/`, `core/`,
+  `integrations/`, `learning/`).
 
 ## IStorageService
 
@@ -17,7 +30,7 @@ nomes `api.*` de `api/client.ts` 1:1:
 ```typescript
 export interface IStorageService {
   readonly mode: StorageMode;
-  health(): Promise<HealthInfo>;
+  health(): Promise<{ status: string; version: string; debug: boolean }>;
   // Núcleo
   i18n: II18nNamespace;
   users: IUsersNamespace;
@@ -31,20 +44,29 @@ export interface IStorageService {
   topics: ITopicsNamespace;
   lessons: ILessonsNamespace;
   plugins: IPluginsNamespace;
+  imports: IImportsNamespace;
   system: ISystemNamespace;
-  // Fase 12+
+  // Backup + exportação
   backup: IBackupNamespace;
   export: IExportNamespace;
-  imports: IImportsNamespace;
-  // Fase 22 - taxonomia
+  // Taxonomia
   subjects: ISubjectsNamespace;
   tags: ITagsNamespace;
   projectTaxonomy: IProjectTaxonomyNamespace;
-  // Fase 29-32 - gamificação + exportações
+  // Gamificação + exportações
   gamification: IGamificationNamespace;
   anki: IAnkiNamespace;
-  notebooklm: INotebookLmNamespace;
   pronunciation: IPronunciationNamespace;
+  notebooklm: INotebookLmNamespace;
+  // Conteúdo + aprendizagem
+  contentLoader: IContentLoaderNamespace;
+  lessonProgress: ILessonProgressNamespace;
+  elementErrors: IElementErrorsNamespace;
+  pluginSettings: IPluginSettingsNamespace;
+  learningRepo: ILearningRepoNamespace;
+  missions: IMissionsNamespace;
+  github: IGitHubNamespace;
+  reset(confirmation: string): Promise<{ reset: true; tables_cleared: number }>;
 }
 ```
 
@@ -55,35 +77,108 @@ diretamente.
 ## ApiStorage
 
 `storage/api-storage.ts` é um passador fino para `api.*`. Cada
-método delega 1:1. O comportamento é idêntico ao v0.6.0.
+método delega 1:1.
 
 ## DexieStorage
 
-`storage/dexie-storage.ts` persiste tudo no IndexedDB via Dexie
-4.4.2. O esquema em `storage/dexie/db.ts` espelha os modelos
+`storage/dexie-storage.ts` persiste tudo no IndexedDB via
+Dexie 4. O esquema em `storage/dexie/db.ts` espelha os modelos
 SQLAlchemy e acrescenta stores que só existem no navegador; qual
 store corresponde a qual tabela, por área, está na página
 [Modelo de dados](data-model.md).
 
-Submódulos em `storage/` transportam a lógica portada:
+O `DexieStorage` NÃO é um ficheiro gigante. Está dividido em módulos
+por domínio, agrupados por assunto. O motor Dexie, os espaços de nomes
+CRUD genéricos e as migrações do esquema vivem em `storage/dexie/`:
 
 | Módulo | Responsabilidade |
 |---|---|
-| `assessment.ts` | Pacote de 12 perguntas + calculadora de perfil |
-| `prompts.ts` | Matriz de prompt do sistema de 42 células |
-| `step-evaluator.ts` | Porta de avaliação de passo com duplo prompt |
-| `session-flow.ts` | Orquestração de início + mensagem |
-| `tracking.ts` | Agregador + buildCommitFromSession |
-| `tools.ts` | rankTools + buildSpacedRecommendations |
-| `ai-providers.ts` | Clientes HTTP Anthropic/OpenAI/Gemini |
+| `dexie/db.ts` | Motor da base de dados Dexie + versões do esquema |
+| `dexie/db-migrations.ts` | migrações aditivas para a frente |
+| `dexie/db-rows.ts` / `dexie/dexie-rows.ts` | formas das linhas + CRUD genérico |
+| `dexie/dexie-users.ts` | espaços de nomes users + projects |
+| `dexie/dexie-settings.ts` | espaço de nomes settings |
+| `dexie/dexie-session.ts` | orquestração da sessão |
+| `dexie/dexie-curricula.ts` | curricula + topics |
+| `dexie/dexie-taxonomy.ts` | subjects + tags + projectTaxonomy |
+| `dexie/dexie-imports.ts` | espaço de nomes imports |
+| `dexie/dexie-user-data.ts` | contribuições, percursos de aprendizagem próprios, estado da redundância de idiomas |
+| `dexie/badges-data.ts` | catálogo inicial de emblemas incluído |
+
+Os espaços de nomes Dexie específicos de um domínio vivem com a lógica
+do seu domínio, e não em `dexie/`:
+
+| Módulo | Responsabilidade |
+|---|---|
+| `gamification/dexie-gamification.ts` | XP / emblemas / sequência |
+| `gamification/lesson-xp-dexie.ts` | regra de XP das lições |
+| `gamification/missions-dexie.ts` | missões diárias |
+| `lessons/lesson-progress-dexie.ts` | progresso das lições |
+| `lessons/element-errors-dexie.ts` | registo de erros por elemento (SRS) |
+| `content/content-loader-dexie.ts` | conjuntos de conteúdo |
+
+A lógica portada de IA + sessão vive em `storage/ai/`:
+
+| Módulo | Responsabilidade |
+|---|---|
+| `ai/prompts.ts` | matriz de prompts do sistema de 42 células |
+| `ai/step-evaluator.ts` | porta da avaliação de passo com duplo prompt |
+| `ai/session-flow.ts` | orquestração de início + mensagem |
+| `ai/ai-providers.ts` | clientes HTTP Anthropic/OpenAI/Gemini |
+
+A lógica de avaliação / rastreamento / ferramentas vive em
+`storage/services/`:
+
+| Módulo | Responsabilidade |
+|---|---|
+| `services/assessment.ts` | pacote de 12 perguntas + calculadora de perfil |
+| `services/tracking.ts` | agregador + buildCommitFromSession |
+| `services/tools.ts` | rankTools + buildSpacedRecommendations |
 
 Os dados empacotados vivem em `frontend/src/data/`:
 
 - `assessment-questions.json` - exportado verbatim da lista
-  `QUESTIONS` do backend (12 perguntas × 4 respostas × 5
-  idiomas).
+  `QUESTIONS` do backend (12 perguntas, multilingue).
 - `session-prompts.json` - exportado verbatim do dict `_PROMPTS`
-  do backend (6 métodos × 7 passos × 2 idiomas).
+  do backend (6 métodos × 7 passos).
+
+## Integridade dos dados no Dexie
+
+O IndexedDB é assíncrono e usado por vários separadores, por isso um
+get-spread-put ingénuo perde atualizações concorrentes. O DexieStorage
+usa:
+
+- **Mutação atómica, nunca read-modify-write sem proteção.**
+  `table.modify(...)` para atualizar campos no próprio sítio e
+  `db.transaction("rw", ...)` para envolver um `update` que substitui a
+  linha inteira.
+- **Índices únicos como última barreira ao nível da BD** (p. ex.
+  `&user_id` nos singletons, `&key` nos emblemas, o composto
+  `&[user_id+badge_id]` em `userBadges`).
+- **Migrações aditivas para a frente.** Um novo índice ou uma nova
+  tabela sobe a versão do esquema Dexie; a atualização preenche /
+  desduplica as linhas existentes. Os stores de uma versão existente
+  nunca são alterados no próprio sítio - acrescenta-se antes um novo
+  `version(n)`.
+
+## Formato da cópia de segurança
+
+A cópia de segurança é um ficheiro `.alb` - um ZIP, não um único dump
+JSON. Ao lado dos dados das tabelas, leva blocos que o próprio frontend
+recolhe e aplica em ambos os modos de armazenamento (a lista está em
+`frontend/src/lib/backup/portableBackup.ts`), por exemplo o instantâneo
+do localStorage, `plugin_settings` (como repositórios de conteúdo
+ligados, convites resgatados, o interruptor do Repositório de
+aprendizagem; o token de um repositório e a pasta do repositório não
+viajam) e `ai_validation_results` (relatórios em cache da verificação
+de conteúdo com IA, vazio no modo API). Todos os caminhos de cópia
+completa passam por `exportPortableBackup` / `restoreClientSnapshots`;
+a lógica das tabelas vive em `storage/backup/`. Um conjunto
+descarregado que a sua fonte ainda oferece viaja em `content_set_refs`
+(fonte, id do conjunto, versão) em vez de `content_sets`, e a
+restauração volta a descarregá-lo; os conjuntos próprios e aqueles que
+nada mais poderia trazer de volta ficam em `content_sets`
+(`frontend/src/lib/backup/references/contentReferences.ts`).
 
 ## Adicionar um terceiro backend de armazenamento
 
@@ -97,14 +192,15 @@ if (mode === "supabase") {
 }
 ```
 
-Adicione o modo ao tipo `StorageMode`:
+Adicione o modo ao tipo `StorageMode` em
+`storage/types/core/service.ts`:
 
 ```typescript
 export type StorageMode = "api" | "dexie" | "supabase";
 ```
 
 Integre-o na secção de modo de armazenamento da interface de
-Definições. Sem outras alterações de ficheiros - as páginas ainda
+Configurações. Sem outras alterações de ficheiros - as páginas ainda
 passam por `getStorage()`.
 
 ## Chamadas de IA diretas do navegador
@@ -144,11 +240,11 @@ O comportamento no modo Servidor é diferente: as chaves de API
 passam pela encriptação Fernet em repouso (`ADAPTIVE_LEARNER_SECRET_KEY`).
 O ApiStorage nunca vê o texto simples.
 
-Desde a v1.20.0 / Fase 34, ambos os modos também apresentam uma
+Ambos os modos também apresentam uma
 atribuição de fonte por fornecedor
 (`UserSettings.key_source_anthropic | openai | gemini`) para que a
 interface possa renderizar "Chave de: secrets.yaml" /
-"ambiente" / "Definições". No modo Dexie a fonte colapsa para
+"variável de ambiente" / "Configurações". No modo Dexie a fonte colapsa para
 `settings` ou `none` porque a sandbox do navegador não tem acesso
 ao sistema de ficheiros - `secrets.yaml` é um conceito de desktop /
 modo servidor.
@@ -157,11 +253,16 @@ modo servidor.
 
 `storage/index.ts` resolve o modo nesta ordem:
 
-1. `localStorage["adaptive-learner.storage_mode"]` - escolha do
-   utilizador nas Definições.
-2. `VITE_STORAGE_MODE` - padrão em tempo de compilação (GH Pages
-   define-o como `"dexie"`).
-3. Fallback: `"api"`.
+1. `VITE_STORAGE_MODE === "dexie"` definido na compilação - uma
+   instalação só com Dexie (GH Pages / PWA instalada) não tem backend,
+   por isso este valor é autoritativo e ganha a qualquer preferência
+   guardada. Uma escolha `"api"` antiga guardada nunca poderia ser
+   satisfeita aí e daria 404 em cada pedido.
+2. `localStorage["adaptive-learner.storage_mode"]` - a escolha do
+   utilizador nas Configurações, consultada apenas quando a compilação
+   NÃO é só Dexie.
+3. `VITE_STORAGE_MODE` (qualquer outro valor) - padrão da compilação.
+4. Fallback: `"api"` (padrão do desenvolvimento local).
 
 O resultado é armazenado em cache pelo tempo de vida da página. O
 código de teste pode reiniciar via `_resetStorageCacheForTests()`.

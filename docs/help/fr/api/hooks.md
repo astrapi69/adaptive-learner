@@ -42,12 +42,12 @@ Forme de retour :
 ## calculate_profile
 
 ```python
-@hookspec(firstresult=True)
+@hookspec
 def calculate_profile(answers: list[dict]) -> dict[str, float]:
     """Agrège les réponses brutes en un profil à 6 méthodes.
 
     Implémenté par : plugin assessment.
-    firstresult : exactement un plugin calcule le profil.
+    Aujourd'hui, exactement un plugin calcule le profil.
     """
 ```
 
@@ -276,9 +276,11 @@ Forme de retour :
 | Hookspec | Mode | Pourquoi |
 |---|---|---|
 | get_assessment_questions | list (firstresult effectif) | Actuellement un seul pack ; futur possible avec packs nommés |
-| calculate_profile | firstresult | Un seul algorithme |
+| calculate_profile | list (firstresult effectif) | Actuellement un seul algorithme |
 | create_session_prompt | firstresult | Un seul compositeur de prompt |
 | ai_complete | firstresult | Le fournisseur correspondant possède l'appel |
+| ai_complete_async | firstresult | Idem, sans bloquer la boucle d'événements |
+| ai_complete_stream | firstresult | Idem, token par token |
 | recommend_method_switch | list | Plusieurs plugins peuvent suggérer |
 | on_session_complete | list | Les effets secondaires se diffusent |
 | get_progress_summary | list | Les tranches de namespace fusionnent |

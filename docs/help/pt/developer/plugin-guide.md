@@ -140,13 +140,12 @@ Todas as especificações de hooks vivem em
 `backend/app/hookspecs.py`:
 
 1. `get_assessment_questions(lang: str)` - retornar pacote de perguntas.
-2. `calculate_profile(answers: list)` - calcular pesos de método
-   (firstresult).
+2. `calculate_profile(answers: list)` - calcular pesos de método.
 3. `create_session_prompt(...)` - compor o prompt do sistema
    (firstresult).
 4. `ai_complete(messages, model, api_key, max_tokens)` - chamar
-   a IA de forma síncrona (firstresult, fornecedor rotas por prefixo
-   de modelo).
+   a IA de forma síncrona (firstresult; o fornecedor é escolhido pelo
+   prefixo do modelo).
 5. `ai_complete_async(...)` - variante async para avaliação
    paralela em limite de ciclo (v1.5.0+, firstresult).
 6. `ai_complete_stream(...)` - variante em streaming emitindo
@@ -156,7 +155,7 @@ Todas as especificações de hooks vivem em
 8. `on_session_complete(session, rating)` - efeito secundário de
    broadcast; gamificação + rastreamento ouvem.
 9. `get_progress_summary(project_id, db)` - retornar uma fatia de
-   espaço de nomes do resumo do dashboard.
+   espaço de nomes do resumo do Painel.
 10. `get_tool_recommendations(profile, lang)` - retornar ferramentas
     classificadas.
 

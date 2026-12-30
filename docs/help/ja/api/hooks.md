@@ -38,12 +38,12 @@ def get_assessment_questions(lang: str) -> list[dict] | None:
 ## calculate_profile
 
 ```python
-@hookspec(firstresult=True)
+@hookspec
 def calculate_profile(answers: list[dict]) -> dict[str, float]:
     """生の回答を6メソッドプロファイルに集計します。
 
     実装プラグイン: assessmentプラグイン。
-    firstresult: 正確に1つのプラグインがプロファイルを計算します。
+    現在は、正確に1つのプラグインがプロファイルを計算します。
     """
 ```
 
@@ -253,9 +253,11 @@ def get_tool_recommendations(
 | フックスペック | モード | 理由 |
 |---|---|---|
 | get_assessment_questions | list（実質firstresult） | 現在は1パック; 将来は名前付きパックを登録できる |
-| calculate_profile | firstresult | 正確に1つのアルゴリズム |
+| calculate_profile | list（実質firstresult） | 現在は1つのアルゴリズム |
 | create_session_prompt | firstresult | 正確に1つのプロンプト構成者 |
 | ai_complete | firstresult | マッチするプロバイダーが呼び出しを担う |
+| ai_complete_async | firstresult | 同じ。イベントループをブロックしません |
+| ai_complete_stream | firstresult | 同じ。トークンごとに返します |
 | recommend_method_switch | list | 複数のプラグインが提案できる |
 | on_session_complete | list | 副作用がファンアウトする |
 | get_progress_summary | list | 名前空間スライスがマージされる |

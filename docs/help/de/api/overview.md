@@ -1,7 +1,7 @@
 # API-Übersicht
 
-Das Backend von AdaptiveLearner exponiert eine FastAPI-REST-
-API. Im Server-Modus spricht das Frontend mit ihr; im Lokal-
+Das Backend von AdaptiveLearner exponiert eine
+FastAPI-REST-API. Im Server-Modus spricht das Frontend mit ihr; im Lokal-
 (Dexie-)Modus ist die API nicht erreichbar - die gleichen
 Operationen laufen im Browser.
 
@@ -16,8 +16,8 @@ aus dem eingecheckten OpenAPI-Snapshot.
 - **GH Pages**: nicht anwendbar (Dexie-Modus)
 
 Das Frontend löst die Basis-URL aus `VITE_API_BASE` zur
-Build-Zeit auf; Standard ist `/api`, sodass der Vite-Dev-
-Server-Proxy transparent weiterleitet.
+Build-Zeit auf; Standard ist `/api`, sodass der
+Vite-Dev-Server-Proxy transparent weiterleitet.
 
 ## Authentifizierung
 
@@ -30,17 +30,22 @@ KI-Anbieter-Keys werden über eine Drei-Schichten-Kette
 aufgelöst (`services.settings.resolve_api_key`):
 
 1. `ADAPTIVE_LEARNER_<PROVIDER>_API_KEY`-Umgebungsvariable.
-2. `ai.<provider>.api_key` in
-   `~/.config/adaptive_learner/secrets.yaml`.
-3. Fernet-verschlüsselte
-   `UserSettings.api_key_<provider>`-DB-Spalte (über die
-   Einstellungs-UI gesetzt; nie im Klartext ans Frontend
-   zurückgegeben).
+2. `~/.config/adaptive_learner/secrets.yaml`: das
+   Fernet-verschlüsselte `ai.<provider>.api_key_encrypted`,
+   das die Einstellungs-UI schreibt, oder ein von Hand
+   eingetragenes `ai.<provider>.api_key` im Klartext. Nie im
+   Klartext ans Frontend zurückgegeben.
+3. Alte Fernet-verschlüsselte Spalte
+   `UserSettings.api_key_<provider>`: nur lesbarer Fallback
+   für Schlüssel, die vor dem Umzug nach `secrets.yaml`
+   gespeichert wurden; beim Start in die Datei migriert und
+   nicht mehr geschrieben.
 4. `None` - der KI-Aufruf zeigt einen Fehler in der UI.
 
 `UserSettingsOut.key_source_*` (Enum
 `env | secrets_yaml | settings | none`) meldet pro
-Anbieter, aus welcher Schicht der aktive Schlüssel kam.
+Anbieter, aus welcher Schicht der aktive Schlüssel kam, für
+das Quellen-Badge der Einstellungs-UI.
 
 Eine zukünftige Multi-User/Multi-Tenant-Phase wird
 Authentifizierung hinzufügen. Aktuell sollten Deployments
@@ -103,8 +108,8 @@ Pydantic-Validierungsfehler kommen als strukturierte Liste:
 ```
 
 Im Debug-Modus (`ADAPTIVE_LEARNER_DEBUG=true`) enthält die
-Response zusätzlich ein `traceback`-Feld. Produktions-
-Deployments sollten Debug ausgeschaltet lassen.
+Response zusätzlich ein `traceback`-Feld.
+Produktions-Deployments sollten Debug ausgeschaltet lassen.
 
 Die `ApiError`-Klasse des Frontends konsumiert beide Formen -
 siehe `frontend/src/api/client.ts` für den exakten Parser.
@@ -116,11 +121,20 @@ siehe `frontend/src/api/client.ts` für den exakten Parser.
 | Health + i18n | `/health`, `/i18n/{lang}` | App-Health + UI-Strings |
 | Users | `/users` | User-CRUD + verschachtelte Projekte |
 | Projects | `/projects` | Projekt-scoped Reads / Updates |
-| Settings | `/settings/{user_id}` | UserSettings + API-Keys |
+| Settings | `/settings/{user_id}` | UserSettings + API-Keys + key_source + verfügbare Modelle |
+| System | `/system/info` | Version, Pfade, Abhängigkeits-Versionen |
+| Backup | `/backup/export`, `/backup/import`, `/backup/stats` | JSON-Snapshot + Wiederherstellung |
+| Export | `/export/{progress,session,curriculum}` | MD- + PDF-Berichte |
+| Sync | `/sync/...` | Push, Pull, Resolve, Pair |
+| Imports | `/users/{user_id}/imports` | Chat-Verlauf-Import + Analyse |
+| Subjects + Tags | `/subjects`, `/users/{id}/tags`, `/projects/{id}/{subjects,tags}` | Globale Taxonomie + Tags pro Nutzer |
 | Assessment-Plugin | `/plugins/assessment/...` | Fragen, Auswerten, Profil |
-| Session-Plugin | `/plugins/session/...` | Start, Message, Rate, End, Switch |
+| Session-Plugin | `/plugins/session/...` | Start, Message + Stream, Rate, End, Switch, Aussprache |
 | Tracking-Plugin | `/plugins/tracking/...` | Fortschritt + Commits |
 | Tools-Plugin | `/plugins/tools/...` | Empfehlungen + Spaced |
+| Gamification-Plugin | `/plugins/gamification/...` | XP, Abzeichen, Serien, Reset |
+| Anki-Plugin | `/plugins/anki/...` | Karten-CRUD + KI-Extraktion + mark-exported |
+| NotebookLM-Plugin | `/plugins/notebooklm/...` | Lernfragen + Lernhilfe |
 | Curriculum | `/users/{user_id}/curricula`, `/curricula/{id}` | Curriculum + Topics + Lessons CRUD |
 | Plugin-Discovery | `/plugins/manifests`, `/plugins/health`, `/plugins/errors` | Was ist registriert |
 

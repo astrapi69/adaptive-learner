@@ -42,7 +42,7 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0499 | Settings > Data: the "Maximum lesson size" card sits directly below "Offline cache"; the "Paused lessons on the Dashboard" card sits directly above "Disconnected content" (with no disconnected content, directly above the danger zone) | | | |
-| TC-0500 | Settings > Learning ends with "Reminders"; neither card is there any more | | | |
+| TC-0500 | Settings > Learning ends with "Gamification"; neither card is there any more | | | |
 | TC-0501 | Set "Steps per part" to 15, reload the page: the value stays 15; set "Hide paused lessons older than" to "60 days", reload: the choice stays "60 days" | | | |
 | TC-0502 | Repeat both in browser mode (Settings > Data > storage mode): same behaviour | | | |
 | TC-0916 | Set the window to "7 days": a lesson paused more than 7 days ago is missing from the paused-lessons card on the Dashboard, but it is not abandoned: opened, it resumes at its position with its answers (#3360; backdate the pause via the device date or a backup file) | | | |
@@ -192,16 +192,13 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0079 Discover + Registry (since v2.2.0)
 
-> TC-0573, TC-0574, TC-0575, TC-0578 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0573, TC-0574, TC-1006, TC-1007, TC-1008, TC-0575, TC-0578 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0572 | Source-language filter as a visible chip on first view (no longer hidden behind "Filter"), "All languages" persists across reload (#1699/#1701) | | | |
 | TC-1005 | Short set link for a set of a recommended repository not added yet (#3819): open `/content/set/ki-einsteiger-from-de` in a fresh profile - the card shows the title, level, lesson count and "From the repository KI", plus the note that starting adds the repository; "Add & start" connects the repository, downloads the set and opens the first lesson; afterwards the repository is listed under Settings → Data | | | |
-| TC-1006 | Short set link offline (#3819): with the device offline, open a set link of a repository not added yet whose registry was never loaded - "Set not found" appears with the note about being offline; online, with an unknown id, the note does not appear | | | |
 | TC-1009 | Short set link in an out-of-date app (#3819): in the installed app (browser mode) on an older build while a newer one is deployed, open a set link that build cannot resolve - below "Set not found", "A new version is available" appears with "Update", also when the update banner was closed with "Later" before; "Update" reloads the same address and the set appears; with a current app or the device offline the note does not appear | | | |
-| TC-1007 | Sharing gives the short link where the recipient can resolve it (#3819): share an official set and a set of an added recommended repository - the dialog shows `…/content/set/<id>` and the note that the link stays valid as long as the set keeps its id; a set of your own repository outside the recommendations shows `…/add-repo?repo=<owner>/<repo>&set=<id>` (without `branch=main`) and the note about public repositories | | | |
-| TC-1008 | A link shared before #3819 with `url=` (`/add-repo?url=<owner>%2F<repo>&branch=main`) still opens the "Add repository" dialog with the right repository | | | |
 | TC-0576 | Manifest fallback for own repos without a search-index.json (#2562): connect your own repo via Settings → Data → "Add a repository" that was NEVER built with the engine generator (no search-index.json at its root) - its sets still appear in Discover; once more than one source contributes, the "Source" filter appears (previously missing when only one source contributed) | | | |
 | TC-0577 | "Share as repository" (#2376): a set with quality issues (e.g. a matching exercise with a duplicate left value) is NOT pushed on the first click - the issue list appears and the button flips to "Export anyway"; only the second click exports | | | |
 | TC-0914 | "Share as repository" (#3222): a set whose lesson breaks an engine rule the app has no dedicated wording for (e.g. a multiple-choice exercise with TWO options marked correct) lists the finding with the rule id (E-MC-ONE-CORRECT), the JSON path and the engine's message; a lint (e.g. an unused card, W-CARD-UNUSED) appears yellow and does not block the share | | | |
@@ -220,8 +217,8 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 | TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
 |----|------|-----------------|----|-----------------------------------|
-| TC-1057 | **Send an own set from an iPhone ([#4249](https://github.com/astrapi69/adaptive-learner/issues/4249))**<br>You need: an iPhone (Safari or the installed app), a second device and an own set under "My Lessons". None there? Create one with TC-1071 (steps 1 and 2).<br>1. Open "Content" > "Import" and tap "Send" on your own set under "My Lessons".<br>2. Choose a mail app or a messenger in the share sheet and send the file to yourself.<br>3. Save the file on the second device. If a Mac then holds only a folder, Safari has unpacked it: use Chrome or Firefox there. Then open "Content" > "Import" > "Import Lesson" in the app there, choose the file and press "Import".<br>4. Tap "Send" on the iPhone once more and close the share sheet without choosing anything. | step 1: The iPhone's share sheet opens with a file whose name ends in `-set.zip`.<br>step 3: The set stands under "My Lessons", with the same title and all lessons.<br>step 4: Nothing happens: no download, no message.<br>Automated: `e2e/dexie/send-set.spec.ts` (which file the share sheet gets), `frontend/src/lib/share/share-file.test.ts` (closing without a choice).<br>Manual only: the real share sheet and the arrival on the second device. The test browser has no share sheet. | | |
-| TC-1066 | **Send an own set from Android ([#4276](https://github.com/astrapi69/adaptive-learner/issues/4276))**<br>You need: an Android phone with Chrome and Brave (or Edge), a second device and an own set under "My Lessons". None there? Create one with TC-1071 (steps 1 and 2).<br>1. In Chrome, open "Content" > "Import" and tap "Send" on your own set under "My Lessons".<br>2. Choose a mail app or a messenger in the share sheet and send the file to yourself.<br>3. Save the file on the second device. Open "Content" > "Import" > "Import Lesson" in the app there, choose the file and press "Import".<br>4. Tap "Send" on the phone once more and close the share sheet without choosing anything.<br>5. Open the app in Brave, create an own set there and repeat step 1. | step 1: Android's share sheet opens with a file whose name ends in `-set.txt`. Chrome does not pass ZIP files on, hence the ending `.txt`.<br>step 3: The set stands under "My Lessons", with the same title, the same language (the letters before the number of lessons) and all lessons.<br>step 4: Nothing happens: no download, no message.<br>step 5: The same result as in step 1.<br>Automated: `e2e/dexie/send-set.spec.ts` (the file and reading it in again), `frontend/src/lib/share/share-file.test.ts` (closing without a choice).<br>Manual only: the real share sheet in both browsers and the arrival on the second device. | | |
+| TC-1057 | **Send an own set from an iPhone ([#4249](https://github.com/astrapi69/adaptive-learner/issues/4249))**<br>You need: an iPhone (Safari or the installed app), a second device and an own set under "My Lessons". None there? Create one with TC-1071 (steps 1 and 2).<br>1. Open "Content" > "Import" and tap "Send" on your own set under "My Lessons".<br>2. Choose a mail app or a messenger in the share sheet and send the file to yourself.<br>3. Save the file on the second device. If a Mac then holds only a folder, Safari has unpacked it: use Chrome or Firefox there. Then open "Content" > "Import" > "Import Lesson" in the app there, choose the file and press "Import", then "Close".<br>4. Tap "Send" on the iPhone once more and close the share sheet without choosing anything. | step 1: The iPhone's share sheet opens with a file whose name ends in `-set.zip`.<br>step 3: The set stands under "My Lessons", with the same title and all lessons.<br>step 4: Nothing happens: no download, no message.<br>Automated: `e2e/dexie/send-set.spec.ts` (which file the share sheet gets), `frontend/src/lib/share/share-file.test.ts` (closing without a choice).<br>Manual only: the real share sheet and the arrival on the second device. The test browser has no share sheet. | | |
+| TC-1066 | **Send an own set from Android ([#4276](https://github.com/astrapi69/adaptive-learner/issues/4276))**<br>You need: an Android phone with Chrome and Brave (or Edge), a second device and an own set under "My Lessons". None there? Create one with TC-1071 (steps 1 and 2).<br>1. In Chrome, open "Content" > "Import" and tap "Send" on your own set under "My Lessons".<br>2. Choose a mail app or a messenger in the share sheet and send the file to yourself.<br>3. Save the file on the second device. Open "Content" > "Import" > "Import Lesson" in the app there, choose the file and press "Import", then "Close".<br>4. Tap "Send" on the phone once more and close the share sheet without choosing anything.<br>5. Open the app in Brave, create an own set there and repeat step 1. | step 1: Android's share sheet opens with a file whose name ends in `-set.txt`. Chrome does not pass ZIP files on, hence the ending `.txt`.<br>step 3: The set stands under "My Lessons", with the same title, the same language (the letters before the number of lessons) and all lessons.<br>step 4: Nothing happens: no download, no message.<br>step 5: The same result as in step 1.<br>Automated: `e2e/dexie/send-set.spec.ts` (the file and reading it in again), `frontend/src/lib/share/share-file.test.ts` (closing without a choice).<br>Manual only: the real share sheet in both browsers and the arrival on the second device. | | |
 | TC-1058 | **"Send" in a browser without a share sheet ([#4249](https://github.com/astrapi69/adaptive-learner/issues/4249))**<br>You need: Firefox on a computer and an own set under "My Lessons". None there? Create one with TC-1071 (steps 1 and 2).<br>1. Open "Content" > "Import" and look at the button "Send" under "My Lessons".<br>2. Point the mouse at "Send" and wait two seconds.<br>3. Click "Send". | step 1: "Send" is there, but greyed out.<br>step 2: A hint appears: "This browser cannot open the share menu for files. Use Export instead."<br>step 3: Nothing happens.<br>Automated: `e2e/dexie/send-set.spec.ts` (the button is greyed out, and the pointer hits the button with the hint text).<br>Manual only: whether the hint really appears when you point at the button. The browser draws the hint, the test cannot see it. | | |
 
 ### TS-0149 Statistics: remembered at due reviews (#4255)
@@ -391,7 +388,7 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0089 Update Protection: No Silent Progress Loss on Set Update (#2128)
 
-> TC-0646, TC-0647, TC-0653 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0646, TC-0647, TC-0653, TC-0659 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 > Where: My Content, an already-LEARNED set (progress + review cards present) that
 > has an update available. Test in BOTH storage modes. Background: an update that
@@ -411,12 +408,12 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0654 | AUTH-05: the exercise's OWN id changed (not just the answer text) - e.g. an exercise without a `stable_id` gets renamed (slug change) on update. The count in the "Carry over what still matches" checkbox includes this case (a combined number from the exercise and element level); the readable preview list still shows only answer-text pairs, never raw exercise slugs. After confirming with the box checked: the review card survives under the NEW exercise id, no restart from zero. | | | |
 | TC-0655 | Auto-sync (24h, connected user repo): NEITHER updates NOR carries anything over. The mapping may only come into being in the manual dialog. | | | |
 | TC-0656 | Confirm twice in a row (trigger the update again): no double carry-over, no error (idempotent). | | | |
-| TC-0657 | Backup beforehand: the backup hint is an offer, not a requirement - the update can be confirmed without one. | | | |
 | TC-0658 | iOS standalone (PWA): dialog including the pair list and the checkbox is fully readable and operable (the list does not overflow the dialog, the checkbox is tappable); carry-over works the same in Dexie mode. | | | |
-| TC-0659 | Language check (#2160): the confirmation text appears in the app language (not English), spot-checked across several languages (de/ja/ko/el/hi). | | | |
 | TC-0660 | First minting (engine#91, element level): a set whose pairs/blanks/options get a stable_id for the first time, content otherwise unchanged or corrected in the same update. The transition is treated as a normal, safely assignable correction, not reported as "cannot be assigned". Progress survives when carry-over is confirmed. | | | |
 
 ### TS-0090 Decommissioning: Archived Progress at retired_ids (#2188)
+
+> TC-0665 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 > Location: Content page, a set with learner progress whose update declares
 > `retired_ids` in the set manifest (the author deliberately retired
@@ -431,9 +428,10 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0662 | Retirement-only update (no other identity changes): NO warning dialog (#2128) - a declared retirement is not breaking; the update applies, only the notice toast appears. | | | |
 | TC-0663 | After the update: the retired elements no longer appear in the review queue and no longer count into the "N due" number. | | | |
 | TC-0664 | Trigger the update again: no second toast, no double archival (idempotent; the count would be 0, so no notice). | | | |
-| TC-0665 | Language check: the notice appears in the app language (spot-check de/ja/ko). | | | |
 
 ### TS-0146 A Set Its Source No Longer Offers (#4148)
+
+> TC-1044, TC-1046, TC-1047 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 > Location: Content page, a downloaded set with learner progress that its
 > source removed from its manifest (for example an own test repo whose
@@ -443,16 +441,13 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-1044 | Open the Content page while the source is reachable: ONE notice toast names the set by title (“"…" is no longer offered by its source. …”); with several sets it gives the count. | | | |
 | TC-1045 | The set is still in the list, opens and plays; its learner progress and review cards are unchanged. | | | |
-| TC-1046 | Reload the page and press Refresh: no second notice. | | | |
-| TC-1047 | Offline or with the source unreachable (network off): no notice, the set stays in the list unchanged. | | | |
 | TC-1048 | Export a backup, clear the data, import the backup: the set is back, with its lessons and progress; the notice does not come again. | | | |
 | TC-1049 | Language check: the notice appears in the app language (spot-check de/ja/el). | | | |
 
 ### TS-0091 Restore: Repetition Progress After ja/ko/zh Correction (#2161)
 
-> TC-0671 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0671, TC-0677 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 > Location: Dashboard (Overview). Background: the three A1 sets Japanese, Korean
 > and Chinese were re-published in July 2026 with a transliteration fix that
@@ -469,11 +464,11 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0669 | "Export backup" -> produces the same .alb file as Settings → Data (toast with the filename). | | | |
 | TC-0670 | "Relink review cards" -> a numeric result ("N relinked, N already correct"). The notice then disappears for that set (no re-asking). | | | |
 | TC-0672 | Partial recovery: if a set changed again after the fix, unmappable cards are reported by count and left unchanged (not silently dropped). | | | |
+| TC-1076 | After the fix the lesson changed again and NO card of the set matches any more: the notice "Review cards no longer match …" appears and names the number. Tap "Got it" and reload the app. | The notice stays away; it returns only when more cards are affected. "Start set fresh" stays possible. | | |
 | TC-0673 | "Start set fresh" -> inline confirm; only after confirming are the set's progress + review cards removed; the notice is then gone for that set. | | | |
 | TC-0674 | No double-map / no orphaned rows: after relinking, no review lands on the wrong card and there are no duplicate cards. | | | |
 | TC-0675 | Backup behavior: import a backup taken BEFORE recovery -> the old (orphaned) keys are back, the notice reappears and can be applied again. | | | |
 | TC-0676 | iOS standalone (PWA): same flow, notice + both actions work. | | | |
-| TC-0677 | Language check: notice and result texts appear in the app language (not English), sampled across several languages (de/ja/ko/el/hi). | | | |
 
 #### TS-0092 State Restoration (Prerequisite for Test)
 

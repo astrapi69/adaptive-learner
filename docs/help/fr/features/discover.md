@@ -23,11 +23,14 @@ Découvrir s'appuie sur un **index de recherche** couvrant le
 catalogue. Une **barre de bascule compacte Rechercher/Filtrer** se
 trouve en haut : appuie sur **Rechercher** pour saisir une requête, ou
 sur **Filtrer** pour affiner le catalogue avec des **filtres
-combinables** - **langue**, **niveau**, **domaine**, niveau de
-**confiance** et **vérifié par IA**. Recherche et filtres fonctionnent
-ensemble, et la barre reste compacte (elle ne déploie que la partie
-que tu utilises) afin de ne pas encombrer les résultats sur les petits
-écrans.
+combinables** - **Niveau** (langues), **Domaine** (matières),
+**Confiance**, **Source** (s'il y a plusieurs sources) et **Relecture**
+(s'il y a des ensembles créés par une machine) - et pour choisir l'ordre
+avec **Trier**. Restent toujours visibles **Je veux** (*Apprendre une
+langue*, *Une matière* ou *Tout*) et les langues. Recherche et filtres
+fonctionnent ensemble, et la barre reste compacte (elle ne déploie que
+la partie que tu utilises) afin de ne pas encombrer les résultats sur
+les petits écrans.
 
 La saisie filtre instantanément les titres d'ensembles, les
 descriptions, les domaines, les titres de leçons, les recto et verso
@@ -56,10 +59,10 @@ copie l'ensemble dans ton cache local (IndexedDB en mode purement
 navigateur, le cache du système de fichiers en mode serveur), après
 quoi il apparaît sous **Mon contenu** et peut être joué hors ligne.
 
-Chaque ensemble affiche un **badge de source** - Officiel / Inclus,
-ton propre dépôt connecté, ou Officiellement recommandé. Le filtre
-**confiance** (voir ci-dessus) restreint le catalogue à une seule
-source ou à un seul niveau de confiance. Voir
+Dans la Vue en grille, une carte affiche **Officiellement recommandé** ou
+**Validé** quand cela s'applique à son dépôt. Le filtre **Confiance**
+(voir ci-dessus) restreint le catalogue à un niveau de confiance, le
+filtre **Source** à un seul dépôt. Voir
 [Plusieurs dépôts de contenu](content-repos.md) pour connecter et
 gérer tes propres sources.
 

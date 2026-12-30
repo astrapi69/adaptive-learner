@@ -2,7 +2,7 @@
 
 Cette page documente la manière dont la pile de fonctionnalités
 leçons + SRS (v1.27.0–v1.31.0) est câblée entre le backend, le
-frontend et deux plugins. Pour la vue utilisateur, consultez
+frontend et deux plugins. Pour la vue utilisateur, voir
 [`user-guide/lessons.md`](../user-guide/lessons.md).
 
 ---
@@ -158,7 +158,9 @@ L'endpoint de la file de révision trie par :
    `-last_error_at.timestamp_us`)
 
 Le tuple est clé par `_sort_key` qui retourne
-`tuple[int, int, int]`.
+`tuple[int, int, int]` (le correctif de CI `9275841` de v1.30.0 a fixé
+l'annotation mypy après un refactoring de datetime vers des
+microsecondes entières).
 
 ### Endpoint
 
@@ -239,8 +241,11 @@ fonctions publiques :
 
 Les deux sont invoquées depuis
 `app/services/lesson_progress.py:upsert_progress` quand la
-ligne passe de `in_progress` à `completed`. Le chemin de
-déclenchement du hook encapsule les exceptions des abonnés -
+ligne passe de `in_progress` à `completed`. Les écritures en base
+de l'utilitaire lui-même propagent les exceptions (un vrai
+problème de base), mais le chemin de déclenchement du hook
+encapsule les exceptions des abonnés selon le modèle
+`_fire_on_session_complete` de `routes.py` du plugin session -
 un plantage de la gamification ne peut pas annuler la leçon que
 l'utilisateur a déjà vue sur l'écran de résumé.
 
@@ -267,7 +272,7 @@ de données.
 
 - `compute_stars(correct, total)` - de 0 à 3 étoiles selon un
   score, avec des bandes à 50 % / 75 % / 90 %. Reproduit le
-  `computeStars` du frontend dans `lib/lesson-summary.ts` afin
+  `computeStars` du frontend dans `lib/lesson/lesson-summary.ts` afin
   que les deux côtés projettent le même nombre d'étoiles.
 - `calculate_lesson_session_xp(*, stars, first_attempt,
   streak_days)` - calculateur pur. 30 de base + 10/étoile +
@@ -283,7 +288,16 @@ de données.
 Le dispatch se produit dans `GamificationPlugin.on_session_complete`
 selon `session["method"]`. Les méthodes de chat restent sur
 `award_xp_for_session`. La méthode content est routée vers la
-formule leçon.
+formule leçon. La charge utile de session issue de l'utilitaire
+d'unification porte les clés propres aux leçons
+(`lesson_progress_id`, `score_correct`, `score_total`) ; celles
+des sessions de chat ne les ont pas, si bien que l'enveloppe des
+XP de leçon se dégraderait proprement si le dispatch fuyait un
+jour - mais le test verrou de régression dans
+`backend/tests/test_lesson_session_unification.py` vérifie
+l'attribution exacte pour une leçon (100 XP pour une complétion
+4/4 du premier coup + série du premier jour), et une fuite
+apparaîtrait donc immédiatement.
 
 ---
 
@@ -311,8 +325,8 @@ détecte toute dérive entre les deux listes.
 La chaîne de suivi des éléments + SRS fonctionne de manière
 identique dans **les deux** modes de stockage - le contrat
 `IElementErrorsNamespace` est agnostique au mode et la porte
-de sortie Dexie (18 specs incluant la route `/review`) bloque
-toute régression.
+de sortie Dexie (qui couvre les routes accessibles par la
+navigation, dont `/review`) bloque toute régression.
 
 L'unification leçon-session + les effets secondaires de
 gamification sont **limités au mode API**. En mode Dexie, la
@@ -324,6 +338,14 @@ pas de hook possible). Les utilisateurs Dexie bénéficient de la
 boucle de révision complète ; les attributions XP/badges du
 chemin chat fonctionnent toujours, mais les complétions de leçons
 ne contribuent pas encore à ce total.
+
+Une future unification des effets secondaires de gamification dans
+`DexieStorage` (pour que la complétion d'une leçon en mode Dexie
+attribue aussi des XP en local) est un non-objectif délibéré de
+v1.31.0 - elle demanderait soit de dupliquer la formule en
+TypeScript, soit un substitut du hook on_session_complete dans un
+service worker. Les deux sont des refactorings plus importants que
+ne le permet le périmètre de v1.31.0.
 
 ---
 
@@ -414,6 +436,11 @@ la branche par élément de `synthesizeReviewLesson`
 - source free_text ou word_tiles → essayer Cloze, replier sur
   relecture
 - matching, picture_choice, cloze → toujours relecture
+
+Les critères de décision sont documentés dans
+`frontend/src/lib/review/review-lesson.ts`. Les ids des étapes de
+relecture commencent par `review-` ; ceux des étapes Cloze générées
+par `review-cloze-`, pour la traçabilité.
 
 **Rôles de tokens sur les cartes (Phase 52I)** - annotation
 optionnelle `token_roles: list[{token, role}]` sur Card avec

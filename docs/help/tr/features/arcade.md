@@ -3,9 +3,11 @@
 **Arcade**, **Oyun modu** açıldığında (Ayarlar → Öğrenme → Oyun modu)
 ve **Arcade** anahtarı etkinleştirildiğinde Panodaki bir karttan
 ulaşılabilen, kısa ve kazanılabilir birkaç mini oyundan oluşan küçük
-bir koleksiyondur. Anahtar kapalıyken sayfaya doğrudan gidilirse,
-ölü bir sayfa yerine dostça bir bildirim gösterilir - özellik asla
-gizlenmez, yalnızca bir nedenle devre dışı bırakılır.
+bir koleksiyondur. Arcade anahtarı kapalıyken kart ve sayfa, oyunlar
+yerine nedenini belirten bir bildirim gösterir. Oyun modu kapalıyken
+Pano'da Arcade kartı görünmez. Bildirimdeki **Ayarları aç** bağlantısı,
+oyun modu kartının bulunduğu yere, Öğrenme sekmesinin *Motivasyon ve
+rutin* alanına götürür.
 
 Arcade oyunları **kendileri XP vermez** - bunlar bir mola, bir
 çalışma turu daha değil. Dört oyundan üçü, öğrenerek zaten kazanılan
@@ -17,26 +19,30 @@ XP harcanarak kilidi açılır.
 
 | Oyun | Kilit açma | Ne olduğu |
 |------|-----------|-----------|
-| **Öğrenme Hafızası** | Ücretsiz | Kendi derslerinizden terim/çeviri çiftlerini eşleştirin - gerçek öğrenme içeriği taşıyan tek oyun. |
-| **XOX** | 100 XP | Uygulamaya karşı üç sırada - yenilebilir, aşılmaz bir duvar değil. |
-| **Snake (Yılan)** | 200 XP | Klasik: yiyecek toplayın, büyüyün, kendinizi ısırmayın. |
+| **Öğrenme Hafıza Oyunu** | Ücretsiz | Kendi derslerinizden terim/çeviri çiftlerini eşleştirin - gerçek öğrenme içeriği taşıyan tek oyun. |
+| **Tic-Tac-Toe** | 100 XP | Uygulamaya karşı üç sırada - yenilebilir, aşılmaz bir duvar değil. |
+| **Snake** | 200 XP | Klasik: yiyecek toplayın, büyüyün, kendinizi ısırmayın. |
 | **Simon** | 300 XP | Büyüyen bir renk dizisini tekrarlayın; hedef uzunluk yapılandırılabilir. |
 
-XP basamağı bilinçli olarak kurulmuştur: Öğrenme Hafızası ücretsizdir
-çünkü hâlâ öğretir, tamamen eğlence amaçlı üç oyun ise sağladıkları
+XP basamağı bilinçli olarak kurulmuştur: Öğrenme Hafıza Oyunu
+ücretsizdir çünkü hâlâ öğretir, tamamen eğlence amaçlı üç oyun ise sağladıkları
 eğitim değeri azaldıkça daha fazla maliyete sahiptir - en ucuz
-ücretli oyun (XOX) ücretsizin hemen üstünde, Simon ise en tepede yer
+ücretli oyun (Tic-Tac-Toe) ücretsizin hemen üstünde, Simon ise en tepede yer
 alır.
 
 ---
 
 ## Biletler (isteğe bağlı)
 
-Ayarlarınız **bilet ekonomisini** etkinleştirirse, Arcade'de oynamak
-sınırsız olmak yerine tur başına bir bilete mal olur. Biletler
-öğrenme performansı ve seriler yoluyla kazanılır; Arcade açıkken
-başka bir sekmede veya Ayarlar'da değiştirilirse bakiye ve açma/
-kapama anahtarı canlı olarak güncellenir.
+**Oyun biletleri** açıkken (Ayarlar → Öğrenme → Oyun modu ayrıntıları)
+henüz kilidini açmadığınız oyunları da oynayabilirsiniz: **Bir biletle
+bir tur oyna** ile bir bilet bir turdur. Ücretsiz ve kilidi açılmış
+oyunlar sınırsız kalır ve bilet gerektirmez.
+
+Kusursuz bir dersle, tüm kalplerle tamamlanan bir turla ve 3, 7, 14 ve
+30 günlük seri kilometre taşlarında bir bilet kazanırsınız. Arcade
+açıkken başka bir sekmede veya Ayarlar'da değiştirilirse bakiye ve
+açma/kapama anahtarı canlı olarak güncellenir.
 
 ---
 

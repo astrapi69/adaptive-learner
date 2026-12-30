@@ -22,7 +22,7 @@ desenvolvimento Vite encaminhe de forma transparente.
 
 ## Autenticação
 
-A v1.20.0 não tem autenticação por pedido. O sistema é de
+A API não tem autenticação por pedido. O sistema é de
 utilizador único por navegador: um `user_id` é armazenado em
 `localStorage` e passado nos caminhos URL (`/users/{user_id}/...`).
 
@@ -30,16 +30,20 @@ As chaves de fornecedor de IA são resolvidas via uma cadeia de
 três camadas (`services.settings.resolve_api_key`):
 
 1. Variável de ambiente `ADAPTIVE_LEARNER_<PROVIDER>_API_KEY`.
-2. `ai.<provider>.api_key` em
-   `~/.config/adaptive_learner/secrets.yaml`.
-3. Coluna Fernet-encriptada `UserSettings.api_key_<provider>`
-   (definida via a interface de Definições; nunca retornada ao
-   frontend em texto simples).
+2. `~/.config/adaptive_learner/secrets.yaml`: o
+   `ai.<provider>.api_key_encrypted`, encriptado com Fernet, que a
+   interface de Configurações escreve, ou um `ai.<provider>.api_key`
+   em texto simples editado à mão. Nunca retornada ao frontend em
+   texto simples.
+3. Coluna antiga `UserSettings.api_key_<provider>`, encriptada com
+   Fernet: fallback só de leitura para chaves guardadas antes da
+   mudança para `secrets.yaml`; é migrada para o ficheiro no arranque
+   e já não é escrita.
 4. `None` - a chamada de IA apresenta um erro na interface.
 
 `UserSettingsOut.key_source_*` (enum `env | secrets_yaml |
 settings | none`) informa qual camada resolveu a chave ativa,
-por fornecedor, para o emblema de fonte da interface de Definições.
+por fornecedor, para o emblema de fonte da interface de Configurações.
 
 Uma futura fase multi-utilizador / multi-tenant irá adicionar
 autenticação. Por enquanto, as implementações devem ficar por
@@ -114,7 +118,7 @@ A classe `ApiError` do frontend consome ambas as formas - consulte
 | Saúde + i18n | `/health`, `/i18n/{lang}` | Saúde da aplicação + strings de interface |
 | Utilizadores | `/users` | CRUD de utilizadores + projetos aninhados |
 | Projetos | `/projects` | Leituras / atualizações com âmbito de projeto |
-| Definições | `/settings/{user_id}` | UserSettings + chaves de API + key_source + modelos disponíveis |
+| Configurações | `/settings/{user_id}` | UserSettings + chaves de API + key_source + modelos disponíveis |
 | Sistema | `/system/info` | Versão, caminhos, versões de dependências |
 | Backup | `/backup/export`, `/backup/import`, `/backup/stats` | Instantâneo JSON + restauração |
 | Exportação | `/export/{progress,session,curriculum}` | Relatórios MD + PDF |
@@ -154,7 +158,7 @@ para legibilidade.
 
 ## Paginação
 
-Os endpoints não paginam na v1.20.0. O conjunto de dados é de
+Os endpoints não paginam. O conjunto de dados é de
 utilizador único e pequeno; a maior lista (sessões por projeto)
 atinge centenas, não milhares. Uma fase futura adicionará
 paginação baseada em cursor se a forma dos dados crescer.

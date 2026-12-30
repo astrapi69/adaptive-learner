@@ -34,6 +34,7 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC | What is checked | Test |
 |----|----|----|
 | TC-0119 | In matching, the left column keeps the lesson order, also in the solution, and only the right one is shuffled (#2882, #2872) | `frontend/src/components/exercises/renderers/matching/MatchingExercise.shuffle.test.tsx` :: `keeps the left column in authored order on every mount (#2882)`<br>`frontend/src/components/exercises/renderers/matching/MatchingExercise.shuffle.test.tsx` :: `does not pin the first-authored right item to a fixed display position`<br>`frontend/src/components/exercises/renderers/matching/MatchingExercise.shuffle.test.tsx` :: `keeps the displayed left order in the solve view (#2872)` |
+| TC-0912 | A toast during a lesson sits above the footer and closes on a tap (#3235) | `e2e/dexie/toast-above-run-footer.spec.ts` :: `a toast raised during a run does not cover the footer, and a tap closes it`<br>`e2e/dexie/toast-above-run-footer.spec.ts` :: `outside a run the container keeps its app-wide shape`<br>`frontend/src/components/feedback/AppToastContainer.test.tsx` :: `keeps the app-wide shape outside a run: bottom-right, no tap-to-close, no lift` |
 
 ### Test Mode (preview build, #2319) (TS-0022)
 
@@ -48,6 +49,8 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC-0140 | The learning mode switch can be reached in the fold-out options area of the lesson (#1628) | `e2e/manual-automation/lesson-modes.spec.ts` :: `the mode toggle is enabled on a fresh lesson (#1027)`<br>`frontend/src/components/lesson/chrome/LessonOptionsPanel.test.tsx` :: `starts collapsed by default (children hidden)` |
 | TC-0142 | Downloaded lessons and analysis lessons offer no editor entry in the options panel (#2766) | `frontend/src/components/lesson/chrome/LessonOptionsBar.test.tsx` :: `offers no editor link for a downloaded lesson (#2766)`<br>`frontend/src/components/lesson/chrome/LessonEditLink.test.tsx` :: `renders nothing for a $label` |
 | TC-0144 | Mentor notes are still there after a reload and after reopening the lesson (#2768) | `frontend/src/lib/lesson/mentor-notes-store.test.ts` :: `stores a note and reads it back after a 'reload'`<br>`frontend/src/components/lesson/mentor/LessonMentorNote.test.tsx` :: `prefills an existing note and can remove it` |
+| TC-0146 | Downloaded and analysis lessons show no mentor notes (#2768) | `frontend/src/components/lesson/mentor/LessonMentorNote.test.tsx` :: `renders nothing for a $label`<br>`frontend/src/pages/lesson/Lesson.test.tsx` :: `mounts no mentor-note control for a downloaded lesson (#2768)`<br>`frontend/src/components/lesson/summary/MentorNotesSummary.test.tsx` :: `renders nothing for a non-own set even with a stray note`<br>`frontend/src/components/create-lesson/MentorNotesEditPanel.test.tsx` :: `renders nothing without notes and for non-own sets` |
+| TC-0150 | Exam mode hides the aids, shows the result at the end and gives 1.5x XP (#1007) | `frontend/src/hooks/lesson/modes/useLessonMode.test.tsx` :: `hides the hint button in exam mode but shows it in practice`<br>`frontend/src/hooks/lesson/modes/useLessonMode.test.tsx` :: `hides the word-tiles My-answer / Solution toggle in exam mode`<br>`frontend/src/pages/lesson/Lesson.test.tsx` :: `exam renders ONE submit-and-advance button, forward-only, and it submits + advances`<br>`frontend/src/components/lesson/summary/LessonSummary.exam.test.tsx` :: `marks a passing run (>= 60%) as passed in exam mode (#1007 Phase 2)`<br>`frontend/src/storage/gamification/lesson-xp-dexie.test.ts` :: `exam mode ignores corrections (first-pass result stands)`<br>`plugins/adaptive-learner-plugin-gamification/tests/test_xp_service.py` :: `test_lesson_xp_exam_multiplier_scales_award` |
 | TC-0154 | Shuffle mode mixes exercises from different lessons | `frontend/src/lib/shuffle/shuffle-lesson.test.ts` :: `pools exercises from every lesson and drops theory steps`<br>`frontend/src/lib/shuffle/shuffle-lesson.test.ts` :: `never places more than 3 consecutive from the same lesson` |
 | TC-0156 | Endless mode: Enter on the completion screen goes to the dashboard (#1864) | `frontend/src/pages/lesson/EndlessLesson.enter-summary.test.tsx` :: `auto-focuses the sole 'Back to Dashboard' button so Enter exits` |
 | TC-0157 | Error replay: Enter on the completion screen returns to the lesson (#1864) | `frontend/src/pages/lesson/ErrorReplayLesson.test.tsx` :: `all-corrected summary auto-focuses the sole 'Back to lesson' button so Enter returns to the lesson (#1864)` |
@@ -59,7 +62,10 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC | What is checked | Test |
 |----|----|----|
 | TC-0163 | The switch for playful lessons exists and is off at first (#2844) | `frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `renders the section with the toggle off by default`<br>`frontend/src/pages/system/Settings.test.tsx` :: `places every Learning section inside its cluster (#2956)` |
+| TC-0164 | The game mode details are collapsed and usable only while game mode is on (#2959) | `frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `collapses the game details by default and keeps every sub-control mounted`<br>`frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `disables every detail control and shows the notice while game mode is off`<br>`frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `enables them without reload when the master is switched on` |
 | TC-0165 | At the start of a lesson the game mode hint appears with "Turn on" and a close control (#2844) | `frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `shows while playful mode is off and the hint is not dismissed`<br>`frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `'Turn on' enables the mode, hides the banner, and stops future hints`<br>`frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `the close control dismisses permanently without enabling the mode`<br>`e2e/dexie/toast-above-run-footer.spec.ts` :: `a toast raised during a run does not cover the footer, and a tap closes it` |
+| TC-0166 | Turning game mode on from the banner enables it, shows a toast and hides the banner (#2844) | `frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `'Turn on' enables the mode, hides the banner, and stops future hints`<br>`e2e/dexie/toast-above-run-footer.spec.ts` :: `a toast raised during a run does not cover the footer, and a tap closes it`<br>`frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `reflects an already-enabled playful mode` |
+| TC-0167 | A dismissed game mode banner stays away and game mode stays off (#2844) | `frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `the close control dismisses permanently without enabling the mode`<br>`frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `renders nothing once dismissed` |
 | TC-0169 | Reduced motion keeps the feedback subtle even in game mode | `frontend/src/lib/feedback/feedbackPref.test.ts` :: `reduced motion still wins over playful mode`<br>`frontend/src/lib/feedback/feedbackPref.test.ts` :: `confetti + milestones allowed for normal/enthusiastic, not subtle`<br>`frontend/src/lib/feedback/feedbackPref.test.ts` :: `subtle never praises a correct answer` |
 | TC-0170 | Without game mode the chosen feedback level applies | `frontend/src/lib/feedback/feedbackPref.test.ts` :: `keeps the stored level when playful mode is off`<br>`frontend/src/lib/feedback/feedbackPref.test.ts` :: `uses the stored level when reduced motion is not requested` |
 
@@ -75,6 +81,26 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 |----|----|----|
 | TC-0187 | The question about sound in game mode appears only until it is answered (#2875) | `frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `offer 'yes' enables sounds; 'later' only dismisses`<br>`frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `an answered offer never returns` |
 | TC-0188 | "Turn on with sound" in the lesson start hint enables game mode and its sounds in one click (#2875) | `frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `enables game mode AND its sounds in one click`<br>`frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `the plain turn-on leaves sounds off` |
+| TC-0190 | Without game sounds there is no fanfare or rising pitch, and without global sounds all is silent (#2875) | `frontend/src/lib/audio/sound-effects.test.ts` :: `is a no-op when sounds are disabled`<br>`frontend/src/lib/learning/playful/playfulSoundsPref.test.ts` :: `the gate needs BOTH game mode and its sound flag`<br>`frontend/src/lib/praise/celebration-bus.test.ts` :: `keeps the pitch flat outside game-mode sounds`<br>`frontend/src/lib/praise/celebration-bus.test.ts` :: `plays the fanfare on lesson_complete only with game-mode sounds` |
+
+### Streak Bonus XP (#2893, default on, only in game mode) (TS-0030)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0204 | Combo bonus XP starts on and its cap stays between 5 and 20 (#2959, #2893) | `frontend/src/components/settings/controls/motivation/playful/PlayfulXpBlock.test.tsx` :: `renders the cluster heading and the switch ON by default with the cap enabled at 10`<br>`frontend/src/components/settings/controls/motivation/playful/PlayfulXpBlock.test.tsx` :: `disabling persists and disables the cap input`<br>`frontend/src/components/settings/controls/motivation/playful/PlayfulXpBlock.test.tsx` :: `clamps the cap on change and persists the clamped value`<br>`frontend/src/lib/learning/playful/playfulComboXpPref.test.ts` :: `clamps the cap: %s` |
+
+### Arcade Mini-Games (#2887, default on, only in game mode) (TS-0031)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0210 | The arcade starts on and its number fields keep to their limits (#2959, #2887) | `frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `renders the switch ON by default with editable snake/memory/simon fields`<br>`frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `disabling persists and disables the number inputs`<br>`frontend/src/lib/learning/playful/playfulArcadePref.test.ts` :: `clamps: %s` |
+| TC-0212 | Learning memory uses downloaded sets, preselects the last learned one and counts the tries (#2887, #2899) | `frontend/src/pages/arcade/MemoryGame.test.tsx` :: `loads cached sets only and renders two cards per pair`<br>`frontend/src/pages/arcade/MemoryGame.test.tsx` :: `preselects the most recently learned cached set, not the first`<br>`frontend/src/pages/arcade/MemoryGame.test.tsx` :: `an anonymous run keeps the first cached set`<br>`frontend/src/pages/arcade/MemoryGame.test.tsx` :: `revealing a pair locks it and advances the progress`<br>`frontend/src/pages/arcade/MemoryGame.test.tsx` :: `matching every pair shows the win message with the try count`<br>`frontend/src/lib/arcade/memory.test.ts` :: `a mismatch stays visible until the next reveal clears it` |
+
+### Arcade: TicTacToe (#2906, 100-XP unlock) (TS-0032)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0218 | In tic-tac-toe the app places its O after a short pause and taken cells are locked (#2906) | `frontend/src/pages/arcade/TicTacToeGame.test.tsx` :: `places X, shows the thinking beat, then the AI's O lands`<br>`frontend/src/pages/arcade/TicTacToeGame.test.tsx` :: `occupied cells and the AI turn are disabled` |
 
 ### Arcade: Simon (#2907, 300-XP unlock) (TS-0033)
 
@@ -88,15 +114,20 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0228 | Special rounds start on and the card count stays between 5 and 20 (#2959, #2888) | `frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `renders the switch ON by default with an editable card count of 10`<br>`frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `disabling persists and disables the card-count input`<br>`frontend/src/lib/learning/playful/playfulSpecialRoundsPref.test.ts` :: `clamps the card count: %s` |
 | TC-0229 | The flash round is visible but locked until every lesson of the set has a star (#2888) | `frontend/src/components/content/FlashRoundCard.test.tsx` :: `stays visible-but-locked while the set is unfinished`<br>`frontend/src/lib/flash-round/flash-round.test.ts` :: `stays locked when %s` |
 | TC-0232 | For a set without mistakes the flash round stays locked and says that everything is perfect (#2888) | `frontend/src/components/content/FlashRoundCard.test.tsx` :: `a perfect set (no errors) stays disabled with the perfect tooltip` |
+| TC-0233 | Without special rounds or without game mode there is no flash round card (#2888) | `frontend/src/components/content/FlashRoundCard.test.tsx` :: `renders nothing while the game mode is off`<br>`frontend/src/components/content/FlashRoundCard.test.tsx` :: `disappears when the special-rounds switch is off` |
 | TC-0234 | A plain error replay shows no countdown ring (#2888) | `frontend/src/pages/lesson/ErrorReplayLesson.test.tsx` :: `a plain replay renders no countdown ring (parity)` |
 
 ### Game Tickets (#2889, default on, only in game mode) (TS-0035)
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0236 | Game tickets start on and their maximum stays between 1 and 10 (#2959, #2889) | `frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `renders the switch ON by default with an editable cap of 5`<br>`frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `disabling persists and disables the cap input`<br>`frontend/src/lib/learning/playful/playfulTicketsPref.test.ts` :: `clamps below to 1`<br>`frontend/src/lib/learning/playful/playfulTicketsPref.test.ts` :: `clamps above to 10` |
 | TC-0238 | With the arcade off there is no ticket and no banner, switched on both return (#3029) | `frontend/src/components/lesson/summary/SummaryTicketReward.test.tsx` :: `renders nothing while the arcade switch is off (#3029)`<br>`frontend/src/components/lesson/summary/SummaryTicketReward.test.tsx` :: `the arcade switch round-trips: off hides, on brings it back (#3029)`<br>`frontend/src/components/lesson/summary/SummaryTicketReward.test.tsx` :: `a full-score run banks one ticket and shows the banner` |
+| TC-0241 | Tickets stop at the maximum and a blocked milestone is granted later (#2889) | `frontend/src/lib/arcade/ticket-store.test.ts` :: `awardTickets adds up to the cap and reports what was granted`<br>`frontend/src/lib/arcade/ticket-store.test.ts` :: `a milestone blocked by the cap stays available for later` |
+| TC-0245 | The arcade page and the dashboard card show the ticket count only while tickets are on (#2889) | `frontend/src/pages/arcade/Arcade.test.tsx` :: `shows the ticket balance while the economy is on`<br>`frontend/src/pages/arcade/Arcade.test.tsx` :: `hides the balance when the ticket switch is off`<br>`frontend/src/components/dashboard/ArcadeCard.test.tsx` :: `shows the ticket balance while the economy is on (#2889)`<br>`frontend/src/components/dashboard/ArcadeCard.test.tsx` :: `hides the ticket line when the ticket switch is off (#2889)` |
 | TC-0246 | A ticket starts one round of the locked snake game, without a ticket the button is missing | `frontend/src/pages/arcade/Arcade.test.tsx` :: `a ticket plays one round of the locked snake`<br>`frontend/src/pages/arcade/Arcade.test.tsx` :: `no ticket button without a balance` |
 
 ### Bonus Lessons (#2890, default on, only in game mode) (TS-0036)
@@ -116,14 +147,30 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC-0269 | Learning tab: Basics holds the learning profile, then additional source languages (#2956) | `frontend/src/pages/system/Settings.test.tsx` :: `places every Learning section inside its cluster (#2956)` |
 | TC-0270 | Learning tab: In the lesson holds five cards in a fixed order (#2956) | `frontend/src/pages/system/Settings.test.tsx` :: `places every Learning section inside its cluster (#2956)` |
 | TC-0271 | Learning tab: Reading aloud and dictation is absent when the browser has no speech support (#2956) | `frontend/src/pages/system/Settings.test.tsx` :: `omits the voice cluster without speech support and shows it with window.speechSynthesis stubbed (#2956)`<br>`frontend/src/pages/system/Settings.test.tsx` :: `places every Learning section inside its cluster (#2956)` |
+| TC-0274 | On a phone the settings do not scroll sideways and tabs and the deep link work (#2956) | `e2e/dexie/no-horizontal-scroll.spec.ts` :: `authenticated pages + settings tabs @ ${width}px`<br>`e2e/dexie/settings-tabs.spec.ts` :: `tabs work at 375px via the hamburger menu (mobile)`<br>`frontend/src/pages/system/Settings.sections.test.tsx` :: `ignores an unknown ?section= value` |
 
 ### Game Mode: Summary Card + Details (#2959) (TS-0040)
 
 | TC | What is checked | Test |
 |----|----|----|
 | TC-0275 | The game mode card shows both switches and counts five of seven extras (#2959) | `frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `renders the section with the toggle off by default`<br>`frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `renders the sound toggle and persists a change`<br>`frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `the summary line counts the enabled extras`<br>`frontend/src/components/settings/controls/motivation/playful/usePlayfulExtras.test.ts` :: `counts the five ON defaults out of seven detail switches` |
+| TC-0277 | The game mode details stay open or closed after a reload (#2959) | `frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `remembers the open state across mounts`<br>`frontend/src/components/settings/SettingsDisclosure.test.tsx` :: `persists the open state under the storage key`<br>`frontend/src/components/settings/SettingsDisclosure.test.tsx` :: `reads a persisted open state on mount` |
 | TC-0279 | The main switch unlocks the game mode details at once and locks them again (#2959) | `frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `toggling persists the pref and dispatches the change event`<br>`frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `enables them without reload when the master is switched on` |
 | TC-0280 | The status line counts a switched-on extra at once (#2959) | `frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `the summary line counts the enabled extras` |
+
+### Daily Plan: Switch and "Start today's unit" (#3852) (TS-0143)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-1018 | The daily plan is off in a new profile and missing from the dashboard (#3852) | `e2e/dexie/daily-plan-start.spec.ts` :: `switch off (default): the dashboard shows no plan card`<br>`frontend/src/components/settings/controls/motivation/GamificationSettingsSection.test.tsx` :: `shows the daily plan switch off by default (#3852)` |
+| TC-1020 | Today's unit starts with the paused lesson even when a shorter one is open (#3852) | `frontend/src/components/dashboard/DailyPlan.test.tsx` :: `starts with the paused lesson, even when a shorter lesson is planned`<br>`e2e/dexie/daily-plan-start.spec.ts` :: `switch on: the start button opens the paused lesson where it stopped` |
+| TC-1021 | When no lesson fits the daily goal, the start button is missing and the lessons are listed under "Does not fit today" (#3852) | `frontend/src/components/dashboard/DailyPlan.test.tsx` :: `puts lessons that do not fit into overflow`<br>`frontend/src/components/dashboard/DailyPlan.test.tsx` :: `shows no start button when nothing fits today` |
+| TC-1023 | After a completed lesson the next one of the set is in the daily plan (#3852) | `frontend/src/lib/daily-plan/load-daily-plan.modes.test.ts` :: `plans the next lesson of the started set and the due review`<br>`frontend/src/components/dashboard/DailyPlan.test.tsx` :: `plans the next lesson of a started set and starts with it`<br>`frontend/src/components/dashboard/DailyPlan.test.tsx` :: `respects already-spent time` |
+| TC-1025 | The choice for new material appears only with the daily plan on and starts at automatic (#3852) | `frontend/src/components/settings/controls/motivation/GamificationSettingsSection.test.tsx` :: `offers the share of new material only while the plan is on (#3852)` |
+| TC-1026 | With 50% new material the lesson enters the daily plan, with automatic the reviews fill it (#3852) | `frontend/src/components/dashboard/DailyPlan.test.tsx` :: `leaves the lesson for tomorrow when reviews fill the budget automatically`<br>`frontend/src/components/dashboard/DailyPlan.test.tsx` :: `plans the lesson when the learner gives new material half the budget`<br>`frontend/src/lib/daily-plan/daily-plan.test.ts` :: `keeps a share of the budget for new lessons that reviews would otherwise fill` |
+| TC-1029 | With only one daily mission, the lesson mission is the one that stays (#3852) | `frontend/src/lib/missions/plan-missions.test.ts` :: `keeps the learner's mission count, the lesson mission first`<br>`frontend/src/lib/missions/load-todays-missions.test.ts` :: `keeps the learner's mission count` |
+| TC-1030 | Without the daily plan the missions are drawn as before (#3852) | `frontend/src/lib/missions/load-todays-missions.test.ts` :: `draws as before when the daily plan is off` |
+| TC-1031 | Switching the daily plan on during the day keeps the missions of that day (#3852) | `frontend/src/storage/gamification/missions-dexie.test.ts` :: `a proposal after the draw returns the drawn day`<br>`backend/tests/test_missions_plan_proposal.py` :: `test_a_proposal_after_the_draw_returns_the_drawn_day`<br>`frontend/src/lib/missions/load-todays-missions.test.ts` :: `reads the plan again on the next day` |
 
 ### Data Tab: Area Bar + Deep Link (#3122) (TS-0042)
 
@@ -143,11 +190,19 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 |----|----|----|
 | TC-0307 | Without a correction the result bar stays in one colour with no legend, stars and message remain (#2479) | `frontend/src/components/lesson/summary/LessonSummary.correction.test.tsx` :: `stays single-segment with first-pass stars when nothing was corrected`<br>`frontend/src/pages/lesson/Lesson.test.tsx` :: `summary shows no confetti below 3 stars but still shows a message` |
 
-### "Why you missed these" shows the question (#2757) (TS-0045)
+### TS-0045 "Why you missed these" shows the question (#2757)
 
 | TC | What is checked | Test |
 |----|----|----|
 | TC-0311 | Each mistake in the summary shows the question that was asked (#2757) | `frontend/src/components/lesson/summary/SummaryExplanations.test.tsx` :: `shows the question above the answer diff when the lesson resolves it (#2757)`<br>`frontend/src/lib/review/error-question.test.ts` :: `cloze: returns the sentence with the blank`<br>`frontend/src/lib/review/error-question.test.ts` :: `matching: returns the asked pair's left term for a canonical-text element_key` |
+| TC-0312 | A wrong pair shows the asked term as the question, never an internal ID (#2757) | `frontend/src/lib/review/error-question.test.ts` :: `matching: resolves an opaque stable_id element_key to the pair's left term, never showing the id`<br>`frontend/src/lib/review/error-question.test.ts` :: `matching: returns the asked pair's left term for a canonical-text element_key`<br>`frontend/src/components/lesson/summary/SummaryExplanations.test.tsx` :: `shows the question above the answer diff when the lesson resolves it (#2757)` |
+| TC-0313 | When the question cannot be resolved, the mistake entry appears without a question line (#2757) | `frontend/src/components/lesson/summary/SummaryExplanations.test.tsx` :: `keeps the answer-only rendering when the error's exercise is not in the lesson`<br>`frontend/src/lib/review/error-question.test.ts` :: `returns null when the error's exercise is not in the lesson (evicted content)` |
+
+### An Error Area, Collapsed (#2496) (TS-0046)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0320 | The mistakes section comes before the next steps by default and can still be reordered (#2570) | `frontend/src/components/lesson/summary/LessonSummary.explanations-position.test.tsx` :: `default order: 'Why you missed these' renders directly above the correction round, which now precedes next_steps as the last content section`<br>`frontend/src/components/settings/controls/lesson/SummarySectionsControl.test.tsx` :: `Move-up reorders the list and persists the new order`<br>`frontend/src/components/lesson/summary/LessonSummary.sections.test.tsx` :: `renders the sections in a CUSTOM configured order (correction first)` |
 
 ### Correction Round: Result Stays, then Continue (#3125) (TS-0047)
 
@@ -160,9 +215,11 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0327 | Multiple choice: selection, feedback and the attempt for spaced review (#1525) | `frontend/src/components/exercises/renderers/multiple-choice/MultipleChoiceExercise.test.tsx` :: `radio semantics: picking a second option replaces the first`<br>`frontend/src/components/exercises/renderers/multiple-choice/MultipleChoiceExercise.test.tsx` :: `grades a wrong pick 0/1 and shows verdicts (wrong + missed)`<br>`frontend/src/components/exercises/renderers/multiple-choice/MultipleChoiceExercise.test.tsx` :: `grades the correct pick 1/1 and emits raw_answer + one attempt` |
 | TC-0329 | After a matching check with mistakes there are the views My answers, Corrections and Solve, and Corrections opens first (#3186, #3505, #3233, #3261) | `frontend/src/components/exercises/renderers/matching/MatchingExercise.test.tsx` :: `offers three views and opens on 'Corrections' after a check with mistakes (#3505)`<br>`frontend/src/components/exercises/renderers/matching/MatchingExercise.test.tsx` :: `shows the pairs as the learner formed them in 'My answers', ungraded (#3233)`<br>`frontend/src/components/exercises/renderers/matching/MatchingExercise.test.tsx` :: `the --matching-pair-* palette carries no green (correct) hue (#3261)`<br>`frontend/src/components/exercises/renderers/matching/MatchingExercise.test.tsx` :: `carries the grading in 'Corrections' (#3233)`<br>`frontend/src/components/exercises/renderers/matching/MatchingExercise.test.tsx` :: `shows the correct partner under each mistake in 'Corrections' and switches back`<br>`frontend/src/components/exercises/renderers/matching/MatchingExercise.test.tsx` :: `'Try again' opens the next check with mistakes on 'Corrections' again (#3505)`<br>`frontend/src/components/exercises/renderers/matching/MatchingExercise.shuffle.test.tsx` :: `keeps the displayed left order in the solve view (#2872)` |
 | TC-0330 | The separate corrections view in matching can be switched off and applies at once (#3186) | `frontend/src/components/settings/controls/lesson/MatchingResolveControl.test.tsx` :: `is checked by default (three post-check views)`<br>`frontend/src/components/exercises/renderers/matching/MatchingExercise.test.tsx` :: `keeps the two-view layout with inline corrections when the setting is off`<br>`frontend/src/components/exercises/renderers/matching/MatchingExercise.test.tsx` :: `follows a live settings change while the exercise is open`<br>`frontend/src/components/exercises/renderers/matching/MatchingExercise.test.tsx` :: `keeps inline corrections when the mode hides the view toggle (exam)` |
 | TC-0333 | In the error correction exercise the learner finds the wrong word and corrects it (#1579) | `frontend/src/components/exercises/renderers/error-correction/ErrorCorrectionExercise.test.tsx` :: `grades right pick + canonical correction as correct with SRS attempt + raw_answer`<br>`frontend/src/components/exercises/renderers/error-correction/ErrorCorrectionExercise.test.tsx` :: `wrong pick marks the picked token wrong and the real error as missed`<br>`frontend/src/components/exercises/renderers/error-correction/ErrorCorrectionExercise.test.tsx` :: `right pick + wrong correction is wrong and shows the canonical solution` |
+| TC-0335 | Reading comprehension shows the text and all of its questions | `frontend/src/components/exercises/renderers/reading-comprehension/ReadingComprehensionExercise.test.tsx` :: `renders prompt, passage, and one control block per question`<br>`frontend/src/components/exercises/renderers/reading-comprehension/ReadingComprehensionExercise.test.tsx` :: `scores per question and reports the SRS fan-out + raw_answer` |
 | TC-0337 | The graded quiz awards points and shows passed or failed | `frontend/src/components/exercises/renderers/graded-quiz/GradedQuizExercise.test.tsx` :: `full marks: passes, reports points score + per-question SRS + raw_answer`<br>`frontend/src/components/exercises/renderers/graded-quiz/GradedQuizExercise.test.tsx` :: `partial credit: 7/9 points still passes, wrong question shows its solution`<br>`frontend/src/components/exercises/renderers/graded-quiz/GradedQuizExercise.test.tsx` :: `failing quiz: below threshold shows data-result failed` |
 
 ### Set Rework – Second Run (#2125, EXP-051) (TS-0049)
@@ -176,6 +233,15 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC | What is checked | Test |
 |----|----|----|
 | TC-0365 | A second copy of the same set gets its own id (#2654) | `frontend/src/hooks/content/useEditAsCopy.test.ts` :: `escalates to -copy-2 when the learner already forked this set once` |
+
+### Fork Provenance – "Own Edit" Badge + "Based on" Credit (#2655, EXP-046) (TS-0051)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0367 | A set with an author credit that was edited as a copy carries the "Your edit" badge (#2655) | `frontend/src/hooks/content/useEditAsCopy.test.ts` :: `#2655 — synthesizes attribution from a lesson's contributed_by when the source set has none`<br>`frontend/src/hooks/content/useEditAsCopy.test.ts` :: `forks the set (origin imported, id suffixed -copy like the other fork paths) and hands off to onForked`<br>`frontend/src/lib/content/repo-export.dexie.test.ts` :: `exports no lesson file with the origin marker %s as domain`<br>`frontend/src/components/content/ImportActionsPanel.test.tsx` :: `#2655 — shows the 'Your edit' badge + basiert-auf credit line on a forked set` |
+| TC-0369 | A copy without an author credit shows the badge but no "Based on" line (#2655) | `frontend/src/hooks/content/useEditAsCopy.test.ts` :: `forks the set (origin imported, id suffixed -copy like the other fork paths) and hands off to onForked`<br>`frontend/src/components/content/ImportActionsPanel.test.tsx` :: `#2655 — shows the badge without a credit line when a fork carries no attribution` |
+| TC-0371 | An imported lesson with an author credit shows the badge and the "Based on" line (#2655) | `frontend/src/components/content/lessons/ImportLessonModal.test.tsx` :: `#2655 — synthesizes attribution from an imported lesson's contributed_by credit`<br>`frontend/src/components/content/lessons/ImportLessonModal.test.tsx` :: `previews a valid file then imports it with origin 'imported'`<br>`frontend/src/components/content/ImportActionsPanel.test.tsx` :: `#2655 — shows the 'Your edit' badge + basiert-auf credit line on a forked set` |
+| TC-0372 | A copy of a copy keeps the author credit and the chain of origins stays bounded (#2655) | `frontend/src/pages/lesson/CreateLesson.test.tsx` :: `#2655 — Save-as-copy carries the edited set's attribution forward`<br>`frontend/src/lib/content/lesson/fork/fork-provenance.test.ts` :: `bounds an over-long derived_from chain to 8 entries, keeping the origin`<br>`frontend/src/components/content/ImportActionsPanel.test.tsx` :: `#2655 — shows the 'Your edit' badge + basiert-auf credit line on a forked set` |
 
 ### Share Wizard – Hint + Remove for Foreign Credits (#2656, EXP-046) (TS-0052)
 
@@ -205,7 +271,11 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 |----|----|----|
 | TC-0383 | Importing a lesson whose name already exists asks instead of overwriting, and the copy gets a new id and a "(copy)" title (#1672) | `frontend/src/components/content/lessons/ImportLessonModal.test.tsx` :: `asks to overwrite / copy / cancel on a name collision (#1672)`<br>`e2e/dexie/lesson-import-export.spec.ts` :: `round-trip: save-as-file then re-import, with the collision dialog` |
 | TC-0385 | When learning progress cannot be matched safely on overwriting, the app says so (#2592) | `frontend/src/components/content/lessons/ImportLessonModal.carry-over.test.tsx` :: `reports an unresolvable row instead of dropping it in silence`<br>`frontend/src/lib/content/lesson/import-remap.test.ts` :: `reports an uncertain remap instead of staying silent` |
+| TC-0388 | A set with only broken lessons gives a clear error instead of a crash (#1672) | `frontend/src/lib/content/lesson/fork/lesson-import.test.ts` :: `fails all-or-nothing when every lesson is invalid`<br>`frontend/src/components/content/lessons/ImportLessonModal.test.tsx` :: `shows a specific error for an invalid file and disables Import` |
 | TC-0391 | A lesson made in the app can be saved as a file and read in again (#1672) | `e2e/dexie/lesson-import-export.spec.ts` :: `round-trip: save-as-file then re-import, with the collision dialog` |
+| TC-1077 | When the end of a pasted answer is missing or it has a fault, the app says so, offers a message for the AI and takes the corrected answer in the same field (#4370) | `frontend/src/components/content/lessons/ImportLessonModal.paste.test.tsx` :: `says that a cut off answer is incomplete`<br>`frontend/src/components/content/lessons/ImportLessonModal.paste.test.tsx` :: `copies a message with the reason for the AI`<br>`frontend/src/components/content/lessons/ImportLessonModal.paste.test.tsx` :: `keeps the field while the learner replaces a broken text` |
+| TC-1078 | Several lessons in one pasted answer become one set, each with its own id and in their order (#4370) | `frontend/src/lib/content/lesson/fork/pasted-lesson.test.ts` :: `puts several lessons of one answer into one set, in their order`<br>`frontend/src/lib/content/lesson/fork/pasted-lesson.test.ts` :: `numbers a repeated lesson id, so that no lesson replaces another`<br>`frontend/src/components/content/lessons/ImportLessonModal.paste.test.tsx` :: `names every lesson when the answer holds several` |
+| TC-1079 | A pasted table goes on to "Import table" with its content, a running text to "Create a lesson" (#4370) | `frontend/src/components/content/ImportActionsPanel.test.tsx` :: `hands a table pasted into Import Lesson to Import table (#4370)`<br>`frontend/src/components/content/ImportActionsPanel.test.tsx` :: `hands a pasted running text to Create a lesson (#4370)`<br>`frontend/src/pages/lesson/CreateLesson.book.test.tsx` :: `opens the book path with a text pasted into Import Lesson (#4370)` |
 
 ### Create-Lesson Wizard (`/create-lesson`, v2.3.0) (TS-0054)
 
@@ -345,6 +415,9 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 |----|----|----|
 | TC-0573 | Demo sets marked as hidden appear neither in Discover nor in My Content (#1702, #1706) | `frontend/src/lib/content/repos/discover-index.test.ts` :: `drops sets marked visibility: hidden at render time (#1707)`<br>`frontend/src/hooks/content/useContentSetsData.test.tsx` :: `filters a set the manifest marks visibility: hidden out of My Content (#1707)` |
 | TC-0574 | The link for sharing a set opens its page directly (#1572) | `frontend/src/components/content/share/SetShareButton.test.tsx` :: `opens the QR modal with the short link for a set the registry lists (#3819)`<br>`frontend/src/lib/content/placement/share-link.test.ts` :: `appends an optional set slug (#1572)`<br>`frontend/src/pages/content/AddRepo.test.tsx` :: `repo already connected + set → navigates straight to the set, no dialog`<br>`e2e/dexie/set-short-link.spec.ts` :: `shows the set, adds its repo and opens the first lesson` |
+| TC-1006 | A set link that cannot be resolved says "Set not found" and mentions the missing connection only when offline (#3819) | `frontend/src/pages/content/SetDeepLink.test.tsx` :: `shows not-found for a registry miss (%s), with the offline hint only offline`<br>`frontend/src/lib/content/repos/shared-link/registry-set-lookup.test.ts` :: `reports unreachable when the repo list itself cannot be read offline`<br>`e2e/dexie/set-short-link.spec.ts` :: `an id no repo carries ends in the not-found state` |
+| TC-1007 | Sharing gives the short link when the recipient can open it, otherwise the link to the repository (#3819) | `frontend/src/components/content/share/SetShareButton.test.tsx` :: `opens the QR modal with the short link for a set the registry lists (#3819)`<br>`frontend/src/components/content/share/SetShareButton.test.tsx` :: `opens the QR modal with the add-repo link for a set outside the registry`<br>`frontend/src/lib/content/placement/resolve-set-share-link.test.ts` :: `falls back to the add-repo link when %s` |
+| TC-1008 | A link shared earlier still opens the dialog with the right repository (#3819) | `frontend/src/pages/content/AddRepo.test.tsx` :: `reads %s` |
 | TC-0575 | A recommended content repository can be added with one click (#1511) | `e2e/dexie/recommended-repos.spec.ts` :: `discover, one-click add, rate, browse badge` |
 | TC-0578 | Sharing as a repository numbers the lesson files so they stay in source order, and the success screen says so (#2376) | `frontend/src/components/content/share/ShareAsRepoButton.test.tsx` :: `pushes a clean set with ordering prefixes and says so` |
 
@@ -416,12 +489,28 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC-0646 | Update anyway applies the held update (#2128) | `frontend/src/pages/content/held-set-download.test.tsx` :: `downloads and carries the progress over on 'Update anyway'`<br>`frontend/src/hooks/content/useContentSetActions.update-guard.test.ts` :: `confirmUpdate applies the held update and clears the guard` |
 | TC-0647 | A harmless update runs without a prompt (#2128) | `frontend/src/application/content/download-set.test.ts` :: `downloads at once %s`<br>`frontend/src/lib/content/update/assess-set-update.test.ts` :: `does NOT flag a harmless (superset) update`<br>`frontend/src/hooks/content/useContentSetActions.update-guard.test.ts` :: `a safe update (null impact) downloads straight away` |
 | TC-0653 | Cards that cannot be matched with confidence are counted on update and not carried over | `frontend/src/lib/content/update/remap-plan.test.ts` :: `a reorder is uncertain, never mapped (the 135c4442 event)`<br>`frontend/src/lib/content/update/remap-plan.test.ts` :: `a length change with a genuinely lost key is uncertain, not mapped`<br>`frontend/src/components/content/UpdateGuardPlanPanel.test.tsx` :: `names the count it refuses to assign`<br>`frontend/src/hooks/content/useContentSetActions.update-guard.test.ts` :: `carry-over with an empty certain list touches nothing (#2308)` |
+| TC-0659 | The confirmation before a set update appears in the language of the app (#2160) | `frontend/src/data/i18n/update-guard-parity.test.ts` :: `${lang} does not fall back to the English text` |
+
+### Decommissioning: Archived Progress at retired_ids (#2188) (TS-0090)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0665 | The notice about exercises removed by the author appears in the language of the app (#2188) | `frontend/src/data/i18n/update-guard-parity.test.ts` :: `${lang} does not fall back to the English text` |
+
+### A Set Its Source No Longer Offers (#4148) (TS-0146)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-1044 | A single notice names sets their source no longer offers (#4148) | `frontend/src/hooks/content/useContentSetsData.test.tsx` :: `tells the learner once about a set its source no longer offers`<br>`frontend/src/lib/content/browse/lifecycle/retired-set-notice.test.ts` :: `counts the sets when there are several`<br>`frontend/src/storage/content/content-loader-retired.test.ts` :: `marks a cached set its answered source no longer lists as retired`<br>`backend/tests/test_content_loader_routes.py` :: `test_list_sets_flags_a_downloaded_set_its_source_dropped` |
+| TC-1046 | The notice about a removed set does not appear again after a reload and a refresh (#4148) | `frontend/src/hooks/content/useContentSetsData.test.tsx` :: `tells the learner once about a set its source no longer offers`<br>`frontend/src/storage/content/retired-sets-noticed.test.ts` :: `keeps what was recorded, and earlier records with it`<br>`frontend/src/lib/content/browse/lifecycle/retired-set-notice.test.ts` :: `leaves out a retired set the learner was told about` |
+| TC-1047 | Without a network or with an unreachable source no set counts as removed (#4148) | `frontend/src/storage/content/content-loader-retired.test.ts` :: `retires nothing while the source %s`<br>`plugins/adaptive-learner-plugin-content-loader/tests/test_service.py` :: `test_a_source_that_did_not_answer_retires_nothing`<br>`frontend/src/hooks/content/useContentSetsData.test.tsx` :: `says nothing when no set is retired` |
 
 ### Restore: Repetition Progress After ja/ko/zh Correction (#2161) (TS-0091)
 
 | TC | What is checked | Test |
 |----|----|----|
 | TC-0671 | A second recovery changes nothing and the notice stays away | `frontend/src/lib/content/recovery/jkz-recovery-service.test.ts` :: `restore is a no-op when nothing is applicable (idempotent flow)`<br>`frontend/src/lib/content/recovery/jkz-recovery.test.ts` :: `ignores rows already on the NEW key (nothing to do) and unrelated rows`<br>`frontend/src/components/recovery/RecoveryNotice.test.tsx` :: `renders nothing when no recoverable state is detected` |
+| TC-0677 | The notice and the result of the recovery appear in the language of the app (#2161) | `frontend/src/data/i18n/recovery-parity.test.ts` :: `${lang} does not fall back to the English text` |
 
 ### Download Visibility (Dexie mode, #1709 / #1719 / #1731) (TS-0093)
 
@@ -532,6 +621,13 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 |----|----|----|
 | TC-1000 | Syncing over the local network transfers no API keys (#3854) | `frontend/src/storage/sync/sync-secrets.test.ts` :: `pushes user_settings without any API key`<br>`frontend/src/storage/sync/sync-secrets.test.ts` :: `neither pushes nor requests the api_key_backups rollback cache`<br>`backend/tests/test_sync_no_api_keys.py` :: `test_pull_serves_no_api_key` |
 
+### PRIO 10: Selective Data Export – Voice Recordings Category (#2840) (TS-0116)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-1039 | After restoring a backup the setting saved in the backup applies again (#3789) | `frontend/src/lib/backup/localStorageRestorePolicy.test.ts` :: `returns a setting changed after the backup to the backup's value`<br>`e2e/dexie/backup-user-data-restore-survives-reload.spec.ts` :: `TC-0006, TC-0070: a restored set status is still there after the next app start` |
+| TC-1040 | A backup from another device does not overwrite this device's own diagnostics log and its switch (#3789) | `frontend/src/lib/backup/localStorageRestorePolicy.test.ts` :: `keeps the restoring device's own log and switch`<br>`frontend/src/lib/backup/localStorageRestorePolicy.test.ts` :: `carries the log and the switch in the export` |
+
 ### Photo Buffer on Figure Switch (#2862) (TS-0118)
 
 | TC | What is checked | Test |
@@ -566,11 +662,13 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 |----|----|----|
 | TC-0852 | Shuffle mode: Previous is disabled on the first step and later goes one step back (#3169) | `frontend/src/pages/lesson/ShuffleEndless.runner.test.tsx` :: `boundary: the first step has no previous step`<br>`frontend/src/pages/lesson/ShuffleEndless.runner.test.tsx` :: `reproduction + happy path: going back to an answered step locks it and records nothing twice` |
 | TC-0854 | Shuffle mode: going back to an open exercise leaves it answerable (#3169) | `frontend/src/pages/lesson/ShuffleEndless.runner.test.tsx` :: `edge: going back to a step never answered keeps it open` |
+| TC-0855 | In a shuffle session Enter first checks the answer and then moves on (#3169) | `frontend/src/pages/lesson/ShuffleEndless.runner.test.tsx` :: `reproduction + happy path: Enter checks the answered step, a second Enter advances`<br>`frontend/src/pages/lesson/ShuffleEndless.runner.test.tsx` :: `%s: Enter neither checks nor advances` |
 
 ### Endless Mode on Runner Shell (EXP-052 Slice 2, #3169) (TS-0123)
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0866 | In endless practice Enter first checks the answer and then brings the next card (#3169) | `frontend/src/pages/lesson/ShuffleEndless.runner.test.tsx` :: `reproduction + happy path: Enter checks the answered step, a second Enter advances`<br>`frontend/src/pages/lesson/ShuffleEndless.runner.test.tsx` :: `%s: Enter neither checks nor advances` |
 | TC-0868 | Endless mode: a card that comes back is open again and counts as a new attempt (#3169) | `frontend/src/pages/lesson/ShuffleEndless.runner.test.tsx` :: `reproduction: a repeated card (same step id) is a fresh, answerable step` |
 
 ### Adaptive Lesson on Runner Shell (EXP-052 Slice 3, #3169) (TS-0124)
@@ -579,6 +677,7 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 |----|----|----|
 | TC-0874 | The adaptive lesson starts with the theory page of the lesson the mistakes come from (#3224) | `frontend/src/pages/lesson/AdaptiveLesson.theory.test.tsx` :: `happy path: the footer on the theory page shows Next, not Check`<br>`frontend/src/pages/lesson/AdaptiveLesson.theory.test.tsx` :: `happy path: Next leads from the theory page to the first exercise, with Check`<br>`frontend/src/pages/lesson/AdaptiveLesson.theory.test.tsx` :: `edge: Enter on the theory page moves on to the first exercise`<br>`frontend/src/components/lesson/runner/RunnerStep.test.tsx` :: `reproduction: a theory step renders its content, not the exercise dispatcher`<br>`e2e/dexie/adaptive-lesson.spec.ts` :: `seed errors, then generate + complete the adaptive lesson` |
 | TC-0875 | Previous is disabled on the first step and goes one step back afterwards | `frontend/src/pages/lesson/AdaptiveReplay.runner.test.tsx` :: `boundary: the first step has no previous step`<br>`frontend/src/pages/lesson/AdaptiveReplay.runner.test.tsx` :: `merge condition: going back to an answered step locks the input and records nothing twice` |
+| TC-0876 | In the adaptive lesson Enter first checks the answer and then moves on (#3169) | `frontend/src/pages/lesson/AdaptiveReplay.runner.test.tsx` :: `reproduction + happy path: Enter checks the answered step, a second Enter advances`<br>`frontend/src/pages/lesson/AdaptiveReplay.runner.test.tsx` :: `%s: Enter neither checks nor advances` |
 | TC-0877 | A step already answered is locked when going back and counts only once | `frontend/src/pages/lesson/AdaptiveReplay.runner.test.tsx` :: `merge condition: going back to an answered step locks the input and records nothing twice`<br>`frontend/src/components/exercises/renderers/exercise-controlled.test.tsx` :: `free_text reconstructs the answer + result, input locked` |
 | TC-0878 | Adaptive lesson: going back to an open exercise leaves it answerable (#3169) | `frontend/src/pages/lesson/AdaptiveReplay.runner.test.tsx` :: `edge: going back before answering keeps the step answerable` |
 | TC-0882 | The adaptive lesson shows the right screen for loading, no mistakes, a missing set and a load error | `frontend/src/pages/lesson/AdaptiveLesson.test.tsx` :: `renders empty state when the user has no active errors`<br>`frontend/src/pages/lesson/AdaptiveLesson.test.tsx` :: `renders error state when storage throws`<br>`frontend/src/pages/lesson/AdaptiveLesson.test.tsx` :: `renders not-cached state when setId isn't in user's downloaded sets`<br>`frontend/src/components/lesson/runner/RunnerStatusView.keys.test.tsx` :: `kind %s reads %s from %j`<br>`frontend/src/components/lesson/runner/RunnerStatusView.test.tsx` :: `hides the raw error outside Dev Mode`<br>`frontend/src/components/lesson/runner/RunnerStatusView.test.tsx` :: `appends the raw error in Dev Mode` |
@@ -593,6 +692,12 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC-0888 | Error replay: Enter checks, a second Enter moves on, without an answer nothing happens (#3169) | `frontend/src/pages/lesson/ErrorReplayLesson.test.tsx` :: `Enter checks an answered exercise, then advances (#154)`<br>`frontend/src/pages/lesson/AdaptiveReplay.runner.test.tsx` :: `%s: Enter neither checks nor advances` |
 | TC-0892 | Try again brings only the exercises that are still wrong, answerable again (#3169) | `frontend/src/pages/lesson/AdaptiveReplay.runner.test.tsx` :: `re-opens the still-wrong exercise and keeps a hint revealed in round one`<br>`frontend/src/pages/lesson/ErrorReplayLesson.test.tsx` :: `still-wrong after replay → offers a retry of only the still-wrong` |
 | TC-0894 | Error replay without exercises shows an empty notice and the way to the dashboard (#3169, #3203) | `frontend/src/pages/lesson/ErrorReplayLesson.test.tsx` :: `shows the empty state when there's no router state`<br>`frontend/src/components/lesson/runner/RunnerStatusView.keys.test.tsx` :: `kind %s reads %s from %j`<br>`frontend/src/components/lesson/runner/policies.test.ts` :: `ErrorReplay reads the existing replay empty text and the lesson's load-failed line` |
+
+### Compact Runner Header on a Phone (#3173, #4098) (TS-0144)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-1036 | On a desktop the practice pages show the full header with title and subtitle and without "Options" (#4098) | `frontend/src/components/lesson/runner/RunnerHeader.test.tsx` :: `renders the back button, the full title and the subtitle under the prefix`<br>`frontend/src/components/lesson/runner/RunnerHeader.test.tsx` :: `renders the full header on a wide desktop viewport`<br>`frontend/src/pages/lesson/AdaptiveReplay.runner.test.tsx` :: `renders the transparency block under the title through headerExtra` |
 
 ### A2. Mobile scroll-to-error (#2039, visual device check before merge) (TS-0002)
 

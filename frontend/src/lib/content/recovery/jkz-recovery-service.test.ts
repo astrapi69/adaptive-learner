@@ -6,10 +6,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
+  acknowledgeUnmapped,
   assessJkzRecovery,
   restartRecoverySet,
   restoreRecoverySet,
 } from "./jkz-recovery-service";
+import incidentData from "../../../data/recovery/jkz-2026-07-transliteration.json";
 
 const readLearnerState = vi.fn();
 const listErrors = vi.fn();
@@ -50,6 +52,7 @@ const lessonWith = (key: string) => ({
 });
 
 beforeEach(() => {
+  localStorage.clear();
   vi.clearAllMocks();
   readLearnerState.mockReturnValue({ userId: "u1" });
   listErrors.mockResolvedValue([]);
@@ -84,6 +87,97 @@ describe("assessJkzRecovery (#2161)", () => {
     expect(a?.applicableCount).toBe(0);
     expect(a?.unmappableCount).toBe(1);
     expect(a?.affectedSets).toEqual([]);
+    expect(a?.unmappedSets).toEqual([SET]);
+    expect(a?.unmappableBySet).toEqual({ [SET]: 1 });
+  });
+});
+
+describe("cards that cannot be relinked (#4365)", () => {
+  const KO = "ko-a1-from-de";
+  const koMapping = incidentData.mappings.find((m) => m.set_id === KO)!;
+  const koRow = {
+    set_id: KO,
+    lesson_id: koMapping.lesson_id,
+    exercise_id: koMapping.exercise_id,
+    element_key: koMapping.old,
+  };
+  /** Japanese as corrected; the Korean lesson changed again afterwards. */
+  const mixedContent = () =>
+    getLesson.mockImplementation(async (_source: string, setId: string) =>
+      setId === SET
+        ? lessonWith(NEW)
+        : {
+            steps: [
+              {
+                exercise: {
+                  id: koMapping.exercise_id,
+                  type: "matching",
+                  pairs: [{ left: "changed again" }],
+                },
+              },
+            ],
+          },
+    );
+
+  it("counts them per set, not over all sets", async () => {
+    listErrors.mockResolvedValue([orphanRow, koRow]);
+    mixedContent();
+    const a = await assessJkzRecovery();
+    expect(a?.affectedSets).toEqual([SET]);
+    expect(a?.unmappedSets).toEqual([KO]);
+    expect((await restoreRecoverySet(SET)).unmapped).toBe(0);
+  });
+
+  it("says nothing about a lesson that is not downloaded", async () => {
+    listErrors.mockResolvedValue([orphanRow]);
+    getLesson.mockRejectedValue(new Error("not cached"));
+    expect(await assessJkzRecovery()).toBeNull();
+  });
+
+  it("stays quiet once acknowledged, until more cards are affected", async () => {
+    listErrors.mockResolvedValue([orphanRow]);
+    getLesson.mockResolvedValue(lessonWith("something else"));
+    acknowledgeUnmapped(SET, 1);
+    expect((await assessJkzRecovery())?.unmappedSets).toEqual([]);
+
+    const second = incidentData.mappings.find(
+      (m) => m.set_id === SET && m.lesson_id === LESSON && m.old !== OLD,
+    )!;
+    listErrors.mockResolvedValue([
+      orphanRow,
+      {
+        ...orphanRow,
+        exercise_id: second.exercise_id,
+        element_key: second.old,
+      },
+    ]);
+    expect((await assessJkzRecovery())?.unmappedSets).toEqual([SET]);
+  });
+
+  it("an acknowledgement counts for its own learner only", async () => {
+    listErrors.mockResolvedValue([orphanRow]);
+    getLesson.mockResolvedValue(lessonWith("something else"));
+    acknowledgeUnmapped(SET, 1);
+    readLearnerState.mockReturnValue({ userId: "u2" });
+    expect((await assessJkzRecovery())?.unmappedSets).toEqual([SET]);
+  });
+
+  it("does not ask again after a restore that named the rest", async () => {
+    const second = incidentData.mappings.find(
+      (m) =>
+        m.set_id === SET &&
+        m.lesson_id === LESSON &&
+        m.exercise_id === EX &&
+        m.old !== OLD,
+    )!;
+    const rest = { ...orphanRow, element_key: second.old };
+    listErrors.mockResolvedValue([orphanRow, rest]);
+    expect(await restoreRecoverySet(SET)).toMatchObject({
+      applied: 1,
+      unmapped: 1,
+    });
+    listErrors.mockResolvedValue([rest]);
+    expect((await assessJkzRecovery())?.unmappedSets).toEqual([]);
   });
 });
 

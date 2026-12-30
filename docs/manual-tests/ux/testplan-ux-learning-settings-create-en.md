@@ -29,23 +29,21 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0039 Learning Tab: Five Areas (#2956)
 
-> TC-0269, TC-0270, TC-0271 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0269, TC-0270, TC-0271, TC-0274 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
 |----|------|-----------------|----|-----------------------------------|
 | TC-0268 | Settings > Learning: the cards sit in five labelled areas, each with a small uppercase heading and a description line underneath, in this order: "Basics" (Who is learning, and in which languages.), "In the lesson" (How exercises behave while you answer.), "Reading aloud and dictation" (Voices, speed, microphone and pronunciation practice.), "After the lesson" (Review sessions, the lesson summary and retrying mistakes.), "Motivation and routine" (Game mode, feedback, daily missions and reminders.) | | | |
 | TC-0272 | After the lesson: Review, Lesson summary, Retry errors. "Spaced repetition" is no longer a card of its own but the last block inside the "Review" card (under a divider, smaller heading): the interval schedule (correct answers in a row against days until the next review), the note on when an item counts as mastered, and the link to the learning method | | | |
-| TC-0273 | Motivation and routine: Game Mode, Feedback, Daily Missions, Reminders (last card of the tab) | | | |
-| TC-0274 | Phone (375 px wide): area headings and descriptions wrap, nothing scrolls horizontally; switching tabs and the ?tab=learning deep link work as before | | | |
+| TC-0273 | Motivation and routine: Game Mode, Feedback, Daily Missions, Reminders, Gamification (last card of the tab) | | | |
 
 ### TS-0040 Game Mode: Summary Card + Details (#2959)
 
-> TC-0275, TC-0279, TC-0280 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0275, TC-0277, TC-0279, TC-0280 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0276 | "Game mode details" is collapsed by default (button with a chevron, the hint "Hearts, countdown, arcade, special rounds, tickets, bonus lessons, streak XP and mascot." underneath); unfolding shows the three blocks "Tension", "Arcade and rewards" and "XP and mascot" | | | |
-| TC-0277 | Leave it unfolded and reload the page: the fold stays open; leave it collapsed and reload: it stays collapsed (both storage modes, localStorage) | | | |
 | TC-0278 | Game mode OFF, details unfolded: every switch, every number input and the mascot buttons are greyed out; the notice "Turn on "Playful lessons" to change these options." sits at the top of the fold | | | |
 | TC-0281 | Arcade notice page (/arcade with the arcade or game mode off): the link into the settings lands on the Learning tab's "Motivation and routine" area (chip active, area on screen, see #2961) | | | |
 
@@ -61,22 +59,15 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0143 Daily Plan: Switch and "Start today's unit" (#3852)
 
+> TC-1018, TC-1020, TC-1021, TC-1023, TC-1025, TC-1026, TC-1029, TC-1030, TC-1031 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-1018 | New profile (switch never used), open the dashboard; then Settings > Learning > "Motivation and routine" | No "Daily plan" card on the dashboard; the switch "Daily plan on the dashboard" is off | | |
 | TC-1019 | Turn the switch on, go to the dashboard, reload the page | The "Daily plan" card appears with the daily budget and the planned lessons and reviews, and stays after the reload - in both storage modes | | |
-| TC-1020 | Leave a longer lesson midway (it then shows under "Continue learning"), keep a shorter started lesson open, click "Start today's unit" on the dashboard | The paused lesson opens, not the shorter one | | |
-| TC-1021 | Daily goal at 5 minutes, only lessons longer than 5 minutes started | No "Start today's unit" button; the lessons are listed under "Does not fit today" | | |
 | TC-1022 | Switch on, export a backup, clear the browser data, import the backup | The switch is on again and the card appears | | |
-| TC-1023 | Switch on, daily goal 30 minutes, complete a lesson in a set, go to the dashboard | The next lesson of that set is in the daily plan (under "Does not fit today" when it is longer than the remaining budget) | | |
 | TC-1024 | "Defer" the set from the previous step under Content, go to the dashboard | No lesson of that set is in the daily plan any more; after "Reactivate" it is back | | |
-| TC-1025 | Switch off: no "New material in the plan" choice below the switch; turn the switch on | The "New material in the plan" choice appears with "Automatic: shortest items first" selected and the levels 25%, 50%, 75% | | |
-| TC-1026 | Daily goal 10 minutes, many due reviews and one started lesson of about 5 minutes; set the choice to "Automatic", then to "50% new material", going to the dashboard each time | With "Automatic" the reviews fill the plan and the lesson is under "Does not fit today"; with 50% the lesson is in the plan beside fewer reviews | | |
 | TC-1027 | Choose "75% new material", export a backup, clear the browser data, import the backup | The choice is at 75% again | | |
 | TC-1028 | Daily plan on, daily goal 15 minutes, one started lesson of about 5 minutes; on a new day open the dashboard first | The daily missions follow the plan: "Complete a lesson" and "Learn 15 minutes" - in both storage modes | | |
-| TC-1029 | As in the previous step, but with the mission count under Daily Missions at 1 | Only "Complete a lesson" | | |
-| TC-1030 | Daily plan off, open the dashboard on a new day | The missions are drawn as before; the plan plays no part | | |
-| TC-1031 | Daily plan off, open the dashboard (the day's missions are set), then turn the daily plan on and go to the dashboard | The day's missions stay as they are; from the next day on they follow the plan | | |
 
 ### TS-0042 Data Tab: Area Bar + Deep Link (#3122)
 
@@ -122,16 +113,9 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0309 | Accessibility: the two bar segments are distinguishable without colour (hatch + legend) - check in BOTH light and dark themes. | | | |
 | TC-0310 | iOS PWA/Standalone: same check on the icon added to the home screen (the report came from there). Bar, stars, message and XP show the final state after correction. | | | |
 
-### TS-0045 "Why you missed these" shows the question (#2757)
-
-> TC-0311 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0312 | Matching exercise with one wrong pair: the question shown is the asked term (the pair's left side), never an internal ID. | | | |
-| TC-0313 | When the question cannot be resolved (e.g. the content was updated in the meantime), the entry renders as before without a question line - no error, no empty line. | | | |
-
 ### TS-0046 An Error Area, Collapsed (#2496)
+
+> TC-0320 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
@@ -141,7 +125,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0317 | The "What's next?" cards no longer contain a separate "Retry errors" card (folded into the one section). Enter still activates the primary forward card (Next lesson / Adaptive / Review), never the collapsed mistakes section. | | | |
 | TC-0318 | When every mistake is already corrected, the section shows a short success note ("All errors corrected!") instead of a drill. | | | |
 | TC-0319 | #2570: only non-cloze-able mistakes (no cloze can be generated) - the section shows "Repeat your mistakes" DIRECTLY, with "These can't be practiced as a quick drill - redo the exercises instead." + the "Redo all exercises (N)" button. NO "Fix now" intermediate step that would only expand into nothing. | | | |
-| TC-0320 | #2570 placement: the mistakes section sits BEFORE the "What's next?" cards (Next lesson / Adaptive / ...) in the default order, not after - fix your own mistakes first, then decide where to go next. Still freely reorderable via Settings. | | | |
 
 ### TS-0047 Correction Round: Result Stays, then Continue (#3125)
 
@@ -156,16 +139,14 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0048 New Exercise Types (since v2.2.0, visual + functional)
 
-> TC-0329, TC-0330, TC-0333, TC-0337 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0327, TC-0329, TC-0330, TC-0333, TC-0335, TC-0337 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0327 | multiple_choice | Selection, feedback, SRS attempt | | |
 | TC-0328 | matching solve toggle (#3140): after a not-fully-correct check the "My answers" / "Solve" toggle is there; on a fully-correct answer NO toggle appears - in the lesson only "Continue", in the review session and the endless, shuffle, adaptive and error-replay lessons only the graded columns | | | |
 | TC-0331 | ext:al-categorization: assign categories, readable resolution; after "Check answer" the verdict chips including the red correction category stay INSIDE their column (no bleeding into the neighbor column, #2771) - the correction sits on its own line under the item | | | |
 | TC-0332 | ext:al-categorization solve toggle (#2772): after a not-fully-correct check, the "My answers" / "Solve" toggle appears next to the result line (like the pairs exercise). "Solve" shows every category with its correct items; items you had placed correctly yourself are tinted green with a check mark. "My answers" returns to the graded view, "Try again" resets to the interactive view. On a fully-correct answer NO toggle appears (only "Continue") | | | |
 | TC-0334 | ext:al-error-correction solve view (#2803): after a wrong check, the "My answer" / "Solution" toggle appears next to the result line (like pairs/categories). "Solution" renders the sentence as word tiles: the wrong word struck through in red with an X, the canonical correction right beside it in green with a check mark - you see WHERE in the sentence the error sat. "My answer" returns to the graded view (incl. the solution line); "Try again" resets to the interactive view. On a correct answer NO toggle appears | | | |
-| TC-0335 | ext:al-reading-comprehension | Text + questions | | |
 | TC-0336 | ext:al-reading-comprehension resolution (#2633): after "Check answers" the correct multiple-choice option is highlighted GREEN — with a check icon and a text badge, never by color alone. If you picked it yourself it reads "Correct"; if you picked wrong, the right option reads "Correct answer" (green, dashed border) and your own pick reads "Wrong" (red). For free-text questions the solution line renders in the green tint with a check instead of as grey body text. Same color language as the pairs (matching). Check across all 12 themes: the text stays readable on the tint. | | | |
 | TC-0338 | ext:al-dictation (#1881): "Listen first" plays the clip, type the transcription; correct / near-miss ("Almost!") / wrong shows the solution; a lesson with `requires_extensions: ["ext:al-dictation@1"]` loads (not refused by the guard) | | | |
 | TC-0339 | ext:al-image-description (#2095): the image is shown, type a free-text description; correct / near-miss ("Almost!") / wrong shows the solution; a lesson with `requires_extensions: ["ext:al-image-description@1"]` loads (not refused by the guard). An embedded image renders WITHOUT a network connection (offline-first); a lesson whose image is a remote `http(s)://` URL is refused by the guard. Read-aloud: the prompt gets a speaker button (the instruction is spoken, never the answer). a11y note: this type is visually gated by design (the answer IS the image description) — a screen reader hears a neutral image label, not the solution. | | | |
@@ -219,18 +200,16 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0051 Fork Provenance – "Own Edit" Badge + "Based on" Credit (#2655, EXP-046)
 
+> TC-0367, TC-0369, TC-0371, TC-0372 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 > Location: Import tab (`/content?tab=import`), "My Lessons" section - every
 > forked copy (whether created via "Edit as a copy", "Import a lesson", or
 > "Save as a copy" in the lesson editor).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0367 | Fork a downloaded set that has a visible author credit on one of its lessons (e.g. "Contributed by …") via "Edit as a copy" -> the new copy shows up under "My Lessons" WITH the **"Your edit"** badge next to its title | | | |
 | TC-0368 | Below it, a compact **"Based on {author}"** line appears - hovering the line shows a tooltip stating that credits are self-declared and not verified (NO checkmark, NO "verified" badge) | | | |
-| TC-0369 | Fork a set with NO author credit at all -> the "Your edit" badge still appears, but NO "Based on" line (nothing to credit) | | | |
 | TC-0370 | A SELF-authored lesson under "My Lessons" that was never forked (no prior import/copy step) shows NEITHER the badge NOR a credit line | | | |
-| TC-0371 | Same flow via "Import a lesson" (import a shared `.json` carrying an author credit) -> the same two indicators appear | | | |
-| TC-0372 | Same flow via "Save as a copy" in the lesson editor (save an already-forked own lesson as a copy again) -> the new copy still carries the same "based on" credit (the chain does not grow unbounded) | | | |
 | TC-0373 | Check BOTH: desktop/server (API mode) AND iOS PWA / GitHub Pages (Dexie mode) - the badge + credit line must appear in BOTH modes | | | |
 
 ### TS-0052 Share Wizard – Hint + Remove for Foreign Credits (#2656, EXP-046)
@@ -287,11 +266,12 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0053 Import/Export of Lessons/Sets (#1672 / #1681 / #1685 rating)
 
-> TC-0383, TC-0385, TC-0391 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0383, TC-0385, TC-0388, TC-0391 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
-> Location: My Content (`/content?tab=my`) → "Import a lesson" modal +
+> Location: Import (`/content?tab=import`) → "Import Lesson" +
 > per-card "Export" / "Export as set"; accepts `.json` (a single lesson)
-> + `.zip` (a whole set = `manifest.yaml` + `lessons/`).
+> or `.zip` (a whole set = `manifest.yaml` + `lessons/`) or `.txt`, and
+> pasted text.
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
@@ -300,9 +280,9 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0384 | **#2592 Overwrite carries the learning progress across:** create a set with your own lesson, answer one exercise wrongly (so an error/review row exists), export the set, correct ONE answer text in the exported file (e.g. a typo in `free_text.accept[0]`), re-import → collision dialog → "Overwrite". Expected: a toast "Carried over N review card(s)", and the error history still shows the row (with its old error count) under the NEW answer text — not as a fresh row and not gone. Before this fix the row was orphaned silently. | | | |
 | TC-0386 | **#2592 "Import as copy" is untouched:** same flow but choose "Import as copy" → the original keeps its progress AND review cards, the copy starts without either | | | |
 | TC-0387 | Partial import (ZIP with broken lessons): valid ones import, warning "N lesson(s) skipped" is shown | | | |
-| TC-0388 | Set with ONLY broken lessons | Clean error, no crash | | |
 | TC-0389 | Size guard: a file > 5 MiB is refused BEFORE parsing with a friendly message; malformed JSON/ZIP names the reason, no crash | | | |
 | TC-0390 | Round-trip: export a lesson → re-import → identical in My Content | | | |
+| TC-1080 | **[MOBILE] Paste an AI's answer from the phone ([#4370](https://github.com/astrapi69/adaptive-learner/issues/4370))**<br>You need: an iPhone with Safari or an Android phone with Chrome, and a chat AI on it. No access to an AI? Open the file [`cloze-tiles.lesson.json`](../../../e2e/fixtures/cloze-tiles.lesson.json) in the browser, copy its whole text and start at step 2.<br>1. Have the AI write a lesson with the prompt of the help page "Create lessons with an AI" and copy the whole answer.<br>2. In the app, open "Content" > "Import" > "Import Lesson" and tap "Paste from the clipboard". If the phone asks, allow pasting.<br>3. Press "Import".<br>4. Press "Open lesson".<br>5. Repeat step 2, but refuse the pasting. Then tap and hold in the field "Paste the lesson" and choose "Paste". | step 2: "Step 2 of 3: Check" stands at the top, below it the title, the language and the number of lessons and exercises.<br>step 3: "Step 3 of 3: Done" stands at the top, and below it that the lesson is under "My Lessons".<br>step 4: The lesson starts.<br>step 5: A note says that the browser does not allow reading the clipboard. After that the text stands in the field and "Check" can be pressed.<br>Automated: `e2e/dexie/lesson-paste-import.spec.ts` (clipboard, field, table).<br>Manual only: the phone's question, copying from the AI's app and the on-screen keyboard. | | |
 
 ### TS-0054 Create-Lesson Wizard (`/create-lesson`, v2.3.0)
 
@@ -384,7 +364,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0443 | Only JPEG / PNG / WebP accepted; other type → inline error (role=alert), no crash | | | |
 | TC-0444 | Large file is downscaled (≤512px edge, ~150 KiB cap); undecodable file → error instead of crash | | | |
 | TC-0446 | Round-trip: a card with an uploaded image → export → re-import → image preserved | | | |
-| TC-0447 | Known limitation: uploaded data-URI images are NOT yet rendered in a played picture_choice exercise (engine `src` cap) | | | |
 
 ### TS-0056 Lesson Player UX (v2.3.0)
 

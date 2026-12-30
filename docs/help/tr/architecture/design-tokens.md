@@ -59,12 +59,13 @@ dosyalarına ekle; her yerde aynıysa `global.css :root` içine ekle.
 
 ## Zorlama
 
-`make test` içinde üç guard çalışır
-(`no-hardcoded-colors.test.ts`): `.tsx` içindeki renk değişmezleri
-(yalnızca küçülen bir allowlist üzerinden), tema-dışı CSS'teki renk
-değişmezleri ve sabit paletli Tailwind utility'leri (sıfır olmak
-zorundadır). Buna ek olarak `themes.test.ts` (Token eşliği) ve
-`contrast.test.ts` (tüm temalarda AA).
+`make test` içinde dört guard çalışır
+(`no-hardcoded-colors.test.ts`, `legacy-alias-ratchet.test.ts`): `.tsx`
+içindeki renk değişmezleri (yalnızca küçülen bir allowlist üzerinden),
+tema-dışı CSS'teki renk değişmezleri, sabit paletli Tailwind
+utility'leri (sıfır olmak zorundadır) ve legacy alias'lara yapılan
+başvuruların sayısı (yalnızca azalabilir). Buna ek olarak
+`themes.test.ts` (Token eşliği) ve `contrast.test.ts` (tüm temalarda AA).
 
 ---
 

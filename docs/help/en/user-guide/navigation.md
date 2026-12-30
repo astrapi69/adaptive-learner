@@ -11,15 +11,14 @@ and old links keep working through redirects.
 
 ## Desktop: grouped entries
 
-The desktop navigation is organised into labelled groups via a
-reusable `NavGroup` component:
+The desktop navigation shows these entries, in this order:
 
 - **Learn** - Dashboard, Learning Path and Session.
 - **Content** - the **Content hub** (`/content`) with four tabs:
   *Discover* (the catalog), *My content* (what you downloaded),
   *Import* and *Create* (a new lesson of your own). The hub opens on
   the first tab of your order; by default that is Discover. You can
-  change the order under *Settings > General > Appearance*.
+  change the order under *Settings > General > Content tabs order*.
 - **Progress** - the **ProgressHub** (`/progress`), with Overview,
   Statistics and My paths as tabs.
 - **Settings** and **Help** round out the bar.
@@ -29,15 +28,14 @@ page, and its `/anki` route keeps working.
 
 ### One primary navigation per viewport
 
-On desktop widths the horizontal top bar is the **only** primary
-navigation - there is no hamburger button and no drawer. On narrow
-/ mobile widths the same grouped entries move behind a **hamburger
-drawer**. Both presentations render from one shared list of
-destinations, so they always lead to the same pages. The active
-item carries `aria-current`, every target is at least 44px, and it
-works across all themes. (The Settings page has its own separate
-section sidebar for its own tabs - that one is unrelated to the
-primary navigation.)
+On wide screens (from 1280 px) the horizontal top bar is the primary
+navigation. On narrower screens, and while you are in a lesson, the
+same entries move behind a **hamburger menu**. Both presentations
+render from one shared list of destinations, so they always lead to
+the same pages. The active item carries `aria-current`, every target
+is at least 44px, and it works across all themes. (The Settings page
+has its own separate section sidebar for its own tabs - that one is
+unrelated to the primary navigation.)
 
 ---
 

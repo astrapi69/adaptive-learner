@@ -6,6 +6,14 @@ notes techniques complètes par version se trouvent sous
 
 ---
 
+## v2.20.1 - Le nettoyage du launcher n'efface plus les données d'apprentissage
+
+- **Launcher sous Linux (mise à jour recommandée)** : « Nettoyer maintenant »
+  effaçait la base de données et les clés d'IA si l'application tourne aussi
+  depuis le code source sur le même ordinateur. N'appuie pas sur ce bouton dans
+  les anciens launchers. Les données d'une installation faite avec le launcher
+  n'étaient pas concernées.
+
 ## v2.20.0 - Des tableaux deviennent des leçons, un savoir qui reste
 
 - **Importer un tableau** : sous Contenu > Importer, colle des cellules
@@ -423,7 +431,7 @@ notes techniques complètes par version se trouvent sous
 - **Navigation principale réduite de plus de 12 entrées à 7 entrées
   groupées** (Tableau de bord, Parcours d'apprentissage, Mon contenu,
   Découvrir, Progrès, Paramètres, Aide) sans perte de fonction - chaque
-  page reste accessible.
+  page reste accessible ([Navigation](user-guide/navigation.md)).
 - **Barre d'onglets en bas sur mobile** (Apprendre / Contenu /
   Découvrir / Progrès / Plus) avec un panneau inférieur « Plus ».
 - **ProgressHub** (`/progress`) regroupe Aperçu / Statistiques / Mes
@@ -438,7 +446,8 @@ notes techniques complètes par version se trouvent sous
 - **Pipeline de génération d'exercices par IA :** générer des exercices
   pour une leçon uniquement théorique, avec contrôle qualité,
   équilibrage des types, régénération avec retour et génération par lot
-  pour tout un set.
+  pour tout un set
+  ([Génération d'exercices par IA](features/ai-exercise-generation.md)).
 - **Résolution animée des paires** dans l'exercice d'association.
 - **Bouton Tester par fournisseur** dans l'aperçu des fournisseurs
   configurés ([Paramètres](user-guide/settings.md)).
@@ -451,7 +460,7 @@ notes techniques complètes par version se trouvent sous
 
 - **Découverte de contenu (`/discover`) :** un index de recherche sur la
   bibliothèque ; le téléchargement par set a été déplacé ici, séparé de
-  ton « Mon contenu » local.
+  ton « Mon contenu » local ([Découvrir](features/discover.md)).
 - **Partage de l'application par code QR :** partage l'application via
   un code QR à scanner (copier / télécharger en PNG / partage natif).
 - **Constructeur de programme** + rappels d'apprentissage quotidiens.
@@ -462,7 +471,8 @@ notes techniques complètes par version se trouvent sous
 
 - **Validation du contenu par IA :** contrôles qualité sur tout un set
   avec une interface de rapport, rapport mis en cache + export Markdown,
-  et un badge « Vérifié par IA ».
+  et un badge « Vérifié par IA »
+  ([Vérification du contenu par IA](user-guide/ai-validation.md)).
 - **Intégration de médias :** une section de leçon « Approfondir le
   sujet ».
 - **Format de sauvegarde ZIP `.alb`**, qui remplace le simple export

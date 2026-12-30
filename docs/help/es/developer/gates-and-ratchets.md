@@ -190,8 +190,8 @@ línea `RULE-CHANGE DECLARED: <what and why>` en el cuerpo del PR o en un
 mensaje de commit. La declaración es superable a propósito, nunca por
 accidente, y converge en
 [`docs/rule-change-log.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/docs/rule-change-log.md)
-de forma automática. El razonamiento completo: la serie #2075 / #2077 /
-#2079 / #2081 / #2087 en
+de forma automática. El razonamiento completo: la serie #2075 / #2077 / #2079 / #2081 / #2087
+en
 [`quality-checks.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/.claude/rules/quality-checks.md).
 
 El corpus de reglas tiene un techo por una razón concreta: cada archivo

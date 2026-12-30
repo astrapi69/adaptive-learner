@@ -97,7 +97,9 @@
     "mode_badge_ai": "KI+Inhalte",
     "mode_badge_tooltip_content": "Kein API-Schlüssel konfiguriert - nur vorgefertigte Inhalte. Schlüssel in den Einstellungen hinterlegen, um KI-Funktionen zu aktivieren.",
     "mode_badge_tooltip_ai": "KI-Anbieter konfiguriert - Übungen nutzen KI für Distraktoren und Hinweise. Tippen, um Inhalte zu durchstöbern.",
-    "mode_badge_action": "Inhalte durchsuchen"
+    "mode_badge_action": "Inhalte durchsuchen",
+    "theme_to_light": "Zum hellen Farbschema wechseln",
+    "theme_to_dark": "Zum dunklen Farbschema wechseln"
   },
   "import": {
     "title": "Konversation importieren",
@@ -2752,6 +2754,10 @@
       "restart_cancel": "Abbrechen",
       "restore_result": "{applied} Wiederholungskarten neu verknüpft ({skipped} waren bereits korrekt).",
       "restore_unmapped": "{unmapped} Karten konnten nicht neu verknüpft werden, weil sich die Lektion erneut geändert hat; sie bleiben unverändert.",
+      "unmapped_title": "Wiederholungskarten passen nicht mehr zu den korrigierten Lektionen",
+      "unmapped_message": "Wir haben einige Lektionen für Japanisch, Koreanisch und Chinesisch (A1) mehrmals korrigiert. Die unten gezählten Wiederholungskarten passen zu keiner Aufgabe mehr und werden nicht mehr eingeplant. Lerne die Lektion noch einmal, dann entstehen neue Karten, oder beginne das Set neu.",
+      "unmapped_cards": "Nicht mehr zuordenbare Karten: {count}",
+      "unmapped_dismiss": "Verstanden",
       "restart_result": "Set zurückgesetzt. Du kannst von vorn beginnen.",
       "working": "Wird ausgeführt…",
       "failed": "Etwas ist schiefgelaufen. Es wurde nichts geändert; bitte versuche es erneut."
@@ -2770,6 +2776,7 @@
       "status": "Status",
       "source": "Quelle"
     },
+    "none_downloaded": "Du hast noch keine Sets heruntergeladen.",
     "filter_empty": "Keine Sets entsprechen den aktiven Filtern.",
     "filter_reset": "Filter zurücksetzen",
     "view": {
@@ -2861,9 +2868,9 @@
     "import_lesson": {
       "button": "Lektion importieren",
       "modal_title": "Lektion importieren",
-      "choose_file": "Wähle eine .json-, .zip- oder .txt-Datei",
-      "invalid": "Ungültige Datei",
-      "preview": "{title} · {lang} · {lessons} Lektionen · {exercises} Übungen",
+      "choose_file": "Oder wähle eine .json-, .zip- oder .txt-Datei",
+      "invalid": "Import nicht möglich",
+      "preview": "{title} · {lang} · Lektionen: {lessons} · Übungen: {exercises}",
       "import": "Importieren",
       "imported": "Lektion importiert.",
       "failed": "Die Lektion konnte nicht importiert werden.",
@@ -2872,7 +2879,27 @@
       "overwrite": "Überschreiben",
       "copy": "Als Kopie importieren",
       "copy_suffix": "Kopie",
-      "skipped": "{n} Lektion(en) übersprungen, da die Validierung fehlschlug."
+      "skipped": "{n} Lektion(en) übersprungen, da die Validierung fehlschlug.",
+      "step": "Schritt {n} von 3: {name}",
+      "step_insert": "Einfügen",
+      "step_check": "Prüfen",
+      "step_done": "Fertig",
+      "paste_label": "Lektion einfügen",
+      "paste_hint": "Kopiere die ganze Antwort der KI und füge sie hier ein. Text vor und nach dem Code stört nicht.",
+      "paste_button": "Aus der Zwischenablage einfügen",
+      "paste_blocked": "Der Browser gibt die Zwischenablage nicht frei. Tippe in das Feld und füge den Text dort ein.",
+      "check": "Prüfen",
+      "truncated": "Die Antwort ist unvollständig. Bitte die KI um die ganze Lektion.",
+      "looks_like_table": "Das sieht nach einer Tabelle aus, nicht nach einer fertigen Lektion.",
+      "continue_table": "Weiter mit Tabelle importieren",
+      "looks_like_text": "Das ist Fließtext, keine fertige Lektion. Unter „Lektion erstellen“ macht die KI daraus eine, dafür brauchst du einen KI-Schlüssel.",
+      "continue_text": "Weiter mit Lektion erstellen",
+      "unknown": "Keine Lektion gefunden. Einfügen kannst du eine Lektion als JSON, ein Set in Textform, eine Tabelle oder einen längeren Text.",
+      "copy_message": "Meldung für die KI kopieren",
+      "message_copied": "Meldung kopiert.",
+      "message_for_ai": "Adaptive Learner konnte die Lektion nicht importieren: {error} Bitte korrigiere das und antworte mit dem vollständigen JSON.",
+      "done_body": "„{title}“ liegt jetzt unter Meine Lektionen.",
+      "open": "Lektion öffnen"
     },
     "import_table": {
       "button": "Tabelle importieren",
@@ -3476,6 +3503,7 @@
   },
   "create_lesson": {
     "book": {
+      "carried_text": "Dein eingefügter Text ist gemerkt. Gib einen Titel ein und geh weiter, im nächsten Schritt steht er im Textfeld.",
       "rights_hint": "Füge nur Texte ein oder lade nur Texte hoch, an denen du die Rechte hast oder die für den persönlichen Gebrauch bestimmt sind.",
       "heading": "Lektion aus Text erstellen",
       "intro": "Füge einen Abschnitt (z. B. ein Kapitel) deines Lehrbuchs ein. Die KI formuliert ihn in eigenen Worten als Theorie und generiert Übungen. Weitere Abschnitte fügst du hinzu, indem du den Assistenten erneut durchläufst.",

@@ -136,8 +136,7 @@ curl http://localhost:18001/api/plugins/hello/greet
 All hook specifications live in `backend/app/hookspecs.py`:
 
 1. `get_assessment_questions(lang: str)` - return question pack.
-2. `calculate_profile(answers: list)` - compute method weights
-   (firstresult).
+2. `calculate_profile(answers: list)` - compute method weights.
 3. `create_session_prompt(...)` - compose the system prompt
    (firstresult).
 4. `ai_complete(messages, model, api_key, max_tokens)` - call

@@ -36,10 +36,11 @@ IA** :
   sélecteur de type d'exercice ; téléverse le clip audio comme
   fichier (intégré dans la leçon) ou saisis un chemin d'asset. La
   leçon est automatiquement marquée comme dépendante d'extensions.
-- L'**assistant de rédaction d'extensions** construit avec
-  l'assistance de l'IA les cinq types d'exercices d'extension
-  (catégorisation, correction d'erreurs, compréhension écrite,
-  quiz noté, dictée).
+- L'**assistant de rédaction d'extensions** construit dix des douze types
+  d'exercices d'extension (catégorisation, correction d'erreurs,
+  compréhension écrite, quiz noté, dictée, description d'image, parler et
+  enregistrer, mise en ordre, Parsons, repérage). Pour la compréhension
+  écrite, l'IA peut proposer un texte : **Proposer un texte avec l'IA**.
 - **Modèles** (Vierge / Vocabulaire / Grammaire / Conversation) et
   **enregistrement automatique du brouillon**.
 - **Aperçu** dans le véritable lecteur de leçons avant
@@ -117,7 +118,7 @@ Si tu écris tes leçons sous forme de fichier, la banque de mots y est
 `cloze_mode: "tiles"`, voir
 [Créer des contenus de leçon (développeur)](../developer/authoring-content.md).
 
-#### Importer un tableau
+#### Importer un tableau {#import-table}
 
 Si ton vocabulaire est déjà dans Excel, LibreOffice ou Google Sheets, tu
 n'as pas besoin de l'assistant : **Contenu > Importer > Importer un
@@ -139,10 +140,10 @@ en leçons prêtes dans **Mes leçons**, sans clé IA.
 - Un tableau a besoin d'au moins 4 cartes. Les longs tableaux sont
   répartis en plusieurs leçons de 10 cartes au maximum.
 
-#### Leçon de savoir à partir d'un texte (mode livre)
+#### Leçon de connaissances à partir d'un texte (mode livre) {#book-mode}
 
-La cinquième carte de modèle, **« Leçon de savoir à partir d'un
-texte »**, lance un flux dédié en 3 étapes (Métadonnées → Texte du
+La cinquième carte de modèle, **« Leçon de connaissances à
+partir d'un texte »**, lance un flux dédié en 3 étapes (Métadonnées → Texte du
 livre → Vérification) : colle une section (p. ex. un chapitre) de
 ton manuel - l'IA la reformule **dans ses propres mots** en étapes
 de théorie (jamais une copie) et génère des exercices assortis qui
@@ -190,6 +191,36 @@ Un **kit de démarrage** prêt à observer et copier est
 
 ---
 
+## Rôles des mots : de meilleurs textes à trous
+
+Quand tu modifies une carte, tu peux indiquer la fonction grammaticale de
+certains mots du recto : article, nom, verbe, adjectif, préposition,
+marque de genre ou marque de temps.
+
+L'avantage se voit dans les exercices. Sans ces indications, un texte à
+trous choisit son trou d'après la position ; avec elles, il choisit un
+mot dont le rôle correspond à l'erreur, et prend les distracteurs dans ce
+même rôle. Un trou quelconque devient un trou qui entraîne ce qui n'a
+vraiment pas marché.
+
+Deux règles s'appliquent :
+
+- Le mot doit figurer dans le recto **exactement** sous cette forme, avec
+  les mêmes majuscules et minuscules. Sinon, l'exercice ne peut pas le
+  retrouver plus tard et l'indication n'aurait aucun effet ; l'éditeur
+  refuse donc une telle saisie.
+- Une carte porte au maximum dix rôles.
+
+**Proposer des rôles** remplit la liste pour toi, mais seulement avec les
+articles et les prépositions. Ces classes de mots sont dénombrables : une
+correspondance se cherche dans une liste, elle ne se devine pas. Les
+noms, les verbes et les adjectifs ne sont volontairement pas proposés :
+un rôle mal attribué serait pire qu'aucun rôle, car l'exercice prendrait
+alors ses distracteurs dans la mauvaise classe de mots. Tu les ajoutes
+toi-même, et chaque proposition peut être modifiée ou supprimée.
+
+---
+
 ## Partager via une pull request
 
 Partager une leçon crée une véritable **pull request** (fork →
@@ -205,6 +236,8 @@ contenu assistée par IA ; elle ne bloque jamais le partage.
 
 ## Pages connexes
 
+- [Importer des leçons](importing.md) - toutes les voies d'import avec des exemples : leçon d'une IA,
+  tableau de vocabulaire, leçon reçue
 - [Créer des leçons avec une IA](ai-authoring.md) - liens publics et un prompt pour briefer une IA de chat
 - [Créer des contenus de leçon (développeur)](../developer/authoring-content.md) - détails du schéma, ressources, cartes code/formule
 - [Recommandations de livres](books.md) - gérer `books.yaml`

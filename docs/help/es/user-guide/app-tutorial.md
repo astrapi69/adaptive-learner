@@ -46,7 +46,7 @@ contenido:
    en `/content` (o **Descubrir** en `/discover`).
 2. Busca **"App-Tutorial"** o **"Adaptive Learner"**. El conjunto se
    llama **Adaptive Learner - App-Tutorial** (origen alemán, destino
-   alemán, nivel "Einsteiger", 12 lecciones).
+   alemán, 12 lecciones).
 3. Haz clic en el conjunto para descargarlo: se guarda en caché
    localmente (en el sistema de archivos en modo backend, en
    IndexedDB en modo solo navegador).
@@ -59,7 +59,9 @@ contenido:
 !!! tip "Empieza directamente"
     No tienes que terminar el onboarding para jugar el tutorial de la
     app. Abre el Explorador de contenido, descarga el conjunto y
-    empieza: es la forma más rápida de conocer la app usándola.
+    empieza: es la forma más rápida de conocer la app usándola. Sin un
+    perfil de aprendiz, tu progreso no se guarda y no se programan
+    repasos. El inicio rápido (nombre y tema) crea uno.
 
 ## Adónde ir después
 

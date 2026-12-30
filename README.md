@@ -1,6 +1,6 @@
 # Adaptive Learner
 
-[![Version](https://img.shields.io/badge/version-v2.20.0-blue)](https://github.com/astrapi69/adaptive-learner/releases/latest)
+[![Version](https://img.shields.io/badge/version-v2.20.1-blue)](https://github.com/astrapi69/adaptive-learner/releases/latest)
 [![CI (develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml?query=branch%3Adevelop)
 [![Night shift](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml/badge.svg)](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml)
 [![Image](https://img.shields.io/github/v/release/astrapi69/adaptive-learner?label=image)](https://github.com/astrapi69/adaptive-learner/pkgs/container/adaptive-learner)
@@ -366,7 +366,10 @@ Active development. Where the project stands right now, what is being
 worked on, what waits for whom and the plan, is in [`STATUS.md`](STATUS.md);
 every open issue is on [`BOARD.md`](BOARD.md).
 
-The current release is **v2.20.0**. **Lists you already have become
+The current release is **v2.20.1**. It fixes a fault in the launcher on
+Linux: cleaning up no longer deletes the data of an installation from source
+([`changelog/releases/v2.20.1.md`](changelog/releases/v2.20.1.md)).
+New in v2.20.0: **Lists you already have become
 lessons**: paste a table from Excel, LibreOffice or Google Sheets, or choose
 a CSV file, say what each column holds, and the app builds the lessons. A
 set of your own goes to another person through the system share menu, the

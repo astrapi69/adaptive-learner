@@ -2,13 +2,13 @@
 
 Eine Sitzung ist ein fokussiertes Gespräch mit der KI durch
 den 7-Schritt-Zyklus. Sitzungen sind kurz - 15-45 Minuten sind
-typisch. Der "Sitzung starten"-Button im Dashboard legt eine
+typisch. Der Button „Neue Sitzung starten" im Dashboard legt eine
 neue an; die App wählt die Lernmethode (deine dominante aus
 dem Test) und den Startschritt (meist 1 = Input).
 
-Eine *Sitzung* ist nicht dasselbe wie eine *Lesson*: Eine
+Eine *Sitzung* ist nicht dasselbe wie eine *Lektion*: Eine
 Sitzung ist dieses KI-Gespräch durch den 7-Schritt-Zyklus,
-während eine Lesson eine Reihe von 8-12 Übungen aus einem
+während eine Lektion eine Reihe von 8-12 Übungen aus einem
 heruntergeladenen Content-Set ist, gespielt in ihrem eigenen
 Viewer ohne KI-Chat. Siehe
 [Inhaltslektionen und Wiederholungen](lessons.md).
@@ -56,10 +56,10 @@ Jede Nachricht löst bis zu drei KI-Aufrufe aus:
    Unterthema (Auto-Loop, max. 5 Zyklen pro Sitzung).
    Nur in der Desktop-App: In der Browser-Version bleibt die Sitzung bei Schritt 7.
 
-Das Urteil erscheint dezent über dem Chat als „Schritt von
-X nach Y verschoben, weil…", wenn es greift. Zyklus-Übergänge
-rendern als Karten mit gestricheltem Rand und „Zyklus N"-
-Beschriftung im Chat-Verlauf.
+Wenn du weiterkommst, erscheint kurz die Meldung „Weiter zu: ...",
+und die Begründung der KI steht oben unter dem Namen des Schritts.
+In der Desktop-App beginnt ein neuer Zyklus mit einer KI-Nachricht,
+die mit „Zyklus N" anfängt.
 
 **Stimme an/aus** - ein TTS-Knopf (▶) neben jeder
 KI-Antwort liest sie laut vor; ein Mikrofon-Knopf (🎤) am
@@ -70,28 +70,28 @@ Einstellungen > Lernen > Vorlesen und Diktieren.
 
 ## Zyklus-Fortschrittsanzeige
 
-Am oberen Rand der Sitzungsseite sitzt ein Streifen aus 7
-Kreisen. Der aktuelle Schritt ist in der Akzentfarbe gefüllt;
-absolvierte Schritte sind blasser; kommende Schritte sind
-leer. Wenn der Bewerter dich vorwärts (oder rückwärts!) setzt,
-animiert der Streifen den Übergang.
+Am oberen Rand der Sitzungsseite sitzt ein Streifen mit sieben
+Schritten. Der aktuelle Schritt ist in der Akzentfarbe deines Themes
+hervorgehoben; absolvierte Schritte sind blasser getönt; kommende
+Schritte sind nicht gefüllt. Wenn der Bewerter dich vorwärts (oder
+rückwärts!) setzt, animiert der Streifen den Übergang.
 
 Auf Mobile (≤768px) wird der Streifen zu einer einzigen
-horizontalen Reihe kleiner Kreise, um Vertikalplatz zu sparen.
+horizontalen Reihe kleiner Schritte, um Platz in der Höhe zu sparen.
 
 ## Methodenwechsel-Empfehlungen
 
 Manchmal greift die aktive Methode einfach nicht. Nach drei
 Sitzungen, in denen dein "Verständnis"-Rating nicht wächst und
-dein "Stress"-Rating hoch bleibt, blendet die App ein
-**MethodSwitchBanner** ein: "Willst du für die nächste Sitzung
-[andere Methode] probieren?". Annehmen - und die nächste
-Sitzung startet mit der neuen Methode.
+dein "Stress"-Rating hoch bleibt, zeigt die App das Banner
+**„Methodenwechsel empfohlen"** mit einer anderen Methode. **Methode
+wechseln** trägt die neue Methode für die laufende Sitzung ein;
+**Aktuelle Methode behalten** schließt das Banner.
 
-Die Empfehlung liest dein Profil und bevorzugt deine
-zweitstärkste Methode, die du zuletzt nicht genutzt hast.
-Bannerhinweis lässt sich schließen; er kommt wieder, wenn das
-Stagnationsmuster weiterläuft.
+Eine neue Sitzung beginnt wieder mit der stärksten Methode deines
+Lernprofils. Willst du das dauerhaft ändern, mach das Lernprofil unter
+**Einstellungen > Lernen** neu. Das Banner kann wiederkommen, wenn das
+Muster weiterläuft.
 
 Beide Speichermodi (Server + Lokal) unterstützen
 Methodenwechsel-Empfehlungen.

@@ -136,7 +136,7 @@
 | project_id | string (UUID) | FK → LearningProject |
 | session_id | string (UUID) | FK → LearningSession |
 | method | enum `LearningMethod` | |
-| understanding | float | 0.0-1.0 (αναλλοίωτα από 1-5) |
+| understanding | float | 0.0-1.0 (ανηγμένο από 1-5) |
 | stress | float | 0.0-1.0 |
 | error_rate | float | 0.0-1.0, προς το παρόν πάντα 0.0 |
 | duration_minutes | integer | Υπολογίζεται από ended_at - started_at |
@@ -238,7 +238,7 @@ class ImportedConversationSource(str, Enum):
 Η μορφή μεταφοράς είναι η τιμή συμβολοσειράς πεζών γραμμάτων
 (π.χ. `"deductive"`, όχι `"DEDUCTIVE"`).
 
-## Μοντέλα που προστέθηκαν μετά τη βάση v0.7.0 (11)
+## Μοντέλα που προστέθηκαν μετά τη βάση v0.7.0
 
 | Μοντέλο | Πίνακας | Από | Σκοπός |
 |---|---|---|---|

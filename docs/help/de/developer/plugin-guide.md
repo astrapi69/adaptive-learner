@@ -43,8 +43,8 @@ build-backend = "poetry.core.masonry.api"
 
 Der Entry-Point-Name (`hello`) ist der Schlüssel, unter dem
 die Plugin-Registry das Plugin trackt. Der Klassenpfad
-(`adaptive_learner_hello.plugin:HelloPlugin`) ist der Python-
-Importpfad.
+(`adaptive_learner_hello.plugin:HelloPlugin`) ist der
+Python-Importpfad.
 
 ## 3. plugin.py
 
@@ -138,7 +138,7 @@ Alle Hookspecs leben in `backend/app/hookspecs.py`:
 
 1. `get_assessment_questions(lang: str)` - Fragepack zurückgeben.
 2. `calculate_profile(answers: list)` - Methodengewichte
-   berechnen (firstresult).
+   berechnen.
 3. `create_session_prompt(...)` - System-Prompt
    zusammensetzen (firstresult).
 4. `ai_complete(messages, model, api_key, max_tokens)` - KI
@@ -150,8 +150,8 @@ Alle Hookspecs leben in `backend/app/hookspecs.py`:
    Text-Deltas über SSE (v1.6.0+, firstresult).
 7. `recommend_method_switch(history, profile)` -
    Switch-Empfehlung oder None.
-8. `on_session_complete(session, rating)` - Broadcast-
-   Seiteneffekt; Gamification + Tracking hören mit.
+8. `on_session_complete(session, rating)` -
+   Broadcast-Seiteneffekt; Gamification + Tracking hören mit.
 9. `get_progress_summary(project_id, db)` - Namespace-Slice
    der Dashboard-Summary zurück.
 10. `get_tool_recommendations(profile, lang)` - gerankte

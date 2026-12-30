@@ -2,9 +2,9 @@
 
 Une leçon composée uniquement de théorie (sans exercices) peut être
 transformée en leçon praticable en demandant à l'IA de **générer des
-exercices** à partir de ses cartes. C'est la pipeline EXP-036. Elle
-nécessite une clé IA configurée (Paramètres → IA) ; sans clé, le
-bouton est visible mais désactivé, avec la raison dans son infobulle.
+exercices** à partir de son texte. C'est la pipeline EXP-036. Elle
+nécessite une clé IA configurée (Paramètres → IA) ; sans clé, un clic
+sur le bouton te le signale.
 
 <!-- TODO: Screenshot - le bouton « Générer des exercices » sur une leçon purement théorique -->
 
@@ -26,17 +26,21 @@ La génération n'est pas un simple appel à l'IA - c'est une pipeline
    les types d'exercices, de sorte qu'une leçon ne soit pas
    entièrement d'une seule forme.
 4. **Régénérer avec un retour.** Si le résultat ne convient pas, tu
-   peux régénérer avec un retour pour orienter la tentative suivante.
+   peux régénérer jusqu'à trois fois. **Pourquoi régénérer ?** te permet
+   de dire ce que la tentative suivante doit mieux faire.
 
 ---
 
 ## Par leçon et par ensemble
 
-- **Leçon unique :** un bouton **« Générer des exercices »** apparaît
-  sur les leçons purement théoriques.
-- **Ensemble complet :** la génération par lots complète en une seule
-  exécution les exercices de toutes les leçons purement théoriques
-  d'un ensemble.
+- **Leçon unique :** le bouton **Générer des exercices** apparaît sur la
+  page d'un chat importé et analysé, tant que la leçon contient de la
+  théorie mais aucun exercice.
+- **Ensemble complet :** le bouton **Générer pour toutes les leçons**
+  sous **Mes leçons** complète en une seule exécution les exercices de
+  toutes les leçons purement théoriques de l'un de tes propres ensembles.
+  Il affiche d'abord une estimation des tokens et ne démarre qu'après ta
+  confirmation.
 
 ---
 

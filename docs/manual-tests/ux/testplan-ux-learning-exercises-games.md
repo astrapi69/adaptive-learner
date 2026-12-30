@@ -29,7 +29,7 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0021 Übungstypen (visuell prüfen)
 
-> TC-0119 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0119, TC-0912 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
 |----|---------|---------------------|----|----------------------------------|
@@ -38,13 +38,12 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0120 | Word Tiles: Korrektur LESBAR | Leerzeichen, kein „DasGehirnvergisst..." | | |
 | TC-0121 | Word Tiles: bei RICHTIGER Lösung bleibt der gebaute Satz sichtbar (#2494): einen Satz korrekt zusammensetzen und prüfen. Der zusammengesetzte Satz wird danach weiterhin (grün) angezeigt und verschwindet NICHT; darunter erscheinen die Erfolgsmeldung ("Richtig!") und der Weiter-Knopf. iOS PWA/ Standalone: dieselbe Prüfung auf dem zum Home-Bildschirm hinzugefügten Web-App-Icon durchführen. | | | |
 | TC-0122 | Free Text: Korrektur LESBAR | Token-Diff verständlich | | |
-| TC-0912 | Toast während eines Durchlaufs liegt ÜBER der Fußzeile, nicht darauf (#3235): auf dem Telefon (375 px) eine Lektion starten und im Hinweis "Spielmodus ausprobieren" auf Einschalten tippen. Erwartung: der Erfolgs-Toast erscheint OBERHALB der Fußzeile mit Prüfen/Weiter, die Knöpfe bleiben frei und tippbar; ein Tipp auf den Toast (nicht nur auf sein X) schließt ihn. Gegenprobe außerhalb eines Durchlaufs (z. B. Dashboard): Toasts erscheinen wie bisher am unteren Rand. | | | |
 | TC-0123 | Lückentext, Modus Auswahl (#3167): Distraktor wählen -> als falsch gewertet. Eine Lückentext-Übung mit Wortauswahl öffnen, deren Distraktoren der Lösung sehr ähnlich sind (z. B. alc-programming, react-grundlagen, Lektion 02 "JSX", Frage "Wie bettet man in JSX den Wert einer Variablen name in den Text ein?"). Die falsche Option `<p>Hallo $name</p>` wählen und prüfen: Ergebnis "0 von 1 richtig", die gewählte Option rot, die richtige Option `<p>Hallo {name}</p>` grün. Dann die richtige Option wählen: "Alles richtig!". Gegenprobe Tippen-Modus: bei einem Lückentext zum Tippen bleibt EIN Tippfehler weiterhin als richtig gewertet (Toleranz nur für getippte Antworten). Wiederholung: dieselbe Übung in der Wiederholungssitzung, falsche Option wählen -> falsch; die Übung gilt danach NICHT als gemeistert. | | | |
-| TC-1067 | **Lückentext mit Wortbank spielen ([#3927](https://github.com/astrapi69/adaptive-learner/issues/3927))**<br>Bei einer Wortbank stehen die Wörter unter dem Satz, und du tippst sie in die Lücken.<br>Du brauchst: die Datei [`cloze-tiles.lesson.json`](../../../e2e/fixtures/cloze-tiles.lesson.json), einmal am Computer, einmal am Handy.<br>1. „Inhalte“ > „Importieren“ > „Lektion importieren“ öffnen, die Datei wählen und „Importieren“ drücken.<br>2. Unter „Meine Lektionen“ bei „Wohin gehst du?“ auf „Spielen“ drücken.<br>3. Erst „geht“, dann „ins“ antippen.<br>4. Die erste Lücke antippen.<br>5. „gehen“ antippen und „Prüfen“ drücken.<br>6. „Weiter“ drücken. Beim zweiten Satz erst „die“, dann „der“ (klein geschrieben) antippen und „Prüfen“ drücken. | zu 1: Vor dem Importieren steht im Fenster „Wohin gehst du? · DE · 1 Lektionen · 2 Übungen“.<br>zu 2: Unter zwei Beispielen steht der Satz „Wir … am Samstag … Kino.“ mit zwei leeren Lücken, darunter in gemischter Reihenfolge fünf Wörter: gehen, geht, gehst, ins, in die. „Prüfen“ ist ausgegraut.<br>zu 3: Jedes Wort springt in die nächste leere Lücke und wird unten blass. „Prüfen“ lässt sich jetzt drücken.<br>zu 4: „geht“ ist wieder frei, die Lücke leer und „Prüfen“ ausgegraut.<br>zu 5: „Alles richtig!“ Beide Lücken sind grün.<br>zu 6: Der zweite Satz ist „… Mann und … Sohn lesen.“ Die erste Lücke wird rot, die zweite grün.<br>Automatisiert: `e2e/dexie/cloze-tiles.spec.ts` (Schritt 3 bis 6 in drei Fensterbreiten), `e2e/dexie/lesson-import-export.spec.ts` (das Importieren).<br>Nur von Hand: ob Wörter und Lücken auf einem echten Handy gut zu treffen sind und nichts über den Rand ragt. | | |
+| TC-1067 | **Lückentext mit Wortbank spielen ([#3927](https://github.com/astrapi69/adaptive-learner/issues/3927))**<br>Bei einer Wortbank stehen die Wörter unter dem Satz, und du tippst sie in die Lücken.<br>Du brauchst: die Datei [`cloze-tiles.lesson.json`](../../../e2e/fixtures/cloze-tiles.lesson.json), einmal am Computer, einmal am Handy.<br>1. „Inhalte“ > „Importieren“ > „Lektion importieren“ öffnen, die Datei wählen und „Importieren“ drücken, dann „Schließen“.<br>2. Unter „Meine Lektionen“ bei „Wohin gehst du?“ auf „Spielen“ drücken.<br>3. Erst „geht“, dann „ins“ antippen.<br>4. Die erste Lücke antippen.<br>5. „gehen“ antippen und „Prüfen“ drücken.<br>6. „Weiter“ drücken. Beim zweiten Satz erst „die“, dann „der“ (klein geschrieben) antippen und „Prüfen“ drücken. | zu 1: Vor dem Importieren steht im Fenster „Wohin gehst du? · DE · 1 Lektionen · 2 Übungen“.<br>zu 2: Unter zwei Beispielen steht der Satz „Wir … am Samstag … Kino.“ mit zwei leeren Lücken, darunter in gemischter Reihenfolge fünf Wörter: gehen, geht, gehst, ins, in die. „Prüfen“ ist ausgegraut.<br>zu 3: Jedes Wort springt in die nächste leere Lücke und wird unten blass. „Prüfen“ lässt sich jetzt drücken.<br>zu 4: „geht“ ist wieder frei, die Lücke leer und „Prüfen“ ausgegraut.<br>zu 5: „Alles richtig!“ Beide Lücken sind grün.<br>zu 6: Der zweite Satz ist „… Mann und … Sohn lesen.“ Die erste Lücke wird rot, die zweite grün.<br>Automatisiert: `e2e/dexie/cloze-tiles.spec.ts` (Schritt 3 bis 6 in drei Fensterbreiten), `e2e/dexie/lesson-import-export.spec.ts` (das Importieren).<br>Nur von Hand: ob Wörter und Lücken auf einem echten Handy gut zu treffen sind und nichts über den Rand ragt. | | |
 | TC-0925 | Freitext mit Groß-/Kleinschreibung (learn-content-engine#242): Nur Übungen, die es ausdrücklich verlangen, werten Groß/Klein. Im Set Englisch A1 (für Deutschsprachige) Lektion 03 "Artikel und Pronomen" die Übung "Übersetze 'Ich bin Anna.' (Achte auf das große 'I'!)" öffnen und `i am Anna` tippen -> falsch, mit "Fast! Achte auf:"-Hinweis und der Lösung `I am Anna`. `I am Ana` (ein Tippfehler, richtige Großschreibung) -> richtig. `I am Anna` -> richtig. Gegenprobe: eine andere Freitext-Übung ohne diese Vorgabe komplett kleingeschrieben beantworten -> weiterhin richtig. | | | |
 | TC-0124 | Picture Choice: Kacheln GLEICHE Höhe | | | |
 | TC-0125 | Antwort-Reihenfolge gemischt (#2317): eine Bildauswahl (picture_choice) mehrfach in verschiedenen Lektionen öffnen - die richtige Kachel steht NICHT immer an derselben Stelle (früher durchgängig die erste). Innerhalb EINER Sitzung bleibt die Reihenfolge stabil (kein Springen beim erneuten Ansehen derselben Übung). Ein richtiger Fingertipp wird weiterhin als richtig, ein falscher als falsch gewertet (Bewertung + Wiederholungsfortschritt inhaltsbasiert, nicht positionsbasiert). Gleiches gilt für die Optionen in ext:al-graded-quiz und ext:al-reading-comprehension. iOS PWA/Standalone: dieselbe Prüfung auf dem zum Home-Bildschirm hinzugefügten Web-App-Icon durchführen. | | | |
-| TC-0126 | Zuordnung + Wort-Kacheln gemischt (#2371, #2372): eine Zuordnungsübung mehrfach öffnen (verschiedene Übungen/Besuche) - das erste Element links gehört NICHT durchgängig zum letzten rechts (früher praktisch immer umgekehrte Reihenfolge); beide Spalten erscheinen unabhängig gemischt. Bei Wort-Kacheln steht das erste Lösungswort NICHT durchgängig hinten in der Kachelleiste. Innerhalb EINER Übungsansicht bleibt die Reihenfolge stabil. Richtige Paare/Sätze werden weiterhin richtig gewertet (Bewertung inhaltsbasiert, nicht positionsbasiert). iOS PWA/Standalone: dieselbe Prüfung auf dem zum Home-Bildschirm hinzugefügten Web-App-Icon durchführen. | | | |
+| TC-0126 | Zuordnung + Wort-Kacheln gemischt (#2371, #2372): eine Zuordnungsübung mehrfach öffnen (verschiedene Übungen/Besuche) - das erste Element links gehört NICHT durchgängig zum letzten rechts (früher praktisch immer umgekehrte Reihenfolge); die linke Spalte behält die Reihenfolge der Lektion, nur die rechte ist gemischt (#2882). Bei Wort-Kacheln steht das erste Lösungswort NICHT durchgängig hinten in der Kachelleiste. Innerhalb EINER Übungsansicht bleibt die Reihenfolge stabil. Richtige Paare/Sätze werden weiterhin richtig gewertet (Bewertung inhaltsbasiert, nicht positionsbasiert). iOS PWA/Standalone: dieselbe Prüfung auf dem zum Home-Bildschirm hinzugefügten Web-App-Icon durchführen. | | | |
 | TC-0127 | Zuordnung: KEIN Tipp-Knopf (#2443, ersetzt #2390): eine Zuordnungsübung öffnen. Über den Spalten erscheint KEIN "Tipp anzeigen"-Knopf, und es wird dafür KEIN XP abgezogen. Grund: bei Zuordnung stehen alle Wörter beider Spalten vollständig auf dem Bildschirm, ein Anfangsbuchstaben-Hinweis verrät nichts. Bei Freitext/Cloze/Wort-Kacheln bleibt der Tipp-Knopf wie bisher erhalten. iOS PWA/Standalone: dieselbe Prüfung auf dem zum Home-Bildschirm hinzugefügten Web-App-Icon durchführen. | | | |
 | TC-0128 | Ein Tipp-Aufruf je Übung (#3168): eine Cloze-, eine Freitext- und eine Wort-Kacheln-Übung öffnen, deren Inhalt einen Autoren-Hinweis trägt (Feld `hint`, z. B. Französisch A1, Lektion 1: Freitext "It starts with M.", Wort-Kacheln "Literally 'until the re-seeing' ...", Cloze "Daytime greeting, starts with B."). Vor dem Prüfen gibt es GENAU EINE Tipp-Fläche: den Knopf "Tipp anzeigen −5 XP" über der Eingabe. Unter den Optionen bzw. unter der Eingabe erscheint KEIN Link "Tipp anzeigen?" mehr. Der erste Tipp-Klick zeigt den Autoren-Hinweis wörtlich und zieht XP ab (Kopfzeilen-Abzeichen blinkt rot); weitere Klicks zeigen die erzeugten Stufen (Länge, Anfangsbuchstabe bzw. erste Kachel), jeder erneut gegen XP. Ohne Autoren-Hinweis bleibt der Knopf mit den erzeugten Stufen wie bisher. Nach "Prüfen" ist keine Tipp-Fläche mehr sichtbar. Im Prüfungsmodus erscheint auch der Autoren-Hinweis nicht (kein Tipp im Prüfungsmodus). Dieselbe Prüfung in der Wiederholungssitzung und in der Audio-Kacheln-Übung (Erweiterungstyp). iOS PWA/Standalone: dieselbe Prüfung auf dem zum Home-Bildschirm hinzugefügten Web-App-Icon durchführen. | | | |
 | TC-0129 | Erklärung nach der Antwort (#2991): eine Übung öffnen, deren Inhalt eine Erklärung trägt (Feld `explanation`, z. B. das Fixture `e2e/fixtures/explanation-post-answer.lesson.json` über ein verbundenes Test-Repository). Vor dem Prüfen ist KEINE Erklärung sichtbar. Falsch antworten und prüfen: unter der Übung erscheint der Kasten „Erklärung" AUFGEKLAPPT mit gerendertem Markdown (fette „Regel", die Wort-für-Wort-Liste, die Beispiele). Nächste Übung richtig beantworten: der Kasten erscheint EINGEKLAPPT mit dem Knopf „Warum?"; ein Klick öffnet ihn, „Erklärung ausblenden" schließt ihn wieder. Eine Übung OHNE Erklärung zeigt keinen Kasten. Einstellungen > Lernen > Wiederholung > „Erklärungen anzeigen" ausschalten: der Kasten verschwindet sofort, auch in der laufenden Lektion; einschalten bringt ihn zurück. Im Prüfungsmodus erscheint er nie. Kein XP-Abzug. iOS PWA/Standalone: dieselbe Prüfung auf dem zum Home-Bildschirm hinzugefügten Web-App-Icon durchführen. | | | |
@@ -71,18 +70,16 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0023 Lern-Modi (jeden einmal durchspielen)
 
-> TC-0140, TC-0142, TC-0144, TC-0154, TC-0156, TC-0157, TC-0158, TC-0159 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0140, TC-0142, TC-0144, TC-0146, TC-0150, TC-0154, TC-0156, TC-0157, TC-0158, TC-0159 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0141 | Options-Panel einer EIGENEN Lektion (erstellt, importiert oder "Als Kopie bearbeiten"-Fork): Eintrag "Diese Lektion im Editor bearbeiten" sichtbar; Klick landet im Editor mit genau diesem Set und dieser Lektion vorgeladen (#2766) | | | |
 | TC-0143 | Mentor-Notiz (eigene Lektion): unter jedem Schritt der Button "Mentor-Notiz"; Kategorie + Text speichern, erneutes Öffnen zeigt die Notiz vorausgefüllt, Entfernen löscht sie (#2768) | | | |
 | TC-0145 | Zusammenfassung einer eigenen Lektion mit Notizen: Block "Mentor-Notizen (n)" mit Kategorie, Text, Entfernen je Zeile und dem Editor-Link; ohne Notizen und bei fremden Lektionen erscheint der Block nicht (#2768) | | | |
-| TC-0146 | Heruntergeladene/Analyse-Lektion | Nirgends Mentor-Notiz-UI (#2768) | | |
 | TC-0147 | Editor einer eigenen Lektion mit Mentor-Notizen | Panel „Mentor-Notizen zu dieser Lektion (n)" über dem Wizard; Entfernen einer Notiz aktualisiert Panel, Runner und Zusammenfassung (#2769) | | |
 | TC-0148 | "KI-Vorschlag" je Notiz: mit hinterlegtem Schlüssel erscheint ein kurzer Textvorschlag; ohne Schlüssel der BYOK-Hinweis; leere Antwort zeigt die "nichts Brauchbares"-Meldung (#2769) | | | |
 | TC-0149 | "Optionen"-Button steht in DERSELBEN Zeile wie die Fortschrittsanzeige ("Schritt n von m"), nicht darunter (Desktop: Balken links, Button rechts daneben; Mobile: eng gepackt bzw. sauberer Umbruch, kein Überlappen) (#1942) | | | |
-| TC-0150 | Prüfungsmodus: keine Hilfen, Ergebnis am Ende, 1.5x XP | | | |
 | TC-0955 | Prüfungsmodus mit Bewertungsblock des Sets (#3736, #3740): Repo `astrapi69/adaptive-learner-content-test` verbinden, Standard-Modus Prüfung, eigene Bestehensgrenze 80 %. Pilot-Lektion (`evaluation-pilot-from-de`) mit 7 von 10 richtig: **Bestanden**, Überschrift "Hauptstadt-Prüfung", Hinweis "Bewertet nach den Vorgaben dieses Sets, nicht nach deiner eigenen Bestehensgrenze", Schwelle "(bestanden ab 60%)"; **keine Sterne** und kein Sterne-Lobtext (etwa "Guter Anfang - bleib dran!"), der Punktebalken bleibt. Kontroll-Lektion (`evaluation-pilot-control-from-de`) mit 7 von 10: **Nicht bestanden** gegen die eigenen 80 %, kein Hinweis, Sterne und Lobtext wie bisher. Dieselbe Pilot-Lektion im Übungsmodus: keine Prüfungskarte, Sterne und Zusammenfassung wie bisher. Fortsetzen-Fall (#3742): Pilot-Lektion im Übungsmodus anfangen (einige Antworten), verlassen, Standard-Modus Prüfung, Lektion wieder öffnen: der Dialog sagt "Diese Runde wurde in einem anderen Modus begonnen ...", **kein "Weiter"**, nur "Neu starten"; nach Neu starten steht über der ersten Frage "Prüfung: Ob eine Antwort richtig war, siehst du erst am Ende ...", und 7 von 10 richtig ergibt **Bestanden**. Umgekehrt (Prüfung angefangen, im Übungsmodus geöffnet) ebenfalls kein "Weiter". Eine Prüfung ist eine Sitzung (#3750): Prüfung anfangen, eine Frage beantworten, verlassen, im Prüfungsmodus wieder öffnen: der Dialog sagt "Eine angefangene Prüfung lässt sich nicht fortsetzen ...", kein "Weiter"; nach Neu starten zählen nur die Antworten dieser Sitzung (alle richtig ergibt 10 von 10). Nach "Neu starten" oder "Prüfung wiederholen" lässt sich der Modus wieder wählen, bis die erste Frage beantwortet ist (#3746). In den Einstellungen steht unter der Bestehens-Grenze "Sets mit eigener Bestehensgrenze verwenden stattdessen diese." | | | |
 | TC-0151 | Zeitmodus: Countdown-Balken sichtbar, Farb-Übergang | | | |
 | TC-0152 | Fehler-Modus: nur Fehlerkarten (nach min. 1 Fehler) | | | |
@@ -95,13 +92,10 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0024 Spielmodus (#2844)
 
-> TC-0163, TC-0165, TC-0169, TC-0170 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0163, TC-0164, TC-0165, TC-0166, TC-0167, TC-0169, TC-0170 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0164 | Vorbereitung für alle Detail-Schritte in diesem Abschnitt (#2959): Einstellungen > Lernen > Spielmodus > "Details zum Spielmodus" aufklappen (Standard: eingeklappt); die Detail-Schalter sind nur bei eingeschaltetem Spielmodus bedienbar, also vorher "Spielerische Lektionen" einschalten | | | |
-| TC-0166 | "Einschalten" im Banner: Erfolgs-Toast, Banner verschwindet, der Schalter in den Einstellungen steht danach auf an | | | |
-| TC-0167 | Banner schließen („Nicht mehr anzeigen") | Banner verschwindet und erscheint auch bei der nächsten Lektion nicht wieder; Spielmodus bleibt aus | | |
 | TC-0168 | Spielmodus an | Lob-Phrase bei JEDER richtigen Antwort (nicht nur periodisch), Konfetti/Meilenstein-Overlays erlaubt, unabhängig von der eingestellten Feedback-Intensität | | |
 | TC-0171 | Umschalten wirkt ohne Reload (Change-Event) und verhält sich in beiden Speicher-Modi identisch (localStorage) | | | |
 
@@ -132,13 +126,12 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 #### TS-0027 Spielmodus-Sounds (#2875)
 
-> TC-0187, TC-0188 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0187, TC-0188, TC-0190 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0186 | Settings -> Lernen -> Spielmodus: unter dem Modus-Schalter der Schalter „Spielmodus-Sounds" (Standard aus) mit Hinweistext | | | |
 | TC-0189 | Sounds an, globale Töne AUS | Richtige Antwort klingt (Ton steigt mit der Serie hörbar an), falsche Antwort dumpfer Ton, Checkpoint-Jingle beim Überschreiten, Fanfare beim Lektionsabschluss; Lautstärke folgt dem bestehenden Regler | | |
-| TC-0190 | Spielmodus-Sounds AUS und globale Töne AUS | Alles still; globale Töne AN verhalten sich wie bisher (keine Spielmodus-Fanfare, kein Serien-Anstieg außerhalb des Spielmodus) | | |
 | TC-0191 | Prüfungsmodus + Spielmodus + Sounds | Kein Ton pro Antwort (kein Sofort-Feedback); die Abschluss-Fanfare bleibt erlaubt | | |
 
 #### TS-0028 Feedback-Karte: Lautstärke immer sichtbar + Spielmodus-Hinweis (#2957)
@@ -165,9 +158,10 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 #### TS-0030 Serien-Bonus-XP (#2893, Standard an, nur im Spielmodus)
 
+> TC-0204 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0204 | Einstellungen > Lernen > Spielmodus > Details (Block „XP und Maskottchen", Vorbereitungsschritt #2959): der Schalter „Serien-Bonus-XP" ist standardmäßig AN; das Zahlenfeld „Bonus-XP-Obergrenze pro Lektion" ist bedienbar, klemmt auf 5-20 (Standard 10) und wird beim Ausschalten des Schalters gesperrt | | | |
 | TC-0205 | Spielmodus an, Lektion mit einer Serie von mindestens 3 richtigen Antworten in Folge spielen | In der Zusammenfassung steht neben „Beste Serie: N" ein grünes „+N XP"; die angezeigten Lektions-XP enthalten den Bonus, und das Erreichen der Zusammenfassung schreibt exakt denselben Wert gut (Dashboard-XP steigen um die angezeigte Summe) | | |
 | TC-0206 | Der Bonus zählt ab der DRITTEN Serienantwort (+1 pro weiterer richtiger Antwort in Folge) | Eine falsche Antwort stoppt das Wachstum, eine neue Serie ab 3 zählt weiter | | |
 | TC-0207 | Obergrenze | Mit Deckel 5 und einer langen Serie zeigt die Zusammenfassung höchstens „+5 XP" | | |
@@ -176,11 +170,11 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 #### TS-0031 Arcade-Minispiele (#2887, Standard an, nur im Spielmodus)
 
+> TC-0210, TC-0212 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0210 | Einstellungen > Lernen > Spielmodus > Details (Block „Arcade und Belohnungen", Vorbereitungsschritt #2959): der Schalter „Arcade" ist standardmäßig AN; die Zahlenfelder „Snake-Rundenlänge" (30-120, Standard 60) und „Memory-Paare" (4-12, Standard 8) klemmen und sind bei ausgeschaltetem Schalter gesperrt | | | |
 | TC-0211 | Spielmodus an | Auf dem Dashboard erscheint die Arcade-Karte; „Zur Arcade" öffnet die Spieleliste. Spielmodus an und Arcade-Schalter aus: die Karte bleibt, ohne Knopf, mit einem Hinweis, der den Arcade-Schalter nennt, und Link in die Einstellungen (#3216 Punkt 2). Spielmodus aus: keine Arcade-Karte. Ein direkter Aufruf von /arcade zeigt einen Hinweis, der den ausgeschalteten Schalter nennt (Spielmodus aus, oder Spielmodus an und Arcade-Schalter aus), mit Link in die Einstellungen (#3216) | | |
-| TC-0212 | Lern-Memory (frei) | Set-Auswahl zeigt nur heruntergeladene Sets und ist mit dem zuletzt gelernten Set vorbelegt (#2899), nicht mit dem ersten der Liste; ohne Lernfortschritt bleibt das erste Set vorbelegt; das Brett hat zwei Karten pro Paar (Begriff und Übersetzung aus echten Lektionskarten); ein Paar bleibt offen liegen, ein Fehlversuch zählt hoch und klappt beim nächsten Aufdecken zu; alle Paare gefunden zeigt die Gewinn-Meldung mit Versuchszahl | | |
 | TC-0213 | Snake (gesperrt) | Auf der Spielkarte steht „Für 200 XP freischalten"; mit zu wenig XP ist der Knopf gesperrt (Tooltip); der Kauf braucht ZWEI Klicks (Bestätigungstext), zieht 200 XP ab (Kopfzeilen-XP sinken) und Snake wird dauerhaft spielbar (bleibt nach Reload freigeschaltet und reist im Backup mit) | | |
 | TC-0214 | Snake spielen | Steuerung mit Pfeiltasten/WASD UND Wischgesten; Pause hält Uhr und Schlange an; Futter macht die Schlange länger (+1 Punkt); Wand oder eigener Körper beendet die Runde; Ablauf der Rundenzeit zeigt das Ergebnis (gewonnen ab 5 Punkten); der lokale Bestwert erscheint als reine Anzeige | | |
 | TC-0215 | Spiele vergeben KEINE XP | Kopfzeilen-XP unverändert nach einer gewonnenen Runde | | |
@@ -188,10 +182,11 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 #### TS-0032 Arcade: TicTacToe (#2906, 100-XP-Freischaltung)
 
+> TC-0218 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0217 | Arcade-Spieleliste | Tic-Tac-Toe erscheint zwischen Lern-Memory und Snake, gesperrt mit „Für 100 XP freischalten" (zweistufige Bestätigung wie bei Snake); ein Ticket spielt eine Runde ohne Kauf | | |
-| TC-0218 | Runde | Klick setzt X, kurze „Die App überlegt"-Pause, dann setzt die App O; belegte Felder und die Denk-Pause sind gesperrt | | |
 | TC-0219 | Die KI ist schlagbar | Sie blockt nicht jede Gewinnchance - über mehrere Runden lässt sich gewinnen (drei in einer Reihe hervorgehoben, freundliche Gewinn-Meldung) | | |
 | TC-0220 | Verlieren und Unentschieden | Enden freundlich mit „Neu starten"; keine XP-Vergabe durch das Spiel | | |
 
@@ -208,32 +203,27 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 #### TS-0034 Blitzrunden (#2888, Standard an, nur im Spielmodus)
 
-> TC-0229, TC-0232, TC-0234 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0228, TC-0229, TC-0232, TC-0233, TC-0234 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0228 | Einstellungen > Lernen > Spielmodus > Details (Block „Arcade und Belohnungen", Vorbereitungsschritt #2959): der Schalter „Sonderrunden" ist standardmäßig AN; das Zahlenfeld „Blitzrunden-Karten" klemmt auf 5-20 (Standard 10) und ist bei ausgeschaltetem Schalter gesperrt | | | |
 | TC-0230 | Set komplett (jede Lektion mit mindestens einem Stern) und Fehlerkarten vorhanden | Der Start öffnet die Blitzrunde - Titel „Blitzrunde: {Set}", pro Übung läuft der Countdown-Ring (Ablauf reißt die Serie, nichts wird automatisch abgeschickt), die Übungen stammen aus den fehlerträchtigsten Karten des Sets | | |
 | TC-0231 | Der Zurück-Knopf der Blitzrunde führt zur Set-Übersicht zurück (nicht zu einer Lektion) | | | |
-| TC-0233 | Sonderrunden-Schalter aus ODER Spielmodus aus | Die Blitzrunden-Karte verschwindet komplett | | |
 | TC-0235 | Scoring/SRS | Die Blitzrunde schreibt keine Lektions-Fortschritte; korrigierte Fehlerkarten verbessern wie beim Fehler-Wiederholen nur den SRS-Stand | | |
 
 #### TS-0035 Spiel-Tickets (#2889, Standard an, nur im Spielmodus)
 
-> TC-0238, TC-0246 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0236, TC-0238, TC-0241, TC-0245, TC-0246 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0236 | Einstellungen > Lernen > Spielmodus > Details (Block „Arcade und Belohnungen", Vorbereitungsschritt #2959): der Schalter „Spiel-Tickets" ist standardmäßig AN; das Zahlenfeld „Maximale Tickets" klemmt auf 1-10 (Standard 5) und ist bei ausgeschaltetem Schalter gesperrt | | | |
 | TC-0237 | Lektion mit voller Punktzahl abschließen | Die Zusammenfassung zeigt das Ticket-Banner („Belohnung freigeschaltet ...") mit dem Knopf „Jetzt spielen", der zur Arcade führt | | |
 | TC-0239 | Herzen aktiv (#2878) und Durchlauf ohne Herzverlust beendet | Ein weiteres Ticket (volle Punktzahl + alle Herzen = 2 Tickets) | | |
 | TC-0240 | Streak-Meilensteine (3/7/14/30 Tage) | Beim Erreichen gibt es je ein Bonus-Ticket, jeder Meilenstein nur einmal | | |
-| TC-0241 | Obergrenze | Mehr Tickets als das Maximum lassen sich nicht ansparen; ein durch die Obergrenze blockierter Meilenstein wird nachgereicht, sobald wieder Platz ist | | |
 | TC-0242 | Wiederbesuch der Zusammenfassung einer bereits abgeschlossenen Lektion | KEIN neues Ticket (kein Farmen); „Nochmal üben" mit neuem perfekten Durchlauf verdient regulär | | |
 | TC-0913 | Ticket- und Arcade-Schalter an, Lektion mit einem Fehler | Statt des Banners steht in der Zusammenfassung die Zeile „Diesmal kein Ticket" mit der Regel (ohne Fehler oder alle Herzen); der Wiederbesuch einer abgeschlossenen Lektion nennt „schon abgeschlossen", ein volles Guthaben nennt das Maximum; mit ausgeschaltetem Ticket- oder Arcade-Schalter erscheint keine solche Zeile (#3216) | | |
 | TC-0243 | Korrektur-Runde und Fehler-Wiederholen vergeben keine Tickets | Eine nachträglich korrigierte Lektion wird dadurch nicht „voll bepunktet" | | |
 | TC-0244 | Prüfungsmodus | Volle Punktzahl verdient das Ticket nach derselben Regel | | |
-| TC-0245 | Arcade-Seite und Dashboard-Arcade-Karte zeigen den Ticket-Stand („Tickets: N") | Die Anzeige verschwindet bei ausgeschaltetem Ticket-Schalter | | |
 | TC-0247 | Ticket-Schalter aus | Die Arcade bietet nur den XP-Kauf bzw. bestehende Freischaltungen an | | |
 | TC-0248 | Backup-Export > Wipe > Import | Der Ticket-Stand übersteht die Runde (localStorage-Snapshot) | | |
 

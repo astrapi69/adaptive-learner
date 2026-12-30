@@ -34,8 +34,8 @@ enthüllen, nachdem der Lerner eine Hypothese gebildet hat.
 
 **Stark wenn**: Mustererkennung genau die kognitive
 Fertigkeit ist, die der Lerner aufbauen muss.
-Sprachlernen, Musiktheorie, Schach-Taktik, Machine-Learning-
-Intuition - alle profitieren von induktiver Übung.
+Sprachlernen, Musiktheorie, Schach-Taktik,
+Machine-Learning-Intuition - alle profitieren von induktiver Übung.
 
 **Schwach wenn**: Geschwindigkeit zählt. Der induktive Weg
 ist langsamer als der deduktive, wenn die Regel einfach und
@@ -53,8 +53,8 @@ stellen, die den Lerner gezielt in die klassischen Fallen
 des Themas locken. Dann erklären, *warum* die Falle so
 verführerisch ist.
 
-**Stark wenn**: das Thema bekannte Fallen hat (Subjekt-Verb-
-Kongruenz in langen Sätzen, Off-by-one-Fehler in Schleifen,
+**Stark wenn**: das Thema bekannte Fallen hat
+(Subjekt-Verb-Kongruenz in langen Sätzen, Off-by-one-Fehler in Schleifen,
 verbreitete Fehlschlüsse in Argumentationen). Der Lerner
 profitiert davon, den Zug der Falle zu spüren, bevor er den
 Korrekturmechanismus versteht.
@@ -139,8 +139,8 @@ nicht.
 ## Wie die App jede Methode umsetzt
 
 Die sechs Methoden sind nicht nur Labels. Jede treibt eine
-eigene KI-Persönlichkeit über die **42-Zellen-Prompt-
-Matrix** in `plugins/.../session/prompts.py`: ein Prompt
+eigene KI-Persönlichkeit über die
+**42-Zellen-Prompt-Matrix** in `plugins/.../session/prompts.py`: ein Prompt
 pro (Methode, Schritt)-Paar, sechs Methoden × sieben
 Schritte. Ein deduktives Input öffnet mit der Regel und
 fragt nach Beispielen; ein kontextuelles Input öffnet mit
@@ -157,15 +157,16 @@ Server- und Lokal-Modus.
 Dein Test liefert dir ein 6-Methoden-Profil. Die dominante
 Methode ist, womit neue Sitzungen starten. Aber:
 
-- Der **Sitzungsbewerter** kann pro Zyklus-Schritt
+- Der **Schritt-Bewerter** (Dual-Prompt) kann pro Zyklus-Schritt
   vorschlagen, zu bleiben, vorzurücken oder - selten -
   zurückzugehen.
 - Die **Methodenwechsel-Heuristik** erkennt Stagnation (drei
   Sitzungen flaches Verständnis + hoher Stress) und blendet
-  ein "willst du [andere Methode] probieren?"-Banner ein.
-- Du kannst auf der Sitzungsseite über den Start-Button
-  **manuell** eine Methode wählen. Sinnvoll, wenn du weißt,
-  dass das Thema eine bestimmte Methode verlangt.
+  das Banner "Methodenwechsel empfohlen" in beiden
+  Speicher-Modi ein.
+- Mit einer bestimmten Methode startest du über **Starten** auf einer
+  Karte unter **Geplante Übung** auf dem Dashboard: Die Sitzung läuft
+  dann in der Methode, die die Karte nennt.
 
 Methodenwechsel ist das Ziel, nicht Methodentreue. Ein
 Lerner, der in seiner AdaptiveLearner-Historie fünf der

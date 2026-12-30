@@ -233,8 +233,8 @@ Bedrohungsmodell:
 - Die Daten verlassen das Gerät des Users nie.
 - Der KI-Anbieter IST der einzige Netzwerk-Endpunkt, der den
   Schlüssel jemals sieht.
-- Verschlüsseln in IndexedDB würde entweder einen Passwort-
-  Prompt pro Session bedeuten (UX-feindlich) oder einen
+- Verschlüsseln in IndexedDB würde entweder einen
+  Passwort-Prompt pro Session bedeuten (UX-feindlich) oder einen
   fixen Key in der App (Security-Theater - der Angreifer hat
   das Bundle).
 
@@ -243,8 +243,8 @@ Fernet-Verschlüsselung beim Persistieren
 (`ADAPTIVE_LEARNER_SECRET_KEY`). ApiStorage sieht den Klartext
 nie.
 
-Beide Modi liefern zusätzlich eine Per-Provider-Quellen-
-Zuordnung (`UserSettings.key_source_anthropic | openai |
+Beide Modi liefern zusätzlich eine
+Per-Provider-Quellen-Zuordnung (`UserSettings.key_source_anthropic | openai |
 gemini`), sodass die UI "Key from: secrets.yaml" /
 "environment" / "Settings" rendern kann. Im Dexie-Modus
 kollabiert die Quelle zu `settings` oder `none`, weil die

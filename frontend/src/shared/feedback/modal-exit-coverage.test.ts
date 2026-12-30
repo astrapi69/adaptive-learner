@@ -58,6 +58,7 @@ const MODAL_REGISTRY: Record<string, ExitKind> = {
   "components/content/lessons/BulkDeleteLessonsModal.tsx": "modalshell",
   "components/content/quality/AiValidationDialog.tsx": "modalshell",
   "components/content/quality/QualityCheckDialog.tsx": "modalshell",
+  "components/content/lessons/ImportLessonModal.tsx": "modalshell",
   "components/content/lessons/ImportTableModal.tsx": "modalshell",
   "components/content/share/ShareAsRepoButton.tsx": "modalshell",
   "components/onboarding/MigrationWelcomeDialog.tsx": "modalshell",
@@ -109,7 +110,6 @@ const MODAL_REGISTRY: Record<string, ExitKind> = {
   "components/content/lessons/CombineLessonsDialog.tsx": "raw",
   "components/content/lessons/DeleteLessonFromSetModal.tsx": "raw",
   "components/content/lessons/DeleteLessonModal.tsx": "raw",
-  "components/content/lessons/ImportLessonModal.tsx": "raw",
   "components/content/lessons/SaveOfflineLessonModal.tsx": "raw",
   "components/create-lesson/CardEditor.tsx": "raw",
   "components/create-lesson/CreateLessonDialogs.tsx": "raw",
@@ -126,7 +126,7 @@ const MODAL_REGISTRY: Record<string, ExitKind> = {
  * to 14. Lower this when the next raw dialog moves to a shell — never raise
  * it: a new modal uses a shell, not the raw pattern.
  */
-const RAW_BASELINE = 14;
+const RAW_BASELINE = 13;
 
 /** Strip line + block comments so prose mentions never trip detection. */
 function stripComments(src: string): string {

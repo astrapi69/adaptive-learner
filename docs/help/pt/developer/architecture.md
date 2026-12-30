@@ -41,19 +41,24 @@ contrato:
   `api/client.ts` que comunica com o backend FastAPI.
 - **`dexieStorage`** (local primeiro): pilha IndexedDB completa
   espelhando os modelos SQLAlchemy. As chamadas de IA
-  disparam diretamente do navegador via `storage/ai/ai-providers.ts`.
+  disparam diretamente do navegador via o espaço de nomes
+  `storage/ai/`.
 
-`IStorageService` expõe os seus espaços de nomes (users, projects,
-settings, assessment, session com streaming, tracking, tools,
-curricula, topics, lessons, plugins, system, backup, export,
-subjects, tags, projectTaxonomy, imports, gamification, anki,
-pronunciation, notebooklm). Ambos os backends implementam cada
-método.
+`IStorageService` (`storage/types/core/service.ts`) expõe os seus
+espaços de nomes (users, projects, settings, assessment, session com
+streaming, tracking, tools, curricula, topics, lessons, plugins,
+imports, system, backup, export, subjects, tags, projectTaxonomy,
+gamification, anki, pronunciation, notebooklm, contentLoader,
+lessonProgress, elementErrors, pluginSettings, learningRepo, missions,
+github). Ambos os backends implementam cada método. O `DexieStorage`
+está dividido em módulos por domínio em `storage/dexie/`,
+`storage/gamification/`, `storage/lessons/`, `storage/content/`, etc. -
+não é um único ficheiro gigante.
 
 A fábrica lê `localStorage["adaptive-learner.storage_mode"]`, depois
 `VITE_STORAGE_MODE` (definido pela compilação para GH Pages), e
 depois usa `api` como padrão. Mudar de modo não é uma troca em
-tempo real: a página de Definições persiste a escolha e notifica
+tempo real: a página de Configurações persiste a escolha e notifica
 com um toast de recarregamento necessário.
 
 ## Segredos em três camadas (v1.20.0 / Fase 34)
@@ -67,14 +72,14 @@ Cada chamada de IA percorre a cadeia via
 `services/settings.resolve_api_key`:
 
 1. Variável de ambiente `ADAPTIVE_LEARNER_<PROVIDER>_API_KEY`.
-2. `ai.<provider>.api_key` em
+2. `ai.<provider>.api_key_encrypted` / `ai.<provider>.api_key` em
    `~/.config/adaptive_learner/secrets.yaml`.
 3. Coluna DB desencriptada com Fernet.
 4. `None` - a chamada de IA apresenta um erro na interface.
 
 A atribuição de fonte vive em `UserSettingsOut.key_source_*`
 (enum: `env` / `secrets_yaml` / `settings` / `none`).
-A interface de Definições desativa Guardar / Remover quando a
+A interface de Configurações desativa Guardar / Remover quando a
 fonte é env ou secrets_yaml.
 
 A mesma cadeia aplica-se às substituições `default_model` por
@@ -103,20 +108,20 @@ plugins/adaptive-learner-plugin-<name>/
   ["session"]`.
 - Todos os plugins são gratuitos (MIT). Não existe uma camada de licenciamento.
 
-## Hooks (8 especificações em `backend/app/hookspecs.py`)
+## Hooks (10 especificações em `backend/app/hookspecs.py`)
 
 | Hook | Quando | Primeiro resultado? |
 |---|---|---|
-| `get_assessment_questions(lang)` | Carregamento da página de Avaliação | sim |
-| `calculate_profile(answers)` | Submissão da Avaliação | sim |
+| `get_assessment_questions(lang)` | Carregamento da página de Avaliação | lista |
+| `calculate_profile(answers)` | Submissão da Avaliação | lista |
 | `create_session_prompt(...)` | Cada turno de chat | sim |
 | `ai_complete(messages, model, api_key, max_tokens)` | Chamada de IA padrão | sim (rotas por prefixo de modelo) |
 | `ai_complete_async(...)` | Avaliação paralela em limite de ciclo (v1.5.0) | sim |
 | `ai_complete_stream(...)` | Resposta de sessão em streaming (v1.6.0) | sim |
-| `recommend_method_switch(...)` | Dashboard + Sessão | sim |
+| `recommend_method_switch(...)` | Painel + Sessão | lista |
 | `on_session_complete(session, rating)` | Fim de sessão | broadcast |
-| `get_progress_summary(project_id)` | Widgets do Dashboard | broadcast |
-| `get_tool_recommendations(profile, lang)` | Ferramentas do Dashboard | broadcast |
+| `get_progress_summary(project_id)` | Widgets do Painel | broadcast |
+| `get_tool_recommendations(profile, lang)` | Ferramentas do Painel | broadcast |
 
 ## Fluxo de dados
 
@@ -127,12 +132,16 @@ Interface (React) → IStorageService
             ↓
             Orquestrador de IA → resolve_api_key (env > yaml > BD)
                               → pluginforge → plugin do fornecedor ai_complete*
-                              → SDK Anthropic / OpenAI / Gemini
+                              → SDK Anthropic / OpenAI / Gemini / Perplexity
 ```
 
-Unidirecional. Sem acesso direto à BD a partir dos roteadores (os
-serviços possuem o trabalho SQLAlchemy). Sem código frontend no
-backend.
+Unidirecional. Sem acesso direto à BD a partir dos roteadores. Os
+serviços centrais dos pedidos só chegam à BD através de uma interface
+de **repositório** (`backend/app/repositories/`, composta em
+`deps.py`); o pacote de repositórios não contém HTTP e devolve
+entidades de domínio. Os plugins ainda usam a `Session` do SQLAlchemy
+diretamente (a Fase 2 da migração para repositórios está pendente).
+Sem código frontend no backend.
 
 ## Tratamento de erros
 
@@ -171,17 +180,77 @@ domínio para códigos de estado HTTP. Consulte
   marcador `.adaptive-learner-production`; se um teste o vir, a
   execução aborta com `pytest.exit(returncode=2)`.
 
+## Estrutura do frontend (após a divisão das pastas gigantes)
+
+As pastas estão agrupadas por assunto/domínio, cada uma com um barrel
+(`index.ts`) + reexportação na pasta superior:
+
+```
+frontend/src/
+  api/          cliente FastAPI (o único sítio onde fetch() existe)
+  components/   interface, agrupada por assunto: dashboard/ lesson/ exercises/
+                content/ settings/ nav/ progress/ session/ import/ ...
+  features/     controlo das funcionalidades (useFeatureAvailable, featureConfig)
+  hooks/        hooks React
+  lib/          lógica de negócio, agrupada por domínio: lesson/ srs/ ai/
+                adaptive/ review/ gamification/ content/ learning-path/ ...
+  pages/        componentes de rota + subpastas content/ dashboard/ lesson/
+                learning-path/ onboarding/ system/
+  shared/       componentes reutilizáveis independentes da aplicação
+  storage/      armazenamento duplo; ver a página Camada de armazenamento.
+                Subpastas: dexie/ backup/ content/ gamification/ lessons/ ai/
+                anki/ sync/ services/ types/
+  styles/       design tokens + CSS por tema
+```
+
+## Navegação
+
+A navegação principal é uma única lista tipada
+(`components/nav/nav-targets.ts`), apresentada como entradas agrupadas
+através de um `NavGroup` reutilizável: **Aprender** (Painel, Percurso
+de aprendizagem, Sessão), **Conteúdo** (`/content`), **Progresso**
+(`/progress`), depois Configurações e Ajuda. No desktop aparece como
+barra superior, em larguras estreitas como gaveta de hambúrguer - um
+renderizador, duas apresentações. Uma `BottomTabBar` móvel (Aprender,
+Conteúdo, Percurso de aprendizagem, Progresso, Mais, com uma folha
+inferior Mais para Configurações e Ajuda) é opcional através da
+definição da posição do menu (`useNavPosition`, padrão `"top"`) e
+esconde-se durante as lições e no funil. Várias páginas são centros com
+separadores:
+
+- **Painel** - separadores Visão geral / Atividade / Missões
+  (`DashboardOverviewTab` / `DashboardActivityTab` /
+  `DashboardMissionsTab`; só o separador ativo é montado).
+- **ProgressHub** (`/progress`) - Visão geral / Estatísticas / Meus
+  caminhos.
+- **ContentHub** (`/content`) - Descobrir / Meu conteúdo / Importar /
+  Criar, numa ordem configurável pelo utilizador
+  (`contentTabOrderPref.ts`).
+
+As ligações antigas continuam vivas através de redirecionamentos
+(`/statistics` → `/progress?tab=stats`, `/curriculum` →
+`/progress?tab=paths`, `/discover` → `/content?tab=discover`,
+`/import` → `/content?tab=import`).
+
 ## Temas
 
-5 temas (Classic, Cool Modern, Nord, Notebook, Studio) ×
-claro/escuro = 10 variantes. Variáveis CSS em todo o lado; sem
-Tailwind. Propriedades personalizadas em
-`frontend/src/styles/global.css`. Novos elementos de interface
-DEVEM usar o conjunto de variáveis.
+Design tokens em variáveis CSS determinam todas as propriedades
+visuais - 12 ficheiros de tema (`light`, `dark`, `ocean`, `forest`,
+`high-contrast`, `sepia` + os presets WCAG AA recomendados
+`catppuccin-latte/-mocha`, `supabase`, `graphite`, `soft-pop`,
+`amethyst-haze`) mais um modo `auto` que segue o sistema operativo. O
+conjunto canónico de tokens existe uma vez por tema em
+`frontend/src/styles/themes/theme-*.css`; os tokens independentes do
+tema ficam em `global.css`. **Tailwind CSS v4 + shadcn/ui** estão
+adotados (v1.54.0+, migração gradual): as classes utilitárias consomem
+as variáveis CSS através de uma ponte `@theme`, por isso cada tema muda
+as cores automaticamente. A interface nova usa classes utilitárias do
+Tailwind (apoiadas em tokens); sem cores fixas no código, o que é
+imposto por `no-hardcoded-colors.test.ts`.
 
 ## Mobile / PWA
 
-`@media (max-width: 768px)` é o ponto de corte canonical para
+`@media (max-width: 768px)` é o ponto de corte canónico para
 mobile (gaveta de hamburger, alvos de toque de 44×44, layouts
 empilhados). `@media (max-width: 360px)` é a rede de segurança
 para ecrãs muito estreitos. Estilos de desktop ≥769px sem

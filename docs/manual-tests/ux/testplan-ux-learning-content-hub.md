@@ -42,7 +42,7 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0499 | Einstellungen > Daten: die Karte „Maximale Lektionsgröße" steht direkt unter „Offline-Cache"; die Karte „Pausierte Lektionen auf dem Dashboard" steht direkt über „Nicht verbundene Inhalte" (gibt es keine nicht verbundenen Inhalte, direkt über der Gefahrenzone) | | | |
-| TC-0500 | Einstellungen > Lernen endet mit „Erinnerungen"; beide Karten sind dort nicht mehr | | | |
+| TC-0500 | Einstellungen > Lernen endet mit „Gamification"; beide Karten sind dort nicht mehr | | | |
 | TC-0501 | „Schritte pro Teil" auf 15 setzen, Seite neu laden: der Wert bleibt 15; „Pausierte Lektionen ausblenden, wenn älter als" auf „60 Tage" stellen, neu laden: die Auswahl bleibt „60 Tage" | | | |
 | TC-0502 | Beides im Browser-Modus wiederholen (Einstellungen > Daten > Speichermodus): gleiches Verhalten | | | |
 | TC-0916 | Den Zeitraum auf „7 Tage" stellen: eine vor mehr als 7 Tagen pausierte Lektion fehlt auf der Dashboard-Karte der pausierten Lektionen, ist aber nicht aufgegeben: geöffnet, setzt sie an ihrer Position mit ihren Antworten fort (#3360; die Pause-Zeit per Gerätedatum oder Backup-Datei zurückdatieren) | | | |
@@ -192,16 +192,13 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0079 Discover + Registry (seit v2.2.0)
 
-> TC-0573, TC-0574, TC-0575, TC-0578 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0573, TC-0574, TC-1006, TC-1007, TC-1008, TC-0575, TC-0578 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0572 | Source-Language-Filter als sichtbarer Chip auf erster Ansicht (nicht mehr hinter „Filter" versteckt), „Alle Sprachen" persistiert über Reload (#1699/#1701) | | | |
 | TC-1005 | Kurzer Set-Link für ein Set aus einem empfohlenen Repository, das noch nicht hinzugefügt ist (#3819): `/content/set/ki-einsteiger-from-de` in einem frischen Profil öffnen - die Karte zeigt Titel, Niveau, Lektionsanzahl und „Aus dem Repository KI" sowie den Hinweis, dass Starten das Repository hinzufügt; „Hinzufügen & starten" verbindet das Repository, lädt das Set und öffnet die erste Lektion; danach steht das Repository unter Einstellungen → Daten | | | |
-| TC-1006 | Kurzer Set-Link offline (#3819): mit dem Gerät offline einen Set-Link eines nicht hinzugefügten Repositorys öffnen, dessen Register noch nie geladen wurde - „Set nicht gefunden" erscheint mit dem Hinweis, offline zu sein; online mit einer unbekannten Kennung erscheint der Hinweis nicht | | | |
 | TC-1009 | Kurzer Set-Link in einer veralteten App (#3819): in der installierten App (Browser-Modus) mit einem älteren Stand, während ein neuerer ausgeliefert ist, einen Set-Link öffnen, den dieser Stand nicht auflöst - unter „Set nicht gefunden" erscheint „Eine neue Version ist verfügbar" mit „Aktualisieren", auch wenn das Update-Banner zuvor mit „Später" geschlossen wurde; „Aktualisieren" lädt dieselbe Adresse neu und das Set erscheint; ist die App aktuell oder das Gerät offline, erscheint der Hinweis nicht | | | |
-| TC-1007 | Teilen gibt den kurzen Link, wo der Empfänger ihn auflösen kann (#3819): ein offizielles Set und ein Set eines hinzugefügten empfohlenen Repositorys teilen - der Dialog zeigt `…/content/set/<id>` und den Hinweis, dass der Link gültig bleibt, solange das Set seine Kennung behält; ein Set eines eigenen, nicht empfohlenen Repositorys zeigt `…/add-repo?repo=<owner>/<repo>&set=<id>` (ohne `branch=main`) und den Hinweis zu öffentlichen Repositorys | | | |
-| TC-1008 | Ein vor #3819 geteilter Link mit `url=` (`/add-repo?url=<owner>%2F<repo>&branch=main`) öffnet weiterhin den Dialog „Repository hinzufügen" mit dem richtigen Repository | | | |
 | TC-0576 | Manifest-Fallback für eigene Repos ohne search-index.json (#2562): eigenes Repo über Settings → Daten → „Repository hinzufügen" verbinden, das NIE mit dem Engine-Generator gebaut wurde (kein search-index.json an der Wurzel) - Sets erscheinen trotzdem in Entdecken; sobald mehr als eine Quelle beiträgt, erscheint der Filter „Quelle" (vorher fehlte er bei nur einer beitragenden Quelle) | | | |
 | TC-0577 | „Als Repository teilen" (#2376): ein Set mit Qualitätsmängeln (z. B. Zuordnungsübung mit doppeltem linkem Wert) wird beim ersten Klick NICHT gepusht - die Mängelliste erscheint, der Button wechselt auf „Trotzdem exportieren"; erst der zweite Klick exportiert | | | |
 | TC-0914 | „Als Repository teilen" (#3222): ein Set, dessen Lektion eine Engine-Regel ohne eigene App-Formulierung verletzt (z. B. eine Multiple-Choice-Übung mit ZWEI als richtig markierten Optionen), listet den Befund mit Regel-ID (E-MC-ONE-CORRECT), JSON-Pfad und Engine-Meldung; ein Hinweis (z. B. eine ungenutzte Karte, W-CARD-UNUSED) erscheint gelb und blockiert das Teilen nicht | | | |
@@ -220,8 +217,8 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
 |----|---------|---------------------|----|----------------------------------|
-| TC-1057 | **Eigenes Set vom iPhone senden ([#4249](https://github.com/astrapi69/adaptive-learner/issues/4249))**<br>Du brauchst: ein iPhone (Safari oder die installierte App), ein zweites Gerät und ein eigenes Set unter „Meine Lektionen“. Keins da? Lege mit TC-1071 eins an (Schritt 1 und 2).<br>1. „Inhalte“ > „Importieren“ öffnen und unter „Meine Lektionen“ beim eigenen Set auf „Senden“ tippen.<br>2. Im Teilen-Menü eine Mail oder einen Messenger wählen und die Datei an dich selbst schicken.<br>3. Die Datei auf dem zweiten Gerät speichern. Liegt am Mac danach nur ein Ordner da, hat Safari sie ausgepackt: Nimm dort Chrome oder Firefox. Dann in der App „Inhalte“ > „Importieren“ > „Lektion importieren“ öffnen, die Datei wählen und „Importieren“ drücken.<br>4. Auf dem iPhone noch einmal auf „Senden“ tippen und das Teilen-Menü schließen, ohne etwas zu wählen. | zu 1: Das Teilen-Menü des iPhones öffnet sich mit einer Datei, deren Name auf `-set.zip` endet.<br>zu 3: Das Set steht unter „Meine Lektionen“, mit gleichem Titel und allen Lektionen.<br>zu 4: Es passiert nichts: kein Download, keine Meldung.<br>Automatisiert: `e2e/dexie/send-set.spec.ts` (welche Datei das Teilen-Menü bekommt), `frontend/src/lib/share/share-file.test.ts` (Schließen ohne Auswahl).<br>Nur von Hand: das echte Teilen-Menü und die Ankunft auf dem zweiten Gerät. Der Testbrowser hat kein Teilen-Menü. | | |
-| TC-1066 | **Eigenes Set von Android senden ([#4276](https://github.com/astrapi69/adaptive-learner/issues/4276))**<br>Du brauchst: ein Android-Handy mit Chrome und Brave (oder Edge), ein zweites Gerät und ein eigenes Set unter „Meine Lektionen“. Keins da? Lege mit TC-1071 eins an (Schritt 1 und 2).<br>1. In Chrome „Inhalte“ > „Importieren“ öffnen und unter „Meine Lektionen“ beim eigenen Set auf „Senden“ tippen.<br>2. Im Teilen-Menü eine Mail oder einen Messenger wählen und die Datei an dich selbst schicken.<br>3. Die Datei auf dem zweiten Gerät speichern. Dort in der App „Inhalte“ > „Importieren“ > „Lektion importieren“ öffnen, die Datei wählen und „Importieren“ drücken.<br>4. Auf dem Handy noch einmal auf „Senden“ tippen und das Teilen-Menü schließen, ohne etwas zu wählen.<br>5. Die App in Brave öffnen, dort ein eigenes Set anlegen und Schritt 1 wiederholen. | zu 1: Das Teilen-Menü von Android öffnet sich mit einer Datei, deren Name auf `-set.txt` endet. Chrome gibt keine ZIP-Dateien weiter, darum die Endung `.txt`.<br>zu 3: Das Set steht unter „Meine Lektionen“, mit gleichem Titel, gleicher Sprache (dem Kürzel vor der Zahl der Lektionen) und allen Lektionen.<br>zu 4: Es passiert nichts: kein Download, keine Meldung.<br>zu 5: Dasselbe Ergebnis wie bei Schritt 1.<br>Automatisiert: `e2e/dexie/send-set.spec.ts` (Datei und Wiedereinlesen), `frontend/src/lib/share/share-file.test.ts` (Schließen ohne Auswahl).<br>Nur von Hand: das echte Teilen-Menü in beiden Browsern und die Ankunft auf dem zweiten Gerät. | | |
+| TC-1057 | **Eigenes Set vom iPhone senden ([#4249](https://github.com/astrapi69/adaptive-learner/issues/4249))**<br>Du brauchst: ein iPhone (Safari oder die installierte App), ein zweites Gerät und ein eigenes Set unter „Meine Lektionen“. Keins da? Lege mit TC-1071 eins an (Schritt 1 und 2).<br>1. „Inhalte“ > „Importieren“ öffnen und unter „Meine Lektionen“ beim eigenen Set auf „Senden“ tippen.<br>2. Im Teilen-Menü eine Mail oder einen Messenger wählen und die Datei an dich selbst schicken.<br>3. Die Datei auf dem zweiten Gerät speichern. Liegt am Mac danach nur ein Ordner da, hat Safari sie ausgepackt: Nimm dort Chrome oder Firefox. Dann in der App „Inhalte“ > „Importieren“ > „Lektion importieren“ öffnen, die Datei wählen und „Importieren“ drücken, dann „Schließen“.<br>4. Auf dem iPhone noch einmal auf „Senden“ tippen und das Teilen-Menü schließen, ohne etwas zu wählen. | zu 1: Das Teilen-Menü des iPhones öffnet sich mit einer Datei, deren Name auf `-set.zip` endet.<br>zu 3: Das Set steht unter „Meine Lektionen“, mit gleichem Titel und allen Lektionen.<br>zu 4: Es passiert nichts: kein Download, keine Meldung.<br>Automatisiert: `e2e/dexie/send-set.spec.ts` (welche Datei das Teilen-Menü bekommt), `frontend/src/lib/share/share-file.test.ts` (Schließen ohne Auswahl).<br>Nur von Hand: das echte Teilen-Menü und die Ankunft auf dem zweiten Gerät. Der Testbrowser hat kein Teilen-Menü. | | |
+| TC-1066 | **Eigenes Set von Android senden ([#4276](https://github.com/astrapi69/adaptive-learner/issues/4276))**<br>Du brauchst: ein Android-Handy mit Chrome und Brave (oder Edge), ein zweites Gerät und ein eigenes Set unter „Meine Lektionen“. Keins da? Lege mit TC-1071 eins an (Schritt 1 und 2).<br>1. In Chrome „Inhalte“ > „Importieren“ öffnen und unter „Meine Lektionen“ beim eigenen Set auf „Senden“ tippen.<br>2. Im Teilen-Menü eine Mail oder einen Messenger wählen und die Datei an dich selbst schicken.<br>3. Die Datei auf dem zweiten Gerät speichern. Dort in der App „Inhalte“ > „Importieren“ > „Lektion importieren“ öffnen, die Datei wählen und „Importieren“ drücken, dann „Schließen“.<br>4. Auf dem Handy noch einmal auf „Senden“ tippen und das Teilen-Menü schließen, ohne etwas zu wählen.<br>5. Die App in Brave öffnen, dort ein eigenes Set anlegen und Schritt 1 wiederholen. | zu 1: Das Teilen-Menü von Android öffnet sich mit einer Datei, deren Name auf `-set.txt` endet. Chrome gibt keine ZIP-Dateien weiter, darum die Endung `.txt`.<br>zu 3: Das Set steht unter „Meine Lektionen“, mit gleichem Titel, gleicher Sprache (dem Kürzel vor der Zahl der Lektionen) und allen Lektionen.<br>zu 4: Es passiert nichts: kein Download, keine Meldung.<br>zu 5: Dasselbe Ergebnis wie bei Schritt 1.<br>Automatisiert: `e2e/dexie/send-set.spec.ts` (Datei und Wiedereinlesen), `frontend/src/lib/share/share-file.test.ts` (Schließen ohne Auswahl).<br>Nur von Hand: das echte Teilen-Menü in beiden Browsern und die Ankunft auf dem zweiten Gerät. | | |
 | TC-1058 | **„Senden“ in einem Browser ohne Teilen-Menü ([#4249](https://github.com/astrapi69/adaptive-learner/issues/4249))**<br>Du brauchst: Firefox am Computer und ein eigenes Set unter „Meine Lektionen“. Keins da? Lege mit TC-1071 eins an (Schritt 1 und 2).<br>1. „Inhalte“ > „Importieren“ öffnen und unter „Meine Lektionen“ den Knopf „Senden“ ansehen.<br>2. Mit der Maus auf „Senden“ zeigen und zwei Sekunden warten.<br>3. „Senden“ anklicken. | zu 1: „Senden“ ist da, aber ausgegraut.<br>zu 2: Ein Hinweis erscheint: „Dieser Browser bietet kein Teilen-Menü für Dateien. Nutze stattdessen Exportieren.“<br>zu 3: Es passiert nichts.<br>Automatisiert: `e2e/dexie/send-set.spec.ts` (der Knopf ist ausgegraut, und der Mauszeiger trifft den Knopf mit dem Hinweistext).<br>Nur von Hand: ob der Hinweis beim Zeigen wirklich erscheint. Den Hinweis zeichnet der Browser, der Test sieht ihn nicht. | | |
 
 ### TS-0149 Statistik: Behalten bei fälliger Wiederholung (#4255)
@@ -392,7 +389,7 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0089 Update-Schutz: kein stiller Fortschrittsverlust beim Set-Update (#2128)
 
-> TC-0646, TC-0647, TC-0653 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0646, TC-0647, TC-0653, TC-0659 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 > Ort: Meine Inhalte, ein bereits GELERNTES Set (Fortschritt + Wiederholungskarten
 > vorhanden), für das ein Update verfügbar ist. In BEIDEN Speichermodi prüfen.
@@ -413,12 +410,12 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0654 | AUTH-05: Übungskennung selbst geändert (nicht nur die Antwort) - z. B. eine Übung ohne `stable_id` wird beim Update umbenannt (Slug-Wechsel). Die Zählung im Haken „Gelernten Fortschritt übernehmen" schließt diesen Fall mit ein (kombinierte Zahl aus Übungs- und Element-Ebene); die lesbare Vorschauliste zeigt weiterhin nur Antworttext-Paare, keine rohen Übungs-Slugs. Nach Bestätigen mit Haken: die Wiederholkarte bleibt unter der NEUEN Übungskennung erhalten, kein Neustart bei null. | | | |
 | TC-0655 | Auto-Sync (24h, verbundenes Nutzer-Repo): Es wird WEDER aktualisiert NOCH etwas übernommen. Die Zuordnung darf nur im manuellen Dialog entstehen. | | | |
 | TC-0656 | Zweimal hintereinander bestätigen (Update erneut anstossen): keine doppelte Übernahme, keine Fehlermeldung (idempotent). | | | |
-| TC-0657 | Sicherung vorher: Der Hinweis auf eine Sicherung ist ein Angebot, kein Zwang - das Update lässt sich auch ohne Sicherung bestätigen. | | | |
 | TC-0658 | iOS-Standalone (PWA): Dialog samt Paar-Liste und Haken ist vollständig lesbar und bedienbar (Liste läuft nicht aus dem Dialog, der Haken ist antippbar), Übernahme funktioniert im Dexie-Modus genauso. | | | |
-| TC-0659 | Sprache prüfen (#2160): der Bestätigungstext erscheint in der App-Sprache (nicht englisch), in mehreren Sprachen stichprobenartig (de/ja/ko/el/hi). | | | |
 | TC-0660 | Erst-Prägung (engine#91, Element-Ebene): Set, dessen Paare/Lücken/Optionen erstmals eine stable_id erhalten, Inhalt sonst unverändert oder im selben Update mitkorrigiert. Der Übergang wird wie eine normale, sicher zuordenbare Korrektur behandelt, nicht als „nicht zuordenbar" gemeldet. Fortschritt bleibt bei bestätigter Übernahme erhalten. | | | |
 
 ### TS-0090 Ausmusterung: archivierter Fortschritt bei retired_ids (#2188)
+
+> TC-0665 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 > Ort: Inhalte-Seite, Set mit Lernfortschritt, dessen Update im Set-Manifest
 > `retired_ids` deklariert (Autor hat Übungen bewusst ausgemustert). In BEIDEN
@@ -433,9 +430,10 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0662 | Nur-Ausmusterungs-Update (keine sonstigen Identitäts-Änderungen): KEIN Warndialog (#2128) - die Ausmusterung ist erklärt, nicht brechend; das Update läuft durch, nur der Hinweis-Toast erscheint. | | | |
 | TC-0663 | Nach dem Update: die ausgemusterten Elemente erscheinen NICHT mehr in der Wiederholungs-Warteschlange und zählen NICHT mehr in die „N fällig"-Zahl. | | | |
 | TC-0664 | Update erneut anstoßen: kein zweiter Toast, keine Doppel-Archivierung (idempotent; Zahl wäre 0, kein Hinweis). | | | |
-| TC-0665 | Sprache prüfen: der Hinweis erscheint in der App-Sprache (de/ja/ko stichprobenartig). | | | |
 
 ### TS-0146 Set, das seine Quelle nicht mehr anbietet (#4148)
+
+> TC-1044, TC-1046, TC-1047 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 > Ort: Inhalte-Seite, ein heruntergeladenes Set mit Lernfortschritt, das seine
 > Quelle aus ihrem Manifest entfernt hat (zum Beispiel ein eigenes Test-Repo,
@@ -446,16 +444,13 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-1044 | Inhalte-Seite öffnen, während die Quelle erreichbar ist: EIN Hinweis-Toast nennt das Set mit Titel („"…" wird von seiner Quelle nicht mehr angeboten. …"); bei mehreren Sets nennt er die Anzahl. | | | |
 | TC-1045 | Das Set steht weiter in der Liste, lässt sich öffnen und spielen; sein Lernfortschritt und seine Wiederholungskarten sind unverändert da. | | | |
-| TC-1046 | Seite neu laden und „Aktualisieren" drücken: kein zweiter Hinweis. | | | |
-| TC-1047 | Offline oder mit nicht erreichbarer Quelle (Netz aus): kein Hinweis, das Set bleibt unverändert in der Liste. | | | |
 | TC-1048 | Datensicherung exportieren, Daten löschen, Sicherung importieren: das Set ist wieder da, mit Lektionen und Fortschritt; der Hinweis kommt nicht erneut. | | | |
 | TC-1049 | Sprache prüfen: der Hinweis erscheint in der App-Sprache (de/ja/el stichprobenartig). | | | |
 
 ### TS-0091 Wiederherstellung: Wiederholungsfortschritt nach ja/ko/zh-Korrektur (#2161)
 
-> TC-0671 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0671, TC-0677 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 > Ort: Dashboard (Übersicht). Hintergrund: die drei A1-Sets Japanisch, Koreanisch
 > und Chinesisch wurden im Juli 2026 mit einer Umschrift-Korrektur neu
@@ -473,11 +468,11 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0669 | „Sicherung erstellen" -> es wird dieselbe .alb-Datei wie unter Settings → Daten erzeugt (Toast mit Dateiname). | | | |
 | TC-0670 | „Wiederholungskarten neu verknuepfen" -> beziffertes Ergebnis („N neu verknuepft, N bereits korrekt"). Danach verschwindet der Hinweis für dieses Set (kein erneutes Nachfragen). | | | |
 | TC-0672 | Teil-Wiederherstellung: falls ein Set nach der Korrektur erneut geändert wurde, werden nicht zuordenbare Karten als Anzahl gemeldet und unverändert gelassen (nicht still verworfen). | | | |
+| TC-1076 | Nach der Korrektur wurde die Lektion erneut geändert, KEINE Karte des Sets passt noch: Der Hinweis „Wiederholungskarten passen nicht mehr …" erscheint und nennt die Anzahl. „Verstanden" antippen und die App neu laden. | Der Hinweis bleibt weg; er kommt erst wieder, wenn weitere Karten betroffen sind. „Set neu beginnen" bleibt möglich. | | |
 | TC-0673 | „Set neu beginnen" -> Inline-Rückfrage, erst nach Bestätigung werden Fortschritt + Wiederholungskarten dieses Sets entfernt; danach ist der Hinweis für das Set weg. | | | |
 | TC-0674 | Kein Doppel-Mapping / keine verwaisten Zeilen: nach dem Neu-Verknuepfen keine Wiederholung auf einer falschen Karte, keine doppelten Karten. | | | |
 | TC-0675 | Backup-Verhalten: eine VOR der Wiederherstellung erstellte Sicherung importieren -> die alten (verwaisten) Keys sind wieder da, der Hinweis erscheint erneut und lässt sich erneut anwenden. | | | |
 | TC-0676 | iOS-Standalone (PWA): gleicher Ablauf, Hinweis + beide Aktionen funktionieren. | | | |
-| TC-0677 | Sprache prüfen: Hinweis- und Ergebnistexte erscheinen in der App-Sprache (nicht englisch), stichprobenartig in mehreren Sprachen (de/ja/ko/el/hi). | | | |
 
 #### TS-0092 Zustand herstellen (Voraussetzung für den Test)
 

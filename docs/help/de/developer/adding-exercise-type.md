@@ -3,8 +3,8 @@
 Das kanonische Modell wird **nicht** auf Vorrat erweitert. Ein neuer
 Aufgabentyp kommt nur, wenn konkreter Content ihn braucht - und dann als eine
 kleine, additive PR. Dies ist das verbindliche Rezept, abgeleitet aus der
-realen `cloze`/`select`-Multiple-Choice-Arbeit (#1342) und der EXP-039-
-Schema-Pipeline.
+realen `cloze`/`select`-Multiple-Choice-Arbeit (#1342) und der
+EXP-039-Schema-Pipeline.
 
 Bevor du beginnst: prüfe, ob es wirklich ein neuer **Typ** ist und nicht eine
 Darstellungsform oder eine Konvention, die der

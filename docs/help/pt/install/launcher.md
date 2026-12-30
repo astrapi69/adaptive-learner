@@ -10,14 +10,36 @@
 
 O launcher de desktop é a forma mais fácil de correr o Adaptive Learner
 **com o seu próprio backend** no teu computador. É uma pequena janela que
-faz tudo o resto por ti: verifica se o Docker está a correr, descarrega e
-constrói a imagem da aplicação no primeiro arranque (uma única vez, 5-10
-minutos é normal), inicia os containers e depois abre a aplicação no teu
-browser em `http://localhost:8501`. A partir da mesma janela também podes
-parar a aplicação, mudar a porta ou desinstalar tudo.
+faz tudo o resto por ti: verifica se o Docker está a correr, descarrega
+no primeiro arranque a imagem pronta da aplicação a partir do registo do
+GitHub (cerca de 110-120 MB, alguns minutos numa ligação normal - nada é
+construído no teu computador), inicia o container e depois abre a
+aplicação no teu browser em `http://localhost:8501`. A partir da mesma
+janela também podes parar a aplicação, mudar a porta, atualizar ou
+desinstalar tudo.
+
+## As três formas de instalar
+
+| Forma | Para quem | O que acontece |
+|-------|-----------|----------------|
+| **Launcher (padrão)** | Toda a gente | Descarrega a imagem publicada de `ghcr.io/astrapi69/adaptive-learner` e executa-a. Esta página. |
+| **Sem registo (arquivo)** | Computadores sem acesso ao registo | Previsto para uma versão futura: um arquivo de imagem por arquitetura, ao lado do launcher na página da release, que se instala sob a referência fixada, em vez de ser descarregado do registo. Ainda não é disponibilizado - neste momento nenhuma página de release traz este arquivo. |
+| **A partir do código-fonte (programadores)** | Quem constrói a aplicação | Clonar o repositório e depois `install.sh` ou a stack do Compose. Constrói localmente; esta release não muda nada aqui. |
+
+O **programa descarregado não tem, de propósito, ícone na área de
+notificação**: aí, fechar a janela termina sempre o launcher. A própria
+aplicação continua a correr no Docker e volta a estar disponível logo no
+arranque seguinte. Só uma instalação a partir do código-fonte pode
+acrescentar o ícone, e nesse caso fechar a janela minimiza para o ícone
+em vez de terminar.
 
 A porta é por predefinição **8501** e pode ser alterada na janela do
-launcher; se estiver ocupada, o launcher recorre a uma porta livre.
+launcher. Se estiver ocupada, o launcher diz "A porta 8501 está
+ocupada." e não inicia a aplicação: introduz outra porta (1024 ou
+superior), clica em **Aplicar porta** e tenta de novo. Se
+usas o modo de armazenamento no browser, mudar a porta muda também o
+sítio onde estão os teus dados - vê [Mudar a porta](changing-the-port.md)
+antes de o fazeres.
 
 ## Quem consegue aceder à aplicação
 
@@ -27,16 +49,18 @@ as tuas chaves de fornecedores de IA. Visível na rede, qualquer
 dispositivo dessa mesma rede - uma LAN de escritório, o wi-fi de um
 hotel ou de uma conferência - poderia simplesmente abri-la e usá-la.
 
-Aceder a partir de outro dispositivo, por exemplo do telemóvel na tua
-própria rede, continua a ser possível, mas passa a ser uma decisão
+O launcher descarregado inicia sempre a aplicação desta forma e não tem
+nenhuma definição para o alterar. Aceder a partir de outro dispositivo,
+por exemplo do telemóvel na tua própria rede, exige uma instalação a
+partir do código-fonte (`install.sh` ou Docker Compose) e é uma decisão
 consciente: define `ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0` no ficheiro
-`.env`. Faz isso apenas numa rede em que confias e lembra-te de que
+`.env` dela. Faz isso apenas numa rede em que confias e lembra-te de que
 todos os que lá estiverem passam a ter o mesmo acesso que tu.
 
 ## Pré-requisito: Docker - o launcher verifica-o sozinho
 
 O launcher requer um Docker em execução, porque a própria aplicação corre
-como um grupo de containers. **Não** precisas de verificar nada
+num container. **Não** precisas de verificar nada
 manualmente: no arranque, o próprio launcher verifica se o Docker está
 instalado e a correr, encontra também um Docker que corra sob um contexto
 de Docker diferente (como o Docker Desktop para Linux ou o Docker
@@ -49,10 +73,10 @@ As mensagens do launcher e o que significam:
 | Mensagem | Significado | Solução |
 |----------|-------------|---------|
 | "O Docker não está instalado (docker não está no PATH)." | O comando `docker` não foi encontrado. | [Instalar o Docker Desktop](docker-desktop.md). O launcher mostra o link de instalação diretamente. |
-| "O Docker está instalado mas não iniciado." ou "O Docker não está a correr. Contexto verificado '...' (...): ..." | O serviço do Docker não está a correr neste momento; a forma detalhada indica o contexto verificado, o socket e o erro original do Docker. | Clica no botão **"Iniciar o Docker"** no launcher (Linux) ou abre o Docker Desktop (macOS/Windows), depois **"Tentar novamente"**. |
-| "O Docker está instalado, mas não tens permissão." | O teu utilizador não está no grupo `docker` (Linux). | O launcher mostra o comando exato; termina e reinicia a sessão a seguir. |
-| "O Docker não está a responder." | O Docker está muito provavelmente ainda a arrancar (típico logo após abrir o Docker Desktop). | Espera um momento, depois **"Tentar novamente"**. |
-| "O Docker está a correr através do contexto '...' - o contexto ativo estava inacessível, o launcher ligou-se automaticamente." | Apenas informativo: o Docker corria sob um contexto diferente, o launcher encontrou-o e usa-o. | Nada a fazer. |
+| "O Docker está instalado mas não iniciado." ou "O Docker não está em execução. Contexto verificado '...' (...): ..." | O serviço do Docker não está a correr neste momento; a forma detalhada indica o contexto verificado, o socket e o erro original do Docker. | Clica no botão **"Iniciar Docker"** no launcher (Linux) ou abre o Docker Desktop (macOS/Windows), depois **"Verificar novamente"**. |
+| "O Docker está em execução, mas o seu usuário não tem permissão ..." | O teu utilizador não está no grupo `docker` (Linux). | O launcher mostra o comando exato; termina e reinicia a sessão a seguir. |
+| "O Docker não está respondendo." | O Docker está muito provavelmente ainda a arrancar (típico logo após abrir o Docker Desktop). | Espera um momento, depois **"Verificar novamente"**. |
+| "O Docker está em execução através do contexto '...' - o contexto ativo estava inacessível, o launcher conectou-se automaticamente." | Apenas informativo: o Docker corria sob um contexto diferente, o launcher encontrou-o e usa-o. | Nada a fazer. |
 | "O Docker Desktop está instalado mas não está no PATH." | A aplicação Docker Desktop está lá, mas a sua ferramenta de linha de comandos (ainda) não está acessível. | Inicia o Docker Desktop através do botão do launcher e espera um pouco. |
 
 A deteção de contexto com mensagens detalhadas vem incluída na versão do
@@ -129,8 +153,8 @@ Ciladas conhecidas:
   automaticamente, abre `http://localhost:8501` manualmente (ou a porta
   indicada na janela do launcher). Por omissão a aplicação escuta apenas
   em `127.0.0.1`, pelo que só é acessível a partir deste computador;
-  outros dispositivos só lhe acedem se ativares deliberadamente o acesso
-  pela rede - ver "Quem consegue aceder à aplicação" acima.
+  outros dispositivos só lhe acedem com uma instalação a partir do
+  código-fonte e com o acesso pela rede que tenhas ativado nela - ver "Quem consegue aceder à aplicação" acima.
 
 ## macOS
 
@@ -161,6 +185,13 @@ Ciladas conhecidas:
    garantia: o sistema não te consegue confirmar a origem do ficheiro;
    uma soma coincidente consegue.
 
+> **Nota para utilizadores técnicos.** `xattr -d com.apple.quarantine <file>`
+> também remove o bloqueio a partir da linha de comandos. De propósito,
+> NÃO é esse o caminho indicado acima: ensinar as pessoas a eliminar um
+> aviso de malware com um comando no terminal é exatamente o que um
+> atacante pede a uma vítima. Usa-o só se percebes o que faz e já
+> verificaste o checksum.
+
 ## Windows
 
 1. Verifica o checksum (PowerShell, ambos os ficheiros na mesma pasta):
@@ -176,14 +207,32 @@ Ciladas conhecidas:
    arranque, o SmartScreen avisa ("O Windows protegeu o seu PC"): clica
    em **Mais informações**, depois em **Executar mesmo assim**.
 
+## Limpar restos antigos
+
+Quando o launcher encontra containers ou imagens que sobraram de uma
+instalação anterior, oferece **Limpar agora**. Isso liberta espaço em
+disco. O teu progresso mantém-se: a aplicação instalada pelo launcher
+guarda-o num volume do Docker, que a limpeza não remove.
+
+!!! warning "Linux: launcher 2.20.0 e anteriores, com uma instalação a partir do código-fonte"
+    Estes launchers também apresentavam as pastas de uma instalação a
+    partir do código-fonte como restos. **Limpar agora** apagava então
+    `~/.local/share/adaptive_learner` (a base de dados),
+    `~/.config/adaptive_learner` (as chaves de IA) e
+    `~/adaptive_learner`. Se também corres a aplicação a partir do
+    código-fonte, usa um launcher mais recente antes de limpares.
+
 ## Se algo correr mal
 
 - O próprio launcher mostra um diálogo de aviso quando o Docker não está
   a correr e oferece iniciar o Docker Desktop.
-- O primeiro arranque descarrega e constrói a imagem da aplicação; a
-  lista de passos na janela do launcher (Check Docker / Download / Build
-  / Start / Ready) mostra o progresso. Os arranques seguintes são
-  rápidos.
+- O primeiro arranque descarrega a imagem da aplicação; a lista de
+  passos na janela do launcher mostra o progresso, e cada megabyte
+  descarregado é visível - nunca uma longa espera silenciosa. Os
+  arranques seguintes são rápidos e funcionam offline.
+- `--doctor` na linha de comandos mostra um único relatório de
+  prontidão: configuração, Docker, ferramentas, porta e estado - todas
+  as condições prévias de uma só vez.
 - Enquanto a aplicação está a correr podes sempre aceder a ela em
   `http://localhost:8501` (ou na tua porta alterada); o botão
-  "Abrir no browser" no launcher faz o mesmo.
+  "Abrir no navegador" no launcher faz o mesmo.

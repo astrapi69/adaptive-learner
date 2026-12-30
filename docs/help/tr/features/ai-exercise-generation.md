@@ -3,11 +3,10 @@
 # Yapay zeka ile alıştırma üretimi
 
 Yalnızca teoriden oluşan (alıştırma içermeyen) bir ders, yapay
-zekanın kartlarından **alıştırma üretmesiyle** pratik yapılabilir bir
+zekanın metninden **alıştırma üretmesiyle** pratik yapılabilir bir
 derse dönüştürülebilir. Bu, EXP-036 hattıdır. Yapılandırılmış bir
 yapay zeka anahtarı gerektirir (Ayarlar → Yapay zeka); anahtar
-olmadan düğme görünür ama devre dışıdır ve nedeni araç ipucunda
-yazar.
+olmadan düğmeye tıkladığında uygulama bunu söyler.
 
 <!-- TODO: Ekran görüntüsü - yalnızca teoriden oluşan bir derste "Alıştırma oluştur" düğmesi -->
 
@@ -26,18 +25,21 @@ yazar.
    onları görmeden önce.
 3. **Dengele.** Üretilen alıştırmalar, bir ders tek bir biçimden
    oluşmasın diye alıştırma türleri arasında dengelenir.
-4. **Geri bildirimle yeniden üret.** Sonuç doğru değilse, bir
-   sonraki denemeyi yönlendirmek için geri bildirimle yeniden
-   üretebilirsin.
+4. **Geri bildirimle yeniden üret.** Sonuç doğru değilse en fazla üç
+   kez yeniden üretebilirsin. **Neden yeniden oluşturulsun?** alanında
+   bir sonraki denemenin neyi daha iyi yapması gerektiğini söylersin.
 
 ---
 
 ## Ders başına ve set başına
 
-- **Tek ders:** yalnızca teoriden oluşan derslerde bir
-  **"Alıştırma oluştur"** düğmesi görünür.
-- **Tüm set:** toplu üretim, bir setteki yalnızca teoriden oluşan
-  her derse tek bir çalıştırmada alıştırma ekler.
+- **Tek ders:** **Alıştırma oluştur** düğmesi, ders teori içerip
+  alıştırma içermediği sürece, analiz edilmiş bir içe aktarılan sohbetin
+  sayfasında görünür.
+- **Tüm set:** **Derslerim** altındaki **Tüm dersler için oluştur**
+  düğmesi, kendi setlerinden birindeki yalnızca teoriden oluşan her derse
+  tek bir çalıştırmada alıştırma ekler. Önce token tahminini gösterir ve
+  ancak sen onayladıktan sonra başlar.
 
 ---
 

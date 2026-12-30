@@ -30,11 +30,12 @@ Docker and is right back on the next start. Only a source installation
 can add the tray icon, and then closing minimizes to it instead of
 quitting.
 
-The port defaults to **8501** and can be changed in the launcher
-window; if it is taken, the launcher falls back to a free port. If you
-use browser storage mode, changing the port also changes where your
-data lives - see [Changing the port](changing-the-port.md) before you
-do it.
+The port defaults to **8501** and can be changed in the launcher window.
+If it is taken, the launcher says "Port 8501 is occupied." and does not
+start the app: enter another port (1024 or higher), click **Apply port**
+and try again. If you use browser storage mode, changing the port also
+changes where your data lives - see [Changing the
+port](changing-the-port.md) before you do it.
 
 ## Who can reach the app
 
@@ -44,9 +45,11 @@ provider keys. Visible on the network, any device in the same network -
 an office LAN, a hotel or conference WLAN - could simply open and use
 it.
 
-Reaching the app from another device, say your phone on your own WLAN,
-is still possible but a deliberate choice: set
-`ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0` in the `.env`. Only do that in a
+The downloaded launcher always starts the app this way and has no
+setting to change it. Reaching the app from another device, say your
+phone on your own WLAN, takes an installation from source (`install.sh`
+or Docker Compose) and is a deliberate choice: set
+`ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0` in its `.env`. Only do that in a
 network you trust, and remember that everyone in it then has the same
 access you do.
 
@@ -65,9 +68,9 @@ The launcher's messages and what they mean:
 | Message | Meaning | Fix |
 |---------|---------|-----|
 | "Docker is not installed (docker not in PATH)." | The `docker` command was not found. | [Install Docker Desktop](docker-desktop.md). The launcher shows the install link directly. |
-| "Docker is installed but not started." or "Docker is not running. Checked context '...' (...): ..." | The Docker service is not running right now; the detailed form names the probed context, the socket, and Docker's original error. | Click the **"Start Docker"** button in the launcher (Linux) or open Docker Desktop (macOS/Windows), then **"Retry"**. |
-| "Docker is installed, but you don't have permission." | Your user is not in the `docker` group (Linux). | The launcher shows the exact command; log out and back in afterwards. |
-| "Docker is not responding." | Docker is most likely still starting up (typical right after opening Docker Desktop). | Wait a moment, then **"Retry"**. |
+| "Docker is installed but not started." or "Docker is not running. Checked context '...' (...): ..." | The Docker service is not running right now; the detailed form names the probed context, the socket, and Docker's original error. | Click the **"Start Docker"** button in the launcher (Linux) or open Docker Desktop (macOS/Windows), then **"Check again"**. |
+| "Docker is running, but your user lacks permission ..." | Your user is not in the `docker` group (Linux). | The launcher shows the exact command; log out and back in afterwards. |
+| "Docker is not responding." | Docker is most likely still starting up (typical right after opening Docker Desktop). | Wait a moment, then **"Check again"**. |
 | "Docker is running via context '...' - the active context was unreachable, the launcher connected automatically." | Informational only: Docker ran under a different context, the launcher found it and uses it. | Nothing to do. |
 | "Docker Desktop is installed but not in PATH." | The Docker Desktop app is there, but its command-line tool is not (yet) reachable. | Start Docker Desktop via the launcher button and wait briefly. |
 
@@ -141,9 +144,9 @@ Known pitfalls:
 - **App not reachable in the browser**: if the browser does not open
   automatically, open `http://localhost:8501` manually (or the port
   shown in the launcher window). By default the app listens only on
-  `127.0.0.1`, so it is reachable only from this computer; other
-  devices reach it only after you deliberately enable network access -
-  see "Who can reach the app" above.
+  `127.0.0.1`, so it is reachable only from this computer; other devices
+  reach it only with an installation from source and network access that
+  you enabled there - see "Who can reach the app" above.
 
 ## macOS
 
@@ -195,6 +198,21 @@ Known pitfalls:
 2. Double-click `adaptive-learner-launcher.exe`. On the first start
    SmartScreen warns ("Windows protected your PC"): click **More
    info**, then **Run anyway**.
+
+## Cleaning up
+
+When the launcher finds containers or images left over from an older
+installation, it offers **Clean up now**. That frees disk space. Your
+progress stays: the app installed by the launcher keeps it in a Docker
+volume, which the cleanup does not remove.
+
+!!! warning "Linux: launcher 2.20.0 and older, with an installation from source"
+    These launchers also offered the folders of an installation from
+    source as leftovers. **Clean up now** then deleted
+    `~/.local/share/adaptive_learner` (the database),
+    `~/.config/adaptive_learner` (the AI keys) and `~/adaptive_learner`.
+    If you also run the app from source, use a newer launcher before you
+    clean up.
 
 ## If something goes wrong
 

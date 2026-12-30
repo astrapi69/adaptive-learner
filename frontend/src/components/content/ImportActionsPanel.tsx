@@ -68,6 +68,8 @@ export default function ImportActionsPanel() {
 
   const [showImport, setShowImport] = useState(false);
   const [showTableImport, setShowTableImport] = useState(false);
+  // #4370: a table pasted into Import Lesson continues in Import table.
+  const [pastedTable, setPastedTable] = useState("");
   // AIV-07 (#3060): the set-wide AI check reachable for OWN sets, whose
   // report can write its suggestions back. Same gate as the browser rows
   // (Dexie-only, key required).
@@ -115,7 +117,10 @@ export default function ImportActionsPanel() {
     <section data-testid="import-actions-panel">
       <ContentActionButtons
         onImportLesson={() => setShowImport(true)}
-        onImportTable={() => setShowTableImport(true)}
+        onImportTable={() => {
+          setPastedTable("");
+          setShowTableImport(true);
+        }}
         navigate={navigate}
       />
 
@@ -170,14 +175,24 @@ export default function ImportActionsPanel() {
         open={showImport}
         existingSetIds={new Set(userSets.map((s) => s.id))}
         onCancel={() => setShowImport(false)}
-        onImported={() => {
+        onImported={() => void loadSets()}
+        onOpenLesson={(entry) => {
           setShowImport(false);
-          void loadSets();
+          void actions.handleOpenLesson(entry);
         }}
+        onContinueAsTable={(text) => {
+          setShowImport(false);
+          setPastedTable(text);
+          setShowTableImport(true);
+        }}
+        onContinueAsText={(bookText) =>
+          navigate("/create-lesson", { state: { bookText } })
+        }
       />
 
       <ImportTableModal
         open={showTableImport}
+        initialText={pastedTable}
         onCancel={() => setShowTableImport(false)}
         onImported={() => {
           setShowTableImport(false);

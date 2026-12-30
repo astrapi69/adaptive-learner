@@ -1,12 +1,12 @@
 # Arcade
 
-**Arcade** is a small set of short, winnable mini-games reachable from
-a Dashboard card once **Game mode** is on (Settings → Learning →
-Game mode) and the **Arcade** switch is enabled. Visiting the page
-directly with the switch off shows a friendly notice instead of a
-dead page - the feature is never hidden, only disabled with a reason.
-Its **Open settings** link lands on the *Motivation and routine* area
-of the Learning tab, where the game mode card lives.
+**Arcade** is a small set of short, winnable mini-games reachable from a
+Dashboard card once **Game mode** is on (Settings → Learning → Game
+mode) and the **Arcade** switch is enabled. With the Arcade switch off,
+the card and the page show a notice with the reason instead of the
+games. With Game mode off, the Dashboard shows no Arcade card. Its
+**Open settings** link lands on the *Motivation and routine* area of the
+Learning tab, where the game mode card lives.
 
 Arcade games award **no XP themselves** - they are a break, not
 another grind. Three of the four are unlocked by spending XP you
@@ -32,11 +32,15 @@ just above free, Simon at the top.
 
 ## Tickets (optional)
 
-If your Settings enable the **ticket economy**, playing arcade games
-costs a ticket per round instead of being unlimited. Tickets are
-earned through learning performance and streaks; the balance and the
-on/off switch update live if changed in another tab or in Settings
-while Arcade is open.
+With **Game tickets** on (Settings → Learning → game mode details), you
+can also play games you have not unlocked yet: one ticket is one round,
+via **Play one round with a ticket**. Free and unlocked games stay
+unlimited and need no ticket.
+
+You earn a ticket with a perfect lesson, with a run finished with all
+hearts, and at streak milestones of 3, 7, 14 and 30 days. The balance
+and the on/off switch update live if changed in another tab or in
+Settings while Arcade is open.
 
 ---
 

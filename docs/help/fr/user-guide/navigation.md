@@ -12,8 +12,7 @@ continuent de fonctionner grâce à des redirections.
 
 ## Ordinateur : entrées groupées
 
-La navigation sur ordinateur est organisée en groupes étiquetés via
-un composant réutilisable `NavGroup` :
+La navigation sur ordinateur montre ces entrées, dans cet ordre :
 
 - **Apprendre** - Tableau de bord, Parcours d'apprentissage et
   Session.
@@ -22,7 +21,7 @@ un composant réutilisable `NavGroup` :
   téléchargé), *Importer* et *Créer* (une nouvelle leçon à toi). Le
   hub s'ouvre sur le premier onglet de ton ordre ; par défaut, c'est
   Découvrir. Tu peux modifier l'ordre sous *Paramètres > Général >
-  Apparence*.
+  Ordre des onglets Contenu*.
 - **Progrès** - le **ProgressHub** (`/progress`), avec Aperçu,
   Statistiques et Mes parcours comme onglets.
 - **Paramètres** et **Aide** complètent la barre.
@@ -32,16 +31,15 @@ Contenu, et sa route `/anki` continue de fonctionner.
 
 ### Une seule navigation principale par viewport
 
-Sur les largeurs d'ordinateur, la barre horizontale du haut est la
-**seule** navigation principale : il n'y a ni bouton hamburger ni
-tiroir. Sur les largeurs étroites / mobiles, les mêmes entrées
-groupées passent derrière un **tiroir hamburger**. Les deux
-présentations sont rendues à partir d'une seule liste partagée de
-destinations, elles mènent donc toujours aux mêmes pages. L'élément
-actif porte `aria-current`, chaque cible mesure au moins 44px, et cela
-fonctionne avec tous les thèmes. (La page Paramètres a sa propre barre
-latérale de sections pour ses propres onglets ; celle-ci n'a aucun
-rapport avec la navigation principale.)
+Sur les écrans larges (à partir de 1280 px), la barre horizontale du haut
+est la navigation principale. Sur les écrans plus étroits, et pendant que
+tu es dans une leçon, les mêmes entrées passent derrière un **menu
+hamburger**. Les deux présentations sont rendues à partir d'une seule
+liste partagée de destinations, elles mènent donc toujours aux mêmes
+pages. L'élément actif porte `aria-current`, chaque cible mesure au moins
+44px, et cela fonctionne avec tous les thèmes. (La page Paramètres a sa
+propre barre latérale de sections pour ses propres onglets ; celle-ci n'a
+aucun rapport avec la navigation principale.)
 
 ---
 

@@ -11,7 +11,7 @@ oturumlarının üzerine eklenen isteğe bağlı ama güçlü bir katmandır.
 Müfredat, bir öğrenciye ait **konu** ağacı ve düz bir **ders**
 listesinden oluşur. Yan yana birden fazla müfredatınız olabilir
 ("İspanyolca dilbilgisi", "Java geliştiricileri için Spring Boot",
-"Ritim gitarı temelleri").
+"Solo gitar temelleri").
 
 - **Konular** bir ağaç oluşturur - bölümler ve alt bölümler. Her
   konunun bir başlığı, isteğe bağlı açıklaması ve üst referansı
@@ -22,32 +22,28 @@ listesinden oluşur. Yan yana birden fazla müfredatınız olabilir
 
 ## Müfredat oluşturma
 
-Müfredat sayfası sahip olduğunuz her müfredatı listeler. "Müfredat
-oluştur" formu başlık + isteğe bağlı açıklama + isteğe bağlı dil
-alır; Oluştur'a basmak yeni müfredat görünümünü hemen açar.
+Bir başlık yazın ve **Müfredat oluştur** düğmesine basın. Açıklamayı
+sonradan **Açıklama ekle** ile ekleyebilirsiniz. Birden fazla
+müfredatınız varsa **Aktif müfredat** altında birini seçin.
 
 ## Konu ağacı
 
-Müfredat görünümünün sol tarafı, sürükle-bırak ile yeniden
-sıralanabilen (mobilde dokunmayı destekler) konu ağacını gösterir.
-Bir konuya tıklamak derinleşmeyi sağlar; başlığın altındaki içerik
-haritası köke geri yolu gösterir.
+İlk kart konu ağacını gösterir. Alt konularını açmak ya da kapatmak
+için bir konunun yanındaki üçgene tıklayın.
 
-- **Kök düzeyinde konu ekle** - mevcut her üst düzey konunun
-  kardeşi olarak.
-- **Alt konu ekle** - mevcut odaklı konunun altına.
-- **Yeniden adlandır** - düzenleme modunda başlığa tıklayarak.
-- **Sil** - konuyu VE alt öğelerini kaldırır (Dexie modu basamakları
-  tek bir işlemde yönetir; API modu arka uca devreder).
+- **Kök konu ekle** en üst düzeye bir konu ekler.
+- Bir konudaki **+** ona bir alt konu ekler.
+- Kalem bir konuyu yeniden adlandırır.
+- **Sil** (konudaki ✕) yalnızca bu konuyu kaldırır. Alt konuları kalır
+  ve en üst düzey konular olur.
 
 Ağaç yalnızca meta veridir; konuların kendi içerikleri yoktur.
 İçerik derslerde yaşar.
 
 ## Dersler
 
-Müfredat görünümünün sağ tarafı, `order_index` ile sıralanan ders
-listesidir. Her satır ders başlığını ve içeriğinin bir parçasını
-gösterir; tıklamak ders düzenleyiciyi açar.
+Ağacın altında ders listesi bulunur. Her ders başlığını ve içeriğini
+gösterir; kalem düzenleyiciyi açar.
 
 Ders düzenleyici **TipTap zengin metin** kullanır:
 kalın / italik / altı çizili / üzeri çizili, başlıklar
@@ -66,11 +62,9 @@ geçer.
 
 ## Müfredatların oturumlara bağlantısı
 
-Oturumlar bir sohbet geçmişi içe aktarımından veya sıfırdan
-başlatılabilir. Konuşma analizörü (`/api/imports`) bir
-`suggested_curriculum` alanı çıkarır; analiz edilmiş içe aktarımda
-tek tıklama, yapay zekanın tespit ettiği boşluklarla eşleşen
-konular + derslerle bir Müfredat başlatır.
+İçe aktarılan bir sohbetin analizinden sonra **Müfredat oluştur**, her
+öneri için bir konu içeren bir müfredat oluşturur. Dersleri kendiniz
+eklersiniz.
 
 Oturum yapay zekası, bireysel ders içeriğini henüz otomatik olarak
 sistem istemine çekmez - bu, müfredat-yapay zeka entegrasyon şekli

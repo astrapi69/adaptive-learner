@@ -17,3 +17,8 @@ export {
   type SetDownloadTarget,
 } from "./download-set";
 export { importTable, tableImportPorts } from "./import-table";
+export {
+  importLessonSet,
+  lessonImportPorts,
+  type LessonImportMode,
+} from "./import-lesson";

@@ -327,6 +327,8 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0116 PRIO 10: Selektiver Datenexport - Sprachaufnahmen-Kategorie (#2840)
 
+> TC-1039, TC-1040 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 > Ort: Einstellungen > Daten > "Ausgewählte Daten exportieren".
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
@@ -334,8 +336,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0809 | Gruppe „Medien" mit Kategorie „Sprachaufnahmen" ist sichtbar, standardmäßig NICHT angehakt (im Gegensatz zu Lernprojekte/Curricula/Fortschritt/Fächer, die vorausgewählt sind) | | | |
 | TC-0810 | Ohne Anhaken: exportierte Datei enthält KEINE `speech_recordings`-Zeilen, auch wenn welche vorhanden sind | | | |
 | TC-0811 | Anhaken + Export: die Datei enthält die `speech_recordings`-Zeilen des Nutzers | | | |
-| TC-1039 | Ein Backup zurückspielen, nachdem nach dem Backup eine Einstellung (z. B. das Theme) geändert wurde: die Einstellung kehrt auf den im Backup gespeicherten Wert zurück | | | |
-| TC-1040 | Ein Backup von einem anderen Gerät zurückspielen, auf dem Entwicklermodus und Diagnose-Protokoll aktiv waren: dieses Gerät behält sein eigenes Diagnose-Protokoll und seinen Schalter (das Protokoll des Backups steht nur in der Datei) | | | |
 | TC-1041 | Die Datei von Einstellungen > Daten > „Vollständiges Backup" und die Datei von „Backup erstellen" enthalten dieselben Blöcke: beide enthalten `local_storage`, `plugin_settings` und `ai_validation_results` | | | |
 
 ### TS-0117 PRIO 11: Preset-Avatar-Galerie (#2848)
@@ -412,13 +412,12 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0122 Zufallsmodus auf der Runner-Hülle (EXP-052 Scheibe 2, #3169)
 
-> TC-0852, TC-0854 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0852, TC-0854, TC-0855 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0851 | `/shuffle-lesson/<set>` für ein heruntergeladenes Set mit mindestens zwei Lektionen öffnen: Kopf mit „Zurück zum Dashboard", Titel und Untertitel „N Fragen aus M Lektionen gemischt"; darunter der Fortschrittsbalken „Schritt 1 von N"; der Fuß sieht aus wie in einer Lektion (Chevron-Pfeil „Zurück" links, „Prüfen" mit Haken rechts), keine Pause, keine Optionen-Leiste | | | |
 | TC-0853 | NEU: Zurück auf einen bereits beantworteten Schritt: die Antwort ist gesperrt (Lösung sichtbar, keine Eingabe), der Fuß zeigt „Weiter" statt „Prüfen", Enter geht weiter; in Statistik / Fehler trainieren zählt das Element danach GENAU EINMAL für diese Runde (erneutes Beantworten zeichnet keinen zweiten Versuch mehr auf, anders als bisher) | | | |
-| TC-0855 | Enter: erster Enter prüft eine beantwortete Aufgabe, zweiter Enter geht weiter; ohne Antwort tut Enter nichts; mit ausgeschaltetem Enter-Kürzel (Einstellungen > Lernen) tut Enter nichts | | | |
 | TC-0856 | NEU, am Telefon: nach „Weiter" (oder Enter) springt die Ansicht an den Anfang des neuen Schritts; Gerät drehen: Aufgabe und Fuß liegen wieder im Sichtfeld | | | |
 | TC-0857 | Hinweise aus einem früheren Durchlauf zählen nicht (#3196): in einer Lektion einen Tipp aufdecken, dann den Zufallsmodus desselben Sets öffnen und das Element ohne Tipp beantworten: in der Statistik NICHT als „mit Tipp" markiert; ein Tipp IN der Sitzung zählt; „Nochmal mischen" beginnt wieder ohne Tipp-Merker und ohne gesperrte Schritte | | | |
 | TC-0858 | NEU: Erweiterungsaufgaben (z. B. Sprechen und Aufnehmen, Kategorisieren, Fehler korrigieren, Leseverständnis, Bewertetes Quiz) und Multiple Choice aus dem Set werden mitgemischt und mit „Prüfen" gespielt (bisher nur die Kernaufgaben) | | | |
@@ -428,7 +427,7 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0123 Endlosmodus auf der Runner-Hülle (EXP-052 Scheibe 2, #3169)
 
-> TC-0868 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0866, TC-0868 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
@@ -436,7 +435,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0863 | NEU: die Statuszeile ist reine Anzeige (keine Knöpfe mehr darin); „Pause" und „Beenden" sitzen im Fuß links, „Prüfen" mit Haken rechts; es gibt KEIN „Zurück" (ein Strom hat keinen vorigen Schritt) | | | |
 | TC-0864 | NEU: „Pause" im Fuß: die Aufgabe verschwindet hinter „Pausiert - mach eine kurze Pause.", die Uhr steht, „Prüfen" ist weg, Enter tut nichts; derselbe Knopf (jetzt „Fortsetzen") setzt fort, eine halb eingegebene Antwort ist noch da, die Uhr läuft weiter | | | |
 | TC-0865 | „Beenden" (auch während der Pause) zeigt die Auswertung: Dauer, Karten, Richtig mit Prozent, erledigte Wiederholungen, neu gelernt, geübte Fehler, Übungs-XP; der einzige Knopf „Zurück zum Dashboard" hat den Fokus, Enter führt zum Dashboard; auf der Auswertung gibt es keinen Fuß | | | |
-| TC-0866 | Enter: erster Enter prüft, zweiter Enter holt die nächste Karte; ohne Antwort tut Enter nichts | | | |
 | TC-0867 | NEU, am Telefon: nach „Weiter" springt die Ansicht an den Anfang der neuen Karte; Gerät drehen: Karte und Fuß liegen wieder im Sichtfeld | | | |
 | TC-0869 | Hinweise aus einem früheren Durchlauf zählen nicht (#3196): Tipp in einer Lektion aufdecken, dann den Endlosmodus öffnen und das Element ohne Tipp beantworten: in der Statistik NICHT als „mit Tipp" markiert | | | |
 | TC-0870 | NEU: Erweiterungsaufgaben und Multiple Choice aus dem Set kommen im Strom vor. Mit einem Set, das „Sprechen und Aufnehmen" enthält (z. B. adaptive-learner-content oder alc-dog-training): Karte erscheint, der Browser fragt nach dem Mikrofon, Aufnahme starten und stoppen, „Prüfen", dann „Weiter": der Strom läuft mit der nächsten Karte weiter (Visual Device Check auf einem echten Telefon) | | | |
@@ -445,12 +443,11 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0124 Adaptive Lektion auf der Runner-Hülle (EXP-052 Scheibe 3, #3169)
 
-> TC-0874, TC-0875, TC-0877, TC-0878, TC-0882 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0874, TC-0875, TC-0876, TC-0877, TC-0878, TC-0882 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0873 | `/adaptive-lesson/<set>` für ein Set mit aktiven Fehlern öffnen: Kopf mit „Zurück zum Dashboard" und dem Titel der Lektion; direkt unter dem Titel der Transparenzblock („Diese Lektion konzentriert sich auf: ..." und „Basierend auf N aktiven Fehler(n)"); darunter der Fortschrittsbalken „Schritt 1 von N"; der Fuß sieht aus wie in einer Lektion (Chevron-Pfeil „Zurück" links, bei einer Aufgabe „Prüfen" mit Haken rechts), keine Pause, keine Optionen-Leiste | | | |
-| TC-0876 | NEU: Enter (die adaptive Lektion hatte bisher kein Enter-Kürzel): erster Enter prüft eine beantwortete Aufgabe, zweiter Enter geht weiter; ohne Antwort tut Enter nichts; mit ausgeschaltetem Enter-Kürzel (Einstellungen > Lernen) tut Enter nichts | | | |
 | TC-0879 | NEU, am Telefon: nach „Weiter" (oder Enter) springt die Ansicht an den Anfang des neuen Schritts; Gerät drehen: Aufgabe und Fuß liegen wieder im Sichtfeld | | | |
 | TC-0880 | Hinweise aus einem früheren Durchlauf zählen nicht (#3196): in einer Lektion einen Tipp aufdecken, dann die adaptive Lektion desselben Sets öffnen und das Element ohne Tipp beantworten: in der Statistik NICHT als „mit Tipp" markiert; ein Tipp IN der Sitzung zählt | | | |
 | TC-0881 | Zusammenfassung unverändert: Punktzahl mit Prozent, die Zeile „Verbesserung: +N Element(e) in dieser Sitzung gemeistert!" wenn in der Sitzung Elemente gemeistert wurden, der SRS-Hinweis, „Zurück zum Dashboard", darunter „Als Offline-Lektion speichern"; der Fuß zeigt dort nur „Zurück" | | | |
@@ -471,13 +468,14 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0144 Kompakter Kopf der Runner-Hülle am Telefon (#3173, #4098)
 
+> TC-1036 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-1032 | Am Telefon (oder Browserfenster schmaler als 640 px) eine Wiederholungssitzung öffnen | Der Kopf ist eine Zeile: „Zurück zum Dashboard" links, „Optionen" rechts. Kein „Lektion 0 von N", keine Schrittangabe im Kopf; die Schrittzahl steht nur im Fortschrittsbalken darunter („Schritt 1 von N") | | | |
 | TC-1033 | „Optionen" antippen, dann noch einmal | Das Panel klappt auf und zeigt den Titel der Sitzung und den Untertitel, der die Elemente zählt; beim zweiten Tippen klappt es wieder zu. Der Pfeil am Knopf zeigt den Zustand | | | |
 | TC-1034 | Adaptive Lektion am Telefon öffnen, „Optionen" antippen | Im Panel steht der Transparenzblock (warum diese Elemente gewählt wurden); eingeklappt ist er nicht zu sehen | | | |
 | TC-1035 | Fehler wiederholen am Telefon öffnen, eine Textaufgabe antippen, so dass die Tastatur aufgeht | Links „Zurück zur Lektion", rechts „Optionen" mit dem Titel „Fehler wiederholen: <Lektion>"; mit offener Tastatur bleibt der Kopf einzeilig, das Eingabefeld bleibt sichtbar | | | |
-| TC-1036 | Dieselben Seiten am Desktop (breiter als 640 px) | Der volle Kopf wie bisher: Zurück-Knopf, Titel als Überschrift, Untertitel, bei der adaptiven Lektion der Transparenzblock; kein „Optionen" im Kopf | | | |
 | TC-1037 | Mit VoiceOver am Telefon die Überschriften der Seite durchgehen, „Optionen" zu und auf | Die Seite hat eine Überschrift mit dem Titel, auch bei zugeklapptem Panel; aufgeklappt wird der Titel nicht ein zweites Mal vorgelesen | | | |
 
 ### Session A: iPhone (iOS PWA/Standalone)

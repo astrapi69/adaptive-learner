@@ -1,10 +1,9 @@
 # AI exercise generation
 
 A lesson made only of theory (no exercises) can be turned into a
-practiceable lesson by having the AI **generate exercises** from
-its cards. This is the EXP-036 pipeline. It
-needs an AI key configured (Settings → AI); without one the button
-is visible but disabled, with the reason in its tooltip.
+practiceable lesson by having the AI **generate exercises** from its
+text. This is the EXP-036 pipeline. It needs an AI key configured
+(Settings → AI); without one, a click on the button tells you so.
 
 <!-- TODO: Screenshot - the "Generate exercises" button on a theory-only lesson -->
 
@@ -23,17 +22,21 @@ Generation is not a single AI call - it is a
    ever see them.
 3. **Balance.** The set of generated exercises is balanced across
    exercise types so a lesson is not all of one shape.
-4. **Regenerate with feedback.** If the result is not right, you
-   can regenerate with feedback to steer the next attempt.
+4. **Regenerate with feedback.** If the result is not right, you can
+   regenerate up to three times. **Why regenerate?** lets you say what
+   the next attempt should do better.
 
 ---
 
 ## Per-lesson and per-set
 
-- **Single lesson:** a **"Generate exercises"** button appears on
-  theory-only lessons.
-- **Whole set:** batch generation fills in exercises across every
-  theory-only lesson in a set in one run.
+- **Single lesson:** the button **Generate exercises** appears on the
+  page of an analyzed imported chat, as long as the lesson has theory
+  but no exercises.
+- **Whole set:** the button **Generate for all lessons** under **My
+  Lessons** fills in exercises across every theory-only lesson of one of
+  your own sets in one run. It shows an estimate of the tokens first and
+  starts only after you confirm.
 
 ---
 
