@@ -40,9 +40,14 @@ Usage::
     python3 scripts/append_rule_change_log.py --range <base>..<head> --check
     python3 scripts/append_rule_change_log.py --range <base>..<head> --pr 4242 --check
     python3 scripts/append_rule_change_log.py --range <base>..<head> --pr 4242 --merge-commit --check
+    python3 scripts/append_rule_change_log.py --contained-from origin/develop --check
 
 ``--check`` reports what WOULD be appended, plus duplicate rows, and exits
 1 when the log is out of date; without it the file is rewritten.
+
+``--contained-from <ref>`` takes the part of ``<ref>``'s history that HEAD
+contains (up to their merge base) instead of a range: a branch cut before a
+declared change does not have to carry its row (#4382).
 
 Exit codes: 0 ok / nothing to add, 1 out of date (with --check) or the
 inputs could not be read (fail closed, #2083).
@@ -180,15 +185,22 @@ def range_head(rev_range: str) -> str:
 
 
 def declarations(
-    root: Path, rev_range: str, pr_override: str | None, merge_commit: bool = False
+    root: Path,
+    rev_range: str,
+    pr_override: str | None,
+    merge_commit: bool = False,
+    chain_head: str | None = None,
 ) -> list[Declaration]:
     """One entry per declaration block, oldest commit first.
 
     ``pr_override`` names every declaration of a PR that lands as a squash;
     with ``merge_commit`` it only names commits git cannot key (#3763).
+    ``chain_head`` is the ref whose merges name the PRs, the head of the
+    range by default. A hotfix cut from main reaches develop's commits
+    through a release merge, which names no PR (#4382).
     """
     raw = git(root, "log", rev_range, "--format=%x00%H%x1f%ad%x1f%s%x1f%B", "--date=short")
-    resolver = PrResolver(root, range_head(rev_range))
+    resolver = PrResolver(root, chain_head or range_head(rev_range))
     found: list[Declaration] = []
     for chunk in raw.split("\x00"):
         if not chunk.strip():
@@ -259,7 +271,13 @@ def duplicate_keys(rows: list[Declaration]) -> list[tuple[str, str]]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--range", required=True, help="commit range, e.g. <base>..<head>")
+    scope = parser.add_mutually_exclusive_group(required=True)
+    scope.add_argument("--range", help="commit range, e.g. <base>..<head>")
+    scope.add_argument(
+        "--contained-from",
+        metavar="REF",
+        help="the history of REF that HEAD contains, e.g. origin/develop",
+    )
     parser.add_argument("--repo-root", default=None)
     parser.add_argument("--check", action="store_true", help="report drift instead of writing")
     parser.add_argument(
@@ -288,18 +306,19 @@ def main() -> int:
     if args.merge_commit and not pr_override:
         print("rule-change-log: --merge-commit needs --pr", file=sys.stderr)
         return 1
-    entries = declarations(root, args.range, pr_override, args.merge_commit)
+    rev_range = args.range or git(root, "merge-base", "HEAD", args.contained_from).strip()
+    entries = declarations(root, rev_range, pr_override, args.merge_commit, args.contained_from)
     if args.pr_body:
         if not pr_override:
             print("rule-change-log: --pr-body needs --pr", file=sys.stderr)
             return 1
-        entries += body_declarations(root, args.range, args.pr_body, pr_override, entries)
+        entries += body_declarations(root, rev_range, args.pr_body, pr_override, entries)
     existing = log.read_text(encoding="utf-8") if log.is_file() else ""
     rows = existing_rows(existing)
     dupes = duplicate_keys(rows)
 
     new = [entry for entry in entries if not is_logged(entry, rows)]
-    print(f"{len(entries)} declaration(s) in {args.range}, {len(rows)} row(s) in {LOG_PATH}")
+    print(f"{len(entries)} declaration(s) in {rev_range}, {len(rows)} row(s) in {LOG_PATH}")
     if not new and not dupes:
         print("rule change log up to date")
         return 0
