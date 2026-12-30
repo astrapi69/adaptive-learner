@@ -91,10 +91,6 @@ Set-Location $InstallDir
 if (-not (Test-Path ".env")) {
     Write-Host "Creating configuration..." -ForegroundColor Yellow
     Copy-Item ".env.example" ".env"
-    $bytes = New-Object byte[] 32
-    [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
-    $secret = -join ($bytes | ForEach-Object { "{0:x2}" -f $_ })
-    (Get-Content ".env") -replace "change-me-to-a-random-secret", $secret | Set-Content ".env"
     Write-Host "Configuration created." -ForegroundColor Green
 }
 

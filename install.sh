@@ -116,18 +116,6 @@ if [ ! -f .env ]; then
     echo -e "${YELLOW}Creating configuration...${NC}"
     cp .env.example .env
 
-    # Generate random secret key
-    SECRET=$(python3 -c "import secrets; print(secrets.token_hex(32))" 2>/dev/null || \
-             openssl rand -hex 32 2>/dev/null || \
-             head -c 32 /dev/urandom | xxd -p 2>/dev/null || \
-             echo "adaptive-learner-$(date +%s)-random")
-
-    if [[ "$OSTYPE" == "darwin"* ]]; then
-        sed -i '' "s/change-me-to-a-random-secret/$SECRET/" .env
-    else
-        sed -i "s/change-me-to-a-random-secret/$SECRET/" .env
-    fi
-
     echo -e "${GREEN}Configuration created.${NC}"
 fi
 

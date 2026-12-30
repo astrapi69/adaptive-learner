@@ -16,14 +16,11 @@ BLUE='\033[0;34m'
 NC='\033[0m'
 
 echo -e "${BLUE}"
-echo "  ____  _ _     _ _                         "
-echo " | __ )(_) |__ | (_) ___   __ _  ___  _ __  "
-echo " |  _ \\| | '_ \\| | |/ _ \\ / _\` |/ _ \\| '_ \\ "
-echo " | |_) | | |_) | | | (_) | (_| | (_) | | | |"
-echo " |____/|_|_.__/|_|_|\\___/ \\__, |\\___/|_| |_|"
-echo "                          |___/              "
-echo -e "${NC}"
+echo "============================================================"
+echo "  Adaptive Learner"
 echo "  Adaptive learning platform built on PluginForge"
+echo "============================================================"
+echo -e "${NC}"
 echo ""
 
 # --- Check Docker ---
@@ -46,19 +43,7 @@ if [ ! -f .env ]; then
     echo -e "${YELLOW}No .env file found. Creating from .env.example...${NC}"
     cp .env.example .env
 
-    # Generate random secret key
-    SECRET=$(python3 -c "import secrets; print(secrets.token_hex(32))" 2>/dev/null || \
-             openssl rand -hex 32 2>/dev/null || \
-             head -c 32 /dev/urandom | xxd -p 2>/dev/null || \
-             echo "adaptive-learner-$(date +%s)-$(shuf -i 1000-9999 -n 1)")
-
-    if [[ "$OSTYPE" == "darwin"* ]]; then
-        sed -i '' "s/change-me-to-a-random-secret/$SECRET/" .env
-    else
-        sed -i "s/change-me-to-a-random-secret/$SECRET/" .env
-    fi
-
-    echo -e "${GREEN}.env created with generated secret key.${NC}"
+    echo -e "${GREEN}.env created.${NC}"
 fi
 
 # --- Read port from .env ---
