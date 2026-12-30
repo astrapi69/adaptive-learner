@@ -944,10 +944,6 @@
     "model_picker_all": "Semua model",
     "model_picker_suggestions": "Disarankan (luring)",
     "section_gamification": "Gamifikasi",
-    "xp_notifications": "Tampilkan notifikasi XP",
-    "xp_notifications_help": "Animasi mengambang ‘+50 XP’ saat Anda mendapatkan XP.",
-    "badge_notifications": "Tampilkan notifikasi lencana",
-    "badge_notifications_help": "Toast saat lencana baru diperoleh.",
     "daily_goal_minutes": "Tujuan belajar harian",
     "daily_goal_minutes_help": "Menit per hari. Lingkaran menunjukkan kemajuan hari ini.",
     "daily_plan_enabled": "Rencana harian di dasbor",
@@ -1541,7 +1537,6 @@
       "how": "Level naik mengikuti kurva XP yang bertambah: 0, 100, 300, 600, 1000 XP - setiap langkah butuh 100 XP lebih banyak dari sebelumnya."
     },
     "level_detail_title": "Kemajuan level",
-    "level_up": "Naik level!",
     "card_badges": "Lencana",
     "badges_earned": "diperoleh",
     "badges_empty": "Belum ada lencana yang tersedia.",

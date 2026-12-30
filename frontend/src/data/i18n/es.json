@@ -936,10 +936,6 @@
     "model_picker_all": "Todos los modelos",
     "model_picker_suggestions": "Sugeridos (sin conexión)",
     "section_gamification": "Gamificación",
-    "xp_notifications": "Mostrar notificaciones de XP",
-    "xp_notifications_help": "Animación flotante «+50 XP» al ganar.",
-    "badge_notifications": "Mostrar notificaciones de insignias",
-    "badge_notifications_help": "Aviso cuando se gana una insignia nueva.",
     "daily_goal_minutes": "Meta de aprendizaje diaria",
     "daily_goal_minutes_help": "Minutos por día. El anillo muestra el progreso de hoy.",
     "daily_plan_enabled": "Plan diario en el panel",
@@ -1541,7 +1537,6 @@
       "how": "Los niveles suben en una curva de XP creciente: 0, 100, 300, 600, 1000 XP; cada paso necesita 100 XP más que el anterior."
     },
     "level_detail_title": "Progreso de nivel",
-    "level_up": "¡Subiste de nivel!",
     "card_badges": "Insignias",
     "badges_earned": "ganadas",
     "badges_empty": "No hay insignias disponibles aún.",

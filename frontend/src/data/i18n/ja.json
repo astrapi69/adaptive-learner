@@ -936,10 +936,6 @@
     "model_picker_all": "すべてのモデル",
     "model_picker_suggestions": "候補 (オフライン)",
     "section_gamification": "ゲーミフィケーション",
-    "xp_notifications": "XP通知を表示",
-    "xp_notifications_help": "XP獲得時の「+50 XP」フローティングアニメーション。",
-    "badge_notifications": "バッジ通知を表示",
-    "badge_notifications_help": "新しいバッジを獲得したときの通知。",
     "daily_goal_minutes": "1日の学習目標",
     "daily_goal_minutes_help": "1日あたりの分数。リングは今日の進捗を表示します。",
     "daily_plan_enabled": "ダッシュボードに今日のプランを表示",
@@ -1541,7 +1537,6 @@
       "how": "レベルは増加するXPカーブで上がります：0、100、300、600、1000 XP - 各段階は前より100 XP多く必要です。"
     },
     "level_detail_title": "レベルの進捗",
-    "level_up": "レベルアップ！",
     "card_badges": "バッジ",
     "badges_earned": "獲得済み",
     "badges_empty": "まだ利用可能なバッジはありません。",

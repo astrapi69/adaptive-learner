@@ -1,4 +1,4 @@
-# Chat journal - session 2026-12-29/30: hotfix v2.20.1 and the help
+# Chat journal - session 2026-12-29/30: hotfixes v2.20.1 and v2.20.2, and the help
 
 ## 1. The launcher deleted the data of an installation from source (#4375)
 
@@ -42,7 +42,31 @@
 - A cloud session can push neither tags nor release files. The owner pushed the tag; the draft and the files came from the session on the owner's computer.
 - A help page can be right for `develop` and wrong for the release. The site is built from `main`, so the import page has two versions: the one on `develop` also describes pasting a lesson (#4370).
 
+## 4. Release v2.20.2
+
+Two faults go out at once: in server mode a self-made lesson could not be saved since v2.19.0 (#4395, P0), and a lesson opened by its direct link in a new browser recorded nothing (#4399).
+
+| Step | Run | Result |
+|---|---|---|
+| Release gate on `hotfix/v2.20.2` | 52726283341 | green, on `62388704d` |
+| Docker build smoke / security scan / WebKit gate / visual regression on the branch | 52726286208 / 52726289178 / 52726291777 / 52726294617 | green |
+| `main` CI on the tag commit `3ce46b00c` | 52732685405 | green; its content equals the gated commit |
+| Site deploy from `main` | 52732685457 | green; the site shows 2.20.2 and `/docs/` answers 200 |
+| Launcher Linux / Windows / macOS on `main` | 52732685518 / 52732685473 / 52732685552 | green, on the tag commit; the checksums match |
+| Release Gate on the tag | 52734282702 | green |
+| `publish-image.yml` | 52743497921 | green, both architectures; the digest on the release equals `2.20.2` and `latest` in the registry |
+| Back-merge | #4401 | merged, not squashed |
+| Published | - | 2026-12-30 at 11:59 UTC with all seven assets |
+
+Deviations from the checklist: the full Playwright smoke was not run for this hotfix (#1254), and only the Linux binary was started; it reports 2.20.2.
+
+## 5. Issues from the board
+
+- Original prompt: "nimm danach den nächsten task aus dem board"
+- Result: #4341 (hint about missing exercise types), #4388 (the hint after a restore names the AI tab), #4384 (the installer prints the address the app answers on), #4387 (the method switch follows the learning profile) and #4382 (the release gate on a hotfix branch) are fixed, each with a red run first. The complete one-line installation was not tested for #4384.
+- #4400 was a duplicate of #4399, filed 35 seconds later by a second session. The shared rule AG-082 now asks for a second search immediately before an issue is created.
+
 ## Summary
 
-- Released: v2.20.1.
-- Open: wave 4 of the manual test plan (#4357), the five findings from the help, and #4382.
+- Released: v2.20.1 and v2.20.2.
+- Open: wave 4 of the manual test plan (#4357), and from the findings of the help #4385 (a decision by the owner) and #4386.

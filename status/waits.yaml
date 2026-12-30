@@ -19,13 +19,13 @@ issues:
   adaptive-learner#4386:
     summary: "topic, goal, timeframe and minutes per day cannot be changed after onboarding"
     waits: nothing
-    detail: "Nothing blocks it; found by reading the code, reproduce it in the running app first."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4386
+    detail: "The change is in #4398, not merged yet."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4398
     checked: 2026-12-30
   adaptive-learner#4385:
     summary: "the switches for XP and badge notifications have no effect"
-    waits: nothing
-    detail: "Nothing blocks it; found by reading the code, reproduce it in the running app first."
+    waits: decision
+    detail: "Build the notifications for XP and badges, or remove the switches and the unused component."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4385
     checked: 2026-12-30
   adaptive-learner#4373:
@@ -91,9 +91,9 @@ issues:
   adaptive-learner#4343:
     summary: "small wording and colour slips in the lesson editor and player"
     waits: nothing
-    detail: "Nothing blocks it; v2.20.0 is published."
+    detail: "Two of the four slips are clear; for the other two the cause has to be found first."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4343
-    checked: 2026-12-28
+    checked: 2026-12-30
   adaptive-learner#4342:
     summary: "cards in My lessons have about 200 px of empty space on a phone"
     waits: nothing
