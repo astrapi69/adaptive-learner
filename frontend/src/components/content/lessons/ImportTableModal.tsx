@@ -16,7 +16,7 @@ import {
 import { useI18n } from "../../../hooks/ui/useI18n";
 import {
   CEFR_LEVELS,
-  LANGUAGE_OPTIONS,
+  languageOptions,
 } from "../../../lib/content/language/language-options";
 import { ACCEPTED_CARD_IMAGE_TYPES } from "../../../lib/content/lesson/card-image";
 import FormHint from "../../../shared/forms/FormHint";
@@ -236,6 +236,7 @@ function LanguageSelect({
   onChange,
   testId,
 }: LanguageSelectProps) {
+  const { lang } = useI18n();
   return (
     <label className="flex flex-col gap-1.5 text-sm font-medium text-fg-primary">
       {label}
@@ -245,7 +246,7 @@ function LanguageSelect({
         onChange={(e) => onChange(e.target.value)}
         data-testid={testId}
       >
-        {LANGUAGE_OPTIONS.map((option) => (
+        {languageOptions(lang).map((option) => (
           <option key={option.code} value={option.code}>
             {option.name}
           </option>

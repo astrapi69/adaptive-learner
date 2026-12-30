@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
+import { subscribeClientSnapshotsRestored } from "../../lib/backup/restore/client-snapshots-event";
 import {
   DEFAULT_THEME_CHOICE,
   isThemeChoice,
@@ -63,6 +64,15 @@ export function useTheme() {
     mq.addEventListener("change", handler);
     return () => mq.removeEventListener("change", handler);
   }, []);
+
+  // A restore rewrites the stored choice while the app runs (#4346).
+  useEffect(
+    () =>
+      subscribeClientSnapshotsRestored(() =>
+        setChoiceState(getInitialChoice()),
+      ),
+    [],
+  );
 
   const resolved: ThemeId = resolveTheme(choice, systemDark);
 

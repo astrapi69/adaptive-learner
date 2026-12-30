@@ -10,7 +10,7 @@
  * lesson's recordBulk / step-result can shorten the SRS interval and count
  * the hint. A non-blocking ``XP_SPENT_EVENT`` flashes the header badge red.
  * Inside an exercise sandbox (the Lesson Creator preview, #4141) the hint
- * shows and neither the spend nor the usage mark happens.
+ * shows without a price, and neither the spend nor the usage mark happens.
  *
  * Renders nothing once the answer is submitted (hints are a pre-answer
  * aid) or when no hint can be derived. When hints are *disabled* in
@@ -97,7 +97,7 @@ export default function ExerciseHint({
       hints={hints}
       revealLabel={t("hints.reveal", "Show a hint")}
       costLabel={
-        xpCost > 0
+        xpCost > 0 && !sandbox
           ? t("hints.cost", "−{n} XP").replace("{n}", String(xpCost))
           : undefined
       }

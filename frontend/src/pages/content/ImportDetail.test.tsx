@@ -182,7 +182,7 @@ describe("ImportDetail page", () => {
       /Select a language/i,
     );
     expect(screen.getByTestId("import-target-language")).toHaveTextContent(
-      /French/,
+      /Französisch/,
     );
   });
 
@@ -201,7 +201,9 @@ describe("ImportDetail page", () => {
     renderDetail(conv.id);
     const target = await screen.findByTestId("import-target-language");
     await ue.click(target);
-    await ue.click(await screen.findByRole("option", { name: "Spanish (es)" }));
+    await ue.click(
+      await screen.findByRole("option", { name: "Spanisch (es)" }),
+    );
     await waitFor(async () => {
       const reread = await dexieStorage.imports.get(conv.id);
       expect(reread.target_language).toBe("es");

@@ -46,6 +46,12 @@ const CATALOG_PROOF = {
     de: "Vokabelkarten hinzufügen",
 }[DOCS_LANG];
 
+/** The two languages the articles use, as the run's UI language names them. */
+const LANGUAGE_NAMES = {
+    en: {en: "English", de: "German"},
+    de: {en: "Englisch", de: "Deutsch"},
+}[DOCS_LANG];
+
 /** Open the creator with the UI language pinned to the run's DOCS_LANG. */
 async function openCreator(page: Page): Promise<void> {
     await page.addInitScript((lang: string) => {
@@ -87,11 +93,9 @@ async function pickLanguage(page: Page, testId: string, label: string): Promise<
 async function fillMetadata(page: Page, title: string, native: string): Promise<void> {
     await page.getByTestId("create-lesson-title").fill(title);
     await page.getByTestId("create-lesson-title-native").fill(native);
-    // The language names in these dropdowns are NOT translated: both the
-    // English and the German UI list them as "English", "German", and so on.
-    // So the same labels work for every DOCS_LANG.
-    await pickLanguage(page, "create-lesson-target-lang", "English");
-    await pickLanguage(page, "create-lesson-source-lang", "German");
+    // The dropdowns name the languages in the UI language (#4343).
+    await pickLanguage(page, "create-lesson-target-lang", LANGUAGE_NAMES.en);
+    await pickLanguage(page, "create-lesson-source-lang", LANGUAGE_NAMES.de);
 }
 
 test("captures the extension-authoring path", async ({page}) => {

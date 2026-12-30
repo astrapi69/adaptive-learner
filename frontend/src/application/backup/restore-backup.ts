@@ -36,6 +36,7 @@ import type {
   ReferenceNotifier,
   RestoreLoader,
 } from "../../lib/backup/references/contentReferenceRestore";
+import { notifyClientSnapshotsRestored } from "../../lib/backup/restore/client-snapshots-event";
 import { getStorage } from "../../storage";
 import type { IBackupNamespace } from "../../storage/types";
 import type {
@@ -97,6 +98,7 @@ export async function restoreBackup(
       ? await ports.backup.import(userId, payload, { mode: "reset" })
       : await ports.backup.import(userId, payload);
   const clientApplied = await restoreClientSnapshots(payload, userId);
+  notifyClientSnapshotsRestored();
   const references = restoreContentReferences(payload, {
     loader: ports.loader,
     online: ports.online,

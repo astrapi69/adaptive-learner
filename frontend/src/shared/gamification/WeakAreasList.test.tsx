@@ -56,4 +56,28 @@ describe("WeakAreasList", () => {
     fireEvent.click(screen.getByTestId("weak-area-practice-1"));
     expect(onPractice).toHaveBeenCalledOnce();
   });
+
+  it.each([
+    { name: "wrong", lastCorrect: false, colour: "text-error" },
+    { name: "correct", lastCorrect: true, colour: "text-success" },
+  ])(
+    "colours a last answer that was $name with $colour (#4343)",
+    ({ lastCorrect, colour }) => {
+      render(
+        <WeakAreasList
+          items={[
+            {
+              id: "1",
+              element: "el libro",
+              errors: 2,
+              last: "an answer",
+              lastCorrect,
+            },
+          ]}
+          {...labels}
+        />,
+      );
+      expect(screen.getByText("an answer")).toHaveClass(colour);
+    },
+  );
 });

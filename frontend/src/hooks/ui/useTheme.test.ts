@@ -11,6 +11,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { renderHook, act } from "@testing-library/react";
 
+import { notifyClientSnapshotsRestored } from "../../lib/backup/restore/client-snapshots-event";
 import { useTheme } from "./useTheme";
 
 const KEY = "adaptive-learner.theme";
@@ -99,6 +100,43 @@ describe("useTheme", () => {
       expect(localStorage.getItem(KEY)).toBe("auto");
       // auto -> light under happy-dom (matches=false)
       expect(result.current.theme).toBe("light");
+    });
+  });
+
+  describe("client-snapshot restore (#4346)", () => {
+    it("re-reads the stored theme when client snapshots are restored, updating data-theme without a reload", () => {
+      localStorage.setItem(KEY, "light");
+      const { result } = renderHook(() => useTheme());
+      expect(result.current.theme).toBe("light");
+      expect(document.documentElement.getAttribute("data-theme")).toBe("light");
+
+      // Simulate a restore rewriting localStorage (the hook does not
+      // remount, so it must react to the dispatched event).
+      localStorage.setItem(KEY, "dark");
+      act(() => {
+        notifyClientSnapshotsRestored();
+      });
+
+      expect(result.current.choice).toBe("dark");
+      expect(result.current.theme).toBe("dark");
+      expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
+    });
+
+    it("applies Soft Pop default when the restore clears the stored theme", () => {
+      localStorage.setItem(KEY, "ocean");
+      const { result } = renderHook(() => useTheme());
+      expect(result.current.theme).toBe("ocean");
+
+      localStorage.removeItem(KEY);
+      act(() => {
+        notifyClientSnapshotsRestored();
+      });
+
+      expect(result.current.choice).toBe("soft-pop");
+      expect(result.current.theme).toBe("soft-pop");
+      expect(document.documentElement.getAttribute("data-theme")).toBe(
+        "soft-pop",
+      );
     });
   });
 

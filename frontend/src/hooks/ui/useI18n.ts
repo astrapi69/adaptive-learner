@@ -7,6 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import { UI_LANGUAGES } from "../../lib/i18n/languages";
+import { subscribeClientSnapshotsRestored } from "../../lib/backup/restore/client-snapshots-event";
 import { readLearnerState, setLanguage } from "../../lib/learning/learnerState";
 import { getStorage } from "../../storage";
 import { addCatalog, getI18n } from "../../i18n/engine";
@@ -169,6 +170,18 @@ export function I18nProvider({ children }: { children: ReactNode }) {
         setLangState(resolveInitialUiLanguage({ browserLocale }));
       });
   }, []);
+
+  // A restore rewrites the stored language while the app runs (#4346). Not
+  // through ``setLang``: that clears the Discover filter, which the same
+  // restore brought back.
+  useEffect(
+    () =>
+      subscribeClientSnapshotsRestored(() => {
+        const saved = readSavedLang();
+        if (saved !== null) setLangState(saved);
+      }),
+    [],
+  );
 
   // Fetch strings when the language changes, retrying with capped backoff
   // (#1810). One transient failure (backend restarting, network blip) used

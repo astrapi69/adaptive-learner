@@ -56,6 +56,23 @@ export interface VvLogEntry {
   [key: string]: string | number;
 }
 
+const listeners = new Set<() => void>();
+
+/**
+ * Call ``listener`` after every new entry and after a clear (#4366), so an
+ * open surface can follow the protocol. Returns the function that stops it.
+ */
+export function subscribeVvLog(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+function announce(): void {
+  listeners.forEach((listener) => listener());
+}
+
 function readRaw(): VvLogEntry[] {
   try {
     const raw = localStorage.getItem(LOG_KEY);
@@ -89,6 +106,7 @@ export function appendVvLogEntry(entry: VvLogEntry): void {
   } catch {
     /* fail open */
   }
+  announce();
 }
 
 /** Remove every recorded entry. */
@@ -98,6 +116,7 @@ export function clearVvLog(): void {
   } catch {
     /* fail open */
   }
+  announce();
 }
 
 /**

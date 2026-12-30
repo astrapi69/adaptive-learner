@@ -10,6 +10,8 @@
 
 import { useState } from "react";
 
+import { useI18n } from "../../hooks/ui/useI18n";
+import { languageDisplayName } from "../../lib/content/language/language-names";
 import { notify } from "../../utils/notify";
 import type { RecoveryOutcome } from "../../lib/content/recovery/jkz-recovery-service";
 
@@ -27,13 +29,19 @@ interface RecoverySetRowProps {
   t: Translate;
 }
 
-/** Friendly display label for the three known incident sets; falls back to the
- *  raw id for anything else. */
-const SET_LABELS: Record<string, string> = {
-  "ja-a1-from-de": "Japanese A1",
-  "ko-a1-from-de": "Korean A1",
-  "zh-a1-from-de": "Chinese A1",
+/** The language each of the three known incident sets teaches, all at A1. */
+const SET_LANGUAGES: Record<string, string> = {
+  "ja-a1-from-de": "ja",
+  "ko-a1-from-de": "ko",
+  "zh-a1-from-de": "zh",
 };
+
+/** The set's name in the app language (#4348), "Japanisch A1" in German; the
+ *  raw id for any other set. */
+function setName(setId: string, displayLang: string): string {
+  const language = SET_LANGUAGES[setId];
+  return language ? `${languageDisplayName(language, displayLang)} A1` : setId;
+}
 
 export default function RecoverySetRow({
   setId,
@@ -44,6 +52,7 @@ export default function RecoverySetRow({
   onDone,
   t,
 }: RecoverySetRowProps) {
+  const { lang } = useI18n();
   const [busy, setBusy] = useState(false);
   const [confirmRestart, setConfirmRestart] = useState(false);
 
@@ -98,14 +107,14 @@ export default function RecoverySetRow({
     }
   }
 
-  const label = SET_LABELS[setId] ?? setId;
-
   return (
     <li
       className="flex flex-wrap items-center gap-2 rounded-md border border-border bg-bg-surface px-3 py-2"
       data-testid={`recovery-set-${setId}`}
     >
-      <span className="font-medium text-fg-primary">{label}</span>
+      <span className="font-medium text-fg-primary">
+        {setName(setId, lang)}
+      </span>
       <span className="text-fg-muted">
         {(onRestore
           ? t("content.recovery.set_cards", "{count} affected review cards")

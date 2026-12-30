@@ -237,6 +237,7 @@ export default function LearningStatistics() {
             element: area.elementKey,
             errors: area.errorCount,
             last: area.lastAnswer,
+            lastCorrect: area.lastAnswerCorrect,
             onPractice: () =>
               navigate(`/review/${encodeURIComponent(area.setId)}`),
           }))}
