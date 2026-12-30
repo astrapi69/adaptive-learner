@@ -936,10 +936,6 @@
     "model_picker_all": "सभी मॉडल",
     "model_picker_suggestions": "सुझाए गए (ऑफ़लाइन)",
     "section_gamification": "गेमिफ़िकेशन",
-    "xp_notifications": "XP सूचनाएँ दिखाएँ",
-    "xp_notifications_help": "XP कमाने पर तैरता हुआ ‘+50 XP’ एनिमेशन।",
-    "badge_notifications": "बैज सूचनाएँ दिखाएँ",
-    "badge_notifications_help": "नया बैज मिलने पर टोस्ट।",
     "daily_goal_minutes": "दैनिक सीखने का लक्ष्य",
     "daily_goal_minutes_help": "प्रति दिन मिनट। रिंग आज की प्रगति दिखाता है।",
     "daily_plan_enabled": "डैशबोर्ड पर दैनिक योजना",
@@ -1541,7 +1537,6 @@
       "how": "लेवल बढ़ती XP वक्र पर ऊपर जाते हैं: 0, 100, 300, 600, 1000 XP - हर चरण को पिछले से 100 XP अधिक चाहिए।"
     },
     "level_detail_title": "स्तर प्रगति",
-    "level_up": "स्तर बढ़ा!",
     "card_badges": "बैज",
     "badges_earned": "अर्जित",
     "badges_empty": "अभी तक कोई बैज उपलब्ध नहीं है।",

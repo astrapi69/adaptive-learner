@@ -893,10 +893,6 @@ settings:
   model_picker_all: "Όλα τα μοντέλα"
   model_picker_suggestions: "Προτεινόμενα (εκτός σύνδεσης)"
   section_gamification: "Παιχνιδοποίηση"
-  xp_notifications: Εμφάνιση ειδοποιήσεων XP
-  xp_notifications_help: Αναδυόμενη κίνηση «+50 XP» όταν κερδίζεις.
-  badge_notifications: Εμφάνιση ειδοποιήσεων σημάτων
-  badge_notifications_help: Ειδοποίηση όταν κερδίζεις νέο σήμα.
   daily_goal_minutes: Ημερήσιος στόχος μάθησης
   daily_goal_minutes_help: Λεπτά ανά ημέρα. Ο δακτύλιος εμφανίζει τη σημερινή πρόοδο.
   daily_plan_enabled: "Ημερήσιο πλάνο στον Πίνακα"
@@ -1459,7 +1455,6 @@ gamification:
     locked: "κλειδωμένο"
     how: "Τα επίπεδα ανεβαίνουν σε αυξανόμενη καμπύλη XP: 0, 100, 300, 600, 1000 XP - κάθε βήμα χρειάζεται 100 XP περισσότερα από το προηγούμενο."
   level_detail_title: "Πρόοδος επιπέδου"
-  level_up: Ανέβηκες επίπεδο!
   card_badges: Σήματα
   badges_earned: κερδίστηκαν
   badges_empty: Δεν υπάρχουν διαθέσιμα σήματα ακόμη.
