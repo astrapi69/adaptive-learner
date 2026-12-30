@@ -7,7 +7,7 @@ import {
   shouldLoadDebugConsole,
 } from "./components/dev/debug-console";
 import { initSyncQueueReplay } from "./lib/pwa/sync-queue";
-import { recoverLearnerBeforeStart } from "./lib/learning/recover-learner";
+import { recoverLearnerBeforeStart } from "./lib/learning/learnerState";
 import { getStorage, resolveStorageMode } from "./storage";
 // Tailwind first: it declares the @layer order (theme, base, components,
 // utilities) and emits only LAYERED CSS, so every unlayered rule in the

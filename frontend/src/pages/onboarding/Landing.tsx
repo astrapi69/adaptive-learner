@@ -9,14 +9,12 @@ import { useTheme } from "../../hooks/ui/useTheme";
 import { isDarkTheme } from "../../lib/theme/themes";
 import { UI_LANGUAGES } from "../../lib/i18n/languages";
 import {
+  adoptLearner,
   clearLearnerState,
+  findRecoverableLearner,
   readLearnerState,
   setLanguage,
 } from "../../lib/learning/learnerState";
-import {
-  adoptLearner,
-  findRecoverableLearner,
-} from "../../lib/learning/recover-learner";
 import { getStorage, resolveStorageMode } from "../../storage";
 import { docsHomeUrl, docsUrlForSlug } from "../../lib/help/help-routes";
 import { shouldShowPortChangeHint } from "../../lib/backup/portChangeHint";

@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { readLearnerState, setUserId } from "./learnerState";
-import { recoverLearnerBeforeStart } from "./recover-learner";
+import {
+  readLearnerState,
+  recoverLearnerBeforeStart,
+  setUserId,
+} from "./learnerState";
 
 const HINT = { userId: "user-1", projectId: "project-1", language: "de" };
 
