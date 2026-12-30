@@ -3,14 +3,12 @@
  *
  * Persists user-toggleable preferences in localStorage. These
  * are presentation-only flags that don't influence the XP /
- * badge / streak ALGORITHMS — they only gate the visibility of
- * toasts + the daily goal and plan. The streak weekend-mode flag
+ * badge / streak ALGORITHMS — they only carry the daily goal and
+ * whether the daily plan shows. The streak weekend-mode flag
  * lives in the backend ``user_streaks`` row because it changes
  * the streak walk; everything else is client-local.
  *
  * Defaults:
- *   - xp_notifications: ON
- *   - badge_notifications: ON
  *   - daily_goal_minutes: 30 (#3851; it replaced the session-count goal)
  *   - daily_plan_enabled: OFF (#3852: the plan is opt-in; off keeps
  *     free learning)
@@ -18,8 +16,6 @@
  *     no fixed share of new material)
  */
 
-const KEY_XP_NOTIF = "adaptive-learner.gamification.xp_notifications";
-const KEY_BADGE_NOTIF = "adaptive-learner.gamification.badge_notifications";
 const KEY_DAILY_GOAL_MINUTES =
   "adaptive-learner.gamification.daily_goal_minutes";
 const KEY_DAILY_PLAN_ENABLED =
@@ -34,8 +30,6 @@ export const DAILY_PLAN_NEW_SHARES = [25, 50, 75] as const;
 export type DailyPlanNewShare = (typeof DAILY_PLAN_NEW_SHARES)[number];
 
 export interface GamificationPrefs {
-  xpNotifications: boolean;
-  badgeNotifications: boolean;
   dailyGoalMinutes: number;
   /** Whether the dashboard shows the daily plan card (#3852). */
   dailyPlanEnabled: boolean;
@@ -79,30 +73,10 @@ function readNumber(key: string, fallback: number): number {
 /** Read all gamification preferences from localStorage, falling back to the defaults. */
 export function readGamificationPrefs(): GamificationPrefs {
   return {
-    xpNotifications: readBool(KEY_XP_NOTIF, true),
-    badgeNotifications: readBool(KEY_BADGE_NOTIF, true),
     dailyGoalMinutes: readNumber(KEY_DAILY_GOAL_MINUTES, 30),
     dailyPlanEnabled: readBool(KEY_DAILY_PLAN_ENABLED, false),
     dailyPlanNewShare: readNewShare(),
   };
-}
-
-/** Persist the XP-notification toggle to localStorage. */
-export function setXpNotifications(enabled: boolean): void {
-  try {
-    localStorage.setItem(KEY_XP_NOTIF, enabled ? "true" : "false");
-  } catch {
-    /* no-op */
-  }
-}
-
-/** Persist the badge-notification toggle to localStorage. */
-export function setBadgeNotifications(enabled: boolean): void {
-  try {
-    localStorage.setItem(KEY_BADGE_NOTIF, enabled ? "true" : "false");
-  } catch {
-    /* no-op */
-  }
 }
 
 /**
@@ -143,8 +117,6 @@ export function setDailyPlanNewShare(share: DailyPlanNewShare | null): void {
 }
 
 export const GAMIFICATION_PREF_KEYS = {
-  xpNotifications: KEY_XP_NOTIF,
-  badgeNotifications: KEY_BADGE_NOTIF,
   dailyGoalMinutes: KEY_DAILY_GOAL_MINUTES,
   dailyPlanEnabled: KEY_DAILY_PLAN_ENABLED,
   dailyPlanNewShare: KEY_DAILY_PLAN_NEW_SHARE,

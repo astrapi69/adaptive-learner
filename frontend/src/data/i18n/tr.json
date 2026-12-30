@@ -936,10 +936,6 @@
     "model_picker_all": "Tüm modeller",
     "model_picker_suggestions": "Önerilen (çevrimdışı)",
     "section_gamification": "Oyunlaştırma",
-    "xp_notifications": "XP bildirimlerini göster",
-    "xp_notifications_help": "XP kazanırken yüzen «+50 XP» animasyonu.",
-    "badge_notifications": "Rozet bildirimlerini göster",
-    "badge_notifications_help": "Yeni rozet kazandığında bildirim.",
     "daily_goal_minutes": "Günlük öğrenme hedefi",
     "daily_goal_minutes_help": "Günlük dakika. Halka bugünün ilerlemesini gösterir.",
     "daily_plan_enabled": "Panoda günlük plan",
@@ -1541,7 +1537,6 @@
       "how": "Seviyeler artan bir XP eğrisinde yükselir: 0, 100, 300, 600, 1000 XP - her adım bir öncekinden 100 XP fazla gerektirir."
     },
     "level_detail_title": "Seviye ilerlemesi",
-    "level_up": "Seviye atladın!",
     "card_badges": "Rozetler",
     "badges_earned": "kazanıldı",
     "badges_empty": "Henüz uygun rozet yok.",

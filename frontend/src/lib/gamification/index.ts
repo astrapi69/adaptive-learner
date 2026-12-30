@@ -2,8 +2,6 @@ export { isFirstAttempt } from "./first-attempt";
 export {
   GAMIFICATION_PREF_KEYS,
   readGamificationPrefs,
-  setBadgeNotifications,
-  setXpNotifications,
 } from "./gamificationPref";
 export type { GamificationPrefs } from "./gamificationPref";
 export { calculateLessonSessionXp, computeStars } from "./lesson-xp";

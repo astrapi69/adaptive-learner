@@ -9,11 +9,9 @@ import {
   DAILY_PLAN_NEW_SHARES,
   GAMIFICATION_PREF_KEYS,
   readGamificationPrefs,
-  setBadgeNotifications,
   setDailyGoalMinutes,
   setDailyPlanEnabled,
   setDailyPlanNewShare,
-  setXpNotifications,
 } from "./gamificationPref";
 
 beforeEach(() => {
@@ -23,8 +21,6 @@ beforeEach(() => {
 describe("readGamificationPrefs", () => {
   it("reads sensible defaults when nothing is persisted", () => {
     const prefs = readGamificationPrefs();
-    expect(prefs.xpNotifications).toBe(true);
-    expect(prefs.badgeNotifications).toBe(true);
     expect(prefs.dailyGoalMinutes).toBe(30);
   });
 
@@ -66,31 +62,13 @@ describe("readGamificationPrefs", () => {
   );
 
   it("reads persisted values", () => {
-    localStorage.setItem(GAMIFICATION_PREF_KEYS.xpNotifications, "false");
-    localStorage.setItem(GAMIFICATION_PREF_KEYS.badgeNotifications, "false");
     localStorage.setItem(GAMIFICATION_PREF_KEYS.dailyGoalMinutes, "45");
     const prefs = readGamificationPrefs();
-    expect(prefs.xpNotifications).toBe(false);
-    expect(prefs.badgeNotifications).toBe(false);
     expect(prefs.dailyGoalMinutes).toBe(45);
   });
 });
 
 describe("setters", () => {
-  it("setXpNotifications persists", () => {
-    setXpNotifications(false);
-    expect(localStorage.getItem(GAMIFICATION_PREF_KEYS.xpNotifications)).toBe(
-      "false",
-    );
-  });
-
-  it("setBadgeNotifications persists", () => {
-    setBadgeNotifications(false);
-    expect(
-      localStorage.getItem(GAMIFICATION_PREF_KEYS.badgeNotifications),
-    ).toBe("false");
-  });
-
   it("setDailyGoalMinutes clamps to [5, 600]", () => {
     setDailyGoalMinutes(0);
     expect(localStorage.getItem(GAMIFICATION_PREF_KEYS.dailyGoalMinutes)).toBe(
