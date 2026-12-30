@@ -90,6 +90,8 @@ describe("ProjectFieldsControl (#4386)", () => {
         current_problem: "Vocabulary",
       });
     });
-    expect(await screen.findByTestId("project-fields-saved")).toBeInTheDocument();
+    expect(
+      await screen.findByTestId("project-fields-saved"),
+    ).toBeInTheDocument();
   });
 });
