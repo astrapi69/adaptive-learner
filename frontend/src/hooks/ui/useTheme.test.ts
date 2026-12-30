@@ -11,7 +11,8 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { renderHook, act } from "@testing-library/react";
 
-import { useTheme, CLIENT_SNAPSHOTS_RESTORED } from "./useTheme";
+import { notifyClientSnapshotsRestored } from "../../lib/backup/restore/client-snapshots-event";
+import { useTheme } from "./useTheme";
 
 const KEY = "adaptive-learner.theme";
 const LEGACY = "adaptive-learner-theme";
@@ -113,7 +114,7 @@ describe("useTheme", () => {
       // remount, so it must react to the dispatched event).
       localStorage.setItem(KEY, "dark");
       act(() => {
-        window.dispatchEvent(new CustomEvent(CLIENT_SNAPSHOTS_RESTORED));
+        notifyClientSnapshotsRestored();
       });
 
       expect(result.current.choice).toBe("dark");
@@ -128,7 +129,7 @@ describe("useTheme", () => {
 
       localStorage.removeItem(KEY);
       act(() => {
-        window.dispatchEvent(new CustomEvent(CLIENT_SNAPSHOTS_RESTORED));
+        notifyClientSnapshotsRestored();
       });
 
       expect(result.current.choice).toBe("soft-pop");

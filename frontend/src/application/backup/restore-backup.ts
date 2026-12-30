@@ -36,6 +36,7 @@ import type {
   ReferenceNotifier,
   RestoreLoader,
 } from "../../lib/backup/references/contentReferenceRestore";
+import { notifyClientSnapshotsRestored } from "../../lib/backup/restore/client-snapshots-event";
 import { getStorage } from "../../storage";
 import type { IBackupNamespace } from "../../storage/types";
 import type {
@@ -97,17 +98,7 @@ export async function restoreBackup(
       ? await ports.backup.import(userId, payload, { mode: "reset" })
       : await ports.backup.import(userId, payload);
   const clientApplied = await restoreClientSnapshots(payload, userId);
-  // Tell any mounted useTheme (and other listeners) that the stored
-  // theme / language may have changed, so ``data-theme`` updates without
-  // a page reload (#4346).
-  if (
-    typeof window !== "undefined" &&
-    typeof window.dispatchEvent === "function"
-  ) {
-    window.dispatchEvent(
-      new CustomEvent("adaptive-learner:client-snapshots-restored"),
-    );
-  }
+  notifyClientSnapshotsRestored();
   const references = restoreContentReferences(payload, {
     loader: ports.loader,
     online: ports.online,
