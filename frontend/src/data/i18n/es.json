@@ -1226,7 +1226,7 @@
     "restored_inserted": "Insertados: {{n}}",
     "restored_updated": "Actualizados: {{n}}",
     "restored_skipped": "Omitidos: {{n}}",
-    "api_keys_skipped": "No se pudieron importar las claves de API. Vuelve a introducirlas en Ajustes > Integraciones.",
+    "api_keys_skipped": "No se pudieron importar las claves de API. Vuelve a introducirlas en Ajustes > IA.",
     "restored_errors": "Errores: {{n}}",
     "col_inserted": "Ins.",
     "col_updated": "Act.",
