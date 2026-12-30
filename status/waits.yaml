@@ -37,7 +37,7 @@ issues:
   adaptive-learner#4357:
     summary: "manual test plan: keep only what needs a person"
     waits: nothing
-    detail: "Waves 1 to 3 of 5 are done, and of wave 4 the launcher, device and server cases. Next in wave 4: 45 others."
+    detail: "Waves 1 to 4 of 5 are done. Next is wave 5: a test for each case that a program can check, module by module."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4357
     checked: 2026-12-30
   adaptive-learner#4350:

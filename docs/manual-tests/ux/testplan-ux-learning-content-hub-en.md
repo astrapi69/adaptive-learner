@@ -31,11 +31,9 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 | TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
 |----|------|-----------------|----|-----------------------------------|
-| TC-0494 | iPhone (Safari or PWA): open a lesson with a long theory step, scroll to the very bottom, then "Next" onto a short step (e.g. a matching exercise) | | | |
-| TC-0495 | Without swiping: the step starts at the top (progress bar and task visible), the footer with Back/Pause/Check sits at the bottom edge, no empty (black) lower half | | | |
+| TC-0494 | **[MOBILE] After a long text the exercise starts at the top ([#3126](https://github.com/astrapi69/adaptive-learner/issues/3126))**<br>You need: an iPhone and the set "French A2 - Elementary" ("Content" > "Discover" > "Download").<br>1. Open "Learning Path", tap "All sets" and the set, then the lesson "Review and text production".<br>2. Scroll every text to the very bottom and tap "Next" until the first exercise comes. Do not swipe.<br>3. Hold the iPhone sideways and upright again. | after 2: The heading of the exercise is at the top, "Check" at the bottom edge. There is no empty area in between.<br>after 3: After each turn you see the beginning of the exercise again and "Check" at the bottom.<br>Automated: `e2e/dexie/lesson-step-reanchor.spec.ts` and `e2e/dexie/lesson-rotation.spec.ts` (both in a browser on a computer).<br>By hand only: Safari on a real iPhone, where the fault appeared. | | |
 | TC-0496 | The same from a short onto a long step: the anchor is at the top, the content scrolls normally | | | |
 | TC-0497 | With "Reduce motion" in the system: the jump happens without animation, same result | | | |
-| TC-0498 | Rotate the device during a step (#1422): the step is still re-anchored | | | |
 
 ### TS-0066 Settings > Data: Cleanup Cards (#2955)
 
@@ -165,10 +163,8 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0562 | After a lesson press "Share image only" next to "Share": the share sheet opens WITH the result card and WITHOUT text or link | | | |
-| TC-0563 | Pick Facebook: a photo post with the card appears (not the generic app image) | | | |
-| TC-0564 | WhatsApp still works through the normal "Share" button (card plus text) | | | |
+| TC-0563 | **[MOBILE] Share the result as a picture on Facebook ([#2813](https://github.com/astrapi69/adaptive-learner/issues/2813))**<br>You need: a phone with the Facebook app and the file [`zahlen-1-bis-25.csv`](../../../e2e/fixtures/import-table/zahlen-1-bis-25.csv).<br>1. Under "Settings" > "Learning" > "Lesson summary", switch on "Share result". It is off by default.<br>2. Open "Content" > "Import" > "Import table", import the file and tap "Play" at the set, and finish the lesson.<br>3. Tap "Share image only" and close the phone's selection without choosing anything.<br>4. Tap "Share image only" again, choose Facebook and look at the post before you send or discard it. | after 3: Nothing else happens. There is no new picture in the downloads folder.<br>after 4: The post contains a picture with the name of the lesson, the stars and the percentage, not the general picture of the app. Everything on it is easy to read, nothing is cut off.<br>Automated: `frontend/src/lib/share/share-image.test.ts` (only the picture goes to the phone, cancelling saves nothing).<br>By hand only: what Facebook makes of it and whether the picture looks good. | | |
 | TC-0565 | On desktop (no share sheet): the image downloads, toast "Image saved" | | | |
-| TC-0566 | Dismiss the share sheet: no file lands silently in the downloads | | | |
 
 ### TS-0078 New Tab "Diagnosis & Support" Unites Error Report + Probe (#2789)
 
@@ -202,7 +198,7 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0576 | Manifest fallback for own repos without a search-index.json (#2562): connect your own repo via Settings → Data → "Add a repository" that was NEVER built with the engine generator (no search-index.json at its root) - its sets still appear in Discover; once more than one source contributes, the "Source" filter appears (previously missing when only one source contributed) | | | |
 | TC-0577 | "Share as repository" (#2376): a set with quality issues (e.g. a matching exercise with a duplicate left value) is NOT pushed on the first click - the issue list appears and the button flips to "Export anyway"; only the second click exports | | | |
 | TC-0914 | "Share as repository" (#3222): a set whose lesson breaks an engine rule the app has no dedicated wording for (e.g. a multiple-choice exercise with TWO options marked correct) lists the finding with the rule id (E-MC-ONE-CORRECT), the JSON path and the engine's message; a lint (e.g. an unused card, W-CARD-UNUSED) appears yellow and does not block the share | | | |
-| TC-0929 | **"Share as repository" yields a loadable repo (#3403):** after the export, the GitHub repo holds a `manifest.yaml` with a `sets` list (an entry with `path: sets/<set-id>`), a `manifest.yaml` of its own under `sets/<set-id>/` with `metadata.lessons`, and the lessons in `sets/<set-id>/lessons/`. Add this repo under Settings > Data > Sources: the set appears in the content browser, downloads, and every lesson opens | | | |
+| TC-0929 | **Share a set as a GitHub repository of your own ([#3403](https://github.com/astrapi69/adaptive-learner/issues/3403))**<br>You need: a GitHub account, a GitHub token with the permission `repo` and the file [`zahlen-1-bis-25.csv`](../../../e2e/fixtures/import-table/zahlen-1-bis-25.csv). The repository is created anew at GitHub, delete it there afterwards.<br>1. Under "Settings" > "Integrations", enter the token and press "Test" and "Save".<br>2. Open "Content" > "Import" > "Import table" and import the file.<br>3. Press "Share as repository" at the set, enter `YOUR-NAME/test-numbers`, choose "Public" and press "Export".<br>4. In a new private window set the app up, enter the address `https://github.com/YOUR-NAME/test-numbers` under "Settings" > "Data" > "Sources" and press "Add repository".<br>5. Open "Content" > "Discover", choose "Everything" at "I want to", search for the set, download it and open every lesson. | after 3: "Your set was pushed to the repository."<br>after 5: The set is there, and every lesson opens without an error message.<br>Automated: `frontend/src/lib/content/repo-export.test.ts` (how the repository is built).<br>By hand only: the whole way through the real GitHub. | | |
 
 ### TS-0147 Import a table (#4251)
 
@@ -242,7 +238,7 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0582 | Active restrictions (level, domain, trust, review, search) appear as removable marks above the list; clicking a mark's X clears exactly that restriction (#2323) | | | |
 | TC-0583 | Domain names are translated (Dog training, Technology, Software, Philosophy, Traffic knowledge instead of raw identifiers) (#2320) | | | |
 | TC-0586 | Phone (narrow width): the marks row stays ONE horizontally-scrollable line, never wraps, and does not eat half the height | | | |
-| TC-0587 | **iOS standalone (added to home screen, Dexie mode):** same flow on the iPhone PWA - the facet menus open above the list (portal/fixed, #1349), the marks row scrolls horizontally, and the empty-state exits are tappable (>=44px touch target) | | | |
+| TC-0587 | **[MOBILE] "Discover" in the app on the home screen ([#2322](https://github.com/astrapi69/adaptive-learner/issues/2322))**<br>You need: an iPhone with the app on the home screen (TC-0762).<br>1. In the app open "Content" > "Discover", tap "I want to" and choose "Everything".<br>2. Tap "Language", then "Target language", and choose "French" there.<br>3. Tap the button "English → French" below and choose another pair at "English".<br>4. Set "Target language" to "All target languages", scroll to the very bottom and tap "Show more" if it is there.<br>5. Switch airplane mode on and search for `Frensh`, with this typing mistake.<br>6. Close the app completely and open it again. | after 1 to 3: Every selection opens above the list, and by scrolling you reach its last entry. Every button can be hit at the first try.<br>after 4: More sets are added, and you stay at the same place.<br>after 5: The French sets appear without a network too.<br>after 6: "I want to" still shows your last choice.<br>Automated: `frontend/src/lib/content/repos/discover-index.test.ts` (search, typing mistakes and filters).<br>By hand only: the installed app on a real iPhone. | | |
 
 ### TS-0081 Discover Stage 2: Entries, Source Facet, Language Name Search (EXP-048, #2329-#2331)
 
@@ -258,7 +254,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0592 | Source facet: appears once more than one source is present; selecting one restricts to that source, with a per-source count (#2330) | | | |
 | TC-0593 | Language-name search: switch the UI to English and type "Spanish" - the German-authored Spanish sets are found (the pair's UI-language names are searchable) (#2329) | | | |
 | TC-0594 | Phone (narrow width): the entry mark joins the ONE horizontally-scrollable marks row and does not wrap | | | |
-| TC-0595 | **iOS standalone (added to home screen, Dexie mode):** same flow on the iPhone PWA - the entry menu opens above the list (portal/fixed, #1349), the preset stays remembered after quitting the PWA, and the language-name search works | | | |
 
 ### TS-0082 Discover Stage 3: Progressive Rendering (EXP-048, #2333)
 
@@ -273,7 +268,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0597 | No infinite scroll; the button disappears after the last batch | | | |
 | TC-0598 | A filter, search or sort change starts over from the first batch | | | |
 | TC-0599 | Applies to both the card grid and the list view | | | |
-| TC-0600 | **iOS standalone (added to home screen, Dexie mode):** "Show more" is tappable (>=44px), and the back-path (gesture / navigation) survives the extra batch | | | |
 
 ### TS-0083 Discover Stage 3: Typo Tolerance + Search Ranking (EXP-048, #2336)
 
@@ -289,7 +283,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0602 | Two or more typos in the same word do NOT find the set (tolerance stays tight) | | | |
 | TC-0603 | Very short search words (under 4 characters) stay exact; a 3-character typo finds nothing wrong | | | |
 | TC-0605 | Exact matches rank above typo-only matches when sorting by "Relevance" | | | |
-| TC-0606 | **iOS standalone (added to home screen, Dexie mode):** typo search works offline exactly as in server mode | | | |
 
 ### TS-0084 Discover Stage 3: Language Pair Selection (collapsible alternative entry) (EXP-048, #2337, #2359)
 
@@ -311,7 +304,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0613 | Flag icons: each language name is prefixed with a flag emoji - in the pair selection's group headings and target buttons AND in the source/target language menus; the language name stays next to it, so on platforms without flag emoji (e.g. Windows) the name is still readable (#2359). Note: a language is not a country; the mapping is a deliberate convention (English -> UK, Portuguese -> Portugal) | | | |
 | TC-0614 | Keyboard: the button is reachable via Tab and toggles open/closed with Enter/Space; when expanded, the target buttons are reachable via Tab (#2359) | | | |
 | TC-0615 | Phone (narrow width): collapsed the selection costs ONE line; expanded the content stays scrollable and does not eat half the screen height (#2359) | | | |
-| TC-0616 | **iOS standalone (added to home screen, Dexie mode):** the disclosure button and the target buttons are tappable (>=44px), toggling works, and the selection acts offline exactly as in server mode (#2359) | | | |
 
 ### TS-0085 Set Status Remains (active/deferred/completed, both modes)
 
@@ -326,7 +318,7 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0618 | Check both return paths: once via the menu/navigation, once via the browser Back button | | | |
 | TC-0619 | Exercise every transition: active → deferred → completed → active again; each survives a view switch | | | |
 | TC-0620 | Second stage (real persistence proof): fully close and reopen the app → the deferred status is still there | | | |
-| TC-0621 | iPhone PWA: same flow (originally observed there) | | | |
+| TC-0621 | **[MOBILE] A deferred set stays deferred ([#2038](https://github.com/astrapi69/adaptive-learner/issues/2038))**<br>You need: an iPhone with the app on the home screen (TC-0762) and a downloaded set.<br>1. Open "Content" > "My content", tap the menu with the three dots at the set and choose "Defer".<br>2. Go to the "Dashboard" and back to "My content".<br>3. Close the app completely, open it again and look at "My content".<br>4. At "Status", choose "Deferred" instead of "Active". | after 1 to 3: The set has disappeared from the list and does not come back by itself.<br>after 4: The set is there.<br>Automated: `frontend/src/storage/content/set-status.test.ts` (the status stays after reloading).<br>By hand only: closing the app on a real iPhone, where the fault appeared. | | |
 
 ### TS-0086 Continue Learning Suggestion: Ranking and Visible Set Completion (#2123, #3020)
 
@@ -481,7 +473,7 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0678 | On the phone, open the Dashboard. If the notice shows by itself, real affected data is present -> test there. Then the product condition applies: run "Export backup" (the button in the notice) FIRST. | | | |
+| TC-0678 | **[MOBILE] Old review cards for Japanese, Korean or Chinese**<br>This case only works with old, real learning data. If you have none on your phone, leave it out.<br>You need: a phone on which you learned with one of these three sets (A1) before it was corrected.<br>1. Open the "Dashboard". If there is no notice "Restore review progress for corrected lessons", the case ends here.<br>2. Tap "Export backup" in the notice.<br>3. Tap "Relink review cards". | after 1: The notice names how many cards are affected.<br>after 2: "Backup saved" and the name of the file.<br>after 3: The app says how many cards were relinked. The next time you open it, the notice is gone.<br>Automated: `frontend/src/lib/content/recovery/jkz-recovery.test.ts` (matching old cards).<br>By hand only: real old data on a phone. | | |
 | TC-0679 | If no notice shows on the phone, the check moves to the DESKTOP; produce the state there. An orphaned entry can no longer be created through normal use (the corrected version already emits the new key), so this step needs developer tools (marked as such): | | | |
 | TC-0680 | Take a backup (Settings -> Data -> Export backup) so the starting state is restorable. | | | |
 | TC-0681 | Learn Japanese A1, lesson "01-begruessungen", the matching exercise (ex-match-begruessung) once and answer "こんにちは" wrong on purpose -> a review card is created on the NEW key "こんにちは (konnichiwa)". | | | |
@@ -572,9 +564,8 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0724 | Mobile: native share sheet (WhatsApp/Telegram) | | | |
+| TC-0724 | **[MOBILE] Share the result with text in WhatsApp ([#1073](https://github.com/astrapi69/adaptive-learner/issues/1073))**<br>You need: a phone with WhatsApp or Telegram and a finished lesson as in TC-0563, steps 1 and 2.<br>1. Tap "Share result" in the summary. With a good result the button is called "Share your great result!".<br>2. Choose WhatsApp or Telegram in the phone's selection and send it to yourself. | after 1: The phone's selection opens.<br>after 2: The picture with the result arrives, with a text that has the name of the lesson, the percentage and the address of the app. Your name is nowhere.<br>Automated: `frontend/src/components/share/ShareResultButton.test.tsx` (what the app hands to the phone).<br>By hand only: what arrives in WhatsApp or Telegram. | | |
 | TC-0725 | Desktop: copies to clipboard + toast | | | |
-| TC-0726 | PNG share card: looks good (1200x630, theme tokens) | | | |
 
 ## 4. Reporting Results
 
