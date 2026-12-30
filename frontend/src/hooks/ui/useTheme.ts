@@ -28,7 +28,8 @@ const LEGACY_KEY = "adaptive-learner-theme";
  *  ``localStorage`` (including the theme key) so any mounted
  *  ``useTheme`` instance re-reads the stored choice instead of
  *  showing the pre-restore theme until a reload (#4346). */
-export const CLIENT_SNAPSHOTS_RESTORED = "adaptive-learner:client-snapshots-restored";
+export const CLIENT_SNAPSHOTS_RESTORED =
+  "adaptive-learner:client-snapshots-restored";
 
 function getInitialChoice(): ThemeChoice {
   const stored = localStorage.getItem(STORAGE_KEY);
@@ -76,8 +77,7 @@ export function useTheme() {
   useEffect(() => {
     const handler = () => setChoiceState(getInitialChoice());
     window.addEventListener(CLIENT_SNAPSHOTS_RESTORED, handler);
-    return () =>
-      window.removeEventListener(CLIENT_SNAPSHOTS_RESTORED, handler);
+    return () => window.removeEventListener(CLIENT_SNAPSHOTS_RESTORED, handler);
   }, []);
 
   const resolved: ThemeId = resolveTheme(choice, systemDark);
