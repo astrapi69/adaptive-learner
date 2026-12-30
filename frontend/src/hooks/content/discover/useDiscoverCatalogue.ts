@@ -31,7 +31,7 @@ import {
   isSetDownloaded,
 } from "../../../lib/content/repos/discover-index";
 import { collectDiscoveryRepos } from "../../../lib/content/repos/discover-repos";
-import { listableSets } from "../../../lib/content/repos/hidden-sets";
+import { listableSets } from "../../../lib/content/repos/search-index/hidden-sets";
 import {
   fetchAllIndices,
   type SearchableSet,

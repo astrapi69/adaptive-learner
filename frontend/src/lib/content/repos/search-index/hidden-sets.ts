@@ -7,7 +7,7 @@
  * Developer Mode is on. This hides a set, it does not protect it.
  */
 
-import type { SetVisibility } from "../../../storage/types";
+import type { SetVisibility } from "../../../../storage/types";
 
 /** Whether the manifest marks the set as a test set. */
 export function isHiddenSet(set: { visibility?: SetVisibility }): boolean {

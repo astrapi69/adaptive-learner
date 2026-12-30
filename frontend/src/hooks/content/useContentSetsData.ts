@@ -37,7 +37,7 @@ import {
   readUserRepos,
   userRepoSource,
 } from "../../lib/content/repos/content-repos";
-import { isHiddenSet } from "../../lib/content/repos/hidden-sets";
+import { isHiddenSet } from "../../lib/content/repos/search-index/hidden-sets";
 import { isDismissedSet } from "../../lib/content/browse/lifecycle/dismissed-sets";
 import { applyStoredStatuses } from "../../lib/content/browse/lifecycle/set-status-store";
 import {

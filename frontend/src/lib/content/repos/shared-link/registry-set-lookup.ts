@@ -19,7 +19,7 @@
  */
 
 import { collectRegistryRepos } from "../discover-repos";
-import { isHiddenSet } from "../hidden-sets";
+import { isHiddenSet } from "../search-index/hidden-sets";
 import { OFFICIAL_SOURCE } from "../source-identity";
 import {
   fetchSearchIndex,

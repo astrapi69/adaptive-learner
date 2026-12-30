@@ -15,7 +15,7 @@
  */
 
 import { isDevMode } from "../../settings/dev-mode";
-import { listableSets } from "../repos/hidden-sets";
+import { listableSets } from "../repos/search-index/hidden-sets";
 import { getStorage } from "../../../storage";
 
 /**

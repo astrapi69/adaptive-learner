@@ -56,7 +56,7 @@ import {
   registryEditUrl,
   registryEntryJson,
 } from "../../../lib/content/repos/registry-submission";
-import { listableSets } from "../../../lib/content/repos/hidden-sets";
+import { listableSets } from "../../../lib/content/repos/search-index/hidden-sets";
 import type { RegistryEntry } from "../../../lib/content/repos/registry-types";
 import {
   SEARCH_INDEX_FILE,
