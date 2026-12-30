@@ -12,6 +12,9 @@
  *     etc.) only surface added + removed deltas. Mutable tables
  *     additionally surface field-level changes on rows present in
  *     both sides.
+ *   - The seeded catalogs (badges, subjects) have other ids on every
+ *     install, so ``alignCatalogs`` matches them first by what they
+ *     are, as the restore does (#4350).
  *
  * Performance:
  *   - Async + chunked. Large backups (10k+ messages) process in
@@ -28,6 +31,8 @@
  */
 
 import type { BackupPayload } from "../../types/domain";
+import { alignCatalogs } from "./compare/align-catalogs";
+import { isSameInstant, parsedLike } from "./compare/same-value";
 
 export const APPEND_ONLY_TABLES: ReadonlySet<string> = new Set([
   "learning_sessions",
@@ -156,6 +161,11 @@ export async function diffBackups(
 ): Promise<BackupDiff> {
   const chunkSize = opts.chunkSize ?? CHUNK_SIZE;
   const tableNames = collectTableNames(a, b);
+  const newData = (b.data ?? {}) as Record<string, Row[]>;
+  const oldData = alignCatalogs(
+    (a.data ?? {}) as Record<string, Row[]>,
+    newData,
+  );
 
   const tables: TableDiff[] = [];
   let totalAdded = 0;
@@ -165,8 +175,8 @@ export async function diffBackups(
 
   for (let i = 0; i < tableNames.length; i += 1) {
     const name = tableNames[i];
-    const oldRows = (a.data?.[name] ?? []) as Row[];
-    const newRows = (b.data?.[name] ?? []) as Row[];
+    const oldRows = oldData[name] ?? [];
+    const newRows = newData[name] ?? [];
     const tableDiff = await diffTable(name, oldRows, newRows, chunkSize);
     tables.push(tableDiff);
     totalAdded += tableDiff.added.length;
@@ -292,13 +302,18 @@ function diffFields(oldRow: Row, newRow: Row): FieldChange[] {
     if (FIELD_BLACKLIST.has(field)) continue;
     const oldVal = oldRow[field];
     const newVal = newRow[field];
-    if (!deepEqual(oldVal, newVal)) {
+    if (!isSameValue(oldVal, newVal)) {
       changes.push({ field, old_value: oldVal, new_value: newVal });
     }
   }
   // Sort alphabetically so the rendered diff is stable.
   changes.sort((a, b) => (a.field < b.field ? -1 : a.field > b.field ? 1 : 0));
   return changes;
+}
+
+/** Equal, or the same moment or JSON value in another notation (#4350). */
+function isSameValue(a: unknown, b: unknown): boolean {
+  return isSameInstant(a, b) || deepEqual(parsedLike(a, b), parsedLike(b, a));
 }
 
 function deepEqual(a: unknown, b: unknown): boolean {

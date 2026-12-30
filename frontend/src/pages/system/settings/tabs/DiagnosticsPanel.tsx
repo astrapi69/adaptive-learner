@@ -22,7 +22,7 @@
  */
 
 import { LifeBuoy } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useI18n } from "../../../../hooks/ui/useI18n";
@@ -43,6 +43,7 @@ import {
 import type { VvFabPosition } from "../../../../hooks/settings/useViewportDiagnostic";
 import {
   clearVvLog,
+  subscribeVvLog,
   vvLogAsText,
   vvLogCount,
 } from "../../../../lib/diagnostics/vv-log";
@@ -94,13 +95,9 @@ export default function DiagnosticsPanel({ active }: DiagnosticsPanelProps) {
   const vvDiagOn = useViewportDiagnostic();
   const vvPanelOn = useVvPanelVisible();
   const { enabled: vvFabOn, position: vvFabPos } = useVvFab();
-  const [vvLogEntries, setVvLogEntries] = useState(() => vvLogCount());
+  const vvLogEntries = useSyncExternalStore(subscribeVvLog, vvLogCount);
   const [vvLogCopied, setVvLogCopied] = useState(false);
-  useEffect(() => {
-    setVvLogEntries(vvLogCount());
-  }, [vvDiagOn]);
   const handleVvLogCopy = () => {
-    setVvLogEntries(vvLogCount());
     const done = () => {
       setVvLogCopied(true);
       window.setTimeout(() => setVvLogCopied(false), 1500);
@@ -110,10 +107,6 @@ export default function DiagnosticsPanel({ active }: DiagnosticsPanelProps) {
     } catch {
       done();
     }
-  };
-  const handleVvLogClear = () => {
-    clearVvLog();
-    setVvLogEntries(0);
   };
 
   return (
@@ -274,7 +267,7 @@ export default function DiagnosticsPanel({ active }: DiagnosticsPanelProps) {
             variant="outline"
             size="sm"
             data-testid="settings-vvdiag-clear-log"
-            onClick={handleVvLogClear}
+            onClick={clearVvLog}
           >
             {t("settings.vvdiag_clear_log", "Clear protocol")}
           </Button>

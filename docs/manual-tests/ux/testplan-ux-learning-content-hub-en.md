@@ -378,64 +378,9 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0976 | Play to the summary and leave through the logo: the lesson is neither under "Continue Learning" nor among the paused lessons, it is completed | | | |
 | TC-0978 | Without a learner profile (e.g. through a share link) play to the summary: the hint says that nothing is saved without a learner profile | | | |
 
-### TS-0089 Update Protection: No Silent Progress Loss on Set Update (#2128)
-
-> TC-0646, TC-0647, TC-0653, TC-0659 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-> Where: My Content, an already-LEARNED set (progress + review cards present) that
-> has an update available. Test in BOTH storage modes. Background: an update that
-> changes exercise/card identities (e.g. an answer fix) would orphan review cards.
-> The guard hangs on a real old-vs-new identity diff, not a blanket switch-off.
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0643 | Prep: learn a set (at least one lesson, make a few mistakes -> review cards) for which a changed version with a CHANGED answer/card front exists. | | | |
-| TC-0644 | Trigger a manual update (the set's "Update" button): a confirmation appears with counts ("N review cards / N lessons would be reset"), NOT a silent overwrite. | | | |
-| TC-0645 | "Keep current version" -> nothing updates, progress stays, the set still shows "Update available" (visible + re-decidable). | | | |
-| TC-0648 | Auto-sync (only with a connected user repo, 24h): an identity-changing update is NOT silently applied in the background; the set stays on the current version and shows "Update available" (no background dialog, no data loss). | | | |
-| TC-0649 | iOS standalone (PWA): same manual flow, the confirmation appears. | | | |
-| TC-0650 | Carry-over proposal (#2308): the confirmation dialog additionally shows an "old -> new" list of the review items that could be carried over, plus a "Carry over what still matches" checkbox (on by default, BECAUSE the pairs are visible right above it). | | | |
-| TC-0651 | Confirm with the box ticked: after the update, error counts, streak and mastery sit on the CORRECTED answer (the review does not restart from zero). The toast names the count. | | | |
-| TC-0652 | UNTICK the box and confirm: the update runs and NOTHING is carried over (pre-#2308 behaviour). The checkbox is the decision, not decoration. | | | |
-| TC-0654 | AUTH-05: the exercise's OWN id changed (not just the answer text) - e.g. an exercise without a `stable_id` gets renamed (slug change) on update. The count in the "Carry over what still matches" checkbox includes this case (a combined number from the exercise and element level); the readable preview list still shows only answer-text pairs, never raw exercise slugs. After confirming with the box checked: the review card survives under the NEW exercise id, no restart from zero. | | | |
-| TC-0655 | Auto-sync (24h, connected user repo): NEITHER updates NOR carries anything over. The mapping may only come into being in the manual dialog. | | | |
-| TC-0656 | Confirm twice in a row (trigger the update again): no double carry-over, no error (idempotent). | | | |
-| TC-0658 | iOS standalone (PWA): dialog including the pair list and the checkbox is fully readable and operable (the list does not overflow the dialog, the checkbox is tappable); carry-over works the same in Dexie mode. | | | |
-| TC-0660 | First minting (engine#91, element level): a set whose pairs/blanks/options get a stable_id for the first time, content otherwise unchanged or corrected in the same update. The transition is treated as a normal, safely assignable correction, not reported as "cannot be assigned". Progress survives when carry-over is confirmed. | | | |
-
-### TS-0090 Decommissioning: Archived Progress at retired_ids (#2188)
-
-> TC-0665 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-> Location: Content page, a set with learner progress whose update declares
-> `retired_ids` in the set manifest (the author deliberately retired
-> exercises). Check in BOTH storage modes. Background: a declared retirement is
-> not an accident - the related progress is ARCHIVED (not deleted, not
-> orphaned), leaves review scheduling and due counts, and the learner is told
-> once, with the count.
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0661 | Apply an update of a set with declared retirements (manually or via sync): ONE notice toast appears with the count ("N exercises were retired by the author; the related progress is archived."). | | | |
-| TC-0662 | Retirement-only update (no other identity changes): NO warning dialog (#2128) - a declared retirement is not breaking; the update applies, only the notice toast appears. | | | |
-| TC-0663 | After the update: the retired elements no longer appear in the review queue and no longer count into the "N due" number. | | | |
-| TC-0664 | Trigger the update again: no second toast, no double archival (idempotent; the count would be 0, so no notice). | | | |
-
-### TS-0146 A Set Its Source No Longer Offers (#4148)
-
-> TC-1044, TC-1046, TC-1047 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-> Location: Content page, a downloaded set with learner progress that its
-> source removed from its manifest (for example an own test repo whose
-> `manifest.yaml` dropped a set). Check in BOTH storage modes. Background: the
-> owner's decision of 2026-12-23 - the set stays playable where it is, nothing
-> is archived, the learner is told once. Only a source that answered counts.
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-1045 | The set is still in the list, opens and plays; its learner progress and review cards are unchanged. | | | |
-| TC-1048 | Export a backup, clear the data, import the backup: the set is back, with its lessons and progress; the notice does not come again. | | | |
-| TC-1049 | Language check: the notice appears in the app language (spot-check de/ja/el). | | | |
+> Update protection (TS-0089), retired exercises (TS-0090) and sets their source no
+> longer offers (TS-0146) are checked by tests in full:
+> [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 ### TS-0091 Restore: Repetition Progress After ja/ko/zh Correction (#2161)
 
