@@ -169,11 +169,12 @@ describe("ExerciseGenerator — per-row edit (#1844)", () => {
 function renderWith(
   exercises: ContentLessonExercise[],
   types: ExerciseGenConfig["types"],
+  cardIds: readonly string[] = [],
 ) {
   render(
     <ExerciseGenerator
       exercises={exercises}
-      cardIds={[]}
+      cardIds={cardIds}
       config={{ ...DEFAULT_EXERCISE_GEN_CONFIG, types }}
       onConfigChange={vi.fn()}
       onGenerate={vi.fn()}
@@ -182,6 +183,40 @@ function renderWith(
       onUpdate={vi.fn()}
       onAdd={vi.fn()}
     />,
+  );
+}
+
+/** Stateful harness that simulates a generation: on Generate click it
+ *  replaces the exercise list with ``generateWith`` (as the parent would
+ *  after the real generator ran), and a ticked type changes the config.
+ *  Lets the tests tell the types a generation was asked for from the ones
+ *  that are only ticked (#4341). */
+function GenerateHarness({
+  generateWith,
+  types,
+  cardIds = [],
+}: {
+  generateWith: ContentLessonExercise[];
+  types: ExerciseGenConfig["types"];
+  cardIds?: readonly string[];
+}) {
+  const [exercises, setExercises] = useState<ContentLessonExercise[]>([]);
+  const [config, setConfig] = useState<ExerciseGenConfig>({
+    ...DEFAULT_EXERCISE_GEN_CONFIG,
+    types,
+  });
+  return (
+    <ExerciseGenerator
+      exercises={exercises}
+      cardIds={cardIds}
+      config={config}
+      onConfigChange={setConfig}
+      onGenerate={() => setExercises(generateWith)}
+      onReorder={vi.fn()}
+      onDelete={vi.fn()}
+      onUpdate={vi.fn()}
+      onAdd={(ex) => setExercises((prev) => [...prev, ex])}
+    />
   );
 }
 
@@ -219,9 +254,29 @@ describe("ExerciseGenerator — live preview beside the editor (#4141)", () => {
   });
 });
 
-describe("ExerciseGenerator — unmet-type hints (#1847)", () => {
-  it("explains a selected type that produced nothing after generation", () => {
-    renderWith([freeTextEx("f1")], ["free_text", "cloze", "picture_choice"]);
+describe("ExerciseGenerator — unmet-type hints (#1847, #4341)", () => {
+  it("shows no box for a hand-added exercise with nothing generated (a)", () => {
+    // Four cards, one exercise added by hand, nothing generated: the box
+    // must NOT appear. With the old code it did, because the hand-added
+    // exercise made exercises.length > 0 (#4341).
+    renderWith(
+      [freeTextEx("f1")],
+      ["free_text", "cloze", "picture_choice"],
+      ["c1", "c2", "c3", "c4"],
+    );
+    expect(
+      screen.queryByTestId("exercise-gen-missing"),
+    ).not.toBeInTheDocument();
+  });
+
+  it("names exactly the types a generation found nothing for (b)", () => {
+    render(
+      <GenerateHarness
+        generateWith={[freeTextEx("f1")]}
+        types={["free_text", "cloze", "picture_choice"]}
+      />,
+    );
+    fireEvent.click(screen.getByTestId("exercise-generate"));
     expect(screen.getByTestId("exercise-gen-missing")).toBeInTheDocument();
     expect(
       screen.getByTestId("exercise-gen-missing-cloze"),
@@ -235,11 +290,35 @@ describe("ExerciseGenerator — unmet-type hints (#1847)", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("shows no hint when every selected type produced at least one", () => {
-    renderWith([freeTextEx("f1")], ["free_text"]);
+  it("shows no box when a generation covered every selected type (c)", () => {
+    render(
+      <GenerateHarness
+        generateWith={[freeTextEx("f1")]}
+        types={["free_text"]}
+      />,
+    );
+    fireEvent.click(screen.getByTestId("exercise-generate"));
     expect(
       screen.queryByTestId("exercise-gen-missing"),
     ).not.toBeInTheDocument();
+  });
+
+  it("names a type ticked after a generation only once it was generated (d)", () => {
+    render(
+      <GenerateHarness
+        generateWith={[freeTextEx("f1")]}
+        types={["free_text"]}
+      />,
+    );
+    fireEvent.click(screen.getByTestId("exercise-generate"));
+    fireEvent.click(screen.getByTestId("exercise-type-cloze"));
+    expect(
+      screen.queryByTestId("exercise-gen-missing"),
+    ).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId("exercise-generate"));
+    expect(
+      screen.getByTestId("exercise-gen-missing-cloze"),
+    ).toBeInTheDocument();
   });
 
   it("shows no hint before any generation (empty list)", () => {
