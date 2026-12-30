@@ -444,67 +444,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 |----|---------|---------------------|----|-----|
 | TC-0687 | Set aus einer nicht mehr konfigurierten Quelle bleibt in Meine Inhalte sichtbar (nicht still versteckt) (#1731/#1734) | | | |
 
-### TS-0094 Einzelne Lektion löschen (#2064)
-
-> TC-0691, TC-0692, TC-0694 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-> Ort: Meine Inhalte (`/content?tab=my`) → Meine Lektionen → ein Set mit
-> MEHREREN Lektionen (z. B. nach einem Buch-Import) → "Lektionen verwalten".
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0689 | Vorbereitung: Buch importieren/erzeugen (mehrere Lektionen in einem Set) ODER ein mehrlektioniges eigenes Set; 1-2 Lektionen spielen (Fortschritt + Wiederholungskarten erzeugen) | | | |
-| TC-0690 | „Lektionen verwalten" klappt die Einzel-Lektionsliste auf; jede Lektion hat Abspielen + Löschen | | | |
-| TC-0693 | Löschen OHNE Häkchen: Lektion verschwindet aus der Liste, lesson_count sinkt, Geschwister-Lektionen bleiben unverändert; Fortschritt der gelöschten Lektion bleibt (verwaist, später aufraeumbar) | | | |
-| TC-0695 | Keine Umnummerierung: die verbleibenden Lektionen behalten ihre Titel/Reihenfolge, Deep-Links auf sie funktionieren weiter | | | |
-| TC-0696 | Letzte Lektion eines Sets löschen entfernt das GANZE Set aus Meine Inhalte | | | |
-| TC-0697 | Dialog per Tastatur bedienbar: Löschen-Button ist fokussiert, Escape/Abbrechen schliesst | | | |
-| TC-0698 | BEIDE Modi prüfen: Desktop/Server (API) UND GitHub Pages (Dexie) | | | |
-| TC-0699 | Backup-Zeitpunkt: VOR dem Löschen ein Backup (.alb) erstellen → Lektion löschen → Backup importieren → die Lektion ist wieder da (korrekt: ein Backup ist eine Momentaufnahme, KEIN Bug) | | | |
-
-### TS-0095 Mehrere Lektionen auf einmal löschen (#2065)
-
-> TC-0703, TC-0704, TC-0705, TC-0708 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-> Ort: Meine Inhalte (`/content?tab=my`) → Meine Lektionen → ein Set mit
-> MEHREREN Lektionen → "Lektionen verwalten".
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0700 | Vorbereitung: mehrlektioniges eigenes Set (z. B. Buch-Import); bei 2-3 Lektionen Fortschritt + Wiederholungskarten erzeugen | | | |
-| TC-0701 | „Lektionen auswählen" schaltet einen Auswahlmodus ein: je Zeile erscheint ein Kontrollkaestchen, die Zeilenaktionen (Verschieben, Abspielen, Bearbeiten, Löschen) sind in diesem Modus ausgeblendet | | | |
-| TC-0702 | „Alle auswählen" setzt alle Häkchen, nochmal geklickt hebt sie auf; „N ausgewählt" zählt korrekt mit | | | |
-| TC-0706 | Löschen OHNE Häkchen: genau die ausgewählten Lektionen verschwinden in EINEM Schritt, lesson_count sinkt entsprechend, NICHT ausgewählte Geschwister-Lektionen bleiben unverändert | | | |
-| TC-0707 | Reihenfolge: die verbleibenden Lektionen behalten ihre Reihenfolge (keine Umnummerierung), Deep-Links auf sie funktionieren weiter | | | |
-| TC-0709 | ALLE Lektionen auswählen und löschen: der Dialog sagt VORHER, dass das GANZE Set gelöscht wird; danach ist das Set aus Meine Inhalte weg | | | |
-| TC-0710 | Dialog per Tastatur bedienbar: Löschen-Button ist fokussiert, Escape/Abbrechen schliesst; Kontrollkaestchen haben ein aria-label | | | |
-| TC-0711 | BEIDE Modi prüfen: Desktop/Server (API) UND GitHub Pages (Dexie) | | | |
-| TC-0712 | Backup-Zeitpunkt: VOR dem Löschen ein Backup (.alb) erstellen → mehrere Lektionen löschen → Backup importieren → die Lektionen sind wieder da (korrekt: ein Backup ist eine Momentaufnahme, KEIN Bug) | | | |
-| TC-0713 | iOS-Standalone (zum Homescreen hinzugefuegte PWA, Dexie-Modus): Auswahlmodus, Kontrollkaestchen und der Bestätigungsdialog sind mit dem Finger bedienbar; die Aktionsleiste bricht auf schmalem Display sauber um (kein Ueberlauf) | | | |
-
-### TS-0096 Content-Repo trennen vs. Fortschritt löschen (#1651 / #1652)
-
-> TC-0714, TC-0715, TC-0718 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-> Ort: Settings → Daten → Content-Repo-Liste → "Entfernen".
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0716 | Nur trennen → dasselbe Repo wieder verbinden → Fortschritt wieder da | | | |
-| TC-0717 | Trennen + löschen → wieder verbinden → Fortschritt leer | | | |
-
-### TS-0097 Empfohlene Repositories: Buttons pro Zeile (#2558)
-
-> TC-0719 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-> Ort: Settings → Daten → Empfohlene Repositories.
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0720 | Während des Hinzufügens erscheint ein Fortschrittsanzeige (Label + Balken sobald die Sync-Phase Zahlen liefert) direkt bei der geklickten Zeile, nicht global | | | |
-| TC-0721 | Zweite Empfehlung während des Ladens der ersten klicken → beide laufen unabhängig durch, keine Fehlermeldung | | | |
-| TC-0722 | Nach Abschluss: Zeile verschwindet aus „Empfohlen" (jetzt in „Meine Content-Repositories"), Button-Zustand der übrigen Zeilen unverändert | | | |
-
 ### TS-0098 Social Sharing (visuell + nativ)
 
 > TC-0723 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).

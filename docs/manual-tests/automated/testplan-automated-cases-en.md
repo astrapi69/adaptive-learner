@@ -543,18 +543,34 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0690 | "Manage lessons" lists every lesson of an own set with play and delete (#2064) | `e2e/dexie/delete-lessons.spec.ts` :: `TC-0690, TC-0693, TC-0695, TC-0697, TC-0699: one lesson goes, the others and all progress stay, a backup brings it back` |
 | TC-0691 | Before a lesson is deleted, a question names the lesson and warns that it is final (#2064) | `frontend/src/components/content/lessons/DeleteLessonFromSetModal.test.tsx` :: `names the lesson + honest copy + a focused confirm button (a11y)`<br>`frontend/src/components/content/lessons/SetLessonList.test.tsx` :: `keeps identities intact: the delete target still carries the row's filename` |
 | TC-0692 | The question before deleting names the real number of review cards of this lesson (#2064) | `frontend/src/components/content/lessons/DeleteLessonFromSetModal.test.tsx` :: `shows the real review-card count when a plan is provided`<br>`frontend/src/hooks/content/useContentSetActions.delete-cleanup.test.ts` :: `opening the dialog plans only the target lesson's data` |
+| TC-0693 | Deleting a lesson without the tick removes it, lowers the number of lessons and keeps the others and all progress (#2064) | `e2e/dexie/delete-lessons.spec.ts` :: `TC-0690, TC-0693, TC-0695, TC-0697, TC-0699: one lesson goes, the others and all progress stay, a backup brings it back` |
 | TC-0694 | Deleting a lesson with its progress leaves the other lessons untouched (#2064) | `frontend/src/hooks/content/useContentSetActions.delete-cleanup.test.ts` :: `opt-in deletes exactly the lesson's progress + cards`<br>`frontend/src/storage/lessons/orphan-data-dexie.test.ts` :: `deletes only the target lesson's cards, keeping sibling lessons`<br>`backend/tests/test_learning_data_delete.py` :: `test_lesson_cards_delete_only_the_target_lesson` |
+| TC-0695 | The remaining lessons keep title and order, and a saved link to one still opens it (#2064) | `e2e/dexie/delete-lessons.spec.ts` :: `TC-0690, TC-0693, TC-0695, TC-0697, TC-0699: one lesson goes, the others and all progress stay, a backup brings it back` |
+| TC-0696 | With one lesson left, deleting removes the whole set (#2064) | `e2e/dexie/delete-lessons.spec.ts` :: `TC-0696: a set with one lesson left is deleted as a whole`<br>`frontend/src/hooks/content/useContentSetActions.delete-cleanup.test.ts` :: `deletes the whole set when the last lesson is removed` |
+| TC-0697 | The question can be answered with the keyboard: the delete button has the focus, Escape and Cancel close it (#2064) | `e2e/dexie/delete-lessons.spec.ts` :: `TC-0690, TC-0693, TC-0695, TC-0697, TC-0699: one lesson goes, the others and all progress stay, a backup brings it back` |
+| TC-0698 | Deleting a lesson works with and without a server (#2064) | `e2e/dexie/delete-lessons.spec.ts` :: `TC-0690, TC-0693, TC-0695, TC-0697, TC-0699: one lesson goes, the others and all progress stay, a backup brings it back`<br>`backend/tests/test_content_loader_routes.py` :: `test_saving_a_user_set_without_two_lessons_removes_only_those`<br>`backend/tests/test_learning_data_delete.py` :: `test_lesson_cards_delete_only_the_target_lesson` |
+| TC-0699 | A backup made before brings the deleted lesson back (#2064) | `e2e/dexie/delete-lessons.spec.ts` :: `TC-0690, TC-0693, TC-0695, TC-0697, TC-0699: one lesson goes, the others and all progress stay, a backup brings it back` |
 
 ### Delete Multiple Lessons at Once (#2065) (TS-0095)
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0701 | "Select lessons" shows a checkbox per row and hides the other buttons of the row (#2065) | `e2e/dexie/delete-lessons.spec.ts` :: `TC-0701, TC-0702, TC-0706, TC-0707, TC-0710, TC-0712: the ticked lessons go in one step, the rest keeps its order` |
+| TC-0702 | "Select all" ticks every lesson, a second press clears them, and the number is right (#2065) | `e2e/dexie/delete-lessons.spec.ts` :: `TC-0701, TC-0702, TC-0706, TC-0707, TC-0710, TC-0712: the ticked lessons go in one step, the rest keeps its order` |
 | TC-0703 | The button that deletes several lessons is disabled while nothing is selected (#2065) | `frontend/src/components/content/lessons/SetLessonList.test.tsx` :: `the delete button is disabled while nothing is selected` |
 | TC-0704 | Deleting several lessons shows one question that names the count and advises a backup (#2065) | `frontend/src/components/content/lessons/BulkDeleteLessonsModal.test.tsx` :: `names the count, shows the backup hint, and focuses the confirm button (a11y)`<br>`frontend/src/components/content/lessons/SetLessonList.test.tsx` :: `requests the bulk delete with exactly the checked filenames` |
 | TC-0705 | The question names the number of review cards across all selected lessons (#2065) | `frontend/src/components/content/lessons/BulkDeleteLessonsModal.test.tsx` :: `shows the aggregated review-card count when a plan is provided`<br>`frontend/src/hooks/content/useContentSetActions.delete-cleanup.test.ts` :: `opening the dialog aggregates the selected lessons' data into one plan` |
+| TC-0706 | Without the tick exactly the selected lessons go in one step; the others and all progress stay (#2065) | `e2e/dexie/delete-lessons.spec.ts` :: `TC-0701, TC-0702, TC-0706, TC-0707, TC-0710, TC-0712: the ticked lessons go in one step, the rest keeps its order` |
+| TC-0707 | The remaining lessons keep the order the learner gave them, and links to them still work (#2065) | `e2e/dexie/delete-lessons.spec.ts` :: `TC-0701, TC-0702, TC-0706, TC-0707, TC-0710, TC-0712: the ticked lessons go in one step, the rest keeps its order` |
 | TC-0708 | Deleting several lessons with their progress leaves the rest untouched (#2065) | `frontend/src/hooks/content/useContentSetActions.delete-cleanup.test.ts` :: `opt-in deletes exactly the aggregated progress + cards in ONE call`<br>`frontend/src/storage/lessons/orphan-data-dexie.test.ts` :: `deletes SEVERAL lessons' progress + cards in one atomic call, keeping a non-selected sibling`<br>`backend/tests/test_learning_data_delete.py` :: `test_bulk_lesson_cards_delete_several_lessons_atomically` |
+| TC-0709 | With every lesson selected the question says that the whole set goes, and then it is gone (#2065) | `e2e/dexie/delete-lessons.spec.ts` :: `TC-0709: ticking every lesson says first that the whole set goes` |
+| TC-0710 | The question can be answered with the keyboard, and every checkbox has a name (#2065) | `e2e/dexie/delete-lessons.spec.ts` :: `TC-0701, TC-0702, TC-0706, TC-0707, TC-0710, TC-0712: the ticked lessons go in one step, the rest keeps its order` |
+| TC-0711 | Deleting several lessons works with and without a server (#2065) | `e2e/dexie/delete-lessons.spec.ts` :: `TC-0701, TC-0702, TC-0706, TC-0707, TC-0710, TC-0712: the ticked lessons go in one step, the rest keeps its order`<br>`backend/tests/test_content_loader_routes.py` :: `test_saving_a_user_set_without_two_lessons_removes_only_those`<br>`backend/tests/test_learning_data_delete.py` :: `test_bulk_lesson_cards_delete_several_lessons_atomically` |
+| TC-0712 | A backup made before brings the deleted lessons back (#2065) | `e2e/dexie/delete-lessons.spec.ts` :: `TC-0701, TC-0702, TC-0706, TC-0707, TC-0710, TC-0712: the ticked lessons go in one step, the rest keeps its order` |
+| TC-0713 | On a phone the selection and the question work by touch, and nothing sticks out (#2065) | `e2e/dexie/delete-lessons.spec.ts` :: `TC-0713: select mode and the question work with a finger, nothing overflows` |
 
 ### Disconnect Content Repo vs. Delete Progress (#1651 / #1652) (TS-0096)
 
@@ -562,6 +578,8 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 |----|----|----|
 | TC-0714 | Removing a repository says that the progress is kept (#1651) | `frontend/src/components/settings/integrations/RemoveRepoDialog.test.tsx` :: `names the non-destructive default: progress kept + restored on reconnect (#1651)` |
 | TC-0715 | With the delete box ticked the warning names real counts (#1445) | `frontend/src/components/settings/integrations/RemoveRepoDialog.test.tsx` :: `opting in shows the real counts + irreversibility and confirms true`<br>`frontend/src/lib/content/browse/lifecycle/orphan-cleanup.test.ts` :: `removes exactly the repo's lessons + its now-orphaned cards` |
+| TC-0716 | Disconnecting a source and connecting it again brings the progress back (#1651) | `e2e/dexie/source-disconnect-progress.spec.ts` :: `TC-0716: only disconnecting keeps the progress` |
+| TC-0717 | Disconnecting with the tick deletes the progress, also after connecting again (#1652) | `e2e/dexie/source-disconnect-progress.spec.ts` :: `TC-0717: disconnecting with the tick deletes it` |
 | TC-0718 | The delete box appears only when there is progress (#1445) | `frontend/src/components/settings/integrations/RemoveRepoDialog.test.tsx` :: `opting in shows the real counts + irreversibility and confirms true`<br>`frontend/src/components/settings/integrations/RemoveRepoDialog.test.tsx` :: `hides the delete choice when there is no progress to delete`<br>`frontend/src/components/settings/integrations/RemoveRepoDialog.test.tsx` :: `hides the delete choice when the store cannot delete locally (API mode)` |
 
 ### Recommended Repositories: Buttons per Row (#2558) (TS-0097)
@@ -569,6 +587,9 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC | What is checked | Test |
 |----|----|----|
 | TC-0719 | Adding one recommendation disables only its own button (#2558) | `frontend/src/components/settings/integrations/ContentRepoSettingsSection.test.tsx` :: `keeps other recommended-repo buttons enabled while one is being added (#2558)` |
+| TC-0720 | While a recommended repository is added, its own row shows the progress (#2558) | `e2e/dexie/recommended-repos-parallel.spec.ts` :: `TC-0720, TC-0721, TC-0722: two repositories are added side by side, each with its own progress`<br>`frontend/src/components/settings/integrations/ContentRepoSettingsSection.test.tsx` :: `shows a progress indicator scoped to the recommended repo being added (#2558)` |
+| TC-0721 | Two recommended repositories can be added at the same time (#2558) | `e2e/dexie/recommended-repos-parallel.spec.ts` :: `TC-0720, TC-0721, TC-0722: two repositories are added side by side, each with its own progress` |
+| TC-0722 | An added repository leaves the list, and the other rows stay as they were (#2558) | `e2e/dexie/recommended-repos-parallel.spec.ts` :: `TC-0720, TC-0721, TC-0722: two repositories are added side by side, each with its own progress` |
 
 ### Social Sharing (visual + native) (TS-0098)
 

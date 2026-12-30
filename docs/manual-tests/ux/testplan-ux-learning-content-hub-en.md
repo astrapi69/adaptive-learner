@@ -442,67 +442,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 |----|------|-----------------|----|-----|
 | TC-0687 | A set from a no-longer-configured source stays visible in My Content (not silently hidden) (#1731/#1734) | | | |
 
-### TS-0094 Delete Single Lesson (#2064)
-
-> TC-0691, TC-0692, TC-0694 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-> Location: My Content (`/content?tab=my`) → My Lessons → a set with
-> SEVERAL lessons (e.g. after a book import) → "Manage lessons".
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0689 | Prep: import/generate a book (several lessons in one set) OR a multi-lesson own set; play 1-2 lessons (create progress + review cards) | | | |
-| TC-0690 | "Manage lessons" expands the per-lesson list; each lesson has Play + Delete | | | |
-| TC-0693 | Delete WITHOUT the checkbox: the lesson leaves the list, lesson_count drops, sibling lessons are untouched; the deleted lesson's progress is kept (orphaned, cleanable later) | | | |
-| TC-0695 | No renumbering: the surviving lessons keep their titles/order, deep links to them still work | | | |
-| TC-0696 | Deleting the last lesson of a set removes the WHOLE set from My Content | | | |
-| TC-0697 | Keyboard-operable dialog: the Delete button is focused, Escape/Cancel dismisses | | | |
-| TC-0698 | Check BOTH modes: Desktop/Server (API) AND GitHub Pages (Dexie) | | | |
-| TC-0699 | Backup time-point: make a backup (.alb) BEFORE deleting → delete the lesson → import the backup → the lesson is back (correct: a backup is a snapshot, NOT a bug) | | | |
-
-### TS-0095 Delete Multiple Lessons at Once (#2065)
-
-> TC-0703, TC-0704, TC-0705, TC-0708 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-> Location: My Content (`/content?tab=my`) → My Lessons → a set with
-> SEVERAL lessons → "Manage lessons".
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0700 | Prep: a multi-lesson own set (e.g. a book import); play 2-3 lessons to create progress + review cards | | | |
-| TC-0701 | "Select lessons" turns on a selection MODE: a checkbox appears on each row and the per-row actions (move, play, edit, delete) are hidden while it is active | | | |
-| TC-0702 | "Select all" checks every lesson; clicking again clears them; "N selected" counts correctly | | | |
-| TC-0706 | Delete WITHOUT the checkbox: exactly the selected lessons disappear in ONE step, lesson_count drops accordingly, NON-selected sibling lessons are untouched | | | |
-| TC-0707 | Order: the remaining lessons keep their order (no renumbering), deep links to them still work | | | |
-| TC-0709 | Select and delete ALL lessons: the dialog says BEFOREHAND that the WHOLE set will be deleted; afterwards the set is gone from My Content | | | |
-| TC-0710 | Keyboard-operable dialog: the Delete button is focused, Escape/Cancel dismisses; the checkboxes carry an aria-label | | | |
-| TC-0711 | Check BOTH modes: Desktop/Server (API) AND GitHub Pages (Dexie) | | | |
-| TC-0712 | Backup time-point: make a backup (.alb) BEFORE deleting → delete several lessons → import the backup → the lessons are back (correct: a backup is a snapshot, NOT a bug) | | | |
-| TC-0713 | iOS standalone (PWA added to the Home Screen, Dexie mode): the selection mode, the checkboxes and the confirm dialog are usable by touch; the action bar wraps cleanly on a narrow screen (no overflow) | | | |
-
-### TS-0096 Disconnect Content Repo vs. Delete Progress (#1651 / #1652)
-
-> TC-0714, TC-0715, TC-0718 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-> Location: Settings → Data → content-repo list → "Remove".
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0716 | Disconnect only → reconnect the same repo → progress back | | | |
-| TC-0717 | Disconnect + delete → reconnect → progress empty | | | |
-
-### TS-0097 Recommended Repositories: Buttons per Row (#2558)
-
-> TC-0719 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-> Location: Settings → Data → Recommended repositories.
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0720 | While adding, a progress indicator (label + bar once the sync phase reports numbers) appears right at the clicked row, not globally | | | |
-| TC-0721 | Click a second recommendation while the first is still loading → both run through independently, no error | | | |
-| TC-0722 | After completion: the row disappears from "Recommended" (now under "Your content repositories"), the other rows' button state is unaffected | | | |
-
 ### TS-0098 Social Sharing (visual + native)
 
 > TC-0723 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).

@@ -727,6 +727,35 @@ def test_save_user_set_then_list_play_delete(client: TestClient) -> None:
     assert r.status_code == 404
 
 
+def test_saving_a_user_set_without_two_lessons_removes_only_those(client: TestClient) -> None:
+    """Deleting lessons in the app saves the set again without them (#2064)."""
+    url = "/api/plugins/content-loader/sets/user-generated/own-set"
+
+    def save(ids: list[str]) -> dict:
+        r = client.post(
+            "/api/plugins/content-loader/user-sets",
+            json={
+                "set_id": "own-set",
+                "title": "Own set",
+                "language": "en",
+                "level": "beginner",
+                "origin": "imported",
+                "lessons": [_user_lesson_payload(lesson_id) for lesson_id in ids],
+            },
+        )
+        assert r.status_code == 200, r.text
+        return r.json()
+
+    save(["l1", "l2", "l3", "l4"])
+    kept = client.get(f"{url}/lessons/l3.json").json()
+
+    assert save(["l1", "l3"])["lesson_count"] == 2
+    assert client.get(f"{url}/lessons").json()["lessons"] == ["l1.json", "l3.json"]
+    assert client.get(f"{url}/lessons/l3.json").json() == kept
+    assert client.get(f"{url}/lessons/l2.json").status_code == 404
+    assert client.get(f"{url}/lessons/l4.json").status_code == 404
+
+
 _FRONTEND_CONTENT_TYPES = (
     Path(__file__).resolve().parents[2] / "frontend/src/storage/types/content/content.ts"
 )
