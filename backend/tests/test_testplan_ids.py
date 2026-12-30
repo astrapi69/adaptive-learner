@@ -655,6 +655,36 @@ class TestAutomatedCases:
         root = self._tree(tmp_path, en_ref="`frontend/src/demo.test.tsx` :: `opens`")
         assert "TC-0001 names different tests" in "\n".join(check(root, ("TC",)).findings)
 
+    def _suite_tree(self, root: Path, de_title: str, en_title: str) -> Path:
+        self._tree(root)
+        register = json.loads(_read(root, REGISTER_REL))
+        register["TS"] = {"highest": 1, "retired": []}
+        _write(root, REGISTER_REL, json.dumps(register))
+        folder = Path("docs") / "manual-tests" / "automated"
+        for name, title in (("testplan-demo.md", de_title), ("testplan-demo-en.md", en_title)):
+            _write(root, folder / name, f"# P\n\n### {title}\n\n| TC-0001 | Fall | {self.REF} |\n")
+        return root
+
+    def test_a_suite_whose_cases_are_all_automated_is_not_a_gap(self, tmp_path: Path) -> None:
+        root = self._suite_tree(tmp_path, "Suche (#7) (TS-0001)", "Search (#7) (TS-0001)")
+        assert check(root, ("TC",)).findings == []
+
+    @pytest.mark.parametrize(
+        ("de_title", "en_title", "message"),
+        [
+            ("Suche", "Search", "TS-0001 is in the register range but in no plan"),
+            ("Suche TS-0001 alt", "Search TS-0001 old", "TS-0001 is in the register range"),
+            ("Suche (TS-0001)", "Search", "TS-0001 heads cases only in"),
+            ("Suche (TS-0009)", "Search (TS-0009)", "TS-0009 is above the register limit"),
+        ],
+        ids=["not-named", "a-mention", "one-language", "unknown-number"],
+    )
+    def test_an_automated_suite_heading_is_held_to_the_same_rules(
+        self, tmp_path: Path, de_title: str, en_title: str, message: str
+    ) -> None:
+        root = self._suite_tree(tmp_path, de_title, en_title)
+        assert message in "\n".join(check(root, ("TC",)).findings)
+
 
 class TestPassesOnACleanTree:
     def test_assigned_fixture_is_clean(self, tmp_path: Path) -> None:
