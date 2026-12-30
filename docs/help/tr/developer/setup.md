@@ -51,17 +51,15 @@ Ayarlar arayüzü `secrets.yaml` dosyasına yazar; sütun yalnızca eski
 anahtarlar için okunur. Kaynak, `UserSettingsOut` üzerindeki
 `key_source_*` alanı olarak arayüze sunulur.
 
-Tek zorunlu sır `ADAPTIVE_LEARNER_SECRET_KEY` - kullanıcı API
-anahtarlarını Fernet ile beklemede şifrelemek için kullanılır.
-Şu komutla oluşturun:
-`python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`.
-Üç yerleştirme seçeneği (en yüksek öncelik kazanır):
-`ADAPTIVE_LEARNER_SECRET_KEY` ortam değişkeni, `secrets.yaml`
-içinde `secret_key:`, veya tek seferlik geliştirme anahtarı için
-`make dev-secret`. Anahtar ayarlanmamışsa uygulama başlangıçta
-sert biçimde başarısız olur (sessiz oluşturulan varsayılan yok -
-bkz.
-[docs/configuration.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/configuration.md)).
+Kullanıcı API anahtarlarını beklemede şifreleyen anahtar (Fernet)
+kurulum gerektirmez: uygulama onu ilk başlatmada oluşturur ve
+yapılandırma dizinindeki `secret.key` dosyasında saklar. Var olan bir
+anahtarı kullanmak için ilk başlatmadan önce
+`ADAPTIVE_LEARNER_SECRET_KEY` değişkenini veya `secrets.yaml`
+içinde `secret_key:` değerini ayarlayın; `secret.key` oluştuktan sonra
+ikisinden de önceliklidir. `make dev`, `make dev-secret` komutunun
+yazdığı kendi geliştirme anahtarını iletir. Bkz.
+[docs/configuration.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/configuration.md).
 
 ## Çalıştırma
 

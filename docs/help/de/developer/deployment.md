@@ -119,12 +119,11 @@ Das Image läuft als **Nicht-Root-Nutzer**
 
 `install.sh` und `install.ps1` sind die curl-pipe-Installer
 für Endnutzer - sie klonen das getaggte Release (Tarball-Download
-als Fallback ohne git), setzen
-`ADAPTIVE_LEARNER_SECRET_KEY` und machen `docker compose up`.
+als Fallback ohne git), legen
+`.env` aus `.env.example` an und führen `docker compose up` aus.
 `start.sh` ist der entsprechende lokale Einstiegspunkt: prüft
-Docker, generiert beim ersten Lauf einen zufälligen Secret in
-`.env` aus `.env.example`, wenn keine `.env` existiert, und fährt
-dann den Prod-Stack hoch.
+Docker, legt `.env` aus `.env.example` an, wenn keine existiert,
+und fährt dann den Prod-Stack hoch.
 
 Die Installer werden zur Release-Zeit aus
 `install.sh.template` / `install.ps1.template` plus der
@@ -136,14 +135,12 @@ direkt editieren.
 
 Vier Dinge sind in Produktion wichtig:
 
-1. **`ADAPTIVE_LEARNER_SECRET_KEY`**: muss ein stabiler
-   Fernet-Key sein. Einmal generieren, sicher hinterlegen
-   (HashiCorp Vault, AWS Secrets Manager, versiegelte `.env`).
-   Verlust = alle verschlüsselten API-Keys werden unlesbar. Die
-   App bricht beim Start hart ab, wenn er ungesetzt ist (kein
-   stiller Default). Für den Docker-Stack generieren `start.sh` /
-   der Launcher beim ersten Lauf einen zufälligen Key in `.env`,
-   wenn keiner existiert.
+1. **`ADAPTIVE_LEARNER_SECRET_KEY`**: optional. Beim ersten Start
+   übernimmt die App diesen Fernet-Key oder erzeugt selbst einen
+   und legt ihn als `.config/adaptive_learner/secret.key` im
+   Daten-Volume ab; danach hat die Datei Vorrang. Das Volume
+   sichern: Ohne diese Datei werden alle verschlüsselten API-Keys
+   unlesbar.
 2. **`ADAPTIVE_LEARNER_CORS_ORIGINS`**: kommagetrennte Liste
    erlaubter Origins. Standard ist permissiv; in Produktion
    enger schnallen.
