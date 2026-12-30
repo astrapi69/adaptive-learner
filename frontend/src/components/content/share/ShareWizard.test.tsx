@@ -587,11 +587,11 @@ describe("ShareWizard: editable metadata + gating (step 1)", () => {
     // The user sets a clean DE -> ES B1 pair.
     await user.click(source);
     await user.click(
-      await screen.findByRole("option", { name: "German (de)" }),
+      await screen.findByRole("option", { name: "Deutsch (de)" }),
     );
     await user.click(target);
     await user.click(
-      await screen.findByRole("option", { name: "Spanish (es)" }),
+      await screen.findByRole("option", { name: "Spanisch (es)" }),
     );
     await user.click(screen.getByTestId("share-wizard-edit-level"));
     await user.click(await screen.findByRole("option", { name: "B1" }));
@@ -614,7 +614,7 @@ describe("ShareWizard: editable metadata + gating (step 1)", () => {
     await user.click(screen.getByTestId("share-wizard-edit-target"));
     // now source == target == de
     await user.click(
-      await screen.findByRole("option", { name: "German (de)" }),
+      await screen.findByRole("option", { name: "Deutsch (de)" }),
     );
     expect(screen.getByTestId("share-wizard-domain-hint")).toBeInTheDocument();
     expect(screen.queryByTestId("share-wizard-step1-errors")).toBeNull();
@@ -640,9 +640,9 @@ describe("ShareWizard: editable metadata + gating (step 1)", () => {
     });
     const source = screen.getByTestId("share-wizard-edit-source");
     const target = screen.getByTestId("share-wizard-edit-target");
-    // Both inherited as German (de) — the pair is NOT reset.
-    expect(source).toHaveTextContent("German");
-    expect(target).toHaveTextContent("German");
+    // Both inherited as Deutsch (de) — the pair is NOT reset.
+    expect(source).toHaveTextContent("Deutsch");
+    expect(target).toHaveTextContent("Deutsch");
     // Shipped as knowledge content: the hint shows, no blocking errors.
     expect(screen.getByTestId("share-wizard-domain-hint")).toBeInTheDocument();
     expect(screen.queryByTestId("share-wizard-step1-errors")).toBeNull();
@@ -720,11 +720,11 @@ describe("ShareWizard: editable metadata + gating (step 1)", () => {
     rerender(<ShareWizard {...baseProps} lessons={[knowledgeLesson]} />);
     await waitFor(() =>
       expect(screen.getByTestId("share-wizard-edit-target")).toHaveTextContent(
-        "German",
+        "Deutsch",
       ),
     );
     expect(screen.getByTestId("share-wizard-edit-source")).toHaveTextContent(
-      "German",
+      "Deutsch",
     );
     expect(screen.getByTestId("share-wizard-domain-hint")).toBeInTheDocument();
     expect(screen.getByTestId("share-wizard-next")).not.toBeDisabled();
@@ -740,9 +740,9 @@ describe("ShareWizard: editable metadata + gating (step 1)", () => {
     renderWizard({
       entry: entry({ source_language: "en", target_language: "fr" }),
     });
-    // The trigger renders the selected option's text ("English (en)").
+    // The trigger renders the selected option's text ("Englisch (en)").
     expect(screen.getByTestId("share-wizard-edit-source")).toHaveTextContent(
-      "English",
+      "Englisch",
     );
   });
 
@@ -759,8 +759,8 @@ describe("ShareWizard: editable metadata + gating (step 1)", () => {
       }),
     });
     const source = screen.getByTestId("share-wizard-edit-source");
-    expect(source).toHaveTextContent("German");
-    expect(source).not.toHaveTextContent("English");
+    expect(source).toHaveTextContent("Deutsch");
+    expect(source).not.toHaveTextContent("Englisch");
   });
 
   it("changing the languages to a valid distinct pair enables Continue", async () => {
@@ -780,7 +780,7 @@ describe("ShareWizard: editable metadata + gating (step 1)", () => {
     // Pick a real, different target -> the gate re-runs and enables.
     await user.click(target);
     await user.click(
-      await screen.findByRole("option", { name: "French (fr)" }),
+      await screen.findByRole("option", { name: "Französisch (fr)" }),
     );
     expect(screen.getByTestId("share-wizard-next")).not.toBeDisabled();
   });
@@ -796,7 +796,7 @@ describe("ShareWizard: editable metadata + gating (step 1)", () => {
     );
     await user.click(screen.getByTestId("share-wizard-edit-source"));
     await user.click(
-      await screen.findByRole("option", { name: "Spanish (es)" }),
+      await screen.findByRole("option", { name: "Spanisch (es)" }),
     );
     expect(screen.getByTestId("share-wizard-placement")).toHaveTextContent(
       "ES → FR",
@@ -901,7 +901,7 @@ describe("ShareWizard: editable metadata + gating (step 1)", () => {
     const user = userEvent.setup();
     await user.click(screen.getByTestId("share-wizard-edit-target"));
     await user.click(
-      await screen.findByRole("option", { name: "German (de)" }),
+      await screen.findByRole("option", { name: "Deutsch (de)" }),
     );
     expect(screen.getByTestId("share-wizard-domain-hint")).toBeInTheDocument();
     expect(screen.getByTestId("share-wizard-next")).not.toBeDisabled();

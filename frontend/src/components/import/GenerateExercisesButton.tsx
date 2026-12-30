@@ -163,7 +163,7 @@ export default function GenerateExercisesButton({
   function handleFeedback(feedback: RegenerateFeedback) {
     setFeedbackOpen(false);
     const languageName = feedback.language
-      ? LANGUAGE_OPTIONS.find((o) => o.code === feedback.language)?.name
+      ? LANGUAGE_OPTIONS.find((o) => o.code === feedback.language)?.englishName
       : undefined;
     setRegenCount((count) => count + 1);
     void runGeneration({

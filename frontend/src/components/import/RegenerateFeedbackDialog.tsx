@@ -16,7 +16,8 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { ModalCard, ModalOverlay, ModalTitle } from "@/shared/modal";
-import { LANGUAGE_OPTIONS } from "../../lib/content/language/language-options";
+import { useI18n } from "../../hooks/ui/useI18n";
+import { languageOptions } from "../../lib/content/language/language-options";
 
 type Translate = (key: string, fallback?: string) => string;
 
@@ -110,6 +111,7 @@ export default function RegenerateFeedbackDialog({
   onCancel,
   t,
 }: RegenerateFeedbackDialogProps) {
+  const { lang } = useI18n();
   const [reason, setReason] = useState<RegenerateReason>("none");
   const [freeText, setFreeText] = useState("");
   const [language, setLanguage] = useState(defaultLanguage || "en");
@@ -154,7 +156,7 @@ export default function RegenerateFeedbackDialog({
               value={language}
               onChange={(e) => setLanguage(e.target.value)}
             >
-              {LANGUAGE_OPTIONS.map((o) => (
+              {languageOptions(lang).map((o) => (
                 <option key={o.code} value={o.code}>
                   {o.name}
                 </option>
