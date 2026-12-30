@@ -162,6 +162,12 @@ issues:
     evidence: https://github.com/astrapi69/alc-books/issues/65
     checked: 2026-12-26
 
+  learn-content-engine#298:
+    summary: "dev dependency updates, the vitest major as its own pull request"
+    waits: nothing
+    detail: "In progress (cc): first the fixes without a major version, then the vitest major on its own."
+    evidence: https://github.com/astrapi69/learn-content-engine/issues/298
+    checked: 2026-12-30
   alc-programming#69:
     summary: "a Rust basics set (German, B1, 10 lessons)"
     waits: nothing
