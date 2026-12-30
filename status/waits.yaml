@@ -16,12 +16,6 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
-  adaptive-learner#4419:
-    summary: "hidden test sets show with a badge in Developer Mode"
-    waits: nothing
-    detail: "The change is ready on a branch, not merged yet."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4419
-    checked: 2026-12-30
   adaptive-learner#4386:
     summary: "topic, goal, timeframe and minutes per day cannot be changed after onboarding"
     waits: nothing
