@@ -979,6 +979,16 @@
       "hint": "Bahasa yang juga Anda gunakan. Pelajaran yang ditulis untuk bahasa sumber ini muncul di daftar konten utama Anda.",
       "app_language": "bahasa aplikasi"
     },
+    "project_fields": {
+      "title": "Proyek pembelajaran",
+      "hint": "Edit topik, tujuan, jangka waktu, dan menit harian proyek pembelajaran aktif Anda.",
+      "topic": "Topik",
+      "goal": "Tujuan",
+      "timeframe": "Jangka waktu",
+      "daily_minutes": "Menit per hari",
+      "current_problem": "Masalah saat ini",
+      "saved": "Tersimpan."
+    },
     "direction": {
       "title": "Arah latihan yang disukai",
       "hint": "Bagaimana pelajaran adaptif menyeimbangkan mengenali (target -> bahasa Anda) vs memproduksi (bahasa Anda -> target). Memproduksi lebih sulit; Otomatis memperkenalkannya setelah pengenalan mantap.",

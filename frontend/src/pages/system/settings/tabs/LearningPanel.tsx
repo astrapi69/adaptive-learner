@@ -2,6 +2,7 @@ import { useRef } from "react";
 import type { CSSProperties } from "react";
 
 import GamificationSettingsSection from "../../../../components/settings/controls/motivation/GamificationSettingsSection";
+import ProjectFieldsControl from "../../../../components/settings/controls/profile/ProjectFieldsControl";
 import FeedbackIntensityControl from "../../../../components/settings/controls/motivation/FeedbackIntensityControl";
 import DirectionStrategyControl from "../../../../components/settings/controls/lesson/DirectionStrategyControl";
 import MatchingResolveControl from "../../../../components/settings/controls/lesson/MatchingResolveControl";
@@ -117,6 +118,7 @@ export default function LearningPanel({ active }: LearningPanelProps) {
       >
         <LearningProfileControl />
         <SourceLanguagesControl />
+        <ProjectFieldsControl />
       </SettingsCluster>
 
       <SettingsCluster
