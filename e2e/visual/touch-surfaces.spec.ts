@@ -200,7 +200,13 @@ for (const {surface, bar, chosenBy} of BOTTOM_BARS) {
         await compareWithBaseline(page, testInfo, {
             name,
             masks: surfaceMasks(page, surface),
-            stillReady: () => assertSurfaceStillReady(page, surface),
+            stillReady: async () => {
+                await assertSurfaceStillReady(page, surface);
+                // The viewport has grown to the whole document by now. The
+                // inset is checked again here, the last look before the
+                // image, in case the resize dropped the override.
+                expect(await bottomPadding(), `${bar} still pads itself by the inset`).toBe(BOTTOM_INSET_PX);
+            },
         });
     });
 }
