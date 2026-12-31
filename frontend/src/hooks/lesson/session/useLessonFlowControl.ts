@@ -134,30 +134,31 @@ export function useLessonFlowControl({
     setChoiceLessonKey(lessonKey);
     setResumeChoiceMade(false);
   }
-  // #3742 - decided once per lesson, on the row as loaded: an autosave
+  // #3742 - decided once per load, on the row as loaded: an autosave
   // restamps the row with the current mode while the prompt is up, so a
-  // live check would let the conflict vanish under the learner.
+  // live check would let the conflict vanish under the learner. A lesson
+  // loaded without a row has nothing to resume, and the row its first
+  // answer creates belongs to the running attempt (#4440).
   const [blockAtLoad, setBlockAtLoad] = useState<{
     key: string | null;
     block: ResumeBlock | null;
-  }>({
-    key: null,
-    block: null,
-  });
-  if (
-    status === "ready" &&
-    lessonKey !== null &&
-    blockAtLoad.key !== lessonKey
-  ) {
+  } | null>(null);
+  const undecided =
+    blockAtLoad === null ||
+    (blockAtLoad.key !== null &&
+      lessonKey !== null &&
+      blockAtLoad.key !== lessonKey);
+  if (status === "ready" && undecided) {
     setBlockAtLoad({
       key: lessonKey,
       block: resumeBlock(progress, lessonMode, atSummary),
     });
+  } else if (status !== "ready" && blockAtLoad !== null) {
+    setBlockAtLoad(null);
   }
-  const resumeBlocked =
-    blockAtLoad.key === lessonKey
-      ? blockAtLoad.block
-      : resumeBlock(progress, lessonMode, atSummary);
+  const resumeBlocked = undecided
+    ? resumeBlock(progress, lessonMode, atSummary)
+    : blockAtLoad.block;
   const showResumePrompt =
     status === "ready" &&
     (progress?.status === "paused" || resumeBlocked !== null) &&
