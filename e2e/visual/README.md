@@ -24,12 +24,16 @@ projects in `playwright.visual.config.ts`, `touch-android` (Pixel 7) and
 only, on the surfaces whose rendering depends on the device: the dashboard
 with the platform's install surface, Settings > Learning (gesture default,
 16 px floor of form fields), Settings > General (install section), the
-assessment with its swipe hint (shown only while gestures are on), and the
-lesson footer above a bottom system bar. For the last one the test tells
+assessment with its swipe hint (shown only while gestures are on), the
+lesson footer above a bottom system bar, and the dashboard with the menu
+at the bottom above that bar. For the lesson footer the test tells
 Chromium a bottom safe-area inset over the DevTools protocol
 (`Emulation.setSafeAreaInsetsOverride`) and asserts the footer's bottom
 padding before and after, so the image cannot show a footer the inset
-never reached. The swipe hint fades out and ends transparent, and the
+never reached. The same inset is told to the dashboard with the menu at
+the bottom (#4435): the tab bar grows by it, and the test measures that the
+page reserves at least the bar's height, without the inset and with it,
+before it takes the image. The swipe hint fades out and ends transparent, and the
 capture cuts animations to their end, so that case runs with reduced
 motion (the app then shows the hint without the fade) and asserts the
 hint's opacity before the image: "visible" also holds at opacity 0.

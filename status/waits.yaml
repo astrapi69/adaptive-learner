@@ -16,24 +16,6 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
-  adaptive-learner#4435:
-    summary: "the page reserves less space than the bottom tab bar takes once the device reports a bottom safe-area inset"
-    waits: nothing
-    detail: "The fix is in #4436, not merged yet."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4436
-    checked: 2026-12-31
-  adaptive-learner#4433:
-    summary: "the correction round asks an already corrected mistake again after a reload"
-    waits: nothing
-    detail: "The change is in #4434, not merged yet."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4434
-    checked: 2026-12-31
-  adaptive-learner#4432:
-    summary: "pausing or abandoning a lesson leads to Content instead of the set page"
-    waits: nothing
-    detail: "The change is in #4434, not merged yet."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4434
-    checked: 2026-12-31
   adaptive-learner#4386:
     summary: "topic, goal, timeframe and minutes per day cannot be changed after onboarding"
     waits: nothing
@@ -146,11 +128,4 @@ issues:
     waits: external
     detail: "The 4 findings left of 32, all development only, wait for a typedoc release that accepts minimatch 11. The coverage floor decided on 2026-12-31 is merged (pull request 301 there: the measured values are thresholds that CI checks)."
     evidence: https://github.com/astrapi69/learn-content-engine/issues/298#issuecomment-8253768587
-    checked: 2026-12-31
-
-  alc-programming#72:
-    summary: "the Rust basics set does not say how to install Rust or how to run its programs"
-    waits: decision
-    detail: "The change is in pull request 73 there (lesson 1 walks through the installation, every lesson says how to run its program as a cargo project), all checks green. The repository is not on the relevance list, so the merge needs the owner's word; after it the registry pin of the repository has to move, or learners keep the old lessons."
-    evidence: https://github.com/astrapi69/alc-programming/pull/73
     checked: 2026-12-31
