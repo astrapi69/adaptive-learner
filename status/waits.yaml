@@ -110,3 +110,9 @@ issues:
     detail: "The 4 findings left of 32, all development only, wait for a typedoc release that accepts minimatch 11. The coverage floor decided on 2026-12-31 is merged (pull request 301 there: the measured values are thresholds that CI checks)."
     evidence: https://github.com/astrapi69/learn-content-engine/issues/298#issuecomment-8253768587
     checked: 2026-12-31
+  adaptive-learner-content#274:
+    summary: "the content repository's LESSON-FORMAT.md differs from the template's"
+    waits: nothing
+    detail: "The pattern-drill pull request (#269 there, merged 2026-12-31) changed the copy; the same change has to go into the owner, the template."
+    evidence: https://github.com/astrapi69/adaptive-learner-content/issues/274
+    checked: 2026-12-31
