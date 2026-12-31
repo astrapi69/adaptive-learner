@@ -7,7 +7,12 @@
 import { expect, test, type Page } from "@playwright/test";
 
 import { completeOnboarding } from "../helpers/onboarding";
-import { OWN_SET, importOwnSet, learnerData, lessonLink } from "../helpers/own-set";
+import {
+  OWN_SET,
+  importOwnSet,
+  learnerData,
+  lessonLink,
+} from "../helpers/own-set";
 
 const SET_PAGE = `/content/set/${OWN_SET}`;
 const title = (page: Page) => page.getByTestId("lesson-header-title");
@@ -61,7 +66,9 @@ test("TC-0524 to TC-0527, TC-0529: the set page lists every lesson and marks wha
     await expect(row(page, n)).toContainText(`Lektion 0${n}`);
   }
   await expect(progress(page)).toHaveText("0 von 4 Lektionen abgeschlossen");
-  await expect(page.locator('[data-testid^="set-lesson-done-"]')).toHaveCount(0);
+  await expect(page.locator('[data-testid^="set-lesson-done-"]')).toHaveCount(
+    0,
+  );
 
   for (const [n, answer] of [
     [1, "bonjour"],
@@ -73,9 +80,15 @@ test("TC-0524 to TC-0527, TC-0529: the set page lists every lesson and marks wha
     await page.goto(SET_PAGE);
   }
   await expect(progress(page)).toHaveText("2 von 4 Lektionen abgeschlossen");
-  await expect(page.getByTestId("set-lesson-done-01.json")).toContainText("1 / 1");
-  await expect(page.getByTestId("set-lesson-done-03.json")).toContainText("0 / 1");
-  await expect(page.locator('[data-testid^="set-lesson-done-"]')).toHaveCount(2);
+  await expect(page.getByTestId("set-lesson-done-01.json")).toContainText(
+    "1 / 1",
+  );
+  await expect(page.getByTestId("set-lesson-done-03.json")).toContainText(
+    "0 / 1",
+  );
+  await expect(page.locator('[data-testid^="set-lesson-done-"]')).toHaveCount(
+    2,
+  );
   await expect(page.getByTestId("set-lesson-current")).toHaveCount(1);
   await expect(row(page, 2)).toContainText("Hier weitermachen");
 

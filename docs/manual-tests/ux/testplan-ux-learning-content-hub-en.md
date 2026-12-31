@@ -78,51 +78,13 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0522 | Dashboard: XP and badges are unchanged after the reset | | | |
 | TC-0523 | Check both: desktop app (API mode) and browser mode without a server (Dexie) - the reset writes to both stores | | | |
 
-### TS-0072 Summary: All Answers with Question (#2807)
-
-> TC-0535, TC-0536 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0532 | Finish a lesson, open "View all answers" (the "Answers overview" section switched on in Settings, or "Detailed evaluation" pressed, #3124): every row with something to show is expandable (title + score stay visible) | | | |
-| TC-0533 | Expanded, the QUESTION sits above the answers - including on a partially correct row like "2 / 3", which previously showed nothing | | | |
-| TC-0534 | Choice/matching exercises (no text answer) show question and correct answer | | | |
-
-### TS-0073 Summary: Detailed Evaluation on Button Press (#3031)
-
-> TC-0538, TC-0539, TC-0540, TC-0541, TC-0542 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0537 | Finish a lesson: the "Detailed evaluation" button sits directly under the heading | | | |
-| TC-0543 | The correction round stays collapsed in the detailed view too (no keyboard pops up on the phone) | | | |
-| TC-0544 | Toggling keeps the button in place, the page does not jump | | | |
-
-### TS-0074 Summary: Detailed Evaluation Like at Set End (#3124)
-
-> TC-0545, TC-0547, TC-0549, TC-0551 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0546 | Below it four key figures (Total mistakes, Mastered, Still open, Time spent), "Mistakes per exercise type" and "Biggest weak spots" with the own wrong answer struck through next to the correct one; "Mistakes per lesson" is NOT there (it is a single lesson) | | | |
-| TC-0548 | The numbers match the set review (Content > set > "Open review") for the same lesson | | | |
-| TC-0550 | **Lesson without a mistake (#4332):** finish a lesson in which no mistake was ever made, answering everything correctly; then press "Detailed evaluation". "Total mistakes" and "Still open" read 0. "Practise mistakes" is visible but greyed out and cannot be pressed; next to it stands "No open mistakes right now.". Cross-check: repeat the same lesson and answer one exercise wrongly, the button is active again. Automated: `e2e/dexie/practice-action.spec.ts` (no mistake), `LessonSummary.detailed.test.tsx` (open mistake) | | | |
-| TC-0552 | The button's tooltip names key figures, exercise types and weak spots | | | |
-
 ### TS-0075 Summary: Compact Default, One Screen (#3124)
 
-> TC-0557 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0553, TC-0555 to TC-0558, TC-0931 to TC-0933 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0553 | Fresh install (or Settings > Learning > "Lesson summary" with only "Result and statistics" and "XP reward" ticked): finish a lesson - the summary shows stars, score, time, "+N XP" and directly below "Next lesson", "Practice again" and "Back"; no favorites hint, no sharing, no answers overview, no export, no "Why you missed these", no correction round, no next-step cards (if the run had mistakes, only the "Fix mistakes (N)" button sits above them, #3575) | | | |
 | TC-0554 | On a phone (portrait): everything down to the continue buttons is visible without scrolling | | | |
-| TC-0555 | "Detailed evaluation": the set-style review and every switched-off section appear (favorite, share, all answers expanded, export, "Why you missed these", fix mistakes, next steps); "Compact evaluation" takes them away again | | | |
-| TC-0556 | Settings > Learning > "Lesson summary": nine rows, "Why you missed these" sits directly above the correction-round row; only Result and XP are ticked; tick a row (e.g. Next-step suggestions), finish a lesson: the section is part of the compact view for good | | | |
-| TC-0558 | "Why you missed these" ticked but "Explanations after the answer" (Review) off: the block is missing from the compact view and only appears in the detailed evaluation | | | |
-| TC-0931 | **Fix mistakes from the compact view (#3575):** compact default, finish a lesson with two exercises answered wrong: "Fix mistakes (2)" sits above the continue buttons without any section ticked in Settings. Tap it: the correction round opens directly on the first exercise (no second click on "Fix now"), the button disappears. Solve one correctly, reload or finish the lesson again: "1 of 2 corrected" and "Fix mistakes (1)". All corrected: only "2 of 2 corrected", no button. A lesson without mistakes: neither button nor line. On a phone (375 px) without horizontal scrolling | | | |
-| TC-0932 | **Correction summary after correcting (#3575):** finish a lesson with two mistakes (one a free-text exercise with its own explanation), tap "Fix mistakes" and finish the correction round, one right and one wrong: below the round, "Your corrections" appears with "First try: x of y correct", "1 of 2 corrected" and both mistakes; the corrected one carries "Corrected", the open one "Still open" with your own wrong answer, the correct answer and the exercise's explanation. Then "Redo all exercises" to the end: below "Back to lesson" the same summary shows the new state. A set's flash round ends with the score only. Both in API and browser mode, on a phone (375 px) without horizontal scrolling | | | |
-| TC-0933 | **Marks in the detailed evaluation (#3575):** finish a lesson with two mistakes, correct one of them (correction round or Retry errors), then open "Detailed evaluation": in the answers overview every wrongly answered exercise carries "Corrected" or "Still open", exercises answered right carry no mark. In "Why you missed these" the open mistake shows "Still open", the corrected one stays in the list with its question, first answer, correct answer and "Corrected". The compact view shows none of these marks. Both in API and browser mode, on a phone (375 px) without horizontal scrolling | | | |
 
 > Note for all steps of this plan that use export, sharing, favorite, all answers, "Why you missed these", fix errors or next-steps cards: enable the section in settings beforehand or press "Detailed evaluation" (#3124).
 
