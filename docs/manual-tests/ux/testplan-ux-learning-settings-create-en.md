@@ -36,6 +36,7 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0268 | Settings > Learning: the cards sit in five labelled areas, each with a small uppercase heading and a description line underneath, in this order: "Basics" (Who is learning, and in which languages.), "In the lesson" (How exercises behave while you answer.), "Reading aloud and dictation" (Voices, speed, microphone and pronunciation practice.), "After the lesson" (Review sessions, the lesson summary and retrying mistakes.), "Motivation and routine" (Game mode, feedback, daily missions and reminders.) | | | |
 | TC-0272 | After the lesson: Review, Lesson summary, Retry errors. "Spaced repetition" is no longer a card of its own but the last block inside the "Review" card (under a divider, smaller heading): the interval schedule (correct answers in a row against days until the next review), the note on when an item counts as mastered, and the link to the learning method | | | |
 | TC-0273 | Motivation and routine: Game Mode, Feedback, Daily Missions, Reminders, Gamification (last card of the tab) | | | |
+| TC-1081 | Settings > Learning > Basics > Learning project: edit the active project's fields (#4386) | The "Learning project" card shows the active project's fields (topic, goal, timeframe, minutes per day, current problem). Change a field and press "Save": the change is saved, in both storage modes (API + Dexie) | | | |
 
 ### TS-0040 Game Mode: Summary Card + Details (#2959)
 

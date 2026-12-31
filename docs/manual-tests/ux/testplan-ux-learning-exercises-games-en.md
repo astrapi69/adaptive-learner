@@ -170,13 +170,12 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 #### TS-0035 Game Tickets (#2889, default on, only in game mode)
 
-> TC-0236, TC-0238, TC-0241, TC-0245, TC-0246 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0236, TC-0238, TC-0240, TC-0241, TC-0245, TC-0246 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0237 | Finishing a lesson with a perfect score: the summary shows the ticket banner ("Reward unlocked ...") with a "Play now" button leading to the arcade | | | |
 | TC-0239 | Hearts active (#2878) and a run finished without losing one: one more ticket (perfect score + all hearts = 2 tickets) | | | |
-| TC-0240 | Streak milestones (3/7/14/30 days): reaching one grants a bonus ticket, each milestone only once | | | |
 | TC-0242 | Revisiting the summary of an already-completed lesson: NO new ticket (no farming); "Practice again" with a fresh perfect run earns normally | | | |
 | TC-0913 | Ticket and arcade switches on, a lesson with one mistake: instead of the banner the summary shows the line "No ticket this time" with the rule (no mistakes or all hearts); revisiting a completed lesson says "already completed", a full balance names the maximum; with the ticket or the arcade switch off no such line appears (#3216) | | | |
 | TC-0243 | The correction round and retry-errors award no tickets; a run corrected after the fact never counts as a perfect score | | | |

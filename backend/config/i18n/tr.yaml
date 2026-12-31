@@ -926,6 +926,15 @@ settings:
     title: Ek kaynak diller
     hint: Ayrıca konuştuğunuz diller. Bu kaynak diller için yazılan dersler ana listenizde görünür.
     app_language: uygulama dili
+  project_fields:
+    title: Öğrenme projesi
+    hint: Aktif öğrenme projenizin konusunu, hedefini, zaman çerçevesini ve günlük dakikalarını düzenleyin.
+    topic: Konu
+    goal: Hedef
+    timeframe: Zaman çerçevesi
+    daily_minutes: Günlük dakika
+    current_problem: Mevcut sorun
+    saved: Kaydedildi.
   direction:
     title: Tercih edilen alıştırma yönü
     hint: Uyarlanabilir derslerin tanımayı (hedef dil -> sizin diliniz) ve üretmeyi (sizin diliniz -> hedef) nasıl dengelediği. Üretmek daha zordur; Otomatik, tanıma sağlamlaştığında bunu devreye sokar.

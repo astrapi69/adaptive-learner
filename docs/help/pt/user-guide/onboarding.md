@@ -56,9 +56,9 @@ disciplina de idiomas desbloqueia o exercício de pronúncia.
 ## Alterar mais tarde
 
 Podes alterar o idioma a qualquer momento em **Configurações > Geral >
-Idioma**. O tema, o objetivo, o prazo e os minutos por dia não se podem
-editar depois do onboarding, por isso faz o assistente logo a seguir ao
-início rápido se os quiseres definir.
+Idioma**. O tema, o objetivo, o prazo e os minutos por dia podem ser
+editados mais tarde em **Configurações > Aprendizagem > Projeto de
+aprendizagem**.
 
 ## O que não é guardado
 

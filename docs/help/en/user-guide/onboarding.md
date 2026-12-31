@@ -55,9 +55,8 @@ unlocks the pronunciation exercise.
 ## Changing things later
 
 You can change the language at any time under **Settings > General >
-Language**. Topic, goal, timeframe and minutes per day cannot be
-edited after onboarding, so take the wizard right after the quick
-start if you want to set them.
+Language**. Topic, goal, timeframe and minutes per day can be edited
+later under **Settings > Learning > Learning project**.
 
 ## What is not stored
 

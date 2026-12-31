@@ -479,6 +479,65 @@ test("#4441: the day's first lesson shows the XP with the day's bonus", async ({
   expect(await settledXp(page, 0)).toBeGreaterThanOrEqual(100);
 });
 
+/** Turns today's learning sessions into sessions of the last ``days`` days. */
+async function learnedOnTheLast(page: Page, days: number): Promise<void> {
+  await page.evaluate(
+    (count) =>
+      new Promise<void>((resolve, reject) => {
+        const open = indexedDB.open("adaptive-learner");
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result;
+          const tx = db.transaction("learningSessions", "readwrite");
+          const table = tx.objectStore("learningSessions");
+          const all = table.getAll();
+          all.onsuccess = () => {
+            for (const row of all.result) {
+              for (let back = 1; back <= count; back += 1) {
+                const day = new Date(
+                  Date.parse(row.started_at) - back * 86_400_000,
+                ).toISOString();
+                table.put({
+                  ...row,
+                  id: back === 1 ? row.id : `${row.id}-${back}`,
+                  started_at: day,
+                  ended_at: day,
+                });
+              }
+            }
+          };
+          tx.onerror = () => reject(tx.error);
+          tx.oncomplete = () => {
+            db.close();
+            resolve();
+          };
+        };
+      }),
+    days,
+  );
+}
+
+test("TC-0240, #4443: the first lesson of the third day in a row brings the streak ticket, once", async ({
+  page,
+}) => {
+  await importOwnSet(page, ["00", "01", "02"], () => lessonOf(2));
+  await prefer(page, { ...GAME, "missions.enabled": "false" });
+  const ticket = by(page, "summary-ticket-reward");
+  const none = by(page, "summary-ticket-none");
+  // One mistake in each lesson, so that only the streak can bring a ticket.
+  await play(page, "00", "wr");
+  const first = await settledXp(page, 0);
+  await expect(none).toBeVisible();
+  await expect(ticket).toHaveCount(0);
+  await learnedOnTheLast(page, 2);
+  await play(page, "01", "wr");
+  await expect(ticket).toBeVisible();
+  await settledXp(page, first);
+  await play(page, "02", "wr");
+  await expect(none).toBeVisible();
+  await expect(ticket).toHaveCount(0);
+});
+
 test.describe("the streak bonus", () => {
   /** The XP the summary names, once everything is booked. */
   async function playForXp(

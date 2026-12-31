@@ -971,6 +971,16 @@
       "hint": "Idiomas que você também fala. As lições escritas para esses idiomas de origem aparecem na sua lista principal.",
       "app_language": "idioma do app"
     },
+    "project_fields": {
+      "title": "Projeto de aprendizagem",
+      "hint": "Edite o tema, o objetivo, o prazo e os minutos diários do seu projeto de aprendizagem ativo.",
+      "topic": "Tema",
+      "goal": "Objetivo",
+      "timeframe": "Prazo",
+      "daily_minutes": "Minutos por dia",
+      "current_problem": "Problema atual",
+      "saved": "Salvo."
+    },
     "direction": {
       "title": "Direção de exercício preferida",
       "hint": "Como as lições adaptativas equilibram reconhecer (idioma de destino -> seu idioma) e produzir (seu idioma -> destino). Produzir é mais difícil; Automático o introduz quando o reconhecimento está sólido.",
