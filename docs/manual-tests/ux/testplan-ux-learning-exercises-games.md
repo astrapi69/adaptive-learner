@@ -53,7 +53,7 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0023 Lern-Modi (jeden einmal durchspielen)
 
-> TC-0140, TC-0142, TC-0144, TC-0146, TC-0150, TC-0154, TC-0156, TC-0157, TC-0158, TC-0159, TC-0160, TC-0161, TC-0162 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0140, TC-0142, TC-0144, TC-0146, TC-0150, TC-0153, TC-0154, TC-0156, TC-0157, TC-0158, TC-0159, TC-0160, TC-0161, TC-0162 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
@@ -66,7 +66,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0955 | Prüfungsmodus mit Bewertungsblock des Sets (#3736, #3740): Entwicklermodus einschalten (die beiden Sets sind versteckt, #4419), Repo `astrapi69/adaptive-learner-content-test` verbinden, Standard-Modus Prüfung, eigene Bestehensgrenze 80 %. Pilot-Lektion (`evaluation-pilot-from-de`) mit 7 von 10 richtig: **Bestanden**, Überschrift "Hauptstadt-Prüfung", Hinweis "Bewertet nach den Vorgaben dieses Sets, nicht nach deiner eigenen Bestehensgrenze", Schwelle "(bestanden ab 60%)"; **keine Sterne** und kein Sterne-Lobtext (etwa "Guter Anfang - bleib dran!"), der Punktebalken bleibt. Kontroll-Lektion (`evaluation-pilot-control-from-de`) mit 7 von 10: **Nicht bestanden** gegen die eigenen 80 %, kein Hinweis, Sterne und Lobtext wie bisher. Dieselbe Pilot-Lektion im Übungsmodus: keine Prüfungskarte, Sterne und Zusammenfassung wie bisher. Fortsetzen-Fall (#3742): Pilot-Lektion im Übungsmodus anfangen (einige Antworten), verlassen, Standard-Modus Prüfung, Lektion wieder öffnen: der Dialog sagt "Diese Runde wurde in einem anderen Modus begonnen ...", **kein "Weiter"**, nur "Neu starten"; nach Neu starten steht über der ersten Frage "Prüfung: Ob eine Antwort richtig war, siehst du erst am Ende ...", und 7 von 10 richtig ergibt **Bestanden**. Umgekehrt (Prüfung angefangen, im Übungsmodus geöffnet) ebenfalls kein "Weiter". Eine Prüfung ist eine Sitzung (#3750): Prüfung anfangen, eine Frage beantworten, verlassen, im Prüfungsmodus wieder öffnen: der Dialog sagt "Eine angefangene Prüfung lässt sich nicht fortsetzen ...", kein "Weiter"; nach Neu starten zählen nur die Antworten dieser Sitzung (alle richtig ergibt 10 von 10). Nach "Neu starten" oder "Prüfung wiederholen" lässt sich der Modus wieder wählen, bis die erste Frage beantwortet ist (#3746). In den Einstellungen steht unter der Bestehens-Grenze "Sets mit eigener Bestehensgrenze verwenden stattdessen diese." | | | |
 | TC-0151 | Zeitmodus: Countdown-Balken sichtbar, Farb-Übergang | | | |
 | TC-0152 | Fehler-Modus: nur Fehlerkarten (nach min. 1 Fehler) | | | |
-| TC-0153 | Rückwärts: Matching-Spalten getauscht. **Stand 31.12.2026:** die Spalten werden nicht getauscht | | | |
 | TC-0155 | Endlos: kein Session-Ende, Statistik läuft | | | |
 | TC-0963 | Zeit in der Zusammenfassung (#3747): eine Lektion einige Minuten spielen, verlassen, wieder öffnen, "Neu starten" wählen und zügig zu Ende spielen: die Zusammenfassung nennt nur die Minuten dieser Runde, nicht die Summe aller Besuche. Die Statistik zählt weiter die gesamte Lernzeit | | | |
 

@@ -621,6 +621,33 @@ test("TC-0133: only an exercise whose card has a difficulty shows the badge, rea
   await expect(badge).toHaveCount(0);
 });
 
+test("TC-0153: the reverse mode swaps the matching columns and asks for another gap, and grades the reversed answer", async ({
+  page,
+}) => {
+  await open(page, matching("m"), cloze("c", "salut"));
+  await expect(tiles(page, "left").first()).toContainText("chat");
+  await prefer(page, { "lesson.default_mode": "reverse" });
+  await page.goto(lessonLink("02"));
+  await expect(tiles(page, "left")).toContainText([
+    "Katze",
+    "Hund",
+    "Vogel",
+    "Pferd",
+  ]);
+  await expect(tiles(page, "right").filter({ hasText: "chat" })).toHaveCount(1);
+  await pair(page, [0, 1, 2, 3]);
+  await check(page);
+  await expect(by(page, "matching-exercise")).toContainText("Richtig!");
+  await next(page);
+  // "Man sagt salut zum Gruß." asks for its longest other word.
+  await expect(by(page, "cloze-sentence")).toContainText("salut");
+  await by(page, "cloze-input-0").fill("sagt");
+  await check(page);
+  await expect(by(page, "cloze-exercise")).toContainText("Alles richtig!");
+  await next(page);
+  await expect(by(page, "lesson-summary")).toContainText("100");
+});
+
 test("TC-0160, TC-0161, TC-0162: redoing mistakes asks the wrong pairs only, all pairs once the setting says so", async ({
   page,
 }) => {
