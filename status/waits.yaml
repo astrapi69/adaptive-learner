@@ -37,7 +37,7 @@ issues:
   adaptive-learner#4357:
     summary: "manual test plan: keep only what needs a person"
     waits: nothing
-    detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection, deleting lessons and disconnecting a source are done; #4430 (the set page and the lesson summary) is open, the other groups follow."
+    detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection, deleting lessons, disconnecting a source, and the set page with the lesson summary (#4430, merged 2026-12-31) are done; the other groups follow."
     evidence: https://github.com/astrapi69/adaptive-learner/pull/4430
     checked: 2026-12-31
   adaptive-learner#4342:
