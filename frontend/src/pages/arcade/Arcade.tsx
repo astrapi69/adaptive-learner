@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { DashboardCard, DashboardCardTitle } from "@/shared/layout";
 
 import MemoryGame from "./MemoryGame";
+import type { TicketRound } from "./NextRoundButton";
 import SimonGame from "./SimonGame";
 import SnakeGame from "./SnakeGame";
 import TicTacToeGame from "./TicTacToeGame";
@@ -51,6 +52,8 @@ export default function Arcade() {
     userId ? readArcadeUnlockState(userId).purchased : [],
   );
   const [activeGame, setActiveGame] = useState<ArcadeGameId | null>(null);
+  // #4447 - a ticket pays for one round, so the game has to know it was paid.
+  const [paidByTicket, setPaidByTicket] = useState(false);
 
   // #2889 - the ticket economy: the balance + the switch, both kept
   // live via their change events (a summary award in another tab or
@@ -115,6 +118,15 @@ export default function Arcade() {
     earnedBadgeKeys: new Set<string>(),
     purchased: new Set(purchased),
   };
+
+  const spend = () => playfulTicketsActive() && spendTicket(userId);
+  const ticketRound: TicketRound | undefined = paidByTicket
+    ? {
+        hasTicket: ticketsOn && tickets > 0,
+        spend,
+        leave: () => setActiveGame(null),
+      }
+    : undefined;
 
   if (!prefs.active) {
     return (
@@ -200,7 +212,10 @@ export default function Arcade() {
                   <Button
                     type="button"
                     size="sm"
-                    onClick={() => setActiveGame(gameEntry.id)}
+                    onClick={() => {
+                      setPaidByTicket(false);
+                      setActiveGame(gameEntry.id);
+                    }}
                     data-testid={`arcade-play-${gameEntry.id}`}
                   >
                     {t("arcade.play", "Play")}
@@ -215,7 +230,8 @@ export default function Arcade() {
                         type="button"
                         size="sm"
                         onClick={() => {
-                          if (spendTicket(userId)) {
+                          if (spend()) {
+                            setPaidByTicket(true);
                             setActiveGame(gameEntry.id);
                           }
                         }}
@@ -273,11 +289,11 @@ export default function Arcade() {
             </Button>
           </div>
           {activeGame === "snake" ? (
-            <SnakeGame seconds={prefs.snakeSeconds} />
+            <SnakeGame seconds={prefs.snakeSeconds} ticketRound={ticketRound} />
           ) : activeGame === "tictactoe" ? (
-            <TicTacToeGame />
+            <TicTacToeGame ticketRound={ticketRound} />
           ) : activeGame === "simon" ? (
-            <SimonGame target={prefs.simonTarget} />
+            <SimonGame target={prefs.simonTarget} ticketRound={ticketRound} />
           ) : (
             <MemoryGame pairCount={prefs.memoryPairs} />
           )}

@@ -100,9 +100,9 @@ const rollAlways = (page: Page, value: number) =>
     Math.random = () => fixed;
   }, value);
 
-/** Open the arcade and start a game with one ticket. */
+/** Open the arcade and start a game with a ticket; more are left for more rounds. */
 async function startWithTicket(page: Page, game: string): Promise<void> {
-  await giveTickets(page, 1);
+  await giveTickets(page, 9);
   await page.goto("/arcade");
   await by(page, `arcade-ticket-play-${game}`).click();
 }
@@ -236,6 +236,32 @@ test.describe("tic-tac-toe", () => {
   });
 });
 
+test.describe("a round for a ticket", () => {
+  test("#4447: each round takes one ticket, and without one the game leads back to the list", async ({
+    page,
+  }) => {
+    await giveTickets(page, 2);
+    await page.goto("/arcade");
+    await rollAlways(page, 0.99);
+    await by(page, "arcade-ticket-play-tictactoe").click();
+    const again = by(page, "arcade-ttt-restart");
+    for (const [left, label] of [
+      ["Tickets: 1", "Eine Runde mit Ticket spielen"],
+      ["Tickets: 0", "Zurück zu den Spielen"],
+    ]) {
+      await expect(by(page, "arcade-tickets")).toContainText(left);
+      for (const move of [0, 1, 2]) {
+        await by(page, `arcade-ttt-cell-${move}`).click();
+        await expect(by(page, `arcade-ttt-cell-${move}`)).toHaveText("X");
+      }
+      await expect(again).toHaveText(label);
+      await again.click();
+    }
+    await expect(by(page, "arcade-game-tictactoe")).toBeVisible();
+    await expect(by(page, "arcade-ticket-play-tictactoe")).toHaveCount(0);
+  });
+});
+
 test.describe("Simon", () => {
   const pad = (page: Page, index: number) =>
     by(page, `arcade-simon-pad-${index}`);
@@ -267,7 +293,7 @@ test.describe("Simon", () => {
     await giveXp(page, 40);
     await page.emulateMedia({ reducedMotion: "reduce" });
     await prefer(page, { "lesson.playful_arcade_simon_target": "5" });
-    await giveTickets(page, 1);
+    await giveTickets(page, 9);
     await page.goto("/arcade");
     await expect(by(page, "arcade-ticket-play-simon")).toBeVisible();
     await page.clock.install();
@@ -390,7 +416,7 @@ test.describe("Snake", () => {
     test.setTimeout(60_000);
     await giveXp(page, 40);
     await prefer(page, { "lesson.playful_arcade_snake_seconds": "30" });
-    await giveTickets(page, 1);
+    await giveTickets(page, 9);
     await page.goto("/arcade");
     await expect(by(page, "arcade-ticket-play-snake")).toBeVisible();
     await page.clock.install();
