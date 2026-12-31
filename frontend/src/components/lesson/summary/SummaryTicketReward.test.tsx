@@ -24,10 +24,10 @@ import {
 
 const USER = "u1";
 
-function renderReward(
+function rewardPage(
   props: Partial<Parameters<typeof SummaryTicketReward>[0]> = {},
 ) {
-  return render(
+  return (
     <MemoryRouter initialEntries={["/lesson"]}>
       <Routes>
         <Route
@@ -46,8 +46,12 @@ function renderReward(
         />
         <Route path="/arcade" element={<div data-testid="arcade-probe" />} />
       </Routes>
-    </MemoryRouter>,
+    </MemoryRouter>
   );
+}
+
+function renderReward(props: Parameters<typeof rewardPage>[0] = {}) {
+  return render(rewardPage(props));
 }
 
 beforeEach(() => {
@@ -174,6 +178,26 @@ describe("SummaryTicketReward", () => {
       tickets: 2,
       milestones: [3, 7],
     });
+  });
+
+  it("banks the milestone the lesson's own completion reaches (#4443)", () => {
+    // Today counts only once this run is completed, so the streak
+    // arrives together with the completed state.
+    const view = renderReward({ scoreCorrect: 9 });
+    expect(readTicketState(USER).tickets).toBe(0);
+    view.rerender(
+      rewardPage({ scoreCorrect: 9, alreadyCompleted: true, streakDays: 3 }),
+    );
+    expect(screen.getByTestId("summary-ticket-reward")).toBeInTheDocument();
+    expect(readTicketState(USER)).toMatchObject({
+      tickets: 1,
+      milestones: [3],
+    });
+  });
+
+  it("a revisited lesson banks no milestone", () => {
+    renderReward({ alreadyCompleted: true, streakDays: 3 });
+    expect(readTicketState(USER).tickets).toBe(0);
   });
 
   it("the play-now button navigates to the arcade", () => {

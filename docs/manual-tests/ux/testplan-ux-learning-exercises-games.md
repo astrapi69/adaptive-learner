@@ -170,13 +170,12 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 #### TS-0035 Spiel-Tickets (#2889, Standard an, nur im Spielmodus)
 
-> TC-0236, TC-0238, TC-0241, TC-0245, TC-0246 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0236, TC-0238, TC-0240, TC-0241, TC-0245, TC-0246 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0237 | Lektion mit voller Punktzahl abschließen | Die Zusammenfassung zeigt das Ticket-Banner („Belohnung freigeschaltet ...") mit dem Knopf „Jetzt spielen", der zur Arcade führt | | |
 | TC-0239 | Herzen aktiv (#2878) und Durchlauf ohne Herzverlust beendet | Ein weiteres Ticket (volle Punktzahl + alle Herzen = 2 Tickets) | | |
-| TC-0240 | Streak-Meilensteine (3/7/14/30 Tage) | Beim Erreichen gibt es je ein Bonus-Ticket, jeder Meilenstein nur einmal | | |
 | TC-0242 | Wiederbesuch der Zusammenfassung einer bereits abgeschlossenen Lektion | KEIN neues Ticket (kein Farmen); „Nochmal üben" mit neuem perfekten Durchlauf verdient regulär | | |
 | TC-0913 | Ticket- und Arcade-Schalter an, Lektion mit einem Fehler | Statt des Banners steht in der Zusammenfassung die Zeile „Diesmal kein Ticket" mit der Regel (ohne Fehler oder alle Herzen); der Wiederbesuch einer abgeschlossenen Lektion nennt „schon abgeschlossen", ein volles Guthaben nennt das Maximum; mit ausgeschaltetem Ticket- oder Arcade-Schalter erscheint keine solche Zeile (#3216) | | |
 | TC-0243 | Korrektur-Runde und Fehler-Wiederholen vergeben keine Tickets | Eine nachträglich korrigierte Lektion wird dadurch nicht „voll bepunktet" | | |

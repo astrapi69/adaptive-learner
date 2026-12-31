@@ -119,15 +119,18 @@ export default function SummaryTicketReward({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, alreadyCompleted]);
 
+  // The streak counts today only once this very run is completed, so its
+  // ticket is decided by how the lesson stood on arrival (#4443).
+  const [revisited] = useState(alreadyCompleted);
   useEffect(() => {
-    if (!active || alreadyCompleted || streakDays <= 0) return;
+    if (!active || revisited || streakDays <= 0) return;
     const banked = awardStreakMilestoneTickets(
       userId,
       streakDays,
       readTicketCap(),
     );
     if (banked > 0) setGranted((prev) => prev + banked);
-  }, [active, alreadyCompleted, streakDays, userId]);
+  }, [active, revisited, streakDays, userId]);
 
   if (!active) return null;
   if (granted === 0) {
