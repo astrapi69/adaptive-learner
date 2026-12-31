@@ -39,11 +39,11 @@
 @import "./legacy/43-mascot.css";
 
 /* Mobile: reserve scroll space at the bottom for the fixed BottomTabBar so
-   page content is never hidden behind it (#2786 restore of the #1512-removed
-   reservation; layout spacing, not a themeable surface). The bar is
-   md:hidden, so the padding only applies on the same small viewports. */
+   page content is never hidden behind it (#2786 restored it after #1512;
+   layout spacing, not themeable). The bar is md:hidden, hence the media
+   query, and pads itself by the safe-area inset, hence the env() (#4435). */
 @media (max-width: 767px) {
   body.has-bottom-nav #root {
-    padding-bottom: 4rem;
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
   }
 }
