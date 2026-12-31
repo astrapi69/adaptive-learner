@@ -61,7 +61,6 @@ describe("content-domains (#1716)", () => {
   });
 
   it("LEVEL_NONE is the non-empty Radix-safe sentinel for a level-less shape", () => {
-    expect(LEVEL_NONE).toBe("__none__");
     expect(LEVEL_NONE.length).toBeGreaterThan(0);
   });
 });

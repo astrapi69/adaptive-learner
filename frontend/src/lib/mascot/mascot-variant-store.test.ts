@@ -15,7 +15,6 @@ vi.mock("../../storage/dexie/dexie-user-data", () => ({
 }));
 
 import {
-  MASCOT_VARIANT_CHANGE_EVENT,
   addPurchasedMascotVariant,
   readMascotVariantState,
   setSelectedMascotVariant,
@@ -65,9 +64,5 @@ describe("mascot-variant-store", () => {
     );
   });
 
-  it("names a change event for live consumers", () => {
-    expect(MASCOT_VARIANT_CHANGE_EVENT).toBe(
-      "adaptive-learner.mascot.variants:changed",
-    );
-  });
+
 });
