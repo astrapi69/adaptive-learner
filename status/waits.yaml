@@ -161,13 +161,6 @@ issues:
     evidence: https://github.com/astrapi69/adaptive-learner-content/issues/268
     checked: 2026-12-26
 
-  alc-books#65:
-    summary: "lessons above 18 minutes: check the estimate, then shorten"
-    waits: decision
-    detail: "Pull request #66 there is open and green: lessons 4 and 7 fit 18 minutes, chapters 8, 9, 10 and 12 are split into two or three lessons as decided on 2026-12-31, and no lesson is above 18 minutes. The repository is not on the relevance list, so the merge is the owner's."
-    evidence: https://github.com/astrapi69/alc-books/pull/66
-    checked: 2026-12-31
-
   learn-content-engine#298:
     summary: "dev dependency updates, the vitest major as its own pull request"
     waits: decision
