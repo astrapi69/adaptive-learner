@@ -111,6 +111,7 @@ vi.mock("../../hooks/ui/useI18n", () => ({
 import { restoreContentReferences } from "../../lib/backup/references";
 import { restartRecoverySet } from "../../lib/content/recovery/jkz-recovery-service";
 import { GAMIFICATION_PREF_KEYS } from "../../lib/gamification/gamificationPref";
+import { RETENTION_PREF_KEY } from "../../lib/learning/pausedRetentionPref";
 import type { BackupPayload } from "../../types/domain";
 import NavReviewsBadge from "../nav/NavReviewsBadge";
 import ContinueLearning from "./ContinueLearning";
@@ -150,6 +151,8 @@ const renderCard = (card: ReactElement) =>
 beforeEach(() => {
   localStorage.clear();
   localStorage.setItem(GAMIFICATION_PREF_KEYS.dailyPlanEnabled, "true");
+  // #1312: no retention window, or the fixed pause date ages out of the card.
+  localStorage.setItem(RETENTION_PREF_KEY, "0");
   device.downloaded = false;
   device.learned = true;
 });
