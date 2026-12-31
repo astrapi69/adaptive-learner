@@ -57,6 +57,18 @@ async function firstViewer(page: Page) {
     return {view, stage, fitted, zoomIn: buttons.nth(0), zoomOut: buttons.nth(1), fit: buttons.nth(2)};
 }
 
+/**
+ * Waits until the diagram is back at the scale and the place the page
+ * showed it in first. Both are polled: Panzoom writes a fit in the next
+ * animation frame, and where a zoom in and a zoom out went before, the
+ * scale is the fitted one already while the diagram is still where the
+ * keys moved it.
+ */
+async function expectFitted(stage: Locator, fitted: StageState): Promise<void> {
+    await expect.poll(async () => (await stageState(stage)).scale).toBeCloseTo(fitted.scale, 3);
+    await expect.poll(async () => (await stageState(stage)).left).toBeCloseTo(fitted.left, 0);
+}
+
 test("the buttons zoom in, zoom out and fit the diagram again", async ({page}) => {
     const {stage, fitted, zoomIn, zoomOut, fit} = await firstViewer(page);
 
@@ -69,8 +81,7 @@ test("the buttons zoom in, zoom out and fit the diagram again", async ({page}) =
 
     await zoomIn.click();
     await fit.click();
-    await expect.poll(async () => (await stageState(stage)).scale).toBeCloseTo(fitted.scale, 3);
-    expect((await stageState(stage)).left).toBeCloseTo(fitted.left, 0);
+    await expectFitted(stage, fitted);
 });
 
 test("the keys zoom with + and -, move with the arrows and fit with 0", async ({page}) => {
@@ -88,8 +99,7 @@ test("the keys zoom with + and -, move with the arrows and fit with 0", async ({
     await expect.poll(async () => (await stageState(stage)).scale).toBeLessThan(zoomed.scale);
 
     await page.keyboard.press("0");
-    await expect.poll(async () => (await stageState(stage)).scale).toBeCloseTo(fitted.scale, 3);
-    expect((await stageState(stage)).left).toBeCloseTo(fitted.left, 0);
+    await expectFitted(stage, fitted);
 });
 
 test("a mouse drag moves the diagram, Ctrl + wheel zooms it, a plain wheel scrolls the page", async ({
