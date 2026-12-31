@@ -121,14 +121,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 |----|------|-----------------|----|-----|
 | TC-0189 | Sounds on, global sounds OFF: a correct answer plays a tone (audibly rising with the streak), a wrong answer a low thud, a checkpoint jingle on crossing, a fanfare on lesson completion; volume follows the existing slider | | | |
 
-#### TS-0034 Blitz Rounds (#2888, default on, only in game mode)
-
-> TC-0228 to TC-0234 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0235 | Scoring/SRS: the flash round writes no lesson progress; corrected error cards only advance the SRS state, as in retry errors | | | |
-
 #### TS-0035 Game Tickets (#2889, default on, only in game mode)
 
 > TC-0236 to TC-0247, TC-0913 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).

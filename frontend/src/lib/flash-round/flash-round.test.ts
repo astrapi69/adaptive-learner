@@ -8,6 +8,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   collectFlashRoundExercises,
+  flashRoundCandidates,
   isFlashRoundUnlocked,
   selectFlashRoundErrors,
 } from "./flash-round";
@@ -197,7 +198,34 @@ describe("collectFlashRoundExercises", () => {
     ];
     const round = collectFlashRoundExercises(errors, lessons);
     expect(round.exercises.map((ex) => ex.id)).toEqual(["ex-2", "ex-3"]);
+    expect(round.lessonIds).toEqual(["01.json", "02.json"]);
     expect(round.cards.map((c) => c.id).sort()).toEqual(["c1", "c2"]);
+  });
+
+  it("keeps exercises of two lessons that share an id (#4452)", () => {
+    const lessons = new Map([
+      ["01.json", lesson("01", ["ex-1"], ["c1"])],
+      ["02.json", lesson("02", ["ex-1"], ["c2"])],
+    ]);
+    const round = collectFlashRoundExercises(
+      [
+        errorRow({ id: "a", lesson_id: "01.json" }),
+        errorRow({ id: "b", lesson_id: "02.json" }),
+      ],
+      lessons,
+    );
+    expect(round.exercises).toHaveLength(2);
+    expect(round.lessonIds).toEqual(["01.json", "02.json"]);
+  });
+
+  it("asks only what was missed, in a lesson the set has (#4452)", () => {
+    const rows = [
+      errorRow({ id: "missed" }),
+      errorRow({ id: "never-wrong", error_count: 0 }),
+      errorRow({ id: "no-lesson", lesson_id: "flash-round", error_count: 9 }),
+    ];
+    const ids = flashRoundCandidates(rows, ["01.json"]).map((row) => row.id);
+    expect(ids).toEqual(["missed"]);
   });
 
   it("returns empty collections for no errors", () => {

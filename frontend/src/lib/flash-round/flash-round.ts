@@ -36,6 +36,20 @@ export function isFlashRoundUnlocked(
   });
 }
 
+/** The rows a flash round may ask (#4452): missed at least once, in a
+ *  lesson the set really has. Rounds before #4452 left rows under a
+ *  lesson that does not exist, and those would take the places of real
+ *  mistakes. */
+export function flashRoundCandidates(
+  errors: readonly ElementError[],
+  lessons: readonly string[],
+): ElementError[] {
+  const listed = new Set(lessons);
+  return errors.filter(
+    (row) => row.error_count > 0 && listed.has(row.lesson_id),
+  );
+}
+
 /** The most error-prone elements of the set, deterministically ranked:
  *  error count desc, then attempt count desc, then element key asc -
  *  the ``buildSetReview`` weak-area ordering with fixed tie-breaks -
@@ -56,11 +70,13 @@ export function selectFlashRoundErrors(
 
 export interface FlashRoundContent {
   exercises: ContentLessonExercise[];
+  /** The lesson each of ``exercises`` comes from, by index. */
+  lessonIds: string[];
   cards: ContentLessonCard[];
 }
 
 /** Resolve the selected errors to playable content: each error's
- *  exercise looked up in its source lesson (deduped by exercise id,
+ *  exercise looked up in its source lesson (deduped by lesson and id,
  *  unresolvable references skipped - an evicted lesson or a renamed
  *  exercise must never crash the round), plus the cards of every
  *  contributing lesson (deduped by id) for the error-replay player. */
@@ -69,21 +85,24 @@ export function collectFlashRoundExercises(
   lessonsByFilename: ReadonlyMap<string, ContentLesson>,
 ): FlashRoundContent {
   const exercises: ContentLessonExercise[] = [];
+  const lessonIds: string[] = [];
   const seenExercises = new Set<string>();
   const cards = new Map<string, ContentLessonCard>();
   for (const error of errors) {
-    if (seenExercises.has(error.exercise_id)) continue;
+    const key = JSON.stringify([error.lesson_id, error.exercise_id]);
+    if (seenExercises.has(key)) continue;
     const lesson = lessonsByFilename.get(error.lesson_id);
     if (!lesson) continue;
     const step = lesson.steps.find(
       (s) => s.type === "exercise" && s.exercise?.id === error.exercise_id,
     );
     if (!step?.exercise) continue;
-    seenExercises.add(error.exercise_id);
+    seenExercises.add(key);
     exercises.push(step.exercise);
+    lessonIds.push(error.lesson_id);
     for (const card of lesson.cards) {
       if (!cards.has(card.id)) cards.set(card.id, card);
     }
   }
-  return { exercises, cards: [...cards.values()] };
+  return { exercises, lessonIds, cards: [...cards.values()] };
 }

@@ -121,14 +121,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 |----|---------|---------------------|----|-----|
 | TC-0189 | Sounds an, globale Töne AUS | Richtige Antwort klingt (Ton steigt mit der Serie hörbar an), falsche Antwort dumpfer Ton, Checkpoint-Jingle beim Überschreiten, Fanfare beim Lektionsabschluss; Lautstärke folgt dem bestehenden Regler | | |
 
-#### TS-0034 Blitzrunden (#2888, Standard an, nur im Spielmodus)
-
-> TC-0228 bis TC-0234 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0235 | Scoring/SRS | Die Blitzrunde schreibt keine Lektions-Fortschritte; korrigierte Fehlerkarten verbessern wie beim Fehler-Wiederholen nur den SRS-Stand | | |
-
 #### TS-0035 Spiel-Tickets (#2889, Standard an, nur im Spielmodus)
 
 > TC-0236 bis TC-0247, TC-0913 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
