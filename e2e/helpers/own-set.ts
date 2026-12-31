@@ -52,8 +52,32 @@ export function zipOf(files: Record<string, string>): Buffer {
   return Buffer.concat([...locals, directory, end]);
 }
 
-/** Import a set with one free-text lesson per id and open "Manage lessons". */
-export async function importOwnSet(page: Page, ids: string[]): Promise<void> {
+/** The cards and steps of one lesson. */
+export interface OwnLesson {
+  cards: object[];
+  steps: object[];
+}
+
+/** One free-text step, for a spec that asks for nothing else. */
+function defaultLesson(id: string): OwnLesson {
+  return {
+    cards: [{ id: "c1", front: "bonjour", back: "hallo" }],
+    steps: [
+      {
+        id: "s1",
+        type: "exercise",
+        exercise: freeText(`ex-${id}`, "hallo", "bonjour"),
+      },
+    ],
+  };
+}
+
+/** Import a set with one lesson per id and open "Manage lessons". */
+export async function importOwnSet(
+  page: Page,
+  ids: string[],
+  lessonOf: (id: string) => OwnLesson = defaultLesson,
+): Promise<void> {
   const files: Record<string, string> = {
     "manifest.yaml": [
       "schema_version: '1.4'",
@@ -72,14 +96,7 @@ export async function importOwnSet(page: Page, ids: string[]): Promise<void> {
       title: `Lektion ${id}`,
       target_language: "fr",
       source_language: "de",
-      cards: [{ id: "c1", front: "bonjour", back: "hallo" }],
-      steps: [
-        {
-          id: "s1",
-          type: "exercise",
-          exercise: freeText(`ex-${id}`, "hallo", "bonjour"),
-        },
-      ],
+      ...lessonOf(id),
     });
   }
   await page.goto("/content?tab=import");
