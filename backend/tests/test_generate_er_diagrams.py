@@ -462,7 +462,7 @@ def test_every_diagram_keeps_its_size_instead_of_shrinking_to_the_column(
     """#3828: with Mermaid's default useMaxWidth every diagram was fitted to the
     688 px content column, 15 of 16 down to an effective 1.8 to 8 px font.
     Each block turns it off in its own frontmatter, so the text keeps its size
-    and the block scrolls instead (the CSS lives in assets/stylesheets)."""
+    and the zoom and pan viewer fits it to the column instead (#3875)."""
     for lang in erd.TEXT:
         for block in erd.diagrams(lang, real_model):
             head = block.code.split("erDiagram", 1)[0]
@@ -473,6 +473,30 @@ def test_every_diagram_keeps_its_size_instead_of_shrinking_to_the_column(
                 block.database,
             )
             assert block.code.count("\n---\n") == 1, (lang, block.area)
+
+
+def test_every_area_diagram_sits_in_a_zoom_and_pan_viewer(real_model: DataModel) -> None:
+    """#3875: at their natural size 15 of 16 area diagrams are wider than the
+    688 px column, and a sideways scroll never shows both ends of a
+    relationship at once. Each area diagram is wrapped in a viewer block that
+    diagram-viewer.js turns into a zoom and pan view, fitted on load."""
+    for lang in erd.TEXT:
+        page = erd.render_page(lang, real_model)
+        blocks = erd.diagrams(lang, real_model)
+        for block in blocks:
+            wrapped = f"{erd.VIEWER_OPEN}\n\n```mermaid\n{block.code}\n```\n\n{erd.VIEWER_CLOSE}\n"
+            assert wrapped in page, (lang, block.area, block.database)
+        assert page.count(erd.VIEWER_OPEN) == len(blocks), lang
+
+
+def test_the_area_maps_stay_outside_the_viewer(real_model: DataModel) -> None:
+    """The area maps keep Mermaid's useMaxWidth and fit the column (#3876),
+    so they need no viewer and stay plain blocks."""
+    for lang in erd.TEXT:
+        page = erd.render_page(lang, real_model)
+        for database in (real_model.server, real_model.browser):
+            code = erd.area_map(lang, real_model, database).code
+            assert f"{erd.VIEWER_OPEN}\n\n```mermaid\n{code}" not in page, (lang, database.kind)
 
 
 def test_identifiers_are_the_same_in_every_locale(real_model: DataModel) -> None:

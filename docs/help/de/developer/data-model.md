@@ -96,6 +96,8 @@ Der Benutzer, seine Einstellungen mit den API-Schlüsseln und der Rollback-Cache
 
 ### Server-Datenbank
 
+<div class="diagram-viewer" markdown>
+
 ```mermaid
 ---
 config:
@@ -161,7 +163,11 @@ erDiagram
     users ||--o{ xp_purchases : "user_id"
 ```
 
+</div>
+
 ### Browser-Datenbank
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -236,6 +242,8 @@ erDiagram
     users ||..o{ studyQuestions : "user_id"
 ```
 
+</div>
+
 | Server-Tabelle | Browser-Store |
 |---|---|
 | `users` | `users` |
@@ -249,6 +257,8 @@ erDiagram
 Ein Lernprojekt mit dem Lernprofil aus dem Lerntyp-Test sowie die Fachgebiete und Tags, die Projekte einordnen.
 
 ### Server-Datenbank
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -330,7 +340,11 @@ erDiagram
     users ||--o{ tags : "user_id"
 ```
 
+</div>
+
 ### Browser-Datenbank
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -412,6 +426,8 @@ erDiagram
     learningProjects ||..o{ studyQuestions : "project_id"
 ```
 
+</div>
+
 | Server-Tabelle | Browser-Store |
 |---|---|
 | `learning_projects` | `learningProjects` |
@@ -426,6 +442,8 @@ erDiagram
 Eine Lern-Sitzung mit ihren Nachrichten, Bewertungen, Notizen und Schritt-Auswertungen.
 
 ### Server-Datenbank
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -495,7 +513,11 @@ erDiagram
     learning_sessions |o--o{ study_questions : "session_id"
 ```
 
+</div>
+
 ### Browser-Datenbank
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -565,6 +587,8 @@ erDiagram
     learningSessions |o..o{ studyQuestions : "session_id"
 ```
 
+</div>
+
 | Server-Tabelle | Browser-Store |
 |---|---|
 | `learning_sessions` | `learningSessions` |
@@ -578,6 +602,8 @@ erDiagram
 Fortschritts-Commits und Methodenwechsel eines Projekts, Lektionsfortschritt in Content-Sets, Fehler auf Element-Ebene für die verteilte Wiederholung, Set-Durchgänge, Sprachaufnahmen sowie das Protokoll fälliger Wiederholungen mit der Wiederholungszeit hinter der Behaltensquote.
 
 ### Server-Datenbank
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -734,7 +760,11 @@ erDiagram
     review_runs |o..o{ due_reviews : "review_run_id"
 ```
 
+</div>
+
 ### Browser-Datenbank
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -893,6 +923,8 @@ erDiagram
     users ||..o{ reviewRuns : "user_id"
 ```
 
+</div>
+
 | Server-Tabelle | Browser-Store |
 |---|---|
 | `progress_commits` | `progressCommits` |
@@ -909,6 +941,8 @@ erDiagram
 Curricula mit ihren Themen und Lektionen; im Browser außerdem der Cache heruntergeladener Content-Sets und ihrer Dateien.
 
 ### Server-Datenbank
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -955,7 +989,11 @@ erDiagram
     curriculums ||--o{ lessons : "curriculum_id"
 ```
 
+</div>
+
 ### Browser-Datenbank
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1036,6 +1074,8 @@ erDiagram
     contentSets ||..o{ contentSetFiles : "set_pk"
 ```
 
+</div>
+
 | Server-Tabelle | Browser-Store |
 |---|---|
 | `curriculums` | `curricula` |
@@ -1049,6 +1089,8 @@ erDiagram
 XP und XP-Käufe, der Abzeichen-Katalog mit den verdienten Abzeichen, Serien und tägliche Missionen.
 
 ### Server-Datenbank
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1125,7 +1167,11 @@ erDiagram
     users ||--o{ xp_purchases : "user_id"
 ```
 
+</div>
+
 ### Browser-Datenbank
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1202,6 +1248,8 @@ erDiagram
     users ||..o{ userMissions : "user_id"
 ```
 
+</div>
+
 | Server-Tabelle | Browser-Store |
 |---|---|
 | `user_xp` | `userXp` |
@@ -1216,6 +1264,8 @@ erDiagram
 Importierte Chat-Unterhaltungen und ihre Nachrichten.
 
 ### Server-Datenbank
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1260,7 +1310,11 @@ erDiagram
     imported_conversations |o--o{ learning_sessions : "imported_conversation_id"
 ```
 
+</div>
+
 ### Browser-Datenbank
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1305,6 +1359,8 @@ erDiagram
     importedConversations |o..o{ ankiCards : "conversation_id"
 ```
 
+</div>
+
 | Server-Tabelle | Browser-Store |
 |---|---|
 | `imported_conversations` | `importedConversations` |
@@ -1315,6 +1371,8 @@ erDiagram
 KI-generierte Anki-Kartenvorschläge und Lernfragen; im Browser außerdem die zwischengespeicherten Berichte der KI-Inhaltsprüfung.
 
 ### Server-Datenbank
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1364,7 +1422,11 @@ erDiagram
     learning_sessions |o--o{ study_questions : "session_id"
 ```
 
+</div>
+
 ### Browser-Datenbank
+
+<div class="diagram-viewer" markdown>
 
 ```mermaid
 ---
@@ -1428,6 +1490,8 @@ erDiagram
     learningProjects ||..o{ studyQuestions : "project_id"
     learningSessions |o..o{ studyQuestions : "session_id"
 ```
+
+</div>
 
 | Server-Tabelle | Browser-Store |
 |---|---|

@@ -3,3 +3,71 @@
 .md-typeset .mermaid {
   overflow-x: auto;
 }
+
+/* #3875: a .diagram-viewer block becomes a zoom and pan view once
+   assets/javascripts/diagram-viewer.js has mounted it (--active). Until then,
+   and without JavaScript, the rule above lets the diagram scroll. Colours
+   come from Material's variables, so both colour schemes apply. */
+.md-typeset .diagram-viewer--active {
+  margin: 1em 0;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.2rem;
+}
+
+.md-typeset .diagram-viewer__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.4rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+/* 2.2rem is 44 px at Material's root font size, the touch target size of
+   WCAG 2.5.5. */
+.md-typeset .diagram-viewer__button {
+  min-width: 2.2rem;
+  min-height: 2.2rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.2rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font: inherit;
+  cursor: pointer;
+}
+
+.md-typeset .diagram-viewer__button:hover,
+.md-typeset .diagram-viewer__button:focus-visible {
+  border-color: var(--md-accent-fg-color);
+  color: var(--md-accent-fg-color);
+}
+
+.md-typeset .diagram-viewer__hint {
+  margin: 0;
+  padding: 0.3rem 0.4rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.7rem;
+}
+
+/* Height, overflow and touch-action are set by the script and panzoom. */
+.md-typeset .diagram-viewer__view {
+  position: relative;
+}
+
+.md-typeset .diagram-viewer__view:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: -2px;
+}
+
+/* The stage takes the diagram's natural size; panzoom transforms it. */
+.md-typeset .diagram-viewer__stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+}
+
+.md-typeset .diagram-viewer__stage .mermaid {
+  margin: 0;
+  overflow: visible;
+}
