@@ -33,12 +33,23 @@ async function firstViewer(page: Page) {
     const view = viewer.locator(".diagram-viewer__view");
     const stage = viewer.locator(".diagram-viewer__stage");
     await view.scrollIntoViewIfNeeded();
-    // Fitted: the widest diagram is shown below its natural size, and its
-    // left edge is inside the view (panzoom pans one task after it mounts).
+    // Fitted: the widest diagram is shown below its natural size and sits in
+    // the middle of the view. Panzoom sets the scale when it mounts and pans
+    // one task later; until then the stage is scaled around its own centre,
+    // off the view's by half of what the diagram is wider than the view. A
+    // left edge "inside the view" is true in that state too, and a test that
+    // read it there compared every later fit with a place the diagram never
+    // rests in.
     await expect
         .poll(async () => {
-            const [state, box] = await Promise.all([stageState(stage), view.boundingBox()]);
-            return state.scale < 1 && box !== null && state.left >= box.x - 1;
+            const [state, stageBox, viewBox] = await Promise.all([
+                stageState(stage),
+                stage.boundingBox(),
+                view.boundingBox(),
+            ]);
+            if (!stageBox || !viewBox) return false;
+            const offCentre = stageBox.x + stageBox.width / 2 - (viewBox.x + viewBox.width / 2);
+            return state.scale < 1 && Math.abs(offCentre) < 1;
         })
         .toBe(true);
     const fitted = await stageState(stage);
