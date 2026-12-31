@@ -16,6 +16,12 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
+  adaptive-learner#4435:
+    summary: "the page reserves less space than the bottom tab bar takes once the device reports a bottom safe-area inset"
+    waits: nothing
+    detail: "The fix is in #4436, not merged yet."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4436
+    checked: 2026-12-31
   adaptive-learner#4433:
     summary: "the correction round asks an already corrected mistake again after a reload"
     waits: nothing
@@ -76,12 +82,6 @@ issues:
     waits: external
     detail: "The word bank (#4314) and the answer-form choice (#4319) are in v2.20.0, and the pilot drill is merged in the content repository (#269 there, 2026-12-31); left is a check on a real device."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3927#issuecomment-8250890966
-    checked: 2026-12-31
-  adaptive-learner#4313:
-    summary: "pinned tests, the rest: class strings, tuning values, ids that are gone"
-    waits: nothing
-    detail: "Follow-up of the audit #4304; the issue lists each finding with its fix. #4423 works on it, not merged yet."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4423
     checked: 2026-12-31
   adaptive-learner#3875:
     summary: "ER diagrams need a zoom and pan viewer instead of horizontal scroll"
@@ -146,4 +146,11 @@ issues:
     waits: external
     detail: "The 4 findings left of 32, all development only, wait for a typedoc release that accepts minimatch 11. The coverage floor decided on 2026-12-31 is merged (pull request 301 there: the measured values are thresholds that CI checks)."
     evidence: https://github.com/astrapi69/learn-content-engine/issues/298#issuecomment-8253768587
+    checked: 2026-12-31
+
+  alc-programming#72:
+    summary: "the Rust basics set does not say how to install Rust or how to run its programs"
+    waits: decision
+    detail: "The change is in pull request 73 there (lesson 1 walks through the installation, every lesson says how to run its program as a cargo project), all checks green. The repository is not on the relevance list, so the merge needs the owner's word; after it the registry pin of the repository has to move, or learners keep the old lessons."
+    evidence: https://github.com/astrapi69/alc-programming/pull/73
     checked: 2026-12-31
