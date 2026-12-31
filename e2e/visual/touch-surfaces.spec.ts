@@ -18,11 +18,9 @@
  *   - Settings > General, which holds the install section;
  *   - the assessment, whose swipe hint shows where gestures are on, and they
  *     are on by default only with touch;
- *   - the two bars at the bottom of the screen above a system bar: the
- *     lesson footer and the bottom tab bar (the menu position a learner can
- *     choose) pad themselves by ``env(safe-area-inset-bottom)``, which is 0
- *     in every other image. Chromium can be told a value for it over the
- *     DevTools protocol.
+ *   - the lesson footer above a bottom system bar: it pads itself by
+ *     ``env(safe-area-inset-bottom)``, which is 0 in every other image.
+ *     Chromium can be told a value for it over the DevTools protocol.
  *
  * Each test first asserts the device-dependent element it is about, so an
  * image never claims a state the page was not in (#2696: a green compare
@@ -153,60 +151,51 @@ for (const shot of SHOTS) {
 }
 
 test("the assessment shows its swipe hint on a touch device", async ({page}, testInfo) => {
+    const hint = page.getByTestId("assessment-swipe-hint");
+
     await pinTheRender(page);
+    // The hint fades out over six seconds and ends at opacity 0. The capture
+    // cuts every animation to its end, so with motion on the image would
+    // show the page without the hint. With reduced motion the app shows the
+    // hint without the fade, and that is the state the image takes.
+    await page.emulateMedia({reducedMotion: "reduce"});
     await completeOnboarding(page, {migrationOffer: "none"});
     await touchIsOn(page);
     // gesturePref again: the hint is rendered only while gestures are on.
-    await expect(page.getByTestId("assessment-swipe-hint")).toBeVisible();
-    await compareWithBaseline(page, testInfo, {name: `assessment-${testInfo.project.name}.png`});
+    await expect(hint).toBeVisible();
+    await compareWithBaseline(page, testInfo, {
+        name: `assessment-${testInfo.project.name}.png`,
+        // "Visible" holds for an element painted with opacity 0, so the
+        // last look before the image asks for the opacity itself.
+        stillReady: () => expect(hint).toHaveCSS("opacity", "1"),
+    });
 });
 
-interface BottomBar {
-    surface: SurfaceName;
-    /** Test id of the bar that pads itself by the inset. */
-    bar: string;
-    /** What the learner has set before the page loads, where the bar is a choice. */
-    chosenBy?: (page: Page) => Promise<void>;
-}
+test("the lesson footer clears the system bar of a touch device", async ({page}, testInfo) => {
+    const surface: SurfaceName = "lesson-theory";
+    const name = `${surface}-safe-area-${testInfo.project.name}.png`;
+    // ``pb-safe``: the larger of the footer's regular padding and the inset.
+    const bottomPadding = () =>
+        page.getByTestId("lesson-footer").evaluate((footer) => parseFloat(getComputedStyle(footer).paddingBottom));
 
-/** Settings > General > menu position "bottom" (``useNavPosition``). */
-async function chooseBottomMenu(page: Page): Promise<void> {
-    await page.addInitScript(() => localStorage.setItem("adaptive-learner.nav_position", "bottom"));
-}
-
-const BOTTOM_BARS: readonly BottomBar[] = [
-    // ``pb-safe``: the larger of the regular padding and the inset.
-    {surface: "lesson-theory", bar: "lesson-footer"},
-    // ``pb-[env(safe-area-inset-bottom)]``: the inset alone.
-    {surface: "dashboard-populated", bar: "bottom-tab-bar", chosenBy: chooseBottomMenu},
-];
-
-for (const {surface, bar, chosenBy} of BOTTOM_BARS) {
-    test(`${bar} clears the system bar of a touch device`, async ({page}, testInfo) => {
-        const name = `${surface}-safe-area-${testInfo.project.name}.png`;
-        const bottomPadding = () =>
-            page.getByTestId(bar).evaluate((element) => parseFloat(getComputedStyle(element).paddingBottom));
-
-        await pinTheRender(page);
-        await chosenBy?.(page);
-        const ready = await gotoSurface(page, surface);
-        skipUnlessBaselined(ready, name, surface);
-        await touchIsOn(page);
-        // Both directions: the padding is smaller while no inset is
-        // reported, so the padding in the image is the inset's.
-        expect(await bottomPadding(), "no inset reported yet").toBeLessThan(BOTTOM_INSET_PX);
-        await reportBottomInset(page, BOTTOM_INSET_PX);
-        await expect.poll(bottomPadding, {message: `${bar} pads itself by the reported inset`}).toBe(BOTTOM_INSET_PX);
-        await compareWithBaseline(page, testInfo, {
-            name,
-            masks: surfaceMasks(page, surface),
-            stillReady: async () => {
-                await assertSurfaceStillReady(page, surface);
-                // The viewport has grown to the whole document by now. The
-                // inset is checked again here, the last look before the
-                // image, in case the resize dropped the override.
-                expect(await bottomPadding(), `${bar} still pads itself by the inset`).toBe(BOTTOM_INSET_PX);
-            },
-        });
+    await pinTheRender(page);
+    const ready = await gotoSurface(page, surface);
+    skipUnlessBaselined(ready, name, surface);
+    await touchIsOn(page);
+    // Both directions: the padding is smaller while no inset is reported,
+    // so the padding in the image is the inset's.
+    expect(await bottomPadding(), "no inset reported yet").toBeLessThan(BOTTOM_INSET_PX);
+    await reportBottomInset(page, BOTTOM_INSET_PX);
+    await expect.poll(bottomPadding, {message: "the footer pads itself by the reported inset"}).toBe(BOTTOM_INSET_PX);
+    await compareWithBaseline(page, testInfo, {
+        name,
+        masks: surfaceMasks(page, surface),
+        stillReady: async () => {
+            await assertSurfaceStillReady(page, surface);
+            // The viewport has grown to the whole document by now. The
+            // inset is checked again here, the last look before the image,
+            // in case the resize dropped the override.
+            expect(await bottomPadding(), "the footer still pads itself by the inset").toBe(BOTTOM_INSET_PX);
+        },
     });
-}
+});

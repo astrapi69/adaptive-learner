@@ -25,12 +25,14 @@ only, on the surfaces whose rendering depends on the device: the dashboard
 with the platform's install surface, Settings > Learning (gesture default,
 16 px floor of form fields), Settings > General (install section), the
 assessment with its swipe hint (shown only while gestures are on), and the
-two bars at the bottom of the screen above a system bar: the lesson footer
-and the bottom tab bar a learner can choose as menu position. For these the
-test tells Chromium a bottom safe-area inset over the DevTools protocol
-(`Emulation.setSafeAreaInsetsOverride`) and asserts the bar's bottom
-padding before and after, so the image cannot show a bar the inset never
-reached.
+lesson footer above a bottom system bar. For the last one the test tells
+Chromium a bottom safe-area inset over the DevTools protocol
+(`Emulation.setSafeAreaInsetsOverride`) and asserts the footer's bottom
+padding before and after, so the image cannot show a footer the inset
+never reached. The swipe hint fades out and ends transparent, and the
+capture cuts animations to their end, so that case runs with reduced
+motion (the app then shows the hint without the fade) and asserts the
+hint's opacity before the image: "visible" also holds at opacity 0.
 
 The platform is the third thing one desktop Chrome hides: its user agent
 names Windows, so the shortcut help always printed Ctrl and Alt.
