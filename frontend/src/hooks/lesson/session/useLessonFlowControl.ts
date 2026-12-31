@@ -33,6 +33,8 @@ export interface UseLessonFlowControlOptions {
   /** Flush accumulated time without changing lesson status. */
   autosave: () => Promise<void>;
   goToStep: (index: number) => void;
+  /** Route a pause or an abandon leads to: the set page (#4432). */
+  exitTo: string;
   /**
    * True while the step view shows the summary (index past the last
    * step). Leaving from there is not an interruption: the run is
@@ -83,7 +85,7 @@ export interface UseLessonFlowControlResult {
  * when the window unloads, auto-pause when the page
  * is left by in-app navigation (#3075), the 30-second autosave
  * interval, and the pause/abandon dialog actions (toast + navigate
- * back to the Content Browser).
+ * to ``exitTo``).
  */
 export function useLessonFlowControl({
   status,
@@ -94,6 +96,7 @@ export function useLessonFlowControl({
   markRestarted,
   autosave,
   goToStep,
+  exitTo,
   atSummary = false,
   lessonMode = "practice",
 }: UseLessonFlowControlOptions): UseLessonFlowControlResult {
@@ -131,30 +134,31 @@ export function useLessonFlowControl({
     setChoiceLessonKey(lessonKey);
     setResumeChoiceMade(false);
   }
-  // #3742 - decided once per lesson, on the row as loaded: an autosave
+  // #3742 - decided once per load, on the row as loaded: an autosave
   // restamps the row with the current mode while the prompt is up, so a
-  // live check would let the conflict vanish under the learner.
+  // live check would let the conflict vanish under the learner. A lesson
+  // loaded without a row has nothing to resume, and the row its first
+  // answer creates belongs to the running attempt (#4440).
   const [blockAtLoad, setBlockAtLoad] = useState<{
     key: string | null;
     block: ResumeBlock | null;
-  }>({
-    key: null,
-    block: null,
-  });
-  if (
-    status === "ready" &&
-    lessonKey !== null &&
-    blockAtLoad.key !== lessonKey
-  ) {
+  } | null>(null);
+  const undecided =
+    blockAtLoad === null ||
+    (blockAtLoad.key !== null &&
+      lessonKey !== null &&
+      blockAtLoad.key !== lessonKey);
+  if (status === "ready" && undecided) {
     setBlockAtLoad({
       key: lessonKey,
       block: resumeBlock(progress, lessonMode, atSummary),
     });
+  } else if (status !== "ready" && blockAtLoad !== null) {
+    setBlockAtLoad(null);
   }
-  const resumeBlocked =
-    blockAtLoad.key === lessonKey
-      ? blockAtLoad.block
-      : resumeBlock(progress, lessonMode, atSummary);
+  const resumeBlocked = undecided
+    ? resumeBlock(progress, lessonMode, atSummary)
+    : blockAtLoad.block;
   const showResumePrompt =
     status === "ready" &&
     (progress?.status === "paused" || resumeBlocked !== null) &&
@@ -252,7 +256,7 @@ export function useLessonFlowControl({
     notify.info(
       t("lesson.exit.paused_toast", "Lesson paused. You can resume anytime."),
     );
-    navigate("/content");
+    navigate(exitTo);
   };
 
   const handleAbandonFromDialog = async () => {
@@ -260,7 +264,7 @@ export function useLessonFlowControl({
     await markAbandoned();
     setExitOpen(false);
     notify.info(t("lesson.exit.abandoned_toast", "Lesson abandoned."));
-    navigate("/content");
+    navigate(exitTo);
   };
 
   return {

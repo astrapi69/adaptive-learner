@@ -45,17 +45,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0502 | Beides im Browser-Modus wiederholen (Einstellungen > Daten > Speichermodus): gleiches Verhalten | | | |
 | TC-0916 | Den Zeitraum auf „7 Tage" stellen: eine vor mehr als 7 Tagen pausierte Lektion fehlt auf der Dashboard-Karte der pausierten Lektionen, ist aber nicht aufgegeben: geöffnet, setzt sie an ihrer Position mit ihren Antworten fort (#3360; die Pause-Zeit per Gerätedatum oder Backup-Datei zurückdatieren) | | | |
 
-### TS-0067 Position + Navigation im Set (#2793)
-
-> TC-0505 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0503 | In einer Lektion aus einem Set steht oben „Lektion N von M" mit der richtigen Nummer | | | |
-| TC-0504 | Der Pfeil nach links öffnet die VORIGE Lektion des Sets; der Pfeil nach rechts die nächste | | | |
-| TC-0506 | Nach dem Sprung zeigt die Anzeige die neue Position | | | |
-| TC-0507 | Bei einer Einzel-Lektion ohne Set (z. B. eigene Lektion) fehlt die Positionszeile vollständig | | | |
-
 ### TS-0068 Erstanzeige: keine Sprachmischung (#2796)
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
@@ -89,74 +78,15 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0522 | Dashboard: XP-Stand und Abzeichen sind nach dem Reset unverändert | | | |
 | TC-0523 | Beides prüfen: Desktop-App (API-Modus) und Browser-Modus ohne Server (Dexie) - der Reset schreibt in beide Speicher | | | |
 
-### TS-0071 Set-Seite: Lektionsliste + Fortschritt (#2793 Stufen 2-3)
-
-> TC-0530, TC-0531 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0524 | Eine Set-Seite öffnen (/content/set/<id> oder über einen geteilten Link): unter den Set-Angaben steht die Liste ALLER Lektionen mit Nummer | | | |
-| TC-0525 | Rechts oben an der Liste steht „{x} von {y} Lektionen abgeschlossen" | | | |
-| TC-0526 | Abgeschlossene Lektionen zeigen ein grünes Häkchen plus ihre Punktzahl; die erste unfertige trägt die Marke „Hier weitermachen" (#2935) | | | |
-| TC-0527 | Ein Klick auf eine beliebige Zeile öffnet genau diese Lektion - auch eine weit zurückliegende | | | |
-| TC-0528 | In einer laufenden Lektion ist der Set-Name in der Kopfzeile anklickbar und führt auf ebendiese Liste | | | |
-| TC-0529 | Ohne angemeldeten Lernfortschritt erscheint die Liste trotzdem, nur ohne Markierungen | | | |
-
-### TS-0072 Zusammenfassung: Alle Antworten mit Frage (#2807)
-
-> TC-0535, TC-0536 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0532 | Lektion beenden, „Alle Antworten ansehen" öffnen (Abschnitt „Antworten-Übersicht" in den Einstellungen eingeschaltet oder „Ausführliche Auswertung" gedrückt, #3124): jede Zeile mit etwas zu zeigen ist aufklappbar (Titel + Punktzahl bleibt sichtbar) | | | |
-| TC-0533 | Aufgeklappt steht die FRAGE über den Antworten - auch bei einer teilrichtigen Zeile wie „2 / 3", die vorher gar nichts zeigte | | | |
-| TC-0534 | Bei Auswahl-/Zuordnungsaufgaben (ohne Textantwort) erscheinen Frage und richtige Antwort | | | |
-
-### TS-0073 Zusammenfassung: Ausführliche Auswertung auf Knopfdruck (#3031)
-
-> TC-0538, TC-0539, TC-0540, TC-0541, TC-0542 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0537 | Lektion beenden: direkt unter der Überschrift steht der Knopf „Ausführliche Auswertung" | | | |
-| TC-0543 | Die Korrektur-Runde bleibt auch ausführlich zugeklappt (auf dem Telefon springt keine Tastatur auf) | | | |
-| TC-0544 | Beim Umschalten bleibt der Knopf an seiner Stelle, die Seite springt nicht weg | | | |
-
-### TS-0074 Zusammenfassung: ausführliche Auswertung wie am Set-Ende (#3124)
-
-> TC-0545, TC-0547, TC-0549, TC-0551 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0546 | Darunter vier Kennzahlen (Fehler insgesamt, Gemeistert, Noch offen, Lernzeit), „Fehler nach Aufgabentyp" und „Größte Schwachstellen" mit der eigenen falschen Antwort durchgestrichen neben der richtigen; „Fehler nach Lektion" gibt es hier NICHT (es ist nur eine Lektion) | | | |
-| TC-0548 | Die Zahlen stimmen mit der Set-Auswertung (Inhalte > Set > „Auswertung ansehen") für dieselbe Lektion überein | | | |
-| TC-0550 | **Lektion ohne Fehler (#4332):** eine Lektion beenden, in der noch nie ein Fehler gemacht wurde, und alles richtig beantworten; dann „Ausführliche Auswertung" drücken. „Fehler insgesamt" und „Noch offen" stehen auf 0. „Fehler trainieren" ist sichtbar, aber ausgegraut und lässt sich nicht drücken; daneben steht „Zurzeit sind keine Fehler offen.". Gegenprobe: dieselbe Lektion wiederholen und eine Aufgabe falsch beantworten, der Knopf ist wieder aktiv. Automatisiert: `e2e/dexie/practice-action.spec.ts` (fehlerfrei), `LessonSummary.detailed.test.tsx` (offener Fehler) | | | |
-| TC-0552 | Tooltip des Knopfs nennt Kennzahlen, Aufgabentypen und Schwachstellen | | | |
-
 ### TS-0075 Zusammenfassung: kompakte Voreinstellung, ein Bildschirm (#3124)
 
-> TC-0557 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0553, TC-0555 bis TC-0558, TC-0931 bis TC-0933 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0553 | Frische Installation (oder in Einstellungen > Lernen > „Zusammenfassung nach Lektionen" nur „Ergebnis und Statistik" und „XP-Belohnung" angehakt): Lektion beenden - die Zusammenfassung zeigt Sterne, Punktzahl, Zeit, „+N XP" und direkt darunter „Nächste Lektion", „Nochmal üben" und „Zurück"; kein Favoriten-Hinweis, kein Teilen, keine Antworten-Übersicht, kein Export, kein „Warum du diese verpasst hast", keine Korrekturrunde, keine Nächste-Schritte-Karten (hatte der Lauf Fehler, steht zusätzlich nur der Knopf „Fehler korrigieren (N)" darüber, #3575) | | | |
 | TC-0554 | Am Telefon (Hochformat): alles bis zu den Weiter-Knöpfen ohne Wischen sichtbar | | | |
-| TC-0555 | „Ausführliche Auswertung": die Auswertung wie am Set-Ende und alle abgeschalteten Abschnitte erscheinen (Favorit, Teilen, Alle Antworten aufgeklappt, Export, „Warum du diese verpasst hast", Fehler ausbessern, Nächste Schritte); „Kompakte Auswertung" nimmt sie wieder weg | | | |
-| TC-0556 | Einstellungen > Lernen > „Zusammenfassung nach Lektionen": neun Zeilen, „Warum du diese verpasst hast" steht direkt über der Zeile der Korrekturrunde; nur Ergebnis und XP sind angehakt; eine Zeile anhaken (z. B. Nächste-Schritte-Vorschläge), Lektion beenden: der Abschnitt ist dauerhaft in der kompakten Fassung | | | |
-| TC-0558 | „Warum du diese verpasst hast" angehakt, aber „Erklärungen nach der Antwort" (Wiederholung) aus: der Block fehlt in der kompakten Fassung und erscheint erst in der ausführlichen Auswertung | | | |
-| TC-0931 | **Fehler korrigieren aus der kompakten Fassung (#3575):** Kompakte Voreinstellung, eine Lektion mit zwei falsch beantworteten Übungen beenden: über den Weiter-Knöpfen steht „Fehler korrigieren (2)", ohne dass ein Abschnitt in den Einstellungen angehakt ist. Antippen: die Korrekturrunde öffnet sich direkt mit der ersten Übung (kein zweiter Klick auf „Jetzt ausbessern"), der Knopf verschwindet. Eine Übung richtig lösen, Seite neu laden oder die Lektion erneut abschließen: „1 von 2 korrigiert" und „Fehler korrigieren (1)". Alle korrigiert: nur noch „2 von 2 korrigiert", kein Knopf. Lektion ohne Fehler: weder Knopf noch Zeile. Am Telefon (375 px) ohne seitliches Scrollen | | | |
-| TC-0932 | **Korrektur-Zusammenfassung nach der Korrektur (#3575):** Lektion mit zwei Fehlern (eine Freitext-Übung mit eigener Erklärung) beenden, „Fehler korrigieren" antippen und die Korrekturrunde abschließen, eine Übung richtig, eine falsch: unter der Runde erscheint „Deine Korrekturen" mit „Erster Versuch: x von y richtig", „1 von 2 korrigiert" und beiden Fehlern; der korrigierte trägt „Korrigiert", der offene „Noch offen" mit der eigenen falschen Antwort, der richtigen Antwort und der Erklärung der Übung. Danach „Alle Übungen erneut" bis zum Ende: unter „Zurück zur Lektion" steht dieselbe Zusammenfassung mit dem neuen Stand. Eine Blitzrunde eines Sets zeigt am Ende nur die Punktzahl. Beides in API- und Browser-Modus, am Telefon (375 px) ohne seitliches Scrollen | | | |
-| TC-0933 | **Markierungen in der ausführlichen Auswertung (#3575):** Lektion mit zwei Fehlern beenden, einen davon korrigieren (Korrekturrunde oder „Fehler wiederholen"), dann „Ausführliche Auswertung" öffnen: in der Antwortübersicht trägt jede falsch beantwortete Übung „Korrigiert" oder „Noch offen", richtig beantwortete Übungen tragen keine Markierung. In „Warum du diese verpasst hast" steht der offene Fehler mit „Noch offen", der korrigierte bleibt in der Liste mit Frage, erster Antwort, richtiger Antwort und „Korrigiert". Die kompakte Ansicht zeigt keine dieser Markierungen. Beides in API- und Browser-Modus, am Telefon (375 px) ohne seitliches Scrollen | | | |
 
 > Hinweis zu allen Schritten dieses Plans, die Export, Teilen, Favorit, Alle Antworten, „Warum du diese verpasst hast", Fehler ausbessern oder die Nächste-Schritte-Karten nutzen: den Abschnitt vorher in den Einstellungen einschalten oder „Ausführliche Auswertung" drücken (#3124).
-
-### TS-0076 Lektion verlassen führt zum Set (#2811)
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0559 | In einer Set-Lektion pausieren und verlassen: die App landet auf der SET-Seite mit der Lektionsliste, nicht auf „Meine Inhalte" | | | |
-| TC-0560 | Nach der Zusammenfassung „Verlassen": ebenfalls die Set-Seite - die gerade beendete Lektion ist dort als abgeschlossen markiert | | | |
-| TC-0561 | Eine Lektion ohne Set (eigene Lektion, Einzelimport) landet weiterhin auf „Meine Inhalte" | | | |
 
 ### TS-0077 Ergebnis als Bild teilen (#2813)
 

@@ -66,8 +66,21 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC-0165 | At the start of a lesson the game mode hint appears with "Turn on" and a close control (#2844) | `frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `shows while playful mode is off and the hint is not dismissed`<br>`frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `'Turn on' enables the mode, hides the banner, and stops future hints`<br>`frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `the close control dismisses permanently without enabling the mode`<br>`e2e/dexie/toast-above-run-footer.spec.ts` :: `a toast raised during a run does not cover the footer, and a tap closes it` |
 | TC-0166 | Turning game mode on from the banner enables it, shows a toast and hides the banner (#2844) | `frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `'Turn on' enables the mode, hides the banner, and stops future hints`<br>`e2e/dexie/toast-above-run-footer.spec.ts` :: `a toast raised during a run does not cover the footer, and a tap closes it`<br>`frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `reflects an already-enabled playful mode` |
 | TC-0167 | A dismissed game mode banner stays away and game mode stays off (#2844) | `frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `the close control dismisses permanently without enabling the mode`<br>`frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `renders nothing once dismissed` |
+| TC-0168 | In game mode every right answer is praised and a perfect lesson brings confetti, even with the intensity set to subtle (#2844) | `e2e/dexie/game-mode.spec.ts` :: `TC-0168, TC-0172, TC-0173, TC-0174, TC-0176: it reacts to each answer, and every right answer is praised` |
 | TC-0169 | Reduced motion keeps the feedback subtle even in game mode | `frontend/src/lib/feedback/feedbackPref.test.ts` :: `reduced motion still wins over playful mode`<br>`frontend/src/lib/feedback/feedbackPref.test.ts` :: `confetti + milestones allowed for normal/enthusiastic, not subtle`<br>`frontend/src/lib/feedback/feedbackPref.test.ts` :: `subtle never praises a correct answer` |
 | TC-0170 | Without game mode the chosen feedback level applies | `frontend/src/lib/feedback/feedbackPref.test.ts` :: `keeps the stored level when playful mode is off`<br>`frontend/src/lib/feedback/feedbackPref.test.ts` :: `uses the stored level when reduced motion is not requested` |
+
+### Learning Spark Mascot (#2849, only with active game mode) (TS-0025)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0172 | The companion stands next to the progress bar in game mode only and is named for screen readers (#2849) | `e2e/dexie/game-mode.spec.ts` :: `TC-0168, TC-0172, TC-0173, TC-0174, TC-0176: it reacts to each answer, and every right answer is praised` |
+| TC-0173 | After a right answer the companion hops with a happy face and comes to rest again (#2849) | `e2e/dexie/game-mode.spec.ts` :: `TC-0168, TC-0172, TC-0173, TC-0174, TC-0176: it reacts to each answer, and every right answer is praised` |
+| TC-0174 | After a wrong answer the companion wiggles and says nothing (#2849) | `e2e/dexie/game-mode.spec.ts` :: `TC-0168, TC-0172, TC-0173, TC-0174, TC-0176: it reacts to each answer, and every right answer is praised` |
+| TC-0176 | At the end of the lesson the companion is larger, celebrates and praises in a bubble that goes away by itself (#2849) | `e2e/dexie/game-mode.spec.ts` :: `TC-0168, TC-0172, TC-0173, TC-0174, TC-0176: it reacts to each answer, and every right answer is praised` |
+| TC-0177 | With reduced motion the face changes and nothing hops or wiggles (#2849) | `e2e/dexie/game-mode.spec.ts` :: `TC-0177: with reduced motion the face changes and nothing moves` |
+| TC-0178 | In an exam the companion does not react to right or wrong; it celebrates each quarter of the way, whatever the answers were (#2849, #2875) | `e2e/dexie/game-mode.spec.ts` :: `TC-0178, TC-0191, TC-0209: an exam gives nothing away before its end and earns no streak bonus` |
+| TC-0179 | At 320 px the row next to the progress bar wraps and nothing overlaps or is cut off (#2849) | `e2e/dexie/game-mode.spec.ts` :: `TC-0179: on a phone the row wraps and nothing covers the progress bar` |
 
 ### Mascot Variants (#2861, color worlds of Learning Spark) (TS-0026)
 
@@ -79,15 +92,44 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0186 | The switch for the game mode sounds is off at first and has a hint (#2875) | `e2e/dexie/game-mode.spec.ts` :: `TC-0186, TC-0192, TC-0194, TC-0195, TC-0196: the feedback card and the sound switch follow game mode at once` |
 | TC-0187 | The question about sound in game mode appears only until it is answered (#2875) | `frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `offer 'yes' enables sounds; 'later' only dismisses`<br>`frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `an answered offer never returns` |
 | TC-0188 | "Turn on with sound" in the lesson start hint enables game mode and its sounds in one click (#2875) | `frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `enables game mode AND its sounds in one click`<br>`frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `the plain turn-on leaves sounds off` |
 | TC-0190 | Without game sounds there is no fanfare or rising pitch, and without global sounds all is silent (#2875) | `frontend/src/lib/audio/sound-effects.test.ts` :: `is a no-op when sounds are disabled`<br>`frontend/src/lib/learning/playful/playfulSoundsPref.test.ts` :: `the gate needs BOTH game mode and its sound flag`<br>`frontend/src/lib/praise/celebration-bus.test.ts` :: `keeps the pitch flat outside game-mode sounds`<br>`frontend/src/lib/praise/celebration-bus.test.ts` :: `plays the fanfare on lesson_complete only with game-mode sounds` |
+| TC-0191 | An exam plays no tone for right or wrong; the fanfare at its end stays (#2875) | `e2e/dexie/game-mode.spec.ts` :: `TC-0178, TC-0191, TC-0209: an exam gives nothing away before its end and earns no streak bonus` |
+
+### Feedback Card: Volume Always Visible + Game Mode Hint (#2957) (TS-0028)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0192 | Volume, percentage and the test button are visible with the sounds off (#2957) | `e2e/dexie/game-mode.spec.ts` :: `TC-0186, TC-0192, TC-0194, TC-0195, TC-0196: the feedback card and the sound switch follow game mode at once` |
+| TC-0193 | The volume slider sets the game mode sounds too; with both switches off the test button is silent (#2957) | `e2e/dexie/game-mode.spec.ts` :: `TC-0193: the volume slider sets the game mode's sounds too` |
+| TC-0194 | Switching game mode on shows the hint at the feedback intensity at once (#2957) | `e2e/dexie/game-mode.spec.ts` :: `TC-0186, TC-0192, TC-0194, TC-0195, TC-0196: the feedback card and the sound switch follow game mode at once` |
+| TC-0195 | Switching it off takes the hint away and keeps the chosen intensity (#2957) | `e2e/dexie/game-mode.spec.ts` :: `TC-0186, TC-0192, TC-0194, TC-0195, TC-0196: the feedback card and the sound switch follow game mode at once` |
+| TC-0196 | With reduced motion both hints are visible, and there is neither praise nor confetti (#2957) | `e2e/dexie/game-mode.spec.ts` :: `TC-0186, TC-0192, TC-0194, TC-0195, TC-0196: the feedback card and the sound switch follow game mode at once` |
+
+### Tension Systems: Hearts + Countdown Ring (#2878, opt-in, default off) (TS-0029)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0197 | Hearts and time ring are off at first; their numbers open with the switch and stay between 1 and 5, and 5 and 120 (#2878) | `e2e/dexie/game-mode.spec.ts` :: `TC-0197: hearts and time ring are off, and their numbers stay in range` |
+| TC-0198 | Each wrong answer empties one heart, and the row shakes (#2878) | `e2e/dexie/game-mode.spec.ts` :: `TC-0198, TC-0199: a wrong answer costs a heart, and at zero the learner tries again or leaves` |
+| TC-0199 | Without hearts the learner starts again with full hearts or leaves; what was solved is kept (#2878) | `e2e/dexie/game-mode.spec.ts` :: `TC-0198, TC-0199: a wrong answer costs a heart, and at zero the learner tries again or leaves` |
+| TC-0200 | Correcting mistakes on the summary costs no heart (#2878) | `e2e/dexie/game-mode.spec.ts` :: `TC-0200: correcting mistakes on the summary costs no heart` |
+| TC-0201 | The time ring turns yellow and red, breaks the streak and costs a heart when it runs out, and leaves the exercise open (#2878) | `e2e/dexie/game-mode.spec.ts` :: `TC-0201: the ring runs out, costs a heart and leaves the exercise open` |
+| TC-0202 | Neither appears in exam or timed mode; the timed mode keeps its own bar (#2878) | `e2e/dexie/game-mode.spec.ts` :: `TC-0202: neither appears in the ${mode} mode` |
+| TC-0203 | Score, stars and progress are the same with and without hearts and ring (#2878) | `e2e/dexie/game-mode.spec.ts` :: `TC-0203: score, stars and progress are the same with and without them` |
 
 ### Streak Bonus XP (#2893, default on, only in game mode) (TS-0030)
 
 | TC | What is checked | Test |
 |----|----|----|
 | TC-0204 | Combo bonus XP starts on and its cap stays between 5 and 20 (#2959, #2893) | `frontend/src/components/settings/controls/motivation/playful/PlayfulXpBlock.test.tsx` :: `renders the cluster heading and the switch ON by default with the cap enabled at 10`<br>`frontend/src/components/settings/controls/motivation/playful/PlayfulXpBlock.test.tsx` :: `disabling persists and disables the cap input`<br>`frontend/src/components/settings/controls/motivation/playful/PlayfulXpBlock.test.tsx` :: `clamps the cap on change and persists the clamped value`<br>`frontend/src/lib/learning/playful/playfulComboXpPref.test.ts` :: `clamps the cap: %s` |
+| TC-0205 | The summary names the streak bonus, and the shown XP are the ones booked (#2893, #4441) | `e2e/dexie/game-mode.spec.ts` :: `TC-0205, TC-0206: it counts from the third right answer in a row and lands on the account`<br>`e2e/dexie/game-mode.spec.ts` :: `#4441: the day's first lesson shows the XP with the day's bonus` |
+| TC-0206 | The bonus counts from the third right answer in a row, also in a new streak after a mistake (#2893) | `e2e/dexie/game-mode.spec.ts` :: `TC-0205, TC-0206: it counts from the third right answer in a row and lands on the account` |
+| TC-0207 | A long streak brings no more than the cap (#2893) | `e2e/dexie/game-mode.spec.ts` :: `TC-0207, TC-0208: the cap holds, and without the switch or game mode there is no bonus` |
+| TC-0208 | With the switch or game mode off there is no bonus, and the XP are those of the normal mode (#2893) | `e2e/dexie/game-mode.spec.ts` :: `TC-0207, TC-0208: the cap holds, and without the switch or game mode there is no bonus` |
+| TC-0209 | An exam earns no streak bonus (#2893) | `e2e/dexie/game-mode.spec.ts` :: `TC-0178, TC-0191, TC-0209: an exam gives nothing away before its end and earns no streak bonus` |
 
 ### Arcade Mini-Games (#2887, default on, only in game mode) (TS-0031)
 
@@ -349,7 +391,10 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0503 | A lesson of a set shows its number and the number of lessons (#2793) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0503, TC-0504, TC-0506, TC-0528: the arrows step through the set, the position follows, the set name leads to the list` |
+| TC-0504 | The left arrow opens the previous lesson of the set, the right arrow the next (#2793) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0503, TC-0504, TC-0506, TC-0528: the arrows step through the set, the position follows, the set name leads to the list` |
 | TC-0505 | The first lesson has no back arrow, the last one no forward arrow, and the position readout stays (#2793) | `frontend/src/components/lesson/chrome/LessonHeader.test.tsx` :: `omits the backward link on the first lesson, keeps the readout`<br>`frontend/src/components/lesson/chrome/LessonHeader.test.tsx` :: `omits the forward link on the last lesson`<br>`frontend/src/lib/lesson/set-position.test.ts` :: `reports index, total and both neighbours on the %s lesson` |
+| TC-0506 | After a step to a neighbour the position shows the new number (#2793) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0503, TC-0504, TC-0506, TC-0528: the arrows step through the set, the position follows, the set name leads to the list` |
 
 ### Evaluation at Set End (#2792) (TS-0069)
 
@@ -367,6 +412,12 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0524 | The set page lists every lesson with its number (#2793) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0524 to TC-0527, TC-0529: the set page lists every lesson and marks what is done and where to go on` |
+| TC-0525 | The list names how many lessons are completed (#2793) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0524 to TC-0527, TC-0529: the set page lists every lesson and marks what is done and where to go on` |
+| TC-0526 | Completed lessons carry a check mark and their score, the first unfinished one "Continue here" (#2935) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0524 to TC-0527, TC-0529: the set page lists every lesson and marks what is done and where to go on`<br>`frontend/src/pages/content/SetDeepLink.test.tsx` :: `marks a completed lesson row with a done indicator` |
+| TC-0527 | A click on any row opens exactly that lesson, a finished one too (#2793) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0524 to TC-0527, TC-0529: the set page lists every lesson and marks what is done and where to go on` |
+| TC-0528 | The set name in the header of a running lesson leads to the list (#2793) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0503, TC-0504, TC-0506, TC-0528: the arrows step through the set, the position follows, the set name leads to the list`<br>`frontend/src/components/lesson/chrome/LessonHeader.test.tsx` :: `links the set title to the set's lesson list when a route is given (#2793)` |
+| TC-0529 | Without any progress the list appears without marks of finished lessons (#2793) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0524 to TC-0527, TC-0529: the set page lists every lesson and marks what is done and where to go on` |
 | TC-0530 | Start learning opens the first unfinished lesson (#2935) | `frontend/src/pages/content/SetDeepLink.test.tsx` :: `resumes at the first unfinished lesson instead of restarting at lesson 1` |
 | TC-0531 | When every lesson is completed, Start learning opens lesson 1 again | `frontend/src/pages/content/SetDeepLink.test.tsx` :: `falls back to lesson 1 on Start once every lesson is completed` |
 
@@ -374,6 +425,9 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0532 | In "View all answers" every row with something to show can be folded, title and score stay visible (#2807) | `e2e/dexie/lesson-summary-views.spec.ts` :: `TC-0532, TC-0534, TC-0537, TC-0543, TC-0544, TC-0546, TC-0548, TC-0552, TC-0553, TC-0555: compact by default, everything in the detailed evaluation and back` |
+| TC-0533 | The question stands above the answers, also on a partly correct row (#2807) | `frontend/src/components/lesson/summary/LessonAnswersDetail.test.tsx` :: `a partially correct row without a text answer still reveals question + solution (#2807)`<br>`e2e/dexie/lesson-summary-views.spec.ts` :: `TC-0532, TC-0534, TC-0537, TC-0543, TC-0544, TC-0546, TC-0548, TC-0552, TC-0553, TC-0555: compact by default, everything in the detailed evaluation and back` |
+| TC-0534 | A choice exercise shows its question and the correct answer (#2807) | `e2e/dexie/lesson-summary-views.spec.ts` :: `TC-0532, TC-0534, TC-0537, TC-0543, TC-0544, TC-0546, TC-0548, TC-0552, TC-0553, TC-0555: compact by default, everything in the detailed evaluation and back`<br>`frontend/src/components/lesson/summary/LessonAnswersDetail.test.tsx` :: `a partially correct row without a text answer still reveals question + solution (#2807)` |
 | TC-0535 | For wrong text answers the overview shows the coloured word comparison and your own answer in plain text (#2807) | `frontend/src/components/lesson/summary/LessonAnswersDetail.test.tsx` :: `shows a token diff for a wrong text answer`<br>`frontend/src/components/lesson/summary/LessonAnswersDetail.test.tsx` :: `a row is expandable and reveals the question plus both answers (#2807)`<br>`frontend/src/components/exercises/feedback/DiffHighlight.test.tsx` :: `renders a replace token with user-strike, arrow, and expected` |
 | TC-0536 | A fully correct row shows its question but no mistake comparison (#2807) | `frontend/src/components/lesson/summary/LessonAnswersDetail.test.tsx` :: `a fully correct row still shows its question - the section promises ALL answers (#2807)` |
 
@@ -381,26 +435,40 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0537 | The summary offers the button "Detailed evaluation" (#3031) | `e2e/dexie/lesson-summary-views.spec.ts` :: `TC-0532, TC-0534, TC-0537, TC-0543, TC-0544, TC-0546, TC-0548, TC-0552, TC-0553, TC-0555: compact by default, everything in the detailed evaluation and back` |
 | TC-0538 | A section switched off in Settings is missing from the summary and appears in the detailed evaluation (#3031) | `frontend/src/components/settings/controls/lesson/SummarySectionsControl.test.tsx` :: `unchecking a section persists it without changing the order`<br>`frontend/src/components/lesson/summary/LessonSummary.detailed.test.tsx` :: `shows a section the learner switched off in Settings` |
 | TC-0539 | In the detailed evaluation "View all answers" is already expanded (#3031) | `frontend/src/components/lesson/summary/LessonSummary.detailed.test.tsx` :: `opens the collapsed answers overview` |
 | TC-0540 | The detailed evaluation shows all mistake explanations, even with their toggle off and with more than five mistakes (#3031) | `frontend/src/components/lesson/summary/LessonSummary.detailed.test.tsx` :: `shows the mistake explanations even with their own toggle off`<br>`frontend/src/components/lesson/summary/LessonSummary.detailed.test.tsx` :: `lifts the 5-entry cap on the mistake explanations` |
 | TC-0541 | A second click restores the compact evaluation and the switched-off section is gone again (#3031) | `frontend/src/components/lesson/summary/LessonSummary.detailed.test.tsx` :: `returns to the compact view on a second click` |
 | TC-0542 | The detailed evaluation does not change the stored sections in Settings (#3031) | `frontend/src/components/lesson/summary/LessonSummary.detailed.test.tsx` :: `leaves the stored section preference untouched`<br>`frontend/src/components/settings/controls/lesson/SummarySectionsControl.test.tsx` :: `reflects a stored reordered + disabled config on mount` |
+| TC-0543 | The correction round stays collapsed in the detailed evaluation (#3031) | `e2e/dexie/lesson-summary-views.spec.ts` :: `TC-0532, TC-0534, TC-0537, TC-0543, TC-0544, TC-0546, TC-0548, TC-0552, TC-0553, TC-0555: compact by default, everything in the detailed evaluation and back`<br>`frontend/src/components/lesson/summary/LessonSummary.detailed.test.tsx` :: `keeps the correction round collapsed - it is a drill, not a report` |
+| TC-0544 | The button stays in its place when the view changes (#3031) | `e2e/dexie/lesson-summary-views.spec.ts` :: `TC-0532, TC-0534, TC-0537, TC-0543, TC-0544, TC-0546, TC-0548, TC-0552, TC-0553, TC-0555: compact by default, everything in the detailed evaluation and back` |
 
 ### Summary: Detailed Evaluation Like at Set End (#3124) (TS-0074)
 
 | TC | What is checked | Test |
 |----|----|----|
 | TC-0545 | The detailed evaluation starts right below the button with "Review" and the lesson title (#3124) | `frontend/src/components/lesson/summary/LessonSummary.detailed.test.tsx` :: `opens the set-style review of this lesson first in the detailed view` |
+| TC-0546 | The review of the lesson shows four figures, the mistakes by type and the weak spots, but no split by lesson (#3124) | `e2e/dexie/lesson-summary-views.spec.ts` :: `TC-0532, TC-0534, TC-0537, TC-0543, TC-0544, TC-0546, TC-0548, TC-0552, TC-0553, TC-0555: compact by default, everything in the detailed evaluation and back` |
 | TC-0547 | After a first run with 3 mistakes in 12 elements the lesson shows 75% mastered and 3 still open (#3166) | `frontend/src/lib/statistics/lesson-review.test.ts` :: `derives open and mastered from this lesson's errors, not the SRS flag alone (#3166)`<br>`frontend/src/lib/statistics/set-review.test.ts` :: `closes an open element once the SRS marks it mastered`<br>`frontend/src/components/progress/ReviewReport.test.tsx` :: `renders the four key figures, the type breakdown and the weak spots under the prefix` |
+| TC-0548 | The figures of the lesson match those of the set review (#3124) | `e2e/dexie/lesson-summary-views.spec.ts` :: `TC-0532, TC-0534, TC-0537, TC-0543, TC-0544, TC-0546, TC-0548, TC-0552, TC-0553, TC-0555: compact by default, everything in the detailed evaluation and back` |
 | TC-0549 | "Practise mistakes" in the evaluation leads to the review session of the set (#3124, #3499) | `frontend/src/components/lesson/summary/LessonSummary.detailed.test.tsx` :: `links into the set's practice session for a learner with a profile` |
+| TC-0550 | After a lesson without a mistake "Practise mistakes" is greyed out with its reason; with an open mistake it works (#4332) | `e2e/dexie/practice-action.spec.ts` :: `#4332 - nothing to practise after a run without a mistake at ${width} px`<br>`frontend/src/components/lesson/summary/LessonSummary.detailed.test.tsx` :: `keeps the practice link for a mistake still open from an earlier run` |
 | TC-0551 | "Compact evaluation" hides the review of the lesson again (#3124, #3031) | `frontend/src/components/lesson/summary/LessonSummary.detailed.test.tsx` :: `disappears again with the compact view`<br>`frontend/src/components/lesson/summary/LessonSummary.detailed.test.tsx` :: `returns to the compact view on a second click`<br>`frontend/src/components/lesson/summary/LessonSummary.detailed.test.tsx` :: `lifts the 5-entry cap on the mistake explanations` |
+| TC-0552 | The tooltip of the button names figures, exercise types and weak spots (#3124) | `e2e/dexie/lesson-summary-views.spec.ts` :: `TC-0532, TC-0534, TC-0537, TC-0543, TC-0544, TC-0546, TC-0548, TC-0552, TC-0553, TC-0555: compact by default, everything in the detailed evaluation and back` |
 
 ### Summary: Compact Default, One Screen (#3124) (TS-0075)
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0553 | A fresh install shows result, XP and the ways on, and nothing else (#3124) | `e2e/dexie/lesson-summary-views.spec.ts` :: `TC-0532, TC-0534, TC-0537, TC-0543, TC-0544, TC-0546, TC-0548, TC-0552, TC-0553, TC-0555: compact by default, everything in the detailed evaluation and back`<br>`frontend/src/components/lesson/summary/LessonSummary.sections.test.tsx` :: `compact default (#3124) — renders result + XP and nothing else configurable` |
+| TC-0555 | The detailed evaluation shows every switched-off section, the compact one takes them away again (#3124) | `e2e/dexie/lesson-summary-views.spec.ts` :: `TC-0532, TC-0534, TC-0537, TC-0543, TC-0544, TC-0546, TC-0548, TC-0552, TC-0553, TC-0555: compact by default, everything in the detailed evaluation and back` |
+| TC-0556 | Settings list nine sections with only result and XP ticked; a ticked section stays in the compact view (#3124) | `e2e/dexie/lesson-summary-views.spec.ts` :: `TC-0556, TC-0558: a section switched on in Settings stays in the compact view` |
 | TC-0557 | A selection of sections saved earlier stays, the mistake review is added above the correction round | `frontend/src/lib/learning/summarySectionsPref.test.ts` :: `sanitize: a pre-#3124 full config gains the mistake review directly above the correction round, ON`<br>`frontend/src/components/lesson/summary/LessonSummary.explanations-position.test.tsx` :: `a pre-#3124 stored config keeps the review directly above the reordered correction round` |
+| TC-0558 | With the explanations switched off for the review, "Why you missed these" appears only in the detailed evaluation (#3124) | `e2e/dexie/lesson-summary-views.spec.ts` :: `TC-0556, TC-0558: a section switched on in Settings stays in the compact view` |
+| TC-0931 | "Fix mistakes" opens the round at its first exercise, counts what is left and disappears when all is corrected (#3575) | `e2e/dexie/lesson-summary-views.spec.ts` :: `TC-0931: the button corrects the mistakes from the compact view and counts what is left`<br>`frontend/src/components/lesson/summary/LessonSummary.fix-mistakes.test.tsx` :: `shows neither when the run had no mistakes` |
+| TC-0932 | After the round and after "Redo all exercises" a record names corrected and open mistakes; a flash round shows only the score (#3575) | `e2e/dexie/lesson-summary-views.spec.ts` :: `TC-0932, TC-0933: the record after the round and the marks in the detailed evaluation tell corrected from open`<br>`frontend/src/pages/lesson/ErrorReplayLesson.correction-summary.test.tsx` :: `keeps the score-only recap without a first pass (a flash round)`<br>`backend/tests/test_element_errors_service.py` :: `test_wrong_then_correct_starts_streak_at_1` |
+| TC-0933 | The detailed evaluation marks each mistake as corrected or still open, the compact view marks nothing (#3575) | `e2e/dexie/lesson-summary-views.spec.ts` :: `TC-0932, TC-0933: the record after the round and the marks in the detailed evaluation tell corrected from open`<br>`frontend/src/components/lesson/summary/LessonSummary.correction-summary.test.tsx` :: `marks nothing in the compact view`<br>`backend/tests/test_element_errors_service.py` :: `test_wrong_then_correct_starts_streak_at_1` |
 
 ### Error Report: Environment and Action Log Only on Demand (#3804) (TS-0136)
 
@@ -768,3 +836,10 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC | What is checked | Test |
 |----|----|----|
 | TC-0024 | The first lesson cannot be moved further up and the last cannot be moved further down (#2172) | `frontend/src/components/content/lessons/SetLessonList.test.tsx` :: `disables Up on the first row and Down on the last (edge behaviour)` |
+
+### Leaving Lesson Leads to Set (#2811) (TS-0076)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0559 | Pausing or abandoning a lesson leads to the set page with the lesson list (#2811, #4432) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0559: ${name} a lesson leads to the set page (#4432)` |
+| TC-0560 | Leaving the summary leads to the set page, where the lesson is marked as completed (#2811) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0560: leaving the summary leads to the set page, with the lesson marked as done` |

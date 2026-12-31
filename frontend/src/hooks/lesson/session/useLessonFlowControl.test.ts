@@ -17,8 +17,9 @@ import { describe, expect, it, vi } from "vitest";
 import { useLessonFlowControl } from "./useLessonFlowControl";
 import type { LessonProgress } from "../../../storage/types";
 
+const navigateMock = vi.hoisted(() => vi.fn());
 vi.mock("react-router", () => ({
-  useNavigate: () => vi.fn(),
+  useNavigate: () => navigateMock,
 }));
 vi.mock("../../ui/useI18n", () => ({
   useI18n: () => ({ t: (_key: string, fallback: string) => fallback }),
@@ -44,6 +45,7 @@ function renderFlow(
       markRestarted: vi.fn().mockResolvedValue(undefined),
       autosave: vi.fn().mockResolvedValue(undefined),
       goToStep: vi.fn(),
+      exitTo: "/content/set/fr-a1",
       ...over,
     }),
   );
@@ -237,6 +239,7 @@ describe("the resume choice belongs to one lesson (#3361)", () => {
         markRestarted: vi.fn().mockResolvedValue(undefined),
         autosave: vi.fn().mockResolvedValue(undefined),
         goToStep: vi.fn(),
+        exitTo: "/content/set/fr-a1",
       }),
     );
     expect(result.current.showResumePrompt).toBe(true);
@@ -325,6 +328,7 @@ describe("a run from another mode does not continue as an exam (#3742)", () => {
           markRestarted: vi.fn().mockResolvedValue(undefined),
           autosave: vi.fn().mockResolvedValue(undefined),
           goToStep: vi.fn(),
+          exitTo: "/content/set/fr-a1",
         }),
       { initialProps: { progress: current } },
     );
@@ -385,6 +389,58 @@ describe("an exam is one sitting (#3750)", () => {
   });
 });
 
+describe("a fresh exam is not taken for a reopened one (#4440)", () => {
+  type FlowProps = Pick<
+    Parameters<typeof useLessonFlowControl>[0],
+    "status" | "progress"
+  >;
+  const firstAnswer = {
+    status: "in_progress",
+    lesson_mode: "exam",
+    step_results: { "ex-1": { correct: 1, total: 1 } },
+    source: "s",
+    set_id: "set",
+    lesson_filename: "01.json",
+  } as unknown as LessonProgress;
+
+  function openFreshExam() {
+    const initialProps: FlowProps = { status: "loading", progress: null };
+    const view = renderHook(
+      (props: FlowProps) =>
+        useLessonFlowControl({
+          ...props,
+          lessonMode: "exam",
+          markPaused: vi.fn().mockResolvedValue(undefined),
+          markAbandoned: vi.fn().mockResolvedValue(undefined),
+          markResumed: vi.fn().mockResolvedValue(undefined),
+          markRestarted: vi.fn().mockResolvedValue(undefined),
+          autosave: vi.fn().mockResolvedValue(undefined),
+          goToStep: vi.fn(),
+          exitTo: "/content/set/fr-a1",
+        }),
+      { initialProps },
+    );
+    view.rerender({ status: "ready", progress: null });
+    view.rerender({ status: "ready", progress: firstAnswer });
+    return view;
+  }
+
+  it("the first answer creates the row and shows no prompt", () => {
+    const { result } = openFreshExam();
+    expect(result.current.showResumePrompt).toBe(false);
+    expect(result.current.resumeBlocked).toBeNull();
+  });
+
+  it("the next lesson's open exam still asks", () => {
+    const { result, rerender } = openFreshExam();
+    const next = { ...firstAnswer, lesson_filename: "02.json" };
+    rerender({ status: "loading", progress: firstAnswer });
+    rerender({ status: "ready", progress: next });
+    expect(result.current.resumeBlocked).toBe("exam_single_sitting");
+    expect(result.current.showResumePrompt).toBe(true);
+  });
+});
+
 describe("the mode stays switchable until the run's first answer (#3746)", () => {
   function row(
     status: LessonProgress["status"],
@@ -419,5 +475,17 @@ describe("the mode stays switchable until the run's first answer (#3746)", () =>
     });
     expect(result.current.isInProgress).toBe(true);
     expect(result.current.modeLocked).toBe(false);
+  });
+});
+
+describe("useLessonFlowControl exit target (#4432)", () => {
+  it.each([
+    ["pausing", "handlePauseFromDialog"],
+    ["abandoning", "handleAbandonFromDialog"],
+  ] as const)("%s leads to the given route", async (_name, handler) => {
+    navigateMock.mockClear();
+    const { result } = renderFlow({ progress: progress("in_progress") });
+    await act(() => result.current[handler]());
+    expect(navigateMock.mock.calls).toEqual([["/content/set/fr-a1"]]);
   });
 });
