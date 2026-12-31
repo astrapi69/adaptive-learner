@@ -33,6 +33,7 @@ import { comboBonusForRun } from "../../lib/learning/playful/playfulComboXpPref"
 import { useLesson } from "./session/useLesson";
 import { useI18n } from "../ui/useI18n";
 import { withTheoryReturn } from "../../lib/lesson/navigation/theory-return";
+import { exitRouteForLesson } from "../../lib/content/browse/continue-learning";
 
 interface UseLessonRunOptions {
   source: string;
@@ -68,6 +69,7 @@ export function useLessonRun({
     markRestarted: lessonResult.markRestarted,
     autosave: lessonResult.autosave,
     goToStep: lessonResult.goToStep,
+    exitTo: exitRouteForLesson(setId),
     atSummary:
       lessonResult.currentStepIndex >= (lessonResult.lesson?.steps.length ?? 0),
     lessonMode,

@@ -72,7 +72,10 @@ import {
   type LessonEnterNav,
 } from "../../../hooks/lesson/interaction/useLessonEnterKey";
 import { generateClozeFromError } from "../../../lib/exercises/grading/cloze-generator";
-import type { ErrorReplayPayload } from "../../../lib/lesson/error-replay";
+import {
+  isElementStillWrong,
+  type ErrorReplayPayload,
+} from "../../../lib/lesson/error-replay";
 import { notifyReviewsChanged } from "../../../lib/review/reviewsChanged";
 import { matchesExerciseIdentity } from "../../../lib/srs/exercise-identity";
 import { stampSurface } from "../../../lib/srs/surface-attempt";
@@ -213,9 +216,11 @@ export default function CorrectionBlock({
       try {
         const errors = await getStorage().elementErrors.list(userId, { setId });
         if (cancelled) return;
-        // Restrict to this lesson + non-mastered + recently-erred.
+        // #4433 - every answered element has a row, a right one too, and
+        // it stays unmastered for several answers: only the last answer
+        // says whether the mistake is still open.
         const lessonErrors = errors.filter(
-          (e) => e.lesson_id === lessonFilename && !e.mastered,
+          (e) => e.lesson_id === lessonFilename && isElementStillWrong(e),
         );
         // Synthesise a cloze per error; null results fall
         // through silently (generator's documented graceful-

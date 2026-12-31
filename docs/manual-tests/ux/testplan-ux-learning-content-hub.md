@@ -88,14 +88,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 > Hinweis zu allen Schritten dieses Plans, die Export, Teilen, Favorit, Alle Antworten, „Warum du diese verpasst hast", Fehler ausbessern oder die Nächste-Schritte-Karten nutzen: den Abschnitt vorher in den Einstellungen einschalten oder „Ausführliche Auswertung" drücken (#3124).
 
-### TS-0076 Lektion verlassen führt zum Set (#2811)
-
-> TC-0560 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0559 | In einer Set-Lektion pausieren und verlassen: die App landet auf der SET-Seite mit der Lektionsliste, nicht auf „Meine Inhalte" | | | |
-
 ### TS-0077 Ergebnis als Bild teilen (#2813)
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
