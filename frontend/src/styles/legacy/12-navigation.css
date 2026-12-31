@@ -450,6 +450,12 @@
     .content-set-row {
       flex-direction: column;
     }
+    /* #4342 — flex-basis 280px is a width in the row layout; once the row
+       becomes a column it would act as a 280px height and leave ~200px of
+       empty space on every card. Reset the basis to auto here. */
+    .content-set-meta {
+      flex: 1 1 auto;
+    }
     .content-set-action {
       width: 100%;
     }
