@@ -154,13 +154,6 @@ issues:
     evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/118
     checked: 2026-12-26
 
-  adaptive-learner-content#268:
-    summary: "lessons above 18 minutes: check the estimate, then shorten"
-    waits: nothing
-    detail: "Check the estimate first, then shorten; split only once the learners' progress is settled; a justification only after an app release that knows the field."
-    evidence: https://github.com/astrapi69/adaptive-learner-content/issues/268
-    checked: 2026-12-26
-
   learn-content-engine#298:
     summary: "dev dependency updates, the vitest major as its own pull request"
     waits: decision
