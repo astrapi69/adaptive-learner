@@ -19,8 +19,8 @@ issues:
   adaptive-learner#4357:
     summary: "manual test plan: keep only what needs a person"
     waits: nothing
-    detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection, deleting lessons, disconnecting a source, the set page with the lesson summary, game mode, and game tickets (#4445, merged 2026-12-31) are done; the other groups follow."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4445
+    detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection, deleting lessons, disconnecting a source, the set page with the lesson summary, game mode, game tickets, the arcade (#4446, merged 2026-12-31), bonus lessons and the playful exercises are done; the other groups follow."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4446
     checked: 2026-12-31
   adaptive-learner#4233:
     summary: "the application layer between the UI and getStorage(), one use case at a time"
@@ -115,10 +115,4 @@ issues:
     waits: nothing
     detail: "The pattern-drill pull request (#269 there, merged 2026-12-31) changed the copy; the same change has to go into the owner, the template."
     evidence: https://github.com/astrapi69/adaptive-learner-content/issues/274
-    checked: 2026-12-31
-  adaptive-learner#4447:
-    summary: "one game ticket buys any number of rounds in the arcade"
-    waits: nothing
-    detail: "Found while the arcade's manual cases became tests (#4446); the fix follows in its own pull request."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4447
     checked: 2026-12-31
