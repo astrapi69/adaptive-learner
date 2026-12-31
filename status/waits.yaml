@@ -16,6 +16,12 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
+  adaptive-learner#4424:
+    summary: "the notice about corrected lessons stays after relinking"
+    waits: nothing
+    detail: "The change is in #4421, not merged yet."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4421
+    checked: 2026-12-31
   adaptive-learner#4386:
     summary: "topic, goal, timeframe and minutes per day cannot be changed after onboarding"
     waits: nothing
