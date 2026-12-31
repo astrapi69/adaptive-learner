@@ -57,10 +57,8 @@ idiomas desbloquea el ejercicio de pronunciación.
 
 Puedes cambiar el idioma en cualquier momento en **Ajustes > General >
 Idioma**. El tema, el objetivo, el plazo y los minutos por día se
-pueden editar más tarde en **Configuración > Aprendizaje > Proyecto de
+pueden editar más tarde en **Ajustes > Aprendizaje > Proyecto de
 aprendizaje**.
-pueden editar después del onboarding; si quieres fijarlos, haz el
-asistente justo después del inicio rápido.
 
 ## Qué no se guarda
 

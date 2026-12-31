@@ -7,10 +7,15 @@
 
 import "@testing-library/jest-dom/vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const getProject = vi.fn();
 const updateProject = vi.fn();
+const notifyError = vi.hoisted(() => vi.fn());
+
+vi.mock("../../../../utils/notify", () => ({
+  notify: { error: notifyError },
+}));
 
 vi.mock("../../../../storage", () => ({
   getStorage: () => ({
@@ -49,6 +54,8 @@ const PROJECT: LearningProject = {
   created_at: "2026-01-01T00:00:00Z",
   updated_at: "2026-01-01T00:00:00Z",
 };
+
+beforeEach(() => vi.clearAllMocks());
 
 describe("ProjectFieldsControl (#4386)", () => {
   it("loads the active project's fields into the inputs", async () => {
@@ -93,5 +100,44 @@ describe("ProjectFieldsControl (#4386)", () => {
     expect(
       await screen.findByTestId("project-fields-saved"),
     ).toBeInTheDocument();
+  });
+
+  it("offers nothing to save when the project cannot be loaded", async () => {
+    getProject.mockRejectedValue(new Error("gone"));
+    render(<ProjectFieldsControl />);
+    expect(
+      await screen.findByTestId("project-fields-load-failed"),
+    ).toBeInTheDocument();
+    expect(screen.queryByTestId("project-fields-save")).toBeNull();
+    expect(updateProject).not.toHaveBeenCalled();
+  });
+
+  it("tells the learner when saving fails", async () => {
+    const reason = new Error("disk full");
+    getProject.mockResolvedValue(PROJECT);
+    updateProject.mockRejectedValue(reason);
+    render(<ProjectFieldsControl />);
+    fireEvent.click(await screen.findByTestId("project-fields-save"));
+    await waitFor(() =>
+      expect(notifyError).toHaveBeenCalledWith(expect.any(String), {
+        error: reason,
+      }),
+    );
+    expect(screen.queryByTestId("project-fields-saved")).toBeNull();
+  });
+
+  it.each([
+    ["blank topic", "topic", " "],
+    ["blank goal", "goal", ""],
+    ["blank timeframe", "timeframe", ""],
+    ["no minutes", "daily-minutes", "0"],
+    ["part of a minute", "daily-minutes", "1.5"],
+  ])("cannot save with %s", async (_name, field, value) => {
+    getProject.mockResolvedValue(PROJECT);
+    render(<ProjectFieldsControl />);
+    fireEvent.change(await screen.findByTestId(`project-field-${field}`), {
+      target: { value },
+    });
+    expect(screen.getByTestId("project-fields-save")).toBeDisabled();
   });
 });
