@@ -105,7 +105,7 @@ issues:
   adaptive-learner#3783:
     summary: "the visual suite has no phone"
     waits: nothing
-    detail: "Decided 2026-12-31. #4431 adds the images for the assessment swipe hint, the safe area and the Mac keys and puts the standalone state into the device plan; its baselines are rendered in CI and reviewed before it merges."
+    detail: "Decided 2026-12-31. #4431 adds the images for the assessment swipe hint, the lesson footer above the system bar and the Mac keys and puts the standalone state into the device plan; its five baselines are rendered in CI and reviewed, the compare run is pending."
     evidence: https://github.com/astrapi69/adaptive-learner/pull/4431
     checked: 2026-12-31
 
@@ -160,16 +160,9 @@ issues:
     evidence: https://github.com/astrapi69/learn-content-engine/issues/232#issuecomment-7200997753
     checked: 2026-11-27
 
-  adaptive-learner-content-template#118:
-    summary: "schema lock for the content repositories (option A)"
-    waits: decision
-    detail: "The gate is in the template (its pull request 119, merged on the owner's word). Its tests assumed the template's example set, so they get a fixture first (pull request 120 there); then the ten content repositories get their copy. Each of these merges needs the owner's word."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/pull/120
-    checked: 2026-12-31
-
   learn-content-engine#298:
     summary: "dev dependency updates, the vitest major as its own pull request"
-    waits: nothing
-    detail: "Decided 2026-12-31: the coverage sentence follows the measurement and the measured values become thresholds checked in CI, in its own pull request; the 4 findings left of 32 wait for a typedoc release that accepts minimatch 11."
-    evidence: https://github.com/astrapi69/learn-content-engine/issues/298#issuecomment-8251181814
+    waits: external
+    detail: "The 4 findings left of 32, all development only, wait for a typedoc release that accepts minimatch 11. The coverage floor decided on 2026-12-31 is merged (pull request 301 there: the measured values are thresholds that CI checks)."
+    evidence: https://github.com/astrapi69/learn-content-engine/issues/298#issuecomment-8253768587
     checked: 2026-12-31
