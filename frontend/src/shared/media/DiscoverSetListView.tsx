@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 
 import { isKnowledgeDomain } from "../../lib/exercises/knowledge-domain";
 import type { SearchableSet } from "../../lib/content/repos/search-index-loader";
+import TestSetBadge from "../status/TestSetBadge";
 import type { SetDiscoveryDownloadState } from "./SetDiscoveryCard";
 
 /** Localized labels shared with the {@link SetDiscoveryCard}. */
@@ -37,6 +38,9 @@ export interface DiscoverListLabels {
   /** EXP-048 #2321 — badge label for a machine-generated, reviewed set
    *  ("Durchgesehen"). */
   reviewReviewed: string;
+  /** #4419 — badge and tooltip for a test set. */
+  testSet: string;
+  testSetHint: string;
 }
 
 interface DiscoverSetListViewProps {
@@ -150,6 +154,12 @@ function DiscoverSetListRow({
           {pair}
         </span>
       )}
+      <TestSetBadge
+        visibility={set.visibility}
+        label={labels.testSet}
+        hint={labels.testSetHint}
+        testId={`discover-list-${set.id}-test`}
+      />
       <RowReviewBadge set={set} labels={labels} />
       <span className="hidden shrink-0 text-xs text-muted-foreground md:inline">
         {labels.lessons(set.lesson_count)}

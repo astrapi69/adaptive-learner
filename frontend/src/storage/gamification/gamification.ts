@@ -4,9 +4,7 @@
  * Mirrors the Python ``adaptive_learner_gamification.xp_service``
  * module so the Dexie storage backing produces the same XP shape
  * as the API backing. In Dexie mode there is no backend, so the
- * calculator + persistence run browser-side; in API mode this
- * file's pure-function helpers are still reused by the
- * ``XPNotification`` component for the floating-toast delta.
+ * calculator + persistence run browser-side.
  *
  * Spec (Phase 29A):
  *   - Base session XP: 50

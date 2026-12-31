@@ -29,6 +29,7 @@ import {
   restoreRecoverySet,
   type RecoveryAssessment,
 } from "../../lib/content/recovery/jkz-recovery-service";
+import { subscribeContentChanged } from "../../lib/content/browse/lifecycle/content-change-event";
 import { notify } from "../../utils/notify";
 import RecoverySetRow from "./RecoverySetRow";
 
@@ -41,8 +42,11 @@ export default function RecoveryNotice() {
     setAssessment(await assessJkzRecovery());
   }, []);
 
+  // The check compares with the lessons on the device, so it runs again when
+  // sets arrive in the background (#4349).
   useEffect(() => {
     void refresh();
+    return subscribeContentChanged(() => void refresh());
   }, [refresh]);
 
   const handleBackup = useCallback(async () => {

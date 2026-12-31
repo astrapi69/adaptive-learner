@@ -30,6 +30,7 @@ function review(overrides: Partial<SetReview> = {}): SetReview {
         errorCount: 4,
         mastered: false,
         lastAnswer: "bonjor",
+        lastAnswerCorrect: false,
         correctAnswer: "bonjour",
       },
     ],
@@ -163,8 +164,25 @@ describe("ReviewReport element label (#4138)", () => {
     errorCount: 5,
     mastered: false,
     lastAnswer: "le chat",
+    lastAnswerCorrect: false,
     correctAnswer: "la maison",
     ...over,
+  });
+
+  it("strikes a wrong last answer through, but not a correct one (#4343)", () => {
+    const { unmount } = renderReport({
+      review: review({ weakAreas: [weak()] }),
+    });
+    expect(screen.getByText("le chat")).toHaveClass("line-through");
+    unmount();
+    renderReport({
+      review: review({
+        weakAreas: [
+          weak({ lastAnswer: "la réponse", lastAnswerCorrect: true }),
+        ],
+      }),
+    });
+    expect(screen.queryByText("la réponse")).not.toBeInTheDocument();
   });
 
   it("shows the resolved content label instead of the minted id", () => {

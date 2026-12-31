@@ -148,6 +148,17 @@ describe("buildLessonActivity", () => {
 });
 
 describe("topWeakAreas", () => {
+  it("tells whether the last answer was the correct one (#4343)", () => {
+    const result = topWeakAreas([
+      ee({ element_key: "wrong", error_count: 2, correct_streak: 0 }),
+      ee({ element_key: "right", error_count: 1, correct_streak: 1 }),
+    ]);
+    expect(result.map((w) => [w.elementKey, w.lastAnswerCorrect])).toEqual([
+      ["wrong", false],
+      ["right", true],
+    ]);
+  });
+
   it("ranks unmastered first, then by error count, and caps at the limit", () => {
     const result = topWeakAreas(
       [

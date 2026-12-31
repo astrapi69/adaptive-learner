@@ -16,6 +16,7 @@ import incidentData from "../../../data/recovery/jkz-2026-07-transliteration.jso
 const readLearnerState = vi.fn();
 const listErrors = vi.fn();
 const remapKeys = vi.fn();
+const retireUnservable = vi.fn();
 const getLesson = vi.fn();
 const listProgress = vi.fn();
 const deleteLearningData = vi.fn();
@@ -25,7 +26,7 @@ vi.mock("../../learning/learnerState", () => ({
 }));
 vi.mock("../../../storage", () => ({
   getStorage: () => ({
-    elementErrors: { list: listErrors, remapKeys },
+    elementErrors: { list: listErrors, remapKeys, retireUnservable },
     contentLoader: { getLesson },
     lessonProgress: { list: listProgress },
     learningData: { deleteLearningData },
@@ -58,6 +59,7 @@ beforeEach(() => {
   listErrors.mockResolvedValue([]);
   listProgress.mockResolvedValue([]);
   remapKeys.mockResolvedValue({ applied: 1, skipped: 0 });
+  retireUnservable.mockResolvedValue({ retired: 0 });
   getLesson.mockResolvedValue(lessonWith(NEW));
 });
 
@@ -189,6 +191,26 @@ describe("restoreRecoverySet / restartRecoverySet (#2161)", () => {
       { set_id: SET, lesson_id: LESSON, exercise_id: EX, old: OLD, new: NEW },
     ]);
     expect(outcome).toEqual({ applied: 1, skipped: 0, unmapped: 0 });
+  });
+
+  it("archives an old card, mastered or not, whose corrected card exists already (#4424)", async () => {
+    const rows = [
+      { ...orphanRow, id: "old", mastered: true },
+      { ...orphanRow, id: "new", element_key: NEW, mastered: false },
+    ];
+    listErrors.mockImplementation(
+      async (_userId: string, opts: { includeMastered?: boolean }) =>
+        rows.filter((row) => opts.includeMastered || !row.mastered),
+    );
+    remapKeys.mockResolvedValue({ applied: 0, skipped: 1 });
+    await restoreRecoverySet(SET);
+    expect(retireUnservable).toHaveBeenCalledWith("u1", ["old"], "superseded");
+  });
+
+  it("archives nothing when every card was relinked", async () => {
+    listErrors.mockResolvedValue([{ ...orphanRow, id: "old" }]);
+    await restoreRecoverySet(SET);
+    expect(retireUnservable).not.toHaveBeenCalled();
   });
 
   it("restore is a no-op when nothing is applicable (idempotent flow)", async () => {

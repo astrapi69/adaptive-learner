@@ -215,13 +215,16 @@ class AdaptiveLearnerHookSpec:
         project_id: str,
         current_method: str,
         recent_ratings: list[dict],
+        profile: dict,
     ) -> dict | None:
         """Decide whether the active method should change.
 
         ``recent_ratings`` is the last N :class:`SessionRating`
-        rows for the project, each
+        rows for the project, oldest first, each
         ``{"understanding": int, "stress": int, "method_fit": int,
-        "created_at": str}``. Return shape on a recommendation::
+        "method": str}``. ``profile`` holds the project's weight per
+        method and is empty before the assessment (#4387). Return
+        shape on a recommendation::
 
             {
                 "to_method":  "<one of the six keys>",

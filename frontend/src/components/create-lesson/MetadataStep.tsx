@@ -27,8 +27,9 @@ import {
 } from "@/components/ui/select";
 import {
   CEFR_LEVELS,
-  LANGUAGE_OPTIONS,
+  languageOptions,
 } from "../../lib/content/language/language-options";
+import { useI18n } from "../../hooks/ui/useI18n";
 import {
   DOMAIN_OPTIONS,
   isKnowledgeDomain,
@@ -121,6 +122,7 @@ export default function MetadataStep({
   onStartBookMode,
   t,
 }: MetadataStepProps) {
+  const { lang } = useI18n();
   const [templatesOpen, setTemplatesOpen] = useState(false);
   // #1716 — a knowledge (non-language) domain collapses the source/target
   // pair to a single content language and offers a level-less shape.
@@ -371,7 +373,7 @@ export default function MetadataStep({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {LANGUAGE_OPTIONS.map((o) => (
+                  {languageOptions(lang).map((o) => (
                     <SelectItem key={o.code} value={o.code}>
                       {o.name}
                     </SelectItem>
@@ -434,7 +436,7 @@ export default function MetadataStep({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {LANGUAGE_OPTIONS.map((o) => (
+                  {languageOptions(lang).map((o) => (
                     <SelectItem key={o.code} value={o.code}>
                       {o.name}
                     </SelectItem>
@@ -460,7 +462,7 @@ export default function MetadataStep({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {LANGUAGE_OPTIONS.map((o) => (
+                  {languageOptions(lang).map((o) => (
                     <SelectItem key={o.code} value={o.code}>
                       {o.name}
                     </SelectItem>

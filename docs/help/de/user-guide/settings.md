@@ -615,6 +615,9 @@ sehen, was auf deinem Gerät passiert ist:
   (Vorschau)** und **AUS auf Haupt**, damit Vorschau-Tester volle
   technische Fehlerdetails sehen, während Produktionsnutzer freundliche
   Meldungen bekommen. Du kannst ihn jederzeit umschalten.
+  Solange er an ist, listen „Entdecken“ und „Meine Inhalte“ auch
+  Test-Sets, die ein Content-Repo versteckt hat. Sie tragen das Schild
+  „Test“.
 - **Tipp- und Viewport-Sonde** - zeichnet, solange sie an ist,
   Tipp-Positionen und Viewport-Änderungen in einem dauerhaften
   Protokoll auf, um schwer reproduzierbare Darstellungsfehler

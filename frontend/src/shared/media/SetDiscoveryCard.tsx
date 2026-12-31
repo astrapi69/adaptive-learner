@@ -34,6 +34,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import DownloadProgress from "../feedback/DownloadProgress";
+import TestSetBadge from "../status/TestSetBadge";
 
 export type SetDiscoveryDownloadState =
   "idle" | "downloading" | "done" | "error";
@@ -53,6 +54,8 @@ export interface DiscoverableSet {
    *  Drives the Durchsichtsstand badge. Absent ⇒ treated as ``"authored"``
    *  (no badge), matching the loader's normalisation. */
   review_status?: string;
+  /** ``"hidden"`` marks a test set and gets the test badge (#4419). */
+  visibility?: string;
 }
 
 export interface SetDiscoveryCardLabels {
@@ -82,6 +85,9 @@ export interface SetDiscoveryCardLabels {
   /** EXP-048 #2321 — badge for a machine-generated, reviewed set
    *  ("Durchgesehen"). */
   reviewReviewed: string;
+  /** #4419 — badge and tooltip for a test set. */
+  testSet: string;
+  testSetHint: string;
 }
 
 export interface SetDiscoveryCardProps<
@@ -138,6 +144,12 @@ export default function SetDiscoveryCard<T extends DiscoverableSet>({
       <div className="flex items-start gap-2">
         <p className="grow font-medium leading-snug">{set.name}</p>
         <CardNewBadge isNew={isNew} label={newLabel} testId={`${testId}-new`} />
+        <TestSetBadge
+          visibility={set.visibility}
+          label={labels.testSet}
+          hint={labels.testSetHint}
+          testId={`${testId}-test`}
+        />
         {set.trust_level > 0 && labels.trust ? (
           <Badge
             variant="secondary"

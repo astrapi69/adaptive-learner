@@ -243,3 +243,17 @@ describe("ContentSetRow unified category badge (#1405)", () => {
     expect(screen.queryByTestId("content-set-deck-recommended")).toBeNull();
   });
 });
+
+describe("ContentSetRow test badge (#4419)", () => {
+  it("marks a hidden set", () => {
+    renderRow({ id: "probe", visibility: "hidden" });
+    expect(screen.getByTestId("content-set-probe-test").textContent).toBe(
+      "Test",
+    );
+  });
+
+  it("leaves any other set unmarked", () => {
+    renderRow({ id: "probe" });
+    expect(screen.queryByTestId("content-set-probe-test")).toBeNull();
+  });
+});

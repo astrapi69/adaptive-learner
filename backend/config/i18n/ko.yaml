@@ -742,7 +742,7 @@ settings:
   button_tooltips: 버튼 툴팁 표시
   button_tooltips_description: "아이콘 버튼 위에 마우스를 올리면 기능을 설명하는 툴팁을 표시합니다. 화면 낭독기 레이블은 관계없이 항상 유지됩니다."
   developer_mode: 개발자 모드
-  developer_mode_description: "오류 알림에 전체 기술 정보(상태 코드, 엔드포인트, 스택 트레이스)를 표시합니다. 이 기능이 켜져 있는 동안 탐색 막대에 'DEV' 배지가 나타납니다. 기본값은 꺼짐이며, 디버깅용으로 선택해 사용하세요."
+  developer_mode_description: "오류 알림에 전체 기술 정보(상태 코드, 엔드포인트, 스택 트레이스)를 표시합니다. 이 기능이 켜져 있는 동안 탐색 막대에 'DEV' 배지가 나타납니다. 기본값은 꺼짐이며, 디버깅용으로 선택해 사용하세요. 콘텐츠 저장소에서 숨긴 테스트 세트도 표시합니다."
   section_diagnostics: "진단"
   vvdiag_toggle: "탭·뷰포트 진단 프로브"
   vvdiag_description: "측정 바를 표시하고 프로브가 켜져 있는 동안 탭 위치와 뷰포트 변화를 지속적으로 기록합니다. 재현하기 어려운 표시 오류(예: 대상 아래로 빗나가는 탭)를 나중에 입증하는 데 도움이 됩니다. URL 매개변수 ?vvdiag=1 로도 켤 수 있습니다."
@@ -899,10 +899,6 @@ settings:
   model_picker_all: 모든 모델
   model_picker_suggestions: 추천 (오프라인)
   section_gamification: 게이미피케이션
-  xp_notifications: XP 알림 표시
-  xp_notifications_help: XP를 얻을 때 떠오르는 '+50 XP' 애니메이션을 표시합니다.
-  badge_notifications: 배지 알림 표시
-  badge_notifications_help: 새 배지를 얻으면 알림을 표시합니다.
   daily_goal_minutes: 일일 학습 목표
   daily_goal_minutes_help: 하루에 분. 링은 오늘의 진행 상황을 표시합니다.
   daily_plan_enabled: "대시보드에 오늘의 계획 표시"
@@ -1468,7 +1464,6 @@ gamification:
     locked: "잠김"
     how: "레벨은 증가하는 XP 곡선으로 올라갑니다: 0, 100, 300, 600, 1000 XP - 각 단계는 이전보다 100 XP 더 필요합니다."
   level_detail_title: "레벨 진행도"
-  level_up: 레벨 업!
   card_badges: 배지
   badges_earned: 획득
   badges_empty: 아직 사용 가능한 배지가 없습니다.
@@ -2548,6 +2543,9 @@ lesson:
     restart_confirm_body: "이 레슨의 진행 위치와 답변이 초기화됩니다. 이미 익힌 내용(숙련도)은 그대로 유지됩니다."
 # Content-Loader plugin (Phase 43 / EXP-002)
 content:
+  test_set:
+    badge: "테스트"
+    hint: "테스트 세트: 개발자 모드에서만 표시됩니다"
   update_guard:
     title: '업데이트하면 일부 복습 진행 상황이 초기화될 수 있습니다'
     message: '"{title}"을(를) 업데이트하면 이미 학습 중인 콘텐츠가 변경됩니다. 저장된 진행 상황이 있는 복습 카드 약 {cards}개와 레슨 {lessons}개가 새 버전과 더 이상 일치하지 않아 초기화됩니다. 완료한 레슨은 유지되며 변경된 복습만 영향을 받습니다.'

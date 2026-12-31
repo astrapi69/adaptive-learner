@@ -11,8 +11,9 @@ each, not the full Cartesian product):
 | Spec | Matrix | Count |
 |------|--------|-------|
 | `theme-regression.spec.ts` (#244, Phase 2) | 5 views × 12 themes, desktop 1440×900 | 60 |
-| `critical-surfaces.spec.ts` (#705, Phase 1) | 20 surfaces × 3 viewports, default (light) theme | up to 60 |
-| `touch-surfaces.spec.ts` (#3783) | the surfaces that render differently on a phone × 2 touch projects (Android, iPhone profile) | 6 |
+| `critical-surfaces.spec.ts` (#705, Phase 1) | every surface of `SURFACE_NAMES` (`helpers.ts`) × 3 viewports, default (light) theme | 3 per surface |
+| `touch-surfaces.spec.ts` (#3783) | the surfaces that render differently on a phone × 2 touch projects (Android, iPhone profile) | 2 per case |
+| `platform-surfaces.spec.ts` (#3783) | the shortcut help under a Mac user agent, desktop | 1 |
 
 ### Touch devices (#3783)
 
@@ -22,11 +23,33 @@ projects in `playwright.visual.config.ts`, `touch-android` (Pixel 7) and
 `touch-ios` (iPhone 14 profile on Chromium), run `touch-surfaces.spec.ts`
 only, on the surfaces whose rendering depends on the device: the dashboard
 with the platform's install surface, Settings > Learning (gesture default,
-16 px floor of form fields) and Settings > General (install section).
+16 px floor of form fields), Settings > General (install section), the
+assessment with its swipe hint (shown only while gestures are on), the
+lesson footer above a bottom system bar, and the dashboard with the menu
+at the bottom above that bar. For the lesson footer the test tells
+Chromium a bottom safe-area inset over the DevTools protocol
+(`Emulation.setSafeAreaInsetsOverride`) and asserts the footer's bottom
+padding before and after, so the image cannot show a footer the inset
+never reached. The same inset is told to the dashboard with the menu at
+the bottom (#4435): the tab bar grows by it, and the test measures that the
+page reserves at least the bar's height, without the inset and with it,
+before it takes the image. The swipe hint fades out and ends transparent, and the
+capture cuts animations to their end, so that case runs with reduced
+motion (the app then shows the hint without the fade) and asserts the
+hint's opacity before the image: "visible" also holds at opacity 0.
 
-A new surface behind a device, pointer or display-mode branch gets a case
-there. What no emulation shows stays with the manual device check: a real
-install, the safe area of real hardware, the standalone window.
+The platform is the third thing one desktop Chrome hides: its user agent
+names Windows, so the shortcut help always printed Ctrl and Alt.
+`platform-surfaces.spec.ts` runs in the desktop project with the platform
+token of that user agent replaced by a Mac's and takes the help with ⌘
+and ⌥.
+
+A new surface behind a device, pointer, platform or display-mode branch
+gets a case in one of the two. What no emulation shows stays with the
+manual device check (`docs/manual-tests/devices/`): a real install, the
+insets real hardware reports, and the standalone window with the install
+section's "already installed" state: no test here puts a page into
+`display-mode: standalone`.
 
 ### Phase 2 — themes (#244)
 
@@ -35,7 +58,7 @@ lesson-result, settings) across all 12 registered themes.
 
 ### Phase 1 — critical surfaces × viewports (#705)
 
-20 surfaces at 3 responsive viewports — desktop `1920×1080`, tablet
+Every surface of `SURFACE_NAMES` at 3 responsive viewports — desktop `1920×1080`, tablet
 `768×1024`, mobile `375×667`:
 
 dashboard (empty + populated), content-browser, content-discover,
@@ -88,8 +111,11 @@ already applied in `helpers.ts`:
 ## Layout
 
 - `theme-regression.spec.ts` — the 12 themes × 5 views matrix.
-- `critical-surfaces.spec.ts` — the 20 surfaces × 3 viewports matrix.
+- `critical-surfaces.spec.ts` — the surfaces × 3 viewports matrix.
 - `touch-surfaces.spec.ts` — the device-dependent surfaces in the two touch projects.
+- `platform-surfaces.spec.ts` — the platform-dependent surface under a Mac user agent.
+- `capture.ts` — `pinTheRender` and `compareWithBaseline`, the two ends of an
+  image that the touch and the platform suite share.
 - `helpers.ts` — `setTheme` (pins the theme before first paint via the
   real `adaptive-learner.theme` localStorage key), `freezeClock`,
   `settleForScreenshot`, and per-view/per-surface seeding (`gotoView`,

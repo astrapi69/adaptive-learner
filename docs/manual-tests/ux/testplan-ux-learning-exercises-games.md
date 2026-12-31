@@ -34,10 +34,10 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
 |----|---------|---------------------|----|----------------------------------|
 | TC-0117 | Matching: Paare GLEICHE Höhe | Kein visueller Versatz | | |
-| TC-0118 | Matching: "Auflösen" Animation sieht gut aus (4 Effekte testen) | | | |
+| TC-0118 | **Die vier Effekte beim Auflösen einer Zuordnung**<br>Du brauchst: die Datei [`zahlen-1-bis-25.csv`](../../../e2e/fixtures/import-table/zahlen-1-bis-25.csv).<br>1. „Inhalte“ > „Importieren“ > „Tabelle importieren“ öffnen, die Datei importieren und bei dem Set „Spielen“ drücken.<br>2. Zur ersten Aufgabe gehen, die „Ordne jedes Wort seiner Übersetzung zu.“ heißt, mehrere Paare falsch bilden und „Prüfen“ drücken.<br>3. „Auflösen“ drücken und zusehen.<br>4. Unter „Einstellungen“ > „Lernen“ > „Zuordnungsübung“ den nächsten „Auflösungs-Effekt“ wählen und ab Schritt 2 mit einer weiteren Zuordnung wiederholen, bis „Gleiten“, „Farbe“, „Verbinden“ und „Stapeln“ einmal dran waren. | zu 3: Bei jedem Effekt siehst du, welche Wörter zusammengehören. Die Bewegung ist ruhig, nichts springt oder überdeckt den Text.<br>Automatisiert: `frontend/src/components/exercises/renderers/matching/MatchingResolution.test.tsx` (alle vier Effekte erscheinen).<br>Nur von Hand: ob es gut aussieht. | | |
 | TC-0120 | Word Tiles: Korrektur LESBAR | Leerzeichen, kein „DasGehirnvergisst..." | | |
 | TC-0121 | Word Tiles: bei RICHTIGER Lösung bleibt der gebaute Satz sichtbar (#2494): einen Satz korrekt zusammensetzen und prüfen. Der zusammengesetzte Satz wird danach weiterhin (grün) angezeigt und verschwindet NICHT; darunter erscheinen die Erfolgsmeldung ("Richtig!") und der Weiter-Knopf. iOS PWA/ Standalone: dieselbe Prüfung auf dem zum Home-Bildschirm hinzugefügten Web-App-Icon durchführen. | | | |
-| TC-0122 | Free Text: Korrektur LESBAR | Token-Diff verständlich | | |
+| TC-0122 | **Die Korrektur einer getippten Antwort ist zu verstehen**<br>Du brauchst: die Datei [`zahlen-1-bis-25.csv`](../../../e2e/fixtures/import-table/zahlen-1-bis-25.csv).<br>1. „Inhalte“ > „Importieren“ > „Tabelle importieren“ öffnen, die Datei importieren und bei dem Set „Spielen“ drücken.<br>2. Zu einer Aufgabe mit Eingabefeld gehen, `falsch` eintragen und „Prüfen“ drücken.<br>3. „Auflösung“ drücken. | zu 2: Du erkennst ohne Erklärung, was an deiner Antwort zu viel war und was gefehlt hat.<br>zu 3: Die richtige Antwort steht da.<br>Automatisiert: `frontend/src/components/exercises/renderers/free-text/FreeTextExercise.test.tsx` (die Korrektur erscheint).<br>Nur von Hand: ob ein Lernender sie versteht. | | |
 | TC-0123 | Lückentext, Modus Auswahl (#3167): Distraktor wählen -> als falsch gewertet. Eine Lückentext-Übung mit Wortauswahl öffnen, deren Distraktoren der Lösung sehr ähnlich sind (z. B. alc-programming, react-grundlagen, Lektion 02 "JSX", Frage "Wie bettet man in JSX den Wert einer Variablen name in den Text ein?"). Die falsche Option `<p>Hallo $name</p>` wählen und prüfen: Ergebnis "0 von 1 richtig", die gewählte Option rot, die richtige Option `<p>Hallo {name}</p>` grün. Dann die richtige Option wählen: "Alles richtig!". Gegenprobe Tippen-Modus: bei einem Lückentext zum Tippen bleibt EIN Tippfehler weiterhin als richtig gewertet (Toleranz nur für getippte Antworten). Wiederholung: dieselbe Übung in der Wiederholungssitzung, falsche Option wählen -> falsch; die Übung gilt danach NICHT als gemeistert. | | | |
 | TC-1067 | **Lückentext mit Wortbank spielen ([#3927](https://github.com/astrapi69/adaptive-learner/issues/3927))**<br>Bei einer Wortbank stehen die Wörter unter dem Satz, und du tippst sie in die Lücken.<br>Du brauchst: die Datei [`cloze-tiles.lesson.json`](../../../e2e/fixtures/cloze-tiles.lesson.json), einmal am Computer, einmal am Handy.<br>1. „Inhalte“ > „Importieren“ > „Lektion importieren“ öffnen, die Datei wählen und „Importieren“ drücken, dann „Schließen“.<br>2. Unter „Meine Lektionen“ bei „Wohin gehst du?“ auf „Spielen“ drücken.<br>3. Erst „geht“, dann „ins“ antippen.<br>4. Die erste Lücke antippen.<br>5. „gehen“ antippen und „Prüfen“ drücken.<br>6. „Weiter“ drücken. Beim zweiten Satz erst „die“, dann „der“ (klein geschrieben) antippen und „Prüfen“ drücken. | zu 1: Vor dem Importieren steht im Fenster „Wohin gehst du? · DE · 1 Lektionen · 2 Übungen“.<br>zu 2: Unter zwei Beispielen steht der Satz „Wir … am Samstag … Kino.“ mit zwei leeren Lücken, darunter in gemischter Reihenfolge fünf Wörter: gehen, geht, gehst, ins, in die. „Prüfen“ ist ausgegraut.<br>zu 3: Jedes Wort springt in die nächste leere Lücke und wird unten blass. „Prüfen“ lässt sich jetzt drücken.<br>zu 4: „geht“ ist wieder frei, die Lücke leer und „Prüfen“ ausgegraut.<br>zu 5: „Alles richtig!“ Beide Lücken sind grün.<br>zu 6: Der zweite Satz ist „… Mann und … Sohn lesen.“ Die erste Lücke wird rot, die zweite grün.<br>Automatisiert: `e2e/dexie/cloze-tiles.spec.ts` (Schritt 3 bis 6 in drei Fensterbreiten), `e2e/dexie/lesson-import-export.spec.ts` (das Importieren).<br>Nur von Hand: ob Wörter und Lücken auf einem echten Handy gut zu treffen sind und nichts über den Rand ragt. | | |
 | TC-0925 | Freitext mit Groß-/Kleinschreibung (learn-content-engine#242): Nur Übungen, die es ausdrücklich verlangen, werten Groß/Klein. Im Set Englisch A1 (für Deutschsprachige) Lektion 03 "Artikel und Pronomen" die Übung "Übersetze 'Ich bin Anna.' (Achte auf das große 'I'!)" öffnen und `i am Anna` tippen -> falsch, mit "Fast! Achte auf:"-Hinweis und der Lösung `I am Anna`. `I am Ana` (ein Tippfehler, richtige Großschreibung) -> richtig. `I am Anna` -> richtig. Gegenprobe: eine andere Freitext-Übung ohne diese Vorgabe komplett kleingeschrieben beantworten -> weiterhin richtig. | | | |
@@ -58,7 +58,7 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 > TC-0138 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
-> Nur relevant, wenn der Build mit `VITE_TEST_MODE=true` gebaut wurde (Vorschau-Auslieferung). Im regulären Build ist der Modus nicht vorhanden.
+> Den Testmodus gibt es nur in einem Build mit `VITE_TEST_MODE=true`. Weder die Live-App noch die Vorschau wird so gebaut (Stand 30.12.2026), dort lassen sich diese Fälle nicht ausführen.
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
@@ -66,7 +66,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0135 | Nicht versehentlich auslösbar: einzelne oder langsame Tipps auf die Fortschrittsanzeige aktivieren den Modus NICHT. | | | |
 | TC-0136 | Jede Antwort gilt als richtig: eine bewusst FALSCHE Wahl/Eingabe (Auswahl, Freitext, Zuordnung) wird als richtig angezeigt, die Lektion lässt sich komplett durchklicken, ohne die Inhalte zu kennen. | | | |
 | TC-0137 | Kein Fortschritt: nach dem Durchklicken im Testmodus zeigt die Lektion KEINEN Fortschritt, es entstehen keine Wiederholungskarten und keine Fehlerzähler (Dashboard/Wiederholung prüfen). | | | |
-| TC-0139 | iOS PWA/Standalone: dieselbe Prüfung auf dem zum Home-Bildschirm hinzugefügten Web-App-Icon (Geste per Fingertipp, Banner sichtbar, Durchklicken möglich). | | | |
 
 ### TS-0023 Lern-Modi (jeden einmal durchspielen)
 
@@ -80,7 +79,7 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0147 | Editor einer eigenen Lektion mit Mentor-Notizen | Panel „Mentor-Notizen zu dieser Lektion (n)" über dem Wizard; Entfernen einer Notiz aktualisiert Panel, Runner und Zusammenfassung (#2769) | | |
 | TC-0148 | "KI-Vorschlag" je Notiz: mit hinterlegtem Schlüssel erscheint ein kurzer Textvorschlag; ohne Schlüssel der BYOK-Hinweis; leere Antwort zeigt die "nichts Brauchbares"-Meldung (#2769) | | | |
 | TC-0149 | "Optionen"-Button steht in DERSELBEN Zeile wie die Fortschrittsanzeige ("Schritt n von m"), nicht darunter (Desktop: Balken links, Button rechts daneben; Mobile: eng gepackt bzw. sauberer Umbruch, kein Überlappen) (#1942) | | | |
-| TC-0955 | Prüfungsmodus mit Bewertungsblock des Sets (#3736, #3740): Repo `astrapi69/adaptive-learner-content-test` verbinden, Standard-Modus Prüfung, eigene Bestehensgrenze 80 %. Pilot-Lektion (`evaluation-pilot-from-de`) mit 7 von 10 richtig: **Bestanden**, Überschrift "Hauptstadt-Prüfung", Hinweis "Bewertet nach den Vorgaben dieses Sets, nicht nach deiner eigenen Bestehensgrenze", Schwelle "(bestanden ab 60%)"; **keine Sterne** und kein Sterne-Lobtext (etwa "Guter Anfang - bleib dran!"), der Punktebalken bleibt. Kontroll-Lektion (`evaluation-pilot-control-from-de`) mit 7 von 10: **Nicht bestanden** gegen die eigenen 80 %, kein Hinweis, Sterne und Lobtext wie bisher. Dieselbe Pilot-Lektion im Übungsmodus: keine Prüfungskarte, Sterne und Zusammenfassung wie bisher. Fortsetzen-Fall (#3742): Pilot-Lektion im Übungsmodus anfangen (einige Antworten), verlassen, Standard-Modus Prüfung, Lektion wieder öffnen: der Dialog sagt "Diese Runde wurde in einem anderen Modus begonnen ...", **kein "Weiter"**, nur "Neu starten"; nach Neu starten steht über der ersten Frage "Prüfung: Ob eine Antwort richtig war, siehst du erst am Ende ...", und 7 von 10 richtig ergibt **Bestanden**. Umgekehrt (Prüfung angefangen, im Übungsmodus geöffnet) ebenfalls kein "Weiter". Eine Prüfung ist eine Sitzung (#3750): Prüfung anfangen, eine Frage beantworten, verlassen, im Prüfungsmodus wieder öffnen: der Dialog sagt "Eine angefangene Prüfung lässt sich nicht fortsetzen ...", kein "Weiter"; nach Neu starten zählen nur die Antworten dieser Sitzung (alle richtig ergibt 10 von 10). Nach "Neu starten" oder "Prüfung wiederholen" lässt sich der Modus wieder wählen, bis die erste Frage beantwortet ist (#3746). In den Einstellungen steht unter der Bestehens-Grenze "Sets mit eigener Bestehensgrenze verwenden stattdessen diese." | | | |
+| TC-0955 | Prüfungsmodus mit Bewertungsblock des Sets (#3736, #3740): Entwicklermodus einschalten (die beiden Sets sind versteckt, #4419), Repo `astrapi69/adaptive-learner-content-test` verbinden, Standard-Modus Prüfung, eigene Bestehensgrenze 80 %. Pilot-Lektion (`evaluation-pilot-from-de`) mit 7 von 10 richtig: **Bestanden**, Überschrift "Hauptstadt-Prüfung", Hinweis "Bewertet nach den Vorgaben dieses Sets, nicht nach deiner eigenen Bestehensgrenze", Schwelle "(bestanden ab 60%)"; **keine Sterne** und kein Sterne-Lobtext (etwa "Guter Anfang - bleib dran!"), der Punktebalken bleibt. Kontroll-Lektion (`evaluation-pilot-control-from-de`) mit 7 von 10: **Nicht bestanden** gegen die eigenen 80 %, kein Hinweis, Sterne und Lobtext wie bisher. Dieselbe Pilot-Lektion im Übungsmodus: keine Prüfungskarte, Sterne und Zusammenfassung wie bisher. Fortsetzen-Fall (#3742): Pilot-Lektion im Übungsmodus anfangen (einige Antworten), verlassen, Standard-Modus Prüfung, Lektion wieder öffnen: der Dialog sagt "Diese Runde wurde in einem anderen Modus begonnen ...", **kein "Weiter"**, nur "Neu starten"; nach Neu starten steht über der ersten Frage "Prüfung: Ob eine Antwort richtig war, siehst du erst am Ende ...", und 7 von 10 richtig ergibt **Bestanden**. Umgekehrt (Prüfung angefangen, im Übungsmodus geöffnet) ebenfalls kein "Weiter". Eine Prüfung ist eine Sitzung (#3750): Prüfung anfangen, eine Frage beantworten, verlassen, im Prüfungsmodus wieder öffnen: der Dialog sagt "Eine angefangene Prüfung lässt sich nicht fortsetzen ...", kein "Weiter"; nach Neu starten zählen nur die Antworten dieser Sitzung (alle richtig ergibt 10 von 10). Nach "Neu starten" oder "Prüfung wiederholen" lässt sich der Modus wieder wählen, bis die erste Frage beantwortet ist (#3746). In den Einstellungen steht unter der Bestehens-Grenze "Sets mit eigener Bestehensgrenze verwenden stattdessen diese." | | | |
 | TC-0151 | Zeitmodus: Countdown-Balken sichtbar, Farb-Übergang | | | |
 | TC-0152 | Fehler-Modus: nur Fehlerkarten (nach min. 1 Fehler) | | | |
 | TC-0153 | Rückwärts: Matching-Spalten getauscht | | | |
@@ -92,25 +91,19 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0024 Spielmodus (#2844)
 
-> TC-0163, TC-0164, TC-0165, TC-0166, TC-0167, TC-0169, TC-0170 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0163, TC-0164, TC-0165, TC-0166, TC-0167, TC-0168, TC-0169, TC-0170 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0168 | Spielmodus an | Lob-Phrase bei JEDER richtigen Antwort (nicht nur periodisch), Konfetti/Meilenstein-Overlays erlaubt, unabhängig von der eingestellten Feedback-Intensität | | |
 | TC-0171 | Umschalten wirkt ohne Reload (Change-Event) und verhält sich in beiden Speicher-Modi identisch (localStorage) | | | |
 
 #### TS-0025 Lernfunke-Maskottchen (#2849, nur bei aktivem Spielmodus)
 
+> TC-0172, TC-0173, TC-0174, TC-0176, TC-0177, TC-0178, TC-0179 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0172 | Spielmodus an, Lektion öffnen | Kleine Flammen-Figur neben der Fortschrittsleiste sichtbar (Tooltip/Screenreader: „Dein Lernbegleiter"); Spielmodus aus: keine Figur, Zeile wie bisher | | |
-| TC-0173 | Richtige Antwort | Figur jubelt kurz (Hüpfer, fröhliche Augen) und kehrt zur Ruhepose zurück | | |
-| TC-0174 | Falsche Antwort | Figur muntert auf (Wackeln, überraschter Blick), kein Lob-Text an der Figur (das Lob unter der Aufgabe bleibt wie gehabt) | | |
 | TC-0175 | Meilenstein während der Lektion (Level-up, Streak, Badge) | Figur feiert (Sternaugen + Funkeln), Milestone-Overlay erscheint weiterhin ungestört oben mittig | | |
-| TC-0176 | Lektionsabschluss | Figur wird größer, feiert und zeigt EINE lokalisierte Lob-Phrase als Sprechblase; Blase verschwindet von selbst | | |
-| TC-0177 | Reduzierte Bewegung im System | Posen wechseln weiterhin (Mimik), aber ohne Hüpf-/Wackel-Animation | | |
-| TC-0178 | Prüfungsmodus + Spielmodus | Keine Reaktionen pro Antwort (kein Sofort-Feedback), Figur bleibt in Ruhepose bis zum Abschluss | | |
-| TC-0179 | Schmaler Viewport (Mobile) | Figur verdrängt die Fortschrittsleiste nicht; die Zeile bricht sauber um | | |
 
 #### TS-0026 Maskottchen-Varianten (#2861, Farbwelten des Lernfunke)
 
@@ -126,47 +119,11 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 #### TS-0027 Spielmodus-Sounds (#2875)
 
-> TC-0187, TC-0188, TC-0190 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0186, TC-0187, TC-0188, TC-0190, TC-0191 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0186 | Settings -> Lernen -> Spielmodus: unter dem Modus-Schalter der Schalter „Spielmodus-Sounds" (Standard aus) mit Hinweistext | | | |
 | TC-0189 | Sounds an, globale Töne AUS | Richtige Antwort klingt (Ton steigt mit der Serie hörbar an), falsche Antwort dumpfer Ton, Checkpoint-Jingle beim Überschreiten, Fanfare beim Lektionsabschluss; Lautstärke folgt dem bestehenden Regler | | |
-| TC-0191 | Prüfungsmodus + Spielmodus + Sounds | Kein Ton pro Antwort (kein Sofort-Feedback); die Abschluss-Fanfare bleibt erlaubt | | |
-
-#### TS-0028 Feedback-Karte: Lautstärke immer sichtbar + Spielmodus-Hinweis (#2957)
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0192 | Settings -> Lernen -> Feedback: der Schalter „Töne" steht auf AUS, trotzdem sind der Lautstärkeregler, die Prozentanzeige und die „Test"-Taste sichtbar; unter dem Regler der Hinweis „Gilt auch für die Spielmodus-Sounds." | | | |
-| TC-0193 | Töne AUS, Spielmodus-Sounds AN | Regler verschieben, Lektion mit Spielmodus spielen - die Spielmodus-Töne folgen der neuen Lautstärke; Töne AUS + Spielmodus-Sounds AUS: „Test" bleibt still | | |
-| TC-0194 | Spielmodus einschalten (Settings -> Lernen -> Spielmodus) | Unter den drei Intensitäts-Optionen erscheint SOFORT ohne Reload der Hinweis „Der Spielmodus ist an, daher ist das Feedback unabhängig von dieser Einstellung immer ausführlich." | | |
-| TC-0195 | Spielmodus wieder ausschalten | Der Hinweis verschwindet sofort; die gewählte Intensität bleibt unverändert markiert | | |
-| TC-0196 | Spielmodus an + reduzierte Bewegung im System | Beide Hinweise (reduzierte Bewegung + Spielmodus) sind sichtbar; das Feedback bleibt dezent (reduced motion gewinnt) | | |
-
-#### TS-0029 Spannungssysteme: Herzen + Countdown-Ring (#2878, opt-in, Standard aus)
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0197 | Einstellungen > Lernen > Spielmodus > Details (Block „Spannung", Vorbereitungsschritt #2959): die Schalter „Herzen (Leben)" und „Countdown-Ring" sind standardmäßig AUS; die Zahlenfelder (Herzen pro Lektion, Sekunden pro Übung) sind erst nach dem Einschalten des jeweiligen Schalters bedienbar und klemmen auf 1-5 bzw. 5-120 | | | |
-| TC-0198 | Herzen an + Spielmodus an | Neben dem Serien-Chip erscheint die Herz-Leiste (gefüllt); jede falsche Antwort leert ein Herz mit kurzem Schütteln | | |
-| TC-0199 | Bei 0 Herzen | Freundlicher Dialog „Keine Herzen mehr!" mit „Nochmal versuchen" (startet die Lektion neu, Herzen voll) und „Lektion verlassen" (zur Übersicht); nichts Gelöstes geht verloren | | |
-| TC-0200 | Korrektur-Runde in der Zusammenfassung | Fehler beheben kostet KEINE Herzen (die Leiste ist dort ausgeblendet) | | |
-| TC-0201 | Countdown-Ring an | Pro Übung läuft ein kleiner Ring (grün > gelb > rot, Puls in den letzten 5 Sekunden); Ablauf reißt die Serie, kostet ein Herz (falls an) und spielt den Fehl-Ton - die Übung bleibt aber offen und normal lösbar, nichts wird automatisch abgeschickt; nach dem Prüfen pausiert der Ring | | |
-| TC-0202 | Prüfungsmodus und Auf-Zeit-Modus | Weder Herzen noch Ring erscheinen (der Auf-Zeit-Modus behält seinen eigenen Zeitbalken) | | |
-| TC-0203 | Bewertung unverändert | Punktzahl, Sterne und Fortschritt sind mit und ohne Spannungssysteme identisch | | |
-
-#### TS-0030 Serien-Bonus-XP (#2893, Standard an, nur im Spielmodus)
-
-> TC-0204 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0205 | Spielmodus an, Lektion mit einer Serie von mindestens 3 richtigen Antworten in Folge spielen | In der Zusammenfassung steht neben „Beste Serie: N" ein grünes „+N XP"; die angezeigten Lektions-XP enthalten den Bonus, und das Erreichen der Zusammenfassung schreibt exakt denselben Wert gut (Dashboard-XP steigen um die angezeigte Summe) | | |
-| TC-0206 | Der Bonus zählt ab der DRITTEN Serienantwort (+1 pro weiterer richtiger Antwort in Folge) | Eine falsche Antwort stoppt das Wachstum, eine neue Serie ab 3 zählt weiter | | |
-| TC-0207 | Obergrenze | Mit Deckel 5 und einer langen Serie zeigt die Zusammenfassung höchstens „+5 XP" | | |
-| TC-0208 | Schalter aus ODER Spielmodus aus | Kein „+N XP" in der Zusammenfassung, die XP sind identisch zum normalen Modus | | |
-| TC-0209 | Prüfungsmodus | Kein Serien-Bonus (der Prüfungs-Multiplikator bleibt unverändert) | | |
 
 #### TS-0031 Arcade-Minispiele (#2887, Standard an, nur im Spielmodus)
 

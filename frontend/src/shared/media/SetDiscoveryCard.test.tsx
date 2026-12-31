@@ -20,6 +20,8 @@ const LABELS: SetDiscoveryCardLabels = {
   progress: "Downloading lessons",
   reviewGenerated: "Maschinell erstellt",
   reviewReviewed: "Durchgesehen",
+  testSet: "Test",
+  testSetHint: "Only in Developer Mode",
 };
 
 function makeSet(over: Partial<SearchableSet> = {}): SearchableSet {

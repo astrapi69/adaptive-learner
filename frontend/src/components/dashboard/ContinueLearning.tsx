@@ -33,7 +33,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 
 import { useI18n } from "../../hooks/ui/useI18n";
-import { useLessonProgressChangeTick } from "../../hooks/lesson/session/useLessonProgressChangeTick";
+import { useLearnerDataTick } from "../../hooks/learning/useLearnerDataTick";
 import { resumeStepNumber } from "../../lib/lesson/progress/resume-step";
 import {
   classifyEntryCandidate,
@@ -140,7 +140,7 @@ export default function ContinueLearning({
 
   // #3075 - re-read when a lesson row is written in this tab (the pause
   // an in-app exit performs lands in the commit this section mounts in).
-  const progressTick = useLessonProgressChangeTick();
+  const dataTick = useLearnerDataTick();
 
   useEffect(() => {
     if (!userId) {
@@ -323,13 +323,7 @@ export default function ContinueLearning({
     return () => {
       cancelled = true;
     };
-  }, [
-    userId,
-    maxItems,
-    importedAnalysisLabel,
-    lessonFallbackLabel,
-    progressTick,
-  ]);
+  }, [userId, maxItems, importedAnalysisLabel, lessonFallbackLabel, dataTick]);
 
   /** #3023 - take one row out of the block. Hides the row, nothing else:
    *  no progress, no review cards, no set is touched. */

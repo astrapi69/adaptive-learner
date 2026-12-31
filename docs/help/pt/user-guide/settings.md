@@ -617,6 +617,8 @@ ver o que aconteceu no seu dispositivo:
   da pré-visualização vejam o detalhe técnico completo dos erros
   enquanto os utilizadores de produção recebem mensagens amigáveis. Pode
   alterá-lo em qualquer sentido.
+  Enquanto está ativo, as listas de conteúdo mostram também os conjuntos
+  de teste que um repositório ocultou. Têm o emblema "Teste".
 - **Sonda de toques e viewport** - regista posições de toque e
   alterações do viewport num protocolo persistente enquanto está ativa,
   para identificar erros de apresentação difíceis de reproduzir.

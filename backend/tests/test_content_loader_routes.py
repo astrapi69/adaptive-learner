@@ -28,10 +28,12 @@ conftest pins to a tmp dir via ``ADAPTIVE_LEARNER_CACHE_DIR``
 from __future__ import annotations
 
 import json
+import re
 import textwrap
 from collections.abc import Iterator
 from datetime import datetime
 from pathlib import Path
+from typing import get_args
 from typing import NoReturn
 from unittest.mock import patch
 
@@ -723,6 +725,85 @@ def test_save_user_set_then_list_play_delete(client: TestClient) -> None:
         "/api/plugins/content-loader/sets/user-generated/conv-route/lessons",
     )
     assert r.status_code == 404
+
+
+def test_saving_a_user_set_without_two_lessons_removes_only_those(client: TestClient) -> None:
+    """Deleting lessons in the app saves the set again without them (#2064)."""
+    url = "/api/plugins/content-loader/sets/user-generated/own-set"
+
+    def save(ids: list[str]) -> dict:
+        r = client.post(
+            "/api/plugins/content-loader/user-sets",
+            json={
+                "set_id": "own-set",
+                "title": "Own set",
+                "language": "en",
+                "level": "beginner",
+                "origin": "imported",
+                "lessons": [_user_lesson_payload(lesson_id) for lesson_id in ids],
+            },
+        )
+        assert r.status_code == 200, r.text
+        return r.json()
+
+    save(["l1", "l2", "l3", "l4"])
+    kept = client.get(f"{url}/lessons/l3.json").json()
+
+    assert save(["l1", "l3"])["lesson_count"] == 2
+    assert client.get(f"{url}/lessons").json()["lessons"] == ["l1.json", "l3.json"]
+    assert client.get(f"{url}/lessons/l3.json").json() == kept
+    assert client.get(f"{url}/lessons/l2.json").status_code == 404
+    assert client.get(f"{url}/lessons/l4.json").status_code == 404
+
+
+_FRONTEND_CONTENT_TYPES = (
+    Path(__file__).resolve().parents[2] / "frontend/src/storage/types/content/content.ts"
+)
+
+
+def _frontend_lesson_origins() -> set[str]:
+    """The values of ``UserLessonOrigin``, read from the frontend source."""
+    source = _FRONTEND_CONTENT_TYPES.read_text(encoding="utf-8")
+    declaration = re.search(r"export type UserLessonOrigin =([^;]+);", source)
+    assert declaration, "UserLessonOrigin not found in the frontend types"
+    return set(re.findall(r'"([a-z]+)"', declaration.group(1)))
+
+
+def test_save_user_set_origins_match_the_frontend() -> None:
+    """#4395 - the app sent ``authored`` for three releases while the server
+    refused it, so no self-made lesson could be saved in server mode."""
+    from adaptive_learner_content_loader.routes import SaveUserSetRequest
+
+    accepted = set(get_args(SaveUserSetRequest.model_fields["origin"].annotation))
+    assert accepted == _frontend_lesson_origins()
+
+
+@pytest.mark.parametrize("origin", ["analysis", "adaptive", "imported", "authored"])
+def test_save_user_set_stores_every_origin(client: TestClient, origin: str) -> None:
+    body = {
+        "set_id": f"conv-{origin}",
+        "title": "Route test",
+        "language": "en",
+        "level": "A1",
+        "origin": origin,
+        "lessons": [_user_lesson_payload(f"conv-{origin}")],
+    }
+    r = client.post("/api/plugins/content-loader/user-sets", json=body)
+    assert r.status_code == 200, r.text
+    assert r.json()["domain"] == origin
+
+
+def test_save_user_set_refuses_an_unknown_origin(client: TestClient) -> None:
+    body = {
+        "set_id": "conv-unknown",
+        "title": "Route test",
+        "language": "en",
+        "level": "A1",
+        "origin": "somewhere",
+        "lessons": [_user_lesson_payload("conv-unknown")],
+    }
+    r = client.post("/api/plugins/content-loader/user-sets", json=body)
+    assert r.status_code == 422, r.text
 
 
 def test_save_user_set_with_language_pair(client: TestClient) -> None:

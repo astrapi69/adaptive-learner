@@ -9,11 +9,11 @@ import { useTheme } from "../../hooks/ui/useTheme";
 import { isDarkTheme } from "../../lib/theme/themes";
 import { UI_LANGUAGES } from "../../lib/i18n/languages";
 import {
+  adoptLearner,
   clearLearnerState,
+  findRecoverableLearner,
   readLearnerState,
   setLanguage,
-  setProjectId,
-  setUserId,
 } from "../../lib/learning/learnerState";
 import { getStorage, resolveStorageMode } from "../../storage";
 import { docsHomeUrl, docsUrlForSlug } from "../../lib/help/help-routes";
@@ -75,20 +75,11 @@ export default function Landing() {
     const storageMode = resolveStorageMode();
 
     async function tryRecovery() {
-      const hint = await storage.users.findMostRecent();
-      if (cancelled || hint === null) return false;
-      try {
-        await storage.users.get(hint.userId);
-      } catch {
-        // Stale hint (user deleted out from under us, or
-        // a different mode wrote a non-resolvable id).
-        // Treat as no recovery; show landing.
-        return false;
-      }
-      if (cancelled) return false;
-      setUserId(hint.userId);
-      if (hint.projectId) setProjectId(hint.projectId);
-      if (hint.language) setLanguage(hint.language);
+      // ``null`` also covers a stale hint (user deleted out from under us, or
+      // a different mode wrote a non-resolvable id): show landing.
+      const learner = await findRecoverableLearner(storage.users);
+      if (cancelled || learner === null) return false;
+      adoptLearner(learner);
       // API-mode recovery is invisible (identity.yaml is
       // expected on every desktop install). Dexie-mode
       // recovery is the meaningful one - the user wiped

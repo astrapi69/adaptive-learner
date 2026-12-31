@@ -48,6 +48,9 @@ beforeEach(() => {
 describe("ExerciseHint reveal (#594, #4141)", () => {
   it("outside a sandbox: spends the XP cost and marks the hint as used", () => {
     render(<ExerciseHint exercise={FREE_TEXT} submitted={false} />);
+    expect(screen.getByTestId("exercise-hint-reveal")).toHaveTextContent(
+      "5 XP",
+    );
     fireEvent.click(screen.getByTestId("exercise-hint-reveal"));
     expect(spendXp).toHaveBeenCalledWith("learner-1", 5, "hint_revealed");
     expect(wasHintUsed("ex-hint")).toBe(true);
@@ -58,6 +61,10 @@ describe("ExerciseHint reveal (#594, #4141)", () => {
       <ExerciseSandboxProvider>
         <ExerciseHint exercise={FREE_TEXT} submitted={false} />
       </ExerciseSandboxProvider>,
+    );
+    // #4343 - the preview charges nothing, so the button names no price.
+    expect(screen.getByTestId("exercise-hint-reveal")).not.toHaveTextContent(
+      "XP",
     );
     fireEvent.click(screen.getByTestId("exercise-hint-reveal"));
     expect(screen.getByTestId("exercise-hint-hint-0")).toBeInTheDocument();

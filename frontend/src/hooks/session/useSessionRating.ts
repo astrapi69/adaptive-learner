@@ -9,6 +9,7 @@
 import { useState } from "react";
 import type { NavigateFunction } from "react-router";
 
+import { rateAndEndSession } from "../../application/session";
 import type { RatingValues } from "../../components/session/RatingDialog";
 import { getStorage } from "../../storage";
 import { notify } from "../../utils/notify";
@@ -42,13 +43,16 @@ export function useSessionRating({
     if (!session || submittingRating) return;
     setSubmittingRating(true);
     try {
-      await getStorage().session.rate(session.id, {
-        understanding: rating.understanding,
-        stress: rating.stress,
-        method_fit: rating.method_fit,
-        notes: rating.notes.length > 0 ? rating.notes : null,
-      });
-      await getStorage().session.end(session.id);
+      await rateAndEndSession(
+        session.id,
+        {
+          understanding: rating.understanding,
+          stress: rating.stress,
+          method_fit: rating.method_fit,
+          notes: rating.notes.length > 0 ? rating.notes : null,
+        },
+        { session: getStorage().session },
+      );
       notify.success(t("toast.session_ended", "Session ended."));
       setShowRating(false);
       navigate("/dashboard");

@@ -640,6 +640,9 @@ développeur à voir ce qui s'est passé sur votre appareil :
   complet des erreurs, tandis que les utilisateurs en production
   reçoivent des messages conviviaux. Vous pouvez le basculer dans les
   deux sens.
+  Tant qu'il est actif, les listes de contenu affichent aussi les
+  ensembles de test qu'un dépôt a masqués. Ils portent le badge
+  « Test ».
 - **Sonde de touchers et de viewport** - enregistre les positions des
   touchers et les changements de viewport dans un protocole persistant
   tant qu'elle est active, pour cerner des bugs d'affichage difficiles

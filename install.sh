@@ -12,7 +12,7 @@ set -e
 #    chmod +x install.sh && ./install.sh
 # ============================================================
 
-VERSION="${ADAPTIVE_LEARNER_VERSION:-v2.20.1}"
+VERSION="${ADAPTIVE_LEARNER_VERSION:-v2.20.2}"
 REPO="astrapi69/adaptive-learner"
 INSTALL_DIR="${ADAPTIVE_LEARNER_DIR:-$HOME/adaptive-learner}"
 
@@ -116,24 +116,13 @@ if [ ! -f .env ]; then
     echo -e "${YELLOW}Creating configuration...${NC}"
     cp .env.example .env
 
-    # Generate random secret key
-    SECRET=$(python3 -c "import secrets; print(secrets.token_hex(32))" 2>/dev/null || \
-             openssl rand -hex 32 2>/dev/null || \
-             head -c 32 /dev/urandom | xxd -p 2>/dev/null || \
-             echo "adaptive-learner-$(date +%s)-random")
-
-    if [[ "$OSTYPE" == "darwin"* ]]; then
-        sed -i '' "s/change-me-to-a-random-secret/$SECRET/" .env
-    else
-        sed -i "s/change-me-to-a-random-secret/$SECRET/" .env
-    fi
-
     echo -e "${GREEN}Configuration created.${NC}"
 fi
 
 # --- Read port from .env ---
-PORT=$(grep -E '^ADAPTIVE_LEARNER_PORT=' .env 2>/dev/null | cut -d= -f2 || echo "7880")
-PORT=${PORT:-7880}
+# The port docker-compose.prod.yml publishes; a value set in the shell wins there too.
+PORT=${ADAPTIVE_LEARNER_PUBLIC_PORT:-$(sed -nE "s/^ADAPTIVE_LEARNER_PUBLIC_PORT=[\"' ]*([0-9]+).*/\1/p" .env | tail -n 1)}
+PORT=${PORT:-8501}
 
 # --- Build and start ---
 echo ""

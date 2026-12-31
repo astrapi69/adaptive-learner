@@ -25,6 +25,7 @@ import {
   buildContentAvailability,
   filterAvailableSetId,
 } from "../../lib/content/browse/lifecycle/content-availability";
+import { subscribeContentChanged } from "../../lib/content/browse/lifecycle/content-change-event";
 import { loadReviewQueue } from "../../lib/review/review-queue";
 import { REVIEWS_CHANGED_EVENT } from "../../lib/review/reviewsChanged";
 import { getStorage } from "../../storage";
@@ -70,10 +71,13 @@ export default function ReviewQueueCard({ userId }: ReviewQueueCardProps) {
     const onFocus = () => void refresh();
     window.addEventListener(REVIEWS_CHANGED_EVENT, onReviewsChanged);
     window.addEventListener("focus", onFocus);
+    // #4349 - a set that arrives in the background brings its reviews.
+    const offContent = subscribeContentChanged(onReviewsChanged);
     return () => {
       cancelled = true;
       window.removeEventListener(REVIEWS_CHANGED_EVENT, onReviewsChanged);
       window.removeEventListener("focus", onFocus);
+      offContent();
     };
   }, [userId]);
 

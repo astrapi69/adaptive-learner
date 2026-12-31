@@ -8,11 +8,18 @@
  */
 
 import "@testing-library/jest-dom/vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import Discover from "./Discover";
+import { setDevModeEnabled } from "../../hooks/settings/useDevMode";
 import { PAGE_CONTAINER_CLASSES } from "../../shared/layout/PageContainer";
 import type { SearchableSet } from "../../lib/content/repos/search-index-loader";
 
@@ -132,6 +139,32 @@ describe("Discover page", () => {
     expect(screen.getByText("French A1")).toBeInTheDocument();
     expect(screen.getByTestId("discover-count")).toHaveTextContent("2 sets");
   });
+
+  it.each(["grid", "list"])(
+    "lists a hidden set with the test badge only in Developer Mode, %s view (#4419)",
+    async (view) => {
+      localStorage.setItem("adaptive-learner.content_view_mode", view);
+      const prefix = view === "grid" ? "discover-card" : "discover-list";
+      fetchAllIndicesMock.mockResolvedValue([
+        makeSet({ id: "es-a1", name: "Spanish A1" }),
+        makeSet({ id: "probe", name: "Probe set", visibility: "hidden" }),
+      ]);
+      renderDiscover();
+      await screen.findByText("Spanish A1");
+      expect(screen.queryByText("Probe set")).toBeNull();
+      expect(screen.getByTestId("discover-count")).toHaveTextContent("1 sets");
+
+      act(() => setDevModeEnabled(true));
+      expect(await screen.findByText("Probe set")).toBeInTheDocument();
+      expect(screen.getByTestId(`${prefix}-probe-test`)).toHaveTextContent(
+        "Test",
+      );
+      expect(screen.queryByTestId(`${prefix}-es-a1-test`)).toBeNull();
+
+      act(() => setDevModeEnabled(false));
+      expect(screen.queryByText("Probe set")).toBeNull();
+    },
+  );
 
   it("marks an already-downloaded set with the present badge", async () => {
     listSetsMock.mockResolvedValue({

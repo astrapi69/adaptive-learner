@@ -28,14 +28,14 @@
   "releases_url": "https://github.com/astrapi69/adaptive-learner/releases/latest",
   "docs_url": "https://github.com/astrapi69/adaptive-learner/blob/main/docs/help/en/install/docker-desktop.md",
   "update_check_enabled": true,
-  "app_version": "2.20.1",
+  "app_version": "2.20.2",
   "legacy_names": [
     "adaptive_learner"
   ],
   "cleanup_configs": [],
   "cleanup_search_paths": [],
   "deployment_mode": "image",
-  "image_reference": "ghcr.io/astrapi69/adaptive-learner:2.20.1",
+  "image_reference": "ghcr.io/astrapi69/adaptive-learner:2.20.2",
   "container_port": 8000,
   "container_volumes": {
     "adaptive-learner_adaptive-learner-data": "/app/data"

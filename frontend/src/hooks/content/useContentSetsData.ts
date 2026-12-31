@@ -37,6 +37,7 @@ import {
   readUserRepos,
   userRepoSource,
 } from "../../lib/content/repos/content-repos";
+import { isHiddenSet } from "../../lib/content/repos/search-index/hidden-sets";
 import { isDismissedSet } from "../../lib/content/browse/lifecycle/dismissed-sets";
 import { applyStoredStatuses } from "../../lib/content/browse/lifecycle/set-status-store";
 import {
@@ -57,6 +58,7 @@ import {
 } from "../../storage/content/retired-sets-noticed";
 import { USER_GENERATED_SOURCE } from "../../storage/types";
 import type { ContentSetEntry, ContentSetSource } from "../../storage/types";
+import { useDevMode } from "../settings/useDevMode";
 import { useI18n } from "../ui/useI18n";
 import { notify } from "../../utils/notify";
 
@@ -97,6 +99,7 @@ export interface ContentSetsData {
 /** Loads the set list and all the data the page composes around it. */
 export function useContentSetsData(): ContentSetsData {
   const { t, lang } = useI18n();
+  const devMode = useDevMode();
   const [sets, setSets] = useState<ContentSetEntry[]>([]);
   const [sources, setSources] = useState<ContentSetSource[]>([]);
   // #141 — per-domain book recommendations, fetched once from the
@@ -294,11 +297,9 @@ export function useContentSetsData(): ContentSetsData {
     try {
       const data = await getStorage().contentLoader.listSets();
       if (!mountedRef.current) return null;
-      // #1707 — filter reference/conformance fixtures the manifest marks
-      // ``visibility: "hidden"`` out of "Meine Inhalte", covering a set that
-      // may already have been downloaded/imported. The manifest value flows
-      // through ``asContentSetEntry``; absent ⇒ visible. Replaces the app-side
-      // ``hidden-sets.ts`` blocklist.
+      // #1707 — a set the manifest marks ``visibility: "hidden"`` stays out
+      // of "Meine Inhalte" even when it is downloaded, unless Developer Mode
+      // is on (#4419).
       // #1709 — sets the user explicitly deleted (dismissed-sets) are dropped
       // too while they are NOT cached: the source catalogue keeps advertising
       // them, so without this a bare Refresh restored every deleted set. A
@@ -309,7 +310,7 @@ export function useContentSetsData(): ContentSetsData {
       // being referentially stable between renders, so allocate a new array
       // only when an entry is actually removed.
       const dropped = (s: ContentSetEntry) =>
-        s.visibility === "hidden" ||
+        (!devMode && isHiddenSet(s)) ||
         (s.cached_version === null && isDismissedSet(s.source, s.id));
       const visible = data.sets.some(dropped)
         ? data.sets.filter((s) => !dropped(s))
@@ -349,7 +350,7 @@ export function useContentSetsData(): ContentSetsData {
         setRefreshing(false);
       }
     }
-  }, [t, lang]);
+  }, [t, lang, devMode]);
 
   useEffect(() => {
     void loadSets();

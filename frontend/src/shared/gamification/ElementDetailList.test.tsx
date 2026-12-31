@@ -47,4 +47,33 @@ describe("ElementDetailList", () => {
     expect(row).toHaveTextContent("Streak 0 · 3 errors");
     expect(row).toHaveTextContent("la libro");
   });
+
+  it.each([
+    { name: "wrong", lastAnswerCorrect: false, colour: "text-error" },
+    { name: "correct", lastAnswerCorrect: true, colour: "text-success" },
+  ])(
+    "colours a last answer that was $name with $colour (#4343)",
+    ({ lastAnswerCorrect, colour }) => {
+      render(
+        <ElementDetailList
+          items={[
+            {
+              id: "el-1",
+              element: "el libro",
+              tone: "warning",
+              statusLabel: "Due now",
+              metaLabel: "meta",
+              lastAnswer: "an answer",
+              lastAnswerCorrect,
+              correctAnswer: "the solution",
+            },
+          ]}
+          lastAnswerLabel="Your answer:"
+          correctLabel="Correct:"
+          emptyLabel="empty"
+        />,
+      );
+      expect(screen.getByText("an answer")).toHaveClass(colour);
+    },
+  );
 });

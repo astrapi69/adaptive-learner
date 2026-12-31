@@ -1153,9 +1153,9 @@ async function gotoTokenRoleField(page: Page): Promise<boolean> {
     // German, otherwise the default target treats "der"/"dem" as unknown
     // and only "in" (also an English preposition) gets a row.
     await page.getByTestId("create-lesson-target-lang").click();
-    await page.getByRole("option", {name: "German", exact: true}).click();
+    await page.getByRole("option", {name: "Deutsch", exact: true}).click();
     await expect(page.getByTestId("create-lesson-target-lang")).toContainText(
-        "German",
+        "Deutsch",
     );
     await page.getByTestId("create-lesson-next").click();
     // Step 2: one card whose front carries two articles and a preposition,

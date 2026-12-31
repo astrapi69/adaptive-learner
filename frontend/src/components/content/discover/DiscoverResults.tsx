@@ -74,6 +74,11 @@ export default function DiscoverResults({
     progress: t("discover.card.progress", "Downloading lessons"),
     reviewGenerated: t("discover.review.generated_badge", "Machine-made"),
     reviewReviewed: t("discover.review.reviewed_badge", "Reviewed"),
+    testSet: t("content.test_set.badge", "Test"),
+    testSetHint: t(
+      "content.test_set.hint",
+      "Test set: only listed in Developer Mode",
+    ),
   };
 
   const newBadgeLabel = t("discover.badge.new", "New");
@@ -111,6 +116,8 @@ export default function DiscoverResults({
           newBadge: newBadgeLabel,
           reviewGenerated: cardLabels.reviewGenerated,
           reviewReviewed: cardLabels.reviewReviewed,
+          testSet: cardLabels.testSet,
+          testSetHint: cardLabels.testSetHint,
         }}
       />
     );

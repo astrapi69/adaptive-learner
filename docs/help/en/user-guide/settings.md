@@ -568,6 +568,8 @@ what happened on your device:
   **OFF on Main**, so preview testers see full technical error detail
   while production users get friendly messages. You can flip it either
   way.
+  While it is on, "Discover" and "My content" also list test sets a
+  content repository has hidden. They carry a "Test" badge.
 - **Tap & viewport probe** - records tap positions and viewport changes
   into a persistent protocol while it is on, to pin down
   hard-to-reproduce display bugs. **Show measurement bar** shows or

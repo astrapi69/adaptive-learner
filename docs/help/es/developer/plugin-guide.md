@@ -150,7 +150,7 @@ Todas las especificaciones de hooks viven en
    evaluación paralela en el límite del ciclo (v1.5.0+, firstresult).
 6. `ai_complete_stream(...)` - variante en streaming que produce
    deltas de texto mediante SSE (v1.6.0+, firstresult).
-7. `recommend_method_switch(history, profile)` - devuelve una
+7. `recommend_method_switch(project_id, current_method, recent_ratings, profile)` - devuelve una
    recomendación de cambio o None.
 8. `on_session_complete(session, rating)` - efecto secundario
    broadcast; la gamificación y el seguimiento escuchan.

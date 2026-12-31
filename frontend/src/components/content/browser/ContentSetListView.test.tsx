@@ -367,3 +367,17 @@ describe("ContentSetListView", () => {
     });
   });
 });
+
+describe("ContentSetListView test badge (#4419)", () => {
+  it("marks a hidden set", () => {
+    renderList([entry({ id: "probe", visibility: "hidden" })]);
+    expect(screen.getByTestId("content-list-set-probe-test").textContent).toBe(
+      "Test",
+    );
+  });
+
+  it("leaves any other set unmarked", () => {
+    renderList([entry({ id: "probe" })]);
+    expect(screen.queryByTestId("content-list-set-probe-test")).toBeNull();
+  });
+});

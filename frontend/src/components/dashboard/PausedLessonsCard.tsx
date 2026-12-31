@@ -32,7 +32,7 @@ import { DashboardCard, DashboardCardTitle } from "@/shared/layout";
 import { Link } from "react-router";
 
 import { useI18n } from "../../hooks/ui/useI18n";
-import { useLessonProgressChangeTick } from "../../hooks/lesson/session/useLessonProgressChangeTick";
+import { useLearnerDataTick } from "../../hooks/learning/useLearnerDataTick";
 import {
   resolveLessonTitle,
   resolveSetTitle,
@@ -98,7 +98,7 @@ export default function PausedLessonsCard({ userId }: PausedLessonsCardProps) {
   // #3075 - re-read when a lesson row is written in this tab: the pause
   // that an in-app exit performs lands in the same commit this card
   // mounts in, so the mount-time read can predate it.
-  const progressTick = useLessonProgressChangeTick();
+  const dataTick = useLearnerDataTick();
 
   // Derived to stable primitive strings so the effect doesn't re-run on the
   // fresh ``t`` identity the i18n test mock returns each render.
@@ -202,7 +202,7 @@ export default function PausedLessonsCard({ userId }: PausedLessonsCardProps) {
     importedAnalysisLabel,
     lessonFallbackLabel,
     lessonPartTemplate,
-    progressTick,
+    dataTick,
   ]);
 
   // Still loading — render nothing to avoid layout shift.

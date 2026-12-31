@@ -48,6 +48,8 @@ const LABELS: DiscoverListLabels = {
   newBadge: "New",
   reviewGenerated: "Maschinell erstellt",
   reviewReviewed: "Durchgesehen",
+  testSet: "Test",
+  testSetHint: "Only in Developer Mode",
 };
 
 function renderList(

@@ -15,7 +15,7 @@
 
 $ErrorActionPreference = "Stop"
 
-$Version = if ($env:ADAPTIVE_LEARNER_VERSION) { $env:ADAPTIVE_LEARNER_VERSION } else { "v2.20.1" }
+$Version = if ($env:ADAPTIVE_LEARNER_VERSION) { $env:ADAPTIVE_LEARNER_VERSION } else { "v2.20.2" }
 $Repo = "astrapi69/adaptive-learner"
 $InstallDir = if ($env:ADAPTIVE_LEARNER_DIR) { $env:ADAPTIVE_LEARNER_DIR } else { Join-Path $HOME "adaptive-learner" }
 
@@ -91,16 +91,16 @@ Set-Location $InstallDir
 if (-not (Test-Path ".env")) {
     Write-Host "Creating configuration..." -ForegroundColor Yellow
     Copy-Item ".env.example" ".env"
-    $bytes = New-Object byte[] 32
-    [System.Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
-    $secret = -join ($bytes | ForEach-Object { "{0:x2}" -f $_ })
-    (Get-Content ".env") -replace "change-me-to-a-random-secret", $secret | Set-Content ".env"
     Write-Host "Configuration created." -ForegroundColor Green
 }
 
 # --- Read port from .env ---
-$port = (Select-String -Path ".env" -Pattern "^ADAPTIVE_LEARNER_PORT=" | Select-Object -First 1).Line -replace "^ADAPTIVE_LEARNER_PORT=", ""
-if (-not $port) { $port = "7880" }
+# The port docker-compose.prod.yml publishes; a value set in the shell wins there too.
+$port = $env:ADAPTIVE_LEARNER_PUBLIC_PORT
+if (-not $port) {
+    $entry = Select-String -Path ".env" -Pattern "^ADAPTIVE_LEARNER_PUBLIC_PORT=[`"' ]*(\d+)" | Select-Object -Last 1
+    $port = if ($entry) { $entry.Matches[0].Groups[1].Value } else { "8501" }
+}
 
 # --- Build and start ---
 Write-Host ""

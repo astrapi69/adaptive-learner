@@ -40,7 +40,7 @@ export function NavModeBadge({ mode }: { mode: string }) {
         mode === "ai-augmented"
           ? t(
               "nav.mode_badge_tooltip_ai",
-              "AI provider configured - exercises use AI for distractors + hints. Tap to browse content sets.",
+              "AI provider configured - exercises use AI for wrong answers + hints. Tap to browse content sets.",
             )
           : t(
               "nav.mode_badge_tooltip_content",

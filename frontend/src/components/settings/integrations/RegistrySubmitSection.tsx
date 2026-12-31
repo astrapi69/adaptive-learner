@@ -56,6 +56,7 @@ import {
   registryEditUrl,
   registryEntryJson,
 } from "../../../lib/content/repos/registry-submission";
+import { listableSets } from "../../../lib/content/repos/search-index/hidden-sets";
 import type { RegistryEntry } from "../../../lib/content/repos/registry-types";
 import {
   SEARCH_INDEX_FILE,
@@ -129,7 +130,9 @@ async function readIndexMeta(
     );
     const data: unknown = JSON.parse(raw);
     return {
-      languages: languagePairs(parseSearchIndex(data, source, source)),
+      languages: languagePairs(
+        listableSets(parseSearchIndex(data, source, source), false),
+      ),
       schemaVersion: indexSchemaVersion(data),
     };
   } catch {

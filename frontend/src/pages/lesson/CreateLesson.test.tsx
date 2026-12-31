@@ -103,9 +103,9 @@ describe("CreateLesson — metadata step", () => {
     // shadcn/Radix Selects — a legitimate knowledge-domain pair
     // (e.g. the ki-einsteiger set: de -> de).
     await user.click(screen.getByTestId("create-lesson-source-lang"));
-    await user.click(await screen.findByRole("option", { name: "English" }));
+    await user.click(await screen.findByRole("option", { name: "Englisch" }));
     await user.click(screen.getByTestId("create-lesson-target-lang"));
-    await user.click(await screen.findByRole("option", { name: "English" }));
+    await user.click(await screen.findByRole("option", { name: "Englisch" }));
     // A same-language pair is no longer a blocking error.
     expect(
       screen.queryByTestId("create-lesson-same-language-error"),
@@ -410,7 +410,7 @@ describe("CreateLesson — same-language is allowed (#1715, knowledge domains)",
     expect(
       screen.queryByTestId("create-lesson-same-language-hint"),
     ).not.toBeInTheDocument();
-    await pickBoth("English");
+    await pickBoth("Englisch");
     // A neutral, live hint — NOT a blocking error alert.
     const hint = screen.getByTestId("create-lesson-same-language-hint");
     expect(hint).toBeInTheDocument();
@@ -422,7 +422,7 @@ describe("CreateLesson — same-language is allowed (#1715, knowledge domains)",
 
   it("does NOT mark the language selects as aria-invalid when they match", async () => {
     renderPage();
-    await pickBoth("English");
+    await pickBoth("Englisch");
     expect(screen.getByTestId("create-lesson-target-lang")).not.toHaveAttribute(
       "aria-invalid",
       "true",
@@ -436,12 +436,14 @@ describe("CreateLesson — same-language is allowed (#1715, knowledge domains)",
   it("hides the hint once the languages differ again", async () => {
     const user = userEvent.setup();
     renderPage();
-    await pickBoth("English");
+    await pickBoth("Englisch");
     expect(
       screen.getByTestId("create-lesson-same-language-hint"),
     ).toBeInTheDocument();
     await user.click(screen.getByTestId("create-lesson-target-lang"));
-    await user.click(await screen.findByRole("option", { name: "French" }));
+    await user.click(
+      await screen.findByRole("option", { name: "Französisch" }),
+    );
     expect(
       screen.queryByTestId("create-lesson-same-language-hint"),
     ).not.toBeInTheDocument();
@@ -455,9 +457,9 @@ describe("CreateLesson — same-language is allowed (#1715, knowledge domains)",
       target: { value: "KI für Einsteiger" },
     });
     await user.click(screen.getByTestId("create-lesson-target-lang"));
-    await user.click(await screen.findByRole("option", { name: "German" }));
+    await user.click(await screen.findByRole("option", { name: "Deutsch" }));
     await user.click(screen.getByTestId("create-lesson-source-lang"));
-    await user.click(await screen.findByRole("option", { name: "German" }));
+    await user.click(await screen.findByRole("option", { name: "Deutsch" }));
     fireEvent.click(screen.getByTestId("create-lesson-next")); // → step 2
     expect(screen.getByTestId("create-lesson-step-2")).toBeInTheDocument();
     const addCard = (front: string, back: string) => {

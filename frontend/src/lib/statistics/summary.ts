@@ -110,8 +110,10 @@ export function buildLessonActivity(
 export interface WeakArea {
   elementKey: string;
   setId: string;
-  /** The learner's most recent wrong answer for this element. */
+  /** The learner's most recent answer for this element. */
   lastAnswer: string;
+  /** Whether that answer was correct: a wrong one resets the streak. */
+  lastAnswerCorrect: boolean;
   correctAnswer: string;
   errorCount: number;
   mastered: boolean;
@@ -141,6 +143,7 @@ export function topWeakAreas(
       elementKey: e.element_key,
       setId: e.set_id,
       lastAnswer: e.user_answer ?? "",
+      lastAnswerCorrect: e.correct_streak > 0,
       correctAnswer: e.correct_answer ?? "",
       errorCount: e.error_count,
       mastered: e.mastered,
