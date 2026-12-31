@@ -54,10 +54,10 @@ issues:
     checked: 2026-12-25
   adaptive-learner#4253:
     summary: "content: import Anki .apkg decks (basic and cloze notes, images)"
-    waits: decision
-    detail: "Deliberately deferred (P4); reading the current Anki export format needs a zstd decoder, a new dependency that is the owner's call."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4253
-    checked: 2026-12-25
+    waits: nothing
+    detail: "Deliberately deferred (P4). Decided 2026-12-31: a first stage without a new dependency reads the legacy export only and refuses the current format with a note; a zstd decoder comes only on demand."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4253#issuecomment-8251182070
+    checked: 2026-12-31
   adaptive-learner#3927:
     summary: "pattern drill: a cloze with worked examples, answered by typing or word tiles"
     waits: external
@@ -72,10 +72,10 @@ issues:
     checked: 2026-12-31
   adaptive-learner#3875:
     summary: "ER diagrams need a zoom and pan viewer instead of horizontal scroll"
-    waits: decision
-    detail: "Built and green as draft PR #4213 (16 of 18 diagrams in a viewer, all whole in the 16 measurements); it waits for the owner's check on a device and his word on one deviation: the viewer moves Material's rendered diagram into its stage instead of rendering the source itself."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3875#issuecomment-7993310453
-    checked: 2026-12-23
+    waits: external
+    detail: "Built as draft PR #4213 (16 of 18 diagrams in a viewer). The owner accepted its one deviation on 2026-12-31; it gets develop merged in and a new run, then waits for his check on a device."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3875#issuecomment-8251181560
+    checked: 2026-12-31
   adaptive-learner#3853:
     summary: "maximum lesson length rule with a justified exception, in the engine"
     waits: nothing
@@ -91,10 +91,10 @@ issues:
     blocked_by: [adaptive-learner#3853]
   adaptive-learner#3783:
     summary: "the visual suite has no phone"
-    waits: decision
-    detail: "#4013 gave three surfaces their touch images; whether the assessment swipe hint and a Mac profile get images, and the rest moves to the device checklist, is the owner's call."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3783#issuecomment-7239142200
-    checked: 2026-12-23
+    waits: nothing
+    detail: "Decided 2026-12-31: images for the assessment swipe hint, the Mac keys and, if a probe run shows the override works, the safe area; the standalone state goes to the device checklist; then it closes."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3783#issuecomment-8251181299
+    checked: 2026-12-31
 
   adaptive-learner#3733:
     summary: "image-size runners move to ubuntu-26.04 once it is GA"
@@ -149,14 +149,14 @@ issues:
 
   adaptive-learner-content-template#118:
     summary: "schema lock for the content repositories (option A)"
-    waits: decision
-    detail: "The lock would let content use the tiles mode after the next app release, before the app shows its word bank (#3927); whether tiles stays held back until then is the owner's call."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/118
-    checked: 2026-12-26
+    waits: nothing
+    detail: "Decided 2026-12-31: build option A against the newest app release. In progress (cc): the template first, then the copies."
+    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/118#issuecomment-8251181019
+    checked: 2026-12-31
 
   learn-content-engine#298:
     summary: "dev dependency updates, the vitest major as its own pull request"
-    waits: decision
-    detail: "#299 and #300 are merged: 4 of 32 findings are left, none critical, none in what the published package depends on. Whether mermaid 13 comes now or the four wait for a typedoc release, and whether the 100% coverage sentence in CONTRIBUTING follows the measurement, is the owner's call."
-    evidence: https://github.com/astrapi69/learn-content-engine/issues/298#issuecomment-8247992303
+    waits: nothing
+    detail: "Decided 2026-12-31: the coverage sentence follows the measurement and the measured values become thresholds checked in CI, in its own pull request; the 4 findings left of 32 wait for a typedoc release that accepts minimatch 11."
+    evidence: https://github.com/astrapi69/learn-content-engine/issues/298#issuecomment-8251181814
     checked: 2026-12-31
