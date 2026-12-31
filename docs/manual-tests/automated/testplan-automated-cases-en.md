@@ -529,14 +529,24 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0667 | The notice about corrected lessons appears only when old review cards are there (#2161) | `e2e/dexie/recovery-notice.spec.ts` :: `TC-0667, TC-0668, TC-0670, TC-0674: the notice counts the old cards per set, and relinking keeps every card` |
+| TC-0668 | The notice names the number of affected cards per set and offers a backup (#2161) | `e2e/dexie/recovery-notice.spec.ts` :: `TC-0667, TC-0668, TC-0670, TC-0674: the notice counts the old cards per set, and relinking keeps every card`<br>`e2e/dexie/recovery-notice.spec.ts` :: `TC-0669, TC-0675: a backup from before brings the old cards and the notice back` |
+| TC-0669 | "Export backup" in the notice saves the same kind of file as Settings and names it (#2161) | `e2e/dexie/recovery-notice.spec.ts` :: `TC-0669, TC-0675: a backup from before brings the old cards and the notice back` |
+| TC-0670 | Relinking says how many cards it moved, and the notice for the set is gone (#2161) | `e2e/dexie/recovery-notice.spec.ts` :: `TC-0667, TC-0668, TC-0670, TC-0674: the notice counts the old cards per set, and relinking keeps every card`<br>`backend/tests/test_element_errors_router.py` :: `test_remap_rewrites_orphaned_key`<br>`e2e/dexie/recovery-notice.spec.ts` :: `an item missed again after the correction keeps its new card, the old one is archived (#4424)` |
 | TC-0671 | A second recovery changes nothing and the notice stays away | `frontend/src/lib/content/recovery/jkz-recovery-service.test.ts` :: `restore is a no-op when nothing is applicable (idempotent flow)`<br>`frontend/src/lib/content/recovery/jkz-recovery.test.ts` :: `ignores rows already on the NEW key (nothing to do) and unrelated rows`<br>`frontend/src/components/recovery/RecoveryNotice.test.tsx` :: `renders nothing when no recoverable state is detected` |
+| TC-0672 | Cards that fit no exercise any more are named with their number and stay unchanged (#2161) | `e2e/dexie/recovery-notice.spec.ts` :: `TC-0672, TC-1076: cards the lesson no longer has are counted and left alone` |
+| TC-0673 | "Start set fresh" asks first and removes progress and cards of that set only (#2161) | `e2e/dexie/recovery-notice.spec.ts` :: `TC-0673: starting a set fresh asks first and touches only that set` |
+| TC-0674 | After relinking every card keeps its own history, and none is there twice (#2161) | `e2e/dexie/recovery-notice.spec.ts` :: `TC-0667, TC-0668, TC-0670, TC-0674: the notice counts the old cards per set, and relinking keeps every card`<br>`backend/tests/test_element_errors_router.py` :: `test_remap_skips_when_target_exists_no_double_map` |
+| TC-0675 | A backup from before the relinking brings the old cards and the notice back, and they can be relinked again (#4424) | `e2e/dexie/recovery-notice.spec.ts` :: `TC-0669, TC-0675: a backup from before brings the old cards and the notice back`<br>`e2e/dexie/recovery-notice.spec.ts` :: `an item missed again after the correction keeps its new card, the old one is archived (#4424)` |
 | TC-0677 | The notice and the result of the recovery appear in the language of the app (#2161) | `frontend/src/data/i18n/recovery-parity.test.ts` :: `${lang} does not fall back to the English text`<br>`frontend/src/components/recovery/RecoveryNotice.test.tsx` :: `names in the %s app the set %s as %s (#4348)` |
+| TC-1076 | "Got it" keeps the notice away until more cards are affected (#4365) | `e2e/dexie/recovery-notice.spec.ts` :: `TC-0672, TC-1076: cards the lesson no longer has are counted and left alone` |
 
 ### Download Visibility (Dexie mode, #1709 / #1719 / #1731) (TS-0093)
 
 | TC | What is checked | Test |
 |----|----|----|
 | TC-0686 | A deleted set does not come back after a refresh (#1719) | `e2e/dexie/content-delete-refresh.spec.ts` :: `download, delete, refresh: the set stays gone; control set stays` |
+| TC-0687 | A set downloaded from a source that is not connected stays under "My content" (#1731) | `e2e/dexie/set-short-link.spec.ts` :: `TC-0687: a set downloaded without adding its repo stays in My content (#1731)`<br>`frontend/src/storage/content/content-loader-dexie.test.ts` :: `surfaces a cached set whose source is not configured (#1731)` |
 | TC-0688 | Book recommendations come only from the repositories in the shared registry (#1717) | `frontend/src/lib/content/media/book-recommendations.test.ts` :: `never requests books.yaml from the official repo root (removed in content#149)`<br>`frontend/src/lib/content/media/book-recommendations.test.ts` :: `requests books.yaml ONLY from registry entries flagged books: true, at the pinned ref` |
 
 ### Delete Single Lesson (#2064) (TS-0094)

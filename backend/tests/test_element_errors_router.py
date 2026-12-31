@@ -425,6 +425,23 @@ def test_remap_skips_when_target_exists_no_double_map(
     assert _keys(client, user_id) == ["こんにちは", "こんにちは (konnichiwa)"]
 
 
+def test_superseded_old_row_leaves_the_list_and_the_new_row_stays(
+    client: TestClient,
+    user_id: str,
+) -> None:
+    """#4424: relinking archives the old row the remap had to skip."""
+    base = f"/api/users/{user_id}/element-errors"
+    _record(client, user_id, element_key="こんにちは")
+    old = client.get(base).json()[0]
+    _record(client, user_id, element_key="こんにちは (konnichiwa)")
+    assert client.post(f"{base}/remap", json={"remaps": [_REMAP]}).json()["skipped"] == 1
+    r = client.post(
+        f"{base}/retire-unservable", json={"row_ids": [old["id"]], "reason": "superseded"}
+    )
+    assert r.json() == {"retired": 1}
+    assert _keys(client, user_id) == ["こんにちは (konnichiwa)"]
+
+
 def test_remap_is_atomic_on_mid_batch_failure(
     client: TestClient,
     user_id: str,
