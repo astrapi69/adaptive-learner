@@ -45,17 +45,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0502 | Beides im Browser-Modus wiederholen (Einstellungen > Daten > Speichermodus): gleiches Verhalten | | | |
 | TC-0916 | Den Zeitraum auf „7 Tage" stellen: eine vor mehr als 7 Tagen pausierte Lektion fehlt auf der Dashboard-Karte der pausierten Lektionen, ist aber nicht aufgegeben: geöffnet, setzt sie an ihrer Position mit ihren Antworten fort (#3360; die Pause-Zeit per Gerätedatum oder Backup-Datei zurückdatieren) | | | |
 
-### TS-0067 Position + Navigation im Set (#2793)
-
-> TC-0505 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0503 | In einer Lektion aus einem Set steht oben „Lektion N von M" mit der richtigen Nummer | | | |
-| TC-0504 | Der Pfeil nach links öffnet die VORIGE Lektion des Sets; der Pfeil nach rechts die nächste | | | |
-| TC-0506 | Nach dem Sprung zeigt die Anzeige die neue Position | | | |
-| TC-0507 | Bei einer Einzel-Lektion ohne Set (z. B. eigene Lektion) fehlt die Positionszeile vollständig | | | |
-
 ### TS-0068 Erstanzeige: keine Sprachmischung (#2796)
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
@@ -88,19 +77,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0521 | Ein Set, das in „Meine Inhalte" als „Abgeschlossen" oder „Zurückgestellt" markiert war, steht nach dem Reset wieder unter „Aktiv" (Statusfilter in „Meine Inhalte"); das Dashboard führt es unter „Weitermachen" wieder als begonnenes Set, nicht als erledigt | | | |
 | TC-0522 | Dashboard: XP-Stand und Abzeichen sind nach dem Reset unverändert | | | |
 | TC-0523 | Beides prüfen: Desktop-App (API-Modus) und Browser-Modus ohne Server (Dexie) - der Reset schreibt in beide Speicher | | | |
-
-### TS-0071 Set-Seite: Lektionsliste + Fortschritt (#2793 Stufen 2-3)
-
-> TC-0530, TC-0531 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0524 | Eine Set-Seite öffnen (/content/set/<id> oder über einen geteilten Link): unter den Set-Angaben steht die Liste ALLER Lektionen mit Nummer | | | |
-| TC-0525 | Rechts oben an der Liste steht „{x} von {y} Lektionen abgeschlossen" | | | |
-| TC-0526 | Abgeschlossene Lektionen zeigen ein grünes Häkchen plus ihre Punktzahl; die erste unfertige trägt die Marke „Hier weitermachen" (#2935) | | | |
-| TC-0527 | Ein Klick auf eine beliebige Zeile öffnet genau diese Lektion - auch eine weit zurückliegende | | | |
-| TC-0528 | In einer laufenden Lektion ist der Set-Name in der Kopfzeile anklickbar und führt auf ebendiese Liste | | | |
-| TC-0529 | Ohne angemeldeten Lernfortschritt erscheint die Liste trotzdem, nur ohne Markierungen | | | |
 
 ### TS-0072 Zusammenfassung: Alle Antworten mit Frage (#2807)
 
@@ -152,11 +128,11 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0076 Lektion verlassen führt zum Set (#2811)
 
+> TC-0560 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0559 | In einer Set-Lektion pausieren und verlassen: die App landet auf der SET-Seite mit der Lektionsliste, nicht auf „Meine Inhalte" | | | |
-| TC-0560 | Nach der Zusammenfassung „Verlassen": ebenfalls die Set-Seite - die gerade beendete Lektion ist dort als abgeschlossen markiert | | | |
-| TC-0561 | Eine Lektion ohne Set (eigene Lektion, Einzelimport) landet weiterhin auf „Meine Inhalte" | | | |
 
 ### TS-0077 Ergebnis als Bild teilen (#2813)
 

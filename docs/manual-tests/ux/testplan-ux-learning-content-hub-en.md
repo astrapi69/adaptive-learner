@@ -45,17 +45,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0502 | Repeat both in browser mode (Settings > Data > storage mode): same behaviour | | | |
 | TC-0916 | Set the window to "7 days": a lesson paused more than 7 days ago is missing from the paused-lessons card on the Dashboard, but it is not abandoned: opened, it resumes at its position with its answers (#3360; backdate the pause via the device date or a backup file) | | | |
 
-### TS-0067 Position + Navigation in Set (#2793)
-
-> TC-0505 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0503 | Inside a lesson from a set, the header shows "Lesson N of M" with the correct number | | | |
-| TC-0504 | The left arrow opens the PREVIOUS lesson of the set; the right arrow the next one | | | |
-| TC-0506 | After jumping, the readout shows the new position | | | |
-| TC-0507 | For a standalone lesson without a set (e.g. an own lesson) the position row is absent entirely | | | |
-
 ### TS-0068 First Display: No Language Mix (#2796)
 
 | TC | Step | Expected Result | OK | BUG |
@@ -88,19 +77,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0521 | A set marked "Completed" or "Deferred" in My Content is listed under "Active" again after the reset (status filter in My Content); the dashboard's "Continue Learning" shows it as a started set again, not as done | | | |
 | TC-0522 | Dashboard: XP and badges are unchanged after the reset | | | |
 | TC-0523 | Check both: desktop app (API mode) and browser mode without a server (Dexie) - the reset writes to both stores | | | |
-
-### TS-0071 Set Page: Lesson List + Progress (#2793 Stages 2-3)
-
-> TC-0530, TC-0531 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0524 | Open a set page (/content/set/<id> or via a shared link): below the set details, ALL lessons are listed with their number | | | |
-| TC-0525 | The list header shows "{x} of {y} lessons completed" | | | |
-| TC-0526 | Completed lessons show a green checkmark plus their score; the first unfinished one carries the "Continue here" marker (#2935) | | | |
-| TC-0527 | Clicking any row opens exactly that lesson - including one far back in the set | | | |
-| TC-0528 | Inside a running lesson the set name in the header is clickable and leads to that same list | | | |
-| TC-0529 | With no recorded progress the list still appears, just without markers | | | |
 
 ### TS-0072 Summary: All Answers with Question (#2807)
 
@@ -152,11 +128,11 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0076 Leaving Lesson Leads to Set (#2811)
 
+> TC-0560 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0559 | Pause and leave a set lesson: the app lands on the SET page with the lesson list, not on "My content" | | | |
-| TC-0560 | "Exit" after the summary: the set page too - the lesson just finished is marked completed there | | | |
-| TC-0561 | A lesson without a set (own lesson, standalone import) still lands on "My content" | | | |
 
 ### TS-0077 Share Result as Image (#2813)
 

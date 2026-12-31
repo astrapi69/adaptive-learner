@@ -349,7 +349,10 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0503 | A lesson of a set shows its number and the number of lessons (#2793) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0503, TC-0504, TC-0506, TC-0528: the arrows step through the set, the position follows, the set name leads to the list` |
+| TC-0504 | The left arrow opens the previous lesson of the set, the right arrow the next (#2793) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0503, TC-0504, TC-0506, TC-0528: the arrows step through the set, the position follows, the set name leads to the list` |
 | TC-0505 | The first lesson has no back arrow, the last one no forward arrow, and the position readout stays (#2793) | `frontend/src/components/lesson/chrome/LessonHeader.test.tsx` :: `omits the backward link on the first lesson, keeps the readout`<br>`frontend/src/components/lesson/chrome/LessonHeader.test.tsx` :: `omits the forward link on the last lesson`<br>`frontend/src/lib/lesson/set-position.test.ts` :: `reports index, total and both neighbours on the %s lesson` |
+| TC-0506 | After a step to a neighbour the position shows the new number (#2793) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0503, TC-0504, TC-0506, TC-0528: the arrows step through the set, the position follows, the set name leads to the list` |
 
 ### Evaluation at Set End (#2792) (TS-0069)
 
@@ -367,6 +370,12 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0524 | The set page lists every lesson with its number (#2793) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0524 to TC-0527, TC-0529: the set page lists every lesson and marks what is done and where to go on` |
+| TC-0525 | The list names how many lessons are completed (#2793) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0524 to TC-0527, TC-0529: the set page lists every lesson and marks what is done and where to go on` |
+| TC-0526 | Completed lessons carry a check mark and their score, the first unfinished one "Continue here" (#2935) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0524 to TC-0527, TC-0529: the set page lists every lesson and marks what is done and where to go on`<br>`frontend/src/pages/content/SetDeepLink.test.tsx` :: `marks a completed lesson row with a done indicator` |
+| TC-0527 | A click on any row opens exactly that lesson, a finished one too (#2793) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0524 to TC-0527, TC-0529: the set page lists every lesson and marks what is done and where to go on` |
+| TC-0528 | The set name in the header of a running lesson leads to the list (#2793) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0503, TC-0504, TC-0506, TC-0528: the arrows step through the set, the position follows, the set name leads to the list`<br>`frontend/src/components/lesson/chrome/LessonHeader.test.tsx` :: `links the set title to the set's lesson list when a route is given (#2793)` |
+| TC-0529 | Without any progress the list appears without marks of finished lessons (#2793) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0524 to TC-0527, TC-0529: the set page lists every lesson and marks what is done and where to go on` |
 | TC-0530 | Start learning opens the first unfinished lesson (#2935) | `frontend/src/pages/content/SetDeepLink.test.tsx` :: `resumes at the first unfinished lesson instead of restarting at lesson 1` |
 | TC-0531 | When every lesson is completed, Start learning opens lesson 1 again | `frontend/src/pages/content/SetDeepLink.test.tsx` :: `falls back to lesson 1 on Start once every lesson is completed` |
 
@@ -768,3 +777,9 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC | What is checked | Test |
 |----|----|----|
 | TC-0024 | The first lesson cannot be moved further up and the last cannot be moved further down (#2172) | `frontend/src/components/content/lessons/SetLessonList.test.tsx` :: `disables Up on the first row and Down on the last (edge behaviour)` |
+
+### Leaving Lesson Leads to Set (#2811) (TS-0076)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0560 | Leaving the summary leads to the set page, where the lesson is marked as completed (#2811) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0560: leaving the summary leads to the set page, with the lesson marked as done` |
