@@ -31,7 +31,7 @@ issues:
   adaptive-learner#4357:
     summary: "manual test plan: keep only what needs a person"
     waits: nothing
-    detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection, deleting lessons, disconnecting a source and the notice about corrected lessons are done, the other groups follow."
+    detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection, deleting lessons and disconnecting a source are done, the other groups follow."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4357
     checked: 2026-12-30
   adaptive-learner#4342:
@@ -67,9 +67,9 @@ issues:
   adaptive-learner#4313:
     summary: "pinned tests, the rest: class strings, tuning values, ids that are gone"
     waits: nothing
-    detail: "Follow-up of the audit #4304; the issue lists each finding with its fix. Fix a finding when its file is touched anyway."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4313
-    checked: 2026-12-26
+    detail: "Follow-up of the audit #4304; the issue lists each finding with its fix. #4423 works on it, not merged yet."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4423
+    checked: 2026-12-31
   adaptive-learner#3875:
     summary: "ER diagrams need a zoom and pan viewer instead of horizontal scroll"
     waits: decision
@@ -154,29 +154,9 @@ issues:
     evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/118
     checked: 2026-12-26
 
-  adaptive-learner-content#268:
-    summary: "lessons above 18 minutes: check the estimate, then shorten"
-    waits: nothing
-    detail: "Check the estimate first, then shorten; split only once the learners' progress is settled; a justification only after an app release that knows the field."
-    evidence: https://github.com/astrapi69/adaptive-learner-content/issues/268
-    checked: 2026-12-26
-
-  alc-books#65:
-    summary: "lessons above 18 minutes: check the estimate, then shorten"
-    waits: nothing
-    detail: "Check the estimate first, then shorten; split only once the learners' progress is settled; a justification only after an app release that knows the field."
-    evidence: https://github.com/astrapi69/alc-books/issues/65
-    checked: 2026-12-26
-
   learn-content-engine#298:
     summary: "dev dependency updates, the vitest major as its own pull request"
-    waits: nothing
-    detail: "In progress (cc): first the fixes without a major version, then the vitest major on its own."
-    evidence: https://github.com/astrapi69/learn-content-engine/issues/298
-    checked: 2026-12-30
-  alc-programming#69:
-    summary: "a Rust basics set (German, B1, 10 lessons)"
-    waits: nothing
-    detail: "In progress since 2026-12-30 (cc). The programs are compiled once on a probe branch; the pull request goes to the owner."
-    evidence: https://github.com/astrapi69/alc-programming/issues/69
-    checked: 2026-12-30
+    waits: decision
+    detail: "#299 and #300 are merged: 4 of 32 findings are left, none critical, none in what the published package depends on. Whether mermaid 13 comes now or the four wait for a typedoc release, and whether the 100% coverage sentence in CONTRIBUTING follows the measurement, is the owner's call."
+    evidence: https://github.com/astrapi69/learn-content-engine/issues/298#issuecomment-8247992303
+    checked: 2026-12-31
