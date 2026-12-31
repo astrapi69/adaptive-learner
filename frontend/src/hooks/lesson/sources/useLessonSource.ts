@@ -42,7 +42,11 @@ import type {
   RunnerSource,
   RunnerSourceStatus,
 } from "../../../components/lesson/runner/types";
-import type { ElementAttempt, LessonStepResult } from "../../../storage/types";
+import type {
+  ContentLesson,
+  ElementAttempt,
+  LessonStepResult,
+} from "../../../storage/types";
 import type { LessonMode } from "../../../lib/learning/lessonModePref";
 import { configForMode } from "../../../lib/learning/lessonModeConfig";
 import {
@@ -57,6 +61,9 @@ import type { useLessonSetContext } from "../session/useLessonSetContext";
 interface UseLessonSourceOptions {
   /** The page's single ``useLesson`` instance. */
   lesson: UseLessonResult;
+  /** The lesson as the mode plays it (reverse mode transforms it); the
+   *  steps come from here. Defaults to the loaded lesson. */
+  played?: ContentLesson | null;
   /** The page's single ``useLessonFlowControl`` instance. */
   flowControl: UseLessonFlowControlResult;
   /** The page's set context (position, set title, neighbours) for the header. */
@@ -93,6 +100,7 @@ export interface LessonSource extends RunnerSource {
 /** The lesson as a ``RunnerSource`` plus lesson chrome callbacks. */
 export function useLessonSource({
   lesson,
+  played = lesson.lesson,
   flowControl,
   setContext,
   source,
@@ -103,7 +111,7 @@ export function useLessonSource({
   const { t } = useI18n();
   const navigate = useNavigate();
 
-  const steps = lesson.lesson?.steps ?? [];
+  const steps = played?.steps ?? [];
   const total = steps.length;
   const index = lesson.currentStepIndex;
   const status: RunnerSourceStatus =

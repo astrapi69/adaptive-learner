@@ -15,8 +15,6 @@ import { useParams } from "react-router";
 
 import { LessonRunner, LESSON_POLICY } from "../../components/lesson/runner";
 import { useLessonRun } from "../../hooks/lesson/useLessonRun";
-import { maybeReverseLesson } from "../../lib/reverse/reverse-lesson";
-import { configForMode } from "../../lib/learning/lessonModeConfig";
 import type { LessonMode } from "../../lib/learning/lessonModePref";
 import { readDefaultLessonMode } from "../../lib/learning/lessonModePref";
 
@@ -52,7 +50,7 @@ export default function LessonPage() {
     readDefaultLessonMode(),
   );
   const run = useLessonRun({ source, setId, filename, lessonMode });
-  const { lessonResult, flowControl, sourceResult, autoRead } = run;
+  const { lessonResult, played, flowControl, sourceResult, autoRead } = run;
 
   const statusKind = resolveLessonStatusKind(
     source,
@@ -63,12 +61,8 @@ export default function LessonPage() {
   );
   if (statusKind)
     return <LessonStatusView kind={statusKind} error={lessonResult.error} />;
-  if (lessonResult.lesson === null) return null;
+  if (lessonResult.lesson === null || played === null) return null;
 
-  const played = maybeReverseLesson(
-    lessonResult.lesson,
-    configForMode(lessonMode).cardDirection,
-  ) as NonNullable<typeof lessonResult.lesson>;
   const step = sourceResult.step;
 
   return (
