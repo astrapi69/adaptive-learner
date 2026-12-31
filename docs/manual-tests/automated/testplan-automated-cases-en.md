@@ -66,8 +66,21 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC-0165 | At the start of a lesson the game mode hint appears with "Turn on" and a close control (#2844) | `frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `shows while playful mode is off and the hint is not dismissed`<br>`frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `'Turn on' enables the mode, hides the banner, and stops future hints`<br>`frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `the close control dismisses permanently without enabling the mode`<br>`e2e/dexie/toast-above-run-footer.spec.ts` :: `a toast raised during a run does not cover the footer, and a tap closes it` |
 | TC-0166 | Turning game mode on from the banner enables it, shows a toast and hides the banner (#2844) | `frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `'Turn on' enables the mode, hides the banner, and stops future hints`<br>`e2e/dexie/toast-above-run-footer.spec.ts` :: `a toast raised during a run does not cover the footer, and a tap closes it`<br>`frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `reflects an already-enabled playful mode` |
 | TC-0167 | A dismissed game mode banner stays away and game mode stays off (#2844) | `frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `the close control dismisses permanently without enabling the mode`<br>`frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `renders nothing once dismissed` |
+| TC-0168 | In game mode every right answer is praised and a perfect lesson brings confetti, even with the intensity set to subtle (#2844) | `e2e/dexie/game-mode.spec.ts` :: `TC-0168, TC-0172, TC-0173, TC-0174, TC-0176: it reacts to each answer, and every right answer is praised` |
 | TC-0169 | Reduced motion keeps the feedback subtle even in game mode | `frontend/src/lib/feedback/feedbackPref.test.ts` :: `reduced motion still wins over playful mode`<br>`frontend/src/lib/feedback/feedbackPref.test.ts` :: `confetti + milestones allowed for normal/enthusiastic, not subtle`<br>`frontend/src/lib/feedback/feedbackPref.test.ts` :: `subtle never praises a correct answer` |
 | TC-0170 | Without game mode the chosen feedback level applies | `frontend/src/lib/feedback/feedbackPref.test.ts` :: `keeps the stored level when playful mode is off`<br>`frontend/src/lib/feedback/feedbackPref.test.ts` :: `uses the stored level when reduced motion is not requested` |
+
+### Learning Spark Mascot (#2849, only with active game mode) (TS-0025)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0172 | The companion stands next to the progress bar in game mode only and is named for screen readers (#2849) | `e2e/dexie/game-mode.spec.ts` :: `TC-0168, TC-0172, TC-0173, TC-0174, TC-0176: it reacts to each answer, and every right answer is praised` |
+| TC-0173 | After a right answer the companion hops with a happy face and comes to rest again (#2849) | `e2e/dexie/game-mode.spec.ts` :: `TC-0168, TC-0172, TC-0173, TC-0174, TC-0176: it reacts to each answer, and every right answer is praised` |
+| TC-0174 | After a wrong answer the companion wiggles and says nothing (#2849) | `e2e/dexie/game-mode.spec.ts` :: `TC-0168, TC-0172, TC-0173, TC-0174, TC-0176: it reacts to each answer, and every right answer is praised` |
+| TC-0176 | At the end of the lesson the companion is larger, celebrates and praises in a bubble that goes away by itself (#2849) | `e2e/dexie/game-mode.spec.ts` :: `TC-0168, TC-0172, TC-0173, TC-0174, TC-0176: it reacts to each answer, and every right answer is praised` |
+| TC-0177 | With reduced motion the face changes and nothing hops or wiggles (#2849) | `e2e/dexie/game-mode.spec.ts` :: `TC-0177: with reduced motion the face changes and nothing moves` |
+| TC-0178 | In an exam the companion does not react to right or wrong; it celebrates each quarter of the way, whatever the answers were (#2849, #2875) | `e2e/dexie/game-mode.spec.ts` :: `TC-0178, TC-0191, TC-0209: an exam gives nothing away before its end and earns no streak bonus` |
+| TC-0179 | At 320 px the row next to the progress bar wraps and nothing overlaps or is cut off (#2849) | `e2e/dexie/game-mode.spec.ts` :: `TC-0179: on a phone the row wraps and nothing covers the progress bar` |
 
 ### Mascot Variants (#2861, color worlds of Learning Spark) (TS-0026)
 
@@ -79,15 +92,44 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0186 | The switch for the game mode sounds is off at first and has a hint (#2875) | `e2e/dexie/game-mode.spec.ts` :: `TC-0186, TC-0192, TC-0194, TC-0195, TC-0196: the feedback card and the sound switch follow game mode at once` |
 | TC-0187 | The question about sound in game mode appears only until it is answered (#2875) | `frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `offer 'yes' enables sounds; 'later' only dismisses`<br>`frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `an answered offer never returns` |
 | TC-0188 | "Turn on with sound" in the lesson start hint enables game mode and its sounds in one click (#2875) | `frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `enables game mode AND its sounds in one click`<br>`frontend/src/components/lesson/chrome/PlayfulModeHint.test.tsx` :: `the plain turn-on leaves sounds off` |
 | TC-0190 | Without game sounds there is no fanfare or rising pitch, and without global sounds all is silent (#2875) | `frontend/src/lib/audio/sound-effects.test.ts` :: `is a no-op when sounds are disabled`<br>`frontend/src/lib/learning/playful/playfulSoundsPref.test.ts` :: `the gate needs BOTH game mode and its sound flag`<br>`frontend/src/lib/praise/celebration-bus.test.ts` :: `keeps the pitch flat outside game-mode sounds`<br>`frontend/src/lib/praise/celebration-bus.test.ts` :: `plays the fanfare on lesson_complete only with game-mode sounds` |
+| TC-0191 | An exam plays no tone for right or wrong; the fanfare at its end stays (#2875) | `e2e/dexie/game-mode.spec.ts` :: `TC-0178, TC-0191, TC-0209: an exam gives nothing away before its end and earns no streak bonus` |
+
+### Feedback Card: Volume Always Visible + Game Mode Hint (#2957) (TS-0028)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0192 | Volume, percentage and the test button are visible with the sounds off (#2957) | `e2e/dexie/game-mode.spec.ts` :: `TC-0186, TC-0192, TC-0194, TC-0195, TC-0196: the feedback card and the sound switch follow game mode at once` |
+| TC-0193 | The volume slider sets the game mode sounds too; with both switches off the test button is silent (#2957) | `e2e/dexie/game-mode.spec.ts` :: `TC-0193: the volume slider sets the game mode's sounds too` |
+| TC-0194 | Switching game mode on shows the hint at the feedback intensity at once (#2957) | `e2e/dexie/game-mode.spec.ts` :: `TC-0186, TC-0192, TC-0194, TC-0195, TC-0196: the feedback card and the sound switch follow game mode at once` |
+| TC-0195 | Switching it off takes the hint away and keeps the chosen intensity (#2957) | `e2e/dexie/game-mode.spec.ts` :: `TC-0186, TC-0192, TC-0194, TC-0195, TC-0196: the feedback card and the sound switch follow game mode at once` |
+| TC-0196 | With reduced motion both hints are visible, and there is neither praise nor confetti (#2957) | `e2e/dexie/game-mode.spec.ts` :: `TC-0186, TC-0192, TC-0194, TC-0195, TC-0196: the feedback card and the sound switch follow game mode at once` |
+
+### Tension Systems: Hearts + Countdown Ring (#2878, opt-in, default off) (TS-0029)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0197 | Hearts and time ring are off at first; their numbers open with the switch and stay between 1 and 5, and 5 and 120 (#2878) | `e2e/dexie/game-mode.spec.ts` :: `TC-0197: hearts and time ring are off, and their numbers stay in range` |
+| TC-0198 | Each wrong answer empties one heart, and the row shakes (#2878) | `e2e/dexie/game-mode.spec.ts` :: `TC-0198, TC-0199: a wrong answer costs a heart, and at zero the learner tries again or leaves` |
+| TC-0199 | Without hearts the learner starts again with full hearts or leaves; what was solved is kept (#2878) | `e2e/dexie/game-mode.spec.ts` :: `TC-0198, TC-0199: a wrong answer costs a heart, and at zero the learner tries again or leaves` |
+| TC-0200 | Correcting mistakes on the summary costs no heart (#2878) | `e2e/dexie/game-mode.spec.ts` :: `TC-0200: correcting mistakes on the summary costs no heart` |
+| TC-0201 | The time ring turns yellow and red, breaks the streak and costs a heart when it runs out, and leaves the exercise open (#2878) | `e2e/dexie/game-mode.spec.ts` :: `TC-0201: the ring runs out, costs a heart and leaves the exercise open` |
+| TC-0202 | Neither appears in exam or timed mode; the timed mode keeps its own bar (#2878) | `e2e/dexie/game-mode.spec.ts` :: `TC-0202: neither appears in the ${mode} mode` |
+| TC-0203 | Score, stars and progress are the same with and without hearts and ring (#2878) | `e2e/dexie/game-mode.spec.ts` :: `TC-0203: score, stars and progress are the same with and without them` |
 
 ### Streak Bonus XP (#2893, default on, only in game mode) (TS-0030)
 
 | TC | What is checked | Test |
 |----|----|----|
 | TC-0204 | Combo bonus XP starts on and its cap stays between 5 and 20 (#2959, #2893) | `frontend/src/components/settings/controls/motivation/playful/PlayfulXpBlock.test.tsx` :: `renders the cluster heading and the switch ON by default with the cap enabled at 10`<br>`frontend/src/components/settings/controls/motivation/playful/PlayfulXpBlock.test.tsx` :: `disabling persists and disables the cap input`<br>`frontend/src/components/settings/controls/motivation/playful/PlayfulXpBlock.test.tsx` :: `clamps the cap on change and persists the clamped value`<br>`frontend/src/lib/learning/playful/playfulComboXpPref.test.ts` :: `clamps the cap: %s` |
+| TC-0205 | The summary names the streak bonus, and the shown XP are the ones booked, from the second lesson of a day on (#2893) | `e2e/dexie/game-mode.spec.ts` :: `TC-0205, TC-0206: it counts from the third right answer in a row and lands on the account` |
+| TC-0206 | The bonus counts from the third right answer in a row, also in a new streak after a mistake (#2893) | `e2e/dexie/game-mode.spec.ts` :: `TC-0205, TC-0206: it counts from the third right answer in a row and lands on the account` |
+| TC-0207 | A long streak brings no more than the cap (#2893) | `e2e/dexie/game-mode.spec.ts` :: `TC-0207, TC-0208: the cap holds, and without the switch or game mode there is no bonus` |
+| TC-0208 | With the switch or game mode off there is no bonus, and the XP are those of the normal mode (#2893) | `e2e/dexie/game-mode.spec.ts` :: `TC-0207, TC-0208: the cap holds, and without the switch or game mode there is no bonus` |
+| TC-0209 | An exam earns no streak bonus (#2893) | `e2e/dexie/game-mode.spec.ts` :: `TC-0178, TC-0191, TC-0209: an exam gives nothing away before its end and earns no streak bonus` |
 
 ### Arcade Mini-Games (#2887, default on, only in game mode) (TS-0031)
 
