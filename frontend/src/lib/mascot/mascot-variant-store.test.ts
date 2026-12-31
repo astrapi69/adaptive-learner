@@ -63,6 +63,4 @@ describe("mascot-variant-store", () => {
       expect.stringContaining("ozean"),
     );
   });
-
-
 });
