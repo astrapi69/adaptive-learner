@@ -11,10 +11,10 @@
 import type { ISessionNamespace } from "../../storage/types/core/session";
 
 /** The rating body accepted by the storage session port. */
-export type SessionRatingInput = Parameters<ISessionNamespace["rate"]>[1];
+type SessionRatingInput = Parameters<ISessionNamespace["rate"]>[1];
 
 /** Storage operations needed to finish a session. */
-export interface RateAndEndSessionPorts {
+interface RateAndEndSessionPorts {
   session: Pick<ISessionNamespace, "rate" | "end">;
 }
 

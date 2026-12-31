@@ -5,8 +5,4 @@
  * import {rateAndEndSession} from "../../application/session";
  */
 
-export {
-  rateAndEndSession,
-  type RateAndEndSessionPorts,
-  type SessionRatingInput,
-} from "./rate-and-end-session";
+export { rateAndEndSession } from "./rate-and-end-session";
