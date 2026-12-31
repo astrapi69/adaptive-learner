@@ -16,12 +16,6 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
-  adaptive-learner#4419:
-    summary: "hidden test sets show with a badge in Developer Mode"
-    waits: nothing
-    detail: "The change is ready on a branch, not merged yet."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4419
-    checked: 2026-12-30
   adaptive-learner#4386:
     summary: "topic, goal, timeframe and minutes per day cannot be changed after onboarding"
     waits: nothing
@@ -170,13 +164,7 @@ issues:
 
   learn-content-engine#298:
     summary: "dev dependency updates, the vitest major as its own pull request"
-    waits: nothing
-    detail: "In progress (cc): first the fixes without a major version, then the vitest major on its own."
-    evidence: https://github.com/astrapi69/learn-content-engine/issues/298
-    checked: 2026-12-30
-  alc-programming#69:
-    summary: "a Rust basics set (German, B1, 10 lessons)"
-    waits: nothing
-    detail: "In progress since 2026-12-30 (cc). The programs are compiled once on a probe branch; the pull request goes to the owner."
-    evidence: https://github.com/astrapi69/alc-programming/issues/69
-    checked: 2026-12-30
+    waits: decision
+    detail: "#299 and #300 are merged: 4 of 32 findings are left, none critical, none in what the published package depends on. Whether mermaid 13 comes now or the four wait for a typedoc release, and whether the 100% coverage sentence in CONTRIBUTING follows the measurement, is the owner's call."
+    evidence: https://github.com/astrapi69/learn-content-engine/issues/298#issuecomment-8247992303
+    checked: 2026-12-31
