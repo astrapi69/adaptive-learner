@@ -16,12 +16,6 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
-  adaptive-learner#4424:
-    summary: "the notice about corrected lessons stays after relinking"
-    waits: nothing
-    detail: "The change is in #4421, not merged yet."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4421
-    checked: 2026-12-31
   adaptive-learner#4386:
     summary: "topic, goal, timeframe and minutes per day cannot be changed after onboarding"
     waits: nothing
@@ -31,9 +25,9 @@ issues:
   adaptive-learner#4357:
     summary: "manual test plan: keep only what needs a person"
     waits: nothing
-    detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection, deleting lessons and disconnecting a source are done, the other groups follow."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4357
-    checked: 2026-12-30
+    detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection, deleting lessons and disconnecting a source are done; #4430 (the set page and the lesson summary) is open, the other groups follow."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4430
+    checked: 2026-12-31
   adaptive-learner#4342:
     summary: "cards in My lessons have about 200 px of empty space on a phone"
     waits: nothing
@@ -80,8 +74,8 @@ issues:
   adaptive-learner#3875:
     summary: "ER diagrams need a zoom and pan viewer instead of horizontal scroll"
     waits: external
-    detail: "Built as draft PR #4213 (16 of 18 diagrams in a viewer). The owner accepted its one deviation on 2026-12-31; it gets develop merged in and a new run, then waits for his check on a device."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3875#issuecomment-8251181560
+    detail: "Built as draft PR #4213 (16 of 18 diagrams in a viewer). The owner accepted its one deviation on 2026-12-31; develop is merged in and its help-site run is green (42 passed, 2 skipped). It waits for his check on a device."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4213#issuecomment-8252273120
     checked: 2026-12-31
   adaptive-learner#3853:
     summary: "maximum lesson length rule with a justified exception, in the engine"
@@ -99,8 +93,8 @@ issues:
   adaptive-learner#3783:
     summary: "the visual suite has no phone"
     waits: nothing
-    detail: "Decided 2026-12-31: images for the assessment swipe hint, the Mac keys and, if a probe run shows the override works, the safe area; the standalone state goes to the device checklist; then it closes."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3783#issuecomment-8251181299
+    detail: "Decided 2026-12-31. #4431 adds the images for the assessment swipe hint, the safe area and the Mac keys and puts the standalone state into the device plan; its baselines are rendered in CI and reviewed before it merges."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4431
     checked: 2026-12-31
 
   adaptive-learner#3733:
@@ -156,9 +150,9 @@ issues:
 
   adaptive-learner-content-template#118:
     summary: "schema lock for the content repositories (option A)"
-    waits: nothing
-    detail: "Decided 2026-12-31: build option A against the newest app release. In progress (cc): the template first, then the copies."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/118#issuecomment-8251181019
+    waits: decision
+    detail: "Built for the template as its pull request 119 (7 of 7 checks green, the gate accepts the content against v2.20.2); its merge waits for the owner's word, then the ten content repositories get their copy."
+    evidence: https://github.com/astrapi69/adaptive-learner-content-template/pull/119#issuecomment-8252026805
     checked: 2026-12-31
 
   learn-content-engine#298:
