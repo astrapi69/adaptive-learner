@@ -57,9 +57,8 @@ Aussprache-Übung frei.
 ## Später etwas ändern
 
 Die Sprache änderst du jederzeit unter **Einstellungen > Allgemein >
-Sprache**. Thema, Ziel, Zeitrahmen und Minuten pro Tag lassen sich
-nach dem Onboarding nicht mehr bearbeiten. Nimm also gleich nach dem
-Schnellstart den Assistenten, wenn du sie festlegen willst.
+Sprache**. Thema, Ziel, Zeitrahmen und Minuten pro Tag bearbeitest du
+später unter **Einstellungen > Lernen > Lernprojekt**.
 
 ## Was nicht gespeichert wird
 

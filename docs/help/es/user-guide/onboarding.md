@@ -56,9 +56,9 @@ idiomas desbloquea el ejercicio de pronunciación.
 ## Cambiar cosas más tarde
 
 Puedes cambiar el idioma en cualquier momento en **Ajustes > General >
-Idioma**. El tema, el objetivo, el plazo y los minutos por día no se
-pueden editar después del onboarding; si quieres fijarlos, haz el
-asistente justo después del inicio rápido.
+Idioma**. El tema, el objetivo, el plazo y los minutos por día se
+pueden editar más tarde en **Ajustes > Aprendizaje > Proyecto de
+aprendizaje**.
 
 ## Qué no se guarda
 

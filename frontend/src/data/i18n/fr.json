@@ -971,6 +971,16 @@
       "hint": "Langues que tu parles aussi. Les leçons écrites pour ces langues source apparaissent dans ta liste principale.",
       "app_language": "langue de l'app"
     },
+    "project_fields": {
+      "title": "Projet d'apprentissage",
+      "hint": "Modifie le sujet, l'objectif, le délai et les minutes quotidiennes de ton projet d'apprentissage actif.",
+      "topic": "Sujet",
+      "goal": "Objectif",
+      "timeframe": "Délai",
+      "daily_minutes": "Minutes par jour",
+      "current_problem": "Problème actuel",
+      "saved": "Enregistré."
+    },
     "direction": {
       "title": "Direction d'exercice préférée",
       "hint": "Comment les leçons adaptatives équilibrent reconnaître (langue cible -> ta langue) et produire (ta langue -> cible). Produire est plus difficile ; Automatique l'introduit une fois la reconnaissance solide.",
