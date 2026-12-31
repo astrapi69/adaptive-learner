@@ -91,25 +91,19 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0024 Game Mode (#2844)
 
-> TC-0163, TC-0164, TC-0165, TC-0166, TC-0167, TC-0169, TC-0170 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0163, TC-0164, TC-0165, TC-0166, TC-0167, TC-0168, TC-0169, TC-0170 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0168 | Game mode on: praise phrase on EVERY correct answer (not just periodically), confetti/milestone overlays allowed, regardless of the configured feedback intensity | | | |
 | TC-0171 | Toggling takes effect without a reload (change event) and behaves identically in both storage modes (localStorage) | | | |
 
 #### TS-0025 Learning Spark Mascot (#2849, only with active game mode)
 
+> TC-0172, TC-0173, TC-0174, TC-0176, TC-0177, TC-0178, TC-0179 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0172 | Game mode on, open a lesson: small flame figure next to the progress bar (tooltip/screen reader: "Your learning companion"); game mode off: no figure, row unchanged | | | |
-| TC-0173 | Correct answer: the figure cheers briefly (hop, happy eyes) and returns to its resting pose | | | |
-| TC-0174 | Wrong answer: the figure encourages (wiggle, surprised look), no praise text at the figure (the praise line under the exercise stays as before) | | | |
 | TC-0175 | Milestone during the lesson (level-up, streak, badge): the figure celebrates (star eyes + sparkles); the milestone overlay still appears undisturbed at the top center | | | |
-| TC-0176 | Lesson completion: the figure grows, celebrates, and shows ONE localized praise phrase as a speech bubble; the bubble dismisses itself | | | |
-| TC-0177 | Reduced motion in the system: poses still change (expression), but without hop/wiggle animation | | | |
-| TC-0178 | Exam mode + game mode: no per-answer reactions (no immediate feedback); the figure stays resting until completion | | | |
-| TC-0179 | Narrow viewport (mobile): the figure does not crowd out the progress bar; the row wraps cleanly | | | |
 
 #### TS-0026 Mascot Variants (#2861, color worlds of Learning Spark)
 
@@ -125,47 +119,11 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 #### TS-0027 Game Mode Sounds (#2875)
 
-> TC-0187, TC-0188, TC-0190 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0186, TC-0187, TC-0188, TC-0190, TC-0191 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0186 | Settings -> Learning -> Game mode: below the mode switch, the "Game mode sounds" switch (default off) with a hint text | | | |
 | TC-0189 | Sounds on, global sounds OFF: a correct answer plays a tone (audibly rising with the streak), a wrong answer a low thud, a checkpoint jingle on crossing, a fanfare on lesson completion; volume follows the existing slider | | | |
-| TC-0191 | Exam mode + game mode + sounds: no per-answer tone (no immediate feedback); the completion fanfare stays allowed | | | |
-
-#### TS-0028 Feedback Card: Volume Always Visible + Game Mode Hint (#2957)
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0192 | Settings -> Learning -> Feedback: the "Sounds" switch is OFF, yet the volume slider, the percentage readout and the "Test" button are visible; below the slider the hint "Also applies to the game-mode sounds." | | | |
-| TC-0193 | Sounds OFF, game-mode sounds ON: move the slider, play a lesson in game mode - the game-mode tones follow the new volume; sounds OFF + game-mode sounds OFF: "Test" stays silent | | | |
-| TC-0194 | Turn game mode on (Settings -> Learning -> Game mode): below the three intensity options the hint "Game mode is on, so feedback is always enthusiastic regardless of this setting." appears IMMEDIATELY, no reload | | | |
-| TC-0195 | Turn game mode off again: the hint disappears immediately; the selected intensity stays marked unchanged | | | |
-| TC-0196 | Game mode on + reduced motion in the system: both hints (reduced motion + game mode) are visible; feedback stays subtle (reduced motion wins) | | | |
-
-#### TS-0029 Tension Systems: Hearts + Countdown Ring (#2878, opt-in, default off)
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0197 | Settings > Learning > Game Mode > details ("Tension" block, preparation step #2959): the "Hearts (lives)" and "Countdown ring" switches are OFF by default; the number inputs (hearts per lesson, seconds per exercise) only become editable after enabling their switch and clamp to 1-5 / 5-120 | | | |
-| TC-0198 | Hearts on + game mode on: the hearts row appears next to the streak chip (filled); every wrong answer empties one heart with a short shake | | | |
-| TC-0199 | At 0 hearts: a friendly "Out of hearts!" dialog offers "Try again" (restarts the lesson, hearts refilled) and "Leave lesson" (back to the overview); nothing solved is lost | | | |
-| TC-0200 | Correction round on the summary: fixing mistakes costs NO hearts (the row is hidden there) | | | |
-| TC-0201 | Countdown ring on: a small ring runs per exercise (green > yellow > red, pulse in the last 5 seconds); expiry breaks the streak, costs a heart (if on) and plays the wrong tone - but the exercise stays open and normally solvable, nothing is auto-submitted; the ring pauses after checking | | | |
-| TC-0202 | Exam mode and timed mode: neither hearts nor ring appear (the timed mode keeps its own time bar) | | | |
-| TC-0203 | Grading unchanged: score, stars and progress are identical with and without the tension systems | | | |
-
-#### TS-0030 Streak Bonus XP (#2893, default on, only in game mode)
-
-> TC-0204 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0205 | Game mode on, play a lesson with a streak of at least 3 correct answers in a row: the summary shows a green "+N XP" next to "Best streak: N"; the displayed lesson XP include the bonus, and reaching the summary credits exactly the same value (dashboard XP rise by the displayed sum) | | | |
-| TC-0206 | The bonus counts from the THIRD streak answer (+1 per further correct answer in a row); a wrong answer stops the growth, a new streak from 3 keeps counting | | | |
-| TC-0207 | Cap: with the cap at 5 and a long streak, the summary shows at most "+5 XP" | | | |
-| TC-0208 | Switch off OR game mode off: no "+N XP" on the summary, XP are identical to normal mode | | | |
-| TC-0209 | Exam mode: no streak bonus (the exam multiplier is unchanged) | | | |
 
 #### TS-0031 Arcade Mini-Games (#2887, default on, only in game mode)
 
