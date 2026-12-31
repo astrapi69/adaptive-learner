@@ -450,6 +450,35 @@ test.describe("hearts and time ring", () => {
   });
 });
 
+test("#4440: a first exam that begins with an exercise is not interrupted", async ({
+  page,
+}) => {
+  await importOwnSet(page, ["01", "02"], () => lessonOf(2));
+  await prefer(page, { "lesson.default_mode": "exam" });
+  await page.goto(lessonLink("01"));
+  await by(page, "free-text-input").fill(WORDS[0]);
+  await by(page, "lesson-next").click();
+  await expect(by(page, "lesson-progress-bar")).toContainText(
+    "Schritt 2 von 2",
+  );
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await by(page, "free-text-input").fill(WORDS[1]);
+  await by(page, "lesson-next").click();
+  await expect(by(page, "lesson-summary")).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("#4441: the day's first lesson shows the XP with the day's bonus", async ({
+  page,
+}) => {
+  await importOwnSet(page, ["01", "02"], () => lessonOf(1));
+  await prefer(page, { "missions.enabled": "false" });
+  await play(page, "01", "r");
+  // 80 for a first run without a mistake, and 25 % for the first day.
+  await expect(by(page, "lesson-summary-xp-gain")).toHaveText("+100 XP");
+  expect(await settledXp(page, 0)).toBeGreaterThanOrEqual(100);
+});
+
 test.describe("the streak bonus", () => {
   /** The XP the summary names, once everything is booked. */
   async function playForXp(
