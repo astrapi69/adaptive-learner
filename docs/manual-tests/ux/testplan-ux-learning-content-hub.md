@@ -385,64 +385,26 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0091 Wiederherstellung: Wiederholungsfortschritt nach ja/ko/zh-Korrektur (#2161)
 
-> TC-0671, TC-0677 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0667 bis TC-0675, TC-0677, TC-1076 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 > Ort: Dashboard (Übersicht). Hintergrund: die drei A1-Sets Japanisch, Koreanisch
 > und Chinesisch wurden im Juli 2026 mit einer Umschrift-Korrektur neu
 > veröffentlicht, die die Antworttexte von 172 Wiederholungs-Elementen änderte
 > (66 ja / 58 ko / 48 zh). Wiederholungskarten hängen am Antworttext, also fielen
 > bereits angelegte Karten für die geänderten Elemente still aus der Planung.
-> In BEIDEN Speichermodi prüfen. Nur diese drei Sets sind betroffen; alle anderen
-> Sets bleiben unberührt.
+> Nur diese drei Sets sind betroffen; alle anderen Sets bleiben unberührt.
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0666 | Vorbereitung: eines der Sets (ja/ko/zh A1) in der ALTEN Fassung lernen und ein paar Wiederholungskarten erzeugen, dann auf die korrigierte Fassung bringen (bzw. Testdaten mit den alten Antwort-Keys). | | | |
-| TC-0667 | Der Hinweis erscheint auf dem Dashboard NUR, wenn tatsächlich betroffene Karten in den eigenen Daten liegen. Kein Hinweis, wenn nichts betroffen ist. | | | |
-| TC-0668 | Der Hinweis nennt je betroffenem Set die Anzahl betroffener Karten und bietet „Sicherung erstellen" an (empfohlen, nicht erzwungen). | | | |
-| TC-0669 | „Sicherung erstellen" -> es wird dieselbe .alb-Datei wie unter Settings → Daten erzeugt (Toast mit Dateiname). | | | |
-| TC-0670 | „Wiederholungskarten neu verknuepfen" -> beziffertes Ergebnis („N neu verknuepft, N bereits korrekt"). Danach verschwindet der Hinweis für dieses Set (kein erneutes Nachfragen). | | | |
-| TC-0672 | Teil-Wiederherstellung: falls ein Set nach der Korrektur erneut geändert wurde, werden nicht zuordenbare Karten als Anzahl gemeldet und unverändert gelassen (nicht still verworfen). | | | |
-| TC-1076 | Nach der Korrektur wurde die Lektion erneut geändert, KEINE Karte des Sets passt noch: Der Hinweis „Wiederholungskarten passen nicht mehr …" erscheint und nennt die Anzahl. „Verstanden" antippen und die App neu laden. | Der Hinweis bleibt weg; er kommt erst wieder, wenn weitere Karten betroffen sind. „Set neu beginnen" bleibt möglich. | | |
-| TC-0673 | „Set neu beginnen" -> Inline-Rückfrage, erst nach Bestätigung werden Fortschritt + Wiederholungskarten dieses Sets entfernt; danach ist der Hinweis für das Set weg. | | | |
-| TC-0674 | Kein Doppel-Mapping / keine verwaisten Zeilen: nach dem Neu-Verknuepfen keine Wiederholung auf einer falschen Karte, keine doppelten Karten. | | | |
-| TC-0675 | Backup-Verhalten: eine VOR der Wiederherstellung erstellte Sicherung importieren -> die alten (verwaisten) Keys sind wieder da, der Hinweis erscheint erneut und lässt sich erneut anwenden. | | | |
 | TC-0676 | iOS-Standalone (PWA): gleicher Ablauf, Hinweis + beide Aktionen funktionieren. | | | |
 
-#### TS-0092 Zustand herstellen (Voraussetzung für den Test)
+#### TS-0092 Alte, echte Lerndaten auf dem Handy
 
-> Der Hinweis erscheint nur, wenn betroffene Wiederholungskarten in den eigenen Daten liegen. Der Herstell-Weg braucht Zugriff auf die Speicherinhalte (Entwicklerwerkzeuge), und der ist im iOS-Standalone-Modus NICHT gangbar: dafuer braucht es den Safari-Web-Inspector auf einem Mac, der QA-Rechner läuft unter Ubuntu. Daher die Plattformregel:
->
-> - Der erzeugte Zustand wird auf dem DESKTOP hergestellt und geprüft (App im Browser, Entwicklerwerkzeuge verfügbar).
-> - Auf dem TELEFON (iOS-Standalone) wird NUR geprüft, wenn echte betroffene Daten vorliegen.
-
-**Zuerst-prüfen (zweistufig):**
+> Alte Karten entstehen durch die normale Bedienung nicht mehr, und auf dem iPhone lassen sie sich nicht nachstellen. Dort wird darum nur geprüft, wenn echte alte Daten da sind; sonst bleibt der Fall offen und wird so vermerkt.
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0678 | **[MOBILE] Alte Wiederholungskarten für Japanisch, Koreanisch oder Chinesisch**<br>Dieser Fall geht nur mit alten, echten Lerndaten. Hast du auf deinem Handy keine davon, lass ihn aus.<br>Du brauchst: ein Handy, auf dem du mit einem dieser drei Sets (A1) gelernt hast, bevor es korrigiert wurde.<br>1. Das „Dashboard“ öffnen. Steht dort kein Hinweis „Wiederholungsfortschritt für korrigierte Lektionen wiederherstellen“, ist der Fall zu Ende.<br>2. Im Hinweis „Sicherung erstellen“ antippen.<br>3. „Wiederholungskarten neu verknüpfen“ antippen. | zu 1: Der Hinweis nennt, wie viele Karten betroffen sind.<br>zu 2: „Sicherung gespeichert“ und der Name der Datei.<br>zu 3: Die App sagt, wie viele Karten neu verknüpft sind. Beim nächsten Öffnen ist der Hinweis weg.<br>Automatisiert: `frontend/src/lib/content/recovery/jkz-recovery.test.ts` (die Zuordnung alter Karten).<br>Nur von Hand: echte alte Daten auf einem Handy. | | |
-| TC-0679 | Erscheint auf dem Telefon kein Hinweis, wandert die Prüfung auf den DESKTOP; dort den Zustand herstellen. Ein verwaister Eintrag entsteht nicht mehr über die normale Bedienung (die korrigierte Fassung erzeugt bereits den neuen Key), daher braucht dieser Schritt Entwicklerwerkzeuge (so gekennzeichnet): | | | |
-| TC-0680 | Sicherung ziehen (Settings -> Daten -> Sicherung erstellen), damit der Ausgangszustand wiederherstellbar ist. | | | |
-| TC-0681 | Japanisch A1, Lektion „01-begruessungen", die Zuordnungs-Übung (ex-match-begruessung) einmal lernen und bei „こんにちは" absichtlich falsch antworten -> es entsteht eine Wiederholungskarte auf dem NEUEN Key „こんにちは (konnichiwa)". | | | |
-| TC-0682 | [Entwicklerwerkzeuge] Den Key dieser Karte auf die alte Form „こんにちは" zuruecksetzen (macht sie verwaist): - Server-Modus (SQLite unter ~/.local/share/adaptive_learner/adaptive_learner.db), eine Zeile: `UPDATE element_errors SET element_key='こんにちは' WHERE set_id='ja-a1-from-de' AND lesson_id='01-begruessungen.json' AND exercise_id='ex-match-begruessung' AND element_key='こんにちは (konnichiwa)';` - Dexie-Modus (Browser-DevTools -> Application -> IndexedDB -> elementErrors): die neue Zeile löschen und neu anlegen; im Feld `element_key` und im Schlüssel `id` jeweils nur das Key-Segment „こんにちは (konnichiwa)" durch „こんにちは" ersetzen (alle anderen Segmente inkl. direction unverändert lassen). | | | |
-| TC-0683 | Dashboard neu laden -> der Hinweis erscheint (1 betroffene Karte, Japanisch A1). | | | |
-
-**Weg zurück (Test wiederholbar, keine Spuren):**
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0684 | Nach dem Test die in Schritt 1 gezogene Sicherung importieren (Settings -> Daten -> Import) -> exakter Ausgangszustand, keine Spuren. | | | |
-| TC-0685 | [Entwicklerwerkzeuge] Alternativ das UPDATE umkehren (Server) bzw. die Testzeile wieder auf den neuen Key setzen (Dexie). | | | |
-
-> Nicht abgedeckt: Wird der Zustand nur auf dem Desktop erzeugt und geprüft, bleibt das Verhalten des Hinweises im iOS-Standalone-Modus UNBELEGT (die Herstellung ist dort ohne Mac-Web-Inspector nicht möglich). Das ist ein zulässiges Ergebnis, aber ausdrücklich als offen zu vermerken, nicht stillschweigend mit dem Desktop-Ergebnis gleichzusetzen.
-
-### TS-0093 Download-Sichtbarkeit (Dexie-Modus, #1709 / #1719 / #1731)
-
-> TC-0686, TC-0688 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0687 | Set aus einer nicht mehr konfigurierten Quelle bleibt in Meine Inhalte sichtbar (nicht still versteckt) (#1731/#1734) | | | |
 
 ### TS-0098 Social Sharing (visuell + nativ)
 

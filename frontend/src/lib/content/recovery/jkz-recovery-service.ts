@@ -14,6 +14,7 @@ import incidentData from "../../../data/recovery/jkz-2026-07-transliteration.jso
 import { getStorage } from "../../../storage";
 import { OFFICIAL_SOURCE } from "../../../storage/content/content-loader-sources";
 import { readLearnerState } from "../../learning/learnerState";
+import { retireSuperseded } from "../update/element-key-migration";
 import { exerciseElementKeys } from "../update/update-impact";
 import {
   detectRecoverable,
@@ -210,8 +211,10 @@ export interface RecoveryOutcome {
 /**
  * Restore the affected review cards of ONE set (user-triggered). Re-assesses
  * live so it always applies content-verified remaps and is idempotent (a
- * second call finds nothing left to do). Returns the counts to show the
- * learner (a partial result is valid and must be visible).
+ * second call finds nothing left to do). An old card whose corrected card
+ * exists already is archived, so no two histories end up on one card. Returns
+ * the counts to show the learner (a partial result is valid and must be
+ * visible).
  */
 export async function restoreRecoverySet(
   setId: string,
@@ -222,16 +225,21 @@ export async function restoreRecoverySet(
   const remaps = assessment?.remapsBySet[setId] ?? [];
   const unmapped = assessment?.unmappableBySet[setId] ?? 0;
   if (remaps.length === 0) return { applied: 0, skipped: 0, unmapped };
+  const keys = remaps.map((r) => ({
+    set_id: r.set_id,
+    lesson_id: r.lesson_id,
+    exercise_id: r.exercise_id,
+    old: r.oldKey,
+    new: r.newKey,
+  }));
   const { applied, skipped } = await getStorage().elementErrors.remapKeys(
     userId,
-    remaps.map((r) => ({
-      set_id: r.set_id,
-      lesson_id: r.lesson_id,
-      exercise_id: r.exercise_id,
-      old: r.oldKey,
-      new: r.newKey,
-    })),
+    keys,
   );
+  // An old card left behind would bring the notice back for good (#4424).
+  if (skipped > 0) {
+    await retireSuperseded(userId, setId, keys, { includeMastered: true });
+  }
   notifyReviewsChanged();
   // The result toast names the rest, so the notice does not ask again.
   if (unmapped > 0) markUnmappedSeen(userId, setId, unmapped);
