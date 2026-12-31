@@ -173,7 +173,11 @@ Repository-Ordner reisen nicht mit) und `ai_validation_results`
 (zwischengespeicherte KI-Prüfberichte, im API-Modus leer). Alle
 Voll-Backup-Pfade laufen über `exportPortableBackup` /
 `restoreClientSnapshots`; die Tabellen-Logik liegt unter
-`storage/backup/`.
+`storage/backup/`. Ein heruntergeladenes Set, das seine Quelle noch
+anbietet, reist in `content_set_refs` (Quelle, Set-ID, Version) statt in
+`content_sets`, und das Wiederherstellen lädt es neu herunter; eigene Sets
+und Sets, die sonst nichts zurückbringen könnte, bleiben in `content_sets`
+(`frontend/src/lib/backup/references/contentReferences.ts`).
 
 ## Drittes Storage-Backend hinzufügen
 
@@ -229,8 +233,8 @@ Bedrohungsmodell:
 - Die Daten verlassen das Gerät des Users nie.
 - Der KI-Anbieter IST der einzige Netzwerk-Endpunkt, der den
   Schlüssel jemals sieht.
-- Verschlüsseln in IndexedDB würde entweder einen Passwort-
-  Prompt pro Session bedeuten (UX-feindlich) oder einen
+- Verschlüsseln in IndexedDB würde entweder einen
+  Passwort-Prompt pro Session bedeuten (UX-feindlich) oder einen
   fixen Key in der App (Security-Theater - der Angreifer hat
   das Bundle).
 
@@ -239,8 +243,8 @@ Fernet-Verschlüsselung beim Persistieren
 (`ADAPTIVE_LEARNER_SECRET_KEY`). ApiStorage sieht den Klartext
 nie.
 
-Beide Modi liefern zusätzlich eine Per-Provider-Quellen-
-Zuordnung (`UserSettings.key_source_anthropic | openai |
+Beide Modi liefern zusätzlich eine
+Per-Provider-Quellen-Zuordnung (`UserSettings.key_source_anthropic | openai |
 gemini`), sodass die UI "Key from: secrets.yaml" /
 "environment" / "Settings" rendern kann. Im Dexie-Modus
 kollabiert die Quelle zu `settings` oder `none`, weil die

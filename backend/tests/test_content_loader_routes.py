@@ -28,10 +28,12 @@ conftest pins to a tmp dir via ``ADAPTIVE_LEARNER_CACHE_DIR``
 from __future__ import annotations
 
 import json
+import re
 import textwrap
 from collections.abc import Iterator
 from datetime import datetime
 from pathlib import Path
+from typing import get_args
 from typing import NoReturn
 from unittest.mock import patch
 
@@ -326,6 +328,84 @@ def test_list_sets_degrades_when_upstream_404(
         r = client.get("/api/plugins/content-loader/sets")
     assert r.status_code == 200
     assert isinstance(r.json()["sets"], list)
+
+
+OTHER_SET_ID = "language-es-a1"
+
+MANIFEST_WITHOUT_THE_SET = textwrap.dedent(
+    """
+    schema_version: '1.0'
+    name: Adaptive Learner Pilot
+    sets:
+      - id: language-es-a1
+        title: Spanish A1
+        language: es
+        level: A1
+        version: '1.0.0'
+        lesson_count: 1
+        domain: language
+    """
+).strip()
+
+
+def test_list_sets_flags_a_downloaded_set_its_source_dropped(client: TestClient) -> None:
+    """#4148: once the source's manifest no longer lists a downloaded set,
+    GET /sets keeps the set, still cached, and marks it ``retired``; a set
+    the source lists is not retired."""
+    download_transport = _make_mock_transport(
+        {
+            f"/{SOURCE}/main/manifest.yaml": REPO_MANIFEST,
+            f"/{SOURCE}/main/sets/{SET_ID}/manifest.yaml": SET_MANIFEST,
+            f"/{SOURCE}/main/sets/{SET_ID}/lessons/01-greetings.json": LESSON_JSON,
+        },
+    )
+    with _install_mock_transport(download_transport):
+        download = client.post(
+            f"/api/plugins/content-loader/sets/{SOURCE_SLUG}/{SET_ID}/download",
+        )
+    assert download.status_code == 200, download.text
+
+    dropped_transport = _make_mock_transport(
+        {f"/{SOURCE}/main/manifest.yaml": MANIFEST_WITHOUT_THE_SET},
+    )
+    with _install_mock_transport(dropped_transport):
+        listing = client.get("/api/plugins/content-loader/sets")
+    assert listing.status_code == 200, listing.text
+    by_id = {s["id"]: s for s in listing.json()["sets"]}
+    assert by_id[SET_ID]["retired"] is True
+    assert by_id[SET_ID]["cached_version"] == "1.0.0"
+    assert by_id[OTHER_SET_ID]["retired"] is False
+
+
+def test_list_sets_reports_which_sets_the_source_offers(client: TestClient) -> None:
+    """#4145: GET /sets marks a set ``offered`` when its source answered and
+    lists it, downloaded or not; a downloaded set the source dropped is not
+    offered. The backup references only offered sets."""
+    download_transport = _make_mock_transport(
+        {
+            f"/{SOURCE}/main/manifest.yaml": REPO_MANIFEST,
+            f"/{SOURCE}/main/sets/{SET_ID}/manifest.yaml": SET_MANIFEST,
+            f"/{SOURCE}/main/sets/{SET_ID}/lessons/01-greetings.json": LESSON_JSON,
+        },
+    )
+    with _install_mock_transport(download_transport):
+        download = client.post(
+            f"/api/plugins/content-loader/sets/{SOURCE_SLUG}/{SET_ID}/download",
+        )
+        offering = client.get("/api/plugins/content-loader/sets")
+    assert download.status_code == 200, download.text
+    assert offering.status_code == 200, offering.text
+    assert {s["id"]: s["offered"] for s in offering.json()["sets"]}[SET_ID] is True
+
+    dropped_transport = _make_mock_transport(
+        {f"/{SOURCE}/main/manifest.yaml": MANIFEST_WITHOUT_THE_SET},
+    )
+    with _install_mock_transport(dropped_transport):
+        dropped = client.get("/api/plugins/content-loader/sets")
+    assert dropped.status_code == 200, dropped.text
+    offered = {s["id"]: s["offered"] for s in dropped.json()["sets"]}
+    assert offered[SET_ID] is False
+    assert offered[OTHER_SET_ID] is True
 
 
 # --- Download + read ------------------------------------------------------
@@ -645,6 +725,85 @@ def test_save_user_set_then_list_play_delete(client: TestClient) -> None:
         "/api/plugins/content-loader/sets/user-generated/conv-route/lessons",
     )
     assert r.status_code == 404
+
+
+def test_saving_a_user_set_without_two_lessons_removes_only_those(client: TestClient) -> None:
+    """Deleting lessons in the app saves the set again without them (#2064)."""
+    url = "/api/plugins/content-loader/sets/user-generated/own-set"
+
+    def save(ids: list[str]) -> dict:
+        r = client.post(
+            "/api/plugins/content-loader/user-sets",
+            json={
+                "set_id": "own-set",
+                "title": "Own set",
+                "language": "en",
+                "level": "beginner",
+                "origin": "imported",
+                "lessons": [_user_lesson_payload(lesson_id) for lesson_id in ids],
+            },
+        )
+        assert r.status_code == 200, r.text
+        return r.json()
+
+    save(["l1", "l2", "l3", "l4"])
+    kept = client.get(f"{url}/lessons/l3.json").json()
+
+    assert save(["l1", "l3"])["lesson_count"] == 2
+    assert client.get(f"{url}/lessons").json()["lessons"] == ["l1.json", "l3.json"]
+    assert client.get(f"{url}/lessons/l3.json").json() == kept
+    assert client.get(f"{url}/lessons/l2.json").status_code == 404
+    assert client.get(f"{url}/lessons/l4.json").status_code == 404
+
+
+_FRONTEND_CONTENT_TYPES = (
+    Path(__file__).resolve().parents[2] / "frontend/src/storage/types/content/content.ts"
+)
+
+
+def _frontend_lesson_origins() -> set[str]:
+    """The values of ``UserLessonOrigin``, read from the frontend source."""
+    source = _FRONTEND_CONTENT_TYPES.read_text(encoding="utf-8")
+    declaration = re.search(r"export type UserLessonOrigin =([^;]+);", source)
+    assert declaration, "UserLessonOrigin not found in the frontend types"
+    return set(re.findall(r'"([a-z]+)"', declaration.group(1)))
+
+
+def test_save_user_set_origins_match_the_frontend() -> None:
+    """#4395 - the app sent ``authored`` for three releases while the server
+    refused it, so no self-made lesson could be saved in server mode."""
+    from adaptive_learner_content_loader.routes import SaveUserSetRequest
+
+    accepted = set(get_args(SaveUserSetRequest.model_fields["origin"].annotation))
+    assert accepted == _frontend_lesson_origins()
+
+
+@pytest.mark.parametrize("origin", ["analysis", "adaptive", "imported", "authored"])
+def test_save_user_set_stores_every_origin(client: TestClient, origin: str) -> None:
+    body = {
+        "set_id": f"conv-{origin}",
+        "title": "Route test",
+        "language": "en",
+        "level": "A1",
+        "origin": origin,
+        "lessons": [_user_lesson_payload(f"conv-{origin}")],
+    }
+    r = client.post("/api/plugins/content-loader/user-sets", json=body)
+    assert r.status_code == 200, r.text
+    assert r.json()["domain"] == origin
+
+
+def test_save_user_set_refuses_an_unknown_origin(client: TestClient) -> None:
+    body = {
+        "set_id": "conv-unknown",
+        "title": "Route test",
+        "language": "en",
+        "level": "A1",
+        "origin": "somewhere",
+        "lessons": [_user_lesson_payload("conv-unknown")],
+    }
+    r = client.post("/api/plugins/content-loader/user-sets", json=body)
+    assert r.status_code == 422, r.text
 
 
 def test_save_user_set_with_language_pair(client: TestClient) -> None:

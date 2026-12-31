@@ -1,10 +1,14 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import {BrowserRouter} from "react-router";
+import { BrowserRouter } from "react-router";
 import App from "./App";
-import {loadDebugConsole, shouldLoadDebugConsole} from "./components/dev/debug-console";
-import {initSyncQueueReplay} from "./lib/pwa/sync-queue";
-import {resolveStorageMode} from "./storage";
+import {
+  loadDebugConsole,
+  shouldLoadDebugConsole,
+} from "./components/dev/debug-console";
+import { initSyncQueueReplay } from "./lib/pwa/sync-queue";
+import { recoverLearnerBeforeStart } from "./lib/learning/learnerState";
+import { getStorage, resolveStorageMode } from "./storage";
 // Tailwind first: it declares the @layer order (theme, base, components,
 // utilities) and emits only LAYERED CSS, so every unlayered rule in the
 // theme sheets + global.css below always wins. This keeps existing pages
@@ -56,9 +60,9 @@ const basename = import.meta.env.BASE_URL.replace(/\/$/, "");
  * empty after ``npm run build``.
  */
 if (import.meta.env.DEV) {
-    void import("@axe-core/react").then(({default: axe}) => {
-        axe(React, ReactDOM, 1000);
-    });
+  void import("@axe-core/react").then(({ default: axe }) => {
+    axe(React, ReactDOM, 1000);
+  });
 }
 
 /**
@@ -69,7 +73,7 @@ if (import.meta.env.DEV) {
  * carries the flag, so the dynamic chunk is never fetched.
  */
 if (new URLSearchParams(window.location.search).has("e2e-hooks")) {
-    void import("./storage/e2e/concurrency-hooks");
+  void import("./storage/e2e/concurrency-hooks");
 }
 
 /**
@@ -78,17 +82,25 @@ if (new URLSearchParams(window.location.search).has("e2e-hooks")) {
  * See ``components/dev/debug-console.ts``.
  */
 if (shouldLoadDebugConsole(window.location.search)) {
-    void loadDebugConsole();
+  void loadDebugConsole();
 }
 
 // S3 (PWA hardening): replay the lesson-progress upserts and speech-recording
 // saves queued while offline, on reconnect + once at startup if online.
 initSyncQueueReplay(resolveStorageMode());
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
-    <BrowserRouter basename={basename}>
-      <App />
-    </BrowserRouter>
-  </React.StrictMode>,
-);
+/** The route inside the app: the address without the deployment's sub-path. */
+const startPath = window.location.pathname
+  .slice(basename.length)
+  .replace(/(.)\/$/, "$1");
+
+/** The pages read the learner once, when they mount (#4399). */
+void recoverLearnerBeforeStart(getStorage().users, startPath).then(() => {
+  ReactDOM.createRoot(document.getElementById("root")!).render(
+    <React.StrictMode>
+      <BrowserRouter basename={basename}>
+        <App />
+      </BrowserRouter>
+    </React.StrictMode>,
+  );
+});

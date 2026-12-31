@@ -17,7 +17,10 @@
 
 import { useState } from "react";
 
-import { buildForkAttribution, stampVariationOf } from "../../lib/content/lesson/fork/fork-provenance";
+import {
+  buildForkAttribution,
+  stampVariationOf,
+} from "../../lib/content/lesson/fork/fork-provenance";
 import { nextCopySetId } from "../../lib/content/lesson/fork/lesson-import";
 import { getStorage } from "../../storage";
 import {
@@ -36,9 +39,13 @@ interface UseEditAsCopyDeps {
   onForked: (entry: ContentSetEntry) => void;
 }
 
-export function useEditAsCopy({ fetchSetLessons, onForked }: UseEditAsCopyDeps) {
+export function useEditAsCopy({
+  fetchSetLessons,
+  onForked,
+}: UseEditAsCopyDeps) {
   const { t } = useI18n();
-  const [editAsCopyTarget, setEditAsCopyTarget] = useState<ContentSetEntry | null>(null);
+  const [editAsCopyTarget, setEditAsCopyTarget] =
+    useState<ContentSetEntry | null>(null);
   const [editingAsCopy, setEditingAsCopy] = useState(false);
 
   /** Open the confirmation on the set row. The actual fork runs in
@@ -55,7 +62,9 @@ export function useEditAsCopy({ fetchSetLessons, onForked }: UseEditAsCopyDeps) 
     try {
       const list = await getStorage().contentLoader.listSets();
       return new Set(
-        list.sets.filter((s) => s.source === USER_GENERATED_SOURCE).map((s) => s.id),
+        list.sets
+          .filter((s) => s.source === USER_GENERATED_SOURCE)
+          .map((s) => s.id),
       );
     } catch {
       return new Set();
@@ -87,7 +96,9 @@ export function useEditAsCopy({ fetchSetLessons, onForked }: UseEditAsCopyDeps) 
         lessons: stampVariationOf(lessons),
       });
       setEditAsCopyTarget(null);
-      notify.success(t("content.edit_as_copy.saved", "Saved as your own copy."));
+      notify.success(
+        t("content.edit_as_copy.saved", "Saved as your own copy."),
+      );
       onForked(entry);
     } catch (err) {
       notify.error(

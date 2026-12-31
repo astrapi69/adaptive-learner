@@ -20,27 +20,27 @@
  * Library-grade: no app-state imports; the provider is injected.
  */
 
-import {extractJsonObject} from "../../utils/extract-json";
-import type {AiProvider, AiCompleteOptions} from "./generate-exercises";
-import type {TheoryStep} from "./exercise-generation-prompt";
+import { extractJsonObject } from "../../utils/extract-json";
+import type { AiProvider, AiCompleteOptions } from "./generate-exercises";
+import type { TheoryStep } from "./exercise-generation-prompt";
 
 /** Options for {@link generateTheoryFromText}. */
 export interface TheoryGenerationOptions {
-    /** Target language for the theory prose. When omitted the model is
-     *  told to keep the source language. */
-    language?: string;
-    /** Upper bound on the number of theory steps requested. Default 3. */
-    maxSteps?: number;
-    /** Forwarded to the provider so a long generation can be cancelled. */
-    signal?: AbortSignal;
+  /** Target language for the theory prose. When omitted the model is
+   *  told to keep the source language. */
+  language?: string;
+  /** Upper bound on the number of theory steps requested. Default 3. */
+  maxSteps?: number;
+  /** Forwarded to the provider so a long generation can be cancelled. */
+  signal?: AbortSignal;
 }
 
 /** Outcome of a theory-generation run. ``steps`` are the parsed,
  *  non-empty theory steps; ``errors`` carries a parse/empty-input reason
  *  (never a thrown provider error — that propagates). */
 export interface TheoryGenerationResult {
-    steps: TheoryStep[];
-    errors: string[];
+  steps: TheoryStep[];
+  errors: string[];
 }
 
 /** Reply-length cap for a theory-rephrase call (~3 prose steps of JSON). */
@@ -60,41 +60,41 @@ const DEFAULT_MAX_STEPS = 3;
  *          JSON object.
  */
 export function buildTheoryRephrasePrompt(
-    sourceText: string,
-    options: {language?: string; maxSteps?: number} = {},
+  sourceText: string,
+  options: { language?: string; maxSteps?: number } = {},
 ): string {
-    const maxSteps = options.maxSteps ?? DEFAULT_MAX_STEPS;
-    const languageLine = options.language
-        ? `Write the theory in ${options.language}.`
-        : "Write the theory in the same language as the source text.";
-    return [
-        "You are a learning-content author. Turn the SOURCE TEXT below into",
-        `at most ${maxSteps} short theory step(s) for a self-study lesson.`,
-        "",
-        "CRITICAL RULES:",
-        "- Reformulate the knowledge in your OWN WORDS. Do NOT copy the",
-        "  source text, and do NOT merely shorten or rearrange its",
-        "  sentences. Never reproduce the wording verbatim.",
-        "- Extract and explain the underlying concepts as a teacher would,",
-        "  so a learner understands them without the original book.",
-        "- Keep each step focused on one idea; use plain Markdown prose",
-        "  (short paragraphs, optional bullet lists). No headings inside a",
-        "  body.",
-        `- ${languageLine}`,
-        "",
-        "Respond with ONLY a JSON object of this exact shape, no prose",
-        "around it:",
-        '{"theory_steps": [{"title": "Short heading", "body": "Markdown prose in your own words"}]}',
-        "",
-        "SOURCE TEXT:",
-        sourceText,
-    ].join("\n");
+  const maxSteps = options.maxSteps ?? DEFAULT_MAX_STEPS;
+  const languageLine = options.language
+    ? `Write the theory in ${options.language}.`
+    : "Write the theory in the same language as the source text.";
+  return [
+    "You are a learning-content author. Turn the SOURCE TEXT below into",
+    `at most ${maxSteps} short theory step(s) for a self-study lesson.`,
+    "",
+    "CRITICAL RULES:",
+    "- Reformulate the knowledge in your OWN WORDS. Do NOT copy the",
+    "  source text, and do NOT merely shorten or rearrange its",
+    "  sentences. Never reproduce the wording verbatim.",
+    "- Extract and explain the underlying concepts as a teacher would,",
+    "  so a learner understands them without the original book.",
+    "- Keep each step focused on one idea; use plain Markdown prose",
+    "  (short paragraphs, optional bullet lists). No headings inside a",
+    "  body.",
+    `- ${languageLine}`,
+    "",
+    "Respond with ONLY a JSON object of this exact shape, no prose",
+    "around it:",
+    '{"theory_steps": [{"title": "Short heading", "body": "Markdown prose in your own words"}]}',
+    "",
+    "SOURCE TEXT:",
+    sourceText,
+  ].join("\n");
 }
 
 /** A raw theory step as the model may emit it. */
 interface RawTheoryStep {
-    title?: unknown;
-    body?: unknown;
+  title?: unknown;
+  body?: unknown;
 }
 
 /**
@@ -104,34 +104,34 @@ interface RawTheoryStep {
  * enforces the same).
  */
 export function parseGeneratedTheory(raw: string): TheoryGenerationResult {
-    const obj = extractJsonObject(raw);
-    if (obj === null) {
-        return {steps: [], errors: ["no JSON object found in the reply"]};
+  const obj = extractJsonObject(raw);
+  if (obj === null) {
+    return { steps: [], errors: ["no JSON object found in the reply"] };
+  }
+  const list = obj.theory_steps;
+  if (!Array.isArray(list)) {
+    return { steps: [], errors: ["reply has no 'theory_steps' array"] };
+  }
+  const steps: TheoryStep[] = [];
+  const errors: string[] = [];
+  let index = 0;
+  for (const entry of list as RawTheoryStep[]) {
+    const body = typeof entry?.body === "string" ? entry.body.trim() : "";
+    if (body === "") {
+      errors.push(`step ${index + 1} dropped: empty body`);
+      continue;
     }
-    const list = obj.theory_steps;
-    if (!Array.isArray(list)) {
-        return {steps: [], errors: ["reply has no 'theory_steps' array"]};
-    }
-    const steps: TheoryStep[] = [];
-    const errors: string[] = [];
-    let index = 0;
-    for (const entry of list as RawTheoryStep[]) {
-        const body = typeof entry?.body === "string" ? entry.body.trim() : "";
-        if (body === "") {
-            errors.push(`step ${index + 1} dropped: empty body`);
-            continue;
-        }
-        const title =
-            typeof entry?.title === "string" && entry.title.trim() !== ""
-                ? entry.title.trim()
-                : null;
-        steps.push({id: `theory-${steps.length + 1}`, title, body});
-        index++;
-    }
-    if (steps.length === 0 && errors.length === 0) {
-        errors.push("no theory steps in the reply");
-    }
-    return {steps, errors};
+    const title =
+      typeof entry?.title === "string" && entry.title.trim() !== ""
+        ? entry.title.trim()
+        : null;
+    steps.push({ id: `theory-${steps.length + 1}`, title, body });
+    index++;
+  }
+  if (steps.length === 0 && errors.length === 0) {
+    errors.push("no theory steps in the reply");
+  }
+  return { steps, errors };
 }
 
 /**
@@ -146,21 +146,21 @@ export function parseGeneratedTheory(raw: string): TheoryGenerationResult {
  *          provider transport/auth failure propagates to the caller.
  */
 export async function generateTheoryFromText(
-    sourceText: string,
-    provider: AiProvider,
-    options: TheoryGenerationOptions = {},
+  sourceText: string,
+  provider: AiProvider,
+  options: TheoryGenerationOptions = {},
 ): Promise<TheoryGenerationResult> {
-    if (sourceText.trim() === "") {
-        return {steps: [], errors: ["no source text to rephrase"]};
-    }
-    const prompt = buildTheoryRephrasePrompt(sourceText, {
-        language: options.language,
-        maxSteps: options.maxSteps,
-    });
-    const runOptions: AiCompleteOptions = {
-        signal: options.signal,
-        maxTokens: THEORY_MAX_TOKENS,
-    };
-    const raw = await provider.complete(prompt, runOptions);
-    return parseGeneratedTheory(raw);
+  if (sourceText.trim() === "") {
+    return { steps: [], errors: ["no source text to rephrase"] };
+  }
+  const prompt = buildTheoryRephrasePrompt(sourceText, {
+    language: options.language,
+    maxSteps: options.maxSteps,
+  });
+  const runOptions: AiCompleteOptions = {
+    signal: options.signal,
+    maxTokens: THEORY_MAX_TOKENS,
+  };
+  const raw = await provider.complete(prompt, runOptions);
+  return parseGeneratedTheory(raw);
 }

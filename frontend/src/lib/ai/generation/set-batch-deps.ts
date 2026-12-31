@@ -34,7 +34,8 @@ function theoryStepsOf(lesson: ContentLesson): BatchLesson["theorySteps"] {
 }
 
 function originOf(entry: ContentSetEntry): UserLessonOrigin {
-  if (entry.domain === "adaptive" || entry.domain === "imported") return entry.domain;
+  if (entry.domain === "adaptive" || entry.domain === "imported")
+    return entry.domain;
   return "analysis";
 }
 
@@ -58,7 +59,10 @@ export function buildSetBatchDeps(
 
   return {
     loadLessons: async (): Promise<BatchLesson[]> => {
-      const list = await getStorage().contentLoader.listLessons(entry.source, entry.id);
+      const list = await getStorage().contentLoader.listLessons(
+        entry.source,
+        entry.id,
+      );
       const out: BatchLesson[] = [];
       for (const filename of list.lessons) {
         const lesson = await getStorage().contentLoader.getLesson(

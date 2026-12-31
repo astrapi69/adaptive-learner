@@ -169,7 +169,7 @@
         },
         "tags": {
           "default": [],
-          "description": "Tags for SRS filtering ('greeting', 'verb-present', 'irregular'). Each tag must match $defs/SlugId - the reference consumer checks tags with the same regex it applies to ids and skips lessons whose tags fail (engine#108, hard since schema 1.11 after the published corpus was cleaned).",
+          "description": "Tags for SRS filtering ('greeting', 'verb-present', 'irregular'). Each tag must match $defs/SlugId, the rule ids follow (engine#108, enforced by the schema since 1.11, after the published corpus was cleaned).",
           "items": {
             "$ref": "#/$defs/SlugId"
           },
@@ -354,7 +354,7 @@
         },
         "case_sensitive": {
           "default": false,
-          "description": "FREE_TEXT: when true, an answer must match an ``accept`` entry in case (``I am Anna`` is right, ``i am Anna`` is wrong); when false (the default) case is not an error. Declare it only where the exercise teaches case, such as capitalisation. The rules follow it: ``accept`` and ``distractors`` are compared in case only when it is true (``E-FREETEXT-DISJOINT``). Schema 1.19, engine#242. Ignored by the other exercise types.",
+          "description": "FREE_TEXT and CLOZE in ``tiles`` mode: when true, an answer must match an ``accept`` entry in case (``I am Anna`` is right, ``i am Anna`` is wrong); when false (the default) case is not an error. Declare it only where the exercise teaches case, such as capitalisation. The rules follow it: ``accept`` and ``distractors`` are compared in case only when it is true (``E-FREETEXT-DISJOINT``, ``E-CLOZE-TILES-DISJOINT``). Schema 1.19, engine#242. Ignored by the other exercise types and cloze modes.",
           "title": "Case Sensitive",
           "type": "boolean"
         },
@@ -364,7 +364,8 @@
               "enum": [
                 "type",
                 "select",
-                "multiselect"
+                "multiselect",
+                "tiles"
               ],
               "type": "string"
             },
@@ -373,7 +374,7 @@
             }
           ],
           "default": null,
-          "description": "CLOZE: ``type`` renders an ``<input>`` per blank, ``select`` renders a single-answer ``<select>`` per blank with options from ``distractors``, ``multiselect`` (#1195) renders a checkbox group of ``accept`` (all correct) + ``distractors`` for a 'select all that apply' question. Defaults to ``type`` when omitted on a CLOZE exercise. Phase 52D / v1.35.0.",
+          "description": "CLOZE: ``type`` renders an ``<input>`` per blank, ``select`` renders a single-answer ``<select>`` per blank with options from ``distractors``, ``multiselect`` (#1195) renders a checkbox group of ``accept`` (all correct) + ``distractors`` for a 'select all that apply' question, ``tiles`` fills the blanks from a word bank of the first ``accept`` entry of each blank plus ``distractors``, a blank being correct when its tile is any of its ``accept`` entries. Defaults to ``type`` when omitted on a CLOZE exercise. Phase 52D / v1.35.0.",
           "title": "Cloze Mode"
         },
         "direction": {
@@ -1118,7 +1119,7 @@
       "maxLength": 120,
       "pattern": "^[\\p{Ll}\\p{Nd}]+(-[\\p{Ll}\\p{Nd}]+)*$",
       "title": "SlugId",
-      "description": "Slug id: lowercase Unicode letters and digits in hyphen-separated runs (no leading/trailing/double hyphen, no underscore, no uppercase, no whitespace). Exactly the rule the reference consumer (adaptive-learner) enforces on import - an id that fails it is silently skipped there, so the engine rejects it up front (engine#105)."
+      "description": "Slug id: lowercase Unicode letters and digits in hyphen-separated runs (no leading/trailing/double hyphen, no underscore, no uppercase, no whitespace). The reference consumer (adaptive-learner) applies the same pattern when it imports a lesson file, so the engine rejects a failing id up front instead of leaving it to a later refusal (engine#105)."
     },
     "StepType": {
       "description": "Closed enum for top-level step kinds.\n\nTHEORY = Markdown content step. EXERCISE = one of the\nExerciseType variants. The viewer (Phase 44) branches\non this; no other step kinds are valid in v1.0.",
@@ -1215,16 +1216,31 @@
     },
     "estimated_minutes": {
       "default": 10,
-      "description": "Rough wall-clock estimate. Surfaced in the Set Browser so the user can pick a lesson that fits the time they have.",
+      "description": "Rough wall-clock estimate. Surfaced in the Set Browser so the user can pick a lesson that fits the time they have. Above the quality maximum (``maxEstimatedMinutes`` in ``quality-rules.json``) ``validateLesson`` warns ``W-LESSON-LENGTH`` unless the lesson carries a ``length_justification``.",
       "maximum": 240,
       "minimum": 1,
       "title": "Estimated Minutes",
       "type": "integer"
     },
     "id": {
-      "description": "Slug id (see $defs/SlugId), unique within the parent set. The display order of a set's lessons is the LEXICOGRAPHIC sort of these ids: consumers sort the stored ``lessons/<id>.json`` filenames (the set manifest's ``metadata.lessons`` list only steers download discovery, never display order). The ``NN-slug`` prefix (e.g. ``01-greetings``) is therefore the ordering mechanism, not cosmetics - zero-pad it to one fixed width per set, or ``10-`` sorts before ``2-`` (engine#106).",
+      "description": "Slug id (see $defs/SlugId), unique within the parent set. The set manifest's ``metadata.lessons`` list is the display order of a set's lessons. The LEXICOGRAPHIC sort of these ids is the fallback: it orders the lessons that list does not name, after the named ones, and every lesson of a set without the list. For those lessons the ``NN-slug`` prefix (e.g. ``01-greetings``) is the ordering mechanism, not cosmetics - zero-pad it to one fixed width per set, or ``10-`` sorts before ``2-`` (engine#106, engine#291).",
       "title": "Id",
       "$ref": "#/$defs/SlugId"
+    },
+    "length_justification": {
+      "anyOf": [
+        {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Why the lesson is longer than the quality maximum (``maxEstimatedMinutes`` in ``quality-rules.json``) and stays one unit, for example a dialogue that cannot be split without losing its end. Without it, or with only whitespace, ``validateLesson`` warns ``W-LESSON-LENGTH`` for a lesson whose ``estimated_minutes`` is above the maximum. Read by that lint only: it does not change whether a lesson is valid.",
+      "title": "Length Justification"
     },
     "purpose": {
       "default": "practice",
@@ -1340,5 +1356,5 @@
   ],
   "title": "Lesson",
   "type": "object",
-  "x-schema-version": "1.20"
+  "x-schema-version": "1.25"
 }

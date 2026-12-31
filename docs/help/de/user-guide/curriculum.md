@@ -22,35 +22,30 @@ Grammatik", "Spring Boot für Java-Entwickler", "Solo-Gitarre").
 
 ## Curriculum anlegen
 
-Die Curriculum-Seite listet jedes Curriculum, das du besitzt.
-Das "Curriculum anlegen"-Formular nimmt Titel + optionale
-Beschreibung + optionale Sprache; Klick auf Anlegen öffnet das
-neue Curriculum direkt.
+Gib einen Titel ein und klicke auf **Curriculum anlegen**. Eine
+Beschreibung ergänzt du danach mit **Beschreibung hinzufügen**.
+Hast du mehrere Curricula, wählst du eines unter **Aktives
+Curriculum** aus.
 
 ## Der Themen-Baum
 
-Links in der Curriculum-Ansicht steht der Themen-Baum, per
-Drag-and-Drop sortierbar (auch touch-freundlich auf Mobile).
-Klick auf ein Thema öffnet es; der Breadcrumb unter dem Titel
-zeigt den Weg zur Wurzel zurück.
+Die erste Karte zeigt den Themen-Baum. Ein Klick auf das Dreieck
+neben einem Thema klappt seine Unterthemen auf oder zu.
 
-- **Thema hinzufügen** auf Wurzelebene - Geschwister jeder
-  bestehenden Top-Level-Themen.
-- **Unterthema hinzufügen** unter dem aktuell fokussierten
-  Thema.
-- **Umbenennen** durch Klick auf den Titel im Edit-Modus.
-- **Löschen** entfernt das Thema UND seine Kinder (im
-  Dexie-Modus in einer Transaktion; im API-Modus delegiert
-  ans Backend).
+- **Hauptthema hinzufügen** legt ein Thema auf der obersten Ebene
+  an.
+- **+** an einem Thema fügt ihm ein Unterthema hinzu.
+- Der Stift benennt ein Thema um.
+- **Löschen** (das ✕ an einem Thema) entfernt nur dieses Thema.
+  Seine Unterthemen bleiben und werden zu Hauptthemen.
 
 Der Baum ist reine Metadaten; Themen tragen keinen eigenen
 Inhalt. Inhalt sitzt in Lektionen.
 
 ## Lektionen
 
-Rechts in der Curriculum-Ansicht steht die Lektionsliste,
-sortiert nach `order_index`. Jede Zeile zeigt den Lektions-
-titel und einen Ausschnitt; Klick öffnet den Lektions-Editor.
+Unter dem Baum steht die Lektionsliste. Jede Lektion zeigt ihren
+Titel und ihren Inhalt; der Stift öffnet den Editor.
 
 Der Editor ist **TipTap-Rich-Text**: fett /
 kursiv / unterstrichen / durchgestrichen, Überschriften
@@ -62,20 +57,17 @@ typescript / yaml), Links, Textausrichtung, Highlight,
 Undo / Redo, Zeichenzähler. Die Toolbar ist mobilfreundlich
 mit horizontalem Scroll + 40-px-Touch-Zielen.
 
-Curriculum-Beschreibungen, Sitzungsnotizen und Lektions-
-Inhalte nutzen denselben Editor. Markdown- / PDF-Exporte
+Curriculum-Beschreibungen, Sitzungsnotizen und
+Lektions-Inhalte nutzen denselben Editor. Markdown- / PDF-Exporte
 gehen durch `renderStoredContent`, das den TipTap-Doc-Baum
 durchläuft und GFM-Markdown erzeugt; ältere Plain-Text-Inhalte
 werden unverändert durchgereicht.
 
 ## Wie Curricula zu Sitzungen passen
 
-Sitzungen lassen sich aus einem Chat-Verlauf-Import oder von
-Grund auf starten. Der Konversations-Analyzer
-(`/api/imports`) extrahiert ein `suggested_curriculum`-Feld;
-ein Klick im analysierten Import sät ein Curriculum mit
-Topics + Lektionen aus den Lücken, die die KI identifiziert
-hat.
+Nach der Analyse eines importierten Chats legt **Curriculum
+erstellen** ein Curriculum mit einem Thema je Vorschlag an. Die
+Lektionen fügst du selbst hinzu.
 
 Die Sitzungs-KI zieht (noch) keine einzelnen Lektions-Inhalte
 in den System-Prompt - das ist ein bewusster Halt, bis sich

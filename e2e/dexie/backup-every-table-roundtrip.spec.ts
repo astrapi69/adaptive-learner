@@ -49,14 +49,15 @@ interface TableInfo {
 const REGISTRY = join(__dirname, "..", "..", "frontend", "src", "storage", "backup", "backup-tables.ts");
 
 /** ``BACKUP_TABLES`` and ``SECRET_TABLES`` parsed from the registry source.
- *  Each entry is cut out as its own block and its fields read regardless of
- *  order and comments. */
+ *  Each entry is cut out as its own block, from its opening line to the
+ *  closing brace at the same indentation, whatever that is (#4315), and its
+ *  fields read regardless of order and comments. */
 function readRegistry(): {tables: TableInfo[]; secret: Set<string>} {
     const source = readFileSync(REGISTRY, "utf-8");
     const start = source.indexOf("export const BACKUP_TABLES");
     const block = source.slice(start, source.indexOf("\n};", start));
     const tables: TableInfo[] = [];
-    for (const [, name, rawBody] of block.matchAll(/^ {4}(\w+): \{\n([\s\S]*?)^ {4}\},/gm)) {
+    for (const [, , name, rawBody] of block.matchAll(/^( +)(\w+): \{\n([\s\S]*?)^\1\},/gm)) {
         const body = rawBody.replace(/\/\/.*$/gm, "");
         const field = (key: string): string =>
             new RegExp(`${key}:\\s*"?(\\w+)"?`).exec(body)?.[1] ?? "";
@@ -133,7 +134,7 @@ function comparable(name: string, data: Rows): string {
 }
 
 test.describe("Backup — every BACKUP_TABLES table round-trips (Dexie)", () => {
-    test("export, wipe, import and a second export agree on every table", async ({page}) => {
+    test("TC-0074, TC-1073, TC-1074: export, wipe, import and a second export agree on every table", async ({page}) => {
         test.setTimeout(120_000);
         const errors: string[] = [];
         page.on("pageerror", (e) => errors.push(e.message));

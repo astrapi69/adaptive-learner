@@ -48,7 +48,7 @@ Bkz. [Öğrenme oturumları](../user-guide/learning-session.md) ve
 ## Alıştırma türleri
 
 Her setin kullanabileceği altı çekirdek tür, artı bir setin
-beraberinde getirebileceği beş uzantı türü:
+beraberinde getirebileceği on iki uzantı türü:
 
 | Çekirdek tür | Öğrenen ne yapar |
 |---|---|
@@ -66,6 +66,13 @@ beraberinde getirebileceği beş uzantı türü:
 | Okuduğunu anlama | Bir metni okur, soruları yanıtlar |
 | Notlu test | Puanlanan bir mini test çözer |
 | Dikte | Dinler ve söyleneni yazar |
+| Görsel açıklaması | Bir resmin ne gösterdiğini anlatır |
+| Konuş & kaydet | Bir şeyi yüksek sesle söyler ve kaydeder |
+| Sıralama | Öğeleri doğru sıraya koyar |
+| Parsons (kod sıralama) | Kod satırlarını doğru sıraya koyar |
+| Hotspot | Bir resimde doğru noktaya dokunur |
+| Sesli seçim | Birkaç kelimeyi dinler ve boşluğa uyanı seçer |
+| Sesli karolar | Dinler, sonra çeviriyi kelime karolarından kurar |
 
 - Alıştırmalar **yön bilinçlidir** (tanıma - üretme), **alıştırma
   başına bir zorluk göstergesi** gösterir, sözdizimi vurgulamalı
@@ -91,26 +98,30 @@ beraberinde getirebileceği beş uzantı türü:
   kaçırdığın kelimeleri çalıştırır.
 - **Ders akış kontrolü**: duraklatma, tam adımdan devam etme,
   otomatik kayıt ve panoda duraklatılan dersler için bir bileşen.
+- **Set tamamlama incelemesi**: bir setin son dersinden sonra setin
+  tüm hataları tek bir görünümde: toplamlar, derse göre, kelime
+  bilgisi ve dil bilgisine göre ve sürekli yanlış yapılan öğeler, son yanlış cevap doğru
+  cevabın yanında.
 - 0-3 yıldız değerlendirme, favoriler, sonraki adım önerileri, aşırı
   büyük derslerin otomatik bölünmesi ve alıştırmalardan teoriye geri
   bağlantılar.
-- **Set tamamlama incelemesi**: bir setin son dersinden sonra setin
-  tüm hataları tek bir görünümde: toplamlar, derse göre, alıştırma
-  türüne göre ve sürekli yanlış yapılan öğeler, son yanlış cevap doğru
-  cevabın yanında.
 
 Bkz. [Set tamamlama incelemesi](set-summary.md).
 
 ## Ders oluşturma (Create-Lesson)
 
+- **Tablo içe aktarma**: ön ve arka yüz, örnek cümleler ve görseller
+  içeren yapıştırılmış bir tablo ya da CSV dosyası, sihirbaz ve API
+  anahtarı olmadan doğrudan derslere dönüşür
+  ([kılavuz](../content-creation/overview.md)).
 - **API anahtarı gerektirmeyen bir sihirbaz**, eksiksiz ve
   paylaşılabilir bir ders kurar: sürükle-bırak ve CSV içe aktarma
   destekli kart düzenleyici, kart başına görsel yükleme, şablonlar,
   taslak otomatik kaydı ve gerçek ders oynatıcısında önizleme.
 - **Her alıştırma düzenlenebilir**: tüm çekirdek türler üretimden
   sonra düzenlenebilir, elle eklenebilir ve dengelenebilir; bir
-  **uzantı hazırlama sihirbazı**, dikte için ses dosyası yükleme
-  dahil beş uzantı türünün tümünü kapsar.
+  **uzantı hazırlama sihirbazı**, dikte için bir ses dosyası dahil on iki
+  uzantı türünün onunu kapsar.
 - **Kitap metni alma**: ders kitabı metni yapıştır ya da bir kitap
   dosyası yükle (EPUB, DOCX, TXT, Markdown); bölüm seçici, algılanan
   bölümlerin çoklu seçimi, ön ve arka bölümleri otomatik dışarıda
@@ -119,7 +130,7 @@ Bkz. [Set tamamlama incelemesi](set-summary.md).
   (kendi anahtarınla), geri bildirimle yeniden üretme ve tüm bir set
   için toplu üretim.
 - **Kendi derslerini yönetme**: çok dersli bir setin herhangi bir
-  dersini ders seçici üzerinden düzenle, kendi derslerini bir sette
+  dersini düzenle, kendi derslerini bir sette
   birleştir ve bir içerik alanı seç (diller artı bilgi alanları).
 - **Mentor modu**: kendi dersini oynarken sorunları oldukları yerde
   not alırsın; notlar özette bir yapılacaklar listesine dönüşür ve
@@ -141,9 +152,9 @@ Bkz. [Ders oluşturma](../content-creation/overview.md) ve
 
 ## İçerik yönetimi
 
-- Keşfet / İçerik / İçe aktar sekmeleri, liste ya da ızgara görünümü
-  ve bir arama/filtre çubuğu (dil, düzey, alan, güven, yapay zekâ
-  denetimi) olan bir **içerik merkezi**.
+- Keşfet / İçeriğim / İçe aktar / Oluştur sekmeleri, liste ya da ızgara görünümü
+  ve bir arama/filtre çubuğu (dil, seviye, alan, güven,
+  kaynak) olan bir **içerik merkezi**.
 - Herkese açık GitHub içerik repository'lerinden **indirilebilir
   ders setleri**, çevrimdışı kullanım için önbelleğe alınır; setler
   bir manifest görünürlük bayrağıyla gizlenebilir.
@@ -176,7 +187,7 @@ Bkz. [İçerik Tarayıcısı](content-browser.md),
   kalpler ve geri sayım, seri bonus XP'si ve seviye, rozet veya XP ile
   açılan renk varyantlarıyla maskot Lernfunke ile oyunlu dersler.
 - **Arcade**: bir pano kartından dört kısa mini oyun: kendi
-  derslerinden çiftlerle Learn Memory (ücretsiz), ayrıca XP ile açılan
+  derslerinden çiftlerle Öğrenme Hafıza Oyunu (ücretsiz), ayrıca XP ile açılan
   Tic-Tac-Toe, Snake ve Simon. Oyunların kendisi XP vermez.
 - **Avatar**: bir resim yükle ya da sekiz hazır figürden birini seç;
   seviye, seri veya XP ile açılan dekoratif çerçeveler.
@@ -187,7 +198,8 @@ Bkz. [Övgü ve kutlamalar](../user-guide/celebrations.md) ve
 ## Dışa aktarmalar ve yedekleme
 
 - **Anki**: yapay zeka ile çıkarılan bilgi kartları uygulama içinde
-  gözden geçirilir, `.apkg` ya da `.txt` olarak dışa aktarılır.
+  gözden geçirilir, `.apkg` olarak dışa aktarılır; bir dersin kartları
+  ders özetinden `.txt` olarak.
 - **NotebookLM**: özet, kelime hazinesi, kurallar, hatalar, bilgi
   kartları ve oturumları içeren bir ZIP, artı etkin hatırlama
   soruları ve bir çalışma kılavuzu.
@@ -210,9 +222,8 @@ Bkz. [Yedekleme ve geri yükleme](backup.md).
   çalışabilir, güncelleme bildirimli service worker güncellemeleri,
   tamamen tarayıcıda çalışır.
 - **İki depolama modu**: önce yerel (her şey tarayıcı
-  IndexedDB'sinde, yapay zeka çağrıları doğrudan sağlayıcıya gider,
-  sunucu gerekmez) ya da sunucu modu (SQLite'lı FastAPI arka ucu,
-  çoklu cihaz).
+  IndexedDB'sinde, yapay zeka çağrıları doğrudan sağlayıcıya gider) ya
+  da masaüstü uygulamasının arka ucu (SQLite'lı FastAPI).
 - Linux, macOS ve Windows için **masaüstü başlatıcı**: bağlama
   duyarlı Docker algılama ve öz tanılamayla Docker tabanlı tek tık
   kendi kendine barındırma kurulumu.

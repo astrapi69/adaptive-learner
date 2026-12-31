@@ -214,8 +214,8 @@ Comment les exercices se comportent pendant que vous répondez.
   s'ouvrent les exercices directionnels.
 - **Exercice d'association** - **Correction dans une vue séparée**
   (activé par défaut) : après la vérification, « Mes réponses » ne
-  montre que vos propres paires avec vos erreurs, les bonnes réponses
-  sont sous « Correction », la solution sous « Résoudre ». Désactivé :
+  montre que les paires que vous avez formées, sans les marquer ; vos
+  erreurs et les bonnes réponses sont sous « Correction », la solution sous « Résoudre ». Désactivé :
   la bonne réponse s'affiche directement sous chaque erreur dans « Mes
   réponses ». S'y ajoute l'**Animation de résolution**, l'effet joué
   quand un exercice d'association est résolu.
@@ -235,8 +235,10 @@ contient la carte **Voix** :
   premiers instants après le chargement d'une page, parce que votre
   appareil n'a alors pas encore mis à disposition ses propres voix. Une
   voix en ligne envoie le texte lu à son fournisseur (les voix Google de
-  Chrome, à Google). Une voix que vous choisissez ici est toujours
-  utilisée tant que votre navigateur la propose, même une voix en ligne.
+  Chrome, à Google). Une voix que vous choisissez ici, y compris
+  une voix en ligne, lit les textes dans sa propre langue tant que votre
+  navigateur la propose. Pour un texte dans une autre langue,
+  l'application choisit à la place une voix qui convient.
 - **Vitesse** et **Hauteur** - curseurs de 0,5 à 2.
 - **Afficher le bouton micro** - ajoute un bouton microphone au champ
   de saisie de la Session, qui capte la parole et remplit la zone de
@@ -276,7 +278,7 @@ Sessions de révision, résumé de la leçon et reprise des erreurs.
   tient sur un écran de téléphone ; tout le reste s'affiche via le
   bouton *Évaluation détaillée* à la fin d'une leçon, ou vous le cochez
   ici durablement. *Pourquoi tu les as ratés* fait partie de ces
-  sections ; son interrupteur principal reste *Afficher les
+  sections ; son interrupteur principal est *Afficher les
   explications* sous *Révision*.
 - **Revoir les erreurs** - les erreurs que la reprise récupère.
 
@@ -295,9 +297,9 @@ Mode jeu, retour, missions quotidiennes et rappels.
 - **Missions quotidiennes** - si les missions sont actives, combien par
   jour, le mélange de difficulté et le remaniement des missions du jour.
 - **Rappels** - l'heure du rappel et les jours où il s'applique.
-- **Ludification** - les notifications XP / badge, le mode week-end,
-  l'objectif d'apprentissage quotidien, le plan du jour et *Réinitialiser la progression* ;
-  la dernière carte, voir ci-dessous.
+- **Ludification** - le mode week-end, l'objectif d'apprentissage
+  quotidien, le plan du jour et *Réinitialiser la progression* ; la
+  dernière carte, voir ci-dessous.
 
 La carte du mode jeu affiche l'interrupteur principal, les sons du mode
 jeu et une ligne d'état indiquant combien d'options sont activées.
@@ -310,8 +312,8 @@ L'onglet se termine par **Ludification** (sous un séparateur, parce que
 cette carte contient *Réinitialiser la progression*). Les deux réglages
 de nettoyage, *Leçons en pause sur le tableau de bord* et *Taille
 maximale de leçon*, concernent le cycle de vie des données et se
-trouvent dans l'onglet **Données** (voir *Contenu hors
-ligne* et *Nettoyage* sous Données).
+trouvent dans l'onglet **Données** (voir [Contenu hors
+ligne](#contenu-hors-ligne) et [Nettoyage](#nettoyage)).
 
 L'**Affichage du contenu** (liste / grille) et l'**ordre des onglets du
 hub de contenu** se trouvent dans l'onglet **Général**, sous
@@ -319,11 +321,8 @@ hub de contenu** se trouvent dans l'onglet **Général**, sous
 
 ### Ludification
 
-Des commutateurs pour les notifications XP / badge / passage de niveau
-(désactivés, ils suppriment les notifications mais le système
-enregistre toujours l'état), le **mode week-end** (ignore les trous du
-samedi et du dimanche dans la carte de chaleur des séries),
-l'**objectif d'apprentissage quotidien** en minutes (de 5 à 600,
+Le **mode week-end** (ignore les trous du samedi et du dimanche dans la
+carte de chaleur des séries), l'**objectif d'apprentissage quotidien** en minutes (de 5 à 600,
 30 par défaut ; un anneau montre la progression du jour), le **plan
 du jour** sur le tableau de bord (désactivé par défaut ; il répartit
 leçons et révisions dans l'objectif, avec une part de nouveau contenu
@@ -342,9 +341,9 @@ Le **sélecteur de modèle** est une liste déroulante avec recherche,
 groupée en Recommandé / Tous, alimentée par l'endpoint `/v1/models` en
 direct de chaque fournisseur (cache d'une heure). Chaque ligne affiche
 le nom lisible, l'identifiant brut et un badge de fenêtre de contexte.
-Quand la liste découverte n'est pas disponible (pas de clé API, pas de
-réseau), le sélecteur revient aux valeurs par défaut statiques et
-l'indique. L'en-tête de la Session affiche `<Fournisseur>: <Nom du
+Sans clé, le sélecteur vous demande d'en enregistrer une d'abord. Si la
+liste ne peut pas être chargée, le sélecteur le dit et propose une courte
+liste, « Suggérés (hors ligne) ». L'en-tête de la Session affiche `<Fournisseur>: <Nom du
 modèle>` ; l'identifiant complet et la fenêtre de contexte figurent
 dans l'infobulle.
 
@@ -385,16 +384,19 @@ Les clés API sont volontairement **exclues** de la sauvegarde normale
 (`.alb`). Pour emporter vos clés vers un autre appareil ou navigateur,
 utilisez l'**export chiffré des clés (`.alk`)** dédié : un **bouton de
 renvoi** dans l'onglet IA mène directement à lui dans l'**onglet
-Données** (voir *Export chiffré des clés (.alk)*).
+Données** (voir
+[Export chiffré des clés (.alk)](#export-chiffre-des-cles-alk)).
 
 ## Fournisseurs configurés
 
-Un aperçu **Fournisseurs d'IA configurés** liste les fournisseurs d'IA
-que vous avez configurés, chacun avec un **aperçu masqué de la clé**,
-pour voir d'un coup d'œil lesquels sont prêts. Chaque ligne a un bouton
-**Tester** qui appelle l'endpoint de liste des modèles du fournisseur
-et indique : ok / clé invalide / limite de débit / erreur réseau. Une
-vérification sans risque, qui ne consomme pas de jetons de génération.
+L'aperçu **Fournisseurs d'IA configurés** liste tous les fournisseurs
+d'IA. Un fournisseur avec une clé affiche un **aperçu masqué de la clé**,
+un fournisseur sans clé affiche **Vide** et a un bouton **Ajouter une
+clé** ; vous voyez ainsi d'un coup d'œil lesquels sont prêts. Un
+fournisseur avec une clé a un bouton **Tester** qui appelle l'endpoint de
+liste des modèles du fournisseur et indique : ok / clé invalide / limite
+de débit / erreur réseau. Une vérification sans risque, qui ne consomme
+pas de jetons de génération.
 
 ## Extensions
 
@@ -443,21 +445,18 @@ appareils : vous ne pouvez pour l'instant associer aucun appareil, et
 sans association, la synchronisation n'échange aucune donnée. Ce
 qu'affiche la zone dépend du mode de stockage :
 
-- En mode de stockage **Local (Navigateur)**, la zone reste visible,
-  mais affiche, au lieu de commandes, l'avis
-  « Disponible uniquement avec l'application de bureau. » La version
-  web publique utilise toujours ce mode de stockage, y compris comme
-  application web installée ; dans l'application de bureau, le même
+- Avec **Local (Navigateur)**, la zone n'affiche aucune commande,
+  seulement l'avis « La synchronisation n’est pas encore disponible ». La
+  version web publique utilise toujours ce mode de stockage, y compris
+  comme application web installée ; dans l'application de bureau, le même
   avis apparaît tant qu'elle est réglée sur **Local (Navigateur)**.
   L'application de bureau ne synchronise toutefois pas encore non plus
   (voir le point suivant).
 - En mode de stockage **Serveur** de l'application de bureau, la zone
   affiche des champs pour l'hôte et le port et le bouton
-  « Générer un code d’association ». Un clic sur ce bouton affiche un
-  lien d'association, un QR code et un bouton pour copier le lien.
-  Mais aucun appareil ne peut encore utiliser ce lien, pas même via le
-  QR code ; il n'est donc pas encore possible d'associer ainsi un
-  deuxième appareil.
+  « Générer un code d’association ». Tous sont désactivés, avec l'avis
+  « L’association est en préparation : aucun appareil ne peut encore
+  utiliser un code d’association ».
 
 Tant que la synchronisation n'est pas disponible, vous transférez vos
 données vers un autre appareil avec une sauvegarde, mais pas toutes.
@@ -485,10 +484,13 @@ sauvegarde** (restaure à partir d'un fichier) et **Comparer** (diff
 côte à côte avec l'état actuel). Les clés API sont retirées de chaque
 export.
 
-La restauration est une FUSION, pas un écrasement : les nouvelles
-lignes sont insérées, les lignes modifiables sont mises à jour si leur
+À la restauration, vous choisissez ce qu'il advient de votre état actuel.
+**Fusionner** (présélectionné) ne supprime rien : les nouvelles lignes
+sont insérées, les lignes modifiables sont mises à jour si leur
 `updated_at` est plus récent, les lignes d'historique (sessions /
-commits / évaluations) sont dédoublonnées par UUID. L'aperçu de
+commits / évaluations) sont dédoublonnées par UUID. **Réinitialiser à la
+sauvegarde** ramène votre état à celui de la sauvegarde ; voir
+[Sauvegarde et restauration](../features/backup.md). L'aperçu de
 comparaison affiche par table les ajouts / suppressions / modifications
 avant que vous cliquiez sur Restaurer ; le libellé du bouton indique
 « Restaurer (N ajoutées, M mises à jour) » une fois le diff établi.
@@ -549,7 +551,8 @@ amène ici. En **mode Local (navigateur)**, les clés vivent dans
 IndexedDB, l'export est donc pleinement disponible (c'est le cas
 d'usage principal). En **mode Serveur**, les clés sont gérées côté
 serveur et le client ne voit jamais le texte en clair : l'entrée est
-donc **désactivée avec une explication**. L'export est aussi désactivé
+donc **désactivée avec une explication**. L'import d'un fichier de clés y
+fonctionne malgré tout. L'export est aussi désactivé
 tant qu'aucune clé exportable n'est configurée.
 
 ### Nettoyage
@@ -593,7 +596,7 @@ Le token sert à trois endroits :
 
 - **Partager avec la communauté** dans Mes leçons ouvre directement le
   pull request d'une leçon seule, sans passer par l'éditeur de GitHub
-  (voir [Mes leçons](my-lessons.md)).
+  (voir [Mes leçons](my-lessons.md#exporter-et-partager)).
 - **Partager comme dépôt** envoie un ensemble entier vers un dépôt à
   vous ; le bouton reste désactivé tant qu'aucun token n'est enregistré.
 - **Enregistrez votre dépôt** (Données > Sources) peut ouvrir son pull
@@ -637,6 +640,9 @@ développeur à voir ce qui s'est passé sur votre appareil :
   complet des erreurs, tandis que les utilisateurs en production
   reçoivent des messages conviviaux. Vous pouvez le basculer dans les
   deux sens.
+  Tant qu'il est actif, les listes de contenu affichent aussi les
+  ensembles de test qu'un dépôt a masqués. Ils portent le badge
+  « Test ».
 - **Sonde de touchers et de viewport** - enregistre les positions des
   touchers et les changements de viewport dans un protocole persistant
   tant qu'elle est active, pour cerner des bugs d'affichage difficiles
@@ -649,13 +655,14 @@ développeur à voir ce qui s'est passé sur votre appareil :
 
 ## À propos
 
-Cinq blocs en lecture seule : **Version** (version canonique issue de
+Des blocs en lecture seule, entre autres : **Version** (version canonique issue de
 `pyproject.toml`, hash et date de build), **Système** (mode de
-stockage, dossier de données, chemin de la base en mode Serveur,
+stockage, dossier de données, chemin de la base quand un backend tourne,
 informations Python et plateforme), **Crédits** (auteur,
 remerciements aux dépendances), **Soutenir le développement** (liens
 Liberapay / GitHub Sponsors / Ko-fi), **Licence et ressources** (lien
-vers la licence MIT, dépôt, documentation, suivi des tickets).
+vers la licence MIT, dépôt, documentation, suivi des tickets). **Contribuer au contenu** et
+**Partager l'application** s'y trouvent aussi.
 
 En mode Local, le panneau masque les lignes qui n'ont de sens qu'avec
 un backend en cours d'exécution (version de Python, versions de
@@ -682,17 +689,15 @@ repli clairement signalé, et une information manquante s'affiche comme
 
 ### Partager l'application
 
-L'onglet À propos propose une entrée **Partager l'application** qui
-affiche un **QR code** scannable de l'URL publique de l'application,
-avec les actions copier / télécharger en PNG / partage natif, pratique
-pour installer l'application sur un téléphone.
+L'onglet À propos propose une entrée **Partager l'application** avec deux
+blocs : **Version principale (stable)** et **Version Latest (test)**.
+Chacun a les boutons **Afficher le code QR** et **Ouvrir le lien**. Le
+code QR est pratique pour installer l'application sur un téléphone ; à
+côté, vous pouvez copier l'URL, télécharger le code comme image ou le
+partager.
 
-Sur la branche **Latest**, le partage propose l'URL de préversion
-**uniquement sous forme de lien, sans QR code**, accompagnée d'un
-avertissement d'instabilité, afin qu'un code scanné ne puisse jamais
-envoyer quelqu'un vers la version de test instable à son insu. Sur
-**Main**, le partage fonctionne comme avant, avec le QR code de l'URL
-de production.
+La version de test n'est pas stable et peut contenir des erreurs. Son
+bloc le dit : ne la partagez qu'avec des testeurs.
 
 ### Rechercher des mises à jour
 

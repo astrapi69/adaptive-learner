@@ -87,9 +87,13 @@ function answersOf(card: ExerciseCard): string[] {
     case "matching":
       return card.pairs.map((pair) => pair.right);
     case "picture_choice":
-      return card.options.filter((option) => option.is_correct).map((o) => o.label);
+      return card.options
+        .filter((option) => option.is_correct)
+        .map((o) => o.label);
     case "multiple_choice":
-      return card.options.filter((option) => option.is_correct).map((o) => o.text);
+      return card.options
+        .filter((option) => option.is_correct)
+        .map((o) => o.text);
     default:
       return [];
   }
@@ -102,9 +106,13 @@ function distractorsOf(card: ExerciseCard): string[] {
     case "free_text":
       return card.distractors;
     case "picture_choice":
-      return card.options.filter((option) => !option.is_correct).map((o) => o.label);
+      return card.options
+        .filter((option) => !option.is_correct)
+        .map((o) => o.label);
     case "multiple_choice":
-      return card.options.filter((option) => !option.is_correct).map((o) => o.text);
+      return card.options
+        .filter((option) => !option.is_correct)
+        .map((o) => o.text);
     default:
       return [];
   }

@@ -96,9 +96,9 @@ describe("Content header (#1272)", () => {
   it("titles the header 'Meine Inhalte' (not 'Inhalte')", async () => {
     renderPage();
     await screen.findByTestId("content-page");
-    expect(
-      screen.getByRole("heading", { level: 1 }),
-    ).toHaveTextContent("Meine Inhalte");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Meine Inhalte",
+    );
   });
 
   it("does not show the sources line permanently; reveals it in the info text on click", async () => {
@@ -121,7 +121,9 @@ describe("Content header (#1272)", () => {
     await screen.findByTestId("content-page");
     fireEvent.click(screen.getByTestId("content-info-button"));
     const sources = screen.getByTestId("content-sources");
-    expect(sources).toHaveTextContent("astrapi69/adaptive-learner-content @ main");
+    expect(sources).toHaveTextContent(
+      "astrapi69/adaptive-learner-content @ main",
+    );
     expect(sources).toHaveTextContent("bundled:adaptive-learner-content");
   });
 });

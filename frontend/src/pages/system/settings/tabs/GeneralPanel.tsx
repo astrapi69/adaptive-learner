@@ -8,14 +8,26 @@ import UpdatesSettingsSection from "../../../../components/settings/UpdatesSetti
 import ThemePicker from "../../../../components/settings/appearance/ThemePicker";
 import AvatarUpload from "../../../../shared/media/AvatarUpload";
 import PresetAvatarPicker from "../../../../components/settings/controls/profile/PresetAvatarPicker";
-import { setButtonTooltipsEnabled, useButtonTooltips } from "../../../../hooks/settings/useButtonTooltips";
-import { setNavPosition, useNavPosition } from "../../../../hooks/settings/useNavPosition";
+import {
+  setButtonTooltipsEnabled,
+  useButtonTooltips,
+} from "../../../../hooks/settings/useButtonTooltips";
+import {
+  setNavPosition,
+  useNavPosition,
+} from "../../../../hooks/settings/useNavPosition";
 import { useI18n } from "../../../../hooks/ui/useI18n";
 import FormHint from "../../../../shared/forms/FormHint";
 import { buildLanguageOptions } from "../../../../lib/i18n/languages";
 import LanguagePicker from "../../../../shared/forms/LanguagePicker";
-import { readLearnerState, setLanguage } from "../../../../lib/learning/learnerState";
-import { notifyProfileUpdated, PROFILE_UPDATED_EVENT } from "../../../../lib/learning/profileSignal";
+import {
+  readLearnerState,
+  setLanguage,
+} from "../../../../lib/learning/learnerState";
+import {
+  notifyProfileUpdated,
+  PROFILE_UPDATED_EVENT,
+} from "../../../../lib/learning/profileSignal";
 import { avatarFrameById } from "../../../../lib/avatar/avatar-frames";
 import { readAvatarFrameState } from "../../../../lib/avatar/avatar-frame-store";
 import { clearStashedAvatarPhoto } from "../../../../lib/avatar/avatar-photo-stash";
@@ -94,8 +106,8 @@ export default function GeneralPanel({
 
   // #2850 — the decorative avatar frame around the preview; re-read on
   // the profile signal so a picker save applies without a reload.
-  const [frameRing, setFrameRing] = useState<string | null>(() =>
-    avatarFrameById(readAvatarFrameState(settings.user_id).selected).ring,
+  const [frameRing, setFrameRing] = useState<string | null>(
+    () => avatarFrameById(readAvatarFrameState(settings.user_id).selected).ring,
   );
   useEffect(() => {
     const refresh = () =>
@@ -112,7 +124,9 @@ export default function GeneralPanel({
   // "persist + reload required" since live-swap would orphan
   // in-memory state.
   const [currentMode] = useState<StorageMode>(() => resolveStorageMode());
-  const [rowCounts, setRowCounts] = useState<Record<string, number> | null>(null);
+  const [rowCounts, setRowCounts] = useState<Record<string, number> | null>(
+    null,
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -238,8 +252,14 @@ export default function GeneralPanel({
         testid="settings-section-profile"
         title={t("settings.section_profile", "Profile")}
       >
-        <div className="flex flex-col gap-2" data-testid="settings-username-row">
-          <label className="text-[0.95rem] font-medium" htmlFor="settings-username-input">
+        <div
+          className="flex flex-col gap-2"
+          data-testid="settings-username-row"
+        >
+          <label
+            className="text-[0.95rem] font-medium"
+            htmlFor="settings-username-input"
+          >
             {t("settings.username_label", "Display name")}
           </label>
           <div className="flex flex-wrap items-center gap-2">
@@ -306,7 +326,9 @@ export default function GeneralPanel({
             )}
             onChange={(dataUrl) => void handleAvatarChange(dataUrl)}
             onError={(key) =>
-              notify.error(t(key, "Could not use that image. Try another file."))
+              notify.error(
+                t(key, "Could not use that image. Try another file."),
+              )
             }
             frameRing={frameRing}
             testId="settings-avatar-upload"
@@ -340,7 +362,10 @@ export default function GeneralPanel({
 
       <SettingsSection title={t("settings.section_language", "Language")}>
         <div className="flex flex-col gap-2">
-          <span className="text-[0.95rem] font-medium" id="settings-language-label">
+          <span
+            className="text-[0.95rem] font-medium"
+            id="settings-language-label"
+          >
             {t("settings.language_label", "Display language")}
           </span>
           <div className="min-w-64 flex-1">
@@ -355,8 +380,14 @@ export default function GeneralPanel({
                 "settings.language_search_placeholder",
                 "Search languages…",
               )}
-              searchAriaLabel={t("settings.language_search_label", "Search languages")}
-              noResultsLabel={t("settings.language_no_results", "No languages found")}
+              searchAriaLabel={t(
+                "settings.language_search_label",
+                "Search languages",
+              )}
+              noResultsLabel={t(
+                "settings.language_no_results",
+                "No languages found",
+              )}
             />
           </div>
         </div>
@@ -450,7 +481,10 @@ export default function GeneralPanel({
             <span>
               <strong>{t("settings.storage_mode_api", "Server")}</strong>
               <span className="muted">
-                {t("settings.storage_mode_api_hint", "Requires a running AdaptiveLearner backend.")}
+                {t(
+                  "settings.storage_mode_api_hint",
+                  "Requires a running AdaptiveLearner backend.",
+                )}
               </span>
             </span>
           </label>
@@ -464,7 +498,9 @@ export default function GeneralPanel({
               onChange={() => handleStorageModeChange("dexie")}
             />
             <span>
-              <strong>{t("settings.storage_mode_dexie", "Local (Browser)")}</strong>
+              <strong>
+                {t("settings.storage_mode_dexie", "Local (Browser)")}
+              </strong>
               <span className="muted">
                 {t(
                   "settings.storage_mode_dexie_hint",

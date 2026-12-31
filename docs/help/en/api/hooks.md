@@ -40,12 +40,12 @@ Return shape:
 ## calculate_profile
 
 ```python
-@hookspec(firstresult=True)
+@hookspec
 def calculate_profile(answers: list[dict]) -> dict[str, float]:
     """Aggregate raw answers into a 6-method profile.
 
     Implemented by: assessment plugin.
-    firstresult: exactly one plugin computes the profile.
+    Exactly one plugin computes the profile today.
     """
 ```
 
@@ -167,7 +167,9 @@ def ai_complete_stream(
 ```python
 @hookspec
 def recommend_method_switch(
-    history: list[dict],
+    project_id: str,
+    current_method: str,
+    recent_ratings: list[dict],
     profile: dict,
 ) -> dict | None:
     """Return a switch recommendation, or None.
@@ -270,9 +272,11 @@ Return shape:
 | Hookspec | Mode | Why |
 |---|---|---|
 | get_assessment_questions | list (effective firstresult) | Currently one pack; future could register named packs |
-| calculate_profile | firstresult | Exactly one algorithm |
+| calculate_profile | list (effective firstresult) | Currently one algorithm |
 | create_session_prompt | firstresult | Exactly one prompt composer |
 | ai_complete | firstresult | The matching provider owns the call |
+| ai_complete_async | firstresult | Same, without blocking the event loop |
+| ai_complete_stream | firstresult | Same, token by token |
 | recommend_method_switch | list | Multiple plugins can suggest |
 | on_session_complete | list | Side-effects fan out |
 | get_progress_summary | list | Namespace slices merge |

@@ -22,6 +22,21 @@ available set; click one to download it. The set is cached locally
 browser-only mode), so you can learn offline after the first
 download.
 
+If a source stops offering a set you have downloaded, the set stays
+in your content with your progress, and you can keep learning with
+it; the app tells you once. Only a source that answered counts: while
+a source is offline or cannot be reached, nothing changes. A backup
+keeps such a set in full, because it can no longer be downloaded.
+
+When you download a new version of a set, the author may have changed
+exercises you are already learning. If that would cost you progress, the
+app asks first: it says how many review cards and saved lessons no
+longer match. **Carry over what still matches** keeps the progress that
+can be assigned with confidence, **Keep current version** leaves
+everything as it is, and **Update anyway** downloads the new version.
+Automatic updates hold such a set back until you confirm it with the
+set's **Update** button.
+
 The bundled library keeps growing across multiple content
 languages and domains; the set browser shows the current
 inventory. Every release adds more - see the
@@ -33,9 +48,9 @@ for the current catalog.
 ## Lesson modes
 
 You can play a single lesson - or a whole set - in different
-**modes**. The chosen mode is remembered as your default and is
-stored on the attempt, so progress and statistics know how you
-practised:
+**modes**. A mode you pick in a lesson applies to that lesson; your
+default mode is set in the settings (see below). The mode is stored on
+the attempt, so progress and statistics know how you practised:
 
 - **Practice** - the relaxed default. Every learning aid stays on:
   hints, the theory recap, auto-read, and the solution reveal.
@@ -43,30 +58,31 @@ practised:
   recap, auto-read, and the solution reveal are hidden; feedback is
   delayed to the end, where you get a dedicated **result view** with
   a **pass/fail verdict** against a configurable **pass threshold**
-  and a **bonus XP** reward for passing. If the set brings its own
-  evaluation rules, the exam uses them instead of your pass
-  threshold: pass/fail at the set's mark, a grade, or a percent
-  with a recommended mark. The result view then says that the
-  set's rules were applied. Before the first answer a notice
-  reminds you that you only see at the end whether an answer was
-  right, and that you cannot go back.
-- **Timed ("Auf Zeit")** - a countdown per exercise. Difficulty is
+  and **50% more XP** than in practice, whether you pass or not. If
+  the set brings its own evaluation rules, the exam uses them
+  instead of your pass threshold: pass/fail at the set's mark, a
+  grade, or a percent with a recommended mark. The result view then
+  says that the set's rules were applied. Before the first answer a
+  notice reminds you that you only see at the end whether an answer
+  was right, and that you cannot go back.
+- **Timed** - a countdown per exercise. Difficulty is
   selectable: **Relaxed** (2× time), **Normal**, or **Fast**
   (0.7× time). When time runs out the answer locks; at the end you
   get timing stats (answered in time, average / fastest / slowest).
-- **Train errors ("Fehler trainieren")** - replays only the
+- **Train errors** - replays only the
   exercises you previously got wrong. The entry point is gated and
   appears once you have mistakes to train.
 - **Reverse** - flips the exercise direction (e.g. produce instead
   of recognise). Exercise types that cannot be reversed are shown in
   their original format.
-- **Shuffle ("Zufall")** - interleaves and shuffles the order so you
+- **Shuffle** - interleaves and shuffles the order so you
   cannot rely on pure muscle memory.
 - **Endless** - keeps serving exercises continuously for an
   open-ended practice run.
 
-You can set a **default mode** (and the exam pass threshold and
-timed difficulty) under **Settings → Learning**.
+Under **Settings > Learning > Lesson mode** you set the **default
+mode** (Practice, Exam or Timed), the exam pass threshold and the
+timed difficulty.
 
 ---
 
@@ -93,7 +109,7 @@ step by step through each card and exercise:
    - **Picture choice** - pick the image that matches the prompt.
    - **Free text** - type the answer.
    - **Word tiles** - assemble a sentence from tiles.
-   - **Cloze** - fill a gap in the sentence (generated
+   - **Cloze** - fill the gaps in a sentence (also generated
      specifically from your mistakes, see below).
    - **Multiple choice** - pick one or (depending on the task)
      several correct answers.
@@ -109,13 +125,17 @@ transparency: you can see why the adaptive generator may surface
 a card earlier or more often - the badge never changes scoring or
 ordering.
 
-A **cloze** gap comes in three flavours: *type* the answer,
-*select* one option from a list, or - when several answers are
+A **cloze** gap comes in four flavours: *type* the answer,
+*select* one option from a list, fill the gaps from a
+[word bank](#word-bank), or - when several answers are
 correct - **"select all that apply"** (a multi-select / checkbox
 gap that is only marked right when you pick exactly the correct
 set, no more and no fewer). The multi-answer variant lets authors
 write questions like *"Which of these are prime? 2, 4, 5, 9"*
 without a separate "multiple choice" exercise type.
+When you build a lesson yourself, you choose between typing, picking
+an option and the word bank in the exercise editor, and enter the
+wrong answers there.
 
 A progress bar at the top tracks how far you are in the lesson.
 You can stop at any time - your progress is saved per step and
@@ -125,6 +145,36 @@ it over. A run started in another mode does not continue as an
 exam either, and an exam run does not continue as practice; the
 lesson starts over instead. You can still change the mode until
 the run's first answer.
+
+### Cloze with a word bank {#word-bank}
+
+A **word bank** is a choice of ready-made words below a sentence with
+blanks. Instead of typing the answer, you place the right word in each
+blank. There are often more words than blanks: the rest are wrong and
+stay where they are.
+
+| Part | Example |
+|---|---|
+| Sentence | `We ___ to the cinema ___ Saturday.` |
+| Word bank | `goes`, `on`, `go`, `in` |
+| Correct | We **go** to the cinema **on** Saturday. |
+
+How to answer:
+
+1. Tap a word. It fills the next empty blank and fades in the word bank.
+2. If it does not fit, tap the filled blank: the word goes back to the
+   word bank.
+3. When every blank is filled, tap **Check**. Correct blanks turn green,
+   wrong ones red.
+
+With the keyboard, press **Tab** to reach a word and **Enter** to place
+it.
+
+With **word tiles** you build the whole sentence from tiles. With a word
+bank the sentence is already there and only the blanks are open.
+
+To build such an exercise yourself, see
+[Create a cloze with a word bank](../content-creation/overview.md#word-bank-exercise).
 
 ### Enter shortcut
 
@@ -152,6 +202,11 @@ every step by itself. While it speaks, a small player offers pause/play
 and the previous and next step. The **X** ends read-aloud for this
 lesson; with "Auto read-aloud" on, the next lesson reads aloud again. To
 switch it off for good, use the **"Auto read-aloud"** toggle.
+
+If your device and browser have no voice for the lesson's language, the
+read-aloud buttons are disabled and say **"No voice available for ..."**.
+Install a voice for that language in your operating system's settings,
+then reload the app.
 
 ### The summary
 
@@ -192,12 +247,12 @@ button directly under the heading, without changing the setting. The
 
 ### Exporting the result
 
-The summary offers **"Copy result"** and **"Save as file"**. Both
-produce a **Markdown report** with your score, a mistake-by-mistake
-breakdown (your answer + the correct answer) and the still-weak
-areas. The report is suitable for pasting into an AI assistant
-that can help you specifically. The export is a pure builder with
-no backend and works in both storage modes.
+In the **Detailed evaluation** the summary offers **"Copy result"**
+and **"Save as file"**. Both produce a **Markdown report** with your
+score, a mistake-by-mistake breakdown (your answer + the correct
+answer) and the still-weak areas. The report is suitable for pasting
+into an AI assistant that can help you specifically. The export is a
+pure builder with no backend and works in both storage modes.
 
 ---
 
@@ -223,8 +278,8 @@ When you have one or more elements that need a review, the
 
 - How many elements are due
 - How many are **overdue** (past the scheduled review date)
-- A **Review now** button that opens a focused mini session at
-  `/review/:setId`
+- **Open review session**, which opens a focused mini session, and
+  **Quick review**, the same with at most 5 elements
 
 The scheduling uses three bands, based on how often you answered
 the element correctly in a row:
@@ -265,8 +320,8 @@ strategy:
   fresh shuffle - no pure muscle memory).
 - If you missed something in **free text** or **word tiles**, the
   review tries to generate a **cloze** exercise that targets
-  exactly the missed word. The same knowledge in a different form
-  - flexibility is trained, not just repeating a specific exercise
+  exactly the missed word. The same knowledge in a different form:
+  flexibility is trained, not just repeating a specific exercise
   format.
 - If no clean cloze can be built for an element (e.g. when the
   original prompt did not contain the answer in the sentence), the

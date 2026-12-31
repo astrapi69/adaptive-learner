@@ -20,7 +20,8 @@ import {
 
 describe("isTextExtensionType", () => {
   it("recognises the four text extensions and rejects core / media types", () => {
-    for (const type of TEXT_EXTENSION_TYPES) expect(isTextExtensionType(type)).toBe(true);
+    for (const type of TEXT_EXTENSION_TYPES)
+      expect(isTextExtensionType(type)).toBe(true);
     expect(isTextExtensionType("matching")).toBe(false);
     expect(isTextExtensionType("multiple_choice")).toBe(false);
     expect(isTextExtensionType("ext:al-dictation")).toBe(false);
@@ -101,7 +102,9 @@ describe("buildExtensionCard — graded-quiz", () => {
       GRADED_QUIZ_EXT_TYPE,
       "End-of-lesson quiz",
     ) as ExtensionCard;
-    expect((card.ext_payload as { pass_threshold?: number }).pass_threshold).toBe(60);
+    expect(
+      (card.ext_payload as { pass_threshold?: number }).pass_threshold,
+    ).toBe(60);
     expect(extensionPayloadErrors(card)).toEqual([]);
   });
 
@@ -115,38 +118,52 @@ describe("buildExtensionCard — graded-quiz", () => {
       GRADED_QUIZ_EXT_TYPE,
       "Quiz",
     ) as ExtensionCard;
-    expect((card.ext_payload as { pass_threshold?: number }).pass_threshold).toBe(60);
+    expect(
+      (card.ext_payload as { pass_threshold?: number }).pass_threshold,
+    ).toBe(60);
   });
 
   it("normalizes a trivially-passable pass_threshold of 0 to a real bar (#2364)", () => {
     const card = buildExtensionCard(
       {
         pass_threshold: 0,
-        questions: [{ prompt: "Q?", type: "free_text", accept: ["a"], points: 1 }],
+        questions: [
+          { prompt: "Q?", type: "free_text", accept: ["a"], points: 1 },
+        ],
       },
       GRADED_QUIZ_EXT_TYPE,
       "Quiz",
     ) as ExtensionCard;
-    expect((card.ext_payload as { pass_threshold?: number }).pass_threshold).toBe(60);
+    expect(
+      (card.ext_payload as { pass_threshold?: number }).pass_threshold,
+    ).toBe(60);
   });
 
   it("keeps a valid positive pass_threshold as authored (#2364)", () => {
     const card = buildExtensionCard(
       {
         pass_threshold: 75,
-        questions: [{ prompt: "Q?", type: "free_text", accept: ["a"], points: 1 }],
+        questions: [
+          { prompt: "Q?", type: "free_text", accept: ["a"], points: 1 },
+        ],
       },
       GRADED_QUIZ_EXT_TYPE,
       "Quiz",
     ) as ExtensionCard;
-    expect((card.ext_payload as { pass_threshold?: number }).pass_threshold).toBe(75);
+    expect(
+      (card.ext_payload as { pass_threshold?: number }).pass_threshold,
+    ).toBe(75);
   });
 
   it("defaults missing points to 1 so the quiz still validates", () => {
     const card = buildExtensionCard(
       {
         questions: [
-          { prompt: "Define X.", type: "free_text", accept: ["the X definition"] },
+          {
+            prompt: "Define X.",
+            type: "free_text",
+            accept: ["the X definition"],
+          },
         ],
       },
       GRADED_QUIZ_EXT_TYPE,
@@ -189,8 +206,12 @@ describe("buildExtensionCard — error-correction", () => {
 
 describe("buildExtensionCard — rejection paths", () => {
   it("returns an error string for a non-text-extension type", () => {
-    expect(buildExtensionCard({}, "ext:al-dictation", "q")).toMatch(/unsupported extension/i);
-    expect(buildExtensionCard({}, "matching", "q")).toMatch(/unsupported extension/i);
+    expect(buildExtensionCard({}, "ext:al-dictation", "q")).toMatch(
+      /unsupported extension/i,
+    );
+    expect(buildExtensionCard({}, "matching", "q")).toMatch(
+      /unsupported extension/i,
+    );
   });
 
   it("builds a card even for garbage, but the payload validator flags it", () => {
@@ -248,7 +269,9 @@ describe("capExtensionCards — separate budget (#2355)", () => {
     ];
     const kept = capExtensionCards(cards).cards.map((c) => c.type);
     expect(kept.filter((t) => t === CATEGORIZATION_EXT_TYPE)).toHaveLength(2);
-    expect(kept.filter((t) => t === READING_COMPREHENSION_EXT_TYPE)).toHaveLength(1);
+    expect(
+      kept.filter((t) => t === READING_COMPREHENSION_EXT_TYPE),
+    ).toHaveLength(1);
     expect(kept.filter((t) => t === ERROR_CORRECTION_EXT_TYPE)).toHaveLength(1);
   });
 });

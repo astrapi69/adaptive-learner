@@ -30,6 +30,7 @@ function review(overrides: Partial<SetReview> = {}): SetReview {
         errorCount: 4,
         mastered: false,
         lastAnswer: "bonjor",
+        lastAnswerCorrect: false,
         correctAnswer: "bonjour",
       },
     ],
@@ -37,7 +38,9 @@ function review(overrides: Partial<SetReview> = {}): SetReview {
   };
 }
 
-function renderReport(props: Partial<React.ComponentProps<typeof ReviewReport>> = {}) {
+function renderReport(
+  props: Partial<React.ComponentProps<typeof ReviewReport>> = {},
+) {
   return render(
     <MemoryRouter>
       <ReviewReport review={review()} t={t} testIdPrefix="rr" {...props} />
@@ -91,9 +94,18 @@ describe("ReviewReport (#3124)", () => {
   });
 
   it("renders the action links only when their routes are given", () => {
-    const { unmount } = renderReport({ practiceHref: "/review/s1", backHref: "/content/set/s1" });
-    expect(screen.getByTestId("rr-practice")).toHaveAttribute("href", "/review/s1");
-    expect(screen.getByTestId("rr-back")).toHaveAttribute("href", "/content/set/s1");
+    const { unmount } = renderReport({
+      practiceHref: "/review/s1",
+      backHref: "/content/set/s1",
+    });
+    expect(screen.getByTestId("rr-practice")).toHaveAttribute(
+      "href",
+      "/review/s1",
+    );
+    expect(screen.getByTestId("rr-back")).toHaveAttribute(
+      "href",
+      "/content/set/s1",
+    );
     unmount();
     renderReport();
     expect(screen.queryByTestId("rr-practice")).toBeNull();
@@ -101,11 +113,45 @@ describe("ReviewReport (#3124)", () => {
   });
 
   it.each([
+    ["nothing was ever wrong", { totalErrors: 0, weakAreas: [] }],
+    ["every mistake is mastered", { totalErrors: 7 }],
+  ])("disables the practise action when %s", (_name, overrides) => {
+    renderReport({
+      review: review({ ...overrides, elementsOpen: 0 }),
+      practiceHref: "/review/s1",
+      backHref: "/content/set/s1",
+    });
+    const practice = screen.getByRole("button", { name: "Practise mistakes" });
+    expect(practice).toBeDisabled();
+    expect(practice).toHaveAccessibleDescription("No open mistakes right now.");
+    expect(
+      screen.queryByRole("link", { name: "Practise mistakes" }),
+    ).toBeNull();
+    expect(screen.getByTestId("rr-back")).toHaveAttribute(
+      "href",
+      "/content/set/s1",
+    );
+  });
+
+  it("keeps the practise action a link without a reason from one open mistake on", () => {
+    renderReport({
+      review: review({ elementsOpen: 1 }),
+      practiceHref: "/review/s1",
+    });
+    expect(
+      screen.getByRole("link", { name: "Practise mistakes" }),
+    ).toHaveAttribute("href", "/review/s1");
+    expect(screen.queryByText("No open mistakes right now.")).toBeNull();
+  });
+
+  it.each([
     ["a review without data", review({ hasData: false })],
     ["no review at all", null],
   ])("renders the empty state for %s", (_name, value) => {
     renderReport({ review: value });
-    expect(screen.getByTestId("rr-empty")).toHaveTextContent("No mistakes recorded");
+    expect(screen.getByTestId("rr-empty")).toHaveTextContent(
+      "No mistakes recorded",
+    );
     expect(screen.queryByTestId("rr-report")).toBeNull();
   });
 });
@@ -118,8 +164,25 @@ describe("ReviewReport element label (#4138)", () => {
     errorCount: 5,
     mastered: false,
     lastAnswer: "le chat",
+    lastAnswerCorrect: false,
     correctAnswer: "la maison",
     ...over,
+  });
+
+  it("strikes a wrong last answer through, but not a correct one (#4343)", () => {
+    const { unmount } = renderReport({
+      review: review({ weakAreas: [weak()] }),
+    });
+    expect(screen.getByText("le chat")).toHaveClass("line-through");
+    unmount();
+    renderReport({
+      review: review({
+        weakAreas: [
+          weak({ lastAnswer: "la réponse", lastAnswerCorrect: true }),
+        ],
+      }),
+    });
+    expect(screen.queryByText("la réponse")).not.toBeInTheDocument();
   });
 
   it("shows the resolved content label instead of the minted id", () => {
@@ -146,12 +209,16 @@ describe("ReviewReport element label (#4138)", () => {
 
   it("falls back to the correct answer when no label was resolved", () => {
     renderReport({ review: review({ weakAreas: [weak()] }) });
-    expect(screen.getByTestId("rr-weak-area-label")).toHaveTextContent("la maison");
+    expect(screen.getByTestId("rr-weak-area-label")).toHaveTextContent(
+      "la maison",
+    );
     expect(screen.queryByText("opt-mxach1i604pqc")).toBeNull();
   });
 
   it("falls back to the element key when there is no label and no answer", () => {
-    renderReport({ review: review({ weakAreas: [weak({ correctAnswer: "" })] }) });
+    renderReport({
+      review: review({ weakAreas: [weak({ correctAnswer: "" })] }),
+    });
     expect(screen.getByTestId("rr-weak-area-label")).toHaveTextContent(
       "opt-mxach1i604pqc",
     );

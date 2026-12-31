@@ -13,7 +13,9 @@ import type { ContentLesson, ContentSetEntry } from "../../../storage/types";
 
 /** Number of exercise steps carried by one lesson. */
 export function exerciseCountOf(lesson: ContentLesson): number {
-  return lesson.steps.filter((step) => step.type === "exercise" && step.exercise).length;
+  return lesson.steps.filter(
+    (step) => step.type === "exercise" && step.exercise,
+  ).length;
 }
 
 /**
@@ -32,7 +34,10 @@ export function exerciseCountOf(lesson: ContentLesson): number {
 export async function countLessonsWithoutExercises(
   entry: ContentSetEntry,
 ): Promise<number> {
-  const list = await getStorage().contentLoader.listLessons(entry.source, entry.id);
+  const list = await getStorage().contentLoader.listLessons(
+    entry.source,
+    entry.id,
+  );
   let pending = 0;
   for (const filename of list.lessons) {
     const lesson = await getStorage().contentLoader.getLesson(

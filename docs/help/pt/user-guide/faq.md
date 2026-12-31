@@ -76,20 +76,20 @@ Três lugares para colocar a chave (maior prioridade ganha):
 uma variável de ambiente `ADAPTIVE_LEARNER_<PROVIDER>_API_KEY`,
 o campo `ai.<provider>.api_key` em
 `~/.config/adaptive_learner/secrets.yaml`, ou a interface de
-Definições. A interface mostra a fonte por fornecedor para que
+Configurações. A interface mostra a fonte por fornecedor para que
 saiba sempre de onde veio a sua chave.
 
 Pode navegar no Currículo, fazer a Avaliação, ver o seu
-Dashboard e até executar a Importação de historial de chat
-sem uma chave de API. A página de Sessão + o passo de análise
-+ as funcionalidades de extração por IA são as que precisam
+Painel e até executar a Importação de historial de chat
+sem uma chave de API. A página de Sessão + o passo de análise +
+as funcionalidades de extração por IA são as que precisam
 de uma chave.
 
 ## Posso usá-lo offline?
 
 Parcialmente. O service worker da PWA armazena em cache os
 ativos estáticos (HTML, JS, CSS, ícones) para que a aplicação
-inicie sem internet. Os dados de sessões passadas e do Dashboard
+inicie sem internet. Os dados de sessões passadas e do Painel
 também carregam do armazenamento local, por isso ler material
 antigo funciona bem.
 
@@ -101,13 +101,12 @@ em vez de falhar silenciosamente.
 ## O que significa a mudança de método?
 
 Quando três sessões seguidas mostram a sua compreensão
-estagnada E o seu stress alto, a aplicação apresenta um banner:
-"Quer tentar [outro método] para a próxima sessão?". A
-recomendação prefere o seu segundo método mais forte da
-avaliação que não usou recentemente.
+estagnada E o seu stress alto, a aplicação mostra o banner
+"Troca de método recomendada". **Trocar método** aceita a
+sugestão. Ela indica um método que não usou recentemente.
 
-É uma *sugestão*, não uma ordem. Pode dispensar o banner e
-continuar com o seu método atual; o banner reaparece se o
+É uma *sugestão*, não uma ordem. **Manter método atual** fecha o
+banner e continua como até aí; o banner reaparece se o
 padrão de estagnação continuar. As mudanças de método são
 registadas na tabela `method_switches` e aparecem na
 distribuição da página de Progresso.
@@ -131,7 +130,7 @@ sessão e inicie uma nova.
 
 Sim, entre outros, por estes caminhos:
 
-- **Backup**: Definições > Dados > Cópia de segurança e
+- **Backup**: Configurações > Dados > Cópia de segurança e
   exportação > Criar backup. Descarrega um ficheiro de cópia de
   segurança `.alb`; pode criar uma cópia de segurança em ambos os
   modos de armazenamento. As suas chaves de API não estão incluídas
@@ -139,7 +138,7 @@ Sim, entre outros, por estes caminhos:
   [Definições](settings.md), na secção "Exportação cifrada de chaves
   (.alk)". A página [Backup e restauro](../features/backup.md) indica
   outros exemplos do que uma cópia de segurança não contém.
-- **Relatórios de Progresso / Sessão / Currículo**: Definições >
+- **Relatórios de Progresso / Sessão / Currículo**: Configurações >
   Dados > Cópia de segurança e exportação > Exportar. Markdown +
   PDF (impressão para PDF do navegador).
 - **Anki .apkg**: reveja os flashcards extraídos pela IA na
@@ -164,7 +163,7 @@ Três integrações da Web Speech API:
   `/pronunciation`, a IA gera uma frase alvo, você fala, e
   uma IA juiz pontua a semelhança + sugere melhorias.
 
-As alternâncias de voz ficam em Definições > Aprendizagem >
+As alternâncias de voz ficam em Configurações > Aprendizagem >
 Leitura em voz alta e ditado. A área oculta-se nos navegadores que
 não suportam a API.
 
@@ -188,10 +187,10 @@ timestamps + preservação de limite de papel para esse formato.
 Ainda não. A aplicação ainda não consegue sincronizar os seus dados
 entre dispositivos: por enquanto não pode emparelhar um dispositivo, e
 sem emparelhamento a sincronização não troca dados. O que vê em
-Definições > Dados > Sincronização depende do modo de armazenamento:
+Configurações > Dados > Sincronização depende do modo de armazenamento:
 
-- No modo Local, esta área não mostra controlos, mas sim o aviso
-  "Disponível apenas com o aplicativo para desktop." A versão de
+- No modo Local, esta área não mostra controlos, só o aviso "A
+  sincronização ainda não está disponível". A versão de
   navegador usa sempre o modo Local, também como aplicação web
   instalada; na aplicação de ambiente de trabalho aparece o mesmo
   aviso enquanto estiver definida para o modo Local (Definições >
@@ -200,11 +199,9 @@ Definições > Dados > Sincronização depende do modo de armazenamento:
   ponto seguinte).
 - No modo Servidor da aplicação de ambiente de trabalho (Definições >
   Geral > Modo de armazenamento: "Servidor"), esta área mostra campos
-  para o host e a porta e o botão "Gerar código de pareamento". Um
-  clique nele mostra uma ligação de emparelhamento, um código QR e um
-  botão para copiar a ligação. Mas ainda nenhum dispositivo consegue
-  resgatar esta ligação, nem através do código QR; por isso, por
-  enquanto, não é possível emparelhar um segundo dispositivo com ela.
+  para o host e a porta e o botão "Gerar código de pareamento". Estão
+  todos desativados, com o aviso "O pareamento está em preparação:
+  nenhum dispositivo consegue usar um código de pareamento ainda".
 
 Enquanto a sincronização não estiver disponível, leva os seus dados
 para outro dispositivo com uma cópia de segurança, mas não todos.

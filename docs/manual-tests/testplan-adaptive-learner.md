@@ -1,68 +1,148 @@
-# Manueller Testplan - Adaptive Learner — Modulare Aufteilung
+# Manueller Testplan - Adaptive Learner
 
-Dieser Konsolidierungs-Testplan wurde in modulare Dateien aufgeteilt, die
-einzeln von einem Tester durchgearbeitet werden können. Jede Datei trägt
-ihre eigene PRIO, Issues, Voraussetzungen, Setup und nummerierte Testfälle
-mit permanenten TC-IDs.
+Hier steht, wie man die App von Hand prüft. Der Plan besteht aus sieben
+Modulen, jedes ist eine eigene Datei mit nummerierten Testfällen. Beginne mit
+PRIO 1 und geh ein Modul von oben nach unten durch, denn viele ältere Testfälle
+bauen auf dem vorigen auf.
 
-Navigations-Hinweis: Der Content-Bereich ist ein Tab-Hub unter `/content`
-(`?tab=discover` = Entdecken, `?tab=my` = Meine Inhalte, `?tab=import` =
-Import). Die alten Routen `/discover` + `/import` leiten weiter. **Meine
-Lektionen**, der **Lektion-Import**, **Bearbeiten**, **Als Datei speichern**
-und **Zu Set kombinieren** liegen alle im Tab **Meine Inhalte** (`?tab=my`).
-Backup + KI-Schlüssel-Tresor (KeyVault) liegen unter **Settings → Daten**;
-die Provider-Übersicht unter **Settings → KI**; Content-Repos unter
-**Settings → Daten**.
+Zum ersten Mal hier? Lies zuerst den nächsten Abschnitt. Vorwissen über die App
+brauchst du nicht.
 
-Für jeden manuellen Testfall: OK / BUG (Screenshot + Browser + Beschreibung).
+## Vor dem ersten Testfall
 
----
+### 1. Die App öffnen
 
-## Modulare Testplan-Dateien
+| Was du prüfst | Adresse |
+|---------------|---------|
+| Den Stand vor der nächsten Version (der Normalfall) | [Vorschau](https://astrapi69.github.io/adaptive-learner-content-test/) |
+| Die veröffentlichte App | [Live-App](https://astrapi69.github.io/adaptive-learner/) |
+| Die App mit eigenem Server | Der [Launcher](../help/de/install/launcher.md) öffnet sie, sonst `http://localhost:8501` |
 
-Jedes Modul unten kann eigenständig durchgearbeitet werden. Die ausführlichen
-Testfälle mit Schritten, erwartetem Ergebnis und OK/BUG-Spalte leben in der
-verlinkten Datei.
+Vorschau und Live-App laufen ganz im Browser. Die Testfälle nennen das
+„Browser-Modus“ oder „Dexie“. Mit eigenem Server liegen die Daten in einer
+Datenbank auf dem Rechner, das heißt „Server-Modus“ oder „API“. Verlangt ein
+Testfall beide, führe ihn zweimal aus. Nennt er keinen, genügt die Vorschau.
 
-| Datei | PRIO | Inhalt | Issues |
-|-------|------|--------|--------|
-| `docs/manual-tests/backup/testplan-backup-acceptance.md` | 1 | Backup-Akzeptanztest (Launch-Gate), Restore, Zusammenführen/Zurücksetzen, Versionenprüfung | #1087, #2050, #2171, #2064, #3787, #3827 |
-| `docs/manual-tests/launcher/testplan-launcher-desktop.md` | 2 | Launcher Desktop: Grundfunktion, Port, Portwechsel, Zustände, Deinstallation, Cleanup, Windows | #2069, #2167, #31, #3270, #3169 |
-| `docs/manual-tests/content/testplan-content-quality.md` | 3 | Content-Qualität (Native-Speaker Stichprobe): Übersetzungen, Fachbegriffe, KI-Fehlerkorrektur | #2355, #2364 |
-| `docs/manual-tests/ux/testplan-ux-learning-exercises-games.md` | 4 | Übungstypen, Testmodus, Lern-Modi, Spielmodus (alle Untersektionen: Maskottchen, Sounds, Spannung, Arcade, Tickets, Bonus-Lektionen, Juice) | #2882, #2872, #2494, #2317, #2371, #2372, #2443, #3168, #2991, #2392, #2391, #2444, #2453, #3237, #3174, #1693, #2319, #2844, #2849, #2861, #2875, #2957, #2878, #2893, #2887, #2906, #2907, #2888, #2889, #2890, #2876, #2874 |
-| `docs/manual-tests/ux/testplan-ux-learning-settings-create.md` | 4 | Settings-Tabs, Bereichsleiste + Deep-Link, Zusammenfassung, Korrekturrunde, Create-Lesson-Wizard, Karten-Bild-Upload, Lesson-Player UX, Diagnose-Sonde, KI-Prüfung, Plugins | #2956, #2959, #2962, #3122, #2961, #2479, #2757, #2496, #3125, #2125, #2654, #2655, #2656, #3356, #3839, #1672, #1681, #1685, #2755, #1745, #2510, #2522, #2992, #1946, #2036, #1927, #1949, #2353, #2355, #2356, #1740, #2519, #1919, #1967, #1970, #1971, #2061, #1989, #1860, #1741, #1721, #1730, #1716, #1929, #1724, #2384, #1674, #1756, #1852, #1887, #2817, #1895, #2508, #1911, #2095, #2817, #3002, #3012, #3007, #3006, #2904, #3001, #3081, #2985, #3092, #3339, #3355, #1888, #2992, #3387, #3389, #2511, #3072, #1763, #1764, #1644, #3075, #3364, #3361, #3365, #1921, #1635, #1649, #1727, #2037, #1808, #1824, #2782, #3060 |
-| `docs/manual-tests/ux/testplan-ux-learning-content-hub.md` | 4 | Content Hub, Discover, Dashboard, Diagnose & Support, Update-Schutz, Ausmusterung, Wiederherstellung, Download-Sichtbarkeit, Löschen, Social Sharing | #2793, #2796, #2792, #3171, #2807, #3031, #3124, #3575, #2811, #2813, #2789, #3804, #2320-#2324, #2329-#2331, #2333, #2336, #2337, #2359, #2123, #3020, #3023, #3076, #3792, #2128, #2188, #2161, #2160, #3451, #3403, #1709, #1719, #1731, #2064, #2065, #1651, #1652, #2558, #3075, #3361, #3365, #1921, #1635, #1649, #1727, #2037, #1808, #1824, #2782, #3060 |
-| `docs/manual-tests/devices/testplan-ux-learning-devices-server.md` | 4 | Geräte-spezifisch (iPhone, Android, Desktop PWA), Themes, Server-Modus, Landeseite, Rechtstexte, Docs-Site, Selektiver Datenexport, Avatar-Galerie, Wiederholung, Runner-Hülle (Wiederholung/Zufall/Endlos/Adaptiv/Fehler wiederholen), AI Features | #3377, #3806, #3436, #3812, #3840, #1896, #2693, #1765, #1769, #2512, #1569, #1928, #2666, #3760, #3805, #3765, #3782, #1357, #1873, #2266, #2409, #3113, #3807, #3139, #3878, #3802, #3843, #3854, #3858, #2840, #2848, #2862, #2850, #3170, #3169, #3499, #3196, #3224, #2761, #4137, #4169, #4170 |
-| `docs/manual-tests/templates/testplan-template.md` | – | Vorlage für neue Testplan-Dateien (Struktur, IDs, OK/BUG-Spalte) | – |
+> **Öffne Vorschau und Live-App zum Testen nur in einem privaten Fenster** (in
+> Chrome heißt es Inkognito). Beide benutzen im Browser denselben Speicher: Was
+> du in der Vorschau änderst oder löschst, ist auch in der Live-App geändert
+> oder gelöscht. Lösche im normalen Fenster deshalb nie die Websitedaten von
+> `astrapi69.github.io`, sonst ist dein eigener Lernstand weg.
 
----
+- Alles aus einem privaten Fenster ist weg, sobald du alle privaten Fenster
+  schließt. Bring einen Testfall zu Ende, bevor du schließt.
+- Verlangt ein Testfall, die Browserdaten zu löschen („Clear site data“),
+  schließe stattdessen alle privaten Fenster und öffne ein neues.
+- Speichert die App im privaten Fenster nichts, nimm ein eigenes Browserprofil
+  oder ein anderes Gerät.
+- Manche Testfälle brauchen die App auf dem Home-Bildschirm des Handys. Das geht
+  nicht aus einem privaten Fenster. Erstelle vorher in der App, mit der du
+  selbst lernst, eine Sicherung: „Einstellungen“ > „Daten“ > „Sicherung
+  erstellen“.
 
-## Testplan-ID-Regel
+### 2. Einmal einrichten
 
-Jede Checkbox (`- [ ]`) trägt eine permanente Fall-ID (`TC-XXXX`) und jede
-Suite-Überschrift eine Suite-ID (`TS-XXXX`). Neue IDs werden mit
-`python3 scripts/testplan_ids.py --assign` vergeben, nie von Hand gewählt.
-IDs werden nie wiederverwendet oder neu nummeriert. Die IDs leben in den
-modularen Dateien, nicht in dieser Übersicht.
+In jedem neuen privaten Fenster ist die App leer. So richtest du sie ein:
 
----
+1. „Deutsch“ wählen und „Lernreise beginnen“ drücken.
+2. Bei „Dein Name“ und bei „Thema“ `Test` eintragen, dann „Projekt anlegen und
+   Assessment starten“ drücken.
+3. „Direkt loslegen“ drücken. Das „Dashboard“ erscheint.
 
-## TEIL B: Automatisierte Tests
+Hinweise, die zwischendurch aufgehen, etwa zum Spielmodus oder zu einem
+KI-Anbieter, gehören nicht zum Testfall. Schließe sie mit dem X oder mit
+„Später“.
 
-Siehe die Untersektion „TEIL B: AUTOMATISIERTE TESTS (Referenz)" am Ende
-der ursprünglichen Datei (Vitest, Backend, Launcher, Accessibility, Visual
-Regression, CI Gates). Diese Tests laufen in CI oder via `make test` und
-werden hier nur zur Dokumentation aufgeführt.
+### 3. Sich zurechtfinden
 
----
+- „Inhalte“ > „Importieren“ heißt: erst „Inhalte“ drücken, dann „Importieren“.
+- Das Menü mit „Dashboard“, „Inhalte“, „Fortschritt“ und „Einstellungen“ steht
+  am Computer in der oberen Leiste. In einem schmalen Fenster und am Handy
+  öffnet es der Knopf mit den drei Strichen links oben.
+- „Inhalte“ hat vier Bereiche: „Entdecken“, „Meine Inhalte“, „Importieren“ und
+  „Erstellen“.
+- Eigene Lektionen stehen unter „Inhalte“ > „Importieren“ in der Liste „Meine
+  Lektionen“. Die Liste erscheint erst, wenn es eine eigene Lektion gibt.
+- Am Handy zeigen die Knöpfe unter „Importieren“ nur Bilder: Pfeil nach oben für
+  „Lektion importieren“, Tabelle für „Tabelle importieren“, Sprechblase für
+  „Chat importieren“, Stapel für „Anki-Export“, Landkarte für „Lernpfad“. In der
+  Liste „Meine Lektionen“ haben die Knöpfe auch am Handy Namen.
+- In den „Einstellungen“ steht die Liste der Bereiche links. Am Handy öffnet sie
+  der Knopf „Einstellungs-Navigation“. Sicherungen und verbundene
+  Content-Repositories liegen unter „Daten“, die KI-Anbieter unter „KI“.
+- Auch die beiden Knöpfe unter „Sichern und Exportieren“ zeigen am Handy nur
+  Bilder: Pfeil nach unten für „Sicherung erstellen“, Pfeil nach oben für „Aus
+  Sicherung wiederherstellen“.
 
-## Ergebnisse melden
+### 4. Testdateien holen
 
-- Jeder Testfall: OK / BUG (Screenshot + Browser/Gerät + Beschreibung).
-- Bei JEDEM Abweichen: Screenshot + welcher Schritt, daraus wird ein Issue mit Forensik.
-- Ergebnisse als Kommentar im entsprechenden GitHub-Issue dokumentieren.
+Braucht ein Testfall eine Datei, ist sie dort verlinkt. Der Link öffnet sie auf
+GitHub, ein Konto brauchst du dafür nicht.
 
----
-*Hinweis: Diese Datei ist der konsolidierte Übersichtseintrag. Die ausführlichen
-Testfälle leben in den modularen Dateien oben. Die alte, nicht aufgeteilte
-Version ist nicht mehr aktiv.*
+- Am Computer: rechts über dem Inhalt auf den Knopf mit dem Pfeil nach unten
+  drücken („Download raw file“).
+- Am Handy: rechts über dem Inhalt auf die drei Punkte drücken, dann auf
+  „Download“. Siehst du nur Text, scrolle erst nach oben.
+
+Danach liegt die Datei im Ordner „Downloads“, auf dem iPhone in der App
+„Dateien“. Der gelbe Hinweis über einer CSV-Datei („No commas found“) ist
+harmlos.
+
+### 5. Einen Testfall lesen und das Ergebnis melden
+
+- „Du brauchst“ nennt, was du vorher bereitlegst. Danach kommen nummerierte
+  Schritte. Unter „Erwartetes Ergebnis“ gehört „zu 3“ zu Schritt 3.
+- Ist alles wie beschrieben, ist der Testfall OK. Sonst ist er ein BUG: Notiere
+  die Nummer des Testfalls und des Schritts, was du stattdessen siehst, dein
+  Gerät und deinen Browser, und mach einen Screenshot.
+- Drück auf die Nummer in Klammern hinter dem Titel: Sie öffnet das Issue auf
+  GitHub. Schreib das Ergebnis dort als Kommentar, bei mehreren Nummern in das
+  erste. Dafür brauchst du ein kostenloses Konto. Bei älteren Testfällen ist die
+  Nummer kein Link: Öffne die [Liste aller
+  Issues](https://github.com/astrapi69/adaptive-learner/issues?q=is%3Aissue) und
+  such dort nach ihr.
+- Hat ein Testfall keine Nummer in Klammern, meldest du nur einen BUG: Öffne
+  dafür ein [neues
+  Issue](https://github.com/astrapi69/adaptive-learner/issues/new) und nenne die
+  Nummer des Testfalls.
+- „Automatisiert“ nennt den Test, der dasselbe schon ohne Menschen prüft. „Nur
+  von Hand“ nennt, was nur ein Mensch prüfen kann. Ist die Zeit knapp, beginne
+  damit.
+- Ältere Testfälle sind noch kürzer beschrieben und nennen ihren Test nicht.
+  Führe sie ganz aus.
+
+## Die Module
+
+| PRIO | Modul | Inhalt |
+|------|-------|--------|
+| 1 | [Backup-Akzeptanztest](backup/testplan-backup-acceptance.md) | Launch-Gate, Restore, Zusammenführen/Zurücksetzen, Versionenprüfung |
+| 2 | [Launcher (Desktop)](launcher/testplan-launcher-desktop.md) | Grundfunktion, Port, Portwechsel, Zustände, Deinstallation, Cleanup, Windows |
+| 3 | [Content-Qualität](content/testplan-content-quality.md) | Native-Speaker-Stichprobe: Übersetzungen, Fachbegriffe, KI-Fehlerkorrektur |
+| 4 | [Übungstypen und Spielmodus](ux/testplan-ux-learning-exercises-games.md) | Übungstypen, Testmodus, Lern-Modi, Spielmodus (Maskottchen, Sounds, Spannung, Arcade, Tickets, Bonus-Lektionen, Juice) |
+| 4 | [Einstellungen und Lektionen erstellen](ux/testplan-ux-learning-settings-create.md) | Settings-Tabs, Bereichsleiste und Deep-Link, Zusammenfassung, Korrekturrunde, Create-Lesson-Wizard, Übungseditor mit Vorschau, Karten-Bild-Upload, Lesson-Player, Diagnose-Sonde, KI-Prüfung, Plugins |
+| 4 | [Inhalte und Dashboard](ux/testplan-ux-learning-content-hub.md) | Content Hub, Discover, Dashboard, Diagnose & Support, Update-Schutz, Ausmusterung, Wiederherstellung, Download-Sichtbarkeit, Löschen, Social Sharing, Tabellen-Import, Senden, Statistik |
+| 4 | [Geräte, Server und KI](devices/testplan-ux-learning-devices-server.md) | iPhone, Android, Desktop-PWA, Themes, Server-Modus, Landeseite, Rechtstexte, Docs-Site, Selektiver Datenexport, Avatar-Galerie, Runner-Hülle (Wiederholung/Zufall/Endlos/Adaptiv/Fehler wiederholen), AI Features |
+
+Die zugehörigen Issues stehen am Anfang jedes Moduls.
+
+## Nummern der Testfälle
+
+Jeder Testfall hat eine feste Nummer (`TC-XXXX`), jede Gruppe von Testfällen
+auch (`TS-XXXX`). Eine Nummer ändert sich nie und wird nie neu vergeben, deshalb
+kannst du sie in Issues und Kommentaren nennen. Die Nummern stehen in den
+Modulen, nicht hier. Neue vergibt `python3 scripts/testplan_ids.py --assign`,
+nie von Hand.
+
+Wie ein Testfall geschrieben wird, steht in der
+[Vorlage](templates/testplan-template.md).
+
+## Automatisch geprüfte Fälle
+
+Fehlt in einem Modul eine Nummer, prüft diesen Fall schon ein Test. Welcher das
+ist, steht unter [Automatisch geprüfte
+Fälle](automated/testplan-automated-cases.md). Du musst dort nichts tun.
+
+## Automatisierte Tests
+
+Sie laufen in der CI und mit `make test`. Was sie abdecken und wie man sie
+startet, steht unter [Testing](../developer/testing.md).

@@ -14,17 +14,23 @@ describe("computeContentHash", () => {
   });
 
   it("is deterministic for the same cards", async () => {
-    expect(await computeContentHash(CARDS)).toBe(await computeContentHash(CARDS));
+    expect(await computeContentHash(CARDS)).toBe(
+      await computeContentHash(CARDS),
+    );
   });
 
   it("is order-independent (sorted by id)", async () => {
     const reordered = [CARDS[1], CARDS[0]];
-    expect(await computeContentHash(CARDS)).toBe(await computeContentHash(reordered));
+    expect(await computeContentHash(CARDS)).toBe(
+      await computeContentHash(reordered),
+    );
   });
 
   it("treats null/absent notes identically", async () => {
     const a = await computeContentHash([{ id: "x", front: "a", back: "b" }]);
-    const b = await computeContentHash([{ id: "x", front: "a", back: "b", notes: null }]);
+    const b = await computeContentHash([
+      { id: "x", front: "a", back: "b", notes: null },
+    ]);
     expect(a).toBe(b);
   });
 
@@ -39,7 +45,10 @@ describe("computeContentHash", () => {
 
   it("changes when a card is added", async () => {
     const before = await computeContentHash(CARDS);
-    const after = await computeContentHash([...CARDS, { id: "c3", front: "x", back: "y" }]);
+    const after = await computeContentHash([
+      ...CARDS,
+      { id: "c3", front: "x", back: "y" },
+    ]);
     expect(after).not.toBe(before);
   });
 });

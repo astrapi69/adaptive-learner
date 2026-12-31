@@ -10,36 +10,36 @@
  * const {combo, resetCombo} = useLessonCombo(modeConfig.playful);
  */
 
-import {useCallback, useEffect, useState} from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import {
-    comboAfterAnswer,
-    initialCombo,
-    type ComboState,
+  comboAfterAnswer,
+  initialCombo,
+  type ComboState,
 } from "../../lib/lesson/combo";
-import {subscribeCelebration} from "../../lib/praise/celebration-bus";
+import { subscribeCelebration } from "../../lib/praise/celebration-bus";
 
 export interface LessonCombo {
-    combo: ComboState;
-    /** Reset for a new lesson (or a restart). */
-    resetCombo: () => void;
+  combo: ComboState;
+  /** Reset for a new lesson (or a restart). */
+  resetCombo: () => void;
 }
 
 export function useLessonCombo(enabled: boolean): LessonCombo {
-    const [combo, setCombo] = useState<ComboState>(initialCombo);
+  const [combo, setCombo] = useState<ComboState>(initialCombo);
 
-    useEffect(() => {
-        if (!enabled) return;
-        return subscribeCelebration((event) => {
-            if (event.type === "answer_correct") {
-                setCombo((prev) => comboAfterAnswer(prev, true));
-            } else if (event.type === "answer_wrong") {
-                setCombo((prev) => comboAfterAnswer(prev, false));
-            }
-        });
-    }, [enabled]);
+  useEffect(() => {
+    if (!enabled) return;
+    return subscribeCelebration((event) => {
+      if (event.type === "answer_correct") {
+        setCombo((prev) => comboAfterAnswer(prev, true));
+      } else if (event.type === "answer_wrong") {
+        setCombo((prev) => comboAfterAnswer(prev, false));
+      }
+    });
+  }, [enabled]);
 
-    const resetCombo = useCallback(() => setCombo(initialCombo()), []);
+  const resetCombo = useCallback(() => setCombo(initialCombo()), []);
 
-    return {combo, resetCombo};
+  return { combo, resetCombo };
 }

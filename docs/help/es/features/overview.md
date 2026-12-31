@@ -50,7 +50,7 @@ y [El método de aprendizaje](../concept/philosophy.md).
 
 ## Tipos de ejercicio
 
-Seis tipos principales que todo conjunto puede usar, más cinco tipos
+Seis tipos principales que todo conjunto puede usar, más doce tipos
 de extensión que un conjunto puede incluir:
 
 | Tipo principal | Qué hace el aprendiz |
@@ -68,7 +68,14 @@ de extensión que un conjunto puede incluir:
 | Corrección de errores | Encontrar y corregir el error de una frase |
 | Comprensión lectora | Leer un texto y responder preguntas |
 | Cuestionario calificado | Un mini-cuestionario con puntuación |
-| Dictado de audio | Escuchar y escribir lo que se ha dicho |
+| Dictado | Escuchar y escribir lo que se ha dicho |
+| Descripción de imagen | Describir lo que muestra una imagen |
+| Hablar y grabar | Decir algo en voz alta y grabarlo |
+| Ordenar | Poner elementos en el orden correcto |
+| Parsons (ordenar código) | Poner líneas de código en el orden correcto |
+| Zonas | Tocar el lugar correcto de una imagen |
+| Elección por audio | Escuchar varias palabras y elegir la que encaja en el hueco |
+| Fichas de audio | Escuchar y construir la traducción con fichas de palabras |
 
 - Los ejercicios son **conscientes de la dirección** (reconocer
   frente a producir), muestran un **indicador de dificultad por
@@ -99,18 +106,22 @@ aprendiz.
   la lección ejercitan exactamente las palabras que fallaste.
 - **Control del flujo de la lección**: pausar, reanudar en el paso
   exacto, autoguardado y un widget de lecciones pausadas en el panel.
+- **Resumen de finalización de set**: tras la última lección de un set,
+  todos los errores del set en una sola vista: totales, por lección,
+  por vocabulario y gramática y los elementos que sigues fallando, con tu
+  última respuesta incorrecta junto a la correcta.
 - Valoración de 0 a 3 estrellas, favoritos, sugerencias del siguiente
   paso, división automática de lecciones demasiado grandes y enlaces
   de vuelta a la teoría desde los ejercicios.
-- **Resumen de finalización de set**: tras la última lección de un set,
-  todos los errores del set en una sola vista: totales, por lección,
-  por tipo de ejercicio y los elementos que sigues fallando, con tu
-  última respuesta incorrecta junto a la correcta.
 
 Consulta [Resumen de finalización de set](set-summary.md).
 
 ## Creación de lecciones (Create-Lesson)
 
+- **Importar una tabla**: una tabla pegada o un archivo CSV con anverso
+  y reverso, frases de ejemplo e imágenes se convierte directamente en
+  lecciones, sin asistente y sin clave de API
+  ([guía](../content-creation/overview.md)).
 - **Un asistente sin clave de API** construye una lección completa y
   compartible: editor de tarjetas con arrastrar y soltar e
   importación CSV, subida de imagen por tarjeta, plantillas,
@@ -118,9 +129,8 @@ Consulta [Resumen de finalización de set](set-summary.md).
   lecciones real.
 - **Todos los ejercicios son editables**: todos los tipos principales
   se pueden editar tras la generación, añadir a mano y equilibrar; un
-  **asistente de creación de extensiones** cubre los cinco tipos de
-  extensión, incluida la subida de un archivo de audio para el
-  dictado.
+  **asistente de creación de extensiones** cubre diez de los doce tipos de
+  extensión, incluido un archivo de audio para el dictado.
 - **Ingestión de texto de libro**: pega texto de un manual o sube un
   archivo de libro (EPUB, DOCX, TXT, Markdown) con selector de
   capítulos, selección múltiple de las secciones detectadas, una
@@ -130,9 +140,9 @@ Consulta [Resumen de finalización de set](set-summary.md).
   puerta de calidad determinista, regeneración con feedback y
   generación por lotes para un conjunto entero.
 - **Gestiona tus propias lecciones**: edita cualquier lección de un
-  conjunto de varias lecciones mediante un selector de lecciones,
-  combina lecciones propias en un conjunto y elige un dominio de
-  contenido (idiomas más dominios de conocimiento).
+  conjunto de varias lecciones, combina lecciones propias en un
+  conjunto y elige un dominio de contenido (idiomas más dominios de
+  conocimiento).
 - **Modo mentor**: mientras juegas una de tus propias lecciones, anotas
   lo que falla justo donde ocurre; las notas se convierten en una lista
   de pendientes en el resumen y se resuelven en el editor, sin tocar tu
@@ -147,15 +157,15 @@ Consulta [Crear lecciones](../content-creation/overview.md) y
   Gemini y Markdown arbitrario o texto pegado.
 - El **análisis con IA** extrae el tema, las debilidades, los
   patrones de error, el método recomendado, el vocabulario y una
-  propuesta de plan de estudios.
+  propuesta de currículo.
 - Un clic siembra un **currículo**, inicia una **sesión dirigida** o
   convierte el análisis en una **lección sin conexión reproducible**.
 
 ## Gestión de contenido
 
-- **Hub de contenido** con las pestañas Descubrir / Mis contenidos /
-  Importar, vista de lista o de cuadrícula y una barra de búsqueda y
-  filtros (idioma, nivel, dominio, confianza, verificado por IA).
+- **Hub de contenido** con las pestañas Descubrir / Mi contenido /
+  Importar / Crear, vista de lista o de cuadrícula y una barra de búsqueda y
+  filtros (idioma, nivel, área, confianza, fuente).
 - **Conjuntos de lecciones descargables** desde repositorios de
   contenido públicos de GitHub, almacenados en caché para uso sin
   conexión; los conjuntos pueden ocultarse mediante un indicador de
@@ -191,8 +201,8 @@ Consulta [Explorador de contenido](content-browser.md),
   racha y la mascota Lernfunke con variantes de color que se
   desbloquean con nivel, insignias o XP.
 - **Arcade**: cuatro minijuegos cortos desde una tarjeta del panel:
-  Learn Memory con parejas de tus propias lecciones (gratis), además de
-  Tic-Tac-Toe, Snake y Simon, que se desbloquean con XP. Los juegos no
+  Memory de aprendizaje con parejas de tus propias lecciones (gratis), además de
+  Tres en raya, Snake y Simon, que se desbloquean con XP. Los juegos no
   dan XP.
 - **Avatar**: sube una imagen o elige una de ocho figuras
   predefinidas, con marcos decorativos que se desbloquean con nivel,
@@ -204,7 +214,8 @@ Consulta [Elogios y celebraciones](../user-guide/celebrations.md) y
 ## Exportaciones y copia de seguridad
 
 - **Anki**: tarjetas de memoria extraídas por la IA, revisadas en la
-  app y exportadas como `.apkg` o `.txt`.
+  app y exportadas como `.apkg`; las tarjetas de una lección como
+  `.txt` desde el resumen de la lección.
 - **NotebookLM**: un ZIP con resumen, vocabulario, reglas, errores,
   tarjetas y sesiones, además de preguntas de recuerdo activo y una
   guía de estudio.
@@ -228,8 +239,8 @@ Consulta [Copia de seguridad y restauración](backup.md).
   funciona por completo en el navegador.
 - **Dos modos de almacenamiento**: local primero (todo en el
   IndexedDB del navegador, las llamadas de IA van directas al
-  proveedor, sin necesidad de servidor) o modo servidor (backend
-  FastAPI con SQLite, varios dispositivos).
+  proveedor) o el backend de la app de escritorio (FastAPI con
+  SQLite).
 - **Launcher de escritorio** para Linux, macOS y Windows: una
   configuración autoalojada de un clic basada en Docker con detección
   de Docker consciente del contexto y autodiagnóstico.

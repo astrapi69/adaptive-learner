@@ -6,169 +6,154 @@
  * start fresh). Pure presentation — the page owns all state + callbacks.
  */
 
-import {Button} from "@/components/ui/button";
-import {ModalCard, ModalOverlay, ModalTitle} from "@/shared/modal";
-import type {LessonDraft} from "../../lib/content/lesson/lesson-draft";
+import { Button } from "@/components/ui/button";
+import { ModalCard, ModalOverlay, ModalTitle } from "@/shared/modal";
+import type { LessonDraft } from "../../lib/content/lesson/lesson-draft";
 
 type Translate = (key: string, fallback?: string) => string;
 
 interface CreateLessonDialogsProps {
-    confirmCancel: boolean;
-    pendingDraft: LessonDraft | null;
-    /** #1971 — a requested lesson switch with unsaved edits (target index),
-     *  awaiting confirmation; ``null`` when no switch is pending. */
-    pendingLessonSwitch: number | null;
-    onKeepEditing: () => void;
-    onDiscard: () => void;
-    onStartFresh: () => void;
-    onContinueDraft: (draft: LessonDraft) => void;
-    /** #1971 — confirm / cancel discarding unsaved edits to switch lessons. */
-    onConfirmLessonSwitch: () => void;
-    onCancelLessonSwitch: () => void;
-    t: Translate;
+  confirmCancel: boolean;
+  pendingDraft: LessonDraft | null;
+  /** #1971 — a requested lesson switch with unsaved edits (target index),
+   *  awaiting confirmation; ``null`` when no switch is pending. */
+  pendingLessonSwitch: number | null;
+  onKeepEditing: () => void;
+  onDiscard: () => void;
+  onStartFresh: () => void;
+  onContinueDraft: (draft: LessonDraft) => void;
+  /** #1971 — confirm / cancel discarding unsaved edits to switch lessons. */
+  onConfirmLessonSwitch: () => void;
+  onCancelLessonSwitch: () => void;
+  t: Translate;
 }
 
 export default function CreateLessonDialogs({
-    confirmCancel,
-    pendingDraft,
-    pendingLessonSwitch,
-    onKeepEditing,
-    onDiscard,
-    onStartFresh,
-    onContinueDraft,
-    onConfirmLessonSwitch,
-    onCancelLessonSwitch,
-    t,
+  confirmCancel,
+  pendingDraft,
+  pendingLessonSwitch,
+  onKeepEditing,
+  onDiscard,
+  onStartFresh,
+  onContinueDraft,
+  onConfirmLessonSwitch,
+  onCancelLessonSwitch,
+  t,
 }: CreateLessonDialogsProps) {
-    return (
-        <>
-            {pendingLessonSwitch !== null && (
-                <ModalOverlay data-testid="create-lesson-switch-confirm">
-                    <ModalCard
-                        role="dialog"
-                        aria-modal="true"
-                        aria-labelledby="create-lesson-switch-title"
-                    >
-                        <ModalTitle id="create-lesson-switch-title">
-                            {t(
-                                "create_lesson.edit.switch_confirm_title",
-                                "Switch lesson?",
-                            )}
-                        </ModalTitle>
-                        <p>
-                            {t(
-                                "create_lesson.edit.switch_confirm_body",
-                                "Your unsaved changes to the current lesson will be lost.",
-                            )}
-                        </p>
-                        <div className="mt-4 flex justify-end gap-3 max-[769px]:flex-col max-[769px]:items-stretch max-[769px]:gap-2">
-                            <Button
-                                type="button"
-                                variant="outline"
-                                data-testid="create-lesson-switch-keep"
-                                onClick={onCancelLessonSwitch}
-                            >
-                                {t("create_lesson.cancel_keep", "Keep editing")}
-                            </Button>
-                            <Button
-                                type="button"
-                                variant="destructive"
-                                data-testid="create-lesson-switch-discard"
-                                onClick={onConfirmLessonSwitch}
-                            >
-                                {t(
-                                    "create_lesson.edit.switch_discard",
-                                    "Discard and switch",
-                                )}
-                            </Button>
-                        </div>
-                    </ModalCard>
-                </ModalOverlay>
-            )}
+  return (
+    <>
+      {pendingLessonSwitch !== null && (
+        <ModalOverlay data-testid="create-lesson-switch-confirm">
+          <ModalCard
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="create-lesson-switch-title"
+          >
+            <ModalTitle id="create-lesson-switch-title">
+              {t("create_lesson.edit.switch_confirm_title", "Switch lesson?")}
+            </ModalTitle>
+            <p>
+              {t(
+                "create_lesson.edit.switch_confirm_body",
+                "Your unsaved changes to the current lesson will be lost.",
+              )}
+            </p>
+            <div className="mt-4 flex justify-end gap-3 max-[769px]:flex-col max-[769px]:items-stretch max-[769px]:gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                data-testid="create-lesson-switch-keep"
+                onClick={onCancelLessonSwitch}
+              >
+                {t("create_lesson.cancel_keep", "Keep editing")}
+              </Button>
+              <Button
+                type="button"
+                variant="destructive"
+                data-testid="create-lesson-switch-discard"
+                onClick={onConfirmLessonSwitch}
+              >
+                {t("create_lesson.edit.switch_discard", "Discard and switch")}
+              </Button>
+            </div>
+          </ModalCard>
+        </ModalOverlay>
+      )}
 
-            {confirmCancel && (
-                <ModalOverlay data-testid="create-lesson-cancel-confirm">
-                    <ModalCard
-                        role="dialog"
-                        aria-modal="true"
-                        aria-labelledby="create-lesson-cancel-title"
-                    >
-                        <ModalTitle id="create-lesson-cancel-title">
-                            {t(
-                                "create_lesson.cancel_confirm_title",
-                                "Discard this lesson?",
-                            )}
-                        </ModalTitle>
-                        <p>
-                            {t(
-                                "create_lesson.cancel_confirm_body",
-                                "Your unsaved lesson will be lost.",
-                            )}
-                        </p>
-                        <div className="mt-4 flex justify-end gap-3 max-[769px]:flex-col max-[769px]:items-stretch max-[769px]:gap-2">
-                            <Button
-                                type="button"
-                                variant="outline"
-                                data-testid="create-lesson-cancel-keep"
-                                onClick={onKeepEditing}
-                            >
-                                {t(
-                                    "create_lesson.cancel_keep",
-                                    "Keep editing",
-                                )}
-                            </Button>
-                            <Button
-                                type="button"
-                                variant="destructive"
-                                data-testid="create-lesson-cancel-discard"
-                                onClick={onDiscard}
-                            >
-                                {t("create_lesson.cancel_discard", "Discard")}
-                            </Button>
-                        </div>
-                    </ModalCard>
-                </ModalOverlay>
-            )}
+      {confirmCancel && (
+        <ModalOverlay data-testid="create-lesson-cancel-confirm">
+          <ModalCard
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="create-lesson-cancel-title"
+          >
+            <ModalTitle id="create-lesson-cancel-title">
+              {t("create_lesson.cancel_confirm_title", "Discard this lesson?")}
+            </ModalTitle>
+            <p>
+              {t(
+                "create_lesson.cancel_confirm_body",
+                "Your unsaved lesson will be lost.",
+              )}
+            </p>
+            <div className="mt-4 flex justify-end gap-3 max-[769px]:flex-col max-[769px]:items-stretch max-[769px]:gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                data-testid="create-lesson-cancel-keep"
+                onClick={onKeepEditing}
+              >
+                {t("create_lesson.cancel_keep", "Keep editing")}
+              </Button>
+              <Button
+                type="button"
+                variant="destructive"
+                data-testid="create-lesson-cancel-discard"
+                onClick={onDiscard}
+              >
+                {t("create_lesson.cancel_discard", "Discard")}
+              </Button>
+            </div>
+          </ModalCard>
+        </ModalOverlay>
+      )}
 
-            {pendingDraft && (
-                <ModalOverlay data-testid="create-lesson-draft-prompt">
-                    <ModalCard
-                        role="dialog"
-                        aria-modal="true"
-                        aria-labelledby="create-lesson-draft-title"
-                    >
-                        <ModalTitle id="create-lesson-draft-title">
-                            {t("create_lesson.draft.title", "Draft found")}
-                        </ModalTitle>
-                        <p>
-                            {t(
-                                "create_lesson.draft.body",
-                                "You have an unfinished lesson. Continue where you left off or start fresh?",
-                            )}
-                        </p>
-                        <div className="mt-4 flex justify-end gap-3 max-[769px]:flex-col max-[769px]:items-stretch max-[769px]:gap-2">
-                            <Button
-                                type="button"
-                                variant="secondary"
-                                data-testid="create-lesson-draft-fresh"
-                                onClick={onStartFresh}
-                            >
-                                {t(
-                                    "create_lesson.draft.start_fresh",
-                                    "Start fresh",
-                                )}
-                            </Button>
-                            <Button
-                                type="button"
-                                data-testid="create-lesson-draft-continue"
-                                onClick={() => onContinueDraft(pendingDraft)}
-                            >
-                                {t("create_lesson.draft.continue", "Continue")}
-                            </Button>
-                        </div>
-                    </ModalCard>
-                </ModalOverlay>
-            )}
-        </>
-    );
+      {pendingDraft && (
+        <ModalOverlay data-testid="create-lesson-draft-prompt">
+          <ModalCard
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="create-lesson-draft-title"
+          >
+            <ModalTitle id="create-lesson-draft-title">
+              {t("create_lesson.draft.title", "Draft found")}
+            </ModalTitle>
+            <p>
+              {t(
+                "create_lesson.draft.body",
+                "You have an unfinished lesson. Continue where you left off or start fresh?",
+              )}
+            </p>
+            <div className="mt-4 flex justify-end gap-3 max-[769px]:flex-col max-[769px]:items-stretch max-[769px]:gap-2">
+              <Button
+                type="button"
+                variant="secondary"
+                data-testid="create-lesson-draft-fresh"
+                onClick={onStartFresh}
+              >
+                {t("create_lesson.draft.start_fresh", "Start fresh")}
+              </Button>
+              <Button
+                type="button"
+                data-testid="create-lesson-draft-continue"
+                onClick={() => onContinueDraft(pendingDraft)}
+              >
+                {t("create_lesson.draft.continue", "Continue")}
+              </Button>
+            </div>
+          </ModalCard>
+        </ModalOverlay>
+      )}
+    </>
+  );
 }

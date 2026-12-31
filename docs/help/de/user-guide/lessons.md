@@ -21,9 +21,26 @@ Lektionen leben in **Inhaltssätzen** - kleinen Bündeln, die
 in öffentlichen GitHub-Repos veröffentlicht sind. Der
 **Set-Browser** unter `/content` listet jeden verfügbaren
 Satz auf; klicke einen an, um ihn herunterzuladen. Der Satz
-wird lokal zwischengespeichert (im Dateisystem bei Backend-
-Betrieb, in IndexedDB im reinen Browser-Modus), sodass du
+wird lokal zwischengespeichert (im Dateisystem bei
+Backend-Betrieb, in IndexedDB im reinen Browser-Modus), sodass du
 nach dem ersten Download offline lernen kannst.
+
+Bietet eine Quelle einen Satz, den du heruntergeladen hast, nicht
+mehr an, bleibt er mit deinem Fortschritt in deinen Inhalten, und du
+kannst weiter damit lernen; die App weist dich einmal darauf hin. Es
+zählt nur eine Quelle, die geantwortet hat: Solange eine Quelle
+offline oder nicht erreichbar ist, ändert sich nichts. Eine
+Datensicherung enthält einen solchen Satz vollständig, weil er sich
+nicht mehr herunterladen lässt.
+
+Lädst du eine neue Version eines Satzes herunter, kann der Autor Übungen
+geändert haben, die du schon lernst. Würde dich das Fortschritt kosten,
+fragt die App vorher: Sie nennt, wie viele Wiederholungskarten und
+gespeicherte Lektionen nicht mehr passen. **Gelernten Fortschritt
+übernehmen** behält, was sich sicher zuordnen lässt, **Aktuelle Version
+behalten** lässt alles, wie es ist, und **Trotzdem aktualisieren** lädt
+die neue Version. Automatische Aktualisierungen halten einen solchen Satz
+zurück, bis du ihn über seinen Knopf **Aktualisieren** bestätigst.
 
 Die gebündelte Bibliothek wächst über mehrere Content-Sprachen
 und Domänen; den aktuellen Bestand zeigt der Set-Browser.
@@ -37,29 +54,29 @@ für den aktuellen Katalog.
 ## Lernmodi
 
 Du kannst eine einzelne Lektion - oder einen ganzen Satz -
-in verschiedenen **Modi** spielen. Der gewählte Modus wird
-als deine Voreinstellung gemerkt und auf dem Versuch
-gespeichert, sodass Fortschritt und Statistik wissen, wie
-du geübt hast:
+in verschiedenen **Modi** spielen. Ein Modus, den du in einer
+Lektion wählst, gilt für diese Lektion; deinen Standardmodus
+legst du in den Einstellungen fest (siehe unten). Der Modus wird
+am Versuch gespeichert, sodass Fortschritt und Statistik wissen,
+wie du geübt hast:
 
-- **Üben (Practice)** - der entspannte Standardmodus. Alle
+- **Üben** - der entspannte Standardmodus. Alle
   Lernhilfen bleiben an: Hinweise, die Theorie-Wiederholung,
   das Vorlesen und das Aufdecken der Lösung.
-- **Prüfung (Exam)** - Abruf unter realistischen
-  Bedingungen. Hinweise, Theorie-Wiederholung, Vorlesen und
-  das Aufdecken der Lösung sind ausgeblendet; das Feedback
-  kommt gebündelt am Ende, mit einer eigenen
-  **Ergebnisansicht**, einem **Bestanden/Nicht-bestanden-
-  Urteil** gegen eine konfigurierbare **Bestehensschwelle**
-  und einem **Bonus-XP** für das Bestehen. Bringt das Set
-  eigene Bewertungsregeln mit, gelten in der Prüfung diese
-  statt deiner Bestehensschwelle: ein Bestanden/Nicht-bestanden
-  mit der Grenze des Sets, eine Note oder ein Prozentwert mit
-  empfohlener Grenze. Die Ergebnisansicht sagt dann, dass die
-  Regeln des Sets angewendet wurden. Vor der ersten Antwort
-  erinnert ein Hinweis daran, dass du erst am Ende siehst, ob
-  eine Antwort richtig war, und nicht zurückblättern kannst.
-- **Auf Zeit (Timed)** - ein Countdown pro Übung. Die
+- **Prüfen** - Abruf unter realistischen Bedingungen. Hinweise,
+  Theorie-Wiederholung, Vorlesen und das Aufdecken der Lösung sind
+  ausgeblendet; das Feedback kommt gebündelt am Ende, mit einer
+  eigenen **Ergebnisansicht**, einem
+  **Bestanden/Nicht-bestanden-Urteil** gegen eine konfigurierbare
+  **Bestehensschwelle** und **50 % mehr XP** als beim Üben, ob du
+  bestehst oder nicht. Bringt das Set eigene Bewertungsregeln mit,
+  gelten in der Prüfung diese statt deiner Bestehensschwelle: ein
+  Bestanden/Nicht-bestanden mit der Grenze des Sets, eine Note oder
+  ein Prozentwert mit empfohlener Grenze. Die Ergebnisansicht sagt
+  dann, dass die Regeln des Sets angewendet wurden. Vor der ersten
+  Antwort erinnert ein Hinweis daran, dass du erst am Ende siehst,
+  ob eine Antwort richtig war, und nicht zurückblättern kannst.
+- **Auf Zeit** - ein Countdown pro Übung. Die
   Schwierigkeit ist wählbar: **Entspannt** (2× Zeit),
   **Normal** oder **Schnell** (0,7× Zeit). Läuft die Zeit
   ab, wird die Antwort gesperrt; am Ende erhältst du
@@ -68,19 +85,20 @@ du geübt hast:
 - **Fehler trainieren** - wiederholt nur die Übungen, die
   du zuvor falsch hattest. Der Einstieg ist gesperrt und
   erscheint, sobald du Fehler zum Trainieren hast.
-- **Reverse (Umgekehrt)** - dreht die Übungsrichtung um
+- **Rückwärts** - dreht die Übungsrichtung um
   (z. B. produzieren statt erkennen). Übungstypen, die sich
   nicht umkehren lassen, werden in ihrem Originalformat
   gezeigt.
-- **Zufall (Shuffle)** - mischt und verschachtelt die
+- **Zufall** - mischt und verschachtelt die
   Reihenfolge, damit du dich nicht auf reines
   Muskelgedächtnis verlassen kannst.
-- **Endlos (Endless)** - liefert fortlaufend Übungen für
+- **Endlos** - liefert fortlaufend Übungen für
   einen offenen Übungslauf.
 
-Einen **Standardmodus** (samt Bestehensschwelle der Prüfung
-und Zeit-Schwierigkeit) kannst du unter
-**Einstellungen → Lernen** festlegen.
+Unter **Einstellungen > Lernen > Lektionsmodus** legst du den
+**Standardmodus** (Üben, Prüfen oder Auf Zeit), die
+Bestehens-Grenze der Prüfung und die Zeitmodus-Schwierigkeit
+fest.
 
 ---
 
@@ -114,8 +132,8 @@ jede Karte und Übung:
    - **Freitext** - tippe die Antwort.
    - **Wort-Kacheln** - setze einen Satz aus Kacheln
      zusammen.
-   - **Lückentext** - fülle eine Lücke im Satz (entsteht
-     gezielt aus deinen Fehlern, siehe unten).
+   - **Lückentext** - fülle die Lücken in einem Satz (auch
+     gezielt aus deinen Fehlern erzeugt, siehe unten).
    - **Multiple Choice** - wähle eine oder (je nach Aufgabe)
      mehrere richtige Antworten.
 
@@ -131,8 +149,9 @@ adaptive Generator eine Karte früher oder häufiger
 vorschlagen kann - an Bewertung oder Reihenfolge ändert das
 Badge nichts.
 
-Eine **Lückentext**-Lücke gibt es in drei Spielarten: Antwort
-*eintippen*, eine Option aus einer Liste *auswählen*, oder - wenn
+Eine **Lückentext**-Lücke gibt es in vier Spielarten: Antwort
+*eintippen*, eine Option aus einer Liste *auswählen*, die Lücken
+aus einer [Wortbank](#word-bank) füllen, oder - wenn
 mehrere Antworten richtig sind - **„Alle zutreffenden
 auswählen"** (eine Mehrfachauswahl-/Checkbox-Lücke, die nur dann
 als richtig gewertet wird, wenn du genau die korrekte Menge
@@ -140,6 +159,9 @@ ankreuzt - nicht mehr und nicht weniger). Mit der
 Mehrfach-Antwort-Variante können Autoren Fragen wie *„Welche davon
 sind Primzahlen? 2, 4, 5, 9"* schreiben, ohne einen eigenen
 „Multiple-Choice"-Übungstyp.
+Wenn du selbst eine Lektion baust, wählst du im Übungs-Editor zwischen
+Eintippen, Option auswählen und Wortbank und trägst dort auch die
+falschen Antworten ein.
 
 Eine Fortschrittsanzeige oben verfolgt, wie weit du in der
 Lektion bist. Du kannst jederzeit aufhören - dein
@@ -151,6 +173,37 @@ einem anderen Modus begonnen wurde, setzt nicht als Prüfung
 fort, und eine Prüfungsrunde nicht als Übung; die Lektion
 beginnt dann neu. Den Modus kannst du bis zur ersten Antwort
 einer Runde noch wechseln.
+
+### Lückentext mit Wortbank {#word-bank}
+
+Eine **Wortbank** ist eine Auswahl fertiger Wörter unter einem Satz mit
+Lücken. Statt die Antwort zu tippen, setzt du in jede Lücke das passende
+Wort. Oft stehen mehr Wörter da, als der Satz Lücken hat: Die übrigen
+sind falsch und bleiben liegen.
+
+| Teil | Beispiel |
+|---|---|
+| Satz | `Wir ___ am Samstag ___ Kino.` |
+| Wortbank | `geht`, `ins`, `gehen`, `in die` |
+| Richtig | Wir **gehen** am Samstag **ins** Kino. |
+
+So löst du die Übung:
+
+1. Tippe ein Wort an. Es füllt die nächste leere Lücke und wird in der
+   Wortbank blass.
+2. Passt es nicht, tippe die gefüllte Lücke an: Das Wort geht zurück in
+   die Wortbank.
+3. Sind alle Lücken gefüllt, tippe auf **Prüfen**. Richtige Lücken
+   werden grün, falsche rot.
+
+Mit der Tastatur gehst du mit **Tab** zu einem Wort und setzt es mit
+**Enter** ein.
+
+Bei den **Wort-Kacheln** baust du den ganzen Satz aus Kacheln. Bei der
+Wortbank steht der Satz schon da, nur die Lücken sind offen.
+
+Wie du selbst eine solche Übung baust, steht unter
+[Einen Lückentext mit Wortbank anlegen](../content-creation/overview.md#word-bank-exercise).
 
 ### Enter-Shortcut
 
@@ -182,6 +235,11 @@ vorherigen und den nächsten Schritt. Das **X** beendet das Vorlesen für
 diese Lektion; ist „Automatisch vorlesen" an, liest die App in der
 nächsten Lektion wieder vor. Dauerhaft schaltest du es mit dem Schalter
 **„Automatisch vorlesen"** aus.
+
+Haben dein Gerät und dein Browser keine Stimme für die Sprache der
+Lektion, sind die Vorlesen-Knöpfe gesperrt und melden **„Keine Stimme
+für ... verfügbar"**. Installiere in den Einstellungen deines
+Betriebssystems eine Stimme für diese Sprache und lade die App neu.
 
 ### Die Zusammenfassung
 
@@ -228,15 +286,14 @@ bleiben stets sichtbar.
 
 ### Ergebnis exportieren
 
-Die Zusammenfassung bietet **„Ergebnis kopieren"** und
-**„Als Datei speichern"**. Beide erzeugen einen
-**Markdown-Report** mit deinem Punktestand, einer
-Fehler-für-Fehler-Aufschlüsselung (deine Antwort + die
-richtige Antwort) und den noch schwachen Bereichen. Der
-Report eignet sich zum Einfügen in einen KI-Assistenten, der
-dir gezielt weiterhelfen soll. Der Export ist ein reiner
-Erzeuger ohne Backend und funktioniert in beiden
-Speichermodi.
+In der **Ausführlichen Auswertung** bietet die Zusammenfassung
+**„Ergebnis kopieren"** und **„Als Datei speichern"**. Beide
+erzeugen einen **Markdown-Report** mit deinem Punktestand, einer
+Fehler-für-Fehler-Aufschlüsselung (deine Antwort + die richtige
+Antwort) und den noch schwachen Bereichen. Der Report eignet sich
+zum Einfügen in einen KI-Assistenten, der dir gezielt weiterhelfen
+soll. Der Export ist ein reiner Erzeuger ohne Backend und
+funktioniert in beiden Speichermodi.
 
 ---
 
@@ -267,8 +324,8 @@ auf dem Dashboard. Sie zeigt:
 - Wie viele Elemente fällig sind
 - Wie viele **überfällig** sind (nach dem geplanten
   Wiederholungsdatum)
-- Eine Schaltfläche **Jetzt wiederholen**, die eine
-  fokussierte Mini-Sitzung unter `/review/:setId` öffnet
+- **Wiederholungssitzung öffnen** für eine fokussierte Mini-Sitzung und
+  **Schnell-Review** für dasselbe mit höchstens 5 Elementen
 
 Die Planung verwendet drei Stufen, basierend darauf, wie
 oft du das Element hintereinander richtig beantwortet hast:
@@ -330,8 +387,8 @@ bist du wieder am selben Schritt, deine Eingabe und dein
 Fortschritt bleiben erhalten.
 
 Wenn du eine Wiederholungssitzung abschließt, läuft
-dieselbe Bewertungs- + Sterne- + Element-Verfolgungs-
-Maschinerie. Meistere 50 Elemente durch Wiederholungen und
+dieselbe Bewertungs- + Sterne- +
+Element-Verfolgungs-Maschinerie. Meistere 50 Elemente durch Wiederholungen und
 du verdienst das Abzeichen **Wiederholungsmeister**.
 
 ## Korrektur-Runde am Lektionsende

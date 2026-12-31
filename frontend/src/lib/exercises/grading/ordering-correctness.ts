@@ -17,9 +17,9 @@
  * @param itemCount - The payload's ``items.length``.
  */
 export function isOrderingCorrect(
-    placed: readonly number[],
-    itemCount: number,
+  placed: readonly number[],
+  itemCount: number,
 ): boolean {
-    if (placed.length !== itemCount) return false;
-    return placed.every((tileIndex, slot) => tileIndex === slot);
+  if (placed.length !== itemCount) return false;
+  return placed.every((tileIndex, slot) => tileIndex === slot);
 }

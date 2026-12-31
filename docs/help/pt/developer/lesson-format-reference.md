@@ -4,7 +4,7 @@
 
 > **Gerado** a partir do espelho canónico do esquema `learn-content-engine` (`schema/lesson.schema.json`, um espelho byte a byte da release fixada do motor) através de `make sync-schema` (EXP-039). A camada Pydantic estrutural da app é regenerada a partir desse espelho; apenas os validadores semânticos são escritos à mão. Não editar à mão; uma alteração de formato começa no motor, depois a fixação é subida e o gerador volta a correr.
 
-Versão do esquema: **1.20** (JSON Schema 2020-12). O esquema legível por máquina está em `schema/lesson.schema.json`. Para autocompletar e validar enquanto escreve, associe-o no seu editor (no VS Code através de `json.schemas`). Não coloque uma chave `"$schema"` num `.json` de lição: o esquema não aceita nenhuma chave que não defina (`additionalProperties: false`), por isso o validador e a importação de lições da app recusam esse ficheiro.
+Versão do esquema: **1.25** (JSON Schema 2020-12). O esquema legível por máquina está em `schema/lesson.schema.json`. Para autocompletar e validar enquanto escreve, associe-o no seu editor (no VS Code através de `json.schemas`). Não coloque uma chave `"$schema"` num `.json` de lição: o esquema não aceita nenhuma chave que não defina (`additionalProperties: false`), por isso o validador e a importação de lições da app recusam esse ficheiro.
 
 As descrições de campos abaixo vêm literalmente das definições dos modelos (em inglês).
 
@@ -24,6 +24,7 @@ One lesson in a content set (Phase 43 / 2B-lesson).
 | `domain` | `string | null` | no | - |
 | `estimated_minutes` | `number` | no | min=1, max=240 |
 | `id` | `SlugId` | yes | - |
+| `length_justification` | `string | null` | no | - |
 | `purpose` | `"practice" | "bridge" | "quiz"` | no | - |
 | `requires_extensions` | `string[]` | no | - |
 | `resources` | `LessonResource[] | null` | no | - |
@@ -91,7 +92,7 @@ One exercise step. Type-tagged via ``type``.
 | `blanks` | `ClozeBlank[] | null` | no | - |
 | `card_ids` | `string[]` | no | maxItems=50 |
 | `case_sensitive` | `boolean` | no | - |
-| `cloze_mode` | `"type" | "select" | "multiselect" | null` | no | - |
+| `cloze_mode` | `"type" | "select" | "multiselect" | "tiles" | null` | no | - |
 | `direction` | `"source_to_target" | "target_to_source" | "both" | "random"` | no | - |
 | `distractors` | `string[]` | no | maxItems=20 |
 | `examples` | `InlineExample[] | null` | no | - |

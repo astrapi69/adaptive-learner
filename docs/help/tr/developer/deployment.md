@@ -21,6 +21,13 @@ make dev
 portunda frontend'i (Vite dev sunucusu) paralel olarak başlatır.
 Her ikisini de durdurmak için bir kez Ctrl-C basın.
 
+Her iki port da yapılandırılabilir: `ADAPTIVE_LEARNER_PORT` (arka uç) ve
+`ADAPTIVE_LEARNER_FRONTEND_PORT` (frontend) değişkenlerini ortamda
+geçersiz kılın ya da `make BACKEND_PORT=… FRONTEND_PORT=… dev`
+çalıştırın. Varsayılanlar (18001 / 15174) bilerek standart dışıdır;
+böylece Adaptive Learner, 8000 / 5173'e zaten bağlı olan diğer
+projelerle yan yana çalışır.
+
 Frontend'in Vite proxy'si `/api/*`'yi arka uca yönlendirir,
 bu nedenle frontend her zaman `/api`'yi temel URL olarak kullanır -
 yerel geliştirme için CORS yapılandırması gerekmez.
@@ -42,11 +49,17 @@ make dev-down   # stop
   sabitler.
 - `VITE_API_BASE=""` - işaret edilecek arka uç yok.
 
-İş akışı, `main`'e her push'ta ve manuel dağıtımda çalışır. Derleme
+İş akışı, `main`'e (gitflow'da release dalı) her push'ta ve manuel
+tetiklemede çalışır. Derleme
 sonrası, SPA-yönlendirici geri dönüşü için `dist/index.html`'yi
 `dist/404.html`'ye kopyalar, ardından yayınlamak için
 `actions/upload-pages-artifact@v5` + `actions/deploy-pages@v5`
 kullanır.
+
+Sonuç tamamen statik, arka uçsuz bir derlemedir: kanonik verileri
+IndexedDB'de DexieStorage tutar, yapay zeka çağrıları tarayıcıdan
+doğrudan sağlayıcıya gider ve ders içeriği derlemeye paketlenir; bu
+yüzden site çevrimdışı çalışır.
 
 GitHub Pages bir sitenin kendi HTTP başlıklarını belirlemesine izin
 vermez; bu yüzden Pages derlemesi kendi politikasını getirir:
@@ -68,6 +81,14 @@ geri kalanını halleder.
 
 ## Docker Compose (tam yığın)
 
+İki compose dosyası vardır:
+
+- `docker-compose.yml` (geliştirme): kaynak ağacını bağlar, uvicorn
+  `--reload` ve Vite dev sunucusunu çalıştırır ve geliştirme portlarını
+  yayımlar (arka uç `${ADAPTIVE_LEARNER_PORT:-18001}`, frontend
+  `${ADAPTIVE_LEARNER_FRONTEND_PORT:-15174}`).
+- `docker-compose.prod.yml` (üretim), `make prod` tarafından kullanılır:
+
 ```bash
 make prod        # docker compose up -d
 make prod-down   # docker compose down
@@ -77,33 +98,44 @@ make prod-down   # docker compose down
 sonrası tek konteyner - nginx yok, ayrı bir frontend konteyneri
 yok):
 
-- **FastAPI (Python 3.12 görüntüsü)**, derlenmiş frontend
-  statics'lerini VE `/api/*`'yi birlikte, iç port
-  `${ADAPTIVE_LEARNER_BACKEND_PORT:-8000}` üzerinde sunar.
-- Host'ta yayımlanan port:
-  `${ADAPTIVE_LEARNER_BIND_ADDRESS:-127.0.0.1}:${ADAPTIVE_LEARNER_PUBLIC_PORT:-8501}` -
-  varsayılan loopback.
-- **Konteyner yeniden kurulumlarında hayatta kalan adlandırılmış
-  `adaptive-learner-data` birimi** (`/app/data`).
+- **FastAPI (Python 3.12-slim imajı)** hem derlenmiş frontend statik
+  dosyalarını (SPA geri dönüşü, 50M gövde sınırı ve gzip middleware
+  olarak yaşar - emekliye ayrılan nginx servisinin özellik kümesi) hem de
+  `/api/*`'yi `--workers 2` ile, iç port
+  `${ADAPTIVE_LEARNER_BACKEND_PORT:-8000}` üzerinde sunar. İç port, host'ta
+  yayımlanandan bağımsız bir uygulama ayrıntısıdır.
+- Host'ta yayımlanan port
+  `${ADAPTIVE_LEARNER_BIND_ADDRESS:-127.0.0.1}:${ADAPTIVE_LEARNER_PUBLIC_PORT:-8501}`
+  değeridir ve doğrudan arka uç portuna eşlenir - kullanıcının tarayıcıda
+  ulaştığı adres budur. Varsayılan loopback'tir; dışarı açmadan önce
+  aşağıdaki `ADAPTIVE_LEARNER_BIND_ADDRESS` maddesine bakın.
+- `/app/data`'ya bağlanan **adlandırılmış `adaptive-learner-data`
+  birimi** (`ADAPTIVE_LEARNER_DATA_DIR` ile ayarlanır), konteyner yeniden
+  kurulumlarında korunur. DB `$DATA_DIR/adaptive_learner.db`, yüklemeler
+  `$DATA_DIR/uploads/` altındadır.
+
+İmaj, **root olmayan bir kullanıcıyla** çalışır (`adaptive_learner`,
+`backend/Dockerfile` içinde oluşturulur).
 
 `install.sh` ve `install.ps1`, son kullanıcılar için curl-pipe
-yükleyicileridir - etiketli bir sürüm tarbalını çeker, ayarlar
-yapar ve `docker compose up` çalıştırır.
+yükleyicileridir - etiketli sürümü klonlar (git yoksa yedek yol olarak
+tarball indirir), `.env.example`'dan `.env` oluşturur ve
+`docker compose up` çalıştırır. `start.sh`, bunun yereldeki karşılığıdır:
+Docker'ı denetler, `.env` yoksa `.env.example`'dan oluşturur ve üretim yığınını başlatır.
 
 Yükleyiciler, sürüm zamanında `install.sh.template` /
 `install.ps1.template` artı `backend/pyproject.toml`'ın sürümünden
-yeniden oluşturulur. Oluşturulan dosyaları doğrudan düzenlemeyin.
+yeniden oluşturulur (bkz. `scripts/sync_versions.py`). Oluşturulan dosyaları doğrudan düzenlemeyin.
 
 ## Üretim için yapılandırma
 
 Üretim için dört şey önemlidir:
 
-1. **`ADAPTIVE_LEARNER_SECRET_KEY`**: sabit bir Fernet anahtarı
-   olmalıdır. Bir kez oluşturun, güvenli bir yerde saklayın
-   (HashiCorp Vault, AWS Secrets Manager, mühürlü bir `.env`).
-   Onu kaybetmek, tüm şifreli API anahtarlarını okunamaz hale
-   getirir. Uygulama, ayarlanmamışsa başlatmada sert biçimde
-   başarısız olur (sessiz varsayılan yok).
+1. **`ADAPTIVE_LEARNER_SECRET_KEY`**: isteğe bağlıdır. Uygulama ilk
+   başlatmada bu Fernet anahtarını alır veya kendisi bir anahtar
+   oluşturur ve veri birimine `.config/adaptive_learner/secret.key`
+   olarak kaydeder; sonrasında dosya önceliklidir. Birimi yedekleyin:
+   bu dosya olmadan tüm şifreli API anahtarları okunamaz hale gelir.
 2. **`ADAPTIVE_LEARNER_CORS_ORIGINS`**: virgülle ayrılmış izin
    verilen kaynak listesi. Varsayılan izin vericidir; üretim için
    sıkılaştırın.
@@ -123,40 +155,52 @@ başlatıcı kullanımı için tasarlanmıştır; birkaç env değişkeni
 yerine tek bir yapılandırma dosyasını tercih ediyorsanız onu
 bir konteynere bağlayabilirsiniz.
 
-## Masaüstü başlatıcısı
+## Masaüstü başlatıcısı (platformlar arası, Docker tabanlı)
 
 `launcher/`, PyInstaller tabanlı tek ikili bir masaüstü
-başlatıcısıdır. Gömülü bir sunucu değildir - yayımlanmış
+başlatıcısıdır. Gömülü bir sunucu **değildir** - yayımlanmış
 `docker-app-launcher` motoru etrafında ince bir sarmalayıcıdır ve
 `launcher/launcher.json` ile yapılandırılır. Gönderilen
 yapılandırma **image modunda** (`deployment_mode: "image"`)
 çalışır: başlatıcı, hazır derlenmiş ve doğrulanmış sürüm
-imajını (`ghcr.io/astrapi69/adaptive-learner:<sürüm>`, gömülü
+imajını (`ghcr.io/astrapi69/adaptive-learner:<version>`, gömülü
 uygulama sürümüne sabitlenmiş) çeker ve Docker konteyneri olarak
-başlatır (varsayılan `http://localhost:8501`), veri birimi
-`adaptive-learner-data` `/app/data`'ya bağlanır; ardından
-kullanıcının varsayılan tarayıcısını açar. Yerelde hiçbir şey
-derlenmez, kaynak kod indirilmez ve hiçbir şey çıkarılmaz.
+başlatır - yerelde hiçbir şey derlenmez, kaynak kod olarak indirilmez ve
+çıkarılmaz. Akış bilerek doğrusaldır:
+
+1. Docker'ın kurulu olduğunu ve çalıştığını denetle (değilse açık hata
+   pencereleri kullanıcıyı Docker'ı kurmaya/başlatmaya yönlendirir).
+2. Henüz yoksa, sabitlenmiş sürüm imajını GHCR'den çek.
+3. Konteyneri, `/app/data`'ya bağlanan adlandırılmış
+   `adaptive-learner-data` birimiyle başlat; böylece veriler
+   güncellemelerde korunur.
+4. Arka ucun sağlık denetimini bekle, ardından kullanıcının varsayılan
+   tarayıcısını yayımlanan portta aç.
+5. Kullanıcı durdurduğunda konteyneri durdur.
+
+Başlatıcı, hedef sürümü gömer (`__version__` değişmezi + spec
+dosyası tarafından derleme zamanında yazılan `_build_info.py`; tek
+kaynak `backend/pyproject.toml`'dur). Motor ayrıca GitHub Releases
+API'sine karşı **arka planda bir güncelleme denetimi** yürütür
+(`launcher.json` içindeki `update_check_enabled` ile etkinleştirilir):
+`/repos/.../releases/latest`'i sorgular ve yalnızca kesin olarak daha
+yeni bir sürüm varsa kullanıcıya bildirir. Denetim herhangi bir hatada
+(ağ yok, GitHub kapalı, hız sınırı, bozuk yanıt) sessizce başarısız olur;
+başlatıcıyı asla engellemez ya da kesintiye uğratmaz.
+
+GitHub Actions, sürüm başına üç ikili derler:
+
+- `launcher-linux.yml` → `adaptive-learner-launcher` (Linux)
+- `launcher-macos.yml` → `adaptive-learner-launcher` (macOS)
+- `launcher-windows.yml` → `adaptive-learner-launcher.exe`
+
+Başlatıcı bilerek birincil dağıtım kanalı değildir (o Docker'dır).
+Compose komutları yazmadan "çift tıklayıp kurma" deneyimi isteyen
+kullanıcılar için vardır.
 
 Tam üç katmanlı yapılandırma zinciri (proje YAML < kullanıcı
 katmanı < env değişkenleri) `docs/configuration.md`'de
 belgelenmiştir.
-
-## Başlatıcı (platformlar arası masaüstü)
-
-`launcher/` PyInstaller tabanlı tek ikili bir yükleyicidir.
-GitHub Actions, sürüm başına üç ikili derler:
-
-- `launcher-linux.yml` → `adaptive-learner-launcher-linux`
-- `launcher-macos.yml` → `adaptive-learner-launcher-macos`
-- `launcher-windows.yml` → `adaptive-learner-launcher.exe`
-
-Her başlatıcı, sürümü gömer (`__version__` değişmezi + spec
-dosyası tarafından derleme zamanında yazılan `_build_info.py`).
-Motor ayrıca GitHub Releases API'sine karşı arka planda bir
-güncelleme denetimi yürütür (`launcher.json` içindeki
-`update_check_enabled` ile etkinleştirilir); herhangi bir hatada
-sessizce başarısız olur ve başlatıcıyı asla engellemez.
 
 ## CI/CD mimarisi
 
@@ -165,8 +209,9 @@ durum yoktur:
 
 | İş Akışı | Tetikleyici | Ne Yapar |
 |---|---|---|
-| `ci.yml` | push, pull_request | Testler + lint + tsc |
+| `ci.yml` | `develop`, `main` dallarına push / PR | Testler + lint + tsc |
 | `coverage.yml` | günlük zamanlama, manuel tetikleme | Kapsam HTML + xml (arka uç, frontend, eklenti başına) |
-| `release-gate.yml` | etiket push | Sürüm pin sapma denetimi |
-| `deploy-gh-pages.yml` | main'e push, dispatch | GH Pages derleme + dağıtım |
-| `launcher-{linux,macos,windows}.yml` | `main`'e push (`launcher/**` yolları), dispatch | Başlatıcı ikilisini + `.sha256` derle (workflow artefaktı; sürüme sürüm sorumlusu elle ekler) |
+| `release-gate.yml` | `v*.*.*` etiketi push'u, manuel tetikleme | Sürüm pin sapma denetimi |
+| `deploy-gh-pages.yml` | `main`'e push, manuel tetikleme | GH Pages derleme + dağıtım |
+| `launcher-{linux,macos,windows}.yml` | `main`'e push (`launcher/**` yolları), manuel tetikleme | Başlatıcı ikilisini + `.sha256` derle (workflow artefaktı; sürüme sürüm sorumlusu elle ekler) |
+| `dexie-smoke.yml` | günlük zamanlama, `release/**`, manuel tetikleme (PR'lerde değil) | Dexie modu rota duman kapısı |

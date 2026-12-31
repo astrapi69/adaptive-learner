@@ -21,11 +21,7 @@ beforeEach(async () => {
   await _resetDbForTests();
 });
 
-function entry(
-  source: string,
-  id: string,
-  version: string,
-): ContentSetEntry {
+function entry(source: string, id: string, version: string): ContentSetEntry {
   return {
     source,
     branch: "main",
@@ -97,7 +93,12 @@ describe("activeSourcesDexie", () => {
     await getDb().pluginSettings.put({
       name: "content-loader",
       settings: {
-        user_repo: { owner: "jane", repo: "x", branch: "main", connected: false },
+        user_repo: {
+          owner: "jane",
+          repo: "x",
+          branch: "main",
+          connected: false,
+        },
       },
       updated_at: new Date().toISOString(),
     });

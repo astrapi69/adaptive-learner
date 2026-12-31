@@ -26,84 +26,84 @@
 // --- Data shapes (mirror the backend SQLAlchemy models) ---------------
 
 export interface ProjectData {
-    id: string;
-    user_id: string;
-    topic: string;
-    goal: string;
-    timeframe: string;
-    daily_minutes: number;
-    current_problem: string | null;
-    active: boolean;
-    kind: string;
-    created_at: string;
-    updated_at: string;
+  id: string;
+  user_id: string;
+  topic: string;
+  goal: string;
+  timeframe: string;
+  daily_minutes: number;
+  current_problem: string | null;
+  active: boolean;
+  kind: string;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface SessionData {
-    id: string;
-    project_id: string;
-    method: string;
-    started_at: string;
-    ended_at: string | null;
-    cycle_step: number;
-    status: string;
-    /** Defaults to 1 when absent. Dexie-mode sessions never
-     *  write this column; the API mode does. */
-    cycle_count?: number;
-    /** JSON-encoded array of ``{cycle, topic, summary, ...}``
-     *  entries from the v1.4.0 auto-loop. Defaults to ``"[]"``
-     *  when absent; ``deriveTopics`` treats malformed JSON as
-     *  empty. Dexie-mode sessions never write this column. */
-    cycle_topics?: string;
+  id: string;
+  project_id: string;
+  method: string;
+  started_at: string;
+  ended_at: string | null;
+  cycle_step: number;
+  status: string;
+  /** Defaults to 1 when absent. Dexie-mode sessions never
+   *  write this column; the API mode does. */
+  cycle_count?: number;
+  /** JSON-encoded array of ``{cycle, topic, summary, ...}``
+   *  entries from the v1.4.0 auto-loop. Defaults to ``"[]"``
+   *  when absent; ``deriveTopics`` treats malformed JSON as
+   *  empty. Dexie-mode sessions never write this column. */
+  cycle_topics?: string;
 }
 
 export interface RatingData {
-    id: string;
-    session_id: string;
-    /** 1-5 scale; renderer scales x2 for the /10 display per
-     *  Article-1 § 8 thresholds. */
-    understanding: number;
-    /** 1-5 scale. */
-    stress: number;
-    /** 1-5 scale; renderer scales x2 for the /10 "Transfer"
-     *  display column. */
-    method_fit: number;
-    notes: string | null;
-    created_at: string;
+  id: string;
+  session_id: string;
+  /** 1-5 scale; renderer scales x2 for the /10 display per
+   *  Article-1 § 8 thresholds. */
+  understanding: number;
+  /** 1-5 scale. */
+  stress: number;
+  /** 1-5 scale; renderer scales x2 for the /10 "Transfer"
+   *  display column. */
+  method_fit: number;
+  notes: string | null;
+  created_at: string;
 }
 
 export interface StepEvaluationData {
-    id: string;
-    session_id: string;
-    from_step: number;
-    to_step: number;
-    advance: boolean;
-    applied: boolean;
-    confidence: number;
-    reason: string;
-    fallback_used: boolean;
-    evaluated_at: string;
+  id: string;
+  session_id: string;
+  from_step: number;
+  to_step: number;
+  advance: boolean;
+  applied: boolean;
+  confidence: number;
+  reason: string;
+  fallback_used: boolean;
+  evaluated_at: string;
 }
 
 export interface MethodSwitchData {
-    id: string;
-    project_id: string;
-    from_method: string;
-    to_method: string;
-    reason: string;
-    switched_at: string;
+  id: string;
+  project_id: string;
+  from_method: string;
+  to_method: string;
+  reason: string;
+  switched_at: string;
 }
 
 export interface SessionNoteData {
-    id: string;
-    session_id: string;
-    content: string;
-    /** Free-text discriminator: ``"note"`` (default,
-     *  free-form) or ``"meta_learning"`` (Article-3
-     *  "Meta-Learning Insight"; surfaced as its own
-     *  cheatsheet section). */
-    kind: string;
-    created_at: string;
+  id: string;
+  session_id: string;
+  content: string;
+  /** Free-text discriminator: ``"note"`` (default,
+   *  free-form) or ``"meta_learning"`` (Article-3
+   *  "Meta-Learning Insight"; surfaced as its own
+   *  cheatsheet section). */
+  kind: string;
+  created_at: string;
 }
 
 // --- TopicSlice (derived from sessions' cycle_topics) -----------------
@@ -116,69 +116,69 @@ export interface SessionNoteData {
  * first-appearance order preserved.
  */
 export interface TopicSlice {
-    order: number;
-    title: string;
-    session_ids: readonly string[];
-    methods: readonly string[];
+  order: number;
+  title: string;
+  session_ids: readonly string[];
+  methods: readonly string[];
 }
 
 // --- Full context -----------------------------------------------------
 
 export interface RenderContext {
-    project: ProjectData;
-    sessions: readonly SessionData[];
-    ratings: readonly RatingData[];
-    step_evaluations: readonly StepEvaluationData[];
-    method_switches: readonly MethodSwitchData[];
-    notes: readonly SessionNoteData[];
-    topics: readonly TopicSlice[];
-    /** ISO datetime captured at context construction. The
-     *  Python side stamps with ``datetime.now(UTC)``; for
-     *  renderer parity tests the caller pins a fixed value. */
-    rendered_at: string;
+  project: ProjectData;
+  sessions: readonly SessionData[];
+  ratings: readonly RatingData[];
+  step_evaluations: readonly StepEvaluationData[];
+  method_switches: readonly MethodSwitchData[];
+  notes: readonly SessionNoteData[];
+  topics: readonly TopicSlice[];
+  /** ISO datetime captured at context construction. The
+   *  Python side stamps with ``datetime.now(UTC)``; for
+   *  renderer parity tests the caller pins a fixed value. */
+  rendered_at: string;
 }
 
 // --- Helpers (pure functions of the context) --------------------------
 
 /** All ratings attached to ``sessionId``, in stored order. */
 export function ratingsFor(
-    ctx: RenderContext,
-    sessionId: string,
+  ctx: RenderContext,
+  sessionId: string,
 ): RatingData[] {
-    return ctx.ratings.filter((r) => r.session_id === sessionId);
+  return ctx.ratings.filter((r) => r.session_id === sessionId);
 }
 
 /** The most recent rating for ``sessionId``, or ``null`` when the session has none. */
 export function latestRating(
-    ctx: RenderContext,
-    sessionId: string,
+  ctx: RenderContext,
+  sessionId: string,
 ): RatingData | null {
-    const rs = ratingsFor(ctx, sessionId);
-    return rs.length === 0 ? null : rs[rs.length - 1];
+  const rs = ratingsFor(ctx, sessionId);
+  return rs.length === 0 ? null : rs[rs.length - 1];
 }
 
 /** All session notes attached to ``sessionId``. */
 export function notesFor(
-    ctx: RenderContext,
-    sessionId: string,
+  ctx: RenderContext,
+  sessionId: string,
 ): SessionNoteData[] {
-    return ctx.notes.filter((n) => n.session_id === sessionId);
+  return ctx.notes.filter((n) => n.session_id === sessionId);
 }
 
 /** All step evaluations attached to ``sessionId``. */
 export function stepEvalsFor(
-    ctx: RenderContext,
-    sessionId: string,
+  ctx: RenderContext,
+  sessionId: string,
 ): StepEvaluationData[] {
-    return ctx.step_evaluations.filter((e) => e.session_id === sessionId);
+  return ctx.step_evaluations.filter((e) => e.session_id === sessionId);
 }
 
 /** All session notes of the given ``kind`` across the whole project. */
 export function notesByKind(
-    ctx: RenderContext,
-    kind: string,
+  ctx: RenderContext,
+  kind: string,
 ): SessionNoteData[] {
-    return ctx.notes.filter((n) => n.kind === kind);
+  return ctx.notes.filter((n) => n.kind === kind);
 }
 
 /**
@@ -187,11 +187,11 @@ export function notesByKind(
  * first-appearance across the session iteration order).
  */
 export function methodDistribution(ctx: RenderContext): Map<string, number> {
-    const dist = new Map<string, number>();
-    for (const s of ctx.sessions) {
-        dist.set(s.method, (dist.get(s.method) ?? 0) + 1);
-    }
-    return dist;
+  const dist = new Map<string, number>();
+  for (const s of ctx.sessions) {
+    dist.set(s.method, (dist.get(s.method) ?? 0) + 1);
+  }
+  return dist;
 }
 
 // --- Topic derivation --------------------------------------------------
@@ -213,61 +213,61 @@ export function methodDistribution(ctx: RenderContext): Map<string, number> {
  * parity test (49F) pins byte-for-byte equality.
  */
 export function deriveTopics(
-    sessions: readonly SessionData[],
+  sessions: readonly SessionData[],
 ): readonly TopicSlice[] {
-    // Stable sort by started_at ascending. The compare is
-    // string-vs-string for ISO timestamps; lexicographic order
-    // matches chronological order for the YYYY-MM-DD... shape.
-    const sorted = [...sessions].sort((a, b) =>
-        a.started_at.localeCompare(b.started_at),
-    );
+  // Stable sort by started_at ascending. The compare is
+  // string-vs-string for ISO timestamps; lexicographic order
+  // matches chronological order for the YYYY-MM-DD... shape.
+  const sorted = [...sessions].sort((a, b) =>
+    a.started_at.localeCompare(b.started_at),
+  );
 
-    const orderedTitles: string[] = [];
-    const titleToSessions = new Map<string, string[]>();
-    const titleToMethods = new Map<string, string[]>();
+  const orderedTitles: string[] = [];
+  const titleToSessions = new Map<string, string[]>();
+  const titleToMethods = new Map<string, string[]>();
 
-    for (const session of sorted) {
-        const raw = session.cycle_topics ?? "[]";
-        let cycles: unknown;
-        try {
-            cycles = JSON.parse(raw);
-        } catch {
-            continue;
-        }
-        if (!Array.isArray(cycles)) {
-            continue;
-        }
-        for (const cycle of cycles) {
-            if (cycle === null || typeof cycle !== "object") {
-                continue;
-            }
-            const titleRaw = (cycle as Record<string, unknown>).topic;
-            if (typeof titleRaw !== "string" || titleRaw.trim() === "") {
-                continue;
-            }
-            const title = titleRaw.trim();
-            if (!titleToSessions.has(title)) {
-                orderedTitles.push(title);
-                titleToSessions.set(title, []);
-                titleToMethods.set(title, []);
-            }
-            const sessionIds = titleToSessions.get(title);
-            const methods = titleToMethods.get(title);
-            if (sessionIds && !sessionIds.includes(session.id)) {
-                sessionIds.push(session.id);
-            }
-            if (methods && !methods.includes(session.method)) {
-                methods.push(session.method);
-            }
-        }
+  for (const session of sorted) {
+    const raw = session.cycle_topics ?? "[]";
+    let cycles: unknown;
+    try {
+      cycles = JSON.parse(raw);
+    } catch {
+      continue;
     }
+    if (!Array.isArray(cycles)) {
+      continue;
+    }
+    for (const cycle of cycles) {
+      if (cycle === null || typeof cycle !== "object") {
+        continue;
+      }
+      const titleRaw = (cycle as Record<string, unknown>).topic;
+      if (typeof titleRaw !== "string" || titleRaw.trim() === "") {
+        continue;
+      }
+      const title = titleRaw.trim();
+      if (!titleToSessions.has(title)) {
+        orderedTitles.push(title);
+        titleToSessions.set(title, []);
+        titleToMethods.set(title, []);
+      }
+      const sessionIds = titleToSessions.get(title);
+      const methods = titleToMethods.get(title);
+      if (sessionIds && !sessionIds.includes(session.id)) {
+        sessionIds.push(session.id);
+      }
+      if (methods && !methods.includes(session.method)) {
+        methods.push(session.method);
+      }
+    }
+  }
 
-    return orderedTitles.map((title, i) => ({
-        order: i + 1,
-        title,
-        session_ids: titleToSessions.get(title) ?? [],
-        methods: titleToMethods.get(title) ?? [],
-    }));
+  return orderedTitles.map((title, i) => ({
+    order: i + 1,
+    title,
+    session_ids: titleToSessions.get(title) ?? [],
+    methods: titleToMethods.get(title) ?? [],
+  }));
 }
 
 // --- Builder (pure transform on raw row tuples) -----------------------
@@ -283,13 +283,13 @@ export function deriveTopics(
  * can be pinned for deterministic tests.
  */
 export interface RenderContextInputs {
-    project: ProjectData;
-    sessions: readonly SessionData[];
-    ratings: readonly RatingData[];
-    step_evaluations: readonly StepEvaluationData[];
-    method_switches: readonly MethodSwitchData[];
-    notes: readonly SessionNoteData[];
-    rendered_at?: string;
+  project: ProjectData;
+  sessions: readonly SessionData[];
+  ratings: readonly RatingData[];
+  step_evaluations: readonly StepEvaluationData[];
+  method_switches: readonly MethodSwitchData[];
+  notes: readonly SessionNoteData[];
+  rendered_at?: string;
 }
 
 /**
@@ -299,17 +299,15 @@ export interface RenderContextInputs {
  * source of truth for the "data tuple -> context" step, shared
  * by the Dexie loader and the parity test.
  */
-export function buildRenderContext(
-    inputs: RenderContextInputs,
-): RenderContext {
-    return {
-        project: inputs.project,
-        sessions: inputs.sessions,
-        ratings: inputs.ratings,
-        step_evaluations: inputs.step_evaluations,
-        method_switches: inputs.method_switches,
-        notes: inputs.notes,
-        topics: deriveTopics(inputs.sessions),
-        rendered_at: inputs.rendered_at ?? new Date().toISOString(),
-    };
+export function buildRenderContext(inputs: RenderContextInputs): RenderContext {
+  return {
+    project: inputs.project,
+    sessions: inputs.sessions,
+    ratings: inputs.ratings,
+    step_evaluations: inputs.step_evaluations,
+    method_switches: inputs.method_switches,
+    notes: inputs.notes,
+    topics: deriveTopics(inputs.sessions),
+    rendered_at: inputs.rendered_at ?? new Date().toISOString(),
+  };
 }

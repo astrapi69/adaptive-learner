@@ -12,54 +12,54 @@
  * result.
  */
 
-import {fnv1a32, mulberry32} from "../random";
-import {getTemplates} from "./catalog";
-import {isSupportedCheck} from "./checks";
+import { fnv1a32, mulberry32 } from "../random";
+import { getTemplates } from "./catalog";
+import { isSupportedCheck } from "./checks";
 import type {
-    DifficultyMix,
-    MissionDifficulty,
-    MissionProfile,
-    MissionTemplate,
+  DifficultyMix,
+  MissionDifficulty,
+  MissionProfile,
+  MissionTemplate,
 } from "./types";
 
 const DIFFICULTY_SEQUENCES: Record<DifficultyMix, MissionDifficulty[]> = {
-    balanced: ["easy", "medium", "hard"],
-    easy: ["easy", "easy", "medium"],
-    challenging: ["medium", "hard", "hard"],
+  balanced: ["easy", "medium", "hard"],
+  easy: ["easy", "easy", "medium"],
+  challenging: ["medium", "hard", "hard"],
 };
 
 /** Which categories a learner is eligible for, by history. */
 export function eligibleCategories(profile: MissionProfile): Set<string> {
-    // A brand-new user (no completed lessons) gets only the
-    // gentle, always-doable categories.
-    if (profile.lessonsCompleted === 0) {
-        return new Set(["learning", "exploration"]);
-    }
-    const cats = new Set(["learning", "exploration", "streak"]);
-    // Review + mastery only make sense once the learner has error
-    // history to act on.
-    if (profile.hasErrors) {
-        cats.add("review");
-        cats.add("mastery");
-    }
-    return cats;
+  // A brand-new user (no completed lessons) gets only the
+  // gentle, always-doable categories.
+  if (profile.lessonsCompleted === 0) {
+    return new Set(["learning", "exploration"]);
+  }
+  const cats = new Set(["learning", "exploration", "streak"]);
+  // Review + mastery only make sense once the learner has error
+  // history to act on.
+  if (profile.hasErrors) {
+    cats.add("review");
+    cats.add("mastery");
+  }
+  return cats;
 }
 
 /** Deterministic Fisher-Yates using the supplied rng. */
 function shuffled<T>(items: readonly T[], rng: () => number): T[] {
-    const out = items.slice();
-    for (let i = out.length - 1; i > 0; i--) {
-        const j = Math.floor(rng() * (i + 1));
-        [out[i], out[j]] = [out[j], out[i]];
-    }
-    return out;
+  const out = items.slice();
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
 }
 
 export interface AssignOptions {
-    count?: number; // 1..3, default 3
-    difficultyMix?: DifficultyMix; // default "balanced"
-    /** Template ids assigned yesterday (never repeat back-to-back). */
-    excludeIds?: readonly string[];
+  count?: number; // 1..3, default 3
+  difficultyMix?: DifficultyMix; // default "balanced"
+  /** Template ids assigned yesterday (never repeat back-to-back). */
+  excludeIds?: readonly string[];
 }
 
 /**
@@ -67,52 +67,52 @@ export interface AssignOptions {
  * (userId, dateISO, profile, options).
  */
 export function assignDailyMissions(
-    userId: string,
-    dateISO: string,
-    profile: MissionProfile,
-    options: AssignOptions = {},
+  userId: string,
+  dateISO: string,
+  profile: MissionProfile,
+  options: AssignOptions = {},
 ): MissionTemplate[] {
-    const count = Math.max(1, Math.min(3, options.count ?? 3));
-    const mix = options.difficultyMix ?? "balanced";
-    const exclude = new Set(options.excludeIds ?? []);
-    const rng = mulberry32(fnv1a32(`${userId}:${dateISO}:${mix}`));
+  const count = Math.max(1, Math.min(3, options.count ?? 3));
+  const mix = options.difficultyMix ?? "balanced";
+  const exclude = new Set(options.excludeIds ?? []);
+  const rng = mulberry32(fnv1a32(`${userId}:${dateISO}:${mix}`));
 
-    const cats = eligibleCategories(profile);
-    const eligible = getTemplates().filter((t) => {
-        // Only assign missions whose progress we can actually
-        // track against existing data.
-        if (!isSupportedCheck(t.check_function)) return false;
-        if (!cats.has(t.category)) return false;
-        if (exclude.has(t.id)) return false;
-        // The weekend-learner mission is only offered on weekends.
-        if (t.id === "weekend-learner" && !profile.isWeekend) return false;
-        return true;
-    });
+  const cats = eligibleCategories(profile);
+  const eligible = getTemplates().filter((t) => {
+    // Only assign missions whose progress we can actually
+    // track against existing data.
+    if (!isSupportedCheck(t.check_function)) return false;
+    if (!cats.has(t.category)) return false;
+    if (exclude.has(t.id)) return false;
+    // The weekend-learner mission is only offered on weekends.
+    if (t.id === "weekend-learner" && !profile.isWeekend) return false;
+    return true;
+  });
 
-    const sequence = DIFFICULTY_SEQUENCES[mix].slice(0, count);
-    const picked: MissionTemplate[] = [];
-    const pickedIds = new Set<string>();
+  const sequence = DIFFICULTY_SEQUENCES[mix].slice(0, count);
+  const picked: MissionTemplate[] = [];
+  const pickedIds = new Set<string>();
 
-    const pickFrom = (pool: MissionTemplate[]): MissionTemplate | null => {
-        for (const t of pool) {
-            if (!pickedIds.has(t.id)) return t;
-        }
-        return null;
-    };
-
-    for (const difficulty of sequence) {
-        const order = shuffled(eligible, rng);
-        // Prefer the requested difficulty; fall back to any
-        // eligible template when that bucket is exhausted (small
-        // catalogs / restricted new-user eligibility).
-        const chosen =
-            pickFrom(order.filter((t) => t.difficulty === difficulty)) ??
-            pickFrom(order);
-        if (chosen) {
-            picked.push(chosen);
-            pickedIds.add(chosen.id);
-        }
+  const pickFrom = (pool: MissionTemplate[]): MissionTemplate | null => {
+    for (const t of pool) {
+      if (!pickedIds.has(t.id)) return t;
     }
+    return null;
+  };
 
-    return picked;
+  for (const difficulty of sequence) {
+    const order = shuffled(eligible, rng);
+    // Prefer the requested difficulty; fall back to any
+    // eligible template when that bucket is exhausted (small
+    // catalogs / restricted new-user eligibility).
+    const chosen =
+      pickFrom(order.filter((t) => t.difficulty === difficulty)) ??
+      pickFrom(order);
+    if (chosen) {
+      picked.push(chosen);
+      pickedIds.add(chosen.id);
+    }
+  }
+
+  return picked;
 }

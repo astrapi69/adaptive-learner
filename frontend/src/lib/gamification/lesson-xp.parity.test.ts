@@ -19,12 +19,12 @@
  * pattern as the Phase 49F learning-repo parity test.
  */
 
-import {readFileSync, readdirSync} from "node:fs";
-import {join} from "node:path";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
-import {calculateLessonSessionXp, computeStars} from "./lesson-xp";
+import { calculateLessonSessionXp, computeStars } from "./lesson-xp";
 
 // Walk up: __dirname = frontend/src/lib/gamification
 // repo root = ../../../..
@@ -34,75 +34,73 @@ const INPUT_PATH = join(FIXTURE_DIR, "input.json");
 const EXPECTED_DIR = join(FIXTURE_DIR, "expected");
 
 interface ComputeStarsCase {
-    name: string;
-    correct: number;
-    total: number;
-    expected_stars: number;
+  name: string;
+  correct: number;
+  total: number;
+  expected_stars: number;
 }
 
 interface CalculateXpCase {
-    name: string;
-    stars: number;
-    first_attempt: boolean;
-    streak_days: number;
-    xp_multiplier?: number;
-    combo_bonus?: number;
+  name: string;
+  stars: number;
+  first_attempt: boolean;
+  streak_days: number;
+  xp_multiplier?: number;
+  combo_bonus?: number;
 }
 
 interface ParityFixture {
-    compute_stars_cases: ComputeStarsCase[];
-    calculate_xp_cases: CalculateXpCase[];
+  compute_stars_cases: ComputeStarsCase[];
+  calculate_xp_cases: CalculateXpCase[];
 }
 
 function loadFixture(): ParityFixture {
-    return JSON.parse(readFileSync(INPUT_PATH, "utf-8"));
+  return JSON.parse(readFileSync(INPUT_PATH, "utf-8"));
 }
 
 function loadGolden(caseName: string): unknown {
-    const path = join(EXPECTED_DIR, `${caseName}.json`);
-    return JSON.parse(readFileSync(path, "utf-8"));
+  const path = join(EXPECTED_DIR, `${caseName}.json`);
+  return JSON.parse(readFileSync(path, "utf-8"));
 }
 
 describe("lesson-XP cross-language parity", () => {
-    it("computeStars matches every fixture case", () => {
-        const fixture = loadFixture();
-        for (const c of fixture.compute_stars_cases) {
-            const actual = computeStars(c.correct, c.total);
-            expect(actual, `compute_stars case '${c.name}'`).toBe(
-                c.expected_stars,
-            );
-        }
-    });
+  it("computeStars matches every fixture case", () => {
+    const fixture = loadFixture();
+    for (const c of fixture.compute_stars_cases) {
+      const actual = computeStars(c.correct, c.total);
+      expect(actual, `compute_stars case '${c.name}'`).toBe(c.expected_stars);
+    }
+  });
 
-    it("calculateLessonSessionXp matches every Python golden", () => {
-        const fixture = loadFixture();
-        for (const c of fixture.calculate_xp_cases) {
-            const award = calculateLessonSessionXp({
-                stars: c.stars,
-                first_attempt: c.first_attempt,
-                streak_days: c.streak_days,
-                xp_multiplier: c.xp_multiplier ?? 1.0,
-                combo_bonus: c.combo_bonus ?? 0,
-            });
-            const payload = {
-                xp_earned: award.xp_earned,
-                multiplier: award.multiplier,
-                breakdown: award.breakdown,
-                reason: award.reason,
-            };
-            const expected = loadGolden(c.name);
-            expect(payload, `XP case '${c.name}'`).toEqual(expected);
-        }
-    });
+  it("calculateLessonSessionXp matches every Python golden", () => {
+    const fixture = loadFixture();
+    for (const c of fixture.calculate_xp_cases) {
+      const award = calculateLessonSessionXp({
+        stars: c.stars,
+        first_attempt: c.first_attempt,
+        streak_days: c.streak_days,
+        xp_multiplier: c.xp_multiplier ?? 1.0,
+        combo_bonus: c.combo_bonus ?? 0,
+      });
+      const payload = {
+        xp_earned: award.xp_earned,
+        multiplier: award.multiplier,
+        breakdown: award.breakdown,
+        reason: award.reason,
+      };
+      const expected = loadGolden(c.name);
+      expect(payload, `XP case '${c.name}'`).toEqual(expected);
+    }
+  });
 
-    it("golden file set matches fixture case set", () => {
-        const fixture = loadFixture();
-        const fixtureNames = new Set(fixture.calculate_xp_cases.map((c) => c.name));
-        const goldenNames = new Set(
-            readdirSync(EXPECTED_DIR)
-                .filter((f) => f.endsWith(".json"))
-                .map((f) => f.replace(/\.json$/, "")),
-        );
-        expect(goldenNames).toEqual(fixtureNames);
-    });
+  it("golden file set matches fixture case set", () => {
+    const fixture = loadFixture();
+    const fixtureNames = new Set(fixture.calculate_xp_cases.map((c) => c.name));
+    const goldenNames = new Set(
+      readdirSync(EXPECTED_DIR)
+        .filter((f) => f.endsWith(".json"))
+        .map((f) => f.replace(/\.json$/, "")),
+    );
+    expect(goldenNames).toEqual(fixtureNames);
+  });
 });

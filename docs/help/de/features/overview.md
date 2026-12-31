@@ -48,7 +48,7 @@ Siehe [Lernsitzungen](../user-guide/learning-session.md) und
 
 ## Übungstypen
 
-Sechs Kern-Typen, die jedes Set nutzen kann, plus fünf Extension-Typen,
+Sechs Kern-Typen, die jedes Set nutzen kann, plus zwölf Extension-Typen,
 die ein Set mitbringen kann:
 
 | Kern-Typ | Was der Lernende tut |
@@ -65,8 +65,15 @@ die ein Set mitbringen kann:
 | Kategorisierung | Elemente in Gruppen sortieren |
 | Fehlerkorrektur | Den Fehler im Satz finden und korrigieren |
 | Leseverständnis | Text lesen, Fragen beantworten |
-| Benoteter Quiz | Ein bewertetes Mini-Quiz |
-| Audio-Diktat | Hören und tippen, was gesagt wurde |
+| Benotetes Quiz | Ein bewertetes Mini-Quiz |
+| Diktat | Hören und tippen, was gesagt wurde |
+| Bildbeschreibung | Beschreiben, was ein Bild zeigt |
+| Sprechen & aufnehmen | Etwas laut sagen und aufnehmen |
+| Sortieren | Elemente in die richtige Reihenfolge bringen |
+| Parsons (Code sortieren) | Codezeilen in die richtige Reihenfolge bringen |
+| Hotspot | Die richtige Stelle in einem Bild antippen |
+| Hörauswahl | Mehrere Wörter hören und das passende für die Lücke wählen |
+| Hörkacheln | Zuhören und die Übersetzung aus Wortkacheln bauen |
 
 - Übungen sind **richtungsbewusst** (erkennen vs. produzieren), zeigen
   einen **Schwierigkeits-Indikator pro Übung**, unterstützen **Code-
@@ -95,10 +102,10 @@ Siehe [Lektionen](../user-guide/lessons.md) für die Lernenden-Sicht.
 - **Lektions-Flusskontrolle**: pausieren, am exakten Schritt
   fortsetzen, Autosave und ein Widget für pausierte Lektionen auf dem
   Dashboard.
-- **Set-Abschluss-Übersicht**: nach der letzten Lektion eines Sets
-  jeder Fehler des ganzen Sets in einer Ansicht - Summen, nach Lektion,
-  nach Übungstyp und die Elemente, die dir immer wieder misslingen, mit
-  deiner letzten falschen Antwort neben der richtigen.
+- **Set-Abschluss-Übersicht**: nach der letzten Lektion eines Sets jeder
+  Fehler des ganzen Sets in einer Ansicht - Summen, nach Lektion, nach
+  Wortschatz und Grammatik und die Elemente, die dir immer wieder
+  misslingen, mit deiner letzten falschen Antwort neben der richtigen.
 - 0-3-Sterne-Bewertung, Favoriten, Nächste-Schritte-Vorschläge,
   Auto-Teilung übergroßer Lektionen und Theorie-Rücksprünge aus
   Übungen.
@@ -107,13 +114,17 @@ Siehe [Set-Abschluss-Übersicht](set-summary.md).
 
 ## Lektionserstellung (Create-Lesson)
 
+- **Tabelle importieren**: eine eingefügte Tabelle oder CSV-Datei mit
+  Vorder- und Rückseite, Beispielsätzen und Bildern wird direkt zu
+  Lektionen, ohne Wizard und ohne API-Schlüssel
+  ([Anleitung](../content-creation/overview.md)).
 - **Ein Wizard ohne API-Schlüssel** baut eine vollständige, teilbare
   Lektion: Karten-Editor mit Drag-and-Drop und CSV-Import, Bild-Upload
   pro Karte, Vorlagen, Entwurfs-Autosave und Vorschau im echten
   Lektions-Player.
 - **Jede Übung ist bearbeitbar**: alle Kern-Typen lassen sich nach der
   Generierung editieren, von Hand ergänzen und ausbalancieren; ein
-  **Extension-Authoring-Assistent** deckt alle fünf Extension-Typen ab,
+  **Extension-Authoring-Assistent** deckt zehn der zwölf Extension-Typen ab,
   inklusive Audio-Datei-Upload für das Diktat.
 - **Buchtext-Ingestion**: Lehrbuchtext einfügen oder eine Buchdatei
   hochladen (EPUB, DOCX, TXT, Markdown) mit Kapitel-Auswahl,
@@ -123,8 +134,8 @@ Siehe [Set-Abschluss-Übersicht](set-summary.md).
 - **KI-Übungsgenerierung** (eigener Schlüssel) mit deterministischem
   Quality-Gate, Regenerieren-mit-Feedback und Batch-Generierung für ein
   ganzes Set.
-- **Eigene Lektionen verwalten**: jede Lektion eines Multi-Lektions-
-  Sets über eine Lektionsauswahl bearbeiten, eigene Lektionen zu einem
+- **Eigene Lektionen verwalten**: jede Lektion eines
+  Multi-Lektions-Sets über eine Lektionsauswahl bearbeiten, eigene Lektionen zu einem
   Set kombinieren und eine Inhalts-Domäne wählen (Sprachen plus
   Wissensdomänen).
 - **Mentor-Modus**: beim Durchspielen einer eigenen Lektion notierst
@@ -148,9 +159,8 @@ Siehe [Lektionen erstellen](../content-creation/overview.md) und
 ## Content-Verwaltung
 
 - **Content-Hub** mit den Tabs Entdecken / Meine Inhalte / Import /
-  Erstellen,
-  Listen- oder Kachelansicht und einer Such-/Filterleiste (Sprache,
-  Niveau, Domäne, Trust, KI-geprüft).
+  Erstellen, Listen- oder Kachelansicht und einer Such-/Filterleiste
+  (Sprache, Niveau, Bereich, Vertrauen, Quelle).
 - **Herunterladbare Lektions-Sets** aus öffentlichen
   GitHub-Content-Repositories, offline gecacht; Sets lassen sich über
   ein Manifest-Sichtbarkeits-Flag ausblenden.
@@ -196,8 +206,9 @@ Siehe [Lob und Belohnungen](../user-guide/celebrations.md) und
 
 ## Exporte und Backup
 
-- **Anki**: KI-extrahierte Karteikarten, in der App geprüft, als
-  `.apkg` oder `.txt` exportiert.
+- **Anki**: KI-extrahierte Karteikarten, in der App geprüft, als `.apkg`
+  exportiert; die Karten einer Lektion als `.txt` aus der
+  Lektions-Zusammenfassung.
 - **NotebookLM**: ein ZIP mit Zusammenfassung, Vokabular, Regeln,
   Fehlern, Karteikarten und Sitzungen, plus Active-Recall-Fragen und
   Study-Guide.
@@ -219,9 +230,9 @@ Siehe [Backup und Wiederherstellung](backup.md).
 - **Progressive Web App**: installierbar, offline-fähig,
   Service-Worker-Updates mit Update-Banner, läuft vollständig im
   Browser.
-- **Zwei Speichermodi**: Local-First (alles im Browser-IndexedDB,
-  KI-Calls gehen direkt zum Anbieter, kein Server nötig) oder
-  Server-Modus (FastAPI-Backend mit SQLite, mehrere Geräte).
+- **Zwei Speichermodi**: Local-First (alles in IndexedDB, KI-Aufrufe
+  gehen direkt zum Anbieter) oder das Backend der Desktop-App (FastAPI
+  mit SQLite).
 - **Desktop-Launcher** für Linux, macOS und Windows: Docker-basiertes
   Ein-Klick-Self-Hosting mit kontextbewusster Docker-Erkennung und
   Selbstdiagnose.

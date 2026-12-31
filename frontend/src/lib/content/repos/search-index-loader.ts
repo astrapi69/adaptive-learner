@@ -33,9 +33,16 @@
  */
 
 import { parseGitHubRepoUrl } from "./content-repos";
-import { buildFileRequest, fetchGitHubFileText, fetchWithRetry } from "./github-fetch";
+import {
+  buildFileRequest,
+  fetchGitHubFileText,
+  fetchWithRetry,
+} from "./github-fetch";
 import { deriveSearchIndexFromManifest } from "./search-index/manifest-search-index";
-import type { SearchableSet, SearchIndexBook } from "./search-index/searchable-set";
+import type {
+  SearchableSet,
+  SearchIndexBook,
+} from "./search-index/searchable-set";
 import type { SetReviewStatus, SetVisibility } from "../../../storage/types";
 
 /** The conventional index filename at a content repo's root. */
@@ -150,14 +157,13 @@ function normalizeSet(
 ): SearchableSet | null {
   const id = asString(raw.id);
   if (!id) return null;
-  // #1707 — the index entry declares its own ``visibility`` (engine-normalised
-  // to "visible"/"hidden"). Drop a set the repo marks ``hidden`` (a
-  // conformance/reference fixture) at parse time, so it never enters the
-  // Discover catalogue, its facets/counts, or the written cache. Absent / any
-  // other value ⇒ visible. Replaces the app-side ``hidden-sets.ts`` blocklist.
+  // #1707 — the index entry declares its own ``visibility``; absent or any
+  // other value means visible. A hidden set stays in the result and in the
+  // cache (#4419): Developer Mode lists it, and turning the mode on must not
+  // wait for the next download of the index. Whoever lists or matches sets
+  // drops it (``hidden-sets.ts``).
   const visibility: SetVisibility =
     asString(raw.visibility) === "hidden" ? "hidden" : "visible";
-  if (visibility === "hidden") return null;
   return {
     id,
     name: asString(raw.name) || id,
@@ -246,7 +252,10 @@ export function readSearchIndexCache(
     ) {
       return null;
     }
-    return { sets: parsed.sets, stale: now - parsed.cachedAt > SEARCH_INDEX_TTL_MS };
+    return {
+      sets: parsed.sets,
+      stale: now - parsed.cachedAt > SEARCH_INDEX_TTL_MS,
+    };
   } catch {
     return null;
   }
@@ -325,10 +334,17 @@ export async function fetchSearchIndexFromNetwork(
   const response = await fetchWithRetry(url, init);
   if (!response.ok) {
     if (repo.allowManifestFallback) return fetchManifestFallbackSets(resolved);
-    throw new Error(`search-index.json HTTP ${response.status} for ${resolved.source}`);
+    throw new Error(
+      `search-index.json HTTP ${response.status} for ${resolved.source}`,
+    );
   }
   const data = await response.json();
-  return parseSearchIndex(data, resolved.source, resolved.name, resolved.trustFloor);
+  return parseSearchIndex(
+    data,
+    resolved.source,
+    resolved.name,
+    resolved.trustFloor,
+  );
 }
 
 /** Options for {@link fetchSearchIndex} / {@link fetchAllIndices}. */

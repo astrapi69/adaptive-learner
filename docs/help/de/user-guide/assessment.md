@@ -6,10 +6,10 @@ unter zwei Minuten.
 
 ## Wie er funktioniert
 
-Jede Frage zeigt 3-4 Antwortmöglichkeiten. Die meisten Fragen
-sind **Einfachauswahl** (Radio-Buttons - eine wählen). Einige
-sind **Mehrfachauswahl** (Checkboxen - alles wählen, was
-passt). Die App zeigt dir an, welcher Typ jeweils gilt.
+Jede Frage zeigt 4 Antwortmöglichkeiten. Manche Fragen sind
+**Einfachauswahl** (eine wählen), andere **Mehrfachauswahl** (alles
+wählen, was passt). Die App zeigt dir an, welcher Typ jeweils
+gilt.
 
 Auf Mobil und Touch-Geräten **wischst du nach links oder
 rechts**, um zwischen Fragen zu navigieren. Auf dem Desktop
@@ -43,18 +43,17 @@ Die Form sagt viel:
 
 - **Eine weit herausragende Spitze** = eine dominante Methode.
   Die App stützt sich darauf standardmäßig.
-- **Eine runde Form** = ausgeglichener Lerntyp. Die App
-  startet mit der "deduktiv"-Vorgabe, ist aber zwischen
-  Sitzungen wechselwilliger.
+- **Eine runde Form** = ausgeglichener Lerntyp. Die App startet mit
+  der Methode, die das höchste Gewicht hat, auch wenn der Vorsprung
+  klein ist.
 - **Eine flache Form** bei niedrigen Werten = du hast keine
   starken Präferenzen gepickt. Auch in Ordnung; die
   KI-adaptive Methode greift hier besonders gut.
 
-Die **dominante Methode** (höchstes Gewicht, alphabetischer
-Tie-Break) steht explizit über dem Chart. Ein
-**Text-to-Speech**-Button neben dem Ergebnis liest die
-Zusammenfassung vor (Web Speech API; funktioniert in
-modernen Browsern).
+Die Methode mit dem höchsten Gewicht (bei Gleichstand entscheidet
+das Alphabet) steht unter dem Chart als **Bevorzugte Methode**. Der
+Button **Zusammenfassung vorlesen** liest das Ergebnis vor (Web
+Speech API; funktioniert in modernen Browsern).
 
 ## Mehrfachauswahl
 
@@ -66,12 +65,10 @@ verzerren.
 
 ## Test wiederholen
 
-Wie du dich beim Lernen siehst, ändert sich mit der Zeit. Die
-Lerntyp-Test-Seite ist immer über den "Test wiederholen"-Link
-im Dashboard erreichbar. Eine Neuauswertung erhöht das
-`version`-Feld deines Profils und überschreibt die alten
-Gewichte; das KI-Verhalten ändert sich ab der nächsten
-Sitzung.
+Wie du dich beim Lernen siehst, ändert sich mit der Zeit. Mach den
+Test mit **„Lernprofil erneut machen"** unter **Einstellungen > Lernen
+> Lernprofil** noch einmal. Es zählt das neueste Ergebnis, ab deiner
+nächsten Sitzung.
 
 ## Test überspringen
 

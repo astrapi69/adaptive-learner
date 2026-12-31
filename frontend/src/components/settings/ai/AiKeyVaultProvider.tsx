@@ -15,12 +15,12 @@ import { Link } from "react-router";
 import { Bot, Gem, Search, Sparkles } from "lucide-react";
 import { createProviderRegistry } from "@astrapi69/ai-key-vault";
 import {
-    AiSettingsProvider,
-    type ButtonSlot,
-    type InputSlot,
-    type LinkSlot,
-    type ModelPickerSlot,
-    type ProviderIcon,
+  AiSettingsProvider,
+  type ButtonSlot,
+  type InputSlot,
+  type LinkSlot,
+  type ModelPickerSlot,
+  type ProviderIcon,
 } from "@astrapi69/ai-key-vault-react";
 
 import { Button } from "@/components/ui/button";
@@ -36,10 +36,10 @@ import { createSettingsKeyStoreAdapter } from "../../../lib/keys/ai-key-store-ad
 import { ModelPicker } from "./ModelPicker";
 
 const PROVIDER_ICONS: Partial<Record<AIProvider, ProviderIcon>> = {
-    anthropic: Sparkles,
-    openai: Bot,
-    gemini: Gem,
-    perplexity: Search,
+  anthropic: Sparkles,
+  openai: Bot,
+  gemini: Gem,
+  perplexity: Search,
 };
 
 // Port keys from sibling apps: Topos (and other @astrapi69 hosts) call the
@@ -49,58 +49,61 @@ const PROVIDER_ICONS: Partial<Record<AIProvider, ProviderIcon>> = {
 const IMPORT_PROVIDER_ALIASES = { google: "gemini" } as const;
 
 const ButtonSlotImpl: ButtonSlot = ({ variant, size, ...rest }) => (
-    <Button variant={variant} size={size} {...rest} />
+  <Button variant={variant} size={size} {...rest} />
 );
 
 const InputSlotImpl = Input as unknown as InputSlot;
 
 const LinkSlotImpl: LinkSlot = ({ to, children, ...rest }) => (
-    <Link to={to} {...rest}>
-        {children}
-    </Link>
+  <Link to={to} {...rest}>
+    {children}
+  </Link>
 );
 
 // The live-discovery ModelPicker takes an extra ``staticSuggestions`` prop the
 // package slot does not pass; inject it per provider here.
 const ModelPickerSlotImpl: ModelPickerSlot<AIProvider> = (props) => (
-    <ModelPicker {...props} staticSuggestions={MODEL_SUGGESTIONS[props.provider]} />
+  <ModelPicker
+    {...props}
+    staticSuggestions={MODEL_SUGGESTIONS[props.provider]}
+  />
 );
 
 export function AiKeyVaultProvider({ children }: { children: ReactNode }) {
-    const { t } = useI18n();
-    const confirm = useConfirm();
-    const userId = readLearnerState().userId;
+  const { t } = useI18n();
+  const confirm = useConfirm();
+  const userId = readLearnerState().userId;
 
-    const adapter = useMemo(() => createSettingsKeyStoreAdapter(), []);
-    const registry = useMemo(
-        () =>
-            createProviderRegistry(
-                APP_PROVIDER_DESCRIPTORS.map((d) => ({
-                    ...d,
-                    label: t(`settings.provider_${d.id}`, d.label),
-                })),
-            ),
-        [t],
-    );
+  const adapter = useMemo(() => createSettingsKeyStoreAdapter(), []);
+  const registry = useMemo(
+    () =>
+      createProviderRegistry(
+        APP_PROVIDER_DESCRIPTORS.map((d) => ({
+          ...d,
+          label: t(`settings.provider_${d.id}`, d.label),
+        })),
+      ),
+    [t],
+  );
 
-    return (
-        <AiSettingsProvider<AIProvider>
-            adapter={adapter}
-            registry={registry}
-            userId={userId}
-            t={t}
-            notify={notify}
-            confirm={confirm}
-            vaultFormat="adaptive-learner-keys"
-            importProviderAliases={IMPORT_PROVIDER_ALIASES}
-            browserRuntime={resolveStorageMode() === "dexie"}
-            Button={ButtonSlotImpl}
-            Input={InputSlotImpl}
-            Link={LinkSlotImpl}
-            providerIcons={PROVIDER_ICONS}
-            ModelPicker={ModelPickerSlotImpl}
-        >
-            {children}
-        </AiSettingsProvider>
-    );
+  return (
+    <AiSettingsProvider<AIProvider>
+      adapter={adapter}
+      registry={registry}
+      userId={userId}
+      t={t}
+      notify={notify}
+      confirm={confirm}
+      vaultFormat="adaptive-learner-keys"
+      importProviderAliases={IMPORT_PROVIDER_ALIASES}
+      browserRuntime={resolveStorageMode() === "dexie"}
+      Button={ButtonSlotImpl}
+      Input={InputSlotImpl}
+      Link={LinkSlotImpl}
+      providerIcons={PROVIDER_ICONS}
+      ModelPicker={ModelPickerSlotImpl}
+    >
+      {children}
+    </AiSettingsProvider>
+  );
 }

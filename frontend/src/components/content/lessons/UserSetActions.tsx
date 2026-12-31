@@ -9,11 +9,21 @@
  * `testIdPrefix` namespaces the buttons for the surface that renders it.
  */
 
-import { Download, FolderOpen, Pencil, Play, Share2, Trash2 } from "lucide-react";
+import { useState } from "react";
+import {
+  Download,
+  FolderOpen,
+  Pencil,
+  Play,
+  Send,
+  Share2,
+  Trash2,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
 import { useI18n } from "../../../hooks/ui/useI18n";
+import { canShareFiles } from "../../../lib/share";
 import ShareAsRepoButton from "../share/ShareAsRepoButton";
 import type { ContentSetEntry } from "../../../storage/types";
 
@@ -29,6 +39,10 @@ export interface UserSetActionsProps {
   onEdit: (entry: ContentSetEntry) => void;
   onExportJson: (entry: ContentSetEntry) => void;
   onExportSet: (entry: ContentSetEntry) => void;
+  /** #4249 - hand the set ZIP to the system share sheet. The button is
+   *  disabled, with its reason as the tooltip, where the browser cannot
+   *  share files. */
+  onSendSet: (entry: ContentSetEntry) => void;
   onShare: (entry: ContentSetEntry) => void;
   onDelete: (entry: ContentSetEntry) => void;
   /** #2210 — render the set-level Edit button. Off for a multi-lesson set,
@@ -45,14 +59,24 @@ export default function UserSetActions({
   onEdit,
   onExportJson,
   onExportSet,
+  onSendSet,
   onShare,
   onDelete,
   showEdit = true,
 }: UserSetActionsProps) {
   const { t } = useI18n();
+  const [sendable] = useState(() => canShareFiles());
+  const sendReason = t(
+    "content.my_lessons.send_unavailable",
+    "This browser cannot open the share menu for files. Use Export instead.",
+  );
   return (
     <div className="content-set-action w-full">
-      <Button type="button" onClick={() => onPlay(entry)} data-testid={`${testIdPrefix}-play`}>
+      <Button
+        type="button"
+        onClick={() => onPlay(entry)}
+        data-testid={`${testIdPrefix}-play`}
+      >
         <Play size={14} aria-hidden="true" />
         {t("content.my_lessons.play", "Play")}
       </Button>
@@ -89,6 +113,17 @@ export default function UserSetActions({
       >
         <FolderOpen size={14} aria-hidden="true" />
         {t("content.my_lessons.export_set", "Export as set")}
+      </Button>
+      <Button
+        type="button"
+        variant="secondary"
+        onClick={() => onSendSet(entry)}
+        disabled={!sendable}
+        title={sendable ? undefined : sendReason}
+        data-testid={`${testIdPrefix}-send`}
+      >
+        <Send size={14} aria-hidden="true" />
+        {t("content.my_lessons.send", "Send")}
       </Button>
       {communitySharingEnabled && (
         <Button

@@ -21,7 +21,13 @@ describe("RunnerProgress", () => {
     ["summary", { index: 4, total: 4 }, true, "100", "Summary"],
     ["boundary: empty run", { index: 0, total: 0 }, true, "100", "Summary"],
   ])("%s: percent and label", (_name, position, isSummary, pct, label) => {
-    render(<RunnerProgress testIdPrefix="review" position={position} isSummary={isSummary} />);
+    render(
+      <RunnerProgress
+        testIdPrefix="review"
+        position={position}
+        isSummary={isSummary}
+      />,
+    );
     const bar = screen.getByTestId("review-progress-bar");
     expect(bar).toHaveAttribute("aria-valuenow", pct);
     expect(bar).toHaveTextContent(label);
@@ -29,14 +35,22 @@ describe("RunnerProgress", () => {
 
   it("carries the runner prefix in the testid", () => {
     render(
-      <RunnerProgress testIdPrefix="shuffle" position={{ index: 0, total: 2 }} isSummary={false} />,
+      <RunnerProgress
+        testIdPrefix="shuffle"
+        position={{ index: 0, total: 2 }}
+        isSummary={false}
+      />,
     );
     expect(screen.getByTestId("shuffle-progress-bar")).toBeInTheDocument();
   });
 
   it("edge: a stream source without a position renders no bar", () => {
     const { container } = render(
-      <RunnerProgress testIdPrefix="endless" position={null} isSummary={false} />,
+      <RunnerProgress
+        testIdPrefix="endless"
+        position={null}
+        isSummary={false}
+      />,
     );
     expect(container.firstChild).toBeNull();
   });
@@ -58,7 +72,14 @@ describe("RunnerProgress", () => {
 // EXP-052 slice 2, Befund 2: the Endless stat line is pure display in the
 // progress slot. No new policy column: the variant follows from the source
 // shape (a stream has no position, so its progress IS the running tally).
-const STATS = { cards: 45, correct: 38, reviewsDone: 3, newLearned: 2, errorsPracticed: 4, xp: 38 };
+const STATS = {
+  cards: 45,
+  correct: 38,
+  reviewsDone: 3,
+  newLearned: 2,
+  errorsPracticed: 4,
+  xp: 38,
+};
 
 describe("RunnerProgress - stream stat line (Endless)", () => {
   function renderStream(stats: typeof STATS, elapsedSec: number) {
@@ -68,7 +89,12 @@ describe("RunnerProgress - stream stat line (Endless)", () => {
         i18nNamespace="endless"
         position={null}
         isSummary={false}
-        tallies={{ correct: stats.correct, total: stats.cards, stats, elapsedSec }}
+        tallies={{
+          correct: stats.correct,
+          total: stats.cards,
+          stats,
+          elapsedSec,
+        }}
       />,
     );
   }

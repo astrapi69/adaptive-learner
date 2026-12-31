@@ -15,25 +15,25 @@
  *  entries (never the combined ``"any maskable"``) so Android doesn't crop the
  *  transparent mark in non-maskable contexts. */
 export interface PwaIcon {
-    src: string;
-    sizes: string;
-    type: string;
-    purpose: "any" | "maskable";
+  src: string;
+  sizes: string;
+  type: string;
+  purpose: "any" | "maskable";
 }
 
 export interface PwaManifest {
-    name: string;
-    short_name: string;
-    description: string;
-    theme_color: string;
-    background_color: string;
-    display: "standalone" | "fullscreen" | "minimal-ui" | "browser";
-    orientation: string;
-    start_url: string;
-    scope: string;
-    lang: string;
-    categories: string[];
-    icons: PwaIcon[];
+  name: string;
+  short_name: string;
+  description: string;
+  theme_color: string;
+  background_color: string;
+  display: "standalone" | "fullscreen" | "minimal-ui" | "browser";
+  orientation: string;
+  start_url: string;
+  scope: string;
+  lang: string;
+  categories: string[];
+  icons: PwaIcon[];
 }
 
 /**
@@ -42,25 +42,40 @@ export interface PwaManifest {
  * the installed PWA + service worker point at the right URLs.
  */
 export function buildPwaManifest(base: string): PwaManifest {
-    return {
-        name: "Adaptive Learner",
-        // Android recommends ≤12 chars for the home-screen label.
-        short_name: "Adaptive",
-        description:
-            "Adaptive learning system based on the six-method learning model.",
-        // Teal brand mark; the OS needs a static color (it can't read a token).
-        theme_color: "#0d9488",
-        background_color: "#ffffff",
-        display: "standalone",
-        orientation: "any",
-        start_url: base,
-        scope: base,
-        lang: "en",
-        categories: ["education", "productivity"],
-        icons: [
-            { src: `${base}icon-192.png`, sizes: "192x192", type: "image/png", purpose: "any" },
-            { src: `${base}icon-512.png`, sizes: "512x512", type: "image/png", purpose: "any" },
-            { src: `${base}maskable-icon-512x512.png`, sizes: "512x512", type: "image/png", purpose: "maskable" },
-        ],
-    };
+  return {
+    name: "Adaptive Learner",
+    // Android recommends ≤12 chars for the home-screen label.
+    short_name: "Adaptive",
+    description:
+      "Adaptive learning system based on the six-method learning model.",
+    // Teal brand mark; the OS needs a static color (it can't read a token).
+    theme_color: "#0d9488",
+    background_color: "#ffffff",
+    display: "standalone",
+    orientation: "any",
+    start_url: base,
+    scope: base,
+    lang: "en",
+    categories: ["education", "productivity"],
+    icons: [
+      {
+        src: `${base}icon-192.png`,
+        sizes: "192x192",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: `${base}icon-512.png`,
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: `${base}maskable-icon-512x512.png`,
+        sizes: "512x512",
+        type: "image/png",
+        purpose: "maskable",
+      },
+    ],
+  };
 }

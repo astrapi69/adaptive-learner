@@ -22,11 +22,19 @@ import {
  * @returns A ``[mode, setMode]`` tuple. ``setMode`` persists the value
  *   and notifies all subscribers; no reload is needed to switch.
  */
-export function useContentViewMode(): [ContentViewMode, (mode: ContentViewMode) => void] {
-  const [mode, setModeState] = useState<ContentViewMode>(() => readContentViewMode());
+export function useContentViewMode(): [
+  ContentViewMode,
+  (mode: ContentViewMode) => void,
+] {
+  const [mode, setModeState] = useState<ContentViewMode>(() =>
+    readContentViewMode(),
+  );
 
   useEffect(() => {
-    if (typeof window === "undefined" || typeof window.addEventListener !== "function") {
+    if (
+      typeof window === "undefined" ||
+      typeof window.addEventListener !== "function"
+    ) {
       return;
     }
     const refresh = () => setModeState(readContentViewMode());

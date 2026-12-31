@@ -15,7 +15,9 @@
 const ELLIPSIS = "…";
 
 function clip(word: string, maxChars: number): string {
-  return word.length <= maxChars ? word : `${word.slice(0, maxChars - 1)}${ELLIPSIS}`;
+  return word.length <= maxChars
+    ? word
+    : `${word.slice(0, maxChars - 1)}${ELLIPSIS}`;
 }
 
 /** Split a label into display lines of at most ``maxChars`` characters. */

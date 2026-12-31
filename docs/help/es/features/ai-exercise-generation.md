@@ -2,10 +2,9 @@
 
 Una lección compuesta solo de teoría (sin ejercicios) puede
 convertirse en una lección practicable si haces que la IA
-**genere ejercicios** a partir de sus tarjetas. Esta es la
+**genere ejercicios** a partir de su texto. Esta es la
 pipeline EXP-036. Necesita una clave de IA configurada (Ajustes →
-IA); sin ella, el botón es visible pero está desactivado, y su
-tooltip indica el motivo.
+IA); sin ella, un clic en el botón te lo indica.
 
 <!-- TODO: Captura de pantalla - el botón "Generar ejercicios" en una lección solo de teoría -->
 
@@ -26,18 +25,21 @@ La generación no es una única llamada a la IA - es una pipeline de
    entre los tipos de ejercicio, para que una lección no tenga
    todos la misma forma.
 4. **Regenerar con feedback.** Si el resultado no es el adecuado,
-   puedes regenerar con feedback para orientar el siguiente
-   intento.
+   puedes regenerar hasta tres veces. **¿Por qué regenerar?** te
+   permite decir qué debe hacer mejor el siguiente intento.
 
 ---
 
 ## Por lección y por conjunto
 
-- **Una sola lección:** en las lecciones solo de teoría aparece un
-  botón **"Generar ejercicios"**.
-- **Conjunto completo:** la generación por lotes completa los
-  ejercicios de todas las lecciones solo de teoría de un conjunto
-  en una sola ejecución.
+- **Una sola lección:** el botón **Generar ejercicios** aparece en la
+  página de un chat importado y analizado, mientras la lección tenga
+  teoría pero ningún ejercicio.
+- **Conjunto completo:** el botón **Generar para todas las lecciones**,
+  en **Mis lecciones**, completa los ejercicios de todas las lecciones
+  solo de teoría de uno de tus propios conjuntos en una sola ejecución.
+  Primero muestra una estimación de los tokens y solo empieza cuando la
+  confirmas.
 
 ---
 

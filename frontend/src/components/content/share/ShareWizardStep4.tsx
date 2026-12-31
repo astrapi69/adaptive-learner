@@ -11,7 +11,11 @@ import { useI18n } from "../../../hooks/ui/useI18n";
 import FormHint from "../../../shared/forms/FormHint";
 import type { UseShareWizardResult } from "../../../hooks/content/useShareWizard";
 
-export default function ShareWizardStep4({ wiz }: { wiz: UseShareWizardResult }) {
+export default function ShareWizardStep4({
+  wiz,
+}: {
+  wiz: UseShareWizardResult;
+}) {
   const { t } = useI18n();
   const {
     sharedUrl,
@@ -38,11 +42,17 @@ export default function ShareWizardStep4({ wiz }: { wiz: UseShareWizardResult })
           data-testid="share-wizard-celebration"
         >
           <p className="share-wizard-thanks font-medium">
-            {t("content.wizard.thanks", "Thanks for sharing! Your contribution helps other learners.")}
+            {t(
+              "content.wizard.thanks",
+              "Thanks for sharing! Your contribution helps other learners.",
+            )}
           </p>
           {automated ? (
             <p data-testid="share-wizard-pr-created">
-              {t("share.pr.success", "Pull request created! Your lesson was committed and a pull request opened on GitHub - the content-repo CI validates it automatically.")}
+              {t(
+                "share.pr.success",
+                "Pull request created! Your lesson was committed and a pull request opened on GitHub - the content-repo CI validates it automatically.",
+              )}
             </p>
           ) : (
             <>
@@ -52,11 +62,17 @@ export default function ShareWizardStep4({ wiz }: { wiz: UseShareWizardResult })
                 // content is never pre-filled (#3839) — the user pastes
                 // the downloaded file's contents.
                 <p data-testid="share-wizard-paste-instructions">
-                  {t("content.wizard.paste_instructions", "Your lesson file was downloaded and GitHub's new-file editor opened at the right path. Open the downloaded file, paste its contents into the editor, then click \"Propose new file\" - the title and description are already filled in.")}
+                  {t(
+                    "content.wizard.paste_instructions",
+                    'Your lesson file was downloaded and GitHub\'s new-file editor opened at the right path. Open the downloaded file, paste its contents into the editor, then click "Propose new file" - the title and description are already filled in.',
+                  )}
                 </p>
               ) : (
                 <p data-testid="share-wizard-upload-instructions">
-                  {t("content.wizard.upload_instructions", "Your lesson file was downloaded. On the GitHub page that just opened, drag the file into the upload area and click \"Propose changes\" - GitHub creates the pull request for you.")}
+                  {t(
+                    "content.wizard.upload_instructions",
+                    'Your lesson file was downloaded. On the GitHub page that just opened, drag the file into the upload area and click "Propose changes" - GitHub creates the pull request for you.',
+                  )}
                 </p>
               )}
               <div className="share-wizard-copy-body flex flex-col gap-2">
@@ -68,7 +84,10 @@ export default function ShareWizardStep4({ wiz }: { wiz: UseShareWizardResult })
                 >
                   {copied
                     ? t("content.wizard.copy_pr_body_done", "Copied!")
-                    : t("content.wizard.copy_pr_body", "Copy pull-request description")}
+                    : t(
+                        "content.wizard.copy_pr_body",
+                        "Copy pull-request description",
+                      )}
                 </Button>
                 <textarea
                   className="share-wizard-pr-body w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
@@ -101,10 +120,7 @@ export default function ShareWizardStep4({ wiz }: { wiz: UseShareWizardResult })
             data-testid="share-wizard-pr-link"
           >
             {shareMethod === "upload"
-              ? t(
-                  "content.wizard.view_upload",
-                  "Open the GitHub upload page",
-                )
+              ? t("content.wizard.view_upload", "Open the GitHub upload page")
               : t(
                   "content.wizard.view_submission",
                   "Open the pull request on GitHub",
@@ -147,14 +163,17 @@ export default function ShareWizardStep4({ wiz }: { wiz: UseShareWizardResult })
           ) : (
             <>
               <p>
-                {t("content.wizard.ready_to_share", "Everything's ready. Share your lesson as a pull request?")}
+                {t(
+                  "content.wizard.ready_to_share",
+                  "Everything's ready. Share your lesson as a pull request?",
+                )}
               </p>
               {tokenConfigured === false && (
-                <p
-                  className="muted"
-                  data-testid="share-wizard-no-token"
-                >
-                  {t("share.pr.no_token", "Tip: add a GitHub token in Settings > Integrations to create the pull request automatically.")}
+                <p className="muted" data-testid="share-wizard-no-token">
+                  {t(
+                    "share.pr.no_token",
+                    "Tip: add a GitHub token in Settings > Integrations to create the pull request automatically.",
+                  )}
                 </p>
               )}
               <Button

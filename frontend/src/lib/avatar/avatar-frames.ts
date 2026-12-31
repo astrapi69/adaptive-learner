@@ -17,51 +17,63 @@
  */
 
 import {
-    isUnlocked,
-    type UnlockCondition,
-    type UnlockContext,
+  isUnlocked,
+  type UnlockCondition,
+  type UnlockContext,
 } from "../gamification/unlockables";
 
 export type AvatarFrameUnlock = UnlockCondition;
 
 export interface AvatarFrame {
-    /** Stable id, also the i18n suffix (``settings.avatar_frame_<id>``). */
-    id: string;
-    /** ``box-shadow`` value (token-only), or ``null`` for no ring. */
-    ring: string | null;
-    unlock: AvatarFrameUnlock;
+  /** Stable id, also the i18n suffix (``settings.avatar_frame_<id>``). */
+  id: string;
+  /** ``box-shadow`` value (token-only), or ``null`` for no ring. */
+  ring: string | null;
+  unlock: AvatarFrameUnlock;
 }
 
 function ring(token: string): string {
-    return `0 0 0 2px var(--bg-primary), 0 0 0 4px var(${token})`;
+  return `0 0 0 2px var(--bg-primary), 0 0 0 4px var(${token})`;
 }
 
 /** The catalog, in picker display order (cheapest condition first). */
 export const AVATAR_FRAMES: readonly AvatarFrame[] = [
-    {id: "none", ring: null, unlock: {kind: "default"}},
-    {id: "bronze", ring: ring("--frame-bronze"), unlock: {kind: "level", level: 2}},
-    {id: "silver", ring: ring("--frame-silver"), unlock: {kind: "level", level: 5}},
-    {id: "gold", ring: ring("--frame-gold"), unlock: {kind: "level", level: 10}},
-    {
-        id: "flame",
-        ring: ring("--method-contextual"),
-        unlock: {kind: "badge", badgeKey: "streak_3_days"},
-    },
-    {id: "star", ring: ring("--star"), unlock: {kind: "xp", cost: 150}},
-    {id: "accent", ring: ring("--accent"), unlock: {kind: "xp", cost: 300}},
+  { id: "none", ring: null, unlock: { kind: "default" } },
+  {
+    id: "bronze",
+    ring: ring("--frame-bronze"),
+    unlock: { kind: "level", level: 2 },
+  },
+  {
+    id: "silver",
+    ring: ring("--frame-silver"),
+    unlock: { kind: "level", level: 5 },
+  },
+  {
+    id: "gold",
+    ring: ring("--frame-gold"),
+    unlock: { kind: "level", level: 10 },
+  },
+  {
+    id: "flame",
+    ring: ring("--method-contextual"),
+    unlock: { kind: "badge", badgeKey: "streak_3_days" },
+  },
+  { id: "star", ring: ring("--star"), unlock: { kind: "xp", cost: 150 } },
+  { id: "accent", ring: ring("--accent"), unlock: { kind: "xp", cost: 300 } },
 ];
 
 /** The frame for ``id``, falling back to the "none" default. */
 export function avatarFrameById(id: string | null | undefined): AvatarFrame {
-    return AVATAR_FRAMES.find((f) => f.id === id) ?? AVATAR_FRAMES[0];
+  return AVATAR_FRAMES.find((f) => f.id === id) ?? AVATAR_FRAMES[0];
 }
 
 export type FrameUnlockContext = UnlockContext;
 
 /** Whether ``frame`` is available to a user in ``ctx``. */
 export function isFrameUnlocked(
-    frame: AvatarFrame,
-    ctx: FrameUnlockContext,
+  frame: AvatarFrame,
+  ctx: FrameUnlockContext,
 ): boolean {
-    return isUnlocked(frame.id, frame.unlock, ctx);
+  return isUnlocked(frame.id, frame.unlock, ctx);
 }

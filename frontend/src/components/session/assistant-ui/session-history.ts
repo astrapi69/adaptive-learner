@@ -19,11 +19,11 @@
  * it there instead of asking the AI again.
  */
 
-import type {SessionMessage} from "../../../types";
-import {OPENING_TRIGGER} from "./session-chat-adapter";
+import type { SessionMessage } from "../../../types";
+import { OPENING_TRIGGER } from "./session-chat-adapter";
 
 function isOpeningTrigger(message: SessionMessage): boolean {
-    return message.role === "user" && message.content === OPENING_TRIGGER;
+  return message.role === "user" && message.content === OPENING_TRIGGER;
 }
 
 /**
@@ -41,15 +41,17 @@ function isOpeningTrigger(message: SessionMessage): boolean {
  * if (prior.length > 0) runtime.thread.reset(prior);
  */
 export function visibleTurns(
-    history: readonly SessionMessage[],
-): {id: string; role: "user" | "assistant"; content: string}[] {
-    return history
-        .filter((message) => message.role !== "system" && !isOpeningTrigger(message))
-        .map((message) => ({
-            id: message.id,
-            role: message.role as "user" | "assistant",
-            content: message.content,
-        }));
+  history: readonly SessionMessage[],
+): { id: string; role: "user" | "assistant"; content: string }[] {
+  return history
+    .filter(
+      (message) => message.role !== "system" && !isOpeningTrigger(message),
+    )
+    .map((message) => ({
+      id: message.id,
+      role: message.role as "user" | "assistant",
+      content: message.content,
+    }));
 }
 
 /**
@@ -64,6 +66,8 @@ export function visibleTurns(
  * @example
  * if (autoOpen && !conversationStarted(history)) startOpening();
  */
-export function conversationStarted(history: readonly SessionMessage[]): boolean {
-    return history.some((message) => message.role !== "system");
+export function conversationStarted(
+  history: readonly SessionMessage[],
+): boolean {
+  return history.some((message) => message.role !== "system");
 }

@@ -43,7 +43,7 @@ See [Learning sessions](../user-guide/learning-session.md) and
 
 ## Exercise types
 
-Six core types every set can use, plus five extension types a set can
+Six core types every set can use, plus twelve extension types a set can
 ship:
 
 | Core type | What the learner does |
@@ -61,7 +61,14 @@ ship:
 | Error correction | Find and fix the mistake in a sentence |
 | Reading comprehension | Read a passage, answer questions |
 | Graded quiz | A scored mini-quiz |
-| Audio dictation | Listen and type what was said |
+| Dictation | Listen and type what was said |
+| Image description | Describe what a picture shows |
+| Speak & record | Say something aloud and record it |
+| Ordering | Put items into the right order |
+| Parsons (code ordering) | Put lines of code into the right order |
+| Hotspot | Tap the right spot in a picture |
+| Audio choice | Hear several words and pick the one that fits the gap |
+| Audio tiles | Listen, then build the translation from word tiles |
 
 - Exercises are **direction-aware** (recognize vs. produce), show a
   **per-exercise difficulty indicator**, support **code and formula
@@ -88,9 +95,9 @@ See [Lessons](../user-guide/lessons.md) for the learner view.
 - **Lesson flow control**: pause, resume at the exact step, autosave,
   and a paused-lessons widget on the dashboard.
 - **Set-completion review**: after the last lesson of a set, every
-  mistake of the whole set in one view - totals, by lesson, by exercise
-  type, and the items you keep getting wrong with your last wrong answer
-  next to the correct one.
+  mistake of the whole set in one view - totals, by lesson, by
+  vocabulary and grammar, and the items you keep getting wrong with your
+  last wrong answer next to the correct one.
 - 0-3 star ratings, favorites, next-step suggestions, auto-splitting of
   oversized lessons, and theory back-links from exercises.
 
@@ -98,13 +105,17 @@ See [Set-completion review](set-summary.md).
 
 ## Lesson authoring (Create-Lesson)
 
+- **Import a table**: a pasted table or CSV file with front and back,
+  example sentences and images becomes lessons directly, without the
+  wizard and without an API key
+  ([guide](../content-creation/overview.md)).
 - **A no-API-key wizard** builds a complete, shareable lesson: card
   editor with drag-and-drop and CSV import, image upload per card,
   templates, draft autosave, and preview in the real lesson player.
 - **Every exercise is editable**: all core types can be edited after
   generation, added by hand, and balanced; an **extension-authoring
-  wizard** covers all five extension types, including an audio-file
-  upload for dictation.
+  wizard** covers ten of the twelve extension types, including an audio file for
+  dictation.
 - **Book-text ingestion**: paste textbook text, or upload a book file
   (EPUB, DOCX, TXT, Markdown) with a chapter picker, multi-select of
   detected sections, an automatic front-/backmatter exclusion heuristic,
@@ -112,8 +123,8 @@ See [Set-completion review](set-summary.md).
 - **AI exercise generation** (bring your own key) with a deterministic
   quality gate, regenerate-with-feedback, and batch generation for a
   whole set.
-- **Manage your own lessons**: edit any lesson of a multi-lesson set via
-  a lesson picker, combine own lessons into a set, and pick a content
+- **Manage your own lessons**: edit any lesson of a multi-lesson set,
+  combine own lessons into a set, and pick a content
   domain (languages plus knowledge domains).
 - **Mentor mode**: while playing one of your own lessons, note what is
   wrong where it happens; the notes become a punch list on the summary
@@ -134,9 +145,9 @@ See [Creating lessons](../content-creation/overview.md) and
 
 ## Content management
 
-- **Content hub** with Discover / My content / Import / Create tabs, list or
-  grid view, and a search/filter bar (language, level, domain, trust,
-  AI-checked).
+- **Content hub** with Discover / My content / Import / Create tabs,
+  list or grid view, and a search/filter bar (language, level, domain,
+  trust, source).
 - **Downloadable lesson sets** from public GitHub content repositories,
   cached for offline use; sets can be hidden via a manifest visibility
   flag.
@@ -178,7 +189,7 @@ See [Praise and celebrations](../user-guide/celebrations.md) and
 ## Exports and backup
 
 - **Anki**: AI-extracted flashcards reviewed in-app, exported as
-  `.apkg` or `.txt`.
+  `.apkg`; the cards of a lesson as `.txt` from the lesson summary.
 - **NotebookLM**: a ZIP with summary, vocabulary, rules, errors,
   flashcards, and sessions, plus active-recall questions and a study
   guide.
@@ -198,8 +209,8 @@ See [Backup and restore](backup.md).
 - **Progressive Web App**: installable, offline-capable, service-worker
   updates with an update banner, works fully in the browser.
 - **Two storage modes**: local-first (everything in browser IndexedDB,
-  AI calls go direct to the provider, no server needed) or server mode
-  (FastAPI backend with SQLite, multi-device).
+  AI calls go direct to the provider) or the backend of the desktop app
+  (FastAPI with SQLite).
 - **Desktop launcher** for Linux, macOS, and Windows: a Docker-based
   one-click self-hosting setup with context-aware Docker detection and
   self-diagnosis.

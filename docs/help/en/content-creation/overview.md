@@ -24,13 +24,19 @@ needs **no AI key**:
   yourself** in step 3: every core exercise type can be created,
   changed, and added manually - including native **multiple
   choice** with a prominent **single/multi selection** toggle.
+- While you edit an exercise, a **Preview** stands beside it: the
+  exercise as learners see it, and you can try it out. On narrow
+  screens such as a phone, **Editor** and **Preview** switch between
+  the two. The preview saves nothing and earns no XP.
 - **Dictation** (audio dictation) is available right in the
   exercise-type picker; upload the audio clip as a file (embedded
   in the lesson) or type an asset path. The lesson is
   automatically marked as extension-dependent.
-- The **extension-authoring wizard** builds all five extension
-  exercise types with AI assistance (categorization, error
-  correction, reading comprehension, graded quiz, dictation).
+- The **extension-authoring wizard** builds ten of the twelve extension exercise
+  types (categorization, error correction, reading comprehension, graded
+  quiz, dictation, image description, speak & record, ordering, Parsons,
+  hotspot). For reading comprehension the AI can suggest a text:
+  **Suggest a passage with AI**.
 - **Templates** (Blank / Vocabulary / Grammar / Conversation) and
   **draft auto-save**.
 - **Preview** in the real lesson viewer before saving.
@@ -45,7 +51,82 @@ needs **no AI key**:
 
 Entry points exist in the Content Browser and on the Dashboard.
 
-#### Knowledge lesson from text (book mode)
+#### Create a cloze with a word bank {#word-bank-exercise}
+
+In a cloze with a **word bank**, learners place ready-made words in the
+blanks of a sentence instead of typing them
+([how the exercise looks in a lesson](../user-guide/lessons.md#word-bank)).
+This suits sentence patterns, for example a verb form and a preposition.
+The steps build this example:
+
+| Part | Example |
+|---|---|
+| Sentence | `We ___ to the cinema ___ Saturday.` |
+| Correct answers | Blank 1 `go`, blank 2 `on` |
+| Wrong answers | `goes`, `in` |
+
+1. **Start a lesson:** Open **Content > Create**. Enter a title in step 1,
+   add at least 4 vocabulary cards in step 2, and move on with **Next**
+   each time.
+2. **Add the exercise:** In step 3, tap **Add exercise** and then
+   **Cloze**.
+3. **Task and sentence:** Under **Question / prompt**, write what to do,
+   for example `Fill in the right words.` The **Sentence** field takes the
+   whole sentence. Where a word should be missing, type three underscores:
+   `We ___ to the cinema ___ Saturday.`
+4. **Correct answers:** A field appears for every blank. Enter `go` for
+   **Blank 1** and tap **Add**, then `on` for **Blank 2** and **Add**
+   again.
+5. **Choose the word bank:** Under **How do learners answer?**, tap
+   **Word bank**.
+6. **Wrong answers:** Below that, add the words that do not fit: `goes`
+   and `in`.
+7. **Try it and save:** You can already solve the exercise in the
+   **Preview**. Then tap **Save** and **Next**. In the last step you save
+   the whole lesson; **Play lesson** starts it right away.
+
+Good to know:
+
+- **What the word bank holds:** the first correct answer of every blank
+  and all wrong answers, shuffled. If two blanks have the same first
+  answer, the word appears twice.
+- **Wrong answers are optional.** Without them only the order of the words
+  is left to find, and the exercise becomes easy.
+- **No word can be both.** If a wrong answer is also entered as correct
+  for a blank, the editor says so and **Save** stays disabled.
+- **Two words that may swap places:** For `I like ___ and ___.`, enter
+  both words for both blanks, but a different one first in each: `apples`,
+  then `pears` for blank 1, `pears`, then `apples` for blank 2. Both are
+  then in the word bank, and both orders count as correct.
+- **Change an existing cloze:** Open it in step 3 with the pencil (**Edit
+  exercise**) and choose **Word bank**. Automatically generated clozes
+  start with **Type**.
+
+If you write lessons as a file, the word bank is `cloze_mode: "tiles"`
+there, see
+[Authoring lesson content (developer)](../developer/authoring-content.md).
+
+#### Import a table {#import-table}
+
+If your vocabulary is already in Excel, LibreOffice or Google Sheets,
+you do not need the wizard: **Content > Import > Import table** turns a
+pasted table or a CSV/TSV file straight into finished lessons under
+**My Lessons**, without an AI key.
+
+- One card per row. The columns can be in any order: **front, back,
+  example sentence, image, notes**. When the first row carries these
+  names the app assigns them itself; you can change every assignment.
+- **Example sentences** become fill-in-the-blank and word-order
+  exercises when the learned word appears in the sentence, **images**
+  become picture-choice exercises.
+- The image column holds **file names** (`house.png`). You choose the
+  image files in the same dialog; web addresses are not loaded.
+- Rows with the same front become **one card** that accepts all its
+  translations.
+- A table needs at least 4 cards. Long tables are split into several
+  lessons of at most 10 cards.
+
+#### Knowledge lesson from text (book mode) {#book-mode}
 
 The fifth template card, **"Knowledge lesson from text"**, starts a
 dedicated 3-step flow (Metadata → Book text → Review): paste one
@@ -135,6 +216,8 @@ AI-assisted content review; it never blocks sharing.
 
 ## Related pages
 
+- [Import lessons](importing.md) - every import way with examples: AI lesson,
+  vocabulary table, a received lesson
 - [Create lessons with an AI](ai-authoring.md) - public links and a prompt for briefing a chat AI
 - [Authoring lesson content (developer)](../developer/authoring-content.md) - schema details, assets, code/formula cards
 - [Book recommendations](books.md) - maintaining `books.yaml`

@@ -1,10 +1,55 @@
-# Quoi de neuf (v1.61 – v2.19)
+# Quoi de neuf (v1.61 – v2.20)
 
 Un aperçu orienté utilisateur des versions depuis la v1.61.0. Les
 notes techniques complètes par version se trouvent sous
 [GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases).
 
 ---
+
+## v2.20.2 - Tes propres leçons s'enregistrent de nouveau
+
+- **Application de bureau et serveur personnel (mise à jour recommandée)** :
+  depuis la v2.19.0, les leçons que tu créais toi-même ne pouvaient pas y être
+  enregistrées. « Créer une leçon » et « Importer un tableau » se
+  terminaient par un message d'erreur. La version en ligne dans le navigateur
+  n'était pas concernée.
+- **Liens directs** : une leçon ouverte par son lien dans un nouveau navigateur
+  compte désormais comme d'habitude. Jusqu'ici, la progression et les révisions
+  manquaient ensuite.
+
+## v2.20.1 - Le nettoyage du launcher n'efface plus les données d'apprentissage
+
+- **Launcher sous Linux (mise à jour recommandée)** : « Nettoyer maintenant »
+  effaçait la base de données et les clés d'IA si l'application tourne aussi
+  depuis le code source sur le même ordinateur. N'appuie pas sur ce bouton dans
+  les anciens launchers. Les données d'une installation faite avec le launcher
+  n'étaient pas concernées.
+
+## v2.20.0 - Des tableaux deviennent des leçons, un savoir qui reste
+
+- **Importer un tableau** : sous Contenu > Importer, colle des cellules
+  d'Excel, de LibreOffice ou de Google Sheets, ou choisis un fichier CSV.
+  Indique ce que contient chaque colonne, et l'application crée les leçons.
+- **Envoyer un set** : « Envoyer » sur un de tes sets ouvre le menu de
+  partage de ton appareil avec le set en fichier.
+- **Aperçu pendant l'écriture** : le créateur de leçons montre l'exercice
+  tel que l'apprenant le verra, à côté de l'éditeur ou, sur un téléphone,
+  derrière un bouton de bascule.
+- **Banque de mots** : on peut répondre à un texte à trous avec les mots
+  d'une banque, sans taper. Dans le créateur de leçons, tu choisis comment
+  on répond.
+- **Ce qui reste** : la page des statistiques montre combien de révisions
+  dues tu as réussies sans indice, et combien cela fait par heure
+  d'apprentissage.
+- **Sauvegardes plus petites** : les sets téléchargés entrent dans la
+  sauvegarde comme référence et sont téléchargés à nouveau lors de la
+  restauration. Avec « Inclure le contenu téléchargé », ils y entrent en
+  entier. Le format de sauvegarde est maintenant 1.12.0 ; les sauvegardes
+  plus anciennes peuvent toujours être restaurées.
+- **Corrigé** : une leçon terminée ne réapparaît plus comme en pause. Choisir
+  une option ne fait plus défiler la page. La lecture à voix haute n'utilise
+  plus une voix d'une autre langue. Une leçon défectueuse ne cache plus les
+  autres leçons de son set.
 
 ## v2.19.0 - Un plan du jour, une révision avec contexte
 
@@ -397,7 +442,7 @@ notes techniques complètes par version se trouvent sous
 - **Navigation principale réduite de plus de 12 entrées à 7 entrées
   groupées** (Tableau de bord, Parcours d'apprentissage, Mon contenu,
   Découvrir, Progrès, Paramètres, Aide) sans perte de fonction - chaque
-  page reste accessible.
+  page reste accessible ([Navigation](user-guide/navigation.md)).
 - **Barre d'onglets en bas sur mobile** (Apprendre / Contenu /
   Découvrir / Progrès / Plus) avec un panneau inférieur « Plus ».
 - **ProgressHub** (`/progress`) regroupe Aperçu / Statistiques / Mes
@@ -412,7 +457,8 @@ notes techniques complètes par version se trouvent sous
 - **Pipeline de génération d'exercices par IA :** générer des exercices
   pour une leçon uniquement théorique, avec contrôle qualité,
   équilibrage des types, régénération avec retour et génération par lot
-  pour tout un set.
+  pour tout un set
+  ([Génération d'exercices par IA](features/ai-exercise-generation.md)).
 - **Résolution animée des paires** dans l'exercice d'association.
 - **Bouton Tester par fournisseur** dans l'aperçu des fournisseurs
   configurés ([Paramètres](user-guide/settings.md)).
@@ -425,7 +471,7 @@ notes techniques complètes par version se trouvent sous
 
 - **Découverte de contenu (`/discover`) :** un index de recherche sur la
   bibliothèque ; le téléchargement par set a été déplacé ici, séparé de
-  ton « Mon contenu » local.
+  ton « Mon contenu » local ([Découvrir](features/discover.md)).
 - **Partage de l'application par code QR :** partage l'application via
   un code QR à scanner (copier / télécharger en PNG / partage natif).
 - **Constructeur de programme** + rappels d'apprentissage quotidiens.
@@ -436,7 +482,8 @@ notes techniques complètes par version se trouvent sous
 
 - **Validation du contenu par IA :** contrôles qualité sur tout un set
   avec une interface de rapport, rapport mis en cache + export Markdown,
-  et un badge « Vérifié par IA ».
+  et un badge « Vérifié par IA »
+  ([Vérification du contenu par IA](user-guide/ai-validation.md)).
 - **Intégration de médias :** une section de leçon « Approfondir le
   sujet ».
 - **Format de sauvegarde ZIP `.alb`**, qui remplace le simple export

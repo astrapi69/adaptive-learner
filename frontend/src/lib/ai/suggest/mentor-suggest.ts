@@ -13,43 +13,43 @@
  * provider (the EXP-050 ``exercise-suggest`` pattern).
  */
 
-import type {ContentLessonExercise} from "../../../storage/types";
-import type {AiProvider} from "../generation/generate-exercises";
-import type {MentorNoteCategory} from "../../lesson/mentor-notes-store";
+import type { ContentLessonExercise } from "../../../storage/types";
+import type { AiProvider } from "../generation/generate-exercises";
+import type { MentorNoteCategory } from "../../lesson/mentor-notes-store";
 
 /** A short proposal, not an essay. */
 const SUGGESTION_MAX_TOKENS = 400;
 
 /** What the suggester needs to know about the annotated step. */
 export interface MentorFixInput {
-    /** The note's category key (``typo`` / ``unclear`` / …). */
-    category: MentorNoteCategory;
-    /** The author's free-text note. */
-    noteText: string;
-    /** Title of the lesson being edited (context for the model). */
-    lessonTitle: string;
-    /** The annotated exercise, or ``null`` for a theory-step note. */
-    exercise: ContentLessonExercise | null;
-    /** BCP-47-ish UI language the proposal should be written in. */
-    language: string;
+  /** The note's category key (``typo`` / ``unclear`` / …). */
+  category: MentorNoteCategory;
+  /** The author's free-text note. */
+  noteText: string;
+  /** Title of the lesson being edited (context for the model). */
+  lessonTitle: string;
+  /** The annotated exercise, or ``null`` for a theory-step note. */
+  exercise: ContentLessonExercise | null;
+  /** BCP-47-ish UI language the proposal should be written in. */
+  language: string;
 }
 
 /** Build the deterministic prompt for {@link suggestMentorFix}. */
 export function buildMentorFixPrompt(input: MentorFixInput): string {
-    const exercisePart = input.exercise
-        ? `The annotated exercise, as JSON:\n${JSON.stringify(input.exercise, null, 2)}`
-        : "The note refers to a theory step of the lesson (no exercise JSON available).";
-    return [
-        "You help the author of a learning lesson improve one step they flagged while playing it.",
-        `Lesson title: ${input.lessonTitle}`,
-        `Flag category: ${input.category}`,
-        `Author's note: ${input.noteText}`,
-        exercisePart,
-        "Reply with a short, concrete revision proposal (at most 5 sentences):",
-        "state exactly what to change and give the improved wording or values ready to copy.",
-        `Write the proposal in the language with code "${input.language}".`,
-        "No preamble, no repetition of the task.",
-    ].join("\n\n");
+  const exercisePart = input.exercise
+    ? `The annotated exercise, as JSON:\n${JSON.stringify(input.exercise, null, 2)}`
+    : "The note refers to a theory step of the lesson (no exercise JSON available).";
+  return [
+    "You help the author of a learning lesson improve one step they flagged while playing it.",
+    `Lesson title: ${input.lessonTitle}`,
+    `Flag category: ${input.category}`,
+    `Author's note: ${input.noteText}`,
+    exercisePart,
+    "Reply with a short, concrete revision proposal (at most 5 sentences):",
+    "state exactly what to change and give the improved wording or values ready to copy.",
+    `Write the proposal in the language with code "${input.language}".`,
+    "No preamble, no repetition of the task.",
+  ].join("\n\n");
 }
 
 /**
@@ -58,15 +58,15 @@ export function buildMentorFixPrompt(input: MentorFixInput): string {
  * "nothing usable" affordance, per "rather one fewer").
  */
 export async function suggestMentorFix(
-    provider: AiProvider,
-    input: MentorFixInput,
+  provider: AiProvider,
+  input: MentorFixInput,
 ): Promise<string> {
-    const reply = await provider.complete(buildMentorFixPrompt(input), {
-        maxTokens: SUGGESTION_MAX_TOKENS,
-    });
-    return reply
-        .trim()
-        .replace(/^```[a-z]*\n?/i, "")
-        .replace(/```$/, "")
-        .trim();
+  const reply = await provider.complete(buildMentorFixPrompt(input), {
+    maxTokens: SUGGESTION_MAX_TOKENS,
+  });
+  return reply
+    .trim()
+    .replace(/^```[a-z]*\n?/i, "")
+    .replace(/```$/, "")
+    .trim();
 }

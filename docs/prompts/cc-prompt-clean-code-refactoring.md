@@ -45,7 +45,7 @@ der Hook fehlt.
 
 ### Lösung
 
-Erstelle `frontend/src/lib/exercises/useControlledExercise.ts`:
+Erstelle `frontend/src/lib/exercises/useControlledExercise.ts`: <!-- doc-ref-exempt: historical prompt; the hook lives in components/exercises/shell since #4232 -->
 
 ```typescript
 /**

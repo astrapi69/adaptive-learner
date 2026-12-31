@@ -22,15 +22,15 @@
  * declaration back to that order.
  */
 
-import {readFileSync} from "node:fs";
-import {resolve} from "node:path";
-import {describe, expect, it} from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
 
 const TAILWIND_CSS = resolve(__dirname, "tailwind.css");
 
 interface Declaration {
-    layers: string[];
-    line: number;
+  layers: string[];
+  line: number;
 }
 
 /**
@@ -40,76 +40,77 @@ interface Declaration {
  * ordering DECLARATION establishes precedence.
  */
 function firstLayerDeclaration(css: string): Declaration | null {
-    const stripped = css.replace(/\/\*[\s\S]*?\*\//g, (m) =>
-        m.replace(/[^\n]/g, " "),
-    );
-    // Match `@layer a, b, c;` — a statement (ends in `;`), not a block.
-    const match = /@layer\s+([a-z0-9_-]+(?:\s*,\s*[a-z0-9_-]+)+)\s*;/i.exec(
-        stripped,
-    );
-    if (!match) return null;
-    const layers = match[1].split(",").map((s) => s.trim());
-    const line = stripped.slice(0, match.index).split("\n").length;
-    return {layers, line};
+  const stripped = css.replace(/\/\*[\s\S]*?\*\//g, (m) =>
+    m.replace(/[^\n]/g, " "),
+  );
+  // Match `@layer a, b, c;` — a statement (ends in `;`), not a block.
+  const match = /@layer\s+([a-z0-9_-]+(?:\s*,\s*[a-z0-9_-]+)+)\s*;/i.exec(
+    stripped,
+  );
+  if (!match) return null;
+  const layers = match[1].split(",").map((s) => s.trim());
+  const line = stripped.slice(0, match.index).split("\n").length;
+  return { layers, line };
 }
 
 describe("tailwind.css cascade-layer order (EXP-044, #1485)", () => {
-    it("declares a multi-name @layer ordering statement", () => {
-        const css = readFileSync(TAILWIND_CSS, "utf8");
-        const decl = firstLayerDeclaration(css);
-        expect(
-            decl,
-            "Expected a `@layer a, b, ...;` ordering declaration in " +
-                "tailwind.css that fixes the cascade-layer precedence.",
-        ).not.toBeNull();
-    });
+  it("declares a multi-name @layer ordering statement", () => {
+    const css = readFileSync(TAILWIND_CSS, "utf8");
+    const decl = firstLayerDeclaration(css);
+    expect(
+      decl,
+      "Expected a `@layer a, b, ...;` ordering declaration in " +
+        "tailwind.css that fixes the cascade-layer precedence.",
+    ).not.toBeNull();
+  });
 
-    it("orders legacy strictly before components and utilities", () => {
-        const css = readFileSync(TAILWIND_CSS, "utf8");
-        const decl = firstLayerDeclaration(css);
-        expect(decl).not.toBeNull();
-        const {layers} = decl!;
+  it("orders legacy strictly before components and utilities", () => {
+    const css = readFileSync(TAILWIND_CSS, "utf8");
+    const decl = firstLayerDeclaration(css);
+    expect(decl).not.toBeNull();
+    const { layers } = decl!;
 
-        const legacy = layers.indexOf("legacy");
-        const components = layers.indexOf("components");
-        const utilities = layers.indexOf("utilities");
+    const legacy = layers.indexOf("legacy");
+    const components = layers.indexOf("components");
+    const utilities = layers.indexOf("utilities");
 
-        expect(legacy, `\`legacy\` layer missing from ${JSON.stringify(layers)}`).toBeGreaterThanOrEqual(
-            0,
-        );
-        expect(
-            utilities,
-            `\`utilities\` layer missing from ${JSON.stringify(layers)}`,
-        ).toBeGreaterThanOrEqual(0);
-        expect(
-            components,
-            `\`components\` layer missing from ${JSON.stringify(layers)}`,
-        ).toBeGreaterThanOrEqual(0);
+    expect(
+      legacy,
+      `\`legacy\` layer missing from ${JSON.stringify(layers)}`,
+    ).toBeGreaterThanOrEqual(0);
+    expect(
+      utilities,
+      `\`utilities\` layer missing from ${JSON.stringify(layers)}`,
+    ).toBeGreaterThanOrEqual(0);
+    expect(
+      components,
+      `\`components\` layer missing from ${JSON.stringify(layers)}`,
+    ).toBeGreaterThanOrEqual(0);
 
-        expect(
-            legacy < utilities,
-            "`legacy` must be declared BEFORE `utilities` so authored " +
-                "utilities win over wrapped legacy rules. Order was: " +
-                JSON.stringify(layers),
-        ).toBe(true);
-        expect(
-            legacy < components,
-            "`legacy` must be declared BEFORE `components` so shadcn/component " +
-                "layer rules win over wrapped legacy rules. Order was: " +
-                JSON.stringify(layers),
-        ).toBe(true);
-    });
+    expect(
+      legacy < utilities,
+      "`legacy` must be declared BEFORE `utilities` so authored " +
+        "utilities win over wrapped legacy rules. Order was: " +
+        JSON.stringify(layers),
+    ).toBe(true);
+    expect(
+      legacy < components,
+      "`legacy` must be declared BEFORE `components` so shadcn/component " +
+        "layer rules win over wrapped legacy rules. Order was: " +
+        JSON.stringify(layers),
+    ).toBe(true);
+  });
 
-    it("keeps the exact canonical order theme, base, legacy, components, utilities", () => {
-        const css = readFileSync(TAILWIND_CSS, "utf8");
-        const decl = firstLayerDeclaration(css);
-        expect(decl).not.toBeNull();
-        expect(decl!.layers).toEqual([
-            "theme",
-            "base",
-            "legacy",
-            "components",
-            "utilities",
-        ]);
-    });
+  it("keeps the exact canonical order theme, base, legacy, components, utilities", () => {
+    const css = readFileSync(TAILWIND_CSS, "utf8");
+    const decl = firstLayerDeclaration(css);
+    expect(decl).not.toBeNull();
+    expect(decl!.layers).toEqual([
+      "theme",
+      "base",
+      "legacy",
+      "components",
+      "utilities",
+    ]);
+  });
 });

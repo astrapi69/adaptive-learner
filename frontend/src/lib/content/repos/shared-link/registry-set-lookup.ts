@@ -19,6 +19,7 @@
  */
 
 import { collectRegistryRepos } from "../discover-repos";
+import { isHiddenSet } from "../search-index/hidden-sets";
 import { OFFICIAL_SOURCE } from "../source-identity";
 import {
   fetchSearchIndex,
@@ -58,7 +59,8 @@ export interface RegistrySetLookupDeps {
 const DEFAULT_DEPS: RegistrySetLookupDeps = {
   collectRepos: collectRegistryRepos,
   fetchIndex: (repo, opts) => fetchSearchIndex(repo, opts),
-  isOnline: () => typeof navigator === "undefined" || navigator.onLine !== false,
+  isOnline: () =>
+    typeof navigator === "undefined" || navigator.onLine !== false,
 };
 
 /**
@@ -80,10 +82,12 @@ export async function findSetInRegistry(
   deps: RegistrySetLookupDeps = DEFAULT_DEPS,
 ): Promise<RegistrySetLookup> {
   if (!setId) return { status: "absent" };
-  const repos = (await deps.collectRepos().catch(() => [] as SearchIndexRepo[])).filter(
-    (repo) => repo.url !== OFFICIAL_SOURCE,
-  );
-  const scan = async (forceRefresh: boolean): Promise<RegistrySetLookup | null> => {
+  const repos = (
+    await deps.collectRepos().catch(() => [] as SearchIndexRepo[])
+  ).filter((repo) => repo.url !== OFFICIAL_SOURCE);
+  const scan = async (
+    forceRefresh: boolean,
+  ): Promise<RegistrySetLookup | null> => {
     const indices = await Promise.all(
       repos.map((repo) =>
         deps
@@ -92,10 +96,16 @@ export async function findSetInRegistry(
       ),
     );
     for (const [i, sets] of indices.entries()) {
-      const set = sets.find((candidate) => candidate.id === setId);
+      const set = sets.find(
+        (candidate) => candidate.id === setId && !isHiddenSet(candidate),
+      );
       if (set) {
         const repo = repos[i];
-        return { status: "found", set, repo: { url: repo.url, branch: repo.branch || "main" } };
+        return {
+          status: "found",
+          set,
+          repo: { url: repo.url, branch: repo.branch || "main" },
+        };
       }
     }
     return null;

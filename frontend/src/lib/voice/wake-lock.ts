@@ -22,7 +22,7 @@ export type WakeLockHandle = WakeLockSentinel | null;
 
 /** Whether the browser exposes ``navigator.wakeLock``. */
 export function isWakeLockSupported(): boolean {
-    return typeof navigator !== "undefined" && "wakeLock" in navigator;
+  return typeof navigator !== "undefined" && "wakeLock" in navigator;
 }
 
 /**
@@ -32,23 +32,23 @@ export function isWakeLockSupported(): boolean {
  * best-effort" rather than as an error.
  */
 export async function requestWakeLock(): Promise<WakeLockHandle> {
-    if (!isWakeLockSupported()) return null;
-    try {
-        return await navigator.wakeLock.request("screen");
-    } catch (err) {
-        // #3358 - record why instead of swallowing it silently.
-        console.warn("[wake-lock] screen wake lock refused", err);
-        return null;
-    }
+  if (!isWakeLockSupported()) return null;
+  try {
+    return await navigator.wakeLock.request("screen");
+  } catch (err) {
+    // #3358 - record why instead of swallowing it silently.
+    console.warn("[wake-lock] screen wake lock refused", err);
+    return null;
+  }
 }
 
 /** Release a previously acquired wake lock. Safe to call with ``null``. */
 export async function releaseWakeLock(handle: WakeLockHandle): Promise<void> {
-    if (!handle) return;
-    try {
-        await handle.release();
-    } catch {
-        // Already released (e.g. the browser released it when the
-        // document went hidden) — nothing left to do.
-    }
+  if (!handle) return;
+  try {
+    await handle.release();
+  } catch {
+    // Already released (e.g. the browser released it when the
+    // document went hidden) — nothing left to do.
+  }
 }

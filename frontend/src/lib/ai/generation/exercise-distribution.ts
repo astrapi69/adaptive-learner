@@ -52,7 +52,9 @@ export const DEFAULT_DISTRIBUTION: DistributionConfig = {
 };
 
 /** Partition cards by type, preserving each type's original order. */
-function partitionByType(cards: ExerciseCard[]): Map<ExerciseType, ExerciseCard[]> {
+function partitionByType(
+  cards: ExerciseCard[],
+): Map<ExerciseType, ExerciseCard[]> {
   const byType = new Map<ExerciseType, ExerciseCard[]>();
   for (const card of cards) {
     const bucket = byType.get(card.type);
@@ -80,7 +82,10 @@ function interleave(byType: Map<ExerciseType, ExerciseCard[]>): ExerciseCard[] {
     const last = result[result.length - 1]?.type;
     const last2 = result[result.length - 2]?.type;
     const wouldMakeTriple = (type: ExerciseType) =>
-      last !== undefined && last2 !== undefined && type === last && type === last2;
+      last !== undefined &&
+      last2 !== undefined &&
+      type === last &&
+      type === last2;
     const pick =
       available.find((bucket) => !wouldMakeTriple(bucket.type)) ?? available[0];
     result.push(pick.cards.shift() as ExerciseCard);

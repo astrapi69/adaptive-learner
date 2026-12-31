@@ -44,10 +44,7 @@ import type {
   ISystemNamespace,
   ITagsNamespace,
 } from "./system";
-import type {
-  IProjectsNamespace,
-  IUsersNamespace,
-} from "./users";
+import type { IProjectsNamespace, IUsersNamespace } from "./users";
 
 export type StorageMode = "api" | "dexie";
 

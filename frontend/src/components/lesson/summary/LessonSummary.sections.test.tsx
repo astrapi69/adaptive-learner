@@ -42,8 +42,7 @@ vi.mock("../../exercises", async (importOriginal) => {
 });
 
 vi.mock("./NextStepSuggestions", async (importOriginal) => {
-  const actual =
-    await importOriginal<typeof import("./NextStepSuggestions")>();
+  const actual = await importOriginal<typeof import("./NextStepSuggestions")>();
   return {
     ...actual,
     default: ({ enabled = true }: { enabled?: boolean }) =>
@@ -200,10 +199,7 @@ function allOn(): SummarySectionsConfig {
 }
 
 /** The essential surface that must survive every combination, pinned last. */
-const ESSENTIAL_TESTIDS = [
-  "lesson-summary-repeat",
-  "lesson-summary-exit",
-];
+const ESSENTIAL_TESTIDS = ["lesson-summary-repeat", "lesson-summary-exit"];
 
 /** True when `a` appears before `b` in document order. */
 function precedes(a: Element, b: Element): boolean {
@@ -219,9 +215,8 @@ afterEach(() => {
 
 describe("LessonSummary configurable + reorderable sections (#1426)", () => {
   it("shows the mentor punch list for an own lesson with notes (#2768)", async () => {
-    const { storeMentorNote } = await import(
-      "../../../lib/lesson/mentor-notes-store"
-    );
+    const { storeMentorNote } =
+      await import("../../../lib/lesson/mentor-notes-store");
     storeMentorNote(
       {
         source: "user-generated",
@@ -249,9 +244,7 @@ describe("LessonSummary configurable + reorderable sections (#1426)", () => {
     // min-content width so a word like "Organisationspsychologie" wraps
     // instead of pushing the page (and the sticky footer's Pause button on
     // iOS WebKit, #1834 class) past the viewport edge.
-    const heading = screen
-      .getByTestId("lesson-summary")
-      .querySelector("h2");
+    const heading = screen.getByTestId("lesson-summary").querySelector("h2");
     expect(heading).toBeTruthy();
     expect(heading).toHaveClass("wrap-anywhere");
   });
@@ -375,9 +368,9 @@ describe("LessonSummary configurable + reorderable sections (#1426)", () => {
   });
 
   it("all sections OFF — minimal panel keeps heading + essential navigation", () => {
-    writeSummarySections(configFrom([...SUMMARY_SECTION_KEYS], [
-      ...SUMMARY_SECTION_KEYS,
-    ]));
+    writeSummarySections(
+      configFrom([...SUMMARY_SECTION_KEYS], [...SUMMARY_SECTION_KEYS]),
+    );
     renderSummary();
 
     for (const key of SUMMARY_SECTION_KEYS) {

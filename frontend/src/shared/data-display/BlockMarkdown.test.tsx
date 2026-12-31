@@ -46,7 +46,9 @@ describe("BlockMarkdown", () => {
 
   it("offers an image from another host as a link, never loads it (#3803)", () => {
     const { container, getByTestId } = render(
-      <BlockMarkdown>{"![Karte](https://probe-image.example/k.png)"}</BlockMarkdown>,
+      <BlockMarkdown>
+        {"![Karte](https://probe-image.example/k.png)"}
+      </BlockMarkdown>,
     );
     expect(container.querySelector("img")).toBeNull();
     expect(getByTestId("markdown-remote-image")).toHaveTextContent("Karte");

@@ -70,7 +70,7 @@ Every AI call walks the chain via
 `services/settings.resolve_api_key`:
 
 1. `ADAPTIVE_LEARNER_<PROVIDER>_API_KEY` env var.
-2. `ai.<provider>.api_key` in
+2. `ai.<provider>.api_key_encrypted` / `ai.<provider>.api_key` in
    `~/.config/adaptive_learner/secrets.yaml`.
 3. Fernet-decrypted DB column.
 4. `None` - the AI call surfaces an error to the UI.
@@ -109,13 +109,13 @@ plugins/adaptive-learner-plugin-<name>/
 
 | Hook | When | First-result? |
 |---|---|---|
-| `get_assessment_questions(lang)` | Assessment page load | yes |
-| `calculate_profile(answers)` | Assessment submit | yes |
+| `get_assessment_questions(lang)` | Assessment page load | list |
+| `calculate_profile(answers)` | Assessment submit | list |
 | `create_session_prompt(...)` | Each chat turn | yes |
 | `ai_complete(messages, model, api_key, max_tokens)` | Standard AI call | yes (provider routes by model prefix) |
 | `ai_complete_async(...)` | Parallel cycle-boundary eval (v1.5.0) | yes |
 | `ai_complete_stream(...)` | Streaming session reply (v1.6.0) | yes |
-| `recommend_method_switch(...)` | Dashboard + Session | yes |
+| `recommend_method_switch(...)` | Dashboard + Session | list |
 | `on_session_complete(session, rating)` | Session end | broadcast |
 | `get_progress_summary(project_id)` | Dashboard widgets | broadcast |
 | `get_tool_recommendations(profile, lang)` | Dashboard tools | broadcast |

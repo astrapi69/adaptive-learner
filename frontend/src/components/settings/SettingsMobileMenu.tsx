@@ -22,7 +22,11 @@ import { useDialogFocus } from "../../hooks/ui/useDialogFocus";
 import type { SettingsNavProps } from "../../lib/settings/sidebar-model";
 import { cn } from "@/lib/utils";
 
-export default function SettingsMobileMenu({ groups, activeTab, onChange }: SettingsNavProps) {
+export default function SettingsMobileMenu({
+  groups,
+  activeTab,
+  onChange,
+}: SettingsNavProps) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -81,7 +85,9 @@ export default function SettingsMobileMenu({ groups, activeTab, onChange }: Sett
         className="flex w-full min-h-11 items-center gap-2 rounded-app border border-border bg-card px-3 py-2 text-left text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
       >
         <Menu size={18} aria-hidden="true" />
-        <span className="text-fg-secondary">{t("settings.nav_aria", "Settings navigation")}:</span>
+        <span className="text-fg-secondary">
+          {t("settings.nav_aria", "Settings navigation")}:
+        </span>
         <span className="font-semibold">{activeLabel}</span>
       </button>
 

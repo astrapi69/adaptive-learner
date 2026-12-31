@@ -3,7 +3,7 @@
  *
  * Hosts the two blocks moved out of "Meine Inhalte" during the content
  * IA redesign:
- *   1. the five import/creation action buttons
+ *   1. the import/creation action buttons
  *      ({@link ContentActionButtons}), and
  *   2. the standalone **"My Lessons"** section
  *      ({@link MyLessonsSection}) — the user-generated / adaptive sets
@@ -13,7 +13,7 @@
  * Self-contained: it owns the set data ({@link useContentSetsData}), the
  * set-level handlers ({@link useContentSetActions}), and the community
  * share flow ({@link useContentSharing}) plus the modals those drive
- * ({@link ImportLessonModal}, {@link ContentShareDialog},
+ * ({@link ImportLessonModal}, {@link ImportTableModal}, {@link ContentShareDialog},
  * {@link DeleteLessonModal}). Behaviour-preserving: every button and
  * every "My Lessons" action works exactly as it did on the Content page,
  * just relocated.
@@ -31,6 +31,7 @@ import DeleteLessonFromSetModal from "./lessons/DeleteLessonFromSetModal";
 import BulkDeleteLessonsModal from "./lessons/BulkDeleteLessonsModal";
 import MyLessonsSection from "./lessons/MyLessonsSection";
 import ImportLessonModal from "./lessons/ImportLessonModal";
+import ImportTableModal from "./lessons/ImportTableModal";
 import CombineLessonsDialog from "./lessons/CombineLessonsDialog";
 import ContentShareDialog from "./share/ContentShareDialog";
 import AiValidationDialog from "./quality/AiValidationDialog";
@@ -66,10 +67,15 @@ export default function ImportActionsPanel() {
   const { t } = useI18n();
 
   const [showImport, setShowImport] = useState(false);
+  const [showTableImport, setShowTableImport] = useState(false);
+  // #4370: a table pasted into Import Lesson continues in Import table.
+  const [pastedTable, setPastedTable] = useState("");
   // AIV-07 (#3060): the set-wide AI check reachable for OWN sets, whose
   // report can write its suggestions back. Same gate as the browser rows
   // (Dexie-only, key required).
-  const [aiCheckTarget, setAiCheckTarget] = useState<ContentSetEntry | null>(null);
+  const [aiCheckTarget, setAiCheckTarget] = useState<ContentSetEntry | null>(
+    null,
+  );
   const aiCheckDisabledReason = resolveAiCheckDisabledReason(
     t,
     resolveStorageMode() === "dexie",
@@ -77,7 +83,10 @@ export default function ImportActionsPanel() {
   );
 
   const actions = useContentSetActions({ navigate, setSets, setPerSetState });
-  const share = useContentSharing({ sets, fetchSetLessons: actions.fetchSetLessons });
+  const share = useContentSharing({
+    sets,
+    fetchSetLessons: actions.fetchSetLessons,
+  });
 
   const recordShare = (url: string, title: string) => {
     if (!share.shareTarget) return;
@@ -106,7 +115,14 @@ export default function ImportActionsPanel() {
 
   return (
     <section data-testid="import-actions-panel">
-      <ContentActionButtons onImportLesson={() => setShowImport(true)} navigate={navigate} />
+      <ContentActionButtons
+        onImportLesson={() => setShowImport(true)}
+        onImportTable={() => {
+          setPastedTable("");
+          setShowTableImport(true);
+        }}
+        navigate={navigate}
+      />
 
       {userSets.length > 0 && (
         <MyLessonsSection
@@ -116,10 +132,15 @@ export default function ImportActionsPanel() {
           onEdit={actions.handleEditUserSet}
           onExportJson={(e) => void actions.handleExportJson(e)}
           onExportSet={(e) => void actions.handleExportSet(e)}
+          onSendSet={(e) => void actions.handleSendSet(e)}
           onShare={(e) => void share.handleShare(e)}
           onDelete={actions.setDeleteTarget}
-          onPlayLessonFile={(e, filename) => actions.openLessonFile(e.source, e.id, filename)}
-          onEditLessonFile={(e, filename) => actions.handleEditUserSet(e, filename)}
+          onPlayLessonFile={(e, filename) =>
+            actions.openLessonFile(e.source, e.id, filename)
+          }
+          onEditLessonFile={(e, filename) =>
+            actions.handleEditUserSet(e, filename)
+          }
           onRequestDeleteLesson={actions.setDeleteLessonTarget}
           onRequestBulkDeleteLesson={actions.setBulkDeleteLessonsTarget}
           onCreateLesson={() => navigate("/create-lesson")}
@@ -154,8 +175,27 @@ export default function ImportActionsPanel() {
         open={showImport}
         existingSetIds={new Set(userSets.map((s) => s.id))}
         onCancel={() => setShowImport(false)}
-        onImported={() => {
+        onImported={() => void loadSets()}
+        onOpenLesson={(entry) => {
           setShowImport(false);
+          void actions.handleOpenLesson(entry);
+        }}
+        onContinueAsTable={(text) => {
+          setShowImport(false);
+          setPastedTable(text);
+          setShowTableImport(true);
+        }}
+        onContinueAsText={(bookText) =>
+          navigate("/create-lesson", { state: { bookText } })
+        }
+      />
+
+      <ImportTableModal
+        open={showTableImport}
+        initialText={pastedTable}
+        onCancel={() => setShowTableImport(false)}
+        onImported={() => {
+          setShowTableImport(false);
           void loadSets();
         }}
       />
@@ -184,7 +224,9 @@ export default function ImportActionsPanel() {
         deleting={actions.deletingLesson}
         plan={actions.deleteLessonPlan}
         onCancel={() => actions.setDeleteLessonTarget(null)}
-        onConfirm={(deleteProgress) => void actions.handleConfirmDeleteLesson(deleteProgress)}
+        onConfirm={(deleteProgress) =>
+          void actions.handleConfirmDeleteLesson(deleteProgress)
+        }
       />
 
       {/* #2065 — destructive confirmation for removing several lessons of a

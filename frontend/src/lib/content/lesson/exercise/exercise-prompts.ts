@@ -23,33 +23,30 @@
  * });
  */
 
-import type {ExercisePrompts} from "../../../exercises";
+import type { ExercisePrompts } from "../../../exercises";
 
 type Translate = (key: string, fallback?: string) => string;
 
 /** Build the localized {@link ExercisePrompts} from a ``t`` fn. */
 export function localizedExercisePrompts(t: Translate): ExercisePrompts {
-    return {
-        matching: t(
-            "content.lesson_gen.match_prompt",
-            "Match each word with its translation.",
-        ),
-        freeText: t("content.lesson_gen.free_prompt", "Translate: {word}"),
-        cloze: t(
-            "content.lesson_gen.cloze_prompt",
-            "Fill in the missing word.",
-        ),
-        wordTiles: t(
-            "content.lesson_gen.tiles_prompt",
-            "Arrange the words into the sentence ({word}).",
-        ),
-        pictureChoice: t(
-            "content.lesson_gen.pic_prompt",
-            "Pick the image for: {word}",
-        ),
-        multipleChoice: t(
-            "content.lesson_gen.mc_prompt",
-            "Choose the correct translation of: {word}",
-        ),
-    };
+  return {
+    matching: t(
+      "content.lesson_gen.match_prompt",
+      "Match each word with its translation.",
+    ),
+    freeText: t("content.lesson_gen.free_prompt", "Translate: {word}"),
+    cloze: t("content.lesson_gen.cloze_prompt", "Fill in the missing word."),
+    wordTiles: t(
+      "content.lesson_gen.tiles_prompt",
+      "Arrange the words into the sentence ({word}).",
+    ),
+    pictureChoice: t(
+      "content.lesson_gen.pic_prompt",
+      "Pick the image for: {word}",
+    ),
+    multipleChoice: t(
+      "content.lesson_gen.mc_prompt",
+      "Choose the correct translation of: {word}",
+    ),
+  };
 }

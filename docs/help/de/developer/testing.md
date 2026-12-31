@@ -152,10 +152,10 @@ falsche Frage stellt, weil er den Code nie erreicht oder weil seine
 Vorrichtung nichts enthält. Dieses Repository hat dafür mehrfach
 bezahlt:
 
-- Fünf aufeinanderfolgende "behobene" Backup-Releases (#49, #57,
-  #64, #115, #117) erschienen jeweils mit grünen Unit-Tests, und
-  keines davon lieferte einen funktionierenden Export/Import-
-  Roundtrip in der echten App. Grün, und falsch: die Tests stellten
+- Fünf aufeinanderfolgende "behobene" Backup-Releases (#49, #57, #64, #115, #117)
+  erschienen jeweils mit grünen Unit-Tests, und
+  keines davon lieferte einen funktionierenden
+  Export/Import-Roundtrip in der echten App. Grün, und falsch: die Tests stellten
   eine Frage, die die echten Daten nie stellten. Diese Geschichte
   ist der Grund für das manuelle Backup-Roundtrip-Gate
   (BACKUP-AKZEPTANZTEST in `.claude/rules/quality-checks.md`).
@@ -228,9 +228,9 @@ make test                                                      # das volle Gate 
 ```
 
 Das Frontend-Äquivalent der engen Schleife ist
-`cd frontend && bunx vitest run src/pfad/zur/datei.test.tsx`. Der
-Pre-Commit-Hook führt die Backend-Smoke-Suite ohnehin bei jedem
-Commit aus, und `make test` muss nach jeder Änderung grün sein.
+`cd frontend && bunx vitest run src/pfad/zur/datei.test.tsx`. Die
+Pre-Commit-Hooks führen keine Tests aus. Rufe `make test` deshalb
+selbst auf: Es muss nach jeder Änderung grün sein.
 
 ## Backend-pytest
 
@@ -242,8 +242,8 @@ cd backend && poetry run pytest --pdb  # bei erstem Fehler in Debugger
 
 Tests leben in `backend/tests/`. Fixtures in `conftest.py`
 liefern pro Test eine frische In-Memory-SQLite-DB, den
-`TestClient` und einen gemockten Plugin-Manager. Test-
-Isolation ist hart - `ADAPTIVE_LEARNER_TEST=1` wird vor jedem
+`TestClient` und einen gemockten Plugin-Manager.
+Test-Isolation ist hart - `ADAPTIVE_LEARNER_TEST=1` wird vor jedem
 `app.*`-Import gesetzt.
 
 ## Plugin-Tests
@@ -409,7 +409,7 @@ auch im CI-Pre-Commit-Job über alle Dateien. Dort
 wird der Hook `eslint` übersprungen (der Frontend-Tests-Job
 führt ESLint stattdessen mit installierten Abhängigkeiten
 aus). Prettier ist kein Hook: `bun run format:check` läuft im
-Frontend-Tests-Job, nicht blockierend bis zur einmaligen
+Frontend-Tests-Job und blockiert seit der einmaligen
 Neuformatierung aus #3270.
 
 ## CI
@@ -500,7 +500,7 @@ Weitere PR-Gates leben in eigenen Workflows:
   (wöchentlich + auf `release/**` + Abruf; nur-warnend)
 - `content-stats.yml` - Content-Statistik-Drift gegen ein
   frisches Content-Checkout (täglich + Abruf)
-- `mutation-frontend.yml` - Stryker-Mutation-Testing (Nächtlich
+- `mutation-frontend.yml` - Stryker-Mutation-Testing (nächtlich
   hinter der Repo-Variable `ENABLE_NIGHTLY_MUTATION` + Abruf;
   mutiert pro Lauf eine Datei-Scheibe, damit der Lauf ins
   Job-Zeitlimit passt); Backend-Mutation-Testing nutzt mutmut
@@ -522,6 +522,10 @@ Weitere PR-Gates leben in eigenen Workflows:
   sind (`AGE_DAYS` in `frontend/src/i18n/unused-catalog-keys.ts`), in
   einem Sammel-Issue; jeder Schlüssel darin ist ein Kandidat und wird
   vor dem Löschen einzeln geprüft
+- `unknown-reads.yml` - nächtlicher Bericht über Dateien des
+  Repositorys, die ein Backend-Test öffnet, obwohl ein Pull Request,
+  der sie ändert, diesen Test nicht ausführen würde
+  (`scripts/report_unknown_reads.py`), in einem Sammel-Issue
 
 `.github/workflows/release-gate.yml` läuft bei Tag-Pushes:
 verifiziert, dass alle versionstragenden Dateien im Gleichschritt

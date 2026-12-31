@@ -8,15 +8,14 @@ Tomorrow simply brings a fresh set.
 
 ## How they work
 
-- You get up to **3 missions** per day, shown on the Dashboard
-  between your streak and your badges.
+- You get up to **3 missions** per day, shown on the Dashboard's
+  **Missions** tab, above your badges.
 - Missions are **achievable** for anyone who uses the app 15-30
   minutes, and the difficulty **adapts** to you: a new learner
   gets gentle "learning" + "exploration" goals; once you have
   some error history, "review" and "mastery" missions join in.
-- They are **deterministic**: the same day shows you the same
-  missions across your devices, and the same mission is never
-  given two days in a row.
+- They are **deterministic**: the same day keeps showing you the same
+  missions, and the same mission is never given two days in a row.
 - With the **daily plan** on (**Settings > Learning > Motivation
   and routine**, "Daily plan on the dashboard"), a new day's
   missions follow the plan instead: complete the lessons planned
@@ -38,11 +37,12 @@ Tomorrow simply brings a fresh set.
 - choose **how many** per day (1-3),
 - pick a **difficulty mix** - Balanced (default), Easy, or
   Challenging,
-- **reset** today's missions to get a fresh set.
+- **reset** today's missions, so that a new number or difficulty mix
+  already applies today. With unchanged settings you usually get the
+  same missions again.
 
-## Streak joker
+## Missions and your streak
 
-If you keep a mission streak going and then miss a single day, a
-streak freeze (earned over time) can bridge that one gap so your
-streak survives. A second missed day ends it - but, again, there
-is never a penalty, just a fresh start.
+Missions have no streak of their own. Your **learning streak** is
+protected by streak freezes: you earn one for every 7 streak days and
+can hold up to 3. A freeze covers a missed day.

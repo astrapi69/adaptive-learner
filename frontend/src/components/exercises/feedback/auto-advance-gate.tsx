@@ -16,7 +16,7 @@
  * direct-mount test keep the original behaviour without wrapping.
  */
 
-import {createContext, useContext, type ReactNode} from "react";
+import { createContext, useContext, type ReactNode } from "react";
 
 const AutoAdvanceSuppressedContext = createContext<boolean>(false);
 
@@ -29,21 +29,21 @@ const AutoAdvanceSuppressedContext = createContext<boolean>(false);
  * @param children - The exercise subtree (the dispatcher).
  */
 export function AutoAdvanceSuppressedProvider({
-    suppressed,
-    children,
+  suppressed,
+  children,
 }: {
-    suppressed: boolean;
-    children: ReactNode;
+  suppressed: boolean;
+  children: ReactNode;
 }) {
-    return (
-        <AutoAdvanceSuppressedContext.Provider value={suppressed}>
-            {children}
-        </AutoAdvanceSuppressedContext.Provider>
-    );
+  return (
+    <AutoAdvanceSuppressedContext.Provider value={suppressed}>
+      {children}
+    </AutoAdvanceSuppressedContext.Provider>
+  );
 }
 
 /** Read whether the current exercise must suppress auto-advance. Defaults to
  *  false when no provider is present. */
 export function useAutoAdvanceSuppressed(): boolean {
-    return useContext(AutoAdvanceSuppressedContext);
+  return useContext(AutoAdvanceSuppressedContext);
 }

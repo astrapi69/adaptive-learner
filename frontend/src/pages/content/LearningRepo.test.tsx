@@ -148,7 +148,9 @@ describe("LearningRepo - images from another host (#3803)", () => {
     renderMock.mockResolvedValue({
       rendered_at: "2026-10-20T10:00:00Z",
       language: "de",
-      files: { "README.md": "![Mitschrift](https://probe-image.example/m.png)" },
+      files: {
+        "README.md": "![Mitschrift](https://probe-image.example/m.png)",
+      },
     });
     renderAt("/projects/p1/learning-repo");
     const link = await screen.findByTestId("markdown-remote-image");

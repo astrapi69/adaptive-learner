@@ -37,7 +37,10 @@ interface UseContentSharingDeps {
  * Lessons" Share button against {@link handleShare} and passes the rest
  * into {@link ContentShareDialog}.
  */
-export function useContentSharing({ sets, fetchSetLessons }: UseContentSharingDeps) {
+export function useContentSharing({
+  sets,
+  fetchSetLessons,
+}: UseContentSharingDeps) {
   const { t } = useI18n();
 
   const [shareTarget, setShareTarget] = useState<ContentSetEntry | null>(null);
@@ -50,7 +53,9 @@ export function useContentSharing({ sets, fetchSetLessons }: UseContentSharingDe
   const [aiResult, setAiResult] = useState<AiValidationResult | null>(null);
   // Phase 64C — filenames already in the matching published set, for the
   // wizard's placement auto-numbering (empty => brand-new set).
-  const [shareExistingFilenames, setShareExistingFilenames] = useState<string[]>([]);
+  const [shareExistingFilenames, setShareExistingFilenames] = useState<
+    string[]
+  >([]);
   // Keys of AI suggestions the user has auto-applied (so the button
   // flips to "applied" and isn't re-run).
   const [appliedFixes, setAppliedFixes] = useState<Set<string>>(new Set());
@@ -73,7 +78,9 @@ export function useContentSharing({ sets, fetchSetLessons }: UseContentSharingDe
   // Load every lesson of the published sets that share the entry's pair
   // + level — the candidate pool for the wizard's lesson-level
   // duplicate scan. Best-effort: a set that fails to load is skipped.
-  const loadSimilarLessonsFor = async (entry: ContentSetEntry): Promise<ContentLesson[]> => {
+  const loadSimilarLessonsFor = async (
+    entry: ContentSetEntry,
+  ): Promise<ContentLesson[]> => {
     const pool: ContentLesson[] = [];
     for (const candidate of samePairLevelSets(entry)) {
       try {
@@ -115,11 +122,15 @@ export function useContentSharing({ sets, fetchSetLessons }: UseContentSharingDe
       ...lesson,
       cards:
         kind === "card"
-          ? lesson.cards.map((c) => (c.id === targetId ? { ...c, back: text } : c))
+          ? lesson.cards.map((c) =>
+              c.id === targetId ? { ...c, back: text } : c,
+            )
           : lesson.cards,
       steps:
         kind === "step"
-          ? lesson.steps.map((s) => (s.id === targetId ? { ...s, body: text } : s))
+          ? lesson.steps.map((s) =>
+              s.id === targetId ? { ...s, body: text } : s,
+            )
           : lesson.steps,
     }));
     try {
@@ -136,10 +147,15 @@ export function useContentSharing({ sets, fetchSetLessons }: UseContentSharingDe
       });
       setShareLessons(next);
       setAppliedFixes((prev) => new Set(prev).add(fixKey));
-      notify.success(t("content.ai_validation.fix_applied", "Suggestion applied."));
+      notify.success(
+        t("content.ai_validation.fix_applied", "Suggestion applied."),
+      );
     } catch (err) {
       notify.error(
-        t("content.ai_validation.fix_failed", "Could not apply the suggestion."),
+        t(
+          "content.ai_validation.fix_failed",
+          "Could not apply the suggestion.",
+        ),
         { error: err },
       );
     }
@@ -184,7 +200,10 @@ export function useContentSharing({ sets, fetchSetLessons }: UseContentSharingDe
       setShareResult(result);
     } catch (err) {
       notify.error(
-        t("content.error.share_check_failed", "Could not check the set for sharing."),
+        t(
+          "content.error.share_check_failed",
+          "Could not check the set for sharing.",
+        ),
         { error: err },
       );
       setShareTarget(null);

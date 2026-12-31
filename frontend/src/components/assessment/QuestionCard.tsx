@@ -1,17 +1,17 @@
-import type {AssessmentQuestion} from "../../types";
+import type { AssessmentQuestion } from "../../types";
 
 interface QuestionCardProps {
-    question: AssessmentQuestion;
-    /** Currently-selected answer ids (one for single, 0..N for multi). */
-    selectedAnswerIds: string[];
-    /**
-     * For single-select questions: replaces the selection.
-     * For multi-select: toggles the answer in the selection.
-     * The page owns selection state; the component just fires
-     * the intent.
-     */
-    onToggle: (answerId: string) => void;
-    disabled?: boolean;
+  question: AssessmentQuestion;
+  /** Currently-selected answer ids (one for single, 0..N for multi). */
+  selectedAnswerIds: string[];
+  /**
+   * For single-select questions: replaces the selection.
+   * For multi-select: toggles the answer in the selection.
+   * The page owns selection state; the component just fires
+   * the intent.
+   */
+  onToggle: (answerId: string) => void;
+  disabled?: boolean;
 }
 
 /**
@@ -29,58 +29,52 @@ interface QuestionCardProps {
  * as aria-checked + the ``is-selected`` class hook.
  */
 export default function QuestionCard({
-    question,
-    selectedAnswerIds,
-    onToggle,
-    disabled = false,
+  question,
+  selectedAnswerIds,
+  onToggle,
+  disabled = false,
 }: QuestionCardProps) {
-    const isMulti = question.type === "multi";
-    const role = isMulti ? "group" : "radiogroup";
-    const buttonRole = isMulti ? "checkbox" : "radio";
-    const selectedSet = new Set(selectedAnswerIds);
+  const isMulti = question.type === "multi";
+  const role = isMulti ? "group" : "radiogroup";
+  const buttonRole = isMulti ? "checkbox" : "radio";
+  const selectedSet = new Set(selectedAnswerIds);
 
-    return (
-        <section
-            className="question-card"
-            data-testid={`question-card-${question.id}`}
-            data-question-type={question.type}
-            aria-labelledby={`q-${question.id}-text`}
-        >
-            <h2 id={`q-${question.id}-text`} className="question-text">
-                {question.text}
-            </h2>
-            <div
-                role={role}
-                aria-labelledby={`q-${question.id}-text`}
-                className={`question-answers question-answers-${question.type}`}
+  return (
+    <section
+      className="question-card"
+      data-testid={`question-card-${question.id}`}
+      data-question-type={question.type}
+      aria-labelledby={`q-${question.id}-text`}
+    >
+      <h2 id={`q-${question.id}-text`} className="question-text">
+        {question.text}
+      </h2>
+      <div
+        role={role}
+        aria-labelledby={`q-${question.id}-text`}
+        className={`question-answers question-answers-${question.type}`}
+      >
+        {question.answers.map((answer) => {
+          const selected = selectedSet.has(answer.id);
+          return (
+            <button
+              type="button"
+              key={answer.id}
+              role={buttonRole}
+              aria-checked={selected}
+              disabled={disabled}
+              data-testid={`question-${question.id}-answer-${answer.id}`}
+              className={`answer-option${selected ? " is-selected" : ""}`}
+              onClick={() => onToggle(answer.id)}
             >
-                {question.answers.map((answer) => {
-                    const selected = selectedSet.has(answer.id);
-                    return (
-                        <button
-                            type="button"
-                            key={answer.id}
-                            role={buttonRole}
-                            aria-checked={selected}
-                            disabled={disabled}
-                            data-testid={`question-${question.id}-answer-${answer.id}`}
-                            className={`answer-option${selected ? " is-selected" : ""}`}
-                            onClick={() => onToggle(answer.id)}
-                        >
-                            <span className="answer-bullet" aria-hidden="true">
-                                {isMulti
-                                    ? selected
-                                        ? "☑"
-                                        : "☐"
-                                    : selected
-                                      ? "●"
-                                      : "○"}
-                            </span>
-                            <span className="answer-text">{answer.text}</span>
-                        </button>
-                    );
-                })}
-            </div>
-        </section>
-    );
+              <span className="answer-bullet" aria-hidden="true">
+                {isMulti ? (selected ? "☑" : "☐") : selected ? "●" : "○"}
+              </span>
+              <span className="answer-text">{answer.text}</span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
 }

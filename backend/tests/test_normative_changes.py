@@ -22,6 +22,8 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CHECKER = REPO_ROOT / "scripts" / "verify_normative_changes.py"
+FIXTURE_RULE = Path(".claude") / "rules" / "normative-fixture.md"
+MANDATORY_HEADING = "## Synthetic Check (MANDATORY for the fixture)"
 
 
 def _git(root: Path, *args: str) -> None:
@@ -49,6 +51,13 @@ def repo(tmp_path: Path) -> Path:
         shutil.copy2(md, tmp_path / ".claude" / "rules" / md.name)
     for wf in (REPO_ROOT / ".github" / "workflows").glob("*.yml"):
         (tmp_path / ".github" / "workflows" / wf.name).write_text("on: {}\n", encoding="utf-8")
+    (tmp_path / FIXTURE_RULE).write_text(
+        f"# Normative gate fixture\n\n{MANDATORY_HEADING}\n\n"
+        "Visual features require a device check.\n\n"
+        "## Synthetic Pyramid\n\n"
+        "Unit tests sit below integration tests.\n",
+        encoding="utf-8",
+    )
     _git(tmp_path, "init", "-q")
     _git(tmp_path, "config", "user.email", "t@example.com")
     _git(tmp_path, "config", "user.name", "test")
@@ -63,42 +72,35 @@ def test_green_when_nothing_normative_changed(repo: Path) -> None:
     assert "no normative or gate-status changes" in result.stdout
 
 
-MANDATORY_HEADING = "## Visual Device Check (MANDATORY for visual features)"
-"""A binding heading of the real quality-checks.md. The incident's own
-heading, "Feature Screenshots (MANDATORY on UI PRs)", was renamed by a
-declared owner decision (2026-12-17), so the shape is replayed on a heading
-that still carries MANDATORY."""
-
-
 def test_red_when_a_mandatory_rule_is_softened(repo: Path) -> None:
-    """The actual incident: MANDATORY -> 'recommended but not mandatory'."""
-    path = repo / ".claude" / "rules" / "quality-checks.md"
+    """The actual incident, replayed in the fixture's own rule file."""
+    path = repo / FIXTURE_RULE
     text = path.read_text(encoding="utf-8")
     assert MANDATORY_HEADING in text
     path.write_text(
-        text.replace(MANDATORY_HEADING, "## Visual Device Check (Recommended)"),
+        text.replace(MANDATORY_HEADING, "## Synthetic Check (Recommended)"),
         encoding="utf-8",
     )
 
     result = _run(repo)
     assert result.returncode == 2
     assert "normative language" in result.stdout
-    assert "MANDATORY for visual features" in result.stdout
+    assert "MANDATORY for the fixture" in result.stdout
     assert "UNDECLARED" in result.stderr
 
 
 def test_declaration_makes_it_pass(repo: Path) -> None:
     """Passable on purpose - via label or an explicit declaration line."""
-    path = repo / ".claude" / "rules" / "quality-checks.md"
+    path = repo / FIXTURE_RULE
     text = path.read_text(encoding="utf-8")
     assert MANDATORY_HEADING in text
     path.write_text(
-        text.replace("MANDATORY for visual features", "Recommended"),
+        text.replace("MANDATORY for the fixture", "Recommended"),
         encoding="utf-8",
     )
     assert _run(repo).returncode == 2
     assert _run(repo, "--declared").returncode == 0
-    body = "RULE-CHANGE DECLARED: screenshots become advisory, agreed in #1234"
+    body = "RULE-CHANGE DECLARED: device checks become advisory, agreed in #1234"
     assert _run(repo, "--pr-body", body).returncode == 0
 
 
@@ -167,7 +169,11 @@ class TestSizeDrop:
 
     def test_small_edits_do_not_fire(self, repo: Path) -> None:
         """A normal edit must not trip the threshold - no alarm fatigue."""
-        path = repo / ".claude" / "rules" / "quality-checks.md"
+        path = repo / FIXTURE_RULE
         text = path.read_text(encoding="utf-8")
-        path.write_text(text.replace("## Test Pyramid", "## Test pyramid"), encoding="utf-8")
+        edited = text.replace("## Synthetic Pyramid", "## Synthetic pyramid")
+        # Without the hit check a renamed heading would leave the file as it
+        # was, and the test would pass without making an edit (#4291).
+        assert edited != text, "the edit anchor is gone from the fixture rule"
+        path.write_text(edited, encoding="utf-8")
         assert _run(repo).returncode == 0

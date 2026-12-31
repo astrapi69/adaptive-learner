@@ -18,9 +18,10 @@ from __future__ import annotations
 
 from fastapi import APIRouter, Depends, Query
 
-from app.deps import get_element_errors_repo, get_set_runs_repo
+from app.deps import get_element_errors_repo, get_retention_repo, get_set_runs_repo
 from app.exceptions import NotFoundError
 from app.repositories.element_errors_repo import ElementErrorsRepository
+from app.repositories.retention_repo import RetentionRepository
 from app.repositories.set_runs_repo import SetRunsRepository
 from app.schemas import (
     ArchiveRetiredIn,
@@ -162,6 +163,7 @@ def record_element_attempts(
     payload: ElementAttemptsIn,
     repo: ElementErrorsRepository = Depends(get_element_errors_repo),
     set_runs_repo: SetRunsRepository = Depends(get_set_runs_repo),
+    retention_repo: RetentionRepository = Depends(get_retention_repo),
 ) -> list[ElementErrorOut]:
     """Bulk upsert; preserves input order in the response.
 
@@ -172,13 +174,15 @@ def record_element_attempts(
 
     Each attempt is recorded under its set's active Durchgang (EXP-051 /
     #2125). ``repo`` and ``set_runs_repo`` share the request session, so
-    the lazy run-1 materialisation and the attempt rows commit together."""
+    the lazy run-1 materialisation and the attempt rows commit together.
+    Due answers enter the retention log (#4255) in the same transaction."""
     _require_user(repo, user_id)
     rows = element_errors_service.record_attempts(
         repo,
         user_id,
         payload.attempts,
         set_runs_repo=set_runs_repo,
+        retention_repo=retention_repo,
     )
     repo.commit()
     return [ElementErrorOut.model_validate(row) for row in rows]

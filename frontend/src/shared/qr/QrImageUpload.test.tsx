@@ -39,7 +39,9 @@ afterEach(() => {
 
 describe("QrImageUpload", () => {
   it("calls onResult with the decoded payload for a readable QR image", async () => {
-    decodeMock.mockResolvedValue("https://example.com/add-repo?url=o/r&branch=main");
+    decodeMock.mockResolvedValue(
+      "https://example.com/add-repo?url=o/r&branch=main",
+    );
     const onResult = vi.fn();
     render(<QrImageUpload onResult={onResult} labels={labels} />);
 

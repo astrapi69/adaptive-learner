@@ -117,6 +117,7 @@ plugins:
             Release-Prozess: Release workflow
             Für Content-Ersteller: For content creators
             Überblick: Overview
+            Lektionen importieren: Import lessons
             Lektionen mit einer KI erstellen: Create lessons with an AI
             Mentor-Modus: Mentor mode
             Content-Repos: Content repos
@@ -190,6 +191,7 @@ plugins:
             Release-Prozess: Flujo de publicación
             Für Content-Ersteller: Para creadores de contenido
             Überblick: Visión general
+            Lektionen importieren: Importar lecciones
             Lektionen mit einer KI erstellen: Crear lecciones con una IA
             Mentor-Modus: Modo mentor
             Content-Repos: Repositorios de contenido
@@ -259,6 +261,7 @@ plugins:
             Release-Prozess: Processus de publication
             Für Content-Ersteller: Pour les créateurs de contenu
             Überblick: Vue d'ensemble
+            Lektionen importieren: Importer des leçons
             Lektionen mit einer KI erstellen: Créer des leçons avec une IA
             Mentor-Modus: Mode mentor
             Content-Repos: Dépôts de contenu
@@ -333,6 +336,7 @@ plugins:
             Release-Prozess: Ροή έκδοσης
             Für Content-Ersteller: Για δημιουργούς περιεχομένου
             Überblick: Επισκόπηση
+            Lektionen importieren: Εισαγωγή μαθημάτων
             Lektionen mit einer KI erstellen: Δημιουργία μαθημάτων με AI
             Mentor-Modus: Λειτουργία μέντορα
             Content-Repos: Αποθετήρια περιεχομένου
@@ -407,6 +411,7 @@ plugins:
             Release-Prozess: Fluxo de lançamento
             Für Content-Ersteller: Para criadores de conteúdo
             Überblick: Visão geral
+            Lektionen importieren: Importar lições
             Lektionen mit einer KI erstellen: Criar lições com uma IA
             Mentor-Modus: Modo mentor
             Content-Repos: Repositórios de conteúdo
@@ -481,6 +486,7 @@ plugins:
             Release-Prozess: Yayın süreci
             Für Content-Ersteller: İçerik oluşturanlar için
             Überblick: Genel bakış
+            Lektionen importieren: Ders içe aktarma
             Lektionen mit einer KI erstellen: Yapay zeka ile ders oluşturma
             Mentor-Modus: Mentor modu
             Content-Repos: İçerik depoları
@@ -556,6 +562,7 @@ plugins:
             Release-Prozess: リリースワークフロー
             Für Content-Ersteller: コンテンツ作成者向け
             Überblick: 概要
+            Lektionen importieren: レッスンのインポート
             Lektionen mit einer KI erstellen: AI でレッスンを作る
             Mentor-Modus: メンターモード
             Content-Repos: コンテンツリポジトリ
@@ -677,6 +684,7 @@ nav:
   - Release-Prozess: de/developer/release.md
 - Für Content-Ersteller:
   - Überblick: de/content-creation/overview.md
+  - Lektionen importieren: de/content-creation/importing.md
   - Lektionen mit einer KI erstellen: de/content-creation/ai-authoring.md
   - Mentor-Modus: de/content-creation/mentor-mode.md
   - Content-Repos: de/content-creation/content-repos.md

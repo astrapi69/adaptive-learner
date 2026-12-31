@@ -18,11 +18,11 @@ export const REVIEWS_CHANGED_EVENT = "adaptive-learner:reviews-changed";
 /** Fire-and-forget notification that review/SRS state changed. Safe to
  *  call in any environment (no-op when ``window`` is unavailable). */
 export function notifyReviewsChanged(): void {
-    try {
-        if (typeof window !== "undefined") {
-            window.dispatchEvent(new Event(REVIEWS_CHANGED_EVENT));
-        }
-    } catch {
-        /* no-op — a notification failure must never break recording */
+  try {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event(REVIEWS_CHANGED_EVENT));
     }
+  } catch {
+    /* no-op — a notification failure must never break recording */
+  }
 }

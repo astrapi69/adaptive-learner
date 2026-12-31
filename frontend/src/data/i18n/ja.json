@@ -97,7 +97,9 @@
     "mode_badge_ai": "AI+コンテンツ",
     "mode_badge_tooltip_content": "API キーが設定されていません - 既製コンテンツのみを使用します。AI 機能を有効にするには設定でキーを追加してください。",
     "mode_badge_tooltip_ai": "AI プロバイダー設定済み - 演習で AI による誤答候補とヒントを使用します。タップしてコンテンツを閲覧。",
-    "mode_badge_action": "コンテンツを見る"
+    "mode_badge_action": "コンテンツを見る",
+    "theme_to_light": "ライトテーマに切り替える",
+    "theme_to_dark": "ダークテーマに切り替える"
   },
   "import": {
     "title": "会話をインポート",
@@ -776,7 +778,7 @@
     "button_tooltips": "ボタンのツールチップを表示",
     "button_tooltips_description": "アイコンボタンにカーソルを合わせたとき、その機能を説明するツールチップを表示します。スクリーンリーダー用のラベルは、この設定に関わらず常に有効です。",
     "developer_mode": "開発者モード",
-    "developer_mode_description": "エラー通知に技術的な詳細（ステータスコード、エンドポイント、スタックトレース）をすべて表示します。有効中はナビゲーションバーに 'DEV' バッジが表示されます。既定は無効。デバッグ用にのみ有効化してください。",
+    "developer_mode_description": "エラー通知に技術的な詳細（ステータスコード、エンドポイント、スタックトレース）をすべて表示します。有効中はナビゲーションバーに 'DEV' バッジが表示されます。既定は無効。デバッグ用にのみ有効化してください。コンテンツリポジトリが非表示にしているテスト用セットも表示します。",
     "section_diagnostics": "診断",
     "vvdiag_toggle": "タップ・ビューポート診断プローブ",
     "vvdiag_description": "計測バーを表示し、プローブが有効な間、タップ位置とビューポートの変化を継続的に記録します。再現が難しい表示バグ（例：タップが対象の下にずれる）を後から特定するのに役立ちます。URLパラメータ ?vvdiag=1 でも有効化できます。",
@@ -934,10 +936,6 @@
     "model_picker_all": "すべてのモデル",
     "model_picker_suggestions": "候補 (オフライン)",
     "section_gamification": "ゲーミフィケーション",
-    "xp_notifications": "XP通知を表示",
-    "xp_notifications_help": "XP獲得時の「+50 XP」フローティングアニメーション。",
-    "badge_notifications": "バッジ通知を表示",
-    "badge_notifications_help": "新しいバッジを獲得したときの通知。",
     "daily_goal_minutes": "1日の学習目標",
     "daily_goal_minutes_help": "1日あたりの分数。リングは今日の進捗を表示します。",
     "daily_plan_enabled": "ダッシュボードに今日のプランを表示",
@@ -1224,7 +1222,7 @@
     "restored_inserted": "挿入: {{n}}",
     "restored_updated": "更新: {{n}}",
     "restored_skipped": "スキップ: {{n}}",
-    "api_keys_skipped": "APIキーをインポートできませんでした。設定 > 連携 で再入力してください。",
+    "api_keys_skipped": "APIキーをインポートできませんでした。設定 > AI で再入力してください。",
     "restored_errors": "エラー: {{n}}",
     "col_inserted": "挿入",
     "col_updated": "更新",
@@ -1297,6 +1295,18 @@
     "reset_shared_sets_note": "セットはこの端末のすべてのプロフィールで共有されています。リセットするとすべてのプロフィールで変更されます。",
     "reset_foreign_unavailable": "このバックアップは別の学習プロフィールのものです。リセットすると有効なプロフィールのすべてが別のプロフィールのデータに置き換わるため、統合のみ可能です。",
     "reset_failed": "リセットは適用されませんでした。何も変更されていません。",
+    "include_content": "ダウンロードしたコンテンツを含める",
+    "include_content_hint": "オフの場合、ダウンロードしたセットは参照としてバックアップに入り、復元時にもう一度ダウンロードされるため、ファイルは小さいままです。自分で作ったセット、提供元が提供しなくなったセット、提供元が応答しないセットは常に完全な形で入ります。",
+    "restore_content_downloading": "バックアップから{count}件のセットをダウンロードしています…",
+    "restore_content_downloading_one": "バックアップから「{title}」をダウンロードしています…",
+    "restore_content_downloaded": "バックアップから{count}件のセットをダウンロードしました。",
+    "restore_content_downloaded_one": "バックアップから「{title}」をダウンロードしました。",
+    "restore_content_failed": "バックアップから{count}件のセットをダウンロードできませんでした: {titles}。オンラインのときにダウンロードしてください。",
+    "restore_content_failed_one": "バックアップから「{title}」をダウンロードできませんでした。オンラインのときにダウンロードしてください。",
+    "restore_content_held": "バックアップの{count}件のセットはダウンロードしませんでした。現在のバージョンで、学習進捗のある練習問題が変更されています: {titles}。その進捗をどうするか決めるには、マイコンテンツからダウンロードしてください。",
+    "restore_content_held_one": "バックアップの「{title}」はダウンロードしませんでした。現在のバージョンで、学習進捗のある練習問題が変更されています。その進捗をどうするか決めるには、マイコンテンツからダウンロードしてください。",
+    "restore_content_unconnected": "バックアップから{count}件のセットをダウンロードできませんでした。このデバイスでソースが接続されていません: {titles}。設定のコンテンツリポジトリでソースを接続してください。",
+    "restore_content_unconnected_one": "バックアップから「{title}」をダウンロードできませんでした。ソース {source} がこのデバイスで接続されていません。設定のコンテンツリポジトリで接続してください。",
     "auto_compare_as_a": "A として比較",
     "auto_compare_as_b": "B として比較",
     "compare_auto_label": "自動バックアップ {{date}}",
@@ -1527,7 +1537,6 @@
       "how": "レベルは増加するXPカーブで上がります：0、100、300、600、1000 XP - 各段階は前より100 XP多く必要です。"
     },
     "level_detail_title": "レベルの進捗",
-    "level_up": "レベルアップ！",
     "card_badges": "バッジ",
     "badges_earned": "獲得済み",
     "badges_empty": "まだ利用可能なバッジはありません。",
@@ -2710,6 +2719,10 @@
     }
   },
   "content": {
+    "test_set": {
+      "badge": "テスト",
+      "hint": "テスト用セット：開発者モードでのみ表示されます"
+    },
     "update_guard": {
       "title": "更新すると一部の復習の進捗がリセットされる場合があります",
       "message": "「{title}」を更新すると、すでに学習中の内容が変わります。保存済みの進捗がある復習カード約{cards}件とレッスン{lessons}件が新しいバージョンと一致しなくなり、リセットされます。完了したレッスンは残り、変更された復習だけが影響を受けます。",
@@ -2721,6 +2734,10 @@
       "carried_over": "学習の記録を引き継ぎました。",
       "carry_over_failed": "更新は適用されましたが、学習の記録は引き継げませんでした。",
       "retired_archived": "{count}件の練習問題が作者により廃止されました。関連する学習進捗はアーカイブされています。"
+    },
+    "retired_sets": {
+      "notice": "{count}件のセットが提供元から提供されなくなりました。セットはコンテンツに残り、引き続き学習できます。",
+      "notice_one": "「{title}」は提供元から提供されなくなりました。セットはコンテンツに残り、引き続き学習できます。"
     },
     "recovery": {
       "title": "修正されたレッスンの復習の進捗を復元",
@@ -2736,6 +2753,10 @@
       "restart_cancel": "キャンセル",
       "restore_result": "{applied}件の復習カードを再リンクしました（{skipped}件はすでに正しい状態でした）。",
       "restore_unmapped": "レッスンが再び変更されたため、{unmapped}件のカードは再リンクできませんでした。変更せずに残しました。",
+      "unmapped_title": "復習カードが修正後のレッスンと一致しなくなりました",
+      "unmapped_message": "日本語・韓国語・中国語（A1）の一部のレッスンを複数回修正しました。以下の件数の復習カードはどの問題とも一致しなくなり、スケジュールされなくなっています。レッスンをもう一度学習すると新しいカードが作成されます。セットを最初からやり直すこともできます。",
+      "unmapped_cards": "再リンクできないカード：{count}",
+      "unmapped_dismiss": "了解",
       "restart_result": "セットをリセットしました。最初から始められます。",
       "working": "処理中…",
       "failed": "問題が発生しました。何も変更されていません。もう一度お試しください。"
@@ -2754,6 +2775,7 @@
       "status": "ステータス",
       "source": "ソース"
     },
+    "none_downloaded": "まだセットをダウンロードしていません。",
     "filter_empty": "有効なフィルターに一致するセットはありません。",
     "filter_reset": "フィルターをリセット",
     "view": {
@@ -2845,8 +2867,8 @@
     "import_lesson": {
       "button": "レッスンをインポート",
       "modal_title": "レッスンをインポート",
-      "choose_file": ".json または .zip ファイルを選択",
-      "invalid": "無効なファイル",
+      "choose_file": "または .json、.zip、.txt ファイルを選択",
+      "invalid": "インポートできません",
       "preview": "{title} · {lang} · {lessons}レッスン · {exercises}演習",
       "import": "インポート",
       "imported": "レッスンをインポートしました。",
@@ -2856,7 +2878,55 @@
       "overwrite": "上書き",
       "copy": "コピーとしてインポート",
       "copy_suffix": "コピー",
-      "skipped": "{n} 件のレッスンが検証に失敗したためスキップされました。"
+      "skipped": "{n} 件のレッスンが検証に失敗したためスキップされました。",
+      "step": "ステップ {n}/3：{name}",
+      "step_insert": "貼り付け",
+      "step_check": "確認",
+      "step_done": "完了",
+      "paste_label": "レッスンを貼り付け",
+      "paste_hint": "AIの回答をすべてコピーして、ここに貼り付けてください。コードの前後に文章があっても問題ありません。",
+      "paste_button": "クリップボードから貼り付け",
+      "paste_blocked": "ブラウザがクリップボードの読み取りを許可していません。入力欄をタップして、そこに貼り付けてください。",
+      "check": "確認",
+      "truncated": "回答が途中で切れています。AIにレッスン全体を求めてください。",
+      "looks_like_table": "これは完成したレッスンではなく、表のようです。",
+      "continue_table": "「表をインポート」に進む",
+      "looks_like_text": "これは完成したレッスンではなく、通常の文章です。「レッスンを作成」でAIがレッスンにできますが、AIキーが必要です。",
+      "continue_text": "「レッスンを作成」に進む",
+      "unknown": "レッスンが見つかりません。貼り付けられるのは、JSON形式のレッスン、テキスト形式のセット、表、または長めの文章です。",
+      "copy_message": "AI向けのメッセージをコピー",
+      "message_copied": "メッセージをコピーしました。",
+      "message_for_ai": "Adaptive Learnerはレッスンをインポートできませんでした：{error} これを修正し、完全なJSONで回答してください。",
+      "done_body": "「{title}」をマイレッスンに追加しました。",
+      "open": "レッスンを開く"
+    },
+    "import_table": {
+      "button": "表をインポート",
+      "modal_title": "表をインポートする",
+      "paste_label": "表を貼り付け",
+      "paste_hint": "Excel、LibreOffice、Google Sheets からセルをコピーしてください。1行が1枚のカードになります。",
+      "file_label": "または CSV か TSV ファイルを選択",
+      "file_failed": "ファイルを読み込めませんでした。",
+      "mapping": "各列の内容は何ですか？",
+      "has_header": "最初の行は列の名前です",
+      "column": "列 {n}",
+      "role_front": "表（学習対象）",
+      "role_back": "裏（あなたの言語）",
+      "role_example": "例文",
+      "role_image": "画像（ファイル名）",
+      "role_notes": "メモ",
+      "role_ignore": "無視",
+      "unmapped": "表と裏にそれぞれ1つの列を割り当ててください。",
+      "summary": "カード: {cards} · レッスン: {lessons}",
+      "too_few": "レッスンには4枚以上のカードが必要です。",
+      "skipped": "除外された行: {n}。表か裏がないか、テキストが長すぎます。",
+      "merged": "表が重複する行: {n}。同じ表は1枚のカードにまとめられ、すべての訳が正解になります。",
+      "missing_images": "ファイルのない画像: {n}。下でファイルを選択しないと、これらのカードは画像なしになります。",
+      "images_label": "表に書かれた画像ファイルを選択",
+      "images_hint": "画像はレッスンの一部になります。ウェブアドレスは読み込まれません。",
+      "images_unreadable": "次の画像を読み込めませんでした: {names}",
+      "imported": "表をインポートしました。レッスンはマイレッスンにあります。",
+      "failed": "表をインポートできませんでした。"
     },
     "combine": {
       "title": "セットにまとめる",
@@ -2881,6 +2951,8 @@
     },
     "my_lessons": {
       "export_set": "セットとしてエクスポート",
+      "send": "送信",
+      "send_unavailable": "このブラウザーにはファイルの共有メニューがありません。代わりに「エクスポート」を使ってください。",
       "share": "コミュニティで共有",
       "exported": "レッスンをエクスポートしました。",
       "title": "マイレッスン",
@@ -2889,6 +2961,7 @@
       "from_analysis": "分析から",
       "from_adaptive": "適応レッスンから",
       "from_imported": "インポート済み",
+      "from_authored": "あなたが作成",
       "play": "プレイ",
       "edit": "編集",
       "delete": "削除",
@@ -2924,7 +2997,9 @@
       "bulk_delete_progress_option_nocounts": "これらのレッスンの学習進捗も削除する",
       "bulk_action_delete": "レッスンを削除",
       "bulk_deleted": "{n} 件のレッスンを削除しました。",
-      "bulk_delete_failed": "レッスンを削除できませんでした。"
+      "bulk_delete_failed": "レッスンを削除できませんでした。",
+      "lesson_load_failed": "このレッスンを読み込めませんでした。",
+      "list_load_failed": "このセットのレッスンを読み込めませんでした。"
     },
     "lesson_order": {
       "move_up": "レッスン{title}を上に移動",
@@ -3061,6 +3136,7 @@
     "updates_badge_action": "コンテンツを見る",
     "intro": "API キーがなくても使える既製のレッスンセットです。ダウンロードはローカルにキャッシュされ、初回取得後はオフラインでも動作します。",
     "sources": "ソース",
+    "lesson": "レッスン",
     "lessons": "レッスン",
     "loading": "コンテンツセットを読み込み中…",
     "empty": "まだ利用可能なセットがありません。接続を確認して更新するか、設定でソースを追加してください。",
@@ -3426,6 +3502,7 @@
   },
   "create_lesson": {
     "book": {
+      "carried_text": "貼り付けた文章は保持されています。タイトルを入力して進むと、次のステップの入力欄に入っています。",
       "rights_hint": "権利を持っているテキスト、または個人利用を目的としたテキストのみを貼り付けるかアップロードしてください。",
       "heading": "テキストからレッスンを作成",
       "intro": "教科書の1つのセクション（例: 1章）を貼り付けてください。AIがそれを自分の言葉で理論として書き直し、演習を生成します。別のセクションを追加するにはウィザードを再実行してください。",
@@ -3666,6 +3743,14 @@
         "sentence_label": "文（各空欄に ___ を使用）",
         "sentence_hint": "各空欄を ___（アンダースコア3つ）で示してください。",
         "blank_label": "空欄 {n}：認める答え",
+        "cloze_mode_label": "回答方法",
+        "cloze_mode_type": "入力する",
+        "cloze_mode_select": "選択肢から選ぶ",
+        "cloze_mode_tiles": "単語バンク",
+        "cloze_wrong_label": "誤答",
+        "cloze_wrong_placeholder": "誤答",
+        "cloze_wrong_remove": "誤答を削除",
+        "cloze_wrong_tiles_hint": "任意。誤答がない場合は、単語の順番だけを問う問題になります。",
         "tiles_label": "タイル（正しい順序で）",
         "tile_add": "タイルを追加",
         "tile_remove": "タイルを削除",
@@ -3680,6 +3765,7 @@
         "err_matching_duplicate_left": "各用語は1回だけ使えます（大文字と小文字は区別しません）。",
         "err_matching_from_cards": "カードから作る組み合わせには、リンクされたカードが必要で、追加のペアは使えません。",
         "err_cloze_distractors": "選択式の空欄には、誤答の選択肢が1つ以上必要です。",
+        "err_cloze_tiles_disjoint": "誤答は、空欄の認める答えと同じにはできません。",
         "err_word_tiles_ordering": "認めるタイルの順序では、各タイルをちょうど1回ずつ使う必要があります。",
         "err_card_ref": "この演習は、レッスンにもう存在しないカードを参照しています。",
         "err_free_text": "認める答えを1つ以上追加してください。",
@@ -4288,7 +4374,13 @@
     "activity_empty": "まだアクティビティはありません。",
     "pairs_title": "言語ペアごとの進捗",
     "pairs_empty": "進捗を記録するにはレッスンセットをダウンロードしてください。",
-    "pair_level_aria": "{level}：{percent}% 完了"
+    "pair_level_aria": "{level}：{percent}% 完了",
+    "retention_title": "期限が来た復習で覚えていた割合",
+    "retention_detail": "期限が来た{due}件の回答のうち、ヒントなしの正解は{correct}件",
+    "retention_empty": "期限が来た復習への回答はまだありません。",
+    "retention_note": "概算です。要素ごとに直近10回までの回答を数えます。復習は間隔が過ぎると期限になります。",
+    "retention_per_hour": "学習1時間あたり{n}件の定着した回答",
+    "retention_note_measured": "計測値です。期限の来た復習への回答はすべて数え、間違えた後の回答も含みます。学習時間は、最初に期限の来た回答以降のレッスンと復習の時間です。"
   },
   "shortcuts": {
     "title": "キーボードショートカット",
@@ -4799,6 +4891,7 @@
     "no_errors": "間違いの記録はありません。素晴らしい！",
     "lesson_errors": "{count} 件の間違い",
     "practice_errors": "間違いを練習",
+    "practice_none_open": "現在、未習得の間違いはありません。",
     "back_to_set": "セットに戻る",
     "element_type": {
       "vocabulary": "語彙",

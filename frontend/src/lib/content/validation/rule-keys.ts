@@ -14,9 +14,13 @@
 import { currentRuleId } from "learn-content-engine/rules";
 
 /** The table with every key lifted to its current rule id. */
-export function keyedByCurrentRuleId<V>(table: Readonly<Record<string, V>>): Readonly<Record<string, V>> {
+export function keyedByCurrentRuleId<V>(
+  table: Readonly<Record<string, V>>,
+): Readonly<Record<string, V>> {
   return Object.freeze(
-    Object.fromEntries(Object.entries(table).map(([id, value]) => [currentRuleId(id), value])),
+    Object.fromEntries(
+      Object.entries(table).map(([id, value]) => [currentRuleId(id), value]),
+    ),
   );
 }
 

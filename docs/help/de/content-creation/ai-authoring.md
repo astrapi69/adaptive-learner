@@ -49,16 +49,17 @@ Regeln:
 
 ## Die Lektion in der App verwenden
 
-1. Kopiere den Inhalt des Codeblocks aus der Antwort der KI, ohne die drei Backticks davor und danach, und speichere ihn als Datei, deren Name auf `.json` endet, zum Beispiel `lektion.json`.
-2. Öffne in der App **Import** (`/import`) und klicke auf **Lektion importieren**. Wähle die Datei aus.
-3. Die App prüft die Datei gegen das Lektionsformat, bevor sie etwas speichert. Passt die Datei, zeigt eine Vorschau Titel, Sprache und die Zahl der Aufgaben; klicke auf **Importieren**. Die Lektion erscheint auf derselben Seite unter **Meine Lektionen**, bereit zum Spielen und zum Bearbeiten im Lektions-Creator.
+1. Kopiere die ganze Antwort der KI. Text vor und nach dem Codeblock stört nicht.
+2. Öffne in der App **Import** (`/import`), klicke auf **Lektion importieren** und dann auf **Aus der Zwischenablage einfügen**. Erlaubt der Browser das nicht, tippe in das Feld, füge den Text dort ein und klicke auf **Prüfen**. Stattdessen kannst du auch eine gespeicherte `.json`- oder `.txt`-Datei auswählen.
+3. Die App prüft den Text gegen das Lektionsformat, bevor sie etwas speichert. Passt er, zeigt eine Vorschau Titel, Sprache und die Zahl der Aufgaben; klicke auf **Importieren**. **Lektion öffnen** startet sie danach. Sie steht auch auf derselben Seite unter **Meine Lektionen**, bereit zum Spielen und zum Bearbeiten im Lektions-Creator.
 
-Passt die Datei nicht zum Format, zeigt die App **Ungültige Datei** mit einer technischen Beschreibung des ersten gefundenen Problems, zum Beispiel ein fehlendes Feld oder eine Aufgabe, die eine Karte nennt, die es in der Lektion nicht gibt. Füge diese Meldung in den Chat ein und bitte die KI, die Datei zu korrigieren. Importierst du die korrigierte Datei, erkennt die App, dass es eine Lektion mit diesem Titel schon gibt, und fragt, ob du sie **Überschreiben** oder **Als Kopie importieren** willst.
+Passt der Text nicht zum Format, zeigt die App **Import nicht möglich** mit einer technischen Beschreibung des ersten gefundenen Problems, zum Beispiel ein fehlendes Feld oder eine Aufgabe, die eine Karte nennt, die es in der Lektion nicht gibt. Fehlt das Ende der Antwort, sagt sie, dass die Antwort unvollständig ist. Klicke auf **Meldung für die KI kopieren**, füge die Meldung in den Chat ein und setze die korrigierte Antwort in dasselbe Feld. Hast du schon eine Lektion mit diesem Titel importiert, fragt die App, ob du sie **Überschreiben** oder **Als Kopie importieren** willst.
 
-Eine `.json`-Datei enthält eine Lektion. Unter **Meine Lektionen** kannst du mehrere deiner Lektionen zu einem Set zusammenfassen, siehe [Meine Lektionen](../user-guide/my-lessons.md). Um Lektionen anderen als Set zum Herunterladen anzubieten, lege sie in dein eigenes Content-Repository, siehe [Mehrere Content-Repositories](../features/content-repos.md).
+Enthält die Antwort mehrere Lektionen, importiert die App sie zusammen als ein Set. Unter **Meine Lektionen** kannst du mehrere deiner Lektionen zu einem Set zusammenfassen, siehe [Meine Lektionen](../user-guide/my-lessons.md). Um Lektionen anderen als Set zum Herunterladen anzubieten, lege sie in dein eigenes Content-Repository, siehe [Mehrere Content-Repositories](../features/content-repos.md).
 
 ## Verwandte Seiten
 
+- [Lektionen importieren](importing.md) - der Weg von der KI in die App Schritt für Schritt, mit vollständigem Beispiel
 - [Meine Lektionen](../user-guide/my-lessons.md) - eigene Lektionen importieren, spielen, bearbeiten und zusammenfassen
 - [Lektionen erstellen - Überblick](overview.md)
 - [Lektionsinhalte erstellen (Entwickler)](../developer/authoring-content.md) - Schemadetails, Assets, Code-/Formel-Karten

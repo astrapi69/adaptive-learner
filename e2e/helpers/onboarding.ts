@@ -35,7 +35,7 @@ export interface OnboardingArgs {
  *  has settled. */
 export type MigrationOffer = "shown" | "none";
 
-const DEFAULTS: Required<OnboardingArgs> = {
+const DEFAULTS: Required<Omit<OnboardingArgs, "migrationOffer">> = {
     name: "E2E Learner",
     topic: "Spanish B1",
     goal: "Hold a 20-minute conversation.",

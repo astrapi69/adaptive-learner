@@ -49,8 +49,14 @@ export interface IBackupNamespace {
  * renderer consume. Same shape in both storage modes.
  */
 export interface IExportNamespace {
-  progress(userId: string, lang: string): Promise<import("../../backup/export-types").ProgressReport>;
-  session(sessionId: string, lang: string): Promise<import("../../backup/export-types").SessionDetail>;
+  progress(
+    userId: string,
+    lang: string,
+  ): Promise<import("../../backup/export-types").ProgressReport>;
+  session(
+    sessionId: string,
+    lang: string,
+  ): Promise<import("../../backup/export-types").SessionDetail>;
   curriculum(
     curriculumId: string,
     lang: string,

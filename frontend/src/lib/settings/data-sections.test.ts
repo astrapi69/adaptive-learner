@@ -11,8 +11,17 @@ import { LEARNING_SECTION_PARAM } from "./learning-sections";
 
 describe("data-sections (#3122)", () => {
   it("lists the six clusters in the #1451 causal order, danger zone last", () => {
-    expect(DATA_SECTION_IDS).toEqual(["sources", "sync", "offline", "backup", "cleanup", "danger"]);
-    expect(DATA_SECTIONS.map((section) => section.id)).toEqual([...DATA_SECTION_IDS]);
+    expect(DATA_SECTION_IDS).toEqual([
+      "sources",
+      "sync",
+      "offline",
+      "backup",
+      "cleanup",
+      "danger",
+    ]);
+    expect(DATA_SECTIONS.map((section) => section.id)).toEqual([
+      ...DATA_SECTION_IDS,
+    ]);
     expect(DATA_SECTION_IDS[DATA_SECTION_IDS.length - 1]).toBe("danger");
   });
 

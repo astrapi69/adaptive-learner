@@ -50,8 +50,10 @@ const AUTOFILL_OPT_OUT = {
   "data-form-type": "other", // Dashlane
 } as const;
 
-export interface SecretInputProps
-  extends Omit<React.ComponentProps<"input">, "type"> {
+export interface SecretInputProps extends Omit<
+  React.ComponentProps<"input">,
+  "type"
+> {
   /** Extra classes for the positioned wrapper around input + toggle. */
   wrapperClassName?: string;
 }

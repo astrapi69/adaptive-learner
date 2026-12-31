@@ -55,9 +55,15 @@ describe("Markdown images go through MarkdownImage (#3803)", () => {
 describe("the scan recognizes every value import of react-markdown", () => {
   it.each([
     ["a default import", 'import Markdown from "react-markdown";'],
-    ["a default plus named import", 'import Markdown, { type Components } from "react-markdown";'],
+    [
+      "a default plus named import",
+      'import Markdown, { type Components } from "react-markdown";',
+    ],
     ["a named import", 'import { MarkdownHooks } from "react-markdown";'],
-    ["a multi-line named import", 'import {\n  MarkdownAsync,\n} from "react-markdown";'],
+    [
+      "a multi-line named import",
+      'import {\n  MarkdownAsync,\n} from "react-markdown";',
+    ],
     ["a namespace import", 'import * as ReactMarkdown from "react-markdown";'],
     ["a lazy import", 'const Markdown = lazy(() => import("react-markdown"));'],
   ])("counts %s as a Markdown surface", (_name, source) => {

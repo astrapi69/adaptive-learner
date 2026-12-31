@@ -89,7 +89,9 @@ export default function AiValidationDialog({
 
   // #940 — surface which provider + model ran the check (read from the run,
   // never hardcoded). Empty for an older cached report without provenance.
-  const providerLabel = state.provider ? aiProviderLabel(t, state.provider) : "";
+  const providerLabel = state.provider
+    ? aiProviderLabel(t, state.provider)
+    : "";
   const checkedWith = checkedWithLine({
     prefix: t("content.ai_check.checked_with", "Checked with"),
     providerLabel,
@@ -108,7 +110,10 @@ export default function AiValidationDialog({
     );
     const markdown = buildValidationMarkdown({
       setName: entry.title,
-      summaryLine: t("content.ai_check.report.summary", "Checked {cards} cards in {lessons} lessons")
+      summaryLine: t(
+        "content.ai_check.report.summary",
+        "Checked {cards} cards in {lessons} lessons",
+      )
         .replace("{cards}", String(state.checkedCards))
         .replace("{lessons}", String(state.lessonCount)),
       headers: {
@@ -118,7 +123,10 @@ export default function AiValidationDialog({
         problem: t("content.ai_check.report.problem", "Problem"),
         suggestion: t("content.ai_check.report.suggestion", "Suggestion"),
       },
-      allOkLine: t("content.ai_check.report.all_ok", "All cards passed. No issues found."),
+      allOkLine: t(
+        "content.ai_check.report.all_ok",
+        "All cards passed. No issues found.",
+      ),
       rows,
       metaLines: [
         checkedWith,
@@ -144,15 +152,24 @@ export default function AiValidationDialog({
 
         {/* Loading the set's lessons (before the estimate is ready). */}
         {state.phase === "running" && !state.estimate && !state.progress && (
-          <p className="mt-4 text-sm text-fg-secondary" data-testid="ai-validation-loading">
+          <p
+            className="mt-4 text-sm text-fg-secondary"
+            data-testid="ai-validation-loading"
+          >
             {t("content.ai_check.loading", "Preparing cards…")}
           </p>
         )}
 
         {/* Cost estimate + privacy + confirmation. */}
         {state.phase === "confirm" && state.estimate && (
-          <div className="mt-4 flex flex-col gap-3" data-testid="ai-validation-confirm">
-            <p className="text-sm text-fg-primary" data-testid="ai-validation-estimate">
+          <div
+            className="mt-4 flex flex-col gap-3"
+            data-testid="ai-validation-confirm"
+          >
+            <p
+              className="text-sm text-fg-primary"
+              data-testid="ai-validation-estimate"
+            >
               {t(
                 "content.ai_check.cost_estimate",
                 "~{cards} cards, ~{tokens} tokens, ~{usd}.",
@@ -170,7 +187,10 @@ export default function AiValidationDialog({
               )}
             />
             {rateLimited && (
-              <p className="text-sm text-warning" data-testid="ai-validation-rate-limited">
+              <p
+                className="text-sm text-warning"
+                data-testid="ai-validation-rate-limited"
+              >
                 {t(
                   "content.ai_check.rate_limited",
                   "Please wait a moment before running another check.",
@@ -200,7 +220,10 @@ export default function AiValidationDialog({
 
         {/* In-flight batched run with progress + cancel. */}
         {state.phase === "running" && state.progress && (
-          <div className="mt-4 flex flex-col gap-3" data-testid="ai-validation-progress">
+          <div
+            className="mt-4 flex flex-col gap-3"
+            data-testid="ai-validation-progress"
+          >
             <ProgressBar
               valueNow={progressPct}
               ariaLabel={t("content.ai_check.title", "AI content check")}
@@ -209,7 +232,10 @@ export default function AiValidationDialog({
               testId="ai-validation-progress-bar"
             />
             <p className="text-sm text-fg-secondary">
-              {t("content.ai_check.progress", "Checking batch {current} of {total}…")
+              {t(
+                "content.ai_check.progress",
+                "Checking batch {current} of {total}…",
+              )
                 .replace("{current}", String(state.progress.current))
                 .replace("{total}", String(state.progress.total))}
             </p>
@@ -249,7 +275,9 @@ export default function AiValidationDialog({
             formatCheckedAt={formatCheckedAt}
             ownSet={ownSet}
             canUndo={fix.state.canUndo}
-            onOpenFix={() => void fix.openReview(state.issueRows.map((row) => row.result))}
+            onOpenFix={() =>
+              void fix.openReview(state.issueRows.map((row) => row.result))
+            }
             onUndo={() => void fix.undo()}
             onExport={handleExportMarkdown}
             onRecheck={recheck}
@@ -260,9 +288,13 @@ export default function AiValidationDialog({
 
         {/* Error. */}
         {state.phase === "error" && (
-          <div className="mt-4 flex flex-col gap-3" data-testid="ai-validation-error">
+          <div
+            className="mt-4 flex flex-col gap-3"
+            data-testid="ai-validation-error"
+          >
             <p className="text-sm text-error">
-              {t("content.ai_check.failed", "AI check unavailable.")} {state.error}
+              {t("content.ai_check.failed", "AI check unavailable.")}{" "}
+              {state.error}
             </p>
             <div className="mt-4 flex justify-end gap-3 max-[769px]:flex-col max-[769px]:items-stretch max-[769px]:gap-2">
               <Button type="button" variant="outline" onClick={close}>

@@ -1,4 +1,3 @@
-
 /* ---------------------------------------------------------------
    Lesson-mode + landscape-mobile compact navigation.
 
@@ -14,65 +13,19 @@
    --------------------------------------------------------------- */
 
 /* --- Lesson-mode + landscape compact nav ----------------------- */
-@layer legacy { /* EXP-044 (#1592): utilities must win over this block */
+@layer legacy {
+  /* EXP-044 (#1592): utilities must win over this block */
 
-/* Trigger A — active lesson, any width. */
-.app-nav.is-lesson-compact {
-  padding-top: var(--space-2);
-  padding-bottom: var(--space-2);
-  min-height: 48px;
-}
-.app-nav.is-lesson-compact .nav-hamburger {
-  display: inline-flex;
-}
-.app-nav.is-lesson-compact .nav-links {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  flex-direction: column;
-  gap: 0;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  box-shadow: var(--shadow-card);
-  margin-left: 0;
-  padding: var(--space-2);
-  max-height: 80vh;
-  overflow-y: auto;
-  z-index: 60;
-}
-.app-nav.is-lesson-compact .nav-links.is-open {
-  display: flex;
-}
-.app-nav.is-lesson-compact .nav-link {
-  padding: var(--space-3) var(--space-4);
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  font-size: 1rem;
-}
-/* Minimal bar — drop the badges + indicators + brand word that
-   only add clutter during a lesson. Brand icon, hamburger, and
-   theme toggle stay. */
-.app-nav.is-lesson-compact .nav-dev-badge,
-.app-nav.is-lesson-compact .nav-mode-badge,
-.app-nav.is-lesson-compact .nav-xp-badge,
-.app-nav.is-lesson-compact .nav-brand-name {
-  display: none;
-}
-
-/* Trigger B — short landscape viewport, ALL pages. */
-@media (orientation: landscape) and (max-height: 600px) {
-  .app-nav {
-    padding-top: var(--space-1);
-    padding-bottom: var(--space-1);
-    min-height: 44px;
+  /* Trigger A — active lesson, any width. */
+  .app-nav.is-lesson-compact {
+    padding-top: var(--space-2);
+    padding-bottom: var(--space-2);
+    min-height: 48px;
   }
-  .app-nav .nav-hamburger {
+  .app-nav.is-lesson-compact .nav-hamburger {
     display: inline-flex;
   }
-  .app-nav .nav-links {
+  .app-nav.is-lesson-compact .nav-links {
     display: none;
     position: absolute;
     top: 100%;
@@ -85,33 +38,79 @@
     box-shadow: var(--shadow-card);
     margin-left: 0;
     padding: var(--space-2);
-    max-height: 85vh;
+    max-height: 80vh;
     overflow-y: auto;
     z-index: 60;
   }
-  .app-nav .nav-links.is-open {
+  .app-nav.is-lesson-compact .nav-links.is-open {
     display: flex;
   }
-  .app-nav .nav-brand-name {
+  .app-nav.is-lesson-compact .nav-link {
+    padding: var(--space-3) var(--space-4);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+  }
+  /* Minimal bar — drop the badges + indicators + brand word that
+   only add clutter during a lesson. Brand icon, hamburger, and
+   theme toggle stay. */
+  .app-nav.is-lesson-compact .nav-dev-badge,
+  .app-nav.is-lesson-compact .nav-mode-badge,
+  .app-nav.is-lesson-compact .nav-xp-badge,
+  .app-nav.is-lesson-compact .nav-brand-name {
     display: none;
   }
 
-  /* Slim the lesson page's own header so the kept title + progress
+  /* Trigger B — short landscape viewport, ALL pages. */
+  @media (orientation: landscape) and (max-height: 600px) {
+    .app-nav {
+      padding-top: var(--space-1);
+      padding-bottom: var(--space-1);
+      min-height: 44px;
+    }
+    .app-nav .nav-hamburger {
+      display: inline-flex;
+    }
+    .app-nav .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      margin-left: 0;
+      padding: var(--space-2);
+      max-height: 85vh;
+      overflow-y: auto;
+      z-index: 60;
+    }
+    .app-nav .nav-links.is-open {
+      display: flex;
+    }
+    .app-nav .nav-brand-name {
+      display: none;
+    }
+
+    /* Slim the lesson page's own header so the kept title + progress
      don't re-spend the height the compact nav just saved. */
-  .lesson-header {
-    padding-top: var(--space-2);
-    padding-bottom: var(--space-2);
+    .lesson-header {
+      padding-top: var(--space-2);
+      padding-bottom: var(--space-2);
+    }
+    .lesson-header h1 {
+      font-size: 1.1rem;
+      margin: 0;
+    }
+    .lesson-header .lesson-description,
+    .lesson-header .lesson-credit {
+      display: none;
+    }
   }
-  .lesson-header h1 {
-    font-size: 1.1rem;
-    margin: 0;
-  }
-  .lesson-header .lesson-description,
-  .lesson-header .lesson-credit {
-    display: none;
-  }
-}
-
 } /* @layer legacy */
 
 /* ----- iOS focus-zoom guard (#1353) -----------------------------
@@ -142,209 +141,209 @@
 }
 
 /* --- Lesson-mode mobile polish (9A/9C) ------------------------- */
-@layer legacy { /* EXP-044 (#1592), continued: utilities must win over this block */
+@layer legacy {
+  /* EXP-044 (#1592), continued: utilities must win over this block */
 
-@media (max-width: 1279px) {
-  /* ----- Navigation: hamburger-controlled drawer -------------- */
-  /* Below xl, #3355; = COMPACT_NAV_MEDIA_QUERY (Navigation.tsx). */
+  @media (max-width: 1279px) {
+    /* ----- Navigation: hamburger-controlled drawer -------------- */
+    /* Below xl, #3355; = COMPACT_NAV_MEDIA_QUERY (Navigation.tsx). */
 
-  .nav-hamburger {
-    display: inline-flex;
-  }
+    .nav-hamburger {
+      display: inline-flex;
+    }
 
-  /* The drawer pops out below the nav bar. Width 100% of the
+    /* The drawer pops out below the nav bar. Width 100% of the
      viewport so the user can tap any link without precise
      targeting. position:absolute pulls it out of the nav's
      flex line; the parent `.app-nav` provides the top anchor. */
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    gap: 0;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    box-shadow: var(--shadow-card);
-    margin-left: 0;
-    padding: var(--space-2);
-  }
-  .nav-links.is-open {
-    display: flex;
-  }
-  .nav-link {
-    /* Full-width tap targets — 44px touch height per Apple/Google
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 0;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      margin-left: 0;
+      padding: var(--space-2);
+    }
+    .nav-links.is-open {
+      display: flex;
+    }
+    .nav-link {
+      /* Full-width tap targets — 44px touch height per Apple/Google
        guidelines. The vertical padding is the load-bearing knob. */
-    padding: var(--space-3) var(--space-4);
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    font-size: 1rem;
-  }
+      padding: var(--space-3) var(--space-4);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      font-size: 1rem;
+    }
 
-  /* When the menu is OPEN, suppress the body shadow on the nav
+    /* When the menu is OPEN, suppress the body shadow on the nav
      so it looks like one continuous surface — the drawer's own
      shadow takes over. */
-  .app-nav.is-menu-open {
-    box-shadow: none;
-  }
+    .app-nav.is-menu-open {
+      box-shadow: none;
+    }
 
-  /* Theme toggle stays in the nav bar but moves AFTER the
+    /* Theme toggle stays in the nav bar but moves AFTER the
      hamburger so the order reads brand / hamburger / toggle. */
-  .nav-theme-toggle {
-    width: 2.75rem;
-    height: 2.75rem;
-    margin-left: var(--space-2);
+    .nav-theme-toggle {
+      width: 2.75rem;
+      height: 2.75rem;
+      margin-left: var(--space-2);
+    }
   }
-}
 
-@media (max-width: 768px) {
-  /* #759 — the right-hand indicator cluster (reviews + two-line XP
+  @media (max-width: 768px) {
+    /* #759 — the right-hand indicator cluster (reviews + two-line XP
      badge + avatar + theme toggle) plus the hamburger overflowed the
      375px viewport by a few px once the two-line XP badge (German
      "100 XP insgesamt") widened the row. Tighten the nav gap +
      horizontal padding at mobile so the cluster fits without hiding
      anything; pinned by the no-horizontal-scroll @375px gate. */
-  .app-nav {
-    gap: var(--space-3);
-    padding-left: var(--space-4);
-    padding-right: var(--space-4);
-  }
+    .app-nav {
+      gap: var(--space-3);
+      padding-left: var(--space-4);
+      padding-right: var(--space-4);
+    }
 
-  /* (The former generic mobile 44px button rule is gone: the shadcn
+    /* (The former generic mobile 44px button rule is gone: the shadcn
      Button base carries min-h-11 on every size at all viewports.) */
 
-  /* (The form-actions mobile stacking moved to the consumers as
+    /* (The form-actions mobile stacking moved to the consumers as
      max-[769px]: utilities, #2735.) */
 
-  /* ----- Settings: model-override + API-key rows stack -------- */
-  .api-key-row-input,
-  .model-override-row-input {
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--space-2);
-  }
-  .api-key-row-input input,
-  .model-override-row-input input {
-    width: 100%;
-  }
+    /* ----- Settings: model-override + API-key rows stack -------- */
+    .api-key-row-input,
+    .model-override-row-input {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-2);
+    }
+    .api-key-row-input input,
+    .model-override-row-input input {
+      width: 100%;
+    }
 
-  /* ----- Landing: title shrinks slightly, CTA full-width ------ */
-  .landing-page {
-    padding: var(--space-4) var(--space-4);
-  }
-  .landing-title {
-    font-size: 1.6rem;
-    line-height: 1.2;
-  }
-  .landing-cta {
-    width: 100%;
-    min-height: 44px;
-  }
-  .landing-lang-options {
-    /* Wrap language buttons onto two rows rather than overflow. */
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .landing-lang-btn {
-    min-height: 44px;
-    min-width: 44px;
-  }
+    /* ----- Landing: title shrinks slightly, CTA full-width ------ */
+    .landing-page {
+      padding: var(--space-4) var(--space-4);
+    }
+    .landing-title {
+      font-size: 1.6rem;
+      line-height: 1.2;
+    }
+    .landing-cta {
+      width: 100%;
+      min-height: 44px;
+    }
+    .landing-lang-options {
+      /* Wrap language buttons onto two rows rather than overflow. */
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .landing-lang-btn {
+      min-height: 44px;
+      min-width: 44px;
+    }
 
-  /* ----- Assessment: answer hit areas grow ------------------- */
-  .answer-option {
-    min-height: 44px;
-    padding: var(--space-3);
-  }
-  .assessment-page {
-    padding: var(--space-4) var(--space-4);
-  }
+    /* ----- Assessment: answer hit areas grow ------------------- */
+    .answer-option {
+      min-height: 44px;
+      padding: var(--space-3);
+    }
+    .assessment-page {
+      padding: var(--space-4) var(--space-4);
+    }
 
-  /* ----- Dashboard / Progress page padding shrinks ----------- */
-  .dashboard-page {
-    padding: var(--space-4) var(--space-3);
-  }
-  /* (The widget-card mobile padding moved into the shared
+    /* ----- Dashboard / Progress page padding shrinks ----------- */
+    .dashboard-page {
+      padding: var(--space-4) var(--space-3);
+    }
+    /* (The widget-card mobile padding moved into the shared
      DashboardCard as max-md:p-*; the old mobile title font-size
      override merely restated the base 1rem and was dropped.) */
 
-  /* ----- Tables overflow horizontally rather than the page --- */
-  .commit-table-wrap {
-    overflow-x: auto;
-    /* Indicate scrollability with a subtle scrollbar. */
-    -webkit-overflow-scrolling: touch;
-  }
-  .commit-table {
-    min-width: 32rem;
-  }
+    /* ----- Tables overflow horizontally rather than the page --- */
+    .commit-table-wrap {
+      overflow-x: auto;
+      /* Indicate scrollability with a subtle scrollbar. */
+      -webkit-overflow-scrolling: touch;
+    }
+    .commit-table {
+      min-width: 32rem;
+    }
 
-  /* ----- Step-evaluation metrics: single-column on narrow ---- */
-  .step-eval-metrics {
-    grid-template-columns: 1fr;
-  }
+    /* ----- Step-evaluation metrics: single-column on narrow ---- */
+    .step-eval-metrics {
+      grid-template-columns: 1fr;
+    }
 
-  /* ----- 9C: Session chat takes full available height -------- */
-  /* The chat card grows to fill the viewport height (minus nav
+    /* ----- 9C: Session chat takes full available height -------- */
+    /* The chat card grows to fill the viewport height (minus nav
      + page padding). The messages list scrolls vertically; the
      input row hugs the bottom of the card so the send button is
      always reachable without scrolling the page. */
-  .session-chat {
-    min-height: calc(100vh - 14rem);
-    padding: var(--space-3);
-    gap: var(--space-2);
-  }
-  .chat-messages {
-    flex: 1;
-    max-height: none;
-    /* No min-height — let the flex parent decide. */
-  }
-  .chat-input-row {
-    gap: var(--space-2);
-    align-items: stretch;
-  }
-  .chat-input-row textarea {
-    /* Two-row textarea — single thumb-reach typing. */
-    min-height: 3rem;
-    font-size: 16px;
-  }
-  /* (The send button's mobile min-width moved onto the Send
+    .session-chat {
+      min-height: calc(100vh - 14rem);
+      padding: var(--space-3);
+      gap: var(--space-2);
+    }
+    .chat-messages {
+      flex: 1;
+      max-height: none;
+      /* No min-height — let the flex parent decide. */
+    }
+    .chat-input-row {
+      gap: var(--space-2);
+      align-items: stretch;
+    }
+    .chat-input-row textarea {
+      /* Two-row textarea — single thumb-reach typing. */
+      min-height: 3rem;
+      font-size: 16px;
+    }
+    /* (The send button's mobile min-width moved onto the Send
      primitive itself as max-md:min-w-16; its 44px height comes
      from the shadcn Button base.) */
 
-  /* ----- 9C: CycleProgress horizontal scroll on cramped widths */
-  /* The 7-step grid drops labels at ≤720px (from 6A) but the 7
+    /* ----- 9C: CycleProgress horizontal scroll on cramped widths */
+    /* The 7-step grid drops labels at ≤720px (from 6A) but the 7
      numeric circles still demand ~280px to render comfortably.
      At extreme-narrow widths, switch to a single-row scrollable
      strip rather than crushing the circles. */
-  .cycle-steps {
-    grid-template-columns: repeat(7, minmax(2.4rem, 1fr));
-  }
-  .cycle-step-label {
-    display: none;
-  }
+    .cycle-steps {
+      grid-template-columns: repeat(7, minmax(2.4rem, 1fr));
+    }
+    .cycle-step-label {
+      display: none;
+    }
 
-  /* (9C thumb-reach modal sizing moved into the shared ModalCard
+    /* (9C thumb-reach modal sizing moved into the shared ModalCard
      component as max-md: utilities, #2729.) */
-}
+  }
 
-@media (max-width: 360px) {
-  /* Extreme-narrow safety net: shrink horizontal page padding
+  @media (max-width: 360px) {
+    /* Extreme-narrow safety net: shrink horizontal page padding
      and tighten the brand label so the hamburger + theme toggle
      don't push past the viewport. */
-  .app-nav {
-    padding: var(--space-2) var(--space-3);
-    gap: var(--space-2);
+    .app-nav {
+      padding: var(--space-2) var(--space-3);
+      gap: var(--space-2);
+    }
+    .dashboard-page,
+    .assessment-page,
+    .onboarding-page,
+    .landing-page {
+      padding-left: var(--space-3);
+      padding-right: var(--space-3);
+    }
   }
-  .dashboard-page,
-  .assessment-page,
-  .onboarding-page,
-  .landing-page {
-    padding-left: var(--space-3);
-    padding-right: var(--space-3);
-  }
-}
-
 } /* @layer legacy */
 
 /* ----- Mobile input floor (companion to the #1353 guard above) --

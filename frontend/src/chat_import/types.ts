@@ -12,35 +12,31 @@
  */
 
 export type ChatImportSource =
-    | "chatgpt"
-    | "claude"
-    | "gemini"
-    | "manual"
-    | "unknown";
+  "chatgpt" | "claude" | "gemini" | "manual" | "unknown";
 
 export type NormalizedRole = "user" | "assistant" | "system";
 
 export interface NormalizedMessage {
-    role: NormalizedRole;
-    content: string;
-    /** ISO 8601 string when the source carried a timestamp. */
-    timestamp?: string;
+  role: NormalizedRole;
+  content: string;
+  /** ISO 8601 string when the source carried a timestamp. */
+  timestamp?: string;
 }
 
 export interface NormalizedConversation {
-    source: ChatImportSource;
-    /** Human-readable title. Parsers derive from filename / first
-     * user message / source-specific title field when absent. */
-    title: string;
-    messages: NormalizedMessage[];
-    metadata: {
-        /** AI model name when carried in the source. */
-        model?: string;
-        /** Detected topic from the source. */
-        topic?: string;
-        /** ISO 8601 source creation timestamp when available. */
-        created_at?: string;
-    };
+  source: ChatImportSource;
+  /** Human-readable title. Parsers derive from filename / first
+   * user message / source-specific title field when absent. */
+  title: string;
+  messages: NormalizedMessage[];
+  metadata: {
+    /** AI model name when carried in the source. */
+    model?: string;
+    /** Detected topic from the source. */
+    topic?: string;
+    /** ISO 8601 source creation timestamp when available. */
+    created_at?: string;
+  };
 }
 
 /**
@@ -48,11 +44,11 @@ export interface NormalizedConversation {
  * produce many conversations from one file.
  */
 export interface BulkImportResult {
-    conversations: NormalizedConversation[];
-    /** Per-conversation parse warnings (skipped malformed entries,
-     * empty conversations, etc.). Not fatal — the conversations
-     * array still contains the parseable ones. */
-    warnings: string[];
+  conversations: NormalizedConversation[];
+  /** Per-conversation parse warnings (skipped malformed entries,
+   * empty conversations, etc.). Not fatal — the conversations
+   * array still contains the parseable ones. */
+  warnings: string[];
 }
 
 /**
@@ -61,11 +57,11 @@ export interface BulkImportResult {
  * back to a clear error message.
  */
 export class ChatImportParseError extends Error {
-    constructor(
-        message: string,
-        public readonly source?: ChatImportSource,
-    ) {
-        super(message);
-        this.name = "ChatImportParseError";
-    }
+  constructor(
+    message: string,
+    public readonly source?: ChatImportSource,
+  ) {
+    super(message);
+    this.name = "ChatImportParseError";
+  }
 }

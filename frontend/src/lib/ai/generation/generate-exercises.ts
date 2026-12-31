@@ -133,7 +133,9 @@ export async function generateExercises(
     : gate.passed;
   // #2355 — core cards ride the percentage distribution; extension cards get
   // their own budget and are appended after the balanced core set.
-  const coreCards = passed.filter((card): card is ValidCard => !isExtensionCard(card));
+  const coreCards = passed.filter(
+    (card): card is ValidCard => !isExtensionCard(card),
+  );
   const extCards = capExtensionCards(passed.filter(isExtensionCard)).cards;
   return {
     cards: [...balanceExercises(coreCards), ...extCards],

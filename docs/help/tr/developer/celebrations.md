@@ -2,7 +2,7 @@
 
 # Kutlama katmanı
 
-Kutlama katmanı (EXP-008, Aşama 55), mevcut mekanik takıbın
+Kutlama katmanı (EXP-008, Aşama 55), mevcut mekanik takibin
 üzerine duygusal geri bildirimi ekler. Yalnızca frontend'dedir
 ve her iki depolama modunda da çalışır.
 

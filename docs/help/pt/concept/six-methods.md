@@ -161,11 +161,11 @@ dominante é aquele com que as novas sessões começam. Mas:
   ciclo.
 - A **heurística de mudança de método** deteta estagnação
   (três sessões com compreensão estável + stress elevado) e
-  apresenta um banner "quer tentar [outro método]?" em ambos
+  apresenta um banner "Troca de método recomendada" em ambos
   os modos de armazenamento.
-- Pode **escolher manualmente** um método no botão de início
-  da página de Sessão. Útil quando sabe que o tópico requer
-  um método específico.
+- Para começar com um método específico, usa **Iniciar** num cartão em
+  **Prática espaçada** no painel: a sessão segue o método indicado no
+  cartão.
 
 A mudança de método é o objetivo, não a fidelidade ao método.
 Um aprendente que usou cinco dos seis métodos ao longo do seu

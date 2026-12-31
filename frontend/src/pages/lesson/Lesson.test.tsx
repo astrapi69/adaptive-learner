@@ -52,7 +52,7 @@ vi.mock("../../hooks/lesson/sources", () => ({
 // Real React state for exitOpen so clicking the footer pause re-renders
 // the page and opens the dialog, exactly as the real hook does.
 vi.mock("../../hooks/lesson/session/useLessonFlowControl", async () => {
-  const {useState} = await import("react");
+  const { useState } = await import("react");
   return {
     useLessonFlowControl: () => {
       const base = useLessonFlowControlMock();
@@ -71,7 +71,7 @@ vi.mock("../../hooks/lesson/session/useLessonFlowControl", async () => {
 // test variables: setAnswerable/setChecked trigger a re-render like the
 // real hook, so the two-phase Check→Next flow works under test.
 vi.mock("../../hooks/lesson/session/useLessonStepState", async () => {
-  const {useRef, useState} = await import("react");
+  const { useRef, useState } = await import("react");
   return {
     useLessonStepState: () => {
       const [answerable, setAnswerable] = useState(answerableValue);
@@ -84,7 +84,7 @@ vi.mock("../../hooks/lesson/session/useLessonStepState", async () => {
         setChecked,
         enteredReviewed: enteredReviewedValue,
         reviewedRaw: reviewedRawValue,
-        enterStateRef: useRef({current: null}),
+        enterStateRef: useRef({ current: null }),
       };
     },
   };
@@ -354,7 +354,7 @@ beforeEach(() => {
 
 function _readyWithSource(
   stepIndex: number,
-  step: typeof LESSON.steps[number] | null,
+  step: (typeof LESSON.steps)[number] | null,
   progressOverride = PROGRESS,
 ) {
   useLessonMock.mockReturnValue({
@@ -385,7 +385,8 @@ function _readyWithSource(
     setId: "language-fr-a1",
     lessonId: "astrapi69/adaptive-learner-content",
     runKey: step === null ? "x#y#z-summary" : "x#y#z",
-    position: step === null ? { index: 2, total: 2 } : { index: stepIndex, total: 2 },
+    position:
+      step === null ? { index: 2, total: 2 } : { index: stepIndex, total: 2 },
     isSummary: step === null,
     tallies: { correct: 0, total: 2 },
     goNext: vi.fn(),
@@ -509,7 +510,9 @@ describe("LessonPage: ready state rendering", () => {
     expect(screen.getByTestId("lesson-page")).toBeInTheDocument();
     expect(screen.getAllByTestId("lesson-step-intro")[0]).toBeInTheDocument();
     expect(screen.getAllByTestId("lesson-theory-body")[0]).toBeInTheDocument();
-    expect(screen.getByTestId("lesson-theory-body")).toHaveTextContent(/Welcome/);
+    expect(screen.getByTestId("lesson-theory-body")).toHaveTextContent(
+      /Welcome/,
+    );
   });
 
   // #2768 — mentor-mode Phase 2: the per-step note control renders for a
@@ -1830,7 +1833,9 @@ describe("LessonPage: theory opened from an exercise (#4168)", () => {
   /** The theory step intro as a ready source whose goNext is a spy. */
   function theorySourceWithSpy() {
     _readyWithSource(0, LESSON.steps[0]);
-    const base = (useLessonSourceMock.getMockImplementation() as () => object)();
+    const base = (
+      useLessonSourceMock.getMockImplementation() as () => object
+    )();
     const goNext = vi.fn();
     useLessonSourceMock.mockReturnValue({ ...base, goNext });
     return goNext;
@@ -1862,7 +1867,9 @@ describe("LessonPage: theory opened from an exercise (#4168)", () => {
   it("the footer forward button says where it leads", () => {
     readTheoryFromExercise();
     renderAtPath(VALID_PATH);
-    expect(screen.getByTestId("lesson-next")).toHaveTextContent("Back to exercise");
+    expect(screen.getByTestId("lesson-next")).toHaveTextContent(
+      "Back to exercise",
+    );
   });
 
   it("a theory step reached by plain navigation keeps the ordinary Next", () => {

@@ -64,10 +64,10 @@ export default function BulkDeleteLessonsModal({
       testId="bulk-delete-lessons-modal"
       widthClassName="max-w-md"
       closeLabel={t("common.cancel", "Cancel")}
-      title={t("content.lesson_delete.bulk_title", "Delete {n} lessons?").replace(
-        "{n}",
-        String(count),
-      )}
+      title={t(
+        "content.lesson_delete.bulk_title",
+        "Delete {n} lessons?",
+      ).replace("{n}", String(count))}
     >
       <p>
         {emptiesSet

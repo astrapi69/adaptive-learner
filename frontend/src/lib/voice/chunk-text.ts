@@ -23,14 +23,14 @@
 
 /** One speakable slice of a longer text. */
 export interface TextChunk {
-    /** The slice, spoken as its own utterance. */
-    text: string;
-    /**
-     * Absolute character offset of this slice within the original text. Added
-     * to an utterance-local ``charIndex`` it yields a boundary position in the
-     * original text's coordinates.
-     */
-    offset: number;
+  /** The slice, spoken as its own utterance. */
+  text: string;
+  /**
+   * Absolute character offset of this slice within the original text. Added
+   * to an utterance-local ``charIndex`` it yields a boundary position in the
+   * original text's coordinates.
+   */
+  offset: number;
 }
 
 /**
@@ -49,18 +49,18 @@ const SENTENCE_END = /[.!?…。！？;:]/;
  * belongs to the current chunk.
  */
 function findSplit(window: string): number {
-    // Prefer the last sentence end that is followed by whitespace, so an
-    // abbreviation ("z. B.") or a decimal ("1.5") does not split the text.
-    for (let i = window.length - 1; i > 0; i--) {
-        if (SENTENCE_END.test(window[i]) && /\s/.test(window[i + 1] ?? " ")) {
-            return i + 1;
-        }
+  // Prefer the last sentence end that is followed by whitespace, so an
+  // abbreviation ("z. B.") or a decimal ("1.5") does not split the text.
+  for (let i = window.length - 1; i > 0; i--) {
+    if (SENTENCE_END.test(window[i]) && /\s/.test(window[i + 1] ?? " ")) {
+      return i + 1;
     }
-    // Fall back to the last whitespace, so a chunk never ends mid-word.
-    for (let i = window.length - 1; i > 0; i--) {
-        if (/\s/.test(window[i])) return i + 1;
-    }
-    return -1;
+  }
+  // Fall back to the last whitespace, so a chunk never ends mid-word.
+  for (let i = window.length - 1; i > 0; i--) {
+    if (/\s/.test(window[i])) return i + 1;
+  }
+  return -1;
 }
 
 /**
@@ -79,28 +79,28 @@ function findSplit(window: string): number {
  * // [{text: "Erster Satz. ", offset: 0}, {text: "Zweiter Satz.", offset: 13}]
  */
 export function chunkText(
-    text: string,
-    maxLength: number = DEFAULT_CHUNK_SIZE,
+  text: string,
+  maxLength: number = DEFAULT_CHUNK_SIZE,
 ): TextChunk[] {
-    const budget = maxLength >= 1 ? maxLength : DEFAULT_CHUNK_SIZE;
-    if (!text) return [];
-    if (text.length <= budget) return [{ text, offset: 0 }];
+  const budget = maxLength >= 1 ? maxLength : DEFAULT_CHUNK_SIZE;
+  if (!text) return [];
+  if (text.length <= budget) return [{ text, offset: 0 }];
 
-    const chunks: TextChunk[] = [];
-    let start = 0;
-    while (start < text.length) {
-        if (text.length - start <= budget) {
-            chunks.push({ text: text.slice(start), offset: start });
-            break;
-        }
-        const window = text.slice(start, start + budget);
-        const split = findSplit(window);
-        // No sentence end and no whitespace: a single word longer than the
-        // budget. Cut it hard rather than blow the budget — the engine's own
-        // limit is what we are protecting against.
-        const end = start + (split > 0 ? split : budget);
-        chunks.push({ text: text.slice(start, end), offset: start });
-        start = end;
+  const chunks: TextChunk[] = [];
+  let start = 0;
+  while (start < text.length) {
+    if (text.length - start <= budget) {
+      chunks.push({ text: text.slice(start), offset: start });
+      break;
     }
-    return chunks;
+    const window = text.slice(start, start + budget);
+    const split = findSplit(window);
+    // No sentence end and no whitespace: a single word longer than the
+    // budget. Cut it hard rather than blow the budget — the engine's own
+    // limit is what we are protecting against.
+    const end = start + (split > 0 ? split : budget);
+    chunks.push({ text: text.slice(start, end), offset: start });
+    start = end;
+  }
+  return chunks;
 }

@@ -81,7 +81,7 @@
       "mode_badge_action": "Inhalte durchsuchen",
       "mode_badge_ai": "KI+Inhalte",
       "mode_badge_content": "Inhalte",
-      "mode_badge_tooltip_ai": "KI-Anbieter konfiguriert - Übungen nutzen KI für Distraktoren und Hinweise. Tippen, um Inhalte zu durchstöbern.",
+      "mode_badge_tooltip_ai": "KI-Anbieter konfiguriert - Übungen nutzen KI für falsche Antworten und Hinweise. Tippen, um Inhalte zu durchstöbern.",
       "mode_badge_tooltip_content": "Kein API-Schlüssel konfiguriert - nur vorgefertigte Inhalte. Schlüssel in den Einstellungen hinterlegen, um KI-Funktionen zu aktivieren.",
       "profile": "Dein Profil",
       "progress": "Fortschritt",
@@ -89,7 +89,9 @@
       "settings": "Einstellungen",
       "tab": {
         "content": "Inhalte"
-      }
+      },
+      "theme_to_dark": "Zum dunklen Farbschema wechseln",
+      "theme_to_light": "Zum hellen Farbschema wechseln"
     },
     "pwa": {
       "offline_dismiss": "Schließen",
@@ -257,7 +259,7 @@
       "mode_badge_action": "περιήγηση στο περιεχόμενο",
       "mode_badge_ai": "AI+Περιεχόμενο",
       "mode_badge_content": "Περιεχόμενο",
-      "mode_badge_tooltip_ai": "Πάροχος AI ρυθμισμένος - οι ασκήσεις χρησιμοποιούν AI για αποπροσανατολιστές και υποδείξεις. Πατήστε για περιήγηση.",
+      "mode_badge_tooltip_ai": "Πάροχος AI ρυθμισμένος - οι ασκήσεις χρησιμοποιούν AI για λανθασμένες απαντήσεις και υποδείξεις. Πατήστε για περιήγηση.",
       "mode_badge_tooltip_content": "Δεν έχει ρυθμιστεί κλειδί API - χρησιμοποιείται μόνο προκαθορισμένο περιεχόμενο. Προσθέστε κλειδί στις Ρυθμίσεις για να ενεργοποιήσετε τις λειτουργίες AI.",
       "profile": "Το προφίλ σου",
       "progress": "Πρόοδος",
@@ -265,7 +267,9 @@
       "settings": "Ρυθμίσεις",
       "tab": {
         "content": "Περιεχόμενο"
-      }
+      },
+      "theme_to_dark": "Αλλαγή σε σκούρο θέμα",
+      "theme_to_light": "Αλλαγή σε φωτεινό θέμα"
     },
     "pwa": {
       "offline_dismiss": "Κλείσιμο",
@@ -433,7 +437,7 @@
       "mode_badge_action": "browse content",
       "mode_badge_ai": "AI+Content",
       "mode_badge_content": "Content",
-      "mode_badge_tooltip_ai": "AI provider configured - exercises use AI for distractors + hints. Tap to browse content sets.",
+      "mode_badge_tooltip_ai": "AI provider configured - exercises use AI for wrong answers + hints. Tap to browse content sets.",
       "mode_badge_tooltip_content": "No API key configured - using pre-built content only. Add a key in Settings to enable AI features.",
       "profile": "Your profile",
       "progress": "Progress",
@@ -441,7 +445,9 @@
       "settings": "Settings",
       "tab": {
         "content": "Content"
-      }
+      },
+      "theme_to_dark": "Switch to dark theme",
+      "theme_to_light": "Switch to light theme"
     },
     "pwa": {
       "offline_dismiss": "Dismiss",
@@ -609,7 +615,7 @@
       "mode_badge_action": "explorar contenido",
       "mode_badge_ai": "IA+Contenido",
       "mode_badge_content": "Contenido",
-      "mode_badge_tooltip_ai": "Proveedor de IA configurado - los ejercicios usan IA para distractores y pistas. Pulsa para explorar los sets.",
+      "mode_badge_tooltip_ai": "Proveedor de IA configurado - los ejercicios usan IA para respuestas incorrectas y pistas. Pulsa para explorar los sets.",
       "mode_badge_tooltip_content": "Sin clave API configurada - solo contenido predefinido. Añade una clave en Ajustes para activar funciones de IA.",
       "profile": "Tu perfil",
       "progress": "Progreso",
@@ -617,7 +623,9 @@
       "settings": "Ajustes",
       "tab": {
         "content": "Contenido"
-      }
+      },
+      "theme_to_dark": "Cambiar al tema oscuro",
+      "theme_to_light": "Cambiar al tema claro"
     },
     "pwa": {
       "offline_dismiss": "Cerrar",
@@ -785,7 +793,7 @@
       "mode_badge_action": "parcourir le contenu",
       "mode_badge_ai": "IA+Contenu",
       "mode_badge_content": "Contenu",
-      "mode_badge_tooltip_ai": "Fournisseur IA configuré - les exercices utilisent l'IA pour les distracteurs et les indices. Touche pour parcourir les sets.",
+      "mode_badge_tooltip_ai": "Fournisseur IA configuré - les exercices utilisent l'IA pour les mauvaises réponses et les indices. Touche pour parcourir les sets.",
       "mode_badge_tooltip_content": "Aucune clé API configurée - uniquement le contenu pré-construit. Ajoute une clé dans les Paramètres pour activer les fonctions IA.",
       "profile": "Ton profil",
       "progress": "Progrès",
@@ -793,7 +801,9 @@
       "settings": "Paramètres",
       "tab": {
         "content": "Contenu"
-      }
+      },
+      "theme_to_dark": "Passer au thème sombre",
+      "theme_to_light": "Passer au thème clair"
     },
     "pwa": {
       "offline_dismiss": "Fermer",
@@ -961,7 +971,7 @@
       "mode_badge_action": "सामग्री ब्राउज़ करें",
       "mode_badge_ai": "AI+सामग्री",
       "mode_badge_content": "सामग्री",
-      "mode_badge_tooltip_ai": "AI प्रदाता कॉन्फ़िगर - अभ्यास डिस्ट्रैक्टर + संकेत के लिए AI का उपयोग करते हैं। सामग्री सेट देखने के लिए टैप करें।",
+      "mode_badge_tooltip_ai": "AI प्रदाता कॉन्फ़िगर - अभ्यास गलत उत्तर + संकेत के लिए AI का उपयोग करते हैं। सामग्री सेट देखने के लिए टैप करें।",
       "mode_badge_tooltip_content": "कोई API कुंजी कॉन्फ़िगर नहीं - केवल पूर्व-निर्मित सामग्री का उपयोग। AI सुविधाएँ सक्षम करने के लिए सेटिंग्स में कुंजी जोड़ें।",
       "profile": "आपकी प्रोफ़ाइल",
       "progress": "प्रगति",
@@ -969,7 +979,9 @@
       "settings": "सेटिंग्स",
       "tab": {
         "content": "सामग्री"
-      }
+      },
+      "theme_to_dark": "डार्क थीम पर जाएँ",
+      "theme_to_light": "लाइट थीम पर जाएँ"
     },
     "pwa": {
       "offline_dismiss": "खारिज करें",
@@ -1137,7 +1149,7 @@
       "mode_badge_action": "jelajahi konten",
       "mode_badge_ai": "AI+Konten",
       "mode_badge_content": "Konten",
-      "mode_badge_tooltip_ai": "Penyedia AI dikonfigurasi - latihan menggunakan AI untuk pengecoh + petunjuk. Ketuk untuk menjelajahi set konten.",
+      "mode_badge_tooltip_ai": "Penyedia AI dikonfigurasi - latihan menggunakan AI untuk jawaban salah + petunjuk. Ketuk untuk menjelajahi set konten.",
       "mode_badge_tooltip_content": "Tidak ada kunci API yang dikonfigurasi - hanya menggunakan konten siap pakai. Tambahkan kunci di Pengaturan untuk mengaktifkan fitur AI.",
       "profile": "Profil Anda",
       "progress": "Kemajuan",
@@ -1145,7 +1157,9 @@
       "settings": "Pengaturan",
       "tab": {
         "content": "Konten"
-      }
+      },
+      "theme_to_dark": "Beralih ke tema gelap",
+      "theme_to_light": "Beralih ke tema terang"
     },
     "pwa": {
       "offline_dismiss": "Tutup",
@@ -1321,7 +1335,9 @@
       "settings": "設定",
       "tab": {
         "content": "コンテンツ"
-      }
+      },
+      "theme_to_dark": "ダークテーマに切り替える",
+      "theme_to_light": "ライトテーマに切り替える"
     },
     "pwa": {
       "offline_dismiss": "閉じる",
@@ -1497,7 +1513,9 @@
       "settings": "설정",
       "tab": {
         "content": "콘텐츠"
-      }
+      },
+      "theme_to_dark": "다크 테마로 전환",
+      "theme_to_light": "라이트 테마로 전환"
     },
     "pwa": {
       "offline_dismiss": "닫기",
@@ -1665,7 +1683,7 @@
       "mode_badge_action": "explorar conteúdo",
       "mode_badge_ai": "IA+Conteúdo",
       "mode_badge_content": "Conteúdo",
-      "mode_badge_tooltip_ai": "Fornecedor de IA configurado - os exercícios usam IA para distratores e dicas. Toque para explorar os conjuntos.",
+      "mode_badge_tooltip_ai": "Fornecedor de IA configurado - os exercícios usam IA para respostas erradas e dicas. Toque para explorar os conjuntos.",
       "mode_badge_tooltip_content": "Sem chave API configurada - apenas conteúdo pré-construído. Adicione uma chave em Configurações para ativar as funcionalidades IA.",
       "profile": "Seu perfil",
       "progress": "Progresso",
@@ -1673,7 +1691,9 @@
       "settings": "Configurações",
       "tab": {
         "content": "Conteúdo"
-      }
+      },
+      "theme_to_dark": "Mudar para o tema escuro",
+      "theme_to_light": "Mudar para o tema claro"
     },
     "pwa": {
       "offline_dismiss": "Fechar",
@@ -1841,7 +1861,7 @@
       "mode_badge_action": "içeriğe göz at",
       "mode_badge_ai": "Yapay Zeka+İçerik",
       "mode_badge_content": "İçerik",
-      "mode_badge_tooltip_ai": "Yapay zeka sağlayıcısı yapılandırıldı - alıştırmalar dikkat dağıtıcılar ve ipuçları için yapay zeka kullanır. İçerik setlerine göz atmak için dokunun.",
+      "mode_badge_tooltip_ai": "Yapay zeka sağlayıcısı yapılandırıldı - alıştırmalar yanlış yanıtlar ve ipuçları için yapay zeka kullanır. İçerik setlerine göz atmak için dokunun.",
       "mode_badge_tooltip_content": "Yapılandırılmış API anahtarı yok - yalnızca hazır içerik kullanılıyor. Yapay zeka özelliklerini etkinleştirmek için Ayarlar'dan anahtar ekleyin.",
       "profile": "Profilin",
       "progress": "İlerleme",
@@ -1849,7 +1869,9 @@
       "settings": "Ayarlar",
       "tab": {
         "content": "İçerik"
-      }
+      },
+      "theme_to_dark": "Koyu temaya geç",
+      "theme_to_light": "Açık temaya geç"
     },
     "pwa": {
       "offline_dismiss": "Kapat",

@@ -23,10 +23,13 @@
  * Pure: the caller loads the lessons and the listing.
  */
 
-import {elementFormerKeysOf, elementIdentityKeysOf} from "../srs/element-identity";
-import {matchesExerciseIdentity} from "../srs/exercise-identity";
-import type {ContentLesson, UnservableReason} from "../../storage/types";
-import {_buildReviewStep, type ReviewSourceRow} from "./review-lesson";
+import {
+  elementFormerKeysOf,
+  elementIdentityKeysOf,
+} from "../srs/element-identity";
+import { matchesExerciseIdentity } from "../srs/exercise-identity";
+import type { ContentLesson, UnservableReason } from "../../storage/types";
+import { _buildReviewStep, type ReviewSourceRow } from "./review-lesson";
 
 /** Row ids to retire, per permanent reason. */
 export type UnservableRows = Record<UnservableReason, string[]>;
@@ -35,9 +38,11 @@ export type UnservableRows = Record<UnservableReason, string[]>;
 export type ElementRowRef = ReviewSourceRow;
 
 function holdsExercise(lesson: ContentLesson, exerciseId: string): boolean {
-    return lesson.steps.some(
-        (step) => step.exercise != null && matchesExerciseIdentity(step.exercise, exerciseId),
-    );
+  return lesson.steps.some(
+    (step) =>
+      step.exercise != null &&
+      matchesExerciseIdentity(step.exercise, exerciseId),
+  );
 }
 
 /**
@@ -50,14 +55,14 @@ function holdsExercise(lesson: ContentLesson, exerciseId: string): boolean {
  * whose key rule is not known here is no evidence, so it reaches.
  */
 function answerReachesRow(row: ElementRowRef, lesson: ContentLesson): boolean {
-    const exercise = _buildReviewStep(row, lesson)?.exercise;
-    if (!exercise) return true;
-    const identityKeys = elementIdentityKeysOf(exercise);
-    if (identityKeys === null) return true;
-    return (
-        identityKeys.includes(row.element_key) ||
-        (elementFormerKeysOf(exercise) ?? []).flat().includes(row.element_key)
-    );
+  const exercise = _buildReviewStep(row, lesson)?.exercise;
+  if (!exercise) return true;
+  const identityKeys = elementIdentityKeysOf(exercise);
+  if (identityKeys === null) return true;
+  return (
+    identityKeys.includes(row.element_key) ||
+    (elementFormerKeysOf(exercise) ?? []).flat().includes(row.element_key)
+  );
 }
 
 /**
@@ -74,23 +79,29 @@ function answerReachesRow(row: ElementRowRef, lesson: ContentLesson): boolean {
  * const {exercise_missing, lesson_missing, element_missing} = classifyUnservable(queue, lessons, listing);
  */
 export function classifyUnservable(
-    queue: readonly ElementRowRef[],
-    loadedLessons: ReadonlyMap<string, ContentLesson>,
-    listedLessons: readonly string[] | null,
-    awaitsRekey: (row: ElementRowRef, lesson: ContentLesson) => boolean = () => false,
+  queue: readonly ElementRowRef[],
+  loadedLessons: ReadonlyMap<string, ContentLesson>,
+  listedLessons: readonly string[] | null,
+  awaitsRekey: (row: ElementRowRef, lesson: ContentLesson) => boolean = () =>
+    false,
 ): UnservableRows {
-    const result: UnservableRows = {exercise_missing: [], lesson_missing: [], element_missing: []};
-    const listingIsEvidence = listedLessons !== null && listedLessons.length > 0;
-    for (const item of queue) {
-        const lesson = loadedLessons.get(item.lesson_id);
-        if (lesson) {
-            if (!holdsExercise(lesson, item.exercise_id)) result.exercise_missing.push(item.id);
-            else if (!answerReachesRow(item, lesson) && !awaitsRekey(item, lesson)) {
-                result.element_missing.push(item.id);
-            }
-        } else if (listingIsEvidence && !listedLessons.includes(item.lesson_id)) {
-            result.lesson_missing.push(item.id);
-        }
+  const result: UnservableRows = {
+    exercise_missing: [],
+    lesson_missing: [],
+    element_missing: [],
+  };
+  const listingIsEvidence = listedLessons !== null && listedLessons.length > 0;
+  for (const item of queue) {
+    const lesson = loadedLessons.get(item.lesson_id);
+    if (lesson) {
+      if (!holdsExercise(lesson, item.exercise_id))
+        result.exercise_missing.push(item.id);
+      else if (!answerReachesRow(item, lesson) && !awaitsRekey(item, lesson)) {
+        result.element_missing.push(item.id);
+      }
+    } else if (listingIsEvidence && !listedLessons.includes(item.lesson_id)) {
+      result.lesson_missing.push(item.id);
     }
-    return result;
+  }
+  return result;
 }

@@ -1,16 +1,16 @@
 import HelpLink from "../help/HelpLink";
 import MethodBadge from "./MethodBadge";
-import {Button} from "@/components/ui/button";
-import {useI18n} from "../../hooks/ui/useI18n";
-import type {LearningMethod} from "../../lib/constants";
+import { Button } from "@/components/ui/button";
+import { useI18n } from "../../hooks/ui/useI18n";
+import type { LearningMethod } from "../../lib/constants";
 
 interface MethodSwitchBannerProps {
-    /** Method the recommender suggests switching to. */
-    suggested: LearningMethod;
-    /** Optional rationale string from the backend recommender. */
-    reason?: string;
-    onAccept: () => void;
-    onDismiss: () => void;
+  /** Method the recommender suggests switching to. */
+  suggested: LearningMethod;
+  /** Optional rationale string from the backend recommender. */
+  reason?: string;
+  onAccept: () => void;
+  onDismiss: () => void;
 }
 
 /**
@@ -25,44 +25,50 @@ interface MethodSwitchBannerProps {
  * banner on then needs no UI changes.
  */
 export default function MethodSwitchBanner({
-    suggested,
-    reason,
-    onAccept,
-    onDismiss,
+  suggested,
+  reason,
+  onAccept,
+  onDismiss,
 }: MethodSwitchBannerProps) {
-    const {t} = useI18n();
-    return (
-        <aside
-            className="method-switch-banner"
-            data-testid="method-switch-banner"
-            role="status"
+  const { t } = useI18n();
+  return (
+    <aside
+      className="method-switch-banner"
+      data-testid="method-switch-banner"
+      role="status"
+    >
+      <header className="method-switch-banner-head">
+        <strong>
+          {t("session.switch_recommended", "Method switch recommended")}
+        </strong>
+        <HelpLink glossaryKey="feature_method_switch" />
+        <MethodBadge
+          method={suggested}
+          dot={false}
+          testId="method-switch-suggested"
+        />
+      </header>
+      <p className="method-switch-banner-body">
+        {reason ?? t("session.switch_recommended_subtitle")}
+      </p>
+      <div className="method-switch-actions">
+        <Button
+          variant="secondary"
+          type="button"
+          data-testid="method-switch-dismiss"
+          onClick={onDismiss}
         >
-            <header className="method-switch-banner-head">
-                <strong>{t("session.switch_recommended", "Method switch recommended")}</strong>
-                <HelpLink glossaryKey="feature_method_switch" />
-                <MethodBadge method={suggested} dot={false} testId="method-switch-suggested" />
-            </header>
-            <p className="method-switch-banner-body">
-                {reason ?? t("session.switch_recommended_subtitle")}
-            </p>
-            <div className="method-switch-actions">
-                <Button
-                    variant="secondary"
-                    type="button"
-                    data-testid="method-switch-dismiss"
-                    onClick={onDismiss}
-                >
-                    {t("session.switch_dismiss", "Keep current method")}
-                </Button>
-                <Button
-                    variant="default"
-                    type="button"
-                    data-testid="method-switch-accept"
-                    onClick={onAccept}
-                >
-                    {t("session.switch_accept", "Switch method")}
-                </Button>
-            </div>
-        </aside>
-    );
+          {t("session.switch_dismiss", "Keep current method")}
+        </Button>
+        <Button
+          variant="default"
+          type="button"
+          data-testid="method-switch-accept"
+          onClick={onAccept}
+        >
+          {t("session.switch_accept", "Switch method")}
+        </Button>
+      </div>
+    </aside>
+  );
 }

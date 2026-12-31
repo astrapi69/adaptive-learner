@@ -15,17 +15,20 @@ taşır.
 
 ## Depo güven seviyeleri
 
-Her ders seti, İçerik tarayıcısında güven seviyesi içeren bir kaynak
-rozeti gösterir. Bu rozet içerik kalitesiyle değil, **kökenle**
-ilgilidir:
+**İçerik > İçeriğim** altında, Izgara görünümünde, bağladığın bir
+depodan gelen set, güvenini gösteren bir rozet taşır. Rozet bir seviye
+numarası belirtmez. İçerik kalitesiyle değil, **kökenle** ilgilidir:
 
-- **Güven 0 - doğrulanmamış.** Otomatik denetimi (henüz) geçmemiş,
-  yeni bağlanmış bir depo.
-- **Güven 1 - teknik olarak doğrulanmış.** Depo en az bir ders içerir
-  ve çalıştırılabilir kod içermez. Denetim her eşitlemede yeniden
-  çalışır.
-- **Güven 3 - resmî olarak önerilen.** Resmî öneri listesinden, özenle
-  seçilmiş bir depo.
+- **Doğrulanmamış** (güven 0). Otomatik denetimi (henüz) geçmemiş, yeni
+  bağlanmış bir depo.
+- **Doğrulandı** (güven 1). Depo en az bir ders içerir ve
+  çalıştırılabilir kod içermez. Denetim her eşitlemede yeniden çalışır.
+- **Resmî** (güven 3). Resmî öneri listesinden, özenle seçilmiş bir
+  depo.
+- **Özel**. Kendi erişim token'ıyla eklediğin bir depo.
+
+Resmî depodan gelen setler böyle bir rozet taşımaz, yalnızca **Dahili**
+ya da **GitHub** rozetini taşır.
 
 Topluluk değerlendirmeleri (Güven 2) ve merkezi bir dizin henüz
 uygulanmadı.
@@ -43,8 +46,8 @@ Yapay zekâ denetimi, bir yapay zekâ sağlayıcısını doğrudan tarayıcıdan
 - **indirilmiş bir set** (denetim, yerel olarak önbelleğe alınmış
   kartlar üzerinde çalışır).
 
-Anahtar olmadan düğme görünür ama devre dışıdır; bir bildirim
-Ayarlar'a bağlantı verir.
+Anahtar olmadan düğme görünür ama devre dışıdır; araç ipucu,
+Ayarlar'da bir sağlayıcı yapılandırman gerektiğini söyler.
 
 **Ne gönderilir:** Denetim, yapay zekâ sağlayıcına setin kartlarını (her
 kartın kimliğini, ön yüzünü, arka yüzünü ve notlarını) setin kaynak
@@ -63,8 +66,9 @@ verir.
 
 ## Bir seti denetle - adım adım
 
-1. **İçerik tarayıcısını** aç ve indirilmiş bir set seç.
-2. **"Yapay zekâ ile denetle"** düğmesine tıkla.
+1. **İçerik > İçeriğim**'i aç ve **Izgara görünümüne** geç; liste
+   görünümünde denetim düğmesi yoktur.
+2. İndirilmiş bir sette **"Yapay zekâ ile denetle"** düğmesine tıkla.
 3. İletişim kutusu bir **maliyet tahmini** gösterir. Çalıştırmayı
    başlatmak için onu onayla.
 4. Kartlar **gruplar** halinde denetlenir; bir ilerleme çubuğu bunu
@@ -80,8 +84,8 @@ kısa bir **bekleme süresi** (yaklaşık bir dakika) vardır.
 
 ## Önerileri uygula (kendi setlerin)
 
-Kendi setlerini **İçerik > İçeriğim** altında denetlersin: oradaki her
-set satırı aynı **Yapay zekâ ile denetle** düğmesini taşır. Kendin
+Kendi setlerini **İçerik > İçe aktar** altında, **Derslerim** içinde
+denetlersin: oradaki her set aynı **Yapay zekâ ile denetle** düğmesini taşır. Kendin
 oluşturduğun bir set için rapor **Önerileri uygula** düğmesini taşır.
 Bu düğme, bir kart alanını (ön yüz, arka yüz, notlar) adlandıran her
 öneri için bir satır içeren bir tablo açar: ders, kart, alan, mevcut
@@ -109,7 +113,7 @@ notla devre dışıdır.
   bir ders revizyonuna ya da bir sorun kaydına yapıştırmak için
   kullanışlıdır.
 - **Rozet.** Denetlenmiş bir set, bir denetimin var olduğunu görebilmen
-  için İçerik tarayıcısında **"Yapay zekâ denetimli"** rozeti gösterir.
+  için Izgara görünümünde **Yapay zekâ denetimli** rozeti gösterir.
 
 Yapay zekâ **tavsiye niteliğindedir**: olası sorunları vurgular ama bir
 seti öğrenmeni, düzenlemeni ya da paylaşmanı asla engellemez. Karar

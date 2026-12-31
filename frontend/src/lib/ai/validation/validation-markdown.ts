@@ -8,6 +8,8 @@
  * doesn't break the table.
  */
 
+import { escapeMarkdownPipes } from "../../utils/markdown-escape";
+
 export interface ValidationMarkdownRow {
   lessonTitle: string;
   cardLabel: string;
@@ -26,7 +28,7 @@ export interface ValidationMarkdownHeaders {
 
 /** Escape a table cell: collapse newlines and escape pipes. */
 function cell(value: string): string {
-  return value.replace(/\r?\n/g, " ").replace(/\|/g, "\\|").trim();
+  return escapeMarkdownPipes(value.replace(/\r?\n/g, " ")).trim();
 }
 
 /**
@@ -58,7 +60,9 @@ export function buildValidationMarkdown(args: {
     return lines.join("\n");
   }
   const h = args.headers;
-  lines.push(`| ${h.lesson} | ${h.card} | ${h.field} | ${h.problem} | ${h.suggestion} |`);
+  lines.push(
+    `| ${h.lesson} | ${h.card} | ${h.field} | ${h.problem} | ${h.suggestion} |`,
+  );
   lines.push("| --- | --- | --- | --- | --- |");
   for (const row of args.rows) {
     lines.push(

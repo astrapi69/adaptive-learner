@@ -2,6 +2,7 @@
 
 Adaptive learning platform implementing the six-method learning model.
 Repository: https://github.com/astrapi69/adaptive-learner
+Goals (binding, ranked): docs/reference/GOALS.md
 Version: see backend/pyproject.toml (canonical source)
 Changelog: changelog/releases/vX.Y.Z.md per release
 Where the project stands: STATUS.md (generated, the one entry; every open issue: BOARD.md)
@@ -55,6 +56,7 @@ Full reference: .claude/rules/architecture.md
 2. git log --oneline -10
 3. make test (establish green baseline)
 4. Read this file + relevant .claude/rules/ per task
+5. Taking an issue from BOARD.md: first check it is not taken, then label it `status:in-progress` + `agent:<name>` (cc, ccw, oc); stopping unfinished: remove both (.claude/rules/ai-workflow/implementation-workflow.md)
 
 ## Data Model
 SQLAlchemy models in backend/app/models/__init__.py:
@@ -64,7 +66,7 @@ SessionRating, SessionNote, ProgressCommit, StepEvaluation, MethodSwitch,
 ImportedConversation, ImportedMessage, Subject, Tag, ProjectSubject,
 ProjectTag, UserXP, XpPurchase, Badge, UserBadge, UserStreak, AnkiCardSuggestion,
 StudyQuestion, LessonProgress, ElementError, SetRun, UserMission,
-SpeechRecording
+SpeechRecording, DueReview, ReviewRun
 Full spec: docs/adaptive-learner-project-reference.md
 
 ## Plugins (14 shipped)
@@ -110,7 +112,7 @@ scripts/               sync_versions, sync_i18n, verify_docs, ...
 - No --amend + force-push on open PRs
 
 ## Tests
-v2.19.0: backend 2981 + plugins 1161 + Vitest 13027 = 17169 tests
+v2.20.0: backend 3543 + plugins 1173 + Vitest 13550 = 18266 tests
 E2E: cd e2e && npx playwright test (separate from make test)
 Dexie-mode gate: make test-dexie-smoke (aggregated in make release-test)
 Current counts: docs/audits/current-coverage.md (canonical, do not duplicate)

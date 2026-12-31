@@ -12,15 +12,15 @@
  * as before.
  */
 
-import type {LessonMode} from "../../learning/lessonModePref";
+import type { LessonMode } from "../../learning/lessonModePref";
 
 /** The progress fields the decision depends on. */
 export interface ResumeModeRow {
-    status: string;
-    step_results?: Record<string, unknown> | null;
-    /** The mode of the run's last write; absent on rows from before it
-     *  was stored, which were practice runs. */
-    lesson_mode?: string | null;
+  status: string;
+  step_results?: Record<string, unknown> | null;
+  /** The mode of the run's last write; absent on rows from before it
+   *  was stored, which were practice runs. */
+  lesson_mode?: string | null;
 }
 
 /** Lifecycle states a run can be continued from. */
@@ -38,13 +38,13 @@ const CONTINUABLE = new Set(["in_progress", "paused"]);
  * ); // true
  */
 export function resumeModeConflict(
-    progress: ResumeModeRow | null,
-    mode: LessonMode,
+  progress: ResumeModeRow | null,
+  mode: LessonMode,
 ): boolean {
-    if (!progress || !CONTINUABLE.has(progress.status)) return false;
-    if (Object.keys(progress.step_results ?? {}).length === 0) return false;
-    const stored = progress.lesson_mode ?? "practice";
-    return stored !== mode && (stored === "exam" || mode === "exam");
+  if (!progress || !CONTINUABLE.has(progress.status)) return false;
+  if (Object.keys(progress.step_results ?? {}).length === 0) return false;
+  const stored = progress.lesson_mode ?? "practice";
+  return stored !== mode && (stored === "exam" || mode === "exam");
 }
 
 /** Why a stored run must start over instead of continuing (#3744, #3750). */
@@ -69,14 +69,14 @@ export type ResumeBlock = "mode_conflict" | "exam_single_sitting";
  * // "exam_single_sitting"
  */
 export function resumeBlock(
-    progress: ResumeModeRow | null,
-    mode: LessonMode,
-    atSummary: boolean,
+  progress: ResumeModeRow | null,
+  mode: LessonMode,
+  atSummary: boolean,
 ): ResumeBlock | null {
-    if (resumeModeConflict(progress, mode)) return "mode_conflict";
-    if (!progress || !CONTINUABLE.has(progress.status) || atSummary) return null;
-    if (Object.keys(progress.step_results ?? {}).length === 0) return null;
-    return mode === "exam" ? "exam_single_sitting" : null;
+  if (resumeModeConflict(progress, mode)) return "mode_conflict";
+  if (!progress || !CONTINUABLE.has(progress.status) || atSummary) return null;
+  if (Object.keys(progress.step_results ?? {}).length === 0) return null;
+  return mode === "exam" ? "exam_single_sitting" : null;
 }
 
 /**
@@ -90,6 +90,6 @@ export function resumeBlock(
  * runHasAnswer({status: "in_progress", step_results: {}}); // false
  */
 export function runHasAnswer(progress: ResumeModeRow | null): boolean {
-    if (!progress || progress.status === "completed") return false;
-    return Object.keys(progress.step_results ?? {}).length > 0;
+  if (!progress || progress.status === "completed") return false;
+  return Object.keys(progress.step_results ?? {}).length > 0;
 }

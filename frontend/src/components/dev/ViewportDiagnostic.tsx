@@ -295,7 +295,10 @@ const LINE_PX = 24;
  * directly, not inferred.
  */
 function elementAt(x: number, y: number): string {
-  if (typeof document === "undefined" || typeof document.elementFromPoint !== "function") {
+  if (
+    typeof document === "undefined" ||
+    typeof document.elementFromPoint !== "function"
+  ) {
     return "-";
   }
   try {
@@ -308,7 +311,9 @@ function elementAt(x: number, y: number): string {
 /** Where the fixed top chrome (``app-nav``) renders; ``-1`` when absent. */
 function chromeTop(): number {
   if (typeof document === "undefined") return -1;
-  const nav = document.querySelector('[data-testid="app-nav"]') ?? document.querySelector("nav");
+  const nav =
+    document.querySelector('[data-testid="app-nav"]') ??
+    document.querySelector("nav");
   return nav ? Math.round(nav.getBoundingClientRect().top) : -1;
 }
 
@@ -372,8 +377,7 @@ const OFFSET_STEP_PX = 24;
  * either channel. Plain address-bar / scroll jitter stays out.
  */
 function isSignificantTransition(prev: Snapshot, next: Snapshot): boolean {
-  const kbdFlipped =
-    prev.keyboardShrink >= 150 !== next.keyboardShrink >= 150;
+  const kbdFlipped = prev.keyboardShrink >= 150 !== next.keyboardShrink >= 150;
   const scaleMoved = prev.vvScale !== next.vvScale;
   const vvTopFlipped = (prev.vvOffsetTop !== 0) !== (next.vvOffsetTop !== 0);
   const winYFlipped = (prev.winScrollY !== 0) !== (next.winScrollY !== 0);
@@ -466,7 +470,9 @@ function actionsBody(mountTs: number): string {
   const lines = readVvLog()
     .filter(
       (entry) =>
-        (entry.kind === "click" || entry.kind === "focus" || entry.kind === "mark") &&
+        (entry.kind === "click" ||
+          entry.kind === "focus" ||
+          entry.kind === "mark") &&
         entry.ts >= mountTs,
     )
     .slice(-MAX_ACTION_LINES)
@@ -596,7 +602,9 @@ export default function ViewportDiagnostic() {
         deltaY: rectTop - y,
         atWinScrollY: Math.round(window.scrollY),
         atVvOffsetTop: vv ? Math.round(vv.offsetTop) : 0,
-        atKbd: Math.round(window.innerHeight - (vv ? vv.height : window.innerHeight)),
+        atKbd: Math.round(
+          window.innerHeight - (vv ? vv.height : window.innerHeight),
+        ),
         atScale: vv ? Math.round(vv.scale * 1000) / 1000 : 1,
         focus: describeFocused(),
         atVvHeight: Math.round(vv ? vv.height : window.innerHeight),
@@ -617,7 +625,12 @@ export default function ViewportDiagnostic() {
       };
       // eslint-disable-next-line no-console
       console.log("[vvdiag]", JSON.stringify(tap));
-      appendVvLogEntry({kind: "tap", ts: Date.now(), fix: activeFix(), ...tap});
+      appendVvLogEntry({
+        kind: "tap",
+        ts: Date.now(),
+        fix: activeFix(),
+        ...tap,
+      });
       lastTapRef.current = tap;
       const next = [tap, ...tapsRef.current].slice(0, MAX_TAPS);
       tapsRef.current = next;
@@ -644,7 +657,9 @@ export default function ViewportDiagnostic() {
         downTarget,
         mismatch: down && target !== downTarget ? 1 : 0,
         winY: Math.round(window.scrollY),
-        vvTop: window.visualViewport ? Math.round(window.visualViewport.offsetTop) : 0,
+        vvTop: window.visualViewport
+          ? Math.round(window.visualViewport.offsetTop)
+          : 0,
       });
     };
 
@@ -666,7 +681,9 @@ export default function ViewportDiagnostic() {
         vis,
         rootY: rootScrollTop(),
         vvTop: vv ? Math.round(vv.offsetTop) : 0,
-        kbd: Math.round(window.innerHeight - (vv ? vv.height : window.innerHeight)),
+        kbd: Math.round(
+          window.innerHeight - (vv ? vv.height : window.innerHeight),
+        ),
         room: scrollerRoom(),
       });
     };
@@ -683,7 +700,9 @@ export default function ViewportDiagnostic() {
       vv?.removeEventListener("resize", refresh);
       vv?.removeEventListener("scroll", refresh);
       window.removeEventListener("scroll", refresh);
-      window.removeEventListener("pointerdown", onPointerDown, { capture: true });
+      window.removeEventListener("pointerdown", onPointerDown, {
+        capture: true,
+      });
       window.removeEventListener("click", onClick, { capture: true });
       window.removeEventListener("focusin", onFocusIn, { capture: true });
     };

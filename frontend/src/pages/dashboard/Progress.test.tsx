@@ -8,14 +8,18 @@ import type { ProgressCommit, ProgressSummary } from "../../types";
 
 const mockNavigate = vi.fn();
 vi.mock("react-router", async () => {
-  const actual = await vi.importActual<typeof import("react-router")>("react-router");
+  const actual =
+    await vi.importActual<typeof import("react-router")>("react-router");
   return { ...actual, useNavigate: () => mockNavigate };
 });
 
 const apiProgress = vi.fn();
 const apiCommits = vi.fn();
 vi.mock("../../api/client", async () => {
-  const actual = await vi.importActual<typeof import("../../api/client")>("../../api/client");
+  const actual =
+    await vi.importActual<typeof import("../../api/client")>(
+      "../../api/client",
+    );
   return {
     ...actual,
     api: {
@@ -118,7 +122,9 @@ describe("Progress page", () => {
     localStorage.removeItem("adaptive-learner.project_id");
     renderProgress();
     await waitFor(() => {
-      expect(mockNavigate).toHaveBeenCalledWith("/onboarding", { replace: true });
+      expect(mockNavigate).toHaveBeenCalledWith("/onboarding", {
+        replace: true,
+      });
     });
   });
 
@@ -158,18 +164,24 @@ describe("Progress page", () => {
     ]);
     renderProgress();
     await screen.findByTestId("progress");
-    await waitFor(() => expect(screen.getByTestId("commit-notes-row-c-1")).toBeTruthy());
+    await waitFor(() =>
+      expect(screen.getByTestId("commit-notes-row-c-1")).toBeTruthy(),
+    );
     expect(screen.getByTestId("commit-notes-row-c-2")).toBeTruthy();
     // Read-only editor for each notes row renders the text.
     await waitFor(() => {
-      expect(screen.getByTestId("commit-notes-c-1-content").textContent?.toLowerCase()).toContain(
-        "plain legacy note",
-      );
+      expect(
+        screen
+          .getByTestId("commit-notes-c-1-content")
+          .textContent?.toLowerCase(),
+      ).toContain("plain legacy note");
     });
     await waitFor(() => {
-      expect(screen.getByTestId("commit-notes-c-2-content").textContent?.toLowerCase()).toContain(
-        "rich-text note",
-      );
+      expect(
+        screen
+          .getByTestId("commit-notes-c-2-content")
+          .textContent?.toLowerCase(),
+      ).toContain("rich-text note");
     });
   });
 
@@ -200,7 +212,10 @@ describe("Progress page", () => {
     renderProgress();
     const panel = await screen.findByTestId("progress-error");
     // #3374 - friendly status text, never the backend detail.
-    expect([panel.textContent?.includes("An internal error occurred."), panel.textContent?.includes("DB down")]).toEqual([true, false]);
+    expect([
+      panel.textContent?.includes("An internal error occurred."),
+      panel.textContent?.includes("DB down"),
+    ]).toEqual([true, false]);
   });
 
   // --- v0.5.0 / 8D step-evaluation insights -------------------------
@@ -232,8 +247,12 @@ describe("Progress page", () => {
     await screen.findByTestId("progress");
     expect(screen.getByTestId("step-eval-insights")).toBeInTheDocument();
     // 75% confidence.
-    expect(screen.getByTestId("step-eval-confidence").textContent).toContain("75%");
+    expect(screen.getByTestId("step-eval-confidence").textContent).toContain(
+      "75%",
+    );
     // Stickiest step at 120s → "2 min" formatting.
-    expect(screen.getByTestId("step-eval-stickiest").textContent).toContain("2 min");
+    expect(screen.getByTestId("step-eval-stickiest").textContent).toContain(
+      "2 min",
+    );
   });
 });

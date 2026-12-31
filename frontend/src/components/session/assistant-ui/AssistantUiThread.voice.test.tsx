@@ -8,31 +8,29 @@
  * composer WITHOUT crashing — i.e. ComposerMic resolved the composer runtime.
  */
 
-import {render, screen} from "@testing-library/react";
-import {describe, expect, it, vi} from "vitest";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 
 vi.mock("../../../storage", () => ({
-    getStorage: () => ({
-        session: {streamMessage: vi.fn(), getMessages: () => Promise.resolve([])},
-    }),
+  getStorage: () => ({
+    session: { streamMessage: vi.fn(), getMessages: () => Promise.resolve([]) },
+  }),
 }));
 
 // Force STT support so MicButton renders (happy-dom has no SpeechRecognition).
 vi.mock("../../../lib/voice/speech-recognition", async (importOriginal) => ({
-    ...(await importOriginal<object>()),
-    isSpeechRecognitionSupported: () => true,
+  ...(await importOriginal<object>()),
+  isSpeechRecognitionSupported: () => true,
 }));
 
 import AssistantUiThread from "./AssistantUiThread";
 
 describe("AssistantUiThread voice parity (Phase 3a, #1126)", () => {
-    it("mounts the dictation control inside the composer runtime context", () => {
-        // ComposerMic calls useComposerRuntime(); if it were mounted outside a
-        // composer context this render would throw. Reaching the assertion
-        // proves the mic is wired to the composer.
-        render(<AssistantUiThread sessionId="sess-1" />);
-        expect(
-            screen.getByTestId("mic-button-session-input"),
-        ).toBeInTheDocument();
-    });
+  it("mounts the dictation control inside the composer runtime context", () => {
+    // ComposerMic calls useComposerRuntime(); if it were mounted outside a
+    // composer context this render would throw. Reaching the assertion
+    // proves the mic is wired to the composer.
+    render(<AssistantUiThread sessionId="sess-1" />);
+    expect(screen.getByTestId("mic-button-session-input")).toBeInTheDocument();
+  });
 });

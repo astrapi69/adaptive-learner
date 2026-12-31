@@ -1698,6 +1698,12 @@ class SpeechRecordingOut(BaseModel):
 # --- ElementError (Phase 46B / EXP-007 / P-129) ----------------------------
 
 
+#: #4255 - where an element attempt was answered (the runner that recorded it).
+AttemptContextName = Literal[
+    "lesson", "review", "adaptive", "endless", "shuffle", "error_replay", "correction"
+]
+
+
 class ElementAttemptIn(BaseModel):
     """One element attempt - the unit the recording endpoint
     consumes. Multiple attempts per exercise (matching fans out
@@ -1757,6 +1763,26 @@ class ElementAttemptIn(BaseModel):
             "review interval (the inverse of the hint factor). The service "
             "stores the boost only when the attempt is also correct."
         ),
+    )
+    exercise_type: str | None = Field(
+        default=None,
+        max_length=64,
+        description=(
+            "#4255: the exercise type (matching, cloze, ...). Copied into "
+            "the due-review log, where the element row cannot supply it."
+        ),
+    )
+    context: AttemptContextName | None = Field(
+        default=None,
+        description=(
+            "#4255: where the answer was given. Copied into the due-review "
+            "log so retention can be compared between reviews and replays."
+        ),
+    )
+    review_run_id: str | None = Field(
+        default=None,
+        max_length=36,
+        description="#4255: the review run (review_runs.id) the answer belongs to.",
     )
 
 
@@ -1871,6 +1897,60 @@ class SetRunOut(BaseModel):
     content_version_at_start: str | None = None
     started_at: datetime
     closed_at: datetime | None = None
+
+
+class DueReviewOut(BaseModel):
+    """#4255 - one answer given while its element was due."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    user_id: str
+    set_id: str
+    set_version: str | None = None
+    run_id: int
+    lesson_id: str
+    exercise_id: str
+    exercise_type: str | None = None
+    element_key: str
+    direction: str
+    element_type: str
+    context: str | None = None
+    review_run_id: str | None = None
+    answered_at: datetime
+    due_at: datetime
+    interval_days: float
+    overdue_days: float
+    correct: bool
+    hint_used: bool
+    exam: bool
+    prev_hint_used: bool
+    prev_exam: bool
+    streak_before: int
+    error_count_before: int
+    attempt_count_before: int
+    lesson_seconds_before: int
+    app_version: str
+
+
+class ReviewRunTimeIn(BaseModel):
+    """#4255 - seconds to add to a review run; creates the run on first use."""
+
+    set_id: str = Field(..., min_length=1, max_length=120)
+    seconds: int = Field(..., ge=0, le=86_400)
+
+
+class ReviewRunOut(BaseModel):
+    """#4255 - the time of one review run."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    user_id: str
+    set_id: str
+    started_at: datetime
+    seconds: int
+    updated_at: datetime
 
 
 class AttemptRecordOut(BaseModel):

@@ -92,11 +92,14 @@ export const SUPPORTED_EXTENSIONS: readonly string[] = [
  *  rendering - exactly the silent mis-rendering the engine contract
  *  (E-EXT-UNSUPPORTED) forbids. Refuse loudly, naming what is missing. */
 function unsupportedExtensionErrors(value: unknown): string[] {
-  const declared = (value as { requires_extensions?: unknown }).requires_extensions;
+  const declared = (value as { requires_extensions?: unknown })
+    .requires_extensions;
   if (!Array.isArray(declared)) return [];
   return declared
     .filter((entry): entry is string => typeof entry === "string")
-    .filter((entry) => !SUPPORTED_EXTENSIONS.includes(entry.split("@")[0] ?? entry))
+    .filter(
+      (entry) => !SUPPORTED_EXTENSIONS.includes(entry.split("@")[0] ?? entry),
+    )
     .map(
       (entry) =>
         `/requires_extensions: this app does not support extension '${entry}' - the lesson is refused instead of mis-rendered`,
@@ -121,7 +124,10 @@ function undeclaredExtensionErrors(value: unknown): string[] {
   };
   const steps = Array.isArray(lesson.steps) ? lesson.steps : [];
   const declared = new Set(
-    (Array.isArray(lesson.requires_extensions) ? lesson.requires_extensions : [])
+    (Array.isArray(lesson.requires_extensions)
+      ? lesson.requires_extensions
+      : []
+    )
       .filter((entry): entry is string => typeof entry === "string")
       .map((entry) => entry.split("@")[0] ?? entry),
   );

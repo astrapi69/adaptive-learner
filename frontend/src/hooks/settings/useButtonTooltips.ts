@@ -19,20 +19,20 @@
  * subscribed component re-renders in lockstep.
  */
 
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "adaptive-learner.button_tooltips_enabled";
 const EVENT_NAME = "adaptive-learner:button-tooltips-changed";
 
 function readPreference(): boolean {
-    if (typeof localStorage === "undefined") return true;
-    try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw === null) return true;
-        return raw !== "false";
-    } catch {
-        return true;
-    }
+  if (typeof localStorage === "undefined") return true;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw === null) return true;
+    return raw !== "false";
+  } catch {
+    return true;
+  }
 }
 
 /**
@@ -41,35 +41,35 @@ function readPreference(): boolean {
  * Settings toggle.
  */
 export function useButtonTooltips(): boolean {
-    const [enabled, setEnabled] = useState<boolean>(() => readPreference());
+  const [enabled, setEnabled] = useState<boolean>(() => readPreference());
 
-    useEffect(() => {
-        // Some test environments stub ``window`` without
-        // ``addEventListener`` (e.g. the MicButton suite swaps
-        // it for a SpeechRecognition stub). Bail out cleanly
-        // instead of crashing the host component.
-        if (
-            typeof window === "undefined" ||
-            typeof window.addEventListener !== "function"
-        ) {
-            return;
-        }
-        const handler = () => setEnabled(readPreference());
-        window.addEventListener(EVENT_NAME, handler);
-        // Cross-tab sync via the storage event.
-        const storageHandler = (e: StorageEvent) => {
-            if (e.key === STORAGE_KEY) {
-                setEnabled(readPreference());
-            }
-        };
-        window.addEventListener("storage", storageHandler);
-        return () => {
-            window.removeEventListener(EVENT_NAME, handler);
-            window.removeEventListener("storage", storageHandler);
-        };
-    }, []);
+  useEffect(() => {
+    // Some test environments stub ``window`` without
+    // ``addEventListener`` (e.g. the MicButton suite swaps
+    // it for a SpeechRecognition stub). Bail out cleanly
+    // instead of crashing the host component.
+    if (
+      typeof window === "undefined" ||
+      typeof window.addEventListener !== "function"
+    ) {
+      return;
+    }
+    const handler = () => setEnabled(readPreference());
+    window.addEventListener(EVENT_NAME, handler);
+    // Cross-tab sync via the storage event.
+    const storageHandler = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY) {
+        setEnabled(readPreference());
+      }
+    };
+    window.addEventListener("storage", storageHandler);
+    return () => {
+      window.removeEventListener(EVENT_NAME, handler);
+      window.removeEventListener("storage", storageHandler);
+    };
+  }, []);
 
-    return enabled;
+  return enabled;
 }
 
 /**
@@ -78,12 +78,12 @@ export function useButtonTooltips(): boolean {
  * re-render immediately (no full reload required).
  */
 export function setButtonTooltipsEnabled(value: boolean): void {
-    try {
-        localStorage.setItem(STORAGE_KEY, value ? "true" : "false");
-    } catch {
-        /* localStorage unavailable — best effort */
-    }
-    window.dispatchEvent(new CustomEvent(EVENT_NAME, {detail: {value}}));
+  try {
+    localStorage.setItem(STORAGE_KEY, value ? "true" : "false");
+  } catch {
+    /* localStorage unavailable — best effort */
+  }
+  window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: { value } }));
 }
 
 /**
@@ -99,9 +99,11 @@ export function setButtonTooltipsEnabled(value: boolean): void {
  *     </button>
  */
 export function useTooltipProps(label: string): {
-    "aria-label": string;
-    title?: string;
+  "aria-label": string;
+  title?: string;
 } {
-    const enabled = useButtonTooltips();
-    return enabled ? {"aria-label": label, title: label} : {"aria-label": label};
+  const enabled = useButtonTooltips();
+  return enabled
+    ? { "aria-label": label, title: label }
+    : { "aria-label": label };
 }

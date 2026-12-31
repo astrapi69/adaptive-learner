@@ -53,7 +53,9 @@ export default function ContentContributionsSection({
             key={c.github_url}
             className="content-contribution-row flex flex-wrap items-center gap-3 rounded-md border border-border bg-card p-3"
           >
-            <span className="content-contribution-title font-medium">{c.title}</span>
+            <span className="content-contribution-title font-medium">
+              {c.title}
+            </span>
             <span className="content-contribution-date text-sm text-muted-foreground">
               {c.shared_at.slice(0, 10)}
             </span>

@@ -55,6 +55,7 @@ function renderSection(onCreateLesson = vi.fn()) {
       onEdit={vi.fn()}
       onExportJson={vi.fn()}
       onExportSet={vi.fn()}
+      onSendSet={vi.fn()}
       onShare={vi.fn()}
       onDelete={vi.fn()}
       onPlayLessonFile={vi.fn()}
@@ -68,7 +69,9 @@ function renderSection(onCreateLesson = vi.fn()) {
       onToggleSelectMode={vi.fn()}
       onToggleSelect={vi.fn()}
       onOpenCombine={vi.fn()}
-    />, { wrapper: DexieFeatureWrapper });
+    />,
+    { wrapper: DexieFeatureWrapper },
+  );
   return onCreateLesson;
 }
 
@@ -102,6 +105,7 @@ describe("MyLessonsSection create entry (#3007)", () => {
         onEdit={vi.fn()}
         onExportJson={vi.fn()}
         onExportSet={vi.fn()}
+        onSendSet={vi.fn()}
         onShare={vi.fn()}
         onDelete={vi.fn()}
         onPlayLessonFile={vi.fn()}
@@ -115,7 +119,9 @@ describe("MyLessonsSection create entry (#3007)", () => {
         onToggleSelectMode={vi.fn()}
         onToggleSelect={vi.fn()}
         onOpenCombine={vi.fn()}
-      />, { wrapper: DexieFeatureWrapper });
+      />,
+      { wrapper: DexieFeatureWrapper },
+    );
     expect(screen.getByTestId("my-lessons-create")).toBeInTheDocument();
   });
 });
@@ -137,6 +143,7 @@ describe("MyLessonsSection origin badges (#3933)", () => {
         onEdit={vi.fn()}
         onExportJson={vi.fn()}
         onExportSet={vi.fn()}
+        onSendSet={vi.fn()}
         onShare={vi.fn()}
         onDelete={vi.fn()}
         onPlayLessonFile={vi.fn()}
@@ -150,7 +157,9 @@ describe("MyLessonsSection origin badges (#3933)", () => {
         onToggleSelectMode={vi.fn()}
         onToggleSelect={vi.fn()}
         onOpenCombine={vi.fn()}
-      />, { wrapper: DexieFeatureWrapper });
+      />,
+      { wrapper: DexieFeatureWrapper },
+    );
     const badge = screen.getByTestId("my-lesson-my-lesson-1-badge");
     expect(badge).toBeInTheDocument();
     expect(badge).toHaveTextContent("Your lesson");
@@ -165,6 +174,7 @@ describe("MyLessonsSection origin badges (#3933)", () => {
         onEdit={vi.fn()}
         onExportJson={vi.fn()}
         onExportSet={vi.fn()}
+        onSendSet={vi.fn()}
         onShare={vi.fn()}
         onDelete={vi.fn()}
         onPlayLessonFile={vi.fn()}
@@ -178,10 +188,85 @@ describe("MyLessonsSection origin badges (#3933)", () => {
         onToggleSelectMode={vi.fn()}
         onToggleSelect={vi.fn()}
         onOpenCombine={vi.fn()}
-      />, { wrapper: DexieFeatureWrapper });
+      />,
+      { wrapper: DexieFeatureWrapper },
+    );
     const badge = screen.getByTestId("my-lesson-my-lesson-1-badge");
     expect(badge).toBeInTheDocument();
     expect(badge).toHaveTextContent("Your edit");
+  });
+});
+
+describe("MyLessonsSection origin label + lesson count (#4340)", () => {
+  it("labels a self-authored lesson 'created by you' and uses singular 'lesson'", () => {
+    render(
+      <MyLessonsSection
+        userSets={[entry({ domain: "authored", lesson_count: 1 })]}
+        communitySharingEnabled={false}
+        onOpen={vi.fn()}
+        onEdit={vi.fn()}
+        onExportJson={vi.fn()}
+        onExportSet={vi.fn()}
+        onSendSet={vi.fn()}
+        onShare={vi.fn()}
+        onDelete={vi.fn()}
+        onPlayLessonFile={vi.fn()}
+        onEditLessonFile={vi.fn()}
+        onRequestDeleteLesson={vi.fn()}
+        onRequestBulkDeleteLesson={vi.fn()}
+        onCreateLesson={vi.fn()}
+        selectMode={false}
+        selectedCount={0}
+        isSelected={() => false}
+        onToggleSelectMode={vi.fn()}
+        onToggleSelect={vi.fn()}
+        onOpenCombine={vi.fn()}
+      />,
+      { wrapper: DexieFeatureWrapper },
+    );
+    expect(
+      screen.getByText(/FR · 1 lesson · created by you/),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/from analysis/)).toBeNull();
+    expect(screen.queryByText(/1 lessons/)).toBeNull();
+  });
+
+  it("shows plural 'lessons' for a two-lesson self-authored set", () => {
+    render(
+      <MyLessonsSection
+        userSets={[entry({ domain: "authored", lesson_count: 2 })]}
+        communitySharingEnabled={false}
+        onOpen={vi.fn()}
+        onEdit={vi.fn()}
+        onExportJson={vi.fn()}
+        onExportSet={vi.fn()}
+        onSendSet={vi.fn()}
+        onShare={vi.fn()}
+        onDelete={vi.fn()}
+        onPlayLessonFile={vi.fn()}
+        onEditLessonFile={vi.fn()}
+        onRequestDeleteLesson={vi.fn()}
+        onRequestBulkDeleteLesson={vi.fn()}
+        onCreateLesson={vi.fn()}
+        selectMode={false}
+        selectedCount={0}
+        isSelected={() => false}
+        onToggleSelectMode={vi.fn()}
+        onToggleSelect={vi.fn()}
+        onOpenCombine={vi.fn()}
+      />,
+      { wrapper: DexieFeatureWrapper },
+    );
+    expect(
+      screen.getByText(/FR · 2 lessons · created by you/),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps 'from analysis' and singular 'lesson' for an analysis-origin lesson", () => {
+    renderSection();
+    expect(
+      screen.getByText(/FR · 1 lesson · from analysis/),
+    ).toBeInTheDocument();
   });
 });
 
@@ -198,6 +283,7 @@ describe("MyLessonsSection AI check (AIV-07, #3060)", () => {
         onEdit={vi.fn()}
         onExportJson={vi.fn()}
         onExportSet={vi.fn()}
+        onSendSet={vi.fn()}
         onShare={vi.fn()}
         onDelete={vi.fn()}
         onPlayLessonFile={vi.fn()}
@@ -213,7 +299,9 @@ describe("MyLessonsSection AI check (AIV-07, #3060)", () => {
         onToggleSelectMode={vi.fn()}
         onToggleSelect={vi.fn()}
         onOpenCombine={vi.fn()}
-      />, { wrapper: DexieFeatureWrapper });
+      />,
+      { wrapper: DexieFeatureWrapper },
+    );
   }
 
   it("renders the check button per own set and hands the entry to the host", () => {
@@ -222,11 +310,16 @@ describe("MyLessonsSection AI check (AIV-07, #3060)", () => {
     const button = screen.getByTestId(`my-lesson-${entry().id}-ai-check`);
     expect(button).toBeEnabled();
     fireEvent.click(button);
-    expect(onAiCheck).toHaveBeenCalledWith(expect.objectContaining({ id: entry().id }));
+    expect(onAiCheck).toHaveBeenCalledWith(
+      expect.objectContaining({ id: entry().id }),
+    );
   });
 
   it("stays visible but disabled with the reason when the check is unavailable", () => {
-    renderWithAiCheck({ onAiCheck: vi.fn(), aiCheckDisabledReason: "API key required." });
+    renderWithAiCheck({
+      onAiCheck: vi.fn(),
+      aiCheckDisabledReason: "API key required.",
+    });
     const button = screen.getByTestId(`my-lesson-${entry().id}-ai-check`);
     expect(button).toBeDisabled();
     expect(button).toHaveAttribute("title", "API key required.");

@@ -1,4 +1,4 @@
-import {useEffect, useRef, type RefObject} from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
 /**
  * Elements that can receive keyboard focus. ``tabindex="-1"`` is
@@ -6,24 +6,24 @@ import {useEffect, useRef, type RefObject} from "react";
  * only their single active tab stop to the focus trap.
  */
 const FOCUSABLE_SELECTOR = [
-    "a[href]",
-    "button:not([disabled])",
-    "input:not([disabled])",
-    "select:not([disabled])",
-    "textarea:not([disabled])",
-    '[contenteditable="true"]',
-    '[tabindex]:not([tabindex="-1"])',
+  "a[href]",
+  "button:not([disabled])",
+  "input:not([disabled])",
+  "select:not([disabled])",
+  "textarea:not([disabled])",
+  '[contenteditable="true"]',
+  '[tabindex]:not([tabindex="-1"])',
 ].join(",");
 
 function focusableWithin(container: HTMLElement): HTMLElement[] {
-    return Array.from(
-        container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
-    );
+  return Array.from(
+    container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+  );
 }
 
 export interface UseDialogFocusOptions {
-    /** Whether the dialog is currently open / mounted. */
-    open: boolean;
+  /** Whether the dialog is currently open / mounted. */
+  open: boolean;
 }
 
 /**
@@ -57,67 +57,67 @@ export interface UseDialogFocusOptions {
  * // <div ref={dialogRef} role="dialog" aria-modal="true"> … </div>
  */
 export function useDialogFocus(
-    ref: RefObject<HTMLElement | null>,
-    {open}: UseDialogFocusOptions,
+  ref: RefObject<HTMLElement | null>,
+  { open }: UseDialogFocusOptions,
 ): void {
-    const triggerRef = useRef<HTMLElement | null>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
 
-    useEffect(() => {
-        if (!open) return;
-        const dialog = ref.current;
-        if (!dialog) return;
+  useEffect(() => {
+    if (!open) return;
+    const dialog = ref.current;
+    if (!dialog) return;
 
-        // Remember the trigger so focus can return to it on close.
-        // Only capture an element OUTSIDE the dialog so a stray
-        // autoFocus or a StrictMode re-run cannot overwrite it with an
-        // in-dialog element.
-        const active = document.activeElement;
-        if (active instanceof HTMLElement && !dialog.contains(active)) {
-            triggerRef.current = active;
+    // Remember the trigger so focus can return to it on close.
+    // Only capture an element OUTSIDE the dialog so a stray
+    // autoFocus or a StrictMode re-run cannot overwrite it with an
+    // in-dialog element.
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && !dialog.contains(active)) {
+      triggerRef.current = active;
+    }
+
+    const preferred = dialog.querySelector<HTMLElement>("[data-autofocus]");
+    const initial = preferred ?? focusableWithin(dialog)[0] ?? dialog;
+    if (initial === dialog && !dialog.hasAttribute("tabindex")) {
+      dialog.setAttribute("tabindex", "-1");
+    }
+    // ``preventScroll`` is load-bearing on iOS Safari (#593): a
+    // programmatic ``.focus()`` scrolls the target into view, and
+    // with a sticky app header that scroll jank can leave the
+    // header visually wedged / unresponsive. We never want focus
+    // management to move the viewport.
+    initial.focus({ preventScroll: true });
+
+    function handleKeyDown(event: KeyboardEvent): void {
+      const node = ref.current;
+      if (event.key !== "Tab" || !node) return;
+      const focusables = focusableWithin(node);
+      if (focusables.length === 0) {
+        event.preventDefault();
+        node.focus({ preventScroll: true });
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const current = document.activeElement;
+      if (event.shiftKey) {
+        if (current === first || !node.contains(current)) {
+          event.preventDefault();
+          last.focus({ preventScroll: true });
         }
+      } else if (current === last || !node.contains(current)) {
+        event.preventDefault();
+        first.focus({ preventScroll: true });
+      }
+    }
 
-        const preferred = dialog.querySelector<HTMLElement>("[data-autofocus]");
-        const initial = preferred ?? focusableWithin(dialog)[0] ?? dialog;
-        if (initial === dialog && !dialog.hasAttribute("tabindex")) {
-            dialog.setAttribute("tabindex", "-1");
-        }
-        // ``preventScroll`` is load-bearing on iOS Safari (#593): a
-        // programmatic ``.focus()`` scrolls the target into view, and
-        // with a sticky app header that scroll jank can leave the
-        // header visually wedged / unresponsive. We never want focus
-        // management to move the viewport.
-        initial.focus({preventScroll: true});
-
-        function handleKeyDown(event: KeyboardEvent): void {
-            const node = ref.current;
-            if (event.key !== "Tab" || !node) return;
-            const focusables = focusableWithin(node);
-            if (focusables.length === 0) {
-                event.preventDefault();
-                node.focus({preventScroll: true});
-                return;
-            }
-            const first = focusables[0];
-            const last = focusables[focusables.length - 1];
-            const current = document.activeElement;
-            if (event.shiftKey) {
-                if (current === first || !node.contains(current)) {
-                    event.preventDefault();
-                    last.focus({preventScroll: true});
-                }
-            } else if (current === last || !node.contains(current)) {
-                event.preventDefault();
-                first.focus({preventScroll: true});
-            }
-        }
-
-        dialog.addEventListener("keydown", handleKeyDown);
-        return () => {
-            dialog.removeEventListener("keydown", handleKeyDown);
-            const trigger = triggerRef.current;
-            if (trigger && document.contains(trigger)) {
-                trigger.focus({preventScroll: true});
-            }
-        };
-    }, [open, ref]);
+    dialog.addEventListener("keydown", handleKeyDown);
+    return () => {
+      dialog.removeEventListener("keydown", handleKeyDown);
+      const trigger = triggerRef.current;
+      if (trigger && document.contains(trigger)) {
+        trigger.focus({ preventScroll: true });
+      }
+    };
+  }, [open, ref]);
 }

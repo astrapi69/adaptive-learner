@@ -33,7 +33,10 @@ import type { ReactNode } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { readDisclosureOpen, writeDisclosureOpen } from "@/lib/settings/disclosurePref";
+import {
+  readDisclosureOpen,
+  writeDisclosureOpen,
+} from "@/lib/settings/disclosurePref";
 import FormHint from "@/shared/forms/FormHint";
 
 export interface SettingsDisclosureProps {
@@ -60,7 +63,9 @@ export function SettingsDisclosure({
   children,
 }: SettingsDisclosureProps) {
   const bodyId = useId();
-  const [open, setOpen] = useState<boolean>(() => readDisclosureOpen(storageKey, defaultOpen));
+  const [open, setOpen] = useState<boolean>(() =>
+    readDisclosureOpen(storageKey, defaultOpen),
+  );
 
   const handleToggle = () => {
     const next = !open;

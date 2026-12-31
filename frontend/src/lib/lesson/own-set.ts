@@ -10,9 +10,9 @@
  * if (isOwnEditableSet(source, setId)) showMentorAffordances();
  */
 
-import {USER_GENERATED_SOURCE} from "../../storage/types";
+import { USER_GENERATED_SOURCE } from "../../storage/types";
 
 /** True when the set is user-generated and editable in the lesson editor. */
 export function isOwnEditableSet(source: string, setId: string): boolean {
-    return source === USER_GENERATED_SOURCE && !setId.startsWith("analysis-");
+  return source === USER_GENERATED_SOURCE && !setId.startsWith("analysis-");
 }

@@ -88,7 +88,7 @@ class ContentSetAsset(BaseModel):
     """
     size_kb: int = Field(..., ge=1, le=500, title="Size Kb")
     """
-    Declared file size in KiB (used by the validator + the downloader's progress reporting). The downloader rejects assets whose actual byte length exceeds ``size_kb * 1024`` by more than 10 percent - keeps content authors honest.
+    Declared file size in KiB, 1 to 500 per file. It states the file's real size: a consumer may refuse an asset that is larger than declared.
     """
 
 
@@ -210,7 +210,7 @@ class ContentSet(BaseModel):
     )
     assets: list[ContentSetAsset] = Field([], max_length=500, title="Assets", validate_default=True)
     """
-    Phase 54 / v1.37.0 - optional list of binary assets (images, audio) the set bundles. Each entry declares a relative path inside ``assets/`` and the expected size in KiB. The downloader fetches every declared asset alongside the lesson JSON; the cache stores them under ``{cache_root}/.../v{version}/assets/{path}``. The manifest validator rejects assets exceeding the per-file size limit (default 500 KiB).
+    Optional list of binary assets (images, audio) the set bundles. Each entry declares a relative path inside ``assets/`` and the expected size in KiB; the schema refuses a declared size above 500 KiB per file. A consumer that downloads the set fetches the declared assets with its lessons.
     """
     book: ContentSetBook | None = None
     """
@@ -300,12 +300,12 @@ class ContentManifest(BaseModel):
     set) so the Set Browser can list everything without
     downloading any lesson content.
 
-    ``schema_version`` is the LOADER's contract, not the
-    content authors' choice. A future bump (e.g. v1.1
-    introducing a new mandatory field on ``ContentSet``)
-    means older app versions reject the manifest with a
-    'please upgrade' message rather than silently miss the
-    new field.
+    ``schema_version`` versions the manifest format, not the
+    content. A minor version is additive, so a consumer
+    compares the major version only; a breaking change (for
+    example a new required field on ``ContentSet``) would
+    bump the major, which a consumer of an older major
+    refuses instead of silently missing the field.
     """
 
     model_config = ConfigDict(
@@ -318,7 +318,7 @@ class ContentManifest(BaseModel):
     """
     metadata: dict[str, Any] = Field({}, title="Metadata")
     """
-    Free-form metadata (license, author, homepage URL, contact), surfaced as-is in the Set Browser's 'About this source' panel. One key IS interpreted: on a SET-level manifest, ``metadata.lessons`` (a list of lesson filenames) steers which files the reference consumer downloads. It does NOT control display order - consumers sort lesson ids lexicographically (engine#106).
+    Free-form metadata (license, author, homepage URL, contact), surfaced as-is in the Set Browser's 'About this source' panel. One key IS interpreted: on a SET-level manifest, ``metadata.lessons`` (a list of lesson filenames) names the files the reference consumer downloads, and its order is the display order of the set's lessons. Lessons it does not name, and every lesson of a set without it, are shown in the lexicographic order of their ids (engine#106, engine#291).
     """
     name: str = Field(..., max_length=200, min_length=1, title="Name")
     """
@@ -326,7 +326,7 @@ class ContentManifest(BaseModel):
     """
     schema_version: str = Field("1.7", title="Schema Version")
     """
-    Manifest schema version. The Content-Loader currently understands '1.0'; later versions will be rejected with a friendly upgrade hint.
+    Manifest format version, stamped by the repository into its manifest. Independent of the schema file's own ``x-schema-version`` (docs/lesson-format.md, 'schema_version vs x-schema-version'): it moves only when the manifest's field set changes. A minor version is additive, so consumers compare the major version only.
     """
     sets: list[ContentSet] = Field([], title="Sets", validate_default=True)
     """

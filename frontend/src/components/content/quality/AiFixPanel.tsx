@@ -27,8 +27,13 @@ const FOOTER =
   "mt-4 flex justify-end gap-3 max-[769px]:flex-col max-[769px]:items-stretch max-[769px]:gap-2";
 
 function selectedCounts(fix: UseAiFix): { fields: number; cards: number } {
-  const chosen = fix.state.plan?.candidates.filter((c) => fix.state.selected.has(c.key)) ?? [];
-  return { fields: chosen.length, cards: new Set(chosen.map((c) => c.cardId)).size };
+  const chosen =
+    fix.state.plan?.candidates.filter((c) => fix.state.selected.has(c.key)) ??
+    [];
+  return {
+    fields: chosen.length,
+    cards: new Set(chosen.map((c) => c.cardId)).size,
+  };
 }
 
 function ReviewStep({ fix, t }: { fix: UseAiFix; t: Translate }) {
@@ -84,7 +89,10 @@ function ReviewStep({ fix, t }: { fix: UseAiFix; t: Translate }) {
           disabled={busy || fields === 0}
           data-testid="ai-validation-fix-confirm"
         >
-          {t("content.ai_check.fix.confirm", "Apply {fields} fields in {cards} cards")
+          {t(
+            "content.ai_check.fix.confirm",
+            "Apply {fields} fields in {cards} cards",
+          )
             .replace("{fields}", String(fields))
             .replace("{cards}", String(cards))}
         </Button>
@@ -103,7 +111,10 @@ function ResultStep({ fix, onRecheck, onClose, t }: AiFixPanelProps) {
     : t("content.ai_check.fix.undone", "Apply undone.");
   return (
     <div className="mt-4 flex flex-col gap-3">
-      <p data-testid="ai-validation-fix-result" className="m-0 text-sm text-fg-primary">
+      <p
+        data-testid="ai-validation-fix-result"
+        className="m-0 text-sm text-fg-primary"
+      >
         {text}
       </p>
       <div className={FOOTER}>
@@ -125,7 +136,11 @@ function ResultStep({ fix, onRecheck, onClose, t }: AiFixPanelProps) {
         >
           {t("content.ai_check.recheck", "Re-check")}
         </Button>
-        <Button type="button" onClick={onClose} data-testid="ai-validation-close">
+        <Button
+          type="button"
+          onClick={onClose}
+          data-testid="ai-validation-close"
+        >
           {t("common.close", "Close")}
         </Button>
       </div>
@@ -138,7 +153,10 @@ export default function AiFixPanel(props: AiFixPanelProps) {
   switch (fix.state.phase) {
     case "loading":
       return (
-        <p data-testid="ai-validation-fix-loading" className="mt-4 text-sm text-fg-muted">
+        <p
+          data-testid="ai-validation-fix-loading"
+          className="mt-4 text-sm text-fg-muted"
+        >
           {t("content.ai_check.loading", "Preparing cards...")}
         </p>
       );

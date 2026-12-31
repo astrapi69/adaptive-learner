@@ -23,7 +23,9 @@ vi.mock("../../lib/provenance/build-info", () => ({
 const mockedGetBuildInfo = vi.mocked(getBuildInfo);
 
 function setStrang(strang: "latest" | "haupt" | "unknown") {
-  mockedGetBuildInfo.mockReturnValue({ strang } as ReturnType<typeof getBuildInfo>);
+  mockedGetBuildInfo.mockReturnValue({ strang } as ReturnType<
+    typeof getBuildInfo
+  >);
 }
 
 describe("DownloadedAtReadout", () => {
@@ -36,7 +38,10 @@ describe("DownloadedAtReadout", () => {
   it("shows the ISO timestamp when Dev Mode is ON", () => {
     setDevModeEnabled(true);
     render(
-      <DownloadedAtReadout downloadedAt="2026-06-20T00:00:00.000Z" testId="readout" />,
+      <DownloadedAtReadout
+        downloadedAt="2026-06-20T00:00:00.000Z"
+        testId="readout"
+      />,
     );
     expect(screen.getByTestId("readout")).toHaveTextContent(
       "downloaded_at: 2026-06-20T00:00:00.000Z",
@@ -46,19 +51,26 @@ describe("DownloadedAtReadout", () => {
   it("renders 'null' when downloaded_at is missing (no crash)", () => {
     setDevModeEnabled(true);
     render(<DownloadedAtReadout downloadedAt={null} testId="readout" />);
-    expect(screen.getByTestId("readout")).toHaveTextContent("downloaded_at: null");
+    expect(screen.getByTestId("readout")).toHaveTextContent(
+      "downloaded_at: null",
+    );
   });
 
   it("renders 'null' when downloaded_at is undefined (old set, no field)", () => {
     setDevModeEnabled(true);
     render(<DownloadedAtReadout testId="readout" />);
-    expect(screen.getByTestId("readout")).toHaveTextContent("downloaded_at: null");
+    expect(screen.getByTestId("readout")).toHaveTextContent(
+      "downloaded_at: null",
+    );
   });
 
   it("renders nothing when Dev Mode is OFF (no leak)", () => {
     setDevModeEnabled(false);
     render(
-      <DownloadedAtReadout downloadedAt="2026-06-20T00:00:00.000Z" testId="readout" />,
+      <DownloadedAtReadout
+        downloadedAt="2026-06-20T00:00:00.000Z"
+        testId="readout"
+      />,
     );
     expect(screen.queryByTestId("readout")).toBeNull();
   });
@@ -67,7 +79,10 @@ describe("DownloadedAtReadout", () => {
     localStorage.clear();
     setStrang("latest");
     render(
-      <DownloadedAtReadout downloadedAt="2026-06-20T00:00:00.000Z" testId="readout" />,
+      <DownloadedAtReadout
+        downloadedAt="2026-06-20T00:00:00.000Z"
+        testId="readout"
+      />,
     );
     expect(screen.getByTestId("readout")).toBeInTheDocument();
   });
@@ -76,7 +91,10 @@ describe("DownloadedAtReadout", () => {
     localStorage.clear();
     setStrang("haupt");
     render(
-      <DownloadedAtReadout downloadedAt="2026-06-20T00:00:00.000Z" testId="readout" />,
+      <DownloadedAtReadout
+        downloadedAt="2026-06-20T00:00:00.000Z"
+        testId="readout"
+      />,
     );
     expect(screen.queryByTestId("readout")).toBeNull();
   });

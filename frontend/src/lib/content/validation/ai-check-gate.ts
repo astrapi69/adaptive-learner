@@ -23,10 +23,16 @@ export function resolveAiCheckDisabledReason(
   hasKey: boolean,
 ): string | undefined {
   if (!isDexie) {
-    return t("content.ai_check.unavailable_mode", "Available in browser-storage mode only.");
+    return t(
+      "content.ai_check.unavailable_mode",
+      "Available in browser-storage mode only.",
+    );
   }
   if (!hasKey) {
-    return t("feature.api_key_required", "API key required. Configure a provider in Settings.");
+    return t(
+      "feature.api_key_required",
+      "API key required. Configure a provider in Settings.",
+    );
   }
   return undefined;
 }

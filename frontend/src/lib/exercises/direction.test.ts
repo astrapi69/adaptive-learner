@@ -2,7 +2,7 @@
  * EXP-018 / Phase 62 — exercise direction helpers.
  */
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
 import {
   instructionKey,
@@ -34,7 +34,9 @@ describe("resolveConcreteDirection", () => {
     expect(both).toBe(a1); // both + random share the hash pick
     // Some id resolves to productive (coverage of the other branch).
     const ids = ["a", "b", "c", "d", "e", "f", "g", "h"];
-    const dirs = new Set(ids.map((id) => resolveConcreteDirection("random", id)));
+    const dirs = new Set(
+      ids.map((id) => resolveConcreteDirection("random", id)),
+    );
     expect(dirs.size).toBe(2);
   });
 });

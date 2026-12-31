@@ -57,7 +57,8 @@ export function computeUserFold(
   for (const set of userSets) {
     const lessons = userLessonsBySet[`${set.source}#${set.id}`];
     const contentDomain = contentDomainOf(set);
-    const variationOf = lessons?.find((l) => l.variation_of)?.variation_of ?? null;
+    const variationOf =
+      lessons?.find((l) => l.variation_of)?.variation_of ?? null;
     const matched =
       lessons !== undefined &&
       resolveTreePlacement(
@@ -72,7 +73,10 @@ export function computeUserFold(
         visibleSets,
       ).matched;
     if (matched) {
-      matchedFold.push({ set: { ...set, domain: contentDomain }, lessons: lessons ?? [] });
+      matchedFold.push({
+        set: { ...set, domain: contentDomain },
+        lessons: lessons ?? [],
+      });
     } else {
       unmatchedUserSets.push(set);
     }

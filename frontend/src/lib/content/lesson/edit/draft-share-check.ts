@@ -25,59 +25,64 @@
  * ```
  */
 
-import {validateLessonQuality} from "learn-content-engine/rules";
-import type {Lesson as EngineLesson} from "learn-content-engine";
+import { validateLessonQuality } from "learn-content-engine/rules";
+import type { Lesson as EngineLesson } from "learn-content-engine";
 
-import {keyedByCurrentRuleId} from "../../validation/rule-keys";
-import {buildLessonFromDraft, type DraftLessonInput} from "../draft-to-lesson";
+import { keyedByCurrentRuleId } from "../../validation/rule-keys";
+import {
+  buildLessonFromDraft,
+  type DraftLessonInput,
+} from "../draft-to-lesson";
 
 /** One flag per share row of the review checklist. */
 export interface DraftShareChecks {
-    /** Enough exercises for the lesson's purpose (``E-QUALITY-EXERCISES``). */
-    minExercises: boolean;
-    /** Enough distinct exercise types (``E-QUALITY-TYPES``). */
-    minTypes: boolean;
-    /** Every exercise meets its own minimum: accepted answers, pairs. */
-    exerciseMinimums: boolean;
+  /** Enough exercises for the lesson's purpose (``E-QUALITY-EXERCISES``). */
+  minExercises: boolean;
+  /** Enough distinct exercise types (``E-QUALITY-TYPES``). */
+  minTypes: boolean;
+  /** Every exercise meets its own minimum: accepted answers, pairs. */
+  exerciseMinimums: boolean;
 }
 
 type ShareRow = keyof DraftShareChecks;
 
 /** Engine rule id -> the row it fails. Unlisted ids fail ``exerciseMinimums``. */
 const ROW_BY_RULE: Readonly<Record<string, ShareRow>> = keyedByCurrentRuleId({
-    "E-QUALITY-EXERCISES": "minExercises",
-    "E-QUALITY-TYPES": "minTypes",
-    "E-QUALITY-FREETEXT-ACCEPTS": "exerciseMinimums",
-    "E-QUALITY-MATCHING-PAIRS": "exerciseMinimums",
+  "E-QUALITY-EXERCISES": "minExercises",
+  "E-QUALITY-TYPES": "minTypes",
+  "E-QUALITY-FREETEXT-ACCEPTS": "exerciseMinimums",
+  "E-QUALITY-MATCHING-PAIRS": "exerciseMinimums",
 });
 
 const ALL_FAILED: DraftShareChecks = {
-    minExercises: false,
-    minTypes: false,
-    exerciseMinimums: false,
+  minExercises: false,
+  minTypes: false,
+  exerciseMinimums: false,
 };
 
 /** Judge a wizard draft against the engine's quality minimums. */
-export function checkDraftForSharing(input: DraftLessonInput): DraftShareChecks {
-    let lesson;
-    try {
-        lesson = buildLessonFromDraft(input);
-    } catch {
-        return {...ALL_FAILED};
-    }
-    const checks: DraftShareChecks = {
-        minExercises: true,
-        minTypes: true,
-        exerciseMinimums: true,
-    };
-    const verdict = validateLessonQuality(lesson as unknown as EngineLesson);
-    for (const error of verdict.errors) {
-        checks[ROW_BY_RULE[error.id] ?? "exerciseMinimums"] = false;
-    }
-    return checks;
+export function checkDraftForSharing(
+  input: DraftLessonInput,
+): DraftShareChecks {
+  let lesson;
+  try {
+    lesson = buildLessonFromDraft(input);
+  } catch {
+    return { ...ALL_FAILED };
+  }
+  const checks: DraftShareChecks = {
+    minExercises: true,
+    minTypes: true,
+    exerciseMinimums: true,
+  };
+  const verdict = validateLessonQuality(lesson as unknown as EngineLesson);
+  for (const error of verdict.errors) {
+    checks[ROW_BY_RULE[error.id] ?? "exerciseMinimums"] = false;
+  }
+  return checks;
 }
 
 /** True iff every share row passed. */
 export function shareChecksPass(checks: DraftShareChecks): boolean {
-    return checks.minExercises && checks.minTypes && checks.exerciseMinimums;
+  return checks.minExercises && checks.minTypes && checks.exerciseMinimums;
 }

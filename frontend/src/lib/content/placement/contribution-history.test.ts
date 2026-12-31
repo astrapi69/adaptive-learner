@@ -31,12 +31,15 @@ function fakeStorage(): Storage {
   } as Storage;
 }
 
-function contribution(over: Partial<SharedContribution> = {}): SharedContribution {
+function contribution(
+  over: Partial<SharedContribution> = {},
+): SharedContribution {
   return {
     lesson_id: "l1",
     title: "Lektion",
     shared_at: "2026-06-01T10:00:00.000Z",
-    github_url: "https://github.com/astrapi69/adaptive-learner-content/issues/1",
+    github_url:
+      "https://github.com/astrapi69/adaptive-learner-content/issues/1",
     status: "submitted",
     ...over,
   };

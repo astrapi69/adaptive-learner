@@ -44,7 +44,10 @@ export function useDiscoverSourceLanguage(): [
     window.addEventListener(DISCOVER_SOURCE_LANGUAGE_CHANGE_EVENT, refresh);
     window.addEventListener("storage", onStorage);
     return () => {
-      window.removeEventListener(DISCOVER_SOURCE_LANGUAGE_CHANGE_EVENT, refresh);
+      window.removeEventListener(
+        DISCOVER_SOURCE_LANGUAGE_CHANGE_EVENT,
+        refresh,
+      );
       window.removeEventListener("storage", onStorage);
     };
   }, []);

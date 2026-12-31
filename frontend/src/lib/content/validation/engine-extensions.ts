@@ -61,18 +61,23 @@ const PAYLOAD_VALIDATORS: Readonly<Record<string, PayloadValidator>> = {
   "ext:al-hotspot": hotspotPayloadErrors,
 };
 
-function toExtension(type: string, validator: PayloadValidator): ExerciseExtension {
+function toExtension(
+  type: string,
+  validator: PayloadValidator,
+): ExerciseExtension {
   return {
     type,
     major: EXTENSION_MAJOR,
     validate: (exercise): ValidationIssue[] =>
-      validator(exercise as unknown as ContentLessonExercise).map((message) => ({
-        id: APP_EXT_PAYLOAD_RULE,
-        severity: "error",
-        path: "",
-        message,
-        docAnchor: "extensions",
-      })),
+      validator(exercise as unknown as ContentLessonExercise).map(
+        (message) => ({
+          id: APP_EXT_PAYLOAD_RULE,
+          severity: "error",
+          path: "",
+          message,
+          docAnchor: "extensions",
+        }),
+      ),
   };
 }
 

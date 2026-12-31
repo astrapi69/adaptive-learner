@@ -13,9 +13,9 @@
  */
 
 import type {
-    ContentLesson,
-    ContentLessonCard,
-    ContentLessonExercise,
+  ContentLesson,
+  ContentLessonCard,
+  ContentLessonExercise,
 } from "../../../storage/types";
 
 /**
@@ -32,25 +32,25 @@ import type {
  * ```
  */
 export function resolveCorrectionSourceCard(
-    lesson: ContentLesson,
-    sourceExercise: ContentLessonExercise,
-    elementKey: string,
+  lesson: ContentLesson,
+  sourceExercise: ContentLessonExercise,
+  elementKey: string,
 ): ContentLessonCard | null {
-    const referenced = (card: ContentLessonCard): boolean =>
-        sourceExercise.card_ids.includes(card.id);
-    // 1. Exact front match — the canonical the generator targets.
-    const byFront = lesson.cards.find(
-        (c) => referenced(c) && c.front === elementKey,
-    );
-    if (byFront) return byFront;
-    // 2. token_roles annotation whose token IS the missed element.
-    const byRole = lesson.cards.find(
-        (c) =>
-            referenced(c) &&
-            (c.token_roles ?? []).some((tr) => tr.token === elementKey),
-    );
-    if (byRole) return byRole;
-    // 3. Fall back to the first referenced card so the generator's
-    //    literal-front path can still fire.
-    return lesson.cards.find(referenced) ?? null;
+  const referenced = (card: ContentLessonCard): boolean =>
+    sourceExercise.card_ids.includes(card.id);
+  // 1. Exact front match — the canonical the generator targets.
+  const byFront = lesson.cards.find(
+    (c) => referenced(c) && c.front === elementKey,
+  );
+  if (byFront) return byFront;
+  // 2. token_roles annotation whose token IS the missed element.
+  const byRole = lesson.cards.find(
+    (c) =>
+      referenced(c) &&
+      (c.token_roles ?? []).some((tr) => tr.token === elementKey),
+  );
+  if (byRole) return byRole;
+  // 3. Fall back to the first referenced card so the generator's
+  //    literal-front path can still fire.
+  return lesson.cards.find(referenced) ?? null;
 }

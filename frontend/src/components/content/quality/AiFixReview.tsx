@@ -33,7 +33,8 @@ export interface AiFixReviewProps {
   testId?: string;
 }
 
-const HEAD_CELL = "px-2 py-1 text-left text-xs font-medium uppercase text-fg-muted";
+const HEAD_CELL =
+  "px-2 py-1 text-left text-xs font-medium uppercase text-fg-muted";
 const CELL = "px-2 py-1 align-top";
 
 export default function AiFixReview({
@@ -56,11 +57,21 @@ export default function AiFixReview({
             <thead>
               <tr className="border-b border-border">
                 <th className={HEAD_CELL} scope="col" />
-                <th className={HEAD_CELL} scope="col">{labels.lesson}</th>
-                <th className={HEAD_CELL} scope="col">{labels.card}</th>
-                <th className={HEAD_CELL} scope="col">{labels.field}</th>
-                <th className={HEAD_CELL} scope="col">{labels.current}</th>
-                <th className={HEAD_CELL} scope="col">{labels.suggested}</th>
+                <th className={HEAD_CELL} scope="col">
+                  {labels.lesson}
+                </th>
+                <th className={HEAD_CELL} scope="col">
+                  {labels.card}
+                </th>
+                <th className={HEAD_CELL} scope="col">
+                  {labels.field}
+                </th>
+                <th className={HEAD_CELL} scope="col">
+                  {labels.current}
+                </th>
+                <th className={HEAD_CELL} scope="col">
+                  {labels.suggested}
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -79,11 +90,19 @@ export default function AiFixReview({
                       onChange={() => onToggle(candidate.key)}
                     />
                   </td>
-                  <td className={`${CELL} text-fg-muted`}>{candidate.lessonTitle}</td>
-                  <td className={`${CELL} font-medium text-fg-primary`}>{candidate.front}</td>
+                  <td className={`${CELL} text-fg-muted`}>
+                    {candidate.lessonTitle}
+                  </td>
+                  <td className={`${CELL} font-medium text-fg-primary`}>
+                    {candidate.front}
+                  </td>
                   <td className={`${CELL} text-fg-muted`}>{candidate.field}</td>
-                  <td className={`${CELL} text-fg-secondary`}>{candidate.before || "-"}</td>
-                  <td className={`${CELL} text-fg-primary`}>{candidate.after}</td>
+                  <td className={`${CELL} text-fg-secondary`}>
+                    {candidate.before || "-"}
+                  </td>
+                  <td className={`${CELL} text-fg-primary`}>
+                    {candidate.after}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -91,7 +110,10 @@ export default function AiFixReview({
         </div>
       )}
       {labels.manualCount ? (
-        <p data-testid={`${testId}-manual`} className="m-0 text-xs text-fg-muted">
+        <p
+          data-testid={`${testId}-manual`}
+          className="m-0 text-xs text-fg-muted"
+        >
           {labels.manualCount}
         </p>
       ) : null}

@@ -31,12 +31,11 @@ jobs:
     outputs:
       backend: ${{ steps.filter.outputs.backend }}
       frontend: ${{ steps.filter.outputs.frontend }}
-      scripts: ${{ steps.filter.outputs.scripts }}
-      scripts_files: ${{ steps.filter.outputs.scripts_files }}
-      plugins: ${{ steps.filter.outputs.plugins }}
       e2e: ${{ steps.filter.outputs.e2e }}
       data_model: ${{ steps.filter.outputs.data_model }}
+      fixtures: ${{ steps.filter.outputs.fixtures }}
       i18n_only: ${{ steps.scope.outputs.i18n_only }}
+      reads: ${{ steps.reads.outputs.reads }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -44,10 +43,6 @@ jobs:
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
         id: filter
         with:
-          # #3922: the scripts filter's matched paths narrow the #3250 step
-          # to the changed scripts. A file name is attacker-controlled on a
-          # pull request: it reaches that step through env:, never run:.
-          list-files: json
           # schema/** is a SHARED both-sides path (#1658): the backend drift
           # test regenerates lesson.schema.json from the Pydantic models, and
           # the frontend schema-mirror check reads the same file - a change
@@ -61,12 +56,6 @@ jobs:
               - 'Makefile'
               - 'schema/**'
               - '.github/workflows/ci.yml'
-            # #3250: testmon's graph never covers these two trees, so the
-            # backend job runs the tests naming them by a fixed step.
-            scripts:
-              - 'scripts/**'
-            plugins:
-              - 'plugins/**'
             # #3342: e2e TypeScript (configs, specs, helpers) is read by
             # two backend guard tests through read_text; neither the
             # backend filter nor testmon ever selects them for it.
@@ -83,6 +72,12 @@ jobs:
               - 'scripts/generate_er_diagrams.py'
               - 'scripts/data_model_*'
               - 'docs/help/*/developer/data-model.md'
+            # #4291: the fixtures at the repository root pin backend, plugins
+            # and frontend to one behaviour, and every side reads them
+            # through the file system. Neither testmon nor `vitest --changed`
+            # can see that, so a change here runs all three suites in full.
+            fixtures:
+              - 'tests/fixtures/**'
             frontend:
               - 'frontend/**'
               - 'Makefile'
@@ -122,6 +117,29 @@ jobs:
           echo "::notice::i18n_only=$i18n_only"
           echo "i18n_only=$i18n_only" >> "$GITHUB_OUTPUT"
 
+      # #4291: 96 backend test files read files outside backend/ and
+      # plugins/ (compose files, workflows, frontend sources, help pages),
+      # which neither the filters above nor testmon connect to them. The
+      # selector names them from the changed paths, with the standard library
+      # only, so a PR no backend test reads still installs nothing. `reads`
+      # is empty (none), a list of test file names, or ALL: the selection
+      # could not be computed and the full suite runs. The changed paths stay
+      # in a file; only checked test file names leave this step.
+      - name: Select the backend tests that read the changed files (#4291)
+        id: reads
+        if: github.event_name == 'pull_request' && steps.scope.outputs.i18n_only != 'true'
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          if git diff --name-only --no-renames -z "$BASE...HEAD" > "$RUNNER_TEMP/changed" \
+            && files="$(python3 scripts/select_impacted_tests.py --changed-files "$RUNNER_TEMP/changed")"; then
+            reads="$(printf '%s' "$files" | tr '\n' ' ')"
+          else
+            echo "::warning::selection of the backend tests not computed, the full backend suite runs"
+            reads=ALL
+          fi
+          echo "reads=$reads" | tee -a "$GITHUB_OUTPUT"
+
   backend-tests:
     name: Backend Tests
     needs: changes
@@ -148,11 +166,11 @@ jobs:
             poetry-backend-${{ runner.os }}-py3.12-
 
       - name: Install Poetry
-        if: github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.e2e == 'true' || needs.changes.outputs.data_model == 'true'
+        if: github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.e2e == 'true' || needs.changes.outputs.data_model == 'true' || needs.changes.outputs.fixtures == 'true' || needs.changes.outputs.reads != ''
         run: pip install poetry
 
       - name: Install backend dependencies
-        if: github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.e2e == 'true' || needs.changes.outputs.data_model == 'true'
+        if: github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.e2e == 'true' || needs.changes.outputs.data_model == 'true' || needs.changes.outputs.fixtures == 'true' || needs.changes.outputs.reads != ''
         working-directory: backend
         run: poetry install --no-interaction --no-ansi
 
@@ -175,7 +193,7 @@ jobs:
             testmon-${{ runner.os }}-py3.12-${{ hashFiles('backend/poetry.lock') }}-
 
       - name: Run backend tests (selective on PR, full on push)
-        if: github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true'
+        if: github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.fixtures == 'true' || needs.changes.outputs.reads == 'ALL'
         working-directory: backend
         # On PR: pytest --testmon runs only impacted tests (Test Impact
         # Analysis, #615). On push to develop/main: the FULL suite, the merge
@@ -195,6 +213,12 @@ jobs:
           if [ "${{ needs.changes.outputs.i18n_only }}" = "true" ]; then
             echo "::notice::i18n-only changeset, running test_i18n_parity.py only"
             poetry run pytest tests/test_i18n_parity.py -q
+          elif [ "${{ needs.changes.outputs.fixtures }}" = "true" ]; then
+            echo "::notice::tests/fixtures changed, FULL backend suite (#4291)"
+            poetry run pytest tests/ -q
+          elif [ "${{ needs.changes.outputs.reads == 'ALL' }}" = "true" ]; then
+            echo "::notice::test selection not computed, FULL backend suite (#4291)"
+            poetry run pytest tests/ -q
           elif [ "${{ github.event_name }}" = "pull_request" ]; then
             echo "::notice::PR detected — Test Impact Analysis (pytest --testmon)"
             set +e
@@ -211,29 +235,21 @@ jobs:
             poetry run pytest tests/ -q
           fi
 
-      # #3250: testmon's dependency graph is built from coverage of
-      # backend/app and backend/tests, so a PR changing scripts/ or plugins/
-      # selects nothing above although backend tests drive those scripts as
-      # subprocesses and load the plugins through PluginForge (CI run
-      # 36006903648: "no tests ran" on a plugins/ push). The selector names
-      # such tests by their source and this step runs them, bypassing
-      # testmon; a push runs the full suite anyway. #3922: given the changed
-      # paths, it runs the tests of the changed scripts and of the scripts
-      # importing them, not of every script.
-      - name: Backend tests exercising changed scripts/ or plugins/ (#3250)
-        if: github.event_name == 'pull_request' && needs.changes.outputs.i18n_only != 'true' && (needs.changes.outputs.scripts == 'true' || needs.changes.outputs.plugins == 'true')
+      # #3250, #4291: testmon's dependency graph is built from coverage of
+      # backend/app and backend/tests, so a PR changing anything else selects
+      # nothing above, although backend tests drive scripts as subprocesses,
+      # load the plugins through PluginForge and read files of the whole
+      # repository (CI run 36006903648: "no tests ran" on a plugins/ push).
+      # The changes job names those tests; this step runs them, bypassing
+      # testmon. A push and a tests/fixtures change run the full suite.
+      - name: Backend tests that read the changed files (#3250, #4291)
+        if: github.event_name == 'pull_request' && needs.changes.outputs.fixtures != 'true' && needs.changes.outputs.reads != '' && needs.changes.outputs.reads != 'ALL'
         working-directory: backend
         env:
-          SCRIPTS_FILES: ${{ needs.changes.outputs.scripts_files }}
+          READS: ${{ needs.changes.outputs.reads }}
         run: |
-          set -euo pipefail
-          areas=""
-          if [ "${{ needs.changes.outputs.scripts }}" = "true" ]; then areas="$areas scripts"; fi
-          if [ "${{ needs.changes.outputs.plugins }}" = "true" ]; then areas="$areas plugins"; fi
-          files="$(python3 ../scripts/select_impacted_tests.py $areas --changed-json "$SCRIPTS_FILES")"
-          echo "::notice::running the backend tests that name$areas/"
-          # shellcheck disable=SC2086
-          poetry run pytest -q $files
+          # shellcheck disable=SC2046,SC2086
+          poetry run pytest -q $(printf 'tests/%s ' $READS)
 
       # #3342: the e2e guard tests (run isolation #3316, no committed
       # test.only #3439) read e2e/playwright*.config.ts and the specs through
@@ -246,6 +262,18 @@ jobs:
         if: github.event_name == 'pull_request' && needs.changes.outputs.e2e == 'true'
         working-directory: backend
         run: poetry run pytest -q tests/test_e2e_path_isolation.py tests/test_e2e_no_focused_tests.py
+
+      # Backend layer boundaries (#4175, #4232; family rule DC-035): the scan
+      # reads backend/app/services and backend/app/routers through read_text
+      # and imports neither, so testmon never selects it for the router that
+      # adds a sqlalchemy import (the selection gap of lessons/ci-gates.md,
+      # #1620/#1665). It runs as a fixed step on every backend PR, the
+      # counterpart of the frontend step "Layer boundaries of lib (#4175)".
+      # A push runs the full suite, which includes it.
+      - name: Backend layer boundaries (#4175)
+        if: github.event_name == 'pull_request' && needs.changes.outputs.backend == 'true' && needs.changes.outputs.i18n_only != 'true'
+        working-directory: backend
+        run: poetry run pytest -q tests/test_layer_boundaries.py
 
       # #2281: the committed schema/openapi.json must match the spec the
       # booted app serves (13/13 plugins asserted before comparing; fails
@@ -390,16 +418,16 @@ jobs:
       # i18n_only PRs (translation-PR-policy) skip this job entirely: the
       # plugin suites cover no i18n catalog behaviour.
       - name: Install Poetry
-        if: (github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true') && needs.changes.outputs.i18n_only != 'true'
+        if: (github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.fixtures == 'true') && needs.changes.outputs.i18n_only != 'true'
         run: pip install poetry
 
       - name: Install backend dependencies (path-installs every plugin)
-        if: (github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true') && needs.changes.outputs.i18n_only != 'true'
+        if: (github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.fixtures == 'true') && needs.changes.outputs.i18n_only != 'true'
         working-directory: backend
         run: poetry install --no-interaction --no-ansi
 
       - name: Run plugin tests (make test-plugins via the backend venv)
-        if: (github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true') && needs.changes.outputs.i18n_only != 'true'
+        if: (github.event_name != 'pull_request' || needs.changes.outputs.backend == 'true' || needs.changes.outputs.fixtures == 'true') && needs.changes.outputs.i18n_only != 'true'
         run: make test-plugins
 
   frontend-tests:
@@ -453,7 +481,7 @@ jobs:
           restore-keys: bun-${{ runner.os }}-
 
       - name: Install dependencies
-        if: github.event_name != 'pull_request' || needs.changes.outputs.frontend == 'true'
+        if: github.event_name != 'pull_request' || needs.changes.outputs.frontend == 'true' || needs.changes.outputs.fixtures == 'true'
         working-directory: frontend
         # --frozen-lockfile is the bun equivalent of `npm ci` (no lockfile
         # mutation). No --legacy-peer-deps needed: bun resolves the tree
@@ -504,17 +532,15 @@ jobs:
         working-directory: frontend
         run: bun run check:circular
 
-      # Prettier (#254). Declared OFF in .claude/rules/checks.yaml
-      # (prettier-ci-check): it only lists unformatted files in the log.
-      # Most of src/ fails: it was never formatted and mixes 2- and 4-space.
-      # The style is decided (Prettier defaults, 2026-09-25, #3270) and
-      # .prettierrc states it; only the one-time reformat remains, and that
-      # PR makes this step blocking. Nothing here turns it on by itself.
-      - name: Prettier check (non-blocking)
+      # Prettier (#254, blocking since the #3270 reformat): src/ follows the
+      # Prettier defaults that .prettierrc states (owner decision 2026-09-25).
+      # Without the gate the 2-/4-space mix comes back: about 30 % of new
+      # files were still created 4-space before the reformat. A red step is
+      # fixed with `bun run format` in frontend/.
+      - name: Prettier check
         if: (github.event_name != 'pull_request' || needs.changes.outputs.frontend == 'true') && needs.changes.outputs.i18n_only != 'true'
         working-directory: frontend
         run: bun run format:check
-        continue-on-error: true
 
       # Stylelint (#257). Focused config: color-no-invalid-hex is a hard
       # error (clean baseline blocks new invalid hex); no-duplicate-selectors
@@ -597,13 +623,16 @@ jobs:
       # parity pin (i18n-sync.test.ts). Same on PR and push - no reason to
       # run testmon-equivalent selection for a single fixed target.
       - name: Run Vitest (selective on PR, full on push)
-        if: github.event_name != 'pull_request' || needs.changes.outputs.frontend == 'true'
+        if: github.event_name != 'pull_request' || needs.changes.outputs.frontend == 'true' || needs.changes.outputs.fixtures == 'true'
         working-directory: frontend
         run: |
           if [ "${{ needs.changes.outputs.i18n_only }}" = "true" ]; then
             echo "::notice::i18n-only changeset, running i18n-sync.test.ts + fallbacks.test.ts only"
             # fallbacks.test.ts: the first-paint subset still equals the catalogs (#3378)
             bunx vitest run src/data/i18n/i18n-sync.test.ts src/i18n/fallbacks.test.ts
+          elif [ "${{ needs.changes.outputs.fixtures }}" = "true" ]; then
+            echo "::notice::tests/fixtures changed, FULL Vitest suite (#4291)"
+            bunx vitest run
           elif [ "${{ github.event_name }}" = "pull_request" ]; then
             BASE="origin/${{ github.base_ref }}"
             git fetch --no-tags --depth=200 origin "${{ github.base_ref }}" >/dev/null 2>&1 || true

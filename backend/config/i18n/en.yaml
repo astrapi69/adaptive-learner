@@ -88,8 +88,10 @@ nav:
   mode_badge_content: Content
   mode_badge_ai: "AI+Content"
   mode_badge_tooltip_content: "No API key configured - using pre-built content only. Add a key in Settings to enable AI features."
-  mode_badge_tooltip_ai: "AI provider configured - exercises use AI for distractors + hints. Tap to browse content sets."
+  mode_badge_tooltip_ai: "AI provider configured - exercises use AI for wrong answers + hints. Tap to browse content sets."
   mode_badge_action: "browse content"
+  theme_to_light: "Switch to light theme"
+  theme_to_dark: "Switch to dark theme"
 import:
   title: Import a conversation
   subtitle: Paste or upload a conversation with ChatGPT, Claude, or Gemini and get instant learning insights.
@@ -734,7 +736,7 @@ settings:
   button_tooltips: Show button tooltips
   button_tooltips_description: "Show a hover tooltip on icon buttons explaining what they do. Screen-reader labels stay on regardless."
   developer_mode: Developer Mode
-  developer_mode_description: "Show full technical detail (status code, endpoint, stack trace) in error toasts. A 'DEV' badge appears in the navigation bar while this is on. Off by default; opt-in for debugging."
+  developer_mode_description: "Show full technical detail (status code, endpoint, stack trace) in error toasts. A 'DEV' badge appears in the navigation bar while this is on. Off by default; opt-in for debugging. Also lists test sets that content repos hide."
   section_diagnostics: "Diagnostics"
   vvdiag_toggle: "Tap & viewport probe"
   vvdiag_description: "Shows a measurement bar and keeps a persistent protocol of tap positions and viewport changes while the probe is on. Helps pin down hard-to-reproduce display bugs (e.g. taps landing below their target) after the fact. Can also be enabled via the ?vvdiag=1 URL parameter."
@@ -891,10 +893,6 @@ settings:
   model_picker_all: All models
   model_picker_suggestions: Suggested (offline)
   section_gamification: Gamification
-  xp_notifications: Show XP notifications
-  xp_notifications_help: Floating ‘+50 XP’ animation when you earn XP.
-  badge_notifications: Show badge notifications
-  badge_notifications_help: Toast when a new badge is earned.
   daily_goal_minutes: Daily learning goal
   daily_goal_minutes_help: Minutes per day. The ring shows today's progress.
   daily_plan_enabled: "Daily plan on the dashboard"
@@ -1147,7 +1145,7 @@ backup:
   restored_inserted: 'Inserted: {{n}}'
   restored_updated: 'Updated: {{n}}'
   restored_skipped: 'Skipped: {{n}}'
-  api_keys_skipped: "API keys could not be imported. Please re-enter them in Settings > Integrations."
+  api_keys_skipped: "API keys could not be imported. Please re-enter them in Settings > AI."
   restored_errors: 'Errors: {{n}}'
   col_inserted: 'Ins.'
   col_updated: 'Upd.'
@@ -1220,6 +1218,18 @@ backup:
   reset_shared_sets_note: "The sets are shared by all profiles on this device. The reset changes them for every profile."
   reset_foreign_unavailable: "This backup belongs to another learner profile. A reset would replace everything in the active profile with the other profile's data, so it can only be merged."
   reset_failed: "The reset was not applied. Nothing was changed."
+  include_content: "Include downloaded content"
+  include_content_hint: "When this is off, sets you downloaded go into the backup as a reference and are downloaded again when you restore it, which keeps the file small. Your own sets, sets their source no longer offers and sets whose source does not answer always go in full."
+  restore_content_downloading: "Downloading {count} sets from the backup…"
+  restore_content_downloading_one: "Downloading \"{title}\" from the backup…"
+  restore_content_downloaded: "{count} sets from the backup are downloaded."
+  restore_content_downloaded_one: "\"{title}\" from the backup is downloaded."
+  restore_content_failed: "{count} sets from the backup could not be downloaded: {titles}. Download them when you are online."
+  restore_content_failed_one: "\"{title}\" from the backup could not be downloaded. Download it when you are online."
+  restore_content_held: "{count} sets from the backup were not downloaded because their current version changes exercises you have progress in: {titles}. Download them in My content to decide what happens to that progress."
+  restore_content_held_one: "\"{title}\" from the backup was not downloaded because its current version changes exercises you have progress in. Download it in My content to decide what happens to that progress."
+  restore_content_unconnected: "{count} sets from the backup could not be downloaded because their sources are not connected on this device: {titles}. Connect the sources under Settings, Content repositories."
+  restore_content_unconnected_one: "\"{title}\" from the backup could not be downloaded because its source {source} is not connected on this device. Connect it under Settings, Content repositories."
   auto_compare_as_a: Compare as A
   auto_compare_as_b: Compare as B
   compare_auto_label: Auto-backup {{date}}
@@ -1445,7 +1455,6 @@ gamification:
     locked: "locked"
     how: "Levels rise on a growing XP curve: 0, 100, 300, 600, 1000 XP - each step needs 100 XP more than the last."
   level_detail_title: "Level progress"
-  level_up: Level up!
   card_badges: Badges
   badges_earned: earned
   badges_empty: No badges available yet.
@@ -2524,6 +2533,9 @@ lesson:
     restart_confirm_body: "Your position and your answers in this lesson will be reset. What you already learned (mastery progress) stays."
 # Content-Loader plugin (Phase 43 / EXP-002)
 content:
+  test_set:
+    badge: "Test"
+    hint: "Test set: only listed in Developer Mode"
   update_guard:
     title: 'Update may reset some review progress'
     message: 'Updating "{title}" changes content you are already learning. About {cards} review cards and {lessons} lessons with saved progress no longer match the new version and would be reset. Your finished lessons stay; only the changed review items are affected.'
@@ -2535,6 +2547,9 @@ content:
     carried_over: 'Progress carried over.'
     carry_over_failed: 'The update was applied, but the progress could not be carried over.'
     retired_archived: '{count} exercises were retired by the author; the related progress is archived.'
+  retired_sets:
+    notice: '{count} of your sets are no longer offered by their source. They stay in your content, and you can keep learning with them.'
+    notice_one: '"{title}" is no longer offered by its source. It stays in your content, and you can keep learning with it.'
   recovery:
     title: 'Restore review progress for corrected lessons'
     message: 'We corrected some Japanese, Korean and Chinese (A1) lessons. Review cards you already created for the changed items no longer match, so they are not being scheduled. You can relink them to the corrected lessons, or start a set fresh. Only these sets are affected; your other sets are untouched.'
@@ -2549,6 +2564,10 @@ content:
     restart_cancel: 'Cancel'
     restore_result: 'Relinked {applied} review cards ({skipped} were already correct).'
     restore_unmapped: '{unmapped} cards could not be relinked because the lesson changed again; they were left unchanged.'
+    unmapped_title: 'Review cards no longer match the corrected lessons'
+    unmapped_message: 'We corrected some Japanese, Korean and Chinese (A1) lessons more than once. The review cards counted below no longer match any exercise, so they are not being scheduled. Learn the lesson again to create new cards, or start the set fresh.'
+    unmapped_cards: 'Cards that can no longer be relinked: {count}'
+    unmapped_dismiss: 'Got it'
     restart_result: 'Set reset. You can start it from the beginning.'
     working: 'Working…'
     failed: 'Something went wrong. Nothing was changed; please try again.'
@@ -2563,6 +2582,7 @@ content:
   filter_menu:
     status: "Status"
     source: "Source"
+  none_downloaded: "You have not downloaded any sets yet."
   filter_empty: "No sets match the active filters."
   filter_reset: "Reset filters"
   view:
@@ -2643,9 +2663,9 @@ content:
   import_lesson:
     button: "Import Lesson"
     modal_title: "Import a lesson"
-    choose_file: "Choose a .json or .zip file"
-    invalid: "Invalid file"
-    preview: "{title} · {lang} · {lessons} lessons · {exercises} exercises"
+    choose_file: "Or choose a .json, .zip or .txt file"
+    invalid: "Cannot be imported"
+    preview: "{title} · {lang} · Lessons: {lessons} · Exercises: {exercises}"
     import: "Import"
     imported: "Lesson imported."
     failed: "Could not import the lesson."
@@ -2655,6 +2675,53 @@ content:
     copy: "Import as copy"
     copy_suffix: "copy"
     skipped: "{n} lesson(s) were skipped because they failed validation."
+    step: "Step {n} of 3: {name}"
+    step_insert: "Insert"
+    step_check: "Check"
+    step_done: "Done"
+    paste_label: "Paste the lesson"
+    paste_hint: "Copy the AI's whole answer and paste it here. Text before and after the code does not matter."
+    paste_button: "Paste from the clipboard"
+    paste_blocked: "The browser does not allow reading the clipboard. Tap into the field and paste the text there."
+    check: "Check"
+    truncated: "The answer is incomplete. Ask the AI for the whole lesson."
+    looks_like_table: "This looks like a table, not a finished lesson."
+    continue_table: "Continue in Import table"
+    looks_like_text: "This is running text, not a finished lesson. \"Create a lesson\" can have the AI turn it into one; that needs an AI key."
+    continue_text: "Continue in Create a lesson"
+    unknown: "No lesson found. You can paste a lesson as JSON, a set in text form, a table, or a longer text."
+    copy_message: "Copy the message for the AI"
+    message_copied: "Message copied."
+    message_for_ai: "Adaptive Learner could not import the lesson: {error} Please correct this and answer with the complete JSON."
+    done_body: "\"{title}\" is now under My Lessons."
+    open: "Open lesson"
+  import_table:
+    button: "Import table"
+    modal_title: "Import a table"
+    paste_label: "Paste the table"
+    paste_hint: "Copy the cells from Excel, LibreOffice or Google Sheets, one card per row."
+    file_label: "Or choose a CSV or TSV file"
+    file_failed: "Could not read the file."
+    mapping: "What is in the columns?"
+    has_header: "The first row holds the column names"
+    column: "Column {n}"
+    role_front: "Front (learned)"
+    role_back: "Back (your language)"
+    role_example: "Example sentence"
+    role_image: "Image (file name)"
+    role_notes: "Notes"
+    role_ignore: "Ignore"
+    unmapped: "Assign one column to the front and one to the back."
+    summary: "Cards: {cards} · Lessons: {lessons}"
+    too_few: "A lesson needs at least 4 cards."
+    skipped: "Rows left out: {n}. The front or back is missing, or a text is too long."
+    merged: "Rows with a repeated front: {n}. Each front becomes one card that accepts all its translations."
+    missing_images: "Images without a file: {n}. Choose the files below, or these cards stay without an image."
+    images_label: "Choose the image files named in the table"
+    images_hint: "The images become part of the lessons. Web addresses are not loaded."
+    images_unreadable: "These images could not be read: {names}"
+    imported: "Table imported. The lessons are in My Lessons."
+    failed: "Could not import the table."
   combine:
     title: "Combine into a set"
     start: "Combine into a set"
@@ -2677,6 +2744,8 @@ content:
     failed: "Could not combine the lessons."
   my_lessons:
     export_set: "Export as set"
+    send: "Send"
+    send_unavailable: "This browser cannot open the share menu for files. Use Export instead."
     share: "Share with Community"
     exported: "Lesson exported."
     title: "My Lessons"
@@ -2685,6 +2754,7 @@ content:
     from_analysis: "from analysis"
     from_adaptive: "from adaptive lesson"
     from_imported: "imported"
+    from_authored: "created by you"
     play: "Play"
     edit: "Edit"
     delete: "Delete"
@@ -2720,6 +2790,8 @@ content:
     bulk_action_delete: "Delete lessons"
     bulk_deleted: "{n} lessons deleted."
     bulk_delete_failed: "Could not delete the lessons."
+    lesson_load_failed: "This lesson could not be loaded."
+    list_load_failed: "The lessons of this set could not be loaded."
   lesson_order:
     move_up: "Move lesson {title} up"
     move_down: "Move lesson {title} down"
@@ -2844,6 +2916,7 @@ content:
   updates_badge_action: "view content"
   intro: "Pre-built lesson sets you can use without an API key. Downloads are cached locally and work offline after the first fetch."
   sources: "Sources"
+  lesson: "lesson"
   lessons: "lessons"
   loading: "Loading content sets…"
   empty: "No content sets available yet. Check your network connection and refresh, or configure a source in Settings."
@@ -3163,6 +3236,7 @@ missions:
 
 create_lesson:
   book:
+    carried_text: "Your pasted text is kept. Enter a title and continue; the next step has it in the text field."
     rights_hint: "Only paste or upload text you have the rights to, or that is intended for personal use."
     heading: "Create a lesson from text"
     intro: "Paste one section (e.g. a chapter) of your textbook. The AI rewrites it in its own words as theory and generates exercises. Add another section by running the wizard again."
@@ -3390,6 +3464,14 @@ create_lesson:
       sentence_label: "Sentence (use ___ for each blank)"
       sentence_hint: "Mark each blank with ___ (three underscores)."
       blank_label: "Blank {n}: accepted answers"
+      cloze_mode_label: "How do learners answer?"
+      cloze_mode_type: "Type"
+      cloze_mode_select: "Pick an option"
+      cloze_mode_tiles: "Word bank"
+      cloze_wrong_label: "Wrong answers"
+      cloze_wrong_placeholder: "Wrong answer"
+      cloze_wrong_remove: "Remove wrong answer"
+      cloze_wrong_tiles_hint: "Optional. Without wrong answers, only the order of the words is left to find."
       tiles_label: "Tiles (in the correct order)"
       tile_add: "Add tile"
       tile_remove: "Remove tile"
@@ -3403,12 +3485,13 @@ create_lesson:
       err_matching_pairs: "Add at least one complete pair (term and match)."
       err_matching_duplicate_left: "Each term may appear only once (capitalization does not count)."
       err_matching_from_cards: "A matching built from cards needs linked cards and no extra pairs."
-      err_cloze_distractors: "A choice gap needs at least one distractor."
+      err_cloze_distractors: "A choice gap needs at least one wrong answer."
+      err_cloze_tiles_disjoint: "A wrong answer must not also be an accepted answer of a blank."
       err_word_tiles_ordering: "Every accepted tile order must use each tile exactly once."
       err_card_ref: "This exercise refers to a card that is no longer in the lesson."
       err_free_text: "Add at least one accepted answer."
       err_cloze: "Each ___ marker needs one accepted-answer blank, and every blank needs an answer."
-      err_cloze_multiselect: "A 'select all that apply' cloze needs a question, at least one correct option and at least one distractor; no option may be both."
+      err_cloze_multiselect: "A 'select all that apply' cloze needs a question, at least one correct option and at least one wrong answer; no option may be both."
       err_word_tiles: "Add at least 2 tiles."
       err_picture_choice: "Add at least 2 images, each with a label and picture, and mark exactly one correct."
       err_explanation: "The explanation is too long (at most 2000 characters)."
@@ -3976,6 +4059,12 @@ statistics:
   pairs_title: "Progress by language pair"
   pairs_empty: "Download a lesson set to start tracking progress."
   pair_level_aria: "{level}: {percent}% complete"
+  retention_title: "Remembered at due reviews"
+  retention_detail: "{correct} of {due} due answers correct, without a hint"
+  retention_empty: "No answer to a due review yet."
+  retention_note: "Approximation: at most the last 10 answers per element count. A review is due once its interval has passed."
+  retention_per_hour: "{n} remembered answers per hour of learning"
+  retention_note_measured: "Measured: every answer to a due review counts, also the one after a mistake. Learning time is the time in lessons and reviews since the first due answer."
 
 shortcuts:
   title: "Keyboard shortcuts"
@@ -4419,6 +4508,7 @@ set_summary:
   no_errors: "No mistakes recorded - excellent!"
   lesson_errors: "{count} mistakes"
   practice_errors: "Practise mistakes"
+  practice_none_open: "No open mistakes right now."
   back_to_set: "Back to the set"
   element_type:
     vocabulary: "Vocabulary"

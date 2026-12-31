@@ -67,7 +67,9 @@ export default function InviteCodesPanel({
     } else if (!token.trim()) {
       // surfaced by the hint below
     } else {
-      notify.error(t("invitation_code.error.generate", "Could not generate the code."));
+      notify.error(
+        t("invitation_code.error.generate", "Could not generate the code."),
+      );
     }
   };
 
@@ -133,7 +135,10 @@ export default function InviteCodesPanel({
             type="text"
             value={note}
             onChange={(e) => setNote(e.target.value)}
-            placeholder={t("invitation_code.field.note_placeholder", "e.g. Class 8a")}
+            placeholder={t(
+              "invitation_code.field.note_placeholder",
+              "e.g. Class 8a",
+            )}
             data-testid="invite-code-note"
           />
         </label>
@@ -179,14 +184,27 @@ export default function InviteCodesPanel({
         </p>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-sm" data-testid="invite-codes-table">
+          <table
+            className="w-full border-collapse text-sm"
+            data-testid="invite-codes-table"
+          >
             <thead>
               <tr className="text-left text-[var(--fg-muted)]">
-                <th className="py-1 pr-3">{t("invitation_code.col.code", "Code")}</th>
-                <th className="py-1 pr-3">{t("invitation_code.col.redeemed", "Redeemed")}</th>
-                <th className="py-1 pr-3">{t("invitation_code.col.max", "Max")}</th>
-                <th className="py-1 pr-3">{t("invitation_code.col.valid", "Valid")}</th>
-                <th className="py-1">{t("invitation_code.col.actions", "Actions")}</th>
+                <th className="py-1 pr-3">
+                  {t("invitation_code.col.code", "Code")}
+                </th>
+                <th className="py-1 pr-3">
+                  {t("invitation_code.col.redeemed", "Redeemed")}
+                </th>
+                <th className="py-1 pr-3">
+                  {t("invitation_code.col.max", "Max")}
+                </th>
+                <th className="py-1 pr-3">
+                  {t("invitation_code.col.valid", "Valid")}
+                </th>
+                <th className="py-1">
+                  {t("invitation_code.col.actions", "Actions")}
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -232,7 +250,10 @@ export default function InviteCodesPanel({
                         size="sm"
                         className="min-h-9 gap-1"
                         onClick={() =>
-                          copy(code.code, t("invitation_code.code_copied", "Code copied."))
+                          copy(
+                            code.code,
+                            t("invitation_code.code_copied", "Code copied."),
+                          )
                         }
                         data-testid={`invite-code-copy-${code.code}`}
                       >
@@ -245,7 +266,13 @@ export default function InviteCodesPanel({
                         size="sm"
                         className="min-h-9 gap-1"
                         onClick={() =>
-                          copy(linkFor(code), t("invitation_code.link_copied", "Invite link copied."))
+                          copy(
+                            linkFor(code),
+                            t(
+                              "invitation_code.link_copied",
+                              "Invite link copied.",
+                            ),
+                          )
                         }
                         data-testid={`invite-code-copy-link-${code.code}`}
                       >
@@ -296,9 +323,16 @@ export default function InviteCodesPanel({
             copy: t("content_repo.share.copy", "Copy"),
             download: t("share.app.download", "Download"),
             share: t("share.app.share", "Share"),
-            imageAlt: t("invitation_code.qr_alt", "QR code for the invitation link"),
+            imageAlt: t(
+              "invitation_code.qr_alt",
+              "QR code for the invitation link",
+            ),
           }}
-          onCopied={() => notify.success(t("invitation_code.link_copied", "Invite link copied."))}
+          onCopied={() =>
+            notify.success(
+              t("invitation_code.link_copied", "Invite link copied."),
+            )
+          }
           onClose={() => setQrFor(null)}
         />
       )}

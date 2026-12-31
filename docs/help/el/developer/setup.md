@@ -2,8 +2,8 @@
 
 ## Προαπαιτούμενα
 
-- **Python 3.12+** (3.11 λειτουργεί επίσης για backend, αλλά τα plugins
-  δοκιμάζονται με 3.12).
+- **Python 3.12** (ο περιορισμός του backend είναι `~3.12`· τα επιμέρους
+  πακέτα plugin δηλώνουν ακόμη `^3.11`).
 - **Node 24+** (απαιτείται από το Vite 8). Παλαιότερες εκδόσεις Node
   θα αποτυγχάνουν στο βήμα build με `crypto.hash is not a function`.
 - **Poetry** για διαχείριση εξαρτήσεων Python. Εγκατάσταση:
@@ -45,20 +45,19 @@ make install
 3. **Προεπιλογές** στο `backend/config/app.yaml`.
 
 Συν επίλυση κλειδιών ΤΝ ανά πάροχο πάνω από αυτά:
-**env > secrets.yaml > κρυπτογραφημένη στήλη DB με Fernet** (ορίζεται
-μέσω UI Ρυθμίσεων), εκτίθεται στο UI ως πεδίο `key_source_*` στο
+**env > secrets.yaml > παλιά στήλη DB κρυπτογραφημένη με Fernet**. Το UI
+των Ρυθμίσεων γράφει στο `secrets.yaml`· η στήλη διαβάζεται μόνο για
+παλαιότερα κλειδιά. Η πηγή εκτίθεται στο UI ως πεδίο `key_source_*` στο
 `UserSettingsOut`.
 
-Το ένα υποχρεωτικό μυστικό είναι το `ADAPTIVE_LEARNER_SECRET_KEY` -
-χρησιμοποιείται για κρυπτογράφηση API keys χρηστών κατά ανάπαυση με
-Fernet. Παράγαγέ ένα με
-`python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`.
-Τρία μέρη για να το τοποθετήσεις (υψηλότερη προτεραιότητα κερδίζει):
-μεταβλητή περιβάλλοντος `ADAPTIVE_LEARNER_SECRET_KEY`, `secret_key:`
-στο `secrets.yaml`, ή `make dev-secret` για εφάπαξ κλειδί ανάπτυξης.
-Η εφαρμογή αποτυγχάνει σκληρά κατά εκκίνηση αν το κλειδί δεν έχει οριστεί
-(χωρίς παγίδα σιωπηλά-δημιουργημένης-προεπιλογής - δες
-[docs/configuration.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/configuration.md)).
+Το κλειδί που κρυπτογραφεί τα API keys των χρηστών κατά ανάπαυση
+(Fernet) δεν χρειάζεται ρύθμιση: η εφαρμογή το δημιουργεί στην πρώτη
+εκκίνηση και το κρατά στο `secret.key`, στον κατάλογο ρυθμίσεων. Για να
+φέρεις ένα υπάρχον κλειδί, όρισε το `ADAPTIVE_LEARNER_SECRET_KEY` ή το
+`secret_key:` στο `secrets.yaml` πριν από την πρώτη εκκίνηση· μόλις
+υπάρχει το `secret.key`, υπερισχύει και των δύο. Το `make dev` περνά δικό
+του κλειδί ανάπτυξης, που το γράφει το `make dev-secret`. Δες
+[docs/configuration.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/configuration.md).
 
 ## Εκτέλεση
 
@@ -73,17 +72,17 @@ dev server του Vite. Πάτησε Ctrl-C μία φορά για να σταμ
 Λειτουργία παρασκηνίου:
 
 ```bash
-make dev-bg   # εκκίνηση backend + frontend στο παρασκήνιο
-make dev-down # διακοπή τους
+make dev-bg   # start backend + frontend in the background
+make dev-down # stop them
 ```
 
 ## Δοκιμές
 
 ```bash
 make test                 # backend + plugins + frontend Vitest
-make test-backend         # μόνο backend pytest
-make test-frontend        # μόνο frontend Vitest
-make test-coverage        # προαιρετική εκτέλεση κάλυψης (αργή)
+make test-backend         # backend pytest only
+make test-frontend        # frontend Vitest only
+make test-coverage        # opt-in coverage run (slow)
 ```
 
 Δοκιμές E2E:
@@ -92,7 +91,7 @@ make test-coverage        # προαιρετική εκτέλεση κάλυψη
 cd e2e && npx playwright test
 ```
 
-16 αρχεία smoke spec στην v1.20.0: landing, onboarding + assessment,
+Τα αρχεία smoke spec καλύπτουν: landing, onboarding + assessment,
 συνεδρία (SSE 3 κομματιών), πρόγραμμα σπουδών, ρυθμίσεις, mobile
 viewports, σύνδεση συγχρονισμού, roundtrip αντιγράφου, auto-loop
 πολλαπλών κύκλων, εισαγωγή + ανάλυση, εξαγωγή MD, φίλτρο θεμάτων/
@@ -101,18 +100,18 @@ viewports, σύνδεση συγχρονισμού, roundtrip αντιγράφο
 ## Lint + μορφοποίηση
 
 ```bash
-cd backend && poetry run ruff check app/ ../plugins/   # Python lint, όπως στο CI
+cd backend && poetry run ruff check app/ ../plugins/   # Python lint, as CI runs it
 cd backend && poetry run ruff format app/ ../plugins/  # Python format
 cd frontend && bunx tsc --noEmit             # TypeScript check
 cd frontend && bun run lint                 # ESLint
 cd frontend && bun run format               # Prettier
 ```
 
-Μέχρι την εφάπαξ επαναμορφοποίηση του #3270, το
-`bun run format` ξαναγράφει σχεδόν ολόκληρο το δέντρο `src/`·
-μην το εκτελείτε ως συνηθισμένο βήμα.
+Εκτέλεσε το `bun run format` πριν από το push: το CI μπλοκάρει όταν η
+μορφοποίηση αποκλίνει από το Prettier, και κανένα pre-commit hook δεν
+εκτελεί το Prettier.
 
-Τα pre-commit hooks επιβάλλουν ελέγχους ruff + μορφοποιητή σε κάθε
+Τα pre-commit hooks εκτελούν ruff (lint και format) και ESLint σε κάθε
 commit:
 
 ```bash
@@ -122,9 +121,9 @@ cd backend && poetry run pre-commit install
 ## Έγγραφα
 
 ```bash
-make docs-install   # εφάπαξ, εγκαθιστά venv MkDocs στο docs/
-make docs-serve     # σέρβε έγγραφα στο localhost:8000 με hot-reload
-make docs-build     # χτίζει στατικό site στο site/
+make docs-install   # one-time, installs MkDocs venv in docs/
+make docs-serve     # serve docs on localhost:8000 with hot-reload
+make docs-build     # build static site to site/
 ```
 
 Το venv docs είναι ξεχωριστό από αυτό του backend - το MkDocs έχει

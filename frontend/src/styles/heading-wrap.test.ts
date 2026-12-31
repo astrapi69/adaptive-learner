@@ -22,7 +22,9 @@ const CSS = readLegacyCssSum().replace(/\/\*[\s\S]*?\*\//g, "");
 
 describe("page title wrap (#3406)", () => {
   it("breaks a long word in an h1 instead of widening the page, in the base layer", () => {
-    const layers = [...CSS.matchAll(/@layer base\s*\{([\s\S]*?)\n\}/g)].map((m) => m[1]);
+    const layers = [...CSS.matchAll(/@layer base\s*\{([\s\S]*?)\n\}/g)].map(
+      (m) => m[1],
+    );
     const rule = layers.join("\n").match(/:where\(h1\)\s*\{([^}]*)\}/);
     expect(rule, "no :where(h1) rule in a base layer").not.toBeNull();
     expect(rule![1]).toMatch(/overflow-wrap:\s*anywhere/);

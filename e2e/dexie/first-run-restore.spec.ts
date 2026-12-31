@@ -32,7 +32,7 @@ import {completeOnboarding} from "../helpers/onboarding";
 const TOPIC = "Spanish B1";
 
 test.describe("#150 — first-run backup restore (Dexie)", () => {
-    test("export on one device, restore on a fresh device via onboarding", async ({
+    test("TC-0005, TC-0068: export on one device, restore on a fresh device via onboarding", async ({
         page,
         browser,
     }) => {
@@ -104,7 +104,7 @@ test.describe("#150 — first-run backup restore (Dexie)", () => {
         await deviceB.close();
     });
 
-    test("the restore affordance is hidden once the learner has data", async ({
+    test("TC-0067: the restore affordance is hidden once the learner has data", async ({
         page,
     }) => {
         await completeOnboarding(page, {topic: TOPIC, migrationOffer: "none"}); // user + project exist

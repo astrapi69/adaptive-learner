@@ -52,9 +52,12 @@ describe("isCheckDue", () => {
   });
 
   it("is false for the 'never' interval", () => {
-    expect(isCheckDue({ ...base, check_interval: "never", last_check_at: null }, now)).toBe(
-      false,
-    );
+    expect(
+      isCheckDue(
+        { ...base, check_interval: "never", last_check_at: null },
+        now,
+      ),
+    ).toBe(false);
   });
 
   it("is true when never checked", () => {

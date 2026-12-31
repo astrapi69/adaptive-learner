@@ -40,7 +40,7 @@ export function NavModeBadge({ mode }: { mode: string }) {
         mode === "ai-augmented"
           ? t(
               "nav.mode_badge_tooltip_ai",
-              "AI provider configured - exercises use AI for distractors + hints. Tap to browse content sets.",
+              "AI provider configured - exercises use AI for wrong answers + hints. Tap to browse content sets.",
             )
           : t(
               "nav.mode_badge_tooltip_content",
@@ -54,17 +54,24 @@ export function NavModeBadge({ mode }: { mode: string }) {
   );
 }
 
-/** Light / dark theme toggle button. */
+/**
+ * Light / dark theme toggle button. The label and the icon name the side a
+ * tap leads to, so they follow ``dark``, the family of the shown theme, and
+ * not the theme's id: six themes are dark (#4345).
+ */
 export function NavThemeToggle({
-  theme,
+  dark,
   tooltipsOn,
   onToggle,
 }: {
-  theme: string;
+  dark: boolean;
   tooltipsOn: boolean;
   onToggle: () => void;
 }) {
-  const label = `Toggle ${theme === "dark" ? "light" : "dark"} theme`;
+  const { t } = useI18n();
+  const label = dark
+    ? t("nav.theme_to_light", "Switch to light theme")
+    : t("nav.theme_to_dark", "Switch to dark theme");
   return (
     <Button
       variant="ghost"
@@ -77,7 +84,7 @@ export function NavThemeToggle({
       aria-label={label}
       title={tooltipsOn ? label : undefined}
     >
-      {theme === "dark" ? (
+      {dark ? (
         <Sun size={18} aria-hidden="true" />
       ) : (
         <Moon size={18} aria-hidden="true" />

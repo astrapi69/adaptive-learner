@@ -1,4 +1,4 @@
-# Yenilikler (v1.61 – v2.19)
+# Yenilikler (v1.61 – v2.20)
 
 v1.61.0'dan bu yana çıkan sürümlere kullanıcı odaklı bir genel bakış.
 Sürüm başına eksiksiz, teknik notlar
@@ -6,6 +6,47 @@ Sürüm başına eksiksiz, teknik notlar
 altında bulunur.
 
 ---
+
+## v2.20.2 - Kendi derslerin yeniden kaydedilebiliyor
+
+- **Masaüstü uygulaması ve kendi sunucun (güncelleme önerilir)**: v2.19.0'dan
+  beri kendi oluşturduğun dersler orada kaydedilemiyordu. "Ders oluştur" ve
+  "Tablo içe aktar" bir hata mesajıyla bitiyordu. Tarayıcıdaki çevrim içi
+  sürüm etkilenmedi.
+- **Doğrudan bağlantılar**: Yeni bir tarayıcıda bağlantısıyla açtığın ders artık
+  her zamanki gibi sayılıyor. Şimdiye kadar sonrasında ilerleme ve tekrarlar
+  eksikti.
+
+## v2.20.1 - Launcher'daki temizlik artık öğrenme verilerini silmiyor
+
+- **Linux'ta launcher (güncelleme önerilir)**: Uygulama aynı bilgisayarda
+  kaynak koddan da çalışıyorsa "Şimdi temizle" veritabanını ve yapay zekâ
+  anahtarlarını siliyordu. Eski launcher'larda bu düğmeye basma. Launcher ile
+  yapılan bir kurulumun verileri etkilenmedi.
+
+## v2.20.0 - Tablolar derse dönüşüyor, kalıcı bilgi
+
+- **Tablo içe aktar**: İçerik > İçe aktar altında Excel, LibreOffice ya da
+  Google Sheets hücrelerini yapıştır veya bir CSV dosyası seç. Sütunlarda
+  ne olduğunu belirt, uygulama dersleri oluşturur.
+- **Set gönder**: Kendi setindeki „Gönder“, cihazının paylaşım menüsünü seti
+  dosya olarak ekleyip açar.
+- **Yazarken önizleme**: Ders oluşturucu, alıştırmayı öğrenenin göreceği
+  gibi gösterir; düzenleyicinin yanında ya da telefonda bir geçiş düğmesinin
+  arkasında.
+- **Kelime bankası**: Boşluk doldurma alıştırması, yazmadan, bir bankadaki
+  kelimelerle yanıtlanabilir. Nasıl yanıtlanacağını ders oluşturucuda
+  seçersin.
+- **Kalıcı olan**: İstatistik sayfası, zamanı gelen tekrarlardan kaçını
+  ipucu olmadan doğru yanıtladığını ve bunun öğrenme saati başına kaç
+  ettiğini gösterir.
+- **Daha küçük yedekler**: İndirilen setler yedeğe başvuru olarak girer ve
+  geri yüklerken yeniden indirilir. „İndirilen içeriği dahil et“ ile
+  tamamı girer. Yedek biçimi artık 1.12.0; eski yedekler yine geri
+  yüklenebilir.
+- **Düzeltildi**: Biten bir ders artık duraklatılmış görünmez. Bir seçenek
+  seçince sayfa artık kaymaz. Sesli okuma artık başka bir dilin sesini
+  kullanmaz. Bozuk bir ders artık setindeki diğer dersleri gizlemez.
 
 ## v2.19.0 - Günlük plan, bağlamıyla tekrar
 
@@ -361,7 +402,8 @@ altında bulunur.
 
 - **Ana gezinme 12'den fazla girişten 7 gruplu girişe indirildi**
   (Pano, Öğrenme yolu, İçeriğim, Keşfet, İlerleme, Ayarlar, Yardım);
-  hiçbir işlev kaybolmadı, her sayfaya erişilebiliyor.
+  hiçbir işlev kaybolmadı, her sayfaya erişilebiliyor
+  ([Gezinme](user-guide/navigation.md)).
 - **Mobil alt sekme çubuğu** (Öğren / İçerik / Keşfet / İlerleme /
   Daha fazla) ve bir "Daha fazla" alt sayfası.
 - **ProgressHub** (`/progress`) Genel bakış / İstatistikler / Yollarım
@@ -375,7 +417,8 @@ altında bulunur.
 
 - **Yapay zeka alıştırma üretim hattı**: yalnızca teori içeren bir ders
   için kalite kontrolü, tür dengeleme, geri bildirimle yeniden üretme ve
-  tüm set için toplu üretimle alıştırmalar üret.
+  tüm set için toplu üretimle alıştırmalar üret
+  ([Yapay zeka ile alıştırma üretimi](features/ai-exercise-generation.md)).
 - Eşleştirme alıştırmasında **animasyonlu çift çözümü**.
 - Yapılandırılmış sağlayıcılar genel bakışında **sağlayıcı başına Test et
   düğmesi** ([Ayarlar](user-guide/settings.md)).
@@ -386,7 +429,8 @@ altında bulunur.
 ## v1.87.0–v1.88.0 - İçerik keşfi + QR paylaşımı
 
 - **İçerik keşfi (`/discover`)**: kütüphane üzerinde bir arama dizini; set
-  başına indirme, yerel "İçeriklerim"den ayrı olarak buraya taşındı.
+  başına indirme, yerel "İçeriğim"den ayrı olarak buraya taşındı
+  ([Keşfet](features/discover.md)).
 - **QR koduyla uygulama paylaşımı**: uygulamayı taranabilir bir QR koduyla
   paylaş (kopyala / PNG olarak indir / yerel paylaşım).
 - **Müfredat oluşturucu** + günlük öğrenme hatırlatıcıları.
@@ -395,8 +439,9 @@ altında bulunur.
 ## v1.86.0–v1.87.0 - Yapay zeka içerik doğrulaması + `.alb` yedeği
 
 - **Yapay zeka içerik doğrulaması**: rapor arayüzü, önbelleğe alınmış
-  rapor + Markdown dışa aktarımı ve "Yapay zeka kontrollü" rozetiyle set
-  genelinde kalite denetimleri.
+  rapor + Markdown dışa aktarımı ve "Yapay zekâ denetimli" rozetiyle set
+  genelinde kalite denetimleri
+  ([Yapay zeka içerik denetimi](user-guide/ai-validation.md)).
 - **Medya entegrasyonu**: "Konuyu derinleştir" adlı bir ders bölümü.
 - **`.alb` ZIP yedek biçimi** tek JSON dökümünün yerini alır ve artık bir
   localStorage anlık görüntüsü de içerir

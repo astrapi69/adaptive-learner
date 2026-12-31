@@ -20,7 +20,8 @@ export interface AvailableModel {
 
 /** Outcome of a live API-key test (Phase 65). ``kind`` is a stable
  *  machine code the UI maps to a localized message. */
-export type ApiKeyTestKind = "ok" | "invalid" | "rate_limit" | "network" | "error" | "no_key";
+export type ApiKeyTestKind =
+  "ok" | "invalid" | "rate_limit" | "network" | "error" | "no_key";
 
 export interface ApiKeyTestResult {
   success: boolean;
@@ -68,9 +69,18 @@ export interface ISettingsNamespace {
    * Both modes: ApiStorage hits the backend (Fernet-encrypted DB row),
    * DexieStorage uses an IndexedDB table.
    */
-  backupApiKey(userId: string, body: { provider: AIProvider; key: string }): Promise<UserSettings>;
-  getApiKeyBackup(userId: string, provider: AIProvider): Promise<ApiKeyBackupInfo>;
-  restoreApiKeyBackup(userId: string, provider: AIProvider): Promise<UserSettings>;
+  backupApiKey(
+    userId: string,
+    body: { provider: AIProvider; key: string },
+  ): Promise<UserSettings>;
+  getApiKeyBackup(
+    userId: string,
+    provider: AIProvider,
+  ): Promise<ApiKeyBackupInfo>;
+  restoreApiKeyBackup(
+    userId: string,
+    provider: AIProvider,
+  ): Promise<UserSettings>;
   /**
    * v1.11.0 / Phase 24 — provider model discovery. Returns
    * the chat-capable models the user has access to from the
@@ -78,7 +88,10 @@ export interface ISettingsNamespace {
    * no API key for the provider is configured. Throws
    * ``ApiError`` on auth / network failure.
    */
-  getAvailableModels(userId: string, provider: AIProvider): Promise<AvailableModel[]>;
+  getAvailableModels(
+    userId: string,
+    provider: AIProvider,
+  ): Promise<AvailableModel[]>;
 }
 
 /** Whether a GitHub token is configured and where it lives. ``source``

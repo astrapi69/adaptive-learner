@@ -1,10 +1,53 @@
-# Novedades (v1.61 – v2.19)
+# Novedades (v1.61 – v2.20)
 
 Una visión general orientada al usuario de las versiones desde
 v1.61.0. Las notas técnicas completas por versión están en
 [GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases).
 
 ---
+
+## v2.20.2 - Tus propias lecciones se pueden guardar de nuevo
+
+- **Aplicación de escritorio y servidor propio (actualización recomendada)**:
+  desde la v2.19.0 no se podían guardar allí las lecciones creadas por ti.
+  «Crear una lección» e «Importar tabla» terminaban con un mensaje de error. La
+  versión en línea del navegador no se vio afectada.
+- **Enlaces directos**: una lección que abres por su enlace en un navegador
+  nuevo ahora cuenta como siempre. Hasta ahora faltaban después el progreso y
+  los repasos.
+
+## v2.20.1 - La limpieza del launcher ya no borra datos de aprendizaje
+
+- **Launcher en Linux (actualización recomendada)**: «Limpiar ahora» borraba
+  la base de datos y las claves de IA si la aplicación también se ejecuta desde
+  el código fuente en el mismo ordenador. No pulses el botón en launchers
+  anteriores. Los datos de una instalación hecha con el launcher no se vieron
+  afectados.
+
+## v2.20.0 - Las tablas se convierten en lecciones, saber que permanece
+
+- **Importar una tabla**: en Contenido > Importar, pega celdas de Excel,
+  LibreOffice o Google Sheets, o elige un archivo CSV. Indica qué hay en
+  cada columna y la aplicación crea las lecciones.
+- **Enviar un set**: «Enviar» en un set tuyo abre el menú de compartir de
+  tu dispositivo con el set como archivo.
+- **Vista previa al escribir**: el creador de lecciones muestra el
+  ejercicio tal como lo verá quien aprende, junto al editor o, en el
+  teléfono, con un conmutador.
+- **Banco de palabras**: un ejercicio de huecos se puede responder con
+  palabras de un banco, sin escribir. En el creador de lecciones eliges
+  cómo se responde.
+- **Lo que permanece**: la página de estadísticas muestra cuántos repasos
+  pendientes respondiste bien sin pista y cuántos son por hora de
+  aprendizaje.
+- **Copias de seguridad más pequeñas**: los sets descargados entran en la
+  copia como referencia y se descargan de nuevo al restaurarla. Con
+  «Incluir el contenido descargado» entran completos. El formato de copia es
+  ahora 1.12.0; las copias anteriores se pueden seguir restaurando.
+- **Corregido**: una lección terminada ya no reaparece como pausada. Al
+  elegir una opción la página ya no se desplaza. La lectura en voz alta ya
+  no usa una voz de otro idioma. Una lección dañada ya no oculta las demás
+  lecciones de su set.
 
 ## v2.19.0 - Un plan diario, repaso con contexto
 
@@ -390,7 +433,8 @@ v1.61.0. Las notas técnicas completas por versión están en
 - **Navegación principal reducida de más de 12 entradas a 7 entradas
   agrupadas** (Panel, Ruta de aprendizaje, Mi contenido, Descubrir,
   Progreso, Ajustes, Ayuda) sin perder funciones: todas las páginas
-  siguen siendo accesibles.
+  siguen siendo accesibles
+  ([Navegación](user-guide/navigation.md)).
 - **Barra de pestañas inferior en móvil** (Aprender / Contenido /
   Descubrir / Progreso / Más) con una hoja inferior "Más".
 - **ProgressHub** (`/progress`) agrupa Resumen / Estadísticas / Mis
@@ -405,7 +449,8 @@ v1.61.0. Las notas técnicas completas por versión están en
 - **Pipeline de generación de ejercicios con IA:** genera ejercicios
   para una lección solo de teoría, con control de calidad, equilibrio
   de tipos, regeneración con comentarios y generación por lotes para
-  un set completo.
+  un set completo
+  ([Generación de ejercicios con IA](features/ai-exercise-generation.md)).
 - **Resolución animada de parejas** en el ejercicio de emparejamiento.
 - **Botón Probar por proveedor** en el resumen de proveedores
   configurados ([Ajustes](user-guide/settings.md)).
@@ -418,7 +463,8 @@ v1.61.0. Las notas técnicas completas por versión están en
 
 - **Descubrir contenido (`/discover`):** un índice de búsqueda sobre
   la biblioteca; la descarga por set se ha trasladado aquí, separada
-  de tus "Mis contenidos" locales.
+  de tus "Mis contenidos" locales
+  ([Descubrir](features/discover.md)).
 - **Compartir la app por código QR:** comparte la app con un código QR
   escaneable (copiar / descargar PNG / compartir de forma nativa).
 - **Creador de currículos** + recordatorios diarios de aprendizaje.
@@ -429,7 +475,8 @@ v1.61.0. Las notas técnicas completas por versión están en
 
 - **Revisión de contenido con IA:** comprobaciones de calidad para
   todo el set con una interfaz de informe, informe en caché +
-  exportación a Markdown, y una insignia "Revisado por IA".
+  exportación a Markdown, y una insignia "Revisado por IA"
+  ([Revisión de contenido con IA](user-guide/ai-validation.md)).
 - **Integración de medios:** una sección de lección "Profundiza en el
   tema".
 - El **formato de copia de seguridad ZIP `.alb`** sustituye al volcado

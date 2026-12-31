@@ -10,7 +10,7 @@ Adaptive Learner sigue el Versionado Semántico 2.0.0:
   arquitectura. Reservado para grandes cambios futuros.
 - **Menor (X.Y.0)** - nuevas funcionalidades, compatibles con
   versiones anteriores. Por defecto para cada finalización de
-  fase (estamos en v1.20.0 / 34 fases entregadas).
+  fase.
 - **Parche (X.Y.Z)** - correcciones de errores, compatibles con
   versiones anteriores. Cadenas de hotfixes.
 

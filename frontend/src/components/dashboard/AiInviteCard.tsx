@@ -27,77 +27,77 @@
  * it already lives contextually on /session (#1158).
  */
 
-import {Sparkles} from "lucide-react";
-import {useState} from "react";
-import {Link} from "react-router";
+import { Sparkles } from "lucide-react";
+import { useState } from "react";
+import { Link } from "react-router";
 
-import {Button} from "@/components/ui/button";
-import {useApiKeyStatus} from "../../hooks/settings/useApiKeyStatus";
-import {useI18n} from "../../hooks/ui/useI18n";
+import { Button } from "@/components/ui/button";
+import { useApiKeyStatus } from "../../hooks/settings/useApiKeyStatus";
+import { useI18n } from "../../hooks/ui/useI18n";
 
 const DISMISS_KEY = "adaptive-learner.ai_invite_dismissed";
 const LEGACY_DISMISS_KEY = "adaptive-learner.api_key_banner_dismissed";
 
 function readDismissed(): boolean {
-    try {
-        return (
-            localStorage.getItem(DISMISS_KEY) === "true" ||
-            localStorage.getItem(LEGACY_DISMISS_KEY) === "true"
-        );
-    } catch {
-        return false;
-    }
+  try {
+    return (
+      localStorage.getItem(DISMISS_KEY) === "true" ||
+      localStorage.getItem(LEGACY_DISMISS_KEY) === "true"
+    );
+  } catch {
+    return false;
+  }
 }
 
 export default function AiInviteCard() {
-    const {t} = useI18n();
-    const {ready, hasKey} = useApiKeyStatus();
-    const [dismissed, setDismissed] = useState<boolean>(readDismissed);
+  const { t } = useI18n();
+  const { ready, hasKey } = useApiKeyStatus();
+  const [dismissed, setDismissed] = useState<boolean>(readDismissed);
 
-    if (!ready || hasKey || dismissed) return null;
+  if (!ready || hasKey || dismissed) return null;
 
-    function dismiss() {
-        try {
-            localStorage.setItem(DISMISS_KEY, "true");
-        } catch {
-            /* localStorage unavailable — dismiss for this session only */
-        }
-        setDismissed(true);
+  function dismiss() {
+    try {
+      localStorage.setItem(DISMISS_KEY, "true");
+    } catch {
+      /* localStorage unavailable — dismiss for this session only */
     }
+    setDismissed(true);
+  }
 
-    const title = t("dashboard.ai_invite.title", "Unlock AI help (optional)");
-    return (
-        <section
-            role="region"
-            aria-label={title}
-            data-testid="ai-invite-card"
-            className="mb-4 flex flex-col gap-3 rounded-app border border-border bg-bg-surface p-4"
+  const title = t("dashboard.ai_invite.title", "Unlock AI help (optional)");
+  return (
+    <section
+      role="region"
+      aria-label={title}
+      data-testid="ai-invite-card"
+      className="mb-4 flex flex-col gap-3 rounded-app border border-border bg-bg-surface p-4"
+    >
+      <h2 className="m-0 flex items-center gap-2 text-base font-semibold text-fg-primary">
+        <Sparkles className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+        {title}
+      </h2>
+      <p className="m-0 text-sm text-fg-secondary">
+        {t(
+          "dashboard.ai_invite.body",
+          "Connect your own AI provider (Claude, OpenAI or Gemini) to get explanations and help right inside your lessons. The app works fine without it.",
+        )}
+      </p>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button asChild variant="default" data-testid="ai-invite-connect">
+          <Link to="/settings?tab=ai">
+            {t("dashboard.ai_invite.connect", "Connect now")}
+          </Link>
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={dismiss}
+          data-testid="ai-invite-later"
         >
-            <h2 className="m-0 flex items-center gap-2 text-base font-semibold text-fg-primary">
-                <Sparkles className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
-                {title}
-            </h2>
-            <p className="m-0 text-sm text-fg-secondary">
-                {t(
-                    "dashboard.ai_invite.body",
-                    "Connect your own AI provider (Claude, OpenAI or Gemini) to get explanations and help right inside your lessons. The app works fine without it.",
-                )}
-            </p>
-            <div className="flex flex-wrap items-center gap-2">
-                <Button asChild variant="default" data-testid="ai-invite-connect">
-                    <Link to="/settings?tab=ai">
-                        {t("dashboard.ai_invite.connect", "Connect now")}
-                    </Link>
-                </Button>
-                <Button
-                    type="button"
-                    variant="outline"
-                    onClick={dismiss}
-                    data-testid="ai-invite-later"
-                >
-                    {t("dashboard.ai_invite.later", "Later")}
-                </Button>
-            </div>
-        </section>
-    );
+          {t("dashboard.ai_invite.later", "Later")}
+        </Button>
+      </div>
+    </section>
+  );
 }

@@ -19,7 +19,10 @@ import {
   isLearningSectionId,
   learningSectionAnchorId,
 } from "../../../../lib/settings/learning-sections";
-import type { LearningSectionDef, LearningSectionId } from "../../../../lib/settings/learning-sections";
+import type {
+  LearningSectionDef,
+  LearningSectionId,
+} from "../../../../lib/settings/learning-sections";
 import { useTabSections } from "./useTabSections";
 
 export interface LearningSectionsOptions {
@@ -46,7 +49,10 @@ export function useLearningSections({
   topOffset = 0,
 }: LearningSectionsOptions): LearningSectionsState {
   const sections = useMemo(
-    () => LEARNING_SECTIONS.filter((section) => section.id !== "voice" || speechSupported),
+    () =>
+      LEARNING_SECTIONS.filter(
+        (section) => section.id !== "voice" || speechSupported,
+      ),
     [speechSupported],
   );
   const { activeSection, openSection } = useTabSections<LearningSectionId>({

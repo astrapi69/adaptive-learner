@@ -7,18 +7,18 @@
  */
 
 import templatesBundle from "../../data/missions/templates.json";
-import type {MissionTemplate} from "./types";
+import type { MissionTemplate } from "./types";
 
 const TEMPLATES: readonly MissionTemplate[] = (
-    templatesBundle as {templates: MissionTemplate[]}
+  templatesBundle as { templates: MissionTemplate[] }
 ).templates;
 
 /** All bundled mission templates. */
 export function getTemplates(): readonly MissionTemplate[] {
-    return TEMPLATES;
+  return TEMPLATES;
 }
 
 /** Look up a mission template by id, or undefined when unknown. */
 export function getTemplate(id: string): MissionTemplate | undefined {
-    return TEMPLATES.find((t) => t.id === id);
+  return TEMPLATES.find((t) => t.id === id);
 }

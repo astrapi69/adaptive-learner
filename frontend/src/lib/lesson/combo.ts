@@ -12,13 +12,13 @@
  */
 
 export interface ComboState {
-    /** Correct answers in a row right now. */
-    current: number;
-    /** Longest run this lesson. */
-    best: number;
-    /** #2893 - correct answers given at streak length >= 3 (the
-     *  third streak answer earns the first bonus point). */
-    bonusEligible: number;
+  /** Correct answers in a row right now. */
+  current: number;
+  /** Longest run this lesson. */
+  best: number;
+  /** #2893 - correct answers given at streak length >= 3 (the
+   *  third streak answer earns the first bonus point). */
+  bonusEligible: number;
 }
 
 /** The chip renders only from this run length (a single correct
@@ -29,22 +29,21 @@ export const COMBO_VISIBLE_FROM = 2;
 export const COMBO_BONUS_FROM = 3;
 
 export function initialCombo(): ComboState {
-    return {current: 0, best: 0, bonusEligible: 0};
+  return { current: 0, best: 0, bonusEligible: 0 };
 }
 
 /** The next combo state after an answer. */
 export function comboAfterAnswer(
-    state: ComboState,
-    correct: boolean,
+  state: ComboState,
+  correct: boolean,
 ): ComboState {
-    if (!correct) {
-        return {current: 0, best: state.best, bonusEligible: state.bonusEligible};
-    }
-    const current = state.current + 1;
-    return {
-        current,
-        best: Math.max(current, state.best),
-        bonusEligible:
-            state.bonusEligible + (current >= COMBO_BONUS_FROM ? 1 : 0),
-    };
+  if (!correct) {
+    return { current: 0, best: state.best, bonusEligible: state.bonusEligible };
+  }
+  const current = state.current + 1;
+  return {
+    current,
+    best: Math.max(current, state.best),
+    bonusEligible: state.bonusEligible + (current >= COMBO_BONUS_FROM ? 1 : 0),
+  };
 }

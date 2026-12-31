@@ -14,8 +14,7 @@ redirecionamentos.
 
 ## Computador: entradas agrupadas
 
-A navegação no computador está organizada em grupos com etiqueta
-através de um componente reutilizável `NavGroup`:
+A navegação no computador mostra estas entradas, por esta ordem:
 
 - **Aprender** - Painel, Percurso de aprendizagem e Sessão.
 - **Conteúdo** - o **hub de Conteúdo** (`/content`) com quatro
@@ -23,7 +22,7 @@ através de um componente reutilizável `NavGroup`:
   descarregado), *Importar* e *Criar* (uma nova lição própria). O hub
   abre no primeiro separador da ordem definida; por predefinição é
   Descobrir. A ordem pode ser alterada em *Configurações > Geral >
-  Aparência*.
+  Ordem das abas de Conteúdo*.
 - **Progresso** - o **ProgressHub** (`/progress`), com Visão geral,
   Estatísticas e Meus caminhos como separadores.
 - **Configurações** e **Ajuda** completam a barra.
@@ -33,10 +32,10 @@ sua rota `/anki` continua a funcionar.
 
 ### Uma navegação principal por viewport
 
-Em larguras de computador, a barra superior horizontal é a **única**
-navegação principal - não há botão hamburger nem gaveta. Em larguras
-estreitas / de telemóvel, as mesmas entradas agrupadas passam para
-trás de uma **gaveta hamburger**. Ambas as apresentações são geradas a
+Em ecrãs largos (a partir de 1280 px), a barra superior horizontal é a
+navegação principal. Em ecrãs mais estreitos, e enquanto se está numa
+lição, as mesmas entradas passam para trás de um **menu hamburger**.
+Ambas as apresentações são geradas a
 partir de uma única lista partilhada de destinos, por isso levam
 sempre às mesmas páginas. O item ativo tem `aria-current`, cada alvo
 tem pelo menos 44px e tudo funciona em todos os temas. (A página

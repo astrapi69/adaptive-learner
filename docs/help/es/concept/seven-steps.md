@@ -74,7 +74,7 @@ la IA siendo molesta.
 
 ## Cómo decide la IA
 
-Después de cada mensaje de `usuario` + respuesta de la IA, se
+Después de cada mensaje `user` + respuesta de la IA, se
 dispara una segunda llamada a la IA con este prompt de sistema
 (parafraseado):
 
@@ -87,8 +87,8 @@ paso 7).
 
 El `suggested_step` puede ser:
 
-- `actual + 1` - avance normal (el más común).
-- `actual` - quedarse; el aprendiz necesita más tiempo aquí.
+- `current + 1` - avance normal (el más común).
+- `current` - quedarse; el aprendiz necesita más tiempo aquí.
 - Un salto hacia adelante (p. ej., 1 → 3) - el aprendiz ya
   comprende la entrada.
 - Un paso hacia atrás (p. ej., 4 → 2) - el aprendiz está
@@ -162,8 +162,8 @@ sin fin. Un respaldo determinista mantiene el comportamiento del
 límite en el paso 7 ante cualquier fallo de la IA o
 del parsing.
 
-El chat renderiza las transiciones de ciclo como tarjetas con
-borde discontinuo «Ciclo N» en el historial de la sesión. El
+Al empezar un ciclo nuevo, el chat muestra el resumen y el tema
+siguiente como mensaje del asistente. El
 diálogo de calificación resume el viaje de varios ciclos cuando
 `cycle_count > 1`.
 

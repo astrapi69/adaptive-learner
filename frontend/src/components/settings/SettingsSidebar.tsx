@@ -20,7 +20,11 @@ import { useI18n } from "../../hooks/ui/useI18n";
 import type { SettingsNavProps } from "../../lib/settings/sidebar-model";
 import { cn } from "@/lib/utils";
 
-export default function SettingsSidebar({ groups, activeTab, onChange }: SettingsNavProps) {
+export default function SettingsSidebar({
+  groups,
+  activeTab,
+  onChange,
+}: SettingsNavProps) {
   const { t } = useI18n();
   return (
     <nav

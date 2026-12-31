@@ -5,7 +5,10 @@
  */
 
 export interface IMissionsNamespace {
-  getDaily(userId: string, options?: MissionDailyOptions): Promise<MissionDailyResult>;
+  getDaily(
+    userId: string,
+    options?: MissionDailyOptions,
+  ): Promise<MissionDailyResult>;
   /**
    * The daily plan's missions for the learner's day (#3852): stores the
    * proposed templates when the day holds none yet, else returns the stored
@@ -18,7 +21,10 @@ export interface IMissionsNamespace {
     templateIds: readonly string[],
     options?: MissionDailyOptions,
   ): Promise<MissionDailyResult>;
-  regenerate(userId: string, options?: MissionDailyOptions): Promise<MissionDailyResult>;
+  regenerate(
+    userId: string,
+    options?: MissionDailyOptions,
+  ): Promise<MissionDailyResult>;
 }
 
 export interface MissionDailyOptions {

@@ -31,6 +31,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -39,7 +40,7 @@ import { CheckCircle2, ChevronRight, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 import FormHint from "../../../shared/forms/FormHint";
-import {CorrectionBlock} from "../../exercises";
+import { CorrectionBlock } from "../../exercises";
 import LessonAnswersDetail from "./LessonAnswersDetail";
 import LessonReviewReport from "./LessonReviewReport";
 import MentorNotesSummary from "./MentorNotesSummary";
@@ -75,12 +76,15 @@ import {
   narrowReplayExercises,
   openFailedExercises,
 } from "../../../lib/lesson/error-replay";
+import { useLessonShortcuts } from "../../../hooks/lesson/interaction/useLessonShortcuts";
+import { useSummaryEnterKey } from "../../../hooks/lesson/interaction/useSummaryEnterKey";
 import { useErrorReplayScope } from "../../../hooks/lesson/interaction/useErrorReplayScope";
 import { useLessonSessionErrors } from "../../../hooks/learning/useLessonSessionErrors";
 import { buildExerciseBreakdown } from "../../../lib/lesson/lesson-summary";
 import {
   deriveSummaryStats,
   detailedCorrectionMarks,
+  enterStartsNextLesson,
   isSectionShown,
   offersFixMistakes,
 } from "../../../lib/lesson/summary/summary-view";
@@ -358,7 +362,6 @@ export default function LessonSummary({
     (configForMode(lessonMode).xpMultiplier - 1) * 100,
   );
 
-
   // #1426 (generalises #1411 / #1376) — which summary sections are shown AND
   // in which order, from the Settings → Learning "Lesson summary" sub-area.
   // #3124 - the default is the compact set (result + XP); the essential
@@ -439,6 +442,21 @@ export default function LessonSummary({
     correctedExerciseCount: failedExercises.length - openFailed.length,
   });
 
+  // #4360 - without the next-steps card, which binds Enter to its own
+  // primary link, Enter activates the plain "Next lesson" button.
+  const shortcutsEnabled = useLessonShortcuts();
+  const nextButtonRef = useRef<HTMLButtonElement>(null);
+  useSummaryEnterKey({
+    enabled: enterStartsNextLesson({
+      shortcutsEnabled,
+      nextStepsEnabled,
+      detailed,
+      fixOpen,
+      correctionDone,
+    }),
+    ctaRef: nextButtonRef,
+  });
+
   // #138 — export the result (score + mistakes + weak areas) as
   // Markdown so the learner can paste it into an AI assistant to
   // drill the weak spots. Both actions reuse the breakdown already
@@ -471,15 +489,7 @@ export default function LessonSummary({
       breakdown,
       labels,
     });
-  }, [
-    t,
-    lesson,
-    correct,
-    total,
-    scorePct,
-    breakdown,
-    sessionErrors,
-  ]);
+  }, [t, lesson, correct, total, scorePct, breakdown, sessionErrors]);
 
   const handleCopyResult = useCallback(async () => {
     const { markdown } = buildResultMarkdown();
@@ -607,7 +617,12 @@ export default function LessonSummary({
       </>
     ),
     xp: (
-      <SummaryXp enabled xpGain={xpGain} animate={intensity !== "subtle"} t={t} />
+      <SummaryXp
+        enabled
+        xpGain={xpGain}
+        animate={intensity !== "subtle"}
+        t={t}
+      />
     ),
     // #1073 — share the result (lesson title + score). #2479 — shares the
     // correction-adjusted final (correct/pct/stars all follow the same
@@ -804,7 +819,12 @@ export default function LessonSummary({
           only while the correction section itself is not on screen; it is
           navigation, so it ignores the section toggles like the actions
           below. */}
-      {offersFixMistakes({ hasRun: Boolean(progress && userId), correctionEnabled, detailed, fixOpen }) && (
+      {offersFixMistakes({
+        hasRun: Boolean(progress && userId),
+        correctionEnabled,
+        detailed,
+        fixOpen,
+      }) && (
         <SummaryFixMistakes
           openCount={openFailed.length}
           correctedCount={failedExercises.length - openFailed.length}
@@ -852,6 +872,7 @@ export default function LessonSummary({
         {(!nextStepsEnabled || !suggestions.nextLesson.available) &&
           nextLessonFilename && (
             <Button
+              ref={nextButtonRef}
               type="button"
               variant="outline"
               size="sm"

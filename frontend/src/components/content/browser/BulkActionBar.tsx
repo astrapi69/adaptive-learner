@@ -25,9 +25,21 @@ export interface BulkActionBarProps {
 }
 
 const STATUS_ACTIONS: { status: SetStatus; key: string; fallback: string }[] = [
-  { status: "active", key: "content.set_status.action.activate", fallback: "Reactivate" },
-  { status: "deferred", key: "content.set_status.action.defer", fallback: "Defer" },
-  { status: "completed", key: "content.set_status.action.complete", fallback: "Mark as completed" },
+  {
+    status: "active",
+    key: "content.set_status.action.activate",
+    fallback: "Reactivate",
+  },
+  {
+    status: "deferred",
+    key: "content.set_status.action.defer",
+    fallback: "Defer",
+  },
+  {
+    status: "completed",
+    key: "content.set_status.action.complete",
+    fallback: "Mark as completed",
+  },
 ];
 
 export default function BulkActionBar({
@@ -45,8 +57,14 @@ export default function BulkActionBar({
       aria-label={t("content.set_status.bulk_bar_aria", "Bulk actions")}
       data-testid="content-bulk-bar"
     >
-      <span className="px-1 text-sm font-medium" data-testid="content-bulk-count">
-        {t("content.set_status.bulk_selected", "{n} selected").replace("{n}", String(count))}
+      <span
+        className="px-1 text-sm font-medium"
+        data-testid="content-bulk-count"
+      >
+        {t("content.set_status.bulk_selected", "{n} selected").replace(
+          "{n}",
+          String(count),
+        )}
       </span>
       <div className="flex flex-1 flex-wrap items-center justify-end gap-2">
         {STATUS_ACTIONS.map(({ status, key, fallback }) => (

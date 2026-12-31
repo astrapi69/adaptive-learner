@@ -1,8 +1,8 @@
 /** Tests for the set-scoped lesson exit target (#2811). */
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
-import {exitRouteForLesson} from "./continue-learning";
+import { exitRouteForLesson } from "./continue-learning";
 
 describe("exitRouteForLesson", () => {
   it("returns the set page when the lesson belongs to a set", () => {

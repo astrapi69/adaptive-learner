@@ -1,11 +1,19 @@
 # İçerik Tarayıcısı
 
-`/content` altındaki **İçerik Tarayıcısı**, ders setlerini bulmak,
-indirmek ve başlatmak için merkezi başvuru noktandır. Öğrenme
-akışına göre kurgulanmıştır: önce arama, sonra devam etme, ardından
-katalog.
+**İçerik Tarayıcısı** ("İçeriklerim"), `/content` adresindeki **İçerik
+merkezinin İçeriğim sekmesidir**. Yalnızca zaten indirdiğin ders
+setlerini gösterir: üstte arama alanı, altında yerel kataloğun. *Yeni*
+setler bulup indirmek için **Keşfet** sekmesini kullan - bkz.
+[İçerik keşfetme](discover.md). Keşfet **varsayılan sekmedir**; bu
+yüzden `/content` seni katalogda karşılar. Bir şey indirdikten sonra
+*İçeriğim* sekmesine geç.
 
-<!-- TODO: Ekran görüntüsü - Arama alanı, devam-etme bölümü ve set ağacıyla İçerik Tarayıcısı -->
+Sayfa başlığında **İçeriklerim** yazar ve yanında küçük bir **bilgi
+düğmesi** (ⓘ simgesi) bulunur. Tanıtım metni artık sürekli gösterilmez -
+bu sekmenin ne işe yaradığını (indirdiğin içerik ve kaynakları) okumak
+için bilgi düğmesine tıkla; metin geri kalan zamanda yer kaplamaz.
+
+<!-- TODO: Ekran görüntüsü - başlık, bilgi düğmesi, görünüm geçişi ve set ağacıyla İçerik Tarayıcısı -->
 
 ---
 
@@ -22,39 +30,99 @@ atlar.
 
 ---
 
-## Devam etme
+## Liste ve ızgara görünümü
 
-Aramanın hemen altında **Devam etme**, set başına en son dokunulan
-dersi gösterir; her birinde tam olarak bir eylem vardır:
-**sürdür** (devam eden/duraklatılmış ders, n. adım / toplam),
-bir tamamlamadan sonra yıldızlarıyla birlikte **sonraki** ders, ya da
-**set tamamlandı**.
+Bir **görünüm geçişi**, indirdiğin setlerin nasıl gösterileceğini
+değiştirir:
+
+- **Liste** - özellikle telefonda hızlı kaydırılan, kompakt ve düz bir
+  liste. **Varsayılan** budur.
+- **Izgara (kutucuklar)** - daha zengin *kaynak → hedef → seviye* ağaç
+  görünümü.
+
+Seçimin **genel bir içerik görünümü tercihidir**: hem *İçeriğim* hem de
+*Keşfet* sekmesinde geçerlidir ve ziyaretler arasında hatırlanır. Bunu
+**Ayarlar > Genel > Görünüm** altında da ayarlayabilirsin. (Daha önce
+ızgarayı seçtiysen bu seçim korunur; yalnızca yeni kullanıcılar listeyle
+başlar.)
+
+Liste görünümü, uygulama dilin için olan setleri başa koyar. Izgara
+görünümü her seviyenin içinde **indirme zamanına** göre sıralar, en son
+indirilen önce; böylece az önce getirdiğin şeyi kolayca bulursun.
+
+> **Öğrenmeye devam et taşındı.** "Öğrenmeye devam et" paneli artık bu
+> sekmede değil - tek yeri olan **Pano**'da bulunur. Bkz.
+> [Pano](../user-guide/dashboard.md).
+
+---
+
+## İndirilen setleri seç ve yönet
+
+*İçeriğim* sekmesinde indirilen setlerden **birden çoğunu seçebilir** ve
+hepsini tek bir işlemle **toplu olarak silebilirsin**. Listeyi
+istediğine daraltmak için, **kaynağa göre** de dahil,
+**filtreleyebilirsin**.
 
 ---
 
 ## Diller ve Bilgi
 
-Katalog iki ağaca ayrılır:
+Izgara görünümünde katalog iki ağaca ayrılır:
 
-- **Diller** - *Kaynak dil → Hedef dil → Seviye* ağacı olarak,
-  uygulama diline göre filtrelenir (ek kaynak dilleri Ayarlar →
-  Öğrenme altında etkinleştirebilirsin).
-- **Bilgi** - kendi simgeleriyle dil-dışı alanlar (örn.
+- **Diller** - *kaynak dil → hedef dil → seviye* ağacı olarak,
+  uygulama dilinle başlayarak. Diğer kaynak dillerin setleri, daraltılmış
+  **Diğer kaynak diller** grubundadır.
+- **Bilgi** - kendi simgeleriyle dil dışı alanlar (örn.
   programlama, psikoloji).
 
 ---
 
-## Kaynak Rozetleri ve Kaynak Filtresi
+## Tek bir sete doğrudan bağlantı
 
-İndirilen her set, nereden geldiğini gösteren bir **kaynak rozeti**
-taşır:
+Her setin `/content/set/:setId` altında, katalog ağacını atlayıp o seti
+doğrudan açan kendi **derin bağlantısı** vardır. Bağlantıyı açınca set
+karşına gelir - her iki depolama modunda da. **Set başına paylaşımı**
+mümkün kılan da budur: set düzeyindeki bir QR kod ya da paylaşım
+bağlantısı yalnızca uygulamanın başlangıcını değil, belirli bir seti
+gösterebilir.
 
-- **Resmî** / **Bundled** - resmî katalogdan ya da uygulamaya gömülü.
-- **Kendi repom** - bağladığın bir Repository'den.
-- **Resmî olarak önerilen** - küratörlü öneri listesinden.
+Set, henüz eklemediğin önerilen bir repository'den geliyorsa sayfa seti
+gösterir ve geldiği repository'nin adını verir. **Ekle ve başla**, o
+repository'yi içerik kaynaklarına ekler, seti indirir ve ilk dersini
+açar.
+
+Hiçbir repository seti taşımıyorsa sayfa bir hata yerine, kataloğa dönüş
+yolu olan anlaşılır bir **bulunamadı durumu** gösterir. Çevrimdışıysan
+bunu da söyler: önerilen repository'ler denetlenememiştir.
+
+---
+
+## Kaynak rozetleri ve kaynak filtresi
+
+Izgara görünümünde indirilen her set, nereden geldiğini gösteren bir
+**kaynak rozeti** taşır; liste görünümü rozet göstermez:
+
+- **Dahili** - uygulamaya gömülü.
+- **GitHub** - bir GitHub repository'sinden.
+
+Kendin bağladığın bir repository'den gelen set, o repository'ye ne kadar
+güvenildiğini de gösterir: **Resmî** (küratörlü öneri listesinden),
+**Özel**, **Doğrulandı** ya da **Doğrulanmamış**. Anlamları için
+[Yapay zekâ içerik denetimi](../user-guide/ai-validation.md) sayfasına
+bak.
 
 Bir **kaynak filtresi**, gerektiğinde yalnızca belirli bir kaynaktan
 gelen setleri gösterir. Daha fazlası için
+[Birden Çok İçerik Repository'si](content-repos.md).
+
+---
+
+## Davet koduyla paylaşma
+
+**Özel bir içerik repository'n** varsa ve onun için bir repo token'ı
+ayarladıysan, o repoya erişimi paylaşan bir **davet kodu** (QR kodu ve
+bağlantıyla) oluşturabilirsin. Bir öğrenen, repository'yi kendi
+kaynaklarına eklemek için **davet kodunu kullanır**. Bkz.
 [Birden Çok İçerik Repository'si](content-repos.md).
 
 ---
@@ -69,22 +137,28 @@ ihtiyaç duymaz. Format ve bakım:
 
 ---
 
-## Subject filtresi
+## Konu filtresi
 
-Öğrenme projelerine Subject (uzmanlık alanı) atadıysan,
-**Dashboard** yalnızca **kendi** Subject'lerini listeleyen (hiç
-yoksa gizlenir), **en sık kullanıma** göre sıralayan ve beşten fazla
-girişten itibaren kategoriye göre gruplayan bir Subject filtresi
-gösterir.
+Öğrenme projelerine konu atadıysan, **Pano** yalnızca **kendi**
+konularını listeleyen bir konu filtresi gösterir (hiç yoksa gizlidir);
+**en sık kullanılan** önce gelir ve beşten fazla girdide kategoriye göre
+gruplanır.
 
 ---
 
-## Derslerim
+## Derslerim (artık İçe aktar sekmesinde)
 
-Kendin oluşturduğun veya içe aktardığın dersler **Derslerim**
-bölümünde oynatma, düzenleme, silme, dışa aktarma ve paylaşma
-eylemleriyle görünür. Kendi derslerini nasıl oluşturacağını
-[Ders oluşturma](../content-creation/overview.md) altında bulabilirsin.
+Kendin oluşturduğun ya da içe aktardığın dersler, içe aktarma/oluşturma
+**eylem düğmeleriyle** birlikte İçerik merkezinin **İçe aktar
+sekmesine** taşındı. Orada sohbet içe aktarmanın yanında, "kendi
+içeriğini getir" için tek bir yerde dururlar; oynama, düzenleme, silme,
+dışa aktarma ve paylaşma eylemleri aynıdır. *İçeriğim* sekmesi
+indirilen setlerin ağacını korur (kendi derslerin eşleşen yayımlanmış
+düğümün içine katlanır ve bir "(+N kendi)" sayısı gösterilir). Dersleri
+nasıl içe aktaracağın, bir sohbet yapay zekasının senin için yazdıkları
+dahil, örneklerle [Ders içe aktarma](../content-creation/importing.md)
+altında gösterilir. Kendi derslerini nasıl oluşturacağın
+[Ders oluşturma](../content-creation/overview.md) altında anlatılır.
 
 ---
 

@@ -49,7 +49,11 @@ export default function SetShareButton({ entry, testId }: SetShareButtonProps) {
     setResolving(true);
     try {
       setLink(
-        await resolveSetShareLink({ source: entry.source, branch: entry.branch, id: entry.id }),
+        await resolveSetShareLink({
+          source: entry.source,
+          branch: entry.branch,
+          id: entry.id,
+        }),
       );
     } finally {
       setResolving(false);
@@ -104,10 +108,15 @@ export default function SetShareButton({ entry, testId }: SetShareButtonProps) {
             copied: t("share.app.copied", "Copied"),
             download: t("share.app.download_qr", "Download QR code"),
             share: t("share.app.share", "Share"),
-            imageAlt: t("content_repo.share.qr_alt", "QR code for the share link"),
+            imageAlt: t(
+              "content_repo.share.qr_alt",
+              "QR code for the share link",
+            ),
           }}
           fileName="adaptive-learner-set.png"
-          onCopied={() => notify.success(t("content_repo.share.copied", "Link copied."))}
+          onCopied={() =>
+            notify.success(t("content_repo.share.copied", "Link copied."))
+          }
           onClose={() => setLink(null)}
           testId="set-share-modal"
         />

@@ -32,7 +32,9 @@ function planWith(lessonCount: number, cardCount: number): DeletionPlan {
   return { lessonProgressIds: [], orphanedSetIds: [], lessonCount, cardCount };
 }
 
-function setup(overrides: Partial<React.ComponentProps<typeof RemoveRepoDialog>> = {}) {
+function setup(
+  overrides: Partial<React.ComponentProps<typeof RemoveRepoDialog>> = {},
+) {
   const onConfirm = vi.fn();
   const onCancel = vi.fn();
   render(

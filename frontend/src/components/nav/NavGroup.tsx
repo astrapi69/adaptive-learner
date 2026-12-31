@@ -43,7 +43,12 @@ export interface NavGroupProps {
   hideLabel?: boolean;
 }
 
-export default function NavGroup({ label, children, testId, hideLabel = false }: NavGroupProps) {
+export default function NavGroup({
+  label,
+  children,
+  testId,
+  hideLabel = false,
+}: NavGroupProps) {
   return (
     <div className="nav-group" data-testid={testId}>
       <span

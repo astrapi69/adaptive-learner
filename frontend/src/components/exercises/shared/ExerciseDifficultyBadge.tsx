@@ -21,86 +21,73 @@
  * ``title``; the decorative meter is ``aria-hidden``.
  */
 
-import {SignalHigh} from "lucide-react";
+import { SignalHigh } from "lucide-react";
 
-import {useI18n} from "../../../hooks/ui/useI18n";
+import { useI18n } from "../../../hooks/ui/useI18n";
 
 export interface ExerciseDifficultyBadgeProps {
-    /** Authored difficulty 1-5, or null when no referenced card carries a
-     *  valid value (the entire pre-#1693 corpus). */
-    level: number | null;
+  /** Authored difficulty 1-5, or null when no referenced card carries a
+   *  valid value (the entire pre-#1693 corpus). */
+  level: number | null;
 }
 
 /** Map a 1-5 difficulty to a coarse tier so the badge is understandable at a
  *  glance without the learner having to decode a bare number. 1-2 easy,
  *  3 medium, 4-5 hard. */
 function tierFor(level: number): "easy" | "medium" | "hard" {
-    if (level <= 2) return "easy";
-    if (level === 3) return "medium";
-    return "hard";
+  if (level <= 2) return "easy";
+  if (level === 3) return "medium";
+  return "hard";
 }
 
 const TIER_FALLBACK: Record<"easy" | "medium" | "hard", string> = {
-    easy: "Easy",
-    medium: "Medium",
-    hard: "Hard",
+  easy: "Easy",
+  medium: "Medium",
+  hard: "Hard",
 };
 
 const METER_SEGMENTS = [1, 2, 3, 4, 5];
 
 export default function ExerciseDifficultyBadge({
-    level,
+  level,
 }: ExerciseDifficultyBadgeProps) {
-    const {t} = useI18n();
+  const { t } = useI18n();
 
-    if (
-        level === null ||
-        !Number.isInteger(level) ||
-        level < 1 ||
-        level > 5
-    ) {
-        return null;
-    }
+  if (level === null || !Number.isInteger(level) || level < 1 || level > 5) {
+    return null;
+  }
 
-    const tier = tierFor(level);
-    const tierLabel = t(
-        `exercise.difficulty.tier.${tier}`,
-        TIER_FALLBACK[tier],
-    );
-    const aria = t(
-        "exercise.difficulty.aria",
-        "Difficulty: {tier} ({level} of 5)",
-    )
-        .replace("{tier}", tierLabel)
-        .replace("{level}", String(level));
+  const tier = tierFor(level);
+  const tierLabel = t(`exercise.difficulty.tier.${tier}`, TIER_FALLBACK[tier]);
+  const aria = t(
+    "exercise.difficulty.aria",
+    "Difficulty: {tier} ({level} of 5)",
+  )
+    .replace("{tier}", tierLabel)
+    .replace("{level}", String(level));
 
-    return (
-        <div
-            className="mb-3 inline-flex items-center gap-2 rounded-full border border-border-subtle bg-bg-elevated px-2.5 py-1 text-xs font-medium text-fg-secondary"
-            data-testid="difficulty-badge"
-            data-difficulty={level}
-            role="img"
-            aria-label={aria}
-            title={aria}
-        >
-            <SignalHigh aria-hidden="true" size={14} />
-            <span data-testid="difficulty-badge-tier">{tierLabel}</span>
-            <span
-                className="inline-flex items-center gap-0.5"
-                aria-hidden="true"
-            >
-                {METER_SEGMENTS.map((segment) => (
-                    <span
-                        key={segment}
-                        className={
-                            "h-1.5 w-1.5 rounded-full " +
-                            (segment <= level
-                                ? "bg-accent"
-                                : "bg-border-subtle")
-                        }
-                    />
-                ))}
-            </span>
-        </div>
-    );
+  return (
+    <div
+      className="mb-3 inline-flex items-center gap-2 rounded-full border border-border-subtle bg-bg-elevated px-2.5 py-1 text-xs font-medium text-fg-secondary"
+      data-testid="difficulty-badge"
+      data-difficulty={level}
+      role="img"
+      aria-label={aria}
+      title={aria}
+    >
+      <SignalHigh aria-hidden="true" size={14} />
+      <span data-testid="difficulty-badge-tier">{tierLabel}</span>
+      <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+        {METER_SEGMENTS.map((segment) => (
+          <span
+            key={segment}
+            className={
+              "h-1.5 w-1.5 rounded-full " +
+              (segment <= level ? "bg-accent" : "bg-border-subtle")
+            }
+          />
+        ))}
+      </span>
+    </div>
+  );
 }

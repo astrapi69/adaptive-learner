@@ -19,7 +19,10 @@ from pathlib import Path
 
 import pytest
 
+from tests.workflow_steps import ci_step_running
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
+CI_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "ci.yml"
 SCRIPT = REPO_ROOT / "scripts" / "append_rule_change_log.py"
 LOG = Path("docs") / "rule-change-log.md"
 
@@ -272,17 +275,7 @@ def test_merge_commit_without_a_pr_fails_closed(repo: Path) -> None:
 def test_the_ci_step_names_the_merge_method_from_the_head_branch() -> None:
     """#3763: only a back-merge lands as a merge commit. The step reads that
     from the PR's head branch, which a fork names, so via env only."""
-    import yaml
-
-    workflow = yaml.safe_load(
-        (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-    )
-    step = next(
-        step
-        for job in workflow["jobs"].values()
-        for step in job.get("steps", [])
-        if step.get("name") == "Check the rule change log is current"
-    )
+    step = ci_step_running(CI_WORKFLOW, "append_rule_change_log.py")
     assert step["env"]["PR_HEAD_REF"] == "${{ github.event.pull_request.head.ref }}"
     assert "head.ref" not in step["run"]
     assert "release/*|hotfix/*|main) MERGE_COMMIT=1" in step["run"]
@@ -320,8 +313,69 @@ def test_duplicate_rows_are_reported(repo: Path) -> None:
     assert "DUPLICATE" in result.stderr
 
 
-def test_the_real_log_is_complete_over_the_full_history() -> None:
-    """The proof #3252 asks for: on develop, 0 missing and 0 duplicates."""
+def _cut_hotfix_before_a_declared_change(root: Path) -> None:
+    """A release on main, a hotfix cut from it, and develop moving on.
+
+    The release brings two declarations: #4242 (squash) and #4305 (merge
+    commit). After the cut develop gains #4306, which the hotfix lacks.
+    """
+    _git(root, "checkout", "-q", "-b", "main", "HEAD~1")
+    _git(root, "checkout", "-q", "-b", "feat/x", "develop")
+    _commit(root, "docs(rules): branch work\n\nRULE-CHANGE DECLARED: merged via merge commit\n")
+    _git(root, "checkout", "-q", "develop")
+    _commit(root, "chore: develop moved on", path="b.txt")
+    _git(root, "merge", "-q", "--no-ff", "-m", "Merge pull request #4305 from t/feat/x", "feat/x")
+    _git(root, "checkout", "-q", "main")
+    _git(root, "merge", "-q", "--no-ff", "-m", "Release v9.9.9", "develop")
+    _git(root, "checkout", "-q", "develop")
+    _commit(
+        root, "docs(rules): later (#4306)\n\nRULE-CHANGE DECLARED: after the cut\n", path="c.txt"
+    )
+    _git(root, "checkout", "-q", "-b", "hotfix/9.9.10", "main")
+    _commit(root, "fix: the hotfix", path="d.txt")
+
+
+HOTFIX_ROWS = (
+    "| Date | Commit | PR | Declared change |\n|---|---|---|---|\n"
+    "| 2026-12-17 | `0000000` | #4242 | the backup round-trip is mandatory again |\n"
+    "| 2026-12-17 | `0000000` | #4305 | merged via merge commit |\n"
+)
+
+
+def _write_rows(root: Path, rows: str) -> None:
+    (root / LOG).parent.mkdir(parents=True, exist_ok=True)
+    (root / LOG).write_text(rows, encoding="utf-8")
+
+
+def test_a_hotfix_does_not_answer_for_a_change_declared_after_its_cut(repo: Path) -> None:
+    """#4382: the rows of develop's later commits are not in the hotfix's
+    tree, and neither are the changes they describe."""
+    _cut_hotfix_before_a_declared_change(repo)
+    _write_rows(repo, HOTFIX_ROWS)
+    result = _run(repo, "--contained-from", "develop", "--check")
+    assert result.returncode == 0, result.stderr
+    assert "2 declaration(s)" in result.stdout
+
+
+@pytest.mark.parametrize("pr", ["#4242", "#4305"])
+def test_a_hotfix_answers_for_a_change_declared_before_its_cut(repo: Path, pr: str) -> None:
+    _cut_hotfix_before_a_declared_change(repo)
+    _write_rows(repo, "".join(row for row in HOTFIX_ROWS.splitlines(True) if pr not in row))
+    result = _run(repo, "--contained-from", "develop", "--check")
+    assert result.returncode == 1
+    assert pr in result.stderr
+    assert "1 declared rule change(s) not in" in result.stderr
+
+
+def test_contained_from_an_unknown_ref_fails_closed(repo: Path) -> None:
+    result = _run(repo, "--contained-from", "no-such-ref", "--check")
+    assert result.returncode == 1
+    assert "failed" in result.stderr
+
+
+def test_the_real_log_is_complete_over_the_history_of_this_tree() -> None:
+    """The proof #3252 asks for: 0 missing and 0 duplicates, over develop's
+    history as far as this tree contains it (#4382)."""
     head = subprocess.run(
         ["git", "rev-parse", "--verify", "-q", "origin/develop"],
         cwd=REPO_ROOT,
@@ -330,7 +384,7 @@ def test_the_real_log_is_complete_over_the_full_history() -> None:
     )
     if head.returncode != 0:
         pytest.skip("origin/develop is not available in this checkout")
-    result = _run(REPO_ROOT, "--range", "origin/develop", "--check")
+    result = _run(REPO_ROOT, "--contained-from", "origin/develop", "--check")
     assert result.returncode == 0, result.stderr
 
 
@@ -338,19 +392,7 @@ def test_the_ci_step_fails_instead_of_warning() -> None:
     """#3252 fault 1: the step turned its failure into a ::warning::, so
     nothing below it was ever noticed. It now fails, and it runs on
     pull requests too, passing the PR number the event knows."""
-    import yaml
-
-    workflow = yaml.safe_load(
-        (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
-    )
-    steps = [
-        step
-        for job in workflow["jobs"].values()
-        for step in job.get("steps", [])
-        if step.get("name") == "Check the rule change log is current"
-    ]
-    assert len(steps) == 1, "the rule-change-log step is missing or duplicated"
-    step = steps[0]
+    step = ci_step_running(CI_WORKFLOW, "append_rule_change_log.py")
     assert "::warning::" not in step["run"]
     script_lines = [line for line in step["run"].splitlines() if "append_rule_change_log" in line]
     assert script_lines and all("||" not in line for line in script_lines)
@@ -365,13 +407,10 @@ def test_pull_request_check_walks_the_pr_head_not_the_shallow_merge_commit() -> 
     never saw a declaring commit (#3480 and #3333 merged without a row). The
     step must fetch the PR head and walk base..head, and fail closed on an
     empty range."""
-    ci = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "ci.yml").read_text(
-        encoding="utf-8"
-    )
-    step = ci[ci.index("- name: Check the rule change log is current") :]
-    step = step[: step.index("      - name:", 10)]
+    step = ci_step_running(CI_WORKFLOW, "append_rule_change_log.py")
+    run = str(step["run"])
     pr_branch = "\n".join(
-        line for line in step[: step.index("else")].splitlines() if not line.strip().startswith("#")
+        line for line in run[: run.index("else")].splitlines() if not line.strip().startswith("#")
     )
     assert "github.event.pull_request.head.sha" in pr_branch
     assert "..HEAD" not in pr_branch

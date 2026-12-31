@@ -90,6 +90,8 @@ nav:
   mode_badge_tooltip_content: "API 키가 설정되지 않았습니다 - 사전 제작된 콘텐츠만 사용합니다. AI 기능을 사용하려면 설정에서 키를 추가하세요."
   mode_badge_tooltip_ai: "AI 제공자가 설정되었습니다 - 연습 문제에 AI를 활용해 오답 보기와 힌트를 생성합니다. 콘텐츠 세트를 둘러보려면 누르세요."
   mode_badge_action: "콘텐츠 둘러보기"
+  theme_to_light: "라이트 테마로 전환"
+  theme_to_dark: "다크 테마로 전환"
 import:
   title: 대화 가져오기
   subtitle: ChatGPT, Claude 또는 Gemini와의 대화를 붙여넣거나 업로드하면 즉시 학습 인사이트를 얻을 수 있습니다.
@@ -740,7 +742,7 @@ settings:
   button_tooltips: 버튼 툴팁 표시
   button_tooltips_description: "아이콘 버튼 위에 마우스를 올리면 기능을 설명하는 툴팁을 표시합니다. 화면 낭독기 레이블은 관계없이 항상 유지됩니다."
   developer_mode: 개발자 모드
-  developer_mode_description: "오류 알림에 전체 기술 정보(상태 코드, 엔드포인트, 스택 트레이스)를 표시합니다. 이 기능이 켜져 있는 동안 탐색 막대에 'DEV' 배지가 나타납니다. 기본값은 꺼짐이며, 디버깅용으로 선택해 사용하세요."
+  developer_mode_description: "오류 알림에 전체 기술 정보(상태 코드, 엔드포인트, 스택 트레이스)를 표시합니다. 이 기능이 켜져 있는 동안 탐색 막대에 'DEV' 배지가 나타납니다. 기본값은 꺼짐이며, 디버깅용으로 선택해 사용하세요. 콘텐츠 저장소에서 숨긴 테스트 세트도 표시합니다."
   section_diagnostics: "진단"
   vvdiag_toggle: "탭·뷰포트 진단 프로브"
   vvdiag_description: "측정 바를 표시하고 프로브가 켜져 있는 동안 탭 위치와 뷰포트 변화를 지속적으로 기록합니다. 재현하기 어려운 표시 오류(예: 대상 아래로 빗나가는 탭)를 나중에 입증하는 데 도움이 됩니다. URL 매개변수 ?vvdiag=1 로도 켤 수 있습니다."
@@ -897,10 +899,6 @@ settings:
   model_picker_all: 모든 모델
   model_picker_suggestions: 추천 (오프라인)
   section_gamification: 게이미피케이션
-  xp_notifications: XP 알림 표시
-  xp_notifications_help: XP를 얻을 때 떠오르는 '+50 XP' 애니메이션을 표시합니다.
-  badge_notifications: 배지 알림 표시
-  badge_notifications_help: 새 배지를 얻으면 알림을 표시합니다.
   daily_goal_minutes: 일일 학습 목표
   daily_goal_minutes_help: 하루에 분. 링은 오늘의 진행 상황을 표시합니다.
   daily_plan_enabled: "대시보드에 오늘의 계획 표시"
@@ -1147,7 +1145,7 @@ backup:
   restored_inserted: '삽입: {{n}}'
   restored_updated: '업데이트: {{n}}'
   restored_skipped: '건너뜀: {{n}}'
-  api_keys_skipped: "API 키를 가져올 수 없습니다. 설정 > 통합에서 다시 입력하세요."
+  api_keys_skipped: "API 키를 가져올 수 없습니다. 설정 > AI에서 다시 입력하세요."
   restored_errors: '오류: {{n}}'
   col_inserted: '삽입'
   col_updated: '갱신'
@@ -1220,6 +1218,18 @@ backup:
   reset_shared_sets_note: "세트는 이 기기의 모든 프로필이 공유합니다. 초기화하면 모든 프로필에서 변경됩니다."
   reset_foreign_unavailable: "이 백업은 다른 학습 프로필의 것입니다. 초기화하면 활성 프로필의 모든 내용이 다른 프로필의 데이터로 바뀌므로 병합만 할 수 있습니다."
   reset_failed: "초기화가 적용되지 않았습니다. 변경된 것은 없습니다."
+  include_content: "다운로드한 콘텐츠 포함"
+  include_content_hint: "끄면 다운로드한 세트는 참조로 백업에 들어가고 백업을 복원할 때 다시 다운로드되므로 파일이 작게 유지됩니다. 직접 만든 세트, 출처에서 더 이상 제공하지 않는 세트, 출처가 응답하지 않는 세트는 항상 전체가 들어갑니다."
+  restore_content_downloading: "백업에서 세트 {count}개를 다운로드하는 중…"
+  restore_content_downloading_one: "백업에서 \"{title}\"을(를) 다운로드하는 중…"
+  restore_content_downloaded: "백업에서 세트 {count}개를 다운로드했습니다."
+  restore_content_downloaded_one: "백업에서 \"{title}\"을(를) 다운로드했습니다."
+  restore_content_failed: "백업에서 세트 {count}개를 다운로드할 수 없었습니다: {titles}. 온라인 상태일 때 다운로드하세요."
+  restore_content_failed_one: "백업에서 \"{title}\"을(를) 다운로드할 수 없었습니다. 온라인 상태일 때 다운로드하세요."
+  restore_content_held: "백업의 세트 {count}개는 다운로드하지 않았습니다. 현재 버전에서 학습 진행이 있는 연습 문제가 바뀌었습니다: {titles}. 그 진행을 어떻게 할지 정하려면 내 콘텐츠에서 다운로드하세요."
+  restore_content_held_one: "백업의 \"{title}\"은(는) 다운로드하지 않았습니다. 현재 버전에서 학습 진행이 있는 연습 문제가 바뀌었습니다. 그 진행을 어떻게 할지 정하려면 내 콘텐츠에서 다운로드하세요."
+  restore_content_unconnected: "백업에서 세트 {count}개를 다운로드할 수 없었습니다. 이 기기에서 소스가 연결되어 있지 않습니다: {titles}. 설정의 콘텐츠 저장소에서 소스를 연결하세요."
+  restore_content_unconnected_one: "백업에서 \"{title}\"을(를) 다운로드할 수 없었습니다. 소스 {source}이(가) 이 기기에서 연결되어 있지 않습니다. 설정의 콘텐츠 저장소에서 연결하세요."
   auto_compare_as_a: A로 비교
   auto_compare_as_b: B로 비교
   compare_auto_label: 자동 백업 {{date}}
@@ -1445,7 +1455,6 @@ gamification:
     locked: "잠김"
     how: "레벨은 증가하는 XP 곡선으로 올라갑니다: 0, 100, 300, 600, 1000 XP - 각 단계는 이전보다 100 XP 더 필요합니다."
   level_detail_title: "레벨 진행도"
-  level_up: 레벨 업!
   card_badges: 배지
   badges_earned: 획득
   badges_empty: 아직 사용 가능한 배지가 없습니다.
@@ -2525,6 +2534,9 @@ lesson:
     restart_confirm_body: "이 레슨의 진행 위치와 답변이 초기화됩니다. 이미 익힌 내용(숙련도)은 그대로 유지됩니다."
 # Content-Loader plugin (Phase 43 / EXP-002)
 content:
+  test_set:
+    badge: "테스트"
+    hint: "테스트 세트: 개발자 모드에서만 표시됩니다"
   update_guard:
     title: '업데이트하면 일부 복습 진행 상황이 초기화될 수 있습니다'
     message: '"{title}"을(를) 업데이트하면 이미 학습 중인 콘텐츠가 변경됩니다. 저장된 진행 상황이 있는 복습 카드 약 {cards}개와 레슨 {lessons}개가 새 버전과 더 이상 일치하지 않아 초기화됩니다. 완료한 레슨은 유지되며 변경된 복습만 영향을 받습니다.'
@@ -2536,6 +2548,9 @@ content:
     carried_over: '학습 기록을 이어갔습니다.'
     carry_over_failed: '업데이트는 적용되었지만 학습 기록을 이어가지 못했습니다.'
     retired_archived: '{count}개의 연습 문제가 작성자에 의해 퇴역되었습니다. 관련 학습 진행은 보관되었습니다.'
+  retired_sets:
+    notice: '세트 {count}개가 더 이상 출처에서 제공되지 않습니다. 세트는 콘텐츠에 그대로 남아 있으며 계속 학습할 수 있습니다.'
+    notice_one: '"{title}"은(는) 더 이상 출처에서 제공되지 않습니다. 세트는 콘텐츠에 그대로 남아 있으며 계속 학습할 수 있습니다.'
   recovery:
     title: '수정된 레슨의 복습 진행 상황 복원'
     message: '일본어, 한국어, 중국어(A1) 일부 레슨을 수정했습니다. 변경된 항목에 대해 이미 만든 복습 카드가 더 이상 일치하지 않아 예약되지 않습니다. 수정된 레슨에 다시 연결하거나 세트를 처음부터 다시 시작할 수 있습니다. 이 세트만 영향을 받으며 다른 세트는 그대로 유지됩니다.'
@@ -2550,6 +2565,10 @@ content:
     restart_cancel: '취소'
     restore_result: '복습 카드 {applied}개를 다시 연결했습니다({skipped}개는 이미 올바른 상태였습니다).'
     restore_unmapped: '레슨이 다시 변경되어 {unmapped}개 카드는 다시 연결할 수 없었습니다. 변경하지 않고 그대로 두었습니다.'
+    unmapped_title: '복습 카드가 수정된 레슨과 더 이상 일치하지 않습니다'
+    unmapped_message: '일본어, 한국어, 중국어(A1) 일부 레슨을 여러 번 수정했습니다. 아래에 표시된 수의 복습 카드는 더 이상 어떤 연습 문제와도 일치하지 않아 예약되지 않습니다. 레슨을 다시 학습하면 새 카드가 만들어지며, 세트를 처음부터 다시 시작할 수도 있습니다.'
+    unmapped_cards: '더 이상 연결할 수 없는 카드: {count}'
+    unmapped_dismiss: '확인'
     restart_result: '세트가 초기화되었습니다. 처음부터 시작할 수 있습니다.'
     working: '처리 중…'
     failed: '문제가 발생했습니다. 아무것도 변경되지 않았습니다. 다시 시도해 주세요.'
@@ -2564,6 +2583,7 @@ content:
   filter_menu:
     status: "상태"
     source: "소스"
+  none_downloaded: "아직 다운로드한 세트가 없습니다."
   filter_empty: "활성 필터와 일치하는 세트가 없습니다."
   filter_reset: "필터 초기화"
   view:
@@ -2644,8 +2664,8 @@ content:
   import_lesson:
     button: "레슨 가져오기"
     modal_title: "레슨 가져오기"
-    choose_file: ".json 또는 .zip 파일 선택"
-    invalid: "잘못된 파일"
+    choose_file: "또는 .json, .zip, .txt 파일 선택"
+    invalid: "가져올 수 없음"
     preview: "{title} · {lang} · 레슨 {lessons}개 · 연습 {exercises}개"
     import: "가져오기"
     imported: "레슨을 가져왔습니다."
@@ -2656,6 +2676,53 @@ content:
     copy: "사본으로 가져오기"
     copy_suffix: "사본"
     skipped: "{n}개의 레슨이 검증에 실패하여 건너뛰었습니다."
+    step: "{n}/3단계: {name}"
+    step_insert: "붙여넣기"
+    step_check: "확인"
+    step_done: "완료"
+    paste_label: "레슨 붙여넣기"
+    paste_hint: "AI의 답변 전체를 복사해 여기에 붙여넣으세요. 코드 앞뒤에 다른 글이 있어도 괜찮습니다."
+    paste_button: "클립보드에서 붙여넣기"
+    paste_blocked: "브라우저가 클립보드 읽기를 허용하지 않습니다. 입력란을 탭하고 그곳에 붙여넣으세요."
+    check: "확인"
+    truncated: "답변이 중간에 끊겼습니다. AI에게 레슨 전체를 요청하세요."
+    looks_like_table: "완성된 레슨이 아니라 표로 보입니다."
+    continue_table: "표 가져오기에서 계속"
+    looks_like_text: "완성된 레슨이 아니라 일반 글입니다. \"레슨 만들기\"에서 AI가 레슨으로 바꿀 수 있으며, AI 키가 필요합니다."
+    continue_text: "레슨 만들기에서 계속"
+    unknown: "레슨을 찾지 못했습니다. JSON 형식의 레슨, 텍스트 형식의 세트, 표 또는 더 긴 글을 붙여넣을 수 있습니다."
+    copy_message: "AI에게 보낼 메시지 복사"
+    message_copied: "메시지를 복사했습니다."
+    message_for_ai: "Adaptive Learner가 레슨을 가져오지 못했습니다: {error} 이 문제를 고치고 전체 JSON으로 답해 주세요."
+    done_body: "\"{title}\"이(가) 이제 내 레슨에 있습니다."
+    open: "레슨 열기"
+  import_table:
+    button: "표 가져오기"
+    modal_title: "표 하나 가져오기"
+    paste_label: "표 붙여넣기"
+    paste_hint: "Excel, LibreOffice 또는 Google Sheets에서 셀을 복사하세요. 한 행이 카드 한 장이 됩니다."
+    file_label: "또는 CSV나 TSV 파일 선택"
+    file_failed: "파일을 읽을 수 없습니다."
+    mapping: "각 열에는 무엇이 있나요?"
+    has_header: "첫 번째 행은 열 이름입니다"
+    column: "열 {n}"
+    role_front: "앞면 (학습하는 언어)"
+    role_back: "뒷면 (당신의 언어)"
+    role_example: "예문"
+    role_image: "이미지 (파일 이름)"
+    role_notes: "메모"
+    role_ignore: "무시"
+    unmapped: "앞면과 뒷면에 열을 하나씩 지정하세요."
+    summary: "카드: {cards} · 레슨: {lessons}"
+    too_few: "레슨에는 카드가 최소 4장 필요합니다."
+    skipped: "제외된 행: {n}. 앞면이나 뒷면이 없거나 텍스트가 너무 깁니다."
+    merged: "앞면이 반복된 행: {n}. 같은 앞면은 모든 번역을 정답으로 인정하는 카드 한 장이 됩니다."
+    missing_images: "파일이 없는 이미지: {n}. 아래에서 파일을 선택하지 않으면 이 카드에는 이미지가 없습니다."
+    images_label: "표에 적힌 이미지 파일 선택"
+    images_hint: "이미지는 레슨의 일부가 됩니다. 웹 주소는 불러오지 않습니다."
+    images_unreadable: "다음 이미지를 읽을 수 없습니다: {names}"
+    imported: "표를 가져왔습니다. 레슨은 내 레슨에 있습니다."
+    failed: "표를 가져올 수 없습니다."
   combine:
     title: "세트로 묶기"
     start: "세트로 묶기"
@@ -2678,6 +2745,8 @@ content:
     failed: "레슨을 묶을 수 없습니다."
   my_lessons:
     export_set: "세트로 내보내기"
+    send: "보내기"
+    send_unavailable: "이 브라우저에는 파일 공유 메뉴가 없습니다. 대신 내보내기를 사용하세요."
     share: "커뮤니티에 공유"
     exported: "레슨을 내보냈습니다."
     title: "내 레슨"
@@ -2686,6 +2755,7 @@ content:
     from_analysis: "분석에서"
     from_adaptive: "적응형 레슨에서"
     from_imported: "가져옴"
+    from_authored: "직접 만듦"
     play: "재생"
     edit: "편집"
     delete: "삭제"
@@ -2721,6 +2791,8 @@ content:
     bulk_action_delete: "레슨 삭제"
     bulk_deleted: "레슨 {n}개를 삭제했습니다."
     bulk_delete_failed: "레슨을 삭제하지 못했습니다."
+    lesson_load_failed: "이 레슨을 불러올 수 없습니다."
+    list_load_failed: "이 세트의 레슨을 불러올 수 없습니다."
   lesson_order:
     move_up: "{title} 레슨을 위로 이동"
     move_down: "{title} 레슨을 아래로 이동"
@@ -2845,6 +2917,7 @@ content:
   updates_badge_action: "콘텐츠 보기"
   intro: "API 키 없이 사용할 수 있는 사전 제작 레슨 세트입니다. 다운로드한 항목은 로컬에 캐시되며 첫 다운로드 후에는 오프라인에서도 작동합니다."
   sources: "출처"
+  lesson: "레슨"
   lessons: "레슨"
   loading: "콘텐츠 세트를 불러오는 중…"
   empty: "아직 사용 가능한 콘텐츠 세트가 없습니다. 네트워크 연결을 확인하고 새로고침하거나, 설정에서 출처를 구성하세요."
@@ -3164,6 +3237,7 @@ missions:
 
 create_lesson:
   book:
+    carried_text: "붙여넣은 글은 그대로 보관되어 있습니다. 제목을 입력하고 계속하면 다음 단계의 입력란에 들어 있습니다."
     rights_hint: "권리를 보유한 텍스트 또는 개인적 용도의 텍스트만 붙여넣거나 업로드하세요."
     heading: "텍스트에서 레슨 만들기"
     intro: "교과서의 한 섹션(예: 한 장)을 붙여넣으세요. AI가 이를 자신의 말로 이론으로 다시 쓰고 연습문제를 생성합니다. 다른 섹션을 추가하려면 마법사를 다시 실행하세요."
@@ -3391,6 +3465,14 @@ create_lesson:
       sentence_label: "문장 (각 빈칸에 ___ 사용)"
       sentence_hint: "각 빈칸을 ___ (밑줄 세 개)로 표시하세요."
       blank_label: "빈칸 {n}: 허용되는 답"
+      cloze_mode_label: "어떻게 답하나요?"
+      cloze_mode_type: "직접 입력"
+      cloze_mode_select: "선택지에서 고르기"
+      cloze_mode_tiles: "단어 은행"
+      cloze_wrong_label: "오답"
+      cloze_wrong_placeholder: "오답"
+      cloze_wrong_remove: "오답 삭제"
+      cloze_wrong_tiles_hint: "선택 사항입니다. 오답이 없으면 단어의 순서만 맞히면 됩니다."
       tiles_label: "타일 (올바른 순서로)"
       tile_add: "타일 추가"
       tile_remove: "타일 삭제"
@@ -3405,6 +3487,7 @@ create_lesson:
       err_matching_duplicate_left: "각 용어는 한 번만 사용할 수 있습니다 (대소문자는 구분하지 않음)."
       err_matching_from_cards: "카드로 만든 짝 맞추기에는 연결된 카드가 필요하며 추가 짝은 쓸 수 없습니다."
       err_cloze_distractors: "선택형 빈칸에는 오답 선택지가 하나 이상 필요합니다."
+      err_cloze_tiles_disjoint: "오답은 빈칸의 허용되는 답과 같을 수 없습니다."
       err_word_tiles_ordering: "허용되는 타일 순서는 각 타일을 정확히 한 번씩 사용해야 합니다."
       err_card_ref: "이 연습은 더 이상 레슨에 없는 카드를 참조합니다."
       err_free_text: "허용되는 답을 하나 이상 추가하세요."
@@ -3977,6 +4060,12 @@ statistics:
   pairs_title: "언어 쌍별 진행도"
   pairs_empty: "진행도 추적을 시작하려면 레슨 세트를 다운로드하세요."
   pair_level_aria: "{level}: {percent}% 완료"
+  retention_title: "예정된 복습에서 기억한 비율"
+  retention_detail: "예정된 답변 {due}개 중 {correct}개를 힌트 없이 맞힘"
+  retention_empty: "예정된 복습에 대한 답변이 아직 없습니다."
+  retention_note: "근사치입니다. 요소마다 최근 답변을 최대 10개까지 셉니다. 간격이 지나면 복습이 예정 상태가 됩니다."
+  retention_per_hour: "학습 1시간당 기억한 답변 {n}개"
+  retention_note_measured: "측정값입니다. 예정된 복습에 대한 답변은 모두 세며, 틀린 뒤의 답변도 포함합니다. 학습 시간은 첫 예정 답변 이후 레슨과 복습에 쓴 시간입니다."
 
 shortcuts:
   title: "키보드 단축키"
@@ -4420,6 +4509,7 @@ set_summary:
   no_errors: "기록된 오답이 없습니다. 훌륭해요!"
   lesson_errors: "오답 {count}개"
   practice_errors: "오답 연습"
+  practice_none_open: "지금은 남은 오답이 없습니다."
   back_to_set: "세트로 돌아가기"
   element_type:
     vocabulary: "어휘"

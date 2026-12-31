@@ -16,8 +16,8 @@ El repo oficial
 [`astrapi69/adaptive-learner-content`](https://github.com/astrapi69/adaptive-learner-content)
 siempre está cargado y no se puede eliminar. Proporciona el
 catálogo estándar mantenido (cursos de idiomas, fundamentos de
-Python, psicología y más). Cada conjunto de él lleva en el
-explorador de contenido la insignia de origen **Oficial**.
+Python, psicología y más). En la vista de cuadrícula de **Mi
+contenido**, sus conjuntos llevan la insignia de origen **GitHub**.
 
 Además, una selección de lecciones está **integrada** directamente
 en la app (Incluido), de modo que la página pública de GitHub
@@ -39,10 +39,11 @@ IndexedDB en modo navegador puro).
 
 - **Sincronización manual y automática.** Puedes pulsar
   "Sincronizar ahora" en cualquier momento; además, cada repo se
-  actualiza automáticamente cada 24 horas.
-- **Insignia de origen.** Los conjuntos de tu repo llevan en el
-  explorador de contenido su propia insignia de origen, de modo
-  que siempre ves de dónde procede una lección.
+  actualiza por sí solo cuando abres la app con conexión y su última
+  sincronización es de hace más de 24 horas.
+- **Insignia de confianza.** En la vista de cuadrícula de **Mi
+  contenido**, los conjuntos de tu repo llevan una insignia que muestra
+  cuánta confianza tiene (consulta *Niveles de confianza* más abajo).
 
 ---
 
@@ -53,8 +54,12 @@ Puedes conectar todos los repos que quieras. En la lista de
 
 - **Añadirlos** mediante la URL del repo,
 - **Eliminarlos** (el repo oficial queda protegido),
-- **Reordenarlos** - el orden determina la **prioridad**. Si dos
-  repos contienen el mismo conjunto, gana el que está más arriba.
+- **Reordenarlos** con **Mover arriba** y **Mover abajo** - el orden
+  determina la **prioridad**. Si dos de tus repos contienen el mismo
+  conjunto, en la versión de navegador gana el que está más abajo, y tu
+  propio repo gana siempre al oficial. En la app de escritorio con su
+  propio backend gana la versión más alta del conjunto, y el orden solo
+  cuenta en caso de empate.
 
 Las instalaciones más antiguas con un solo repo conectado se
 migran automáticamente a la nueva presentación en lista.
@@ -108,7 +113,7 @@ El repo oficial mantiene una lista curada
 (`recommended-repos.json`). En **Ajustes → Datos** hay a partir de
 ella una sección de descubrimiento en la que añades repositorios
 recomendados con **un clic**. Aparecen con la insignia
-**Recomendado oficialmente** (confianza 3).
+**Oficial** (confianza 3).
 
 ---
 

@@ -22,7 +22,10 @@ import type {
 } from "../../../types/domain";
 
 export interface IToolsNamespace {
-  recommendations(projectId: string, lang: string): Promise<ToolRecommendation[]>;
+  recommendations(
+    projectId: string,
+    lang: string,
+  ): Promise<ToolRecommendation[]>;
   spaced(projectId: string, lang: string): Promise<SpacedRecommendation[]>;
 }
 
@@ -40,7 +43,10 @@ export interface ICurriculaNamespace {
    */
   getForConversation(conversationId: string): Promise<Curriculum | null>;
   listTopics(curriculumId: string): Promise<LearningTopic[]>;
-  createTopic(curriculumId: string, body: TopicCreateBody): Promise<LearningTopic>;
+  createTopic(
+    curriculumId: string,
+    body: TopicCreateBody,
+  ): Promise<LearningTopic>;
   listLessons(curriculumId: string): Promise<Lesson[]>;
   createLesson(curriculumId: string, body: LessonCreateBody): Promise<Lesson>;
 }

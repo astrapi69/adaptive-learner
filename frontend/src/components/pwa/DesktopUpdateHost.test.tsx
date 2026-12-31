@@ -14,7 +14,9 @@ vi.mock("../../storage", async (importActual) => ({
   ...(await importActual<typeof import("../../storage")>()),
   resolveStorageMode: vi.fn(),
 }));
-vi.mock("../../hooks/system/useOnlineStatus", () => ({ useOnlineStatus: vi.fn() }));
+vi.mock("../../hooks/system/useOnlineStatus", () => ({
+  useOnlineStatus: vi.fn(),
+}));
 
 const mockMode = vi.mocked(resolveStorageMode);
 const mockOnline = vi.mocked(useOnlineStatus);
@@ -32,7 +34,8 @@ const AVAILABLE: updateChecker.UpdateCheckResult = {
   status: "update-available",
   currentVersion: "1.89.0",
   latestVersion: "1.90.0",
-  releaseUrl: "https://github.com/astrapi69/adaptive-learner/releases/tag/v1.90.0",
+  releaseUrl:
+    "https://github.com/astrapi69/adaptive-learner/releases/tag/v1.90.0",
   releaseNotes: "## New\n- stuff",
 };
 
@@ -62,7 +65,9 @@ describe("DesktopUpdateHost", () => {
     await renderHost();
     await Promise.resolve();
     expect(spy).not.toHaveBeenCalled();
-    expect(screen.queryByTestId("desktop-update-banner")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("desktop-update-banner"),
+    ).not.toBeInTheDocument();
   });
 
   it("does not show a banner for a version the user dismissed", async () => {
@@ -74,9 +79,13 @@ describe("DesktopUpdateHost", () => {
     vi.spyOn(updateChecker, "checkForUpdate").mockResolvedValue(AVAILABLE);
     await renderHost();
     await waitFor(() =>
-      expect(localStorage.getItem("adaptive-learner.updates")).toContain("last_check_at"),
+      expect(localStorage.getItem("adaptive-learner.updates")).toContain(
+        "last_check_at",
+      ),
     );
-    expect(screen.queryByTestId("desktop-update-banner")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("desktop-update-banner"),
+    ).not.toBeInTheDocument();
   });
 
   it("re-notifies for a newer version than the dismissed one", async () => {
@@ -96,7 +105,9 @@ describe("DesktopUpdateHost", () => {
     mockMode.mockReturnValue("api");
     vi.spyOn(updateChecker, "checkForUpdate").mockResolvedValue(AVAILABLE);
     await renderHost();
-    const whatsNew = await screen.findByTestId("desktop-update-banner-whatsnew");
+    const whatsNew = await screen.findByTestId(
+      "desktop-update-banner-whatsnew",
+    );
     whatsNew.click();
     await waitFor(() =>
       expect(screen.getByTestId("desktop-update-modal")).toBeInTheDocument(),
@@ -110,7 +121,9 @@ describe("DesktopUpdateHost", () => {
     mockMode.mockReturnValue("api");
     vi.spyOn(updateChecker, "checkForUpdate").mockResolvedValue(AVAILABLE);
     await renderHost();
-    const whatsNew = await screen.findByTestId("desktop-update-banner-whatsnew");
+    const whatsNew = await screen.findByTestId(
+      "desktop-update-banner-whatsnew",
+    );
     whatsNew.click();
     await waitFor(() =>
       expect(screen.getByTestId("desktop-update-modal")).toBeInTheDocument(),
@@ -121,7 +134,9 @@ describe("DesktopUpdateHost", () => {
     await openWhatsNew();
     fireEvent.click(screen.getByTestId("desktop-update-modal-x"));
     await waitFor(() =>
-      expect(screen.queryByTestId("desktop-update-modal")).not.toBeInTheDocument(),
+      expect(
+        screen.queryByTestId("desktop-update-modal"),
+      ).not.toBeInTheDocument(),
     );
   });
 
@@ -129,7 +144,9 @@ describe("DesktopUpdateHost", () => {
     await openWhatsNew();
     fireEvent.keyDown(document, { key: "Escape" });
     await waitFor(() =>
-      expect(screen.queryByTestId("desktop-update-modal")).not.toBeInTheDocument(),
+      expect(
+        screen.queryByTestId("desktop-update-modal"),
+      ).not.toBeInTheDocument(),
     );
   });
 
@@ -137,7 +154,9 @@ describe("DesktopUpdateHost", () => {
     await openWhatsNew();
     fireEvent.click(screen.getByTestId("desktop-update-modal"));
     await waitFor(() =>
-      expect(screen.queryByTestId("desktop-update-modal")).not.toBeInTheDocument(),
+      expect(
+        screen.queryByTestId("desktop-update-modal"),
+      ).not.toBeInTheDocument(),
     );
   });
 

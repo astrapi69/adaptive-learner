@@ -44,7 +44,11 @@ const hoisted = vi.hoisted(() => {
       distractors: [],
     },
   };
-  return { steps: { value: [theory, exercise] as unknown[] }, theory, exercise };
+  return {
+    steps: { value: [theory, exercise] as unknown[] },
+    theory,
+    exercise,
+  };
 });
 
 vi.mock("../../hooks/lesson/modes/useAdaptiveLesson", async () => {
@@ -62,7 +66,12 @@ vi.mock("../../hooks/lesson/modes/useAdaptiveLesson", async () => {
           cards: [],
           steps,
         },
-        transparency: { tags: [], total_errors: 3, active_elements: 3, mastered_before: 0 },
+        transparency: {
+          tags: [],
+          total_errors: 3,
+          active_elements: 3,
+          mastered_before: 0,
+        },
         currentStepIndex: idx,
         error: null,
         goNext: () => setIdx((i) => Math.min(i + 1, steps.length)),
@@ -78,11 +87,17 @@ vi.mock("../../hooks/lesson/modes/useAdaptiveLesson", async () => {
 });
 
 vi.mock("../../storage", () => ({
-  getStorage: () => ({ elementErrors: { recordBulk: vi.fn().mockResolvedValue([]) } }),
+  getStorage: () => ({
+    elementErrors: { recordBulk: vi.fn().mockResolvedValue([]) },
+  }),
 }));
 
 vi.mock("../../lib/learning/learnerState", () => ({
-  readLearnerState: () => ({ userId: "user-1", projectId: null, language: "en" }),
+  readLearnerState: () => ({
+    userId: "user-1",
+    projectId: null,
+    language: "en",
+  }),
 }));
 
 import AdaptiveLessonPage from "./AdaptiveLesson";
@@ -95,7 +110,10 @@ function mountAdaptive() {
   render(
     <MemoryRouter initialEntries={["/adaptive-lesson/fr-a1-from-en"]}>
       <Routes>
-        <Route path="/adaptive-lesson/:setId" element={<AdaptiveLessonPage />} />
+        <Route
+          path="/adaptive-lesson/:setId"
+          element={<AdaptiveLessonPage />}
+        />
       </Routes>
     </MemoryRouter>,
   );
@@ -114,8 +132,12 @@ beforeEach(() => {
 describe("the adaptive lesson's first screen is its theory page (#3224)", () => {
   it("reproduction: the borrowed theory step shows its content, not 'missing its type'", () => {
     mountAdaptive();
-    expect(screen.getByTestId("adaptive-lesson-page")).not.toHaveTextContent(MISSING_TYPE);
-    expect(screen.queryByTestId("lesson-exercise-placeholder-missing")).toBeNull();
+    expect(screen.getByTestId("adaptive-lesson-page")).not.toHaveTextContent(
+      MISSING_TYPE,
+    );
+    expect(
+      screen.queryByTestId("lesson-exercise-placeholder-missing"),
+    ).toBeNull();
     const article = screen.getByTestId(THEORY_ARTICLE);
     expect(article).toHaveAttribute("data-step-type", "theory");
     const body = screen.getByTestId("adaptive-lesson-theory-body");
@@ -133,7 +155,9 @@ describe("the adaptive lesson's first screen is its theory page (#3224)", () => 
   it("happy path: Next leads from the theory page to the first exercise, with Check", async () => {
     mountAdaptive();
     fireEvent.click(screen.getByTestId("adaptive-lesson-next"));
-    await waitFor(() => expect(screen.getByTestId(EXERCISE_ARTICLE)).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId(EXERCISE_ARTICLE)).toBeInTheDocument(),
+    );
     expect(screen.getByTestId("free-text-exercise")).toBeInTheDocument();
     expect(screen.getByTestId("adaptive-lesson-check")).toBeInTheDocument();
     expect(screen.queryByTestId("adaptive-lesson-theory-body")).toBeNull();
@@ -142,16 +166,24 @@ describe("the adaptive lesson's first screen is its theory page (#3224)", () => 
   it("edge: Enter on the theory page moves on to the first exercise", async () => {
     mountAdaptive();
     fireEvent.keyDown(window, { key: "Enter" });
-    await waitFor(() => expect(screen.getByTestId(EXERCISE_ARTICLE)).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId(EXERCISE_ARTICLE)).toBeInTheDocument(),
+    );
   });
 
   it("boundary: Previous from the first exercise returns to the theory page", async () => {
     mountAdaptive();
     fireEvent.click(screen.getByTestId("adaptive-lesson-next"));
-    await waitFor(() => expect(screen.getByTestId(EXERCISE_ARTICLE)).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId(EXERCISE_ARTICLE)).toBeInTheDocument(),
+    );
     fireEvent.click(screen.getByTestId("adaptive-lesson-prev"));
-    await waitFor(() => expect(screen.getByTestId(THEORY_ARTICLE)).toBeInTheDocument());
-    expect(screen.getByTestId("adaptive-lesson-theory-body")).toHaveTextContent("Saying hello");
+    await waitFor(() =>
+      expect(screen.getByTestId(THEORY_ARTICLE)).toBeInTheDocument(),
+    );
+    expect(screen.getByTestId("adaptive-lesson-theory-body")).toHaveTextContent(
+      "Saying hello",
+    );
     expect(screen.queryByTestId("adaptive-lesson-check")).toBeNull();
   });
 });

@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 
 import { isKnowledgeDomain } from "../../lib/exercises/knowledge-domain";
 import type { SearchableSet } from "../../lib/content/repos/search-index-loader";
+import TestSetBadge from "../status/TestSetBadge";
 import type { SetDiscoveryDownloadState } from "./SetDiscoveryCard";
 
 /** Localized labels shared with the {@link SetDiscoveryCard}. */
@@ -37,6 +38,9 @@ export interface DiscoverListLabels {
   /** EXP-048 #2321 — badge label for a machine-generated, reviewed set
    *  ("Durchgesehen"). */
   reviewReviewed: string;
+  /** #4419 — badge and tooltip for a test set. */
+  testSet: string;
+  testSetHint: string;
 }
 
 interface DiscoverSetListViewProps {
@@ -66,7 +70,13 @@ function langPair(set: SearchableSet): string | null {
 /** Durchsichtsstand pill for one row (EXP-048 #2321): neutral for a
  *  ``generated`` set, positive for ``reviewed``, nothing for ``authored``.
  *  ``shrink-0`` so it never squeezes the truncating title (#1380). */
-function RowReviewBadge({ set, labels }: { set: SearchableSet; labels: DiscoverListLabels }) {
+function RowReviewBadge({
+  set,
+  labels,
+}: {
+  set: SearchableSet;
+  labels: DiscoverListLabels;
+}) {
   if (set.review_status === "generated") {
     return (
       <span
@@ -123,7 +133,9 @@ function DiscoverSetListRow({
       className="flex min-h-11 items-center gap-2 rounded-md px-2 py-1.5 hover:bg-[var(--bg-elevated)]"
       data-testid={`discover-list-${set.id}`}
     >
-      <span className="flex-1 truncate font-medium text-fg-primary">{set.name}</span>
+      <span className="flex-1 truncate font-medium text-fg-primary">
+        {set.name}
+      </span>
       {isNew && (
         <span
           className="shrink-0 rounded-full bg-primary px-1.5 py-0.5 text-[10px] font-semibold uppercase text-primary-foreground"
@@ -142,6 +154,12 @@ function DiscoverSetListRow({
           {pair}
         </span>
       )}
+      <TestSetBadge
+        visibility={set.visibility}
+        label={labels.testSet}
+        hint={labels.testSetHint}
+        testId={`discover-list-${set.id}-test`}
+      />
       <RowReviewBadge set={set} labels={labels} />
       <span className="hidden shrink-0 text-xs text-muted-foreground md:inline">
         {labels.lessons(set.lesson_count)}

@@ -9,6 +9,13 @@ suite; an ID anywhere else (prose, a quote, a heading's tail) is a mention. A
 placeholder ``TC-XXXX`` / ``TS-XXXX`` marks a new case or suite for
 ``--assign``. The template folder is not a plan.
 
+The folder ``automated`` holds the cases that a running test covers in full
+(#4357). Each row names its tests as `` `path` :: `name` ``, joined by
+``<br>``; a file or a name that is gone is a finding, so the page cannot
+outlive the tests it points to. A heading there ends in the suite it takes its
+cases from, ``### Title (TS-NNNN)``; a suite whose cases all moved lives on in
+that heading alone.
+
 ``testplan_ids.check`` and ``testplan_ids.assign`` call this module when a plan
 pair is such an index; it has no command line of its own. Stdlib only, like
 ``testplan_ids.py``.
@@ -33,8 +40,11 @@ from testplan_ids import (
 
 MODULES_REL = Path("docs") / "manual-tests"
 _MODULE_SKIP_DIRS = frozenset({"templates"})
+AUTOMATED_DIR = "automated"
+_TEST_REF_RE = re.compile(r"`(?P<path>[^`]+)` :: `(?P<name>[^`]+)`")
 _ROW_RE = re.compile(r"^\| (?P<prefix>[A-Z]+)-(?P<num>\d+|X+) \|")
 _ID_HEADING_RE = re.compile(r"^(?P<hashes>#{1,6}) (?P<prefix>[A-Z]+)-(?P<num>\d+|X+)(?=\s|$)")
+_AUTOMATED_SUITE_RE = re.compile(r"^#{1,6} .*\((?P<prefix>[A-Z]+)-(?P<num>\d+)\)\s*$")
 _BOLD_ITEM_RE = re.compile(r"^\d+\. \*\*(?P<prefix>[A-Z]+)-(?P<num>\d+)\*\*")
 
 
@@ -155,6 +165,67 @@ def _check_module_entries(
     return seen
 
 
+def _test_references(module: ModuleFile) -> dict[str, list[tuple[str, str]]]:
+    """The (path, name) pairs each case row of an ``automated`` module names."""
+    return {
+        entry.label: [
+            (match["path"], match["name"].replace("\\|", "|"))
+            for match in _TEST_REF_RE.finditer(module.lines[entry.line_no - 1])
+        ]
+        for entry in module.rows
+    }
+
+
+def _check_test_references(root: Path, pairs: list[tuple[ModuleFile, ...]], result: Result) -> None:
+    """Every case of an ``automated`` module names a test that is really there."""
+    sources: dict[str, str | None] = {}
+    checked = 0
+    for de, en in (p for p in pairs if p[0].path.parent.name == AUTOMATED_DIR):
+        de_refs, en_refs = _test_references(de), _test_references(en)
+        for label, refs in de_refs.items():
+            if not refs:
+                result.findings.append(f"{de.path}: {label} names no test (`path` :: `name`)")
+            if label in en_refs and en_refs[label] != refs:
+                result.findings.append(f"{label} names different tests in {de.path} and {en.path}")
+            for path, name in refs:
+                if path not in sources:
+                    file = root / path
+                    sources[path] = file.read_text(encoding="utf-8") if file.is_file() else None
+                source = sources[path]
+                checked += 1
+                if source is None:
+                    result.findings.append(f"{de.path}: {label} names {path}, which is gone")
+                elif name not in source:
+                    result.findings.append(
+                        f"{de.path}: {label} names the test '{name}', which is not in {path}"
+                    )
+    if checked:
+        result.notes.append(
+            f"testplan-ids automated cases: {checked} test reference(s) in {len(sources)} file(s)"
+        )
+
+
+def _automated_suites(pairs: list[tuple[ModuleFile, ...]], prefix: str, result: Result) -> set[int]:
+    """The suites the headings of the ``automated`` modules name, alike in DE and EN."""
+    present: set[int] = set()
+    for pair in (p for p in pairs if p[0].path.parent.name == AUTOMATED_DIR):
+        de, en = (
+            {
+                int(match["num"])
+                for match in map(_AUTOMATED_SUITE_RE.match, module.lines)
+                if match and match["prefix"] == prefix
+            }
+            for module in pair
+        )
+        for number in sorted(de ^ en):
+            only = pair[0] if number in de else pair[1]
+            result.findings.append(
+                f"{format_id(prefix, number)} heads cases only in {only.path}, not in its twin"
+            )
+        present |= de | en
+    return present
+
+
 def check_modules(root: Path, spec: PlanSpec, register: dict[str, dict[str, object]]) -> Result:
     """Check the case and suite IDs of the module pairs that an index pair points to.
 
@@ -181,9 +252,12 @@ def check_modules(root: Path, spec: PlanSpec, register: dict[str, dict[str, obje
                 f"{module.path}:{entry.line_no}: {entry.label} is defined outside a table "
                 f"row - a case is one row '| {spec.prefix}-NNNN | ... |'"
             )
+    _check_test_references(root, pairs, result)
     for prefix, attr in ((spec.prefix, "rows"), (spec.suite_prefix, "suites")):
         de_seen, en_seen = _check_module_entries(prefix, pairs, attr, result)
         present = set(de_seen) | set(en_seen)
+        if prefix == spec.suite_prefix:
+            present |= _automated_suites(pairs, prefix, result)
         _check_register_bounds(prefix, present, register, result)
         result.notes.append(
             f"testplan-ids {prefix} modules: {len(pairs)} pair(s), de {len(de_seen)} / "

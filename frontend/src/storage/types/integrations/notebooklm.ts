@@ -47,9 +47,18 @@ export interface StudyQuestionListFilters {
 }
 
 export interface INotebookLMNamespace {
-  listQuestions(userId: string, filters?: StudyQuestionListFilters): Promise<StudyQuestion[]>;
-  createQuestion(userId: string, body: StudyQuestionCreateBody): Promise<StudyQuestion>;
-  updateQuestion(questionId: string, body: StudyQuestionUpdateBody): Promise<StudyQuestion>;
+  listQuestions(
+    userId: string,
+    filters?: StudyQuestionListFilters,
+  ): Promise<StudyQuestion[]>;
+  createQuestion(
+    userId: string,
+    body: StudyQuestionCreateBody,
+  ): Promise<StudyQuestion>;
+  updateQuestion(
+    questionId: string,
+    body: StudyQuestionUpdateBody,
+  ): Promise<StudyQuestion>;
   deleteQuestion(questionId: string): Promise<void>;
   generateFromSession(sessionId: string): Promise<StudyQuestion[]>;
   generateFromProject(projectId: string): Promise<StudyQuestion[]>;

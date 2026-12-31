@@ -119,11 +119,7 @@ describe("moveContentTab", () => {
   });
 
   it("moves a tab down", () => {
-    expect(moveContentTab(base, "my", 1)).toEqual([
-      "discover",
-      "import",
-      "my",
-    ]);
+    expect(moveContentTab(base, "my", 1)).toEqual(["discover", "import", "my"]);
   });
 
   it("is a no-op past the ends", () => {

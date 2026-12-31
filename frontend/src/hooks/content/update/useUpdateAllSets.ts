@@ -64,7 +64,11 @@ export function useUpdateAllSets({ applyDownload }: UseUpdateAllSetsDeps) {
       t(key, fallback).replace("{n}", String(n));
     if (counts.applied > 0) {
       notify.success(
-        withCount("content.toast.updated_all", "{n} sets updated.", counts.applied),
+        withCount(
+          "content.toast.updated_all",
+          "{n} sets updated.",
+          counts.applied,
+        ),
         { passThrough: true },
       );
     }
@@ -82,7 +86,11 @@ export function useUpdateAllSets({ applyDownload }: UseUpdateAllSetsDeps) {
     }
     if (counts.failed > 0) {
       notify.error(
-        withCount("content.error.update_all_failed", "{n} updates failed.", counts.failed),
+        withCount(
+          "content.error.update_all_failed",
+          "{n} updates failed.",
+          counts.failed,
+        ),
       );
     }
   };
@@ -90,7 +98,9 @@ export function useUpdateAllSets({ applyDownload }: UseUpdateAllSetsDeps) {
   const handleUpdateAll = async (entries: readonly ContentSetEntry[]) => {
     const pending = entries.filter((entry) => entry.update_available);
     if (pending.length === 0) {
-      notify.info(t("content.toast.all_up_to_date", "All sets are up to date."));
+      notify.info(
+        t("content.toast.all_up_to_date", "All sets are up to date."),
+      );
       return;
     }
     const summary: RunSummary = {

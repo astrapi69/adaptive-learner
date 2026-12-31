@@ -4,7 +4,6 @@
  * Split out of the former ``storage/types.ts`` god-file (#354).
  */
 
-
 export interface AnkiCardSuggestion {
   id: string;
   user_id: string;

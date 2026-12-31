@@ -35,13 +35,25 @@ function entry(): ContentSetEntry {
 
 describe("DeleteSetModal", () => {
   it("renders nothing when target is null", () => {
-    render(<DeleteSetModal target={null} deleting={false} onCancel={vi.fn()} onConfirm={vi.fn()} />);
+    render(
+      <DeleteSetModal
+        target={null}
+        deleting={false}
+        onCancel={vi.fn()}
+        onConfirm={vi.fn()}
+      />,
+    );
     expect(screen.queryByTestId("delete-set-modal")).toBeNull();
   });
 
   it("renders the set title + confirm copy + actions", () => {
     render(
-      <DeleteSetModal target={entry()} deleting={false} onCancel={vi.fn()} onConfirm={vi.fn()} />,
+      <DeleteSetModal
+        target={entry()}
+        deleting={false}
+        onCancel={vi.fn()}
+        onConfirm={vi.fn()}
+      />,
     );
     const dialog = screen.getByTestId("delete-set-modal");
     expect(dialog).toHaveTextContent("Psychologie");
@@ -54,7 +66,12 @@ describe("DeleteSetModal", () => {
   it("fires onConfirm when Delete is clicked", () => {
     const onConfirm = vi.fn();
     render(
-      <DeleteSetModal target={entry()} deleting={false} onCancel={vi.fn()} onConfirm={onConfirm} />,
+      <DeleteSetModal
+        target={entry()}
+        deleting={false}
+        onCancel={vi.fn()}
+        onConfirm={onConfirm}
+      />,
     );
     fireEvent.click(screen.getByTestId("delete-set-confirm"));
     expect(onConfirm).toHaveBeenCalledTimes(1);
@@ -63,7 +80,12 @@ describe("DeleteSetModal", () => {
   it("fires onCancel when Cancel is clicked", () => {
     const onCancel = vi.fn();
     render(
-      <DeleteSetModal target={entry()} deleting={false} onCancel={onCancel} onConfirm={vi.fn()} />,
+      <DeleteSetModal
+        target={entry()}
+        deleting={false}
+        onCancel={onCancel}
+        onConfirm={vi.fn()}
+      />,
     );
     fireEvent.click(screen.getByTestId("delete-set-cancel"));
     expect(onCancel).toHaveBeenCalledTimes(1);
@@ -71,7 +93,12 @@ describe("DeleteSetModal", () => {
 
   it("disables both buttons while deleting", () => {
     render(
-      <DeleteSetModal target={entry()} deleting={true} onCancel={vi.fn()} onConfirm={vi.fn()} />,
+      <DeleteSetModal
+        target={entry()}
+        deleting={true}
+        onCancel={vi.fn()}
+        onConfirm={vi.fn()}
+      />,
     );
     expect(screen.getByTestId("delete-set-cancel")).toBeDisabled();
     expect(screen.getByTestId("delete-set-confirm")).toBeDisabled();
@@ -82,7 +109,12 @@ describe("DeleteSetModal opt-in progress delete (#1819)", () => {
   it("confirm passes deleteProgress=false by default", () => {
     const onConfirm = vi.fn();
     render(
-      <DeleteSetModal target={entry()} deleting={false} onCancel={vi.fn()} onConfirm={onConfirm} />,
+      <DeleteSetModal
+        target={entry()}
+        deleting={false}
+        onCancel={vi.fn()}
+        onConfirm={onConfirm}
+      />,
     );
     fireEvent.click(screen.getByTestId("delete-set-confirm"));
     expect(onConfirm).toHaveBeenCalledWith(false);
@@ -132,7 +164,12 @@ describe("DeleteSetModal opt-in progress delete (#1819)", () => {
 
   it("shows a number-free label while the plan is unknown", () => {
     render(
-      <DeleteSetModal target={entry()} deleting={false} onCancel={vi.fn()} onConfirm={vi.fn()} />,
+      <DeleteSetModal
+        target={entry()}
+        deleting={false}
+        onCancel={vi.fn()}
+        onConfirm={vi.fn()}
+      />,
     );
     const dialog = screen.getByTestId("delete-set-modal");
     expect(dialog).toHaveTextContent(/also delete my learning progress/i);

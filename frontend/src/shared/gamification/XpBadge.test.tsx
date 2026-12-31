@@ -62,7 +62,9 @@ describe("XpBadge", () => {
   });
 
   it("applies the supplied aria-label to the root", () => {
-    render(<XpBadge xp={300} ariaLabel="Level 2, 300 total XP" testId="badge" />);
+    render(
+      <XpBadge xp={300} ariaLabel="Level 2, 300 total XP" testId="badge" />,
+    );
     expect(screen.getByTestId("badge")).toHaveAttribute(
       "aria-label",
       "Level 2, 300 total XP",

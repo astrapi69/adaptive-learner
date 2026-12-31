@@ -29,7 +29,9 @@ describe("NavGroup", () => {
 
   it("marks the label aria-hidden (decorative grouping)", () => {
     render(<NavGroup label="CONTENT">{<span>x</span>}</NavGroup>);
-    expect(screen.getByText("CONTENT").getAttribute("aria-hidden")).toBe("true");
+    expect(screen.getByText("CONTENT").getAttribute("aria-hidden")).toBe(
+      "true",
+    );
   });
 
   it("shows the label by default (visible section header, e.g. the mobile sheet)", () => {

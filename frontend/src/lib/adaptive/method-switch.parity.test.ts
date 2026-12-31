@@ -13,7 +13,16 @@ import { describe, expect, it } from "vitest";
 
 import { recommendMethodSwitch, type SwitchRatingInput } from "./method-switch";
 
-const FIXTURE_DIR = join(__dirname, "..", "..", "..", "..", "tests", "fixtures", "method-switch-parity");
+const FIXTURE_DIR = join(
+  __dirname,
+  "..",
+  "..",
+  "..",
+  "..",
+  "tests",
+  "fixtures",
+  "method-switch-parity",
+);
 
 interface SwitchCase {
   name: string;
@@ -23,22 +32,30 @@ interface SwitchCase {
   recently_used_methods?: string[];
 }
 
-const cases = JSON.parse(readFileSync(join(FIXTURE_DIR, "input.json"), "utf-8")).cases as SwitchCase[];
-const expected = JSON.parse(readFileSync(join(FIXTURE_DIR, "expected.json"), "utf-8")) as Record<
-  string,
-  unknown
->;
+const cases = JSON.parse(readFileSync(join(FIXTURE_DIR, "input.json"), "utf-8"))
+  .cases as SwitchCase[];
+const expected = JSON.parse(
+  readFileSync(join(FIXTURE_DIR, "expected.json"), "utf-8"),
+) as Record<string, unknown>;
 
 describe("method-switch rule parity (#3396)", () => {
   it("reads a non-empty fixture", () => {
     expect(cases.length).toBeGreaterThanOrEqual(8);
   });
 
-  it.each(cases.map((c) => [c.name, c] as const))("%s matches the Python golden", (name, c) => {
-    const result = recommendMethodSwitch("p1", c.current_method, c.recent_ratings, {
-      profile: c.profile,
-      recentlyUsedMethods: c.recently_used_methods,
-    });
-    expect(result).toEqual(expected[name]);
-  });
+  it.each(cases.map((c) => [c.name, c] as const))(
+    "%s matches the Python golden",
+    (name, c) => {
+      const result = recommendMethodSwitch(
+        "p1",
+        c.current_method,
+        c.recent_ratings,
+        {
+          profile: c.profile,
+          recentlyUsedMethods: c.recently_used_methods,
+        },
+      );
+      expect(result).toEqual(expected[name]);
+    },
+  );
 });

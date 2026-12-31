@@ -119,9 +119,42 @@ function shareableLesson() {
           distractors: ["Salut", "Merci"],
         },
       },
-      { id: "t1", type: "exercise", exercise: { id: "t1", type: "word_tiles", prompt: "x", card_ids: ["c1"], tiles: ["Bon", "jour"], distractors: [] } },
-      { id: "t2", type: "exercise", exercise: { id: "t2", type: "word_tiles", prompt: "x", card_ids: ["c2"], tiles: ["Mer", "ci"], distractors: [] } },
-      { id: "t3", type: "exercise", exercise: { id: "t3", type: "word_tiles", prompt: "x", card_ids: ["c3"], tiles: ["Sa", "lut"], distractors: [] } },
+      {
+        id: "t1",
+        type: "exercise",
+        exercise: {
+          id: "t1",
+          type: "word_tiles",
+          prompt: "x",
+          card_ids: ["c1"],
+          tiles: ["Bon", "jour"],
+          distractors: [],
+        },
+      },
+      {
+        id: "t2",
+        type: "exercise",
+        exercise: {
+          id: "t2",
+          type: "word_tiles",
+          prompt: "x",
+          card_ids: ["c2"],
+          tiles: ["Mer", "ci"],
+          distractors: [],
+        },
+      },
+      {
+        id: "t3",
+        type: "exercise",
+        exercise: {
+          id: "t3",
+          type: "word_tiles",
+          prompt: "x",
+          card_ids: ["c3"],
+          tiles: ["Sa", "lut"],
+          distractors: [],
+        },
+      },
     ],
   };
 }
@@ -175,7 +208,9 @@ function renderPage() {
   return render(
     <MemoryRouter>
       <ContentPage />
-    </MemoryRouter>, { wrapper: DexieFeatureWrapper });
+    </MemoryRouter>,
+    { wrapper: DexieFeatureWrapper },
+  );
 }
 
 describe("ContentPage", () => {
@@ -349,9 +384,7 @@ describe("Content — language-pair tree (Phase 60)", () => {
     await act(async () => {
       fireEvent.click(screen.getByTestId("content-other-toggle"));
     });
-    expect(
-      screen.getByTestId("content-set-fr-a1-from-en"),
-    ).toBeInTheDocument();
+    expect(screen.getByTestId("content-set-fr-a1-from-en")).toBeInTheDocument();
   });
 
   it("collapses a primary target group when its toggle is clicked", async () => {
@@ -439,8 +472,12 @@ describe("Content — My Lessons (Phase 59C)", () => {
 
     // The lesson folds into the es/A1 node...
     await screen.findByTestId("folded-lesson-ul1");
-    expect(screen.getByTestId("folded-lesson-ul1")).toHaveTextContent("Subjuntivo");
-    expect(screen.getByTestId("folded-lesson-ul1-badge")).toHaveTextContent("Your lesson");
+    expect(screen.getByTestId("folded-lesson-ul1")).toHaveTextContent(
+      "Subjuntivo",
+    );
+    expect(screen.getByTestId("folded-lesson-ul1-badge")).toHaveTextContent(
+      "Your lesson",
+    );
     // ...carries the shared actions...
     expect(screen.getByTestId("folded-lesson-ul1-play")).toBeInTheDocument();
     expect(screen.getByTestId("folded-lesson-ul1-delete")).toBeInTheDocument();
@@ -449,7 +486,9 @@ describe("Content — My Lessons (Phase 59C)", () => {
       screen.getByTestId("content-level-de/es-A1-own-count"),
     ).toHaveTextContent("+1 own");
     // ...and is NOT left in the My Lessons fallback.
-    expect(screen.queryByTestId("my-lesson-analysis-mine")).not.toBeInTheDocument();
+    expect(
+      screen.queryByTestId("my-lesson-analysis-mine"),
+    ).not.toBeInTheDocument();
   });
 
   it("hides the My Lessons section when there are no user sets (EXP-026 E4)", async () => {
@@ -558,9 +597,9 @@ describe("Content — My Lessons (Phase 59C)", () => {
     expect(
       await screen.findByTestId("content-my-contributions"),
     ).toBeInTheDocument();
-    expect(
-      screen.getByTestId("content-contributions-count"),
-    ).toHaveTextContent("1");
+    expect(screen.getByTestId("content-contributions-count")).toHaveTextContent(
+      "1",
+    );
     localStorage.clear();
   });
 
@@ -599,9 +638,13 @@ describe("ContentPage — source filter + origin badge (#118)", () => {
     expect(screen.getByTestId("content-source-filter")).toBeInTheDocument();
     fireEvent.click(screen.getByTestId("content-source-filter"));
     expect(screen.getByTestId("content-source-filter-all")).toBeInTheDocument();
-    expect(screen.getByTestId("content-source-filter-official")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("content-source-filter-official"),
+    ).toBeInTheDocument();
     // Official sets carry no category badge (#1405).
-    expect(screen.queryByTestId("content-set-language-fr-a1-category")).toBeNull();
+    expect(
+      screen.queryByTestId("content-set-language-fr-a1-category"),
+    ).toBeNull();
   });
 
   it("badges a user-repo set and filters by source", async () => {
@@ -617,7 +660,9 @@ describe("ContentPage — source filter + origin badge (#118)", () => {
 
     // The user-repo set carries the unified category badge (#1405); the
     // official one does not.
-    expect(screen.getByTestId("content-set-jane-deck-category")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("content-set-jane-deck-category"),
+    ).toBeInTheDocument();
 
     // Filtering to "Official" (via the menu button, #1386) drops the
     // user-repo row from the tree.
@@ -666,7 +711,9 @@ describe("filter menu buttons (#1386)", () => {
     renderPage();
     await screen.findByTestId("content-page");
     // Default "active": the completed set is filtered out.
-    expect(screen.getByTestId("content-set-language-fr-a1")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("content-set-language-fr-a1"),
+    ).toBeInTheDocument();
     expect(screen.queryByTestId("content-set-language-es-a1")).toBeNull();
 
     // Completed: only the completed set remains.
@@ -675,15 +722,21 @@ describe("filter menu buttons (#1386)", () => {
     await waitFor(() => {
       expect(screen.queryByTestId("content-set-language-fr-a1")).toBeNull();
     });
-    expect(screen.getByTestId("content-set-language-es-a1")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("content-set-language-es-a1"),
+    ).toBeInTheDocument();
 
     // All: both sets show.
     fireEvent.click(screen.getByTestId("content-status-filter"));
     fireEvent.click(screen.getByTestId("content-status-filter-all"));
     await waitFor(() => {
-      expect(screen.getByTestId("content-set-language-fr-a1")).toBeInTheDocument();
+      expect(
+        screen.getByTestId("content-set-language-fr-a1"),
+      ).toBeInTheDocument();
     });
-    expect(screen.getByTestId("content-set-language-es-a1")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("content-set-language-es-a1"),
+    ).toBeInTheDocument();
   });
 
   it("the button labels show the active selection", async () => {

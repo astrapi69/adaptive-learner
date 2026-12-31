@@ -41,7 +41,12 @@ vi.mock("../../storage", () => ({
 }));
 vi.mock("../../lib/content/update/assess-set-update", () => ({
   assessSetUpdate: vi.fn(async () => ({
-    impact: { lostLessons: [], lostCards: [], retiredCards: [], breaking: false },
+    impact: {
+      lostLessons: [],
+      lostCards: [],
+      retiredCards: [],
+      breaking: false,
+    },
     retiredIds: [],
     incomingLessons: [],
   })),
@@ -126,7 +131,9 @@ describe("Meine Inhalte header refresh applies all updates (#3001)", () => {
     await waitFor(() => expect(downloadSetMock).toHaveBeenCalledTimes(1));
     expect(downloadSetMock).toHaveBeenCalledWith(PENDING.source, "fr-a1");
     // The list was re-read before the update ran.
-    expect(listSetsMock.mock.calls.length).toBeGreaterThan(listCallsBeforeClick);
+    expect(listSetsMock.mock.calls.length).toBeGreaterThan(
+      listCallsBeforeClick,
+    );
   });
 
   it("keeps the button disabled until the whole run is over", async () => {
@@ -135,7 +142,11 @@ describe("Meine Inhalte header refresh applies all updates (#3001)", () => {
       () =>
         new Promise((resolve) => {
           release = () =>
-            resolve({ ...PENDING, cached_version: "1.1.0", update_available: false });
+            resolve({
+              ...PENDING,
+              cached_version: "1.1.0",
+              update_available: false,
+            });
         }),
     );
     renderPage();
@@ -146,6 +157,8 @@ describe("Meine Inhalte header refresh applies all updates (#3001)", () => {
     expect(screen.getByTestId("content-refresh")).toBeDisabled();
 
     release();
-    await waitFor(() => expect(screen.getByTestId("content-refresh")).toBeEnabled());
+    await waitFor(() =>
+      expect(screen.getByTestId("content-refresh")).toBeEnabled(),
+    );
   });
 });

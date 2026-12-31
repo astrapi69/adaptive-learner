@@ -14,7 +14,7 @@
  *   - "balanced": alternate receptive / productive.
  */
 
-import type {DirectionStrategy} from "../adaptive/lesson-generator";
+import type { DirectionStrategy } from "../adaptive/lesson-generator";
 
 const KEY = "adaptive-learner.direction_strategy";
 

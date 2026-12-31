@@ -29,6 +29,7 @@ from app.models import (
     ApiKeyBackup,
     Badge,
     Curriculum,
+    DueReview,
     ElementError,
     ImportedConversation,
     ImportedMessage,
@@ -42,6 +43,7 @@ from app.models import (
     ProgressCommit,
     ProjectSubject,
     ProjectTag,
+    ReviewRun,
     SessionMessage,
     SessionNote,
     SessionRating,
@@ -335,6 +337,36 @@ def _seed_all_tables(db) -> User:
             item_kind="avatar_frame",
             item_id="star",
             cost=150,
+        )
+    )
+    # #4255 - one due-review log row and the review run it belongs to.
+    db.add(ReviewRun(id="review-run-4255", user_id=user.id, set_id="set-1", seconds=42))
+    db.add(
+        DueReview(
+            user_id=user.id,
+            set_id="set-1",
+            run_id=1,
+            lesson_id="l1.json",
+            exercise_id="ex-1",
+            exercise_type="matching",
+            element_key="merci",
+            direction="target_to_source",
+            element_type="vocabulary",
+            context="review",
+            review_run_id="review-run-4255",
+            answered_at=datetime(2026, 3, 4, tzinfo=UTC),
+            due_at=datetime(2026, 3, 4, tzinfo=UTC),
+            interval_days=3.0,
+            overdue_days=0.0,
+            correct=True,
+            hint_used=False,
+            exam=False,
+            prev_hint_used=False,
+            prev_exam=False,
+            streak_before=1,
+            error_count_before=1,
+            attempt_count_before=2,
+            app_version="2.18.0",
         )
     )
 

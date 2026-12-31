@@ -26,35 +26,35 @@ export const DEFAULT_ERROR_REPLAY_ERRORS_ONLY = true;
 /** Window event so hooks re-read live within the same tab (the native
  *  ``storage`` event only fires in OTHER tabs). */
 export const ERROR_REPLAY_SCOPE_CHANGE_EVENT =
-    "adaptive-learner:error-replay-scope-pref";
+  "adaptive-learner:error-replay-scope-pref";
 
 /** Read whether error-replay is scoped to only the wrong elements. Falls
  *  back to {@link DEFAULT_ERROR_REPLAY_ERRORS_ONLY} when unset/unreadable. */
 export function readErrorReplayErrorsOnly(): boolean {
-    try {
-        const raw = localStorage.getItem(KEY_ERRORS_ONLY);
-        if (raw === "true") return true;
-        if (raw === "false") return false;
-    } catch {
-        /* no-op */
-    }
-    return DEFAULT_ERROR_REPLAY_ERRORS_ONLY;
+  try {
+    const raw = localStorage.getItem(KEY_ERRORS_ONLY);
+    if (raw === "true") return true;
+    if (raw === "false") return false;
+  } catch {
+    /* no-op */
+  }
+  return DEFAULT_ERROR_REPLAY_ERRORS_ONLY;
 }
 
 /** Persist the error-replay scope preference and dispatch
  *  {@link ERROR_REPLAY_SCOPE_CHANGE_EVENT} so hooks re-read live in the same
  *  tab. Storage / dispatch failures are swallowed. */
 export function setErrorReplayErrorsOnly(errorsOnly: boolean): void {
-    try {
-        localStorage.setItem(KEY_ERRORS_ONLY, errorsOnly ? "true" : "false");
-    } catch {
-        /* no-op */
+  try {
+    localStorage.setItem(KEY_ERRORS_ONLY, errorsOnly ? "true" : "false");
+  } catch {
+    /* no-op */
+  }
+  try {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event(ERROR_REPLAY_SCOPE_CHANGE_EVENT));
     }
-    try {
-        if (typeof window !== "undefined") {
-            window.dispatchEvent(new Event(ERROR_REPLAY_SCOPE_CHANGE_EVENT));
-        }
-    } catch {
-        /* no-op */
-    }
+  } catch {
+    /* no-op */
+  }
 }

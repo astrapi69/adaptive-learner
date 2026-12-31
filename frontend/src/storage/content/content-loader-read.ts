@@ -37,7 +37,10 @@ import { ApiError } from "../../api/client";
 function declaredLessonOrder(manifestYaml: string): string[] {
   const manifest = parseManifest(manifestYaml);
   const declared = manifest?.metadata?.lessons;
-  if (Array.isArray(declared) && declared.every((name) => typeof name === "string")) {
+  if (
+    Array.isArray(declared) &&
+    declared.every((name) => typeof name === "string")
+  ) {
     return declared;
   }
   return [];
@@ -77,7 +80,10 @@ export async function listLessonsDexie(
     set_id: setId,
     source,
     version: cached.version,
-    lessons: applyDeclaredOrder(lessons, declaredLessonOrder(cached.manifest_yaml)),
+    lessons: applyDeclaredOrder(
+      lessons,
+      declaredLessonOrder(cached.manifest_yaml),
+    ),
   };
 }
 
@@ -95,7 +101,10 @@ export async function getLessonDexie(
     fileKey(cached.id, `lessons/${filename}`),
   );
   if (!file) {
-    throw new ApiError(404, `Lesson ${filename} not found in ${source}/${setId}`);
+    throw new ApiError(
+      404,
+      `Lesson ${filename} not found in ${source}/${setId}`,
+    );
   }
   // The single-JSON source adapter (Content-Engine, EXP-042) parses the raw
   // lesson JSON and injects the set-inherited language pair / domain: a lesson

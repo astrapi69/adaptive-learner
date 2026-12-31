@@ -14,6 +14,8 @@ import { CURRENT_MANIFEST_SCHEMA_VERSION } from "./schema-version";
 
 describe("CURRENT_MANIFEST_SCHEMA_VERSION vs the schema mirror", () => {
   it("matches schema/content-manifest.schema.json's declared default", () => {
-    expect(CURRENT_MANIFEST_SCHEMA_VERSION).toBe(manifestSchema.properties.schema_version.default);
+    expect(CURRENT_MANIFEST_SCHEMA_VERSION).toBe(
+      manifestSchema.properties.schema_version.default,
+    );
   });
 });

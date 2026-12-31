@@ -74,9 +74,14 @@ export default function SettingsSubNav({
   useEffect(() => {
     const list = listRef.current;
     if (!list || activeId === null) return;
-    const chip = list.querySelector<HTMLElement>(`[data-testid="${testid}-${activeId}"]`);
+    const chip = list.querySelector<HTMLElement>(
+      `[data-testid="${testid}-${activeId}"]`,
+    );
     if (!chip || typeof list.scrollTo !== "function") return;
-    list.scrollTo({ left: Math.max(0, chip.offsetLeft - 16), behavior: "auto" });
+    list.scrollTo({
+      left: Math.max(0, chip.offsetLeft - 16),
+      behavior: "auto",
+    });
   }, [activeId, testid]);
 
   return (

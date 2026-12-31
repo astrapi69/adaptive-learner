@@ -40,7 +40,12 @@ export const UPDATE_INTERVALS: Record<UpdateInterval, number> = {
 };
 
 function isInterval(value: unknown): value is UpdateInterval {
-  return value === "daily" || value === "weekly" || value === "monthly" || value === "never";
+  return (
+    value === "daily" ||
+    value === "weekly" ||
+    value === "monthly" ||
+    value === "never"
+  );
 }
 
 /** Read the prefs, merging stored values over the defaults (never throws). */
@@ -60,7 +65,9 @@ export function readUpdatePrefs(): UpdatePrefs {
       last_check_at:
         typeof parsed.last_check_at === "string" ? parsed.last_check_at : null,
       dismissed_version:
-        typeof parsed.dismissed_version === "string" ? parsed.dismissed_version : null,
+        typeof parsed.dismissed_version === "string"
+          ? parsed.dismissed_version
+          : null,
     };
   } catch {
     return { ...DEFAULT_UPDATE_PREFS };
@@ -85,7 +92,10 @@ export function writeUpdatePrefs(patch: Partial<UpdatePrefs>): UpdatePrefs {
  * @param prefs - The current prefs.
  * @param now - Current epoch ms (injectable for tests).
  */
-export function isCheckDue(prefs: UpdatePrefs, now: number = Date.now()): boolean {
+export function isCheckDue(
+  prefs: UpdatePrefs,
+  now: number = Date.now(),
+): boolean {
   if (!prefs.auto_check) return false;
   const interval = UPDATE_INTERVALS[prefs.check_interval];
   if (!Number.isFinite(interval)) return false;

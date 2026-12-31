@@ -29,16 +29,16 @@
  * surprises when the local TZ has a non-zero offset.
  */
 function subtractOneDay(iso_date: string): string {
-    const parts = iso_date.split("-");
-    const year = Number(parts[0]);
-    const month = Number(parts[1]);
-    const day = Number(parts[2]);
-    const stamp = new Date(Date.UTC(year, month - 1, day));
-    stamp.setUTCDate(stamp.getUTCDate() - 1);
-    const yyyy = stamp.getUTCFullYear().toString().padStart(4, "0");
-    const mm = (stamp.getUTCMonth() + 1).toString().padStart(2, "0");
-    const dd = stamp.getUTCDate().toString().padStart(2, "0");
-    return `${yyyy}-${mm}-${dd}`;
+  const parts = iso_date.split("-");
+  const year = Number(parts[0]);
+  const month = Number(parts[1]);
+  const day = Number(parts[2]);
+  const stamp = new Date(Date.UTC(year, month - 1, day));
+  stamp.setUTCDate(stamp.getUTCDate() - 1);
+  const yyyy = stamp.getUTCFullYear().toString().padStart(4, "0");
+  const mm = (stamp.getUTCMonth() + 1).toString().padStart(2, "0");
+  const dd = stamp.getUTCDate().toString().padStart(2, "0");
+  return `${yyyy}-${mm}-${dd}`;
 }
 
 /**
@@ -52,17 +52,17 @@ function subtractOneDay(iso_date: string): string {
  * remains hermetic.
  */
 export function currentStreakDays(
-    activity_dates: Set<string>,
-    today: string,
+  activity_dates: Set<string>,
+  today: string,
 ): number {
-    if (!activity_dates.has(today)) {
-        return 0;
-    }
-    let streak = 0;
-    let cursor = today;
-    while (activity_dates.has(cursor)) {
-        streak += 1;
-        cursor = subtractOneDay(cursor);
-    }
-    return streak;
+  if (!activity_dates.has(today)) {
+    return 0;
+  }
+  let streak = 0;
+  let cursor = today;
+  while (activity_dates.has(cursor)) {
+    streak += 1;
+    cursor = subtractOneDay(cursor);
+  }
+  return streak;
 }

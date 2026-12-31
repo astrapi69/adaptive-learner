@@ -115,6 +115,8 @@ The `P0`..`P5` issue label is urgency, worked top to bottom (`github-issue-polic
 
 An issue that waits on an external trigger (npm publish, paid-API access, hardware, user report) keeps its tier and is recorded as `waits: external` in `status/waits.yaml`; it is NOT P0 even when critical.
 
+Every open issue in a repository of `status/repos.yaml` carries a tier: whoever first meets it without one (a session, `make status`, the nightly report) judges it by the table above and sets the label, in any of those repositories, whatever opened the issue (a person or a workflow); several `P` labels count as the highest. No issue type gets a standing label instead. `make status` refuses to render an open issue without a `P0`..`P5` label and `make status-check` reports it, because a row without one sorts below P5 and stays there. Origin: BOARD.md held 13 to 14 open issues without a level from 2026-10-29 to 2026-12-22; eleven were the engine-currency issues of the content repositories, unseen for two months (owner's decision 2026-12-23).
+
 Within each tier, sub-order by:
 1. Smaller scope first (faster wins).
 2. Items unblocking other items first.

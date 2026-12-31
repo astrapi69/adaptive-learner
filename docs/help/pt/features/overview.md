@@ -51,7 +51,7 @@ Ver [Sessões de aprendizagem](../user-guide/learning-session.md) e
 
 ## Tipos de exercício
 
-Seis tipos do núcleo que qualquer conjunto pode usar, mais cinco
+Seis tipos do núcleo que qualquer conjunto pode usar, mais doze
 tipos de extensão que um conjunto pode trazer:
 
 | Tipo do núcleo | O que o aprendente faz |
@@ -69,7 +69,14 @@ tipos de extensão que um conjunto pode trazer:
 | Correção de erros | Encontrar e corrigir o erro numa frase |
 | Compreensão de leitura | Ler um texto e responder a perguntas |
 | Questionário avaliado | Um mini-questionário com pontuação |
-| Ditado de áudio | Ouvir e escrever o que foi dito |
+| Ditado | Ouvir e escrever o que foi dito |
+| Descrição de imagem | Descrever o que uma imagem mostra |
+| Falar e gravar | Dizer algo em voz alta e gravá-lo |
+| Ordenação | Pôr elementos na ordem certa |
+| Parsons (ordenar código) | Pôr linhas de código na ordem certa |
+| Zonas | Tocar no sítio certo de uma imagem |
+| Escolha por áudio | Ouvir várias palavras e escolher a que cabe na lacuna |
+| Peças de áudio | Ouvir e construir a tradução com peças de palavras |
 
 - Os exercícios são **sensíveis à direção** (reconhecer vs.
   produzir), mostram um **indicador de dificuldade por exercício**,
@@ -97,18 +104,22 @@ aprendente.
   exatamente as palavras que errou.
 - **Controlo de fluxo da lição**: pausar, retomar no passo exato,
   gravação automática e um widget de lições pausadas no painel.
+- **Revisão de conclusão de set**: depois da última lição de um set,
+  todos os erros do set numa só vista: totais, por lição, por
+  vocabulário e gramática e os elementos que continuam a falhar, com a
+  última resposta errada ao lado da correta.
 - Classificação de 0 a 3 estrelas, favoritos, sugestões de próximo
   passo, divisão automática de lições demasiado grandes e links de
   regresso à teoria a partir dos exercícios.
-- **Revisão de conclusão de set**: depois da última lição de um set,
-  todos os erros do set numa só vista: totais, por lição, por tipo de
-  exercício e os elementos que continuam a falhar, com a última
-  resposta errada ao lado da correta.
 
 Ver [Revisão de conclusão de set](set-summary.md).
 
 ## Criação de lições (Create-Lesson)
 
+- **Importar uma tabela**: uma tabela colada ou um ficheiro CSV com
+  frente e verso, frases de exemplo e imagens transforma-se diretamente
+  em lições, sem assistente e sem chave de API
+  ([guia](../content-creation/overview.md)).
 - **Um assistente sem chave de API** constrói uma lição completa e
   partilhável: editor de cartões com arrastar e largar e importação
   CSV, carregamento de imagem por cartão, modelos, gravação
@@ -116,9 +127,8 @@ Ver [Revisão de conclusão de set](set-summary.md).
   real.
 - **Todos os exercícios são editáveis**: todos os tipos do núcleo
   podem ser editados após a geração, adicionados à mão e
-  equilibrados; um **assistente de autoria de extensões** cobre os
-  cinco tipos de extensão, incluindo o carregamento de um ficheiro de
-  áudio para o ditado.
+  equilibrados; um **assistente de autoria de extensões** cobre dez dos doze
+  tipos de extensão, incluindo um ficheiro de áudio para o ditado.
 - **Ingestão de texto de livro**: cole texto de um manual ou carregue
   um ficheiro de livro (EPUB, DOCX, TXT, Markdown) com seletor de
   capítulos, seleção múltipla das secções detetadas, uma heurística
@@ -128,7 +138,7 @@ Ver [Revisão de conclusão de set](set-summary.md).
   gate de qualidade determinístico, regenerar com feedback e geração
   em lote para um conjunto inteiro.
 - **Gerir as suas próprias lições**: editar qualquer lição de um
-  conjunto com várias lições através de um seletor de lições,
+  conjunto com várias lições,
   combinar lições próprias num conjunto e escolher um domínio de
   conteúdo (idiomas mais domínios de conhecimento).
 - **Modo mentor**: ao jogar uma lição própria, anota-se o que está mal
@@ -152,8 +162,8 @@ Ver [Criar lições](../content-creation/overview.md) e
 ## Gestão de conteúdo
 
 - **Hub de conteúdo** com os separadores Descobrir / Meu conteúdo /
-  Importar, vista em lista ou grelha e uma barra de pesquisa e
-  filtros (idioma, nível, domínio, confiança, verificado por IA).
+  Importar / Criar, vista em lista ou grelha e uma barra de pesquisa e
+  filtros (idioma, nível, domínio, confiança, fonte).
 - **Conjuntos de lições descarregáveis** de repositórios de conteúdo
   públicos no GitHub, guardados em cache para uso offline; os
   conjuntos podem ser ocultados através de uma flag de visibilidade
@@ -188,8 +198,8 @@ Ver [Navegador de conteúdo](content-browser.md),
   bónus de sequência e a mascote Lernfunke com variantes de cor
   desbloqueadas por nível, distintivos ou XP.
 - **Arcade**: quatro minijogos curtos a partir de um cartão do painel:
-  Learn Memory com pares das próprias lições (gratuito), mais
-  Tic-Tac-Toe, Snake e Simon, desbloqueados com XP. Os jogos em si não
+  Memory de aprendizagem com pares das próprias lições (gratuito), mais
+  Jogo do galo, Snake e Simon, desbloqueados com XP. Os jogos em si não
   dão XP.
 - **Avatar**: carregar uma imagem ou escolher uma de oito figuras
   predefinidas, com molduras decorativas desbloqueadas por nível,
@@ -201,7 +211,8 @@ Ver [Elogios e celebrações](../user-guide/celebrations.md) e
 ## Exportações e backup
 
 - **Anki**: cartões de memória extraídos por IA, revistos na
-  aplicação, exportados como `.apkg` ou `.txt`.
+  aplicação, exportados como `.apkg`; os cartões de uma lição como
+  `.txt` a partir do resumo da lição.
 - **NotebookLM**: um ZIP com resumo, vocabulário, regras, erros,
   cartões de memória e sessões, mais perguntas de recuperação ativa e
   um guia de estudo.
@@ -224,9 +235,8 @@ Ver [Backup e restauro](backup.md).
   atualizações via service worker com um banner de atualização, corre
   totalmente no browser.
 - **Dois modos de armazenamento**: local-first (tudo no IndexedDB do
-  browser, as chamadas de IA vão diretas ao fornecedor, sem
-  necessidade de servidor) ou modo servidor (backend FastAPI com
-  SQLite, vários dispositivos).
+  browser, as chamadas de IA vão diretas ao fornecedor) ou o backend da
+  aplicação de ambiente de trabalho (FastAPI com SQLite).
 - **Launcher de desktop** para Linux, macOS e Windows: auto-hospedagem
   com um clique baseada em Docker, com deteção de Docker sensível ao
   contexto e autodiagnóstico.

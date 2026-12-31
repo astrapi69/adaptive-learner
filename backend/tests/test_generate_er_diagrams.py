@@ -674,12 +674,15 @@ def test_check_names_a_new_unassigned_id_field_in_a_store(
     root = _scratch_root(tmp_path)
     rows = root / "frontend/src/storage/dexie/db-rows.ts"
     text = rows.read_text(encoding="utf-8")
-    seeded = text.replace(
-        "export interface TagRow {\n    id: string;\n",
-        "export interface TagRow {\n    id: string;\n    seeded_owner_id: string;\n",
-        1,
+    # Insert after the opening brace, borrowing the next line's indentation:
+    # neither formatting nor a doc comment on id may move the seed anchor.
+    seeded, hits = re.subn(
+        r"(export interface TagRow \{\n)([ \t]+)",
+        r"\g<1>\g<2>seeded_owner_id: string;\n",
+        text,
+        count=1,
     )
-    assert seeded != text, "the seed anchor is gone from db-rows.ts"
+    assert hits == 1, "the seed anchor is gone from db-rows.ts"
     rows.write_text(seeded, encoding="utf-8")
     assert erd.main(["--check", "--root", str(root)]) == erd.EXIT_FINDINGS
     assert "tags.seeded_owner_id" in capsys.readouterr().out

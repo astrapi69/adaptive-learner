@@ -6,10 +6,10 @@
  * while still reporting a malformed one.
  */
 
-import {validateManifest} from "learn-content-engine";
-import {describe, expect, it} from "vitest";
+import { validateManifest } from "learn-content-engine";
+import { describe, expect, it } from "vitest";
 
-import {parseManifest} from "./index";
+import { parseManifest } from "./index";
 
 const MANIFEST = `
 schema_version: '1.19'
@@ -35,23 +35,25 @@ metadata:
 `;
 
 describe("metadata.type_migrations (engine#254)", () => {
-    it("is kept by parseManifest next to the lesson list", () => {
-        const parsed = parseManifest(MANIFEST);
-        expect(parsed?.metadata?.lessons).toEqual(["07-erotiseis.json"]);
-        expect(parsed?.metadata?.type_migrations).toHaveLength(2);
-    });
+  it("is kept by parseManifest next to the lesson list", () => {
+    const parsed = parseManifest(MANIFEST);
+    expect(parsed?.metadata?.lessons).toEqual(["07-erotiseis.json"]);
+    expect(parsed?.metadata?.type_migrations).toHaveLength(2);
+  });
 
-    it("passes the pinned engine's validateManifest", () => {
-        const verdict = validateManifest(parseManifest(MANIFEST));
-        expect(verdict.errors).toEqual([]);
-        expect(verdict.valid).toBe(true);
-    });
+  it("passes the pinned engine's validateManifest", () => {
+    const verdict = validateManifest(parseManifest(MANIFEST));
+    expect(verdict.errors).toEqual([]);
+    expect(verdict.valid).toBe(true);
+  });
 
-    it("still reports a transition the engine does not allow", () => {
-        const verdict = validateManifest(
-            parseManifest(MANIFEST.replace("to: free_text", "to: matching")),
-        );
-        expect(verdict.valid).toBe(false);
-        expect(verdict.errors.map((error) => error.id)).toContain("E-TYPE-MIGRATION-PAIR");
-    });
+  it("still reports a transition the engine does not allow", () => {
+    const verdict = validateManifest(
+      parseManifest(MANIFEST.replace("to: free_text", "to: matching")),
+    );
+    expect(verdict.valid).toBe(false);
+    expect(verdict.errors.map((error) => error.id)).toContain(
+      "E-TYPE-MIGRATION-PAIR",
+    );
+  });
 });

@@ -18,20 +18,20 @@ const MIN_STEPS_FOR_HALFTIME = 4;
  * @param totalSteps total number of steps in the lesson
  */
 export function lessonMotivation(
-    stepIndex: number,
-    totalSteps: number,
+  stepIndex: number,
+  totalSteps: number,
 ): MotivationKind {
-    if (totalSteps <= 1 || stepIndex < 0 || stepIndex >= totalSteps) {
-        return null;
-    }
-    if (stepIndex === totalSteps - 1) {
-        return "last";
-    }
-    if (
-        totalSteps >= MIN_STEPS_FOR_HALFTIME &&
-        stepIndex === Math.floor(totalSteps / 2)
-    ) {
-        return "halftime";
-    }
+  if (totalSteps <= 1 || stepIndex < 0 || stepIndex >= totalSteps) {
     return null;
+  }
+  if (stepIndex === totalSteps - 1) {
+    return "last";
+  }
+  if (
+    totalSteps >= MIN_STEPS_FOR_HALFTIME &&
+    stepIndex === Math.floor(totalSteps / 2)
+  ) {
+    return "halftime";
+  }
+  return null;
 }

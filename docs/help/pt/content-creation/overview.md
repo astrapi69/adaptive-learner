@@ -26,14 +26,21 @@ O **Criador de Lições** em `/create-lesson` é um assistente de
   exercício do núcleo podem ser criados, alterados e adicionados
   manualmente - incluindo **escolha múltipla** nativa com um
   controlo destacado de **resposta única/múltipla**.
+- Enquanto editas um exercício, ao lado aparece uma
+  **Pré-visualização**: o exercício como os alunos o veem, e podes
+  experimentá-lo. Em ecrãs estreitos, como o telemóvel, alternas entre
+  os dois com **Editor** e **Pré-visualização**. A pré-visualização
+  não guarda nada e não dá XP.
 - O **Ditado** (ditado de áudio) está disponível diretamente no
   seletor de tipos de exercício; carregas o clip de áudio como
   ficheiro (incorporado na lição) ou indicas um caminho de asset.
   A lição é automaticamente marcada como dependente de extensões.
-- O **assistente de autoria de extensões** cria com apoio de IA
-  todos os cinco tipos de exercício de extensão (categorização,
-  correção de erros, compreensão de leitura, questionário
-  avaliado, ditado).
+- O **assistente de autoria de extensões** cria dez dos doze tipos de
+  exercício de extensão (categorização, correção de erros,
+  compreensão de leitura, questionário avaliado, ditado, descrição de
+  imagem, falar e gravar, ordenação, Parsons, zonas). Para a
+  compreensão de leitura, a IA pode sugerir um texto: **Sugerir um
+  texto com IA**.
 - **Modelos** (Vazio / Vocabulário / Gramática / Conversação) e
   **autoguardar de rascunhos**.
 - **Pré-visualização** no visualizador de lições real antes de
@@ -49,9 +56,88 @@ O **Criador de Lições** em `/create-lesson` é um assistente de
   salvar"** lista-os com os valores atuais em **"Necessário para
   compartilhar"**.
 
-Existem pontos de entrada no Navegador de Conteúdo e no Dashboard.
+Existem pontos de entrada no Navegador de Conteúdo e no Painel.
 
-#### Lição de conhecimento a partir de texto (modo livro)
+#### Criar um texto com lacunas com banco de palavras {#word-bank-exercise}
+
+Num texto com lacunas com **banco de palavras**, os alunos colocam
+palavras já escritas nas lacunas de uma frase em vez de as escreverem
+([é assim que o exercício aparece na lição](../user-guide/lessons.md#word-bank)).
+É indicado para padrões de frase, por exemplo a forma do verbo e a
+preposição. Os passos criam este exemplo:
+
+| Parte | Exemplo |
+|---|---|
+| Frase | `Nós ___ no sábado ___ cinema.` |
+| Respostas certas | Lacuna 1 `vamos`, lacuna 2 `ao` |
+| Respostas erradas | `vai`, `à` |
+
+1. **Começar uma lição:** abre **Conteúdo > Criar**. Escreve um título no
+   passo 1, adiciona pelo menos 4 cartões de vocabulário no passo 2 e
+   segue de cada vez com **Avançar**.
+2. **Adicionar o exercício:** no passo 3, toca em **Adicionar exercício**
+   e depois em **Cloze** (texto com lacunas).
+3. **Tarefa e frase:** em **Pergunta / enunciado** escreve o que é para
+   fazer, por exemplo `Coloca as palavras certas.` No campo **Frase** fica
+   a frase inteira. Onde deve faltar uma palavra, escreve três traços
+   inferiores: `Nós ___ no sábado ___ cinema.`
+4. **Respostas certas:** aparece um campo para cada lacuna. Escreve
+   `vamos` em **Lacuna 1** e toca em **Adicionar**; depois, `ao` em
+   **Lacuna 2** e de novo **Adicionar**.
+5. **Escolher o banco de palavras:** em **Como se responde?**, toca em
+   **Banco de palavras**.
+6. **Respostas erradas:** por baixo, adiciona as palavras que não servem:
+   `vai` e `à`.
+7. **Experimentar e guardar:** na **Pré-visualização** já podes resolver o
+   exercício. Depois toca em **Salvar** e em **Avançar**. No último passo
+   guardas a lição inteira; **Reproduzir lição** inicia-a de imediato.
+
+É bom saber:
+
+- **O que está no banco de palavras:** a primeira resposta certa de cada
+  lacuna e todas as respostas erradas, misturadas. Se duas lacunas tiverem
+  a mesma primeira resposta, a palavra aparece duas vezes.
+- **As respostas erradas são opcionais.** Sem elas só falta encontrar a
+  ordem das palavras, e o exercício fica fácil.
+- **Nenhuma palavra pode ser as duas coisas.** Se uma resposta errada
+  também estiver indicada como certa numa lacuna, o editor avisa e
+  **Salvar** fica desativado.
+- **Duas palavras que podem trocar de lugar:** em
+  `Gosto de ___ e de ___.` escreve as duas palavras em ambas as lacunas,
+  mas de cada vez uma diferente em primeiro lugar: na lacuna 1, `maçãs` e
+  depois `peras`; na lacuna 2, `peras` e depois `maçãs`. Assim estão as
+  duas no banco de palavras, e as duas ordens contam como certas.
+- **Alterar um texto com lacunas existente:** abre-o no passo 3 com o
+  lápis (**Editar exercício**) e escolhe **Banco de palavras**. Os que são
+  gerados automaticamente começam com **Escrever**.
+
+Se escreves lições como ficheiro, o banco de palavras é aí
+`cloze_mode: "tiles"`, vê
+[Criar conteúdos de lições (programador)](../developer/authoring-content.md).
+
+#### Importar uma tabela {#import-table}
+
+Se já tens o teu vocabulário no Excel, no LibreOffice ou no Google
+Sheets, não precisas do assistente: **Conteúdo > Importar > Importar
+tabela** transforma uma tabela colada ou um ficheiro CSV/TSV diretamente
+em lições prontas em **Minhas lições**, sem chave de IA.
+
+- Um cartão por linha. As colunas podem estar em qualquer ordem:
+  **Frente, Verso, Frase de exemplo, Imagem, Notas**. Se a primeira
+  linha tiver estes nomes, a aplicação atribui-as sozinha; podes alterar
+  cada atribuição.
+- As **frases de exemplo** dão origem a exercícios de preencher lacunas
+  e de ordenar palavras quando a palavra aprendida aparece na frase; as
+  **imagens**, a exercícios de escolha de imagem.
+- A coluna da imagem contém **nomes de ficheiros** (`casa.png`).
+  Escolhes os ficheiros de imagem na mesma janela; os endereços web não
+  são carregados.
+- As linhas com a mesma frente tornam-se **um único cartão** que aceita
+  todas as suas traduções.
+- Uma tabela precisa de pelo menos 4 cartões. As tabelas longas são
+  distribuídas por várias lições com 10 cartões no máximo.
+
+#### Lição de conhecimento a partir de texto (modo livro) {#book-mode}
 
 O quinto cartão de modelo, **«Lição de conhecimento a partir de
 texto»**, inicia um fluxo próprio de 3 passos (Metadados → Texto do
@@ -101,6 +187,36 @@ Um **kit inicial** pronto para observar e copiar é
 
 ---
 
+## Funções das palavras: melhores textos com lacunas
+
+Ao editares um cartão, podes marcar palavras concretas da frente com a
+sua função gramatical: artigo, substantivo, verbo, adjetivo, preposição,
+marca de género ou marca de tempo.
+
+A vantagem nota-se nos exercícios. Sem anotações, um exercício de lacunas
+escolhe a lacuna pela posição; com elas, escolhe uma palavra cuja função
+corresponde ao erro e vai buscar as respostas erradas a essa mesma
+função. Uma lacuna qualquer passa a ser uma que treina o que realmente
+correu mal.
+
+Aplicam-se duas regras:
+
+- A palavra tem de aparecer **exatamente** assim na frente, com as mesmas
+  maiúsculas e minúsculas. Caso contrário, o exercício não a encontraria
+  mais tarde e a anotação não teria efeito; por isso, o editor recusa uma
+  entrada dessas.
+- Um cartão tem no máximo dez funções.
+
+**Sugerir funções** preenche a lista por ti, mas só com artigos e
+preposições. Estas classes de palavras são contáveis, por isso uma
+correspondência é uma consulta e não um palpite. Substantivos, verbos e
+adjetivos não são sugeridos de propósito: uma função mal atribuída seria
+pior do que nenhuma, porque o exercício iria então buscar as respostas
+erradas à classe de palavras errada. Essas acrescentas tu, e podes
+alterar ou remover cada sugestão.
+
+---
+
 ## Partilhar por Pull Request
 
 Partilhar uma lição cria um verdadeiro **Pull Request** (Fork →
@@ -116,6 +232,8 @@ ela nunca bloqueia a partilha.
 
 ## Páginas relacionadas
 
+- [Importar lições](importing.md) - cada forma de importar com exemplos: lição de IA,
+  tabela de vocabulário, uma lição recebida
 - [Criar lições com uma IA](ai-authoring.md) - ligações públicas e um prompt para instruir uma IA de chat
 - [Criar conteúdos de lições (programador)](../developer/authoring-content.md) - detalhes do esquema, assets, cartões de código/fórmula
 - [Recomendações de livros](books.md) - manter `books.yaml`

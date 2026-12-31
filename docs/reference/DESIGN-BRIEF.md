@@ -11,6 +11,9 @@ journeys). Token mechanics: [DESIGN-TOKENS.md](../policies/DESIGN-TOKENS.md).
 
 ## Product
 
+The ranked project goals (purpose, limits, means) live in
+[GOALS.md](GOALS.md); this brief follows them.
+
 Adaptive Learner is a free, open-source (MIT) learning app built on a
 six-method learning model: the learner takes a 12-question assessment,
 the app weights six methods (deductive, inductive, error-based, dialogic,
@@ -201,10 +204,8 @@ decision before it can become a principle.
    minimum size or light and dark variants.
 3. **Primary audience.** Language learners, AI-chat learners, authors and
    coaches are all served; which one does a design trade-off favour?
-4. **Commercial direction.** The public launch says free and open source;
-   `docs/adaptive-learner-project-reference.md` names a commercial SaaS
-   with paid premium plugins as the long-term goal. This changes tone
-   and positioning.
+4. **Commercial direction.** Resolved 2026-12-25: the app stays free,
+   with no paid tier and no paid plugin ([GOALS.md](GOALS.md)).
 5. **Typography.** `frontend/public/fonts/` ships woff2 files (Inter,
    DM Sans, Lora, Crimson Pro, JetBrains Mono, Source Serif Pro) that no
    stylesheet loads; the app renders in the system stack. Is the system

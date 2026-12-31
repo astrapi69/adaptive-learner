@@ -17,7 +17,9 @@ import {
 } from "./book-recommendations";
 import type { RecommendedRepo } from "../repos/recommended-repos";
 
-const fetchRecommendedReposMock = vi.fn(async (): Promise<RecommendedRepo[]> => []);
+const fetchRecommendedReposMock = vi.fn(
+  async (): Promise<RecommendedRepo[]> => [],
+);
 
 vi.mock("../repos/recommended-repos", async (importOriginal) => {
   const actual =
@@ -89,22 +91,35 @@ afterEach(() => {
 describe("fetchBookRecommendations (federated, #1712)", () => {
   it("never requests books.yaml from the official repo root (removed in content#149)", async () => {
     fetchRecommendedReposMock.mockResolvedValue([
-      repo({ url: "https://github.com/astrapi69/adaptive-learner-content", self: true }),
+      repo({
+        url: "https://github.com/astrapi69/adaptive-learner-content",
+        self: true,
+      }),
     ]);
     const requested = mockFetch({});
     await fetchBookRecommendations();
     expect(
-      requested.filter((u) => u.includes("adaptive-learner-content/main/books.yaml")),
+      requested.filter((u) =>
+        u.includes("adaptive-learner-content/main/books.yaml"),
+      ),
     ).toEqual([]);
   });
 
   it("requests books.yaml ONLY from registry entries flagged books: true, at the pinned ref", async () => {
     fetchRecommendedReposMock.mockResolvedValue([
-      repo({ url: "https://github.com/astrapi69/alc-ai", commit: "pin1", books: true }),
-      repo({ url: "https://github.com/astrapi69/alc-programming", commit: "pin2" }),
+      repo({
+        url: "https://github.com/astrapi69/alc-ai",
+        commit: "pin1",
+        books: true,
+      }),
+      repo({
+        url: "https://github.com/astrapi69/alc-programming",
+        commit: "pin2",
+      }),
     ]);
     const requested = mockFetch({
-      "https://raw.githubusercontent.com/astrapi69/alc-ai/pin1/books.yaml": AI_YAML,
+      "https://raw.githubusercontent.com/astrapi69/alc-ai/pin1/books.yaml":
+        AI_YAML,
     });
     const recs = await fetchBookRecommendations();
     expect(requested).toEqual([
@@ -116,12 +131,22 @@ describe("fetchBookRecommendations (federated, #1712)", () => {
 
   it("merges the domain sections of several flagged repos + drops invalid entries", async () => {
     fetchRecommendedReposMock.mockResolvedValue([
-      repo({ url: "https://github.com/astrapi69/alc-ai", commit: "pin1", books: true }),
-      repo({ url: "https://github.com/astrapi69/alc-psychology", commit: "pin2", books: true }),
+      repo({
+        url: "https://github.com/astrapi69/alc-ai",
+        commit: "pin1",
+        books: true,
+      }),
+      repo({
+        url: "https://github.com/astrapi69/alc-psychology",
+        commit: "pin2",
+        books: true,
+      }),
     ]);
     mockFetch({
-      "https://raw.githubusercontent.com/astrapi69/alc-ai/pin1/books.yaml": AI_YAML,
-      "https://raw.githubusercontent.com/astrapi69/alc-psychology/pin2/books.yaml": PSY_YAML,
+      "https://raw.githubusercontent.com/astrapi69/alc-ai/pin1/books.yaml":
+        AI_YAML,
+      "https://raw.githubusercontent.com/astrapi69/alc-psychology/pin2/books.yaml":
+        PSY_YAML,
     });
     const recs = await fetchBookRecommendations();
     expect(Object.keys(recs).sort()).toEqual(["ai", "psychology"]);
@@ -138,11 +163,16 @@ describe("fetchBookRecommendations (federated, #1712)", () => {
 
   it("falls back to the cached catalogue when every flagged fetch fails", async () => {
     const flagged = [
-      repo({ url: "https://github.com/astrapi69/alc-ai", commit: "pin1", books: true }),
+      repo({
+        url: "https://github.com/astrapi69/alc-ai",
+        commit: "pin1",
+        books: true,
+      }),
     ];
     fetchRecommendedReposMock.mockResolvedValue(flagged);
     mockFetch({
-      "https://raw.githubusercontent.com/astrapi69/alc-ai/pin1/books.yaml": AI_YAML,
+      "https://raw.githubusercontent.com/astrapi69/alc-ai/pin1/books.yaml":
+        AI_YAML,
     });
     await fetchBookRecommendations(); // populates the localStorage cache
     mockFetch({}); // network gone: every fetch answers not-ok
@@ -152,11 +182,16 @@ describe("fetchBookRecommendations (federated, #1712)", () => {
 
   it("falls back to the cache when the registry itself is unreachable (empty)", async () => {
     const flagged = [
-      repo({ url: "https://github.com/astrapi69/alc-ai", commit: "pin1", books: true }),
+      repo({
+        url: "https://github.com/astrapi69/alc-ai",
+        commit: "pin1",
+        books: true,
+      }),
     ];
     fetchRecommendedReposMock.mockResolvedValue(flagged);
     mockFetch({
-      "https://raw.githubusercontent.com/astrapi69/alc-ai/pin1/books.yaml": AI_YAML,
+      "https://raw.githubusercontent.com/astrapi69/alc-ai/pin1/books.yaml":
+        AI_YAML,
     });
     await fetchBookRecommendations();
     fetchRecommendedReposMock.mockResolvedValue([]); // offline registry -> []

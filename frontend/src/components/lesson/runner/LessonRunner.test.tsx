@@ -10,31 +10,53 @@
  */
 
 import "@testing-library/jest-dom/vitest";
-import {act, fireEvent, render, screen, waitFor} from "@testing-library/react";
-import {MemoryRouter, Route, Routes} from "react-router";
-import {beforeEach, describe, expect, it, vi} from "vitest";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
+import { MemoryRouter, Route, Routes } from "react-router";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import {useLessonMode} from "../../../hooks/lesson/modes/useLessonMode";
-import {clearHintUsage, markHintUsed, wasHintUsed} from "../../../lib/hints/hint-usage";
+import { useLessonMode } from "../../../hooks/lesson/modes/useLessonMode";
+import {
+  clearHintUsage,
+  markHintUsed,
+  wasHintUsed,
+} from "../../../lib/hints/hint-usage";
 import LessonRunner from "./LessonRunner";
-import {ENDLESS_POLICY, LESSON_POLICY, REVIEW_POLICY, RUNNER_POLICIES} from "./policies";
-import type {RunnerPolicy, RunnerSource, RunnerSourceStatus} from "./types";
+import {
+  ENDLESS_POLICY,
+  LESSON_POLICY,
+  REVIEW_POLICY,
+  RUNNER_POLICIES,
+} from "./policies";
+import type { RunnerPolicy, RunnerSource, RunnerSourceStatus } from "./types";
 
 vi.mock("../../exercises/shell/ExerciseDispatcher", async (orig) => {
-  const actual = await orig<typeof import("../../exercises/shell/ExerciseDispatcher")>();
-  const {forwardRef, useImperativeHandle} = await import("react");
+  const actual =
+    await orig<typeof import("../../exercises/shell/ExerciseDispatcher")>();
+  const { forwardRef, useImperativeHandle } = await import("react");
   type Props = {
     onInteraction?: (a: boolean) => void;
     onComplete: (r: unknown) => Promise<void>;
   };
-  const Mock = forwardRef<{submit: () => void}, Props>((props, ref) => {
+  const Mock = forwardRef<{ submit: () => void }, Props>((props, ref) => {
     useImperativeHandle(ref, () => ({
-      submit: () => void props.onComplete({correct: 1, total: 1, attempts: []}),
+      submit: () =>
+        void props.onComplete({ correct: 1, total: 1, attempts: [] }),
     }));
-    return <input data-testid="mock-input" onChange={() => props.onInteraction?.(true)} />;
+    return (
+      <input
+        data-testid="mock-input"
+        onChange={() => props.onInteraction?.(true)}
+      />
+    );
   });
   Mock.displayName = "MockExerciseDispatcher";
-  return {...actual, ExerciseDispatcher: Mock};
+  return { ...actual, ExerciseDispatcher: Mock };
 });
 
 const STEP = {
@@ -47,7 +69,7 @@ const STEP = {
     prompt: "Fill in",
     card_ids: [],
     sentence: "___",
-    blanks: [{accept: ["a"]}],
+    blanks: [{ accept: ["a"] }],
     distractors: [],
   },
 };
@@ -63,9 +85,9 @@ function makeSource(overrides: Partial<RunnerSource> = {}): RunnerSource {
     setId: "fr-a1",
     lessonId: "l1",
     runKey: "fr-a1#0",
-    position: {index: 0, total: 2},
+    position: { index: 0, total: 2 },
     isSummary: false,
-    tallies: {correct: 1, total: 2, remaining: 3},
+    tallies: { correct: 1, total: 2, remaining: 3 },
     goNext: vi.fn(),
     goPrev: vi.fn(),
     recordStepAttempts: vi.fn().mockResolvedValue(undefined),
@@ -73,7 +95,11 @@ function makeSource(overrides: Partial<RunnerSource> = {}): RunnerSource {
   };
 }
 
-function mount(source: RunnerSource, policy: RunnerPolicy = REVIEW_POLICY, extra = {}) {
+function mount(
+  source: RunnerSource,
+  policy: RunnerPolicy = REVIEW_POLICY,
+  extra = {},
+) {
   return render(
     <MemoryRouter initialEntries={["/review/fr-a1"]}>
       <Routes>
@@ -90,7 +116,10 @@ function mount(source: RunnerSource, policy: RunnerPolicy = REVIEW_POLICY, extra
             />
           }
         />
-        <Route path="/dashboard" element={<div data-testid="dashboard-stub" />} />
+        <Route
+          path="/dashboard"
+          element={<div data-testid="dashboard-stub" />}
+        />
       </Routes>
     </MemoryRouter>,
   );
@@ -116,7 +145,9 @@ describe("LessonRunner: frame", () => {
     mount(makeSource());
     const anchor = screen.getByTestId("review-step-anchor");
     const bar = screen.getByTestId("review-progress-bar");
-    expect(anchor.compareDocumentPosition(bar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(
+      anchor.compareDocumentPosition(bar) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
   });
 });
 
@@ -126,14 +157,17 @@ describe("LessonRunner: status screens", () => {
     ["empty", "review-empty"],
     ["not-cached", "review-not-cached"],
     ["error", "review-error"],
-  ] as Array<[RunnerSourceStatus, string]>)("%s renders %s and no frame", (status, testId) => {
-    mount(makeSource({status, step: null}));
-    expect(screen.getByTestId(testId)).toBeInTheDocument();
-    expect(screen.queryByTestId("review-page")).toBeNull();
-  });
+  ] as Array<[RunnerSourceStatus, string]>)(
+    "%s renders %s and no frame",
+    (status, testId) => {
+      mount(makeSource({ status, step: null }));
+      expect(screen.getByTestId(testId)).toBeInTheDocument();
+      expect(screen.queryByTestId("review-page")).toBeNull();
+    },
+  );
 
   it("boundary: a missing set id wins over a ready source", () => {
-    mount(makeSource({setId: ""}));
+    mount(makeSource({ setId: "" }));
     expect(screen.getByTestId("review-missing-params")).toBeInTheDocument();
   });
 });
@@ -142,19 +176,30 @@ describe("LessonRunner: header and progress", () => {
   it("renders the session header with back button, title and subtitle", () => {
     mount(makeSource());
     expect(screen.getByTestId("review-back-btn")).toBeInTheDocument();
-    expect(screen.getByRole("heading", {level: 1})).toHaveTextContent("Review session");
-    expect(screen.getByTestId("review-subtitle")).toHaveTextContent("Reviewing 2 elements");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Review session",
+    );
+    expect(screen.getByTestId("review-subtitle")).toHaveTextContent(
+      "Reviewing 2 elements",
+    );
   });
 
   it("computes the percent once from the position", () => {
-    mount(makeSource({position: {index: 1, total: 4}}));
-    expect(screen.getByTestId("review-progress-bar")).toHaveAttribute("aria-valuenow", "25");
-    expect(screen.getByTestId("review-progress-bar")).toHaveTextContent("Step 2 of 4");
+    mount(makeSource({ position: { index: 1, total: 4 } }));
+    expect(screen.getByTestId("review-progress-bar")).toHaveAttribute(
+      "aria-valuenow",
+      "25",
+    );
+    expect(screen.getByTestId("review-progress-bar")).toHaveTextContent(
+      "Step 2 of 4",
+    );
   });
 
   it("renders the header extension", () => {
     mount(makeSource(), REVIEW_POLICY, {
-      headerExtra: (source: RunnerSource) => <p data-testid="extra">{source.title}</p>,
+      headerExtra: (source: RunnerSource) => (
+        <p data-testid="extra">{source.title}</p>
+      ),
     });
     expect(screen.getByTestId("extra")).toHaveTextContent("Review session");
   });
@@ -171,7 +216,10 @@ describe("LessonRunner: step, footer and two-phase state", () => {
   });
 
   it("policy table: Endless has no Previous, the lesson carries the pause control", () => {
-    const {unmount} = mount(makeSource({position: null, goPrev: undefined}), ENDLESS_POLICY);
+    const { unmount } = mount(
+      makeSource({ position: null, goPrev: undefined }),
+      ENDLESS_POLICY,
+    );
     expect(screen.queryByTestId("endless-prev")).toBeNull();
     unmount();
     mount(makeSource(), LESSON_POLICY);
@@ -181,17 +229,23 @@ describe("LessonRunner: step, footer and two-phase state", () => {
   it("Check grades through the exercise ref, then Next advances through the source", async () => {
     const source = makeSource();
     mount(source);
-    fireEvent.change(screen.getByTestId("mock-input"), {target: {value: "a"}});
-    await waitFor(() => expect(screen.getByTestId("review-check")).not.toBeDisabled());
+    fireEvent.change(screen.getByTestId("mock-input"), {
+      target: { value: "a" },
+    });
+    await waitFor(() =>
+      expect(screen.getByTestId("review-check")).not.toBeDisabled(),
+    );
     fireEvent.click(screen.getByTestId("review-check"));
-    await waitFor(() => expect(screen.getByTestId("review-next")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("review-next")).toBeInTheDocument(),
+    );
     expect(source.recordStepAttempts).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByTestId("review-next"));
     expect(source.goNext).toHaveBeenCalledTimes(1);
   });
 
   it("Previous goes back through the source", () => {
-    const source = makeSource({position: {index: 1, total: 2}});
+    const source = makeSource({ position: { index: 1, total: 2 } });
     mount(source);
     fireEvent.click(screen.getByTestId("review-prev"));
     expect(source.goPrev).toHaveBeenCalledTimes(1);
@@ -200,14 +254,25 @@ describe("LessonRunner: step, footer and two-phase state", () => {
 
 describe("LessonRunner: summary render prop", () => {
   it("renders the summary exactly once, between progress and footer, with the source tallies", () => {
-    mount(makeSource({step: null, isSummary: true, position: {index: 2, total: 2}}));
+    mount(
+      makeSource({
+        step: null,
+        isSummary: true,
+        position: { index: 2, total: 2 },
+      }),
+    );
     const probes = screen.getAllByTestId("summary-probe");
     expect(probes).toHaveLength(1);
     expect(probes[0]).toHaveTextContent("1/2/3");
     const bar = screen.getByTestId("review-progress-bar");
     const footer = screen.getByTestId("review-footer");
-    expect(bar.compareDocumentPosition(probes[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(probes[0].compareDocumentPosition(footer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(
+      bar.compareDocumentPosition(probes[0]) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      probes[0].compareDocumentPosition(footer) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     expect(screen.queryByTestId("review-check")).toBeNull();
     expect(screen.queryByTestId("review-next")).toBeNull();
   });
@@ -220,7 +285,7 @@ describe("LessonRunner: summary render prop", () => {
 
 describe("LessonRunner: pinned lesson mode", () => {
   function ModeProbe() {
-    const {mode} = useLessonMode();
+    const { mode } = useLessonMode();
     return <span data-testid="mode-probe">{mode}</span>;
   }
 
@@ -228,7 +293,7 @@ describe("LessonRunner: pinned lesson mode", () => {
     render(
       <MemoryRouter>
         <LessonRunner
-          source={makeSource({step: null, isSummary: true})}
+          source={makeSource({ step: null, isSummary: true })}
           policy={REVIEW_POLICY}
           summary={() => <ModeProbe />}
         />
@@ -241,8 +306,8 @@ describe("LessonRunner: pinned lesson mode", () => {
     render(
       <MemoryRouter>
         <LessonRunner
-          source={makeSource({step: null, isSummary: true})}
-          policy={{...REVIEW_POLICY, mode: "exam"}}
+          source={makeSource({ step: null, isSummary: true })}
+          policy={{ ...REVIEW_POLICY, mode: "exam" }}
           summary={() => <ModeProbe />}
         />
       </MemoryRouter>,
@@ -252,47 +317,83 @@ describe("LessonRunner: pinned lesson mode", () => {
 });
 
 describe("LessonRunner: a section of the run (Error Replay retry round, slice 3)", () => {
-  function Shell({source}: {source: RunnerSource}) {
+  function Shell({ source }: { source: RunnerSource }) {
     return (
       <MemoryRouter>
-        <LessonRunner source={source} policy={REVIEW_POLICY} summary={() => null} />
+        <LessonRunner
+          source={source}
+          policy={REVIEW_POLICY}
+          summary={() => null}
+        />
       </MemoryRouter>
     );
   }
 
   async function answerFirstStep(source: RunnerSource) {
     const view = render(<Shell source={source} />);
-    fireEvent.change(screen.getByTestId("mock-input"), {target: {value: "a"}});
-    await waitFor(() => expect(screen.getByTestId("review-check")).not.toBeDisabled());
+    fireEvent.change(screen.getByTestId("mock-input"), {
+      target: { value: "a" },
+    });
+    await waitFor(() =>
+      expect(screen.getByTestId("review-check")).not.toBeDisabled(),
+    );
     fireEvent.click(screen.getByTestId("review-check"));
-    await waitFor(() => expect(screen.getByTestId("review-next")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByTestId("review-next")).toBeInTheDocument(),
+    );
     return view;
   }
 
   it("reproduction: a new section re-opens a step answered in the previous one", async () => {
-    const first = makeSource({sectionKey: "0"});
-    const {rerender} = await answerFirstStep(first);
-    rerender(<Shell source={{...first, step: null, isSummary: true, position: {index: 2, total: 2}}} />);
+    const first = makeSource({ sectionKey: "0" });
+    const { rerender } = await answerFirstStep(first);
+    rerender(
+      <Shell
+        source={{
+          ...first,
+          step: null,
+          isSummary: true,
+          position: { index: 2, total: 2 },
+        }}
+      />,
+    );
     // The retry round replays the SAME step id at index 0, in one update.
-    rerender(<Shell source={{...first, sectionKey: "1", position: {index: 0, total: 1}}} />);
+    rerender(
+      <Shell
+        source={{ ...first, sectionKey: "1", position: { index: 0, total: 1 } }}
+      />,
+    );
     expect(screen.getByTestId("review-check")).toBeInTheDocument();
     expect(screen.queryByTestId("review-next")).toBeNull();
   });
 
   it("edge: without a new section the answered step stays locked on re-entry", async () => {
-    const first = makeSource({sectionKey: "0"});
-    const {rerender} = await answerFirstStep(first);
-    rerender(<Shell source={{...first, step: null, isSummary: true, position: {index: 2, total: 2}}} />);
-    rerender(<Shell source={{...first, position: {index: 0, total: 2}}} />);
+    const first = makeSource({ sectionKey: "0" });
+    const { rerender } = await answerFirstStep(first);
+    rerender(
+      <Shell
+        source={{
+          ...first,
+          step: null,
+          isSummary: true,
+          position: { index: 2, total: 2 },
+        }}
+      />,
+    );
+    rerender(<Shell source={{ ...first, position: { index: 0, total: 2 } }} />);
     expect(screen.queryByTestId("review-check")).toBeNull();
     expect(screen.getByTestId("review-next")).toBeInTheDocument();
   });
 
   it("boundary: a new section keeps the run's hint usage (only a new run clears it)", async () => {
-    const first = makeSource({sectionKey: "0"});
-    const {rerender} = await answerFirstStep(first);
+    const first = makeSource({ sectionKey: "0" });
+    const { rerender } = await answerFirstStep(first);
     markHintUsed("ex-a");
-    rerender(<Shell source={{...first, sectionKey: "1", position: {index: 0, total: 1}}} />);
+    rerender(
+      <Shell
+        source={{ ...first, sectionKey: "1", position: { index: 0, total: 1 } }}
+      />,
+    );
     expect(wasHintUsed("ex-a")).toBe(true);
   });
 });
@@ -300,22 +401,35 @@ describe("LessonRunner: a section of the run (Error Replay retry round, slice 3)
 describe("LessonRunner: the graded result reaches the source (slice 3)", () => {
   it("hands onStepScored the step id and the dispatcher's score", async () => {
     const onStepScored = vi.fn();
-    const source = makeSource({onStepScored});
+    const source = makeSource({ onStepScored });
     mount(source);
-    fireEvent.change(screen.getByTestId("mock-input"), {target: {value: "a"}});
-    await waitFor(() => expect(screen.getByTestId("review-check")).not.toBeDisabled());
+    fireEvent.change(screen.getByTestId("mock-input"), {
+      target: { value: "a" },
+    });
+    await waitFor(() =>
+      expect(screen.getByTestId("review-check")).not.toBeDisabled(),
+    );
     fireEvent.click(screen.getByTestId("review-check"));
     await waitFor(() => expect(onStepScored).toHaveBeenCalledTimes(1));
-    expect(onStepScored).toHaveBeenCalledWith("s0", expect.objectContaining({correct: 1, total: 1}));
+    expect(onStepScored).toHaveBeenCalledWith(
+      "s0",
+      expect.objectContaining({ correct: 1, total: 1 }),
+    );
   });
 
   it("edge: a source without onStepScored still records", async () => {
     const source = makeSource();
     mount(source);
-    fireEvent.change(screen.getByTestId("mock-input"), {target: {value: "a"}});
-    await waitFor(() => expect(screen.getByTestId("review-check")).not.toBeDisabled());
+    fireEvent.change(screen.getByTestId("mock-input"), {
+      target: { value: "a" },
+    });
+    await waitFor(() =>
+      expect(screen.getByTestId("review-check")).not.toBeDisabled(),
+    );
     fireEvent.click(screen.getByTestId("review-check"));
-    await waitFor(() => expect(source.recordStepAttempts).toHaveBeenCalledTimes(1));
+    await waitFor(() =>
+      expect(source.recordStepAttempts).toHaveBeenCalledTimes(1),
+    );
   });
 });
 
@@ -329,15 +443,23 @@ describe("LessonRunner: hint usage cleared per run", () => {
   it("edge: does not clear on a re-render of the same run", async () => {
     mount(makeSource());
     markHintUsed("ex-a");
-    fireEvent.change(screen.getByTestId("mock-input"), {target: {value: "a"}});
-    await waitFor(() => expect(screen.getByTestId("review-check")).not.toBeDisabled());
+    fireEvent.change(screen.getByTestId("mock-input"), {
+      target: { value: "a" },
+    });
+    await waitFor(() =>
+      expect(screen.getByTestId("review-check")).not.toBeDisabled(),
+    );
     expect(wasHintUsed("ex-a")).toBe(true);
   });
 
   it("boundary: a new run key clears again", () => {
-    const {rerender} = render(
+    const { rerender } = render(
       <MemoryRouter>
-        <LessonRunner source={makeSource()} policy={REVIEW_POLICY} summary={() => null} />
+        <LessonRunner
+          source={makeSource()}
+          policy={REVIEW_POLICY}
+          summary={() => null}
+        />
       </MemoryRouter>,
     );
     markHintUsed("ex-a");
@@ -345,7 +467,7 @@ describe("LessonRunner: hint usage cleared per run", () => {
       rerender(
         <MemoryRouter>
           <LessonRunner
-            source={makeSource({runKey: "fr-a1#1"})}
+            source={makeSource({ runKey: "fr-a1#1" })}
             policy={REVIEW_POLICY}
             summary={() => null}
           />

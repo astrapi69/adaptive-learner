@@ -8,16 +8,16 @@ wenn du einen Tag verpasst. Morgen bringt einfach neue Missionen.
 
 ## So funktionieren sie
 
-- Du bekommst bis zu **3 Missionen** pro Tag, auf der Startseite
-  zwischen deiner Serie und deinen Abzeichen.
+- Du bekommst bis zu **3 Missionen** pro Tag. Sie stehen auf dem
+  Dashboard im Tab **Missionen**, über deinen Abzeichen.
 - Missionen sind für alle **erreichbar**, die die App 15-30
   Minuten nutzen, und die Schwierigkeit **passt sich an**: neue
   Lernende bekommen sanfte "Lernen"- und "Erkundung"-Ziele;
   sobald du Fehler-Historie hast, kommen "Wiederholung" und
   "Meisterung" dazu.
-- Sie sind **deterministisch**: derselbe Tag zeigt dir auf allen
-  Geräten dieselben Missionen, und dieselbe Mission kommt nie an
-  zwei Tagen hintereinander.
+- Sie sind **deterministisch**: am selben Tag siehst du immer
+  dieselben Missionen, und dieselbe Mission kommt nie an zwei Tagen
+  hintereinander.
 - Mit dem **Tagesplan** (**Einstellungen > Lernen > Motivation
   und Routine**, „Tagesplan auf dem Dashboard") folgen die
   Missionen eines neuen Tages stattdessen dem Plan: die für heute
@@ -40,12 +40,13 @@ Unter **Einstellungen > Lernen > Tägliche Missionen** kannst du:
 - die **Anzahl** pro Tag wählen (1-3),
 - einen **Schwierigkeitsmix** wählen - Ausgewogen (Standard),
   Einfach oder Anspruchsvoll,
-- die heutigen Missionen **zurücksetzen**.
+- die heutigen Missionen **zurücksetzen**, damit eine neue Anzahl
+  oder ein neuer Schwierigkeitsmix schon heute gilt. Ohne geänderte
+  Einstellungen bekommst du meist wieder dieselben Missionen.
 
-## Serien-Joker
+## Missionen und deine Serie
 
-Wenn du eine Missions-Serie hältst und dann einen einzelnen Tag
-verpasst, kann ein (mit der Zeit verdienter) Serien-Joker diese
-eine Lücke überbrücken, sodass deine Serie überlebt. Ein zweiter
-verpasster Tag beendet sie - aber auch hier gibt es nie eine
-Strafe, nur einen Neuanfang.
+Missionen haben keine eigene Serie. Deine **Lernserie** wird durch
+Freezes geschützt: Für je 7 Serientage verdienst du einen Freeze und
+kannst bis zu 3 vorrätig halten. Ein Freeze deckt einen verpassten Tag
+ab.

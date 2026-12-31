@@ -40,8 +40,18 @@ function compareSetsByDownloadPriority(
   b: ContentSetEntry,
 ): number {
   return compareByDownloadPriority(
-    { downloaded: true, lastActivity: null, downloadedAt: a.downloaded_at ?? null, title: a.title },
-    { downloaded: true, lastActivity: null, downloadedAt: b.downloaded_at ?? null, title: b.title },
+    {
+      downloaded: true,
+      lastActivity: null,
+      downloadedAt: a.downloaded_at ?? null,
+      title: a.title,
+    },
+    {
+      downloaded: true,
+      lastActivity: null,
+      downloadedAt: b.downloaded_at ?? null,
+      title: b.title,
+    },
   );
 }
 

@@ -43,7 +43,7 @@ Klasik altı (`light`, `dark`, `ocean`, `forest`, `high-contrast`,
   küçük bir satır içi script içerir (titreme yok). Hook'un çözümünü
   yansıtır; ikisini de senkron tut.
 - Diyagramlar (Recharts) CSS değişkenlerini SVG özniteliklerinde
-  okuyamaz, bu nedenle `lib/chartTheme.ts` + `useChartTheme` hesaplanmış
+  okuyamaz, bu nedenle `lib/theme/chartTheme.ts` + `useChartTheme` hesaplanmış
   Token değerlerini okur ve `data-theme` değiştiğinde yeniden okur.
 
 ## Token kümesi (her tema tarafından tanımlanır)
@@ -71,7 +71,7 @@ bulunur.
    `cp theme-dark.css theme-midnight.css`, ve seçiciyi
    `[data-theme="midnight"]` olarak değiştir. **Her** Token'ı koru -
    yalnızca değerleri değiştir. Burada bileşen stilleri yok.
-2. Onu `lib/themes.ts` içinde **kaydet**: `THEMES`'e bir `ThemeMeta`
+2. Onu `lib/theme/themes.ts` içinde **kaydet**: `THEMES`'e bir `ThemeMeta`
    girişi ekle (id, İngilizce `label`, `family` light|dark ve Settings
    önizlemesi için bir `swatch`) ve id'yi `ThemeId` birleşimine ekle.
 3. Onu `main.tsx` içinde `theme-light.css`'den sonra **içe aktar**
@@ -79,9 +79,9 @@ bulunur.
 4. **Pre-Paint guard'da izin ver**: id'yi `index.html` içindeki satır
    içi `<script>` içindeki `valid` dizisine ekle.
 5. **i18n**: `ui.themes.midnight`'ı `backend/config/i18n/*.yaml`
-   altındaki tüm sekiz katalogda ekle ve `make sync-i18n` çalıştır.
-6. **Denetle**: `bunx vitest run src/styles/themes src/styles/contrast`
-   - eksiksizlik ve kontrast pin'leri yeşil kalmalıdır (yeni temada
+   altındaki her katalogda ekle ve `make sync-i18n` çalıştır.
+6. **Denetle**: `bunx vitest run src/styles/themes src/styles/contrast`.
+   Eksiksizlik ve kontrast pin'leri yeşil kalmalıdır (yeni temada
    kontrast AA'yı karşılayana kadar değerleri ayarla).
 
 Hepsi bu kadar - ThemePicker, Pre-Paint script'i, diyagramlar ve her

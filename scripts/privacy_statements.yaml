@@ -14,10 +14,18 @@
 # Keys are the sentence with Markdown markup, link targets and whitespace
 # normalised: rewrapping keeps an entry, any change of wording does not.
 
-unreviewed_ceiling: 1828
+unreviewed_ceiling: 1751
 statements:
   de:
-    approved: []
+    approved:
+    - text: Andere Lernende geben eine Lektion mit Exportieren, Als Content-Set exportieren oder Senden weiter (siehe Meine Lektionen).
+      basis: Owner's word 2026-12-29 (#3830). Describes the three buttons that make a file the learner passes on themselves; the app sends nothing itself.
+    - text: Die Analyse schickt das Gespräch an deinen KI-Anbieter.
+      basis: 'Owner''s word 2026-12-29 (#3830). Privacy policy, AI features with your own key: the conversation goes to the chosen provider.'
+    - text: Füge das Gespräch unter Schnellanalyse ein und klicke auf Analysieren, oder lade einen exportierten Chat unter Datei hochladen hoch und analysiere ihn auf der Seite, die sich öffnet.
+      basis: 'Owner''s word 2026-12-29 (#3830). Privacy policy, AI features with your own key: analyzing imported conversations.'
+    - text: Senden - öffnet das Teilen-Menü des Systems.
+      basis: Owner's word 2026-12-29 (#3830). The app hands the file to the device's own share menu, and only on the click; it sends nothing itself.
     unreviewed:
     - (Das ist das Spiegelbild zur Hinweis- Nutzung, die das Intervall verkürzt.) Der Bonus greift in beiden Speichermodi, sodass auch reine Browser-Lernende dieselbe Planung bekommen.
     - Adaptive Learner hat keinen Server des Betreibers.
@@ -85,7 +93,6 @@ statements:
     - 'Du brauchst keinen eigenen Server: ein Content-Repo besteht nur aus Dateien in einem Git-Repository.'
     - Du prüfst alles, bevor es deinen Browser verlässt.
     - Du siehst genau, was er enthält, bevor irgendetwas deinen Browser verlässt.
-    - 'Ein Backup kann das Gerät jetzt auf seinen Stand zurücksetzen: „Zusammenführen" bleibt die Wahl, wenn du nichts tust, und löscht nichts;'
     - 'Ein Beispiel ist die KI-Chat-Sitzung: Lektionen selbst nutzen keine KI, aber eine KI-Chat-Sitzung schickt deinem KI-Anbieter unter anderem deine abgeschlossenen Lektionen mit ihren Ergebnissen sowie deine letzten Fehler, jeder mit deiner Antwort, der richtigen Antwort und der Zahl, wie oft du ihn gemacht hast.'
     - 'Ein Beispiel sind auch KI-Aufrufe: Sie gehen direkt aus deinem Browser an deinen KI-Anbieter, etwa Anthropic, OpenAI oder Google Gemini, mit deinem eigenen API-Schlüssel und ohne Umweg über einen Server des Betreibers.'
     - Eine Online-Stimme schickt den vorgelesenen Text an ihren Anbieter (die Google-Stimmen in Chrome an Google).
@@ -95,7 +102,6 @@ statements:
     - Er schickt deine Anmerkung zusammen mit der betroffenen Aufgabe an deinen konfigurierten KI-Anbieter und liefert einen kurzen, konkreten Umformulierungsvorschlag in deiner App-Sprache zurück.
     - Es wird nur dort gespeichert, wohin du es legst - nichts wird an einen Server gesendet.
     - Freitext- und Lückentext-Felder senden auf Enter ab (kein Zeilenumbruch).
-    - 'Fünf Read-Only-Blöcke: Version (kanonische Version aus , Build-Hash, Build-Datum), System (Speichermodus, Daten-Verzeichnis, DB-Pfad im Server-Modus, Python + Plattform-Info), Credits (Autor, Abhängigkeits- Danksagungen), Entwicklung unterstützen (Liberapay / GitHub Sponsors / Ko-fi-Links), Lizenz & Ressourcen (MIT-Link, Repo, Doku, Issue-Tracker).'
     - Für ein privates Repository sende die URL und ein schreibgeschütztes Token separat.
     - GitHub erhält dabei Ihre IP-Adresse, übliche Browserdaten (Browsertyp und -version, Betriebssystem, Spracheinstellung), in der Regel die Herkunft der Anfrage ( ) und den Pfad der angefragten Datei.
     - 'GitHub erhält dabei das Token, Ihre IP-Adresse, übliche Browserdaten, die Namen der Repositorys und Dateien und alles, was Sie teilen oder exportieren: die Lektion oder die Dateien des Sets, Commit-Nachricht, Titel und Beschreibung des Pull Requests mit den Angaben zur Lektion, den Registereintrag und, wenn Sie ihn angeben, Ihren Namen als Autorin oder Autor.'
@@ -114,7 +120,6 @@ statements:
     - Im Server-Modus liegen die Schlüssel serverseitig und der Client sieht den Klartext nie, daher ist der Eintrag deaktiviert mit einem Hinweis.
     - Im Server-Modus liest sie aus der SQLite-Datenbank des FastAPI- Backends.
     - 'Im Server-Modus merkt sich die App, was offline entsteht, in diesem Browser: bis zu 50 Änderungen an Lektionsfortschritt und Sprachaufnahmen;'
-    - Im Speichermodus Lokal (Browser) bleibt der Bereich sichtbar, zeigt aber keine Bedienelemente, sondern den Hinweis „Nur mit der Desktop-App verfügbar.“ Diesen Speichermodus nutzt die öffentliche Web-Version immer, auch als installierte Web-App;
     - Im Speichermodus Server der Desktop-App zeigt der Bereich Felder für Host und Port und die Schaltfläche „Kopplungscode erzeugen“.
     - Im reinen Browser-Modus kannst du über die File-System-Access-API direkt einen Speicherort wählen („Auf Datenträger speichern");
     - In Ihrem Browser gespeichert werden unter anderem Ihr Lernfortschritt, Ihre Statistiken und Ihre Einstellungen.
@@ -131,7 +136,6 @@ statements:
     - Keine Telemetrie verlässt im Lokal-Modus dein Gerät.
     - Keine Verbindung zum Server.
     - 'Kopiere den Prompt, ersetze die Wörter in eckigen Klammern und sende ihn ab:'
-    - Layout zurücksetzen - das automatische Layout wiederherstellen und deine gezogenen Positionen löschen (pro Benutzer im Browser-Speicher).
     - 'Learning Repository: Markdown-Artefakte pro Projekt (README, Statistiken, Spickzettel, Roadmap), als ZIP herunterladbar oder im Server-Modus per Git committet.'
     - Lektion wird hochgeladen...
     - Lektionen funktionieren in beiden Speichermodi - API (Backend) und Dexie (nur Browser / GitHub Pages).
@@ -183,14 +187,12 @@ statements:
     - 'Was Sie in der App anlegen, speichert Ihr Browser lokal in IndexedDB und localStorage: Profil, Lernprojekte, Fortschritt und Statistiken, Notizen, importierte Chats, heruntergeladene Lektionen, Sprachaufnahmen aus Sprechübungen, automatische Sicherungen und Ihre Einstellungen, auch Ihre API-Schlüssel und Ihr GitHub-Token, dazu zwischengespeicherte Kataloge.'
     - 'Was gesendet wird: Die Prüfung schickt deinem KI-Anbieter die Karten des Sets (je Karte ihre Kennung, Vorderseite, Rückseite und Notizen) sowie Ausgangssprache, Zielsprache und Niveau des Sets;'
     - Was offline an Lektionsfortschritt und Sprachaufnahmen entsteht, wartet in diesem Browser, bis die App es überträgt;
-    - Wechsle zwischen Lokal-Modus (alles im Browser, KI- Aufrufe direkt an Anthropic / OpenAI / Gemini) und Server-Modus (FastAPI-Backend).
     - Welche Daten dabei an wen gehen, auch deine IP-Adresse, beschreibt die Datenschutzerklärung.
     - Welche Fälle das sind und was dabei übertragen wird, beschreibt die Datenschutzerklärung.
     - Wenn dein Gerät "Bewegung reduzieren" anfordert, werden Animationen automatisch abgeschaltet und die Intensität bleibt dezent, unabhängig von dieser Einstellung.
     - Wenn du den Browser-Speichermodus nutzt und den Port schon geändert hast, warten deine Daten unter der alten Adresse.
     - Wenn du den Browser-Speichermodus nutzt, ändert ein Portwechsel auch, wo deine Daten liegen - lies vorher Den Port ändern.
     - 'Werte, die nur in diesem Browser liegen, etwa Anzeige-Einstellungen, werden wie beim Zusammenführen eingespielt: Was das Backup enthält, ersetzt deinen Wert, was es nicht enthält, bleibt.'
-    - 'Zwei Speichermodi: Local-First (alles im Browser-IndexedDB, KI-Calls gehen direkt zum Anbieter, kein Server nötig) oder Server-Modus (FastAPI-Backend mit SQLite, mehrere Geräte).'
     - Zwischen Geräten synchronisieren kann die App bisher in keinem der beiden Speichermodi (siehe Daten > Synchronisation).
     - Zwischengespeichert. Der Bericht wird lokal (IndexedDB) gespeichert und beim nächsten Öffnen wieder angezeigt, ohne erneut zu bezahlen.
     - das Foto wandert dabei in einen Zwischenspeicher und lässt sich über Foto wiederherstellen jederzeit zurückholen (bis ein neues Foto hochgeladen wird).
@@ -213,9 +215,14 @@ statements:
     - wie bei jeder Anfrage unter anderem deine IP-Adresse und deinen API-Schlüssel.
     - '{n} Übungsanweisung(en) wurden automatisch in deine Sprache übertragen.'
   el:
-    approved: []
+    approved:
+    - text: Αν χρησιμοποιείς την αποθήκευση στο πρόγραμμα περιήγησης, η αλλαγή της θύρας αλλάζει και το πού βρίσκονται τα δεδομένα σου - δες Αλλαγή της θύρας πριν το κάνεις.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The browser keeps its storage per address, and the port is part of the address.
+    - text: 'Δύο λειτουργίες αποθήκευσης: τοπικά πρώτα (όλα στο IndexedDB του προγράμματος περιήγησης, οι κλήσεις ΤΝ πηγαίνουν απευθείας στον πάροχο) ή μέσω του backend της εφαρμογής υπολογιστή (FastAPI με SQLite).'
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The two storage modes, see architecture.md, dual storage; in the browser the AI calls go to the chosen provider.
+    - text: Τα κλειδιά σου αποθηκεύονται τοπικά στη συσκευή σου.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Privacy policy, data in your browser; with the desktop app the keys are in secrets.yaml on the machine that runs the backend.
     unreviewed:
-    - Anki + NotebookLM είναι πλέον πρώτης κατηγορίας με αποστελλόμενες εξαγωγές (χωρίς χειροκίνητη μεταφορά).
     - 'Learning Repository: αρχεία markdown ανά έργο (README, στατιστικά, σκονάκι, χάρτης πορείας), με λήψη ως ZIP ή commit μέσω git στη λειτουργία διακομιστή.'
     - Ένα αντίγραφο μεταφέρει το αρχείο καταγραφής διαγνωστικών ώστε να διαβάζεται από το αρχείο, αλλά η επαναφορά δεν αγγίζει το αρχείο της συσκευής που επαναφέρει.
     - 'Ένα παράδειγμα είναι η συνεδρία συνομιλίας με ΤΝ: τα ίδια τα μαθήματα δεν χρησιμοποιούν ΤΝ, αλλά μια συνεδρία συνομιλίας με ΤΝ στέλνει στον πάροχο ΤΝ σου, μεταξύ άλλων, τα ολοκληρωμένα μαθήματά σου με τα αποτελέσματά τους καθώς και τα πρόσφατα λάθη σου, το καθένα με την απάντησή σου, τη σωστή απάντηση και τον αριθμό των φορών που το έκανες.'
@@ -226,7 +233,6 @@ statements:
     - 'Όλη η πρόοδος μαθημάτων, οι γραμμές σφαλμάτων ανά στοιχείο, οι καταστάσεις ουράς επανάληψης και τα δεδομένα προγραμματισμού αποθηκεύονται: στον τοπικό τρόπο στο πρόγραμμα περιήγησής σου (IndexedDB), στον τρόπο API στη βάση δεδομένων του backend με το οποίο είναι συνδεδεμένη η εφαρμογή· όποιος λειτουργεί αυτό το backend έχει πρόσβαση σε αυτήν.'
     - Όσο ο συγχρονισμός δεν είναι διαθέσιμος, μεταφέρεις τα δεδομένα σου σε άλλη συσκευή με ένα αντίγραφο ασφαλείας, όχι όμως όλα.
     - Όταν ανοίγετε την εφαρμογή και τις παρούσες σελίδες, η GitHub ως πάροχος φιλοξενίας επεξεργάζεται, μεταξύ άλλων, τη διεύθυνση IP σας.
-    - Όταν βρίσκεσαι στον κλάδο Latest, η κοινοποίηση προσφέρει τη διεύθυνση προεπισκόπησης μόνο ως σύνδεσμο - χωρίς κωδικό QR - μαζί με μια προειδοποίηση αστάθειας, ώστε ένας σαρωμένος κωδικός να μη στέλνει ποτέ σιωπηλά κάποιον στην ασταθή δοκιμαστική έκδοση.
     - Όταν είναι ανενεργή, εκεί εμφανίζεται ένα κατανοητό μήνυμα αντί για την τεχνική απάντηση του διακομιστή.
     - Όταν λύσεις κάτι σωστά, η ΤΝ εξακολουθεί να εξηγεί την αρχή πίσω από αυτό — ώστε η επιτυχία να γίνει μεταφέρσιμη.
     - Αδυναμία σύνδεσης με τον διακομιστή.
@@ -263,12 +269,9 @@ statements:
     - Διακομιστής
     - Διακομιστής (FastAPI + SQLite)
     - Διακομιστής - η εφαρμογή διαβάζει και αποθηκεύει τα δεδομένα μάθησής σου μέσω του backend της εφαρμογής υπολογιστή (FastAPI)· απαιτεί backend σε λειτουργία.
-    - 'Δύο λειτουργίες αποθήκευσης: τοπική-πρώτα (όλα στο IndexedDB του προγράμματος περιήγησης, οι κλήσεις ΤΝ πηγαίνουν απευθείας στον πάροχο, δεν χρειάζεται διακομιστής) ή λειτουργία διακομιστή (backend FastAPI με SQLite, πολλές συσκευές).'
     - Εκεί αποθηκεύει η λειτουργία Διακομιστή κάθε κλειδί που εισάγεις εδώ, οπότε μετά από μια Αποθήκευση η γραμμή δείχνει αυτό το σήμα.
     - Ελευθερία παρόχου - Anthropic, OpenAI ή Gemini, καθώς και Perplexity σε λειτουργία διακομιστή.
-    - Εναλλάσσεις μεταξύ Τοπικής λειτουργίας (τα πάντα στον browser, κλήσεις ΤΝ απευθείας στο Anthropic / OpenAI / Gemini) και Λειτουργίας διακομιστή (FastAPI backend).
     - 'Ενημερώσεις (μόνο σε λειτουργία Διακομιστή): Αυτόματος έλεγχος ενημερώσεων και Διάστημα ελέγχου (καθημερινά, εβδομαδιαία, μηνιαία ή ποτέ), μαζί με την ώρα του τελευταίου ελέγχου και την τρέχουσα έκδοση.'
-    - Επαναφορά διάταξης - επαναφέρει την αυτόματη διάταξη και διαγράφει τις θέσεις που έσυρες (αποθηκεύονται ανά χρήστη στον αποθηκευτικό χώρο του browser).
     - Επιλογή τοπικής αποθήκευσης - στον τοπικό τρόπο το browser σου αποθηκεύει, μεταξύ άλλων, την πρόοδο, τα στατιστικά και τις ρυθμίσεις· άλλοι λαμβάνουν μέρη τους μόνο όταν τα χρειάζεται μια λειτουργία.
     - Επιπλέον, όπως σε κάθε αίτημα ΤΝ, ο πάροχος ΤΝ σου λαμβάνει, μεταξύ άλλων, τη διεύθυνση IP σου και το κλειδί API σου.
     - Επιπλέον, όπως σε κάθε αίτημα προς την ΤΝ, ο πάροχος {provider} λαμβάνει, μεταξύ άλλων, τη διεύθυνση IP σου και το κλειδί API σου.
@@ -289,7 +292,6 @@ statements:
     - 'Η εφαρμογή χρησιμοποιεί δικό σου κλειδί για κάθε υποστηριζόμενο πάροχο: Anthropic Claude, OpenAI GPT και Google Gemini, καθώς και Perplexity σε λειτουργία διακομιστή (η εφαρμογή επιφάνειας εργασίας· η έκδοση browser δεν μπορεί να καλέσει απευθείας το Perplexity).'
     - Η κοινή χρήση ως αποθετήριο χρειάζεται token GitHub και λειτουργεί μόνο στην έκδοση browser της εφαρμογής· αλλιώς το κουμπί μένει ορατό αλλά απενεργοποιημένο, με τον λόγο ως tooltip.
     - Η λήψη αντιγράφει το σύνολο στην τοπική σου cache (IndexedDB στον αμιγή τρόπο Browser, cache στο σύστημα αρχείων στον τρόπο Server)· μετά από αυτό εμφανίζεται στην ενότητα Το περιεχόμενό μου και μπορεί να παιχτεί offline.
-    - Η λήψη ενός συνόλου το μεταφέρει πάνω, στην ενεργή σου λίστα.
     - Η μετατροπή κρατά μόνο την πρώτη· η πρόοδος των υπολοίπων δεν μεταφέρεται.
     - Η πολιτική απορρήτου περιγράφει ποιες είναι αυτές οι περιπτώσεις και τι μεταφέρεται.
     - Η πρόοδος μαθημάτων και οι ηχογραφήσεις φωνής που αποθηκεύεις χωρίς σύνδεση περιμένουν σε αυτόν τον browser, μέχρι η εφαρμογή να τις μεταφέρει στο backend· πόσα περιμένουν το πολύ και τι γίνεται με τα υπόλοιπα περιγράφεται στη σελίδα Backup και επαναφορά.
@@ -343,7 +345,6 @@ statements:
     - Οι λήψεις αποθηκεύονται τοπικά και λειτουργούν εκτός σύνδεσης μετά την πρώτη φόρτωση.
     - Οι λειτουργίες ΤΝ στέλνουν τα αιτήματά σας, με το δικό σας κλειδί, απευθείας στον πάροχο που επιλέξατε.
     - 'Οι τιμές που φυλάσσονται μόνο σε αυτό το πρόγραμμα περιήγησης, όπως οι ρυθμίσεις εμφάνισης, εφαρμόζονται όπως στη συγχώνευση: ό,τι περιέχει το αντίγραφο αντικαθιστά το δικό σου, ό,τι δεν περιέχει μένει.'
-    - 'Πέντε μπλοκ μόνο για ανάγνωση: Έκδοση (κανονική έκδοση από , hash build, ημερομηνία build), Σύστημα (λειτουργία αποθήκευσης, κατάλογος δεδομένων, διαδρομή βάσης δεδομένων σε λειτουργία Διακομιστή, Python + πληροφορίες πλατφόρμας), Συντελεστές (συγγραφέας, αναγνώριση εξαρτήσεων), Υποστηρίξτε την ανάπτυξη (σύνδεσμοι Liberapay / GitHub Sponsors / Ko-fi), Άδεια & πόροι (σύνδεσμος MIT, αποθετήριο, έγγραφα, εργαλείο παρακολούθησης θεμάτων).'
     - 'Πέραν αυτού, οι παρούσες σελίδες τεκμηρίωσης δεν φορτώνουν τίποτα από άλλους διακομιστές: χρησιμοποιούν τις γραμματοσειρές του συστήματός σας, και η αναζήτηση εκτελείται στο πρόγραμμα περιήγησής σας χωρίς οι όροι αναζήτησής σας να το εγκαταλείπουν.'
     - Παλαιότερες εγκαταστάσεις με ένα μόνο συνδεδεμένο repo μεταφέρονται αυτόματα στη νέα προβολή λίστας.
     - Παλαιότερες συνεδρίες και δεδομένα Ταμπλό φορτώνουν επίσης από τοπική αποθήκευση, οπότε η ανάγνωση παλαιού υλικού λειτουργεί κανονικά.
@@ -365,8 +366,6 @@ statements:
     - 'Στη Λειτουργία Διακομιστή της εφαρμογής επιφάνειας εργασίας (Ρυθμίσεις > Γενικά > Λειτουργία αποθήκευσης: "Διακομιστής") αυτή η περιοχή δείχνει πεδία για host και θύρα και το κουμπί "Δημιουργία κωδικού σύζευξης".'
     - Στη λειτουργία Διακομιστή τα κλειδιά φυλάσσονται στον διακομιστή και ο client δεν βλέπει ποτέ το απλό κείμενο, οπότε η επιλογή είναι απενεργοποιημένη με μια υπόδειξη.
     - Στη λειτουργία αποθήκευσης Διακομιστής της εφαρμογής υπολογιστή η περιοχή δείχνει πεδία για host και θύρα και το κουμπί "Δημιουργία κωδικού σύζευξης".
-    - Στη λειτουργία αποθήκευσης Τοπικό (Περιηγητής) η περιοχή μένει ορατή, αλλά αντί για στοιχεία ελέγχου δείχνει τη σημείωση "Διαθέσιμο μόνο με την εφαρμογή για υπολογιστή." Αυτή τη λειτουργία αποθήκευσης τη χρησιμοποιεί πάντα η δημόσια έκδοση web, και ως εγκατεστημένη εφαρμογή web· στην εφαρμογή υπολογιστή εμφανίζεται η ίδια σημείωση, όσο η εφαρμογή είναι ρυθμισμένη σε Τοπικό (Περιηγητής).
-    - 'Στην Τοπική λειτουργία αυτή η περιοχή δεν δείχνει στοιχεία ελέγχου, αλλά τη σημείωση "Διαθέσιμο μόνο με την εφαρμογή για υπολογιστή." Την Τοπική λειτουργία τη χρησιμοποιεί πάντα η έκδοση browser, και ως εγκατεστημένη εφαρμογή web· στην εφαρμογή επιφάνειας εργασίας εμφανίζεται η ίδια σημείωση όσο η εφαρμογή είναι ρυθμισμένη στην Τοπική λειτουργία (Ρυθμίσεις > Γενικά > Λειτουργία αποθήκευσης: "Τοπικό (Περιηγητής)").'
     - Στην Τοπική λειτουργία η σελίδα Προόδου διαβάζει από το IndexedDB και σου δείχνει αυτό που έχεις αποθηκεύσει σε αυτό τον browser.
     - Στην Τοπική λειτουργία ο browser σου αποθηκεύει τα δεδομένα σου στη δική σου συσκευή (στο IndexedDB και στο localStorage), μεταξύ άλλων την πρόοδό σου, τις εισαγόμενες συνομιλίες και τις ρυθμίσεις σου μαζί με τα κλειδιά API και το token GitHub· δεν εμπλέκεται κανένας διακομιστής του διαχειριστή.
     - Στην έκδοση browser η συνεδρία μένει στο βήμα 7· η σελίδα της συνεδρίας το επισημαίνει.
@@ -409,14 +408,21 @@ statements:
     - Υπάρχει μόνο στην έκδοση browser της εφαρμογής· στην εφαρμογή επιφάνειας εργασίας το κουμπί μένει ορατό αλλά απενεργοποιημένο.
     - 'Φέρνεις το δικό σου κλειδί: Anthropic Claude, OpenAI GPT και Google Gemini ως ξεχωριστά provider-plugins, καθώς και Perplexity σε λειτουργία διακομιστή (η εφαρμογή επιφάνειας εργασίας· ο browser δεν μπορεί να καλέσει απευθείας το Perplexity)· ζωντανή ανακάλυψη μοντέλων με επιλογή προτεινόμενων/όλων· δοκιμή κλειδιού ανά πάροχο και θησαυροφυλάκιο κλειδιών με δυνατότητα επαναφοράς.'
     - Φιλτράρει αμέσως (με debounce, στον τοπικά αποθηκευμένο κατάλογο) μέσα από τίτλους συνόλων, περιγραφές, τομέα, τίτλους μαθημάτων, την μπροστινή και πίσω όψη των καρτών, καθώς και tags.
-    - Χιλιάδες αυτοματοποιημένες δοκιμές σε backend, plugins και frontend (Vitest), καθώς και μια σουίτα Playwright smoke και πύλης έκδοσης σε λειτουργία Dexie 11 γλώσσες διεπαφής, όλες πλήρως μεταφρασμένες (DE / EL / EN / ES / FR / HI / ID / JA / KO / PT / TR) Plugins για αξιολόγηση, συνεδρία, παρακολούθηση, εργαλεία, gamification, anki, notebooklm, learning-repo, content-loader και αποστολές, καθώς και ένα ανά πάροχο ΤΝ (Anthropic, OpenAI, Gemini, Perplexity) Ένα μοντέλο τομέα SQLAlchemy ( ), συγχρονισμένο πίνακα προς πίνακα ( ) 2 λειτουργίες αποθήκευσης (Τοπικό IndexedDB / FastAPI backend), καθώς και το overlay του desktop launcher Άδεια MIT
     - 'Χωρίς να πληκτρολογήσετε τίποτα, η εφαρμογή στέλνει επιπλέον:'
     - Χωρίς σύγκριση με άλλους χρήστες - είσαι μόνος στα δεδομένα σου (Τοπική λειτουργία) ή μόνος με το backend (Λειτουργία Διακομιστή).
     - ένα αποθηκευμένο κλειδί API (Ρυθμίσεις > ΤΝ) για έναν από τους παρόχους (Anthropic, OpenAI ή Gemini)· λειτουργία browser (Dexie) - ο έλεγχος εκτελείται απευθείας από τον browser· ένα κατεβασμένο σύνολο (ο έλεγχος δουλεύει με τις κάρτες που είναι αποθηκευμένες τοπικά).
     - την οδηγία συστήματος, με το θέμα και τον στόχο του έργου μάθησής σου, μια ένδειξη προφίλ (την προτιμώμενη μέθοδο μάθησής σου και το βάρος της), τα ολοκληρωμένα μαθήματά σου με τα αποτελέσματά τους, το μάθημα και το βήμα όπου βρίσκεσαι, τα πρόσφατα λάθη σου (το καθένα με την απάντησή σου, τη σωστή απάντηση και πόσες φορές) και τη γλώσσα στην οποία πρέπει να απαντά η ΤΝ· μια συνεδρία που ξεκίνησε από εισαγόμενη συνομιλία περιέχει την ανάλυση και το κείμενο αυτής της συνομιλίας αντί για την πρόοδό σου· τα μηνύματά σου και τις προηγούμενες απαντήσεις της ΤΝ στη συνεδρία· όπως σε κάθε αίτημα, μεταξύ άλλων, τη διεύθυνση IP σου και το κλειδί API σου.
     - το διακριτικό πρόσβασης ενός ιδιωτικού repository (εισήγαγέ το ξανά μετά την επαναφορά)· ο φάκελος του Learning Repository, που ανήκει στη συσκευή· σε λειτουργία διακομιστή, η πρόοδος μαθημάτων και οι ηχογραφήσεις φωνής που έγιναν offline και δεν έχουν φτάσει ακόμα στον διακομιστή· τα αποθηκευμένα ευρετήρια αναζήτησης και οι λίστες πολυμέσων, ο μετρητής του αυτόματου backup και η θέση του συγχρονισμού LAN.
   en:
-    approved: []
+    approved:
+    - text: Another learner passes on a lesson with Export, Export as set or Send (see My Lessons).
+      basis: Owner's word 2026-12-29 (#3830). Describes the three buttons that make a file the learner passes on themselves; the app sends nothing itself.
+    - text: Paste the conversation under Quick Analysis and click Analyze, or upload an exported chat under Upload a file and analyze it on the page that opens.
+      basis: 'Owner''s word 2026-12-29 (#3830). Privacy policy, AI features with your own key: analyzing imported conversations.'
+    - text: Send - opens the system's share menu.
+      basis: Owner's word 2026-12-29 (#3830). The app hands the file to the device's own share menu, and only on the click; it sends nothing itself.
+    - text: The analysis sends the conversation to your AI provider.
+      basis: 'Owner''s word 2026-12-29 (#3830). Privacy policy, AI features with your own key: the conversation goes to the chosen provider.'
     unreviewed:
     - A backup carries the diagnostic log so it can be read from the file, but restoring it leaves the log of the restoring device alone.
     - 'A no-API-key wizard builds a complete, shareable lesson: card editor with drag-and-drop and CSV import, image upload per card, templates, draft autosave, and preview in the real lesson player.'
@@ -455,7 +461,6 @@ statements:
     - 'Every message you send triggers up to three AI calls:'
     - Every request carries your key, your IP address and the usual browser data, including the origin of the request ( ).
     - 'Federated repositories: connect multiple own or third-party content repos (private repos via token), a recommended-repos section, and trust badges per source.'
-    - 'Five read-only blocks: Version (canonical version from , build hash, build date), System (storage mode, data dir, DB path in Server mode, Python + platform info), Credits (author, dependency acknowledgements), Support development (Liberapay / GitHub Sponsors / Ko-fi links), License & resources (MIT link, repository, docs, issue tracker).'
     - For a private repo, send the URL + a read-only token separately.
     - For a set with several lessons the app downloads the files and opens GitHub's upload page, where you drag them in.
     - For the transfer to the USA, see above.
@@ -482,7 +487,6 @@ statements:
     - In browser-only mode you can choose a save location directly via the File System Access API ("Save to disk");
     - 'In server mode the app keeps a record in this browser of what is created offline: up to 50 changes to lesson progress and voice recordings;'
     - In server mode your keys cannot be exported - they are managed encrypted on the server.
-    - In the Local (Browser) storage mode the area stays visible, but shows no controls, instead the notice "Only available with the desktop app." The public web version always uses this storage mode, also as an installed web app;
     - 'In the browser version the session stays at step 7: the auto-loop runs only in the desktop app.'
     - In the browser version the session stays at step 7;
     - 'In the desktop app''s Server mode (Settings > General > Storage mode: "Server") this area shows fields for host and port and the button "Generate pairing code".'
@@ -525,8 +529,6 @@ statements:
     - Prepare a report of your recent actions to send to the developer.
     - Provider freedom - Anthropic, OpenAI, or Gemini, plus Perplexity in server mode.
     - Research on situated cognition shows that knowledge learned in context transfers better to practice.
-    - Reset layout - restore the automatic layout and clear your dragged positions (saved per user in browser storage).
-    - 'Restoring a backup can now reset the device to it: "Merge" stays the choice you get without doing anything and deletes nothing;'
     - Save locally
     - Save locally or Save and share.
     - Saving locally only needs a valid lesson (title, valid language pair, at least 4 cards for a new card lesson, valid structure);
@@ -582,9 +584,7 @@ statements:
     - This device stores learning progress under {n} other user IDs.
     - This is where Server mode saves every key you enter here, so after a Save the row shows this badge.
     - This rating is entirely private and stored only on your device - it helps you organize your own sources.
-    - Toggle between Local mode (everything in your browser, AI calls direct to Anthropic / OpenAI / Gemini) and Server mode (FastAPI backend).
     - Transfer
-    - 'Two storage modes: local-first (everything in browser IndexedDB, AI calls go direct to the provider, no server needed) or server mode (FastAPI backend with SQLite, multi-device).'
     - 'Updates (Server mode only): Automatic update check and the Check interval (daily, weekly, monthly or never), plus the time of the last check and the current version.'
     - Upload
     - Upload QR image
@@ -604,7 +604,6 @@ statements:
     - What you send to becomes a public pull request showing your GitHub username and, if given, your author name.
     - Whatever lesson progress and voice recordings are created offline wait in this browser until the app transfers them;
     - When it is off, those places show a plain message instead of the server's technical reply.
-    - When you are on the Latest strand, sharing offers the preview URL as a link only - no QR code - together with an instability warning, so a scanned code can never silently send someone to the unstable test version.
     - When you open the app and these pages, GitHub as the hosting provider processes, among other things, your IP address.
     - When you solved something correctly, the AI still explains the principle behind it — so the success becomes transferable.
     - With (3), a correction becomes a transferable rule.
@@ -618,7 +617,6 @@ statements:
     - Your uploaded photo will be replaced by the figure.
     - according to GitHub, it logs and stores the IP address for security purposes.
     - after a successful query the app does not send it again for the same key in the same tab for an hour.
-    - an extension-authoring wizard covers all five extension types, including an audio-file upload for dictation.
     - as with every request, among other things, your IP address and your API key.
     - cards can carry an uploaded image.
     - how to transfer the API keys is described on the Settings page in the section "Encrypted key export (.alk)".
@@ -643,7 +641,19 @@ statements:
     - when data leaves your device is described in the sections above.
     - when you send it, it goes to your AI provider.
   es:
-    approved: []
+    approved:
+    - text: (Es el reflejo de usar una pista, que acorta el intervalo.) La bonificación vale en ambos modos de almacenamiento, así que quienes aprenden solo en el navegador tienen la misma programación.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Describes the review schedule, which is the same in both storage modes; nothing leaves the device through it.
+    - text: 'Dos modos de almacenamiento: local primero (todo en el IndexedDB del navegador, las llamadas de IA van directas al proveedor) o el backend de la app de escritorio (FastAPI con SQLite).'
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The two storage modes, see architecture.md, dual storage; in the browser the AI calls go to the chosen provider.
+    - text: Enviar - abre el menú para compartir del sistema.
+      basis: Owner's word 2026-12-29 (#3830). The app hands the file to the device's own share menu, and only on the click; it sends nothing itself.
+    - text: Otra persona que aprende pasa una lección con Exportar, Exportar como conjunto o Enviar (consulta Mis lecciones).
+      basis: Owner's word 2026-12-29 (#3830). Describes the three buttons that make a file the learner passes on themselves; the app sends nothing itself.
+    - text: Si usas el modo de almacenamiento del navegador, cambiar el puerto también cambia dónde están tus datos;
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The browser keeps its storage per address, and the port is part of the address.
+    - text: Tus claves se guardan localmente en tu dispositivo.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Privacy policy, data in your browser; with the desktop app the keys are in secrets.yaml on the machine that runs the backend.
     unreviewed:
     - 'Actualizaciones (solo en modo Servidor): Comprobación automática de actualizaciones y el Intervalo de comprobación (diario, semanal, mensual o nunca), además de la hora de la última comprobación y la versión actual.'
     - Adaptive Learner mismo solo guarda lo que escribes, localmente o en el backend de FastAPI, según el modo de almacenamiento configurado.
@@ -653,7 +663,6 @@ statements:
     - Además, como en cada solicitud a la IA, tu proveedor de IA recibe, entre otras cosas, tu dirección IP y tu clave API.
     - Además, como en cada solicitud a la IA, {provider} recibe, entre otras cosas, tu dirección IP y tu clave API.
     - Además, como en cualquier solicitud de IA, tu proveedor de IA recibe, entre otras cosas, tu dirección IP y tu clave de API.
-    - Al descargar un conjunto, este sube a tu lista activa.
     - Al descargar, el conjunto se copia en tu caché local (IndexedDB en modo solo navegador, la caché del sistema de archivos en modo servidor), tras lo cual aparece en Mi contenido y se puede practicar sin conexión.
     - Algunos ajustes, por ejemplo el modo de almacenamiento elegido, la app los guarda en este navegador.
     - Almacenamiento en su dispositivo
@@ -665,15 +674,12 @@ statements:
     - Aun así, la app y el lanzador consultan en busca de nuevas versiones, los contenidos de aprendizaje proceden de GitHub y su propio servidor envía las solicitudes de IA al proveedor elegido.
     - 'Cada mensaje que envías activa hasta tres llamadas a la IA:'
     - Cada solicitud incluye su clave, su dirección IP y los datos habituales del navegador, también el origen de la solicitud ( ).
-    - 'Cinco bloques de solo lectura: Versión (versión canónica de , hash de compilación, fecha de compilación), Sistema (modo de almacenamiento, directorio de datos, ruta de BD en modo Servidor, información de Python + plataforma), Créditos (autor, reconocimientos de dependencias), Apoya el desarrollo (enlaces a Liberapay / GitHub Sponsors / Ko-fi), Licencia y recursos (enlace MIT, repositorio, documentación, rastreador de problemas).'
     - Con el punto (3), una corrección se convierte en una regla transferible.
     - 'Contenido desconectado (modo navegador): el progreso cuyo repositorio de contenido ya no está conectado permanece oculto hasta que lo eliminas aquí.'
     - 'Copia el prompt, sustituye las palabras entre corchetes y envíalo:'
-    - Cuando estás en la rama Latest, compartir ofrece la URL de la vista previa solo como enlace, sin código QR, junto con una advertencia de inestabilidad, para que un código escaneado nunca envíe a nadie sin saberlo a la versión de prueba inestable.
     - Cuando usted abre la app y estas páginas, GitHub, como proveedor de alojamiento, trata, entre otras cosas, su dirección IP.
     - De ellos, el operador solo recibe lo que usted mismo le envíe, y otros reciben partes de ellos solo cuando una función las necesita, por ejemplo su proveedor de IA, cuando usted utiliza la IA con su propia clave, o GitHub, cuando la app pregunta por sí misma si hay contenidos nuevos.
     - De lo que se genera sin conexión, solo entra en la copia de seguridad lo que ya ha llegado al servidor;
-    - 'Dos modos de almacenamiento: local primero (todo en el IndexedDB del navegador, las llamadas de IA van directas al proveedor, sin necesidad de servidor) o modo servidor (backend FastAPI con SQLite, varios dispositivos).'
     - El Tamaño máximo de lección y Lecciones pausadas en el Panel se guardan en este navegador y se aplican por igual en el modo Servidor y en el modo Local.
     - El almacenamiento del navegador está casi lleno ({{pct}}% de la cuota).
     - El almacenamiento en sí no transmite nada;
@@ -695,7 +701,6 @@ statements:
     - En el modo Servidor lee de la base de datos SQLite del backend FastAPI.
     - En el modo Servidor los datos viven en la base de datos SQLite del backend FastAPI.
     - En el modo Servidor tus datos de aprendizaje residen en la base de datos SQLite que gestiona el backend FastAPI.
-    - En el modo de almacenamiento Local (Navegador) el área sigue visible, pero no muestra controles, sino el aviso «Solo disponible con la aplicación de escritorio.» La versión web pública usa siempre este modo de almacenamiento, también como aplicación web instalada;
     - En el modo de almacenamiento Servidor de la aplicación de escritorio, el área muestra campos para el host y el puerto y el botón «Generar código de emparejamiento».
     - En la versión de navegador la sesión se queda en el paso 7;
     - 'En la versión del navegador la sesión se queda en el paso 7: el auto-bucle solo funciona en la aplicación de escritorio.'
@@ -723,7 +728,6 @@ statements:
     - Este dispositivo queda exactamente como en la copia.
     - Estos pasos funcionan sin conexión, y tus lecciones se quedan en tu dispositivo hasta que uses una función que las transmita, por ejemplo una contribución a la comunidad (pull request) o "Compartir como repositorio", que suben la lección a GitHub, o una revisión con IA, que envía su contenido a tu proveedor de IA.
     - Filtra al instante (con antirrebote, contra el catálogo almacenado en caché localmente) por títulos de conjuntos, descripciones, dominio, títulos de lecciones, anversos y reversos de tarjetas, y etiquetas.
-    - Funciona sin conexión - el modo Dexie almacena todo en el navegador;
     - 'General > Modo de almacenamiento alterna entre almacenamiento Servidor y Local (Navegador):'
     - 'GitHub recibe el token, su dirección IP, los datos habituales del navegador, los nombres de los repositorios y archivos y todo lo que usted comparte o exporta: la lección o los archivos del conjunto, el mensaje de commit, el título y la descripción del pull request con los datos de la lección, la entrada del registro y, si lo indica, su nombre como autor o autora.'
     - GitHub recibe su dirección IP, los datos habituales del navegador (tipo y versión del navegador, sistema operativo, idioma), por lo general el origen de la solicitud ( ) y la ruta del archivo solicitado.
@@ -788,11 +792,9 @@ statements:
     - Prepara un informe de tus acciones recientes para enviarlo al desarrollador.
     - Preparar envío
     - 'Preparar envío: la app consulta el commit actual del repositorio, ejecuta la misma comprobación técnica que al conectar un repositorio, lee los pares de idiomas del del repositorio y muestra la entrada del directorio terminada.'
-    - Primero sin conexión - el modo Dexie funciona completamente en el navegador, sin servidor.
     - 'Qué se envía: La revisión envía a tu proveedor de IA las tarjetas del conjunto (de cada tarjeta, su identificador, anverso, reverso y notas) junto con el idioma de origen, el idioma de destino y el nivel del conjunto;'
     - 'Repositorio de aprendizaje: artefactos Markdown por proyecto (README, estadísticas, chuleta, hoja de ruta), descargables como ZIP o confirmados con git en modo servidor.'
     - 'Repositorios federados: conecta varios repos de contenido propios o de terceros (repos privados mediante token), una sección de repos recomendados e insignias de confianza por fuente.'
-    - Restablecer diseño - restaura la disposición automática y borra las posiciones que arrastraste (guardadas por usuario en el almacenamiento del navegador).
     - Revisa la conexión y vuelve a enviar.
     - Se comportan de forma idéntica en ambos modos de almacenamiento (modo servidor y modo navegador).
     - Se envían solicitudes cuando usted utiliza una función de IA, por ejemplo sesiones de aprendizaje (incluida la evaluación automática de cada paso), «Preguntar a la IA» en las lecciones, la revisión de sus respuestas por la IA, la generación de ejercicios y lecciones, el análisis de chats importados, las tarjetas, las preguntas de estudio y la guía de estudio, la práctica de pronunciación y la revisión y generación de contenidos por la IA.
@@ -847,7 +849,6 @@ statements:
     - los campos de texto libre y de texto con huecos se envían con Enter (sin salto de línea).
     - los demás navegadores también pueden enviar la grabación a un servicio de su fabricante.
     - no interviene ningún servidor del operador.
-    - no necesitas servidor.
     - por eso, en modo servidor, no crees una copia de seguridad hasta que la app haya estado de nuevo en marcha con conexión después de aprender sin conexión y haya podido transferir los cambios.
     - se almacenan en su navegador.
     - según sus propias indicaciones, GitHub registra y conserva la dirección IP con fines de seguridad.
@@ -857,7 +858,37 @@ statements:
     - y son dos direcciones diferentes para tu navegador, y cada una tiene su propio almacenamiento separado.
     - «Preparar envío» (Ajustes > Datos > Registra tu repositorio) consulta en el último estado del repositorio que usted indique, con el token de ese repositorio si lo ha guardado.
   fr:
-    approved: []
+    approved:
+    - text: Adaptive Learner n'en envoie rien à un service tiers d'analyse ou de télémétrie.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The app holds no analytics or telemetry service.
+    - text: Aucune comparaison avec d'autres utilisateurs - tu es seul avec tes données (mode local) ou seul avec le backend (mode serveur).
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The app has no comparison between learners; the data stays in the browser or with the backend.
+    - text: Ces étapes fonctionnent hors ligne, et vos leçons restent sur votre appareil jusqu'à ce que vous utilisiez une fonction qui les transmet, par exemple une contribution à la communauté (pull request) ou « Partager comme dépôt », qui envoient la leçon à GitHub, ou une vérification IA, qui envoie son contenu à votre fournisseur d'IA.
+      basis: 'Owner''s word 2026-12-29 (#3830). Same statement as in the English help. Privacy policy: a contribution goes to GitHub, an AI check to the chosen provider, each only on the learner''s click.'
+    - text: Colle la conversation sous Analyse rapide et clique sur Analyser, ou envoie un chat exporté sous Téléverser un fichier et analyse-le sur la page qui s'ouvre.
+      basis: 'Owner''s word 2026-12-29 (#3830). Privacy policy, AI features with your own key: analyzing imported conversations.'
+    - text: Dans les deux cas, rien de ce qui se trouve ici n'est jamais envoyé à un service d'analyse tiers.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The app holds no analytics or telemetry service.
+    - text: 'Deux modes de stockage : local d''abord (tout dans l''IndexedDB du navigateur, les appels IA vont directement au fournisseur) ou le backend de l''application de bureau (FastAPI avec SQLite).'
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The two storage modes, see architecture.md, dual storage; in the browser the AI calls go to the chosen provider.
+    - text: En mode local, la page Progrès lit IndexedDB et te montre ce que tu as enregistré dans ce navigateur.
+      basis: 'Owner''s word 2026-12-29 (#3830). Same statement as in the English help. Describes which local store the page reads: IndexedDB in Local mode, the backend''s SQLite in Server mode.'
+    - text: En mode serveur, elle lit la base de données SQLite du backend FastAPI.
+      basis: 'Owner''s word 2026-12-29 (#3830). Same statement as in the English help. Describes which local store the page reads: IndexedDB in Local mode, the backend''s SQLite in Server mode.'
+    - text: En mode serveur, les données se trouvent dans SQLite sur la machine du backend.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Server mode keeps the data in the backend's SQLite database.
+    - text: En mode serveur, les données se trouvent dans la base de données SQLite du backend FastAPI.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Server mode keeps the data in the backend's SQLite database.
+    - text: Envoyer - ouvre le menu de partage du système.
+      basis: Owner's word 2026-12-29 (#3830). The app hands the file to the device's own share menu, and only on the click; it sends nothing itself.
+    - text: L'analyse envoie la conversation à ton fournisseur d'IA.
+      basis: 'Owner''s word 2026-12-29 (#3830). Privacy policy, AI features with your own key: the conversation goes to the chosen provider.'
+    - text: Si tu utilises le mode de stockage dans le navigateur, changer le port change aussi l'endroit où se trouvent tes données - lis Changer le port avant de le faire.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The browser keeps its storage per address, and the port is part of the address.
+    - text: Tes clés sont stockées localement sur ton appareil.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Privacy policy, data in your browser; with the desktop app the keys are in secrets.yaml on the machine that runs the backend.
+    - text: Un autre apprenant transmet une leçon avec Exporter, Exporter comme ensemble ou Envoyer (voir Mes leçons).
+      basis: Owner's word 2026-12-29 (#3830). Describes the three buttons that make a file the learner passes on themselves; the app sends nothing itself.
     unreviewed:
     - Adaptive Learner lui-même n'enregistre que ce que tu tapes - localement ou dans le backend FastAPI, selon le mode de stockage configuré.
     - Adaptive Learner n'a aucun serveur de l'exploitant.
@@ -875,7 +906,6 @@ statements:
     - 'Bring your own key : Anthropic Claude, OpenAI GPT et Google Gemini comme plugins fournisseurs séparés, plus Perplexity en mode serveur (l''application de bureau ;'
     - 'C''est le navigateur, et non l''application, qui effectue la reconnaissance : Google Chrome envoie à cet effet, entre autres, l''enregistrement et la langue choisie à un service de Google ( ) ;'
     - C'est là que le mode Serveur enregistre chaque clé saisie ici, donc après un enregistrement la ligne affiche ce badge.
-    - 'C''est une petite fenêtre qui s''occupe de tout le reste pour toi : elle vérifie que Docker est en cours d''exécution, télécharge et construit l''image de l''application au premier démarrage (une seule fois, 5-10 minutes c''est normal), démarre les conteneurs, puis ouvre l''application dans ton navigateur à l''adresse .'
     - 'Ce que vous créez dans l''application est stocké localement par votre navigateur dans IndexedDB et localStorage : profil, projets d''apprentissage, progression et statistiques, notes, conversations importées, leçons téléchargées, enregistrements vocaux des exercices « Parler et enregistrer », sauvegardes automatiques et vos paramètres, y compris vos clés API et votre jeton GitHub, ainsi que des catalogues mis en cache.'
     - Ce que vous envoyez à devient une pull request publique indiquant votre nom d'utilisateur GitHub et, le cas échéant, votre nom d'auteur.
     - Ce que vous écrivez vous-même dans ce contenu est envoyé avec lui et peut lui-même être personnel.
@@ -887,7 +917,6 @@ statements:
     - 'Cette méthode aide particulièrement avec le problème de transfert : « Je connais la règle, mais dans une vraie conversation je ne peux pas y accéder.'
     - Cette évaluation est purement privée et n'est enregistrée que sur ton appareil - elle t'aide à organiser tes propres sources.
     - Chaque requête transmet votre clé, votre adresse IP et les données habituelles du navigateur, y compris l'origine de la requête ( ).
-    - 'Cinq blocs en lecture seule : Version (version canonique issue de , hash et date de build), Système (mode de stockage, dossier de données, chemin de la base en mode Serveur, informations Python et plateforme), Crédits (auteur, remerciements aux dépendances), Soutenir le développement (liens Liberapay / GitHub Sponsors / Ko-fi), Licence et ressources (lien vers la licence MIT, dépôt, documentation, suivi des tickets).'
     - Colle ou téléverse une conversation avec ChatGPT, Claude ou Gemini et obtiens des insights d'apprentissage immédiats.
     - 'Contenu déconnecté (mode navigateur) : la progression dont le dépôt de contenu n''est plus connecté reste masquée jusqu''à ce que vous la supprimiez ici.'
     - 'Copiez le prompt, remplacez les mots entre crochets et envoyez-le :'
@@ -900,7 +929,6 @@ statements:
     - De plus, comme pour chaque requête à l'IA, {provider} reçoit, entre autres, ton adresse IP et ta clé API.
     - 'Des données ne quittent votre appareil que dans les cas suivants, décrits en détail plus bas :'
     - Des requêtes sont envoyées lorsque vous utilisez une fonction d'IA, par exemple les sessions d'apprentissage (y compris l'évaluation automatique de chaque étape), « Demander à l'IA » dans les leçons, la vérification de vos réponses par l'IA, la génération d'exercices et de leçons, l'analyse de conversations importées, les cartes de révision, les questions d'étude et le guide d'étude, la pratique de la prononciation ainsi que la vérification et la génération de contenus par l'IA.
-    - 'Deux modes de stockage : local d''abord (tout dans l''IndexedDB du navigateur, les appels IA vont directement au fournisseur, aucun serveur nécessaire) ou mode serveur (backend FastAPI avec SQLite, multi-appareils).'
     - Disponible uniquement en mode stockage navigateur.
     - 'Dépôt d''apprentissage : artefacts Markdown par projet (README, statistiques, antisèche, feuille de route), téléchargeables en ZIP ou committés via Git en mode serveur.'
     - 'Dépôts fédérés : connecter plusieurs dépôts de contenu propres ou tiers (dépôts privés via token), une section de dépôts recommandés et des badges de confiance par source.'
@@ -912,7 +940,6 @@ statements:
     - 'En mode Serveur de l''application de bureau (Paramètres > Général > Mode de stockage : « Serveur »), cette zone affiche des champs pour l''hôte et le port et le bouton « Générer un code d’association ».'
     - 'En mode Serveur, les clés sont gérées côté serveur et le client ne voit jamais le texte en clair : l''entrée est donc désactivée avec une explication.'
     - En mode Serveur, vos données d'apprentissage se trouvent dans la base SQLite que gère le backend FastAPI.
-    - En mode de stockage Local (Navigateur), la zone reste visible, mais affiche, au lieu de commandes, l'avis « Disponible uniquement avec l'application de bureau.
     - En mode de stockage Serveur de l'application de bureau, la zone affiche des champs pour l'hôte et le port et le bouton « Générer un code d’association ».
     - En mode navigateur, la carte reste visible avec la mention que seule l'application de bureau possède un hôte d'extensions.
     - En mode purement navigateur, tu peux choisir directement un emplacement via l'API File System Access (« Enregistrer sur le disque ») ;
@@ -979,7 +1006,6 @@ statements:
     - Les marques et logos de tiers (par exemple GitHub, YouTube, Amazon) appartiennent à leurs titulaires respectifs.
     - 'Les valeurs conservées uniquement dans ce navigateur, comme les réglages d''affichage, sont appliquées comme lors d''une fusion : ce que contient la sauvegarde remplace les tiennes, ce qu''elle ne contient pas reste.'
     - Les vidéos et les images des contenus d'apprentissage ou des réponses de l'IA qui renvoient à d'autres serveurs sont, elles aussi, affichées par l'application sous forme de lien ;
-    - Leçons et révisions - le déroulement d'une leçon en détail Navigateur de contenu - trouver et filtrer des leçons Plusieurs dépôts de contenu - connecter ses propres sources de contenu Sauvegarde et restauration Comprendre ton tableau de bord - progression, série, XP, badges FAQ - questions fréquentes L'idée pédagogique derrière l'application
     - Lorsque vous ouvrez l'application et les présentes pages, GitHub, en tant qu'hébergeur, traite, entre autres, votre adresse IP.
     - Mis en cache. Le rapport est stocké localement (IndexedDB) et réaffiché la fois suivante sans payer à nouveau.
     - 'Mises à jour (mode Serveur uniquement) : Vérification automatique des mises à jour et Intervalle de vérification (Quotidien, Hebdomadaire, Mensuel ou Jamais), ainsi que l''heure de la dernière vérification et la version actuelle.'
@@ -1001,8 +1027,6 @@ statements:
     - 'Reconnaissance vocale dans la saisie de session : un bouton 🎤 enregistre votre voix et remplit la zone de texte avec la transcription intermédiaire avant l''envoi.'
     - Rien de tout cela ne quitte votre appareil sans votre accord.
     - 'Rien ne quitte votre navigateur avant que vous ne cliquiez sur Ouvrir sur GitHub : cela ouvre le formulaire de ticket de GitHub avec le rapport déjà rempli, GitHub le reçoit donc dès ce moment, avant même que vous n''envoyiez le ticket.'
-    - Rien sur vos difficultés ou vos progrès d'apprentissage n'est jamais envoyé à un serveur central.
-    - Réinitialiser la disposition - rétablit la disposition automatique et efface les positions que tu as déplacées (enregistrées par utilisateur dans le stockage du navigateur).
     - 'Sans que vous tapiez quoi que ce soit, l''application envoie en outre :'
     - Selon ses conditions contractuelles, Anthropic fonde les transferts vers des pays tiers sur des clauses types de protection des données adoptées par la Commission européenne (article 46, paragraphe 2, point c), du RGPD), OpenAI sur de telles clauses ou sur une décision d'adéquation ;
     - Serveur
@@ -1015,11 +1039,9 @@ statements:
     - Sont stockés dans votre navigateur, entre autres, votre progression, vos statistiques et vos paramètres.
     - Stockage local du navigateur (IndexedDB)
     - Stockage sur votre appareil
-    - Sur la branche Latest, le partage propose l'URL de préversion uniquement sous forme de lien, sans QR code, accompagnée d'un avertissement d'instabilité, afin qu'un code scanné ne puisse jamais envoyer quelqu'un vers la version de test instable à son insu.
     - Sur la page GitHub qui vient de s'ouvrir, glisse le fichier dans la zone d'envoi et clique sur « Propose changes » - GitHub crée la pull request pour toi.
     - Sur un ordinateur, la barre reste visible sous l'en-tête de l'application pendant le défilement ;
     - Taille maximale de leçon et Leçons en pause sur le tableau de bord sont enregistrées dans ce navigateur et s'appliquent en mode Serveur comme en mode Local.
-    - Tout le suivi reste sur votre propre appareil.
     - 'Toute la progression des leçons, les lignes d''erreurs au niveau des éléments, les états de la file d''attente de révision et les données de planification sont stockés : en mode local, dans ton navigateur (IndexedDB), et en mode API, dans la base de données du backend auquel l''application est connectée ;'
     - Transfert
     - Transfère tes clés d'IA vers un autre appareil dans un seul fichier chiffré, séparé de la sauvegarde normale (qui ne contient jamais de clés).
@@ -1044,7 +1066,6 @@ statements:
     - Votre navigateur envoie alors les requêtes directement à ce fournisseur ;
     - Votre photo téléversée sera remplacée par la figure.
     - Vous pouvez ensuite connecter le dépôt envoyé comme source de contenu (voir Plusieurs dépôts de contenu).
-    - 'Y accéder depuis un autre appareil, par exemple votre téléphone sur votre propre wifi, reste possible mais devient un choix délibéré : définissez dans le fichier .'
     - aucun serveur de l'exploitant n'intervient.
     - comme pour chaque requête, entre autres, votre adresse IP et votre clé API.
     - 'dans l''application de bureau, le même avis apparaît tant qu''elle est réglée sur le mode Local (Paramètres > Général > Mode de stockage : « Local (Navigateur) »).'
@@ -1064,15 +1085,12 @@ statements:
     - le transfert vers les États-Unis est donc couvert par une décision d'adéquation (article 45 du RGPD).
     - les autres navigateurs peuvent eux aussi envoyer l'enregistrement à un service de leur éditeur.
     - les cartes peuvent porter une image téléversée.
-    - les leçons téléchargées d'autres auteurs restent en lecture seule | | Supprimer | Supprime la leçon localement | | Exporter | Exporte en fichier ou | | Partager | Ouvre l'assistant de partage communautaire
     - les sections ci-dessus décrivent quand des données quittent votre appareil.
     - lorsque vous l'envoyez, il va à votre fournisseur d'IA.
     - selon ses propres indications, GitHub journalise et conserve l'adresse IP à des fins de sécurité.
     - tous deux partagent donc le stockage de votre navigateur.
     - téléverse le clip audio comme fichier (intégré dans la leçon) ou saisis un chemin d'asset.
-    - un assistant de rédaction d'extensions couvre les cinq types d'extension, y compris le téléversement d'un fichier audio pour la dictée.
     - vous pouvez encore modifier ce texte avant de l'envoyer.
-    - vous résolvez la tâche | | Force | Résout le problème de transfert (savoir vs.
     - À chaque requête, GitHub traite l'adresse IP de votre appareil et les données de connexion habituelles (heure, fichier demandé, type de navigateur) ;
   hi:
     approved: []
@@ -1170,13 +1188,28 @@ statements:
     - dikirim
     - mode Server berkomunikasi dengan backend AdaptiveLearner.
   ja:
-    approved: []
+    approved:
+    - text: 2 つのストレージモード：ローカルファースト（すべてブラウザの IndexedDB に保存、AI 呼び出しはプロバイダーへ直接）または デスクトップアプリのバックエンド（SQLite を使う FastAPI）。
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The two storage modes, see architecture.md, dual storage; in the browser the AI calls go to the chosen provider.
+    - text: Adaptive Learner は、そのどれも、第三者の分析サービスやテレメトリーサービスに 送りません。
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The app holds no analytics or telemetry service.
+    - text: どちらの場合も、ここにあるものが 第三者の分析サービスに送られることは決してありません。
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The app holds no analytics or telemetry service.
+    - text: ほかの学習者は、エクスポート、セットとしてエクスポート、または送信でレッスンを渡せます（マイレッスンを参照）。
+      basis: Owner's word 2026-12-29 (#3830). Describes the three buttons that make a file the learner passes on themselves; the app sends nothing itself.
+    - text: またはバックエンドと一対一です （サーバーモード）。
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The app has no comparison between learners; the data stays in the browser or with the backend.
+    - text: キーはあなたのデバイスにローカルで保存されます。
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Privacy policy, data in your browser; with the desktop app the keys are in secrets.yaml on the machine that runs the backend.
+    - text: クイック分析に会話を貼り付けて分析をクリックするか、エクスポートしたチャットをファイルをアップロードから読み込み、開いたページで分析します。
+      basis: 'Owner''s word 2026-12-29 (#3830). Privacy policy, AI features with your own key: analyzing imported conversations.'
+    - text: 分析では、会話があなたの AI プロバイダーに送信されます。
+      basis: 'Owner''s word 2026-12-29 (#3830). Privacy policy, AI features with your own key: the conversation goes to the chosen provider.'
+    - text: 送信 - システムの共有メニューを開きます。
+      basis: Owner's word 2026-12-29 (#3830). The app hands the file to the device's own share menu, and only on the click; it sends nothing itself.
     unreviewed:
-    - 2 つのストレージモード：ローカルファースト（すべてブラウザの IndexedDB に保存、AI 呼び出しはプロバイダーへ直接、サーバー 不要）またはサーバーモード（SQLite を使う FastAPI バックエンド、 複数デバイス対応）。
-    - 5 つの読み取り専用ブロック：バージョン（ の正規バージョン、 ビルドハッシュ、ビルド日）、システム（ストレージモード、データディレクトリ、 サーバーモードの DB パス、Python + プラットフォーム情報）、 クレジット（著者、依存関係への謝辞）、 開発を支援する（Liberapay / GitHub Sponsors / Ko-fi リンク）、 ライセンスとリソース（MIT リンク、リポジトリ、ドキュメント、イシュートラッカー）。
     - AI の呼び出しも一つの例で、あなた自身の API キーを使い、運営者の サーバーを経由せずに、ブラウザから直接あなたの AI プロバイダー （たとえば Anthropic、OpenAI または Google Gemini など）へ送られます。
     - AI 呼び出しはプロバイダーに直接送られます。
-    - AI 呼び出しを除いて（それはあなたが選んだプロバイダーにのみ送信されます）。
     - AI 機能は、お客様ご自身のキーを使って、お客様が選んだプロバイダーに リクエストを直接送信します。
     - AIコンテンツチェック は、チェックするセットのカード （カードごとに識別子、表面、裏面、メモ）を送信します。
     - API キー不要のウィザードが、完全で共有可能なレッスンを 組み立てます：ドラッグ＆ドロップと CSV インポート対応のカード エディター、カードごとの画像アップロード、テンプレート、下書きの 自動保存、実際のレッスンプレイヤーでのプレビュー。
@@ -1185,13 +1218,11 @@ statements:
     - ChatGPT、Claude、Gemini との会話を貼り付けるかアップロードすると、 学習のインサイトをすぐに得られます。
     - Cookie は設定も送信もされません。
     - GitHub で Issue を送信すると、その Issue は公開され、お客様の GitHub アカウントに紐づけられます。
-    - GitHub でフィードバックを送る{ .md-button }
     - GitHub で開くを押すまでは、何もブラウザの外に出ません。
     - GitHub のアップロードページを開く
     - GitHub は、お客様の IP アドレス、通常のブラウザデータ（ブラウザの種類と バージョン、OS、言語設定）、通常はリクエストの送信元 （ ）、および要求されたファイルのパスを受け取ります。
     - Google Chrome はそのために、ほかの情報とともに、録音と 選択した言語を Google の サービス（ ）に送信します。
     - ID ファイル（サーバーモードのみ） - バックエンドが保持する復旧用ファイルの 読み取り専用の表示。
-    - JSON： 全データの構造化エクスポート Anki： フラッシュカードの ファイル NotebookLM： 学習質問の ZIP ファイル 学習リポジトリ： Markdown ファイルのセット（サーバーモードのみ）
     - NotebookLM のソースアップロード用の形式です。
     - PDF はブラウザの印刷 ダイアログを開くので、コピーを保存できます。
     - QR 画像をアップロード
@@ -1215,7 +1246,6 @@ statements:
     - これらの内容に自分で書いたものも一緒に送られ、 それ自体が個人的な内容である場合があります。
     - これらの操作はオフラインで動作し、レッスンは、それを他者に渡す機能を使うまであなたのデバイスに留まります。
     - しばらく待つか割り当てを確認してから、もう一度送信してください。
-    - すべてのトラッキングデータはローカルに保存されます。
     - すべてのリクエストには、お客様のキー、IP アドレス、通常のブラウザデータ （リクエストの送信元 を含む）が含まれます。
     - すべてのレッスン進捗、要素間違いの行、復習キューの状態、 スケジューリングデータは、ローカルモードではブラウザ（IndexedDB）に、 API モードではアプリが接続しているバックエンドのデータベースに 保存されます。
     - そのため、サーバーモードでは、 オフラインで学習した後、アプリが再び接続がある状態で動作し、 変更を送信し終えてから、バックアップを作成してください。
@@ -1226,7 +1256,6 @@ statements:
     - その際、運営者のサーバーは関与しません。
     - それがどの場合で、 何が送信されるかは、プライバシーポリシー に記載されています。
     - それ以外に、これらのドキュメントページは他のサーバーから何も読み込み ません。
-    - どちらのモードでも、データはあなたのデバイスを離れません。
     - どちらも、セットの出発言語、対象言語、レベルも送信します。
     - どのストレージモードが 設定されているかに応じて、ローカルまたは FastAPI バックエンドに 保存されます。
     - どのモードも、テレメトリ、アナリティクス、あなたのメッセージを第三者に 送信しません。
@@ -1266,7 +1295,6 @@ statements:
     - サーバーモードはここで入力したキーをすべてこのファイルに 保存するので、保存後の行にはこのバッジが表示されます。
     - サーバーモード（デスクトップアプリ）では Perplexity も使えます （ブラウザからは Perplexity を直接呼び出せません）。
     - サーバーモード（デスクトップランチャーのデフォルト）。
-    - サーバーモード： FastAPI バックエンドの SQLite ブラウザモード： ブラウザの IndexedDB（Dexie）
     - システムは 中央サーバーには何も送信しません。
     - セット、 レッスン、進捗は、ブラウザではなくアプリ自身のバックエンドに 保存されます。
     - セット、 進捗、自分で作成した演習はブラウザ内に、現在のアドレスに 結び付いて保存されます。
@@ -1300,7 +1328,6 @@ statements:
     - メッセージを送信
     - リポジトリとして共有 - セット全体をコンテンツリポジトリ形式で、あなたの GitHub リポジトリ（まだなければ作成されます）に 1 つのコミットで送ります。
     - リポジトリとして共有は、セット全体をあなたのリポジトリに送ります。
-    - レイアウトをリセット - 自動レイアウトを復元し、ドラッグした 位置を消去します（位置はユーザーごとにブラウザのストレージに保存 されています）。
     - レッスンの最大サイズ*と*ダッシュボードの一時停止中のレッスン*はこのブラウザに 保存され、サーバーモードとローカルモードの両方に適用されます。
     - レッスンの進捗と 音声録音のうち、オフライン中に生じたものは、アプリが送信するまで このブラウザ内で待機します。
     - レッスンをアップロードしています...
@@ -1328,14 +1355,12 @@ statements:
     - 学習セッションでは入力欄 に、発音練習ではお客様の試行に入り、お客様が送信するとお客様の AI プロバイダーに送られます。
     - 対応する プロバイダーは Anthropic Claude、OpenAI GPT、Google Gemini で、さらに サーバーモード（デスクトップアプリ）では Perplexity も使えます（ブラウザ版は Perplexity を直接呼び出せません）。
     - 押すと、 レポートが入力済みの GitHub の Issue フォームが開くため、GitHub は その時点で、Issue を送信する前からレポートを受け取ります。
-    - 拡張タイプ作成ウィザードが、 ディクテーション用の音声ファイルアップロードを含む 5 つの拡張 タイプすべてをカバーします。
     - 接続がない状態で保存したレッスンの進捗と音声録音は、アプリが バックエンドへ送るまでこのブラウザで待機します。
     - 接続を確認して、もう一度送信してください。
     - 時間切れになると連続記録が途切れ、ハートを1つ失いますが、問題は開いたままで自動送信はされません。
     - 書籍テキストの取り込み：教科書のテキストを貼り付けるか、 書籍ファイル（EPUB、DOCX、TXT、Markdown）をアップロードします。
     - 最近の操作のレポートを作成して開発者に送信できます。
     - 権利を持っているテキスト、または個人利用を目的としたテキストのみを貼り付けるかアップロードしてください。
-    - 機能 | サーバーモード | ブラウザモード | | --- | --- | --- | | カリキュラムの作成 | ✓ | ✓ | | レッスンの編集 | ✓ | ✓ | | git へのエクスポート | ✓ | ✗（サーバー不要） | | 学習リポジトリ | ✓ | 読み取り専用
     - 次の 2 つの方法のどちらかで送ります。
     - 次の AI 呼び出しは新しいプロバイダーの プラグイン（サーバーモード）または新しいプロバイダーの HTTP クライアント （ローカルモード）を経由します。
     - 独自のサーバーは 一切必要ありません。
@@ -1350,7 +1375,6 @@ statements:
     - 複数のレッスンを含むセットでは、アプリがファイルをダウンロードして GitHub のアップロードページを開くので、あなたがそこへファイルをドラッグします。
     - 視覚的に区切られた最後のエリア：すべてリセットはすべてのデータを削除します （サーバーモードではバックエンド上、ブラウザモードではこのブラウザ内）。
     - 評価を送信
-    - 読み取ったコードが誰かを 黙って不安定なテスト版へ送ることがないようにするためです。
     - 送信
     - 送信される内容： チェックでは、セットのカード（カードごとに ID、表面、 裏面、メモ）と、セットのソース言語、ターゲット言語、レベルが、あなたの AI プロバイダーに送信されます。
     - 送信後、アプリは 2 つの道を提示します。
@@ -1413,7 +1437,27 @@ statements:
     - 파일 업로드
     - 프로젝트 내용, 비밀번호, API 키는 절대 전송되지 않습니다.
   pt:
-    approved: []
+    approved:
+    - text: (É a imagem inversa de usar uma dica, que encurta o intervalo.) Este bónus aplica-se em ambos os modos de armazenamento, por isso quem usa apenas o browser recebe o mesmo agendamento.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Describes the review schedule, which is the same in both storage modes; nothing leaves the device through it.
+    - text: 'A PWA pública corre no modo Local: no seu browser são armazenados, entre outras coisas, o seu progresso, as suas estatísticas, as suas definições e as suas chaves de API.'
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Privacy policy, data in your browser.
+    - text: A análise envia a conversa ao teu fornecedor de IA.
+      basis: 'Owner''s word 2026-12-29 (#3830). Privacy policy, AI features with your own key: the conversation goes to the chosen provider.'
+    - text: As tuas chaves ficam guardadas localmente no teu dispositivo.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Privacy policy, data in your browser; with the desktop app the keys are in secrets.yaml on the machine that runs the backend.
+    - text: Cola a conversa em Análise rápida e clica em Analisar, ou carrega um chat exportado em Enviar um arquivo e analisa-o na página que se abre.
+      basis: 'Owner''s word 2026-12-29 (#3830). Privacy policy, AI features with your own key: analyzing imported conversations.'
+    - text: 'Dois modos de armazenamento: local-first (tudo no IndexedDB do browser, as chamadas de IA vão diretas ao fornecedor) ou o backend da aplicação de ambiente de trabalho (FastAPI com SQLite).'
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The two storage modes, see architecture.md, dual storage; in the browser the AI calls go to the chosen provider.
+    - text: Enviar - abre o menu de partilha do sistema.
+      basis: Owner's word 2026-12-29 (#3830). The app hands the file to the device's own share menu, and only on the click; it sends nothing itself.
+    - text: Milhares de testes automatizados no backend, nos plugins e no frontend (Vitest), além de uma suite Playwright de smoke e de verificação de lançamento em modo Dexie 11 idiomas de interface, todos totalmente traduzidos (DE / EL / EN / ES / FR / HI / ID / JA / KO / PT / TR) Plugins para assessment, session, tracking, tools, gamification, anki, notebooklm, learning-repo, content-loader e missions, além de um por fornecedor de IA (Anthropic, OpenAI, Gemini, Perplexity) Conjuntos de conteúdo incluídos em vários idiomas de conteúdo e domínios - o navegador de conjuntos na aplicação mostra o inventário atual Um único modelo de domínio SQLAlchemy ( ), sincronizado tabela a tabela ( ) 2 modos de armazenamento (IndexedDB local / backend FastAPI), além da camada do launcher de desktop Licença MIT
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Feature list; it names the two storage modes.
+    - text: Outra pessoa passa-te uma lição com Exportar, Exportar como conjunto ou Enviar (ver Minhas lições).
+      basis: Owner's word 2026-12-29 (#3830). Describes the three buttons that make a file the learner passes on themselves; the app sends nothing itself.
+    - text: Se usas o modo de armazenamento no browser, mudar a porta muda também o sítio onde estão os teus dados - vê Mudar a porta antes de o fazeres.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The browser keeps its storage per address, and the port is part of the address.
     unreviewed:
     - '"Preparar envio" (Configurações > Dados > Registe o seu repositório) consulta em o estado mais recente do repositório que indicar, com o token desse repositório, se o tiver guardado.'
     - A Anthropic, segundo as próprias condições contratuais, baseia as transferências para países terceiros nas cláusulas-tipo de proteção de dados adotadas pela Comissão Europeia (artigo 46.º, n.º 2, alínea c), do RGPD), e a OpenAI em cláusulas-tipo de proteção de dados ou numa decisão de adequação;
@@ -1462,7 +1506,6 @@ statements:
     - 'Cada mensagem que envia desencadeia até três chamadas de IA:'
     - Cada pedido inclui a sua chave, o seu endereço IP e os habituais dados do browser, incluindo a origem do pedido ( ).
     - 'Chat de sessão baseado em assistant-ui: respostas transmitidas token a token, renderização de Markdown, temas e localização completa.'
-    - 'Cinco blocos só de leitura: Versão (versão canónica do , hash de construção, data de construção), Sistema (modo de armazenamento, diretório de dados, caminho da BD no modo Servidor, Python + informações da plataforma), Créditos (autor, reconhecimentos de dependências), Apoie o desenvolvimento (ligações para Liberapay / GitHub Sponsors / Ko-fi), Licença e recursos (ligação MIT, repositório, documentação, rastreador de problemas).'
     - Clicar no conjunto para o descarregar - fica guardado em cache local (sistema de ficheiros no modo backend, IndexedDB no modo apenas navegador).
     - Cole ou envie apenas textos sobre os quais você tem direitos ou destinados a uso pessoal.
     - Cole ou envie uma conversa com o ChatGPT, Claude ou Gemini e obtenha insights de aprendizado na hora.
@@ -1484,7 +1527,6 @@ statements:
     - Desses dados, o administrador só recebe o que você lhe enviar por iniciativa própria, e outros recebem partes deles só quando uma funcionalidade precisa delas, por exemplo o seu fornecedor de IA, quando utiliza a IA com a sua própria chave, ou o GitHub, quando a aplicação pergunta por iniciativa própria se há conteúdos novos.
     - Disponível apenas no modo de armazenamento do navegador.
     - Do que é criado offline, só entra no backup o que já chegou ao servidor;
-    - 'Dois modos de armazenamento: local-first (tudo no IndexedDB do browser, as chamadas de IA vão diretas ao fornecedor, sem necessidade de servidor) ou modo servidor (backend FastAPI com SQLite, vários dispositivos).'
     - Ele filtra instantaneamente (com debounce, contra o catálogo armazenado localmente em cache) por títulos de conjuntos, descrições, domínio, títulos de lições, frente e verso de cartões, bem como etiquetas.
     - Em cache. O relatório é guardado localmente (IndexedDB) e mostrado de novo na vez seguinte sem voltar a pagar.
     - Em cada pedido, o GitHub trata o endereço IP do seu dispositivo e os habituais dados de ligação (hora, ficheiro solicitado, tipo de browser);
@@ -1520,7 +1562,6 @@ statements:
     - Modo de armazenamento no browser (a opção que se pode ativar em Configurações > Geral > Modo de armazenamento, e o modo que a versão web pública usa).
     - Modo servidor (a predefinição do launcher de desktop).
     - Mostrar botão do microfone - adiciona um botão de microfone à entrada da Sessão que capta a fala e preenche a área de texto com transcrições provisórias antes de enviar.
-    - Método | Núcleo | | --- | --- | | Dedutivo | Regra → aplicação | | Indutivo | Exemplos → regra | | Baseado em erros | Erro → compreensão | | Dialógico | Conversa → clareza | | Contextual | Situação → transferência | | Adaptativo por IA | Histórico → seleção dinâmica
     - Na página do GitHub que acabou de abrir, arraste o arquivo para a área de upload e clique em "Propose changes" - o GitHub cria o pull request para você.
     - Na versão de navegador, a sessão fica no passo 7;
     - 'Na versão do navegador, a sessão fica no passo 7: o auto-loop só funciona na aplicação de desktop.'
@@ -1536,7 +1577,6 @@ statements:
     - No modo Servidor os seus dados de aprendizagem ficam na base de dados SQLite que o backend FastAPI gere.
     - No modo Servidor, os dados estão em SQLite no host do backend.
     - No modo apenas browser podes escolher diretamente um local de gravação através da File System Access API ("Guardar no disco");
-    - No modo de armazenamento Local (Navegador) a área continua visível, mas, em vez de controlos, mostra o aviso "Disponível apenas com o aplicativo para desktop." A versão web pública usa sempre este modo de armazenamento, também como aplicação web instalada;
     - No modo de armazenamento Servidor da aplicação de desktop, a área mostra campos para o host e a porta e o botão "Gerar código de pareamento".
     - 'No modo servidor, a aplicação guarda neste browser o que é criado offline: até 50 alterações ao progresso de lições e às gravações de voz;'
     - 'No modo servidor, suas chaves não podem ser exportadas: são gerenciadas criptografadas no servidor.'
@@ -1553,7 +1593,6 @@ statements:
     - O Adaptive Learner não envia nenhum deles para qualquer serviço de análise ou telemetria de terceiros.
     - O Adaptive Learner não tem nenhum servidor do administrador.
     - O Adaptive Learner pode guardar todo o teu estado de aprendizagem num único ficheiro e restaurá-lo noutro dispositivo, numa instalação nova ou após uma mudança de browser.
-    - O Anki + NotebookLM são agora de primeira classe com exportações integradas (sem transferência manual).
     - O GitHub está certificado ao abrigo do Quadro de Privacidade de Dados UE-EUA (EU-US Data Privacy Framework), pelo que a transferência para os EUA está abrangida por uma decisão de adequação (artigo 45.º do RGPD).
     - O GitHub recebe o seu endereço IP, os habituais dados do browser (tipo e versão do browser, sistema operativo, idioma), em regra a origem do pedido ( ) e o caminho do ficheiro solicitado.
     - 'O GitHub recebe o token, o seu endereço IP, os habituais dados do browser, os nomes dos repositórios e ficheiros e tudo o que partilha ou exporta: a lição ou os ficheiros do conjunto, a mensagem de commit, o título e a descrição do pull request com os dados da lição, a entrada do registo e, se o indicar, o seu nome como autor ou autora.'
@@ -1578,7 +1617,6 @@ statements:
     - 'O que é enviado: A verificação envia ao seu fornecedor de IA os cartões do conjunto (de cada cartão, o seu identificador, frente, verso e notas), juntamente com o idioma de origem, o idioma de destino e o nível do conjunto;'
     - 'O reconhecimento é feito pelo browser, não pela aplicação: o Google Chrome envia para isso, entre outras coisas, a gravação e o idioma escolhido a um serviço da Google ( );'
     - O relatório consta do endereço dessa página, pelo que o GitHub o recebe logo que o separador se abre, antes de enviar lá o que quer que seja.
-    - O separador Sobre tem uma entrada Compartilhar o app que mostra um código QR digitalizável do URL público da aplicação, com ações de copiar / transferir PNG / partilha nativa - prático para levar a aplicação para um telemóvel.
     - O seu browser envia então os pedidos diretamente a esse fornecedor;
     - O sistema não envia nada para um servidor central.
     - O texto que escreve nestes conteúdos também é enviado e pode ser, em si, pessoal.
@@ -1590,7 +1628,6 @@ statements:
     - 'Os dados só saem do seu dispositivo nos seguintes casos, descritos em pormenor mais abaixo:'
     - Os downloads são armazenados localmente e funcionam offline após a primeira transferência.
     - Os vídeos e as imagens dos conteúdos de aprendizagem ou das respostas da IA que remetem para outros servidores também são mostrados pela aplicação como ligação;
-    - Pacote ZIP NotebookLM - Página de Progresso → Transferir pacote de estudo.
     - Para notas em passos de teoria, o pedido é enviado sem o JSON do exercício;
     - Para um repositório privado, envie o URL e um token apenas de leitura separadamente.
     - Por enquanto, a aplicação não consegue sincronizar entre dispositivos em nenhum dos dois modos de armazenamento (ver Dados > Sincronização).
@@ -1598,17 +1635,14 @@ statements:
     - 'Preparar envio: a aplicação consulta o commit atual do repositório, corre a mesma verificação técnica que ao ligar um repositório, lê os pares de idiomas do do repositório e mostra a entrada de diretório pronta.'
     - Prepare um relatório das suas ações recentes para enviar ao desenvolvedor.
     - Quando abre a aplicação e estas páginas, o GitHub, enquanto prestador de alojamento, trata, entre outras coisas, o seu endereço IP.
-    - Quando está no ramo Latest, a partilha oferece o URL de pré-visualização apenas como ligação - sem código QR - juntamente com um aviso de instabilidade, para que um código digitalizado nunca envie alguém silenciosamente para a versão de teste instável.
     - Quando resolveu algo corretamente, a IA ainda assim explica o princípio por trás disso — para que o sucesso se torne transferível.
     - Quando se usa o modo de armazenamento no browser e a porta já foi mudada, os dados estão à espera no endereço antigo.
     - Quanto à transferência para os EUA, ver acima.
-    - Repor disposição - restaura a disposição automática e apaga as posições arrastadas (guardadas por utilizador no armazenamento do navegador).
     - 'Repositório de aprendizagem: artefactos Markdown por projeto (README, estatísticas, folha de consulta, roadmap), descarregáveis como ZIP ou com commit via git no modo servidor.'
     - 'Repositórios federados: ligar vários repositórios de conteúdo próprios ou de terceiros (repos privados via token), uma secção de repositórios recomendados e badges de confiança por fonte.'
     - Resultado copiado para a área de transferência
     - Se enviar um e-mail ao administrador, os seus dados são armazenados para tratar o pedido (artigo 6.º, n.º 1, alíneas b) e f), do RGPD) e eliminados assim que o pedido estiver resolvido e não se aplique nenhuma obrigação legal de conservação.
     - Se instalar o Adaptive Learner por conta própria (desktop launcher ou Docker), opera a aplicação no seu próprio dispositivo e o administrador destas páginas só recebe o que você lhe enviar por iniciativa própria, por exemplo uma lição partilhada ou um relatório de erro.
-    - Seis métodos de aprendizagem em vez de um único percurso linear Ciclo de 7 passos que estrutura cada sessão de aprendizagem Avaliador de duplo prompt que avalia a compreensão em tempo real Funciona offline - o armazenamento Dexie mantém tudo localmente no navegador Sem lock-in de fornecedor - usa Anthropic, OpenAI ou Gemini (e Perplexity na aplicação de ambiente de trabalho) com a sua própria chave de API Privacidade primeiro - os seus dados ficam no seu dispositivo
     - Sem analytics, sem rastreadores de terceiros.
     - Sem comparação com outros utilizadores - está sozinho nos seus dados (modo Local) ou sozinho com o backend (modo Servidor).
     - Sem ligação ao servidor.
@@ -1650,7 +1684,6 @@ statements:
     - 'ao abrir, transferir ou atualizar um conjunto, as respetivas lições e imagens, ao abrir a página "Conteúdo", o catálogo: repositórios recomendados, índices de pesquisa, listas de multimédia e de livros, e capas de livros, no final de cada lição, a lista de multimédia complementar, quando adiciona ou verifica um repositório, resgata um código de convite ou abre uma ligação partilhada para um conjunto, um convite ou um repositório, os ficheiros necessários para isso.'
     - as secções acima descrevem quando os dados saem do seu dispositivo.
     - as transcrições provisórias preenchem a área de texto para que possa rever antes de enviar.
-    - baseado em regras - transferência vs.
     - como as transferir está descrito na página Definições, na secção "Exportação cifrada de chaves (.alk)".
     - como em cada pedido, entre outras coisas, o seu endereço IP e a sua chave de API.
     - como transferir as chaves de API está descrito em Exportação cifrada de chaves (.alk), mais abaixo.
@@ -1676,7 +1709,23 @@ statements:
     - É aqui que o modo Servidor guarda todas as chaves que introduz nesta página, por isso depois de Guardar a linha mostra este emblema.
     - É guardado apenas onde o colocares - nada é enviado para um servidor.
   tr:
-    approved: []
+    approved:
+    - text: Anahtarların cihazında yerel olarak saklanır.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Privacy policy, data in your browser; with the desktop app the keys are in secrets.yaml on the machine that runs the backend.
+    - text: Analiz, konuşmayı yapay zeka sağlayıcına gönderir.
+      basis: 'Owner''s word 2026-12-29 (#3830). Privacy policy, AI features with your own key: the conversation goes to the chosen provider.'
+    - text: Başka bir öğrenen bir dersi Dışa aktar, Set olarak dışa aktar ya da Gönder ile iletir (bkz.
+      basis: Owner's word 2026-12-29 (#3830). Describes the three buttons that make a file the learner passes on themselves; the app sends nothing itself.
+    - text: 'Binlerce otomatik test: arka uç, eklentiler ve ön uç (Vitest), ayrıca Playwright duman testi ve Dexie modu sürüm kapısı paketi 11 arayüz dili, tamamı çevrilmiş (DE / EL / EN / ES / FR / HI / ID / JA / KO / PT / TR) Eklentiler: değerlendirme, oturum, izleme, araçlar, oyunlaştırma, anki, notebooklm, learning-repo, content-loader ve görevler, ayrıca her yapay zeka sağlayıcısı için bir tane (Anthropic, OpenAI, Gemini, Perplexity) Birden çok içerik dili ve alanında uygulamayla gelen içerik setleri - güncel içeriği uygulamadaki Set Tarayıcısı gösterir Tek bir SQLAlchemy alan modeli ( ), tablo tablo senkronize edilir ( ) 2 depolama modu (Yerel IndexedDB / FastAPI arka ucu), ayrıca masaüstü başlatıcının katmanı MIT lisanslı'
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Feature list; it names the two storage modes.
+    - text: Gönder - sistemin paylaşım menüsünü açar.
+      basis: Owner's word 2026-12-29 (#3830). The app hands the file to the device's own share menu, and only on the click; it sends nothing itself.
+    - text: 'Herkese açık PWA Yerel modda çalışır: Tarayıcınızda başka şeylerin yanı sıra öğrenme ilerlemeniz, istatistikleriniz, ayarlarınız ve API anahtarlarınız saklanır.'
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. Privacy policy, data in your browser.
+    - text: Tarayıcı depolama modunu kullanıyorsan, portu değiştirmek verilerinin nerede durduğunu da değiştirir - bunu yapmadan önce Portu değiştirme sayfasına bak.
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The browser keeps its storage per address, and the port is part of the address.
+    - text: 'İki depolama modu: önce yerel (her şey tarayıcı IndexedDB''sinde, yapay zeka çağrıları doğrudan sağlayıcıya gider) ya da masaüstü uygulamasının arka ucu (SQLite''lı FastAPI).'
+      basis: Owner's word 2026-12-29 (#3830). Same statement as in the English help. The two storage modes, see architecture.md, dual storage; in the browser the AI calls go to the chosen provider.
     unreviewed:
     - '"Gönderimi hazırla" (Ayarlar > Veri > Deponuzu kaydedin), belirttiğiniz deponun son durumunu, kaydettiyseniz o deponun belirteciyle üzerinden sorgular.'
     - (3.) ile birlikte bir düzeltme, aktarılabilir bir kurala dönüşür.
@@ -1693,8 +1742,6 @@ statements:
     - Başka yapay zekâ özellikleri de sağlayıcınıza veri gönderir, örneğin içe aktarılan bir sohbetin analizi.
     - Beceri farklı bir yüzey formuna aktarılmayacak.
     - Belirteç tarayıcınızda saklanır ve yalnızca GitHub'a gönderilir.
-    - 'Beş salt okunur blok: Sürüm ( ''dan kanonik sürüm, derleme karması, derleme tarihi), Sistem (depolama modu, veri dizini, Sunucu modunda veritabanı yolu, Python + platform bilgisi), Katkılar (yazar, bağımlılıklara teşekkür), Geliştirmeyi destekle (Liberapay / GitHub Sponsors / Ko-fi bağlantıları), Lisans ve kaynaklar (MIT bağlantısı, depo, belgeler, sorun takipçisi).'
-    - 'Binlerce otomatik test: arka uç, eklentiler ve ön uç (Vitest), ayrıca Playwright duman testi ve Dexie modu sürüm kapısı paketi 11 arayüz dili, tamamı çevrilmiş (DE / EL / EN / ES / FR / HI / ID / JA / KO / PT / TR) Eklentiler: değerlendirme, oturum, izleme, araçlar, oyunlaştırma, anki, notebooklm, learning-repo, content-loader ve görevler, ayrıca her yapay zeka sağlayıcısı için bir tane (Anthropic, OpenAI, Gemini, Perplexity) Tek bir SQLAlchemy alan modeli ( ), tablo tablo senkronize edilir ( ) 2 depolama modu (Yerel IndexedDB / FastAPI arka ucu), ayrıca masaüstü başlatıcının katmanı MIT lisanslı'
     - Bir şeyi doğru çözdüğünüzde de yapay zeka arkasındaki ilkeyi açıklar — böylece başarı aktarılabilir hale gelir.
     - Biraz bekle ya da kotanı kontrol et, sonra tekrar gönder.
     - Birinci sınıf gönderilen entegrasyonlar
@@ -1723,10 +1770,8 @@ statements:
     - Değiştirilen cevap için {count} tekrar kartı aktarıldı.
     - Diğer kullanıcılarla karşılaştırma yok - Yerel modda verilerinizle tek başınıza, Sunucu modunda arka uçla tek başınıza.
     - Dosya tamamen tarayıcıda ayrıştırılır - hiçbir şey bir sunucuya yüklenmez - ve algılanan bölümler bir onay kutusu listesi olarak görünür.
-    - Düzeni sıfırla - otomatik düzeni geri yükler ve sürüklediğin konumları temizler (kullanıcı başına tarayıcı depolamasında kaydedilir).
     - Ek olarak yapay zekâ sağlayıcınız, her yapay zekâ isteğinde olduğu gibi, başka şeylerin yanı sıra IP adresinizi ve API anahtarınızı da alır.
     - Ek olarak {provider} sağlayıcısı, her yapay zekâ isteğinde olduğu gibi, başka şeylerin yanı sıra IP adresinizi ve API anahtarınızı da alır.
-    - Eski düz metin notlar değiştirilmeden aktarılır.
     - 'Federe repository''ler: birden çok kendi ya da üçüncü taraf içerik reposu bağlanabilir (özel repolar belirteçle), önerilen repolar bölümü ve kaynak başına güven rozetleri.'
     - 'Gamification de eşitlenmiştir: Yalnızca tarayıcı modunda, tamamlanan dersler için sunucu modundaki ile aynı XP ve ders rozetlerini kazanırsın - yıldız, Streak ve rozet mantığı TypeScript''e taşınmış ve aynı altın değerlere karşı güvence altına alınmıştır.'
     - Geliştiriciye göndermek için son işlemlerinizin bir raporunu hazırlayın.
@@ -1822,9 +1867,7 @@ statements:
     - Yapay zekâ içerik denetimi denetlediği setin kartlarını (her kartın tanımlayıcısını, ön yüzünü, arka yüzünü ve notlarını) gönderir.
     - Yapay zekâ özellikleri isteklerinizi kendi anahtarınızla doğrudan seçtiğiniz sağlayıcıya gönderir.
     - Yedekleme ve geri yükleme her iki depolama modunda da çalışır - sunucu (API) ve yalnızca tarayıcı (Dexie/IndexedDB).
-    - Yerel (Tarayıcı) depolama modunda alan görünür kalır, ancak denetimler yerine "Yalnızca masaüstü uygulamasıyla kullanılabilir." bildirimini gösterir.
     - Yerel IP / sunucu
-    - Yerel mod (her şey tarayıcınızda, Anthropic / OpenAI / Gemini'ye doğrudan yapay zeka çağrıları) ile Sunucu modu (FastAPI arka ucu) arasında geçiş yapın.
     - Yerel modda tarayıcınız verilerinizi kendi cihazınızda (IndexedDB ve localStorage içinde) saklar;
     - Yerel modda veriler IndexedDB'de yaşar ve site verilerini temizlemediğiniz sürece tarayıcı yeniden yüklemelerinde hayatta kalır.
     - Yerel öncelikli seçenek - Yerel modda tarayıcınız başka şeylerin yanı sıra öğrenme ilerlemenizi, istatistiklerinizi ve ayarlarınızı saklar;
@@ -1841,7 +1884,6 @@ statements:
     - bu yüzden sunucu modunda yedeği ancak uygulama çevrimdışı öğrenmenin ardından yeniden bağlantıyla çalışıp değişiklikleri aktarabildikten sonra oluştur, daha önce değil.
     - bunlar arasında başka şeylerin yanı sıra ilerlemeniz, içe aktarılan sohbetler ve API anahtarları ile GitHub token'ı dahil ayarlarınız bulunur ve işletmeciye ait bir sunucu kullanılmaz.
     - bunlar tarayıcınızda saklanır.
-    - böylece taranan bir kod hiç kimseyi sessizce kararsız test sürümüne göndermez.
     - deposuna gönderdikleriniz, GitHub kullanıcı adınızı ve belirttiyseniz yazar adınızı gösteren herkese açık bir pull request olur.
     - diğer tarayıcılar da kaydı üreticilerinin bir hizmetine gönderebilir.
     - diğerlerinin ilerlemesi aktarılmaz.
@@ -1868,7 +1910,6 @@ statements:
     - Öğrenme içeriklerindeki veya yapay zekâ cevaplarındaki, başka sunuculara işaret eden videoları ve görselleri de uygulama bağlantı olarak gösterir;
     - Öğrenme verilerin yerel kalır;
     - 'Üç araç, harici öneri yerine yerleşik dışa aktarma olarak gönderilir:'
-    - 'İki depolama modu: önce yerel (her şey tarayıcı IndexedDB''sinde, yapay zeka çağrıları doğrudan sağlayıcıya gider, sunucu gerekmez) ya da sunucu modu (SQLite''lı FastAPI arka ucu, çoklu cihaz).'
     - İkisi de ayrıca setin kaynak dilini, hedef dilini ve seviyesini gönderir.
     - İndirme, seti yerel önbelleğine kopyalar (yalnızca tarayıcı modunda IndexedDB, sunucu modunda dosya sistemi önbelleği);
     - 'İstemi kopyala, köşeli parantezlerdeki sözcükleri değiştir ve gönder:'

@@ -12,31 +12,31 @@
  */
 
 export type UnlockCondition =
-    | {kind: "default"}
-    | {kind: "level"; level: number}
-    | {kind: "badge"; badgeKey: string}
-    | {kind: "xp"; cost: number};
+  | { kind: "default" }
+  | { kind: "level"; level: number }
+  | { kind: "badge"; badgeKey: string }
+  | { kind: "xp"; cost: number };
 
 export interface UnlockContext {
-    level: number;
-    earnedBadgeKeys: ReadonlySet<string>;
-    purchased: ReadonlySet<string>;
+  level: number;
+  earnedBadgeKeys: ReadonlySet<string>;
+  purchased: ReadonlySet<string>;
 }
 
 /** Whether the item ``id`` guarded by ``unlock`` is available in ``ctx``. */
 export function isUnlocked(
-    id: string,
-    unlock: UnlockCondition,
-    ctx: UnlockContext,
+  id: string,
+  unlock: UnlockCondition,
+  ctx: UnlockContext,
 ): boolean {
-    switch (unlock.kind) {
-        case "default":
-            return true;
-        case "level":
-            return ctx.level >= unlock.level;
-        case "badge":
-            return ctx.earnedBadgeKeys.has(unlock.badgeKey);
-        case "xp":
-            return ctx.purchased.has(id);
-    }
+  switch (unlock.kind) {
+    case "default":
+      return true;
+    case "level":
+      return ctx.level >= unlock.level;
+    case "badge":
+      return ctx.earnedBadgeKeys.has(unlock.badgeKey);
+    case "xp":
+      return ctx.purchased.has(id);
+  }
 }

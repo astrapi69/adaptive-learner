@@ -21,7 +21,7 @@
  * setViewportDiagnosticEnabled(true); // overlay appears at once
  */
 
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "adaptive-learner.vv_diag";
 const EVENT_NAME = "adaptive-learner:vv-diag-changed";
@@ -82,7 +82,7 @@ export function setViewportDiagnosticEnabled(value: boolean): void {
     /* localStorage unavailable — best effort */
   }
   if (typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent(EVENT_NAME, {detail: {value}}));
+    window.dispatchEvent(new CustomEvent(EVENT_NAME, { detail: { value } }));
   }
 }
 
@@ -143,7 +143,7 @@ export function setVvPanelVisible(value: boolean): void {
     /* localStorage unavailable — best effort */
   }
   if (typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent(PANEL_EVENT, {detail: {value}}));
+    window.dispatchEvent(new CustomEvent(PANEL_EVENT, { detail: { value } }));
   }
 }
 
@@ -194,7 +194,7 @@ function readFabPosition(): VvFabPosition {
  * which corner it sits in (#2799). Re-renders on either setter and on
  * cross-tab storage changes.
  */
-export function useVvFab(): {enabled: boolean; position: VvFabPosition} {
+export function useVvFab(): { enabled: boolean; position: VvFabPosition } {
   const [enabled, setEnabled] = useState<boolean>(() => readFabEnabled());
   const [position, setPosition] = useState<VvFabPosition>(() =>
     readFabPosition(),
@@ -222,7 +222,7 @@ export function useVvFab(): {enabled: boolean; position: VvFabPosition} {
     };
   }, []);
 
-  return {enabled, position};
+  return { enabled, position };
 }
 
 /** Imperative setter for the fab Settings toggle (#2799). */
@@ -234,7 +234,7 @@ export function setVvFabEnabled(value: boolean): void {
     /* localStorage unavailable — best effort */
   }
   if (typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent(FAB_EVENT, {detail: {value}}));
+    window.dispatchEvent(new CustomEvent(FAB_EVENT, { detail: { value } }));
   }
 }
 
@@ -247,6 +247,6 @@ export function setVvFabPosition(value: VvFabPosition): void {
     /* localStorage unavailable — best effort */
   }
   if (typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent(FAB_EVENT, {detail: {value}}));
+    window.dispatchEvent(new CustomEvent(FAB_EVENT, { detail: { value } }));
   }
 }

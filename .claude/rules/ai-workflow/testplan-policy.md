@@ -20,6 +20,8 @@ Both language versions stay in sync; updating one without the other is an incomp
 
 - **"Testplan update wasn't explicitly requested" is NOT a valid reason to skip it.** Exactly like PR-PFLICHT: the obligation is implicit in the change itself. A feature the QA-Tester cannot find in the test plan is a feature that never gets manually verified — it silently drops out of every release-gate walk-through (Visual-Device-Check, launch-readiness runs like #1087).
 
+- **A case that running tests cover in full goes to the page "Cases checked by a test"** (`docs/manual-tests/automated/`, DE + EN) and names them; the plan for people takes only what needs a person (#4357). Partly covered counts as not covered.
+
 - **Same-PR is the default.** If the testplan delta would genuinely blow up the PR's scope (e.g. a large feature landing in slices), the fallback is an IMMEDIATE, referenced follow-up: leave a comment on issue #1087 (the manual-test-plan umbrella) listing the pending testplan additions, and reference that comment from the feature PR. A silent "later" without the #1087 comment is not the fallback — it is exactly the gap this rule closes.
 
 ## Checkpoint IDs

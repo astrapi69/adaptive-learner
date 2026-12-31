@@ -46,14 +46,14 @@ Bu yalnızca uygun değil - her adım bir öncekine bağlıdır:
 
 Atlanan her adımın bir bedeli vardır:
 
-- **Girdiyı atlarsanız**: hiç açıklanmamış bir şeyi uygulamaya
+- **Girdiyi atlarsanız**: hiç açıklanmamış bir şeyi uygulamaya
   çalışırsınız. Genellikle çırpınmak gibi hissettirir.
 - **Denemeyi atlarsanız**: kuralı okur ve anladığınızı varsayarsınız.
   Aylarca sonra anlamadığınızı göreceksiniz.
 - **Hatayı atlarsanız**: yapay zekanın teşhis edebileceği bir hata
   üretmezsiniz. Öğrenme damlaya damlaya azalır.
 - **Geri bildirimi atlarsanız**: bir hata aldınız ama açıklamayı
-  işlemdiniz. Bir sonraki oturumda aynı hatayı yapacaksınız.
+  işlemediniz. Bir sonraki oturumda aynı hatayı yapacaksınız.
 - **Uyumu atlarsanız**: geri bildirime başınızla onay verdiniz ama
   zihinsel modelinizi gerçekten değiştirmediniz. Bir sonraki Deneme
   bunu ortaya çıkaracak.
@@ -65,11 +65,11 @@ Atlanan her adımın bir bedeli vardır:
 
 Çift istemli yapay zeka değerlendirici, alışverişlerinizi izler ve bilişsel
 bir ritmi atladığınızda mevcut adımda kalmayı önerebilir. "Kal" önerileri
-bunun için vardır - yapay zekanın sinir bozucu olduğundan değil.
+bunun için vardır - yapay zekanın can sıkmak istediğinden değil.
 
 ## Yapay zeka nasıl karar verir
 
-Her `kullanıcı` mesajı + yapay zeka yanıtından sonra, bu sistem isteciyle
+Her `user` mesajı + yapay zeka yanıtından sonra, bu sistem istemiyle
 (özetlenmiş) ikinci bir yapay zeka çağrısı yapılır:
 
 > Alışverişi oku. Öğrenci mevcut döngü adımını tamamladı mı? JSON
@@ -78,7 +78,7 @@ Her `kullanıcı` mesajı + yapay zeka yanıtından sonra, bu sistem isteciyle
 Şema tek bir JSON nesnesi ister; yapay zeka ayrıştırılamaz metin
 döndürürse deterministik +1 yedek devreye girer (7. adımda sınırlanır).
 
-Önerilen_adım şu olabilir:
+suggested_step şu olabilir:
 
 - `current + 1` - normal ilerleme (en yaygın).
 - `current` - kal; öğrencinin burada daha fazla zamana ihtiyacı var.
@@ -126,7 +126,7 @@ gösterir.
 
 > Tarayıcı sürümünde oturum 7. adımda kalır: otomatik döngü yalnızca masaüstü uygulamasında çalışır. 7. adıma ulaştığınızda oturum sayfası bunu belirtir.
 
-7. adım artık bir çıkmaz sokak değildir. Adım değerlendirici sizi
+Yedinci adım artık bir çıkmaz sokak değildir. Adım değerlendirici sizi
 `advance=true` ile 7. adıma taşıdıktan sonra, üçüncü bir yapay zeka
 çağrısı - konu-geçiş değerlendirici - konunun bütünleştirilip
 bütünleştirilmediğini ve yeni bir döngüye başlanıp başlanmaması
@@ -152,16 +152,16 @@ Oturum başına `max_cycles=5` sabit sınırı sonsuz döngüleri önler.
 Deterministik bir yedek, yapay zeka / ayrıştırma hatasında
 7'de-sınırla davranışını korur.
 
-Sohbet, döngü geçişlerini oturum geçmişinde kesik kenarlı "Döngü N"
-kartları olarak gösterir. Derecelendirme iletişim kutusu, `cycle_count > 1`
+Yeni bir döngüde sohbet, özeti ve sonraki konuyu asistanın bir mesajı
+olarak gösterir. Derecelendirme iletişim kutusu, `cycle_count > 1`
 olduğunda çok döngülü yolculuğu özetler.
 
 ## Paralel döngü sınırı değerlendirmesi
 
-6. → 7. adım geçişinde hem adım değerlendirici hem de konu-geçiş
+Altıncı adımdan yedinciye geçişte hem adım değerlendirici hem de konu-geçiş
 değerlendirici `asyncio.gather` (`session.yaml`'da `async_evaluation: true`)
 aracılığıyla eş zamanlı olarak tetiklenir. Bu, döngü sınırında ~T₂
-gecikmesini ortadan kaldırır.
+kadar gecikme kazandırır.
 
 Mesaj yanıtı, `timings` bloğunda şunları taşır: `learning_ms` /
 `evaluation_ms` / `topic_transition_ms` / `total_ms` /

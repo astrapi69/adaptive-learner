@@ -10,15 +10,15 @@ olmadan da tamamen aynı şekilde çalışır ve bir günü kaçırmak için
 
 ## Nasıl çalışırlar
 
-- Günde en fazla **3 görev** alırsınız; bunlar Gösterge
-  Tablosunda seriniz ile rozetleriniz arasında gösterilir.
+- Günde en fazla **3 görev** alırsınız; bunlar Pano'nun
+  **Görevler** sekmesinde, rozetlerinizin üzerinde gösterilir.
 - Görevler, uygulamayı 15-30 dakika kullanan herkes için
   **ulaşılabilir** olacak şekilde tasarlanmıştır ve zorluk
   **size uyum sağlar**: yeni bir öğrenci nazik "öğrenme" +
   "keşif" hedefleri alır; hata geçmişiniz oluştukça "inceleme"
   ve "ustalık" görevleri de eklenir.
-- **Deterministiktir**: aynı gün cihazlarınız genelinde size
-  aynı görevleri gösterir ve aynı görev arka arkaya iki kez
+- **Deterministiktir**: aynı gün size hep aynı görevleri
+  gösterir ve aynı görev arka arkaya iki gün
   verilmez.
 - **Günlük plan** açıkken (**Ayarlar > Öğrenme > Motivasyon ve
   rutin**, "Panoda günlük plan"), yeni bir günün görevleri bunun
@@ -27,8 +27,8 @@ olmadan da tamamen aynı şekilde çalışır ve bir günü kaçırmak için
   dakika olduğunda bu süre kadar öğrenmek. Bu görevler ertesi gün
   yeniden gelebilir. Bir günün görevleri belirlendikten sonra o
   gün için değişmez.
-- İlerleme, zaten yaptığınız şeylerden otomatik olarak güncellenir
-  - dersleri tamamlamak, öğeleri incelemek, kelimelere ulaşmak.
+- İlerleme, zaten yaptığınız şeylerden otomatik olarak güncellenir:
+  dersleri tamamlamak, öğeleri tekrar etmek, kelimelerde ustalaşmak.
   Bir görev tamamlandığında bonus **XP** kazanırsınız.
 - Yerel gece yarısında tamamlanmamış görevler sessizce sona erer
   ve yenileri atanır.
@@ -41,11 +41,12 @@ olmadan da tamamen aynı şekilde çalışır ve bir günü kaçırmak için
 - günde **kaç tane** olacağını seçme (1-3),
 - bir **zorluk karışımı** seçme - Dengeli (varsayılan), Kolay
   veya Zorlu,
-- taze bir set almak için bugünün görevlerini **sıfırlama**.
+- yeni bir sayı ya da zorluk karışımı daha bugün geçerli olsun diye
+  bugünün görevlerini **sıfırlama**. Ayarlar değişmediyse genellikle
+  aynı görevleri yeniden alırsınız.
 
-## Seri joker'i
+## Görevler ve seriniz
 
-Görev serisini devam ettirip ardından tek bir günü kaçırırsanız,
-zamanla kazanılan bir seri dondurması o bir boşluğu kapatabilir
-ve seriniz devam eder. İkinci bir kaçırılan gün bitirir - ama
-yine de hiçbir ceza yoktur, sadece taze bir başlangıç.
+Görevlerin kendi serisi yoktur. **Öğrenme serinizi** seri dondurmaları
+korur: her 7 seri günü için bir tane kazanırsınız ve en fazla 3 tane
+biriktirebilirsiniz. Bir dondurma, kaçırılan bir günü karşılar.

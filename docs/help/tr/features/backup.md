@@ -14,10 +14,25 @@ Veri** altında bulursun.
 Bir yedek, **eksiksiz bir snapshot'tır**: tüm veri tabloları
 (öğrenme projeleri, oturumlar, ders ilerlemesi, öğe düzeyinde
 hatalar, XP/Streak/Badge ile gamification, görevler, Anki kartları,
-notlar ve daha fazlası) **artı indirdiğin İçerik Setlerin**.
+notlar ve daha fazlası), **kendi ve indirdiğin içerik setlerin** ve
+bir **localStorage snapshot'ı** (katkıların, özel öğrenme yolların ve
+yerel tercihlerin).
+
+### İndirilen setler: eksiksiz veya referans olarak
+
+Kendi setlerin yedeğe her zaman eksiksiz girer. İndirdiğin bir set,
+kaynağı yedek alınırken yanıt veriyor ve seti hâlâ sunuyorsa **referans**
+olarak (kaynağı, adı ve sürümü) girer; yedek geri yüklenirken set yeniden
+indirilir. İndirilen diğer her set eksiksiz girer: kaynağının artık
+sunmadığı set ve kaynağı yanıt vermeyen set, örneğin çevrimdışı olduğun
+için. Dosya küçük kalır ve yeniden indirilemeyecek hiçbir şey eksik olmaz.
+
+İndirilen tüm setleri yedeğe eksiksiz koymak istersen, örneğin internet
+bağlantısı olmayan bir cihaza geçmeden önce, yedeği oluşturmadan önce
+**İndirilen içeriği dahil et** seçeneğini aç.
 
 **Bunlar da dahil:** bağlı içerik repository'leri, kullanılan
-davetler ve Learning Repository'nin açık olup olmadığı.
+davetler ve Öğrenme deposunun açık olup olmadığı.
 Tarayıcı modunda yapay zekâ içerik denetimlerinin sonuçları da yedeğe
 girer, böylece "Yapay zekâ denetimli" rozeti korunur.
 
@@ -25,7 +40,7 @@ girer, böylece "Yapay zekâ denetimli" rozeti korunur.
 
 - özel bir repository'nin erişim token'ı (geri yüklemeden sonra yeniden
   gir);
-- cihaza ait olan Learning Repository klasörü;
+- cihaza ait olan Öğrenme deposu klasörü;
 - sunucu modunda, ders ilerlemesi ve ses kayıtlarından çevrimdışıyken
   oluşup henüz sunucuya ulaşmamış olanlar;
 - önbellekteki arama dizinleri ve medya listeleri, otomatik yedeğin
@@ -43,22 +58,26 @@ bağlantıyla çalışıp değişiklikleri aktarabildikten sonra oluştur, daha
 önce değil.
 
 Dışa aktarmadan önce uygulama, kaydetmeden önce neyin yedekleneceğini
-görmen için bölüm başına veri kümesi sayılarıyla bir **"Yedeğin
-şunları içeriyor…"** önizlemesi gösterir.
+görmen için bölüm başına veri kümesi sayılarıyla bir **"Yedeğiniz
+şunları içeriyor:"** önizlemesi gösterir.
 
 ---
 
 ## Yedek oluşturma
 
 1. **Ayarlar > Veri**'yi aç.
-2. **Yedek oluştur**'a bas.
-3. Yalnızca tarayıcı modunda, File System Access API üzerinden
+2. Yedeğin indirilen tüm setleri eksiksiz taşıması gerekiyorsa
+   **İndirilen içeriği dahil et** seçeneğini aç (varsayılan olarak
+   kapalıdır, yukarıya bak).
+3. **Yedek oluştur**'a bas.
+4. Yalnızca tarayıcı modunda, File System Access API üzerinden
    doğrudan bir kayıt konumu seçebilirsin ("Diske kaydet"); tarayıcı
    bunu desteklemiyorsa uygulama dosyayı bunun yerine indirir.
 
-**Otomatik yedek:** İsteğe bağlı olarak uygulama, hiçbir zaman
-yedeksiz kalmaman için son snapshot'lardan oluşan döngüsel bir halka
-tutar.
+**Otomatik yedek:** Yerel modda uygulama kendiliğinden anlık görüntüler
+oluşturur: her 10 oturumda ya da her 7 günde bir, hangisi önce gelirse.
+En yeni üç tanesini tutar. Varsayılan olarak açıktır ve kapatabilirsin.
+İndirilmiş bir yedeğin yerini tutmaz.
 
 ---
 
@@ -74,6 +93,19 @@ tutar.
 **kalıcı bir hata uyarısı** (Toast) görünür - böylece hiçbir hatayı
 gözden kaçırmazsın. Geliştirici modunda (Ayarlar > Tanılama ve destek), mesaj bir
 GitHub Issue için teknik ayrıntıları içerir.
+
+Yedek, indirilen setleri referans olarak içeriyorsa geri yükleme önce
+biter, ardından uygulama cihaz çevrimiçi olduğu sürece bu setleri
+indirir. Bu cihazda zaten olan bir set yeniden indirilmez. Bir uyarı,
+indirilemeyen setleri belirtir; çevrimiçi olduğunda bunları sonra indir.
+Bir referans setin güncel sürümünü getirir, yedeklenen sürümü değil;
+ilerlemen, setin bir güncellemesinden sonraki gibi korunur.
+
+Bir setin güncel sürümü ilerleme kaydettiğin alıştırmaları
+değiştiriyorsa set indirilmez: onu İçeriğim'de indir; uygulama orada
+neyin değişeceğini gösterir ve hâlâ eşleşenleri aktarmayı önerir.
+Kaynağı bu cihazda bağlı olmayan bir set, kaynağıyla birlikte
+belirtilir; kaynağı **Ayarlar > Veri > İçerik depoları** altında bağla.
 
 Aynı ders hem bu cihazda hem yedekte varsa ikisi birleştirilir:
 Tamamlanmış bir ders, bu tamamlamadan sonra yeniden
@@ -100,7 +132,8 @@ Sıfırlama şunlara dokunmaz: yapay zeka anahtarların, bu cihazdaki diğer
 kataloğu).
 
 Setleri bir cihazdaki tüm profiller paylaşır; bu yüzden sıfırlama onları
-her profil için değiştirir.
+her profil için değiştirir. Yedeğin işaret ettiği indirilmiş bir set,
+cihazda zaten varsa silinmez; böylece yeniden indirilmesi gerekmez.
 
 Sıfırlama ya tamamen yapılır ya da hiç yapılmaz. Yedek tümüyle
 uygulanamıyorsa hiçbir şey değiştirilmez ve uygulama bunu söyler.
@@ -118,7 +151,7 @@ oturum açtığı profil ile cihazın kendi tanılama günlüğü ve tanılama a
 Yedek, dosyadan okunabilsin diye tanılama günlüğünü de taşır, ancak geri
 yükleme, geri yükleyen cihazın günlüğüne dokunmaz. **Ayarlar → Veri → Veri
 dışa aktarımı** altındaki tek tıkla tam yedek, **Yedek oluştur** altındaki
-yedekle aynı içeriği taşır.
+yedekle, **İndirilen içeriği dahil et** kapalıyken, aynı içeriği taşır.
 
 ---
 
@@ -140,10 +173,10 @@ Aynı cihazda aynı kullanıcı olmana **gerek yoktur**.
 
 ## İlk girişte yedek
 
-Uygulamayı yeniden başlattığında (ya da bir cihazda ilk kez)
-Adaptive Learner, boş bir durumla başlamak yerine mevcut bir yedeği
-yüklemeyi aktif olarak önerir. Böylece bir cihaz veya tarayıcı
-değişikliğinden sonra öğrenme akışına hemen geri dönersin.
+Uygulama boş olduğu sürece, örneğin bir cihazdaki ilk başlatmada,
+karşılama sayfası **Mevcut yedekten geri yükle** seçeneğini sunar.
+Böylece bir cihaz veya tarayıcı değişikliğinden sonra öğrenme akışına
+hemen geri dönersin.
 
 ---
 
@@ -152,10 +185,12 @@ değişikliğinden sonra öğrenme akışına hemen geri dönersin.
 Yedekleme ve geri yükleme **her iki** depolama modunda da çalışır -
 sunucu (API) ve yalnızca tarayıcı (Dexie/IndexedDB). Yedek bir
 **`.alb` dosyasıdır** - veri tablolarını, localStorage anlık
-görüntüsünü ve içerik setlerini bir araya getiren bir ZIP arşivi.
-`.alb` dosyaları tüm yedek içe aktarma noktalarında kabul edilir
-(Ayarlar > Veri ve Tehlike bölgesi). Tek bir JSON dosyasından oluşan
-eski yedekler de sorunsuz içe aktarılır.
+görüntüsünü, eksiksiz taşıdığı içerik setlerini ve diğerlerine
+referansları bir araya getiren bir ZIP arşivi.
+`.alb` dosyaları Ayarlar > Veri altında ve boş bir uygulamanın
+karşılama sayfasında kabul edilir. Tek bir JSON dosyasından oluşan
+eski yedekler de sorunsuz içe aktarılır, indirilen tüm setleri eksiksiz
+taşıyan eski yedekler de.
 
 Uygulamanın daha yeni bir sürümünden gelen bir yedek, bu sürümün
 tanıdığı her şeyle geri yüklenir ve ardından bir bildirim nelerin

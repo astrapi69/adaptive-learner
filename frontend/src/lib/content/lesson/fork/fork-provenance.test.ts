@@ -16,14 +16,25 @@ import {
 import type { ContentLesson, SetAttribution } from "../../../../storage/types";
 
 function lesson(over: Partial<ContentLesson> = {}): ContentLesson {
-  return { id: "01-greetings", title: "Greetings", steps: [], ...over } as ContentLesson;
+  return {
+    id: "01-greetings",
+    title: "Greetings",
+    steps: [],
+    ...over,
+  } as ContentLesson;
 }
 
 describe("stampVariationOf", () => {
   it("points every lesson's variation_of at its own (unchanged) id", () => {
-    const lessons = [lesson({ id: "01-greetings" }), lesson({ id: "02-numbers" })];
+    const lessons = [
+      lesson({ id: "01-greetings" }),
+      lesson({ id: "02-numbers" }),
+    ];
     const result = stampVariationOf(lessons);
-    expect(result.map((l) => l.variation_of)).toEqual(["01-greetings", "02-numbers"]);
+    expect(result.map((l) => l.variation_of)).toEqual([
+      "01-greetings",
+      "02-numbers",
+    ]);
   });
 
   it("does not mutate the input lessons", () => {
@@ -36,7 +47,9 @@ describe("stampVariationOf", () => {
     // A lesson forked a second time already carries a variation_of from
     // the FIRST fork; the new fork records ITS immediate parent, not the
     // deeper lineage (bounded, single-step link per the schema).
-    const result = stampVariationOf([lesson({ id: "01-greetings", variation_of: "elsewhere" })]);
+    const result = stampVariationOf([
+      lesson({ id: "01-greetings", variation_of: "elsewhere" }),
+    ]);
     expect(result[0].variation_of).toBe("01-greetings");
   });
 });
@@ -59,7 +72,10 @@ describe("buildForkAttribution", () => {
   });
 
   it("synthesizes attribution from the first lesson's contributed_by when the set has none", () => {
-    const lessons = [lesson({ contributed_by: null }), lesson({ contributed_by: "Jane Doe" })];
+    const lessons = [
+      lesson({ contributed_by: null }),
+      lesson({ contributed_by: "Jane Doe" }),
+    ];
     expect(buildForkAttribution(null, lessons)).toEqual({ author: "Jane Doe" });
   });
 
@@ -69,11 +85,15 @@ describe("buildForkAttribution", () => {
   });
 
   it("ignores a blank/whitespace-only contributed_by", () => {
-    expect(buildForkAttribution(null, [lesson({ contributed_by: "   " })])).toBeNull();
+    expect(
+      buildForkAttribution(null, [lesson({ contributed_by: "   " })]),
+    ).toBeNull();
   });
 
   it("bounds an over-long derived_from chain to 8 entries, keeping the origin", () => {
-    const chain = Array.from({ length: 10 }, (_, i) => ({ author: `Author ${i}` }));
+    const chain = Array.from({ length: 10 }, (_, i) => ({
+      author: `Author ${i}`,
+    }));
     const source: SetAttribution = { author: "Current", derived_from: chain };
     const result = buildForkAttribution(source, []);
     expect(result?.derived_from).toHaveLength(8);
@@ -84,7 +104,9 @@ describe("buildForkAttribution", () => {
   });
 
   it("leaves a chain already within the 8-entry bound untouched", () => {
-    const chain = Array.from({ length: 8 }, (_, i) => ({ author: `Author ${i}` }));
+    const chain = Array.from({ length: 8 }, (_, i) => ({
+      author: `Author ${i}`,
+    }));
     const source: SetAttribution = { author: "Current", derived_from: chain };
     expect(buildForkAttribution(source, [])?.derived_from).toEqual(chain);
   });
@@ -99,7 +121,9 @@ describe("forkCreditLine", () => {
   });
 
   it("names the author directly when the chain has no further steps", () => {
-    expect(forkCreditLine({ author: "Original Author" }, t)).toBe("Based on Original Author");
+    expect(forkCreditLine({ author: "Original Author" }, t)).toBe(
+      "Based on Original Author",
+    );
   });
 
   it("collapses to the origin author plus 'and others' for a multi-step chain", () => {
@@ -107,6 +131,8 @@ describe("forkCreditLine", () => {
       author: "Current",
       derived_from: [{ author: "Origin Author" }, { author: "Middle Author" }],
     };
-    expect(forkCreditLine(attribution, t)).toBe("Based on Origin Author and others");
+    expect(forkCreditLine(attribution, t)).toBe(
+      "Based on Origin Author and others",
+    );
   });
 });

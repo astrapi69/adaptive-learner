@@ -1,10 +1,52 @@
-# Novidades (v1.61 – v2.19)
+# Novidades (v1.61 – v2.20)
 
 Uma visão geral orientada ao utilizador dos lançamentos desde a
 v1.61.0. As notas técnicas completas por versão estão em
 [GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases).
 
 ---
+
+## v2.20.2 - As tuas próprias lições voltam a poder ser guardadas
+
+- **Aplicação de computador e servidor próprio (atualização recomendada)**:
+  desde a v2.19.0, as lições criadas por ti não podiam ser guardadas aí.
+  "Criar uma lição" e "Importar tabela" terminavam com uma mensagem de erro. A versão
+  online no navegador não foi afetada.
+- **Ligações diretas**: uma lição que abres pela sua ligação num navegador novo
+  conta agora como habitualmente. Até agora faltavam depois o progresso e as
+  revisões.
+
+## v2.20.1 - A limpeza no launcher já não apaga dados de aprendizagem
+
+- **Launcher no Linux (atualização recomendada)**: "Limpar agora" apagava a
+  base de dados e as chaves de IA quando a aplicação também é executada a
+  partir do código-fonte no mesmo computador. Não carregues no botão em
+  launchers mais antigos. Os dados de uma instalação feita com o launcher não
+  foram afetados.
+
+## v2.20.0 - Tabelas tornam-se lições, saber que fica
+
+- **Importar uma tabela**: em Conteúdo > Importar, cola células do Excel,
+  do LibreOffice ou do Google Sheets, ou escolhe um ficheiro CSV. Indica o
+  que está em cada coluna, e a aplicação cria as lições.
+- **Enviar um set**: «Enviar» num set teu abre o menu de partilha do teu
+  dispositivo com o set como ficheiro.
+- **Pré-visualização ao escrever**: o criador de lições mostra o exercício
+  como quem aprende o verá, ao lado do editor ou, no telemóvel, atrás de um
+  comutador.
+- **Banco de palavras**: um exercício de lacunas pode ser respondido com
+  palavras de um banco, sem escrever. No criador de lições escolhes como se
+  responde.
+- **O que fica**: a página de estatísticas mostra quantas revisões pendentes
+  respondeste bem sem dica e quantas são por hora de estudo.
+- **Cópias de segurança mais pequenas**: os sets descarregados entram na
+  cópia como referência e são descarregados de novo ao restaurá-la. Com
+  «Incluir o conteúdo baixado» entram completos. O formato da cópia é agora
+  1.12.0; as cópias mais antigas continuam a poder ser restauradas.
+- **Corrigido**: uma lição terminada já não reaparece como pausada. Ao
+  escolher uma opção, a página já não salta. A leitura em voz alta já não usa
+  uma voz de outra língua. Uma lição danificada já não esconde as outras
+  lições do seu set.
 
 ## v2.19.0 - Um plano diário, revisão com contexto
 
@@ -74,8 +116,8 @@ v1.61.0. As notas técnicas completas por versão estão em
 - **Lições e sets**: ao abrir uma lição o primeiro passo já não se desloca,
   por isso um toque cai na opção que vês. Um dispositivo com duas versões de
   um set lê agora a mais recente.
-- **Definições honestas**: o interruptor «Reproduzir automaticamente as
-  respostas da IA» desapareceu de Definições > Voz porque nunca fazia nada.
+- **Configurações honestas**: o interruptor «Reproduzir automaticamente as
+  respostas da IA» desapareceu de Configurações > Voz porque nunca fazia nada.
   A área de sincronização diz que o emparelhamento e a sincronização ainda
   estão em preparação.
 - **Cópias de segurança**: as cópias feitas com esta versão usam o formato
@@ -371,7 +413,7 @@ v1.61.0. As notas técnicas completas por versão estão em
 - **Navegação principal reduzida de mais de 12 entradas para 7 entradas
   agrupadas** (Painel, Percurso de aprendizagem, Meu conteúdo, Descobrir,
   Progresso, Configurações, Ajuda) sem perda de funcionalidade - todas as
-  páginas continuam acessíveis.
+  páginas continuam acessíveis ([Navegação](user-guide/navigation.md)).
 - **Barra de separadores inferior no telemóvel** (Aprender / Conteúdo /
   Descobrir / Progresso / Mais) com uma folha inferior "Mais".
 - **ProgressHub** (`/progress`) agrupa Visão geral / Estatísticas / Meus
@@ -385,10 +427,11 @@ v1.61.0. As notas técnicas completas por versão estão em
 
 - **Pipeline de geração de exercícios com IA**: gerar exercícios para uma
   lição só de teoria, com um controlo de qualidade, equilíbrio de tipos,
-  regeneração com feedback e geração em lote para um conjunto inteiro.
+  regeneração com feedback e geração em lote para um conjunto inteiro
+  ([Geração de exercícios por IA](features/ai-exercise-generation.md)).
 - **Resolução animada de pares** no exercício de Correspondência.
 - **Botão Testar por fornecedor** na visão geral dos fornecedores
-  configurados ([Definições](user-guide/settings.md)).
+  configurados ([Configurações](user-guide/settings.md)).
 - **Verificação automática de atualizações no desktop** através da API do
   GitHub Releases.
 - As respostas das sessões de IA chegam agora no teu idioma da interface.
@@ -397,7 +440,7 @@ v1.61.0. As notas técnicas completas por versão estão em
 
 - **Descoberta de conteúdo (`/discover`)**: um índice de pesquisa sobre a
   biblioteca; o descarregamento por conjunto passou para aqui, separado do
-  teu "Meu conteúdo" local.
+  teu "Meu conteúdo" local ([Descobrir](features/discover.md)).
 - **Partilha da aplicação por código QR**: partilhar a aplicação através de
   um código QR digitalizável (copiar / descarregar PNG / partilha nativa).
 - **Construtor de currículo** + lembretes diários de aprendizagem.
@@ -408,7 +451,8 @@ v1.61.0. As notas técnicas completas por versão estão em
 
 - **Validação de conteúdo com IA**: verificações de qualidade para todo o
   conjunto com uma interface de relatório, relatório em cache + exportação
-  em Markdown e um badge "Verificado por IA".
+  em Markdown e um badge "Verificado por IA"
+  ([Verificação de conteúdo por IA](user-guide/ai-validation.md)).
 - **Integração de media**: uma secção de lição "Aprofundar o tema".
 - **Formato de backup ZIP `.alb`** substitui o dump JSON único e inclui agora
   também um snapshot do localStorage
@@ -456,7 +500,7 @@ v1.61.0. As notas técnicas completas por versão estão em
 - **Avaliação retomável:** interromper o teste e continuar mais
   tarde de onde paraste.
 - **Atalho Enter:** Enter verifica um exercício respondido e avança
-  (comutável em Definições → Aprendizagem).
+  (comutável em Configurações → Aprendizagem).
 - Exercícios de correspondência mais claros + revisão dos design
   tokens.
 
@@ -472,7 +516,7 @@ v1.61.0. As notas técnicas completas por versão estão em
 - **6 temas recomendados** (Catppuccin Latte/Mocha, Supabase,
   Graphite, Soft Pop, Amethyst Haze), conformes com AA por cálculo
   ([Sistema de temas](developer/themes.md)).
-- Auditoria sistemática de i18n; filtro do Dashboard orientado ao
+- Auditoria sistemática de i18n; filtro do Painel orientado ao
   utilizador.
 
 ## v1.62.0 - Integridade do backup + proveniência da build

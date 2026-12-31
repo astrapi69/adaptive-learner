@@ -111,7 +111,10 @@ export interface RepoValidationResult {
   transient?: boolean;
 }
 
-function fillPlaceholders(template: string, params: Record<string, string> = {}): string {
+function fillPlaceholders(
+  template: string,
+  params: Record<string, string> = {},
+): string {
   return Object.entries(params).reduce(
     (text, [name, value]) => text.replace(`{${name}}`, value),
     template,
@@ -182,17 +185,24 @@ function fetchRepoText(
  * surfaces as such, never as a verdict on the content.
  */
 async function judgeSampledLesson(lesson: unknown): Promise<string | null> {
-  const [{ validateLessonShape }, { validateLessonRules }, { APP_EXTENSION_REGISTRY }] =
-    await Promise.all([
-      import("../validation/lesson-schema-validator"),
-      import("learn-content-engine/rules"),
-      import("../validation/engine-extensions"),
-    ]);
+  const [
+    { validateLessonShape },
+    { validateLessonRules },
+    { APP_EXTENSION_REGISTRY },
+  ] = await Promise.all([
+    import("../validation/lesson-schema-validator"),
+    import("learn-content-engine/rules"),
+    import("../validation/engine-extensions"),
+  ]);
   const shape = validateLessonShape(lesson);
-  if (!shape.ok) return shape.errors[0] ?? "the lesson does not match the schema";
-  const { errors } = validateLessonRules(lesson as Parameters<typeof validateLessonRules>[0], {
-    extensions: APP_EXTENSION_REGISTRY,
-  });
+  if (!shape.ok)
+    return shape.errors[0] ?? "the lesson does not match the schema";
+  const { errors } = validateLessonRules(
+    lesson as Parameters<typeof validateLessonRules>[0],
+    {
+      extensions: APP_EXTENSION_REGISTRY,
+    },
+  );
   const first = errors[0];
   return first ? `${first.path} ${first.message}` : null;
 }
@@ -300,7 +310,10 @@ export async function validateUserRepo(
       token,
     );
     if (hasSuspiciousContent(lessonText)) {
-      return failure("executable_content", { setCount: sets.length, lessonCount });
+      return failure("executable_content", {
+        setCount: sets.length,
+        lessonCount,
+      });
     }
     lesson = JSON.parse(lessonText) ?? {};
   } catch (error) {

@@ -332,7 +332,11 @@ export default function Navigation() {
         <NavContentUpdatesBadge />
         <NavXpBadge />
         <NavAvatar />
-        <NavThemeToggle theme={theme} tooltipsOn={tooltipsOn} onToggle={toggle} />
+        <NavThemeToggle
+          dark={isDarkTheme(theme)}
+          tooltipsOn={tooltipsOn}
+          onToggle={toggle}
+        />
       </div>
     </nav>
   );

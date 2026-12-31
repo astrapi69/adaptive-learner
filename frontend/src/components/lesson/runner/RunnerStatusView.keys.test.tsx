@@ -51,7 +51,11 @@ describe("RunnerStatusView - catalog keys per screen (#3203)", () => {
     [
       "missing",
       "review-missing-params",
-      ["review.page_title", "runner.error.missing_params", "lesson.action.open_browser"],
+      [
+        "review.page_title",
+        "runner.error.missing_params",
+        "lesson.action.open_browser",
+      ],
     ],
     ["loading", "review-loading", ["review.loading"]],
     [
@@ -62,17 +66,32 @@ describe("RunnerStatusView - catalog keys per screen (#3203)", () => {
     [
       "not-cached",
       "review-not-cached",
-      ["review.page_title", "runner.not_cached_body", "lesson.action.open_browser"],
+      [
+        "review.page_title",
+        "runner.not_cached_body",
+        "lesson.action.open_browser",
+      ],
     ],
-    ["error", "review-error", ["runner.error.invalid_data", "lesson.action.open_browser"]],
-  ] as [RunnerStatusKind, string, string[]][])("kind %s reads %s from %j", (kind, testId, keys) => {
-    renderKind(kind, "raw");
-    const text = screen.getByTestId(testId).textContent ?? "";
-    for (const key of keys) expect(text, key).toContain(key);
-  });
+    [
+      "error",
+      "review-error",
+      ["runner.error.invalid_data", "lesson.action.open_browser"],
+    ],
+  ] as [RunnerStatusKind, string, string[]][])(
+    "kind %s reads %s from %j",
+    (kind, testId, keys) => {
+      renderKind(kind, "raw");
+      const text = screen.getByTestId(testId).textContent ?? "";
+      for (const key of keys) expect(text, key).toContain(key);
+    },
+  );
 
   it("never reads the shared chrome from the runner's namespace", () => {
-    for (const kind of ["missing", "not-cached", "error"] as RunnerStatusKind[]) {
+    for (const kind of [
+      "missing",
+      "not-cached",
+      "error",
+    ] as RunnerStatusKind[]) {
       const { container, unmount } = renderKind(kind, "raw");
       expect(container.textContent).not.toMatch(
         /review\.(error\.missing_params|not_cached_body|error\.invalid_data|back_to_dashboard)/,
@@ -133,7 +152,9 @@ describe("RunnerStatusView - catalog keys per screen (#3203)", () => {
       expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
         "lesson.next_step.error_replay",
       );
-      expect(container.textContent).not.toContain("lesson.error_replay.page_title");
+      expect(container.textContent).not.toContain(
+        "lesson.error_replay.page_title",
+      );
     },
   );
 });

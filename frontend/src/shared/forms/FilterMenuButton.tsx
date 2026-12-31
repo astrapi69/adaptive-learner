@@ -98,7 +98,11 @@ export default function FilterMenuButton({
             ref={menu.menuRef}
             role="menu"
             aria-label={label}
-            style={{ position: "fixed", top: menu.pos.top, left: menu.pos.left }}
+            style={{
+              position: "fixed",
+              top: menu.pos.top,
+              left: menu.pos.left,
+            }}
             className="z-50 m-0 min-w-52 max-w-[calc(100vw-1rem)] list-none rounded-app border border-border bg-card p-1.5 shadow-elevated"
             data-testid={`${testId}-menu`}
           >

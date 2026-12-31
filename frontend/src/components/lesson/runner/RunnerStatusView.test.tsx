@@ -18,7 +18,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { I18nProvider } from "../../../hooks/ui/useI18n";
-import LessonStatusView, { type LessonStatusKind } from "../steps/LessonStatusView";
+import LessonStatusView, {
+  type LessonStatusKind,
+} from "../steps/LessonStatusView";
 import RunnerStatusView, {
   resolveRunnerStatusKind,
   type RunnerStatusKind,
@@ -28,7 +30,11 @@ const RAW_ERROR = "7 validation errors for Lesson ... errors.pydantic.dev";
 
 function LocationProbe() {
   const location = useLocation();
-  return <output data-testid="location">{location.pathname + location.search}</output>;
+  return (
+    <output data-testid="location">
+      {location.pathname + location.search}
+    </output>
+  );
 }
 
 function renderStatus(
@@ -48,10 +54,14 @@ function renderStatus(
                   testIdPrefix={prefix}
                   i18nNamespace={prefix}
                   pageTitleKey={`${prefix}.page_title`}
-                  emptyBodyKey={prefix === "lesson" ? null : "review.empty_body"}
+                  emptyBodyKey={
+                    prefix === "lesson" ? null : "review.empty_body"
+                  }
                   loadFailedKey={`${prefix}.error.load_failed`}
                   notCachedBodyKey={
-                    prefix === "lesson" ? "lesson.not_cached_body" : "runner.not_cached_body"
+                    prefix === "lesson"
+                      ? "lesson.not_cached_body"
+                      : "runner.not_cached_body"
                   }
                   missingParamsKey={
                     prefix === "lesson"
@@ -78,13 +88,16 @@ describe("RunnerStatusView - testid contract", () => {
     ["empty", "review-empty"],
     ["not-cached", "review-not-cached"],
     ["error", "review-error"],
-  ] as [RunnerStatusKind, string][])("kind %s renders main#main with testid %s", (kind, testId) => {
-    renderStatus(kind);
-    const main = screen.getByTestId(testId);
-    expect(main.tagName).toBe("MAIN");
-    expect(main).toHaveAttribute("id", "main");
-    expect(main.className).toContain("lesson-page");
-  });
+  ] as [RunnerStatusKind, string][])(
+    "kind %s renders main#main with testid %s",
+    (kind, testId) => {
+      renderStatus(kind);
+      const main = screen.getByTestId(testId);
+      expect(main.tagName).toBe("MAIN");
+      expect(main).toHaveAttribute("id", "main");
+      expect(main.className).toContain("lesson-page");
+    },
+  );
 
   it("empty offers the dashboard exit under the prefixed testid", () => {
     renderStatus("empty");
@@ -118,7 +131,9 @@ describe("RunnerStatusView - error branch keeps the #1824 dev-mode posture", () 
   it("appends the raw error in Dev Mode", () => {
     setDevModeEnabled(true);
     renderStatus("error", RAW_ERROR);
-    expect(screen.getByText(/validation errors for Lesson/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/validation errors for Lesson/i),
+    ).toBeInTheDocument();
   });
 });
 
@@ -168,13 +183,20 @@ describe("RunnerStatusView - lesson prefix is byte-identical to LessonStatusView
   // substitution comes from en.json: a fallback that drifts from the
   // catalog, or any other markup difference, stays red.
   const EN = JSON.parse(
-    readFileSync(join(__dirname, "..", "..", "..", "data", "i18n", "en.json"), "utf-8"),
+    readFileSync(
+      join(__dirname, "..", "..", "..", "data", "i18n", "en.json"),
+      "utf-8",
+    ),
   ) as Record<string, Record<string, unknown>>;
   const en = (dotted: string): string =>
     dotted.split(".").reduce<unknown>((node, part) => {
-      return node && typeof node === "object" ? (node as Record<string, unknown>)[part] : undefined;
+      return node && typeof node === "object"
+        ? (node as Record<string, unknown>)[part]
+        : undefined;
     }, EN) as string;
-  const SHARED: [string, string][] = [["lesson.error.invalid_data", "runner.error.invalid_data"]];
+  const SHARED: [string, string][] = [
+    ["lesson.error.invalid_data", "runner.error.invalid_data"],
+  ];
   function withRunnerChrome(markup: string): string {
     return SHARED.reduce((acc, [lessonKey, runnerKey]) => {
       expect(en(lessonKey), lessonKey).toBeTypeOf("string");
@@ -186,7 +208,9 @@ describe("RunnerStatusView - lesson prefix is byte-identical to LessonStatusView
   it.each(["missing", "loading", "not-cached", "error"] as LessonStatusKind[])(
     "kind %s renders the same markup through both entry points, apart from the shared invalid-data sentence (#3203)",
     (kind) => {
-      const viaLesson = html(<LessonStatusView kind={kind} error={RAW_ERROR} />);
+      const viaLesson = html(
+        <LessonStatusView kind={kind} error={RAW_ERROR} />,
+      );
       const viaRunner = html(
         <RunnerStatusView
           testIdPrefix="lesson"

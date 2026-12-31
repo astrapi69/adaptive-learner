@@ -14,7 +14,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { LANGUAGE_OPTIONS } from "../../lib/content/language/language-options";
+import { useI18n } from "../../hooks/ui/useI18n";
+import { languageOptions } from "../../lib/content/language/language-options";
 
 interface ImportLanguagePickersProps {
   sourceLang: string;
@@ -32,13 +33,17 @@ export default function ImportLanguagePickers({
   onTargetChange,
   t,
 }: ImportLanguagePickersProps) {
+  const { lang } = useI18n();
   return (
     <div
       className="import-language-pickers flex flex-wrap gap-4 mt-4"
       data-testid="import-language-pickers"
     >
       <div className="flex flex-col gap-2">
-        <span className="text-[0.95rem] font-medium" id="import-source-language-label">
+        <span
+          className="text-[0.95rem] font-medium"
+          id="import-source-language-label"
+        >
           {t("import.chat_language", "Chat language (you speak)")}
         </span>
         <Select value={sourceLang || undefined} onValueChange={onSourceChange}>
@@ -46,10 +51,12 @@ export default function ImportLanguagePickers({
             data-testid="import-source-language"
             aria-labelledby="import-source-language-label"
           >
-            <SelectValue placeholder={t("import.select_language", "Select a language…")} />
+            <SelectValue
+              placeholder={t("import.select_language", "Select a language…")}
+            />
           </SelectTrigger>
           <SelectContent>
-            {LANGUAGE_OPTIONS.map((opt) => (
+            {languageOptions(lang).map((opt) => (
               <SelectItem key={opt.code} value={opt.code}>
                 {opt.name} ({opt.code})
               </SelectItem>
@@ -58,16 +65,23 @@ export default function ImportLanguagePickers({
         </Select>
       </div>
       <div className="flex flex-col gap-2">
-        <span className="text-[0.95rem] font-medium" id="import-target-language-label">{t("import.learning_language", "Learning language")}</span>
+        <span
+          className="text-[0.95rem] font-medium"
+          id="import-target-language-label"
+        >
+          {t("import.learning_language", "Learning language")}
+        </span>
         <Select value={targetLang || undefined} onValueChange={onTargetChange}>
           <SelectTrigger
             data-testid="import-target-language"
             aria-labelledby="import-target-language-label"
           >
-            <SelectValue placeholder={t("import.select_language", "Select a language…")} />
+            <SelectValue
+              placeholder={t("import.select_language", "Select a language…")}
+            />
           </SelectTrigger>
           <SelectContent>
-            {LANGUAGE_OPTIONS.map((opt) => (
+            {languageOptions(lang).map((opt) => (
               <SelectItem key={opt.code} value={opt.code}>
                 {opt.name} ({opt.code})
               </SelectItem>

@@ -19,7 +19,10 @@ beforeEach(() => {
 describe("computeNewKeys", () => {
   it("flags a set that is not in the seen anchor as new", () => {
     const seen = new Set(["a/es-a1", "a/fr-a1"]);
-    const result = computeNewKeys(["a/es-a1", "a/fr-a1", "a/fr-a1-from-el"], seen);
+    const result = computeNewKeys(
+      ["a/es-a1", "a/fr-a1", "a/fr-a1-from-el"],
+      seen,
+    );
     expect([...result]).toEqual(["a/fr-a1-from-el"]);
   });
 
@@ -70,8 +73,8 @@ describe("anchor update after viewing / sync", () => {
     const seen = readSeenCatalog();
     expect(computeNewKeys(["a/es-a1", "a/fr-a1-from-el"], seen).size).toBe(0);
     // …but a genuinely newer set still shows as new.
-    expect([...computeNewKeys(["a/es-a1", "a/fr-a1-from-el", "a/de-a1"], seen)]).toEqual([
-      "a/de-a1",
-    ]);
+    expect([
+      ...computeNewKeys(["a/es-a1", "a/fr-a1-from-el", "a/de-a1"], seen),
+    ]).toEqual(["a/de-a1"]);
   });
 });

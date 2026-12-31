@@ -33,8 +33,8 @@ export type SharePlatform = "facebook" | "linkedin" | "x" | "whatsapp";
 
 /** A single platform's pre-filled share-intent URL. */
 export interface ShareIntent {
-    platform: SharePlatform;
-    url: string;
+  platform: SharePlatform;
+  url: string;
 }
 
 /**
@@ -46,27 +46,27 @@ export interface ShareIntent {
  * @param shareUrl - The app/set URL to link to.
  */
 export function buildShareIntentUrls(
-    text: string,
-    shareUrl: string,
+  text: string,
+  shareUrl: string,
 ): ShareIntent[] {
-    const u = encodeURIComponent(shareUrl);
-    const textAndUrl = encodeURIComponent(`${text} ${shareUrl}`);
-    return [
-        {
-            platform: "facebook",
-            url: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
-        },
-        {
-            platform: "linkedin",
-            url: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`,
-        },
-        {
-            platform: "x",
-            url: `https://twitter.com/intent/tweet?text=${textAndUrl}`,
-        },
-        {
-            platform: "whatsapp",
-            url: `https://wa.me/?text=${textAndUrl}`,
-        },
-    ];
+  const u = encodeURIComponent(shareUrl);
+  const textAndUrl = encodeURIComponent(`${text} ${shareUrl}`);
+  return [
+    {
+      platform: "facebook",
+      url: `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+    },
+    {
+      platform: "linkedin",
+      url: `https://www.linkedin.com/sharing/share-offsite/?url=${u}`,
+    },
+    {
+      platform: "x",
+      url: `https://twitter.com/intent/tweet?text=${textAndUrl}`,
+    },
+    {
+      platform: "whatsapp",
+      url: `https://wa.me/?text=${textAndUrl}`,
+    },
+  ];
 }

@@ -431,7 +431,9 @@ describe("#3222 PR 4 - validateGeneratedLesson runs the engine's rules", () => {
           distractors: [],
         }),
       ),
-    ).toThrow(/generated lesson invalid: \/steps\/0\/exercise .*exactly one option/);
+    ).toThrow(
+      /generated lesson invalid: \/steps\/0\/exercise .*exactly one option/,
+    );
   });
 
   it("rejects duplicate option texts (E-MC-DUP-OPTION)", () => {
@@ -450,7 +452,9 @@ describe("#3222 PR 4 - validateGeneratedLesson runs the engine's rules", () => {
           distractors: [],
         }),
       ),
-    ).toThrow(/generated lesson invalid: \/steps\/0\/exercise MULTIPLE_CHOICE option texts must be unique/);
+    ).toThrow(
+      /generated lesson invalid: \/steps\/0\/exercise MULTIPLE_CHOICE option texts must be unique/,
+    );
   });
 
   it("rejects case-insensitive duplicate lefts in a matching (E-MATCH-DUP-LEFT)", () => {
@@ -549,13 +553,27 @@ describe("#3222 PR 4 - validateGeneratedLesson runs the engine's rules", () => {
           },
           {
             cards: [
-              { id: "card-a", front: "Haus", back: "house", notes: null, tags: [] },
-              { id: "card-a", front: "Baum", back: "tree", notes: null, tags: [] },
+              {
+                id: "card-a",
+                front: "Haus",
+                back: "house",
+                notes: null,
+                tags: [],
+              },
+              {
+                id: "card-a",
+                front: "Baum",
+                back: "tree",
+                notes: null,
+                tags: [],
+              },
             ],
           },
         ),
       ),
-    ).toThrow(/generated lesson invalid: \/cards card id 'card-a' is used at positions/);
+    ).toThrow(
+      /generated lesson invalid: \/cards card id 'card-a' is used at positions/,
+    );
   });
 
   it("still refuses an adopted extension whose payload is invalid (the app registry validates it)", () => {
@@ -608,7 +626,9 @@ describe("#3222 PR 4 - validateGeneratedLesson runs the engine's rules", () => {
     expect(() => {
       lesson = generateLessonFromAnalysis(analysis);
     }).not.toThrow();
-    const fronts = (lesson?.cards ?? []).map((card) => card.front.toLowerCase());
+    const fronts = (lesson?.cards ?? []).map((card) =>
+      card.front.toLowerCase(),
+    );
     expect(new Set(fronts).size).toBe(fronts.length);
   });
 });

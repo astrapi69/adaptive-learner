@@ -1,108 +1,139 @@
 <!-- Translation: AI-generated, pending native review -->
 
-# O Dashboard
+# O Painel
 
-O Dashboard é a sua base. Reúne múltiplas fatias de dados numa
-única vista: quem é como aprendente (perfil + XP + emblemas),
-como está agora (mapa de calor de sequência + contador de
-sessões), o que tem feito (sessões recentes + distribuição de
-métodos) e o que fazer a seguir (ferramentas + recomendações
-espaçadas).
+O Painel é a sua base. Está dividido em três separadores:
 
-No topo fica a **barra de filtros Assuntos + Etiquetas** -
-escolha um assunto (ex.: Línguas → Espanhol) ou uma etiqueta
-para limitar todos os widgets abaixo a projetos com essa
-classificação. Os filtros são partilháveis via parâmetros de
-consulta de URL.
+- **Visão geral** - onde parou e o que fazer a seguir.
+- **Atividade** - o seu histórico de aprendizagem e as análises.
+- **Missões** - as missões de hoje e os seus emblemas.
 
-## Radar de perfil
+A Visão geral é o separador predefinido. O separador ativo faz
+parte do endereço (`?tab=activity`, `?tab=missions`), por isso um
+marcador ou um recarregamento abre de novo o mesmo separador. Por
+baixo dos separadores fica a área **Ações rápidas**, que se mantém
+visível em todos eles.
 
-O gráfico de radar no topo mostra o seu perfil de 6 métodos
-da avaliação. Mesma forma que o gráfico pós-avaliação na
-página de Avaliação. O método dominante é destacado abaixo do
-gráfico com um emblema colorido.
+## Visão geral
 
-Se ainda não fez a avaliação, o radar mostra uma forma de
-zeros e liga para a página de Avaliação.
+O separador Visão geral responde a "onde é que eu estava, e agora?".
+Os cartões que não têm nada para mostrar ficam ocultos, por isso quem
+está a começar vê uma página curta.
 
-## XP + Sequência + Emblemas
+- **Continuar a aprender** - até três conjuntos em que trabalhou
+  recentemente, o mais recente primeiro. Cada linha oferece uma ação:
+  retomar uma lição no passo em que parou, abrir a lição seguinte
+  depois de uma concluída ou abrir cartões de revisão pendentes. Um
+  conjunto totalmente concluído é assinalado como tal e fica abaixo
+  das linhas que ainda têm algo para fazer. Sem atividade recente, o
+  cartão mostra uma breve indicação de que está vazio.
+- **Ativar ajuda de IA (opcional)** - um convite para ligar o seu
+  próprio fornecedor de IA. Só aparece enquanto não houver nenhuma
+  chave de API configurada, e **Mais tarde** oculta-o de vez.
+- **Para rever** - o número de elementos com revisão pendente e
+  quantos deles estão em atraso, com **Abrir sessão de revisão** e
+  **Revisão rápida**. Fica oculto quando não há nada pendente.
+- **XP & Nível** - o seu nível, o total de XP e uma barra de progresso
+  até ao nível seguinte. Antes do seu primeiro XP, pede-lhe que
+  conclua uma sessão.
+- **Sequência** - a sua sequência atual, a sua sequência mais longa e
+  os congelamentos que tem disponíveis.
+- **Arcade** - a entrada para o arcade, com o seu saldo de bilhetes. O
+  cartão pertence ao modo jogo: com o modo jogo desligado, não
+  aparece; com o modo jogo ligado e o interruptor do arcade desligado,
+  explica que interruptor está desligado e liga para as configurações.
+- **Continuar aprendendo** (lições em pausa) - as lições que pôs em
+  pausa, a pausa mais recente primeiro. Ao abrir uma, a aplicação
+  pergunta se quer retomar ou recomeçar; um exame iniciado recomeça do
+  início, e a aplicação diz-lhe porquê. Fica oculto quando não há
+  nenhuma lição em pausa.
+- **Áreas de foco** - uma análise dos erros que cometeu nas lições: as
+  suas áreas difíceis, o número de erros, o progresso do domínio e
+  **Iniciar lição adaptativa**. Fica oculto quando não há erros para
+  analisar.
+- **Os seus favoritos** - as lições que marcou mais recentemente.
+  Clique numa para a abrir ou remova a marcação com o X. Se ainda não
+  tiver favoritos, o cartão diz-lhe que toque na estrela de uma lição.
 
-- **Widget XP** - nível atual + XP total + uma barra de
-  progresso para o próximo nível. Os níveis seguem uma curva
-  exponencial (`threshold(n) = 50 * n * (n - 1)`); os níveis
-  1-5 ficam em 0 / 100 / 300 / 600 / 1000 XP. Base de 50 XP
-  por sessão terminada, mais bónus por ciclo + bónus de
-  primeiro método + multiplicador de sequência (até 2.75×
-  numa sequência de 7 dias).
-- **Mapa de calor de sequência** (estilo GitHub) - 365 dias
-  de atividade em colunas semanais Seg..Dom. Cinco cores por
-  camada via `color-mix` em `var(--accent)`. Ative o modo de
-  fim de semana em Definições para ignorar lacunas de Sáb/Dom;
-  o estoque de congelamentos (1 por cada 7 dias de sequência,
-  máx. 3) funciona como pausa-não-reinício num dia útil perdido.
-- **Apresentação de emblemas** - 24 emblemas em 5 categorias
-  (getting_started 3, consistency 4, method_explorer 7, depth
-  7, polyglot 3). Os conquistados acendem-se coloridos + com
-  data; os bloqueados ficam cinzentos.
-- **Contador de sessões** - mosaicos para sessões, minutos,
-  sequência atual, compreensão média, stress médio.
+## Atividade
 
-## Linha do tempo de progresso
+O separador Atividade reúne o seu histórico e os gráficos de análise.
 
-Um gráfico de duas linhas abaixo do radar. Duas métricas por
-sessão: a sua avaliação de **compreensão** e a sua avaliação
-de **stress**, cada uma reescalada da entrada 1-5 para um eixo
-0-1. Cinco sessões mais recentes mostradas por defeito;
-ordenadas da mais antiga à esquerda para a mais recente à
-direita.
+- **Para rever** - o mesmo cartão de revisão que no separador Visão
+  geral.
+- **Sequência** - uma faixa de atividade de sete dias com a tendência
+  em relação à semana anterior, seguida do mapa de calor da atividade:
+  um ano de dias em colunas semanais de segunda a domingo, coloridos
+  consoante o número de sessões que teve nesse dia. O mapa de calor
+  abre na semana atual.
+- **Perfil de aprendizado** - o gráfico de radar do seu perfil de seis
+  métodos, vindo da avaliação, com uma linha que nomeia o seu método
+  mais forte. Sem uma avaliação concluída, o cartão oferece
+  **Continuar perfil de aprendizagem** (quando interrompeu uma) ou
+  **Criar perfil de aprendizagem**.
+- **Sessões** - mosaicos com sessões, minutos, sequência atual,
+  compreensão média e stress médio.
+- **Progresso** - um gráfico de duas linhas com as suas avaliações de
+  **compreensão** e **stress** nas sessões mais recentes, a mais antiga
+  à esquerda.
+- **Distribuição de métodos** - uma barra por método com o número e a
+  percentagem de sessões que o usaram, o método mais usado primeiro.
+- **Recomendações de ferramentas** - ferramentas externas que se
+  adequam ao seu perfil, cada uma com um breve "porquê" no idioma da
+  sua interface.
+- **Prática espaçada** - cartões "faça isto a seguir" por método, com
+  base no tempo que passou desde que o praticou pela última vez
+  (primeira prática, refrescar, rever, praticar, manter). Dispensar um
+  cartão oculta-o durante o resto do dia.
+- **Sessões recentes** - as suas últimas sessões com método,
+  compreensão, stress e duração. Um clique numa linha abre a página
+  Progresso.
+- **Repositório de aprendizagem** - uma ligação para o instantâneo
+  versionado do progresso, das notas e do roteiro deste projeto.
 
-O que procurar: uma linha de compreensão ascendente é exatamente
-o que quer. Uma linha de compreensão plana com stress crescente
-é o sinal exato que a heurística de mudança de método observa;
-vai sugerir-lhe que mude de métodos.
+O que procurar no gráfico de progresso: uma linha de compreensão a
+subir é o que se quer. Uma linha de compreensão plana com o stress a
+subir é o sinal que a heurística de mudança de método vigia; ela
+sugere-lhe então que mude de método.
 
-## Distribuição de métodos
+## Missões
 
-Um gráfico de barras horizontal que mostra quais dos 6 métodos
-tem estado a usar. O comprimento de cada barra é a percentagem
-de sessões que usou esse método. As barras são ordenadas de
-forma decrescente por contagem; empates mantêm a ordem canónica
-dos métodos.
+- **Missões de hoje** - as missões diárias com o seu progresso e a sua
+  recompensa em XP. Todos os dias chegam missões novas. Pode desativar
+  as missões e definir o seu número e a mistura de dificuldade em
+  Configurações > Aprendizagem; com as missões desativadas, o cartão
+  não aparece.
+- **Emblemas** - quantos emblemas ganhou, os mais recentes e uma
+  indicação do próximo emblema. **Ver todas as medalhas** abre a
+  galeria completa. Os emblemas estão agrupados nas categorias
+  Primeiros Passos, Consistência, Explorador de Métodos, Profundidade
+  e Poliglota; os ganhos aparecem a cores, os bloqueados ficam a
+  cinzento.
 
-O ponto deste gráfico não é competir consigo mesmo; é um espelho.
-Alguns aprendentes fazem 80% de sessões dedutivas e isso é
-normal. Outros aprendentes descobrem que nunca usaram realmente
-o método contextual e querem experimentá-lo.
+## XP, nível e sequência
 
-## Sessões recentes
+- Os **níveis** seguem uma curva crescente:
+  `threshold(n) = 50 * n * (n - 1)`, por isso os níveis 1 a 5 começam
+  em 0 / 100 / 300 / 600 / 1000 XP.
+- **XP de sessão** - 50 XP de base por sessão concluída, mais um bónus
+  por cada ciclo concluído e um bónus na primeira vez que termina uma
+  sessão com um método. Um multiplicador de sequência diária
+  acrescenta 25% por dia de sequência, com limite aos 7 dias (2,75x).
+- **Congelamentos de sequência** - ganha um congelamento por cada 7
+  dias de sequência e pode guardar até 3. Um congelamento põe a sua
+  sequência em pausa num dia falhado em vez de a repor a zero.
+- **Modo fim de semana** - com o modo fim de semana ativado
+  (Configurações > Aprendizagem), os sábados e os domingos não
+  interrompem a sua sequência.
 
-As últimas 5 sessões como uma lista compacta: emblema de método,
-a avaliação de compreensão da sessão (como uma pequena barra),
-e a duração em minutos. Clicar numa linha salta para a página
-de Progresso filtrada para essa sessão - útil quando uma sessão
-específica correu muito bem ou muito mal e quer ver o que
-aconteceu.
+## Ações rápidas
 
-## Ferramentas + recomendações espaçadas
+Por baixo dos separadores, em todos eles:
 
-Dois cartões de recomendação ao longo da borda inferior:
-
-- **Ferramentas** - ferramentas externas classificadas
-  adaptadas ao seu perfil. O Anki + NotebookLM são agora de
-  primeira classe com exportações integradas (sem transferência
-  manual). Cada uma mostra um "porquê" numa linha no seu idioma
-  de interface.
-- **Repetição espaçada** - cartões de ação curtos "faça isto
-  a seguir" orientados pelos métodos que não praticou
-  recentemente. Uma política de cinco bandas (primeiro /
-  refrescar / revisão / prática / manter) orienta as sugestões
-  de intervalo.
-
-Ambas as listas atualizam em cada carregamento do Dashboard -
-são baratas de calcular e refletem a sessão mais recente.
-
-## Iniciar sessão
-
-O grande botão primário no topo: "Iniciar sessão". Abre a
-página de Sessão com uma nova linha de sessão criada, o método
-ativo pré-escolhido do seu perfil, e o ciclo no passo 1.
+- **Iniciar uma nova sessão** - abre a página Sessão. O botão mostra o
+  método do seu perfil de aprendizagem com que a sessão começa. Sem
+  chave de IA no modo navegador, o botão está desativado.
+- **Prática de pronúncia** - só para projetos com um assunto da área
+  Idiomas.
+- **Criar uma lição** - abre a criação de lições na área de conteúdo.
+- **Percurso de aprendizagem** - abre o seu percurso de aprendizagem.

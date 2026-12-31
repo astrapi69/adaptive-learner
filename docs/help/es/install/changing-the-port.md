@@ -61,7 +61,8 @@ Elijas el puerto que elijas, la app sigue escuchando solo en
 `127.0.0.1` - accesible desde este ordenador, no desde otros
 dispositivos. No tiene inicio de sesión, así que acceder a ella desde
 tu teléfono u otra máquina es un paso aparte y deliberado
-(`ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0`), y solo tiene sentido en una
-red de confianza - consulta
+(`ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0`). Solo funciona con una
+instalación desde el código fuente, no con el lanzador descargado, y
+solo tiene sentido en una red de confianza - consulta
 [Iniciar el lanzador de escritorio](launcher.md) ("Quién puede acceder
 a la aplicación").

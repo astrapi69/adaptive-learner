@@ -43,7 +43,11 @@
   --exercise-selected: #818cf8;
   --matching-side-a-bg: color-mix(in srgb, var(--info) 16%, var(--bg-surface));
   --matching-side-a-fg: var(--fg-primary);
-  --matching-side-b-bg: color-mix(in srgb, var(--success) 16%, var(--bg-surface));
+  --matching-side-b-bg: color-mix(
+    in srgb,
+    var(--success) 16%,
+    var(--bg-surface)
+  );
   --matching-side-b-fg: var(--fg-primary);
   --star: #fbbf24;
   --chart-1: #818cf8;
@@ -52,7 +56,8 @@
   --chart-4: #f472b6;
   --chart-5: #4ade80;
   --chart-6: #818cf8;
-  --shadow-card: 0 1px 2px rgba(0,0,0,0.35), 0 8px 24px rgba(0,0,0,0.50);
-  --shadow-elevated: 0 4px 12px rgba(0,0,0,0.50), 0 24px 48px rgba(0,0,0,0.70);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.55);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-elevated:
+    0 4px 12px rgba(0, 0, 0, 0.5), 0 24px 48px rgba(0, 0, 0, 0.7);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.55);
 }

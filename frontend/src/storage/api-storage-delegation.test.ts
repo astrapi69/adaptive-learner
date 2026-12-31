@@ -92,7 +92,10 @@ describe("ApiStorage — exhaustive delegation", () => {
       [() => apiStorage.users.get("u1"), "users.get"],
       [() => apiStorage.users.update("u1", {} as never), "users.update"],
       [() => apiStorage.users.projects.list("u1"), "users.projects.list"],
-      [() => apiStorage.users.projects.create("u1", {} as never), "users.projects.create"],
+      [
+        () => apiStorage.users.projects.create("u1", {} as never),
+        "users.projects.create",
+      ],
       [() => apiStorage.users.findMostRecent(), "identity.get"],
     ]);
   });
@@ -103,30 +106,57 @@ describe("ApiStorage — exhaustive delegation", () => {
       [() => apiStorage.projects.update("p1", {} as never), "projects.update"],
       [() => apiStorage.settings.get("u1"), "settings.get"],
       [() => apiStorage.settings.update("u1", {} as never), "settings.update"],
-      [() => apiStorage.settings.setApiKey("u1", {} as never), "settings.setApiKey"],
-      [() => apiStorage.settings.deleteApiKey("u1", "anthropic"), "settings.deleteApiKey"],
-      [() => apiStorage.settings.getAvailableModels("u1", "openai"), "settings.getAvailableModels"],
+      [
+        () => apiStorage.settings.setApiKey("u1", {} as never),
+        "settings.setApiKey",
+      ],
+      [
+        () => apiStorage.settings.deleteApiKey("u1", "anthropic"),
+        "settings.deleteApiKey",
+      ],
+      [
+        () => apiStorage.settings.getAvailableModels("u1", "openai"),
+        "settings.getAvailableModels",
+      ],
     ]);
   });
 
   it("assessment + session + tracking + tools", async () => {
     await expectDelegates([
       [() => apiStorage.assessment.questions("de"), "assessment.questions"],
-      [() => apiStorage.assessment.evaluate({} as never), "assessment.evaluate"],
+      [
+        () => apiStorage.assessment.evaluate({} as never),
+        "assessment.evaluate",
+      ],
       [() => apiStorage.assessment.profile("p1"), "assessment.profile"],
       [() => apiStorage.session.start({} as never), "session.start"],
       [() => apiStorage.session.message("s1", {} as never), "session.message"],
-      [() => apiStorage.session.streamMessage("s1", {} as never, {} as never), "session.streamMessage"],
+      [
+        () => apiStorage.session.streamMessage("s1", {} as never, {} as never),
+        "session.streamMessage",
+      ],
       [() => apiStorage.session.rate("s1", {} as never), "session.rate"],
       [() => apiStorage.session.end("s1"), "session.end"],
-      [() => apiStorage.session.switchRecommendation("s1"), "session.switchRecommendation"],
-      [() => apiStorage.session.acceptSwitch("s1", {} as never), "session.acceptSwitch"],
-      [() => apiStorage.session.getActiveForConversation("c1"), "imports.getActiveSession"],
+      [
+        () => apiStorage.session.switchRecommendation("s1"),
+        "session.switchRecommendation",
+      ],
+      [
+        () => apiStorage.session.acceptSwitch("s1", {} as never),
+        "session.acceptSwitch",
+      ],
+      [
+        () => apiStorage.session.getActiveForConversation("c1"),
+        "imports.getActiveSession",
+      ],
       [() => apiStorage.session.get("s1"), "session.get"],
       [() => apiStorage.session.getMessages("s1"), "session.getMessages"],
       [() => apiStorage.tracking.progress("p1"), "tracking.progress"],
       [() => apiStorage.tracking.commits("p1"), "tracking.commits"],
-      [() => apiStorage.tools.recommendations("p1", "en"), "tools.recommendations"],
+      [
+        () => apiStorage.tools.recommendations("p1", "en"),
+        "tools.recommendations",
+      ],
       [() => apiStorage.tools.spaced("p1", "en"), "tools.spaced"],
     ]);
   });
@@ -134,15 +164,30 @@ describe("ApiStorage — exhaustive delegation", () => {
   it("curricula + topics + lessons", async () => {
     await expectDelegates([
       [() => apiStorage.curricula.list("u1"), "curricula.list"],
-      [() => apiStorage.curricula.create("u1", {} as never), "curricula.create"],
+      [
+        () => apiStorage.curricula.create("u1", {} as never),
+        "curricula.create",
+      ],
       [() => apiStorage.curricula.get("c1"), "curricula.get"],
-      [() => apiStorage.curricula.update("c1", {} as never), "curricula.update"],
+      [
+        () => apiStorage.curricula.update("c1", {} as never),
+        "curricula.update",
+      ],
       [() => apiStorage.curricula.remove("c1"), "curricula.remove"],
-      [() => apiStorage.curricula.getForConversation("cv1"), "imports.getCurriculum"],
+      [
+        () => apiStorage.curricula.getForConversation("cv1"),
+        "imports.getCurriculum",
+      ],
       [() => apiStorage.curricula.listTopics("c1"), "curricula.listTopics"],
-      [() => apiStorage.curricula.createTopic("c1", {} as never), "curricula.createTopic"],
+      [
+        () => apiStorage.curricula.createTopic("c1", {} as never),
+        "curricula.createTopic",
+      ],
       [() => apiStorage.curricula.listLessons("c1"), "curricula.listLessons"],
-      [() => apiStorage.curricula.createLesson("c1", {} as never), "curricula.createLesson"],
+      [
+        () => apiStorage.curricula.createLesson("c1", {} as never),
+        "curricula.createLesson",
+      ],
       [() => apiStorage.topics.get("t1"), "topics.get"],
       [() => apiStorage.topics.update("t1", {} as never), "topics.update"],
       [() => apiStorage.topics.remove("t1"), "topics.remove"],
@@ -163,7 +208,10 @@ describe("ApiStorage — exhaustive delegation", () => {
       [() => apiStorage.imports.get("cv1"), "imports.get"],
       [() => apiStorage.imports.update("cv1", {} as never), "imports.update"],
       [() => apiStorage.imports.remove("cv1"), "imports.remove"],
-      [() => apiStorage.imports.saveAnalysis("cv1", {} as never), "imports.saveAnalysis"],
+      [
+        () => apiStorage.imports.saveAnalysis("cv1", {} as never),
+        "imports.saveAnalysis",
+      ],
       [() => apiStorage.imports.analyze("cv1"), "imports.analyze"],
       [() => apiStorage.system.info(), "system.info"],
       [() => apiStorage.backup.export("u1"), "backup.export"],
@@ -186,42 +234,114 @@ describe("ApiStorage — exhaustive delegation", () => {
       [() => apiStorage.tags.create("u1", {} as never), "tags.create"],
       [() => apiStorage.tags.update("t1", {} as never), "tags.update"],
       [() => apiStorage.tags.remove("t1"), "tags.remove"],
-      [() => apiStorage.projectTaxonomy.listSubjects("p1"), "projectTaxonomy.listSubjects"],
-      [() => apiStorage.projectTaxonomy.assignSubject("p1", "s1"), "projectTaxonomy.assignSubject"],
-      [() => apiStorage.projectTaxonomy.unassignSubject("p1", "s1"), "projectTaxonomy.unassignSubject"],
-      [() => apiStorage.projectTaxonomy.listTags("p1"), "projectTaxonomy.listTags"],
-      [() => apiStorage.projectTaxonomy.assignTag("p1", "t1"), "projectTaxonomy.assignTag"],
-      [() => apiStorage.projectTaxonomy.unassignTag("p1", "t1"), "projectTaxonomy.unassignTag"],
+      [
+        () => apiStorage.projectTaxonomy.listSubjects("p1"),
+        "projectTaxonomy.listSubjects",
+      ],
+      [
+        () => apiStorage.projectTaxonomy.assignSubject("p1", "s1"),
+        "projectTaxonomy.assignSubject",
+      ],
+      [
+        () => apiStorage.projectTaxonomy.unassignSubject("p1", "s1"),
+        "projectTaxonomy.unassignSubject",
+      ],
+      [
+        () => apiStorage.projectTaxonomy.listTags("p1"),
+        "projectTaxonomy.listTags",
+      ],
+      [
+        () => apiStorage.projectTaxonomy.assignTag("p1", "t1"),
+        "projectTaxonomy.assignTag",
+      ],
+      [
+        () => apiStorage.projectTaxonomy.unassignTag("p1", "t1"),
+        "projectTaxonomy.unassignTag",
+      ],
     ]);
   });
 
   it("gamification + anki + pronunciation + notebooklm", async () => {
     await expectDelegates([
       [() => apiStorage.gamification.getState("u1"), "gamification.getState"],
-      [() => apiStorage.gamification.awardAssessment("u1"), "gamification.awardAssessment"],
-      [() => apiStorage.gamification.awardImport("u1"), "gamification.awardImport"],
-      [() => apiStorage.gamification.listBadges("u1"), "gamification.listBadges"],
-      [() => apiStorage.gamification.evaluateBadges("u1"), "gamification.evaluateBadges"],
+      [
+        () => apiStorage.gamification.awardAssessment("u1"),
+        "gamification.awardAssessment",
+      ],
+      [
+        () => apiStorage.gamification.awardImport("u1"),
+        "gamification.awardImport",
+      ],
+      [
+        () => apiStorage.gamification.listBadges("u1"),
+        "gamification.listBadges",
+      ],
+      [
+        () => apiStorage.gamification.evaluateBadges("u1"),
+        "gamification.evaluateBadges",
+      ],
       [() => apiStorage.gamification.getStreak("u1"), "gamification.getStreak"],
-      [() => apiStorage.gamification.getStreakHeatmap("u1", 30), "gamification.getStreakHeatmap"],
-      [() => apiStorage.gamification.setWeekendMode("u1", true), "gamification.setWeekendMode"],
-      [() => apiStorage.gamification.resetProgress("u1"), "gamification.resetProgress"],
+      [
+        () => apiStorage.gamification.getStreakHeatmap("u1", 30),
+        "gamification.getStreakHeatmap",
+      ],
+      [
+        () => apiStorage.gamification.setWeekendMode("u1", true),
+        "gamification.setWeekendMode",
+      ],
+      [
+        () => apiStorage.gamification.resetProgress("u1"),
+        "gamification.resetProgress",
+      ],
       [() => apiStorage.anki.list("u1", {} as never), "anki.list"],
       [() => apiStorage.anki.create("u1", {} as never), "anki.create"],
       [() => apiStorage.anki.update("cd1", {} as never), "anki.update"],
       [() => apiStorage.anki.remove("cd1"), "anki.remove"],
-      [() => apiStorage.anki.extractFromSession("s1"), "anki.extractFromSession"],
-      [() => apiStorage.anki.extractFromConversation("cv1"), "anki.extractFromConversation"],
+      [
+        () => apiStorage.anki.extractFromSession("s1"),
+        "anki.extractFromSession",
+      ],
+      [
+        () => apiStorage.anki.extractFromConversation("cv1"),
+        "anki.extractFromConversation",
+      ],
       [() => apiStorage.anki.markExported(["cd1"]), "anki.markExported"],
-      [() => apiStorage.pronunciation.eligibility("p1"), "pronunciation.eligibility"],
-      [() => apiStorage.pronunciation.phrase({} as never), "pronunciation.phrase"],
-      [() => apiStorage.pronunciation.judge({} as never), "pronunciation.judge"],
-      [() => apiStorage.notebooklm.listQuestions("u1", {} as never), "notebooklm.listQuestions"],
-      [() => apiStorage.notebooklm.createQuestion("u1", {} as never), "notebooklm.createQuestion"],
-      [() => apiStorage.notebooklm.updateQuestion("q1", {} as never), "notebooklm.updateQuestion"],
-      [() => apiStorage.notebooklm.deleteQuestion("q1"), "notebooklm.deleteQuestion"],
-      [() => apiStorage.notebooklm.generateFromSession("s1"), "notebooklm.generateFromSession"],
-      [() => apiStorage.notebooklm.generateFromProject("p1"), "notebooklm.generateFromProject"],
+      [
+        () => apiStorage.pronunciation.eligibility("p1"),
+        "pronunciation.eligibility",
+      ],
+      [
+        () => apiStorage.pronunciation.phrase({} as never),
+        "pronunciation.phrase",
+      ],
+      [
+        () => apiStorage.pronunciation.judge({} as never),
+        "pronunciation.judge",
+      ],
+      [
+        () => apiStorage.notebooklm.listQuestions("u1", {} as never),
+        "notebooklm.listQuestions",
+      ],
+      [
+        () => apiStorage.notebooklm.createQuestion("u1", {} as never),
+        "notebooklm.createQuestion",
+      ],
+      [
+        () => apiStorage.notebooklm.updateQuestion("q1", {} as never),
+        "notebooklm.updateQuestion",
+      ],
+      [
+        () => apiStorage.notebooklm.deleteQuestion("q1"),
+        "notebooklm.deleteQuestion",
+      ],
+      [
+        () => apiStorage.notebooklm.generateFromSession("s1"),
+        "notebooklm.generateFromSession",
+      ],
+      [
+        () => apiStorage.notebooklm.generateFromProject("p1"),
+        "notebooklm.generateFromProject",
+      ],
       [() => apiStorage.notebooklm.studyGuide("p1"), "notebooklm.studyGuide"],
     ]);
   });
@@ -229,17 +349,43 @@ describe("ApiStorage — exhaustive delegation", () => {
   it("lessonProgress + elementErrors + missions", async () => {
     await expectDelegates([
       [() => apiStorage.lessonProgress.list("u1"), "lessonProgress.list"],
-      [() => apiStorage.lessonProgress.get("u1", "src", "set", "f.json"), "lessonProgress.get"],
-      [() => apiStorage.lessonProgress.upsert("u1", {} as never), "lessonProgress.upsert"],
-      [() => apiStorage.elementErrors.list("u1", {} as never), "elementErrors.list"],
-      [() => apiStorage.elementErrors.recordBulk("u1", [] as never), "elementErrors.recordBulk"],
-      [() => apiStorage.elementErrors.reviewQueue("u1", {} as never), "elementErrors.reviewQueue"],
-      [() => apiStorage.missions.getDaily("u1", {} as never), "missions.getDaily"],
       [
-        () => apiStorage.missions.getOrCreateDaily("u1", ["complete-1-lesson"], {} as never),
+        () => apiStorage.lessonProgress.get("u1", "src", "set", "f.json"),
+        "lessonProgress.get",
+      ],
+      [
+        () => apiStorage.lessonProgress.upsert("u1", {} as never),
+        "lessonProgress.upsert",
+      ],
+      [
+        () => apiStorage.elementErrors.list("u1", {} as never),
+        "elementErrors.list",
+      ],
+      [
+        () => apiStorage.elementErrors.recordBulk("u1", [] as never),
+        "elementErrors.recordBulk",
+      ],
+      [
+        () => apiStorage.elementErrors.reviewQueue("u1", {} as never),
+        "elementErrors.reviewQueue",
+      ],
+      [
+        () => apiStorage.missions.getDaily("u1", {} as never),
+        "missions.getDaily",
+      ],
+      [
+        () =>
+          apiStorage.missions.getOrCreateDaily(
+            "u1",
+            ["complete-1-lesson"],
+            {} as never,
+          ),
         "missions.getOrCreateDaily",
       ],
-      [() => apiStorage.missions.regenerate("u1", {} as never), "missions.regenerate"],
+      [
+        () => apiStorage.missions.regenerate("u1", {} as never),
+        "missions.regenerate",
+      ],
       [
         () =>
           apiStorage.learningData.deleteLearningData("u1", {
@@ -261,23 +407,50 @@ describe("ApiStorage — exhaustive delegation", () => {
   it("contentLoader + pluginSettings + learningRepo + reset", async () => {
     await expectDelegates([
       [() => apiStorage.contentLoader.listSets(), "contentLoader.listSets"],
-      [() => apiStorage.contentLoader.downloadSet("src", "set"), "contentLoader.downloadSet"],
-      [() => apiStorage.contentLoader.listLessons("src", "set"), "contentLoader.listLessons"],
+      [
+        () => apiStorage.contentLoader.downloadSet("src", "set"),
+        "contentLoader.downloadSet",
+      ],
+      [
+        () => apiStorage.contentLoader.listLessons("src", "set"),
+        "contentLoader.listLessons",
+      ],
       // The proxy's payload is not a lesson, so the #3393 parse after the
       // delegate rejects; the projection itself is pinned in
       // api-storage-lesson-parse.test.ts.
       [
-        () => apiStorage.contentLoader.getLesson("src", "set", "f.json").catch(() => undefined),
+        () =>
+          apiStorage.contentLoader
+            .getLesson("src", "set", "f.json")
+            .catch(() => undefined),
         "contentLoader.getLesson",
       ],
-      [() => apiStorage.contentLoader.getAsset("src", "set", "img/a.png"), "contentLoader.getAsset"],
-      [() => apiStorage.contentLoader.saveUserSet({} as never), "contentLoader.saveUserSet"],
-      [() => apiStorage.contentLoader.deleteSet("src", "set"), "contentLoader.deleteSet"],
-      [() => apiStorage.contentLoader.aiValidate({} as never), "contentLoader.aiValidate"],
+      [
+        () => apiStorage.contentLoader.getAsset("src", "set", "img/a.png"),
+        "contentLoader.getAsset",
+      ],
+      [
+        () => apiStorage.contentLoader.saveUserSet({} as never),
+        "contentLoader.saveUserSet",
+      ],
+      [
+        () => apiStorage.contentLoader.deleteSet("src", "set"),
+        "contentLoader.deleteSet",
+      ],
+      [
+        () => apiStorage.contentLoader.aiValidate({} as never),
+        "contentLoader.aiValidate",
+      ],
       [() => apiStorage.pluginSettings.get("missions"), "pluginSettings.get"],
-      [() => apiStorage.pluginSettings.update("missions", {} as never), "pluginSettings.update"],
+      [
+        () => apiStorage.pluginSettings.update("missions", {} as never),
+        "pluginSettings.update",
+      ],
       [() => apiStorage.learningRepo.render("p1", "en"), "learningRepo.render"],
-      [() => apiStorage.learningRepo.exportZip("p1", "en"), "learningRepo.exportZip"],
+      [
+        () => apiStorage.learningRepo.exportZip("p1", "en"),
+        "learningRepo.exportZip",
+      ],
       [() => apiStorage.reset("RESET"), "reset"],
     ]);
   });

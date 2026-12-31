@@ -76,7 +76,7 @@ tentadora.»
 **Postura**: intercambio conversacional sin presión. Enmarcar las
 tareas como invitaciones, no como pruebas. Afirmar explícitamente
 lo que está bien antes de hacer correcciones. Dejar que el aprendiz
-codirigea.
+codirija.
 
 **Fortaleza cuando**: el aprendiz tiene ansiedad, confianza frágil
 o ha chocado contra un muro. El tono relajado devuelve la agencia.
@@ -157,11 +157,11 @@ con el que comienzan las nuevas sesiones. Pero:
   ciclo.
 - El **heurístico de cambio de método** detecta el estancamiento
   (tres sesiones de comprensión plana + estrés alto) y muestra un
-  banner de «¿quieres probar [otro método]?» en ambos modos de
+  banner de «Se recomienda cambiar de método» en ambos modos de
   almacenamiento.
-- Puedes **elegir manualmente** un método en el botón de inicio
-  de la página de Sesión. Útil cuando sabes que el tema requiere
-  un método específico.
+- Para empezar con un método concreto, usa **Comenzar** en una tarjeta
+  de **Práctica espaciada** en el panel principal: la sesión usa el
+  método que indica la tarjeta.
 
 Cambiar de método es el objetivo, no la lealtad al método. Un
 aprendiz que ha usado cinco de los seis métodos a lo largo de su

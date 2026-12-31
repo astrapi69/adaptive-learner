@@ -17,26 +17,26 @@
  * await restoreAiValidationSnapshot(payload.ai_validation_results);
  */
 
-import {getStorage, resolveStorageMode} from "../../storage";
-import type {AiValidationCacheRecord} from "../../storage/types";
+import { getStorage, resolveStorageMode } from "../../storage";
+import type { AiValidationCacheRecord } from "../../storage/types";
 
 /** The storage surface this module needs (``getStorage().contentLoader``). */
 export interface AiValidationStore {
-    /** False where no report cache exists (API mode): import writes nothing. */
-    isEnabled?(): boolean;
-    list(): Promise<AiValidationCacheRecord[]>;
-    get(source: string, setId: string): Promise<AiValidationCacheRecord | null>;
-    save(record: AiValidationCacheRecord): Promise<void>;
+  /** False where no report cache exists (API mode): import writes nothing. */
+  isEnabled?(): boolean;
+  list(): Promise<AiValidationCacheRecord[]>;
+  get(source: string, setId: string): Promise<AiValidationCacheRecord | null>;
+  save(record: AiValidationCacheRecord): Promise<void>;
 }
 
 function defaultStore(): AiValidationStore {
-    const loader = getStorage().contentLoader;
-    return {
-        isEnabled: () => resolveStorageMode() === "dexie",
-        list: () => loader.listAiValidationCache(),
-        get: (source, setId) => loader.getAiValidationCache(source, setId),
-        save: (record) => loader.saveAiValidationCache(record),
-    };
+  const loader = getStorage().contentLoader;
+  return {
+    isEnabled: () => resolveStorageMode() === "dexie",
+    list: () => loader.listAiValidationCache(),
+    get: (source, setId) => loader.getAiValidationCache(source, setId),
+    save: (record) => loader.saveAiValidationCache(record),
+  };
 }
 
 /**
@@ -47,32 +47,38 @@ function defaultStore(): AiValidationStore {
  *   the cache cannot be read, rather than failing the export.
  */
 export async function captureAiValidationSnapshot(
-    store: AiValidationStore = defaultStore(),
+  store: AiValidationStore = defaultStore(),
 ): Promise<AiValidationCacheRecord[]> {
-    try {
-        return await store.list();
-    } catch (err) {
-        console.warn("[Backup] AI content-check reports not readable, left out:", err);
-        return [];
-    }
+  try {
+    return await store.list();
+  } catch (err) {
+    console.warn(
+      "[Backup] AI content-check reports not readable, left out:",
+      err,
+    );
+    return [];
+  }
 }
 
 /** ``payload`` with a fresh ``ai_validation_results`` block. */
 export async function withAiValidationSnapshot<
-    T extends {ai_validation_results?: AiValidationCacheRecord[]},
+  T extends { ai_validation_results?: AiValidationCacheRecord[] },
 >(payload: T, store: AiValidationStore = defaultStore()): Promise<T> {
-    return {...payload, ai_validation_results: await captureAiValidationSnapshot(store)};
+  return {
+    ...payload,
+    ai_validation_results: await captureAiValidationSnapshot(store),
+  };
 }
 
 /** A backup entry this import can key and order (source, set_id, checked_at). */
 function isRestorable(entry: unknown): entry is AiValidationCacheRecord {
-    if (!entry || typeof entry !== "object") return false;
-    const record = entry as Partial<AiValidationCacheRecord>;
-    return (
-        typeof record.source === "string" &&
-        typeof record.set_id === "string" &&
-        typeof record.checked_at === "string"
-    );
+  if (!entry || typeof entry !== "object") return false;
+  const record = entry as Partial<AiValidationCacheRecord>;
+  return (
+    typeof record.source === "string" &&
+    typeof record.set_id === "string" &&
+    typeof record.checked_at === "string"
+  );
 }
 
 /**
@@ -87,16 +93,20 @@ function isRestorable(entry: unknown): entry is AiValidationCacheRecord {
  * @returns How many reports were written.
  */
 export async function restoreAiValidationSnapshot(
-    snapshot: AiValidationCacheRecord[] | undefined,
-    store: AiValidationStore = defaultStore(),
+  snapshot: AiValidationCacheRecord[] | undefined,
+  store: AiValidationStore = defaultStore(),
 ): Promise<number> {
-    if (!Array.isArray(snapshot) || store.isEnabled?.() === false) return 0;
-    let applied = 0;
-    for (const incoming of snapshot.filter(isRestorable)) {
-        const local = await store.get(incoming.source, incoming.set_id);
-        if (local && Date.parse(local.checked_at) >= Date.parse(incoming.checked_at)) continue;
-        await store.save(incoming);
-        applied += 1;
-    }
-    return applied;
+  if (!Array.isArray(snapshot) || store.isEnabled?.() === false) return 0;
+  let applied = 0;
+  for (const incoming of snapshot.filter(isRestorable)) {
+    const local = await store.get(incoming.source, incoming.set_id);
+    if (
+      local &&
+      Date.parse(local.checked_at) >= Date.parse(incoming.checked_at)
+    )
+      continue;
+    await store.save(incoming);
+    applied += 1;
+  }
+  return applied;
 }

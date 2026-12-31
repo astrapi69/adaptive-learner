@@ -12,8 +12,8 @@
  * mode, UI language, online/offline.
  */
 
-import {resolveStorageMode} from "../storage";
-import type {AppStateSnapshot} from "./eventRecorder";
+import { resolveStorageMode } from "../storage";
+import type { AppStateSnapshot } from "./eventRecorder";
 
 /**
  * Current UI language. Updated by the i18n provider on language change
@@ -23,16 +23,16 @@ let currentLanguage = "de";
 
 /** Record the active UI language. Called from the i18n provider. */
 export function setCurrentLanguage(lang: string): void {
-    currentLanguage = lang;
+  currentLanguage = lang;
 }
 
 /** Read ``navigator.onLine`` defensively (absent in some test envs). */
 function isOnline(): boolean {
-    try {
-        return typeof navigator !== "undefined" ? navigator.onLine : true;
-    } catch {
-        return true;
-    }
+  try {
+    return typeof navigator !== "undefined" ? navigator.onLine : true;
+  } catch {
+    return true;
+  }
 }
 
 /**
@@ -43,9 +43,9 @@ function isOnline(): boolean {
  * setAppStateProvider(captureAppState);
  */
 export function captureAppState(): AppStateSnapshot {
-    return {
-        storageMode: resolveStorageMode(),
-        language: currentLanguage,
-        online: isOnline(),
-    };
+  return {
+    storageMode: resolveStorageMode(),
+    language: currentLanguage,
+    online: isOnline(),
+  };
 }

@@ -11,7 +11,7 @@ bağımsız bir Poetry paketidir.
 Bu öğretici, bir rota ekleyen ve bir hook'u dinleyen bir
 "hello-world" eklentisi oluşturmayı anlatır.
 
-## 1. Dizini iskelete dönüştür
+## 1. Dizin iskeletini oluştur
 
 ```bash
 mkdir -p plugins/adaptive-learner-plugin-hello/adaptive_learner_hello
@@ -56,10 +56,12 @@ from typing import Any
 class HelloPlugin(BasePlugin):
     name = "hello"
     version = "1.0.0"
-    # pluginforge ^0.10.0 kimlik geçidiz. Bunu
+    # pluginforge ^0.10.0 kimlik denetimi. Bunu
     # "adaptive_learner" olarak ayarlayın; böylece host'un
     # PluginManager'ı (``app_id="adaptive_learner"``'ı geçen)
-    # eklentiyi bu uygulamayı hedeflediği olarak tanır.
+    # eklentinin bu uygulamayı hedeflediğini tanır. v0.9.0
+    # geçişi bunu KATI bir filtre yaptı - bu alanı olmayan
+    # eklentiler keşif sırasında reddedilir.
     target_application = "adaptive_learner"
     depends_on: list[str] = []
 
@@ -137,7 +139,7 @@ Tüm hook spesifikasyonları `backend/app/hookspecs.py`'de yaşar:
 
 1. `get_assessment_questions(lang: str)` - soru paketi döndür.
 2. `calculate_profile(answers: list)` - yöntem ağırlıklarını
-   hesapla (firstresult).
+   hesapla.
 3. `create_session_prompt(...)` - sistem istemini oluştur
    (firstresult).
 4. `ai_complete(messages, model, api_key, max_tokens)` - AI'yi
@@ -147,11 +149,11 @@ Tüm hook spesifikasyonları `backend/app/hookspecs.py`'de yaşar:
    için async varyant (v1.5.0+, firstresult).
 6. `ai_complete_stream(...)` - SSE aracılığıyla metin deltalarını
    verimleyen akış varyantı (v1.6.0+, firstresult).
-7. `recommend_method_switch(history, profile)` - bir geçiş
+7. `recommend_method_switch(project_id, current_method, recent_ratings, profile)` - bir geçiş
    önerisi veya None döndür.
 8. `on_session_complete(session, rating)` - yayın yan etkisi;
    oyunlaştırma + takip dinler.
-9. `get_progress_summary(project_id, db)` - gösterge tablosu
+9. `get_progress_summary(project_id, db)` - pano
    özetinin bir ad alanı dilimini döndür.
 10. `get_tool_recommendations(profile, lang)` - sıralı araçları
     döndür.

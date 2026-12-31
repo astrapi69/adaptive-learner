@@ -22,7 +22,10 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { listRepoManifestSets, validateUserRepo } from "./content-repo-validate";
+import {
+  listRepoManifestSets,
+  validateUserRepo,
+} from "./content-repo-validate";
 import { writeRepoToken } from "./repo-token";
 
 const store = new Map<string, string>();
@@ -51,14 +54,20 @@ function textRes(status: number, body = ""): Response {
   } as unknown as Response;
 }
 
-const PUBLIC_REF = { owner: "astrapi69", repo: "alc-die-waehrung-des-geistes", branch: "main" };
+const PUBLIC_REF = {
+  owner: "astrapi69",
+  repo: "alc-die-waehrung-des-geistes",
+  branch: "main",
+};
 
 describe("add-repo validation → raw, never the contents API (#1438)", () => {
   it("validateUserRepo reads manifest.yaml from raw even with a shared PAT set", async () => {
     store.set(SHARED_KEY, "ghp_shared_expired");
     // Empty-sets manifest → validation returns early after the manifest fetch,
     // which is exactly the request that 401'd on the device.
-    const fetchMock = vi.fn().mockResolvedValue(textRes(200, "schema_version: \"1.4\"\nsets: []\n"));
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(textRes(200, 'schema_version: "1.4"\nsets: []\n'));
     vi.stubGlobal("fetch", fetchMock);
 
     await validateUserRepo(PUBLIC_REF);
@@ -73,7 +82,9 @@ describe("add-repo validation → raw, never the contents API (#1438)", () => {
 
   it("no fetch call touches the contents API across the whole validation", async () => {
     store.set(SHARED_KEY, "ghp_shared_expired");
-    const fetchMock = vi.fn().mockResolvedValue(textRes(200, "schema_version: \"1.4\"\nsets: []\n"));
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(textRes(200, 'schema_version: "1.4"\nsets: []\n'));
     vi.stubGlobal("fetch", fetchMock);
 
     await validateUserRepo(PUBLIC_REF);
@@ -97,14 +108,23 @@ describe("add-repo validation → raw, never the contents API (#1438)", () => {
 
   it("a private/coach repo (own per-repo token) still authenticates against the contents API", async () => {
     writeRepoToken("coach/private-content", "ghp_coach");
-    const fetchMock = vi.fn().mockResolvedValue(textRes(200, "schema_version: \"1.4\"\nsets: []\n"));
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(textRes(200, 'schema_version: "1.4"\nsets: []\n'));
     vi.stubGlobal("fetch", fetchMock);
 
-    await validateUserRepo({ owner: "coach", repo: "private-content", branch: "main" });
+    await validateUserRepo({
+      owner: "coach",
+      repo: "private-content",
+      branch: "main",
+    });
 
     const calledUrl = fetchMock.mock.calls[0][0] as string;
-    expect(calledUrl).toContain("https://api.github.com/repos/coach/private-content/contents/");
-    const headers = (fetchMock.mock.calls[0][1] as RequestInit).headers as Record<string, string>;
+    expect(calledUrl).toContain(
+      "https://api.github.com/repos/coach/private-content/contents/",
+    );
+    const headers = (fetchMock.mock.calls[0][1] as RequestInit)
+      .headers as Record<string, string>;
     expect(headers.Authorization).toBe("Bearer ghp_coach");
   });
 });

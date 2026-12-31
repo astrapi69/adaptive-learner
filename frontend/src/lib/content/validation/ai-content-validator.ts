@@ -112,15 +112,20 @@ function asIssueArray<T>(value: unknown, keys: string[]): T[] {
     .filter((x): x is Record<string, unknown> => !!x && typeof x === "object")
     .map((row) => {
       const out: Record<string, string> = {};
-      for (const k of keys) out[k] = typeof row[k] === "string" ? (row[k] as string) : "";
+      for (const k of keys)
+        out[k] = typeof row[k] === "string" ? (row[k] as string) : "";
       return out as T;
     })
-    .filter((row) => Object.values(row as Record<string, string>).some((v) => v));
+    .filter((row) =>
+      Object.values(row as Record<string, string>).some((v) => v),
+    );
 }
 
 /** Parse a raw AI response into a normalised result, or null if
  *  the response had no usable JSON object. */
-export function parseAiValidationResult(raw: string): AiValidationResult | null {
+export function parseAiValidationResult(
+  raw: string,
+): AiValidationResult | null {
   const obj = extractJsonObject(raw);
   if (!obj) return null;
   const score = typeof obj.quality_score === "number" ? obj.quality_score : 0;
@@ -139,12 +144,21 @@ export function parseAiValidationResult(raw: string): AiValidationResult | null 
     "issue",
     "correction",
   ]);
-  const level = asIssueArray<AiLevelIssue>(obj.level_issues, ["item", "issue", "suggestion"]);
+  const level = asIssueArray<AiLevelIssue>(obj.level_issues, [
+    "item",
+    "issue",
+    "suggestion",
+  ]);
   const cultural = Array.isArray(obj.cultural_flags)
     ? obj.cultural_flags.filter((x): x is string => typeof x === "string")
     : [];
   const hasIssues =
-    translation.length + distractor.length + grammar.length + level.length + cultural.length > 0;
+    translation.length +
+      distractor.length +
+      grammar.length +
+      level.length +
+      cultural.length >
+    0;
   const overall: "pass" | "review_needed" =
     obj.overall === "pass" || obj.overall === "review_needed"
       ? obj.overall

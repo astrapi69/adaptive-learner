@@ -48,7 +48,7 @@ directement** ci-dessus. Sinon, via le Navigateur de contenu :
    sous `/content` (ou **Découvrir** sous `/discover`).
 2. Cherche **« App-Tutorial »** ou **« Adaptive Learner »**. L'ensemble
    s'appelle **Adaptive Learner - App-Tutorial** (langue source
-   allemand, langue cible allemand, niveau « Einsteiger », 12 leçons).
+   allemand, langue cible allemand, 12 leçons).
 3. Clique sur l'ensemble pour le télécharger : il est mis en cache
    localement (système de fichiers en mode backend, IndexedDB en mode
    purement navigateur).
@@ -62,7 +62,10 @@ directement** ci-dessus. Sinon, via le Navigateur de contenu :
     Tu n'as pas besoin de terminer l'intégration pour jouer le tutoriel
     de l'application. Ouvre simplement le Navigateur de contenu,
     télécharge l'ensemble et commence : c'est la façon la plus rapide
-    de découvrir l'application par la pratique.
+    de découvrir l'application par la pratique. Sans profil
+    d'apprenant, ta progression n'est pas enregistrée et aucune
+    révision n'est planifiée. Le démarrage rapide (nom et sujet) en
+    crée un.
 
 ## Pour aller plus loin
 

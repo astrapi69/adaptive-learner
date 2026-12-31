@@ -199,12 +199,17 @@ function browserOnlyRule(): FeatureCondition<FeatureContext> {
 }
 
 function buildRegistry(): FeatureRegistry<FeatureContext> {
-  const descriptors: FeatureDescriptor[] = Object.values(FEATURES).map((id) => ({
-    id,
-    defaultState: DEFAULT_DISABLED.includes(id) ? "disabled" : "active",
-  }));
+  const descriptors: FeatureDescriptor[] = Object.values(FEATURES).map(
+    (id) => ({
+      id,
+      defaultState: DEFAULT_DISABLED.includes(id) ? "disabled" : "active",
+    }),
+  );
 
-  const rules: Record<string, FeatureCondition<FeatureContext>> = Object.fromEntries([
+  const rules: Record<
+    string,
+    FeatureCondition<FeatureContext>
+  > = Object.fromEntries([
     ...NEEDS_AI_KEY.map((id) => [id, needsAiKeyRule()] as const),
     ...DESKTOP_ONLY.map((id) => [id, desktopOnlyRule()] as const),
     ...BROWSER_ONLY.map((id) => [id, browserOnlyRule()] as const),

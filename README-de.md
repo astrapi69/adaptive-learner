@@ -1,10 +1,10 @@
 # Adaptive Learner
 
-[![Version](https://img.shields.io/badge/version-v2.19.0-blue)](https://github.com/astrapi69/adaptive-learner/releases/latest)
+[![Version](https://img.shields.io/badge/version-v2.20.2-blue)](https://github.com/astrapi69/adaptive-learner/releases/latest)
 [![CI (develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml?query=branch%3Adevelop)
 [![Nachtschicht](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml/badge.svg)](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml)
 [![Image](https://img.shields.io/github/v/release/astrapi69/adaptive-learner?label=image)](https://github.com/astrapi69/adaptive-learner/pkgs/container/adaptive-learner)
-[![Tests](https://img.shields.io/badge/tests-17169%20grün-brightgreen)](#tests)
+[![Tests](https://img.shields.io/badge/tests-18266%20grün-brightgreen)](#tests)
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-yellow.svg)](LICENSE)
 [![Doku](https://img.shields.io/badge/doku-online-blue)](https://astrapi69.github.io/adaptive-learner/docs/)
 
@@ -35,6 +35,8 @@ Englisch unter `/docs/en/`):
   — Architektur, Plugins, Mitwirken
 - [API-Referenz](https://astrapi69.github.io/adaptive-learner/docs/api/overview/)
   — alle Endpunkte und Modelle
+- [Projektziele](docs/reference/GOALS.md): der Zweck, die Grenzen,
+  die nicht verhandelt werden, und die Mittel (Englisch)
 - [Konfiguration](docs/configuration.md) — Drei-Schichten-Config-
   Kette (env > `secrets.yaml` > DB)
 - [App-Ablauf](docs/reference/APP-FLOW.md): jeder Bildschirm, wie man
@@ -162,9 +164,8 @@ irm https://raw.githubusercontent.com/astrapi69/adaptive-learner/main/install.ps
 ```
 
 Beide Skripte klonen das getaggte Release nach
-`~/adaptive-learner/`, erzeugen einen
-`ADAPTIVE_LEARNER_SECRET_KEY` (Fernet-Verschlüsselung at
-rest), bauen die Docker-Images und starten den Stack unter
+`~/adaptive-learner/`, legen `.env` aus `.env.example` an,
+bauen die Docker-Images und starten den Stack unter
 `http://localhost:8501` (ein Port, ein Container; FastAPI
 liefert das statische Frontend und `/api/*` selbst).
 Standardmäßig ist der Port an `127.0.0.1` gebunden, die App
@@ -254,14 +255,14 @@ Tests. Wie viel die Suite tatsächlich fängt, prüft das Mutationstesten
 dessen Berichte sind CI-Artefakte je Shard, keine einzelne Rate -
 darum trägt die Mutationsrate kein Abzeichen (#2257).
 
-Verifiziert am 2026-12-18 (v2.19.0):
+Verifiziert am 2026-12-28 (v2.20.0):
 
 | Suite | Anzahl |
 |---|---|
-| Backend (pytest) | 2981 |
-| Plugins (14 × pytest) | 1161 |
-| Frontend (Vitest) | 13027 |
-| **Gesamt** | **17169** |
+| Backend (pytest) | 3543 |
+| Plugins (14 × pytest) | 1173 |
+| Frontend (Vitest) | 13550 |
+| **Gesamt** | **18266** |
 
 Plus die Playwright-Smoke-Specs unter `e2e/smoke/`, die unter
 anderem abdecken: Landing,
@@ -294,24 +295,26 @@ Aktive Entwicklung. Wo das Projekt gerade steht, woran gearbeitet wird, was
 worauf wartet und der Plan, steht in [`STATUS.md`](STATUS.md); jedes offene
 Issue steht in [`BOARD.md`](BOARD.md).
 
-Das aktuelle Release ist **v2.19.0**. Ein Backup kann das Gerät jetzt **auf
-seinen Stand zurücksetzen**: „Zusammenführen" bleibt die Wahl, wenn du nichts
-tust, und löscht nichts; „Auf die Sicherung zurücksetzen" bringt deinen
-Fortschritt, deine eigenen Lektionen und deine heruntergeladenen Sets auf den
-Stand des Backups, nach einer Bestätigung, die zuerst ein Backup des
-aktuellen Stands anbietet. Die **Wiederholung** bleibt nicht mehr an
-Elementen hängen, die sie nicht abfragen kann: Elemente, die ein Set-Update
-entfernt hat, und Karten aus der Zeit, bevor ihr Inhalt eine feste ID hatte,
-werden stillgelegt oder auf die feste ID umgezogen, und Dashboard,
-Kopfzeilen-Abzeichen und Erinnerung zählen sie nicht mehr. Ein geteiltes Set
-bekommt einen **kurzen Link**, `/content/set/<id>`, wenn die App des
-Empfängers es öffnen kann. Ein Backup aus v2.18.0 spielst du in v2.18.0 oder
-neuer ein. Vollständige Notizen:
-[`changelog/releases/v2.18.0.md`](changelog/releases/v2.18.0.md).
+Das aktuelle Release ist **v2.20.2**. Es behebt einen Fehler der
+Desktop-App: „Lektion erstellen“ und „Tabelle importieren“ funktionieren dort
+wieder ([`changelog/releases/v2.20.2.md`](changelog/releases/v2.20.2.md)).
+Neu in v2.20.0: **Aus Listen, die du schon hast,
+werden Lektionen**: Du fügst eine Tabelle aus Excel, LibreOffice oder Google
+Sheets ein oder wählst eine CSV-Datei, sagst, was in welcher Spalte steht,
+und die App baut die Lektionen. Ein eigenes Set geht über das Teilen-Menü des
+Systems an andere, beim Erstellen einer Lektion steht die Übung so neben dem
+Editor, wie Lernende sie sehen, und ein Lückentext lässt sich durch Tippen,
+Auswählen oder aus einer Wortbank beantworten. Die Statistik zeigt, wie viel
+du noch weißt, wenn eine Wiederholung fällig wird, und wie viel das pro
+Lernstunde ist. Backups sind kleiner: Ein heruntergeladenes Set steht als
+Verweis darin und wird beim Einspielen neu geladen. Vollständige Notizen:
+[`changelog/releases/v2.20.0.md`](changelog/releases/v2.20.0.md).
 
 Frühere Releases, neueste zuerst (vollständige Details in
 [`changelog/releases/`](changelog/releases/)):
 
+- **v2.19.0** - ein Tagesplan bringt fällige Wiederholungen und die nächsten Lektionen in deiner Lernzeit unter, jeder Wiederholungsschritt bietet die Theorie seiner Lektion an, eine kompakte Kopfzeile in Lektionen am Handy, Backups sichern nur die aktuelle Person.
+- **v2.18.0** - „Auf die Sicherung zurücksetzen" bringt das Gerät nach einer Bestätigung auf den Stand des Backups, die Wiederholung legt Elemente still, die sie nicht abfragen kann, oder zieht sie um, ein geteiltes Set bekommt einen kurzen Link.
 - **v2.17.1** - Impressum und Datenschutzerklärung nennen die richtige Kontaktadresse, in allen acht Hilfesprachen.
 - **v2.17.0** - Datenschutz-Release: die Datenschutzerklärung neu geschrieben, in allen acht Hilfesprachen, die Dokumentationsseiten laden nichts mehr von anderen Servern als GitHub Pages, ein Fehlerbericht enthält Umgebungsinformationen und Aktionsverlauf nur, wenn du sie ankreuzt; das Lektionsende führt zum Korrigieren der Fehler, eigene Bewertungsregeln eines Sets bewerten die Prüfung, Backups enthalten verbundene Repositories, eingelöste Einladungen und KI-Prüfberichte.
 

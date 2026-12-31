@@ -59,12 +59,17 @@ export default function LearningRepoSettingsSection() {
         if (cancelled) return;
         setSettings({
           enable_git: Boolean(data.settings?.enable_git ?? false),
-          repos_dir: typeof data.settings?.repos_dir === "string" ? data.settings.repos_dir : "",
+          repos_dir:
+            typeof data.settings?.repos_dir === "string"
+              ? data.settings.repos_dir
+              : "",
         });
       })
       .catch((err) => {
         if (cancelled) return;
-        notify.error(t("repo.settings.error.load", "Could not load settings"), { error: err });
+        notify.error(t("repo.settings.error.load", "Could not load settings"), {
+          error: err,
+        });
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -92,7 +97,9 @@ export default function LearningRepoSettingsSection() {
       });
       notify.success(t("repo.settings.toast.saved", "Settings saved"));
     } catch (err) {
-      notify.error(t("repo.settings.error.save", "Could not save settings"), { error: err });
+      notify.error(t("repo.settings.error.save", "Could not save settings"), {
+        error: err,
+      });
     } finally {
       setSaving(false);
     }
@@ -124,7 +131,10 @@ export default function LearningRepoSettingsSection() {
       <Feature
         id={FEATURES.LEARNING_REPO_GIT}
         whenDisabled={
-          <div className="flex flex-col gap-1" data-testid="learning-repo-git-desktop-only">
+          <div
+            className="flex flex-col gap-1"
+            data-testid="learning-repo-git-desktop-only"
+          >
             <label className="flex items-center gap-2 text-fg-muted">
               <input
                 type="checkbox"
@@ -134,10 +144,15 @@ export default function LearningRepoSettingsSection() {
                 readOnly
                 data-testid="learning-repo-settings-enable-git"
               />
-              <span>{t("repo.settings.enable_git", "Enable git persistence")}</span>
+              <span>
+                {t("repo.settings.enable_git", "Enable git persistence")}
+              </span>
             </label>
             <p className="m-0 text-sm text-fg-muted">
-              {t("feature.desktop_only", "Only available with the desktop app.")}
+              {t(
+                "feature.desktop_only",
+                "Only available with the desktop app.",
+              )}
             </p>
           </div>
         }
@@ -147,7 +162,9 @@ export default function LearningRepoSettingsSection() {
             type="checkbox"
             className="h-4 w-4 shrink-0 accent-[var(--accent)]"
             checked={settings.enable_git}
-            onChange={(e) => setSettings({ ...settings, enable_git: e.target.checked })}
+            onChange={(e) =>
+              setSettings({ ...settings, enable_git: e.target.checked })
+            }
             data-testid="learning-repo-settings-enable-git"
           />
           <span>{t("repo.settings.enable_git", "Enable git persistence")}</span>
@@ -162,7 +179,9 @@ export default function LearningRepoSettingsSection() {
           type="text"
           value={settings.repos_dir}
           aria-describedby="learning-repo-settings-repos-dir-hint"
-          onChange={(e) => setSettings({ ...settings, repos_dir: e.target.value })}
+          onChange={(e) =>
+            setSettings({ ...settings, repos_dir: e.target.value })
+          }
           data-testid="learning-repo-settings-repos-dir"
         />
         <span
@@ -185,7 +204,9 @@ export default function LearningRepoSettingsSection() {
           disabled={saving}
           data-testid="learning-repo-settings-save"
         >
-          {saving ? t("repo.settings.saving", "Saving…") : t("repo.settings.save", "Save settings")}
+          {saving
+            ? t("repo.settings.saving", "Saving…")
+            : t("repo.settings.save", "Save settings")}
         </Button>
       </div>
     </SettingsSection>

@@ -82,8 +82,8 @@ adımı, boş olmayan kart alanları vb.).
 Repon doğrulandıktan sonra bir öğrenen onu
 **Ayarlar > Veri > İçerik depoları** altında bağlar: URL'yi
 yapıştırır, uygulama kök manifest'i çeker, teknik olarak doğrular,
-setleri senkronize eder ve önbelleğe alır. Setler ardından **İçerik
-tarayıcısı**'nda bir kaynak rozetiyle görünür. Repolar ayrıca bir
+setleri senkronize eder ve önbelleğe alır. Setler ardından **İçerik >
+İçeriğim** altında, Izgara görünümünde bir rozetle görünür. Repolar ayrıca bir
 `/add-repo` bağlantısı ve bir QR kod ile de paylaşılabilir.
 
 Bir repo, uygulama içindeki **Önerilen depolar** bölümüne yalnızca
@@ -99,8 +99,8 @@ Bir kalite hükmü değil, köken ve incelemeyle ilgilidir.
 
 | Seviye | Ad | Anlamı |
 |-------|------|---------|
-| **1** | Onaylanmış | Şema doğru, kalite alt sınırları karşılanıyor - senkronizasyonda otomatik olarak. İçerik tek tek incelenmedi. |
-| **2** | Doğrulanmış | Topluluk tarafından katkıda bulunuldu ve bir bakımcı tarafından içerik doğruluğu açısından incelendi. |
+| **1** | Doğrulandı | Geçerli manifest, en az bir ders, ilk ders yüklenir ve çalıştırılabilir kod içermez. Her senkronizasyonda yeniden denetlenir. İçerik tek tek incelenmedi. |
+| **2** | Doğrulanmış | Planlanıyor: topluluk tarafından katkıda bulunuldu ve bir bakımcı tarafından içerik doğruluğu açısından incelendi. Henüz hiçbir repository bu seviyede değil. |
 | **3** | Resmî | Proje ekibi tarafından derlendi ve kalitesi güvence altına alındı. |
 
 Trust 2+ teknik alt sınırlardan fazlasını bekler: doğru çeviriler,

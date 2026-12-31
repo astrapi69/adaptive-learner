@@ -77,13 +77,19 @@ describe("SettingsDisclosure", () => {
   it("reads a persisted open state on mount", () => {
     localStorage.setItem(KEY, "true");
     renderDisclosure();
-    expect(screen.getByTestId("disclosure-test-toggle")).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByTestId("disclosure-test-toggle")).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
     expect(screen.getByTestId("disclosure-test-body")).toBeVisible();
   });
 
   it("honours defaultOpen when nothing is stored", () => {
     renderDisclosure({ defaultOpen: true });
-    expect(screen.getByTestId("disclosure-test-toggle")).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByTestId("disclosure-test-toggle")).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
   });
 
   it("falls back to the default when the storage throws", () => {

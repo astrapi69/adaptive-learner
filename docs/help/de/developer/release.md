@@ -7,10 +7,10 @@ Ein Release entsteht durch zwei Workflows, nicht von Hand. `release.yml` schneid
 AdaptiveLearner folgt Semantic Versioning 2.0.0:
 
 - **Major (X.0.0)** - Breaking Changes in API oder
-  Architektur. Selten in der 0.x-Phase.
-- **Minor (0.X.0)** - neue Features, rückwärtskompatibel.
-  Standard für jede Phasen-Abschluss.
-- **Patch (0.X.Y)** - Bugfixes, rückwärtskompatibel.
+  Architektur. Reserviert für künftige große Umbrüche.
+- **Minor (X.Y.0)** - neue Features, rückwärtskompatibel.
+  Standard für jeden Phasenabschluss.
+- **Patch (X.Y.Z)** - Bugfixes, rückwärtskompatibel.
   Hotfix-Ketten.
 
 Pre-Release-Tags (`-alpha`, `-beta`, `-rc`) werden nicht
@@ -39,8 +39,8 @@ genutzt. Releases sind immer stabil.
 
 ## Plugin-Versionen
 
-Plugins laufen im Gleichschritt mit der kanonischen App-
-Version: dieselbe Nummer in jeder
+Plugins laufen im Gleichschritt mit der kanonischen
+App-Version: dieselbe Nummer in jeder
 Plugin-`pyproject.toml` plus den Plugin-
 `__init__.py`-`__version__`-Literalen. Eine spätere „Core
 vs Third-Party-Plugin"-Entscheidung könnte das entkoppeln;
@@ -56,7 +56,7 @@ Ein gepushter Tag wird nie gelöscht oder verschoben. Ein falsches Release korri
 ## Diskrete Pre-Release-Dep-Sweep-Commits
 
 Wenn der Release-Zyklus Dependencies hochzieht (Vite, React,
-manuscripta etc.), jeden Bump als eigenen Commit halten.
+etc.), jeden Bump als eigenen Commit halten.
 Gründe:
 
 - **Bisect-Granularität** - eine Regression isoliert auf

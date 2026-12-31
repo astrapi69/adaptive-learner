@@ -2,10 +2,10 @@
  * EXP-018 / Phase 62 — direction-aware mastery helpers.
  */
 
-import {describe, expect, it} from "vitest";
+import { describe, expect, it } from "vitest";
 
-import type {ElementError} from "../../storage/types";
-import {isFullyMastered, masteryCounts} from "./mastery";
+import type { ElementError } from "../../storage/types";
+import { isFullyMastered, masteryCounts } from "./mastery";
 
 function err(overrides: Partial<ElementError> = {}): ElementError {
   return {
@@ -33,18 +33,22 @@ function err(overrides: Partial<ElementError> = {}): ElementError {
 
 describe("isFullyMastered", () => {
   it("is false with only the receptive direction mastered", () => {
-    expect(isFullyMastered([err({direction: "target_to_source"})])).toBe(false);
+    expect(isFullyMastered([err({ direction: "target_to_source" })])).toBe(
+      false,
+    );
   });
 
   it("is false with only the productive direction mastered", () => {
-    expect(isFullyMastered([err({direction: "source_to_target"})])).toBe(false);
+    expect(isFullyMastered([err({ direction: "source_to_target" })])).toBe(
+      false,
+    );
   });
 
   it("is true when both directions are mastered", () => {
     expect(
       isFullyMastered([
-        err({direction: "target_to_source", mastered: true}),
-        err({direction: "source_to_target", mastered: true}),
+        err({ direction: "target_to_source", mastered: true }),
+        err({ direction: "source_to_target", mastered: true }),
       ]),
     ).toBe(true);
   });
@@ -52,8 +56,8 @@ describe("isFullyMastered", () => {
   it("is false when productive exists but is not mastered", () => {
     expect(
       isFullyMastered([
-        err({direction: "target_to_source", mastered: true}),
-        err({direction: "source_to_target", mastered: false}),
+        err({ direction: "target_to_source", mastered: true }),
+        err({ direction: "source_to_target", mastered: false }),
       ]),
     ).toBe(false);
   });
@@ -63,13 +67,13 @@ describe("masteryCounts", () => {
   it("splits mastered rows by direction and counts fully-mastered elements", () => {
     const rows: ElementError[] = [
       // element A — both directions mastered → fully
-      err({element_key: "a", direction: "target_to_source", mastered: true}),
-      err({element_key: "a", direction: "source_to_target", mastered: true}),
+      err({ element_key: "a", direction: "target_to_source", mastered: true }),
+      err({ element_key: "a", direction: "source_to_target", mastered: true }),
       // element B — receptive only
-      err({element_key: "b", direction: "target_to_source", mastered: true}),
-      err({element_key: "b", direction: "source_to_target", mastered: false}),
+      err({ element_key: "b", direction: "target_to_source", mastered: true }),
+      err({ element_key: "b", direction: "source_to_target", mastered: false }),
       // element C — productive only
-      err({element_key: "c", direction: "source_to_target", mastered: true}),
+      err({ element_key: "c", direction: "source_to_target", mastered: true }),
     ];
     const counts = masteryCounts(rows);
     expect(counts.receptive).toBe(2); // a, b
@@ -78,6 +82,10 @@ describe("masteryCounts", () => {
   });
 
   it("returns zeros for an empty list", () => {
-    expect(masteryCounts([])).toEqual({receptive: 0, productive: 0, fully: 0});
+    expect(masteryCounts([])).toEqual({
+      receptive: 0,
+      productive: 0,
+      fully: 0,
+    });
   });
 });

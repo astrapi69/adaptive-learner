@@ -252,8 +252,7 @@ Every commit MUST pass the hooks in `.pre-commit-config.yaml` (the file is
 the source of truth; code-hygiene.md "Pre-commit hooks" lists what they
 cover). Tests are NOT a pre-commit hook: run `make test` yourself before
 pushing, CI runs the suites on the PR. Prettier is not a hook either:
-`bun run format:check` runs only as a non-blocking CI step until the #3270
-reformat.
+`bun run format:check` is a blocking CI step (#3270).
 
 ## Makefile targets for quality checks
 
@@ -476,10 +475,17 @@ nightly and release run the FULL suite.
 
 | Trigger | Frontend | Backend | E2E (Dexie) |
 |---|---|---|---|
-| PR | `vitest --changed origin/<base>` | `pytest --testmon` | nightly only |
+| PR | `vitest --changed origin/<base>` | `pytest --testmon` + the tests that read a changed file | nightly only |
 | develop push | full | full | nightly only |
 | Nightly (04:00 UTC) | full | full | full |
 | Release (`make release-test`) | full | full | full |
+
+testmon knows imports, not files a test reads (#4291). So
+`scripts/select_impacted_tests.py` names, on every PR, the backend tests that
+spell a changed path, directly or through a script they run. A new test that
+builds such a path in a way the selector does not see gets its row in
+`backend/tests/external_reads.json`; `unknown-reads.yml` files the ones it
+finds at night (#4294).
 
 Plugin tests stay full (too cheap to optimise). Fallback to the full suite is
 automatic (unresolvable base ref, or a testmon cache miss) - never a silent

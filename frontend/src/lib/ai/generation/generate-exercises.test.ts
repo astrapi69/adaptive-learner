@@ -19,7 +19,12 @@ const GOOD_REPLY = JSON.stringify({
         { left: "service", right: "services" },
       ],
     },
-    { type: "cloze", question: "hosts: ___", answer: "all", distractors: ["one"] },
+    {
+      type: "cloze",
+      question: "hosts: ___",
+      answer: "all",
+      distractors: ["one"],
+    },
     { type: "free_text", question: "Why?", accepts: ["because"] },
   ],
 });
@@ -31,9 +36,9 @@ function mockProvider(reply: string) {
   const complete = vi.fn(async (_prompt: string, _opts?: unknown) => reply);
   const provider: AiProvider = { complete };
   const lastPrompt = () => complete.mock.calls.at(-1)?.[0] ?? null;
-  const lastOpts = () => complete.mock.calls.at(-1)?.[1] as
-    | { maxTokens?: number; signal?: AbortSignal }
-    | undefined;
+  const lastOpts = () =>
+    complete.mock.calls.at(-1)?.[1] as
+      { maxTokens?: number; signal?: AbortSignal } | undefined;
   return { provider, complete, lastPrompt, lastOpts };
 }
 
@@ -44,7 +49,11 @@ describe("generateExercises", () => {
 
     expect(m.complete).toHaveBeenCalledOnce();
     expect(m.lastPrompt()).toContain("file, copy, service");
-    expect(result.cards.map((c) => c.type)).toEqual(["matching", "cloze", "free_text"]);
+    expect(result.cards.map((c) => c.type)).toEqual([
+      "matching",
+      "cloze",
+      "free_text",
+    ]);
     expect(result.skipped).toBe(0);
   });
 
@@ -60,7 +69,9 @@ describe("generateExercises", () => {
     const plain = mockProvider(GOOD_REPLY);
     await generateExercises(STEPS, plain.provider);
     const withExplanations = mockProvider(GOOD_REPLY);
-    await generateExercises(STEPS, withExplanations.provider, { explanations: true });
+    await generateExercises(STEPS, withExplanations.provider, {
+      explanations: true,
+    });
     expect(plain.lastPrompt()).not.toMatch(/EXPLANATIONS/);
     expect(withExplanations.lastPrompt()).toMatch(/EXPLANATIONS/);
     expect(withExplanations.lastOpts()?.maxTokens ?? 0).toBeGreaterThan(
@@ -89,7 +100,9 @@ describe("generateExercises", () => {
         throw new Error("401 Unauthorized");
       }),
     };
-    await expect(generateExercises(STEPS, provider)).rejects.toThrow("401 Unauthorized");
+    await expect(generateExercises(STEPS, provider)).rejects.toThrow(
+      "401 Unauthorized",
+    );
   });
 
   it("passes an AbortSignal through to the provider", async () => {
@@ -117,7 +130,12 @@ describe("generateExercises — asset gate (#2356)", () => {
 describe("generateExercises — text extensions (#2355)", () => {
   const REPLY_WITH_EXTENSIONS = JSON.stringify({
     cards: [
-      { type: "cloze", question: "hosts: ___", answer: "all", distractors: ["one"] },
+      {
+        type: "cloze",
+        question: "hosts: ___",
+        answer: "all",
+        distractors: ["one"],
+      },
       {
         type: "ext:al-categorization",
         question: "Sort the terms.",
@@ -131,16 +149,18 @@ describe("generateExercises — text extensions (#2355)", () => {
         question: "Read and answer.",
         passage: "Ansible is agentless and runs tasks over SSH.",
         questions: [
-          { prompt: "How does it connect?", type: "free_text", accept: ["over SSH"] },
+          {
+            prompt: "How does it connect?",
+            type: "free_text",
+            accept: ["over SSH"],
+          },
         ],
       },
       {
         type: "ext:al-reading-comprehension",
         question: "A second passage — should be dropped by the budget.",
         passage: "Another passage that is long enough to read.",
-        questions: [
-          { prompt: "Q?", type: "free_text", accept: ["a"] },
-        ],
+        questions: [{ prompt: "Q?", type: "free_text", accept: ["a"] }],
       },
     ],
   });
@@ -151,7 +171,9 @@ describe("generateExercises — text extensions (#2355)", () => {
     const types = result.cards.map((c) => c.type);
     expect(types).toContain("ext:al-categorization");
     // Budget: at most one reading-comprehension survives.
-    expect(types.filter((t) => t === "ext:al-reading-comprehension")).toHaveLength(1);
+    expect(
+      types.filter((t) => t === "ext:al-reading-comprehension"),
+    ).toHaveLength(1);
     expect(types).toContain("cloze");
   });
 });
@@ -168,7 +190,9 @@ describe("generateExercises — user type selection (#2510)", () => {
     // The model ignores the allow-list and returns a matching card anyway; the
     // orchestrator must still not surface it when only cloze was selected.
     const m = mockProvider(GOOD_REPLY);
-    const result = await generateExercises(STEPS, m.provider, { types: ["cloze"] });
+    const result = await generateExercises(STEPS, m.provider, {
+      types: ["cloze"],
+    });
     const types = result.cards.map((c) => c.type);
     expect(types).toContain("cloze");
     expect(types).not.toContain("matching");
@@ -178,7 +202,12 @@ describe("generateExercises — user type selection (#2510)", () => {
   it("drops a non-selected extension card, keeps a selected one", async () => {
     const reply = JSON.stringify({
       cards: [
-        { type: "cloze", question: "hosts: ___", answer: "all", distractors: ["one"] },
+        {
+          type: "cloze",
+          question: "hosts: ___",
+          answer: "all",
+          distractors: ["one"],
+        },
         {
           type: "ext:al-categorization",
           question: "Sort the terms.",
@@ -192,7 +221,11 @@ describe("generateExercises — user type selection (#2510)", () => {
           question: "Read and answer.",
           passage: "Ansible is agentless and runs tasks over SSH.",
           questions: [
-            { prompt: "How does it connect?", type: "free_text", accept: ["over SSH"] },
+            {
+              prompt: "How does it connect?",
+              type: "free_text",
+              accept: ["over SSH"],
+            },
           ],
         },
       ],

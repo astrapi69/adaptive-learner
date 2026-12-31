@@ -28,9 +28,9 @@
  * review.byLesson[0];        // {lessonId: "04.json", errors: 6, elements: 3}
  */
 
-import type {ElementError} from "../../storage/types/learning/element-errors";
-import type {LessonProgress} from "../../storage/types";
-import type {LabelRow} from "../srs/element-label-resolver";
+import type { ElementError } from "../../storage/types/learning/element-errors";
+import type { LessonProgress } from "../../storage/types";
+import type { LabelRow } from "../srs/element-label-resolver";
 
 /** Mistakes attributed to one lesson of the set. */
 export interface SetReviewLesson {
@@ -56,8 +56,10 @@ export interface SetReviewWeakArea {
   lessonId: string;
   errorCount: number;
   mastered: boolean;
-  /** The learner's last wrong answer, for "why did I miss this". */
+  /** The learner's last answer, for "why did I miss this". */
   lastAnswer: string;
+  /** Whether that answer was correct: a wrong one resets the streak. */
+  lastAnswerCorrect: boolean;
   correctAnswer: string;
 }
 
@@ -95,7 +97,7 @@ export interface SetReviewInput {
   weakAreaLimit?: number;
 }
 
-function tally<T extends {errors: number; elements: number}>(
+function tally<T extends { errors: number; elements: number }>(
   bucket: Map<string, T>,
   key: string,
   seed: () => T,
@@ -114,7 +116,7 @@ function tally<T extends {errors: number; elements: number}>(
  * list. Never throws: missing optional fields degrade to zero/empty.
  */
 export function buildSetReview(input: SetReviewInput): SetReview {
-  const {setId, weakAreaLimit = 10} = input;
+  const { setId, weakAreaLimit = 10 } = input;
   const errors = input.errors.filter((row) => row.set_id === setId);
   const progress = input.progress.filter((row) => row.set_id === setId);
 
@@ -130,14 +132,14 @@ export function buildSetReview(input: SetReviewInput): SetReview {
     tally(
       lessons,
       row.lesson_id,
-      () => ({lessonId: row.lesson_id, errors: 0, elements: 0}),
+      () => ({ lessonId: row.lesson_id, errors: 0, elements: 0 }),
       count,
     );
     const type = row.element_type || "unknown";
-    tally(types, type, () => ({type, errors: 0, elements: 0}), count);
+    tally(types, type, () => ({ type, errors: 0, elements: 0 }), count);
   }
 
-  const byErrorsDesc = <T extends {errors: number}>(a: T, b: T) =>
+  const byErrorsDesc = <T extends { errors: number }>(a: T, b: T) =>
     b.errors - a.errors;
 
   const elementsTracked = errors.length;
@@ -176,6 +178,7 @@ export function buildSetReview(input: SetReviewInput): SetReview {
         errorCount: row.error_count ?? 0,
         mastered: Boolean(row.mastered),
         lastAnswer: row.user_answer ?? "",
+        lastAnswerCorrect: row.correct_streak > 0,
         correctAnswer: row.correct_answer ?? "",
       })),
   };

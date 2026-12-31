@@ -82,7 +82,11 @@ export function normalizeSearchText(input: string): string {
  *  card list (front + back + optional per-card tags). */
 export function buildLessonHaystack(
   title: string,
-  cards: { front?: string | null; back?: string | null; tags?: string[] | null }[],
+  cards: {
+    front?: string | null;
+    back?: string | null;
+    tags?: string[] | null;
+  }[],
   tags: string[] = [],
 ): string {
   const parts: string[] = [title, ...tags];

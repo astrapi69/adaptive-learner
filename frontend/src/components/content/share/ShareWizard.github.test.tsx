@@ -119,7 +119,10 @@ async function advanceToStep4() {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  githubMock.getStatus.mockResolvedValue({ configured: true, source: "browser" });
+  githubMock.getStatus.mockResolvedValue({
+    configured: true,
+    source: "browser",
+  });
   githubMock.createLessonPr.mockResolvedValue({
     url: "https://github.com/astrapi69/adaptive-learner-content/pull/42",
     number: 42,

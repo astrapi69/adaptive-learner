@@ -27,14 +27,20 @@ IA** :
   d'exercice de base peut être créé, modifié et ajouté
   manuellement - y compris le **choix multiple** natif avec un
   commutateur bien visible **sélection simple/multiple**.
+- Pendant que tu modifies un exercice, un **Aperçu** s'affiche à
+  côté : l'exercice tel que les apprenants le voient, et tu peux
+  l'essayer. Sur les écrans étroits, comme un téléphone, **Éditeur** et
+  **Aperçu** permettent de passer de l'un à l'autre. L'aperçu
+  n'enregistre rien et ne rapporte pas d'XP.
 - La **dictée** (dictée audio) est disponible directement dans le
   sélecteur de type d'exercice ; téléverse le clip audio comme
   fichier (intégré dans la leçon) ou saisis un chemin d'asset. La
   leçon est automatiquement marquée comme dépendante d'extensions.
-- L'**assistant de rédaction d'extensions** construit avec
-  l'assistance de l'IA les cinq types d'exercices d'extension
-  (catégorisation, correction d'erreurs, compréhension écrite,
-  quiz noté, dictée).
+- L'**assistant de rédaction d'extensions** construit dix des douze types
+  d'exercices d'extension (catégorisation, correction d'erreurs,
+  compréhension écrite, quiz noté, dictée, description d'image, parler et
+  enregistrer, mise en ordre, Parsons, repérage). Pour la compréhension
+  écrite, l'IA peut proposer un texte : **Proposer un texte avec l'IA**.
 - **Modèles** (Vierge / Vocabulaire / Grammaire / Conversation) et
   **enregistrement automatique du brouillon**.
 - **Aperçu** dans le véritable lecteur de leçons avant
@@ -53,10 +59,91 @@ IA** :
 Des points d'entrée existent dans le navigateur de contenu et dans
 le tableau de bord.
 
-#### Leçon de savoir à partir d'un texte (mode livre)
+#### Créer un texte à trous avec banque de mots {#word-bank-exercise}
 
-La cinquième carte de modèle, **« Leçon de savoir à partir d'un
-texte »**, lance un flux dédié en 3 étapes (Métadonnées → Texte du
+Dans un texte à trous avec **banque de mots**, les apprenants placent des
+mots tout prêts dans les trous d'une phrase au lieu de les taper
+([voici l'exercice dans la leçon](../user-guide/lessons.md#word-bank)).
+Cela convient aux structures de phrase, par exemple une forme verbale et
+une préposition. Les étapes créent cet exemple :
+
+| Partie | Exemple |
+|---|---|
+| Phrase | `Nous ___ samedi ___ cinéma.` |
+| Bonnes réponses | Blanc 1 `allons`, blanc 2 `au` |
+| Mauvaises réponses | `va`, `à la` |
+
+1. **Commencer une leçon :** ouvre **Contenu > Créer**. Saisis un titre à
+   l'étape 1, ajoute au moins 4 cartes de vocabulaire à l'étape 2 et
+   avance chaque fois avec **Suivant**.
+2. **Ajouter l'exercice :** à l'étape 3, touche **Ajouter un exercice**,
+   puis **Texte à trous**.
+3. **Consigne et phrase :** sous **Question / consigne**, écris ce qu'il
+   faut faire, par exemple `Place les mots qui conviennent.` Le champ
+   **Phrase** reçoit la phrase entière. Là où un mot doit manquer, tape
+   trois tirets bas : `Nous ___ samedi ___ cinéma.`
+4. **Bonnes réponses :** un champ apparaît pour chaque trou, appelé
+   « Blanc » dans l'application. Saisis `allons` pour **Blanc 1** et
+   touche **Ajouter**, puis `au` pour **Blanc 2** et de nouveau
+   **Ajouter**.
+5. **Choisir la banque de mots :** sous **Comment répond-on ?**, touche
+   **Banque de mots**.
+6. **Mauvaises réponses :** ajoute en dessous les mots qui ne conviennent
+   pas : `va` et `à la`.
+7. **Essayer et enregistrer :** dans l'**Aperçu**, tu peux déjà résoudre
+   l'exercice. Touche ensuite **Enregistrer** et **Suivant**. À la
+   dernière étape, tu enregistres toute la leçon ; **Lancer la leçon** la
+   démarre aussitôt.
+
+Bon à savoir :
+
+- **Ce que contient la banque de mots :** la première bonne réponse de
+  chaque trou et toutes les mauvaises réponses, mélangées. Si deux trous
+  ont la même première réponse, le mot y figure deux fois.
+- **Les mauvaises réponses sont facultatives.** Sans elles, il ne reste
+  que l'ordre des mots à trouver, et l'exercice devient facile.
+- **Aucun mot ne peut être les deux.** Si une mauvaise réponse est aussi
+  saisie comme bonne pour un trou, l'éditeur le signale et **Enregistrer**
+  reste désactivé.
+- **Deux mots interchangeables :** pour `J'aime les ___ et les ___.`,
+  saisis les deux mots pour les deux trous, mais chaque fois un autre en
+  premier : `pommes`, puis `poires` pour le blanc 1 ; `poires`, puis
+  `pommes` pour le blanc 2. Les deux sont alors dans la banque de mots, et
+  les deux ordres sont justes.
+- **Modifier un texte à trous existant :** ouvre-le à l'étape 3 avec le
+  crayon (**Modifier l'exercice**) et choisis **Banque de mots**. Ceux qui
+  sont générés automatiquement commencent par **Saisir**.
+
+Si tu écris tes leçons sous forme de fichier, la banque de mots y est
+`cloze_mode: "tiles"`, voir
+[Créer des contenus de leçon (développeur)](../developer/authoring-content.md).
+
+#### Importer un tableau {#import-table}
+
+Si ton vocabulaire est déjà dans Excel, LibreOffice ou Google Sheets, tu
+n'as pas besoin de l'assistant : **Contenu > Importer > Importer un
+tableau** transforme un tableau collé ou un fichier CSV/TSV directement
+en leçons prêtes dans **Mes leçons**, sans clé IA.
+
+- Une carte par ligne. Les colonnes peuvent être dans n'importe quel
+  ordre : **Recto, Verso, Phrase d'exemple, Image, Notes**. Si la
+  première ligne porte ces noms, l'application les attribue elle-même ;
+  tu peux modifier chaque attribution.
+- Les **phrases d'exemple** donnent des textes à trous et des exercices
+  d'ordre des mots lorsque le mot appris figure dans la phrase ; les
+  **images** donnent des exercices de choix d'image.
+- La colonne des images contient des **noms de fichier** (`maison.png`).
+  Tu choisis les fichiers image dans la même fenêtre ; les adresses web
+  ne sont pas chargées.
+- Les lignes ayant le même recto deviennent **une seule carte** qui
+  accepte toutes ses traductions.
+- Un tableau a besoin d'au moins 4 cartes. Les longs tableaux sont
+  répartis en plusieurs leçons de 10 cartes au maximum.
+
+#### Leçon de connaissances à partir d'un texte (mode livre) {#book-mode}
+
+La cinquième carte de modèle, **« Leçon de connaissances à
+partir d'un texte »**, lance un flux dédié en 3 étapes (Métadonnées → Texte du
 livre → Vérification) : colle une section (p. ex. un chapitre) de
 ton manuel - l'IA la reformule **dans ses propres mots** en étapes
 de théorie (jamais une copie) et génère des exercices assortis qui
@@ -104,6 +191,36 @@ Un **kit de démarrage** prêt à observer et copier est
 
 ---
 
+## Rôles des mots : de meilleurs textes à trous
+
+Quand tu modifies une carte, tu peux indiquer la fonction grammaticale de
+certains mots du recto : article, nom, verbe, adjectif, préposition,
+marque de genre ou marque de temps.
+
+L'avantage se voit dans les exercices. Sans ces indications, un texte à
+trous choisit son trou d'après la position ; avec elles, il choisit un
+mot dont le rôle correspond à l'erreur, et prend les distracteurs dans ce
+même rôle. Un trou quelconque devient un trou qui entraîne ce qui n'a
+vraiment pas marché.
+
+Deux règles s'appliquent :
+
+- Le mot doit figurer dans le recto **exactement** sous cette forme, avec
+  les mêmes majuscules et minuscules. Sinon, l'exercice ne peut pas le
+  retrouver plus tard et l'indication n'aurait aucun effet ; l'éditeur
+  refuse donc une telle saisie.
+- Une carte porte au maximum dix rôles.
+
+**Proposer des rôles** remplit la liste pour toi, mais seulement avec les
+articles et les prépositions. Ces classes de mots sont dénombrables : une
+correspondance se cherche dans une liste, elle ne se devine pas. Les
+noms, les verbes et les adjectifs ne sont volontairement pas proposés :
+un rôle mal attribué serait pire qu'aucun rôle, car l'exercice prendrait
+alors ses distracteurs dans la mauvaise classe de mots. Tu les ajoutes
+toi-même, et chaque proposition peut être modifiée ou supprimée.
+
+---
+
 ## Partager via une pull request
 
 Partager une leçon crée une véritable **pull request** (fork →
@@ -119,6 +236,8 @@ contenu assistée par IA ; elle ne bloque jamais le partage.
 
 ## Pages connexes
 
+- [Importer des leçons](importing.md) - toutes les voies d'import avec des exemples : leçon d'une IA,
+  tableau de vocabulaire, leçon reçue
 - [Créer des leçons avec une IA](ai-authoring.md) - liens publics et un prompt pour briefer une IA de chat
 - [Créer des contenus de leçon (développeur)](../developer/authoring-content.md) - détails du schéma, ressources, cartes code/formule
 - [Recommandations de livres](books.md) - gérer `books.yaml`

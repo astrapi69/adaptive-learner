@@ -88,8 +88,10 @@ nav:
   mode_badge_content: Inhalte
   mode_badge_ai: "KI+Inhalte"
   mode_badge_tooltip_content: "Kein API-Schlüssel konfiguriert - nur vorgefertigte Inhalte. Schlüssel in den Einstellungen hinterlegen, um KI-Funktionen zu aktivieren."
-  mode_badge_tooltip_ai: "KI-Anbieter konfiguriert - Übungen nutzen KI für Distraktoren und Hinweise. Tippen, um Inhalte zu durchstöbern."
+  mode_badge_tooltip_ai: "KI-Anbieter konfiguriert - Übungen nutzen KI für falsche Antworten und Hinweise. Tippen, um Inhalte zu durchstöbern."
   mode_badge_action: "Inhalte durchsuchen"
+  theme_to_light: "Zum hellen Farbschema wechseln"
+  theme_to_dark: "Zum dunklen Farbschema wechseln"
 import:
   title: Konversation importieren
   subtitle: Füge eine ChatGPT-, Claude- oder Gemini-Konversation ein oder lade sie hoch und erhalte sofort Lern-Erkenntnisse.
@@ -689,7 +691,7 @@ settings:
   cluster_motivation: "Motivation und Routine"
   cluster_motivation_desc: "Spielmodus, Feedback, tägliche Missionen und Erinnerungen."
   cluster_data_sources: "Quellen"
-  cluster_data_sources_desc: "Inhalte-Repositorys und dein Eintrag im Verzeichnis."
+  cluster_data_sources_desc: "Inhalts-Repositories und dein Eintrag im Verzeichnis."
   cluster_data_sync: "Synchronisation"
   cluster_data_sync_desc: "Geräte koppeln und Daten abgleichen: in Vorbereitung."
   cluster_data_offline: "Offline-Inhalte"
@@ -734,7 +736,7 @@ settings:
   button_tooltips: Button-Tooltips anzeigen
   button_tooltips_description: "Zeigt beim Überfahren von Icon-Buttons einen Tooltip mit der Funktion. Screenreader-Beschriftungen bleiben unabhängig davon immer aktiv."
   developer_mode: Entwicklermodus
-  developer_mode_description: "Zeigt vollständige technische Details (Statuscode, Endpunkt, Stack-Trace) in Fehlermeldungen. Bei aktivem Modus erscheint ein 'DEV'-Hinweis in der Navigationsleiste. Standardmäßig aus; nur zum Debugging einschalten."
+  developer_mode_description: "Zeigt vollständige technische Details (Statuscode, Endpunkt, Stack-Trace) in Fehlermeldungen. Bei aktivem Modus erscheint ein 'DEV'-Hinweis in der Navigationsleiste. Standardmäßig aus; nur zum Debugging einschalten. Listet außerdem Test-Sets, die Content-Repos verstecken."
   section_diagnostics: "Diagnose"
   vvdiag_toggle: "Tipp- und Viewport-Sonde"
   vvdiag_description: "Blendet eine Mess-Leiste ein und protokolliert Tipp-Positionen und Viewport-Änderungen dauerhaft, solange die Sonde aktiv ist. Hilft, schwer reproduzierbare Anzeigefehler (z. B. daneben landende Tipps) im Nachhinein zu belegen. Alternativ per URL-Parameter ?vvdiag=1 aktivierbar."
@@ -891,10 +893,6 @@ settings:
   model_picker_all: Alle Modelle
   model_picker_suggestions: Vorschläge (offline)
   section_gamification: Gamification
-  xp_notifications: XP-Benachrichtigungen anzeigen
-  xp_notifications_help: Schwebende „+50 XP"-Animation beim Verdienen.
-  badge_notifications: Abzeichen-Benachrichtigungen anzeigen
-  badge_notifications_help: Toast, wenn ein neues Abzeichen verdient wurde.
   daily_goal_minutes: Tägliches Lernziel
   daily_goal_minutes_help: Minuten pro Tag. Der Ring zeigt den heutigen Fortschritt.
   daily_plan_enabled: "Tagesplan auf dem Dashboard"
@@ -1147,7 +1145,7 @@ backup:
   restored_inserted: 'Eingefügt: {{n}}'
   restored_updated: 'Aktualisiert: {{n}}'
   restored_skipped: 'Übersprungen: {{n}}'
-  api_keys_skipped: "API-Schlüssel konnten nicht importiert werden. Bitte gib sie unter Einstellungen > Integrationen erneut ein."
+  api_keys_skipped: "API-Schlüssel konnten nicht importiert werden. Bitte gib sie unter Einstellungen > KI erneut ein."
   restored_errors: 'Fehler: {{n}}'
   col_inserted: 'Eingef.'
   col_updated: 'Aktual.'
@@ -1220,6 +1218,18 @@ backup:
   reset_shared_sets_note: "Die Sets teilen sich alle Profile auf diesem Gerät. Das Zurücksetzen ändert sie für jedes Profil."
   reset_foreign_unavailable: "Diese Sicherung gehört zu einem anderen Lernprofil. Ein Zurücksetzen würde alles im aktiven Profil durch die Daten des anderen ersetzen, deshalb lässt sie sich nur zusammenführen."
   reset_failed: "Das Zurücksetzen wurde nicht ausgeführt. Es wurde nichts geändert."
+  include_content: "Heruntergeladene Inhalte einschließen"
+  include_content_hint: "Ist das aus, kommen heruntergeladene Sets als Verweis in die Sicherung und werden beim Wiederherstellen erneut heruntergeladen; so bleibt die Datei klein. Deine eigenen Sets, Sets, die ihre Quelle nicht mehr anbietet, und Sets, deren Quelle nicht antwortet, kommen immer vollständig hinein."
+  restore_content_downloading: "{count} Sets aus der Sicherung werden heruntergeladen…"
+  restore_content_downloading_one: "„{title}“ aus der Sicherung wird heruntergeladen…"
+  restore_content_downloaded: "{count} Sets aus der Sicherung sind heruntergeladen."
+  restore_content_downloaded_one: "„{title}“ aus der Sicherung ist heruntergeladen."
+  restore_content_failed: "{count} Sets aus der Sicherung konnten nicht heruntergeladen werden: {titles}. Lade sie herunter, wenn du online bist."
+  restore_content_failed_one: "„{title}“ aus der Sicherung konnte nicht heruntergeladen werden. Lade es herunter, wenn du online bist."
+  restore_content_held: "{count} Sets aus der Sicherung wurden nicht heruntergeladen, weil ihre aktuelle Version Übungen ändert, in denen du Fortschritt hast: {titles}. Lade sie unter „Meine Inhalte“ herunter, um zu entscheiden, was mit diesem Fortschritt geschieht."
+  restore_content_held_one: "„{title}“ aus der Sicherung wurde nicht heruntergeladen, weil seine aktuelle Version Übungen ändert, in denen du Fortschritt hast. Lade es unter „Meine Inhalte“ herunter, um zu entscheiden, was mit diesem Fortschritt geschieht."
+  restore_content_unconnected: "{count} Sets aus der Sicherung konnten nicht heruntergeladen werden, weil ihre Quellen auf diesem Gerät nicht verbunden sind: {titles}. Verbinde die Quellen unter Einstellungen, Inhalts-Repositories."
+  restore_content_unconnected_one: "„{title}“ aus der Sicherung konnte nicht heruntergeladen werden, weil seine Quelle {source} auf diesem Gerät nicht verbunden ist. Verbinde sie unter Einstellungen, Inhalts-Repositories."
   auto_compare_as_a: Als A vergleichen
   auto_compare_as_b: Als B vergleichen
   compare_auto_label: Auto-Sicherung {{date}}
@@ -1445,7 +1455,6 @@ gamification:
     locked: "gesperrt"
     how: "Levels steigen auf einer wachsenden XP-Kurve: 0, 100, 300, 600, 1000 XP - jede Stufe braucht 100 XP mehr als die vorige."
   level_detail_title: "Level-Fortschritt"
-  level_up: Level aufgestiegen!
   card_badges: Abzeichen
   badges_earned: verdient
   badges_empty: Noch keine Abzeichen verfügbar.
@@ -2519,6 +2528,9 @@ lesson:
     restart_confirm_body: "Deine Position und deine Antworten in dieser Lektion werden zurückgesetzt. Was du bereits gelernt hast (Lernfortschritt), bleibt erhalten."
 # Content-Loader plugin (Phase 43 / EXP-002)
 content:
+  test_set:
+    badge: "Test"
+    hint: "Test-Set: nur im Entwicklermodus gelistet"
   update_guard:
     title: 'Aktualisierung könnte einige Wiederholungen zurücksetzen'
     message: 'Die Aktualisierung von „{title}“ ändert Inhalte, die du bereits lernst. Etwa {cards} Wiederholungskarten und {lessons} Lektionen mit gespeichertem Fortschritt passen nicht mehr zur neuen Version und würden zurückgesetzt. Deine abgeschlossenen Lektionen bleiben; betroffen sind nur die geänderten Wiederholungen.'
@@ -2530,6 +2542,9 @@ content:
     carried_over: 'Fortschritt übernommen.'
     carry_over_failed: 'Die Aktualisierung wurde angewendet, der Fortschritt konnte aber nicht übernommen werden.'
     retired_archived: '{count} Übungen wurden vom Autor ausgemustert; der zugehörige Lernfortschritt ist archiviert.'
+  retired_sets:
+    notice: '{count} deiner Sets werden von ihrer Quelle nicht mehr angeboten. Sie bleiben in deinen Inhalten, und du kannst weiter mit ihnen lernen.'
+    notice_one: '"{title}" wird von seiner Quelle nicht mehr angeboten. Das Set bleibt in deinen Inhalten, und du kannst weiter damit lernen.'
   recovery:
     title: 'Wiederholungsfortschritt für korrigierte Lektionen wiederherstellen'
     message: 'Wir haben einige Lektionen für Japanisch, Koreanisch und Chinesisch (A1) korrigiert. Wiederholungskarten, die du für die geänderten Inhalte angelegt hast, passen nicht mehr und werden nicht mehr eingeplant. Du kannst sie mit den korrigierten Lektionen neu verknüpfen oder ein Set neu beginnen. Nur diese Sets sind betroffen; deine anderen Sets bleiben unberührt.'
@@ -2544,6 +2559,10 @@ content:
     restart_cancel: 'Abbrechen'
     restore_result: '{applied} Wiederholungskarten neu verknüpft ({skipped} waren bereits korrekt).'
     restore_unmapped: '{unmapped} Karten konnten nicht neu verknüpft werden, weil sich die Lektion erneut geändert hat; sie bleiben unverändert.'
+    unmapped_title: 'Wiederholungskarten passen nicht mehr zu den korrigierten Lektionen'
+    unmapped_message: 'Wir haben einige Lektionen für Japanisch, Koreanisch und Chinesisch (A1) mehrmals korrigiert. Die unten gezählten Wiederholungskarten passen zu keiner Aufgabe mehr und werden nicht mehr eingeplant. Lerne die Lektion noch einmal, dann entstehen neue Karten, oder beginne das Set neu.'
+    unmapped_cards: 'Nicht mehr zuordenbare Karten: {count}'
+    unmapped_dismiss: 'Verstanden'
     restart_result: 'Set zurückgesetzt. Du kannst von vorn beginnen.'
     working: 'Wird ausgeführt…'
     failed: 'Etwas ist schiefgelaufen. Es wurde nichts geändert; bitte versuche es erneut.'
@@ -2558,6 +2577,7 @@ content:
   filter_menu:
     status: "Status"
     source: "Quelle"
+  none_downloaded: "Du hast noch keine Sets heruntergeladen."
   filter_empty: "Keine Sets entsprechen den aktiven Filtern."
   filter_reset: "Filter zurücksetzen"
   view:
@@ -2638,9 +2658,9 @@ content:
   import_lesson:
     button: "Lektion importieren"
     modal_title: "Lektion importieren"
-    choose_file: "Wähle eine .json- oder .zip-Datei"
-    invalid: "Ungültige Datei"
-    preview: "{title} · {lang} · {lessons} Lektionen · {exercises} Übungen"
+    choose_file: "Oder wähle eine .json-, .zip- oder .txt-Datei"
+    invalid: "Import nicht möglich"
+    preview: "{title} · {lang} · Lektionen: {lessons} · Übungen: {exercises}"
     import: "Importieren"
     imported: "Lektion importiert."
     failed: "Die Lektion konnte nicht importiert werden."
@@ -2650,6 +2670,53 @@ content:
     copy: "Als Kopie importieren"
     copy_suffix: "Kopie"
     skipped: "{n} Lektion(en) übersprungen, da die Validierung fehlschlug."
+    step: "Schritt {n} von 3: {name}"
+    step_insert: "Einfügen"
+    step_check: "Prüfen"
+    step_done: "Fertig"
+    paste_label: "Lektion einfügen"
+    paste_hint: "Kopiere die ganze Antwort der KI und füge sie hier ein. Text vor und nach dem Code stört nicht."
+    paste_button: "Aus der Zwischenablage einfügen"
+    paste_blocked: "Der Browser gibt die Zwischenablage nicht frei. Tippe in das Feld und füge den Text dort ein."
+    check: "Prüfen"
+    truncated: "Die Antwort ist unvollständig. Bitte die KI um die ganze Lektion."
+    looks_like_table: "Das sieht nach einer Tabelle aus, nicht nach einer fertigen Lektion."
+    continue_table: "Weiter mit Tabelle importieren"
+    looks_like_text: "Das ist Fließtext, keine fertige Lektion. Unter „Lektion erstellen“ macht die KI daraus eine, dafür brauchst du einen KI-Schlüssel."
+    continue_text: "Weiter mit Lektion erstellen"
+    unknown: "Keine Lektion gefunden. Einfügen kannst du eine Lektion als JSON, ein Set in Textform, eine Tabelle oder einen längeren Text."
+    copy_message: "Meldung für die KI kopieren"
+    message_copied: "Meldung kopiert."
+    message_for_ai: "Adaptive Learner konnte die Lektion nicht importieren: {error} Bitte korrigiere das und antworte mit dem vollständigen JSON."
+    done_body: "„{title}“ liegt jetzt unter Meine Lektionen."
+    open: "Lektion öffnen"
+  import_table:
+    button: "Tabelle importieren"
+    modal_title: "Eine Tabelle importieren"
+    paste_label: "Tabelle einfügen"
+    paste_hint: "Kopiere die Zellen aus Excel, LibreOffice oder Google Sheets, eine Karte pro Zeile."
+    file_label: "Oder eine CSV- oder TSV-Datei wählen"
+    file_failed: "Die Datei konnte nicht gelesen werden."
+    mapping: "Was steht in den Spalten?"
+    has_header: "Die erste Zeile enthält die Spaltennamen"
+    column: "Spalte {n}"
+    role_front: "Vorderseite (gelernt)"
+    role_back: "Rückseite (deine Sprache)"
+    role_example: "Beispielsatz"
+    role_image: "Bild (Dateiname)"
+    role_notes: "Notizen"
+    role_ignore: "Ignorieren"
+    unmapped: "Weise eine Spalte der Vorderseite und eine der Rückseite zu."
+    summary: "Karten: {cards} · Lektionen: {lessons}"
+    too_few: "Eine Lektion braucht mindestens 4 Karten."
+    skipped: "Ausgelassene Zeilen: {n}. Vorder- oder Rückseite fehlt, oder ein Text ist zu lang."
+    merged: "Zeilen mit wiederholter Vorderseite: {n}. Jede Vorderseite wird eine Karte, die alle ihre Übersetzungen annimmt."
+    missing_images: "Bilder ohne Datei: {n}. Wähle die Dateien unten aus, sonst bleiben diese Karten ohne Bild."
+    images_label: "Wähle die Bilddateien, die in der Tabelle stehen"
+    images_hint: "Die Bilder werden Teil der Lektionen. Webadressen werden nicht geladen."
+    images_unreadable: "Diese Bilder konnten nicht gelesen werden: {names}"
+    imported: "Tabelle importiert. Die Lektionen findest du unter Meine Lektionen."
+    failed: "Die Tabelle konnte nicht importiert werden."
   combine:
     title: "Zu einem Set zusammenfassen"
     start: "Zu einem Set zusammenfassen"
@@ -2672,6 +2739,8 @@ content:
     failed: "Die Lektionen konnten nicht zusammengefasst werden."
   my_lessons:
     export_set: "Als Content-Set exportieren"
+    send: "Senden"
+    send_unavailable: "Dieser Browser bietet kein Teilen-Menü für Dateien. Nutze stattdessen Exportieren."
     share: "Für die Community bereitstellen"
     exported: "Lektion exportiert."
     title: "Meine Lektionen"
@@ -2680,6 +2749,7 @@ content:
     from_analysis: "aus Analyse"
     from_adaptive: "aus adaptiver Lektion"
     from_imported: "importiert"
+    from_authored: "selbst erstellt"
     play: "Spielen"
     edit: "Bearbeiten"
     delete: "Löschen"
@@ -2715,6 +2785,8 @@ content:
     bulk_action_delete: "Lektionen löschen"
     bulk_deleted: "{n} Lektionen gelöscht."
     bulk_delete_failed: "Die Lektionen konnten nicht gelöscht werden."
+    lesson_load_failed: "Diese Lektion konnte nicht geladen werden."
+    list_load_failed: "Die Lektionen dieses Sets konnten nicht geladen werden."
   lesson_order:
     move_up: "Lektion {title} nach oben verschieben"
     move_down: "Lektion {title} nach unten verschieben"
@@ -2839,6 +2911,7 @@ content:
   updates_badge_action: "Inhalte ansehen"
   intro: "Vorgefertigte Lektionssets, die ohne API-Schlüssel nutzbar sind. Heruntergeladene Sets werden lokal gespeichert und sind nach dem ersten Abruf offline verfügbar."
   sources: "Quellen"
+  lesson: "Lektion"
   lessons: "Lektionen"
   loading: "Inhalte werden geladen…"
   empty: "Noch keine Inhalte verfügbar. Prüfe deine Verbindung und aktualisiere die Seite, oder richte eine Quelle in den Einstellungen ein."
@@ -3158,6 +3231,7 @@ missions:
 
 create_lesson:
   book:
+    carried_text: "Dein eingefügter Text ist gemerkt. Gib einen Titel ein und geh weiter, im nächsten Schritt steht er im Textfeld."
     rights_hint: "Füge nur Texte ein oder lade nur Texte hoch, an denen du die Rechte hast oder die für den persönlichen Gebrauch bestimmt sind."
     heading: "Lektion aus Text erstellen"
     intro: "Füge einen Abschnitt (z. B. ein Kapitel) deines Lehrbuchs ein. Die KI formuliert ihn in eigenen Worten als Theorie und generiert Übungen. Weitere Abschnitte fügst du hinzu, indem du den Assistenten erneut durchläufst."
@@ -3385,6 +3459,14 @@ create_lesson:
       sentence_label: "Satz (___ für jede Lücke verwenden)"
       sentence_hint: "Markiere jede Lücke mit ___ (drei Unterstriche)."
       blank_label: "Lücke {n}: akzeptierte Antworten"
+      cloze_mode_label: "Wie wird geantwortet?"
+      cloze_mode_type: "Eintippen"
+      cloze_mode_select: "Option auswählen"
+      cloze_mode_tiles: "Wortbank"
+      cloze_wrong_label: "Falsche Antworten"
+      cloze_wrong_placeholder: "Falsche Antwort"
+      cloze_wrong_remove: "Falsche Antwort entfernen"
+      cloze_wrong_tiles_hint: "Optional. Ohne falsche Antworten ist nur noch die Reihenfolge der Wörter gefragt."
       tiles_label: "Kacheln (in der richtigen Reihenfolge)"
       tile_add: "Kachel hinzufügen"
       tile_remove: "Kachel entfernen"
@@ -3398,12 +3480,13 @@ create_lesson:
       err_matching_pairs: "Füge mindestens ein vollständiges Paar hinzu (Begriff und Zuordnung)."
       err_matching_duplicate_left: "Jeder Begriff darf nur einmal vorkommen (Groß- und Kleinschreibung zählt nicht)."
       err_matching_from_cards: "Eine Zuordnung aus Karten braucht verknüpfte Karten und keine zusätzlichen Paare."
-      err_cloze_distractors: "Eine Auswahllücke braucht mindestens einen Distraktor."
+      err_cloze_distractors: "Eine Auswahllücke braucht mindestens eine falsche Antwort."
+      err_cloze_tiles_disjoint: "Eine falsche Antwort darf nicht zugleich eine akzeptierte Antwort einer Lücke sein."
       err_word_tiles_ordering: "Jede akzeptierte Kachelreihenfolge muss jede Kachel genau einmal verwenden."
       err_card_ref: "Diese Übung verweist auf eine Karte, die nicht mehr in der Lektion ist."
       err_free_text: "Füge mindestens eine akzeptierte Antwort hinzu."
       err_cloze: "Jede ___-Markierung braucht eine Lücke, und jede Lücke braucht eine Antwort."
-      err_cloze_multiselect: "Eine Lückenaufgabe mit Mehrfachauswahl braucht eine Frage, mindestens eine richtige Option und mindestens einen Distraktor; keine Option darf beides sein."
+      err_cloze_multiselect: "Eine Lückenaufgabe mit Mehrfachauswahl braucht eine Frage, mindestens eine richtige Option und mindestens eine falsche Antwort; keine Option darf beides sein."
       err_word_tiles: "Füge mindestens 2 Kacheln hinzu."
       err_picture_choice: "Füge mindestens 2 Bilder mit Bezeichnung und Bild hinzu und markiere genau eines als richtig."
       err_explanation: "Die Erklärung ist zu lang (höchstens 2000 Zeichen)."
@@ -3971,6 +4054,12 @@ statistics:
   pairs_title: "Fortschritt pro Sprachpaar"
   pairs_empty: "Lade ein Lektionsset herunter, um den Fortschritt zu verfolgen."
   pair_level_aria: "{level}: {percent}% abgeschlossen"
+  retention_title: "Behalten bei fälliger Wiederholung"
+  retention_detail: "{correct} von {due} fälligen Antworten richtig, ohne Tipp"
+  retention_empty: "Noch keine Antwort auf eine fällige Wiederholung."
+  retention_note: "Näherung: Je Element zählen höchstens die letzten 10 Antworten. Fällig ist eine Wiederholung, sobald ihr Intervall abgelaufen ist."
+  retention_per_hour: "{n} behaltene Antworten je Lernstunde"
+  retention_note_measured: "Gemessen: Jede Antwort auf eine fällige Wiederholung zählt, auch die nach einem Fehler. Lernzeit ist die Zeit in Lektionen und Wiederholungen seit der ersten fälligen Antwort."
 
 shortcuts:
   title: "Tastenkürzel"
@@ -4414,6 +4503,7 @@ set_summary:
   no_errors: "Keine Fehler aufgezeichnet - stark!"
   lesson_errors: "{count} Fehler"
   practice_errors: "Fehler trainieren"
+  practice_none_open: "Zurzeit sind keine Fehler offen."
   back_to_set: "Zurück zum Set"
   element_type:
     vocabulary: "Wortschatz"

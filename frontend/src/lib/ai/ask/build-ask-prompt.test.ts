@@ -68,7 +68,12 @@ describe("buildAskAiMessages", () => {
 
   it("prefers the domain as the subject for non-language content", () => {
     const msgs = buildAskAiMessages(
-      { kind: "theory", blockText: "def f(): pass", domain: "programming", uiLanguage: "en" },
+      {
+        kind: "theory",
+        blockText: "def f(): pass",
+        domain: "programming",
+        uiLanguage: "en",
+      },
       "?",
     );
     expect(msgs[0].content).toContain("programming");

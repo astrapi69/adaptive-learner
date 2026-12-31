@@ -1,7 +1,7 @@
 /**
  * EXP-046 item 4 / #2655 — derivation recording on fork.
  *
- * Every "save as a copy" path (``ImportLessonModal``,
+ * Every "save as a copy" path (``importLessonSet``,
  * ``CreateLesson.saveCopy``, ``useEditAsCopy``) forks a set — foreign or
  * the learner's own — into a new user-generated copy. This module is the
  * single place that decides what provenance the fork carries forward, so
@@ -18,7 +18,11 @@
  * unverified text only (EXP-046 Teil 3.3) — never rendered as verified.
  */
 
-import type { ContentLesson, SetAttribution, SetDerivedFromItem } from "../../../../storage/types";
+import type {
+  ContentLesson,
+  SetAttribution,
+  SetDerivedFromItem,
+} from "../../../../storage/types";
 
 /** ``attribution.derived_from`` bound (schema/content-set.schema.json,
  *  engine#90 / schema 1.9: ``maxItems: 8``). */
@@ -38,7 +42,7 @@ export function withVariationOf(
 
 /** Stamp ``variation_of`` on every forked lesson, pointing at the
  *  lesson's own id. Use this when the fork path does NOT remap lesson
- *  ids (``ImportLessonModal``, ``useEditAsCopy`` — #1740 / #2654), so
+ *  ids (``importLessonSet``, ``useEditAsCopy`` — #1740 / #2654), so
  *  the unchanged id IS the original lesson's id within its (now former)
  *  parent set — exactly what the schema field documents ("holds the
  *  original lesson's id"). Returns new lesson objects; the input array
@@ -51,7 +55,9 @@ export function stampVariationOf(lessons: ContentLesson[]): ContentLesson[] {
  *  description, the origin (first entry) always stays; when over the
  *  cap, the oldest MIDDLE entry is what drops (chain remains oldest
  *  first). A chain already within bounds is returned unchanged. */
-function boundDerivedFromChain(chain: SetDerivedFromItem[]): SetDerivedFromItem[] {
+function boundDerivedFromChain(
+  chain: SetDerivedFromItem[],
+): SetDerivedFromItem[] {
   if (chain.length <= MAX_DERIVED_FROM_ITEMS) return chain;
   const kept = chain.slice(chain.length - (MAX_DERIVED_FROM_ITEMS - 1));
   return [chain[0], ...kept];
@@ -77,7 +83,9 @@ export function buildForkAttribution(
     const derivedFrom = sourceAttribution.derived_from;
     return {
       author: sourceAttribution.author,
-      ...(derivedFrom ? { derived_from: boundDerivedFromChain(derivedFrom) } : {}),
+      ...(derivedFrom
+        ? { derived_from: boundDerivedFromChain(derivedFrom) }
+        : {}),
     };
   }
   const contributedBy = sourceLessons
@@ -109,8 +117,8 @@ export function forkCreditLine(
       attribution.author,
     );
   }
-  return t("content.fork.based_on_and_others", "Based on {author} and others").replace(
-    "{author}",
-    chain[0].author,
-  );
+  return t(
+    "content.fork.based_on_and_others",
+    "Based on {author} and others",
+  ).replace("{author}", chain[0].author);
 }

@@ -73,15 +73,23 @@ export function useDeferredScroll<T>({
     let frame = 0;
     let lastTop: number | null = null;
     const tick = () => {
-      const { findTarget: find, onSettled: settle, block: b, behavior: bh, maxFrames: max } =
-        latest.current;
+      const {
+        findTarget: find,
+        onSettled: settle,
+        block: b,
+        behavior: bh,
+        maxFrames: max,
+      } = latest.current;
       const el = find(target);
       const rect = el?.getBoundingClientRect();
       if (rect && isInView(rect)) {
         settle(true);
         return;
       }
-      const moving = rect !== undefined && lastTop !== null && Math.abs(rect.top - lastTop) >= 1;
+      const moving =
+        rect !== undefined &&
+        lastTop !== null &&
+        Math.abs(rect.top - lastTop) >= 1;
       lastTop = rect?.top ?? null;
       if (!moving) el?.scrollIntoView?.({ block: b, behavior: bh });
       frame += 1;

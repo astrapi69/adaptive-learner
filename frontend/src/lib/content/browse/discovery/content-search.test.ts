@@ -10,7 +10,11 @@ import {
   type IndexedSet,
 } from "./content-search";
 
-function idxLesson(filename: string, title: string, cards: { front: string; back: string }[] = []) {
+function idxLesson(
+  filename: string,
+  title: string,
+  cards: { front: string; back: string }[] = [],
+) {
   return { filename, title, haystack: buildLessonHaystack(title, cards) };
 }
 

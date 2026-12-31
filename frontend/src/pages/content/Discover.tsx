@@ -31,6 +31,7 @@ import {
   DiscoverNoSets,
   DiscoverResults,
 } from "../../components/content/discover";
+import UpdateGuardDialog from "../../components/content/UpdateGuardDialog";
 import ContentViewToggle from "../../components/content/browser/ContentViewToggle";
 import { useContentViewMode } from "../../hooks/content/useContentViewMode";
 
@@ -68,7 +69,10 @@ export default function Discover() {
       <SearchFilterBar
         searchValue={query.rawQuery}
         onSearchChange={query.setRawQuery}
-        searchPlaceholder={t("discover.search_placeholder", "Spanisch, KI, Psychologie…")}
+        searchPlaceholder={t(
+          "discover.search_placeholder",
+          "Spanisch, KI, Psychologie…",
+        )}
         searchAriaLabel={t("discover.search_aria", "Search available content")}
         searchClearLabel={t("discover.search_clear", "Clear search")}
         searchTestId="discover-search"
@@ -116,7 +120,9 @@ export default function Discover() {
             removeLabel={(label) =>
               t("discover.chips.remove", "Remove {f}").replace("{f}", label)
             }
-            onClearAll={facets.hasAddedFilter ? query.resetAllFilters : undefined}
+            onClearAll={
+              facets.hasAddedFilter ? query.resetAllFilters : undefined
+            }
             clearAllLabel={t("discover.empty.reset_all", "Reset all filters")}
             testId="discover-active-filters"
           />
@@ -124,11 +130,20 @@ export default function Discover() {
       )}
 
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-muted-foreground" data-testid="discover-count">
-          {t("discover.result.count", "{n} sets").replace("{n}", String(query.results.length))}
+        <p
+          className="text-sm text-muted-foreground"
+          data-testid="discover-count"
+        >
+          {t("discover.result.count", "{n} sets").replace(
+            "{n}",
+            String(query.results.length),
+          )}
           {newKeys.size > 0 && (
             <span className="ml-2 text-accent" data-testid="discover-new-count">
-              {t("discover.new.count", "{n} new").replace("{n}", String(newKeys.size))}
+              {t("discover.new.count", "{n} new").replace(
+                "{n}",
+                String(newKeys.size),
+              )}
             </span>
           )}
         </p>
@@ -179,6 +194,7 @@ export default function Discover() {
           </Button>
         </div>
       )}
+      <UpdateGuardDialog {...actions.guardDialog} />
     </PageContainer>
   );
 }

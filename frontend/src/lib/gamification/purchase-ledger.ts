@@ -58,7 +58,12 @@ async function migrateLocalOnly(
         already_paid: true,
       });
     } catch (err) {
-      console.warn("purchase ledger migration failed", surface.kind, itemId, err);
+      console.warn(
+        "purchase ledger migration failed",
+        surface.kind,
+        itemId,
+        err,
+      );
     }
   }
 }
@@ -81,13 +86,16 @@ export async function reconcilePurchases(
   let ledgerIds: string[];
   try {
     const ledger = await gamification.listPurchases(userId);
-    ledgerIds = ledger.filter((p) => p.item_kind === surface.kind).map((p) => p.item_id);
+    ledgerIds = ledger
+      .filter((p) => p.item_kind === surface.kind)
+      .map((p) => p.item_id);
   } catch (err) {
     console.warn("purchase ledger read failed", surface.kind, err);
     return local;
   }
   for (const itemId of ledgerIds) {
-    if (!local.includes(itemId)) surface.store.addPurchased(userId, itemId, surface.storage);
+    if (!local.includes(itemId))
+      surface.store.addPurchased(userId, itemId, surface.storage);
   }
   const localOnly = local.filter((itemId) => !ledgerIds.includes(itemId));
   await migrateLocalOnly(userId, surface, localOnly, gamification);

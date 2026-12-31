@@ -18,9 +18,9 @@
  */
 
 export {
-    BACKUP_FORMAT,
-    BACKUP_VERSION,
-    EXCLUDED_USER_SETTINGS_FIELDS,
+  BACKUP_FORMAT,
+  BACKUP_VERSION,
+  EXCLUDED_USER_SETTINGS_FIELDS,
 } from "./backup-tables";
-export {createDexieBackup, getDexieBackupStats} from "./backup-export";
-export {restoreDexieBackup, validateBackupPayload} from "./backup-restore";
+export { createDexieBackup, getDexieBackupStats } from "./backup-export";
+export { restoreDexieBackup, validateBackupPayload } from "./backup-restore";

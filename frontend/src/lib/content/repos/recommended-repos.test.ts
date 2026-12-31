@@ -96,7 +96,10 @@ describe("parseRecommendedRepos — governance fields carry through", () => {
           commit: "a".repeat(40),
           trust_level: 1,
           languages: ["de-fr"],
-          validation: { status: "validated", validated_at: "2026-07-09T00:00:00Z" },
+          validation: {
+            status: "validated",
+            validated_at: "2026-07-09T00:00:00Z",
+          },
         },
       ],
     });
@@ -111,7 +114,9 @@ describe("parseRecommendedRepos — governance fields carry through", () => {
 
 describe("isValidatedForSearch", () => {
   it("always includes the branch-tracked self entry", () => {
-    expect(isValidatedForSearch({ url: "o/r", branch: "main", self: true })).toBe(true);
+    expect(
+      isValidatedForSearch({ url: "o/r", branch: "main", self: true }),
+    ).toBe(true);
   });
 
   it("includes an external entry only when validation.status is validated", () => {
@@ -119,7 +124,10 @@ describe("isValidatedForSearch", () => {
     expect(
       isValidatedForSearch({
         ...base,
-        validation: { status: "validated", validated_at: "2026-07-09T00:00:00Z" },
+        validation: {
+          status: "validated",
+          validated_at: "2026-07-09T00:00:00Z",
+        },
       }),
     ).toBe(true);
     expect(
@@ -131,7 +139,10 @@ describe("isValidatedForSearch", () => {
     expect(
       isValidatedForSearch({
         ...base,
-        validation: { status: "rejected", validated_at: "2026-07-09T00:00:00Z" },
+        validation: {
+          status: "rejected",
+          validated_at: "2026-07-09T00:00:00Z",
+        },
       }),
     ).toBe(false);
     // Pre-governance entry (no validation, not self) is not searchable.
@@ -141,12 +152,16 @@ describe("isValidatedForSearch", () => {
 
 describe("recommendedRef", () => {
   it("returns the branch for a self entry (branch-tracked)", () => {
-    expect(recommendedRef({ url: "o/r", branch: "trunk", self: true })).toBe("trunk");
+    expect(recommendedRef({ url: "o/r", branch: "trunk", self: true })).toBe(
+      "trunk",
+    );
   });
 
   it("returns the pinned commit for an external entry", () => {
     const commit = "b".repeat(40);
-    expect(recommendedRef({ url: "jane/x", branch: "main", commit })).toBe(commit);
+    expect(recommendedRef({ url: "jane/x", branch: "main", commit })).toBe(
+      commit,
+    );
   });
 
   it("falls back to the branch when an external entry lacks a commit", () => {

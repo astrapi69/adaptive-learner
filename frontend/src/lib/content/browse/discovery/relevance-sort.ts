@@ -45,6 +45,8 @@ export function sortSetsByLanguageRelevance(
   if (matching.length === 0 || remaining.length === 0) return sets;
 
   const reordered = [...matching, ...remaining];
-  const unchanged = reordered.every((setEntry, index) => setEntry === sets[index]);
+  const unchanged = reordered.every(
+    (setEntry, index) => setEntry === sets[index],
+  );
   return unchanged ? sets : reordered;
 }

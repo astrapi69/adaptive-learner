@@ -2,7 +2,7 @@
 #
 # One entry per open issue in a repository of status/repos.yaml, keyed repo#N.
 # Read by scripts/status_board.py into BOARD.md and STATUS.md; `make status-check`
-# fails when an open issue has no entry, an entry belongs to a closed issue, or an
+# fails when an open issue has no entry or no P0..P5 label, an entry belongs to a closed issue, or an
 # issue moved after `checked` (check the classification again).
 #
 #   summary     the title as half a sentence
@@ -16,68 +16,78 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
-  adaptive-learner#4148:
-    summary: "a set its source no longer offers comes back after a restore: no retired-set state"
+  adaptive-learner#4424:
+    summary: "the notice about corrected lessons stays after relinking"
     waits: nothing
-    detail: "The owner decided all five points on 2026-12-23: a flag beside SetStatus, retired only when the source answered without it, one notice, the set stays playable with its rows active, both modes, the backup keeps it in full."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4148#issuecomment-7991304196
-    checked: 2026-12-23
-  adaptive-learner#4145:
-    summary: "backup format: carry only content that cannot be re-downloaded"
+    detail: "The change is in #4421, not merged yet."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4421
+    checked: 2026-12-31
+  adaptive-learner#4386:
+    summary: "topic, goal, timeframe and minutes per day cannot be changed after onboarding"
     waits: nothing
-    detail: "The owner decided on 2026-12-23 that a retired set in use goes in full; the offline restore and the full-backup choice stay open for the design, which goes to the owner before it is built (a format change)."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4145#issuecomment-7991304668
-    checked: 2026-12-23
-  adaptive-learner#4141:
-    summary: "lesson creator: a live preview of the edited exercise beside the editor"
+    detail: "The change is in #4398, not merged yet."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4398
+    checked: 2026-12-30
+  adaptive-learner#4357:
+    summary: "manual test plan: keep only what needs a person"
+    waits: nothing
+    detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection, deleting lessons and disconnecting a source are done, the other groups follow."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4357
+    checked: 2026-12-30
+  adaptive-learner#4342:
+    summary: "cards in My lessons have about 200 px of empty space on a phone"
+    waits: nothing
+    detail: "The fix is in #4378, not merged yet."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4378
+    checked: 2026-12-29
+  adaptive-learner#4233:
+    summary: "the application layer between the UI and getStorage(), one use case at a time"
+    waits: nothing
+    detail: "Four flows have moved: the restore (#4237), the table import and the set download (#4337), and the lesson import (#4374); each further flow moves when a change touches it, as architecture.md 'Use cases and layer direction' says."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4374
+    checked: 2026-12-29
+  adaptive-learner#4252:
+    summary: "content: verify the set ZIP round trip with images across two devices"
+    waits: external
+    detail: "Needs two real devices for the export on one and the import on the other; the open points (5 MiB cap, URL images, relative asset paths) are listed in the issue."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4252
+    checked: 2026-12-25
+  adaptive-learner#4253:
+    summary: "content: import Anki .apkg decks (basic and cloze notes, images)"
     waits: decision
-    detail: "Asked for again on 2026-12-22 (from an iPhone), raised to P2 and built in draft PR #4200 (catalog texts in #4199); the PR waits for the owner's device check (iPhone and desktop) before it is merged."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4200
-    checked: 2026-12-23
-  learn-content-engine#284:
-    summary: "quality check for development provenance in text learners see"
-    waits: nothing
-    detail: "Measured 2026-12-15 across 10 content repositories: no development provenance left after adaptive-learner-content#258; a rule for \"(Phase\" in learner-visible text with an exemption marker is being built (option A in the issue)."
-    evidence: https://github.com/astrapi69/learn-content-engine/issues/284
-    checked: 2026-12-15
-  learn-content-engine#285:
-    summary: "quality rule: a maximum lesson length of 18 minutes, lifted by a per-lesson justification"
-    waits: nothing
-    detail: "The rule, the field, the issue id and the tests are written in the issue; the 35 lessons above 18 minutes are listed for the re-pin round."
-    evidence: https://github.com/astrapi69/learn-content-engine/issues/285
-    checked: 2026-12-10
+    detail: "Deliberately deferred (P4); reading the current Anki export format needs a zstd decoder, a new dependency that is the owner's call."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4253
+    checked: 2026-12-25
   adaptive-learner#3927:
     summary: "pattern drill: a cloze with worked examples, answered by typing or word tiles"
-    waits: issue
-    detail: "The inline examples are in every lesson runner since #3926 closed (2026-12-17); still needs the engine's tiles mode (engine#283); the pilot condition stays in the issue."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3927
-    checked: 2026-12-17
-    blocked_by: [learn-content-engine#283]
-  learn-content-engine#283:
-    summary: "cloze_mode tiles: blanks filled from a word bank"
+    waits: external
+    detail: "The word bank (#4314) and the answer-form choice (#4319) are in; the pilot drill is a draft in the content repository (#269 there). The app release it needed is out (v2.20.0, 2026-12-29); left are the owner's merge there and a check on a real device."
+    evidence: https://github.com/astrapi69/adaptive-learner-content/pull/269
+    checked: 2026-12-29
+  adaptive-learner#4313:
+    summary: "pinned tests, the rest: class strings, tuning values, ids that are gone"
     waits: nothing
-    detail: "Built in learn-content-engine#288 (open): cloze_mode tiles, schema 1.21, rules E-CLOZE-TILES-DISJOINT and W-CLOZE-TILES-NO-DISTRACTORS; the author picks the form through cloze_mode."
-    evidence: https://github.com/astrapi69/learn-content-engine/pull/288
-    checked: 2026-12-15
+    detail: "Follow-up of the audit #4304; the issue lists each finding with its fix. #4423 works on it, not merged yet."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4423
+    checked: 2026-12-31
   adaptive-learner#3875:
     summary: "ER diagrams need a zoom and pan viewer instead of horizontal scroll"
-    waits: nothing
-    detail: "The owner granted @panzoom/panzoom 4.6.2 an exception to the six-month rule on 2026-12-23 (a finished 10 KB library without dependencies, vendored with the site); the viewer can be built."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3875#issuecomment-7991549594
+    waits: decision
+    detail: "Built and green as draft PR #4213 (16 of 18 diagrams in a viewer, all whole in the 16 measurements); it waits for the owner's check on a device and his word on one deviation: the viewer moves Material's rendered diagram into its stage instead of rendering the source itself."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3875#issuecomment-7993310453
     checked: 2026-12-23
   adaptive-learner#3853:
     summary: "maximum lesson length rule with a justified exception, in the engine"
-    waits: issue
-    detail: "The owner set the cap to 18 minutes; the rule and the justification field come with the engine release (engine#285), then the re-pin here with make sync-schema."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3853#issuecomment-7588061806
-    checked: 2026-12-10
-    blocked_by: [learn-content-engine#285]
+    waits: nothing
+    detail: "The 18-minute rule and its justification field are in the app since the re-pin to 0.43.0 (#4284); how the app shows the justification is left."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4284
+    checked: 2026-12-26
   adaptive-learner#3849:
     summary: "daily goal and today plan (umbrella)"
     waits: issue
-    detail: "Closes when its four sub-issues are done; #3850, #3851 and #3852 are merged (the daily plan closed with its missions part in #4096), #3853 waits for the engine release."
+    detail: "Closes when its four sub-issues are done; #3850, #3851 and #3852 are merged (the daily plan closed with its missions part in #4096), #3853 is open."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3849
-    checked: 2026-12-16
+    checked: 2026-12-26
     blocked_by: [adaptive-learner#3853]
   adaptive-learner#3783:
     summary: "the visual suite has no phone"
@@ -104,12 +114,6 @@ issues:
     detail: "The direction (stable ids on export and share first) is stated in the issue."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3407
     checked: 2026-10-29
-  adaptive-learner#3270:
-    summary: "frontend Prettier reformat and blocking check"
-    waits: decision
-    detail: "The reformat is PR #4136; it re-fingerprints 11 CodeQL alerts, so its merge needs the owner's call on the CodeQL check. v2.19.0 is out, so the call can be made now."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4136
-    checked: 2026-12-18
 
   adaptive-learner#3151:
     summary: "websockets 17, isort 9 and filelock 4 bumps"
@@ -136,124 +140,23 @@ issues:
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3148
     checked: 2026-10-29
 
-  learn-content-engine#281:
-    summary: "manifest schema_version description makes two false claims"
-    waits: nothing
-    detail: "Ships with the next engine release."
-    evidence: https://github.com/astrapi69/learn-content-engine/issues/281
-    checked: 2026-10-29
   learn-content-engine#232:
     summary: "sung and chanted lessons with audio provenance"
     waits: nothing
     detail: "Deferred by the owner on 2026-11-26 (P4); the five open questions are answered when the work starts."
     evidence: https://github.com/astrapi69/learn-content-engine/issues/232#issuecomment-7200997753
     checked: 2026-11-27
-  adaptive-learner-content-test#117:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-test/issues/117
-    checked: 2026-10-29
-  alc-ai#47:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-ai/issues/47
-    checked: 2026-10-29
-  alc-books#46:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-books/issues/46
-    checked: 2026-10-29
-  alc-die-waehrung-des-geistes#75:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-die-waehrung-des-geistes/issues/75
-    checked: 2026-10-29
-  alc-dog-training#54:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-dog-training/issues/54
-    checked: 2026-10-29
-  alc-programming#58:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-programming/issues/58
-    checked: 2026-10-29
-  alc-psychology#86:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-psychology/issues/86
-    checked: 2026-10-29
-  alc-technology#47:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-technology/issues/47
-    checked: 2026-10-29
-  alc-traffic-knowledge#47:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/alc-traffic-knowledge/issues/47
-    checked: 2026-10-29
-  adaptive-learner-content-template#109:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/109
-    checked: 2026-10-29
-  adaptive-learner-content-template#91:
-    summary: "validate_content.py takes quality minimums and language rules from the engine"
-    waits: issue
-    detail: "Decided to ship only with or after the blocking-warnings switch in #83."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/91
-    checked: 2026-10-29
-    blocked_by: [adaptive-learner-content-template#83]
-  adaptive-learner-content-template#83:
-    summary: "a quality-state switch that makes selected warning ids blocking"
-    waits: nothing
-    detail: "The gap and the proposal are written in the issue."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/83
-    checked: 2026-10-29
-  adaptive-learner-content-template#64:
-    summary: "mirror the corrected prose lines into the nine content repositories"
-    waits: nothing
-    detail: "Replace lines, not files; best together with each repository's re-pin."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/64
-    checked: 2026-10-29
-  adaptive-learner-content#257:
-    summary: "engine pin 0.42.0 behind the latest 0.42.2"
-    waits: nothing
-    detail: "Moving the pin is a deliberate PR; the issue closes itself once the pin catches up."
-    evidence: https://github.com/astrapi69/adaptive-learner-content/issues/257
-    checked: 2026-10-29
-  adaptive-learner-content#222:
-    summary: "author lint findings after the engine re-pin"
-    waits: nothing
-    detail: "Point 2 waited for learn-content-engine#254, which is closed, so the cloze conversion can be rebuilt without retirement."
-    evidence: https://github.com/astrapi69/adaptive-learner-content/issues/222#issuecomment-6098055490
-    checked: 2026-10-29
-  adaptive-learner#4034:
-    summary: "the release gate is the only run where two Playwright suites share a container"
-    waits: nothing
-    detail: "Reviewed and open as PR #4207 (sub-class 5 in lessons/ci-gates.md, +726 characters, no ceiling raise); it closes the issue when merged."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4207
-    checked: 2026-12-23
-  alc-books#54:
-    summary: "check a lesson set against the book it is made from: sentences, values, code blocks, table rows"
-    waits: nothing
-    detail: "A handover from the session of #53 to the session that owns alc-books: turn the throwaway comparison scripts into a repository check."
-    evidence: https://github.com/astrapi69/alc-books/issues/54
-    checked: 2026-12-18
-  alc-books#50:
-    summary: "copies differ from their owners"
-    waits: nothing
-    detail: "Bring scripts/check_prose.py and tests/test_check_prose.py in line with .github/ownership.json; the ownership workflow closes the issue once they agree."
-    evidence: https://github.com/astrapi69/alc-books/issues/50
-    checked: 2026-12-08
+
+  adaptive-learner-content-template#118:
+    summary: "schema lock for the content repositories (option A)"
+    waits: decision
+    detail: "The lock would let content use the tiles mode after the next app release, before the app shows its word bank (#3927); whether tiles stays held back until then is the owner's call."
+    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/118
+    checked: 2026-12-26
+
+  learn-content-engine#298:
+    summary: "dev dependency updates, the vitest major as its own pull request"
+    waits: decision
+    detail: "#299 and #300 are merged: 4 of 32 findings are left, none critical, none in what the published package depends on. Whether mermaid 13 comes now or the four wait for a typedoc release, and whether the 100% coverage sentence in CONTRIBUTING follows the measurement, is the owner's call."
+    evidence: https://github.com/astrapi69/learn-content-engine/issues/298#issuecomment-8247992303
+    checked: 2026-12-31

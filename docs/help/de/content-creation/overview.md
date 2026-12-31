@@ -25,13 +25,20 @@ Der **Lektions-Creator** unter `/create-lesson` ist ein
   Kern-Übungstypen lassen sich anlegen, ändern und manuell
   hinzufügen - inklusive nativem **Multiple Choice** mit einem
   prominenten Umschalter für **Einfach-/Mehrfachauswahl**.
+- Beim Bearbeiten einer Übung steht daneben eine **Vorschau**: die
+  Übung, wie Lernende sie sehen, und du kannst sie ausprobieren. Auf
+  schmalen Bildschirmen wie dem Telefon wechselst du mit **Editor** und
+  **Vorschau** zwischen beiden. Die Vorschau speichert nichts und
+  bringt keine XP.
 - **Diktat** (Audio-Diktat) steht direkt im Aufgabentyp-Picker;
   den Audio-Clip lädst du als Datei hoch (in der Lektion
   eingebettet) oder gibst einen Asset-Pfad an. Die Lektion wird
   dabei automatisch als erweiterungsabhängig markiert.
-- Der **Erweiterungs-Assistent** erstellt KI-gestützt alle fünf
+- Der **Erweiterungs-Assistent** erstellt zehn der zwölf
   Extension-Übungstypen (Kategorisierung, Fehlerkorrektur,
-  Leseverständnis, benoteter Quiz, Diktat).
+  Leseverständnis, benotetes Quiz, Diktat, Bildbeschreibung, Sprechen &
+  aufnehmen, Sortieren, Parsons, Hotspot). Beim Leseverständnis kann die
+  KI einen Text vorschlagen: **Lesetext per KI vorschlagen**.
 - **Vorlagen** (Leer / Vokabeln / Grammatik / Konversation) und
   **Entwurfs-Autospeicherung**.
 - **Vorschau** im echten Lektions-Viewer vor dem Speichern.
@@ -47,7 +54,86 @@ Der **Lektions-Creator** unter `/create-lesson` ist ein
 
 Einstiegspunkte gibt es im Content Browser und im Dashboard.
 
-#### Wissens-Lektion aus Text (Buch-Modus)
+#### Einen Lückentext mit Wortbank anlegen {#word-bank-exercise}
+
+Bei einem Lückentext mit **Wortbank** setzen Lernende fertige Wörter in
+die Lücken eines Satzes, statt sie zu tippen
+([so sieht die Übung in der Lektion aus](../user-guide/lessons.md#word-bank)).
+Das passt zu Satzmustern, etwa Verbform und Präposition. Die Schritte
+legen dieses Beispiel an:
+
+| Teil | Beispiel |
+|---|---|
+| Satz | `Wir ___ am Samstag ___ Kino.` |
+| Richtige Antworten | Lücke 1 `gehen`, Lücke 2 `ins` |
+| Falsche Antworten | `geht`, `in die` |
+
+1. **Lektion beginnen:** Öffne **Inhalte > Erstellen**. Gib in Schritt 1
+   einen Titel ein, lege in Schritt 2 mindestens 4 Vokabelkarten an und
+   gehe jeweils mit **Weiter** zum nächsten Schritt.
+2. **Übung hinzufügen:** Tippe in Schritt 3 auf **Übung hinzufügen** und
+   dann auf **Lückentext**.
+3. **Aufgabe und Satz:** Schreibe unter **Frage / Aufgabenstellung**, was
+   zu tun ist, zum Beispiel `Setze die passenden Wörter ein.` In das Feld
+   **Satz** kommt der ganze Satz. Wo ein Wort fehlen soll, schreibst du
+   drei Unterstriche: `Wir ___ am Samstag ___ Kino.`
+4. **Richtige Antworten:** Für jede Lücke erscheint ein eigenes Feld.
+   Trage bei **Lücke 1** `gehen` ein und tippe auf **Hinzufügen**, dann
+   bei **Lücke 2** `ins` und wieder auf **Hinzufügen**.
+5. **Wortbank wählen:** Tippe unter **Wie wird geantwortet?** auf
+   **Wortbank**.
+6. **Falsche Antworten:** Füge darunter die Wörter hinzu, die nicht
+   passen: `geht` und `in die`.
+7. **Ausprobieren und speichern:** In der **Vorschau** kannst du die
+   Übung schon lösen. Tippe dann auf **Speichern** und auf **Weiter**. Im
+   letzten Schritt speicherst du die ganze Lektion; **Lektion spielen**
+   startet sie sofort.
+
+Gut zu wissen:
+
+- **Was in der Wortbank steht:** von jeder Lücke die erste richtige
+  Antwort und dazu alle falschen Antworten, gemischt. Haben zwei Lücken
+  dieselbe erste Antwort, steht das Wort zweimal da.
+- **Falsche Antworten sind freiwillig.** Ohne sie ist nur noch die
+  Reihenfolge der Wörter gefragt, und die Übung wird leicht.
+- **Kein Wort darf beides sein.** Ist eine falsche Antwort zugleich bei
+  einer Lücke als richtig eingetragen, meldet das der Editor, und
+  **Speichern** bleibt gesperrt.
+- **Zwei Wörter, die den Platz tauschen dürfen:** Bei
+  `Ich mag ___ und ___.` trägst du bei beiden Lücken beide Wörter ein,
+  aber jeweils ein anderes zuerst: bei Lücke 1 `Äpfel`, dann `Birnen`,
+  bei Lücke 2 `Birnen`, dann `Äpfel`. So stehen beide in der Wortbank,
+  und beide Reihenfolgen gelten als richtig.
+- **Einen vorhandenen Lückentext umstellen:** Öffne ihn in Schritt 3 mit
+  dem Stift (**Übung bearbeiten**) und wähle **Wortbank**. Automatisch
+  erzeugte Lückentexte stehen zuerst auf **Eintippen**.
+
+Schreibst du Lektionen als Datei, heißt die Wortbank dort
+`cloze_mode: "tiles"`, siehe
+[Lektionsinhalte erstellen (Entwickler)](../developer/authoring-content.md).
+
+#### Eine Tabelle importieren {#import-table}
+
+Hast du deine Vokabeln schon in Excel, LibreOffice oder Google Sheets,
+brauchst du den Assistenten nicht: **Inhalte > Importieren > Tabelle
+importieren** macht aus einer eingefügten Tabelle oder einer CSV-/
+TSV-Datei direkt fertige Lektionen unter **Meine Lektionen**, ohne
+KI-Schlüssel.
+
+- Pro Zeile eine Karte. Die Spalten dürfen in beliebiger Reihenfolge
+  stehen: **Vorderseite, Rückseite, Beispielsatz, Bild, Notizen**. Trägt
+  die erste Zeile diese Namen, ordnet die App sie selbst zu; du kannst
+  jede Zuordnung ändern.
+- Aus **Beispielsätzen** entstehen Lückentexte und Wortreihenfolgen, wenn
+  das gelernte Wort im Satz vorkommt, aus **Bildern** Bildauswahl-Übungen.
+- Die Bildspalte enthält **Dateinamen** (`haus.png`). Die Bilddateien
+  wählst du im selben Dialog aus; Webadressen werden nicht geladen.
+- Zeilen mit derselben Vorderseite werden **eine Karte**, die alle
+  Übersetzungen annimmt.
+- Eine Tabelle braucht mindestens 4 Karten. Lange Tabellen werden auf
+  mehrere Lektionen mit höchstens 10 Karten verteilt.
+
+#### Wissens-Lektion aus Text (Buch-Modus) {#book-mode}
 
 Die fünfte Vorlagen-Karte, **„Wissens-Lektion aus Text"**, startet
 einen eigenen 3-Schritt-Fluss (Metadaten → Buchtext → Überprüfen):
@@ -73,8 +159,8 @@ abgewählt**, bleiben aber sichtbar und wählbar:
   zusammen als Mehrfach-Lektions-Set.
 
 Beim **Bearbeiten** eines Mehrfach-Lektions-Sets fragt ein
-**Lektions-Picker**, welche Lektion du öffnen willst; Buchtext-
-Lektionen öffnen direkt den Übungs-Editor.
+**Lektions-Picker**, welche Lektion du öffnen willst;
+Buchtext-Lektionen öffnen direkt den Übungs-Editor.
 
 Anders als der Karten-Weg braucht dieser Modus einen
 **konfigurierten KI-Schlüssel**. Füge nur Texte ein, an denen du die
@@ -141,6 +227,8 @@ blockiert das Teilen nie.
 
 ## Verwandte Seiten
 
+- [Lektionen importieren](importing.md) - jeder Import-Weg mit Beispielen:
+  KI-Lektion, Vokabeltabelle, erhaltene Lektion
 - [Lektionen mit einer KI erstellen](ai-authoring.md) - öffentliche Links und ein Prompt, um eine Chat-KI einzuweisen
 - [Lektionsinhalte erstellen (Entwickler)](../developer/authoring-content.md) - Schemadetails, Assets, Code-/Formel-Karten
 - [Buchempfehlungen](books.md) - `books.yaml` pflegen

@@ -49,7 +49,8 @@ export default function RedeemInvite() {
     const code = params.get("code") ?? "";
     const repo = params.get("repo") ?? "";
     const branch = params.get("branch") || "main";
-    if (code && repo) return buildInviteLink(window.location.origin, { code, repo, branch });
+    if (code && repo)
+      return buildInviteLink(window.location.origin, { code, repo, branch });
     return code;
   }, [params]);
   const [input, setInput] = useState(seeded);
@@ -62,14 +63,20 @@ export default function RedeemInvite() {
   ): string => {
     switch (reason) {
       case "no_code":
-        return t("invitation_code.redeem.enter", "Enter an invitation code or link.");
+        return t(
+          "invitation_code.redeem.enter",
+          "Enter an invitation code or link.",
+        );
       case "no_repo":
         return t(
           "invitation_code.redeem.needs_link",
           "Paste the full invitation link. It carries the repository the code unlocks.",
         );
       case "not_found":
-        return t("invitation_code.error.not_found", "Invitation code not found.");
+        return t(
+          "invitation_code.error.not_found",
+          "Invitation code not found.",
+        );
       case "expired":
       case "inactive":
       case "full": {
@@ -80,9 +87,15 @@ export default function RedeemInvite() {
         return t(
           "invitation_code.error.repo_failed",
           "Could not add the repository: {reason}",
-        ).replace("{reason}", validation ? repoValidationReasonText(validation, t) : (detail ?? ""));
+        ).replace(
+          "{reason}",
+          validation ? repoValidationReasonText(validation, t) : (detail ?? ""),
+        );
       default:
-        return t("invitation_code.error.generic", "Could not redeem the code. Try again.");
+        return t(
+          "invitation_code.error.generic",
+          "Could not redeem the code. Try again.",
+        );
     }
   };
 
@@ -96,16 +109,20 @@ export default function RedeemInvite() {
     });
     const outcome = await redeemInviteInput(input, (p) => {
       const { key, fallback } = syncPhaseI18n(p.phase);
-      setProgress({ label: t(key, fallback), current: p.current, total: p.total });
+      setProgress({
+        label: t(key, fallback),
+        current: p.current,
+        total: p.total,
+      });
     });
     setBusy(false);
     setProgress(null);
     if (outcome.ok) {
       notify.success(
-        t("invitation_code.redeem.success", "Content added: {sets} sets.").replace(
-          "{sets}",
-          String(outcome.setCount),
-        ),
+        t(
+          "invitation_code.redeem.success",
+          "Content added: {sets} sets.",
+        ).replace("{sets}", String(outcome.setCount)),
       );
       navigate("/content?tab=my");
       return;

@@ -9,7 +9,11 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { packDailyPlan, type DailyPlan, type DailyPlanCandidate } from "../daily-plan/daily-plan";
+import {
+  packDailyPlan,
+  type DailyPlan,
+  type DailyPlanCandidate,
+} from "../daily-plan/daily-plan";
 import { setDailyPlanEnabled } from "../gamification/gamificationPref";
 
 const getDaily = vi.fn();
@@ -24,7 +28,10 @@ vi.mock("../daily-plan/load-daily-plan", () => ({
   loadDailyPlan: (...args: unknown[]) => loadDailyPlan(...args),
 }));
 
-import { _resetTodaysMissionsForTests, loadTodaysMissions } from "./load-todays-missions";
+import {
+  _resetTodaysMissionsForTests,
+  loadTodaysMissions,
+} from "./load-todays-missions";
 
 const USER = "u1";
 const TODAY = "2026-12-16";
@@ -58,7 +65,10 @@ afterEach(() => {
 
 describe("loadTodaysMissions (#3852)", () => {
   it("draws as before when the daily plan is off", async () => {
-    const result = await loadTodaysMissions(USER, { todayIso: TODAY, count: 2 });
+    const result = await loadTodaysMissions(USER, {
+      todayIso: TODAY,
+      count: 2,
+    });
 
     expect(result).toBe(DRAWN);
     expect(getDaily).toHaveBeenCalledWith(USER, { todayIso: TODAY, count: 2 });
@@ -85,10 +95,14 @@ describe("loadTodaysMissions (#3852)", () => {
 
     await loadTodaysMissions(USER, { todayIso: TODAY, count: 1 });
 
-    expect(getOrCreateDaily).toHaveBeenCalledWith(USER, ["complete-2-lessons"], {
-      todayIso: TODAY,
-      count: 1,
-    });
+    expect(getOrCreateDaily).toHaveBeenCalledWith(
+      USER,
+      ["complete-2-lessons"],
+      {
+        todayIso: TODAY,
+        count: 1,
+      },
+    );
   });
 
   it("draws when the plan derives nothing", async () => {
@@ -103,9 +117,14 @@ describe("loadTodaysMissions (#3852)", () => {
 
   it("draws when the proposal is refused", async () => {
     setDailyPlanEnabled(true);
-    getOrCreateDaily.mockRejectedValue(new Error("400 Unknown mission template"));
+    getOrCreateDaily.mockRejectedValue(
+      new Error("400 Unknown mission template"),
+    );
 
-    const result = await loadTodaysMissions(USER, { todayIso: TODAY, count: 3 });
+    const result = await loadTodaysMissions(USER, {
+      todayIso: TODAY,
+      count: 3,
+    });
 
     expect(result).toBe(DRAWN);
     expect(getDaily).toHaveBeenCalledWith(USER, { todayIso: TODAY, count: 3 });
@@ -149,6 +168,8 @@ describe("loadTodaysMissions (#3852)", () => {
   it("propagates a failing draw so the caller can report it", async () => {
     getDaily.mockRejectedValue(new Error("offline"));
 
-    await expect(loadTodaysMissions(USER, { todayIso: TODAY })).rejects.toThrow("offline");
+    await expect(loadTodaysMissions(USER, { todayIso: TODAY })).rejects.toThrow(
+      "offline",
+    );
   });
 });

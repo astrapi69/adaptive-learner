@@ -607,6 +607,85 @@ class TestModulePairs:
         assert json.loads(_read(root, REGISTER_REL))["TC"]["highest"] == 3
 
 
+class TestAutomatedCases:
+    """#4357: a case on the ``automated`` page points to a test that is there."""
+
+    TEST_REL = Path("frontend") / "src" / "demo.test.tsx"
+    REF = "`frontend/src/demo.test.tsx` :: `opens a \\| closes`"
+
+    def _tree(self, root: Path, de_ref: str = REF, en_ref: str = REF) -> Path:
+        register = json.loads(json.dumps(EMPTY_REGISTER))
+        register["TC"] = {"highest": 3, "retired": [2, 3]}
+        _tree(
+            root,
+            de=TestIndexOnlyPair.INDEX_DE,
+            en=TestIndexOnlyPair.INDEX_EN,
+            register=register,
+        )
+        folder = Path("docs") / "manual-tests" / "automated"
+        _write(root, folder / "testplan-demo.md", f"# Seite\n\n| TC-0001 | Fall | {de_ref} |\n")
+        _write(root, folder / "testplan-demo-en.md", f"# Page\n\n| TC-0001 | Case | {en_ref} |\n")
+        _write(root, self.TEST_REL, 'it("opens a | closes", () => {});\n')
+        return root
+
+    def test_a_reference_to_an_existing_test_passes_and_is_counted(self, tmp_path: Path) -> None:
+        result = check(self._tree(tmp_path), ("TC",))
+        assert result.findings == []
+        assert "testplan-ids automated cases: 1 test reference(s) in 1 file(s)" in result.notes
+
+    def test_a_renamed_test_fails(self, tmp_path: Path) -> None:
+        root = self._tree(tmp_path)
+        _write(root, self.TEST_REL, 'it("opens", () => {});\n')
+        assert "TC-0001 names the test 'opens a | closes', which is not in" in "\n".join(
+            check(root, ("TC",)).findings
+        )
+
+    def test_a_deleted_test_file_fails(self, tmp_path: Path) -> None:
+        root = self._tree(tmp_path)
+        (root / self.TEST_REL).unlink()
+        assert "frontend/src/demo.test.tsx, which is gone" in "\n".join(
+            check(root, ("TC",)).findings
+        )
+
+    def test_a_case_without_a_test_fails(self, tmp_path: Path) -> None:
+        root = self._tree(tmp_path, de_ref="-", en_ref="-")
+        assert "TC-0001 names no test" in "\n".join(check(root, ("TC",)).findings)
+
+    def test_different_tests_per_language_fail(self, tmp_path: Path) -> None:
+        root = self._tree(tmp_path, en_ref="`frontend/src/demo.test.tsx` :: `opens`")
+        assert "TC-0001 names different tests" in "\n".join(check(root, ("TC",)).findings)
+
+    def _suite_tree(self, root: Path, de_title: str, en_title: str) -> Path:
+        self._tree(root)
+        register = json.loads(_read(root, REGISTER_REL))
+        register["TS"] = {"highest": 1, "retired": []}
+        _write(root, REGISTER_REL, json.dumps(register))
+        folder = Path("docs") / "manual-tests" / "automated"
+        for name, title in (("testplan-demo.md", de_title), ("testplan-demo-en.md", en_title)):
+            _write(root, folder / name, f"# P\n\n### {title}\n\n| TC-0001 | Fall | {self.REF} |\n")
+        return root
+
+    def test_a_suite_whose_cases_are_all_automated_is_not_a_gap(self, tmp_path: Path) -> None:
+        root = self._suite_tree(tmp_path, "Suche (#7) (TS-0001)", "Search (#7) (TS-0001)")
+        assert check(root, ("TC",)).findings == []
+
+    @pytest.mark.parametrize(
+        ("de_title", "en_title", "message"),
+        [
+            ("Suche", "Search", "TS-0001 is in the register range but in no plan"),
+            ("Suche TS-0001 alt", "Search TS-0001 old", "TS-0001 is in the register range"),
+            ("Suche (TS-0001)", "Search", "TS-0001 heads cases only in"),
+            ("Suche (TS-0009)", "Search (TS-0009)", "TS-0009 is above the register limit"),
+        ],
+        ids=["not-named", "a-mention", "one-language", "unknown-number"],
+    )
+    def test_an_automated_suite_heading_is_held_to_the_same_rules(
+        self, tmp_path: Path, de_title: str, en_title: str, message: str
+    ) -> None:
+        root = self._suite_tree(tmp_path, de_title, en_title)
+        assert message in "\n".join(check(root, ("TC",)).findings)
+
+
 class TestPassesOnACleanTree:
     def test_assigned_fixture_is_clean(self, tmp_path: Path) -> None:
         assert check(_assigned(tmp_path)).findings == []

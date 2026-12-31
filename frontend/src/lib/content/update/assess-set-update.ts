@@ -18,10 +18,10 @@ import { getStorage } from "../../../storage";
 import { peekSetUpdate } from "../../../storage/content/peek-set";
 import { readLearnerState } from "../../learning/learnerState";
 import {
-    buildIncomingIdentities,
-    computeUpdateImpact,
-    type PeekLesson,
-    type UpdateImpact,
+  buildIncomingIdentities,
+  computeUpdateImpact,
+  type PeekLesson,
+  type UpdateImpact,
 } from "./update-impact";
 
 /**
@@ -33,42 +33,45 @@ import {
  * ``impact.breaking`` alone and never plans.
  */
 export interface SetUpdateAssessment {
-    impact: UpdateImpact;
-    incomingLessons: PeekLesson[];
-    /** #2188 — the incoming manifest's declared retirements, so the apply
-     *  path can archive the matching rows without a second peek. */
-    retiredIds: string[];
+  impact: UpdateImpact;
+  incomingLessons: PeekLesson[];
+  /** #2188 — the incoming manifest's declared retirements, so the apply
+   *  path can archive the matching rows without a second peek. */
+  retiredIds: string[];
 }
 
 export async function assessSetUpdate(
-    source: string,
-    setId: string,
+  source: string,
+  setId: string,
 ): Promise<SetUpdateAssessment | null> {
-    const userId = readLearnerState().userId;
-    if (!userId) return null;
+  const userId = readLearnerState().userId;
+  if (!userId) return null;
 
-    const storage = getStorage();
-    const [progress, srs] = await Promise.all([
-        storage.lessonProgress.list(userId),
-        storage.elementErrors.list(userId, { includeMastered: true }),
-    ]);
-    const setProgress = progress.filter(
-        (row) => row.source === source && row.set_id === setId,
-    );
-    const setSrs = srs.filter((row) => row.set_id === setId);
-    // No learner data in this set → nothing to orphan → safe to apply.
-    if (setProgress.length === 0 && setSrs.length === 0) return null;
+  const storage = getStorage();
+  const [progress, srs] = await Promise.all([
+    storage.lessonProgress.list(userId),
+    storage.elementErrors.list(userId, { includeMastered: true }),
+  ]);
+  const setProgress = progress.filter(
+    (row) => row.source === source && row.set_id === setId,
+  );
+  const setSrs = srs.filter((row) => row.set_id === setId);
+  // No learner data in this set → nothing to orphan → safe to apply.
+  if (setProgress.length === 0 && setSrs.length === 0) return null;
 
-    const {lessons: incomingLessons, retiredIds} = await peekSetUpdate(source, setId);
-    const impact = computeUpdateImpact(
-        setProgress.map((row) => row.lesson_filename),
-        setSrs.map((row) => ({
-            lesson_id: row.lesson_id,
-            exercise_id: row.exercise_id,
-            element_key: row.element_key,
-        })),
-        buildIncomingIdentities(incomingLessons),
-        retiredIds,
-    );
-    return {impact, incomingLessons, retiredIds};
+  const { lessons: incomingLessons, retiredIds } = await peekSetUpdate(
+    source,
+    setId,
+  );
+  const impact = computeUpdateImpact(
+    setProgress.map((row) => row.lesson_filename),
+    setSrs.map((row) => ({
+      lesson_id: row.lesson_id,
+      exercise_id: row.exercise_id,
+      element_key: row.element_key,
+    })),
+    buildIncomingIdentities(incomingLessons),
+    retiredIds,
+  );
+  return { impact, incomingLessons, retiredIds };
 }

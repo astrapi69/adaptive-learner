@@ -9,58 +9,58 @@
  * against.
  */
 
-import {Input} from "@/components/ui/input";
-import {DictationAudioField} from "../fields";
+import { Input } from "@/components/ui/input";
+import { DictationAudioField } from "../fields";
 
 type Translate = (key: string, fallback?: string) => string;
 
 interface SpeakAndRecordPayload {
-    sentence: string;
-    audio?: string;
+  sentence: string;
+  audio?: string;
 }
 
 export default function SpeakAndRecordFields({
-    id,
-    payload,
-    onChange,
-    t,
+  id,
+  payload,
+  onChange,
+  t,
 }: {
-    id: string;
-    payload: SpeakAndRecordPayload;
-    onChange: (payload: SpeakAndRecordPayload) => void;
-    t: Translate;
+  id: string;
+  payload: SpeakAndRecordPayload;
+  onChange: (payload: SpeakAndRecordPayload) => void;
+  t: Translate;
 }) {
-    const sentence = payload?.sentence ?? "";
-    const audio = payload?.audio ?? "";
+  const sentence = payload?.sentence ?? "";
+  const audio = payload?.audio ?? "";
 
-    return (
-        <div className="flex flex-col gap-3">
-            <label className="form-field flex flex-col gap-1.5">
-                <span className="text-sm font-medium text-fg-primary">
-                    {t(
-                        "create_lesson.extensions.edit.sar_sentence_label",
-                        "Sentence to speak",
-                    )}
-                </span>
-                <Input
-                    type="text"
-                    maxLength={500}
-                    value={sentence}
-                    placeholder={t(
-                        "create_lesson.extensions.edit.sar_sentence_placeholder",
-                        "The sentence the learner hears and repeats",
-                    )}
-                    data-testid={`exercise-ext-sar-sentence-${id}`}
-                    onChange={(e) => onChange({sentence: e.target.value, audio})}
-                />
-            </label>
+  return (
+    <div className="flex flex-col gap-3">
+      <label className="form-field flex flex-col gap-1.5">
+        <span className="text-sm font-medium text-fg-primary">
+          {t(
+            "create_lesson.extensions.edit.sar_sentence_label",
+            "Sentence to speak",
+          )}
+        </span>
+        <Input
+          type="text"
+          maxLength={500}
+          value={sentence}
+          placeholder={t(
+            "create_lesson.extensions.edit.sar_sentence_placeholder",
+            "The sentence the learner hears and repeats",
+          )}
+          data-testid={`exercise-ext-sar-sentence-${id}`}
+          onChange={(e) => onChange({ sentence: e.target.value, audio })}
+        />
+      </label>
 
-            <DictationAudioField
-                id={id}
-                value={audio}
-                onChange={(next) => onChange({sentence, audio: next})}
-                t={t}
-            />
-        </div>
-    );
+      <DictationAudioField
+        id={id}
+        value={audio}
+        onChange={(next) => onChange({ sentence, audio: next })}
+        t={t}
+      />
+    </div>
+  );
 }

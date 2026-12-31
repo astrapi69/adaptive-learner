@@ -19,6 +19,13 @@ make dev
 και το frontend (Vite dev server) στη θύρα 15174 παράλληλα.
 Πάτησε Ctrl-C μία φορά για να σταματήσουν και τα δύο.
 
+Και οι δύο θύρες ρυθμίζονται: παράκαμψε τα `ADAPTIVE_LEARNER_PORT`
+(backend) και `ADAPTIVE_LEARNER_FRONTEND_PORT` (frontend) στο
+περιβάλλον, ή δώσε `make BACKEND_PORT=… FRONTEND_PORT=… dev`.
+Οι προεπιλογές (18001 / 15174) είναι σκόπιμα μη τυπικές, ώστε το
+Adaptive Learner να συνυπάρχει με άλλα έργα που χρησιμοποιούν ήδη τις
+8000 / 5173.
+
 Το Vite proxy του frontend προωθεί `/api/*` στο backend, οπότε
 το frontend χρησιμοποιεί πάντα `/api` ως base URL - δεν χρειάζεται
 διαμόρφωση CORS για τοπική ανάπτυξη.
@@ -40,11 +47,17 @@ make dev-down   # διακοπή
   προεπιλεγμένη λειτουργία.
 - `VITE_API_BASE=""` - κανένα backend στο οποίο να δείχνει.
 
-Το workflow τρέχει σε κάθε push στο `main` και σε χειροκίνητη
-εντολή. Μετά το build αντιγράφει `dist/index.html` σε
-`dist/404.html` για τη εναλλακτική SPA-router, στη συνέχεια
+Το workflow τρέχει σε κάθε push στο `main` (το branch εκδόσεων στο
+gitflow) και σε χειροκίνητη εντολή. Μετά το build αντιγράφει `dist/index.html` σε
+`dist/404.html` για την εναλλακτική του SPA-router, στη συνέχεια
 χρησιμοποιεί `actions/upload-pages-artifact@v5` + `actions/deploy-pages@v5`
 για δημοσίευση.
+
+Το αποτέλεσμα είναι ένα πλήρως στατικό build χωρίς backend: το
+DexieStorage κρατά τα κανονικά δεδομένα στο IndexedDB, οι κλήσεις ΤΝ
+πάνε απευθείας από τον browser στον πάροχο, και το περιεχόμενο των
+μαθημάτων είναι ενσωματωμένο στο build, ώστε ο ιστότοπος να λειτουργεί
+εκτός σύνδεσης.
 
 Το GitHub Pages δεν επιτρέπει σε έναν ιστότοπο να ορίσει δικά του
 HTTP headers, γι' αυτό το build του Pages φέρνει τη δική του
@@ -68,6 +81,15 @@ API στέλνει τα ίδια `img-src`/`media-src` ως headers
 
 ## Docker Compose (πλήρης στοίβα)
 
+Υπάρχουν δύο αρχεία compose:
+
+- `docker-compose.yml` (ανάπτυξη): προσαρτά το δέντρο του πηγαίου
+  κώδικα, τρέχει uvicorn `--reload` και τον Vite dev server και
+  δημοσιεύει τις θύρες ανάπτυξης (backend
+  `${ADAPTIVE_LEARNER_PORT:-18001}`, frontend
+  `${ADAPTIVE_LEARNER_FRONTEND_PORT:-15174}`).
+- `docker-compose.prod.yml` (παραγωγή), που χρησιμοποιεί το `make prod`:
+
 ```bash
 make prod        # docker compose up -d
 make prod-down   # docker compose down
@@ -77,19 +99,34 @@ make prod-down   # docker compose down
 `app`** (ένα container από το #2058 - δεν υπάρχει nginx ούτε
 ξεχωριστό frontend container):
 
-- **FastAPI (image Python 3.12)** σερβίρει ΚΑΙ τα χτισμένα
-  frontend statics ΚΑΙ το `/api/*`, στην εσωτερική θύρα
-  `${ADAPTIVE_LEARNER_BACKEND_PORT:-8000}`.
-- Δημοσιευμένη θύρα στον host:
-  `${ADAPTIVE_LEARNER_BIND_ADDRESS:-127.0.0.1}:${ADAPTIVE_LEARNER_PUBLIC_PORT:-8501}` -
-  loopback από προεπιλογή.
-- **Ένα επώνυμο volume `adaptive-learner-data`** στο `/app/data`
-  που επιβιώνει από rebuilds του container.
+- **FastAPI (image Python 3.12-slim)** σερβίρει ΚΑΙ τα χτισμένα
+  frontend statics (το SPA fallback, το όριο σώματος 50M και το gzip
+  ζουν ως middleware - ό,τι έκανε το καταργημένο nginx service) ΚΑΙ το
+  `/api/*`, με `--workers 2` στην εσωτερική θύρα
+  `${ADAPTIVE_LEARNER_BACKEND_PORT:-8000}`. Η εσωτερική θύρα είναι
+  λεπτομέρεια υλοποίησης, αποσυνδεδεμένη από αυτήν που δημοσιεύεται
+  στον host.
+- Η δημοσιευμένη θύρα στον host είναι
+  `${ADAPTIVE_LEARNER_BIND_ADDRESS:-127.0.0.1}:${ADAPTIVE_LEARNER_PUBLIC_PORT:-8501}`,
+  συνδεδεμένη κατευθείαν με τη θύρα του backend - αυτή είναι η
+  διεύθυνση που ανοίγει ο χρήστης στον browser. Loopback από
+  προεπιλογή· δες το `ADAPTIVE_LEARNER_BIND_ADDRESS` παρακάτω πριν την
+  εκθέσεις.
+- **Ένα επώνυμο volume `adaptive-learner-data`** προσαρτημένο στο
+  `/app/data` (ορίζεται μέσω `ADAPTIVE_LEARNER_DATA_DIR`) που επιβιώνει
+  από rebuilds του container. Η DB βρίσκεται στο
+  `$DATA_DIR/adaptive_learner.db` και τα uploads στο
+  `$DATA_DIR/uploads/`.
+
+Το image τρέχει ως **χρήστης χωρίς δικαιώματα root**
+(`adaptive_learner`, δημιουργείται στο `backend/Dockerfile`).
 
 Τα `install.sh` και `install.ps1` είναι οι curl-pipe installers
-για τελικούς χρήστες - κατεβάζουν tagged release tarball,
-ρυθμίζουν `ADAPTIVE_LEARNER_SECRET_KEY` και εκτελούν
-`docker compose up`.
+για τελικούς χρήστες - κλωνοποιούν το tagged release (λήψη tarball
+ως εναλλακτική χωρίς git), δημιουργούν το
+`.env` από το `.env.example` και εκτελούν `docker compose up`.
+Το `start.sh` είναι το αντίστοιχο τοπικό σημείο εισόδου: ελέγχει το
+Docker, δημιουργεί το `.env` από το `.env.example` όταν δεν υπάρχει, και μετά ανεβάζει τη στοίβα παραγωγής.
 
 Τα installers αναγεννιούνται κατά τον χρόνο release από
 `install.sh.template` / `install.ps1.template` συν την έκδοση του
@@ -100,12 +137,12 @@ make prod-down   # docker compose down
 
 Τέσσερα πράγματα έχουν σημασία για την παραγωγή:
 
-1. **`ADAPTIVE_LEARNER_SECRET_KEY`**: πρέπει να είναι σταθερό κλειδί
-   Fernet. Παράγαγέ το μία φορά, αποθήκευσέ το ασφαλώς (HashiCorp
-   Vault, AWS Secrets Manager, σφραγισμένο `.env`). Η απώλειά του
-   σημαίνει ότι όλα τα κρυπτογραφημένα API keys καθίστανται μη
-   αναγνώσιμα. Η εφαρμογή αποτυγχάνει σκληρά κατά την εκκίνηση αν
-   δεν είναι ορισμένο (χωρίς σιωπηλή προεπιλογή).
+1. **`ADAPTIVE_LEARNER_SECRET_KEY`**: προαιρετικό. Στην πρώτη εκκίνηση η
+   εφαρμογή παίρνει αυτό το κλειδί Fernet ή δημιουργεί ένα δικό της και
+   το αποθηκεύει ως `.config/adaptive_learner/secret.key` στον τόμο
+   δεδομένων· από εκεί και πέρα υπερισχύει το αρχείο. Κράτα αντίγραφο
+   ασφαλείας του τόμου: χωρίς αυτό το αρχείο όλα τα κρυπτογραφημένα
+   API keys γίνονται μη αναγνώσιμα.
 2. **`ADAPTIVE_LEARNER_CORS_ORIGINS`**: λίστα επιτρεπόμενων origins
    χωρισμένη με κόμματα. Η προεπιλογή είναι επιτρεπτική· σφίξε
    την για παραγωγή.
@@ -124,54 +161,65 @@ make prod-down   # docker compose down
 μέσα σε container αν προτιμάς ένα αρχείο διαμόρφωσης αντί για
 πολλές μεταβλητές.
 
-## Desktop launcher
+## Desktop launcher (διαπλατφορμικός, βασισμένος σε Docker)
 
 Το `launcher/` είναι ένας desktop launcher ενός binary,
-βασισμένος σε PyInstaller. Δεν είναι ενσωματωμένος server -
+βασισμένος σε PyInstaller. **Δεν** είναι ενσωματωμένος server -
 είναι ένα λεπτό περίβλημα γύρω από τη δημοσιευμένη μηχανή
 `docker-app-launcher`, διαμορφωμένο μέσω `launcher/launcher.json`.
 Η διανεμόμενη διαμόρφωση τρέχει σε **λειτουργία image**
 (`deployment_mode: "image"`): ο launcher τραβά το έτοιμο,
 επαληθευμένο image της έκδοσης
-(`ghcr.io/astrapi69/adaptive-learner:<έκδοση>`, καρφιτσωμένο στην
+(`ghcr.io/astrapi69/adaptive-learner:<version>`, καρφιτσωμένο στην
 ενσωματωμένη έκδοση της εφαρμογής) και το εκκινεί ως Docker
-container (προεπιλογή `http://localhost:8501`), με το volume
-δεδομένων `adaptive-learner-data` προσαρτημένο στο `/app/data`·
-μετά ανοίγει τον προεπιλεγμένο browser του χρήστη. Τίποτα δεν
-χτίζεται, δεν κατεβαίνει ως πηγαίος κώδικας ούτε εξάγεται τοπικά.
+container - τίποτα δεν χτίζεται, δεν κατεβαίνει ως πηγαίος κώδικας ούτε
+εξάγεται τοπικά. Η ροή είναι σκόπιμα γραμμική:
+
+1. Έλεγχος ότι το Docker είναι εγκατεστημένο και τρέχει (αλλιώς σαφείς
+   διάλογοι σφάλματος καθοδηγούν τον χρήστη να το
+   εγκαταστήσει/ξεκινήσει).
+2. Λήψη του καρφιτσωμένου image της έκδοσης από το GHCR όταν δεν υπάρχει
+   ήδη.
+3. Εκκίνηση του container με το επώνυμο volume `adaptive-learner-data`
+   προσαρτημένο στο `/app/data`, ώστε τα δεδομένα να επιβιώνουν από
+   ενημερώσεις.
+4. Αναμονή για τον έλεγχο υγείας του backend και μετά άνοιγμα του
+   προεπιλεγμένου browser του χρήστη στη δημοσιευμένη θύρα.
+5. Όταν ο χρήστης ζητήσει διακοπή, διακοπή του container.
+
+Ο launcher ενσωματώνει την έκδοση-στόχο (literal `__version__` +
+`_build_info.py` γραμμένο από το spec αρχείο κατά το build· πηγή
+αλήθειας είναι το `backend/pyproject.toml`). Η μηχανή εκτελεί επίσης
+έναν **έλεγχο ενημερώσεων στο παρασκήνιο** έναντι του GitHub Releases
+API (ενεργοποιημένο μέσω `update_check_enabled` στο `launcher.json`):
+ρωτά το `/repos/.../releases/latest` και ειδοποιεί τον χρήστη μόνο όταν
+υπάρχει αυστηρά νεότερη έκδοση. Ο έλεγχος αποτυγχάνει σιωπηλά σε κάθε
+σφάλμα (χωρίς δίκτυο, GitHub εκτός λειτουργίας, όριο ρυθμού, κακοσχηματισμένη
+απάντηση), ώστε να μην μπλοκάρει ούτε να διακόπτει ποτέ τον launcher.
+
+Το GitHub Actions χτίζει τρία binaries ανά release:
+
+- `launcher-linux.yml` → `adaptive-learner-launcher` (Linux)
+- `launcher-macos.yml` → `adaptive-learner-launcher` (macOS)
+- `launcher-windows.yml` → `adaptive-learner-launcher.exe`
+
+Ο launcher σκόπιμα δεν είναι το πρωταρχικό κανάλι διανομής
+(αυτό είναι το Docker). Υπάρχει για χρήστες που θέλουν εμπειρία
+"διπλό κλικ για εγκατάσταση" χωρίς να πληκτρολογούν εντολές compose.
 
 Η πλήρης αλυσίδα διαμόρφωσης τριών επιπέδων (YAML έργου < επικάλυψη
 χρήστη < μεταβλητές περιβάλλοντος) τεκμηριώνεται στο
 `docs/configuration.md`.
 
-## Launcher (desktop διαπλατφορμικό)
-
-Το `launcher/` είναι ένα one-binary installer βασισμένο σε
-PyInstaller. Το GitHub Actions χτίζει τρία binaries ανά release:
-
-- `launcher-linux.yml` → `adaptive-learner-launcher-linux`
-- `launcher-macos.yml` → `adaptive-learner-launcher-macos`
-- `launcher-windows.yml` → `adaptive-learner-launcher.exe`
-
-Κάθε launcher ενσωματώνει την έκδοση (literal `__version__` +
-`_build_info.py` γραμμένο από το spec αρχείο κατά το build). Η
-μηχανή εκτελεί επίσης έναν έλεγχο ενημερώσεων στο παρασκήνιο
-έναντι του GitHub Releases API (ενεργοποιημένο μέσω
-`update_check_enabled` στο `launcher.json`)· αποτυγχάνει σιωπηλά
-σε κάθε σφάλμα ώστε να μην μπλοκάρει ποτέ τον launcher.
-
-Ο launcher δεν είναι εσκεμμένα το πρωταρχικό κανάλι διανομής
-(αυτό είναι το Docker). Υπάρχει για χρήστες που θέλουν εμπειρία
-"διπλό κλικ για εγκατάσταση".
-
 ## Αρχιτεκτονική CI/CD
 
 Κάθε workflow τρέχει σε απομόνωση· χωρίς κοινή κατάσταση μεταξύ τους:
 
-| Workflow | Εντολή | Τι κάνει |
+| Workflow | Ενεργοποίηση | Τι κάνει |
 |---|---|---|
-| `ci.yml` | push, pull_request | Τεστ + lint + tsc |
+| `ci.yml` | push / PR στα `develop`, `main` | Τεστ + lint + tsc |
 | `coverage.yml` | καθημερινό schedule, dispatch | Coverage HTML + xml (backend, frontend, ανά plugin) |
-| `release-gate.yml` | tag push | Έλεγχος απόκλισης pin έκδοσης |
-| `deploy-gh-pages.yml` | push στο main, dispatch | Build + deploy GH Pages |
+| `release-gate.yml` | push tag `v*.*.*`, dispatch | Έλεγχος απόκλισης pin έκδοσης |
+| `deploy-gh-pages.yml` | push στο `main`, dispatch | Build + deploy GH Pages |
 | `launcher-{linux,macos,windows}.yml` | push στο `main` (διαδρομές `launcher/**`), dispatch | Build του binary launcher + `.sha256` (artifact του workflow· ο release manager το επισυνάπτει χειροκίνητα στο release) |
+| `dexie-smoke.yml` | καθημερινό schedule, `release/**`, dispatch (όχι σε PRs) | Πύλη smoke των routes σε λειτουργία Dexie |

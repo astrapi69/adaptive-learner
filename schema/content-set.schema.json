@@ -12,7 +12,7 @@
           "type": "string"
         },
         "size_kb": {
-          "description": "Declared file size in KiB (used by the validator + the downloader's progress reporting). The downloader rejects assets whose actual byte length exceeds ``size_kb * 1024`` by more than 10 percent - keeps content authors honest.",
+          "description": "Declared file size in KiB, 1 to 500 per file. It states the file's real size: a consumer may refuse an asset that is larger than declared.",
           "maximum": 500,
           "minimum": 1,
           "title": "Size Kb",
@@ -177,7 +177,7 @@
   "properties": {
     "assets": {
       "default": [],
-      "description": "Phase 54 / v1.37.0 - optional list of binary assets (images, audio) the set bundles. Each entry declares a relative path inside ``assets/`` and the expected size in KiB. The downloader fetches every declared asset alongside the lesson JSON; the cache stores them under ``{cache_root}/.../v{version}/assets/{path}``. The manifest validator rejects assets exceeding the per-file size limit (default 500 KiB).",
+      "description": "Optional list of binary assets (images, audio) the set bundles. Each entry declares a relative path inside ``assets/`` and the expected size in KiB; the schema refuses a declared size above 500 KiB per file. A consumer that downloads the set fetches the declared assets with its lessons.",
       "items": {
         "$ref": "#/$defs/ContentSetAsset"
       },
@@ -427,5 +427,5 @@
   ],
   "title": "ContentSet",
   "type": "object",
-  "x-schema-version": "1.20"
+  "x-schema-version": "1.25"
 }

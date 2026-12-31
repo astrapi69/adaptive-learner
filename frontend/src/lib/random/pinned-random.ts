@@ -17,7 +17,7 @@
  * throwing one reads as no pin (fail open).
  */
 
-import {fnv1a32, mulberry32} from "./prng";
+import { fnv1a32, mulberry32 } from "./prng";
 
 /** Name of the ``globalThis`` property the visual harness installs. */
 export const RANDOM_PIN_GLOBAL = "__adaptiveLearnerRandomPin";
@@ -29,22 +29,22 @@ export const RANDOM_PIN_GLOBAL = "__adaptiveLearnerRandomPin";
  * const pin: RandomPin = {streamSeed: 0x1567, mountSalt: 13056};
  */
 export interface RandomPin {
-    /** Base seed every named stream is derived from (unsigned 32-bit). */
-    readonly streamSeed: number;
-    /** Replaces the clock suffix of per-mount exercise seeds (16-bit). */
-    readonly mountSalt: number;
+  /** Base seed every named stream is derived from (unsigned 32-bit). */
+  readonly streamSeed: number;
+  /** Replaces the clock suffix of per-mount exercise seeds (16-bit). */
+  readonly mountSalt: number;
 }
 
 /** The named streams; a literal union so a typo cannot merge two streams. */
 export type RandomStreamName = "shuffle-order" | "endless-repeat";
 
 function isIntegerInRange(value: unknown, max: number): boolean {
-    return (
-        typeof value === "number" &&
-        Number.isInteger(value) &&
-        value >= 0 &&
-        value <= max
-    );
+  return (
+    typeof value === "number" &&
+    Number.isInteger(value) &&
+    value >= 0 &&
+    value <= max
+  );
 }
 
 /**
@@ -55,13 +55,13 @@ function isIntegerInRange(value: unknown, max: number): boolean {
  * getter) reads as absent instead of escaping into a render.
  */
 function readOwn(target: object, key: string): unknown {
-    try {
-        return Object.hasOwn(target, key)
-            ? (target as Record<string, unknown>)[key]
-            : undefined;
-    } catch {
-        return undefined;
-    }
+  try {
+    return Object.hasOwn(target, key)
+      ? (target as Record<string, unknown>)[key]
+      : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /**
@@ -81,11 +81,11 @@ function readOwn(target: object, key: string): unknown {
  * isRandomPin(Object.create({streamSeed: 1, mountSalt: 1})); // false
  */
 export function isRandomPin(value: unknown): value is RandomPin {
-    if (typeof value !== "object" || value === null) return false;
-    return (
-        isIntegerInRange(readOwn(value, "streamSeed"), 0xffffffff) &&
-        isIntegerInRange(readOwn(value, "mountSalt"), 0xffff)
-    );
+  if (typeof value !== "object" || value === null) return false;
+  return (
+    isIntegerInRange(readOwn(value, "streamSeed"), 0xffffffff) &&
+    isIntegerInRange(readOwn(value, "mountSalt"), 0xffff)
+  );
 }
 
 /**
@@ -95,13 +95,13 @@ export function isRandomPin(value: unknown): value is RandomPin {
  * validate one value and hand the caller another.
  */
 function readRandomPin(): RandomPin | null {
-    const value = readOwn(globalThis, RANDOM_PIN_GLOBAL);
-    if (typeof value !== "object" || value === null) return null;
-    const snapshot = {
-        streamSeed: readOwn(value, "streamSeed"),
-        mountSalt: readOwn(value, "mountSalt"),
-    };
-    return isRandomPin(snapshot) ? snapshot : null;
+  const value = readOwn(globalThis, RANDOM_PIN_GLOBAL);
+  if (typeof value !== "object" || value === null) return null;
+  const snapshot = {
+    streamSeed: readOwn(value, "streamSeed"),
+    mountSalt: readOwn(value, "mountSalt"),
+  };
+  return isRandomPin(snapshot) ? snapshot : null;
 }
 
 /**
@@ -124,11 +124,11 @@ function readRandomPin(): RandomPin | null {
  * });
  */
 export function pinnedRandom(
-    stream: RandomStreamName,
+  stream: RandomStreamName,
 ): (() => number) | undefined {
-    const pin = readRandomPin();
-    if (pin === null) return undefined;
-    return mulberry32(fnv1a32(`${pin.streamSeed}:${stream}`));
+  const pin = readRandomPin();
+  if (pin === null) return undefined;
+  return mulberry32(fnv1a32(`${pin.streamSeed}:${stream}`));
 }
 
 /**
@@ -147,9 +147,9 @@ export function pinnedRandom(
  * const [shuffleSeed] = useState(() => mountShuffleSeed(exercise.id));
  */
 export function mountShuffleSeed(key: string): string {
-    const pin = readRandomPin();
-    const salt = pin === null ? Date.now() & 0xffff : pin.mountSalt;
-    return `${key}#${salt}`;
+  const pin = readRandomPin();
+  const salt = pin === null ? Date.now() & 0xffff : pin.mountSalt;
+  return `${key}#${salt}`;
 }
 
 /**
@@ -170,8 +170,8 @@ export function mountShuffleSeed(key: string): string {
  * assignDailyMissions(missionSeedIdentity(userId), today, profile);
  */
 export function missionSeedIdentity(userId: string): string {
-    const pin = readRandomPin();
-    return pin === null ? userId : `random-pin-${pin.streamSeed}`;
+  const pin = readRandomPin();
+  return pin === null ? userId : `random-pin-${pin.streamSeed}`;
 }
 
 /**
@@ -201,5 +201,5 @@ export const PINNED_VERSION = "2.18.0";
  * <VersionCard version={pinnedAppVersion(info.app.version)} />
  */
 export function pinnedAppVersion(version: string): string {
-    return readRandomPin() === null ? version : PINNED_VERSION;
+  return readRandomPin() === null ? version : PINNED_VERSION;
 }

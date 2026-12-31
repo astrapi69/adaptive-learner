@@ -1,6 +1,6 @@
-import type {MouseEvent} from "react";
+import type { MouseEvent } from "react";
 
-import {useI18n} from "../../hooks/ui/useI18n";
+import { useI18n } from "../../hooks/ui/useI18n";
 
 /**
  * WCAG 2.1 SC 2.4.1 (Bypass Blocks). First focusable element on
@@ -10,17 +10,17 @@ import {useI18n} from "../../hooks/ui/useI18n";
  * ``<main id="main">``).
  */
 export default function SkipToContent() {
-    const {t} = useI18n();
-    return (
-        <a
-            href="#main"
-            className="skip-to-content"
-            data-testid="skip-to-content"
-            onClick={focusMain}
-        >
-            {t("ui.a11y.skip_to_content", "Skip to main content")}
-        </a>
-    );
+  const { t } = useI18n();
+  return (
+    <a
+      href="#main"
+      className="skip-to-content"
+      data-testid="skip-to-content"
+      onClick={focusMain}
+    >
+      {t("ui.a11y.skip_to_content", "Skip to main content")}
+    </a>
+  );
 }
 
 /**
@@ -35,13 +35,13 @@ export default function SkipToContent() {
  * through to the default anchor behaviour when ``#main`` is absent.
  */
 function focusMain(event: MouseEvent<HTMLAnchorElement>): void {
-    const main = document.getElementById("main");
-    if (!main) return;
-    event.preventDefault();
-    main.setAttribute("tabindex", "-1");
-    main.addEventListener("blur", () => main.removeAttribute("tabindex"), {
-        once: true,
-    });
-    main.focus();
-    main.scrollIntoView();
+  const main = document.getElementById("main");
+  if (!main) return;
+  event.preventDefault();
+  main.setAttribute("tabindex", "-1");
+  main.addEventListener("blur", () => main.removeAttribute("tabindex"), {
+    once: true,
+  });
+  main.focus();
+  main.scrollIntoView();
 }

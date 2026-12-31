@@ -20,7 +20,10 @@ interface ContentViewToggleProps {
   onChange: (mode: ContentViewMode) => void;
 }
 
-export default function ContentViewToggle({ mode, onChange }: ContentViewToggleProps) {
+export default function ContentViewToggle({
+  mode,
+  onChange,
+}: ContentViewToggleProps) {
   const { t } = useI18n();
   const gridLabel = t("content.view.grid", "Grid view");
   const listLabel = t("content.view.list", "List view");

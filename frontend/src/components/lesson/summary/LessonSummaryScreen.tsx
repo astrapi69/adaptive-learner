@@ -54,7 +54,7 @@ export interface LessonSummaryScreenProps extends SummaryPassThroughProps {
   originalLesson: ContentLesson;
   setDomain: string | null;
   setBook: ContentSetBook | null;
-  markCompleted: (options?: {comboBonusXp?: number}) => Promise<unknown>;
+  markCompleted: (options?: { comboBonusXp?: number }) => Promise<unknown>;
   markRestarted: () => Promise<unknown>;
   goToStep: (stepIndex: number) => void;
 }
@@ -81,13 +81,20 @@ export default function LessonSummaryScreen({
   const { userId, setSlug, setId, nextLessonFilename, comboBonusXp } =
     summaryProps;
 
+  // One completion write per mount, whoever asks first (#4324).
+  const completionWrite = useRef<Promise<unknown> | null>(null);
+  const writeCompletion = useCallback(() => {
+    completionWrite.current ??= markCompleted({ comboBonusXp });
+    return completionWrite.current;
+  }, [markCompleted, comboBonusXp]);
+
   const handleMarkComplete = useCallback(async () => {
     // Snapshot gamification before completion so
     // any milestone / badge crossed by the award
     // can be detected + celebrated afterwards.
     const before = await captureCelebrationSnapshot(userId);
     try {
-      await markCompleted({comboBonusXp});
+      await writeCompletion();
     } catch (err) {
       // #1787 — a failed completion write was invisible on the
       // summary (the hook's error state only renders for load
@@ -139,7 +146,7 @@ export default function LessonSummaryScreen({
         /* missions are supplementary */
       }
     }
-  }, [userId, markCompleted, comboBonusXp, t, lang]);
+  }, [userId, writeCompletion, t, lang]);
 
   // #3792 - reaching the summary completes the lesson. Only a "Mark as
   // complete" button used to write it, so a learner who went on with "Next
@@ -155,6 +162,19 @@ export default function LessonSummaryScreen({
     completionRequested.current = true;
     void handleMarkComplete();
   }, [isCompleted, userId, handleMarkComplete]);
+
+  // #4324 - the completion waits for the celebration snapshot. A learner
+  // who leaves the page before that would lose it, so leaving sends it.
+  useEffect(() => {
+    if (isCompleted || !userId) return;
+    const onLeave = () => void writeCompletion().catch(() => undefined);
+    window.addEventListener("beforeunload", onLeave);
+    window.addEventListener("pagehide", onLeave);
+    return () => {
+      window.removeEventListener("beforeunload", onLeave);
+      window.removeEventListener("pagehide", onLeave);
+    };
+  }, [isCompleted, userId, writeCompletion]);
 
   return (
     <>

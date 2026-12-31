@@ -44,19 +44,18 @@ The backend reads its config from a three-layer chain
 3. **Defaults** in `backend/config/app.yaml`.
 
 Plus per-provider AI key resolution layered on top:
-**env > secrets.yaml > Fernet-encrypted DB column** (set via
-the Settings UI), surfaced to the UI as the `key_source_*`
+**env > secrets.yaml > legacy Fernet-encrypted DB column**. The
+Settings UI writes to `secrets.yaml`; the column is read only for
+older keys. The source is surfaced to the UI as the `key_source_*`
 field on `UserSettingsOut`.
 
-The one mandatory secret is `ADAPTIVE_LEARNER_SECRET_KEY` -
-used to encrypt user API keys at rest with Fernet. Generate
-one with `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`.
-Three places to put it (highest priority wins):
-`ADAPTIVE_LEARNER_SECRET_KEY` env var, `secret_key:` in
-`secrets.yaml`, or `make dev-secret` for a one-shot dev key.
-The app fails hard at startup if the key is unset (no
-silent-generated-default footgun - see
-[docs/configuration.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/configuration.md)).
+The key that encrypts user API keys at rest (Fernet) needs no setup:
+the app generates it on first start and keeps it in `secret.key` in
+the config directory. To bring an existing key along, set
+`ADAPTIVE_LEARNER_SECRET_KEY`, or `secret_key:` in `secrets.yaml`,
+before the first start; once `secret.key` exists, it wins over both.
+`make dev` passes its own dev key, written by `make dev-secret`. See
+[docs/configuration.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/configuration.md).
 
 ## Run
 
@@ -106,12 +105,11 @@ cd frontend && bun run lint                 # ESLint
 cd frontend && bun run format               # Prettier
 ```
 
-Until the one-time reformat of #3270, `bun run format`
-rewrites nearly the whole `src/` tree; do not run it as a
-routine step.
+Run `bun run format` before pushing: CI blocks on Prettier drift,
+and no pre-commit hook runs Prettier.
 
-Pre-commit hooks enforce ruff + formatter checks on every
-commit:
+The pre-commit hooks run ruff (lint and format) and ESLint on
+every commit:
 
 ```bash
 cd backend && poetry run pre-commit install

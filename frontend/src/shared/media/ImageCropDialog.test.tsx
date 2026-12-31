@@ -29,7 +29,9 @@ async function renderDialog(
     />,
   );
   // Wait for the decoded image to be framed.
-  await waitFor(() => expect(screen.getByTestId("crop-image")).toBeInTheDocument());
+  await waitFor(() =>
+    expect(screen.getByTestId("crop-image")).toBeInTheDocument(),
+  );
   return { onConfirm, onCancel };
 }
 
@@ -66,8 +68,16 @@ describe("ImageCropDialog", () => {
     await renderDialog();
     const viewport = screen.getByTestId("crop-viewport");
     const before = translateX(screen.getByTestId("crop-image"));
-    fireEvent.pointerDown(viewport, { pointerId: 1, clientX: 100, clientY: 100 });
-    fireEvent.pointerMove(viewport, { pointerId: 1, clientX: 120, clientY: 100 });
+    fireEvent.pointerDown(viewport, {
+      pointerId: 1,
+      clientX: 100,
+      clientY: 100,
+    });
+    fireEvent.pointerMove(viewport, {
+      pointerId: 1,
+      clientX: 120,
+      clientY: 100,
+    });
     fireEvent.pointerUp(viewport, { pointerId: 1 });
     const after = translateX(screen.getByTestId("crop-image"));
     expect(after).toBeGreaterThan(before);
@@ -78,7 +88,11 @@ describe("ImageCropDialog", () => {
     const viewport = screen.getByTestId("crop-viewport");
     // Drag hard to the right; offset.x must never become positive.
     fireEvent.pointerDown(viewport, { pointerId: 1, clientX: 0, clientY: 0 });
-    fireEvent.pointerMove(viewport, { pointerId: 1, clientX: 9999, clientY: 0 });
+    fireEvent.pointerMove(viewport, {
+      pointerId: 1,
+      clientX: 9999,
+      clientY: 0,
+    });
     fireEvent.pointerUp(viewport, { pointerId: 1 });
     expect(translateX(screen.getByTestId("crop-image"))).toBeLessThanOrEqual(0);
   });
@@ -86,7 +100,9 @@ describe("ImageCropDialog", () => {
   it("wheel zoom scales the image up", async () => {
     await renderDialog();
     const viewport = screen.getByTestId("crop-viewport");
-    const widthBefore = parseFloat(screen.getByTestId("crop-image").style.width);
+    const widthBefore = parseFloat(
+      screen.getByTestId("crop-image").style.width,
+    );
     fireEvent.wheel(viewport, { deltaY: -200 });
     const widthAfter = parseFloat(screen.getByTestId("crop-image").style.width);
     expect(widthAfter).toBeGreaterThan(widthBefore);
@@ -118,8 +134,12 @@ describe("ImageCropDialog", () => {
 
   it("the zoom slider scales the image", async () => {
     await renderDialog();
-    const widthBefore = parseFloat(screen.getByTestId("crop-image").style.width);
-    fireEvent.change(screen.getByTestId("crop-zoom"), { target: { value: "2.5" } });
+    const widthBefore = parseFloat(
+      screen.getByTestId("crop-image").style.width,
+    );
+    fireEvent.change(screen.getByTestId("crop-zoom"), {
+      target: { value: "2.5" },
+    });
     const widthAfter = parseFloat(screen.getByTestId("crop-image").style.width);
     expect(widthAfter).toBeGreaterThan(widthBefore);
   });

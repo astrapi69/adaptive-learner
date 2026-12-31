@@ -10,21 +10,29 @@
  * with mocked unit tests here.
  */
 
-import {render, screen} from "@testing-library/react";
-import {describe, expect, it} from "vitest";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 
 describe("Phase 39 C3 — role=status (loading) landmark", () => {
-    it("a loading paragraph with role=status is announced as a status region", () => {
-        render(<p className="muted" role="status">Loading…</p>);
-        const node = screen.getByRole("status");
-        expect(node.textContent).toBe("Loading…");
-    });
+  it("a loading paragraph with role=status is announced as a status region", () => {
+    render(
+      <p className="muted" role="status">
+        Loading…
+      </p>,
+    );
+    const node = screen.getByRole("status");
+    expect(node.textContent).toBe("Loading…");
+  });
 });
 
 describe("Phase 39 C3 — role=alert (error) landmark", () => {
-    it("an error paragraph with role=alert is announced as an alert region", () => {
-        render(<p className="error-text" role="alert">Something broke</p>);
-        const node = screen.getByRole("alert");
-        expect(node.textContent).toBe("Something broke");
-    });
+  it("an error paragraph with role=alert is announced as an alert region", () => {
+    render(
+      <p className="error-text" role="alert">
+        Something broke
+      </p>,
+    );
+    const node = screen.getByRole("alert");
+    expect(node.textContent).toBe("Something broke");
+  });
 });

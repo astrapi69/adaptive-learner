@@ -70,18 +70,18 @@ python3 scripts/validate_content.py
 Exit-Code 0, wenn alle Sets bestehen, sonst 1 mit einem Bericht je
 Datei. Geprüft werden Schema, Verzeichnisstruktur und die
 Qualitäts-Mindestanforderungen (>= 5 Übungen, >= 2 Übungstypen, >= 1
-Theorieschritt je Lektion, gefuellte Kartenfelder usw.).
+Theorieschritt je Lektion, gefüllte Kartenfelder usw.).
 
 ---
 
 ## Wie wird es in der App gelistet?
 
 Sobald dein Repo validiert, verbindet ein Lernender es unter
-**Einstellungen > Daten > Content-Repositories**: URL einfügen, die App
+**Einstellungen > Daten > Inhalts-Repositories**: URL einfügen, die App
 holt das Wurzel-Manifest, validiert technisch, synchronisiert und cacht
-die Sets. Sie erscheinen dann im **Content Browser** mit einem
-Quellen-Badge. Repos lassen sich auch per `/add-repo`-Link und
-QR-Code teilen.
+die Sets. Sie erscheinen dann unter **Inhalte > Meine Inhalte**, in der
+Kachelansicht mit einem Badge. Repos lassen sich auch per
+`/add-repo`-Link und QR-Code teilen.
 
 In die **Empfohlenen Repositories** in der App kommt ein Repo nur über
 die kuratierte `recommended-repos.json` des Projektteams - das ist der
@@ -96,9 +96,9 @@ Herkunft und Prüfung, nicht um ein Qualitätsurteil.
 
 | Level | Name | Bedeutung |
 |-------|------|-----------|
-| **1** | Validiert | Schema korrekt, Qualitäts-Mindestanforderungen bestanden - automatisch beim Sync. Inhalt nicht einzeln geprüft. |
-| **2** | Verifiziert | Von der Community beigetragen und von einem Maintainer inhaltlich geprüft. |
-| **3** | Offiziell | Vom Projektteam kuratiert und qualitaetsgesichert. |
+| **1** | Validiert | Gültiges Manifest, mindestens eine Lektion, die erste Lektion lädt und enthält keinen ausführbaren Code. Wird bei jedem Sync erneut geprüft. Inhalt nicht einzeln geprüft. |
+| **2** | Verifiziert | Geplant: von der Community beigetragen und von einem Maintainer inhaltlich geprüft. Noch hat kein Repository diese Stufe. |
+| **3** | Offiziell | Vom Projektteam kuratiert und qualitätsgesichert. |
 
 Für Trust 2+ gilt ein höherer Anspruch als die technischen Minima:
 korrekte Übersetzungen, Artikel/Genus, vollständige Akzente, sinnvolle

@@ -79,20 +79,10 @@ dev: dev-secret ## Start backend + frontend (backend first, then frontend)
 		fi; \
 	fi
 	@echo "Starting Adaptive Learner (backend $(BACKEND_PORT) / frontend $(FRONTEND_PORT))..."
-	@cd backend && poetry env use python3.12 -q 2>/dev/null; \
-		. ../$(ADAPTIVE_LEARNER_DEV_SECRET_FILE) && \
-		ADAPTIVE_LEARNER_PORT=$(BACKEND_PORT) \
-		poetry run uvicorn app.main:app --reload --port $(BACKEND_PORT) &
-	@echo "Waiting for backend on :$(BACKEND_PORT)..."
-	@for i in 1 2 3 4 5 6 7 8 9 10; do \
-		curl -s http://localhost:$(BACKEND_PORT)/api/health > /dev/null 2>&1 && break; \
-		sleep 1; \
-	done
-	@echo "Backend ready. Starting frontend on :$(FRONTEND_PORT)..."
-	@cd frontend && \
-		ADAPTIVE_LEARNER_PORT=$(BACKEND_PORT) \
-		ADAPTIVE_LEARNER_FRONTEND_PORT=$(FRONTEND_PORT) \
-		bun run dev
+	@BACKEND_PORT=$(BACKEND_PORT) \
+		FRONTEND_PORT=$(FRONTEND_PORT) \
+		DEV_SECRET_FILE=$(ADAPTIVE_LEARNER_DEV_SECRET_FILE) \
+		bash scripts/dev.sh
 
 build-frontend: ## Build frontend/dist. Default API mode; STORAGE_MODE=dexie for the GH-Pages shape; DEBUG_CONSOLE=1 bundles eruda (#2610, dev-lan only).
 	@echo "Building frontend/dist (storage mode: $(or $(STORAGE_MODE),api))..."

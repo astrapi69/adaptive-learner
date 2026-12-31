@@ -14,38 +14,35 @@
 import ProgressBar from "../data-display/ProgressBar";
 
 export interface ElementProgressBarProps {
-    mastered: number;
-    total: number;
-    /** Accessible name for the bar (e.g. "3 of 8 elements mastered"). */
-    ariaLabel: string;
-    testId?: string;
+  mastered: number;
+  total: number;
+  /** Accessible name for the bar (e.g. "3 of 8 elements mastered"). */
+  ariaLabel: string;
+  testId?: string;
 }
 
 /** "X / Y" mastery count + bar (presentational, token-backed). */
 export default function ElementProgressBar({
-    mastered,
-    total,
-    ariaLabel,
-    testId,
+  mastered,
+  total,
+  ariaLabel,
+  testId,
 }: ElementProgressBarProps) {
-    const percent = total > 0 ? Math.round((mastered / total) * 100) : 0;
-    return (
-        <span
-            className="inline-flex items-center gap-2"
-            data-testid={testId}
-        >
-            <span className="text-xs tabular-nums text-fg-muted">
-                {mastered}/{total}
-            </span>
-            <ProgressBar
-                valueNow={percent}
-                ariaLabel={ariaLabel}
-                className="relative h-1.5 w-16 overflow-hidden rounded-full bg-bg-secondary"
-                fillClassName="h-full rounded-full bg-success"
-                labelClassName="sr-only"
-            >
-                {percent}%
-            </ProgressBar>
-        </span>
-    );
+  const percent = total > 0 ? Math.round((mastered / total) * 100) : 0;
+  return (
+    <span className="inline-flex items-center gap-2" data-testid={testId}>
+      <span className="text-xs tabular-nums text-fg-muted">
+        {mastered}/{total}
+      </span>
+      <ProgressBar
+        valueNow={percent}
+        ariaLabel={ariaLabel}
+        className="relative h-1.5 w-16 overflow-hidden rounded-full bg-bg-secondary"
+        fillClassName="h-full rounded-full bg-success"
+        labelClassName="sr-only"
+      >
+        {percent}%
+      </ProgressBar>
+    </span>
+  );
 }

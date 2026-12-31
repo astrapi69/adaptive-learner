@@ -12,7 +12,7 @@
  */
 
 export {
-    subscribeSettingsRefresh,
-    emitSettingsRefresh,
-    resetSettingsRefreshBus,
+  subscribeSettingsRefresh,
+  emitSettingsRefresh,
+  resetSettingsRefreshBus,
 } from "@astrapi69/ai-key-vault";

@@ -147,8 +147,8 @@ the wrong question, because it never reaches the code, or because its
 fixture contains nothing. This repository has paid for that lesson
 more than once:
 
-- Five consecutive "fixed" backup releases (#49, #57, #64, #115,
-  #117) each shipped with passing unit tests, and none of them
+- Five consecutive "fixed" backup releases (#49, #57, #64, #115, #117)
+  each shipped with passing unit tests, and none of them
   produced a working export/import round-trip in the real app.
   Green, and wrong: the tests asked a question the real data never
   asked. That history is why the manual backup round-trip gate
@@ -222,8 +222,8 @@ make test                                                     # the full gate be
 
 The frontend equivalent of the tight loop is
 `cd frontend && bunx vitest run src/path/to/file.test.tsx`. The
-pre-commit hook runs the backend smoke suite on every commit either
-way, and `make test` must be green after every change.
+pre-commit hooks run no tests, so run `make test` yourself: it must
+be green after every change.
 
 ## Backend pytest
 
@@ -394,8 +394,8 @@ dependencies changed since the lock was written; it also runs in
 the CI pre-commit job over all files. There the
 `eslint` hook is skipped (the Frontend Tests job runs ESLint
 with deps installed instead). Prettier is not a hook:
-`bun run format:check` runs in the Frontend Tests job,
-non-blocking until the one-time reformat of #3270.
+`bun run format:check` runs in the Frontend Tests job and
+blocks since the one-time reformat of #3270.
 
 ## CI
 
@@ -503,6 +503,9 @@ More PR gates live in their own workflows:
   a consumer that are older than the pre-staging window (`AGE_DAYS` in
   `frontend/src/i18n/unused-catalog-keys.ts`), in one tracking issue;
   every key in it is a candidate, checked one by one before removal
+- `unknown-reads.yml` - nightly report of repository files a backend
+  test opens although a pull request that changes them would not run
+  that test (`scripts/report_unknown_reads.py`), in one tracking issue
 
 `.github/workflows/release-gate.yml` runs on tag pushes:
 verifies version pins are synced across all version-bearing

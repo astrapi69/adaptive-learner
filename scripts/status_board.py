@@ -15,11 +15,15 @@ read from GitHub: the level (the ``P0``..``P5`` label), the last movement
 (the newest comment, commit or pull request that works on the issue, from
 the timeline API, never ``updated_at``: a label change is not movement, and
 neither is a mention in a PR or a commit, #3898, #3902), GitHub's own
-``dependencies/blocked_by``, and
-the open pull requests that work on an issue. ``Blocks`` is computed as the inverse of every ``blocked_by``.
+``dependencies/blocked_by``,
+the open pull requests that work on an issue, and who has taken it (the labels
+``status:in-progress`` and ``agent:<name>``; ``check`` accepts any change of
+these two, because an agent sets them without a pull request). ``Blocks`` is computed as the inverse of every ``blocked_by``.
 
 ``check`` fails (exit 1) when the files or the classification no longer
-match GitHub: an open issue without an entry, an entry for a closed or
+match GitHub: an open issue without an entry or without a ``P0``..``P5``
+label (``render`` refuses both, so no row reaches the board without a
+level), an entry for a closed or
 unknown issue, an issue that moved after its entry was checked, a
 ``blocked_by`` on a closed or unknown issue, a GitHub ``blocked_by`` that
 the entry does not say, a file older than the newest issue movement or
@@ -27,10 +31,16 @@ different from a fresh render, an ecosystem repository that is not listed.
 It exits 2 when it cannot check at all (an API read fails, no repository
 configured): "could not check" is never green (#2083).
 
+``check --with-schedules`` (the nightly run passes it, #4241) also reports
+every scheduled workflow of the listed repositories that is off or has
+stopped running (``status_schedules.py`` says how). Without the flag
+``check`` stays about the status files, so a stopped schedule in another
+repository never fails the check that follows an issue move.
+
 Usage::
 
     python3 scripts/status_board.py render
-    python3 scripts/status_board.py check [--dump-unclassified out.json]
+    python3 scripts/status_board.py check [--with-schedules] [--dump-unclassified out.json]
 
 ``GITHUB_TOKEN`` (or ``GH_TOKEN``) is sent when set; public repositories
 need nothing more.
@@ -46,17 +56,32 @@ import sys
 import urllib.error
 import urllib.request
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 import yaml
+from status_claims import (
+    IN_PROGRESS_LABEL,
+    UNKNOWN_AGENT,
+    agents_of,
+    label_only_note,
+    stated_claims,
+    without_claims,
+)
+from status_github import FetchError, GitHub, fmt_ts
 from status_movement import (
     REGENERATION_LABEL,
     STATUS_REPORT_MARKER,
     last_movement,
     open_pr_refs,
+)
+from status_schedules import (
+    ScheduledWorkflow,
+    fetch_schedules,
+    schedule_findings,
+    schedule_summary,
 )
 
 WAITS_VALUES = ("decision", "external", "issue", "nothing")
@@ -75,10 +100,6 @@ EXIT_OK, EXIT_FINDINGS, EXIT_CANNOT_CHECK = 0, 1, 2
 
 class WaitsError(ValueError):
     """A configuration file (waits.yaml or repos.yaml) is malformed."""
-
-
-class FetchError(RuntimeError):
-    """A GitHub or npm read failed; the run proves nothing."""
 
 
 @dataclass(frozen=True)
@@ -135,6 +156,7 @@ class Snapshot:
     recent: tuple[str, ...]
     ecosystem_repos: tuple[str, ...]
     generated_at: datetime
+    schedules: tuple[ScheduledWorkflow, ...] = ()
 
 
 @dataclass
@@ -167,10 +189,6 @@ def level_of(labels: tuple[str, ...] | list[str]) -> str:
     """Return the highest ``P0``..``P5`` label, or ``none``."""
     present = [lvl for lvl in LEVELS if lvl in labels]
     return present[0] if present else "none"
-
-
-def _fmt_ts(value: datetime) -> str:
-    return value.astimezone(UTC).strftime("%Y-%m-%d %H:%M")
 
 
 def _clean(text: str) -> str:
@@ -310,6 +328,11 @@ TABLE_HEAD = (
     "| Repo | # | Title | Level | Waits for | Blocks | Last movement |\n"
     "|---|---|---|---|---|---|---|"
 )
+#: The in-progress table also says which agent works on the issue.
+IN_PROGRESS_HEAD = (
+    "| Repo | # | Title | Agent | Level | Waits for | Blocks | Last movement |\n"
+    "|---|---|---|---|---|---|---|---|"
+)
 #: The waiting table also says what each entry waits for and by when, so the row
 #: answers it without opening the issue.
 WAITING_HEAD = (
@@ -324,24 +347,30 @@ def _waits_cell(row: Row) -> str:
     return row.entry.waits
 
 
-def _table(rows: list[Row], *, since: bool = False, what: bool = False) -> str:
+def _agent_cell(row: Row) -> str:
+    return ", ".join(agents_of(row.issue.labels)) or UNKNOWN_AGENT
+
+
+def _table(rows: list[Row], *, since: bool = False, what: bool = False, agent: bool = False) -> str:
     """Render ``rows`` as a board table.
 
     Args:
         rows: The rows of one section.
         since: Prefix the last movement with "since" (the Stale section).
         what: Add the entry's ``detail`` and ``needed_by`` (the waiting section).
+        agent: Add who works on the issue (the in-progress section).
     """
     if not rows:
         return "None."
-    lines = [WAITING_HEAD if what else TABLE_HEAD]
+    lines = [WAITING_HEAD if what else IN_PROGRESS_HEAD if agent else TABLE_HEAD]
     for row in rows:
         moved = row.issue.last_movement.strftime("%Y-%m-%d")
         extra = (
             f"| {_clean(row.entry.detail)} | {_clean(row.entry.needed_by or '-')} " if what else ""
         )
+        who = f"| {_clean(_agent_cell(row))} " if agent else ""
         lines.append(
-            f"| {row.issue.repo} | [#{row.issue.number}]({row.issue.url}) | {_clean(row.entry.summary)} "
+            f"| {row.issue.repo} | [#{row.issue.number}]({row.issue.url}) | {_clean(row.entry.summary)} {who}"
             f"| {row.level} | {_clean(_waits_cell(row))} {extra}| {', '.join(row.blocks) or '-'} "
             f"| {'since ' + moved if since else moved} |"
         )
@@ -350,13 +379,15 @@ def _table(rows: list[Row], *, since: bool = False, what: bool = False) -> str:
 
 def _state_line(snap: Snapshot) -> str:
     newest = newest_movement(snap)
-    return f"Issue state as of {_fmt_ts(newest) if newest else 'no open issue'} UTC"
+    return f"Issue state as of {fmt_ts(newest) if newest else 'no open issue'} UTC"
 
 
 BOARD_RULES = """\
 - Generated by `make status` (`scripts/status_board.py`); never edit it by hand. A row
   changes by editing `status/waits.yaml` or the issue on GitHub and running `make status`.
-- Title is the entry's `summary`; Level is the issue's `P0`..`P5` label (`none` without one).
+- Title is the entry's `summary`; Level is the issue's `P0`..`P5` label (the highest, if it
+  carries several). An open issue without one gets no row: `make status` refuses it (rule:
+  `.claude/rules/ai-workflow/documentation-protocol.md` "Priority tiers").
 - Waits for is the entry's `waits`: `decision` (an answer from the owner), `external`
   (a device, a key, an upstream release, a waiting period), `issue` (the issues named in
   `blocked_by` or in GitHub's own blocked-by relation), `nothing`.
@@ -370,22 +401,31 @@ BOARD_RULES = """\
   or body names it, a commit when its message does; a mention in the prose of a PR or a
   commit, or in another issue, is not movement.
   PRs labelled `status-board` and the nightly report issue never count.
-- In progress lists open issues that an open pull request works on; they leave Doable now.
+- In progress lists open issues that an open pull request works on or that carry the label
+  `status:in-progress`; they leave Doable now.
+- Agent is who works on the issue: the name in its `agent:<name>` label, every name if it
+  carries several, `unknown` if it carries none.
 - Stale lists issues that wait for nothing and have not moved for more than 14 days before
   the issue state above; they also stay in their own block, so a decision is made on them.
 - Sorting is level, then the repository order of `status/repos.yaml`, then number. It is not
   a recommended order; the order is the owner's, in `status/plan.md`.
 - `make status-check` (nightly in `.github/workflows/status-board.yml`) fails when an open
-  issue has no entry, an entry belongs to a closed or unknown issue, an issue moved after
+  issue has no entry or no level, an entry belongs to a closed or unknown issue, an issue moved after
   its `checked` date, a `blocked_by` names a closed or unknown issue, this file is older
   than the newest issue movement or differs from a fresh run, or an ecosystem repository
-  is missing from `status/repos.yaml`."""
+  is missing from `status/repos.yaml`. A change of only `status:in-progress` or `agent:<name>`
+  is no difference."""
+
+
+def _claimed(issue: Issue) -> bool:
+    return bool(issue.open_pr_refs) or IN_PROGRESS_LABEL in issue.labels
 
 
 def render_board(snap: Snapshot, rows: list[Row]) -> str:
     """Render BOARD.md."""
-    in_progress = [r for r in rows if r.issue.open_pr_refs]
-    doable = [r for r in rows if r.entry.waits == "nothing" and not r.issue.open_pr_refs]
+    in_progress = [r for r in rows if _claimed(r.issue)]
+    by_label_only = [r.key for r in in_progress if not r.issue.open_pr_refs]
+    doable = [r for r in rows if r.entry.waits == "nothing" and not _claimed(r.issue)]
     decision = [r for r in rows if r.entry.waits == "decision"]
     waiting = [r for r in rows if r.entry.waits in ("external", "issue")]
     stale = stale_rows(rows, newest_movement(snap))
@@ -397,13 +437,15 @@ def render_board(snap: Snapshot, rows: list[Row]) -> str:
         )
     head = (
         "# BOARD\n\n"
-        f"> Generated by `make status` at {_fmt_ts(snap.generated_at)} UTC.\n"
+        f"> Generated by `make status` at {fmt_ts(snap.generated_at)} UTC.\n"
         f"> {_state_line(snap)} (newest comment, commit or working pull request on an open issue).\n"
         "> Do not edit by hand. Sources: `status/waits.yaml`, `status/repos.yaml` and the GitHub API."
     )
     sections = [
         head,
-        f"## In progress\n\nOpen issues an open pull request works on (Closes, Fixes, Resolves or Refs).{warn}\n\n{_table(in_progress)}",
+        "## In progress\n\nOpen issues an open pull request works on (Closes, Fixes, Resolves or Refs) "
+        f"or that carry `{IN_PROGRESS_LABEL}`.{warn}\n\n{_table(in_progress, agent=True)}"
+        f"{label_only_note(by_label_only)}",
         f"## Doable now\n\nWaits for nothing.\n\n{_table(doable)}",
         "## Waiting only for a decision\n\nThe cheapest progress: each needs an answer, not work.\n\n"
         f"{_table(decision)}",
@@ -461,7 +503,7 @@ def render_status(snap: Snapshot, rows: list[Row], plan: str | None) -> str:
     now_text = "\n".join(f"- {_clean(line)}" for line in snap.now_lines) or "Nothing recorded."
     text = (
         "# STATUS: Adaptive Learner ecosystem\n\n"
-        f"Generated by `make status` at {_fmt_ts(snap.generated_at)} UTC.\n"
+        f"Generated by `make status` at {fmt_ts(snap.generated_at)} UTC.\n"
         f"{_state_line(snap)}. Do not edit by hand; sources: `status/waits.yaml`, "
         "`status/repos.yaml`, `status/plan.md` and the GitHub API.\n\n"
         f"## 1. Now\n\n{now_text}\n\n"
@@ -487,6 +529,24 @@ def normalize_for_compare(text: str) -> str:
 # --- the check ------------------------------------------------------------------
 
 
+def with_claims_of(snap: Snapshot, board: str) -> Snapshot:
+    """Return ``snap`` with the claim labels that ``board`` states.
+
+    An agent takes or gives back an issue by its labels, at any time and
+    without a pull request. Rendered with the board's own claims, a fresh
+    board differs only when something else changed.
+    """
+    claims = stated_claims(board)
+    issues = {
+        key: replace(
+            issue,
+            labels=without_claims(issue.labels) + claims.get(key, ()),
+        )
+        for key, issue in snap.issues.items()
+    }
+    return replace(snap, issues=issues)
+
+
 def _target_state(target: str, snap: Snapshot) -> str | None:
     if target in snap.issues:
         return None
@@ -503,10 +563,29 @@ def _file_findings(name: str, text: str, fresh: str, newest: datetime | None) ->
     )
     if newest is not None and (stated is None or stated < newest.replace(second=0, microsecond=0)):
         findings.append(
-            f"{name}: older than the newest issue movement ({_fmt_ts(newest)} UTC); run make status"
+            f"{name}: older than the newest issue movement ({fmt_ts(newest)} UTC); run make status"
         )
     if normalize_for_compare(text) != normalize_for_compare(fresh):
         findings.append(f"{name}: differs from a fresh run; run make status")
+    return findings
+
+
+def unboardable(snap: Snapshot, entries: dict[str, Entry]) -> list[str]:
+    """Return a finding for every open issue that may not get a row.
+
+    An issue needs an entry in ``status/waits.yaml`` and a ``P0``..``P5``
+    label; why the label is required is the rule in
+    ``.claude/rules/ai-workflow/documentation-protocol.md`` "Priority tiers".
+    ``render`` refuses both, ``check`` reports both.
+    """
+    findings: list[str] = []
+    for key, issue in snap.issues.items():
+        if key not in entries:
+            findings.append(f"{key}: open issue has no entry in status/waits.yaml")
+        if level_of(issue.labels) not in LEVELS:
+            findings.append(
+                f"{key}: open issue has no level; give it one of the labels {', '.join(LEVELS)}"
+            )
     return findings
 
 
@@ -514,10 +593,7 @@ def check(
     snap: Snapshot, entries: dict[str, Entry], board: str, status: str, plan: str | None
 ) -> list[str]:
     """Return every finding; an empty list means the files and waits.yaml hold."""
-    findings: list[str] = []
-    for key in snap.issues:
-        if key not in entries:
-            findings.append(f"{key}: open issue has no entry in status/waits.yaml")
+    findings = unboardable(snap, entries)
     for key, entry in entries.items():
         issue = snap.issues.get(key)
         if issue is None:
@@ -545,59 +621,15 @@ def check(
             findings.append(f"{repo}: ecosystem repository is not listed in status/repos.yaml")
     rows = build_rows(snap, entries)
     newest = newest_movement(snap)
-    findings += _file_findings("BOARD.md", board, render_board(snap, rows), newest)
+    as_claimed = with_claims_of(snap, board)
+    fresh_board = render_board(as_claimed, build_rows(as_claimed, entries))
+    findings += _file_findings("BOARD.md", board, fresh_board, newest)
     findings += _file_findings("STATUS.md", status, render_status(snap, rows, plan), newest)
+    findings += schedule_findings(snap.schedules, snap.generated_at)
     return findings
 
 
-# --- GitHub reads (not unit-tested; the check above is) ---------------------------
-
-
-class GitHub:
-    """Minimal REST reader with pagination; every failure raises FetchError."""
-
-    def __init__(self, token: str | None) -> None:
-        self.token = token
-
-    def _request(self, url: str) -> tuple[Any, str]:
-        headers = {
-            "Accept": "application/vnd.github+json",
-            "X-GitHub-Api-Version": "2022-11-28",
-            "User-Agent": "adaptive-learner-status-board",
-        }
-        if self.token:
-            headers["Authorization"] = f"Bearer {self.token}"
-        try:
-            with urllib.request.urlopen(
-                urllib.request.Request(url, headers=headers), timeout=60
-            ) as resp:
-                return json.loads(resp.read().decode("utf-8")), resp.headers.get("Link", "")
-        except (urllib.error.URLError, json.JSONDecodeError, TimeoutError) as exc:
-            raise FetchError(f"GET {url}: {exc}") from exc
-
-    def get(self, path: str) -> Any:
-        url = path if path.startswith("https://") else f"https://api.github.com/{path}"
-        return self._request(url)[0]
-
-    def get_optional(self, path: str) -> Any | None:
-        """Like :meth:`get`, but ``None`` for HTTP 404; every other failure raises."""
-        try:
-            return self.get(path)
-        except FetchError as exc:
-            cause = exc.__cause__
-            if isinstance(cause, urllib.error.HTTPError) and cause.code == 404:
-                return None
-            raise
-
-    def get_all(self, path: str) -> list[Any]:
-        url: str | None = f"https://api.github.com/{path}"
-        items: list[Any] = []
-        while url:
-            page, link = self._request(url)
-            items.extend(page)
-            match = re.search(r'<([^>]+)>;\s*rel="next"', link)
-            url = match.group(1) if match else None
-        return items
+# --- GitHub reads ----------------------------------------------------------------------
 
 
 def _repo_of(url: str, owner: str) -> str:
@@ -746,7 +778,7 @@ def _ecosystem(gh: GitHub, owner: str, pattern: str) -> tuple[str, ...]:
 
 
 def fetch_snapshot(
-    root: Path, entries: dict[str, Entry], *, with_ecosystem: bool
+    root: Path, entries: dict[str, Entry], *, with_ecosystem: bool, with_schedules: bool = False
 ) -> tuple[Snapshot, dict]:
     """Read everything one run needs from GitHub (and npm)."""
     owner, pattern, repos = parse_repos(
@@ -770,6 +802,9 @@ def fetch_snapshot(
         recent=_recent(gh, owner, repos),
         ecosystem_repos=_ecosystem(gh, owner, pattern) if with_ecosystem and pattern else (),
         generated_at=datetime.now(UTC).replace(second=0, microsecond=0),
+        schedules=fetch_schedules(gh, owner, tuple(r.name for r in repos))
+        if with_schedules
+        else (),
     )
     return snap, raw
 
@@ -804,14 +839,51 @@ def _dump_unclassified(path: Path, snap: Snapshot, entries: dict[str, Entry], ra
     path.write_text(json.dumps(dump, indent=1, ensure_ascii=False) + "\n", "utf-8")
 
 
-def main(argv: list[str] | None = None) -> int:
+def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("mode", choices=("render", "check"))
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument(
         "--dump-unclassified", type=Path, help="check: write open issues without an entry as JSON"
     )
-    args = parser.parse_args(argv)
+    parser.add_argument(
+        "--with-schedules",
+        action="store_true",
+        help="check: also report scheduled workflows of the listed repositories that are "
+        "off or stopped running (#4241); the nightly run passes it",
+    )
+    return parser
+
+
+def _render_files(root: Path, snap: Snapshot, entries: dict[str, Entry], plan: str | None) -> int:
+    refused = unboardable(snap, entries)
+    if refused:
+        for finding in refused:
+            print(f"REFUSED {finding}", file=sys.stderr)
+        return EXIT_FINDINGS
+    rows = build_rows(snap, entries)
+    (root / "BOARD.md").write_text(render_board(snap, rows), "utf-8")
+    (root / "STATUS.md").write_text(render_status(snap, rows, plan), "utf-8")
+    print("wrote BOARD.md and STATUS.md")
+    return EXIT_OK
+
+
+def _report_findings(findings: list[str], with_schedules: bool) -> int:
+    for finding in findings:
+        print(f"FAIL {finding}")
+    if findings:
+        print(f"{len(findings)} findings")
+        return EXIT_FINDINGS
+    print(
+        "status files and status/waits.yaml match GitHub"
+        + (", every scheduled workflow is active and ran" if with_schedules else "")
+    )
+    return EXIT_OK
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _parser().parse_args(argv)
+    with_schedules = args.mode == "check" and args.with_schedules
     root = args.root
     try:
         entries = parse_waits(yaml.safe_load(_read(root / "status/waits.yaml")))
@@ -819,7 +891,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"status/waits.yaml: {exc}", file=sys.stderr)
         return EXIT_FINDINGS
     try:
-        snap, raw = fetch_snapshot(root, entries, with_ecosystem=args.mode == "check")
+        snap, raw = fetch_snapshot(
+            root, entries, with_ecosystem=args.mode == "check", with_schedules=with_schedules
+        )
     except (FetchError, WaitsError, OSError) as exc:
         print(f"could not check: {exc}", file=sys.stderr)
         return EXIT_CANNOT_CHECK
@@ -829,29 +903,17 @@ def main(argv: list[str] | None = None) -> int:
         f"read {len(snap.issues)} open issues in {len(snap.repos)} repositories, "
         f"{len(entries)} entries in status/waits.yaml"
     )
+    if with_schedules:
+        for line in schedule_summary(
+            snap.schedules, tuple(r.name for r in snap.repos), snap.generated_at
+        ):
+            print(line)
     if args.mode == "render":
-        missing = [key for key in snap.issues if key not in entries]
-        if missing:
-            print(
-                "open issues without an entry in status/waits.yaml: " + ", ".join(missing),
-                file=sys.stderr,
-            )
-            return EXIT_FINDINGS
-        rows = build_rows(snap, entries)
-        (root / "BOARD.md").write_text(render_board(snap, rows), "utf-8")
-        (root / "STATUS.md").write_text(render_status(snap, rows, plan), "utf-8")
-        print("wrote BOARD.md and STATUS.md")
-        return EXIT_OK
+        return _render_files(root, snap, entries, plan)
     if args.dump_unclassified:
         _dump_unclassified(args.dump_unclassified, snap, entries, raw)
     findings = check(snap, entries, _read(root / "BOARD.md"), _read(root / "STATUS.md"), plan)
-    for finding in findings:
-        print(f"FAIL {finding}")
-    if findings:
-        print(f"{len(findings)} findings")
-        return EXIT_FINDINGS
-    print("status files and status/waits.yaml match GitHub")
-    return EXIT_OK
+    return _report_findings(findings, with_schedules)
 
 
 if __name__ == "__main__":

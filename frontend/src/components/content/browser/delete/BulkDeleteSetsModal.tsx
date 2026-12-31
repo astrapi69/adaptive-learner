@@ -59,10 +59,10 @@ export default function BulkDeleteSetsModal({
         aria-labelledby="bulk-delete-sets-title"
       >
         <ModalTitle id="bulk-delete-sets-title">
-          {t("content.set_status.bulk_delete_title", "Delete {n} sets?").replace(
-            "{n}",
-            String(count),
-          )}
+          {t(
+            "content.set_status.bulk_delete_title",
+            "Delete {n} sets?",
+          ).replace("{n}", String(count))}
         </ModalTitle>
         <p>
           {t(

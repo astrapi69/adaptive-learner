@@ -43,9 +43,9 @@ async function completeLesson(filename: string): Promise<void> {
 }
 
 async function contentProjects() {
-  return (await getDb().learningProjects.where({ user_id: USER }).toArray()).filter(
-    (p) => p.kind === "content",
-  );
+  return (
+    await getDb().learningProjects.where({ user_id: USER }).toArray()
+  ).filter((p) => p.kind === "content");
 }
 
 beforeEach(async () => {
@@ -126,7 +126,13 @@ describe("content lesson completion writes a session (#3375)", () => {
       created_at: "2026-05-21T00:00:00Z",
       updated_at: "2026-05-21T00:00:00Z",
     });
-    for (const method of ["deductive", "inductive", "error_based", "dialogic", "contextual"] as const) {
+    for (const method of [
+      "deductive",
+      "inductive",
+      "error_based",
+      "dialogic",
+      "contextual",
+    ] as const) {
       await db.learningSessions.add({
         id: `s-${method}`,
         project_id: "p-std",
@@ -140,7 +146,9 @@ describe("content lesson completion writes a session (#3375)", () => {
     }
     await completeLesson("01-greetings.json");
     const badges = await db.userBadges.where({ user_id: USER }).toArray();
-    const keys = await Promise.all(badges.map(async (b) => (await db.badges.get(b.badge_id))?.key));
+    const keys = await Promise.all(
+      badges.map(async (b) => (await db.badges.get(b.badge_id))?.key),
+    );
     expect(keys).not.toContain("all_six_methods");
   });
 });

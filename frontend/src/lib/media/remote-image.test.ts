@@ -54,7 +54,10 @@ describe("isForeignImageUrl", () => {
   });
 
   it.each([
-    ["same-origin absolute URL", "https://astrapi69.github.io/adaptive-learner/a.png"],
+    [
+      "same-origin absolute URL",
+      "https://astrapi69.github.io/adaptive-learner/a.png",
+    ],
     ["root-relative path", "/adaptive-learner/a.png"],
     ["relative path", "assets/a.png"],
     ["data URI", "data:image/png;base64,AAAA"],
@@ -66,8 +69,8 @@ describe("isForeignImageUrl", () => {
   });
 
   it("treats the same host on another scheme as foreign", () => {
-    expect(
-      isForeignImageUrl("http://astrapi69.github.io/a.png", PAGE),
-    ).toBe(true);
+    expect(isForeignImageUrl("http://astrapi69.github.io/a.png", PAGE)).toBe(
+      true,
+    );
   });
 });

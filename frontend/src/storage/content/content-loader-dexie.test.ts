@@ -318,7 +318,10 @@ sets:
     const downloaded = result.sets.find(
       (s) => s.source === REGISTRY_REPO && s.id === SET_ID,
     );
-    expect(downloaded, "downloaded set must surface without the repo being connected").toBeTruthy();
+    expect(
+      downloaded,
+      "downloaded set must surface without the repo being connected",
+    ).toBeTruthy();
     expect(downloaded!.cached_version).toBe("1.0.0");
   });
 
@@ -329,7 +332,9 @@ sets:
       [`/${SOURCE}/${BRANCH}/sets/${SET_ID}/lessons/01-greetings.json`]:
         LESSON_JSON,
     });
-    await downloadSetDexie(SOURCE, SET_ID, [{ source: SOURCE, branch: BRANCH }]);
+    await downloadSetDexie(SOURCE, SET_ID, [
+      { source: SOURCE, branch: BRANCH },
+    ]);
     const result = await listSetsDexie([{ source: SOURCE, branch: BRANCH }]);
     const matches = result.sets.filter((s) => s.id === SET_ID);
     expect(matches).toHaveLength(1);
@@ -396,7 +401,9 @@ sets:
 
     // Survives a round-trip through listSets (read back from IndexedDB).
     const list = await listSetsDexie([{ source: SOURCE, branch: BRANCH }]);
-    const stored = list.sets.find((s) => s.source === SOURCE && s.id === SET_ID);
+    const stored = list.sets.find(
+      (s) => s.source === SOURCE && s.id === SET_ID,
+    );
     expect(stored?.attribution).toEqual({
       author: "Original Author",
       derived_from: [{ author: "Even Earlier Author" }],
@@ -439,7 +446,9 @@ sets:
     // Upstream unreachable: the list is built from the cached row alone.
     installFetchMock({ [`/${SOURCE}/${BRANCH}/manifest.yaml`]: null });
     const list = await listSetsDexie([{ source: SOURCE, branch: BRANCH }]);
-    const cached = list.sets.find((s) => s.source === SOURCE && s.id === SET_ID);
+    const cached = list.sets.find(
+      (s) => s.source === SOURCE && s.id === SET_ID,
+    );
     expect(cached).toMatchObject({
       cached_version: "1.0.0",
       visibility: "hidden",

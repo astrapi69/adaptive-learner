@@ -61,6 +61,7 @@ import {
   buildContentTree,
   type FoldedUserLesson,
 } from "../../lib/content/browse/discovery/content-tree";
+import { setsForView } from "../../lib/content/browse/prefs/viewModePref";
 import { computeUserFold } from "../../lib/content/browse/user-fold";
 import { resolveAiCheckDisabledReason } from "../../lib/content/validation/ai-check-gate";
 import {
@@ -75,7 +76,7 @@ import type { AiCheckBadgeStatus } from "../../shared/status/AiCheckedBadge";
 import { USER_GENERATED_SOURCE } from "../../storage/types";
 import { type StatusFilter } from "../../lib/content/browse/lifecycle/set-status-filter";
 import type { ContentSetEntry, SetStatus } from "../../storage/types";
-import UpdateGuardPlanPanel from "../../components/content/UpdateGuardPlanPanel";
+import UpdateGuardDialog from "../../components/content/UpdateGuardDialog";
 
 /** Community contribution target repo (manual maintainer review). */
 const COMMUNITY_REPO = "astrapi69/adaptive-learner-content";
@@ -128,7 +129,6 @@ export default function ContentPage() {
   // #2308 — the learner's decision on the proposed re-keying. Defaults to on
   // BECAUSE the pairs are listed right above it: an inference shown in full
   // and accepted is a decision, an inference applied unseen is not.
-  const [carryOver, setCarryOver] = useState(true);
   // #1240 — grid (rich tree) ⇄ list (compact) view. Default grid;
   // persisted across navigation/reload.
   const [viewMode, setViewMode] = useContentViewMode();
@@ -143,12 +143,18 @@ export default function ContentPage() {
   // EXP-033 / AIV-02 — set-wide AI content check. The trigger is gated to
   // Dexie mode (browser-direct provider call; no server route) + a
   // configured key; the button stays visible-but-disabled otherwise.
-  const [aiCheckTarget, setAiCheckTarget] = useState<ContentSetEntry | null>(null);
+  const [aiCheckTarget, setAiCheckTarget] = useState<ContentSetEntry | null>(
+    null,
+  );
   // EXP-032 — deterministic, offline content-quality check (no key/mode gate).
   const [qualityCheckTarget, setQualityCheckTarget] =
     useState<ContentSetEntry | null>(null);
   const aiCheckIsDexie = resolveStorageMode() === "dexie";
-  const aiCheckDisabledReason = resolveAiCheckDisabledReason(t, aiCheckIsDexie, hasKey);
+  const aiCheckDisabledReason = resolveAiCheckDisabledReason(
+    t,
+    aiCheckIsDexie,
+    hasKey,
+  );
 
   // --- Content Browser search (#354 — extracted to useContentSearch) ---
   const {
@@ -191,6 +197,7 @@ export default function ContentPage() {
     handleDeleteUserSet,
     handleExportJson,
     handleExportSet,
+    handleSendSet,
     fetchSetLessons,
     handleDownload,
     updateGuard,
@@ -213,7 +220,11 @@ export default function ContentPage() {
   // Phase 60 — community-share + opt-in AI validation (extracted to
   // useContentSharing). The page keeps the contribution history.
   const share = useContentSharing({ sets, fetchSetLessons });
-  useShareDeepLink({ loading, sets, onShare: (e) => void share.handleShare(e) });
+  useShareDeepLink({
+    loading,
+    sets,
+    onShare: (e) => void share.handleShare(e),
+  });
 
   const recordShare = (url: string, title: string) => {
     if (!share.shareTarget) return;
@@ -230,12 +241,18 @@ export default function ContentPage() {
   // Phase 59C — user-generated lessons ("My Lessons") render in
   // their own section, separate from downloaded content sets.
   const userSets = sets.filter((s) => s.source === USER_GENERATED_SOURCE);
-  const downloadedSets = sets.filter((s) => s.source !== USER_GENERATED_SOURCE);
+  const catalogSets = sets.filter((s) => s.source !== USER_GENERATED_SOURCE);
+  const shownSets = setsForView(catalogSets, viewMode);
 
   // Filter state + every derived projection (status/source menus,
   // visibleSets, the #1386 search-AND-filter) live in the extracted
   // hook (#1793).
-  const filters = useContentFilters({ t, sets, downloadedSets, searchResult });
+  const filters = useContentFilters({
+    t,
+    sets,
+    downloadedSets: shownSets,
+    searchResult,
+  });
   const { visibleSets, filteredSearchResult } = filters;
 
   if (loading) {
@@ -283,7 +300,9 @@ export default function ContentPage() {
 
       {/* EXP-025 / AUTH-02 — book-companion headers for connected repos
           that accompany a published book. Hidden while searching. */}
-      {!searchResult.active && <ContentBookCompanions companions={bookCompanions} />}
+      {!searchResult.active && (
+        <ContentBookCompanions companions={bookCompanions} />
+      )}
 
       {/* #1253 — search bar only. The import/creation action buttons
           moved to the Import tab (ImportActionsPanel). */}
@@ -298,7 +317,7 @@ export default function ContentPage() {
           SetActionsMenu pattern; never a native select). Rendered above
           BOTH the browse tree and the search results, because the search
           combines with the filters as AND — never filter silently. */}
-      {downloadedSets.length > 0 && (
+      {catalogSets.length > 0 && (
         <div
           className="mb-3 flex flex-wrap items-center gap-2"
           data-testid="content-filter-bar"
@@ -324,8 +343,14 @@ export default function ContentPage() {
           downloaded sets. Discovering new (not-downloaded) content happens on
           /discover; a persistent hint points there while browsing. */}
       {!searchResult.active && (
-        <p className="mb-4 text-sm text-muted-foreground" data-testid="content-discover-hint">
-          <Link to="/content?tab=discover" className="text-accent hover:underline">
+        <p
+          className="mb-4 text-sm text-muted-foreground"
+          data-testid="content-discover-hint"
+        >
+          <Link
+            to="/content?tab=discover"
+            className="text-accent hover:underline"
+          >
             {t("content.discover_more", "Find more content")} →
           </Link>
         </p>
@@ -353,12 +378,13 @@ export default function ContentPage() {
       {searchResult.active ? (
         <ContentSearchResults
           searchResult={filteredSearchResult}
-          downloadedSets={downloadedSets}
+          downloadedSets={catalogSets}
           openLessonFile={openLessonFile}
         />
       ) : (
         <ContentBrowsePanel
-          hasDownloadedSets={downloadedSets.length > 0}
+          hasSets={catalogSets.length > 0}
+          noneDownloaded={shownSets.length === 0}
           visibleSets={visibleSets}
           viewMode={viewMode}
           onViewModeChange={setViewMode}
@@ -408,6 +434,7 @@ export default function ContentPage() {
               onEdit: handleEditUserSet,
               onExportJson: (e) => void handleExportJson(e),
               onExportSet: (e) => void handleExportSet(e),
+              onSendSet: (e) => void handleSendSet(e),
               onShare: (e) => void share.handleShare(e),
               onDelete: setDeleteTarget,
             },
@@ -428,7 +455,7 @@ export default function ContentPage() {
 
       <ContentShareDialog
         share={share}
-        knownSets={downloadedSets}
+        knownSets={catalogSets}
         repo={COMMUNITY_REPO}
         branch={COMMUNITY_BRANCH}
         hasKey={hasKey}
@@ -451,7 +478,9 @@ export default function ContentPage() {
         deleting={deletingSet}
         plan={deleteSetPlan}
         onCancel={() => setDeleteSetTarget(null)}
-        onConfirm={(deleteProgress) => void handleConfirmDeleteSet(deleteProgress)}
+        onConfirm={(deleteProgress) =>
+          void handleConfirmDeleteSet(deleteProgress)
+        }
       />
 
       {/* #1351 — destructive confirmation for removing several sets at once. */}
@@ -461,7 +490,9 @@ export default function ContentPage() {
         plan={bulkDeletePlan}
         onCancel={() => setBulkDeleteTargets(null)}
         onConfirm={(deleteProgress) =>
-          void handleConfirmBulkDelete(deleteProgress).then(() => selection.clear())
+          void handleConfirmBulkDelete(deleteProgress).then(() =>
+            selection.clear(),
+          )
         }
       />
 
@@ -469,41 +500,12 @@ export default function ContentPage() {
           is held behind this quantified confirmation instead of overwriting
           silently. Strings live in content.update_guard.* (all 11 catalogs,
           #2160); the inline text is the fallback of record. */}
-      <ConfirmDialog
-        open={updateGuard !== null}
-        title={t(
-          "content.update_guard.title",
-          "Update may reset some review progress",
-        )}
-        message={
-          updateGuard
-            ? t(
-                "content.update_guard.message",
-                'Updating "{title}" changes content you are already learning. {cards} review card(s) and {lessons} lesson(s) with saved progress no longer match this new version and would be reset. Your completed lessons stay; only the changed review items are affected.',
-              )
-                .replace("{title}", updateGuard.entry.title ?? updateGuard.entry.id)
-                .replace("{cards}", String(updateGuard.impact.lostCards.length))
-                .replace(
-                  "{lessons}",
-                  String(updateGuard.impact.lostLessons.length),
-                )
-            : ""
-        }
-        confirmLabel={t("content.update_guard.confirm", "Update anyway")}
-        cancelLabel={t("content.update_guard.cancel", "Keep current version")}
-        onConfirm={() => void confirmUpdate(carryOver)}
+      <UpdateGuardDialog
+        title={updateGuard?.entry.title ?? updateGuard?.entry.id ?? ""}
+        held={updateGuard}
+        onConfirm={(carryOver) => void confirmUpdate(carryOver)}
         onCancel={dismissUpdateGuard}
-      >
-        {/* #2308 — the proposed re-keying, shown as a proposal. The checkbox
-            is the decision; nothing is applied without confirming here. */}
-        {updateGuard ? (
-          <UpdateGuardPlanPanel
-            plan={updateGuard.plan}
-            carryOver={carryOver}
-            onCarryOverChange={setCarryOver}
-          />
-        ) : null}
-      </ConfirmDialog>
+      />
 
       {/* EXP-051 / #2125 — "Set erneut durcharbeiten": a simple, un-quantified
           confirmation (no counted deletion — nothing is lost). Strings live in
@@ -519,10 +521,16 @@ export default function ContentPage() {
             ? t(
                 "content.set_status.restart_confirm.message",
                 'A new run of "{title}" starts from scratch. Your previous run is kept for your history; nothing is deleted.',
-              ).replace("{title}", restartSetTarget.title ?? restartSetTarget.id)
+              ).replace(
+                "{title}",
+                restartSetTarget.title ?? restartSetTarget.id,
+              )
             : ""
         }
-        confirmLabel={t("content.set_status.restart_confirm.confirm", "Start new run")}
+        confirmLabel={t(
+          "content.set_status.restart_confirm.confirm",
+          "Start new run",
+        )}
         cancelLabel={t("content.set_status.restart_confirm.cancel", "Cancel")}
         confirmDisabled={restarting}
         testId="restart-set-confirm"
@@ -536,7 +544,10 @@ export default function ContentPage() {
           catalogs); the inline text is the fallback of record. */}
       <ConfirmDialog
         open={editAsCopyTarget !== null}
-        title={t("content.edit_as_copy.confirm_title", "Edit as your own copy?")}
+        title={t(
+          "content.edit_as_copy.confirm_title",
+          "Edit as your own copy?",
+        )}
         message={
           editAsCopyTarget
             ? t(

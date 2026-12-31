@@ -1,8 +1,8 @@
 # Docker Desktop installieren
 
-Adaptive Learner läuft als kleine Gruppe von Containern auf deinem
-eigenen Rechner. Der Desktop-Launcher startet und stoppt diese
-Container für dich, aber dafür muss zuerst **Docker** installiert sein
+Adaptive Learner läuft in einem Docker-Container auf deinem
+eigenen Rechner. Der Desktop-Launcher startet und stoppt ihn
+für dich, aber dafür muss zuerst **Docker** installiert sein
 und laufen. Diese Anleitung führt dich durch die Installation von
 Docker Desktop.
 
@@ -37,10 +37,10 @@ Falls Docker beim Start des Launchers noch nicht läuft, zeigt er einen
 Hinweis mit einem Knopf "Docker starten", damit du Docker hochfahren
 kannst, ohne den Launcher zu verlassen.
 
-Die laufende App ist standardmäßig nur von diesem Rechner aus
-erreichbar (`127.0.0.1`). Sie hat keine Anmeldung; sie für andere
-Geräte freizugeben ist ein bewusster Schritt - siehe
-[Desktop-Launcher starten](launcher.md).
+Die laufende App ist standardmäßig nur von diesem Rechner aus erreichbar
+(`127.0.0.1`). Sie hat keine Anmeldung, darum gibt der Launcher sie
+nicht für andere Geräte frei - siehe [Desktop-Launcher
+starten](launcher.md).
 
 ## Ist Docker sicher zu installieren?
 
@@ -59,13 +59,16 @@ deinstallieren, wie jede andere Anwendung auch.
 
 - **Der Launcher meldet, dass Docker nicht läuft.** Starte Docker
   Desktop, warte auf den Zustand "running" und klicke dann auf
-  "Erneut versuchen".
-- **Der Port ist bereits belegt.** Der Launcher erkennt das und
-  schlägt einen anderen Port vor; übernimm den Vorschlag.
-- **Etwas anderes ist schiefgegangen.** Starte den Launcher erneut
-  mit dem Flag `--debug` und schicke die erzeugte Datei
-  `launcher-debug.log` mit:
+  "Erneut prüfen".
+- **Der Port ist bereits belegt.** Der Launcher meldet „Port 8501 ist
+  belegt.“ und startet die App nicht. Gib einen anderen Port ein (1024
+  oder höher), klicke auf **Port übernehmen** und versuche es erneut.
+- **Etwas anderes ist schiefgegangen.** Starte den Launcher erneut mit
+  dem Flag `--debug` (unter Windows `adaptive-learner-launcher.exe
+  --debug`). Er schreibt die Datei `launcher-debug.log` in den Ordner
+  `.adaptive-learner` in deinem Benutzerverzeichnis; hänge sie an deine
+  Meldung an:
 
   ```bash
-  python3 -m adaptive_learner_launcher --debug
+  ./adaptive-learner-launcher --debug
   ```

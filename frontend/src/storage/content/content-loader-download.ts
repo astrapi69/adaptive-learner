@@ -194,10 +194,7 @@ export async function downloadSetDexie(
       .filter((r) => r.source === source && r.id !== setPk)
       .toArray();
     for (const staleRow of staleRows) {
-      await db.contentSetFiles
-        .where("set_pk")
-        .equals(staleRow.id)
-        .delete();
+      await db.contentSetFiles.where("set_pk").equals(staleRow.id).delete();
       await db.contentSets.delete(staleRow.id);
     }
   });

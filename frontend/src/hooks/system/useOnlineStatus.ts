@@ -1,4 +1,4 @@
-import {useEffect, useState} from "react";
+import { useEffect, useState } from "react";
 
 /**
  * v0.6.0 / 9D — reactive online/offline status hook.
@@ -20,21 +20,21 @@ import {useEffect, useState} from "react";
  *   doesn't render in degraded mode by accident.
  */
 export function useOnlineStatus(): boolean {
-    const [online, setOnline] = useState<boolean>(() => {
-        if (typeof navigator === "undefined") return true;
-        return navigator.onLine;
-    });
+  const [online, setOnline] = useState<boolean>(() => {
+    if (typeof navigator === "undefined") return true;
+    return navigator.onLine;
+  });
 
-    useEffect(() => {
-        const onOnline = () => setOnline(true);
-        const onOffline = () => setOnline(false);
-        window.addEventListener("online", onOnline);
-        window.addEventListener("offline", onOffline);
-        return () => {
-            window.removeEventListener("online", onOnline);
-            window.removeEventListener("offline", onOffline);
-        };
-    }, []);
+  useEffect(() => {
+    const onOnline = () => setOnline(true);
+    const onOffline = () => setOnline(false);
+    window.addEventListener("online", onOnline);
+    window.addEventListener("offline", onOffline);
+    return () => {
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("offline", onOffline);
+    };
+  }, []);
 
-    return online;
+  return online;
 }

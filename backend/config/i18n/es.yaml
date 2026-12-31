@@ -88,8 +88,10 @@ nav:
   mode_badge_content: Contenido
   mode_badge_ai: "IA+Contenido"
   mode_badge_tooltip_content: "Sin clave API configurada - solo contenido predefinido. Añade una clave en Ajustes para activar funciones de IA."
-  mode_badge_tooltip_ai: "Proveedor de IA configurado - los ejercicios usan IA para distractores y pistas. Pulsa para explorar los sets."
+  mode_badge_tooltip_ai: "Proveedor de IA configurado - los ejercicios usan IA para respuestas incorrectas y pistas. Pulsa para explorar los sets."
   mode_badge_action: "explorar contenido"
+  theme_to_light: "Cambiar al tema claro"
+  theme_to_dark: "Cambiar al tema oscuro"
 import:
   title: Importar una conversación
   subtitle: Pega o sube una conversación con ChatGPT, Claude o Gemini y obtén al instante ideas de aprendizaje.
@@ -734,7 +736,7 @@ settings:
   button_tooltips: "Mostrar descripciones de botones"
   button_tooltips_description: "Muestra una descripción al pasar el cursor sobre los botones de iconos. Las etiquetas para lectores de pantalla siguen activas igualmente."
   developer_mode: Modo Desarrollador
-  developer_mode_description: "Muestra todos los detalles técnicos (código de estado, endpoint, traza) en los avisos de error. Aparece una etiqueta 'DEV' en la barra de navegación mientras está activo. Desactivado por defecto; actívalo solo para depurar."
+  developer_mode_description: "Muestra todos los detalles técnicos (código de estado, endpoint, traza) en los avisos de error. Aparece una etiqueta 'DEV' en la barra de navegación mientras está activo. Desactivado por defecto; actívalo solo para depurar. También muestra los conjuntos de prueba que los repositorios de contenido ocultan."
   section_diagnostics: "Diagnóstico"
   vvdiag_toggle: "Sonda de toques y viewport"
   vvdiag_description: "Muestra una barra de medición y guarda un protocolo persistente de las posiciones de los toques y los cambios del viewport mientras la sonda está activa. Ayuda a documentar errores de visualización difíciles de reproducir (p. ej. toques que caen debajo de su objetivo). También puede activarse con el parámetro de URL ?vvdiag=1."
@@ -891,10 +893,6 @@ settings:
   model_picker_all: "Todos los modelos"
   model_picker_suggestions: "Sugeridos (sin conexión)"
   section_gamification: Gamificación
-  xp_notifications: Mostrar notificaciones de XP
-  xp_notifications_help: Animación flotante «+50 XP» al ganar.
-  badge_notifications: Mostrar notificaciones de insignias
-  badge_notifications_help: Aviso cuando se gana una insignia nueva.
   daily_goal_minutes: Meta de aprendizaje diaria
   daily_goal_minutes_help: Minutos por día. El anillo muestra el progreso de hoy.
   daily_plan_enabled: "Plan diario en el panel"
@@ -1147,7 +1145,7 @@ backup:
   restored_inserted: "Insertados: {{n}}"
   restored_updated: "Actualizados: {{n}}"
   restored_skipped: "Omitidos: {{n}}"
-  api_keys_skipped: "No se pudieron importar las claves de API. Vuelve a introducirlas en Ajustes > Integraciones."
+  api_keys_skipped: "No se pudieron importar las claves de API. Vuelve a introducirlas en Ajustes > IA."
   restored_errors: "Errores: {{n}}"
   col_inserted: 'Ins.'
   col_updated: 'Act.'
@@ -1220,6 +1218,18 @@ backup:
   reset_shared_sets_note: "Todos los perfiles de este dispositivo comparten los sets. El restablecimiento los cambia para todos los perfiles."
   reset_foreign_unavailable: "Esta copia pertenece a otro perfil de aprendizaje. Un restablecimiento sustituiría todo el perfil activo por los datos del otro, por eso solo se puede combinar."
   reset_failed: "El restablecimiento no se aplicó. No se cambió nada."
+  include_content: "Incluir el contenido descargado"
+  include_content_hint: "Si está desactivado, los sets que descargaste entran en la copia como referencia y se vuelven a descargar al restaurarla, así el archivo sigue siendo pequeño. Tus propios sets, los sets que su fuente ya no ofrece y los sets cuya fuente no responde siempre entran completos."
+  restore_content_downloading: "Descargando {count} sets de la copia…"
+  restore_content_downloading_one: "Descargando «{title}» de la copia…"
+  restore_content_downloaded: "{count} sets de la copia están descargados."
+  restore_content_downloaded_one: "«{title}» de la copia está descargado."
+  restore_content_failed: "{count} sets de la copia no se pudieron descargar: {titles}. Descárgalos cuando tengas conexión."
+  restore_content_failed_one: "«{title}» de la copia no se pudo descargar. Descárgalo cuando tengas conexión."
+  restore_content_held: "{count} sets de la copia no se descargaron porque su versión actual cambia ejercicios en los que tienes progreso: {titles}. Descárgalos en Mi contenido para decidir qué pasa con ese progreso."
+  restore_content_held_one: "«{title}» de la copia no se descargó porque su versión actual cambia ejercicios en los que tienes progreso. Descárgalo en Mi contenido para decidir qué pasa con ese progreso."
+  restore_content_unconnected: "{count} sets de la copia no se pudieron descargar porque sus fuentes no están conectadas en este dispositivo: {titles}. Conecta las fuentes en Ajustes, Repositorios de contenido."
+  restore_content_unconnected_one: "«{title}» de la copia no se pudo descargar porque su fuente {source} no está conectada en este dispositivo. Conéctala en Ajustes, Repositorios de contenido."
   auto_compare_as_a: "Comparar como A"
   auto_compare_as_b: "Comparar como B"
   compare_auto_label: "Copia automática {{date}}"
@@ -1445,7 +1455,6 @@ gamification:
     locked: "bloqueado"
     how: "Los niveles suben en una curva de XP creciente: 0, 100, 300, 600, 1000 XP; cada paso necesita 100 XP más que el anterior."
   level_detail_title: "Progreso de nivel"
-  level_up: ¡Subiste de nivel!
   card_badges: Insignias
   badges_earned: ganadas
   badges_empty: No hay insignias disponibles aún.
@@ -2516,6 +2525,9 @@ lesson:
     restart_confirm_body: "Tu posición y tus respuestas en esta lección se restablecerán. Lo que ya aprendiste (progreso de dominio) se conserva."
 # Content-Loader plugin (Phase 43 / EXP-002)
 content:
+  test_set:
+    badge: "Prueba"
+    hint: "Conjunto de prueba: solo aparece en el Modo Desarrollador"
   update_guard:
     title: 'La actualización puede restablecer parte del repaso'
     message: 'Actualizar «{title}» cambia contenido que ya estás aprendiendo. Unas {cards} tarjetas de repaso y {lessons} lecciones con progreso guardado ya no coinciden con la nueva versión y se restablecerían. Tus lecciones terminadas se mantienen; solo se ven afectados los repasos que cambiaron.'
@@ -2527,6 +2539,9 @@ content:
     carried_over: 'Progreso conservado.'
     carry_over_failed: 'La actualización se aplicó, pero no se pudo conservar el progreso.'
     retired_archived: '{count} ejercicios fueron retirados por el autor; el progreso correspondiente está archivado.'
+  retired_sets:
+    notice: '{count} de tus sets ya no los ofrece su fuente. Siguen en tu contenido y puedes seguir aprendiendo con ellos.'
+    notice_one: '"{title}" ya no lo ofrece su fuente. Sigue en tu contenido y puedes seguir aprendiendo con él.'
   recovery:
     title: 'Restaurar el progreso de repaso de las lecciones corregidas'
     message: 'Corregimos algunas lecciones de japonés, coreano y chino (A1). Las tarjetas de repaso que ya creaste para los elementos modificados ya no coinciden, por lo que no se programan. Puedes volver a vincularlas con las lecciones corregidas o empezar un conjunto de nuevo. Solo estos conjuntos se ven afectados; los demás quedan intactos.'
@@ -2541,6 +2556,10 @@ content:
     restart_cancel: 'Cancelar'
     restore_result: 'Se volvieron a vincular {applied} tarjetas de repaso ({skipped} ya eran correctas).'
     restore_unmapped: 'No se pudieron volver a vincular {unmapped} tarjetas porque la lección volvió a cambiar; se dejaron sin cambios.'
+    unmapped_title: 'Las tarjetas de repaso ya no coinciden con las lecciones corregidas'
+    unmapped_message: 'Corregimos algunas lecciones de japonés, coreano y chino (A1) más de una vez. Las tarjetas de repaso contadas abajo ya no coinciden con ningún ejercicio, por lo que no se programan. Vuelve a estudiar la lección para crear tarjetas nuevas o empieza el conjunto de nuevo.'
+    unmapped_cards: 'Tarjetas que ya no se pueden vincular: {count}'
+    unmapped_dismiss: 'Entendido'
     restart_result: 'Conjunto reiniciado. Puedes empezar desde el principio.'
     working: 'Procesando…'
     failed: 'Algo salió mal. No se cambió nada; inténtalo de nuevo.'
@@ -2555,6 +2574,7 @@ content:
   filter_menu:
     status: "Estado"
     source: "Fuente"
+  none_downloaded: "Aún no has descargado ningún set."
   filter_empty: "Ningún set coincide con los filtros activos."
   filter_reset: "Restablecer filtros"
   view:
@@ -2635,9 +2655,9 @@ content:
   import_lesson:
     button: "Importar lección"
     modal_title: "Importar una lección"
-    choose_file: "Elige un archivo .json o .zip"
-    invalid: "Archivo no válido"
-    preview: "{title} · {lang} · {lessons} lecciones · {exercises} ejercicios"
+    choose_file: "O elige un archivo .json, .zip o .txt"
+    invalid: "No se puede importar"
+    preview: "{title} · {lang} · Lecciones: {lessons} · Ejercicios: {exercises}"
     import: "Importar"
     imported: "Lección importada."
     failed: "No se pudo importar la lección."
@@ -2647,6 +2667,53 @@ content:
     copy: "Importar como copia"
     copy_suffix: "copia"
     skipped: "{n} lección(es) omitida(s) porque no superaron la validación."
+    step: "Paso {n} de 3: {name}"
+    step_insert: "Pegar"
+    step_check: "Comprobar"
+    step_done: "Listo"
+    paste_label: "Pega la lección"
+    paste_hint: "Copia la respuesta completa de la IA y pégala aquí. El texto antes y después del código no molesta."
+    paste_button: "Pegar desde el portapapeles"
+    paste_blocked: "El navegador no permite leer el portapapeles. Toca el campo y pega el texto allí."
+    check: "Comprobar"
+    truncated: "La respuesta está incompleta. Pide a la IA la lección entera."
+    looks_like_table: "Esto parece una tabla, no una lección terminada."
+    continue_table: "Continuar en Importar tabla"
+    looks_like_text: "Esto es texto corrido, no una lección terminada. En «Crear una lección» la IA puede convertirlo en una; para eso necesitas una clave de IA."
+    continue_text: "Continuar en Crear una lección"
+    unknown: "No se encontró ninguna lección. Puedes pegar una lección como JSON, un conjunto en forma de texto, una tabla o un texto más largo."
+    copy_message: "Copiar el mensaje para la IA"
+    message_copied: "Mensaje copiado."
+    message_for_ai: "Adaptive Learner no pudo importar la lección: {error} Corrígelo y responde con el JSON completo."
+    done_body: "«{title}» está ahora en Mis lecciones."
+    open: "Abrir la lección"
+  import_table:
+    button: "Importar tabla"
+    modal_title: "Importar una tabla"
+    paste_label: "Pega la tabla"
+    paste_hint: "Copia las celdas de Excel, LibreOffice o Google Sheets, una tarjeta por fila."
+    file_label: "O elige un archivo CSV o TSV"
+    file_failed: "No se pudo leer el archivo."
+    mapping: "¿Qué hay en las columnas?"
+    has_header: "La primera fila contiene los nombres de las columnas"
+    column: "Columna {n}"
+    role_front: "Anverso (aprendido)"
+    role_back: "Reverso (tu idioma)"
+    role_example: "Frase de ejemplo"
+    role_image: "Imagen (nombre de archivo)"
+    role_notes: "Notas"
+    role_ignore: "Ignorar"
+    unmapped: "Asigna una columna al anverso y otra al reverso."
+    summary: "Tarjetas: {cards} · Lecciones: {lessons}"
+    too_few: "Una lección necesita al menos 4 tarjetas."
+    skipped: "Filas omitidas: {n}. Falta el anverso o el reverso, o un texto es demasiado largo."
+    merged: "Filas con un anverso repetido: {n}. Cada anverso se convierte en una tarjeta que acepta todas sus traducciones."
+    missing_images: "Imágenes sin archivo: {n}. Elige los archivos abajo o estas tarjetas quedarán sin imagen."
+    images_label: "Elige los archivos de imagen que aparecen en la tabla"
+    images_hint: "Las imágenes pasan a formar parte de las lecciones. No se cargan direcciones web."
+    images_unreadable: "No se pudieron leer estas imágenes: {names}"
+    imported: "Tabla importada. Las lecciones están en Mis lecciones."
+    failed: "No se pudo importar la tabla."
   combine:
     title: "Combinar en un conjunto"
     start: "Combinar en un conjunto"
@@ -2669,6 +2736,8 @@ content:
     failed: "No se pudieron combinar las lecciones."
   my_lessons:
     export_set: "Exportar como conjunto"
+    send: "Enviar"
+    send_unavailable: "Este navegador no ofrece un menú para compartir archivos. Usa Exportar en su lugar."
     share: "Compartir con la comunidad"
     exported: "Lección exportada."
     title: "Mis lecciones"
@@ -2677,6 +2746,7 @@ content:
     from_analysis: "de análisis"
     from_adaptive: "de lección adaptativa"
     from_imported: "importada"
+    from_authored: "creada por ti"
     play: "Jugar"
     edit: "Editar"
     delete: "Eliminar"
@@ -2712,6 +2782,8 @@ content:
     bulk_action_delete: "Eliminar lecciones"
     bulk_deleted: "{n} lecciones eliminadas."
     bulk_delete_failed: "No se pudieron eliminar las lecciones."
+    lesson_load_failed: "No se pudo cargar esta lección."
+    list_load_failed: "No se pudieron cargar las lecciones de este set."
   lesson_order:
     move_up: "Mover la lección {title} hacia arriba"
     move_down: "Mover la lección {title} hacia abajo"
@@ -2836,6 +2908,7 @@ content:
   updates_badge_action: "ver contenido"
   intro: "Sets de lecciones prediseñados que puedes usar sin clave API. Las descargas se almacenan localmente y funcionan sin conexión tras la primera descarga."
   sources: "Fuentes"
+  lesson: "lección"
   lessons: "lecciones"
   loading: "Cargando sets de contenido…"
   empty: "Aún no hay sets disponibles. Comprueba tu conexión y refresca, o configura una fuente en Ajustes."
@@ -3156,6 +3229,7 @@ missions:
 
 create_lesson:
   book:
+    carried_text: "Tu texto pegado se conserva. Escribe un título y continúa; en el siguiente paso estará en el campo de texto."
     rights_hint: "Pega o sube solo textos sobre los que tengas derechos o que sean para uso personal."
     heading: "Crear una lección a partir de texto"
     intro: "Pega una sección (p. ej. un capítulo) de tu libro de texto. La IA lo reescribe con sus propias palabras como teoría y genera ejercicios. Añade otra sección ejecutando el asistente de nuevo."
@@ -3383,6 +3457,14 @@ create_lesson:
       sentence_label: "Frase (usa ___ para cada hueco)"
       sentence_hint: "Marca cada hueco con ___ (tres guiones bajos)."
       blank_label: "Hueco {n}: respuestas aceptadas"
+      cloze_mode_label: "¿Cómo se responde?"
+      cloze_mode_type: "Escribir"
+      cloze_mode_select: "Elegir una opción"
+      cloze_mode_tiles: "Banco de palabras"
+      cloze_wrong_label: "Respuestas incorrectas"
+      cloze_wrong_placeholder: "Respuesta incorrecta"
+      cloze_wrong_remove: "Quitar respuesta incorrecta"
+      cloze_wrong_tiles_hint: "Opcional. Sin respuestas incorrectas, solo queda encontrar el orden de las palabras."
       tiles_label: "Fichas (en el orden correcto)"
       tile_add: "Añadir ficha"
       tile_remove: "Quitar ficha"
@@ -3396,12 +3478,13 @@ create_lesson:
       err_matching_pairs: "Añade al menos un par completo (término y correspondencia)."
       err_matching_duplicate_left: "Cada término solo puede aparecer una vez (sin distinguir mayúsculas y minúsculas)."
       err_matching_from_cards: "Una relación creada a partir de tarjetas necesita tarjetas vinculadas y ningún par adicional."
-      err_cloze_distractors: "Un hueco de selección necesita al menos un distractor."
+      err_cloze_distractors: "Un hueco de selección necesita al menos una respuesta incorrecta."
+      err_cloze_tiles_disjoint: "Una respuesta incorrecta no puede ser también una respuesta aceptada de un hueco."
       err_word_tiles_ordering: "Cada orden de fichas aceptado debe usar cada ficha exactamente una vez."
       err_card_ref: "Este ejercicio hace referencia a una tarjeta que ya no está en la lección."
       err_free_text: "Añade al menos una respuesta aceptada."
       err_cloze: "Cada marca ___ necesita un hueco, y cada hueco necesita una respuesta."
-      err_cloze_multiselect: "Un cloze de selección múltiple necesita una pregunta, al menos una opción correcta y al menos un distractor; ninguna opción puede ser ambas cosas."
+      err_cloze_multiselect: "Un cloze de selección múltiple necesita una pregunta, al menos una opción correcta y al menos una respuesta incorrecta; ninguna opción puede ser ambas cosas."
       err_word_tiles: "Añade al menos 2 fichas."
       err_picture_choice: "Añade al menos 2 imágenes, cada una con etiqueta e imagen, y marca exactamente una como correcta."
       err_explanation: "La explicación es demasiado larga (máximo 2000 caracteres)."
@@ -3969,6 +4052,12 @@ statistics:
   pairs_title: "Progreso por par de idiomas"
   pairs_empty: "Descarga un conjunto de lecciones para empezar a registrar el progreso."
   pair_level_aria: "{level}: {percent}% completado"
+  retention_title: "Recordado en los repasos pendientes"
+  retention_detail: "{correct} de {due} respuestas pendientes correctas, sin pista"
+  retention_empty: "Aún no hay respuestas a un repaso pendiente."
+  retention_note: "Aproximación: cuentan como máximo las últimas 10 respuestas por elemento. Un repaso está pendiente cuando ha pasado su intervalo."
+  retention_per_hour: "{n} respuestas recordadas por hora de aprendizaje"
+  retention_note_measured: "Medido: cuenta cada respuesta a un repaso pendiente, también la que sigue a un error. El tiempo de aprendizaje es el tiempo en lecciones y repasos desde la primera respuesta pendiente."
 
 shortcuts:
   title: "Atajos de teclado"
@@ -4412,6 +4501,7 @@ set_summary:
   no_errors: "Sin errores registrados. ¡Excelente!"
   lesson_errors: "{count} errores"
   practice_errors: "Practicar errores"
+  practice_none_open: "Ahora no hay errores pendientes."
   back_to_set: "Volver al set"
   element_type:
     vocabulary: "Vocabulario"

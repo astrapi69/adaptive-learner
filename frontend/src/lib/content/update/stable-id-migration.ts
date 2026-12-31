@@ -22,10 +22,10 @@
  * ```
  */
 
-import {getStorage} from "../../../storage";
-import type {ExerciseIdRemap} from "../../../storage/types";
-import {cachedLessonToPeek} from "./plan-set-update";
-import type {PeekLesson} from "./update-impact";
+import { getStorage } from "../../../storage";
+import type { ExerciseIdRemap } from "../../../storage/types";
+import { cachedLessonToPeek } from "./plan-set-update";
+import type { PeekLesson } from "./update-impact";
 
 /**
  * Derive the authored-slug -> stable_id remaps one set's lessons declare.
@@ -35,27 +35,27 @@ import type {PeekLesson} from "./update-impact";
  * caller needs no feature flag.
  */
 export function planExerciseIdMigration(
-    setId: string,
-    lessons: readonly PeekLesson[],
+  setId: string,
+  lessons: readonly PeekLesson[],
 ): ExerciseIdRemap[] {
-    const remaps: ExerciseIdRemap[] = [];
-    for (const lesson of lessons) {
-        for (const exercise of lesson.exercises) {
-            if (
-                exercise.id &&
-                exercise.stable_id &&
-                exercise.stable_id !== exercise.id
-            ) {
-                remaps.push({
-                    set_id: setId,
-                    lesson_id: lesson.filename,
-                    old: exercise.id,
-                    new: exercise.stable_id,
-                });
-            }
-        }
+  const remaps: ExerciseIdRemap[] = [];
+  for (const lesson of lessons) {
+    for (const exercise of lesson.exercises) {
+      if (
+        exercise.id &&
+        exercise.stable_id &&
+        exercise.stable_id !== exercise.id
+      ) {
+        remaps.push({
+          set_id: setId,
+          lesson_id: lesson.filename,
+          old: exercise.id,
+          new: exercise.stable_id,
+        });
+      }
     }
-    return remaps;
+  }
+  return remaps;
 }
 
 /**
@@ -68,27 +68,31 @@ export function planExerciseIdMigration(
  * nothing to do.
  */
 export async function migrateSetExerciseIds(
-    userId: string,
-    source: string,
-    setId: string,
-): Promise<{applied: number; skipped: number}> {
-    const storage = getStorage();
-    const rows = await storage.elementErrors.list(userId, {setId});
-    if (rows.length === 0) return {applied: 0, skipped: 0};
+  userId: string,
+  source: string,
+  setId: string,
+): Promise<{ applied: number; skipped: number }> {
+  const storage = getStorage();
+  const rows = await storage.elementErrors.list(userId, { setId });
+  if (rows.length === 0) return { applied: 0, skipped: 0 };
 
-    const filenames = [...new Set(rows.map((row) => row.lesson_id))];
-    const cached: PeekLesson[] = [];
-    for (const filename of filenames) {
-        try {
-            const lesson = await storage.contentLoader.getLesson(source, setId, filename);
-            cached.push(cachedLessonToPeek(filename, lesson));
-        } catch {
-            // Unreadable (evicted cache, transient failure) -> its rows keep
-            // their current key; a later run retries.
-        }
+  const filenames = [...new Set(rows.map((row) => row.lesson_id))];
+  const cached: PeekLesson[] = [];
+  for (const filename of filenames) {
+    try {
+      const lesson = await storage.contentLoader.getLesson(
+        source,
+        setId,
+        filename,
+      );
+      cached.push(cachedLessonToPeek(filename, lesson));
+    } catch {
+      // Unreadable (evicted cache, transient failure) -> its rows keep
+      // their current key; a later run retries.
     }
+  }
 
-    const remaps = planExerciseIdMigration(setId, cached);
-    if (remaps.length === 0) return {applied: 0, skipped: 0};
-    return storage.elementErrors.remapExerciseIds(userId, remaps);
+  const remaps = planExerciseIdMigration(setId, cached);
+  if (remaps.length === 0) return { applied: 0, skipped: 0 };
+  return storage.elementErrors.remapExerciseIds(userId, remaps);
 }

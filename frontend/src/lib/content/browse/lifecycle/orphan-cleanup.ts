@@ -163,7 +163,6 @@ export function planSetDataDeletion(
   };
 }
 
-
 /**
  * Plan the cleanup of ALL orphaned learner data — progress + cards whose
  * source is no longer connected (#1445 Part C).
@@ -181,7 +180,9 @@ export function planOrphanCleanup(
   const { orphaned } = partitionProgress(progress, availability);
   const orphanedSetIds = [
     ...new Set(
-      cards.filter((c) => !availability.hasSetId(c.set_id)).map((c) => c.set_id),
+      cards
+        .filter((c) => !availability.hasSetId(c.set_id))
+        .map((c) => c.set_id),
     ),
   ];
   return {
@@ -223,7 +224,8 @@ export function planLessonDataDeletion(
       row.lesson_filename === lessonFilename,
   );
   const lessonCards = cards.filter(
-    (card) => card.set_id === setId && (card.lesson_id ?? "") === lessonFilename,
+    (card) =>
+      card.set_id === setId && (card.lesson_id ?? "") === lessonFilename,
   );
   const distinct = new Set<string>();
   for (const card of lessonCards) {

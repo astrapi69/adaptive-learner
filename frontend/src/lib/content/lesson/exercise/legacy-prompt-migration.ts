@@ -23,11 +23,11 @@
  */
 
 import {
-    DEFAULT_EXERCISE_PROMPTS,
-    type ExercisePrompts,
+  DEFAULT_EXERCISE_PROMPTS,
+  type ExercisePrompts,
 } from "../../../exercises";
-import {localizedExercisePrompts} from "./exercise-prompts";
-import type {ContentLessonExercise} from "../../../../storage/types";
+import { localizedExercisePrompts } from "./exercise-prompts";
+import type { ContentLessonExercise } from "../../../../storage/types";
 
 type Translate = (key: string, fallback?: string) => string;
 
@@ -37,20 +37,21 @@ type Translate = (key: string, fallback?: string) => string;
  * (extension types, theory-derived, …) maps to ``undefined`` and is never
  * touched.
  */
-const TYPE_TO_PROMPT_FIELD: Record<string, keyof ExercisePrompts | undefined> = {
+const TYPE_TO_PROMPT_FIELD: Record<string, keyof ExercisePrompts | undefined> =
+  {
     matching: "matching",
     free_text: "freeText",
     cloze: "cloze",
     word_tiles: "wordTiles",
     picture_choice: "pictureChoice",
     multiple_choice: "multipleChoice",
-};
+  };
 
 export interface LegacyPromptMigrationResult {
-    /** The exercises, with migrated prompts replaced (others unchanged). */
-    exercises: ContentLessonExercise[];
-    /** How many prompts were migrated (0 = nothing to migrate). */
-    migratedCount: number;
+  /** The exercises, with migrated prompts replaced (others unchanged). */
+  exercises: ContentLessonExercise[];
+  /** How many prompts were migrated (0 = nothing to migrate). */
+  migratedCount: number;
 }
 
 /**
@@ -65,23 +66,23 @@ export interface LegacyPromptMigrationResult {
  * if (migratedCount > 0) notifyUser();
  */
 export function migrateLegacyExercisePrompts(
-    exercises: ContentLessonExercise[],
-    t: Translate,
+  exercises: ContentLessonExercise[],
+  t: Translate,
 ): LegacyPromptMigrationResult {
-    const localized = localizedExercisePrompts(t);
-    let migratedCount = 0;
-    const migrated = exercises.map((exercise) => {
-        const field = TYPE_TO_PROMPT_FIELD[exercise.type];
-        if (!field) return exercise;
-        const oldDefault = DEFAULT_EXERCISE_PROMPTS[field];
-        const localizedPrompt = localized[field];
-        // Exact byte match against the known old default, AND the localized
-        // form actually differs (an English UI is a no-op, never a rewrite).
-        if (exercise.prompt === oldDefault && localizedPrompt !== oldDefault) {
-            migratedCount += 1;
-            return {...exercise, prompt: localizedPrompt};
-        }
-        return exercise;
-    });
-    return {exercises: migrated, migratedCount};
+  const localized = localizedExercisePrompts(t);
+  let migratedCount = 0;
+  const migrated = exercises.map((exercise) => {
+    const field = TYPE_TO_PROMPT_FIELD[exercise.type];
+    if (!field) return exercise;
+    const oldDefault = DEFAULT_EXERCISE_PROMPTS[field];
+    const localizedPrompt = localized[field];
+    // Exact byte match against the known old default, AND the localized
+    // form actually differs (an English UI is a no-op, never a rewrite).
+    if (exercise.prompt === oldDefault && localizedPrompt !== oldDefault) {
+      migratedCount += 1;
+      return { ...exercise, prompt: localizedPrompt };
+    }
+    return exercise;
+  });
+  return { exercises: migrated, migratedCount };
 }

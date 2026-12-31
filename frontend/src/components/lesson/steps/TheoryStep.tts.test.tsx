@@ -55,7 +55,9 @@ describe("TheoryStep read-aloud without a voice for its language (#4170)", () =>
     const button = screen.getByTestId("read-aloud-theory");
     expect(button).toBeDisabled();
     expect(button).toHaveAttribute("title", "No voice available for pt");
-    expect(button.getAttribute("aria-label")).toContain("No voice available for pt");
+    expect(button.getAttribute("aria-label")).toContain(
+      "No voice available for pt",
+    );
   });
 
   it("stays enabled when a voice speaks the language", () => {

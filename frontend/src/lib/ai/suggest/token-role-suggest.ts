@@ -39,13 +39,13 @@
  * //  {token: "dem", role: "article"}]
  */
 
-import type {ContentLessonCardTokenRoleName} from "../../../storage/types";
+import type { ContentLessonCardTokenRoleName } from "../../../storage/types";
 
 /** One proposal; the author confirms, changes or drops it. */
 export interface TokenRoleSuggestion {
-    /** Verbatim slice of the card's front, original casing. */
-    token: string;
-    role: ContentLessonCardTokenRoleName;
+  /** Verbatim slice of the card's front, original casing. */
+  token: string;
+  role: ContentLessonCardTokenRoleName;
 }
 
 /**
@@ -64,67 +64,149 @@ export const MAX_TOKEN_ROLES = 10;
  * for this field's purpose.
  */
 const CLOSED_CLASSES: Record<
-    string,
-    {article: readonly string[]; preposition: readonly string[]}
+  string,
+  { article: readonly string[]; preposition: readonly string[] }
 > = {
-    de: {
-        article: [
-            "der", "die", "das", "den", "dem", "des",
-            "ein", "eine", "einen", "einem", "einer", "eines",
-        ],
-        preposition: [
-            "in", "an", "auf", "mit", "von", "zu", "für", "über", "unter",
-            "bei", "nach", "aus", "um", "durch", "ohne", "gegen", "vor",
-            "hinter", "neben", "zwischen", "seit", "bis",
-        ],
-    },
-    en: {
-        article: ["the", "a", "an"],
-        preposition: [
-            "in", "on", "at", "with", "from", "to", "of", "about", "under",
-            "over", "by", "into", "through", "without", "against",
-            "between", "before", "after",
-        ],
-    },
-    es: {
-        article: ["el", "la", "los", "las", "un", "una", "unos", "unas"],
-        preposition: [
-            "de", "en", "a", "con", "por", "para", "sin", "sobre", "entre",
-            "hasta", "desde", "hacia", "contra",
-        ],
-    },
-    fr: {
-        article: ["le", "la", "les", "un", "une", "des"],
-        preposition: [
-            "de", "à", "en", "dans", "sur", "avec", "pour", "sans", "sous",
-            "chez", "par", "vers", "entre",
-        ],
-    },
-    it: {
-        article: ["il", "lo", "la", "i", "gli", "le", "un", "uno", "una"],
-        preposition: ["di", "a", "da", "in", "con", "su", "per", "tra", "fra"],
-    },
-    pt: {
-        article: ["o", "a", "os", "as", "um", "uma", "uns", "umas"],
-        preposition: [
-            "de", "em", "a", "com", "por", "para", "sem", "sobre", "entre",
-            "até", "desde",
-        ],
-    },
-    tr: {
-        article: [],
-        preposition: [
-            "ile", "için", "gibi", "kadar", "göre", "sonra", "önce",
-            "doğru", "karşı",
-        ],
-    },
+  de: {
+    article: [
+      "der",
+      "die",
+      "das",
+      "den",
+      "dem",
+      "des",
+      "ein",
+      "eine",
+      "einen",
+      "einem",
+      "einer",
+      "eines",
+    ],
+    preposition: [
+      "in",
+      "an",
+      "auf",
+      "mit",
+      "von",
+      "zu",
+      "für",
+      "über",
+      "unter",
+      "bei",
+      "nach",
+      "aus",
+      "um",
+      "durch",
+      "ohne",
+      "gegen",
+      "vor",
+      "hinter",
+      "neben",
+      "zwischen",
+      "seit",
+      "bis",
+    ],
+  },
+  en: {
+    article: ["the", "a", "an"],
+    preposition: [
+      "in",
+      "on",
+      "at",
+      "with",
+      "from",
+      "to",
+      "of",
+      "about",
+      "under",
+      "over",
+      "by",
+      "into",
+      "through",
+      "without",
+      "against",
+      "between",
+      "before",
+      "after",
+    ],
+  },
+  es: {
+    article: ["el", "la", "los", "las", "un", "una", "unos", "unas"],
+    preposition: [
+      "de",
+      "en",
+      "a",
+      "con",
+      "por",
+      "para",
+      "sin",
+      "sobre",
+      "entre",
+      "hasta",
+      "desde",
+      "hacia",
+      "contra",
+    ],
+  },
+  fr: {
+    article: ["le", "la", "les", "un", "une", "des"],
+    preposition: [
+      "de",
+      "à",
+      "en",
+      "dans",
+      "sur",
+      "avec",
+      "pour",
+      "sans",
+      "sous",
+      "chez",
+      "par",
+      "vers",
+      "entre",
+    ],
+  },
+  it: {
+    article: ["il", "lo", "la", "i", "gli", "le", "un", "uno", "una"],
+    preposition: ["di", "a", "da", "in", "con", "su", "per", "tra", "fra"],
+  },
+  pt: {
+    article: ["o", "a", "os", "as", "um", "uma", "uns", "umas"],
+    preposition: [
+      "de",
+      "em",
+      "a",
+      "com",
+      "por",
+      "para",
+      "sem",
+      "sobre",
+      "entre",
+      "até",
+      "desde",
+    ],
+  },
+  tr: {
+    article: [],
+    preposition: [
+      "ile",
+      "için",
+      "gibi",
+      "kadar",
+      "göre",
+      "sonra",
+      "önce",
+      "doğru",
+      "karşı",
+    ],
+  },
 };
 
 /** Strip the punctuation a token may be wrapped in, keeping the core. */
 const EDGE_PUNCTUATION = /^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu;
 
 function baseLanguage(code: string): string {
-    return (code || "").split("-")[0].toLowerCase();
+  return (code || "").split("-")[0].toLowerCase();
 }
 
 /**
@@ -135,8 +217,8 @@ function baseLanguage(code: string): string {
  * silently inert annotation.
  */
 export function isVerbatimSlice(token: string, front: string): boolean {
-    if (!token.trim()) return false;
-    return front.includes(token);
+  if (!token.trim()) return false;
+  return front.includes(token);
 }
 
 /**
@@ -148,34 +230,34 @@ export function isVerbatimSlice(token: string, front: string): boolean {
  * annotated once, and the result never exceeds {@link MAX_TOKEN_ROLES}.
  */
 export function suggestTokenRoles(
-    front: string,
-    lang: string,
+  front: string,
+  lang: string,
 ): TokenRoleSuggestion[] {
-    const classes = CLOSED_CLASSES[baseLanguage(lang)];
-    if (!classes || !front.trim()) return [];
+  const classes = CLOSED_CLASSES[baseLanguage(lang)];
+  if (!classes || !front.trim()) return [];
 
-    const articles = new Set(classes.article);
-    const prepositions = new Set(classes.preposition);
+  const articles = new Set(classes.article);
+  const prepositions = new Set(classes.preposition);
 
-    const out: TokenRoleSuggestion[] = [];
-    const seen = new Set<string>();
+  const out: TokenRoleSuggestion[] = [];
+  const seen = new Set<string>();
 
-    for (const raw of front.split(/\s+/)) {
-        if (out.length >= MAX_TOKEN_ROLES) break;
-        const token = raw.replace(EDGE_PUNCTUATION, "");
-        if (!token) continue;
+  for (const raw of front.split(/\s+/)) {
+    if (out.length >= MAX_TOKEN_ROLES) break;
+    const token = raw.replace(EDGE_PUNCTUATION, "");
+    if (!token) continue;
 
-        const key = token.toLowerCase();
-        if (seen.has(key)) continue;
+    const key = token.toLowerCase();
+    if (seen.has(key)) continue;
 
-        const isArticle = articles.has(key);
-        const isPreposition = prepositions.has(key);
-        // Both or neither: no honest single answer, so no proposal.
-        if (isArticle === isPreposition) continue;
+    const isArticle = articles.has(key);
+    const isPreposition = prepositions.has(key);
+    // Both or neither: no honest single answer, so no proposal.
+    if (isArticle === isPreposition) continue;
 
-        seen.add(key);
-        out.push({token, role: isArticle ? "article" : "preposition"});
-    }
+    seen.add(key);
+    out.push({ token, role: isArticle ? "article" : "preposition" });
+  }
 
-    return out;
+  return out;
 }

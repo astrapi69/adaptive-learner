@@ -44,7 +44,11 @@ describe("planLessonTargets", () => {
   it("offers the lessons in flight of an active set, paused ones flagged", () => {
     const targets = planLessonTargets(
       [
-        row({ set_id: "fr-a1", lesson_filename: "02.json", updated_at: "2026-06-03T10:00:00Z" }),
+        row({
+          set_id: "fr-a1",
+          lesson_filename: "02.json",
+          updated_at: "2026-06-03T10:00:00Z",
+        }),
         row({
           set_id: "fr-a1",
           lesson_filename: "01.json",
@@ -57,8 +61,20 @@ describe("planLessonTargets", () => {
     );
 
     expect(targets).toEqual([
-      { source: "owner/repo", setId: "fr-a1", filename: "02.json", paused: false, isNew: false },
-      { source: "owner/repo", setId: "fr-a1", filename: "01.json", paused: true, isNew: false },
+      {
+        source: "owner/repo",
+        setId: "fr-a1",
+        filename: "02.json",
+        paused: false,
+        isNew: false,
+      },
+      {
+        source: "owner/repo",
+        setId: "fr-a1",
+        filename: "01.json",
+        paused: true,
+        isNew: false,
+      },
     ]);
   });
 
@@ -77,7 +93,13 @@ describe("planLessonTargets", () => {
     );
 
     expect(targets).toEqual([
-      { source: "owner/repo", setId: "fr-a1", filename: "02.json", paused: false, isNew: true },
+      {
+        source: "owner/repo",
+        setId: "fr-a1",
+        filename: "02.json",
+        paused: false,
+        isNew: true,
+      },
     ]);
   });
 
@@ -160,7 +182,13 @@ describe("planLessonTargets", () => {
     );
 
     expect(targets).toEqual([
-      { source: "owner/repo", setId: "fr-a1", filename: "02.json", paused: true, isNew: false },
+      {
+        source: "owner/repo",
+        setId: "fr-a1",
+        filename: "02.json",
+        paused: true,
+        isNew: false,
+      },
     ]);
   });
 
@@ -186,7 +214,11 @@ describe("planLessonTargets", () => {
     (status) => {
       const targets = planLessonTargets(
         [
-          row({ set_id: "fr-a1", lesson_filename: "02.json", updated_at: "2026-06-03T10:00:00Z" }),
+          row({
+            set_id: "fr-a1",
+            lesson_filename: "02.json",
+            updated_at: "2026-06-03T10:00:00Z",
+          }),
           row({
             set_id: "fr-a1",
             lesson_filename: "01.json",

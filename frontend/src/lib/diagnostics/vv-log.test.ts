@@ -1,11 +1,12 @@
 /** Tests for the persistent viewport/tap diagnostics log (#2782). */
 
-import {afterEach, beforeEach, describe, expect, it} from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   appendVvLogEntry,
   clearVvLog,
   readVvLog,
+  subscribeVvLog,
   vvLogAsText,
   vvLogCount,
   VV_LOG_MAX_ENTRIES,
@@ -14,7 +15,7 @@ import {
 const LOG_KEY = "adaptive-learner.vv_diag_log";
 
 function tap(deltaY: number): Parameters<typeof appendVvLogEntry>[0] {
-  return {kind: "tap", ts: 1735689600000, fix: "off", deltaY, tag: "button"};
+  return { kind: "tap", ts: 1735689600000, fix: "off", deltaY, tag: "button" };
 }
 
 describe("vv-log", () => {
@@ -54,6 +55,18 @@ describe("vv-log", () => {
     clearVvLog();
     expect(readVvLog()).toEqual([]);
     expect(vvLogCount()).toBe(0);
+  });
+
+  it("announces a new entry and a clear until the listener leaves (#4366)", () => {
+    const listener = vi.fn();
+    const unsubscribe = subscribeVvLog(listener);
+    appendVvLogEntry(tap(-3));
+    expect(listener).toHaveBeenCalledTimes(1);
+    clearVvLog();
+    expect(listener).toHaveBeenCalledTimes(2);
+    unsubscribe();
+    appendVvLogEntry(tap(-4));
+    expect(listener).toHaveBeenCalledTimes(2);
   });
 
   it("renders a paste-ready text protocol with header and one line per entry", () => {

@@ -30,7 +30,11 @@ function InTabProbe() {
   return (
     <div>
       <span data-testid="probe-mode">{mode}</span>
-      <button type="button" data-testid="probe-to-grid" onClick={() => setMode("grid")}>
+      <button
+        type="button"
+        data-testid="probe-to-grid"
+        onClick={() => setMode("grid")}
+      >
         grid
       </button>
     </div>

@@ -234,6 +234,8 @@ class ImportedConversationSource(str, Enum):
 | ProjectTag | project_tags | v1.9.0 | M:N（LearningProject、Tag） |
 | UserXP | user_xp | v1.16.0 | ユーザーごとのXP + レベルシングルトン |
 | XpPurchase | xp_purchases | v2.17.0 | XPでの購入1件（アバター枠、マスコットのバリエーション、アーケードゲーム）。所有はここから導かれる |
+| DueReview | due_reviews | v2.20.0 | 要素の期限が来ていたときの回答1件。定着率はここから計算される |
+| ReviewRun | review_runs | v2.20.0 | 復習1回分の時間。学習時間はレッスンの時間と復習の時間の合計 |
 | Badge | badges | v1.16.0 | バッジカタログ（YAMLからシード） |
 | UserBadge | user_badges | v1.16.0 | 獲得バッジレコード（追加のみ） |
 | UserStreak | user_streaks | v1.16.0 | ストリーク状態 + フリーズ + 週末モード |

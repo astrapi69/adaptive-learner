@@ -20,7 +20,12 @@ import {
 } from "../../lib/utils/updatePrefs";
 import { SettingsSection } from "./SettingsSection";
 
-const INTERVAL_OPTIONS: UpdateInterval[] = ["daily", "weekly", "monthly", "never"];
+const INTERVAL_OPTIONS: UpdateInterval[] = [
+  "daily",
+  "weekly",
+  "monthly",
+  "never",
+];
 
 /** Human "x ago" via the built-in Intl.RelativeTimeFormat. */
 function relativeTime(iso: string, lang: string): string | null {
@@ -42,7 +47,10 @@ function relativeTime(iso: string, lang: string): string | null {
   return rtf.format(Math.round(hr / 24), "day");
 }
 
-function intervalLabel(interval: UpdateInterval, t: (k: string, f?: string) => string): string {
+function intervalLabel(
+  interval: UpdateInterval,
+  t: (k: string, f?: string) => string,
+): string {
   switch (interval) {
     case "daily":
       return t("settings.updates.interval_daily", "Daily");
@@ -60,7 +68,9 @@ export default function UpdatesSettingsSection() {
   const { t, lang } = useI18n();
   const [prefs, setPrefs] = useState(readUpdatePrefs);
 
-  const lastChecked = prefs.last_check_at ? relativeTime(prefs.last_check_at, lang) : null;
+  const lastChecked = prefs.last_check_at
+    ? relativeTime(prefs.last_check_at, lang)
+    : null;
 
   return (
     <SettingsSection
@@ -75,7 +85,9 @@ export default function UpdatesSettingsSection() {
           type="checkbox"
           data-testid="update-auto-check-toggle"
           checked={prefs.auto_check}
-          onChange={(e) => setPrefs(writeUpdatePrefs({ auto_check: e.target.checked }))}
+          onChange={(e) =>
+            setPrefs(writeUpdatePrefs({ auto_check: e.target.checked }))
+          }
         />
       </label>
 
@@ -88,7 +100,11 @@ export default function UpdatesSettingsSection() {
           value={prefs.check_interval}
           disabled={!prefs.auto_check}
           onChange={(e) =>
-            setPrefs(writeUpdatePrefs({ check_interval: e.target.value as UpdateInterval }))
+            setPrefs(
+              writeUpdatePrefs({
+                check_interval: e.target.value as UpdateInterval,
+              }),
+            )
           }
           className="rounded-app border border-border bg-bg-surface px-2 py-1 text-fg-primary disabled:opacity-50"
         >
@@ -100,16 +116,25 @@ export default function UpdatesSettingsSection() {
         </select>
       </label>
 
-      <p className="m-0 text-sm text-fg-secondary" data-testid="update-last-check">
+      <p
+        className="m-0 text-sm text-fg-secondary"
+        data-testid="update-last-check"
+      >
         {lastChecked
-          ? t("settings.updates.last_check", "Last check: {when}").replace("{when}", lastChecked)
+          ? t("settings.updates.last_check", "Last check: {when}").replace(
+              "{when}",
+              lastChecked,
+            )
           : t("settings.updates.never_checked", "Never checked")}
       </p>
-      <p className="m-0 text-sm text-fg-secondary" data-testid="update-current-version">
-        {t("settings.updates.current_version", "Current version: v{version}").replace(
-          "{version}",
-          CURRENT_BUILD.version,
-        )}
+      <p
+        className="m-0 text-sm text-fg-secondary"
+        data-testid="update-current-version"
+      >
+        {t(
+          "settings.updates.current_version",
+          "Current version: v{version}",
+        ).replace("{version}", CURRENT_BUILD.version)}
       </p>
     </SettingsSection>
   );

@@ -118,11 +118,11 @@ created in `backend/Dockerfile`).
 
 `install.sh` and `install.ps1` are the curl-pipe installers
 for end users - they clone the tagged release (tarball download
-as the git-less fallback), set up
-`ADAPTIVE_LEARNER_SECRET_KEY`, and `docker compose up`.
+as the git-less fallback), create `.env`
+from `.env.example`, and run `docker compose up`.
 `start.sh` is the equivalent local entry point: it checks Docker,
-generates a random secret into `.env` from `.env.example` when no
-`.env` exists, then brings up the prod stack.
+creates `.env` from `.env.example` when none exists, then brings
+up the prod stack.
 
 The installers are regenerated at release time from
 `install.sh.template` / `install.ps1.template` plus
@@ -133,13 +133,11 @@ Don't edit the generated files directly.
 
 Four things matter for prod:
 
-1. **`ADAPTIVE_LEARNER_SECRET_KEY`**: must be a stable Fernet
-   key. Generate once, store it somewhere safe (HashiCorp
-   Vault, AWS Secrets Manager, a sealed `.env`). Losing it
-   means all encrypted API keys become unreadable. The app
-   fails hard at startup if it's unset (no silent default). For
-   the Docker stack, `start.sh` / the launcher auto-generate a
-   random key into `.env` on first run when none exists.
+1. **`ADAPTIVE_LEARNER_SECRET_KEY`**: optional. On first start the app
+   takes this Fernet key, or generates one, and stores it as
+   `.config/adaptive_learner/secret.key` in the data volume; from
+   then on the file wins. Back the volume up: without that file all
+   encrypted API keys become unreadable.
 2. **`ADAPTIVE_LEARNER_CORS_ORIGINS`**: comma-separated list
    of allowed origins. Default is permissive; tighten it down
    for prod.

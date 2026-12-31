@@ -1,10 +1,49 @@
-# What's new (v1.61 – v2.19)
+# What's new (v1.61 – v2.20)
 
 A user-oriented overview of the releases since v1.61.0. The full,
 technical notes per version are under
 [GitHub Releases](https://github.com/astrapi69/adaptive-learner/releases).
 
 ---
+
+## v2.20.2 - Your own lessons can be saved again
+
+- **Desktop app and your own server (update recommended)**: since v2.19.0,
+  lessons you made yourself could not be saved there. "Create a lesson" and
+  "Import table" ended with an error message. The online version in the browser
+  was not affected.
+- **Direct links**: a lesson you open by its link in a new browser now counts
+  as usual. Until now, progress and reviews were missing afterwards.
+
+## v2.20.1 - Cleaning up in the launcher no longer deletes learning data
+
+- **Launcher on Linux (update recommended)**: "Clean up now" deleted the
+  database and AI keys if the app also runs from source on the same computer.
+  Do not press the button in older launchers. Data of an installation made
+  with the launcher was not affected.
+
+## v2.20.0 - Tables become lessons, knowledge that stays
+
+- **Import a table**: under Content > Import, paste cells from Excel,
+  LibreOffice or Google Sheets, or choose a CSV file. Say what each column
+  holds, and the app builds the lessons.
+- **Send a set**: "Send" on a set of your own opens the share menu of your
+  device with the set as a file.
+- **Preview while writing**: the Lesson Creator shows the exercise as the
+  learner will see it, beside the editor or, on a phone, behind a switch.
+- **Word bank**: a cloze can be answered with words from a bank instead of
+  typing. In the Lesson Creator you choose how it is answered.
+- **What stays**: the statistics page shows how many due reviews you
+  answered correctly without a hint, and how many that is per hour of
+  learning.
+- **Smaller backups**: sets you downloaded go into the backup as a
+  reference and are downloaded again when you restore it. With "Include
+  downloaded content" they go in in full. The backup format is now 1.12.0;
+  older backups can still be restored.
+- **Fixed**: a finished lesson no longer comes back as paused. Choosing an
+  option no longer moves the page away. Read-aloud no longer reads a text
+  with a voice of another language. One broken lesson no longer hides the
+  other lessons of its set.
 
 ## v2.19.0 - A daily plan, review with context
 

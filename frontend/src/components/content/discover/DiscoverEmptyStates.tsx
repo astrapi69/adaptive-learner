@@ -95,10 +95,7 @@ export function DiscoverNoResults({
           one-tap escape to "All languages" (#1343). */}
       {sourceLanguageActive && (
         <p className="mt-2" data-testid="discover-empty-language">
-          {t(
-            "discover.empty.language_hint",
-            "Nothing in this language yet.",
-          )}{" "}
+          {t("discover.empty.language_hint", "Nothing in this language yet.")}{" "}
           <button
             type="button"
             className="text-accent hover:underline"
@@ -112,7 +109,10 @@ export function DiscoverNoResults({
       {/* Computed, per-facet exits: "Without {facet}: {n} sets" — the
           source-language fallback generalised to every facet (#2324). */}
       {relaxHints.length > 0 && (
-        <ul className="mt-2 flex list-none flex-col gap-1" data-testid="discover-empty-hints">
+        <ul
+          className="mt-2 flex list-none flex-col gap-1"
+          data-testid="discover-empty-hints"
+        >
           {relaxHints.map((hint) => (
             <li key={hint.facet}>
               <button

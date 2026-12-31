@@ -66,51 +66,91 @@ function PassVerdict({
     <p
       className={cn(
         "m-0 flex items-center gap-2 text-lg font-bold",
-        passed ? "text-[var(--exercise-correct)]" : "text-[var(--exercise-wrong)]",
+        passed
+          ? "text-[var(--exercise-correct)]"
+          : "text-[var(--exercise-wrong)]",
       )}
       data-testid={testId}
     >
-      {passed ? <Check size={22} aria-hidden="true" /> : <X size={22} aria-hidden="true" />}
-      {passed ? t("lesson.exam.passed", "Passed") : t("lesson.exam.not_passed", "Not passed")}
+      {passed ? (
+        <Check size={22} aria-hidden="true" />
+      ) : (
+        <X size={22} aria-hidden="true" />
+      )}
+      {passed
+        ? t("lesson.exam.passed", "Passed")
+        : t("lesson.exam.not_passed", "Not passed")}
       <span className="text-sm font-normal text-fg-muted">
-        {t("lesson.exam.threshold_hint", "(pass ≥ {pct}%)").replace("{pct}", String(mark))}
+        {t("lesson.exam.threshold_hint", "(pass ≥ {pct}%)").replace(
+          "{pct}",
+          String(mark),
+        )}
       </span>
     </p>
   );
 }
 
 /** The grade a run earned under a ``grades`` scheme, or that it reached none. */
-function GradeVerdict({ result, t }: { result: AuthorEvaluationResult; t: TFn }) {
+function GradeVerdict({
+  result,
+  t,
+}: {
+  result: AuthorEvaluationResult;
+  t: TFn;
+}) {
   const grade = result.outcome.grade;
   const label = grade
     ? t("lesson.exam.grade", "Grade: {grade}").replace(
         "{grade}",
-        grade.label_native ? `${grade.label} (${grade.label_native})` : grade.label,
+        grade.label_native
+          ? `${grade.label} (${grade.label_native})`
+          : grade.label,
       )
     : t("lesson.exam.no_grade", "No grade reached");
   return (
-    <p className="m-0 text-lg font-bold text-fg-primary" data-testid="lesson-exam-result-verdict">
+    <p
+      className="m-0 text-lg font-bold text-fg-primary"
+      data-testid="lesson-exam-result-verdict"
+    >
       {label}
     </p>
   );
 }
 
 /** The run's percent under a ``percent`` scheme, plus the advisory mark. */
-function PercentVerdict({ result, t }: { result: AuthorEvaluationResult; t: TFn }) {
+function PercentVerdict({
+  result,
+  t,
+}: {
+  result: AuthorEvaluationResult;
+  t: TFn;
+}) {
   const { passed } = result.outcome;
   return (
     <>
-      <p className="m-0 text-lg font-bold text-fg-primary" data-testid="lesson-exam-result-verdict">
+      <p
+        className="m-0 text-lg font-bold text-fg-primary"
+        data-testid="lesson-exam-result-verdict"
+      >
         {t("lesson.exam.percent_result", "{pct}% correct").replace(
           "{pct}",
           formatPercent(result.percent),
         )}
       </p>
       {passed !== undefined && result.passPercent !== null && (
-        <p className="m-0 mt-1 text-sm text-fg-secondary" data-testid="lesson-exam-result-advisory">
+        <p
+          className="m-0 mt-1 text-sm text-fg-secondary"
+          data-testid="lesson-exam-result-advisory"
+        >
           {(passed
-            ? t("lesson.exam.advisory_reached", "Recommended mark of {pct}% reached")
-            : t("lesson.exam.advisory_missed", "Recommended mark of {pct}% not reached")
+            ? t(
+                "lesson.exam.advisory_reached",
+                "Recommended mark of {pct}% reached",
+              )
+            : t(
+                "lesson.exam.advisory_missed",
+                "Recommended mark of {pct}% not reached",
+              )
           ).replace("{pct}", String(result.passPercent))}
         </p>
       )}
@@ -119,7 +159,13 @@ function PercentVerdict({ result, t }: { result: AuthorEvaluationResult; t: TFn 
 }
 
 /** The author's verdict, by scheme (#3736). */
-function AuthorVerdict({ result, t }: { result: AuthorEvaluationResult; t: TFn }) {
+function AuthorVerdict({
+  result,
+  t,
+}: {
+  result: AuthorEvaluationResult;
+  t: TFn;
+}) {
   const { scheme, passed } = result.outcome;
   if (scheme === "grades") {
     return (
@@ -127,15 +173,29 @@ function AuthorVerdict({ result, t }: { result: AuthorEvaluationResult; t: TFn }
         <GradeVerdict result={result} t={t} />
         {passed !== undefined && result.passPercent !== null && (
           <div className="mt-1">
-            <PassVerdict passed={passed} mark={result.passPercent} t={t} testId="lesson-exam-result-pass" />
+            <PassVerdict
+              passed={passed}
+              mark={result.passPercent}
+              t={t}
+              testId="lesson-exam-result-pass"
+            />
           </div>
         )}
       </>
     );
   }
-  if (scheme === "pass_fail" && passed !== undefined && result.passPercent !== null) {
+  if (
+    scheme === "pass_fail" &&
+    passed !== undefined &&
+    result.passPercent !== null
+  ) {
     return (
-      <PassVerdict passed={passed} mark={result.passPercent} t={t} testId="lesson-exam-result-verdict" />
+      <PassVerdict
+        passed={passed}
+        mark={result.passPercent}
+        t={t}
+        testId="lesson-exam-result-verdict"
+      />
     );
   }
   return <PercentVerdict result={result} t={t} />;
@@ -155,7 +215,8 @@ export default function LessonExamResult({
   onRetry,
 }: LessonExamResultProps) {
   const { t } = useI18n();
-  const heading = authorEvaluation?.title ?? t("lesson.exam.result_title", "Exam result");
+  const heading =
+    authorEvaluation?.title ?? t("lesson.exam.result_title", "Exam result");
   // Under ``percent`` the author's mark is advisory, so it is no verdict.
   const passed = authorEvaluation
     ? authorEvaluation.outcome.scheme === "percent"
@@ -178,7 +239,10 @@ export default function LessonExamResult({
       {authorEvaluation ? (
         <>
           <AuthorVerdict result={authorEvaluation} t={t} />
-          <p className="m-0 mt-2 text-xs text-fg-muted" data-testid="lesson-exam-result-source">
+          <p
+            className="m-0 mt-2 text-xs text-fg-muted"
+            data-testid="lesson-exam-result-source"
+          >
             {t(
               "lesson.exam.author_source",
               "Evaluated by this set's own rules, not your own pass threshold",

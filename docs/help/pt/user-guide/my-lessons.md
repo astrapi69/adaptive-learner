@@ -1,8 +1,8 @@
 <!-- Translation: AI-generated, pending native review -->
 
-# As Minhas Lições: criar, guardar, partilhar
+# Minhas lições: criar, guardar, partilhar
 
-**As Minhas Lições** são lições que *você* cria - convertidas no
+**Minhas lições** são lições que *você* cria - convertidas no
 mesmo formato offline e jogável que os conjuntos de conteúdo
 descarregados. Pode criar uma lição a partir de uma conversa
 analisada, guardar uma boa lição adaptativa para repetir, exportar
@@ -16,19 +16,19 @@ conteúdo ao seu fornecedor de IA.
 
 Encontrará **Minhas lições** na página **Importar** (`/import`),
 por baixo dos botões para importar e criar lições. Algumas das suas
-lições aparecem também no **Navegador de Conjuntos** (`/content`),
-dentro do conteúdo descarregado correspondente.
+lições aparecem também em **Conteúdo > Meu conteúdo** (`/content`), na
+Visão em grade, dentro do conteúdo descarregado correspondente.
 
 ---
 
 ## Criar uma lição a partir de uma análise de conversa
 
-1. Importe uma conversa e **Analise-a** (ver *Importação*).
-2. No resultado da análise, clique em **Guardar como Lição Offline**.
+1. Importe uma conversa e clique em **Analisar** (ver *Importar*).
+2. No resultado da análise, clique em **Salvar como lição offline**.
 3. Uma pré-visualização mostra a estrutura da lição - quantos
    exercícios e passos teóricos, o tempo estimado. Ajuste o título
    se quiser.
-4. Clique em **Guardar**. A lição aparece em **As Minhas Lições**.
+4. Clique em **Salvar**. A lição aparece em **Minhas lições**.
 
 A lição é construída a partir do que a análise encontrou:
 
@@ -53,30 +53,45 @@ pontuação completa, exatamente como uma lição descarregada.
 
 ## Jogar, editar, eliminar
 
-Cada Minha Lição tem:
+Cada uma das suas lições tem:
 
 - **Jogar** - abrir no visualizador de lições.
 - **Editar** - abre o **Criador de Lições pré-preenchido** com os
   metadados, os cartões e os exercícios da lição. Se um dos seus
-  conjuntos contiver **várias lições**, um **seletor de lições**
-  pergunta primeiro qual quer editar. As lições de texto de livro
+  conjuntos contiver **várias lições**, cada lição da sua lista tem o
+  seu próprio **Editar**; no editor, **Lição deste conjunto** muda para
+  outra. As lições de texto de livro
   abrem diretamente o editor de exercícios; os metadados do livro
-  anexados são preservados. Ao guardar, escolha entre **Guardar
+  anexados são preservados. Ao guardar, escolha entre **Salvar
   alterações** (substitui a mesma lição - o seu progresso de
   aprendizagem mantém-se para os cartões inalterados, os alterados
-  recomeçam do zero) e **Guardar como cópia** (cria uma nova lição,
+  recomeçam do zero) e **Salvar como cópia** (cria uma nova lição,
   o original fica intacto). As lições baseadas em análise continuam
   a abrir a análise de chat subjacente. As lições de terceiros
   (descarregadas) permanecem só de leitura.
-- **Eliminar** - removê-la (com confirmação).
+- **Excluir** - removê-la (com confirmação).
+
+---
+
+## Combinar várias lições num conjunto
+
+Com **"Combinar em um conjunto"** em Minhas lições, assinala várias das
+suas próprias lições e junta-as - ou num **novo conjunto** (título,
+descrição opcional, nível) ou num **conjunto próprio já existente**. Se
+a seleção misturar idiomas ou níveis, uma indicação que não bloqueia
+avisa-o disso (o conjunto fica com a combinação mais comum). Os
+ficheiros de lição com o mesmo nome recebem automaticamente um sufixo
+numérico em vez de se substituírem uns aos outros. O conjunto combinado
+é um conjunto próprio normal - jogue-o, exporte-o e partilhe-o como de
+costume.
 
 ---
 
 ## Guardar uma lição adaptativa
 
-Quando termina uma **lição adaptativa**, um botão **Guardar esta
+Quando termina uma **lição adaptativa**, um botão **Salvar esta
 lição?** aparece no resumo. Guardar mantém um instantâneo que pode
-repetir mais tarde a partir de As Minhas Lições - útil quando uma
+repetir mais tarde a partir de Minhas lições - útil quando uma
 sessão adaptativa se revelou especialmente útil. O instantâneo
 permanece jogável mesmo que o gerador adaptativo mude numa versão
 posterior.
@@ -85,7 +100,7 @@ posterior.
 
 ## Exportar e partilhar
 
-Cada Minha Lição pode ser partilhada. Exportar não precisa de conta; o
+Cada uma das suas lições pode ser partilhada. Exportar não precisa de conta; o
 pull request para a comunidade precisa de uma conta GitHub. Um token do
 GitHub acelera o pull request e é necessário para partilhar um conjunto
 inteiro como repositório próprio:
@@ -93,6 +108,12 @@ inteiro como repositório próprio:
 - **Exportar** - descarregar a lição como um único ficheiro `.json`.
 - **Exportar como conjunto** - descarregar um `.zip` de conjunto de
   conteúdo (manifesto + lições).
+- **Enviar** - abre o menu de partilha do sistema. Aí escolhe quem
+  recebe o conjunto, por exemplo por mensagem ou por e-mail. Quem o
+  recebe abre-o com **Importar lição**. Se o browser não conseguir
+  partilhar um `.zip`, o ficheiro é um `.txt`; a importação lê ambos.
+  Num browser sem menu de partilha para ficheiros, o botão está
+  desativado e indica-o; use aí **Exportar**.
 - **Compartilhar com a comunidade** - leva a um **pull request** no
   repositório oficial de conteúdo. O JSON da lição fica no caminho
   certo da árvore de conteúdo, e a validação do repositório corre
@@ -112,7 +133,7 @@ inteiro como repositório próprio:
       você os arrasta. Em todos estes casos, o GitHub só cria o fork e
       o pull request quando você confirmar no GitHub.
     - **Com um token do GitHub** (Configurações > Integrações, ver
-      [Configurações](settings.md)) - você partilha uma lição isolada
+      [Configurações](settings.md#integracoes)) - você partilha uma lição isolada
       sem sair da aplicação: a aplicação faz o fork do repositório, faz
       commit da lição, abre o pull request e depois mostra-lhe a
       ligação. Um conjunto com várias lições continua a seguir o
@@ -146,16 +167,21 @@ padrões de erro frequentes.
 
 ## Importar uma lição
 
-Na página **Importar**, clique em **Importar lição**, escolha uma
-lição `.json` ou um conjunto `.zip`, e a aplicação valida-o e mostra
-uma pré-visualização. Confirme para adicioná-lo a Minhas lições. Se o
-ficheiro for inválido, verá uma razão específica em vez de uma
+Cada forma de importar, com exemplos para copiar, também para lições e
+listas de vocabulário de uma IA de chat, está em
+[Importar lições](../content-creation/importing.md). Em resumo:
+
+Na página **Importar**, clique em **Importar lição**. Cole a lição ou
+escolha uma lição `.json` ou um conjunto `.zip` ou `.txt`. A aplicação
+valida-a e mostra uma pré-visualização. Confirme para adicioná-la a
+Minhas lições. Se for inválida, verá uma razão específica em vez de uma
 importação quebrada.
 
 Isto fecha o ciclo: um aprendente exporta uma lição, outro importa
 e joga - completamente offline.
 
-Uma lição escrita por uma IA de chat importa-se da mesma forma, como
-ficheiro `.json`. [Criar lições com uma IA](../content-creation/ai-authoring.md)
+Uma lição escrita por uma IA de chat importa-se da mesma forma: copie a
+resposta completa e cole-a. [Criar lições com uma IA](../content-creation/ai-authoring.md)
 contém o prompt para copiar e os passos desde a resposta da IA até à
-lição importada.
+lição importada. Se colar uma tabela, a aplicação oferece continuar em
+**Importar tabela**.

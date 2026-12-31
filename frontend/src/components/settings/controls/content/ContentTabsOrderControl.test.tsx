@@ -53,7 +53,12 @@ describe("ContentTabsOrderControl", () => {
       "content-tabs-order-item-import",
       "content-tabs-order-item-create",
     ]);
-    expect(readContentTabOrder()).toEqual(["my", "discover", "import", "create"]);
+    expect(readContentTabOrder()).toEqual([
+      "my",
+      "discover",
+      "import",
+      "create",
+    ]);
   });
 
   it("lets the arrows wrap under a full-width label on narrow viewports (#3027)", () => {

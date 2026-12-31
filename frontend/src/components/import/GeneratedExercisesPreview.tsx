@@ -34,7 +34,10 @@ function typeLabel(type: ContentLessonExercise["type"], t: Translate): string {
   // (create_lesson.extensions.type.<name>), so no new i18n keys are needed.
   if (type.startsWith("ext:al-")) {
     const name = type.slice("ext:al-".length);
-    return t(`create_lesson.extensions.type.${name}`, EXTENSION_FALLBACK[type] ?? type);
+    return t(
+      `create_lesson.extensions.type.${name}`,
+      EXTENSION_FALLBACK[type] ?? type,
+    );
   }
   switch (type) {
     case "matching":

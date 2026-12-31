@@ -44,8 +44,13 @@ function renderSummary(correctionSummary?: CorrectionSummary | null) {
 describe("ErrorReplaySummary correction summary (#3575)", () => {
   it("lists what was corrected when the source run came along", () => {
     renderSummary(SUMMARY);
-    expect(screen.getByTestId("correction-summary")).toHaveTextContent("1 of 1 corrected");
-    expect(screen.getByTestId("correction-summary-entry-s1")).toHaveAttribute("data-corrected", "true");
+    expect(screen.getByTestId("correction-summary")).toHaveTextContent(
+      "1 of 1 corrected",
+    );
+    expect(screen.getByTestId("correction-summary-entry-s1")).toHaveAttribute(
+      "data-corrected",
+      "true",
+    );
   });
 
   it.each([
@@ -53,7 +58,9 @@ describe("ErrorReplaySummary correction summary (#3575)", () => {
     ["null (a flash round)", null],
   ])("keeps the score-only recap when the summary is %s", (_name, summary) => {
     renderSummary(summary);
-    expect(screen.getByTestId("error-replay-summary-score")).toBeInTheDocument();
+    expect(
+      screen.getByTestId("error-replay-summary-score"),
+    ).toBeInTheDocument();
     expect(screen.queryByTestId("correction-summary")).toBeNull();
   });
 });

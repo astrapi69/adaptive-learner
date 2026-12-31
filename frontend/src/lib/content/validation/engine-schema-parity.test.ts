@@ -44,7 +44,10 @@ describe("app-generated schemas match the pinned learn-content-engine release", 
       readFileSync(join(HERE, "..", "..", "..", "..", "package.json"), "utf-8"),
     ) as { dependencies?: Record<string, string> };
     const pin = pkg.dependencies?.["learn-content-engine"];
-    expect(pin, "learn-content-engine must be a runtime dependency").toBeTruthy();
+    expect(
+      pin,
+      "learn-content-engine must be a runtime dependency",
+    ).toBeTruthy();
     expect(pin).toMatch(/^\d+\.\d+\.\d+$/);
   });
 

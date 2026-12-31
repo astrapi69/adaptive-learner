@@ -25,7 +25,10 @@
  */
 
 import { useI18n } from "../../../hooks/ui/useI18n";
-import { formatDuration, hitRatePercent } from "../../../lib/endless/endless-format";
+import {
+  formatDuration,
+  hitRatePercent,
+} from "../../../lib/endless/endless-format";
 import ProgressBar from "../../../shared/data-display/ProgressBar";
 import type { RunnerSource, RunnerTestIdPrefix } from "./types";
 
@@ -49,7 +52,12 @@ interface StreamStatLineProps {
 /** ``12:34 | 45 cards | 38 correct (84%)``: the running tally of a stream.
  *  The clock carries its own ``{prefix}-stat-time`` testid so the visual
  *  baseline can mask exactly the digits that tick in real time (#3215). */
-function StreamStatLine({ testIdPrefix, i18nNamespace, stats, elapsedSec }: StreamStatLineProps) {
+function StreamStatLine({
+  testIdPrefix,
+  i18nNamespace,
+  stats,
+  elapsedSec,
+}: StreamStatLineProps) {
   const { t } = useI18n();
   return (
     <div className="flex flex-wrap items-center gap-3 px-2 py-1">
@@ -57,12 +65,20 @@ function StreamStatLine({ testIdPrefix, i18nNamespace, stats, elapsedSec }: Stre
         className="m-0 font-mono text-sm text-fg-primary"
         data-testid={`${testIdPrefix}-stat-line`}
       >
-        <span data-testid={`${testIdPrefix}-stat-time`}>{formatDuration(elapsedSec)}</span>
+        <span data-testid={`${testIdPrefix}-stat-time`}>
+          {formatDuration(elapsedSec)}
+        </span>
         {" | "}
-        {t(`${i18nNamespace}.stat.cards`, "{n} cards").replace("{n}", String(stats.cards))}
+        {t(`${i18nNamespace}.stat.cards`, "{n} cards").replace(
+          "{n}",
+          String(stats.cards),
+        )}
         {" | "}
-        {t(`${i18nNamespace}.stat.correct`, "{n} correct").replace("{n}", String(stats.correct))} (
-        {hitRatePercent(stats)}%)
+        {t(`${i18nNamespace}.stat.correct`, "{n} correct").replace(
+          "{n}",
+          String(stats.correct),
+        )}{" "}
+        ({hitRatePercent(stats)}%)
       </p>
     </div>
   );

@@ -49,16 +49,17 @@ Regras:
 
 ## Usar a lição na aplicação
 
-1. Copia o conteúdo do bloco de código da resposta da IA, sem os três acentos graves antes e depois, e guarda-o como um ficheiro cujo nome termine em `.json`, por exemplo `licao.json`.
-2. Na aplicação, abre **Importar** (`/import`) e clica em **Importar lição**. Escolhe o ficheiro.
-3. A aplicação verifica o ficheiro face ao formato de lição antes de guardar o que quer que seja. Se o ficheiro estiver certo, uma pré-visualização mostra o título, a língua e o número de exercícios; clica em **Importar**. A lição aparece na mesma página em **Minhas lições**, pronta a jogar e a editar no Criador de Lições.
+1. Copia a resposta completa da IA. O texto antes e depois do bloco de código não incomoda.
+2. Na aplicação, abre **Importar** (`/import`), clica em **Importar lição** e depois em **Colar o texto copiado**. Se o navegador não o permitir, toca no campo, cola aí o texto e clica em **Verificar**. Também podes escolher um ficheiro `.json` ou `.txt` guardado.
+3. A aplicação verifica o texto face ao formato de lição antes de guardar o que quer que seja. Se estiver certo, uma pré-visualização mostra o título, a língua e o número de exercícios; clica em **Importar**. Depois, **Abrir a lição** inicia-a. Ela está também na mesma página em **Minhas lições**, pronta a jogar e a editar no Criador de Lições.
 
-Se o ficheiro não corresponder ao formato, a aplicação mostra **Arquivo inválido** com uma descrição técnica do primeiro problema encontrado, por exemplo um campo em falta ou um exercício que nomeia um cartão que a lição não tem. Cola essa mensagem no chat e pede à IA que corrija o ficheiro. Quando importas o ficheiro corrigido, a aplicação vê que já existe uma lição com esse título e pergunta se queres **Substituir** ou **Importar como cópia**.
+Se o texto não corresponder ao formato, a aplicação mostra **Não é possível importar** com uma descrição técnica do primeiro problema encontrado, por exemplo um campo em falta ou um exercício que nomeia um cartão que a lição não tem. Se faltar o fim da resposta, diz que a resposta está incompleta. Clica em **Copiar a mensagem para a IA**, cola a mensagem no chat e põe a resposta corrigida no mesmo campo. Se já importaste uma lição com esse título, a aplicação pergunta se queres **Substituir** ou **Importar como cópia**.
 
-Um ficheiro `.json` contém uma lição. Em **Minhas lições** podes juntar várias das tuas lições num set, ver [Minhas lições](../user-guide/my-lessons.md). Para ofereceres lições a outros como set para descarregar, coloca-as no teu próprio repositório de conteúdo, ver [Múltiplos repositórios de conteúdo](../features/content-repos.md).
+Se a resposta contiver várias lições, a aplicação importa-as juntas como um set. Em **Minhas lições** podes juntar várias das tuas lições num set, ver [Minhas lições](../user-guide/my-lessons.md). Para ofereceres lições a outros como set para descarregar, coloca-as no teu próprio repositório de conteúdo, ver [Múltiplos repositórios de conteúdo](../features/content-repos.md).
 
 ## Páginas relacionadas
 
+- [Importar lições](importing.md) - o caminho da IA até à aplicação passo a passo, com um exemplo completo
 - [Minhas lições](../user-guide/my-lessons.md) - importar, jogar, editar e juntar as tuas próprias lições
 - [Criar lições - visão geral](overview.md)
 - [Criar conteúdos de lições (programador)](../developer/authoring-content.md) - detalhes do esquema, assets, cartões de código/fórmula

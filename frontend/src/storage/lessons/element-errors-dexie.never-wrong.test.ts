@@ -13,89 +13,92 @@
  */
 
 import "fake-indexeddb/auto";
-import {beforeEach, describe, expect, it} from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 
-import {_resetDbForTests, getDb} from "../dexie/db";
+import { _resetDbForTests, getDb } from "../dexie/db";
 import {
-    computeReviewQueueDexie,
-    recordElementAttemptsDexie,
+  computeReviewQueueDexie,
+  recordElementAttemptsDexie,
 } from "./element-errors-dexie";
-import type {ElementAttempt} from "../types";
+import type { ElementAttempt } from "../types";
 
 const USER = "user-1";
 const SET = "language-fr-a1";
 
 function attempt(
-    elementKey: string,
-    correct: boolean,
-    overrides: Partial<ElementAttempt> = {},
+  elementKey: string,
+  correct: boolean,
+  overrides: Partial<ElementAttempt> = {},
 ): ElementAttempt {
-    return {
-        set_id: SET,
-        lesson_id: "01-greetings.json",
-        exercise_id: "ex-thanks",
-        element_key: elementKey,
-        element_type: "vocabulary",
-        user_answer: correct ? elementKey : "x",
-        correct_answer: elementKey,
-        correct,
-        ...overrides,
-    };
+  return {
+    set_id: SET,
+    lesson_id: "01-greetings.json",
+    exercise_id: "ex-thanks",
+    element_key: elementKey,
+    element_type: "vocabulary",
+    user_answer: correct ? elementKey : "x",
+    correct_answer: elementKey,
+    correct,
+    ...overrides,
+  };
 }
 
 beforeEach(async () => {
-    const db = getDb();
-    try {
-        await db.elementErrors.clear();
-    } catch {
-        /* fresh DB */
-    }
-    await _resetDbForTests();
+  const db = getDb();
+  try {
+    await db.elementErrors.clear();
+  } catch {
+    /* fresh DB */
+  }
+  await _resetDbForTests();
 });
 
 describe("#3170 computeReviewQueueDexie: never-wrong rows", () => {
-    it("repro: a flawless first attempt does NOT enter the default queue", async () => {
-        await recordElementAttemptsDexie(USER, [attempt("merci", true)]);
-        expect(await computeReviewQueueDexie(USER)).toEqual([]);
-    });
+  it("repro: a flawless first attempt does NOT enter the default queue", async () => {
+    await recordElementAttemptsDexie(USER, [attempt("merci", true)]);
+    expect(await computeReviewQueueDexie(USER)).toEqual([]);
+  });
 
-    it("happy path: the toggle opts never-wrong rows back in", async () => {
-        await recordElementAttemptsDexie(USER, [attempt("merci", true)]);
-        const queue = await computeReviewQueueDexie(USER, {
-            includeNeverWrong: true,
-        });
-        expect(queue).toHaveLength(1);
-        expect(queue[0].error_count).toBe(0);
-        expect(queue[0].correct_streak).toBe(1);
+  it("happy path: the toggle opts never-wrong rows back in", async () => {
+    await recordElementAttemptsDexie(USER, [attempt("merci", true)]);
+    const queue = await computeReviewQueueDexie(USER, {
+      includeNeverWrong: true,
     });
+    expect(queue).toHaveLength(1);
+    expect(queue[0].error_count).toBe(0);
+    expect(queue[0].correct_streak).toBe(1);
+  });
 
-    it.each([
-        {id: "wrong-once", outcomes: [false]},
-        {id: "wrong-then-corrected", outcomes: [false, true]},
-        {id: "right-then-wrong", outcomes: [true, false]},
-        {id: "corrected-twice-not-yet-mastered", outcomes: [false, true, true]},
-    ])("boundary: a row with an error stays in the default queue ($id)", async ({outcomes}) => {
-        for (const correct of outcomes) {
-            await recordElementAttemptsDexie(USER, [attempt("merci", correct)]);
-        }
-        const queue = await computeReviewQueueDexie(USER);
-        expect(queue).toHaveLength(1);
-        expect(queue[0].error_count).toBe(1);
-    });
+  it.each([
+    { id: "wrong-once", outcomes: [false] },
+    { id: "wrong-then-corrected", outcomes: [false, true] },
+    { id: "right-then-wrong", outcomes: [true, false] },
+    { id: "corrected-twice-not-yet-mastered", outcomes: [false, true, true] },
+  ])(
+    "boundary: a row with an error stays in the default queue ($id)",
+    async ({ outcomes }) => {
+      for (const correct of outcomes) {
+        await recordElementAttemptsDexie(USER, [attempt("merci", correct)]);
+      }
+      const queue = await computeReviewQueueDexie(USER);
+      expect(queue).toHaveLength(1);
+      expect(queue[0].error_count).toBe(1);
+    },
+  );
 
-    it("edge: mixed rows -> only the error rows, priority order kept", async () => {
-        await recordElementAttemptsDexie(USER, [
-            attempt("clean-a", true),
-            attempt("clean-b", true),
-            attempt("corrected", false),
-        ]);
-        await recordElementAttemptsDexie(USER, [attempt("corrected", true)]);
-        await recordElementAttemptsDexie(USER, [attempt("wrong", false)]);
-        const queue = await computeReviewQueueDexie(USER);
-        expect(queue.map((q) => q.element_key)).toEqual(["wrong", "corrected"]);
-        const everything = await computeReviewQueueDexie(USER, {
-            includeNeverWrong: true,
-        });
-        expect(everything).toHaveLength(4);
+  it("edge: mixed rows -> only the error rows, priority order kept", async () => {
+    await recordElementAttemptsDexie(USER, [
+      attempt("clean-a", true),
+      attempt("clean-b", true),
+      attempt("corrected", false),
+    ]);
+    await recordElementAttemptsDexie(USER, [attempt("corrected", true)]);
+    await recordElementAttemptsDexie(USER, [attempt("wrong", false)]);
+    const queue = await computeReviewQueueDexie(USER);
+    expect(queue.map((q) => q.element_key)).toEqual(["wrong", "corrected"]);
+    const everything = await computeReviewQueueDexie(USER, {
+      includeNeverWrong: true,
     });
+    expect(everything).toHaveLength(4);
+  });
 });

@@ -91,17 +91,15 @@ silently.
 
 ## What does the method switch mean?
 
-When three sessions in a row show your understanding stagnant
-AND your stress high, the app surfaces a banner: "Want to try
-[other method] for the next session?". The recommendation
-prefers your second-strongest method from the assessment that
-you haven't used recently.
+When three sessions in a row show your understanding stagnant AND your
+stress high, the app shows the banner "Method switch recommended".
+**Switch method** takes the suggestion. It names a method
+you have not used recently.
 
-It's a *suggestion*, not an order. You can dismiss the banner
-and continue with your current method; the banner reappears if
-the stagnation pattern continues. Method switches are
-recorded in the `method_switches` table and surface in the
-Progress page distribution.
+It's a *suggestion*, not an order. **Keep current method** closes the
+banner and you continue as before; the banner reappears if the
+stagnation pattern continues. Method switches are recorded in the
+`method_switches` table and surface in the Progress page distribution.
 
 ## What is auto-loop?
 
@@ -178,19 +176,16 @@ far you cannot pair a device, and without pairing, sync exchanges
 no data. What you see under Settings > Data > Sync depends on the
 storage mode:
 
-- In Local mode this area shows no controls, but instead the
-  notice "Only available with the desktop app." The browser
-  version always uses Local mode, also as an installed web app;
-  in the desktop app the same notice appears as long as it is set
-  to Local mode (Settings > General > Storage mode: "Local
-  (Browser)"). However, the desktop app does not sync yet either
+- In Local mode this area shows no controls, only the notice "Sync is
+  not available yet". The browser version always uses Local mode, also
+  as an installed web app; in the desktop app the same notice appears as
+  long as it is set to Local mode (Settings > General > Storage mode:
+  "Local (Browser)"). However, the desktop app does not sync yet either
   (see the next point).
-- In the desktop app's Server mode (Settings > General >
-  Storage mode: "Server") this area shows fields for host and port
-  and the button "Generate pairing code". Clicking it shows a
-  pairing link, a QR code and a button for copying the link. But
-  no device can redeem this link yet, not even through the QR
-  code; so a second device cannot be paired with it so far.
+- In the desktop app's Server mode (Settings > General > Storage mode:
+  "Server") this area shows fields for host and port and the button
+  "Generate pairing code". All of them are disabled, with the notice
+  "Pairing is in preparation: no device can redeem a pairing code yet".
 
 As long as sync is not available, you move your data to another
 device with a backup, though not all of it. Among other things, a

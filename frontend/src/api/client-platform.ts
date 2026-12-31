@@ -44,7 +44,8 @@ export const platformApi = {
       ),
     session: (sessionId: string, lang: string) =>
       apiCall<import("../storage/backup/export-types").SessionDetail>(
-        `/export/session/${encodeURIComponent(sessionId)}` + `?lang=${encodeURIComponent(lang)}`,
+        `/export/session/${encodeURIComponent(sessionId)}` +
+          `?lang=${encodeURIComponent(lang)}`,
       ),
     curriculum: (curriculumId: string, lang: string) =>
       apiCall<import("../storage/backup/export-types").CurriculumOverview>(
@@ -104,7 +105,10 @@ export const platformApi = {
         Object.keys(query).length > 0 ? { query } : undefined,
       );
     },
-    createQuestion: (userId: string, body: import("../storage/types").StudyQuestionCreateBody) =>
+    createQuestion: (
+      userId: string,
+      body: import("../storage/types").StudyQuestionCreateBody,
+    ) =>
       apiCall<import("../storage/types").StudyQuestion>(
         `/plugins/notebooklm/questions?user_id=${encodeURIComponent(userId)}`,
         { method: "POST", body },
@@ -141,7 +145,10 @@ export const platformApi = {
       );
       if (!res.ok) {
         const body = await res.json().catch(() => ({ detail: "" }));
-        throw new ApiError(res.status, body.detail || `Study guide failed (HTTP ${res.status})`);
+        throw new ApiError(
+          res.status,
+          body.detail || `Study guide failed (HTTP ${res.status})`,
+        );
       }
       return await res.text();
     },
@@ -191,7 +198,10 @@ export const platformApi = {
       );
       if (!res.ok) {
         const body = await res.json().catch(() => ({ detail: "" }));
-        throw new ApiError(res.status, body.detail || `Export-zip failed (HTTP ${res.status})`);
+        throw new ApiError(
+          res.status,
+          body.detail || `Export-zip failed (HTTP ${res.status})`,
+        );
       }
       return await res.blob();
     },
@@ -206,9 +216,12 @@ export const platformApi = {
         repo_path: string;
         commit_sha: string;
         tag: string | null;
-      }>(`/plugins/learning-repo/persist/${encodeURIComponent(projectId)}${qs}`, {
-        method: "POST",
-      });
+      }>(
+        `/plugins/learning-repo/persist/${encodeURIComponent(projectId)}${qs}`,
+        {
+          method: "POST",
+        },
+      );
     },
   },
 };
