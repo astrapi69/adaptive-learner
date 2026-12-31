@@ -35,16 +35,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0496 | The same from a short onto a long step: the anchor is at the top, the content scrolls normally | | | |
 | TC-0497 | With "Reduce motion" in the system: the jump happens without animation, same result | | | |
 
-### TS-0066 Settings > Data: Cleanup Cards (#2955)
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0499 | Settings > Data: the "Maximum lesson size" card sits directly below "Offline cache"; the "Paused lessons on the Dashboard" card sits directly above "Disconnected content" (with no disconnected content, directly above the danger zone) | | | |
-| TC-0500 | Settings > Learning ends with "Gamification"; neither card is there any more | | | |
-| TC-0501 | Set "Steps per part" to 15, reload the page: the value stays 15; set "Hide paused lessons older than" to "60 days", reload: the choice stays "60 days" | | | |
-| TC-0502 | Repeat both in browser mode (Settings > Data > storage mode): same behaviour | | | |
-| TC-0916 | Set the window to "7 days": a lesson paused more than 7 days ago is missing from the paused-lessons card on the Dashboard, but it is not abandoned: opened, it resumes at its position with its answers (#3360; backdate the pause via the device date or a backup file) | | | |
-
 ### TS-0068 First Display: No Language Mix (#2796)
 
 | TC | Step | Expected Result | OK | BUG |
@@ -55,28 +45,11 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0069 Evaluation at Set End (#2792)
 
-> TC-0513 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0511, TC-0512, TC-0513, TC-0514, TC-0516 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0511 | Finish the last lesson of a set: the completion card offers "View review" as the first action, "View Set" beside it | | | |
-| TC-0512 | The review shows four headline figures (total mistakes, mastered percentage, still open, time spent) and below them mistakes per lesson, per exercise type, and the biggest weak spots with your own wrong answer next to the correct one | | | |
-| TC-0514 | "Practise mistakes" leads into the set's review session, "Back to the set" to the set page | | | |
 | TC-0515 | **Set without a mistake (#4332):** finish every lesson of a set without a mistake (pick a short set), then press "View review" on the completion card. "Total mistakes" and "Still open" read 0. "Practise mistakes" is visible but greyed out and cannot be pressed; next to it stands "No open mistakes right now.". "Back to the set" works. Automated: `e2e/dexie/practice-action.spec.ts`; a screen reader reading out the reason is manual only | | | |
-| TC-0516 | Check both in browser mode (no server) - the figures come from the local database there | | | |
-
-### TS-0070 Learning Path Set: "Repeat All" Resets Results (#3170)
-
-> TC-0519 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0517 | Open the learning path and expand a set with results: the action bar shows "Repeat everything" (`set-reset-results-<id>`) next to "Train errors"; a never-started set does not show the button | | | |
-| TC-0518 | Press it: the confirmation "Reset all results?" names the set title, the number of lessons with results, that score, stars and study time are reset, that the previous run's mistakes stay as history and that XP and badges are unchanged; below it "Average so far: N%" (for a set without a scored lesson "No average yet.") | | | |
-| TC-0520 | "Reset and start over": success toast, lesson 1 of the set opens; back on the learning path the set shows no stars and no progress, "Train errors" is gone (new run, as with "Work through again") | | | |
-| TC-0521 | A set marked "Completed" or "Deferred" in My Content is listed under "Active" again after the reset (status filter in My Content); the dashboard's "Continue Learning" shows it as a started set again, not as done | | | |
-| TC-0522 | Dashboard: XP and badges are unchanged after the reset | | | |
-| TC-0523 | Check both: desktop app (API mode) and browser mode without a server (Dexie) - the reset writes to both stores | | | |
 
 ### TS-0075 Summary: Compact Default, One Screen (#3124)
 
@@ -237,6 +210,8 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0085 Set Status Remains (active/deferred/completed, both modes)
 
+> TC-0617, TC-0618, TC-0619, TC-0620 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 > Where: My Content (`/content?tab=my`) → the set actions menu (three dots)
 > of a downloaded set. Test in BOTH storage modes (Desktop/server = API
 > mode; GitHub-Pages PWA = Dexie mode), since the bug used to occur only in
@@ -244,73 +219,12 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0617 | Set a set to **Deferred** → switch to another view (e.g. Dashboard) → return to My Content → the status is STILL "Deferred" (not back to "Active") | | | |
-| TC-0618 | Check both return paths: once via the menu/navigation, once via the browser Back button | | | |
-| TC-0619 | Exercise every transition: active → deferred → completed → active again; each survives a view switch | | | |
-| TC-0620 | Second stage (real persistence proof): fully close and reopen the app → the deferred status is still there | | | |
 | TC-0621 | **[MOBILE] A deferred set stays deferred ([#2038](https://github.com/astrapi69/adaptive-learner/issues/2038))**<br>You need: an iPhone with the app on the home screen (TC-0762) and a downloaded set.<br>1. Open "Content" > "My content", tap the menu with the three dots at the set and choose "Defer".<br>2. Go to the "Dashboard" and back to "My content".<br>3. Close the app completely, open it again and look at "My content".<br>4. At "Status", choose "Deferred" instead of "Active". | after 1 to 3: The set has disappeared from the list and does not come back by itself.<br>after 4: The set is there.<br>Automated: `frontend/src/storage/content/set-status.test.ts` (the status stays after reloading).<br>By hand only: closing the app on a real iPhone, where the fault appeared. | | |
 
-### TS-0086 Continue Learning Suggestion: Ranking and Visible Set Completion (#2123, #3020)
-
-> TC-0624, TC-0625, TC-0626, TC-0627, TC-0628, TC-0629, TC-0630 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-> Where: Dashboard → Overview, the top "Continue Learning" / "Weitermachen"
-> block. Test in BOTH storage modes (API + Dexie); the logic is
-> mode-agnostic.
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0622 | Finish a set completely (all lessons) OR set it to "Completed" via the set actions menu, with NO cards due → the row carries a visible "Set completed" tag (check icon, the last lesson's stars) and does NOT silently disappear | | | |
-| TC-0623 | Click the completed row → returns to the set's most recently worked lesson (looking things up again stays possible) | | | |
-
-### TS-0087 Continue Learning: Every Row Hidable via X (#3023)
-
-> TC-0635 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-> Where: Dashboard → Overview, the "Continue Learning" block. Test in BOTH
-> storage modes (API + Dexie); the store is mode-agnostic (localStorage plus
-> the Dexie userData mirror).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0631 | Every row carries an X on the right - whatever its mode: resume, next lesson, due review, completed set | | | |
-| TC-0632 | Click the X: the row disappears at once and a short message says it comes back as soon as you keep learning | | | |
-| TC-0633 | Reload: the row stays away (the decision is persisted) | | | |
-| TC-0634 | Nothing was deleted: the set is still in My Content, the lesson's progress is intact, the review cards are unchanged (check the count on the review card) | | | |
-| TC-0636 | Dismiss every row → honest empty state ("Start your first lesson"), not an empty block without explanation | | | |
-| TC-0637 | Backup round-trip: Export → wipe → Import → the dismissed rows are still dismissed (the state rides in the .alb) | | | |
-| TC-0638 | Phone: the X is tappable without mis-hits and does NOT trigger the row link (44 px target) | | | |
-
-### TS-0088 Continue Learning: Step Counter Names Re-entry Point (#3076)
-
-> TC-0640 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-> Where: Dashboard → Overview, "Continue Learning" block, "Resume" row. Before,
-> "Step 1/8" counted graded exercises while the resume landed on a different
-> step.
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0639 | Open a lesson with eight steps, answer the first exercise, then move two theory steps further (step 4), leave through the menu | | | |
-| TC-0641 | Click "Resume" → resume dialog → "Continue" lands on exactly the step the row names | | | |
-
-### TS-0135 Complete Lesson Without Button (#3792)
-
-> TC-0973, TC-0974, TC-0977 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-> Where: lesson summary; then the set view and the dashboard. Before, only the
-> "Mark as complete" button completed a lesson; going on with "Next lesson" left
-> it open, without lesson XP.
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0975 | Dashboard: the XP rose by the lesson XP the summary showed | | | |
-| TC-0976 | Play to the summary and leave through the logo: the lesson is neither under "Continue Learning" nor among the paused lessons, it is completed | | | |
-| TC-0978 | Without a learner profile (e.g. through a share link) play to the summary: the hint says that nothing is saved without a learner profile | | | |
-
-> Update protection (TS-0089), retired exercises (TS-0090) and sets their source no
-> longer offers (TS-0146) are checked by tests in full:
-> [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> Clean-up cards (TS-0066), "Repeat all" (TS-0070), "Continue learning" (TS-0086 to
+> TS-0088), update protection (TS-0089), retired exercises (TS-0090), completing a
+> lesson (TS-0135) and sets their source no longer offers (TS-0146) are checked by
+> tests in full: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 ### TS-0091 Restore: Repetition Progress After ja/ko/zh Correction (#2161)
 

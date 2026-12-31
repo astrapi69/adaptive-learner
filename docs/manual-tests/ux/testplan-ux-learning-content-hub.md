@@ -35,16 +35,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0496 | Dasselbe von einem kurzen auf einen langen Schritt: der Anker liegt oben, der Inhalt scrollt normal | | | |
 | TC-0497 | Mit „Bewegung reduzieren" im System: der Sprung erfolgt ohne Animation, Ergebnis gleich | | | |
 
-### TS-0066 Einstellungen > Daten: Aufräum-Karten (#2955)
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0499 | Einstellungen > Daten: die Karte „Maximale Lektionsgröße" steht direkt unter „Offline-Cache"; die Karte „Pausierte Lektionen auf dem Dashboard" steht direkt über „Nicht verbundene Inhalte" (gibt es keine nicht verbundenen Inhalte, direkt über der Gefahrenzone) | | | |
-| TC-0500 | Einstellungen > Lernen endet mit „Gamification"; beide Karten sind dort nicht mehr | | | |
-| TC-0501 | „Schritte pro Teil" auf 15 setzen, Seite neu laden: der Wert bleibt 15; „Pausierte Lektionen ausblenden, wenn älter als" auf „60 Tage" stellen, neu laden: die Auswahl bleibt „60 Tage" | | | |
-| TC-0502 | Beides im Browser-Modus wiederholen (Einstellungen > Daten > Speichermodus): gleiches Verhalten | | | |
-| TC-0916 | Den Zeitraum auf „7 Tage" stellen: eine vor mehr als 7 Tagen pausierte Lektion fehlt auf der Dashboard-Karte der pausierten Lektionen, ist aber nicht aufgegeben: geöffnet, setzt sie an ihrer Position mit ihren Antworten fort (#3360; die Pause-Zeit per Gerätedatum oder Backup-Datei zurückdatieren) | | | |
-
 ### TS-0068 Erstanzeige: keine Sprachmischung (#2796)
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
@@ -55,28 +45,11 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0069 Auswertung am Set-Ende (#2792)
 
-> TC-0513 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0511, TC-0512, TC-0513, TC-0514, TC-0516 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0511 | Letzte Lektion eines Sets abschließen: auf der Abschluss-Karte steht „Auswertung ansehen" als erste Aktion, „Set ansehen" daneben | | | |
-| TC-0512 | Die Auswertung zeigt vier Kennzahlen (Fehler insgesamt, gemeistert in Prozent, noch offen, Lernzeit) und darunter Fehler nach Lektion, nach Aufgabentyp und die größten Schwachstellen mit eigener falscher Antwort neben der richtigen | | | |
-| TC-0514 | „Fehler trainieren" führt in die Wiederholung des Sets, „Zurück zum Set" auf die Set-Seite | | | |
 | TC-0515 | **Set ohne Fehler (#4332):** alle Lektionen eines Sets ohne Fehler beenden (kurzes Set wählen), dann auf der Abschluss-Karte „Auswertung ansehen" drücken. „Fehler insgesamt" und „Noch offen" stehen auf 0. „Fehler trainieren" ist sichtbar, aber ausgegraut und lässt sich nicht drücken; daneben steht „Zurzeit sind keine Fehler offen.". „Zurück zum Set" funktioniert. Automatisiert: `e2e/dexie/practice-action.spec.ts`; das Vorlesen des Grundes durch einen Screenreader nur von Hand | | | |
-| TC-0516 | Beides im Browser-Modus (ohne Server) prüfen - die Zahlen kommen dort aus der lokalen Datenbank | | | |
-
-### TS-0070 Lernpfad-Set: „Alles wiederholen" setzt die Ergebnisse zurück (#3170)
-
-> TC-0519 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0517 | Lernpfad öffnen, ein Set mit Ergebnissen aufklappen: in der Aktionsleiste steht „Alles wiederholen" (`set-reset-results-<id>`) neben „Fehler trainieren"; ein nie begonnenes Set zeigt den Knopf nicht | | | |
-| TC-0518 | Knopf drücken: die Bestätigung „Alle Ergebnisse zurücksetzen?" nennt den Set-Titel, die Zahl der Lektionen mit Ergebnis, dass Punktzahl, Sterne und Lernzeit zurückgesetzt werden, dass die Fehler des bisherigen Durchgangs als Verlauf bleiben und dass XP und Abzeichen unverändert sind; darunter „Bisheriger Schnitt: N %" (bei einem Set ohne bewertete Lektion „Noch kein Schnitt vorhanden.") | | | |
-| TC-0520 | „Zurücksetzen und neu starten": Erfolgs-Toast, Lektion 1 des Sets öffnet sich; zurück im Lernpfad steht das Set ohne Sterne und ohne Fortschritt, „Fehler trainieren" ist verschwunden (neuer Durchgang, wie bei „Erneut durcharbeiten") | | | |
-| TC-0521 | Ein Set, das in „Meine Inhalte" als „Abgeschlossen" oder „Zurückgestellt" markiert war, steht nach dem Reset wieder unter „Aktiv" (Statusfilter in „Meine Inhalte"); das Dashboard führt es unter „Weitermachen" wieder als begonnenes Set, nicht als erledigt | | | |
-| TC-0522 | Dashboard: XP-Stand und Abzeichen sind nach dem Reset unverändert | | | |
-| TC-0523 | Beides prüfen: Desktop-App (API-Modus) und Browser-Modus ohne Server (Dexie) - der Reset schreibt in beide Speicher | | | |
 
 ### TS-0075 Zusammenfassung: kompakte Voreinstellung, ein Bildschirm (#3124)
 
@@ -238,6 +211,8 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0085 Set-Status bleibt erhalten (aktiv/zurückgestellt/abgeschlossen, beide Modi)
 
+> TC-0617, TC-0618, TC-0619, TC-0620 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 > Ort: Meine Inhalte (`/content?tab=my`) → Set-Aktionen-Menü (Drei-Punkte)
 > eines heruntergeladenen Sets. In BEIDEN Speichermodi prüfen (Desktop/
 > Server = API-Modus; GitHub-Pages-PWA = Dexie-Modus), da der Bug früher nur
@@ -245,73 +220,12 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0617 | Set auf **Zurückgestellt** setzen → in eine andere Maske wechseln (z. B. Dashboard) → zurück zu Meine Inhalte → Status ist WEITERHIN „Zurückgestellt" (nicht wieder „Aktiv") | | | |
-| TC-0618 | Rueckweg prüfen: einmal über das Menü/Navigation, einmal über den Browser-Zurück-Button | | | |
-| TC-0619 | Alle Übergänge testen: aktiv → zurückgestellt → abgeschlossen → wieder aktiv; jeder bleibt nach einem Maskenwechsel erhalten | | | |
-| TC-0620 | Zweite Stufe (echter Persistenz-Beweis): App komplett schliessen und neu öffnen → zurückgestellter Status ist noch da | | | |
 | TC-0621 | **[MOBILE] Ein zurückgestelltes Set bleibt zurückgestellt ([#2038](https://github.com/astrapi69/adaptive-learner/issues/2038))**<br>Du brauchst: ein iPhone mit der App auf dem Home-Bildschirm (TC-0762) und ein heruntergeladenes Set.<br>1. „Inhalte“ > „Meine Inhalte“ öffnen, bei dem Set das Menü mit den drei Punkten antippen und „Zurückstellen“ wählen.<br>2. Zum „Dashboard“ und wieder zurück zu „Meine Inhalte“ gehen.<br>3. Die App ganz schließen, wieder öffnen und „Meine Inhalte“ ansehen.<br>4. Bei „Status“ statt „Aktiv“ den Eintrag „Zurückgestellt“ wählen. | zu 1 bis 3: Das Set ist aus der Liste verschwunden und kommt nicht von selbst wieder.<br>zu 4: Das Set steht da.<br>Automatisiert: `frontend/src/storage/content/set-status.test.ts` (der Status bleibt nach dem Neuladen).<br>Nur von Hand: das Schließen der App auf einem echten iPhone, wo der Fehler auftrat. | | |
 
-### TS-0086 Weitermachen-Vorschlag: Rangfolge und sichtbarer Set-Abschluss (#2123, #3020)
-
-> TC-0624, TC-0625, TC-0626, TC-0627, TC-0628, TC-0629, TC-0630 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-> Ort: Dashboard → Übersicht, oberster Block "Weitermachen" / "Continue
-> Learning". In BEIDEN Speichermodi prüfen (API + Dexie), die Logik ist
-> modus-unabhängig.
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0622 | Ein Set komplett durchspielen (alle Lektionen abschliessen) ODER über das Set-Aktionen-Menü auf „Abgeschlossen" setzen, KEINE fälligen Wiederholungskarten → die Zeile trägt sichtbar das Abschluss-Tag „Set abgeschlossen" (Häkchen-Symbol, Sterne der letzten Lektion) und verschwindet NICHT stillschweigend | | | |
-| TC-0623 | Klick auf die abgeschlossene Zeile → führt zurück in die zuletzt bearbeitete Lektion des Sets (Nachschlagen bleibt möglich) | | | |
-
-### TS-0087 Weitermachen: jede Zeile per X ausblendbar (#3023)
-
-> TC-0635 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-> Ort: Dashboard → Übersicht, Block "Weitermachen". In BEIDEN Speichermodi
-> prüfen (API + Dexie), die Ablage ist modus-unabhängig (localStorage +
-> Dexie-userData-Spiegel).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0631 | Jede Zeile trägt rechts ein X - unabhängig vom Modus: Fortsetzen, Nächste Lektion, fällige Wiederholung, abgeschlossenes Set | | | |
-| TC-0632 | Klick auf das X: die Zeile verschwindet sofort, eine kurze Meldung sagt, dass sie wiederkommt, sobald weitergelernt wird | | | |
-| TC-0633 | Neu laden: die Zeile bleibt weg (die Entscheidung ist gespeichert) | | | |
-| TC-0634 | Nichts wurde gelöscht: das Set steht unverändert in „Meine Inhalte", der Lernfortschritt der Lektion ist erhalten, die Wiederholungskarten sind unverändert (Anzahl in der Wiederholungs-Kachel prüfen) | | | |
-| TC-0636 | Alle Zeilen ausblenden → ehrlicher Leerzustand („Starte deine erste Lektion"), kein leerer Block ohne Erklärung | | | |
-| TC-0637 | Backup-Runde: Export → Daten löschen → Import → die ausgeblendeten Zeilen sind weiterhin ausgeblendet (der Zustand reist im .alb mit) | | | |
-| TC-0638 | Telefon: das X ist ohne Zielverfehlung antippbar und löst NICHT den Zeilen-Link aus (44 px Trefferfläche) | | | |
-
-### TS-0088 Weitermachen: Schrittzähler nennt den Wiedereinstieg (#3076)
-
-> TC-0640 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-> Ort: Dashboard → Übersicht, Block "Weitermachen", Zeile "Fortsetzen". Vorher
-> zählte "Aufgabe 1/8" die bewerteten Übungen; die Wiederaufnahme landete auf
-> einem anderen Schritt.
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0639 | Eine Lektion mit acht Schritten öffnen, die erste Übung beantworten, dann zwei Theorieschritte weiter (Schritt 4), über das Menü verlassen | | | |
-| TC-0641 | Klick auf „Fortsetzen" → Resume-Dialog → „Fortsetzen" landet auf genau dem Schritt, den die Zeile nennt | | | |
-
-### TS-0135 Lektion abschließen ohne Knopf (#3792)
-
-> TC-0973, TC-0974, TC-0977 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-> Ort: Lektion, Zusammenfassung; danach Set-Ansicht und Dashboard. Vorher schloss
-> nur der Knopf "Als abgeschlossen markieren" eine Lektion ab; wer mit "Nächste
-> Lektion" weiterging, behielt sie als offen, ohne Lektions-XP.
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0975 | Dashboard: die XP sind um die in der Zusammenfassung angezeigten Lektions-XP gestiegen | | | |
-| TC-0976 | Bis zur Zusammenfassung spielen und über das Logo weggehen: die Lektion steht nicht unter „Weitermachen" und nicht unter den pausierten Lektionen, sie ist abgeschlossen | | | |
-| TC-0978 | Ohne Lernprofil (z. B. über einen Teilen-Link) bis zur Zusammenfassung spielen: der Hinweis sagt, dass ohne Lernprofil nichts gespeichert wird | | | |
-
-> Update-Schutz (TS-0089), ausgemusterte Übungen (TS-0090) und Sets, die ihre Quelle
-> nicht mehr anbietet (TS-0146), prüfen Tests vollständig:
-> [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> Aufräum-Karten (TS-0066), „Alles wiederholen“ (TS-0070), „Weitermachen“ (TS-0086 bis
+> TS-0088), Update-Schutz (TS-0089), ausgemusterte Übungen (TS-0090), Lektion
+> abschließen (TS-0135) und Sets, die ihre Quelle nicht mehr anbietet (TS-0146), prüfen
+> Tests vollständig: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 ### TS-0091 Wiederherstellung: Wiederholungsfortschritt nach ja/ko/zh-Korrektur (#2161)
 
