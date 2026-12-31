@@ -19,8 +19,8 @@ issues:
   adaptive-learner#4357:
     summary: "manual test plan: keep only what needs a person"
     waits: nothing
-    detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection, deleting lessons, disconnecting a source, the set page with the lesson summary, game mode, game tickets, the arcade (#4446, merged 2026-12-31), bonus lessons and the playful exercises are done; the other groups follow."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4446
+    detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection, deleting lessons, disconnecting a source, the set page with the lesson summary, game mode, game tickets, the arcade (#4446, merged 2026-12-31), bonus lessons, the flash round and the playful exercises (#4451, #4453, merged 2026-12-31) are done; the other groups follow."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4453
     checked: 2026-12-31
   adaptive-learner#4233:
     summary: "the application layer between the UI and getStorage(), one use case at a time"
@@ -115,4 +115,10 @@ issues:
     waits: nothing
     detail: "The pattern-drill pull request (#269 there, merged 2026-12-31) changed the copy; the same change has to go into the owner, the template."
     evidence: https://github.com/astrapi69/adaptive-learner-content/issues/274
+    checked: 2026-12-31
+  adaptive-learner#4455:
+    summary: "flaky test: the lesson footer sits 16 px off the bottom in portrait"
+    waits: nothing
+    detail: "Red on the first try in three Dexie smoke runs, always by the same distance; the cause is not known yet."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4455
     checked: 2026-12-31

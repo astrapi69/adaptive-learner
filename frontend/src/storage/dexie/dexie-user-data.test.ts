@@ -88,6 +88,38 @@ describe("syncUserDataAtBoot (#791)", () => {
     expect(localStorage.getItem(CONTRIB_KEY)).toBe('["canonical-dexie"]');
   });
 
+  it.each([
+    ["a changed value", '["changed"]'],
+    ["a cleared value", null],
+  ])(
+    "keeps %s when the change falls into its own read (#4454)",
+    async (_name, changed) => {
+      localStorage.setItem(CONTRIB_KEY, '["old"]');
+      await mirrorUserData(CONTRIB_KEY, '["old"]');
+      const boot = syncUserDataAtBoot([CONTRIB_KEY]);
+      if (changed === null) localStorage.removeItem(CONTRIB_KEY);
+      else localStorage.setItem(CONTRIB_KEY, changed);
+      const written = mirrorUserData(CONTRIB_KEY, changed);
+      await Promise.all([boot, written]);
+
+      expect(localStorage.getItem(CONTRIB_KEY)).toBe(changed);
+      const row = await getDb().userData.get(CONTRIB_KEY);
+      expect(row?.value ?? null).toBe(changed);
+    },
+  );
+
+  it("keeps a change made while an earlier key is read (#4454)", async () => {
+    const tickets = "adaptive-learner.arcade.tickets";
+    for (const key of [CONTRIB_KEY, tickets]) {
+      localStorage.setItem(key, "old");
+      await mirrorUserData(key, "old");
+    }
+    const boot = syncUserDataAtBoot([CONTRIB_KEY, tickets]);
+    localStorage.setItem(tickets, "changed");
+    await Promise.all([boot, mirrorUserData(tickets, "changed")]);
+    expect(localStorage.getItem(tickets)).toBe("changed");
+  });
+
   it("does nothing in API mode", async () => {
     await getDb().userData.clear();
     localStorage.setItem(MODE_KEY, "api");
