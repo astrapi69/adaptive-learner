@@ -58,6 +58,13 @@ issues:
     detail: "Deliberately deferred (P4). Decided 2026-12-31: a first stage without a new dependency reads the legacy export only and refuses the current format with a note; a zstd decoder comes only on demand."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4253#issuecomment-8251182070
     checked: 2026-12-31
+  adaptive-learner#4429:
+    summary: "content: read the current Anki package format, second stage of the Anki import"
+    waits: issue
+    detail: "Comes after the first stage (#4253); it needs a zstd decoder, a protobuf reader and a second note-type reader, and waits for a reason: a user who asks, or real decks measured to be in the current format."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4429
+    checked: 2026-12-31
+    blocked_by: [adaptive-learner#4253]
   adaptive-learner#3927:
     summary: "pattern drill: a cloze with worked examples, answered by typing or word tiles"
     waits: external
