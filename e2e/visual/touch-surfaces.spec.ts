@@ -20,7 +20,10 @@
  *     are on by default only with touch;
  *   - the lesson footer above a bottom system bar: it pads itself by
  *     ``env(safe-area-inset-bottom)``, which is 0 in every other image.
- *     Chromium can be told a value for it over the DevTools protocol.
+ *     Chromium can be told a value for it over the DevTools protocol;
+ *   - the dashboard with the menu at the bottom, above the same system bar:
+ *     the tab bar grows by the inset, and the page has to reserve the whole
+ *     bar or its last rows scroll behind it (#4435).
  *
  * Each test first asserts the device-dependent element it is about, so an
  * image never claims a state the page was not in (#2696: a green compare
@@ -196,6 +199,65 @@ test("the lesson footer clears the system bar of a touch device", async ({page},
             // inset is checked again here, the last look before the image,
             // in case the resize dropped the override.
             expect(await bottomPadding(), "the footer still pads itself by the inset").toBe(BOTTOM_INSET_PX);
+        },
+    });
+});
+
+/** Settings > General > menu position "bottom" (``useNavPosition``). */
+async function chooseBottomMenu(page: Page): Promise<void> {
+    await page.addInitScript(() => localStorage.setItem("adaptive-learner.nav_position", "bottom"));
+}
+
+test("the page reserves the whole bottom tab bar above the system bar of a touch device", async ({page}, testInfo) => {
+    const surface: SurfaceName = "dashboard-populated";
+    const name = `${surface}-bottom-nav-safe-area-${testInfo.project.name}.png`;
+    // The bar is fixed to the bottom edge and pads itself by the inset.
+    // ``#root`` scrolls behind it and reserves the room its last row needs
+    // (``body.has-bottom-nav #root``); a reserve smaller than the bar leaves
+    // that row under it.
+    const measure = () =>
+        page.evaluate(() => {
+            const bar = document.querySelector('[data-testid="bottom-tab-bar"]');
+            const root = document.getElementById("root");
+            if (!bar || !root) throw new Error("the bottom tab bar or #root is not on the page");
+            return {
+                barHeight: bar.getBoundingClientRect().height,
+                barPadding: parseFloat(getComputedStyle(bar).paddingBottom),
+                reserved: parseFloat(getComputedStyle(root).paddingBottom),
+            };
+        });
+    const reservesTheBar = async (when: string) => {
+        const {barHeight, reserved} = await measure();
+        expect(
+            reserved,
+            `${when}: #root reserves ${reserved}px, the bar is ${barHeight}px high`,
+        ).toBeGreaterThanOrEqual(barHeight);
+    };
+
+    await pinTheRender(page);
+    await chooseBottomMenu(page);
+    const ready = await gotoSurface(page, surface);
+    skipUnlessBaselined(ready, name, surface);
+    await touchIsOn(page);
+    await expect(page.getByTestId("bottom-tab-bar")).toBeVisible();
+    // Both directions: without an inset the bar has no bottom padding, so
+    // the padding in the image is the inset's.
+    expect((await measure()).barPadding, "no inset reported yet").toBe(0);
+    await reservesTheBar("without an inset");
+    await reportBottomInset(page, BOTTOM_INSET_PX);
+    await expect
+        .poll(async () => (await measure()).barPadding, {message: "the bar pads itself by the reported inset"})
+        .toBe(BOTTOM_INSET_PX);
+    await reservesTheBar(`with an inset of ${BOTTOM_INSET_PX}px`);
+    await compareWithBaseline(page, testInfo, {
+        name,
+        masks: surfaceMasks(page, surface),
+        stillReady: async () => {
+            await assertSurfaceStillReady(page, surface);
+            // The viewport has grown to the whole document by now; the last
+            // look before the image, in case the resize dropped the override.
+            expect((await measure()).barPadding, "the bar still pads itself by the inset").toBe(BOTTOM_INSET_PX);
+            await reservesTheBar("before the image");
         },
     });
 });

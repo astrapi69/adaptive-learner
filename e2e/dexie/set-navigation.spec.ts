@@ -108,3 +108,21 @@ test("TC-0560: leaving the summary leads to the set page, with the lesson marked
   await expect(page.getByTestId("set-lesson-done-02.json")).toBeVisible();
   await expect(page.getByTestId("set-lesson-done-01.json")).toHaveCount(0);
 });
+
+for (const [name, clicks] of [
+  ["pausing", ["lesson-exit-pause"]],
+  ["abandoning", ["lesson-exit-abandon", "lesson-exit-confirm-ok"]],
+] as const) {
+  test(`TC-0559: ${name} a lesson leads to the set page (#4432)`, async ({
+    page,
+  }) => {
+    await importOwnSet(page, ["01", "02"]);
+    await page.goto(lessonLink("01"));
+    await page.getByTestId("free-text-input").fill("bonjour");
+    await page.getByTestId("lesson-check").click();
+    await page.getByTestId("lesson-pause-btn").click();
+    for (const id of clicks) await page.getByTestId(id).click();
+    await expect(page).toHaveURL(new RegExp(`${SET_PAGE}$`));
+    await expect(progress(page)).toHaveText("0 von 2 Lektionen abgeschlossen");
+  });
+}

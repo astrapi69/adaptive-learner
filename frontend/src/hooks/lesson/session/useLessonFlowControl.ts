@@ -33,6 +33,8 @@ export interface UseLessonFlowControlOptions {
   /** Flush accumulated time without changing lesson status. */
   autosave: () => Promise<void>;
   goToStep: (index: number) => void;
+  /** Route a pause or an abandon leads to: the set page (#4432). */
+  exitTo: string;
   /**
    * True while the step view shows the summary (index past the last
    * step). Leaving from there is not an interruption: the run is
@@ -83,7 +85,7 @@ export interface UseLessonFlowControlResult {
  * when the window unloads, auto-pause when the page
  * is left by in-app navigation (#3075), the 30-second autosave
  * interval, and the pause/abandon dialog actions (toast + navigate
- * back to the Content Browser).
+ * to ``exitTo``).
  */
 export function useLessonFlowControl({
   status,
@@ -94,6 +96,7 @@ export function useLessonFlowControl({
   markRestarted,
   autosave,
   goToStep,
+  exitTo,
   atSummary = false,
   lessonMode = "practice",
 }: UseLessonFlowControlOptions): UseLessonFlowControlResult {
@@ -252,7 +255,7 @@ export function useLessonFlowControl({
     notify.info(
       t("lesson.exit.paused_toast", "Lesson paused. You can resume anytime."),
     );
-    navigate("/content");
+    navigate(exitTo);
   };
 
   const handleAbandonFromDialog = async () => {
@@ -260,7 +263,7 @@ export function useLessonFlowControl({
     await markAbandoned();
     setExitOpen(false);
     notify.info(t("lesson.exit.abandoned_toast", "Lesson abandoned."));
-    navigate("/content");
+    navigate(exitTo);
   };
 
   return {

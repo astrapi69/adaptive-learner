@@ -20,6 +20,7 @@ const lesson = () => ({
   cards: [
     { id: "c1", front: "bonjour Marie", back: "hallo Marie" },
     { id: "c2", front: "merci beaucoup", back: "vielen Dank" },
+    { id: "c3", front: "oui Marie", back: "ja Marie" },
   ],
   steps: [
     {
@@ -38,7 +39,7 @@ const lesson = () => ({
         { text: "pardon" },
       ],
     },
-    freeText("ex-3", "ja", "oui"),
+    { ...freeText("ex-3", "ja", "oui"), card_ids: ["c3"] },
   ].map((exercise, index) => ({
     id: `s${index + 1}`,
     type: "exercise",
@@ -65,16 +66,6 @@ async function playWithTwoMistakes(page: Page): Promise<void> {
 async function drill(page: Page, answer: string): Promise<void> {
   await by(page, "lesson-correction-block").getByRole("textbox").fill(answer);
   await by(page, "lesson-correction-block-check").click();
-}
-
-/** Answer the drills that are left in the round, each one right. */
-async function answerRest(page: Page): Promise<void> {
-  const block = by(page, "lesson-correction-block");
-  while (await by(page, "lesson-correction-block-check").count()) {
-    const asksThanks = (await block.innerText()).includes(QUESTION);
-    await drill(page, asksThanks ? "merci" : "bonjour");
-    await by(page, "lesson-correction-block-advance").click();
-  }
 }
 
 /** The page does not scroll sideways. */
@@ -179,7 +170,9 @@ test("TC-0931: the button corrects the mistakes from the compact view and counts
   await expect(fix).toHaveText("Fehler korrigieren (2)");
   await fix.click();
   await expect(fix).toHaveCount(0);
-  // The round is open at its first drill, without a second click.
+  // The round is open at its first drill, without a second click, and asks
+  // the two mistakes only (#4433).
+  await expect(by(page, "lesson-correction-block")).toContainText("(1 / 2)");
   await drill(page, "merci");
   await by(page, "lesson-correction-block-advance").click();
   await noSideways(page);
@@ -189,7 +182,10 @@ test("TC-0931: the button corrects the mistakes from the compact view and counts
   await expect(corrected).toHaveText("1 von 2 korrigiert");
   await expect(fix).toHaveText("Fehler korrigieren (1)");
   await fix.click();
-  await answerRest(page);
+  // #4433 - only the open mistake is asked, not the corrected one again.
+  await expect(by(page, "lesson-correction-block")).toContainText("(1 / 1)");
+  await drill(page, "bonjour");
+  await by(page, "lesson-correction-block-advance").click();
   await page.reload();
   await expect(corrected).toHaveText("2 von 2 korrigiert");
   await expect(fix).toHaveCount(0);

@@ -91,25 +91,19 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0024 Spielmodus (#2844)
 
-> TC-0163, TC-0164, TC-0165, TC-0166, TC-0167, TC-0169, TC-0170 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0163, TC-0164, TC-0165, TC-0166, TC-0167, TC-0168, TC-0169, TC-0170 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0168 | Spielmodus an | Lob-Phrase bei JEDER richtigen Antwort (nicht nur periodisch), Konfetti/Meilenstein-Overlays erlaubt, unabhängig von der eingestellten Feedback-Intensität | | |
 | TC-0171 | Umschalten wirkt ohne Reload (Change-Event) und verhält sich in beiden Speicher-Modi identisch (localStorage) | | | |
 
 #### TS-0025 Lernfunke-Maskottchen (#2849, nur bei aktivem Spielmodus)
 
+> TC-0172, TC-0173, TC-0174, TC-0176, TC-0177, TC-0178, TC-0179 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0172 | Spielmodus an, Lektion öffnen | Kleine Flammen-Figur neben der Fortschrittsleiste sichtbar (Tooltip/Screenreader: „Dein Lernbegleiter"); Spielmodus aus: keine Figur, Zeile wie bisher | | |
-| TC-0173 | Richtige Antwort | Figur jubelt kurz (Hüpfer, fröhliche Augen) und kehrt zur Ruhepose zurück | | |
-| TC-0174 | Falsche Antwort | Figur muntert auf (Wackeln, überraschter Blick), kein Lob-Text an der Figur (das Lob unter der Aufgabe bleibt wie gehabt) | | |
 | TC-0175 | Meilenstein während der Lektion (Level-up, Streak, Badge) | Figur feiert (Sternaugen + Funkeln), Milestone-Overlay erscheint weiterhin ungestört oben mittig | | |
-| TC-0176 | Lektionsabschluss | Figur wird größer, feiert und zeigt EINE lokalisierte Lob-Phrase als Sprechblase; Blase verschwindet von selbst | | |
-| TC-0177 | Reduzierte Bewegung im System | Posen wechseln weiterhin (Mimik), aber ohne Hüpf-/Wackel-Animation | | |
-| TC-0178 | Prüfungsmodus + Spielmodus | Keine Reaktionen pro Antwort (kein Sofort-Feedback), Figur bleibt in Ruhepose bis zum Abschluss | | |
-| TC-0179 | Schmaler Viewport (Mobile) | Figur verdrängt die Fortschrittsleiste nicht; die Zeile bricht sauber um | | |
 
 #### TS-0026 Maskottchen-Varianten (#2861, Farbwelten des Lernfunke)
 
@@ -125,47 +119,11 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 #### TS-0027 Spielmodus-Sounds (#2875)
 
-> TC-0187, TC-0188, TC-0190 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0186, TC-0187, TC-0188, TC-0190, TC-0191 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0186 | Settings -> Lernen -> Spielmodus: unter dem Modus-Schalter der Schalter „Spielmodus-Sounds" (Standard aus) mit Hinweistext | | | |
 | TC-0189 | Sounds an, globale Töne AUS | Richtige Antwort klingt (Ton steigt mit der Serie hörbar an), falsche Antwort dumpfer Ton, Checkpoint-Jingle beim Überschreiten, Fanfare beim Lektionsabschluss; Lautstärke folgt dem bestehenden Regler | | |
-| TC-0191 | Prüfungsmodus + Spielmodus + Sounds | Kein Ton pro Antwort (kein Sofort-Feedback); die Abschluss-Fanfare bleibt erlaubt | | |
-
-#### TS-0028 Feedback-Karte: Lautstärke immer sichtbar + Spielmodus-Hinweis (#2957)
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0192 | Settings -> Lernen -> Feedback: der Schalter „Töne" steht auf AUS, trotzdem sind der Lautstärkeregler, die Prozentanzeige und die „Test"-Taste sichtbar; unter dem Regler der Hinweis „Gilt auch für die Spielmodus-Sounds." | | | |
-| TC-0193 | Töne AUS, Spielmodus-Sounds AN | Regler verschieben, Lektion mit Spielmodus spielen - die Spielmodus-Töne folgen der neuen Lautstärke; Töne AUS + Spielmodus-Sounds AUS: „Test" bleibt still | | |
-| TC-0194 | Spielmodus einschalten (Settings -> Lernen -> Spielmodus) | Unter den drei Intensitäts-Optionen erscheint SOFORT ohne Reload der Hinweis „Der Spielmodus ist an, daher ist das Feedback unabhängig von dieser Einstellung immer ausführlich." | | |
-| TC-0195 | Spielmodus wieder ausschalten | Der Hinweis verschwindet sofort; die gewählte Intensität bleibt unverändert markiert | | |
-| TC-0196 | Spielmodus an + reduzierte Bewegung im System | Beide Hinweise (reduzierte Bewegung + Spielmodus) sind sichtbar; das Feedback bleibt dezent (reduced motion gewinnt) | | |
-
-#### TS-0029 Spannungssysteme: Herzen + Countdown-Ring (#2878, opt-in, Standard aus)
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0197 | Einstellungen > Lernen > Spielmodus > Details (Block „Spannung", Vorbereitungsschritt #2959): die Schalter „Herzen (Leben)" und „Countdown-Ring" sind standardmäßig AUS; die Zahlenfelder (Herzen pro Lektion, Sekunden pro Übung) sind erst nach dem Einschalten des jeweiligen Schalters bedienbar und klemmen auf 1-5 bzw. 5-120 | | | |
-| TC-0198 | Herzen an + Spielmodus an | Neben dem Serien-Chip erscheint die Herz-Leiste (gefüllt); jede falsche Antwort leert ein Herz mit kurzem Schütteln | | |
-| TC-0199 | Bei 0 Herzen | Freundlicher Dialog „Keine Herzen mehr!" mit „Nochmal versuchen" (startet die Lektion neu, Herzen voll) und „Lektion verlassen" (zur Übersicht); nichts Gelöstes geht verloren | | |
-| TC-0200 | Korrektur-Runde in der Zusammenfassung | Fehler beheben kostet KEINE Herzen (die Leiste ist dort ausgeblendet) | | |
-| TC-0201 | Countdown-Ring an | Pro Übung läuft ein kleiner Ring (grün > gelb > rot, Puls in den letzten 5 Sekunden); Ablauf reißt die Serie, kostet ein Herz (falls an) und spielt den Fehl-Ton - die Übung bleibt aber offen und normal lösbar, nichts wird automatisch abgeschickt; nach dem Prüfen pausiert der Ring | | |
-| TC-0202 | Prüfungsmodus und Auf-Zeit-Modus | Weder Herzen noch Ring erscheinen (der Auf-Zeit-Modus behält seinen eigenen Zeitbalken) | | |
-| TC-0203 | Bewertung unverändert | Punktzahl, Sterne und Fortschritt sind mit und ohne Spannungssysteme identisch | | |
-
-#### TS-0030 Serien-Bonus-XP (#2893, Standard an, nur im Spielmodus)
-
-> TC-0204 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0205 | Spielmodus an, Lektion mit einer Serie von mindestens 3 richtigen Antworten in Folge spielen | In der Zusammenfassung steht neben „Beste Serie: N" ein grünes „+N XP"; die angezeigten Lektions-XP enthalten den Bonus, und das Erreichen der Zusammenfassung schreibt exakt denselben Wert gut (Dashboard-XP steigen um die angezeigte Summe) | | |
-| TC-0206 | Der Bonus zählt ab der DRITTEN Serienantwort (+1 pro weiterer richtiger Antwort in Folge) | Eine falsche Antwort stoppt das Wachstum, eine neue Serie ab 3 zählt weiter | | |
-| TC-0207 | Obergrenze | Mit Deckel 5 und einer langen Serie zeigt die Zusammenfassung höchstens „+5 XP" | | |
-| TC-0208 | Schalter aus ODER Spielmodus aus | Kein „+N XP" in der Zusammenfassung, die XP sind identisch zum normalen Modus | | |
-| TC-0209 | Prüfungsmodus | Kein Serien-Bonus (der Prüfungs-Multiplikator bleibt unverändert) | | |
 
 #### TS-0031 Arcade-Minispiele (#2887, Standard an, nur im Spielmodus)
 

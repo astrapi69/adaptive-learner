@@ -88,14 +88,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 > Note for all steps of this plan that use export, sharing, favorite, all answers, "Why you missed these", fix errors or next-steps cards: enable the section in settings beforehand or press "Detailed evaluation" (#3124).
 
-### TS-0076 Leaving Lesson Leads to Set (#2811)
-
-> TC-0560 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0559 | Pause and leave a set lesson: the app lands on the SET page with the lesson list, not on "My content" | | | |
-
 ### TS-0077 Share Result as Image (#2813)
 
 | TC | Step | Expected Result | OK | BUG |

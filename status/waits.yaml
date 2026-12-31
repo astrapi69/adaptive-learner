@@ -16,12 +16,6 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
-  adaptive-learner#4424:
-    summary: "the notice about corrected lessons stays after relinking"
-    waits: nothing
-    detail: "The change is in #4421, not merged yet."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4421
-    checked: 2026-12-31
   adaptive-learner#4386:
     summary: "topic, goal, timeframe and minutes per day cannot be changed after onboarding"
     waits: nothing
@@ -31,9 +25,9 @@ issues:
   adaptive-learner#4357:
     summary: "manual test plan: keep only what needs a person"
     waits: nothing
-    detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection, deleting lessons and disconnecting a source are done, the other groups follow."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4357
-    checked: 2026-12-30
+    detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection, deleting lessons, disconnecting a source, and the set page with the lesson summary (#4430, merged 2026-12-31) are done; the other groups follow."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4430
+    checked: 2026-12-31
   adaptive-learner#4342:
     summary: "cards in My lessons have about 200 px of empty space on a phone"
     waits: nothing
@@ -54,47 +48,29 @@ issues:
     checked: 2026-12-25
   adaptive-learner#4253:
     summary: "content: import Anki .apkg decks (basic and cloze notes, images)"
-    waits: decision
-    detail: "Deliberately deferred (P4); reading the current Anki export format needs a zstd decoder, a new dependency that is the owner's call."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4253
-    checked: 2026-12-25
+    waits: nothing
+    detail: "Deliberately deferred (P4). Decided 2026-12-31: a first stage without a new dependency reads the legacy export only and refuses the current format with a note; a zstd decoder comes only on demand."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4253#issuecomment-8251182070
+    checked: 2026-12-31
+  adaptive-learner#4429:
+    summary: "content: read the current Anki package format, second stage of the Anki import"
+    waits: issue
+    detail: "Comes after the first stage (#4253); it needs a zstd decoder, a protobuf reader and a second note-type reader, and waits for a reason: a user who asks, or real decks measured to be in the current format."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4429
+    checked: 2026-12-31
+    blocked_by: [adaptive-learner#4253]
   adaptive-learner#3927:
     summary: "pattern drill: a cloze with worked examples, answered by typing or word tiles"
     waits: external
-    detail: "The word bank (#4314) and the answer-form choice (#4319) are in; the pilot drill is a draft in the content repository (#269 there). The app release it needed is out (v2.20.0, 2026-12-29); left are the owner's merge there and a check on a real device."
-    evidence: https://github.com/astrapi69/adaptive-learner-content/pull/269
-    checked: 2026-12-29
-  adaptive-learner#4313:
-    summary: "pinned tests, the rest: class strings, tuning values, ids that are gone"
-    waits: nothing
-    detail: "Follow-up of the audit #4304; the issue lists each finding with its fix. #4423 works on it, not merged yet."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4423
+    detail: "The word bank (#4314) and the answer-form choice (#4319) are in v2.20.0, and the pilot drill is merged in the content repository (#269 there, 2026-12-31); left is a check on a real device."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3927#issuecomment-8250890966
     checked: 2026-12-31
   adaptive-learner#3875:
     summary: "ER diagrams need a zoom and pan viewer instead of horizontal scroll"
-    waits: decision
-    detail: "Built and green as draft PR #4213 (16 of 18 diagrams in a viewer, all whole in the 16 measurements); it waits for the owner's check on a device and his word on one deviation: the viewer moves Material's rendered diagram into its stage instead of rendering the source itself."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3875#issuecomment-7993310453
-    checked: 2026-12-23
-  adaptive-learner#3853:
-    summary: "maximum lesson length rule with a justified exception, in the engine"
-    waits: nothing
-    detail: "The 18-minute rule and its justification field are in the app since the re-pin to 0.43.0 (#4284); how the app shows the justification is left."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4284
-    checked: 2026-12-26
-  adaptive-learner#3849:
-    summary: "daily goal and today plan (umbrella)"
-    waits: issue
-    detail: "Closes when its four sub-issues are done; #3850, #3851 and #3852 are merged (the daily plan closed with its missions part in #4096), #3853 is open."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3849
-    checked: 2026-12-26
-    blocked_by: [adaptive-learner#3853]
-  adaptive-learner#3783:
-    summary: "the visual suite has no phone"
-    waits: decision
-    detail: "#4013 gave three surfaces their touch images; whether the assessment swipe hint and a Mac profile get images, and the rest moves to the device checklist, is the owner's call."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3783#issuecomment-7239142200
-    checked: 2026-12-23
+    waits: external
+    detail: "Built as draft PR #4213 (16 of 18 diagrams in a viewer). The owner accepted its one deviation on 2026-12-31; develop is merged in, a test that read the diagram's place too early is corrected, and three help-site runs on that commit are green (42 passed, 2 skipped each). It waits for his check on a device."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4213#issuecomment-8252854677
+    checked: 2026-12-31
 
   adaptive-learner#3733:
     summary: "image-size runners move to ubuntu-26.04 once it is GA"
@@ -147,16 +123,9 @@ issues:
     evidence: https://github.com/astrapi69/learn-content-engine/issues/232#issuecomment-7200997753
     checked: 2026-11-27
 
-  adaptive-learner-content-template#118:
-    summary: "schema lock for the content repositories (option A)"
-    waits: decision
-    detail: "The lock would let content use the tiles mode after the next app release, before the app shows its word bank (#3927); whether tiles stays held back until then is the owner's call."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/118
-    checked: 2026-12-26
-
   learn-content-engine#298:
     summary: "dev dependency updates, the vitest major as its own pull request"
-    waits: decision
-    detail: "#299 and #300 are merged: 4 of 32 findings are left, none critical, none in what the published package depends on. Whether mermaid 13 comes now or the four wait for a typedoc release, and whether the 100% coverage sentence in CONTRIBUTING follows the measurement, is the owner's call."
-    evidence: https://github.com/astrapi69/learn-content-engine/issues/298#issuecomment-8247992303
+    waits: external
+    detail: "The 4 findings left of 32, all development only, wait for a typedoc release that accepts minimatch 11. The coverage floor decided on 2026-12-31 is merged (pull request 301 there: the measured values are thresholds that CI checks)."
+    evidence: https://github.com/astrapi69/learn-content-engine/issues/298#issuecomment-8253768587
     checked: 2026-12-31
