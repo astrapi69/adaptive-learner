@@ -106,13 +106,14 @@ export function openFailedExercises(
       matchesExerciseIdentity(exercise, row.exercise_id),
     );
     if (rows.length === 0) return true; // no live signal → keep
-    return rows.some((row) => !row.mastered && (row.correct_streak ?? 0) === 0);
+    return rows.some(isElementStillWrong);
   });
 }
 
 /** An element is "still wrong" when its SRS row is unmastered and its
- *  correct-streak sits at zero — the same predicate the replay CTA uses. */
-function isElementStillWrong(row: ElementError): boolean {
+ *  correct-streak sits at zero: the one predicate the replay CTA, the
+ *  replay scope and the correction round share (#4433). */
+export function isElementStillWrong(row: ElementError): boolean {
   return !row.mastered && (row.correct_streak ?? 0) === 0;
 }
 

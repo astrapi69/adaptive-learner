@@ -272,6 +272,27 @@ describe("CorrectionBlock: self-hiding contract", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("leaves out an element whose last answer was right (#4433)", async () => {
+    listMock.mockResolvedValue([_error({ correct_streak: 1 })]);
+    render(
+      <CorrectionBlock
+        lesson={_lesson()}
+        progress={_progress()}
+        userId="user-1"
+        setId="fr-a1"
+        lessonFilename="03-articles.json"
+        onComplete={vi.fn()}
+        onSkip={vi.fn()}
+      />,
+    );
+    await waitFor(() => expect(listMock).toHaveBeenCalled());
+    await waitFor(() =>
+      expect(
+        screen.queryByTestId("lesson-correction-block"),
+      ).not.toBeInTheDocument(),
+    );
+  });
+
   it("filters out errors for other lessons in the same set", async () => {
     listMock.mockResolvedValue([_error({ lesson_id: "04-other.json" })]);
     render(
