@@ -170,17 +170,10 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 #### TS-0035 Spiel-Tickets (#2889, Standard an, nur im Spielmodus)
 
-> TC-0236, TC-0238, TC-0240, TC-0241, TC-0245, TC-0246 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0236 bis TC-0247, TC-0913 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0237 | Lektion mit voller Punktzahl abschließen | Die Zusammenfassung zeigt das Ticket-Banner („Belohnung freigeschaltet ...") mit dem Knopf „Jetzt spielen", der zur Arcade führt | | |
-| TC-0239 | Herzen aktiv (#2878) und Durchlauf ohne Herzverlust beendet | Ein weiteres Ticket (volle Punktzahl + alle Herzen = 2 Tickets) | | |
-| TC-0242 | Wiederbesuch der Zusammenfassung einer bereits abgeschlossenen Lektion | KEIN neues Ticket (kein Farmen); „Nochmal üben" mit neuem perfekten Durchlauf verdient regulär | | |
-| TC-0913 | Ticket- und Arcade-Schalter an, Lektion mit einem Fehler | Statt des Banners steht in der Zusammenfassung die Zeile „Diesmal kein Ticket" mit der Regel (ohne Fehler oder alle Herzen); der Wiederbesuch einer abgeschlossenen Lektion nennt „schon abgeschlossen", ein volles Guthaben nennt das Maximum; mit ausgeschaltetem Ticket- oder Arcade-Schalter erscheint keine solche Zeile (#3216) | | |
-| TC-0243 | Korrektur-Runde und Fehler-Wiederholen vergeben keine Tickets | Eine nachträglich korrigierte Lektion wird dadurch nicht „voll bepunktet" | | |
-| TC-0244 | Prüfungsmodus | Volle Punktzahl verdient das Ticket nach derselben Regel | | |
-| TC-0247 | Ticket-Schalter aus | Die Arcade bietet nur den XP-Kauf bzw. bestehende Freischaltungen an | | |
 | TC-0248 | Backup-Export > Wipe > Import | Der Ticket-Stand übersteht die Runde (localStorage-Snapshot) | | |
 
 #### TS-0036 Bonus-Lektionen (#2890, Standard an, nur im Spielmodus)
@@ -203,18 +196,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0258 | Zuordnungsübung | Ein frisch gebildetes Paar „schnappt" mit einem Pop auf beiden Kacheln zusammen; nach dem Prüfen hüpfen die richtigen Paare kurz; das Antippen eines Paars wählt es zum Neupaaren aus (#3237), genau wie im normalen Modus | | |
 | TC-0259 | Verhalten unverändert | Auswahl, Prüfen, Punktzahl und Auflösung sind in allen drei Übungstypen identisch zum normalen Modus | | |
 | TC-0260 | Spielmodus aus | Klassische Listen/Chips/Kacheln ohne die Spiel-Optik; reduzierte Bewegung im System: die Formen bleiben, alle Hüpf-/Pop-Animationen entfallen | | |
-
-#### TS-0038 Juice-Paket (#2874, nur bei aktivem Spielmodus)
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0261 | Lektion spielen, zwei richtige Antworten in Folge | Neben der Fortschrittsleiste erscheint der Serien-Chip (Flamme + „x2") und hüpft bei jeder weiteren richtigen Antwort („x3", „x4", ...) | | |
-| TC-0262 | Falsche Antwort | Der Chip verschwindet (Serie gerissen); die nächsten zwei richtigen bauen ihn neu auf | | |
-| TC-0263 | Richtige Antwort | Ein „+1" steigt vom Häkchen auf und verblasst; das Häkchen hüpft kurz; bei falscher Antwort schüttelt das X | | |
-| TC-0264 | Lektion mit mindestens 3 Schritten | Zwei Checkpoint-Punkte bei 1/3 und 2/3 auf der Fortschrittsleiste; beim Überschreiten leuchtet der Punkt in Akzentfarbe auf (kleiner Pop) | | |
-| TC-0265 | Zusammenfassung | Statt des Live-Chips steht „Beste Serie: N" (ab Serie 2; ohne echte Serie kein Chip) | | |
-| TC-0266 | Prüfungsmodus + Spielmodus | Kein Chip, kein „+1", keine Checkpoint-Feier pro Antwort (kein Sofort-Feedback) | | |
-| TC-0267 | Spielmodus aus | Nichts davon erscheint; reduzierte Bewegung im System: Chip/Punkte erscheinen ohne Animation, das „+1" bleibt unsichtbar (reine Bewegungs-Dekoration) | | |
 
 ## 4. Ergebnisse melden
 
