@@ -7,9 +7,15 @@
  */
 
 import "@testing-library/jest-dom/vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import Arcade from "./Arcade";
 import { awardTickets, readTicketState } from "../../lib/arcade/ticket-store";
@@ -46,6 +52,11 @@ beforeEach(() => {
   getState.mockResolvedValue({ total_xp: 500, level: 3 });
   purchaseItem.mockResolvedValue({ xp: { total_xp: 300, level: 3 } });
   listPurchases.mockResolvedValue([]);
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
 });
 
 describe("Arcade gate", () => {
@@ -209,6 +220,84 @@ describe("Arcade ticket economy (#2889)", () => {
     fireEvent.click(screen.getByTestId("arcade-ticket-play-snake"));
     expect(screen.getByTestId("arcade-back")).toBeInTheDocument();
     expect(readTicketState("u1").tickets).toBe(1);
+  });
+
+  /** Win a round of tic-tac-toe; the app always takes the last free cell. */
+  function winTicTacToe() {
+    for (const cell of [0, 1, 2]) {
+      fireEvent.click(screen.getByTestId(`arcade-ttt-cell-${cell}`));
+      act(() => void vi.advanceTimersByTime(500));
+    }
+  }
+
+  it("another round takes another ticket, and without one leads back to the games (#4447)", () => {
+    vi.useFakeTimers();
+    vi.spyOn(Math, "random").mockReturnValue(0.99);
+    setPlayfulMode(true);
+    awardTickets("u1", 2, 5);
+    renderArcade();
+    fireEvent.click(screen.getByTestId("arcade-ticket-play-tictactoe"));
+    winTicTacToe();
+    const again = screen.getByTestId("arcade-ttt-restart");
+    expect(again).toHaveTextContent("Play one round with a ticket");
+    fireEvent.click(again);
+    expect(readTicketState("u1").tickets).toBe(0);
+    expect(screen.getByTestId("arcade-ttt-cell-0")).toBeEmptyDOMElement();
+
+    winTicTacToe();
+    expect(screen.getByTestId("arcade-ttt-restart")).toHaveTextContent(
+      "Back to the games",
+    );
+    fireEvent.click(screen.getByTestId("arcade-ttt-restart"));
+    expect(screen.getByTestId("arcade-game-tictactoe")).toBeInTheDocument();
+    expect(
+      screen.queryByTestId("arcade-ticket-play-tictactoe"),
+    ).not.toBeInTheDocument();
+  });
+
+  it("a ticket spent in another tab does not pay twice (#4447)", () => {
+    vi.useFakeTimers();
+    vi.spyOn(Math, "random").mockReturnValue(0.99);
+    setPlayfulMode(true);
+    awardTickets("u1", 2, 5);
+    renderArcade();
+    fireEvent.click(screen.getByTestId("arcade-ticket-play-tictactoe"));
+    winTicTacToe();
+    localStorage.removeItem("adaptive-learner.arcade.tickets");
+    fireEvent.click(screen.getByTestId("arcade-ttt-restart"));
+    expect(screen.getByTestId("arcade-game-tictactoe")).toBeInTheDocument();
+  });
+
+  it("an unlocked game restarts without a ticket (#4447)", async () => {
+    vi.spyOn(Math, "random").mockReturnValue(0.99);
+    setPlayfulMode(true);
+    awardTickets("u1", 1, 5);
+    listPurchases.mockResolvedValue([
+      { item_kind: "arcade_game", item_id: "tictactoe" },
+    ]);
+    renderArcade();
+    fireEvent.click(await screen.findByTestId("arcade-play-tictactoe"));
+    vi.useFakeTimers();
+    winTicTacToe();
+    const again = screen.getByTestId("arcade-ttt-restart");
+    expect(again).toHaveTextContent("Restart");
+    fireEvent.click(again);
+    expect(screen.getByTestId("arcade-ttt-cell-0")).toBeEmptyDOMElement();
+    expect(readTicketState("u1").tickets).toBe(1);
+  });
+
+  it("a paid round of Snake offers the next one only when it is over (#4447)", () => {
+    vi.useFakeTimers();
+    setPlayfulMode(true);
+    awardTickets("u1", 2, 5);
+    renderArcade();
+    fireEvent.click(screen.getByTestId("arcade-ticket-play-snake"));
+    expect(screen.queryByTestId("arcade-snake-restart")).toBeNull();
+    act(() => void vi.advanceTimersByTime(3000));
+    expect(screen.getByTestId("arcade-snake-result")).toBeInTheDocument();
+    expect(screen.getByTestId("arcade-snake-restart")).toHaveTextContent(
+      "Play one round with a ticket",
+    );
   });
 
   it("no ticket button without a balance", () => {
