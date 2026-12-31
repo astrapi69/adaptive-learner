@@ -90,6 +90,8 @@ nav:
   mode_badge_tooltip_content: "API キーが設定されていません - 既製コンテンツのみを使用します。AI 機能を有効にするには設定でキーを追加してください。"
   mode_badge_tooltip_ai: "AI プロバイダー設定済み - 演習で AI による誤答候補とヒントを使用します。タップしてコンテンツを閲覧。"
   mode_badge_action: "コンテンツを見る"
+  theme_to_light: "ライトテーマに切り替える"
+  theme_to_dark: "ダークテーマに切り替える"
 import:
   title: 会話をインポート
   subtitle: ChatGPT、Claude、Gemini との会話を貼り付けるかアップロードすると、 学習のインサイトをすぐに得られます。
@@ -734,7 +736,7 @@ settings:
   button_tooltips: ボタンのツールチップを表示
   button_tooltips_description: "アイコンボタンにカーソルを合わせたとき、その機能を説明するツールチップを表示します。スクリーンリーダー用のラベルは、この設定に関わらず常に有効です。"
   developer_mode: 開発者モード
-  developer_mode_description: "エラー通知に技術的な詳細（ステータスコード、エンドポイント、スタックトレース）をすべて表示します。有効中はナビゲーションバーに 'DEV' バッジが表示されます。既定は無効。デバッグ用にのみ有効化してください。"
+  developer_mode_description: "エラー通知に技術的な詳細（ステータスコード、エンドポイント、スタックトレース）をすべて表示します。有効中はナビゲーションバーに 'DEV' バッジが表示されます。既定は無効。デバッグ用にのみ有効化してください。コンテンツリポジトリが非表示にしているテスト用セットも表示します。"
   section_diagnostics: "診断"
   vvdiag_toggle: "タップ・ビューポート診断プローブ"
   vvdiag_description: "計測バーを表示し、プローブが有効な間、タップ位置とビューポートの変化を継続的に記録します。再現が難しい表示バグ（例：タップが対象の下にずれる）を後から特定するのに役立ちます。URLパラメータ ?vvdiag=1 でも有効化できます。"
@@ -891,10 +893,6 @@ settings:
   model_picker_all: すべてのモデル
   model_picker_suggestions: 候補 (オフライン)
   section_gamification: ゲーミフィケーション
-  xp_notifications: XP通知を表示
-  xp_notifications_help: XP獲得時の「+50 XP」フローティングアニメーション。
-  badge_notifications: バッジ通知を表示
-  badge_notifications_help: 新しいバッジを獲得したときの通知。
   daily_goal_minutes: 1日の学習目標
   daily_goal_minutes_help: 1日あたりの分数。リングは今日の進捗を表示します。
   daily_plan_enabled: "ダッシュボードに今日のプランを表示"
@@ -1147,7 +1145,7 @@ backup:
   restored_inserted: '挿入: {{n}}'
   restored_updated: '更新: {{n}}'
   restored_skipped: 'スキップ: {{n}}'
-  api_keys_skipped: "APIキーをインポートできませんでした。設定 > 連携 で再入力してください。"
+  api_keys_skipped: "APIキーをインポートできませんでした。設定 > AI で再入力してください。"
   restored_errors: 'エラー: {{n}}'
   col_inserted: '挿入'
   col_updated: '更新'
@@ -1457,7 +1455,6 @@ gamification:
     locked: "未達成"
     how: "レベルは増加するXPカーブで上がります：0、100、300、600、1000 XP - 各段階は前より100 XP多く必要です。"
   level_detail_title: "レベルの進捗"
-  level_up: レベルアップ！
   card_badges: バッジ
   badges_earned: 獲得済み
   badges_empty: まだ利用可能なバッジはありません。
@@ -2526,6 +2523,9 @@ lesson:
     restart_confirm_body: "このレッスンでの位置と回答はリセットされます。すでに身につけた内容（習熟度）はそのまま残ります。"
 # Content-Loader plugin (Phase 43 / EXP-002)
 content:
+  test_set:
+    badge: "テスト"
+    hint: "テスト用セット：開発者モードでのみ表示されます"
   update_guard:
     title: '更新すると一部の復習の進捗がリセットされる場合があります'
     message: '「{title}」を更新すると、すでに学習中の内容が変わります。保存済みの進捗がある復習カード約{cards}件とレッスン{lessons}件が新しいバージョンと一致しなくなり、リセットされます。完了したレッスンは残り、変更された復習だけが影響を受けます。'
@@ -2572,6 +2572,7 @@ content:
   filter_menu:
     status: "ステータス"
     source: "ソース"
+  none_downloaded: "まだセットをダウンロードしていません。"
   filter_empty: "有効なフィルターに一致するセットはありません。"
   filter_reset: "フィルターをリセット"
   view:

@@ -20,8 +20,7 @@ function setMockSynth(voices: SpeechSynthesisVoice[] = []): {
 } {
   const speak = vi.fn();
   const cancel = vi.fn();
-  (globalThis as unknown as { window: typeof window }).window = {
-    ...((globalThis as unknown as { window: typeof window }).window || {}),
+  Object.assign(window, {
     speechSynthesis: {
       getVoices: () => [...voices],
       speak,
@@ -46,7 +45,7 @@ function setMockSynth(voices: SpeechSynthesisVoice[] = []): {
         this.text = text;
       }
     } as unknown as typeof SpeechSynthesisUtterance,
-  } as Window & typeof globalThis;
+  });
   (
     globalThis as unknown as { SpeechSynthesisUtterance: unknown }
   ).SpeechSynthesisUtterance = (

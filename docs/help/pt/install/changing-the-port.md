@@ -64,7 +64,8 @@ Seja qual for a porta escolhida, a aplicação continua a escutar
 apenas em `127.0.0.1` - acessível a partir deste computador, não a
 partir de outros dispositivos. Não tem login, por isso aceder-lhe a
 partir do telemóvel ou de outra máquina é um passo separado e
-deliberado (`ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0`), e só faz
-sentido numa rede de confiança - ver
+deliberado (`ADAPTIVE_LEARNER_BIND_ADDRESS=0.0.0.0`). Só funciona com
+uma instalação a partir do código-fonte, não com o launcher
+descarregado, e só faz sentido numa rede de confiança - ver
 [Iniciar o launcher de desktop](launcher.md) ("Quem consegue aceder
 à aplicação").

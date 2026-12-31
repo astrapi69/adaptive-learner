@@ -49,9 +49,11 @@ Schema de leçon livré par le paquet npm
 (immuable par release publiée). Dans cette app, la couche Pydantic
 **structurelle** du plugin de chargement de contenu
 (`adaptive_learner_content_loader.schema`) est **régénérée** à partir
-de ce miroir (`scripts/generate_pydantic_models.py`) ; seuls les
-validateurs sémantiques inter-champs sont écrits à la main.
-`make sync-schema` rafraîchit le miroir et réémet les artefacts
+de ce miroir (`scripts/generate_pydantic_models.py`) ; les
+règles sémantiques inter-champs ne sont pas réimplémentées dans l'app,
+ce sont celles de l'engine (`learn-content-engine/rules`), exécutées à
+la rédaction et dans le frontend avant l'enregistrement d'un ensemble
+de l'utilisateur. `make sync-schema` rafraîchit le miroir et réémet les artefacts
 dérivés, et des barrières de parité d'octets prouvent que
 `schema/*.json` est identique à la release épinglée de l'engine. Les
 endroits qui dérivaient autrefois ne le peuvent plus :
@@ -94,9 +96,9 @@ l'engine) :** un changement du format de leçon commence dans l'engine,
 ou y est ratifié : d'abord PR engine + release npm ; ensuite cette app
 monte le pin de l'engine (`frontend/package.json` +
 `schema/engine-version.txt`) et relance `make sync-schema`, qui
-rafraîchit le miroir et régénère la couche Pydantic structurelle ;
-seuls les nouveaux validateurs sémantiques sont écrits à la main ;
-puis les dépôts de contenu réépinglent leur `engine-version.txt`. Une
+rafraîchit le miroir et régénère la couche Pydantic structurelle
+(une nouvelle règle sémantique est livrée dans l'engine, l'app ne la
+copie pas) ; puis les dépôts de contenu réépinglent leur `engine-version.txt`. Une
 édition manuelle du miroir (ou un pin périmé) fait passer au rouge
 les barrières de parité d'octets ; l'étape oubliée devient visible,
 jamais de dérive silencieuse.
@@ -121,7 +123,7 @@ l'application plus les langues supplémentaires optionnelles dans
 Paramètres → Apprentissage).
 
 Les identifiants d'ensemble encodent la paire sous la forme
-`{cible}-{niveau}-from-{source}` (p. ex. `fr-a1-from-de`), et
+`{target}-{level}-from-{source}` (p. ex. `fr-a1-from-de`), et
 chaque ensemble déclare un **`path`** qui pointe vers son
 répertoire de langue source (`sets/de/fr-a1`). Un ensemble porte en
 outre **`title`** (dans la langue source, ce que lit l'apprenant)
@@ -177,6 +179,32 @@ Chaque entrée annonce les `id`, `name`, `description`,
 `ai_validated`, un `trust_level`, un `book` compagnon optionnel et un
 horodatage `updated_at`. Garde-le synchronisé avec les manifestes
 d'ensemble ; une PR vers le dépôt officiel le régénère.
+
+## Leçons bonus (convention de l'app)
+
+Un fichier de leçon dont le nom commence par `bonus-` (par exemple
+`bonus-deep-dive.json`) est une **leçon bonus**. C'est une convention
+de nommage côté app - le fichier de leçon lui-même suit le schéma de
+leçon normal, rien ne change dans l'engine ni dans le manifeste.
+
+Ce que l'app en fait :
+
+- La page de l'ensemble place les leçons bonus à la fin de la liste des
+  leçons et les affiche avec un badge « Bonus ».
+- Tant que le mode jeu de l'apprenant (et son interrupteur bonus) est
+  activé, une leçon bonus est visible mais verrouillée jusqu'à ce que
+  chaque leçon ordinaire de l'ensemble soit terminée avec au moins une
+  étoile ; la condition de déverrouillage s'affiche en infobulle.
+- Avec le mode jeu désactivé, une leçon bonus se comporte comme toute
+  autre leçon - le verrou est une dramaturgie du mode jeu, jamais une
+  barrière de contenu.
+- Les leçons bonus ne comptent jamais elles-mêmes dans les conditions
+  de déverrouillage : la manche éclair de l'ensemble et le
+  déverrouillage des bonus ne regardent que les leçons ordinaires.
+
+Conseil de rédaction : garde les leçons bonus vraiment facultatives
+(approfondissement, curiosités, défi plus difficile) - l'ensemble doit
+rester complet sans elles.
 
 ## Format du manifeste
 
@@ -306,6 +334,7 @@ demande de contenu concrète via la recette
 | `word_tiles` | Un ordre de mots non ambigu (langue) | Tuiles mélangées ; `accept_orderings` pour les variantes. |
 | `cloze` (`type`) | Un fait avec une seule réponse | Un `<input>` par trou. |
 | `cloze` (`select`) | Choix multiple simple (véhicule legacy) | Rendu en boutons cliquables (#1342). `accept[0]` correct + `distractors`. |
+| `cloze` (`tiles`) | S'exercer à une structure de phrase, trous remplis depuis une banque de mots | Un toucher remplit le trou suivant. Banque : l'`accept[0]` de chaque trou + `distractors` (#3927). |
 | `cloze` (`multiselect`) | « Sélectionne tout ce qui s'applique » (véhicule legacy) | Correspondance par ensemble exact sur `accept` (tous corrects) + `distractors` (#1195). |
 | `multiple_choice` | **Choix multiple textuel natif** (schéma v1.6, #1525) | `options` (`{text, correct?}`, textes uniques) + `multiple`. Simple = exactement un correct ; multi = correspondance par ensemble exact, pas de points partiels. |
 
@@ -326,7 +355,7 @@ utilise les déclare dans `requires_extensions`, et la charge utile est
 validée par l'extension enregistrée, jamais par le schéma central. Le
 mécanisme est décrit dans la référence de l'engine
 [learn-content-engine - `docs/extensions.md`](https://github.com/astrapi69/learn-content-engine/blob/main/docs/extensions.md). <!-- doc-ref-exempt: a learn-content-engine path, linked to that repository -->
-L'app a adopté cinq types d'extension (`SUPPORTED_EXT_EXERCISE_TYPES`
+L'app a adopté douze types d'extension (`SUPPORTED_EXT_EXERCISE_TYPES`
 dans l'`ExerciseDispatcher` ; une barrière de parité garde le
 dispatcher et la garde de chargement synchronisés, de sorte que tout
 ce qui est chargeable est affichable) :
@@ -338,19 +367,29 @@ ce qui est chargeable est affichable) :
 | `ext:al-reading-comprehension` | Compréhension écrite (passage + questions) | `passage` + `questions[]` (chacune une sous-question `multiple_choice` / `free_text`) | #1603 |
 | `ext:al-graded-quiz` | Quiz noté | `questions[]` (chacune avec `points`) + `pass_threshold` optionnel | #1616 ; l'ensemble de démo de référence est masqué de Découvrir / Mes contenus (#1702) |
 | `ext:al-dictation` | Dictée audio (écouter, puis transcrire) | `audio` (un clip `assets/` ou un URI de données intégré via le téléversement de l'éditeur, #1911) + `accept[]` (correspondance de transcription tolérante) | #1881 (cinquième adoption) |
+| `ext:al-image-description` | Décrire une image (image + description en texte libre) | `image` (un chemin `assets/` ou un URI de données intégré) + `accept[]` (correspondance de description tolérante) | #2095 (sixième adoption) |
+| `ext:al-speak-and-record` | Parler et s'enregistrer (écouter/révéler une phrase, s'enregistrer) | `sentence` + `audio` optionnel (clip de référence ; sans lui, repli sur la synthèse vocale) | engine#68 idée 3 (septième adoption ; délibérément NON NOTÉ - ni juste ni faux, aucune ligne SRS) |
+| `ext:al-audio-choice` | Phrase à trou avec options audio (écouter, choisir le mot qui convient) | `sentence` (avec un trou `___`) + `options[]` (chacune `audio` + `is_correct: "true"` optionnel, exactement une correcte) | engine#68 idée 1 (huitième adoption ; pas de `label` sur une option, à dessein - un mot visible gâcherait l'exercice d'écoute) |
+| `ext:al-audio-tiles` | Construire une traduction avec des tuiles de mots, à l'oreille | `audio` (langue source) + `tiles[]` (langue cible) + `accept_orderings[][]` optionnel | engine#68 idée 2 (neuvième adoption ; reprend la même mécanique de tuiles que `word_tiles`, mais avec de l'audio au lieu d'une phrase source visible) |
+| `ext:al-ordering` | Mettre des étapes dans le bon ordre | `items[]` dans l'ordre correct (au moins 2, sans doublons) | #3110 |
+| `ext:al-parsons` | Mettre des lignes de code dans le bon ordre et avec la bonne indentation | `lines[]` (chacune `code` + `indent`, à partir de 0) dans l'ordre correct + `language` optionnel pour la coloration | #3110 ; les lignes répétées sont permises |
+| `ext:al-hotspot` | Toucher le bon endroit dans une image | `src` (un chemin `assets/`) + `zones[]` (`rect` ou `circle`, coordonnées en pour cent de l'image ; au moins 2, exactement une avec `is_correct: "true"`) | #3110 |
 
 **Deux voies de rédaction.** Les exercices d'extension peuvent être
 rédigés (a) directement en JSON de dépôt de contenu (la voie
 canonique, décrite dans la référence de l'engine), ou (b) dans l'app.
 Le créateur de leçons a reçu un **assistant de rédaction d'extensions**
 (#1852), atteint depuis le modèle *Types d'exercices avancés* à
-l'étape 1, qui couvre les cinq types (#1859 categorization +
+l'étape 1, qui couvre dix des douze types (#1859 categorization +
 error-correction, #1865 reading-comprehension + graded-quiz, #1887
-dictation). La dictée est aussi accessible depuis le sélecteur de type
-d'exercice central à l'étape 3, derrière une garde `requires_extensions`
-généralisée (#1895). L'une comme l'autre voie émet le même JSON de
-leçon et définit `requires_extensions` (versionné, p. ex.
-`ext:al-dictation@1`).
+dictation, #2095 image description, #2817 speak-and-record, #3110
+ordering, parsons et hotspot). La dictée est aussi accessible
+depuis le sélecteur de type d'exercice central à l'étape 3, derrière une
+garde `requires_extensions` généralisée (#1895).
+**`ext:al-audio-choice` et `ext:al-audio-tiles` ne sont pas dans
+l'assistant** : seul le JSON de dépôt de contenu (voie a) permet de les
+rédiger. L'une comme l'autre voie émet le même JSON de leçon et définit
+`requires_extensions` (versionné, p. ex. `ext:al-dictation@1`).
 
 #### Exemple par type d'extension
 
@@ -437,6 +476,104 @@ référence canonique des champs est le `docs/extensions.md` de l'engine. <!-- d
 }
 ```
 
+```json
+{
+  "type": "ext:al-image-description",
+  "prompt": "Look at the image and describe it.",
+  "ext_payload": {
+    "image": "assets/images/mouse.jpg",
+    "accept": ["mouse", "a mouse"]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-speak-and-record",
+  "prompt": "Listen to the sentence, reveal it, then record yourself saying it.",
+  "ext_payload": {
+    "sentence": "Je suis ici.",
+    "audio": "assets/audio/je-suis-ici.mp3"
+  }
+}
+```
+
+`audio` est optionnel pour `ext:al-speak-and-record` : quand il manque,
+l'app lit le texte de `sentence` à voix haute par synthèse vocale au lieu
+de jouer un clip rédigé. Pas de champ `accept` - l'exercice n'est pas
+noté, il n'y a rien à quoi comparer l'enregistrement.
+
+```json
+{
+  "type": "ext:al-audio-choice",
+  "prompt": "Listen to the words and pick the one that fits.",
+  "ext_payload": {
+    "sentence": "Je ___ ici.",
+    "options": [
+      {"audio": "assets/audio/suis.mp3", "is_correct": "true"},
+      {"audio": "assets/audio/es.mp3"},
+      {"audio": "assets/audio/sommes.mp3"}
+    ]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-audio-tiles",
+  "prompt": "Listen to the sentence, then build the translation.",
+  "ext_payload": {
+    "audio": "assets/audio/je-suis-ici.mp3",
+    "tiles": ["Je", "suis", "ici"]
+  }
+}
+```
+
+Aucun des deux types ne porte de mot visible à côté de l'audio, à
+dessein - pour `ext:al-audio-choice`, un `label` sur une option gâcherait
+l'exercice comme un texte alternatif gâcherait
+`ext:al-image-description`. Leurs chemins `assets/` se résolvent par la
+même chaîne `useAsset` que tout autre clip audio ; un URI
+`data:audio/…` intégré fonctionne de la même façon.
+
+```json
+{
+  "type": "ext:al-ordering",
+  "prompt": "Put the steps of making tea into the right order.",
+  "ext_payload": {
+    "items": ["Boil the water", "Pour it over the tea", "Let it steep", "Take the tea out"]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-parsons",
+  "prompt": "Arrange the code so that it prints 0, 1 and 2.",
+  "ext_payload": {
+    "language": "python",
+    "lines": [
+      {"code": "for n in range(3):", "indent": 0},
+      {"code": "print(n)", "indent": 1}
+    ]
+  }
+}
+```
+
+```json
+{
+  "type": "ext:al-hotspot",
+  "prompt": "Tap Paris.",
+  "ext_payload": {
+    "src": "assets/images/europe.png",
+    "zones": [
+      {"shape": "circle", "coords": {"cx": 40, "cy": 55, "radius": 5}, "is_correct": "true"},
+      {"shape": "rect", "coords": {"x": 60, "y": 20, "width": 15, "height": 10}}
+    ]
+  }
+}
+```
+
 ### Disponibilité dans l'assistant de leçon
 
 Jouable (un moteur de rendu existe), générable (le mélange IA peut le
@@ -461,10 +598,18 @@ bouton manuel **+ Ajouter un exercice** (#1849, #1853).
 | `ext:al-error-correction` | oui | non | via l'assistant d'extension (#1859) |
 | `ext:al-reading-comprehension` | oui | non | via l'assistant d'extension (#1865) |
 | `ext:al-graded-quiz` | oui | non | via l'assistant d'extension (#1865) |
+| `ext:al-image-description` | oui | non | via l'assistant d'extension (#2095) |
+| `ext:al-speak-and-record` | oui | non | via l'assistant d'extension (#2817) |
+| `ext:al-audio-choice` | oui | non | non - pas encore dans l'assistant (adaptive-learner#2817) ; JSON de dépôt de contenu uniquement |
+| `ext:al-audio-tiles` | oui | non | non - pas encore dans l'assistant (adaptive-learner#2817) ; JSON de dépôt de contenu uniquement |
+| `ext:al-ordering` | oui | non | via l'assistant d'extension (#3110) |
+| `ext:al-parsons` | oui | non | via l'assistant d'extension (#3110) |
+| `ext:al-hotspot` | oui | non | via l'assistant d'extension (#3110) |
 
-Les quatre types d'extension autres que la dictée sont rédigés dans
-l'assistant d'extension (ou en JSON de dépôt de contenu), jamais
-mélangés dans la génération IA centrale.
+Les types d'extension sont rédigés dans l'assistant d'extension ou en JSON
+de dépôt de contenu, jamais mélangés dans la génération IA centrale.
+`ext:al-audio-choice` et `ext:al-audio-tiles` ne peuvent être rédigés
+qu'en JSON de dépôt de contenu.
 
 **« Écouter d'abord » est un mode, pas un type.** Depuis #1687
 (décision #1600, option A), les exercices `free_text` et `matching`
@@ -495,17 +640,7 @@ IA :
   (pour le cloze, la phrase doit contenir le terme recto de la carte
   afin qu'il puisse être masqué), et une image de carte permet le
   `picture_choice`. Sans eux, ces types sont silencieusement sautés,
-  et l'étape 3 explique quel type sélectionné n'a rien produit (#1847,
-  #1848).
-- **Les invites générées suivent la langue de l'interface.** Les
-  modèles d'instruction d'exercice sont localisés au moment de la
-  génération (#1857), de sorte qu'un auteur sur une interface allemande
-  obtient des invites allemandes, pas des valeurs par défaut anglaises.
-  Quand tu ouvres une leçon plus ancienne pour l'éditer, toute invite
-  d'exercice encore identique octet pour octet à une valeur anglaise
-  legacy est migrée de manière opportuniste vers le modèle de la langue
-  de l'interface (état d'édition seulement, persisté seulement si tu
-  enregistres) (#1861).
+  et l'étape 3 explique quel type sélectionné n'a rien produit (#1847, #1848).
 
 ### Exprimable sans nouveau type (conventions, pas des types)
 
@@ -526,10 +661,74 @@ IA :
 | Exclu | Pourquoi (une ligne) |
 |----------|----------------|
 | Dissertation / texte long / dessin / formule / évaluation par les pairs / auto-évaluation libre | Pas notable en binaire par le SRS ; auto-évaluation reportée (#1268). |
-| Upload audio / vidéo / fichier | Stockage + infrastructure ; en conflit avec l'approche hors-ligne d'abord. Seule exception : les courts clips audio de dictée que l'éditeur d'exercices intègre dans la leçon sous forme d'URI de données. |
+| Upload audio / vidéo / fichier | Stockage + infrastructure ; en conflit avec l'approche hors-ligne d'abord. Deux exceptions nommées : les courts clips audio rédigés (dictée, description d'image, ainsi que les options de `ext:al-audio-choice` et l'audio de la phrase de `ext:al-audio-tiles`) que l'éditeur d'exercices intègre dans la leçon sous forme d'URI de données ou qui sont livrés comme fichier `assets/` dans le dépôt de contenu, et le propre enregistrement de l'apprenant dans `ext:al-speak-and-record` (`MediaRecorder`, stocké par utilisateur dans Dexie ou dans le backend, PAS intégré à la leçon elle-même) - avec une empreinte de stockage explicitement mesurée (débit plafonné à 24kbps ; adaptive-learner#2818 suit la question encore ouverte du volume total). |
 | Zone active / simulation / memory / mots croisés | Effort de construction sans valeur SRS (une décision ultérieure et distincte, un jour peut-être). |
 | Matrice / Likert / curseur | Types de sondage, pas des types d'apprentissage. |
 | Sélecteurs de date / heure | Types de formulaire, pas des types d'apprentissage. |
+
+### Contenu vidéo : mets un lien, ne le livre pas
+
+L'upload natif de vidéo (et d'audio) est délibérément exclu (voir le
+tableau ci-dessus) : stocker des médias localement entre en conflit avec
+les limites de stockage de l'approche hors-ligne d'abord. Le modèle
+recommandé apporte la même valeur d'apprentissage sans livrer un seul
+octet de vidéo - mets un lien externe vers la vidéo et construis un
+exercice de compréhension écrite sur sa transcription.
+
+**1. Mets la vidéo en lien comme média d'accompagnement.** Ajoute-la aux
+`resources[]` de la leçon (une `LessonResource`, EXP-029), pour qu'elle
+s'affiche dans la section *Approfondir le sujet* de la leçon. Un clip
+YouTube utilise `type: "youtube"` :
+
+```json
+"resources": [
+  {
+    "type": "youtube",
+    "title": "Se présenter en français (A1)",
+    "url": "https://www.youtube.com/watch?v=XXXXXXXXXXX",
+    "language": "fr",
+    "level": "A1",
+    "free": true
+  }
+]
+```
+
+**2. Évalue la compréhension avec la transcription.** Ajoute un exercice
+`ext:al-reading-comprehension` dont le `passage` est la transcription de
+la vidéo (ou un extrait qui se suffit à lui-même), avec les questions de
+compréhension correspondantes :
+
+```json
+{
+  "type": "ext:al-reading-comprehension",
+  "prompt": "Watch the video, then answer.",
+  "ext_payload": {
+    "passage": "Bonjour ! Je m'appelle Camille. J'ai vingt-cinq ans et j'habite à Lyon. Je suis étudiante et j'aime la musique.",
+    "questions": [
+      {
+        "prompt": "Où habite Camille ?",
+        "type": "multiple_choice",
+        "options": [
+          {"text": "À Lyon", "correct": true},
+          {"text": "À Paris"},
+          {"text": "À Marseille"}
+        ]
+      }
+    ]
+  }
+}
+```
+
+L'exercice est entièrement hors ligne et noté par le SRS comme tout
+autre ; la vidéo est un enrichissement facultatif accessible par
+*Approfondir le sujet*, si bien qu'un apprenant sans connexion a quand
+même la compréhension fondée sur la transcription.
+
+**La transcription sert deux fois.** Une transcription (ou des
+sous-titres) est déjà le minimum d'accessibilité que toute vidéo devrait
+avoir selon WCAG. Ici, cette même transcription devient le `passage` de
+l'exercice de compréhension : un artefact, deux usages, la conformité
+d'accessibilité et un exercice notable à partir de la même source.
 
 ## Référence des types d'exercices
 
@@ -619,6 +818,23 @@ plus, p. ex. une question d'examen du permis de conduire) utilise
 }
 ```
 
+**Banque de mots** (un exercice de structure) utilise
+`cloze_mode: "tiles"` : la banque contient la première entrée `accept`
+de chaque trou plus les `distractors`. Un distracteur ne doit être une
+réponse acceptée d'aucun trou ; sans distracteurs, la tâche ne porte que
+sur l'ordre :
+
+```json
+{
+  "type": "cloze",
+  "cloze_mode": "tiles",
+  "examples": [{"content": "Ich gehe heute ins Museum."}],
+  "sentence": "Wir ___ am Samstag ___ Kino.",
+  "blanks": [{"accept": ["gehen"]}, {"accept": ["ins"]}],
+  "distractors": ["geht", "in die"]
+}
+```
+
 **Plusieurs trous par cloze** sont pris en charge : chaque `___` de
 la phrase est mappé à tour de rôle sur l'entrée suivante de `blanks`.
 Chaque trou peut avoir son propre indice + espace réservé + liste
@@ -705,7 +921,7 @@ Précédent (blocage IME, content#107) : un cloze qui n'acceptait que
 être accepté.
 
 Quel type porte quel objectif d'apprentissage : voir le
-[catalogue des types d'exercices](#catalogue-des-types-dexercices-statut).
+[catalogue des types d'exercices](#exercise-type-catalog-status).
 
 ## Direction d'exercice (v1.46.0 / EXP-018)
 
@@ -944,7 +1160,7 @@ Les contenus sont sécurisés par deux niveaux de validation avec les
 MÊMES vérifications :
 
 1. **Dans l'application, avant le partage.** Lors du partage via
-   *Mes leçons → Mettre à disposition de la communauté*, une
+   *Mes leçons → Partager avec la communauté*, une
    vérification basée sur des règles s'exécute d'abord (toujours,
    sans IA). Elle impose les **valeurs minimales** ci-dessous ; un
    ensemble en dessous ne peut pas être partagé. S'il passe et
@@ -983,7 +1199,7 @@ une barre de progression + annulation, et produit un **rapport par
 carte** qui est mis en cache dans le navigateur et peut être exporté
 en **Markdown** (avec une ligne indiquant quel fournisseur + modèle a
 effectué la vérification). Quand le rapport passe, l'ensemble gagne un
-**badge « Vérifié par l'IA »** adossé à un hash de contenu + une
+**badge « Vérifié par IA »** adossé à un hash de contenu + une
 signature, de sorte qu'une édition ultérieure des cartes invalide le
 badge jusqu'à ce que l'ensemble soit revérifié. La vérification IA
 n'est jamais un verrou - c'est une provenance consultative, pas une
@@ -1106,13 +1322,14 @@ une leçon dans l'application** :
    figure dans la leçon part avec, y compris des éléments personnels
    comme un nom d'auteur que tu as indiqué (voir
    [Mes leçons](../user-guide/my-lessons.md)).
-3. Clique sur **Mettre à disposition de la communauté** pour ouvrir
+3. Clique sur **Partager avec la communauté** pour ouvrir
    une **pull request** pré-remplie dans le dépôt de contenu - le
    JSON de leçon est committé au bon chemin dans l'arbre, sans
    pièce jointe `.zip` nécessaire. Avec un token GitHub dans
    Paramètres > Intégrations, l'app ouvre elle-même la pull request
    d'une leçon unique ; sans token, l'éditeur ou la page de
-   téléversement de GitHub te guident.
+   téléversement de GitHub te guident (voir
+   [Mes leçons](../user-guide/my-lessons.md#exporter-et-partager)).
 4. La CI du dépôt valide automatiquement la PR ; un mainteneur
    vérifie la leçon, met le manifeste (id, title, language, level,
    tags) en accord avec les conventions ci-dessus et le fusionne
@@ -1132,11 +1349,15 @@ Partager une leçon depuis **Mes leçons** ouvre un assistant en
 quatre étapes, au lieu de sauter directement vers GitHub :
 
 1. **Aperçu + placement.** L'application calcule exactement où la
-   leçon atterrit dans l'arbre (`sets/{source}/{cible}-{niveau}/`)
+   leçon atterrit dans l'arbre (`sets/{source}/{target}-{level}/`)
    et un nom de fichier numéroté automatiquement
    (`{nn}-{slug}.json`, le numéro suivant après les leçons
    existantes). Une paire + un niveau entièrement nouveaux affichent
-   *« Nouvel ensemble ! Tu es le premier. »*
+   *« Nouvel ensemble ! Tu es le premier. »* Cette étape confirme aussi
+   le titre, les langues et le niveau. Un ensemble de langue a besoin
+   d'un niveau CEFR (A1-C2). Un ensemble qui n'enseigne pas une langue
+   peut choisir *« Sans niveau (pas un cours de langue) »* et est partagé
+   sans niveau.
 2. **Vérification des doublons.** La leçon est comparée aux leçons
    déjà présentes dans ce chemin (chevauchement de cartes et
    d'exercices - consultatif, jamais bloquant). Si quelque chose de

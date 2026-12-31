@@ -1,17 +1,16 @@
 # Docker Desktop'ı kurma
 
-Adaptive Learner, kendi bilgisayarında küçük bir konteyner grubu
-olarak çalışır. Masaüstü başlatıcısı bu konteynerleri senin için
-başlatır ve durdurur, ancak bunun için önce **Docker**'ın kurulu ve
-çalışıyor olması gerekir. Bu kılavuz, seni Docker Desktop kurulumunda
-adım adım yönlendirir.
+Adaptive Learner, kendi bilgisayarında bir Docker konteynerinde
+çalışır. Masaüstü başlatıcısı onu senin için başlatır ve durdurur, ancak
+bunun için önce **Docker**'ın kurulu ve çalışıyor olması gerekir. Bu
+kılavuz, seni Docker Desktop kurulumunda adım adım yönlendirir.
 
 ## Neye ihtiyacın var
 
 - Docker Desktop'ın kendisi için yaklaşık 800 MB indirme.
-- İlk çalıştırmada Adaptive Learner imajı için yaklaşık 2 GB disk
-  alanı (bu bir kez olur; sonraki başlatmalar hızlıdır).
-- İlk yapılandırma (build) için birkaç dakika (5-10 dakika normaldir).
+- İlk çalıştırmada Adaptive Learner imajı için yaklaşık 110-120 MB
+  indirme ve kabaca 500 MB disk alanı (bu bir kez olur; sonraki
+  başlatmalar hızlıdır ve çevrimdışı çalışır).
 
 ## Kurulum
 
@@ -28,17 +27,18 @@ adım adım yönlendirir.
 
 Docker Desktop çalışmaya başlar başlamaz, Adaptive Learner
 başlatıcısını yeniden çalıştır. Başlatıcı önce Docker'ı denetler,
-ardından uygulamayı indirir, yapılandırır ve başlatır, en sonunda da
-bir "Tarayıcıda aç" düğmesi sunar.
+ardından uygulamayı indirir ve başlatır, en sonunda da bir "Tarayıcıda
+aç" düğmesi sunar. Bilgisayarında hiçbir şey derlenmez - başlatıcı hazır
+derlenmiş, doğrulanmış bir imaj indirir.
 
 Başlatıcıyı çalıştırdığında Docker henüz çalışmıyorsa, başlatıcıdan
 çıkmadan Docker'ı açabilmen için bir "Docker'ı başlat" düğmesi
 bulunan bir uyarı gösterir.
 
 Çalışan uygulamaya varsayılan olarak yalnızca bu bilgisayardan
-erişilebilir (`127.0.0.1`). Oturum açma yoktur; uygulamayı başka
-cihazlara açmak bilinçli bir adımdır - bkz.
-[Masaüstü başlatıcısını çalıştır](launcher.md).
+erişilebilir (`127.0.0.1`). Oturum açma yoktur, bu yüzden
+başlatıcı uygulamayı başka cihazlara açmaz - bunun ne zaman ve nasıl
+yapılacağını [Masaüstü başlatıcısını çalıştırma](launcher.md) anlatır.
 
 ## Docker'ı kurmak güvenli mi?
 
@@ -47,7 +47,7 @@ tarafından üretilir ve dünya çapında milyonlarca geliştirici
 tarafından kullanılır. Kişisel bir bilgisayarda konteynerleştirilmiş
 uygulamaları çalıştırmanın standart yoludur.
 
-Adaptive Learner, Docker'ı yalnızca kendi konteynerlerini senin
+Adaptive Learner, Docker'ı yalnızca kendi konteynerini senin
 bilgisayarında çalıştırmak için kullanır. Öğrenme verilerin yerel
 kalır; Docker'ı kurmakla verilerine ilişkin hiçbir şey Docker, Inc.
 şirketine gönderilmez. Docker Desktop'ı, tıpkı başka herhangi bir
@@ -57,13 +57,15 @@ uygulama gibi, dilediğin zaman işletim sisteminden kaldırabilirsin.
 
 - **Başlatıcı, Docker'ın çalışmadığını bildiriyor.** Docker
   Desktop'ı başlat, "running" durumunu bekle ve ardından
-  "Yeniden dene"ye tıkla.
-- **Port zaten kullanımda.** Başlatıcı bunu algılar ve alternatif bir
-  port önerir; öneriyi kabul et.
-- **Başka bir şey ters gitti.** Başlatıcıyı `--debug` bayrağıyla
-  yeniden çalıştır ve oluşturulan `launcher-debug.log` dosyasını
-  paylaş:
+  "Tekrar kontrol et"ye tıkla.
+- **Port zaten kullanımda.** Başlatıcı "8501 bağlantı noktası dolu."
+  der ve uygulamayı başlatmaz. Başka bir port gir (1024 ya da üstü),
+  **Bağlantı noktasını uygula** düğmesine tıkla ve yeniden dene.
+- **Başka bir şey ters gitti.** Başlatıcıyı `--debug` bayrağıyla yeniden
+  başlat (Windows'ta `adaptive-learner-launcher.exe --debug`). Ana
+  dizinindeki `.adaptive-learner` klasörüne `launcher-debug.log`
+  dosyasını yazar; bu dosyayı bildirimine ekle:
 
   ```bash
-  python3 -m adaptive_learner_launcher --debug
+  ./adaptive-learner-launcher --debug
   ```

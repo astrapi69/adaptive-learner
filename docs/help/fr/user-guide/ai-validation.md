@@ -13,17 +13,22 @@ elle se contente de conseiller. Par ailleurs, les dépôts portent un
 
 ## Niveaux de confiance des dépôts
 
-Chaque ensemble de leçons affiche, dans le Navigateur de contenu, un
-badge de source avec un niveau de confiance. Il renseigne sur la
-**provenance**, pas sur la qualité du contenu :
+Sous **Contenu > Mon contenu**, dans la Vue en grille, un ensemble issu
+d'un dépôt que tu as connecté porte un badge avec sa confiance. Le badge
+n'affiche pas de numéro de niveau. Il renseigne sur la **provenance**,
+pas sur la qualité du contenu :
 
-- **Confiance 0 - non validé.** Un dépôt nouvellement connecté dont
+- **Non vérifié** (confiance 0). Un dépôt nouvellement connecté dont
   la vérification automatique n'a pas (encore) réussi.
-- **Confiance 1 - validé techniquement.** Le dépôt contient au moins
-  une leçon et aucun code exécutable. La vérification est relancée à
-  chaque synchronisation.
-- **Confiance 3 - recommandé officiellement.** Un dépôt curaté issu
-  de la liste de recommandations officielle.
+- **Validé** (confiance 1). Le dépôt contient au moins une leçon et
+  aucun code exécutable. La vérification est relancée à chaque
+  synchronisation.
+- **Officiel** (confiance 3). Un dépôt curaté issu de la liste de
+  recommandations officielle.
+- **Privé**. Un dépôt que tu as ajouté avec son propre jeton d'accès.
+
+Les ensembles du dépôt officiel ne portent pas un tel badge, seulement
+**Inclus** ou **GitHub**.
 
 Les évaluations de la communauté (Confiance 2) et un index central ne
 sont pas encore implémentés.
@@ -42,8 +47,8 @@ depuis le navigateur. Il te faut :
 - un **ensemble téléchargé** (la vérification porte sur les cartes
   mises en cache localement).
 
-Sans clé, le bouton est visible mais désactivé ; un avis renvoie vers
-les Paramètres.
+Sans clé, le bouton est visible mais désactivé ; son infobulle indique
+que tu dois configurer un fournisseur dans les Paramètres.
 
 **Ce qui est envoyé :** La vérification envoie à ton fournisseur d'IA
 les cartes de l'ensemble (pour chaque carte, son identifiant, son
@@ -63,8 +68,9 @@ boîte de dialogue le dit avant le lancement et renvoie à la
 
 ## Vérifier un ensemble - étape par étape
 
-1. Ouvre le **Navigateur de contenu** et choisis un ensemble téléchargé.
-2. Clique sur **« Vérifier avec l'IA »**.
+1. Ouvre **Contenu > Mon contenu** et passe en **Vue en grille** ; la
+   vue en liste n'a pas de bouton de vérification.
+2. Sur un ensemble téléchargé, clique sur **« Vérifier avec l'IA »**.
 3. La boîte de dialogue affiche une **estimation du coût**. Confirme-la
    pour lancer la vérification.
 4. Les cartes sont vérifiées par **lots** ; une barre de progression
@@ -80,8 +86,9 @@ minute), pour que tu ne sois pas facturé deux fois par accident.
 
 ## Appliquer les suggestions (tes propres ensembles)
 
-Tu vérifies tes propres ensembles sous **Contenu > Mon contenu** :
-chaque ligne d'ensemble y porte le même bouton **Vérifier avec l'IA**.
+Tu vérifies tes propres ensembles sous **Contenu > Importer**, dans
+**Mes leçons** : chaque ensemble y porte le même bouton **Vérifier avec
+l'IA**.
 Pour un ensemble que tu as créé toi-même, le rapport porte le bouton
 **Appliquer les suggestions**. Il ouvre un tableau avec une ligne par
 suggestion qui nomme un champ de carte (recto, verso, notes) : leçon,
@@ -111,7 +118,7 @@ tes propres leçons.
 - **Exportable.** Tu peux télécharger le rapport en **Markdown** -
   pratique pour le coller dans une révision de leçon ou dans un ticket.
 - **Badge.** Un ensemble vérifié affiche un badge **« Vérifié par IA »**
-  dans le Navigateur de contenu, pour que tu voies qu'une vérification
+  dans la Vue en grille, pour que tu voies qu'une vérification
   existe.
 
 L'IA est **consultative** : elle met en évidence des problèmes

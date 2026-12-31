@@ -19,6 +19,8 @@ make dev
 
 ポート18001でバックエンド（FastAPI + uvicorn `--reload`）を、ポート15174でフロントエンド（Vite devサーバー）を並行して起動します。Ctrl-Cを一度押すと両方が停止します。
 
+どちらのポートも変更できます。環境変数`ADAPTIVE_LEARNER_PORT`（バックエンド）と`ADAPTIVE_LEARNER_FRONTEND_PORT`（フロントエンド）を上書きするか、`make BACKEND_PORT=… FRONTEND_PORT=… dev`を渡します。デフォルト（18001 / 15174）は意図的に標準から外してあり、すでに8000 / 5173を使っているほかのプロジェクトとAdaptive Learnerが共存できます。
+
 フロントエンドのViteプロキシが`/api/*`をバックエンドに転送するため、フロントエンドは常に`/api`をベースURLとして使用します - ローカル開発ではCORS設定は不要です。
 
 バックグラウンドモードの場合:
@@ -36,7 +38,9 @@ make dev-down   # 停止
 - `VITE_STORAGE_MODE="dexie"` - DexieStorageをデフォルトモードとして固定します。
 - `VITE_API_BASE=""` - 指向するバックエンドはありません。
 
-ワークフローは`main`へのすべてのプッシュおよび手動ディスパッチで実行されます。ビルド後に`dist/index.html`を`dist/404.html`にコピーしてSPAルーターのフォールバックとし、`actions/upload-pages-artifact@v5` + `actions/deploy-pages@v5`を使用して公開します。
+ワークフローは`main`（gitflowでのリリースブランチ）へのすべてのプッシュおよび手動ディスパッチで実行されます。ビルド後に`dist/index.html`を`dist/404.html`にコピーしてSPAルーターのフォールバックとし、`actions/upload-pages-artifact@v5` + `actions/deploy-pages@v5`を使用して公開します。
+
+結果は、完全に静的でバックエンドのないビルドです。DexieStorageが正規のデータをIndexedDBに保持し、AI呼び出しはブラウザからプロバイダーへ直接送られ、レッスンのコンテンツはビルドにバンドルされるので、サイトはオフラインでも動作します。
 
 GitHub Pagesではサイトが独自のHTTPヘッダーを設定できないため、Pagesビルドは独自のポリシーを持ちます。`frontend/index.html`は`<meta>`でContent-Security-Policyを設定し、画像とメディアを少数の取得元（たとえば自身のオリジンと`https://raw.githubusercontent.com`。正確な値はファイルにあります）に制限し、さらにリファラーポリシー`no-referrer`を設定します。APIモードは同じ`img-src`/`media-src`をヘッダーとして送ります（`backend/app/frontend_static.py`）。ポリシーに記載されていないホストから機能が画像とメディアを読み込もうとすると、PagesビルドでもAPIモードでもブラウザーがそれをブロックします。アップロード前に、`scripts/check_external_hosts.py`がビルドされたドキュメントサイトにサードパーティのリソースがないか確認します。
 
@@ -44,25 +48,25 @@ GitHub Pagesではサイトが独自のHTTPヘッダーを設定できないた�
 
 ## Docker Compose（フルスタック）
 
+Composeファイルは2つあります。
+
+- `docker-compose.yml`（開発）: ソースツリーをマウントし、uvicorn `--reload`とVite devサーバーを実行し、開発用ポートを公開します（バックエンド`${ADAPTIVE_LEARNER_PORT:-18001}`、フロントエンド`${ADAPTIVE_LEARNER_FRONTEND_PORT:-15174}`）。
+- `docker-compose.prod.yml`（本番）: `make prod`が使用します。
+
 ```bash
 make prod        # docker compose up -d
 make prod-down   # docker compose down
 ```
 
-`docker-compose.prod.yml`は単一のサービス **`app`** を含みます（#2058
-以降は1コンテナ構成 - nginxも独立したフロントエンドコンテナも
-ありません）。
+`docker-compose.prod.yml`は**単一のサービス** `app` を含みます（#2058以降は1コンテナ構成 - nginxも独立したフロントエンドコンテナもありません）。
 
-- **FastAPI**（Python 3.12イメージ）がビルド済みフロントエンドの
-  staticsと`/api/*`の両方を、内部ポート
-  `${ADAPTIVE_LEARNER_BACKEND_PORT:-8000}`で提供します。
-- ホストに公開されるのは
-  `${ADAPTIVE_LEARNER_BIND_ADDRESS:-127.0.0.1}:${ADAPTIVE_LEARNER_PUBLIC_PORT:-8501}`
-  です - 既定はloopbackです。
-- コンテナの再ビルドを越えて生き残る**名前付きボリューム
-  `adaptive-learner-data`**（`/app/data`）。
+- **FastAPI**（Python 3.12-slimイメージ）が、ビルド済みフロントエンドの静的ファイルと`/api/*`の両方を提供します（SPAフォールバック、50Mのボディ上限、gzipはミドルウェアとして動作します - 廃止したnginxサービスの機能一式です）。`--workers 2`で、内部ポート`${ADAPTIVE_LEARNER_BACKEND_PORT:-8000}`を使います。内部ポートは実装の詳細で、ホストに公開されるポートとは切り離されています。
+- ホストに公開されるポートは`${ADAPTIVE_LEARNER_BIND_ADDRESS:-127.0.0.1}:${ADAPTIVE_LEARNER_PUBLIC_PORT:-8501}`で、バックエンドのポートに直接マップされます - ユーザーがブラウザで開くアドレスです。既定はloopbackです。公開する前に、下の`ADAPTIVE_LEARNER_BIND_ADDRESS`を参照してください。
+- **名前付きボリューム** `adaptive-learner-data` は`/app/data`にマウントされ（`ADAPTIVE_LEARNER_DATA_DIR`で設定）、コンテナの再ビルドを越えて残ります。DBは`$DATA_DIR/adaptive_learner.db`、アップロードは`$DATA_DIR/uploads/`にあります。
 
-`install.sh`と`install.ps1`はエンドユーザー向けのcurl-pipeインストーラーです - タグ付きリリースのtarballをプルし、`ADAPTIVE_LEARNER_SECRET_KEY`を設定し、`docker compose up`を実行します。
+イメージは**非rootユーザー**（`backend/Dockerfile`で作成される`adaptive_learner`）として動作します。
+
+`install.sh`と`install.ps1`は、エンドユーザー向けのcurl-pipeインストーラーです - タグ付きリリースをクローンし（gitがない場合はtarballのダウンロードにフォールバック）、`.env.example`から`.env`を作成し、`docker compose up`を実行します。`start.sh`は、ローカルでの同等の入り口です。Dockerを確認し、`.env`がなければ`.env.example`から`.env`を作成し、本番スタックを起動します。
 
 インストーラーはリリース時に`install.sh.template` / `install.ps1.template`と`backend/pyproject.toml`のバージョン（`scripts/sync_versions.py`を参照）から再生成されます。生成されたファイルを直接編集しないでください。
 
@@ -70,30 +74,34 @@ make prod-down   # docker compose down
 
 本番環境で重要な4つのこと:
 
-1. **`ADAPTIVE_LEARNER_SECRET_KEY`**: 安定したFernetキーでなければなりません。一度生成して安全な場所に保管します（HashiCorp Vault、AWS Secrets Manager、シールされた`.env`）。これを失うと、暗号化されたすべてのAPIキーが読めなくなります。未設定の場合、アプリは起動時にハードフェイルします（サイレントデフォルトなし）。
+1. **`ADAPTIVE_LEARNER_SECRET_KEY`**: 任意です。初回起動時に、アプリはこのFernetキーを使うか、自分で生成し、データボリュームの`.config/adaptive_learner/secret.key`に保存します。それ以降はこのファイルが優先されます。ボリュームをバックアップしてください。このファイルがないと、暗号化されたすべてのAPIキーが読めなくなります。
 2. **`ADAPTIVE_LEARNER_CORS_ORIGINS`**: 許可されたオリジンのカンマ区切りリスト。デフォルトは寛容です; 本番環境では絞り込んでください。
 3. **`ADAPTIVE_LEARNER_DEBUG`**: 本番環境では未設定 / falseのままにしてください。デバッグモードはエラーレスポンスにスタックトレースを公開します。
 4. **`ADAPTIVE_LEARNER_BIND_ADDRESS`**: 既定は `127.0.0.1` で、公開ポートにはホスト自身からしか到達できません。アプリには認証がないため、`0.0.0.0` へのバインドは意図的な場合のみ、かつ信頼できるネットワーク内か独自の認証レイヤー（basic auth 付きリバースプロキシ、VPN）の背後でのみ行ってください。
 
 コンテナの場合、env変数が慣用的な注入チャネルです。`~/.config/adaptive_learner/secrets.yaml`オーバーレイはデスクトップ / ランチャー用です; 複数のenv変数よりも1つの設定ファイルを好む場合は、コンテナにバインドマウントすることもできます。
 
-## デスクトップランチャー
+## デスクトップランチャー（クロスOS、Dockerベース）
 
-`launcher/`はPyInstallerベースの1バイナリのデスクトップランチャーです。組み込みサーバーではなく、公開されている`docker-app-launcher`エンジンの薄いラッパーで、`launcher/launcher.json`で設定されます。配布される設定は**イメージモード**（`deployment_mode: "image"`）で動作します。ランチャーはビルド済みで検証済みのリリースイメージ（`ghcr.io/astrapi69/adaptive-learner:<バージョン>`、埋め込まれたアプリバージョンに固定）をプルし、Dockerコンテナとして起動し（既定は`http://localhost:8501`）、データボリューム`adaptive-learner-data`を`/app/data`にマウントしてから、ユーザーのデフォルトブラウザを開きます。ローカルでは何もビルドされず、ソースのダウンロードも展開も行われません。
+`launcher/`はPyInstallerベースの1バイナリのデスクトップランチャーです。組み込みサーバー**ではなく**、公開されている`docker-app-launcher`エンジンの薄いラッパーで、`launcher/launcher.json`で設定されます。配布される設定は**イメージモード**（`deployment_mode: "image"`）で動作します。ランチャーは、ビルド済みで検証済みのリリースイメージ（`ghcr.io/astrapi69/adaptive-learner:<version>`、埋め込まれたアプリバージョンに固定）をプルし、Dockerコンテナとして起動します - ローカルでは何もビルドされず、ソースのダウンロードも展開も行われません。流れは意図的に一直線です。
 
-完全な3層設定チェーン（プロジェクトYAML < ユーザーオーバーレイ < env変数）は`docs/configuration.md`に記載されています。
+1. Dockerがインストールされ、実行中であることを確認します（そうでない場合は、わかりやすいエラーダイアログがDockerのインストール/起動を案内します）。
+2. 固定されたリリースイメージがまだなければ、GHCRからプルします。
+3. 名前付きボリューム`adaptive-learner-data`を`/app/data`にマウントしてコンテナを起動します。データは更新後も残ります。
+4. バックエンドのヘルスチェックを待ち、公開ポートでユーザーのデフォルトブラウザを開きます。
+5. ユーザーが停止すると、コンテナを停止します。
 
-## ランチャー（クロスOSデスクトップ）
+ランチャーは対象バージョンを埋め込みます（`__version__`リテラル + ビルド時にスペックファイルが書き込む`_build_info.py`。信頼できる唯一の情報源は`backend/pyproject.toml`です）。エンジンはさらに、GitHub Releases APIに対する**バックグラウンドの更新チェック**を実行します（`launcher.json`の`update_check_enabled`で有効化）。`/repos/.../releases/latest`に問い合わせ、確実に新しいリリースがあるときだけユーザーに知らせます。どんなエラー（ネットワークなし、GitHubの停止、レート制限、不正な応答）でも静かに失敗するので、ランチャーを止めたり中断させたりすることはありません。
 
-`launcher/`はPyInstallerベースの1バイナリインストーラーです。GitHub Actionsはリリースごとに3つのバイナリをビルドします。
+GitHub Actionsはリリースごとに3つのバイナリをビルドします。
 
-- `launcher-linux.yml` → `adaptive-learner-launcher-linux`
-- `launcher-macos.yml` → `adaptive-learner-launcher-macos`
+- `launcher-linux.yml` → `adaptive-learner-launcher`（Linux）
+- `launcher-macos.yml` → `adaptive-learner-launcher`（macOS）
 - `launcher-windows.yml` → `adaptive-learner-launcher.exe`
 
-各ランチャーはバージョン（`__version__`リテラル + スペックファイルによってビルド時に書き込まれる`_build_info.py`）を埋め込みます。エンジンはさらにGitHub Releases APIに対するバックグラウンドの更新チェックを実行します（`launcher.json`の`update_check_enabled`で有効化）。エラー時は静かに失敗し、ランチャーを決してブロックしません。
+ランチャーは意図的に主要な配布チャネルではありません（Dockerがそれです）。composeコマンドを入力せずに「ダブルクリックでインストール」したいユーザーのために存在しています。
 
-ランチャーは意図的に主要な配布チャネルではありません（Dockerがそれです）。「ダブルクリックでインストール」という体験を望むユーザーのために存在しています。
+完全な3層設定チェーン（プロジェクトYAML < ユーザーオーバーレイ < env変数）は`docs/configuration.md`に記載されています。
 
 ## CI/CDアーキテクチャ
 
@@ -101,8 +109,9 @@ make prod-down   # docker compose down
 
 | ワークフロー | トリガー | 実行内容 |
 |---|---|---|
-| `ci.yml` | push、pull_request | テスト + lint + tsc |
+| `ci.yml` | `develop`、`main`へのpush / PR | テスト + lint + tsc |
 | `coverage.yml` | 毎日のスケジュール、ディスパッチ | カバレッジHTML + xml（バックエンド、フロントエンド、プラグインごと） |
-| `release-gate.yml` | タグpush | バージョンピンのドリフトチェック |
-| `deploy-gh-pages.yml` | mainへのpush、ディスパッチ | GH Pagesビルド + デプロイ |
+| `release-gate.yml` | `v*.*.*`タグのpush、ディスパッチ | バージョンピンのドリフトチェック |
+| `deploy-gh-pages.yml` | `main`へのpush、ディスパッチ | GH Pagesビルド + デプロイ |
 | `launcher-{linux,macos,windows}.yml` | `main`へのpush（パス`launcher/**`）、ディスパッチ | ランチャーバイナリ + `.sha256` のビルド（ワークフローのアーティファクト。リリースへの添付はリリース担当者が手動で行う） |
+| `dexie-smoke.yml` | 毎日のスケジュール、`release/**`、ディスパッチ（PRでは実行しない） | Dexieモードのルートのスモークゲート |

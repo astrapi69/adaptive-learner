@@ -144,8 +144,6 @@ oben blockiert in derselben Form: eine Zeile, die nennt, was er gemessen
 hat, der aktuelle Wert gegen die Obergrenze und sein eigenes
 Anhebe-/Aktualisierungs-Ziel.
 
-## Fahre die Tore lokal, bevor du pushst
-
 Ein Tor, das erst nach dem Push beißt, kostet eine Runde. Fahre die
 bau-freien Tore in CI-Reihenfolge mit einem Befehl:
 
@@ -190,8 +188,8 @@ entfernt sie, oder ändert er den Status eines Tors, verlangt
 Commit-Nachricht. Die Deklaration ist absichtlich passierbar, niemals
 aus Versehen, und sie konvergiert per Maschine in
 [`docs/rule-change-log.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/docs/rule-change-log.md).
-Die vollständige Begründung: die Serie #2075 / #2077 / #2079 / #2081 /
-#2087 in
+Die vollständige Begründung: die Serie #2075 / #2077 / #2079 / #2081 / #2087
+in
 [`quality-checks.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/.claude/rules/quality-checks.md).
 
 Der Regelkorpus hat aus einem konkreten Grund eine Obergrenze: jede

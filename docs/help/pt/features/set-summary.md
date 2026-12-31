@@ -7,8 +7,8 @@ de domínio e sua própria resposta errada. A **revisão de conclusão
 de set** é a imagem que faltava: cada erro do set que você acabou de
 terminar, em um só lugar.
 
-Acesse pelas sugestões de **Próximo passo** ao final da última lição
-de um set, ou pela própria página do set.
+Acesse com **Ver avaliação** no cartão **Próximo passo** ao final da
+última lição de um set.
 
 ---
 
@@ -16,10 +16,10 @@ de um set, ou pela própria página do set.
 
 - **Totais** - erros e tempo gasto em todo o set, não apenas na
   última lição jogada.
-- **Por lição** - quais lições do set produziram mais erros.
-- **Por tipo de exercício** - se um tipo específico (correspondência,
-  preencher lacunas, texto livre, ...) concentra os erros.
-- **Pontos fracos** - os itens individuais que você continua errando,
+- **Erros por lição** - quais lições do set produziram mais erros.
+- **Erros por tipo de exercício** - como os erros se dividem entre
+  **Vocabulário** e **Regra gramatical**.
+- **Maiores pontos fracos** - os itens individuais que você continua errando,
   cada um mostrando sua última resposta errada ao lado da correta,
   para você ver exatamente o que corrigir, não apenas que algo
   precisa de correção.

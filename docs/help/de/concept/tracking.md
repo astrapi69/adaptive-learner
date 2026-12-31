@@ -38,8 +38,7 @@ Jede Sitzung, die mit einer Bewertung endet, erzeugt eine
 | project_id | Welches Lernprojekt |
 | session_id | Welche Sitzung |
 
-Das war's. Sieben Felder, keine NULLs (Rating-Werte sind
-Pflicht zum Beenden). Eine Handvoll Bytes pro Sitzung.
+Das war's. Eine Handvoll Bytes pro Sitzung.
 
 ## Was du damit machen kannst
 
@@ -70,8 +69,7 @@ im Dashboard ist ein Spiegel - kein Wettbewerb.
 
 Aufeinanderfolgende Kalendertage mit mindestens einer
 Sitzung. Setzt zurück, sobald ein Tag ohne Sitzung
-vergeht. Das ist die einzige "Gamification"-Kennzahl in
-AdaptiveLearner und sie ist bewusst zurückhaltend. Die
+vergeht. Sie ist bewusst zurückhaltend. Die
 andere Seite des Charts ist wichtiger.
 
 ### Schritt-Bewertungs-Aggregate
@@ -92,21 +90,18 @@ daraus:
   für Lücken > 2h). Der Schritt mit der meisten Zeit ist,
   wo bei dir gerade die kognitive Arbeit passiert.
 
-Die Fortschritts-Seite rendert all das als Balkendiagramme.
-
 ## Was wir bewusst nicht tracken
+
+Mit Absicht:
 
 - **Keine Engagement-Metriken** - keine "Minuten pro
   Tag"-Schuld, keine Notifications, keine täglichen
-  Erinnerungen. AdaptiveLearner kämpft nicht um deine
+  Erinnerungen, solange du sie nicht einschaltest. AdaptiveLearner kämpft nicht um deine
   Aufmerksamkeit.
 - **Kein Vergleich mit anderen Usern** - du bist allein in
   deinen Daten (Lokal-Modus) oder allein mit dem Backend
   (Server-Modus). Keine Bestenlisten, kein
   Peer-Vergleich.
-- **Keine "abgeschlossenen Lektionen"** - es gibt kein
-  fixes Curriculum zum Abschließen. Du setzt dein eigenes
-  Thema.
 - **Keine "Meisterungs-Prozent"** - was würde 100% bei
   einem Lernthema überhaupt heißen? Meisterschaft ist
   eine Haltung, keine Ziellinie.
@@ -123,20 +118,18 @@ Motivationsschichten:
   bei 7-Tage-Serie). Levels folgen
   `threshold(n) = 50 * n * (n - 1)`; Level 1–5 liegen
   bei 0 / 100 / 300 / 600 / 1000 XP.
-- **24 Abzeichen** in 5 Kategorien
-  (getting_started 3 / consistency 4 /
-  method_explorer 7 / depth 7 / polyglot 3), beim ersten
+- **Abzeichen** in 5 Kategorien (getting_started,
+  consistency, method_explorer, depth, polyglot), beim ersten
   Start aus `badges.yaml` geseedet. Prädikate werden nach
   jeder Sitzung ausgewertet.
-- **Serien-Heatmap** - 365 Tage, GitHub-Stil, Wochen-
-  spalten. Freezes: 1 pro 7 Serientage, max. 3
-  stockpiled, Pause-statt-Reset-Semantik. Wochenend-
-  Modus-Toggle überspringt Sa/So-Lücken.
+- **Serien-Heatmap** - 365 Tage, GitHub-Stil,
+  Wochenspalten. Freezes: 1 pro 7 Serientage, max. 3
+  stockpiled, Pause-statt-Reset-Semantik.
+  Wochenend-Modus-Toggle überspringt Sa/So-Lücken.
 
-Die Gamification ist **optional**. Toast-Benachrichtigungen
-in Einstellungen > Lernen > Motivation und Routine >
-Gamification ausschalten unterdrückt
-die Prompts; das System speichert den Zustand trotzdem.
+Die Gamification ist **optional**: Der
+**Spielmodus** (Einstellungen > Lernen) ist standardmäßig aus, und
+Bewertung und Fortschritt sind ohne ihn gleich.
 Schritt-Evaluations-Insights + Git-stil Commit-Historie
 bleiben die tragende Analytik.
 
@@ -172,4 +165,5 @@ Muster:
 
 Das sind die Fragen, die ein ernsthafter Lerner sich selbst
 stellt. AdaptiveLearner gibt dir das Substrat, sie zu
-stellen.
+stellen; die Gamification-Schicht ist der Zuckerguss
+obendrauf.

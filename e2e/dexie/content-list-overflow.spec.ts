@@ -29,7 +29,7 @@ import { completeOnboarding } from "../helpers";
 /** The architect's repro set (longest title in the catalogue). */
 const LONG_SET_ID = "pt-br-a1-from-de";
 /** A short-title set used as the flush-column reference. */
-const SHORT_SET_ID = "es-a2-from-en";
+const SHORT_SET_ID = "es-a1-from-de";
 
 const VIEWPORT = { width: 375, height: 812 };
 
@@ -49,22 +49,26 @@ async function settleLayout(page: Page): Promise<void> {
   );
 }
 
-/** Open /content?tab=my in LIST view. Returns false when the catalogue
- *  (bundled or runtime-fetched) did not load — the caller skips. */
+/** Download both sets, since the list view holds only what is on the device
+ *  (#4344), and open /content?tab=my in LIST view. Returns false when the
+ *  catalogue (bundled or runtime-fetched) did not load — the caller skips. */
 async function openListView(page: Page): Promise<boolean> {
   await completeOnboarding(page, {migrationOffer: "none"});
   await page.goto("/content?tab=my");
-  const toggle = page.getByTestId("content-view-list");
+  const download = page.getByTestId(`content-set-${LONG_SET_ID}-action`);
   try {
-    await toggle.waitFor({ timeout: 20_000 });
+    await download.waitFor({ timeout: 20_000 });
   } catch {
-    return false; // no downloaded/known sets -> no view toggle
-  }
-  await toggle.click();
-  await page.getByTestId("content-list-view").waitFor({ timeout: 10_000 });
-  if (!(await page.getByTestId(`content-list-set-${LONG_SET_ID}`).count())) {
     return false; // catalogue without the repro set (offline CI)
   }
+  for (const setId of [LONG_SET_ID, SHORT_SET_ID]) {
+    await page.getByTestId(`content-set-${setId}-action`).click();
+    await expect(page.getByTestId(`content-set-${setId}-open`)).toBeVisible({
+      timeout: 30_000,
+    });
+  }
+  await page.getByTestId("content-view-list").click();
+  await page.getByTestId("content-list-view").waitFor({ timeout: 10_000 });
   await settleLayout(page);
   return true;
 }
@@ -122,10 +126,8 @@ test.describe("Content list view — long-title row (#1392)", () => {
     // 5. Flush column: the long-title row's menu sits at the same x as a
     //    short-title row's menu (the alignment half of the report).
     const shortTrigger = page.getByTestId(`set-actions-${SHORT_SET_ID}`);
-    if (await shortTrigger.count()) {
-      const shortBox = await shortTrigger.boundingBox();
-      expect(shortBox).not.toBeNull();
-      expect(Math.abs(box!.x - shortBox!.x), "menu buttons not flush-aligned").toBeLessThanOrEqual(1);
-    }
+    await expect(shortTrigger).toBeVisible();
+    const shortBox = await shortTrigger.boundingBox();
+    expect(Math.abs(box!.x - shortBox!.x), "menu buttons not flush-aligned").toBeLessThanOrEqual(1);
   });
 });

@@ -88,8 +88,10 @@ nav:
   mode_badge_content: İçerik
   mode_badge_ai: "Yapay Zeka+İçerik"
   mode_badge_tooltip_content: "Yapılandırılmış API anahtarı yok - yalnızca hazır içerik kullanılıyor. Yapay zeka özelliklerini etkinleştirmek için Ayarlar'dan anahtar ekleyin."
-  mode_badge_tooltip_ai: "Yapay zeka sağlayıcısı yapılandırıldı - alıştırmalar dikkat dağıtıcılar ve ipuçları için yapay zeka kullanır. İçerik setlerine göz atmak için dokunun."
+  mode_badge_tooltip_ai: "Yapay zeka sağlayıcısı yapılandırıldı - alıştırmalar yanlış yanıtlar ve ipuçları için yapay zeka kullanır. İçerik setlerine göz atmak için dokunun."
   mode_badge_action: "içeriğe göz at"
+  theme_to_light: "Açık temaya geç"
+  theme_to_dark: "Koyu temaya geç"
 import:
   title: Bir konuşmayı içe aktar
   subtitle: ChatGPT, Claude veya Gemini ile yaptığın bir konuşmayı yapıştır ya da yükle ve anında öğrenme içgörüleri al.
@@ -734,7 +736,7 @@ settings:
   button_tooltips: Buton ipuçlarını göster
   button_tooltips_description: "Simge butonlarının üzerine gelindiğinde ne yaptıklarını açıklayan bir ipucu gösterir. Ekran okuyucu etiketleri ayardan bağımsız olarak her zaman açık kalır."
   developer_mode: Geliştirici Modu
-  developer_mode_description: "Hata bildirimlerinde tüm teknik ayrıntıları (durum kodu, uç nokta, yığın izi) gösterir. Etkinken gezinme çubuğunda 'DEV' rozeti görünür. Varsayılan olarak kapalı; yalnızca hata ayıklama için açın."
+  developer_mode_description: "Hata bildirimlerinde tüm teknik ayrıntıları (durum kodu, uç nokta, yığın izi) gösterir. Etkinken gezinme çubuğunda 'DEV' rozeti görünür. Varsayılan olarak kapalı; yalnızca hata ayıklama için açın. İçerik depolarının gizlediği test setlerini de listeler."
   section_diagnostics: "Tanılama"
   vvdiag_toggle: "Dokunma ve görüntü alanı sondası"
   vvdiag_description: "Bir ölçüm çubuğu gösterir ve sonda açıkken dokunma konumlarını ve görüntü alanı değişikliklerini kalıcı bir protokole kaydeder. Yeniden üretilmesi zor görüntüleme hatalarını (örn. hedefin altına düşen dokunmalar) sonradan belgelemeye yardımcı olur. ?vvdiag=1 URL parametresiyle de etkinleştirilebilir."
@@ -891,10 +893,6 @@ settings:
   model_picker_all: Tüm modeller
   model_picker_suggestions: Önerilen (çevrimdışı)
   section_gamification: Oyunlaştırma
-  xp_notifications: XP bildirimlerini göster
-  xp_notifications_help: XP kazanırken yüzen «+50 XP» animasyonu.
-  badge_notifications: Rozet bildirimlerini göster
-  badge_notifications_help: Yeni rozet kazandığında bildirim.
   daily_goal_minutes: Günlük öğrenme hedefi
   daily_goal_minutes_help: Günlük dakika. Halka bugünün ilerlemesini gösterir.
   daily_plan_enabled: "Panoda günlük plan"
@@ -1147,7 +1145,7 @@ backup:
   restored_inserted: 'Eklenen: {{n}}'
   restored_updated: 'Güncellenen: {{n}}'
   restored_skipped: 'Atlanan: {{n}}'
-  api_keys_skipped: "API anahtarları içe aktarılamadı. Lütfen bunları Ayarlar > Entegrasyonlar bölümünden yeniden girin."
+  api_keys_skipped: "API anahtarları içe aktarılamadı. Lütfen bunları Ayarlar > Yapay zeka bölümünden yeniden girin."
   restored_errors: 'Hatalar: {{n}}'
   col_inserted: 'Ekl.'
   col_updated: 'Günc.'
@@ -1457,7 +1455,6 @@ gamification:
     locked: "kilitli"
     how: "Seviyeler artan bir XP eğrisinde yükselir: 0, 100, 300, 600, 1000 XP - her adım bir öncekinden 100 XP fazla gerektirir."
   level_detail_title: "Seviye ilerlemesi"
-  level_up: Seviye atladın!
   card_badges: Rozetler
   badges_earned: kazanıldı
   badges_empty: Henüz uygun rozet yok.
@@ -2526,6 +2523,9 @@ lesson:
     restart_confirm_body: "Bu dersteki konumunuz ve cevaplarınız sıfırlanacak. Zaten öğrendikleriniz (ustalık ilerlemesi) korunur."
 # Content-Loader plugin (Phase 43 / EXP-002)
 content:
+  test_set:
+    badge: "Test"
+    hint: "Test seti: yalnızca Geliştirici Modunda listelenir"
   update_guard:
     title: 'Güncelleme bazı tekrar ilerlemesini sıfırlayabilir'
     message: '"{title}" güncellemesi, zaten öğrenmekte olduğun içeriği değiştirir. Kayıtlı ilerlemesi olan yaklaşık {cards} tekrar kartı ve {lessons} ders yeni sürümle artık eşleşmez ve sıfırlanır. Tamamladığın dersler kalır; yalnızca değişen tekrarlar etkilenir.'
@@ -2572,6 +2572,7 @@ content:
   filter_menu:
     status: "Durum"
     source: "Kaynak"
+  none_downloaded: "Henüz hiç set indirmedin."
   filter_empty: "Etkin filtrelerle eşleşen set yok."
   filter_reset: "Filtreleri sıfırla"
   view:
@@ -3475,13 +3476,13 @@ create_lesson:
       err_matching_pairs: "En az bir eksiksiz çift ekleyin (terim ve eşleşme)."
       err_matching_duplicate_left: "Her terim yalnızca bir kez yer alabilir (büyük ve küçük harf ayrımı yapılmaz)."
       err_matching_from_cards: "Kartlardan oluşturulan bir eşleştirme bağlı kartlar gerektirir ve ek çift içeremez."
-      err_cloze_distractors: "Seçmeli bir boşluk en az bir çeldirici gerektirir."
+      err_cloze_distractors: "Seçmeli bir boşluk en az bir yanlış yanıt gerektirir."
       err_cloze_tiles_disjoint: "Yanlış bir yanıt, aynı zamanda bir boşluğun kabul edilen yanıtı olamaz."
       err_word_tiles_ordering: "Kabul edilen her kart sırası her kartı tam olarak bir kez kullanmalıdır."
       err_card_ref: "Bu alıştırma artık derste olmayan bir karta başvuruyor."
       err_free_text: "En az bir kabul edilen yanıt ekleyin."
       err_cloze: "Her ___ işareti bir boşluk gerektirir ve her boşluk bir yanıt gerektirir."
-      err_cloze_multiselect: "Çoklu seçimli boşluk doldurma için bir soru, en az bir doğru seçenek ve en az bir çeldirici gerekir; hiçbir seçenek ikisi birden olamaz."
+      err_cloze_multiselect: "Çoklu seçimli boşluk doldurma için bir soru, en az bir doğru seçenek ve en az bir yanlış yanıt gerekir; hiçbir seçenek ikisi birden olamaz."
       err_word_tiles: "En az 2 kart ekleyin."
       err_picture_choice: "Her biri etiket ve görsel içeren en az 2 görsel ekleyin ve tam olarak birini doğru olarak işaretleyin."
       err_explanation: "Açıklama çok uzun (en fazla 2000 karakter)."

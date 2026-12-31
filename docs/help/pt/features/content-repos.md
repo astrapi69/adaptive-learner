@@ -6,7 +6,7 @@ estás limitado ao catálogo oficial: o Adaptive Learner pode
 carregar múltiplos repositórios em simultâneo, ligar os teus
 próprios e recomendar repositórios curados (EXP-023).
 
-<!-- TODO: Captura de ecrã - Definições → Dados → secção Repositórios de conteúdo com o repo oficial + um repo próprio -->
+<!-- TODO: Captura de ecrã - Configurações → Dados → secção Repositórios de conteúdo com o repo oficial + um repo próprio -->
 
 ---
 
@@ -16,8 +16,8 @@ O repo oficial
 [`astrapi69/adaptive-learner-content`](https://github.com/astrapi69/adaptive-learner-content)
 está sempre carregado e não pode ser removido. Fornece o catálogo
 padrão mantido (cursos de idiomas, fundamentos de Python,
-psicologia e mais). Cada conjunto dele traz no Navegador de
-Conteúdo o badge de origem **Oficial**.
+psicologia e mais). Na Visão em grade de **Meu conteúdo**, os seus
+conjuntos trazem o badge de origem **GitHub**.
 
 Além disso, uma seleção de lições está diretamente **incorporada**
 (Bundled) na aplicação, para que a página pública do GitHub Pages
@@ -29,7 +29,7 @@ versão mais alta; em caso de empate, prefere-se a variante do GitHub.
 
 ## Ligar um repositório próprio
 
-Em **Definições → Dados → Repositórios de conteúdo** adicionas um
+Em **Configurações → Dados → Repositórios de conteúdo** adicionas um
 URL de repo GitHub. A aplicação verifica o repo automaticamente
 (ver *Níveis de Trust* abaixo), sincroniza o catálogo de lições e
 armazena-o localmente na mesma cache que os conteúdos oficiais
@@ -38,23 +38,27 @@ browser).
 
 - **Sincronização manual e automática.** Podes premir
   "Sincronizar agora" a qualquer momento; além disso, cada repo
-  atualiza-se automaticamente a cada 24 horas.
-- **Badge de origem.** Os conjuntos do teu repo trazem no Navegador
-  de Conteúdo um badge de origem próprio, para que vejas sempre de
-  onde provém uma lição.
+  atualiza-se por si próprio quando abres a aplicação com ligação e a
+  sua última sincronização tem mais de 24 horas.
+- **Badge de confiança.** Na Visão em grade de **Meu conteúdo**, os
+  conjuntos do teu repo trazem um badge que mostra até que ponto ele é
+  de confiança (ver *Níveis de Trust* abaixo).
 
 ---
 
 ## Gerir múltiplos repositórios
 
 Podes ligar quantos repos quiseres. Na lista em
-**Definições → Dados** podes:
+**Configurações → Dados** podes:
 
 - **Adicionar** através do URL do repo,
 - **Remover** (o repo oficial permanece protegido),
-- **Reordenar** - a ordem determina a **prioridade**.
-  Se dois repos trouxerem o mesmo conjunto, ganha o que está mais
-  acima.
+- **Reordenar** com **Mover para cima** e **Mover para baixo** - a
+  ordem determina a **prioridade**. Se dois dos teus repos trouxerem o
+  mesmo conjunto, na versão de navegador ganha o que está mais abaixo,
+  e o teu próprio repo ganha sempre ao oficial. Na aplicação de
+  ambiente de trabalho com o seu próprio backend, ganha a versão mais
+  alta do conjunto, e a ordem só conta em caso de empate.
 
 Instalações antigas com apenas um repo ligado são automaticamente
 migradas para a nova representação em lista.
@@ -103,10 +107,10 @@ serviço de backend partilhado e está atualmente adiada.
 ## Repositórios recomendados
 
 O repo oficial mantém uma lista curada
-(`recommended-repos.json`). Em **Definições → Dados** existe a
+(`recommended-repos.json`). Em **Configurações → Dados** existe a
 partir dela uma secção de descoberta, na qual adicionas
 repositórios recomendados com **um clique**. Aparecem com o
-badge **Oficialmente recomendado** (Trust 3).
+badge **Oficial** (Trust 3).
 
 ---
 

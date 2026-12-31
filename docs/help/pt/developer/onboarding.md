@@ -10,7 +10,7 @@ de bug de ponta a ponta, desde um clone fresco até um pull request
 integrado.
 
 Onde o projeto está neste momento (em que se trabalha, o que espera por
-quê, o plano) está em [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md).
+quem, o plano) está em [`STATUS.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/STATUS.md).
 Leia-o primeiro; cada issue aberta está em [`BOARD.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/BOARD.md).
 
 ## 1. Configurar o ambiente de desenvolvimento

@@ -88,8 +88,10 @@ nav:
   mode_badge_content: Content
   mode_badge_ai: "AI+Content"
   mode_badge_tooltip_content: "No API key configured - using pre-built content only. Add a key in Settings to enable AI features."
-  mode_badge_tooltip_ai: "AI provider configured - exercises use AI for distractors + hints. Tap to browse content sets."
+  mode_badge_tooltip_ai: "AI provider configured - exercises use AI for wrong answers + hints. Tap to browse content sets."
   mode_badge_action: "browse content"
+  theme_to_light: "Switch to light theme"
+  theme_to_dark: "Switch to dark theme"
 import:
   title: Import a conversation
   subtitle: Paste or upload a conversation with ChatGPT, Claude, or Gemini and get instant learning insights.
@@ -734,7 +736,7 @@ settings:
   button_tooltips: Show button tooltips
   button_tooltips_description: "Show a hover tooltip on icon buttons explaining what they do. Screen-reader labels stay on regardless."
   developer_mode: Developer Mode
-  developer_mode_description: "Show full technical detail (status code, endpoint, stack trace) in error toasts. A 'DEV' badge appears in the navigation bar while this is on. Off by default; opt-in for debugging."
+  developer_mode_description: "Show full technical detail (status code, endpoint, stack trace) in error toasts. A 'DEV' badge appears in the navigation bar while this is on. Off by default; opt-in for debugging. Also lists test sets that content repos hide."
   section_diagnostics: "Diagnostics"
   vvdiag_toggle: "Tap & viewport probe"
   vvdiag_description: "Shows a measurement bar and keeps a persistent protocol of tap positions and viewport changes while the probe is on. Helps pin down hard-to-reproduce display bugs (e.g. taps landing below their target) after the fact. Can also be enabled via the ?vvdiag=1 URL parameter."
@@ -891,10 +893,6 @@ settings:
   model_picker_all: All models
   model_picker_suggestions: Suggested (offline)
   section_gamification: Gamification
-  xp_notifications: Show XP notifications
-  xp_notifications_help: Floating ‘+50 XP’ animation when you earn XP.
-  badge_notifications: Show badge notifications
-  badge_notifications_help: Toast when a new badge is earned.
   daily_goal_minutes: Daily learning goal
   daily_goal_minutes_help: Minutes per day. The ring shows today's progress.
   daily_plan_enabled: "Daily plan on the dashboard"
@@ -1147,7 +1145,7 @@ backup:
   restored_inserted: 'Inserted: {{n}}'
   restored_updated: 'Updated: {{n}}'
   restored_skipped: 'Skipped: {{n}}'
-  api_keys_skipped: "API keys could not be imported. Please re-enter them in Settings > Integrations."
+  api_keys_skipped: "API keys could not be imported. Please re-enter them in Settings > AI."
   restored_errors: 'Errors: {{n}}'
   col_inserted: 'Ins.'
   col_updated: 'Upd.'
@@ -1457,7 +1455,6 @@ gamification:
     locked: "locked"
     how: "Levels rise on a growing XP curve: 0, 100, 300, 600, 1000 XP - each step needs 100 XP more than the last."
   level_detail_title: "Level progress"
-  level_up: Level up!
   card_badges: Badges
   badges_earned: earned
   badges_empty: No badges available yet.
@@ -2536,6 +2533,9 @@ lesson:
     restart_confirm_body: "Your position and your answers in this lesson will be reset. What you already learned (mastery progress) stays."
 # Content-Loader plugin (Phase 43 / EXP-002)
 content:
+  test_set:
+    badge: "Test"
+    hint: "Test set: only listed in Developer Mode"
   update_guard:
     title: 'Update may reset some review progress'
     message: 'Updating "{title}" changes content you are already learning. About {cards} review cards and {lessons} lessons with saved progress no longer match the new version and would be reset. Your finished lessons stay; only the changed review items are affected.'
@@ -2582,6 +2582,7 @@ content:
   filter_menu:
     status: "Status"
     source: "Source"
+  none_downloaded: "You have not downloaded any sets yet."
   filter_empty: "No sets match the active filters."
   filter_reset: "Reset filters"
   view:
@@ -2664,7 +2665,7 @@ content:
     modal_title: "Import a lesson"
     choose_file: "Or choose a .json, .zip or .txt file"
     invalid: "Cannot be imported"
-    preview: "{title} · {lang} · {lessons} lessons · {exercises} exercises"
+    preview: "{title} · {lang} · Lessons: {lessons} · Exercises: {exercises}"
     import: "Import"
     imported: "Lesson imported."
     failed: "Could not import the lesson."
@@ -3484,13 +3485,13 @@ create_lesson:
       err_matching_pairs: "Add at least one complete pair (term and match)."
       err_matching_duplicate_left: "Each term may appear only once (capitalization does not count)."
       err_matching_from_cards: "A matching built from cards needs linked cards and no extra pairs."
-      err_cloze_distractors: "A choice gap needs at least one distractor."
+      err_cloze_distractors: "A choice gap needs at least one wrong answer."
       err_cloze_tiles_disjoint: "A wrong answer must not also be an accepted answer of a blank."
       err_word_tiles_ordering: "Every accepted tile order must use each tile exactly once."
       err_card_ref: "This exercise refers to a card that is no longer in the lesson."
       err_free_text: "Add at least one accepted answer."
       err_cloze: "Each ___ marker needs one accepted-answer blank, and every blank needs an answer."
-      err_cloze_multiselect: "A 'select all that apply' cloze needs a question, at least one correct option and at least one distractor; no option may be both."
+      err_cloze_multiselect: "A 'select all that apply' cloze needs a question, at least one correct option and at least one wrong answer; no option may be both."
       err_word_tiles: "Add at least 2 tiles."
       err_picture_choice: "Add at least 2 images, each with a label and picture, and mark exactly one correct."
       err_explanation: "The explanation is too long (at most 2000 characters)."

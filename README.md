@@ -1,6 +1,6 @@
 # Adaptive Learner
 
-[![Version](https://img.shields.io/badge/version-v2.20.0-blue)](https://github.com/astrapi69/adaptive-learner/releases/latest)
+[![Version](https://img.shields.io/badge/version-v2.20.2-blue)](https://github.com/astrapi69/adaptive-learner/releases/latest)
 [![CI (develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/astrapi69/adaptive-learner/actions/workflows/ci.yml?query=branch%3Adevelop)
 [![Night shift](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml/badge.svg)](https://github.com/astrapi69/adaptive-learner/actions/workflows/red-runs-rollup.yml)
 [![Image](https://img.shields.io/github/v/release/astrapi69/adaptive-learner?label=image)](https://github.com/astrapi69/adaptive-learner/pkgs/container/adaptive-learner)
@@ -218,8 +218,7 @@ irm https://raw.githubusercontent.com/astrapi69/adaptive-learner/main/install.ps
 ```
 
 Both scripts clone the tagged release into `~/adaptive-learner/`,
-generate an `ADAPTIVE_LEARNER_SECRET_KEY` (Fernet at-rest
-encryption), build the Docker images, and start the stack at
+create `.env` from `.env.example`, build the Docker images, and start the stack at
 `http://localhost:8501` (single port, single container; FastAPI
 serves the static frontend and `/api/*` itself). By default the
 port is bound to `127.0.0.1`, so the app is reachable only from
@@ -366,7 +365,10 @@ Active development. Where the project stands right now, what is being
 worked on, what waits for whom and the plan, is in [`STATUS.md`](STATUS.md);
 every open issue is on [`BOARD.md`](BOARD.md).
 
-The current release is **v2.20.0**. **Lists you already have become
+The current release is **v2.20.2**. It fixes a fault of the
+desktop app: "Create a lesson" and "Import table" work there again
+([`changelog/releases/v2.20.2.md`](changelog/releases/v2.20.2.md)).
+New in v2.20.0: **Lists you already have become
 lessons**: paste a table from Excel, LibreOffice or Google Sheets, or choose
 a CSV file, say what each column holds, and the app builds the lessons. A
 set of your own goes to another person through the system share menu, the

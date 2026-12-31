@@ -48,8 +48,8 @@ Dokumenten verankert sind.
 **Auch nützlich**:
 [Excalidraw](https://excalidraw.com/) zum Skizzieren der
 Struktur deines Wissens,
-[Obsidian](https://obsidian.md/) für verlinkte-Notizen-
-Wissensgraphen, die über Monate wachsen.
+[Obsidian](https://obsidian.md/) für
+verlinkte-Notizen-Wissensgraphen, die über Monate wachsen.
 
 **Wofür**: domain-spezifisches Lernen, wo du bereits
 Material hast (Forschungspapiere, interne Docs, Kurs-Slides)
@@ -137,10 +137,12 @@ als externe Empfehlung:
   funktioniert direkt in Anki-Desktop. Kein manueller
   Übergang.
 - **NotebookLM-ZIP-Paket** - auf der
-  Fortschritts-Seite das Studien-Paket herunterladen. Das
+  Fortschritts-Seite **NotebookLM-Paket herunterladen**. Das
   ZIP enthält `summary.md`, `vocabulary.md`, `rules.md`,
   `errors.md`, `flashcards.md` und `sessions/*.md`,
-  formatiert für den NotebookLM-Source-Upload.
+  formatiert für den NotebookLM-Source-Upload. NotebookLM
+  hat keine öffentliche API, also ist das der nächstbeste
+  Weg.
 - **Sprache (TTS + STT + Aussprache-Übung)** -
   Web-Speech-API-Integrationen direkt in
   Sitzung + Assessment + eine eigene
@@ -156,9 +158,8 @@ Bewusst ausgelassen:
   zwar XP + Abzeichen + Serien, aber als
   Motivationsschicht über un-gamifiziertem Inhalt, nicht
   als primäre Schleife.
-- **Khan Academy / Coursera** - sie sind kurs-
-  abschluss-orientiert, nicht fertigkeits-erwerb-
-  orientiert. Anderer Problemraum.
+- **Khan Academy / Coursera** - sie zielen auf den
+  Kursabschluss, nicht auf den Erwerb von Fertigkeiten. Anderer Problemraum.
 - **Memrise** - zu nah an Anki; der Katalog behält ein
   Werkzeug pro Nische.
 - **Notion** - Overkill für die „verlinkte Notizen"-Nische;

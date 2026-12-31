@@ -61,6 +61,7 @@ async function importTheoryOnlyLesson(page: Page): Promise<void> {
   await page.getByTestId("import-lesson-file").setInputFiles(THEORY_FIXTURE);
   await expect(page.getByTestId("import-lesson-preview")).toBeVisible({ timeout: 10000 });
   await page.getByTestId("import-lesson-confirm").click();
+  await page.getByTestId("import-lesson-close").click();
   await expect(page.getByTestId("import-lesson-modal")).toBeHidden({ timeout: 15000 });
 }
 

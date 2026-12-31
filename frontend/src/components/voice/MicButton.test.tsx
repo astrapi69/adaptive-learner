@@ -55,11 +55,10 @@ function mountRec(): void {
       instances.push(this as unknown as MockRec);
     }
   }
-  (globalThis as unknown as { window: typeof window }).window = {
-    ...((globalThis as unknown as { window: typeof window }).window || {}),
+  Object.assign(window, {
     SpeechRecognition: Ctor as unknown,
     webkitSpeechRecognition: Ctor as unknown,
-  } as unknown as Window & typeof globalThis;
+  });
 }
 
 function unmount(): void {

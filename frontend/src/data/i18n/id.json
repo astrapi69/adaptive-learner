@@ -96,8 +96,10 @@
     "mode_badge_content": "Konten",
     "mode_badge_ai": "AI+Konten",
     "mode_badge_tooltip_content": "Tidak ada kunci API yang dikonfigurasi - hanya menggunakan konten siap pakai. Tambahkan kunci di Pengaturan untuk mengaktifkan fitur AI.",
-    "mode_badge_tooltip_ai": "Penyedia AI dikonfigurasi - latihan menggunakan AI untuk pengecoh + petunjuk. Ketuk untuk menjelajahi set konten.",
-    "mode_badge_action": "jelajahi konten"
+    "mode_badge_tooltip_ai": "Penyedia AI dikonfigurasi - latihan menggunakan AI untuk jawaban salah + petunjuk. Ketuk untuk menjelajahi set konten.",
+    "mode_badge_action": "jelajahi konten",
+    "theme_to_light": "Beralih ke tema terang",
+    "theme_to_dark": "Beralih ke tema gelap"
   },
   "import": {
     "title": "Impor percakapan",
@@ -784,7 +786,7 @@
     "button_tooltips": "Tampilkan tooltip tombol",
     "button_tooltips_description": "Tampilkan tooltip arahkan kursor pada tombol ikon yang menjelaskan fungsinya. Label pembaca layar tetap aktif terlepas dari ini.",
     "developer_mode": "Mode Pengembang",
-    "developer_mode_description": "Tampilkan detail teknis lengkap (kode status, titik akhir, jejak tumpukan) dalam toast kesalahan. Lencana 'DEV' muncul di bilah navigasi saat ini aktif. Nonaktif secara bawaan; ikut serta untuk debugging.",
+    "developer_mode_description": "Tampilkan detail teknis lengkap (kode status, titik akhir, jejak tumpukan) dalam toast kesalahan. Lencana 'DEV' muncul di bilah navigasi saat ini aktif. Nonaktif secara bawaan; ikut serta untuk debugging. Juga menampilkan set uji yang disembunyikan repositori konten.",
     "section_diagnostics": "Diagnostik",
     "vvdiag_toggle": "Probe ketukan & viewport",
     "vvdiag_description": "Menampilkan bilah pengukuran dan menyimpan protokol persisten dari posisi ketukan serta perubahan viewport selama probe aktif. Membantu membuktikan bug tampilan yang sulit direproduksi (mis. ketukan yang jatuh di bawah target) setelah kejadian. Bisa juga diaktifkan lewat parameter URL ?vvdiag=1.",
@@ -942,10 +944,6 @@
     "model_picker_all": "Semua model",
     "model_picker_suggestions": "Disarankan (luring)",
     "section_gamification": "Gamifikasi",
-    "xp_notifications": "Tampilkan notifikasi XP",
-    "xp_notifications_help": "Animasi mengambang ‘+50 XP’ saat Anda mendapatkan XP.",
-    "badge_notifications": "Tampilkan notifikasi lencana",
-    "badge_notifications_help": "Toast saat lencana baru diperoleh.",
     "daily_goal_minutes": "Tujuan belajar harian",
     "daily_goal_minutes_help": "Menit per hari. Lingkaran menunjukkan kemajuan hari ini.",
     "daily_plan_enabled": "Rencana harian di dasbor",
@@ -1224,7 +1222,7 @@
     "restored_inserted": "Disisipkan: {{n}}",
     "restored_updated": "Diperbarui: {{n}}",
     "restored_skipped": "Dilewati: {{n}}",
-    "api_keys_skipped": "Kunci API tidak dapat diimpor. Silakan masukkan kembali di Pengaturan > Integrasi.",
+    "api_keys_skipped": "Kunci API tidak dapat diimpor. Silakan masukkan kembali di Pengaturan > AI.",
     "restored_errors": "Kesalahan: {{n}}",
     "col_inserted": "Sisip",
     "col_updated": "Perb.",
@@ -1539,7 +1537,6 @@
       "how": "Level naik mengikuti kurva XP yang bertambah: 0, 100, 300, 600, 1000 XP - setiap langkah butuh 100 XP lebih banyak dari sebelumnya."
     },
     "level_detail_title": "Kemajuan level",
-    "level_up": "Naik level!",
     "card_badges": "Lencana",
     "badges_earned": "diperoleh",
     "badges_empty": "Belum ada lencana yang tersedia.",
@@ -2722,6 +2719,10 @@
     }
   },
   "content": {
+    "test_set": {
+      "badge": "Uji",
+      "hint": "Set uji: hanya tampil dalam Mode Pengembang"
+    },
     "update_guard": {
       "title": "Pembaruan dapat mengatur ulang sebagian progres ulasan",
       "message": "Memperbarui \"{title}\" mengubah materi yang sedang kamu pelajari. Sekitar {cards} kartu ulasan dan {lessons} pelajaran dengan progres tersimpan tidak lagi cocok dengan versi baru dan akan diatur ulang. Pelajaran yang sudah selesai tetap ada; hanya ulasan yang berubah yang terpengaruh.",
@@ -2774,6 +2775,7 @@
       "status": "Status",
       "source": "Sumber"
     },
+    "none_downloaded": "Kamu belum mengunduh set apa pun.",
     "filter_empty": "Tidak ada set yang cocok dengan filter aktif.",
     "filter_reset": "Atur ulang filter",
     "view": {
@@ -3762,13 +3764,13 @@
         "err_matching_pairs": "Tambahkan minimal satu pasangan lengkap (istilah dan pasangan).",
         "err_matching_duplicate_left": "Setiap istilah hanya boleh muncul sekali (huruf besar dan kecil tidak dibedakan).",
         "err_matching_from_cards": "Pencocokan dari kartu memerlukan kartu yang ditautkan dan tanpa pasangan tambahan.",
-        "err_cloze_distractors": "Rumpang pilihan memerlukan minimal satu pengecoh.",
+        "err_cloze_distractors": "Rumpang pilihan memerlukan minimal satu jawaban salah.",
         "err_cloze_tiles_disjoint": "Jawaban salah tidak boleh sekaligus menjadi jawaban yang diterima untuk sebuah rumpang.",
         "err_word_tiles_ordering": "Setiap urutan ubin yang diterima harus memakai setiap ubin tepat satu kali.",
         "err_card_ref": "Latihan ini merujuk ke kartu yang sudah tidak ada di pelajaran.",
         "err_free_text": "Tambahkan minimal satu jawaban yang diterima.",
         "err_cloze": "Setiap penanda ___ memerlukan satu rumpang, dan setiap rumpang memerlukan jawaban.",
-        "err_cloze_multiselect": "Cloze pilihan ganda membutuhkan sebuah pertanyaan, minimal satu opsi benar, dan minimal satu pengecoh; tidak ada opsi yang boleh menjadi keduanya.",
+        "err_cloze_multiselect": "Cloze pilihan ganda membutuhkan sebuah pertanyaan, minimal satu opsi benar, dan minimal satu jawaban salah; tidak ada opsi yang boleh menjadi keduanya.",
         "err_word_tiles": "Tambahkan minimal 2 ubin.",
         "err_picture_choice": "Tambahkan minimal 2 gambar, masing-masing dengan label dan gambar, dan tandai tepat satu sebagai benar.",
         "err_explanation": "Penjelasan terlalu panjang (maksimal 2000 karakter).",

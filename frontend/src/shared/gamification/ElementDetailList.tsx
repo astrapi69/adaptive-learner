@@ -30,8 +30,10 @@ export interface ElementDetailItem {
   statusLabel: string;
   /** Meta line, e.g. "Streak 2 · 3 errors · review in 3 days". */
   metaLabel: string;
-  /** Learner's last wrong answer (omit to hide the answer line). */
+  /** Learner's last answer (omit to hide the answer line). */
   lastAnswer?: string;
+  /** Whether that answer was correct. Omit for a wrong one. */
+  lastAnswerCorrect?: boolean;
   correctAnswer?: string;
   /** #603 — the learning trajectory, e.g. "Attempt 5: correct" (omit
    *  to hide). */
@@ -40,7 +42,7 @@ export interface ElementDetailItem {
 
 export interface ElementDetailListProps {
   items: readonly ElementDetailItem[];
-  /** Prefix before the last wrong answer. */
+  /** Prefix before the last answer. */
   lastAnswerLabel: string;
   /** Prefix before the correct answer. */
   correctLabel: string;
@@ -89,7 +91,13 @@ export default function ElementDetailList({
           {item.lastAnswer && (
             <p className="mt-0.5 truncate text-xs text-fg-muted">
               {lastAnswerLabel}{" "}
-              <span className="text-error">{item.lastAnswer}</span>
+              <span
+                className={
+                  item.lastAnswerCorrect ? "text-success" : "text-error"
+                }
+              >
+                {item.lastAnswer}
+              </span>
               {item.correctAnswer && (
                 <>
                   {"  "}

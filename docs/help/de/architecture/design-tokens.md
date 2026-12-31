@@ -57,10 +57,11 @@ hinzu**, kein Literal. Variiert es pro Theme, ergänze es in allen
 
 ## Durchsetzung
 
-Drei Guards laufen in `make test`
-(`no-hardcoded-colors.test.ts`): Farbliterale in `.tsx` (über eine
-nur schrumpfende Allowlist), Farbliterale in Nicht-Theme-CSS und
-Tailwind-Utilities mit fester Palette (müssen null sein). Dazu
+Vier Guards laufen in `make test`
+(`no-hardcoded-colors.test.ts`, `legacy-alias-ratchet.test.ts`): Farbliterale in `.tsx` (über eine
+nur schrumpfende Allowlist), Farbliterale in Nicht-Theme-CSS,
+Tailwind-Utilities mit fester Palette (müssen null sein) und die Zahl
+der Verweise auf alte Aliase (darf nur sinken). Dazu
 `themes.test.ts` (Token-Parität) und `contrast.test.ts` (AA über
 alle Themes).
 

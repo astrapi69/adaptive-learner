@@ -120,14 +120,14 @@ describe("deriveSearchableSet", () => {
     expect(result).toBeNull();
   });
 
-  it("drops a set marked visibility: hidden, same as a search-index.json entry", () => {
+  it("keeps a hidden set with its mark, same as a search-index.json entry (#4419)", () => {
     const result = deriveSearchableSet(
       set({ visibility: "hidden" }),
       "jane/deck",
       "Jane's Deck",
       0,
     );
-    expect(result).toBeNull();
+    expect(result?.visibility).toBe("hidden");
   });
 
   it("projects a book block via the shared asContentSetBook helper", () => {

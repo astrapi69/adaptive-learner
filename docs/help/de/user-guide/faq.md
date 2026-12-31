@@ -77,9 +77,9 @@ speichert). Die UI zeigt pro Anbieter die Quelle, sodass
 du immer weißt, woher dein Schlüssel kommt.
 
 Du kannst das Curriculum durchstöbern, den Lerntyp-Test
-machen, das Dashboard anschauen und sogar den Chat-Verlauf-
-Import laufen lassen, ohne einen API-Key. Die Sitzungs-
-Seite + der Analyse-Schritt + die KI-Extraktions-Features
+machen, das Dashboard anschauen und sogar den
+Chat-Verlauf-Import laufen lassen, ohne einen API-Key. Die
+Sitzungs-Seite + der Analyse-Schritt + die KI-Extraktions-Features
 sind die, die einen Key brauchen.
 
 ## Kann ich die App offline nutzen?
@@ -91,24 +91,22 @@ aus dem lokalen Speicher, sodass das Lesen alter Materialien
 funktioniert.
 
 **Live-Sitzungen brauchen weiterhin Internet**, denn der
-KI-Anbieter sitzt außerhalb deines Browsers. Die Sitzungs-
-Seite erkennt „offline" und zeigt eine klare Inline-Meldung,
+KI-Anbieter sitzt außerhalb deines Browsers. Die
+Sitzungs-Seite erkennt „offline" und zeigt eine klare Inline-Meldung,
 statt still zu scheitern.
 
 ## Was bedeutet der Methodenwechsel?
 
-Wenn drei Sitzungen in Folge dein Verständnis stagnieren und
-deinen Stress hoch zeigen, blendet die App ein Banner ein:
-„Willst du für die nächste Sitzung [andere Methode]
-ausprobieren?". Die Empfehlung bevorzugt deine zweitstärkste
-Methode aus dem Test, die du nicht kürzlich genutzt hast.
+Wenn drei Sitzungen in Folge dein Verständnis stagnieren und deinen
+Stress hoch zeigen, blendet die App das Banner „Methodenwechsel
+empfohlen“ ein. **Methode wechseln** nimmt den Vorschlag an. Vorgeschlagen
+wird eine Methode, die du nicht kürzlich genutzt hast.
 
-Es ist ein *Vorschlag*, kein Befehl. Du kannst das Banner
-schließen und mit deiner aktuellen Methode weitermachen; das
-Banner kommt wieder, wenn das Stagnationsmuster anhält.
-Methodenwechsel werden in der `method_switches`-Tabelle
-festgehalten und tauchen in der Methodenverteilung der
-Fortschritts-Seite auf.
+Es ist ein *Vorschlag*, kein Befehl. **Aktuelle Methode behalten**
+schließt das Banner, und du machst weiter wie bisher; das Banner kommt
+wieder, wenn das Stagnationsmuster anhält. Methodenwechsel werden in der
+`method_switches`-Tabelle festgehalten und tauchen in der
+Methodenverteilung der Fortschritts-Seite auf.
 
 ## Was ist Auto-Loop?
 
@@ -152,8 +150,8 @@ Ja, unter anderem auf diesen Wegen:
 
 Drei Web-Speech-API-Integrationen:
 
-- **Text-to-Speech** auf KI-Antworten + Assessment-
-  Ergebnissen - ein ▶-Knopf neben jedem liest es laut vor,
+- **Text-to-Speech** auf KI-Antworten +
+  Assessment-Ergebnissen - ein ▶-Knopf neben jedem liest es laut vor,
   sprach-angepasst.
 - **Speech-to-Text** auf dem Sitzungs-Input - ein 🎤-Knopf
   nimmt deine Stimme auf und füllt das Textarea mit
@@ -171,16 +169,16 @@ nicht unterstützen.
 
 Die Import-Seite (`/import`) akzeptiert eingefügte oder
 hochgeladene Chat-Transkripte aus ChatGPT, Claude.ai (sowohl
-JSON-Bulk-Export als auch Single-Conversation-Markdown-
-Export), Gemini und beliebigem Markdown. Der Analyzer
+JSON-Bulk-Export als auch
+Single-Conversation-Markdown-Export), Gemini und beliebigem Markdown. Der Analyzer
 extrahiert dein Thema, Schwächen, Fehlermuster, empfohlene
-Methode, Vokabular (für Sprachgespräche) und einen Lehrplan-
-Vorschlag. Ein Klick sät ein Curriculum + startet eine
+Methode, Vokabular (für Sprachgespräche) und einen
+Lehrplan-Vorschlag. Ein Klick sät ein Curriculum + startet eine
 gezielte Sitzung aus der Analyse.
 
 Der Claude.ai-Single-Conversation-Markdown-Export ist ein
-geprüfter Import-Fall - der Parser liefert volle Zeitstempel-
-Extraktion + Rollengrenzen-Erhalt für dieses Format aus.
+geprüfter Import-Fall - der Parser liefert volle
+Zeitstempel-Extraktion + Rollengrenzen-Erhalt für dieses Format aus.
 
 ## Sync zwischen Geräten?
 
@@ -190,20 +188,18 @@ Kopplung tauscht die Synchronisation keine Daten aus. Was du unter
 Einstellungen > Daten > Synchronisation siehst, hängt vom Speichermodus
 ab:
 
-- Im Lokal-Modus zeigt dieser Bereich keine Bedienelemente, sondern den
-  Hinweis „Nur mit der Desktop-App verfügbar.“ Den Lokal-Modus nutzt die
+- Im Lokal-Modus zeigt dieser Bereich keine Bedienelemente, sondern nur
+  den Hinweis „Sync ist noch nicht verfügbar“. Den Lokal-Modus nutzt die
   Browser-Version immer, auch als installierte Web-App; in der
-  Desktop-App erscheint derselbe Hinweis, solange sie auf den Lokal-Modus
-  gestellt ist (Einstellungen > Allgemein > Speicher-Modus: „Lokal
-  (Browser)“). Die Desktop-App synchronisiert allerdings bisher ebenfalls
-  nicht (siehe den nächsten Punkt).
+  Desktop-App erscheint derselbe Hinweis, solange sie auf den
+  Lokal-Modus gestellt ist (Einstellungen > Allgemein > Speicher-Modus:
+  „Lokal (Browser)“). Die Desktop-App synchronisiert allerdings bisher
+  ebenfalls nicht (siehe den nächsten Punkt).
 - Im Server-Modus der Desktop-App (Einstellungen > Allgemein >
-  Speicher-Modus: „Server“) zeigt dieser Bereich Felder für Host und Port
-  und die Schaltfläche „Kopplungscode erzeugen“. Ein Klick darauf zeigt
-  einen Kopplungslink, einen QR-Code und eine Schaltfläche zum Kopieren
-  des Links. Einlösen kann diesen Link aber noch kein Gerät,
-  auch nicht über den QR-Code; ein zweites Gerät lässt sich damit also
-  bisher nicht koppeln.
+  Speicher-Modus: „Server“) zeigt dieser Bereich Felder für Host und
+  Port und die Schaltfläche „Kopplungscode erzeugen“. Alle sind
+  deaktiviert, mit dem Hinweis „Die Kopplung ist in Vorbereitung: Noch
+  kann kein Gerät einen Kopplungscode einlösen“.
 
 Solange die Synchronisation nicht verfügbar ist, bringst du deine Daten
 mit einem Backup auf ein anderes Gerät, allerdings nicht alle. Unter
@@ -226,10 +222,10 @@ unter der Haube eine KI nutzt, aber zusätzlich bringt:
    zurück bewegen.
 3. **Auto-Loop in neue Zyklen**, wenn das Thema integriert
    ist.
-4. **Ein Profil** deiner Lernpräferenzen aus dem 12-Fragen-
-   Test.
-5. **Langfristiges Tracking** - ProgressCommits, Serien-
-   Heatmap, XP, Abzeichen, Zeit-pro-Schritt-Charts. ChatGPT
+4. **Ein Profil** deiner Lernpräferenzen aus dem
+   12-Fragen-Test.
+5. **Langfristiges Tracking** - ProgressCommits,
+   Serien-Heatmap, XP, Abzeichen, Zeit-pro-Schritt-Charts. ChatGPT
    vergisst, wenn du den Tab schließt.
 6. **Anbieter-Freiheit** - Anthropic, OpenAI oder Gemini, dazu
    Perplexity im Server-Modus.
@@ -260,6 +256,6 @@ Das System scheitert sichtbar:
   bleibt erhalten; die nächste Nachricht macht von dort
   weiter.
 - **Veraltete oder seltsame KI-Antwort**: Sitzung beenden,
-  niedrig bewerten, neu starten. Die Methodenwechsel-
-  Heuristik wird eine andere Methode vorschlagen, wenn das
+  niedrig bewerten, neu starten. Die
+  Methodenwechsel-Heuristik wird eine andere Methode vorschlagen, wenn das
   Muster anhält.

@@ -13,7 +13,7 @@ Version findest du auf der [Releases-Seite](https://github.com/astrapi69/adaptiv
 
 [Jetzt ausprobieren](https://astrapi69.github.io/adaptive-learner/){ .md-button .md-button--primary }
 [GitHub](https://github.com/astrapi69/adaptive-learner){ .md-button }
-[Feature-Übersicht](../features/overview.md){ .md-button }
+[Feature-Übersicht](features/overview.md){ .md-button }
 
 ---
 
@@ -42,11 +42,13 @@ echtes kognitives Pacing.
 
 ### Local-first, KI-betrieben
 
-Wechsle zwischen **Lokal-Modus** (alles im Browser, KI-
-Aufrufe direkt an Anthropic / OpenAI / Gemini) und
-**Server-Modus** (FastAPI-Backend). Bring deinen eigenen
-KI-Schlüssel mit. Als PWA installierbar - funktioniert
-offline für vergangene Sitzungen und das Dashboard.
+Du kannst sofort mit der Online-Version anfangen. Diese läuft im
+**Lokal-Modus**: In deinem Browser gespeichert werden unter anderem
+dein Lernfortschritt, deine Statistiken, deine Einstellungen und
+deine API-Schlüssel. Die Desktop-App hat außerdem einen Schalter für
+den [Speicher-Modus](user-guide/settings.md#speichermodus). Bring
+deinen eigenen KI-Schlüssel mit. Als PWA installierbar -
+funktioniert offline für vergangene Sitzungen und das Dashboard.
 
 [Erste Schritte →](user-guide/getting-started.md)
 
@@ -66,13 +68,13 @@ freigeschaltet hat.
 
 1. **Live-App öffnen** unter
    [astrapi69.github.io/adaptive-learner](https://astrapi69.github.io/adaptive-learner/).
-2. **Sprache wählen** + **Lernprojekt anlegen** (Thema,
-   Ziel, Zeitrahmen).
-3. **12-Fragen-Test machen** (~2 Minuten).
-4. **KI-API-Schlüssel hinzufügen** (Anthropic, OpenAI oder
-   Gemini - kostenlose Tiers reichen; die Desktop-App bietet
-   zusätzlich Perplexity).
-5. **Erste Sitzung starten** vom Dashboard aus.
+2. **Sprache wählen** und **Name und Thema** eingeben.
+3. **Erste Lektion starten** auf der Inhalte-Seite - ohne
+   KI-Schlüssel.
+4. **Optional: 12-Fragen-Test machen** (~2 Minuten).
+5. **Optional: KI-API-Schlüssel hinzufügen** (Anthropic, OpenAI oder
+   Gemini; die Desktop-App bietet zusätzlich Perplexity) und vom
+   Dashboard aus eine KI-Sitzung starten.
 
 [Voller Erste-Schritte-Guide →](user-guide/getting-started.md)
 

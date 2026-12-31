@@ -22,11 +22,14 @@ leeren „Meine Inhalte"-Seite zu landen.
 Entdecken stützt sich auf einen **Suchindex** über den Katalog. Oben
 sitzt eine **kompakte Such-/Filter-Leiste**: Tippe auf **Suche**, um
 eine Anfrage einzugeben, oder auf **Filter**, um den Katalog mit
-**kombinierbaren Filtern** einzugrenzen - **Sprache**, **Niveau**,
-**Domäne**, **Trust**-Level und **KI-geprüft**. Suche und Filter
-wirken zusammen, und die Leiste bleibt kompakt (sie klappt nur den
-Teil aus, den du gerade nutzt), damit sie auf kleinen Bildschirmen
-die Ergebnisse nicht verdrängt.
+**kombinierbaren Filtern** einzugrenzen - **Niveau** (Sprachen),
+**Bereich** (Fachgebiete), **Vertrauen**, **Quelle** (bei mehreren
+Quellen) und **Durchsicht** (wenn es maschinell erstellte Sets gibt) -
+und die **Sortierung** zu wählen. Immer sichtbar sind **Ich möchte**
+(*Sprache lernen*, *Fachgebiet* oder *Alles*) und die Sprachen. Suche
+und Filter wirken zusammen, und die Leiste bleibt kompakt (sie klappt
+nur den Teil aus, den du gerade nutzt), damit sie auf kleinen
+Bildschirmen die Ergebnisse nicht verdrängt.
 
 Die Eingabe filtert sofort über Set-Titel, Beschreibungen, Domänen,
 Lektionstitel, Karten-Vorder- und -Rückseiten und Tags. Die Suche
@@ -55,12 +58,12 @@ das Set in deinen lokalen Cache (IndexedDB im reinen Browser-Modus,
 der Dateisystem-Cache im Server-Modus); danach erscheint es unter
 **Meine Inhalte** und ist offline spielbar.
 
-Jedes Set zeigt ein **Quellen-Badge** - Offiziell / Gebündelt,
-dein eigenes verbundenes Repo oder Offiziell empfohlen. Der
-**Trust**-Filter (siehe oben) schränkt den Katalog auf eine einzelne
-Quelle oder ein Trust-Level ein. Siehe
-[Mehrere Content-Repositories](content-repos.md) zum Verbinden und
-Verwalten eigener Quellen.
+In der Kachelansicht zeigt eine Karte **Offiziell empfohlen** oder
+**Validiert**, wenn das auf ihr Repository zutrifft. Der Filter
+**Vertrauen** (siehe oben) schränkt den Katalog auf eine Stufe ein, der
+Filter **Quelle** auf ein Repository. Siehe [Mehrere
+Content-Repositories](content-repos.md) zum Verbinden und Verwalten
+eigener Quellen.
 
 ---
 

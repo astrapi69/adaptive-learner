@@ -466,13 +466,12 @@ describe("queryDiscoverSets", () => {
     expect(result.map((s) => s.id)).toEqual(["fr", "es"]);
   });
 
-  it("drops sets marked visibility: hidden at render time (#1707)", () => {
+  it("matches a hidden set like any other: the catalogue decides who lists it (#4419)", () => {
     const sets = [
-      makeSet({ id: "de-fr-a1", visibility: "visible" }),
       makeSet({ id: "graded-quiz-demo-from-de", visibility: "hidden" }),
     ];
     const result = queryDiscoverSets(sets, EMPTY_FILTERS, "newest");
-    expect(result.map((s) => s.id)).toEqual(["de-fr-a1"]);
+    expect(result.map((s) => s.id)).toEqual(["graded-quiz-demo-from-de"]);
   });
 
   it("keeps sets with no visibility field (absent ⇒ visible, #1707)", () => {

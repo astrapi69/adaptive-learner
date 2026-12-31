@@ -6,6 +6,23 @@ Die vollständigen, technischen Notizen pro Version stehen unter
 
 ---
 
+## v2.20.2 - Eigene Lektionen lassen sich wieder speichern
+
+- **Desktop-App und eigener Server (Update empfohlen)**: Seit v2.19.0 ließen
+  sich dort selbst erstellte Lektionen nicht speichern. „Lektion erstellen“ und
+  „Tabelle importieren“ endeten mit einer Fehlermeldung. Die Online-Version im
+  Browser war nicht betroffen.
+- **Direkte Links**: Öffnest du eine Lektion in einem neuen Browser direkt über
+  ihren Link, zählt sie jetzt wie gewohnt. Bisher fehlten danach Fortschritt
+  und Wiederholungen.
+
+## v2.20.1 - Aufräumen im Launcher löscht keine Lerndaten mehr
+
+- **Launcher unter Linux (Update empfohlen)**: „Jetzt aufräumen“ löschte
+  Datenbank und KI-Schlüssel, wenn die App auf demselben Rechner auch aus dem
+  Quellcode läuft. Drücke den Knopf in älteren Launchern nicht. Daten einer
+  Installation mit dem Launcher waren nicht betroffen.
+
 ## v2.20.0 - Aus Tabellen werden Lektionen, Wissen, das bleibt
 
 - **Tabelle importieren**: Füge unter Inhalte > Importieren Zellen aus

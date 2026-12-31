@@ -96,8 +96,10 @@
     "mode_badge_content": "Contenu",
     "mode_badge_ai": "IA+Contenu",
     "mode_badge_tooltip_content": "Aucune clé API configurée - uniquement le contenu pré-construit. Ajoute une clé dans les Paramètres pour activer les fonctions IA.",
-    "mode_badge_tooltip_ai": "Fournisseur IA configuré - les exercices utilisent l'IA pour les distracteurs et les indices. Touche pour parcourir les sets.",
-    "mode_badge_action": "parcourir le contenu"
+    "mode_badge_tooltip_ai": "Fournisseur IA configuré - les exercices utilisent l'IA pour les mauvaises réponses et les indices. Touche pour parcourir les sets.",
+    "mode_badge_action": "parcourir le contenu",
+    "theme_to_light": "Passer au thème clair",
+    "theme_to_dark": "Passer au thème sombre"
   },
   "import": {
     "title": "Importer une conversation",
@@ -776,7 +778,7 @@
     "button_tooltips": "Afficher les infobulles des boutons",
     "button_tooltips_description": "Affiche une infobulle au survol des boutons à icône. Les libellés pour lecteurs d’écran restent actifs quoi qu’il arrive.",
     "developer_mode": "Mode développeur",
-    "developer_mode_description": "Affiche tous les détails techniques (code d'état, point de terminaison, trace) dans les notifications d'erreur. Un badge 'DEV' apparaît dans la barre de navigation. Désactivé par défaut ; active-le uniquement pour le débogage.",
+    "developer_mode_description": "Affiche tous les détails techniques (code d'état, point de terminaison, trace) dans les notifications d'erreur. Un badge 'DEV' apparaît dans la barre de navigation. Désactivé par défaut ; active-le uniquement pour le débogage. Affiche aussi les ensembles de test que les dépôts de contenu masquent.",
     "section_diagnostics": "Diagnostic",
     "vvdiag_toggle": "Sonde de touchers et de viewport",
     "vvdiag_description": "Affiche une barre de mesure et conserve un protocole persistant des positions de toucher et des changements de viewport tant que la sonde est active. Aide à documenter a posteriori des bugs d'affichage difficiles à reproduire (p. ex. des touchers qui atterrissent sous leur cible). Activable aussi via le paramètre d'URL ?vvdiag=1.",
@@ -934,10 +936,6 @@
     "model_picker_all": "Tous les modèles",
     "model_picker_suggestions": "Suggérés (hors ligne)",
     "section_gamification": "Ludification",
-    "xp_notifications": "Afficher les notifications XP",
-    "xp_notifications_help": "Animation flottante « +50 XP » à chaque gain.",
-    "badge_notifications": "Afficher les notifications de badge",
-    "badge_notifications_help": "Notification lorsqu'un nouveau badge est gagné.",
     "daily_goal_minutes": "Objectif d'apprentissage quotidien",
     "daily_goal_minutes_help": "Minutes par jour. L'anneau montre la progression d'aujourd'hui.",
     "daily_plan_enabled": "Plan du jour sur le tableau de bord",
@@ -1224,7 +1222,7 @@
     "restored_inserted": "Insérés : {{n}}",
     "restored_updated": "Mis à jour : {{n}}",
     "restored_skipped": "Ignorés : {{n}}",
-    "api_keys_skipped": "Les clés API n'ont pas pu être importées. Saisis-les à nouveau dans Paramètres > Intégrations.",
+    "api_keys_skipped": "Les clés API n'ont pas pu être importées. Saisis-les à nouveau dans Paramètres > IA.",
     "restored_errors": "Erreurs : {{n}}",
     "col_inserted": "Ins.",
     "col_updated": "Maj",
@@ -1539,7 +1537,6 @@
       "how": "Les niveaux suivent une courbe d'XP croissante : 0, 100, 300, 600, 1000 XP - chaque palier demande 100 XP de plus que le précédent."
     },
     "level_detail_title": "Progression du niveau",
-    "level_up": "Niveau supérieur !",
     "card_badges": "Badges",
     "badges_earned": "gagnés",
     "badges_empty": "Aucun badge disponible pour le moment.",
@@ -2722,6 +2719,10 @@
     }
   },
   "content": {
+    "test_set": {
+      "badge": "Test",
+      "hint": "Ensemble de test : affiché uniquement en mode développeur"
+    },
     "update_guard": {
       "title": "La mise à jour peut réinitialiser une partie des révisions",
       "message": "Mettre à jour « {title} » modifie du contenu que tu apprends déjà. Environ {cards} cartes de révision et {lessons} leçons avec une progression enregistrée ne correspondent plus à la nouvelle version et seraient réinitialisées. Tes leçons terminées restent; seules les révisions modifiées sont concernées.",
@@ -2774,6 +2775,7 @@
       "status": "Statut",
       "source": "Source"
     },
+    "none_downloaded": "Tu n'as encore téléchargé aucun set.",
     "filter_empty": "Aucun set ne correspond aux filtres actifs.",
     "filter_reset": "Réinitialiser les filtres",
     "view": {
@@ -2867,7 +2869,7 @@
       "modal_title": "Importer une leçon",
       "choose_file": "Ou choisis un fichier .json, .zip ou .txt",
       "invalid": "Importation impossible",
-      "preview": "{title} · {lang} · {lessons} leçons · {exercises} exercices",
+      "preview": "{title} · {lang} · Leçons : {lessons} · Exercices : {exercises}",
       "import": "Importer",
       "imported": "Leçon importée.",
       "failed": "Impossible d'importer la leçon.",
@@ -3762,13 +3764,13 @@
         "err_matching_pairs": "Ajoutez au moins une paire complète (terme et correspondance).",
         "err_matching_duplicate_left": "Chaque terme ne peut apparaître qu'une seule fois (sans tenir compte des majuscules).",
         "err_matching_from_cards": "Une association créée à partir de cartes nécessite des cartes liées et aucune paire supplémentaire.",
-        "err_cloze_distractors": "Un blanc à choix nécessite au moins un distracteur.",
+        "err_cloze_distractors": "Un blanc à choix nécessite au moins une mauvaise réponse.",
         "err_cloze_tiles_disjoint": "Une mauvaise réponse ne peut pas être aussi une réponse acceptée d'un blanc.",
         "err_word_tiles_ordering": "Chaque ordre de tuiles accepté doit utiliser chaque tuile exactement une fois.",
         "err_card_ref": "Cet exercice fait référence à une carte qui n'est plus dans la leçon.",
         "err_free_text": "Ajoutez au moins une réponse acceptée.",
         "err_cloze": "Chaque marque ___ nécessite un blanc, et chaque blanc nécessite une réponse.",
-        "err_cloze_multiselect": "Un texte à trous à sélection multiple a besoin d'une question, d'au moins une option correcte et d'au moins un distracteur ; aucune option ne peut être les deux.",
+        "err_cloze_multiselect": "Un texte à trous à sélection multiple a besoin d'une question, d'au moins une option correcte et d'au moins une mauvaise réponse ; aucune option ne peut être les deux.",
         "err_word_tiles": "Ajoutez au moins 2 tuiles.",
         "err_picture_choice": "Ajoutez au moins 2 images, chacune avec un libellé et une image, et marquez-en exactement une comme correcte.",
         "err_explanation": "L'explication est trop longue (2000 caractères maximum).",

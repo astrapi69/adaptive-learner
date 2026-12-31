@@ -1,19 +1,16 @@
 # Instalar Docker Desktop
 
-Adaptive Learner se ejecuta como un pequeño grupo de contenedores en tu
-propio equipo. El lanzador de escritorio inicia y detiene esos
-contenedores por ti, pero primero necesita que **Docker** esté
+Adaptive Learner se ejecuta en un contenedor de Docker en tu propio
+equipo. El lanzador de escritorio lo inicia y lo detiene por ti, pero primero necesita que **Docker** esté
 instalado y en ejecución. Esta guía te acompaña en la instalación de
 Docker Desktop.
 
 ## Qué necesitas
 
 - Alrededor de 800 MB de descarga para el propio Docker Desktop.
-- Alrededor de 2 GB de disco para la imagen de Adaptive Learner en el
-  primer inicio (esto ocurre una sola vez; los inicios posteriores son
-  rápidos).
-- Unos pocos minutos para la primera compilación (5-10 minutos es
-  normal).
+- Alrededor de 110-120 MB de descarga y unos 500 MB de disco para la
+  imagen de Adaptive Learner en el primer inicio (esto ocurre una sola
+  vez; los inicios posteriores son rápidos y funcionan sin conexión).
 
 ## Instalación
 
@@ -29,18 +26,20 @@ Docker Desktop.
 ## Iniciar el lanzador
 
 Una vez que Docker Desktop esté en ejecución, vuelve a iniciar el
-lanzador de Adaptive Learner. Primero comprueba Docker, luego descarga,
-compila e inicia la app y, por último, ofrece un botón "Abrir en el
-navegador".
+lanzador de Adaptive Learner. Primero comprueba Docker, luego descarga e
+inicia la app y, por último, ofrece un botón "Abrir en el navegador". No
+se compila nada en tu equipo: el lanzador descarga una imagen ya
+preparada y verificada.
 
 Si Docker aún no está en ejecución cuando inicias el lanzador, este
 muestra un aviso con un botón "Iniciar Docker" para que puedas
 arrancarlo sin salir del lanzador.
 
 La app en ejecución solo es accesible por defecto desde este equipo
-(`127.0.0.1`). No tiene inicio de sesión; abrirla a otros dispositivos
-es un paso deliberado - ver
-[Iniciar el lanzador de escritorio](launcher.md).
+(`127.0.0.1`). No tiene inicio de sesión, así que el lanzador no la hace
+accesible desde otros dispositivos - consulta
+[Iniciar el lanzador de escritorio](launcher.md) para saber cómo y
+cuándo hacerlo.
 
 ## ¿Es seguro instalar Docker?
 
@@ -58,12 +57,17 @@ operativo, igual que cualquier otra aplicación.
 ## Solución de problemas
 
 - **El lanzador dice que Docker no está en ejecución.** Inicia Docker
-  Desktop, espera al estado "running" y luego haz clic en "Reintentar".
-- **El puerto ya está en uso.** El lanzador lo detecta y ofrece un
-  puerto alternativo; acepta la sugerencia.
-- **Algo más salió mal.** Vuelve a ejecutar el lanzador con el flag
-  `--debug` y comparte el archivo `launcher-debug.log` generado:
+  Desktop, espera al estado "running" y luego haz clic en "Comprobar
+  de nuevo".
+- **El puerto ya está en uso.** El lanzador dice "El puerto 8501
+  está ocupado." y no inicia la app. Introduce otro puerto (1024 o
+  superior), haz clic en **Aplicar puerto** e inténtalo de nuevo.
+- **Algo más salió mal.** Vuelve a iniciar el lanzador con el flag
+  `--debug` (en Windows `adaptive-learner-launcher.exe --debug`).
+  Escribe el archivo `launcher-debug.log` en la carpeta
+  `.adaptive-learner` de tu directorio personal; adjunta ese archivo a
+  tu informe:
 
   ```bash
-  python3 -m adaptive_learner_launcher --debug
+  ./adaptive-learner-launcher --debug
   ```

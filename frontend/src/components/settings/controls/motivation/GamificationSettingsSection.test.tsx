@@ -36,6 +36,15 @@ beforeEach(() => {
 });
 
 describe("GamificationSettingsSection", () => {
+  it("offers only switches that something reads (#4385)", () => {
+    renderSection();
+    expect(
+      screen
+        .getAllByRole("checkbox")
+        .map((box) => box.getAttribute("data-testid")),
+    ).toEqual(["settings-weekend-mode-toggle", "settings-daily-plan-toggle"]);
+  });
+
   it("renders the daily goal minutes input", () => {
     renderSection();
     expect(

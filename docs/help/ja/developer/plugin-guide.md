@@ -127,12 +127,12 @@ curl http://localhost:18001/api/plugins/hello/greet
 すべてのフック仕様は`backend/app/hookspecs.py`にあります:
 
 1. `get_assessment_questions(lang: str)` - 質問パックを返します。
-2. `calculate_profile(answers: list)` - メソッドの重みを計算します（firstresult）。
+2. `calculate_profile(answers: list)` - メソッドの重みを計算します。
 3. `create_session_prompt(...)` - システムプロンプトを構成します（firstresult）。
 4. `ai_complete(messages, model, api_key, max_tokens)` - AIを同期的に呼び出します（firstresult、プロバイダーはモデルプレフィックスでルーティング）。
 5. `ai_complete_async(...)` - 並列サイクル境界評価のための非同期バリアント（v1.5.0以降、firstresult）。
 6. `ai_complete_stream(...)` - SSE経由でテキストデルタを生成するストリーミングバリアント（v1.6.0以降、firstresult）。
-7. `recommend_method_switch(history, profile)` - 切り替えの推奨またはNoneを返します。
+7. `recommend_method_switch(project_id, current_method, recent_ratings, profile)` - 切り替えの推奨またはNoneを返します。
 8. `on_session_complete(session, rating)` - ブロードキャストの副作用; ゲーミフィケーション + トラッキングがリッスン。
 9. `get_progress_summary(project_id, db)` - ダッシュボードサマリーの1つの名前空間スライスを返します。
 10. `get_tool_recommendations(profile, lang)` - ランク付けされたツールを返します。

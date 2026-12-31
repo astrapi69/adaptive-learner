@@ -7,6 +7,23 @@ altında bulunur.
 
 ---
 
+## v2.20.2 - Kendi derslerin yeniden kaydedilebiliyor
+
+- **Masaüstü uygulaması ve kendi sunucun (güncelleme önerilir)**: v2.19.0'dan
+  beri kendi oluşturduğun dersler orada kaydedilemiyordu. "Ders oluştur" ve
+  "Tablo içe aktar" bir hata mesajıyla bitiyordu. Tarayıcıdaki çevrim içi
+  sürüm etkilenmedi.
+- **Doğrudan bağlantılar**: Yeni bir tarayıcıda bağlantısıyla açtığın ders artık
+  her zamanki gibi sayılıyor. Şimdiye kadar sonrasında ilerleme ve tekrarlar
+  eksikti.
+
+## v2.20.1 - Launcher'daki temizlik artık öğrenme verilerini silmiyor
+
+- **Linux'ta launcher (güncelleme önerilir)**: Uygulama aynı bilgisayarda
+  kaynak koddan da çalışıyorsa "Şimdi temizle" veritabanını ve yapay zekâ
+  anahtarlarını siliyordu. Eski launcher'larda bu düğmeye basma. Launcher ile
+  yapılan bir kurulumun verileri etkilenmedi.
+
 ## v2.20.0 - Tablolar derse dönüşüyor, kalıcı bilgi
 
 - **Tablo içe aktar**: İçerik > İçe aktar altında Excel, LibreOffice ya da
@@ -385,7 +402,8 @@ altında bulunur.
 
 - **Ana gezinme 12'den fazla girişten 7 gruplu girişe indirildi**
   (Pano, Öğrenme yolu, İçeriğim, Keşfet, İlerleme, Ayarlar, Yardım);
-  hiçbir işlev kaybolmadı, her sayfaya erişilebiliyor.
+  hiçbir işlev kaybolmadı, her sayfaya erişilebiliyor
+  ([Gezinme](user-guide/navigation.md)).
 - **Mobil alt sekme çubuğu** (Öğren / İçerik / Keşfet / İlerleme /
   Daha fazla) ve bir "Daha fazla" alt sayfası.
 - **ProgressHub** (`/progress`) Genel bakış / İstatistikler / Yollarım
@@ -399,7 +417,8 @@ altında bulunur.
 
 - **Yapay zeka alıştırma üretim hattı**: yalnızca teori içeren bir ders
   için kalite kontrolü, tür dengeleme, geri bildirimle yeniden üretme ve
-  tüm set için toplu üretimle alıştırmalar üret.
+  tüm set için toplu üretimle alıştırmalar üret
+  ([Yapay zeka ile alıştırma üretimi](features/ai-exercise-generation.md)).
 - Eşleştirme alıştırmasında **animasyonlu çift çözümü**.
 - Yapılandırılmış sağlayıcılar genel bakışında **sağlayıcı başına Test et
   düğmesi** ([Ayarlar](user-guide/settings.md)).
@@ -410,7 +429,8 @@ altında bulunur.
 ## v1.87.0–v1.88.0 - İçerik keşfi + QR paylaşımı
 
 - **İçerik keşfi (`/discover`)**: kütüphane üzerinde bir arama dizini; set
-  başına indirme, yerel "İçeriklerim"den ayrı olarak buraya taşındı.
+  başına indirme, yerel "İçeriğim"den ayrı olarak buraya taşındı
+  ([Keşfet](features/discover.md)).
 - **QR koduyla uygulama paylaşımı**: uygulamayı taranabilir bir QR koduyla
   paylaş (kopyala / PNG olarak indir / yerel paylaşım).
 - **Müfredat oluşturucu** + günlük öğrenme hatırlatıcıları.
@@ -419,8 +439,9 @@ altında bulunur.
 ## v1.86.0–v1.87.0 - Yapay zeka içerik doğrulaması + `.alb` yedeği
 
 - **Yapay zeka içerik doğrulaması**: rapor arayüzü, önbelleğe alınmış
-  rapor + Markdown dışa aktarımı ve "Yapay zeka kontrollü" rozetiyle set
-  genelinde kalite denetimleri.
+  rapor + Markdown dışa aktarımı ve "Yapay zekâ denetimli" rozetiyle set
+  genelinde kalite denetimleri
+  ([Yapay zeka içerik denetimi](user-guide/ai-validation.md)).
 - **Medya entegrasyonu**: "Konuyu derinleştir" adlı bir ders bölümü.
 - **`.alb` ZIP yedek biçimi** tek JSON dökümünün yerini alır ve artık bir
   localStorage anlık görüntüsü de içerir

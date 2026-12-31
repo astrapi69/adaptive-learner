@@ -6,8 +6,8 @@ tracks, per exercise, the error count, the streak, the mastery flag,
 and your own wrong answer. **Set-completion review** is the missing
 picture: every mistake of the set you just finished, in one place.
 
-Reach it from the **Next step** suggestions at the end of the last
-lesson of a set, or from the set's own page.
+Reach it with **View review** in the **Next step** card at the end of
+the last lesson of a set.
 
 ---
 
@@ -15,13 +15,13 @@ lesson of a set, or from the set's own page.
 
 - **Totals** - errors and time spent across the whole set, not just
   the lesson you last played.
-- **By lesson** - which lessons in the set produced the most
+- **Mistakes per lesson** - which lessons in the set produced the most
   mistakes.
-- **By exercise type** - whether a specific type (matching, cloze,
-  free text, ...) is where the errors cluster.
-- **Weak areas** - the individual items you keep getting wrong, each
-  showing your last wrong answer next to the correct one, so you see
-  exactly what to fix, not just that something needs fixing.
+- **Mistakes per exercise type** - how the errors split between
+  **Vocabulary** and **Grammar rule**.
+- **Biggest weak spots** - the individual items you keep getting wrong,
+  each showing your last wrong answer next to the correct one, so you
+  see exactly what to fix, not just that something needs fixing.
 
 ---
 

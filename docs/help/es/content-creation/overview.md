@@ -37,10 +37,12 @@ El **creador de lecciones** en `/create-lesson` es un asistente de
   La lección se marca automáticamente como dependiente de
   extensiones.
 - El **asistente de autoría de extensiones** crea con ayuda de la
-  IA los cinco tipos de ejercicio de extensión (categorización,
+  IA diez de los doce tipos de ejercicio de extensión (categorización,
   corrección de errores, comprensión lectora, cuestionario
-  calificado, dictado).
-- **Plantillas** (Vacía / Vocabulario / Gramática / Conversación)
+  calificado, dictado, descripción de imagen, hablar y grabar,
+  ordenar, Parsons, zonas). Para la comprensión lectora, la IA puede
+  proponer un texto: **Sugerir un texto con IA**.
+- **Plantillas** (En blanco / Vocabulario / Gramática / Conversación)
   y **autoguardado de borradores**.
 - **Vista previa** en el visor real de lecciones antes de guardar.
 - **Guardar localmente** o **Guardar y compartir**. Guardar localmente
@@ -55,7 +57,7 @@ El **creador de lecciones** en `/create-lesson` es un asistente de
   **"Necesario para compartir"**.
 
 Hay puntos de entrada en el explorador de contenido y en el
-Dashboard.
+Panel.
 
 #### Crear un texto con huecos con banco de palabras {#word-bank-exercise}
 
@@ -114,7 +116,7 @@ Si escribes las lecciones como archivo, el banco de palabras es allí
 `cloze_mode: "tiles"`; consulta
 [Crear contenido de lecciones (desarrolladores)](../developer/authoring-content.md).
 
-#### Importar una tabla
+#### Importar una tabla {#import-table}
 
 Si ya tienes tu vocabulario en Excel, LibreOffice o Google Sheets, no
 necesitas el asistente: **Contenido > Importar > Importar tabla**
@@ -136,7 +138,7 @@ lecciones terminadas en **Mis lecciones**, sin clave de IA.
 - Una tabla necesita al menos 4 tarjetas. Las tablas largas se reparten
   en varias lecciones de 10 tarjetas como máximo.
 
-#### Lección de conocimiento a partir de texto (modo libro)
+#### Lección de conocimiento a partir de texto (modo libro) {#book-mode}
 
 La quinta tarjeta de plantilla, **"Lección de conocimiento a
 partir de texto"**, inicia un flujo propio de 3 pasos (Metadatos →
@@ -189,6 +191,35 @@ Un **kit de inicio** listo para examinar y copiar es
 
 ---
 
+## Roles de palabra: mejores ejercicios de huecos
+
+Al editar una tarjeta puedes marcar palabras concretas del anverso con su
+función gramatical: artículo, sustantivo, verbo, adjetivo, preposición,
+marca de género o marca de tiempo.
+
+La ventaja se nota en los ejercicios. Sin marcas, un texto con huecos
+elige el hueco por posición; con ellas, elige una palabra cuyo rol encaja
+con el error y toma los distractores de ese mismo rol. Un hueco cualquiera
+se convierte en uno que practica lo que de verdad salió mal.
+
+Se aplican dos reglas:
+
+- La palabra debe aparecer en el anverso **exactamente** así, con las
+  mismas mayúsculas y minúsculas. De lo contrario, el ejercicio no la
+  encontraría después y la marca no tendría efecto, por eso el editor
+  rechaza esa entrada.
+- Una tarjeta lleva como máximo diez roles.
+
+**Sugerir roles** rellena la lista por ti, pero solo con artículos y
+preposiciones. Esas clases de palabras son contables, así que una
+coincidencia es una consulta y no una suposición. Los sustantivos, verbos
+y adjetivos no se sugieren a propósito: un rol mal asignado sería peor que
+ninguno, porque el ejercicio tomaría entonces sus distractores de la clase
+de palabra equivocada. Esos los añades tú, y cada sugerencia se puede
+cambiar o quitar.
+
+---
+
 ## Compartir mediante pull request
 
 Compartir una lección genera un **pull request** real (fork →
@@ -204,6 +235,8 @@ por IA; nunca bloquea el compartir.
 
 ## Páginas relacionadas
 
+- [Importar lecciones](importing.md) - cada camino de importación con ejemplos:
+  lección de una IA, tabla de vocabulario, lección recibida
 - [Crear lecciones con una IA](ai-authoring.md) - enlaces públicos y un prompt para instruir a una IA de chat
 - [Crear contenido de lecciones (desarrolladores)](../developer/authoring-content.md) - detalles del esquema, assets, tarjetas de código/fórmula
 - [Recomendaciones de libros](books.md) - mantener `books.yaml`

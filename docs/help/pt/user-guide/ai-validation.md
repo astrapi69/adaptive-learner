@@ -15,17 +15,22 @@ relance.
 
 ## Níveis de confiança dos repositórios
 
-Cada conjunto de lições mostra no Navegador de conteúdo um emblema de
-origem com um nível de confiança. Este diz respeito à **proveniência**,
-não à qualidade do conteúdo:
+Em **Conteúdo > Meu conteúdo**, na Visão em grade, um conjunto de um
+repositório ligado pelo utilizador traz um emblema com a sua confiança.
+O emblema não indica o número do nível. Diz respeito à
+**proveniência**, não à qualidade do conteúdo:
 
-- **Confiança 0 - não validado.** Um repo recém-ligado cuja
+- **Não verificado** (confiança 0). Um repo recém-ligado cuja
   verificação automática (ainda) não foi aprovada.
-- **Confiança 1 - tecnicamente validado.** O repo contém pelo menos
-  uma lição e nenhum código executável. A verificação volta a correr
-  em cada sincronização.
-- **Confiança 3 - oficialmente recomendado.** Um repo curado da lista
-  oficial de recomendações.
+- **Validado** (confiança 1). O repo contém pelo menos uma lição e
+  nenhum código executável. A verificação volta a correr em cada
+  sincronização.
+- **Oficial** (confiança 3). Um repo curado da lista oficial de
+  recomendações.
+- **Privado**. Um repo adicionado com um token de acesso próprio.
+
+Os conjuntos do repositório oficial não trazem esse emblema, só
+**Incluído** ou **GitHub**.
 
 As avaliações da comunidade (Confiança 2) e um índice central ainda
 não estão implementados.
@@ -44,8 +49,8 @@ navegador. É necessário:
 - um **conjunto descarregado** (a verificação trabalha sobre os
   cartões guardados em cache local).
 
-Sem chave, o botão fica visível mas desativado; uma indicação remete
-para as Configurações.
+Sem chave, o botão fica visível mas desativado; a sua dica diz que é
+preciso configurar um fornecedor nas Configurações.
 
 **O que é enviado:** A verificação envia ao seu fornecedor de IA os
 cartões do conjunto (de cada cartão, o seu identificador, frente, verso
@@ -65,9 +70,9 @@ a [Política de privacidade](../legal/privacy.md).
 
 ## Verificar um conjunto - passo a passo
 
-1. Abrir o **Navegador de conteúdo** e escolher um conjunto
-   descarregado.
-2. Clicar em **"Verificar com IA"**.
+1. Abrir **Conteúdo > Meu conteúdo** e mudar para a **Visão em grade**;
+   a vista de lista não tem botão de verificação.
+2. Num conjunto descarregado, clicar em **"Verificar com IA"**.
 3. A caixa de diálogo mostra uma **estimativa de custo**. Confirmá-la
    para iniciar a execução.
 4. Os cartões são verificados em **lotes**; uma barra de progresso
@@ -83,8 +88,9 @@ minuto), para que não haja uma faturação dupla por engano.
 
 ## Aplicar sugestões (conjuntos próprios)
 
-Os conjuntos próprios verificam-se em **Conteúdo > Meu conteúdo**: cada
-linha de conjunto aí tem o mesmo botão **Verificar com IA**. Num
+Os conjuntos próprios verificam-se em **Conteúdo > Importar**, em
+**Minhas lições**: cada conjunto aí tem o mesmo botão **Verificar com
+IA**. Num
 conjunto criado pelo próprio utilizador, o relatório traz o botão
 **Aplicar sugestões**. Este abre uma tabela com uma linha por cada
 sugestão que nomeia um campo do cartão (frente, verso, notas): lição,
@@ -111,9 +117,8 @@ descarregados, o botão está desativado com uma nota de que só se aplica
   uma nova verificação.
 - **Exportável.** O relatório pode ser descarregado em **Markdown** -
   prático para colar numa revisão de lição ou num issue.
-- **Emblema.** Um conjunto verificado mostra um emblema **"Verificado
-  por IA"** no Navegador de conteúdo, para que se veja que existe uma
-  verificação.
+- **Emblema.** Um conjunto verificado mostra o emblema **Verificado por
+  IA** na Visão em grade, para que se veja que existe uma verificação.
 
 A IA é **consultiva**: realça possíveis problemas, mas nunca impede de
 aprender, editar ou partilhar um conjunto. A decisão cabe sempre a quem

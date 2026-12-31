@@ -114,6 +114,18 @@ describe("findSetInRegistry", () => {
     });
   });
 
+  it("does not offer a hidden set, whoever has the link (#4419)", async () => {
+    const hidden: SearchableSet = {
+      ...indexedSet("probe", "astrapi69/alc-ai"),
+      visibility: "hidden",
+    };
+    const result = await findSetInRegistry(
+      "probe",
+      deps({ [AI.url]: [hidden] }),
+    );
+    expect(result).toEqual({ status: "absent" });
+  });
+
   it("does not read the official repo, whose sets the app lists already", async () => {
     const d = deps({ [OFFICIAL.url]: [indexedSet("fr-a1", OFFICIAL.url)] });
     const result = await findSetInRegistry("fr-a1", d);

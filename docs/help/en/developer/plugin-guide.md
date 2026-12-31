@@ -136,8 +136,7 @@ curl http://localhost:18001/api/plugins/hello/greet
 All hook specifications live in `backend/app/hookspecs.py`:
 
 1. `get_assessment_questions(lang: str)` - return question pack.
-2. `calculate_profile(answers: list)` - compute method weights
-   (firstresult).
+2. `calculate_profile(answers: list)` - compute method weights.
 3. `create_session_prompt(...)` - compose the system prompt
    (firstresult).
 4. `ai_complete(messages, model, api_key, max_tokens)` - call
@@ -147,7 +146,7 @@ All hook specifications live in `backend/app/hookspecs.py`:
    cycle-boundary evaluation (v1.5.0+, firstresult).
 6. `ai_complete_stream(...)` - streaming variant yielding text
    deltas via SSE (v1.6.0+, firstresult).
-7. `recommend_method_switch(history, profile)` - return a
+7. `recommend_method_switch(project_id, current_method, recent_ratings, profile)` - return a
    switch recommendation or None.
 8. `on_session_complete(session, rating)` - broadcast side
    effect; gamification + tracking listen.

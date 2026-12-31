@@ -67,7 +67,7 @@ The session route's `_resolve_active_key()` calls
 which walks the three-layer chain:
 
 1. `ADAPTIVE_LEARNER_<PROVIDER>_API_KEY` env var.
-2. `ai.<provider>.api_key` in
+2. `ai.<provider>.api_key_encrypted` / `ai.<provider>.api_key` in
    `~/.config/adaptive_learner/secrets.yaml`.
 3. Fernet-decrypted `UserSettings.api_key_<provider>`.
 4. `None` - the call surfaces `ai_error` to the UI.

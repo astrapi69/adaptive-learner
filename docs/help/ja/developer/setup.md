@@ -4,7 +4,7 @@
 
 ## 前提条件
 
-- **Python 3.12+**（バックエンドは3.11でも動作しますが、プラグインのテストは3.12で行います）。
+- **Python 3.12**（バックエンドの制約は`~3.12`です。個々のプラグインパッケージは引き続き`^3.11`を宣言しています）。
 - **Node 24+**（Vite 8が必要）。古いNodeバージョンはビルドステップで`crypto.hash is not a function`というエラーで失敗します。
 - **Poetry**（Python依存関係管理のため）。インストール: `curl -sSL https://install.python-poetry.org | python3 -`
 - **Bun** 1.4+（フロントエンドのパッケージマネージャー、#1492。`frontend/bun.lock`はlockfileバージョン3で、Bun 1.3では読み込めません）。
@@ -34,9 +34,9 @@ make install
 2. **ユーザーシークレット**（`~/.config/adaptive_learner/secrets.yaml`）- 最初の起動時にコメント付きテンプレートとして自動生成（POSIXでは`chmod 0600`が適用）; gitにはコミットされません。
 3. **デフォルト**（`backend/config/app.yaml`内）。
 
-さらにプロバイダーごとのAIキー解決が上乗せされます: **env > secrets.yaml > Fernet暗号化DBカラム**（Settings UIで設定）。`UserSettingsOut`の`key_source_*`フィールドとしてUIに公開されます。
+さらにプロバイダーごとのAIキー解決が上乗せされます: **env > secrets.yaml > 旧来のFernet暗号化DBカラム**。Settings UIは`secrets.yaml`に書き込みます。カラムは古いキーのためにだけ読み取られます。どこから来たキーかは、`UserSettingsOut`の`key_source_*`フィールドとしてUIに公開されます。
 
-必須のシークレットは`ADAPTIVE_LEARNER_SECRET_KEY`です。FernetでユーザーのAPIキーを保存時に暗号化するために使用します。`python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`で生成します。設定できる場所は3つあります（優先度が高いものが優先）: `ADAPTIVE_LEARNER_SECRET_KEY`環境変数、`secrets.yaml`の`secret_key:`、または開発用の一時キーとして`make dev-secret`。キーが未設定の場合、アプリは起動時にハードフェイルします（サイレントデフォルト生成という落とし穴はありません）。詳細は[docs/configuration.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/configuration.md)を参照してください。
+ユーザーのAPIキーを保存時に暗号化するキー（Fernet）は、設定不要です。アプリが初回起動時に生成し、設定ディレクトリの`secret.key`に保存します。既存のキーを使う場合は、初回起動の前に`ADAPTIVE_LEARNER_SECRET_KEY`、または`secrets.yaml`の`secret_key:`を設定してください。`secret.key`ができた後は、このファイルが両方より優先されます。`make dev`は、`make dev-secret`が書き込む専用の開発用キーを渡します。詳細は[docs/configuration.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/configuration.md)を参照してください。
 
 ## 実行
 
@@ -68,7 +68,7 @@ E2Eテスト:
 cd e2e && npx playwright test
 ```
 
-v1.20.0では16個のスモークスペックファイル: ランディング、オンボーディング + アセスメント、セッション（3チャンクSSE）、カリキュラム、設定、モバイルビューポート、同期ペアリング、バックアップラウンドトリップ、マルチサイクルオートループ、インポート + 分析、MDエクスポート、サブジェクト/タグフィルター、リッチテキストノート、モデルピッカー。
+スモークスペックファイルがカバーする範囲: ランディング、オンボーディング + アセスメント、セッション（3チャンクSSE）、カリキュラム、設定、モバイルビューポート、同期ペアリング、バックアップラウンドトリップ、マルチサイクルの自動ループ、インポート + 分析、MDエクスポート、サブジェクト/タグフィルター、リッチテキストノート、モデルピッカー。
 
 ## リント + フォーマット
 
@@ -80,9 +80,9 @@ cd frontend && bun run lint                 # ESLint
 cd frontend && bun run format               # Prettier
 ```
 
-#3270 の一括再フォーマットが済むまで、`bun run format` は `src/` ツリーのほぼ全体を書き換えます。日常の手順としては実行しないでください。
+プッシュの前に`bun run format`を実行してください。CIはPrettierのずれがあるとブロックし、Prettierを実行するpre-commitフックはありません。
 
-pre-commitフックにより、すべてのコミット時にruff + フォーマッターのチェックが強制されます。
+pre-commitフックは、コミットのたびにruff（lintとformat）とESLintを実行します。
 
 ```bash
 cd backend && poetry run pre-commit install

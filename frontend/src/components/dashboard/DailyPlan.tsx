@@ -24,6 +24,7 @@ import { Link } from "react-router";
 
 import { Button } from "@/components/ui/button";
 import { DashboardCard, DashboardCardTitle } from "@/shared/layout";
+import { useLearnerDataTick } from "../../hooks/learning/useLearnerDataTick";
 import { useI18n } from "../../hooks/ui/useI18n";
 import { readGamificationPrefs } from "../../lib/gamification/gamificationPref";
 import { nextPlanItem, type DailyPlan } from "../../lib/daily-plan/daily-plan";
@@ -38,6 +39,7 @@ export default function DailyPlan({ userId }: DailyPlanProps) {
   const [enabled] = useState(() => readGamificationPrefs().dailyPlanEnabled);
   const [plan, setPlan] = useState<DailyPlan | null>(null);
   const [loading, setLoading] = useState(true);
+  const dataTick = useLearnerDataTick();
 
   // Extracted once so the effect depends on stable strings, not the t
   // identity (fresh per render under i18n test mocks).
@@ -66,7 +68,7 @@ export default function DailyPlan({ userId }: DailyPlanProps) {
     return () => {
       cancelled = true;
     };
-  }, [enabled, userId, lessonFallback]);
+  }, [enabled, userId, lessonFallback, dataTick]);
 
   if (loading) return null;
   if (!plan) return null;

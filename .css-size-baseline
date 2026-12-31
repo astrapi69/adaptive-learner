@@ -395,4 +395,6 @@
 # flex: 1 1 auto in der max-width-600px-Media-Query: die 280px-Basis wurde
 # zur Hoehe, sobald die Reihe zur Spalte wird (~200px Leerraum pro Karte).
 # Kein neues CSS, nur ein Reset der Basis dort, wo die Richtung wechselt.
-7474
+# 2026-12-30 (#4385): -39 lines, the styles of the removed XPNotification
+# component. The ratchet follows down.
+7435

@@ -12,7 +12,7 @@ version on the [Releases page](https://github.com/astrapi69/adaptive-learner/rel
 
 [Try it now](https://astrapi69.github.io/adaptive-learner/){ .md-button .md-button--primary }
 [GitHub](https://github.com/astrapi69/adaptive-learner){ .md-button }
-[Feature overview](../features/overview.md){ .md-button }
+[Feature overview](features/overview.md){ .md-button }
 
 ---
 
@@ -40,10 +40,11 @@ pacing.
 
 ### Local-first, AI-powered
 
-Toggle between **Local mode** (everything in your browser,
-AI calls direct to Anthropic / OpenAI / Gemini) and
-**Server mode** (FastAPI backend). Bring your own AI key.
-Install as a PWA - works offline for past sessions and
+The public PWA runs in **Local mode**: among other things, your
+progress, your statistics, your settings and your API keys are
+stored in your browser. The desktop app also has a switch for the
+[storage mode](user-guide/settings.md#storage-mode). Bring your
+own AI key. Install as a PWA - works offline for past sessions and
 Dashboard.
 
 [Getting started →](user-guide/getting-started.md)
@@ -63,12 +64,13 @@ time, what method-switch unlocked progress.
 
 1. **Open the live app** at
    [astrapi69.github.io/adaptive-learner](https://astrapi69.github.io/adaptive-learner/).
-2. **Pick your language** + **onboard your learning project**
-   (topic, goal, timeframe).
-3. **Take the 12-question assessment** (~2 minutes).
-4. **Add your AI API key** (Anthropic, OpenAI, or Gemini -
-   free tiers work; the desktop app also offers Perplexity).
-5. **Start your first session** from the Dashboard.
+2. **Pick your language** and enter your **name and topic**.
+3. **Start your first lesson** from the Content page - no AI key
+   needed.
+4. **Optional: take the 12-question assessment** (~2 minutes).
+5. **Optional: add your AI API key** (Anthropic, OpenAI or Gemini;
+   the desktop app also offers Perplexity) and start an AI session
+   from the Dashboard.
 
 [Full getting-started guide →](user-guide/getting-started.md)
 

@@ -7,8 +7,8 @@ Beherrschungs-Flag und die eigene Falschantwort erfasst. Die
 **Set-Abschluss-Übersicht** ist das fehlende Gesamtbild: jeder Fehler
 des gerade abgeschlossenen Sets, an einem Ort.
 
-Erreichbar über die **Nächster-Schritt**-Vorschläge am Ende der
-letzten Lektion eines Sets, oder von der Set-Seite selbst.
+Du öffnest sie mit **Auswertung ansehen** in der Karte **Nächster
+Schritt** am Ende der letzten Lektion eines Sets.
 
 ---
 
@@ -16,14 +16,14 @@ letzten Lektion eines Sets, oder von der Set-Seite selbst.
 
 - **Summen** - Fehler und Zeitaufwand über das ganze Set, nicht nur
   die zuletzt gespielte Lektion.
-- **Nach Lektion** - welche Lektionen des Sets die meisten Fehler
+- **Fehler nach Lektion** - welche Lektionen des Sets die meisten Fehler
   produziert haben.
-- **Nach Aufgabentyp** - ob sich Fehler bei einem bestimmten Typ
-  (Zuordnung, Lückentext, Freitext, ...) häufen.
-- **Schwachstellen** - die einzelnen Elemente, bei denen es immer
+- **Fehler nach Aufgabentyp** - wie sich die Fehler auf **Wortschatz**
+  und **Grammatikregel** verteilen.
+- **Größte Schwachstellen** - die einzelnen Elemente, bei denen es immer
   wieder hapert, jeweils mit deiner letzten Falschantwort neben der
-  richtigen - so siehst du genau, was zu üben ist, nicht nur dass
-  etwas zu üben ist.
+  richtigen - so siehst du genau, was zu üben ist, nicht nur dass etwas
+  zu üben ist.
 
 ---
 

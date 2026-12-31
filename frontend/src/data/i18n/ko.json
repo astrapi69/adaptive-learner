@@ -97,7 +97,9 @@
     "mode_badge_ai": "AI+콘텐츠",
     "mode_badge_tooltip_content": "API 키가 설정되지 않았습니다 - 사전 제작된 콘텐츠만 사용합니다. AI 기능을 사용하려면 설정에서 키를 추가하세요.",
     "mode_badge_tooltip_ai": "AI 제공자가 설정되었습니다 - 연습 문제에 AI를 활용해 오답 보기와 힌트를 생성합니다. 콘텐츠 세트를 둘러보려면 누르세요.",
-    "mode_badge_action": "콘텐츠 둘러보기"
+    "mode_badge_action": "콘텐츠 둘러보기",
+    "theme_to_light": "라이트 테마로 전환",
+    "theme_to_dark": "다크 테마로 전환"
   },
   "import": {
     "title": "대화 가져오기",
@@ -784,7 +786,7 @@
     "button_tooltips": "버튼 툴팁 표시",
     "button_tooltips_description": "아이콘 버튼 위에 마우스를 올리면 기능을 설명하는 툴팁을 표시합니다. 화면 낭독기 레이블은 관계없이 항상 유지됩니다.",
     "developer_mode": "개발자 모드",
-    "developer_mode_description": "오류 알림에 전체 기술 정보(상태 코드, 엔드포인트, 스택 트레이스)를 표시합니다. 이 기능이 켜져 있는 동안 탐색 막대에 'DEV' 배지가 나타납니다. 기본값은 꺼짐이며, 디버깅용으로 선택해 사용하세요.",
+    "developer_mode_description": "오류 알림에 전체 기술 정보(상태 코드, 엔드포인트, 스택 트레이스)를 표시합니다. 이 기능이 켜져 있는 동안 탐색 막대에 'DEV' 배지가 나타납니다. 기본값은 꺼짐이며, 디버깅용으로 선택해 사용하세요. 콘텐츠 저장소에서 숨긴 테스트 세트도 표시합니다.",
     "section_diagnostics": "진단",
     "vvdiag_toggle": "탭·뷰포트 진단 프로브",
     "vvdiag_description": "측정 바를 표시하고 프로브가 켜져 있는 동안 탭 위치와 뷰포트 변화를 지속적으로 기록합니다. 재현하기 어려운 표시 오류(예: 대상 아래로 빗나가는 탭)를 나중에 입증하는 데 도움이 됩니다. URL 매개변수 ?vvdiag=1 로도 켤 수 있습니다.",
@@ -942,10 +944,6 @@
     "model_picker_all": "모든 모델",
     "model_picker_suggestions": "추천 (오프라인)",
     "section_gamification": "게이미피케이션",
-    "xp_notifications": "XP 알림 표시",
-    "xp_notifications_help": "XP를 얻을 때 떠오르는 '+50 XP' 애니메이션을 표시합니다.",
-    "badge_notifications": "배지 알림 표시",
-    "badge_notifications_help": "새 배지를 얻으면 알림을 표시합니다.",
     "daily_goal_minutes": "일일 학습 목표",
     "daily_goal_minutes_help": "하루에 분. 링은 오늘의 진행 상황을 표시합니다.",
     "daily_plan_enabled": "대시보드에 오늘의 계획 표시",
@@ -1224,7 +1222,7 @@
     "restored_inserted": "삽입: {{n}}",
     "restored_updated": "업데이트: {{n}}",
     "restored_skipped": "건너뜀: {{n}}",
-    "api_keys_skipped": "API 키를 가져올 수 없습니다. 설정 > 통합에서 다시 입력하세요.",
+    "api_keys_skipped": "API 키를 가져올 수 없습니다. 설정 > AI에서 다시 입력하세요.",
     "restored_errors": "오류: {{n}}",
     "col_inserted": "삽입",
     "col_updated": "갱신",
@@ -1539,7 +1537,6 @@
       "how": "레벨은 증가하는 XP 곡선으로 올라갑니다: 0, 100, 300, 600, 1000 XP - 각 단계는 이전보다 100 XP 더 필요합니다."
     },
     "level_detail_title": "레벨 진행도",
-    "level_up": "레벨 업!",
     "card_badges": "배지",
     "badges_earned": "획득",
     "badges_empty": "아직 사용 가능한 배지가 없습니다.",
@@ -2722,6 +2719,10 @@
     }
   },
   "content": {
+    "test_set": {
+      "badge": "테스트",
+      "hint": "테스트 세트: 개발자 모드에서만 표시됩니다"
+    },
     "update_guard": {
       "title": "업데이트하면 일부 복습 진행 상황이 초기화될 수 있습니다",
       "message": "\"{title}\"을(를) 업데이트하면 이미 학습 중인 콘텐츠가 변경됩니다. 저장된 진행 상황이 있는 복습 카드 약 {cards}개와 레슨 {lessons}개가 새 버전과 더 이상 일치하지 않아 초기화됩니다. 완료한 레슨은 유지되며 변경된 복습만 영향을 받습니다.",
@@ -2774,6 +2775,7 @@
       "status": "상태",
       "source": "소스"
     },
+    "none_downloaded": "아직 다운로드한 세트가 없습니다.",
     "filter_empty": "활성 필터와 일치하는 세트가 없습니다.",
     "filter_reset": "필터 초기화",
     "view": {

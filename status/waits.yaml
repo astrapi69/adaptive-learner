@@ -16,107 +16,29 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
-  adaptive-learner#4365:
-    summary: "No notice when none of the review cards of a corrected lesson can be relinked"
+  adaptive-learner#4386:
+    summary: "topic, goal, timeframe and minutes per day cannot be changed after onboarding"
     waits: nothing
-    detail: "Reproduced in the browser on 2026-12-29; the fix is being written."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4365
-    checked: 2026-12-29
-  adaptive-learner#4366:
-    summary: "Diagnostics: the number of recorded events stands still while the page is open"
-    waits: nothing
-    detail: "Nothing blocks it; the issue names the cause and the fix."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4366
-    checked: 2026-12-29
+    detail: "The change is in #4398, not merged yet."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4398
+    checked: 2026-12-30
   adaptive-learner#4357:
     summary: "manual test plan: keep only what needs a person"
     waits: nothing
-    detail: "Waves 1 to 3 of 5 are done: 232 cases moved to the page of cases checked by a test. Next: rewrite what needs a person, then automate."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4357
-    checked: 2026-12-29
-  adaptive-learner#4352:
-    summary: "make dev prints 'Backend ready' whether or not its backend started"
-    waits: nothing
-    detail: "Nothing blocks it; v2.20.0 is published."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4352
-    checked: 2026-12-28
-  adaptive-learner#4351:
-    summary: "the dashboard still offers a set after 'Restart set'"
-    waits: nothing
-    detail: "Nothing blocks it; #4349 has the same cause."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4351
-    checked: 2026-12-28
-  adaptive-learner#4350:
-    summary: "comparing backups of two servers lists differences although the content is the same"
-    waits: nothing
-    detail: "Nothing blocks it; v2.20.0 is published."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4350
-    checked: 2026-12-28
-  adaptive-learner#4349:
-    summary: "the dashboard does not notice sets downloaded in the background"
-    waits: nothing
-    detail: "Nothing blocks it; #4351 has the same cause."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4349
-    checked: 2026-12-28
-  adaptive-learner#4348:
-    summary: "the notice about corrected lessons names the set in English"
-    waits: nothing
-    detail: "Nothing blocks it; v2.20.0 is published."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4348
-    checked: 2026-12-28
-  adaptive-learner#4347:
-    summary: "an offline restore on the first visit reloads the page and loses its messages"
-    waits: nothing
-    detail: "Nothing blocks it; the cause of the reload has to be found first."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4347
-    checked: 2026-12-28
-  adaptive-learner#4346:
-    summary: "after a restore on the first screen the restored theme shows only later"
-    waits: nothing
-    detail: "Nothing blocks it; v2.20.0 is published."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4346
-    checked: 2026-12-28
-  adaptive-learner#4345:
-    summary: "the theme button is announced in English in every language"
-    waits: nothing
-    detail: "Nothing blocks it; v2.20.0 is published."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4345
-    checked: 2026-12-28
-  adaptive-learner#4344:
-    summary: "'Downloaded sets' in the list view also lists sets never downloaded"
-    waits: nothing
-    detail: "Nothing blocks it; v2.20.0 is published."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4344
-    checked: 2026-12-28
-  adaptive-learner#4343:
-    summary: "small wording and colour slips in the lesson editor and player"
-    waits: nothing
-    detail: "Nothing blocks it; v2.20.0 is published."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4343
-    checked: 2026-12-28
+    detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection, deleting lessons, disconnecting a source, and the set page with the lesson summary (#4430, merged 2026-12-31) are done; the other groups follow."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4430
+    checked: 2026-12-31
   adaptive-learner#4342:
     summary: "cards in My lessons have about 200 px of empty space on a phone"
     waits: nothing
-    detail: "Nothing blocks it; v2.20.0 is published."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4342
-    checked: 2026-12-28
-  adaptive-learner#4341:
-    summary: "the lesson wizard asks for more cards although there are enough"
-    waits: nothing
-    detail: "Nothing blocks it; v2.20.0 is published."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4341
-    checked: 2026-12-28
-  adaptive-learner#4294:
-    summary: "CI: record which files each backend test really opens"
-    waits: nothing
-    detail: "It was held back until #4291 was done; that merged in #4299 on 2026-12-26."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4299
-    checked: 2026-12-26
+    detail: "The fix is in #4378, not merged yet."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4378
+    checked: 2026-12-29
   adaptive-learner#4233:
     summary: "the application layer between the UI and getStorage(), one use case at a time"
     waits: nothing
-    detail: "Three flows have moved: the restore (#4237), the table import and the set download (#4337); each further flow moves when a change touches it, as architecture.md 'Use cases and layer direction' says."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4337
+    detail: "Four flows have moved: the restore (#4237), the table import and the set download (#4337), and the lesson import (#4374); each further flow moves when a change touches it, as architecture.md 'Use cases and layer direction' says."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4374
     checked: 2026-12-29
   adaptive-learner#4252:
     summary: "content: verify the set ZIP round trip with images across two devices"
@@ -126,47 +48,29 @@ issues:
     checked: 2026-12-25
   adaptive-learner#4253:
     summary: "content: import Anki .apkg decks (basic and cloze notes, images)"
-    waits: decision
-    detail: "Deliberately deferred (P4); reading the current Anki export format needs a zstd decoder, a new dependency that is the owner's call."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4253
-    checked: 2026-12-25
+    waits: nothing
+    detail: "Deliberately deferred (P4). Decided 2026-12-31: a first stage without a new dependency reads the legacy export only and refuses the current format with a note; a zstd decoder comes only on demand."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4253#issuecomment-8251182070
+    checked: 2026-12-31
+  adaptive-learner#4429:
+    summary: "content: read the current Anki package format, second stage of the Anki import"
+    waits: issue
+    detail: "Comes after the first stage (#4253); it needs a zstd decoder, a protobuf reader and a second note-type reader, and waits for a reason: a user who asks, or real decks measured to be in the current format."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4429
+    checked: 2026-12-31
+    blocked_by: [adaptive-learner#4253]
   adaptive-learner#3927:
     summary: "pattern drill: a cloze with worked examples, answered by typing or word tiles"
     waits: external
-    detail: "The word bank (#4314) and the answer-form choice (#4319) are in; the pilot drill is a draft in the content repository (#269 there). The app release it needed is out (v2.20.0, 2026-12-29); left are the owner's merge there and a check on a real device."
-    evidence: https://github.com/astrapi69/adaptive-learner-content/pull/269
-    checked: 2026-12-29
-  adaptive-learner#4313:
-    summary: "pinned tests, the rest: class strings, tuning values, ids that are gone"
-    waits: nothing
-    detail: "Follow-up of the audit #4304; the issue lists each finding with its fix. Fix a finding when its file is touched anyway."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4313
-    checked: 2026-12-26
+    detail: "The word bank (#4314) and the answer-form choice (#4319) are in v2.20.0, and the pilot drill is merged in the content repository (#269 there, 2026-12-31); left is a check on a real device."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3927#issuecomment-8250890966
+    checked: 2026-12-31
   adaptive-learner#3875:
     summary: "ER diagrams need a zoom and pan viewer instead of horizontal scroll"
-    waits: decision
-    detail: "Built and green as draft PR #4213 (16 of 18 diagrams in a viewer, all whole in the 16 measurements); it waits for the owner's check on a device and his word on one deviation: the viewer moves Material's rendered diagram into its stage instead of rendering the source itself."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3875#issuecomment-7993310453
-    checked: 2026-12-23
-  adaptive-learner#3853:
-    summary: "maximum lesson length rule with a justified exception, in the engine"
-    waits: nothing
-    detail: "The 18-minute rule and its justification field are in the app since the re-pin to 0.43.0 (#4284); how the app shows the justification is left."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4284
-    checked: 2026-12-26
-  adaptive-learner#3849:
-    summary: "daily goal and today plan (umbrella)"
-    waits: issue
-    detail: "Closes when its four sub-issues are done; #3850, #3851 and #3852 are merged (the daily plan closed with its missions part in #4096), #3853 is open."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3849
-    checked: 2026-12-26
-    blocked_by: [adaptive-learner#3853]
-  adaptive-learner#3783:
-    summary: "the visual suite has no phone"
-    waits: decision
-    detail: "#4013 gave three surfaces their touch images; whether the assessment swipe hint and a Mac profile get images, and the rest moves to the device checklist, is the owner's call."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3783#issuecomment-7239142200
-    checked: 2026-12-23
+    waits: external
+    detail: "Built as draft PR #4213 (16 of 18 diagrams in a viewer). The owner accepted its one deviation on 2026-12-31; develop is merged in, a test that read the diagram's place too early is corrected, and three help-site runs on that commit are green (42 passed, 2 skipped each). It waits for his check on a device."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4213#issuecomment-8252854677
+    checked: 2026-12-31
 
   adaptive-learner#3733:
     summary: "image-size runners move to ubuntu-26.04 once it is GA"
@@ -218,37 +122,10 @@ issues:
     detail: "Deferred by the owner on 2026-11-26 (P4); the five open questions are answered when the work starts."
     evidence: https://github.com/astrapi69/learn-content-engine/issues/232#issuecomment-7200997753
     checked: 2026-11-27
+
   learn-content-engine#298:
     summary: "dev dependency updates, the vitest major as its own pull request"
-    waits: nothing
-    detail: "Filed on 2026-12-26 after the 0.43.0 release."
-    evidence: https://github.com/astrapi69/learn-content-engine/issues/298
-    checked: 2026-12-26
-
-  adaptive-learner-content-template#118:
-    summary: "schema lock for the content repositories (option A)"
-    waits: decision
-    detail: "The lock would let content use the tiles mode after the next app release, before the app shows its word bank (#3927); whether tiles stays held back until then is the owner's call."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/issues/118
-    checked: 2026-12-26
-
-  adaptive-learner-content#268:
-    summary: "lessons above 18 minutes: check the estimate, then shorten"
-    waits: nothing
-    detail: "Check the estimate first, then shorten; split only once the learners' progress is settled; a justification only after an app release that knows the field."
-    evidence: https://github.com/astrapi69/adaptive-learner-content/issues/268
-    checked: 2026-12-26
-
-  alc-books#65:
-    summary: "lessons above 18 minutes: check the estimate, then shorten"
-    waits: nothing
-    detail: "Check the estimate first, then shorten; split only once the learners' progress is settled; a justification only after an app release that knows the field."
-    evidence: https://github.com/astrapi69/alc-books/issues/65
-    checked: 2026-12-26
-
-  alc-programming#66:
-    summary: "lessons above 18 minutes: check the estimate, then shorten"
-    waits: nothing
-    detail: "Check the estimate first, then shorten; split only once the learners' progress is settled; a justification only after an app release that knows the field."
-    evidence: https://github.com/astrapi69/alc-programming/issues/66
-    checked: 2026-12-26
+    waits: external
+    detail: "The 4 findings left of 32, all development only, wait for a typedoc release that accepts minimatch 11. The coverage floor decided on 2026-12-31 is merged (pull request 301 there: the measured values are thresholds that CI checks)."
+    evidence: https://github.com/astrapi69/learn-content-engine/issues/298#issuecomment-8253768587
+    checked: 2026-12-31

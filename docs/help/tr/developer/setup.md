@@ -4,8 +4,8 @@
 
 ## Ön gereksinimler
 
-- **Python 3.12+** (eklentiler 3.12 ile test edilir, ancak
-  arka uç için 3.11 de çalışır).
+- **Python 3.12** (arka ucun kısıtı `~3.12`'dir; tek tek eklenti
+  paketleri hâlâ `^3.11` bildirir).
 - **Node 24+** (Vite 8 için gereklidir). Daha eski Node sürümleri
   `crypto.hash is not a function` hatasıyla derleme adımında başarısız olur.
 - **Poetry** Python bağımlılık yönetimi için. Kurulum:
@@ -46,21 +46,20 @@ Arka uç yapılandırmasını üç katmanlı bir zincirden okur
 3. **Varsayılanlar** `backend/config/app.yaml` içinde.
 
 Bunların üzerine katmanlanan AI anahtar çözümleme:
-**env > secrets.yaml > Fernet şifreli veritabanı sütunu** (Ayarlar
-arayüzü aracılığıyla ayarlanır), `UserSettingsOut` üzerindeki
+**env > secrets.yaml > eski Fernet şifreli veritabanı sütunu**.
+Ayarlar arayüzü `secrets.yaml` dosyasına yazar; sütun yalnızca eski
+anahtarlar için okunur. Kaynak, `UserSettingsOut` üzerindeki
 `key_source_*` alanı olarak arayüze sunulur.
 
-Tek zorunlu sır `ADAPTIVE_LEARNER_SECRET_KEY` - kullanıcı API
-anahtarlarını Fernet ile beklemede şifrelemek için kullanılır.
-Şu komutla oluşturun:
-`python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`.
-Üç yerleştirme seçeneği (en yüksek öncelik kazanır):
-`ADAPTIVE_LEARNER_SECRET_KEY` ortam değişkeni, `secrets.yaml`
-içinde `secret_key:`, veya tek seferlik geliştirme anahtarı için
-`make dev-secret`. Anahtar ayarlanmamışsa uygulama başlangıçta
-sert biçimde başarısız olur (sessiz oluşturulan varsayılan yok -
-bkz.
-[docs/configuration.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/configuration.md)).
+Kullanıcı API anahtarlarını beklemede şifreleyen anahtar (Fernet)
+kurulum gerektirmez: uygulama onu ilk başlatmada oluşturur ve
+yapılandırma dizinindeki `secret.key` dosyasında saklar. Var olan bir
+anahtarı kullanmak için ilk başlatmadan önce
+`ADAPTIVE_LEARNER_SECRET_KEY` değişkenini veya `secrets.yaml`
+içinde `secret_key:` değerini ayarlayın; `secret.key` oluştuktan sonra
+ikisinden de önceliklidir. `make dev`, `make dev-secret` komutunun
+yazdığı kendi geliştirme anahtarını iletir. Bkz.
+[docs/configuration.md](https://github.com/astrapi69/adaptive-learner/blob/main/docs/configuration.md).
 
 ## Çalıştırma
 
@@ -96,7 +95,7 @@ E2E testleri:
 cd e2e && npx playwright test
 ```
 
-v1.20.0'da 16 duman testi dosyası: açılış, başlangıç +
+Duman testi dosyaları şunları kapsar: açılış, başlangıç +
 değerlendirme, oturum (3 parçalı SSE), müfredat, ayarlar,
 mobil görünüm alanları, eşitleme eşleştirme, yedekleme gidiş-dönüş,
 çok döngülü otomatik döngü, içe aktarma + analiz, MD dışa aktarma,
@@ -112,12 +111,11 @@ cd frontend && bun run lint                 # ESLint
 cd frontend && bun run format               # Prettier
 ```
 
-#3270'teki tek seferlik yeniden biçimlendirmeye kadar
-`bun run format` neredeyse tüm `src/` ağacını yeniden yazar;
-rutin bir adım olarak çalıştırmayın.
+Push etmeden önce `bun run format` çalıştırın: CI, Prettier
+sapmasında engeller ve hiçbir pre-commit kancası Prettier çalıştırmaz.
 
-Ön teslim kancaları her teslimde ruff + biçimlendirici
-kontrollerini uygular:
+Pre-commit kancaları her commit'te ruff (lint ve biçimlendirme) ve
+ESLint çalıştırır:
 
 ```bash
 cd backend && poetry run pre-commit install

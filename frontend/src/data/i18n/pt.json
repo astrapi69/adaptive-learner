@@ -96,8 +96,10 @@
     "mode_badge_content": "Conteúdo",
     "mode_badge_ai": "IA+Conteúdo",
     "mode_badge_tooltip_content": "Sem chave API configurada - apenas conteúdo pré-construído. Adicione uma chave em Configurações para ativar as funcionalidades IA.",
-    "mode_badge_tooltip_ai": "Fornecedor de IA configurado - os exercícios usam IA para distratores e dicas. Toque para explorar os conjuntos.",
-    "mode_badge_action": "explorar conteúdo"
+    "mode_badge_tooltip_ai": "Fornecedor de IA configurado - os exercícios usam IA para respostas erradas e dicas. Toque para explorar os conjuntos.",
+    "mode_badge_action": "explorar conteúdo",
+    "theme_to_light": "Mudar para o tema claro",
+    "theme_to_dark": "Mudar para o tema escuro"
   },
   "import": {
     "title": "Importar uma conversa",
@@ -776,7 +778,7 @@
     "button_tooltips": "Mostrar dicas dos botões",
     "button_tooltips_description": "Mostra uma dica ao passar o cursor sobre botões com ícones explicando o que fazem. As legendas para leitores de tela permanecem ativas independentemente.",
     "developer_mode": "Modo desenvolvedor",
-    "developer_mode_description": "Mostra todos os detalhes técnicos (código de estado, endpoint, rastreio) nas notificações de erro. Aparece uma etiqueta 'DEV' na barra de navegação enquanto estiver ativo. Desativado por defeito; ativar apenas para depuração.",
+    "developer_mode_description": "Mostra todos os detalhes técnicos (código de estado, endpoint, rastreio) nas notificações de erro. Aparece uma etiqueta 'DEV' na barra de navegação enquanto estiver ativo. Desativado por defeito; ativar apenas para depuração. Mostra também os conjuntos de teste que os repositórios de conteúdo ocultam.",
     "section_diagnostics": "Diagnóstico",
     "vvdiag_toggle": "Sonda de toques e viewport",
     "vvdiag_description": "Mostra uma barra de medição e mantém um protocolo persistente das posições dos toques e das mudanças do viewport enquanto a sonda está ativa. Ajuda a documentar depois erros de exibição difíceis de reproduzir (por ex. toques que caem abaixo do alvo). Também pode ser ativada pelo parâmetro de URL ?vvdiag=1.",
@@ -934,10 +936,6 @@
     "model_picker_all": "Todos os modelos",
     "model_picker_suggestions": "Sugeridos (offline)",
     "section_gamification": "Gamificação",
-    "xp_notifications": "Mostrar notificações de XP",
-    "xp_notifications_help": "Animação flutuante «+50 XP» ao ganhar.",
-    "badge_notifications": "Mostrar notificações de emblemas",
-    "badge_notifications_help": "Aviso quando um novo emblema é ganho.",
     "daily_goal_minutes": "Meta de aprendizagem diária",
     "daily_goal_minutes_help": "Minutos por dia. O anel mostra o progresso de hoje.",
     "daily_plan_enabled": "Plano diário no painel",
@@ -1224,7 +1222,7 @@
     "restored_inserted": "Inseridos: {{n}}",
     "restored_updated": "Atualizados: {{n}}",
     "restored_skipped": "Ignorados: {{n}}",
-    "api_keys_skipped": "Não foi possível importar as chaves de API. Insira-as novamente em Configurações > Integrações.",
+    "api_keys_skipped": "Não foi possível importar as chaves de API. Insira-as novamente em Configurações > IA.",
     "restored_errors": "Erros: {{n}}",
     "col_inserted": "Ins.",
     "col_updated": "Atu.",
@@ -1539,7 +1537,6 @@
       "how": "Os níveis sobem numa curva de XP crescente: 0, 100, 300, 600, 1000 XP - cada passo precisa de mais 100 XP do que o anterior."
     },
     "level_detail_title": "Progresso de nível",
-    "level_up": "Subiu de nível!",
     "card_badges": "Emblemas",
     "badges_earned": "conquistados",
     "badges_empty": "Nenhum emblema disponível ainda.",
@@ -2722,6 +2719,10 @@
     }
   },
   "content": {
+    "test_set": {
+      "badge": "Teste",
+      "hint": "Conjunto de teste: só aparece no modo desenvolvedor"
+    },
     "update_guard": {
       "title": "A atualização pode redefinir parte da revisão",
       "message": "Atualizar «{title}» altera conteúdo que você já está aprendendo. Cerca de {cards} cartões de revisão e {lessons} lições com progresso salvo já não correspondem à nova versão e seriam redefinidos. Suas lições concluídas permanecem; apenas as revisões alteradas são afetadas.",
@@ -2774,6 +2775,7 @@
       "status": "Estado",
       "source": "Fonte"
     },
+    "none_downloaded": "Você ainda não baixou nenhum conjunto.",
     "filter_empty": "Nenhum conjunto corresponde aos filtros ativos.",
     "filter_reset": "Repor filtros",
     "view": {
@@ -2867,7 +2869,7 @@
       "modal_title": "Importar uma lição",
       "choose_file": "Ou escolha um arquivo .json, .zip ou .txt",
       "invalid": "Não é possível importar",
-      "preview": "{title} · {lang} · {lessons} lições · {exercises} exercícios",
+      "preview": "{title} · {lang} · Lições: {lessons} · Exercícios: {exercises}",
       "import": "Importar",
       "imported": "Lição importada.",
       "failed": "Não foi possível importar a lição.",
@@ -3762,13 +3764,13 @@
         "err_matching_pairs": "Adicione pelo menos um par completo (termo e correspondência).",
         "err_matching_duplicate_left": "Cada termo só pode aparecer uma vez (sem distinguir maiúsculas e minúsculas).",
         "err_matching_from_cards": "Uma correspondência criada a partir de cartões precisa de cartões ligados e de nenhum par adicional.",
-        "err_cloze_distractors": "Uma lacuna de escolha precisa de pelo menos um distrator.",
+        "err_cloze_distractors": "Uma lacuna de escolha precisa de pelo menos uma resposta errada.",
         "err_cloze_tiles_disjoint": "Uma resposta errada não pode ser também uma resposta aceite de uma lacuna.",
         "err_word_tiles_ordering": "Cada ordem de peças aceite tem de usar cada peça exatamente uma vez.",
         "err_card_ref": "Este exercício refere um cartão que já não está na lição.",
         "err_free_text": "Adicione pelo menos uma resposta aceite.",
         "err_cloze": "Cada marca ___ precisa de uma lacuna e cada lacuna precisa de uma resposta.",
-        "err_cloze_multiselect": "Um cloze de seleção múltipla precisa de uma pergunta, pelo menos uma opção correta e pelo menos um distrator; nenhuma opção pode ser as duas coisas.",
+        "err_cloze_multiselect": "Um cloze de seleção múltipla precisa de uma pergunta, pelo menos uma opção correta e pelo menos uma resposta errada; nenhuma opção pode ser as duas coisas.",
         "err_word_tiles": "Adicione pelo menos 2 peças.",
         "err_picture_choice": "Adicione pelo menos 2 imagens, cada uma com rótulo e imagem, e marque exatamente uma como correta.",
         "err_explanation": "A explicação é longa demais (no máximo 2000 caracteres).",

@@ -120,6 +120,7 @@ function toElementItems(
       metaLabel,
       trajectoryLabel,
       lastAnswer: d.mastered ? undefined : d.lastAnswer || undefined,
+      lastAnswerCorrect: d.correctStreak > 0,
       correctAnswer: d.correctAnswer || undefined,
     };
   });

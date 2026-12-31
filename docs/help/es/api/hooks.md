@@ -40,12 +40,12 @@ Forma del valor devuelto:
 ## calculate_profile
 
 ```python
-@hookspec(firstresult=True)
+@hookspec
 def calculate_profile(answers: list[dict]) -> dict[str, float]:
     """Agrega las respuestas brutas en un perfil de 6 métodos.
 
     Implementado por: plugin de evaluación.
-    firstresult: exactamente un plugin calcula el perfil.
+    Hoy exactamente un plugin calcula el perfil.
     """
 ```
 
@@ -167,7 +167,9 @@ def ai_complete_stream(
 ```python
 @hookspec
 def recommend_method_switch(
-    history: list[dict],
+    project_id: str,
+    current_method: str,
+    recent_ratings: list[dict],
     profile: dict,
 ) -> dict | None:
     """Devuelve una recomendación de cambio, o None.
@@ -270,9 +272,11 @@ Forma del valor devuelto:
 | Hookspec | Modo | Por qué |
 |---|---|---|
 | get_assessment_questions | list (firstresult efectivo) | Actualmente un paquete; el futuro podría registrar paquetes nombrados |
-| calculate_profile | firstresult | Exactamente un algoritmo |
+| calculate_profile | list (firstresult efectivo) | Actualmente un algoritmo |
 | create_session_prompt | firstresult | Exactamente un compositor de prompts |
 | ai_complete | firstresult | El proveedor correspondiente es el dueño de la llamada |
+| ai_complete_async | firstresult | Lo mismo, sin bloquear el bucle de eventos |
+| ai_complete_stream | firstresult | Lo mismo, token a token |
 | recommend_method_switch | list | Múltiples plugins pueden sugerir |
 | on_session_complete | list | Los efectos secundarios se dispersan |
 | get_progress_summary | list | Los segmentos de espacio de nombres se fusionan |

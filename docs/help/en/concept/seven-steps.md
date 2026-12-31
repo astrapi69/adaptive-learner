@@ -159,8 +159,8 @@ The hard cap `max_cycles=5` per session prevents runaway
 loops. A deterministic fallback keeps the cap-at-7
 behaviour on any AI / parse failure.
 
-The chat renders cycle transitions as dashed-border
-"Cycle N" cards in the session history. The rating dialog
+On a new cycle the chat shows the summary and the next topic as a
+message from the assistant. The rating dialog
 summarises the multi-cycle journey when `cycle_count > 1`.
 
 ## Parallel cycle-boundary evaluation

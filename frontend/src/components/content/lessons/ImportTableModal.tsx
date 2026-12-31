@@ -16,7 +16,7 @@ import {
 import { useI18n } from "../../../hooks/ui/useI18n";
 import {
   CEFR_LEVELS,
-  LANGUAGE_OPTIONS,
+  languageOptions,
 } from "../../../lib/content/language/language-options";
 import { ACCEPTED_CARD_IMAGE_TYPES } from "../../../lib/content/lesson/card-image";
 import FormHint from "../../../shared/forms/FormHint";
@@ -31,6 +31,8 @@ export interface ImportTableModalProps {
   onCancel: () => void;
   /** Called after the lessons are saved. */
   onImported: () => void;
+  /** A table to start with (#4370). */
+  initialText?: string;
 }
 
 /** The dialog; its state starts fresh each time it opens. */
@@ -38,6 +40,7 @@ export default function ImportTableModal({
   open,
   onCancel,
   onImported,
+  initialText,
 }: ImportTableModalProps) {
   const { t } = useI18n();
   return (
@@ -48,7 +51,11 @@ export default function ImportTableModal({
       onClose={onCancel}
       testId="import-table-modal"
     >
-      <ImportTableForm onCancel={onCancel} onImported={onImported} />
+      <ImportTableForm
+        onCancel={onCancel}
+        onImported={onImported}
+        initialText={initialText}
+      />
     </ModalShell>
   );
 }
@@ -56,9 +63,10 @@ export default function ImportTableModal({
 function ImportTableForm({
   onCancel,
   onImported,
+  initialText,
 }: Omit<ImportTableModalProps, "open">) {
   const { t } = useI18n();
-  const table = useTableImport({ onImported });
+  const table = useTableImport({ onImported, initialText });
   const hasTable = table.rows.length > 0;
   return (
     <form
@@ -228,6 +236,7 @@ function LanguageSelect({
   onChange,
   testId,
 }: LanguageSelectProps) {
+  const { lang } = useI18n();
   return (
     <label className="flex flex-col gap-1.5 text-sm font-medium text-fg-primary">
       {label}
@@ -237,7 +246,7 @@ function LanguageSelect({
         onChange={(e) => onChange(e.target.value)}
         data-testid={testId}
       >
-        {LANGUAGE_OPTIONS.map((option) => (
+        {languageOptions(lang).map((option) => (
           <option key={option.code} value={option.code}>
             {option.name}
           </option>

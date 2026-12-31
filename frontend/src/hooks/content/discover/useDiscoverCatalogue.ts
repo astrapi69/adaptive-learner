@@ -13,7 +13,13 @@
  *   useDiscoverCatalogue();
  */
 
-import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
+import {
+  useEffect,
+  useMemo,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
 
 import { ApiError } from "../../../api/client";
 import {
@@ -25,16 +31,20 @@ import {
   isSetDownloaded,
 } from "../../../lib/content/repos/discover-index";
 import { collectDiscoveryRepos } from "../../../lib/content/repos/discover-repos";
+import { listableSets } from "../../../lib/content/repos/search-index/hidden-sets";
 import {
   fetchAllIndices,
   type SearchableSet,
 } from "../../../lib/content/repos/search-index-loader";
+import { isDevMode } from "../../../lib/settings/dev-mode";
 import { getStorage } from "../../../storage";
 import { notify } from "../../../utils/notify";
+import { useDevMode } from "../../settings/useDevMode";
 import { useI18n } from "../../ui/useI18n";
 
 /** The loaded catalogue plus its per-set local state. */
 interface DiscoverCatalogue {
+  /** Every set Discover may list; hidden ones only in Developer Mode. */
   allSets: SearchableSet[];
   /** Keys of sets already present in the local content cache. */
   downloadedKeys: Set<string>;
@@ -47,7 +57,8 @@ interface DiscoverCatalogue {
 /** Load the Discover catalogue once on mount. */
 export function useDiscoverCatalogue(): DiscoverCatalogue {
   const { t } = useI18n();
-  const [allSets, setAllSets] = useState<SearchableSet[]>([]);
+  const devMode = useDevMode();
+  const [loadedSets, setLoadedSets] = useState<SearchableSet[]>([]);
   const [downloadedKeys, setDownloadedKeys] = useState<Set<string>>(new Set());
   const [newKeys, setNewKeys] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
@@ -63,7 +74,7 @@ export function useDiscoverCatalogue(): DiscoverCatalogue {
           .catch(() => ({ sets: [], sources: [] }));
         const applySets = (sets: SearchableSet[]) => {
           if (cancelled) return;
-          setAllSets(sets);
+          setLoadedSets(sets);
           const keys = new Set<string>();
           for (const set of sets) {
             if (isSetDownloaded(set, local.sets)) keys.add(discoverSetKey(set));
@@ -84,7 +95,8 @@ export function useDiscoverCatalogue(): DiscoverCatalogue {
         if (cancelled) return;
         // New-content indicator: flag sets not in the last-seen anchor, then
         // update the anchor so they are no longer "New" next time (#1337 f/u).
-        const freshKeys = fresh.map(discoverSetKey);
+        // A hidden set counts as seen only when it was listed.
+        const freshKeys = listableSets(fresh, isDevMode()).map(discoverSetKey);
         setNewKeys(newKeysAgainstSeen(freshKeys));
         markCatalogSeen(freshKeys);
       } catch (err) {
@@ -108,6 +120,11 @@ export function useDiscoverCatalogue(): DiscoverCatalogue {
     // Run once on mount; t only affects the error label.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const allSets = useMemo(
+    () => listableSets(loadedSets, devMode),
+    [loadedSets, devMode],
+  );
 
   return { allSets, downloadedKeys, setDownloadedKeys, newKeys, loading };
 }

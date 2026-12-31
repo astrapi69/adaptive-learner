@@ -24,7 +24,7 @@ Kelime hazinesi, formüller, adlandırılmış varlıklar, hata düzeltme
 tarifleri. AdaptiveLearner oturumları anlamak için harikadır; Anki
 unutmamak için harikadır.
 
-Adaptive Learner profili "tümdengelimli" ve "hata_tabanlı"yı Anki'ye
+Adaptive Learner profili "deductive" ve "error_based" yöntemlerini Anki'ye
 en güçlü şekilde yönlendirir, çünkü her iki yöntem de kart haline
 getirmeye değer materyal üretir.
 
@@ -70,7 +70,7 @@ konverjant pratik için parlar.
 
 ## AdaptiveLearner araçları nasıl sıralar
 
-Gösterge Tablosunun Araç Önerileri kartı basit bir puanlama çalıştırır:
+Pano'daki Araç Önerileri kartı basit bir puanlama çalıştırır:
 
 ```
 puan(araç) = toplam(profil_ağırlığı[k] for k in araç.ağırlık_anahtarları)
@@ -87,13 +87,12 @@ Her araç en iyi hizmet ettiği 1-2 yöntem eksenini bildirir:
 | Obsidian | deductive, inductive | Tek grafikte teori + örnekler |
 
 Değerlendirmedeki profil ağırlıkları her aracın ağırlık_anahtarlarına
-göre toplanır ve sıralı liste Gösterge Tablosunun yüzeylendirdiği
-şeydir. Sıralama, profiliniz değiştiğinde güncellenir (değerlendirmeyi
+göre toplanır ve Pano bu sıralı listeyi gösterir. Sıralama, profiliniz değiştiğinde güncellenir (değerlendirmeyi
 yeniden yaparak).
 
 ## Aralıklı öneriler
 
-Gösterge Tablosundaki ikinci bir takip yüzeyi: **Aralıklı** kartı.
+Pano'daki ikinci bir takip yüzeyi: **Aralıklı** kartı.
 Bu bir araç önerisi değildir; bir eylem önerisidir. Sistem, her yöntemde
 en son ne zaman bir oturum yaptığınızı takip eder, ardından önerir:
 
@@ -124,13 +123,13 @@ gönderilir:
   doğrudan çalışan sql.js + JSZip aracılığıyla istemci tarafında oluşturulur.
   Manuel aktarım gerekmez.
 - **NotebookLM ZIP paketi** - İlerleme sayfası
-  → Çalışma paketini indir. ZIP, NotebookLM'nin kaynak yüklemesi için
+  → **NotebookLM paketini indir**. ZIP, NotebookLM'nin kaynak yüklemesi için
   biçimlendirilmiş `summary.md`, `vocabulary.md`, `rules.md`, `errors.md`,
   `flashcards.md` ve `sessions/*.md` içerir. NotebookLM'nin herkese açık
   API'sı olmadığından bu en iyi yoldur.
 - **Ses (TTS + STT + Telaffuz Pratiği)** - Web
   Speech API entegrasyonları doğrudan Oturum + Değerlendirme'de ve
-  Diller olarak etiketlenmiş projeler için özel `/pronunciation` sayfasında.
+  dil projeleri için özel `/pronunciation` sayfasında.
   Harici araç gerekmez.
 
 ## Katalogda YER ALMAYAN şeyler

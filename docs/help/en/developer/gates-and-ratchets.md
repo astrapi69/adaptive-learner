@@ -179,8 +179,8 @@ gate's status, `make verify-normative-changes` will ask you to
 message. The declaration is passable on purpose, never by accident, and
 it converges into
 [`docs/rule-change-log.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/docs/rule-change-log.md)
-by machine. The full reasoning: the #2075 / #2077 / #2079 / #2081 /
-#2087 series in
+by machine. The full reasoning: the #2075 / #2077 / #2079 / #2081 / #2087
+series in
 [`quality-checks.md`](https://github.com/astrapi69/adaptive-learner/blob/develop/.claude/rules/quality-checks.md).
 
 The rule corpus has a ceiling for a concrete reason: every

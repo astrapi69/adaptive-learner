@@ -63,7 +63,7 @@ wirklich erfasst hast. Die Dual-Prompt-KI-Architektur (siehe
 [Der Sieben-Schritt-Zyklus](seven-steps.md)) entscheidet pro
 Roundtrip.
 
-## Git für's Lernen
+## Git fürs Lernen
 
 Wir leihen Gits mentales Modell fürs Tracking:
 
@@ -87,8 +87,8 @@ werden.
 
 ## Die drei Säulen
 
-Drei externe Werkzeug-Kategorien stehen neben AdaptiveLearner-
-Sitzungen - wir versuchen nicht, sie neu zu erfinden:
+Drei externe Werkzeug-Kategorien stehen neben
+AdaptiveLearner-Sitzungen - wir versuchen nicht, sie neu zu erfinden:
 
 1. **Spaced Repetition** (Anki) - für langfristiges
    Behalten von Regeln + Fehlerkorrekturen.
@@ -98,7 +98,7 @@ Sitzungen - wir versuchen nicht, sie neu zu erfinden:
    für einmalige Erklärungen + flexible Befragung.
 
 Die Tool-Empfehlungs-Karte im Dashboard rankt diese fünf
-Tools (plus Excalidraw + Obsidian) gegen dein Profil, sodass
+Tools gegen dein Profil, sodass
 du siehst, worauf du dich für deine aktuelle Lernform stützen
 solltest.
 

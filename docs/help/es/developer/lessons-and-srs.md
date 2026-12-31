@@ -167,7 +167,7 @@ microsegundos enteros).
 `GET /api/users/{user_id}/element-errors/review-queue`
 devuelve la cola priorizada. Equivalente en Dexie:
 `computeReviewQueueDexie` en
-`element-errors-dexie.ts`. El widget del Dashboard
+`element-errors-dexie.ts`. El widget del Panel
 `<ReviewQueueCard>` llama a uno u otro dependiendo del modo
 de almacenamiento configurado y muestra el contador + la
 insignia de vencidos + una llamada a la acción hacia la sesión de repaso.
@@ -256,12 +256,13 @@ que el usuario ya vio en la pantalla de resumen.
 `isStandardProject` + `filterStandardProjects`. Tres
 consumidores aplican el filtro:
 
-- `DashboardFilterBar.tsx` (el selector de proyectos del dashboard)
+- `DashboardFilterBar.tsx` (el selector de proyectos del panel)
 - `ExportSection.tsx` (selector de exportación)
 - `Anki.tsx` (desplegable de proyectos de Anki)
 
 El endpoint backend expone intencionalmente el pseudo-proyecto
-para que una futura vista de "toda la actividad" pueda suscribirse.
+para que una futura vista de administración de "toda la actividad"
+pueda incluirlo.
 El filtro es una decisión de política de UI, no de ocultación de datos.
 
 ---
@@ -272,7 +273,7 @@ El filtro es una decisión de política de UI, no de ocultación de datos.
 
 - `compute_stars(correct, total)` - de 0 a 3 a partir de una
   puntuación, con bandas en 50 % / 75 % / 90 %. Espeja el
-  `computeStars` del frontend en `lib/lesson-summary.ts` para que
+  `computeStars` del frontend en `lib/lesson/lesson-summary.ts` para que
   ambos lados proyecten la misma calificación en estrellas.
 - `calculate_lesson_session_xp(*, stars, first_attempt,
   streak_days)` - calculador puro. 30 base + 10/estrella +
@@ -327,7 +328,7 @@ detecta la divergencia entre ambas listas.
 La cadena de seguimiento de elementos + SRS funciona de forma idéntica en
 **ambos** modos de almacenamiento: el contrato `IElementErrorsNamespace`
 es independiente del modo y el gate de lanzamiento en modo Dexie
-(18 specs, incluyendo la ruta `/review`) bloquea cualquier regresión.
+(que cubre las rutas accesibles desde la navegación, incluida `/review`) bloquea cualquier regresión.
 
 La unificación lección-sesión + los efectos secundarios de gamificación
 son **solo para modo API**. En modo Dexie la finalización de la lección

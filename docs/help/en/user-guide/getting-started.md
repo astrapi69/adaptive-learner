@@ -30,7 +30,7 @@ on your platform:
 
 - **Android & desktop (Chrome / Edge):** the browser fires an
   install prompt, which the app turns into a discreet, dismissable
-  **"Install app"** banner (re-offered after 7 days if you dismiss
+  **"Add to home screen"** banner (re-offered after 7 days if you dismiss
   it). You can also install any time from **Settings > General >
   Install app**.
 - **iPhone / iPad (Safari):** iOS has no automatic install prompt,
@@ -53,11 +53,10 @@ the browser.
 - **A modern browser** (Chrome 100+, Firefox 100+, Safari 17+,
   Edge 100+). The app uses IndexedDB, service workers and modern
   JavaScript.
-- **An AI API key** for at least one provider: Anthropic, OpenAI
-  or Google Gemini in the browser version; the desktop app also
-  offers Perplexity. The free tiers
-  are usually enough to get started; see [Settings](settings.md)
-  for key setup.
+- **Optional: an AI API key.** Lessons work without one. You need a
+  key only for AI features such as the tutor session: Anthropic,
+  OpenAI or Google Gemini in the browser version; the desktop app
+  also offers Perplexity. See [Settings](settings.md) for key setup.
 
 ## The first five minutes
 
@@ -83,18 +82,19 @@ the browser.
    (Settings or `~/.config/adaptive_learner/secrets.yaml`), take
    the optional [learning-style assessment](assessment.md) and
    start a [learning session](learning-session.md).
-5. **Save your result.** From the lesson summary you can copy the
-   result as Markdown or save it as a file, and under
-   **Settings → Data** create a [backup](../features/backup.md).
+5. **Save your result.** From the lesson summary, open **Detailed
+   evaluation** to copy the result as Markdown or save it as a file,
+   and under **Settings > Data** create a
+   [backup](../features/backup.md).
 
 ## Bring your own AI key
 
 Adaptive Learner is **bring-your-own-key (BYOK)**. When no key is
-set, the Dashboard shows a single inviting **"add your AI key"** card
-that leads to the AI settings. Add a key for Claude, OpenAI or Gemini
-to unlock the AI-powered features (tutor session, chat analysis,
-exercise generation). Your keys are stored **locally** on your
-device.
+set, the Dashboard shows the card **"Unlock AI help (optional)"**;
+its button **"Connect now"** leads to the AI settings. Add a key for
+Claude, OpenAI or Gemini to unlock the AI-powered features (tutor
+session, chat analysis, exercise generation). Your keys are stored
+**locally** on your device.
 
 ## Where to go next
 
