@@ -123,12 +123,10 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 #### TS-0034 Blitz Rounds (#2888, default on, only in game mode)
 
-> TC-0228, TC-0229, TC-0232, TC-0233, TC-0234 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0228 to TC-0234 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0230 | Set finished (every lesson with at least one star) and error cards present: starting opens the flash round - title "Flash round: {set}", the countdown ring runs per exercise (expiry breaks the streak, nothing is auto-submitted), the exercises come from the set's most error-prone cards | | | |
-| TC-0231 | The flash round's back button returns to the set overview (not to a lesson) | | | |
 | TC-0235 | Scoring/SRS: the flash round writes no lesson progress; corrected error cards only advance the SRS state, as in retry errors | | | |
 
 #### TS-0035 Game Tickets (#2889, default on, only in game mode)
@@ -138,27 +136,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0248 | Backup export > wipe > import: the ticket balance survives the round-trip (localStorage snapshot) | | | |
-
-#### TS-0036 Bonus Lessons (#2890, default on, only in game mode)
-
-> TC-0249, TC-0250, TC-0255 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0251 | Game mode on, set unfinished: the bonus row is locked (lock icon, no link); the tooltip names the condition (every regular lesson with at least one star) | | | |
-| TC-0252 | Every regular lesson completed with at least one star: the bonus row becomes a normal link and opens the lesson | | | |
-| TC-0253 | Bonus switch off OR game mode off: the bonus lesson is a normal link (only the badge stays) - no content is withheld | | | |
-| TC-0254 | "Start learning" on the set page opens the first REGULAR lesson, never the bonus file | | | |
-
-#### TS-0037 Playful Exercise Renderers (#2876, only with active game mode)
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0256 | Multiple-choice exercise: the answers render as large tiles (two columns from tablet width); the chosen tile pops briefly and gets an accent border; after checking, the correctly chosen tile hops and a wrongly chosen one shakes | | | |
-| TC-0257 | Cloze with word choices: the tapped word "jumps" into the blank in the sentence with a small hop; changing the pick replays the hop with the new word | | | |
-| TC-0258 | Matching exercise: a freshly formed pair "snaps" together with a pop on both tiles; after checking, correct pairs hop briefly; tapping a pair selects it for re-pairing (#3237), as in the classic mode | | | |
-| TC-0259 | Behaviour unchanged: selection, checking, score and resolution are identical to normal mode in all three exercise types | | | |
-| TC-0260 | Game mode off: classic lists/chips/tiles without the game look; reduced motion in the system: the shapes stay, all hop/pop animations are suppressed | | | |
 
 ## 4. Reporting Results
 

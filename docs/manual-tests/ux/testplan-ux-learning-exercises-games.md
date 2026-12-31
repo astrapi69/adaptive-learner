@@ -123,12 +123,10 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 #### TS-0034 Blitzrunden (#2888, Standard an, nur im Spielmodus)
 
-> TC-0228, TC-0229, TC-0232, TC-0233, TC-0234 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0228 bis TC-0234 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0230 | Set komplett (jede Lektion mit mindestens einem Stern) und Fehlerkarten vorhanden | Der Start öffnet die Blitzrunde - Titel „Blitzrunde: {Set}", pro Übung läuft der Countdown-Ring (Ablauf reißt die Serie, nichts wird automatisch abgeschickt), die Übungen stammen aus den fehlerträchtigsten Karten des Sets | | |
-| TC-0231 | Der Zurück-Knopf der Blitzrunde führt zur Set-Übersicht zurück (nicht zu einer Lektion) | | | |
 | TC-0235 | Scoring/SRS | Die Blitzrunde schreibt keine Lektions-Fortschritte; korrigierte Fehlerkarten verbessern wie beim Fehler-Wiederholen nur den SRS-Stand | | |
 
 #### TS-0035 Spiel-Tickets (#2889, Standard an, nur im Spielmodus)
@@ -138,27 +136,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0248 | Backup-Export > Wipe > Import | Der Ticket-Stand übersteht die Runde (localStorage-Snapshot) | | |
-
-#### TS-0036 Bonus-Lektionen (#2890, Standard an, nur im Spielmodus)
-
-> TC-0249, TC-0250, TC-0255 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0251 | Spielmodus an, Set unfertig | Die Bonus-Zeile ist gesperrt (Schloss, kein Link); der Tooltip nennt die Bedingung (jede reguläre Lektion mit mindestens einem Stern) | | |
-| TC-0252 | Jede reguläre Lektion mit mindestens einem Stern abgeschlossen | Die Bonus-Zeile wird ein normaler Link und öffnet die Lektion | | |
-| TC-0253 | Bonus-Schalter aus ODER Spielmodus aus | Die Bonus-Lektion ist ein normaler Link (nur das Abzeichen bleibt) - kein Inhalt wird vorenthalten | | |
-| TC-0254 | „Lernen starten" auf der Set-Seite | Öffnet die erste REGULÄRE Lektion, nie die Bonus-Datei | | |
-
-#### TS-0037 Spielerische Übungs-Renderer (#2876, nur bei aktivem Spielmodus)
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0256 | Multiple-Choice-Übung | Die Antworten erscheinen als große Kacheln (ab Tablet-Breite zweispaltig); die gewählte Kachel ploppt kurz und bekommt einen Akzentrahmen; nach dem Prüfen hüpft die richtig gewählte Kachel, eine falsch gewählte schüttelt sich | | |
-| TC-0257 | Lückentext mit Wortauswahl | Das angetippte Wort „springt" mit einem kleinen Hüpfer in die Lücke im Satz; ein Wechsel der Wahl wiederholt den Hüpfer mit dem neuen Wort | | |
-| TC-0258 | Zuordnungsübung | Ein frisch gebildetes Paar „schnappt" mit einem Pop auf beiden Kacheln zusammen; nach dem Prüfen hüpfen die richtigen Paare kurz; das Antippen eines Paars wählt es zum Neupaaren aus (#3237), genau wie im normalen Modus | | |
-| TC-0259 | Verhalten unverändert | Auswahl, Prüfen, Punktzahl und Auflösung sind in allen drei Übungstypen identisch zum normalen Modus | | |
-| TC-0260 | Spielmodus aus | Klassische Listen/Chips/Kacheln ohne die Spiel-Optik; reduzierte Bewegung im System: die Formen bleiben, alle Hüpf-/Pop-Animationen entfallen | | |
 
 ## 4. Ergebnisse melden
 

@@ -174,6 +174,8 @@ Der Plan für Menschen beginnt [hier](../testplan-adaptive-learner.md).
 |----|----|----|
 | TC-0228 | Sonderrunden sind anfangs an und die Kartenzahl bleibt zwischen 5 und 20 (#2959, #2888) | `frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `renders the switch ON by default with an editable card count of 10`<br>`frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `disabling persists and disables the card-count input`<br>`frontend/src/lib/learning/playful/playfulSpecialRoundsPref.test.ts` :: `clamps the card count: %s` |
 | TC-0229 | Die Blitzrunde ist sichtbar, aber gesperrt, bis jede Lektion des Sets einen Stern hat (#2888) | `frontend/src/components/content/FlashRoundCard.test.tsx` :: `stays visible-but-locked while the set is unfinished`<br>`frontend/src/lib/flash-round/flash-round.test.ts` :: `stays locked when %s` |
+| TC-0230 | Die Blitzrunde beginnt mit dem am häufigsten falschen Wort und trägt ihren eigenen Titel; der Ring läuft ab, ohne zu prüfen, und reißt die Serie (#2888) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0230, TC-0231: the flash round starts with the most missed word, its ring runs out without grading, and it leads back to the set`<br>`frontend/src/hooks/lesson/useLessonCountdown.test.tsx` :: `emits exactly ONE wrong-answer celebration on expiry and stops` |
+| TC-0231 | Die Blitzrunde führt zum Set zurück, nicht zu einer Lektion (#2888) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0230, TC-0231: the flash round starts with the most missed word, its ring runs out without grading, and it leads back to the set` |
 | TC-0232 | Bei einem fehlerfreien Set bleibt die Blitzrunde gesperrt und sagt, dass alles perfekt ist (#2888) | `frontend/src/components/content/FlashRoundCard.test.tsx` :: `a perfect set (no errors) stays disabled with the perfect tooltip` |
 | TC-0233 | Ohne Sonderrunden oder ohne Spielmodus gibt es keine Blitzrunden-Karte (#2888) | `frontend/src/components/content/FlashRoundCard.test.tsx` :: `renders nothing while the game mode is off`<br>`frontend/src/components/content/FlashRoundCard.test.tsx` :: `disappears when the special-rounds switch is off` |
 | TC-0234 | Normales Fehlerwiederholen zeigt keinen Countdown-Ring (#2888) | `frontend/src/pages/lesson/ErrorReplayLesson.test.tsx` :: `a plain replay renders no countdown ring (parity)` |
@@ -202,9 +204,23 @@ Der Plan für Menschen beginnt [hier](../testplan-adaptive-learner.md).
 |----|----|----|
 | TC-0249 | Der Schalter für Bonus-Lektionen ist anfangs an (#2890, #2959) | `frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `renders the switch ON by default` |
 | TC-0250 | Eine Bonuslektion steht mit Abzeichen am Ende der Lektionsliste | `frontend/src/pages/content/SetDeepLink.test.tsx` :: `sorts the bonus lesson last and locks it while the set is unfinished` |
+| TC-0251 | Eine Bonus-Lektion ist bei unfertigem Set gesperrt und nennt die Bedingung (#2890) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0251, TC-0252, TC-0253, TC-0254: a bonus lesson waits for a star in every other lesson, and only in game mode` |
+| TC-0252 | Mit einem Stern in jeder regulären Lektion öffnet sich die Bonus-Lektion (#2890) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0251, TC-0252, TC-0253, TC-0254: a bonus lesson waits for a star in every other lesson, and only in game mode` |
+| TC-0253 | Ohne Bonus-Schalter oder ohne Spielmodus ist eine Bonus-Lektion ein normaler Link (#2890) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0251, TC-0252, TC-0253, TC-0254: a bonus lesson waits for a star in every other lesson, and only in game mode` |
+| TC-0254 | „Lernen starten“ öffnet die erste reguläre Lektion, nie die Bonus-Lektion (#2890) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0251, TC-0252, TC-0253, TC-0254: a bonus lesson waits for a star in every other lesson, and only in game mode` |
 | TC-0255 | Eine noch gesperrte Bonus-Lektion verhindert die Blitzrunde nicht (#2888, #2890) | `frontend/src/components/content/FlashRoundCard.test.tsx` :: `unlocks with every REGULAR lesson finished despite an untouched bonus file` |
 
 ## Einstellungen und Lektionen erstellen
+
+### Spielerische Übungs-Renderer (#2876, nur bei aktivem Spielmodus) (TS-0037)
+
+| TC | Was geprüft wird | Test |
+|----|----|----|
+| TC-0256 | Multiple Choice zeigt Kacheln in zwei Spalten; die gewählte ploppt, eine richtige hüpft, eine falsche schüttelt sich (#2876) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0256, TC-0257, TC-0258, TC-0259, TC-0260: game mode gives three exercises tiles and motion, and leaves their score alone` |
+| TC-0257 | Das gewählte Wort hüpft in die Lücke, nach einem Wechsel erneut (#2876) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0256, TC-0257, TC-0258, TC-0259, TC-0260: game mode gives three exercises tiles and motion, and leaves their score alone` |
+| TC-0258 | Ein neues Paar ploppt auf beiden Kacheln und hüpft, sobald es richtig ist (#2876) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0256, TC-0257, TC-0258, TC-0259, TC-0260: game mode gives three exercises tiles and motion, and leaves their score alone` |
+| TC-0259 | Dieselben Antworten ergeben mit und ohne Spielmodus dieselbe Punktzahl (#2876) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0256, TC-0257, TC-0258, TC-0259, TC-0260: game mode gives three exercises tiles and motion, and leaves their score alone` |
+| TC-0260 | Ohne Spielmodus gibt es weder Kacheln noch Bewegung; bei reduzierter Bewegung bleiben die Kacheln und stehen still (#2876) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0256, TC-0257, TC-0258, TC-0259, TC-0260: game mode gives three exercises tiles and motion, and leaves their score alone` |
 
 ### Juice-Paket (#2874, nur bei aktivem Spielmodus) (TS-0038)
 
