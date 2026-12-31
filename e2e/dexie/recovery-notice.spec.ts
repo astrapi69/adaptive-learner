@@ -11,6 +11,7 @@ import { readAlb } from "../helpers/alb";
 import {
   JA,
   ZH,
+  activeCards,
   cards,
   firstText,
   learnCorrectedSets,
@@ -78,7 +79,7 @@ test("TC-0667, TC-0668, TC-0670, TC-0674: the notice counts the old cards per se
   await expect(setRow(page, JA)).toHaveCount(0);
 });
 
-test("TC-0669: a backup from before brings the old cards and the notice back", async ({
+test("TC-0669, TC-0675: a backup from before brings the old cards and the notice back", async ({
   page,
 }) => {
   await learnCorrectedSets(page);
@@ -121,6 +122,29 @@ test("TC-0669: a backup from before brings the old cards and the notice back", a
 
   await openDashboard(page);
   await expect(setRow(page, JA)).toContainText(/1 betroffene/);
+  await page.getByTestId(`recovery-restore-${JA}`).click();
+  await expect(notice(page)).toHaveCount(0);
+  await openDashboard(page);
+  await expect(notice(page)).toHaveCount(0);
+  expect(await activeCards(page, JA)).toEqual(
+    [FIRST_CARD, `${HELLO} x2`].sort(),
+  );
+});
+
+test("an item missed again after the correction keeps its new card, the old one is archived (#4424)", async ({
+  page,
+}) => {
+  await learnCorrectedSets(page);
+  await seedCards(page, JA, [firstText(HELLO), HELLO]);
+  await openDashboard(page);
+  await page.getByTestId(`recovery-restore-${JA}`).click();
+  await expect(notice(page)).toHaveCount(0);
+  await openDashboard(page);
+  await expect(notice(page)).toHaveCount(0);
+  expect(await activeCards(page, JA)).toEqual(
+    [FIRST_CARD, `${HELLO} x3`].sort(),
+  );
+  expect(await cards(page, JA)).toContain(`${firstText(HELLO)} x2`);
 });
 
 test("TC-0672, TC-1076: cards the lesson no longer has are counted and left alone", async ({

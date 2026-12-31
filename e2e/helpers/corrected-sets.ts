@@ -212,6 +212,7 @@ export async function seedCards(
       exerciseId,
       key,
       "target_to_source",
+      real.run_id ?? 1,
     ].join("#"),
     exercise_id: exerciseId,
     element_key: key,
@@ -240,9 +241,18 @@ export async function seedCards(
 }
 
 /** The set's cards as ``key x errors``, sorted; one entry per row. */
-export async function cards(page: Page, setId: string): Promise<string[]> {
+export async function cards(
+  page: Page,
+  setId: string,
+  onlyActive = false,
+): Promise<string[]> {
   return (await readTable(page, "elementErrors"))
-    .filter((row) => row.set_id === setId)
+    .filter((row) => row.set_id === setId && !(onlyActive && row.retired_at))
     .map((row) => `${row.element_key} x${row.error_count}`)
     .sort();
+}
+
+/** Like {@link cards}, without the archived ones. */
+export function activeCards(page: Page, setId: string): Promise<string[]> {
+  return cards(page, setId, true);
 }

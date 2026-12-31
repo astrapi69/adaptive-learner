@@ -384,47 +384,26 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0091 Restore: Repetition Progress After ja/ko/zh Correction (#2161)
 
-> TC-0667 to TC-0674, TC-0677, TC-1076 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0667 to TC-0675, TC-0677, TC-1076 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 > Location: Dashboard (Overview). Background: the three A1 sets Japanese, Korean
 > and Chinese were re-published in July 2026 with a transliteration fix that
 > changed the answer text of 172 review items (66 ja / 58 ko / 48 zh). Review
 > cards are keyed by the answer text, so cards already created for the changed
-> items quietly fell out of scheduling. Check in BOTH storage modes. Only these
-> three sets are affected; all other sets are untouched.
+> items quietly fell out of scheduling. Only these three sets are affected; all
+> other sets are untouched.
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0666 | Setup: learn one of the sets (ja/ko/zh A1) in the OLD version and create a few review cards, then move it to the corrected version (or seed test data with the old answer keys). | | | |
-| TC-0675 | Backup behavior: import a backup taken BEFORE recovery -> the old (orphaned) keys are back, the notice reappears and can be applied again. | | | |
 | TC-0676 | iOS standalone (PWA): same flow, notice + both actions work. | | | |
 
-#### TS-0092 State Restoration (Prerequisite for Test)
+#### TS-0092 Old, Real Learning Data on the Phone
 
-> Hint appears only if affected review cards in own data. Restoration path needs access to memory contents (dev tools), and that is NOT possible in iOS standalone mode: needs Safari Web Inspector on a Mac, QA computer runs Ubuntu. Therefore platform rule:
->
-> - Generated state created and checked on DESKTOP (app in browser, dev tools available).
-> - On PHONE (iOS standalone) ONLY checked if real affected data present.
-
-**First check (two-stage):**
+> Normal use no longer creates old cards, and they cannot be reproduced on an iPhone. So the phone is only checked when real old data is there; otherwise the case stays open and is noted as such.
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0678 | **[MOBILE] Old review cards for Japanese, Korean or Chinese**<br>This case only works with old, real learning data. If you have none on your phone, leave it out.<br>You need: a phone on which you learned with one of these three sets (A1) before it was corrected.<br>1. Open the "Dashboard". If there is no notice "Restore review progress for corrected lessons", the case ends here.<br>2. Tap "Export backup" in the notice.<br>3. Tap "Relink review cards". | after 1: The notice names how many cards are affected.<br>after 2: "Backup saved" and the name of the file.<br>after 3: The app says how many cards were relinked. The next time you open it, the notice is gone.<br>Automated: `frontend/src/lib/content/recovery/jkz-recovery.test.ts` (matching old cards).<br>By hand only: real old data on a phone. | | |
-| TC-0679 | If no notice shows on the phone, the check moves to the DESKTOP; produce the state there. An orphaned entry can no longer be created through normal use (the corrected version already emits the new key), so this step needs developer tools (marked as such): | | | |
-| TC-0680 | Take a backup (Settings -> Data -> Export backup) so the starting state is restorable. | | | |
-| TC-0681 | Learn Japanese A1, lesson "01-begruessungen", the matching exercise (ex-match-begruessung) once and answer "こんにちは" wrong on purpose -> a review card is created on the NEW key "こんにちは (konnichiwa)". | | | |
-| TC-0682 | [Developer tools] Reset that card's key to the old form "こんにちは" (makes it orphaned): - Server mode (SQLite at ~/.local/share/adaptive_learner/adaptive_learner.db), one row: `UPDATE element_errors SET element_key='こんにちは' WHERE set_id='ja-a1-from-de' AND lesson_id='01-begruessungen.json' AND exercise_id='ex-match-begruessung' AND element_key='こんにちは (konnichiwa)';` - Dexie mode (browser DevTools -> Application -> IndexedDB -> elementErrors): delete the new-key row and re-add it, replacing only the key segment "こんにちは (konnichiwa)" with "こんにちは" in both the `element_key` field and the `id` key (leave every other segment, including direction, unchanged). | | | |
-| TC-0683 | Reload the Dashboard -> the notice appears (1 affected card, Japanese A1). | | | |
-
-**Way back (test repeatable, no traces):**
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0684 | After the test, import the backup taken in step 1 (Settings -> Data -> Import) -> exact starting state, no traces. | | | |
-| TC-0685 | [Developer tools] Or reverse the UPDATE (server) / set the test row back to the new key (Dexie). | | | |
-
-> Not covered: If state only generated and checked on desktop, hint behavior in iOS standalone remains UNPROVEN (creation there impossible without Mac Web Inspector). That's an acceptable result, but explicitly noted as open, not silently equated with desktop result.
 
 ### TS-0098 Social Sharing (visual + native)
 

@@ -154,17 +154,26 @@ async function cachedLessonsOf(
   return lessons;
 }
 
-/** Retire the active rows the remap left on a text key: their stable_id row
- *  exists already. Returns how many were retired. */
-async function retireSuperseded(
+/**
+ * Retire the active rows a remap left on their old key because a row with the
+ * new key exists already.
+ *
+ * @param includeMastered also retire mastered rows. They are out of
+ *   scheduling anyway, so only a caller that reads them asks for it.
+ * @returns how many were retired.
+ * @example
+ * if (skipped > 0) await retireSuperseded(userId, setId, remaps);
+ */
+export async function retireSuperseded(
   userId: string,
   setId: string,
   remaps: readonly ElementKeyRemap[],
+  { includeMastered = false }: { includeMastered?: boolean } = {},
 ): Promise<number> {
   const storage = getStorage();
   const rows = await storage.elementErrors.list(userId, {
     setId,
-    includeMastered: false,
+    includeMastered,
   });
   const stale = rows
     .filter(
