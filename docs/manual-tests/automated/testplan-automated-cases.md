@@ -799,4 +799,5 @@ Der Plan für Menschen beginnt [hier](../testplan-adaptive-learner.md).
 
 | TC | Was geprüft wird | Test |
 |----|----|----|
+| TC-0559 | Pausieren oder Abbrechen einer Lektion führt auf die Set-Seite mit der Lektionsliste (#2811, #4432) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0559: ${name} a lesson leads to the set page (#4432)` |
 | TC-0560 | „Verlassen“ nach der Zusammenfassung führt auf die Set-Seite, wo die Lektion als abgeschlossen markiert ist (#2811) | `e2e/dexie/set-navigation.spec.ts` :: `TC-0560: leaving the summary leads to the set page, with the lesson marked as done` |

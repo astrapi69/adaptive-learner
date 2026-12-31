@@ -17,8 +17,9 @@ import { describe, expect, it, vi } from "vitest";
 import { useLessonFlowControl } from "./useLessonFlowControl";
 import type { LessonProgress } from "../../../storage/types";
 
+const navigateMock = vi.hoisted(() => vi.fn());
 vi.mock("react-router", () => ({
-  useNavigate: () => vi.fn(),
+  useNavigate: () => navigateMock,
 }));
 vi.mock("../../ui/useI18n", () => ({
   useI18n: () => ({ t: (_key: string, fallback: string) => fallback }),
@@ -44,6 +45,7 @@ function renderFlow(
       markRestarted: vi.fn().mockResolvedValue(undefined),
       autosave: vi.fn().mockResolvedValue(undefined),
       goToStep: vi.fn(),
+      exitTo: "/content/set/fr-a1",
       ...over,
     }),
   );
@@ -237,6 +239,7 @@ describe("the resume choice belongs to one lesson (#3361)", () => {
         markRestarted: vi.fn().mockResolvedValue(undefined),
         autosave: vi.fn().mockResolvedValue(undefined),
         goToStep: vi.fn(),
+        exitTo: "/content/set/fr-a1",
       }),
     );
     expect(result.current.showResumePrompt).toBe(true);
@@ -325,6 +328,7 @@ describe("a run from another mode does not continue as an exam (#3742)", () => {
           markRestarted: vi.fn().mockResolvedValue(undefined),
           autosave: vi.fn().mockResolvedValue(undefined),
           goToStep: vi.fn(),
+          exitTo: "/content/set/fr-a1",
         }),
       { initialProps: { progress: current } },
     );
@@ -419,5 +423,17 @@ describe("the mode stays switchable until the run's first answer (#3746)", () =>
     });
     expect(result.current.isInProgress).toBe(true);
     expect(result.current.modeLocked).toBe(false);
+  });
+});
+
+describe("useLessonFlowControl exit target (#4432)", () => {
+  it.each([
+    ["pausing", "handlePauseFromDialog"],
+    ["abandoning", "handleAbandonFromDialog"],
+  ] as const)("%s leads to the given route", async (_name, handler) => {
+    navigateMock.mockClear();
+    const { result } = renderFlow({ progress: progress("in_progress") });
+    await act(() => result.current[handler]());
+    expect(navigateMock.mock.calls).toEqual([["/content/set/fr-a1"]]);
   });
 });
