@@ -16,6 +16,12 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
+  adaptive-learner#4424:
+    summary: "the notice about corrected lessons stays after relinking"
+    waits: nothing
+    detail: "The change is in #4421, not merged yet."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4421
+    checked: 2026-12-31
   adaptive-learner#4386:
     summary: "topic, goal, timeframe and minutes per day cannot be changed after onboarding"
     waits: nothing
@@ -61,9 +67,9 @@ issues:
   adaptive-learner#4313:
     summary: "pinned tests, the rest: class strings, tuning values, ids that are gone"
     waits: nothing
-    detail: "Follow-up of the audit #4304; the issue lists each finding with its fix. Fix a finding when its file is touched anyway."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4313
-    checked: 2026-12-26
+    detail: "Follow-up of the audit #4304; the issue lists each finding with its fix. #4423 works on it, not merged yet."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4423
+    checked: 2026-12-31
   adaptive-learner#3875:
     summary: "ER diagrams need a zoom and pan viewer instead of horizontal scroll"
     waits: decision
@@ -157,10 +163,10 @@ issues:
 
   alc-books#65:
     summary: "lessons above 18 minutes: check the estimate, then shorten"
-    waits: nothing
-    detail: "Check the estimate first, then shorten; split only once the learners' progress is settled; a justification only after an app release that knows the field."
-    evidence: https://github.com/astrapi69/alc-books/issues/65
-    checked: 2026-12-26
+    waits: decision
+    detail: "Pull request #66 there is open and green: lessons 4 and 7 fit 18 minutes, chapters 8, 9, 10 and 12 are split into two or three lessons as decided on 2026-12-31, and no lesson is above 18 minutes. The repository is not on the relevance list, so the merge is the owner's."
+    evidence: https://github.com/astrapi69/alc-books/pull/66
+    checked: 2026-12-31
 
   learn-content-engine#298:
     summary: "dev dependency updates, the vitest major as its own pull request"
