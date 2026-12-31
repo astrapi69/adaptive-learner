@@ -86,7 +86,11 @@ Der Plan für Menschen beginnt [hier](../testplan-adaptive-learner.md).
 
 | TC | Was geprüft wird | Test |
 |----|----|----|
+| TC-0180 | Die Details zum Spielmodus zeigen den Lernbegleiter in fünf Farbwelten samt Hinweis (#2861) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0180, TC-0181, TC-0182, TC-0184: five variants say how they unlock, a choice stays, and gold costs 250 XP with a second click` |
+| TC-0181 | Ein neuer Lernender kann nur die erste Farbwelt wählen, die anderen nennen ihre Bedingung (#2861) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0180, TC-0181, TC-0182, TC-0184: five variants say how they unlock, a choice stays, and gold costs 250 XP with a second click` |
+| TC-0182 | Ab Level 3 ist die zweite Farbwelt wählbar, und die Wahl bleibt nach dem Neuladen (#2861) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0180, TC-0181, TC-0182, TC-0184: five variants say how they unlock, a choice stays, and gold costs 250 XP with a second click` |
 | TC-0183 | Beim Wechsel der Variante färbt sich die Figur in der offenen Lektion sofort um (#2861) | `frontend/src/components/lesson/mascot/LessonMascot.test.tsx` :: `re-renders live when the variant changes (#2861)` |
+| TC-0184 | Gold kostet 250 XP mit einem zweiten Klick, ist sofort gewählt und bleibt (#2861) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0180, TC-0181, TC-0182, TC-0184: five variants say how they unlock, a choice stays, and gold costs 250 XP with a second click` |
 
 ### Spielmodus-Sounds (#2875) (TS-0027)
 
@@ -136,21 +140,33 @@ Der Plan für Menschen beginnt [hier](../testplan-adaptive-learner.md).
 | TC | Was geprüft wird | Test |
 |----|----|----|
 | TC-0210 | Die Arcade ist anfangs an und ihre Zahlenfelder halten ihre Grenzen ein (#2959, #2887) | `frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `renders the switch ON by default with editable snake/memory/simon fields`<br>`frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `disabling persists and disables the number inputs`<br>`frontend/src/lib/learning/playful/playfulArcadePref.test.ts` :: `clamps: %s` |
+| TC-0211 | Die Karte auf dem Dashboard öffnet die Arcade; ist ein Schalter aus, nennen Karte und Seite ihn und führen in die Einstellungen (#2887, #3216) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0211: the dashboard card and the notice name the switch that is off` |
 | TC-0212 | Lern-Memory nutzt heruntergeladene Sets, wählt das zuletzt gelernte vor und zählt die Versuche (#2887, #2899) | `frontend/src/pages/arcade/MemoryGame.test.tsx` :: `loads cached sets only and renders two cards per pair`<br>`frontend/src/pages/arcade/MemoryGame.test.tsx` :: `preselects the most recently learned cached set, not the first`<br>`frontend/src/pages/arcade/MemoryGame.test.tsx` :: `an anonymous run keeps the first cached set`<br>`frontend/src/pages/arcade/MemoryGame.test.tsx` :: `revealing a pair locks it and advances the progress`<br>`frontend/src/pages/arcade/MemoryGame.test.tsx` :: `matching every pair shows the win message with the try count`<br>`frontend/src/lib/arcade/memory.test.ts` :: `a mismatch stays visible until the next reveal clears it` |
+| TC-0213 | Snake kostet 200 XP mit einem zweiten Klick, bleibt mit zu wenig XP gesperrt und nach dem Neuladen freigeschaltet (#2887) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0213, TC-0217, TC-0221: the locked games cost 100, 200 and 300 XP, paid with a second click, or one ticket for a round` |
+| TC-0214 | Snake gehorcht Pfeilen, Buchstaben und Wischgesten; Pause hält es an, Futter macht es länger, eine Wand oder das Ende der Zeit beendet die Runde, und der Bestwert bleibt (#2887) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0214, TC-0215: arrows, letters and swipes steer, pause holds the clock, food grows, walls and time end the round, the best score stays, no XP` |
+| TC-0215 | Eine gewonnene Runde Snake bringt keine XP (#2887) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0214, TC-0215: arrows, letters and swipes steer, pause holds the clock, food grows, walls and time end the round, the best score stays, no XP` |
+| TC-0216 | Bei reduzierter Bewegung animieren weder Snake noch das Memory (#2887) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0216: with reduced motion neither game moves a card or a field` |
 
 ### Arcade: TicTacToe (#2906, 100-XP-Freischaltung) (TS-0032)
 
 | TC | Was geprüft wird | Test |
 |----|----|----|
+| TC-0217 | Tic-Tac-Toe steht zwischen Memory und Snake und kostet 100 XP oder ein Ticket (#2906) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0213, TC-0217, TC-0221: the locked games cost 100, 200 and 300 XP, paid with a second click, or one ticket for a round` |
 | TC-0218 | Bei Tic-Tac-Toe setzt die App nach kurzer Pause ihr O und belegte Felder sind gesperrt (#2906) | `frontend/src/pages/arcade/TicTacToeGame.test.tsx` :: `places X, shows the thinking beat, then the AI's O lands`<br>`frontend/src/pages/arcade/TicTacToeGame.test.tsx` :: `occupied cells and the AI turn are disabled` |
+| TC-0219 | Die App ist schlagbar, und die Gewinnreihe wird hervorgehoben (#2906) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0219, TC-0220: it can be won, lost and drawn, ends with a restart and gives no XP` |
+| TC-0220 | Eine verlorene oder unentschiedene Runde endet mit „Neu starten“, und keine Runde bringt XP (#2906) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0219, TC-0220: it can be won, lost and drawn, ends with a restart and gives no XP` |
 
 ### Arcade: Simon (#2907, 300-XP-Freischaltung) (TS-0033)
 
 | TC | Was geprüft wird | Test |
 |----|----|----|
+| TC-0221 | Simon steht nach Snake und kostet 300 XP oder ein Ticket (#2907) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0213, TC-0217, TC-0221: the locked games cost 100, 200 and 300 XP, paid with a second click, or one ticket for a round` |
 | TC-0222 | Das Farbspiel zeigt erst die Folge Feld für Feld und gibt dann die Felder frei | `frontend/src/pages/arcade/SimonGame.test.tsx` :: `plays the sequence back, then the right pad wins at the target`<br>`frontend/src/lib/arcade/simon.test.ts` :: `plays a longer sequence pad by pad before the input opens` |
 | TC-0223 | Eine richtige Eingabe verlängert die Farbfolge um ein Feld und spielt sie neu ab | `frontend/src/pages/arcade/SimonGame.test.tsx` :: `a completed round grows the sequence and replays it`<br>`frontend/src/lib/arcade/simon.test.ts` :: `extends the sequence with the injected rand after a full round` |
+| TC-0224 | Ein falsches Feld beendet die Runde mit der erreichten Länge, die Ziellänge gewinnt, ohne XP (#2907) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0224, TC-0227: a wrong field ends with the reached length, the target length wins, without XP and without movement` |
+| TC-0225 | Mit Sounds hat jedes Feld seinen eigenen Ton, ohne bleibt das Spiel stumm (#2907) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0225: each field has its own tone when sounds are on, and none when they are off` |
 | TC-0226 | Die Simon-Ziellänge bleibt zwischen 5 und 15 und ist ohne Arcade gesperrt (#2959) | `frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `clamps and persists the number settings`<br>`frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `disabling persists and disables the number inputs`<br>`frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `renders the switch ON by default with editable snake/memory/simon fields`<br>`frontend/src/lib/learning/playful/playfulArcadePref.test.ts` :: `clamps: %s` |
+| TC-0227 | Bei reduzierter Bewegung wechselt ein Feld, ohne größer zu werden (#2907) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0224, TC-0227: a wrong field ends with the reached length, the target length wins, without XP and without movement` |
 
 ### Blitzrunden (#2888, Standard an, nur im Spielmodus) (TS-0034)
 
