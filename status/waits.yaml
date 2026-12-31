@@ -116,3 +116,9 @@ issues:
     detail: "The pattern-drill pull request (#269 there, merged 2026-12-31) changed the copy; the same change has to go into the owner, the template."
     evidence: https://github.com/astrapi69/adaptive-learner-content/issues/274
     checked: 2026-12-31
+  adaptive-learner#4447:
+    summary: "one game ticket buys any number of rounds in the arcade"
+    waits: nothing
+    detail: "Found while the arcade's manual cases became tests (#4446); the fix follows in its own pull request."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4447
+    checked: 2026-12-31
