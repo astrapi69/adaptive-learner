@@ -297,7 +297,9 @@ export default function LessonSummary({
   // (stars + first-attempt + streak multiplier), so the "+N XP"
   // shown here matches what was credited. The streak is the one
   // async input; it defaults to 0 (no multiplier) for an anonymous
-  // run or an unreachable read, and refines once fetched.
+  // run or an unreachable read, and refines once fetched. Read again
+  // once the lesson is completed: that write makes today a learning
+  // day, and its XP already carry today's streak bonus (#4441).
   const [streakDays, setStreakDays] = useState(0);
   // #1073 — the learner's level + total XP for the share card. Both default
   // to undefined (no level line on the card) for an anonymous / unreachable
@@ -336,7 +338,7 @@ export default function LessonSummary({
     return () => {
       cancelled = true;
     };
-  }, [userId]);
+  }, [userId, isCompleted]);
 
   const xpGain = useMemo(() => {
     if (total <= 0) return 0;

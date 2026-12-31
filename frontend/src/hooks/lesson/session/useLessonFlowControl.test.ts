@@ -389,6 +389,58 @@ describe("an exam is one sitting (#3750)", () => {
   });
 });
 
+describe("a fresh exam is not taken for a reopened one (#4440)", () => {
+  type FlowProps = Pick<
+    Parameters<typeof useLessonFlowControl>[0],
+    "status" | "progress"
+  >;
+  const firstAnswer = {
+    status: "in_progress",
+    lesson_mode: "exam",
+    step_results: { "ex-1": { correct: 1, total: 1 } },
+    source: "s",
+    set_id: "set",
+    lesson_filename: "01.json",
+  } as unknown as LessonProgress;
+
+  function openFreshExam() {
+    const initialProps: FlowProps = { status: "loading", progress: null };
+    const view = renderHook(
+      (props: FlowProps) =>
+        useLessonFlowControl({
+          ...props,
+          lessonMode: "exam",
+          markPaused: vi.fn().mockResolvedValue(undefined),
+          markAbandoned: vi.fn().mockResolvedValue(undefined),
+          markResumed: vi.fn().mockResolvedValue(undefined),
+          markRestarted: vi.fn().mockResolvedValue(undefined),
+          autosave: vi.fn().mockResolvedValue(undefined),
+          goToStep: vi.fn(),
+          exitTo: "/content/set/fr-a1",
+        }),
+      { initialProps },
+    );
+    view.rerender({ status: "ready", progress: null });
+    view.rerender({ status: "ready", progress: firstAnswer });
+    return view;
+  }
+
+  it("the first answer creates the row and shows no prompt", () => {
+    const { result } = openFreshExam();
+    expect(result.current.showResumePrompt).toBe(false);
+    expect(result.current.resumeBlocked).toBeNull();
+  });
+
+  it("the next lesson's open exam still asks", () => {
+    const { result, rerender } = openFreshExam();
+    const next = { ...firstAnswer, lesson_filename: "02.json" };
+    rerender({ status: "loading", progress: firstAnswer });
+    rerender({ status: "ready", progress: next });
+    expect(result.current.resumeBlocked).toBe("exam_single_sitting");
+    expect(result.current.showResumePrompt).toBe(true);
+  });
+});
+
 describe("the mode stays switchable until the run's first answer (#3746)", () => {
   function row(
     status: LessonProgress["status"],
