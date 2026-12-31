@@ -107,14 +107,10 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 #### TS-0026 Maskottchen-Varianten (#2861, Farbwelten des Lernfunke)
 
-> TC-0183 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0180 bis TC-0184 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0180 | Settings -> Lernen -> Spielmodus -> Details (aufgeklappt, siehe Vorbereitungsschritt #2959), Block "XP und Maskottchen": die Zeile "Maskottchen-Variante" mit fünf Mini-Figuren (Funke, Ozean, Wald, Geist, Gold) samt Hinweistext | | | |
-| TC-0181 | Frischer Account (Level 1, keine Abzeichen, 0 XP) | Nur Funke wählbar; Ozean „Ab Level 3", Wald „Ab Level 7", Geist „Benötigt das Abzeichen: Erste Sitzung", Gold mit „250 XP"-Knopf (deaktiviert, solange die XP nicht reichen) | | |
-| TC-0182 | Mit Level 3+ | Ozean anklickbar; Auswahl bleibt nach Reload erhalten (Markierungsring an der gewählten Variante) | | |
-| TC-0184 | Gold-Kauf mit ausreichend XP | Erster Klick zeigt „Bestätigen", zweiter Klick zieht 250 XP ab (XP-Anzeige oben aktualisiert sich), Variante ist gewählt und dauerhaft freigeschaltet | | |
 | TC-0185 | Backup-Roundtrip | Export -> Wipe -> Import stellt gewählte und gekaufte Varianten wieder her (beide Speicher-Modi) | | |
 
 #### TS-0027 Spielmodus-Sounds (#2875)
@@ -124,39 +120,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0189 | Sounds an, globale Töne AUS | Richtige Antwort klingt (Ton steigt mit der Serie hörbar an), falsche Antwort dumpfer Ton, Checkpoint-Jingle beim Überschreiten, Fanfare beim Lektionsabschluss; Lautstärke folgt dem bestehenden Regler | | |
-
-#### TS-0031 Arcade-Minispiele (#2887, Standard an, nur im Spielmodus)
-
-> TC-0210, TC-0212 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0211 | Spielmodus an | Auf dem Dashboard erscheint die Arcade-Karte; „Zur Arcade" öffnet die Spieleliste. Spielmodus an und Arcade-Schalter aus: die Karte bleibt, ohne Knopf, mit einem Hinweis, der den Arcade-Schalter nennt, und Link in die Einstellungen (#3216 Punkt 2). Spielmodus aus: keine Arcade-Karte. Ein direkter Aufruf von /arcade zeigt einen Hinweis, der den ausgeschalteten Schalter nennt (Spielmodus aus, oder Spielmodus an und Arcade-Schalter aus), mit Link in die Einstellungen (#3216) | | |
-| TC-0213 | Snake (gesperrt) | Auf der Spielkarte steht „Für 200 XP freischalten"; mit zu wenig XP ist der Knopf gesperrt (Tooltip); der Kauf braucht ZWEI Klicks (Bestätigungstext), zieht 200 XP ab (Kopfzeilen-XP sinken) und Snake wird dauerhaft spielbar (bleibt nach Reload freigeschaltet und reist im Backup mit) | | |
-| TC-0214 | Snake spielen | Steuerung mit Pfeiltasten/WASD UND Wischgesten; Pause hält Uhr und Schlange an; Futter macht die Schlange länger (+1 Punkt); Wand oder eigener Körper beendet die Runde; Ablauf der Rundenzeit zeigt das Ergebnis (gewonnen ab 5 Punkten); der lokale Bestwert erscheint als reine Anzeige | | |
-| TC-0215 | Spiele vergeben KEINE XP | Kopfzeilen-XP unverändert nach einer gewonnenen Runde | | |
-| TC-0216 | Reduzierte Bewegung im System | Keine Flip-/Blinkeffekte in beiden Spielen | | |
-
-#### TS-0032 Arcade: TicTacToe (#2906, 100-XP-Freischaltung)
-
-> TC-0218 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0217 | Arcade-Spieleliste | Tic-Tac-Toe erscheint zwischen Lern-Memory und Snake, gesperrt mit „Für 100 XP freischalten" (zweistufige Bestätigung wie bei Snake); ein Ticket spielt eine Runde ohne Kauf | | |
-| TC-0219 | Die KI ist schlagbar | Sie blockt nicht jede Gewinnchance - über mehrere Runden lässt sich gewinnen (drei in einer Reihe hervorgehoben, freundliche Gewinn-Meldung) | | |
-| TC-0220 | Verlieren und Unentschieden | Enden freundlich mit „Neu starten"; keine XP-Vergabe durch das Spiel | | |
-
-#### TS-0033 Arcade: Simon (#2907, 300-XP-Freischaltung)
-
-> TC-0222, TC-0223, TC-0226 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0221 | Arcade-Spieleliste | Simon erscheint nach Snake, gesperrt mit „Für 300 XP freischalten" (zweistufige Bestätigung); ein Ticket spielt eine Runde ohne Kauf | | |
-| TC-0224 | Falsche Eingabe | Endet freundlich mit der erreichten Länge und „Neu starten"; das Erreichen der Ziellänge gewinnt die Runde; keine XP-Vergabe durch das Spiel | | |
-| TC-0225 | Töne | Mit aktiviertem Töne- oder Spielmodus-Sounds-Schalter klingt jedes Feld mit eigenem Ton (Wiedergabe und Eingabe); ohne Opt-in bleibt das Spiel stumm und voll spielbar | | |
-| TC-0227 | Reduzierte Bewegung im System | Felder wechseln nur den Zustand (Ring/Helligkeit), kein Aufblink-/Skalier-Effekt | | |
 
 #### TS-0034 Blitzrunden (#2888, Standard an, nur im Spielmodus)
 

@@ -107,14 +107,10 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 #### TS-0026 Mascot Variants (#2861, color worlds of Learning Spark)
 
-> TC-0183 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0180 to TC-0184 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0180 | Settings -> Learning -> Game mode -> details (unfolded, see the preparation step #2959), "XP and mascot" block: the "Mascot variant" row with five mini figures (Spark, Ocean, Forest, Ghost, Gold) plus a hint text | | | |
-| TC-0181 | Fresh account (level 1, no badges, 0 XP): only Spark selectable; Ocean "From level 3", Forest "From level 7", Ghost "Needs the badge: First session", Gold with a "250 XP" button (disabled while XP is insufficient) | | | |
-| TC-0182 | At level 3+: Ocean clickable; the choice survives a reload (highlight ring on the selected variant) | | | |
-| TC-0184 | Gold purchase with enough XP: first click shows "Confirm", the second deducts 250 XP (the header XP badge updates), the variant is selected and permanently unlocked | | | |
 | TC-0185 | Backup round-trip: export -> wipe -> import restores selected and purchased variants (both storage modes) | | | |
 
 #### TS-0027 Game Mode Sounds (#2875)
@@ -124,39 +120,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0189 | Sounds on, global sounds OFF: a correct answer plays a tone (audibly rising with the streak), a wrong answer a low thud, a checkpoint jingle on crossing, a fanfare on lesson completion; volume follows the existing slider | | | |
-
-#### TS-0031 Arcade Mini-Games (#2887, default on, only in game mode)
-
-> TC-0210, TC-0212 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0211 | Game mode on: the arcade card appears on the dashboard; "To the arcade" opens the game list. Game mode on and arcade switch off: the card stays, without the button, with a notice naming the arcade switch and a link to the settings (#3216 point 2). Game mode off: no arcade card at all. Visiting /arcade directly shows a notice naming the switch that is off (game mode off, or game mode on and arcade switch off), with a link to the settings (#3216) | | | |
-| TC-0213 | Snake (locked): the game card offers "Unlock for 200 XP"; with too little XP the button is disabled (tooltip); the purchase takes TWO clicks (confirm text), deducts 200 XP (header XP drops) and Snake stays playable permanently (survives a reload and rides the backup) | | | |
-| TC-0214 | Playing Snake: arrow keys/WASD AND swipe gestures steer; pause halts clock and snake; food grows the snake (+1 point); wall or own body ends the round; the round clock running out shows the result (won from 5 points); the local best score is display-only | | | |
-| TC-0215 | Games award NO XP (header XP unchanged after a won round) | | | |
-| TC-0216 | Reduced motion in the system: no flip/flash effects in either game | | | |
-
-#### TS-0032 Arcade: TicTacToe (#2906, 100-XP unlock)
-
-> TC-0218 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0217 | Arcade game list: Tic-Tac-Toe appears between Learn Memory and Snake, locked behind "Unlock for 100 XP" (two-step confirm as with Snake); a ticket plays one round without the purchase | | | |
-| TC-0219 | The AI is beatable: it does not block every winning chance - over a few rounds you can win (three in a row highlighted, friendly win message) | | | |
-| TC-0220 | Losing and a draw end friendly with "Restart"; the game awards no XP | | | |
-
-#### TS-0033 Arcade: Simon (#2907, 300-XP unlock)
-
-> TC-0222, TC-0223, TC-0226 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0221 | Arcade game list: Simon appears after Snake, locked behind "Unlock for 300 XP" (two-step confirm); a ticket plays one round without the purchase | | | |
-| TC-0224 | A wrong input ends friendly with the reached length and "Restart"; reaching the target length wins the round; the game awards no XP | | | |
-| TC-0225 | Sounds: with the sounds or game-mode-sounds switch on, each field plays its own tone (playback and input); without the opt-in the game stays silent and fully playable | | | |
-| TC-0227 | Reduced motion in the system: fields only change state (ring/brightness), no flash/scale effect | | | |
 
 #### TS-0034 Blitz Rounds (#2888, default on, only in game mode)
 
