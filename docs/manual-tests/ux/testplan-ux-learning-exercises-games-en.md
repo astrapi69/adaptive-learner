@@ -170,17 +170,10 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 #### TS-0035 Game Tickets (#2889, default on, only in game mode)
 
-> TC-0236, TC-0238, TC-0240, TC-0241, TC-0245, TC-0246 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0236 to TC-0247, TC-0913 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0237 | Finishing a lesson with a perfect score: the summary shows the ticket banner ("Reward unlocked ...") with a "Play now" button leading to the arcade | | | |
-| TC-0239 | Hearts active (#2878) and a run finished without losing one: one more ticket (perfect score + all hearts = 2 tickets) | | | |
-| TC-0242 | Revisiting the summary of an already-completed lesson: NO new ticket (no farming); "Practice again" with a fresh perfect run earns normally | | | |
-| TC-0913 | Ticket and arcade switches on, a lesson with one mistake: instead of the banner the summary shows the line "No ticket this time" with the rule (no mistakes or all hearts); revisiting a completed lesson says "already completed", a full balance names the maximum; with the ticket or the arcade switch off no such line appears (#3216) | | | |
-| TC-0243 | The correction round and retry-errors award no tickets; a run corrected after the fact never counts as a perfect score | | | |
-| TC-0244 | Exam mode: a perfect score earns the ticket by the same rule | | | |
-| TC-0247 | Ticket switch off: the arcade offers only the XP purchase / existing unlocks | | | |
 | TC-0248 | Backup export > wipe > import: the ticket balance survives the round-trip (localStorage snapshot) | | | |
 
 #### TS-0036 Bonus Lessons (#2890, default on, only in game mode)
@@ -203,18 +196,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0258 | Matching exercise: a freshly formed pair "snaps" together with a pop on both tiles; after checking, correct pairs hop briefly; tapping a pair selects it for re-pairing (#3237), as in the classic mode | | | |
 | TC-0259 | Behaviour unchanged: selection, checking, score and resolution are identical to normal mode in all three exercise types | | | |
 | TC-0260 | Game mode off: classic lists/chips/tiles without the game look; reduced motion in the system: the shapes stay, all hop/pop animations are suppressed | | | |
-
-#### TS-0038 Juice Package (#2874, only with active game mode)
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0261 | Play a lesson, two correct answers in a row: the streak chip (flame + "x2") appears next to the progress bar and hops on every further correct answer ("x3", "x4", ...) | | | |
-| TC-0262 | Wrong answer: the chip disappears (streak broken); the next two correct answers rebuild it | | | |
-| TC-0263 | Correct answer: a "+1" floats off the check mark and fades; the check hops briefly; on a wrong answer the X shakes | | | |
-| TC-0264 | Lesson with at least 3 steps: two checkpoint dots at 1/3 and 2/3 on the progress bar; crossing one lights it up in the accent color (small pop) | | | |
-| TC-0265 | Summary: instead of the live chip, "Best streak: N" is shown (from streak 2; no chip without a real streak) | | | |
-| TC-0266 | Exam mode + game mode: no chip, no "+1", no per-answer checkpoint celebration (no immediate feedback) | | | |
-| TC-0267 | Game mode off: none of this appears; reduced motion in the system: chip/dots render without animation, the "+1" stays invisible (pure motion decoration) | | | |
 
 ## 4. Reporting Results
 

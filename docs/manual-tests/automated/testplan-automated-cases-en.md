@@ -167,11 +167,18 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC | What is checked | Test |
 |----|----|----|
 | TC-0236 | Game tickets start on and their maximum stays between 1 and 10 (#2959, #2889) | `frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `renders the switch ON by default with an editable cap of 5`<br>`frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `disabling persists and disables the cap input`<br>`frontend/src/lib/learning/playful/playfulTicketsPref.test.ts` :: `clamps below to 1`<br>`frontend/src/lib/learning/playful/playfulTicketsPref.test.ts` :: `clamps above to 10` |
+| TC-0237 | A lesson without a mistake brings a ticket, and "Play now" leads to the arcade (#2889) | `e2e/dexie/game-rewards.spec.ts` :: `TC-0237, TC-0239, TC-0242: tickets for a perfect run and for all hearts, none for a second look` |
 | TC-0238 | With the arcade off there is no ticket and no banner, switched on both return (#3029) | `frontend/src/components/lesson/summary/SummaryTicketReward.test.tsx` :: `renders nothing while the arcade switch is off (#3029)`<br>`frontend/src/components/lesson/summary/SummaryTicketReward.test.tsx` :: `the arcade switch round-trips: off hides, on brings it back (#3029)`<br>`frontend/src/components/lesson/summary/SummaryTicketReward.test.tsx` :: `a full-score run banks one ticket and shows the banner` |
+| TC-0239 | A perfect run with all hearts brings two tickets (#2889, #2878) | `e2e/dexie/game-rewards.spec.ts` :: `TC-0237, TC-0239, TC-0242: tickets for a perfect run and for all hearts, none for a second look` |
 | TC-0240 | A streak of 3, 7, 14 or 30 days brings one ticket each with the first lesson of that day, and each only once (#2889, #4443) | `e2e/dexie/game-mode.spec.ts` :: `TC-0240, #4443: the first lesson of the third day in a row brings the streak ticket, once`<br>`frontend/src/components/lesson/summary/SummaryTicketReward.test.tsx` :: `streak milestones bank their tickets alongside the run`<br>`frontend/src/lib/arcade/ticket-rules.test.ts` :: `exposes the fixed milestone ladder` |
 | TC-0241 | Tickets stop at the maximum and a blocked milestone is granted later (#2889) | `frontend/src/lib/arcade/ticket-store.test.ts` :: `awardTickets adds up to the cap and reports what was granted`<br>`frontend/src/lib/arcade/ticket-store.test.ts` :: `a milestone blocked by the cap stays available for later` |
+| TC-0242 | Opening a completed lesson again brings no ticket, a new perfect run does (#2889) | `e2e/dexie/game-rewards.spec.ts` :: `TC-0237, TC-0239, TC-0242: tickets for a perfect run and for all hearts, none for a second look` |
+| TC-0243 | Correcting mistakes afterwards brings no ticket (#2889) | `e2e/dexie/game-rewards.spec.ts` :: `TC-0243, TC-0913: a corrected run earns none, and the summary says why` |
+| TC-0244 | A perfect exam brings a ticket too (#2889) | `e2e/dexie/game-rewards.spec.ts` :: `TC-0244, TC-0247, TC-0266: a perfect exam earns one without showing its effects, and without the switch it buys no round` |
 | TC-0245 | The arcade page and the dashboard card show the ticket count only while tickets are on (#2889) | `frontend/src/pages/arcade/Arcade.test.tsx` :: `shows the ticket balance while the economy is on`<br>`frontend/src/pages/arcade/Arcade.test.tsx` :: `hides the balance when the ticket switch is off`<br>`frontend/src/components/dashboard/ArcadeCard.test.tsx` :: `shows the ticket balance while the economy is on (#2889)`<br>`frontend/src/components/dashboard/ArcadeCard.test.tsx` :: `hides the ticket line when the ticket switch is off (#2889)` |
 | TC-0246 | A ticket starts one round of the locked snake game, without a ticket the button is missing | `frontend/src/pages/arcade/Arcade.test.tsx` :: `a ticket plays one round of the locked snake`<br>`frontend/src/pages/arcade/Arcade.test.tsx` :: `no ticket button without a balance` |
+| TC-0247 | With the tickets switched off the arcade offers only the purchase with XP and what is already unlocked (#2889) | `e2e/dexie/game-rewards.spec.ts` :: `TC-0244, TC-0247, TC-0266: a perfect exam earns one without showing its effects, and without the switch it buys no round` |
+| TC-0913 | The summary says why there is no ticket: a mistake, a completed lesson or a full balance; with tickets or arcade off it says nothing (#3216) | `e2e/dexie/game-rewards.spec.ts` :: `TC-0243, TC-0913: a corrected run earns none, and the summary says why` |
 
 ### Bonus Lessons (#2890, default on, only in game mode) (TS-0036)
 
@@ -182,6 +189,18 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC-0255 | A bonus lesson that is still locked does not block the flash round (#2888, #2890) | `frontend/src/components/content/FlashRoundCard.test.tsx` :: `unlocks with every REGULAR lesson finished despite an untouched bonus file` |
 
 ## Settings and creating lessons
+
+### Juice Package (#2874, only with active game mode) (TS-0038)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0261 | From two right answers in a row on the streak chip appears and hops with each further one (#2874) | `e2e/dexie/game-rewards.spec.ts` :: `TC-0261, TC-0262, TC-0263, TC-0265: a streak grows, breaks and starts again, and its best run stays` |
+| TC-0262 | A wrong answer takes the chip away, two right ones bring it back (#2874) | `e2e/dexie/game-rewards.spec.ts` :: `TC-0261, TC-0262, TC-0263, TC-0265: a streak grows, breaks and starts again, and its best run stays` |
+| TC-0263 | A right answer floats a "+1" that fades, and its check mark hops; a wrong one shakes its cross (#2874) | `e2e/dexie/game-rewards.spec.ts` :: `TC-0261, TC-0262, TC-0263, TC-0265: a streak grows, breaks and starts again, and its best run stays` |
+| TC-0264 | In a lesson of three steps or more two dots light up at one and two thirds of the way (#2874) | `e2e/dexie/game-rewards.spec.ts` :: `TC-0264: two checkpoints light up at one and two thirds of the way` |
+| TC-0265 | The summary names the best streak, but only from two in a row on (#2874) | `e2e/dexie/game-rewards.spec.ts` :: `TC-0261, TC-0262, TC-0263, TC-0265: a streak grows, breaks and starts again, and its best run stays` |
+| TC-0266 | An exam shows neither streak chip nor "+1" (#2874) | `e2e/dexie/game-rewards.spec.ts` :: `TC-0244, TC-0247, TC-0266: a perfect exam earns one without showing its effects, and without the switch it buys no round` |
+| TC-0267 | Without game mode none of it appears; with reduced motion nothing moves and the "+1" stays invisible (#2874) | `e2e/dexie/game-rewards.spec.ts` :: `TC-0267: without game mode there is none of it, and with reduced motion nothing moves` |
 
 ### Learning Tab: Five Areas (#2956) (TS-0039)
 
