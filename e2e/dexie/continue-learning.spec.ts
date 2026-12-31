@@ -191,9 +191,10 @@ test.describe("a set of three lessons", () => {
     const backup = readFileSync((await download.path()) as string);
     // A device that never saw the learner: no database, no local storage.
     const cdp = await page.context().newCDPSession(page);
+    const { origin } = new URL(page.url());
     await page.goto("about:blank");
     await cdp.send("Storage.clearDataForOrigin", {
-      origin: "http://localhost:5199",
+      origin,
       storageTypes: "indexeddb,local_storage",
     });
     await completeOnboarding(page);

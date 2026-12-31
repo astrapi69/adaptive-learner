@@ -155,7 +155,10 @@ test("TC-0517, TC-0518, TC-0520, TC-0521, TC-0522, TC-0523: resetting a finished
   expect(await readTable(page, "elementErrors")).toHaveLength(2);
   await by(page, "free-text-input").fill("bonjour");
   await by(page, "lesson-check").click();
-  await expect(by(page, "lesson-next")).toBeEnabled();
+  // The answer is on the screen a moment before it is stored.
+  await expect
+    .poll(async () => (await readTable(page, "lessonProgress"))[0]?.score_total)
+    .toBe(1);
 
   await page.goto("/learning-path");
   await by(page, "learning-path-filter-all").click();
