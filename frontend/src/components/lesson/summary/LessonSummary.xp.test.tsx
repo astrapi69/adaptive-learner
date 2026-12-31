@@ -13,7 +13,7 @@
  */
 
 import "@testing-library/jest-dom/vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -42,6 +42,24 @@ vi.mock("../../../hooks/learning/useNextStepSuggestions", () => ({
     primaryAction: "next",
   }),
 }));
+
+const getStreak = vi.hoisted(() => vi.fn());
+const getState = vi.hoisted(() => vi.fn(async () => null));
+const listErrors = vi.hoisted(() => vi.fn(async () => []));
+vi.mock("../../../storage", async (importOriginal) => {
+  const original = await importOriginal<typeof import("../../../storage")>();
+  return {
+    ...original,
+    getStorage: () => {
+      const storage = original.getStorage();
+      return {
+        ...storage,
+        gamification: { ...storage.gamification, getStreak, getState },
+        elementErrors: { ...storage.elementErrors, list: listErrors },
+      };
+    },
+  };
+});
 
 import LessonSummary from "./LessonSummary";
 import type { ContentLesson, LessonProgress } from "../../../storage/types";
@@ -75,14 +93,14 @@ function makeProgress(overrides: Partial<LessonProgress> = {}): LessonProgress {
   } as unknown as LessonProgress;
 }
 
-function renderSummary(progress: LessonProgress | null) {
-  return render(
+function summaryOf(progress: LessonProgress | null, userId = "") {
+  return (
     <MemoryRouter>
       <LessonSummary
         lesson={LESSON}
         progress={progress}
         nextLessonFilename={null}
-        userId=""
+        userId={userId}
         setId="set1"
         setTitle="Set One"
         source="bundled:x"
@@ -92,8 +110,12 @@ function renderSummary(progress: LessonProgress | null) {
         onRepeat={vi.fn()}
         onExit={vi.fn()}
       />
-    </MemoryRouter>,
+    </MemoryRouter>
   );
+}
+
+function renderSummary(progress: LessonProgress | null) {
+  return render(summaryOf(progress));
 }
 
 describe("LessonSummary XP gain", () => {
@@ -120,5 +142,21 @@ describe("LessonSummary XP gain", () => {
     expect(
       container.querySelector('[data-testid="lesson-summary-xp"]'),
     ).toBeNull();
+  });
+
+  it("adds the streak bonus of the day this lesson begins (#4441)", async () => {
+    // Today counts as a learning day only once the completion is stored.
+    getStreak.mockResolvedValue({ current_streak_days: 0 });
+    const view = render(
+      summaryOf(makeProgress({ status: "in_progress" }), "u1"),
+    );
+    await waitFor(() => expect(getStreak).toHaveBeenCalled());
+    getStreak.mockResolvedValue({ current_streak_days: 1 });
+    view.rerender(summaryOf(makeProgress(), "u1"));
+    await waitFor(() =>
+      expect(screen.getByTestId("lesson-summary-xp-gain").textContent).toBe(
+        "+100 XP",
+      ),
+    );
   });
 });
