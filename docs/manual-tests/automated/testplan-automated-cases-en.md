@@ -179,6 +179,7 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC-0232 | For a set without mistakes the flash round stays locked and says that everything is perfect (#2888) | `frontend/src/components/content/FlashRoundCard.test.tsx` :: `a perfect set (no errors) stays disabled with the perfect tooltip` |
 | TC-0233 | Without special rounds or without game mode there is no flash round card (#2888) | `frontend/src/components/content/FlashRoundCard.test.tsx` :: `renders nothing while the game mode is off`<br>`frontend/src/components/content/FlashRoundCard.test.tsx` :: `disappears when the special-rounds switch is off` |
 | TC-0234 | A plain error replay shows no countdown ring (#2888) | `frontend/src/pages/lesson/ErrorReplayLesson.test.tsx` :: `a plain replay renders no countdown ring (parity)` |
+| TC-0235 | The flash round asks only missed words, of every lesson; a right answer counts where the word was missed, wrong ones never lock the round, and no lesson progress is written (#2888, #4452) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0235: the flash round asks the missed words of every lesson, clears them where they were missed, and never locks itself` |
 
 ### Game Tickets (#2889, default on, only in game mode) (TS-0035)
 

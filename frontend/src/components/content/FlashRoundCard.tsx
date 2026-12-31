@@ -20,6 +20,7 @@ import { useI18n } from "../../hooks/ui/useI18n";
 import { baseLessons } from "../../lib/content/browse/bonus-lessons";
 import {
   collectFlashRoundExercises,
+  flashRoundCandidates,
   isFlashRoundUnlocked,
   selectFlashRoundErrors,
 } from "../../lib/flash-round/flash-round";
@@ -99,7 +100,7 @@ export default function FlashRoundCard({
         setUnlocked(
           isFlashRoundUnlocked(baseLessons(listing.lessons), progress, setId),
         );
-        setErrors(errorRows);
+        setErrors(flashRoundCandidates(errorRows, listing.lessons));
       } catch {
         /* decoration - a failed read just keeps the card locked */
       }
@@ -151,6 +152,7 @@ export default function FlashRoundCard({
         flashRound: {
           seconds: readPlayfulCountdownSeconds(),
           backTo: location.pathname,
+          lessonIds: round.lessonIds,
         },
       };
       navigate(

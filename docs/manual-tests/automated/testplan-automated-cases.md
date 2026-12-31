@@ -179,6 +179,7 @@ Der Plan für Menschen beginnt [hier](../testplan-adaptive-learner.md).
 | TC-0232 | Bei einem fehlerfreien Set bleibt die Blitzrunde gesperrt und sagt, dass alles perfekt ist (#2888) | `frontend/src/components/content/FlashRoundCard.test.tsx` :: `a perfect set (no errors) stays disabled with the perfect tooltip` |
 | TC-0233 | Ohne Sonderrunden oder ohne Spielmodus gibt es keine Blitzrunden-Karte (#2888) | `frontend/src/components/content/FlashRoundCard.test.tsx` :: `renders nothing while the game mode is off`<br>`frontend/src/components/content/FlashRoundCard.test.tsx` :: `disappears when the special-rounds switch is off` |
 | TC-0234 | Normales Fehlerwiederholen zeigt keinen Countdown-Ring (#2888) | `frontend/src/pages/lesson/ErrorReplayLesson.test.tsx` :: `a plain replay renders no countdown ring (parity)` |
+| TC-0235 | Die Blitzrunde fragt nur falsche Wörter, aus jeder Lektion; eine richtige Antwort zählt dort, wo das Wort falsch war, falsche sperren die Runde nie, und kein Lektionsfortschritt wird geschrieben (#2888, #4452) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0235: the flash round asks the missed words of every lesson, clears them where they were missed, and never locks itself` |
 
 ### Spiel-Tickets (#2889, Standard an, nur im Spielmodus) (TS-0035)
 

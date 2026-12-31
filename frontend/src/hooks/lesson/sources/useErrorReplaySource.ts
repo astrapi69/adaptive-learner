@@ -39,11 +39,7 @@ import type { RunnerSource } from "../../../components/lesson/runner/types";
 import { readLearnerState } from "../../../lib/learning/learnerState";
 import { notifyReviewsChanged } from "../../../lib/review/reviewsChanged";
 import { getStorage } from "../../../storage";
-import type {
-  ContentLessonExercise,
-  ContentLessonStep,
-  ElementAttempt,
-} from "../../../storage/types";
+import type { ContentLessonStep, ElementAttempt } from "../../../storage/types";
 import { useI18n } from "../../ui/useI18n";
 import type { ErrorReplayPayload } from "../../../lib/lesson/error-replay";
 
@@ -51,6 +47,9 @@ import type { ErrorReplayPayload } from "../../../lib/lesson/error-replay";
 interface FlashRound {
   seconds: number;
   backTo: string;
+  /** #4452 - the lesson each exercise comes from, by index: an answer
+   *  belongs to that lesson's rows, the round is no lesson itself. */
+  lessonIds?: string[];
 }
 
 /** The router state the correction block / flash-round card hands over:
@@ -80,23 +79,36 @@ export interface ErrorReplaySource extends RunnerSource {
   retryStillWrong: () => void;
 }
 
-/** One section of the replay: its exercises, per-exercise verdicts, position. */
+/** One section of the replay: its steps, per-exercise verdicts, position. */
 interface ReplayRound {
-  exercises: ContentLessonExercise[];
-  /** Exercise id -> answered fully correct in this section. */
+  steps: ContentLessonStep[];
+  /** Step id -> answered fully correct in this section. */
   results: Record<string, boolean>;
   index: number;
   section: number;
 }
 
-function toStep(exercise: ContentLessonExercise): ContentLessonStep {
-  return { id: exercise.id, type: "exercise", exercise };
+/** The replay's steps. Exercises of several lessons can share an id, so a
+ *  step with a source lesson carries the lesson in its own id. */
+function toSteps(state: ReplayState | null): ContentLessonStep[] {
+  const lessonIds = state?.flashRound?.lessonIds;
+  return (state?.exercises ?? []).map((exercise, index) => {
+    const lessonId = lessonIds?.[index];
+    return lessonId
+      ? {
+          id: `flash-${lessonId}-${exercise.id}`,
+          type: "exercise",
+          review_lesson_id: lessonId,
+          exercise,
+        }
+      : { id: exercise.id, type: "exercise", exercise };
+  });
 }
 
 /** The round state and its transitions; one state object, so a retry is one update. */
-function useReplayRound(initial: ContentLessonExercise[]) {
+function useReplayRound(state: ReplayState | null) {
   const [round, setRound] = useState<ReplayRound>(() => ({
-    exercises: initial,
+    steps: toSteps(state),
     results: {},
     index: 0,
     section: 0,
@@ -105,7 +117,7 @@ function useReplayRound(initial: ContentLessonExercise[]) {
     () =>
       setRound((r) => ({
         ...r,
-        index: Math.min(r.index + 1, r.exercises.length),
+        index: Math.min(r.index + 1, r.steps.length),
       })),
     [],
   );
@@ -123,7 +135,7 @@ function useReplayRound(initial: ContentLessonExercise[]) {
   const retryStillWrong = useCallback(
     () =>
       setRound((r) => ({
-        exercises: r.exercises.filter((ex) => r.results[ex.id] !== true),
+        steps: r.steps.filter((step) => r.results[step.id] !== true),
         results: {},
         index: 0,
         section: r.section + 1,
@@ -179,14 +191,13 @@ export function useErrorReplaySource({
   filename,
 }: UseErrorReplaySourceOptions): ErrorReplaySource {
   const { t } = useI18n();
-  const failed = state?.exercises ?? [];
   const { round, goNext, goPrev, onStepScored, retryStillWrong } =
-    useReplayRound(failed);
+    useReplayRound(state);
   const recordStepAttempts = useReplayRecorder();
-  const steps = useMemo(() => round.exercises.map(toStep), [round.exercises]);
+  const { steps } = round;
   const flashRound = state?.flashRound ?? null;
 
-  const empty = failed.length === 0;
+  const empty = !state?.exercises?.length;
   const total = steps.length;
   const isSummary = !empty && round.index >= total;
   const step = empty || isSummary ? null : (steps[round.index] ?? null);
@@ -198,7 +209,7 @@ export function useErrorReplaySource({
     step,
     cards: state?.cards ?? [],
     setId,
-    lessonId: filename,
+    lessonId: step?.review_lesson_id ?? filename,
     runKey: `${setId}/${filename}`,
     sectionKey: String(round.section),
     backTo: flashRound
@@ -217,7 +228,7 @@ export function useErrorReplaySource({
     onStepScored,
     flashRound,
     stepAnswered: step !== null && round.results[step.id] !== undefined,
-    stillWrong: round.exercises.filter((ex) => round.results[ex.id] !== true)
+    stillWrong: steps.filter((entry) => round.results[entry.id] !== true)
       .length,
     retryStillWrong,
   };

@@ -21,6 +21,7 @@ import {
   lessonLink,
   OWN_SET,
 } from "../helpers/own-set";
+import { readTable } from "../helpers/versioned-set";
 
 const SET_PAGE = `/content/set/${OWN_SET}`;
 
@@ -102,6 +103,73 @@ test("TC-0230, TC-0231: the flash round starts with the most missed word, its ri
   }).toPass({ intervals: [50], timeout: 20_000 });
   await by(page, "error-replay-summary-done").click();
   await expect(page).toHaveURL(new RegExp(`${SET_PAGE}$`));
+});
+
+test("TC-0235: the flash round asks the missed words of every lesson, clears them where they were missed, and never locks itself", async ({
+  page,
+}) => {
+  // Both lessons use the same exercise ids, as published sets do.
+  await importOwnSet(page, ["01", "02"], () => lessonOf(4));
+  await prefer(page, { ...GAME, "lesson.playful_flash_round_cards": "5" });
+  const start = by(page, "flash-round-start");
+  await finish(page, "01", "rrrr");
+  await finish(page, "02", "rrrr");
+  await page.goto(SET_PAGE);
+  await expect(start).toHaveAttribute("title", /schon perfekt/);
+  await expect(start).toBeDisabled();
+
+  await repeat(page, "01", "wrwr");
+  await repeat(page, "02", "rrwr");
+  const before = await readTable(page, "lessonProgress");
+
+  /** Answer the round's three words and stay on its summary. */
+  const round = async (right: boolean) => {
+    for (const step of [1, 2, 3]) {
+      await expect(by(page, "error-replay-progress-bar")).toContainText(
+        `Schritt ${step} von 3`,
+      );
+      const prompt = await by(page, "free-text-prompt").innerText();
+      const index = Number(/\d/.exec(prompt)?.[0]);
+      expect([0, 2]).toContain(index);
+      await by(page, "free-text-input").fill(right ? WORDS[index] : "zzzzz");
+      await by(page, "error-replay-check").click();
+      await by(page, "error-replay-next").click();
+    }
+    await expect(by(page, "error-replay-summary")).toBeVisible();
+  };
+  await page.goto(SET_PAGE);
+  await start.click();
+  await round(false);
+  await by(page, "error-replay-summary-retry").click();
+  await round(false);
+
+  await page.goto(SET_PAGE);
+  await start.click();
+  await round(true);
+  await expect
+    .poll(async () =>
+      (await readTable(page, "elementErrors"))
+        .map((row) =>
+          [
+            row.lesson_id,
+            row.exercise_id,
+            row.error_count,
+            row.correct_streak,
+          ].join(" "),
+        )
+        .sort(),
+    )
+    .toEqual([
+      "01.json ex-0 3 1",
+      "01.json ex-1 0 2",
+      "01.json ex-2 3 1",
+      "01.json ex-3 0 2",
+      "02.json ex-0 0 2",
+      "02.json ex-1 0 2",
+      "02.json ex-2 3 1",
+      "02.json ex-3 0 2",
+    ]);
+  expect(await readTable(page, "lessonProgress")).toEqual(before);
 });
 
 test("TC-0251, TC-0252, TC-0253, TC-0254: a bonus lesson waits for a star in every other lesson, and only in game mode", async ({
