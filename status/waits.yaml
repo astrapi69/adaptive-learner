@@ -16,6 +16,18 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
+  adaptive-learner#4433:
+    summary: "the correction round asks an already corrected mistake again after a reload"
+    waits: nothing
+    detail: "The change is in #4434, not merged yet."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4434
+    checked: 2026-12-31
+  adaptive-learner#4432:
+    summary: "pausing or abandoning a lesson leads to Content instead of the set page"
+    waits: nothing
+    detail: "The change is in #4434, not merged yet."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4434
+    checked: 2026-12-31
   adaptive-learner#4386:
     summary: "topic, goal, timeframe and minutes per day cannot be changed after onboarding"
     waits: nothing
@@ -74,8 +86,8 @@ issues:
   adaptive-learner#3875:
     summary: "ER diagrams need a zoom and pan viewer instead of horizontal scroll"
     waits: external
-    detail: "Built as draft PR #4213 (16 of 18 diagrams in a viewer). The owner accepted its one deviation on 2026-12-31; develop is merged in and its help-site run is green (42 passed, 2 skipped). It waits for his check on a device."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4213#issuecomment-8252273120
+    detail: "Built as draft PR #4213 (16 of 18 diagrams in a viewer). The owner accepted its one deviation on 2026-12-31; develop is merged in, a test that read the diagram's place too early is corrected, and three help-site runs on that commit are green (42 passed, 2 skipped each). It waits for his check on a device."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4213#issuecomment-8252854677
     checked: 2026-12-31
   adaptive-learner#3853:
     summary: "maximum lesson length rule with a justified exception, in the engine"
@@ -151,8 +163,8 @@ issues:
   adaptive-learner-content-template#118:
     summary: "schema lock for the content repositories (option A)"
     waits: decision
-    detail: "Built for the template as its pull request 119 (7 of 7 checks green, the gate accepts the content against v2.20.2); its merge waits for the owner's word, then the ten content repositories get their copy."
-    evidence: https://github.com/astrapi69/adaptive-learner-content-template/pull/119#issuecomment-8252026805
+    detail: "The gate is in the template (its pull request 119, merged on the owner's word). Its tests assumed the template's example set, so they get a fixture first (pull request 120 there); then the ten content repositories get their copy. Each of these merges needs the owner's word."
+    evidence: https://github.com/astrapi69/adaptive-learner-content-template/pull/120
     checked: 2026-12-31
 
   learn-content-engine#298:
