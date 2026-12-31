@@ -89,12 +89,6 @@ issues:
     detail: "Built as draft PR #4213 (16 of 18 diagrams in a viewer). The owner accepted its one deviation on 2026-12-31; develop is merged in, a test that read the diagram's place too early is corrected, and three help-site runs on that commit are green (42 passed, 2 skipped each). It waits for his check on a device."
     evidence: https://github.com/astrapi69/adaptive-learner/pull/4213#issuecomment-8252854677
     checked: 2026-12-31
-  adaptive-learner#3783:
-    summary: "the visual suite has no phone"
-    waits: nothing
-    detail: "Decided 2026-12-31. #4431 adds the images for the assessment swipe hint, the lesson footer above the system bar and the Mac keys and puts the standalone state into the device plan; its five baselines are rendered in CI and reviewed, the compare run is pending."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4431
-    checked: 2026-12-31
 
   adaptive-learner#3733:
     summary: "image-size runners move to ubuntu-26.04 once it is GA"
