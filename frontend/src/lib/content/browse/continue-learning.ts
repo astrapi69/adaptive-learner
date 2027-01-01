@@ -33,7 +33,7 @@ export type ContinueMode = "resume" | "next" | "set_complete" | "review";
 export interface ResolvedContinueAction {
   mode: ContinueMode;
   /** Lesson filename the row should navigate to (resume target,
-   *  next lesson, or — for a completed set — the last lesson so a
+   *  next lesson, or, for a completed set, the lesson played last so a
    *  revisit still works). */
   targetFilename: string;
   /** When mode === "next", the lesson that was just completed
@@ -85,13 +85,35 @@ export function rowStars(row: LessonProgress): StarRating {
 }
 
 /**
- * Decide the next action for a set from its most-recent row + the
- * set's ordered lesson filenames.
+ * The filenames of a set's completed lessons, the third input of
+ * {@link resolveContinueAction}.
+ */
+export function completedLessons(
+  progress: readonly LessonProgress[],
+  source: string,
+  setId: string,
+): ReadonlySet<string> {
+  return new Set(
+    progress
+      .filter(
+        (row) =>
+          row.source === source &&
+          row.set_id === setId &&
+          row.status === "completed",
+      )
+      .map((row) => row.lesson_filename),
+  );
+}
+
+/**
+ * Decide the next action for a set from its most-recent row, the set's
+ * ordered lesson filenames and the lessons completed so far (#4461).
  *
  *   - in_progress / paused → resume that lesson.
- *   - completed with a successor → start the next lesson.
- *   - completed last lesson → set complete (target stays the last
- *     lesson so a revisit click still resolves).
+ *   - completed → the first open lesson after it, otherwise the first open
+ *     one of the set: the learner may play out of order or repeat one.
+ *   - no open lesson left → set complete (target stays the lesson played
+ *     last so a revisit click still resolves).
  *
  * When the lesson list is empty/unknown (a transient listLessons
  * failure), a completed row falls back to ``set_complete`` rather
@@ -100,15 +122,24 @@ export function rowStars(row: LessonProgress): StarRating {
 export function resolveContinueAction(
   mostRecent: LessonProgress,
   orderedLessons: readonly string[],
+  completed: ReadonlySet<string>,
 ): ResolvedContinueAction {
   if (mostRecent.status === "in_progress" || mostRecent.status === "paused") {
     return { mode: "resume", targetFilename: mostRecent.lesson_filename };
   }
   const idx = orderedLessons.indexOf(mostRecent.lesson_filename);
-  if (idx >= 0 && idx < orderedLessons.length - 1) {
+  const fromHere = [
+    ...orderedLessons.slice(idx + 1),
+    ...orderedLessons.slice(0, idx + 1),
+  ];
+  const nextOpen = fromHere.find(
+    (filename) =>
+      filename !== mostRecent.lesson_filename && !completed.has(filename),
+  );
+  if (nextOpen !== undefined) {
     return {
       mode: "next",
-      targetFilename: orderedLessons[idx + 1],
+      targetFilename: nextOpen,
       completedFilename: mostRecent.lesson_filename,
     };
   }

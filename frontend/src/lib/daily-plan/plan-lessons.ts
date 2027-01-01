@@ -2,8 +2,8 @@
  * plan-lessons: which lessons the daily plan offers (#3852).
  *
  * The plan draws from the learner's active sets: every lesson in flight
- * (in progress or paused) and, per started set, the next lesson after the
- * most recently completed one, the same successor the "Continue learning"
+ * (in progress or paused) and, per started set, the next open lesson after
+ * the most recently completed one, the same one the "Continue learning"
  * section proposes (``resolveContinueAction``). A set the learner deferred
  * or marked done contributes nothing; abandoned lessons are skipped.
  *
@@ -18,6 +18,7 @@
  */
 
 import {
+  completedLessons,
   groupRecentProgress,
   resolveContinueAction,
 } from "../content/browse/continue-learning";
@@ -74,6 +75,7 @@ export function planLessonTargets(
     const action = resolveContinueAction(
       group.mostRecent,
       lessonsBySet.get(planSetKey(group.source, group.setId)) ?? [],
+      completedLessons(active, group.source, group.setId),
     );
     const key = `${planSetKey(group.source, group.setId)}#${action.targetFilename}`;
     if (action.mode !== "next" || touched.has(key)) return [];
