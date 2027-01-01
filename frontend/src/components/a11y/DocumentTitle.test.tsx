@@ -70,9 +70,12 @@ describe("DocumentTitle follows the UI language (#3431)", () => {
     );
     await waitFor(() => expect(document.title).toMatch(/ - Adaptive Learner$/));
 
+    // The first read of a catalog takes seconds under the instrumented
+    // mutation run, more than the default second of ``waitFor``.
     fireEvent.click(screen.getByTestId("to-de"));
-    await waitFor(() =>
-      expect(document.title).toBe("Einstellungen - Adaptive Learner"),
+    await waitFor(
+      () => expect(document.title).toBe("Einstellungen - Adaptive Learner"),
+      { timeout: 15_000 },
     );
-  });
+  }, 20_000);
 });
