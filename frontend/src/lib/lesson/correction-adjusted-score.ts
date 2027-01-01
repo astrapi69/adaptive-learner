@@ -69,7 +69,7 @@ const RUN_START_TOLERANCE_MS = 5_000;
  * graded step (#4485). Null when the row does not say. Twin of the backend
  * ``run_errors_since``.
  */
-export function runErrorsSince(progress: LessonProgress | null): number | null {
+function runErrorsSince(progress: LessonProgress | null): number | null {
   const times = Object.values(progress?.step_results ?? {})
     .map((step) => Date.parse(step?.completed_at ?? ""))
     .filter((graded) => !Number.isNaN(graded));
