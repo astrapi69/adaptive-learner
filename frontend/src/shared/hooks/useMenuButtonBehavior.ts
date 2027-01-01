@@ -7,7 +7,7 @@
  *    menu is rendered through a portal to ``document.body`` — ``#root`` is a
  *    deliberate clipping/scroll container, so a non-portal absolute overlay
  *    is clipped / mis-positioned on iOS, see #1349);
- *  - re-anchoring on scroll/resize while open;
+ *  - re-anchoring on scroll/resize while open, always inside the window;
  *  - dismiss on an outside pointer-down and on Escape (which restores focus
  *    to the trigger);
  *  - ArrowUp/ArrowDown roving focus across the rendered menu items.
@@ -62,6 +62,39 @@ export interface MenuButtonBehavior {
   onItemKeyDown: (e: React.KeyboardEvent<HTMLButtonElement>) => void;
 }
 
+const EDGE = 8;
+const GAP = 4;
+
+/**
+ * The position of a menu of the given size at its trigger, inside the window
+ * (#4462): below the trigger, above it when the room below is too small, and
+ * pushed in from the left or right edge where it would stick out.
+ */
+export function placeMenu(
+  trigger: Pick<DOMRect, "top" | "bottom" | "left" | "right">,
+  menu: { width: number; height: number },
+): MenuButtonPosition {
+  const { innerWidth, innerHeight } = window;
+  const lowest = innerHeight - EDGE - menu.height;
+  const widest = innerWidth - EDGE - menu.width;
+  const below = trigger.bottom + GAP;
+  const above = trigger.top - GAP - menu.height;
+  const top =
+    below <= lowest ? below : above >= EDGE ? above : Math.max(EDGE, lowest);
+  return {
+    top,
+    left: Math.max(EDGE, Math.min(trigger.left, widest)),
+    right: Math.max(EDGE, Math.min(innerWidth - trigger.right, widest)),
+  };
+}
+
+function samePosition(
+  a: MenuButtonPosition | null,
+  b: MenuButtonPosition,
+): boolean {
+  return a?.top === b.top && a.left === b.left && a.right === b.right;
+}
+
 /** Shared open/position/dismiss/keyboard behaviour of a menu button. */
 export function useMenuButtonBehavior(): MenuButtonBehavior {
   const [open, setOpen] = useState(false);
@@ -72,16 +105,18 @@ export function useMenuButtonBehavior(): MenuButtonBehavior {
   const reposition = useCallback(() => {
     const rect = triggerRef.current?.getBoundingClientRect();
     if (!rect) return;
-    setPos({
-      top: rect.bottom + 4,
-      left: Math.max(8, rect.left),
-      right: Math.max(8, window.innerWidth - rect.right),
+    const next = placeMenu(rect, {
+      width: menuRef.current?.offsetWidth ?? 0,
+      height: menuRef.current?.offsetHeight ?? 0,
     });
+    setPos((current) => (samePosition(current, next) ? current : next));
   }, []);
 
+  // Runs again after every move until the position holds: the menu mounts
+  // once a position exists, and a menu moved away from an edge gets wider.
   useLayoutEffect(() => {
     if (open) reposition();
-  }, [open, reposition]);
+  }, [open, pos, reposition]);
 
   useEffect(() => {
     if (!open) return;

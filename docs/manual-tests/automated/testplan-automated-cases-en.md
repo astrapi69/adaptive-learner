@@ -624,7 +624,7 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
-| TC-0622 | A set played through in order carries the tag “Set completed” with check and stars (#3020) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0622, TC-0623: a finished set says so and leads back to the last lesson played` |
+| TC-0622 | A set whose lessons are all finished, in any order, carries the tag “Set completed” with check and stars (#3020, #4461) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0622, TC-0623: a finished set says so and leads back to the last lesson played`<br>`e2e/dexie/continue-learning.spec.ts` :: `TC-0622: a set is finished only when every lesson is, in any order (#4461)` |
 | TC-0623 | The row of a finished set leads back to the last lesson played (#3020) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0622, TC-0623: a finished set says so and leads back to the last lesson played` |
 | TC-0624 | A started set stands above a completed one in "Continue learning" (#2123, #3020) | `frontend/src/components/dashboard/ContinueLearning.test.tsx` :: `keeps a still-open set above the finished tag` |
 | TC-0625 | Of several completed sets only the most recently finished one is shown | `frontend/src/lib/content/browse/continue-learning.test.ts` :: `tags at most the most recently finished set, never an archive (#3020)`<br>`frontend/src/components/dashboard/ContinueLearning.test.tsx` :: `tags a completed set with no due reviews as finished` |

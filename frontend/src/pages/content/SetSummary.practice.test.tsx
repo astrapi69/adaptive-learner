@@ -1,10 +1,11 @@
 /**
  * The set review's "Practise mistakes" action follows the open mistakes: it is
- * disabled when the review page behind it would be empty (#4332).
+ * disabled when the review page behind it would be empty (#4332);
+ * the lessons are listed by title (#4463).
  */
 
 import "@testing-library/jest-dom/vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -12,6 +13,7 @@ import type { LessonProgress } from "../../storage/types";
 import type { ElementError } from "../../storage/types/learning/element-errors";
 
 const listErrors = vi.fn();
+const getLesson = vi.fn();
 
 const PROGRESS = {
   set_id: "s1",
@@ -36,7 +38,11 @@ vi.mock("../../storage", () => ({
   getStorage: () => ({
     elementErrors: { list: listErrors },
     lessonProgress: { list: () => Promise.resolve([PROGRESS]) },
-    contentLoader: { listSets: () => Promise.resolve({ sets: [] }) },
+    contentLoader: {
+      listSets: () =>
+        Promise.resolve({ sets: [{ id: "s1", source: "a/b", title: "S" }] }),
+      getLesson,
+    },
   }),
 }));
 
@@ -78,6 +84,7 @@ async function findPractice(rows: ElementError[]) {
 describe("SetSummary practise action", () => {
   beforeEach(() => {
     listErrors.mockReset();
+    getLesson.mockReset().mockRejectedValue(new Error("not cached"));
   });
 
   it.each([
@@ -96,5 +103,18 @@ describe("SetSummary practise action", () => {
       row({ id: "e2", element_key: "el2", error_count: 0 }),
     ]);
     expect(practice).toHaveAttribute("href", "/review/s1");
+  });
+
+  it("lists a lesson by its title, and by its file name when it cannot be loaded", async () => {
+    getLesson.mockImplementation((_source, _set, lessonId) =>
+      lessonId === "01.json"
+        ? Promise.resolve({ title: "Greetings", steps: [] })
+        : Promise.reject(new Error("not cached")),
+    );
+    await findPractice([row({}), row({ id: "e2", lesson_id: "02.json" })]);
+    const lessons = screen.getByTestId("set-summary-by-lesson");
+    await waitFor(() => expect(lessons).toHaveTextContent("Greetings"));
+    expect(lessons).not.toHaveTextContent("01.json");
+    expect(lessons).toHaveTextContent("02.json");
   });
 });

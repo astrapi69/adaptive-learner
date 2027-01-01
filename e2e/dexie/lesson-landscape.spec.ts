@@ -182,12 +182,19 @@ test.describe("#1410 — portrait stays intact (390×844)", () => {
     await openLesson(page);
     const viewport = page.viewportSize()!;
 
-    const footer = await page.getByTestId("lesson-footer").boundingBox();
-    if (!footer) throw new Error("lesson-footer not visible");
-    expect(
-      Math.abs(footer.y + footer.height - viewport.height),
-      "footer flush with the portrait viewport bottom",
-    ).toBeLessThanOrEqual(2);
+    // At the end of the page the footer used to rise by its padding (#4455).
+    for (const end of [false, true]) {
+      await page.evaluate((toEnd) => {
+        const root = document.getElementById("root")!;
+        root.scrollTo(0, toEnd ? root.scrollHeight : 0);
+      }, end);
+      const footer = await page.getByTestId("lesson-footer").boundingBox();
+      if (!footer) throw new Error("lesson-footer not visible");
+      expect(
+        Math.abs(footer.y + footer.height - viewport.height),
+        `footer flush with the portrait viewport bottom, ${end ? "end" : "start"} of the page`,
+      ).toBeLessThanOrEqual(2);
+    }
 
     await answerCurrentExercise(page);
     const isCheck = (await page.getByTestId("lesson-check").count()) > 0;
