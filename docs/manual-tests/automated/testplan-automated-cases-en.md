@@ -564,13 +564,29 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0457 | A lesson whose card ids carry German umlauts loads, in the browser and on the server (#1808) | `frontend/src/lib/content/validation/lesson-schema-validator.test.ts` :: `accepts unicode-lowercase card ids and tags (#1808)`<br>`plugins/adaptive-learner-plugin-content-loader/tests/test_unicode_slugs.py` :: `test_lesson_with_umlaut_cards_validates` |
 | TC-0458 | A broken lesson shows a friendly message instead of the raw error outside Developer Mode (#1824) | `frontend/src/components/lesson/steps/LessonStatusView.test.tsx` :: `hides the raw error and shows a friendly message outside Dev Mode` |
 | TC-0459 | With Developer Mode on, a broken lesson also shows the technical error text (#1824) | `frontend/src/components/lesson/steps/LessonStatusView.test.tsx` :: `appends the raw error in Dev Mode` |
+
+### Diagnosis Probe: Settings Switch + Protocol (#2782) (TS-0058)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0460 | The tap probe switches on and off at once, without a reload | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0460 to TC-0464: the probe is switched in the settings and by the address, and its log outlives a reload` |
+| TC-0461 | The copied log holds the taps, and the number of events rises | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0460 to TC-0464: the probe is switched in the settings and by the address, and its log outlives a reload` |
+| TC-0462 | The log survives a reload and can be cleared | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0460 to TC-0464: the probe is switched in the settings and by the address, and its log outlives a reload` |
+| TC-0463 | "?vvdiag=1" in the address switches the same probe on | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0460 to TC-0464: the probe is switched in the settings and by the address, and its log outlives a reload` |
+| TC-0464 | With the bar hidden the probe keeps recording | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0460 to TC-0464: the probe is switched in the settings and by the address, and its log outlives a reload` |
 
 ### AI Check: Adopt Suggestions (AIV-07, #3060) (TS-0059)
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0465 | The report of the AI check offers to take over its suggestions for an own set | `e2e/dexie/ai-check-suggestions.spec.ts` :: `TC-0465 to TC-0469: only the ticked suggestions are taken over, and one click undoes them` |
+| TC-0466 | The suggestions stand in a table, all ticked, with the findings that stay manual counted below | `e2e/dexie/ai-check-suggestions.spec.ts` :: `TC-0465 to TC-0469: only the ticked suggestions are taken over, and one click undoes them` |
+| TC-0467 | Only ticked fields change; the set details and the progress stay | `e2e/dexie/ai-check-suggestions.spec.ts` :: `TC-0465 to TC-0469: only the ticked suggestions are taken over, and one click undoes them` |
+| TC-0468 | Undo brings the old values back | `e2e/dexie/ai-check-suggestions.spec.ts` :: `TC-0465 to TC-0469: only the ticked suggestions are taken over, and one click undoes them` |
+| TC-0469 | After taking over, the old report is gone and a new check shows its cost first | `e2e/dexie/ai-check-suggestions.spec.ts` :: `TC-0465 to TC-0469: only the ticked suggestions are taken over, and one click undoes them` |
 | TC-0470 | On a set that is not your own, "Apply suggestions" is disabled and the tooltip names the reason (#3060) | `frontend/src/components/content/quality/AiValidationDialog.test.tsx` :: `keeps the button disabled with the own-set reason on a foreign set` |
 
 ### Settings > Plugins: Installed Plugins (#3055) (TS-0060)
@@ -583,21 +599,43 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0475 | The bar has a button to mark a missed tap | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0475, TC-0477, TC-0478: a tap in a lesson is logged with its target and the chrome around it` |
 | TC-0476 | "Daneben!" marks the last tap in the report without counting as a tap itself (#3043) | `frontend/src/components/dev/ViewportDiagnostic.test.tsx` :: `the mis-tap button marks the last tap without counting as a tap (#3043)`<br>`frontend/src/components/dev/ViewportDiagnostic.test.tsx` :: `logs the click target and flags a mismatch against the pointerdown target (#3043)`<br>`frontend/src/components/dev/ViewportDiagnostic.test.tsx` :: `a tap on the panel itself is not recorded (never pollutes the measurement)` |
+| TC-0477 | A tap on an answer and a tap into a field are logged with their target | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0475, TC-0477, TC-0478: a tap in a lesson is logged with its target and the chrome around it` |
+| TC-0478 | A logged tap names what was under the finger and where header and footer stood | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0475, TC-0477, TC-0478: a tap in a lesson is logged with its target and the chrome around it` |
 
 ### Sticky Button for Measurement Bar (#2799) (TS-0062)
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0479 | The floating button appears at once at the bottom left | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0479 to TC-0483, TC-0485 to TC-0487, TC-0489: the floating button and the bottom tab bar` |
+| TC-0480 | The floating button and the switch in the settings show and hide the same bar | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0479 to TC-0483, TC-0485 to TC-0487, TC-0489: the floating button and the bottom tab bar` |
+| TC-0481 | The floating button moves to the chosen corner at once | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0479 to TC-0483, TC-0485 to TC-0487, TC-0489: the floating button and the bottom tab bar` |
+| TC-0482 | Taps on the floating button are not recorded | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0479 to TC-0483, TC-0485 to TC-0487, TC-0489: the floating button and the bottom tab bar` |
+| TC-0483 | The floating button stands above the bottom tab bar | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0479 to TC-0483, TC-0485 to TC-0487, TC-0489: the floating button and the bottom tab bar` |
 | TC-0484 | When the tap probe is off, the button that toggles the measurement bar is gone too (#2799) | `frontend/src/components/dev/VvPanelToggleFab.test.tsx` :: `renders nothing while the probe is off, even with the fab pref on`<br>`frontend/src/hooks/settings/useViewportDiagnostic.test.ts` :: `setter flips subscribed consumers immediately (no reload)` |
 
 ### Menu Position Mobile: Bottom Tab Bar as Option (#2786) (TS-0063)
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0485 | By default there is no bar at the bottom | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0479 to TC-0483, TC-0485 to TC-0487, TC-0489: the floating button and the bottom tab bar` |
+| TC-0486 | The bottom tab bar appears at once and covers no content | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0479 to TC-0483, TC-0485 to TC-0487, TC-0489: the floating button and the bottom tab bar` |
+| TC-0487 | The menu at the top keeps working beside the bottom tab bar | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0479 to TC-0483, TC-0485 to TC-0487, TC-0489: the floating button and the bottom tab bar` |
 | TC-0488 | The bottom bar is hidden in lessons and on landing, onboarding and assessment (#2786) | `frontend/src/components/nav/BottomTabBar.test.tsx` :: `is hidden during an active lesson`<br>`frontend/src/components/nav/BottomTabBar.test.tsx` :: `is hidden on the pre-onboarding funnel` |
+| TC-0489 | Back to the top, the bar is gone, also after a reload | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0479 to TC-0483, TC-0485 to TC-0487, TC-0489: the floating button and the bottom tab bar` |
 
 ## Content and dashboard
+
+### Header on Phone: Menu Button and Logo Stay with Many Badges (#3123) (TS-0064)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0490 | Menu button and logo keep their width beside all badges on a phone | `e2e/dexie/nav-header-badges.spec.ts` :: `TC-0490 to TC-0493, TC-0924: the header keeps menu, logo and badges whole at every width`<br>`e2e/dexie/nav-header-fit.spec.ts` :: `menu button and logo keep their size beside the badges` |
+| TC-0491 | On a phone the badges show only the number and still name their meaning | `e2e/dexie/nav-header-badges.spec.ts` :: `TC-0490 to TC-0493, TC-0924: the header keeps menu, logo and badges whole at every width`<br>`e2e/dexie/nav-header-fit.spec.ts` :: `badges show only the count on the phone, the full label stays accessible` |
+| TC-0492 | No badge is cut off and the page does not scroll sideways | `e2e/dexie/nav-header-badges.spec.ts` :: `TC-0490 to TC-0493, TC-0924: the header keeps menu, logo and badges whole at every width` |
+| TC-0493 | From 1280 px the header is one line; the badges show their word from 1536 px | `e2e/dexie/nav-header-badges.spec.ts` :: `TC-0490 to TC-0493, TC-0924: the header keeps menu, logo and badges whole at every width` |
+| TC-0924 | Between 769 and 1279 px the menu button replaces the links | `e2e/dexie/nav-header-badges.spec.ts` :: `TC-0490 to TC-0493, TC-0924: the header keeps menu, logo and badges whole at every width` |
 
 ### Step Switch on Phone: Anchor Top, Footer Bottom (#3126) (TS-0065)
 

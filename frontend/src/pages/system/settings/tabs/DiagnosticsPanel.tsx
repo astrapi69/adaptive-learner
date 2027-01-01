@@ -62,6 +62,24 @@ const FAB_POSITION_FALLBACKS: Record<VvFabPosition, string> = {
   "top-left": "Top left",
 };
 
+/**
+ * The number of recorded events. A component of its own: the probe records a
+ * click before the clicked switch handles it, and re-rendering the whole
+ * panel in between would put the switch back.
+ */
+function RecordedEventCount() {
+  const { t } = useI18n();
+  const entries = useSyncExternalStore(subscribeVvLog, vvLogCount);
+  return (
+    <span className="muted" data-testid="settings-vvdiag-log-count">
+      {t("settings.vvdiag_log_count", "{count} recorded events").replace(
+        "{count}",
+        String(entries),
+      )}
+    </span>
+  );
+}
+
 export default function DiagnosticsPanel({ active }: DiagnosticsPanelProps) {
   const { t } = useI18n();
 
@@ -95,7 +113,6 @@ export default function DiagnosticsPanel({ active }: DiagnosticsPanelProps) {
   const vvDiagOn = useViewportDiagnostic();
   const vvPanelOn = useVvPanelVisible();
   const { enabled: vvFabOn, position: vvFabPos } = useVvFab();
-  const vvLogEntries = useSyncExternalStore(subscribeVvLog, vvLogCount);
   const [vvLogCopied, setVvLogCopied] = useState(false);
   const handleVvLogCopy = () => {
     const done = () => {
@@ -271,12 +288,7 @@ export default function DiagnosticsPanel({ active }: DiagnosticsPanelProps) {
           >
             {t("settings.vvdiag_clear_log", "Clear protocol")}
           </Button>
-          <span className="muted" data-testid="settings-vvdiag-log-count">
-            {t("settings.vvdiag_log_count", "{count} recorded events").replace(
-              "{count}",
-              String(vvLogEntries),
-            )}
-          </span>
+          <RecordedEventCount />
         </div>
       </SettingsSection>
     </div>

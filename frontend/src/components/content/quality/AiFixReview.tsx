@@ -17,6 +17,8 @@ export interface AiFixReviewLabels {
   lesson: string;
   card: string;
   field: string;
+  /** What a row calls its card field. */
+  fieldName: (field: string) => string;
   current: string;
   suggested: string;
   /** Fully composed "{count} findings ... stay manual" line, or null when none. */
@@ -85,7 +87,7 @@ export default function AiFixReview({
                     <input
                       type="checkbox"
                       data-testid={`${testId}-check-${candidate.key}`}
-                      aria-label={`${candidate.front}: ${candidate.field}`}
+                      aria-label={`${candidate.front}: ${labels.fieldName(candidate.field)}`}
                       checked={selected.has(candidate.key)}
                       onChange={() => onToggle(candidate.key)}
                     />
@@ -96,7 +98,9 @@ export default function AiFixReview({
                   <td className={`${CELL} font-medium text-fg-primary`}>
                     {candidate.front}
                   </td>
-                  <td className={`${CELL} text-fg-muted`}>{candidate.field}</td>
+                  <td className={`${CELL} text-fg-muted`}>
+                    {labels.fieldName(candidate.field)}
+                  </td>
                   <td className={`${CELL} text-fg-secondary`}>
                     {candidate.before || "-"}
                   </td>

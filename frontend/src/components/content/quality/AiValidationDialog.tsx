@@ -20,6 +20,7 @@ import { useI18n } from "../../../hooks/ui/useI18n";
 import { useAiCardValidation } from "../../../hooks/content/useAiCardValidation";
 import { useAiFix } from "../../../hooks/content/ai-fix";
 import { isOwnEditableSet } from "../../../lib/lesson/own-set";
+import { cardFieldLabel } from "../../../lib/content/validation/card-field-label";
 import AiPrivacyNote from "../AiPrivacyNote";
 import AiFixPanel from "./AiFixPanel";
 import AiReportStep from "./AiReportStep";
@@ -73,7 +74,10 @@ export default function AiValidationDialog({
   const reportItems: ValidationReportItem[] = state.issueRows.map((row) => ({
     cardId: row.cardId,
     label: row.lessonTitle ? `${row.lessonTitle} - ${row.front}` : row.front,
-    issues: row.result.issues,
+    issues: row.result.issues.map((issue) => ({
+      ...issue,
+      field: cardFieldLabel(t, issue.field),
+    })),
   }));
 
   const progressPct =
@@ -103,7 +107,7 @@ export default function AiValidationDialog({
       row.result.issues.map((issue) => ({
         lessonTitle: row.lessonTitle,
         cardLabel: row.front,
-        field: issue.field,
+        field: cardFieldLabel(t, issue.field),
         problem: issue.problem,
         suggestion: issue.suggestion,
       })),

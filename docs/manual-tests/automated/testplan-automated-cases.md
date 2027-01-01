@@ -564,13 +564,29 @@ Der Plan für Menschen beginnt [hier](../testplan-adaptive-learner.md).
 
 | TC | Was geprüft wird | Test |
 |----|----|----|
+| TC-0457 | Eine Lektion, deren Karten-Kennungen Umlaute tragen, lädt, im Browser wie auf dem Server (#1808) | `frontend/src/lib/content/validation/lesson-schema-validator.test.ts` :: `accepts unicode-lowercase card ids and tags (#1808)`<br>`plugins/adaptive-learner-plugin-content-loader/tests/test_unicode_slugs.py` :: `test_lesson_with_umlaut_cards_validates` |
 | TC-0458 | Eine kaputte Lektion zeigt ohne Entwicklermodus eine freundliche Meldung statt des rohen Fehlers (#1824) | `frontend/src/components/lesson/steps/LessonStatusView.test.tsx` :: `hides the raw error and shows a friendly message outside Dev Mode` |
 | TC-0459 | Mit Entwicklermodus zeigt eine kaputte Lektion zusätzlich den technischen Fehlertext (#1824) | `frontend/src/components/lesson/steps/LessonStatusView.test.tsx` :: `appends the raw error in Dev Mode` |
+
+### Diagnose-Sonde: Settings-Schalter + Protokoll (#2782) (TS-0058)
+
+| TC | Was geprüft wird | Test |
+|----|----|----|
+| TC-0460 | Die Tipp-Sonde geht sofort an und aus, ohne Neuladen | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0460 to TC-0464: the probe is switched in the settings and by the address, and its log outlives a reload` |
+| TC-0461 | Das kopierte Protokoll enthält die Tipps, und die Zahl der Ereignisse steigt | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0460 to TC-0464: the probe is switched in the settings and by the address, and its log outlives a reload` |
+| TC-0462 | Das Protokoll übersteht ein Neuladen und lässt sich leeren | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0460 to TC-0464: the probe is switched in the settings and by the address, and its log outlives a reload` |
+| TC-0463 | „?vvdiag=1“ in der Adresse schaltet dieselbe Sonde ein | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0460 to TC-0464: the probe is switched in the settings and by the address, and its log outlives a reload` |
+| TC-0464 | Bei ausgeblendeter Leiste zeichnet die Sonde weiter auf | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0460 to TC-0464: the probe is switched in the settings and by the address, and its log outlives a reload` |
 
 ### KI-Prüfung: Vorschläge übernehmen (AIV-07, #3060) (TS-0059)
 
 | TC | Was geprüft wird | Test |
 |----|----|----|
+| TC-0465 | Der Bericht der KI-Prüfung bietet bei einem eigenen Set an, die Vorschläge zu übernehmen | `e2e/dexie/ai-check-suggestions.spec.ts` :: `TC-0465 to TC-0469: only the ticked suggestions are taken over, and one click undoes them` |
+| TC-0466 | Die Vorschläge stehen in einer Tabelle, alle angehakt; darunter steht, wie viele Hinweise Handarbeit bleiben | `e2e/dexie/ai-check-suggestions.spec.ts` :: `TC-0465 to TC-0469: only the ticked suggestions are taken over, and one click undoes them` |
+| TC-0467 | Nur angehakte Felder ändern sich; die Angaben zum Set und der Fortschritt bleiben | `e2e/dexie/ai-check-suggestions.spec.ts` :: `TC-0465 to TC-0469: only the ticked suggestions are taken over, and one click undoes them` |
+| TC-0468 | Rückgängig stellt die alten Werte wieder her | `e2e/dexie/ai-check-suggestions.spec.ts` :: `TC-0465 to TC-0469: only the ticked suggestions are taken over, and one click undoes them` |
+| TC-0469 | Nach der Übernahme ist der alte Bericht weg, und eine neue Prüfung zeigt erst die Kosten | `e2e/dexie/ai-check-suggestions.spec.ts` :: `TC-0465 to TC-0469: only the ticked suggestions are taken over, and one click undoes them` |
 | TC-0470 | Bei einem fremden Set ist „Vorschläge übernehmen“ deaktiviert und der Tooltip nennt den Grund (#3060) | `frontend/src/components/content/quality/AiValidationDialog.test.tsx` :: `keeps the button disabled with the own-set reason on a foreign set` |
 
 ### Einstellungen > Plugins: Installierte Plugins (#3055) (TS-0060)
@@ -583,21 +599,43 @@ Der Plan für Menschen beginnt [hier](../testplan-adaptive-learner.md).
 
 | TC | Was geprüft wird | Test |
 |----|----|----|
+| TC-0475 | Die Leiste hat einen Knopf, um einen Fehltipp zu markieren | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0475, TC-0477, TC-0478: a tap in a lesson is logged with its target and the chrome around it` |
 | TC-0476 | „Daneben!“ markiert den letzten Tipp im Bericht, ohne selbst als Tipp zu zählen (#3043) | `frontend/src/components/dev/ViewportDiagnostic.test.tsx` :: `the mis-tap button marks the last tap without counting as a tap (#3043)`<br>`frontend/src/components/dev/ViewportDiagnostic.test.tsx` :: `logs the click target and flags a mismatch against the pointerdown target (#3043)`<br>`frontend/src/components/dev/ViewportDiagnostic.test.tsx` :: `a tap on the panel itself is not recorded (never pollutes the measurement)` |
+| TC-0477 | Ein Tipp auf eine Antwort und einer in ein Feld stehen mit ihrem Ziel im Protokoll | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0475, TC-0477, TC-0478: a tap in a lesson is logged with its target and the chrome around it` |
+| TC-0478 | Ein Tipp im Protokoll nennt, was unter dem Finger lag und wo Kopf- und Fußzeile standen | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0475, TC-0477, TC-0478: a tap in a lesson is logged with its target and the chrome around it` |
 
 ### Sticky-Knopf für die Mess-Leiste (#2799) (TS-0062)
 
 | TC | Was geprüft wird | Test |
 |----|----|----|
+| TC-0479 | Der schwebende Knopf erscheint sofort unten links | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0479 to TC-0483, TC-0485 to TC-0487, TC-0489: the floating button and the bottom tab bar` |
+| TC-0480 | Der schwebende Knopf und der Schalter in den Einstellungen blenden dieselbe Leiste ein und aus | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0479 to TC-0483, TC-0485 to TC-0487, TC-0489: the floating button and the bottom tab bar` |
+| TC-0481 | Der schwebende Knopf springt sofort in die gewählte Ecke | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0479 to TC-0483, TC-0485 to TC-0487, TC-0489: the floating button and the bottom tab bar` |
+| TC-0482 | Tipps auf den schwebenden Knopf werden nicht aufgezeichnet | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0479 to TC-0483, TC-0485 to TC-0487, TC-0489: the floating button and the bottom tab bar` |
+| TC-0483 | Der schwebende Knopf steht über der unteren Tab-Leiste | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0479 to TC-0483, TC-0485 to TC-0487, TC-0489: the floating button and the bottom tab bar` |
 | TC-0484 | Ist die Tipp-Sonde aus, verschwindet auch der Umschaltknopf der Mess-Leiste (#2799) | `frontend/src/components/dev/VvPanelToggleFab.test.tsx` :: `renders nothing while the probe is off, even with the fab pref on`<br>`frontend/src/hooks/settings/useViewportDiagnostic.test.ts` :: `setter flips subscribed consumers immediately (no reload)` |
 
 ### Menüposition mobil: untere Tab-Leiste als Option (#2786) (TS-0063)
 
 | TC | Was geprüft wird | Test |
 |----|----|----|
+| TC-0485 | Ohne Umstellung gibt es unten keine Leiste | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0479 to TC-0483, TC-0485 to TC-0487, TC-0489: the floating button and the bottom tab bar` |
+| TC-0486 | Die untere Tab-Leiste erscheint sofort und verdeckt keinen Inhalt | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0479 to TC-0483, TC-0485 to TC-0487, TC-0489: the floating button and the bottom tab bar` |
+| TC-0487 | Das Menü oben funktioniert neben der unteren Tab-Leiste weiter | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0479 to TC-0483, TC-0485 to TC-0487, TC-0489: the floating button and the bottom tab bar` |
 | TC-0488 | Die untere Leiste ist in Lektionen, auf der Startseite, im Onboarding und im Assessment verborgen (#2786) | `frontend/src/components/nav/BottomTabBar.test.tsx` :: `is hidden during an active lesson`<br>`frontend/src/components/nav/BottomTabBar.test.tsx` :: `is hidden on the pre-onboarding funnel` |
+| TC-0489 | Zurück auf „Oben“ ist die Leiste weg, auch nach dem Neuladen | `e2e/dexie/tap-probe-settings.spec.ts` :: `TC-0479 to TC-0483, TC-0485 to TC-0487, TC-0489: the floating button and the bottom tab bar` |
 
 ## Inhalte und Dashboard
+
+### Kopfzeile am Telefon: Menü-Knopf und Logo bleiben bei vielen Abzeichen (#3123) (TS-0064)
+
+| TC | Was geprüft wird | Test |
+|----|----|----|
+| TC-0490 | Menü-Knopf und Logo behalten am Telefon neben allen Abzeichen ihre Breite | `e2e/dexie/nav-header-badges.spec.ts` :: `TC-0490 to TC-0493, TC-0924: the header keeps menu, logo and badges whole at every width`<br>`e2e/dexie/nav-header-fit.spec.ts` :: `menu button and logo keep their size beside the badges` |
+| TC-0491 | Am Telefon zeigen die Abzeichen nur die Zahl und nennen ihre Bedeutung weiterhin | `e2e/dexie/nav-header-badges.spec.ts` :: `TC-0490 to TC-0493, TC-0924: the header keeps menu, logo and badges whole at every width`<br>`e2e/dexie/nav-header-fit.spec.ts` :: `badges show only the count on the phone, the full label stays accessible` |
+| TC-0492 | Kein Abzeichen wird abgeschnitten, und die Seite scrollt nicht seitlich | `e2e/dexie/nav-header-badges.spec.ts` :: `TC-0490 to TC-0493, TC-0924: the header keeps menu, logo and badges whole at every width` |
+| TC-0493 | Ab 1280 px ist die Kopfzeile einzeilig; ab 1536 px zeigen die Abzeichen ihr Wort | `e2e/dexie/nav-header-badges.spec.ts` :: `TC-0490 to TC-0493, TC-0924: the header keeps menu, logo and badges whole at every width` |
+| TC-0924 | Zwischen 769 und 1279 px ersetzt der Menü-Knopf die Links | `e2e/dexie/nav-header-badges.spec.ts` :: `TC-0490 to TC-0493, TC-0924: the header keeps menu, logo and badges whole at every width` |
 
 ### Schrittwechsel am Telefon: Anker oben, Fusszeile unten (#3126) (TS-0065)
 
