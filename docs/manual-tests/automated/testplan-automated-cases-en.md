@@ -460,6 +460,16 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 ## Content and dashboard
 
+### Settings > Data: Cleanup Cards (#2955) (TS-0066)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0499 | The card for the lesson size stands below the offline cache, the one for paused lessons above the unconnected contents or the danger zone (#2955) | `frontend/src/pages/system/Settings.test.tsx` :: `hosts max lesson size after the cache and paused retention before orphaned data (#2955)` |
+| TC-0500 | The Learning tab ends with gamification and no longer holds the two cards (#2955) | `frontend/src/pages/system/Settings.test.tsx` :: `hosts max lesson size after the cache and paused retention before orphaned data (#2955)`<br>`frontend/src/pages/system/Settings.test.tsx` :: `orders the Learning-tab sections causally (profile first, gamification last) (#1459)` |
+| TC-0501 | Steps per part and the time for paused lessons keep their value after a reload | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0501, TC-0502: the lesson size and the time for paused lessons keep their value` |
+| TC-0502 | The same in browser mode | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0501, TC-0502: the lesson size and the time for paused lessons keep their value` |
+| TC-0916 | After the chosen time a paused lesson leaves the dashboard card, but resumes at its step with its answers (#3360) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0916: an old paused lesson leaves the dashboard card but resumes with its answers` |
+
 ### Position + Navigation in Set (#2793) (TS-0067)
 
 | TC | What is checked | Test |
@@ -473,13 +483,23 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0511 | The card after the last lesson offers “View review” first and “View set” beside it (section “next steps” switched on) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0511, TC-0512, TC-0514, TC-0516: the last lesson leads to the review of the set, which counts the mistakes and leads on` |
+| TC-0512 | The review shows the four figures, the mistakes per lesson and per type, and each weak spot with the wrong answer | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0511, TC-0512, TC-0514, TC-0516: the last lesson leads to the review of the set, which counts the mistakes and leads on` |
 | TC-0513 | The set review counts only elements with an uncleared mistake as open (#3166) | `frontend/src/lib/statistics/set-review.test.ts` :: `counts an element as open only while it has an error and is not mastered`<br>`frontend/src/lib/statistics/set-review.test.ts` :: `closes an open element once the SRS marks it mastered`<br>`frontend/src/components/progress/ReviewReport.test.tsx` :: `renders Still open from the aggregate's elementsOpen instead of re-deriving it (#3166)` |
+| TC-0514 | “Practise mistakes” leads to the reviews of the set, “Back to the set” to its page | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0511, TC-0512, TC-0514, TC-0516: the last lesson leads to the review of the set, which counts the mistakes and leads on` |
+| TC-0516 | The figures of the review in browser mode come from the local database | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0511, TC-0512, TC-0514, TC-0516: the last lesson leads to the review of the set, which counts the mistakes and leads on` |
 
 ### Learning Path Set: "Repeat All" Resets Results (#3170) (TS-0070)
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0517 | “Repeat all” appears for a set with results and not for an untouched one (#3170) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0517, TC-0518, TC-0520, TC-0521, TC-0522, TC-0523: resetting a finished set starts it again and keeps XP, badges and mistakes` |
+| TC-0518 | The question names the set, the number of lessons, what is reset, what stays and the average so far (#3170) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0517, TC-0518, TC-0520, TC-0521, TC-0522, TC-0523: resetting a finished set starts it again and keeps XP, badges and mistakes` |
 | TC-0519 | Cancel or Escape when resetting a set leaves its stars and progress unchanged (#3171) | `frontend/src/components/learning-path/SetDetail.reset.test.tsx` :: `opens the confirmation with the set's current average and does nothing on cancel`<br>`frontend/src/shared/feedback/ConfirmDialog.test.tsx` :: `cancels on Escape and on backdrop click` |
+| TC-0520 | Resetting reports success, opens lesson 1 and leaves the set without progress and open mistakes (#3170) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0517, TC-0518, TC-0520, TC-0521, TC-0522, TC-0523: resetting a finished set starts it again and keeps XP, badges and mistakes` |
+| TC-0521 | A set marked as completed or deferred is active again after the reset, and “Continue learning” lists it as started once a step is answered (#3170) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0517, TC-0518, TC-0520, TC-0521, TC-0522, TC-0523: resetting a finished set starts it again and keeps XP, badges and mistakes`<br>`frontend/src/lib/learning-path/reset-set-results.test.ts` :: `reactivates a set stored as %s, like the restart-set flow` |
+| TC-0522 | XP and badges are unchanged after the reset (#3170) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0517, TC-0518, TC-0520, TC-0521, TC-0522, TC-0523: resetting a finished set starts it again and keeps XP, badges and mistakes` |
+| TC-0523 | The reset writes to both storages: the browser database and the server interface (#3170) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0517, TC-0518, TC-0520, TC-0521, TC-0522, TC-0523: resetting a finished set starts it again and keeps XP, badges and mistakes`<br>`frontend/src/lib/learning-path/reset-set-results.test.ts` :: `deletes exactly the set's rows via learning-data/delete and starts a run via set-runs, nothing else` |
 
 ### Set Page: Lesson List + Progress (#2793 Stages 2-3) (TS-0071)
 
@@ -591,10 +611,21 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC-0610 | The collapsed button names the chosen language pair, and the choice is marked in the list (#2359) | `frontend/src/components/content/DiscoverPairMatrix.test.tsx` :: `summarizes the active pair on the collapsed trigger when it is present`<br>`frontend/src/pages/content/Discover.storage-modes.test.tsx` :: `offers the language-pair matrix and presets both axes on selection, in this mode (EXP-048 #2337)` |
 | TC-0612 | The "subject area" entry shows no choice of language pairs (#2337) | `frontend/src/components/content/DiscoverPairMatrix.test.tsx` :: `renders nothing in the knowledge entry` |
 
+### Set Status Remains (active/deferred/completed, both modes) (TS-0085)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0617 | A deferred set is still deferred after visiting another page (#2038) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0617, TC-0618, TC-0619, TC-0620: a set keeps its status over the menu, the back button and a new start of the app` |
+| TC-0618 | The same over the menu and over the back button of the browser (#2038) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0617, TC-0618, TC-0619, TC-0620: a set keeps its status over the menu, the back button and a new start of the app` |
+| TC-0619 | Active, deferred, completed and active again: every status survives leaving the page (#2038) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0617, TC-0618, TC-0619, TC-0620: a set keeps its status over the menu, the back button and a new start of the app` |
+| TC-0620 | The status is still there when the app is closed and opened again (#2038) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0617, TC-0618, TC-0619, TC-0620: a set keeps its status over the menu, the back button and a new start of the app` |
+
 ### Continue Learning Suggestion: Ranking and Visible Set Completion (#2123, #3020) (TS-0086)
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0622 | A set played through in order carries the tag “Set completed” with check and stars (#3020) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0622, TC-0623: a finished set says so and leads back to the last lesson played` |
+| TC-0623 | The row of a finished set leads back to the last lesson played (#3020) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0622, TC-0623: a finished set says so and leads back to the last lesson played` |
 | TC-0624 | A started set stands above a completed one in "Continue learning" (#2123, #3020) | `frontend/src/components/dashboard/ContinueLearning.test.tsx` :: `keeps a still-open set above the finished tag` |
 | TC-0625 | Of several completed sets only the most recently finished one is shown | `frontend/src/lib/content/browse/continue-learning.test.ts` :: `tags at most the most recently finished set, never an archive (#3020)`<br>`frontend/src/components/dashboard/ContinueLearning.test.tsx` :: `tags a completed set with no due reviews as finished` |
 | TC-0626 | With nothing to continue, "Continue learning" shows an empty state with a link to your own content (#2123, #3020) | `frontend/src/components/dashboard/ContinueLearning.test.tsx` :: `shows a friendly empty state when showWhenEmpty=true` |
@@ -607,13 +638,22 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0631 | Every kind of row has an X: resume, next lesson, due reviews and finished set (#3023) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0631: the rows to resume, for the next lesson and for a finished set have an X`<br>`e2e/dexie/continue-learning.spec.ts` :: `TC-0631: a row for due reviews has an X too` |
+| TC-0632 | The X removes the row at once and says that it comes back (#3023) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0632, TC-0633, TC-0634, TC-0636: the X hides the row, says it comes back, and touches nothing else` |
+| TC-0633 | The row stays away after a reload (#3023) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0632, TC-0633, TC-0634, TC-0636: the X hides the row, says it comes back, and touches nothing else` |
+| TC-0634 | Hiding a row changes neither the set nor the progress nor the review cards (#3023) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0632, TC-0633, TC-0634, TC-0636: the X hides the row, says it comes back, and touches nothing else` |
 | TC-0635 | A dismissed row comes back as soon as the set is worked on again (#3023) | `frontend/src/components/dashboard/ContinueLearning.test.tsx` :: `brings a dismissed row back when the set is touched again (#3023)`<br>`frontend/src/lib/content/browse/prefs/continue-dismissed-store.test.ts` :: `shows the row again after newer activity on the set` |
+| TC-0636 | With every row hidden the block offers a way to start (#3023) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0632, TC-0633, TC-0634, TC-0636: the X hides the row, says it comes back, and touches nothing else` |
+| TC-0637 | A hidden row stays hidden after export, deletion of all data and import (#3023) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0637: a hidden row stays hidden after export, deletion and import` |
+| TC-0638 | On a phone the X is 44 px wide and high, and a tap at its edge does not open the row (#3023) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0638: the X is 44 px wide and high and does not open the row` |
 
 ### Continue Learning: Step Counter Names Re-entry Point (#3076) (TS-0088)
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0639 | Leaving a lesson of eight steps at step 4 over the menu (#3076) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0639, TC-0641: the row names the step of eight at which the lesson goes on` |
 | TC-0640 | The resume row names the step where the lesson continues, not the number of solved exercises (#3076) | `frontend/src/components/dashboard/ContinueLearning.test.tsx` :: `names the step the resume lands on, not the number of graded exercises` |
+| TC-0641 | “Resume” lands on the step the row names (#3076) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0639, TC-0641: the row names the step of eight at which the lesson goes on` |
 
 ### Complete Lesson Without Button (#3792) (TS-0135)
 
@@ -621,7 +661,10 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 |----|----|----|
 | TC-0973 | The summary completes the lesson without a button and shows the check mark next to the heading (#3792) | `frontend/src/components/lesson/summary/LessonSummary.markComplete.test.tsx` :: `learner present: neither a completion button nor the hint`<br>`e2e/manual-automation/session2-learning-flow.spec.ts` :: `result screen: copy + save, XP gain, and header badge update` |
 | TC-0974 | A played lesson is marked as done in the set view after "Next lesson" (#3792) | `e2e/dexie/lesson-complete-on-summary.spec.ts` :: `going on with Next lesson leaves the finished lesson completed, with XP and in the set view` |
+| TC-0975 | The XP on the dashboard rise by the XP the summary shows (#3792) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0975: the XP on the dashboard rise by the XP the summary shows` |
+| TC-0976 | Leaving the summary over the logo leaves the lesson completed, neither to resume nor paused (#3792) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0976: leaving the summary over the logo leaves the lesson completed, not paused` |
 | TC-0977 | A lesson that is already completed gives no second XP when it is opened again (#3792) | `e2e/dexie/lesson-complete-on-summary.spec.ts` :: `a revisited, already completed lesson is not completed a second time` |
+| TC-0978 | Without a learner profile the summary says that nothing is saved (#3792) | `frontend/src/components/lesson/summary/LessonSummary.markComplete.test.tsx` :: `anonymous run: the reason hint is visible and there is no completion button` |
 
 ### Update Protection: No Silent Progress Loss on Set Update (#2128) (TS-0089)
 
