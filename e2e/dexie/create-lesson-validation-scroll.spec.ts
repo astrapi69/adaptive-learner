@@ -64,6 +64,11 @@ test.describe("#2036 title validation scrolled into view (mobile 375px)", () => 
         await expect(title).toBeFocused();
         await expect(title).toBeInViewport();
         await expect(page.getByTestId("create-lesson-title-error")).toBeInViewport();
+        // The field itself is marked, in the color of the message.
+        const message = await page
+            .getByTestId("create-lesson-title-error")
+            .evaluate((el) => getComputedStyle(el).color);
+        await expect(title).toHaveCSS("border-color", message);
         // Still on step 1 (invalid submit did not advance).
         await expect(page.getByTestId("create-lesson-step-1")).toBeVisible();
         await expect(page.getByTestId("create-lesson-step-2")).toHaveCount(0);

@@ -154,7 +154,7 @@ export default function MetadataStep({
           className={cn(
             showError &&
               titleMissing &&
-              "border-[var(--error)] focus-visible:ring-[var(--error)]",
+              "border-[var(--error)]! focus-visible:ring-[var(--error)]",
           )}
           aria-invalid={showError && titleMissing ? true : undefined}
           aria-describedby={
