@@ -487,7 +487,12 @@ export function useLesson(opts: UseLessonOptions): UseLessonResult {
           ...(eventKind ? { step_event: _stepEvent(eventKind) } : {}),
           [flag]: true,
         });
-        persistedStepRef.current = updated.current_step ?? null;
+        // After giving up, this view stays where it is until it closes; a
+        // position write from here would put the lesson under way again.
+        persistedStepRef.current =
+          flag === "mark_abandoned"
+            ? currentStepIndexRef.current
+            : (updated.current_step ?? null);
         setProgress(updated);
       } catch (err) {
         _returnStepTime(timeDelta);

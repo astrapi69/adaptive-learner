@@ -283,6 +283,19 @@ function applyLifecycle(
   }
 }
 
+/** #4508 - put a given-up lesson under way again once the learner works on
+ *  it: an answer or a step change counts, a late write of study time does
+ *  not (mirrors the backend ``_reopen_given_up_lesson``). */
+function reopenGivenUpLesson(
+  row: LessonProgressRow,
+  body: LessonProgressUpsertBody,
+): void {
+  if (row.status !== "abandoned") return;
+  if (body.step_result == null && body.current_step == null) return;
+  row.status = "in_progress";
+  row.abandoned_at = null;
+}
+
 export async function upsertLessonProgressDexie(
   userId: string,
   body: LessonProgressUpsertBody,
@@ -350,6 +363,7 @@ export async function upsertLessonProgressDexie(
     }
 
     applyLifecycle(row, body, now);
+    if (lifecycleCount === 0) reopenGivenUpLesson(row, body);
 
     if (body.step_event) {
       appendStepEvent(row, body.step_event, now);

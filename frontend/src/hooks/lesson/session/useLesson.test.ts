@@ -589,6 +589,24 @@ describe("useLesson: the action log (#3365)", () => {
     expect(lastEvent()).toBeUndefined();
   });
 
+  it("writes no position after giving up on a later step (#4508)", async () => {
+    const result = await _ready();
+    act(() => result.current.goToStep(1));
+    await waitFor(() => expect(upsertProgressMock).toHaveBeenCalledTimes(1));
+    upsertProgressMock.mockResolvedValue({
+      ...FRESH_PROGRESS,
+      status: "abandoned",
+      current_step: 0,
+    });
+    await act(async () => {
+      await result.current.markAbandoned();
+    });
+    expect(upsertProgressMock).toHaveBeenCalledTimes(2);
+    expect(upsertProgressMock.mock.calls[1][1]).toMatchObject({
+      mark_abandoned: true,
+    });
+  });
+
   it("resumes on the step last arrived on, not the further position", async () => {
     const result = await _ready({
       ...FRESH_PROGRESS,

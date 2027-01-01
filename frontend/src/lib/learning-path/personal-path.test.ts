@@ -116,6 +116,26 @@ function build(
   });
 }
 
+describe("buildPersonalPath — a lesson given up (#4508)", () => {
+  it("counts as not started, so the set offers its first lesson", () => {
+    const given = {
+      status: "abandoned" as const,
+      abandoned_at: "2026-06-02T10:00:00Z",
+    };
+    const { activeSets } = build({
+      sets: [setInput("psych", "Psychologie", ["01.json", "02.json"])],
+      progress: {
+        [lessonKey("psych", "01.json")]: progress("psych", "01.json", given),
+        [lessonKey("psych", "02.json")]: progress("psych", "02.json", given),
+      },
+    });
+    expect(activeSets[0].lessons.map((lesson) => lesson.status)).toEqual([
+      "not_started",
+      "not_started",
+    ]);
+  });
+});
+
 describe("buildPersonalPath — set grouping + percentage", () => {
   it("computes completed count and percentage from progress", () => {
     const sets = [

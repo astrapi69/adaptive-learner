@@ -280,6 +280,7 @@ def upsert_progress(
         row.lesson_mode = update.lesson_mode
 
     just_completed = _apply_lifecycle_flags(row, update, now)
+    _reopen_given_up_lesson(row, update)
 
     if update.step_event is not None:
         _append_step_event(row, update.step_event, now)
@@ -377,6 +378,24 @@ def _apply_step_result(row: LessonProgress, step_result: dict[str, Any], now: da
     results[step_result["step_id"]] = merged
     row.step_results = json.dumps(results, sort_keys=True)
     row.score_correct, row.score_total = _recompute_score(results)
+
+
+def _reopen_given_up_lesson(row: LessonProgress, update: ProgressUpdate) -> None:
+    """Put a given-up lesson under way again once the learner works on it (#4508).
+
+    An answer or a step change counts; a late write of study time does not.
+    """
+    worked_on = update.step_result is not None or update.current_step is not None
+    flagged = (
+        update.mark_completed
+        or update.mark_paused
+        or update.mark_abandoned
+        or update.mark_resumed
+        or update.mark_restarted
+    )
+    if row.status == "abandoned" and worked_on and not flagged:
+        row.status = "in_progress"
+        row.abandoned_at = None
 
 
 def _apply_lifecycle_flags(row: LessonProgress, update: ProgressUpdate, now: datetime) -> bool:

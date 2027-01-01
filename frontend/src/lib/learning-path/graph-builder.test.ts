@@ -163,6 +163,14 @@ describe("masteryForLesson", () => {
 describe("buildLearningPathGraph", () => {
   const { nodes, edges } = buildLearningPathGraph(input());
 
+  it("a lesson given up counts as not started (#4508)", () => {
+    const given = input();
+    const key = lessonKey("fr-a1", "02.json");
+    given.progress[key] = { ...given.progress[key], status: "abandoned" };
+    const node = buildLearningPathGraph(given).nodes.find((n) => n.id === key);
+    expect(node?.data).toMatchObject({ status: "not_started" });
+  });
+
   it("produces one group node + one node per lesson", () => {
     expect(nodes.filter((n) => n.type === "setGroup")).toHaveLength(1);
     expect(nodes.filter((n) => n.type === "lesson")).toHaveLength(3);

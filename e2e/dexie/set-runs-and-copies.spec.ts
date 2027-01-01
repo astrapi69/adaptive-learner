@@ -110,9 +110,13 @@ test("TC-0352, TC-0353, TC-0354, TC-0355, TC-0356, TC-0359: a finished set start
   await openMyContent(page);
   expect(await runs(page)).toEqual(["1 a 1", "1 b 1"]);
 
-  // The results of a lesson belong to no run, so the lesson is replayed.
+  const lesson = async () => {
+    const [row] = await readTable(page, "lessonProgress");
+    return { status: row.status, attempts: row.attempts };
+  };
+  expect(await lesson()).toEqual({ status: "abandoned", attempts: 1 });
+  // The lesson opens on its first question, not on the old summary.
   await by(page, `content-set-${SET_ID}-open`).click();
-  await page.getByRole("button", { name: "Erneut üben" }).click();
   for (let step = 0; step < 2; step++) {
     await by(page, "free-text-input").fill("zzzzz");
     await by(page, "lesson-check").click();
@@ -121,6 +125,7 @@ test("TC-0352, TC-0353, TC-0354, TC-0355, TC-0356, TC-0359: a finished set start
   await expect
     .poll(() => runs(page))
     .toEqual(["1 a 1", "1 b 1", "2 a 1", "2 b 1"]);
+  await expect.poll(lesson).toEqual({ status: "completed", attempts: 2 });
 
   const stored = async () => [
     await runs(page),
