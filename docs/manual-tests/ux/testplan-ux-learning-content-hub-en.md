@@ -130,83 +130,25 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0080 Discover Stage 1: Facets, Brands, Empty State (EXP-048, #2320-#2324)
 
-> TC-0579, TC-0580, TC-0584, TC-0585 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0579, TC-0580, TC-0581, TC-0582, TC-0583, TC-0584, TC-0585, TC-0586 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 > Where: Discover (`/content?tab=discover`). Test in BOTH storage modes
 > (API + Dexie); the facets read the search index and are mode-independent.
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0581 | The "AI-checked" facet is gone; the AI badge on the entry stays (#2321) | | | |
-| TC-0582 | Active restrictions (level, domain, trust, review, search) appear as removable marks above the list; clicking a mark's X clears exactly that restriction (#2323) | | | |
-| TC-0583 | Domain names are translated (Dog training, Technology, Software, Philosophy, Traffic knowledge instead of raw identifiers) (#2320) | | | |
-| TC-0586 | Phone (narrow width): the marks row stays ONE horizontally-scrollable line, never wraps, and does not eat half the height | | | |
 | TC-0587 | **[MOBILE] "Discover" in the app on the home screen ([#2322](https://github.com/astrapi69/adaptive-learner/issues/2322))**<br>You need: an iPhone with the app on the home screen (TC-0762).<br>1. In the app open "Content" > "Discover", tap "I want to" and choose "Everything".<br>2. Tap "Language", then "Target language", and choose "French" there.<br>3. Tap the button "English → French" below and choose another pair at "English".<br>4. Set "Target language" to "All target languages", scroll to the very bottom and tap "Show more" if it is there.<br>5. Switch airplane mode on and search for `Frensh`, with this typing mistake.<br>6. Close the app completely and open it again. | after 1 to 3: Every selection opens above the list, and by scrolling you reach its last entry. Every button can be hit at the first try.<br>after 4: More sets are added, and you stay at the same place.<br>after 5: The French sets appear without a network too.<br>after 6: "I want to" still shows your last choice.<br>Automated: `frontend/src/lib/content/repos/discover-index.test.ts` (search, typing mistakes and filters).<br>By hand only: the installed app on a real iPhone. | | |
 
 ### TS-0081 Discover Stage 2: Entries, Source Facet, Language Name Search (EXP-048, #2329-#2331)
 
+> TC-0588, TC-0589, TC-0590, TC-0591, TC-0592, TC-0593 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 > Where: Discover (`/content?tab=discover`). Test in BOTH storage modes
 > (API + Dexie); the facets read the search index and are mode-independent.
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0588 | Entry control ("I want to") as the first permanently-visible mark; three presets with counts: Learn a language / A subject / Everything (#2331) | | | |
-| TC-0589 | "Learn a language" preset (the default on first visit): language sets only; target-language + level facets visible, domain facet hidden (#2331) | | | |
-| TC-0590 | Switching to "A subject": knowledge sets only; domain facet visible, level + target facets hidden; the choice persists across a reload (#2331) | | | |
-| TC-0591 | "Everything" shows both populations; switching entries clears the restrictions the new entry hides, so the list never silently drops to zero (#2331) | | | |
-| TC-0592 | Source facet: appears once more than one source is present; selecting one restricts to that source, with a per-source count (#2330) | | | |
-| TC-0593 | Language-name search: switch the UI to English and type "Spanish" - the German-authored Spanish sets are found (the pair's UI-language names are searchable) (#2329) | | | |
 | TC-0594 | Phone (narrow width): the entry mark joins the ONE horizontally-scrollable marks row and does not wrap | | | |
-
-### TS-0082 Discover Stage 3: Progressive Rendering (EXP-048, #2333)
-
-> TC-0596 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-> Where: Discover (`/content?tab=discover`). To get past 24 results, set the
-> entry to "Everything" and the source language to "All languages". Testable in
-> BOTH storage modes; the logic is mode-independent.
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0597 | No infinite scroll; the button disappears after the last batch | | | |
-| TC-0598 | A filter, search or sort change starts over from the first batch | | | |
-| TC-0599 | Applies to both the card grid and the list view | | | |
-
-### TS-0083 Discover Stage 3: Typo Tolerance + Search Ranking (EXP-048, #2336)
-
-> TC-0601, TC-0604 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-> Where: Discover (`/content?tab=discover`), search box. Threshold deliberately
-> overridden: the exploration scheduled this only from ~200 sets (currently ~46);
-> it is built now on an explicit user decision. Testable in BOTH storage modes;
-> the logic is mode-independent.
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0602 | Two or more typos in the same word do NOT find the set (tolerance stays tight) | | | |
-| TC-0603 | Very short search words (under 4 characters) stay exact; a 3-character typo finds nothing wrong | | | |
-| TC-0605 | Exact matches rank above typo-only matches when sorting by "Relevance" | | | |
-
-### TS-0084 Discover Stage 3: Language Pair Selection (collapsible alternative entry) (EXP-048, #2337, #2359)
-
-> TC-0610, TC-0612 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-> Where: Discover (`/content?tab=discover`), the "Language pairs" area above the
-> result list. Threshold deliberately overridden: the exploration scheduled this
-> only from ~30 populated pairs (currently 14); built now on an explicit user
-> decision. Shown in the "Learn a language" and "Everything" entries once more
-> than one pair is populated. Testable in BOTH storage modes; the logic is
-> mode-independent.
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0607 | Above the list sits ONE collapsible button, collapsed by default; with no selection it reads "Choose a language pair (N)" with the pair count (#2359) | | | |
-| TC-0608 | Expanding (click/tap the button) shows the populated pairs grouped by SOURCE language (one heading per source, its targets with counts below, most-populated first); tapping again collapses it (#2359) | | | |
-| TC-0609 | Tapping a target presets BOTH the source and target language at once and switches to the "Learn a language" entry; the list then shows only that pair's sets (#2337) | | | |
-| TC-0611 | A pair in a DIFFERENT instruction language (e.g. the "English" group, "Spanish" target) jumps there too; the source language stays freely changeable afterwards (#2337) | | | |
-| TC-0613 | Flag icons: each language name is prefixed with a flag emoji - in the pair selection's group headings and target buttons AND in the source/target language menus; the language name stays next to it, so on platforms without flag emoji (e.g. Windows) the name is still readable (#2359). Note: a language is not a country; the mapping is a deliberate convention (English -> UK, Portuguese -> Portugal) | | | |
-| TC-0614 | Keyboard: the button is reachable via Tab and toggles open/closed with Enter/Space; when expanded, the target buttons are reachable via Tab (#2359) | | | |
-| TC-0615 | Phone (narrow width): collapsed the selection costs ONE line; expanded the content stays scrollable and does not eat half the screen height (#2359) | | | |
 
 ### TS-0085 Set Status Remains (active/deferred/completed, both modes)
 
