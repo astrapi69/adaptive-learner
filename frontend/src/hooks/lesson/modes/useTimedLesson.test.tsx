@@ -86,6 +86,27 @@ describe("useTimedLesson", () => {
   });
 });
 
+describe("the clock of the first question", () => {
+  it.each([
+    ["the lesson loads after the page", { lesson: null }],
+    ["the timed mode is switched on during the question", { enabled: false }],
+  ])("starts with the full time when %s", (_name, before) => {
+    const o = opts();
+    const { result, rerender } = renderHook(
+      (props: object) => useTimedLesson({ ...o, ...props } as never),
+      { initialProps: before as object },
+    );
+    rerender({});
+    expect(result.current.remainingSeconds).toBe(20);
+    expect(result.current.timedOut).toBe(false);
+    act(() => {
+      vi.advanceTimersByTime(19_000);
+    });
+    expect(result.current.remainingSeconds).toBe(1);
+    expect(o.recordStepResult).not.toHaveBeenCalled();
+  });
+});
+
 /**
  * Behaviour pins for the #4177 reducer extraction: what the hook does
  * across steps (bonus carry, timing records, freeze on check), so moving

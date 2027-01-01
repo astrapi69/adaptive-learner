@@ -32,6 +32,8 @@ import type { ContentLessonExercise } from "../../../storage/types";
 export interface TimedRunState {
   /** The step the run was last reset for (-1 before the first step). */
   stepIndex: number;
+  /** The limit without bonus the clock was last started with. */
+  baseLimitSeconds: number;
   /** Bonus seconds earned by the last answer, for the next question. */
   carriedBonus: number;
   /** Bonus seconds applied to the current question, fixed at its start. */
@@ -80,6 +82,7 @@ export type TimedRunAction =
 /** A run before its first step. */
 export const INITIAL_TIMED_RUN: TimedRunState = {
   stepIndex: -1,
+  baseLimitSeconds: 0,
   carriedBonus: 0,
   appliedBonus: 0,
   remaining: 0,
@@ -163,6 +166,7 @@ export function timedRunReducer(
       return {
         ...run,
         stepIndex: action.stepIndex,
+        baseLimitSeconds: action.baseLimitSeconds,
         appliedBonus,
         remaining:
           action.baseLimitSeconds > 0
