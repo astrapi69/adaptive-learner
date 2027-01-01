@@ -25,28 +25,21 @@ issues:
   adaptive-learner#4233:
     summary: "the application layer between the UI and getStorage(), one use case at a time"
     waits: nothing
-    detail: "Four flows have moved: the restore (#4237), the table import and the set download (#4337), and the lesson import (#4374); each further flow moves when a change touches it, as architecture.md 'Use cases and layer direction' says."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4374
-    checked: 2026-12-29
+    detail: "Seven flows run through a use case: the restore (#4237), the table import (#4265), the set download (#4337), the lesson import (#4374), rating and ending a session (#4437), the session start and resume (#4468) and the Anki import (#4475); each further flow moves when a change touches it, as architecture.md 'Use cases and layer direction' says."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4475
+    checked: 2027-01-01
   adaptive-learner#4252:
     summary: "content: verify the set ZIP round trip with images across two devices"
     waits: external
     detail: "Needs two real devices for the export on one and the import on the other; the open points (5 MiB cap, URL images, relative asset paths) are listed in the issue."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4252
     checked: 2026-12-25
-  adaptive-learner#4253:
-    summary: "content: import Anki .apkg decks (basic and cloze notes, images)"
-    waits: nothing
-    detail: "Decided 2026-12-31: a first stage without a new dependency reads the legacy export only and refuses the current format with a note; a zstd decoder comes only on demand (#4429). The first stage is in work since 2027-01-01."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4253#issuecomment-8251182070
-    checked: 2027-01-01
   adaptive-learner#4429:
     summary: "content: read the current Anki package format, second stage of the Anki import"
-    waits: issue
-    detail: "Comes after the first stage (#4253); it needs a zstd decoder, a protobuf reader and a second note-type reader, and waits for a reason: a user who asks, or real decks measured to be in the current format."
+    waits: external
+    detail: "The first stage is merged (#4475, 2027-01-01): the legacy export is read, the current format is refused with a note. Reading it needs a zstd decoder, a protobuf reader and a second note-type reader, and waits for a reason: a user who asks, or real decks measured to be in the current format."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4429
-    checked: 2026-12-31
-    blocked_by: [adaptive-learner#4253]
+    checked: 2027-01-01
   adaptive-learner#3927:
     summary: "pattern drill: a cloze with worked examples, answered by typing or word tiles"
     waits: external
@@ -54,11 +47,11 @@ issues:
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3927#issuecomment-8250890966
     checked: 2026-12-31
   adaptive-learner#3733:
-    summary: "image-size runners move to ubuntu-26.04 once it is GA"
-    waits: external
-    detail: "Waits for ubuntu-26.04 to be generally available on GitHub runners."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3733
-    checked: 2026-10-29
+    summary: "image-size runners move to ubuntu-26.04"
+    waits: decision
+    detail: "The 26.04 runners exist and are measured (2027-01-01). Their Docker keeps images in the containerd store, where a pulled image reads about 555 kB more than a built one (it carries its attestations), more than the gate's tolerance. The owner chooses how the gate measures before the runners move; recommended: count the image's own blobs and leave the attestations out."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3733#issuecomment-8280424526
+    checked: 2027-01-01
   adaptive-learner#3544:
     summary: "app root intermittently missing at 390 px in the mobile smoke"
     waits: external
@@ -75,15 +68,15 @@ issues:
   adaptive-learner#3151:
     summary: "websockets 17, isort 9 and filelock 4 bumps"
     waits: external
-    detail: "filelock 4.6.1, datamodel-code-generator 0.112.0 and ast-serialize 0.13.1 are in; isort 9 waits for datamodel-code-generator to lift isort<9, and websockets 17 comes only with the google-genai 3.x major (live-call proof as #3148/#3149)."
+    detail: "filelock 4.6.1, datamodel-code-generator 0.118.0 (#4448) and ast-serialize 0.13.1 are in; isort 9 waits for datamodel-code-generator to lift isort<9, which 0.118.0 still requires (PyPI, 2027-01-01), and websockets 17 comes only with the google-genai 3.x major (live-call proof as #3148/#3149)."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3151#issuecomment-7843690254
-    checked: 2026-12-18
+    checked: 2027-01-01
   adaptive-learner#3150:
     summary: "TypeScript 7"
     waits: external
-    detail: "Blocked by the typescript-eslint peer range (typescript-eslint#10940)."
+    detail: "Blocked by the typescript-eslint peer range (typescript-eslint#10940): 8.79.0 still asks for typescript below 6.1.0 (npm, 2027-01-01)."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3150
-    checked: 2026-10-29
+    checked: 2027-01-01
   adaptive-learner#3149:
     summary: "openai SDK 3.x for ai-openai and ai-perplexity"
     waits: external
@@ -107,9 +100,9 @@ issues:
   learn-content-engine#298:
     summary: "dev dependency updates, the vitest major as its own pull request"
     waits: external
-    detail: "The 4 findings left of 32, all development only, wait for a typedoc release that accepts minimatch 11. The coverage floor decided on 2026-12-31 is merged (pull request 301 there: the measured values are thresholds that CI checks)."
+    detail: "The 4 findings left of 32, all development only, wait for a typedoc release that accepts minimatch 11 (0.28.20 still asks for ^10.2.5; npm, 2027-01-01). The coverage floor decided on 2026-12-31 is merged (pull request 301 there: the measured values are thresholds that CI checks)."
     evidence: https://github.com/astrapi69/learn-content-engine/issues/298#issuecomment-8253768587
-    checked: 2026-12-31
+    checked: 2027-01-01
   adaptive-learner-content#274:
     summary: "the content repository's LESSON-FORMAT.md differs from the template's"
     waits: decision
