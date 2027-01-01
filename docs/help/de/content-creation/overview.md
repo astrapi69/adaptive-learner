@@ -133,6 +133,36 @@ KI-Schlüssel.
 - Eine Tabelle braucht mindestens 4 Karten. Lange Tabellen werden auf
   mehrere Lektionen mit höchstens 10 Karten verteilt.
 
+#### Einen Anki-Stapel importieren {#import-anki}
+
+Lernst du schon mit Anki, kannst du einen Stapel mitbringen: **Inhalte >
+Importieren > Anki-Stapel importieren** macht aus einem Stapelpaket
+(`.apkg`) direkt fertige Lektionen unter **Meine Lektionen**, ohne
+KI-Schlüssel.
+
+- Exportiere den Stapel in Anki als `.apkg`-Datei und schalte dabei
+  **„Unterstütze ältere Anki-Versionen“** ein, mit Medien, wenn die
+  Karten Bilder haben. Ankis aktuelles Paketformat kann noch nicht
+  gelesen werden; der Dialog sagt das und nennt diese Option.
+- **Vorder- und Rückseite** sind die Felder, die die erste Karte jedes
+  Notiztyps zeigt. Weitere Felder werden zum Beispielsatz oder zu den
+  Notizen.
+- Aus **Lückentext-Notizen** (`{{c1::Madrid}}`) entsteht eine Karte pro
+  Lücke, in eigenen Lektionen mit Lückentext-Übungen.
+- **Bilder** (JPEG, PNG, WebP) werden zu Kartenbildern. **Audio** wird
+  nicht importiert.
+- Notizen mit derselben Vorderseite werden **eine Karte**, die alle
+  Übersetzungen annimmt. Notizen mit einer leeren Seite oder einem zu
+  langen Text und Lückentext-Notizen, deren Lücke sich nicht abfragen
+  lässt (etwa Bildverdeckung), werden ausgelassen; der Dialog nennt die
+  Anzahl.
+- Ein Stapel braucht mindestens 4 Karten, die Datei darf bis zu 50 MB
+  groß sein. Lange Stapel werden auf mehrere Lektionen mit höchstens
+  10 Karten verteilt.
+- Das Set trägt unter Meine Lektionen den Hinweis **aus Anki** und lässt
+  sich nicht für die Community bereitstellen: Ein Stapel ist oft das
+  Werk von jemand anderem.
+
 #### Wissens-Lektion aus Text (Buch-Modus) {#book-mode}
 
 Die fünfte Vorlagen-Karte, **„Wissens-Lektion aus Text"**, startet

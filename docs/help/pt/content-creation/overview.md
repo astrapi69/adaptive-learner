@@ -137,6 +137,36 @@ em lições prontas em **Minhas lições**, sem chave de IA.
 - Uma tabela precisa de pelo menos 4 cartões. As tabelas longas são
   distribuídas por várias lições com 10 cartões no máximo.
 
+#### Importar um baralho do Anki {#import-anki}
+
+Se já estudas com o Anki, podes trazer um baralho: **Conteúdo >
+Importar > Importar baralho do Anki** transforma um pacote de baralho
+(`.apkg`) diretamente em lições prontas em **Minhas lições**, sem chave
+de IA.
+
+- No Anki, exporta o baralho como ficheiro `.apkg` com a opção
+  **“Suporta versões antigas do Anki”** ativada, e com a multimédia se
+  os cartões tiverem imagens. O formato de pacote atual do Anki ainda
+  não pode ser lido; a janela indica-o e nomeia esta opção.
+- **Frente e verso** são os campos que o primeiro cartão de cada tipo
+  de nota mostra. Os restantes campos passam a ser a frase de exemplo
+  ou as notas.
+- As **notas de lacunas** (`{{c1::Madrid}}`) dão um cartão por lacuna,
+  em lições próprias com exercícios de preencher lacunas.
+- As **imagens** (JPEG, PNG, WebP) tornam-se imagens de cartão. O
+  **áudio** não é importado.
+- As notas com a mesma frente tornam-se **um único cartão** que aceita
+  todas as suas traduções. As notas com um lado vazio ou um texto
+  demasiado longo, e as notas de lacunas cuja lacuna não pode ser
+  perguntada (a oclusão de imagem, por exemplo), são omitidas; a janela
+  indica quantas.
+- Um baralho precisa de pelo menos 4 cartões, e o ficheiro pode ter até
+  50 MB. Os baralhos longos são distribuídos por várias lições com 10
+  cartões no máximo.
+- O conjunto tem a marca **do Anki** em Minhas lições e não pode ser
+  partilhado com a comunidade: um baralho é muitas vezes obra de outra
+  pessoa.
+
 #### Lição de conhecimento a partir de texto (modo livro) {#book-mode}
 
 O quinto cartão de modelo, **«Lição de conhecimento a partir de

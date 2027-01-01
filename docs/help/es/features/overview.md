@@ -122,6 +122,10 @@ Consulta [Resumen de finalización de set](set-summary.md).
   y reverso, frases de ejemplo e imágenes se convierte directamente en
   lecciones, sin asistente y sin clave de API
   ([guía](../content-creation/overview.md)).
+- **Importar un mazo de Anki**: un paquete de mazo (`.apkg`) con anverso
+  y reverso, notas de huecos e imágenes se convierte directamente en
+  lecciones, sin clave de API
+  ([guía](../content-creation/overview.md#import-anki)).
 - **Un asistente sin clave de API** construye una lección completa y
   compartible: editor de tarjetas con arrastrar y soltar e
   importación CSV, subida de imagen por tarjeta, plantillas,

@@ -138,6 +138,36 @@ lecciones terminadas en **Mis lecciones**, sin clave de IA.
 - Una tabla necesita al menos 4 tarjetas. Las tablas largas se reparten
   en varias lecciones de 10 tarjetas como máximo.
 
+#### Importar un mazo de Anki {#import-anki}
+
+Si ya estudias con Anki, puedes traer un mazo: **Contenido > Importar >
+Importar mazo de Anki** convierte un paquete de mazo (`.apkg`)
+directamente en lecciones terminadas en **Mis lecciones**, sin clave de
+IA.
+
+- En Anki, exporta el mazo como archivo `.apkg` con la opción
+  **«Compatibilidad con versiones anteriores de Anki»** activada, y con
+  sus archivos multimedia si las tarjetas tienen imágenes. El formato
+  de paquete actual de Anki todavía no se puede leer; el diálogo lo
+  indica y nombra esta opción.
+- **Anverso y reverso** son los campos que muestra la primera tarjeta
+  de cada tipo de nota. Los demás campos pasan a ser la frase de
+  ejemplo o las notas.
+- De las **notas de huecos** (`{{c1::Madrid}}`) se obtiene una tarjeta
+  por hueco, en lecciones propias con ejercicios de rellenar huecos.
+- Las **imágenes** (JPEG, PNG, WebP) se convierten en imágenes de
+  tarjeta. El **audio** no se importa.
+- Las notas con el mismo anverso se convierten en **una sola tarjeta**
+  que acepta todas sus traducciones. Las notas con un lado vacío o un
+  texto demasiado largo, y las notas de huecos cuyo hueco no se puede
+  preguntar (por ejemplo, la oclusión de imagen), se omiten; el diálogo
+  indica cuántas.
+- Un mazo necesita al menos 4 tarjetas, y el archivo puede tener hasta
+  50 MB. Los mazos largos se reparten en varias lecciones de 10
+  tarjetas como máximo.
+- El conjunto lleva la marca **de Anki** en Mis lecciones y no se puede
+  compartir con la comunidad: un mazo suele ser obra de otra persona.
+
 #### Lección de conocimiento a partir de texto (modo libro) {#book-mode}
 
 La quinta tarjeta de plantilla, **"Lección de conocimiento a

@@ -11,6 +11,7 @@ Tu n'as pas besoin de construire tes leçons carte par carte. Sous **Contenu > I
 | Une leçon d'une IA de chat (ChatGPT, Claude, Gemini ...) | [Importer une leçon](#ai-lesson) | Non |
 | Une liste de vocabulaire, même venue d'une IA de chat | [Importer un tableau](#ai-table) | Non |
 | Une leçon ou un ensemble reçu de quelqu'un | [Importer une leçon](#received-lesson) | Non |
+| Un paquet Anki (`.apkg`) | [Importer un paquet Anki](overview.md#import-anki) | Non |
 | Une conversation avec une IA de chat | [Analyse rapide](#conversation) | Oui |
 | Un texte plus long, par exemple un chapitre de livre | [Leçon de connaissances à partir d'un texte](overview.md#book-mode) | Oui |
 | Un code d'invitation de ton coach | **Utiliser un code d'invitation** sur la même page | Non |
