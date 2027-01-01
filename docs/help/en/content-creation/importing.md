@@ -11,6 +11,7 @@ You do not have to build lessons card by card. Under **Content > Import** you br
 | A lesson from a chat AI (ChatGPT, Claude, Gemini ...) | [Import Lesson](#ai-lesson) | No |
 | A vocabulary list, also one from a chat AI | [Import table](#ai-table) | No |
 | A lesson or a set you received from someone | [Import Lesson](#received-lesson) | No |
+| A deck from Anki (`.apkg`) | [Import Anki deck](overview.md#import-anki) | No |
 | A conversation with a chat AI | [Quick Analysis](#conversation) | Yes |
 | A longer text, such as a book chapter | [Knowledge lesson from text](overview.md#book-mode) | Yes |
 | An invitation code from your coach | **Redeem an invitation code** on the same page | No |

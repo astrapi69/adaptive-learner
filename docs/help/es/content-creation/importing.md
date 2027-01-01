@@ -11,6 +11,7 @@ No tienes que construir las lecciones tarjeta por tarjeta. En **Contenido > Impo
 | Una lección de una IA de chat (ChatGPT, Claude, Gemini ...) | [Importar lección](#ai-lesson) | No |
 | Una lista de vocabulario, también de una IA de chat | [Importar tabla](#ai-table) | No |
 | Una lección o un conjunto que has recibido | [Importar lección](#received-lesson) | No |
+| Un mazo de Anki (`.apkg`) | [Importar mazo de Anki](overview.md#import-anki) | No |
 | Una conversación con una IA de chat | [Análisis rápido](#conversation) | Sí |
 | Un texto más largo, como un capítulo de un libro | [Lección de conocimiento a partir de texto](overview.md#book-mode) | Sí |
 | Un código de invitación de tu coach | **Canjear un código de invitación** en la misma página | No |

@@ -140,6 +140,36 @@ en leçons prêtes dans **Mes leçons**, sans clé IA.
 - Un tableau a besoin d'au moins 4 cartes. Les longs tableaux sont
   répartis en plusieurs leçons de 10 cartes au maximum.
 
+#### Importer un paquet Anki {#import-anki}
+
+Si tu apprends déjà avec Anki, tu peux apporter un paquet : **Contenu >
+Importer > Importer un paquet Anki** transforme un fichier de paquet
+(`.apkg`) directement en leçons prêtes dans **Mes leçons**, sans clé IA.
+
+- Dans Anki, exporte le paquet en fichier `.apkg` avec l'option
+  **« Gérer la compatibilité avec les versions antérieures d'Anki »**
+  activée, et avec ses médias si les cartes ont des images. Le format
+  de paquet actuel d'Anki ne peut pas encore être lu ; la fenêtre le
+  signale et nomme cette option.
+- **Recto et verso** sont les champs qu'affiche la première carte de
+  chaque type de note. Les autres champs deviennent la phrase d'exemple
+  ou les notes.
+- Les **notes à trous** (`{{c1::Madrid}}`) donnent une carte par trou,
+  dans des leçons à part avec des exercices de texte à trous.
+- Les **images** (JPEG, PNG, WebP) deviennent des images de carte.
+  L'**audio** n'est pas importé.
+- Les notes ayant le même recto deviennent **une seule carte** qui
+  accepte toutes ses traductions. Les notes dont un côté est vide ou
+  dont un texte est trop long, et les notes à trous dont le trou ne
+  peut pas être demandé (l'occlusion d'image, par exemple), sont
+  laissées de côté ; la fenêtre indique combien.
+- Un paquet a besoin d'au moins 4 cartes, et le fichier peut peser
+  jusqu'à 50 Mo. Les longs paquets sont répartis en plusieurs leçons de
+  10 cartes au maximum.
+- L'ensemble porte la mention **depuis Anki** dans Mes leçons et ne peut
+  pas être partagé avec la communauté : un paquet est souvent l'œuvre
+  de quelqu'un d'autre.
+
 #### Leçon de connaissances à partir d'un texte (mode livre) {#book-mode}
 
 La cinquième carte de modèle, **« Leçon de connaissances à

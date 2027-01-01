@@ -120,6 +120,10 @@ Ver [Revisão de conclusão de set](set-summary.md).
   frente e verso, frases de exemplo e imagens transforma-se diretamente
   em lições, sem assistente e sem chave de API
   ([guia](../content-creation/overview.md)).
+- **Importar um baralho do Anki**: um pacote de baralho (`.apkg`) com
+  frente e verso, notas de lacunas e imagens transforma-se diretamente
+  em lições, sem chave de API
+  ([guia](../content-creation/overview.md#import-anki)).
 - **Um assistente sem chave de API** constrói uma lição completa e
   partilhável: editor de cartões com arrastar e largar e importação
   CSV, carregamento de imagem por cartão, modelos, gravação

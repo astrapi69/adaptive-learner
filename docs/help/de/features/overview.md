@@ -118,6 +118,10 @@ Siehe [Set-Abschluss-Übersicht](set-summary.md).
   Vorder- und Rückseite, Beispielsätzen und Bildern wird direkt zu
   Lektionen, ohne Wizard und ohne API-Schlüssel
   ([Anleitung](../content-creation/overview.md)).
+- **Anki-Stapel importieren**: ein Stapelpaket (`.apkg`) mit Vorder- und
+  Rückseite, Lückentext-Notizen und Bildern wird direkt zu Lektionen,
+  ohne API-Schlüssel
+  ([Anleitung](../content-creation/overview.md#import-anki)).
 - **Ein Wizard ohne API-Schlüssel** baut eine vollständige, teilbare
   Lektion: Karten-Editor mit Drag-and-Drop und CSV-Import, Bild-Upload
   pro Karte, Vorlagen, Entwurfs-Autosave und Vorschau im echten
