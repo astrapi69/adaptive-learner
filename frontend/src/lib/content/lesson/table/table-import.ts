@@ -42,8 +42,8 @@ export const COLUMN_ROLES: readonly ColumnRole[] = [
 const MAX_CARDS_PER_LESSON = 10;
 
 /** ``Card.notes`` and ``Exercise.sentence`` caps of the lesson schema. */
-const NOTES_MAX_LENGTH = 2000;
-const EXAMPLE_MAX_LENGTH = 1000;
+export const NOTES_MAX_LENGTH = 2000;
+export const EXAMPLE_MAX_LENGTH = 1000;
 
 /** Header names per role beyond front and back: the ``example_label``,
  *  ``image_label`` and ``notes_label`` base words of every UI catalog,
@@ -173,6 +173,36 @@ function mergeInto(card: LessonCardDraft, repeat: LessonCardDraft): void {
   card.image ||= repeat.image;
 }
 
+/**
+ * Cards by their front, for sources where a front can repeat: a matching
+ * exercise needs distinct terms (compared without case), so a repeated
+ * front becomes one card. The further backs are accepted answers of the
+ * first card, and its empty fields are filled.
+ *
+ * @example
+ * const deck = distinctFronts();
+ * deck.add(card) || merged++;
+ * deck.cards;
+ */
+export function distinctFronts() {
+  const cards: LessonCardDraft[] = [];
+  const byFront = new Map<string, LessonCardDraft>();
+  return {
+    cards,
+    /** Add the card; ``false`` when it joined an earlier card instead. */
+    add(card: LessonCardDraft): boolean {
+      const earlier = byFront.get(card.front.toLowerCase());
+      if (earlier) {
+        mergeInto(earlier, card);
+        return false;
+      }
+      byFront.set(card.front.toLowerCase(), card);
+      cards.push(card);
+      return true;
+    },
+  };
+}
+
 /** The key an image is looked up by: its file name without folders, lower case. */
 export function imageKey(name: string): string {
   return (name.split(/[\\/]/).pop() ?? "").trim().toLowerCase();
@@ -197,13 +227,13 @@ export function rowsToCards(
   roles: readonly ColumnRole[],
   images: ReadonlyMap<string, string> = new Map(),
 ): TableCards {
+  const deck = distinctFronts();
   const result: TableCards = {
-    cards: [],
+    cards: deck.cards,
     skippedRows: 0,
     mergedRows: 0,
     missingImages: [],
   };
-  const byFront = new Map<string, LessonCardDraft>();
   const missing = new Set<string>();
   for (const row of rows) {
     const cell = (role: ColumnRole) => row[roles.indexOf(role)] ?? "";
@@ -234,14 +264,7 @@ export function rowsToCards(
       image,
       altAnswers: [],
     };
-    const earlier = byFront.get(front.toLowerCase());
-    if (earlier) {
-      mergeInto(earlier, card);
-      result.mergedRows += 1;
-      continue;
-    }
-    byFront.set(front.toLowerCase(), card);
-    result.cards.push(card);
+    if (!deck.add(card)) result.mergedRows += 1;
   }
   result.missingImages = [...missing];
   return result;

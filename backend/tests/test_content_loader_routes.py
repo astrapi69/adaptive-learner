@@ -762,11 +762,13 @@ _FRONTEND_CONTENT_TYPES = (
 
 
 def _frontend_lesson_origins() -> set[str]:
-    """The values of ``UserLessonOrigin``, read from the frontend source."""
+    """The values of ``USER_LESSON_ORIGINS``, read from the frontend source."""
     source = _FRONTEND_CONTENT_TYPES.read_text(encoding="utf-8")
-    declaration = re.search(r"export type UserLessonOrigin =([^;]+);", source)
-    assert declaration, "UserLessonOrigin not found in the frontend types"
-    return set(re.findall(r'"([a-z]+)"', declaration.group(1)))
+    declaration = re.search(r"export const USER_LESSON_ORIGINS = \[([^\]]+)\]", source)
+    assert declaration, "USER_LESSON_ORIGINS not found in the frontend types"
+    origins = set(re.findall(r'"([a-z]+)"', declaration.group(1)))
+    assert origins, "USER_LESSON_ORIGINS lists no origin"
+    return origins
 
 
 def test_save_user_set_origins_match_the_frontend() -> None:
@@ -778,7 +780,7 @@ def test_save_user_set_origins_match_the_frontend() -> None:
     assert accepted == _frontend_lesson_origins()
 
 
-@pytest.mark.parametrize("origin", ["analysis", "adaptive", "imported", "authored"])
+@pytest.mark.parametrize("origin", ["analysis", "adaptive", "imported", "authored", "anki"])
 def test_save_user_set_stores_every_origin(client: TestClient, origin: str) -> None:
     body = {
         "set_id": f"conv-{origin}",

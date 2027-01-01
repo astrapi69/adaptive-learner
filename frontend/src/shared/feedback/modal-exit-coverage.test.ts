@@ -59,7 +59,8 @@ const MODAL_REGISTRY: Record<string, ExitKind> = {
   "components/content/quality/AiValidationDialog.tsx": "modalshell",
   "components/content/quality/QualityCheckDialog.tsx": "modalshell",
   "components/content/lessons/ImportLessonModal.tsx": "modalshell",
-  "components/content/lessons/ImportTableModal.tsx": "modalshell",
+  "components/content/lessons/card-import/ImportAnkiModal.tsx": "modalshell",
+  "components/content/lessons/card-import/ImportTableModal.tsx": "modalshell",
   "components/content/share/ShareAsRepoButton.tsx": "modalshell",
   "components/onboarding/MigrationWelcomeDialog.tsx": "modalshell",
   "components/pwa/DesktopUpdateHost.tsx": "modalshell", // #2266 fix

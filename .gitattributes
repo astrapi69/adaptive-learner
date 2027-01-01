@@ -25,6 +25,9 @@ install.sh   text eol=lf
 # they test, so git leaves their bytes alone on every platform.
 e2e/fixtures/import-table/*.csv -text
 
+# Anki deck packages (#4253): ZIP archives written by Anki's exporter.
+*.apkg       binary
+
 # Bun lockfile (#1492): mark generated so GitHub collapses its diff in the
 # PR view (as it does for npm's package-lock.json). It is committed and
 # reviewed via `bun install` output, not by hand.

@@ -14,6 +14,7 @@
  */
 
 import { slugify } from "../analysis/analysis-to-lesson";
+import { derivedOrigin } from "./set-origin";
 import type {
   ContentLesson,
   ContentSetEntry,
@@ -152,7 +153,7 @@ export function buildCombinedSetInput(
       target_language: e.target_language,
       source_language: e.source_language,
       level: e.level,
-      origin: "authored",
+      origin: derivedOrigin([e, ...sources.map((s) => s.entry)], "authored"),
       description: e.description ?? null,
       lessons: combined,
     };
@@ -172,7 +173,10 @@ export function buildCombinedSetInput(
     target_language: langs.targetLanguage,
     source_language: langs.sourceLanguage,
     level: target.level?.trim() || langs.level,
-    origin: "authored",
+    origin: derivedOrigin(
+      sources.map((s) => s.entry),
+      "authored",
+    ),
     description: target.description?.trim() || null,
     lessons: dedupeLessonIds(gatherLessons(sources)),
   };

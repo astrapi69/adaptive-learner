@@ -18,8 +18,8 @@ import type {
   ContentLesson,
   ContentLessonExercise,
   ContentSetEntry,
-  UserLessonOrigin,
 } from "../../../storage/types";
+import { originOfSet } from "../../content/lesson/set-origin";
 import { appendExercisesToLesson } from "../../exercises";
 import { cardsToExercises } from "./cards-to-exercises";
 import { browserDirectProvider, generateExercises } from "./generate-exercises";
@@ -31,12 +31,6 @@ function theoryStepsOf(lesson: ContentLesson): BatchLesson["theorySteps"] {
   return lesson.steps
     .filter((step) => step.type === "theory")
     .map((step) => ({ id: step.id, title: step.title, body: step.body }));
-}
-
-function originOf(entry: ContentSetEntry): UserLessonOrigin {
-  if (entry.domain === "adaptive" || entry.domain === "imported")
-    return entry.domain;
-  return "analysis";
 }
 
 /**
@@ -111,7 +105,7 @@ export function buildSetBatchDeps(
         target_language: entry.target_language,
         source_language: entry.source_language,
         level: entry.level,
-        origin: originOf(entry),
+        origin: originOfSet(entry, "analysis"),
         description: entry.description,
         lessons: [...cache.values()],
       });

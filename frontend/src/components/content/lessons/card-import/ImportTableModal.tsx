@@ -12,19 +12,13 @@ import ModalShell from "@/shared/feedback/ModalShell";
 import {
   useTableImport,
   type TableImport,
-} from "../../../hooks/content/import/useTableImport";
-import { useI18n } from "../../../hooks/ui/useI18n";
-import {
-  CEFR_LEVELS,
-  languageOptions,
-} from "../../../lib/content/language/language-options";
-import { ACCEPTED_CARD_IMAGE_TYPES } from "../../../lib/content/lesson/card-image";
-import FormHint from "../../../shared/forms/FormHint";
+} from "../../../../hooks/content/import/useTableImport";
+import { useI18n } from "../../../../hooks/ui/useI18n";
+import { ACCEPTED_CARD_IMAGE_TYPES } from "../../../../lib/content/lesson/card-image";
+import FormHint from "../../../../shared/forms/FormHint";
+import SetDataFields from "./SetDataFields";
 import TableColumnMapping from "./TableColumnMapping";
-import { TABLE_IMPORT_FIELD } from "./table-import-styles";
-
-/** Leaves room for the " - Part N" suffix under the schema's 200. */
-const TITLE_MAX_LENGTH = 150;
+import { IMPORT_BUTTON_ROW, TABLE_IMPORT_FIELD } from "../table-import-styles";
 
 export interface ImportTableModalProps {
   open: boolean;
@@ -81,8 +75,18 @@ function ImportTableForm({
       {hasTable && table.roles.includes("image") && (
         <ImagePicker table={table} />
       )}
-      {hasTable && <LessonData table={table} />}
-      <div className="mt-2 flex justify-end gap-3 max-[769px]:flex-col max-[769px]:items-stretch max-[769px]:gap-2">
+      {hasTable && (
+        <SetDataFields
+          title={table.title}
+          onTitle={table.setTitle}
+          pair={table.pair}
+          onPair={table.setPair}
+          level={table.level}
+          onLevel={table.setLevel}
+          testIdPrefix="import-table"
+        />
+      )}
+      <div className={IMPORT_BUTTON_ROW}>
         <Button
           type="button"
           variant="secondary"
@@ -167,91 +171,6 @@ function ImagePicker({ table }: { table: TableImport }) {
           "The images become part of the lessons. Web addresses are not loaded.",
         )}
       </FormHint>
-    </label>
-  );
-}
-
-function LessonData({ table }: { table: TableImport }) {
-  const { t } = useI18n();
-  const { pair, setPair } = table;
-  return (
-    <>
-      <label className="flex flex-col gap-1.5 text-sm font-medium text-fg-primary">
-        {t("content.save_lesson.title_label", "Lesson title")} *
-        <input
-          type="text"
-          required
-          maxLength={TITLE_MAX_LENGTH}
-          className={`${TABLE_IMPORT_FIELD} font-normal`}
-          value={table.title}
-          onChange={(e) => table.setTitle(e.target.value)}
-          data-testid="import-table-title"
-        />
-      </label>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <LanguageSelect
-          label={t("content.save_lesson.target_lang_label", "Language learned")}
-          value={pair.target}
-          onChange={(target) => setPair({ ...pair, target })}
-          testId="import-table-target"
-        />
-        <LanguageSelect
-          label={t("content.save_lesson.source_lang_label", "Your language")}
-          value={pair.source}
-          onChange={(source) => setPair({ ...pair, source })}
-          testId="import-table-source"
-        />
-        {pair.source !== pair.target && (
-          <label className="flex flex-col gap-1.5 text-sm font-medium text-fg-primary">
-            {t("content.save_lesson.level_label", "Level")}
-            <select
-              className={`${TABLE_IMPORT_FIELD} font-normal`}
-              value={table.level}
-              onChange={(e) => table.setLevel(e.target.value)}
-              data-testid="import-table-level"
-            >
-              {CEFR_LEVELS.map((level) => (
-                <option key={level} value={level}>
-                  {level}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-      </div>
-    </>
-  );
-}
-
-interface LanguageSelectProps {
-  label: string;
-  value: string;
-  onChange: (code: string) => void;
-  testId: string;
-}
-
-function LanguageSelect({
-  label,
-  value,
-  onChange,
-  testId,
-}: LanguageSelectProps) {
-  const { lang } = useI18n();
-  return (
-    <label className="flex flex-col gap-1.5 text-sm font-medium text-fg-primary">
-      {label}
-      <select
-        className={`${TABLE_IMPORT_FIELD} font-normal`}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        data-testid={testId}
-      >
-        {languageOptions(lang).map((option) => (
-          <option key={option.code} value={option.code}>
-            {option.name}
-          </option>
-        ))}
-      </select>
     </label>
   );
 }

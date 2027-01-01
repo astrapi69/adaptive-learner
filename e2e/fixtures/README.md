@@ -22,6 +22,26 @@ separated with CRLF line ends, the way a German Excel writes a CSV.
 | `zahlen-1-bis-25.csv` | the numbers 1 to 25 | a long table becomes three lessons in table order |
 | `haus.png`, `fenster.png` | two drawn pictures, 240 x 240 | the image column of the `wohnen` tables |
 
+## import-anki/
+
+Deck packages for "Import Anki deck" (#4253), used by
+`dexie/import-anki.spec.ts`, by the unit tests of `frontend/src/lib/anki/`
+and by the test plan cases for the Anki import. Anki's own exporter wrote
+them (the `anki` package 26.11 of PyPI, through
+`scripts/make_anki_fixtures.py`), so the import is tested against what Anki
+writes. Spanish words for German speakers, written for this purpose: 13
+notes in the deck "Spanisch Grundwortschatz" and its subdeck "Lektion 1", of
+the note types Basic, Basic (and reversed card), Basic (optional reversed
+card), Cloze and an own type "Vocabulary" whose first field is a running
+number. Two media files: `casa.png` (2 x 2 pixels) on one note and
+`hola.mp3` (24 bytes, no real recording) on another.
+
+| File | Content | What it shows |
+|---|---|---|
+| `legacy.apkg` | exported with "Support older Anki versions" on: `collection.anki21`, a JSON media map, both media files | the export the import reads: 10 word cards and 4 cloze cards in two lessons, one note with audio |
+| `current.apkg` | the default export: `collection.anki21b`, compressed | the current format, recognised and refused with a note on how to export |
+| `legacy-no-media.apkg` | the legacy export without its media | a picture the package does not hold is counted and left out |
+
 ## backup/
 
 Sample backups of an invented learner, Bea, loaded by hand in the backup
