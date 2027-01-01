@@ -6,6 +6,14 @@
 
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
+import {
+  check,
+  contrastIn,
+  next,
+  openLesson as open,
+  picture,
+  THEMES,
+} from "../helpers/exercise-lesson";
 import { by, prefer } from "../helpers/game-lesson";
 import { completeOnboarding } from "../helpers/onboarding";
 import { importOwnSet, lessonLink, OWN_SET } from "../helpers/own-set";
@@ -20,11 +28,6 @@ const PAIRS = [
   { left: "cheval", right: "Pferd" },
 ];
 const THEORY = { id: "th", type: "theory", title: "Tiere", body: "Kurz." };
-
-const picture = (color: string) =>
-  `data:image/svg+xml;utf8,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="${color}"/></svg>`,
-  )}`;
 
 const matching = (id: string, pairs = PAIRS, more: object = {}) => ({
   id,
@@ -52,34 +55,6 @@ const pictures = (id: string, labels: string[]) => ({
   })),
 });
 
-/** A lesson of these exercises; an entry with a ``body`` is a theory step. */
-const lessonOf = (...entries: { type?: string }[]) => ({
-  requires_extensions: entries
-    .flatMap(({ type }) => (type?.startsWith("ext:") ? `${type}@1` : []))
-    .sort(),
-  cards: [
-    { id: "easy", front: "un", back: "eins", difficulty: 1 },
-    { id: "plain", front: "deux", back: "zwei" },
-  ],
-  steps: entries.map((entry, i) =>
-    "body" in entry
-      ? { ...entry, id: `t${i}` }
-      : { id: `s${i}`, type: "exercise", exercise: entry },
-  ),
-});
-
-/** Import the lesson three times (a set needs two, some tests play all) and open the first. */
-async function open(
-  page: Page,
-  ...entries: { type?: string }[]
-): Promise<void> {
-  await importOwnSet(page, ["01", "02", "03"], () => lessonOf(...entries));
-  await page.goto(lessonLink("01"));
-  await expect(by(page, "lesson-page")).toBeVisible();
-}
-
-const check = (page: Page) => by(page, "lesson-check").click();
-const next = (page: Page) => by(page, "lesson-next").click();
 const tiles = (page: Page, side: string) =>
   page.getByTestId(new RegExp(`^matching-${side}-\\d+$`));
 
@@ -582,36 +557,8 @@ test("TC-0133: only an exercise whose card has a difficulty shows the badge, rea
   await expect(badge).toHaveAttribute("data-difficulty", "1");
   const input = await box(by(page, "free-text-input"));
   expect((await box(badge)).y).toBeLessThan(input.y);
-  for (const theme of [
-    "amethyst-haze",
-    "catppuccin-latte",
-    "catppuccin-mocha",
-    "dark",
-    "forest",
-    "graphite",
-    "high-contrast",
-    "light",
-    "ocean",
-    "sepia",
-    "soft-pop",
-    "supabase",
-  ]) {
-    const ratio = await badge.evaluate((el, name) => {
-      document.documentElement.dataset.theme = name;
-      const canvas = document.createElement("canvas").getContext("2d")!;
-      const light = (color: string) => {
-        canvas.fillStyle = color;
-        canvas.fillRect(0, 0, 1, 1);
-        const [r, g, b] = [...canvas.getImageData(0, 0, 1, 1).data].map((v) => {
-          const c = v / 255;
-          return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-        });
-        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-      };
-      const style = getComputedStyle(el);
-      const [a, b] = [light(style.color), light(style.backgroundColor)];
-      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-    }, theme);
+  for (const theme of THEMES) {
+    const ratio = await contrastIn(badge, theme);
     expect(ratio, theme).toBeGreaterThanOrEqual(4.5);
   }
   await by(page, "free-text-input").fill("un");
