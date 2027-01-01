@@ -13,15 +13,15 @@ import ModalShell from "@/shared/feedback/ModalShell";
 import {
   useAnkiImport,
   type AnkiImport,
-} from "../../../hooks/content/import/useAnkiImport";
-import { useI18n } from "../../../hooks/ui/useI18n";
+} from "../../../../hooks/content/import/useAnkiImport";
+import { useI18n } from "../../../../hooks/ui/useI18n";
 import {
   APKG_LIMITS,
   type AnkiPackageProblem,
-} from "../../../lib/anki/apkg-reader";
-import FormHint from "../../../shared/forms/FormHint";
+} from "../../../../lib/anki/apkg-reader";
+import FormHint from "../../../../shared/forms/FormHint";
 import SetDataFields from "./SetDataFields";
-import { IMPORT_BUTTON_ROW } from "./table-import-styles";
+import { IMPORT_BUTTON_ROW } from "../table-import-styles";
 
 export interface ImportAnkiModalProps {
   open: boolean;

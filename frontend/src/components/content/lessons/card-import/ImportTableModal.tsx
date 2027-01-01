@@ -12,13 +12,13 @@ import ModalShell from "@/shared/feedback/ModalShell";
 import {
   useTableImport,
   type TableImport,
-} from "../../../hooks/content/import/useTableImport";
-import { useI18n } from "../../../hooks/ui/useI18n";
-import { ACCEPTED_CARD_IMAGE_TYPES } from "../../../lib/content/lesson/card-image";
-import FormHint from "../../../shared/forms/FormHint";
+} from "../../../../hooks/content/import/useTableImport";
+import { useI18n } from "../../../../hooks/ui/useI18n";
+import { ACCEPTED_CARD_IMAGE_TYPES } from "../../../../lib/content/lesson/card-image";
+import FormHint from "../../../../shared/forms/FormHint";
 import SetDataFields from "./SetDataFields";
 import TableColumnMapping from "./TableColumnMapping";
-import { IMPORT_BUTTON_ROW, TABLE_IMPORT_FIELD } from "./table-import-styles";
+import { IMPORT_BUTTON_ROW, TABLE_IMPORT_FIELD } from "../table-import-styles";
 
 export interface ImportTableModalProps {
   open: boolean;

@@ -11,26 +11,26 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const saveUserSet = vi.fn();
 const processImage = vi.fn();
 
-vi.mock("../../../storage", () => ({
+vi.mock("../../../../storage", () => ({
   getStorage: () => ({
     contentLoader: { listSets: async () => ({ sets: [] }), saveUserSet },
   }),
 }));
-vi.mock("../../../hooks/ui/useI18n", () => ({
+vi.mock("../../../../hooks/ui/useI18n", () => ({
   useI18n: () => ({
     t: (_key: string, fallback?: string) => fallback ?? _key,
     lang: "de",
   }),
 }));
-vi.mock("../../../utils/notify", () => ({
+vi.mock("../../../../utils/notify", () => ({
   notify: { success: vi.fn(), error: vi.fn() },
 }));
-vi.mock("../../../lib/content/lesson/card-image", async (orig) => ({
-  ...(await orig<typeof import("../../../lib/content/lesson/card-image")>()),
+vi.mock("../../../../lib/content/lesson/card-image", async (orig) => ({
+  ...(await orig<typeof import("../../../../lib/content/lesson/card-image")>()),
   processCardImageFile: (file: File) => processImage(file),
 }));
 
-import { notify } from "../../../utils/notify";
+import { notify } from "../../../../utils/notify";
 import ImportTableModal from "./ImportTableModal";
 
 const ROWS = "Bonjour\tGuten Tag\nMerci\tDanke\nOui\tJa\nNon\tNein";

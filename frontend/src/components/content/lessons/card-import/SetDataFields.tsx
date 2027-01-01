@@ -12,14 +12,14 @@
  * />
  */
 
-import { SET_TITLE_MAX_LENGTH } from "../../../application/content";
-import { useI18n } from "../../../hooks/ui/useI18n";
+import { SET_TITLE_MAX_LENGTH } from "../../../../application/content";
+import { useI18n } from "../../../../hooks/ui/useI18n";
 import {
   CEFR_LEVELS,
   languageOptions,
   type LanguagePair,
-} from "../../../lib/content/language/language-options";
-import { TABLE_IMPORT_FIELD } from "./table-import-styles";
+} from "../../../../lib/content/language/language-options";
+import { TABLE_IMPORT_FIELD } from "../table-import-styles";
 
 export interface SetDataFieldsProps {
   title: string;
