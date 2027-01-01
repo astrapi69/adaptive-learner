@@ -470,6 +470,44 @@ def test_mark_abandoned_clears_step_results_and_stamps_abandoned_at(
     assert body["score_total"] == 0
 
 
+@pytest.mark.parametrize(
+    ("write", "status"),
+    [
+        ({"step_result": {"step_id": "ex-1", "correct": 1, "total": 4}}, "in_progress"),
+        ({"current_step": 2}, "in_progress"),
+        ({"time_spent_seconds_delta": 5}, "abandoned"),
+    ],
+    ids=["answer", "position", "time-only"],
+)
+def test_given_up_lesson_is_under_way_again_when_the_learner_works_on_it(
+    client: TestClient, write: dict[str, object], status: str
+) -> None:
+    """#4508 - a lesson given up and begun anew can be paused and resumed; its
+    record of earlier attempts stays."""
+    user_id = _make_user(client)
+    _upsert_step(client, user_id, "ex-1")
+
+    def post(body: dict[str, object]) -> dict[str, object]:
+        r = client.post(
+            f"/api/users/{user_id}/lesson-progress",
+            json={"source": SOURCE, "set_id": SET_ID, "lesson_filename": LESSON, **body},
+        )
+        assert r.status_code == 200, r.text
+        return r.json()
+
+    done = post({"mark_completed": True})
+    given_up = post({"mark_abandoned": True})
+    for field in ("attempts", "best_score_correct", "best_score_total", "attempt_history"):
+        assert given_up[field] == done[field]
+    assert given_up["attempts"] == 1
+
+    again = post(write)
+    assert again["status"] == status
+    assert (again["abandoned_at"] is None) == (status == "in_progress")
+    expected_pause = "paused" if status == "in_progress" else "abandoned"
+    assert post({"mark_paused": True})["status"] == expected_pause
+
+
 def test_mark_resumed_flips_paused_back_to_in_progress(
     client: TestClient,
 ) -> None:

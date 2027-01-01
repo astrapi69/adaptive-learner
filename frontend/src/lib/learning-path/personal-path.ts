@@ -162,7 +162,7 @@ function statusFor(
   if (!progress) return "not_started";
   if (progress.status === "paused") return "paused";
   if (progress.status === "in_progress") return "in_progress";
-  if (progress.status === "abandoned") return "in_progress";
+  if (progress.status === "abandoned") return "not_started";
   // completed:
   if (receptive && productive) return "mastered";
   return "completed";

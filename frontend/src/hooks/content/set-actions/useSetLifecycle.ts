@@ -16,12 +16,12 @@
 
 import { useState } from "react";
 
+import { restartSet, restartSetPorts } from "../../../application/content";
 import {
   storeSetStatus,
   storeSetStatuses,
 } from "../../../lib/content/browse/lifecycle/set-status-store";
 import { readLearnerState } from "../../../lib/learning/learnerState";
-import { getStorage } from "../../../storage";
 import type { ContentSetEntry, SetStatus } from "../../../storage/types";
 import { notify } from "../../../utils/notify";
 import { useI18n } from "../../ui/useI18n";
@@ -85,11 +85,8 @@ export function useSetLifecycle({ setSets }: UseSetLifecycleDeps) {
     setRestartSetTarget(entry);
   };
 
-  // EXP-051 / #2125 — start the new run: the prior run's element-error
-  // history is kept (frozen for the Fehlerhistorie), a fresh run opens with
-  // cold SRS scheduling, and the set is reactivated so it shows in the
-  // active view for reworking. Routes through ``getStorage`` so it works in
-  // both storage modes.
+  // EXP-051 / #2125, #4508 — start the new run (see ``restartSet``); the set
+  // then shows in the active view for reworking.
   const handleConfirmRestartSet = async () => {
     const target = restartSetTarget;
     if (!target) return;
@@ -100,7 +97,10 @@ export function useSetLifecycle({ setSets }: UseSetLifecycleDeps) {
     }
     setRestarting(true);
     try {
-      await getStorage().elementErrors.startRun(userId, target.id);
+      await restartSet(
+        { source: target.source, setId: target.id },
+        restartSetPorts(userId),
+      );
       setSets((prev) =>
         prev.map((row) =>
           row.source === target.source && row.id === target.id
@@ -108,7 +108,6 @@ export function useSetLifecycle({ setSets }: UseSetLifecycleDeps) {
             : row,
         ),
       );
-      storeSetStatus(target.source, target.id, "active");
       notify.success(
         t(
           "content.set_status.restarted",
