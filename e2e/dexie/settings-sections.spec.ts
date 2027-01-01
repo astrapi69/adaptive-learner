@@ -153,6 +153,9 @@ test("TC-0268, TC-0272, TC-0273, TC-0282, TC-0284, TC-0303: the learning tab sor
   await expect(card).toContainText("Neuer Stoff im Plan");
 
   await by(page, "settings-tab-general").click();
+  await expect(
+    panel(page, "general").getByRole("heading", { name: "Modus", exact: true }),
+  ).toBeVisible();
   const general = await headings(panel(page, "general"));
   expect(general.length).toBeGreaterThan(3);
   expect(general.filter((name) => !name.startsWith("H2 "))).toEqual([]);
