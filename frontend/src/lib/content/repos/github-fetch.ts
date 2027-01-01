@@ -127,15 +127,19 @@ export function buildFileRequest(
 }
 
 /** Fetch a repo text file. Throws an ``HttpError`` (carrying ``status``) on a
- *  non-OK response. */
+ *  non-OK response. ``signal`` ends the request from outside. */
 export async function fetchGitHubFileText(
   source: string,
   branch: string,
   path: string,
   token = "",
+  signal?: AbortSignal,
 ): Promise<string> {
   const { url, init } = buildFileRequest(source, branch, path, token);
-  const response = await fetchWithRetry(url, init);
+  const response = await fetchWithRetry(
+    url,
+    signal ? { ...init, signal } : init,
+  );
   if (!response.ok) throw httpError(response.status, path);
   return response.text();
 }

@@ -163,9 +163,13 @@ export async function fetchText(
   branch: string,
   path: string,
   token = "",
+  signal?: AbortSignal,
 ): Promise<string> {
   if (source.startsWith(BUNDLED_PREFIX)) {
-    const response = await fetchWithRetry(rawUrl(source, branch, path));
+    const response = await fetchWithRetry(
+      rawUrl(source, branch, path),
+      signal && { signal },
+    );
     if (!response.ok) {
       throw new ApiError(
         response.status,
@@ -174,7 +178,7 @@ export async function fetchText(
     }
     return response.text();
   }
-  return fetchGitHubFileText(source, branch, path, token);
+  return fetchGitHubFileText(source, branch, path, token, signal);
 }
 
 /** Phase 54 / v1.37.0 — fetch raw bytes for an asset.
