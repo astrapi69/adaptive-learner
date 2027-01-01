@@ -280,3 +280,47 @@ describe("declared case (learn-content-engine#242, schema 1.19)", () => {
     expect(isFreeTextNearMiss("i am anna", accept)).toBe(false);
   });
 });
+
+describe("numbers are never a typo", () => {
+  it.each([
+    ["11", "10"],
+    ["1", "10"],
+    ["100", "10"],
+    ["105", "10.5"],
+    ["-5", "5"],
+    ["5", "\u22125"],
+    ["x = -1", "x = 1"],
+    ["3/4", "3/5"],
+    ["E4", "E5"],
+    ["Elle est morte en 1989.", "Elle est morte en 1998."],
+  ])("rejects %s for %s, in text and in code", (input, accepted) => {
+    expect(isFreeTextCorrect(input, [accepted])).toBe(false);
+    expect(isFreeTextCorrect(input, [accepted], true)).toBe(false);
+    expect(isFreeTextCorrect(input, [accepted], false, undefined, true)).toBe(
+      false,
+    );
+    expect(isFreeTextNearMiss(input, [accepted])).toBe(false);
+  });
+
+  it.each([
+    ["10,5", "10.5"],
+    ["1.000", "1000"],
+    ["1 000", "1000"],
+    ["\u22125", "-5"],
+    ["Elle est mort en 1998", "Elle est morte en 1998."],
+    ["Covid19", "Covid-19"],
+  ])("accepts %s for %s", (input, accepted) => {
+    expect(isFreeTextCorrect(input, [accepted])).toBe(true);
+  });
+
+  it("still offers a near miss when the words are off and the number is right", () => {
+    expect(isFreeTextNearMiss("Zimer12", ["Zimmerr12"])).toBe(true);
+  });
+
+  it("reads a decimal comma within the tolerance of a computed value", () => {
+    const tolerances = new Map([["10", 0.5]]);
+    expect(isFreeTextCorrect("10,3", ["10"], false, tolerances)).toBe(true);
+    expect(isFreeTextCorrect("10,6", ["10"], false, tolerances)).toBe(false);
+    expect(isFreeTextCorrect("11", ["10"], false, tolerances)).toBe(false);
+  });
+});
