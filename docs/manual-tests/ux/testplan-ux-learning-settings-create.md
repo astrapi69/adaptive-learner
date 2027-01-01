@@ -29,34 +29,19 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0039 Lernen-Tab: fünf Bereiche (#2956)
 
-> TC-0269, TC-0270, TC-0271, TC-0274 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0268, TC-0269, TC-0270, TC-0271, TC-0272, TC-0273, TC-0274 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
 |----|---------|---------------------|----|----------------------------------|
-| TC-0268 | Einstellungen > Lernen: die Karten stehen in fünf beschrifteten Bereichen | Jeder mit einer kleinen Überschrift in Großbuchstaben und einer Beschreibungszeile darunter, in dieser Reihenfolge: „Grundlagen" (Wer lernt, und in welchen Sprachen.), „In der Lektion" (Wie sich Übungen beim Beantworten verhalten.), „Vorlesen und Diktieren" (Stimmen, Tempo, Mikrofon und Ausspracheübung.), „Nach der Lektion" (Wiederholungen, die Zusammenfassung und das Nachholen von Fehlern.), „Motivation und Routine" (Spielmodus, Feedback, tägliche Missionen und Erinnerungen.) | | |
-| TC-0272 | Nach der Lektion | Wiederholung, Zusammenfassung nach Lektionen, Fehler wiederholen. „Verteilte Wiederholung" ist keine eigene Karte mehr, sondern der letzte Block in der Karte „Wiederholung" (unter einer Trennlinie, mit kleinerer Überschrift): der Intervall-Plan (richtige Antworten in Folge gegen Tage bis zur nächsten Wiederholung), der Hinweis, ab wann ein Element als beherrscht gilt, und der Link zur Lernmethode | | |
-| TC-0273 | Motivation und Routine | Spielmodus, Feedback, Tägliche Missionen, Erinnerungen, Gamification (letzte Karte des Tabs) | | |
 | TC-1081 | Einstellungen > Lernen > Grundlagen > Lernprojekt: die Felder des aktiven Projekts bearbeiten (#4386) | Die Karte „Lernprojekt" zeigt die Felder des aktiven Projekts (Thema, Ziel, Zeitrahmen, Minuten pro Tag, aktuelles Problem). Ein Feld ändern und „Speichern" drücken: die Änderung ist gespeichert, in beiden Speicher-Modi (API + Dexie) | | |
-
-### TS-0040 Spielmodus: Zusammenfassungskarte + Details (#2959)
-
-> TC-0275, TC-0277, TC-0279, TC-0280 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0276 | „Details zum Spielmodus" ist standardmäßig eingeklappt | (Knopf mit Pfeil, darunter der Hinweistext „Herzen, Countdown, Arcade, Sonderrunden, Tickets, Bonus-Lektionen, Serien-XP und Maskottchen."); Aufklappen zeigt die drei Blöcke „Spannung", „Arcade und Belohnungen" und „XP und Maskottchen" | | |
-| TC-0278 | Spielmodus AUS, Details aufgeklappt | Jeder Schalter, jedes Zahlenfeld und die Maskottchen-Knöpfe sind ausgegraut; oben im Bereich steht der Hinweis „Schalte „Spielerische Lektionen" ein, um diese Optionen zu ändern." | | |
-| TC-0281 | Arcade-Hinweisseite (/arcade bei ausgeschalteter Arcade oder ausgeschaltetem Spielmodus) | Der Link in die Einstellungen landet auf dem Lernen-Tab im Bereich „Motivation und Routine" (Chip aktiv, Bereich im Bild, siehe #2961) | | |
 
 ### TS-0041 Gamification im Bereich „Motivation und Routine" (#2962)
 
+> TC-0282, TC-0283, TC-0284, TC-0286 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0282 | Einstellungen > Lernen > „Motivation und Routine" | Die Karte „Gamification" („Alle Abzeichen anzeigen", Wochenend-Modus, „Tägliches Lernziel" mit seinem Fortschrittsring, „Tagesplan auf dem Dashboard" und „Neuer Stoff im Plan", „Fortschritt zurücksetzen") ist die LETZTE Karte des Tabs, direkt hinter „Erinnerungen", optisch abgesetzt durch eine dickere Trennlinie mit Abstand darüber | | |
-| TC-0283 | Einstellungen > Plugins | Die Karte „Installierte Plugins" (#3055) und darunter die Karte „Lern-Repository"; keine Gamification-Karte mehr | | |
-| TC-0284 | Bereichsleiste, Chip „Motivation und Routine" | Der Sprung landet auf der Bereichs-Überschrift, die Gamification-Karte gehört zum Bereich (unter derselben Überschrift) | | |
 | TC-0285 | „Alle Abzeichen anzeigen" öffnet weiterhin die Abzeichen-Galerie | „Fortschritt zurücksetzen" fragt weiterhin zweimal nach; der Wochenend-Modus speichert (Reload) - in beiden Speicher-Modi | | |
-| TC-0286 | Handy (375 px) | Die Karte und die Trennlinie brechen sauber um, nichts scrollt horizontal | | |
 
 ### TS-0143 Tagesplan: Schalter und „Heutige Einheit starten" (#3852)
 
@@ -72,34 +57,20 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0042 Daten-Tab: Bereichsleiste + Deep-Link (#3122)
 
-> TC-0291 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0287, TC-0288, TC-0289, TC-0290, TC-0291, TC-0292, TC-0293 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 > Dieselbe Mechanik wie im Lernen-Tab (#2961, #2966), über den sechs Bereichen des Daten-Tabs in der festen #1451-Reihenfolge.
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0287 | Einstellungen > Daten: über dem ersten Bereich steht eine Zeile mit Chips „Quellen", „Synchronisation", „Offline-Inhalte", „Sichern und Exportieren", „Aufräumen", „Gefahrenzone" (in dieser Reihenfolge, `settings-subnav-sources` … `settings-subnav-danger`) | Ohne Auswahl ist kein Chip hervorgehoben; jeder Bereich trägt Überschrift und Beschreibung, die Karten darunter sind unverändert (Inhalte-Repos und Registry unter Quellen; Cache und Lektionsgröße unter Offline-Inhalte; Sicherung, Identität, Schlüsseltresor, Export unter Sichern; Aufbewahrung und verwaiste Daten unter Aufräumen; Alles löschen als letzte Karte, weiter abgesetzt) | | |
-| TC-0288 | Chip „Sichern und Exportieren" anklicken | Die Seite scrollt zum Bereich, die Überschrift liegt frei unter der Kopfzeile (Desktop: unter Kopfzeile UND Leiste), der Chip ist hervorgehoben, die Adresse endet auf `?tab=data&section=backup`, der Zurück-Knopf führt NICHT zum vorherigen Chip zurück | | |
-| TC-0289 | Handy (375 px) | Die Chip-Zeile lässt sich seitlich wischen, kein horizontales Scrollen der Seite; die Sicherung ist mit einem Tipp erreichbar statt durch mehrere Bildschirmhöhen Scrollen | | |
-| TC-0290 | Deep-Link `/settings?tab=data&section=danger` in einem neuen Tab | Der Daten-Tab ist offen, die Gefahrenzone im Bild, der Chip hervorgehoben | | |
-| TC-0292 | Sprung aus KI-Tab „Schlüssel exportieren" / „importieren" (#1183, #1765) | Landet weiterhin auf dem Schlüsseltresor im Bereich „Sichern und Exportieren"; die Leiste stört den Sprung nicht | | |
-| TC-0293 | Ohne Auswahl langsam scrollen | Der hervorgehobene Chip folgt dem Bereich, dessen Überschrift oben im Bild steht; die Adresse ändert sich dabei NICHT | | |
 | TC-0294 | Beide Speichermodi (API + Dexie) | Leiste und Deep-Link gleich; im Dexie-Modus zeigt der Bereich „Synchronisation" den Hinweis „Sync ist noch nicht verfügbar." | | |
 
 ### TS-0043 Lernen-Tab: Bereichsleiste + Deep-Link (#2961)
 
-> TC-0299 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0295, TC-0296, TC-0297, TC-0298, TC-0299, TC-0300, TC-0301, TC-0302, TC-0303 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0295 | Einstellungen > Lernen: über dem ersten Bereich steht eine Zeile mit Chips „Grundlagen", „In der Lektion", „Vorlesen und Diktieren", „Nach der Lektion", „Motivation und Routine" (in dieser Reihenfolge; ohne Web-Speech-Unterstützung fehlt der Chip „Vorlesen und Diktieren") | Ohne Auswahl ist kein Chip hervorgehoben | | |
-| TC-0296 | Chip „Nach der Lektion" anklicken | Die Seite scrollt zum Bereich „Nach der Lektion", die Bereichs-Überschrift liegt frei unter der Kopfzeile (Desktop: unter Kopfzeile UND Leiste), der Chip ist hervorgehoben, die Adresse endet auf `?tab=learning&section=review` und der Browser-Zurück-Knopf führt NICHT zum vorherigen Chip zurück (kein neuer Verlaufseintrag) | | |
-| TC-0297 | Desktop (>= 768 px): weiter nach unten scrollen | Die Leiste bleibt direkt unter der App-Kopfzeile sichtbar und überdeckt keinen Text. Handy (375 px): die Leiste scrollt mit der Seite weg, die Chip-Zeile lässt sich seitlich wischen, nichts scrollt horizontal auf Seitenebene | | |
-| TC-0298 | Deep-Link `/settings?tab=learning&section=motivation` in einem neuen Tab öffnen | Der Lernen-Tab ist offen, der Bereich „Motivation und Routine" im Bild, der Chip hervorgehoben; am Handy ist der aktive Chip in der Zeile sichtbar (die Zeile wurde dorthin gescrollt) | | |
-| TC-0300 | Mit aktivem Bereich in einen anderen Tab wechseln (z. B. Daten) | Die Adresse trägt nur noch `?tab=data`; zurück auf Lernen: kein Chip hervorgehoben, keine Scrollbewegung | | |
-| TC-0301 | Systemeinstellung „Bewegung reduzieren" aktiv | Der Sprung erfolgt ohne Animation (sofort), sonst weich | | |
-| TC-0302 | Ohne Auswahl langsam durch den Tab scrollen (#2966) | Der hervorgehobene Chip folgt dem Bereich, dessen Überschrift gerade oben im Bild steht (Grundlagen -> In der Lektion -> ... -> Motivation und Routine); nach einem Chip-Klick bleibt der geklickte Chip hervorgehoben, bis der Bereich im Bild ist, und folgt danach wieder dem Scrollen. Die Adresse ändert sich beim Scrollen NICHT | | |
-| TC-0303 | Überschriften-Hierarchie (#2966, Screenreader / Browser-Outline) | Im Lernen-Tab sind die Bereichs-Überschriften h2 und die Karten-Titel darin h3; auf den anderen Tabs bleiben die Karten-Titel h2 | | |
 | TC-0304 | Beide Speicher-Modi (API + Dexie) | Leiste und Deep-Link verhalten sich identisch | | |
 
 ### TS-0044 Zusammenfassung zählt Korrekturen mit (#2479)

@@ -14,10 +14,10 @@
  * only gets layout once it is visible. Reduced motion turns the smooth
  * scroll into an instant one.
  *
- * The active chip (#2966) is the request while its scroll is in flight;
- * once the scroll reports the cluster in view, the scroll-spy
- * (``useScrollSpy``) takes over and the chip follows whatever cluster the
- * viewport shows. Where no observer exists the request stays active.
+ * The active chip (#2966) is the request while the page travels to it and
+ * stays there, so a last cluster too short to reach the top keeps its
+ * chip; once the reader scrolls on, the scroll-spy (``useScrollSpy``)
+ * takes over and the chip follows whatever cluster the viewport shows. Where no observer exists the request stays active.
  *
  * @example
  * const { activeSection, openSection } = useTabSections({
@@ -53,7 +53,7 @@ export interface TabSectionsOptions<Id extends string> {
 }
 
 export interface TabSectionsState<Id extends string> {
-  /** The chip to mark active: the in-flight request, else the spied cluster, else the request. */
+  /** The chip to mark active: the request the page holds, else the spied cluster, else the request. */
   activeSection: Id | null;
   /** Chip click handler: write ``?section=`` (replace) and scroll there. */
   openSection: (id: string) => void;
@@ -75,8 +75,8 @@ export function useTabSections<Id extends string>({
       ? rawRequest
       : null;
 
-  // The scroll in flight; cleared once the target reached the viewport
-  // (or the frame budget ran out), re-armed by every new request.
+  // The request the page is at or on its way to; cleared once the reader
+  // scrolls on, re-armed by every new request.
   const [pending, setPending] = useState<Id | null>(requested);
   useEffect(() => {
     if (requested !== null) setPending(requested);

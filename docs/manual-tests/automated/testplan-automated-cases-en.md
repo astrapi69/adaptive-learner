@@ -269,9 +269,12 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0268 | Settings > Learning sorts its cards into five areas, each with a heading and a description | `e2e/dexie/settings-sections.spec.ts` :: `TC-0268, TC-0272, TC-0273, TC-0282, TC-0284, TC-0303: the learning tab sorts its cards into five described areas` |
 | TC-0269 | Learning tab: Basics holds the learning profile, then additional source languages (#2956) | `frontend/src/pages/system/Settings.test.tsx` :: `places every Learning section inside its cluster (#2956)` |
 | TC-0270 | Learning tab: In the lesson holds five cards in a fixed order (#2956) | `frontend/src/pages/system/Settings.test.tsx` :: `places every Learning section inside its cluster (#2956)` |
 | TC-0271 | Learning tab: Reading aloud and dictation is absent when the browser has no speech support (#2956) | `frontend/src/pages/system/Settings.test.tsx` :: `omits the voice cluster without speech support and shows it with window.speechSynthesis stubbed (#2956)`<br>`frontend/src/pages/system/Settings.test.tsx` :: `places every Learning section inside its cluster (#2956)` |
+| TC-0272 | "After the lesson" holds review, lesson summary and retry errors; the interval schedule, the note on mastered items and the link to the learning method sit in the "Review" card | `e2e/dexie/settings-sections.spec.ts` :: `TC-0268, TC-0272, TC-0273, TC-0282, TC-0284, TC-0303: the learning tab sorts its cards into five described areas` |
+| TC-0273 | "Motivation and routine" holds game mode, feedback, daily missions, reminders and, last, gamification | `e2e/dexie/settings-sections.spec.ts` :: `TC-0268, TC-0272, TC-0273, TC-0282, TC-0284, TC-0303: the learning tab sorts its cards into five described areas` |
 | TC-0274 | On a phone the settings do not scroll sideways and tabs and the deep link work (#2956) | `e2e/dexie/no-horizontal-scroll.spec.ts` :: `authenticated pages + settings tabs @ ${width}px`<br>`e2e/dexie/settings-tabs.spec.ts` :: `tabs work at 375px via the hamburger menu (mobile)`<br>`frontend/src/pages/system/Settings.sections.test.tsx` :: `ignores an unknown ?section= value` |
 
 ### Game Mode: Summary Card + Details (#2959) (TS-0040)
@@ -279,9 +282,12 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC | What is checked | Test |
 |----|----|----|
 | TC-0275 | The game mode card shows both switches and counts five of seven extras (#2959) | `frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `renders the section with the toggle off by default`<br>`frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `renders the sound toggle and persists a change`<br>`frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `the summary line counts the enabled extras`<br>`frontend/src/components/settings/controls/motivation/playful/usePlayfulExtras.test.ts` :: `counts the five ON defaults out of seven detail switches` |
+| TC-0276 | The game mode details are folded at first and open into three blocks | `e2e/dexie/settings-sections.spec.ts` :: `TC-0276, TC-0278: the game mode details are folded, and grey while the game mode is off` |
 | TC-0277 | The game mode details stay open or closed after a reload (#2959) | `frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `remembers the open state across mounts`<br>`frontend/src/components/settings/SettingsDisclosure.test.tsx` :: `persists the open state under the storage key`<br>`frontend/src/components/settings/SettingsDisclosure.test.tsx` :: `reads a persisted open state on mount` |
+| TC-0278 | With the game mode off every control in the details is greyed out, and a notice says why | `e2e/dexie/settings-sections.spec.ts` :: `TC-0276, TC-0278: the game mode details are folded, and grey while the game mode is off` |
 | TC-0279 | The main switch unlocks the game mode details at once and locks them again (#2959) | `frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `toggling persists the pref and dispatches the change event`<br>`frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `enables them without reload when the master is switched on` |
 | TC-0280 | The status line counts a switched-on extra at once (#2959) | `frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `the summary line counts the enabled extras` |
+| TC-0281 | The notice of the closed arcade leads to "Motivation and routine" in the settings | `e2e/dexie/settings-sections.spec.ts` :: `TC-0281: the notice of the closed arcade leads to the area of the game mode` |
 
 ### Daily Plan: Switch and "Start today's unit" (#3852) (TS-0143)
 
@@ -297,17 +303,40 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC-1030 | Without the daily plan the missions are drawn as before (#3852) | `frontend/src/lib/missions/load-todays-missions.test.ts` :: `draws as before when the daily plan is off` |
 | TC-1031 | Switching the daily plan on during the day keeps the missions of that day (#3852) | `frontend/src/storage/gamification/missions-dexie.test.ts` :: `a proposal after the draw returns the drawn day`<br>`backend/tests/test_missions_plan_proposal.py` :: `test_a_proposal_after_the_draw_returns_the_drawn_day`<br>`frontend/src/lib/missions/load-todays-missions.test.ts` :: `reads the plan again on the next day` |
 
+### Gamification in Area "Motivation and Routine" (#2962) (TS-0041)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0282 | The gamification card is the last card of the learning tab, behind a thicker divider, with all its controls | `e2e/dexie/settings-sections.spec.ts` :: `TC-0268, TC-0272, TC-0273, TC-0282, TC-0284, TC-0303: the learning tab sorts its cards into five described areas` |
+| TC-0283 | The plugins tab shows the installed plugins and the learning repository, no gamification card | `e2e/dexie/settings-sections.spec.ts` :: `TC-0283: the plugins tab shows the installed plugins and the learning repository, no gamification` |
+| TC-0284 | The gamification card belongs to the area "Motivation and routine" | `e2e/dexie/settings-sections.spec.ts` :: `TC-0268, TC-0272, TC-0273, TC-0282, TC-0284, TC-0303: the learning tab sorts its cards into five described areas` |
+| TC-0286 | On a phone the gamification card fits, nothing scrolls sideways | `e2e/dexie/settings-sections.spec.ts` :: `TC-0286, TC-0297: on a phone the chips of the learning tab can be swiped, the bar scrolls away and the gamification card fits` |
+
 ### Data Tab: Area Bar + Deep Link (#3122) (TS-0042)
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0287 | Settings > Data has six chips in order; the first one is lit at the top of the page, and each area holds its cards | `e2e/dexie/settings-sections.spec.ts` :: `TC-0287: the data tab has six chips in order, and each area holds its cards` |
+| TC-0288 | A chip of the data tab brings its area to the top, also the area above, and adds no step to the history | `e2e/dexie/settings-sections.spec.ts` :: `TC-0288: a chip of the data tab brings its area to the top, also the area above, and adds no step to the history` |
+| TC-0289 | On a phone the chips of the data tab can be swiped, and the backup is one tap away | `e2e/dexie/settings-sections.spec.ts` :: `TC-0289: on a phone the chips of the data tab can be swiped and the backup is one tap away` |
+| TC-0290 | A link to the danger zone opens the data tab there, with its chip lit, and stays there while the cards above load | `e2e/dexie/settings-sections.spec.ts` :: `TC-0290: a link opens the data tab at the danger zone and stays there, on a phone with its chip in view` |
 | TC-0291 | Data tab: a section of the Learning tab in the address is ignored (#3122) | `frontend/src/pages/system/Settings.sections.test.tsx` :: `ignores a Learning section id on the Data tab: no Data chip, no scroll` |
+| TC-0292 | The key buttons of the AI tab lead to the key vault | `e2e/dexie/settings-sections.spec.ts` :: `TC-0292: the key buttons of the AI tab lead to the key vault` |
+| TC-0293 | On the data tab the lit chip follows the reading, the address does not change | `e2e/dexie/settings-sections.spec.ts` :: `TC-0293: the lit chip of the data tab follows the reading, and the address stays as it is` |
 
 ### Learning Tab: Area Bar + Deep Link (#2961) (TS-0043)
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0295 | Settings > Learning has five chips in order; the first one is lit at the top of the page | `e2e/dexie/settings-sections.spec.ts` :: `TC-0295, TC-0302: the learning tab has five chips, the lit one follows the reading, and the address stays as it is` |
+| TC-0296 | A chip of the learning tab brings its area to the top, also the area above, and adds no step to the history | `e2e/dexie/settings-sections.spec.ts` :: `TC-0296: a chip of the learning tab brings its area to the top, also the area above, and adds no step to the history` |
+| TC-0297 | On a desktop the bar stays right below the header; on a phone it scrolls away and its chips can be swiped | `e2e/dexie/settings-sections.spec.ts` :: `TC-0297: on a desktop the bar stays right below the header`<br>`e2e/dexie/settings-sections.spec.ts` :: `TC-0286, TC-0297: on a phone the chips of the learning tab can be swiped, the bar scrolls away and the gamification card fits` |
+| TC-0298 | A link to "Motivation and routine" opens the learning tab there; on a phone its chip is in view | `e2e/dexie/settings-sections.spec.ts` :: `TC-0298: a link opens the learning tab at one area and stays there, on a phone with its chip in view` |
 | TC-0299 | Learning tab: an unknown section in the address is ignored (#2961) | `frontend/src/pages/system/Settings.sections.test.tsx` :: `ignores an unknown ?section= value` |
+| TC-0300 | Another tab drops the area from the address; the way back lights the first chip and does not jump | `e2e/dexie/settings-sections.spec.ts` :: `TC-0300: another tab drops the area from the address, and the way back does not jump` |
+| TC-0301 | The jump glides; with reduced motion it is there at once | `e2e/dexie/settings-sections.spec.ts` :: `TC-0301: the jump glides, and with reduced motion it is there at once` |
+| TC-0302 | On the learning tab the lit chip follows the reading, after a chip click too; the address does not change | `e2e/dexie/settings-sections.spec.ts` :: `TC-0295, TC-0302: the learning tab has five chips, the lit one follows the reading, and the address stays as it is` |
+| TC-0303 | On the learning tab areas are h2 and cards h3; on tabs without areas the cards are h2 | `e2e/dexie/settings-sections.spec.ts` :: `TC-0268, TC-0272, TC-0273, TC-0282, TC-0284, TC-0303: the learning tab sorts its cards into five described areas` |
 
 ### Summary Counts Corrections (#2479) (TS-0044)
 

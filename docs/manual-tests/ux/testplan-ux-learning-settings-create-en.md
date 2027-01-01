@@ -29,34 +29,19 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0039 Learning Tab: Five Areas (#2956)
 
-> TC-0269, TC-0270, TC-0271, TC-0274 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0268, TC-0269, TC-0270, TC-0271, TC-0272, TC-0273, TC-0274 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
 |----|------|-----------------|----|-----------------------------------|
-| TC-0268 | Settings > Learning: the cards sit in five labelled areas, each with a small uppercase heading and a description line underneath, in this order: "Basics" (Who is learning, and in which languages.), "In the lesson" (How exercises behave while you answer.), "Reading aloud and dictation" (Voices, speed, microphone and pronunciation practice.), "After the lesson" (Review sessions, the lesson summary and retrying mistakes.), "Motivation and routine" (Game mode, feedback, daily missions and reminders.) | | | |
-| TC-0272 | After the lesson: Review, Lesson summary, Retry errors. "Spaced repetition" is no longer a card of its own but the last block inside the "Review" card (under a divider, smaller heading): the interval schedule (correct answers in a row against days until the next review), the note on when an item counts as mastered, and the link to the learning method | | | |
-| TC-0273 | Motivation and routine: Game Mode, Feedback, Daily Missions, Reminders, Gamification (last card of the tab) | | | |
 | TC-1081 | Settings > Learning > Basics > Learning project: edit the active project's fields (#4386) | The "Learning project" card shows the active project's fields (topic, goal, timeframe, minutes per day, current problem). Change a field and press "Save": the change is saved, in both storage modes (API + Dexie) | | | |
-
-### TS-0040 Game Mode: Summary Card + Details (#2959)
-
-> TC-0275, TC-0277, TC-0279, TC-0280 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0276 | "Game mode details" is collapsed by default (button with a chevron, the hint "Hearts, countdown, arcade, special rounds, tickets, bonus lessons, streak XP and mascot." underneath); unfolding shows the three blocks "Tension", "Arcade and rewards" and "XP and mascot" | | | |
-| TC-0278 | Game mode OFF, details unfolded: every switch, every number input and the mascot buttons are greyed out; the notice "Turn on "Playful lessons" to change these options." sits at the top of the fold | | | |
-| TC-0281 | Arcade notice page (/arcade with the arcade or game mode off): the link into the settings lands on the Learning tab's "Motivation and routine" area (chip active, area on screen, see #2961) | | | |
 
 ### TS-0041 Gamification in Area "Motivation and Routine" (#2962)
 
+> TC-0282, TC-0283, TC-0284, TC-0286 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0282 | Settings > Learning > "Motivation and routine": the "Gamification" card ("View all badges", weekend mode, "Daily learning goal" with its progress ring, "Daily plan on the dashboard" and "New material in the plan", "Reset progress") is the LAST card of the tab, right behind "Reminders", set apart by a thicker divider with extra space above it | | | |
-| TC-0283 | Settings > Plugins: the "Installed plugins" card (#3055) and, below it, the "Learning Repository" card; no Gamification card any more | | | |
-| TC-0284 | Section bar, chip "Motivation and routine": the jump lands on the area heading, and the Gamification card belongs to the area (under the same heading) | | | |
 | TC-0285 | "View all badges" still opens the badge gallery; "Reset progress" still asks twice; weekend mode persists (reload) - in both storage modes | | | |
-| TC-0286 | Phone (375 px): the card and the divider wrap cleanly, nothing scrolls horizontally | | | |
 
 ### TS-0143 Daily Plan: Switch and "Start today's unit" (#3852)
 
@@ -72,34 +57,20 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0042 Data Tab: Area Bar + Deep Link (#3122)
 
-> TC-0291 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0287, TC-0288, TC-0289, TC-0290, TC-0291, TC-0292, TC-0293 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 > Same mechanism as Learning Tab (#2961, #2966), over six Data Tab areas in fixed #1451 order.
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0287 | Settings > Data: above the first area sits a row of chips "Sources", "Sync", "Offline content", "Backup and export", "Housekeeping", "Danger zone" (in this order, `settings-subnav-sources` … `settings-subnav-danger`). With no selection no chip is highlighted; every area carries a heading and a description, the cards below are unchanged (content repos and registry under Sources; cache and lesson size under Offline content; backup, identity, key vault, export under Backup; retention and orphaned data under Housekeeping; Delete everything as the last card, set apart) | | | |
-| TC-0288 | Click the "Backup and export" chip: the page scrolls to the area, the heading sits clear of the header (desktop: clear of header AND bar), the chip is highlighted, the address ends in `?tab=data&section=backup`, the back button does NOT return to the previous chip | | | |
-| TC-0289 | Phone (375 px): the chip row can be swiped sideways, no horizontal page scroll; the backup is one tap away instead of several screen heights of scrolling | | | |
-| TC-0290 | Open the deep link `/settings?tab=data&section=danger` in a new tab: the Data tab is open, the danger zone on screen, its chip highlighted | | | |
-| TC-0292 | Jump from the AI tab "Export keys" / "Import keys" (#1183, #1765): still lands on the key vault inside "Backup and export"; the bar does not disturb the jump | | | |
-| TC-0293 | With no selection scroll slowly: the highlighted chip follows the area whose heading is at the top of the screen; the address does NOT change | | | |
 | TC-0294 | Both storage modes (API + Dexie): bar and deep link behave the same; in Dexie mode the "Sync" area shows the notice "Sync is not available yet." | | | |
 
 ### TS-0043 Learning Tab: Area Bar + Deep Link (#2961)
 
-> TC-0299 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0295, TC-0296, TC-0297, TC-0298, TC-0299, TC-0300, TC-0301, TC-0302, TC-0303 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0295 | Settings > Learning: above the first area sits a row of chips "Basics", "In the lesson", "Reading aloud and dictation", "After the lesson", "Motivation and routine" (in this order; without Web Speech support the "Reading aloud and dictation" chip is absent). With no selection no chip is highlighted | | | |
-| TC-0296 | Click the "After the lesson" chip: the page scrolls to the "After the lesson" area, the area heading sits clear of the header (desktop: clear of header AND bar), the chip is highlighted, the address ends in `?tab=learning&section=review`, and the browser back button does NOT return to the previous chip (no new history entry) | | | |
-| TC-0297 | Desktop (>= 768 px): keep scrolling down - the bar stays visible right below the app header and covers no text. Phone (375 px): the bar scrolls away with the page, the chip row can be swiped sideways, nothing scrolls horizontally at page level | | | |
-| TC-0298 | Open the deep link `/settings?tab=learning&section=motivation` in a new tab: the Learning tab is open, the "Motivation and routine" area on screen, its chip highlighted; on the phone the active chip is visible in the row (the row was scrolled to it) | | | |
-| TC-0300 | With an active area switch to another tab (e.g. Data): the address carries only `?tab=data`; back on Learning: no chip highlighted, no scroll movement | | | |
-| TC-0301 | System setting "reduce motion" on: the jump happens without animation (instant), otherwise smoothly | | | |
-| TC-0302 | With no selection scroll slowly through the tab (#2966): the highlighted chip follows the area whose heading is at the top of the screen (Basics -> In the lesson -> ... -> Motivation and routine); after a chip click the clicked chip stays highlighted until its area is on screen, then follows the scrolling again. The address does NOT change while scrolling | | | |
-| TC-0303 | Heading hierarchy (#2966, screen reader / browser outline): on the Learning tab the area headings are h2 and the card titles inside are h3; on the other tabs the card titles stay h2 | | | |
 | TC-0304 | Both storage modes (API + Dexie): bar and deep link behave the same | | | |
 
 ### TS-0044 Summary Counts Corrections (#2479)
