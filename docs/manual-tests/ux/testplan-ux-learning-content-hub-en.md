@@ -29,11 +29,11 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0065 Step Switch on Phone: Anchor Top, Footer Bottom (#3126)
 
+> TC-0496, TC-0497 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
 |----|------|-----------------|----|-----------------------------------|
 | TC-0494 | **[MOBILE] After a long text the exercise starts at the top ([#3126](https://github.com/astrapi69/adaptive-learner/issues/3126))**<br>You need: an iPhone and the set "French A2 - Elementary" ("Content" > "Discover" > "Download").<br>1. Open "Learning Path", tap "All sets" and the set, then the lesson "Review and text production".<br>2. Scroll every text to the very bottom and tap "Next" until the first exercise comes. Do not swipe.<br>3. Hold the iPhone sideways and upright again. | after 2: The heading of the exercise is at the top, "Check" at the bottom edge. There is no empty area in between.<br>after 3: After each turn you see the beginning of the exercise again and "Check" at the bottom.<br>Automated: `e2e/dexie/lesson-step-reanchor.spec.ts` and `e2e/dexie/lesson-rotation.spec.ts` (both in a browser on a computer).<br>By hand only: Safari on a real iPhone, where the fault appeared. | | |
-| TC-0496 | The same from a short onto a long step: the anchor is at the top, the content scrolls normally | | | |
-| TC-0497 | With "Reduce motion" in the system: the jump happens without animation, same result | | | |
 
 ### TS-0068 First Display: No Language Mix (#2796)
 
@@ -63,21 +63,11 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0077 Share Result as Image (#2813)
 
+> TC-0562, TC-0565 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0562 | After a lesson press "Share image only" next to "Share": the share sheet opens WITH the result card and WITHOUT text or link | | | |
 | TC-0563 | **[MOBILE] Share the result as a picture on Facebook ([#2813](https://github.com/astrapi69/adaptive-learner/issues/2813))**<br>You need: a phone with the Facebook app and the file [`zahlen-1-bis-25.csv`](../../../e2e/fixtures/import-table/zahlen-1-bis-25.csv).<br>1. Under "Settings" > "Learning" > "Lesson summary", switch on "Share result". It is off by default.<br>2. Open "Content" > "Import" > "Import table", import the file and tap "Play" at the set, and finish the lesson.<br>3. Tap "Share image only" and close the phone's selection without choosing anything.<br>4. Tap "Share image only" again, choose Facebook and look at the post before you send or discard it. | after 3: Nothing else happens. There is no new picture in the downloads folder.<br>after 4: The post contains a picture with the name of the lesson, the stars and the percentage, not the general picture of the app. Everything on it is easy to read, nothing is cut off.<br>Automated: `frontend/src/lib/share/share-image.test.ts` (only the picture goes to the phone, cancelling saves nothing).<br>By hand only: what Facebook makes of it and whether the picture looks good. | | |
-| TC-0565 | On desktop (no share sheet): the image downloads, toast "Image saved" | | | |
-
-### TS-0078 New Tab "Diagnosis & Support" Unites Error Report + Probe (#2789)
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0567 | Settings > Info: between "Help" and "About" there is now "Diagnostics & Support" | | | |
-| TC-0568 | It shows the Support section first ("Create error report", formerly under "About"), then the Diagnostics section with Developer Mode (formerly under "General > Interface") and the tap/viewport probe (formerly under "General > Diagnostics") | | | |
-| TC-0569 | "About" still shows version, strand and links, but no Support button anymore | | | |
-| TC-0570 | "General" still shows the menu position, but no Developer Mode toggle and no Diagnostics section anymore | | | |
-| TC-0571 | The direct link `?tab=diagnostics` opens the tab immediately | | | |
 
 ### TS-0136 Error Report: Environment and Action Log Only on Demand (#3804)
 

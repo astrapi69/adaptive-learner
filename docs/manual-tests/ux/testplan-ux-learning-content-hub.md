@@ -29,11 +29,11 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0065 Schrittwechsel am Telefon: Anker oben, Fusszeile unten (#3126)
 
+> TC-0496, TC-0497 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
 |----|---------|---------------------|----|----------------------------------|
 | TC-0494 | **[MOBILE] Nach einem langen Text beginnt die Aufgabe oben ([#3126](https://github.com/astrapi69/adaptive-learner/issues/3126))**<br>Du brauchst: ein iPhone und das Set „Französisch B1 - Mittelstufe“ („Inhalte“ > „Entdecken“ > „Herunterladen“).<br>1. „Lernpfad“ öffnen, „Alle Sets“ und das Set antippen, dann die Lektion „Nachrichten und Medien“.<br>2. Jeden Text bis ganz nach unten scrollen und „Weiter“ antippen, bis „Medienbegriffe zuordnen“ kommt. Nicht wischen.<br>3. Das iPhone quer halten und wieder hochkant. | zu 2: Die Überschrift „Medienbegriffe zuordnen“ steht oben, „Prüfen“ am unteren Rand. Dazwischen ist keine leere Fläche.<br>zu 3: Nach jedem Drehen siehst du wieder den Anfang der Aufgabe und unten „Prüfen“.<br>Automatisiert: `e2e/dexie/lesson-step-reanchor.spec.ts` und `e2e/dexie/lesson-rotation.spec.ts` (beides in einem Browser am Computer).<br>Nur von Hand: Safari auf einem echten iPhone, wo der Fehler auftrat. | | |
-| TC-0496 | Dasselbe von einem kurzen auf einen langen Schritt: der Anker liegt oben, der Inhalt scrollt normal | | | |
-| TC-0497 | Mit „Bewegung reduzieren" im System: der Sprung erfolgt ohne Animation, Ergebnis gleich | | | |
 
 ### TS-0068 Erstanzeige: keine Sprachmischung (#2796)
 
@@ -63,21 +63,11 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0077 Ergebnis als Bild teilen (#2813)
 
+> TC-0562, TC-0565 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0562 | Nach einer Lektion neben „Teilen" den Knopf „Nur Bild teilen" drücken: die Teilen-Auswahl öffnet sich MIT der Ergebniskarte und OHNE Text/Link | | | |
 | TC-0563 | **[MOBILE] Das Ergebnis als Bild auf Facebook teilen ([#2813](https://github.com/astrapi69/adaptive-learner/issues/2813))**<br>Du brauchst: ein Handy mit der Facebook-App und die Datei [`zahlen-1-bis-25.csv`](../../../e2e/fixtures/import-table/zahlen-1-bis-25.csv).<br>1. Unter „Einstellungen“ > „Lernen“ > „Zusammenfassung nach Lektionen“ den Eintrag „Ergebnis teilen“ einschalten. Er ist ab Werk aus.<br>2. „Inhalte“ > „Importieren“ > „Tabelle importieren“ öffnen, die Datei importieren und bei dem Set „Spielen“ antippen und die Lektion beenden.<br>3. „Nur Bild teilen“ antippen und die Auswahl des Handys schließen, ohne etwas zu wählen.<br>4. Noch einmal „Nur Bild teilen“ antippen, Facebook wählen und den Beitrag ansehen, bevor du ihn sendest oder verwirfst. | zu 3: Es passiert nichts weiter. Im Ordner für Downloads liegt kein neues Bild.<br>zu 4: Der Beitrag enthält ein Bild mit dem Namen der Lektion, den Sternen und der Prozentzahl, nicht das allgemeine Bild der App. Alles darauf ist gut zu lesen, nichts ist abgeschnitten.<br>Automatisiert: `frontend/src/lib/share/share-image.test.ts` (nur das Bild geht an das Handy, ein Abbruch speichert nichts).<br>Nur von Hand: was Facebook daraus macht und ob das Bild gut aussieht. | | |
-| TC-0565 | Am Desktop (ohne Teilen-Auswahl): das Bild wird heruntergeladen, Meldung „Bild gespeichert" | | | |
-
-### TS-0078 Neuer Tab „Diagnose & Support" vereint Fehlerbericht + Sonde (#2789)
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0567 | Einstellungen > Info: zwischen „Hilfe" und „Über" steht jetzt „Diagnose & Support" | | | |
-| TC-0568 | Dort zuerst der Support-Abschnitt mit „Fehlerbericht erstellen" (früher unter „Über"), darunter die Diagnose-Sektion mit Entwicklermodus (früher unter „Allgemein > Oberfläche") und der Tipp-/Viewport-Sonde (früher unter „Allgemein > Diagnose") | | | |
-| TC-0569 | „Über" zeigt weiterhin Version, Strang und Links, aber keinen Support-Knopf mehr | | | |
-| TC-0570 | „Allgemein" zeigt weiterhin Menüposition, aber keinen Entwicklermodus-Schalter und keine Diagnose-Sektion mehr | | | |
-| TC-0571 | Direkter Link `?tab=diagnostics` öffnet den Tab unmittelbar | | | |
 
 ### TS-0136 Fehlerbericht: Umgebung und Aktionsverlauf nur auf Wunsch (#3804)
 
