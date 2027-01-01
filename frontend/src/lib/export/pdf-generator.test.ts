@@ -8,7 +8,7 @@
  * rendered body.
  */
 
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   buildPrintHtml,
@@ -30,6 +30,20 @@ describe("buildPrintHtml", () => {
     const html = buildPrintHtml("body", "Has <script>");
     expect(html).toContain("Has &lt;script&gt;");
     expect(html).not.toContain("Has <script>");
+  });
+});
+
+describe("the language of the print document", () => {
+  afterEach(() => document.documentElement.removeAttribute("lang"));
+
+  it.each([
+    ["ja", "ja"],
+    ["", "en"],
+  ])("page language %j gives %j", (page, expected) => {
+    document.documentElement.lang = page;
+    expect(buildPrintHtml("body", "Doc")).toContain(
+      `<html lang="${expected}">`,
+    );
   });
 });
 

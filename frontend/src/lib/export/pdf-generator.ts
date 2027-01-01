@@ -113,12 +113,14 @@ function escapeForTitle(s: string): string {
 
 /**
  * Wrap an HTML fragment in a full document with print CSS. The
- * title is read by the browser when the user saves to PDF.
+ * title is read by the browser when the user saves to PDF; the
+ * language is the page's, which the report is written in.
  */
 export function buildPrintHtml(htmlBody: string, title: string): string {
+  const lang = escapeForTitle(document.documentElement.lang || "en");
   return [
     "<!DOCTYPE html>",
-    `<html lang="en">`,
+    `<html lang="${lang}">`,
     "<head>",
     `<meta charset="utf-8">`,
     `<title>${escapeForTitle(title)}</title>`,

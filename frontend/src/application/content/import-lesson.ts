@@ -98,19 +98,14 @@ export async function importLessonSet(
 }
 
 /**
- * The ports of a lesson import in the app.
- *
- * @param ownSetIds - The own sets a host already holds, so that the check
- *   needs no request; without them the list is read.
+ * The ports of a lesson import in the app. The own sets are read at the
+ * moment of the check: a list the screen still loads looks empty, and the
+ * import would replace a set unasked.
  */
-export function lessonImportPorts(
-  t: Translate,
-  ownSetIds?: Set<string>,
-): LessonImportPorts {
+export function lessonImportPorts(t: Translate): LessonImportPorts {
   const loader = getStorage().contentLoader;
   return {
     listOwnSetIds: async () => {
-      if (ownSetIds) return ownSetIds;
       try {
         const { sets } = await loader.listSets();
         return new Set(

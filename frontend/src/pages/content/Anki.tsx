@@ -325,7 +325,9 @@ export default function AnkiPage() {
                 data-accepted={card.accepted ? "true" : "false"}
               >
                 <div className="anki-card__type">
-                  {card.card_type === "cloze" ? "Cloze" : "Basic"}
+                  {card.card_type === "cloze"
+                    ? t("anki.card_type_option.cloze", "Cloze")
+                    : t("anki.card_type_option.basic", "Basic")}
                 </div>
                 {editing && editDraft ? (
                   <>

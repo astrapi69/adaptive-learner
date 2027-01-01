@@ -21,10 +21,6 @@ export interface ImportLessonModalProps {
   onContinueAsTable?: (text: string) => void;
   /** Continue with a pasted running text in the Lesson Creator. */
   onContinueAsText?: (text: string) => void;
-  /** Ids of the own sets already saved, from the host's list in memory, so
-   *  the check for a name collision needs no request. When omitted, the set
-   *  list is read. */
-  existingSetIds?: Set<string>;
 }
 
 const STEPS: readonly LessonImportStep[] = ["insert", "check", "done"];
@@ -64,10 +60,9 @@ function Wizard({
   onOpenLesson,
   onContinueAsTable,
   onContinueAsText,
-  existingSetIds,
 }: Omit<ImportLessonModalProps, "open">) {
   const { t } = useI18n();
-  const wizard = useLessonImport({ existingSetIds, onImported });
+  const wizard = useLessonImport({ onImported });
   const names: Record<LessonImportStep, string> = {
     insert: t("content.import_lesson.step_insert", "Insert"),
     check: t("content.import_lesson.step_check", "Check"),
