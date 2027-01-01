@@ -158,6 +158,23 @@ test.beforeEach(async ({ page }) => {
   await expect(by(page, "discover-count")).toBeVisible({ timeout: 20_000 });
 });
 
+test("TC-0572: the source language is a visible choice, and the choice of all languages stays after a reload", async ({
+  page,
+}) => {
+  const language = by(page, "discover-language-filter");
+  await expect(language).toBeVisible();
+  await expect(language).toContainText("Deutsch");
+  const german = await by(page, "discover-count").innerText();
+  await language.click();
+  await page.getByRole("menuitemradio", { name: "Alle Sprachen" }).click();
+  await expect(language).toContainText("Alle Sprachen");
+  const all = await by(page, "discover-count").innerText();
+  expect(all).not.toBe(german);
+  await page.reload();
+  await expect(language).toContainText("Alle Sprachen");
+  await expect(by(page, "discover-count")).toHaveText(all);
+});
+
 test("TC-0588, TC-0589, TC-0590: the three entries name their counts and show the filters that fit", async ({
   page,
 }) => {

@@ -756,7 +756,10 @@ Der Plan für Menschen beginnt [hier](../testplan-adaptive-learner.md).
 
 | TC | Was geprüft wird | Test |
 |----|----|----|
+| TC-0979 | Der Fehlerbericht beginnt mit fester Fehlermeldung, Umgebung und Aktionsverlauf sind nicht angehakt (#3804) | `e2e/dexie/export-and-error-report.spec.ts` :: `TC-0979, TC-0980, TC-0982: the error report holds surroundings and actions only when ticked`<br>`frontend/src/utils/notify.integration.test.tsx` :: `calling notify.error invokes toast.error with an element whose button dispatches the custom event` |
+| TC-0980 | Ohne Häkchen enthalten weder Vorschau noch GitHub-Formular Umgebung oder Aktionsverlauf (#3804) | `e2e/dexie/export-and-error-report.spec.ts` :: `TC-0979, TC-0980, TC-0982: the error report holds surroundings and actions only when ticked` |
 | TC-0981 | Den Aktionsverlauf anzusehen nimmt ihn nicht in den Fehlerbericht auf (#3804) | `frontend/src/components/error/ErrorReportDialog.test.tsx` :: `viewing the recorded history does not include it in the report` |
+| TC-0982 | Angehakte Umgebung und angehakter Aktionsverlauf stehen in Vorschau und GitHub-Formular (#3804) | `e2e/dexie/export-and-error-report.spec.ts` :: `TC-0979, TC-0980, TC-0982: the error report holds surroundings and actions only when ticked` |
 | TC-0983 | Die JSON-Datei des Fehlerberichts enthält Ereignisse nur, wenn der Aktionsverlauf angekreuzt ist (#3804) | `frontend/src/components/error/ErrorReportDialog.test.tsx` :: `the JSON download carries the action history only once it is ticked` |
 
 ### Ergebnis als Bild teilen (#2813) (TS-0077)
@@ -780,13 +783,18 @@ Der Plan für Menschen beginnt [hier](../testplan-adaptive-learner.md).
 
 | TC | Was geprüft wird | Test |
 |----|----|----|
+| TC-0572 | Die Ausgangssprache ist in Entdecken sichtbar wählbar, und „Alle Sprachen“ bleibt nach dem Neuladen (#1699, #1701) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0572: the source language is a visible choice, and the choice of all languages stays after a reload` |
 | TC-0573 | Als verborgen markierte Test-Sets erscheinen unter Entdecken und Meine Inhalte nur im Entwicklermodus und tragen dort das Schild „Test“ (#1702, #1706, #4419) | `e2e/dexie/hidden-test-sets.spec.ts` :: `a hidden set is listed with a badge only in Developer Mode`<br>`frontend/src/pages/content/Discover.test.tsx` :: `lists a hidden set with the test badge only in Developer Mode, %s view (#4419)`<br>`frontend/src/hooks/content/useContentSetsData.test.tsx` :: `filters a set the manifest marks visibility: hidden out of My Content (#1707)`<br>`frontend/src/hooks/content/useContentSetsData.test.tsx` :: `lists a hidden set while Developer Mode is on, without a reload (#4419)` |
 | TC-0574 | Der Link zum Teilen eines Sets öffnet direkt dessen Seite (#1572) | `frontend/src/components/content/share/SetShareButton.test.tsx` :: `opens the QR modal with the short link for a set the registry lists (#3819)`<br>`frontend/src/lib/content/placement/share-link.test.ts` :: `appends an optional set slug (#1572)`<br>`frontend/src/pages/content/AddRepo.test.tsx` :: `repo already connected + set → navigates straight to the set, no dialog`<br>`e2e/dexie/set-short-link.spec.ts` :: `shows the set, adds its repo and opens the first lesson` |
+| TC-0575 | Ein empfohlenes Inhalts-Repository lässt sich mit einem Klick hinzufügen (#1511) | `e2e/dexie/recommended-repos.spec.ts` :: `discover, one-click add, rate, browse badge` |
+| TC-0576 | Die Sets eines eigenen Repositorys ohne Suchindex stehen in Entdecken, mit einem Filter nach Quelle (#2562) | `e2e/dexie/own-source-discover.spec.ts` :: `TC-0576: the sets of an own repository without search-index.json are in Discover, with a filter by source` |
+| TC-0577 | Teilen als Repository hält beim ersten Klick bei Mängeln an und exportiert beim zweiten (#2376) | `e2e/dexie/export-and-error-report.spec.ts` :: `TC-0577, TC-0914: findings stop the first export and carry rule, place and reason; hints stand beside them` |
+| TC-0578 | Beim Teilen als Repository werden Lektionsdateien nummeriert, damit sie in Quellreihenfolge stehen, und der Erfolgs-Screen meldet das (#2376) | `frontend/src/components/content/share/ShareAsRepoButton.test.tsx` :: `pushes a clean set with ordering prefixes and says so` |
+| TC-0914 | Ein Mangel aus der Engine nennt Regel, Stelle und Grund; ein Hinweis steht gelb daneben und hält den Export nie an (#3222) | `e2e/dexie/export-and-error-report.spec.ts` :: `TC-0577, TC-0914: findings stop the first export and carry rule, place and reason; hints stand beside them`<br>`frontend/src/components/content/share/ShareAsRepoButton.test.tsx` :: `exports a set that only has hints at once and names them (#3222)` |
+| TC-1005 | Der Kurzlink eines Sets aus einem noch nicht hinzugefügten Repository zeigt das Set, fügt das Repository hinzu und öffnet die erste Lektion (#3819) | `e2e/dexie/set-short-link.spec.ts` :: `TC-1005: shows the set, adds its repo and opens the first lesson` |
 | TC-1006 | Ein nicht auflösbarer Set-Link meldet „Set nicht gefunden" und nennt nur offline die fehlende Verbindung (#3819) | `frontend/src/pages/content/SetDeepLink.test.tsx` :: `shows not-found for a registry miss (%s), with the offline hint only offline`<br>`frontend/src/lib/content/repos/shared-link/registry-set-lookup.test.ts` :: `reports unreachable when the repo list itself cannot be read offline`<br>`e2e/dexie/set-short-link.spec.ts` :: `an id no repo carries ends in the not-found state` |
 | TC-1007 | Beim Teilen entsteht der kurze Link, wenn der Empfänger ihn öffnen kann, sonst der Link zum Repository (#3819) | `frontend/src/components/content/share/SetShareButton.test.tsx` :: `opens the QR modal with the short link for a set the registry lists (#3819)`<br>`frontend/src/components/content/share/SetShareButton.test.tsx` :: `opens the QR modal with the add-repo link for a set outside the registry`<br>`frontend/src/lib/content/placement/resolve-set-share-link.test.ts` :: `falls back to the add-repo link when %s` |
 | TC-1008 | Ein früher geteilter Link öffnet weiterhin den Dialog mit dem richtigen Repository (#3819) | `frontend/src/pages/content/AddRepo.test.tsx` :: `reads %s` |
-| TC-0575 | Ein empfohlenes Inhalts-Repository lässt sich mit einem Klick hinzufügen (#1511) | `e2e/dexie/recommended-repos.spec.ts` :: `discover, one-click add, rate, browse badge` |
-| TC-0578 | Beim Teilen als Repository werden Lektionsdateien nummeriert, damit sie in Quellreihenfolge stehen, und der Erfolgs-Screen meldet das (#2376) | `frontend/src/components/content/share/ShareAsRepoButton.test.tsx` :: `pushes a clean set with ordering prefixes and says so` |
 
 ### Discover Stufe 1: Facetten, Marken, Leerzustand (EXP-048, #2320-#2324) (TS-0080)
 
@@ -1024,6 +1032,7 @@ Der Plan für Menschen beginnt [hier](../testplan-adaptive-learner.md).
 | TC | Was geprüft wird | Test |
 |----|----|----|
 | TC-0723 | Nach der Lektion steht der Teilen-Knopf in der ausführlichen Auswertung (#3124) | `frontend/src/components/lesson/summary/LessonSummary.detailed.test.tsx` :: `shows the sections the compact default holds back (#3124)`<br>`frontend/src/components/share/ShareResultButton.test.tsx` :: `shows the great-score CTA label` |
+| TC-0725 | Am Desktop wird das Ergebnis in die Zwischenablage kopiert, mit Meldung | `e2e/dexie/export-and-error-report.spec.ts` :: `TC-0725: on the desktop the result is copied as text` |
 
 ### Übungseditor: Vorschau und Lückentext mit Wortbank (#4141, #4278, #3927) (TS-0150)
 

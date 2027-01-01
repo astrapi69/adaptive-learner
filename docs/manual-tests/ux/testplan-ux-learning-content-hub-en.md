@@ -69,28 +69,13 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 |----|------|-----------------|----|-----|
 | TC-0563 | **[MOBILE] Share the result as a picture on Facebook ([#2813](https://github.com/astrapi69/adaptive-learner/issues/2813))**<br>You need: a phone with the Facebook app and the file [`zahlen-1-bis-25.csv`](../../../e2e/fixtures/import-table/zahlen-1-bis-25.csv).<br>1. Under "Settings" > "Learning" > "Lesson summary", switch on "Share result". It is off by default.<br>2. Open "Content" > "Import" > "Import table", import the file and tap "Play" at the set, and finish the lesson.<br>3. Tap "Share image only" and close the phone's selection without choosing anything.<br>4. Tap "Share image only" again, choose Facebook and look at the post before you send or discard it. | after 3: Nothing else happens. There is no new picture in the downloads folder.<br>after 4: The post contains a picture with the name of the lesson, the stars and the percentage, not the general picture of the app. Everything on it is easy to read, nothing is cut off.<br>Automated: `frontend/src/lib/share/share-image.test.ts` (only the picture goes to the phone, cancelling saves nothing).<br>By hand only: what Facebook makes of it and whether the picture looks good. | | |
 
-### TS-0136 Error Report: Environment and Action Log Only on Demand (#3804)
-
-> TC-0981, TC-0983 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0979 | Settings > Diagnostics & Support > "Create error report": "Error message and stacktrace" is ticked and locked, "Environment info" and "Action history" are NOT ticked; the same after "Report Issue" in an error toast | | | |
-| TC-0980 | Without ticking anything: "Show preview" shows neither "## Environment" nor "## Action history", and the issue form that "Open on GitHub" opens contains neither section | | | |
-| TC-0982 | "Action history" ticked: preview and GitHub form contain "## Action history"; "Environment info" ticked: both contain "## Environment" (version, browser, OS, route) | | | |
-
 ### TS-0079 Discover + Registry (since v2.2.0)
 
-> TC-0573, TC-0574, TC-1006, TC-1007, TC-1008, TC-0575, TC-0578 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0572, TC-0573, TC-0574, TC-0575, TC-0576, TC-0577, TC-0578, TC-0914, TC-1005, TC-1006, TC-1007, TC-1008 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0572 | Source-language filter as a visible chip on first view (no longer hidden behind "Filter"), "All languages" persists across reload (#1699/#1701) | | | |
-| TC-1005 | Short set link for a set of a recommended repository not added yet (#3819): open `/content/set/ki-einsteiger-from-de` in a fresh profile - the card shows the title, level, lesson count and "From the repository KI", plus the note that starting adds the repository; "Add & start" connects the repository, downloads the set and opens the first lesson; afterwards the repository is listed under Settings → Data | | | |
 | TC-1009 | Short set link in an out-of-date app (#3819): in the installed app (browser mode) on an older build while a newer one is deployed, open a set link that build cannot resolve - below "Set not found", "A new version is available" appears with "Update", also when the update banner was closed with "Later" before; "Update" reloads the same address and the set appears; with a current app or the device offline the note does not appear | | | |
-| TC-0576 | Manifest fallback for own repos without a search-index.json (#2562): connect your own repo via Settings → Data → "Add a repository" that was NEVER built with the engine generator (no search-index.json at its root) - its sets still appear in Discover; once more than one source contributes, the "Source" filter appears (previously missing when only one source contributed) | | | |
-| TC-0577 | "Share as repository" (#2376): a set with quality issues (e.g. a matching exercise with a duplicate left value) is NOT pushed on the first click - the issue list appears and the button flips to "Export anyway"; only the second click exports | | | |
-| TC-0914 | "Share as repository" (#3222): a set whose lesson breaks an engine rule the app has no dedicated wording for (e.g. a multiple-choice exercise with TWO options marked correct) lists the finding with the rule id (E-MC-ONE-CORRECT), the JSON path and the engine's message; a lint (e.g. an unused card, W-CARD-UNUSED) appears yellow and does not block the share | | | |
 | TC-0929 | **Share a set as a GitHub repository of your own ([#3403](https://github.com/astrapi69/adaptive-learner/issues/3403))**<br>You need: a GitHub account, a GitHub token with the permission `repo` and the file [`zahlen-1-bis-25.csv`](../../../e2e/fixtures/import-table/zahlen-1-bis-25.csv). The repository is created anew at GitHub, delete it there afterwards.<br>1. Under "Settings" > "Integrations", enter the token and press "Test" and "Save".<br>2. Open "Content" > "Import" > "Import table" and import the file.<br>3. Press "Share as repository" at the set, enter `YOUR-NAME/test-numbers`, choose "Public" and press "Export".<br>4. In a new private window set the app up, enter the address `https://github.com/YOUR-NAME/test-numbers` under "Settings" > "Data" > "Sources" and press "Add repository".<br>5. Open "Content" > "Discover", choose "Everything" at "I want to", search for the set, download it and open every lesson. | after 3: "Your set was pushed to the repository."<br>after 5: The set is there, and every lesson opens without an error message.<br>Automated: `frontend/src/lib/content/repo-export.test.ts` (how the repository is built).<br>By hand only: the whole way through the real GitHub. | | |
 
 ### TS-0147 Import a table (#4251)
@@ -189,12 +174,11 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0098 Social Sharing (visual + native)
 
-> TC-0723 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0723, TC-0725 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0724 | **[MOBILE] Share the result with text in WhatsApp ([#1073](https://github.com/astrapi69/adaptive-learner/issues/1073))**<br>You need: a phone with WhatsApp or Telegram and a finished lesson as in TC-0563, steps 1 and 2.<br>1. Tap "Share result" in the summary. With a good result the button is called "Share your great result!".<br>2. Choose WhatsApp or Telegram in the phone's selection and send it to yourself. | after 1: The phone's selection opens.<br>after 2: The picture with the result arrives, with a text that has the name of the lesson, the percentage and the address of the app. Your name is nowhere.<br>Automated: `frontend/src/components/share/ShareResultButton.test.tsx` (what the app hands to the phone).<br>By hand only: what arrives in WhatsApp or Telegram. | | |
-| TC-0725 | Desktop: copies to clipboard + toast | | | |
 
 ## 4. Reporting Results
 
