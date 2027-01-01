@@ -23,6 +23,7 @@ import {
 import { buildForkAttribution, withVariationOf } from "../fork/fork-provenance";
 import { migrateLegacyExercisePrompts } from "../exercise/legacy-prompt-migration";
 import type { LessonCardDraft, LessonMeta } from "../lesson-draft";
+import { derivedOrigin, originOfSet } from "../set-origin";
 import type {
   ContentLesson,
   ContentLessonExercise,
@@ -108,7 +109,7 @@ export function buildEditPrefill(
     exercises,
     cardless: prefill.cards.length === 0,
     migratedCount,
-    origin: (entry?.domain as UserLessonOrigin) ?? "imported",
+    origin: originOfSet(entry),
     originalSteps: lesson.steps,
     lessonId: lesson.id,
     snapshot: editSnapshot(prefill.meta, prefill.cards, exercises),
@@ -230,7 +231,7 @@ export function buildSaveCopyInput(
   const input = withPreservedSetBook(
     buildUserSetInput(copyInput, lesson, {
       setId,
-      origin: "imported",
+      origin: derivedOrigin([original.entry], "imported"),
       attribution: buildForkAttribution(
         original.entry?.attribution,
         original.lessons,

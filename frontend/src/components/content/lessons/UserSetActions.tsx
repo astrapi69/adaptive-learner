@@ -23,6 +23,7 @@ import {
 import { Button } from "@/components/ui/button";
 
 import { useI18n } from "../../../hooks/ui/useI18n";
+import { isShareBlocked } from "../../../lib/content/lesson/set-origin";
 import { canShareFiles } from "../../../lib/share";
 import ShareAsRepoButton from "../share/ShareAsRepoButton";
 import type { ContentSetEntry } from "../../../storage/types";
@@ -69,6 +70,13 @@ export default function UserSetActions({
   const sendReason = t(
     "content.my_lessons.send_unavailable",
     "This browser cannot open the share menu for files. Use Export instead.",
+  );
+  // #4253 - an Anki deck is often someone else's work; the button stays,
+  // disabled, with the reason as its tooltip (feature-state policy, #335).
+  const shareBlocked = isShareBlocked(entry);
+  const shareBlockedReason = t(
+    "content.my_lessons.share_blocked_anki",
+    "A set imported from Anki cannot be shared with the community: a deck is often someone else's work.",
   );
   return (
     <div className="content-set-action w-full">
@@ -130,6 +138,8 @@ export default function UserSetActions({
           type="button"
           variant="secondary"
           onClick={() => onShare(entry)}
+          disabled={shareBlocked}
+          title={shareBlocked ? shareBlockedReason : undefined}
           data-testid={`${testIdPrefix}-share`}
         >
           <Share2 className="h-5 w-5" aria-hidden="true" />

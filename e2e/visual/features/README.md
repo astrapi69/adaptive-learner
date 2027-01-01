@@ -86,6 +86,7 @@ Baseline zu committen.
 | Content Hub — Meine Inhalte, Status-Filter offen (#1386) | `content-hub/meine-inhalte-filter-open.png` | `content-hub/meine-inhalte-filter-open.mobile.png` | v1.99.0 |
 | Content Hub — Meine Inhalte, Liste mit Langtitel (#1392) | `content-hub/meine-inhalte-liste-langtitel.png` | `content-hub/meine-inhalte-liste-langtitel.mobile.png` | v1.99.0 |
 | Content Hub — Import | `content-hub/import.png` | `content-hub/import.mobile.png` | v1.94.1 |
+| Content Hub - Anki-Stapel importieren: Dialog mit gelesenem Beispielstapel, "Karten: 14 · Lektionen: 2", Hinweis auf die Notiz mit Ton und auf die gesperrte Community-Freigabe, darunter Titel, Sprachen und Niveau (#4253) | `content-hub/anki-import.png` | `content-hub/anki-import.mobile.png` | #4253 <!-- shot-pending: rendered at the next release --> |
 | Progress Hub — Übersicht | `progress-hub/uebersicht.png` | `progress-hub/uebersicht.mobile.png` | v1.94.1 |
 | Progress Hub — Statistik | `progress-hub/statistik.png` | `progress-hub/statistik.mobile.png` | v1.94.1 |
 | Progress Hub — Meine Pfade | `progress-hub/meine-pfade.png` | `progress-hub/meine-pfade.mobile.png` | v1.94.1 |

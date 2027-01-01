@@ -13,8 +13,8 @@
  * Self-contained: it owns the set data ({@link useContentSetsData}), the
  * set-level handlers ({@link useContentSetActions}), and the community
  * share flow ({@link useContentSharing}) plus the modals those drive
- * ({@link ImportLessonModal}, {@link ImportTableModal}, {@link ContentShareDialog},
- * {@link DeleteLessonModal}). Behaviour-preserving: every button and
+ * ({@link ImportLessonModal}, {@link ImportTableModal}, {@link ImportAnkiModal},
+ * {@link ContentShareDialog}, {@link DeleteLessonModal}). Behaviour-preserving: every button and
  * every "My Lessons" action works exactly as it did on the Content page,
  * just relocated.
  *
@@ -30,8 +30,9 @@ import ContentActionButtons from "./browser/ContentActionButtons";
 import DeleteLessonFromSetModal from "./lessons/DeleteLessonFromSetModal";
 import BulkDeleteLessonsModal from "./lessons/BulkDeleteLessonsModal";
 import MyLessonsSection from "./lessons/MyLessonsSection";
+import ImportAnkiModal from "./lessons/card-import/ImportAnkiModal";
 import ImportLessonModal from "./lessons/ImportLessonModal";
-import ImportTableModal from "./lessons/ImportTableModal";
+import ImportTableModal from "./lessons/card-import/ImportTableModal";
 import CombineLessonsDialog from "./lessons/CombineLessonsDialog";
 import ContentShareDialog from "./share/ContentShareDialog";
 import AiValidationDialog from "./quality/AiValidationDialog";
@@ -68,6 +69,7 @@ export default function ImportActionsPanel() {
 
   const [showImport, setShowImport] = useState(false);
   const [showTableImport, setShowTableImport] = useState(false);
+  const [showAnkiImport, setShowAnkiImport] = useState(false);
   // #4370: a table pasted into Import Lesson continues in Import table.
   const [pastedTable, setPastedTable] = useState("");
   // AIV-07 (#3060): the set-wide AI check reachable for OWN sets, whose
@@ -121,6 +123,7 @@ export default function ImportActionsPanel() {
           setPastedTable("");
           setShowTableImport(true);
         }}
+        onImportAnki={() => setShowAnkiImport(true)}
         navigate={navigate}
       />
 
@@ -196,6 +199,15 @@ export default function ImportActionsPanel() {
         onCancel={() => setShowTableImport(false)}
         onImported={() => {
           setShowTableImport(false);
+          void loadSets();
+        }}
+      />
+
+      <ImportAnkiModal
+        open={showAnkiImport}
+        onCancel={() => setShowAnkiImport(false)}
+        onImported={() => {
+          setShowAnkiImport(false);
           void loadSets();
         }}
       />

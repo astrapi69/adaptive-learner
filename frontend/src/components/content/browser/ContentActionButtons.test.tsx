@@ -6,11 +6,12 @@
  * were "all import/creation-related". #3006 revises that for the creation
  * half: creating is its own tab now, so a button pointing at the neighbouring
  * tab would be noise. The four remaining actions stay (two are import, one is
- * export, one is navigation) — their placement is a separate decision.
+ * export, one is navigation) — their placement is a separate decision. The
+ * table import (#4251) and the Anki import (#4253) joined them since.
  */
 
 import "@testing-library/jest-dom/vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("../../../hooks/ui/useI18n", () => ({
@@ -23,11 +24,14 @@ vi.mock("../../../hooks/ui/useI18n", () => ({
 
 import ContentActionButtons from "./ContentActionButtons";
 
+const onImportAnki = vi.fn();
+
 function renderButtons() {
   return render(
     <ContentActionButtons
       onImportLesson={vi.fn()}
       onImportTable={vi.fn()}
+      onImportAnki={onImportAnki}
       navigate={vi.fn()}
     />,
   );
@@ -39,11 +43,18 @@ describe("ContentActionButtons after the create tab (#3006)", () => {
     expect(screen.queryByTestId("content-create-lesson")).toBeNull();
   });
 
-  it("keeps the remaining actions and the table import (#4251)", () => {
+  it("opens the Anki import from its own button (#4253)", () => {
+    renderButtons();
+    fireEvent.click(screen.getByTestId("content-import-anki"));
+    expect(onImportAnki).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the remaining actions and both file imports (#4251, #4253)", () => {
     renderButtons();
     for (const id of [
       "content-import-lesson",
       "content-import-table",
+      "content-import-anki",
       "content-import-chat",
       "content-anki-export",
       "content-learning-path",

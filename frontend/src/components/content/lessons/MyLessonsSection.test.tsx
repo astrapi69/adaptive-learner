@@ -231,6 +231,36 @@ describe("MyLessonsSection origin label + lesson count (#4340)", () => {
     expect(screen.queryByText(/1 lessons/)).toBeNull();
   });
 
+  it("labels a set imported from Anki 'from Anki', without an own-lesson badge (#4253)", () => {
+    render(
+      <MyLessonsSection
+        userSets={[entry({ domain: "anki", lesson_count: 1 })]}
+        communitySharingEnabled={false}
+        onOpen={vi.fn()}
+        onEdit={vi.fn()}
+        onExportJson={vi.fn()}
+        onExportSet={vi.fn()}
+        onSendSet={vi.fn()}
+        onShare={vi.fn()}
+        onDelete={vi.fn()}
+        onPlayLessonFile={vi.fn()}
+        onEditLessonFile={vi.fn()}
+        onRequestDeleteLesson={vi.fn()}
+        onRequestBulkDeleteLesson={vi.fn()}
+        onCreateLesson={vi.fn()}
+        selectMode={false}
+        selectedCount={0}
+        isSelected={() => false}
+        onToggleSelectMode={vi.fn()}
+        onToggleSelect={vi.fn()}
+        onOpenCombine={vi.fn()}
+      />,
+      { wrapper: DexieFeatureWrapper },
+    );
+    expect(screen.getByText(/FR · 1 lesson · from Anki/)).toBeInTheDocument();
+    expect(screen.queryByTestId("my-lesson-my-lesson-1-badge")).toBeNull();
+  });
+
   it("shows plural 'lessons' for a two-lesson self-authored set", () => {
     render(
       <MyLessonsSection
