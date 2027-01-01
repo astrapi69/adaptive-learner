@@ -216,32 +216,12 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 |----|---------|---------------------|----|----------------------------------|
 | TC-1069 | **[MOBILE] Eine Auswahl verschiebt die Seite nicht ([#4320](https://github.com/astrapi69/adaptive-learner/issues/4320))**<br>Du brauchst: ein Handy.<br>1. „Einstellungen“ öffnen. Der Bereich „Allgemein“ ist schon offen. Bis „Darstellung“ und „Farbschema“ scrollen.<br>2. Nacheinander „Graphite“, „Catppuccin Latte“ und „Amethyst Haze“ antippen. Danach auf „Klassisch“ tippen und zwei Farbschemas von dort wählen.<br>3. Ganz nach unten und wieder ganz nach oben scrollen.<br>4. TC-1064, Schritt 1 und 2 ausführen. Dann „Übung hinzufügen“ drücken und „Multiple Choice“ wählen.<br>5. Bei „Wie viele Antworten sind richtig?“ dreimal zwischen „Eine Antwort erlauben“ und „Mehrere Antworten erlauben“ wechseln. Danach scrollen wie in Schritt 3. | zu 2: Die Farben der App ändern sich sofort, und die Seite springt nicht.<br>zu 3 und 5: Die obere Leiste mit dem Menüknopf bleibt immer zu sehen. Unten erscheint keine leere Fläche. Das Scrollen geht wie gewohnt.<br>Automatisiert: `e2e/dexie/document-scroll.spec.ts` (ein Farbschema und ein Wechsel der Antwortform, auch in Handybreite).<br>Nur von Hand: das Wischen auf einem echten Handy. | | |
 
-### TS-0055 Karten-Bild-Upload (#1763 / #1764) [E2E: `card-image-upload.spec.ts`]
-
-> TC-0445 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-> Ort: Create-Lesson Schritt 2 (Karten-Editor), im Hinzufügen-Formular +
-> jeder Karten-Zeile (`CardImageField`).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0442 | Feld „Bild (optional)" mit „Bild hochladen"-Button; nach Upload 64x64-Vorschau + „Entfernen" | | | |
-| TC-0443 | Nur JPEG / PNG / WebP akzeptiert; anderer Typ → Inline-Fehler (role=alert), kein Crash | | | |
-| TC-0444 | Grosse Datei wird runterskaliert (≤512px Kante, ~150 KiB Kappe); undekodierbare Datei → Fehler statt Crash | | | |
-| TC-0446 | Round-Trip: Karte mit hochgeladenem Bild → exportieren → re-importieren → Bild erhalten | | | |
-
 ### TS-0056 Lesson-Player UX (v2.3.0)
 
-> TC-0448, TC-0450, TC-0451, TC-0918, TC-0454, TC-0455 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0448, TC-0449, TC-0450, TC-0451, TC-0452, TC-0453, TC-0454, TC-0455, TC-0917, TC-0918, TC-0919, TC-0930 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0449 | Position vor der ersten Übung (#3075): Lektion öffnen, nur durch zwei Theorieschritte blättern, KEINE Übung beantworten, Seite neu laden -> Resume-Dialog erscheint, „Fortsetzen" landet auf dem zuletzt offenen Schritt (vorher: Neustart bei Schritt 1 ohne Dialog) | | | |
-| TC-0919 | Ohne Lernprofil (#3364): in einem privaten Fenster ohne Onboarding eine Lektion öffnen -> oben steht „Lege ein Lernprofil an, um deinen Fortschritt zu speichern" mit dem Link „Lernprofil anlegen", der zum Onboarding führt; mit Profil fehlt der Hinweis | | | |
-| TC-0917 | App-Wechsel mitten in der Lektion (#3361): eine Übung beantworten, das Handy sperren oder in eine andere App oder einen anderen Tab wechseln und zurückkommen -> KEIN Dialog „Lektion fortsetzen?", die Lektion läuft am selben Schritt weiter; auf dem Dashboard steht sie danach nicht unter „Pausierte Lektionen" | | | |
-| TC-0930 | Zurückblättern hinter eine Übung (#3365): eine Lektion bis hinter die zweite Übung spielen, dann mit „Zurück" auf einen Theorieschritt davor gehen und die Lektion über das Logo verlassen -> auf dem Dashboard in der Karte „Weiterlernen" auf „Fortsetzen", im Dialog „Fortsetzen" -> die Lektion öffnet genau diesen Theorieschritt (vorher: den Schritt nach der letzten Übung) | | | |
-| TC-0452 | Auto-Weiter + „Zurück" (#1921): Einstellung „Automatisch weiter" (Settings -> Lernen) AN -> eine Übung richtig beantworten, die App springt automatisch zur nächsten Aufgabe -> dann „Zurück" klicken: die vorherige (bereits gelöste) Aufgabe bleibt stehen und springt NICHT sofort wieder vor; der „Weiter"-Button ist weiter klickbar | | | |
-| TC-0453 | Titelbereich schlanker, keine In-Lektion-Beschreibung mehr (#1635) | | | |
 | TC-0456 | **[MOBILE] VoiceOver nennt den Namen jedes Auswahlfelds ([#2037](https://github.com/astrapi69/adaptive-learner/issues/2037))**<br>VoiceOver liest am iPhone vor, was unter dem Finger liegt. Ein- und ausschalten geht mit „Hey Siri, VoiceOver ein“ und „VoiceOver aus“.<br>Du brauchst: ein iPhone.<br>1. „Inhalte“ > „Erstellen“ öffnen und VoiceOver einschalten.<br>2. Mit einem Finger nach rechts wischen, bis du bei „Bereich“, „Gelernte Sprache“, „Deine Sprache“ und „Niveau“ angekommen bist. | zu 2: Du hörst jedes Mal den Namen des Felds und den gewählten Wert, zum Beispiel „Niveau“ und „A1“. Hörst du nur den Wert, ist es ein BUG.<br>Automatisiert: `e2e/dexie/select-a11y.spec.ts` (jedes Feld hat einen Namen).<br>Nur von Hand: was VoiceOver wirklich sagt. | | |
 
 ### TS-0057 Ungültige Lektion: freundliche Fehlermeldung (#1808 / #1824)
