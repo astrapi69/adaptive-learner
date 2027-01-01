@@ -16,6 +16,7 @@ import {
   freeText,
   openMyContent,
   playAllWrong,
+  readTable,
   serveSet,
 } from "../helpers/versioned-set";
 
@@ -37,6 +38,21 @@ async function writeNote(
   await by(page, "lesson-mentor-note-category").selectOption(category);
   await by(page, "lesson-mentor-note-text").fill(text);
   await by(page, "lesson-mentor-note-save").click();
+}
+
+/** Wait until the notes have reached the database too: the app writes them
+ *  there a moment later, and takes them from there on the next start. */
+async function notesSaved(page: Page): Promise<void> {
+  const key = "adaptive-learner.mentor-notes";
+  await expect
+    .poll(async () => {
+      const row = (await readTable(page, "userData")).find(
+        (entry) => entry.key === key,
+      );
+      const shown = await page.evaluate((name) => localStorage[name], key);
+      return row !== undefined && row.value === shown;
+    })
+    .toBe(true);
 }
 
 /** Open the lesson on screen in the editor over its options. */
@@ -68,6 +84,7 @@ test.describe("an own set", () => {
   }) => {
     await page.goto(lessonLink("01"));
     await writeNote(page, "unclear", NOTE);
+    await notesSaved(page);
     await page.reload();
     await openNote(page);
     await expect(by(page, "lesson-mentor-note-text")).toHaveValue(NOTE);
@@ -76,6 +93,7 @@ test.describe("an own set", () => {
     );
 
     await by(page, "lesson-mentor-note-remove").click();
+    await notesSaved(page);
     await page.reload();
     await openNote(page);
     await expect(by(page, "lesson-mentor-note-text")).toHaveValue("");
@@ -115,6 +133,7 @@ test.describe("an own set", () => {
     await expect(panel).toContainText(`${NOTE} 1`);
     await panel.locator('[data-testid^="mentor-edit-remove-"]').click();
     await expect(panel).toHaveCount(0);
+    await notesSaved(page);
 
     // A finished lesson opens on its summary; "s1" is two steps back.
     await page.goto(lessonLink("02"));
