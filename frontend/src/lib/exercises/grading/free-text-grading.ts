@@ -98,6 +98,27 @@ function _normalizeCode(s: string): string {
   return s.replace(/\s+/g, "").replace(/['"`]/g, '"');
 }
 
+/** The numbers in a text, in one spelling: a decimal comma reads as a point,
+ *  a group separator ("1.000", "1 000") is dropped, and a minus counts where
+ *  a number can start ("-5", "x = -5", not "Covid-19"). */
+function _numbersIn(text: string): string {
+  const ungrouped = ` ${text}`
+    .replace(/\u2212/g, "-")
+    .replace(/(\d)[.,\u00a0\u202f ](?=\d{3}(?!\d))/g, "$1");
+  return [...ungrouped.matchAll(/([\s(=*/+])?(-)?(\d+(?:[.,]\d+)?)/g)]
+    .map(
+      ([, start, minus, digits]) =>
+        `${start && minus ? "-" : ""}${digits.replace(",", ".")}`,
+    )
+    .join(" ");
+}
+
+/** A whole answer as a number, decimal comma included; ``NaN`` otherwise. */
+function _asNumber(input: string): number {
+  const text = input.trim().replace(/\u2212/g, "-");
+  return text === "" ? NaN : Number(text.replace(/^(-?\d+),(\d+)$/, "$1.$2"));
+}
+
 /** True iff ``input`` matches any entry of ``accept``: normalized exact
  *  match first, Levenshtein fallback within ``_editTolerance`` (1 for short
  *  answers, 2 for sentence-length ones, #1580). Empty input never matches.
@@ -119,7 +140,10 @@ function _normalizeCode(s: string): string {
  *  declares that case matters (``case_sensitive: true``). The normalizer
  *  keeps case, and a case difference never passes as a tolerated typo; a
  *  typo in the right case keeps its tolerance. Without it, case is not an
- *  error. */
+ *  error.
+ *
+ *  A number is never a typo: the fallback applies only when input
+ *  and candidate carry the same numbers, or "11" would pass for "10". */
 export function isFreeTextCorrect(
   input: string,
   accept: readonly string[],
@@ -128,8 +152,8 @@ export function isFreeTextCorrect(
   caseSensitive = false,
 ): boolean {
   if (tolerances && tolerances.size > 0) {
-    const numericInput = Number(input.trim());
-    if (input.trim() !== "" && Number.isFinite(numericInput)) {
+    const numericInput = _asNumber(input);
+    if (Number.isFinite(numericInput)) {
       for (const candidate of accept) {
         const tolerance = tolerances.get(candidate);
         if (tolerance === undefined) continue;
@@ -145,6 +169,7 @@ export function isFreeTextCorrect(
   const normCandidates = accept.map(norm);
   if (normCandidates.includes(normInput)) return true;
   for (const cand of normCandidates) {
+    if (_numbersIn(normInput) !== _numbersIn(cand)) continue;
     const tolerance = codeMode ? 1 : _editTolerance(cand);
     const distance = _levenshtein(normInput, cand);
     if (distance > tolerance) continue;
@@ -173,7 +198,8 @@ function _hasCaseError(
  *  of the closest accepted answer (but not already accepted, which the ≤1
  *  matcher handles). Drives the encouraging "Almost! Watch out for:"
  *  feedback instead of a flat "Not quite." (#627). Empty input is never a
- *  near miss. With ``caseSensitive`` a case error counts as an edit, so
+ *  near miss, nor is an answer with another number. With
+ *  ``caseSensitive`` a case error counts as an edit, so
  *  ``i am Anna`` for ``I am Anna`` is a near miss. */
 export function isFreeTextNearMiss(
   input: string,
@@ -188,6 +214,7 @@ export function isFreeTextNearMiss(
   if (normInput === "") return false;
   return accept.some((cand) => {
     const normCandidate = norm(cand);
+    if (_numbersIn(normInput) !== _numbersIn(normCandidate)) return false;
     const tolerance = codeMode ? 1 : _editTolerance(normCandidate);
     const distance = _levenshtein(normInput, normCandidate);
     return distance > 0 && distance <= tolerance + 1;
