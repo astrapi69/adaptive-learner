@@ -20,6 +20,7 @@ import { useState } from "react";
 import { useEffect } from "react";
 import type { NavigateFunction } from "react-router";
 
+import { bootstrapSession } from "../../application/session";
 import { ApiError } from "../../api/client";
 import { isDevMode } from "../../hooks/settings/useDevMode";
 import { inlineErrorText } from "../../utils/errorMessages";
@@ -88,8 +89,10 @@ export function useSessionBootstrap({
       // The assistant-ui thread hydrates prior turns itself (#1126), so
       // resume only needs the session record here. Imported sessions open
       // clean; regular ones get their history seeded by the thread.
-      getStorage()
-        .session.get(resumeId)
+      bootstrapSession(
+        { mode: "resume", sessionId: resumeId },
+        { session: getStorage().session },
+      )
         .then((existingSession) => {
           if (cancelled) return;
           setSession(existingSession);
@@ -142,15 +145,20 @@ export function useSessionBootstrap({
     // ``?method=<key>``. Unknown / missing values fall through to
     // the profile-driven default.
     const hintedMethod = LEARNING_METHODS.find((m) => m === methodParam);
-    getStorage()
-      .session.start({
-        project_id: projectId,
-        lang,
-        ...(hintedMethod ? { method: hintedMethod } : {}),
-      })
-      .then((result) => {
+    bootstrapSession(
+      {
+        mode: "start",
+        body: {
+          project_id: projectId,
+          lang,
+          ...(hintedMethod ? { method: hintedMethod } : {}),
+        },
+      },
+      { session: getStorage().session },
+    )
+      .then((startedSession) => {
         if (cancelled) return;
-        setSession(result.session);
+        setSession(startedSession);
         setLoading(false);
         // Resolve the user's active provider so the
         // session header can surface it. Fire-and-forget;

@@ -11,6 +11,7 @@ Dersleri kart kart oluşturmak zorunda değilsin. **İçerik > İçe aktar** alt
 | Bir sohbet yapay zekasından (ChatGPT, Claude, Gemini ...) bir ders | [Ders içe aktar](#ai-lesson) | Hayır |
 | Bir kelime listesi, sohbet yapay zekasından gelen de olur | [Tablo içe aktar](#ai-table) | Hayır |
 | Birinden aldığın bir ders ya da set | [Ders içe aktar](#received-lesson) | Hayır |
+| Anki'den bir deste (`.apkg`) | [Anki destesi içe aktar](overview.md#import-anki) | Hayır |
 | Bir sohbet yapay zekasıyla yapılmış bir konuşma | [Hızlı Analiz](#conversation) | Evet |
 | Daha uzun bir metin, örneğin bir kitap bölümü | [Metinden bilgi dersi](overview.md#book-mode) | Evet |
 | Koçundan bir davet kodu | Aynı sayfadaki **Davet kodunu kullan** | Hayır |

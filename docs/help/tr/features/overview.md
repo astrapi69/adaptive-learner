@@ -114,6 +114,10 @@ Bkz. [Set tamamlama incelemesi](set-summary.md).
   içeren yapıştırılmış bir tablo ya da CSV dosyası, sihirbaz ve API
   anahtarı olmadan doğrudan derslere dönüşür
   ([kılavuz](../content-creation/overview.md)).
+- **Anki destesi içe aktarma**: ön ve arka yüz, boşluklu notlar ve
+  görseller içeren bir deste paketi (`.apkg`), API anahtarı olmadan
+  doğrudan derslere dönüşür
+  ([kılavuz](../content-creation/overview.md#import-anki)).
 - **API anahtarı gerektirmeyen bir sihirbaz**, eksiksiz ve
   paylaşılabilir bir ders kurar: sürükle-bırak ve CSV içe aktarma
   destekli kart düzenleyici, kart başına görsel yükleme, şablonlar,
