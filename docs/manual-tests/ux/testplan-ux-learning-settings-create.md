@@ -91,7 +91,7 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0049 Set erneut durcharbeiten - zweiter Durchgang (#2125, EXP-051)
 
-> TC-0357 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0352, TC-0353, TC-0354, TC-0355, TC-0356, TC-0357, TC-0359 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 > Ort: Meine Inhalte (`/content?tab=my`), Drei-Punkte-Menü eines Sets im
 > Status **Abgeschlossen**. Ein neuer Durchgang hebt den ersten für die
@@ -99,17 +99,11 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0352 | Ein Set als **Abgeschlossen** markieren -> im Drei-Punkte-Menü erscheint **„Erneut durcharbeiten"** | Bei aktiven/zurückgestellten Sets NICHT vorhanden | | |
-| TC-0353 | Klick -> **einfache** Bestätigung („Ein neuer Durchgang beginnt von vorne, der vorherige bleibt erhalten") | OHNE gezählte Löschmengen | | |
-| TC-0354 | Bestätigen | Toast „Ein neuer Durchgang wurde gestartet …", das Set steht wieder auf **Aktiv**, KEINE Fehlermeldung, kein Datenverlust | | |
-| TC-0355 | Abbrechen | Nichts passiert, Status bleibt Abgeschlossen | | |
-| TC-0356 | Nach dem Neustart eine zuvor gelernte Übung falsch beantworten | Die Wiederholungswarteschlange füllt sich **frisch** (kalte Planung; die Karten des ersten Durchgangs tauchen NICHT als überfällig auf) | | |
 | TC-0358 | Beides prüfen: Desktop/Server (API-Modus) UND iOS-PWA/GitHub Pages (Dexie-Modus) | Der Ablauf muss in BEIDEN Modi funktionieren | | |
-| TC-0359 | Backup-Rundlauf: Export -> Wipe -> Import | Die Durchgänge (inkl. des abgeschlossenen ersten) überstehen den Import. Eine ältere Sicherung ohne Durchgangsdaten importiert als impliziter Durchgang 1 (kein Crash) | | |
 
 ### TS-0050 Als Kopie bearbeiten - heruntergeladene Sets forken (#2654, EXP-046)
 
-> TC-0365 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0360, TC-0361, TC-0362, TC-0363, TC-0364, TC-0365 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 > Ort: Meine Inhalte (`/content`), Drei-Punkte-Menü eines HERUNTERGELADENEN
 > (fremden) Sets - nicht bei eigenen "Meine Lektionen"-Sets, die haben direkt
@@ -117,16 +111,11 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0360 | Ein heruntergeladenes Set öffnen -> im Drei-Punkte-Menü erscheint als ERSTER Eintrag **"Als Kopie bearbeiten"** | | | |
-| TC-0361 | Klick | Bestätigungsdialog: Hinweis, dass das Original unverändert und weiterhin herunterladbar bleibt, PLUS der Fortschritts-Hinweis („Eine Kopie startet ohne Lernfortschritt …") | | |
-| TC-0362 | Abbrechen im Dialog | Nichts passiert, kein neues Set wird angelegt | | |
-| TC-0363 | Bestätigen | Toast „Als eigene Kopie gespeichert", die App wechselt automatisch in den Lektionseditor, VORBEFÜLLT mit dem Inhalt des Originals | | |
-| TC-0364 | Die neue Kopie erscheint danach unter „Meine Lektionen" | Das Original bleibt unverändert unter den heruntergeladenen Sets mit unverändertem Status und bleibt weiterhin herunterladbar | | |
 | TC-0366 | Beides prüfen: Desktop/Server (API-Modus) UND iOS-PWA/GitHub Pages (Dexie-Modus) | Der Fork muss in BEIDEN Modi funktionieren | | |
 
 ### TS-0051 Abstammung beim Fork - „Eigene Bearbeitung"-Badge + „basiert auf"-Credit (#2655, EXP-046)
 
-> TC-0367, TC-0369, TC-0371, TC-0372 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0367, TC-0368, TC-0369, TC-0370, TC-0371, TC-0372 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 > Ort: Import-Tab (`/content?tab=import`), Abschnitt "Meine Lektionen" - jede
 > geforkte Kopie (egal ob per "Als Kopie bearbeiten", "Lektion importieren"
@@ -134,13 +123,11 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0368 | Darunter steht eine kompakte Zeile **„Basierend auf {Autor}"** | Mauszeiger/Tooltip auf der Zeile zeigt den Hinweis, dass Angaben selbst deklariert und nicht überprüft sind (KEIN Häkchen, KEIN „verifiziert"-Badge) | | |
-| TC-0370 | Eine SELBST erstellte, nie geforkte Lektion („Meine Lektionen" ohne vorherigen Import/Kopie-Schritt) | Zeigt WEDER das Badge NOCH eine Credit-Zeile | | |
 | TC-0373 | Beides prüfen: Desktop/Server (API-Modus) UND iOS-PWA/GitHub Pages (Dexie-Modus) | Badge + Credit-Zeile müssen in BEIDEN Modi erscheinen | | |
 
 ### TS-0052 Teilen-Assistent - Hinweis + Entfernen für mitgereiste Fremd-Credits (#2656, EXP-046)
 
-> TC-0374, TC-0375, TC-0376, TC-0377 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0374, TC-0375, TC-0376, TC-0377, TC-0378, TC-0379 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 > Ort: Teilen-Assistent (`ShareWizard`) Schritt 1, direkt unter dem
 > bestehenden "Dein Name (optional)"-Block. Voraussetzung für einen
@@ -150,50 +137,11 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0378 | Klick auf „Credits entfernen" | Button verschwindet, Bestätigung „Credits entfernt." erscheint; danach geteilt -> der Name taucht NICHT mehr im geteilten Inhalt auf (das strukturelle `variation_of` bleibt unberührt) | | |
-| TC-0379 | Eigenen Namen eintragen UND „Namen anzeigen" aktivieren, OHNE Fremd-Credits zu entfernen | Der EIGENE Name gewinnt im geteilten Inhalt, der Fremd-Credit-Hinweis bleibt sichtbar, aber wird beim Teilen überschrieben (kein doppeltes Credit) | | |
 | TC-0380 | Beides prüfen: Desktop/Server (API-Modus) UND iOS-PWA/GitHub Pages (Dexie-Modus) | Hinweis + Entfernen-Knopf müssen in BEIDEN Modi funktionieren | | |
-
-### TS-0141 Teilen-Assistent - der Lektionsinhalt steht nie in der GitHub-Adresse (#3839)
-
-> Ort: Teilen-Assistent Schritt 4, ohne GitHub-Token unter Einstellungen >
-> Integrationen. Eine kleine eigene Lektion (eine Karte, ein Theorie-Schritt).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-1010 | „Teilen" drücken: GitHub öffnet den Datei-Editor am richtigen Pfad | Titel und Beschreibung sind ausgefüllt, das Inhaltsfeld des Editors ist leer; die Adresszeile enthält `filename`, `message` und `description`, aber kein `value` und keinen Text aus der Lektion | | |
-| TC-1011 | Dieselbe Aktion lädt die Lektionsdatei herunter | Der Assistent zeigt die Anleitung zum Einfügen des Datei-Inhalts und den Knopf „Pull-Request-Beschreibung kopieren" | | |
-
-### TS-0129 Fortschrittsbericht als Markdown/PDF in der UI-Sprache (#3426)
-
-> TC-0940 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
-|----|----|----|----|----|
-| TC-0938 | UI-Sprache Französisch (oder Japanisch), Einstellungen > Daten > Export, Fortschrittsbericht als Markdown herunterladen: Titel, Abschnitte und Tabellenköpfe sind französisch (z. B. "Progression", "Projets"), nicht englisch | | | |
-| TC-0939 | Dasselbe mit Sitzungs-Detail und PDF (Druckdialog): Rollen, Bewertung und Schritt-Auswertung in der UI-Sprache | | | |
-
-### TS-0130 Übersetzte Bedientexte und Vorlesetexte (#3425)
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
-|----|----|----|----|----|
-| TC-0941 | Lektion mit Freitext-Aufgabe, absichtlich falsch tippen (ein Wort vergessen, eines vertauschen), Bildschirmleser an (VoiceOver / NVDA / TalkBack): der Antwortvergleich liest "Fehlt: <Wort>" und "Geschrieben: <Wort>, erwartet: <Wort>" auf Deutsch, nicht "missing" / "wrote"; sichtbar sieht der Vergleich unverändert aus | | | |
-| TC-0942 | Lektion erstellen > Karten: die leeren Felder zeigen "Wort oder Ausdruck" und "Bedeutung" statt "Bonjour" / "Guten Tag" | | | |
-| TC-0943 | Anki-Seite, Karte bearbeiten: die Typ-Auswahl bietet "Einfach" und "Lückentext" | | | |
-| TC-0944 | Lernpfad und Dashboard-Karte "Weitermachen": der Bildschirmleser liest die Sterne als "2 von 3 Sternen" statt "2/3" | | | |
-| TC-0945 | Teilen-Assistent und "Als Repository teilen": der X-Knopf heißt für den Bildschirmleser "Schließen" | | | |
-
-### TS-0131 Seitentitel im Browser-Tab (#3431)
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG (Screenshot + Browser/Gerät) |
-|----|----|----|----|----|
-| TC-0946 | Durch Dashboard, Lernpfad, Inhalte, Einstellungen und eine Lektion klicken: der Tab-Titel lautet jeweils "<Seitenname> - Adaptive Learner" (z. B. "Einstellungen - Adaptive Learner", "Lektion - Adaptive Learner"); die Startseite zeigt nur "Adaptive Learner" | | | |
-| TC-0947 | Einstellungen > Allgemein, UI-Sprache auf Englisch: der Tab-Titel wechselt ohne Neuladen auf "Settings - Adaptive Learner" | | | |
-| TC-0948 | Browser-Verlauf (Zurück-Knopf lange drücken): die Einträge tragen unterschiedliche Seitennamen statt eines gleichen Titels | | | |
 
 ### TS-0053 Import/Export von Lektionen/Sets (#1672 / #1681 / #1685-Haertung)
 
-> TC-0383, TC-0385, TC-0388, TC-0391 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0381, TC-0382, TC-0383, TC-0384, TC-0385, TC-0386, TC-0387, TC-0388, TC-0389, TC-0390, TC-0391 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 > Ort: Importieren (`/content?tab=import`) → "Lektion importieren" +
 > per-Karte "Exportieren" / "Als Set exportieren"; akzeptiert `.json` (eine
@@ -202,13 +150,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0381 | Import einer `.json`-Lektion | Vorschau zeigt Titel · Sprache · N Lektionen · M Übungen VOR dem Bestätigen. Die Sprache ist die der Lektion (eine es/de-Lektion zeigt ES), nicht pauschal EN (#3395). | | |
-| TC-0382 | Import eines `.zip`-Sets | Vorschau + korrekte Lektionszahl | | |
-| TC-0384 | #2592 Überschreiben trägt den Lernfortschritt mit | Set mit eigener Lektion anlegen, eine Übung falsch beantworten (damit eine Fehler-/Wiederholungszeile entsteht), das Set exportieren, in der exportierten Datei EINEN Antworttext korrigieren (z. B. Tippfehler in `free_text.accept[0]`), re-importieren → Kollisionsdialog → „Überschreiben". Erwartung: Toast „N Wiederholungskarte(n) übertragen", und die Fehlerhistorie zeigt die Zeile weiterhin (mit dem alten Fehlerzähler) unter dem NEUEN Antworttext — nicht als frische Zeile und nicht verschwunden. Vorher verwaiste die Zeile still. | | |
-| TC-0386 | #2592 „Als Kopie" bleibt unberührt | Derselbe Ablauf, aber „Als Kopie importieren" → das Original behält Fortschritt UND Wiederholungskarten, die Kopie startet ohne beides | | |
-| TC-0387 | Teil-Import (ZIP mit kaputten Lektionen) | Gültige importieren, Warnung „N Lektion(en) übersprungen" wird angezeigt | | |
-| TC-0389 | Größen-Guard | Datei > 5 MiB wird VOR dem Parsen freundlich abgelehnt; kaputtes JSON/ZIP nennt den Grund, kein Crash | | |
-| TC-0390 | Round-Trip | Lektion exportieren → re-importieren → identisch in Meine Inhalte | | |
 | TC-1080 | **[MOBILE] Antwort einer KI vom Handy einfügen ([#4370](https://github.com/astrapi69/adaptive-learner/issues/4370))**<br>Du brauchst: ein iPhone mit Safari oder ein Android-Handy mit Chrome und eine Chat-KI darauf. Kein Zugang zu einer KI? Öffne die Datei [`cloze-tiles.lesson.json`](../../../e2e/fixtures/cloze-tiles.lesson.json) im Browser, kopiere ihren ganzen Text und beginne bei Schritt 2.<br>1. Die KI mit dem Prompt der Hilfeseite „Lektionen mit einer KI erstellen“ eine Lektion schreiben lassen und die ganze Antwort kopieren.<br>2. In der App „Inhalte“ > „Importieren“ > „Lektion importieren“ öffnen und auf „Aus der Zwischenablage einfügen“ tippen. Fragt das Handy nach, das Einfügen erlauben.<br>3. „Importieren“ drücken.<br>4. „Lektion öffnen“ drücken.<br>5. Schritt 2 wiederholen, das Einfügen aber ablehnen. Danach lange in das Feld „Lektion einfügen“ tippen und „Einsetzen“ oder „Einfügen“ wählen. | zu 2: Oben steht „Schritt 2 von 3: Prüfen“, darunter Titel, Sprache und die Zahl der Lektionen und Übungen.<br>zu 3: Oben steht „Schritt 3 von 3: Fertig“ und darunter, dass die Lektion unter „Meine Lektionen“ liegt.<br>zu 4: Die Lektion beginnt.<br>zu 5: Ein Hinweis sagt, dass der Browser das Lesen der Zwischenablage nicht erlaubt. Danach steht der Text im Feld, und „Prüfen“ lässt sich drücken.<br>Automatisiert: `e2e/dexie/lesson-paste-import.spec.ts` (Zwischenablage, Feld, Tabelle).<br>Nur von Hand: die Nachfrage des Handys, das Kopieren aus der KI-App und die Bildschirmtastatur. | | |
 
 ### TS-0054 Create-Lesson-Wizard (`/create-lesson`, v2.3.0)

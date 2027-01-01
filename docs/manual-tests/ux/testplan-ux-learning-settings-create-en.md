@@ -91,7 +91,7 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0049 Set Rework – Second Run (#2125, EXP-051)
 
-> TC-0357 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0352, TC-0353, TC-0354, TC-0355, TC-0356, TC-0357, TC-0359 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 > Location: My Content (`/content?tab=my`), the three-dot menu of a set with
 > status **Completed**. A new run keeps the first one for later analysis
@@ -99,17 +99,11 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0352 | Mark a set **Completed** -> the three-dot menu shows **"Work through again"** (NOT present for active/deferred sets) | | | |
-| TC-0353 | Click it -> a **simple** confirmation ("a new run starts from scratch, the previous one is kept"), with NO counted deletion figures | | | |
-| TC-0354 | Confirm -> toast "A new run has started …", the set flips back to **Active**, no error, no data loss | | | |
-| TC-0355 | Cancel -> nothing happens, the status stays Completed | | | |
-| TC-0356 | After restarting, answer a previously-learned exercise wrong -> the review queue fills **fresh** (cold scheduling; the first run's cards do NOT appear as overdue) | | | |
 | TC-0358 | Check BOTH: desktop/server (API mode) AND iOS PWA / GitHub Pages (Dexie mode) - the flow must work in BOTH modes | | | |
-| TC-0359 | Backup round-trip: Export -> wipe -> Import; the runs (incl. the completed first one) survive the import. An older backup with no run data imports as the implicit run 1 (no crash) | | | |
 
 ### TS-0050 Edit as Copy – Fork Downloaded Sets (#2654, EXP-046)
 
-> TC-0365 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0360, TC-0361, TC-0362, TC-0363, TC-0364, TC-0365 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 > Location: My Content (`/content`), the three-dot menu of a DOWNLOADED
 > (foreign) set - not shown on your own "My Lessons" sets, which already
@@ -117,16 +111,11 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0360 | Open a downloaded set -> the three-dot menu shows **"Edit as a copy"** as the FIRST entry | | | |
-| TC-0361 | Click it -> a confirmation dialog: notes that the original stays unchanged and remains downloadable, PLUS the progress note ("A copy starts without learning progress …") | | | |
-| TC-0362 | Cancel in the dialog -> nothing happens, no new set is created | | | |
-| TC-0363 | Confirm -> toast "Saved as your own copy", the app switches automatically into the lesson editor, PRE-FILLED with the original's content | | | |
-| TC-0364 | The new copy then shows up under "My Lessons"; the original stays unchanged among the downloaded sets with its status unchanged and remains downloadable | | | |
 | TC-0366 | Check BOTH: desktop/server (API mode) AND iOS PWA / GitHub Pages (Dexie mode) - the fork must work in BOTH modes | | | |
 
 ### TS-0051 Fork Provenance – "Own Edit" Badge + "Based on" Credit (#2655, EXP-046)
 
-> TC-0367, TC-0369, TC-0371, TC-0372 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0367, TC-0368, TC-0369, TC-0370, TC-0371, TC-0372 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 > Location: Import tab (`/content?tab=import`), "My Lessons" section - every
 > forked copy (whether created via "Edit as a copy", "Import a lesson", or
@@ -134,13 +123,11 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0368 | Below it, a compact **"Based on {author}"** line appears - hovering the line shows a tooltip stating that credits are self-declared and not verified (NO checkmark, NO "verified" badge) | | | |
-| TC-0370 | A SELF-authored lesson under "My Lessons" that was never forked (no prior import/copy step) shows NEITHER the badge NOR a credit line | | | |
 | TC-0373 | Check BOTH: desktop/server (API mode) AND iOS PWA / GitHub Pages (Dexie mode) - the badge + credit line must appear in BOTH modes | | | |
 
 ### TS-0052 Share Wizard – Hint + Remove for Foreign Credits (#2656, EXP-046)
 
-> TC-0374, TC-0375, TC-0376, TC-0377 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0374, TC-0375, TC-0376, TC-0377, TC-0378, TC-0379 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 > Location: `ShareWizard` step 1, directly below the existing "Your name
 > (optional)" block. Precondition for a visible foreign credit: a forked
@@ -149,50 +136,11 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0378 | Click "Remove credits" -> the button disappears, a "Credits removed." confirmation appears; sharing afterwards -> the name no longer appears in the shared content (the structural `variation_of` link stays untouched) | | | |
-| TC-0379 | Enter your own name AND enable "Show name", WITHOUT removing the foreign credit -> YOUR OWN name wins in the shared content, the foreign-credit hint stays visible but gets overwritten on share (no double credit) | | | |
 | TC-0380 | Check BOTH: desktop/server (API mode) AND iOS PWA / GitHub Pages (Dexie mode) - the hint + removal button must work in BOTH modes | | | |
-
-### TS-0141 Share Wizard – Lesson Content Never in GitHub Address (#3839)
-
-> Where: share wizard step 4, without a GitHub token under Settings >
-> Integrations. A small lesson of your own (one card, one theory step).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-1010 | Press "Share": GitHub opens the file editor at the right path, title and description are filled in, the content field of the editor is empty; the address bar holds `filename`, `message` and `description`, but no `value` and no text from the lesson | | | |
-| TC-1011 | The same action downloads the lesson file; the wizard shows the instructions for pasting the file's content and the button "Copy pull-request description" | | | |
-
-### TS-0129 Progress report as Markdown/PDF in the UI language (#3426)
-
-> TC-0940 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
-|----|----|----|----|----|
-| TC-0938 | UI language French (or Japanese), Settings > Data > Export, download the progress report as Markdown: title, sections and table headers are in French (e.g. "Progression", "Projets"), not English | | | |
-| TC-0939 | Same with the session detail and PDF (print dialog): roles, rating and step evaluations in the UI language | | | |
-
-### TS-0130 Translated control and screen-reader texts (#3425)
-
-| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
-|----|----|----|----|----|
-| TC-0941 | Lesson with a free-text exercise, type a wrong answer on purpose (leave out one word, swap another), screen reader on (VoiceOver / NVDA / TalkBack): the answer diff reads "Missing: <word>" and "You wrote <word>, expected <word>" in the UI language (German: "Fehlt:", "Geschrieben: ..., erwartet: ..."); visually the diff looks unchanged | | | |
-| TC-0942 | Create lesson > Cards: the empty fields show "Word or phrase" and "Meaning" instead of "Bonjour" / "Guten Tag" | | | |
-| TC-0943 | Anki page, edit a card: the type select offers "Basic" and "Cloze" (German: "Einfach", "Lückentext") | | | |
-| TC-0944 | Learning path and the dashboard "Continue" card: the screen reader reads the stars as "2 of 3 stars" instead of "2/3" | | | |
-| TC-0945 | Share wizard and "Share as repository": the screen reader names the X button "Close" in the UI language (German: "Schließen") | | | |
-
-### TS-0131 Page title in the browser tab (#3431)
-
-| TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
-|----|----|----|----|----|
-| TC-0946 | Click through Dashboard, Learning Path, Content, Settings and a lesson: the tab title reads "<page name> - Adaptive Learner" each time (e.g. "Settings - Adaptive Learner", "Lesson - Adaptive Learner"); the landing page shows only "Adaptive Learner" | | | |
-| TC-0947 | Settings > General, UI language to German: the tab title switches to "Einstellungen - Adaptive Learner" without a reload | | | |
-| TC-0948 | Browser history (long-press the back button): the entries carry different page names instead of one identical title | | | |
 
 ### TS-0053 Import/Export of Lessons/Sets (#1672 / #1681 / #1685 rating)
 
-> TC-0383, TC-0385, TC-0388, TC-0391 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0381, TC-0382, TC-0383, TC-0384, TC-0385, TC-0386, TC-0387, TC-0388, TC-0389, TC-0390, TC-0391 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 > Location: Import (`/content?tab=import`) → "Import Lesson" +
 > per-card "Export" / "Export as set"; accepts `.json` (a single lesson)
@@ -201,13 +149,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0381 | Import a `.json` lesson: preview shows title · language · N lessons · M exercises BEFORE confirming. The language is the lesson's own (an es/de lesson shows ES), not EN across the board (#3395). | | | |
-| TC-0382 | Import a `.zip` set: preview + correct lesson count | | | |
-| TC-0384 | **#2592 Overwrite carries the learning progress across:** create a set with your own lesson, answer one exercise wrongly (so an error/review row exists), export the set, correct ONE answer text in the exported file (e.g. a typo in `free_text.accept[0]`), re-import → collision dialog → "Overwrite". Expected: a toast "Carried over N review card(s)", and the error history still shows the row (with its old error count) under the NEW answer text — not as a fresh row and not gone. Before this fix the row was orphaned silently. | | | |
-| TC-0386 | **#2592 "Import as copy" is untouched:** same flow but choose "Import as copy" → the original keeps its progress AND review cards, the copy starts without either | | | |
-| TC-0387 | Partial import (ZIP with broken lessons): valid ones import, warning "N lesson(s) skipped" is shown | | | |
-| TC-0389 | Size guard: a file > 5 MiB is refused BEFORE parsing with a friendly message; malformed JSON/ZIP names the reason, no crash | | | |
-| TC-0390 | Round-trip: export a lesson → re-import → identical in My Content | | | |
 | TC-1080 | **[MOBILE] Paste an AI's answer from the phone ([#4370](https://github.com/astrapi69/adaptive-learner/issues/4370))**<br>You need: an iPhone with Safari or an Android phone with Chrome, and a chat AI on it. No access to an AI? Open the file [`cloze-tiles.lesson.json`](../../../e2e/fixtures/cloze-tiles.lesson.json) in the browser, copy its whole text and start at step 2.<br>1. Have the AI write a lesson with the prompt of the help page "Create lessons with an AI" and copy the whole answer.<br>2. In the app, open "Content" > "Import" > "Import Lesson" and tap "Paste from the clipboard". If the phone asks, allow pasting.<br>3. Press "Import".<br>4. Press "Open lesson".<br>5. Repeat step 2, but refuse the pasting. Then tap and hold in the field "Paste the lesson" and choose "Paste". | step 2: "Step 2 of 3: Check" stands at the top, below it the title, the language and the number of lessons and exercises.<br>step 3: "Step 3 of 3: Done" stands at the top, and below it that the lesson is under "My Lessons".<br>step 4: The lesson starts.<br>step 5: A note says that the browser does not allow reading the clipboard. After that the text stands in the field and "Check" can be pressed.<br>Automated: `e2e/dexie/lesson-paste-import.spec.ts` (clipboard, field, table).<br>Manual only: the phone's question, copying from the AI's app and the on-screen keyboard. | | |
 
 ### TS-0054 Create-Lesson Wizard (`/create-lesson`, v2.3.0)

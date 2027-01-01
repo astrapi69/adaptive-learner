@@ -289,6 +289,13 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC-0280 | The status line counts a switched-on extra at once (#2959) | `frontend/src/components/settings/controls/motivation/PlayfulModeControl.test.tsx` :: `the summary line counts the enabled extras` |
 | TC-0281 | The notice of the closed arcade leads to "Motivation and routine" in the settings | `e2e/dexie/settings-sections.spec.ts` :: `TC-0281: the notice of the closed arcade leads to the area of the game mode` |
 
+### Share Wizard – Lesson Content Never in GitHub Address (#3839) (TS-0141)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-1010 | Sharing opens the GitHub editor with title and description, without lesson text in the address (#3839) | `e2e/dexie/import-and-share.spec.ts` :: `TC-0378, TC-0379, TC-1010, TC-1011: sharing opens GitHub without the lesson in the address, and the author's name goes along or not` |
+| TC-1011 | Sharing downloads the lesson file and shows how to paste it (#3839) | `e2e/dexie/import-and-share.spec.ts` :: `TC-0378, TC-0379, TC-1010, TC-1011: sharing opens GitHub without the lesson in the address, and the author's name goes along or not` |
+
 ### Daily Plan: Switch and "Start today's unit" (#3852) (TS-0143)
 
 | TC | What is checked | Test |
@@ -410,12 +417,23 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0352 | "Work through again" is offered for a finished set only (#2125) | `e2e/dexie/set-runs-and-copies.spec.ts` :: `TC-0352, TC-0353, TC-0354, TC-0355, TC-0356, TC-0359: a finished set starts a new run, and both runs survive a backup` |
+| TC-0353 | The question before a new run says that the previous one stays, and counts nothing to delete (#2125) | `e2e/dexie/set-runs-and-copies.spec.ts` :: `TC-0352, TC-0353, TC-0354, TC-0355, TC-0356, TC-0359: a finished set starts a new run, and both runs survive a backup` |
+| TC-0354 | A confirmed new run sets the set back to active and loses nothing (#2125) | `e2e/dexie/set-runs-and-copies.spec.ts` :: `TC-0352, TC-0353, TC-0354, TC-0355, TC-0356, TC-0359: a finished set starts a new run, and both runs survive a backup` |
+| TC-0355 | A cancelled new run changes nothing (#2125) | `e2e/dexie/set-runs-and-copies.spec.ts` :: `TC-0352, TC-0353, TC-0354, TC-0355, TC-0356, TC-0359: a finished set starts a new run, and both runs survive a backup` |
+| TC-0356 | The reviews of a new run start empty; the cards of the first run do not come up (#2125) | `e2e/dexie/set-runs-and-copies.spec.ts` :: `TC-0352, TC-0353, TC-0354, TC-0355, TC-0356, TC-0359: a finished set starts a new run, and both runs survive a backup`<br>`frontend/src/storage/lessons/set-runs-dexie.test.ts` :: `the review queue only sees the active run` |
 | TC-0357 | Deleting a set with its progress removes all of its runs (#1819) | `frontend/src/hooks/content/useContentSetActions.delete-cleanup.test.ts` :: `opt-in deletes exactly the planned learner data`<br>`frontend/src/storage/lessons/set-runs-dexie.test.ts` :: `deleting a set removes all of its runs and rows`<br>`backend/tests/test_set_runs.py` :: `test_deleting_a_set_sweeps_all_runs` |
+| TC-0359 | Both runs survive backup, wipe and restore; data without runs counts as the first run (#2125) | `e2e/dexie/set-runs-and-copies.spec.ts` :: `TC-0352, TC-0353, TC-0354, TC-0355, TC-0356, TC-0359: a finished set starts a new run, and both runs survive a backup`<br>`frontend/src/storage/lessons/set-runs-dexie.test.ts` :: `legacy rows with no run row read as the active run` |
 
 ### Edit as Copy – Fork Downloaded Sets (#2654, EXP-046) (TS-0050)
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0360 | "Edit as copy" is the first entry in the menu of a downloaded set (#2654) | `e2e/dexie/set-runs-and-copies.spec.ts` :: `TC-0360, TC-0361, TC-0362, TC-0363, TC-0364: a downloaded set opens in the editor as an own copy, and the original stays` |
+| TC-0361 | The question before a copy says that the original stays and the copy starts without progress (#2654) | `e2e/dexie/set-runs-and-copies.spec.ts` :: `TC-0360, TC-0361, TC-0362, TC-0363, TC-0364: a downloaded set opens in the editor as an own copy, and the original stays` |
+| TC-0362 | A cancelled copy creates no set (#2654) | `e2e/dexie/set-runs-and-copies.spec.ts` :: `TC-0360, TC-0361, TC-0362, TC-0363, TC-0364: a downloaded set opens in the editor as an own copy, and the original stays` |
+| TC-0363 | A confirmed copy opens in the lesson editor with the content of the original (#2654) | `e2e/dexie/set-runs-and-copies.spec.ts` :: `TC-0360, TC-0361, TC-0362, TC-0363, TC-0364: a downloaded set opens in the editor as an own copy, and the original stays` |
+| TC-0364 | The copy is listed under My Lessons and the original stays as it was (#2654) | `e2e/dexie/set-runs-and-copies.spec.ts` :: `TC-0360, TC-0361, TC-0362, TC-0363, TC-0364: a downloaded set opens in the editor as an own copy, and the original stays` |
 | TC-0365 | A second copy of the same set gets its own id (#2654) | `frontend/src/hooks/content/useEditAsCopy.test.ts` :: `escalates to -copy-2 when the learner already forked this set once` |
 
 ### Fork Provenance – "Own Edit" Badge + "Based on" Credit (#2655, EXP-046) (TS-0051)
@@ -423,7 +441,9 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC | What is checked | Test |
 |----|----|----|
 | TC-0367 | A set with an author credit that was edited as a copy carries the "Your edit" badge (#2655) | `frontend/src/hooks/content/useEditAsCopy.test.ts` :: `#2655 — synthesizes attribution from a lesson's contributed_by when the source set has none`<br>`frontend/src/hooks/content/useEditAsCopy.test.ts` :: `forks the set (origin imported, id suffixed -copy like the other fork paths) and hands off to onForked`<br>`frontend/src/lib/content/repo-export.dexie.test.ts` :: `exports no lesson file with the origin marker %s as domain`<br>`frontend/src/components/content/ImportActionsPanel.test.tsx` :: `#2655 — shows the 'Your edit' badge + basiert-auf credit line on a forked set` |
+| TC-0368 | A copy names the author it is based on, as a claim nobody has checked (#2655) | `e2e/dexie/import-and-share.spec.ts` :: `TC-0368: a copy names its author as an unchecked claim` |
 | TC-0369 | A copy without an author credit shows the badge but no "Based on" line (#2655) | `frontend/src/hooks/content/useEditAsCopy.test.ts` :: `forks the set (origin imported, id suffixed -copy like the other fork paths) and hands off to onForked`<br>`frontend/src/components/content/ImportActionsPanel.test.tsx` :: `#2655 — shows the badge without a credit line when a fork carries no attribution` |
+| TC-0370 | An own lesson shows neither the copy badge nor a credit line (#2655) | `frontend/src/components/content/ImportActionsPanel.test.tsx` :: `#2655 — shows neither badge nor credit line for a non-forked (own) lesson` |
 | TC-0371 | An imported lesson with an author credit shows the badge and the "Based on" line (#2655) | `frontend/src/components/content/lessons/ImportLessonModal.test.tsx` :: `#2655 — synthesizes attribution from an imported lesson's contributed_by credit`<br>`frontend/src/components/content/lessons/ImportLessonModal.test.tsx` :: `previews a valid file then imports it with origin 'imported'`<br>`frontend/src/components/content/ImportActionsPanel.test.tsx` :: `#2655 — shows the 'Your edit' badge + basiert-auf credit line on a forked set` |
 | TC-0372 | A copy of a copy keeps the author credit and the chain of origins stays bounded (#2655) | `frontend/src/pages/lesson/CreateLesson.test.tsx` :: `#2655 — Save-as-copy carries the edited set's attribution forward`<br>`frontend/src/lib/content/lesson/fork/fork-provenance.test.ts` :: `bounds an over-long derived_from chain to 8 entries, keeping the origin`<br>`frontend/src/components/content/ImportActionsPanel.test.tsx` :: `#2655 — shows the 'Your edit' badge + basiert-auf credit line on a forked set` |
 
@@ -435,6 +455,8 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC-0375 | Sharing a forked lesson shows a notice naming the author from the set details (#2656, #2655) | `frontend/src/components/content/share/ShareWizard.test.tsx` :: `shows a disclosure naming the set-level attribution author` |
 | TC-0376 | When the set names no author, the notice on sharing uses the name stored in the lesson (#2656) | `frontend/src/components/content/share/ShareWizard.test.tsx` :: `falls back to the lesson's contributed_by when the set carries no attribution` |
 | TC-0377 | Without clicking "Remove credits" the foreign name stays in the shared content (#2656) | `frontend/src/components/content/share/ShareWizard.test.tsx` :: `the foreign credit travels with the share by default (silent-travel gap closed by disclosure, not by dropping it)` |
+| TC-0378 | Removed credits are gone from the shared file (#2656) | `e2e/dexie/import-and-share.spec.ts` :: `TC-0378, TC-0379, TC-1010, TC-1011: sharing opens GitHub without the lesson in the address, and the author's name goes along or not` |
+| TC-0379 | The own name replaces the name of the original author in the shared file (#2656) | `e2e/dexie/import-and-share.spec.ts` :: `TC-0378, TC-0379, TC-1010, TC-1011: sharing opens GitHub without the lesson in the address, and the author's name goes along or not` |
 
 ### TS-0128 Share Wizard – Level for Sets That Don't Teach a Language (#3356)
 
@@ -447,15 +469,24 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0938 | The progress report as Markdown is written in the language of the interface (#3426) | `e2e/dexie/interface-language.spec.ts` :: `TC-0938, TC-0939: the progress report and a session report are written in the language of the interface` |
+| TC-0939 | The printed session report names roles, rating and steps in the language of the interface (#3426) | `e2e/dexie/interface-language.spec.ts` :: `TC-0938, TC-0939: the progress report and a session report are written in the language of the interface`<br>`frontend/src/lib/export/pdf-generator.test.ts` :: `page language %j gives %j` |
 | TC-0940 | The German report names the learning steps the way the app does | `frontend/src/lib/export/markdown-renderer.test.ts` :: `labels a step with the catalog's cycle-step label` |
 
 ### Import/Export of Lessons/Sets (#1672 / #1681 / #1685 rating) (TS-0053)
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0381 | A lesson file shows title, language, lessons and exercises before the import (#3395) | `e2e/dexie/import-and-share.spec.ts` :: `TC-0381, TC-0382, TC-0387, TC-0389: a file shows what is in it before the import, and a broken one says why it is refused` |
+| TC-0382 | A set file shows the right number of lessons before the import (#1672) | `e2e/dexie/import-and-share.spec.ts` :: `TC-0381, TC-0382, TC-0387, TC-0389: a file shows what is in it before the import, and a broken one says why it is refused` |
 | TC-0383 | Importing a lesson whose name already exists asks instead of overwriting, and the copy gets a new id and a "(copy)" title (#1672) | `frontend/src/components/content/lessons/ImportLessonModal.test.tsx` :: `asks to overwrite / copy / cancel on a name collision (#1672)`<br>`e2e/dexie/lesson-import-export.spec.ts` :: `round-trip: save-as-file then re-import, with the collision dialog` |
+| TC-0384 | Overwriting a set moves the mistakes to the corrected answer (#2592); the import also asks while the list still loads | `e2e/dexie/import-and-share.spec.ts` :: `TC-0384, TC-0386: a corrected answer keeps its mistakes when the set is overwritten, and a copy starts without them`<br>`frontend/src/components/content/ImportActionsPanel.test.tsx` :: `asks before it replaces an own set while the list is still loading` |
 | TC-0385 | When learning progress cannot be matched safely on overwriting, the app says so (#2592) | `frontend/src/components/content/lessons/ImportLessonModal.carry-over.test.tsx` :: `reports an unresolvable row instead of dropping it in silence`<br>`frontend/src/lib/content/lesson/import-remap.test.ts` :: `reports an uncertain remap instead of staying silent` |
+| TC-0386 | A copy starts without progress, and the original keeps its own (#2592) | `e2e/dexie/import-and-share.spec.ts` :: `TC-0384, TC-0386: a corrected answer keeps its mistakes when the set is overwritten, and a copy starts without them` |
+| TC-0387 | A set file with a broken lesson imports the good ones and says how many it skipped (#1672) | `e2e/dexie/import-and-share.spec.ts` :: `TC-0381, TC-0382, TC-0387, TC-0389: a file shows what is in it before the import, and a broken one says why it is refused` |
 | TC-0388 | A set with only broken lessons gives a clear error instead of a crash (#1672) | `frontend/src/lib/content/lesson/fork/lesson-import.test.ts` :: `fails all-or-nothing when every lesson is invalid`<br>`frontend/src/components/content/lessons/ImportLessonModal.test.tsx` :: `shows a specific error for an invalid file and disables Import` |
+| TC-0389 | A file over 5 MiB, cut-off JSON and a broken ZIP are refused with the reason (#1672) | `e2e/dexie/import-and-share.spec.ts` :: `TC-0381, TC-0382, TC-0387, TC-0389: a file shows what is in it before the import, and a broken one says why it is refused` |
+| TC-0390 | An exported lesson is the same after its import (#1672) | `e2e/dexie/import-and-share.spec.ts` :: `TC-0390: an exported lesson is the same after its import` |
 | TC-0391 | A lesson made in the app can be saved as a file and read in again (#1672) | `e2e/dexie/lesson-import-export.spec.ts` :: `round-trip: save-as-file then re-import, with the collision dialog` |
 | TC-1077 | When the end of a pasted answer is missing or it has a fault, the app says so, offers a message for the AI and takes the corrected answer in the same field (#4370) | `frontend/src/components/content/lessons/ImportLessonModal.paste.test.tsx` :: `says that a cut off answer is incomplete`<br>`frontend/src/components/content/lessons/ImportLessonModal.paste.test.tsx` :: `copies a message with the reason for the AI`<br>`frontend/src/components/content/lessons/ImportLessonModal.paste.test.tsx` :: `keeps the field while the learner replaces a broken text` |
 | TC-1078 | Several lessons in one pasted answer become one set, each with its own id and in their order (#4370) | `frontend/src/lib/content/lesson/fork/pasted-lesson.test.ts` :: `puts several lessons of one answer into one set, in their order`<br>`frontend/src/lib/content/lesson/fork/pasted-lesson.test.ts` :: `numbers a repeated lesson id, so that no lesson replaces another`<br>`frontend/src/components/content/lessons/ImportLessonModal.paste.test.tsx` :: `names every lesson when the answer holds several` |
@@ -954,6 +985,24 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 |----|----|----|
 | TC-0749 | A wrong passphrase gives a warning and writes no key (#2512) | `frontend/src/components/settings/ai/AiKeyVaultProvider.import.test.tsx` :: `still rejects a wrong passphrase without writing any key` |
 | TC-0750 | The key export still carries the format name "adaptive-learner-keys" (#1769) | `e2e/dexie/key-import-flow.spec.ts` :: `paste-import writes the key and the AI tab reflects it without reload` |
+
+### Translated control and screen-reader texts (#3425) (TS-0130)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0941 | The answer diff is read out in the language of the interface (#3425) | `e2e/dexie/interface-language.spec.ts` :: `TC-0941, TC-0942, TC-0943, TC-0944, TC-0945: the labels for screen readers and the empty fields speak German` |
+| TC-0942 | The empty card fields say what belongs in them (#3425) | `e2e/dexie/interface-language.spec.ts` :: `TC-0941, TC-0942, TC-0943, TC-0944, TC-0945: the labels for screen readers and the empty fields speak German` |
+| TC-0943 | The Anki page names the card types in the language of the interface (#3425) | `e2e/dexie/interface-language.spec.ts` :: `TC-0941, TC-0942, TC-0943, TC-0944, TC-0945: the labels for screen readers and the empty fields speak German` |
+| TC-0944 | The stars on the learning path and the dashboard are read out as "2 of 3 stars" (#3425) | `e2e/dexie/interface-language.spec.ts` :: `TC-0941, TC-0942, TC-0943, TC-0944, TC-0945: the labels for screen readers and the empty fields speak German` |
+| TC-0945 | The X button of both share dialogs is called "Close" in the language of the interface (#3425) | `e2e/dexie/interface-language.spec.ts` :: `TC-0941, TC-0942, TC-0943, TC-0944, TC-0945: the labels for screen readers and the empty fields speak German` |
+
+### Page title in the browser tab (#3431) (TS-0131)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0946 | Every page has its own title in the browser tab (#3431) | `e2e/dexie/interface-language.spec.ts` :: `TC-0946, TC-0947, TC-0948: every page has its own title, in the language of the interface` |
+| TC-0947 | The tab title follows a change of the language without a reload (#3431) | `e2e/dexie/interface-language.spec.ts` :: `TC-0946, TC-0947, TC-0948: every page has its own title, in the language of the interface` |
+| TC-0948 | Going back in the browser shows the title of each page (#3431) | `e2e/dexie/interface-language.spec.ts` :: `TC-0946, TC-0947, TC-0948: every page has its own title, in the language of the interface` |
 
 ### Stop Reading Aloud for This Lesson (#3760) (TS-0132)
 
