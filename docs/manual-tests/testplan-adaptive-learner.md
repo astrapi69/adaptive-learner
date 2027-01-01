@@ -64,9 +64,10 @@ KI-Anbieter, gehören nicht zum Testfall. Schließe sie mit dem X oder mit
 - Eigene Lektionen stehen unter „Inhalte“ > „Importieren“ in der Liste „Meine
   Lektionen“. Die Liste erscheint erst, wenn es eine eigene Lektion gibt.
 - Am Handy zeigen die Knöpfe unter „Importieren“ nur Bilder: Pfeil nach oben für
-  „Lektion importieren“, Tabelle für „Tabelle importieren“, Sprechblase für
-  „Chat importieren“, Stapel für „Anki-Export“, Landkarte für „Lernpfad“. In der
-  Liste „Meine Lektionen“ haben die Knöpfe auch am Handy Namen.
+  „Lektion importieren“, Tabelle für „Tabelle importieren“, offenes Paket für
+  „Anki-Stapel importieren“, Sprechblase für „Chat importieren“, Stapel für
+  „Anki-Export“, Landkarte für „Lernpfad“. In der Liste „Meine Lektionen“ haben
+  die Knöpfe auch am Handy Namen.
 - In den „Einstellungen“ steht die Liste der Bereiche links. Am Handy öffnet sie
   der Knopf „Einstellungs-Navigation“. Sicherungen und verbundene
   Content-Repositories liegen unter „Daten“, die KI-Anbieter unter „KI“.

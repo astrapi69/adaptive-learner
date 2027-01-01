@@ -143,6 +143,18 @@ async function gotoContentTab(page: Page, tab: "discover" | "my" | "import") {
     return true;
 }
 
+/** Open "Import Anki deck" with the sample deck read (#4253): what the deck
+ *  yields, what is left out, and the set's data below. */
+async function gotoAnkiImport(page: Page): Promise<boolean> {
+    await gotoContentTab(page, "import");
+    await page.getByTestId("content-import-anki").click();
+    await page
+        .getByTestId("import-anki-file")
+        .setInputFiles(join(__dirname, "..", "fixtures", "import-anki", "legacy.apkg"));
+    await expect(page.getByTestId("import-anki-summary")).toBeVisible({timeout: 20_000});
+    return true;
+}
+
 /** Open ``/dashboard`` on a given tab and wait for the page shell. */
 async function gotoDashboardTab(
     page: Page,
@@ -2168,6 +2180,8 @@ const FEATURES: FeatureShot[] = [
         pinBelowHeader: true,
     },
     {path: "content-hub/import", setup: (p) => gotoContentTab(p, "import")},
+    // --- Import an Anki deck (#4253) -------------------------------------
+    {path: "content-hub/anki-import", setup: gotoAnkiImport},
     {path: "progress-hub/uebersicht", setup: (p) => gotoProgressTab(p, "overview")},
     {path: "progress-hub/statistik", setup: (p) => gotoProgressTab(p, "stats")},
     {path: "progress-hub/meine-pfade", setup: (p) => gotoProgressTab(p, "paths")},

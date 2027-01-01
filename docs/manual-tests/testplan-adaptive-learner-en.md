@@ -59,9 +59,10 @@ part of the test case. Close them with the X or with "Later".
 - Your own lessons stand under "Content" > "Import" in the list "My Lessons". The
   list only appears once there is a lesson of your own.
 - On a phone the buttons under "Import" show pictures only: an arrow up for
-  "Import Lesson", a table for "Import table", a speech bubble for "Import Chat",
-  a stack for "Anki export", a map for "Learning Path". In the list "My Lessons"
-  the buttons have names on a phone too.
+  "Import Lesson", a table for "Import table", an open package for "Import Anki
+  deck", a speech bubble for "Import Chat", a stack for "Anki export", a map for
+  "Learning Path". In the list "My Lessons" the buttons have names on a phone
+  too.
 - In "Settings" the list of areas stands on the left. On a phone the button
   "Settings navigation" opens it. Backups and connected content repositories are
   under "Data", the AI providers under "AI".
