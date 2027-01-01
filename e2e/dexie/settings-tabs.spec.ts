@@ -96,6 +96,28 @@ test.describe("Settings — tabbed navigation", () => {
         ).not.toHaveAttribute("aria-current", "page");
     });
 
+    test("the sidebar stays clear of the header at the end of a long tab", async ({
+        page,
+    }) => {
+        await createTestUser(page);
+        await page.goto("/settings?tab=learning");
+        await expect(page.getByTestId("settings-panel-learning")).toBeVisible();
+        await page.evaluate(() => {
+            const root = document.getElementById("root") as HTMLElement;
+            root.scrollTo(0, root.scrollHeight);
+        });
+        for (const edge of ["about", "general"]) {
+            const box = await page
+                .getByTestId(`settings-tab-${edge}`)
+                .boundingBox();
+            const header = await page.getByTestId("app-nav").boundingBox();
+            expect(box!.y).toBeGreaterThanOrEqual(header!.height);
+            expect(box!.y + box!.height).toBeLessThanOrEqual(720);
+        }
+        await page.getByTestId("settings-tab-general").click();
+        await expect(page.getByTestId("settings-panel-general")).toBeVisible();
+    });
+
     test("tabs work at 375px via the hamburger menu (mobile)", async ({page}) => {
         await page.setViewportSize({width: 375, height: 720});
         await createTestUser(page);

@@ -119,4 +119,18 @@ describe("SettingsSidebar", () => {
       "border-0",
     );
   });
+
+  it("sticks below the app header and fits into the rest of the window", () => {
+    render(
+      <SettingsSidebar
+        groups={groups}
+        activeTab="general"
+        onChange={vi.fn()}
+        stickyTop={69}
+      />,
+    );
+    const { style } = screen.getByTestId("settings-tabs");
+    expect(style.top).toBe("85px");
+    expect(style.maxHeight).toBe("calc(100vh - 101px)");
+  });
 });

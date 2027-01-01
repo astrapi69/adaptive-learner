@@ -330,14 +330,16 @@ describe("Settings > Learning section bar (#2961)", () => {
     );
   });
 
-  it("hands the active chip to the scroll-spy once the requested cluster is in view (#2966)", async () => {
+  it("hands the active chip to the scroll-spy once the reader scrolls on from the requested cluster (#2966)", async () => {
     stubIntersectionObserver();
-    // Report the requested cluster as laid out + in view, so the deferred
-    // loop settles on its first frame.
-    const inView = { height: 400, top: 80, bottom: 480 } as DOMRect;
+    // Report the requested cluster as laid out at its place: it arrives.
+    const inView = () => {
+      const top = 80 - document.documentElement.scrollTop;
+      return { height: 400, top, bottom: top + 400 } as DOMRect;
+    };
     const original = Element.prototype.getBoundingClientRect;
     Element.prototype.getBoundingClientRect = function patched(this: Element) {
-      return this.id === "learning-review" ? inView : original.call(this);
+      return this.id === "learning-review" ? inView() : original.call(this);
     };
     try {
       renderSettings("/settings?tab=learning&section=review");
@@ -348,9 +350,15 @@ describe("Settings > Learning section bar (#2961)", () => {
           "location",
         ),
       );
-      // Settled: the spy now decides.
-      await new Promise((resolve) => setTimeout(resolve, 60));
+      await new Promise((resolve) => setTimeout(resolve, 300));
       fireSpy({ basics: true });
+      expect(screen.getByTestId("settings-subnav-review")).toHaveAttribute(
+        "aria-current",
+        "location",
+      );
+      // The reader scrolls: the spy now decides.
+      document.documentElement.scrollTop = 30;
+      fireEvent.scroll(window);
       expect(screen.getByTestId("settings-subnav-basics")).toHaveAttribute(
         "aria-current",
         "location",
@@ -359,6 +367,7 @@ describe("Settings > Learning section bar (#2961)", () => {
         "aria-current",
       );
     } finally {
+      document.documentElement.scrollTop = 0;
       Element.prototype.getBoundingClientRect = original;
     }
   });
