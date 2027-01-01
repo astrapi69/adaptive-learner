@@ -597,28 +597,56 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 |----|----|----|
 | TC-0579 | The target language filter shows only matching languages with counts and filters the list (#2322) | `frontend/src/pages/content/Discover.test.tsx` :: `filters by the always-visible target-language facet with counts`<br>`frontend/src/pages/content/Discover.test.tsx` :: `target options are scoped to the active source language and count-sorted` |
 | TC-0580 | Machine-made sets carry a badge, hand-written ones do not (#2321) | `frontend/src/pages/content/Discover.test.tsx` :: `surfaces review_status at the END of the chain: badge on a generated card + the Durchsicht facet`<br>`frontend/src/pages/content/Discover.test.tsx` :: `hides the Durchsicht facet when every set is authored (no dead options)`<br>`frontend/src/shared/media/SetDiscoveryCard.test.tsx` :: `shows a neutral review badge for a generated set` |
+| TC-0581 | There is no filter for “AI-checked”, the badge on the set stays (#2321) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0581, TC-0582, TC-0592: each filter shows as a mark whose X drops exactly this one` |
+| TC-0582 | Every filter shows as a mark above the list, and its X drops exactly this filter (#2323) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0581, TC-0582, TC-0592: each filter shows as a mark whose X drops exactly this one` |
+| TC-0583 | The subjects carry translated names (#2320) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0583: the subjects have names in the language of the app` |
 | TC-0584 | With no results Discover offers computed ways out and a reset of all filters (#2324) | `frontend/src/pages/content/Discover.test.tsx` :: `offers a computed relaxation hint that clears just the blocking facet`<br>`frontend/src/pages/content/Discover.test.tsx` :: `resets every added filter from the empty state, keeping the source language` |
 | TC-0585 | An empty library points to adding a source and creating a lesson (#2324) | `frontend/src/pages/content/Discover.test.tsx` :: `points to adding a source / creating a lesson when the library is empty` |
+| TC-0586 | On a phone the marks stay in one line to swipe | `e2e/dexie/discover-filters.spec.ts` :: `TC-0586, TC-0615: on a phone the marks stay in one line to swipe, and the folded pairs cost one line` |
+
+### Discover Stage 2: Entries, Source Facet, Language Name Search (EXP-048, #2329-#2331) (TS-0081)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0588 | “I want to” is always visible and names the count of each of its three entries (#2331) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0588, TC-0589, TC-0590: the three entries name their counts and show the filters that fit` |
+| TC-0589 | The first visit starts with “Learn a language”: target language and level, no subject (#2331) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0588, TC-0589, TC-0590: the three entries name their counts and show the filters that fit` |
+| TC-0590 | “A subject” shows the subject filter only, and the choice is still there after a reload (#2331) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0588, TC-0589, TC-0590: the three entries name their counts and show the filters that fit` |
+| TC-0591 | “Everything” shows both kinds, and another entry drops the filters it hides (#2331) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0591: another entry drops the filters it hides` |
+| TC-0592 | With two sources there is a filter for the source with a count for each (#2330) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0581, TC-0582, TC-0592: each filter shows as a mark whose X drops exactly this one` |
+| TC-0593 | With an English app “Spanish” finds the sets with a German title (#2329) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0593: the search knows the languages by the names of the app's language` |
 
 ### Discover Stage 3: Progressive Rendering (EXP-048, #2333) (TS-0082)
 
 | TC | What is checked | Test |
 |----|----|----|
 | TC-0596 | Discover loads 24 results at a time and always shows the full count (#2333) | `frontend/src/pages/content/Discover.test.tsx` :: `renders results in batches of 24, extended by Show more, count stays full` |
+| TC-0597 | More sets come by the button only, and it is gone after the last batch (#2333) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0597, TC-0598, TC-0599: more sets come by the button only, and each change starts at the first batch` |
+| TC-0598 | Another filter, search or order starts at the first batch again (#2333) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0597, TC-0598, TC-0599: more sets come by the button only, and each change starts at the first batch` |
+| TC-0599 | The batches work in the cards and in the list (#2333) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0597, TC-0598, TC-0599: more sets come by the button only, and each change starts at the first batch` |
 
 ### Discover Stage 3: Typo Tolerance + Search Ranking (EXP-048, #2336) (TS-0083)
 
 | TC | What is checked | Test |
 |----|----|----|
 | TC-0601 | The search finds a set even with one typo in the search word | `frontend/src/lib/content/repos/discover-index.test.ts` :: `matches a query token with one typo via bounded edit distance`<br>`frontend/src/pages/content/Discover.test.tsx` :: `filters down to a single set on a matching query` |
+| TC-0602 | Two typing mistakes in one word find nothing (#2336) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0602, TC-0603, TC-0605: one typing mistake at most, none in short words, and exact hits come first` |
+| TC-0603 | In a word of three letters a typing mistake finds nothing (#2336) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0602, TC-0603, TC-0605: one typing mistake at most, none in short words, and exact hits come first` |
 | TC-0604 | With several search words every word has to match the set | `frontend/src/lib/content/repos/discover-index.test.ts` :: `still requires EVERY query token to match (precision kept)` |
+| TC-0605 | Exact hits come before hits with a typing mistake (#2336) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0602, TC-0603, TC-0605: one typing mistake at most, none in short words, and exact hits come first` |
 
 ### Discover Stage 3: Language Pair Selection (collapsible alternative entry) (EXP-048, #2337, #2359) (TS-0084)
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0607 | One folded button offers the language pairs and names their number (#2359) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0607, TC-0608, TC-0609, TC-0611: the language pairs fold out by source language and set both languages` |
+| TC-0608 | Unfolded, the pairs stand below their source language with counts, the largest first (#2359) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0607, TC-0608, TC-0609, TC-0611: the language pairs fold out by source language and set both languages` |
+| TC-0609 | A pair sets both languages and the entry “Learn a language” (#2337) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0607, TC-0608, TC-0609, TC-0611: the language pairs fold out by source language and set both languages` |
 | TC-0610 | The collapsed button names the chosen language pair, and the choice is marked in the list (#2359) | `frontend/src/components/content/DiscoverPairMatrix.test.tsx` :: `summarizes the active pair on the collapsed trigger when it is present`<br>`frontend/src/pages/content/Discover.storage-modes.test.tsx` :: `offers the language-pair matrix and presets both axes on selection, in this mode (EXP-048 #2337)` |
+| TC-0611 | A pair from another source language works too, and that language can be changed afterwards (#2337) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0607, TC-0608, TC-0609, TC-0611: the language pairs fold out by source language and set both languages` |
 | TC-0612 | The "subject area" entry shows no choice of language pairs (#2337) | `frontend/src/components/content/DiscoverPairMatrix.test.tsx` :: `renders nothing in the knowledge entry` |
+| TC-0613 | Every language carries flag and name, in the pairs and in both menus (#2359) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0613, TC-0614: the languages carry flag and name, and the keys open the pairs and reach them` |
+| TC-0614 | Tab, Enter and Space reach, open and close the pairs (#2359) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0613, TC-0614: the languages carry flag and name, and the keys open the pairs and reach them` |
+| TC-0615 | On a phone the folded pairs cost one line, unfolded less than half of the screen (#2359) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0586, TC-0615: on a phone the marks stay in one line to swipe, and the folded pairs cost one line` |
 
 ### Set Status Remains (active/deferred/completed, both modes) (TS-0085)
 
