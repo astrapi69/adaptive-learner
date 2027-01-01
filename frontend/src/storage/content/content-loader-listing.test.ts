@@ -8,7 +8,7 @@
 import "fake-indexeddb/auto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { listSetsDexie } from "./content-loader-listing";
+import { listSetsDexie, MANIFEST_DEADLINE_MS } from "./content-loader-listing";
 import { _resetDbForTests, getDb } from "../dexie/db";
 
 const SOURCES = [
@@ -162,5 +162,71 @@ describe("listSetsDexie over several sources (#3773)", () => {
     expect(result.sets.find((s) => s.id === "cached-c")?.cached_version).toBe(
       "1.0.0",
     );
+  });
+});
+
+/**
+ * A connection that hangs neither answers nor fails (#4477): the source
+ * then counts as unreachable, so what the device has stored still shows.
+ */
+describe("listSetsDexie with a source that never answers (#4477)", () => {
+  afterEach(() => vi.useRealTimers());
+
+  it("lists the stored set and the sets of the other sources, and ends the request", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    await getDb().contentSets.put({
+      id: "jane/a#set-a#1.0.0",
+      source: "jane/a",
+      set_id: "set-a",
+      version: "1.0.0",
+      title: "set-a",
+      manifest_json: {},
+    } as never);
+    let signal: AbortSignal | null | undefined;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((input: RequestInfo | URL, init?: RequestInit) => {
+        if (!String(input).includes("/jane/a/")) {
+          return Promise.resolve(respond(String(input)));
+        }
+        signal = init?.signal;
+        return new Promise<Response>(() => {});
+      }),
+    );
+
+    const listing = listSetsDexie(SOURCES);
+    await vi.waitFor(() => expect(signal).toBeDefined());
+    await vi.advanceTimersByTimeAsync(MANIFEST_DEADLINE_MS);
+
+    const { sets } = await listing;
+    expect(sets.map((set) => set.id).sort()).toEqual([
+      "set-a",
+      "set-b",
+      "set-c",
+      "shared",
+    ]);
+    const stored = sets.find((set) => set.id === "set-a");
+    expect(stored?.cached_version).toBe("1.0.0");
+    expect(stored?.retired).toBeFalsy();
+    expect(signal?.aborted).toBe(true);
+  });
+
+  it("waits for a slow answer that comes before the deadline", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        (input: RequestInfo | URL) =>
+          new Promise<Response>((resolve) => {
+            setTimeout(
+              () => resolve(respond(String(input))),
+              MANIFEST_DEADLINE_MS - 1,
+            );
+          }),
+      ),
+    );
+    const listing = listSetsDexie([SOURCES[2]]);
+    await vi.advanceTimersByTimeAsync(MANIFEST_DEADLINE_MS - 1);
+    expect((await listing).sets.map((set) => set.id)).toEqual(["set-c"]);
   });
 });
