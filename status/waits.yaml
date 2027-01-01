@@ -19,9 +19,9 @@ issues:
   adaptive-learner#4357:
     summary: "manual test plan: keep only what needs a person"
     waits: nothing
-    detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection, deleting lessons, disconnecting a source, the set page with the lesson summary, game mode, game tickets, the arcade (#4446, merged 2026-12-31), bonus lessons, the flash round and the playful exercises (#4451, #4453, merged 2026-12-31), the exercise types and redoing mistakes are done; the other groups follow."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4453
-    checked: 2026-12-31
+    detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection, deleting lessons, disconnecting a source, the set page with the lesson summary, game mode, game tickets, the arcade (#4446, merged 2026-12-31), bonus lessons, the flash round and the playful exercises (#4451, #4453, merged 2026-12-31), the exercise types and redoing mistakes (#4457, merged 2026-12-31), continue learning, set status and set reset (#4460, merged 2027-01-01) are done; the other groups follow."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4460
+    checked: 2027-01-01
   adaptive-learner#4233:
     summary: "the application layer between the UI and getStorage(), one use case at a time"
     waits: nothing
@@ -112,13 +112,37 @@ issues:
     checked: 2026-12-31
   adaptive-learner-content#274:
     summary: "the content repository's LESSON-FORMAT.md differs from the template's"
-    waits: nothing
-    detail: "The pattern-drill pull request (#269 there, merged 2026-12-31) changed the copy; the same change has to go into the owner, the template."
-    evidence: https://github.com/astrapi69/adaptive-learner-content/issues/274
-    checked: 2026-12-31
+    waits: decision
+    detail: "The paragraph of the pattern-drill pull request (#269 there) moves into the owner, the template (pull request 122 there), and ten copies follow, one per content repository; the eleven pull requests are open and wait for the owner's word to merge."
+    evidence: https://github.com/astrapi69/adaptive-learner-content-template/pull/122
+    checked: 2027-01-01
   adaptive-learner#4455:
     summary: "flaky test: the lesson footer sits 16 px off the bottom in portrait"
     waits: nothing
-    detail: "Red on the first try in three Dexie smoke runs, always by the same distance; the cause is not known yet."
+    detail: "Cause measured on 2027-01-01: at the end of the page the 16 px bottom padding of the lesson page pushes the sticky footer up. The fix removes that padding and needs new visual baselines."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4455
-    checked: 2026-12-31
+    checked: 2027-01-01
+  adaptive-learner#4461:
+    summary: "continue learning looks at the last lesson played only"
+    waits: nothing
+    detail: "Pull request 4464 fixes it and is open (2027-01-01)."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4464
+    checked: 2027-01-01
+  adaptive-learner#4462:
+    summary: "the menu of the last set in My content opens outside the screen"
+    waits: nothing
+    detail: "Pull request 4464 fixes it and is open (2027-01-01)."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4464
+    checked: 2027-01-01
+  adaptive-learner#4463:
+    summary: "the review of a set lists the file name instead of the lesson title"
+    waits: nothing
+    detail: "Pull request 4464 fixes it and is open (2027-01-01)."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4464
+    checked: 2027-01-01
+  adaptive-learner#4465:
+    summary: "theory text and explanations: a Markdown link opens in the tab of the lesson"
+    waits: decision
+    detail: "Three options in the issue; recommended: an external link in an author text always opens a new tab, with a hint before the click. No published lesson carries such a link (0 in 679 lesson files of the ten content repositories, 2026-12-31)."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4465
+    checked: 2027-01-01
