@@ -13,6 +13,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   classifyEntryCandidate,
+  completedLessons,
   completedStepCount,
   groupRecentProgress,
   lessonLabelFromFilename,
@@ -152,6 +153,75 @@ describe("groupRecentProgress", () => {
 });
 
 describe("resolveContinueAction", () => {
+  const NONE: ReadonlySet<string> = new Set();
+  const SET = ["01.json", "02.json", "03.json"];
+
+  it.each([
+    ["only the last lesson is done: the first one", "03", ["03"], "01"],
+    ["an early lesson is repeated: the open one", "01", ["01", "02"], "03"],
+    ["a lesson in between is open: the one after", "02", ["02"], "03"],
+    ["a lesson before is open: back to it", "02", ["02", "03"], "01"],
+    ["the lesson is no longer in the set: the first open", "9", ["01"], "02"],
+  ])("offers an open lesson when %s (#4461)", (_name, last, done, next) => {
+    const row = progress({
+      set_id: "a",
+      lesson_filename: `${last}.json`,
+      updated_at: "x",
+      status: "completed",
+    });
+    expect(
+      resolveContinueAction(row, SET, new Set(done.map((id) => `${id}.json`))),
+    ).toEqual({
+      mode: "next",
+      targetFilename: `${next}.json`,
+      completedFilename: `${last}.json`,
+    });
+  });
+
+  it("reports a fully completed set as complete after an early lesson was repeated (#4461)", () => {
+    const row = progress({
+      set_id: "a",
+      lesson_filename: "01.json",
+      updated_at: "x",
+      status: "completed",
+    });
+    expect(resolveContinueAction(row, SET, new Set(SET))).toEqual({
+      mode: "set_complete",
+      targetFilename: "01.json",
+    });
+  });
+
+  it("counts only the completed lessons of the set itself", () => {
+    const rows = [
+      progress({
+        set_id: "a",
+        lesson_filename: "01.json",
+        updated_at: "x",
+        status: "completed",
+      }),
+      progress({
+        set_id: "a",
+        lesson_filename: "02.json",
+        updated_at: "x",
+        status: "paused",
+      }),
+      progress({
+        set_id: "b",
+        lesson_filename: "03.json",
+        updated_at: "x",
+        status: "completed",
+      }),
+      progress({
+        set_id: "a",
+        source: "other/repo",
+        lesson_filename: "04.json",
+        updated_at: "x",
+        status: "completed",
+      }),
+    ];
+    expect([...completedLessons(rows, "owner/repo", "a")]).toEqual(["01.json"]);
+  });
+
   it("resumes an in-progress lesson", () => {
     const row = progress({
       set_id: "a",
@@ -160,7 +230,7 @@ describe("resolveContinueAction", () => {
       status: "in_progress",
     });
     expect(
-      resolveContinueAction(row, ["01.json", "02.json", "03.json"]),
+      resolveContinueAction(row, ["01.json", "02.json", "03.json"], NONE),
     ).toEqual({
       mode: "resume",
       targetFilename: "02.json",
@@ -174,7 +244,7 @@ describe("resolveContinueAction", () => {
       updated_at: "x",
       status: "paused",
     });
-    expect(resolveContinueAction(row, ["01.json", "02.json"]).mode).toBe(
+    expect(resolveContinueAction(row, ["01.json", "02.json"], NONE).mode).toBe(
       "resume",
     );
   });
@@ -187,7 +257,11 @@ describe("resolveContinueAction", () => {
       status: "completed",
     });
     expect(
-      resolveContinueAction(row, ["01.json", "02.json", "03.json"]),
+      resolveContinueAction(
+        row,
+        ["01.json", "02.json", "03.json"],
+        new Set(["02.json"]),
+      ),
     ).toEqual({
       mode: "next",
       targetFilename: "03.json",
@@ -195,16 +269,14 @@ describe("resolveContinueAction", () => {
     });
   });
 
-  it("reports set_complete when the completed lesson is the last", () => {
+  it("reports set_complete when every lesson is completed", () => {
     const row = progress({
       set_id: "a",
       lesson_filename: "03.json",
       updated_at: "x",
       status: "completed",
     });
-    expect(
-      resolveContinueAction(row, ["01.json", "02.json", "03.json"]),
-    ).toEqual({
+    expect(resolveContinueAction(row, SET, new Set(SET))).toEqual({
       mode: "set_complete",
       targetFilename: "03.json",
     });
@@ -217,7 +289,7 @@ describe("resolveContinueAction", () => {
       updated_at: "x",
       status: "completed",
     });
-    expect(resolveContinueAction(row, []).mode).toBe("set_complete");
+    expect(resolveContinueAction(row, [], NONE).mode).toBe("set_complete");
   });
 });
 

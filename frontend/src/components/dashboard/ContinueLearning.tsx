@@ -40,6 +40,7 @@ import {
   groupRecentProgress,
   lessonRoute,
   rankEntrySuggestions,
+  completedLessons,
   resolveContinueAction,
   resolveLessonTitle,
   resolveSetTitle,
@@ -198,6 +199,7 @@ export default function ContinueLearning({
           const action = resolveContinueAction(
             group.mostRecent,
             listing?.lessons ?? [],
+            completedLessons(loadable, group.source, group.setId),
           );
           return {
             group,

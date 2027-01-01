@@ -102,7 +102,9 @@ test("TC-0511, TC-0512, TC-0514, TC-0516: the last lesson leads to the review of
   await expect(by(page, "set-summary-mastered")).toContainText("0%");
   await expect(by(page, "set-summary-open")).toContainText("2");
   await expect(by(page, "set-summary-time")).toContainText("Lernzeit");
-  await expect(by(page, "set-summary-by-lesson")).toContainText("2 Fehler");
+  await expect(by(page, "set-summary-by-lesson")).toContainText(
+    /Greetings.*2 Fehler/s,
+  );
   await expect(by(page, "set-summary-by-type")).toContainText("Wortschatz: 2");
   const weak = by(page, "set-summary-weak-areas").getByRole("listitem");
   await expect(weak).toHaveCount(2);
@@ -120,6 +122,8 @@ test("TC-0511, TC-0512, TC-0514, TC-0516: the last lesson leads to the review of
 test("TC-0517, TC-0518, TC-0520, TC-0521, TC-0522, TC-0523: resetting a finished set starts it again and keeps XP, badges and mistakes", async ({
   page,
 }) => {
+  // A mission, drawn by chance, would pay XP later on.
+  await prefer(page, { "missions.enabled": "false" });
   await playSet(page);
   const xp = await settledXp(page, 0);
   const badges = await readTable(page, "userBadges");
@@ -192,3 +196,31 @@ test("TC-0501, TC-0502: the lesson size and the time for paused lessons keep the
   await expect(size).toHaveValue("15");
   await expect(days).toHaveValue("60");
 });
+
+for (const [width, height] of [
+  [375, 667],
+  [1366, 650],
+]) {
+  test(`#4462: the menu of the last set is inside a window of ${width}x${height}`, async ({
+    page,
+  }) => {
+    await openMyContent(page);
+    await setStatus(page, "deferred");
+    await filterBy(page, "deferred");
+    await expect(by(page, `content-set-${SET_ID}`)).toBeVisible();
+    await page.setViewportSize({ width, height });
+    await by(page, `set-actions-${SET_ID}`).click();
+    const items = page.getByRole("menuitem");
+    await expect(items).toHaveCount(4);
+    for (const item of await items.all()) {
+      await expect(item).toBeInViewport({ ratio: 1 });
+    }
+    // 8 px from the edge, give or take the rounding of its width.
+    const menu = by(page, `set-actions-menu-${SET_ID}`);
+    await expect
+      .poll(async () => (await menu.boundingBox())?.x)
+      .toBeGreaterThanOrEqual(7);
+    await by(page, `set-action-${SET_ID}-active`).click();
+    await expectStatus(page, "active");
+  });
+}
