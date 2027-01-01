@@ -28,16 +28,17 @@ env:
 
 jobs:
   dexie-smoke:
-    name: Dexie-mode E2E smoke (${{ matrix.shard }} of 2)
+    name: Dexie-mode E2E smoke (${{ matrix.shard }} of 3)
     runs-on: ubuntu-latest
     # #4373 - the suite runs its tests one after another and took 18 minutes
-    # for 249 of them on 2026-12-30, so it is split by file into two jobs.
-    # When a half nears the limit again, add a shard here, in the --shard
+    # for 249 of them on 2026-12-30, so it is split by file into jobs. Two
+    # of them took up to 19 of their 20 minutes on 2027-01-01.
+    # When a part nears the limit again, add a shard here, in the --shard
     # argument and in the skip-budget job (a backend test compares the three).
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2]
+        shard: [1, 2, 3]
     # Run inside the official Playwright image so Chromium + the headless shell
     # are PRE-BAKED -- no cdn.playwright.dev download. #317 was not a
     # browser-SIZE problem (the --only-shell + cache + retry route could never
@@ -53,8 +54,8 @@ jobs:
       # --user 1001 = the runner user, so checkout-owned files stay writable
       # and actions/upload-artifact can read the report (Playwright CI docs).
       options: --user 1001
-    # Pre-baked browsers mean no download phase: build (~2-3 min) plus half
-    # of the smoke.
+    # Pre-baked browsers mean no download phase: build (~2-3 min) plus a
+    # third of the smoke.
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -101,7 +102,7 @@ jobs:
 
       - name: Dexie smoke
         working-directory: e2e
-        run: npx playwright test --config=playwright.dexie.config.ts --shard=${{ matrix.shard }}/2
+        run: npx playwright test --config=playwright.dexie.config.ts --shard=${{ matrix.shard }}/3
 
       - name: Upload Playwright report
         if: always()
@@ -118,8 +119,8 @@ jobs:
           retention-days: 14
 
   # #3427 - a spec that cannot reach its surface skips at runtime; the budget
-  # keeps a broken path from turning into a green night. It judges both halves
-  # together, also when a test failed; a half without a report fails it.
+  # keeps a broken path from turning into a green night. It judges all parts
+  # together, also when a test failed; a part without a report fails it.
   skip-budget:
     name: Dexie-mode runtime skip budget
     needs: dexie-smoke
@@ -137,3 +138,4 @@ jobs:
           python3 scripts/check_e2e_skip_budget.py --suite dexie-smoke
           --report reports/dexie-smoke-report-1/test-results/dexie-smoke.json
           reports/dexie-smoke-report-2/test-results/dexie-smoke.json
+          reports/dexie-smoke-report-3/test-results/dexie-smoke.json
