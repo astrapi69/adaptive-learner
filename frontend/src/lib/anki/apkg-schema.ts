@@ -20,6 +20,9 @@
 
 export const ANKI_SCHEMA_VERSION = 11;
 
+/** Separates the fields of a note in ``notes.flds`` (U+001F). */
+export const ANKI_FIELD_SEPARATOR = "\u001f";
+
 /**
  * DDL for the collection.anki2 tables. Captured verbatim from
  * an Anki 2.1 export.

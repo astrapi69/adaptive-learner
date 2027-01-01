@@ -7,14 +7,14 @@
  * <TableColumnMapping table={useTableImport({onImported})} />
  */
 
-import { useI18n } from "../../../hooks/ui/useI18n";
-import type { TableImport } from "../../../hooks/content/import/useTableImport";
+import { useI18n } from "../../../../hooks/ui/useI18n";
+import type { TableImport } from "../../../../hooks/content/import/useTableImport";
 import {
   COLUMN_ROLES,
   type ColumnRole,
-} from "../../../lib/content/lesson/table/table-import";
-import FormHint from "../../../shared/forms/FormHint";
-import { TABLE_IMPORT_FIELD } from "./table-import-styles";
+} from "../../../../lib/content/lesson/table/table-import";
+import FormHint from "../../../../shared/forms/FormHint";
+import { TABLE_IMPORT_FIELD } from "../table-import-styles";
 
 const ROLE_FALLBACKS: Record<ColumnRole, string> = {
   front: "Front (learned)",

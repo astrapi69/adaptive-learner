@@ -18,8 +18,8 @@ import type {
   ContentLesson,
   ContentSetEntry,
   SaveUserSetInput,
-  UserLessonOrigin,
 } from "../../../../storage/types";
+import { originOfSet } from "../set-origin";
 
 /** The cache filename of a lesson — mirrors ``saveUserSet``'s
  *  ``lessons/{id}.json`` layout (the ``lessons/`` prefix is stripped by
@@ -49,7 +49,7 @@ export function buildUserSetInputFromEntry(
     target_language: entry.target_language,
     source_language: entry.source_language,
     level: entry.level,
-    origin: (entry.domain as UserLessonOrigin) ?? "imported",
+    origin: originOfSet(entry),
     description: entry.description ?? null,
     book: entry.book ?? null,
     lessons,

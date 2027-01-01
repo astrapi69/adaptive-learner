@@ -112,3 +112,45 @@ describe("UserSetActions - Send (#4249)", () => {
     );
   });
 });
+
+describe("UserSetActions - community share of an Anki deck (#4253)", () => {
+  it("stays visible but disabled, with the reason, for a set imported from Anki", () => {
+    const onShare = vi.fn();
+    renderActions({
+      entry: entry({ domain: "anki" }),
+      communitySharingEnabled: true,
+      onShare,
+    });
+    const button = screen.getByTestId("my-lesson-mein-buch-share");
+    expect(button).toBeDisabled();
+    expect(button).toHaveAttribute(
+      "title",
+      "A set imported from Anki cannot be shared with the community: a deck is often someone else's work.",
+    );
+    fireEvent.click(button);
+    expect(onShare).not.toHaveBeenCalled();
+  });
+
+  it.each(["analysis", "adaptive", "imported", "authored"])(
+    "stays open for a set of the origin %s",
+    (domain) => {
+      const onShare = vi.fn();
+      renderActions({
+        entry: entry({ domain }),
+        communitySharingEnabled: true,
+        onShare,
+      });
+      const button = screen.getByTestId("my-lesson-mein-buch-share");
+      expect(button).toBeEnabled();
+      expect(button).not.toHaveAttribute("title");
+      fireEvent.click(button);
+      expect(onShare).toHaveBeenCalledOnce();
+    },
+  );
+
+  it("leaves export and send of an Anki deck open", () => {
+    renderActions({ entry: entry({ domain: "anki" }) });
+    expect(screen.getByTestId("my-lesson-mein-buch-export")).toBeEnabled();
+    expect(screen.getByTestId("my-lesson-mein-buch-export-set")).toBeEnabled();
+  });
+});

@@ -142,6 +142,18 @@ describe("buildResaveInput (#3060)", () => {
       buildResaveInput({ ...ENTRY, domain: "adaptive" }, LESSONS).origin,
     ).toBe("adaptive");
   });
+
+  // #4253: "authored" used to come back as "imported", which turned the
+  // set's badge into "Your edit"; an Anki deck has to stay one, or an
+  // applied suggestion would open the community share for it.
+  it.each(["analysis", "adaptive", "imported", "authored", "anki"])(
+    "keeps the origin %s",
+    (origin) => {
+      expect(
+        buildResaveInput({ ...ENTRY, domain: origin }, LESSONS).origin,
+      ).toBe(origin);
+    },
+  );
 });
 
 describe("applyFixes + undoFixes (#3060)", () => {
