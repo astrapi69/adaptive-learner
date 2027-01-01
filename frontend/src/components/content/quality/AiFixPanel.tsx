@@ -12,6 +12,7 @@
 import { Button } from "@/components/ui/button";
 
 import type { UseAiFix } from "../../../hooks/content/ai-fix";
+import { cardFieldLabel } from "../../../lib/content/validation/card-field-label";
 import AiFixReview from "./AiFixReview";
 
 type Translate = (key: string, fallback?: string) => string;
@@ -58,6 +59,7 @@ function ReviewStep({ fix, t }: { fix: UseAiFix; t: Translate }) {
           lesson: t("content.ai_check.export.lesson", "Lesson"),
           card: t("content.ai_check.export.card", "Card"),
           field: t("content.ai_check.export.field", "Field"),
+          fieldName: (field) => cardFieldLabel(t, field),
           current: t("content.ai_check.fix.current", "Current"),
           suggested: t("content.ai_check.report.suggestion", "Suggestion"),
           manualCount:

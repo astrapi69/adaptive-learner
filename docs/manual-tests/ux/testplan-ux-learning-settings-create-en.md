@@ -195,36 +195,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 |----|------|-----------------|----|-----|
 | TC-0456 | **[MOBILE] VoiceOver says the name of every selection field ([#2037](https://github.com/astrapi69/adaptive-learner/issues/2037))**<br>On the iPhone, VoiceOver reads what is under your finger. Switch it on and off with "Hey Siri, turn on VoiceOver" and "turn off VoiceOver".<br>You need: an iPhone.<br>1. Open "Content" > "Create" and switch VoiceOver on.<br>2. Swipe right with one finger until you reach "Domain", "Language learned", "Your language" and "Level". | after 2: Each time you hear the name of the field and the chosen value, for example "Level" and "A1". If you only hear the value, it is a BUG.<br>Automated: `e2e/dexie/select-a11y.spec.ts` (every field has a name).<br>By hand only: what VoiceOver really says. | | |
 
-### TS-0057 Invalid lesson: friendly error message (#1808 / #1824)
-
-> TC-0458, TC-0459 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0457 | German umlaut cards (`währung`, `präsenz`) load correctly (the app accepts unicode-lowercase card ids/tags, #1808) | | | |
-
-### TS-0058 Diagnosis Probe: Settings Switch + Protocol (#2782)
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0460 | Settings > Diagnostics & Support: enable the "Tap & viewport probe" toggle - the measurement bar appears IMMEDIATELY at the top (no reload); disabling removes it immediately | | | |
-| TC-0461 | With the probe on: tap anywhere, then "Copy protocol" in Settings - the clipboard holds the entry (a line with `tap` and `deltaY=`); the counter next to it shows > 0 recorded events | | | |
-| TC-0462 | Reload the page: the counter is preserved (the protocol survives reloads); "Clear protocol" resets it to 0 | | | |
-| TC-0463 | Appending `?vvdiag=1` to the URL enables the same probe; the Settings toggle then shows ON (one shared flag) | | | |
-| TC-0464 | "Show measurement bar" OFF: the bar disappears immediately and the header/menu are reachable again - but new taps still raise the protocol counter (recording continues invisibly, #2785) | | | |
-
-### TS-0059 AI Check: Adopt Suggestions (AIV-07, #3060)
-
-> TC-0470 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0465 | Browser mode with a configured AI key, an own lesson (Content > My content) with a deliberate mistake on a card (e.g. "casa" instead of "la casa"); run "Check with AI": the report lists the card and the footer carries the "Apply suggestions" button | | | |
-| TC-0466 | "Apply suggestions": a table with lesson, card, field, "Current" and "Suggestion", every row ticked; below it the number of findings without an applicable value (if any); the confirm button counts "N fields in M cards" | | | |
-| TC-0467 | Untick one row, confirm: only the ticked fields change (open the lesson or check in the editor), the set's title, languages, level and description stay; toast "N fields applied"; the lesson's progress is kept | | | |
-| TC-0468 | In the result, "Undo the last apply": the fields carry the old value again, toast "Apply undone."; the undo button disappears | | | |
-| TC-0469 | Close the dialog and open "Check with AI" again: no cached report any more, the cost estimate shows (the report was dropped after the apply) | | | |
-
 ### TS-0060 Settings > Plugins: Installed Plugins (#3055)
 
 > TC-0474 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
@@ -236,49 +206,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0473 | Stop the backend, reload the tab: the card shows the line "Could not read the plugin status: …" and a toast carries the same message; the "Learning Repository" card stays visible | | | |
 | TC-0936 | "Learning Repository" card, fresh install: the "Repositories directory" field is empty, below it reads "Leave empty for the default: repos in the data directory (see About)", no fixed Linux path; at 375 px the hint wraps instead of being cut off (#3451) | | | |
 | TC-0937 | Desktop app, git persistence on, field left empty, saved, then "Persist to git" on the Learning Repository page: toast "Persisted to git: <commit>"; on disk the folder "repos/<project id>/" with README.md sits below the data directory that Settings > About shows; a custom path entered in the field still wins | | | |
-
-### TS-0061 Diagnosis Probe: Mis-tap Marking + Actions (#3043)
-
-> TC-0476 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0475 | Probe ON, measurement bar visible: next to "Werte kopieren" and "Details" the bar shows the button "Daneben!" | | | |
-| TC-0477 | On a lesson page tap an answer tile: the `actions` section gains a `click` line with `target=`, `downTarget=` and `mismatch=0`; tapping a text field additionally adds a `focus` line with `top=`/`bottom=`/`vis=` | | | |
-| TC-0478 | The bar's last tap line additionally carries `hit=`, `above1=`, `above2=`, `pageY=`, `screenY=`, `hdrTop=`, `ftrBot=`, `room=` and `focusTop=`/`focusBot=`/`focusVis=`; "Copy protocol" in Settings yields the same fields plus the `click`/`focus`/`mark` entries | | | |
-
-### TS-0062 Sticky Button for Measurement Bar (#2799)
-
-> TC-0484 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0479 | Settings > Diagnostics & Support: enable "Sticky button for the measurement bar" (the probe must be ON) - a round floating button appears IMMEDIATELY at the bottom left | | | |
-| TC-0480 | Tap the button: the measurement bar disappears (exactly like "Show measurement bar" OFF); tap again: it reappears - the Settings "Show measurement bar" toggle mirrors every tap (one shared flag) | | | |
-| TC-0481 | The position choice (4 corners) appears under the toggle: pick "Top right" - the button jumps to that corner immediately; default is "Bottom left" | | | |
-| TC-0482 | Taps ON the button do NOT enter the diagnostics protocol (the counter in Settings stays put while toggling) | | | |
-| TC-0483 | With the bottom tab bar active (#2786): the button in a bottom corner floats ABOVE the tab bar, covering no tabs | | | |
-
-### TS-0063 Menu Position Mobile: Bottom Tab Bar as Option (#2786)
-
-> TC-0488 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0485 | Settings > General > Interface: "Menu position (mobile)" is "Top (menu button)" (default) - NO bottom bar | | | |
-| TC-0486 | Pick "Bottom (tab bar)": the bar appears IMMEDIATELY at the bottom (Learn/Content/Learning Path/Progress/More); content is not hidden behind it (bottom scroll reserve) | | | |
-| TC-0487 | With the bottom bar: the top hamburger menu still works | | | |
-| TC-0489 | Back to "Top": the bar disappears immediately; the choice survives a reload | | | |
-
-### TS-0064 Header on Phone: Menu Button and Logo Stay with Many Badges (#3123)
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0490 | Phone (375 and 430 px wide, e.g. iPhone 14 Pro Max) with due reviews, one available set update and XP: open the Dashboard. The menu button top left keeps its full width (no thin sliver) and the logo next to it is visible | | | |
-| TC-0491 | On the phone the badges show only the number next to the icon ("718" instead of "718 due", "1" instead of "1 updates"); the tooltip and the screen-reader name still carry the full text | | | |
-| TC-0492 | When the badges no longer fit beside the menu button and the logo they wrap right-aligned onto a second line; nothing is cut off and the page does not scroll sideways | | | |
-| TC-0493 | Desktop from 1280 px: the header stays a single line, also at 1280 px with reviews due (#3339): both badge icons at full size, the XP badge on two lines ("Level 2" / "100 XP"). Below 1536 px the badges show only the number, from 1536 px the full text | | | |
-| TC-0924 | Tablet and narrow laptop (between 769 and 1279 px, e.g. 1024 px or an iPad in landscape, #3355): a menu button at the top instead of the link row; the menu opens the navigation as a drop-down list, nothing runs past the right edge and the page does not scroll sideways | | | |
 
 ## 4. Reporting Results
 

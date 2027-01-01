@@ -22,6 +22,7 @@ import {
   useContentQualityCheck,
   type QualityCardMeta,
 } from "../../../hooks/content/useContentQualityCheck";
+import { cardFieldLabel } from "../../../lib/content/validation/card-field-label";
 import type { QualityReport } from "../../../lib/content-quality";
 import type { ContentSetEntry } from "../../../storage/types";
 
@@ -55,7 +56,10 @@ function buildItems(
     return item;
   };
   const push = (cardId: string, issue: ValidationReportIssue) =>
-    ensure(cardId).issues.push(issue);
+    ensure(cardId).issues.push({
+      ...issue,
+      field: cardFieldLabel(t, issue.field),
+    });
 
   for (const f of report.accents) {
     push(f.card_id, {

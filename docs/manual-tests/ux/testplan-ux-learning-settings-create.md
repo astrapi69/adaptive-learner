@@ -196,36 +196,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 |----|---------|---------------------|----|-----|
 | TC-0456 | **[MOBILE] VoiceOver nennt den Namen jedes Auswahlfelds ([#2037](https://github.com/astrapi69/adaptive-learner/issues/2037))**<br>VoiceOver liest am iPhone vor, was unter dem Finger liegt. Ein- und ausschalten geht mit „Hey Siri, VoiceOver ein“ und „VoiceOver aus“.<br>Du brauchst: ein iPhone.<br>1. „Inhalte“ > „Erstellen“ öffnen und VoiceOver einschalten.<br>2. Mit einem Finger nach rechts wischen, bis du bei „Bereich“, „Gelernte Sprache“, „Deine Sprache“ und „Niveau“ angekommen bist. | zu 2: Du hörst jedes Mal den Namen des Felds und den gewählten Wert, zum Beispiel „Niveau“ und „A1“. Hörst du nur den Wert, ist es ein BUG.<br>Automatisiert: `e2e/dexie/select-a11y.spec.ts` (jedes Feld hat einen Namen).<br>Nur von Hand: was VoiceOver wirklich sagt. | | |
 
-### TS-0057 Ungültige Lektion: freundliche Fehlermeldung (#1808 / #1824)
-
-> TC-0458, TC-0459 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0457 | Deutsche Umlaut-Karten (`währung`, `präsenz`) laden korrekt | App akzeptiert Unicode-Kleinbuchstaben in Karten-ids/-tags, #1808 | | |
-
-### TS-0058 Diagnose-Sonde: Settings-Schalter + Protokoll (#2782)
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0460 | Einstellungen > Diagnose & Support: Schalter „Tipp- und Viewport-Sonde" einschalten | die Mess-Leiste erscheint SOFORT oben (ohne Neuladen); ausschalten entfernt sie sofort | | |
-| TC-0461 | Mit aktiver Sonde: irgendwo tippen, dann in den Einstellungen „Protokoll kopieren" | die Zwischenablage enthält den Eintrag (Zeile mit `tap` und `deltaY=`); der Zähler daneben zeigt > 0 aufgezeichnete Ereignisse | | |
-| TC-0462 | Seite neu laden | der Zähler bleibt erhalten (Protokoll überlebt Reload); „Protokoll leeren" setzt ihn auf 0 | | |
-| TC-0463 | `?vvdiag=1` an die URL angehängt aktiviert dieselbe Sonde | der Settings-Schalter zeigt danach AN (ein gemeinsames Flag) | | |
-| TC-0464 | „Mess-Leiste anzeigen" AUS | die Leiste verschwindet sofort, Kopfbereich/Menü sind wieder frei - aber neue Taps erhöhen weiterhin den Protokoll-Zähler (Aufzeichnung läuft unsichtbar weiter, #2785) | | |
-
-### TS-0059 KI-Prüfung: Vorschläge übernehmen (AIV-07, #3060)
-
-> TC-0470 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0465 | Browser-Modus mit konfiguriertem KI-Schlüssel, eigene Lektion (Inhalte > Meine Inhalte) mit einem absichtlichen Fehler auf einer Karte (z. B. „casa" statt „la casa"); „Mit KI prüfen" ausführen | der Bericht listet die Karte, die Fußzeile trägt den Knopf „Vorschläge übernehmen" | | |
-| TC-0466 | „Vorschläge übernehmen": eine Tabelle mit Lektion, Karte, Feld, „Aktuell" und „Vorschlag", jede Zeile angehakt | darunter die Zahl der Hinweise ohne übernehmbaren Wert (falls vorhanden); der Bestätigen-Knopf zählt „N Felder in M Karten" | | |
-| TC-0467 | Eine Zeile abhaken, bestätigen | nur die angehakten Felder ändern sich (Lektion öffnen oder im Editor nachsehen), Titel, Sprachen, Niveau und Beschreibung des Sets bleiben; Toast „N Felder übernommen"; der Lernfortschritt der Lektion bleibt erhalten | | |
-| TC-0468 | Im Ergebnis „Letzte Übernahme rückgängig machen" | die Felder tragen wieder den alten Wert, Toast „Übernahme rückgängig gemacht."; der Undo-Knopf verschwindet | | |
-| TC-0469 | Dialog schließen und „Mit KI prüfen" erneut öffnen | kein gecachter Bericht mehr, die Kostenschätzung erscheint (der Bericht wurde nach der Übernahme verworfen) | | |
-
 ### TS-0060 Einstellungen > Plugins: Installierte Plugins (#3055)
 
 > TC-0474 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
@@ -237,49 +207,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 | TC-0473 | Backend stoppen, Tab neu laden | die Karte zeigt die Zeile „Plugin-Status konnte nicht gelesen werden: …" und ein Toast trägt dieselbe Meldung; die Karte „Lern-Repository" bleibt sichtbar | | |
 | TC-0936 | Karte „Lern-Repository", frische Installation: das Feld „Repository-Verzeichnis" ist leer, darunter steht „Leer lassen für den Standard: repos im Datenverzeichnis (siehe Über)", kein fester Linux-Pfad; bei 375 px bricht der Hinweis um statt abgeschnitten zu werden (#3451) | | | |
 | TC-0937 | Desktop-App, Git-Persistenz an, Feld leer lassen, speichern, auf der Lern-Repository-Seite „In Git speichern" | Toast „In Git gespeichert: <Commit>"; auf der Platte liegt der Ordner „repos/<Projekt-ID>/" mit README.md unterhalb des Datenverzeichnisses, das Einstellungen > Über zeigt; ein eingetragener eigener Pfad gewinnt weiterhin | | |
-
-### TS-0061 Diagnose-Sonde: Fehltipp-Markierung + Aktionen (#3043)
-
-> TC-0476 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0475 | Sonde AN, Mess-Leiste sichtbar: die Leiste zeigt neben „Werte kopieren" und „Details" den Knopf „Daneben!" | | | |
-| TC-0477 | Auf einer Lektionsseite eine Antwort-Kachel antippen | die `actions`-Sektion bekommt eine `click`-Zeile mit `target=`, `downTarget=` und `mismatch=0`; ein Textfeld antippen ergibt zusätzlich eine `focus`-Zeile mit `top=`/`bottom=`/`vis=` | | |
-| TC-0478 | Die letzte Tipp-Zeile der Leiste trägt zusätzlich `hit=`, `above1=`, `above2=`, `pageY=`, `screenY=`, `hdrTop=`, `ftrBot=`, `room=` und `focusTop=`/`focusBot=`/`focusVis=` | in den Einstellungen „Protokoll kopieren" liefert dieselben Felder plus die `click`-/`focus`-/`mark`-Einträge | | |
-
-### TS-0062 Sticky-Knopf für die Mess-Leiste (#2799)
-
-> TC-0484 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0479 | Einstellungen > Diagnose & Support: „Sticky-Knopf für die Mess-Leiste" einschalten (Sonde muss AN sein) | ein runder schwebender Knopf erscheint SOFORT unten links | | |
-| TC-0480 | Knopf antippen | die Mess-Leiste verschwindet (genau wie „Mess-Leiste anzeigen" AUS); erneut antippen: sie erscheint wieder - der Settings-Schalter „Mess-Leiste anzeigen" spiegelt jeden Tipp (ein gemeinsames Flag) | | |
-| TC-0481 | Unter dem Schalter erscheint die Positionswahl (4 Ecken) | „Oben rechts" wählen - der Knopf springt sofort in die Ecke; Standard ist „Unten links" | | |
-| TC-0482 | Tipps AUF den Knopf tauchen NICHT im Diagnose-Protokoll auf | der Zähler in den Einstellungen bleibt beim Umschalten stehen | | |
-| TC-0483 | Mit aktiver unterer Tab-Leiste (#2786): der Knopf in einer unteren Ecke schwebt ÜBER der Tab-Leiste | verdeckt keine Tabs | | |
-
-### TS-0063 Menüposition mobil: untere Tab-Leiste als Option (#2786)
-
-> TC-0488 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0485 | Einstellungen > Allgemein > Oberfläche: „Menüposition (mobil)" steht auf „Oben (Menü-Knopf)" (Standard) | KEINE untere Leiste | | |
-| TC-0486 | „Unten (Tab-Leiste)" wählen | die Leiste erscheint SOFORT unten (Lernen/Inhalte/Lernpfad/Fortschritt/Mehr); Inhalt wird nicht von ihr verdeckt (Scroll-Reserve unten) | | |
-| TC-0487 | Mit unterer Leiste: Hamburger-Menü oben funktioniert weiterhin | | | |
-| TC-0489 | Zurück auf „Oben": Leiste verschwindet sofort | Einstellung übersteht einen Reload | | |
-
-### TS-0064 Kopfzeile am Telefon: Menü-Knopf und Logo bleiben bei vielen Abzeichen (#3123)
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0490 | Telefon (375 und 430 px breit, z. B. iPhone 14 Pro Max) mit fälligen Wiederholungen, einer verfügbaren Set-Aktualisierung und XP: Dashboard öffnen | Der Menü-Knopf oben links hat seine volle Breite (kein schmaler Strich) und das Logo daneben ist sichtbar | | |
-| TC-0491 | Die Abzeichen zeigen am Telefon nur die Zahl neben dem Symbol („718" statt „718 fällig", „1" statt „1 Aktualisierungen") | Tooltip bzw. Vorlesen nennt weiterhin den vollen Text | | |
-| TC-0492 | Passen die Abzeichen nicht mehr neben Menü-Knopf und Logo, brechen sie rechtsbündig in eine zweite Zeile um | nichts wird abgeschnitten, die Seite scrollt nicht seitlich | | |
-| TC-0493 | Desktop ab 1280 px: Kopfzeile einzeilig, auch bei 1280 px mit fälligen Wiederholungen (#3339) | beide Abzeichen-Symbole in voller Größe, die XP-Anzeige zweizeilig („Stufe 2" / „100 XP"). Unter 1536 px zeigen die Abzeichen nur die Zahl, ab 1536 px den vollen Text | | |
-| TC-0924 | Tablet und schmaler Laptop (zwischen 769 und 1279 px, z. B. 1024 px oder iPad quer, #3355): oben Menü-Knopf statt Link-Leiste | das Menü öffnet die Navigation als Ausklapp-Liste, nichts ragt über den rechten Rand, die Seite scrollt nicht seitlich | | |
 
 ## 4. Ergebnisse melden
 
