@@ -11,8 +11,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { Button } from "@/components/ui/button";
-
+import NextRoundButton, { type TicketRound } from "./NextRoundButton";
 import { useI18n } from "../../hooks/ui/useI18n";
 import {
   SIMON_PAD_COUNT,
@@ -42,9 +41,11 @@ const PAD_CLASSES = [
 export interface SimonGameProps {
   /** Winning sequence length (already clamped by the pref). */
   target: number;
+  /** Set while the round was paid with a ticket (#4447). */
+  ticketRound?: TicketRound;
 }
 
-export default function SimonGame({ target }: SimonGameProps) {
+export default function SimonGame({ target, ticketRound }: SimonGameProps) {
   const { t } = useI18n();
   const [game, setGame] = useState<SimonState>(() =>
     initialSimon(target, Math.random),
@@ -155,15 +156,11 @@ export default function SimonGame({ target }: SimonGameProps) {
 
       {(game.phase === "won" || game.phase === "lost") && (
         <div className="flex flex-wrap gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={restart}
-            data-testid="arcade-simon-restart"
-          >
-            {t("arcade.restart", "Restart")}
-          </Button>
+          <NextRoundButton
+            ticketRound={ticketRound}
+            onStart={restart}
+            testId="arcade-simon-restart"
+          />
         </div>
       )}
     </div>

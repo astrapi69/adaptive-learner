@@ -160,6 +160,9 @@ export async function mirrorUserData(
  * (a restore / future sync brought it); otherwise an existing localStorage
  * value seeds Dexie. No-op outside Dexie mode.
  *
+ * The app is in use while this runs: a key that changed during its own read
+ * is left alone, the change has been mirrored and ``row`` is older (#4454).
+ *
  * @param keys - Override the managed-key list (tests). Defaults to
  *   {@link MANAGED_USER_DATA_KEYS}.
  */
@@ -175,8 +178,10 @@ export async function syncUserDataAtBoot(
   }
   for (const key of keys) {
     try {
+      const before = readLocal(key);
       const row = await db.userData.get(key);
       const lsVal = readLocal(key);
+      if (lsVal !== before) continue;
       if (row) {
         if (lsVal !== row.value) writeLocal(key, row.value);
       } else if (lsVal !== null) {

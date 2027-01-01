@@ -8,8 +8,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { Button } from "@/components/ui/button";
-
+import NextRoundButton, { type TicketRound } from "./NextRoundButton";
 import { useI18n } from "../../hooks/ui/useI18n";
 import {
   aiMove,
@@ -21,7 +20,14 @@ import {
 /** The "app is thinking" beat before the AI reply lands. */
 const AI_DELAY_MS = 450;
 
-export default function TicTacToeGame() {
+export interface TicTacToeGameProps {
+  /** Set while the round was paid with a ticket (#4447). */
+  ticketRound?: TicketRound;
+}
+
+export default function TicTacToeGame({
+  ticketRound,
+}: TicTacToeGameProps = {}) {
   const { t } = useI18n();
   const [game, setGame] = useState<TttState>(() => initialTtt());
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -93,15 +99,11 @@ export default function TicTacToeGame() {
 
       {game.outcome !== "playing" && (
         <div className="flex flex-wrap gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => setGame(initialTtt())}
-            data-testid="arcade-ttt-restart"
-          >
-            {t("arcade.restart", "Restart")}
-          </Button>
+          <NextRoundButton
+            ticketRound={ticketRound}
+            onStart={() => setGame(initialTtt())}
+            testId="arcade-ttt-restart"
+          />
         </div>
       )}
     </div>

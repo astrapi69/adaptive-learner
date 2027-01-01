@@ -33,8 +33,24 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0117 | The tiles of a matching exercise have the same height, row by row | `e2e/dexie/exercise-types.spec.ts` :: `TC-0117, TC-0124: matching rows and picture tiles have the same height, however long a label is` |
 | TC-0119 | In matching, the left column keeps the lesson order, also in the solution, and only the right one is shuffled (#2882, #2872) | `frontend/src/components/exercises/renderers/matching/MatchingExercise.shuffle.test.tsx` :: `keeps the left column in authored order on every mount (#2882)`<br>`frontend/src/components/exercises/renderers/matching/MatchingExercise.shuffle.test.tsx` :: `does not pin the first-authored right item to a fixed display position`<br>`frontend/src/components/exercises/renderers/matching/MatchingExercise.shuffle.test.tsx` :: `keeps the displayed left order in the solve view (#2872)` |
+| TC-0120 | The correction of word tiles shows the words with spaces between them | `e2e/dexie/exercise-types.spec.ts` :: `TC-0120, TC-0121: a wrong sentence is corrected with its spaces, a right one stays on the page` |
+| TC-0121 | A correctly built sentence stays on the page, with the success message and the next button (#2494) | `e2e/dexie/exercise-types.spec.ts` :: `TC-0120, TC-0121: a wrong sentence is corrected with its spaces, a right one stays on the page` |
+| TC-0123 | A chosen wrong option that is close to the answer is wrong, also in the review; one typo is accepted only when typing (#3167) | `e2e/dexie/exercise-types.spec.ts` :: `TC-0123, TC-0925: a chosen near miss is wrong, a typed one is not, and capitals count only where the exercise says so` |
+| TC-0124 | The tiles of a picture choice have the same height | `e2e/dexie/exercise-types.spec.ts` :: `TC-0117, TC-0124: matching rows and picture tiles have the same height, however long a label is` |
+| TC-0125 | Picture choice, graded quiz and reading comprehension mix their options, keep the order when opened again and grade by content (#2317) | `e2e/dexie/exercise-types.spec.ts` :: `TC-0125: the options are mixed, and keep their order when the exercise is opened again`<br>`frontend/src/components/exercises/renderers/picture-choice/PictureChoiceExercise.test.tsx` :: `does not place the correct tile at the same display position across many exercises`<br>`frontend/src/components/exercises/renderers/picture-choice/PictureChoiceExercise.test.tsx` :: `grades by content, not display position, after shuffling` |
+| TC-0126 | Matching mixes the right column, word tiles mix the bank; the order stays while the exercise is open, and grading follows the content (#2371, #2372, #2882) | `frontend/src/components/exercises/renderers/matching/MatchingExercise.shuffle.test.tsx` :: `does not pin the first-authored right item to a fixed display position`<br>`frontend/src/components/exercises/renderers/matching/MatchingExercise.shuffle.test.tsx` :: `keeps the left column in authored order on every mount (#2882)`<br>`frontend/src/components/exercises/renderers/matching/MatchingExercise.shuffle.test.tsx` :: `keeps both column orders stable across re-renders within one mount`<br>`frontend/src/components/exercises/renderers/matching/MatchingExercise.shuffle.test.tsx` :: `grades by pair identity, untouched by display order`<br>`frontend/src/components/exercises/renderers/word-tiles/useWordTilesDnd.shuffle.test.ts` :: `does not pin the first solution tile to a fixed display position` |
+| TC-0127 | Matching has no hint button; free text, cloze and word tiles keep theirs (#2443) | `e2e/dexie/exercise-types.spec.ts` :: `TC-0127, TC-0128: matching offers no hint; the other types offer one paid hint, the author's words first` |
+| TC-0128 | One hint button per exercise: the author's hint first, each step paid with XP, none after the check and none in an exam (#3168) | `e2e/dexie/exercise-types.spec.ts` :: `TC-0127, TC-0128: matching offers no hint; the other types offer one paid hint, the author's words first`<br>`frontend/src/components/exercises/renderers/audio-tiles/AudioTilesExercise.test.tsx` :: `routes the authored hint through the XP button` |
+| TC-0129 | The explanation is open after a wrong answer and folded after a right one, follows the setting and never shows in an exam (#2991) | `e2e/dexie/exercise-types.spec.ts` :: `TC-0129: the explanation opens after a wrong answer, folds after a right one, follows the setting and stays out of an exam`<br>`e2e/dexie/exercise-explanation.spec.ts` :: `the review preference hides the explanation live` |
+| TC-0130 | Matching in a knowledge set has no translation subtitle and no column titles; a language set keeps them (#2392) | `frontend/src/components/exercises/renderers/matching/MatchingExercise.test.tsx` :: `omits the term/definition subtitle + column labels for a knowledge domain (#2392)`<br>`frontend/src/components/exercises/renderers/matching/MatchingExercise.test.tsx` :: `treats source==target as knowledge and drops the definition label (#2392)`<br>`frontend/src/components/exercises/renderers/matching/MatchingExercise.test.tsx` :: `keeps the direction subtitle for a language exercise (regression, #2392)` |
+| TC-0132 | A word wider than its tile wraps inside the frame at 375 px, before and after the check, hyphenated in the language of the content (#3174) | `e2e/dexie/exercise-types.spec.ts` :: `TC-0132: a word wider than its tile wraps inside the frame, before and after the check, in the language of the content` |
+| TC-0133 | The difficulty badge shows only when the card has a difficulty, for every exercise type, readable in all themes (#1693) | `e2e/dexie/exercise-types.spec.ts` :: `TC-0133: only an exercise whose card has a difficulty shows the badge, readable in every theme`<br>`frontend/src/components/exercises/shared/ExerciseDifficultyBadge.test.tsx` :: `reproduction: a valid level renders a labelled badge` |
 | TC-0912 | A toast during a lesson sits above the footer and closes on a tap (#3235) | `e2e/dexie/toast-above-run-footer.spec.ts` :: `a toast raised during a run does not cover the footer, and a tap closes it`<br>`e2e/dexie/toast-above-run-footer.spec.ts` :: `outside a run the container keeps its app-wide shape`<br>`frontend/src/components/feedback/AppToastContainer.test.tsx` :: `keeps the app-wide shape outside a run: bottom-right, no tap-to-close, no lift` |
+| TC-0915 | The footer of a phone counts the pairs next to "Check", in the lesson, review, shuffled and endless runs (#3237) | `e2e/dexie/exercise-types.spec.ts` :: `TC-0915, TC-0949: the footer counts the pairs, and pairing again moves or swaps a pair without losing one`<br>`e2e/dexie/exercise-types.spec.ts` :: `TC-0915: the shuffled, endless and review runs count the pairs in the footer too` |
+| TC-0925 | Capitals count only in a free-text exercise that asks for them; a typo keeps its tolerance (learn-content-engine#242) | `e2e/dexie/exercise-types.spec.ts` :: `TC-0123, TC-0925: a chosen near miss is wrong, a typed one is not, and capitals count only where the exercise says so`<br>`frontend/src/lib/exercises/grading/free-text-grading.test.ts` :: `with it, a typo in the right case keeps its tolerance` |
+| TC-0949 | Tapping a paired tile only selects it; pairing it again moves the pair or swaps two, and no pair is lost (#3237) | `e2e/dexie/exercise-types.spec.ts` :: `TC-0915, TC-0949: the footer counts the pairs, and pairing again moves or swaps a pair without losing one`<br>`frontend/src/components/exercises/renderers/matching/MatchingExercise.test.tsx` :: `re-pairs from the right column the same way` |
 
 ### Test Mode (preview build, #2319) (TS-0022)
 
@@ -51,11 +67,15 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC-0144 | Mentor notes are still there after a reload and after reopening the lesson (#2768) | `frontend/src/lib/lesson/mentor-notes-store.test.ts` :: `stores a note and reads it back after a 'reload'`<br>`frontend/src/components/lesson/mentor/LessonMentorNote.test.tsx` :: `prefills an existing note and can remove it` |
 | TC-0146 | Downloaded and analysis lessons show no mentor notes (#2768) | `frontend/src/components/lesson/mentor/LessonMentorNote.test.tsx` :: `renders nothing for a $label`<br>`frontend/src/pages/lesson/Lesson.test.tsx` :: `mounts no mentor-note control for a downloaded lesson (#2768)`<br>`frontend/src/components/lesson/summary/MentorNotesSummary.test.tsx` :: `renders nothing for a non-own set even with a stray note`<br>`frontend/src/components/create-lesson/MentorNotesEditPanel.test.tsx` :: `renders nothing without notes and for non-own sets` |
 | TC-0150 | Exam mode hides the aids, shows the result at the end and gives 1.5x XP (#1007) | `frontend/src/hooks/lesson/modes/useLessonMode.test.tsx` :: `hides the hint button in exam mode but shows it in practice`<br>`frontend/src/hooks/lesson/modes/useLessonMode.test.tsx` :: `hides the word-tiles My-answer / Solution toggle in exam mode`<br>`frontend/src/pages/lesson/Lesson.test.tsx` :: `exam renders ONE submit-and-advance button, forward-only, and it submits + advances`<br>`frontend/src/components/lesson/summary/LessonSummary.exam.test.tsx` :: `marks a passing run (>= 60%) as passed in exam mode (#1007 Phase 2)`<br>`frontend/src/storage/gamification/lesson-xp-dexie.test.ts` :: `exam mode ignores corrections (first-pass result stands)`<br>`plugins/adaptive-learner-plugin-gamification/tests/test_xp_service.py` :: `test_lesson_xp_exam_multiplier_scales_award` |
+| TC-0153 | Reverse mode swaps the matching columns and asks a cloze for another gap; the reversed answer is graded (#4458) | `e2e/dexie/exercise-types.spec.ts` :: `TC-0153: the reverse mode swaps the matching columns and asks for another gap, and grades the reversed answer` |
 | TC-0154 | Shuffle mode mixes exercises from different lessons | `frontend/src/lib/shuffle/shuffle-lesson.test.ts` :: `pools exercises from every lesson and drops theory steps`<br>`frontend/src/lib/shuffle/shuffle-lesson.test.ts` :: `never places more than 3 consecutive from the same lesson` |
 | TC-0156 | Endless mode: Enter on the completion screen goes to the dashboard (#1864) | `frontend/src/pages/lesson/EndlessLesson.enter-summary.test.tsx` :: `auto-focuses the sole 'Back to Dashboard' button so Enter exits` |
 | TC-0157 | Error replay: Enter on the completion screen returns to the lesson (#1864) | `frontend/src/pages/lesson/ErrorReplayLesson.test.tsx` :: `all-corrected summary auto-focuses the sole 'Back to lesson' button so Enter returns to the lesson (#1864)` |
 | TC-0158 | On the summary Enter starts the next lesson and not another card (#1943, #4360) | `frontend/src/components/lesson/summary/LessonSummary.enter.test.tsx` :: `starts the next lesson with the default settings`<br>`e2e/dexie/lesson-complete-on-summary.spec.ts` :: `Enter on the summary starts the next lesson with the default settings (#4360)`<br>`e2e/dexie/lesson-complete-on-summary.spec.ts` :: `going on with Next lesson leaves the finished lesson completed, with XP and in the set view`<br>`frontend/src/components/lesson/summary/NextStepSuggestions.test.tsx` :: `Enter picks the PRIMARY card, not a secondary one` |
 | TC-0159 | After the last lesson of a set, Enter on the summary does nothing (#1943) | `frontend/src/components/lesson/summary/NextStepSuggestions.test.tsx` :: `last lesson without a next card: Enter does nothing, no error` |
+| TC-0160 | Redoing mistakes asks only the wrong pairs, with at least two pairs on the board (#1874) | `e2e/dexie/exercise-types.spec.ts` :: `TC-0160, TC-0161, TC-0162: redoing mistakes asks the wrong pairs only, all pairs once the setting says so`<br>`frontend/src/lib/lesson/error-replay.test.ts` :: `4 pairs, 1 wrong` |
+| TC-0161 | The setting "Retry errors" switches between all pairs and only the wrong ones | `e2e/dexie/exercise-types.spec.ts` :: `TC-0160, TC-0161, TC-0162: redoing mistakes asks the wrong pairs only, all pairs once the setting says so` |
+| TC-0162 | Free text and cloze are asked again only where they were wrong | `e2e/dexie/exercise-types.spec.ts` :: `TC-0160, TC-0161, TC-0162: redoing mistakes asks the wrong pairs only, all pairs once the setting says so`<br>`frontend/src/lib/lesson/error-replay.test.ts` :: `free-text / cloze pass through unchanged (regression)` |
 
 ### Game Mode (#2844) (TS-0024)
 
@@ -86,7 +106,11 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0180 | The game mode details show the companion in five colours with a hint (#2861) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0180, TC-0181, TC-0182, TC-0184: five variants say how they unlock, a choice stays, and gold costs 250 XP with a second click` |
+| TC-0181 | A new learner can choose only the first colour, the others say what they need (#2861) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0180, TC-0181, TC-0182, TC-0184: five variants say how they unlock, a choice stays, and gold costs 250 XP with a second click` |
+| TC-0182 | From level 3 on the second colour can be chosen, and the choice stays after a reload (#2861) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0180, TC-0181, TC-0182, TC-0184: five variants say how they unlock, a choice stays, and gold costs 250 XP with a second click` |
 | TC-0183 | Switching the variant recolours the figure in the open lesson at once (#2861) | `frontend/src/components/lesson/mascot/LessonMascot.test.tsx` :: `re-renders live when the variant changes (#2861)` |
+| TC-0184 | Gold costs 250 XP with a second click, is chosen at once and stays (#2861) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0180, TC-0181, TC-0182, TC-0184: five variants say how they unlock, a choice stays, and gold costs 250 XP with a second click` |
 
 ### Game Mode Sounds (#2875) (TS-0027)
 
@@ -136,21 +160,33 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC | What is checked | Test |
 |----|----|----|
 | TC-0210 | The arcade starts on and its number fields keep to their limits (#2959, #2887) | `frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `renders the switch ON by default with editable snake/memory/simon fields`<br>`frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `disabling persists and disables the number inputs`<br>`frontend/src/lib/learning/playful/playfulArcadePref.test.ts` :: `clamps: %s` |
+| TC-0211 | The dashboard card opens the arcade; with a switch off, card and page name that switch and link to the settings (#2887, #3216) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0211: the dashboard card and the notice name the switch that is off` |
 | TC-0212 | Learning memory uses downloaded sets, preselects the last learned one and counts the tries (#2887, #2899) | `frontend/src/pages/arcade/MemoryGame.test.tsx` :: `loads cached sets only and renders two cards per pair`<br>`frontend/src/pages/arcade/MemoryGame.test.tsx` :: `preselects the most recently learned cached set, not the first`<br>`frontend/src/pages/arcade/MemoryGame.test.tsx` :: `an anonymous run keeps the first cached set`<br>`frontend/src/pages/arcade/MemoryGame.test.tsx` :: `revealing a pair locks it and advances the progress`<br>`frontend/src/pages/arcade/MemoryGame.test.tsx` :: `matching every pair shows the win message with the try count`<br>`frontend/src/lib/arcade/memory.test.ts` :: `a mismatch stays visible until the next reveal clears it` |
+| TC-0213 | Snake costs 200 XP with a second click, stays locked with too few XP and stays open after a reload (#2887) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0213, TC-0217, TC-0221: the locked games cost 100, 200 and 300 XP, paid with a second click, or one ticket for a round` |
+| TC-0214 | Snake obeys arrows, letters and swipes; pause holds it, food makes it longer, a wall or the end of the time ends the round, and the best score stays (#2887) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0214, TC-0215: arrows, letters and swipes steer, pause holds the clock, food grows, walls and time end the round, the best score stays, no XP` |
+| TC-0215 | A won round of Snake gives no XP (#2887) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0214, TC-0215: arrows, letters and swipes steer, pause holds the clock, food grows, walls and time end the round, the best score stays, no XP` |
+| TC-0216 | With reduced motion neither Snake nor the memory game animates (#2887) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0216: with reduced motion neither game moves a card or a field` |
 
 ### Arcade: TicTacToe (#2906, 100-XP unlock) (TS-0032)
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0217 | Tic-tac-toe stands between the memory game and Snake and costs 100 XP, or a ticket (#2906) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0213, TC-0217, TC-0221: the locked games cost 100, 200 and 300 XP, paid with a second click, or one ticket for a round` |
 | TC-0218 | In tic-tac-toe the app places its O after a short pause and taken cells are locked (#2906) | `frontend/src/pages/arcade/TicTacToeGame.test.tsx` :: `places X, shows the thinking beat, then the AI's O lands`<br>`frontend/src/pages/arcade/TicTacToeGame.test.tsx` :: `occupied cells and the AI turn are disabled` |
+| TC-0219 | The app can be beaten, and the winning row is marked (#2906) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0219, TC-0220: it can be won, lost and drawn, ends with a restart and gives no XP` |
+| TC-0220 | A lost or drawn round ends with a restart, and no round gives XP (#2906) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0219, TC-0220: it can be won, lost and drawn, ends with a restart and gives no XP` |
 
 ### Arcade: Simon (#2907, 300-XP unlock) (TS-0033)
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0221 | Simon stands after Snake and costs 300 XP, or a ticket (#2907) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0213, TC-0217, TC-0221: the locked games cost 100, 200 and 300 XP, paid with a second click, or one ticket for a round` |
 | TC-0222 | The color game first shows the sequence field by field and then enables the fields | `frontend/src/pages/arcade/SimonGame.test.tsx` :: `plays the sequence back, then the right pad wins at the target`<br>`frontend/src/lib/arcade/simon.test.ts` :: `plays a longer sequence pad by pad before the input opens` |
 | TC-0223 | A correct input extends the color sequence by one field and replays it | `frontend/src/pages/arcade/SimonGame.test.tsx` :: `a completed round grows the sequence and replays it`<br>`frontend/src/lib/arcade/simon.test.ts` :: `extends the sequence with the injected rand after a full round` |
+| TC-0224 | A wrong field ends the round with the reached length, the target length wins, without XP (#2907) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0224, TC-0227: a wrong field ends with the reached length, the target length wins, without XP and without movement` |
+| TC-0225 | Each field has its own tone with sounds on, and none with sounds off (#2907) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0225: each field has its own tone when sounds are on, and none when they are off` |
 | TC-0226 | The Simon target length stays between 5 and 15 and is locked without the arcade (#2959) | `frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `clamps and persists the number settings`<br>`frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `disabling persists and disables the number inputs`<br>`frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `renders the switch ON by default with editable snake/memory/simon fields`<br>`frontend/src/lib/learning/playful/playfulArcadePref.test.ts` :: `clamps: %s` |
+| TC-0227 | With reduced motion a field changes without growing (#2907) | `e2e/dexie/arcade-games.spec.ts` :: `TC-0224, TC-0227: a wrong field ends with the reached length, the target length wins, without XP and without movement` |
 
 ### Blitz Rounds (#2888, default on, only in game mode) (TS-0034)
 
@@ -158,9 +194,12 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 |----|----|----|
 | TC-0228 | Special rounds start on and the card count stays between 5 and 20 (#2959, #2888) | `frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `renders the switch ON by default with an editable card count of 10`<br>`frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `disabling persists and disables the card-count input`<br>`frontend/src/lib/learning/playful/playfulSpecialRoundsPref.test.ts` :: `clamps the card count: %s` |
 | TC-0229 | The flash round is visible but locked until every lesson of the set has a star (#2888) | `frontend/src/components/content/FlashRoundCard.test.tsx` :: `stays visible-but-locked while the set is unfinished`<br>`frontend/src/lib/flash-round/flash-round.test.ts` :: `stays locked when %s` |
+| TC-0230 | The flash round starts with the most missed word and carries its own title; the ring runs out without grading and breaks the streak (#2888) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0230, TC-0231: the flash round starts with the most missed word, its ring runs out without grading, and it leads back to the set`<br>`frontend/src/hooks/lesson/useLessonCountdown.test.tsx` :: `emits exactly ONE wrong-answer celebration on expiry and stops` |
+| TC-0231 | The flash round leads back to the set, not to a lesson (#2888) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0230, TC-0231: the flash round starts with the most missed word, its ring runs out without grading, and it leads back to the set` |
 | TC-0232 | For a set without mistakes the flash round stays locked and says that everything is perfect (#2888) | `frontend/src/components/content/FlashRoundCard.test.tsx` :: `a perfect set (no errors) stays disabled with the perfect tooltip` |
 | TC-0233 | Without special rounds or without game mode there is no flash round card (#2888) | `frontend/src/components/content/FlashRoundCard.test.tsx` :: `renders nothing while the game mode is off`<br>`frontend/src/components/content/FlashRoundCard.test.tsx` :: `disappears when the special-rounds switch is off` |
 | TC-0234 | A plain error replay shows no countdown ring (#2888) | `frontend/src/pages/lesson/ErrorReplayLesson.test.tsx` :: `a plain replay renders no countdown ring (parity)` |
+| TC-0235 | The flash round asks only missed words, of every lesson; a right answer counts where the word was missed, wrong ones never lock the round, and no lesson progress is written (#2888, #4452) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0235: the flash round asks the missed words of every lesson, clears them where they were missed, and never locks itself` |
 
 ### Game Tickets (#2889, default on, only in game mode) (TS-0035)
 
@@ -186,9 +225,23 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 |----|----|----|
 | TC-0249 | The bonus lessons switch is on at first (#2890, #2959) | `frontend/src/components/settings/controls/motivation/playful/PlayfulArcadeBlock.test.tsx` :: `renders the switch ON by default` |
 | TC-0250 | A bonus lesson stands at the end of the lesson list with a badge | `frontend/src/pages/content/SetDeepLink.test.tsx` :: `sorts the bonus lesson last and locks it while the set is unfinished` |
+| TC-0251 | A bonus lesson of an unfinished set is locked and says what it needs (#2890) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0251, TC-0252, TC-0253, TC-0254: a bonus lesson waits for a star in every other lesson, and only in game mode` |
+| TC-0252 | With a star in every regular lesson the bonus lesson opens (#2890) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0251, TC-0252, TC-0253, TC-0254: a bonus lesson waits for a star in every other lesson, and only in game mode` |
+| TC-0253 | Without the bonus switch or without game mode a bonus lesson is a normal link (#2890) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0251, TC-0252, TC-0253, TC-0254: a bonus lesson waits for a star in every other lesson, and only in game mode` |
+| TC-0254 | "Start learning" opens the first regular lesson, never the bonus lesson (#2890) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0251, TC-0252, TC-0253, TC-0254: a bonus lesson waits for a star in every other lesson, and only in game mode` |
 | TC-0255 | A bonus lesson that is still locked does not block the flash round (#2888, #2890) | `frontend/src/components/content/FlashRoundCard.test.tsx` :: `unlocks with every REGULAR lesson finished despite an untouched bonus file` |
 
 ## Settings and creating lessons
+
+### Playful Exercise Renderers (#2876, only with active game mode) (TS-0037)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0256 | Multiple choice shows tiles in two columns; the picked one pops, a right one hops, a wrong one shakes (#2876) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0256, TC-0257, TC-0258, TC-0259, TC-0260: game mode gives three exercises tiles and motion, and leaves their score alone` |
+| TC-0257 | The picked word hops into the gap, again after a change (#2876) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0256, TC-0257, TC-0258, TC-0259, TC-0260: game mode gives three exercises tiles and motion, and leaves their score alone` |
+| TC-0258 | A new pair pops on both tiles and hops once it is right (#2876) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0256, TC-0257, TC-0258, TC-0259, TC-0260: game mode gives three exercises tiles and motion, and leaves their score alone` |
+| TC-0259 | The same answers give the same score with and without game mode (#2876) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0256, TC-0257, TC-0258, TC-0259, TC-0260: game mode gives three exercises tiles and motion, and leaves their score alone` |
+| TC-0260 | Without game mode there are no tiles and no motion; with reduced motion the tiles stay and stand still (#2876) | `e2e/dexie/game-special-lessons.spec.ts` :: `TC-0256, TC-0257, TC-0258, TC-0259, TC-0260: game mode gives three exercises tiles and motion, and leaves their score alone` |
 
 ### Juice Package (#2874, only with active game mode) (TS-0038)
 
@@ -407,6 +460,16 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 ## Content and dashboard
 
+### Settings > Data: Cleanup Cards (#2955) (TS-0066)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0499 | The card for the lesson size stands below the offline cache, the one for paused lessons above the unconnected contents or the danger zone (#2955) | `frontend/src/pages/system/Settings.test.tsx` :: `hosts max lesson size after the cache and paused retention before orphaned data (#2955)` |
+| TC-0500 | The Learning tab ends with gamification and no longer holds the two cards (#2955) | `frontend/src/pages/system/Settings.test.tsx` :: `hosts max lesson size after the cache and paused retention before orphaned data (#2955)`<br>`frontend/src/pages/system/Settings.test.tsx` :: `orders the Learning-tab sections causally (profile first, gamification last) (#1459)` |
+| TC-0501 | Steps per part and the time for paused lessons keep their value after a reload | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0501, TC-0502: the lesson size and the time for paused lessons keep their value` |
+| TC-0502 | The same in browser mode | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0501, TC-0502: the lesson size and the time for paused lessons keep their value` |
+| TC-0916 | After the chosen time a paused lesson leaves the dashboard card, but resumes at its step with its answers (#3360) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0916: an old paused lesson leaves the dashboard card but resumes with its answers` |
+
 ### Position + Navigation in Set (#2793) (TS-0067)
 
 | TC | What is checked | Test |
@@ -420,13 +483,23 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0511 | The card after the last lesson offers “View review” first and “View set” beside it (section “next steps” switched on) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0511, TC-0512, TC-0514, TC-0516: the last lesson leads to the review of the set, which counts the mistakes and leads on` |
+| TC-0512 | The review shows the four figures, the mistakes per lesson and per type, and each weak spot with the wrong answer | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0511, TC-0512, TC-0514, TC-0516: the last lesson leads to the review of the set, which counts the mistakes and leads on` |
 | TC-0513 | The set review counts only elements with an uncleared mistake as open (#3166) | `frontend/src/lib/statistics/set-review.test.ts` :: `counts an element as open only while it has an error and is not mastered`<br>`frontend/src/lib/statistics/set-review.test.ts` :: `closes an open element once the SRS marks it mastered`<br>`frontend/src/components/progress/ReviewReport.test.tsx` :: `renders Still open from the aggregate's elementsOpen instead of re-deriving it (#3166)` |
+| TC-0514 | “Practise mistakes” leads to the reviews of the set, “Back to the set” to its page | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0511, TC-0512, TC-0514, TC-0516: the last lesson leads to the review of the set, which counts the mistakes and leads on` |
+| TC-0516 | The figures of the review in browser mode come from the local database | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0511, TC-0512, TC-0514, TC-0516: the last lesson leads to the review of the set, which counts the mistakes and leads on` |
 
 ### Learning Path Set: "Repeat All" Resets Results (#3170) (TS-0070)
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0517 | “Repeat all” appears for a set with results and not for an untouched one (#3170) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0517, TC-0518, TC-0520, TC-0521, TC-0522, TC-0523: resetting a finished set starts it again and keeps XP, badges and mistakes` |
+| TC-0518 | The question names the set, the number of lessons, what is reset, what stays and the average so far (#3170) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0517, TC-0518, TC-0520, TC-0521, TC-0522, TC-0523: resetting a finished set starts it again and keeps XP, badges and mistakes` |
 | TC-0519 | Cancel or Escape when resetting a set leaves its stars and progress unchanged (#3171) | `frontend/src/components/learning-path/SetDetail.reset.test.tsx` :: `opens the confirmation with the set's current average and does nothing on cancel`<br>`frontend/src/shared/feedback/ConfirmDialog.test.tsx` :: `cancels on Escape and on backdrop click` |
+| TC-0520 | Resetting reports success, opens lesson 1 and leaves the set without progress and open mistakes (#3170) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0517, TC-0518, TC-0520, TC-0521, TC-0522, TC-0523: resetting a finished set starts it again and keeps XP, badges and mistakes` |
+| TC-0521 | A set marked as completed or deferred is active again after the reset, and “Continue learning” lists it as started once a step is answered (#3170) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0517, TC-0518, TC-0520, TC-0521, TC-0522, TC-0523: resetting a finished set starts it again and keeps XP, badges and mistakes`<br>`frontend/src/lib/learning-path/reset-set-results.test.ts` :: `reactivates a set stored as %s, like the restart-set flow` |
+| TC-0522 | XP and badges are unchanged after the reset (#3170) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0517, TC-0518, TC-0520, TC-0521, TC-0522, TC-0523: resetting a finished set starts it again and keeps XP, badges and mistakes` |
+| TC-0523 | The reset writes to both storages: the browser database and the server interface (#3170) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0517, TC-0518, TC-0520, TC-0521, TC-0522, TC-0523: resetting a finished set starts it again and keeps XP, badges and mistakes`<br>`frontend/src/lib/learning-path/reset-set-results.test.ts` :: `deletes exactly the set's rows via learning-data/delete and starts a run via set-runs, nothing else` |
 
 ### Set Page: Lesson List + Progress (#2793 Stages 2-3) (TS-0071)
 
@@ -538,10 +611,21 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC-0610 | The collapsed button names the chosen language pair, and the choice is marked in the list (#2359) | `frontend/src/components/content/DiscoverPairMatrix.test.tsx` :: `summarizes the active pair on the collapsed trigger when it is present`<br>`frontend/src/pages/content/Discover.storage-modes.test.tsx` :: `offers the language-pair matrix and presets both axes on selection, in this mode (EXP-048 #2337)` |
 | TC-0612 | The "subject area" entry shows no choice of language pairs (#2337) | `frontend/src/components/content/DiscoverPairMatrix.test.tsx` :: `renders nothing in the knowledge entry` |
 
+### Set Status Remains (active/deferred/completed, both modes) (TS-0085)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0617 | A deferred set is still deferred after visiting another page (#2038) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0617, TC-0618, TC-0619, TC-0620: a set keeps its status over the menu, the back button and a new start of the app` |
+| TC-0618 | The same over the menu and over the back button of the browser (#2038) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0617, TC-0618, TC-0619, TC-0620: a set keeps its status over the menu, the back button and a new start of the app` |
+| TC-0619 | Active, deferred, completed and active again: every status survives leaving the page (#2038) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0617, TC-0618, TC-0619, TC-0620: a set keeps its status over the menu, the back button and a new start of the app` |
+| TC-0620 | The status is still there when the app is closed and opened again (#2038) | `e2e/dexie/set-status-reset.spec.ts` :: `TC-0617, TC-0618, TC-0619, TC-0620: a set keeps its status over the menu, the back button and a new start of the app` |
+
 ### Continue Learning Suggestion: Ranking and Visible Set Completion (#2123, #3020) (TS-0086)
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0622 | A set played through in order carries the tag “Set completed” with check and stars (#3020) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0622, TC-0623: a finished set says so and leads back to the last lesson played` |
+| TC-0623 | The row of a finished set leads back to the last lesson played (#3020) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0622, TC-0623: a finished set says so and leads back to the last lesson played` |
 | TC-0624 | A started set stands above a completed one in "Continue learning" (#2123, #3020) | `frontend/src/components/dashboard/ContinueLearning.test.tsx` :: `keeps a still-open set above the finished tag` |
 | TC-0625 | Of several completed sets only the most recently finished one is shown | `frontend/src/lib/content/browse/continue-learning.test.ts` :: `tags at most the most recently finished set, never an archive (#3020)`<br>`frontend/src/components/dashboard/ContinueLearning.test.tsx` :: `tags a completed set with no due reviews as finished` |
 | TC-0626 | With nothing to continue, "Continue learning" shows an empty state with a link to your own content (#2123, #3020) | `frontend/src/components/dashboard/ContinueLearning.test.tsx` :: `shows a friendly empty state when showWhenEmpty=true` |
@@ -554,13 +638,22 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0631 | Every kind of row has an X: resume, next lesson, due reviews and finished set (#3023) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0631: the rows to resume, for the next lesson and for a finished set have an X`<br>`e2e/dexie/continue-learning.spec.ts` :: `TC-0631: a row for due reviews has an X too` |
+| TC-0632 | The X removes the row at once and says that it comes back (#3023) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0632, TC-0633, TC-0634, TC-0636: the X hides the row, says it comes back, and touches nothing else` |
+| TC-0633 | The row stays away after a reload (#3023) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0632, TC-0633, TC-0634, TC-0636: the X hides the row, says it comes back, and touches nothing else` |
+| TC-0634 | Hiding a row changes neither the set nor the progress nor the review cards (#3023) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0632, TC-0633, TC-0634, TC-0636: the X hides the row, says it comes back, and touches nothing else` |
 | TC-0635 | A dismissed row comes back as soon as the set is worked on again (#3023) | `frontend/src/components/dashboard/ContinueLearning.test.tsx` :: `brings a dismissed row back when the set is touched again (#3023)`<br>`frontend/src/lib/content/browse/prefs/continue-dismissed-store.test.ts` :: `shows the row again after newer activity on the set` |
+| TC-0636 | With every row hidden the block offers a way to start (#3023) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0632, TC-0633, TC-0634, TC-0636: the X hides the row, says it comes back, and touches nothing else` |
+| TC-0637 | A hidden row stays hidden after export, deletion of all data and import (#3023) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0637: a hidden row stays hidden after export, deletion and import` |
+| TC-0638 | On a phone the X is 44 px wide and high, and a tap at its edge does not open the row (#3023) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0638: the X is 44 px wide and high and does not open the row` |
 
 ### Continue Learning: Step Counter Names Re-entry Point (#3076) (TS-0088)
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0639 | Leaving a lesson of eight steps at step 4 over the menu (#3076) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0639, TC-0641: the row names the step of eight at which the lesson goes on` |
 | TC-0640 | The resume row names the step where the lesson continues, not the number of solved exercises (#3076) | `frontend/src/components/dashboard/ContinueLearning.test.tsx` :: `names the step the resume lands on, not the number of graded exercises` |
+| TC-0641 | “Resume” lands on the step the row names (#3076) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0639, TC-0641: the row names the step of eight at which the lesson goes on` |
 
 ### Complete Lesson Without Button (#3792) (TS-0135)
 
@@ -568,7 +661,10 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 |----|----|----|
 | TC-0973 | The summary completes the lesson without a button and shows the check mark next to the heading (#3792) | `frontend/src/components/lesson/summary/LessonSummary.markComplete.test.tsx` :: `learner present: neither a completion button nor the hint`<br>`e2e/manual-automation/session2-learning-flow.spec.ts` :: `result screen: copy + save, XP gain, and header badge update` |
 | TC-0974 | A played lesson is marked as done in the set view after "Next lesson" (#3792) | `e2e/dexie/lesson-complete-on-summary.spec.ts` :: `going on with Next lesson leaves the finished lesson completed, with XP and in the set view` |
+| TC-0975 | The XP on the dashboard rise by the XP the summary shows (#3792) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0975: the XP on the dashboard rise by the XP the summary shows` |
+| TC-0976 | Leaving the summary over the logo leaves the lesson completed, neither to resume nor paused (#3792) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0976: leaving the summary over the logo leaves the lesson completed, not paused` |
 | TC-0977 | A lesson that is already completed gives no second XP when it is opened again (#3792) | `e2e/dexie/lesson-complete-on-summary.spec.ts` :: `a revisited, already completed lesson is not completed a second time` |
+| TC-0978 | Without a learner profile the summary says that nothing is saved (#3792) | `frontend/src/components/lesson/summary/LessonSummary.markComplete.test.tsx` :: `anonymous run: the reason hint is visible and there is no completion button` |
 
 ### Update Protection: No Silent Progress Loss on Set Update (#2128) (TS-0089)
 

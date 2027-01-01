@@ -16,24 +16,12 @@
 #               BOARD.md 'Waiting (external / other issue)' next to the detail
 
 issues:
-  adaptive-learner#4386:
-    summary: "topic, goal, timeframe and minutes per day cannot be changed after onboarding"
-    waits: nothing
-    detail: "The change is in #4398, not merged yet."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4398
-    checked: 2026-12-30
   adaptive-learner#4357:
     summary: "manual test plan: keep only what needs a person"
     waits: nothing
-    detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection, deleting lessons, disconnecting a source, and the set page with the lesson summary (#4430, merged 2026-12-31) are done; the other groups follow."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4430
+    detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection, deleting lessons, disconnecting a source, the set page with the lesson summary, game mode, game tickets, the arcade (#4446, merged 2026-12-31), bonus lessons, the flash round and the playful exercises (#4451, #4453, merged 2026-12-31), the exercise types and redoing mistakes are done; the other groups follow."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4453
     checked: 2026-12-31
-  adaptive-learner#4342:
-    summary: "cards in My lessons have about 200 px of empty space on a phone"
-    waits: nothing
-    detail: "The fix is in #4378, not merged yet."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4378
-    checked: 2026-12-29
   adaptive-learner#4233:
     summary: "the application layer between the UI and getStorage(), one use case at a time"
     waits: nothing
@@ -65,13 +53,6 @@ issues:
     detail: "The word bank (#4314) and the answer-form choice (#4319) are in v2.20.0, and the pilot drill is merged in the content repository (#269 there, 2026-12-31); left is a check on a real device."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/3927#issuecomment-8250890966
     checked: 2026-12-31
-  adaptive-learner#3875:
-    summary: "ER diagrams need a zoom and pan viewer instead of horizontal scroll"
-    waits: external
-    detail: "Built as draft PR #4213 (16 of 18 diagrams in a viewer). The owner accepted its one deviation on 2026-12-31; develop is merged in, a test that read the diagram's place too early is corrected, and three help-site runs on that commit are green (42 passed, 2 skipped each). It waits for his check on a device."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4213#issuecomment-8252854677
-    checked: 2026-12-31
-
   adaptive-learner#3733:
     summary: "image-size runners move to ubuntu-26.04 once it is GA"
     waits: external
@@ -128,4 +109,16 @@ issues:
     waits: external
     detail: "The 4 findings left of 32, all development only, wait for a typedoc release that accepts minimatch 11. The coverage floor decided on 2026-12-31 is merged (pull request 301 there: the measured values are thresholds that CI checks)."
     evidence: https://github.com/astrapi69/learn-content-engine/issues/298#issuecomment-8253768587
+    checked: 2026-12-31
+  adaptive-learner-content#274:
+    summary: "the content repository's LESSON-FORMAT.md differs from the template's"
+    waits: nothing
+    detail: "The pattern-drill pull request (#269 there, merged 2026-12-31) changed the copy; the same change has to go into the owner, the template."
+    evidence: https://github.com/astrapi69/adaptive-learner-content/issues/274
+    checked: 2026-12-31
+  adaptive-learner#4455:
+    summary: "flaky test: the lesson footer sits 16 px off the bottom in portrait"
+    waits: nothing
+    detail: "Red on the first try in three Dexie smoke runs, always by the same distance; the cause is not known yet."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4455
     checked: 2026-12-31

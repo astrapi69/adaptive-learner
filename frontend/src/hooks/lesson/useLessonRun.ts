@@ -60,6 +60,17 @@ export function useLessonRun({
     lessonFilename: filename,
     lessonMode,
   });
+  // #1013: one transform for the run, memoized so the exercise on the page
+  // keeps its identity across renders. ``useLesson`` keeps the original for
+  // the progress; the step ids are the same.
+  const played = useMemo(
+    () =>
+      maybeReverseLesson(
+        lessonResult.lesson,
+        configForMode(lessonMode).cardDirection,
+      ),
+    [lessonResult.lesson, lessonMode],
+  );
   const flowControl = useLessonFlowControl({
     status: lessonResult.status,
     progress: lessonResult.progress,
@@ -78,6 +89,7 @@ export function useLessonRun({
   const setContext = useLessonSetContext({ source, setId, filename });
   const lessonSource = useLessonSource({
     lesson: lessonResult,
+    played,
     flowControl,
     setContext,
     source,
@@ -115,10 +127,7 @@ export function useLessonRun({
   const tension = useLessonTension({
     playful,
     lesson: lessonResult.lesson,
-    playedLesson: maybeReverseLesson(
-      lessonResult.lesson,
-      configForMode(lessonMode).cardDirection,
-    ),
+    playedLesson: played,
     currentStepIndex: lessonResult.currentStepIndex,
     lessonMode,
     checked,
@@ -144,6 +153,7 @@ export function useLessonRun({
     checked,
     setChecked,
     lessonResult,
+    played,
     flowControl,
     sourceResult,
     learnerUserId,

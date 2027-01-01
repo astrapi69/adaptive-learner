@@ -11,6 +11,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 
+import NextRoundButton, { type TicketRound } from "./NextRoundButton";
 import { useI18n } from "../../hooks/ui/useI18n";
 import {
   SNAKE_GRID_SIZE,
@@ -57,9 +58,14 @@ function writeHighscore(score: number): void {
 export interface SnakeGameProps {
   /** Round length in seconds (already clamped by the pref). */
   seconds: number;
+  /**
+   * Set while the round was paid with a ticket (#4447): the next one is
+   * offered only once this one is over, so no stray click costs a ticket.
+   */
+  ticketRound?: TicketRound;
 }
 
-export default function SnakeGame({ seconds }: SnakeGameProps) {
+export default function SnakeGame({ seconds, ticketRound }: SnakeGameProps) {
   const { t } = useI18n();
   const [game, setGame] = useState<SnakeState>(() => initialSnake(Math.random));
   const [timeLeft, setTimeLeft] = useState(seconds);
@@ -236,15 +242,13 @@ export default function SnakeGame({ seconds }: SnakeGameProps) {
             {paused ? t("arcade.resume", "Resume") : t("arcade.pause", "Pause")}
           </Button>
         )}
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={restart}
-          data-testid="arcade-snake-restart"
-        >
-          {t("arcade.restart", "Restart")}
-        </Button>
+        {(finished || !ticketRound) && (
+          <NextRoundButton
+            ticketRound={ticketRound}
+            onStart={restart}
+            testId="arcade-snake-restart"
+          />
+        )}
       </div>
     </div>
   );

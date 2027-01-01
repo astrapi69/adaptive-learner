@@ -252,4 +252,30 @@ describe("#4139 the error replay source carries the lesson context", () => {
     const { result } = mount(null);
     expect(result.current.lessonContext).toBeUndefined();
   });
+
+  it("a flash round books each answer at the lesson it comes from (#4452)", () => {
+    const { result } = mount({
+      ...STATE,
+      // Two lessons of a set may use the same exercise id.
+      exercises: [FREE("ex-a"), FREE("ex-a")],
+      flashRound: {
+        seconds: 20,
+        backTo: "/content/set/fr-a1",
+        lessonIds: ["01.json", "02.json"],
+      },
+    });
+    expect(result.current.lessonId).toBe("01.json");
+    act(() =>
+      result.current.onStepScored?.(result.current.step!.id, graded(1)),
+    );
+    act(() => result.current.goNext());
+    expect(result.current.lessonId).toBe("02.json");
+    expect(result.current.stepAnswered).toBe(false);
+    act(() =>
+      result.current.onStepScored?.(result.current.step!.id, graded(0)),
+    );
+    act(() => result.current.retryStillWrong());
+    expect(result.current.position).toEqual({ index: 0, total: 1 });
+    expect(result.current.lessonId).toBe("02.json");
+  });
 });

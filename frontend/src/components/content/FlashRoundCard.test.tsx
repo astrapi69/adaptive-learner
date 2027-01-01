@@ -165,7 +165,10 @@ describe("FlashRoundCard", () => {
 
   it("a perfect set (no errors) stays disabled with the perfect tooltip", async () => {
     setPlayfulMode(true);
-    listErrors.mockResolvedValue([]);
+    // A word answered right the first time has a row without a mistake.
+    listErrors.mockResolvedValue([
+      { ...errorRow("e1", "ex-1"), error_count: 0, correct_streak: 1 },
+    ]);
     renderCard();
     const start = await screen.findByTestId("flash-round-start");
     await waitFor(() => expect(listErrors).toHaveBeenCalled());

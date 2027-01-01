@@ -29,30 +29,14 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0021 Exercise Types (visual check)
 
-> TC-0119, TC-0912 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0117, TC-0119, TC-0120, TC-0121, TC-0123, TC-0124, TC-0125, TC-0126, TC-0127, TC-0128, TC-0129, TC-0130, TC-0132, TC-0133, TC-0912, TC-0915, TC-0925, TC-0949 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG (Screenshot + Browser/Device) |
 |----|------|-----------------|----|-----------------------------------|
-| TC-0117 | Matching: pairs SAME height (no visual offset) | | | |
 | TC-0118 | **The four effects when a matching exercise is solved**<br>You need: the file [`zahlen-1-bis-25.csv`](../../../e2e/fixtures/import-table/zahlen-1-bis-25.csv).<br>1. Open "Content" > "Import" > "Import table", import the file and press "Play" at the set.<br>2. Go to the first exercise called "Match each word with its translation.", make several wrong pairs and press "Check".<br>3. Press "Solve" and watch.<br>4. Under "Settings" > "Learning" > "Matching exercise" choose the next "Solve animation" and repeat from step 2 with another matching exercise until "Slide", "Color", "Connect" and "Stack" have each had a turn. | after 3: With every effect you see which words belong together. The movement is calm, nothing jumps or covers the text.<br>Automated: `frontend/src/components/exercises/renderers/matching/MatchingResolution.test.tsx` (all four effects appear).<br>By hand only: whether it looks good. | | |
-| TC-0120 | Word Tiles: correction READABLE (spaces, not "TheBrainforgets...") | | | |
-| TC-0121 | Word Tiles: on a CORRECT answer the built sentence stays visible (#2494): assemble a sentence correctly and check it. The composed sentence remains shown (all green) afterwards and does NOT disappear; the success message ("Correct!") and the Continue button appear below it. iOS PWA/Standalone: run the same check on the web app icon added to the home screen. | | | |
 | TC-0122 | **The correction of a typed answer can be understood**<br>You need: the file [`zahlen-1-bis-25.csv`](../../../e2e/fixtures/import-table/zahlen-1-bis-25.csv).<br>1. Open "Content" > "Import" > "Import table", import the file and press "Play" at the set.<br>2. Go to an exercise with an input field, enter `wrong` and press "Check".<br>3. Press "Solution". | after 2: You see without an explanation what was too much in your answer and what was missing.<br>after 3: The right answer is there.<br>Automated: `frontend/src/components/exercises/renderers/free-text/FreeTextExercise.test.tsx` (the correction appears).<br>By hand only: whether a learner understands it. | | |
-| TC-0123 | Cloze, select mode (#3167): pick a distractor -> graded wrong. Open a cloze exercise with word choices whose distractors are very close to the answer (e.g. alc-programming, react-grundlagen, lesson 02 "JSX", question "Wie bettet man in JSX den Wert einer Variablen name in den Text ein?"). Pick the wrong option `<p>Hallo $name</p>` and check: result "0 of 1 correct", the picked option red, the correct option `<p>Hallo {name}</p>` green. Then pick the correct option: "All correct!". Cross-check, type mode: in a typed cloze ONE typo is still graded correct (the tolerance applies to typed answers only). Review: the same exercise in a review session, pick the wrong option -> wrong; the exercise is NOT marked mastered afterwards. | | | |
 | TC-1067 | **Play a cloze with a word bank ([#3927](https://github.com/astrapi69/adaptive-learner/issues/3927))**<br>With a word bank the words stand below the sentence, and you tap them into the blanks.<br>You need: the file [`cloze-tiles.lesson.json`](../../../e2e/fixtures/cloze-tiles.lesson.json), once on a computer, once on a phone. The lesson is in German; the words to tap are given below.<br>1. Open "Content" > "Import" > "Import Lesson", choose the file and press "Import", then "Close".<br>2. Press "Play" on "Wohin gehst du?" under "My Lessons".<br>3. Tap "geht" first, then "ins".<br>4. Tap the first blank.<br>5. Tap "gehen" and press "Check".<br>6. Press "Next". In the second sentence tap "die" first, then "der" (in lower case), and press "Check". | step 1: Before you import, the window says "Wohin gehst du? · DE · 1 lessons · 2 exercises".<br>step 2: Below two examples stands the sentence "Wir … am Samstag … Kino." with two empty blanks, and below it five words in mixed order: gehen, geht, gehst, ins, in die. "Check" is greyed out.<br>step 3: Each word jumps into the next empty blank and fades below. "Check" can be pressed now.<br>step 4: "geht" is free again, the blank is empty and "Check" is greyed out.<br>step 5: "All correct!" Both blanks are green.<br>step 6: The second sentence is "… Mann und … Sohn lesen." The first blank turns red, the second green.<br>Automated: `e2e/dexie/cloze-tiles.spec.ts` (steps 3 to 6 at three window widths), `e2e/dexie/lesson-import-export.spec.ts` (the import).<br>Manual only: whether words and blanks are easy to hit on a real phone and nothing runs off the side. | | |
-| TC-0925 | Free text with case (learn-content-engine#242): only exercises that ask for it grade case. In the set English A1 (for German speakers), lesson 03 "Artikel und Pronomen", open the exercise "Übersetze 'Ich bin Anna.' (Achte auf das große 'I'!)" and type `i am Anna` -> wrong, with the "Almost!" hint and the solution `I am Anna`. `I am Ana` (one typo, right capitals) -> correct. `I am Anna` -> correct. Counter-check: answer another free text exercise without that requirement all in lower case -> still correct. | | | |
-| TC-0124 | Picture Choice: tiles SAME height | | | |
-| TC-0125 | Answer order shuffled (#2317): open a picture_choice exercise across several lessons - the correct tile is NOT always in the same slot (previously always first). Within ONE session the order stays stable (no jump when re-viewing the same exercise). A correct tap still scores correct, a wrong one wrong (grading + review progress are content-based, not position-based). Same for the options in ext:al-graded-quiz and ext:al-reading-comprehension. iOS PWA/Standalone: repeat the check on the web-app icon added to the Home Screen. | | | |
-| TC-0126 | Matching + word tiles shuffled (#2371, #2372): open a matching exercise several times (different exercises/visits) - the first left entry does NOT consistently pair with the last right one (previously a near-constant reversed order); the left column keeps the order of the lesson, only the right one is shuffled (#2882). In word tiles the first solution word is NOT consistently at the end of the tile bar. Within ONE exercise view the order stays stable. Correct pairs/sentences still score correct (grading is content-based, not position-based). iOS PWA/Standalone: repeat the check on the web-app icon added to the Home Screen. | | | |
-| TC-0127 | Matching: NO hint button (#2443, replaces #2390): open a matching exercise. There is NO "Show a hint" button above the columns, and no XP is deducted for one. Reason: in a matching exercise every word of both columns is already fully on screen, so a first-letter hint reveals nothing. For free-text/cloze/word-tiles the hint button stays as before. iOS PWA/Standalone: repeat the check on the web-app icon added to the Home Screen. | | | |
-| TC-0128 | One hint affordance per exercise (#3168): open a cloze, a free-text and a word-tiles exercise whose content carries an authored hint (field `hint`, e.g. French A1 lesson 1: free-text "It starts with M.", word-tiles "Literally 'until the re-seeing' ...", cloze "Daytime greeting, starts with B."). Before checking there is EXACTLY ONE hint surface: the "Show a hint −5 XP" button above the input. Below the options or the input there is NO "Need a hint?" link any more. The first hint click shows the authored hint verbatim and deducts XP (the header badge flashes red); further clicks show the generated stages (length, first letter or first tile), each again for XP. Without an authored hint the button keeps the generated stages as before. After "Check" no hint surface is visible. In exam mode the authored hint does not appear either (no hints in exam mode). Repeat in the review session and in the audio-tiles exercise (extension type). iOS PWA/Standalone: repeat the check on the web-app icon added to the Home Screen. | | | |
-| TC-0129 | Explanation after the answer (#2991): open an exercise whose content carries an explanation (the `explanation` field, e.g. the fixture `e2e/fixtures/explanation-post-answer.lesson.json` through a connected test repository). Before checking, NO explanation is visible. Answer wrong and check: the "Explanation" box appears below the exercise, EXPANDED, with rendered Markdown (bold "Rule", the word-by-word list, the examples). Answer the next exercise correctly: the box appears COLLAPSED with a "Why?" button; a click opens it, "Hide explanation" closes it again. An exercise WITHOUT an explanation shows no box. Settings > Learning > Review > "Show explanations" off: the box disappears at once, also inside the running lesson; on brings it back. In exam mode it never appears. No XP is deducted. iOS PWA/Standalone: repeat the check on the web-app icon added to the Home Screen. | | | |
-| TC-0130 | Matching: no wrong subtitle/column labels on knowledge sets (#2392): open a matching exercise from a KNOWLEDGE set (non-language domain, or source == target, e.g. senses to organs). NO subtitle "Match each term with its definition" appears; the columns carry NO "Term"/"Definition" label, only the "A"/"B" badges and their content. A real LANGUAGE exercise is unchanged (language names or Term/Translation + the direction hint stay visible). iOS PWA/Standalone: repeat the check on the web-app icon added to the Home Screen. | | | |
-| TC-0131 | Matching: the preamble no longer eats the screen (#2391/#2444/#2453): open a matching exercise on a SMALL device (iPhone). The "How it works" button sits at the TOP in the button row under the title, right next to "Re-read theory" (#2453) — when a theory chapter precedes this step. Without a preceding theory "Re-read theory" is absent and "How it works" sits alone in the same row (consistent position). It is NO LONGER on the instruction row ("Connect the pairs …", #2453 corrects #2444). At 375px it fits without an ugly wrap. The operating manual ("Select an item on the left …") and the "A → B" hint live BEHIND that button (collapsed on open; tap to expand/collapse); on expand the content wraps cleanly onto the next line at full width. The progress counter ("2 / 5 paired") is at the TOP by the prompt and, while pairing, mirrored in the sticky footer directly left of "Check" (#3237); after checking both disappear and the score shows in the footer (#2445). The second column is reachable without long scrolling. A11y: the button is keyboard-operable and the content stays reachable for screen readers even when collapsed (native <details>). iOS PWA/Standalone: repeat the check on the web-app icon added to the Home Screen. | | | |
-| TC-0915 | Matching, footer counter mirror (#3237): on a phone pair two tiles so the columns push the top counter out of view; the sticky footer shows "2 / 5 paired" directly left of "Check" and counts along with every pair; it is absent on theory steps, after "Check" and on the summary, and the same in the review / shuffle / endless runners | | | |
-| TC-0949 | Matching, re-pairing instead of undoing (#3237): tapping a paired tile only selects it (selection ring), the counter stays; then tap a tile in the other column: if it is free, the pair moves there; if it is paired, the two pairs swap partners. The counter never drops, and a full board stays full. The same when starting in the right column; Ctrl/Cmd+Z still undoes the last pair | | | |
-| TC-0132 | Matching: long words wrap inside the tile (#3174): open a matching exercise whose word is wider than the tile on a NARROW device (iPhone, 375px), e.g. alc-psychology "Sprachebenen zuordnen" with "kleinste bedeutungsunterscheidende Lauteinheit". The long word is hyphenated or, failing that, wrapped without a hyphen and stays ENTIRELY inside the tile border; no text runs past the right edge and the page does not scroll horizontally. After checking, the same holds for the "Your answer" / "Correct answer" lines and for the Solve view. Hyphenation follows the language of the CONTENT (set language), not the UI language: the tile columns carry a `lang` attribute with the target or source language (switching the UI language does not move the break points). The same applies to multiple-choice options, word tiles and picture-choice captions. iOS PWA/Standalone: repeat the check on the web-app icon added to the Home Screen. | | | |
-| TC-0133 | Difficulty indicator (#1693): an exercise whose card(s) carry an authored `difficulty` (1-5) shows a small badge above the exercise with a tier word (Easy/Medium/Hard) + a 5-dot meter. Cards WITHOUT `difficulty` (the whole legacy corpus) show NO badge (exercise looks as before). Applies to every exercise type (Matching/Cloze/Free-Text/ Word-Tiles/Picture-Choice/Multiple-Choice + ext types). Badge reads cleanly in all 6 themes (token-backed). Transparency only - it changes neither ordering nor scoring. | | | |
+| TC-0131 | **As of 2026-12-31:** at 375 and 390 px "How it works" still stands one line below "Re-read theory", from 430 px beside it. Matching: the preamble no longer eats the screen (#2391/#2444/#2453): open a matching exercise on a SMALL device (iPhone). The "How it works" button sits at the TOP in the button row under the title, right next to "Re-read theory" (#2453) — when a theory chapter precedes this step. Without a preceding theory "Re-read theory" is absent and "How it works" sits alone in the same row (consistent position). It is NO LONGER on the instruction row ("Connect the pairs …", #2453 corrects #2444). At 375px it fits without an ugly wrap. The operating manual ("Select an item on the left …") and the "A → B" hint live BEHIND that button (collapsed on open; tap to expand/collapse); on expand the content wraps cleanly onto the next line at full width. The progress counter ("2 / 5 paired") is at the TOP by the prompt and, while pairing, mirrored in the sticky footer directly left of "Check" (#3237); after checking both disappear and the score shows in the footer (#2445). The second column is reachable without long scrolling. A11y: the button is keyboard-operable and the content stays reachable for screen readers even when collapsed (native <details>). iOS PWA/Standalone: repeat the check on the web-app icon added to the Home Screen. | | | |
 
 ### TS-0022 Test Mode (preview build, #2319)
 
@@ -69,7 +53,7 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0023 Learning Modes (play each once)
 
-> TC-0140, TC-0142, TC-0144, TC-0146, TC-0150, TC-0154, TC-0156, TC-0157, TC-0158, TC-0159 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0140, TC-0142, TC-0144, TC-0146, TC-0150, TC-0153, TC-0154, TC-0156, TC-0157, TC-0158, TC-0159, TC-0160, TC-0161, TC-0162 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
@@ -82,12 +66,8 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC-0955 | Exam mode with the set's evaluation block (#3736, #3740): turn on Developer Mode (both sets are hidden, #4419), connect the repo `astrapi69/adaptive-learner-content-test`, default mode Exam, own pass threshold 80%. Pilot lesson (`evaluation-pilot-from-de`) with 7 of 10 correct: **Passed**, heading "Hauptstadt-Prüfung", note "Evaluated by this set's own rules, not your own pass threshold", mark "(pass ≥ 60%)"; **no stars** and no star message (such as "Good start - keep going!"), the score bar stays. Control lesson (`evaluation-pilot-control-from-de`) with 7 of 10: **Not passed** against your own 80%, no note, stars and message as before. The same pilot lesson in practice mode: no exam card, stars and summary as before. Resume case (#3742): start the pilot lesson in practice mode (a few answers), leave it, set the default mode to Exam, open the lesson again: the dialog says "This run was started in another mode ...", **no "Continue"**, only "Start over"; after starting over the first question shows "Exam: you only see at the end whether an answer was right ...", and 7 of 10 correct gives **Passed**. The reverse (exam started, opened in practice mode) offers no "Continue" either. An exam is one sitting (#3750): start an exam, answer one question, leave, open it again in exam mode: the dialog says "A started exam cannot be continued ...", no "Continue"; after starting over only this sitting's answers count (all correct gives 10 of 10). After "Start over" or "Retry exam" the mode can be chosen again until the first question is answered (#3746). Under the pass threshold in Settings it says "Sets with their own pass mark use that mark instead." | | | |
 | TC-0151 | Timed mode: countdown bar visible, color transition | | | |
 | TC-0152 | Error mode: only error cards (after at least 1 error) | | | |
-| TC-0153 | Reverse: matching columns swapped | | | |
 | TC-0155 | Endless: no session end, statistics keep running | | | |
 | TC-0963 | Time in the summary (#3747): play a lesson for a few minutes, leave, reopen it, choose "Start over" and finish quickly: the summary shows only the minutes of this run, not the sum of all visits. Statistics still count the whole study time | | | |
-| TC-0160 | Retry errors for matching (#1874): play a matching exercise with a mix of correct/wrong pairs, open "Retry errors" -> only the wrong pairs appear (not all). With a single wrong pair, correct pairs are added as distractors (min. 2 pairs so there is something to match) | | | |
-| TC-0161 | "Retry errors" setting (Settings -> Learning): switch to "Replay the whole set" -> the next "Retry errors" shows ALL pairs; switch back to "Only show errors" (default) -> only the wrong ones again | | | |
-| TC-0162 | Regression, other types: free-text/cloze in "Retry errors" still show only the wrong elements | | | |
 
 ### TS-0024 Game Mode (#2844)
 
@@ -107,14 +87,10 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 #### TS-0026 Mascot Variants (#2861, color worlds of Learning Spark)
 
-> TC-0183 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0180 to TC-0184 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0180 | Settings -> Learning -> Game mode -> details (unfolded, see the preparation step #2959), "XP and mascot" block: the "Mascot variant" row with five mini figures (Spark, Ocean, Forest, Ghost, Gold) plus a hint text | | | |
-| TC-0181 | Fresh account (level 1, no badges, 0 XP): only Spark selectable; Ocean "From level 3", Forest "From level 7", Ghost "Needs the badge: First session", Gold with a "250 XP" button (disabled while XP is insufficient) | | | |
-| TC-0182 | At level 3+: Ocean clickable; the choice survives a reload (highlight ring on the selected variant) | | | |
-| TC-0184 | Gold purchase with enough XP: first click shows "Confirm", the second deducts 250 XP (the header XP badge updates), the variant is selected and permanently unlocked | | | |
 | TC-0185 | Backup round-trip: export -> wipe -> import restores selected and purchased variants (both storage modes) | | | |
 
 #### TS-0027 Game Mode Sounds (#2875)
@@ -125,49 +101,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 |----|------|-----------------|----|-----|
 | TC-0189 | Sounds on, global sounds OFF: a correct answer plays a tone (audibly rising with the streak), a wrong answer a low thud, a checkpoint jingle on crossing, a fanfare on lesson completion; volume follows the existing slider | | | |
 
-#### TS-0031 Arcade Mini-Games (#2887, default on, only in game mode)
-
-> TC-0210, TC-0212 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0211 | Game mode on: the arcade card appears on the dashboard; "To the arcade" opens the game list. Game mode on and arcade switch off: the card stays, without the button, with a notice naming the arcade switch and a link to the settings (#3216 point 2). Game mode off: no arcade card at all. Visiting /arcade directly shows a notice naming the switch that is off (game mode off, or game mode on and arcade switch off), with a link to the settings (#3216) | | | |
-| TC-0213 | Snake (locked): the game card offers "Unlock for 200 XP"; with too little XP the button is disabled (tooltip); the purchase takes TWO clicks (confirm text), deducts 200 XP (header XP drops) and Snake stays playable permanently (survives a reload and rides the backup) | | | |
-| TC-0214 | Playing Snake: arrow keys/WASD AND swipe gestures steer; pause halts clock and snake; food grows the snake (+1 point); wall or own body ends the round; the round clock running out shows the result (won from 5 points); the local best score is display-only | | | |
-| TC-0215 | Games award NO XP (header XP unchanged after a won round) | | | |
-| TC-0216 | Reduced motion in the system: no flip/flash effects in either game | | | |
-
-#### TS-0032 Arcade: TicTacToe (#2906, 100-XP unlock)
-
-> TC-0218 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0217 | Arcade game list: Tic-Tac-Toe appears between Learn Memory and Snake, locked behind "Unlock for 100 XP" (two-step confirm as with Snake); a ticket plays one round without the purchase | | | |
-| TC-0219 | The AI is beatable: it does not block every winning chance - over a few rounds you can win (three in a row highlighted, friendly win message) | | | |
-| TC-0220 | Losing and a draw end friendly with "Restart"; the game awards no XP | | | |
-
-#### TS-0033 Arcade: Simon (#2907, 300-XP unlock)
-
-> TC-0222, TC-0223, TC-0226 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0221 | Arcade game list: Simon appears after Snake, locked behind "Unlock for 300 XP" (two-step confirm); a ticket plays one round without the purchase | | | |
-| TC-0224 | A wrong input ends friendly with the reached length and "Restart"; reaching the target length wins the round; the game awards no XP | | | |
-| TC-0225 | Sounds: with the sounds or game-mode-sounds switch on, each field plays its own tone (playback and input); without the opt-in the game stays silent and fully playable | | | |
-| TC-0227 | Reduced motion in the system: fields only change state (ring/brightness), no flash/scale effect | | | |
-
-#### TS-0034 Blitz Rounds (#2888, default on, only in game mode)
-
-> TC-0228, TC-0229, TC-0232, TC-0233, TC-0234 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0230 | Set finished (every lesson with at least one star) and error cards present: starting opens the flash round - title "Flash round: {set}", the countdown ring runs per exercise (expiry breaks the streak, nothing is auto-submitted), the exercises come from the set's most error-prone cards | | | |
-| TC-0231 | The flash round's back button returns to the set overview (not to a lesson) | | | |
-| TC-0235 | Scoring/SRS: the flash round writes no lesson progress; corrected error cards only advance the SRS state, as in retry errors | | | |
-
 #### TS-0035 Game Tickets (#2889, default on, only in game mode)
 
 > TC-0236 to TC-0247, TC-0913 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
@@ -175,27 +108,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
 | TC-0248 | Backup export > wipe > import: the ticket balance survives the round-trip (localStorage snapshot) | | | |
-
-#### TS-0036 Bonus Lessons (#2890, default on, only in game mode)
-
-> TC-0249, TC-0250, TC-0255 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0251 | Game mode on, set unfinished: the bonus row is locked (lock icon, no link); the tooltip names the condition (every regular lesson with at least one star) | | | |
-| TC-0252 | Every regular lesson completed with at least one star: the bonus row becomes a normal link and opens the lesson | | | |
-| TC-0253 | Bonus switch off OR game mode off: the bonus lesson is a normal link (only the badge stays) - no content is withheld | | | |
-| TC-0254 | "Start learning" on the set page opens the first REGULAR lesson, never the bonus file | | | |
-
-#### TS-0037 Playful Exercise Renderers (#2876, only with active game mode)
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0256 | Multiple-choice exercise: the answers render as large tiles (two columns from tablet width); the chosen tile pops briefly and gets an accent border; after checking, the correctly chosen tile hops and a wrongly chosen one shakes | | | |
-| TC-0257 | Cloze with word choices: the tapped word "jumps" into the blank in the sentence with a small hop; changing the pick replays the hop with the new word | | | |
-| TC-0258 | Matching exercise: a freshly formed pair "snaps" together with a pop on both tiles; after checking, correct pairs hop briefly; tapping a pair selects it for re-pairing (#3237), as in the classic mode | | | |
-| TC-0259 | Behaviour unchanged: selection, checking, score and resolution are identical to normal mode in all three exercise types | | | |
-| TC-0260 | Game mode off: classic lists/chips/tiles without the game look; reduced motion in the system: the shapes stay, all hop/pop animations are suppressed | | | |
 
 ## 4. Reporting Results
 

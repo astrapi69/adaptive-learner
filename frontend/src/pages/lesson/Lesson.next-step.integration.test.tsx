@@ -407,3 +407,57 @@ describe("LessonPage without a learner profile (#3364)", () => {
     ).not.toBeInTheDocument();
   });
 });
+
+describe("LessonPage plays the lesson the mode asks for (#4458)", () => {
+  const steps = [
+    {
+      ...LESSON.steps[1],
+      exercise: {
+        ...LESSON.steps[1].exercise,
+        pairs: [
+          { left: "chat", right: "cat" },
+          { left: "chien", right: "dog" },
+        ],
+      },
+    },
+    {
+      id: "ex-2",
+      type: "exercise" as const,
+      title: "Gap",
+      exercise: {
+        id: "ex-2",
+        type: "cloze" as const,
+        prompt: "Fill in.",
+        card_ids: [],
+        distractors: [],
+        sentence: "Say ___ politely.",
+        blanks: [{ accept: ["bonjour"] }],
+      },
+    },
+  ];
+
+  it.each([
+    ["practice", 0, "matching-left-0", "chat"],
+    ["reverse", 0, "matching-left-0", "cat"],
+    ["practice", 1, "cloze-sentence", "politely"],
+    ["reverse", 1, "cloze-sentence", "bonjour"],
+  ])("%s, step %i: %s shows %s", async (mode, index, testId, text) => {
+    localStorage.setItem("adaptive-learner.lesson.default_mode", mode);
+    listLessonsMock.mockResolvedValue({
+      set_id: SET_ID,
+      source: "astrapi69/adaptive-learner-content",
+      version: "1.0.0",
+      lessons: [FILENAME],
+    });
+    elementErrorsListMock.mockResolvedValue([]);
+    readyAtSummary(0, 0);
+    const lessonState = useLessonMock as unknown as () => object;
+    useLessonMock.mockReturnValue({
+      ...lessonState(),
+      lesson: { ...LESSON, steps },
+      currentStepIndex: index,
+    });
+    renderPage();
+    expect(await screen.findByTestId(testId)).toHaveTextContent(text);
+  });
+});
