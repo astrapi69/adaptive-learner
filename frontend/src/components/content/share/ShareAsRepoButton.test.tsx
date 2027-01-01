@@ -225,6 +225,38 @@ describe("ShareAsRepoButton quality gate (#2376)", () => {
     expect(lessonPaths.every((p: string) => p.startsWith("sets/"))).toBe(true);
   });
 
+  it("exports a set that only has hints at once and names them (#3222)", async () => {
+    const lesson = cleanLesson("01-intro");
+    lesson.cards.push({
+      id: "c9",
+      front: "Au revoir",
+      back: "Tschüss",
+      tags: [],
+    });
+    seedLessons({ "01-intro.json": lesson });
+    await openDialogAndExport();
+    await screen.findByTestId("repo-export-done");
+    expect(storageMock.github.exportSetToRepo).toHaveBeenCalledTimes(1);
+    expect(
+      screen.getByTestId("repo-export-quality-warnings").textContent,
+    ).toContain("engine_warning");
+  });
+
+  it("names the hints beside the findings that stop the export (#3222)", async () => {
+    const lesson = dupLeftLesson("01-intro");
+    lesson.cards.push({
+      id: "c9",
+      front: "Au revoir",
+      back: "Tschüss",
+      tags: [],
+    });
+    seedLessons({ "01-intro.json": lesson });
+    await openDialogAndExport();
+    await screen.findByTestId("repo-export-quality-issues");
+    expect(screen.getByTestId("repo-export-quality-warnings")).toBeTruthy();
+    expect(storageMock.github.exportSetToRepo).not.toHaveBeenCalled();
+  });
+
   it("skips the renamed note when the filenames already sort in order", async () => {
     seedLessons({
       "01-eins.json": cleanLesson("01-eins"),

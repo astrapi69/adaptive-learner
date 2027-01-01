@@ -151,8 +151,8 @@ export default function ShareAsRepoButton({
           },
           lessons.map((l) => l.lesson),
         );
+        setValidation(result);
         if (result.issues.length > 0) {
-          setValidation(result);
           setPhase("form");
           return;
         }
@@ -197,6 +197,18 @@ export default function ShareAsRepoButton({
         "content.repo_export.needs_token",
         "Add a GitHub token in Settings → Integrations to share as a repository.",
       );
+  // #3222 - hints never stop an export; they show beside the findings that
+  // do, and after an export that had none.
+  const warningList = validation && validation.warnings.length > 0 && (
+    <ul
+      className="m-0 list-disc pl-5 text-sm text-warning"
+      data-testid="repo-export-quality-warnings"
+    >
+      {validation.warnings.map((warning, i) => (
+        <li key={i}>{validationMessage(warning)}</li>
+      ))}
+    </ul>
+  );
   return (
     <>
       <Button
@@ -237,6 +249,7 @@ export default function ShareAsRepoButton({
                 )}
               </p>
             )}
+            {warningList}
             {repoUrl && (
               <a
                 className="text-[var(--accent-text)] underline"
@@ -328,6 +341,7 @@ export default function ShareAsRepoButton({
                 </ul>
               </div>
             )}
+            {warningList}
             {error && (
               <p
                 className="m-0 text-sm text-[var(--exercise-wrong)]"
