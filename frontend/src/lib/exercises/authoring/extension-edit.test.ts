@@ -215,17 +215,17 @@ describe("createBlankExtensionExercise", () => {
     expect(p.questions[0].points).toBe(1);
     expect(validateExtensionExercise(ex).valid).toBe(false);
   });
-  it("ordering blank has two empty items and is invalid", () => {
+  it("ordering blank has no steps to remove first and is invalid", () => {
     const ex = createBlankExtensionExercise(ORDERING_EXT_TYPE, "o");
     expect(ex.type).toBe(ORDERING_EXT_TYPE);
-    expect(ex.ext_payload).toEqual({ items: ["", ""] });
+    expect(ex.ext_payload).toEqual({ items: [] });
     expect(validateExtensionExercise(ex).valid).toBe(false);
   });
-  it("parsons blank has two empty lines and is invalid", () => {
+  it("parsons blank has no lines, so the code field starts empty, and is invalid", () => {
     const ex = createBlankExtensionExercise(PARSONS_EXT_TYPE, "p");
     expect(ex.type).toBe(PARSONS_EXT_TYPE);
     const p = ex.ext_payload as { lines: unknown[] };
-    expect(p.lines).toHaveLength(2);
+    expect(p.lines).toEqual([]);
     expect(validateExtensionExercise(ex).valid).toBe(false);
   });
   it("hotspot blank has an empty image + two zones and is invalid", () => {

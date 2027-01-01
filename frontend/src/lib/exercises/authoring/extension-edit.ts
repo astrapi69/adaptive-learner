@@ -196,13 +196,8 @@ const BLANK_PAYLOAD: Record<ExtensionWizardType, () => unknown> = {
   [DICTATION_EXT_TYPE]: () => ({ audio: "", accept: [] }),
   [IMAGE_DESCRIPTION_EXT_TYPE]: () => ({ image: "", accept: [] }),
   [SPEAK_AND_RECORD_EXT_TYPE]: () => ({ sentence: "" }),
-  [ORDERING_EXT_TYPE]: () => ({ items: ["", ""] }),
-  [PARSONS_EXT_TYPE]: () => ({
-    lines: [
-      { code: "", indent: 0 },
-      { code: "", indent: 0 },
-    ],
-  }),
+  [ORDERING_EXT_TYPE]: () => ({ items: [] }),
+  [PARSONS_EXT_TYPE]: () => ({ lines: [] }),
   [HOTSPOT_EXT_TYPE]: () => ({
     src: "",
     zones: [

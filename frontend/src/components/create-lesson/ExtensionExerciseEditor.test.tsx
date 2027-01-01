@@ -602,6 +602,26 @@ describe("ExtensionExerciseEditor — parsons (#3110)", () => {
     ]);
   });
 
+  it("keeps a line break and an indent while the code is typed", () => {
+    render(<Harness exercise={ex()} />);
+    const textarea = screen.getByTestId(
+      "exercise-ext-parsons-code-p1",
+    ) as HTMLTextAreaElement;
+    for (const typed of [
+      "def f():\n",
+      "def f():\n    ",
+      "def f():\n    pass",
+    ]) {
+      fireEvent.change(textarea, { target: { value: typed } });
+      expect(textarea.value).toBe(typed);
+    }
+    fireEvent.click(saveButton("p1"));
+    expect(savedPayload().lines).toEqual([
+      { code: "def f():", indent: 0 },
+      { code: "pass", indent: 1 },
+    ]);
+  });
+
   it("disables Save when fewer than 2 lines remain", () => {
     const blank = ex();
     (blank.ext_payload as { lines: unknown[] }).lines = [

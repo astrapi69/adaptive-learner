@@ -7,10 +7,12 @@
  * line's leading spaces (4 per level) rather than authored via a separate
  * per-line control: the author pastes/types code exactly as it should
  * read once solved, and this field converts it to ``{code, indent}[]`` on
- * every change. The textarea's displayed value is the reverse projection
- * (``linesToParsonsText``) of the current payload, so the two stay in
- * sync; blank lines are dropped (they are not a draggable code tile).
+ * every change; blank lines are dropped (they are not a draggable code
+ * tile). The textarea shows what was typed while that stands for the
+ * payload's lines, else the payload as text (``linesToParsonsText``).
  */
+
+import { useState } from "react";
 
 import { Input } from "@/components/ui/input";
 import type { ParsonsLine } from "../../../lib/exercises/payload/parsons";
@@ -61,6 +63,14 @@ export default function ParsonsFields({
 }) {
   const lines = payload?.lines ?? [];
   const language = payload?.language ?? "";
+  // The lines drop a line break or an indent without code after it, so the
+  // text stays as typed for as long as it means the same lines.
+  const [typed, setTyped] = useState(() => linesToParsonsText(lines));
+  const linesText = linesToParsonsText(lines);
+  const text =
+    linesToParsonsText(parsonsTextToLines(typed)) === linesText
+      ? typed
+      : linesText;
 
   return (
     <div className="flex flex-col gap-3">
@@ -69,10 +79,11 @@ export default function ParsonsFields({
           {t("create_lesson.extensions.edit.parsons_code_label", "Code")}
         </span>
         <textarea
-          value={linesToParsonsText(lines)}
-          onChange={(e) =>
-            onChange({ lines: parsonsTextToLines(e.target.value), language })
-          }
+          value={text}
+          onChange={(e) => {
+            setTyped(e.target.value);
+            onChange({ lines: parsonsTextToLines(e.target.value), language });
+          }}
           rows={8}
           className="w-full rounded-md border border-border bg-bg-surface px-3 py-2 font-mono text-sm text-fg-primary"
           data-testid={`exercise-ext-parsons-code-${id}`}
