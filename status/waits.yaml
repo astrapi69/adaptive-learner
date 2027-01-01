@@ -19,9 +19,9 @@ issues:
   adaptive-learner#4357:
     summary: "manual test plan: keep only what needs a person"
     waits: nothing
-    detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection, deleting lessons, disconnecting a source, the set page with the lesson summary, game mode, game tickets, the arcade (#4446, merged 2026-12-31), bonus lessons, the flash round and the playful exercises (#4451, #4453, merged 2026-12-31), the exercise types and redoing mistakes are done; the other groups follow."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4453
-    checked: 2026-12-31
+    detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection, deleting lessons, disconnecting a source, the set page with the lesson summary, game mode, game tickets, the arcade (#4446, merged 2026-12-31), bonus lessons, the flash round and the playful exercises (#4451, #4453, merged 2026-12-31), the exercise types and redoing mistakes (#4457, merged 2026-12-31), continue learning, set status and set reset (#4460, merged 2027-01-01) are done; the other groups follow."
+    evidence: https://github.com/astrapi69/adaptive-learner/pull/4460
+    checked: 2027-01-01
   adaptive-learner#4233:
     summary: "the application layer between the UI and getStorage(), one use case at a time"
     waits: nothing
@@ -37,9 +37,9 @@ issues:
   adaptive-learner#4253:
     summary: "content: import Anki .apkg decks (basic and cloze notes, images)"
     waits: nothing
-    detail: "Deliberately deferred (P4). Decided 2026-12-31: a first stage without a new dependency reads the legacy export only and refuses the current format with a note; a zstd decoder comes only on demand."
+    detail: "Decided 2026-12-31: a first stage without a new dependency reads the legacy export only and refuses the current format with a note; a zstd decoder comes only on demand (#4429). The first stage is in work since 2027-01-01."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4253#issuecomment-8251182070
-    checked: 2026-12-31
+    checked: 2027-01-01
   adaptive-learner#4429:
     summary: "content: read the current Anki package format, second stage of the Anki import"
     waits: issue
@@ -67,10 +67,10 @@ issues:
     checked: 2026-10-29
   adaptive-learner#3407:
     summary: "engine features the app does not use yet"
-    waits: nothing
-    detail: "The direction (stable ids on export and share first) is stated in the issue."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/3407
-    checked: 2026-10-29
+    waits: external
+    detail: "Its first item, stable ids on export and share, needs an engine release that exports the stable-id tooling from the package entry: learn-content-engine 0.43.0 declares mintStableIds in dist/mint-stable-ids.d.ts and does not export it (measured 2027-01-01)."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/3407#issuecomment-8278155310
+    checked: 2027-01-01
 
   adaptive-learner#3151:
     summary: "websockets 17, isort 9 and filelock 4 bumps"
@@ -112,13 +112,13 @@ issues:
     checked: 2026-12-31
   adaptive-learner-content#274:
     summary: "the content repository's LESSON-FORMAT.md differs from the template's"
-    waits: nothing
-    detail: "The pattern-drill pull request (#269 there, merged 2026-12-31) changed the copy; the same change has to go into the owner, the template."
-    evidence: https://github.com/astrapi69/adaptive-learner-content/issues/274
-    checked: 2026-12-31
-  adaptive-learner#4455:
-    summary: "flaky test: the lesson footer sits 16 px off the bottom in portrait"
-    waits: nothing
-    detail: "Red on the first try in three Dexie smoke runs, always by the same distance; the cause is not known yet."
-    evidence: https://github.com/astrapi69/adaptive-learner/issues/4455
-    checked: 2026-12-31
+    waits: decision
+    detail: "The paragraph of the pattern-drill pull request (#269 there) moves into the owner, the template (pull request 122 there), and ten copies follow, one per content repository; the eleven pull requests are open and wait for the owner's word to merge."
+    evidence: https://github.com/astrapi69/adaptive-learner-content-template/pull/122
+    checked: 2027-01-01
+  adaptive-learner#4465:
+    summary: "theory text and explanations: a Markdown link opens in the tab of the lesson"
+    waits: decision
+    detail: "Three options in the issue; recommended: an external link in an author text always opens a new tab, with a hint before the click. No published lesson carries such a link (0 in 679 lesson files of the ten content repositories, 2026-12-31)."
+    evidence: https://github.com/astrapi69/adaptive-learner/issues/4465
+    checked: 2027-01-01

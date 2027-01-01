@@ -53,21 +53,12 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0023 Lern-Modi (jeden einmal durchspielen)
 
-> TC-0140, TC-0142, TC-0144, TC-0146, TC-0150, TC-0153, TC-0154, TC-0156, TC-0157, TC-0158, TC-0159, TC-0160, TC-0161, TC-0162 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0140, TC-0141, TC-0142, TC-0143, TC-0144, TC-0145, TC-0146, TC-0147, TC-0148, TC-0149, TC-0150, TC-0152, TC-0153, TC-0154, TC-0155, TC-0156, TC-0157, TC-0158, TC-0159, TC-0160, TC-0161, TC-0162, TC-0963 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0141 | Options-Panel einer EIGENEN Lektion (erstellt, importiert oder "Als Kopie bearbeiten"-Fork): Eintrag "Diese Lektion im Editor bearbeiten" sichtbar; Klick landet im Editor mit genau diesem Set und dieser Lektion vorgeladen (#2766) | | | |
-| TC-0143 | Mentor-Notiz (eigene Lektion): unter jedem Schritt der Button "Mentor-Notiz"; Kategorie + Text speichern, erneutes Öffnen zeigt die Notiz vorausgefüllt, Entfernen löscht sie (#2768) | | | |
-| TC-0145 | Zusammenfassung einer eigenen Lektion mit Notizen: Block "Mentor-Notizen (n)" mit Kategorie, Text, Entfernen je Zeile und dem Editor-Link; ohne Notizen und bei fremden Lektionen erscheint der Block nicht (#2768) | | | |
-| TC-0147 | Editor einer eigenen Lektion mit Mentor-Notizen | Panel „Mentor-Notizen zu dieser Lektion (n)" über dem Wizard; Entfernen einer Notiz aktualisiert Panel, Runner und Zusammenfassung (#2769) | | |
-| TC-0148 | "KI-Vorschlag" je Notiz: mit hinterlegtem Schlüssel erscheint ein kurzer Textvorschlag; ohne Schlüssel der BYOK-Hinweis; leere Antwort zeigt die "nichts Brauchbares"-Meldung (#2769) | | | |
-| TC-0149 | "Optionen"-Button steht in DERSELBEN Zeile wie die Fortschrittsanzeige ("Schritt n von m"), nicht darunter (Desktop: Balken links, Button rechts daneben; Mobile: eng gepackt bzw. sauberer Umbruch, kein Überlappen) (#1942) | | | |
 | TC-0955 | Prüfungsmodus mit Bewertungsblock des Sets (#3736, #3740): Entwicklermodus einschalten (die beiden Sets sind versteckt, #4419), Repo `astrapi69/adaptive-learner-content-test` verbinden, Standard-Modus Prüfung, eigene Bestehensgrenze 80 %. Pilot-Lektion (`evaluation-pilot-from-de`) mit 7 von 10 richtig: **Bestanden**, Überschrift "Hauptstadt-Prüfung", Hinweis "Bewertet nach den Vorgaben dieses Sets, nicht nach deiner eigenen Bestehensgrenze", Schwelle "(bestanden ab 60%)"; **keine Sterne** und kein Sterne-Lobtext (etwa "Guter Anfang - bleib dran!"), der Punktebalken bleibt. Kontroll-Lektion (`evaluation-pilot-control-from-de`) mit 7 von 10: **Nicht bestanden** gegen die eigenen 80 %, kein Hinweis, Sterne und Lobtext wie bisher. Dieselbe Pilot-Lektion im Übungsmodus: keine Prüfungskarte, Sterne und Zusammenfassung wie bisher. Fortsetzen-Fall (#3742): Pilot-Lektion im Übungsmodus anfangen (einige Antworten), verlassen, Standard-Modus Prüfung, Lektion wieder öffnen: der Dialog sagt "Diese Runde wurde in einem anderen Modus begonnen ...", **kein "Weiter"**, nur "Neu starten"; nach Neu starten steht über der ersten Frage "Prüfung: Ob eine Antwort richtig war, siehst du erst am Ende ...", und 7 von 10 richtig ergibt **Bestanden**. Umgekehrt (Prüfung angefangen, im Übungsmodus geöffnet) ebenfalls kein "Weiter". Eine Prüfung ist eine Sitzung (#3750): Prüfung anfangen, eine Frage beantworten, verlassen, im Prüfungsmodus wieder öffnen: der Dialog sagt "Eine angefangene Prüfung lässt sich nicht fortsetzen ...", kein "Weiter"; nach Neu starten zählen nur die Antworten dieser Sitzung (alle richtig ergibt 10 von 10). Nach "Neu starten" oder "Prüfung wiederholen" lässt sich der Modus wieder wählen, bis die erste Frage beantwortet ist (#3746). In den Einstellungen steht unter der Bestehens-Grenze "Sets mit eigener Bestehensgrenze verwenden stattdessen diese." | | | |
 | TC-0151 | Zeitmodus: Countdown-Balken sichtbar, Farb-Übergang | | | |
-| TC-0152 | Fehler-Modus: nur Fehlerkarten (nach min. 1 Fehler) | | | |
-| TC-0155 | Endlos: kein Session-Ende, Statistik läuft | | | |
-| TC-0963 | Zeit in der Zusammenfassung (#3747): eine Lektion einige Minuten spielen, verlassen, wieder öffnen, "Neu starten" wählen und zügig zu Ende spielen: die Zusammenfassung nennt nur die Minuten dieser Runde, nicht die Summe aller Besuche. Die Statistik zählt weiter die gesamte Lernzeit | | | |
 
 ### TS-0024 Spielmodus (#2844)
 
