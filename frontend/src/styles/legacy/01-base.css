@@ -292,8 +292,18 @@ code {
   }
 }
 
+/* In the base layer, so that ``font-mono`` on a control wins: an unlayered
+   rule beats every utility. */
+@layer base {
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+}
+
 button {
-  font-family: inherit;
   cursor: pointer;
 }
 
@@ -392,7 +402,6 @@ button:disabled {
 input,
 textarea,
 select {
-  font-family: inherit;
   font-size: 1rem;
   color: var(--fg);
   background: var(--surface);
