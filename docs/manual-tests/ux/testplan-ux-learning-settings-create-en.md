@@ -215,32 +215,12 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 |----|------|-----------------|----|-----------------------------------|
 | TC-1069 | **[MOBILE] Choosing an option does not move the page ([#4320](https://github.com/astrapi69/adaptive-learner/issues/4320))**<br>You need: a phone.<br>1. Open "Settings". The section "General" is already open. Scroll to "Appearance" and "Theme".<br>2. Tap "Graphite", "Catppuccin Latte" and "Amethyst Haze", one after the other. Then tap "Classic" and choose two themes from there.<br>3. Scroll all the way down and all the way up again.<br>4. Run TC-1064, steps 1 and 2. Then press "Add exercise" and choose "Multiple choice".<br>5. At "How many answers are correct?" switch three times between "Allow one answer" and "Allow multiple answers". Then scroll as in step 3. | step 2: The colors of the app change at once, and the page does not jump.<br>steps 3 and 5: The top bar with the menu button always stays visible. No empty area appears at the bottom. Scrolling works as usual.<br>Automated: `e2e/dexie/document-scroll.spec.ts` (one theme and one switch of the answer mode, also at phone width).<br>Manual only: swiping on a real phone. | | |
 
-### TS-0055 Card Image Upload (#1763 / #1764) [E2E: `card-image-upload.spec.ts`]
-
-> TC-0445 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-> Location: Create-Lesson Step 2 (card editor), in the add-card form +
-> each card row (`CardImageField`).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0442 | "Image (optional)" field with an "Upload image" button; after upload a 64x64 preview + "Remove" | | | |
-| TC-0443 | Only JPEG / PNG / WebP accepted; other type → inline error (role=alert), no crash | | | |
-| TC-0444 | Large file is downscaled (≤512px edge, ~150 KiB cap); undecodable file → error instead of crash | | | |
-| TC-0446 | Round-trip: a card with an uploaded image → export → re-import → image preserved | | | |
-
 ### TS-0056 Lesson Player UX (v2.3.0)
 
-> TC-0448, TC-0450, TC-0451, TC-0918, TC-0454, TC-0455 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0448, TC-0449, TC-0450, TC-0451, TC-0452, TC-0453, TC-0454, TC-0455, TC-0917, TC-0918, TC-0919, TC-0930 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0449 | Position before the first exercise (#3075): open a lesson, page through two theory steps only, answer NO exercise, reload the page -> the resume dialog appears and "Continue" lands on the step that was open (before: restart at step 1 without a dialog) | | | |
-| TC-0919 | Without a learner profile (#3364): in a private window without onboarding, open a lesson -> at the top a notice says a learner profile is needed to save progress, with the link "Create a learner profile" leading to onboarding; with a profile the notice is absent | | | |
-| TC-0917 | Switching apps mid-lesson (#3361): answer one exercise, lock the phone or switch to another app or tab and come back -> NO "Resume lesson?" dialog, the lesson goes on at the same step; afterwards the Dashboard does not list it under "Paused lessons" | | | |
-| TC-0930 | Going back behind an exercise (#3365): play a lesson past its second exercise, press "Back" to a theory step before it and leave the lesson through the logo -> on the dashboard, in the "Continue learning" card, press "Resume", then "Resume" in the dialog -> the lesson opens exactly that theory step (before: the step after the last exercise) | | | |
-| TC-0452 | Auto-advance + "Back" (#1921): with "Advance automatically" (Settings -> Learning) ON, answer an exercise correctly so the app jumps to the next step by itself -> then click "Back": the previous (already-solved) exercise STAYS and does NOT jump forward again; the "Continue" button is still clickable | | | |
-| TC-0453 | Title area slimmed down, no more in-lesson description (#1635) | | | |
 | TC-0456 | **[MOBILE] VoiceOver says the name of every selection field ([#2037](https://github.com/astrapi69/adaptive-learner/issues/2037))**<br>On the iPhone, VoiceOver reads what is under your finger. Switch it on and off with "Hey Siri, turn on VoiceOver" and "turn off VoiceOver".<br>You need: an iPhone.<br>1. Open "Content" > "Create" and switch VoiceOver on.<br>2. Swipe right with one finger until you reach "Domain", "Language learned", "Your language" and "Level". | after 2: Each time you hear the name of the field and the chosen value, for example "Level" and "A1". If you only hear the value, it is a BUG.<br>Automated: `e2e/dexie/select-a11y.spec.ts` (every field has a name).<br>By hand only: what VoiceOver really says. | | |
 
 ### TS-0057 Invalid lesson: friendly error message (#1808 / #1824)

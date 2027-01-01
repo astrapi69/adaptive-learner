@@ -508,18 +508,28 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
+| TC-0442 | A card takes a picture, shows a small preview and lets go of it again (#1763) | `e2e/dexie/card-image-upload.spec.ts` :: `upload -> 64x64 preview -> Remove restores the upload button` |
+| TC-0443 | Another file type is refused with a message beside the field (#1763) | `e2e/dexie/card-image-upload.spec.ts` :: `unsupported file type shows an inline role=alert error, no crash` |
+| TC-0444 | A large picture is scaled down to 512 pixels and 150 KiB; a broken one is refused (#1763) | `e2e/dexie/card-image-upload.spec.ts` :: `TC-0444: a large picture is scaled down, and a broken one is refused` |
 | TC-0445 | Under "Advanced" the image path of a card can still be typed by hand (#1763) | `e2e/dexie/card-image-upload.spec.ts` :: `Advanced asset-path toggle reveals the manual path field`<br>`frontend/src/components/create-lesson/fields/CardImageField.test.tsx` :: `exposes an advanced manual-path fallback that emits the typed path` |
+| TC-0446 | An uploaded card picture survives export and import (#1764) | `e2e/dexie/card-image-upload.spec.ts` :: `TC-0446: an uploaded picture survives export and import` |
 
 ### Lesson Player UX (v2.3.0) (TS-0056)
 
 | TC | What is checked | Test |
 |----|----|----|
 | TC-0448 | The pause button sits in the sticky footer and pauses the lesson (#1644, #1642) | `e2e/dexie/lesson-pause-position.spec.ts` :: `theory steps only, pause glyph: it pauses instead of leaving silently`<br>`frontend/src/components/lesson/chrome/LessonFooterNav.test.tsx` :: `orders the footer Previous -> Pause -> action for a sensible focus flow`<br>`frontend/src/components/lesson/chrome/LessonFooterNav.test.tsx` :: `practice footer stays sticky-bottom and pads with the safe-area utility` |
+| TC-0449 | A lesson reloaded after two theory steps opens on the same step (#3075) | `e2e/dexie/lesson-pause-position.spec.ts` :: `theory steps only, reload: the position survives` |
 | TC-0450 | The pause button asks even before the first exercise, and the paused lesson is listed on the dashboard (#3075) | `e2e/dexie/lesson-pause-position.spec.ts` :: `theory steps only, pause glyph: it pauses instead of leaving silently`<br>`e2e/dexie/lesson-pause-position.spec.ts` :: `Start over in the resume dialog asks before it resets (#3361)`<br>`frontend/src/components/lesson/dialogs/LessonExitDialog.test.tsx` :: `renders three actions when open` |
 | TC-0451 | Leaving a lesson through the menu, the logo or the back button lets you go on at the same step later (#3075) | `e2e/dexie/lesson-pause-position.spec.ts` :: `in-app navigation pauses at the last step and the dashboard resumes there`<br>`e2e/dexie/lesson-pause-position.spec.ts` :: `a menu entry pauses at the current step (wide layout)`<br>`e2e/dexie/lesson-pause-position.spec.ts` :: `the browser back button pauses at the current step`<br>`e2e/dexie/lesson-pause-position.spec.ts` :: `a menu entry pauses at the current step (narrow layout)` |
-| TC-0918 | "Start over" asks before it resets and only then begins at step 1 again (#3361) | `e2e/dexie/lesson-pause-position.spec.ts` :: `Start over in the resume dialog asks before it resets (#3361)` |
+| TC-0452 | With automatic advance a right answer moves on, and going back stays on the step (#1921) | `e2e/dexie/lesson-player.spec.ts` :: `TC-0452: with automatic advance a right answer moves on, and going back stays` |
+| TC-0453 | The lesson shows no description above its steps (#1635) | `e2e/dexie/lesson-player.spec.ts` :: `TC-0919, TC-0453: a learner without a profile is offered one, and a lesson does not show its description` |
 | TC-0454 | The lesson summary shows exactly one favorite button (#1649) | `e2e/dexie/lesson-summary-favorite.spec.ts` :: `summary renders exactly one favorite button` |
 | TC-0455 | The "Skip to content" link becomes visible and readable on the first Tab (#1727) | `e2e/dexie/skip-link-visible.spec.ts` :: `focused link is on-screen, compact, and its label color differs from the background` |
+| TC-0917 | Switching to another app and back does not pause the lesson (#3361) | `e2e/dexie/lesson-pause-position.spec.ts` :: `an app switch mid-lesson flushes but does not pause: no resume dialog (#3361)` |
+| TC-0918 | "Start over" asks before it resets and only then begins at step 1 again (#3361) | `e2e/dexie/lesson-pause-position.spec.ts` :: `Start over in the resume dialog asks before it resets (#3361)` |
+| TC-0919 | A learner without a profile is offered one in the lesson; with a profile the notice is gone (#3364) | `e2e/dexie/lesson-player.spec.ts` :: `TC-0919, TC-0453: a learner without a profile is offered one, and a lesson does not show its description` |
+| TC-0930 | A lesson left on an earlier step opens on that step again (#3365) | `e2e/dexie/lesson-player.spec.ts` :: `TC-0930: a lesson left on an earlier step opens on that step again` |
 
 ### Invalid lesson: friendly error message (#1808 / #1824) (TS-0057)
 
