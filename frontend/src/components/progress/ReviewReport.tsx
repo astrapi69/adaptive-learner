@@ -47,6 +47,9 @@ interface ReviewReportProps {
   /** Readable text per {@link elementLabelKey} for the weak spots (#4138); a
    *  spot without an entry shows its correct answer, then its element key. */
   elementLabels?: ReadonlyMap<string, string>;
+  /** Title per lesson id for the per-lesson breakdown (#4463); a lesson
+   *  without an entry shows its id, which is the file name. */
+  lessonTitles?: ReadonlyMap<string, string>;
 }
 
 /** Whole-minute rendering of a second count ("47 min"). */
@@ -133,6 +136,7 @@ export default function ReviewReport({
   practiceHref,
   backHref,
   elementLabels,
+  lessonTitles,
 }: ReviewReportProps) {
   const Heading = `h${headingLevel}` as const;
   const headingClass = "text-base font-semibold text-fg-primary";
@@ -190,7 +194,7 @@ export default function ReviewReport({
                 className="flex items-center justify-between gap-3 rounded-app border border-border px-3 py-2 text-sm"
               >
                 <span className="truncate text-fg-primary">
-                  {lesson.lessonId}
+                  {lessonTitles?.get(lesson.lessonId) ?? lesson.lessonId}
                 </span>
                 <span className="flex-none text-fg-muted">
                   {mistakes(lesson.errors)}
