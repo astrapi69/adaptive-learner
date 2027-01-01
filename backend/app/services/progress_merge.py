@@ -49,6 +49,7 @@ LIFECYCLE_FIELDS: tuple[str, ...] = (
     "paused_at",
     "abandoned_at",
     "recent_steps",
+    "xp_stars",
     "updated_at",
 )
 

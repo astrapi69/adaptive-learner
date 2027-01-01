@@ -61,22 +61,45 @@ function isCorrectedElement(row: ElementError): boolean {
   return row.mastered === true || (row.correct_streak ?? 0) > 0;
 }
 
+/** An answer and its step result are stored a moment apart. */
+const RUN_START_TOLERANCE_MS = 5_000;
+
+/**
+ * The time (ms) from which an error belongs to the current run: its first
+ * graded step (#4485). Null when the row does not say. Twin of the backend
+ * ``run_errors_since``.
+ */
+function runErrorsSince(progress: LessonProgress | null): number | null {
+  const times = Object.values(progress?.step_results ?? {})
+    .map((step) => Date.parse(step?.completed_at ?? ""))
+    .filter((graded) => !Number.isNaN(graded));
+  return times.length > 0 ? Math.min(...times) - RUN_START_TOLERANCE_MS : null;
+}
+
 /**
  * Count the previously-wrong elements that are now resolved, bounded by the
- * run's wrong-element count.
+ * run's wrong-element count. An element whose last error is older than
+ * ``since`` was fixed in an earlier run and says nothing about the mistakes
+ * of this one (#4485).
  *
  * @param sessionErrors - live ``ElementError`` rows for the lesson.
  * @param wrongInRun - ``score_total - score_correct`` for this run; the cap.
+ * @param since - see {@link runErrorsSince}; null counts every row.
  */
 export function countCorrectedElements(
   sessionErrors: readonly ElementError[],
   wrongInRun: number,
+  since: number | null = null,
 ): number {
   const cap = Math.max(0, wrongInRun);
   if (cap === 0) return 0;
   let resolved = 0;
   for (const row of sessionErrors) {
-    if (isCorrectedElement(row)) resolved += 1;
+    if (!isCorrectedElement(row)) continue;
+    if (since !== null && !(Date.parse(row.last_error_at ?? "") >= since)) {
+      continue;
+    }
+    resolved += 1;
   }
   return Math.min(resolved, cap);
 }
@@ -94,7 +117,11 @@ export function deriveCorrectionAdjustedScore(
   const immediateCorrect = progress?.score_correct ?? 0;
   const total = progress?.score_total ?? 0;
   const wrongInRun = Math.max(0, total - immediateCorrect);
-  const correctedCount = countCorrectedElements(sessionErrors, wrongInRun);
+  const correctedCount = countCorrectedElements(
+    sessionErrors,
+    wrongInRun,
+    runErrorsSince(progress),
+  );
   const finalCorrect = Math.min(total, immediateCorrect + correctedCount);
   const remaining = Math.max(0, total - finalCorrect);
   const pct = (value: number): number =>

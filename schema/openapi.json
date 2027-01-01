@@ -7295,6 +7295,35 @@
         "title": "_EvaluateBody",
         "type": "object"
       },
+      "_LessonCorrectionsBody": {
+        "properties": {
+          "lesson_filename": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Lesson Filename",
+            "type": "string"
+          },
+          "set_id": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Set Id",
+            "type": "string"
+          },
+          "source": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "set_id",
+          "lesson_filename"
+        ],
+        "title": "_LessonCorrectionsBody",
+        "type": "object"
+      },
       "_LessonCreateBody": {
         "description": "POST body for /curricula/{id}/lessons. Curriculum is path-\nderived (forge prevention). ``content`` defaults to empty so\na learner can create the lesson header first and fill the\nbody later via PATCH.",
         "properties": {
@@ -11247,6 +11276,61 @@
           }
         },
         "summary": "Award Import",
+        "tags": [
+          "Gamification"
+        ]
+      }
+    },
+    "/api/plugins/gamification/xp/{user_id}/lesson-corrections": {
+      "post": {
+        "description": "#4485 - credit the XP of mistakes fixed after a completed lesson.\n\nAdds only what is not credited yet. Returns the XP state.",
+        "operationId": "credit_lesson_corrections_api_plugins_gamification_xp__user_id__lesson_corrections_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "title": "User Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/_LessonCorrectionsBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Credit Lesson Corrections Api Plugins Gamification Xp  User Id  Lesson Corrections Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Credit Lesson Corrections",
         "tags": [
           "Gamification"
         ]

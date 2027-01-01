@@ -46,6 +46,7 @@ const LIFECYCLE_FIELDS: readonly string[] = [
   "paused_at",
   "abandoned_at",
   "recent_steps",
+  "xp_stars",
   "updated_at",
 ];
 

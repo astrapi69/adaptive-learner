@@ -39,10 +39,21 @@ import { currentStreakDays } from "../../lib/gamification/streak";
 import { deriveCorrectionAdjustedScore } from "../../lib/lesson/correction-adjusted-score";
 import { configForMode } from "../../lib/learning/lessonModeConfig";
 import type { LessonMode } from "../../lib/learning/lessonModePref";
-import { nowIso } from "../dexie/db";
+import { getDb, nowIso } from "../dexie/db";
 import { listElementErrorsDexie } from "../lessons/element-errors-dexie";
-import { persistXP, userActivityDates } from "./gamification";
-import type { LessonProgress, XPAwardResult } from "../types";
+import { getLessonProgressDexie } from "../lessons/lesson-progress-dexie";
+import {
+  getOrCreateUserXP,
+  getXPState,
+  persistXP,
+  userActivityDates,
+} from "./gamification";
+import type {
+  LessonProgress,
+  LessonRef,
+  XPAwardResult,
+  XPState,
+} from "../types";
 
 /**
  * #2479 — the stars the XP award is scored on. For practice (and every
@@ -103,14 +114,15 @@ export async function awardLessonXpDexie(
   // isFirstAttempt (which expects the raw JSON-on-Text shape
   // Python's _is_first_attempt_from_step_results consumes)
   // sees the same input shape.
-  const firstAttempt = isFirstAttempt(JSON.stringify(progress.step_results));
+  // The no-mistakes bonus is for the first pass, never for a corrected one.
+  const firstAttempt =
+    isFirstAttempt(JSON.stringify(progress.step_results)) &&
+    computeStars(progress.score_correct, progress.score_total) === 3;
   // #1007 Phase 2 — apply the lesson mode's reward weight (exam = 1.5×).
   // configForMode falls back to practice (1.0×) for an unknown/missing mode.
   const mode = (progress.lesson_mode ?? "practice") as LessonMode;
   // #2479 — score on the correction-adjusted stars so the credited XP
-  // matches what the summary shows after the correction round. The
-  // first-attempt bonus below still reads the frozen step_results, so a
-  // corrected (not first-try) run never earns the no-mistakes bonus.
+  // matches what the summary shows after the correction round.
   const stars = await starsForAward(userId, progress, mode);
   const xpMultiplier = configForMode(mode).xpMultiplier;
   // #2893 - the game-mode combo bonus rides the upsert body; the
@@ -123,6 +135,7 @@ export async function awardLessonXpDexie(
     combo_bonus: comboBonusXp,
   });
 
+  await getDb().lessonProgress.update(progress.id, { xp_stars: stars });
   const { row, levelUp } = await persistXP(userId, award.xp_earned);
   // The XPBreakdown type uses optional snake_case fields;
   // XPAwardResult expects a flat Record<string, number>. Filter
@@ -144,4 +157,53 @@ export async function awardLessonXpDexie(
     breakdown,
     reason: award.reason,
   };
+}
+
+/**
+ * Credit the XP that mistakes fixed after a lesson are worth (#4485).
+ *
+ * The lesson's XP are credited when it is completed, before the correction
+ * round. Once corrections raise the stars, this adds the difference and keeps
+ * the new stars on the row in the same transaction, so a second call adds
+ * nothing. An exam keeps its first pass, and a row without credited stars is
+ * left alone. Twin of the backend ``credit_lesson_corrections``.
+ *
+ * @returns The XP state after the credit.
+ */
+export async function creditLessonCorrectionsDexie(
+  userId: string,
+  lesson: LessonRef,
+): Promise<XPState> {
+  const progress = await getLessonProgressDexie(
+    userId,
+    lesson.source,
+    lesson.set_id,
+    lesson.lesson_filename,
+  );
+  if (progress?.status !== "completed") return getXPState(userId);
+  const mode = (progress.lesson_mode ?? "practice") as LessonMode;
+  const stars = await starsForAward(userId, progress, mode);
+  const activity = await userActivityDates(userId);
+  const worth = (count: number) =>
+    calculateLessonSessionXp({
+      stars: count,
+      first_attempt: false,
+      streak_days: currentStreakDays(activity, nowIso().slice(0, 10)),
+      xp_multiplier: configForMode(mode).xpMultiplier,
+    }).xp_earned;
+  await getOrCreateUserXP(userId);
+  const db = getDb();
+  await db.transaction("rw", db.lessonProgress, db.userXp, async () => {
+    const row = await db.lessonProgress.get(progress.id);
+    const credited = row?.xp_stars;
+    if (credited === undefined || credited === null || credited >= stars) {
+      return;
+    }
+    await db.lessonProgress.update(progress.id, {
+      xp_stars: stars,
+      updated_at: nowIso(),
+    });
+    await persistXP(userId, worth(stars) - worth(credited));
+  });
+  return getXPState(userId);
 }

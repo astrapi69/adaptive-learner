@@ -94,6 +94,7 @@
 | `POST` | `/api/plugins/gamification/xp/{user_id}/award` | Manual Award |
 | `POST` | `/api/plugins/gamification/xp/{user_id}/award-assessment` | Award Assessment |
 | `POST` | `/api/plugins/gamification/xp/{user_id}/award-import` | Award Import |
+| `POST` | `/api/plugins/gamification/xp/{user_id}/lesson-corrections` | Credit Lesson Corrections |
 | `GET` | `/api/plugins/gamification/xp/{user_id}/purchases` | List Purchases |
 | `POST` | `/api/plugins/gamification/xp/{user_id}/purchases` | Purchase Item |
 | `POST` | `/api/plugins/gamification/xp/{user_id}/spend` | Spend Xp |

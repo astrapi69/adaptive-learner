@@ -342,7 +342,10 @@ Der Plan für Menschen beginnt [hier](../testplan-adaptive-learner.md).
 
 | TC | Was geprüft wird | Test |
 |----|----|----|
+| TC-0305 | Nach der Korrekturrunde hat der Punktzahl-Balken einen gefüllten Teil für den ersten Versuch und einen schraffierten für die Korrekturen, mit Legende; Sterne und Botschaft folgen dem Endstand | `e2e/dexie/correction-round.spec.ts` :: `TC-0305, TC-0306, TC-0318: fixing every mistake fills the bar, the stars and the XP` |
+| TC-0306 | Die XP für die korrigierten Fehler werden angezeigt und einmal gutgeschrieben, auch nach dem Neuladen | `e2e/dexie/correction-round.spec.ts` :: `TC-0305, TC-0306, TC-0318: fixing every mistake fills the bar, the stars and the XP` |
 | TC-0307 | Ohne Korrektur bleibt der Ergebnisbalken einfarbig und ohne Legende, Sterne und Botschaft bleiben (#2479) | `frontend/src/components/lesson/summary/LessonSummary.correction.test.tsx` :: `stays single-segment with first-pass stars when nothing was corrected`<br>`frontend/src/pages/lesson/Lesson.test.tsx` :: `summary shows no confetti below 3 stars but still shows a message` |
+| TC-0308 | Eine Prüfung behält nach der Korrekturrunde Punktzahl, Sterne und XP des ersten Durchgangs | `e2e/dexie/correction-round.spec.ts` :: `TC-0308: an exam keeps the result of the first pass` |
 
 ### TS-0045 „Warum du diese verpasst hast" zeigt die Frage (#2757)
 
@@ -356,12 +359,21 @@ Der Plan für Menschen beginnt [hier](../testplan-adaptive-learner.md).
 
 | TC | Was geprüft wird | Test |
 |----|----|----|
+| TC-0314 | In der ausführlichen Auswertung ist „Fehler ausbessern" zugeklappt, und kein Textfeld hat den Fokus | `e2e/dexie/correction-round.spec.ts` :: `TC-0314, TC-0315, TC-0316: the section waits folded, takes the focus once opened, and leads to the real exercises` |
+| TC-0315 | „Jetzt ausbessern" öffnet die erste Übung und setzt den Fokus in die Lücke | `e2e/dexie/correction-round.spec.ts` :: `TC-0314, TC-0315, TC-0316: the section waits folded, takes the focus once opened, and leads to the real exercises` |
+| TC-0316 | „Alle Übungen erneut" im aufgeklappten Bereich führt zu den fehlgeschlagenen Übungen | `e2e/dexie/correction-round.spec.ts` :: `TC-0314, TC-0315, TC-0316: the section waits folded, takes the focus once opened, and leads to the real exercises` |
+| TC-0317 | Keine Karte unter den nächsten Schritten wiederholt die Fehler, und Enter nimmt die erste Karte | `e2e/dexie/correction-round.spec.ts` :: `TC-0317: no card repeats the mistakes, and Enter takes the first card` |
+| TC-0318 | Sind alle Fehler korrigiert, sagt der Bereich das und zeigt keine Übung | `e2e/dexie/correction-round.spec.ts` :: `TC-0305, TC-0306, TC-0318: fixing every mistake fills the bar, the stars and the XP` |
+| TC-0319 | Fehler, aus denen sich keine Schnellübung machen lässt, führen direkt zu „Alle Übungen erneut" | `e2e/dexie/correction-round.spec.ts` :: `TC-0319: mistakes no drill can be made of go straight to the exercises` |
 | TC-0320 | Der Fehler-Bereich steht in der Standard-Reihenfolge vor den nächsten Schritten und bleibt umsortierbar (#2570) | `frontend/src/components/lesson/summary/LessonSummary.explanations-position.test.tsx` :: `default order: 'Why you missed these' renders directly above the correction round, which now precedes next_steps as the last content section`<br>`frontend/src/components/settings/controls/lesson/SummarySectionsControl.test.tsx` :: `Move-up reorders the list and persists the new order`<br>`frontend/src/components/lesson/summary/LessonSummary.sections.test.tsx` :: `renders the sections in a CUSTOM configured order (correction first)` |
 
 ### Korrekturrunde: Ergebnis bleibt stehen, dann Weiter (#3125) (TS-0047)
 
 | TC | Was geprüft wird | Test |
 |----|----|----|
+| TC-0321 | Eine richtige Übung färbt die Lücke grün und bleibt bis „Weiter" stehen | `e2e/dexie/correction-round.spec.ts` :: `TC-0321, TC-0322: a right drill stays until Continue, and the round can be skipped` |
+| TC-0322 | Enter führt von einer geprüften Übung zur nächsten | `e2e/dexie/correction-round.spec.ts` :: `TC-0321, TC-0322: a right drill stays until Continue, and the round can be skipped` |
+| TC-0323 | Eine falsche Übung färbt die Lücke rot und lässt die Lösung stehen, auch mit Auto-Weiter | `e2e/dexie/correction-round.spec.ts` :: `TC-0323: a wrong drill keeps the solution in view, also with auto-advance on` |
 | TC-0324 | Mit eingeschaltetem Auto-Weiter zeigt die Korrekturrunde nach einer richtigen Antwort kurz den Erfolgsbalken und geht von allein weiter (#3125) | `frontend/src/components/settings/controls/lesson/InteractionControl.test.tsx` :: `flipping the $name toggle persists the new value under $key`<br>`frontend/src/components/exercises/feedback/CorrectionBlock.test.tsx` :: `a correct answer auto-advances only with the lesson's auto-advance setting on (#3125)` |
 | TC-0325 | Nach der letzten Korrekturübung führt „Weiter“ zur Abschlussmeldung mit der Zahl der richtig verbesserten Elemente (#3125) | `frontend/src/components/exercises/feedback/CorrectionBlock.test.tsx` :: `completing a cloze calls recordBulk with the attempt + advances`<br>`frontend/src/components/exercises/feedback/CorrectionBlock.test.tsx` :: `a wrong answer holds with the reveal and a plain Continue, then moves on (#3125)` |
 

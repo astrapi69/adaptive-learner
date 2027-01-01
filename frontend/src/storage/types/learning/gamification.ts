@@ -109,6 +109,13 @@ export interface XpPurchaseResult {
   purchase: XpPurchaseRecord;
 }
 
+/** One lesson of one set, as the progress rows name it. */
+export interface LessonRef {
+  source: string;
+  set_id: string;
+  lesson_filename: string;
+}
+
 export interface IGamificationNamespace {
   getState(userId: string): Promise<XPState>;
   awardAssessment(userId: string): Promise<XPAwardResult>;
@@ -117,6 +124,9 @@ export interface IGamificationNamespace {
    *  spent hint. The total never goes below zero. Returns the new XP
    *  state so the caller can surface the updated total. */
   spendXp(userId: string, amount: number, reason: string): Promise<XPState>;
+  /** #4485 — credit the XP of mistakes fixed after a completed lesson. Adds
+   *  only what is not credited yet, so calling it again is harmless. */
+  creditLessonCorrections(userId: string, lesson: LessonRef): Promise<XPState>;
   /** #3445 — buy an item: the deduction and the purchase record land in
    *  one transaction. A recorded purchase charges nothing again. Rejects
    *  with ``ApiError(400)`` when the balance is below ``cost``. */

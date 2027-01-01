@@ -24,7 +24,10 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { _resetDbForTests, getDb } from "../dexie/db";
 import { dexieStorage } from "../dexie-storage";
-import { awardLessonXpDexie } from "./lesson-xp-dexie";
+import {
+  awardLessonXpDexie,
+  creditLessonCorrectionsDexie,
+} from "./lesson-xp-dexie";
 import type { LessonProgress } from "../types";
 
 const USER = "user-1";
@@ -416,5 +419,69 @@ describe("DexieStorage.lessonProgress.upsert fires the lesson-XP hook (Phase 50D
     }
     const xp = await getDb().userXp.where({ user_id: USER }).first();
     expect(xp).toBeUndefined();
+  });
+});
+
+describe("creditLessonCorrectionsDexie (#4485)", () => {
+  const LESSON_REF = {
+    source: SOURCE,
+    set_id: SET_ID,
+    lesson_filename: LESSON,
+  };
+
+  /** A finished run with 10 of 16 right, stored and credited. */
+  async function finishLesson(
+    extra: Partial<LessonProgress> = {},
+  ): Promise<LessonProgress> {
+    const progress = {
+      ...buildCompletedProgress({
+        score_correct: 10,
+        score_total: 16,
+        attempts: 1,
+      }),
+      ...extra,
+    };
+    await getDb().lessonProgress.put(progress);
+    await awardLessonXpDexie(USER, progress);
+    return progress;
+  }
+
+  it("credits the difference once", async () => {
+    await finishLesson();
+    const credit = () => creditLessonCorrectionsDexie(USER, LESSON_REF);
+    expect((await credit()).total_xp).toBe(40);
+    await seedCorrectedElements(6);
+    expect((await credit()).total_xp).toBe(60);
+    expect((await credit()).total_xp).toBe(60);
+  });
+
+  it("credits once when two calls race", async () => {
+    await finishLesson();
+    await seedCorrectedElements(6);
+    await Promise.all([
+      creditLessonCorrectionsDexie(USER, LESSON_REF),
+      creditLessonCorrectionsDexie(USER, LESSON_REF),
+    ]);
+    expect((await getDb().userXp.toArray())[0].total_xp).toBe(60);
+  });
+
+  it.each([
+    ["an exam", { lesson_mode: "exam" }],
+    ["a run started over", { status: "in_progress" }],
+  ] as const)("leaves %s alone", async (_name, extra) => {
+    const progress = await finishLesson(extra);
+    const before = (await getDb().userXp.toArray())[0].total_xp;
+    await seedCorrectedElements(6);
+    const state = await creditLessonCorrectionsDexie(USER, LESSON_REF);
+    expect(state.total_xp).toBe(before);
+    expect(progress.id).toBeTruthy();
+  });
+
+  it("leaves a row from before the field alone", async () => {
+    const progress = await finishLesson();
+    await getDb().lessonProgress.update(progress.id, { xp_stars: undefined });
+    await seedCorrectedElements(6);
+    const state = await creditLessonCorrectionsDexie(USER, LESSON_REF);
+    expect(state.total_xp).toBe(40);
   });
 });

@@ -308,11 +308,13 @@ function ClozeExercise(
     "min-h-11 min-w-20 rounded-sm border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1 text-base text-[var(--fg)] [font-family:var(--font-sans)] focus:border-[var(--accent)] focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-[var(--accent)] disabled:cursor-default disabled:opacity-[0.85]";
   // Per-blank correctness colour, applied directly on the control
   // (replaces the .cloze-blank-wrapper.is-correct descendant rule).
+  // Important: the unlayered `input, select` rule in 01-base.css beats
+  // every plain utility.
   const blankState = (idx: number): string | false =>
     submitted &&
     (perBlankCorrect[idx]
-      ? "border-[var(--success)] bg-[color-mix(in_srgb,var(--success)_14%,var(--surface))]"
-      : "border-[var(--danger)] bg-[color-mix(in_srgb,var(--danger)_14%,var(--surface))]");
+      ? "border-[var(--success)]! bg-[color-mix(in_srgb,var(--success)_14%,var(--surface))]!"
+      : "border-[var(--danger)]! bg-[color-mix(in_srgb,var(--danger)_14%,var(--surface))]!");
 
   return (
     <section

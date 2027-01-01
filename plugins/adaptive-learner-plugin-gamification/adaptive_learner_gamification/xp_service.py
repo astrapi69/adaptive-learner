@@ -263,7 +263,46 @@ def compute_stars(correct: int, total: int) -> int:
     return 0
 
 
-def count_corrected_elements(rows: Iterable[Any], wrong_in_run: int) -> int:
+#: An answer and its step result are stored a moment apart.
+_RUN_START_TOLERANCE = timedelta(seconds=5)
+
+
+def _parse_time(value: Any) -> datetime | None:
+    """A stored time as an aware datetime (a naive one is UTC), else None."""
+    if isinstance(value, str):
+        try:
+            value = datetime.fromisoformat(value)
+        except ValueError:
+            return None
+    if not isinstance(value, datetime):
+        return None
+    return value if value.tzinfo is not None else value.replace(tzinfo=UTC)
+
+
+def run_errors_since(step_results: str | None) -> datetime | None:
+    """The time from which an error belongs to the current run (#4485).
+
+    That is the first graded step of the run. ``None`` when the row does not
+    say. Twin of the frontend ``runErrorsSince``.
+    """
+    try:
+        results = json.loads(step_results or "{}")
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(results, dict):
+        return None
+    times = [
+        graded
+        for value in results.values()
+        if isinstance(value, dict)
+        and (graded := _parse_time(value.get("completed_at"))) is not None
+    ]
+    return min(times) - _RUN_START_TOLERANCE if times else None
+
+
+def count_corrected_elements(
+    rows: Iterable[Any], wrong_in_run: int, since: datetime | None = None
+) -> int:
     """#2479 — previously-wrong elements now resolved, bounded by the run's
     wrong-element count.
 
@@ -271,7 +310,9 @@ def count_corrected_elements(rows: Iterable[Any], wrong_in_run: int) -> int:
     correction-adjusted-score.ts``). A "corrected" element erred at least
     once (``error_count > 0``) and its latest state is resolved (``mastered``
     or ``correct_streak > 0``). A never-erred (first-try correct) element is
-    excluded; a still-wrong element is excluded. The result never exceeds
+    excluded; a still-wrong element is excluded, and so is one whose last
+    error is older than ``since``: it was fixed in an earlier run and says
+    nothing about the mistakes of this one (#4485). The result never exceeds
     ``wrong_in_run`` so the final correct count can never pass the total.
     """
     cap = max(0, wrong_in_run)
@@ -282,6 +323,10 @@ def count_corrected_elements(rows: Iterable[Any], wrong_in_run: int) -> int:
         if (getattr(row, "error_count", 0) or 0) > 0 and (
             getattr(row, "mastered", False) or (getattr(row, "correct_streak", 0) or 0) > 0
         ):
+            if since is not None:
+                erred_at = _parse_time(getattr(row, "last_error_at", None))
+                if erred_at is None or erred_at < since:
+                    continue
             resolved += 1
     return min(resolved, cap)
 
@@ -322,7 +367,7 @@ def _corrected_adjusted_stars(
         .all()
     )
     wrong_in_run = max(0, score_total - score_correct)
-    corrected = count_corrected_elements(rows, wrong_in_run)
+    corrected = count_corrected_elements(rows, wrong_in_run, run_errors_since(row.step_results))
     final_correct = min(score_total, score_correct + corrected)
     return compute_stars(final_correct, score_total)
 
@@ -628,16 +673,17 @@ def award_xp_for_lesson_session(
     score_correct = int(session.get("score_correct", 0) or 0)
     score_total = int(session.get("score_total", 0) or 0)
     lesson_progress_id = session.get("lesson_progress_id")
-    first_attempt = _is_first_attempt(db, lesson_progress_id)
+    # The no-mistakes bonus is for the first pass, never for a corrected one.
+    first_attempt = (
+        _is_first_attempt(db, lesson_progress_id) and compute_stars(score_correct, score_total) == 3
+    )
 
     activity = _activity_dates_for_user(db, user_id)
     streak = current_streak_days(activity)
 
     mode = _lesson_mode_for_progress(db, lesson_progress_id)
     # #2479 — score on the correction-adjusted stars so the credited XP
-    # matches the summary's post-correction stars + bar. The first-attempt
-    # bonus above still reads the frozen step_results, so a corrected (not
-    # first-try) run never earns the no-mistakes bonus.
+    # matches the summary's post-correction stars + bar.
     stars = _corrected_adjusted_stars(
         db,
         lesson_progress_id=lesson_progress_id,
@@ -653,6 +699,7 @@ def award_xp_for_lesson_session(
         xp_multiplier=lesson_xp_multiplier_for_mode(mode),
         combo_bonus=combo_bonus,
     )
+    _remember_credited_stars(db, lesson_progress_id, stars)
 
     row = _get_or_create_user_xp(db, user_id)
     previous_level = row.level
@@ -665,6 +712,70 @@ def award_xp_for_lesson_session(
     award.level = row.level
     award.level_up = row.level > previous_level
     return award
+
+
+def _remember_credited_stars(db: Session, lesson_progress_id: str | None, stars: int) -> None:
+    """Keep the stars this run's XP are credited for, for a later correction."""
+    from app.models import LessonProgress
+
+    row = db.get(LessonProgress, lesson_progress_id) if lesson_progress_id else None
+    if row is not None:
+        row.xp_stars = stars
+
+
+def credit_lesson_corrections(
+    db: Session, *, user_id: str, source: str, set_id: str, lesson_filename: str
+) -> dict[str, Any]:
+    """Credit the XP that mistakes fixed after a lesson are worth (#4485).
+
+    The lesson's XP are credited when it is completed, before the correction
+    round. Once corrections raise the stars, this adds the difference and
+    keeps the new stars on the row, so a second call adds nothing. An exam
+    keeps its first pass, and a row without credited stars is left alone.
+
+    Returns:
+        The XP state after the credit (see :func:`get_user_xp_state`).
+    """
+    from app.models import LessonProgress
+
+    row = (
+        db.query(LessonProgress)
+        .filter_by(user_id=user_id, source=source, set_id=set_id, lesson_filename=lesson_filename)
+        .first()
+    )
+    if row is None or row.status != "completed" or row.xp_stars is None:
+        return get_user_xp_state(db, user_id)
+    credited = row.xp_stars
+    stars = _corrected_adjusted_stars(
+        db,
+        lesson_progress_id=row.id,
+        score_correct=row.score_correct,
+        score_total=row.score_total,
+        mode=row.lesson_mode,
+    )
+    if stars <= credited:
+        return get_user_xp_state(db, user_id)
+    claimed = (
+        db.query(LessonProgress)
+        .filter(LessonProgress.id == row.id, LessonProgress.xp_stars == credited)
+        .update({LessonProgress.xp_stars: stars}, synchronize_session=False)
+    )
+    if claimed:
+        streak = current_streak_days(_activity_dates_for_user(db, user_id))
+        before, after = (
+            calculate_lesson_session_xp(
+                stars=count,
+                first_attempt=False,
+                streak_days=streak,
+                xp_multiplier=lesson_xp_multiplier_for_mode(row.lesson_mode),
+            ).xp_earned
+            for count in (credited, stars)
+        )
+        xp = _get_or_create_user_xp(db, user_id)
+        xp.total_xp = int(xp.total_xp) + after - before
+        xp.level = compute_level(xp.total_xp)
+    db.commit()
+    return get_user_xp_state(db, user_id)
 
 
 def award_xp_flat(

@@ -75,37 +75,18 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0044 Zusammenfassung zählt Korrekturen mit (#2479)
 
-> TC-0307 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0305, TC-0306, TC-0307, TC-0308 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0305 | Eine Lektion mit mehreren falschen Antworten spielen, dann in der Korrektur-Runde am Ende die Fehler beheben | Der Punktzahl-Balken zeigt zwei Abschnitte: was auf Anhieb saß (voll gefüllt) und was nach Korrektur dazukam (schraffiert), mit Legende „N auf Anhieb" / „N nach Korrektur" | | |
-| TC-0306 | Sterne, Botschaft und die „+N XP" richten sich nach dem Endstand | Wer alle Fehler behebt, bekommt volle Sterne und „Volle Punktzahl!", nicht mehr „1 von 3 Sternen" / „Guter Anfang". Die gutgeschriebene XP entspricht der angezeigten Zahl. | | |
-| TC-0308 | Prüfungsmodus (Exam) | Der Endstand richtet sich NICHT nach der Korrektur - ein Prüfungsergebnis ist der erste Durchgang (Balken einfarbig, Sterne + XP unverändert). | | |
 | TC-0309 | **[MOBILE] Nach der Korrektur ist der Balken auch ohne Farbe lesbar ([#2479](https://github.com/astrapi69/adaptive-learner/issues/2479))**<br>Du brauchst: ein iPhone mit der App auf dem Home-Bildschirm (TC-0762) und die Datei [`zahlen-1-bis-25.csv`](../../../e2e/fixtures/import-table/zahlen-1-bis-25.csv).<br>1. In der App „Inhalte“ > „Importieren“ > „Tabelle importieren“ öffnen, die Datei importieren und bei dem Set „Spielen“ antippen. Etwa die Hälfte der Aufgaben falsch beantworten und die Lektion beenden.<br>2. „Fehler korrigieren“ antippen, dieses Mal alles richtig beantworten und zur Zusammenfassung zurückkehren.<br>3. Den Balken unter „Punktzahl“ ansehen, dann oben auf das helle oder dunkle Farbschema wechseln und noch einmal ansehen. | zu 2: Der Balken ist voll, und alle Sterne sind da.<br>zu 3: In beiden Farbschemas sind zwei Teile zu unterscheiden, einer davon schraffiert. Darunter steht, wie viele Antworten „auf Anhieb“ und wie viele „nach Korrektur“ richtig waren.<br>Automatisiert: `frontend/src/components/lesson/summary/LessonSummary.correction-summary.test.tsx` (Punktzahl, Sterne und Beschriftung).<br>Nur von Hand: ob die Teile auf einem echten iPhone zu unterscheiden sind. | | |
-
-### TS-0046 Ein Fehler-Bereich, zugeklappt (#2496)
-
-> TC-0320 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0314 | Eine Lektion mit mindestens einem Fehler spielen | Auf der Zusammenfassung erscheint der Bereich „Fehler ausbessern (N)" ZUGEKLAPPT: KEIN Textfeld hat den Fokus, es poppt KEINE Tastatur auf (auf dem Handy prüfen - das war der Befund). Die Punktzahl bleibt sichtbar. | | |
-| TC-0315 | Auf „Jetzt ausbessern" tippen | Der Bereich klappt auf, die erste Korrektur-Übung (Lückentext) erscheint und bekommt JETZT den Fokus (Tastatur darf jetzt aufgehen - bewusste Aktion des Nutzers). | | |
-| TC-0316 | Innerhalb des aufgeklappten Bereichs gibt es die sekundäre Aktion „Alle Übungen erneut (N)" | Führt auf die Fehler-wiederholen-Seite mit den echten fehlgeschlagenen Übungen. | | |
-| TC-0317 | In den „Nächste Schritte"-Karten gibt es KEINE eigene „Fehler wiederholen"-Karte mehr | In den einen Bereich zusammengeführt). Enter aktiviert weiterhin die primäre Vorwärts-Karte (Nächste Lektion / Adaptiv / Wiederholung), nie den zugeklappten Fehler-Bereich. | | |
-| TC-0318 | Sind bereits alle Fehler korrigiert, zeigt der Bereich eine kurze Erfolgsmeldung ("Alle Fehler korrigiert!") statt einer Übung. | | | |
-| TC-0319 | #2570: Nur nicht-lückentext-fähige Fehler (kein Cloze generierbar) | Der Bereich zeigt DIREKT „Wiederhole deine Fehler" mit dem Hinweis „Das lässt sich nicht als Schnellübung anzeigen - wiederhole stattdessen die Übungen." + dem Button „Alle Übungen erneut (N)". KEIN „Jetzt ausbessern"-Zwischenschritt mehr, der nur ins Leere aufklappen würde. | | |
 
 ### TS-0047 Korrekturrunde: Ergebnis bleibt stehen, dann Weiter (#3125)
 
-> TC-0324, TC-0325 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0321, TC-0322, TC-0323, TC-0324, TC-0325 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0321 | Lektion mit mindestens zwei Fehlern beenden, „Jetzt ausbessern" drücken, die erste Lücke RICHTIG füllen und prüfen | Die Lücke wird grün, „Alles richtig!" erscheint, darunter der grüne Erfolgsbalken mit „Weiter". Die Runde springt NICHT von selbst weiter (Auto-Weiter in Einstellungen > Lernen aus) | | |
-| TC-0322 | „Weiter" drücken (oder Enter) | Jetzt kommt die nächste Übung (Zähler „2 / N") | | |
-| TC-0323 | Eine Lücke FALSCH füllen und prüfen | Die Lücke wird rot, „0 von 1 richtig", Meine Antwort / Lösung bleiben sichtbar, darunter ein schlichter „Weiter"-Knopf; kein Auto-Weiter, auch nicht mit eingeschaltetem Auto-Weiter | | |
 | TC-0326 | Überspringen bleibt jederzeit möglich | Die Gegenüberstellung mit dem vorigen Durchgang (#983) ist unverändert | | |
 
 ### TS-0048 Neue Übungstypen (seit v2.2.0, visuell + funktional)

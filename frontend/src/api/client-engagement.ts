@@ -85,6 +85,21 @@ export const engagementApi = {
         `/plugins/gamification/xp/${encodeURIComponent(userId)}/spend`,
         { method: "POST", body: { amount, reason } },
       ),
+    creditLessonCorrections: (
+      userId: string,
+      lesson: import("../storage/types").LessonRef,
+    ) =>
+      apiCall<import("../storage/types").XPState>(
+        `/plugins/gamification/xp/${encodeURIComponent(userId)}/lesson-corrections`,
+        {
+          method: "POST",
+          body: {
+            source: lesson.source,
+            set_id: lesson.set_id,
+            lesson_filename: lesson.lesson_filename,
+          },
+        },
+      ),
     purchaseItem: (
       userId: string,
       input: import("../storage/types").XpPurchaseInput,

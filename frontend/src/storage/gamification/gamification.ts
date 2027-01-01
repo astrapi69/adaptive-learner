@@ -128,7 +128,7 @@ function bankersRound(value: number): number {
 
 // ---- Dexie persistence ----------------------------------------------------
 
-async function getOrCreateUserXP(userId: string): Promise<UserXPRow> {
+export async function getOrCreateUserXP(userId: string): Promise<UserXPRow> {
   const db = getDb();
   // #390 Phase 2: first-or-create inside one rw transaction so two
   // concurrent first-awards converge to a single row (the &user_id
