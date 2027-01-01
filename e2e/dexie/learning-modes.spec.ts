@@ -1,6 +1,6 @@
 /**
- * The learning modes of a lesson played once each: the mistakes again and
- * without an end; and the time the summary names
+ * The learning modes of a lesson played once each: against the clock, the
+ * mistakes again, and without an end; and the time the summary names
  * (#4357 wave 5).
  *
  * Dexie build, no backend; the set is imported from a ZIP file the test
@@ -21,9 +21,49 @@ import {
 import { importOwnSet, lessonLink, OWN_SET } from "../helpers/own-set";
 import { readTable } from "../helpers/versioned-set";
 
+const fill = (page: Page) => by(page, "lesson-countdown-fill");
+
+/** The colour of the countdown as the browser paints it. */
+const colour = (page: Page) =>
+  fill(page).evaluate((bar) => getComputedStyle(bar).backgroundColor);
+
+/** Seconds left on the countdown. */
+const left = async (page: Page) =>
+  Number(await by(page, "lesson-countdown").getAttribute("data-remaining"));
+
 test.beforeEach(async ({ page }) => {
   await createTestUser(page);
   await importOwnSet(page, ["01", "02"], () => lessonOf(3));
+});
+
+test("TC-0151: the countdown bar shrinks, changes its colour twice and ends the question", async ({
+  page,
+}) => {
+  await prefer(page, { "lesson.default_mode": "timed" });
+  await page.clock.install();
+  await page.goto(lessonLink("01"));
+  await expect(fill(page)).toBeVisible();
+  await expect(by(page, "lesson-timed-timeout")).toHaveCount(0);
+  const total = Number(
+    await by(page, "lesson-countdown")
+      .getByRole("progressbar")
+      .getAttribute("aria-valuemax"),
+  );
+  const full = await colour(page);
+
+  const seen = [full];
+  for (const share of [0.4, 0.2]) {
+    await page.clock.runFor(((await left(page)) - total * share) * 1000);
+    expect(await left(page)).toBeLessThanOrEqual(Math.ceil(total * share));
+    seen.push(await colour(page));
+  }
+  expect(new Set(seen).size).toBe(3);
+
+  await page.clock.runFor((await left(page)) * 1000);
+  await expect(by(page, "lesson-timed-timeout")).toBeVisible();
+  await page.clock.runFor(5_000);
+  await expect(by(page, "free-text-exercise")).toContainText("Wort 1");
+  await expect(by(page, "lesson-timed-timeout")).toHaveCount(0);
 });
 
 test("TC-0152: the mistakes again brings only the exercises answered wrong", async ({

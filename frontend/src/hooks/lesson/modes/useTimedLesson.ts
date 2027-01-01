@@ -92,15 +92,21 @@ export function useTimedLesson({
   const timedExercise = isExerciseStep ? exercise : null;
 
   // Render-phase reset on a new step (React's "storing information from
-  // previous renders"): the reducer snapshots the earned bonus as this
+  // previous renders"), and when the question's limit becomes known later
+  // than its step: the lesson loads after the page, or the learner switches
+  // the mode on during the question. The reducer snapshots the earned bonus as this
   // question's applied bonus and restarts the clock; a pending
   // auto-advance of the previous step is cancelled.
-  if (run.stepIndex !== currentStepIndex) {
+  const baseLimitSeconds = questionLimitSeconds(timedExercise, difficulty, 0);
+  if (
+    run.stepIndex !== currentStepIndex ||
+    run.baseLimitSeconds !== baseLimitSeconds
+  ) {
     dispatch({
       type: "step_entered",
       stepIndex: currentStepIndex,
       enabled,
-      baseLimitSeconds: questionLimitSeconds(timedExercise, difficulty, 0),
+      baseLimitSeconds,
       now: Date.now(),
     });
     if (advanceTimerRef.current !== null) {
