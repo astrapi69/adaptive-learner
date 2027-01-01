@@ -469,6 +469,13 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 ## Content and dashboard
 
+### Step Switch on Phone: Anchor Top, Footer Bottom (#3126) (TS-0065)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0496 | A long step after a short one starts at the top, and its text scrolls to the end | `e2e/dexie/share-steps-diagnostics.spec.ts` :: `TC-0496: a long step after a short one starts at the top and scrolls` |
+| TC-0497 | With “reduce motion” a step starts at the top at once, without a moving scroll | `e2e/dexie/share-steps-diagnostics.spec.ts` :: `TC-0497: with reduced motion each step starts at the top at once` |
+
 ### Settings > Data: Cleanup Cards (#2955) (TS-0066)
 
 | TC | What is checked | Test |
@@ -578,6 +585,23 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 |----|----|----|
 | TC-0981 | Viewing the action history does not include it in the error report (#3804) | `frontend/src/components/error/ErrorReportDialog.test.tsx` :: `viewing the recorded history does not include it in the report` |
 | TC-0983 | The JSON file of the error report holds events only when the action history is ticked (#3804) | `frontend/src/components/error/ErrorReportDialog.test.tsx` :: `the JSON download carries the action history only once it is ticked` |
+
+### Share Result as Image (#2813) (TS-0077)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0562 | “Share image only” hands the share sheet the picture, no text and no link (#2813) | `e2e/dexie/share-steps-diagnostics.spec.ts` :: `TC-0562: the share sheet gets the picture, no text and no link` |
+| TC-0565 | Without a share sheet the picture is saved, and the app says “Image saved” (#2813) | `e2e/dexie/share-steps-diagnostics.spec.ts` :: `TC-0565: without a share sheet the picture is saved and the app says so` |
+
+### New Tab "Diagnosis & Support" Unites Error Report + Probe (#2789) (TS-0078)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-0567 | “Diagnostics & Support” stands between “Help” and “About” (#2789) | `e2e/dexie/share-steps-diagnostics.spec.ts` :: `TC-0567, TC-0568, TC-0569, TC-0570, TC-0571: diagnostics and support have one tab of their own` |
+| TC-0568 | The tab starts with the error report; Developer Mode and the tap probe follow (#2789) | `e2e/dexie/share-steps-diagnostics.spec.ts` :: `TC-0567, TC-0568, TC-0569, TC-0570, TC-0571: diagnostics and support have one tab of their own` |
+| TC-0569 | “About” shows version, strand and links, without the error report (#2789) | `e2e/dexie/share-steps-diagnostics.spec.ts` :: `TC-0567, TC-0568, TC-0569, TC-0570, TC-0571: diagnostics and support have one tab of their own` |
+| TC-0570 | “General” shows the menu position, without Developer Mode and diagnostics (#2789) | `e2e/dexie/share-steps-diagnostics.spec.ts` :: `TC-0567, TC-0568, TC-0569, TC-0570, TC-0571: diagnostics and support have one tab of their own` |
+| TC-0571 | The link with `?tab=diagnostics` opens the tab at once (#2789) | `e2e/dexie/share-steps-diagnostics.spec.ts` :: `TC-0567, TC-0568, TC-0569, TC-0570, TC-0571: diagnostics and support have one tab of their own` |
 
 ### Discover + Registry (since v2.2.0) (TS-0079)
 
