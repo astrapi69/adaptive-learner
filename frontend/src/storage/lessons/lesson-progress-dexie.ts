@@ -264,6 +264,7 @@ function applyLifecycle(
     row.score_total = 0;
     row.current_step = 0;
     row.run_time_seconds = 0;
+    row.xp_stars = null;
   } else if (body.mark_resumed && row.status === "paused") {
     row.status = "in_progress";
     row.paused_at = null;
@@ -276,6 +277,7 @@ function applyLifecycle(
     row.score_total = 0;
     row.current_step = 0;
     row.run_time_seconds = 0;
+    row.xp_stars = null;
     row.paused_at = null;
     row.abandoned_at = null;
   }

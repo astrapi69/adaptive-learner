@@ -592,6 +592,9 @@ TABLES: dict[str, TableSpec] = {
             "attempt_history",
             # #3365 - the last ten learner actions; the resume reads them.
             "recent_steps",
+            # #4485 - the stars already credited; without it a restored
+            # lesson would never credit its corrections.
+            "xp_stars",
         ),
         timestamp_field="updated_at",
         append_only=False,

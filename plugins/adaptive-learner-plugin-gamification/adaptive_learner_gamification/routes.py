@@ -69,6 +69,26 @@ def award_import(user_id: str, db: Session = Depends(get_db)) -> dict[str, Any]:
     return award.to_dict()
 
 
+class _LessonCorrectionsBody(BaseModel):
+    source: str = Field(min_length=1, max_length=200)
+    set_id: str = Field(min_length=1, max_length=120)
+    lesson_filename: str = Field(min_length=1, max_length=200)
+
+
+@router.post("/xp/{user_id}/lesson-corrections")
+def credit_lesson_corrections(
+    user_id: str, body: _LessonCorrectionsBody, db: Session = Depends(get_db)
+) -> dict[str, Any]:
+    """#4485 - credit the XP of mistakes fixed after a completed lesson.
+
+    Adds only what is not credited yet. Returns the XP state.
+    """
+    _ensure_user(db, user_id)
+    state = xp_service.credit_lesson_corrections(db, user_id=user_id, **body.model_dump())
+    badge_service.evaluate_user(db, user_id)
+    return state
+
+
 @router.post("/xp/{user_id}/spend")
 def spend_xp(
     user_id: str,

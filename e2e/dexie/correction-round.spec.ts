@@ -50,12 +50,16 @@ test.beforeEach(async ({ page }) => {
 const threeWords = (page: Page) =>
   importOwnSet(page, ["01", "02"], () => lessonOf(3));
 
-test("TC-0305, TC-0318: fixing every mistake fills the bar and the stars", async ({
+test("TC-0305, TC-0306, TC-0318: fixing every mistake fills the bar, the stars and the XP", async ({
   page,
 }) => {
   await threeWords(page);
+  const before = await storedXp(page);
   await play(page, "01", "wrw");
   await expect(by(page, "lesson-summary-score")).toHaveText("1 / 3");
+  const gain = by(page, "lesson-summary-xp-gain");
+  await expect(gain).toContainText("+38 XP");
+  expect(await settledXp(page, before)).toBe(before + 38);
   await expect(by(page, "lesson-summary-score-fill-corrected")).toHaveCount(0);
   await openDetails(page);
   await by(page, `${ROUND}-expand`).click();
@@ -65,6 +69,7 @@ test("TC-0305, TC-0318: fixing every mistake fills the bar and the stars", async
   await by(page, `${ROUND}-advance`).click();
 
   const check = async () => {
+    await expect(gain).toContainText("+75 XP");
     await expect(by(page, "lesson-summary-stars")).toHaveAttribute(
       "aria-label",
       "3 von 3 Sternen",
@@ -92,8 +97,10 @@ test("TC-0305, TC-0318: fixing every mistake fills the bar and the stars", async
     expect(await pattern(first)).not.toContain("repeating-linear-gradient");
   };
   await check();
+  await expect.poll(() => storedXp(page)).toBe(before + 75);
   await page.reload();
   await check();
+  expect(await storedXp(page)).toBe(before + 75);
   await openDetails(page);
   await expect(by(page, ROUND)).toContainText("Alle Fehler korrigiert!");
   await expect(by(page, ROUND).getByRole("textbox")).toHaveCount(0);
@@ -253,4 +260,26 @@ test("TC-0319: mistakes no drill can be made of go straight to the exercises", a
   await expect(by(page, "lesson-correction-replay")).toHaveText(
     "Alle Übungen erneut (2)",
   );
+});
+
+test("a word fixed in an earlier run excuses no new mistake (#4485)", async ({
+  page,
+}) => {
+  await threeWords(page);
+  await play(page, "01", "wrr");
+  await by(page, "lesson-summary-fix-mistakes").click();
+  await drill(page, "maison");
+  await by(page, `${ROUND}-advance`).click();
+  await expect(by(page, "lesson-summary-score")).toHaveText("3 / 3");
+  // The next run comes after the time in which an answer and its step
+  // result count as one moment.
+  await page.waitForTimeout(6_000);
+  await page.getByRole("button", { name: "Erneut üben" }).click();
+  for (const word of ["maison", "zzzzz", "fromage"]) {
+    await by(page, "free-text-input").fill(word);
+    await by(page, "lesson-check").click();
+    await by(page, "lesson-next").click();
+  }
+  await expect(by(page, "lesson-summary-score")).toHaveText("2 / 3");
+  await expect(by(page, "lesson-summary-score-fill-corrected")).toHaveCount(0);
 });

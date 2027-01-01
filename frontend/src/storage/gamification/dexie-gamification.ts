@@ -12,6 +12,7 @@
 import { evaluateBadgesForUser, listBadgesWithProgress } from "./badges";
 import { getDb } from "../dexie/db";
 import { awardXPFlat, getXPState, spendXP } from "./gamification";
+import { creditLessonCorrectionsDexie } from "./lesson-xp-dexie";
 import { listPurchasesDexie, purchaseItemDexie } from "./purchases-dexie";
 import {
   calendarHeatmap,
@@ -23,6 +24,15 @@ import type { IStorageService } from "../types";
 export const dexieGamification: IStorageService["gamification"] = {
   getState: (userId) => getXPState(userId),
   spendXp: (userId, amount) => spendXP(userId, amount),
+  creditLessonCorrections: async (userId, lesson) => {
+    const state = await creditLessonCorrectionsDexie(userId, lesson);
+    try {
+      await evaluateBadgesForUser(userId);
+    } catch (err) {
+      console.warn("badge evaluate (corrections) failed", err);
+    }
+    return state;
+  },
   purchaseItem: (userId, input) => purchaseItemDexie(userId, input),
   listPurchases: (userId) => listPurchasesDexie(userId),
   awardAssessment: async (userId) => {

@@ -411,6 +411,7 @@ def _apply_lifecycle_flags(row: LessonProgress, update: ProgressUpdate, now: dat
         row.score_total = 0
         row.current_step = 0
         row.run_time_seconds = 0
+        row.xp_stars = None
     elif update.mark_resumed and row.status == "paused":
         row.status = "in_progress"
         row.paused_at = None
@@ -423,6 +424,7 @@ def _apply_lifecycle_flags(row: LessonProgress, update: ProgressUpdate, now: dat
         row.score_total = 0
         row.current_step = 0
         row.run_time_seconds = 0
+        row.xp_stars = None
         row.paused_at = None
         row.abandoned_at = None
     return just_completed

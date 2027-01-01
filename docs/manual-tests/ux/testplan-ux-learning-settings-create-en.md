@@ -75,11 +75,10 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0044 Summary Counts Corrections (#2479)
 
-> TC-0305, TC-0307, TC-0308 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0305, TC-0306, TC-0307, TC-0308 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0306 | Stars, message and the "+N XP" follow the final state: fixing every mistake earns full stars and "Perfect score!", not "1 of 3 stars" / "Good start". The credited XP matches the number shown. | | | |
 | TC-0309 | **[MOBILE] After the correction the bar can be read without colour ([#2479](https://github.com/astrapi69/adaptive-learner/issues/2479))**<br>You need: an iPhone with the app on the home screen (TC-0762) and the file [`zahlen-1-bis-25.csv`](../../../e2e/fixtures/import-table/zahlen-1-bis-25.csv).<br>1. In the app, open "Content" > "Import" > "Import table", import the file and tap "Play" at the set. Answer about half of the exercises wrong and finish the lesson.<br>2. Tap "Fix mistakes", answer everything right this time and return to the summary.<br>3. Look at the bar below "Score", then switch to the light or dark theme at the top and look again. | after 2: The bar is full, and all stars are there.<br>after 3: In both themes two parts can be told apart, one of them hatched. Below you read how many answers were right "on the first try" and how many "after correcting".<br>Automated: `frontend/src/components/lesson/summary/LessonSummary.correction-summary.test.tsx` (score, stars and labels).<br>By hand only: whether the parts can be told apart on a real iPhone. | | |
 
 ### TS-0047 Correction Round: Result Stays, then Continue (#3125)

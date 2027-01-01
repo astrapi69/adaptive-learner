@@ -552,6 +552,10 @@ export interface LessonProgressRow {
   /** #3365 - the last ten learner actions. Non-indexed, so no Dexie
    *  version bump; pre-feature rows read back as undefined (``?? []``). */
   recent_steps?: import("../types").LessonStepEventStored[];
+  /** #4485 - the stars the XP of the current run are credited for.
+   *  Non-indexed, no version bump; absent until the run is completed and
+   *  on rows from before the field. */
+  xp_stars?: number | null;
 }
 
 /**

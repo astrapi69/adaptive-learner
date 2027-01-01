@@ -272,6 +272,8 @@ export const apiStorage: IStorageService = {
     awardImport: (userId) => api.gamification.awardImport(userId),
     spendXp: (userId, amount, reason) =>
       api.gamification.spendXp(userId, amount, reason),
+    creditLessonCorrections: (userId, lesson) =>
+      api.gamification.creditLessonCorrections(userId, lesson),
     purchaseItem: (userId, input) =>
       api.gamification.purchaseItem(userId, input),
     listPurchases: (userId) => api.gamification.listPurchases(userId),

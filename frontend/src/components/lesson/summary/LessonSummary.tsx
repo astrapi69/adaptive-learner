@@ -101,6 +101,7 @@ import {
   downloadBlob,
 } from "../../../lib/lesson/export/result-download";
 import { isFirstAttempt } from "../../../lib/gamification/first-attempt";
+import { useCorrectionCredit } from "../../../hooks/lesson/useCorrectionCredit";
 import { calculateLessonSessionXp } from "../../../lib/gamification/lesson-xp";
 import { configForMode } from "../../../lib/learning/lessonModeConfig";
 import {
@@ -340,11 +341,22 @@ export default function LessonSummary({
     };
   }, [userId, isCompleted]);
 
+  useCorrectionCredit({
+    userId,
+    progress,
+    stars,
+    firstPassStars: immediateStars,
+    onCredited: (state) => {
+      setLevel(state.level);
+      setTotalXp(state.total_xp);
+    },
+  });
+
   const xpGain = useMemo(() => {
     if (total <= 0) return 0;
-    const firstAttempt = isFirstAttempt(
-      JSON.stringify(progress?.step_results ?? null),
-    );
+    const firstAttempt =
+      immediateStars === 3 &&
+      isFirstAttempt(JSON.stringify(progress?.step_results ?? null));
     return calculateLessonSessionXp({
       stars,
       first_attempt: firstAttempt,
@@ -356,7 +368,15 @@ export default function LessonSummary({
       // so display and credit stay one number.
       combo_bonus: comboBonusXp,
     }).xp_earned;
-  }, [total, progress, stars, streakDays, lessonMode, comboBonusXp]);
+  }, [
+    total,
+    progress,
+    stars,
+    immediateStars,
+    streakDays,
+    lessonMode,
+    comboBonusXp,
+  ]);
 
   // #1007 Phase 2 — the mode reward weight as a percent bonus (exam = 50),
   // surfaced in the exam result card. 0 for practice (no bonus note).

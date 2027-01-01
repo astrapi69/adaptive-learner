@@ -75,11 +75,10 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0044 Zusammenfassung zählt Korrekturen mit (#2479)
 
-> TC-0305, TC-0307, TC-0308 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0305, TC-0306, TC-0307, TC-0308 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0306 | Sterne, Botschaft und die „+N XP" richten sich nach dem Endstand | Wer alle Fehler behebt, bekommt volle Sterne und „Volle Punktzahl!", nicht mehr „1 von 3 Sternen" / „Guter Anfang". Die gutgeschriebene XP entspricht der angezeigten Zahl. | | |
 | TC-0309 | **[MOBILE] Nach der Korrektur ist der Balken auch ohne Farbe lesbar ([#2479](https://github.com/astrapi69/adaptive-learner/issues/2479))**<br>Du brauchst: ein iPhone mit der App auf dem Home-Bildschirm (TC-0762) und die Datei [`zahlen-1-bis-25.csv`](../../../e2e/fixtures/import-table/zahlen-1-bis-25.csv).<br>1. In der App „Inhalte“ > „Importieren“ > „Tabelle importieren“ öffnen, die Datei importieren und bei dem Set „Spielen“ antippen. Etwa die Hälfte der Aufgaben falsch beantworten und die Lektion beenden.<br>2. „Fehler korrigieren“ antippen, dieses Mal alles richtig beantworten und zur Zusammenfassung zurückkehren.<br>3. Den Balken unter „Punktzahl“ ansehen, dann oben auf das helle oder dunkle Farbschema wechseln und noch einmal ansehen. | zu 2: Der Balken ist voll, und alle Sterne sind da.<br>zu 3: In beiden Farbschemas sind zwei Teile zu unterscheiden, einer davon schraffiert. Darunter steht, wie viele Antworten „auf Anhieb“ und wie viele „nach Korrektur“ richtig waren.<br>Automatisiert: `frontend/src/components/lesson/summary/LessonSummary.correction-summary.test.tsx` (Punktzahl, Sterne und Beschriftung).<br>Nur von Hand: ob die Teile auf einem echten iPhone zu unterscheiden sind. | | |
 
 ### TS-0047 Korrekturrunde: Ergebnis bleibt stehen, dann Weiter (#3125)

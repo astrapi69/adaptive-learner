@@ -1543,6 +1543,9 @@ class LessonProgress(Base):
         default="[]",
         server_default="[]",
     )
+    # #4485 - the stars the XP of the current run are credited for; null
+    # until the run is completed and on rows from before the column.
+    xp_stars: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     def __repr__(self) -> str:
         return (

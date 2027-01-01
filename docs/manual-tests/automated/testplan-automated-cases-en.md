@@ -342,7 +342,8 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 
 | TC | What is checked | Test |
 |----|----|----|
-| TC-0305 | After the correction round the score bar has a filled part for the first try and a hatched part for the corrections, with a legend; stars and message follow the final state | `e2e/dexie/correction-round.spec.ts` :: `TC-0305, TC-0318: fixing every mistake fills the bar and the stars` |
+| TC-0305 | After the correction round the score bar has a filled part for the first try and a hatched part for the corrections, with a legend; stars and message follow the final state | `e2e/dexie/correction-round.spec.ts` :: `TC-0305, TC-0306, TC-0318: fixing every mistake fills the bar, the stars and the XP` |
+| TC-0306 | The XP of the corrected mistakes are shown and credited once, also after a reload | `e2e/dexie/correction-round.spec.ts` :: `TC-0305, TC-0306, TC-0318: fixing every mistake fills the bar, the stars and the XP` |
 | TC-0307 | Without a correction the result bar stays in one colour with no legend, stars and message remain (#2479) | `frontend/src/components/lesson/summary/LessonSummary.correction.test.tsx` :: `stays single-segment with first-pass stars when nothing was corrected`<br>`frontend/src/pages/lesson/Lesson.test.tsx` :: `summary shows no confetti below 3 stars but still shows a message` |
 | TC-0308 | An exam keeps score, stars and XP of the first pass after the correction round | `e2e/dexie/correction-round.spec.ts` :: `TC-0308: an exam keeps the result of the first pass` |
 
@@ -362,7 +363,7 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC-0315 | "Fix now" opens the first drill and puts the focus into its blank | `e2e/dexie/correction-round.spec.ts` :: `TC-0314, TC-0315, TC-0316: the section waits folded, takes the focus once opened, and leads to the real exercises` |
 | TC-0316 | "Redo all exercises" in the opened section leads to the failed exercises | `e2e/dexie/correction-round.spec.ts` :: `TC-0314, TC-0315, TC-0316: the section waits folded, takes the focus once opened, and leads to the real exercises` |
 | TC-0317 | No card among the next steps repeats the mistakes, and Enter takes the first card | `e2e/dexie/correction-round.spec.ts` :: `TC-0317: no card repeats the mistakes, and Enter takes the first card` |
-| TC-0318 | With every mistake corrected the section says so and shows no drill | `e2e/dexie/correction-round.spec.ts` :: `TC-0305, TC-0318: fixing every mistake fills the bar and the stars` |
+| TC-0318 | With every mistake corrected the section says so and shows no drill | `e2e/dexie/correction-round.spec.ts` :: `TC-0305, TC-0306, TC-0318: fixing every mistake fills the bar, the stars and the XP` |
 | TC-0319 | Mistakes no drill can be made of go straight to "Redo all exercises" | `e2e/dexie/correction-round.spec.ts` :: `TC-0319: mistakes no drill can be made of go straight to the exercises` |
 | TC-0320 | The mistakes section comes before the next steps by default and can still be reordered (#2570) | `frontend/src/components/lesson/summary/LessonSummary.explanations-position.test.tsx` :: `default order: 'Why you missed these' renders directly above the correction round, which now precedes next_steps as the last content section`<br>`frontend/src/components/settings/controls/lesson/SummarySectionsControl.test.tsx` :: `Move-up reorders the list and persists the new order`<br>`frontend/src/components/lesson/summary/LessonSummary.sections.test.tsx` :: `renders the sections in a CUSTOM configured order (correction first)` |
 

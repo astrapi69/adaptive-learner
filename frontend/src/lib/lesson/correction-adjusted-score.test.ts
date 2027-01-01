@@ -225,3 +225,35 @@ describe("resolveSummaryScoreDisplay", () => {
     expect(d.adjusted.hasCorrections).toBe(false);
   });
 });
+
+describe("a repeated lesson (#4485)", () => {
+  const second = {
+    ...progress(2, 3),
+    step_results: {
+      s0: {
+        correct: 1,
+        total: 1,
+        attempts: 1,
+        completed_at: "2026-08-07T10:00:00Z",
+      },
+      s1: {
+        correct: 0,
+        total: 1,
+        attempts: 1,
+        completed_at: "2026-08-07T10:01:00Z",
+      },
+    },
+  };
+  const fixed = (last_error_at: string | null) =>
+    row({ error_count: 1, correct_streak: 1, last_error_at });
+
+  it.each([
+    ["in an earlier run", "2026-08-06T10:00:00Z", 0],
+    ["at an unknown time", null, 0],
+    ["just before its step was stored", "2026-08-07T09:59:58Z", 1],
+    ["in this run", "2026-08-07T10:01:00Z", 1],
+  ])("an error made %s counts as corrected: %s", (_when, at, count) => {
+    const score = deriveCorrectionAdjustedScore(second, [fixed(at)]);
+    expect(score.correctedCount).toBe(count);
+  });
+});

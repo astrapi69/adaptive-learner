@@ -659,6 +659,7 @@ erDiagram
         Integer best_score_total
         Text attempt_history
         Text recent_steps
+        Integer xp_stars
     }
     element_errors {
         String id PK
@@ -821,6 +822,7 @@ erDiagram
         number best_score_total
         object[] attempt_history
         LessonStepEventStored[] recent_steps
+        number xp_stars
     }
     elementErrors {
         string id PK
