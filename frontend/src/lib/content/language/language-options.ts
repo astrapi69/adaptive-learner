@@ -49,3 +49,25 @@ export function languageOptions(
 /** The CEFR bands a language set can declare: the engine's list (#3399),
  *  re-exported under the name the level selects import. */
 export const CEFR_LEVELS: readonly string[] = ENGINE_CEFR_LEVELS;
+
+/** The learner's language and the language learned. */
+export interface LanguagePair {
+  source: string;
+  target: string;
+}
+
+/**
+ * The pair an import starts with: the learner's language is the app's, the
+ * language learned the first other one offered.
+ *
+ * @example
+ * defaultLanguagePair("de-AT"); // {source: "de", target: "en"}
+ */
+export function defaultLanguagePair(lang: string): LanguagePair {
+  const app = (lang || "en").split("-")[0];
+  const source = LANGUAGE_OPTIONS.some((o) => o.code === app) ? app : "en";
+  return {
+    source,
+    target: LANGUAGE_OPTIONS.find((o) => o.code !== source)?.code ?? source,
+  };
+}

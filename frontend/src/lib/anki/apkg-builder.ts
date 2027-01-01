@@ -23,9 +23,11 @@
  *                  ``{{cN::...}}`` in Text)
  */
 
-import type { Database as SqlJsDatabase, SqlJsStatic } from "sql.js";
+import type { Database as SqlJsDatabase } from "sql.js";
 
+import { loadSqlJs } from "./sql-js";
 import {
+  ANKI_FIELD_SEPARATOR,
   ANKI_SCHEMA_VERSION,
   BASIC_MODEL,
   BASIC_MODEL_ID,
@@ -57,27 +59,6 @@ export interface DeckMetadata {
   /** Long-form description. Anki shows it in the deck info
    *  panel. */
   description?: string;
-}
-
-// ---- sql.js init (lazy, cached) ----
-
-let _sqlJs: SqlJsStatic | null = null;
-
-async function loadSqlJs(): Promise<SqlJsStatic> {
-  if (_sqlJs !== null) return _sqlJs;
-  const initSqlJs = (await import("sql.js")).default;
-  // Vite bundles the .wasm alongside the .js when imported via
-  // ?url; this resolves to the asset URL at build time.
-  const wasmUrl = (await import("sql.js/dist/sql-wasm.wasm?url"))
-    .default as string;
-  // The option is required by @types/sql.js 1.16 although sql.js treats a
-  // missing one as true (sql-wasm.js 1.17.0: ``!== false``). Naming the
-  // default keeps the math functions the app has always built decks with.
-  _sqlJs = await initSqlJs({
-    locateFile: () => wasmUrl,
-    useOldExtensionFunctions: true,
-  });
-  return _sqlJs;
 }
 
 // ---- Helpers ----
@@ -221,8 +202,7 @@ export async function buildApkg(
       const card = cards[i];
       const isBasic = card.type === "basic";
       const modelId = isBasic ? BASIC_MODEL_ID : CLOZE_MODEL_ID;
-      // Anki field separator is U+001F (Unit Separator).
-      const flds = `${card.front}\u001f${card.back}`;
+      const flds = `${card.front}${ANKI_FIELD_SEPARATOR}${card.back}`;
       const sfld = card.front; // sort field = first field
       const csum = fieldChecksum(card.front);
 

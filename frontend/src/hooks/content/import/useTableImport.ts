@@ -24,7 +24,7 @@ import {
   rowsToCards,
   type ColumnRole,
 } from "../../../lib/content/lesson/table/table-import";
-import { LANGUAGE_OPTIONS } from "../../../lib/content/language/language-options";
+import { defaultLanguagePair } from "../../../lib/content/language/language-options";
 import { notify } from "../../../utils/notify";
 import { useI18n } from "../../ui/useI18n";
 
@@ -33,16 +33,6 @@ export interface UseTableImportOptions {
   onImported: () => void;
   /** A table the dialog starts with, for example one pasted elsewhere. */
   initialText?: string;
-}
-
-/** The learner's language and the first other one. */
-function defaultPair(lang: string): { source: string; target: string } {
-  const app = (lang || "en").split("-")[0];
-  const source = LANGUAGE_OPTIONS.some((o) => o.code === app) ? app : "en";
-  return {
-    source,
-    target: LANGUAGE_OPTIONS.find((o) => o.code !== source)?.code ?? source,
-  };
 }
 
 /** Pick images by file name; a file that cannot be read is left out and
@@ -75,7 +65,7 @@ export function useTableImport({
   const [roles, setRoles] = useState<ColumnRole[]>(initial.roles);
   const [images, setImages] = useState<Map<string, string>>(new Map());
   const [title, setTitle] = useState("");
-  const [pair, setPair] = useState(() => defaultPair(lang));
+  const [pair, setPair] = useState(() => defaultLanguagePair(lang));
   const [level, setLevel] = useState("A1");
   const [busy, setBusy] = useState(false);
 
