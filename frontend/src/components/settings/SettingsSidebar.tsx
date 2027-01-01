@@ -10,25 +10,39 @@
  * header. Token-backed Tailwind throughout (theme-correct).
  *
  * Hidden below the 768px breakpoint (``hidden md:block``) — the mobile
- * surface is {@link SettingsMobileMenu}.
+ * surface is {@link SettingsMobileMenu}. Sticky below the app header, whose
+ * height the page passes as ``stickyTop``.
  *
  * @example
- * <SettingsSidebar groups={groups} activeTab={tab} onChange={setTab} />
+ * <SettingsSidebar groups={groups} activeTab={tab} onChange={setTab} stickyTop={69} />
  */
 
 import { useI18n } from "../../hooks/ui/useI18n";
 import type { SettingsNavProps } from "../../lib/settings/sidebar-model";
 import { cn } from "@/lib/utils";
 
+/** Distance in px to the app header above and to the window edge below. */
+const STICKY_GAP = 16;
+
+interface SettingsSidebarProps extends SettingsNavProps {
+  /** Height of the sticky app header in px. Default 0. */
+  stickyTop?: number;
+}
+
 export default function SettingsSidebar({
   groups,
   activeTab,
   onChange,
-}: SettingsNavProps) {
+  stickyTop = 0,
+}: SettingsSidebarProps) {
   const { t } = useI18n();
   return (
     <nav
-      className="hidden md:block md:sticky md:top-4 md:max-h-[calc(100vh-2rem)] md:overflow-y-auto"
+      className="hidden md:block md:sticky md:overflow-y-auto"
+      style={{
+        top: stickyTop + STICKY_GAP,
+        maxHeight: `calc(100vh - ${stickyTop + 2 * STICKY_GAP}px)`,
+      }}
       aria-label={t("settings.nav_aria", "Settings navigation")}
       data-testid="settings-tabs"
     >

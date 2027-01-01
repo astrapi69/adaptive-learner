@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 
 import { isDevMode } from "../../hooks/settings/useDevMode";
@@ -9,6 +9,7 @@ import SettingsMobileMenu from "../../components/settings/SettingsMobileMenu";
 import type { SidebarGroup } from "../../lib/settings/sidebar-model";
 import { LEARNING_SECTION_PARAM } from "../../lib/settings/learning-sections";
 import { useDeferredScroll } from "../../hooks/ui/useDeferredScroll";
+import { useSettingsAnchorOffset } from "./settings/tabs/useSettingsAnchorOffset";
 import { useI18n } from "../../hooks/ui/useI18n";
 import { readLearnerState } from "../../lib/learning/learnerState";
 import { subscribeSettingsRefresh } from "../../lib/settings/settings-refresh-bus";
@@ -153,6 +154,8 @@ export default function Settings() {
     onSettled: () => setPendingScroll(null),
   });
 
+  const { stickyTop } = useSettingsAnchorOffset(useRef<HTMLElement>(null));
+
   // Shared nav model for both the desktop sidebar and the mobile menu
   // (#546). The nine tabs are grouped into four groups; tabs are never
   // removed.
@@ -256,6 +259,7 @@ export default function Settings() {
           groups={sidebarGroups}
           activeTab={activeTab}
           onChange={setActiveTab}
+          stickyTop={stickyTop}
         />
         <div className="min-w-0">
           <GeneralPanel
