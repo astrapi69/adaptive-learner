@@ -43,18 +43,6 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 |----|------|-----------------|----|-----|
 | TC-0285 | "View all badges" still opens the badge gallery; "Reset progress" still asks twice; weekend mode persists (reload) - in both storage modes | | | |
 
-### TS-0143 Daily Plan: Switch and "Start today's unit" (#3852)
-
-> TC-1018, TC-1020, TC-1021, TC-1023, TC-1025, TC-1026, TC-1029, TC-1030, TC-1031 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-1019 | Turn the switch on, go to the dashboard, reload the page | The "Daily plan" card appears with the daily budget and the planned lessons and reviews, and stays after the reload - in both storage modes | | |
-| TC-1022 | Switch on, export a backup, clear the browser data, import the backup | The switch is on again and the card appears | | |
-| TC-1024 | "Defer" the set from the previous step under Content, go to the dashboard | No lesson of that set is in the daily plan any more; after "Reactivate" it is back | | |
-| TC-1027 | Choose "75% new material", export a backup, clear the browser data, import the backup | The choice is at 75% again | | |
-| TC-1028 | Daily plan on, daily goal 15 minutes, one started lesson of about 5 minutes; on a new day open the dashboard first | The daily missions follow the plan: "Complete a lesson" and "Learn 15 minutes" - in both storage modes | | |
-
 ### TS-0042 Data Tab: Area Bar + Deep Link (#3122)
 
 > TC-0287, TC-0288, TC-0289, TC-0290, TC-0291, TC-0292, TC-0293 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).

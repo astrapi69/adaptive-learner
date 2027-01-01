@@ -43,18 +43,6 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 |----|---------|---------------------|----|-----|
 | TC-0285 | „Alle Abzeichen anzeigen" öffnet weiterhin die Abzeichen-Galerie | „Fortschritt zurücksetzen" fragt weiterhin zweimal nach; der Wochenend-Modus speichert (Reload) - in beiden Speicher-Modi | | |
 
-### TS-0143 Tagesplan: Schalter und „Heutige Einheit starten" (#3852)
-
-> TC-1018, TC-1020, TC-1021, TC-1023, TC-1025, TC-1026, TC-1029, TC-1030, TC-1031 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-1019 | Schalter einschalten, zum Dashboard wechseln, Seite neu laden | Die Karte „Tagesplan" erscheint mit Tagesbudget und geplanten Lektionen und Wiederholungen und bleibt nach dem Neuladen da - in beiden Speicher-Modi | | |
-| TC-1022 | Schalter an, Backup exportieren, Browserdaten löschen, Backup importieren | Der Schalter steht wieder auf an, die Karte erscheint | | |
-| TC-1024 | Das Set aus dem vorigen Schritt unter Inhalte „Zurückstellen", zum Dashboard | Keine Lektion dieses Sets mehr im Tagesplan; nach „Wieder aktivieren" ist sie wieder da | | |
-| TC-1027 | „75 % neuer Stoff" wählen, Backup exportieren, Browserdaten löschen, Backup importieren | Die Auswahl steht wieder auf 75 % | | |
-| TC-1028 | Tagesplan an, Tagesziel 15 Minuten, eine angefangene Lektion von etwa 5 Minuten; an einem neuen Tag zuerst das Dashboard öffnen | Die Tagesmissionen folgen dem Plan: „Eine Lektion abschließen" und „15 Minuten lernen" - in beiden Speicher-Modi | | |
-
 ### TS-0042 Daten-Tab: Bereichsleiste + Deep-Link (#3122)
 
 > TC-0287, TC-0288, TC-0289, TC-0290, TC-0291, TC-0292, TC-0293 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
