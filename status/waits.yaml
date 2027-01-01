@@ -22,12 +22,6 @@ issues:
     detail: "Waves 1 to 4 of 5 are done. Wave 5, a test for each case that a program can check, has begun: update protection, deleting lessons, disconnecting a source, the set page with the lesson summary, game mode, game tickets, the arcade (#4446, merged 2026-12-31), bonus lessons, the flash round and the playful exercises (#4451, #4453, merged 2026-12-31), the exercise types and redoing mistakes (#4457, merged 2026-12-31), continue learning, set status and set reset (#4460, merged 2027-01-01) are done; the other groups follow."
     evidence: https://github.com/astrapi69/adaptive-learner/pull/4460
     checked: 2027-01-01
-  adaptive-learner#4477:
-    summary: "My content: the downloaded sets do not show while the connection to GitHub hangs"
-    waits: nothing
-    detail: "In work since 2027-01-01 (#4480): a source that does not answer in time counts as unreachable for the listing, so the stored sets appear."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4480
-    checked: 2027-01-01
   adaptive-learner#4233:
     summary: "the application layer between the UI and getStorage(), one use case at a time"
     waits: nothing
