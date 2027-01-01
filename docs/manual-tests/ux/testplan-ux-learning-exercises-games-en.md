@@ -53,21 +53,12 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0023 Learning Modes (play each once)
 
-> TC-0140, TC-0142, TC-0144, TC-0146, TC-0150, TC-0153, TC-0154, TC-0156, TC-0157, TC-0158, TC-0159, TC-0160, TC-0161, TC-0162 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0140, TC-0141, TC-0142, TC-0143, TC-0144, TC-0145, TC-0146, TC-0147, TC-0148, TC-0149, TC-0150, TC-0152, TC-0153, TC-0154, TC-0155, TC-0156, TC-0157, TC-0158, TC-0159, TC-0160, TC-0161, TC-0162, TC-0963 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0141 | Options panel of an OWN lesson (created, imported, or an "Edit as a copy" fork): entry "Edit this lesson in the editor" visible; clicking lands in the editor with exactly this set and lesson preloaded (#2766) | | | |
-| TC-0143 | Mentor note (own lesson): below every step the "Mentor note" button; save category + text, reopening shows the note prefilled, removing deletes it (#2768) | | | |
-| TC-0145 | Summary of an own lesson with notes: "Mentor notes (n)" block with category, text, per-row removal, and the editor link; without notes and on non-own lessons the block does not appear (#2768) | | | |
-| TC-0147 | Editor of an own lesson with mentor notes: panel "Mentor notes for this lesson (n)" above the wizard; removing a note updates the panel, the runner and the summary (#2769) | | | |
-| TC-0148 | "AI suggestion" per note: with a configured key a short text proposal appears; without a key the BYOK hint; an empty reply shows the "nothing usable" message (#2769) | | | |
-| TC-0149 | "Options" button sits in the SAME ROW as the progress indicator ("Step n of m"), not below it (desktop: bar on the left, button beside it on the right; mobile: tightly packed or a clean wrap, no overlap) (#1942) | | | |
 | TC-0955 | Exam mode with the set's evaluation block (#3736, #3740): turn on Developer Mode (both sets are hidden, #4419), connect the repo `astrapi69/adaptive-learner-content-test`, default mode Exam, own pass threshold 80%. Pilot lesson (`evaluation-pilot-from-de`) with 7 of 10 correct: **Passed**, heading "Hauptstadt-Prüfung", note "Evaluated by this set's own rules, not your own pass threshold", mark "(pass ≥ 60%)"; **no stars** and no star message (such as "Good start - keep going!"), the score bar stays. Control lesson (`evaluation-pilot-control-from-de`) with 7 of 10: **Not passed** against your own 80%, no note, stars and message as before. The same pilot lesson in practice mode: no exam card, stars and summary as before. Resume case (#3742): start the pilot lesson in practice mode (a few answers), leave it, set the default mode to Exam, open the lesson again: the dialog says "This run was started in another mode ...", **no "Continue"**, only "Start over"; after starting over the first question shows "Exam: you only see at the end whether an answer was right ...", and 7 of 10 correct gives **Passed**. The reverse (exam started, opened in practice mode) offers no "Continue" either. An exam is one sitting (#3750): start an exam, answer one question, leave, open it again in exam mode: the dialog says "A started exam cannot be continued ...", no "Continue"; after starting over only this sitting's answers count (all correct gives 10 of 10). After "Start over" or "Retry exam" the mode can be chosen again until the first question is answered (#3746). Under the pass threshold in Settings it says "Sets with their own pass mark use that mark instead." | | | |
 | TC-0151 | Timed mode: countdown bar visible, color transition | | | |
-| TC-0152 | Error mode: only error cards (after at least 1 error) | | | |
-| TC-0155 | Endless: no session end, statistics keep running | | | |
-| TC-0963 | Time in the summary (#3747): play a lesson for a few minutes, leave, reopen it, choose "Start over" and finish quickly: the summary shows only the minutes of this run, not the sum of all visits. Statistics still count the whole study time | | | |
 
 ### TS-0024 Game Mode (#2844)
 
