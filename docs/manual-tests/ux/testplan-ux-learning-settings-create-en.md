@@ -75,37 +75,19 @@ New here? First read [Before the first test case](../testplan-adaptive-learner-e
 
 ### TS-0044 Summary Counts Corrections (#2479)
 
-> TC-0307 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0305, TC-0307, TC-0308 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0305 | Play a lesson with several wrong answers, then fix them in the end-of-lesson correction round. The score bar shows two segments: what was right on the first try (solid fill) and what was fixed after correcting (hatched), with a legend "N on the first try" / "N after correcting". | | | |
 | TC-0306 | Stars, message and the "+N XP" follow the final state: fixing every mistake earns full stars and "Perfect score!", not "1 of 3 stars" / "Good start". The credited XP matches the number shown. | | | |
-| TC-0308 | Exam mode: the result does NOT follow the correction - an exam result is the first pass (single-segment bar, stars + XP unchanged). | | | |
 | TC-0309 | **[MOBILE] After the correction the bar can be read without colour ([#2479](https://github.com/astrapi69/adaptive-learner/issues/2479))**<br>You need: an iPhone with the app on the home screen (TC-0762) and the file [`zahlen-1-bis-25.csv`](../../../e2e/fixtures/import-table/zahlen-1-bis-25.csv).<br>1. In the app, open "Content" > "Import" > "Import table", import the file and tap "Play" at the set. Answer about half of the exercises wrong and finish the lesson.<br>2. Tap "Fix mistakes", answer everything right this time and return to the summary.<br>3. Look at the bar below "Score", then switch to the light or dark theme at the top and look again. | after 2: The bar is full, and all stars are there.<br>after 3: In both themes two parts can be told apart, one of them hatched. Below you read how many answers were right "on the first try" and how many "after correcting".<br>Automated: `frontend/src/components/lesson/summary/LessonSummary.correction-summary.test.tsx` (score, stars and labels).<br>By hand only: whether the parts can be told apart on a real iPhone. | | |
-
-### TS-0046 An Error Area, Collapsed (#2496)
-
-> TC-0320 is checked by a test: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
-
-| TC | Step | Expected Result | OK | BUG |
-|----|------|-----------------|----|-----|
-| TC-0314 | Play a lesson with at least one mistake. On the summary the "Fix your mistakes (N)" section appears COLLAPSED: NO text field has focus, NO keyboard pops up (check on a phone - that was the report). The score stays visible. | | | |
-| TC-0315 | Tap "Fix now" -> the section expands, the first correction drill (cloze) appears and NOW takes focus (the keyboard may open here - it is the user's deliberate action). | | | |
-| TC-0316 | Inside the expanded section there is a secondary "Redo all exercises (N)" action -> goes to the error-replay page with the real failed exercises. | | | |
-| TC-0317 | The "What's next?" cards no longer contain a separate "Retry errors" card (folded into the one section). Enter still activates the primary forward card (Next lesson / Adaptive / Review), never the collapsed mistakes section. | | | |
-| TC-0318 | When every mistake is already corrected, the section shows a short success note ("All errors corrected!") instead of a drill. | | | |
-| TC-0319 | #2570: only non-cloze-able mistakes (no cloze can be generated) - the section shows "Repeat your mistakes" DIRECTLY, with "These can't be practiced as a quick drill - redo the exercises instead." + the "Redo all exercises (N)" button. NO "Fix now" intermediate step that would only expand into nothing. | | | |
 
 ### TS-0047 Correction Round: Result Stays, then Continue (#3125)
 
-> TC-0324, TC-0325 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
+> TC-0321, TC-0322, TC-0323, TC-0324, TC-0325 are checked by tests: [Cases checked by a test](../automated/testplan-automated-cases-en.md).
 
 | TC | Step | Expected Result | OK | BUG |
 |----|------|-----------------|----|-----|
-| TC-0321 | Finish a lesson with at least two mistakes, press "Fix now", fill the first blank CORRECTLY and check: the blank turns green, "All correct!" appears, below it the green success bar with "Continue". The round does NOT move on by itself (auto-advance in Settings > Learning off) | | | |
-| TC-0322 | Press "Continue" (or Enter): now the next drill appears (counter "2 / N") | | | |
-| TC-0323 | Fill a blank WRONGLY and check: the blank turns red, "0 of 1 correct", My answer / Solution stay visible, below them a plain "Continue" button; no auto-advance, not even with auto-advance on | | | |
 | TC-0326 | Skipping stays possible at any time; the comparison with the previous run (#983) is unchanged | | | |
 
 ### TS-0048 New Exercise Types (since v2.2.0, visual + functional)
