@@ -2938,6 +2938,23 @@
       "imported": "Tabel diimpor. Pelajarannya ada di Pelajaran Saya.",
       "failed": "Tabel tidak dapat diimpor."
     },
+    "import_anki": {
+      "button": "Impor dek Anki",
+      "modal_title": "Impor sebuah dek Anki",
+      "file_label": "Pilih dek Anki (.apkg)",
+      "file_hint": "Ekspor dek di Anki sebagai file .apkg dengan opsi “Dukungan untuk versi Anki yang lebih lama” diaktifkan.",
+      "problem_current_format": "File ini menggunakan format Anki terkini, yang belum dapat dibaca. Ekspor ulang dek di Anki dengan opsi “Dukungan untuk versi Anki yang lebih lama” diaktifkan.",
+      "problem_not_a_package": "File ini bukan paket dek Anki (.apkg).",
+      "problem_unreadable": "Dek dalam file ini tidak dapat dibaca.",
+      "problem_too_large": "Dek terlalu besar. File hingga {max} MB dapat diimpor.",
+      "skipped": "Catatan yang dilewati: {n}. Salah satu sisi kosong, ada teks yang terlalu panjang, atau catatan rumpang tidak memiliki bagian kosong yang dapat ditanyakan.",
+      "merged": "Catatan dengan sisi depan berulang: {n}. Setiap sisi depan menjadi satu kartu yang menerima semua terjemahannya.",
+      "sound": "Catatan dengan audio: {n}. Audio tidak diimpor; kartu ini hadir tanpa audio.",
+      "missing_images": "Gambar yang tidak dapat diambil: {n}. Kartu ini tetap tanpa gambar.",
+      "rights_hint": "Sebuah dek sering kali merupakan karya orang lain, sehingga dek yang diimpor tidak dapat dibagikan ke komunitas.",
+      "imported": "Dek diimpor. Pelajarannya ada di Pelajaran Saya.",
+      "failed": "Dek tidak dapat diimpor."
+    },
     "combine": {
       "title": "Gabungkan ke dalam satu set",
       "start": "Gabungkan ke dalam satu set",
@@ -2972,6 +2989,8 @@
       "from_adaptive": "dari pelajaran adaptif",
       "from_imported": "diimpor",
       "from_authored": "dibuat oleh Anda",
+      "from_anki": "dari Anki",
+      "share_blocked_anki": "Set yang diimpor dari Anki tidak dapat dibagikan ke komunitas: sebuah dek sering kali merupakan karya orang lain.",
       "play": "Mainkan",
       "edit": "Edit",
       "delete": "Hapus",
