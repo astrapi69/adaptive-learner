@@ -89,6 +89,17 @@
   }
 }
 
+/* Controls inherit the page's font. In the base layer, so that
+ * ``font-mono`` on a control wins; an unlayered rule beats every utility. */
+@layer base {
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+}
+
 /*
  * Theme integration (Phase A / commit C2).
  *
