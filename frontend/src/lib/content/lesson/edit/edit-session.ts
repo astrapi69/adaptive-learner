@@ -17,7 +17,6 @@ import {
   buildLessonFromDraft,
   buildUserSetInput,
   lessonToDraftInput,
-  preservedTheorySteps,
   type DraftLessonInput,
 } from "../draft-to-lesson";
 import { buildForkAttribution, withVariationOf } from "../fork/fork-provenance";
@@ -27,7 +26,6 @@ import { derivedOrigin, originOfSet } from "../set-origin";
 import type {
   ContentLesson,
   ContentLessonExercise,
-  ContentLessonStep,
   ContentSetEntry,
   SaveUserSetInput,
   UserLessonOrigin,
@@ -86,7 +84,6 @@ export interface EditPrefill {
   /** How many legacy English prompts were migrated on load (#1860). */
   migratedCount: number;
   origin: UserLessonOrigin;
-  originalSteps: ContentLessonStep[];
   lessonId: string;
   snapshot: string;
 }
@@ -110,7 +107,6 @@ export function buildEditPrefill(
     cardless: prefill.cards.length === 0,
     migratedCount,
     origin: originOfSet(entry),
-    originalSteps: lesson.steps,
     lessonId: lesson.id,
     snapshot: editSnapshot(prefill.meta, prefill.cards, exercises),
   };
@@ -211,7 +207,7 @@ function copyCarrySource(
 }
 
 /** #1740 / #2655 — build the lesson + ``SaveUserSetInput`` for "Save as a
- *  copy": the edited lesson rebuilt with preserved theory, ``variation_of``
+ *  copy": the edited lesson rebuilt with its texts, ``variation_of``
  *  stamped to record the fork, the new copy's set id, and the source set's
  *  attribution carried forward. Kept out of the page component for the
  *  same reason the rest of this module is (cohesion size gate). */
@@ -219,12 +215,10 @@ export function buildSaveCopyInput(
   copyInput: DraftLessonInput,
   original: {
     lessonId: string;
-    originalSteps: ContentLessonStep[];
   } & EditLessonSet,
   setId: string,
 ): { lesson: ContentLesson; input: SaveUserSetInput } {
   const builtLesson = buildLessonFromDraft(copyInput, {
-    theorySteps: preservedTheorySteps(original.originalSteps, copyInput.meta),
     carryFrom: copyCarrySource(original.lessons, original.lessonId),
   });
   const lesson = withVariationOf(builtLesson, original.lessonId);

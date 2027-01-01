@@ -9,11 +9,9 @@ import {
   draftCardsToGeneratorCards,
   draftSetId,
   lessonToDraftInput,
-  preservedTheorySteps,
   type DraftLessonInput,
 } from "./draft-to-lesson";
 import type { LessonCardDraft, LessonMeta } from "./lesson-draft";
-import type { ContentLessonStep } from "../../../storage/types";
 
 const META: LessonMeta = {
   title: "My French Basics",
@@ -227,12 +225,10 @@ describe("draft-to-lesson requires_extensions generalization (#1895)", () => {
     expect(() => buildLessonFromDraft(draftWithDictation())).not.toThrow();
   });
 
-  it("edit-mode (id + preserved theory) also declares the extension", () => {
+  it("edit-mode (id + edited lesson) also declares the extension", () => {
     const lesson = buildLessonFromDraft(draftWithDictation(), {
       id: "kept-id",
-      theorySteps: [
-        { id: "theory-intro", type: "theory", title: "T", body: "Body" },
-      ],
+      carryFrom: buildLessonFromDraft(input()),
     });
     expect(lesson.id).toBe("kept-id");
     expect(lesson.requires_extensions).toContain("ext:al-dictation@1");
@@ -263,7 +259,7 @@ describe("draft-to-lesson editing (#1740)", () => {
     const back = lessonToDraftInput(built, { level: "A1" });
     const rebuilt = buildLessonFromDraft(back, {
       id: built.id,
-      theorySteps: preservedTheorySteps(built.steps, back.meta),
+      carryFrom: built,
     });
     expect(rebuilt.id).toBe(built.id);
     expect(rebuilt.steps.filter((s) => s.type === "exercise")).toHaveLength(
@@ -283,43 +279,6 @@ describe("draft-to-lesson editing (#1740)", () => {
       { id: "colors" },
     );
     expect(renamed.id).toBe("colors");
-  });
-
-  it("regenerates the intro from the title for wizard-created lineage", () => {
-    const original = buildLessonFromDraft(input()); // has theory-intro
-    const renamedMeta: LessonMeta = { ...META, title: "Renamed Lesson" };
-    const theory = preservedTheorySteps(original.steps, renamedMeta);
-    expect(theory).toHaveLength(1);
-    expect(theory[0].id).toBe("theory-intro");
-    expect(theory[0].body).toContain("# Renamed Lesson");
-  });
-
-  it("preserves authored theory verbatim for imported lineage", () => {
-    // An imported lesson: real theory steps, none named theory-intro.
-    const importedSteps: ContentLessonStep[] = [
-      {
-        id: "t1",
-        type: "theory",
-        title: "Grammar",
-        body: "# Grammar\n\nRich text.",
-      },
-      {
-        id: "t2",
-        type: "theory",
-        title: "Notes",
-        body: "More authored theory.",
-      },
-      { id: "e1", type: "exercise", title: null, body: null, exercise: null },
-    ];
-    const theory = preservedTheorySteps(importedSteps, {
-      ...META,
-      title: "Whatever",
-    });
-    expect(theory).toHaveLength(2);
-    expect(theory.map((s) => s.id)).toEqual(["t1", "t2"]);
-    // No synthetic intro was injected (no data the wizard can't hold).
-    expect(theory.some((s) => s.id === "theory-intro")).toBe(false);
-    expect(theory[0].body).toContain("Rich text.");
   });
 
   it("buildUserSetInput overrides the set id and origin in edit mode", () => {
@@ -342,7 +301,7 @@ describe("draft-to-lesson editing (#1740)", () => {
     back.cards[0] = { ...back.cards[0], back: "corrected" };
     const rebuilt = buildLessonFromDraft(back, {
       id: original.id,
-      theorySteps: preservedTheorySteps(original.steps, back.meta),
+      carryFrom: original,
     });
     expect(rebuilt.id).toBe(original.id);
     expect(rebuilt.cards[0].back).toBe("corrected");
@@ -384,7 +343,6 @@ describe("draft-to-lesson edit keeps the fields the wizard does not own (#3543)"
       { ...back, meta },
       {
         id: lesson.id,
-        theorySteps: preservedTheorySteps(lesson.steps, meta),
         carryFrom: lesson,
       },
     );
@@ -475,7 +433,7 @@ describe("draft-to-lesson edit-mode ext_payload reconstruction (#1919)", () => {
     expect(() =>
       buildLessonFromDraft(back, {
         id: reloaded.id,
-        theorySteps: preservedTheorySteps(reloaded.steps, back.meta),
+        carryFrom: reloaded,
       }),
     ).not.toThrow();
   });

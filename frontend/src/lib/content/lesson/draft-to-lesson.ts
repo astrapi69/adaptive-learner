@@ -22,14 +22,17 @@ import { LANGUAGE_OPTIONS } from "../language/language-options";
 import type { LessonCardDraft, LessonMeta } from "./lesson-draft";
 import type {
   ContentLesson,
-  ContentLessonCard,
   ContentLessonExercise,
-  ContentLessonStep,
   SaveUserSetInput,
   SetAttribution,
   UserLessonOrigin,
 } from "../../../storage/types";
 import { bookSetId } from "./book-to-lesson";
+import {
+  buildIntroStep,
+  lessonCards,
+  lessonSteps,
+} from "./edit/kept-lesson-parts";
 import { extensionSetId } from "./user-set-input";
 import { nextCopySetId } from "./fork/lesson-import";
 
@@ -62,24 +65,20 @@ export interface DraftLessonInput {
   exercises: ContentLessonExercise[];
 }
 
-/** Options for {@link buildLessonFromDraft} (#1740 — lesson editing).
- *  New-lesson mode passes nothing and gets the historical behaviour;
- *  edit mode overrides the lesson id (so the same lesson FILE is
- *  overwritten and progress keyed on the filename survives) and the
- *  theory steps (so a lesson's authored theory — which the wizard has
- *  no editor for — is preserved verbatim across an exercise/card
- *  edit). */
+/** Options for {@link buildLessonFromDraft} (#1740 - lesson editing).
+ *  New-lesson mode passes nothing; edit mode overrides the lesson id (so
+ *  the same lesson FILE is overwritten and progress keyed on the filename
+ *  survives) and names the lesson it started from. */
 export interface BuildLessonOptions {
   /** Force the lesson id (the ``lessons/{id}.json`` filename). When
    *  absent it derives from the title, matching new-lesson save. */
   id?: string;
-  /** Theory steps to use INSTEAD of the auto-generated ``theory-intro``.
-   *  When absent the intro is generated from title/description. */
-  theorySteps?: ContentLessonStep[];
   /** The lesson being edited (#3543). Every field of it the wizard does
    *  not own ({@link WIZARD_OWNED_LESSON_FIELDS}) passes through the save
    *  untouched: ``purpose``, ``resources``, the variation pair, and any
-   *  field a later schema adds. Absent for a new lesson. */
+   *  field a later schema adds. Its texts, steps and cards are kept the
+   *  same way ({@link lessonSteps}, {@link lessonCards}). Absent for a
+   *  new lesson. */
   carryFrom?: ContentLesson;
 }
 
@@ -120,44 +119,6 @@ function estimateMinutes(theory: number, exercises: number): number {
   return Math.max(1, Math.round(theory + exercises * 1.5));
 }
 
-/** The auto-generated intro step (id ``theory-intro``) built from the
- *  title + description. Kept as a named helper so edit mode can
- *  regenerate exactly the same shape when the lesson carries our intro. */
-function buildIntroStep(meta: LessonMeta): ContentLessonStep {
-  const introBody =
-    `# ${meta.title.trim()}` +
-    (meta.description.trim() ? `\n\n${meta.description.trim()}` : "");
-  return {
-    id: "theory-intro",
-    type: "theory",
-    title: meta.title.trim(),
-    body: introBody,
-  };
-}
-
-/** Compute the theory portion to preserve when re-saving an EDITED
- *  lesson (#1740). The wizard has no theory editor, so a lesson's
- *  authored theory must survive an exercise/card edit:
- *   - wizard-created lineage (carries a ``theory-intro`` step, or no
- *     theory at all): regenerate the intro from the current
- *     title/description so a rename is reflected, then keep any other
- *     theory steps verbatim.
- *   - imported lineage (real authored theory, no ``theory-intro``):
- *     preserve every non-exercise step verbatim (no regeneration), so
- *     nothing the wizard can't represent is lost. */
-export function preservedTheorySteps(
-  originalSteps: ContentLessonStep[],
-  meta: LessonMeta,
-): ContentLessonStep[] {
-  const nonExercise = originalSteps.filter((s) => s.type !== "exercise");
-  const hasIntro = nonExercise.some((s) => s.id === "theory-intro");
-  if (hasIntro || nonExercise.length === 0) {
-    const others = nonExercise.filter((s) => s.id !== "theory-intro");
-    return [buildIntroStep(meta), ...others];
-  }
-  return nonExercise;
-}
-
 /** Build a valid ContentLesson from the draft. Throws (via
  *  ``validateGeneratedLesson``) on a schema violation so the caller
  *  can surface it before saving. */
@@ -166,36 +127,11 @@ export function buildLessonFromDraft(
   opts: BuildLessonOptions = {},
 ): ContentLesson {
   const { meta, cards, exercises } = input;
-  const lessonCards: ContentLessonCard[] = cards.map((c) => ({
-    id: c.id,
-    front: c.front.trim(),
-    back: c.back.trim(),
-    notes: c.notes.trim() || null,
-    image: c.image.trim() || null,
-    tags: [],
-    // #3072 - only write the field when the author annotated
-    // something; `null` is the schema default and keeps old lessons
-    // byte-identical through an edit round trip.
-    token_roles: c.tokenRoles?.length ? c.tokenRoles : null,
-  }));
-
-  const steps: ContentLessonStep[] = [];
-  // A theory body is required; the intro guarantees a non-empty one.
-  // Edit mode supplies the preserved theory instead (#1740).
-  if (opts.theorySteps && opts.theorySteps.length > 0) {
-    steps.push(...opts.theorySteps);
-  } else {
-    steps.push(buildIntroStep(meta));
-  }
-  exercises.forEach((ex, i) => {
-    steps.push({
-      id: `step-ex-${i}-${ex.id}`,
-      type: "exercise",
-      title: null,
-      body: null,
-      exercise: ex,
-    });
-  });
+  const steps = lessonSteps(
+    exercises,
+    buildIntroStep(meta.title, meta.description),
+    opts.carryFrom,
+  );
 
   const theoryCount = steps.filter((s) => s.type !== "exercise").length;
   // #1895 — a manually-added extension exercise (e.g. dictation via the
@@ -217,7 +153,7 @@ export function buildLessonFromDraft(
     target_language: meta.targetLanguage,
     source_language: meta.sourceLanguage,
     estimated_minutes: estimateMinutes(theoryCount, exercises.length),
-    cards: lessonCards,
+    cards: lessonCards(cards, opts.carryFrom),
     steps,
     ...(requiredExtensions.length > 0
       ? { requires_extensions: requiredExtensions }
@@ -253,8 +189,8 @@ function reconstructExercise(ex: ContentLessonExercise): ContentLessonExercise {
  *  into the wizard's ``{meta, cards, exercises}`` so the Lesson Creator
  *  can open pre-filled for editing (#1740). Cards come straight off the
  *  lesson; exercises are sanitized so a core exercise never carries a
- *  serialization-introduced ``ext_payload`` (#1919). Theory-only structure
- *  is carried separately by the caller (see {@link preservedTheorySteps}). */
+ *  serialization-introduced ``ext_payload`` (#1919). What the
+ *  wizard does not show comes back on save from ``carryFrom``. */
 export function lessonToDraftInput(
   lesson: ContentLesson,
   entry?: { level?: string | null; title_native?: string | null },
