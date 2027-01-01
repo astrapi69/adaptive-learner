@@ -122,24 +122,6 @@ issues:
     detail: "Cause measured on 2027-01-01: at the end of the page the 16 px bottom padding of the lesson page pushes the sticky footer up. The fix removes that padding and needs new visual baselines."
     evidence: https://github.com/astrapi69/adaptive-learner/issues/4455
     checked: 2027-01-01
-  adaptive-learner#4461:
-    summary: "continue learning looks at the last lesson played only"
-    waits: nothing
-    detail: "Pull request 4464 fixes it and is open (2027-01-01)."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4464
-    checked: 2027-01-01
-  adaptive-learner#4462:
-    summary: "the menu of the last set in My content opens outside the screen"
-    waits: nothing
-    detail: "Pull request 4464 fixes it and is open (2027-01-01)."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4464
-    checked: 2027-01-01
-  adaptive-learner#4463:
-    summary: "the review of a set lists the file name instead of the lesson title"
-    waits: nothing
-    detail: "Pull request 4464 fixes it and is open (2027-01-01)."
-    evidence: https://github.com/astrapi69/adaptive-learner/pull/4464
-    checked: 2027-01-01
   adaptive-learner#4465:
     summary: "theory text and explanations: a Markdown link opens in the tab of the lesson"
     waits: decision
