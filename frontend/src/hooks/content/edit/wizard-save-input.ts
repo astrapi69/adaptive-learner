@@ -19,7 +19,6 @@
 import {
   buildLessonFromDraft,
   buildUserSetInput,
-  preservedTheorySteps,
 } from "../../../lib/content/lesson/draft-to-lesson";
 import {
   mergeEditedLessonIntoSet,
@@ -67,7 +66,7 @@ export interface WizardSavePayload {
 /**
  * Edit mode (#1740): reuse the existing set id + lesson filename so the
  * save OVERWRITES in place (progress keyed on the filename survives),
- * preserve the lesson's authored theory, and carry any sibling lessons the
+ * keep what the wizard does not show, and carry any sibling lessons the
  * wizard doesn't touch.
  */
 function buildEditPayload(
@@ -78,9 +77,8 @@ function buildEditPayload(
     { meta, cards, exercises },
     {
       id: editContext.lessonId,
-      theorySteps: preservedTheorySteps(editContext.originalSteps, meta),
-      // #3543 - purpose, resources, the variation pair and any later
-      // schema field survive the edit.
+      // #3543 - texts, hidden card fields, purpose, resources and any
+      // later schema field survive the edit.
       carryFrom: editContext.lessons[editContext.editIndex],
     },
   );

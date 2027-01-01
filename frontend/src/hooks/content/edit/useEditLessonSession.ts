@@ -26,7 +26,6 @@ import type {
 import type {
   ContentLesson,
   ContentLessonExercise,
-  ContentLessonStep,
   ContentSetEntry,
   UserLessonOrigin,
 } from "../../../storage/types";
@@ -53,8 +52,6 @@ export interface EditContext {
   lessons: ContentLesson[];
   /** Index (in ``lessons``) of the lesson being edited. */
   editIndex: number;
-  /** The edited lesson's original steps (for theory preservation). */
-  originalSteps: ContentLessonStep[];
   /** The edited lesson's id (== its ``lessons/{id}.json`` filename). */
   lessonId: string;
   /** The set's catalog entry, so a multi-lesson save preserves the set-level
@@ -151,7 +148,6 @@ export function useEditLessonSession({
         origin: p.origin,
         lessons,
         editIndex: index,
-        originalSteps: p.originalSteps,
         lessonId: p.lessonId,
         entry,
       });

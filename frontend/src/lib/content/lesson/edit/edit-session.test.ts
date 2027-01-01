@@ -141,7 +141,6 @@ describe("buildSaveCopyInput (#1740 / #2655)", () => {
       copyInput(),
       {
         lessonId: "01-colours",
-        originalSteps: [{ id: "th", type: "theory", title: "T", body: "Body" }],
         lessons: [lesson("01-colours", "Colours")],
         entry: entry(),
       },
@@ -158,7 +157,6 @@ describe("buildSaveCopyInput (#1740 / #2655)", () => {
       copyInput(),
       {
         lessonId: "01-colours",
-        originalSteps: [{ id: "th", type: "theory", title: "T", body: "Body" }],
         lessons: [lesson("01-colours", "Colours")],
         entry: { ...entry(), domain: "anki" },
       },
@@ -184,7 +182,6 @@ describe("buildSaveCopyInput (#1740 / #2655)", () => {
       copyInput(),
       {
         lessonId: "01-colours",
-        originalSteps: [{ id: "th", type: "theory", title: "T", body: "Body" }],
         lessons: [source],
         entry: entry(),
       },
@@ -203,7 +200,6 @@ describe("buildSaveCopyInput (#1740 / #2655)", () => {
       copyInput(),
       {
         lessonId: "01-colours",
-        originalSteps: [{ id: "th", type: "theory", title: "T", body: "Body" }],
         lessons: [lesson("01-colours", "Colours")],
         entry: source,
       },
@@ -219,7 +215,6 @@ describe("buildSaveCopyInput (#1740 / #2655)", () => {
       copyInput(),
       {
         lessonId: "01-colours",
-        originalSteps: [{ id: "th", type: "theory", title: "T", body: "Body" }],
         lessons: [lesson("01-colours", "Colours")],
         entry: source,
       },
@@ -233,7 +228,6 @@ describe("buildSaveCopyInput (#1740 / #2655)", () => {
       copyInput(),
       {
         lessonId: "01-colours",
-        originalSteps: [{ id: "th", type: "theory", title: "T", body: "Body" }],
         lessons: [lesson("01-colours", "Colours")],
         entry: undefined,
       },
