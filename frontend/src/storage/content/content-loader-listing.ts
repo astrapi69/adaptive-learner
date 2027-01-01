@@ -193,6 +193,39 @@ export async function latestCachedRow(
   return rows[rows.length - 1];
 }
 
+/**
+ * How long a listing waits for the manifest of one source (#4477). A
+ * connection that hangs neither answers nor fails; past this time the source
+ * counts as unreachable and its stored sets show.
+ */
+export const MANIFEST_DEADLINE_MS = 6_000;
+
+/** The manifest text of ``src``; rejects past {@link MANIFEST_DEADLINE_MS}. */
+async function fetchManifestInTime(src: ContentSetSource): Promise<string> {
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const deadline = new Promise<never>((_resolve, reject) => {
+    timer = setTimeout(() => {
+      reject(new Error(`No answer from ${src.source} in time`));
+      controller.abort();
+    }, MANIFEST_DEADLINE_MS);
+  });
+  try {
+    return await Promise.race([
+      fetchText(
+        src.source,
+        src.branch,
+        "manifest.yaml",
+        tokenForSource(src.source),
+        controller.signal,
+      ),
+      deadline,
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /** What one source contributed to the listing. */
 interface SourceListing {
   entries: ContentSetEntry[];
@@ -212,7 +245,7 @@ async function cachedEntriesOf(source: string): Promise<ContentSetEntry[]> {
 
 /**
  * The listing entries of one source: its manifest's sets with their cached
- * version, or, when the manifest cannot be fetched or parsed, the rows the
+ * version, or, when the manifest cannot be fetched in time or parsed, the rows the
  * source has cached.
  *
  * @param src - The source to ask.
@@ -220,13 +253,7 @@ async function cachedEntriesOf(source: string): Promise<ContentSetEntry[]> {
 async function entriesForSource(src: ContentSetSource): Promise<SourceListing> {
   let manifest: ParsedManifest | null;
   try {
-    const text = await fetchText(
-      src.source,
-      src.branch,
-      "manifest.yaml",
-      tokenForSource(src.source),
-    );
-    manifest = parseManifest(text);
+    manifest = parseManifest(await fetchManifestInTime(src));
   } catch (err) {
     // Upstream offline / 404 / network failure: fall back to whatever this
     // source has cached so the Set Browser stays usable on a flaky
