@@ -2938,6 +2938,23 @@
       "imported": "Tablo içe aktarıldı. Dersler Derslerim bölümünde.",
       "failed": "Tablo içe aktarılamadı."
     },
+    "import_anki": {
+      "button": "Anki destesi içe aktar",
+      "modal_title": "Bir Anki destesi içe aktar",
+      "file_label": "Bir Anki destesi (.apkg) seçin",
+      "file_hint": "Desteyi Anki'de .apkg dosyası olarak, “Eski Anki sürümlerini destekle” seçeneği açıkken dışa aktarın.",
+      "problem_current_format": "Bu dosya Anki'nin henüz okunamayan güncel biçiminde. Desteyi Anki'de “Eski Anki sürümlerini destekle” seçeneği açıkken yeniden dışa aktarın.",
+      "problem_not_a_package": "Bu dosya bir Anki deste paketi (.apkg) değil.",
+      "problem_unreadable": "Bu dosyadaki deste okunamadı.",
+      "problem_too_large": "Deste çok büyük. En fazla {max} MB boyutunda bir dosya içe aktarılabilir.",
+      "skipped": "Atlanan notlar: {n}. Bir yüz boş, bir metin çok uzun ya da boşluklu bir notta sorulabilecek boşluk yok.",
+      "merged": "Ön yüzü tekrarlanan notlar: {n}. Her ön yüz, tüm çevirilerini kabul eden tek bir kart olur.",
+      "sound": "Ses içeren notlar: {n}. Ses içe aktarılmaz; bu kartlar sessiz gelir.",
+      "missing_images": "Alınamayan görseller: {n}. Bu kartlar görselsiz kalır.",
+      "rights_hint": "Bir deste çoğu zaman başkasının emeğidir; bu yüzden içe aktarılan bir deste toplulukla paylaşılamaz.",
+      "imported": "Deste içe aktarıldı. Dersler Derslerim bölümünde.",
+      "failed": "Deste içe aktarılamadı."
+    },
     "combine": {
       "title": "Bir sette birleştir",
       "start": "Bir sette birleştir",
@@ -2972,6 +2989,8 @@
       "from_adaptive": "uyarlanabilir dersten",
       "from_imported": "içe aktarıldı",
       "from_authored": "sizin tarafından oluşturuldu",
+      "from_anki": "Anki'den",
+      "share_blocked_anki": "Anki'den içe aktarılan bir set toplulukla paylaşılamaz: bir deste çoğu zaman başkasının emeğidir.",
       "play": "Oyna",
       "edit": "Düzenle",
       "delete": "Sil",
