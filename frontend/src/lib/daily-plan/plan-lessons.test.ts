@@ -103,22 +103,30 @@ describe("planLessonTargets", () => {
     ]);
   });
 
-  it("offers nothing new when the last lesson of the set is completed", () => {
-    const targets = planLessonTargets(
-      [
-        row({
-          set_id: "fr-a1",
-          lesson_filename: "03.json",
-          status: "completed",
-          updated_at: "2026-06-03T10:00:00Z",
-        }),
-      ],
-      LESSONS,
-      allActive,
-    );
+  it.each([
+    ["the last lesson only", ["03"], "01.json"],
+    ["every lesson", ["01", "02", "03"], null],
+  ])(
+    "after %s of the set offers the first open one (#4461)",
+    (_name, done, next) => {
+      const targets = planLessonTargets(
+        done.map((id) =>
+          row({
+            set_id: "fr-a1",
+            lesson_filename: `${id}.json`,
+            status: "completed",
+            updated_at: `2026-06-${id}T10:00:00Z`,
+          }),
+        ),
+        LESSONS,
+        allActive,
+      );
 
-    expect(targets).toEqual([]);
-  });
+      expect(targets.map((target) => target.filename)).toEqual(
+        next === null ? [] : [next],
+      );
+    },
+  );
 
   it("offers nothing new when the set's lesson list is unknown", () => {
     const targets = planLessonTargets(
@@ -137,7 +145,7 @@ describe("planLessonTargets", () => {
     expect(targets).toEqual([]);
   });
 
-  it("does not offer a next lesson that already has progress", () => {
+  it("passes over a completed next lesson and offers the open one after it (#4461)", () => {
     const targets = planLessonTargets(
       [
         // 02 was finished before, then the learner repeated 01.
@@ -158,7 +166,15 @@ describe("planLessonTargets", () => {
       allActive,
     );
 
-    expect(targets).toEqual([]);
+    expect(targets).toEqual([
+      {
+        source: "owner/repo",
+        setId: "fr-a1",
+        filename: "03.json",
+        paused: false,
+        isNew: true,
+      },
+    ]);
   });
 
   it("offers a paused next lesson once, as the lesson in flight", () => {

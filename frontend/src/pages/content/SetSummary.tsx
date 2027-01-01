@@ -47,6 +47,27 @@ export default function SetSummary() {
     [],
   );
   const elementLabels = useElementLabels(labelRows, loadLesson);
+  const [lessonTitles, setLessonTitles] = useState<ReadonlyMap<string, string>>(
+    new Map(),
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    // A lesson that cannot be loaded keeps its file name.
+    void Promise.all(
+      (review?.byLesson ?? []).map(({ lessonId }) =>
+        loadLesson(setId, lessonId).then(
+          (lesson): [string, string][] => [[lessonId, lesson.title]],
+          () => [],
+        ),
+      ),
+    ).then((titles) => {
+      if (!cancelled) setLessonTitles(new Map(titles.flat()));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [review, setId, loadLesson]);
 
   useEffect(() => {
     if (!setId) return;
@@ -113,6 +134,7 @@ export default function SetSummary() {
           testIdPrefix="set-summary"
           showByLesson
           elementLabels={elementLabels}
+          lessonTitles={lessonTitles}
           practiceHref={`/review/${encodeURIComponent(setId)}`}
           backHref={`/content/set/${encodeURIComponent(setId)}`}
         />

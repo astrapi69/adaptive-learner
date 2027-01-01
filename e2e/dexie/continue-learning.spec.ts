@@ -9,7 +9,14 @@ import { readFileSync } from "node:fs";
 
 import { expect, test, type Page } from "@playwright/test";
 
-import { answer, by, lessonOf, play, settledXp } from "../helpers/game-lesson";
+import {
+  answer,
+  by,
+  lessonOf,
+  play,
+  prefer,
+  settledXp,
+} from "../helpers/game-lesson";
 import { completeOnboarding } from "../helpers/onboarding";
 import {
   importOwnSet,
@@ -114,6 +121,21 @@ test.describe("a set of three lessons", () => {
     await row(page, "link").click();
     await expect(page).toHaveURL(new RegExp(`${OWN_SET}/03\\.json$`));
     await expect(by(page, "lesson-page")).toContainText("Lektion 03");
+  });
+
+  test("TC-0622: a set is finished only when every lesson is, in any order (#4461)", async ({
+    page,
+  }) => {
+    await finish(page, "03", "rrr");
+    await page.goto("/dashboard");
+    await expect(row(page, "next")).toContainText("Lektion 01");
+    await expect(row(page, "badge")).toHaveCount(0);
+    await finish(page, "02", "rrr");
+    await page.goto("/dashboard");
+    await expect(row(page, "next")).toContainText("Lektion 01");
+    await finish(page, "01", "rrr");
+    await page.goto("/dashboard");
+    await expect(row(page, "badge")).toHaveText("Set abgeschlossen");
   });
 
   test("TC-0631: the rows to resume, for the next lesson and for a finished set have an X", async ({
@@ -268,6 +290,8 @@ test.describe("a set of three lessons", () => {
   test("TC-0975: the XP on the dashboard rise by the XP the summary shows", async ({
     page,
   }) => {
+    // Missions are drawn by chance and pay XP of their own.
+    await prefer(page, { "missions.enabled": "false" });
     await finish(page, "01", "rrr");
     const before = await settledXp(page, 0);
     await finish(page, "02", "rrr");

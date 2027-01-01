@@ -624,7 +624,7 @@ Der Plan für Menschen beginnt [hier](../testplan-adaptive-learner.md).
 
 | TC | Was geprüft wird | Test |
 |----|----|----|
-| TC-0622 | Ein der Reihe nach durchgespieltes Set trägt „Set abgeschlossen“ mit Häkchen und Sternen (#3020) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0622, TC-0623: a finished set says so and leads back to the last lesson played` |
+| TC-0622 | Ein Set, dessen Lektionen alle beendet sind, egal in welcher Reihenfolge, trägt „Set abgeschlossen“ mit Häkchen und Sternen (#3020, #4461) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0622, TC-0623: a finished set says so and leads back to the last lesson played`<br>`e2e/dexie/continue-learning.spec.ts` :: `TC-0622: a set is finished only when every lesson is, in any order (#4461)` |
 | TC-0623 | Die Zeile eines abgeschlossenen Sets führt in die zuletzt gespielte Lektion zurück (#3020) | `e2e/dexie/continue-learning.spec.ts` :: `TC-0622, TC-0623: a finished set says so and leads back to the last lesson played` |
 | TC-0624 | Ein angefangenes Set steht im Bereich „Weitermachen“ über einem abgeschlossenen (#2123, #3020) | `frontend/src/components/dashboard/ContinueLearning.test.tsx` :: `keeps a still-open set above the finished tag` |
 | TC-0625 | Von mehreren abgeschlossenen Sets erscheint nur das zuletzt abgeschlossene | `frontend/src/lib/content/browse/continue-learning.test.ts` :: `tags at most the most recently finished set, never an archive (#3020)`<br>`frontend/src/components/dashboard/ContinueLearning.test.tsx` :: `tags a completed set with no due reviews as finished` |
