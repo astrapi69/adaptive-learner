@@ -30,17 +30,12 @@ import { useI18n } from "../../ui/useI18n";
 export type LessonImportStep = "insert" | "check" | "done";
 
 export interface UseLessonImportOptions {
-  /** The own sets the host already holds; without them they are read. */
-  existingSetIds?: Set<string>;
   /** Called after the set is saved. */
   onImported: () => void;
 }
 
 /** Drive the Import Lesson wizard. */
-export function useLessonImport({
-  existingSetIds,
-  onImported,
-}: UseLessonImportOptions) {
+export function useLessonImport({ onImported }: UseLessonImportOptions) {
   const { t } = useI18n();
   const [step, setStep] = useState<LessonImportStep>("insert");
   const [text, setText] = useState("");
@@ -83,7 +78,7 @@ export function useLessonImport({
       const outcome = await importLessonSet(
         result.set,
         mode,
-        lessonImportPorts(t, existingSetIds),
+        lessonImportPorts(t),
       );
       if (outcome.status === "collision") {
         setCollision(true);

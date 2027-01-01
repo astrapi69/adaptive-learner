@@ -244,6 +244,29 @@ describe("ImportActionsPanel — action buttons", () => {
     expect(screen.getByTestId("import-lesson-modal")).toBeInTheDocument();
   });
 
+  it("asks before it replaces an own set while the list is still loading", async () => {
+    const taken = {
+      source: "user-generated",
+      id: "imported-lektion",
+      language: "fr",
+    };
+    // The panel's own request never answers; the import asks again.
+    listSetsMock.mockImplementation(() => new Promise(() => {}));
+    renderPanel();
+    fireEvent.click(await screen.findByTestId("content-import-lesson"));
+    fireEvent.change(screen.getByTestId("import-lesson-text"), {
+      target: { value: JSON.stringify(shareableLesson()) },
+    });
+    fireEvent.click(screen.getByTestId("import-lesson-check"));
+    const confirm = await screen.findByTestId("import-lesson-confirm");
+    listSetsMock.mockResolvedValue({ sets: [taken], sources: [] });
+    fireEvent.click(confirm);
+    expect(
+      await screen.findByTestId("import-lesson-collision"),
+    ).toBeInTheDocument();
+    expect(saveUserSetMock).not.toHaveBeenCalled();
+  });
+
   it("hands a table pasted into Import Lesson to Import table (#4370)", async () => {
     listSetsMock.mockResolvedValue({ sets: [], sources: [] });
     renderPanel();
