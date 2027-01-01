@@ -170,4 +170,15 @@ describe("buildUserSetInputFromEntry", () => {
     const input = buildUserSetInputFromEntry(entry({ book }), [lesson("01")]);
     expect(input.book).toEqual(book);
   });
+
+  // #4253: deleting a lesson rewrites the set; an Anki deck stays one.
+  it.each(["analysis", "adaptive", "imported", "authored", "anki"])(
+    "keeps the origin %s",
+    (domain) => {
+      const input = buildUserSetInputFromEntry(entry({ domain }), [
+        lesson("01"),
+      ]);
+      expect(input.origin).toBe(domain);
+    },
+  );
 });

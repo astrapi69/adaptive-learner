@@ -1,4 +1,4 @@
-export { USER_GENERATED_SOURCE } from "./content";
+export { USER_GENERATED_SOURCE, USER_LESSON_ORIGINS } from "./content";
 export type {
   AiValidateCardsInput,
   AiValidateCardsResult,

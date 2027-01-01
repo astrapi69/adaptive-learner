@@ -19,6 +19,10 @@ import {
   type ValidationResult,
 } from "../../lib/content/validation/content-validator";
 import type { AiValidationResult } from "../../lib/content/validation/ai-content-validator";
+import {
+  isShareBlocked,
+  originOfSet,
+} from "../../lib/content/lesson/set-origin";
 import { USER_GENERATED_SOURCE } from "../../storage/types";
 import { readLearnerState } from "../../lib/learning/learnerState";
 import { getStorage } from "../../storage";
@@ -142,7 +146,7 @@ export function useContentSharing({
         target_language: shareTarget.target_language,
         source_language: shareTarget.source_language,
         level: shareTarget.level,
-        origin: shareTarget.domain as "analysis" | "adaptive" | "imported",
+        origin: originOfSet(shareTarget),
         lessons: next,
       });
       setShareLessons(next);
@@ -162,6 +166,9 @@ export function useContentSharing({
   };
 
   const handleShare = async (entry: ContentSetEntry) => {
+    // #4253 - the button is disabled for an Anki deck; this holds for any
+    // other caller too.
+    if (isShareBlocked(entry)) return;
     setShareTarget(entry);
     setShareResult(null);
     setShareLessons([]);

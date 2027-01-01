@@ -484,10 +484,20 @@ export interface AiValidateInput {
  *  "My Lessons" = ``listSets()`` filtered to this source. */
 export const USER_GENERATED_SOURCE = "user-generated";
 
+/** Every origin a user-generated set can be saved with. ``anki`` is a
+ *  deck imported from Anki (#4253): often someone else's work, so the
+ *  community share does not offer it. */
+export const USER_LESSON_ORIGINS = [
+  "analysis",
+  "adaptive",
+  "imported",
+  "authored",
+  "anki",
+] as const;
+
 /** Origin of a user-generated lesson, surfaced in My Lessons and
  *  stored in the set's ``domain`` field. */
-export type UserLessonOrigin =
-  "analysis" | "adaptive" | "imported" | "authored";
+export type UserLessonOrigin = (typeof USER_LESSON_ORIGINS)[number];
 
 export interface SaveUserSetInput {
   /** Stable slug-safe set id (e.g. the conversation id). Re-saving

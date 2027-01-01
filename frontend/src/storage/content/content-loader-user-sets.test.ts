@@ -103,6 +103,16 @@ describe("user-generated sets (Dexie / My Lessons)", () => {
     },
   );
 
+  it("keeps the origin of a deck imported from Anki (#4253)", async () => {
+    const entry = await saveUserSetDexie(
+      saveInput({ origin: "anki" }),
+      "2026-05-29T00:00:00Z",
+    );
+    expect(entry.domain).toBe("anki");
+    const list = await listSetsDexie([]);
+    expect(list.sets.find((s) => s.id === "conv-1")?.domain).toBe("anki");
+  });
+
   it("saves, lists, and plays a user-generated lesson", async () => {
     const entry = await saveUserSetDexie(saveInput(), "2026-05-29T00:00:00Z");
     expect(entry.source).toBe(USER_GENERATED_SOURCE);

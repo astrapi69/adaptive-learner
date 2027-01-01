@@ -27,19 +27,14 @@ import type {
   ContentLesson,
   ContentSetEntry,
   SaveUserSetInput,
-  UserLessonOrigin,
 } from "../../../storage/types";
 import type { ValidationResult } from "../../ai/validation/content-validator";
+import { originOfSet } from "../lesson/set-origin";
 
 /** The card text fields a suggestion may be written into. */
 type FixableField = "front" | "back" | "notes";
 
 const FIXABLE_FIELDS: readonly FixableField[] = ["front", "back", "notes"];
-const USER_ORIGINS: readonly UserLessonOrigin[] = [
-  "analysis",
-  "adaptive",
-  "imported",
-];
 
 /** One reviewable replacement: a card field, its current and suggested value. */
 export interface FixCandidate {
@@ -170,12 +165,6 @@ export function planFixes(
   return { candidates, manual };
 }
 
-function originOf(entry: ContentSetEntry): UserLessonOrigin {
-  return (USER_ORIGINS as readonly string[]).includes(entry.domain)
-    ? (entry.domain as UserLessonOrigin)
-    : "imported";
-}
-
 /**
  * The whole-set write input for a user set, rebuilt from its catalog entry
  * (the writer stores the origin in ``domain``) plus the given lessons.
@@ -192,7 +181,7 @@ export function buildResaveInput(
     target_language: entry.target_language,
     source_language: entry.source_language,
     level: entry.level,
-    origin: originOf(entry),
+    origin: originOfSet(entry),
     description: entry.description,
     book: entry.book ?? null,
     attribution: entry.attribution ?? null,

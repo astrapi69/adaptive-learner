@@ -153,6 +153,20 @@ describe("buildSaveCopyInput (#1740 / #2655)", () => {
     expect(input.origin).toBe("imported");
   });
 
+  it("keeps the copy of an Anki deck an Anki deck (#4253)", () => {
+    const { input } = buildSaveCopyInput(
+      copyInput(),
+      {
+        lessonId: "01-colours",
+        originalSteps: [{ id: "th", type: "theory", title: "T", body: "Body" }],
+        lessons: [lesson("01-colours", "Colours")],
+        entry: { ...entry(), domain: "anki" },
+      },
+      "created-copy",
+    );
+    expect(input.origin).toBe("anki");
+  });
+
   // #3543 - the copy keeps what the lesson is (purpose, resources), and
   // its variation pair describes the COPY: variation_of points at the
   // original, the original's own variation_note does not travel along.
@@ -286,6 +300,29 @@ describe("buildEditPrefill (#1971)", () => {
     expect(p.meta.title).toBe("A");
     expect(p.meta.level).toBe("B1"); // from the entry
     expect(p.snapshot).toBe(editSnapshot(p.meta, p.cards, p.exercises));
+  });
+});
+
+describe("buildEditPrefill and the set's origin (#4253)", () => {
+  it.each(["analysis", "adaptive", "imported", "authored", "anki"])(
+    "passes the origin %s on to the save",
+    (domain) => {
+      const prefill = buildEditPrefill(
+        lesson("l0", "A"),
+        { ...entry(), domain },
+        t,
+      );
+      expect(prefill.origin).toBe(domain);
+    },
+  );
+
+  it("falls back to imported for a domain that is no origin", () => {
+    const prefill = buildEditPrefill(
+      lesson("l0", "A"),
+      { ...entry(), domain: "language" },
+      t,
+    );
+    expect(prefill.origin).toBe("imported");
   });
 });
 

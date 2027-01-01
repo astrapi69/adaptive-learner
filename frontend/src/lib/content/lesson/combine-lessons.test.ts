@@ -152,6 +152,43 @@ describe("combine-lessons (#1741)", () => {
     expect(input.lessons[1].title).toBe("A");
   });
 
+  // #4253 - a set made with an Anki deck stays one, so combining does not
+  // open the community share for it.
+  it("keeps a NEW combined set an Anki deck when one source is one", () => {
+    const sources = [
+      source("created-a", "A"),
+      source("created-b", "B", { domain: "anki" }),
+    ];
+    const input = buildCombinedSetInput(
+      sources,
+      { mode: "new", title: "Mix", description: "grouped" },
+      new Set(["created-a", "created-b"]),
+    );
+    expect(input.origin).toBe("anki");
+  });
+
+  it.each<[string, string, string]>([
+    ["an Anki deck", "anki", "imported"],
+    ["a set that takes lessons of an Anki deck", "imported", "anki"],
+  ])(
+    "keeps %s an Anki deck when lessons are appended",
+    (_case, target, from) => {
+      const input = buildCombinedSetInput(
+        [source("created-a", "A", { domain: from })],
+        {
+          mode: "existing",
+          entry: entry({
+            id: "created-target",
+            title: "Target",
+            domain: target,
+          }),
+          lessons: [lesson("Existing one")],
+        },
+      );
+      expect(input.origin).toBe("anki");
+    },
+  );
+
   // Point 5 — the combined set must round-trip through the EXISTING set
   // export (manifest.yaml + lessons/), no parallel format.
   it("round-trips through the set export/import (identical lessons)", async () => {

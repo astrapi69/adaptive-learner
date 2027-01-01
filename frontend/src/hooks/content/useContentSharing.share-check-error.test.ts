@@ -44,3 +44,21 @@ describe("useContentSharing share-check failure (#3416)", () => {
     expect(result.current.shareTarget).toBeNull();
   });
 });
+
+describe("useContentSharing and a set imported from Anki (#4253)", () => {
+  it("does not open the share check for it", async () => {
+    const fetchSetLessons = vi.fn(async () => []);
+    const { result } = renderHook(() =>
+      useContentSharing({ sets: [], fetchSetLessons }),
+    );
+    await act(async () => {
+      await result.current.handleShare({
+        id: "s1",
+        title: "Deck",
+        domain: "anki",
+      } as unknown as ContentSetEntry);
+    });
+    expect(fetchSetLessons).not.toHaveBeenCalled();
+    expect(result.current.shareTarget).toBeNull();
+  });
+});

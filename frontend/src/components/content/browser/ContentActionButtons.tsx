@@ -1,13 +1,14 @@
 /**
  * Content action buttons (split out of the former ContentToolbar, #1253).
  *
- * The five actions - Import Lesson / Import Table (#4251) / Import Chat /
- * Anki export / Learning Path - living in the **Import tab** since the content IA redesign.
+ * The six actions - Import Lesson / Import Table (#4251) / Import Anki deck
+ * (#4253) / Import Chat / Anki export / Learning Path - living in the
+ * **Import tab** since the content IA redesign.
  *
  * #3006 removed "Create New Lesson": creating has its own tab in
  * the hub now, so a button pointing at the neighbouring tab is noise. That
  * revises #1253's "they are all import- or creation-related" grouping for the
- * creation half only; the five here are three imports, one export and one
+ * creation half only; the six here are four imports, one export and one
  * navigation, and their placement is a separate decision.
  * Icon-only on mobile (icon + label from ``md`` up). Props-driven and
  * presentational — navigation + the import-lesson modal trigger come from
@@ -19,6 +20,7 @@ import {
   Layers,
   Map as MapIcon,
   MessageSquare,
+  PackageOpen,
   Table,
   Upload,
 } from "lucide-react";
@@ -32,6 +34,8 @@ interface ContentActionButtonsProps {
   onImportLesson: () => void;
   /** Open the import-table modal (owned by the host, #4251). */
   onImportTable: () => void;
+  /** Open the Anki import modal (owned by the host, #4253). */
+  onImportAnki: () => void;
   navigate: NavigateFunction;
 }
 
@@ -39,6 +43,7 @@ interface ContentActionButtonsProps {
 export default function ContentActionButtons({
   onImportLesson,
   onImportTable,
+  onImportAnki,
   navigate,
 }: ContentActionButtonsProps) {
   const { t } = useI18n();
@@ -73,6 +78,20 @@ export default function ContentActionButtons({
         <Table className="h-5 w-5" aria-hidden="true" />
         <span className="hidden md:inline">
           {t("content.import_table.button", "Import table")}
+        </span>
+      </Button>
+      <Button
+        type="button"
+        variant="outline"
+        className="min-h-[44px] gap-2"
+        onClick={onImportAnki}
+        title={t("content.import_anki.button", "Import Anki deck")}
+        aria-label={t("content.import_anki.button", "Import Anki deck")}
+        data-testid="content-import-anki"
+      >
+        <PackageOpen className="h-5 w-5" aria-hidden="true" />
+        <span className="hidden md:inline">
+          {t("content.import_anki.button", "Import Anki deck")}
         </span>
       </Button>
       <Button
