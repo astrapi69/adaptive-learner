@@ -88,6 +88,13 @@ export function placeMenu(
   };
 }
 
+function samePosition(
+  a: MenuButtonPosition | null,
+  b: MenuButtonPosition,
+): boolean {
+  return a?.top === b.top && a.left === b.left && a.right === b.right;
+}
+
 /** Shared open/position/dismiss/keyboard behaviour of a menu button. */
 export function useMenuButtonBehavior(): MenuButtonBehavior {
   const [open, setOpen] = useState(false);
@@ -98,20 +105,18 @@ export function useMenuButtonBehavior(): MenuButtonBehavior {
   const reposition = useCallback(() => {
     const rect = triggerRef.current?.getBoundingClientRect();
     if (!rect) return;
-    setPos(
-      placeMenu(rect, {
-        width: menuRef.current?.offsetWidth ?? 0,
-        height: menuRef.current?.offsetHeight ?? 0,
-      }),
-    );
+    const next = placeMenu(rect, {
+      width: menuRef.current?.offsetWidth ?? 0,
+      height: menuRef.current?.offsetHeight ?? 0,
+    });
+    setPos((current) => (samePosition(current, next) ? current : next));
   }, []);
 
-  // The menu mounts once a position exists, so the first opening runs this
-  // twice: to mount it, and to place it by its measured size.
-  const placed = pos !== null;
+  // Runs again after every move until the position holds: the menu mounts
+  // once a position exists, and a menu moved away from an edge gets wider.
   useLayoutEffect(() => {
     if (open) reposition();
-  }, [open, placed, reposition]);
+  }, [open, pos, reposition]);
 
   useEffect(() => {
     if (!open) return;

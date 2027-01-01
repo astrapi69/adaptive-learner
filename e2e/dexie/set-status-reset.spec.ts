@@ -215,6 +215,11 @@ for (const [width, height] of [
     for (const item of await items.all()) {
       await expect(item).toBeInViewport({ ratio: 1 });
     }
+    // 8 px from the edge, give or take the rounding of its width.
+    const menu = by(page, `set-actions-menu-${SET_ID}`);
+    await expect
+      .poll(async () => (await menu.boundingBox())?.x)
+      .toBeGreaterThanOrEqual(7);
     await by(page, `set-action-${SET_ID}-active`).click();
     await expectStatus(page, "active");
   });
