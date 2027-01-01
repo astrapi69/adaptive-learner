@@ -2938,6 +2938,23 @@
       "imported": "Tableau importé. Les leçons se trouvent dans Mes leçons.",
       "failed": "Impossible d'importer le tableau."
     },
+    "import_anki": {
+      "button": "Importer un paquet Anki",
+      "modal_title": "Importer un paquet Anki",
+      "file_label": "Choisis un paquet Anki (.apkg)",
+      "file_hint": "Exporte le paquet dans Anki en fichier .apkg, avec l'option « Gérer la compatibilité avec les versions antérieures d'Anki » activée.",
+      "problem_current_format": "Ce fichier est au format actuel d'Anki, qui ne peut pas encore être lu. Exporte à nouveau le paquet dans Anki avec l'option « Gérer la compatibilité avec les versions antérieures d'Anki » activée.",
+      "problem_not_a_package": "Ce fichier n'est pas un paquet Anki (.apkg).",
+      "problem_unreadable": "Impossible de lire le paquet contenu dans ce fichier.",
+      "problem_too_large": "Le paquet est trop volumineux. Un fichier de {max} Mo au plus peut être importé.",
+      "skipped": "Notes ignorées : {n}. Une face est vide, un texte est trop long, ou une note à trous n'a aucun trou qui puisse être demandé.",
+      "merged": "Notes avec un recto répété : {n}. Chaque recto devient une carte qui accepte toutes ses traductions.",
+      "sound": "Notes avec audio : {n}. L'audio n'est pas importé ; ces cartes arrivent sans lui.",
+      "missing_images": "Images qui n'ont pas pu être reprises : {n}. Ces cartes restent sans image.",
+      "rights_hint": "Un paquet est souvent l'œuvre de quelqu'un d'autre ; un paquet importé ne peut donc pas être partagé avec la communauté.",
+      "imported": "Paquet importé. Les leçons se trouvent dans Mes leçons.",
+      "failed": "Impossible d'importer le paquet."
+    },
     "combine": {
       "title": "Regrouper dans un ensemble",
       "start": "Regrouper dans un ensemble",
@@ -2972,6 +2989,8 @@
       "from_adaptive": "depuis une leçon adaptative",
       "from_imported": "importée",
       "from_authored": "créée par toi",
+      "from_anki": "depuis Anki",
+      "share_blocked_anki": "Un set importé d'Anki ne peut pas être partagé avec la communauté : un paquet est souvent l'œuvre de quelqu'un d'autre.",
       "play": "Jouer",
       "edit": "Modifier",
       "delete": "Supprimer",

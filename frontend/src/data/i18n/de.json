@@ -2938,6 +2938,23 @@
       "imported": "Tabelle importiert. Die Lektionen findest du unter Meine Lektionen.",
       "failed": "Die Tabelle konnte nicht importiert werden."
     },
+    "import_anki": {
+      "button": "Anki-Stapel importieren",
+      "modal_title": "Einen Anki-Stapel importieren",
+      "file_label": "Einen Anki-Stapel (.apkg) wählen",
+      "file_hint": "Exportiere den Stapel in Anki als .apkg-Datei und schalte dabei „Unterstütze ältere Anki-Versionen“ ein.",
+      "problem_current_format": "Diese Datei liegt in Ankis aktuellem Format vor, das noch nicht gelesen werden kann. Exportiere den Stapel in Anki noch einmal und schalte dabei „Unterstütze ältere Anki-Versionen“ ein.",
+      "problem_not_a_package": "Diese Datei ist kein Anki-Stapelpaket (.apkg).",
+      "problem_unreadable": "Der Stapel in dieser Datei konnte nicht gelesen werden.",
+      "problem_too_large": "Der Stapel ist zu groß. Importiert werden kann eine Datei bis {max} MB.",
+      "skipped": "Ausgelassene Notizen: {n}. Eine Seite ist leer, ein Text ist zu lang, oder eine Lückentext-Notiz hat keine Lücke, die sich abfragen lässt.",
+      "merged": "Notizen mit wiederholter Vorderseite: {n}. Jede Vorderseite wird eine Karte, die alle ihre Übersetzungen annimmt.",
+      "sound": "Notizen mit Ton: {n}. Ton wird nicht importiert; diese Karten kommen ohne ihn.",
+      "missing_images": "Bilder, die nicht übernommen werden konnten: {n}. Diese Karten bleiben ohne Bild.",
+      "rights_hint": "Ein Stapel ist oft das Werk von jemand anderem. Deshalb lässt sich ein importierter Stapel nicht für die Community bereitstellen.",
+      "imported": "Stapel importiert. Die Lektionen findest du unter Meine Lektionen.",
+      "failed": "Der Stapel konnte nicht importiert werden."
+    },
     "combine": {
       "title": "Zu einem Set zusammenfassen",
       "start": "Zu einem Set zusammenfassen",
@@ -2972,6 +2989,8 @@
       "from_adaptive": "aus adaptiver Lektion",
       "from_imported": "importiert",
       "from_authored": "selbst erstellt",
+      "from_anki": "aus Anki",
+      "share_blocked_anki": "Ein aus Anki importiertes Set lässt sich nicht für die Community bereitstellen: Ein Stapel ist oft das Werk von jemand anderem.",
       "play": "Spielen",
       "edit": "Bearbeiten",
       "delete": "Löschen",
