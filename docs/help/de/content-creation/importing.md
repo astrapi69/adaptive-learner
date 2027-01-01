@@ -11,6 +11,7 @@ Du musst Lektionen nicht Karte für Karte bauen. Unter **Inhalte > Importieren**
 | Eine Lektion von einer Chat-KI (ChatGPT, Claude, Gemini ...) | [Lektion importieren](#ai-lesson) | Nein |
 | Eine Vokabelliste, auch eine von einer Chat-KI | [Tabelle importieren](#ai-table) | Nein |
 | Eine Lektion oder ein Set, das du von anderen erhalten hast | [Lektion importieren](#received-lesson) | Nein |
+| Einen Stapel aus Anki (`.apkg`) | [Anki-Stapel importieren](overview.md#import-anki) | Nein |
 | Ein Gespräch mit einer Chat-KI | [Schnellanalyse](#conversation) | Ja |
 | Einen längeren Text, etwa ein Buchkapitel | [Wissens-Lektion aus Text](overview.md#book-mode) | Ja |
 | Einen Einladungscode deiner Lehrkraft | **Einladungscode einlösen** auf derselben Seite | Nein |

@@ -132,6 +132,31 @@ gerekmez.
 - Bir tablo için en az 4 kart gerekir. Uzun tablolar, en fazla 10
   kartlık birkaç derse bölünür.
 
+#### Bir Anki destesi içe aktarma {#import-anki}
+
+Zaten Anki ile çalışıyorsan bir desteni yanında getirebilirsin:
+**İçerik > İçe aktar > Anki destesi içe aktar**, bir deste paketini
+(`.apkg`) doğrudan **Derslerim** altında hazır derslere dönüştürür,
+yapay zeka anahtarı gerekmez.
+
+- Anki'de desteyi **“Eski Anki sürümlerini destekle”** seçeneği açıkken
+  `.apkg` dosyası olarak dışa aktar; kartlarda görsel varsa medyayı da
+  dahil et. Anki'nin güncel paket biçimi henüz okunamıyor; pencere bunu
+  söyler ve bu seçeneğin adını verir.
+- **Ön yüz ve arka yüz**, her not türünün ilk kartının gösterdiği
+  alanlardır. Diğer alanlar örnek cümle ya da notlar olur.
+- **Boşluklu notlardan** (`{{c1::Madrid}}`) her boşluk için bir kart
+  oluşur; bu kartlar boşluk doldurma alıştırmalı ayrı derslere girer.
+- **Görseller** (JPEG, PNG, WebP) kart görseli olur. **Ses** alınmaz.
+- Ön yüzü aynı olan notlar, tüm çevirileri kabul eden **tek bir kart**
+  olur. Bir yüzü boş ya da metni çok uzun olan notlar ile boşluğu
+  sorulamayan boşluklu notlar (örneğin görsel kapatma notları) dışarıda
+  bırakılır; pencere kaç tane olduğunu söyler.
+- Bir deste için en az 4 kart gerekir; dosya en fazla 50 MB olabilir.
+  Uzun desteler, en fazla 10 kartlık birkaç derse bölünür.
+- Set, Derslerim'de **Anki'den** işaretini taşır ve toplulukla
+  paylaşılamaz: bir deste çoğu zaman başkasının emeğidir.
+
 #### Metinden bilgi dersi (kitap modu) {#book-mode}
 
 Beşinci şablon kartı **"Metinden bilgi dersi"**, özel bir 3 adımlı

@@ -11,6 +11,7 @@ Não precisas de construir as lições cartão a cartão. Em **Conteúdo > Impor
 | Uma lição de uma IA de chat (ChatGPT, Claude, Gemini ...) | [Importar lição](#ai-lesson) | Não |
 | Uma lista de vocabulário, também de uma IA de chat | [Importar tabela](#ai-table) | Não |
 | Uma lição ou um conjunto que recebeste de alguém | [Importar lição](#received-lesson) | Não |
+| Um baralho do Anki (`.apkg`) | [Importar baralho do Anki](overview.md#import-anki) | Não |
 | Uma conversa com uma IA de chat | [Análise rápida](#conversation) | Sim |
 | Um texto mais longo, como um capítulo de livro | [Lição de conhecimento a partir de texto](overview.md#book-mode) | Sim |
 | Um código de convite do teu professor | **Resgatar um código de convite** na mesma página | Não |

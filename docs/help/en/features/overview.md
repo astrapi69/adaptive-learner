@@ -109,6 +109,9 @@ See [Set-completion review](set-summary.md).
   example sentences and images becomes lessons directly, without the
   wizard and without an API key
   ([guide](../content-creation/overview.md)).
+- **Import an Anki deck**: a deck package (`.apkg`) with front and back,
+  cloze notes and pictures becomes lessons directly, without an API key
+  ([guide](../content-creation/overview.md#import-anki)).
 - **A no-API-key wizard** builds a complete, shareable lesson: card
   editor with drag-and-drop and CSV import, image upload per card,
   templates, draft autosave, and preview in the real lesson player.

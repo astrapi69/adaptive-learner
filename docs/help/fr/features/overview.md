@@ -121,6 +121,10 @@ Voir [Bilan de fin de set](set-summary.md).
   recto et verso, phrases d'exemple et images devient directement des
   leçons, sans assistant et sans clé d'API
   ([guide](../content-creation/overview.md)).
+- **Importer un paquet Anki** : un fichier de paquet (`.apkg`) avec
+  recto et verso, notes à trous et images devient directement des
+  leçons, sans clé d'API
+  ([guide](../content-creation/overview.md#import-anki)).
 - **Un assistant sans clé d'API** construit une leçon complète et
   partageable : éditeur de cartes avec glisser-déposer et import CSV,
   téléversement d'image par carte, modèles, enregistrement

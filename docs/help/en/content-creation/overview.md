@@ -126,6 +126,31 @@ pasted table or a CSV/TSV file straight into finished lessons under
 - A table needs at least 4 cards. Long tables are split into several
   lessons of at most 10 cards.
 
+#### Import an Anki deck {#import-anki}
+
+If you already learn with Anki, you can bring a deck along: **Content >
+Import > Import Anki deck** turns a deck package (`.apkg`) straight into
+finished lessons under **My Lessons**, without an AI key.
+
+- In Anki, export the deck as an `.apkg` file with **"Support older
+  Anki versions"** switched on, and with its media when the cards have
+  pictures. Anki's current package format cannot be read yet; the
+  dialog says so and names this option.
+- **Front and back** are the fields that the first card of each note
+  type shows. Further fields become the example sentence or the notes.
+- **Cloze notes** (`{{c1::Madrid}}`) become one card per gap, in
+  lessons of their own with fill-in-the-blank exercises.
+- **Pictures** (JPEG, PNG, WebP) become card images. **Audio** is not
+  imported.
+- Notes with the same front become **one card** that accepts all its
+  translations. Notes with an empty side or an overlong text, and cloze
+  notes whose gap cannot be asked, such as image occlusion, are left
+  out; the dialog says how many.
+- A deck needs at least 4 cards, and the file may have up to 50 MB.
+  Long decks are split into several lessons of at most 10 cards.
+- The set is marked **from Anki** under My Lessons and cannot be shared
+  with the community: a deck is often someone else's work.
+
 #### Knowledge lesson from text (book mode) {#book-mode}
 
 The fifth template card, **"Knowledge lesson from text"**, starts a
