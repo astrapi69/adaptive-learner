@@ -136,84 +136,25 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0080 Discover Stufe 1: Facetten, Marken, Leerzustand (EXP-048, #2320-#2324)
 
-> TC-0579, TC-0580, TC-0584, TC-0585 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0579, TC-0580, TC-0581, TC-0582, TC-0583, TC-0584, TC-0585, TC-0586 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 > Ort: Entdecken (`/content?tab=discover`). In BEIDEN Speichermodi prüfen
 > (API + Dexie); die Facetten lesen den Suchindex und sind modusunabhängig.
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0581 | „KI-geprüft"-Facette ist verschwunden; das KI-Abzeichen am Eintrag bleibt (#2321) | | | |
-| TC-0582 | Aktive Einschränkungen (Niveau, Bereich, Vertrauen, Durchsicht, Suche) stehen als entfernbare Marken über der Liste; ein Klick auf das X einer Marke löst genau diese Einschränkung (#2323) | | | |
-| TC-0583 | Bereichs-Namen sind übersetzt (Hundetraining, Technik, Software, Philosophie, Verkehrskunde statt roher Bezeichner) (#2320) | | | |
-| TC-0586 | Telefon (schmale Breite): die Markenzeile bleibt EINE waagerecht scrollbare Zeile, bricht nicht um und frisst nicht die halbe Höhe | | | |
 | TC-0587 | **[MOBILE] „Entdecken“ in der App auf dem Home-Bildschirm ([#2322](https://github.com/astrapi69/adaptive-learner/issues/2322))**<br>Du brauchst: ein iPhone mit der App auf dem Home-Bildschirm (TC-0762).<br>1. In der App „Inhalte“ > „Entdecken“ öffnen, „Ich möchte“ antippen und „Alles“ wählen.<br>2. „Sprache“ antippen, dann „Zielsprache“ und dort „Französisch“ wählen.<br>3. Den Knopf „Deutsch → Französisch“ darunter antippen und bei „Deutsch“ ein anderes Paar wählen.<br>4. „Zielsprache“ auf „Alle Zielsprachen“ stellen, ganz nach unten scrollen und „Weitere anzeigen“ antippen, falls es da ist.<br>5. Den Flugmodus einschalten und nach `Französich` suchen, mit diesem Tippfehler.<br>6. Die App ganz schließen und wieder öffnen. | zu 1 bis 3: Jede Auswahl öffnet sich über der Liste, und durch Scrollen erreichst du ihren letzten Eintrag. Jeder Knopf lässt sich beim ersten Versuch antippen.<br>zu 4: Es kommen weitere Sets dazu, und du bleibst an derselben Stelle.<br>zu 5: Die Sets für Französisch erscheinen auch ohne Netz.<br>zu 6: Bei „Ich möchte“ steht noch deine letzte Wahl.<br>Automatisiert: `frontend/src/lib/content/repos/discover-index.test.ts` (Suche, Tippfehler und Filter).<br>Nur von Hand: die installierte App auf einem echten iPhone. | | |
 
 ### TS-0081 Discover Stufe 2: Einstiege, Quellen-Facette, Sprachnamen-Suche (EXP-048, #2329-#2331)
 
+> TC-0588, TC-0589, TC-0590, TC-0591, TC-0592, TC-0593 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+
 > Ort: Entdecken (`/content?tab=discover`). In BEIDEN Speichermodi prüfen
 > (API + Dexie); die Facetten lesen den Suchindex und sind modusunabhängig.
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0588 | Einstieg-Steuerung („Ich möchte") als erste dauerhaft sichtbare Marke; drei Vorbelegungen mit Trefferzahl: Sprache lernen / Fachgebiet / Alles (#2331) | | | |
-| TC-0589 | Vorbelegung „Sprache lernen" (Standard beim ersten Besuch): nur Sprachsets; Zielsprache- und Niveau-Facette sichtbar, Bereichs-Facette ausgeblendet (#2331) | | | |
-| TC-0590 | Umschalten auf „Fachgebiet": nur Wissenssets; Bereichs-Facette sichtbar, Niveau- und Zielsprache-Facette ausgeblendet; die Wahl bleibt nach einem Reload gemerkt (#2331) | | | |
-| TC-0591 | „Alles" zeigt beide Populationen; Umschalten löscht die vom neuen Einstieg ausgeblendeten Einschränkungen, sodass die Liste nicht still auf null fällt (#2331) | | | |
-| TC-0592 | Quellen-Facette: erscheint, sobald mehr als eine Quelle vorhanden ist; Auswahl schränkt auf diese Quelle ein, mit Trefferzahl je Quelle (#2330) | | | |
-| TC-0593 | Sprachnamen-Suche: die Oberfläche auf Englisch stellen und „Spanish" eingeben findet die deutschsprachigen Spanisch-Sets (Sprachnamen der UI-Sprache sind durchsuchbar) (#2329) | | | |
 | TC-0594 | Telefon (schmale Breite): die Einstieg-Marke reiht sich in die EINE waagerecht scrollbare Markenzeile ein, bricht nicht um | | | |
-
-### TS-0082 Discover Stufe 3: schubweises Rendern (EXP-048, #2333)
-
-> TC-0596 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-> Ort: Entdecken (`/content?tab=discover`). Um über 24 Treffer zu kommen, den
-> Einstieg auf "Alles" und die Quellsprache auf "Alle Sprachen" stellen. In
-> BEIDEN Speichermodi prüfbar; die Logik ist modusunabhängig.
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0597 | Kein Endlos-Scrollen; nach dem letzten Schub verschwindet der Knopf | | | |
-| TC-0598 | Eine Filter-, Such- oder Sortieränderung setzt auf den ersten Schub zurück | | | |
-| TC-0599 | Gilt in Karten- und Listenansicht | | | |
-
-### TS-0083 Discover Stufe 3: Tippfehler-Toleranz + Rangfolge in der Suche (EXP-048, #2336)
-
-> TC-0601, TC-0604 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-> Ort: Entdecken (`/content?tab=discover`), Suchfeld. Schwelle bewusst
-> überschritten: das Merkmal war laut Exploration erst ab etwa 200 Sets
-> vorgesehen (aktuell rund 46) und wird auf ausdrückliche Nutzer-Entscheidung
-> schon jetzt gebaut. In BEIDEN Speichermodi prüfbar; die Logik ist
-> modusunabhängig.
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0602 | Zwei oder mehr Tippfehler im selben Wort finden das Set NICHT (die Toleranz bleibt eng) | | | |
-| TC-0603 | Sehr kurze Suchwörter (unter 4 Zeichen) bleiben exakt; ein 3-Zeichen-Tippfehler findet nichts Falsches | | | |
-| TC-0605 | Exakte Treffer stehen über reinen Tippfehler-Treffern, wenn nach „Relevanz" sortiert wird | | | |
-
-### TS-0084 Discover Stufe 3: Sprachpaar-Auswahl (alternativer Einstieg, aufklappbar) (EXP-048, #2337, #2359)
-
-> TC-0610, TC-0612 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-> Ort: Entdecken (`/content?tab=discover`), Bereich "Sprachpaare" über der
-> Trefferliste. Schwelle bewusst überschritten: laut Exploration erst ab etwa 30
-> belegten Paaren vorgesehen (aktuell 14) und auf ausdrückliche
-> Nutzer-Entscheidung schon jetzt gebaut. Sichtbar im Einstieg "Sprache lernen"
-> und "Alles", sobald mehr als ein Sprachpaar belegt ist. In BEIDEN
-> Speichermodi prüfbar; die Logik ist modusunabhängig.
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0607 | Über der Liste steht EIN aufklappbarer Knopf, standardmäßig ZU; ohne Auswahl trägt er „Sprachpaar wählen (N)" mit der Paarzahl (#2359) | | | |
-| TC-0608 | Aufklappen (Klick/Tippen auf den Knopf) zeigt die belegten Paare, nach QUELLSPRACHE gruppiert (Überschrift je Quellsprache, darunter die Ziele mit Trefferzahl, das meistbelegte zuerst); erneutes Tippen klappt zu (#2359) | | | |
-| TC-0609 | Ein Tippen auf ein Ziel setzt Quell- UND Zielsprache zugleich und schaltet auf den Einstieg „Sprache lernen"; die Liste zeigt danach nur noch die Sets dieses Paars (#2337) | | | |
-| TC-0611 | Ein Paar in einer ANDEREN Erklärsprache (z. B. Gruppe „Englisch", Ziel „Spanisch") springt auch dorthin; die Quellsprache bleibt danach frei änderbar (#2337) | | | |
-| TC-0613 | Fahnen-Icons: vor jedem Sprachnamen steht ein Flaggen-Emoji - in den Gruppen-Überschriften und Ziel-Knöpfen der Paar-Auswahl UND in den Quell-/Zielsprache-Menüs; der Sprachname bleibt daneben stehen, sodass auf Plattformen ohne Flaggen-Emoji (z. B. Windows) weiter der Name lesbar ist (#2359). Hinweis: eine Sprache ist kein Land, die Zuordnung ist eine bewusste Konvention (Englisch -> UK, Portugiesisch -> Portugal) | | | |
-| TC-0614 | Tastatur: der Knopf ist mit Tab erreichbar und mit Enter/Leertaste auf- und zuklappbar; im aufgeklappten Zustand sind die Ziel-Knöpfe per Tab erreichbar (#2359) | | | |
-| TC-0615 | Telefon (schmale Breite): eingeklappt kostet die Auswahl EINE Zeile; aufgeklappt bleibt der Inhalt scrollbar und frisst nicht die halbe Höhe (#2359) | | | |
 
 ### TS-0085 Set-Status bleibt erhalten (aktiv/zurückgestellt/abgeschlossen, beide Modi)
 

@@ -63,12 +63,20 @@ Der Plan für Menschen beginnt [hier](../testplan-adaptive-learner.md).
 | TC | Was geprüft wird | Test |
 |----|----|----|
 | TC-0140 | Der Umschalter für den Lernmodus ist im aufklappbaren Optionsbereich der Lektion erreichbar (#1628) | `e2e/manual-automation/lesson-modes.spec.ts` :: `the mode toggle is enabled on a fresh lesson (#1027)`<br>`frontend/src/components/lesson/chrome/LessonOptionsPanel.test.tsx` :: `starts collapsed by default (children hidden)` |
+| TC-0141 | Die Optionen einer eigenen Lektion führen in den Editor, genau diese Lektion ist geladen; eine Lektion aus einem Repository hat den Eintrag nicht (#2766) | `e2e/dexie/mentor-notes.spec.ts` :: `TC-0141: the options of an own lesson lead into the editor with this lesson loaded`<br>`e2e/dexie/mentor-notes.spec.ts` :: `TC-0141, TC-0143, TC-0145: a lesson from a repository has neither the editor link nor notes` |
 | TC-0142 | Heruntergeladene Lektionen und Analyse-Lektionen bieten im Options-Panel keinen Editor-Eintrag (#2766) | `frontend/src/components/lesson/chrome/LessonOptionsBar.test.tsx` :: `offers no editor link for a downloaded lesson (#2766)`<br>`frontend/src/components/lesson/chrome/LessonEditLink.test.tsx` :: `renders nothing for a $label` |
+| TC-0143 | Eine Mentor-Notiz behält Kategorie und Text, öffnet sich vorausgefüllt und lässt sich entfernen; jeder Schritt hat den Knopf (#2768) | `e2e/dexie/mentor-notes.spec.ts` :: `TC-0143: a note is stored with its category, opens filled in and can be removed`<br>`e2e/dexie/mentor-notes.spec.ts` :: `TC-0141, TC-0143, TC-0145: a lesson from a repository has neither the editor link nor notes` |
 | TC-0144 | Mentor-Notizen bleiben nach dem Neuladen und erneuten Öffnen der Lektion erhalten (#2768) | `frontend/src/lib/lesson/mentor-notes-store.test.ts` :: `stores a note and reads it back after a 'reload'`<br>`frontend/src/components/lesson/mentor/LessonMentorNote.test.tsx` :: `prefills an existing note and can remove it` |
+| TC-0145 | Die Zusammenfassung einer eigenen Lektion listet die Notizen mit Anzahl, Kategorie, Text, Entfernen und dem Weg in den Editor; ohne Notizen und bei einer Lektion aus einem Repository fehlt der Block (#2768) | `e2e/dexie/mentor-notes.spec.ts` :: `TC-0145, TC-0147: the summary and the editor list the notes, and a removed note is gone everywhere`<br>`e2e/dexie/mentor-notes.spec.ts` :: `TC-0141, TC-0143, TC-0145: a lesson from a repository has neither the editor link nor notes` |
 | TC-0146 | Heruntergeladene und Analyse-Lektionen zeigen keine Mentor-Notizen (#2768) | `frontend/src/components/lesson/mentor/LessonMentorNote.test.tsx` :: `renders nothing for a $label`<br>`frontend/src/pages/lesson/Lesson.test.tsx` :: `mounts no mentor-note control for a downloaded lesson (#2768)`<br>`frontend/src/components/lesson/summary/MentorNotesSummary.test.tsx` :: `renders nothing for a non-own set even with a stray note`<br>`frontend/src/components/create-lesson/MentorNotesEditPanel.test.tsx` :: `renders nothing without notes and for non-own sets` |
+| TC-0147 | Der Editor listet die Notizen über dem Assistenten; eine dort entfernte Notiz ist auch in Lektion und Zusammenfassung weg (#2769) | `e2e/dexie/mentor-notes.spec.ts` :: `TC-0145, TC-0147: the summary and the editor list the notes, and a removed note is gone everywhere` |
+| TC-0148 | Der KI-Vorschlag zu einer Notiz: ohne Schlüssel der Hinweis auf den eigenen Schlüssel, mit Schlüssel der Text, bei leerer Antwort eine Meldung (#2769) | `e2e/dexie/mentor-notes.spec.ts` :: `TC-0148: the AI suggestion for a note needs a key, shows the text, and says when nothing came back` |
+| TC-0149 | Der Optionen-Knopf steht ab 375 px in der Zeile der Fortschrittsanzeige und überlappt sie auch darunter nicht (#1942) | `e2e/dexie/mentor-notes.spec.ts` :: `TC-0149: the options button shares the row of the progress bar` |
 | TC-0150 | Der Prüfungsmodus blendet Hilfen aus, zeigt das Ergebnis am Ende und gibt 1,5-fache XP (#1007) | `frontend/src/hooks/lesson/modes/useLessonMode.test.tsx` :: `hides the hint button in exam mode but shows it in practice`<br>`frontend/src/hooks/lesson/modes/useLessonMode.test.tsx` :: `hides the word-tiles My-answer / Solution toggle in exam mode`<br>`frontend/src/pages/lesson/Lesson.test.tsx` :: `exam renders ONE submit-and-advance button, forward-only, and it submits + advances`<br>`frontend/src/components/lesson/summary/LessonSummary.exam.test.tsx` :: `marks a passing run (>= 60%) as passed in exam mode (#1007 Phase 2)`<br>`frontend/src/storage/gamification/lesson-xp-dexie.test.ts` :: `exam mode ignores corrections (first-pass result stands)`<br>`plugins/adaptive-learner-plugin-gamification/tests/test_xp_service.py` :: `test_lesson_xp_exam_multiplier_scales_award` |
+| TC-0152 | Fehler wiederholen: Nur die falsch beantworteten Aufgaben kommen wieder | `e2e/dexie/learning-modes.spec.ts` :: `TC-0152: the mistakes again brings only the exercises answered wrong` |
 | TC-0153 | Der Rückwärts-Modus tauscht die Spalten der Zuordnung und fragt beim Lückentext eine andere Lücke; die umgedrehte Antwort wird gewertet (#4458) | `e2e/dexie/exercise-types.spec.ts` :: `TC-0153: the reverse mode swaps the matching columns and asks for another gap, and grades the reversed answer` |
 | TC-0154 | Der gemischte Modus mischt Aufgaben aus verschiedenen Lektionen | `frontend/src/lib/shuffle/shuffle-lesson.test.ts` :: `pools exercises from every lesson and drops theory steps`<br>`frontend/src/lib/shuffle/shuffle-lesson.test.ts` :: `never places more than 3 consecutive from the same lesson` |
+| TC-0155 | Endlos geht über die Aufgaben des Sets hinaus weiter, und die Statistik zählt mit | `e2e/dexie/learning-modes.spec.ts` :: `TC-0155: endless goes on beyond the exercises of the set and counts along` |
 | TC-0156 | Endlosmodus: Enter auf der Abschlussseite führt zum Dashboard (#1864) | `frontend/src/pages/lesson/EndlessLesson.enter-summary.test.tsx` :: `auto-focuses the sole 'Back to Dashboard' button so Enter exits` |
 | TC-0157 | Fehler wiederholen: Enter auf der Abschlussseite führt zurück zur Lektion (#1864) | `frontend/src/pages/lesson/ErrorReplayLesson.test.tsx` :: `all-corrected summary auto-focuses the sole 'Back to lesson' button so Enter returns to the lesson (#1864)` |
 | TC-0158 | Auf der Zusammenfassung startet Enter die nächste Lektion, nicht eine andere Karte (#1943, #4360) | `frontend/src/components/lesson/summary/LessonSummary.enter.test.tsx` :: `starts the next lesson with the default settings`<br>`e2e/dexie/lesson-complete-on-summary.spec.ts` :: `Enter on the summary starts the next lesson with the default settings (#4360)`<br>`e2e/dexie/lesson-complete-on-summary.spec.ts` :: `going on with Next lesson leaves the finished lesson completed, with XP and in the set view`<br>`frontend/src/components/lesson/summary/NextStepSuggestions.test.tsx` :: `Enter picks the PRIMARY card, not a secondary one` |
@@ -76,6 +84,7 @@ Der Plan für Menschen beginnt [hier](../testplan-adaptive-learner.md).
 | TC-0160 | „Fehler korrigieren“ fragt nur die falschen Paare, mit mindestens zwei Paaren auf dem Brett (#1874) | `e2e/dexie/exercise-types.spec.ts` :: `TC-0160, TC-0161, TC-0162: redoing mistakes asks the wrong pairs only, all pairs once the setting says so`<br>`frontend/src/lib/lesson/error-replay.test.ts` :: `4 pairs, 1 wrong` |
 | TC-0161 | Die Einstellung „Fehler wiederholen“ wechselt zwischen allen Paaren und nur den falschen | `e2e/dexie/exercise-types.spec.ts` :: `TC-0160, TC-0161, TC-0162: redoing mistakes asks the wrong pairs only, all pairs once the setting says so` |
 | TC-0162 | Freitext und Lückentext werden nur dort wiederholt, wo sie falsch waren | `e2e/dexie/exercise-types.spec.ts` :: `TC-0160, TC-0161, TC-0162: redoing mistakes asks the wrong pairs only, all pairs once the setting says so`<br>`frontend/src/lib/lesson/error-replay.test.ts` :: `free-text / cloze pass through unchanged (regression)` |
+| TC-0963 | Nach „Neu starten“ nennt die Zusammenfassung nur die Minuten dieser Runde; die gespeicherte Lernzeit behält jeden Besuch (#3747) | `e2e/dexie/learning-modes.spec.ts` :: `TC-0963: the summary names the minutes of this run, the statistics keep the whole time` |
 
 ### Spielmodus (#2844) (TS-0024)
 
@@ -588,28 +597,56 @@ Der Plan für Menschen beginnt [hier](../testplan-adaptive-learner.md).
 |----|----|----|
 | TC-0579 | Der Filter für die Zielsprache zeigt nur passende Sprachen mit Anzahl und filtert die Liste (#2322) | `frontend/src/pages/content/Discover.test.tsx` :: `filters by the always-visible target-language facet with counts`<br>`frontend/src/pages/content/Discover.test.tsx` :: `target options are scoped to the active source language and count-sorted` |
 | TC-0580 | Maschinell erstellte Sets tragen ein Abzeichen, handgeschriebene nicht (#2321) | `frontend/src/pages/content/Discover.test.tsx` :: `surfaces review_status at the END of the chain: badge on a generated card + the Durchsicht facet`<br>`frontend/src/pages/content/Discover.test.tsx` :: `hides the Durchsicht facet when every set is authored (no dead options)`<br>`frontend/src/shared/media/SetDiscoveryCard.test.tsx` :: `shows a neutral review badge for a generated set` |
+| TC-0581 | Einen Filter „KI-geprüft“ gibt es nicht, das Abzeichen am Set bleibt (#2321) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0581, TC-0582, TC-0592: each filter shows as a mark whose X drops exactly this one` |
+| TC-0582 | Jeder Filter steht als Marke über der Liste, und ihr X hebt genau diesen Filter auf (#2323) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0581, TC-0582, TC-0592: each filter shows as a mark whose X drops exactly this one` |
+| TC-0583 | Die Fachgebiete tragen übersetzte Namen (#2320) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0583: the subjects have names in the language of the app` |
 | TC-0584 | Ohne Treffer bietet Entdecken berechnete Auswege und das Zurücksetzen aller Filter an (#2324) | `frontend/src/pages/content/Discover.test.tsx` :: `offers a computed relaxation hint that clears just the blocking facet`<br>`frontend/src/pages/content/Discover.test.tsx` :: `resets every added filter from the empty state, keeping the source language` |
 | TC-0585 | Eine leere Bibliothek verweist auf eigene Quelle hinzufügen und Lektion erstellen (#2324) | `frontend/src/pages/content/Discover.test.tsx` :: `points to adding a source / creating a lesson when the library is empty` |
+| TC-0586 | Am Telefon bleiben die Marken in einer Zeile zum Wischen | `e2e/dexie/discover-filters.spec.ts` :: `TC-0586, TC-0615: on a phone the marks stay in one line to swipe, and the folded pairs cost one line` |
+
+### Discover Stufe 2: Einstiege, Quellen-Facette, Sprachnamen-Suche (EXP-048, #2329-#2331) (TS-0081)
+
+| TC | Was geprüft wird | Test |
+|----|----|----|
+| TC-0588 | „Ich möchte“ ist immer sichtbar und nennt die Anzahl zu jedem seiner drei Einstiege (#2331) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0588, TC-0589, TC-0590: the three entries name their counts and show the filters that fit` |
+| TC-0589 | Der erste Besuch beginnt mit „Sprache lernen“: Zielsprache und Niveau, kein Bereich (#2331) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0588, TC-0589, TC-0590: the three entries name their counts and show the filters that fit` |
+| TC-0590 | „Fachgebiet“ zeigt nur den Filter für den Bereich, und die Wahl ist nach dem Neuladen noch da (#2331) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0588, TC-0589, TC-0590: the three entries name their counts and show the filters that fit` |
+| TC-0591 | „Alles“ zeigt beide Arten, und ein anderer Einstieg hebt die Filter auf, die er verbirgt (#2331) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0591: another entry drops the filters it hides` |
+| TC-0592 | Bei zwei Quellen gibt es einen Filter für die Quelle mit Anzahl (#2330) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0581, TC-0582, TC-0592: each filter shows as a mark whose X drops exactly this one` |
+| TC-0593 | In der englischen App findet „Spanish“ die Sets mit deutschem Titel (#2329) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0593: the search knows the languages by the names of the app's language` |
 
 ### Discover Stufe 3: schubweises Rendern (EXP-048, #2333) (TS-0082)
 
 | TC | Was geprüft wird | Test |
 |----|----|----|
 | TC-0596 | Entdecken lädt 24 Treffer auf einmal und zeigt immer die volle Anzahl (#2333) | `frontend/src/pages/content/Discover.test.tsx` :: `renders results in batches of 24, extended by Show more, count stays full` |
+| TC-0597 | Weitere Sets kommen nur über den Knopf, nach dem letzten Schub ist er weg (#2333) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0597, TC-0598, TC-0599: more sets come by the button only, and each change starts at the first batch` |
+| TC-0598 | Ein anderer Filter, eine andere Suche oder Sortierung beginnt wieder beim ersten Schub (#2333) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0597, TC-0598, TC-0599: more sets come by the button only, and each change starts at the first batch` |
+| TC-0599 | Die Schübe gelten für Karten und Liste (#2333) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0597, TC-0598, TC-0599: more sets come by the button only, and each change starts at the first batch` |
 
 ### Discover Stufe 3: Tippfehler-Toleranz + Rangfolge in der Suche (EXP-048, #2336) (TS-0083)
 
 | TC | Was geprüft wird | Test |
 |----|----|----|
 | TC-0601 | Die Suche findet ein Set auch bei einem Tippfehler im Suchwort | `frontend/src/lib/content/repos/discover-index.test.ts` :: `matches a query token with one typo via bounded edit distance`<br>`frontend/src/pages/content/Discover.test.tsx` :: `filters down to a single set on a matching query` |
+| TC-0602 | Zwei Tippfehler in einem Wort finden nichts (#2336) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0602, TC-0603, TC-0605: one typing mistake at most, none in short words, and exact hits come first` |
+| TC-0603 | Bei einem Wort mit drei Buchstaben findet ein Tippfehler nichts (#2336) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0602, TC-0603, TC-0605: one typing mistake at most, none in short words, and exact hits come first` |
 | TC-0604 | Bei mehreren Suchwörtern muss jedes Wort zum Set passen | `frontend/src/lib/content/repos/discover-index.test.ts` :: `still requires EVERY query token to match (precision kept)` |
+| TC-0605 | Genaue Treffer stehen vor Treffern mit Tippfehler (#2336) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0602, TC-0603, TC-0605: one typing mistake at most, none in short words, and exact hits come first` |
 
 ### Discover Stufe 3: Sprachpaar-Auswahl (alternativer Einstieg, aufklappbar) (EXP-048, #2337, #2359) (TS-0084)
 
 | TC | Was geprüft wird | Test |
 |----|----|----|
+| TC-0607 | Ein zugeklappter Knopf bietet die Sprachpaare an und nennt ihre Zahl (#2359) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0607, TC-0608, TC-0609, TC-0611: the language pairs fold out by source language and set both languages` |
+| TC-0608 | Aufgeklappt stehen die Paare mit Anzahl unter ihrer Ausgangssprache, das größte zuerst (#2359) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0607, TC-0608, TC-0609, TC-0611: the language pairs fold out by source language and set both languages` |
+| TC-0609 | Ein Paar stellt beide Sprachen und den Einstieg „Sprache lernen“ ein (#2337) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0607, TC-0608, TC-0609, TC-0611: the language pairs fold out by source language and set both languages` |
 | TC-0610 | Der eingeklappte Knopf nennt das gewählte Sprachpaar, und die Wahl ist in der Liste markiert (#2359) | `frontend/src/components/content/DiscoverPairMatrix.test.tsx` :: `summarizes the active pair on the collapsed trigger when it is present`<br>`frontend/src/pages/content/Discover.storage-modes.test.tsx` :: `offers the language-pair matrix and presets both axes on selection, in this mode (EXP-048 #2337)` |
+| TC-0611 | Auch ein Paar mit anderer Ausgangssprache geht, und diese lässt sich danach ändern (#2337) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0607, TC-0608, TC-0609, TC-0611: the language pairs fold out by source language and set both languages` |
 | TC-0612 | Im Einstieg "Fachgebiet" erscheint keine Auswahl für Sprachpaare (#2337) | `frontend/src/components/content/DiscoverPairMatrix.test.tsx` :: `renders nothing in the knowledge entry` |
+| TC-0613 | Jede Sprache trägt Flagge und Namen, in den Paaren und in beiden Menüs (#2359) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0613, TC-0614: the languages carry flag and name, and the keys open the pairs and reach them` |
+| TC-0614 | Tab, Enter und Leertaste erreichen, öffnen und schließen die Paare (#2359) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0613, TC-0614: the languages carry flag and name, and the keys open the pairs and reach them` |
+| TC-0615 | Am Telefon kosten die zugeklappten Paare eine Zeile, aufgeklappt weniger als den halben Bildschirm (#2359) | `e2e/dexie/discover-filters.spec.ts` :: `TC-0586, TC-0615: on a phone the marks stay in one line to swipe, and the folded pairs cost one line` |
 
 ### Set-Status bleibt erhalten (aktiv/zurückgestellt/abgeschlossen, beide Modi) (TS-0085)
 

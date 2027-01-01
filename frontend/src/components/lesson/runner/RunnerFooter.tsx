@@ -100,8 +100,9 @@ export interface RunnerFooterProps {
   onSubmitAndAdvance?: () => void;
 }
 
+/** ``-mb-4`` cancels the page's bottom padding: inside it the footer rose 16 px at the end of the page (#4455). */
 const NAV_CLASS =
-  "sticky bottom-0 z-10 mt-4 flex flex-row items-center gap-2 border-t border-border bg-bg-primary pt-3 pb-safe";
+  "sticky bottom-0 z-10 mt-4 -mb-4 flex flex-row items-center gap-2 border-t border-border bg-bg-primary pt-3 pb-safe";
 
 /** The trailing action takes the free space itself when no pause centres the row. */
 function actionClass(hasPause: boolean): string {
