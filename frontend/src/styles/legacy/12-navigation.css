@@ -372,7 +372,7 @@
 
   /* Phase 61 — share placement preview + warnings. */
   .content-share-warning {
-    color: var(--status-warning-fg, var(--fg));
+    color: var(--warning);
     font-size: 0.875rem;
     font-weight: 600;
   }
@@ -380,7 +380,7 @@
   .content-share-warnings {
     margin: var(--space-2) 0 0;
     padding-left: var(--space-4);
-    color: var(--status-warning-fg, var(--fg-muted));
+    color: var(--warning);
     font-size: 0.8125rem;
     display: flex;
     flex-direction: column;

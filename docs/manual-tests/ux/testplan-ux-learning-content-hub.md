@@ -69,28 +69,13 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 |----|---------|---------------------|----|-----|
 | TC-0563 | **[MOBILE] Das Ergebnis als Bild auf Facebook teilen ([#2813](https://github.com/astrapi69/adaptive-learner/issues/2813))**<br>Du brauchst: ein Handy mit der Facebook-App und die Datei [`zahlen-1-bis-25.csv`](../../../e2e/fixtures/import-table/zahlen-1-bis-25.csv).<br>1. Unter „Einstellungen“ > „Lernen“ > „Zusammenfassung nach Lektionen“ den Eintrag „Ergebnis teilen“ einschalten. Er ist ab Werk aus.<br>2. „Inhalte“ > „Importieren“ > „Tabelle importieren“ öffnen, die Datei importieren und bei dem Set „Spielen“ antippen und die Lektion beenden.<br>3. „Nur Bild teilen“ antippen und die Auswahl des Handys schließen, ohne etwas zu wählen.<br>4. Noch einmal „Nur Bild teilen“ antippen, Facebook wählen und den Beitrag ansehen, bevor du ihn sendest oder verwirfst. | zu 3: Es passiert nichts weiter. Im Ordner für Downloads liegt kein neues Bild.<br>zu 4: Der Beitrag enthält ein Bild mit dem Namen der Lektion, den Sternen und der Prozentzahl, nicht das allgemeine Bild der App. Alles darauf ist gut zu lesen, nichts ist abgeschnitten.<br>Automatisiert: `frontend/src/lib/share/share-image.test.ts` (nur das Bild geht an das Handy, ein Abbruch speichert nichts).<br>Nur von Hand: was Facebook daraus macht und ob das Bild gut aussieht. | | |
 
-### TS-0136 Fehlerbericht: Umgebung und Aktionsverlauf nur auf Wunsch (#3804)
-
-> TC-0981, TC-0983 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
-
-| TC | Schritt | Erwartetes Ergebnis | OK | BUG |
-|----|---------|---------------------|----|-----|
-| TC-0979 | Einstellungen > Diagnose & Support > „Fehlerbericht erstellen": „Fehlermeldung und Stacktrace" ist angekreuzt und gesperrt, „Umgebungsinformationen" und „Aktionsverlauf" sind NICHT angekreuzt; ebenso nach „Problem melden" in einem Fehler-Toast | | | |
-| TC-0980 | Ohne etwas anzukreuzen: „Vorschau anzeigen" zeigt weder „## Environment" noch „## Action history", und das Issue-Formular, das „Auf GitHub öffnen" öffnet, enthält keinen der beiden Abschnitte | | | |
-| TC-0982 | „Aktionsverlauf" angekreuzt: Vorschau und GitHub-Formular enthalten „## Action history"; „Umgebungsinformationen" angekreuzt: beide enthalten „## Environment" (Version, Browser, Betriebssystem, Route) | | | |
-
 ### TS-0079 Discover + Registry (seit v2.2.0)
 
-> TC-0573, TC-0574, TC-1006, TC-1007, TC-1008, TC-0575, TC-0578 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0572, TC-0573, TC-0574, TC-0575, TC-0576, TC-0577, TC-0578, TC-0914, TC-1005, TC-1006, TC-1007, TC-1008 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
-| TC-0572 | Source-Language-Filter als sichtbarer Chip auf erster Ansicht (nicht mehr hinter „Filter" versteckt), „Alle Sprachen" persistiert über Reload (#1699/#1701) | | | |
-| TC-1005 | Kurzer Set-Link für ein Set aus einem empfohlenen Repository, das noch nicht hinzugefügt ist (#3819): `/content/set/ki-einsteiger-from-de` in einem frischen Profil öffnen - die Karte zeigt Titel, Niveau, Lektionsanzahl und „Aus dem Repository KI" sowie den Hinweis, dass Starten das Repository hinzufügt; „Hinzufügen & starten" verbindet das Repository, lädt das Set und öffnet die erste Lektion; danach steht das Repository unter Einstellungen → Daten | | | |
 | TC-1009 | Kurzer Set-Link in einer veralteten App (#3819): in der installierten App (Browser-Modus) mit einem älteren Stand, während ein neuerer ausgeliefert ist, einen Set-Link öffnen, den dieser Stand nicht auflöst - unter „Set nicht gefunden" erscheint „Eine neue Version ist verfügbar" mit „Aktualisieren", auch wenn das Update-Banner zuvor mit „Später" geschlossen wurde; „Aktualisieren" lädt dieselbe Adresse neu und das Set erscheint; ist die App aktuell oder das Gerät offline, erscheint der Hinweis nicht | | | |
-| TC-0576 | Manifest-Fallback für eigene Repos ohne search-index.json (#2562): eigenes Repo über Settings → Daten → „Repository hinzufügen" verbinden, das NIE mit dem Engine-Generator gebaut wurde (kein search-index.json an der Wurzel) - Sets erscheinen trotzdem in Entdecken; sobald mehr als eine Quelle beiträgt, erscheint der Filter „Quelle" (vorher fehlte er bei nur einer beitragenden Quelle) | | | |
-| TC-0577 | „Als Repository teilen" (#2376): ein Set mit Qualitätsmängeln (z. B. Zuordnungsübung mit doppeltem linkem Wert) wird beim ersten Klick NICHT gepusht - die Mängelliste erscheint, der Button wechselt auf „Trotzdem exportieren"; erst der zweite Klick exportiert | | | |
-| TC-0914 | „Als Repository teilen" (#3222): ein Set, dessen Lektion eine Engine-Regel ohne eigene App-Formulierung verletzt (z. B. eine Multiple-Choice-Übung mit ZWEI als richtig markierten Optionen), listet den Befund mit Regel-ID (E-MC-ONE-CORRECT), JSON-Pfad und Engine-Meldung; ein Hinweis (z. B. eine ungenutzte Karte, W-CARD-UNUSED) erscheint gelb und blockiert das Teilen nicht | | | |
 | TC-0929 | **Ein Set als eigenes GitHub-Repository teilen ([#3403](https://github.com/astrapi69/adaptive-learner/issues/3403))**<br>Du brauchst: ein GitHub-Konto, einen GitHub-Token mit der Berechtigung `repo` und die Datei [`zahlen-1-bis-25.csv`](../../../e2e/fixtures/import-table/zahlen-1-bis-25.csv). Das Repository wird bei GitHub neu angelegt, lösche es danach dort wieder.<br>1. Unter „Einstellungen“ > „Integrationen“ den Token eintragen, „Testen“ und „Speichern“ drücken.<br>2. „Inhalte“ > „Importieren“ > „Tabelle importieren“ öffnen und die Datei importieren.<br>3. Bei dem Set „Als Repository teilen“ drücken, `DEIN-NAME/test-zahlen` eintragen, „Öffentlich“ wählen und „Exportieren“ drücken.<br>4. In einem neuen privaten Fenster die App einrichten, unter „Einstellungen“ > „Daten“ > „Quellen“ die Adresse `https://github.com/DEIN-NAME/test-zahlen` eintragen und „Repository hinzufügen“ drücken.<br>5. „Inhalte“ > „Entdecken“ öffnen, bei „Ich möchte“ „Alles“ wählen, das Set suchen und herunterladen und jede Lektion öffnen. | zu 3: „Dein Set wurde ins Repository gepusht.“<br>zu 5: Das Set ist da, und jede Lektion öffnet sich ohne Fehlermeldung.<br>Automatisiert: `frontend/src/lib/content/repo-export.test.ts` (der Aufbau des Repositorys).<br>Nur von Hand: der ganze Weg über das echte GitHub. | | |
 
 ### TS-0147 Tabelle importieren (#4251)
@@ -189,12 +174,11 @@ Neu hier? Lies erst [Vor dem ersten Testfall](../testplan-adaptive-learner.md#vo
 
 ### TS-0098 Social Sharing (visuell + nativ)
 
-> TC-0723 prüft ein Test: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
+> TC-0723, TC-0725 prüfen Tests: [Automatisch geprüfte Fälle](../automated/testplan-automated-cases.md).
 
 | TC | Schritt | Erwartetes Ergebnis | OK | BUG |
 |----|---------|---------------------|----|-----|
 | TC-0724 | **[MOBILE] Das Ergebnis mit Text in WhatsApp teilen ([#1073](https://github.com/astrapi69/adaptive-learner/issues/1073))**<br>Du brauchst: ein Handy mit WhatsApp oder Telegram und eine beendete Lektion wie bei TC-0563, Schritt 1 und 2.<br>1. In der Zusammenfassung „Ergebnis teilen“ antippen. Bei einem guten Ergebnis heißt der Knopf „Teile dein tolles Ergebnis!“.<br>2. In der Auswahl des Handys WhatsApp oder Telegram wählen und an dich selbst senden. | zu 1: Die Auswahl des Handys öffnet sich.<br>zu 2: Das Bild mit dem Ergebnis kommt an, dazu ein Text mit dem Namen der Lektion, der Prozentzahl und der Adresse der App. Dein Name steht nirgends.<br>Automatisiert: `frontend/src/components/share/ShareResultButton.test.tsx` (was die App an das Handy übergibt).<br>Nur von Hand: was in WhatsApp oder Telegram ankommt. | | |
-| TC-0725 | Desktop: kopiert in Zwischenablage + Toast | | | |
 
 ## 4. Ergebnisse melden
 

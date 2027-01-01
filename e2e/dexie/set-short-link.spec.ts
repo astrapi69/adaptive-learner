@@ -111,7 +111,7 @@ async function mockRoutes(page: Page) {
 }
 
 test.describe("#3819 short set link for a registry repo", () => {
-  test("shows the set, adds its repo and opens the first lesson", async ({ page }) => {
+  test("TC-1005: shows the set, adds its repo and opens the first lesson", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await mockRoutes(page);
@@ -121,6 +121,11 @@ test.describe("#3819 short set link for a registry repo", () => {
     await expect(page.getByTestId("registry-set")).toBeVisible({ timeout: 20_000 });
     await expect(page.getByTestId("set-deep-link-title")).toHaveText("Alpha");
     await expect(page.getByTestId("registry-set-repo")).toContainText("Jane Alpha");
+    await expect(page.getByTestId("registry-set")).toContainText("A1");
+    await expect(page.getByTestId("registry-set")).toContainText("1 Lektion");
+    await expect(page.getByTestId("registry-set-explain")).toContainText(
+      "das du noch nicht hinzugefügt hast",
+    );
 
     await page.getByTestId("set-deep-link-start").click();
     await expect(page).toHaveURL(/\/lesson\/jane--alpha\/alpha\/01\.json$/, { timeout: 20_000 });
