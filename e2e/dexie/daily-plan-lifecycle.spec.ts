@@ -67,10 +67,10 @@ test("TC-1019, TC-1024: the switched-on plan stays after a reload and drops a de
   await by(page, "settings-daily-goal-minutes-input").fill("20");
   await openDashboard(page);
   const card = by(page, "daily-plan-card");
-  await expect(card).toContainText("0 von 20 Minuten");
+  await expect(card).toContainText("0 von 20 Minuten genutzt (0%)");
   await expect(plannedLesson(page)).toHaveText(/Greetings/);
   await page.reload();
-  await expect(card).toContainText("0 von 20 Minuten");
+  await expect(card).toContainText("0 von 20 Minuten genutzt (0%)");
   await expect(plannedLesson(page)).toHaveCount(1);
 
   const setStatus = async (status: string, shownUnder: string) => {

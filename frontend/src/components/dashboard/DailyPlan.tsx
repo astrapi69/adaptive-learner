@@ -78,9 +78,7 @@ export default function DailyPlan({ userId }: DailyPlanProps) {
 
   const pct =
     plan.budgetMinutes > 0
-      ? Math.round(
-          ((plan.spentMinutes + plan.packedMinutes) / plan.budgetMinutes) * 100,
-        )
+      ? Math.round((plan.spentMinutes / plan.budgetMinutes) * 100)
       : 0;
   const next = nextPlanItem(plan);
 

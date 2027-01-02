@@ -204,6 +204,34 @@ describe("DailyPlan", () => {
     expect(screen.getByText("Does not fit today")).toBeInTheDocument();
   });
 
+  it.each([
+    { spent: 0, text: "0 of 30 minutes used (0%)" },
+    { spent: 15, text: "15 of 30 minutes used (50%)" },
+  ])(
+    "counts only the minutes used, not the planned ones: $text (#4513)",
+    async ({ spent, text }) => {
+      listProgressMock.mockResolvedValue([
+        progress({
+          set_id: "fr-a1",
+          lesson_filename: "01.json",
+          updated_at: new Date().toISOString(),
+          time_spent_seconds: spent * 60,
+        }),
+      ]);
+      getLessonMock.mockResolvedValue({
+        title: "Lesson",
+        estimated_minutes: 10,
+        steps: [],
+        cards: [],
+      });
+      reviewQueueMock.mockResolvedValue([]);
+
+      renderPlan({});
+      expect(await screen.findByText(text)).toBeInTheDocument();
+      expect(screen.getByText("Today")).toBeInTheDocument();
+    },
+  );
+
   it("includes due reviews as 1-minute candidates", async () => {
     listProgressMock.mockResolvedValue([]);
     reviewQueueMock.mockResolvedValue([
