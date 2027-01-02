@@ -1034,6 +1034,21 @@ The plan for people starts [here](../testplan-adaptive-learner-en.md).
 | TC-0723 | After a lesson the share button is in the detailed evaluation (#3124) | `frontend/src/components/lesson/summary/LessonSummary.detailed.test.tsx` :: `shows the sections the compact default holds back (#3124)`<br>`frontend/src/components/share/ShareResultButton.test.tsx` :: `shows the great-score CTA label` |
 | TC-0725 | On the desktop the result is copied to the clipboard, with a message | `e2e/dexie/export-and-error-report.spec.ts` :: `TC-0725: on the desktop the result is copied as text` |
 
+### Import a table (#4251) (TS-0147)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-1070 | A table with too few rows is refused, incomplete rows are left out and named, repeated fronts are merged (#4251) | `e2e/dexie/import-table.spec.ts` :: `TC-1070: too few rows are refused, incomplete ones left out, repeated ones merged` |
+| TC-1071 | A long table becomes several lessons in table order, a second import a second set (#4251) | `e2e/dexie/import-table.spec.ts` :: `TC-1071: a long table becomes lessons in table order, a second import a second set` |
+
+### Statistics: remembered at due reviews (#4255) (TS-0149)
+
+| TC | What is checked | Test |
+|----|----|----|
+| TC-1059 | Before a review was due the statistics name no share, also after a second run at once (#4255) | `e2e/dexie/retention-review.spec.ts` :: `TC-1059: nothing is measured before a review was due, also after a second run at once` |
+| TC-1060 | Due answers in the review session are measured; one with a hint counts as due but not as remembered (#4255) | `e2e/dexie/retention-review.spec.ts` :: `TC-1060, TC-1061: the review session measures the share, and a backup brings back the same numbers`<br>`e2e/dexie/retention.spec.ts` :: `TC-1059, TC-1060: counts the due answers of a lesson played again four days later` |
+| TC-1061 | The rate per hour counts the time of the review, and a backup brings the same three numbers to an empty browser (#4255) | `e2e/dexie/retention-review.spec.ts` :: `TC-1060, TC-1061: the review session measures the share, and a backup brings back the same numbers`<br>`backend/tests/test_retention_log.py` :: `test_log_and_review_time_survive_a_backup_into_a_fresh_install` |
+
 ### Exercise editor: preview and cloze with a word bank (#4141, #4278, #3927) (TS-0150)
 
 | TC | What is checked | Test |
