@@ -1034,6 +1034,21 @@ Der Plan für Menschen beginnt [hier](../testplan-adaptive-learner.md).
 | TC-0723 | Nach der Lektion steht der Teilen-Knopf in der ausführlichen Auswertung (#3124) | `frontend/src/components/lesson/summary/LessonSummary.detailed.test.tsx` :: `shows the sections the compact default holds back (#3124)`<br>`frontend/src/components/share/ShareResultButton.test.tsx` :: `shows the great-score CTA label` |
 | TC-0725 | Am Desktop wird das Ergebnis in die Zwischenablage kopiert, mit Meldung | `e2e/dexie/export-and-error-report.spec.ts` :: `TC-0725: on the desktop the result is copied as text` |
 
+### Tabelle importieren (#4251) (TS-0147)
+
+| TC | Was geprüft wird | Test |
+|----|----|----|
+| TC-1070 | Eine Tabelle mit zu wenigen Zeilen wird abgelehnt, unvollständige Zeilen fallen weg und werden genannt, doppelte Vorderseiten werden zusammengefasst (#4251) | `e2e/dexie/import-table.spec.ts` :: `TC-1070: too few rows are refused, incomplete ones left out, repeated ones merged` |
+| TC-1071 | Eine lange Tabelle wird zu mehreren Lektionen in Tabellenreihenfolge, ein zweiter Import zu einem zweiten Set (#4251) | `e2e/dexie/import-table.spec.ts` :: `TC-1071: a long table becomes lessons in table order, a second import a second set` |
+
+### Statistik: Behalten bei fälliger Wiederholung (#4255) (TS-0149)
+
+| TC | Was geprüft wird | Test |
+|----|----|----|
+| TC-1059 | Bevor etwas fällig war, nennt die Statistik keinen Anteil, auch nicht nach sofortigem zweiten Durchgang (#4255) | `e2e/dexie/retention-review.spec.ts` :: `TC-1059: nothing is measured before a review was due, also after a second run at once` |
+| TC-1060 | Fällige Antworten in der Wiederholungssitzung werden gemessen; eine mit Tipp zählt als fällig, aber nicht als behalten (#4255) | `e2e/dexie/retention-review.spec.ts` :: `TC-1060, TC-1061: the review session measures the share, and a backup brings back the same numbers`<br>`e2e/dexie/retention.spec.ts` :: `TC-1059, TC-1060: counts the due answers of a lesson played again four days later` |
+| TC-1061 | Die Rate je Lernstunde zählt die Zeit der Wiederholung, und ein Backup bringt dieselben drei Zahlen in einen leeren Browser (#4255) | `e2e/dexie/retention-review.spec.ts` :: `TC-1060, TC-1061: the review session measures the share, and a backup brings back the same numbers`<br>`backend/tests/test_retention_log.py` :: `test_log_and_review_time_survive_a_backup_into_a_fresh_install` |
+
 ### Übungseditor: Vorschau und Lückentext mit Wortbank (#4141, #4278, #3927) (TS-0150)
 
 | TC | Was geprüft wird | Test |
