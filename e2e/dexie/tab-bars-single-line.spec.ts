@@ -156,4 +156,49 @@ test.describe("Reiterleisten bleiben auf Telefonen einzeilig (#3012)", () => {
       }
     });
   }
+
+  test("TC-0428: tabs are big enough to tap, larger from 640 px on, and work by keyboard", async ({
+    page,
+  }) => {
+    test.setTimeout(150_000);
+    await createTestUser(page);
+    for (const bar of BARS) {
+      await page.setViewportSize({ width: 639, height: 720 });
+      await page.goto(bar.path);
+      const tabs = page.getByTestId(bar.testId).getByRole("tab");
+      await expect(tabs.first()).toBeVisible({ timeout: 15000 });
+      await settleLayout(page);
+      const style = () =>
+        tabs.first().evaluate((tab) => {
+          const css = getComputedStyle(tab);
+          return [parseFloat(css.fontSize), parseFloat(css.paddingLeft)];
+        });
+      const small = await style();
+      for (const width of [375, 812]) {
+        await page.setViewportSize({ width, height: width === 375 ? 812 : 375 });
+        await settleLayout(page);
+        assertBar(bar, width, await readBar(page, bar.testId));
+        for (const tab of await tabs.all())
+          expect((await tab.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      }
+      await page.setViewportSize({ width: 640, height: 720 });
+      const large = await style();
+      expect(large[0], `${bar.name}: font size`).toBeGreaterThan(small[0]);
+      expect(large[1], `${bar.name}: padding`).toBeGreaterThan(small[1]);
+
+      const selected = page
+        .getByTestId(bar.testId)
+        .locator('[role="tab"][aria-selected="true"]');
+      await expect(selected).toHaveCount(1);
+      await tabs.first().focus();
+      for (let n = 1; n < (await tabs.count()); n++) {
+        await page.keyboard.press("Tab");
+        await expect(tabs.nth(n)).toBeFocused();
+        await page.keyboard.press("Enter");
+        await expect(tabs.nth(n)).toHaveAttribute("aria-selected", "true");
+        await expect(selected).toHaveCount(1);
+        await expect(page).toHaveURL(/[?&]tab=/);
+      }
+    }
+  });
 });
