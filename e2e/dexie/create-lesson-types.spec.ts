@@ -135,7 +135,20 @@ test("TC-0421, TC-0424, TC-0426: each extension type is saved only when complete
   await expect(
     by(page, `exercise-ext-dict-audio-preview-${id}`),
   ).toHaveAttribute("src", /^data:audio\//);
-  await expect(by(page, `exercise-ext-dict-audio-${id}`)).toHaveValue("");
+  const path = by(page, `exercise-ext-dict-audio-${id}`);
+  await expect(path).toHaveValue("");
+  await by(page, `exercise-ext-dict-audio-remove-${id}`).click();
+  await expect(by(page, `exercise-ext-dict-audio-preview-${id}`)).toHaveCount(
+    0,
+  );
+  await path.fill("assets/audio/clip.mp3");
+  await expect(path).toHaveValue("assets/audio/clip.mp3");
+  await path.fill("");
+  await file.setInputFiles({
+    name: "clip.wav",
+    mimeType: "audio/wav",
+    buffer: clip,
+  });
   await addTo(page, `exercise-ext-dict-accept-${id}`, "bonjour");
   await save(id);
 
@@ -298,4 +311,81 @@ test("TC-1017: a lesson with a title that is taken gets its own set and leaves t
     expect(all.filter((file) => file.includes(`Frage ${answer}`))).toHaveLength(
       1,
     );
+});
+
+test("TC-0423: the picker offers the extension types as a group of their own, and one chosen there is kept", async ({
+  page,
+}) => {
+  await startLesson(page, "Bunt");
+  await addCards(page);
+  await by(page, "exercise-add").click();
+  await expect(by(page, "exercise-add-ext-group")).toHaveText(
+    "Erweiterungstypen",
+  );
+  const names = await page
+    .locator('[data-testid^="exercise-add-type-"]')
+    .allInnerTexts();
+  expect(new Set(names).size).toBe(names.length);
+  for (const type of [
+    "dictation",
+    "categorization",
+    "error-correction",
+    "reading-comprehension",
+    "graded-quiz",
+    "image-description",
+    "speak-and-record",
+  ])
+    await expect(by(page, `exercise-add-type-${type}`)).toBeEnabled();
+
+  await by(page, "exercise-add-type-reading-comprehension").click();
+  const id = await openEditor(page);
+  await by(page, `exercise-ext-prompt-${id}`).fill("Lies genau.");
+  await by(page, `exercise-ext-rc-passage-${id}`).fill("Zwei plus zwei.");
+  const base = `exercise-ext-rc-q-${id}-0`;
+  await by(page, `${base}-prompt`).fill("2+2?");
+  await by(page, `${base}-opt-text-0`).fill("4");
+  await by(page, `${base}-opt-text-1`).fill("5");
+  const right = by(page, `${base}-opt-correct-0`);
+  if (!(await right.isChecked())) await right.click();
+  await by(page, `exercise-ext-save-${id}`).click();
+  await nextStep(page);
+  await by(page, "create-lesson-save-local").click();
+  await expect(by(page, "create-lesson-saved")).toBeVisible();
+  expect((await files(page)).join()).toContain(
+    "ext:al-reading-comprehension@1",
+  );
+  await by(page, "create-lesson-play").click();
+  await nextInLesson(page);
+  await expect(by(page, "reading-comprehension-passage")).toBeVisible();
+  await page.reload();
+  await expect(by(page, "reading-comprehension-passage")).toHaveText(
+    "Zwei plus zwei.",
+  );
+});
+
+test("TC-0407: a generated lesson of core types can be opened again and saved", async ({
+  page,
+}) => {
+  await startLesson(page, "Wieder offen");
+  await addCards(page);
+  await by(page, "exercise-count-slider").fill("10");
+  await by(page, "exercise-generate").click();
+  await nextStep(page);
+  await by(page, "create-lesson-save-local").click();
+  await expect(by(page, "create-lesson-saved")).toBeVisible();
+  const before = await files(page);
+
+  await page.goto("/content?tab=import");
+  await page
+    .locator('[data-testid^="my-lesson-"][data-testid$="-edit"]')
+    .click();
+  await expect(by(page, "create-lesson-title")).toHaveValue("Wieder offen");
+  for (let step = 0; step < 3; step++) await nextStep(page);
+  await expect(by(page, "check-schemaValid")).toHaveAttribute(
+    "data-pass",
+    "true",
+  );
+  await by(page, "create-lesson-save-local").click();
+  await expect(by(page, "create-lesson-saved")).toBeVisible();
+  expect(await files(page)).toHaveLength(before.length);
 });
